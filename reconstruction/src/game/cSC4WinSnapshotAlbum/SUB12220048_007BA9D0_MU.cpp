@@ -4,6 +4,7 @@
 #include <string>
 #include "cRZString.h"
 #include "cIGZWin.h"
+#include "cIGZWinTextEdit.h"
 
 struct cRZDirectory_007BA9D0 {
     cRZDirectory_007BA9D0(const cRZString& path, bool a, bool b, bool c);
@@ -37,21 +38,7 @@ struct cIAlbumList_007BA9D0 {
     virtual void vfn_0xc0_007BA9D0(); virtual void vfn_0xc4_007BA9D0();
     virtual void FindItem(int* index, cRZString* text);
 };
-struct cIGZWinTextEdit {
-    virtual void vfn_0x0_007BA9D0(); virtual void vfn_0x4_007BA9D0(); virtual void vfn_0x8_007BA9D0(); virtual void vfn_0xc_007BA9D0();
-    virtual void vfn_0x10_007BA9D0(); virtual void vfn_0x14_007BA9D0(); virtual void vfn_0x18_007BA9D0(); virtual void vfn_0x1c_007BA9D0();
-    virtual void vfn_0x20_007BA9D0(); virtual void vfn_0x24_007BA9D0(); virtual void vfn_0x28_007BA9D0(); virtual void vfn_0x2c_007BA9D0();
-    virtual void vfn_0x30_007BA9D0(); virtual void vfn_0x34_007BA9D0(); virtual void vfn_0x38_007BA9D0(); virtual void vfn_0x3c_007BA9D0();
-    virtual void vfn_0x40_007BA9D0(); virtual void vfn_0x44_007BA9D0(); virtual void vfn_0x48_007BA9D0(); virtual void vfn_0x4c_007BA9D0();
-    virtual void vfn_0x50_007BA9D0(); virtual void vfn_0x54_007BA9D0(); virtual void vfn_0x58_007BA9D0(); virtual void vfn_0x5c_007BA9D0();
-    virtual void vfn_0x60_007BA9D0(); virtual void vfn_0x64_007BA9D0(); virtual void vfn_0x68_007BA9D0(); virtual void vfn_0x6c_007BA9D0();
-    virtual void vfn_0x70_007BA9D0(); virtual void vfn_0x74_007BA9D0(); virtual void vfn_0x78_007BA9D0(); virtual void vfn_0x7c_007BA9D0();
-    virtual void vfn_0x80_007BA9D0(); virtual void vfn_0x84_007BA9D0(); virtual void vfn_0x88_007BA9D0(); virtual void vfn_0x8c_007BA9D0();
-    virtual void vfn_0x90_007BA9D0(); virtual void vfn_0x94_007BA9D0(); virtual void vfn_0x98_007BA9D0(); virtual void vfn_0x9c_007BA9D0();
-    virtual void vfn_0xa0_007BA9D0(); virtual void vfn_0xa4_007BA9D0(); virtual void vfn_0xa8_007BA9D0(); virtual void vfn_0xac_007BA9D0();
-    virtual void vfn_0xb0_007BA9D0(); virtual void vfn_0xb4_007BA9D0(); virtual void vfn_0xb8_007BA9D0(); virtual void vfn_0xbc_007BA9D0();
-    virtual void SetText(cRZString* text, int notify);   // +0xc0
-};
+
 struct cIGZWinBmp_007BA9D0 {
     virtual void vfn_0x0_007BA9D0(); virtual void vfn_0x4_007BA9D0(); virtual void vfn_0x8_007BA9D0(); virtual void vfn_0xc_007BA9D0();
     virtual void vfn_0x10_007BA9D0(); virtual void vfn_0x14_007BA9D0(); virtual void vfn_0x18_007BA9D0(); virtual void vfn_0x1c_007BA9D0();
@@ -129,12 +116,12 @@ bool cSC4WinSnapshotAlbum_007BA9D0::ShowGraphic(const cRZString* name, bool refr
         {
             cRZString caption;
             FUN_007b93c0_007BA9D0(&path, &caption);
-            mpCaption->SetText(&caption, 0);
+            mpCaption->SetText(caption, 0);
         }
         if (mpName)
         {
             GetDescriptionOfFile_007BA180_007BA9D0(&path, &mGraphicName);
-            mpName->SetText(&mGraphicName, 0);
+            mpName->SetText(mGraphicName, 0);
         }
         refresh = !mImages.empty();
         cIGZWin* w = mpWin->GetChildWindowFromID(0xaa8cd139);

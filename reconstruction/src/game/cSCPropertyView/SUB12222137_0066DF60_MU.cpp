@@ -3,16 +3,10 @@
 #include "cIGZCOM.h"
 #include "cIGZFramework.h"
 #include "cIGZWinTextEdit.h"
+#include "cIGZFontService.h"
 
 cIGZCOM *GZCOM();   // 0x0090DDF1
-class cIGZFontService_0066DF60
-{
-public:
-	virtual void vfn_0x00_0066DF60(); virtual void vfn_0x04_0066DF60(); virtual void vfn_0x08_0066DF60(); virtual void vfn_0x0c_0066DF60();
-	virtual void vfn_0x10_0066DF60();
-	virtual void *GetFont(uint32_t id);   // +0x14
-};
-cIGZFontService_0066DF60 *GetFontService_0066DF60();   // 0x00913C72
+cIGZFontService *GetFontService_0066DF60();   // 0x00913C72
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
 class cGraphicsServicePtr_0066DF60
@@ -47,7 +41,7 @@ void CreateLineInput_0066DF60(int x, int y, cIGZWin *parent, uint32_t id, const 
 			backColor = graphics->ConvertRGBValueToNative(0xff, 0xff, 0xff);
 		}
 		edit->AsIGZWin()->SetArea(x, y, parent->GetW() - 10, y + 18);
-		edit->SetFont(reinterpret_cast<cIGZFont *>(GetFontService_0066DF60()->GetFont(0xc8963c5c)));
+		edit->SetFont(reinterpret_cast<cIGZFont *>(GetFontService_0066DF60()->SystemFont(0xc8963c5c)));
 		edit->SetFontColor(0, textColor);
 		edit->SetCaretColor(textColor);
 		edit->SetFontColor(4, backColor);

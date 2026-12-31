@@ -6,6 +6,7 @@
 #include "cIGZFont.h"
 #include "cIGZFramework.h"
 #include "cIGZWinText.h"
+#include "cGZWinText.h"
 
 bool DrawRectOutline_007BE7A0(cIGZBuffer *surface, const cRZRect *rect, uint32_t color, int width);   // 0x00931180
 
@@ -34,22 +35,7 @@ struct TextLine_007BE7A0
 	TextLine_007BE7A0(const char *lineText, uint32_t lineLength) : text(lineText), length(lineLength) {}
 };
 
-class cGZWinText_007BE7A0 : public cGZWin, public cIGZWinText
-{
-protected:
-	cRZAutoRefCount<cIGZFont> font;   // +0xdc
-	uint32_t fontStyle;               // +0xe0
-	int8_t gutterX, gutterY;          // +0xe4
-	int8_t offsetX, offsetY;          // +0xe6
-	cRZRect textPos;                  // +0xe8
-	uint32_t textFlags;               // +0xf8: 2 several lines, 4 filled background, 8 outline, 0x10000000 colors not used
-	uint32_t outlineColor;            // +0xfc
-	uint32_t unknown100;
-	uint32_t alignment;               // +0x104
-	cRZColor colors[2];               // +0x108
-	uint32_t horizontalAlign;         // +0x110
-};
-class cSC4WinText_007BE7A0 : public cGZWinText_007BE7A0
+class cSC4WinText_007BE7A0 : public cGZWinText
 {
 public:
 	virtual bool GZPaint();

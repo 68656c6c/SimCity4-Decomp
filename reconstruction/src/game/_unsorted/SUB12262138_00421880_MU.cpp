@@ -57,7 +57,7 @@ bool gNeighborDealAdviceDetokenizerFunction_00421880(cIGZString &token, cIGZStri
 		return false;
 	cRZAutoRefCount<cISC4NeighborDeal> deal;
 	cISC4AdviceSubject *subject = advice->GetEventSubject();
-	if (!subject || !subject->GetObjectA() || !subject->GetObjectA()->QueryInterface(0x773fef1, deal.AsPPVoid()))
+	if (!subject || !subject->GetObject() || !subject->GetObject()->QueryInterface(0x773fef1, deal.AsPPVoid()))
 		return false;
 	if (name.IsEqual(&DAT_00b20d5c_00421880, false))
 	{

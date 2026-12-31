@@ -186,11 +186,11 @@ public:
 	virtual bool Shutdown();
 	virtual int32_t GetID() const;
 	virtual cRZString *GetName() const;
-	virtual bool SetName(const cIGZString &name);
+	virtual void SetName(const cIGZString &name);
 	virtual cRZString *GetPersonalName() const;
-	virtual bool SetPersonalName(const cIGZString &name);
-	virtual std::list<std::pair<int32_t, cRZAutoRefCount<cISC4Advice> > > &GetCurrentAdvices() const;
-	virtual std::list<std::pair<int32_t, cRZAutoRefCount<cISC4Advice> > > &GetCurrentAdvices();
+	virtual void SetPersonalName(const cIGZString &name);
+	virtual std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess> *GetCurrentAdvices() const;
+	virtual std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess> *GetCurrentAdvices();
 	virtual cISC4Advice *GetAdviceByGUID(int32_t guid);
 	virtual cISC4Advice *GetAdviceBySessionID(int32_t sessionID) const;
 	virtual bool Simulate(int32_t mode);

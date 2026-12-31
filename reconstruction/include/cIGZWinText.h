@@ -14,17 +14,17 @@ class cIGZWinText : public cIGZUnknown
 {
 public:
 	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
-	virtual bool SetCaption(const cIGZString &caption) = 0;
+	virtual cIGZString &SetCaption(const cIGZString &text) = 0;   // slot 4; gzcom-dll says bool. One method of cGZWinText overrides this slot and that of cIGZWin
 	virtual bool FitWindowToText(bool unknown1, bool unknown2) = 0;
 	virtual bool GetWinTextFlag(int32_t flag) = 0;
 	virtual bool SetWinTextFlag(int32_t flag, bool value) = 0;
 	virtual bool SetTextColor(uint32_t color) = 0;   // slot 10
 	virtual bool GetTextColor(uint32_t &color) = 0;   // slot 13
 	virtual bool ClearTextColor() = 0;   // slot 15
-	virtual bool SetTextColor(uint32_t index, uint32_t color) = 0;   // slot 9
-	virtual bool GetTextColor(uint32_t index, uint32_t &color) = 0;   // slot 12
-	virtual bool SetTextColor(uint32_t index, cRZColor color) = 0;   // slot 8
-	virtual bool GetTextColor(uint32_t index, cRZColor &color) = 0;   // slot 11
+	virtual bool SetTextColor(int32_t index, uint32_t color) = 0;   // slot 9
+	virtual bool GetTextColor(int32_t index, uint32_t &color) = 0;   // slot 12
+	virtual bool SetTextColor(int32_t index, cRZColor color) = 0;   // slot 8
+	virtual bool GetTextColor(int32_t index, cRZColor &color) = 0;   // slot 11
 	virtual bool ClearTextColor(uint32_t index) = 0;   // slot 14
 	virtual bool SetBackgroundOpaque(bool value) = 0;
 	virtual bool IsBackgroundOpaque() = 0;

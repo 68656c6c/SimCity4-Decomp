@@ -3,18 +3,16 @@
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
 #include "cISTETerrain.h"
+#include "cS3DBox3.h"
 #define SLOT_(a, b) a##b
 #define SLOT(a, b) SLOT_(a, b)
 #define S1 virtual void SLOT(slot_, __COUNTER__)();
 #define S4 S1 S1 S1 S1
 #define S16 S4 S4 S4 S4
 
-struct cS3DBox3_005DF9E0
-{
-	cS3DVector3 min;
-	cS3DVector3 max;
-	void MakeEmpty() { min.Set(FLT_MAX, FLT_MAX, FLT_MAX); max.Set(-FLT_MAX, -FLT_MAX, -FLT_MAX); }
-};
+__forceinline void MakeEmpty(cS3DBox3 &self)
+{ self.min.Set(FLT_MAX, FLT_MAX, FLT_MAX); self.max.Set(-FLT_MAX, -FLT_MAX, -FLT_MAX); }
+
 class cISC4App_005DF9E0
 {
 public:
@@ -57,7 +55,7 @@ public:
 	char pad_0x3a[5];
 	unsigned char alpha;       // +0x3f
 	char pad_0x40[0xc];
-	cS3DBox3_005DF9E0 bounds;           // +0x4c
+	cS3DBox3 bounds;           // +0x4c
 	cCellVertex_005DF9E0 vertices[4];   // +0x64
 	bool onFlatLot;            // +0xc4
 
@@ -104,7 +102,7 @@ bool cSC4CellTextureModel_005DF9E0::SetupVertices(bool updateGeometry, bool upda
 		vertices[3].position.x = (float)(x + 16);
 		vertices[3].position.z = (float)(z + 16);
 		UpdateTextureRotation_005DF9E0();
-		bounds.MakeEmpty();
+		MakeEmpty(bounds);
 		bounds.min[0] = vertices[0].position.x + 0.1f;
 		bounds.min[2] = vertices[0].position.z + 0.1f;
 		bounds.max[0] = vertices[3].position.x - 0.1f;

@@ -1,6 +1,7 @@
 #include "cIGZMessageServer2.h"
 #include "cISC4City.h"
 #include "cISC4MySim.h"
+#include "cIGZFramework.h"
 template <class T> struct AutoRef_0042EC30 {
     T* p;
     AutoRef_0042EC30() : p(0) {}
@@ -67,11 +68,7 @@ struct cISC4AdvisorSystem : cIGZUnknown {
     virtual void v0c_0042EC30(); virtual void v10_0042EC30(); virtual void v14_0042EC30(); virtual void v18_0042EC30(); virtual void v1c_0042EC30();
     virtual OccMap_0042EC30* GetMySims();
 };
-struct cIGZFramework2_0042EC30 {
-    virtual void v00_0042EC30(); virtual void v04_0042EC30(); virtual void v08_0042EC30(); virtual void v0c_0042EC30(); virtual void v10_0042EC30();
-    virtual bool GetSystemService(unsigned long clsid, unsigned long iid, void** out);
-};
-cIGZFramework2_0042EC30* RZGetFramework();
+cIGZFramework* RZGetFramework();
 struct ServiceRef_0042EC30 {
     void* p;
     void Reset();   // 0x424E70
@@ -134,7 +131,7 @@ bool cSC4MySimAgentSimulator_0042EC30::Init()
         {
         ServiceRef_0042EC30 svc;
         svc.p = 0;
-        cIGZFramework2_0042EC30* fw = RZGetFramework();
+        cIGZFramework* fw = RZGetFramework();
         if (fw)
             fw->GetSystemService(0xebe0e860, 0xe898ed03, &svc.p);
         RegisterFunc_0042EC30((void*)GetSimFunc_0042EC30, "get_sim", (void*)GetSimFunc_0042EC30, this, 0, this, svc.p);
@@ -143,7 +140,7 @@ bool cSC4MySimAgentSimulator_0042EC30::Init()
         {
         ServiceRef_0042EC30 svc;
         svc.p = 0;
-        cIGZFramework2_0042EC30* fw = RZGetFramework();
+        cIGZFramework* fw = RZGetFramework();
         if (fw)
             fw->GetSystemService(0xebe0e860, 0xe898ed03, &svc.p);
         RegisterFunc_0042EC30((void*)GetCountFunc_0042EC30, "get_count", (void*)GetCountFunc_0042EC30, this, 0, this, svc.p);

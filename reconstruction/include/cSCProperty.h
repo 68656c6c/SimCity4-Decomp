@@ -2,7 +2,7 @@
 #define SC4_CSCPROPERTY_H
 
 // cSCProperty (0x1c bytes): a property that is its own value. Vtables 0x00AA6988 and 0x00AA6788; the name and the two bases are in the Mac build.
-#include "RZNodePoolAlloc.h"
+#include "RZNodePool.h"
 #include "cISCProperty.h"
 #include "cRZVariant.h"
 

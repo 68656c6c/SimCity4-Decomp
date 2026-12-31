@@ -327,14 +327,14 @@ void cGZWinF2::Layout3956()
 		flag11C = true;
 		if (int124 == 0xDEADBEEF)
 			int124 = -1;
-		if (f174 == 0xDEADBEEF)
-			f174 = MakeFillColor(0, 0, 0);
-		if (f178 == 0xDEADBEEF)
-			f178 = MakeFillColor(0xFF, 0xFF, 0xFF);
-		if (f17C == 0xDEADBEEF)
-			f17C = MakeFillColor(0xFF, 0xFF, 0xFF);
-		if (int180 == 0xDEADBEEF)
-			int180 = MakeFillColor(0, 0, 0);
+		if (defaultColors[0] == 0xDEADBEEF)
+			defaultColors[0] = MakeFillColor(0, 0, 0);
+		if (defaultColors[1] == 0xDEADBEEF)
+			defaultColors[1] = MakeFillColor(0xFF, 0xFF, 0xFF);
+		if (defaultColors[2] == 0xDEADBEEF)
+			defaultColors[2] = MakeFillColor(0xFF, 0xFF, 0xFF);
+		if (defaultColors[3] == 0xDEADBEEF)
+			defaultColors[3] = MakeFillColor(0, 0, 0);
 		if (defObj == 0)
 		{
 			defObj = RZGetFontSvcF()->GetFont(0x68963C4C);
@@ -374,10 +374,10 @@ int32_t cGZWinF2::AddItemText(int32_t a, int32_t b, const cIGZString &text, int3
 	arg.info.f04 = f04;
 	arg.info.f08 = 0;
 	arg.info.obj = defObj;
-	arg.info.f1C = f174;
-	arg.info.f20 = f17C;
-	arg.info.f24 = f178;
-	arg.info.f28 = int180;
+	arg.info.f1C = defaultColors[0];
+	arg.info.f20 = defaultColors[2];
+	arg.info.f24 = defaultColors[1];
+	arg.info.f28 = defaultColors[3];
 	arg.info.b2C = false;
 	arg.info.b2D = false;
 	arg.info.f10 = 2;
@@ -401,10 +401,10 @@ int32_t cGZWinF2::AddItemFull(int32_t a, int32_t b, const cIGZString &text, int3
 	arg.info.f08 = f04;
 	arg.info.f0C = f0C;
 	arg.info.obj = defObj;
-	arg.info.f1C = f174;
-	arg.info.f20 = f17C;
-	arg.info.f24 = f178;
-	arg.info.f28 = int180;
+	arg.info.f1C = defaultColors[0];
+	arg.info.f20 = defaultColors[2];
+	arg.info.f24 = defaultColors[1];
+	arg.info.f28 = defaultColors[3];
 	arg.info.b2C = false;
 	arg.info.b2D = false;
 	return AddItemRaw(&arg);

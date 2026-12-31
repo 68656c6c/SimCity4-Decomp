@@ -12,127 +12,13 @@
 #include "cRZString.h"
 #include "cIGZCOM.h"
 #include "cIGZIStream.h"
+#include "cGZPersistBinaryReader.h"
+#include "cIGZPersistSerializable2.h"
 
 class cIGZPersistResource2;
 class cIGZPersistReader;
 
-// (as Scion's: the copy constructor adds a reference)
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(cRZAutoRefCount const &other)
-	{
-		p = other.p;
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q);   // 0x0094909A (out of line)
-	T *operator->() const { return p; }
-	T &operator*() const { return *p; }
-	operator T *() const { return p; }
-	void **AsPPVoid() { return (void **)&p; }
-
-	T *p;
-};
-
 cIGZCOM *GZCOM();   // 0x0090DDF1
-
-class cIGZPersistSerializable2 : public cIGZUnknown
-{
-public:
-	virtual bool Read(cIGZPersistReader *reader) = 0;
-};
-
-struct cGZPersistTypeInfo
-{
-	cRZAutoRefCount<cIGZString> name;
-	uint32_t clsid;
-	uint32_t data;
-};
-
-class cIGZPersistReader : public cIGZUnknown
-{
-public:
-	virtual void ReadRoot(cIGZPersistResource2 *resource, cIGZIStream *stream) = 0;
-	virtual bool ReadBool(char const *name) = 0;
-	virtual int8_t ReadSint8(char const *name) = 0;
-	virtual uint8_t ReadUint8(char const *name) = 0;
-	virtual int16_t ReadSint16(char const *name) = 0;
-	virtual uint16_t ReadUint16(char const *name) = 0;
-	virtual int32_t ReadSint32(char const *name) = 0;
-	virtual uint32_t ReadUint32(char const *name) = 0;
-	virtual float ReadFloat32(char const *name) = 0;
-	virtual double ReadFloat64(char const *name) = 0;
-	virtual void ReadBoolArray(char const *name, bool *array, uint32_t length) = 0;
-	virtual void ReadSint8Array(char const *name, int8_t *array, uint32_t length) = 0;
-	virtual void ReadUint8Array(char const *name, uint8_t *array, uint32_t length) = 0;
-	virtual void ReadSint16Array(char const *name, int16_t *array, uint32_t length) = 0;
-	virtual void ReadUint16Array(char const *name, uint16_t *array, uint32_t length) = 0;
-	virtual void ReadSint32Array(char const *name, int32_t *array, uint32_t length) = 0;
-	virtual void ReadUint32Array(char const *name, uint32_t *array, uint32_t length) = 0;
-	virtual void ReadFloat32Array(char const *name, float *array, uint32_t length) = 0;
-	virtual void ReadFloat64Array(char const *name, double *array, uint32_t length) = 0;
-	virtual void ReadString(char const *name, cIGZString *str) = 0;
-	virtual void SkipBytes(char const *name, uint32_t length) = 0;
-	virtual void ReadObject(char const *name, uint32_t iid, void **out) = 0;
-	virtual void ReadObjectRef(char const *name, uint32_t iid, void **out) = 0;
-	virtual cGZPersistTypeInfo ReadTypeInfo() = 0;
-	virtual cIGZIStream *InputStream() = 0;
-};
-
-class cGZPersistBinaryReader : public cIGZPersistReader
-{
-public:
-	virtual ~cGZPersistBinaryReader();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void ReadRoot(cIGZPersistResource2 *resource, cIGZIStream *stream);
-	virtual bool ReadBool(char const *name);
-	virtual int8_t ReadSint8(char const *name);
-	virtual uint8_t ReadUint8(char const *name);
-	virtual int16_t ReadSint16(char const *name);
-	virtual uint16_t ReadUint16(char const *name);
-	virtual int32_t ReadSint32(char const *name);
-	virtual uint32_t ReadUint32(char const *name);
-	virtual float ReadFloat32(char const *name);
-	virtual double ReadFloat64(char const *name);
-	virtual void ReadBoolArray(char const *name, bool *array, uint32_t length);
-	virtual void ReadSint8Array(char const *name, int8_t *array, uint32_t length);
-	virtual void ReadUint8Array(char const *name, uint8_t *array, uint32_t length);
-	virtual void ReadSint16Array(char const *name, int16_t *array, uint32_t length);
-	virtual void ReadUint16Array(char const *name, uint16_t *array, uint32_t length);
-	virtual void ReadSint32Array(char const *name, int32_t *array, uint32_t length);
-	virtual void ReadUint32Array(char const *name, uint32_t *array, uint32_t length);
-	virtual void ReadFloat32Array(char const *name, float *array, uint32_t length);
-	virtual void ReadFloat64Array(char const *name, double *array, uint32_t length);
-	virtual void ReadString(char const *name, cIGZString *str);
-	virtual void SkipBytes(char const *name, uint32_t length);
-	virtual void ReadObject(char const *name, uint32_t iid, void **out);
-	virtual void ReadObjectRef(char const *name, uint32_t iid, void **out);
-	virtual cGZPersistTypeInfo ReadTypeInfo();
-	virtual cIGZIStream *InputStream();
-
-protected:
-	struct cResourceInfo
-	{
-		std::vector<cIGZUnknown *> objects;
-		std::vector<cIGZUnknown *> references;
-		cIGZIStream *stream;
-		cIGZUnknown *resource;
-	};
-
-	int32_t refCount;                      // +0x04
-	std::deque<cResourceInfo> resources;   // +0x08
-};
 
 #pragma code_seg(".text$009819F1")
 uint32_t cGZPersistBinaryReader::Release()
@@ -297,8 +183,8 @@ void cGZPersistBinaryReader::ReadObject(char const *name, uint32_t iid, void **o
 	if (clsid)
 	{
 		cRZAutoRefCount<cIGZPersistSerializable2> object;
-		GZCOM()->GetClassObject(clsid, 0x5B0AAA74, object.AsPPVoid());   // GZIID_cIGZPersistSerializable2
-		object->Read(this);
+		GZCOM()->GetClassObject(clsid, 0x5B0AAA74, reinterpret_cast<void **>(object.AsPPObj()));   // GZIID_cIGZPersistSerializable2
+		object->ReadFrom(this);
 		object->QueryInterface(iid, out);
 	}
 	else

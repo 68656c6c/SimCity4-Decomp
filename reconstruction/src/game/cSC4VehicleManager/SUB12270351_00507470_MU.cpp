@@ -1,6 +1,7 @@
 #include "cISC43DRender.h"
 #include "cISC4Automaton.h"
 #include "cISTETerrain.h"
+#include "cS3DVector3.h"
 // Moves the camera with the followed automaton. Called with the elapsed milliseconds: finds the point the camera
 // has to look at from the position, the speed and the direction_00507470 on the screen, and gives the camera a new target
 // position and velocity. Class, member and method names are inferred.
@@ -10,18 +11,8 @@ extern "C" double __cdecl fabs(double);
 
 extern float gOne_00B09978_00507470;                 // 1.0f
 
-struct cS3DVector3
-{
-	float x, y, z;
-	cS3DVector3() {}
-	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3 operator*(float s) const { return cS3DVector3(x * s, y * s, z * s); }
-	cS3DVector3 operator/(float s) const { float inverse = gOne_00B09978_00507470 / s; return cS3DVector3(x * inverse, y * inverse, z * inverse); }
-};
+__forceinline cS3DVector3 operator/(const cS3DVector3 &vector, float s)
+{ float inverse = gOne_00B09978_00507470 / s; return cS3DVector3(vector.x * inverse, vector.y * inverse, vector.z * inverse); }
 
 class cSC4CameraControl
 {

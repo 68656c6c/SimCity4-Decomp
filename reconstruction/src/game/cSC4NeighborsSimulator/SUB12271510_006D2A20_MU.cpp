@@ -11,93 +11,27 @@
 #include "cISC4DepartmentBudget.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4NeighborDeal.h"
+#include "cISCPropertyHolder.h"
+#include "cGZDate.h"
 
 class cIGZString;
-class cRZTime_006D2A20;
+class cRZTime;
 class cRZString;
 
-class cIGZDate_006D2A20 : public cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Set(uint32_t day, uint32_t year);
-	virtual void Set(uint32_t month, uint32_t day, uint32_t year);
-	virtual void Set(const cRZTime_006D2A20 &time);
-	virtual void Set(uint32_t dateCode);
-	virtual void Set(const char *monthAbbr, uint32_t day, uint32_t year);
-	virtual void Copy(const cIGZDate_006D2A20 &src);
-	virtual void Clone_006D2A20(cIGZDate_006D2A20 **out);
-	virtual bool Between_006D2A20(const cIGZDate_006D2A20 &lower, const cIGZDate_006D2A20 &upper) const;
-	virtual int CompareTo(const cIGZDate_006D2A20 &other) const;
-	virtual uint32_t WeekDay_006D2A20() const;
-	virtual uint32_t Year_006D2A20() const;
-	virtual uint32_t DayOfYear_006D2A20() const;
-	virtual uint32_t DayOfMonth_006D2A20() const;
-	virtual uint32_t FirstDayOfMonth_006D2A20() const;
-	virtual uint32_t FirstDayOfMonth_006D2A20(uint32_t month) const;
-	virtual uint32_t Hash() const;
-	virtual bool IsValid() const;
-	virtual int Leap_006D2A20() const;
-	virtual void MaxDate_006D2A20(const cIGZDate_006D2A20 &other, cIGZDate_006D2A20 &result) const;
-	virtual void MinDate_006D2A20(const cIGZDate_006D2A20 &other, cIGZDate_006D2A20 &result) const;
-	virtual uint32_t Month_006D2A20() const;
-	virtual void Previous_006D2A20(uint32_t dayOfWeek, cIGZDate_006D2A20 &result) const;
-	virtual uint32_t YearLastTwoDigits_006D2A20() const;
-	virtual uint32_t DayNumber_006D2A20() const;
-	virtual bool operator<(const cIGZDate_006D2A20 &other) const;
-	virtual bool operator<=(const cIGZDate_006D2A20 &other) const;
-	virtual bool operator>(const cIGZDate_006D2A20 &other) const;
-	virtual bool operator>=(const cIGZDate_006D2A20 &other) const;
-	virtual bool operator==(const cIGZDate_006D2A20 &other) const;
-	virtual bool operator!=(const cIGZDate_006D2A20 &other) const;
-	virtual int32_t operator-(const cIGZDate_006D2A20 &other) const;
-	virtual int32_t operator+(const cIGZDate_006D2A20 &other) const;
-	virtual int32_t operator-(int32_t days) const;
-	virtual int32_t operator+(int32_t days) const;
-	virtual cIGZDate_006D2A20 &operator++();
-	virtual cIGZDate_006D2A20 &operator--();
-	virtual cIGZDate_006D2A20 &operator+=(int32_t days);
-	virtual cIGZDate_006D2A20 &operator-=(int32_t days);
-	virtual void DateString_006D2A20(cIGZString &out, uint32_t format) const;
-	virtual bool DayWithinMonth_006D2A20(uint32_t month, uint32_t day, uint32_t year);
-	virtual uint32_t DaysInYear_006D2A20(uint32_t year);
-	virtual uint32_t Jday_006D2A20(uint32_t month, uint32_t day, uint32_t year);
-	virtual int LeapYear_006D2A20(uint32_t year);
-};
-
-class cGZDate_006D2A20 : public cRZDate, public cIGZDate_006D2A20
-{
-public:
-	cGZDate_006D2A20(const cIGZDate_006D2A20 &date);   // 0x00912DFA
-	cGZDate_006D2A20(const cGZDate_006D2A20 &date);    // 0x00912E24
-	~cGZDate_006D2A20();                      // 0x009128BF
-protected:
-	uint32_t refCount;
-};
-
-class cISCProperty_006D2A20;
-class cISCPropertyHolder_006D2A20 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_006D2A20(); virtual void vfn_0x10_006D2A20(); virtual void vfn_0x14_006D2A20(); virtual void vfn_0x18_006D2A20();
-	virtual void vfn_0x1C_006D2A20(); virtual void vfn_0x20_006D2A20();
-	virtual const cISCProperty_006D2A20 *GetProperty(uint32_t property);   // +0x24
-};
+class cISCProperty;
 class cSC4NeighborEngine_006D2A20
 {
 public:
 	virtual void vfn_0x00_006D2A20(); virtual void vfn_0x04_006D2A20(); virtual void vfn_0x08_006D2A20(); virtual void vfn_0x0C_006D2A20();
 	virtual void vfn_0x10_006D2A20(); virtual void vfn_0x14_006D2A20();
-	virtual cISCPropertyHolder_006D2A20 *AsPropertyHolder();   // +0x18
+	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x18
 };
-bool GetPropertyValue_006D2A20(cISCPropertyHolder_006D2A20 *holder, uint32_t property, float &value);   // 0x005FD4F0
+bool GetPropertyValue_006D2A20(cISCPropertyHolder *holder, uint32_t property, float &value);   // 0x005FD4F0
 
 class cSC4ResponseCurve_006D2A20
 {
 public:
-	bool Load(const cISCProperty_006D2A20 *property);   // 0x005F4620
+	bool Load(const cISCProperty *property);   // 0x005F4620
 	float Evaluate(float x);                   // 0x005F4250
 private:
 	char pad_0x00[0x10];
@@ -147,7 +81,7 @@ class cISC4Simulator_006D2A20
 public:
 	virtual void vfn_0x00_006D2A20(); virtual void vfn_0x04_006D2A20(); virtual void vfn_0x08_006D2A20(); virtual void vfn_0x0C_006D2A20();
 	virtual void vfn_0x10_006D2A20(); virtual void vfn_0x14_006D2A20(); virtual void vfn_0x18_006D2A20();
-	virtual const cIGZDate_006D2A20 *GetSimDate();   // +0x1C
+	virtual const cIGZDate *GetSimDate();   // +0x1C
 };
 class cISC4PlumbingSimulator_006D2A20
 {
@@ -237,13 +171,13 @@ void cSC4NeighborsSimulator_006D2A20::UpdateCommodityStats(cISC4City *city)
 	cISC4RegionalCity *regionalCity = gpApp_006D2A20->GetRegionalCity();
 	regionalCity->SetBudget((double)gpCity_006D2A20->GetBudgetSimulator()->GetTotalFunds());
 	regionalCity->SetIncome((double)gpCity_006D2A20->GetBudgetSimulator()->GetTotalMonthlyIncome());
-	cISCPropertyHolder_006D2A20 *properties = vfn_0x94_006D2A20()->AsPropertyHolder();
+	cISCPropertyHolder *properties = vfn_0x94_006D2A20()->AsPropertyHolder();
 	cISC4HistoryWarehouse *historyWarehouse = gpCity_006D2A20->GetHistoryWarehouse();
 	float capacity;
 	GetPropertyValue_006D2A20(properties, 0xea46934f, capacity);
 	capacity *= 12.0f;
-	cGZDate_006D2A20 today_006D2A20(*gpSimulator_006D2A20->GetSimDate());
-	cGZDate_006D2A20 lastQuarter_006D2A20(today_006D2A20);
+	cGZDate today_006D2A20(*gpSimulator_006D2A20->GetSimDate());
+	cGZDate lastQuarter_006D2A20(today_006D2A20);
 	lastQuarter_006D2A20 -= 91;
 
 	double garbageDealCost = 0.0;
@@ -342,7 +276,7 @@ void cSC4NeighborsSimulator_006D2A20::UpdateCommodityStats(cISC4City *city)
 	if (department)
 	{
 		unitCost = (department->GetTotalExpenses() + incineratorCost + garbageDealCost) / (imported + produced + 1.0);
-		const cISCProperty_006D2A20 *curve = properties->GetProperty(0x4b61ffc9);
+		const cISCProperty *curve = properties->GetProperty(0x4b61ffc9);
 		if (curve)
 			mGarbageCostCurve.Load(curve);
 		unitCost = mGarbageCostCurve.Evaluate((float)unitCost);

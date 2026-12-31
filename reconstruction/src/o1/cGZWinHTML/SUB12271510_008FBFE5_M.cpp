@@ -1,15 +1,7 @@
 // flags: o1
-// cGZWinHTML's answer to a finished document request (names of the answer's slots are inferred).
-// The method overrides the message target base at +0xDC, so `this` arrives adjusted.
-#include "models/GZWinCore.h"
-#include "cIGZMessageTarget2.h"
-
-// TODO(layout): the slots of the HTML window interface are not needed here.
-class cIGZWinHTML : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c();
-};
+// cGZWinHTML's answer to a finished document request. The method overrides the message target base at +0xDC, so `this` arrives adjusted.
+#include "cGZWinHTML.h"
+#include "cIGZMessage2Standard.h"
 
 struct cDocumentData
 {
@@ -17,48 +9,6 @@ struct cDocumentData
 	std::string text;                          // +0x30
 };
 
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c();
-	virtual uint32_t GetType();                // +0x10
-	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();                   // its result is not used here
-	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual int32_t HasDocument();             // +0x38
-	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual void vfn_0x4c();
-	virtual cDocumentData *GetData();          // +0x50
-};
-
-struct cURL
-{
-	const cRZString &ToString() const;         // 0x008216C0
-
-	char pad_0x00[0xc0];
-};
-
-class cHTMLDocument;
-
-class cGZWinHTML : public cGZWin, public cIGZWinHTML, public cIGZMessageTarget2
-{
-public:
-	bool LoadDocument(const std::string &text, const cRZString &baseURL);   // 0x008FBDE4
-	virtual bool DoMessage(cIGZMessage2 *message);
-
-	char pad_0xe0[0x148 - 0xe0];
-	cHTMLDocument *view;                     // +0x148
-	char pad_0x14c[0x3a0 - 0x14c];
-	cURL baseURL;                              // +0x3a0
-	char pad_0x460[4];
-	int32_t documentState;                     // +0x464
-};
-typedef char check_view[offsetof(cGZWinHTML, view) == 0x148 ? 1 : -1];
-typedef char check_baseURL[offsetof(cGZWinHTML, baseURL) == 0x3a0 ? 1 : -1];
-typedef char check_documentState[offsetof(cGZWinHTML, documentState) == 0x464 ? 1 : -1];
-
-enum { kGZMSG_HTMLDocumentStateChanged = 0xE4A85D8F };
 enum { kMSG_DocumentAnswer = 0x75758483 };
 
 #pragma code_seg(".text$008FBFE5")
@@ -66,20 +16,21 @@ bool cGZWinHTML::DoMessage(cIGZMessage2 *message)
 {
 	if (message->GetType() == kMSG_DocumentAnswer)
 	{
-		bool hasDocument = message->HasDocument() != 0;
-		message->vfn_0x28();
-		cDocumentData *data = message->GetData();
+		cIGZMessage2Standard *standard = static_cast<cIGZMessage2Standard *>(message);
+		bool hasDocument = standard->GetData2() != 0;
+		standard->GetVoid1();
+		cDocumentData *data = static_cast<cDocumentData *>(standard->GetVoid3());
 		if (hasDocument)
 		{
-			if (documentState == 1)
+			if (documentState == kLoading)
 			{
-				if (data->text.size() == 0 || LoadDocument(data->text, baseURL.ToString()))
+				if (data->text.size() == 0 || InternalSetDocument(data->text, newURL.GetFullURL()))
 				{
-					documentState = 2;
+					documentState = kLoaded;
 					cGZMessage msg;
 					msg.data2 = documentState;
 					msg.data3 = 1;
-					msg.type = kGZMSG_HTMLDocumentStateChanged;
+					msg.type = kMessageStateChanged;
 					msg.data1 = reinterpret_cast<uint32_t>(static_cast<cIGZWin *>(this));
 					SendMsg(notificationTarget, msg);
 					InvalidateSelf();
@@ -89,16 +40,16 @@ bool cGZWinHTML::DoMessage(cIGZMessage2 *message)
 		}
 		else
 		{
-			if (documentState == 1)
+			if (documentState == kLoading)
 			{
-				if (view)
-					documentState = 2;
+				if (document)
+					documentState = kLoaded;
 				else
-					documentState = 0;
+					documentState = kNotLoaded;
 				cGZMessage msg;
 				msg.data2 = documentState;
 				msg.data3 = 1;
-				msg.type = kGZMSG_HTMLDocumentStateChanged;
+				msg.type = kMessageStateChanged;
 				msg.data1 = reinterpret_cast<uint32_t>(static_cast<cIGZWin *>(this));
 				SendMsg(notificationTarget, msg);
 				InvalidateSelf();

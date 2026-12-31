@@ -1,37 +1,25 @@
+#include "cS3DVector3.h"
 extern "C" double __cdecl sin(double);
 extern "C" double __cdecl cos(double);
 #pragma intrinsic(sin, cos)
-struct cS3DVector3_007FC4B0
-{
-	float x, y, z;
-	cS3DVector3_007FC4B0() {}
-	cS3DVector3_007FC4B0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_007FC4B0(const cS3DVector3_007FC4B0 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_007FC4B0 &operator=(const cS3DVector3_007FC4B0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_007FC4B0 operator-(const cS3DVector3_007FC4B0 &o) const { return cS3DVector3_007FC4B0(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3_007FC4B0 operator+(const cS3DVector3_007FC4B0 &o) const { return cS3DVector3_007FC4B0(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3_007FC4B0 operator*(float s) const { return cS3DVector3_007FC4B0(x * s, y * s, z * s); }
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
-};
 // codegen-only: __forceinline on the methods below, each group tested as plain inline: calls are left in SetRotation, the binary has none
 struct Matrix3_007FC4B0
 {
-	cS3DVector3_007FC4B0 rows[3];
-	cS3DVector3_007FC4B0 Column_007FC4B0(int i) const { return cS3DVector3_007FC4B0(rows[0][i], rows[1][i], rows[2][i]); }
-	void SetColumn_007FC4B0(int i, const cS3DVector3_007FC4B0 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
+	cS3DVector3 rows[3];
+	cS3DVector3 Column_007FC4B0(int i) const { return cS3DVector3(rows[0][i], rows[1][i], rows[2][i]); }
+	void SetColumn_007FC4B0(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
 	void SetIdentity()
 	{
-		SetColumn_007FC4B0(0, cS3DVector3_007FC4B0(1.0f, 0.0f, 0.0f));
-		SetColumn_007FC4B0(1, cS3DVector3_007FC4B0(0.0f, 1.0f, 0.0f));
-		SetColumn_007FC4B0(2, cS3DVector3_007FC4B0(0.0f, 0.0f, 1.0f));
+		SetColumn_007FC4B0(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+		SetColumn_007FC4B0(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+		SetColumn_007FC4B0(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
 	__forceinline void RotateX(float angle)
 	{
 		float c = (float)cos(angle);
 		float s = (float)sin(angle);
-		cS3DVector3_007FC4B0 up = Column_007FC4B0(1);
-		cS3DVector3_007FC4B0 front = Column_007FC4B0(2);
+		cS3DVector3 up = Column_007FC4B0(1);
+		cS3DVector3 front = Column_007FC4B0(2);
 		SetColumn_007FC4B0(1, up * c + front * s);
 		SetColumn_007FC4B0(2, up * -s + front * c);
 	}
@@ -39,8 +27,8 @@ struct Matrix3_007FC4B0
 	{
 		float c = (float)cos(angle);
 		float s = (float)sin(angle);
-		cS3DVector3_007FC4B0 side = Column_007FC4B0(0);
-		cS3DVector3_007FC4B0 front = Column_007FC4B0(2);
+		cS3DVector3 side = Column_007FC4B0(0);
+		cS3DVector3 front = Column_007FC4B0(2);
 		SetColumn_007FC4B0(0, side * c - front * s);
 		SetColumn_007FC4B0(2, side * s + front * c);
 	}
@@ -48,8 +36,8 @@ struct Matrix3_007FC4B0
 	{
 		float c = (float)cos(angle);
 		float s = (float)sin(angle);
-		cS3DVector3_007FC4B0 side = Column_007FC4B0(0);
-		cS3DVector3_007FC4B0 up = Column_007FC4B0(1);
+		cS3DVector3 side = Column_007FC4B0(0);
+		cS3DVector3 up = Column_007FC4B0(1);
 		SetColumn_007FC4B0(0, side * c + up * s);
 		SetColumn_007FC4B0(1, side * -s + up * c);
 	}
@@ -69,7 +57,7 @@ struct cS3DTransform_007FC4B0
 	unsigned char serial;     // +0x0, change counter
 	unsigned char flags;      // +0x1: 1 = moved, 2 = scaled, 4 = rotated
 	Matrix3_007FC4B0 rotation;         // +0x4
-	cS3DVector3_007FC4B0 position;     // +0x28
+	cS3DVector3 position;     // +0x28
 	float scale;              // +0x34
 	__forceinline void ClearRotation()
 	{

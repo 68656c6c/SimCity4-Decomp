@@ -1,6 +1,7 @@
 #include "cS3DMatrix3.h"
 #include "cS3DBox3.h"
 #include "cS3DModelInstanceBase.h"
+#include "cS3DTransform.h"
 
 template <class T> inline void Swap(T &a, T &b) { T t = a; a = b; b = t; }
 
@@ -10,23 +11,7 @@ inline void Transpose(cS3DMatrix3 &matrix)
 	Swap(matrix.rows[0][2], matrix.rows[2][0]);
 	Swap(matrix.rows[1][2], matrix.rows[2][1]);
 }
-struct cS3DTransform_00654340
-{
-	enum { kHasPosition = 1, kHasScale = 2, kHasRotation = 4 };
-	unsigned char changeCount;
-	unsigned char flags;
-	cS3DMatrix3 rotation; // +0x04
-	cS3DVector3 position; // +0x28
-	float scale;          // +0x34
-	// codegen-only: __forceinline because the plain copy constructor stays a call (0.892), the original expands it here
-	__forceinline cS3DTransform_00654340(const cS3DTransform_00654340 &o)
-		: rotation(o.rotation), position(o.position), scale(o.scale)
-	{
-		flags = o.flags; // the binary copies it after the scale
-		changeCount = o.changeCount;
-	}
-};
-void TransformBox_00654340(const cS3DTransform_00654340 *transform, cS3DBox3 *box); // 0x7F8170
+void TransformBox_00654340(const cS3DTransform *transform, cS3DBox3 *box); // 0x7F8170
 
 class cSC4UndergroundConnectionOccupantBase_00654340
 {
@@ -44,21 +29,21 @@ public:
 	cSC4UndergroundConnectionOccupant_00654340();
 	virtual void GetBoundingBox(cS3DBox3 *box);
 
-	cS3DTransform_00654340 transform;   // +0x198
+	cS3DTransform transform;   // +0x198
 	char pad_0x1d0[0x78];
 };
 #pragma code_seg(".text$00654340")
 void cSC4UndergroundConnectionOccupant_00654340::GetBoundingBox(cS3DBox3 *box)
 {
 	GetBoundingBox_00654340(&box->min, &box->max);
-	cS3DTransform_00654340 toLocal_00654340(transform);
+	cS3DTransform toLocal_00654340(transform);
 	toLocal_00654340.position = -toLocal_00654340.position;
-	if (toLocal_00654340.flags & cS3DTransform_00654340::kHasRotation)
+	if (toLocal_00654340.changeFlags & cS3DTransform::kRotated)
 	{
 		Transpose(toLocal_00654340.rotation);
 		toLocal_00654340.position = toLocal_00654340.rotation * toLocal_00654340.position;
 	}
-	if (toLocal_00654340.flags & cS3DTransform_00654340::kHasScale)
+	if (toLocal_00654340.changeFlags & cS3DTransform::kScaled)
 	{
 		toLocal_00654340.scale = 1.0f / toLocal_00654340.scale;
 		toLocal_00654340.position *= toLocal_00654340.scale;

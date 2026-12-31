@@ -3,20 +3,12 @@
 #include <vector>
 #include "cS3DMatrix3.h"
 #include "cS3DVector2.h"
+#include "cS3DTransform.h"
 
 extern float DAT_00b22d40_005908A0;                                     // fill value of an unset vector component
 
-struct cS3DTransform_005908A0
-{
-	unsigned char changeCount;
-	unsigned char flags;                                        // 0 while it is the identity
-	cS3DMatrix3 rotation;                                       // +0x04
-	cS3DVector3 position;                                       // +0x28
-	float scale;                                                // +0x34
-
-	// codegen-only: expanded in the original, the plain form stays a call here (0.482)
-	__forceinline cS3DVector3 TransformPoint(const cS3DVector3 &point) const { cS3DVector3 result(rotation * point); result *= scale; result += position; return result; }
-};
+__forceinline cS3DVector3 TransformPoint(const cS3DTransform &self, const cS3DVector3 &point)
+{ cS3DVector3 result(self.rotation * point); result *= self.scale; result += self.position; return result; }
 
 struct cSoundDesc_005908A0
 {
@@ -68,7 +60,7 @@ struct cSC4SequenceEffect_005908A0
 	char pad_0x00[0x20];
 	int descIndex;                                              // +0x20
 	char pad_0x24[0x34 - 0x24];
-	cS3DTransform_005908A0 transform;                                    // +0x34
+	cS3DTransform transform;                                    // +0x34
 	char pad_0x6c[0x94 - 0x6c];
 	cS3DVector3 position;                                       // +0x94
 	char pad_0xa0[0x144 - 0xa0];
@@ -100,7 +92,7 @@ private:
 void cSC4EffectsManager_005908A0::StartSequence(cSC4SequenceEffect_005908A0 *effect)
 {
 	const cSequenceDesc_005908A0 &desc = sequences[effect->descIndex];
-	cS3DVector3 position(effect->transform.TransformPoint(effect->GetPosition()));
+	cS3DVector3 position(TransformPoint(effect->transform, effect->GetPosition()));
 	effect->soundID = 0;
 	for (std::vector<cSequenceEntry_005908A0>::const_iterator entry = desc.entries.begin(); entry != desc.entries.end(); ++entry)
 	{

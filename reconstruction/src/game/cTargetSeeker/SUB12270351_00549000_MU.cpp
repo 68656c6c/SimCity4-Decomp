@@ -11,6 +11,7 @@
 #include "cISC4OccupantFilter.h"
 #include "cISC4OccupantManager.h"
 #include "gzcom.h"
+#include "cS3DVector3.h"
 
 // cRZAutoRefCount.h with the old pointer copied after the test in operator=, as in the expansion at 0054956A.
 
@@ -56,20 +57,11 @@ extern const float DAT_00b0a05c_00549000;   // 1.0f
 extern float DAT_00b228f0_00549000;         // fill value of an unset vector component
 extern float DAT_00b21cdc_00549000;         // how far the unit looks for a target
 
-struct cS3DVector3
-{
-	float x, y, z;
-	cS3DVector3() : x(DAT_00b228f0_00549000), y(DAT_00b228f0_00549000), z(DAT_00b228f0_00549000) {}
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	// codegen-only: __forceinline here and below, cl calls the plain members in this large function
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
-	float Length() const { return (float)sqrt((double)(x * x + y * y + z * z)); }
-	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-	__forceinline void Normalize() { *this *= DAT_00b0a05c_00549000 / Length(); }
-};
+__forceinline float Length(const cS3DVector3 &vector)
+{ return (float)sqrt((double)(vector.x * vector.x + vector.y * vector.y + vector.z * vector.z)); }
+
+__forceinline void Normalize(cS3DVector3 &vector)
+{ vector *= DAT_00b0a05c_00549000 / Length(vector); }
 
 class cISC4ToxicOccupant_00549000 : public cIGZUnknown       // interface 0xabf98cb3
 {
@@ -155,8 +147,8 @@ bool cTargetSeeker_00549000::FindTarget(const cS3DVector3 *position)
 		return true;
 
 	cRZAutoRefCount<cISC4Occupant> best;
-	cS3DVector3 from;
-	cS3DVector3 occupantPosition;
+	cS3DVector3 from(DAT_00b228f0_00549000);
+	cS3DVector3 occupantPosition(DAT_00b228f0_00549000);
 	cOccupantList_00549000 occupants;
 	float bestDistance = 3.4028235e38f;
 	float range = DAT_00b21cdc_00549000;
@@ -166,14 +158,14 @@ bool cTargetSeeker_00549000::FindTarget(const cS3DVector3 *position)
 		GetPosition(from);
 	// used by both searches, one variable each
 	cOccupantList_00549000::iterator it;
-	cS3DVector3 offset;
-	cS3DVector3 direction;
+	cS3DVector3 offset(DAT_00b228f0_00549000);
+	cS3DVector3 direction(DAT_00b228f0_00549000);
 	float distance;
 	cS3DVector3 low(from.x - range, -3.4028235e38f, from.z - range);
 	cS3DVector3 high(from.x + range, 3.4028235e38f, from.z + range);
-	cS3DVector3 view;
+	cS3DVector3 view(DAT_00b228f0_00549000);
 	view = camera->GetPosition() - from;
-	view.Normalize();
+	Normalize(view);
 	cRZAutoRefCount<cISC4FireOccupant> automaton;
 	cRZAutoRefCount<cISC4ToxicOccupant_00549000> building;
 	cRZAutoRefCount<cISC4OccupantManager> manager_00549000(DAT_00b43cec_00549000->GetOccupantManager());
@@ -189,13 +181,13 @@ bool cTargetSeeker_00549000::FindTarget(const cS3DVector3 *position)
 			automaton = 0;
 			if (active)
 			{
-				occupant->GetPosition(reinterpret_cast<cS3DVector3 *>(&occupantPosition));
+				occupant->GetPosition(&occupantPosition);
 				offset = occupantPosition - from;
-				distance = offset.Length();
+				distance = Length(offset);
 				if (distance < bestDistance)
 				{
 					direction = offset;
-					direction.Normalize();
+					Normalize(direction);
 					if (ordered || view.Dot(direction) > 0.0f)
 					{
 						found = true;
@@ -218,13 +210,13 @@ bool cTargetSeeker_00549000::FindTarget(const cS3DVector3 *position)
 			building = 0;
 			if (active)
 			{
-				occupant->GetPosition(reinterpret_cast<cS3DVector3 *>(&occupantPosition));
+				occupant->GetPosition(&occupantPosition);
 				offset = occupantPosition - from;
-				distance = offset.Length();
+				distance = Length(offset);
 				if (distance < bestDistance)
 				{
 					direction = offset;
-					direction.Normalize();
+					Normalize(direction);
 					if (ordered || view.Dot(direction) > 0.0f)
 					{
 						found = true;

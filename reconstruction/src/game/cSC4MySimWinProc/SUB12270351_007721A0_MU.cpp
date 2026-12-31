@@ -7,6 +7,7 @@
 // cSC4MySimWinProc_007721A0::DoMessage(cIGZMessage2 *): the message target half of the My Sim window.
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZWinProc.h"
 
 class cIGZWin;
 struct cGZMessage
@@ -28,16 +29,7 @@ public:
 	virtual cIGZWin *GetMainWindow();   // 0x0c
 };
 
-class cIGZWinProc_007721A0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool DoWinProcMessage_007721A0(cIGZWin *win, cGZMessage &message);   // 0x0c
-};
-
-class cSC4MySimWinProc_007721A0 : public cIGZWinProc_007721A0, public cIGZMessageTarget2
+class cSC4MySimWinProc_007721A0 : public cIGZWinProc, public cIGZMessageTarget2
 {
 public:
 	virtual bool DoMessage(cIGZMessage2 *message);
@@ -116,10 +108,10 @@ bool cSC4MySimWinProc_007721A0::DoMessage(cIGZMessage2 *message)
 		updateBodyTextCtrl_007721A0();
 		break;
 	case 0xac08746e:
-		DoWinProcMessage_007721A0(mainWindow->GetMainWindow(), cGZMessage(3, 0x287259f6, 0x2bbaaa68, 0));
+		DoWinProcMessage(mainWindow->GetMainWindow(), cGZMessage(3, 0x287259f6, 0x2bbaaa68, 0));
 		break;
 	case 0xac08746f:
-		DoWinProcMessage_007721A0(mainWindow->GetMainWindow(), cGZMessage(3, 0x287259f6, 0xebbaaa70, 0));
+		DoWinProcMessage(mainWindow->GetMainWindow(), cGZMessage(3, 0x287259f6, 0xebbaaa70, 0));
 		break;
 	}
 	return true;

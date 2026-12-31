@@ -1,6 +1,6 @@
 #ifndef SC4_CGZWINF2_H
 #define SC4_CGZWINF2_H
-// cGZWinF2 (name inferred): the list and tree window.
+// cGZWinF2: the tree window. The name is ours; the original is cGZWinTreeView (names/in_use.tsv: 0x009CFA42, 0x009CFCE8, 0x009CFF09, 0x009D006C).
 #include <math.h>
 #include <list>
 #include <vector>
@@ -290,6 +290,8 @@ public:
 	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
 	virtual bool GZOnMouseWheel(int32_t x, int32_t z, uint32_t flags, int32_t delta);
 
+	void SelfDestroy();   // 0x009CFA1D
+	__forceinline void ApplyFlags(uint32_t newFlags) { dirty = true; flags = newFlags; InvalidateSelfAndParents(); }   // our name; expanded at 0x009CFA64
 	cItemF2 *FindItem(int32_t id);   // 0x009D1EE1
 	void Layout354F();   // 0x009D354F
 	cItemF2 *ItemAtPoint(int32_t x, int32_t y);   // 0x009D0626
@@ -340,8 +342,7 @@ protected:
 	uint32_t pos158, pad15C;
 	uint32_t limit160, pad164, base168;
 	int32_t pair16Ca, pair16Cb;     // +0x16C
-	uint32_t f174, f178, f17C;
-	int32_t int180;                 // +0x180
+	uint32_t defaultColors[4];       // +0x174: GetArr and SetArr, the last also GetInt180; Setup0888 replaces 0xDEADBEEF
 	cRZRect rect184;                // +0x184
 	cRZRect rect194;                // +0x194
 	cLIText emptyText;              // +0x1A4

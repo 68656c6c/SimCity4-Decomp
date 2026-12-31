@@ -1,7 +1,7 @@
 #ifndef SC4_CIGZLANGUAGEUTILITY_H
 #define SC4_CIGZLANGUAGEUTILITY_H
 // cIGZLanguageUtility: 30 slots. Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
-// The result of slots 25, 26 is not the one of gzcom-dll: the program returns something else, or nothing.
+// The result of slots 20, 21 (void), 25, 26 and 28 (32 bits, 0x00925991 and 0x009259B8) is not the one of gzcom-dll: the program returns something else, or nothing.
 #include "gzcom.h"
 
 class cIGZString;
@@ -26,15 +26,15 @@ public:
 	virtual bool MakeFormattedMoneyString(double value, cIGZString &outString, const cIGZString &format, const cIGZString *currencySymbol) = 0;
 	virtual bool MakeNumberString(int64_t value, cIGZString &outString) = 0;
 	virtual bool MakeFormattedNumberString(double value, cIGZString &outString, const cIGZString &format) = 0;
-	virtual bool ConvertToLowerCase(const cIGZString &source, cIGZString &dest) = 0;   // slot 20
-	virtual bool ConvertToUpperCase(const cIGZString &source, cIGZString &dest) = 0;
+	virtual void ConvertToLowerCase(const cIGZString &source, cIGZString &dest) = 0;   // slot 20
+	virtual void ConvertToUpperCase(const cIGZString &source, cIGZString &dest) = 0;
 	virtual int32_t CompareStrings(const cIGZString &s1, const cIGZString &s2, bool caseSensitive) = 0;
 	virtual int32_t GetCharacterSetFromLanguage() = 0;
 	virtual bool DoesLanguageUseCharacterSet(int32_t charSet) = 0;
 	virtual uint8_t GetLanguageRoadDrivingSide() = 0;
-	virtual uint8_t GetMeasurementSystem() = 0;
+	virtual uint32_t GetMeasurementSystem() = 0;
 	virtual bool AreFirstAndLastNamesReversed() = 0;
-	virtual bool DoesLanguageUseInputMethodEditing() = 0;
+	virtual uint32_t DoesLanguageUseInputMethodEditing() = 0;
 	virtual bool DoesLanguageUseMultiByteCharacters() = 0;
 };
 

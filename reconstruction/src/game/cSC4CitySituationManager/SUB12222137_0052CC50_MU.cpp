@@ -9,8 +9,12 @@
 #include "cRZString.h"
 #include "cRZVariant.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZWinHTML.h"
 #include "cIGZWinProc.h"
+#include "cRZSize.h"
 #include "cSLString.h"
+#include "cIGZFontService.h"
+#include "cIGZFont.h"
 
 class cIGZWin : public cIGZUnknown
 {
@@ -52,38 +56,7 @@ public:
 	virtual void vfn_0x1b8_0052CC50(); virtual void vfn_0x1bc_0052CC50(); virtual void vfn_0x1c0_0052CC50(); virtual void vfn_0x1c4_0052CC50();
 	virtual void SetParam(uint32_t id, cRZVariant *value);    // +0x1C8
 };
-// Not cRZPoint: a point with a constructor changes the bytes of SetupDialog (0052CC50).
-struct cTextExtent_0052CC50 { int x, y; };
-class cIGZWinText_0052CC50 : public cIGZUnknown                           // iid 0x4A11FD4A
-{
-public:
-	virtual cIGZWin *AsIGZWin();                                 // +0x0C
-	virtual void vfn_0x10_0052CC50(); virtual void vfn_0x14_0052CC50(); virtual void vfn_0x18_0052CC50(); virtual void vfn_0x1c_0052CC50(); virtual void vfn_0x20();
-	virtual void vfn_0x24_0052CC50();
-	virtual void GetTextExtent(cTextExtent_0052CC50 &extent);                // +0x28
-	virtual void vfn_0x2c_0052CC50(); virtual void vfn_0x30_0052CC50(); virtual void vfn_0x34_0052CC50(); virtual void vfn_0x38_0052CC50(); virtual void vfn_0x3c_0052CC50();
-	virtual void vfn_0x40_0052CC50(); virtual void vfn_0x44_0052CC50(); virtual void vfn_0x48_0052CC50(); virtual void vfn_0x4c_0052CC50(); virtual void vfn_0x50_0052CC50();
-	virtual void vfn_0x54_0052CC50();
-	virtual void SetHTMLText(const std::string &text, const cIGZString &baseURL);   // +0x58
-	virtual void vfn_0x5c_0052CC50(); virtual void vfn_0x60_0052CC50(); virtual void vfn_0x64_0052CC50(); virtual void vfn_0x68_0052CC50(); virtual void vfn_0x6c_0052CC50();
-	virtual void SetTextFlag(int flag);                          // +0x70
-};
-class cIGZFontStyle_0052CC50 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0052CC50(); virtual void vfn_0x10_0052CC50();
-	virtual void GetFaceName(cIGZString &name);                  // +0x14
-	virtual bool GetStyleFlag(int flag);                         // +0x18
-	virtual void vfn_0x1c_0052CC50(); virtual void vfn_0x20(); virtual void vfn_0x24_0052CC50();
-	virtual int GetPointSize();                                  // +0x28
-};
-class cIGZFontService_0052CC50 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0052CC50(); virtual void vfn_0x10_0052CC50();
-	virtual cIGZFontStyle_0052CC50 *GetFontStyle(uint32_t id);            // +0x14
-};
-cIGZFontService_0052CC50 *RZGetFontService_0052CC50();                             // 0x913C72
+cIGZFontService *RZGetFontService_0052CC50();                             // 0x913C72
 class cSC4SituationUIImageWinProc_0052CC50 : public cIGZWinProc
 {
 public:
@@ -231,12 +204,12 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 		return;
 	int mood = 3;
 	int advisor = 0;
-	cRZAutoRefCount<cIGZWinText_0052CC50> text;
+	cRZAutoRefCount<cIGZWinHTML> text;
 	if (dialog->GetChildAsRecursive(2, 0x4a11fd4a, text.AsPPVoid()))
 	{
 		cRZString html;
-		cIGZFontStyle_0052CC50 *titleStyle = RZGetFontService_0052CC50()->GetFontStyle(0x4a809914);
-		cIGZFontStyle_0052CC50 *bodyStyle = RZGetFontService_0052CC50()->GetFontStyle(0x4a809915);
+		cIGZFont *titleStyle = RZGetFontService_0052CC50()->SystemFont(0x4a809914);
+		cIGZFont *bodyStyle = RZGetFontService_0052CC50()->SystemFont(0x4a809915);
 		cRZString titleFace_0052CC50("Arta");
 		cRZString bodyFace_0052CC50("Arta");
 		bool titleBold = false;
@@ -245,19 +218,19 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 		uint32_t bodySize = 3;
 		if (titleStyle)
 		{
-			titleStyle->GetFaceName(titleFace_0052CC50);
-			titleBold = titleStyle->GetStyleFlag(1);
-			titleSize = static_cast<uint32_t>(titleStyle->GetPointSize() * 4 + 8) / 18;
+			titleStyle->GetName(titleFace_0052CC50);
+			titleBold = titleStyle->GetStyle(1);
+			titleSize = static_cast<uint32_t>(titleStyle->GetSize() * 4 + 8) / 18;
 		}
 		if (bodyStyle)
 		{
-			bodyStyle->GetFaceName(bodyFace_0052CC50);
-			bodyBold = bodyStyle->GetStyleFlag(1);
-			bodySize = static_cast<uint32_t>(bodyStyle->GetPointSize() * 4 + 8) / 18;
+			bodyStyle->GetName(bodyFace_0052CC50);
+			bodyBold = bodyStyle->GetStyle(1);
+			bodySize = static_cast<uint32_t>(bodyStyle->GetSize() * 4 + 8) / 18;
 		}
 		uint8_t fillRed, fillGreen, fillBlue;
 		text->AsIGZWin()->GetFillColor(fillRed, fillGreen, fillBlue);
-		text->SetTextFlag(0x40);
+		text->ClearFlag(0x40);
 		cRZString title;
 		cRZString body;
 		float time = 0.0f;
@@ -373,14 +346,14 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 			0x39, 0x44, 0x72, fillRed, fillGreen, fillBlue, 0, 0, 0xff,
 			titleFace_0052CC50.ToChar(), titleSize, titleBold ? "<B>" : "", title.ToChar(), titleBold ? "</B>" : "",
 			bodyFace_0052CC50.ToChar(), bodySize, bodyBold ? "<B>" : "", body.ToChar(), bodyBold ? "</B>" : "");
-		text->SetHTMLText(html, cRZString("sc4://"));
-		cTextExtent_0052CC50 extent;
-		text->GetTextExtent(extent);
-		extent.y += 20;
+		text->SetDocument(html, cRZString("sc4://"));
+		cRZSize extent;
+		text->GetDocumentSize(extent);
+		extent.height += 20;
 		cRZRect area = text->AsIGZWin()->GetArea();
-		if (extent.y > area.Height())
+		if (extent.height > area.Height())
 		{
-			int growth = extent.y - area.Height();
+			int growth = extent.height - area.Height();
 			if (dialog->GetH() + growth > 450)
 				growth = 450 - dialog->GetH();
 			dialog->SetSize(dialog->GetW(), dialog->GetH() + growth);

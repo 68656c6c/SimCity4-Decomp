@@ -1,115 +1,13 @@
 // flags: o1
-// A window over the framework's base class cGZWin (cGZWin.h) and its interface cIGZWin.
-#include <stddef.h>
-#include <time.h>
-#include <stdlib.h>
-#include <list>
-#include <map>
-#include <string>
-#include <algorithm>
+// The message box; class and members in cGZWinMsgBox.h.
 #include "gzcom.h"
-#include "cRZAutoRefCount.h"
-#include "cRZUnknown.h"
-#include "cRZRect.h"
-#include "cGZWin.h"
-#include "cIGZBuffer.h"
-#include "cIGZCursor.h"
+#include "cGZWinMsgBox.h"
 #include "cIGZDrawContext.h"
-#include "cIGZDrawSystem.h"
-#include "cIGZGraphicSystem.h"
-#include "cIGZWinCtrlMgr.h"
-#include "cIGZWinKeyAccelerator.h"
-#include "cIGZWinMgr.h"
-#include "models/RZSysServPtr.h"
-#include "cMsgStr.h"
 
-typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
-typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-#pragma warning(disable: 4716)
-// ---- cGZWinMsgBox_009CD92E (Mac name; interface id 0x57C at +0xDC): a modal message
-// box window on cGZWinY_009CD92E (0xAE2398, the keyboard-post base at +0xD8, whose
-// members are defined elsewhere). Vtables 0xAE2648 (window), 0xAE2638 (cIGZWinY_009CD92E),
-// 0xAE2604 (cIGZWinMsgBox_009CD92E).
-class cIGZWinY_009CD92E : public cIGZUnknown
-{
-public:
-	virtual void Post_009CD92E(uint32_t data) = 0;   // slot 3
-};
-
-class cGZWinY_009CD92E : public cGZWin, public cIGZWinY_009CD92E
-{
-public:
-	cGZWinY_009CD92E();   // 0x009CDB5A
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);   // 0x009DA629
-	virtual uint32_t AddRef();   // 0x008FB729
-	virtual uint32_t Release();   // 0x008FB72E
-	virtual bool GZOnCharacter(uint8_t character);   // 0x0091559A
-	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);   // 0x009DA676
-	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);   // 0x0092B33A
-	virtual ~cGZWinY_009CD92E();   // 0x009DA656
-	virtual void Post_009CD92E(uint32_t data);   // 0x009DA6C5
-};
-
-void __cdecl MsgDrawFrame_009CD92E(cIGZDrawContext *draw, const cRZRect *rect, uint32_t a, uint32_t b);   // 0x008D9470
-
-class cIGZWinMsgBox_009CD92E : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // 3
-	virtual bool CreateDlgText_009CD92E(cIGZString *text, uint32_t flags) = 0;   // 4
-	virtual bool CreateDlgTitle_009CD92E(cIGZString *text, cIGZString *caption, uint32_t flags) = 0;   // 5
-	virtual bool DestroyDlg_009CD92E() = 0;   // 6
-	virtual void SetTitleFillRGB_009CD92E(uint8_t red, uint8_t green, uint8_t blue) = 0;   // 7
-	virtual void SetTitleFill_009CD92E(uint32_t color) = 0;   // 8
-	virtual cIGZWin *GetDefaultButton_009CD92E() = 0;   // 9
-	virtual cIGZWin *GetCancelButton_009CD92E() = 0;   // 10
-	virtual cIGZWin *GetTitleText_009CD92E() = 0;   // 11
-	virtual cIGZWin *GetMessageText_009CD92E() = 0;   // 12
-};
-
-class cGZWinMsgBox_009CD92E : public cGZWinY_009CD92E, public cIGZWinMsgBox_009CD92E
-{
-public:
-	cGZWinMsgBox_009CD92E();   // 0x009CDBA5
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool GZPaint();
-	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnCommand(uint32_t command, uint32_t data);
-	virtual ~cGZWinMsgBox_009CD92E();
-	virtual cIGZWin *AsIGZWin();
-	virtual bool CreateDlgText_009CD92E(cIGZString *text, uint32_t flags);
-	virtual bool CreateDlgTitle_009CD92E(cIGZString *text, cIGZString *caption, uint32_t flags);
-	virtual bool DestroyDlg_009CD92E();
-	virtual void SetTitleFillRGB_009CD92E(uint8_t red, uint8_t green, uint8_t blue);
-	virtual void SetTitleFill_009CD92E(uint32_t color);
-	virtual cIGZWin *GetDefaultButton_009CD92E();   // 0x009D8564
-	virtual cIGZWin *GetCancelButton_009CD92E();   // 0x009D858F
-	virtual cIGZWin *GetTitleText_009CD92E();
-	virtual cIGZWin *GetMessageText_009CD92E();
-
-protected:
-	cMsgStr text;                // +0xE0
-	uint32_t style;              // +0xF4
-	uint32_t titleFill;          // +0xF8
-	cIGZUnknown *defaultButton;  // +0xFC
-	cIGZUnknown *cancelButton;   // +0x100
-	cIGZWin *titleText;          // +0x104
-	cIGZWin *messageText;        // +0x108
-	cIGZBuffer *image;         // +0x10C
-	uint32_t frameA;             // +0x110
-	uint32_t frameB;             // +0x114
-};
+void RZDrawBevel(cIGZDrawContext *draw, const cRZRect *rect, uint32_t colorA, uint32_t colorB);   // 0x008D9470
 
 #pragma code_seg(".text$009CD92E")
-bool cGZWinMsgBox_009CD92E::GZPaint()
+bool cGZWinMsgBox::GZPaint()
 {
 	if (image)
 		member6C->BltTiled(image, *image->GetBufferArea(), rect24, 0, 0);
@@ -118,7 +16,7 @@ bool cGZWinMsgBox_009CD92E::GZPaint()
 		member6C->SetColor(GetFillColorRGB());
 		member6C->Fill(rect24);
 	}
-	MsgDrawFrame_009CD92E(member6C, &rect24, frameA, frameB);
+	RZDrawBevel(member6C, &rect24, frameA, frameB);
 	return true;
 }
 #pragma code_seg()

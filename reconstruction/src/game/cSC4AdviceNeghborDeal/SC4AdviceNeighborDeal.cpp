@@ -7,94 +7,17 @@
 #include <string.h>
 #include <vector>
 #include "gzcom.h"
-#include "cRZUnknown.h"
-#include "cRZAutoRefCount.h"
 #include "cRZString.h"
 #include "cIGZIStream.h"
 #include "cIGZOStream.h"
-#include "cIGZSerializable.h"
-#include "cISC4Advice.h"
-#include "cISC4AdviceSubject.h"
 #include "cSLString.h"
+#include "cSC4Advice.h"
 
 // gAdviceCounter: 0x00B207C4
 
 // text reference: a cRZString plus a three-word key (class derived from cRZString,
 // vtable 0x00A812F8; constructor at 0x00417A30)
-struct sTextKey
-{
-	int32_t a, b, c;
-	sTextKey() : a(0), b(0), c(0) {}
-};
 
-// interface cISC4Advice (0x8A09F5F5), method order as in the vtable at 0x00A808B8
-class cSC4Advice : public cISC4Advice, public cRZUnknown, public cIGZSerializable
-{
-public:
-	cSC4Advice();                    // 0x004085D0
-	virtual ~cSC4Advice();           // 0x00408750
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef() { return cRZUnknown::AddRef(); }
-	virtual uint32_t Release() { return cRZUnknown::Release(); }
-
-	virtual bool Init(int32_t id);
-	virtual bool Shutdown();
-	virtual bool Clone(cISC4Advice **out);
-	virtual int32_t GetMood();
-	virtual int32_t GetPriority();
-	virtual bool GetTrigger();
-	virtual char *GetTriggerString();
-	virtual uint32_t GetGUID();
-	virtual int32_t GetAdvisorID();
-	virtual void SetAdvisorID(int32_t id);
-	virtual int32_t GetSessionID();
-	virtual bool SetFlags(int32_t flags, bool on);
-	virtual bool CheckFlags(int32_t flags);
-	virtual int32_t GetFrequencyInDays();
-	virtual int32_t GetTimeOutInDays();
-	virtual char *GetTextTitle();
-	virtual int32_t GetTextTitleGUID();
-	virtual char *GetTextMessage();
-	virtual int32_t GetTextMessageGUID();
-	virtual bool DoLink(const cIGZString &name);
-	virtual void *NotifyGlobalEffectTriggerChanged();
-	virtual bool SetEventSubject(cISC4AdviceSubject *subject);
-	virtual cISC4AdviceSubject *GetEventSubject();
-	virtual int32_t GetEventID();
-	virtual int32_t GetCommandID();
-	virtual bool UpdateText();
-	virtual bool IsCurrent();
-	virtual bool refresh_text();
-
-	virtual bool Write(cIGZOStream &out);
-	virtual bool Read(cIGZIStream &in);
-	virtual uint32_t GetGZCLSID();
-
-	bool get_raw_trigger();          // 0x00408800
-
-protected:
-	std::vector<int> m10;
-	cRZString m1c;
-	cSLString mTitle;                 // +0x30
-	cSLString mMessage;               // +0x50
-	int32_t mFlags;                  // +0x70
-	int32_t mAdvisorID;              // +0x74
-	int32_t mPriority;               // +0x78
-	int32_t mFrequency;              // +0x7C
-	int32_t mTimeOut;                // +0x80
-	int32_t mMood;                   // +0x84
-	int32_t m88;
-	int32_t mGUID;                   // +0x8C
-	cRZString mTrigger;              // +0x90
-	bool mA4;
-	int32_t mEventID;                // +0xA8
-	cRZAutoRefCount<cISC4AdviceSubject> mSubject;   // +0xAC
-	int32_t mSessionID;              // +0xB0
-	int32_t mCommandID;              // +0xB4
-	int32_t mLuaRef;                 // +0xB8
-	std::list<int> mEffects;         // +0xBC
-};
 
 // ---- cSC4AdviceNeghborDeal (Mac name, sic): advice with a neighbor-deal type; vtable 0xA83BE8
 class cSC4AdviceNeghborDeal : public cSC4Advice

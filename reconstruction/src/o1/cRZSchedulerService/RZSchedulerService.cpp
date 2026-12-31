@@ -28,8 +28,8 @@ public:
 	virtual uint32_t Release();
 	virtual uint32_t Schedule(TimerFunc func, void *arg, uint32_t interval, bool oneShot, bool fixedRate);
 	virtual bool Cancel(uint32_t id);
-	virtual uint32_t Pause();
-	virtual uint32_t Resume();
+	virtual uint32_t SetPriority(int32_t priority);
+	virtual uint32_t GetPriority();
 	virtual uint32_t GetThreadId();
 	virtual uint32_t Run(void *param);
 

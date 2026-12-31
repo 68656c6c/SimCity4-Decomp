@@ -15,66 +15,17 @@
 #include "cRZTimer.h"
 #include "cRZRandom.h"
 #include "cIGZCOM.h"
-#include "cBDDA72DDTriple.h"
-#include "cIBDDA72DDTarget.h"
+#include "cGZPersistResourceKey.h"
+#include "cI5B34F0AF.h"
+#include "cISndService.h"
+#include "cIDC1CF595.h"
+#include "cIBDDA72DDCell.h"
 
 #pragma intrinsic(memset)
 
 class cIDC1CF595;
 
-class cIService913C9E : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void Unused20() = 0;
-	virtual void Unused21() = 0;
-	virtual void Unused22() = 0;
-	virtual void Unused23() = 0;
-	virtual void Unused24() = 0;
-	virtual void Unused25() = 0;
-	virtual void Unused26() = 0;
-	virtual void Unused27() = 0;
-	virtual void Unused28() = 0;
-	virtual void Unused29() = 0;
-	virtual bool AddTarget(cIGZUnknown *target, uint32_t volume) = 0;   // +0x78
-	virtual bool RemoveTarget(cIGZUnknown *target) = 0;                   // +0x7C
-	virtual void Unused32() = 0;
-	virtual void Unused33() = 0;
-	virtual void Unused34() = 0;
-	virtual void Unused35() = 0;
-	virtual void Unused36() = 0;
-	virtual void Unused37() = 0;
-	virtual void Unused38() = 0;
-	virtual void Unused39() = 0;
-	virtual void Unused40() = 0;
-	virtual void Unused41() = 0;
-	virtual void Unused42() = 0;
-	virtual void Unused43() = 0;
-	virtual void Unused44() = 0;
-	virtual void Unused45() = 0;
-	virtual void Unused46() = 0;
-	virtual void Unused47() = 0;
-	virtual void Unused48() = 0;
-	virtual bool IsPaused() = 0;                                          // +0xC4
-};
-
-cIService913C9E *GetService913C9E();  // 0x00913C9E (the cached 0x23CECBA0 service)
+cISndService *GetService913C9E();  // 0x00913C9E (the cached 0x23CECBA0 service)
 
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
@@ -151,27 +102,6 @@ public:
 	virtual uint32_t GetWeight() = 0;                   // +0x38
 };
 
-// what a child's grid cells (and the playing list entries) implement
-class cIBDDA72DDCell : public cIGZUnknown
-{
-public:
-	virtual cIBDDA72DDInner *GetInner() = 0;           // +0x0C
-	virtual void Unused04() = 0;
-	virtual void Start() = 0;                           // +0x14
-	virtual void Update() = 0;                          // +0x18
-	virtual void Stop() = 0;                            // +0x1C
-	virtual void Unused08() = 0;
-	virtual void SetVolume(int32_t volume) = 0;     // +0x24
-	virtual bool Check() = 0;                           // +0x28
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void SetFlag(bool flag) = 0;                // +0x3C
-	virtual void SetValues(int32_t a, int32_t b, int32_t c) = 0;   // +0x40
-	virtual void SetRange(int32_t a, int32_t b) = 0;    // +0x44
-};
-
 class cIDDDA72F1 : public cIGZUnknown
 {
 public:
@@ -179,46 +109,7 @@ public:
 	virtual bool SetChildEnabled(uint32_t key, bool enabled) = 0;
 };
 
-class cIDC1CF595 : public cIGZUnknown
-{
-public:
-	virtual bool Unknown03(uint32_t) = 0;
-	virtual bool Init() = 0;
-	virtual bool LoadChild(const cIGZString &path, uint32_t key) = 0;
-	virtual cIGZUnknown *GetChild24(uint32_t key) = 0;
-	virtual bool Unknown07() = 0;
-	virtual bool Start() = 0;
-	virtual bool IsStarted() = 0;
-	virtual bool Stop() = 0;
-	virtual bool SetVolume(int32_t volume) = 0;
-	virtual bool Unknown12(uint32_t, uint32_t, bool flag) = 0;
-	virtual bool SetX(uint32_t value) = 0;
-	virtual bool SetY(uint32_t value) = 0;
-	virtual bool SetValue14C(uint32_t value) = 0;
-	virtual bool SetValue164(uint32_t value) = 0;
-	virtual bool Unknown17(uint32_t) = 0;
-	virtual uint32_t GetX() = 0;
-	virtual uint32_t GetY() = 0;
-	virtual uint32_t GetValue14C() = 0;
-	virtual bool SetFlag135(bool flag) = 0;
-	virtual int32_t GetFirstColumn() = 0;
-	virtual int32_t GetLastColumn() = 0;
-	virtual int32_t GetFirstRow() = 0;
-	virtual int32_t GetLastRow() = 0;
-	virtual cIBDDA72DDCell *GetCell(int32_t x, int32_t y, uint32_t) = 0;
-	virtual bool SetSeed(uint32_t seed) = 0;
-	virtual bool SetFlag60(bool flag) = 0;
-	virtual bool SetValuesD8(int32_t a, int32_t b) = 0;
-	virtual bool SetMode58(uint32_t mode) = 0;
-	virtual bool SetMode5C(uint32_t mode) = 0;
-	virtual bool SetGridFlag(uint32_t row, uint32_t col, bool flag) = 0;
-	virtual bool SetGridValues(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c) = 0;
-	virtual void SetTriple(const cBDDA72DDTriple &value) = 0;
-	virtual const cBDDA72DDTriple &GetTriple() = 0;
-	virtual void Unknown36(uint32_t) = 0;
-};
-
-class cClassBDDA72DD : public cIDDDA72F1, public cIDC1CF595, public cIBDDA72DDTarget
+class cClassBDDA72DD : public cIDDDA72F1, public cIDC1CF595, public cI5B34F0AF
 {
 public:
 	cClassBDDA72DD();
@@ -231,42 +122,42 @@ public:
 	virtual cIDC1CF595 *AsIDC1CF595();
 	virtual bool SetChildEnabled(uint32_t key, bool enabled);
 
-	virtual bool Unknown03(uint32_t);
+	virtual bool LoadFromId(const cGZPersistResourceKey &key);
 	virtual bool Init();
-	virtual bool LoadChild(const cIGZString &path, uint32_t key);
-	virtual cIGZUnknown *GetChild24(uint32_t key);
-	virtual bool Unknown07();
+	virtual bool Load(const cIGZString &path, uint32_t key);
+	virtual cIGZUnknown *GetData(uint32_t key);
+	virtual bool Shutdown();
 	virtual bool Start();
 	virtual bool IsStarted();
 	virtual bool Stop();
-	virtual bool SetVolume(int32_t volume);
-	virtual bool Unknown12(uint32_t, uint32_t, bool flag);
+	virtual bool SetVolume(uint32_t volume);
+	virtual bool FadeTo(uint32_t, int32_t, bool flag);
 	virtual bool SetX(uint32_t value);
 	virtual bool SetY(uint32_t value);
-	virtual bool SetValue14C(uint32_t value);
-	virtual bool SetValue164(uint32_t value);
-	virtual bool Unknown17(uint32_t);
+	virtual bool SetValue34(uint32_t value);
+	virtual bool SetValue4088(uint32_t value);
+	virtual bool SetValue24(uint32_t value);
 	virtual uint32_t GetX();
 	virtual uint32_t GetY();
-	virtual uint32_t GetValue14C();
-	virtual bool SetFlag135(bool flag);
+	virtual uint32_t GetValue34();
+	virtual bool SetFlag21(bool flag);
 	virtual int32_t GetFirstColumn();
 	virtual int32_t GetLastColumn();
 	virtual int32_t GetFirstRow();
 	virtual int32_t GetLastRow();
 	virtual cIBDDA72DDCell *GetCell(int32_t x, int32_t y, uint32_t);
 	virtual bool SetSeed(uint32_t seed);
-	virtual bool SetFlag60(bool flag);
-	virtual bool SetValuesD8(int32_t a, int32_t b);
-	virtual bool SetMode58(uint32_t mode);
-	virtual bool SetMode5C(uint32_t mode);
+	virtual bool SetFlag40BC(bool flag);
+	virtual bool SetValues40A4(int32_t a, int32_t b);
+	virtual bool SetMode40B4(uint32_t mode);
+	virtual bool SetMode40B8(uint32_t mode);
 	virtual bool SetGridFlag(uint32_t row, uint32_t col, bool flag);
 	virtual bool SetGridValues(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c);
-	virtual void SetTriple(const cBDDA72DDTriple &value);
-	virtual const cBDDA72DDTriple &GetTriple();
-	virtual void Unknown36(uint32_t);
+	virtual void SetTriple(const cGZPersistResourceKey &value);
+	virtual const cGZPersistResourceKey &GetTriple();
+	virtual void SetObject4140(cIGZUnknown *object);
 
-	virtual void OnTick(uint32_t);
+	virtual void Tick(uint32_t);
 
 	// introduced here (primary vtable slots 6-8)
 	virtual bool SetValue144(uint32_t value);
@@ -284,7 +175,7 @@ protected:
 
 	bool flag0C;                                   // +0x0C
 	int32_t refCount;                              // +0x10
-	cRZAutoRefCountW3<cIService913C9E> service;    // +0x14
+	cRZAutoRefCountW3<cISndService> service;    // +0x14
 	ChildMap children;                             // +0x18
 	Child24Map map24;                              // +0x24
 	std::map<uint32_t, bool> flags30;              // +0x30
@@ -313,7 +204,7 @@ protected:
 	uint32_t value130;                             // +0x130
 	bool started;                                  // +0x134
 	bool flag135;                                  // +0x135
-	int32_t volume;                              // +0x138
+	uint32_t volume;                             // +0x138
 	uint32_t y;                             // +0x13C
 	uint32_t x;                             // +0x140
 	uint32_t value144;                             // +0x144
@@ -332,7 +223,7 @@ protected:
 	uint32_t value174;                             // +0x174
 	uint32_t value178;                             // +0x178
 	bool flag17C;                                  // +0x17C
-	cBDDA72DDTriple triple;                        // +0x180
+	cGZPersistResourceKey triple;                        // +0x180
 	uint32_t pad18C;
 };
 
@@ -395,7 +286,7 @@ bool cClassBDDA72DD::QueryInterface(uint32_t iid, void **outPtr)
 }
 
 #pragma code_seg(".text$00948EBB")
-bool cClassBDDA72DD::Unknown12(uint32_t, uint32_t, bool flag)
+bool cClassBDDA72DD::FadeTo(uint32_t, int32_t, bool flag)
 {
 	flag17C = flag;
 	flag16D = true;
@@ -427,7 +318,7 @@ bool cClassBDDA72DD::SetGridValues(uint32_t row, uint32_t col, int32_t a, int32_
 }
 
 #pragma code_seg(".text$00948F38")
-bool cClassBDDA72DD::SetMode58(uint32_t mode)
+bool cClassBDDA72DD::SetMode40B4(uint32_t mode)
 {
 	if (mode >= 3)
 		return false;
@@ -436,7 +327,7 @@ bool cClassBDDA72DD::SetMode58(uint32_t mode)
 }
 
 #pragma code_seg(".text$00948F4D")
-bool cClassBDDA72DD::SetMode5C(uint32_t mode)
+bool cClassBDDA72DD::SetMode40B8(uint32_t mode)
 {
 	if (mode >= 3)
 		return false;
@@ -456,7 +347,7 @@ bool cClassBDDA72DD::Start()
 {
 	if (!started)
 	{
-		service->AddTarget(static_cast<cIBDDA72DDTarget *>(this), 0xFA);
+		service->AddTarget(static_cast<cI5B34F0AF *>(this), 0xFA);
 		timer.Reset();
 		timer.Restart();
 		lastTime = startTime = timer.GetElapsedTime();
@@ -470,14 +361,14 @@ bool cClassBDDA72DD::Stop()
 {
 	if (started)
 	{
-		service->RemoveTarget(static_cast<cIBDDA72DDTarget *>(this));
+		service->RemoveTarget(static_cast<cI5B34F0AF *>(this));
 		started = false;
 	}
 	return true;
 }
 
 #pragma code_seg(".text$00949222")
-bool cClassBDDA72DD::SetVolume(int32_t newVolume)
+bool cClassBDDA72DD::SetVolume(uint32_t newVolume)
 {
 	volume = newVolume;
 	for (CellList::iterator it = playing.begin(); it != playing.end(); ++it)
@@ -488,7 +379,7 @@ bool cClassBDDA72DD::SetVolume(int32_t newVolume)
 	return true;
 }
 
-// (Unknown07, 0x00949ADE "return true", and Unknown36, 0x00949B73, are code
+// (Shutdown, 0x00949ADE "return true", and SetObject4140, 0x00949B73, are code
 // the original shares with other classes; other sources define that code, so
 // both are only declared here)
 
@@ -499,21 +390,21 @@ bool cClassBDDA72DD::IsStarted()
 }
 
 #pragma code_seg(".text$00949AE8")
-bool cClassBDDA72DD::SetFlag135(bool flag)
+bool cClassBDDA72DD::SetFlag21(bool flag)
 {
 	flag135 = flag;
 	return true;
 }
 
 #pragma code_seg(".text$00949AF7")
-bool cClassBDDA72DD::SetFlag60(bool flag)
+bool cClassBDDA72DD::SetFlag40BC(bool flag)
 {
 	flag60 = flag;
 	return true;
 }
 
 #pragma code_seg(".text$00949B03")
-bool cClassBDDA72DD::SetValuesD8(int32_t a, int32_t b)
+bool cClassBDDA72DD::SetValues40A4(int32_t a, int32_t b)
 {
 	valueD8 = a;
 	valueDC = b;
@@ -534,7 +425,7 @@ uint32_t cClassBDDA72DD::GetValue144()
 }
 
 #pragma code_seg(".text$00949B40")
-uint32_t cClassBDDA72DD::GetValue14C()
+uint32_t cClassBDDA72DD::GetValue34()
 {
 	return value14C;
 }
@@ -552,13 +443,13 @@ cIBDDA72DDCell *cClassBDDA72DD::GetCell(int32_t, int32_t, uint32_t)
 }
 
 #pragma code_seg(".text$00949B4F")
-void cClassBDDA72DD::SetTriple(const cBDDA72DDTriple &value)
+void cClassBDDA72DD::SetTriple(const cGZPersistResourceKey &value)
 {
 	triple = value;
 }
 
 #pragma code_seg(".text$00949B6C")
-const cBDDA72DDTriple &cClassBDDA72DD::GetTriple()
+const cGZPersistResourceKey &cClassBDDA72DD::GetTriple()
 {
 	return triple;
 }
@@ -570,7 +461,7 @@ void cClassBDDA72DD::SetFlag16C(bool flag)
 }
 
 #pragma code_seg(".text$00949E8D")
-bool cClassBDDA72DD::SetValue164(uint32_t value)
+bool cClassBDDA72DD::SetValue4088(uint32_t value)
 {
 	value164 = value;
 	Recompute();
@@ -610,11 +501,11 @@ bool cClassBDDA72DD::SetX(uint32_t value)
 }
 
 #pragma code_seg(".text$0094A039")
-bool cClassBDDA72DD::SetValue14C(uint32_t value)
+bool cClassBDDA72DD::SetValue34(uint32_t value)
 {
 	value14C = value;
 	for (ChildMap::iterator it = children.begin(); it != children.end(); ++it)
-		(*it).second->SetValue14C(value);
+		(*it).second->SetValue34(value);
 	Recompute();
 	return true;
 }
@@ -660,7 +551,7 @@ bool cClassBDDA72DD::PickCell(cIBDDA72DDCell *cell)
 }
 
 #pragma code_seg(".text$00949348")
-cIGZUnknown *cClassBDDA72DD::GetChild24(uint32_t key)
+cIGZUnknown *cClassBDDA72DD::GetData(uint32_t key)
 {
 	for (Child24Map::iterator it = map24.begin(), end = map24.end(); it != end; ++it)
 	{
@@ -671,9 +562,9 @@ cIGZUnknown *cClassBDDA72DD::GetChild24(uint32_t key)
 }
 
 #pragma code_seg(".text$0094970D")
-void cClassBDDA72DD::OnTick(uint32_t)
+void cClassBDDA72DD::Tick(uint32_t)
 {
-	if (service && service->IsPaused())
+	if (service && service->GetFlag121())
 		return;
 
 	for (CellList::iterator it = playing.begin(); it != playing.end(); ++it)
@@ -728,21 +619,21 @@ void cClassBDDA72DD::OnTick(uint32_t)
 }
 
 #pragma code_seg(".text$00949C27")
-bool cClassBDDA72DD::LoadChild(const cIGZString &path, uint32_t key)
+bool cClassBDDA72DD::Load(const cIGZString &path, uint32_t key)
 {
 	cRZAutoRefCountW3<cIDC1CF595> child;
 	GZCOM()->GetClassObject(0x3C1CF59E, 0xDC1CF595, child.AsPPVoid());
 	if (child)
 	{
-		if (child->LoadChild(path, 0))
+		if (child->Load(path, 0))
 		{
 			children[key] = child;
-			map24[key] = child->GetChild24(0);
+			map24[key] = child->GetData(0);
 			SetChildEnabled(key, false);
 			child->SetVolume(volume);
 			child->SetY(y);
 			child->SetX(x);
-			child->SetValue14C(value14C);
+			child->SetValue34(value14C);
 			return true;
 		}
 	}
@@ -752,7 +643,7 @@ bool cClassBDDA72DD::LoadChild(const cIGZString &path, uint32_t key)
 #pragma code_seg(".text$00949D19")
 bool cClassBDDA72DD::Recompute()
 {
-	if (service && service->IsPaused())
+	if (service && service->GetFlag121())
 		return true;
 
 	cells.clear();
@@ -771,7 +662,7 @@ bool cClassBDDA72DD::Recompute()
 				cIDC1CF595 *child = (*it).second;
 				if (child)
 				{
-					child->GetChild24(0);
+					child->GetData(0);
 					int32_t firstColumn = child->GetFirstColumn();
 					int32_t lastColumn = child->GetLastColumn();
 					int32_t firstRow = child->GetFirstRow();
@@ -814,7 +705,7 @@ bool cClassBDDA72DD::SetChildEnabled(uint32_t key, bool enabled)
 			child = (*it).second;
 			if (child)
 			{
-				child->GetChild24(0);
+				child->GetData(0);
 				int32_t firstColumn = child->GetFirstColumn();
 				int32_t lastColumn = child->GetLastColumn();
 				int32_t firstRow = child->GetFirstRow();

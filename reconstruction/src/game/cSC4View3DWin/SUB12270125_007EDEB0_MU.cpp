@@ -14,6 +14,8 @@
 #include "cIGZMessageTarget2.h"
 #include "cSLString.h"
 #include "cISC4View3DWin.h"
+#include "cIGZWinBtn.h"
+#include "cISC4City.h"
 struct cGZRect_007EDEB0
 {
 	int left, top, right, bottom;
@@ -100,21 +102,6 @@ public:
 	virtual void vfn_0x4c_007EDEB0(); virtual void vfn_0x50_007EDEB0(); virtual void vfn_0x54_007EDEB0(); virtual void vfn_0x58();
 	virtual void SetTransparency(uint32_t color);   // 0x5c
 };
-// button: 0x8810
-class cIGZWinBtn_007EDEB0 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin();   // 0x0c
-	virtual void vfn_0x10_007EDEB0();
-	virtual void SetBtnFlag(uint32_t flag, bool on);   // 0x14
-	virtual void vfn_0x18_007EDEB0(); virtual void vfn_0x1c_007EDEB0(); virtual void vfn_0x20_007EDEB0(); virtual void vfn_0x24_007EDEB0(); virtual void vfn_0x28_007EDEB0(); virtual void vfn_0x2c();
-	virtual void SetStyle(int state, cIGZBuffer *image, int);   // 0x30
-	virtual void vfn_0x34_007EDEB0(); virtual void vfn_0x38_007EDEB0(); virtual void vfn_0x3c_007EDEB0(); virtual void vfn_0x40_007EDEB0(); virtual void vfn_0x44_007EDEB0(); virtual void vfn_0x48_007EDEB0();
-	virtual void vfn_0x4c_007EDEB0(); virtual void vfn_0x50_007EDEB0(); virtual void vfn_0x54_007EDEB0(); virtual void vfn_0x58(); virtual void vfn_0x5c_007EDEB0(); virtual void vfn_0x60_007EDEB0();
-	virtual void vfn_0x64_007EDEB0(); virtual void vfn_0x68_007EDEB0(); virtual void vfn_0x6c_007EDEB0(); virtual void vfn_0x70_007EDEB0(); virtual void vfn_0x74_007EDEB0(); virtual void vfn_0x78_007EDEB0();
-	virtual void vfn_0x7c_007EDEB0(); virtual void vfn_0x80_007EDEB0(); virtual void vfn_0x84_007EDEB0(); virtual void vfn_0x88_007EDEB0();
-	virtual void SetTipText(const cIGZString &caption);   // 0x8c
-};
 class cIGZWinBMP_007EDEB0 : public cIGZUnknown
 {
 public:
@@ -139,16 +126,7 @@ public:
 extern cIGZGraphicSystem *DAT_00b43c9c_007EDEB0;
 // read before the old bitmap is released (0x007EEF16), so the pointer is fetched by its own expression
 inline cIGZGraphicSystem *GraphicSystem_007EDEB0() { return DAT_00b43c9c_007EDEB0; }
-class cISC4City_007EDEB0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007EDEB0(); virtual void vfn_0x10_007EDEB0(); virtual void vfn_0x14_007EDEB0(); virtual void vfn_0x18_007EDEB0(); virtual void vfn_0x1c_007EDEB0(); virtual void vfn_0x20_007EDEB0();
-	virtual void vfn_0x24_007EDEB0(); virtual void vfn_0x28_007EDEB0(); virtual void vfn_0x2c(); virtual void vfn_0x30_007EDEB0(); virtual void vfn_0x34_007EDEB0(); virtual void vfn_0x38_007EDEB0();
-	virtual void vfn_0x3c_007EDEB0(); virtual void vfn_0x40_007EDEB0(); virtual void vfn_0x44_007EDEB0(); virtual void vfn_0x48_007EDEB0(); virtual void vfn_0x4c_007EDEB0(); virtual void vfn_0x50_007EDEB0();
-	virtual void vfn_0x54_007EDEB0();
-	virtual bool vfn_0x58();   // 0x58
-};
-extern cISC4City_007EDEB0 *DAT_00b43cec_007EDEB0;
+extern cISC4City *DAT_00b43cec_007EDEB0;
 
 struct cSC4Object_007EDEB0 { static void *operator new(size_t size); };              // 0x005E55E0
 #define SC4_WINPROC public: virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release(); private:
@@ -277,7 +255,7 @@ void cSC4View3DWin_007EDEB0::AddGUI()
 	GZCOM()->GetClassObject(0x22ecfc47, 0x22ba0121, reinterpret_cast<void **>(&viewButton));
 	if (viewButton)
 	{
-		cIGZWinBtn_007EDEB0 *button;
+		cIGZWinBtn *button;
 		if (viewButton->QueryInterface(0x8810, reinterpret_cast<void **>(&button)))
 		{
 			cSLImage_007EDEB0 picture_007EDEB0(cGZPersistResourceKey(0x856ddbac, 0x46a006b0, 0x53244588), 1, false);
@@ -505,7 +483,7 @@ void cSC4View3DWin_007EDEB0::AddGUI()
 		if (GetChildAsRecursive(0xea8cad14, 0x5386d516, tipWindow.AsPPVoid()))
 			tipWindow->SetWinProc(new cTipWinProc_007EDEB0);
 	}
-	if (!DAT_00b43cec_007EDEB0->vfn_0x58())
+	if (!DAT_00b43cec_007EDEB0->GetEstablished())
 	{
 		field_0x1f4 = 0;
 		vfn_7e8b90_007EDEB0(0);

@@ -1,25 +1,16 @@
 // flags: o1
 #include "gzcom.h"
 #include "cWinListW.h"
+#include "cGZWinMgrBase.h"
 
 class cIGZWin;
 
-class cGZWinMgrBase
-{
-public:
-    uint8_t pad0[0x184];
-    cWinListW list;
-    uint8_t flag;
-
-    bool AddWindowToValidList(cIGZWin *win);
-};
-
 #pragma code_seg(".text$009DC225")
-bool cGZWinMgrBase::AddWindowToValidList(cIGZWin *win)
+bool cGZWinMgrBase::AppendToPlotStrategy(cIGZWin *win)
 {
-    if (win && flag)
+    if (win && plotting)
     {
-        list.PushBack(win);
+        plotList.PushBack(win);
         return true;
     }
     return false;

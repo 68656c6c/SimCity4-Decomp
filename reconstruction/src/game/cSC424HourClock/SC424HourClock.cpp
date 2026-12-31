@@ -20,6 +20,7 @@
 #include "cIGZSerializable.h"
 #include "cIGZOStream.h"
 #include "SC4Percentage.h"
+#include "cSC424HourClock.h"
 
 class cIGZMessage2;
 class cIGZMessage2 : public cIGZUnknown
@@ -70,111 +71,14 @@ cIGZFramework *RZGetFramework();  // 0x008793EC
 class cGlobalCA8 : public cIGZUnknown { public: virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42();  virtual void Slot43(); };
 extern cGlobalCA8 *gGlobalCA8;   // 0x00B43CA8
 
-class cISC424HourClock : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual void SetVisualTimeMode(int32_t mode) = 0;
-	virtual int32_t GetVisualTimeMode() = 0;
-	virtual SC4Percentage GetTimePercentage() = 0;
-	virtual void SetTimePercentage(SC4Percentage *p) = 0;
-	virtual SC4Percentage GetVisualTimePercentage() = 0;
-	virtual uint32_t GetHour() = 0;
-	virtual void SetHour(uint32_t h) = 0;
-	virtual uint32_t GetVisualHour() = 0;
-	virtual uint32_t GetMinute() = 0;
-	virtual void SetMinute(uint32_t m) = 0;
-	virtual uint32_t GetVisualMinute() = 0;
-	virtual uint32_t GetSeconds() = 0;
-	virtual void SetSeconds(uint32_t s) = 0;
-	virtual uint32_t GetVisualSeconds() = 0;
-	virtual uint32_t GetEventHour(int32_t which) = 0;
-	virtual void GetTimeMagnification(float *out) = 0;
-	virtual bool SetTimeMagnification(float f) = 0;
-	virtual void GetTimeMagnificationMinMax(float *mn, float *mx) = 0;
-	virtual bool SetTimeMagnificationMinMax(float mn, float mx) = 0;
-	virtual bool Pause(bool b) = 0;
-	virtual bool IsPaused() = 0;
-	virtual bool HiddenPause(bool b) = 0;
-	virtual bool IsHiddenPaused() = 0;
-	virtual bool IsNight() = 0;
-	virtual void EnableDayNightTransitionNotifications(bool b) = 0;
-};
-
-class cSC424HourClock : public cISC424HourClock, public cIGZMessageTarget2, public cIGZSerializable, public cRZSystemService
-{
-public:
-	cSC424HourClock();
-	virtual ~cSC424HourClock();
-	void ReadSimulatorTunableValues();
-	bool mInitialized;             // +0x28
-	uint32_t mRefCount;            // +0x2C
-	int32_t mPauseCount;           // +0x30
-	int32_t mHiddenPauseCount;     // +0x34
-	float mMagnification;          // +0x38
-	float mMagMin;                 // +0x3C
-	float mMagMax;                 // +0x40
-	uint32_t mTime;                // +0x44 (seconds of the day)
-	uint32_t mVisualTime;          // +0x48
-	uint32_t m4C;
-	cRZTimer mTimer;             // +0x50
-	uint32_t mNightStart;          // +0x68
-	uint32_t mNightEnd;            // +0x6C
-	bool mNightEnabled;            // +0x70
-	int32_t mVisualMode;           // +0x74
-	cRZString mString;             // +0x78
-	void *m8C;                     // +0x8C
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual void SetVisualTimeMode(int32_t mode);
-	virtual int32_t GetVisualTimeMode();
-	virtual SC4Percentage GetTimePercentage();
-	virtual void SetTimePercentage(SC4Percentage *p);
-	virtual SC4Percentage GetVisualTimePercentage();
-	virtual uint32_t GetHour();
-	virtual void SetHour(uint32_t h);
-	virtual uint32_t GetVisualHour();
-	virtual uint32_t GetMinute();
-	virtual void SetMinute(uint32_t m);
-	virtual uint32_t GetVisualMinute();
-	virtual uint32_t GetSeconds();
-	virtual void SetSeconds(uint32_t s);
-	virtual uint32_t GetVisualSeconds();
-	virtual uint32_t GetEventHour(int32_t which);
-	virtual void GetTimeMagnification(float *out);
-	virtual bool SetTimeMagnification(float f);
-	virtual void GetTimeMagnificationMinMax(float *mn, float *mx);
-	virtual bool SetTimeMagnificationMinMax(float mn, float mx);
-	virtual bool Pause(bool b);
-	virtual bool IsPaused();
-	virtual bool HiddenPause(bool b);
-	virtual bool IsHiddenPaused();
-	virtual bool IsNight();
-	virtual void EnableDayNightTransitionNotifications(bool b);
-	virtual bool DoMessage(cIGZMessage2 *msg);
-	virtual bool Write(cIGZOStream &s);
-	virtual bool Read(cIGZIStream &s);
-	virtual uint32_t GetGZCLSID();
-	virtual bool OnIdle(uint32_t totalIdleFrames);
-
-	bool IsNightHour(uint32_t hour);
-	void PostMessageServerMessage(uint32_t type, uint32_t d1, uint32_t d2);
-	void DoHourChanged(uint32_t a, uint32_t b);
-	void ChangeVisualTime(uint32_t t);
-};
 #pragma code_seg(".text$00444EC0")
-uint32_t cSC424HourClock::GetHour() { return mTime / 3600; }
+uint32_t cSC424HourClock::GetHour() const { return mTime / 3600; }
 #pragma code_seg(".text$00444ED0")
-uint32_t cSC424HourClock::GetVisualHour() { return mVisualTime / 3600; }
+uint32_t cSC424HourClock::GetVisualHour() const { return mVisualTime / 3600; }
 #pragma code_seg(".text$00444EE0")
-uint32_t cSC424HourClock::GetMinute() { return (mTime - GetHour() * 3600) / 60; }
+uint32_t cSC424HourClock::GetMinute() const { return (mTime - GetHour() * 3600) / 60; }
 #pragma code_seg(".text$00444F10")
-uint32_t cSC424HourClock::GetVisualMinute() { return (mVisualTime - GetVisualHour() * 3600) / 60; }
+uint32_t cSC424HourClock::GetVisualMinute() const { return (mVisualTime - GetVisualHour() * 3600) / 60; }
 #pragma code_seg(".text$00444F40")
 void cSC424HourClock::SetMinute(uint32_t m)
 {
@@ -183,9 +87,9 @@ void cSC424HourClock::SetMinute(uint32_t m)
 	mTime = (GetHour() * 60 + m) * 60;
 }
 #pragma code_seg(".text$00444F80")
-uint32_t cSC424HourClock::GetSeconds() { return mTime - (GetHour() * 60 + GetMinute()) * 60; }
+uint32_t cSC424HourClock::GetSeconds() const { return mTime - (GetHour() * 60 + GetMinute()) * 60; }
 #pragma code_seg(".text$00444FB0")
-uint32_t cSC424HourClock::GetVisualSeconds() { return mVisualTime - (GetVisualHour() * 60 + GetVisualMinute()) * 60; }
+uint32_t cSC424HourClock::GetVisualSeconds() const { return mVisualTime - (GetVisualHour() * 60 + GetVisualMinute()) * 60; }
 #pragma code_seg(".text$00444FE0")
 void cSC424HourClock::SetSeconds(uint32_t s)
 {
@@ -194,7 +98,7 @@ void cSC424HourClock::SetSeconds(uint32_t s)
 	mTime = (GetHour() * 60 + GetMinute()) * 60 + s;
 }
 #pragma code_seg(".text$00445020")
-uint32_t cSC424HourClock::GetEventHour(int32_t which)
+uint32_t cSC424HourClock::GetEventHour(int32_t which) const
 {
 	if (which == 0)
 		return mNightStart;
@@ -203,7 +107,7 @@ uint32_t cSC424HourClock::GetEventHour(int32_t which)
 	return 0;
 }
 #pragma code_seg(".text$00445040")
-void cSC424HourClock::GetTimeMagnification(float *out) { *out = mMagnification; }
+void cSC424HourClock::GetTimeMagnification(float &out) const { out = mMagnification; }
 #pragma code_seg(".text$00445050")
 bool cSC424HourClock::SetTimeMagnification(float f)
 {
@@ -215,7 +119,7 @@ bool cSC424HourClock::SetTimeMagnification(float f)
 	return true;
 }
 #pragma code_seg(".text$00445090")
-void cSC424HourClock::GetTimeMagnificationMinMax(float *mn, float *mx) { *mn = mMagMin; *mx = mMagMax; }
+void cSC424HourClock::GetTimeMagnificationMinMax(float &mn, float &mx) const { mn = mMagMin; mx = mMagMax; }
 #pragma code_seg(".text$004450B0")
 bool cSC424HourClock::SetTimeMagnificationMinMax(float mn, float mx)
 {
@@ -233,17 +137,17 @@ bool cSC424HourClock::IsNightHour(uint32_t hour)
 	return (hour - mNightStart + 24) % 24 < (mNightEnd - mNightStart + 24) % 24;
 }
 #pragma code_seg(".text$004453E0")
-bool cSC424HourClock::IsNight()
+bool cSC424HourClock::IsNight() const
 {
 	uint32_t hour = GetVisualHour();
 	return (hour - mNightStart + 24) % 24 < (mNightEnd - mNightStart + 24) % 24;
 }
 #pragma code_seg(".text$00445420")
-SC4Percentage cSC424HourClock::GetTimePercentage() { return SC4Percentage((float)mTime * (1.0f / 86400.0f)); }
+SC4Percentage cSC424HourClock::GetTimePercentage() const { return SC4Percentage((float)mTime * (1.0f / 86400.0f)); }
 #pragma code_seg(".text$00445450")
-SC4Percentage cSC424HourClock::GetVisualTimePercentage() { return SC4Percentage((float)mVisualTime * (1.0f / 86400.0f)); }
+SC4Percentage cSC424HourClock::GetVisualTimePercentage() const { return SC4Percentage((float)mVisualTime * (1.0f / 86400.0f)); }
 #pragma code_seg(".text$00445480")
-void cSC424HourClock::SetTimePercentage(SC4Percentage *p) { mTime = (uint32_t)(p->value * 86400.0f) % 86400; }
+void cSC424HourClock::SetTimePercentage(const SC4Percentage &p) { mTime = (uint32_t)(p.value * 86400.0f) % 86400; }
 #pragma code_seg(".text$00445A30")
 uint32_t cSC424HourClock::GetGZCLSID() { return 0xA7E7F929; }
 // the command server (global 0xB43CAC; names inferred): slots used by the clock

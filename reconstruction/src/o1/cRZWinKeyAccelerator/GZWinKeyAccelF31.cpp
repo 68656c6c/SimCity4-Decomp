@@ -20,6 +20,7 @@
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
+#include "cGZWinKeyAcceleratorF31.h"
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -42,36 +43,6 @@ struct cInsRetF31
 	void *it;
 	bool ok;
 	cInsRetF31() {}
-};
-
-class cGZWinKeyAcceleratorF31 : public cIGZUnknown
-{
-public:
-	cGZWinKeyAcceleratorF31();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool RegisterAcceleratorMsg(uint32_t keyCode, const cGZMessage &msg);
-	virtual bool RegisterAccelerator(uint32_t keyCode, uint32_t messageID);
-	virtual bool UnregisterAccelerator(uint32_t keyCode);
-	virtual bool IsAcceleratorPresent(uint32_t keyCode, bool includeModifiers, bool includeKeyUp);
-	virtual bool TestKey(uint32_t keyCode, uint32_t modifiers, bool keyDown, cGZMessage &out);
-	virtual bool TestKeyID(uint32_t keyCode, uint32_t modifiers, bool keyDown, uint32_t &messageID);
-	virtual bool TestMsg(const cGZMessage &input, cGZMessage &out);
-	virtual bool TestMsgID(const cGZMessage &input, uint32_t &messageID);
-	virtual uint32_t GetKeysForAccelerator(uint32_t messageID, uint32_t *outKeys, uint32_t &len);
-	virtual bool ProcessAccelerator(const cGZMessage &data);
-	virtual ~cGZWinKeyAcceleratorF31();
-
-	void SelfDestroy();   // 0x009D5D10
-
-protected:
-	uint32_t refCount;     // +4
-	bool initialized;      // +8
-	std::map<uint32_t, cGZMessage> accel;   // +0xC
-	cIGZMsgSrvF31 *service;   // +0x18
 };
 
 typedef cRZSysServPtrGame<cIGZMsgSrvF31, 0xC1085722, 0x64063387> MsgSrvPtrF31;

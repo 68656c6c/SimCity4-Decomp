@@ -17,6 +17,7 @@
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
 #include "models/RZSysServPtr.h"
+#include "cIGZGraphicSystem.h"
 
 
 // cIGZString_007BE570: the GZCOM string interface (method order as in Scion; MSVC lays
@@ -299,26 +300,6 @@ public:
 // (the graphics system and draw buffers make colours: slots 34 and 30)
 class cIGZBuffer_007BE570;
 
-class cIGZGraphicSystem_007BE570 : public cIGZUnknown
-{
-public:
-	virtual void CreateBuffer(cIGZWinSurface_007BE570 **surface) = 0;   // slot 3
-	virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0;
-	virtual cIGZBuffer_007BE570 *ActiveDrawBuffer() = 0;   // slot 8
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual void Unused30() = 0; virtual void Unused31() = 0; virtual void Unused32() = 0;
-	virtual void Unused33() = 0;
-	virtual uint32_t MakeColor(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 34
-	virtual void Unused35() = 0;
-	virtual void ConvertNativeValueToRGB(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 36
-};
 
 class cIGZWinSurfaceFactory_007BE570 : public cIGZUnknown
 {
@@ -327,7 +308,7 @@ public:
 	virtual bool CreateSurface(cIGZWinSurface_007BE570 **surface, int32_t width, int32_t height, uint32_t flags) = 0;   // slot 5
 };
 
-typedef cRZSysServPtrGame<cIGZGraphicSystem_007BE570, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
+typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZWinSurfaceFactory_007BE570, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
 // (a drawing context: the slots used here)

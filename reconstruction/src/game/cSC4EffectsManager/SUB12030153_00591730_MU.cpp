@@ -2,46 +2,34 @@
 // detail and creates the ones that have come into it. __forceinline: without these marks cl leaves calls that the original expands.
 #include <vector>
 #include <string>
-struct cS3DVector3_00591730
-{
-	float x, y, z;
-
-	cS3DVector3_00591730() {}
-	cS3DVector3_00591730(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_00591730(const cS3DVector3_00591730 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_00591730 &operator=(const cS3DVector3_00591730 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	float &operator[](int i) { return (&x)[i]; }
-	float operator[](int i) const { return (&x)[i]; }
-};
-inline cS3DVector3_00591730 operator+(const cS3DVector3_00591730 &a, const cS3DVector3_00591730 &b) { return cS3DVector3_00591730(a.x + b.x, a.y + b.y, a.z + b.z); }
-inline cS3DVector3_00591730 operator*(const cS3DVector3_00591730 &v, float factor) { return cS3DVector3_00591730(v.x * factor, v.y * factor, v.z * factor); }
-inline float Dot_00591730(const cS3DVector3_00591730 &a, const cS3DVector3_00591730 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+#include "cS3DVector3.h"
+inline float Dot_00591730(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
 struct cS3DMatrix3_00591730
 {
-	cS3DVector3_00591730 rows[3];
+	cS3DVector3 rows[3];
 
 	__forceinline cS3DMatrix3_00591730() {}
 	__forceinline cS3DMatrix3_00591730(const cS3DMatrix3_00591730 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; }
 	cS3DMatrix3_00591730 &operator=(const cS3DMatrix3_00591730 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; return *this; }
-	__forceinline cS3DMatrix3_00591730(const cS3DVector3_00591730 &row0, const cS3DVector3_00591730 &row1, const cS3DVector3_00591730 &row2) { rows[0] = row0; rows[1] = row1; rows[2] = row2; }
+	__forceinline cS3DMatrix3_00591730(const cS3DVector3 &row0, const cS3DVector3 &row1, const cS3DVector3 &row2) { rows[0] = row0; rows[1] = row1; rows[2] = row2; }
 };
-__forceinline cS3DVector3_00591730 operator*(const cS3DMatrix3_00591730 &a, const cS3DVector3_00591730 &v)
+__forceinline cS3DVector3 operator*(const cS3DMatrix3_00591730 &a, const cS3DVector3 &v)
 {
-	return cS3DVector3_00591730(Dot_00591730(a.rows[0], v),
+	return cS3DVector3(Dot_00591730(a.rows[0], v),
 		Dot_00591730(a.rows[1], v),
 		Dot_00591730(a.rows[2], v));
 }
 __forceinline cS3DMatrix3_00591730 operator*(const cS3DMatrix3_00591730 &a, const cS3DMatrix3_00591730 &b)
 {
 	return cS3DMatrix3_00591730(
-		cS3DVector3_00591730((a.rows[0].x * b.rows[0][0] + a.rows[0].y * b.rows[1][0] + a.rows[0].z * b.rows[2][0]),
+		cS3DVector3((a.rows[0].x * b.rows[0][0] + a.rows[0].y * b.rows[1][0] + a.rows[0].z * b.rows[2][0]),
 			(a.rows[0].x * b.rows[0][1] + a.rows[0].y * b.rows[1][1] + a.rows[0].z * b.rows[2][1]),
 			(a.rows[0].x * b.rows[0][2] + a.rows[0].y * b.rows[1][2] + a.rows[0].z * b.rows[2][2])),
-		cS3DVector3_00591730((a.rows[1].x * b.rows[0][0] + a.rows[1].y * b.rows[1][0] + a.rows[1].z * b.rows[2][0]),
+		cS3DVector3((a.rows[1].x * b.rows[0][0] + a.rows[1].y * b.rows[1][0] + a.rows[1].z * b.rows[2][0]),
 			(a.rows[1].x * b.rows[0][1] + a.rows[1].y * b.rows[1][1] + a.rows[1].z * b.rows[2][1]),
 			(a.rows[1].x * b.rows[0][2] + a.rows[1].y * b.rows[1][2] + a.rows[1].z * b.rows[2][2])),
-		cS3DVector3_00591730((a.rows[2].x * b.rows[0][0] + a.rows[2].y * b.rows[1][0] + a.rows[2].z * b.rows[2][0]),
+		cS3DVector3((a.rows[2].x * b.rows[0][0] + a.rows[2].y * b.rows[1][0] + a.rows[2].z * b.rows[2][0]),
 			(a.rows[2].x * b.rows[0][1] + a.rows[2].y * b.rows[1][1] + a.rows[2].z * b.rows[2][1]),
 			(a.rows[2].x * b.rows[0][2] + a.rows[2].y * b.rows[1][2] + a.rows[2].z * b.rows[2][2])));
 }
@@ -53,7 +41,7 @@ struct cS3DTransform_00591730
 	unsigned char changeCount;
 	unsigned char flags;                                        // 0 while it is the identity
 	cS3DMatrix3_00591730 rotation;                                       // +0x04
-	cS3DVector3_00591730 position;                                       // +0x28
+	cS3DVector3 position;                                       // +0x28
 	float scale;                                                // +0x34
 
 	__forceinline cS3DTransform_00591730(const cS3DTransform_00591730 &o) { changeCount = 0; rotation = o.rotation; position = o.position; scale = o.scale; flags = o.flags; }
@@ -66,7 +54,7 @@ struct cS3DTransform_00591730
 		flags = o.flags;
 		return *this;
 	}
-	__forceinline cS3DVector3_00591730 TransformPoint(const cS3DVector3_00591730 &point) const { return rotation * point * scale + position; }
+	__forceinline cS3DVector3 TransformPoint(const cS3DVector3 &point) const { return rotation * point * scale + position; }
 	__forceinline void Multiply(const cS3DTransform_00591730 &o)
 	{
 		if (o.flags)

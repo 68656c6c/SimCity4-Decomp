@@ -26,7 +26,7 @@ struct cBDD9D7A5Data_0094680F
 	int32_t pitchLow;               // +0x54
 	int32_t pitchHigh;              // +0x58
 };
-class cClass7DD9C9F2_0094680F   // a cell of the sound score
+class cFreshCell_0094680F   // a cell of the sound score
 {
 public:
 	uint8_t pad00[0xC];
@@ -39,12 +39,12 @@ public:
 class cIBDD9D7A5Sound_0094680F : public cIGZUnknown
 {
 public:
-	virtual bool Create(const char *name, uint32_t id, cClass7DD9C9F2_0094680F *cell, bool a, bool b, float c) = 0;   // +0x0C
+	virtual bool Create(const char *name, uint32_t id, cFreshCell_0094680F *cell, bool a, bool b, float c) = 0;   // +0x0C
 	virtual void Unused04() = 0;
-	virtual void SetPosition(cClass7DD9C9F2_0094680F *cell, float x, float y, float z) = 0;   // +0x14
-	virtual void SetVolume(cClass7DD9C9F2_0094680F *cell, float volume) = 0;                  // +0x18
-	virtual void SetPitch(cClass7DD9C9F2_0094680F *cell, float pitch) = 0;                    // +0x1C
-	virtual void SetRange(cClass7DD9C9F2_0094680F *cell, float a, float b) = 0;              // +0x20
+	virtual void SetPosition(cFreshCell_0094680F *cell, float x, float y, float z) = 0;   // +0x14
+	virtual void SetVolume(cFreshCell_0094680F *cell, float volume) = 0;                  // +0x18
+	virtual void SetPitch(cFreshCell_0094680F *cell, float pitch) = 0;                    // +0x1C
+	virtual void SetRange(cFreshCell_0094680F *cell, float a, float b) = 0;              // +0x20
 };
 
 extern "C" int __cdecl abs(int n);
@@ -57,7 +57,7 @@ extern const float gVolumeScale_0094680F;   // 0x00A931FC
 class cFreshCellPlayer_0094680F
 {
 public:
-	bool StartCell(cClass7DD9C9F2_0094680F *cell);
+	bool StartCell(cFreshCell_0094680F *cell);
 protected:
 	void UpdateVolume_0094680F();                       // 0x00945820
 	bool IsHexId_0094680F(const cIGZString &text);     // 0x00945F38
@@ -84,7 +84,7 @@ protected:
 	cRZAutoRefCount<cIBDD9D7A5Sound_0094680F> sound; // +0x54
 };
 #pragma code_seg(".text$0094680F")
-bool cFreshCellPlayer_0094680F::StartCell(cClass7DD9C9F2_0094680F *cell)
+bool cFreshCellPlayer_0094680F::StartCell(cFreshCell_0094680F *cell)
 {
 	gCellStartCount_0094680F++;
 	state = 2;

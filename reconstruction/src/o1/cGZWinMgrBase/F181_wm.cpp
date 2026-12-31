@@ -25,10 +25,9 @@
 #include "cKeyboardW.h"
 #include "cMsgListW.h"
 #include "cMsgTargetInfoW.h"
-#include "cRZSysBaseW.h"
 #include "cWinHashW.h"
 #include "cWinListW.h"
-#include "cWinRefW.h"
+#include "cGZWinMgrBase.h"
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -62,98 +61,15 @@ public:
 class cWinHoldW
 {
 public:
-	cWinHoldW(const cWinRefW &o);   // 0x004E4BB0
+	cWinHoldW(const cRZAutoRefCount<cIGZWin> &o);   // 0x004E4BB0
 	cIGZWin *p;
-};
-
-class cIGZWinMgrB : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *GetMainWindow() = 0;   // 3
-	virtual bool SetMainWindow(cIGZWin *win) = 0;
-	virtual bool GetMainWinAs(uint32_t riid, void **ppvObj) = 0;
-	virtual void Plot() = 0;
-	virtual bool AppendToPlotStrategy(cIGZWin *win) = 0;
-	virtual bool ExecutePlotStrategy() = 0;
-	virtual bool GZWinMsgPost(uint32_t a, uint32_t b, uint32_t c) = 0;   // 9
-	virtual bool GZWinMsgPost_Mouse(uint32_t a, int32_t x, int32_t z, uint32_t flags) = 0;
-	virtual bool GZWinMsgPost_Keyboard(uint32_t a, uint32_t b, uint32_t c) = 0;
-	virtual bool SendMessageToTarget(cIGZWin *win, uint32_t type, uint32_t d1, uint32_t d2, uint32_t d3) = 0;   // 12
-	virtual bool SendMessageToTargetMsg(cIGZWin *win, cGZMessage &msg) = 0;
-	virtual void PostMessageToTarget(cIGZWin *win, uint32_t type, uint32_t d1, uint32_t d2, uint32_t d3) = 0;
-	virtual void PostMessageToTargetMsg(cIGZWin *win, const cGZMessage &msg) = 0;
-	virtual void ProcessPostedMessages() = 0;   // 16
-	virtual bool ProcessMouseMessage(cGZMessage &msg) = 0;
-	virtual bool ProcessKeyboardMessage(cGZMessage &msg) = 0;
-	virtual bool FlushInputMessageQueue() = 0;
-	virtual bool AddWindowToValidList(cIGZWin *win) = 0;   // 20
-	virtual bool RemoveWindowFromValidList(cIGZWin *win) = 0;
-	virtual void CleanUpWindowReferences(cIGZWin *win) = 0;
-	virtual bool DestroyWindow(cIGZWin *win) = 0;
-	virtual bool IsWindowValid(cIGZWin *win) = 0;   // 24
-	virtual cIGZWin *GetWindowFromPoint(int32_t x, int32_t z) = 0;
-	virtual bool SetCurrentMouseWin(cIGZWin *win) = 0;
-	virtual void *GetCanvas() = 0;   // 27
-	virtual cIGZWin *GZGetCapture() = 0;
-	virtual bool GZSetCapture(cIGZWin *win) = 0;
-	virtual bool GZReleaseCapture(cIGZWin *win) = 0;
-	virtual uint32_t GZShowCursor(uint32_t show) = 0;   // 31
-	virtual cIGZCursorManager *GetCursorManager() = 0;
-	virtual void GetCursorScreenPosition(int32_t &x, int32_t &z) = 0;
-	virtual void GetCursorRelativePosition(cIGZWin *win, int32_t &x, int32_t &z) = 0;
-	virtual bool SetCursorPosition(int32_t x, int32_t z) = 0;
-	virtual cIGZWin *GZGetFocus() = 0;   // 36
-	virtual cIGZWin *GZSetFocus(cIGZWin *win) = 0;
-	virtual cIGZKeyboard *GetKeyboard() = 0;
-	virtual void GZRegisterKeyFilter(cIGZWinMessageFilter *filter) = 0;   // 39
-	virtual void GZUnregisterKeyFilter(cIGZWinMessageFilter *filter) = 0;
-	virtual int32_t DoModalWin(cIGZWin *win) = 0;
-	virtual bool IsModal() = 0;   // 42
-	virtual int32_t GetModalNestCount() = 0;
-	virtual int32_t GZMsgBox(const cIGZString &a, const cIGZString &b, uint32_t c, bool d, uint32_t e) = 0;   // 44
-	virtual bool SetGZMsgBoxCMDID(uint32_t a, uint32_t b, bool c) = 0;
-	virtual bool GetGZMsgBoxCMDID(uint32_t &a, uint32_t &b, bool &c) = 0;
-	virtual bool DebugIsFocusGadgetVisible() = 0;   // 47
-	virtual void DebugSetFocusGadgetVisible(bool v) = 0;
-	virtual bool DebugIsCaptureGadgetVisible() = 0;
-	virtual void DebugSetCaptureGadgetVisible(bool v) = 0;
-	virtual bool DebugIsInvalidateGadgetVisible() = 0;
-	virtual void DebugSetInvalidateGadgetVisible(bool v) = 0;
-	virtual void DebugDumpWindowList() = 0;   // 53
-	virtual bool EndModal(cIGZWin *win, uint32_t code) = 0;   // 54
-	virtual void Slot55() = 0;
-	virtual bool DestroyWindowAbsolute(cIGZWin *win) = 0;   // 56
-	virtual bool Slot57() = 0;
-	virtual bool Slot58(cIGZWin *win) = 0;
-	virtual uint32_t IncrementBusyCount() = 0;   // 59
-	virtual uint32_t DecrementBusyCount() = 0;
-	virtual bool RunKeyFilters(cGZMessage *msg) = 0;
-	virtual void Slot62() = 0;
-	virtual void Slot63() = 0;
-};
-
-struct cMsgNodeW
-{
-	cMsgNodeW *next;
-	cMsgNodeW *prev;
-	cMsgTargetInfoW info;
-};
-
-// (the tick service of the framework: slots 9 and 10 register and unregister a service)
-class cIGZTickSvcW
-{
-public:
-	virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4();
-	virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8();
-	virtual void Register(cRZSysBaseW *svc);
-	virtual void Unregister(cRZSysBaseW *svc);
 };
 
 // (the main window and the cursor manager object, built here)
 class cGZMainWinW
 {
 public:
-	cGZMainWinW(cIGZWinMgrB *mgr, void *keyboard);   // 0x0099DA5A
+	cGZMainWinW(cIGZWinMgr *mgr, void *keyboard);   // 0x0099DA5A
 	uint8_t pad[0xd8];
 };
 class cCursorMgrObjW
@@ -163,139 +79,9 @@ public:
 	uint8_t pad[0x44];
 };
 
-// (a list of windows as the manager keeps them: a circular chain with a sentinel,
-// (the set of valid windows: a hash table keyed by the window pointer)
-struct cHashNodeW
-{
-	cHashNodeW *next;
-	cIGZWin *win;
-};
-struct cHashItW
-{
-	cHashNodeW *cur;
-	bool operator==(const cHashItW &o) const { return cur == o.cur; }
-	bool operator!=(const cHashItW &o) const { return !(*this == o); }
-};
 // (a reference to a key filter: AddRef on construction (0x004F20C0), Release on destruction)
-class cFilterRefW
-{
-public:
-	cFilterRefW(cIGZWinMessageFilter *q);   // 0x004F20C0
-	~cFilterRefW()
-	{
-		if (p)
-			p->Release();
-	}
-	cIGZWinMessageFilter *p;
-};
-struct cFilterListW
-{
-	struct Node
-	{
-		Node *next;
-		Node *prev;
-		cIGZWinMessageFilter *filter;
-	};
-	// (an iterator with a user-written copy constructor, so it is built in place when passed by value)
-	struct Iter
-	{
-		Iter(Node *n) : node(n) {}
-		Iter(const Iter &o) : node(o.node) {}
-		Node *node;
-	};
-	Iter Begin() { return Iter(head->next); }
-	Iter End() { return Iter(head); }
-	Iter Erase(Iter pos);   // 0x00968C53
-	void PushBack(const cFilterRefW &r);   // 0x0090DBCD
-	Node *head;
-};
-cFilterListW::Iter __cdecl FindFilter(cFilterListW::Iter first, cFilterListW::Iter last, const cFilterRefW &value);   // 0x009D07A0
-
-class cGZWinMgrBase : public cIGZWinMgrB, public cRZSysBaseW
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // 0x009DAF24
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t tick);
-	virtual cIGZWin *GetMainWindow();
-	virtual bool GetMainWinAs(uint32_t riid, void **ppvObj);
-	virtual bool GZWinMsgPost_Mouse(uint32_t a, int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZWinMsgPost_Keyboard(uint32_t a, uint32_t b, uint32_t c);
-	virtual bool SendMessageToTarget(cIGZWin *win, uint32_t type, uint32_t d1, uint32_t d2, uint32_t d3);
-	virtual bool SendMessageToTargetMsg(cIGZWin *win, cGZMessage &msg);
-	virtual void PostMessageToTarget(cIGZWin *win, uint32_t type, uint32_t d1, uint32_t d2, uint32_t d3);
-	virtual void PostMessageToTargetMsg(cIGZWin *win, const cGZMessage &msg);
-	virtual cIGZWin *GZGetCapture();
-	virtual void GetCursorScreenPosition(int32_t &x, int32_t &z);
-	virtual void GetCursorRelativePosition(cIGZWin *win, int32_t &x, int32_t &z);
-	virtual cIGZWin *GZGetFocus();
-	virtual cIGZKeyboard *GetKeyboard();
-	virtual bool IsModal();
-	virtual int32_t GetModalNestCount();
-	virtual bool EndModal(cIGZWin *win, uint32_t code);
-	virtual bool DestroyWindowAbsolute(cIGZWin *win);
-	virtual bool Slot57();
-	virtual void ProcessPostedMessages();
-	virtual bool IsWindowValid(cIGZWin *win);
-	virtual bool RemoveWindowFromValidList(cIGZWin *win);
-	virtual void Slot55();
-	virtual bool DestroyWindow(cIGZWin *win);
-	virtual bool Slot58(cIGZWin *win);
-	virtual void Plot();
-	virtual bool ExecutePlotStrategy();
-	virtual bool RunKeyFilters(cGZMessage *msg);
-	virtual uint32_t IncrementBusyCount();
-	virtual uint32_t DecrementBusyCount();
-	virtual bool ProcessMouseMessage(cGZMessage &msg);
-	virtual bool ProcessKeyboardMessage(cGZMessage &msg);
-	virtual bool GZSetCapture(cIGZWin *win);
-	virtual bool GZReleaseCapture(cIGZWin *win);
-	virtual void CleanUpWindowReferences(cIGZWin *win);
-	virtual cIGZWin *GetWindowFromPoint(int32_t x, int32_t z);
-	virtual int32_t GZMsgBox(const cIGZString &a, const cIGZString &b, uint32_t c, bool d, uint32_t e);
-	virtual uint32_t GZShowCursor(uint32_t show);
-	virtual bool SetCurrentMouseWin(cIGZWin *win);
-	virtual cIGZWin *GZSetFocus(cIGZWin *win);
-	virtual bool AddWindowToValidList(cIGZWin *win);   // 0x009DC586 (not defined in this file)
-	virtual void GZRegisterKeyFilter(cIGZWinMessageFilter *filter);
-	virtual void GZUnregisterKeyFilter(cIGZWinMessageFilter *filter);
-
-	uint8_t pad08[0x18];
-	cMsgListW pending;       // +0x20
-	cCritSecW crit;          // +0x24 (holds its own vptr)
-	uint8_t pad28[4];
-	bool inited;             // +0x2C
-	uint8_t pad2d[3];
-	cWinRefW capture;        // +0x30
-	cWinRefW focus;          // +0x34
-	cWinRefW modalWin;       // +0x38
-	cWinRefW mouseWin;       // +0x3C
-	cWinRefW mainWin;        // +0x40
-	cWinHashW validSet;      // +0x44
-	cIGZTickSvcW *tickSvc;   // +0x58
-	cKeyboardW keyboard;     // +0x5C
-	uint8_t pad60[0x164 - 0x60];
-	cIGZCursorManager *cursorMgr;   // +0x164
-	int32_t cursorX, cursorZ;   // +0x168
-	uint8_t pad170[0x178 - 0x170];
-	uint32_t mouseButtons;   // +0x178
-	uint32_t modalDepth;     // +0x17C
-	bool plotEnabled;        // +0x180
-	uint8_t pad181[3];
-	cWinListW plotList;      // +0x184
-	bool plotting;           // +0x188
-	uint8_t pad189[3];
-	int32_t busyCount;       // +0x18C
-	cWinListW condemned;     // +0x190
-	uint32_t nextWinId;     // +0x194
-	uint8_t pad198[0x1a4 - 0x198];
-	cFilterListW keyFilters;   // +0x1A4
-	bool captureAnyway;      // +0x1A8
-	bool hoverFallback;      // +0x1A9
-};
+typedef cRZAutoRefCount<cIGZWinMessageFilter> cFilterRef;
+typedef std::list<cFilterRef> cFilterList;
 
 struct cPostW
 {
@@ -307,20 +93,20 @@ struct cPostW
 #pragma code_seg(".text$009DC3E1")
 void cGZWinMgrBase::GZRegisterKeyFilter(cIGZWinMessageFilter *filter)
 {
-	cFilterListW::Iter it = FindFilter(keyFilters.Begin(), keyFilters.End(), cFilterRefW(filter));
-	if (it.node == keyFilters.head)
+	cFilterList::iterator it = std::find(keyFilters.begin(), keyFilters.end(), cFilterRef(filter));
+	if (it == keyFilters.end())
 	{
-		cFilterRefW tmp(filter);
-		keyFilters.PushBack(tmp);
+		cFilterRef tmp(filter);
+		keyFilters.push_back(tmp);
 	}
 }
 
 #pragma code_seg(".text$009DBBB9")
 void cGZWinMgrBase::GZUnregisterKeyFilter(cIGZWinMessageFilter *filter)
 {
-	cFilterListW::Iter it = FindFilter(keyFilters.Begin(), keyFilters.End(), cFilterRefW(filter));
-	if (it.node != keyFilters.head)
-		keyFilters.Erase(it);
+	cFilterList::iterator it = std::find(keyFilters.begin(), keyFilters.end(), cFilterRef(filter));
+	if (it != keyFilters.end())
+		keyFilters.erase(it);
 }
 
 #pragma code_seg()

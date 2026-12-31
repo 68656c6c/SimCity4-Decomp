@@ -6,6 +6,6 @@ S ??_GcGZWinSpinner@@UAEPAXI@Z .text$009C599A
 S ??_7cIGZWinSpinner@@6B@ .rdata$00AE0B00
 S ??_7cGZWinSpinner@@6BcGZWin@@@ .rdata$00AE0B90
 S ??_7cGZWinSpinner@@6BcIGZWinSpinner@@@ .rdata$00AE0DF0
-R ??0cFontColor@@QAE@XZ
+R ??0cRZColor@@QAE@XZ
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ??0cIGZUnknown@@QAE@XZ

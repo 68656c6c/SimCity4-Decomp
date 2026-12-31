@@ -4,23 +4,18 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
+#include "cISC4Occupant.h"
+#include "cS3DVector3.h"
 
 #define V4_0046F240(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
-struct cS3DVector3_0046F240 { float x, y, z; };
 struct cS3DBoundingBox_0046F240
 {
-	cS3DVector3_0046F240 minimum, maximum;
+	cS3DVector3 minimum, maximum;
 	cS3DBoundingBox_0046F240();                                    // 0x00466E10
 };
-struct cBillboardVertex_0046F240 { cS3DVector3_0046F240 position; float u, v; };
+struct cBillboardVertex_0046F240 { float x, y, z, u, v; };   // plain floats: 0x0046D420 copies four of them with one rep movsd
 
-class cISC4Occupant_0046F240 : public cIGZUnknown
-{
-public:
-	virtual bool Init(); virtual bool Shutdown(); virtual bool IsInitialized(); virtual void *AsPropertyHolder_0046F240();
-	virtual uint32_t GetType();                           // +0x1c
-};
 class cISC4NetworkOccupant_0046F240 : public cIGZUnknown           // GZIID 0xA9B40F05
 {
 public:
@@ -35,7 +30,7 @@ class cISC4ModelInstance_0046F240
 {
 public:
 	V4_0046F240(0)
-	virtual void SetOccupant(cISC4Occupant_0046F240 *occupant);    // +0x10
+	virtual void SetOccupant(cISC4Occupant *occupant);    // +0x10
 	virtual void vfn_0x14_0046F240(); virtual void vfn_0x18_0046F240(); virtual void vfn_0x1c_0046F240();
 	virtual void GetBoundingBox(cS3DBoundingBox_0046F240 &box);    // +0x20
 	virtual void vfn_0x24_0046F240(); virtual void vfn_0x28_0046F240(); virtual void vfn_0x2c_0046F240();
@@ -86,7 +81,7 @@ struct cDispatchMarker_0046F240
 
 	uint32_t id;                                          // +0x00
 	uint32_t type;                                        // +0x04
-	cISC4Occupant_0046F240 *occupant;                              // +0x08
+	cISC4Occupant *occupant;                              // +0x08
 	uint32_t texture;                                     // +0x0c
 	int callNumber;                                       // +0x10
 	uint32_t iconInstance;                                // +0x14
@@ -96,7 +91,7 @@ struct cDispatchMarker_0046F240
 	cBillboardVertex_0046F240 back[4];                             // +0x80
 	float width, height;                                  // +0xd0
 	cRZRect screenBounds;                                 // +0xd8
-	cS3DVector3_0046F240 position;                                 // +0xe8
+	cS3DVector3 position;                                 // +0xe8
 	uint32_t frame;                                       // +0xf4
 	float frameTime;                                      // +0xf8
 	uint32_t flags;                                       // +0xfc
@@ -111,9 +106,9 @@ static uint32_t gLastMarkerID;                            // 0x00B215FC
 class cSC4DispatchVehicleView_0046F240
 {
 public:
-	uint32_t TrackOccupant(cISC4Occupant_0046F240 *occupant, uint32_t type, uint32_t iconData, const cIGZString *iconFile);
+	uint32_t TrackOccupant(cISC4Occupant *occupant, uint32_t type, uint32_t iconData, const cIGZString *iconFile);
 	void BuildCallNumberDisplay_0046F240(cDispatchMarker_0046F240 &marker);   // 0x0046C8B0
-	void RestackMarkers_0046F240(cISC4Occupant_0046F240 *occupant);         // 0x0046C600
+	void RestackMarkers_0046F240(cISC4Occupant *occupant);         // 0x0046C600
 private:
 	char pad_0x00[0x2c];
 	uint32_t mTypeTextures[7];                            // +0x2c
@@ -124,7 +119,7 @@ private:
 };
 
 #pragma code_seg(".text$0046F240")
-uint32_t cSC4DispatchVehicleView_0046F240::TrackOccupant(cISC4Occupant_0046F240 *occupant, uint32_t type, uint32_t iconData, const cIGZString *iconFile)
+uint32_t cSC4DispatchVehicleView_0046F240::TrackOccupant(cISC4Occupant *occupant, uint32_t type, uint32_t iconData, const cIGZString *iconFile)
 {
 	if (occupant)
 	{

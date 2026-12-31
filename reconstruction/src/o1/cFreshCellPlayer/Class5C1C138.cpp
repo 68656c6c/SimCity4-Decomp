@@ -1,9 +1,9 @@
 // flags: o1
 // NEAR MISSES (not matching; kept for reference)
 // cFreshScore (name not known; class ID 0x5C1CF5A3, vtable 0x00AD4818,
-// 0x4048 bytes): the data record behind a cClass3C1CF59E (see
+// 0x4048 bytes): the data record behind a cFreshPlayer (see
 // w3_3c1cf59e.cpp): settings and a 64x64 grid of cell data
-// (cClass7DD9C9F2), read as text from a cIGZFile or a file path and parsed
+// (cFreshCell), read as text from a cIGZFile or a file path and parsed
 // by 0x00946039. Its QueryInterface is shared with cRZUnknown's. The
 // declarations below are those of w3_file.cpp (cRZString with the inline
 // constructor, cIGZFile, cRZFile). Names are inferred.
@@ -15,7 +15,7 @@
 #include "cRZFile.h"
 #include "cI5C1CF5A3.h"
 
-class cClass7DD9C9F2;
+class cFreshCell;
 
 class cFreshScore : public cI5C1CF5A3
 {
@@ -24,7 +24,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual cClass7DD9C9F2 *GetCellData(int32_t x, int32_t y, uint32_t);
+	virtual cFreshCell *GetCellData(int32_t x, int32_t y, uint32_t);
 	virtual ~cFreshScore();
 
 	bool LoadScore(cIGZFile &file);           // 0x00946A79
@@ -50,14 +50,14 @@ protected:
 	uint32_t value3C;           // +0x3C
 	uint32_t x;                 // +0x40
 	uint32_t y;                 // +0x44
-	cClass7DD9C9F2 *cells[64][64];   // +0x48
+	cFreshCell *cells[64][64];   // +0x48
 };
 
 // (only what deleting a cell needs: its destructor is implicit and not virtual)
-class cClass7DD9C9F2
+class cFreshCell
 {
 public:
-	~cClass7DD9C9F2();
+	~cFreshCell();
 };
 
 #pragma code_seg(".text$00945F38")

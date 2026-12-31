@@ -136,7 +136,7 @@ public:
 	bool CalcMousePos(int32_t *pos, int32_t x, int32_t z);   // 0x009C4840
 	bool SetSpinnerFlagImpl(int32_t flag, bool enabled);
 	bool SetCaptionFromValue();   // 0x009C4B19
-	void RequeryArea();           // 0x009C4BBC
+	void requery_area();           // 0x009C4BBC
 	void CalcImageArea();         // 0x009C4D02
 	void PaintButtons(int32_t x); // 0x009C4E36
 
@@ -241,7 +241,7 @@ bool cGZWinSpinner::SetSpinnerFlagImpl(int32_t flag, bool enabled)
 				break;
 			case 0x8000:
 				CalcImageArea();
-				RequeryArea();
+				requery_area();
 				break;
 			}
 		}

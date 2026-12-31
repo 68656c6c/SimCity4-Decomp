@@ -13,6 +13,7 @@
 #include "cIGZPersistResourceFactory.h"
 #include "cGZPersistResourceKey.h"
 #include "cRZCriticalSection.h"
+#include "cGZPersistBinaryResource.h"
 
 class cGZPersistResourceFactory : public cIGZPersistResourceFactory
 {
@@ -36,59 +37,6 @@ protected:
 
 	uint32_t refCount;                     // +0x04
 	cRZCriticalSection criticalSection;    // +0x08
-};
-
-class cGZPersistResourceF : public cIGZPersistResource
-{
-public:
-	cGZPersistResourceF();   // 0x00975633
-	virtual ~cGZPersistResourceF();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual cGZPersistResourceKey GetKey() const;
-	virtual bool SetKey(const cGZPersistResourceKey &key);
-	virtual uint32_t GetType() const;
-	virtual uint32_t GetGroup() const;
-	virtual uint32_t GetInstance() const;
-	virtual bool SetType(uint32_t value);
-	virtual bool SetGroup(uint32_t value);
-	virtual bool SetInstance(uint32_t value);
-	virtual uint32_t GetRefCount() const;
-
-protected:
-	uint32_t refCount;     // +0x04
-	uint32_t key[4];       // +0x08
-};
-
-class cIGZPersistBinaryResource : public cIGZUnknown
-{
-public:
-	virtual bool SetData(void *data, uint32_t length) = 0;
-	virtual void *GetData() const = 0;
-	virtual uint32_t GetDataLength() const = 0;
-};
-
-class cGZPersistBinaryResource : public cGZPersistResourceF, public cIGZPersistBinaryResource
-{
-public:
-	cGZPersistBinaryResource();   // 0x00983FE4
-	virtual ~cGZPersistBinaryResource();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool SetData(void *newData, uint32_t newLength);
-	virtual void *GetData() const;
-	virtual uint32_t GetDataLength() const;
-
-protected:
-	void *data;                  // +0x1C
-	uint32_t allocatedLength;    // +0x20
-	uint32_t length;             // +0x24
 };
 
 class cGZPersistBinaryResourceFactory : public cGZPersistResourceFactory
@@ -136,7 +84,7 @@ bool cGZPersistBinaryResource::QueryInterface(uint32_t iid, void **outPtr)
 {
 	*outPtr = NULL;
 	if (iid != 0xCA63D8E9)
-		return cGZPersistResourceF::QueryInterface(iid, outPtr);
+		return cGZPersistResourceImpl::QueryInterface(iid, outPtr);
 	*outPtr = static_cast<cIGZPersistBinaryResource *>(this);
 	AddRef();
 	return true;
@@ -145,13 +93,13 @@ bool cGZPersistBinaryResource::QueryInterface(uint32_t iid, void **outPtr)
 #pragma code_seg(".text$00983E31")
 uint32_t cGZPersistBinaryResource::AddRef()
 {
-	return cGZPersistResourceF::AddRef();
+	return cGZPersistResourceImpl::AddRef();
 }
 
 #pragma code_seg(".text$00983E36")
 uint32_t cGZPersistBinaryResource::Release()
 {
-	return cGZPersistResourceF::Release();
+	return cGZPersistResourceImpl::Release();
 }
 
 #pragma code_seg(".text$00983E3B")

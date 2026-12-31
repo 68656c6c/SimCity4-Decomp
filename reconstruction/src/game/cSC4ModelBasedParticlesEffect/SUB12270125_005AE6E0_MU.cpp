@@ -7,60 +7,46 @@
 #include <math.h>
 #include "cRZAutoRefCount.h"
 #include "cISC4VisualEffect.h"
+#include "cS3DVector3.h"
 #pragma intrinsic(sqrt, sin, cos, atan2)
 
 extern float DAT_00b0a5a4_005AE6E0;                                     // turns for one radian
 extern float DAT_00b0a5a8_005AE6E0;                                     // 1.0f
 extern float DAT_00b22d4c_005AE6E0;                                     // fill value of an unset vector component (see 0x005B2B50)
 
-struct cS3DVector3_005AE6E0
+__forceinline void Normalize(cS3DVector3 &vector)
 {
-	float x, y, z;
+	float length = sqrt(vector.x * vector.x + vector.y * vector.y + vector.z * vector.z);
+	if (length > 0.0f)
+		vector *= DAT_00b0a5a8_005AE6E0 / length;
+}
 
-	cS3DVector3_005AE6E0() : x(DAT_00b22d4c_005AE6E0), y(DAT_00b22d4c_005AE6E0), z(DAT_00b22d4c_005AE6E0) {}
-	cS3DVector3_005AE6E0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_005AE6E0(const cS3DVector3_005AE6E0 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_005AE6E0 &operator=(const cS3DVector3_005AE6E0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_005AE6E0 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
-	cS3DVector3_005AE6E0 &operator+=(const cS3DVector3_005AE6E0 &o) { x += o.x; y += o.y; z += o.z; return *this; }
-	float &operator[](int i) { return (&x)[i]; }
-	float operator[](int i) const { return (&x)[i]; }
-	inline void Normalize()
-	{
-		float length = sqrt(x * x + y * y + z * z);
-		if (length > 0.0f)
-			*this *= DAT_00b0a5a8_005AE6E0 / length;
-	}
-};
-inline cS3DVector3_005AE6E0 operator+(const cS3DVector3_005AE6E0 &a, const cS3DVector3_005AE6E0 &b) { return cS3DVector3_005AE6E0(a.x + b.x, a.y + b.y, a.z + b.z); }
-inline cS3DVector3_005AE6E0 operator-(const cS3DVector3_005AE6E0 &a, const cS3DVector3_005AE6E0 &b) { return cS3DVector3_005AE6E0(a.x - b.x, a.y - b.y, a.z - b.z); }
-inline cS3DVector3_005AE6E0 operator*(const cS3DVector3_005AE6E0 &v, float factor) { return cS3DVector3_005AE6E0(v.x * factor, v.y * factor, v.z * factor); }
-inline float Dot_005AE6E0(const cS3DVector3_005AE6E0 &a, const cS3DVector3_005AE6E0 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+inline float Dot_005AE6E0(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
 struct cS3DMatrix3_005AE6E0
 {
-	cS3DVector3_005AE6E0 rows[3];
+	cS3DVector3 rows[3];
 
 	__forceinline cS3DMatrix3_005AE6E0() {}
 	inline cS3DMatrix3_005AE6E0(const cS3DMatrix3_005AE6E0 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; }
 	inline cS3DMatrix3_005AE6E0 &operator=(const cS3DMatrix3_005AE6E0 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; return *this; }
-	inline cS3DMatrix3_005AE6E0(const cS3DVector3_005AE6E0 &row0, const cS3DVector3_005AE6E0 &row1, const cS3DVector3_005AE6E0 &row2) { rows[0] = row0; rows[1] = row1; rows[2] = row2; }
-	cS3DVector3_005AE6E0 GetColumn(int i) const { return cS3DVector3_005AE6E0(rows[0][i], rows[1][i], rows[2][i]); }
-	void SetColumn(int i, const cS3DVector3_005AE6E0 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
+	inline cS3DMatrix3_005AE6E0(const cS3DVector3 &row0, const cS3DVector3 &row1, const cS3DVector3 &row2) { rows[0] = row0; rows[1] = row1; rows[2] = row2; }
+	cS3DVector3 GetColumn(int i) const { return cS3DVector3(rows[0][i], rows[1][i], rows[2][i]); }
+	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
 	inline void SetIdentity()
 	{
-		SetColumn(0, cS3DVector3_005AE6E0(1.0f, 0.0f, 0.0f));
-		SetColumn(1, cS3DVector3_005AE6E0(0.0f, 1.0f, 0.0f));
-		SetColumn(2, cS3DVector3_005AE6E0(0.0f, 0.0f, 1.0f));
+		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 	}
 };
-inline cS3DVector3_005AE6E0 operator*(const cS3DMatrix3_005AE6E0 &a, const cS3DVector3_005AE6E0 &v)
+inline cS3DVector3 operator*(const cS3DMatrix3_005AE6E0 &a, const cS3DVector3 &v)
 {
-	return cS3DVector3_005AE6E0(Dot_005AE6E0(a.rows[0], v), Dot_005AE6E0(a.rows[1], v), Dot_005AE6E0(a.rows[2], v));
+	return cS3DVector3(Dot_005AE6E0(a.rows[0], v), Dot_005AE6E0(a.rows[1], v), Dot_005AE6E0(a.rows[2], v));
 }
-inline cS3DVector3_005AE6E0 RowTimesMatrix_005AE6E0(const cS3DVector3_005AE6E0 &row, const cS3DMatrix3_005AE6E0 &b)
+inline cS3DVector3 RowTimesMatrix_005AE6E0(const cS3DVector3 &row, const cS3DMatrix3_005AE6E0 &b)
 {
-	return cS3DVector3_005AE6E0(Dot_005AE6E0(row, b.GetColumn(0)), Dot_005AE6E0(row, b.GetColumn(1)), Dot_005AE6E0(row, b.GetColumn(2)));
+	return cS3DVector3(Dot_005AE6E0(row, b.GetColumn(0)), Dot_005AE6E0(row, b.GetColumn(1)), Dot_005AE6E0(row, b.GetColumn(2)));
 }
 inline cS3DMatrix3_005AE6E0 operator*(const cS3DMatrix3_005AE6E0 &a, const cS3DMatrix3_005AE6E0 &b)
 {
@@ -77,18 +63,18 @@ struct cS3DTransform
 	uint8_t changeCount_005AE6E0;
 	uint8_t flags;                                              // 0 while it is the identity
 	cS3DMatrix3_005AE6E0 rotation;                                       // +0x04
-	cS3DVector3_005AE6E0 position;                                       // +0x28
+	cS3DVector3 position;                                       // +0x28
 	float scale;                                                // +0x34
 
 	__forceinline cS3DTransform()
 	{
 		rotation.SetIdentity();
 		scale = 1.0f;
-		position = cS3DVector3_005AE6E0(0.0f, 0.0f, 0.0f);
+		position = cS3DVector3(0.0f, 0.0f, 0.0f);
 		flags = 0;
 		changeCount_005AE6E0 = 0;
 	}
-	__forceinline explicit cS3DTransform(const cS3DVector3_005AE6E0 &translation)
+	__forceinline explicit cS3DTransform(const cS3DVector3 &translation)
 	{
 		rotation.SetIdentity();
 		scale = 1.0f;
@@ -106,7 +92,7 @@ struct cS3DTransform
 		flags = o.flags;
 		return *this;
 	}
-	void SetPosition(const cS3DVector3_005AE6E0 &newPosition)
+	void SetPosition(const cS3DVector3 &newPosition)
 	{
 		position = newPosition;
 		flags |= kTranslated;
@@ -131,8 +117,8 @@ struct cS3DTransform
 	{
 		float cosine = Cos_005AE6E0(angle);
 		float sine = Sin_005AE6E0(angle);
-		cS3DVector3_005AE6E0 x(rotation.GetColumn(0));
-		cS3DVector3_005AE6E0 z(rotation.GetColumn(2));
+		cS3DVector3 x(rotation.GetColumn(0));
+		cS3DVector3 z(rotation.GetColumn(2));
 		rotation.SetColumn(0, x * cosine - z * sine);
 		rotation.SetColumn(2, x * sine + z * cosine);
 		flags |= kRotated;
@@ -142,8 +128,8 @@ struct cS3DTransform
 	{
 		float cosine = Cos_005AE6E0(angle);
 		float sine = Sin_005AE6E0(angle);
-		cS3DVector3_005AE6E0 x(rotation.GetColumn(0));
-		cS3DVector3_005AE6E0 y(rotation.GetColumn(1));
+		cS3DVector3 x(rotation.GetColumn(0));
+		cS3DVector3 y(rotation.GetColumn(1));
 		rotation.SetColumn(0, x * cosine + y * sine);
 		rotation.SetColumn(1, x * -sine + y * cosine);
 		flags |= kRotated;
@@ -169,7 +155,7 @@ inline float Min_005AE6E0(float a, float b) { return a < b ? a : b; }
 
 struct cS3DBox3_005AE6E0
 {
-	cS3DVector3_005AE6E0 min, max;
+	cS3DVector3 min, max;
 
 	bool IsEmpty() const { return min[0] > max[0]; }
 	void Reset()
@@ -182,7 +168,7 @@ struct cS3DBox3_005AE6E0
 		min.x -= border; min.y -= border; min.z -= border;
 		max.x += border; max.y += border; max.z += border;
 	}
-	__forceinline void Add(const cS3DVector3_005AE6E0 &point)
+	__forceinline void Add(const cS3DVector3 &point)
 	{
 		if (!IsEmpty())
 		{
@@ -235,21 +221,22 @@ inline float NearestTurn_005AE6E0(float heading, float target)
 }
 
 // rotations that turn a model into a direction, one for each axis that the models are built along
-void OrientAlongX_005AE6E0(const cS3DVector3_005AE6E0 &direction, cS3DMatrix3_005AE6E0 &orientation);   // 0x0080B910
-void OrientAlongY_005AE6E0(const cS3DVector3_005AE6E0 &direction, cS3DMatrix3_005AE6E0 &orientation);   // 0x0080B530
-void OrientAlongZ_005AE6E0(const cS3DVector3_005AE6E0 &direction, cS3DMatrix3_005AE6E0 &orientation);   // 0x0080B830
+void OrientAlongX_005AE6E0(const cS3DVector3 &direction, cS3DMatrix3_005AE6E0 &orientation);   // 0x0080B910
+void OrientAlongY_005AE6E0(const cS3DVector3 &direction, cS3DMatrix3_005AE6E0 &orientation);   // 0x0080B530
+void OrientAlongZ_005AE6E0(const cS3DVector3 &direction, cS3DMatrix3_005AE6E0 &orientation);   // 0x0080B830
 
 struct tWarpWave_005AE6E0                                                // 0x1c bytes
 {
 	float frequency;
-	cS3DVector3_005AE6E0 direction;
-	cS3DVector3_005AE6E0 amplitude;
+	cS3DVector3 direction;
+	cS3DVector3 amplitude;
+	tWarpWave_005AE6E0() : direction(DAT_00b22d4c_005AE6E0), amplitude(DAT_00b22d4c_005AE6E0) {}
 };
 // 0x005AC070, body from the integrated source (SUB12182206_005AC070_MU.cpp), not byte-verified here.
 // codegen-only: visible, so that cl knows that the address of the position goes no further.
-inline void ApplyWarp_005AE6E0(float time, const std::vector<tWarpWave_005AE6E0> &waves, cS3DVector3_005AE6E0 *position)
+inline void ApplyWarp_005AE6E0(float time, const std::vector<tWarpWave_005AE6E0> &waves, cS3DVector3 *position)
 {
-	cS3DVector3_005AE6E0 start(*position);
+	cS3DVector3 start(*position);
 	for (const tWarpWave_005AE6E0 *wave = waves.begin(); wave != waves.end(); ++wave)
 		*position += wave->amplitude * (float)sin(time * wave->frequency + Dot_005AE6E0(wave->direction, start));
 }
@@ -259,9 +246,9 @@ struct tModelParticle_005AE6E0                                           // see 
 	uint8_t pad_0x00[0x04];
 	float age;                                                  // +0x04
 	float lifeTime;                                             // +0x08
-	cS3DVector3_005AE6E0 position;                                       // +0x0c
+	cS3DVector3 position;                                       // +0x0c
 	uint8_t pad_0x18[0x1c - 0x18];
-	cS3DVector3_005AE6E0 velocity;                                       // +0x1c
+	cS3DVector3 velocity;                                       // +0x1c
 	float size;                                                 // +0x28
 	uint8_t pad_0x2c[0x30 - 0x2c];
 	float rotation;                                             // +0x30
@@ -271,6 +258,7 @@ struct tModelParticle_005AE6E0                                           // see 
 	uint8_t pad_0x48[0x4c - 0x48];
 	float bank;                                                 // +0x4c, in radians
 	float heading;                                              // +0x50, in turns, -999 when it is not known yet
+	tModelParticle_005AE6E0() : position(DAT_00b22d4c_005AE6E0), velocity(DAT_00b22d4c_005AE6E0) {}
 };
 
 // reference-counted without virtual calls
@@ -304,7 +292,7 @@ class cSC4ModelBasedParticlesEffect_005AE6E0
 {
 public:
 	void UpdateActiveParticles();                               // 0x005AE6E0
-	void ComputeParticleTransform(tModelParticle_005AE6E0 *particle, float age, float scale, cS3DVector3_005AE6E0 *position, cS3DTransform &transform);
+	void ComputeParticleTransform(tModelParticle_005AE6E0 *particle, float age, float scale, cS3DVector3 *position, cS3DTransform &transform);
 
 private:
 	uint8_t pad_0x000[0x14];
@@ -318,10 +306,10 @@ private:
 	uint8_t pad_0x10c[0x110 - 0x10c];
 	double mTime;                                               // +0x110
 	uint8_t pad_0x118[0x13c - 0x118];
-	cS3DVector3_005AE6E0 mAcceleration;                                  // +0x13c
+	cS3DVector3 mAcceleration;                                  // +0x13c
 	uint8_t pad_0x148[0x1a0 - 0x148];
 	cS3DBox3_005AE6E0 mBounds;                                           // +0x1a0
-	cS3DVector3_005AE6E0 mWind;                                          // +0x1b8
+	cS3DVector3 mWind;                                          // +0x1b8
 	uint8_t pad_0x1c4[0x1d0 - 0x1c4];
 	float mAlpha;                                               // +0x1d0
 	uint8_t pad_0x1d4[0x274 - 0x1d4];
@@ -329,15 +317,15 @@ private:
 };
 
 // 0x005ACA30, visible body, see above.
-inline void cSC4ModelBasedParticlesEffect_005AE6E0::ComputeParticleTransform(tModelParticle_005AE6E0 *particle, float age, float scale, cS3DVector3_005AE6E0 *position, cS3DTransform &transform)
+inline void cSC4ModelBasedParticlesEffect_005AE6E0::ComputeParticleTransform(tModelParticle_005AE6E0 *particle, float age, float scale, cS3DVector3 *position, cS3DTransform &transform)
 {
 	cS3DTransform local;
 	local.SetScale(scale);
 	if (mDescription->emitterType >= 2 && mDescription->emitterType <= 4)
 	{
 		cS3DMatrix3_005AE6E0 orientation;
-		cS3DVector3_005AE6E0 direction(particle->velocity);
-		direction.Normalize();
+		cS3DVector3 direction(particle->velocity);
+		Normalize(direction);
 		switch (mDescription->emitterType)
 		{
 		case 2:
@@ -370,7 +358,7 @@ inline void cSC4ModelBasedParticlesEffect_005AE6E0::ComputeParticleTransform(tMo
 		}
 		if (mDescription->bankFactor != 0.0f)
 		{
-			cS3DVector3_005AE6E0 side(-direction.z, 0.0f, direction.x);
+			cS3DVector3 side(-direction.z, 0.0f, direction.x);
 			float bank;
 			if (mDescription->HasFlag(7))
 				bank = Dot_005AE6E0(mWind * mDescription->windFactor, side) * mDescription->bankFactor;
@@ -401,7 +389,7 @@ void cSC4ModelBasedParticlesEffect_005AE6E0::UpdateActiveParticles()
 	for (std::list<tModelParticle_005AE6E0 *>::iterator it = mParticles.begin(); it != mParticles.end(); ++it)
 	{
 		tModelParticle_005AE6E0 *particle = *it;
-		cS3DVector3_005AE6E0 position(particle->position);
+		cS3DVector3 position(particle->position);
 		if (particle->effect && particle->effect->IsStarted())
 		{
 			float age = particle->age / particle->lifeTime;

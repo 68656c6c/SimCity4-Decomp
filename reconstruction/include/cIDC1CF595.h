@@ -3,18 +3,17 @@
 
 #include "gzcom.h"
 
-class cBDDA72DDCellObj;
-struct cBDDA72DDTriple;
-class cFreshScore;
+class cIBDDA72DDCell;
+struct cGZPersistResourceKey;
 class cIGZString;
 
 class cIDC1CF595 : public cIGZUnknown
 {
 public:
-	virtual bool LoadFromId(const cBDDA72DDTriple &key) = 0;
+	virtual bool LoadFromId(const cGZPersistResourceKey &key) = 0;
 	virtual bool Init() = 0;
 	virtual bool Load(const cIGZString &path, uint32_t key) = 0;
-	virtual cFreshScore *GetData(uint32_t key) = 0;
+	virtual cIGZUnknown *GetData(uint32_t key) = 0;
 	virtual bool Shutdown() = 0;
 	virtual bool Start() = 0;
 	virtual bool IsStarted() = 0;
@@ -34,7 +33,7 @@ public:
 	virtual int32_t GetLastColumn() = 0;
 	virtual int32_t GetFirstRow() = 0;
 	virtual int32_t GetLastRow() = 0;
-	virtual cBDDA72DDCellObj *GetCell(int32_t x, int32_t y, uint32_t) = 0;
+	virtual cIBDDA72DDCell *GetCell(int32_t x, int32_t y, uint32_t) = 0;
 	virtual bool SetSeed(uint32_t seed) = 0;
 	virtual bool SetFlag40BC(bool flag) = 0;
 	virtual bool SetValues40A4(int32_t a, int32_t b) = 0;
@@ -42,8 +41,8 @@ public:
 	virtual bool SetMode40B8(uint32_t mode) = 0;
 	virtual bool SetGridFlag(uint32_t row, uint32_t col, bool flag) = 0;
 	virtual bool SetGridValues(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c) = 0;
-	virtual void SetTriple(const cBDDA72DDTriple &value) = 0;
-	virtual const cBDDA72DDTriple &GetTriple() = 0;
+	virtual void SetTriple(const cGZPersistResourceKey &value) = 0;
+	virtual const cGZPersistResourceKey &GetTriple() = 0;
 	virtual void SetObject4140(cIGZUnknown *object) = 0;
 };
 

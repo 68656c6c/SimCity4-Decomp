@@ -168,11 +168,11 @@ public:
 	virtual bool Shutdown();
 	virtual int32_t GetID() const;
 	virtual cRZString *GetName() const;
-	virtual bool SetName(const cIGZString &name);
+	virtual void SetName(const cIGZString &name);
 	virtual cRZString *GetPersonalName() const;
-	virtual bool SetPersonalName(const cIGZString &name);
-	virtual std::list<std::pair<int32_t, cRZAutoRefCount<cISC4Advice> > > &GetCurrentAdvices() const;
-	virtual std::list<std::pair<int32_t, cRZAutoRefCount<cISC4Advice> > > &GetCurrentAdvices();
+	virtual void SetPersonalName(const cIGZString &name);
+	virtual std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess> *GetCurrentAdvices() const;
+	virtual std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess> *GetCurrentAdvices();
 	virtual cISC4Advice *GetAdviceByGUID(int32_t guid);
 	virtual cISC4Advice *GetAdviceBySessionID(int32_t sessionID) const;
 	virtual bool Simulate(int32_t mode);
@@ -297,7 +297,7 @@ void cSC4AdvisorUtility_00422B40::simulate_day_events()
 				cAdvRef_00422B40<cISC4AdviceNeighborDeal_00422B40> dealAdvice;
 				entry->advice->QueryInterface(0xea3848ba, dealAdvice.AsPPVoid());
 				dealAdvice->GetNDType();   // the original calls this here and drops the result
-				if (subject && subject->GetObjectA() && subject->GetObjectA()->QueryInterface(0x0773fef1, deal.AsPPVoid())
+				if (subject && subject->GetObject() && subject->GetObject()->QueryInterface(0x0773fef1, deal.AsPPVoid())
 					&& deal->GetType() == dealAdvice->GetNDType())
 				{
 					if (!entry->advice->CheckFlags(2))
@@ -315,7 +315,7 @@ void cSC4AdvisorUtility_00422B40::simulate_day_events()
 					else
 					{
 						cISC4AdviceSubject *oldSubject_00422B40 = entry->advice->GetEventSubject();
-						if (oldSubject_00422B40 && subject->GetObjectA() == oldSubject_00422B40->GetObjectA())
+						if (oldSubject_00422B40 && subject->GetObject() == oldSubject_00422B40->GetObject())
 						{
 							entry->advice->SetFlags(0x10, true);
 							entry->advice->SetEventSubject(subject);

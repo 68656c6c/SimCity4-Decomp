@@ -4,6 +4,7 @@
 #include <list>
 #include <vector>
 #include "gzcom.h"
+#include "cHTMLDocument.h"
 #include <set>
 
 extern std::set<int> gTagSet00B624B8;   // 0x00B624B8
@@ -18,15 +19,6 @@ extern std::set<int> gTagSet00B62518;   // 0x00B62518
 
 bool InIntSet(int key, const std::set<int> &s);   // 0x008FEE4A (defined below)
 
-struct cHTMLDocument
-{
-	char unknown_0x00[0xe8];
-	int tag;                   // +0xE8
-	bool F907CCA(int arg);     // 0x00907CCA
-	bool F907135(int arg);     // 0x00907135
-	bool ParseFLOW(int arg);     // 0x008FEEFA
-};
-
 #pragma code_seg(".text$008FEE4A")
 bool InIntSet(int key, const std::set<int> &s)
 {
@@ -34,13 +26,13 @@ bool InIntSet(int key, const std::set<int> &s)
 }
 
 #pragma code_seg(".text$008FEEFA")
-bool cHTMLDocument::ParseFLOW(int arg)
+bool cHTMLDocument::ParseFLOW(cHTMLElement *arg)
 {
-	int t = tag;
+	int t = state;
 	if (InIntSet(t, gTagSet00B624E8))
-		return F907CCA(arg);
+		return ParseINLINE(arg);
 	if (InIntSet(t, gTagSet00B6250C))
-		return F907135(arg);
+		return ParseBLOCK(arg);
 	return false;
 }
 

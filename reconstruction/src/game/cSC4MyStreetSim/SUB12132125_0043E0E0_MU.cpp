@@ -16,6 +16,14 @@
 #include "cIGZFramework.h"
 #include "cISC4AdviceSubject.h"
 #include "cISC4Advisor.h"
+#include "cISC4RegionalCity.h"
+#include "cISC4PowerSimulator.h"
+#include "cISC4PlumbingSimulator.h"
+#include "cISC4AdvisorSystem.h"
+#include "cISC4City.h"
+#include "cISC4DisasterLayer.h"
+#include "cSC4Advisor.h"
+#include "cSLString.h"
 // codegen-only: cRZAutoRefCount under another name. Its operator= for a cIGZString is called at 0x005447B0 here; the name
 // cRZAutoRefCount<cIGZString>::operator= belongs to the copy at 0x0094909A.
 template <class T> class cRZTextRefCount
@@ -108,13 +116,6 @@ struct sCellRect
 {
 	int left, top, right, bottom;
 };
-class cSLString : public cRZString
-{
-public:
-	cSLString(uint32_t group, uint32_t instance, bool load);   // 0x00603580
-private:
-	uint32_t mKey[3];
-};
 bool GetLocalizedText(cIGZString *text, uint32_t group, uint32_t id, int flags);   // 0x00603040
 
 class cIGZLua : public cIGZUnknown
@@ -180,38 +181,12 @@ public:
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0();
 	virtual int GetOccupantWealth();   // +0xA4
 };
-class cISC4RegionalCity : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
-	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80();
-	virtual void GetCityName(cIGZString &name);   // +0x84
-};
 class cISC4LotManager : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
 	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual cISC4Lot *GetOccupantLot(cISC4Occupant *occupant);   // +0x38
-};
-class cISC4PowerSimulator : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
-	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual bool IsOccupantPowered(cISC4Occupant *occupant);   // +0x7C
-};
-class cISC4PlumbingSimulator : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
-	virtual bool IsBuildingWatered(cISC4Occupant *occupant);   // +0x24
 };
 class cISC4SimGridU8 : public cIGZUnknown
 {
@@ -304,37 +279,6 @@ public:
 	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual float GetCapacity(int kind, int x, int z);   // +0x5C
 };
-class cISC4AdvisorSystem : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual int GetDataTag(int kind);   // +0x58
-};
-class cISC4City : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C(); virtual void vfn_0x20();
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
-	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80();
-	virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
-	virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0();
-	virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8();
-	virtual void vfn_0xCC(); virtual void vfn_0xD0(); virtual void vfn_0xD4(); virtual void vfn_0xD8(); virtual void vfn_0xDC(); virtual void vfn_0xE0();
-	virtual void vfn_0xE4(); virtual void vfn_0xE8(); virtual void vfn_0xEC(); virtual void vfn_0xF0(); virtual void vfn_0xF4(); virtual void vfn_0xF8();
-	virtual void vfn_0xFC(); virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10C(); virtual void vfn_0x110();
-	virtual cISC4TrafficSimulator *GetTrafficSimulator();   // +0x114
-	virtual void vfn_0x118(); virtual void vfn_0x11C(); virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128(); virtual void vfn_0x12C();
-	virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13C(); virtual void vfn_0x140();
-	virtual cISC4AdvisorSystem *GetAdvisorSystem();   // +0x144
-	virtual void vfn_0x148(); virtual void vfn_0x14C(); virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15C();
-	virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16C(); virtual void vfn_0x170();
-	virtual int CellCountX();   // +0x174
-};
 class cIGZFont : public cIGZUnknown
 {
 public:
@@ -395,13 +339,6 @@ public:
 	virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void GetJobTitle(cISC4BuildingOccupant *workplace, cIGZString *title);   // +0x6C
-};
-class cSC4Advisor
-{
-public:
-	virtual void vfn_0x00();
-private:
-	char pad_0x04[0xB8 - 4];
 };
 class cSC4MySim : public cSC4Advisor, public cISC4MySim
 {
@@ -984,16 +921,6 @@ public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10();
 	virtual uint32_t GetID();   // +0x14
 };
-class cISC4DisasterLayer
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual int GetDisasterLocationCount();   // +0x40
-	virtual bool GetDisasterLocationByIndex(int index, cISC4DisasterInstance **disaster, int &cellX, int &cellZ);   // +0x44
-};
 
 extern cISC4DisasterLayer *gpDisasterLayer;            // 0x00B43D3C
 extern cISC4CrimeSimulator_00425B80 *gpCrimeSimulator_00425B80;            // 0x00B43D70
@@ -1004,44 +931,7 @@ extern cISC4ResidentialSimulator_00425B80 *gpResidentialSimulator_00425B80;  // 
 extern cISC4TrafficSimulator_00425B80 *gpTrafficSimulator;          // 0x00B43DA8
 extern cIGZUnknown *gpZoneDeveloper;                          // 0x00B43DB0
 
-class cISC4AdvisorSystem_00425B80
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual int GetDataTag(int kind);   // +0x58
-};
-class cISC4City_00425B80
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
-	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
-	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
-	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C();
-	virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8(); virtual void vfn_0xAC();
-	virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC();
-	virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8(); virtual void vfn_0xCC();
-	virtual void vfn_0xD0(); virtual void vfn_0xD4(); virtual void vfn_0xD8(); virtual void vfn_0xDC();
-	virtual void vfn_0xE0(); virtual void vfn_0xE4(); virtual void vfn_0xE8(); virtual void vfn_0xEC();
-	virtual void vfn_0xF0(); virtual void vfn_0xF4(); virtual void vfn_0xF8(); virtual void vfn_0xFC();
-	virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10C();
-	virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11C();
-	virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128(); virtual void vfn_0x12C();
-	virtual void vfn_0x130(); virtual void vfn_0x134(); virtual void vfn_0x138(); virtual void vfn_0x13C();
-	virtual void vfn_0x140();
-	virtual cISC4AdvisorSystem_00425B80 *GetAdvisorSystem();   // +0x144
-};
-extern cISC4City_00425B80 *gpCity_00425B80;                                  // 0x00B43CEC
+extern cISC4City *gpCity_00425B80;                                  // 0x00B43CEC
 
 // file-static helpers with register arguments: key in ecx, Lua state in esi
 #pragma code_seg()
@@ -1579,7 +1469,7 @@ public:
 	int m24;
 };
 cIGZCOM *GZCOM_00427770();                                          // 0x0090DDF1
-extern cISC4AdvisorSystem_00425B80 *gpAdvisorSystem;                // 0x00B43D34
+extern cISC4AdvisorSystem *gpAdvisorSystem;                // 0x00B43D34
 // file-static: its arguments are in registers, so it stands with its caller
 #pragma code_seg(".text$00425A80")
 static __declspec(noinline) void SetTableOccupantSubject(const char *key, cIGZLua_00427770 *lua, cISC4Occupant_00425B80 *occupant)
@@ -1649,13 +1539,7 @@ public:
 	virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9C();
 	virtual void vfn_0xA0();   // +0xA0
 };
-struct cAdvisorBase { virtual void vfn_0x00(); int field_0x04; };
-class cSC4Advisor_00427770 : public cAdvisorBase, public cISC4Advisor
-{
-public:
-	char pad_0x0C[0xAC];
-};
-class cSC4MySim_00427770 : public cSC4Advisor_00427770, public cISC4MySim_00427770
+class cSC4MySim_00427770 : public cSC4Advisor, public cISC4MySim_00427770
 {
 public:
 	void UpdateTripVariables(int newState, int oldState, uint32_t newFlags, uint32_t oldFlags, bool force);

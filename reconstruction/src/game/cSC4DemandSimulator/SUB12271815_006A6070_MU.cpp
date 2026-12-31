@@ -8,27 +8,7 @@
 #include "cISC4OrdinanceSimulator.h"
 #include "cISC4Simulator.h"
 #include "cSC4ResponseCurve.h"
-
-class cIGZDate
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual void vfn_0x60(); virtual void vfn_0x64();
-	virtual unsigned long DayNumber() const;   // +0x68
-	unsigned long refCount;
-	cIGZDate() : refCount(0) {}
-};
-class cGZDate_006A6070 : public cRZDate, public cIGZDate
-{
-public:
-	cGZDate_006A6070(unsigned long dateNumber);   // 0x912e7b
-	virtual ~cGZDate_006A6070();                 // 0x9128bf
-};
+#include "cGZDate.h"
 
 typedef std::map<unsigned long, cISC4Demand *> DemandMap_006A6070;   // operator[] is 0x497a00
 
@@ -83,7 +63,7 @@ void cSC4DemandSimulator_006A6070::UpdateTaxAndEconomyModifiers()
 	if (neutralTaxRate < 0.1f)
 		neutralTaxRate = 0.1f;
 	const cIGZDate *today = DAT_00b43d5c_006A6070->GetSimDate();
-	cGZDate_006A6070 firstDay(today->DayNumber() - historyDays);
+	cGZDate firstDay(today->DayNumber() - historyDays);
 	float lowest, highest, average;
 	UPDATE_DEMAND(0xaabaaa9f, 0x1010)
 	UPDATE_DEMAND(0xaabaaaa0, 0x1020)

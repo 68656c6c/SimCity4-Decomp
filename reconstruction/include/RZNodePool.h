@@ -51,6 +51,37 @@ __forceinline void FreePoolBlock(cPoolPages &pages, void *block)
 		pages.ReusePage(page);
 }
 
+// the pages of one block size, with the page that blocks are taken from now
+struct cNodePool : cPoolPages
+{
+	int pad_0x00;
+	sPoolPageHeader *page;   // +0x04, the page with free blocks
+
+	void *TakeBlock();       // 0x0090CF9A: a block of the next page with free blocks, or of a new page
+};
+
+inline void *TakePoolBlock(cNodePool &pool)
+{
+	void *block = pool.page->freeList;
+	if (!block)
+		block = pool.TakeBlock();
+	pool.page->freeList = *static_cast<void **>(block);
+	pool.page->used++;
+	return block;
+}
+
+// The same pool where blocks go back to it through a free function of its own. kFullPage is the count of blocks a page still has in use after the
+// first one of a full page went back; the bit 0x40000000 marks a page that is out of the list (ReusePage takes it in again).
+template <unsigned kPageSize, int kFullPage>
+struct cBlockPool : cNodePool
+{
+	void Free(void *block)
+	{
+		if (block)
+			FreePoolBlock<kPageSize, kFullPage>(*this, block);
+	}
+};
+
 void *PoolAlloc(unsigned size);            // 0x0090D8E0
 
 // a new page: all blocks are linked, the first one is the first free one

@@ -1,6 +1,5 @@
 // cSC4City (Mac cSC4City; clsid 0x8990C372): +0 cISC4City (0xA87620, 110 slots in header order), +4 cIGZMessageTarget2
 // (0xA8760C), +8 cIGZSerializable (0xA875F4), +0xC cGZPersistResource (0xA87590). All five vtables are placed.
-// Fields at +0x20.. (see the member list); methods use AT(type, offset) where it was easier.
 #include <algorithm>
 #include <stdlib.h>
 #include <string>
@@ -17,6 +16,10 @@
 #include "cIGZOStream.h"
 #include "cIGZSerializable.h"
 #include "cGZPersistResource.h"
+#include "cSC4City.h"
+#include "cISC4Simulator.h"
+#include "cISC4FloraSimulator.h"
+#include "cISTETerrain.h"
 
 class cIGZMessage2;
 class cIGZMessage2 : public cIGZUnknown
@@ -62,267 +65,8 @@ public:
 };
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 
-struct RetainedRecordData { uint32_t type, group, instance; std::vector<char> data; };
-
-class cISC4City : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual uint32_t GetCitySerialNumber() const = 0;
-	virtual void SetCitySerialNumber(uint32_t dwSerial) = 0;
-	virtual uint32_t GetNewOccupantSerialNumber() = 0;
-	virtual bool GetOriginalLanguageAndCountry(uint32_t& dwLanguage, uint32_t& dwCountry) const = 0;
-	virtual bool GetLastLanguageAndCountry(uint32_t& dwLanguage, uint32_t& dwCountry) = 0;
-	virtual void GetCitySaveFilePath(cIGZString& szPath) const = 0;
-	virtual void SetCitySaveFilePath(const cIGZString & szPath) = 0;
-	virtual void GetCityName(cIGZString& szName) const = 0;
-	virtual void SetCityName(const cIGZString & szName) = 0;
-	virtual bool GetCityNameChanged() const = 0;
-	virtual void SetCityNameChanged(bool bToggle) = 0;
-	virtual void GetMayorName(cIGZString& szName) const = 0;
-	virtual void SetMayorName(const cIGZString & szName) = 0;
-	virtual void GetCityDescription(cIGZString& szDescription) const = 0;
-	virtual void SetCityDescription(const cIGZString & szDescription) = 0;
-	virtual uint32_t GetBirthDate() const = 0;
-	virtual void SetBirthDate(uint32_t dwDate) = 0;
-	virtual bool GetEstablished() const = 0;
-	virtual void SetEstablished(bool bEstablished) = 0;
-	virtual int GetDifficultyLevel() const = 0;
-	virtual void SetDifficultyLevel(int dwLevel) = 0;
-	virtual void GetWorldPosition(float& fLongitude, float& fLatitude) = 0;
-	virtual void SetWorldPosition(float fLongitude, float fLatitude) = 0;
-	virtual float GetWorldBaseElevation() = 0;
-	virtual void SetWorldBaseElevation(float fElevation) = 0;
-	virtual int GetWorldHemisphere() = 0;
-	virtual void * GetDemolitionUtility() const = 0;
-	virtual void * GetHistoryWarehouse() const = 0;
-	virtual void * GetLotManager() const = 0;
-	virtual void * GetOccupantManager() const = 0;
-	virtual void * GetPropManager() const = 0;
-	virtual void * GetZoneManager() const = 0;
-	virtual void * GetLotConfigurationManager() const = 0;
-	virtual void * GetNetworkManager() const = 0;
-	virtual void * GetDispatchManager() const = 0;
-	virtual void * GetTrafficNetwork() const = 0;
-	virtual void * GetPropDeveloper() const = 0;
-	virtual void * GetNetworkLotManager() const = 0;
-	virtual void * GetVehicleManager() const = 0;
-	virtual void * GetPedestrianManager() const = 0;
-	virtual void * GetAircraftManager() const = 0;
-	virtual void * GetWatercraftManager() const = 0;
-	virtual void * GetAutomataControllerManager() const = 0;
-	virtual void * GetAutomataScriptSystem() const = 0;
-	virtual void * GetCitySituationManager() const = 0;
-	virtual void * GetSimulator() const = 0;
-	virtual void * GetAuraSimulator() const = 0;
-	virtual void * GetBudgetSimulator() const = 0;
-	virtual void * GetBuildingDevelopmentSimulator() const = 0;
-	virtual void * GetCommercialSimulator() const = 0;
-	virtual void * GetCrimeSimulator() const = 0;
-	virtual void * GetDemandSimulator() const = 0;
-	virtual void * GetFireProtectionSimulator() const = 0;
-	virtual void * GetFlammabilitySimulator() const = 0;
-	virtual void * GetFloraSimulator() const = 0;
-	virtual void * GetIndustrialSimulator() const = 0;
-	virtual void * GetLandValueSimulator() const = 0;
-	virtual void * GetNeighborsSimulator() const = 0;
-	virtual void * GetOrdinanceSimulator() const = 0;
-	virtual void * GetPlumbingSimulator() const = 0;
-	virtual void * GetPoliceSimulator() const = 0;
-	virtual void * GetPollutionSimulator() const = 0;
-	virtual void * GetPowerSimulator() const = 0;
-	virtual void * GetResidentialSimulator() const = 0;
-	virtual void * GetTrafficSimulator() const = 0;
-	virtual void * GetWeatherSimulator() const = 0;
-	virtual void * GetMySimAgentSimulator() const = 0;
-	virtual void * GetDisasterLayer() const = 0;
-	virtual void * GetCivicBuildingSimulator() const = 0;
-	virtual void * GetParkManager() const = 0;
-	virtual void * GetZoneDeveloper() const = 0;
-	virtual void * GetSeaportDeveloper() const = 0;
-	virtual void * GetAirportDeveloper() const = 0;
-	virtual void * GetLandfillDeveloper() const = 0;
-	virtual void * GetLotDeveloper() const = 0;
-	virtual void * GetTractDeveloper() const = 0;
-	virtual void * GetAdvisorSystem() const = 0;
-	virtual void * GetTutorialSystem() const = 0;
-	virtual void * GetSurfaceWater() const = 0;
-	virtual void * GetTerrain() const = 0;
-	virtual void * GetEffectsManager() const = 0;
-	virtual void * Get24HourClock() const = 0;
-	virtual int GetCitySizeType() const = 0;
-	virtual bool SetSize(float fX, float fZ) = 0;
-	virtual float SizeX() const = 0;
-	virtual float SizeZ() const = 0;
-	virtual float CellWidthX() const = 0;
-	virtual float CellWidthZ() const = 0;
-	virtual uint32_t CellCountX() const = 0;
-	virtual uint32_t CellCountZ() const = 0;
-	virtual void PositionToCell(float fX, float fZ, int& cX, int& cZ) const = 0;
-	virtual void CellCornerToPosition(int cX, int cZ, float& fX, float& fZ) const = 0;
-	virtual void CellCenterToPosition(int cX, int cZ, float& fX, float& fZ) const = 0;
-	virtual int LocationIsInBounds(float fX, float fZ) const = 0;
-	virtual int CellIsInBounds(int cX, int cZ) const = 0;
-	virtual int CellCornerIsInBounds(int cX, int cZ) const = 0;
-	virtual void ToggleSimulationMode() = 0;
-	virtual bool IsInCityTimeSimulationMode() = 0;
-	virtual void EnableSave() = 0;
-	virtual void DisableSave() = 0;
-	virtual bool IsSaveDisabled() = 0;
-	virtual void UIIncreaseLockCount() = 0;
-	virtual void UIDecreaseLockCount() = 0;
-	virtual int32_t UIGetLockCount() = 0;
-	virtual bool SaveObliterated(void * pSegment) = 0;
-};
-
-#define AT(T, off) (*(T *)((char *)this + (off)))
 extern const float gFloatMin;   // 0xA81054
 
-class cSC4City : public cISC4City, public cIGZMessageTarget2, public cIGZSerializable, public cGZPersistResource
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t GetGZCLSID();
-	virtual bool Write(cIGZOStream &s);
-	virtual bool Read(cIGZIStream &s);
-	virtual bool DoMessage(cIGZMessage2 *msg);
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual uint32_t GetCitySerialNumber() const;
-	virtual void SetCitySerialNumber(uint32_t dwSerial);
-	virtual uint32_t GetNewOccupantSerialNumber();
-	virtual bool GetOriginalLanguageAndCountry(uint32_t& dwLanguage, uint32_t& dwCountry) const;
-	virtual bool GetLastLanguageAndCountry(uint32_t& dwLanguage, uint32_t& dwCountry);
-	virtual void GetCitySaveFilePath(cIGZString& szPath) const;
-	virtual void SetCitySaveFilePath(const cIGZString & szPath);
-	virtual void GetCityName(cIGZString& szName) const;
-	virtual void SetCityName(const cIGZString & szName);
-	virtual bool GetCityNameChanged() const;
-	virtual void SetCityNameChanged(bool bToggle);
-	virtual void GetMayorName(cIGZString& szName) const;
-	virtual void SetMayorName(const cIGZString & szName);
-	virtual void GetCityDescription(cIGZString& szDescription) const;
-	virtual void SetCityDescription(const cIGZString & szDescription);
-	virtual uint32_t GetBirthDate() const;
-	virtual void SetBirthDate(uint32_t dwDate);
-	virtual bool GetEstablished() const;
-	virtual void SetEstablished(bool bEstablished);
-	virtual int GetDifficultyLevel() const;
-	virtual void SetDifficultyLevel(int dwLevel);
-	virtual void GetWorldPosition(float& fLongitude, float& fLatitude);
-	virtual void SetWorldPosition(float fLongitude, float fLatitude);
-	virtual float GetWorldBaseElevation();
-	virtual void SetWorldBaseElevation(float fElevation);
-	virtual int GetWorldHemisphere();
-	virtual void * GetDemolitionUtility() const;
-	virtual void * GetHistoryWarehouse() const;
-	virtual void * GetLotManager() const;
-	virtual void * GetOccupantManager() const;
-	virtual void * GetPropManager() const;
-	virtual void * GetZoneManager() const;
-	virtual void * GetLotConfigurationManager() const;
-	virtual void * GetNetworkManager() const;
-	virtual void * GetDispatchManager() const;
-	virtual void * GetTrafficNetwork() const;
-	virtual void * GetPropDeveloper() const;
-	virtual void * GetNetworkLotManager() const;
-	virtual void * GetVehicleManager() const;
-	virtual void * GetPedestrianManager() const;
-	virtual void * GetAircraftManager() const;
-	virtual void * GetWatercraftManager() const;
-	virtual void * GetAutomataControllerManager() const;
-	virtual void * GetAutomataScriptSystem() const;
-	virtual void * GetCitySituationManager() const;
-	virtual void * GetSimulator() const;
-	virtual void * GetAuraSimulator() const;
-	virtual void * GetBudgetSimulator() const;
-	virtual void * GetBuildingDevelopmentSimulator() const;
-	virtual void * GetCommercialSimulator() const;
-	virtual void * GetCrimeSimulator() const;
-	virtual void * GetDemandSimulator() const;
-	virtual void * GetFireProtectionSimulator() const;
-	virtual void * GetFlammabilitySimulator() const;
-	virtual void * GetFloraSimulator() const;
-	virtual void * GetIndustrialSimulator() const;
-	virtual void * GetLandValueSimulator() const;
-	virtual void * GetNeighborsSimulator() const;
-	virtual void * GetOrdinanceSimulator() const;
-	virtual void * GetPlumbingSimulator() const;
-	virtual void * GetPoliceSimulator() const;
-	virtual void * GetPollutionSimulator() const;
-	virtual void * GetPowerSimulator() const;
-	virtual void * GetResidentialSimulator() const;
-	virtual void * GetTrafficSimulator() const;
-	virtual void * GetWeatherSimulator() const;
-	virtual void * GetMySimAgentSimulator() const;
-	virtual void * GetDisasterLayer() const;
-	virtual void * GetCivicBuildingSimulator() const;
-	virtual void * GetParkManager() const;
-	virtual void * GetZoneDeveloper() const;
-	virtual void * GetSeaportDeveloper() const;
-	virtual void * GetAirportDeveloper() const;
-	virtual void * GetLandfillDeveloper() const;
-	virtual void * GetLotDeveloper() const;
-	virtual void * GetTractDeveloper() const;
-	virtual void * GetAdvisorSystem() const;
-	virtual void * GetTutorialSystem() const;
-	virtual void * GetSurfaceWater() const;
-	virtual void * GetTerrain() const;
-	virtual void * GetEffectsManager() const;
-	virtual void * Get24HourClock() const;
-	virtual int GetCitySizeType() const;
-	virtual bool SetSize(float fX, float fZ);
-	virtual float SizeX() const;
-	virtual float SizeZ() const;
-	virtual float CellWidthX() const;
-	virtual float CellWidthZ() const;
-	virtual uint32_t CellCountX() const;
-	virtual uint32_t CellCountZ() const;
-	virtual void PositionToCell(float fX, float fZ, int& cX, int& cZ) const;
-	virtual void CellCornerToPosition(int cX, int cZ, float& fX, float& fZ) const;
-	virtual void CellCenterToPosition(int cX, int cZ, float& fX, float& fZ) const;
-	virtual int LocationIsInBounds(float fX, float fZ) const;
-	virtual int CellIsInBounds(int cX, int cZ) const;
-	virtual int CellCornerIsInBounds(int cX, int cZ) const;
-	virtual void ToggleSimulationMode();
-	virtual bool IsInCityTimeSimulationMode();
-	virtual void EnableSave();
-	virtual void DisableSave();
-	virtual bool IsSaveDisabled();
-	virtual void UIIncreaseLockCount();
-	virtual void UIDecreaseLockCount();
-	virtual int32_t UIGetLockCount();
-	virtual bool SaveObliterated(void * pSegment);
-	// members (offsets from the object start)
-	uint32_t mRefCount;          // +0x20
-	bool m24;                    // +0x24
-	bool mEstablished;           // +0x25
-	int32_t m28;                 // +0x28
-	bool m2C;                    // +0x2C
-	bool mCityNameChanged;       // +0x2D
-	uint32_t m30, m34, m38, m3C, m40, m44, m48;
-	cRZString mSaveFilePath;     // +0x4C
-	cRZString mStr60;            // +0x60
-	cRZString mCityName;         // +0x74
-	cRZString mStr88;            // +0x88
-	cRZString mMayorName;        // +0x9C
-	cRZString mStrB0;            // +0xB0
-	cRZString mDescription;      // +0xC4
-	cRZString mStrD8;            // +0xD8
-	float mLongitude, mLatitude, mElevation;   // +0xEC
-	uint32_t mSaveDisabled, mUILock;           // +0xF8
-	float mSizeX, mSizeZ, mCellWidthX, mCellWidthZ, m110, m114;   // +0x100
-	int32_t mCellCountX, mCellCountZ;          // +0x118
-	uint32_t p120, p124, p128, p12C, p130, p134, p138, p13C, p140, p144, p148, p14C, p150, p154, p158, p15C, p160, p164, p168, p16C, p170, p174, p178, p17C, p180, p184, p188, p18C, p190, p194, p198, p19C, p1A0, p1A4, p1A8, p1AC, p1B0, p1B4, p1B8, p1BC, p1C0, p1C4, p1C8, p1CC, p1D0, p1D4, p1D8, p1DC, p1E0, p1E4, p1E8, p1EC, p1F0, p1F4, p1F8, p1FC, p200;   // +0x120..+0x200
-	bool m204;
-	std::list<RetainedRecordData> mRecords;   // +0x208
-	cSC4City();
-	virtual ~cSC4City();
-	bool WriteRetainedRecords(class cISegWrite *seg);
-};
 #pragma code_seg(".text$00459300")
 bool cSC4City::QueryInterface(uint32_t iid, void **ppv)
 {
@@ -347,218 +91,226 @@ bool cSC4City::QueryInterface(uint32_t iid, void **ppv)
 }
 
 #pragma code_seg(".text$00459390")
-int cSC4City::GetCitySizeType() const
+int32_t cSC4City::GetCitySizeType() const
 {
-	if (AT(int, 0x118) == 0x40)
+	if (mCellCountX == 0x40)
 		return 0;
-	return (AT(int, 0x118) != 0x80) + 1;
+	return (mCellCountX != 0x80) + 1;
 }
 
 #pragma code_seg(".text$00459410")
 void cSC4City::CellCornerToPosition(int cX, int cZ, float &fX, float &fZ) const
 {
-	fX = (float)cX * AT(float, 0x108);
-	fZ = (float)cZ * AT(float, 0x10C);
+	fX = (float)cX * mCellWidthX;
+	fZ = (float)cZ * mCellWidthZ;
 }
 
 #pragma code_seg(".text$00459440")
 void cSC4City::CellCenterToPosition(int cX, int cZ, float &fX, float &fZ) const
 {
-	fX = ((float)cX + 0.5f) * AT(float, 0x108);
-	fZ = ((float)cZ + 0.5f) * AT(float, 0x10C);
+	fX = ((float)cX + 0.5f) * mCellWidthX;
+	fZ = ((float)cZ + 0.5f) * mCellWidthZ;
 }
 
 #pragma code_seg(".text$00459470")
-int cSC4City::LocationIsInBounds(float fX, float fZ) const
+bool cSC4City::LocationIsInBounds(float fX, float fZ) const
 {
-	if (fX >= gFloatMin && fX < AT(float, 0x100) && fZ >= gFloatMin && fZ < AT(float, 0x104))
-		return 1;
-	return 0;
+	return fX >= gFloatMin && fX < mSizeX && fZ >= gFloatMin && fZ < mSizeZ;
 }
 
 #pragma code_seg(".text$004594D0")
-int cSC4City::CellIsInBounds(int cX, int cZ) const
+bool cSC4City::CellIsInBounds(int cX, int cZ) const
 {
-	if (cX >= 0 && cX < AT(int, 0x118) && cZ >= 0 && cZ < AT(int, 0x11C))
-		return 1;
-	return 0;
+	return cX >= 0 && cX < mCellCountX && cZ >= 0 && cZ < mCellCountZ;
 }
 
 #pragma code_seg(".text$00459500")
-int cSC4City::CellCornerIsInBounds(int cX, int cZ) const
+bool cSC4City::CellCornerIsInBounds(int cX, int cZ) const
 {
-	if (cX >= 0 && cX <= AT(int, 0x118) && cZ >= 0 && cZ <= AT(int, 0x11C))
-		return 1;
-	return 0;
+	return cX >= 0 && cX <= mCellCountX && cZ >= 0 && cZ <= mCellCountZ;
 }
 
 #pragma code_seg(".text$00459530")
-uint32_t cSC4City::GetNewOccupantSerialNumber() { return ++AT(uint32_t, 0x34); }
+uint32_t cSC4City::GetNewOccupantSerialNumber() { return ++mLastOccupantSerialNumber; }
 
 #pragma code_seg(".text$00459540")
 bool cSC4City::GetOriginalLanguageAndCountry(uint32_t &dwLanguage, uint32_t &dwCountry) const
 {
-	dwLanguage = AT(uint32_t, 0x38);
-	dwCountry = AT(uint32_t, 0x3C);
+	dwLanguage = mOriginalLanguage;
+	dwCountry = mOriginalCountry;
 	return true;
 }
 
 #pragma code_seg(".text$00459560")
 bool cSC4City::GetLastLanguageAndCountry(uint32_t &dwLanguage, uint32_t &dwCountry)
 {
-	dwLanguage = AT(uint32_t, 0x40);
-	dwCountry = AT(uint32_t, 0x44);
+	dwLanguage = mLastLanguage;
+	dwCountry = mLastCountry;
 	return true;
 }
 
 #pragma code_seg(".text$00459580")
 void cSC4City::GetCitySaveFilePath(cIGZString &szPath) const
 {
-	szPath = AT(cRZString, 0x4C);
+	szPath = mSaveFilePath;
 }
 
 #pragma code_seg(".text$004595A0")
 void cSC4City::SetCitySaveFilePath(const cIGZString &szPath)
 {
-	cIGZString &dest = AT(cRZString, 0x4C);
+	cIGZString &dest = mSaveFilePath;
 	dest = szPath;
 }
 
 #pragma code_seg(".text$004595B0")
-bool cSC4City::GetCityNameChanged() const { return AT(bool, 0x2D); }
+bool cSC4City::GetCityNameChanged() const { return mCityNameChanged; }
 #pragma code_seg(".text$004595C0")
-void cSC4City::SetCityNameChanged(bool bToggle) { AT(bool, 0x2D) = bToggle; }
+void cSC4City::SetCityNameChanged(bool bToggle) { mCityNameChanged = bToggle; }
 
 #pragma code_seg(".text$004595D0")
 void cSC4City::GetWorldPosition(float &fLongitude, float &fLatitude)
 {
-	fLongitude = AT(float, 0xEC);
-	fLatitude = AT(float, 0xF0);
+	fLongitude = mLongitude;
+	fLatitude = mLatitude;
 }
 
 #pragma code_seg(".text$004595F0")
 void cSC4City::SetWorldPosition(float fLongitude, float fLatitude)
 {
-	AT(float, 0xEC) = fLongitude;
+	mLongitude = fLongitude;
 	if (fLongitude > 180.0f)
-		AT(float, 0xEC) = 180.0f;
-	if (AT(float, 0xEC) < -180.0f)
-		AT(float, 0xEC) = -180.0f;
-	AT(float, 0xF0) = fLatitude;
+		mLongitude = 180.0f;
+	if (mLongitude < -180.0f)
+		mLongitude = -180.0f;
+	mLatitude = fLatitude;
 	if (fLatitude > 90.0f)
-		AT(float, 0xF0) = 90.0f;
-	if (AT(float, 0xF0) < -90.0f)
-		AT(float, 0xF0) = -90.0f;
+		mLatitude = 90.0f;
+	if (mLatitude < -90.0f)
+		mLatitude = -90.0f;
 }
 
 #pragma code_seg(".text$00459680")
-void cSC4City::SetWorldBaseElevation(float fElevation) { AT(float, 0xF4) = fElevation; }
+void cSC4City::SetWorldBaseElevation(float fElevation) { mElevation = fElevation; }
 
 #pragma code_seg(".text$00459690")
-int cSC4City::GetWorldHemisphere()
+int32_t cSC4City::GetWorldHemisphere()
 {
-	return AT(float, 0xF0) > gFloatMin ? 1 : 2;
+	return mLatitude > gFloatMin ? 1 : 2;
 }
 
 #pragma code_seg(".text$004596B0")
-bool cSC4City::GetEstablished() const { return AT(bool, 0x25) != 0; }
+bool cSC4City::GetEstablished() const { return mEstablished != 0; }
 
-#define CITYGET(addr, fn, off) \
-	__pragma(code_seg(".text$" #addr)) \
-	void *cSC4City::fn() const { return AT(void *, off); }
-CITYGET(004596C0, GetSurfaceWater, 0x1F0)
-CITYGET(004596D0, Get24HourClock, 0x1F8)
-CITYGET(004596E0, GetAircraftManager, 0x1D8)
-CITYGET(004596F0, GetTrafficNetwork, 0x1E8)
-CITYGET(00459700, GetWatercraftManager, 0x1DC)
-CITYGET(00459710, GetAutomataControllerManager, 0x1E0)
-CITYGET(00459720, GetAutomataScriptSystem, 0x1E4)
-CITYGET(00459730, GetDispatchManager, 0x124)
-CITYGET(00459740, GetSimulator, 0x158)
-CITYGET(00459750, GetAuraSimulator, 0x15C)
-CITYGET(00459760, GetBudgetSimulator, 0x160)
-CITYGET(00459770, GetCommercialSimulator, 0x168)
-CITYGET(00459780, GetDemandSimulator, 0x170)
-CITYGET(00459790, GetLandValueSimulator, 0x184)
-CITYGET(004597A0, GetNeighborsSimulator, 0x188)
-CITYGET(004597B0, GetPlumbingSimulator, 0x190)
-CITYGET(004597C0, GetPoliceSimulator, 0x194)
-CITYGET(004597D0, GetPowerSimulator, 0x19C)
-CITYGET(004597E0, GetResidentialSimulator, 0x1A0)
-CITYGET(004597F0, GetTrafficSimulator, 0x1A4)
-CITYGET(00459800, GetWeatherSimulator, 0x1A8)
-CITYGET(00459810, GetMySimAgentSimulator, 0x1AC)
-CITYGET(00459820, GetCivicBuildingSimulator, 0x1B0)
-CITYGET(00459830, GetDisasterLayer, 0x1C4)
-CITYGET(00459840, GetLandfillDeveloper, 0x1B4)
-CITYGET(00459850, GetAirportDeveloper, 0x1B8)
-CITYGET(00459860, GetSeaportDeveloper, 0x1BC)
-CITYGET(00459870, GetTractDeveloper, 0x140)
-CITYGET(00459880, GetParkManager, 0x1C0)
-CITYGET(00459890, GetAdvisorSystem, 0x1C8)
+#pragma code_seg(".text$004596C0")
+cISTESurfaceWater *cSC4City::GetSurfaceWater() const { return mSurfaceWater; }
+#pragma code_seg(".text$004596D0")
+cISC424HourClock *cSC4City::Get24HourClock() const { return m24HourClock; }
+#pragma code_seg(".text$004596E0")
+cISC4AutomataManager *cSC4City::GetAircraftManager() const { return mAircraftManager; }
+#pragma code_seg(".text$004596F0")
+cISC4TrafficNetwork *cSC4City::GetTrafficNetwork() const { return mTrafficNetwork; }
+#pragma code_seg(".text$00459700")
+cISC4AutomataManager *cSC4City::GetWatercraftManager() const { return mWatercraftManager; }
+#pragma code_seg(".text$00459710")
+cISC4AutomataControllerManager *cSC4City::GetAutomataControllerManager() const { return mAutomataControllerManager; }
+#pragma code_seg(".text$00459720")
+cISC4AutomataScriptSystem *cSC4City::GetAutomataScriptSystem() const { return mAutomataScriptSystem; }
+#pragma code_seg(".text$00459730")
+cISC4DispatchManager *cSC4City::GetDispatchManager() const { return mDispatchManager; }
+#pragma code_seg(".text$00459740")
+cISC4Simulator *cSC4City::GetSimulator() const { return mSimulator; }
+#pragma code_seg(".text$00459750")
+cISC4AuraSimulator *cSC4City::GetAuraSimulator() const { return mAuraSimulator; }
+#pragma code_seg(".text$00459760")
+cISC4BudgetSimulator *cSC4City::GetBudgetSimulator() const { return mBudgetSimulator; }
+#pragma code_seg(".text$00459770")
+cISC4CommercialSimulator *cSC4City::GetCommercialSimulator() const { return mCommercialSimulator; }
+#pragma code_seg(".text$00459780")
+cISC4DemandSimulator *cSC4City::GetDemandSimulator() const { return mDemandSimulator; }
+#pragma code_seg(".text$00459790")
+cISC4LandValueSimulator *cSC4City::GetLandValueSimulator() const { return mLandValueSimulator; }
+#pragma code_seg(".text$004597A0")
+cISC4NeighborsSimulator *cSC4City::GetNeighborsSimulator() const { return mNeighborsSimulator; }
+#pragma code_seg(".text$004597B0")
+cISC4PlumbingSimulator *cSC4City::GetPlumbingSimulator() const { return mPlumbingSimulator; }
+#pragma code_seg(".text$004597C0")
+cISC4PoliceSimulator *cSC4City::GetPoliceSimulator() const { return mPoliceSimulator; }
+#pragma code_seg(".text$004597D0")
+cISC4PowerSimulator *cSC4City::GetPowerSimulator() const { return mPowerSimulator; }
+#pragma code_seg(".text$004597E0")
+cISC4ResidentialSimulator *cSC4City::GetResidentialSimulator() const { return mResidentialSimulator; }
+#pragma code_seg(".text$004597F0")
+cISC4TrafficSimulator *cSC4City::GetTrafficSimulator() const { return mTrafficSimulator; }
+#pragma code_seg(".text$00459800")
+cISC4WeatherSimulator *cSC4City::GetWeatherSimulator() const { return mWeatherSimulator; }
+#pragma code_seg(".text$00459810")
+cISC4MySimAgentSimulator *cSC4City::GetMySimAgentSimulator() const { return mMySimAgentSimulator; }
+#pragma code_seg(".text$00459820")
+cISC4CivicBuildingSimulator *cSC4City::GetCivicBuildingSimulator() const { return mCivicBuildingSimulator; }
+#pragma code_seg(".text$00459830")
+cISC4DisasterLayer *cSC4City::GetDisasterLayer() const { return mDisasterLayer; }
+#pragma code_seg(".text$00459840")
+cISC4LandfillDeveloper *cSC4City::GetLandfillDeveloper() const { return mLandfillDeveloper; }
+#pragma code_seg(".text$00459850")
+cISC4AirportDeveloper *cSC4City::GetAirportDeveloper() const { return mAirportDeveloper; }
+#pragma code_seg(".text$00459860")
+cISC4SeaportDeveloper *cSC4City::GetSeaportDeveloper() const { return mSeaportDeveloper; }
+#pragma code_seg(".text$00459870")
+cISC4TractDeveloper *cSC4City::GetTractDeveloper() const { return mTractDeveloper; }
+#pragma code_seg(".text$00459880")
+cISC4ParkManager *cSC4City::GetParkManager() const { return mParkManager; }
+#pragma code_seg(".text$00459890")
+cISC4AdvisorSystem *cSC4City::GetAdvisorSystem() const { return mAdvisorSystem; }
 
 // the simulator (slot 29 = in-city-time test, 30 = set; names inferred)
-class cISimulatorTime : public cIGZUnknown
-{
-public:
-	virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9();
-	virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16();
-	virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23();
-	virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28();
-	virtual int IsInCityTime();            // 29 (+0x74)
-	virtual void SetInCityTime(bool b);    // 30 (+0x78)
-};
 
 #pragma code_seg(".text$004598F0")
 void cSC4City::EnableSave()
 {
-	if (AT(uint32_t, 0xF8) > 0)
-		--AT(uint32_t, 0xF8);
+	if (mSaveDisabled > 0)
+		--mSaveDisabled;
 }
 #pragma code_seg(".text$00459910")
-void cSC4City::DisableSave() { ++AT(uint32_t, 0xF8); }
+void cSC4City::DisableSave() { ++mSaveDisabled; }
 #pragma code_seg(".text$00459920")
-bool cSC4City::IsSaveDisabled() { return AT(uint32_t, 0xF8) > 0; }
+bool cSC4City::IsSaveDisabled() { return mSaveDisabled > 0; }
 #pragma code_seg(".text$00459930")
-void cSC4City::UIIncreaseLockCount() { ++AT(uint32_t, 0xFC); }
+void cSC4City::UIIncreaseLockCount() { ++mUILock; }
 #pragma code_seg(".text$00459940")
 void cSC4City::UIDecreaseLockCount()
 {
-	if (AT(uint32_t, 0xFC) > 0)
-		--AT(uint32_t, 0xFC);
+	if (mUILock > 0)
+		--mUILock;
 }
 #pragma code_seg(".text$00459960")
-int32_t cSC4City::UIGetLockCount() { return AT(int32_t, 0xFC); }
-class cISimSlot33 : public cIGZUnknown { public: virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32();  virtual void Slot33(bool b); };
-class cISaveSlot90 : public cIGZUnknown { public: virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55(); virtual void S56(); virtual void S57(); virtual void S58(); virtual void S59(); virtual void S60(); virtual void S61(); virtual void S62(); virtual void S63(); virtual void S64(); virtual void S65(); virtual void S66(); virtual void S67(); virtual void S68(); virtual void S69(); virtual void S70(); virtual void S71(); virtual void S72(); virtual void S73(); virtual void S74(); virtual void S75(); virtual void S76(); virtual void S77(); virtual void S78(); virtual void S79(); virtual void S80(); virtual void S81(); virtual void S82(); virtual void S83(); virtual void S84(); virtual void S85(); virtual void S86(); virtual void S87(); virtual void S88(); virtual void S89();  virtual void Slot90(void *p); };
-class cISaveSlot24 : public cIGZUnknown { public: virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23();  virtual void Slot24(void *p); };
+int32_t cSC4City::UIGetLockCount() { return mUILock; }
 
 #pragma code_seg(".text$004599B0")
 uint32_t cSC4City::Release()
 {
-	if (AT(uint32_t, 0x20) > 1)
-		return --AT(uint32_t, 0x20);
+	if (mRefCount > 1)
+		return --mRefCount;
 	Shutdown();
 	delete this;
 	return 0;
 }
 
 #pragma code_seg(".text$00459970")
-bool cSC4City::SaveObliterated(void *seg)
+bool cSC4City::SaveObliterated(cIGZPersistDBSegment *seg)
 {
-	if (AT(cISaveSlot90 *, 0x1F4))
-		AT(cISaveSlot90 *, 0x1F4)->Slot90(seg);
-	if (AT(cISaveSlot24 *, 0x17C))
-		AT(cISaveSlot24 *, 0x17C)->Slot24(seg);
+	if (mTerrain)
+		mTerrain->SaveObliterated(seg);
+	if (mFloraSimulator)
+		mFloraSimulator->SaveObliterated(seg);
 	return true;
 }
 
 #pragma code_seg(".text$00459A80")
 void cSC4City::SetEstablished(bool bEstablished)
 {
-	if ((int)bEstablished != (int)(AT(bool, 0x25) != 0))
+	if ((int)bEstablished != (int)(mEstablished != 0))
 	{
-		AT(bool, 0x25) = bEstablished;
+		mEstablished = bEstablished;
 		cIGZMessage2 *msg = new cIGZMessage2;
 		if (msg)
 			msg->AddRef();
@@ -566,45 +318,45 @@ void cSC4City::SetEstablished(bool bEstablished)
 		msg->SetVoid1(this);
 		msg->SetIGZUnknown(static_cast<cISC4City *>(this));
 		gMessageServer->MessageSend(msg);
-		AT(cISimSlot33 *, 0x158)->Slot33(bEstablished);
+		mSimulator->SetCityEstablished(bEstablished);
 		msg->Release();
 	}
 }
 
 #pragma code_seg(".text$00459DC0")
-void cSC4City::GetCityName(cIGZString &szName) const { szName.FromChar(AT(cRZString, 0x74).data(), AT(cRZString, 0x74).size()); }
+void cSC4City::GetCityName(cIGZString &szName) const { szName.FromChar(mCityName.data(), mCityName.size()); }
 #pragma code_seg(".text$00459DE0")
-void cSC4City::GetMayorName(cIGZString &szName) const { szName.FromChar(AT(cRZString, 0x9C).data(), AT(cRZString, 0x9C).size()); }
+void cSC4City::GetMayorName(cIGZString &szName) const { szName.FromChar(mMayorName.data(), mMayorName.size()); }
 #pragma code_seg(".text$00459E10")
-void cSC4City::GetCityDescription(cIGZString &szDescription) const { szDescription.FromChar(AT(cRZString, 0xC4).data(), AT(cRZString, 0xC4).size()); }
+void cSC4City::GetCityDescription(cIGZString &szDescription) const { szDescription.FromChar(mDescription.data(), mDescription.size()); }
 
 #pragma code_seg(".text$0045A360")
 uint32_t cSC4City::GetGZCLSID() { return 0x8990C372; }
 #pragma code_seg(".text$0045A370")
-float cSC4City::SizeX() const { return AT(float, 0x100); }
+float cSC4City::SizeX() const { return mSizeX; }
 #pragma code_seg(".text$0045A380")
-float cSC4City::SizeZ() const { return AT(float, 0x104); }
+float cSC4City::SizeZ() const { return mSizeZ; }
 #pragma code_seg(".text$0045A390")
-float cSC4City::CellWidthX() const { return AT(float, 0x108); }
+float cSC4City::CellWidthX() const { return mCellWidthX; }
 #pragma code_seg(".text$0045A3A0")
-float cSC4City::CellWidthZ() const { return AT(float, 0x10C); }
+float cSC4City::CellWidthZ() const { return mCellWidthZ; }
 #pragma code_seg(".text$004598A0")
 bool cSC4City::IsInCityTimeSimulationMode()
 {
-	if (AT(cISimulatorTime *, 0x158))
-		return !AT(cISimulatorTime *, 0x158)->IsInCityTime();
+	if (mSimulator)
+		return !mSimulator->GetSimTime();
 	return true;
 }
 
 #pragma code_seg(".text$004598C0")
 void cSC4City::ToggleSimulationMode()
 {
-	if (AT(cISimulatorTime *, 0x158))
+	if (mSimulator)
 	{
-		if (!AT(cISimulatorTime *, 0x158)->IsInCityTime())
-			AT(cISimulatorTime *, 0x158)->SetInCityTime(true);
+		if (!mSimulator->GetSimTime())
+			mSimulator->SetSimTime(true);
 		else
-			AT(cISimulatorTime *, 0x158)->SetInCityTime(false);
+			mSimulator->SetSimTime(false);
 	}
 }
 void __cdecl FUN_00602100(cSC4City *city);

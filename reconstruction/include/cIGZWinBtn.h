@@ -36,7 +36,7 @@ public:
 	virtual bool GetFontStyle(uint32_t &style) = 0;
 	virtual bool SetFontColor(int32_t unknown1, uint32_t unknown2) = 0;   // slot 23
 	virtual bool GetFontColor(int32_t unknown1, uint32_t &unknown2) const = 0;   // slot 25
-	virtual bool SetFontColor(int32_t unknown1, cRZColor &unknown2) = 0;   // slot 22
+	virtual bool SetFontColor(int32_t index, cRZColor packed) = 0;   // slot 22; gzcom-dll has a reference, 0x009B0174 and the Mac name a value
 	virtual bool GetFontColor(int32_t unknown1, cRZColor &unknown2) const = 0;   // slot 24
 	virtual bool ClearFontColor(int32_t unknown1) = 0;
 	virtual bool SetCaptionStyle(int32_t style) = 0;
@@ -61,8 +61,8 @@ public:
 	virtual uint32_t GetSoundID(int32_t type) const = 0;
 	virtual void SetID(uint32_t unknown1) = 0;
 	virtual uint32_t GetID() const = 0;
-	virtual bool SetCaption(const cIGZString &caption) = 0;
-	virtual cIGZString *GetCaption() = 0;   // slot 50
+	virtual cIGZString &SetCaption(const cIGZString &text) = 0;   // slot 49; gzcom-dll says bool. One method of cGZWinBtn overrides this slot and that of cIGZWin
+	virtual cIGZString *GetCaption() const = 0;   // slot 50, likewise
 };
 
 #endif

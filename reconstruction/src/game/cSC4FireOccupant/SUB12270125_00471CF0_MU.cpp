@@ -7,20 +7,9 @@
 #include "cRZRandom.h"
 #include "cS3DMatrix3.h"
 #include "cISC4Occupant.h"
+#include "cS3DTransform.h"
 
 extern float DAT_00b21640_00471CF0;   // fill value of an unset vector component
-
-struct cS3DTransform_00471CF0
-{
-	uint8_t changeCount_00471CF0;
-	uint8_t flags;
-	cS3DMatrix3 rotation;                                       // +0x04
-	cS3DVector3 position;                                       // +0x28
-	float scale;                                                // +0x34
-
-	// expanded in vector::resize (0x00471C60)
-	cS3DTransform_00471CF0() : changeCount_00471CF0(0), flags(0), scale(1.0f), position(0.0f, 0.0f, 0.0f) {}
-};
 
 // The game's vector takes the fill value of resize() by reference, the build's by value.
 template <class T> class cGameVector_00471CF0 : public std::vector<T>
@@ -47,14 +36,14 @@ struct tMeshTriangle_00471CF0
 {
 	bool isFacingReference;                                             // normal against a constant direction (0x00B07FBC)
 	float cumulativeArea;                                       // +0x04, including the triangles before it
-	const cS3DTransform_00471CF0 *transform;                             // +0x08
+	const cS3DTransform *transform;                             // +0x08
 	const cS3DVector3 *corner0;                                 // +0x0c
 	const cS3DVector3 *corner1;                                 // +0x10
 	const cS3DVector3 *corner2;                                 // +0x14
 	cS3DVector3 normal;                                         // +0x18
 	uint32_t side;                                              // +0x24, 0 to 3
 
-	tMeshTriangle_00471CF0(float areaBefore, const cS3DTransform_00471CF0 *transform, const cS3DVector3 *corner0,
+	tMeshTriangle_00471CF0(float areaBefore, const cS3DTransform *transform, const cS3DVector3 *corner0,
 	              const cS3DVector3 *corner1, const cS3DVector3 *corner2);   // 0x00470EC0
 	tMeshTriangle_00471CF0(const tMeshTriangle_00471CF0 &o)
 		: isFacingReference(o.isFacingReference), cumulativeArea(o.cumulativeArea), transform(o.transform),
@@ -85,7 +74,7 @@ class cISC4ModelPart_00471CF0 : public cIGZUnknown
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual void GetTransform(cS3DTransform_00471CF0 *transform);        // +0x24
+	virtual void GetTransform(cS3DTransform *transform);        // +0x24
 };
 class cISC43DPlaceableObject : public cIGZUnknown
 {
@@ -109,7 +98,7 @@ bool PlaceFlamesOnOccupant_00471CF0(uint32_t count, cISC4Occupant *occupant, cGa
 
 			float totalArea = 0.0f;
 			std::vector<tMeshTriangle_00471CF0> triangles;
-			cGameVector_00471CF0<cS3DTransform_00471CF0> transforms;
+			cGameVector_00471CF0<cS3DTransform> transforms;
 			transforms.resize(partCount);
 			for (uint32_t i = 0; i < partCount; i++)
 			{
@@ -161,7 +150,7 @@ bool PlaceFlamesOnOccupant_00471CF0(uint32_t count, cISC4Occupant *occupant, cGa
 				placement.side = triangle.side;
 				placement.position = *triangle.corner0 * weight0 + *triangle.corner1 * weight1 + *triangle.corner2 * weight2;
 				placement.position += triangle.GetNormal();
-				const cS3DTransform_00471CF0 &transform = *triangle.transform;   // loaded once (0x0047227C) across the stores to the placement
+				const cS3DTransform &transform = *triangle.transform;   // loaded once (0x0047227C) across the stores to the placement
 				placement.position = transform.rotation * placement.position;
 				placement.position *= transform.scale;
 				placement.position += transform.position;

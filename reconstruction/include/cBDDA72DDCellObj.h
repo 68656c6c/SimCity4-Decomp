@@ -5,16 +5,16 @@
 #include "cIBDDA72DDCell.h"
 
 struct cBDDA72DDCellData;
-class cClass3C1CF59E;
+class cFreshPlayer;
 
 class cBDDA72DDCellObj : public cIBDDA72DDCell, public cBDDA72DDCellSide
 {
 public:
-	cBDDA72DDCellObj(cClass3C1CF59E *owner);
+	cBDDA72DDCellObj(cFreshPlayer *owner);
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual void Unused03();
+	virtual cIBDDA72DDInner *GetInner();
 	virtual void SetData(cBDDA72DDCellData *data);
 	virtual void Start();
 	virtual void Update();

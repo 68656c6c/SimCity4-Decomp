@@ -15,111 +15,9 @@
 #include "cIGZOStream.h"
 #include "cIGZPersistResource.h"
 #include "cIGZPersistSurveyorWriter.h"
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(cRZAutoRefCount const &other)
-	{
-		p = other.p;
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q);
-	T *operator->() const { return p; }
-	T &operator*() const { return *p; }
-	operator T *() const { return p; }
-	void **AsPPVoid() { return (void **)&p; }
-
-	T *p;
-};
-
-struct cGZPersistTypeInfo
-{
-	cRZAutoRefCount<cIGZString> name;
-	uint32_t clsid;
-	uint32_t data;
-};
-
-class cIGZPersistSerializable2 : public cIGZUnknown
-{
-public:
-	virtual bool ReadFrom(void *reader) = 0;
-	virtual cGZPersistTypeInfo TypeInfo() const = 0;
-	virtual void WriteTo(cIGZPersistWriter *writer) const = 0;
-};
-
-class cIGZPersistResource2 : public cIGZPersistSerializable2
-{
-};
-
-class cIGZPersistSerializableReferent : public cIGZPersistSerializable2
-{
-public:
-	virtual cIGZPersistResource2 *Resource() const = 0;   // (inferred)
-	virtual cIGZPersistResource *KeyHolder() = 0;          // +0x1C (inferred)
-	virtual void Slot8() = 0;
-	virtual void Slot9() = 0;
-	virtual void Slot10() = 0;                             // +0x28
-};
+#include "cGZPersistBinaryWriter.h"
 
 cIGZCOM *GZCOM();   // 0x0090DDF1
-
-// The stack of surveyors is a deque whose constructor (0x0089223D) and
-// destructor (0x00983105) the original did not inline.
-struct cSurveyorStack : public std::deque<cRZAutoRefCount<cIGZPersistSurveyorWriter> >
-{
-	cSurveyorStack();
-	~cSurveyorStack();
-};
-
-class cGZPersistBinaryWriter : public cIGZPersistWriter
-{
-public:
-	cGZPersistBinaryWriter();
-	virtual ~cGZPersistBinaryWriter();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void WriteRoot(cIGZPersistResource2 const *resource, cIGZOStream *stream);
-	virtual void WriteBool(char const *name, bool value);
-	virtual void WriteSint8(char const *name, int8_t value);
-	virtual void WriteUint8(char const *name, uint8_t value);
-	virtual void WriteSint16(char const *name, int16_t value);
-	virtual void WriteUint16(char const *name, uint16_t value);
-	virtual void WriteSint32(char const *name, int32_t value);
-	virtual void WriteUint32(char const *name, uint32_t value);
-	virtual void WriteFloat32(char const *name, float value);
-	virtual void WriteFloat64(char const *name, double value);
-	virtual void WriteBoolArray(char const *name, bool const *array, uint32_t length);
-	virtual void WriteSint8Array(char const *name, int8_t const *array, uint32_t length);
-	virtual void WriteUint8Array(char const *name, uint8_t const *array, uint32_t length);
-	virtual void WriteSint16Array(char const *name, int16_t const *array, uint32_t length);
-	virtual void WriteUint16Array(char const *name, uint16_t const *array, uint32_t length);
-	virtual void WriteSint32Array(char const *name, int32_t const *array, uint32_t length);
-	virtual void WriteUint32Array(char const *name, uint32_t const *array, uint32_t length);
-	virtual void WriteFloat32Array(char const *name, float const *array, uint32_t length);
-	virtual void WriteFloat64Array(char const *name, double const *array, uint32_t length);
-	virtual void WriteString(char const *name, cIGZString const *str);
-	virtual void WriteString(char const *name, char const *str);
-	virtual void WriteObject(char const *name, cIGZPersistSerializable2 const *obj);
-	virtual void WriteObjectRef(char const *name, cIGZPersistSerializableReferent const *obj);
-	virtual void WriteObjectRef(char const *name, cIGZUnknown const *obj);
-	virtual void WriteTypeInfo(cGZPersistTypeInfo const &info);
-	virtual cIGZOStream *OutputStream();
-
-protected:
-	int32_t refCount;                                       // +0x04
-	cSurveyorStack surveyors;          // +0x08
-};
 
 template class std::deque<cRZAutoRefCount<cIGZPersistSurveyorWriter> >;
 
@@ -132,7 +30,7 @@ inline void PutUint32(cIGZOStream *s, uint32_t v)
 void cGZPersistBinaryWriter::WriteRoot(cIGZPersistResource2 const *resource, cIGZOStream *stream)
 {
 	cRZAutoRefCount<cIGZPersistSurveyorWriter> surveyor;
-	GZCOM()->GetClassObject(0xBB194C78, 0x9B194C66, surveyor.AsPPVoid());
+	GZCOM()->GetClassObject(0xBB194C78, 0x9B194C66, reinterpret_cast<void **>(surveyor.AsPPObj()));
 	surveyors.push_back(surveyor);
 	surveyors.back()->WriteRoot(resource, stream);
 	uint32_t count = surveyors.back()->NumObjectRefs();

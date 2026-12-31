@@ -3,6 +3,7 @@
 #include <vector>
 #include "cRZRandom.h"
 #include "cISC4Simulator.h"
+#include "cIGZDate.h"
 
 struct cLotSlot_00699440
 {
@@ -31,18 +32,6 @@ public:
 	virtual void vfn_0x30_00699440(); virtual void vfn_0x34_00699440(); virtual void vfn_0x38_00699440(); virtual void vfn_0x3c_00699440();
 	virtual void vfn_0x40_00699440(); virtual void vfn_0x44_00699440();
 	virtual cISC4DeveloperStats_00699440 *GetStats();   // +0x48
-};
-class cIGZDate
-{
-public:
-	virtual void vfn_0x00_00699440(); virtual void vfn_0x04_00699440(); virtual void vfn_0x08_00699440(); virtual void vfn_0x0c_00699440();
-	virtual void vfn_0x10_00699440(); virtual void vfn_0x14_00699440(); virtual void vfn_0x18_00699440(); virtual void vfn_0x1c_00699440();
-	virtual void vfn_0x20_00699440(); virtual void vfn_0x24_00699440(); virtual void vfn_0x28_00699440(); virtual void vfn_0x2c_00699440();
-	virtual void vfn_0x30_00699440(); virtual void vfn_0x34_00699440(); virtual void vfn_0x38_00699440(); virtual void vfn_0x3c_00699440();
-	virtual void vfn_0x40_00699440(); virtual void vfn_0x44_00699440(); virtual void vfn_0x48_00699440(); virtual void vfn_0x4c_00699440();
-	virtual void vfn_0x50_00699440(); virtual void vfn_0x54_00699440(); virtual void vfn_0x58_00699440(); virtual void vfn_0x5c_00699440();
-	virtual void vfn_0x60_00699440(); virtual void vfn_0x64_00699440();
-	virtual uint32_t DayNumber();   // +0x68
 };
 extern cISC4Simulator *gSimulator_00699440;   // 0x00B43D5C
 extern cRZRandom gRandom_00699440;   // 0x00B485F0

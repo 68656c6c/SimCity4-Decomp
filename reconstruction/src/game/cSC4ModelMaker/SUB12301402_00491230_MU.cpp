@@ -1,6 +1,11 @@
 #include <math.h>
 #include <vector>
 #include "cRZAutoRefCount.h"
+#include "cISCPropertyHolder.h"
+#include "cISC4BuildingOccupant.h"
+#include "cISC4PropOccupant.h"
+#include "cISC4FloraOccupant.h"
+#include "cIGZPersistResourceManager.h"
 #pragma intrinsic(sin, cos)
 typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
@@ -87,23 +92,6 @@ struct cGZPersistResourceKey
 	uint32_t type, group, instance;
 	cGZPersistResourceKey(uint32_t type_, uint32_t group_, uint32_t instance_) : type(type_), group(group_), instance(instance_) {}
 };
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-class cISCPropertyHolder_00491230 : public cIGZUnknown
-{
-public:
-	virtual bool HasProperty(uint32_t id);                       // +0x0c
-};
-class cIGZPersistResourceManager_00491230 : public cIGZUnknown
-{
-public:
-	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, void **object, uint32_t unknown, void *context);   // +0x0c
-};
 class cISC43DPlaceableObject_00491230
 {
 public:
@@ -115,7 +103,7 @@ class cISC4Occupant_00491230 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISCPropertyHolder_00491230 *AsPropertyHolder();              // +0x18
+	virtual cISCPropertyHolder *AsPropertyHolder();              // +0x18
 	virtual uint32_t GetType();                                  // +0x1c
 	virtual void GetPosition(cS3DVector3_00491230 *position);             // +0x20
 	virtual void vfn_0x24();
@@ -123,29 +111,6 @@ public:
 	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual cISC43DPlaceableObject_00491230 *GetPlaceableObject();                       // +0x4c
-};
-class cISC4BuildingOccupant_00491230 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual int GetOrientation();                          // +0x38
-};
-class cISC4PropOccupant_00491230 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual int GetOrientation();                              // +0x24
-};
-class cISC4FloraOccupant_00491230 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual int GetOrientation();                             // +0x30
 };
 
 struct cGDVertexBuffer_00491230
@@ -225,7 +190,7 @@ struct cSC4AppGlobals_00491230
 };
 extern cSC4AppGlobals_00491230 *DAT_00b43cc4_00491230;
 
-bool GetPropertyValue_00491230(cISCPropertyHolder_00491230 *properties, uint32_t id, bool *value);   // 0x005FD390
+bool GetPropertyValue_00491230(cISCPropertyHolder *properties, uint32_t id, bool *value);   // 0x005FD390
 uint32_t GetModelInstanceID_00491230(cISC4Occupant_00491230 *occupant, int zoom, int rotation, int orientation, bool viewIndependent, uint32_t *type, uint32_t *group);   // 0x00497180
 void TransformBox_00491230(const cS3DTransform_00491230 *transform, cS3DBox_00491230 *box);   // 0x007F8170
 void GDGatherElements_00491230(uint32_t count, const char *format, void *target, const void *source, uint32_t element, uint32_t index);   // 0x008D0520
@@ -247,10 +212,10 @@ class cSC4ModelMaker
 {
 public:
 	bool CreateOccupantShadow(cISC4Occupant_00491230 *occupant, int zoom, int rotation);
-	void FindModelTransform(cISCPropertyHolder_00491230 *properties, bool viewIndependent, int orientation, const cS3DVector3_00491230 &position, const cS3DVector3_00491230 *offset, cS3DTransform_00491230 &transform);   // 0x0048FA40
+	void FindModelTransform(cISCPropertyHolder *properties, bool viewIndependent, int orientation, const cS3DVector3_00491230 &position, const cS3DVector3_00491230 *offset, cS3DTransform_00491230 &transform);   // 0x0048FA40
 
 	char pad_0x00[0x10];
-	cIGZPersistResourceManager_00491230 *mResourceManager;                // +0x10
+	cIGZPersistResourceManager *mResourceManager;                // +0x10
 	char pad_0x14[4];
 	cCameraControl_00491230 *mCameraControl;                              // +0x18
 	char pad_0x1c[0x70 - 0x1c];
@@ -262,7 +227,7 @@ public:
 // texture of each of its parts to the terrain as a shadow overlay.
 bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant_00491230 *occupant, int zoom, int rotation)
 {
-	cISCPropertyHolder_00491230 *properties = occupant->AsPropertyHolder();
+	cISCPropertyHolder *properties = occupant->AsPropertyHolder();
 	if (!properties)
 		return false;
 	bool noShadow;
@@ -270,9 +235,9 @@ bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant_00491230 *occupant, int 
 		return false;
 
 	// codegen-only: the body of QueryFor written out for the building; the call gives other code
-	cISC4BuildingOccupant_00491230 *queriedBuilding = 0;
+	cISC4BuildingOccupant *queriedBuilding = 0;
 	occupant->QueryInterface(0x87dda3a9, (void **)&queriedBuilding);
-	cRZAutoRefCount<cISC4BuildingOccupant_00491230> building(queriedBuilding);
+	cRZAutoRefCount<cISC4BuildingOccupant> building(queriedBuilding);
 	if (queriedBuilding)
 		queriedBuilding->Release();
 	int orientation;
@@ -287,7 +252,7 @@ bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant_00491230 *occupant, int 
 	}
 	if (!found)
 	{
-		cRZAutoRefCount<cISC4PropOccupant_00491230> prop = QueryFor_00491230<cISC4PropOccupant_00491230>(occupant, 0xe9793a65);
+		cRZAutoRefCount<cISC4PropOccupant> prop = QueryFor_00491230<cISC4PropOccupant>(occupant, 0xe9793a65);
 		if (prop)
 		{
 			if (DAT_00b43cc4_00491230->preferences->shadowDetail < 3)
@@ -301,7 +266,7 @@ bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant_00491230 *occupant, int 
 	}
 	if (!found)
 	{
-		cRZAutoRefCount<cISC4FloraOccupant_00491230> flora = QueryFor_00491230<cISC4FloraOccupant_00491230>(occupant, 0xc83dd057);
+		cRZAutoRefCount<cISC4FloraOccupant> flora = QueryFor_00491230<cISC4FloraOccupant>(occupant, 0xc83dd057);
 		if (flora)
 		{
 			orientation = flora->GetOrientation();

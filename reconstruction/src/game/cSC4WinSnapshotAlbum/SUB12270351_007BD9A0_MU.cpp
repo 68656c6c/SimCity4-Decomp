@@ -5,136 +5,12 @@
 #include <vector>
 #include "gzcom.h"
 #include "cRZString.h"
-
-class cRZTime_007BD9A0
-{
-public:
-	uint32_t Seconds_007BD9A0() const;
-	uint32_t mTime;
-};
-
-class cRZDate_007BD9A0
-{
-public:
-	cRZDate_007BD9A0();
-	virtual ~cRZDate_007BD9A0();
-protected:
-	uint32_t dateCode;
-};
-
-class cIGZDate_007BD9A0 : public cIGZUnknown
-{
-public:
-	virtual void Set(uint32_t day, uint32_t year) = 0;
-	virtual void Set(uint32_t month, uint32_t day, uint32_t year) = 0;
-	virtual void Set(const cRZTime_007BD9A0 &time) = 0;
-	virtual void Set(uint32_t dateCode) = 0;
-	virtual void Set(const char *monthAbbr, uint32_t day, uint32_t year) = 0;
-	virtual void Copy(const cIGZDate_007BD9A0 &src) = 0;
-	virtual void Clone_007BD9A0(cIGZDate_007BD9A0 **out) = 0;
-	virtual bool Between_007BD9A0(const cIGZDate_007BD9A0 &lower, const cIGZDate_007BD9A0 &upper) const = 0;
-	virtual int CompareTo(const cIGZDate_007BD9A0 &other) const = 0;
-	virtual uint32_t WeekDay_007BD9A0() const = 0;
-	virtual uint32_t Year() const = 0;
-	virtual uint32_t DayOfYear_007BD9A0() const = 0;
-	virtual uint32_t DayOfMonth() const = 0;
-	virtual uint32_t FirstDayOfMonth_007BD9A0() const = 0;
-	virtual uint32_t FirstDayOfMonth_007BD9A0(uint32_t month) const = 0;
-	virtual uint32_t Hash() const = 0;
-	virtual bool IsValid() const = 0;
-	virtual int Leap_007BD9A0() const = 0;
-	virtual void MaxDate_007BD9A0(const cIGZDate_007BD9A0 &other, cIGZDate_007BD9A0 &result) const = 0;
-	virtual void MinDate_007BD9A0(const cIGZDate_007BD9A0 &other, cIGZDate_007BD9A0 &result) const = 0;
-	virtual uint32_t Month() const = 0;
-	virtual void Previous_007BD9A0(uint32_t dayOfWeek, cIGZDate_007BD9A0 &result) const = 0;
-	virtual uint32_t YearLastTwoDigits_007BD9A0() const = 0;
-	virtual uint32_t DayNumber() const = 0;
-	virtual bool operator<(const cIGZDate_007BD9A0 &other) const = 0;
-	virtual bool operator<=(const cIGZDate_007BD9A0 &other) const = 0;
-	virtual bool operator>(const cIGZDate_007BD9A0 &other) const = 0;
-	virtual bool operator>=(const cIGZDate_007BD9A0 &other) const = 0;
-	virtual bool operator==(const cIGZDate_007BD9A0 &other) const = 0;
-	virtual bool operator!=(const cIGZDate_007BD9A0 &other) const = 0;
-	virtual int32_t operator-(const cIGZDate_007BD9A0 &other) const = 0;
-	virtual int32_t operator+(const cIGZDate_007BD9A0 &other) const = 0;
-	virtual int32_t operator-(int32_t days) const = 0;
-	virtual int32_t operator+(int32_t days) const = 0;
-	virtual cIGZDate_007BD9A0 &operator++() = 0;
-	virtual cIGZDate_007BD9A0 &operator--() = 0;
-	virtual cIGZDate_007BD9A0 &operator+=(int32_t days) = 0;
-	virtual cIGZDate_007BD9A0 &operator-=(int32_t days) = 0;
-	virtual void DateString_007BD9A0(cIGZString &out, uint32_t format) const = 0;
-	virtual bool DayWithinMonth_007BD9A0(uint32_t month, uint32_t day, uint32_t year) = 0;
-	virtual uint32_t DaysInYear_007BD9A0(uint32_t year) = 0;
-	virtual uint32_t Jday_007BD9A0(uint32_t month, uint32_t day, uint32_t year) = 0;
-	virtual int LeapYear_007BD9A0(uint32_t year) = 0;
-};
-
-class cGZDate_007BD9A0 : public cRZDate_007BD9A0, public cIGZDate_007BD9A0
-{
-public:
-	cGZDate_007BD9A0();
-	cGZDate_007BD9A0(const cIGZDate_007BD9A0 &d);
-	cGZDate_007BD9A0(const cGZDate_007BD9A0 &d);
-	cGZDate_007BD9A0(const cRZDate_007BD9A0 &d);
-	cGZDate_007BD9A0(uint32_t month, uint32_t day, uint32_t year);
-	cGZDate_007BD9A0(uint32_t dateCode);
-	virtual ~cGZDate_007BD9A0();   // 0x009128BF
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void Set(uint32_t day, uint32_t year);
-	virtual void Set(uint32_t month, uint32_t day, uint32_t year);
-	virtual void Set(const cRZTime_007BD9A0 &time);
-	virtual void Set(uint32_t dateCode);
-	virtual void Set(const char *monthAbbr, uint32_t day, uint32_t year);
-	virtual void Copy(const cIGZDate_007BD9A0 &src);
-	virtual void Clone_007BD9A0(cIGZDate_007BD9A0 **out);
-	virtual bool Between_007BD9A0(const cIGZDate_007BD9A0 &lower, const cIGZDate_007BD9A0 &upper) const;
-	virtual int CompareTo(const cIGZDate_007BD9A0 &other) const;
-	virtual uint32_t WeekDay_007BD9A0() const;
-	virtual uint32_t Year() const;
-	virtual uint32_t DayOfYear_007BD9A0() const;
-	virtual uint32_t DayOfMonth() const;
-	virtual uint32_t FirstDayOfMonth_007BD9A0() const;
-	virtual uint32_t FirstDayOfMonth_007BD9A0(uint32_t month) const;
-	virtual uint32_t Hash() const;
-	virtual bool IsValid() const;
-	virtual int Leap_007BD9A0() const;
-	virtual void MaxDate_007BD9A0(const cIGZDate_007BD9A0 &other, cIGZDate_007BD9A0 &result) const;
-	virtual void MinDate_007BD9A0(const cIGZDate_007BD9A0 &other, cIGZDate_007BD9A0 &result) const;
-	virtual uint32_t Month() const;
-	virtual void Previous_007BD9A0(uint32_t dayOfWeek, cIGZDate_007BD9A0 &result) const;
-	virtual uint32_t YearLastTwoDigits_007BD9A0() const;
-	virtual uint32_t DayNumber() const;
-	virtual bool operator<(const cIGZDate_007BD9A0 &other) const;
-	virtual bool operator<=(const cIGZDate_007BD9A0 &other) const;
-	virtual bool operator>(const cIGZDate_007BD9A0 &other) const;
-	virtual bool operator>=(const cIGZDate_007BD9A0 &other) const;
-	virtual bool operator==(const cIGZDate_007BD9A0 &other) const;
-	virtual bool operator!=(const cIGZDate_007BD9A0 &other) const;
-	virtual int32_t operator-(const cIGZDate_007BD9A0 &other) const;
-	virtual int32_t operator+(const cIGZDate_007BD9A0 &other) const;
-	virtual int32_t operator-(int32_t days) const;
-	virtual int32_t operator+(int32_t days) const;
-	virtual cIGZDate_007BD9A0 &operator++();
-	virtual cIGZDate_007BD9A0 &operator--();
-	virtual cIGZDate_007BD9A0 &operator+=(int32_t days);
-	virtual cIGZDate_007BD9A0 &operator-=(int32_t days);
-	virtual void DateString_007BD9A0(cIGZString &out, uint32_t format) const;
-	virtual bool DayWithinMonth_007BD9A0(uint32_t month, uint32_t day, uint32_t year);
-	virtual uint32_t DaysInYear_007BD9A0(uint32_t year);
-	virtual uint32_t Jday_007BD9A0(uint32_t month, uint32_t day, uint32_t year);
-	virtual int LeapYear_007BD9A0(uint32_t year);
-
-	virtual cGZDate_007BD9A0 operator++(int);
-	virtual cGZDate_007BD9A0 operator--(int);
-
-protected:
-	uint32_t refCount;
-};
+#include "cISC4City.h"
+#include "cISC4BudgetSimulator.h"
+#include "cGZDate.h"
+#include "cIGZLanguageUtility.h"
+#include "cISC4ResidentialSimulator.h"
+#include "cISC4View3DWin.h"
 
 class cFileVersionInfo_007BD9A0
 {
@@ -149,18 +25,6 @@ public:
 	uint16_t *info;
 };
 
-class cIGZLanguageUtility_007BD9A0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007BD9A0();
-	virtual void vfn_0x10_007BD9A0();
-	virtual void vfn_0x14_007BD9A0();
-	virtual void vfn_0x18_007BD9A0();
-	virtual void vfn_0x1c_007BD9A0();
-	virtual void vfn_0x20_007BD9A0();
-	virtual void vfn_0x24_007BD9A0();
-	virtual bool MakeDateString(uint32_t month, uint32_t day, uint32_t year, cIGZString &text, uint32_t format);   // 0x28
-};
 class cIGZLanguageManager_007BD9A0 : public cIGZUnknown
 {
 public:
@@ -199,98 +63,18 @@ public:
 	virtual void vfn_0x8c_007BD9A0();
 	virtual void vfn_0x90_007BD9A0();
 	virtual void vfn_0x94_007BD9A0();
-	virtual cIGZLanguageUtility_007BD9A0 *GetLanguageUtility(uint32_t language);   // 0x98
+	virtual cIGZLanguageUtility *GetLanguageUtility(uint32_t language);   // 0x98
 };
 cIGZLanguageManager_007BD9A0 *RZGetLanguageManager_007BD9A0();   // 0x00913D7A
 
-class cISC4BudgetSimulator_007BD9A0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007BD9A0();
-	virtual void vfn_0x10_007BD9A0();
-	virtual void vfn_0x14_007BD9A0();
-	virtual __int64 GetTotalFunds();   // 0x18
-};
-class cISC4City_007BD9A0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007BD9A0();
-	virtual void vfn_0x10_007BD9A0();
-	virtual uint32_t GetCitySerialNumber();   // 0x14
-	virtual void vfn_0x18_007BD9A0();
-	virtual void vfn_0x1c_007BD9A0();
-	virtual void vfn_0x20_007BD9A0();
-	virtual void vfn_0x24_007BD9A0();
-	virtual void vfn_0x28_007BD9A0();
-	virtual void vfn_0x2c_007BD9A0();
-	virtual void GetCityName(cRZString &name);   // 0x30
-	virtual void vfn_0x34_007BD9A0();
-	virtual void vfn_0x38_007BD9A0();
-	virtual void vfn_0x3c_007BD9A0();
-	virtual void GetMayorName(cRZString &name);   // 0x40
-	virtual void vfn_0x44_007BD9A0();
-	virtual void vfn_0x48_007BD9A0();
-	virtual void vfn_0x4c_007BD9A0();
-	virtual void vfn_0x50_007BD9A0();
-	virtual void vfn_0x54_007BD9A0();
-	virtual void vfn_0x58_007BD9A0();
-	virtual void vfn_0x5c_007BD9A0();
-	virtual void vfn_0x60_007BD9A0();
-	virtual void vfn_0x64_007BD9A0();
-	virtual void vfn_0x68_007BD9A0();
-	virtual void vfn_0x6c_007BD9A0();
-	virtual void vfn_0x70_007BD9A0();
-	virtual void vfn_0x74_007BD9A0();
-	virtual void vfn_0x78_007BD9A0();
-	virtual void vfn_0x7c_007BD9A0();
-	virtual void vfn_0x80_007BD9A0();
-	virtual void vfn_0x84_007BD9A0();
-	virtual void vfn_0x88_007BD9A0();
-	virtual void vfn_0x8c_007BD9A0();
-	virtual void vfn_0x90_007BD9A0();
-	virtual void vfn_0x94_007BD9A0();
-	virtual void vfn_0x98_007BD9A0();
-	virtual void vfn_0x9c_007BD9A0();
-	virtual void vfn_0xa0_007BD9A0();
-	virtual void vfn_0xa4_007BD9A0();
-	virtual void vfn_0xa8_007BD9A0();
-	virtual void vfn_0xac_007BD9A0();
-	virtual void vfn_0xb0_007BD9A0();
-	virtual void vfn_0xb4_007BD9A0();
-	virtual void vfn_0xb8_007BD9A0();
-	virtual void vfn_0xbc_007BD9A0();
-	virtual void vfn_0xc0_007BD9A0();
-	virtual void vfn_0xc4_007BD9A0();
-	virtual void vfn_0xc8_007BD9A0();
-	virtual void vfn_0xcc_007BD9A0();
-	virtual cISC4BudgetSimulator_007BD9A0 *GetBudgetSimulator();   // 0xd0
-};
 class cISC4Simulator_007BD9A0 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_007BD9A0();
 	virtual void vfn_0x10_007BD9A0();
-	virtual void GetSimStartDate(cIGZDate_007BD9A0 &date);   // 0x14
+	virtual void GetSimStartDate(cIGZDate &date);   // 0x14
 	virtual void vfn_0x18_007BD9A0();
-	virtual cIGZDate_007BD9A0 *GetSimDate();   // 0x1c
-};
-class cISC4ResidentialSimulator_007BD9A0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007BD9A0();
-	virtual void vfn_0x10_007BD9A0();
-	virtual void vfn_0x14_007BD9A0();
-	virtual void vfn_0x18_007BD9A0();
-	virtual void vfn_0x1c_007BD9A0();
-	virtual void vfn_0x20_007BD9A0();
-	virtual void vfn_0x24_007BD9A0();
-	virtual void vfn_0x28_007BD9A0();
-	virtual void vfn_0x2c_007BD9A0();
-	virtual void vfn_0x30_007BD9A0();
-	virtual void vfn_0x34_007BD9A0();
-	virtual void vfn_0x38_007BD9A0();
-	virtual void vfn_0x3c_007BD9A0();
-	virtual int32_t GetPopulation();   // 0x40
+	virtual cIGZDate *GetSimDate();   // 0x1c
 };
 class cISC4MayorRating_007BD9A0 : public cIGZUnknown
 {
@@ -307,44 +91,6 @@ public:
 	virtual void vfn_0x30_007BD9A0();
 	virtual int32_t GetRating(uint32_t kind, int32_t *value);   // 0x34
 };
-class cISC4View3DWin_007BD9A0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007BD9A0();
-	virtual void vfn_0x10_007BD9A0();
-	virtual void vfn_0x14_007BD9A0();
-	virtual void vfn_0x18_007BD9A0();
-	virtual void vfn_0x1c_007BD9A0();
-	virtual void vfn_0x20_007BD9A0();
-	virtual void vfn_0x24_007BD9A0();
-	virtual void vfn_0x28_007BD9A0();
-	virtual void vfn_0x2c_007BD9A0();
-	virtual void vfn_0x30_007BD9A0();
-	virtual void vfn_0x34_007BD9A0();
-	virtual void vfn_0x38_007BD9A0();
-	virtual void vfn_0x3c_007BD9A0();
-	virtual void vfn_0x40_007BD9A0();
-	virtual void vfn_0x44_007BD9A0();
-	virtual void vfn_0x48_007BD9A0();
-	virtual void vfn_0x4c_007BD9A0();
-	virtual void vfn_0x50_007BD9A0();
-	virtual void vfn_0x54_007BD9A0();
-	virtual void vfn_0x58_007BD9A0();
-	virtual void vfn_0x5c_007BD9A0();
-	virtual void vfn_0x60_007BD9A0();
-	virtual void vfn_0x64_007BD9A0();
-	virtual void vfn_0x68_007BD9A0();
-	virtual void vfn_0x6c_007BD9A0();
-	virtual void vfn_0x70_007BD9A0();
-	virtual void vfn_0x74_007BD9A0();
-	virtual void vfn_0x78_007BD9A0();
-	virtual void vfn_0x7c_007BD9A0();
-	virtual void vfn_0x80_007BD9A0();
-	virtual void vfn_0x84_007BD9A0();
-	virtual void vfn_0x88_007BD9A0();
-	virtual void vfn_0x8c_007BD9A0();
-	virtual bool PickTerrain(int32_t x, int32_t y, float *position, bool flag);   // 0x90
-};
 struct cSC4ViewState_007BD9A0
 {
 	void GetZoomAndRotation(uint32_t *zoom, uint32_t *rotation);   // 0x007F66A0
@@ -353,12 +99,12 @@ struct cSC4ViewState_007BD9A0
 	int32_t width;    // +0x28
 	int32_t height;   // +0x2c
 };
-extern cISC4City_007BD9A0 *gCity_007BD9A0;                                 // 0x00B43CEC
+extern cISC4City *gCity_007BD9A0;                                 // 0x00B43CEC
 extern cISC4Simulator_007BD9A0 *gSimulator_007BD9A0;                       // 0x00B43D5C
-extern cISC4ResidentialSimulator_007BD9A0 *gResidentialSimulator_007BD9A0; // 0x00B43DA4
+extern cISC4ResidentialSimulator *gResidentialSimulator_007BD9A0; // 0x00B43DA4
 extern cISC4MayorRating_007BD9A0 *gMayorRating_007BD9A0;                   // 0x00B43CAC
 extern cSC4ViewState_007BD9A0 *gViewState_007BD9A0;                        // 0x00B43DD8
-extern cISC4View3DWin_007BD9A0 *gView3DWin_007BD9A0;                       // 0x00B43DC4
+extern cISC4View3DWin *gView3DWin_007BD9A0;                       // 0x00B43DC4
 extern const char *DAT_00b0dbf8_007BD9A0;                         // "SanityCheck"
 
 class cISC4Region_007BD9A0 : public cIGZUnknown
@@ -454,7 +200,7 @@ public:
 		cRZString unused;   // (built and freed, not used)
 
 		text.clear();
-		cISC4City_007BD9A0 *city = gCity_007BD9A0;
+		cISC4City *city = gCity_007BD9A0;
 		if (city)
 		{
 			mark = DAT_00b0dbf8_007BD9A0;
@@ -466,21 +212,21 @@ public:
 			cISC4Simulator_007BD9A0 *simulator = gSimulator_007BD9A0;
 			if (simulator)
 			{
-				cIGZDate_007BD9A0 *today = simulator->GetSimDate();
-				cIGZLanguageUtility_007BD9A0 *language = RZGetLanguageManager_007BD9A0()->GetLanguageUtility(0);
+				cIGZDate *today = simulator->GetSimDate();
+				cIGZLanguageUtility *language = RZGetLanguageManager_007BD9A0()->GetLanguageUtility(0);
 				dayNumber.Sprintf("%d", today->DayNumber());
-				cGZDate_007BD9A0 start;
+				cGZDate start;
 				simulator->GetSimStartDate(start);
 				int32_t year = today->Year() - start.Year();
 				while (year > 10000)
 					year -= 10000;
 				language->MakeDateString(today->Month(), today->DayOfMonth(), year, dateText, 0);
 			}
-			cISC4ResidentialSimulator_007BD9A0 *residential = gResidentialSimulator_007BD9A0;
+			cISC4ResidentialSimulator *residential = gResidentialSimulator_007BD9A0;
 			if (residential)
 				population.Sprintf("%d", residential->GetPopulation());
 
-			cISC4BudgetSimulator_007BD9A0 *budget = city->GetBudgetSimulator();
+			cISC4BudgetSimulator *budget = city->GetBudgetSimulator();
 			if (budget)
 				funds.Sprintf("%I64d", budget->GetTotalFunds());
 
@@ -499,7 +245,7 @@ public:
 				int32_t cellZ = 0;
 				uint32_t zoom, rotation;
 				view->GetZoomAndRotation(&zoom, &rotation);
-				cISC4View3DWin_007BD9A0 *window = gView3DWin_007BD9A0;
+				cISC4View3DWin *window = gView3DWin_007BD9A0;
 				if (window)
 				{
 					float position[3];
@@ -663,7 +409,7 @@ bool __stdcall AddSnapshot_007BD9A0(cSC4WinSnapshotAlbum_007BD9A0 *album, const 
 	cRZString title;
 	cRZString cityName;
 	cSC4WinSnapshotAlbum_007BD9A0::MakeSnapshotDescription(title);
-	cISC4City_007BD9A0 *city = gCity_007BD9A0;
+	cISC4City *city = gCity_007BD9A0;
 	uint32_t cityID;
 	if (city)
 	{

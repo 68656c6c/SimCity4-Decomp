@@ -1,4 +1,5 @@
 #include <math.h>
+#include "cS3DMatrix3.h"
 extern float DAT_00b0e354_007FFD60;   // 1.0f
 
 struct cS3DVector3_007FFD60
@@ -25,16 +26,11 @@ inline cS3DVector3_007FFD60 Cross_007FFD60(const cS3DVector3_007FFD60 &a, const 
 }
 inline cS3DVector3_007FFD60 Normalized_007FFD60(const cS3DVector3_007FFD60 &v) { return v / v.Length(); }
 
-struct cS3DMatrix3_007FFD60
-{
-	cS3DVector3_007FFD60 rows[3];
-};
-
 struct cS3DTransform_007FFD60
 {
 	unsigned char changeCount;
 	unsigned char flags;    // 1 = moved, 2 = scaled, 4 = rotated
-	cS3DMatrix3_007FFD60 rotation;   // +0x04
+	cS3DMatrix3 rotation;   // +0x04
 	cS3DVector3_007FFD60 position;   // +0x28
 	float scale;            // +0x34
 };

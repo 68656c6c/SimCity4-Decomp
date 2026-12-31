@@ -174,7 +174,7 @@ public:
 	virtual void GetText(cIGZString &text);   // 0x0091880E
 	virtual void GetText(char *text, uint32_t *length);   // 0x009BE2DB, length: room in, characters out
 	virtual uint32_t GetTextLength();   // 0x00994A39
-	virtual bool SetText(char *text, uint32_t length, bool notify);   // 0x009C04FE, length 0: up to the terminating zero
+	virtual bool SetText(const char *text, uint32_t length, bool notify);   // 0x009C04FE, length 0: up to the terminating zero
 	virtual void SetText(const cIGZString &text, bool notify);   // 0x00994E8C
 	virtual uint32_t InsertText(char *text, uint32_t length, uint32_t index);   // 0x009BF5B7
 	virtual void InsertText(char *text, uint32_t length, uint32_t line, uint32_t column);   // 0x009BCA39

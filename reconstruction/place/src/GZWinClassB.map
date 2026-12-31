@@ -1,16 +1,16 @@
 # COMDATs of src/o1/cGZWinB/GZWinClassB.cpp placed at their original addresses (tools/check.py)
-S ??$__copy@PAUcItem@@PAU1@H@_STL@@YAPAUcItem@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z .text$009CB9DE
-S ??$__copy_ptrs@PAUcItem@@PAU1@@_STL@@YAPAUcItem@@PAU1@00ABU__false_type@0@@Z .text$009CBA64
-S ??$_Destroy@PAUcItem@@@_STL@@YAXPAUcItem@@0@Z .text$009CBAE2
-S ??1?$vector@UcItem@@V?$allocator@UcItem@@@_STL@@@_STL@@QAE@XZ .text$009CBAFB
-S ?erase@?$vector@UcItem@@V?$allocator@UcItem@@@_STL@@@_STL@@QAEPAUcItem@@PAU3@0@Z .text$009CBB19
-S ?QueryInterface@cGZWinB@@W3AE_NIPAPAX@Z .text$009CBD0E
-S ?SetFillColor@cGZWinB@@W3AEXI@Z .text$009CBD16
-S ??_EcGZWinB@@W3AEPAXI@Z .text$009CBD1E
-S ??_GcGZWinB@@UAEPAXI@Z .text$009CBEA4
-S ?AddRef@cGZWinB@@W3AEIXZ .text$009D6608
-S ?Release@cGZWinB@@W3AEIXZ .text$009D6610
-S ??_7cIGZWinB@@6B@ .rdata$00AE1A28
-S ??_7cGZWinB@@6BcIGZWinB@@@ .rdata$00AE1A78
-S ??_7cGZWinB@@6BcGZWin@@@ .rdata$00AE1AC8
+S ??$__copy@PAV?$list@IV?$allocator@I@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$list@IV?$allocator@I@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z .text$009CB9DE
+S ??$__copy_ptrs@PAV?$list@IV?$allocator@I@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$list@IV?$allocator@I@_STL@@@0@PAV10@00ABU__false_type@0@@Z .text$009CBA64
+S ??$_Destroy@PAV?$list@IV?$allocator@I@_STL@@@_STL@@@_STL@@YAXPAV?$list@IV?$allocator@I@_STL@@@0@0@Z .text$009CBAE2
+S ??1?$vector@V?$list@IV?$allocator@I@_STL@@@_STL@@V?$allocator@V?$list@IV?$allocator@I@_STL@@@_STL@@@2@@_STL@@QAE@XZ .text$009CBAFB
+S ?erase@?$vector@V?$list@IV?$allocator@I@_STL@@@_STL@@V?$allocator@V?$list@IV?$allocator@I@_STL@@@_STL@@@2@@_STL@@QAEPAV?$list@IV?$allocator@I@_STL@@@2@PAV32@0@Z .text$009CBB19
+S ?QueryInterface@cGZWinOutline@@W3AE_NIPAPAX@Z .text$009CBD0E
+S ?SetFillColor@cGZWinOutline@@W3AEXI@Z .text$009CBD16
+S ??_EcGZWinOutline@@W3AEPAXI@Z .text$009CBD1E
+S ??_GcGZWinOutline@@UAEPAXI@Z .text$009CBEA4
+S ?AddRef@cGZWinOutline@@W3AEIXZ .text$009D6608
+S ?Release@cGZWinOutline@@W3AEIXZ .text$009D6610
+S ??_7cIGZWinOutline@@6B@ .rdata$00AE1A28
+S ??_7cGZWinOutline@@6BcIGZWinOutline@@@ .rdata$00AE1A78
+S ??_7cGZWinOutline@@6BcGZWin@@@ .rdata$00AE1AC8
 R ??0cIGZUnknown@@QAE@XZ

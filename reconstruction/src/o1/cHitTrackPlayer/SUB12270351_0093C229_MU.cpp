@@ -20,6 +20,7 @@
 #include "cIGZService3AF85BB7.h"
 #include "cIPersistSeg.h"
 #include "cIPropertyStore.h"
+#include "cISndService.h"
 class cIGZServiceBB1BD9A8_0093C229;
 class cISndSync_0093C229;
 class cIResBlock_0093C229;
@@ -212,41 +213,6 @@ public:
 	virtual void Slot39(cI206077D2 *object, uint32_t) = 0;   // +0x9C
 };
 
-// the sound service 0x106077D2 (as GetService913C9E in w3_3c1cf59e.cpp)
-class cIService913C9E_0093C229 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void Unused20() = 0;
-	virtual void Unused21() = 0;
-	virtual void Unused22() = 0;
-	virtual void Unused23() = 0;
-	virtual void Unused24() = 0;
-	virtual void Unused25() = 0;
-	virtual void Unused26() = 0;
-	virtual void Unused27() = 0;
-	virtual void Unused28() = 0;
-	virtual void Unused29() = 0;
-	virtual bool AddTarget_0093C229(cI5B34F0AF *target, uint32_t priority) = 0;   // +0x78
-	virtual bool RemoveTarget_0093C229(cI5B34F0AF *target) = 0;                   // +0x7C
-};
-
 class cISndInfoB_0093C229 : public cIGZUnknown
 {
 public:
@@ -362,24 +328,9 @@ public:
 	virtual bool GetGlobal(uint32_t id, cSndValue_0093C229 *value) = 0;    // +0x34
 };
 typedef bool (*cTrackFilter)(cIGZUnknown *, uint32_t);
-class cIGZService106077D2_0093C229 : public cIService913C9E_0093C229
-{
-public:
-	virtual void Method32(cTrackFilter filter, uint32_t id, uint32_t flag) = 0;   // +0x80
-	virtual void Unused33() = 0;
-	virtual void Unused34() = 0;
-	virtual void Unused35() = 0;
-	virtual void Unused36() = 0;
-	virtual void Unused37() = 0;
-	virtual void Unused38() = 0;
-	virtual void Unused39() = 0;
-	virtual void Unused40() = 0;
-	virtual void Unused41() = 0;
-	virtual void Unused42() = 0;
-	virtual bool GetCache(cIGlobalCache_0093C229 **cache) = 0;   // +0xAC
-};
-bool SndStopIfId_0093C229(cIGZUnknown *object, uint32_t id);   // 0x0093AB4B
-bool SndRestartIfId_0093C229(cIGZUnknown *object, uint32_t id);   // 0x0093ABD4
+
+bool SndStopIfId_0093C229(cIGZUnknown *object, uint32_t id, uint32_t);   // 0x0093AB4B
+bool SndRestartIfId_0093C229(cIGZUnknown *object, uint32_t id, uint32_t);   // 0x0093ABD4
 
 class cHitTrackPlayer_0093C229 : public cITrack_0093C229, public cIPropertyStore, public cI306077D2,
 	public cI206077D2, public cIAA11A64F, public cI5B34F0AF, public cIDD583E2D,
@@ -482,7 +433,7 @@ public:
 	virtual bool SetName(cIGZString *);
 	virtual bool GetName(uint32_t);
 	virtual bool Unknown35(uint32_t, uint32_t, uint32_t);
-	virtual bool Unknown36(uint32_t, uint32_t);
+	virtual bool Unknown36(const cRZString *name, uint32_t);
 
 	// 0xAA11A64F
 	virtual bool Notify();
@@ -683,9 +634,9 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		uint32_t key = GetProperty(a);
 		TRK_REG_0093C229(b, "TRACK ERROR: kTrackCmdSetLocalGlobal Src");
 		uint32_t value = GetProperty(b);
-		cRZSysServPtrGame<cIGZService106077D2_0093C229, 0x106077D2, 0x23CECBA0> service;
+		cRZSysServPtrGame<cISndService, 0x106077D2, 0x23CECBA0> service;
 		cRZAutoRefCount<cIGlobalCache_0093C229> cache;
-		if (!service->GetCache(&cache.p))
+		if (!service->GetObjectD8Ref(reinterpret_cast<cIGZUnknown **>(&cache.p)))
 			TRK_LOG_0093C229("Could not get global property cache at kTrackCmdSetLocalGlobal");
 		else if (!cache->SetGlobal(key, value))
 			TRK_LOG_0093C229("Could not set global property at kTrackCmdSetLocalGlobal");
@@ -696,10 +647,10 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		TRK_REG_0093C229(dest, "TRACK ERROR: kTrackCmdSetLocalGlobal Dest");
 		uint32_t id = *(const uint32_t *)ip;
 		ip += 4;
-		cRZSysServPtrGame<cIGZService106077D2_0093C229, 0x106077D2, 0x23CECBA0> service;
+		cRZSysServPtrGame<cISndService, 0x106077D2, 0x23CECBA0> service;
 		cRZAutoRefCount<cIGlobalCache_0093C229> cache;
 		cSndUint32Value_0093C229 value;
-		if (!service->GetCache(&cache.p))
+		if (!service->GetObjectD8Ref(reinterpret_cast<cIGZUnknown **>(&cache.p)))
 			TRK_LOG_0093C229("Could not get global property cache at kTrackCmdSetGlobalLocal");
 		else if (!cache->GetGlobal(id, &value))
 			TRK_LOG_0093C229("Could not get global property at kTrackCmdSetGlobalLocal");
@@ -1289,8 +1240,8 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		uint32_t id = GetProperty(r);
 		if (id)
 		{
-			cRZSysServPtrGame<cIGZService106077D2_0093C229, 0x106077D2, 0x23CECBA0> service;
-			service->Method32(SndStopIfId_0093C229, id, 0);
+			cRZSysServPtrGame<cISndService, 0x106077D2, 0x23CECBA0> service;
+			service->ForEachTarget(SndStopIfId_0093C229, id, 0);
 		}
 		else
 			Kill();
@@ -1302,8 +1253,8 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		uint32_t id = GetProperty(r);
 		if (id == 0)
 			break;
-		cRZSysServPtrGame<cIGZService106077D2_0093C229, 0x106077D2, 0x23CECBA0> service;
-		service->Method32(SndRestartIfId_0093C229, id, 0);
+		cRZSysServPtrGame<cISndService, 0x106077D2, 0x23CECBA0> service;
+		service->ForEachTarget(SndRestartIfId_0093C229, id, 0);
 		break;
 	}
 	case 72:
@@ -1340,9 +1291,9 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		}
 		TRK_REG_0093C229(c, "TRACK ERROR: kTrackCmdKillTrack Parm");
 		uint32_t cv = GetProperty(c);
-		cRZSysServPtrGame<cIGZService106077D2_0093C229, 0x106077D2, 0x23CECBA0> service;
+		cRZSysServPtrGame<cISndService, 0x106077D2, 0x23CECBA0> service;
 		cRZAutoRefCount<cIGlobalCache_0093C229> cache;
-		if (!service->GetCache(&cache.p))
+		if (!service->GetObjectD8Ref(reinterpret_cast<cIGZUnknown **>(&cache.p)))
 			TRK_LOG_0093C229("Could not get global property cache");
 		else if (!cache->Slot6(object, cv, av))
 			TRK_LOG_0093C229("Could not set global property");

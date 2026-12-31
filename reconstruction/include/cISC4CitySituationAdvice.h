@@ -13,7 +13,8 @@ struct SC4Percentage;
 template <class T> struct SC4Point;
 template <class T> struct SC4Rect;
 
-class cISC4CitySituationAdvice : public cIGZUnknown
+// novtable: the constructor 0x00423470 stores the table 0x00A843C8 of this interface, of which the build places only the first three slots.
+class __declspec(novtable) cISC4CitySituationAdvice : public cIGZUnknown
 {
 public:
 	virtual cISC4Advice *AsAdvice() = 0;   // slot 3
@@ -27,8 +28,8 @@ public:
 	virtual float GetDelayAfterDisabled() const = 0;
 	virtual std::vector<uint32_t> *GetAutomataGroups() const = 0;
 	virtual std::vector<uint32_t> *GetTargetGroups() const = 0;
-	virtual int32_t GetSituationFlags() const = 0;
-	virtual bool CheckSituationFlag(int32_t flags) const = 0;
+	virtual uint32_t GetSituationFlags() const = 0;
+	virtual bool CheckSituationFlag(uint32_t flags) const = 0;
 	virtual std::vector<uint32_t> *GetTargetSequence() const = 0;
 	virtual bool HasTargetSequence() const = 0;
 	virtual std::vector<uint32_t> *GetEvadeList() const = 0;
@@ -52,18 +53,18 @@ public:
 	virtual int32_t GetCoverageType() const = 0;
 	virtual int32_t GetCoverageZone() const = 0;
 	virtual uint32_t GetCoverageOccupantGroup() const = 0;
-	virtual uint32_t GetCoverageNetworkType() = 0;
+	virtual uint32_t GetCoverageNetworkType() const = 0;
 	virtual SC4Rect<int16_t> *GetCoverageRect() const = 0;   // slot 40
 	virtual std::list<SC4Point<uint16_t> > *GetCellCoverageList() const = 0;
 	virtual uint32_t GetCoverageCellsMin() const = 0;
 	virtual uint32_t GetCoverageCellsMax() const = 0;
-	virtual uint32_t GetCoverageSuccessCount() = 0;
+	virtual uint32_t GetCoverageSuccessCount() const = 0;
 	virtual SC4Percentage GetCoverageSuccessPct() const = 0;
 	virtual bool GetSuccessAura(float &radius, float &magnitude) const = 0;
 	virtual bool GetSuccessEffectName(cRZString &text) const = 0;
 	virtual bool GetSuccessMoney(int64_t &value) const = 0;
-	virtual bool GetFailureAura(float &radius, float &magnitude) = 0;
-	virtual bool GetFailureEffectName(cRZString &text) = 0;   // slot 50
+	virtual bool GetFailureAura(float &radius, float &magnitude) const = 0;
+	virtual bool GetFailureEffectName(cRZString &text) const = 0;   // slot 50
 	virtual bool GetFailureMoney(int64_t &value) const = 0;
 	virtual float GetActiveRadius() const = 0;
 	virtual bool IsAutomatonRelevant(cISC4Automaton *pAutomaton) const = 0;

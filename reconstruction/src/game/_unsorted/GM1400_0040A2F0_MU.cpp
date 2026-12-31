@@ -12,6 +12,9 @@
 #include "cIGZString.h"
 #include "cRZRandom.h"
 #include "cISCLua.h"
+#include "cISC4AdviceSubject.h"
+#include "cISC4Advice.h"
+#include "cISC4Advisor.h"
 
 // ---- game.* Lua extensions at 0x409690-0x40AD10 (w25).
 // Stand-in interfaces use offsets only; names from the Mac build / gzcom-dll headers.
@@ -19,56 +22,20 @@ struct lua_State_0040A2F0;
 extern "C" double atan(double);
 #pragma intrinsic(atan)
 
-class cISC4AdviceSubjectI_0040A2F0 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0;
-	virtual void S04() = 0; virtual void S05_0040A2F0() = 0; virtual void S06_0040A2F0() = 0; virtual void S07_0040A2F0() = 0;
-	virtual cIGZUnknown *GetObject_0040A2F0() = 0;                  // +0x20
-	virtual uint32_t GetData1() = 0;                       // +0x24
-	virtual void S10_0040A2F0() = 0; virtual void S11_0040A2F0() = 0; virtual void S12() = 0;
-	virtual bool Clone_0040A2F0(cISC4AdviceSubjectI_0040A2F0 **out) = 0;     // +0x34
-};
 
-class cISC4AdviceI_0040A2F0 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040A2F0() = 0; virtual void S06_0040A2F0() = 0;
-	virtual void S07_0040A2F0() = 0; virtual void S08() = 0; virtual void S09_0040A2F0() = 0; virtual void S10_0040A2F0() = 0;
-	virtual int GetAdvisorID_0040A2F0() = 0;                        // +0x2C
-	virtual void S12() = 0; virtual void S13_0040A2F0() = 0;
-	virtual bool SetFlags_0040A2F0(int flags, bool on) = 0;         // +0x38
-	virtual void S15_0040A2F0() = 0; virtual void S16() = 0; virtual void S17_0040A2F0() = 0;
-	virtual void S18() = 0; virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0;
-	virtual void S22() = 0; virtual void S23() = 0; virtual void S24() = 0;
-	virtual cISC4AdviceSubjectI_0040A2F0 *GetEventSubject() = 0;    // +0x64
-	virtual int GetEventID() = 0;                          // +0x68
-};
 
-class cISC4AdviceI_0040A2F0;
-class cISC4AdvisorI_0040A2F0 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040A2F0() = 0;
-	virtual cIGZString *GetName_0040A2F0() = 0;                     // +0x18
-	virtual void S07_0040A2F0() = 0; virtual void S08() = 0; virtual void S09_0040A2F0() = 0; virtual void S10_0040A2F0() = 0;
-	virtual void S11_0040A2F0() = 0; virtual void S12() = 0; virtual void S13_0040A2F0() = 0; virtual void S14_0040A2F0() = 0;
-	virtual void S15_0040A2F0() = 0; virtual void S16() = 0; virtual void S17_0040A2F0() = 0; virtual void S18() = 0;
-	virtual void S19() = 0;
-	virtual bool RetireAdvice_0040A2F0(cISC4AdviceI_0040A2F0 *advice) = 0;   // +0x50
-};
 
 class cSC4AdvisorSystemI_0040A2F0 : public cIGZUnknown
 {
 public:
 	virtual void S03() = 0; virtual void S04() = 0; virtual void S05_0040A2F0() = 0; virtual void S06_0040A2F0() = 0;
-	virtual cISC4AdvisorI_0040A2F0 *GetAdvisor_0040A2F0(int id) = 0;         // +0x1C
+	virtual cISC4Advisor *GetAdvisor_0040A2F0(int id) = 0;         // +0x1C
 	virtual void S08() = 0;
 	virtual cRZRandom *GetRandom_0040A2F0() = 0;                    // +0x24
 	virtual void S10_0040A2F0() = 0; virtual void S11_0040A2F0() = 0; virtual void S12() = 0; virtual void S13_0040A2F0() = 0;
 	virtual void S14_0040A2F0() = 0; virtual void S15_0040A2F0() = 0; virtual void S16() = 0; virtual void S17_0040A2F0() = 0;
 	virtual void S18() = 0; virtual void S19() = 0;
-	virtual cISC4AdviceI_0040A2F0 *GetContextAdvice() = 0;          // +0x50
+	virtual cISC4Advice *GetContextAdvice() = 0;          // +0x50
 	virtual void S21() = 0;
 	virtual int S22(int index) = 0;                        // +0x58
 };
@@ -91,8 +58,8 @@ struct sLuaRef_0040A2F0
 int __cdecl LUAExtension_building_distance_0040A2F0(lua_State_0040A2F0 *L)
 {
     sLuaRef_0040A2F0 lua_0040A2F0(L);
-    cISC4AdviceI_0040A2F0 *advice = gAdvisorSystem_0040A2F0->GetContextAdvice();
-    cISC4AdviceSubjectI_0040A2F0 *subject = advice->GetEventSubject();
+    cISC4Advice *advice = gAdvisorSystem_0040A2F0->GetContextAdvice();
+    cISC4AdviceSubject *subject = advice->GetEventSubject();
     if (subject && advice->GetEventID() == 0xCA4E8986)
     {
         lua_0040A2F0->PushNumber((double)subject->GetData1());

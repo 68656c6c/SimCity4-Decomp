@@ -19,6 +19,8 @@ extern float DAT_00b0a5a4_005ADD50;                                     // turns
 extern float DAT_00b0a5a8_005ADD50;                                     // 1.0f
 extern float DAT_00b22d4c_005ADD50;                                     // fill value of an unset vector component (see 0x005B2B50)
 
+// Not cS3DVector3.h: with it the copy of ApplyFakePerspective here multiplies two factors at 0x005ADA53 in the other order than 0x005AD890 does
+// (four forms of that product tried); with this type the copy is equal to the program.
 struct cS3DVector3_005ADD50
 {
 	float x, y, z;

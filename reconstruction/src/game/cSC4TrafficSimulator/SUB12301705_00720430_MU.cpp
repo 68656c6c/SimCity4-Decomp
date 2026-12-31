@@ -10,6 +10,7 @@
 #include "cIGZFramework.h"
 #include "cISC4NeighborConnection.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4NetworkManager.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_00720430 { cIGZAllocatorService *p; ~AllocHold_00720430(); };   // 0x411870
@@ -214,13 +215,7 @@ struct cISC4LotManager_00720430
 extern cISC4LotManager_00720430 *gLotManager_00720430;                               // 0xB43D08
 
 typedef std::list<cISC4NeighborConnection *, ConnectionListAlloc_00720430<cISC4NeighborConnection *> > NeighborConnectionList_00720430;
-struct cISC4NetworkManager_00720430 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void GetAllConnections(NeighborConnectionList_00720430 &connections); };   // +0x40
-extern cISC4NetworkManager_00720430 *gNetworkManager_00720430;                       // 0xB43D8C
+extern cISC4NetworkManager *gNetworkManager_00720430;                       // 0xB43D8C
 
 struct cISC4OccupantManager_00720430
 {
@@ -247,7 +242,7 @@ public:
 	{
 		if (!lots)
 			lots = gLotManager_00720430->CreateLotIterator();
-		gNetworkManager_00720430->GetAllConnections(connections);
+		gNetworkManager_00720430->RegisterConstructionCrew(&connections);
 		lots->Reset();
 		connection = connections.begin();
 		state = 0;
@@ -423,7 +418,7 @@ void cSC4TrafficSimulator_00720430::PrepareAfterLoad()
 	DoConnectionsChanged(0, 0, lastX, lastZ);
 
 	NeighborConnectionList_00720430 connections;
-	gNetworkManager_00720430->GetAllConnections(connections);
+	gNetworkManager_00720430->RegisterConstructionCrew(&connections);
 	NeighborConnectionList_00720430::iterator last = connections.end();
 	for (NeighborConnectionList_00720430::iterator c = connections.begin(); c != last; ++c)
 	{

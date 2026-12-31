@@ -10,6 +10,7 @@
 #include "cIGZFramework.h"
 #include "cIGZMessageTarget.h"
 #include "cIGZMessageTarget2.h"
+#include "cRZCrashReporter.h"
 #include "cISC4App.h"
 #include "cFileVersionInfo.h"
 #include "cIGZWinMessageTarget.h"
@@ -84,15 +85,6 @@ public:
 };
 cIGZInstallationInfo_00452360 *RZGetInstallationInfo_00452360();   // 0x00913D4E
 
-class cRZCrashReporter_00452360
-{
-public:
-	void SetDirectory(const cRZString &directory);   // 0x0091EFF9
-	void AddTarget(cIGZMessageTarget2 *target);      // 0x0091E137
-	bool HasFiles();                                 // 0x0091F8B9
-private:
-	char pad_0x000[0x130];
-};
 class cSC4DrawOptions_00452360 : public cIGZUnknown
 {
 public:
@@ -166,8 +158,8 @@ private:
 	cRZString mSkuDataDirectory;                         // +0x104
 	cRZString mUserDirectory;                            // +0x118
 	char pad_0x12C[0x1E8 - 0x12C];
-	cRZCrashReporter_00452360 mCrashReporter;                     // +0x1E8
-	char pad_0x318[0x630 - 0x318];
+	cRZCrashReporter mCrashReporter;                     // +0x1E8
+	char pad_0x314[0x630 - 0x314];
 	cRZAutoRefCount<cSC4DrawOptions_00452360> mpDrawOptions;      // +0x630
 	char pad_0x634[0x648 - 0x634];
 	cInstanceLock_00452360 mInstanceLock;                         // +0x648

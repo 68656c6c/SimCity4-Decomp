@@ -2,21 +2,16 @@ extern "C" double sqrt(double);
 extern "C" double fabs(double);
 #pragma intrinsic(sqrt, fabs)
 #include <vector>
+#include "cS3DVector3.h"
 extern const float DAT_00b09978_005080C0;   // 1.0f
 extern float DAT_00b21ba4_005080C0;
-struct cS3DVector3_005080C0 {
-    float x, y, z;
-    cS3DVector3_005080C0() {}
-    cS3DVector3_005080C0(float a, float b, float c) : x(a), y(b), z(c) {}
-    cS3DVector3_005080C0(const cS3DVector3_005080C0 &o) : x(o.x), y(o.y), z(o.z) {}
-    cS3DVector3_005080C0 &operator=(const cS3DVector3_005080C0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-    cS3DVector3_005080C0 &Normalize()
-    {
-        float scale = DAT_00b09978_005080C0 / (float)sqrt(x * x + y * y + z * z);
-        x *= scale; y *= scale; z *= scale;
-        return *this;
+__forceinline cS3DVector3 & Normalize(cS3DVector3 &self)
+{
+        float scale = DAT_00b09978_005080C0 / (float)sqrt(self.x * self.x + self.y * self.y + self.z * self.z);
+        self.x *= scale; self.y *= scale; self.z *= scale;
+        return self;
     }
-};
+
 struct cS3DMatrix3_005080C0 {
     float m[3][3];
     cS3DMatrix3_005080C0() {}
@@ -34,25 +29,25 @@ struct cS3DMatrix3_005080C0 {
         m[2][2] = o.m[2][2];
         return *this;
     }
-    void SetColumn_005080C0(int i, const cS3DVector3_005080C0 &v) { m[0][i] = v.x; m[1][i] = v.y; m[2][i] = v.z; }
+    void SetColumn_005080C0(int i, const cS3DVector3 &v) { m[0][i] = v.x; m[1][i] = v.y; m[2][i] = v.z; }
     void SetIdentity()
     {
-        SetColumn_005080C0(0, cS3DVector3_005080C0(1.0f, 0.0f, 0.0f));
-        SetColumn_005080C0(1, cS3DVector3_005080C0(0.0f, 1.0f, 0.0f));
-        SetColumn_005080C0(2, cS3DVector3_005080C0(0.0f, 0.0f, 1.0f));
+        SetColumn_005080C0(0, cS3DVector3(1.0f, 0.0f, 0.0f));
+        SetColumn_005080C0(1, cS3DVector3(0.0f, 1.0f, 0.0f));
+        SetColumn_005080C0(2, cS3DVector3(0.0f, 0.0f, 1.0f));
     }
 };
-void __cdecl FUN_0080b830_005080C0(const cS3DVector3_005080C0 *direction, cS3DMatrix3_005080C0 *rotation);
+void __cdecl FUN_0080b830_005080C0(const cS3DVector3 *direction, cS3DMatrix3_005080C0 *rotation);
 enum { kPositionChanged = 1, kRotationChanged = 4 };
 struct ModelTransform_005080C0 {
     unsigned char changeCount;     // +0x00
     unsigned char changeFlags;     // +0x01
     cS3DMatrix3_005080C0 rotation;          // +0x04
-    cS3DVector3_005080C0 position;          // +0x28
+    cS3DVector3 position;          // +0x28
     float scale;                   // +0x34
     ModelTransform_005080C0() { rotation.SetIdentity(); scale = 1.0f; position.x = 0.0f; position.y = 0.0f; position.z = 0.0f; changeFlags = 0; changeCount = 0; }
     void SetRotation(const cS3DMatrix3_005080C0 &r) { rotation = r; changeFlags |= kRotationChanged; ++changeCount; }
-    void SetPosition(const cS3DVector3_005080C0 &p) { position = p; changeFlags |= kPositionChanged; ++changeCount; }
+    void SetPosition(const cS3DVector3 &p) { position = p; changeFlags |= kPositionChanged; ++changeCount; }
 };
 struct ModelBase_005080C0 {
     virtual void vfn_0x00_005080C0(); virtual void vfn_0x04_005080C0(); virtual void vfn_0x08_005080C0(); virtual void vfn_0x0c_005080C0(); virtual void vfn_0x10_005080C0();
@@ -117,7 +112,7 @@ struct cSC4Automaton_005080C0 {
     virtual void vfn_0x28_005080C0(); virtual void vfn_0x2c_005080C0(); virtual void vfn_0x30_005080C0();
     virtual void Remove(int reason);    // +0x34
     virtual void vfn_0x38_005080C0(); virtual void vfn_0x3c_005080C0();
-    virtual void MoveTo(const cS3DVector3_005080C0 *position, const cS3DVector3_005080C0 *direction);    // +0x40
+    virtual void MoveTo(const cS3DVector3 *position, const cS3DVector3 *direction);    // +0x40
     virtual void vfn_0x44_005080C0(); virtual void vfn_0x48_005080C0(); virtual void vfn_0x4c_005080C0(); virtual void vfn_0x50_005080C0(); virtual void vfn_0x54_005080C0();
     virtual void vfn_0x58_005080C0(); virtual void vfn_0x5c_005080C0(); virtual void vfn_0x60_005080C0(); virtual void vfn_0x64_005080C0(); virtual void vfn_0x68_005080C0();
     virtual void vfn_0x6c_005080C0(); virtual void vfn_0x70_005080C0(); virtual void vfn_0x74_005080C0(); virtual void vfn_0x78_005080C0();
@@ -144,14 +139,14 @@ struct cSC4Automaton_005080C0 {
     virtual void vfn_0x1a4_005080C0(); virtual void vfn_0x1a8_005080C0();
     virtual void vfn_0x1ac_005080C0();
     char pad_0x04[0x40 - 0x04];
-    cS3DVector3_005080C0 mPosition;        // +0x40
+    cS3DVector3 mPosition;        // +0x40
     char pad_0x4c[0x58 - 0x4c];
-    cS3DVector3_005080C0 mDirection;       // +0x58
+    cS3DVector3 mDirection;       // +0x58
     char pad_0x64[0x110 - 0x64];
     std::vector<Model_005080C0 *> mModels;    // +0x110
 };
 #pragma code_seg(".text$005080C0")
-void cSC4Automaton_005080C0::MoveTo(const cS3DVector3_005080C0 *position, const cS3DVector3_005080C0 *direction)
+void cSC4Automaton_005080C0::MoveTo(const cS3DVector3 *position, const cS3DVector3 *direction)
 {
     cS3DMatrix3_005080C0 rotation;
     bool turned = false;
@@ -161,7 +156,7 @@ void cSC4Automaton_005080C0::MoveTo(const cS3DVector3_005080C0 *position, const 
     {
         rotation.Fill(DAT_00b21ba4_005080C0);
         mDirection = *direction;
-        mDirection = mDirection.Normalize();
+        mDirection = Normalize(mDirection);
         FUN_0080b830_005080C0(&mDirection, &rotation);
         for (std::vector<Model_005080C0 *>::iterator it = mModels.begin(); it != mModels.end(); ++it)
         {

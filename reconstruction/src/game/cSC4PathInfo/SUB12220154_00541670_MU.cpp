@@ -1,19 +1,14 @@
 #include <hash_map>
 #include <vector>
 #include <algorithm>
+#include "cS3DVector3.h"
 typedef unsigned char uchar;
-struct cS3DVector3_00541670 {
-    float x, y, z;
-    cS3DVector3_00541670() {}
-    cS3DVector3_00541670(float a, float b, float c) : x(a), y(b), z(c) {}
-    cS3DVector3_00541670 &operator=(const cS3DVector3_00541670 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 extern float kZeroF_b228c4_00541670;
 extern unsigned long kNetworkMask_a99ce0_00541670[13];
 extern uchar kEntryMask_a99f1c_00541670[4];
 extern uchar kExitMask_a99f18_00541670[4];
-struct PtVec_00541670 : std::vector<cS3DVector3_00541670> {
-    void resize(unsigned n, const cS3DVector3_00541670 &x);
+struct PtVec_00541670 : std::vector<cS3DVector3> {
+    void resize(unsigned n, const cS3DVector3 &x);
 };
 struct PathEntry_00541670 { PtVec_00541670 points; float length; uchar flags; };
 typedef std::hash_map<unsigned long, PathEntry_00541670> PathMap_00541670;
@@ -86,7 +81,7 @@ void cSC4PathInfo_00541670::RemoveWrongWayPaths(cISC4NetworkOccupant_00541670 *o
             dst.flags = src.flags;
             dst.length = src.length;
             unsigned int count = src.points.size();
-            dst.points.resize(count, cS3DVector3_00541670(kZeroF_b228c4_00541670, kZeroF_b228c4_00541670, kZeroF_b228c4_00541670));
+            dst.points.resize(count, cS3DVector3(kZeroF_b228c4_00541670, kZeroF_b228c4_00541670, kZeroF_b228c4_00541670));
             std::copy(src.points.rbegin(), src.points.rend(), dst.points.begin());
         }
         paths.erase(it++);
@@ -99,5 +94,5 @@ void cSC4PathInfo_00541670::RemoveWrongWayPaths(cISC4NetworkOccupant_00541670 *o
     }
 }
 #pragma code_seg()
-// @place 0053D600 ??$__copy@V?$reverse_iterator@PBUcS3DVector3_00541670@@@_STL@@PAUcS3DVector3_00541670@@H@_STL@@YAPAUcS3DVector3_00541670@@V?$reverse_iterator@PBUcS3DVector3_00541670@@@0@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z
+// @place 0053D600 ??$__copy@V?$reverse_iterator@PBUcS3DVector3@@@_STL@@PAUcS3DVector3@@H@_STL@@YAPAUcS3DVector3@@V?$reverse_iterator@PBUcS3DVector3@@@0@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z
 // @place 00584660 ?clear@?$hashtable@U?$pair@$$CBKUPathEntry_00541670@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUPathEntry_00541670@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUPathEntry_00541670@@@_STL@@@2@@_STL@@QAEXXZ

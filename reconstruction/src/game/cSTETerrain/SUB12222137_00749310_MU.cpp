@@ -1,28 +1,12 @@
 #include <map>
 #include "cRZRandom.h"
 #include "cS3DMatrix3.h"
+#include "cS3DTransform.h"
 
 inline void SetColumn(cS3DMatrix3 &matrix, int i, float x, float y, float z) { matrix.rows[0][i] = x; matrix.rows[1][i] = y; matrix.rows[2][i] = z; }
-struct cS3DTransform_00749310
-{
-	unsigned char changeCount;
-	unsigned char changeFlags;
-	cS3DMatrix3 rotation;                               // +0x04
-	cS3DVector3 position;                               // +0x28
-	float scale;                                        // +0x34
-	// codegen-only: __forceinline as in the integrated transform classes, plain form tested (stays a call, 0.216)
-	__forceinline cS3DTransform_00749310()
-	{
-		SetColumn(rotation, 0, 1.0f, 0.0f, 0.0f);
-		SetColumn(rotation, 1, 0.0f, 1.0f, 0.0f);
-		SetColumn(rotation, 2, 0.0f, 0.0f, 1.0f);
-		scale = 1.0f;
-		position.Set(0.0f, 0.0f, 0.0f);
-		changeFlags = 0;
-		changeCount = 0;
-	}
-	void SetPosition(const cS3DVector3 &newPosition) { position.Set(newPosition.x, newPosition.y, newPosition.z); changeFlags |= 1; ++changeCount; }
-};
+__forceinline void SetPosition(cS3DTransform &transform, const cS3DVector3 &newPosition)
+{ transform.position.Set(newPosition.x, newPosition.y, newPosition.z); transform.changeFlags |= cS3DTransform::kTranslated; ++transform.changeCount; }
+
 class cISTEProp_00749310
 {
 public:
@@ -30,7 +14,7 @@ public:
 	virtual unsigned int Release();                     // +0x08
 	virtual void vfn_0x0c(int value);
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void SetTransform(const cS3DTransform_00749310 &transform);   // +0x20
+	virtual void SetTransform(const cS3DTransform &transform);   // +0x20
 };
 class cISTEPropManager_00749310
 {
@@ -101,7 +85,7 @@ bool cSTETerrain_00749310::AddFloraToCell(unsigned int cellIndex, cFloraState_00
 		{
 			float minX = static_cast<int>(x) * kCellSize;
 			++*count;
-			cS3DTransform_00749310 transform;
+			cS3DTransform transform;
 			float minZ = static_cast<int>(z) * kCellSize;
 			float maxX = minX + kCellSize;
 			float maxZ = minZ + kCellSize;
@@ -115,7 +99,7 @@ bool cSTETerrain_00749310::AddFloraToCell(unsigned int cellIndex, cFloraState_00
 			position.y = GetAltitude_00749310(position.x, position.z);
 			if (position.y < seaLevel)
 				position.y = seaLevel;
-			transform.SetPosition(position);
+			SetPosition(transform, position);
 			prop->SetTransform(transform);
 			prop->vfn_0x0c(0);
 			prop->Release();

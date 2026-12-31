@@ -1,5 +1,6 @@
 #include "cRZString.h"
 #include "cS3DVector3.h"
+#include "cIGZOStream.h"
 
 typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
@@ -7,23 +8,6 @@ typedef unsigned int uint32_t;
 typedef int int32_t;
 
 class cIGZString;
-class cIGZOStream_004251A0 : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8_004251A0(char value) = 0;
-	virtual bool SetUint8(uint8_t value) = 0;
-	virtual bool SetSint16_004251A0(short value) = 0;
-	virtual bool SetUint16(uint16_t value) = 0;
-	virtual bool SetSint32(int32_t value) = 0;
-	virtual bool SetUint32(uint32_t value) = 0;
-	virtual bool SetSint64_004251A0(__int64 value) = 0;
-	virtual bool SetUint64_004251A0(unsigned __int64 value) = 0;
-	virtual bool SetFloat32(float value) = 0;
-	virtual bool SetFloat64_004251A0(double value) = 0;
-	virtual bool SetRZCharStr_004251A0(const char *str) = 0;
-	virtual bool SetGZStr(const cRZString &str) = 0;
-};
 class cISC4Occupant_004251A0 : public cIGZUnknown
 {
 public:
@@ -34,22 +18,22 @@ public:
 	virtual bool IsDestroyed();
 };
 struct cSC4Vec2List_004251A0 { char d[0x10]; };
-void __cdecl WriteObjectRef_004251A0(cIGZOStream_004251A0 *out, cIGZUnknown *object);   // 0x005D99A0
-void __cdecl WriteBool_004251A0(cIGZOStream_004251A0 *out, uint8_t b);                  // 0x005D9FD0
-void __cdecl WriteVector3_004251A0(cIGZOStream_004251A0 *out, const cS3DVector3 &v);    // 0x005DA0A0
-void __cdecl WriteList_004251A0(cIGZOStream_004251A0 *out, const cSC4Vec2List_004251A0 &v);      // 0x005DA240
+void __cdecl WriteObjectRef_004251A0(cIGZOStream *out, cIGZUnknown *object);   // 0x005D99A0
+void __cdecl WriteBool_004251A0(cIGZOStream *out, uint8_t b);                  // 0x005D9FD0
+void __cdecl WriteVector3_004251A0(cIGZOStream *out, const cS3DVector3 &v);    // 0x005DA0A0
+void __cdecl WriteList_004251A0(cIGZOStream *out, const cSC4Vec2List_004251A0 &v);      // 0x005DA240
 
 class cSC4Advisor_004251A0
 {
 public:
-	bool Write(cIGZOStream_004251A0 &out);
+	bool Write(cIGZOStream &out);
 	char base[0xb0];
 };
 
 class cSC4MySim_004251A0 : public cSC4Advisor_004251A0
 {
 public:
-	bool Write(cIGZOStream_004251A0 &out);
+	bool Write(cIGZOStream &out);
 	uint8_t mB0;
 	int32_t mHasSim;
 	cIGZUnknown *mB8;
@@ -99,7 +83,7 @@ public:
 	int32_t m28C;
 };
 #pragma code_seg(".text$004251A0")
-bool cSC4MySim_004251A0::Write(cIGZOStream_004251A0 &out)
+bool cSC4MySim_004251A0::Write(cIGZOStream &out)
 {
 	out.SetUint16(0x11);
 	int32_t hasSim = mHasSim;

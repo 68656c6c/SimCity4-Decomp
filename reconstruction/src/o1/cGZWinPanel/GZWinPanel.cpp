@@ -27,6 +27,7 @@
 #include "cIGZFontService.h"
 #include "cGZWinPanel.h"
 #include "cIGZWinBMP.h"
+#include "cIGZWinLineInput.h"
 
 // ---- a panel window (name inferred): a cGZWin (+0) with an interface at +0xD8
 // that creates controls through the control manager (RZGetFontService(), 0x913C72)
@@ -46,11 +47,7 @@ class cIGZWinCtl : public cIGZUnknown
 public:
 	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
 };
-class cIGZWinLineInput : public cIGZWinCtl
-{
-public:
-	virtual bool SetFont(cIGZFont *font) = 0;   // slot 4
-};
+
 class cIGZWinLabel : public cIGZWinCtl
 {
 public:

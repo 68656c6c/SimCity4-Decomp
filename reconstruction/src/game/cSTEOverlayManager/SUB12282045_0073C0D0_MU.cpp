@@ -9,16 +9,13 @@
 #include "cS3DVector2.h"
 #include "cISC43DRender.h"
 #include "cOverlayTexture.h"
+#include "cS3DBox3.h"
 
 extern const float DAT_00b4b3c8_0073C0D0;                     // fill value of an unset vector component
 
 // by value: the binary copies each component to a slot of its own before min and max compare references
 inline float X(const cS3DVector2 &v) { return v.x; }
 inline float Y(const cS3DVector2 &v) { return v.y; }
-struct cS3DBox3_0073C0D0
-{
-	cS3DVector3 min, max;
-};
 struct cS3DVector4_0073C0D0
 {
 	float x, y, z, w;
@@ -62,7 +59,7 @@ public:
 	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
 	virtual bool GetTextureTransform(int vertexCount, const cS3DVector3 *vertices, const cS3DVector2 *textureCoords, int arg4,
 	                                 cS3DMatrix4_0073C0D0 &transform);                                    // +0x44
-	virtual bool GetShadowCells(int vertexCount, const cS3DVector3 *vertices, const cS3DBox3_0073C0D0 &bounds, cRZRect &cells);   // +0x48
+	virtual bool GetShadowCells(int vertexCount, const cS3DVector3 *vertices, const cS3DBox3 &bounds, cRZRect &cells);   // +0x48
 };
 struct tGraphicOptions_0073C0D0
 {
@@ -133,9 +130,9 @@ public:
 	// flags 8 marks a shadow
 	int AddStaticOverlay(cOverlayTexture *texture, const cRZRect &cells, const cS3DMatrix4_0073C0D0 &transform, tOverlayFlags_0073C0D0 flags);   // 0x0073B8A0
 	void GetShadowCells(const cS3DVector3 &lightDirection, int vertexCount, const cS3DVector3 *vertices,
-	                    const cS3DBox3_0073C0D0 &bounds, cRZRect &cells);                          // 0x007354E0
+	                    const cS3DBox3 &bounds, cRZRect &cells);                          // 0x007354E0
 	int AddShadow(cOverlayTexture *texture, int vertexCount, const cS3DVector3 *vertices, const cS3DVector2 *textureCoords,
-	              const cS3DBox3_0073C0D0 &bounds, int arg6);
+	              const cS3DBox3 &bounds, int arg6);
 
 	char pad_0x04[0x15 - 4];
 	bool field_0x15;
@@ -154,7 +151,7 @@ public:
 
 #pragma code_seg(".text$0073C0D0")
 int cSTEOverlayManager_0073C0D0::AddShadow(cOverlayTexture *texture, int vertexCount, const cS3DVector3 *vertices,
-                                  const cS3DVector2 *textureCoords, const cS3DBox3_0073C0D0 &bounds, int arg6)
+                                  const cS3DVector2 *textureCoords, const cS3DBox3 &bounds, int arg6)
 {
 	if (!shadowsEnabled)
 		return -1;

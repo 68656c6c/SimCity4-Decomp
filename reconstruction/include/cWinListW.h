@@ -4,6 +4,7 @@
 
 #include "cIGZWin.h"
 
+// (a list of windows as the manager keeps them: a circular chain with a sentinel,
 // each node holds next, previous and the window)
 struct cWinListW
 {

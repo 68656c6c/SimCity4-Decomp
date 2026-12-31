@@ -45,10 +45,10 @@ public:
 	virtual void SetVisualTimeMode(int32_t mode);
 	virtual int32_t GetVisualTimeMode() const;
 	virtual SC4Percentage GetTimePercentage() const;
-	virtual void SetTimePercentage(const float &p);
+	virtual void SetTimePercentage(const SC4Percentage &p);
 	virtual SC4Percentage GetVisualTimePercentage() const;
 	virtual uint32_t GetHour() const;
-	virtual uint32_t SetHour(uint32_t h);
+	virtual void SetHour(uint32_t h);
 	virtual uint32_t GetVisualHour() const;
 	virtual uint32_t GetMinute() const;
 	virtual void SetMinute(uint32_t m);
@@ -57,9 +57,9 @@ public:
 	virtual void SetSeconds(uint32_t s);
 	virtual uint32_t GetVisualSeconds() const;
 	virtual uint32_t GetEventHour(int32_t which) const;
-	virtual uint32_t GetTimeMagnification(float &out) const;
+	virtual void GetTimeMagnification(float &out) const;
 	virtual bool SetTimeMagnification(float f);
-	virtual uint32_t GetTimeMagnificationMinMax(float &mn, float &mx) const;
+	virtual void GetTimeMagnificationMinMax(float &mn, float &mx) const;
 	virtual bool SetTimeMagnificationMinMax(float mn, float mx);
 	virtual bool Pause(bool b);
 	virtual bool IsPaused() const;

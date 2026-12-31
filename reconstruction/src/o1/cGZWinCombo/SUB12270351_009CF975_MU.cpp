@@ -1,48 +1,30 @@
 // flags: o1
-// cGZWinCombo_009CF975::InsertString (class tables, slot 27 of the interface at +0xD8): adds one line to
-// the list at an index (0 = front, -2 or past the end = back).
+// The combo box; class and members in cGZWinCombo.h.
 #include <list>
 #include "gzcom.h"
-#include <string>
-#include "cRZString.h"
-#include "cIGZWinCombo.h"
-
-// (offsets from the interface at +0xD8)
-class cGZWinCombo_009CF975 : public cIGZWinCombo
-{
-public:
-	virtual bool InsertString(const cIGZString &text, int32_t index);
-
-private:
-	uint32_t pad_0x04;
-	std::list<cRZString> mStrings;   // +0x08
-	uint32_t pad_0x0c[2];
-	int32_t mStringCount;            // +0x14
-	char pad_0x18[0x5f - 0x18];
-	bool mbDirty;                    // +0x5f
-};
+#include "cGZWinCombo.h"
 
 #pragma code_seg(".text$009CF975")
-bool cGZWinCombo_009CF975::InsertString(const cIGZString &text, int32_t index)
+bool cGZWinCombo::InsertString(const cIGZString &text, int32_t index)
 {
 	if (index == 0)
 	{
 		cRZString line(text);
-		mStrings.push_front(line);
+		strings.push_front(line);
 	}
-	else if (index < mStringCount && index != -2)
+	else if (index < stringCount && index != -2)
 	{
-		std::list<cRZString>::iterator it = mStrings.begin();
-		for (int32_t i = 0; it != mStrings.end(); ++it, i++)
+		std::list<cRZString>::iterator it = strings.begin();
+		for (int32_t i = 0; it != strings.end(); ++it, i++)
 		{
 			if (i == index)
 			{
 				{
 					cRZString line(text);
-					mStrings.insert(it, line);
+					strings.insert(it, line);
 				}
-				mStringCount++;
-				mbDirty = true;
+				stringCount++;
+				dirty = true;
 				return true;
 			}
 		}
@@ -51,10 +33,10 @@ bool cGZWinCombo_009CF975::InsertString(const cIGZString &text, int32_t index)
 	else
 	{
 		cRZString line(text);
-		mStrings.push_back(line);
+		strings.push_back(line);
 	}
-	mStringCount++;
-	mbDirty = true;
+	stringCount++;
+	dirty = true;
 	return true;
 }
 #pragma code_seg()

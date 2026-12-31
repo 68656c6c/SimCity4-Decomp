@@ -4,6 +4,7 @@
 #include <map>
 #include "cIGZCOM.h"
 #include "cISCLua.h"
+#include "cISC4Advisor.h"
 
 class cTablePropertyReader
 {
@@ -39,11 +40,6 @@ public:
 };
 
 
-class cISC4Advisor : public cIGZUnknown
-{
-public:
-    virtual bool Init(int index);                           // 0x0c
-};
 
 template <class T> class cRZAdvisorRef
 {
@@ -198,8 +194,7 @@ bool G87_Mgr_004197E0_00418A80::AddAdvisor(G87_A_004197E0_00418A80 *a)
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 struct L419_00419EB0_00419BC0 : std::less<unsigned int> {};
-struct cISC4Advisor_00419BC0 : cIGZUnknown {};
-typedef std::map<long, cRZAutoRefCount<cISC4Advisor_00419BC0> > AdvisorMap_00419BC0;
+typedef std::map<long, cRZAutoRefCount<cISC4Advisor> > AdvisorMap_00419BC0;
 typedef std::set<unsigned int> SubscriberSet_00419BC0;
 typedef std::map<unsigned int, SubscriberSet_00419BC0, L419_00419EB0_00419BC0> EventMap_00419BC0;
 struct EventSub_00419BC0 {
@@ -214,9 +209,9 @@ struct cSC4AdvisorSystem_00419BC0 {
     EventMap_00419BC0 events;         // +0x68
     bool RemoveAdvisor(long id);
     void Purge(std::vector<EventSub_00419BC0> &found);
-    void Collect(cISC4Advisor_00419BC0 *advisor, std::vector<EventSub_00419BC0> &found);
+    void Collect(cISC4Advisor *advisor, std::vector<EventSub_00419BC0> &found);
 };
-__forceinline void cSC4AdvisorSystem_00419BC0::Collect(cISC4Advisor_00419BC0 *advisor, std::vector<EventSub_00419BC0> &found)
+__forceinline void cSC4AdvisorSystem_00419BC0::Collect(cISC4Advisor *advisor, std::vector<EventSub_00419BC0> &found)
 {
     for (EventMap_00419BC0::iterator e = events.begin(); e != events.end(); ++e) {
         SubscriberSet_00419BC0 &subs = (*e).second;
@@ -241,7 +236,7 @@ bool cSC4AdvisorSystem_00419BC0::RemoveAdvisor(long id)
 {
     AdvisorMap_00419BC0::iterator it = advisors.find(id);
     if (it != advisors.end()) {
-        cISC4Advisor_00419BC0 *advisor = (*it).second;
+        cISC4Advisor *advisor = (*it).second;
         SendAdvisorMessage(false, reinterpret_cast<cIGZUnknown *>(advisor), 0x8a09fa69);
         std::vector<EventSub_00419BC0> found;
         Collect(advisor, found);

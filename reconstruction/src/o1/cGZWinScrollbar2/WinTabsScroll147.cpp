@@ -21,6 +21,7 @@
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
 #include "cGZWinFolderRow.h"
+#include "cGZWinScrollbar2.h"
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -341,125 +342,46 @@ bool cQP::AddText(cIGZString *text, int32_t id)
 }
 
 
-// ---- f147: the scroll/slider-style window (cGZWin at +0, a second interface at +0xD8; see
-// cAcc*F31 in GZWinTabs.cpp for its accessors; its draw routine is 0x9D86D9)
-class cISndTargetR : public cIGZUnknown
-{
-public:
-	virtual bool Forward(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e) = 0;
-};
-template <class T> struct cRefHandR
-{
-	cRefHandR() : p(0) {}
-	~cRefHandR() { if (p) p->Release(); }
-	cRefHandR &Assign(T *q);   // 0x005447B0
-	T *p;
-};
-class cRW;
-class cISyncR {  public:virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0;
-	virtual void m0c(unsigned a) = 0;
-	virtual void s10() = 0; virtual void m14(unsigned ms, void *win) = 0; virtual void s18() = 0;
-	virtual void m1c() = 0;
-	virtual void s20() = 0;
-	virtual void m24(void (__cdecl *cb)(cRW *), cRW *w) = 0;
-};
-class cRIcall {  public:virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0;
-	virtual void *m0c() = 0;
-	virtual void s10() = 0; virtual void s14() = 0;
-	virtual bool m18(int32_t v, bool notify) = 0;
-};
-
-class cRI
-{
-public:
-	virtual void ri0() = 0;
-	bool SetPos147(int32_t v, bool notify);   // 0x009D7DE1
-	int32_t pos;                  // +4
-	int32_t lo;                   // +8
-	int32_t hi;                   // +0xC
-	int32_t a10;                  // +0x10
-	int32_t a14;                  // +0x14
-	int32_t a18;                  // +0x18
-	cRefHandR<cISndTargetR> hF4;  // +0x1C
-	cRefHandR<cISndTargetR> hF8;  // +0x20
-	cRefHandR<cISndTargetR> hFC;  // +0x24
-	int32_t border;               // +0x28 (R+0x100)
-	int32_t f104;                 // +0x2C
-	int32_t f108;                 // +0x30
-	int32_t f10C;                 // +0x34
-	int32_t f110;                 // +0x38
-	int32_t f114;                 // +0x3C
-	int32_t f118;                 // +0x40
-	int32_t thumbPos;             // +0x44 (R+0x11C)
-	int32_t thumbSize;            // +0x48
-	int32_t f124;                 // +0x4C
-	uint8_t flags50;              // +0x50
-	uint8_t vertical;             // +0x51
-	uint8_t dir;                  // +0x52 (R+0x12A)
-	uint8_t kind;                 // +0x53
-};
-
-class cRW : public cGZWin, public cRI
-{
-public:
-	cIGZWin *Target() { return notificationTarget; }
-	bool QueryInterface_009D7D6A(uint32_t iid, void **out);                  // 0x009D7D6A
-	bool DoMessage_009D7F1D(cGZMessage &m);                       // 0x009D7F1D
-	bool Shutdown_009D8062();                                     // 0x009D8062
-	static void __cdecl OnTimerR(cRW *w);                 // 0x009D7FDB
-	void CalcSizes();                                     // 0x009D80AD
-	void Relayout();                                      // 0x009D8343
-	void SetArea_009D8423(int32_t l, int32_t t, int32_t r, int32_t b);   // 0x009D8423
-	int32_t HitPart(int32_t x, int32_t y);                // 0x009D85BC
-	bool GZOnMouseDownL_009D918A(int32_t x, int32_t y, uint32_t flags);   // 0x009D918A
-	bool GZOnMouseUpL_009D9303(int32_t x, int32_t y, uint32_t flags);     // 0x009D9303
-	bool MouseMoveR(int32_t x, int32_t y, uint32_t flags);   // 0x009D934D
-	bool Init_009D9537();                                           // 0x009D9537
-	void DtorBodyR();                                       // 0x009D8004
-	cRW *DelDtorR(uint32_t flags);                          // 0x009D951B
-};
-
+// ---- cGZWinScrollbar2 (cGZWinScrollbar2.h)
 #pragma code_seg(".text$009D7D6A")
-bool cRW::QueryInterface_009D7D6A(uint32_t iid, void **out)
+bool cGZWinScrollbar2::QueryInterface(uint32_t iid, void **out)
 {
 	if (iid != 0x4B42DA53)
 		return cGZWin::QueryInterface(iid, out);
-	*out = static_cast<cRI *>(this);
-	((cGZWin *)this)->AddRef();
+	*out = static_cast<cIGZWinScrollbar2 *>(this);
+	AddRef();
 	return true;
 }
 
-__forceinline void Cap147(int32_t &v, int32_t m) { if (v > m) v = m; }
-__forceinline void Floor147(int32_t &v, int32_t m) { if (v < m) v = m; }
 
 
 #pragma code_seg(".text$009D7F1D")
-bool cRW::DoMessage_009D7F1D(cGZMessage &m)
+bool cGZWinScrollbar2::DoMessage(cGZMessage &m)
 {
-	int32_t span = a10 - a14;
+	int32_t span = pageSize - pageOverlap;
 	bool one = true;
 	if (span < 1)
 		span = 1;
-	if (m.type == 0x8B443261)
+	if (m.type == kMessageRepeat)
 	{
 		int32_t step;
-		switch (kind)
+		switch (pressedPart)
 		{
 		case 1:
-			if (dir == 1)
-				((cRIcall *)(cRI *)this)->m18(pos - a18, true);
+			if (hoverPart == 1)
+				SetValue(value - lineSize, true);
 			break;
 		case 2:
-			if (dir == 2)
-				((cRIcall *)(cRI *)this)->m18(pos - span, true);
+			if (hoverPart == 2)
+				SetValue(value - span, true);
 			break;
 		case 3:
-			if (dir == 3)
-				((cRIcall *)(cRI *)this)->m18(pos + span, true);
+			if (hoverPart == 3)
+				SetValue(value + span, true);
 			break;
 		case 4:
-			if (dir == 4)
-				((cRIcall *)(cRI *)this)->m18(a18 + pos, true);
+			if (hoverPart == 4)
+				SetValue(lineSize + value, true);
 			break;
 		}
 		return one;
@@ -468,53 +390,54 @@ bool cRW::DoMessage_009D7F1D(cGZMessage &m)
 }
 
 #pragma code_seg(".text$009D7FDB")
-void __cdecl cRW::OnTimerR(cRW *w)
+void __cdecl cGZWinScrollbar2::TimerCallback(void *window)
 {
-	((cISyncR *)((char *)w + 0x12C))->m0c(0x46);
-	w->PostMsg(w, 0x8B443261, 0, 0, 0);
+	cGZWinScrollbar2 *bar = static_cast<cGZWinScrollbar2 *>(window);
+	bar->repeatTimer.SetPeriod(0x46);
+	bar->PostMsg(bar, kMessageRepeat, 0, 0, 0);
 }
 
 #pragma code_seg(".text$009D8062")
-bool cRW::Shutdown_009D8062()
+bool cGZWinScrollbar2::Shutdown()
 {
-	cISyncR *s = (cISyncR *)((char *)this + 0x12C);
-	s->m1c();
-	s->m24(0, this);
-	hF4.Assign(0);
-	hF8.Assign(0);
-	hFC.Assign(0);
+	cRZCallbackTimer *timer = &repeatTimer;
+	timer->Stop();
+	timer->SetCallback(0, this);
+	arrowImage = 0;
+	trackImage = 0;
+	thumbImage = 0;
 	return cGZWin::Shutdown();
 }
 
 
 #pragma code_seg(".text$009D8423")
-void cRW::SetArea_009D8423(int32_t l, int32_t t, int32_t r, int32_t b)
+void cGZWinScrollbar2::SetArea(int32_t l, int32_t t, int32_t r, int32_t b)
 {
-	if (flags50 & 1)
-		CalcSizes();
+	if (layoutFlags & 1)
+		CalcImageSizes();
 	if (!vertical)
 	{
-		if (f118)
-			cGZWin::SetArea(l, t, r, t + f118);
+		if (fixedHeight)
+			cGZWin::SetArea(l, t, r, t + fixedHeight);
 		else
 			cGZWin::SetArea(l, t, r, b);
 	}
 	else
 	{
-		if (f114)
-			cGZWin::SetArea(l, t, l + f114, b);
+		if (fixedWidth)
+			cGZWin::SetArea(l, t, l + fixedWidth, b);
 		else
 			cGZWin::SetArea(l, t, r, b);
 	}
-	flags50 |= 2;
+	layoutFlags |= 2;
 }
 
 
 #pragma code_seg(".text$009D918A")
-bool cRW::GZOnMouseDownL_009D918A(int32_t x, int32_t y, uint32_t flags)
+bool cGZWinScrollbar2::GZOnMouseDownL(int32_t x, int32_t y, uint32_t flags)
 {
-	int32_t part = HitPart(x, y);
-	int32_t step = a10 - a14;
+	int32_t part = PickPart(x, y);
+	int32_t step = pageSize - pageOverlap;
 	if (step < 1)
 		step = 1;
 	if (CaptureMouse())
@@ -522,63 +445,63 @@ bool cRW::GZOnMouseDownL_009D918A(int32_t x, int32_t y, uint32_t flags)
 		switch (part)
 		{
 		case 1:
-			((cRIcall *)(cRI *)this)->m18(pos - a18, true);
-			((cISyncR *)((char *)this + 0x12C))->m14(0x12C, ((cRIcall *)(cRI *)this)->m0c());
+			SetValue(value - lineSize, true);
+			repeatTimer.StartPeriodic(0x12C, AsIGZWin());
 			break;
 		case 2:
-			((cRIcall *)(cRI *)this)->m18(pos - step, true);
-			((cISyncR *)((char *)this + 0x12C))->m14(0x12C, ((cRIcall *)(cRI *)this)->m0c());
+			SetValue(value - step, true);
+			repeatTimer.StartPeriodic(0x12C, AsIGZWin());
 			break;
 		case 3:
-			((cRIcall *)(cRI *)this)->m18(pos + step, true);
-			((cISyncR *)((char *)this + 0x12C))->m14(0x12C, ((cRIcall *)(cRI *)this)->m0c());
+			SetValue(value + step, true);
+			repeatTimer.StartPeriodic(0x12C, AsIGZWin());
 			break;
 		case 4:
-			((cRIcall *)(cRI *)this)->m18(a18 + pos, true);
-			((cISyncR *)((char *)this + 0x12C))->m14(0x12C, ((cRIcall *)(cRI *)this)->m0c());
+			SetValue(lineSize + value, true);
+			repeatTimer.StartPeriodic(0x12C, AsIGZWin());
 			break;
 		case 5:
 			if (!vertical)
-				f124 = x - thumbPos;
+				dragOffset = x - thumbPosition;
 			else
-				f124 = y - thumbPos;
+				dragOffset = y - thumbPosition;
 			break;
 		}
-		kind = (uint8_t)part;
+		pressedPart = (uint8_t)part;
 		InvalidateSelfAndParents();
 	}
 	return false;
 }
 
 #pragma code_seg(".text$009D9303")
-bool cRW::GZOnMouseUpL_009D9303(int32_t x, int32_t y, uint32_t flags)
+bool cGZWinScrollbar2::GZOnMouseUpL(int32_t x, int32_t y, uint32_t flags)
 {
 	if (IsMouseCaptured())
 	{
 		ReleaseMouse();
-		kind = 0;
-		dir = (uint8_t)HitPart(x, y);
+		pressedPart = 0;
+		hoverPart = (uint8_t)PickPart(x, y);
 		InvalidateSelfAndParents();
-		((cISyncR *)((char *)this + 0x12C))->m1c();
+		repeatTimer.Stop();
 	}
 	return false;
 }
 
 
 #pragma code_seg(".text$009D9537")
-bool cRW::Init_009D9537()
+bool cGZWinScrollbar2::Init()
 {
 	if (!IsInitialized())
 	{
-		((cISyncR *)((char *)this + 0x12C))->m24(OnTimerR, this);
-		cIGZNameLookupT *nt = GetNameTable();
-		if (!hF4.p && !hF8.p)
+		repeatTimer.SetCallback(TimerCallback, this);
+		cIGZWinCtrlMgr *controls = RZGetWinCtrlMgr();
+		if (!arrowImage.p && !trackImage.p)
 		{
-			hF4.Assign((cISndTargetR *)nt->m1c(vertical == 1 ? 0x0BD7935F : 0x4BD79360));
-			hF8.Assign((cISndTargetR *)nt->m1c(vertical == 1 ? 0xCBD79361 : 0x8BD79361));
-			hFC.Assign((cISndTargetR *)nt->m1c(vertical == 1 ? 0x4BD79362 : 0x0BD79363));
+			arrowImage = controls->SystemBMP(vertical == 1 ? 0x0BD7935F : 0x4BD79360);
+			trackImage = controls->SystemBMP(vertical == 1 ? 0xCBD79361 : 0x8BD79361);
+			thumbImage = controls->SystemBMP(vertical == 1 ? 0x4BD79362 : 0x0BD79363);
 		}
-		CalcSizes();
+		CalcImageSizes();
 	}
 	return cGZWin::Init();
 }
@@ -759,21 +682,10 @@ void cQP::DtorBodyQ()
 	g->cGZWin::~cGZWin();
 }
 
-#pragma code_seg(".text$009D951B")
-cRW *cRW::DelDtorR(uint32_t flags)
-{
-	DtorBodyR();
-	if (flags & 1)
-		operator delete(this);
-	return this;
-}
-
-struct cRWObj { cRWObj(); char pad[0x154]; };   // constructor 0x009D9445
-
 #pragma code_seg(".text$009D960B")
 cIGZUnknown *CreateClass4B42DA5D()
 {
-	return (cIGZUnknown *)new cRWObj;
+	return static_cast<cIGZWin *>(new cGZWinScrollbar2);
 }
 
 #pragma code_seg()

@@ -189,7 +189,7 @@ bool cHTMLDocument::ItemC(cHtmlSink *sink)
 	GetToken(0);
 	if (state == 3)
 	{
-		InsertTextSegment(&pad_0x29[0x100 - 0x29], item);
+		InsertTextSegment(&field_0x100, item);
 		sink->Add(item);
 	}
 	else

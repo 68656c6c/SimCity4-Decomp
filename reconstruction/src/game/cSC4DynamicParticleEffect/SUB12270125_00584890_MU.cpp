@@ -4,27 +4,16 @@
 #include "cS3DVector2.h"
 #include "cISC4EffectsManager.h"
 #include "cISC4VisualEffect.h"
+#include "cS3DVector3.h"
 
 extern const float DAT_00b0a220_00584890;    // 1.0f
-
-struct cS3DVector3_00584890
-{
-	float x, y, z;
-	cS3DVector3_00584890() {}
-	cS3DVector3_00584890(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_00584890(const cS3DVector3_00584890 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_00584890 &operator=(const cS3DVector3_00584890 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	// codegen-only: __forceinline on Length and Cross, plain inline leaves them as calls or changes the frame
-	__forceinline float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-	__forceinline cS3DVector3_00584890 Cross(const cS3DVector3_00584890 &o) const { return cS3DVector3_00584890(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x); }
-};
 
 struct cS3DTransform
 {
 	unsigned char type;
 	unsigned char flags;
 	float rotation[3][3];                           // +0x04
-	cS3DVector3_00584890 translation;                        // +0x28
+	cS3DVector3 translation;                        // +0x28
 	float scale;                                    // +0x34
 };
 
@@ -35,7 +24,7 @@ struct cRigidBody_00584890                                   // names inferred f
 	int pad_0x00[2];
 	cS3DVector2 velocity;                           // +0x08
 	char pad_0x10[0x48 - 0x10];
-	cS3DVector3_00584890 hitPosition;                        // +0x48
+	cS3DVector3 hitPosition;                        // +0x48
 	float hitDirectionX, hitDirectionZ;             // +0x54
 	int hasCollided;                                // +0x5c
 };
@@ -92,7 +81,7 @@ void cSC4DynamicParticleEffect_00584890::ApplyEffect(float deltaTime)
 		if (effectsManager->CreateVisualEffect((desc->effectName + "_collide").c_str(), effect.AsPPObj()))
 		{
 			cS3DTransform transform;
-			cS3DVector3_00584890 forward(body->hitDirectionX, 0.0f, body->hitDirectionZ);
+			cS3DVector3 forward(body->hitDirectionX, 0.0f, body->hitDirectionZ);
 			transform.translation = body->hitPosition;
 			transform.scale = 1.0f;
 			transform.rotation[0][1] = 0.0f;
@@ -102,7 +91,7 @@ void cSC4DynamicParticleEffect_00584890::ApplyEffect(float deltaTime)
 			transform.type = 2;
 			float inverse = DAT_00b0a220_00584890 / forward.Length();
 			forward.x *= inverse; forward.y *= inverse; forward.z *= inverse;
-			cS3DVector3_00584890 side = forward.Cross(cS3DVector3_00584890(0.0f, 1.0f, 0.0f));
+			cS3DVector3 side = forward.Cross(cS3DVector3(0.0f, 1.0f, 0.0f));
 			transform.rotation[0][0] = forward.x;
 			transform.rotation[0][2] = side.x;
 			transform.rotation[1][0] = forward.y;

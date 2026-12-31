@@ -8,55 +8,9 @@
 // All names are inferred.
 #include <list>
 #include "cRZAutoRefCount.h"
-// A second copy of the smart pointer: the original calls a different instance
-// of cRZAutoRefCount<cIGZUnknown>::operator= here (0x0094909A).
-
-// Smart pointer that releases a GZCOM interface when it goes out of scope.
-template <class T> class cRZAutoRefCountL
-{
-public:
-	cRZAutoRefCountL() : p(0) {}
-	cRZAutoRefCountL(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCountL()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCountL &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	// for QueryInterface(): releases the current object first
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-
-	T *p;
-};
 
 #include <new>
+#include "cHitChannel.h"
 #include "gzcom.h"
 
 class cIGZString;
@@ -64,7 +18,6 @@ class cIGZString;
 #include "cISndObject28.h"
 #include "cISndPlayer.h"
 #include "cSndValue.h"
-
 
 uint32_t SndPropertyIdFromIndex(uint32_t index);   // 0x009377C9
 
@@ -86,200 +39,6 @@ public:
 	virtual void Unused05() = 0;
 	virtual void SetRolloffFactor(float factor) = 0;          // +0x18
 	virtual void GetRolloffFactor(float &factor) = 0;       // +0x1C
-};
-
-class cIPropertyStore : public cIGZUnknown
-{
-public:
-	virtual bool SetProperty(uint32_t id, uint32_t value, bool quiet) = 0;
-	virtual uint32_t GetProperty(uint32_t id) = 0;
-	virtual bool Set05(uint32_t id, uint32_t value) = 0;
-	virtual bool Get06(uint32_t id) = 0;
-	virtual bool SetFloatProperty(uint32_t id, float value, bool quiet) = 0;
-	virtual float GetFloatProperty(uint32_t id) = 0;
-};
-
-class cI206077D2 : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool Play(uint32_t, uint32_t, uint32_t) = 0;
-	virtual bool Play(uint32_t, uint32_t, uint32_t, uint32_t) = 0;
-	virtual bool IsPlaying() = 0;
-	virtual bool Stop() = 0;
-	virtual bool Kill() = 0;
-	virtual bool StopAllInstances() = 0;
-	virtual uint32_t GetUseCount() = 0;
-	virtual uint32_t GetID() = 0;
-	virtual void SetID(uint32_t state) = 0;
-	virtual bool Load() = 0;
-	virtual bool Unload() = 0;
-	virtual bool IsLoaded() = 0;
-	virtual bool Pause(bool) = 0;
-	virtual bool Unpause() = 0;
-	virtual uint32_t IsPaused() = 0;
-	virtual uint32_t GetVolume() = 0;
-	virtual bool SetVolume(uint32_t volume) = 0;
-	virtual bool FadeVolume(uint32_t, uint32_t, uint32_t, bool) = 0;
-	virtual bool IsFading() = 0;
-	virtual uint32_t GetPan() = 0;
-	virtual bool SetPan(uint32_t pan) = 0;
-	virtual uint32_t GetFrequency() = 0;
-	virtual bool SetFrequency(uint32_t frequency) = 0;
-	virtual uint32_t GetOriginalFrequency() = 0;
-	virtual bool SetEffectsType(uint32_t, uint32_t) = 0;
-	virtual bool SetEffectsLevel(uint32_t, uint32_t) = 0;
-	virtual uint32_t GetSoundPriority() = 0;
-	virtual void SetSoundPriority(uint32_t) = 0;
-	virtual bool SetName(cIGZString *) = 0;
-	virtual bool GetName(uint32_t) = 0;
-	virtual bool Unknown35(uint32_t, uint32_t, uint32_t) = 0;
-	virtual bool Unknown36(uint32_t, uint32_t) = 0;
-};
-
-class cI306077D2 : public cIGZUnknown
-{
-public:
-	virtual cI206077D2 *AsPrimary() = 0;
-	virtual void GetPosition(float *x, float *y, float *z) = 0;
-	virtual bool SetPosition(float x, float y, float z) = 0;
-	virtual void Pos06(float *x, float *y, float *z) = 0;
-	virtual bool Pos07(float x, float y, float z) = 0;
-	virtual void Pos08(float *ax, float *ay, float *az, float *bx, float *by, float *bz) = 0;
-	virtual bool Pos09(float ax, float ay, float az, float bx, float by, float bz) = 0;
-	virtual void Pos10(uint32_t) = 0;
-	virtual uint32_t GetValueAB623(uint32_t) = 0;
-	virtual bool SetValueAB623(float value) = 0;
-	virtual uint32_t GetValueA6A614(uint32_t) = 0;
-	virtual bool SetValueA6A614(float value) = 0;
-	virtual bool SetFlagCAA344(bool flag) = 0;
-	virtual bool GetFlagCAA344() = 0;
-};
-
-class cI5B34F0AF : public cIGZUnknown
-{
-public:
-	virtual void Unknown03(uint32_t) = 0;
-};
-
-class cIAA11A64F : public cIGZUnknown
-{
-public:
-	virtual void Unknown03() = 0;
-};
-
-class cI09D002D2 : public cIGZUnknown
-{
-public:
-	virtual bool SetObject2C(cIGZUnknown *object, uint32_t) = 0;
-	virtual uint32_t GetObject28Value() = 0;
-};
-
-class cHitChannel : public cI206077D2, public cI306077D2, public cI5B34F0AF,
-	public cIPropertyStore, public cIAA11A64F, public cI09D002D2
-{
-public:
-	cHitChannel();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool Play(uint32_t, uint32_t, uint32_t);
-	virtual bool Play(uint32_t, uint32_t, uint32_t, uint32_t);
-	virtual bool IsPlaying();
-	virtual bool Stop();
-	virtual bool Kill();
-	virtual bool StopAllInstances();
-	virtual uint32_t GetUseCount();
-	virtual uint32_t GetID();
-	virtual void SetID(uint32_t state);
-	virtual bool Load();
-	virtual bool Unload();
-	virtual bool IsLoaded();
-	virtual bool Pause(bool);
-	virtual bool Unpause();
-	virtual uint32_t IsPaused();
-	virtual uint32_t GetVolume();
-	virtual bool SetVolume(uint32_t volume);
-	virtual bool FadeVolume(uint32_t, uint32_t, uint32_t, bool);
-	virtual bool IsFading();
-	virtual uint32_t GetPan();
-	virtual bool SetPan(uint32_t pan);
-	virtual uint32_t GetFrequency();
-	virtual bool SetFrequency(uint32_t frequency);
-	virtual uint32_t GetOriginalFrequency();
-	virtual bool SetEffectsType(uint32_t, uint32_t);
-	virtual bool SetEffectsLevel(uint32_t, uint32_t);
-	virtual uint32_t GetSoundPriority();
-	virtual void SetSoundPriority(uint32_t);
-	virtual bool SetName(cIGZString *);
-	virtual bool GetName(uint32_t);
-	virtual bool Unknown35(uint32_t, uint32_t, uint32_t);
-	virtual bool Unknown36(uint32_t, uint32_t);
-
-	virtual cI206077D2 *AsPrimary();
-	virtual void GetPosition(float *x, float *y, float *z);
-	virtual bool SetPosition(float x, float y, float z);
-	virtual void Pos06(float *x, float *y, float *z);
-	virtual bool Pos07(float x, float y, float z);
-	virtual void Pos08(float *ax, float *ay, float *az, float *bx, float *by, float *bz);
-	virtual bool Pos09(float ax, float ay, float az, float bx, float by, float bz);
-	virtual void Pos10(uint32_t);
-	virtual uint32_t GetValueAB623(uint32_t);
-	virtual bool SetValueAB623(float value);
-	virtual uint32_t GetValueA6A614(uint32_t);
-	virtual bool SetValueA6A614(float value);
-	virtual bool SetFlagCAA344(bool flag);
-	virtual bool GetFlagCAA344();
-
-	virtual void Unknown03(uint32_t);
-
-	virtual bool SetProperty(uint32_t id, uint32_t value, bool quiet);
-	virtual uint32_t GetProperty(uint32_t id);
-	virtual bool Set05(uint32_t id, uint32_t value);
-	virtual bool Get06(uint32_t id);
-	virtual bool SetFloatProperty(uint32_t id, float value, bool quiet);
-	virtual float GetFloatProperty(uint32_t id);
-
-	virtual void Unknown03();
-
-	virtual bool SetObject2C(cIGZUnknown *object, uint32_t);
-	virtual uint32_t GetObject28Value();
-
-	void NotifyChanged(uint32_t id);   // 0x0093FA5B
-
-	// introduced here (primary slots 37-53)
-	virtual ~cHitChannel();
-	virtual bool Unknown38();
-	virtual bool Unknown39();
-	virtual bool NoteOn();
-	virtual bool Forward42b();
-	virtual bool StopPlayer();
-	virtual bool IsPlayerDone();
-	virtual bool UpdatePitch();
-	virtual bool UpdateVolPan();
-	virtual bool CopyAllRegisters(uint32_t *, uint32_t);
-	virtual void SetRolloffFactor(float rate);
-	virtual void GetRolloffFactor(float &factor);
-	virtual bool SetInputDryLevel(float value);
-	virtual bool SetInputEffectLevel(float value);
-	virtual bool SetLowPassCutoff(uint32_t value);
-	virtual bool SetHighPassCutoff(uint32_t value);
-	virtual bool SetTimeMultiplier(float value);
-
-protected:
-	int32_t refCount;                                   // +0x18
-	uint32_t value1C;                                   // +0x1C
-	bool flag20;                                        // +0x20
-	cRZAutoRefCount<cISndPlayer> player;                // +0x24
-	cRZAutoRefCount<cISndObject28> object28;            // +0x28
-	cRZAutoRefCountL<cIGZUnknown> object2C;              // +0x2C
-	cRZAutoRefCountL<cIGZUnknown> object30;              // +0x30
-	std::list<cRZAutoRefCount<cIPropMap> > stores;      // +0x34
 };
 
 #pragma code_seg(".text$0093EC35")
@@ -603,13 +362,13 @@ bool cHitChannel::Unpause()
 }
 
 #pragma code_seg(".text$0093F990")
-uint32_t cHitChannel::IsPaused()
+bool cHitChannel::IsPaused()
 {
 	return GetProperty(0x18) != 0;
 }
 
 #pragma code_seg(".text$0093FA19")
-uint32_t cHitChannel::GetObject28Value()
+cISndObj28 *cHitChannel::GetObject28()
 {
 	return object28->Get10();
 }

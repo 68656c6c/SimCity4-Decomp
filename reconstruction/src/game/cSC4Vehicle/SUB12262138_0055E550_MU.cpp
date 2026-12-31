@@ -3,6 +3,7 @@
 #include <math.h>
 #include "cISC4City.h"
 #include "cISC4Occupant.h"
+#include "cS3DVector3.h"
 #pragma intrinsic(sqrt, sin, cos)
 
 // codegen-only: __forceinline on SetLength, IsNaN_0055E550 and three members of cS3DMatrix3_0055E550; each tested alone as a plain member, cl
@@ -11,31 +12,18 @@
 extern const float DAT_00b0a0e8_0055E550;    // 1.0f
 extern float DAT_00b22978_0055E550;          // fill value of an unset vector component
 
-struct cS3DVector3
+__forceinline float Length(const cS3DVector3 &vector)
+{ return (float)sqrt(vector.LengthSquared()); }
+
+__forceinline void Normalize(cS3DVector3 &vector)
+{ vector *= DAT_00b0a0e8_0055E550 / Length(vector); }
+
+__forceinline void SetLength(cS3DVector3 &vector, float length)
 {
-	float x, y, z;
-	cS3DVector3() : x(DAT_00b22978_0055E550), y(DAT_00b22978_0055E550), z(DAT_00b22978_0055E550) {}
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
-	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
-	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
-	float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
-	float LengthSquared_0055E550() const { return x * x + y * y + z * z; }
-	float Length() const { return (float)sqrt(LengthSquared_0055E550()); }
-	void Normalize() { *this *= DAT_00b0a0e8_0055E550 / Length(); }
-	__forceinline void SetLength(float length)
-	{
-		float square = LengthSquared_0055E550();
-		if (square > 0.0f)
-			*this *= length / (float)sqrt(square);
-	}
-};
+	float square = vector.LengthSquared();
+	if (square > 0.0f)
+		vector *= length / (float)sqrt(square);
+}
 
 // same members as in the integrated 00546F30 and 0062D450
 struct cS3DMatrix3_0055E550
@@ -127,6 +115,7 @@ struct cPullOverState_0055E550
 	float time;                         // +0x28
 	cS3DVector3 along;                  // +0x2c, direction of travel
 	cS3DVector3 side;                   // +0x38, direction of the roadside
+	cPullOverState_0055E550() : along(DAT_00b22978_0055E550), side(DAT_00b22978_0055E550) {}
 };
 
 class cSC4Vehicle_0055E550
@@ -167,7 +156,7 @@ bool cSC4Vehicle_0055E550::DoPullOverTick(float elapsed)
 	{
 		SetSpeed_0055E550(0.25f * 0.01666667f, 1.0f);
 		state->along = direction;
-		state->along.Normalize();
+		Normalize(state->along);
 		state->side = state->along;
 		cS3DMatrix3_0055E550 rotation;
 		rotation.SetIdentity();
@@ -176,8 +165,8 @@ bool cSC4Vehicle_0055E550::DoPullOverTick(float elapsed)
 		cISC4Occupant *road = state->road->AsOccupant();
 		if (road)
 		{
-			cS3DVector3 center;
-			road->GetPosition(reinterpret_cast<cS3DVector3 *>(&center));
+			cS3DVector3 center(DAT_00b22978_0055E550);
+			road->GetPosition(&center);
 			if ((position - center).Dot(state->side) < 0.0f)
 				state->side = -state->side;
 		}
@@ -190,13 +179,13 @@ bool cSC4Vehicle_0055E550::DoPullOverTick(float elapsed)
 			if (step > 0.0f)
 			{
 				cS3DVector3 sideStep = state->side;
-				sideStep.SetLength((length * 1.5f) * elapsed * 0.001f);
+				SetLength(sideStep, (length * 1.5f) * elapsed * 0.001f);
 				cS3DVector3 forwardStep = state->along;
-				forwardStep.SetLength(step);
+				SetLength(forwardStep, step);
 				cS3DVector3 newPosition = forwardStep + position + sideStep;
 				newPosition.y = DAT_00b43d54_0055E550->GetAltitude(newPosition.x, newPosition.z);
 				cS3DVector3 newDirection = newPosition - position;
-				newDirection *= DAT_00b0a0e8_0055E550 / newDirection.Length();
+				newDirection *= DAT_00b0a0e8_0055E550 / Length(newDirection);
 				if (!IsNaN_0055E550(newDirection.y))
 					direction = newDirection;
 				position = newPosition;

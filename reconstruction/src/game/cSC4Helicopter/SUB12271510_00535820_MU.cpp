@@ -5,36 +5,27 @@
 #pragma intrinsic(sqrt)
 #include "cRZRandom.h"
 #include "cISC4City.h"
+#include "cS3DVector3.h"
 
 extern const float DAT_00b09b34_00535820;   // 1.0f
 
-struct cS3DVector3_00535820
+__forceinline float LengthSquared_00535820(const cS3DVector3 &self)
 {
-	float x, y, z;
-	cS3DVector3_00535820(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_00535820(const cS3DVector3_00535820 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_00535820 &operator=(const cS3DVector3_00535820 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	// the constant form returns a value: the binary copies position[1] to its own slot for the maximum
-	float operator[](int i) const { return (&x)[i]; }
-	float &operator[](int i) { return (&x)[i]; }
-	cS3DVector3_00535820 &operator-=(const cS3DVector3_00535820 &o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
-	cS3DVector3_00535820 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-	// a running sum: the binary squares z, y and x in this order
-	float LengthSquared_00535820() const
-	{
-		float sum = z * z;
-		sum += y * y;
-		sum += x * x;
+		float sum = self.z * self.z;
+		sum += self.y * self.y;
+		sum += self.x * self.x;
 		return sum;
 	}
-	float Length() const { return (float)sqrt(LengthSquared_00535820()); }
-	void Normalize()
-	{
-		float length = Length();
+
+__forceinline float Length(const cS3DVector3 &self)
+{ return (float)sqrt(LengthSquared_00535820(self)); }
+
+__forceinline void Normalize(cS3DVector3 &self)
+{
+		float length = Length(self);
 		if (length > 0.0f)
-			*this *= DAT_00b09b34_00535820 / length;
+			self *= DAT_00b09b34_00535820 / length;
 	}
-};
 
 extern cISC4City *DAT_00b43cec_00535820;
 // The binary loads the city once for both calls of a product and again for the next product.
@@ -44,12 +35,12 @@ extern cRZRandomSuper *DAT_00b21af4_00535820;
 class cSC4Helicopter_00535820
 {
 public:
-	float GetAltitude_00535820(const cS3DVector3_00535820 &at);          // 0x004FB0B0
-	void GetNewDirection(const cS3DVector3_00535820 &position, cS3DVector3_00535820 &direction);
+	float GetAltitude_00535820(const cS3DVector3 &at);          // 0x004FB0B0
+	void GetNewDirection(const cS3DVector3 &position, cS3DVector3 &direction);
 };
 
 #pragma code_seg(".text$00535820")
-void cSC4Helicopter_00535820::GetNewDirection(const cS3DVector3_00535820 &position, cS3DVector3_00535820 &direction)
+void cSC4Helicopter_00535820::GetNewDirection(const cS3DVector3 &position, cS3DVector3 &direction)
 {
 	float width = GetCity_00535820()->CellWidthX() * (float)GetCity_00535820()->CellCountX();
 	float depth = GetCity_00535820()->CellWidthZ() * (float)GetCity_00535820()->CellCountZ();
@@ -58,6 +49,6 @@ void cSC4Helicopter_00535820::GetNewDirection(const cS3DVector3_00535820 &positi
 	float altitude = GetAltitude_00535820(direction);
 	direction[1] = std::max(position[1], altitude + 100.0f);
 	direction -= position;
-	direction.Normalize();
+	Normalize(direction);
 }
 #pragma code_seg()

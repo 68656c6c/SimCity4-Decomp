@@ -87,7 +87,7 @@ public:
 	virtual bool Slot09() = 0;   // 9
 	virtual bool SelectItem(int32_t index, bool notify) = 0;   // 10
 	virtual bool Slot11(int32_t value, bool notify) = 0;   // 11
-	virtual uint32_t Slot12() = 0;   // 12
+	virtual uint32_t GetSelection() = 0;   // 12; name ours, as its users read the result
 	virtual uint32_t Slot13() = 0;   // 13
 	virtual void Slot14() = 0;   // 14
 	virtual bool Slot15() = 0;   // 15
@@ -170,7 +170,7 @@ public:
 	virtual bool Slot09();
 	virtual bool SelectItem(int32_t index, bool notify);
 	virtual bool Slot11(int32_t value, bool notify);
-	virtual uint32_t Slot12();
+	virtual uint32_t GetSelection();
 	virtual uint32_t Slot13();
 	virtual void Slot14();
 	virtual bool Slot15();

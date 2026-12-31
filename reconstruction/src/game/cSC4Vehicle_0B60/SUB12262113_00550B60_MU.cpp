@@ -3,32 +3,25 @@
 #include <vector>
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
+#include "cS3DVector3.h"
 #pragma intrinsic(fabs, sqrt)
 
 extern const float DAT_00b0a07c_00550B60;    // 1.0f
 extern float DAT_00b2293c_00550B60;          // fill value of an unset vector component
 
-struct cS3DVector3_00550B60
+__forceinline float Length(const cS3DVector3 &vector)
+{ return (float)sqrt(vector.LengthSquared()); }
+
+__forceinline void Normalize(cS3DVector3 &vector)
+{ vector *= DAT_00b0a07c_00550B60 / Length(vector); }
+
+__forceinline bool IsNear(const cS3DVector3 &vector, const cS3DVector3 &o)
 {
-	float x, y, z;
-	cS3DVector3_00550B60() : x(DAT_00b2293c_00550B60), y(DAT_00b2293c_00550B60), z(DAT_00b2293c_00550B60) {}
-	cS3DVector3_00550B60(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_00550B60(const cS3DVector3_00550B60 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_00550B60 &operator=(const cS3DVector3_00550B60 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	// codegen-only: __forceinline on operator-, Length and Normalize, cl calls the plain members in this function, the binary
-	// expands them (operator- and Length tested alone, Normalize together with Length)
-	__forceinline cS3DVector3_00550B60 operator-(const cS3DVector3_00550B60 &o) const { return cS3DVector3_00550B60(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3_00550B60 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-	float LengthSquared_00550B60() const { return x * x + y * y + z * z; }
-	__forceinline float Length() const { return (float)sqrt(LengthSquared_00550B60()); }
-	__forceinline void Normalize() { *this *= DAT_00b0a07c_00550B60 / Length(); }
-	bool IsNear(const cS3DVector3_00550B60 &o) const
-	{
-		return fabsf(x - o.x) < 0.0001f && fabsf(y - o.y) < 0.0001f && fabsf(z - o.z) < 0.0001f;
-	}
-};
-extern const cS3DVector3_00550B60 DAT_00b09a04_00550B60;    // marks a vector that is not valid
-typedef std::vector<cS3DVector3_00550B60> cPathPoints_00550B60;
+	return fabsf(vector.x - o.x) < 0.0001f && fabsf(vector.y - o.y) < 0.0001f && fabsf(vector.z - o.z) < 0.0001f;
+}
+
+extern const cS3DVector3 DAT_00b09a04_00550B60;    // marks a vector that is not valid
+typedef std::vector<cS3DVector3> cPathPoints_00550B60;
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -43,13 +36,13 @@ class cISC4PathInfo_00550B60
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10();
-	virtual const cPathPoints_00550B60 *FindPath(int travelType, int fromEdge, unsigned char toEdge, const cS3DVector3_00550B60 &position,
+	virtual const cPathPoints_00550B60 *FindPath(int travelType, int fromEdge, unsigned char toEdge, const cS3DVector3 &position,
 		unsigned int &pathKey, int arg);                                        // +0x14
 	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual void vfn_0x48();
-	virtual int SnapToPath(cS3DVector3_00550B60 &position, const cPathPoints_00550B60 *path);     // +0x4c
+	virtual int SnapToPath(cS3DVector3 &position, const cPathPoints_00550B60 *path);     // +0x4c
 };
 class cISC4AutomataManager
 {
@@ -71,28 +64,28 @@ class cSC4TrafficAutomaton_00550B60
 {
 public:
 	V16
-	virtual void MoveTo_00550B60(const cS3DVector3_00550B60 &position, const cS3DVector3_00550B60 &direction);   // +0x40
+	virtual void MoveTo_00550B60(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
 	V4 V4 V4 V1 V1
 	virtual bool CheckAutomataFlag_00550B60(int flag);                                             // +0x7c
 	V64 V16 V4 V4 V1 V1
-	virtual bool GetChaseVector_00550B60(cS3DVector3_00550B60 &vector);                      // +0x1e8
+	virtual bool GetChaseVector_00550B60(cS3DVector3 &vector);                      // +0x1e8
 	V4 V4 V1
 	virtual void SetPath(cISC4NetworkOccupant *occupant, unsigned int pathKey, const cPathPoints_00550B60 *path, bool keepPosition);   // +0x210
 	V16 V16 V4 V1 V1
-	virtual void GetNearestEdge_00550B60(cISC4NetworkOccupant *occupant, const cS3DVector3_00550B60 &vector, unsigned char &edge, int arg);     // +0x2ac
+	virtual void GetNearestEdge_00550B60(cISC4NetworkOccupant *occupant, const cS3DVector3 &vector, unsigned char &edge, int arg);     // +0x2ac
 	V1 V1
 	virtual cISC4TrafficManager_00550B60 *GetTrafficManager_00550B60();                           // +0x2b8
 
 	bool SnapToPath();
 
 	char pad_0x004[0x40 - 4];
-	cS3DVector3_00550B60 position;               // +0x40
+	cS3DVector3 position;               // +0x40
 	char pad_0x04c[0x58 - 0x4c];
-	cS3DVector3_00550B60 direction;              // +0x58
+	cS3DVector3 direction;              // +0x58
 	char pad_0x064[0x98 - 0x64];
 	int field_0x98;
 	char pad_0x09c[0xa4 - 0x9c];
-	cS3DVector3_00550B60 attraction;             // +0xa4
+	cS3DVector3 attraction;             // +0xa4
 	char pad_0x0b0[0x1fc - 0xb0];
 	int segment;                        // +0x1fc
 };
@@ -100,12 +93,12 @@ public:
 #pragma code_seg(".text$00550B60")
 bool cSC4TrafficAutomaton_00550B60::SnapToPath()
 {
-	if (position.IsNear(DAT_00b09a04_00550B60))
+	if (IsNear(position, DAT_00b09a04_00550B60))
 		return false;
 	cISC4AutomataManager *automataManager = reinterpret_cast<cISC4AutomataManager *>(DAT_00b43cec_00550B60->GetTrafficNetwork());
 	cISC4TrafficManager_00550B60 *trafficManager = GetTrafficManager_00550B60();
-	cS3DVector3_00550B60 newPosition;
-	cS3DVector3_00550B60 newDirection;
+	cS3DVector3 newPosition(DAT_00b2293c_00550B60);
+	cS3DVector3 newDirection(DAT_00b2293c_00550B60);
 	int cellX, cellZ;
 	DAT_00b43cec_00550B60->PositionToCell(position.x, position.z, cellX, cellZ);
 	cISC4NetworkOccupant *occupant = automataManager->GetNetworkOccupant(cellX, cellZ);
@@ -118,12 +111,12 @@ bool cSC4TrafficAutomaton_00550B60::SnapToPath()
 	unsigned char edge = 0xff;
 	if (GetChaseVector_00550B60(attraction))
 	{
-		attraction.Normalize();
+		Normalize(attraction);
 		GetNearestEdge_00550B60(occupant, attraction, edge, 1);
 	}
-	else if (!CheckAutomataFlag_00550B60(0x4000) && field_0x98 && attraction.Length() > 1e-05f)
+	else if (!CheckAutomataFlag_00550B60(0x4000) && field_0x98 && Length(attraction) > 1e-05f)
 	{
-		attraction.Normalize();
+		Normalize(attraction);
 		GetNearestEdge_00550B60(occupant, attraction, edge, 1);
 	}
 	unsigned int pathKey;
@@ -138,13 +131,13 @@ bool cSC4TrafficAutomaton_00550B60::SnapToPath()
 	if (path->size() > 1)
 	{
 		newDirection = (*path)[1] - (*path)[0];
-		if (newDirection.Length() < 1e-05f)
+		if (Length(newDirection) < 1e-05f)
 		{
 			newDirection = path->back() - (*path)[0];
-			if (newDirection.Length() < 1e-05f)
+			if (Length(newDirection) < 1e-05f)
 				newDirection = direction;
 		}
-		newDirection.Normalize();
+		Normalize(newDirection);
 	}
 	else
 		newDirection = direction;

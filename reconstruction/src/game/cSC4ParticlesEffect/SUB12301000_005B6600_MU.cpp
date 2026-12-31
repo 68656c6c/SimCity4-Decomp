@@ -6,22 +6,11 @@
 #include <vector>
 #pragma intrinsic(sqrt)
 #include "cS3DMatrix3.h"
+#include "cS3DTransform.h"
 
 extern float DAT_00b22d70_005B6600;                                     // fill value of an unset vector component (see 0x5B2B50)
 
 inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
-
-struct cS3DTransform_005B6600
-{
-	unsigned char changeCount;
-	unsigned char flags;                                        // 0 while it is the identity
-	cS3DMatrix3 rotation;                                       // +0x04
-	cS3DVector3 position;                                       // +0x28
-	float scale;                                                // +0x34
-
-	__forceinline void TransformVector(cS3DVector3 &v) const { v = rotation * v; v *= scale; }
-	__forceinline void TransformPoint(cS3DVector3 &v) const { v = rotation * v; v *= scale; v += position; }
-};
 
 struct cS3DVector4_005B6600
 {
@@ -83,7 +72,7 @@ private:
 	unsigned char pad_0x000[0x24];
 	const tParticlesDescription_005B6600 *mDescription;                  // +0x24
 	unsigned char pad_0x028[0x8c - 0x28];
-	cS3DTransform_005B6600 mTransform;                                   // +0x8c
+	cS3DTransform mTransform;                                   // +0x8c
 	unsigned char pad_0x0c4[0xf0 - 0xc4];
 	float field_0xf0;
 	unsigned char pad_0x0f4[0x1fc - 0xf4];

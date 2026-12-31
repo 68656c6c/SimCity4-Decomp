@@ -21,14 +21,14 @@
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
 #include "cIGZCOM.h"
+#include "cIGZFramework.h"
 #include "cCritSecW.h"
 #include "cKeyboardW.h"
 #include "cMsgListW.h"
 #include "cMsgTargetInfoW.h"
-#include "cRZSysBaseW.h"
 #include "cWinHashW.h"
 #include "cWinListW.h"
-#include "cWinRefW.h"
+#include "cGZWinMgrBase.h"
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -64,99 +64,17 @@ public:
 class cWinHoldW
 {
 public:
-	cWinHoldW(const cWinRefW &o);   // 0x004E4BB0
+	cWinHoldW(const cRZAutoRefCount<cIGZWin> &o);   // 0x004E4BB0
 	cIGZWin *p;
 };
 
-class cIGZWinMgrB : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *GetMainWindow() = 0;   // 3
-	virtual bool SetMainWindow(cIGZWin *win) = 0;
-	virtual bool GetMainWinAs(uint32_t riid, void **ppvObj) = 0;
-	virtual void Plot() = 0;
-	virtual bool AppendToPlotStrategy(cIGZWin *win) = 0;
-	virtual bool ExecutePlotStrategy() = 0;
-	virtual bool GZWinMsgPost(uint32_t a, uint32_t b, uint32_t c) = 0;   // 9
-	virtual bool GZWinMsgPost_Mouse(uint32_t a, int32_t x, int32_t z, uint32_t flags) = 0;
-	virtual bool GZWinMsgPost_Keyboard(uint32_t a, uint32_t b, uint32_t c) = 0;
-	virtual bool SendMessageToTarget(cIGZWin *win, uint32_t type, uint32_t d1, uint32_t d2, uint32_t d3) = 0;   // 12
-	virtual bool SendMessageToTargetMsg(cIGZWin *win, cGZMessage &msg) = 0;
-	virtual void PostMessageToTarget(cIGZWin *win, uint32_t type, uint32_t d1, uint32_t d2, uint32_t d3) = 0;
-	virtual void PostMessageToTargetMsg(cIGZWin *win, const cGZMessage &msg) = 0;
-	virtual void ProcessPostedMessages() = 0;   // 16
-	virtual bool ProcessMouseMessage(cGZMessage &msg) = 0;
-	virtual bool ProcessKeyboardMessage(cGZMessage &msg) = 0;
-	virtual bool FlushInputMessageQueue() = 0;
-	virtual bool AddWindowToValidList(cIGZWin *win) = 0;   // 20
-	virtual bool RemoveWindowFromValidList(cIGZWin *win) = 0;
-	virtual void CleanUpWindowReferences(cIGZWin *win) = 0;
-	virtual bool DestroyWindow(cIGZWin *win) = 0;
-	virtual bool IsWindowValid(cIGZWin *win) = 0;   // 24
-	virtual cIGZWin *GetWindowFromPoint(int32_t x, int32_t z) = 0;
-	virtual bool SetCurrentMouseWin(cIGZWin *win) = 0;
-	virtual void *GetCanvas() = 0;   // 27
-	virtual cIGZWin *GZGetCapture() = 0;
-	virtual bool GZSetCapture(cIGZWin *win) = 0;
-	virtual bool GZReleaseCapture(cIGZWin *win) = 0;
-	virtual uint32_t GZShowCursor(bool show) = 0;   // 31
-	virtual cIGZCursorManager *GetCursorManager() = 0;
-	virtual void GetCursorScreenPosition(int32_t &x, int32_t &z) = 0;
-	virtual void GetCursorRelativePosition(cIGZWin *win, int32_t &x, int32_t &z) = 0;
-	virtual bool SetCursorPosition(int32_t x, int32_t z) = 0;
-	virtual cIGZWin *GZGetFocus() = 0;   // 36
-	virtual cIGZWin *GZSetFocus(cIGZWin *win) = 0;
-	virtual cIGZKeyboard *GetKeyboard() = 0;
-	virtual bool GZRegisterKeyFilter(cIGZWinMessageFilter *filter) = 0;   // 39
-	virtual bool GZUnregisterKeyFilter(cIGZWinMessageFilter *filter) = 0;
-	virtual int32_t DoModalWin(cIGZWin *win) = 0;
-	virtual bool IsModal() = 0;   // 42
-	virtual int32_t GetModalNestCount() = 0;
-	virtual int32_t GZMsgBox(const cIGZString &a, const cIGZString &b, uint32_t c, bool d, uint32_t e) = 0;   // 44
-	virtual bool SetGZMsgBoxCMDID(uint32_t a, uint32_t b, bool c) = 0;
-	virtual bool GetGZMsgBoxCMDID(uint32_t &a, uint32_t &b, bool &c) = 0;
-	virtual bool DebugIsFocusGadgetVisible() = 0;   // 47
-	virtual void DebugSetFocusGadgetVisible(bool v) = 0;
-	virtual bool DebugIsCaptureGadgetVisible() = 0;
-	virtual void DebugSetCaptureGadgetVisible(bool v) = 0;
-	virtual bool DebugIsInvalidateGadgetVisible() = 0;
-	virtual void DebugSetInvalidateGadgetVisible(bool v) = 0;
-	virtual void DebugDumpWindowList() = 0;   // 53
-	virtual bool EndModal(cIGZWin *win, uint32_t code) = 0;   // 54
-	virtual void Slot55() = 0;
-	virtual bool DestroyWindowAbsolute(cIGZWin *win) = 0;   // 56
-	virtual bool Slot57() = 0;
-	virtual bool Slot58(cIGZWin *win) = 0;
-	virtual uint32_t IncrementBusyCount() = 0;   // 59
-	virtual uint32_t DecrementBusyCount() = 0;
-	virtual bool RunKeyFilters(cGZMessage *msg) = 0;
-	virtual void Slot62() = 0;
-	virtual void Slot63() = 0;
-};
-
-struct cMsgNodeW
-{
-	cMsgNodeW *next;
-	cMsgNodeW *prev;
-	cMsgTargetInfoW info;
-};
-
-// (the tick service of the framework: slots 9 and 10 register and unregister a service)
-class cIGZTickSvcW
-{
-public:
-	virtual void S0(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4();
-	virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8();
-	virtual void Register(cRZSysBaseW *svc);
-	virtual void Unregister(cRZSysBaseW *svc);
-};
-cIGZTickSvcW *GetTickSvcW();   // 0x008793EC
+cIGZFramework *RZGetFramework();   // 0x008793EC
 
 // (the main window and the cursor manager object, built here)
 class cGZMainWinW
 {
 public:
-	cGZMainWinW(cIGZWinMgrB *mgr, void *keyboard);   // 0x0099DA5A
+	cGZMainWinW(cIGZWinMgr *mgr, void *keyboard);   // 0x0099DA5A
 	uint8_t pad[0xd8];
 };
 class cCursorMgrObjW
@@ -164,112 +82,6 @@ class cCursorMgrObjW
 public:
 	cCursorMgrObjW();   // 0x00892792
 	uint8_t pad[0x44];
-};
-
-// (a list of windows as the manager keeps them: a circular chain with a sentinel,
-// (the set of valid windows: a hash table keyed by the window pointer)
-struct cHashNodeW
-{
-	cHashNodeW *next;
-	cIGZWin *win;
-};
-struct cHashItW
-{
-	cHashNodeW *cur;
-	bool operator==(const cHashItW &o) const { return cur == o.cur; }
-	bool operator!=(const cHashItW &o) const { return !(*this == o); }
-};
-struct cFilterListW
-{
-	struct Node
-	{
-		Node *next;
-		Node *prev;
-		cIGZWinMessageFilter *filter;
-	};
-	Node *head;
-};
-
-class cGZWinMgrBase : public cIGZWinMgrB, public cRZSysBaseW
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // 0x009DAF24
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(uint32_t tick);
-	virtual cIGZWin *GetMainWindow();
-	virtual bool GetMainWinAs(uint32_t riid, void **ppvObj);
-	virtual bool GZWinMsgPost_Mouse(uint32_t a, int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZWinMsgPost_Keyboard(uint32_t a, uint32_t b, uint32_t c);
-	virtual bool SendMessageToTarget(cIGZWin *win, uint32_t type, uint32_t d1, uint32_t d2, uint32_t d3);
-	virtual bool SendMessageToTargetMsg(cIGZWin *win, cGZMessage &msg);
-	virtual void PostMessageToTarget(cIGZWin *win, uint32_t type, uint32_t d1, uint32_t d2, uint32_t d3);
-	virtual void PostMessageToTargetMsg(cIGZWin *win, const cGZMessage &msg);
-	virtual cIGZWin *GZGetCapture();
-	virtual void GetCursorScreenPosition(int32_t &x, int32_t &z);
-	virtual void GetCursorRelativePosition(cIGZWin *win, int32_t &x, int32_t &z);
-	virtual cIGZWin *GZGetFocus();
-	virtual cIGZKeyboard *GetKeyboard();
-	virtual bool IsModal();
-	virtual int32_t GetModalNestCount();
-	virtual bool EndModal(cIGZWin *win, uint32_t code);
-	virtual bool DestroyWindowAbsolute(cIGZWin *win);
-	virtual bool Slot57();
-	virtual void ProcessPostedMessages();
-	virtual bool IsWindowValid(cIGZWin *win);
-	virtual bool RemoveWindowFromValidList(cIGZWin *win);
-	virtual void Slot55();
-	virtual bool DestroyWindow(cIGZWin *win);
-	virtual bool Slot58(cIGZWin *win);
-	virtual void Plot();
-	virtual bool ExecutePlotStrategy();
-	virtual bool RunKeyFilters(cGZMessage *msg);
-	virtual uint32_t IncrementBusyCount();
-	virtual uint32_t DecrementBusyCount();
-	virtual bool ProcessMouseMessage(cGZMessage &msg);
-	virtual bool ProcessKeyboardMessage(cGZMessage &msg);
-	virtual bool GZSetCapture(cIGZWin *win);
-	virtual bool GZReleaseCapture(cIGZWin *win);
-	virtual void CleanUpWindowReferences(cIGZWin *win);
-	virtual cIGZWin *GetWindowFromPoint(int32_t x, int32_t z);
-	virtual int32_t GZMsgBox(const cIGZString &a, const cIGZString &b, uint32_t c, bool d, uint32_t e);
-	virtual uint32_t GZShowCursor(bool show);
-	virtual bool SetCurrentMouseWin(cIGZWin *win);
-	virtual cIGZWin *GZSetFocus(cIGZWin *win);
-
-	uint8_t pad08[0x18];
-	cMsgListW pending;       // +0x20
-	cCritSecW crit;          // +0x24 (holds its own vptr)
-	uint8_t pad28[4];
-	bool inited;             // +0x2C
-	uint8_t pad2d[3];
-	cWinRefW capture;        // +0x30
-	cWinRefW focus;          // +0x34
-	cWinRefW modalWin;       // +0x38
-	cWinRefW mouseWin;       // +0x3C
-	cWinRefW mainWin;        // +0x40
-	cWinHashW validSet;      // +0x44
-	cIGZTickSvcW *tickSvc;   // +0x58
-	cKeyboardW keyboard;     // +0x5C
-	uint8_t pad60[0x164 - 0x60];
-	cIGZCursorManager *cursorMgr;   // +0x164
-	int32_t cursorX, cursorZ;   // +0x168
-	uint8_t pad170[0x178 - 0x170];
-	uint32_t mouseButtons;   // +0x178
-	uint32_t modalDepth;     // +0x17C
-	bool plotEnabled;        // +0x180
-	uint8_t pad181[3];
-	cWinListW plotList;      // +0x184
-	bool plotting;           // +0x188
-	uint8_t pad189[3];
-	int32_t busyCount;       // +0x18C
-	cWinListW condemned;     // +0x190
-	uint8_t pad194[0x1a4 - 0x194];
-	cFilterListW keyFilters;   // +0x1A4
-	bool captureAnyway;      // +0x1A8
-	bool hoverFallback;      // +0x1A9
 };
 
 // (the key-message prefilter: offers a message to a window and then its parents)
@@ -310,7 +122,7 @@ uint32_t cGZWinMgrBase::DecrementBusyCount()
 		return 0;
 	}
 	if (--busyCount == 0)
-		Slot57();
+		DestroyCondemnedWindows();
 	return busyCount;
 }
 
@@ -349,7 +161,7 @@ bool cGZWinMgrBase::ProcessKeyboardMessage(cGZMessage &msg)
 		m.data1 = (uint32_t)w;
 		m.data2 = msg.type;
 		m.data3 = (uint32_t)&msg;
-		if (RunKeyFilters(&m) || ProcessKeyboardMessagePrefilter(w, &m) || w->DoMessage(msg))
+		if (RunKeyFilters(m) || ProcessKeyboardMessagePrefilter(w, &m) || w->DoMessage(msg))
 			return true;
 		m.type = 0x1b;
 		do
@@ -357,7 +169,7 @@ bool cGZWinMgrBase::ProcessKeyboardMessage(cGZMessage &msg)
 			if (w->DoMessage(m))
 				return true;
 		} while (w != modalWin && (w = w->GetParentWin()) != 0);
-		if (RunKeyFilters(&m))
+		if (RunKeyFilters(m))
 			return true;
 	}
 	return false;
@@ -386,7 +198,7 @@ bool cGZWinMgrBase::SetCurrentMouseWin(cIGZWin *win)
 {
 	if (mouseWin.p != win)
 	{
-		cWinRefW keep(win);
+		cRZAutoRefCount<cIGZWin> keep(win);
 		cGZMessage m;
 		m.type = 0;
 		m.data1 = 0;
@@ -420,10 +232,10 @@ cIGZWin *cGZWinMgrBase::GZSetFocus(cIGZWin *win)
 {
 	if (win != focus.p && IsWindowValid(win))
 	{
-		cWinRefW keep(win);
+		cRZAutoRefCount<cIGZWin> keep(win);
 		if (!win || win->GetFlag(0x8000))
 		{
-			cWinRefW old(focus);
+			cRZAutoRefCount<cIGZWin> old(focus);
 			if (old.p)
 				SendMessageToTarget(old.p, 0x10, (uint32_t)win, 0, 0);
 			focus = win;
@@ -471,7 +283,7 @@ cIGZWin *cGZWinMgrBase::GetWindowFromPoint(int32_t x, int32_t z)
 bool cGZWinMgrBase::QueryInterface(uint32_t riid, void **ppvObj)
 {
 	if (riid != 0x5A4)
-		return cRZSysBaseW::QueryInterface(riid, ppvObj);
+		return cRZSystemService::QueryInterface(riid, ppvObj);
 	*ppvObj = this;
 	AddRef();
 	return true;
@@ -495,9 +307,9 @@ bool cGZWinMgrBase::Init()
 			mainWin = (cIGZWin *)new cGZMainWinW(this, &keyboard);
 			mainWin->Init();
 		}
-		if (!tickSvc)
-			tickSvc = GetTickSvcW();
-		tickSvc->Register(this);
+		if (!framework)
+			framework = RZGetFramework();
+		framework->AddToTick(this);
 		if (!cursorMgr)
 		{
 			if (!GZCOM()->GetClassObject(0x4352FEF3, 0xA34C498A, (void **)&cursorMgr))
@@ -517,11 +329,11 @@ bool cGZWinMgrBase::Shutdown()
 	if (inited)
 	{
 		inited = false;
-		cWinRefW keepCapture(capture);
-		cWinRefW keepFocus(focus);
-		cWinRefW keepModal(modalWin);
-		cWinRefW keepMouse(mouseWin);
-		cWinRefW keepMain(mainWin);
+		cRZAutoRefCount<cIGZWin> keepCapture(capture);
+		cRZAutoRefCount<cIGZWin> keepFocus(focus);
+		cRZAutoRefCount<cIGZWin> keepModal(modalWin);
+		cRZAutoRefCount<cIGZWin> keepMouse(mouseWin);
+		cRZAutoRefCount<cIGZWin> keepMain(mainWin);
 		capture = 0;
 		modalWin = 0;
 		mouseWin = 0;
@@ -537,7 +349,7 @@ bool cGZWinMgrBase::Shutdown()
 			cursorMgr = 0;
 		}
 		focus = 0;
-		tickSvc->Unregister(this);
+		framework->RemoveFromTick(this);
 	}
 	return true;
 }
@@ -556,12 +368,13 @@ void cGZWinMgrBase::Plot()
 }
 
 #pragma code_seg(".text$009DBA20")
-bool cGZWinMgrBase::RunKeyFilters(cGZMessage *msg)
+bool cGZWinMgrBase::RunKeyFilters(cGZMessage &msg)
 {
-	cFilterListW::Node *end = keyFilters.head;
-	for (cFilterListW::Node *n = end->next; n != end; n = n->next)
+	typedef std::list<cRZAutoRefCount<cIGZWinMessageFilter> > cFilterList;
+	cFilterList::iterator end = keyFilters.end();
+	for (cFilterList::iterator it = keyFilters.begin(); it != end; ++it)
 	{
-		if (n->filter->DoMessage(0, *msg))
+		if ((*it)->DoMessage(0, msg))
 			return true;
 	}
 	return false;
@@ -571,7 +384,7 @@ bool cGZWinMgrBase::RunKeyFilters(cGZMessage *msg)
 extern int g_condemnedGuardW;   // 0x00BAC138
 extern int g_postedCountW;   // 0x00BAC13C
 
-bool cGZWinMgrBase::Slot57()
+bool cGZWinMgrBase::DestroyCondemnedWindows()
 {
 	if (g_condemnedGuardW <= 0)
 	{
@@ -590,7 +403,7 @@ bool cGZWinMgrBase::Slot57()
 }
 
 #pragma code_seg(".text$009DBAA4")
-bool cGZWinMgrBase::Slot58(cIGZWin *win)
+bool cGZWinMgrBase::IsWindowOrParentInCondemnedList(cIGZWin *win)
 {
 	cWinListW::Node *end = condemned.head;
 	for (cWinListW::Node *n = end->next; n != end; n = n->next)
@@ -625,21 +438,19 @@ bool cGZWinMgrBase::ExecutePlotStrategy()
 #pragma code_seg(".text$009DC451")
 bool cGZWinMgrBase::RemoveWindowFromValidList(cIGZWin *win)
 {
-	cHashItW it = { validSet.Find(&win) };
-	cHashItW none = { 0 };
-	if (it != none)
+	if (validSet.find(win) != validSet.end())
 	{
-		validSet.Erase(&win);
+		validSet.erase(win);
 		return true;
 	}
 	return false;
 }
 
 #pragma code_seg(".text$009DC47B")
-void cGZWinMgrBase::Slot55()
+void cGZWinMgrBase::InvalidateAllWindows()
 {
-	for (cHashIterW it = validSet.Begin(); it.cur; it.Next())
-		it.cur->win->InvalidateSelf();
+	for (std::hash_set<cIGZWin *, cWinPtrHash>::iterator it = validSet.begin(); it != validSet.end(); ++it)
+		(*it)->InvalidateSelf();
 }
 
 #pragma code_seg(".text$009DC4AC")
@@ -647,7 +458,7 @@ bool cGZWinMgrBase::DestroyWindow(cIGZWin *win)
 {
 	if (busyCount > 0)
 	{
-		if (!Slot58(win))
+		if (!IsWindowOrParentInCondemnedList(win))
 			condemned.PushBack(win);
 		return true;
 	}

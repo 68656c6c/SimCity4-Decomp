@@ -98,7 +98,7 @@ public:
 	virtual bool GetOutlineColor(int32_t index, cRZColor &color);
 	bool CalcMousePos(int32_t *pos, int32_t x, int32_t z);   // 0x009C4840
 	bool SetCaptionFromValue();   // 0x009C4B19
-	void RequeryArea();           // 0x009C4BBC
+	void requery_area();           // 0x009C4BBC
 	void CalcImageArea();         // 0x009C4D02
 	void PaintButtons(int32_t x); // 0x009C4E36
 

@@ -7,97 +7,33 @@
 #include <string.h>
 #include <vector>
 #include "gzcom.h"
-#include "cRZUnknown.h"
-#include "cRZAutoRefCount.h"
 #include "cIGZString.h"
 #include "cIGZIStream.h"
 #include "cIGZOStream.h"
-#include "cIGZSerializable.h"
+#include "cSC4AdviceSubject.h"
 
-// ---- cSC4AdviceSubject (clsid 0x6A26D049, interface 0x6A26D050; Mac: cSC4AdviceSubject):
-// the place/object an advice is about. Layout: +0 cRZUnknown (vtable 0xA810E0), +8
-// cIGZSerializable (vtable 0xA810C8), +0xC cISC4AdviceSubject (vtable 0xA81090).
-// Vtable order of the interface: SetLocation, GetLocationX, GetLocationZ, HasLocation,
-// SetObject, GetObject, GetData1, SetData1, GetData2, SetData2, Clone.
 extern const float gFloatMin;       // 0x00A81054
 void __cdecl WriteObjectRef(cIGZOStream *out, cIGZUnknown *object);                 // 0x005D99A0
 void __cdecl ReadObjectRef(cIGZIStream *in, uint32_t iid, void *outPtr, int flags);  // 0x005D9730
 
-template <class T> class cAutoRefCopy : public cRZAutoRefCount<T>
+// The copy assignment that tests this != &other first (cRZAutoRefCount.h describes both forms): SetObject, 0x0040D130, shows the test.
+template <> inline cRZAutoRefCount<cIGZUnknown> &cRZAutoRefCount<cIGZUnknown>::operator=(const cRZAutoRefCount<cIGZUnknown> &other)
 {
-public:
-	cAutoRefCopy() {}
-	cAutoRefCopy(T *q) : cRZAutoRefCount<T>(q) {}
-	cAutoRefCopy &operator=(const cAutoRefCopy &o)
+	if (&other != this)
 	{
-		if (&o != this)
+		cIGZUnknown *object = other.p;
+		cIGZUnknown *old = p;
+		if (object != old)
 		{
-			T *q = o.p;
-			T *old = this->p;
-			if (q != old)
-			{
-				if (q)
-					q->AddRef();
-				this->p = q;
-				if (old)
-					old->Release();
-			}
+			if (object)
+				object->AddRef();
+			p = object;
+			if (old)
+				old->Release();
 		}
-		return *this;
 	}
-};
-
-class cISC4AdviceSubject2 : public cIGZUnknown
-{
-public:
-	virtual void SetLocation(float x, float z) = 0;
-	virtual float GetLocationX() = 0;
-	virtual float GetLocationZ() = 0;
-	virtual bool HasLocation() = 0;
-	virtual bool SetObject(cIGZUnknown *object) = 0;
-	virtual cIGZUnknown *GetObject() = 0;
-	virtual int32_t GetData1() = 0;
-	virtual void SetData1(int32_t value) = 0;
-	virtual int32_t GetData2() = 0;
-	virtual void SetData2(int32_t value) = 0;
-	virtual bool Clone(cISC4AdviceSubject2 **out) = 0;
-};
-
-class cSC4AdviceSubject : public cRZUnknown, public cIGZSerializable, public cISC4AdviceSubject2
-{
-public:
-	cSC4AdviceSubject() : mHasLocation(false), mData1(0) {}
-	virtual ~cSC4AdviceSubject() {}
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef() { return cRZUnknown::AddRef(); }
-	virtual uint32_t Release() { return cRZUnknown::Release(); }
-
-	virtual void SetLocation(float x, float z);
-	virtual float GetLocationX();
-	virtual float GetLocationZ();
-	virtual bool HasLocation();
-	virtual bool SetObject(cIGZUnknown *object);
-	virtual cIGZUnknown *GetObject();
-	virtual int32_t GetData1();
-	virtual void SetData1(int32_t value);
-	virtual int32_t GetData2();
-	virtual void SetData2(int32_t value);
-	virtual bool Clone(cISC4AdviceSubject2 **out);
-
-	virtual bool Write(cIGZOStream &out);
-	virtual bool Read(cIGZIStream &in);
-	virtual uint32_t GetGZCLSID();
-
-	void ClampLocation();      // 0x0040D050
-
-protected:
-	bool mHasLocation;                         // +0x10
-	float mX;                                  // +0x14
-	float mZ;                                  // +0x18
-	int32_t mData1;                            // +0x1C
-	int32_t mData2;                            // +0x20
-	cAutoRefCopy<cIGZUnknown> mObject;         // +0x24
-};
+	return *this;
+}
 
 #pragma code_seg(".text$0040CE00")
 uint32_t cSC4AdviceSubject::GetGZCLSID()
@@ -128,19 +64,19 @@ bool cSC4AdviceSubject::HasLocation()
 }
 
 #pragma code_seg(".text$0040CE60")
-int32_t cSC4AdviceSubject::GetData1()
+uint32_t cSC4AdviceSubject::GetData1()
 {
 	return mData1;
 }
 
 #pragma code_seg(".text$0040CE70")
-int32_t cSC4AdviceSubject::GetData2()
+uint32_t cSC4AdviceSubject::GetData2()
 {
 	return mData2;
 }
 
 #pragma code_seg(".text$0040CE80")
-void cSC4AdviceSubject::SetData2(int32_t value)
+void cSC4AdviceSubject::SetData2(uint32_t value)
 {
 	mData2 = value;
 }
@@ -151,7 +87,7 @@ bool cSC4AdviceSubject::QueryInterface(uint32_t iid, void **outPtr)
 	switch (iid)
 	{
 	case 0x6A26D050:
-		*outPtr = static_cast<cISC4AdviceSubject2 *>(this);
+		*outPtr = static_cast<cISC4AdviceSubject *>(this);
 		AddRef();
 		return true;
 	case 0xE4FDA3D4:
@@ -200,8 +136,8 @@ bool cSC4AdviceSubject::Read(cIGZIStream &in)
 		in.GetFloat32(mX);
 		in.GetFloat32(mZ);
 	}
-	in.GetUint32(reinterpret_cast<uint32_t &>(mData1));
-	in.GetUint32(reinterpret_cast<uint32_t &>(mData2));
+	in.GetUint32(mData1);
+	in.GetUint32(mData2);
 	cIGZUnknown *old = mObject.p;
 	if (old)
 	{
@@ -224,20 +160,20 @@ void cSC4AdviceSubject::SetLocation(float x, float z)
 #pragma code_seg(".text$0040D130")
 bool cSC4AdviceSubject::SetObject(cIGZUnknown *object)
 {
-	mObject = cAutoRefCopy<cIGZUnknown>(object);
+	mObject = cRZAutoRefCount<cIGZUnknown>(object);
 	return true;
 }
 
 #pragma code_seg(".text$0040D270")
-cISC4AdviceSubject2 *CreateAdviceSubject()
+cISC4AdviceSubject *CreateAdviceSubject()
 {
 	return new cSC4AdviceSubject;
 }
 
 #pragma code_seg(".text$0040D180")
-bool cSC4AdviceSubject::Clone(cISC4AdviceSubject2 **out)
+bool cSC4AdviceSubject::Clone(cISC4AdviceSubject **out)
 {
-	cRZAutoRefCount<cISC4AdviceSubject2> copy(new cSC4AdviceSubject);
+	cRZAutoRefCount<cISC4AdviceSubject> copy(new cSC4AdviceSubject);
 	if (HasLocation())
 		copy->SetLocation(GetLocationX(), GetLocationZ());
 	copy->SetObject(GetObject());

@@ -28,7 +28,7 @@ bool cGZWinTextEdit::QueryInterface(uint32_t iid, void **outPtr)
 #pragma code_seg(".text$009BC60E")
 void cGZWinTextEdit::ToggleCaretVisibility()
 {
-	if (GetFocusWindow() == (cIGZWin *)this)
+	if (GetFocus() == (cIGZWin *)this)
 	{
 		caretVisible = !caretVisible;
 		InvalidateSelfAndParents();
@@ -38,7 +38,7 @@ void cGZWinTextEdit::ToggleCaretVisibility()
 #pragma code_seg(".text$009BC635")
 void cGZWinTextEdit::MakeCaretVisible()
 {
-	if (GetFocusWindow() == (cIGZWin *)this)
+	if (GetFocus() == (cIGZWin *)this)
 	{
 		if (!caretVisible)
 		{

@@ -14,6 +14,7 @@
 #include "cIGZSystemService.h"
 #include "cRZSystemService.h"
 #include "cIGZLanguageManager.h"
+#include "cRZLanguageManager.h"
 
 class cIGZLanguageUtility;
 int32_t RZGetEncoding();   // 0x00940DA8
@@ -49,160 +50,6 @@ static __declspec(noinline) void ConvertToSystemEncoding(cIGZString &text)
 
 void Helper91152F(const cIGZString *src, cRZString *dst, int n);   // 0x0091152F
 void Helper911466(cRZString *src, int n, cIGZString *dst);   // 0x00911466
-
-
-
-class cIGZLanguageUtility : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool GetDayName(uint8_t dayOfWeek, cIGZString& outString) = 0;
-	virtual bool GetAbbrDayName(uint8_t dayOfWeek, cIGZString& outString) = 0;
-	virtual bool GetMonthName(uint8_t month, cIGZString& outString) = 0;
-	virtual bool GetAbbrMonthName(uint8_t month, cIGZString& outString) = 0;
-	virtual bool MakeTimeString(int32_t hour, int32_t minute, int32_t second, cIGZString& outString) = 0;
-	virtual bool MakeDateString(int32_t month, int32_t day, uint32_t year, cIGZString& outString, uint32_t dateFormat) = 0;
-	virtual bool GetCurrencySymbol(cIGZString& outString) = 0;
-	virtual bool DoesCurrencySymbolPrecedeAmount() = 0;
-	virtual bool IsSpaceBetweenCurrencySymbolAndAmount() = 0;
-	virtual bool GetThousandSeparator(cIGZString& outString) = 0;
-	virtual bool GetDecimalSeparator(cIGZString& outString) = 0;
-	virtual bool MakeMoneyString(int64_t value, cIGZString& outString, cIGZString const* currencySymbol) = 0;
-	virtual bool MakeFormattedMoneyString(double value, cIGZString& outString, cIGZString const& format, cIGZString const* currencySymbol) = 0;
-	virtual bool MakeNumberString(int64_t value, cIGZString& outString) = 0;
-	virtual bool MakeFormattedNumberString(double value, cIGZString& outString, cIGZString const& format) = 0;
-	virtual void ConvertToLowerCase(cIGZString const& source, cIGZString& dest) = 0;
-	virtual void ConvertToUpperCase(cIGZString const& source, cIGZString& dest) = 0;
-	virtual int32_t CompareStrings(cIGZString const& s1, cIGZString const& s2, bool caseSensitive) = 0;
-	virtual int32_t GetCharacterSetFromLanguage() = 0;
-	virtual bool DoesLanguageUseCharacterSet(int32_t charSet) = 0;
-	virtual bool GetLanguageRoadDrivingSide() = 0;
-	virtual uint32_t GetMeasurementSystem() = 0;
-	virtual bool AreFirstAndLastNamesReversed() = 0;
-	virtual uint32_t DoesLanguageUseInputMethodEditing() = 0;
-	virtual uint32_t DoesLanguageUseMultiByteCharacters() = 0;
-};
-
-class cRZLanguageUtility : public cIGZLanguageUtility
-{
-public:
-	cRZLanguageUtility();      // 0x0092847C
-	virtual ~cRZLanguageUtility();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool GetDayName(uint8_t dayOfWeek, cIGZString& outString);
-	virtual bool GetAbbrDayName(uint8_t dayOfWeek, cIGZString& outString);
-	virtual bool GetMonthName(uint8_t month, cIGZString& outString);
-	virtual bool GetAbbrMonthName(uint8_t month, cIGZString& outString);
-	virtual bool MakeTimeString(int32_t hour, int32_t minute, int32_t second, cIGZString& outString);
-	virtual bool MakeDateString(int32_t month, int32_t day, uint32_t year, cIGZString& outString, uint32_t dateFormat);
-	virtual bool GetCurrencySymbol(cIGZString& outString);
-	virtual bool DoesCurrencySymbolPrecedeAmount();
-	virtual bool IsSpaceBetweenCurrencySymbolAndAmount();
-	virtual bool GetThousandSeparator(cIGZString& outString);
-	virtual bool GetDecimalSeparator(cIGZString& outString);
-	virtual bool MakeMoneyString(int64_t value, cIGZString& outString, cIGZString const* currencySymbol);
-	virtual bool MakeFormattedMoneyString(double value, cIGZString& outString, cIGZString const& format, cIGZString const* currencySymbol);
-	virtual bool MakeNumberString(int64_t value, cIGZString& outString);
-	virtual bool MakeFormattedNumberString(double value, cIGZString& outString, cIGZString const& format);
-	virtual void ConvertToLowerCase(cIGZString const& source, cIGZString& dest);
-	virtual void ConvertToUpperCase(cIGZString const& source, cIGZString& dest);
-	virtual int32_t CompareStrings(cIGZString const& s1, cIGZString const& s2, bool caseSensitive);
-	virtual int32_t GetCharacterSetFromLanguage();
-	virtual bool DoesLanguageUseCharacterSet(int32_t charSet);
-	virtual bool GetLanguageRoadDrivingSide();
-	virtual uint32_t GetMeasurementSystem();
-	virtual bool AreFirstAndLastNamesReversed();
-	virtual uint32_t DoesLanguageUseInputMethodEditing();
-	virtual uint32_t DoesLanguageUseMultiByteCharacters();
-	virtual void SetLanguage(uint32_t languageID);
-	virtual void SetCountry(uint32_t countryID);
-
-protected:
-	uint32_t refCount;      // +0x04
-	uint32_t language;      // +0x08
-	uint32_t country;       // +0x0C
-	uint8_t initialized;    // +0x10
-	cRZString currencySymbol;   // +0x14
-};
-
-class cRZLanguageManager : public cIGZLanguageManager, public cRZSystemService
-{
-public:
-	cRZLanguageManager();
-	virtual ~cRZLanguageManager();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool Init();
-	virtual bool Shutdown();
-
-	virtual void AddAvailableLanguage(uint32_t languageID);
-	virtual uint32_t RemoveAvailableLanguage(uint32_t languageID);
-
-	virtual uint32_t GetCurrentLanguage();
-	virtual bool SetCurrentLanguage(uint32_t languageID);
-	virtual bool CanSwitchToLanguage(uint32_t languageID);
-
-	virtual uint32_t GetCurrentSystemLanguage();
-	virtual uint32_t GetSystemLanguageFromLanguage(uint32_t languageID);
-	virtual uint32_t GetLanguageFromSystemLanguage(uint32_t systemLanguage);
-	virtual bool GetLanguageRuntimeLibraryName(cIGZString& name, uint32_t languageID);
-	virtual bool GetNextAvailableLanguage(uint32_t& languageID);
-
-	virtual bool GetLanguageDirectoryName(cIGZString& name, uint32_t languageID);
-	virtual bool GetLanguageEnglishName(cIGZString& name, uint32_t languageID);
-	virtual bool GetLanguageLocalName(cIGZString& name, uint32_t languageID);
-	virtual bool GetLanguageIDFromLanguageEnglishName(cIGZString& name, uint32_t& languageID);
-	virtual bool GetLanguageIDFromLanguageLocalName(cIGZString& name, uint32_t& languageID);
-	virtual bool GetLanguageIDFromEitherEnglishOrLocalName(cIGZString& name, uint32_t& languageID);
-	virtual bool GetLanguageEnglishNameFromLanguageID(cIGZString& name, uint32_t languageID);
-	virtual bool GetLanguageLocalNameFromLanguageID(cIGZString& name, uint32_t languageID);
-	virtual uint32_t GetLanguageIDAlias(uint32_t languageID);
-
-	virtual bool GetISO639LanguageCodeFromLanguageID(cIGZString& name, uint32_t languageCode);
-	virtual bool GetISO639LanguageIDFromLanguageCode(cIGZString& name, uint32_t& languageID);
-	virtual bool GetISO3166CountryCodeFromCountryID(cIGZString& name, uint32_t countryID);
-	virtual bool GetISO3166CountryIDFromCountryCode(cIGZString& name, uint32_t& countryCode);
-
-	virtual uint32_t GetCurrentCountry();
-	virtual bool SetCurrentCountry(uint32_t countryID);
-	virtual uint32_t GetPrimaryLanguageForCountry(uint32_t countryID);
-	virtual uint32_t GetDefaultCountryForLanguage(uint32_t countryID);
-	virtual uint32_t GetCurrentSystemCountry();
-
-	virtual bool CanSwitchToCountry(uint32_t countryID);
-
-	virtual bool GetCountryEnglishName(cIGZString& name, uint32_t countryID);
-	virtual bool GetCountryLocalName(cIGZString& name, uint32_t countryID);
-	virtual bool GetCountryIDFromCountryEnglishName(cIGZString& name, uint32_t& countryID);
-	virtual bool GetCountryIDFromCountryLocalName(cIGZString& name, uint32_t& countryID);
-
-	virtual cIGZLanguageUtility* GetLanguageUtility(uint32_t languageID);
-	virtual cIGZLanguageUtility* GetNewLanguageUtility(uint32_t languageID);
-
-	virtual float GetExchangeRateForLocale(uint32_t locale);
-	virtual void SetExchangeRateForLocale(float exchangeRate, uint32_t locale);
-	virtual bool ConvertMoneyFromBaseToLocale(int32_t unknown1, int32_t* unknown2, uint32_t unknown3);
-	virtual bool ConvertMoneyFromBaseToLocale(int64_t unknown1, int64_t* unknown2, uint32_t unknown3);
-	virtual bool ConvertMoneyFromLocaleToLocale(int32_t value, uint32_t from, int32_t &out, uint32_t to);
-	virtual bool ConvertMoneyFromLocaleToLocale(int64_t value, uint32_t from, int64_t* out, uint32_t to);
-
-protected:
-	uint32_t pad20;                      // +0x20
-	std::set<uint32_t> availableLanguages;   // +0x24
-	uint32_t currentLanguage;            // +0x30
-	uint32_t currentCountry;             // +0x34
-	cRZLanguageUtility utility;          // +0x38
-};
 
 #pragma code_seg(".text$00923DED")
 bool cRZLanguageManager::QueryInterface(uint32_t iid, void **outPtr)
@@ -272,7 +119,6 @@ uint32_t cRZLanguageManager::GetSystemLanguageFromLanguage(uint32_t languageID)
 	}
 	return 1;
 }
-
 
 #pragma code_seg(".text$00924038")
 uint32_t cRZLanguageManager::GetLanguageFromSystemLanguage(uint32_t systemLanguage)
@@ -848,7 +694,7 @@ uint32_t cRZLanguageUtility::DoesLanguageUseInputMethodEditing()
 }
 
 #pragma code_seg(".text$00927C17")
-bool cRZLanguageUtility::GetLanguageRoadDrivingSide()
+uint8_t cRZLanguageUtility::GetLanguageRoadDrivingSide()
 {
 	if (language == 2 || language == 0xF)
 		return false;
@@ -865,7 +711,7 @@ uint32_t cRZLanguageUtility::Release()
 }
 
 #pragma code_seg(".text$0092847C")
-cRZLanguageUtility::cRZLanguageUtility() : refCount(0), language(1), country(0x36), initialized(0), currencySymbol("\302\240")
+cRZLanguageUtility::cRZLanguageUtility() : refCount(0), language(1), country(0x36), initialized(0), space("\302\240")
 {
 }
 
@@ -906,7 +752,7 @@ bool cRZLanguageUtility::GetThousandSeparator(cIGZString &outString)
 		outString.FromChar(".");
 		return true;
 	case 10: case 11: case 16:
-		outString.FromChar(currencySymbol.data(), currencySymbol.size());
+		outString.FromChar(space.data(), space.size());
 		return true;
 	default:
 		ok = false;
@@ -1141,7 +987,6 @@ uint32_t cRZLanguageManager::GetPrimaryLanguageForCountry(uint32_t countryID)
 	}
 	return r;
 }
-
 
 #pragma code_seg(".text$00924A02")
 bool cRZLanguageManager::GetLanguageLocalName(cIGZString &name, uint32_t languageID)
@@ -2263,8 +2108,8 @@ bool cRZLanguageUtility::GetAbbrMonthName(uint8_t v, cIGZString &outString)
 #pragma code_seg(".text$00928FDD")
 bool cRZLanguageUtility::Init()
 {
-	currencySymbol = "\302\240";
-	ConvertToSystemEncoding(currencySymbol);
+	space = "\302\240";
+	ConvertToSystemEncoding(space);
 	return true;
 }
 

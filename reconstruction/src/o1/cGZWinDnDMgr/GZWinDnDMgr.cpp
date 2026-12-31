@@ -24,197 +24,32 @@
 #include "cIGZCOM.h"
 #include "cIGZSystemService.h"
 #include "cRZSystemService.h"
-#include "cIGZWinDnDMgr.h"
+#include "cGZWinDragAndDropManager.h"
+#include "cIGZMessageTarget.h"
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
 #pragma warning(disable: 4716)
-// ---- cGZWinDnDMgr (Mac name cGZWinDragAndDropManager, GZIID 0x4C0874D7): the
-// drag and drop manager, a cGZWin (at +0x24) that is also a system service
-// and a window message filter. Bases: the manager interface (+0), a message
-// filter (+4), cRZSystemService (+8) and cGZWin (+0x24).
-class cVarMem
-{
-public:
-	cVarMem();   // 0x009166D4
-	cVarMem(cIGZUnknown *src);   // 0x0091673D
-	~cVarMem();   // 0x00915EB5
-	cVarMem &operator=(const cVarMem &other);   // 0x00915EC0
-	uint8_t data[0x14];
-};
-template <class T>
-class cRefX
-{
-public:
-	cRefX() : p(0) {}
-	cRefX(T *q);   // 0x004F20C0
-	cRefX(const cRefX &o);   // 0x004E4BB0
-	cRefX &operator=(T *q);   // 0x005447B0
-	cRefX &operator=(const cRefX &o);   // 0x0054DB10
-	bool operator==(const cRefX &o) const { return p == o.p; }
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-	~cRefX()
-	{
-		if (p)
-			p->Release();
-	}
-	T *p;
-};
-
-template <class T> struct cRefNoDtor
-{
-	cRefNoDtor(T *q);   // 0x004F20C0
-	T *p;
-};
-typedef cRefX<cIGZWin> cWinRef;
-typedef cRefX<cIGZBuffer> cBufRef;
-
-// (the drag state, 0x44 bytes: Mac DragData)
-struct cDragData
-{
-	cDragData();   // 0x009CC3DD
-	~cDragData();   // 0x009CC53A
-	cDragData &operator=(const cDragData &other);   // 0x009CC576
-	uint32_t type;        // +0x00
-	cVarMem variant;      // +0x04
-	cWinRef source;       // +0x18
-	int32_t startX;       // +0x1C
-	int32_t startY;       // +0x20
-	cWinRef target;       // +0x24
-	int32_t curX;         // +0x28
-	int32_t curY;         // +0x2C
-	cBufRef image;        // +0x30
-	cBufRef mask;         // +0x34
-	int32_t imageSel;     // +0x38
-	bool pending;         // +0x3C
-	uint32_t kind;        // +0x40
-};
-
-// (a window's window manager, slot 6: only the slots used here)
-class cIGZWinMgrD : public cIGZUnknown
-{
-public:
-	virtual void u03() = 0;
-	virtual void u04() = 0;
-	virtual void u05() = 0;
-	virtual void u06() = 0;
-	virtual void u07() = 0;
-	virtual void u08() = 0;
-	virtual void u09() = 0;
-	virtual void u10() = 0;
-	virtual void u11() = 0;
-	virtual void u12() = 0;
-	virtual void u13() = 0;
-	virtual void u14() = 0;
-	virtual void u15() = 0;
-	virtual void u16() = 0;
-	virtual void u17() = 0;
-	virtual void u18() = 0;
-	virtual void u19() = 0;
-	virtual void u20() = 0;
-	virtual void u21() = 0;
-	virtual void u22() = 0;
-	virtual void u23() = 0;
-	virtual bool IsWindowValid(cIGZWin *win) = 0;
-	virtual void u25() = 0;
-	virtual void u26() = 0;
-	virtual void u27() = 0;
-	virtual void u28() = 0;
-	virtual void u29() = 0;
-	virtual void u30() = 0;
-	virtual void u31() = 0;
-	virtual void u32() = 0;
-	virtual void GetCursorScreenPosition(int32_t &x, int32_t &z) = 0;
-};
-
-class cIGZMsgTargetD : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cGZMessage *msg) = 0;
-};
-
-class cIGZWinD : public cIGZUnknown
-{
-public:
-	virtual void u03() = 0; virtual void u04() = 0; virtual void u05() = 0;
-	virtual cIGZWinMgrD *GetWinMgr() = 0;   // slot 6
-};
-
+typedef cRZSysServPtrGame<cIGZWinMgr, 0x000005A4, 0xA417445E> cWinMgrPtr;   // 0x004177C0, 0x004177F0
+typedef cRZAutoRefCount<cIGZWin> cWinRef;
+typedef cRZAutoRefCount<cIGZBuffer> cBufRef;
 typedef std::list<cWinRef> cWinRefList;
-struct cDnDSvcPtr { cIGZWinMgrD *p; cDnDSvcPtr(); ~cDnDSvcPtr(); };   // 0x004177C0, 0x004177F0
-bool __cdecl DnDEnumCb(cIGZWin *parent, uint32_t id, void *object, void *context);   // 0x009CC417
-
-class cGZWinDnDMgr : public cIGZWinDnDMgr, public cIGZWinMessageFilter, public cRZSystemService, public cGZWin
-{
-public:
-	cGZWinDnDMgr();   // 0x009CCF9C
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool StartDrag(cDragData *data, bool pending);
-	virtual bool CancelDrag();
-	virtual bool Drop();
-	virtual bool IsDragging();
-	virtual cDragData *GetDragData();
-	virtual void SetDragData(cDragData *data);
-	virtual void CreateDragData(cDragData *out, uint32_t type, cVarMem &value, cIGZWin *source, uint32_t kind, int32_t x, int32_t y, cIGZBuffer *image, cIGZBuffer *mask);
-	virtual bool AddDropSourceProxyID(uint32_t id, cIGZWin *parent, bool add);
-	virtual bool AddDropSourceProxy(cIGZWin *win, bool add);
-	virtual bool DoMessage(cIGZWin *win, cGZMessage &msg);
-	virtual bool GZPaint();
-	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseDownR(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseUpR(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseWheel(int32_t x, int32_t z, uint32_t flags, int32_t delta);
-	virtual bool GZOnCaptureChanged(cIGZWin *oldCapture, cIGZWin *newCapture);
-	virtual ~cGZWinDnDMgr();
-	void DetachFromParent();   // 0x009CC3C4
-	void Send(cIGZWin *a, cIGZWin *b, uint32_t type, cDragData *data, int32_t x, int32_t y);   // 0x009CC95C
-	void SendTo(cIGZWin *a, cIGZWin *b, cGZMessage *msg);   // 0x009CC7F4
-	void StartCapture();   // 0x009CC8AA
-	void PlaceImage();   // 0x009CC740
-	void EndCapture();   // 0x009CC999
-	void ClearDragState();   // 0x009CC6F3
-
-protected:
-	bool initialized;          // +0xFC
-	bool savedFlag;            // +0xFD
-	uint8_t pad[2];
-	cDragData *dragData;       // +0x100
-	cWinRefList sources;       // +0x104
-};
 
 #pragma code_seg(".text$009CC225")
-uint32_t cGZWinDnDMgr::AddRef()
+uint32_t cGZWinDragAndDropManager::AddRef()
 {
 	return cRZSystemService::AddRef();
 }
 
 #pragma code_seg(".text$009CC22D")
-uint32_t cGZWinDnDMgr::Release()
+uint32_t cGZWinDragAndDropManager::Release()
 {
 	return cRZSystemService::Release();
 }
 
 #pragma code_seg(".text$009CC235")
-bool cGZWinDnDMgr::QueryInterface(uint32_t iid, void **outPtr)
+bool cGZWinDragAndDropManager::QueryInterface(uint32_t iid, void **outPtr)
 {
 	switch (iid)
 	{
@@ -238,19 +73,19 @@ bool cGZWinDnDMgr::QueryInterface(uint32_t iid, void **outPtr)
 }
 
 #pragma code_seg(".text$009CC287")
-bool cGZWinDnDMgr::IsDragging()
+bool cGZWinDragAndDropManager::IsDragging()
 {
 	return dragData && dragData->type;
 }
 
 #pragma code_seg(".text$009CC29D")
-cDragData *cGZWinDnDMgr::GetDragData()
+cIGZWinDragAndDropManager::DragData *cGZWinDragAndDropManager::GetDragData()
 {
 	return dragData;
 }
 
 #pragma code_seg(".text$009CC2A4")
-bool cGZWinDnDMgr::AddDropSourceProxyID(uint32_t id, cIGZWin *parent, bool add)
+bool cGZWinDragAndDropManager::AddDropSourceProxyID(uint32_t id, cIGZWin *parent, bool add)
 {
 	if (parent || (parent = GetMainWindow()))
 	{
@@ -262,7 +97,7 @@ bool cGZWinDnDMgr::AddDropSourceProxyID(uint32_t id, cIGZWin *parent, bool add)
 }
 
 #pragma code_seg(".text$009CC2E1")
-bool cGZWinDnDMgr::GZOnCaptureChanged(cIGZWin *oldCapture, cIGZWin *newCapture)
+bool cGZWinDragAndDropManager::GZOnCaptureChanged(cIGZWin *oldCapture, cIGZWin *newCapture)
 {
 	if (newCapture != static_cast<cGZWin *>(this))
 	{
@@ -273,7 +108,7 @@ bool cGZWinDnDMgr::GZOnCaptureChanged(cIGZWin *oldCapture, cIGZWin *newCapture)
 }
 
 #pragma code_seg(".text$009CC30C")
-bool cGZWinDnDMgr::GZOnKeyDown(uint32_t key, uint32_t modifiers)
+bool cGZWinDragAndDropManager::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 {
 	if (key == 0x1B)
 	{
@@ -284,7 +119,7 @@ bool cGZWinDnDMgr::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 }
 
 #pragma code_seg(".text$009CC334")
-bool cGZWinDnDMgr::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
+bool cGZWinDragAndDropManager::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
 {
 	if (IsDragging())
 		CancelDrag();
@@ -292,7 +127,7 @@ bool cGZWinDnDMgr::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
 }
 
 #pragma code_seg(".text$009CC350")
-bool cGZWinDnDMgr::GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags)
+bool cGZWinDragAndDropManager::GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags)
 {
 	if (IsDragging())
 	{
@@ -308,7 +143,7 @@ bool cGZWinDnDMgr::GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags)
 }
 
 #pragma code_seg(".text$009CC38A")
-bool cGZWinDnDMgr::GZOnMouseUpR(int32_t x, int32_t z, uint32_t flags)
+bool cGZWinDragAndDropManager::GZOnMouseUpR(int32_t x, int32_t z, uint32_t flags)
 {
 	if (IsDragging())
 	{
@@ -324,7 +159,7 @@ bool cGZWinDnDMgr::GZOnMouseUpR(int32_t x, int32_t z, uint32_t flags)
 }
 
 #pragma code_seg(".text$009CC3C4")
-void cGZWinDnDMgr::DetachFromParent()
+void cGZWinDragAndDropManager::DetachFromParent()
 {
 	if (parent)
 	{
@@ -334,18 +169,18 @@ void cGZWinDnDMgr::DetachFromParent()
 }
 
 #pragma code_seg(".text$009CC3DD")
-cDragData::cDragData()
+cIGZWinDragAndDropManager::DragData::DragData()
 	: type(0), startX(0), startY(0), curX(0), curY(0), imageSel(0), pending(false), kind(0xAC0C7F4A)
 {
 }
 
 #pragma code_seg(".text$009CC53A")
-cDragData::~cDragData()
+cIGZWinDragAndDropManager::DragData::~DragData()
 {
 }
 
 #pragma code_seg(".text$009CC576")
-cDragData &cDragData::operator=(const cDragData &other)
+cIGZWinDragAndDropManager::DragData &cIGZWinDragAndDropManager::DragData::operator=(const DragData &other)
 {
 	type = other.type;
 	variant = other.variant;
@@ -364,14 +199,14 @@ cDragData &cDragData::operator=(const cDragData &other)
 }
 
 #pragma code_seg(".text$009CC5EF")
-void cGZWinDnDMgr::SetDragData(cDragData *data)
+void cGZWinDragAndDropManager::SetDragData(DragData *data)
 {
 	if (dragData)
 		*dragData = *data;
 }
 
 #pragma code_seg(".text$009CC601")
-void cGZWinDnDMgr::CreateDragData(cDragData *out, uint32_t type, cVarMem &value, cIGZWin *source, uint32_t kind, int32_t x, int32_t y, cIGZBuffer *image, cIGZBuffer *mask)
+void cGZWinDragAndDropManager::CreateDragData(DragData *out, uint32_t type, cRZVariant &value, cIGZWin *source, uint32_t kind, int32_t x, int32_t y, cIGZBuffer *image, cIGZBuffer *mask)
 {
 	out->type = type;
 	out->variant = value;
@@ -389,7 +224,7 @@ void cGZWinDnDMgr::CreateDragData(cDragData *out, uint32_t type, cVarMem &value,
 }
 
 #pragma code_seg(".text$009CC669")
-bool cGZWinDnDMgr::GZPaint()
+bool cGZWinDragAndDropManager::GZPaint()
 {
 	if (IsDragging())
 	{
@@ -412,7 +247,7 @@ bool cGZWinDnDMgr::GZPaint()
 }
 
 #pragma code_seg(".text$009CC6F3")
-void cGZWinDnDMgr::ClearDragState()
+void cGZWinDragAndDropManager::ClearDragData()
 {
 	dragData->type = 0;
 	dragData->source = 0;
@@ -423,30 +258,30 @@ void cGZWinDnDMgr::ClearDragState()
 
 
 #pragma code_seg(".text$009CC417")
-bool __cdecl DnDEnumCb(cIGZWin *parent, uint32_t id, void *object, void *context)
+bool __cdecl SetDestWinForDragAndDropManager(cIGZWin *parent, uint32_t id, void *object, void *context)
 {
-	cIGZWinDnDMgr *mgr = (cIGZWinDnDMgr *)context;
-	cDragData *dd = mgr->GetDragData();
+	cIGZWinDragAndDropManager *mgr = (cIGZWinDragAndDropManager *)context;
+	cIGZWinDragAndDropManager::DragData *dd = mgr->GetDragData();
 	cIGZWin *src = dd->source.p;
 	cIGZWin *child = (cIGZWin *)object;
 	int32_t x, z;
-	((cIGZWinD *)child)->GetWinMgr()->GetCursorScreenPosition(x, z);
+	child->GetWindowManager()->GetCursorScreenPosition(x, z);
 	if (child != src && child != (cIGZWin *)((char *)mgr + 0x24) && child->GetFlag(1) && child->GetFlag(0x8000) && !child->GetFlag(0x200000) && child->IsPointInWindowScreenCoordinates(x, z))
 	{
 		dd->target = child;
-		child->EnumChildren(0x22BA0121, DnDEnumCb, mgr);
+		child->EnumChildren(0x22BA0121, SetDestWinForDragAndDropManager, mgr);
 	}
 	return true;
 }
 
 #pragma code_seg(".text$009CC4C8")
-bool cGZWinDnDMgr::Init()
+bool cGZWinDragAndDropManager::Init()
 {
 	if (!initialized)
 	{
 		initialized = true;
 		if (!dragData)
-			dragData = new cDragData;
+			dragData = new DragData;
 	}
 	SetFlag(0x40000, true);
 	SetFlag(0x20000, true);
@@ -455,7 +290,7 @@ bool cGZWinDnDMgr::Init()
 }
 
 #pragma code_seg(".text$009CC740")
-void cGZWinDnDMgr::PlaceImage()
+void cGZWinDragAndDropManager::AddWindow()
 {
 	if (dragData)
 	{
@@ -480,18 +315,18 @@ void cGZWinDnDMgr::PlaceImage()
 }
 
 #pragma code_seg(".text$009CC7F4")
-void cGZWinDnDMgr::SendTo(cIGZWin *a, cIGZWin *b, cGZMessage *msg)
+void cGZWinDragAndDropManager::SendMessage(cIGZWin *a, cIGZWin *b, cGZMessage &msg)
 {
-	cRZAutoRefCount<cIGZMsgTargetD> target;
-	cDnDSvcPtr svc;
-	if (svc.p)
+	cRZAutoRefCount<cIGZMessageTarget> target;
+	cWinMgrPtr svc;
+	if (svc)
 	{
-		if (a && svc.p->IsWindowValid(a))
+		if (a && svc->IsWindowValid(a))
 		{
 			if (a->QueryInterface(0xE98B2F57, target.AsPPVoid()))
 				target->DoMessage(msg);
 		}
-		if (b && svc.p->IsWindowValid(b))
+		if (b && svc->IsWindowValid(b))
 		{
 			if (b->QueryInterface(0xE98B2F57, target.AsPPVoid()))
 				target->DoMessage(msg);
@@ -500,14 +335,14 @@ void cGZWinDnDMgr::SendTo(cIGZWin *a, cIGZWin *b, cGZMessage *msg)
 }
 
 #pragma code_seg(".text$009CC8AA")
-void cGZWinDnDMgr::StartCapture()
+void cGZWinDragAndDropManager::StartCaptureSourceWindowImage()
 {
 	savedFlag = dragData->source.p->GetFlag(0x10000);
 	dragData->source.p->SetFlag(0x10000, true);
 }
 
 #pragma code_seg(".text$009CC905")
-bool cGZWinDnDMgr::StartDrag(cDragData *data, bool pending)
+bool cGZWinDragAndDropManager::StartDrag(DragData *data, bool pending)
 {
 	if (initialized)
 	{
@@ -518,7 +353,7 @@ bool cGZWinDnDMgr::StartDrag(cDragData *data, bool pending)
 			*dragData = *data;
 			dragData->pending = pending;
 			if (!pending)
-				PlaceImage();
+				AddWindow();
 		}
 		return true;
 	}
@@ -526,7 +361,7 @@ bool cGZWinDnDMgr::StartDrag(cDragData *data, bool pending)
 }
 
 #pragma code_seg(".text$009CC95C")
-void cGZWinDnDMgr::Send(cIGZWin *a, cIGZWin *b, uint32_t type, cDragData *data, int32_t x, int32_t y)
+void cGZWinDragAndDropManager::SendMessage(cIGZWin *a, cIGZWin *b, uint32_t type, DragData *data, int32_t x, int32_t y)
 {
 	if (a || b)
 	{
@@ -535,12 +370,12 @@ void cGZWinDnDMgr::Send(cIGZWin *a, cIGZWin *b, uint32_t type, cDragData *data, 
 		msg.data1 = (uint32_t)data;
 		msg.data2 = x;
 		msg.data3 = y;
-		SendTo(a, b, &msg);
+		SendMessage(a, b, msg);
 	}
 }
 
 #pragma code_seg(".text$009CCB55")
-bool cGZWinDnDMgr::Shutdown()
+bool cGZWinDragAndDropManager::Shutdown()
 {
 	if (initialized)
 	{
@@ -557,7 +392,7 @@ bool cGZWinDnDMgr::Shutdown()
 }
 
 #pragma code_seg(".text$009CCB9F")
-bool cGZWinDnDMgr::DoMessage(cIGZWin *win, cGZMessage &msg)
+bool cGZWinDragAndDropManager::DoMessage(cIGZWin *win, cGZMessage &msg)
 {
 	cWinRef ref(win);
 	cWinRefList::iterator it;
@@ -572,8 +407,8 @@ bool cGZWinDnDMgr::DoMessage(cIGZWin *win, cGZMessage &msg)
 			break;
 		case 7:
 		{
-			cDragData d;
-			CreateDragData(&d, 0xCC0CAE33, cVarMem(win), win, 0xAC0C7F4A, msg.data1, msg.data2, 0, 0);
+			DragData d;
+			CreateDragData(&d, 0xCC0CAE33, cRZVariant(win), win, 0xAC0C7F4A, msg.data1, msg.data2, 0, 0);
 			StartDrag(&d, true);
 			break;
 		}
@@ -590,7 +425,7 @@ bool cGZWinDnDMgr::DoMessage(cIGZWin *win, cGZMessage &msg)
 }
 
 #pragma code_seg(".text$009CCCAA")
-bool cGZWinDnDMgr::CancelDrag()
+bool cGZWinDragAndDropManager::CancelDrag()
 {
 	if (initialized)
 	{
@@ -599,8 +434,8 @@ bool cGZWinDnDMgr::CancelDrag()
 			if (dragData)
 			{
 				if (!dragData->pending)
-					Send(dragData->target.p, dragData->source.p, 0x8C0A1FCC, dragData, dragData->curX, dragData->curY);
-				ClearDragState();
+					SendMessage(dragData->target.p, dragData->source.p, 0x8C0A1FCC, dragData, dragData->curX, dragData->curY);
+				ClearDragData();
 			}
 		}
 		if (IsMouseCaptured())
@@ -611,14 +446,14 @@ bool cGZWinDnDMgr::CancelDrag()
 }
 
 #pragma code_seg(".text$009CCD10")
-bool cGZWinDnDMgr::Drop()
+bool cGZWinDragAndDropManager::Drop()
 {
 	if (initialized)
 	{
 		if (dragData)
 		{
-			Send(dragData->target.p, dragData->source.p, 0x8C085F48, dragData, dragData->curX, dragData->curY);
-			ClearDragState();
+			SendMessage(dragData->target.p, dragData->source.p, 0x8C085F48, dragData, dragData->curX, dragData->curY);
+			ClearDragData();
 		}
 		return true;
 	}
@@ -626,7 +461,7 @@ bool cGZWinDnDMgr::Drop()
 }
 
 #pragma code_seg(".text$009CCD4F")
-bool cGZWinDnDMgr::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
+bool cGZWinDragAndDropManager::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 {
 	if (IsDragging())
 	{
@@ -639,10 +474,10 @@ bool cGZWinDnDMgr::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 				if (abs(x - lx) > 3 || abs(z - lz) > 3)
 				{
 					dragData->pending = false;
-					Send(dragData->target.p, dragData->source.p, 0xAC0FE76D, dragData, dragData->curX, dragData->curY);
-					StartCapture();
-					PlaceImage();
-					SetFocusSelf();
+					SendMessage(dragData->target.p, dragData->source.p, 0xAC0FE76D, dragData, dragData->curX, dragData->curY);
+					StartCaptureSourceWindowImage();
+					AddWindow();
+					SetFocus();
 					return true;
 				}
 			}
@@ -651,7 +486,7 @@ bool cGZWinDnDMgr::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 		}
 		if (!dragData->pending)
 		{
-			EndCapture();
+			EndCaptureSourceWindowImage();
 			int32_t dx = x - dragData->startX;
 			int32_t dz = z - dragData->startY;
 			if (dx || dz)
@@ -663,15 +498,15 @@ bool cGZWinDnDMgr::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 			cIGZWin *p = dragData->source.p->GetParentWin();
 			while (dragData->target.p == 0 && p)
 			{
-				p->EnumChildren(0x22BA0121, DnDEnumCb, (cIGZWinDnDMgr *)this);
+				p->EnumChildren(0x22BA0121, SetDestWinForDragAndDropManager, (cIGZWinDragAndDropManager *)this);
 				p = p->GetParentWin();
 			}
 			if (old && old != dragData->target.p)
-				Send(old, dragData->source.p, 0x6C085F45, dragData, dragData->curX, dragData->curY);
+				SendMessage(old, dragData->source.p, 0x6C085F45, dragData, dragData->curX, dragData->curY);
 			if (old != dragData->target.p && dragData->target.p)
-				Send(dragData->target.p, dragData->source.p, 0xAC085F43, dragData, dragData->curX, dragData->curY);
+				SendMessage(dragData->target.p, dragData->source.p, 0xAC085F43, dragData, dragData->curX, dragData->curY);
 			if (dragData->source.p)
-				Send(dragData->target.p, dragData->source.p, 0xAC085F47, dragData, dragData->curX, dragData->curY);
+				SendMessage(dragData->target.p, dragData->source.p, 0xAC085F47, dragData, dragData->curX, dragData->curY);
 		}
 	}
 	else
@@ -680,17 +515,17 @@ bool cGZWinDnDMgr::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 }
 
 #pragma code_seg(".text$009CCF9C")
-cGZWinDnDMgr::cGZWinDnDMgr() : cRZSystemService(0x0C0874C6, 0x1312CF, 0x1312CF), initialized(false), savedFlag(false), dragData(0)
+cGZWinDragAndDropManager::cGZWinDragAndDropManager() : cRZSystemService(0x0C0874C6, 0x1312CF, 0x1312CF), initialized(false), savedFlag(false), dragData(0)
 {
 }
 
 #pragma code_seg(".text$009CD0AA")
-cGZWinDnDMgr::~cGZWinDnDMgr()
+cGZWinDragAndDropManager::~cGZWinDragAndDropManager()
 {
 }
 
 #pragma code_seg(".text$009CD0ED")
-bool cGZWinDnDMgr::AddDropSourceProxy(cIGZWin *win, bool add)
+bool cGZWinDragAndDropManager::AddDropSourceProxy(cIGZWin *win, bool add)
 {
 	cWinRef ref(win);
 	cWinRefList::iterator it;

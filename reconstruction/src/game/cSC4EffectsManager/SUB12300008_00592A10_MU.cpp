@@ -13,50 +13,11 @@
 #include "cISC4View3DWin.h"
 #include "cISC4VisualEffect.h"
 #include "cGZPersistResourceKey.h"
-struct cS3DVector2_00592A10
-{
-    float x, y;
-    cS3DVector2_00592A10() {}
-    cS3DVector2_00592A10(float px, float py) : x(px), y(py) {}
-};
+#include "cS3DVector2.h"
+#include "cS3DTransform.h"
 extern float gUnsetComponent_00592A10;                 // 0x00B22C5C: value of an unset vector component, as in 0x0058F720
-struct cS3DMatrix3_00592A10
-{
-    cS3DVector3 rows[3];
-    // codegen-only: __forceinline because plain inline leaves a call here; the original expands it (as in 0x0058F720)
-    __forceinline cS3DMatrix3_00592A10() {}
-    void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-    void SetIdentity()
-    {
-        SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
-        SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
-        SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
-    }
-};
 // codegen-only: __forceinline on the transform helpers, because plain inline leaves calls
 // (tested); the original has them expanded.
-struct cS3DTransform
-{
-    unsigned char changeCount;     // +0x0
-    unsigned char changeFlags;     // +0x1; 1: moved
-    cS3DMatrix3_00592A10 rotation;       // +0x4
-    cS3DVector3 position;          // +0x28
-    float scale;            // +0x34
-    __forceinline cS3DTransform()
-    {
-        rotation.SetIdentity();
-        scale = 1.0f;
-        position.x = 0; position.y = 0; position.z = 0;
-        changeFlags = 0;
-        changeCount = 0;
-    }
-    __forceinline void SetTranslation(const cS3DVector3 &p)
-    {
-        position = p;
-        changeFlags |= 1;
-        ++changeCount;
-    }
-};
 class cRZCmdLine : public cIGZUnknown
 {
 public:
@@ -123,9 +84,9 @@ public:
     char pad_0xd9d[0xdd0 - 0xd9d];
     cEffectPtrVector_00592A10 cheatEffects;           // +0xdd0
     char pad_0xddc[0xde4 - 0xddc];
-    cS3DVector2_00592A10 cheatPosition;                      // +0xde4
+    cS3DVector2 cheatPosition;                      // +0xde4
     void KillOrphanedEffects();              // 0x58DCE0
-    cS3DVector3 SurfacePointTo3D(const cS3DVector2_00592A10 &point);   // 0x58DE30
+    cS3DVector3 SurfacePointTo3D(const cS3DVector2 &point);   // 0x58DE30
     bool DoEffectCheat(cRZCmdLine *arguments);
 };
 #pragma code_seg(".text$00592A10")
@@ -183,10 +144,10 @@ bool cSC4EffectsManager::DoEffectCheat(cRZCmdLine *arguments)
                     prop->SetEffectType("pothole");
                 cS3DVector3 position(gUnsetComponent_00592A10);
                 if (arguments->argc() > 3)
-                    position = SurfacePointTo3D(cS3DVector2_00592A10((float)RZStringToDoubleA_00592A10(arguments->argv(2)), (float)RZStringToDoubleA_00592A10(arguments->argv(3))));
+                    position = SurfacePointTo3D(cS3DVector2((float)RZStringToDoubleA_00592A10(arguments->argv(2)), (float)RZStringToDoubleA_00592A10(arguments->argv(3))));
                 else
                     position = SurfacePointTo3D(cheatPosition);
-                prop->AsOccupant()->SetPosition(reinterpret_cast<const cS3DVector3 *>(&position));
+                prop->AsOccupant()->SetPosition(&position);
                 GetOccupantManager_00592A10()->InsertOccupant(prop->AsOccupant(), 0);
                 prop->StartEffect(1);
             }
@@ -246,7 +207,7 @@ bool cSC4EffectsManager::DoEffectCheat(cRZCmdLine *arguments)
             pos.x = (float)RZStringToDoubleA_00592A10(arguments->argv(1));
             pos.y = (float)RZStringToDoubleA_00592A10(arguments->argv(2));
             pos.z = (float)RZStringToDoubleA_00592A10(arguments->argv(3));
-            transform.SetTranslation(pos);
+            transform.SetPosition(pos);
             cheatEffects[index]->SetSourceTransform(transform);
         }
         else
@@ -254,11 +215,11 @@ bool cSC4EffectsManager::DoEffectCheat(cRZCmdLine *arguments)
             cS3DTransform transform;
             cS3DVector3 pos(gUnsetComponent_00592A10);
             if (arguments->argc() > 2)
-                pos = SurfacePointTo3D(cS3DVector2_00592A10((float)RZStringToDoubleA_00592A10(arguments->argv(1)), (float)RZStringToDoubleA_00592A10(arguments->argv(2))));
+                pos = SurfacePointTo3D(cS3DVector2((float)RZStringToDoubleA_00592A10(arguments->argv(1)), (float)RZStringToDoubleA_00592A10(arguments->argv(2))));
             else
                 pos = SurfacePointTo3D(cheatPosition);
             pos.y += 4.0f;
-            transform.SetTranslation(pos);
+            transform.SetPosition(pos);
             cheatEffects[index]->SetSourceTransform(transform);
         }
     }

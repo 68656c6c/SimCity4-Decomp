@@ -12,120 +12,7 @@
 #include "cISC4ResidentialSimulator.h"
 #include "cISC4City.h"
 #include "cRZTime.h"
-
-class cIGZDate_007B8330 : public cIGZUnknown
-{
-public:
-	virtual void Set(uint32_t day, uint32_t year) = 0;
-	virtual void Set(uint32_t month, uint32_t day, uint32_t year) = 0;
-	virtual void Set(const cRZTime &time) = 0;
-	virtual void Set(uint32_t dateCode) = 0;
-	virtual void Set(const char *monthAbbr, uint32_t day, uint32_t year) = 0;
-	virtual void Copy(const cIGZDate_007B8330 &src) = 0;
-	virtual void Clone_007B8330(cIGZDate_007B8330 **out) = 0;
-	virtual bool Between_007B8330(const cIGZDate_007B8330 &lower, const cIGZDate_007B8330 &upper) const = 0;
-	virtual int CompareTo(const cIGZDate_007B8330 &other) const = 0;
-	virtual uint32_t WeekDay_007B8330() const = 0;
-	virtual uint32_t Year() const = 0;
-	virtual uint32_t DayOfYear_007B8330() const = 0;
-	virtual uint32_t DayOfMonth() const = 0;
-	virtual uint32_t FirstDayOfMonth_007B8330() const = 0;
-	virtual uint32_t FirstDayOfMonth_007B8330(uint32_t month) const = 0;
-	virtual uint32_t Hash() const = 0;
-	virtual bool IsValid() const = 0;
-	virtual int Leap_007B8330() const = 0;
-	virtual void MaxDate_007B8330(const cIGZDate_007B8330 &other, cIGZDate_007B8330 &result) const = 0;
-	virtual void MinDate_007B8330(const cIGZDate_007B8330 &other, cIGZDate_007B8330 &result) const = 0;
-	virtual uint32_t Month() const = 0;
-	virtual void Previous_007B8330(uint32_t dayOfWeek, cIGZDate_007B8330 &result) const = 0;
-	virtual uint32_t YearLastTwoDigits_007B8330() const = 0;
-	virtual uint32_t DayNumber() const = 0;
-	virtual bool operator<(const cIGZDate_007B8330 &other) const = 0;
-	virtual bool operator<=(const cIGZDate_007B8330 &other) const = 0;
-	virtual bool operator>(const cIGZDate_007B8330 &other) const = 0;
-	virtual bool operator>=(const cIGZDate_007B8330 &other) const = 0;
-	virtual bool operator==(const cIGZDate_007B8330 &other) const = 0;
-	virtual bool operator!=(const cIGZDate_007B8330 &other) const = 0;
-	virtual int32_t operator-(const cIGZDate_007B8330 &other) const = 0;
-	virtual int32_t operator+(const cIGZDate_007B8330 &other) const = 0;
-	virtual int32_t operator-(int32_t days) const = 0;
-	virtual int32_t operator+(int32_t days) const = 0;
-	virtual cIGZDate_007B8330 &operator++() = 0;
-	virtual cIGZDate_007B8330 &operator--() = 0;
-	virtual cIGZDate_007B8330 &operator+=(int32_t days) = 0;
-	virtual cIGZDate_007B8330 &operator-=(int32_t days) = 0;
-	virtual void DateString_007B8330(cIGZString &out, uint32_t format) const = 0;
-	virtual bool DayWithinMonth_007B8330(uint32_t month, uint32_t day, uint32_t year) = 0;
-	virtual uint32_t DaysInYear_007B8330(uint32_t year) = 0;
-	virtual uint32_t Jday_007B8330(uint32_t month, uint32_t day, uint32_t year) = 0;
-	virtual int LeapYear_007B8330(uint32_t year) = 0;
-};
-
-class cGZDate_007B8330 : public cRZDate, public cIGZDate_007B8330
-{
-public:
-	cGZDate_007B8330();
-	cGZDate_007B8330(const cIGZDate_007B8330 &d);
-	cGZDate_007B8330(const cGZDate_007B8330 &d);
-	cGZDate_007B8330(const cRZDate &d);
-	cGZDate_007B8330(uint32_t month, uint32_t day, uint32_t year);
-	cGZDate_007B8330(uint32_t dateCode);
-	virtual ~cGZDate_007B8330();   // 0x009128BF
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void Set(uint32_t day, uint32_t year);
-	virtual void Set(uint32_t month, uint32_t day, uint32_t year);
-	virtual void Set(const cRZTime &time);
-	virtual void Set(uint32_t dateCode);
-	virtual void Set(const char *monthAbbr, uint32_t day, uint32_t year);
-	virtual void Copy(const cIGZDate_007B8330 &src);
-	virtual void Clone_007B8330(cIGZDate_007B8330 **out);
-	virtual bool Between_007B8330(const cIGZDate_007B8330 &lower, const cIGZDate_007B8330 &upper) const;
-	virtual int CompareTo(const cIGZDate_007B8330 &other) const;
-	virtual uint32_t WeekDay_007B8330() const;
-	virtual uint32_t Year() const;
-	virtual uint32_t DayOfYear_007B8330() const;
-	virtual uint32_t DayOfMonth() const;
-	virtual uint32_t FirstDayOfMonth_007B8330() const;
-	virtual uint32_t FirstDayOfMonth_007B8330(uint32_t month) const;
-	virtual uint32_t Hash() const;
-	virtual bool IsValid() const;
-	virtual int Leap_007B8330() const;
-	virtual void MaxDate_007B8330(const cIGZDate_007B8330 &other, cIGZDate_007B8330 &result) const;
-	virtual void MinDate_007B8330(const cIGZDate_007B8330 &other, cIGZDate_007B8330 &result) const;
-	virtual uint32_t Month() const;
-	virtual void Previous_007B8330(uint32_t dayOfWeek, cIGZDate_007B8330 &result) const;
-	virtual uint32_t YearLastTwoDigits_007B8330() const;
-	virtual uint32_t DayNumber() const;
-	virtual bool operator<(const cIGZDate_007B8330 &other) const;
-	virtual bool operator<=(const cIGZDate_007B8330 &other) const;
-	virtual bool operator>(const cIGZDate_007B8330 &other) const;
-	virtual bool operator>=(const cIGZDate_007B8330 &other) const;
-	virtual bool operator==(const cIGZDate_007B8330 &other) const;
-	virtual bool operator!=(const cIGZDate_007B8330 &other) const;
-	virtual int32_t operator-(const cIGZDate_007B8330 &other) const;
-	virtual int32_t operator+(const cIGZDate_007B8330 &other) const;
-	virtual int32_t operator-(int32_t days) const;
-	virtual int32_t operator+(int32_t days) const;
-	virtual cIGZDate_007B8330 &operator++();
-	virtual cIGZDate_007B8330 &operator--();
-	virtual cIGZDate_007B8330 &operator+=(int32_t days);
-	virtual cIGZDate_007B8330 &operator-=(int32_t days);
-	virtual void DateString_007B8330(cIGZString &out, uint32_t format) const;
-	virtual bool DayWithinMonth_007B8330(uint32_t month, uint32_t day, uint32_t year);
-	virtual uint32_t DaysInYear_007B8330(uint32_t year);
-	virtual uint32_t Jday_007B8330(uint32_t month, uint32_t day, uint32_t year);
-	virtual int LeapYear_007B8330(uint32_t year);
-
-	virtual cGZDate_007B8330 operator++(int);
-	virtual cGZDate_007B8330 operator--(int);
-
-protected:
-	uint32_t refCount;
-};
+#include "cGZDate.h"
 
 class cFileVersionInfo_007B8330
 {
@@ -187,9 +74,9 @@ class cISC4Simulator_007B8330 : public cIGZUnknown
 public:
 	virtual void vfn_0x0c_007B8330();
 	virtual void vfn_0x10_007B8330();
-	virtual void GetSimStartDate(cIGZDate_007B8330 &date);   // 0x14
+	virtual void GetSimStartDate(cIGZDate &date);   // 0x14
 	virtual void vfn_0x18_007B8330();
-	virtual cIGZDate_007B8330 *GetSimDate();   // 0x1c
+	virtual cIGZDate *GetSimDate();   // 0x1c
 };
 class cISC4MayorRating_007B8330 : public cIGZUnknown
 {
@@ -250,10 +137,10 @@ bool MakeSnapshotDescription_007B8330(cRZString &text)
 		cISC4Simulator_007B8330 *simulator = gSimulator_007B8330;
 		if (simulator)
 		{
-			cIGZDate_007B8330 *today = simulator->GetSimDate();
+			cIGZDate *today = simulator->GetSimDate();
 			cIGZLanguageUtility *language = RZGetLanguageManager_007B8330()->GetLanguageUtility(0);
 			dayNumber.Sprintf("%d", today->DayNumber());
-			cGZDate_007B8330 start;
+			cGZDate start;
 			simulator->GetSimStartDate(start);
 			int32_t year = today->Year() - start.Year();
 			while (year > 10000)

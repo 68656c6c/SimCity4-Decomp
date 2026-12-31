@@ -8,6 +8,7 @@
 #include "cISC4App.h"
 #include "cISC4ZoneManager.h"
 #include "cISC4NeighborConnection.h"
+#include "cISC4RegionalCity.h"
 
 class cIGZCityLocation_00412530 : public cIGZUnknown
 {
@@ -57,11 +58,10 @@ public:
 template <class T, class U, cIGZAllocatorService *&s> inline bool operator==(const ListAlloc_00412530<T, s> &, const ListAlloc_00412530<U, s> &) { return true; }
 template <class T, class U, cIGZAllocatorService *&s> inline bool operator!=(const ListAlloc_00412530<T, s> &, const ListAlloc_00412530<U, s> &) { return false; }
 
-class cISC4RegionalCity_00412530 : public cIGZUnknown {};
 extern cIGZAllocatorService *gConnectionListAllocator_00412530;   // 0x00B207DC
 extern cIGZAllocatorService *gCityListAllocator_00412530;         // 0x00B207E0
 typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, ListAlloc_00412530<cRZAutoRefCount<cISC4NeighborConnection>, gConnectionListAllocator_00412530> > tConnectionList_00412530;
-typedef std::list<cRZAutoRefCount<cISC4RegionalCity_00412530>, ListAlloc_00412530<cRZAutoRefCount<cISC4RegionalCity_00412530>, gCityListAllocator_00412530> > tCityList_00412530;
+typedef std::list<cRZAutoRefCount<cISC4RegionalCity>, ListAlloc_00412530<cRZAutoRefCount<cISC4RegionalCity>, gCityListAllocator_00412530> > tCityList_00412530;
 
 class cISC4AdvisorScript_00412530 : public cIGZUnknown
 {
@@ -141,15 +141,6 @@ public:
 	virtual void vfn_0x14C_00412530(); virtual void vfn_0x150_00412530(); virtual void vfn_0x154_00412530(); virtual void vfn_0x158_00412530(); virtual void vfn_0x15C_00412530(); virtual void vfn_0x160_00412530();
 	virtual float SizeX();   // +0x164
 	virtual float SizeZ();   // +0x168
-};
-class cISC4RegionalCity : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00412530(); virtual void vfn_0x10_00412530(); virtual void vfn_0x14_00412530(); virtual void vfn_0x18_00412530(); virtual void vfn_0x1C_00412530(); virtual void vfn_0x20_00412530();
-	virtual int GetPreviousDemand(int id);   // +0x24
-	virtual void vfn_0x28_00412530(); virtual void vfn_0x2C_00412530(); virtual void vfn_0x30_00412530(); virtual void vfn_0x34_00412530(); virtual void vfn_0x38_00412530(); virtual void vfn_0x3C_00412530();
-	virtual void vfn_0x40_00412530();
-	virtual int GetExtrapolatedDemand(int id);   // +0x44
 };
 class cISTETerrain_00412530 : public cIGZUnknown
 {
@@ -291,33 +282,33 @@ void cSC4AdvisorCityPlanning_00412530::update_variables()
 	script->SetGlobal("g_city_has_sea", city->GetSeaportDeveloper()->HasSea() != 0);
 
 	cISC4RegionalCity *extrapolation = gSC4App_00412530->GetRegionalCity();
-	int r1Demand = extrapolation->GetExtrapolatedDemand(0x1010) - extrapolation->GetPreviousDemand(0x1010);
+	int r1Demand = extrapolation->GetExtrapolatedPopulation(0x1010) - extrapolation->GetPopulation(0x1010);
 	script->SetGlobal("g_r1_demand_extrap", r1Demand);
-	int r2Demand = extrapolation->GetExtrapolatedDemand(0x1020) - extrapolation->GetPreviousDemand(0x1020);
+	int r2Demand = extrapolation->GetExtrapolatedPopulation(0x1020) - extrapolation->GetPopulation(0x1020);
 	script->SetGlobal("g_r2_demand_extrap", r2Demand);
-	int r3Demand = extrapolation->GetExtrapolatedDemand(0x1030) - extrapolation->GetPreviousDemand(0x1030);
+	int r3Demand = extrapolation->GetExtrapolatedPopulation(0x1030) - extrapolation->GetPopulation(0x1030);
 	script->SetGlobal("g_r3_demand_extrap", r3Demand);
 	script->SetGlobal("g_r_demand_extrap", r1Demand + r2Demand + r3Demand);
 
-	int cs1Demand = extrapolation->GetExtrapolatedDemand(0x3110) - extrapolation->GetPreviousDemand(0x3110);
+	int cs1Demand = extrapolation->GetExtrapolatedPopulation(0x3110) - extrapolation->GetPopulation(0x3110);
 	script->SetGlobal("g_cs1_demand_extrap", cs1Demand);
-	int cs2Demand = extrapolation->GetExtrapolatedDemand(0x3120) - extrapolation->GetPreviousDemand(0x3120);
+	int cs2Demand = extrapolation->GetExtrapolatedPopulation(0x3120) - extrapolation->GetPopulation(0x3120);
 	script->SetGlobal("g_cs2_demand_extrap", cs2Demand);
-	int cs3Demand = extrapolation->GetExtrapolatedDemand(0x3130) - extrapolation->GetPreviousDemand(0x3130);
+	int cs3Demand = extrapolation->GetExtrapolatedPopulation(0x3130) - extrapolation->GetPopulation(0x3130);
 	script->SetGlobal("g_cs3_demand_extrap", cs3Demand);
-	int co2Demand = extrapolation->GetExtrapolatedDemand(0x3320) - extrapolation->GetPreviousDemand(0x3320);
+	int co2Demand = extrapolation->GetExtrapolatedPopulation(0x3320) - extrapolation->GetPopulation(0x3320);
 	script->SetGlobal("g_co2_demand_extrap", co2Demand);
-	int co3Demand = extrapolation->GetExtrapolatedDemand(0x3330) - extrapolation->GetPreviousDemand(0x3330);
+	int co3Demand = extrapolation->GetExtrapolatedPopulation(0x3330) - extrapolation->GetPopulation(0x3330);
 	script->SetGlobal("g_co3_demand_extrap", co3Demand);
 	script->SetGlobal("g_c_demand_extrap", cs1Demand + cs2Demand + cs3Demand + co2Demand + co3Demand);
 
-	int irDemand = extrapolation->GetExtrapolatedDemand(0x4100) - extrapolation->GetPreviousDemand(0x4100);
+	int irDemand = extrapolation->GetExtrapolatedPopulation(0x4100) - extrapolation->GetPopulation(0x4100);
 	script->SetGlobal("g_ir_demand_extrap", irDemand);
-	int idDemand = extrapolation->GetExtrapolatedDemand(0x4200) - extrapolation->GetPreviousDemand(0x4200);
+	int idDemand = extrapolation->GetExtrapolatedPopulation(0x4200) - extrapolation->GetPopulation(0x4200);
 	script->SetGlobal("g_id_demand_extrap", idDemand);
-	int imDemand = extrapolation->GetExtrapolatedDemand(0x4300) - extrapolation->GetPreviousDemand(0x4300);
+	int imDemand = extrapolation->GetExtrapolatedPopulation(0x4300) - extrapolation->GetPopulation(0x4300);
 	script->SetGlobal("g_im_demand_extrap", imDemand);
-	int ihtDemand = extrapolation->GetExtrapolatedDemand(0x4400) - extrapolation->GetPreviousDemand(0x4400);
+	int ihtDemand = extrapolation->GetExtrapolatedPopulation(0x4400) - extrapolation->GetPopulation(0x4400);
 	script->SetGlobal("g_ih_demand_extrap", ihtDemand);
 	script->SetGlobal("g_i_demand_extrap", irDemand + idDemand + imDemand + ihtDemand);
 

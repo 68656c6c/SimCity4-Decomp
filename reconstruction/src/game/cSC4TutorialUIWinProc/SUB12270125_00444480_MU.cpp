@@ -10,6 +10,7 @@
 #include "cISC4Demolition.h"
 #include "cISC4ResidentialSimulator.h"
 #include "SC4CellRegion.h"
+#include "cISC4PowerPoleOccupant.h"
 
 // 0x00441B20, written after its asm, not byte-verified in this file. Visible here because the binary loads the next field of the task_00444480's rectangle before it stores the
 // previous one, so the local copy does not count as escaped when its address is passed to this function
@@ -82,14 +83,6 @@ public:
 	virtual void vfn_0x0C_00444480(); virtual void vfn_0x10_00444480();
 	virtual void GetCell(int *x, int *z);   // +0x14
 	virtual bool IsPreview();   // +0x18
-};
-class cISC4PowerPoleOccupant_00444480 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00444480(); virtual void vfn_0x10_00444480(); virtual void vfn_0x14_00444480(); virtual void vfn_0x18_00444480(); virtual void vfn_0x1C_00444480();
-	virtual void GetCell(int *x, int *z);   // +0x20
-	virtual void vfn_0x24_00444480(); virtual void vfn_0x28_00444480(); virtual void vfn_0x2C_00444480(); virtual void vfn_0x30_00444480();
-	virtual bool IsPreview();   // +0x34
 };
 class cISC4Lot_00444480 : public cIGZUnknown
 {
@@ -361,7 +354,7 @@ bool cSC4TutorialUIWinProc_00444480::DoMessage(cIGZMessage2Standard_00444480 *me
 			{
 				cISC4Occupant_00444480 *occupant = message->GetVoid1();
 				cRZAutoRefCount<cISC4PowerLineOccupant_00444480> powerLine;
-				cRZAutoRefCount<cISC4PowerPoleOccupant_00444480> powerPole;
+				cRZAutoRefCount<cISC4PowerPoleOccupant> powerPole;
 				if (occupant->QueryInterface(0xC98F3B24, powerLine.AsPPVoid()) && !powerLine->IsPreview())
 				{
 					int x = 0;
@@ -382,11 +375,11 @@ bool cSC4TutorialUIWinProc_00444480::DoMessage(cIGZMessage2Standard_00444480 *me
 							SetHintText_00444480(task_00444480->GetHint());
 					}
 				}
-				else if (occupant->QueryInterface(0xA8C86142, powerPole.AsPPVoid()) && !powerPole->IsPreview())
+				else if (occupant->QueryInterface(0xA8C86142, powerPole.AsPPVoid()) && !powerPole->vfn_0x34())
 				{
 					int x = 0;
 					int z = 0;
-					powerPole->GetCell(&x, &z);
+					powerPole->GetCell(x, z);
 					if (task_00444480->mFlag_0xF0)
 					{
 						if (task_00444480->MarkCell(x, z))

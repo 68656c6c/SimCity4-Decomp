@@ -93,7 +93,7 @@ public:
 	virtual void Slot005();  // [5] 00999055 cGZWinSpinner::GetSpinnerFlag; cGZWinOptGrp::Slot04; cGZWinCombo::IsFlagSet
 	virtual void Slot006(uint32_t mask, bool on);  // [6] 0099B5BF
 	virtual void Slot007();  // [7] 009998C8
-	virtual cIGZWinProc *GetWinProc();  // [8] 009DB800 cClass7DD9C9F2::GetValue34; cClass3C1CF59E::GetValue34; cRZIniFile::GetFile
+	virtual cIGZWinProc *GetWinProc();  // [8] 009DB800 cFreshCell::GetValue34; cFreshPlayer::GetValue34; cRZIniFile::GetFile
 	virtual void Slot009();  // [9] 00999093 Obj::f999093
 	virtual void Slot010();  // [10] 00999065 Obj::f999065
 	virtual void Slot011();  // [11] 00999079 Obj::f999079
@@ -104,10 +104,10 @@ public:
 	virtual void Slot016();  // [16] 00999159 Obj::f999159
 	virtual void Slot017();  // [17] 0099914B Obj::f99914B
 	virtual void Slot018();  // [18] 0099A90B MsgRegistry::f99A90B
-	virtual void Slot019();  // [19] 00945EAC cClass7DD9C9F2::SetValue38
+	virtual void Slot019();  // [19] 00945EAC cFreshCell::SetValue38
 	virtual void Slot020();  // [20] 00999169 Obj::f999169
 	virtual void Slot021();  // [21] 0099A5ED RegF::f99A5ED
-	virtual void Slot022();  // [22] 00999165 cClass7DD9C9F2::GetValue38; cDirFiles::GetSegmentID; cDirFiles::GroupId
+	virtual void Slot022();  // [22] 00999165 cFreshCell::GetValue38; cDirFiles::GetSegmentID; cDirFiles::GroupId
 	virtual void Slot023();  // [23] 00999180 Obj::f999180
 	virtual void Slot024();  // [24] 0099A643 RegF::f99A643
 	virtual void Slot025();  // [25] 009991C7 Obj::f9991C7

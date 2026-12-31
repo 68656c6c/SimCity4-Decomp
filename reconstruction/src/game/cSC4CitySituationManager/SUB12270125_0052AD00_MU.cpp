@@ -10,20 +10,13 @@
 #include "cISC4Occupant.h"
 #include "cISC4CitySituationAdvice.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4Automaton.h"
 
 extern float gZeroF_0052AD00;                                 // 0xB227E0
 float LengthOfLineSquared_0052AD00(const cS3DVector3 &a, const cS3DVector3 &b);   // 0x5D6F90
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_0052AD00;
-class cISC4Automaton_0052AD00 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0052AD00(); virtual void vfn_0x10_0052AD00();
-	virtual cISC4Occupant *AsOccupant();             // +0x14
-	virtual void vfn_0x18_0052AD00();
-	virtual bool GetPosition(cS3DVector3 *position); // +0x1C
-};
-struct AutomatonHash_0052AD00 { size_t operator()(const cISC4Automaton_0052AD00 *automaton) const { return (size_t)automaton; } };
-typedef std::hash_set<cISC4Automaton_0052AD00 *, AutomatonHash_0052AD00> AutomatonSet_0052AD00;
+struct AutomatonHash_0052AD00 { size_t operator()(const cISC4Automaton *automaton) const { return (size_t)automaton; } };
+typedef std::hash_set<cISC4Automaton *, AutomatonHash_0052AD00> AutomatonSet_0052AD00;
 struct OccupantHash_0052AD00 { size_t operator()(const cRZAutoRefCount<cISC4Occupant> &occupant) const { return (size_t)occupant.p; } };
 typedef std::hash_set<cRZAutoRefCount<cISC4Occupant>, OccupantHash_0052AD00> OccupantSet_0052AD00;
 class cPositionSource_0052AD00 : public cIGZUnknown
@@ -99,7 +92,7 @@ public:
 	void GetCurrentTargetGroups_0052AD00(std::vector<uint32_t> &groups);                               // 0x529AF0
 	cISC4Occupant *FindOccupantByGroup_0052AD00(uint32_t group);                                // 0x528360
 	bool GetInstancesOfGroup_0052AD00(const std::vector<uint32_t> &groups, AutomatonSet_0052AD00 &automata);     // 0x525640
-	bool CanPlayerDrive_0052AD00(cISC4Automaton_0052AD00 *automaton);                                    // 0x5245F0
+	bool CanPlayerDrive_0052AD00(cISC4Automaton *automaton);                                    // 0x5245F0
 	cISC4Occupant *ChooseRandomOccupant_0052AD00(OccupantList_0052AD00 *list);                           // 0x526380
 	cISC4Occupant *CallTargetScriptFunction_0052AD00(int id, const std::vector<uint32_t> &groups);          // 0x524F00
 	void SetTarget_0052AD00(cISC4Occupant *target);                                             // 0x528580
@@ -148,10 +141,10 @@ cISC4Occupant *cSC4CitySituationManager_0052AD00::FindTarget(bool notify)
 			AutomatonSet_0052AD00::iterator it;
 			for (it = automata.begin(); it != automata.end() && !result; ++it)
 			{
-				cISC4Automaton_0052AD00 *automaton = *it;
+				cISC4Automaton *automaton = *it;
 				if (CanPlayerDrive_0052AD00(automaton))
 				{
-					automaton->GetPosition(&position);
+					automaton->GetPosition(position);
 					position.y = center.y;
 					float distance = LengthOfLineSquared_0052AD00(position, center);
 					if (distance >= minDistance && distance <= maxDistance && pastTargets.count(result) == 0)

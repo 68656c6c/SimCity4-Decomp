@@ -26,7 +26,7 @@ public:
 	virtual bool SetCallback(TimerFunc func, void *arg);
 	virtual bool SetCallback2(TimerFunc func, void *arg);
 	virtual bool SetEnabled(bool enable);
-	virtual bool Unused12();
+	virtual cIGZScheduler *GetScheduler();   // 0x009D8564
 
 	static void __cdecl OnTimer(cRZCallbackTimer *timer);
 

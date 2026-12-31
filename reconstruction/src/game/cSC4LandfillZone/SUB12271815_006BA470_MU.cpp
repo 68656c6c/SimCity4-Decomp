@@ -3,6 +3,7 @@
 #include "cIGZCOM.h"
 #include "cISC4Occupant.h"
 #include "cISC4ZoneManager.h"
+#include "cISC4OccupantManager.h"
 
 // The text of cRZAutoRefCount.h, but operator= reads the old pointer after the test (with the header: 2 rows).
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
@@ -61,35 +62,6 @@ cIGZCOM *GZCOM();  // 0x0090DDF1
 
 extern cISC4ZoneManager *gSC4ZoneManager_006BA470;  // 0x00B43D14
 
-class cISC4OccupantManager_006BA470
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0C();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1C();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2C();
-	virtual void vfn_0x30();
-	virtual void vfn_0x34();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3C();
-	virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual void vfn_0x4C();
-	virtual void vfn_0x50(cISC4Occupant *occupant, int flags);
-	virtual void vfn_0x54();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5C();
-	virtual void vfn_0x60(cISC4Occupant *occupant, int flags);
-};
 
 class cSC4LandfillZone_006BA470
 {
@@ -98,7 +70,7 @@ public:
 
 private:
 	uint8_t pad_0x00[0x68];
-	cISC4OccupantManager_006BA470 *mOccupantManager;  // +0x68
+	cISC4OccupantManager *mOccupantManager;  // +0x68
 };
 
 // The zone manager pointer is a local: the binary loads it before it stores the cell in the texture.
@@ -123,10 +95,10 @@ void cSC4LandfillZone_006BA470::SetEmptyCellTexture(uint8_t cellX, uint8_t cellZ
 	cISC4Occupant *occupant = baseTexture->AsOccupant();
 	if (occupant->IsFlagSet(1))
 	{
-		mOccupantManager->vfn_0x60(occupant, 0);
+		mOccupantManager->MoveOccupant(occupant, 0);
 		occupant->PostOccupantMessage(0x99ef1145, 0);
 	}
 	else
-		mOccupantManager->vfn_0x50(occupant, 0);
+		mOccupantManager->InsertOccupant(occupant, 0);
 }
 #pragma code_seg()

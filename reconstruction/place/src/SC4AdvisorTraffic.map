@@ -3,7 +3,7 @@ S ?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL
 S ?insert@?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@IU?$_Const_traits@I@_STL@@@_STL@@_N@2@ABI@Z .text$0041BFD0
 S ??_GcSC4AdvisorTraffic@@UAEPAXI@Z .text$0041C0F0
 S __real@41f0000000000000 .rdata$00A80AB8
-S ??_7cSC4AdvisorTraffic@@6BcIGZMessageTarget@@@ .rdata$00A82F6C
+S ??_7cSC4AdvisorTraffic@@6BcIGZMessageTarget2@@@ .rdata$00A82F6C
 S ??_7cSC4AdvisorTraffic@@6BcIGZSerializable@@@ .rdata$00A82F7C
 S ??_7cSC4AdvisorTraffic@@6BcISC4Advisor@@@ .rdata$00A82F98
 S ??_7cSC4AdvisorTraffic@@6BcRZUnknown@@@ .rdata$00A82FEC

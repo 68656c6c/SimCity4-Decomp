@@ -1,8 +1,7 @@
 // cSC4App (SimCity 4 application object, Mac name cSC4App; clsid 0xCA263481). Multiple inheritance:
 // +0 cIGZMessageTarget (primary, vtable 0xA86C2C), +4 cIGZMessageTarget2 (0xA86C1C), +8 cIGZWinMessageTarget
 // (0xA86C0C), +0xC cISC4App (0xA86AF0, 71 slots in header order), +0x10 cGZApp (0xA86ABC/0xA86AA4/0xA86A68).
-// The cISC4App overrides are compiled with this = the cISC4App subobject, so AT() offsets are relative to
-// obj+0xC (OB() = relative to the object start). Only methods are matched here; ctor 0x44ACD0, dtor 0x44B690
+// Only methods are matched here; ctor 0x44ACD0, dtor 0x44B690
 // and the vtables are not (cSC4App is only a partial class declaration).
 #include <algorithm>
 #include <stdlib.h>
@@ -22,6 +21,10 @@
 #include "cGZAppBase.h"
 #include "cIGZWinMessageTarget.h"
 #include "cISC4App.h"
+#include "cSC4App.h"
+#include "cGZWin.h"
+#include "cISC4Nation.h"
+#include "cIGZMessageServer.h"
 
 class cIGZMessage2;
 class cIGZMessage2 : public cIGZUnknown
@@ -67,14 +70,7 @@ public:
 };
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 // the first message server (0xB43CC8): slots 9 and 10 used by the pumps
-class cIGZMessageServer1 : public cIGZUnknown
-{
-public:
-	virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8();
-	virtual void Process(int arg);   // +0x24
-	virtual int HasMessages();      // +0x28
-};
-extern cIGZMessageServer1 *gMessageServer1;   // 0x00B43CC8
+extern cIGZMessageServer *gMessageServer1;   // 0x00B43CC8
 
 cIGZFramework *RZGetFramework();  // 0x008793EC
 
@@ -102,91 +98,9 @@ class cISC4RenderProperties; class cISCLua; class cISCStringDetokenizer; class c
 class SC4NewCitySpecification; class SC4Preferences; struct SC4VideoPreferences;
 template <typename T> class cRZAutoRefCount;
 
-// Field offsets in the cISC4App-override functions are relative to the cISC4App subobject
-// (full object + 0xC); the compiler adjusts them: AT is written in that frame.
-#define AT(T, off) (*(T *)((char *)this + 0xC + (off)))
-#define OB(T, off) (*(T *)((char *)this + (off)))
-#define mAppName AT(cRZString, 0x58)
-#define mAppDir AT(cRZString, 0x6C)
-#define mCDAppDir AT(cRZString, 0x80)
-#define mPluginDir AT(cRZString, 0xBC)
-#define mCDPluginDir AT(cRZString, 0xD0)
-#define mSkuDir AT(cRZString, 0xF8)
-#define mUserDataDir AT(cRZString, 0x10C)
-#define mUserPluginDir AT(cRZString, 0x120)
-#define mRegionsDir AT(cRZString, 0x134)
-#define mMySimDir AT(cRZString, 0x148)
-#define mAlbumDir AT(cRZString, 0x15C)
-#define mHTTPCacheDir AT(cRZString, 0x170)
-#define mTempDir AT(cRZString, 0x184)
-#define mExceptionDir AT(cRZString, 0x198)
-#define mTestScriptDir AT(cRZString, 0x1AC)
 
 // cSC4App: bases cIGZMessageTarget (+0, vtable 0xA86C2C), cIGZMessageTarget2 (+4), cIGZWinMessageTarget (+8),
 // cISC4App (+0xC, 0xA86AF0), cGZApp (+0x10).
-class cSC4App : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZWinMessageTarget, public cISC4App, public cGZAppBase
-{
-public:
-	char data[0x700];
-	virtual void GetAppName(cIGZString &szNameOut);
-	virtual void GetAppDirectory(cIGZString &szPathOut);
-	virtual void GetCDAppDirectory(cIGZString &szPathOut);
-	virtual void GetPluginDirectory(cIGZString &szPathOut);
-	virtual void GetCDPluginDirectory(cIGZString &szPathOut);
-	virtual void GetSkuSpecificDirectory(cIGZString &szPathOut);
-	virtual void GetUserDataDirectory(cIGZString &szPathOut);
-	virtual void GetUserPluginDirectory(cIGZString &szPathOut);
-	virtual void GetRegionsDirectory(cIGZString &szPathOut);
-	virtual void GetMySimDirectory(cIGZString &szPathOut);
-	virtual void GetAlbumDirectory(cIGZString &szPathOut);
-	virtual void GetHTTPCacheDirectory(cIGZString &szPathOut);
-	virtual void GetTempDirectory(cIGZString &szPathOut);
-	virtual void GetExceptionReportsDirectory(cIGZString &szPathOut);
-	virtual void GetTestScriptDirectory(cIGZString &szPathOut);
-	virtual void GetAppIniFileName(cIGZString &szPathOut);
-	virtual void GetAppPreferencesFileName(cIGZString &szPathOut);
-	virtual bool GetDebugFunctionalityEnabled(void);
-	virtual void SetDebugFunctionalityEnabled(bool b);
-	virtual bool GetPopupDialogsEnabled(void);
-	virtual void SetPopupDialogsEnabled(bool b);
-	virtual SC4Preferences *GetPreferences(void);
-	virtual SC4NewCitySpecification *GetNewCitySpecification(void);
-	virtual void *GetDebugConsole(void);
-	virtual cIGZGimexFactory *GetGimexFactory(void);
-	virtual cISCStringDetokenizer *GetStringDetokenizer(void);
-	virtual cISLWinLocationSaver *GetWinLocationSaver(void);
-	virtual cRZString *GetExceptionReportsDirectory2(void) const;
-	virtual cRZString *GetExceptionReportsDirectory3(void) const;
-	virtual void *GetGlyphTextureManager(void);
-	virtual void *GetTutorialRegistry(void);
-	virtual bool IsRunFirstTimeAfterInstall(void);
-	virtual cISC4RenderProperties *GetRenderProperties(void);
-	virtual cISCLua *GetLuaInterpreter(void);
-	virtual cISC4Region *GetRegion(void);
-	virtual void EnableFullGamePauseOnAppFocusLoss(bool bEnable);
-	void PostCityMessage(cISC4City *city, uint32_t type, uint32_t d1, uint32_t d2, bool post);
-	void PostSC4AppMessage(uint32_t type, bool post);
-	virtual void RunMessageServerPump(uint32_t dwMinMessages, uint32_t dwMaxMessages, uint32_t dwMaxTime);
-	virtual void RunMessageServer2Pump(uint32_t dwMinMessages, uint32_t dwMaxMessages, uint32_t dwMaxTime);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual void ApplyVideoPreferences(const SC4VideoPreferences &sPreferences);
-	virtual void GetAutoVideoPreferences(SC4VideoPreferences &pPreferencesOut);
-	virtual void GetDataDirectory(cIGZString &szPathOut, int32_t index);
-	virtual void GetCDDataDirectory(cIGZString &szPathOut, int32_t index);
-	virtual void GetAppPreferencesFilePath(cIGZString &szPathOut);
-	virtual bool RegisterShutdownCallbackFunction(bool (*pfCallback)(void *), void *pUnknown);
-	virtual bool UnregisterShutdownCallbackFunction(bool (*pfCallback)(void *), void *pUnknown);
-	virtual bool DoMessage(cGZMessage &msg);
-	virtual bool WindowSetup();
-	virtual bool WindowShutdown();
-	virtual void ReadPreferences();
-	virtual bool ReadCommandLine();
-	virtual void SetupWinCtrlMgr();
-	virtual void P9();
-	virtual void SetupFontSet();
-	virtual void FullGamePause(bool b);
-	virtual void GainLoseFocus(bool b);
-};
 #pragma code_seg(".text$00449DC0")
 void cSC4App::GetAppName(cIGZString &szNameOut) { szNameOut.FromChar(mAppName.c_str()); }
 #pragma code_seg(".text$00449DE0")
@@ -217,48 +131,47 @@ void cSC4App::GetUserDataDirectory(cIGZString &szPathOut) { szPathOut.FromChar(m
 	}
 
 struct SC4PreferencesStub { char pad[0x4A4]; bool mFullPause; };
-class cISC4NationSlot8 { public: virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual cISC4Region *Slot8(); };
 
 #pragma code_seg(".text$00449320")
 void cSC4App::EnableFullGamePauseOnAppFocusLoss(bool bEnable)
 {
-	((SC4PreferencesStub *)AT(SC4Preferences *, 0x3A4))->mFullPause = bEnable;
-	AT(bool, 0x5C4) = bEnable;
+	((SC4PreferencesStub *)mPreferences)->mFullPause = bEnable;
+	mFullPauseEnabled = bEnable;
 }
 #pragma code_seg(".text$004494A0")
-SC4Preferences *cSC4App::GetPreferences(void) { return AT(SC4Preferences *, 0x3A4); }
+SC4Preferences *cSC4App::GetPreferences(void) { return mPreferences; }
 #pragma code_seg(".text$004494B0")
-SC4NewCitySpecification *cSC4App::GetNewCitySpecification(void) { return (SC4NewCitySpecification *)&AT(char, 0x3A8); }
+SC4NewCitySpecification *cSC4App::GetNewCitySpecification(void) { return (SC4NewCitySpecification *)&mNewCitySpecification[0]; }
 #pragma code_seg(".text$004494C0")
-bool cSC4App::GetDebugFunctionalityEnabled(void) { return AT(bool, 0x644); }
+bool cSC4App::GetDebugFunctionalityEnabled(void) { return mDebugFunctionalityEnabled; }
 #pragma code_seg(".text$004494D0")
-void cSC4App::SetDebugFunctionalityEnabled(bool b) { AT(bool, 0x644) = b; }
+void cSC4App::SetDebugFunctionalityEnabled(bool b) { mDebugFunctionalityEnabled = b; }
 #pragma code_seg(".text$004494E0")
-bool cSC4App::GetPopupDialogsEnabled(void) { return AT(bool, 0x645); }
+bool cSC4App::GetPopupDialogsEnabled(void) { return mPopupDialogsEnabled; }
 #pragma code_seg(".text$004494F0")
-void cSC4App::SetPopupDialogsEnabled(bool b) { AT(bool, 0x645) = b; }
+void cSC4App::SetPopupDialogsEnabled(bool b) { mPopupDialogsEnabled = b; }
 #pragma code_seg(".text$0044B4A0")
-cISC4Region *cSC4App::GetRegion(void) { return AT(cISC4NationSlot8 *, 0x48)->Slot8(); }
+cISC4Region *cSC4App::GetRegion(void) { return mNation->GetActiveRegion(); }
 #pragma code_seg(".text$0044B4B0")
-void *cSC4App::GetDebugConsole(void) { return AT(void *, 0x5B0); }
+void *cSC4App::GetDebugConsole(void) { return mDebugConsole; }
 #pragma code_seg(".text$0044B4C0")
-cIGZGimexFactory *cSC4App::GetGimexFactory(void) { return AT(cIGZGimexFactory *, 0x5B4); }
+cIGZGimexFactory *cSC4App::GetGimexFactory(void) { return mGimexFactory; }
 #pragma code_seg(".text$0044B4D0")
-cISCStringDetokenizer *cSC4App::GetStringDetokenizer(void) { return AT(cISCStringDetokenizer *, 0x5B8); }
+cISCStringDetokenizer *cSC4App::GetStringDetokenizer(void) { return mStringDetokenizer; }
 #pragma code_seg(".text$0044B4E0")
-cISLWinLocationSaver *cSC4App::GetWinLocationSaver(void) { return AT(cISLWinLocationSaver *, 0x5BC); }
+cISLWinLocationSaver *cSC4App::GetWinLocationSaver(void) { return mWinLocationSaver; }
 #pragma code_seg(".text$0044B4F0")
-cRZString *cSC4App::GetExceptionReportsDirectory2(void) const { return (cRZString *)&AT(char, 0x1DC); }
+cRZString *cSC4App::GetExceptionReportsDirectory2(void) const { return const_cast<cRZString *>(&mCrashReporter.name0); }
 #pragma code_seg(".text$0044B500")
-void *cSC4App::GetGlyphTextureManager(void) { return AT(void *, 0x654); }
+void *cSC4App::GetGlyphTextureManager(void) { return mGlyphTextureManager; }
 #pragma code_seg(".text$0044B510")
-void *cSC4App::GetTutorialRegistry(void) { return (void *)&AT(char, 0x1C0); }
+void *cSC4App::GetTutorialRegistry(void) { return (void *)&mTutorialRegistry[0]; }
 #pragma code_seg(".text$0044B520")
-bool cSC4App::IsRunFirstTimeAfterInstall(void) { return AT(bool, 0x65C); }
+bool cSC4App::IsRunFirstTimeAfterInstall(void) { return mRunFirstTimeAfterInstall; }
 #pragma code_seg(".text$0044B660")
-cISC4RenderProperties *cSC4App::GetRenderProperties(void) { return AT(cISC4RenderProperties *, 0x624); }
+cISC4RenderProperties *cSC4App::GetRenderProperties(void) { return mRenderProperties; }
 #pragma code_seg(".text$0044B670")
-cISCLua *cSC4App::GetLuaInterpreter(void) { return AT(cISCLua *, 0x658); }
+cISCLua *cSC4App::GetLuaInterpreter(void) { return mLuaInterpreter; }
 SUBDIR(00449EA0, GetUserPluginDirectory, mUserPluginDir, "Plugins", 7)
 SUBDIR(00449F00, GetRegionsDirectory, mRegionsDir, "Regions", 7)
 SUBDIR(00449F60, GetMySimDirectory, mMySimDir, "MySim", 5)
@@ -347,16 +260,16 @@ void cSC4App::PostSC4AppMessage(uint32_t type, bool post)
 #pragma code_seg(".text$004499F0")
 void cSC4App::RunMessageServerPump(uint32_t dwMinMessages, uint32_t dwMaxMessages, uint32_t dwMaxTime)
 {
-	cIGZMessageServer1 *server = gMessageServer1;
+	cIGZMessageServer *server = gMessageServer1;
 	if (server)
 	{
 		cRZTimer timer(4);
 		timer.Start();
 		for (uint32_t i = 0; i < dwMaxMessages; i++)
 		{
-			if (!server->HasMessages())
+			if (!server->GetMessageQueueSize())
 				break;
-			server->Process(0);
+			server->OnTick(0);
 			if (i > dwMinMessages && timer.GetElapsedTime() > dwMaxTime)
 				break;
 		}
@@ -366,16 +279,16 @@ void cSC4App::RunMessageServerPump(uint32_t dwMinMessages, uint32_t dwMaxMessage
 #pragma code_seg(".text$00449A70")
 void cSC4App::RunMessageServer2Pump(uint32_t dwMinMessages, uint32_t dwMaxMessages, uint32_t dwMaxTime)
 {
-	cIGZMessageServer1 *server = (cIGZMessageServer1 *)gMessageServer;
+	cIGZMessageServer *server = (cIGZMessageServer *)gMessageServer;
 	if (server)
 	{
 		cRZTimer timer(4);
 		timer.Start();
 		for (uint32_t i = 0; i < dwMaxMessages; i++)
 		{
-			if (!server->HasMessages())
+			if (!server->GetMessageQueueSize())
 				break;
-			server->Process(0);
+			server->OnTick(0);
 			if (i > dwMinMessages && timer.GetElapsedTime() > dwMaxTime)
 				break;
 		}
@@ -400,18 +313,18 @@ public:
 #pragma code_seg(".text$0044A1C0")
 void cSC4App::ApplyVideoPreferences(const SC4VideoPreferences &p)
 {
-	AT(cIPrefStore *, 0x628)->Set(0, p.b1);
-	AT(cIPrefStore *, 0x628)->Set(1, p.b2);
-	AT(cIPrefStore *, 0x628)->Set(2, p.b3);
-	AT(cIPrefStore *, 0x628)->Set(3, p.b4);
-	AT(cIPrefStore *, 0x628)->Set(6, p.b7);
-	AT(cIPrefStore *, 0x628)->Set(4, p.b5);
-	AT(cIPrefStore *, 0x628)->Set(5, p.b6);
-	AT(cIPrefStore *, 0x628)->Set(8, p.b9);
-	AT(cIPrefStore *, 0x628)->Set(7, p.b8);
-	AT(cIPrefStore *, 0x628)->Set(9, p.bA);
-	AT(cIPrefStore *, 0x628)->Set(10, p.bC);
-	AT(cIPrefStore *, 0x628)->Set(15, p.b1C);
+	mPropertySystem->Set(0, p.b1);
+	mPropertySystem->Set(1, p.b2);
+	mPropertySystem->Set(2, p.b3);
+	mPropertySystem->Set(3, p.b4);
+	mPropertySystem->Set(6, p.b7);
+	mPropertySystem->Set(4, p.b5);
+	mPropertySystem->Set(5, p.b6);
+	mPropertySystem->Set(8, p.b9);
+	mPropertySystem->Set(7, p.b8);
+	mPropertySystem->Set(9, p.bA);
+	mPropertySystem->Set(10, p.bC);
+	mPropertySystem->Set(15, p.b1C);
 	cMessageServer2Ptr server;
 	if (server)
 	{
@@ -427,20 +340,20 @@ void cSC4App::ApplyVideoPreferences(const SC4VideoPreferences &p)
 #pragma code_seg(".text$0044A330")
 void cSC4App::GetAutoVideoPreferences(SC4VideoPreferences &p)
 {
-	p.b1 = (uint8_t)AT(cIPrefStore *, 0x628)->Get(0);
-	p.b2 = (uint8_t)AT(cIPrefStore *, 0x628)->Get(1);
-	p.b3 = (uint8_t)AT(cIPrefStore *, 0x628)->Get(2);
-	p.b4 = (uint8_t)AT(cIPrefStore *, 0x628)->Get(3);
-	p.b7 = (uint8_t)AT(cIPrefStore *, 0x628)->Get(6);
-	p.b5 = (uint8_t)AT(cIPrefStore *, 0x628)->Get(4);
-	p.b6 = (uint8_t)AT(cIPrefStore *, 0x628)->Get(5);
-	p.b9 = (uint8_t)AT(cIPrefStore *, 0x628)->Get(8);
-	p.b8 = (uint8_t)AT(cIPrefStore *, 0x628)->Get(7);
-	p.bA = (uint8_t)AT(cIPrefStore *, 0x628)->Get(9);
-	p.bC = (uint8_t)AT(cIPrefStore *, 0x628)->Get(10);
+	p.b1 = (uint8_t)mPropertySystem->Get(0);
+	p.b2 = (uint8_t)mPropertySystem->Get(1);
+	p.b3 = (uint8_t)mPropertySystem->Get(2);
+	p.b4 = (uint8_t)mPropertySystem->Get(3);
+	p.b7 = (uint8_t)mPropertySystem->Get(6);
+	p.b5 = (uint8_t)mPropertySystem->Get(4);
+	p.b6 = (uint8_t)mPropertySystem->Get(5);
+	p.b9 = (uint8_t)mPropertySystem->Get(8);
+	p.b8 = (uint8_t)mPropertySystem->Get(7);
+	p.bA = (uint8_t)mPropertySystem->Get(9);
+	p.bC = (uint8_t)mPropertySystem->Get(10);
 	p.bB = 1;
-	p.b1C = (uint8_t)AT(cIPrefStore *, 0x628)->Get(15);
-	switch (AT(cIPrefStore *, 0x628)->Get(11))
+	p.b1C = (uint8_t)mPropertySystem->Get(15);
+	switch (mPropertySystem->Get(11))
 	{
 	case 0:
 		p.width = 800;
@@ -459,7 +372,7 @@ void cSC4App::GetAutoVideoPreferences(SC4VideoPreferences &p)
 		p.height = 1200;
 		break;
 	}
-	switch (AT(cIPrefStore *, 0x628)->Get(12))
+	switch (mPropertySystem->Get(12))
 	{
 	case 0:
 		p.depth = 16;
@@ -481,7 +394,7 @@ cIService913D7A *RZGetService913D7A();   // 0x00913D7A
 #pragma code_seg(".text$0044BF90")
 void cSC4App::GetDataDirectory(cIGZString &szPathOut, int32_t index)
 {
-	szPathOut.FromChar(AT(cRZString, 0x94).c_str());
+	szPathOut.FromChar(mDataDir.c_str());
 	if (index >= 0)
 	{
 		cRZString language("English");
@@ -494,7 +407,7 @@ void cSC4App::GetDataDirectory(cIGZString &szPathOut, int32_t index)
 #pragma code_seg(".text$0044C010")
 void cSC4App::GetCDDataDirectory(cIGZString &szPathOut, int32_t index)
 {
-	szPathOut.FromChar(AT(cRZString, 0xA8).c_str());
+	szPathOut.FromChar(mCDDataDir.c_str());
 	if (index >= 0)
 	{
 		cRZString language("English");
@@ -509,16 +422,15 @@ void cSC4App::GetAppPreferencesFilePath(cIGZString &szPathOut)
 {
 	cRZString fileName;
 	GetAppPreferencesFileName(fileName);
-	szPathOut.FromChar(AT(cRZString, 0x10C).data(), AT(cRZString, 0x10C).size());
+	szPathOut.FromChar(mUserDataDir.data(), mUserDataDir.size());
 	szPathOut.Append(fileName.data(), fileName.size());
 }
 
-struct ShutdownCallbackData { bool (*callback)(void *); void *data; };
 #pragma code_seg(".text$0044C130")
 bool cSC4App::RegisterShutdownCallbackFunction(bool (*pfCallback)(void *), void *pUnknown)
 {
 	ShutdownCallbackData d = { pfCallback, pUnknown };
-	AT(std::list<ShutdownCallbackData>, 0x5C0).push_back(d);
+	mShutdownCallbacks.push_back(d);
 	return true;
 }
 inline bool operator==(const ShutdownCallbackData &a, const ShutdownCallbackData &b) { return a.callback == b.callback && a.data == b.data; }
@@ -527,7 +439,7 @@ inline bool operator==(const ShutdownCallbackData &a, const ShutdownCallbackData
 bool cSC4App::UnregisterShutdownCallbackFunction(bool (*pfCallback)(void *), void *pUnknown)
 {
 	ShutdownCallbackData d = { pfCallback, pUnknown };
-	std::list<ShutdownCallbackData> &callbacks = AT(std::list<ShutdownCallbackData>, 0x5C0);
+	std::list<ShutdownCallbackData> &callbacks = mShutdownCallbacks;
 	std::list<ShutdownCallbackData>::iterator it = std::find(callbacks.begin(), callbacks.end(), d);
 	if (it != callbacks.end())
 	{
@@ -536,50 +448,45 @@ bool cSC4App::UnregisterShutdownCallbackFunction(bool (*pfCallback)(void *), voi
 	}
 	return false;
 }
-class cIAppWindowHostFull : public cIGZUnknown
+
+class cWinSC4App : public cGZWin
 {
 public:
-	virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12(); virtual void S13();
-	virtual void AddChild(void *w);        // +0x38
-	virtual void S15();
-	virtual void RemoveChild(void *w);     // +0x40
-	virtual void S17(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30(); virtual void S31(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37(); virtual void S38(); virtual void S39(); virtual void S40(); virtual void S41(); virtual void S42(); virtual void S43(); virtual void S44(); virtual void S45(); virtual void S46(); virtual void S47(); virtual void S48(); virtual void S49(); virtual void S50(); virtual void S51(); virtual void S52(); virtual void S53(); virtual void S54(); virtual void S55(); virtual void S56(); virtual void S57(); virtual void S58(); virtual void S59(); virtual void S60(); virtual void S61(); virtual void S62(); virtual void S63(); virtual void S64(); virtual void S65(); virtual void S66(); virtual void S67(); virtual void S68();
-	virtual void Show();                   // +0x114
+	cWinSC4App(cSC4App *app);   // 0x004E0EE0
+	char unknown_0xD8[0x158 - 0xD8];
 };
-
-class cAppWindowObj { public: cAppWindowObj(cSC4App *app); char data[0x158]; };   // ctor 0x004E0EE0
 void __cdecl FUN_005F91C0(bool a, int b, int c, int d, int e);
 
 #pragma code_seg(".text$00449420")
 bool cSC4App::WindowSetup()
 {
-	if (!OB(cAppWindowObj *, 0x50))
+	if (!mAppWindow)
 	{
-		OB(cAppWindowObj *, 0x50) = new cAppWindowObj(this);
-		OB(cIAppWindowHostFull *, 0x4C)->AddChild(OB(cAppWindowObj *, 0x50));
+		mAppWindow = new cWinSC4App(this);
+		mMainWindow->ChildAdd(mAppWindow);
 	}
-	OB(cIAppWindowHostFull *, 0x4C)->Show();
+	mMainWindow->ShowWindow();
 	return true;
 }
 
 #pragma code_seg(".text$00449470")
 bool cSC4App::WindowShutdown()
 {
-	if (OB(cAppWindowObj *, 0x50))
+	if (mAppWindow)
 	{
-		OB(cIAppWindowHostFull *, 0x4C)->RemoveChild(OB(cAppWindowObj *, 0x50));
-		OB(cAppWindowObj *, 0x50) = 0;
+		mMainWindow->ChildDelete(mAppWindow);
+		mAppWindow = 0;
 	}
-	OB(cIAppWindowHostFull *, 0x4C) = 0;
+	mMainWindow = 0;
 	return true;
 }
 
 #pragma code_seg(".text$00449380")
 void cSC4App::FullGamePause(bool b)
 {
-	if (OB(bool, 0x5D1) != b)
+	if (mFlag5D1 != b)
 	{
-		OB(bool, 0x5D1) = b;
+		mFlag5D1 = b;
 		FUN_005F91C0(b, 1, 1, 1, 1);
 	}
 }

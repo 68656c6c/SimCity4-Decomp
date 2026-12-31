@@ -4,67 +4,34 @@
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
 #include "cISC4VisualEffect.h"
+#include "cS3DTransform.h"
 
 // Vector, matrix and transform text as in the matched 0x005EE800. The vector constructor fills from the start value, as in the
 // matched constructor of this class (0x00470BC0); here cl drops the stores.
 extern const float DAT_00b21640_00470CA0;                      // start value of the vectors
 // codegen-only: __forceinline on the two constructors and the two SetRotation members, as in the matched 0x0061E8A0; each
 // was compiled as a plain member in this file, and the result is then not exact.
-struct cS3DMatrix3_00470CA0
+__forceinline void SetRotation(cS3DMatrix3 &matrix, float angleX, float angleY, float angleZ)
 {
-	cS3DVector3 rows[3];
-	__forceinline cS3DMatrix3_00470CA0() {}
-	void SetColumn_00470CA0(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-	void SetIdentity()
-	{
-		SetColumn_00470CA0(0, cS3DVector3(1.0f, 0.0f, 0.0f));
-		SetColumn_00470CA0(1, cS3DVector3(0.0f, 1.0f, 0.0f));
-		SetColumn_00470CA0(2, cS3DVector3(0.0f, 0.0f, 1.0f));
-	}
-	__forceinline void SetRotation(float angleX, float angleY, float angleZ)
-	{
-		float cosX = cosf(angleX);
-		float sinX = sinf(angleX);
-		float cosY = cosf(angleY);
-		float sinY = sinf(angleY);
-		float cosZ = cosf(angleZ);
-		float sinZ = sinf(angleZ);
-		float sinYcosX = sinY * cosX;
-		float sinYsinX = sinY * sinX;
-		rows[0].Set(cosZ * cosY, -(sinZ * cosY), sinY);
-		rows[1].Set(sinYsinX * cosZ + sinZ * cosX, cosZ * cosX - sinYsinX * sinZ, -(cosY * sinX));
-		rows[2].Set(sinZ * sinX - sinYcosX * cosZ, sinYcosX * sinZ + cosZ * sinX, cosY * cosX);
-	}
-};
-struct cS3DTransform
-{
-	uint8_t changeCount;
-	uint8_t changeFlags;                                    // +0x01: 1 position, 4 rotation
-	cS3DMatrix3_00470CA0 rotation;                                   // +0x04
-	cS3DVector3 position;                                   // +0x28
-	float scale;                                            // +0x34
+	float cosX = cosf(angleX);
+	float sinX = sinf(angleX);
+	float cosY = cosf(angleY);
+	float sinY = sinf(angleY);
+	float cosZ = cosf(angleZ);
+	float sinZ = sinf(angleZ);
+	float sinYcosX = sinY * cosX;
+	float sinYsinX = sinY * sinX;
+	matrix.rows[0].Set(cosZ * cosY, -(sinZ * cosY), sinY);
+	matrix.rows[1].Set(sinYsinX * cosZ + sinZ * cosX, cosZ * cosX - sinYsinX * sinZ, -(cosY * sinX));
+	matrix.rows[2].Set(sinZ * sinX - sinYcosX * cosZ, sinYcosX * sinZ + cosZ * sinX, cosY * cosX);
+}
 
-	__forceinline cS3DTransform()
-	{
-		rotation.SetIdentity();
-		scale = 1.0f;
-		position.Set(0.0f, 0.0f, 0.0f);
-		changeFlags = 0;
-		changeCount = 0;
-	}
-	__forceinline void SetRotation(float angleX, float angleY, float angleZ)
-	{
-		rotation.SetRotation(angleX, angleY, angleZ);
-		changeFlags |= 4;
-		++changeCount;
-	}
-	void SetPosition(const cS3DVector3 &newPosition)
-	{
-		position = newPosition;
-		changeFlags |= 1;
-		++changeCount;
-	}
-};
+__forceinline void SetRotation(cS3DTransform &transform, float angleX, float angleY, float angleZ)
+{
+	SetRotation(transform.rotation, angleX, angleY, angleZ);
+	transform.changeFlags |= cS3DTransform::kRotated;
+	++transform.changeCount;
+}
 
 class cSC4Flame_00470CA0
 {
@@ -86,7 +53,7 @@ void cSC4Flame_00470CA0::UpdateEffectTransform()
 	if (mEffect)
 	{
 		cS3DTransform transform;
-		transform.SetRotation(0.0f, mOrientation * 90.0f, 0.0f);
+		SetRotation(transform, 0.0f, mOrientation * 90.0f, 0.0f);
 		transform.SetPosition(mPosition);
 		mEffect->SetEffectTransform(transform);
 	}

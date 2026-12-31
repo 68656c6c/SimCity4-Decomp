@@ -1,6 +1,7 @@
-struct cIGZWinProc { char DoWinMsg(int a, int b, int c, int d, int e); };
+
+#include "cIGZWinProc.h"
 #pragma code_seg(".text$0041D4C0")
-char cIGZWinProc::DoWinMsg(int, int, int, int, int)
+bool cIGZWinProc::DoWinMsg(cIGZWin *, uint32_t, uint32_t, uint32_t, uint32_t)
 {
     return 0;
 }

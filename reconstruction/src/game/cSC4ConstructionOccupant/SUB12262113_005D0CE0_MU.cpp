@@ -6,6 +6,9 @@
 #include "cIGZMessageTarget2.h"
 #include "cISC43DRender.h"
 #include "cISC4ConstructionOccupant.h"
+#include "cISC4City.h"
+#include "cISC4AutomataManager.h"
+#include "cISC4Automaton.h"
 
 void RZGameFree_005D0CE0(void *block);   // 0x005E5620
 
@@ -48,78 +51,9 @@ public:
 };
 cSC4Timer_005D0CE0 *GetTimer_005D0CE0();   // 0x00602600
 
-class cISC4Effect_005D0CE0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);   // 0x00
-	virtual uint32_t AddRef();                                  // 0x04
-	virtual uint32_t Release();                                 // 0x08
-};
 
-class cISC4EffectsManager_005D0CE0
-{
-public:
-	virtual void vfn_0x00_005D0CE0();
-	virtual void vfn_0x04_005D0CE0();
-	virtual void vfn_0x08_005D0CE0();
-	virtual void vfn_0x0c_005D0CE0();
-	virtual void vfn_0x10_005D0CE0();
-	virtual void vfn_0x14_005D0CE0();
-	virtual void vfn_0x18_005D0CE0();
-	virtual void vfn_0x1c_005D0CE0();
-	virtual void StopEffect(cISC4Effect_005D0CE0 *effect, int hard);   // 0x20
-};
 
-class cISC4City_005D0CE0
-{
-public:
-	virtual void vfn_0x00_005D0CE0();
-	virtual void vfn_0x04_005D0CE0();
-	virtual void vfn_0x08_005D0CE0();
-	virtual void vfn_0x0c_005D0CE0();
-	virtual void vfn_0x10_005D0CE0();
-	virtual void vfn_0x14_005D0CE0();
-	virtual void vfn_0x18_005D0CE0();
-	virtual void vfn_0x1c_005D0CE0();
-	virtual void vfn_0x20_005D0CE0();
-	virtual void vfn_0x24_005D0CE0();
-	virtual void vfn_0x28_005D0CE0();
-	virtual void vfn_0x2c_005D0CE0();
-	virtual void vfn_0x30_005D0CE0();
-	virtual void vfn_0x34_005D0CE0();
-	virtual void vfn_0x38_005D0CE0();
-	virtual void vfn_0x3c_005D0CE0();
-	virtual void vfn_0x40_005D0CE0();
-	virtual void vfn_0x44_005D0CE0();
-	virtual void vfn_0x48_005D0CE0();
-	virtual void vfn_0x4c_005D0CE0();
-	virtual void vfn_0x50_005D0CE0();
-	virtual void vfn_0x54_005D0CE0();
-	virtual void vfn_0x58_005D0CE0();
-	virtual void vfn_0x5c_005D0CE0();
-	virtual void vfn_0x60_005D0CE0();
-	virtual void vfn_0x64_005D0CE0();
-	virtual void vfn_0x68_005D0CE0();
-	virtual void vfn_0x6c_005D0CE0();
-	virtual void vfn_0x70_005D0CE0();
-	virtual void vfn_0x74_005D0CE0();
-	virtual void vfn_0x78_005D0CE0();
-	virtual void vfn_0x7c_005D0CE0();
-	virtual void vfn_0x80_005D0CE0();
-	virtual void vfn_0x84_005D0CE0();
-	virtual void vfn_0x88_005D0CE0();
-	virtual void vfn_0x8c_005D0CE0();
-	virtual void vfn_0x90_005D0CE0();
-	virtual void vfn_0x94_005D0CE0();
-	virtual void vfn_0x98_005D0CE0();
-	virtual void vfn_0x9c_005D0CE0();
-	virtual void vfn_0xa0_005D0CE0();
-	virtual void vfn_0xa4_005D0CE0();
-	virtual void vfn_0xa8_005D0CE0();
-	virtual void vfn_0xac_005D0CE0();
-	virtual cISC4EffectsManager_005D0CE0 *GetPedestrianManager();   // 0xb0
-};
-extern cISC4City_005D0CE0 *DAT_00b43cec_005D0CE0;
+extern cISC4City *DAT_00b43cec_005D0CE0;
 
 class cSharedTexture_005D0CE0
 {
@@ -131,7 +65,7 @@ struct ScaffoldEffect_005D0CE0
 {
 	bool started;
 	bool attached;
-	cISC4Effect_005D0CE0 *effect;
+	cISC4Automaton *effect;
 };
 
 // TODO(layout): includes the model instance base of the integrated constructor 0x005D00F0
@@ -156,8 +90,8 @@ public:
 	void SetVisibility_005D0CE0(uint32_t id, int value);   // 0x005CBD20
 
 private:
-	cRZAutoRefCount<cISC4Effect_005D0CE0> object_0x68;
-	cRZAutoRefCount<cISC4Effect_005D0CE0> object_0x6c;
+	cRZAutoRefCount<cISC4Automaton> object_0x68;
+	cRZAutoRefCount<cISC4Automaton> object_0x6c;
 	char pad_0x70[0xdc - 0x70];
 	void *vertices[6];                                       // 0xdc
 	void *planks;                                            // 0xf4
@@ -252,11 +186,11 @@ bool cSC4ConstructionOccupant_005D0CE0::Shutdown()
 		}
 		if (!effects.empty())
 		{
-			cISC4EffectsManager_005D0CE0 *manager = DAT_00b43cec_005D0CE0->GetPedestrianManager();
+			cISC4AutomataManager *manager = DAT_00b43cec_005D0CE0->GetPedestrianManager();
 			for (std::list<ScaffoldEffect_005D0CE0>::iterator it = effects.begin(), last = effects.end(); it != last; ++it)
 			{
 				if (manager)
-					manager->StopEffect(it->effect, 0);
+					manager->RemoveAutomaton(it->effect, 0);
 				it->effect->Release();
 			}
 			effects.clear();

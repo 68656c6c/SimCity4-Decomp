@@ -35,7 +35,7 @@ R ??_7cIGZUnknown@@6B@
 R ??1?$allocator@D@_STL@@QAE@XZ
 R ?size@?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QBEIXZ
 R ??4?$cRZAutoRefCount@VcSC4StringSpecificationOccupantFilter_005C8830@@@@QAEAAV0@PAVcSC4StringSpecificationOccupantFilter_005C8830@@@Z
-R ?AsPPVoid@?$cRZAutoRefCount@VcIGZPersistDBSegment_005C8830@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZPersistDBSegment@@@@QAEPAPAXXZ
 R ?_M_throw_out_of_range@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
 R ??_C@_0N@GOPDCEEB@basic_string?$AA@
 R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z

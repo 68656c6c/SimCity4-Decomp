@@ -24,6 +24,7 @@ namespace std
 #include <vector>
 #include "cIGZExceptionBase.h"
 #include "cS3DMatrix3.h"
+#include "cS3DTransform.h"
 
 namespace nSCRes
 {
@@ -54,53 +55,6 @@ inline float UnsetValue()
 	unset.bits = DAT_00b22cc0.bits;
 	return unset.value;
 }
-
-struct cS3DTransform
-{
-	enum { kTranslated = 1, kScaled = 2, kRotated = 4 };
-
-	unsigned char changeCount;     // +0x00
-	unsigned char changeFlags;     // +0x01
-	cS3DMatrix3 rotation;          // +0x04
-	cS3DVector3 position;          // +0x28
-	float scale;                   // +0x34
-
-	// codegen-only: __forceinline here and on Reset() because plain inline leaves each of them a call in this function;
-	// the original expands both (asm 0x0059D481, 0x0059D4F9)
-	__forceinline cS3DTransform() : changeCount(0), changeFlags(0), scale(1.0f) { rotation.SetIdentity(); position.Set(0.0f, 0.0f, 0.0f); }
-	__forceinline void Reset()
-	{
-		if (changeFlags)
-		{
-			rotation.SetIdentity();
-			scale = 1.0f;
-			position.Set(0.0f, 0.0f, 0.0f);
-			changeFlags = 0;
-			++changeCount;
-		}
-	}
-	void SetRotation(const cS3DMatrix3 &newRotation)
-	{
-		rotation = newRotation;
-		changeFlags |= kRotated;
-		++changeCount;
-	}
-	void SetPosition(const cS3DVector3 &newPosition)
-	{
-		position = newPosition;
-		changeFlags |= kTranslated;
-		++changeCount;
-	}
-	void SetScale(float newScale)
-	{
-		scale = newScale;
-		if (newScale == 1.0f)
-			changeFlags &= ~kScaled;
-		else
-			changeFlags |= kScaled;
-		++changeCount;
-	}
-};
 
 class cISC4Effect
 {
@@ -197,7 +151,7 @@ void __stdcall StartTestEffect(ArgumentList &args, cEffectsTest *test)
 		transform.SetPosition(position);
 		transform.SetScale(sourceScale);
 		effect->SetSourceTransform(transform);
-		transform.Reset();
+		transform.Reset();   // the original expands it and the constructor (0x0059D481, 0x0059D4F9)
 		transform.SetPosition(translation);
 		transform.SetScale(scale);
 		effect->SetTransform(transform);

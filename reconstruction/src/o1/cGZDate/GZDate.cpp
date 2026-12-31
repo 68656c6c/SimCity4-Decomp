@@ -3,85 +3,17 @@
 // Class layouts and the cIGZDate method order follow Scion; methods Scion's
 // sources reproduce exactly are linked from Scion and only declared here.
 #include "gzcom.h"
-#include "cRZDate.h"
-#include "cIGZDate.h"
+#include "cGZDate.h"
 #include "cRZTime.h"
 
 extern "C" int __cdecl _strnicmp(const char *a, const char *b, unsigned int n);
 
 class cRZString;
 class cIGZString;
-class cGZDate;
 
 extern const uint8_t kDaysInMonth[13];      // index 1..12
 extern const uint32_t kFirstDayOfMonth[13]; // day of year before the 1st, index 1..12
 extern const char *gMonthAbbr[12];
-
-class cGZDate : public cRZDate, public cIGZDate
-{
-public:
-	cGZDate();
-	cGZDate(const cIGZDate &d);
-	cGZDate(const cGZDate &d);
-	cGZDate(const cRZDate &d);
-	cGZDate(uint32_t month, uint32_t day, uint32_t year);
-	cGZDate(uint32_t dateCode);
-	virtual ~cGZDate() {}
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void Set(uint32_t day, uint32_t year);
-	virtual void Set(uint32_t month, uint32_t day, uint32_t year);
-	virtual void Set(const cRZTime &time);
-	virtual void Set(uint32_t dateCode);
-	virtual void Set(const char *monthAbbr, uint32_t day, uint32_t year);
-	virtual void Copy(const cIGZDate &src);
-	virtual void Clone(cIGZDate **out);
-	virtual bool Between(const cIGZDate &lower, const cIGZDate &upper) const;
-	virtual int CompareTo(const cIGZDate &other) const;
-	virtual uint32_t WeekDay() const;
-	virtual uint32_t Year() const;
-	virtual uint32_t DayOfYear() const;
-	virtual uint32_t DayOfMonth() const;
-	virtual uint32_t FirstDayOfMonth() const;
-	virtual uint32_t FirstDayOfMonth(uint32_t month) const;
-	virtual uint32_t Hash() const;
-	virtual bool IsValid() const;
-	virtual int Leap() const;
-	virtual void MaxDate(const cIGZDate &other, cIGZDate &result) const;
-	virtual void MinDate(const cIGZDate &other, cIGZDate &result) const;
-	virtual uint32_t Month() const;
-	virtual void Previous(uint32_t dayOfWeek, cIGZDate &result) const;
-	virtual uint32_t YearLastTwoDigits() const;
-	virtual uint32_t DayNumber() const;
-	virtual bool operator<(const cIGZDate &other) const;
-	virtual bool operator<=(const cIGZDate &other) const;
-	virtual bool operator>(const cIGZDate &other) const;
-	virtual bool operator>=(const cIGZDate &other) const;
-	virtual bool operator==(const cIGZDate &other) const;
-	virtual bool operator!=(const cIGZDate &other) const;
-	virtual int32_t operator-(const cIGZDate &other) const;
-	virtual int32_t operator+(const cIGZDate &other) const;
-	virtual int32_t operator-(int32_t days) const;
-	virtual int32_t operator+(int32_t days) const;
-	virtual cIGZDate &operator++();
-	virtual cIGZDate &operator--();
-	virtual cIGZDate &operator+=(int32_t days);
-	virtual cIGZDate &operator-=(int32_t days);
-	virtual void DateString(cIGZString &out, uint32_t format) const;
-	virtual bool DayWithinMonth(uint32_t month, uint32_t day, uint32_t year);
-	virtual uint32_t DaysInYear(uint32_t year);
-	virtual uint32_t Jday(uint32_t month, uint32_t day, uint32_t year);
-	virtual int LeapYear(uint32_t year);
-
-	virtual cGZDate operator++(int);
-	virtual cGZDate operator--(int);
-
-protected:
-	uint32_t refCount;
-};
 
 // ---------------------------------------------------------------------------
 // cRZDate
@@ -305,6 +237,8 @@ int cGZDate::LeapYear(uint32_t year)
 {
 	return cRZDate::LeapYear(year);
 }
+
+inline cGZDate::~cGZDate() {}
 
 #pragma code_seg(".text$00912DFA")
 cGZDate::cGZDate(const cIGZDate &d) : cRZDate(d), refCount(0)

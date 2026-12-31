@@ -5,45 +5,9 @@
 #include "cISC4EffectsManager.h"
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
+#include "cS3DTransform.h"
 
 extern const float DAT_00b4e2d4_007D1E40;                     // the default component of a vector
-
-struct cS3DTransform_007D1E40                                 // laid out as in the integrated 0x005D00F0
-{
-	enum { kHasPosition = 1, kHasScale = 2 };
-
-	uint8_t changeCount;
-	uint8_t changeFlags;
-	cS3DMatrix3 rotation;                            // +0x04
-	cS3DVector3 position;                              // +0x28
-	float scale;                                     // +0x34
-
-	// codegen-only: __forceinline as in the integrated 0x005D00F0, plain inline leaves a call
-	__forceinline cS3DTransform_007D1E40()
-	{
-		rotation.SetIdentity();
-		scale = 1.0f;
-		position.Set(0.0f, 0.0f, 0.0f);
-		changeFlags = 0;
-		changeCount = 0;
-	}
-	void SetPosition(const cS3DVector3 &newPosition)
-	{
-		position = newPosition;
-		changeFlags |= kHasPosition;
-		changeCount++;
-	}
-	// codegen-only: __forceinline because plain inline leaves a call; the original expands both uses
-	__forceinline void SetScale(float newScale)
-	{
-		scale = newScale;
-		if (newScale == 1.0f)
-			changeFlags &= ~kHasScale;
-		else
-			changeFlags |= kHasScale;
-		changeCount++;
-	}
-};
 
 class cIEffect_007D1E40 : public cIGZUnknown
 {
@@ -53,7 +17,7 @@ public:
 	virtual void vfn_0x14_007D1E40() = 0;
 	virtual void vfn_0x18_007D1E40() = 0;
 	virtual void vfn_0x1c_007D1E40() = 0;
-	virtual void SetTransform(const cS3DTransform_007D1E40 &transform) = 0;   // +0x20
+	virtual void SetTransform(const cS3DTransform &transform) = 0;   // +0x20
 };
 extern cISC4LotManager *DAT_00b43d08_007D1E40;
 extern cISC4EffectsManager *DAT_00b43d1c_007D1E40;
@@ -93,7 +57,7 @@ void cOccupantEffects_007D1E40::ShowEffect(uint32_t occupantId, float scale, con
 			cRZAutoRefCount<cIEffect_007D1E40> &effect = it->second.effect;
 			if (effect)
 			{
-				cS3DTransform_007D1E40 transform;
+				cS3DTransform transform;
 				transform.SetPosition(position);
 				transform.SetScale(scale * 2.0f);
 				effect->SetTransform(transform);
@@ -103,7 +67,7 @@ void cOccupantEffects_007D1E40::ShowEffect(uint32_t occupantId, float scale, con
 	}
 	else
 	{
-		cS3DTransform_007D1E40 transform;
+		cS3DTransform transform;
 		cIEffect_007D1E40 *effect;
 		if (DAT_00b43d1c_007D1E40->CreateVisualEffect(effectName, reinterpret_cast<cISC4VisualEffect **>(&effect)))
 		{

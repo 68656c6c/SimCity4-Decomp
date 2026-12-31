@@ -3,6 +3,7 @@
 #include <math.h>
 #pragma intrinsic(sin, cos, sqrt, fabs, acos)
 #include "cS3DMatrix3.h"
+#include "cS3DTransform.h"
 
 extern const float DAT_00b098f4_004FFD80;    // 1.0f
 
@@ -19,23 +20,6 @@ inline void SetLength(cS3DVector3 &v, float length)
 	}
 }
 
-struct cS3DTransform_004FFD80
-{
-	unsigned char changeCount, changeFlags;
-	cS3DMatrix3 rotation;    // +0x04
-	cS3DVector3 position;    // +0x28
-	float scale;             // +0x34
-	cS3DTransform_004FFD80()
-	{
-		rotation.rows[0][0] = 1.0f; rotation.rows[1][0] = 0.0f; rotation.rows[2][0] = 0.0f;
-		rotation.rows[0][1] = 0.0f; rotation.rows[1][1] = 1.0f; rotation.rows[2][1] = 0.0f;
-		rotation.rows[0][2] = 0.0f; rotation.rows[1][2] = 0.0f; rotation.rows[2][2] = 1.0f;
-		scale = 1.0f;
-		position.x = 0.0f; position.y = 0.0f; position.z = 0.0f;
-		changeFlags = 0;
-		changeCount = 0;
-	}
-};
 struct tFlightControls_004FFD80 { cS3DVector3 a, b; };
 
 class cSC4Airplane_004FFD80
@@ -45,7 +29,7 @@ public:
 
 private:
 	void CalculateForces_004FFD80(cS3DVector3 *force, cS3DVector3 *velocity, cS3DVector3 *heading_004FFD80, tFlightControls_004FFD80 *controls);   // 0x004FE850
-	void Move_004FFD80(cS3DVector3 *velocity, cS3DVector3 *heading_004FFD80, tFlightControls_004FFD80 *controls, cS3DTransform_004FFD80 *transform, float elapsed);   // 0x004FE050
+	void Move_004FFD80(cS3DVector3 *velocity, cS3DVector3 *heading_004FFD80, tFlightControls_004FFD80 *controls, cS3DTransform *transform, float elapsed);   // 0x004FE050
 
 	char pad_0x000[0x24c];
 	float mass;                  // +0x24c
@@ -89,7 +73,7 @@ float cSC4Airplane_004FFD80::GetSteadyTurnRate()
 		else if (newSpeed > maxSpeed)
 			SetLength(newVelocity, maxSpeed);
 		cS3DVector3 oldHeading = heading_004FFD80;
-		cS3DTransform_004FFD80 transform;
+		cS3DTransform transform;
 		Move_004FFD80(&velocity, &heading_004FFD80, &controls, &transform, 0.1f);
 		float dot = oldHeading.Dot(heading_004FFD80);
 		float cosine;

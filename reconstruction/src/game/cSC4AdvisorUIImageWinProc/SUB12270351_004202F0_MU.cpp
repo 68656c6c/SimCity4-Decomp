@@ -5,31 +5,24 @@
 #pragma intrinsic(sin, cos)
 #include "cS3DMatrix3.h"
 #include "cIGZWinMgr.h"
+#include "cS3DTransform.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_004202F0(n) virtual void vfn_0x##n();
 #define SLOT4_004202F0(n) SLOT_004202F0(n##0) SLOT_004202F0(n##4) SLOT_004202F0(n##8) SLOT_004202F0(n##c)
 
-struct cS3DTransform_004202F0
+__forceinline void RotateY(cS3DTransform &self, float angle)
 {
-	unsigned char serial;     // +0x0, change counter
-	unsigned char flags;      // +0x1: 1 = moved, 2 = scaled, 4 = rotated
-	cS3DMatrix3 rotation;         // +0x4
-	cS3DVector3 position;    // +0x28
-	float scale;              // +0x34
-	// codegen-only: forced (tested: as a plain inline function cl calls it)
-	__forceinline void RotateY(float angle)
-	{
 		float c = (float)cos(angle);
 		float s = (float)sin(angle);
-		cS3DVector3 side = rotation.GetColumn(0);
-		cS3DVector3 front = rotation.GetColumn(2);
-		rotation.SetColumn(0, side * c - front * s);
-		rotation.SetColumn(2, side * s + front * c);
-		flags |= 4;
-		serial++;
+		cS3DVector3 side = self.rotation.GetColumn(0);
+		cS3DVector3 front = self.rotation.GetColumn(2);
+		self.rotation.SetColumn(0, side * c - front * s);
+		self.rotation.SetColumn(2, side * s + front * c);
+		self.changeFlags |= cS3DTransform::kRotated;
+		self.changeCount++;
 	}
-};
+
 class cS3DCamera_004202F0
 {
 public:
@@ -41,7 +34,7 @@ public:
 	void SetIdentity();                                 // 0x648F00
 	bool SetOrtho(float left, float right, float bottom, float top, float zNear, float zFar);   // 0x7FF2E0
 	const float (*GetProjectionMatrix())[4];            // 0x7FFEF0
-	cS3DTransform_004202F0 *GetTransform();                      // 0x7FF0E0
+	cS3DTransform *GetTransform();                      // 0x7FF0E0
 	char pad_0x04[0x1a4];
 };
 class cIGZWin;
@@ -92,8 +85,8 @@ bool cSC4AdvisorUIImageWinProc_004202F0::Init(cIGZWin *imageWindow)
 		for (int column = 0; column < 4; ++column)
 			for (int row = 0; row < 4; ++row)
 				*dest++ = matrix[row][column];
-		cS3DTransform_004202F0 *transform = camera->GetTransform();
-		transform->RotateY(3.14159265358979f);
+		cS3DTransform *transform = camera->GetTransform();
+		RotateY(*transform, 3.14159265358979f);
 	}
 	return true;
 }

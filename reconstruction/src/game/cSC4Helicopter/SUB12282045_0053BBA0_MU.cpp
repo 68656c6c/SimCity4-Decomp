@@ -8,6 +8,7 @@
 #include "cISC4TrafficSimulator.h"
 #pragma intrinsic(sqrt, fabs)
 #include "cCellRect.h"
+#include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -15,28 +16,21 @@
 #define V16 V4 V4 V4 V4
 extern float gVectorZero_0053BBA0;          // 0x00B22898
 extern const float gVectorOne_0053BBA0;     // 0x00B09B34 (1.0f)
-struct cS3DVector3_0053BBA0
-{
-	float x, y, z;
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
-	cS3DVector3_0053BBA0() : x(gVectorZero_0053BBA0), y(gVectorZero_0053BBA0), z(gVectorZero_0053BBA0) {}
-	cS3DVector3_0053BBA0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_0053BBA0(const cS3DVector3_0053BBA0 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_0053BBA0 &operator=(const cS3DVector3_0053BBA0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	// __forceinline where cl would otherwise call the function
-	__forceinline cS3DVector3_0053BBA0 operator/(float s) const { return *this * (gVectorOne_0053BBA0 / s); }
-	cS3DVector3_0053BBA0 operator*(float s) const { return cS3DVector3_0053BBA0(x * s, y * s, z * s); }
-	cS3DVector3_0053BBA0 operator-(const cS3DVector3_0053BBA0 &o) const { return cS3DVector3_0053BBA0(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3_0053BBA0 &operator+=(const cS3DVector3_0053BBA0 &o) { x += o.x; y += o.y; z += o.z; return *this; }
-	bool operator==(const cS3DVector3_0053BBA0 &o) const { return fabs(x - o.x) < 0.0001f && fabs(y - o.y) < 0.0001f && fabs(z - o.z) < 0.0001f; }
-	cS3DVector3_0053BBA0 &operator/=(float divisor) { float inverse = gVectorOne_0053BBA0 / divisor; x *= inverse; y *= inverse; z *= inverse; return *this; }
-	__forceinline void Normalize() { *this /= Length(); }
-	__forceinline float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-};
-extern const cS3DVector3_0053BBA0 gNoTarget_0053BBA0;                // 0x00B09B64
+__forceinline cS3DVector3 operator/(const cS3DVector3 &vector, float s)
+{ return vector * (gVectorOne_0053BBA0 / s); }
+
+__forceinline bool operator==(const cS3DVector3 &vector, const cS3DVector3 &o)
+{ return fabs(vector.x - o.x) < 0.0001f && fabs(vector.y - o.y) < 0.0001f && fabs(vector.z - o.z) < 0.0001f; }
+
+__forceinline cS3DVector3 & operator/=(cS3DVector3 &vector, float divisor)
+{ float inverse = gVectorOne_0053BBA0 / divisor; vector.x *= inverse; vector.y *= inverse; vector.z *= inverse; return vector; }
+
+__forceinline void Normalize(cS3DVector3 &vector)
+{ vector /= vector.Length(); }
+
+extern const cS3DVector3 gNoTarget_0053BBA0;                // 0x00B09B64
 extern float gLiftTime_0053BBA0;                            // 0x00B21C84
-typedef std::list<cS3DVector3_0053BBA0> TargetList_0053BBA0;
+typedef std::list<cS3DVector3> TargetList_0053BBA0;
 extern TargetList_0053BBA0 gTargets_0053BBA0;                        // 0x00B2289C, the places that a helicopter already flies to
 
 // Visits the cells of a rectangle in random order.
@@ -114,16 +108,17 @@ extern cISC4CrimeSimulator *gCrimeSimulator_0053BBA0;                   // 0x00B
 struct cAutomaton_0053BBA0
 {
 	V4 V1 V1 V1
-	virtual void GetPosition(cS3DVector3_0053BBA0 *position);     // +0x1c
+	virtual void GetPosition(cS3DVector3 *position);     // +0x1c
 	V4 V1 V1 V1
-	virtual void GetOrientation(cS3DVector3_0053BBA0 *direction);   // +0x3c
+	virtual void GetOrientation(cS3DVector3 *direction);   // +0x3c
 	V16 V1 V1
 	virtual float GetCurrentSpeed();                            // +0x88
 	V16 V4 V4
 	virtual int GetBehavior();                               // +0xec
 };
 struct tAutomataState_0053BBA0 { char pad_0x00[0x28]; cAutomaton_0053BBA0 *target; };
-struct FlightPose_0053BBA0 { char pad_0x00[0x18]; cS3DVector3_0053BBA0 velocity; };
+struct FlightPose_0053BBA0 { char pad_0x00[0x18]; cS3DVector3 velocity; 	FlightPose_0053BBA0() : velocity(gVectorZero_0053BBA0) {}
+};
 struct FlightBody_0053BBA0
 {
 	void *parameters;              // +0x00
@@ -152,11 +147,11 @@ public:
 
 	void AI_PursueGoal(float dt);
 	void AI_Reset();                                                     // 0x00534E20
-	void AI_AimSpotlight(const cS3DVector3_0053BBA0 &target, float dt);           // 0x005372F0
-	void AI_FollowVector(const cS3DVector3_0053BBA0 &toGoal, float time, float dt);   // 0x005368B0
+	void AI_AimSpotlight(const cS3DVector3 &target, float dt);           // 0x005372F0
+	void AI_FollowVector(const cS3DVector3 &toGoal, float time, float dt);   // 0x005368B0
 	void AI_ControlLift(float dt);                                       // 0x00537130
 	void AI_ControlHover(float height, float dt);                        // 0x005353C0
-	float GetGroundHeight(const cS3DVector3_0053BBA0 &position);                  // 0x004FB0B0
+	float GetGroundHeight(const cS3DVector3 &position);                  // 0x004FB0B0
 	void RespondToCrimeScene();                                          // 0x00535760
 	void AI_MaintainXZ(float dt);                                        // 0x00535180
 	void AI_ControlReset(float dt);                                      // 0x00534F70
@@ -171,10 +166,10 @@ public:
 	}
 
 	char pad_0x04[0x40 - 0x04];
-	cS3DVector3_0053BBA0 mPosition;         // +0x40
-	cS3DVector3_0053BBA0 mTarget;           // +0x4c
+	cS3DVector3 mPosition;         // +0x40
+	cS3DVector3 mTarget;           // +0x4c
 	char pad_0x58[0x1f0 - 0x58];
-	cS3DVector3_0053BBA0 mHome;             // +0x1f0
+	cS3DVector3 mHome;             // +0x1f0
 	char pad_0x1fc[0x220 - 0x1fc];
 	bool mSpotlightOn;             // +0x220
 	char pad_0x221[0x254 - 0x221];
@@ -193,16 +188,16 @@ void cSC4Helicopter_0053BBA0::AI_PursueGoal(float dt)
 		cAutomaton_0053BBA0 *leader = goal->target;
 		if (leader && leader->GetBehavior() == 0x10)
 		{
-			cS3DVector3_0053BBA0 target;
+			cS3DVector3 target(gVectorZero_0053BBA0);
 			goal->target->GetPosition(&target);
-			cS3DVector3_0053BBA0 direction;
+			cS3DVector3 direction(gVectorZero_0053BBA0);
 			goal->target->GetOrientation(&direction);
 			target += direction * (dt * (goal->target->GetCurrentSpeed() * 1000.0f));
-			cS3DVector3_0053BBA0 toTarget = target - mPosition;
+			cS3DVector3 toTarget = target - mPosition;
 			toTarget.y = 0.0f;
-			cS3DVector3_0053BBA0 forward = toTarget;
+			cS3DVector3 forward = toTarget;
 			float distance = forward.Length();
-			forward.Normalize();
+			Normalize(forward);
 			AI_Reset();
 			mSpotlightOn = true;
 			AI_AimSpotlight(target, dt);
@@ -315,7 +310,7 @@ void cSC4Helicopter_0053BBA0::AI_PursueGoal(float dt)
 		SetDispatchState(5);
 		AI_Reset();
 		mSpotlightOn = true;
-		cS3DVector3_0053BBA0 target(mTarget);
+		cS3DVector3 target(mTarget);
 		target.y = GetGroundHeight(target);
 		AI_AimSpotlight(target, dt);
 		if (FindState(0x36))
@@ -329,7 +324,7 @@ void cSC4Helicopter_0053BBA0::AI_PursueGoal(float dt)
 		SetDispatchState(3);
 		AI_Reset();
 		mSpotlightOn = false;
-		cS3DVector3_0053BBA0 toTarget = mTarget - mPosition;
+		cS3DVector3 toTarget = mTarget - mPosition;
 		toTarget.y = 0.0f;
 		if (toTarget.Length() > 4.0f)
 			AI_FollowVector(toTarget, 10.0f, dt);
@@ -358,7 +353,7 @@ void cSC4Helicopter_0053BBA0::AI_PursueGoal(float dt)
 		}
 		AI_Reset();
 		mSpotlightOn = false;
-		cS3DVector3_0053BBA0 toHome = mHome - mPosition;
+		cS3DVector3 toHome = mHome - mPosition;
 		float distance = toHome.Length();
 		toHome.y = 0.0f;
 		float distanceXZ = toHome.Length();
@@ -377,4 +372,4 @@ void cSC4Helicopter_0053BBA0::AI_PursueGoal(float dt)
 	}
 }
 #pragma code_seg()
-// @place 005357F0 ??$find@U?$_List_iterator@UcS3DVector3_0053BBA0@@U?$_Nonconst_traits@UcS3DVector3_0053BBA0@@@_STL@@@_STL@@UcS3DVector3_0053BBA0@@@_STL@@YA?AU?$_List_iterator@UcS3DVector3_0053BBA0@@U?$_Nonconst_traits@UcS3DVector3_0053BBA0@@@_STL@@@0@U10@0ABUcS3DVector3_0053BBA0@@@Z
+// @place 005357F0 ??$find@U?$_List_iterator@UcS3DVector3@@U?$_Nonconst_traits@UcS3DVector3@@@_STL@@@_STL@@UcS3DVector3@@@_STL@@YA?AU?$_List_iterator@UcS3DVector3@@U?$_Nonconst_traits@UcS3DVector3@@@_STL@@@0@U10@0ABUcS3DVector3@@@Z

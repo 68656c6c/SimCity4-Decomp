@@ -15,6 +15,7 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZMessage2.h"
 #include "cIGZMessageTarget2.h"
+#include "cRZCrashReporter.h"
 
 class cRZMessage2Standard : public cIGZMessage2
 {
@@ -60,38 +61,6 @@ extern HMODULE gRZModule;                 // 0x00B62944
 extern FARPROC gRZMiniDumpWriteDump;      // 0x00B6298C (member +0x44 of gRZDbgHelp)
 extern bool gRZDbgHelpReady;              // 0x00B62939
 extern cRZDbgHelp gRZDbgHelp;             // 0x00B62948
-
-class cRZCrashSub
-{
-public:
-	~cRZCrashSub();   // 0x00472DC0
-	uint8_t data[0xB4];
-};
-
-class cRZCrashReporter
-{
-public:
-	~cRZCrashReporter();
-	void SetOption(uint32_t index, bool value);
-	bool SetHooked(bool hooked);
-	void WriteMiniDump(EXCEPTION_POINTERS *exception);
-	LONG HandleException(EXCEPTION_POINTERS *exception);   // 0x00920415
-	void Notify(uint32_t type);
-	void RemoveTarget(cIGZMessageTarget2 *target);
-	void AddTarget(cIGZMessageTarget2 *target);
-	static LONG WINAPI UnhandledFilter(EXCEPTION_POINTERS *exception);
-
-	cRZString name0;             // +0x00
-	cRZString name1;             // +0x14
-	cRZString name2;             // +0x28
-	cRZString name3;             // +0x3C
-	cRZString dumpFileName;      // +0x50
-	cRZCrashSub sub;             // +0x64
-	bool options[8];             // +0x118
-	bool hooked;                 // +0x120
-	std::list<cRZAutoRefCount<cIGZMessageTarget2> > targets;   // +0x124
-	LPTOP_LEVEL_EXCEPTION_FILTER previousFilter;                // +0x128
-};
 
 extern cRZCrashReporter *gRZCrashReporter;   // 0x00B62940
 

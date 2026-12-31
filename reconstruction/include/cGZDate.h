@@ -13,7 +13,7 @@ public:
 	cGZDate(const cRZDate &d);
 	cGZDate(uint32_t month, uint32_t day, uint32_t year);
 	cGZDate(uint32_t dateCode);
-	virtual ~cGZDate() {}
+	virtual ~cGZDate();
 
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
@@ -63,8 +63,8 @@ public:
 	virtual uint32_t Jday(uint32_t month, uint32_t day, uint32_t year);
 	virtual int LeapYear(uint32_t year);
 
-	cGZDate operator++(int);
-	cGZDate operator--(int);
+	virtual cGZDate operator++(int);
+	virtual cGZDate operator--(int);
 
 protected:
 	uint32_t refCount;

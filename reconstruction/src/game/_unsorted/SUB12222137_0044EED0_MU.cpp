@@ -10,17 +10,10 @@
 #include "cIGZCmdLine.h"
 #include "cIGZFramework.h"
 #include "cIGZMessageTarget.h"
+#include "cRZCrashReporter.h"
 
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
-class cRZCrashReporter_0044EED0
-{
-public:
-	bool SetHooked(bool hooked);                 // 0x0091DF5C
-	void SetOption(uint32_t index, bool value);  // 0x0091DEFE
-private:
-	char pad_0x000[0x130];
-};
 class cISC4DrawOptions_0044EED0 : public cIGZUnknown
 {
 public:
@@ -75,8 +68,8 @@ private:
 	char pad_0x0B4[0x118 - 0xB4];
 	cRZString mUserDirectory;           // +0x118
 	char pad_0x12C[0x1E8 - 0x12C];
-	cRZCrashReporter_0044EED0 mCrashReporter;    // +0x1E8
-	char pad_0x318[0x3B0 - 0x318];
+	cRZCrashReporter mCrashReporter;    // +0x1E8
+	char pad_0x314[0x3B0 - 0x314];
 	cSC4Preferences_0044EED0 *mpPreferences;     // +0x3B0
 	char pad_0x3B4[0x630 - 0x3B4];
 	cISC4DrawOptions_0044EED0 *mpDrawOptions;    // +0x630

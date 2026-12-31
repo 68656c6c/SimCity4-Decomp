@@ -10,6 +10,7 @@ class cISC4Advice;
 class cISC4AdviceSubject;
 class cISC4Advisor;
 class cISCLua;
+class cRZRandom;
 template <class T> class cRZAutoRefCount;
 
 class cISC4AdvisorSystem : public cIGZUnknown
@@ -21,7 +22,7 @@ public:
 	virtual bool RemoveAdvisor(int32_t dwAdvisorID) = 0;
 	virtual cISC4Advisor *GetAdvisor(int32_t dwAdvisorID) = 0;
 	virtual std::map<int32_t, cRZAutoRefCount<cISC4Advisor> > &GetAdvisors() = 0;
-	virtual void *GetRandom() = 0;
+	virtual cRZRandom *GetRandom() = 0;
 	virtual cISCLua *GetScriptingContext() = 0;   // slot 10
 	virtual bool DoLink(const cIGZString &szUnknown) = 0;
 	virtual bool SetGlobalValue(const char *pszTuningVar, double dValue) = 0;   // slot 13

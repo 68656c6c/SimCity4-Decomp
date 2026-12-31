@@ -1,5 +1,5 @@
 // flags: o1
-// File-backed record reader (inferred name f104FileRd; "tFileRd" in older notes):
+// File-backed record reader (inferred name cGZDBSDFRecord; "tFileRd" in older notes):
 // a cGZPersistDBSerialRecord at +4 behind a file-record interface at +0, two
 // embedded cRZFile objects (+0x48 reader, +0xC8 temp file) and a state dword
 // at +0x148. Constructor 0x00979985, destructor 0x00979761, scalar deleting
@@ -26,225 +26,8 @@
 #include "cIGZOStream.h"
 #include "cRZIStream.h"
 #include "cRZOStream.h"
-
-class cIGZPersistDBRecord : public cIGZUnknown
-{
-public:
-	virtual cGZPersistResourceKey GetKey() = 0;
-	virtual int32_t GetAccessFlags() = 0;
-	virtual bool Close() = 0;
-	virtual bool GetFieldVoid(void *data, uint32_t length) = 0;
-	virtual bool SetFieldVoid(void const *data, uint32_t length) = 0;
-	virtual uint32_t GetSize() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition() = 0;
-	virtual bool SeekAbsolute(uint32_t position) = 0;
-	virtual bool SeekRelative(int32_t offset) = 0;
-};
-
-class cGZPersistDBRecord : public cIGZPersistDBRecord
-{
-public:
-	cGZPersistDBRecord(cGZPersistResourceKey const &key, cIGZPersistDBSegment *segment);   // 0x00975C77
-	cGZPersistDBRecord(cIGZPersistDBSegment *segment);   // 0x00976192
-	virtual ~cGZPersistDBRecord();                      // 0x0097598D
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual cGZPersistResourceKey GetKey();
-	virtual int32_t GetAccessFlags();
-	virtual bool Close();
-
-	virtual void SetKey(cGZPersistResourceKey const &key);
-	virtual void SetAccessFlags(int32_t flags);
-
-protected:
-	uint16_t refCount;
-	uint16_t accessFlags;
-	cGZPersistResourceKey key;
-	cIGZPersistDBSegment *segment;
-};
-
-class cIGZPersistDBSerialRecord : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBRecord *AsIGZPersistDBRecord() = 0;
-
-	virtual bool GetFieldUint8(uint8_t &value) = 0;
-	virtual bool GetFieldUint8(uint8_t *array, uint32_t length) = 0;
-	virtual bool GetFieldSint8(int8_t &value) = 0;
-	virtual bool GetFieldSint8(int8_t *array, uint32_t length) = 0;
-	virtual bool GetFieldUint16(uint16_t &value) = 0;
-	virtual bool GetFieldUint16(uint16_t *array, uint32_t length) = 0;
-	virtual bool GetFieldSint16(int16_t &value) = 0;
-	virtual bool GetFieldSint16(int16_t *array, uint32_t length) = 0;
-	virtual bool GetFieldUint32(uint32_t &value) = 0;
-	virtual bool GetFieldUint32(uint32_t *array, uint32_t length) = 0;
-	virtual bool GetFieldSint32(int32_t &value) = 0;
-	virtual bool GetFieldSint32(int32_t *array, uint32_t length) = 0;
-	virtual bool GetFieldUint64(uint64_t &value) = 0;
-	virtual bool GetFieldUint64(uint64_t *array, uint32_t length) = 0;
-	virtual bool GetFieldSint64(int64_t &value) = 0;
-	virtual bool GetFieldSint64(int64_t *array, uint32_t length) = 0;
-	virtual bool GetFieldFloat32(float &value) = 0;
-	virtual bool GetFieldFloat32(float *array, uint32_t length) = 0;
-	virtual bool GetFieldFloat64(double &value) = 0;
-	virtual bool GetFieldFloat64(double *array, uint32_t length) = 0;
-	virtual bool GetFieldString(cIGZString &string) = 0;
-	virtual bool GetFieldResKey(cGZPersistResourceKey &key) = 0;
-	virtual bool GetFieldVariant(cIGZVariant **outPtr) = 0;
-	virtual bool GetFieldVoid(void *data, uint32_t length) = 0;
-
-	virtual bool SetFieldUint8(uint8_t value) = 0;
-	virtual bool SetFieldUint8(uint8_t const *array, uint32_t length) = 0;
-	virtual bool SetFieldSint8(int8_t value) = 0;
-	virtual bool SetFieldSint8(int8_t const *array, uint32_t length) = 0;
-	virtual bool SetFieldUint16(uint16_t value) = 0;
-	virtual bool SetFieldUint16(uint16_t const *array, uint32_t length) = 0;
-	virtual bool SetFieldSint16(int16_t value) = 0;
-	virtual bool SetFieldSint16(int16_t const *array, uint32_t length) = 0;
-	virtual bool SetFieldUint32(uint32_t value) = 0;
-	virtual bool SetFieldUint32(uint32_t const *array, uint32_t length) = 0;
-	virtual bool SetFieldSint32(int32_t value) = 0;
-	virtual bool SetFieldSint32(int32_t const *array, uint32_t length) = 0;
-	virtual bool SetFieldUint64(uint64_t value) = 0;
-	virtual bool SetFieldUint64(uint64_t const *array, uint32_t length) = 0;
-	virtual bool SetFieldSint64(int64_t value) = 0;
-	virtual bool SetFieldSint64(int64_t const *array, uint32_t length) = 0;
-	virtual bool SetFieldFloat32(float value) = 0;
-	virtual bool SetFieldFloat32(float const *array, uint32_t length) = 0;
-	virtual bool SetFieldFloat64(double value) = 0;
-	virtual bool SetFieldFloat64(double const *array, uint32_t length) = 0;
-	virtual bool SetFieldString(cIGZString const &string) = 0;
-	virtual bool SetFieldResKey(cGZPersistResourceKey const &key) = 0;
-	virtual bool SetFieldVariant(cIGZVariant const *variant) = 0;
-	virtual bool SetFieldVoid(void const *data, uint32_t length) = 0;
-
-	virtual uint32_t GetSize() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition() = 0;
-	virtual bool SeekAbsolute(uint32_t position) = 0;
-	virtual bool SeekRelative(int32_t offset) = 0;
-};
-
-class cGZPersistDBSerialRecord :
-	public cIGZPersistDBSerialRecord,
-	public cGZPersistDBRecord,
-	public cRZOStream,
-	public cRZIStream
-{
-public:
-	cGZPersistDBSerialRecord(cGZPersistResourceKey const &key, cIGZPersistDBSegment *segment, bool useLittleEndian);   // 0x00975CB5
-	cGZPersistDBSerialRecord(cIGZPersistDBSegment *segment, bool useLittleEndian);   // 0x009761C4
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual cIGZPersistDBRecord *AsIGZPersistDBRecord();
-	virtual bool SetRZCharStr(const char *str);   // 0x00976A6E (cRZOStream slot)
-	virtual bool SetGZStr(const cIGZString &str);     // 0x00975B6B
-	virtual bool SetVoid(const void *buffer, uint32_t size);   // 0x00975C10
-	virtual bool GetGZStr(cIGZString &out);           // 0x00975B9A
-	virtual bool Skip(uint32_t bytes);                // 0x00975C34
-	virtual bool GetError() const;                    // 0x0094A5EA
-	virtual bool GetVoid(void *buffer, uint32_t size);   // 0x00975C08
-
-	virtual bool GetFieldUint8(uint8_t &value);
-	virtual bool GetFieldUint8(uint8_t *array, uint32_t length);
-	virtual bool GetFieldSint8(int8_t &value);
-	virtual bool GetFieldSint8(int8_t *array, uint32_t length);
-	virtual bool GetFieldUint16(uint16_t &value);
-	virtual bool GetFieldUint16(uint16_t *array, uint32_t length);
-	virtual bool GetFieldSint16(int16_t &value);
-	virtual bool GetFieldSint16(int16_t *array, uint32_t length);
-	virtual bool GetFieldUint32(uint32_t &value);
-	virtual bool GetFieldUint32(uint32_t *array, uint32_t length);
-	virtual bool GetFieldSint32(int32_t &value);
-	virtual bool GetFieldSint32(int32_t *array, uint32_t length);
-	virtual bool GetFieldUint64(uint64_t &value);
-	virtual bool GetFieldUint64(uint64_t *array, uint32_t length);
-	virtual bool GetFieldSint64(int64_t &value);
-	virtual bool GetFieldSint64(int64_t *array, uint32_t length);
-	virtual bool GetFieldFloat32(float &value);
-	virtual bool GetFieldFloat32(float *array, uint32_t length);
-	virtual bool GetFieldFloat64(double &value);
-	virtual bool GetFieldFloat64(double *array, uint32_t length);
-	virtual bool GetFieldString(cIGZString &string);
-	virtual bool GetFieldResKey(cGZPersistResourceKey &key);
-	virtual bool GetFieldVariant(cIGZVariant **outPtr);
-	virtual bool GetFieldVoid(void *data, uint32_t length) = 0;
-
-	virtual bool SetFieldUint8(uint8_t value);
-	virtual bool SetFieldUint8(uint8_t const *array, uint32_t length);
-	virtual bool SetFieldSint8(int8_t value);
-	virtual bool SetFieldSint8(int8_t const *array, uint32_t length);
-	virtual bool SetFieldUint16(uint16_t value);
-	virtual bool SetFieldUint16(uint16_t const *array, uint32_t length);
-	virtual bool SetFieldSint16(int16_t value);
-	virtual bool SetFieldSint16(int16_t const *array, uint32_t length);
-	virtual bool SetFieldUint32(uint32_t value);
-	virtual bool SetFieldUint32(uint32_t const *array, uint32_t length);
-	virtual bool SetFieldSint32(int32_t value);
-	virtual bool SetFieldSint32(int32_t const *array, uint32_t length);
-	virtual bool SetFieldUint64(uint64_t value);
-	virtual bool SetFieldUint64(uint64_t const *array, uint32_t length);
-	virtual bool SetFieldSint64(int64_t value);
-	virtual bool SetFieldSint64(int64_t const *array, uint32_t length);
-	virtual bool SetFieldFloat32(float value);
-	virtual bool SetFieldFloat32(float const *array, uint32_t length);
-	virtual bool SetFieldFloat64(double value);
-	virtual bool SetFieldFloat64(double const *array, uint32_t length);
-	virtual bool SetFieldString(cIGZString const &string);
-	virtual bool SetFieldResKey(cGZPersistResourceKey const &key);
-	virtual bool SetFieldVariant(cIGZVariant const *variant);
-	virtual bool SetFieldVoid(void const *data, uint32_t length) = 0;
-
-protected:
-	bool useLittleEndian;   // +0x3C
-};
-
-// cRZFile stand-in (only its constructor and destructor are bound here)
-class f104File : public cIGZFile
-{
-public:
-	f104File();                     // 0x00918B96 (cRZFile default constructor)
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Open(uint32_t accessFlags, uint32_t createMode, uint32_t shareFlags);
-	virtual bool IsOpen() const;
-	virtual bool Close();
-	virtual uint32_t Position();
-	virtual uint32_t Length();
-	virtual bool SetLength(uint32_t length);
-	virtual uint32_t SeekToBegin();
-	virtual uint32_t SeekToEnd();
-	virtual uint32_t SeekToRelativePosition(int32_t offset);
-	virtual uint32_t SeekToPosition(int32_t position);
-	virtual uint32_t Seek(int32_t offset, int32_t mode);
-	virtual bool Read(void *data, uint32_t byteCount);
-	virtual bool ReadWithCount(void *data, uint32_t &byteCount);
-	virtual bool Write(const void *data, uint32_t byteCount);
-	virtual bool WriteWithCount(const void *data, uint32_t &byteCount);
-	virtual bool Flush();
-	virtual bool Remove();
-	virtual bool Rename(const cIGZString &newName);
-	virtual bool Exists();
-	virtual bool Copy(const cIGZString &srcName, bool overwrite);
-	virtual bool Copy(const cIGZFile &srcFile, bool overwrite);
-	virtual void GetPath(cIGZString &path) const;
-	virtual const cIGZString &GetPath() const;
-	virtual const char *GetPathCStr() const;
-	virtual void SetPath(const cIGZString &path);
-	virtual void SetPath(const char *path);
-	virtual bool GetOpenModes(uint32_t &accessFlags, uint32_t &createMode, uint32_t &shareFlags);
-	virtual void GetBuffering(uint32_t &readBufferSize, uint32_t &writeBufferSize);
-	virtual bool SetBuffering(uint32_t readBufferSize, uint32_t writeBufferSize);
-	virtual ~f104File();            // 0x00918C70
-	char data[0x7C];
-};
+#include "cGZPersistDBSerialRecord.h"
+#include "cGZDBSDFRecord.h"
 
 extern uint32_t gSeekModes[];   // 0x00AD8F84
 int __cdecl f104PathA(cRZString &path, cIGZString *dest, bool flag);   // 0x0091A93D
@@ -252,46 +35,8 @@ int __cdecl f104PathB(cRZString &path, cIGZString *dest);              // 0x0091
 
 // the file-record interface at +0 (vtable 0x00AD9270 in the reader); the
 
-class f104FileRd : public f104RdIface, public cGZPersistDBSerialRecord
-{
-public:
-	f104FileRd(cIGZPersistDBSegment *segment);   // 0x00979985
-	virtual ~f104FileRd();                        // 0x00979761
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);   // 0x0097948A
-	virtual uint32_t AddRef();                                   // 0x009794AC
-	virtual uint32_t Release();                                  // 0x009794B4
-	virtual uint32_t GetSize();                                  // 0x0097954B
-	virtual bool GetFieldVoid(void *data, uint32_t length);      // 0x0097956F
-	virtual bool SetFieldVoid(const void *data, uint32_t length);   // 0x0097959A
-	virtual uint32_t V06(uint32_t a, uint32_t b);                // 0x009795CC
-	virtual uint32_t V07(uint32_t a, uint32_t b);                // 0x009795FE
-	virtual bool V08(uint32_t *out);                             // 0x00979698
-	virtual bool V09(uint32_t a, uint32_t b);                    // 0x009796BC
-	virtual void Flush();                                        // 0x00979630
-	virtual bool V11(cIGZString **out);                                          // 0x0097A558
-	virtual bool V12(cIGZString **out);                                          // 0x0097A59C
-	virtual bool V13(cIGZString **out);                                          // 0x0097A616
-	virtual bool V14(const cGZPersistResourceKey *loc, const cIGZString *path, int mode);   // Open 0x0097A435
-	virtual bool V15();                                          // 0x009794BC
-	virtual bool V16();                                          // 0x009794FD
-
-	virtual bool SetSize(uint32_t size);                         // 0x0093878E (stub)
-	virtual cIGZPersistDBRecord *AsIGZPersistDBRecord();         // 0x009797CA
-	virtual bool GetRZCharStr(char *buffer, uint32_t size);      // 0x0093877E (stub)
-	virtual uint32_t GetPosition();                              // 0x0097955D (this = +4)
-	virtual bool SeekAbsolute(uint32_t position);                // 0x00979648
-	virtual bool SeekRelative(int32_t offset);                   // 0x00979670
-
-protected:
-	bool isOpen;         // +0x44
-	f104File reader;     // +0x48
-	f104File temp;       // +0xC8
-	uint32_t state;      // +0x148
-};
-
 #pragma code_seg(".text$0097948A")
-bool f104FileRd::QueryInterface(uint32_t iid, void **outPtr)
+bool cGZDBSDFRecord::QueryInterface(uint32_t iid, void **outPtr)
 {
 	if (iid != 0x856C8D04)
 		return cGZPersistDBSerialRecord::QueryInterface(iid, outPtr);
@@ -301,7 +46,7 @@ bool f104FileRd::QueryInterface(uint32_t iid, void **outPtr)
 }
 
 #pragma code_seg(".text$0097A558")
-bool f104FileRd::V11(cIGZString **out)
+bool cGZDBSDFRecord::V11(cIGZString **out)
 {
 	if (!isOpen)
 		return false;
@@ -314,7 +59,7 @@ bool f104FileRd::V11(cIGZString **out)
 }
 
 #pragma code_seg(".text$0097A59C")
-bool f104FileRd::V12(cIGZString **out)
+bool cGZDBSDFRecord::V12(cIGZString **out)
 {
 	if (!isOpen)
 		return false;
@@ -329,7 +74,7 @@ bool f104FileRd::V12(cIGZString **out)
 }
 
 #pragma code_seg(".text$0097A616")
-bool f104FileRd::V13(cIGZString **out)
+bool cGZDBSDFRecord::V13(cIGZString **out)
 {
 	if (!isOpen)
 		return false;
@@ -344,7 +89,7 @@ bool f104FileRd::V13(cIGZString **out)
 }
 
 #pragma code_seg(".text$009796BC")
-bool f104FileRd::V09(uint32_t offset, uint32_t whence)
+bool cGZDBSDFRecord::V09(uint32_t offset, uint32_t whence)
 {
 	if (!isOpen)
 		return false;
@@ -357,26 +102,26 @@ bool f104FileRd::V09(uint32_t offset, uint32_t whence)
 }
 
 #pragma code_seg(".text$009794AC")
-uint32_t f104FileRd::AddRef()
+uint32_t cGZDBSDFRecord::AddRef()
 {
 	return cGZPersistDBSerialRecord::AddRef();
 }
 
 #pragma code_seg(".text$009794B4")
-uint32_t f104FileRd::Release()
+uint32_t cGZDBSDFRecord::Release()
 {
 	return cGZPersistDBSerialRecord::Release();
 }
 
 #pragma code_seg(".text$00979761")
-f104FileRd::~f104FileRd()
+cGZDBSDFRecord::~cGZDBSDFRecord()
 {
 	if (reader.IsOpen() || temp.IsOpen())
 		V16();
 }
 
 #pragma code_seg(".text$00979985")
-f104FileRd::f104FileRd(cIGZPersistDBSegment *seg)
+cGZDBSDFRecord::cGZDBSDFRecord(cIGZPersistDBSegment *seg)
 	: cGZPersistDBSerialRecord(seg, true), isOpen(false), state(0)
 {
 }

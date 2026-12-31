@@ -16,6 +16,7 @@
 #include "cIGZMessageTarget.h"
 #include "cIGZMessageTarget2.h"
 #include "cIGZWinMessageTarget.h"
+#include "cIGZGraphicSystem2.h"
 
 #define SLOT(n) virtual void vfn_##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
@@ -85,19 +86,6 @@ class cIGZGDriver : public cIGZUnknown
 public:
 	SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7) SLOT4(0x8) SLOT4(0x9) SLOT4(0xa) SLOT4(0xb) SLOT4(0xc) SLOT4(0xd) SLOT4(0xe) SLOT4(0xf)
 	virtual void GetDriverInfo(sGDriverInfo_0044C320 &info) = 0;               // +0x100
-};
-class cIGZGraphicSystem2_0044C320 : public cIGZUnknown
-{
-public:
-	virtual cIGZGDriver *GetGDriver() = 0;        // +0x0c
-	virtual int GetGDriverCount() = 0;            // +0x10
-	virtual cIGZGDriver *GetGDriverAt(int index) = 0;   // +0x14
-	virtual void vfn_0x18();
-	virtual void SetGDriver(cIGZGDriver *driver) = 0; // +0x1c
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void SetDisplayAdjustment(bool enable, float amount) = 0;   // the name is a guess, +0x48
 };
 struct cGZDisplayMode_0044C320 { int width, height, depth; char pad_0x0c[0x10]; };
 class cIGZGraphicSystem : public cIGZUnknown
@@ -402,7 +390,7 @@ bool SetupTextureFonts_0044C320();                         // 0x00602290
 bool SetupFrameCounter_0044C320();                         // 0x00602540
 
 #pragma code_seg(".text$0044AC30")
-static void CheckGDriver_0044C320(cIGZGraphicSystem2_0044C320 *graphicSystem, SC4VideoPreferences_0044C320 &video)
+static void CheckGDriver_0044C320(cIGZGraphicSystem2 *graphicSystem, SC4VideoPreferences_0044C320 &video)
 {
 	if (graphicSystem)
 	{
@@ -419,7 +407,7 @@ static void CheckGDriver_0044C320(cIGZGraphicSystem2_0044C320 *graphicSystem, SC
 	}
 }
 #pragma code_seg(".text$004497E0")
-static void SelectSoftwareGDriver_0044C320(cIGZGraphicSystem2_0044C320 *graphicSystem)
+static void SelectSoftwareGDriver_0044C320(cIGZGraphicSystem2 *graphicSystem)
 {
 	if (graphicSystem)
 	{
@@ -432,7 +420,7 @@ static void SelectSoftwareGDriver_0044C320(cIGZGraphicSystem2_0044C320 *graphicS
 			cIGZGDriver *driver;
 			for (i = 0; i < count; i++)
 			{
-				driver = graphicSystem->GetGDriverAt(i);
+				driver = graphicSystem->GetGDriverByIndex(i);
 				driver->GetDriverInfo(info);
 				if (!info.hardware)
 					break;
@@ -457,7 +445,7 @@ bool cSC4App::Init()
 	cIGZCanvas *canvas = RZGetGraphicSystem()->GetCanvas();
 	cIGZCOM *com = GZCOM();
 	cIGZGraphicSystem *graphicSystem = RZGetGraphicSystem();
-	cIGZGraphicSystem2_0044C320 *graphicSystem2 = 0;
+	cIGZGraphicSystem2 *graphicSystem2 = 0;
 	cRZCmdLine_0044C320 commandLine(*framework->CommandLine());
 	if (!(gInstallKeyGuard_0044C320 & 1))
 	{
@@ -500,7 +488,7 @@ bool cSC4App::Init()
 			SelectSoftwareGDriver_0044C320(graphicSystem2);
 		ApplyVideoPreferences(preferences->video);
 		bool adjust = renderProperties->switches->adjustDisplay;
-		graphicSystem2->SetDisplayAdjustment(adjust, adjust ? renderProperties->settings->displayAdjustment : 0.0f);
+		graphicSystem2->SetForceNoTranslucency(adjust, adjust ? renderProperties->settings->displayAdjustment : 0.0f);
 		graphicSystem2->Release();
 		graphicSystem2 = 0;
 

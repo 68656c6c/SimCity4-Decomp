@@ -1,3 +1,4 @@
+#include "cSC4City.h"
 typedef unsigned int uint;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...);
@@ -144,27 +145,16 @@ void __fastcall FUN_007ff0f0(int arg1, int _edx, unsigned int arg2)
   return;
 }
 
-class cSC4City_007FF110
-{
-public:
-  void *GetIndustrialSimulator();
-  void *GetFloraSimulator();
-
-  char unknown_0x000[0x17c];
-  void *floraSimulator;
-  void *industrialSimulator;
-};
-
 #pragma code_seg(".text$007FF110")
-void *cSC4City_007FF110::GetIndustrialSimulator()
+cISC4IndustrialSimulator *cSC4City::GetIndustrialSimulator() const
 {
-  return industrialSimulator;
+  return mIndustrialSimulator;
 }
 
 #pragma code_seg(".text$007FF120")
-void *cSC4City_007FF110::GetFloraSimulator()
+cISC4FloraSimulator *cSC4City::GetFloraSimulator() const
 {
-  return floraSimulator;
+  return mFloraSimulator;
 }
 
 #pragma code_seg(".text$007FF230")

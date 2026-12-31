@@ -433,13 +433,13 @@ bool cGZWin::IsEnabled() const
 }
 
 #pragma code_seg(".text$0099BDE4")
-bool cGZWin::SetFocusSelf()
+cIGZWin *cGZWin::SetFocus()
 {
 	return winMgr->GZSetFocus(this);
 }
 
 #pragma code_seg(".text$0099BDF3")
-cIGZWin *cGZWin::GetFocusWindow()
+cIGZWin *cGZWin::GetFocus()
 {
 	return winMgr->GZGetFocus();
 }
@@ -1754,7 +1754,7 @@ cGZWin::cGZWin()
 	  cursor(NULL), keyAccelerator(NULL), iteratingFilters(false), fadeA(500), fadeB(500),
 	  keyEquivalent(0), unknownA0(0), unknownA4(0), area(0, 0, 0, 0), rectB8(0, 0, 0, 0),
 	  flags(0x8903), instanceID(0),
-	  fillColor(0)
+	  shadeColor(0xFFFFFFFF), fillColor(0)
 {
 	winMgr = RZGetWinMgr();
 	if (winMgr)

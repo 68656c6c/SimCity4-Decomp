@@ -7,6 +7,10 @@
 #include "gzcom.h"
 #pragma intrinsic(sqrt, sin, cos)
 #include "cISC4City.h"
+#include "cISC4Occupant.h"
+#include "cS3DTransform.h"
+#include "cISC4VisualEffect.h"
+#include "cISC4EffectsManager.h"
 
 template <class T> struct cRZAutoRefCount {
 	T *object;
@@ -30,78 +34,11 @@ template <class T> struct cRZAutoRefCount {
 
 extern float gZeroF_00528580;                  // 0xB227E0
 extern float gOne_00528580;                    // 0xB09B00, 1.0f
-struct cS3DVector3 {
-	float x, y, z;
-	cS3DVector3() : x(gZeroF_00528580), y(gZeroF_00528580), z(gZeroF_00528580) {}
-	cS3DVector3(float a, float b, float c) : x(a), y(b), z(c) {}
-	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3 operator*(float k) const { return cS3DVector3(x * k, y * k, z * k); }
-	__forceinline cS3DVector3 &operator*=(float k) { x *= k; y *= k; z *= k; return *this; }
-	float &operator[](int i) { return (&x)[i]; }
-	float operator[](int i) const { return (&x)[i]; }
-	__forceinline float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-};
 // rows, columns and RotateY as in the matched 0046B8F0; cosine and sine as in the matched 005AE6E0 and 005989D0
-struct cS3DMatrix3_00528580 {
-	cS3DVector3 rows[3];
-	__forceinline cS3DMatrix3_00528580() {}
-	cS3DMatrix3_00528580 &operator=(const cS3DMatrix3_00528580 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; return *this; }
-	void SetIdentity()
-	{
-		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
-		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
-		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
-	}
-	cS3DVector3 Column(int i) const { return cS3DVector3(rows[0][i], rows[1][i], rows[2][i]); }
-	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-	__forceinline void RotateY(float angle)
-	{
-		float cosine = (float)cos(angle);
-		float sine = (float)sin(angle);
-		cS3DVector3 side = Column(0);
-		cS3DVector3 front = Column(2);
-		SetColumn(0, side * cosine - front * sine);
-		SetColumn(2, side * sine + front * cosine);
-	}
-};
-namespace nS3D { void AlignZToDirWithYUp(const cS3DVector3 &direction, cS3DMatrix3_00528580 &rotation); }   // 0x80B830
+namespace nS3D { void AlignZToDirWithYUp(const cS3DVector3 &direction, cS3DMatrix3 &rotation); }   // 0x80B830
 
-enum { kPositionChanged = 1, kRotationChanged = 4 };
-struct cS3DTransform_00528580 {
-	unsigned char changeCount;        // +0x00
-	unsigned char changeFlags;        // +0x01
-	cS3DMatrix3_00528580 rotation;             // +0x04
-	cS3DVector3 position;             // +0x28
-	float scale;                      // +0x34
-	__forceinline cS3DTransform_00528580() { rotation.SetIdentity(); scale = 1.0f; position = cS3DVector3(0.0f, 0.0f, 0.0f); changeFlags = 0; changeCount = 0; }
-	__forceinline void SetRotation(const cS3DMatrix3_00528580 &r) { rotation = r; changeFlags |= kRotationChanged; ++changeCount; }
-	__forceinline void RotateY(float angle) { rotation.RotateY(angle); changeFlags |= kRotationChanged; ++changeCount; }
-	__forceinline void SetPosition(const cS3DVector3 &p) { position = p; changeFlags |= kPositionChanged; ++changeCount; }
-};
 struct tRect_00528580 { int left, top, right, bottom; };
 
-struct cISC4Occupant_00528580 : cIGZUnknown {
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void GetPosition(cS3DVector3 *out);            // +0x20
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual bool IsOccupantGroup(unsigned long group) const;// +0x58
-};
-struct cISC4VisualEffect_00528580 : cIGZUnknown {
-	virtual void Start(int mode);                          // +0x0c
-	virtual void Stop(int mode);                           // +0x10
-	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void SetSourceTransform(const cS3DTransform_00528580 *transform);   // +0x20
-};
-struct cISC4EffectsManager_00528580 {
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual bool CreateVisualEffect(const char *name, cISC4VisualEffect_00528580 **effect);   // +0x1c
-};
 cIGZFramework *RZGetFramework();                         // 0x8793EC
 struct ServiceHold_00528580 {
 	void *service;
@@ -126,20 +63,20 @@ struct cISC4LotManager_00528580 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual cISC4Lot_00528580 *GetOccupantLot(cISC4Occupant_00528580 *occupant);   // +0x38
+	virtual cISC4Lot_00528580 *GetOccupantLot(cISC4Occupant *occupant);   // +0x38
 };
 struct cSC4DispatchVehicleView_00528580 {
 	bool UntrackOccupant(int id, bool force);                // 0x46EFB0
-	int TrackOccupant(cISC4Occupant_00528580 *occupant, int kind, int a, int b);   // 0x46F240
+	int TrackOccupant(cISC4Occupant *occupant, int kind, int a, int b);   // 0x46F240
 	void FlashIndicator(int id, bool on, float seconds);   // 0x46BF00
 };
 struct InsertResult_00528580 { void *node; void *table; bool inserted; };
-struct OccupantSet_00528580 { InsertResult_00528580 insert(const cRZAutoRefCount<cISC4Occupant_00528580> &occupant); };   // 0x5278A0
-bool RemoveOccupantListener_00528580(cISC4Occupant_00528580 *occupant, void *server);   // 0x58DF10
-int AddOccupantListener_00528580(cISC4Occupant_00528580 *occupant, const char *name, void *listener, int a, int b, void *server);   // 0x68C180
-void SetEffectRect_00528580(cISC4VisualEffect_00528580 *effect, const tRect_00528580 *cells);   // 0x43FB60
+struct OccupantSet_00528580 { InsertResult_00528580 insert(const cRZAutoRefCount<cISC4Occupant> &occupant); };   // 0x5278A0
+bool RemoveOccupantListener_00528580(cISC4Occupant *occupant, void *server);   // 0x58DF10
+int AddOccupantListener_00528580(cISC4Occupant *occupant, const char *name, void *listener, int a, int b, void *server);   // 0x68C180
+void SetEffectRect_00528580(cISC4VisualEffect *effect, const tRect_00528580 *cells);   // 0x43FB60
 
-extern cISC4EffectsManager_00528580 *gEffectsManager_00528580;      // 0xB43D1C
+extern cISC4EffectsManager *gEffectsManager_00528580;      // 0xB43D1C
 extern cISC4LandfillDeveloper_00528580 *gLandfillDeveloper_00528580;              // 0xB43D28
 extern cISC4City *gCity_00528580;                // 0xB43CEC
 extern cISC4LotManager_00528580 *gLotManager_00528580;          // 0xB43D08
@@ -154,8 +91,8 @@ struct cSC4CitySituationManager_00528580 : cSituationBase_00528580, cIGZMessageT
 	int indicatorId;                          // +0xa30
 	char pad_0xa34[0xa4c - 0xa34];
 	cISC4Automaton *activeAutomaton;          // +0xa4c
-	cRZAutoRefCount<cISC4Occupant_00528580> target;    // +0xa50
-	cRZAutoRefCount<cISC4VisualEffect_00528580> areaEffect;   // +0xa54
+	cRZAutoRefCount<cISC4Occupant> target;    // +0xa50
+	cRZAutoRefCount<cISC4VisualEffect> areaEffect;   // +0xa54
 	cRZAutoRefCount<GridCells_00528580> targetCells;                 // +0xa58
 	char pad_0xa5c[0xa68 - 0xa5c];
 	OccupantSet_00528580 pastTargets;                  // +0xa68
@@ -164,9 +101,9 @@ struct cSC4CitySituationManager_00528580 : cSituationBase_00528580, cIGZMessageT
 	char pad_0xa90[4];
 	float timeLimit;                          // +0xa94
 	char pad_0xa98[0xaa4 - 0xa98];
-	cRZAutoRefCount<cISC4VisualEffect_00528580> arrowEffect;   // +0xaa4
+	cRZAutoRefCount<cISC4VisualEffect> arrowEffect;   // +0xaa4
 	float GetTimeLimitSecondsFromScript();                     // 0x526EF0
-	void SetTarget(cISC4Occupant_00528580 *newTarget);
+	void SetTarget(cISC4Occupant *newTarget);
 	__forceinline bool GetTargetArea(tRect_00528580 &area)
 	{
 		if (targetCells) {
@@ -185,7 +122,7 @@ struct cSC4CitySituationManager_00528580 : cSituationBase_00528580, cIGZMessageT
 		return true;
 	}
 };
-inline cISC4Automaton *AsAutomaton_00528580(cISC4Occupant_00528580 *occupant)
+inline cISC4Automaton *AsAutomaton_00528580(cISC4Occupant *occupant)
 {
 	cISC4Automaton *automaton = 0;
 	if (occupant && occupant->QueryInterface(0xa9b40f05, (void **)&automaton))
@@ -193,11 +130,11 @@ inline cISC4Automaton *AsAutomaton_00528580(cISC4Occupant_00528580 *occupant)
 	return automaton;
 }
 #pragma code_seg(".text$00528580")
-void cSC4CitySituationManager_00528580::SetTarget(cISC4Occupant_00528580 *newTarget)
+void cSC4CitySituationManager_00528580::SetTarget(cISC4Occupant *newTarget)
 {
 	if (newTarget == target)
 		return;
-	cISC4EffectsManager_00528580 *effects = gEffectsManager_00528580;
+	cISC4EffectsManager *effects = gEffectsManager_00528580;
 	cRZAutoRefCount<cISC4Automaton> automaton;
 	if (target) {
 		if (view)
@@ -231,8 +168,8 @@ void cSC4CitySituationManager_00528580::SetTarget(cISC4Occupant_00528580 *newTar
 			view->FlashIndicator(indicatorId, true, 1.0f);
 		}
 		if (effects && effects->CreateVisualEffect(gArrowEffectName_00528580, arrowEffect.AsPP())) {
-			cS3DVector3 position;
-			cS3DVector3 targetPosition;
+			cS3DVector3 position(gZeroF_00528580);
+			cS3DVector3 targetPosition(gZeroF_00528580);
 			target->GetPosition(&targetPosition);
 			if (activeAutomaton) {
 				activeAutomaton->GetPosition(position);
@@ -240,14 +177,14 @@ void cSC4CitySituationManager_00528580::SetTarget(cISC4Occupant_00528580 *newTar
 				float length = direction.Length();
 				if (length > 0.001f) {
 					direction *= gOne_00528580 / length;
-					cS3DMatrix3_00528580 rotation;
+					cS3DMatrix3 rotation(gZeroF_00528580);
 					nS3D::AlignZToDirWithYUp(direction, rotation);
-					cS3DTransform_00528580 transform;
+					cS3DTransform transform(gZeroF_00528580);
 					transform.SetRotation(rotation);
 					transform.RotateY(4.712389f);
 					position.y += 10.0f;
 					transform.SetPosition(position);
-					arrowEffect->SetSourceTransform(&transform);
+					arrowEffect->SetSourceTransform(transform);
 					arrowEffect->Start(0);
 				}
 			}
@@ -267,7 +204,7 @@ void cSC4CitySituationManager_00528580::SetTarget(cISC4Occupant_00528580 *newTar
 		if (target->IsOccupantGroup(0x1406)) {
 			cISC4LandfillDeveloper_00528580 *landfillDeveloper = gLandfillDeveloper_00528580;
 			if (landfillDeveloper) {
-				cS3DVector3 position;
+				cS3DVector3 position(gZeroF_00528580);
 				target->GetPosition(&position);
 				int cellX, cellZ;
 				gCity_00528580->PositionToCell(position.x, position.z, cellX, cellZ);

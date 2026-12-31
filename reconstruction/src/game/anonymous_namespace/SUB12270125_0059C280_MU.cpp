@@ -2,6 +2,7 @@
 #include <string>
 #include <math.h>
 #include "cRZString.h"
+#include "cS3DVector3.h"
 #pragma intrinsic(sqrt)
 union tUnsetComponent_0059C280                                 // as in the matched sibling 0x0059D1D0
 {
@@ -16,41 +17,28 @@ inline float UnsetValue_0059C280()
 	unset.bits = gVectorUnset_0059C280.bits;
 	return unset.value;
 }
-struct cS3DVector3_0059C280
+__forceinline cS3DVector3 Normalized(const cS3DVector3 &self)
+{ return self * (gVectorOne_0059C280 / self.Length()); }
+
+__forceinline float Normalize(cS3DVector3 &self)
 {
-	float x, y, z;
-	cS3DVector3_0059C280() : x(gVectorUnset_0059C280.value), y(gVectorUnset_0059C280.value), z(gVectorUnset_0059C280.value) {}
-	explicit cS3DVector3_0059C280(const float &v) : x(v), y(v), z(v) {}
-	cS3DVector3_0059C280(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_0059C280(const cS3DVector3_0059C280 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_0059C280 &operator=(const cS3DVector3_0059C280 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_0059C280 operator-(const cS3DVector3_0059C280 &o) const { return cS3DVector3_0059C280(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3_0059C280 operator+(const cS3DVector3_0059C280 &o) const { return cS3DVector3_0059C280(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3_0059C280 operator*(float s) const { return cS3DVector3_0059C280(x * s, y * s, z * s); }
-	cS3DVector3_0059C280 &operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
-	float LengthSquared_0059C280() const { return x * x + y * y + z * z; }
-	float Length() const { return (float)sqrt(LengthSquared_0059C280()); }
-	cS3DVector3_0059C280 Normalized() const { return *this * (gVectorOne_0059C280 / Length()); }
-	// codegen-only: __forceinline (tested: plain inline leaves two calls)
-	__forceinline float Normalize()   // returns the old length
-	{
 		float length = 0.0f;
-		float lengthSquared = z * z;
-		lengthSquared += y * y;
-		lengthSquared += x * x;
+		float lengthSquared = self.z * self.z;
+		lengthSquared += self.y * self.y;
+		lengthSquared += self.x * self.x;
 		if (lengthSquared > 0.0f)
 		{
 			length = (float)sqrt(lengthSquared);
-			*this *= gVectorOne_0059C280 / length;
+			self *= gVectorOne_0059C280 / length;
 		}
 		return length;
 	}
-};
+
 struct cS3DBox_0059C280
 {
-	cS3DVector3_0059C280 low, high;
+	cS3DVector3 low, high;
 	cS3DBox_0059C280() {}
-	void Set(const cS3DVector3_0059C280 &low_, const cS3DVector3_0059C280 &high_) { high = high_; low = low_; }
+	void Set(const cS3DVector3 &low_, const cS3DVector3 &high_) { high = high_; low = low_; }
 };
 struct FloatRange_0059C280
 {
@@ -86,7 +74,7 @@ extern const char gParseErrorThrowInfo_0059C280[];             // 0xB024F4
 bool FindSwitch_0059C280(ArgumentIndices_0059C280 *out, ArgumentList_0059C280 *arguments, const char *name, uint32_t minimumCount);   // 0x67A7D0
 float ParseFloat_0059C280(const cRZString &text);              // 0x67BBA0
 uint32_t ParseUnsigned_0059C280(const cRZString &text);        // 0x67BC70
-cS3DVector3_0059C280 ParseVector3_0059C280(const cRZString &text);      // 0x67C060
+cS3DVector3 ParseVector3_0059C280(const cRZString &text);      // 0x67C060
 FloatRange_0059C280 ParseRange_0059C280(const ArgumentList_0059C280 &arguments, const ArgumentIndices_0059C280 &indices);   // 0x5965B0
 bool SplitVector_0059C280(ArgumentList_0059C280 *parts, const cRZString &text);                           // 0x67B3B0
 extern ArgumentIndices_0059C280 gIndices_0059C280;                      // 0xB22D2C
@@ -157,13 +145,13 @@ void cParticleEmitCommand_0059C280::Parse(ArgumentList_0059C280 &arguments, cPar
 	{
 		float speed = 1.0f;
 		float spread_0059C280 = 0.0f;
-		cS3DVector3_0059C280 direction;
+		cS3DVector3 direction(gVectorUnset_0059C280.value);
 		direction = ParseVector3_0059C280(arguments[gIndices_0059C280[0]]);
 		if (gIndices_0059C280.size() > 1)
 			speed = ParseFloat_0059C280(arguments[gIndices_0059C280[1]]);
 		if (gIndices_0059C280.size() > 2)
 			spread_0059C280 = ParseFloat_0059C280(arguments[gIndices_0059C280[2]]);
-		cS3DVector3_0059C280 unit = direction.Normalized();
+		cS3DVector3 unit = Normalized(direction);
 		particle.direction.low.x = unit.x - spread_0059C280;
 		particle.direction.low.y = unit.y - spread_0059C280;
 		particle.direction.low.z = unit.z - spread_0059C280;
@@ -184,8 +172,8 @@ void cParticleEmitCommand_0059C280::Parse(ArgumentList_0059C280 &arguments, cPar
 	}
 	if (FindSwitch_0059C280(&gIndices_0059C280, &arguments, "dir", 1))
 	{
-		cS3DVector3_0059C280 direction = ParseVector3_0059C280(arguments[gIndices_0059C280[0]]);
-		cS3DVector3_0059C280 spread_0059C280(UnsetValue_0059C280());
+		cS3DVector3 direction = ParseVector3_0059C280(arguments[gIndices_0059C280[0]]);
+		cS3DVector3 spread_0059C280(UnsetValue_0059C280());
 		if (gIndices_0059C280.size() > 1)
 		{
 			ArgumentList_0059C280 parts;
@@ -193,23 +181,23 @@ void cParticleEmitCommand_0059C280::Parse(ArgumentList_0059C280 &arguments, cPar
 			if (parts.size() == 1)
 			{
 				float value = ParseFloat_0059C280(parts[0]);
-				spread_0059C280 = cS3DVector3_0059C280(value, value, value);
+				spread_0059C280 = cS3DVector3(value, value, value);
 			}
 			else if (parts.size() == 3)
-				spread_0059C280 = cS3DVector3_0059C280(ParseFloat_0059C280(parts[0]), ParseFloat_0059C280(parts[1]), ParseFloat_0059C280(parts[2]));
+				spread_0059C280 = cS3DVector3(ParseFloat_0059C280(parts[0]), ParseFloat_0059C280(parts[1]), ParseFloat_0059C280(parts[2]));
 			else
 			{
 				cParseError_0059C280 error("Expecting float or vector3 for second -dir argument");
 				ThrowException_0059C280(&error, gParseErrorThrowInfo_0059C280);
 			}
 		}
-		direction.Normalize();
+		Normalize(direction);
 		particle.direction.Set(direction - spread_0059C280, direction + spread_0059C280);
 	}
 	if (FindSwitch_0059C280(&gIndices_0059C280, &arguments, "vel", 1))
 	{
-		cS3DVector3_0059C280 velocity = ParseVector3_0059C280(arguments[gIndices_0059C280[0]]);
-		float speed = velocity.Normalize();
+		cS3DVector3 velocity = ParseVector3_0059C280(arguments[gIndices_0059C280[0]]);
+		float speed = Normalize(velocity);
 		particle.speed.first = speed;
 		particle.speed.last = speed;
 		particle.direction.Set(velocity, velocity);

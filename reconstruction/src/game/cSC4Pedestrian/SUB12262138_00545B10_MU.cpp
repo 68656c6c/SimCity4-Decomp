@@ -5,31 +5,18 @@
 #pragma intrinsic(sqrt)
 #include "cRZRandom.h"
 #include "cISC4Occupant.h"
+#include "cS3DVector3.h"
 
 extern const float DAT_00b0a00c_00545B10;    // 1.0f
 extern float DAT_00b228dc_00545B10;          // fill value of an unset vector component
 
-struct cS3DVector3_00545B10
+__forceinline void SetLength(cS3DVector3 &self, float length)
 {
-	float x, y, z;
-	cS3DVector3_00545B10() : x(DAT_00b228dc_00545B10), y(DAT_00b228dc_00545B10), z(DAT_00b228dc_00545B10) {}
-	cS3DVector3_00545B10(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_00545B10(const cS3DVector3_00545B10 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_00545B10 &operator=(const cS3DVector3_00545B10 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_00545B10 operator-(const cS3DVector3_00545B10 &o) const { return cS3DVector3_00545B10(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3_00545B10 &operator+=(const cS3DVector3_00545B10 &o) { x += o.x; y += o.y; z += o.z; return *this; }
-	cS3DVector3_00545B10 operator*(float f) const { return cS3DVector3_00545B10(x * f, y * f, z * f); }
-	cS3DVector3_00545B10 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-	float LengthSquared_00545B10() const { return x * x + y * y + z * z; }
-	float Length() const { return (float)sqrt(LengthSquared_00545B10()); }
-	// codegen-only: __forceinline, cl calls the plain member here (tested alone), the binary expands it
-	__forceinline void SetLength(float length)
-	{
-		float square = LengthSquared_00545B10();
+		float square = self.LengthSquared();
 		if (square > 0.0f)
-			*this *= length / (float)sqrt(square);
+			self *= length / (float)sqrt(square);
 	}
-};
+
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
 #define V1 virtual void VP(vslot_, __COUNTER__)();
@@ -65,7 +52,7 @@ class cISTETerrain_00545B10
 {
 public:
 	V16 V16 V4 V4 V4
-	virtual void AdjustMove(const cS3DVector3_00545B10 &from, cS3DVector3_00545B10 &to, int flags);   // +0xb0
+	virtual void AdjustMove(const cS3DVector3 &from, cS3DVector3 &to, int flags);   // +0xb0
 };
 class cISC4City_00545B10
 {
@@ -80,7 +67,7 @@ class cSC4Pedestrian_00545B10
 {
 public:
 	V16
-	virtual void MoveTo_00545B10(const cS3DVector3_00545B10 &position, const cS3DVector3_00545B10 &direction);   // +0x40
+	virtual void MoveTo_00545B10(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
 	V4
 	virtual void PlayAnimByName_00545B10(const cCrowdDestination_00545B10 &destination);                    // +0x54
 	V16 V16 V1 V1
@@ -88,16 +75,16 @@ public:
 	V16 V16 V16
 	virtual void UpdateAnimation_00545B10();                             // +0x1a4
 
-	bool TestCollision_00545B10(const cS3DVector3_00545B10 &position, float elapsed);    // 0x00545840
+	bool TestCollision_00545B10(const cS3DVector3 &position, float elapsed);    // 0x00545840
 	bool DoCrowdTick(float elapsed);
 
 	char pad_0x004[0x40 - 4];
-	cS3DVector3_00545B10 position;                                       // +0x40
+	cS3DVector3 position;                                       // +0x40
 	char pad_0x04c[0x110 - 0x4c];
 	std::vector<cISC4Path_00545B10 *> paths;                             // +0x110
 	char pad_0x11c[0x258 - 0x11c];
 	bool isPushed;                                              // +0x258
-	cS3DVector3_00545B10 push;                                           // +0x25c
+	cS3DVector3 push;                                           // +0x25c
 };
 
 #pragma code_seg(".text$00545B10")
@@ -107,20 +94,20 @@ bool cSC4Pedestrian_00545B10::DoCrowdTick(float elapsed)
 	cISC4Occupant *leader;    // read once and kept in ecx over the vector constructors
 	if (!crowd || !(leader = crowd->target))
 		return false;
-	cS3DVector3_00545B10 target;
-	cS3DVector3_00545B10 newPosition_00545B10(position);
+	cS3DVector3 target(DAT_00b228dc_00545B10);
+	cS3DVector3 newPosition_00545B10(position);
 	leader->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(target));
-	cS3DVector3_00545B10 offset = target - position;
-	cS3DVector3_00545B10 direction = offset * (DAT_00b0a00c_00545B10 / offset.Length());
+	cS3DVector3 offset = target - position;
+	cS3DVector3 direction = offset * (DAT_00b0a00c_00545B10 / offset.Length());
 	if (isPushed)
 	{
-		push.SetLength(elapsed * 0.0027777778f);
+		SetLength(push, elapsed * 0.0027777778f);
 		newPosition_00545B10 += push;
 		isPushed = false;
 	}
 	DAT_00b43cec_00545B10->GetTerrain()->AdjustMove(position, newPosition_00545B10, 0xc49);
 	if (!TestCollision_00545B10(newPosition_00545B10, elapsed))
-		MoveTo_00545B10(newPosition_00545B10, cS3DVector3_00545B10(direction.x, 0.0f, direction.z));
+		MoveTo_00545B10(newPosition_00545B10, cS3DVector3(direction.x, 0.0f, direction.z));
 	if (!paths.empty() && crowd->destinations)
 	{
 		cISC4Path_00545B10 *path = paths.front();

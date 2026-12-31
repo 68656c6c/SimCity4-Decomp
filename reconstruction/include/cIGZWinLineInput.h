@@ -46,8 +46,8 @@ public:
 	virtual bool SetGutters(uint8_t a, uint8_t b, uint8_t c, uint8_t d) = 0;   // slot 33
 	virtual bool GetGutters(uint8_t *a, uint8_t *b, uint8_t *c, uint8_t *d) = 0;
 	virtual bool GetMinMaxInfo(cRZRect *out) = 0;   // slot 35
-	virtual bool SetSoundID(int32_t index, void *image) = 0;   // slot 36
-	virtual bool Slot37(int32_t index) = 0;   // slot 37
+	virtual bool SetSoundID(int32_t index, uint32_t soundID) = 0;   // slot 36
+	virtual bool PlaySoundA(int32_t index) = 0;   // slot 37, 0x009C6096; PlaySound after a macro of windows.h
 };
 
 #endif

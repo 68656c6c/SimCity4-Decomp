@@ -16,8 +16,8 @@ public:
 	virtual void Slot6();
 	virtual void Signal();
 	virtual void Join(int timeout);
-	virtual uint32_t Slot9();
-	virtual uint32_t Slot10();
+	virtual uint32_t GetPriority();
+	virtual uint32_t SetPriority(int32_t priority);
 	virtual int IsRunning();
 	virtual void Slot12();
 	virtual uint32_t Slot13();

@@ -1,6 +1,8 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZWin.h"
+#include "cIGZWinBMP.h"
+#include "cIGZWinFlatRect.h"
 
 struct cGZBufferFormat_0047B890
 {
@@ -25,19 +27,7 @@ public:
 	virtual void vfn_0x38_0047B890();
 	virtual cGZBufferFormat_0047B890 GetColorType();   // 0x3c
 };
-class cIGZWinBMP_0047B890 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin();   // 0x0c
-	virtual void SetImage(cIGZBuffer *image);   // 0x10
-	virtual void vfn_0x14_0047B890();
-	virtual void vfn_0x18_0047B890();
-	virtual void vfn_0x1c_0047B890();
-	virtual void vfn_0x20_0047B890();
-	virtual void vfn_0x24_0047B890();
-	virtual void vfn_0x28_0047B890();
-	virtual void SetAlignment(int horizontal, int vertical);   // 0x2c
-};
+
 class cIGZGraphicSystem
 {
 public:
@@ -112,7 +102,7 @@ public:
 	void PostInit();
 private:
 	char pad_0x04[0x134];
-	cRZAutoRefCount<cIGZWinBMP_0047B890> mLotImage;     // 0x138
+	cRZAutoRefCount<cIGZWinBMP> mLotImage;     // 0x138
 	cRZAutoRefCount<cIGZUnknown> mWindow_0x13c;
 	char pad_0x140[0x54];
 	cIGZCursor *mCursor_0x194;
@@ -126,19 +116,19 @@ void cSC4WinLotConfigurationEditor_0047B890::PostInit()
 	{
 		GetChildAs(0x692352b5, 0xc12cea13, mLotImage.AsPPVoid());
 		mLotImage->AsIGZWin()->SetFlag(0x200000, true);
-		mLotImage->SetAlignment(2, 1);
+		mLotImage->SetWinBMPFlag(2, 1);
 
 		cIGZBuffer *image = 0;
 		if (gGraphicSystem_0047B890->CreateBuffer(&image))
 		{
 			image->Init(mLotImage->AsIGZWin()->GetW(), mLotImage->AsIGZWin()->GetH(), cGZBufferFormat_0047B890(3, 16));
-			mLotImage->SetImage(image);
+			mLotImage->SetBMP(image);
 			InitBlendTables_0047B890(image->GetColorType());
 			image->Release();
 		}
 	}
 
-	cIGZWinBMP_0047B890 *child = 0;
+	cIGZWinFlatRect *child = 0;
 	if (GetChildAs(0x6946da25, 0xc2afa76f, (void **)&child))
 	{
 		child->AsIGZWin()->SetFlag(0x200000, true);

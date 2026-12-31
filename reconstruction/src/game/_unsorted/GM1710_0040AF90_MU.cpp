@@ -12,26 +12,19 @@
 #include "cRZString.h"
 #include "cS3DVector3.h"
 #include "cISCLua.h"
-#include "cSC4AdvisorSystemI.h"
+#include "cISC4AdviceSubject.h"
+#include "cISC4Advice.h"
+#include "cISC4Advisor.h"
+#include "cISC4AdvisorSystem.h"
 
 // ---- Lua extension stubs (cLUAExtensionsCollector, game.* Lua functions).
 // Names are from the Mac build (LUAExtension_*); stand-in interfaces use offsets only.
 struct lua_State_0040AF90;
 
-class cISC4AdviceSubjectI_0040AF90 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0;
-	virtual float GetX() = 0;                              // +0x10
-	virtual float GetZ() = 0;                              // +0x14
-	virtual bool IsLocation() = 0;                         // +0x18
-	virtual void S07_0040AF90() = 0;
-	virtual cIGZUnknown *GetObject() = 0;                  // +0x20
-};
 
 
 // the Mac build has GetAdvisor(id) at +0x1C of the advisor system
-extern cSC4AdvisorSystemI *gAdvisorSystem_0040AF90;   // 0x00B207C0
+extern cISC4AdvisorSystem *gAdvisorSystem_0040AF90;   // 0x00B207C0
 
 extern float gInvalidFloat_0040AF90;             // 0x00B207C8
 
@@ -92,22 +85,22 @@ template <class T> inline T *W_addr_0040AF90(T &r) { return &r; }
 int __cdecl LUAExtension_camera_jump_0040AF90(lua_State_0040AF90 *L)
 {
     sLuaRef_0040AF90 lua_0040AF90(L);
-    cSC4AdvisorSystemI *sys = gAdvisorSystem_0040AF90;
+    cISC4AdvisorSystem *sys = gAdvisorSystem_0040AF90;
     sys->GetContextAdvice();
-    if (lua_0040AF90->GetTop() > 0 && lua_0040AF90->IsUserData(-1) && lua_0040AF90->ToUserData(-1) && lua_0040AF90->Tag(-1) == sys->S22(0))
+    if (lua_0040AF90->GetTop() > 0 && lua_0040AF90->IsUserData(-1) && lua_0040AF90->ToUserData(-1) && lua_0040AF90->Tag(-1) == sys->GetDataTag(0))
     {
         cSC4CameraControl_0040AF90 *cam;
         if (gRenderer_0040AF90 && (cam = gRenderer_0040AF90->GetCameraControl()) != 0)
         {
             cS3DVector3 pos(gInvalidFloat_0040AF90);
-            cISC4AdviceSubjectI_0040AF90 *subj = reinterpret_cast<cISC4AdviceSubjectI_0040AF90 *>(lua_0040AF90->ToUserTag(-1));
-            if (subj->IsLocation())
+            cISC4AdviceSubject *subj = reinterpret_cast<cISC4AdviceSubject *>(lua_0040AF90->ToUserTag(-1));
+            if (subj->HasLocation())
             {
                 cISC4TerrainI_0040AF90 *terrain = gTerrain_0040AF90;
                 float c1 = terrain->CellSize();
-                pos.x = subj->GetX() * c1;
+                pos.x = subj->GetLocationX() * c1;
                 float c2 = terrain->CellSize();
-                pos.z = subj->GetZ() * c2;
+                pos.z = subj->GetLocationZ() * c2;
                 pos.y = terrain->GetAltitude(pos.x, pos.z);
                 cam->SetViewTargetPosition(&pos);
                 return 0;

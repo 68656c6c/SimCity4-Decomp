@@ -200,8 +200,8 @@ public:
 	bool IsInitialized();   // 0x0099BC31
 	uint32_t SetInitialized(bool value);   // 0x0099BC3F
 	void SetMemberA0(uint32_t a, uint32_t b);   // 0x0099BDA4
-	bool SetFocusSelf();   // 0x0099BDE4, cIGZWinMgr::GZSetFocus; our name, perhaps SetFocus
-	cIGZWin *GetFocusWindow();   // 0x0099BDF3, cIGZWinMgr::GZGetFocus; our name, perhaps GetFocus
+	cIGZWin *SetFocus();   // 0x0099BDE4, cIGZWinMgr::GZSetFocus
+	cIGZWin *GetFocus();   // 0x0099BDF3, cIGZWinMgr::GZGetFocus
 	bool CaptureMouse();   // 0x0099BDFE, cIGZWinMgr::GZSetCapture; our name, perhaps GZSetCapture
 	bool IsMouseCaptured();   // 0x0099BE0A, is it this window that cIGZWinMgr::GZGetCapture returns; our name, perhaps GZAmCapturing
 	bool ReleaseMouse();   // 0x0099BE1E, cIGZWinMgr::GZReleaseCapture; our name, perhaps GZReleaseCapture

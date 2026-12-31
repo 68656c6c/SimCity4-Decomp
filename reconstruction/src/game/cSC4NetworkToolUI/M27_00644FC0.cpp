@@ -1,3 +1,4 @@
+#include "cSC4City.h"
 typedef unsigned int uint;
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...);
@@ -135,16 +136,16 @@ unsigned int  FUN_006472d0()
 class cSC4City_00647570
 {
 public:
-  cISC4VehicleManager *GetVehicleManager();
+  cISC4VehicleManager *GetVehicleManager() const;
 
   char unknown_0x000[0x1d0];
-  cISC4VehicleManager *vehicleManager;
+  cISC4VehicleManager *mVehicleManager;
 };
 
 #pragma code_seg(".text$00647570")
-cISC4VehicleManager *cSC4City_00647570::GetVehicleManager()
+cISC4VehicleManager *cSC4City_00647570::GetVehicleManager() const
 {
-  return vehicleManager;
+  return mVehicleManager;
 }
 
 #pragma code_seg(".text$00647830")

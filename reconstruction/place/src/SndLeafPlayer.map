@@ -1,12 +1,12 @@
 # COMDATs of src/o1/cFreshPlayer/SndLeafPlayer.cpp placed at their original addresses (tools/check.py)
-S ?AddRef@cClass3C1CF59E@@W3AEIXZ .text$009359BD
-S ?QueryInterface@cClass3C1CF59E@@W3AE_NIPAPAX@Z .text$00948C01
-S ?Release@cClass3C1CF59E@@W3AEIXZ .text$00948C09
-S ??_GcClass3C1CF59E@@UAEPAXI@Z .text$00948C98
+S ?AddRef@cFreshPlayer@@W3AEIXZ .text$009359BD
+S ?QueryInterface@cFreshPlayer@@W3AE_NIPAPAX@Z .text$00948C01
+S ?Release@cFreshPlayer@@W3AEIXZ .text$00948C09
+S ??_GcFreshPlayer@@UAEPAXI@Z .text$00948C98
 S ??_7cRZString@@6B@ .rdata$00A80810
-S ??_7cIBDDA72DDTarget@@6B@ .rdata$00A943C0
-S ??_7cClass3C1CF59E@@6BcIBDDA72DDTarget@@@ .rdata$00AD4B34
-S ??_7cClass3C1CF59E@@6BcIDC1CF595@@@ .rdata$00AD4B48
+S ??_7cI5B34F0AF@@6B@ .rdata$00A943C0
+S ??_7cFreshPlayer@@6BcI5B34F0AF@@@ .rdata$00AD4B34
+S ??_7cFreshPlayer@@6BcIDC1CF595@@@ .rdata$00AD4B48
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
 R ??0cIGZUnknown@@QAE@XZ

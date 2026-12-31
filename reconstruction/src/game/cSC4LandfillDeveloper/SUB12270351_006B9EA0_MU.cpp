@@ -4,6 +4,7 @@
 #include "cISC4City.h"
 #include "cCellRect.h"
 #include "cISC4VisualEffect.h"
+#include "cISC4View3DWin.h"
 
 class cFunds_006B9EA0
 {
@@ -65,34 +66,7 @@ public:
 	virtual cISC4Simulator_006B9EA0 *GetSimulator(uint32_t id);   // +0x70
 };
 
-class cISC4View3DWin_006B9EA0
-{
-public:
-	virtual void vfn_0x00_006B9EA0();
-	virtual void vfn_0x04_006B9EA0();
-	virtual void vfn_0x08_006B9EA0();
-	virtual void vfn_0x0C_006B9EA0();
-	virtual void vfn_0x10_006B9EA0();
-	virtual void vfn_0x14_006B9EA0();
-	virtual void vfn_0x18_006B9EA0();
-	virtual void vfn_0x1C_006B9EA0();
-	virtual void vfn_0x20_006B9EA0();
-	virtual void vfn_0x24_006B9EA0();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2C_006B9EA0();
-	virtual void vfn_0x30_006B9EA0();
-	virtual void vfn_0x34_006B9EA0();
-	virtual void vfn_0x38_006B9EA0();
-	virtual void vfn_0x3C_006B9EA0();
-	virtual void vfn_0x40_006B9EA0();
-	virtual void vfn_0x44_006B9EA0();
-	virtual void vfn_0x48_006B9EA0();
-	virtual void vfn_0x4C_006B9EA0();
-	virtual void vfn_0x50_006B9EA0();
-	virtual void vfn_0x54_006B9EA0();
-	virtual int vfn_0x58();
-};
-extern cISC4View3DWin_006B9EA0 *DAT_00b43dc4_006B9EA0;
+extern cISC4View3DWin *DAT_00b43dc4_006B9EA0;
 
 class cISC4ZoneOccupant_006B9EA0
 {
@@ -241,7 +215,7 @@ bool cSC4LandfillDeveloper_006B9EA0::DoMessage(cIGZMessage2Standard *message)
 		case 0xc6cdbf1a:
 			if (!mZones.empty())
 			{
-				bool run = DAT_00b43dc4_006B9EA0->vfn_0x58() == 1;
+				bool run = DAT_00b43dc4_006B9EA0->GetCurrentViewLevel() == 1;
 				for (std::list<cSC4LandfillZone_006B9EA0 *>::iterator it = mZones.begin(); it != mZones.end(); ++it)
 				{
 					cSC4LandfillZone_006B9EA0 *zone = *it;

@@ -3,6 +3,7 @@
 #include "cRZRect.h"
 #include "cIGZCommandParameterSet.h"
 #include "cISCPropertyHolder.h"
+#include "cIGZVariant.h"
 // List allocator on the game's allocator service (allocate = 00413DD0, not inlined here).
 template <class T> struct ServiceAllocator_0069CCE0_0069CCE0 {
 	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
@@ -34,13 +35,6 @@ struct cISC4BuildingOccupant_0069CCE0_0069CCE0
 {
 	virtual void vfn_0x00_0069CCE0(); virtual void vfn_0x04_0069CCE0(); virtual void vfn_0x08_0069CCE0(); virtual void vfn_0x0c_0069CCE0(); virtual void vfn_0x10_0069CCE0(); virtual void vfn_0x14_0069CCE0(); virtual void vfn_0x18_0069CCE0(); virtual void vfn_0x1c_0069CCE0(); virtual void vfn_0x20_0069CCE0(); virtual void vfn_0x24_0069CCE0(); virtual void vfn_0x28_0069CCE0(); virtual void vfn_0x2c_0069CCE0(); virtual void vfn_0x30_0069CCE0(); virtual void vfn_0x34_0069CCE0(); virtual void vfn_0x38_0069CCE0(); virtual void vfn_0x3c_0069CCE0(); virtual void vfn_0x40_0069CCE0(); virtual void vfn_0x44_0069CCE0(); virtual void vfn_0x48_0069CCE0(); virtual void vfn_0x4c_0069CCE0(); virtual void vfn_0x50_0069CCE0(); virtual void vfn_0x54_0069CCE0(); virtual void vfn_0x58_0069CCE0(); virtual void vfn_0x5c_0069CCE0(); virtual void vfn_0x60_0069CCE0(); virtual void vfn_0x64_0069CCE0(); virtual void vfn_0x68_0069CCE0(); virtual void vfn_0x6c_0069CCE0(); virtual void vfn_0x70_0069CCE0(); virtual void vfn_0x74_0069CCE0(); virtual void vfn_0x78_0069CCE0(); virtual void vfn_0x7c_0069CCE0(); virtual void vfn_0x80_0069CCE0(); virtual void vfn_0x84_0069CCE0(); virtual void vfn_0x88_0069CCE0(); virtual void vfn_0x8c_0069CCE0(); virtual void vfn_0x90_0069CCE0(); virtual void vfn_0x94_0069CCE0(); virtual void vfn_0x98_0069CCE0(); virtual void vfn_0x9c_0069CCE0(); virtual void vfn_0xa0_0069CCE0(); virtual void vfn_0xa4_0069CCE0(); virtual void vfn_0xa8_0069CCE0(); virtual void vfn_0xac_0069CCE0(); virtual void vfn_0xb0_0069CCE0(); virtual void vfn_0xb4_0069CCE0();
 	virtual uint32_t GetBuildingType(int index);  // +0xb8
-};
-struct cIGZVariant
-{
-	virtual void vfn_0x00_0069CCE0(); virtual void vfn_0x04_0069CCE0(); virtual void vfn_0x08_0069CCE0(); virtual void vfn_0x0c_0069CCE0(); virtual void vfn_0x10_0069CCE0(); virtual void vfn_0x14_0069CCE0(); virtual void vfn_0x18_0069CCE0(); virtual void vfn_0x1c_0069CCE0(); virtual void vfn_0x20_0069CCE0(); virtual void vfn_0x24_0069CCE0(); virtual void vfn_0x28_0069CCE0(); virtual void vfn_0x2c_0069CCE0(); virtual void vfn_0x30_0069CCE0(); virtual void vfn_0x34_0069CCE0(); virtual void vfn_0x38_0069CCE0(); virtual void vfn_0x3c_0069CCE0(); virtual void vfn_0x40_0069CCE0(); virtual void vfn_0x44_0069CCE0(); virtual void vfn_0x48_0069CCE0(); virtual void vfn_0x4c_0069CCE0(); virtual void vfn_0x50_0069CCE0(); virtual void vfn_0x54_0069CCE0(); virtual void vfn_0x58_0069CCE0(); virtual void vfn_0x5c_0069CCE0();
-	virtual int GetValSint32();				   // +0x60
-	virtual void vfn_0x64_0069CCE0(); virtual void vfn_0x68_0069CCE0(); virtual void vfn_0x6c_0069CCE0(); virtual void vfn_0x70_0069CCE0(); virtual void vfn_0x74_0069CCE0(); virtual void vfn_0x78_0069CCE0(); virtual void vfn_0x7c_0069CCE0(); virtual void vfn_0x80_0069CCE0(); virtual void vfn_0x84_0069CCE0(); virtual void vfn_0x88_0069CCE0(); virtual void vfn_0x8c_0069CCE0();
-	virtual float GetValFloat32();				// +0x90
 };
 struct cIGZMessage2_0069CCE0_0069CCE0
 {
@@ -106,7 +100,7 @@ bool cSC4BuildingDevelopmentSimulator_0069CCE0_0069CCE0::DoMessage(cIGZMessage2_
 	case 0xb99ae81:
 	{
 		cIGZCommandParameterSet *parameters = (cIGZCommandParameterSet *)message->GetVoid1();
-		int type = parameters->operator[](0)->GetValSint32();
+		int type = parameters->operator[](0)->GetValUint32();
 		float vals[3];
 		vals[0] = parameters->operator[](1)->GetValFloat32();
 		vals[1] = parameters->operator[](2)->GetValFloat32();

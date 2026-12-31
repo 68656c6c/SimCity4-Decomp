@@ -5,54 +5,17 @@
 #include <vector>
 #include "cS3DVector3.h"
 #include "cISC4ComponentEffect.h"
+#include "cS3DTransform.h"
+#include "cS3DVector2.h"
 
 extern float DAT_00b22d40_005A9150;                                     // fill value of an unset vector component (see 0x5A6340)
 
-struct cS3DMatrix3_005A9150
-{
-	cS3DVector3 rows[3];
-
-	__forceinline cS3DMatrix3_005A9150(const cS3DMatrix3_005A9150 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; }
-	cS3DMatrix3_005A9150 &operator=(const cS3DMatrix3_005A9150 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; return *this; }
-};
-inline cS3DVector3 operator*(const cS3DMatrix3_005A9150 &a, const cS3DVector3 &v)
+inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 {
 	return cS3DVector3(a.rows[0].x * v.x + a.rows[0].y * v.y + a.rows[0].z * v.z,
 	                   a.rows[1].x * v.x + a.rows[1].y * v.y + a.rows[1].z * v.z,
 	                   a.rows[2].x * v.x + a.rows[2].y * v.y + a.rows[2].z * v.z);
 }
-
-struct cS3DTransform_005A9150
-{
-	unsigned char changeCount_005A9150;
-	unsigned char flags;                                        // 0 while it is the identity
-	cS3DMatrix3_005A9150 rotation;                                       // +0x04
-	cS3DVector3 position;                                       // +0x28
-	float scale;                                                // +0x34
-
-	__forceinline cS3DTransform_005A9150(const cS3DTransform_005A9150 &o)
-		: changeCount_005A9150(0), rotation(o.rotation), position(o.position), scale(o.scale)
-	{
-		flags = o.flags;
-	}
-	__forceinline void TransformVector(cS3DVector3 &v) const { v = rotation * v; v *= scale; }
-	__forceinline void TransformPoint(cS3DVector3 &v) const { v = rotation * v; v *= scale; v += position; }
-};
-
-struct cS3DVector2_005A9150
-{
-	float x, y;
-
-	cS3DVector2_005A9150() : x(0.0f), y(0.0f) {}
-	cS3DVector2_005A9150(float ax, float ay) : x(ax), y(ay) {}
-	cS3DVector2_005A9150(const cS3DVector2_005A9150 &o) : x(o.x), y(o.y) {}
-	cS3DVector2_005A9150 &operator=(const cS3DVector2_005A9150 &o) { x = o.x; y = o.y; return *this; }
-	cS3DVector2_005A9150 operator+(const cS3DVector2_005A9150 &o) const { return cS3DVector2_005A9150(x + o.x, y + o.y); }
-	cS3DVector2_005A9150 &operator+=(const cS3DVector2_005A9150 &o) { x += o.x; y += o.y; return *this; }
-	cS3DVector2_005A9150 operator-(const cS3DVector2_005A9150 &o) const { return cS3DVector2_005A9150(x - o.x, y - o.y); }
-};
-
-inline cS3DVector2_005A9150 operator*(const cS3DVector2_005A9150 &v, float factor) { return cS3DVector2_005A9150(v.x * factor, v.y * factor); }
 
 struct cSC4EffectsParticle_005A9150
 {
@@ -68,7 +31,7 @@ struct tTriangle_005A9150                                                // 0x3c
 	tTriangle_005A9150(const tTriangle_005A9150 &o);                              // 0x5A6220
 
 	cS3DVector3 corners[3];                                     // seen from the particle's position
-	cS3DVector2_005A9150 texCoords[3];                                   // +0x24
+	cS3DVector2 texCoords[3];                                   // +0x24
 };
 
 class cIParticleHandler_005A9150
@@ -87,23 +50,23 @@ public:
 
 protected:
 	unsigned char pad_0x008[0x8c - 8];
-	cS3DTransform_005A9150 mTransform;                                   // +0x8c
+	cS3DTransform mTransform;                                   // +0x8c
 	unsigned char pad_0x0c4[0x220 - 0xc4];
 };
 
 class cSC4TriangleParticlesEffect_005A9150 : public cSC4ParticlesEffect_005A9150
 {
 public:
-	void AddQuad(const cS3DVector3 *vertices, const cS3DVector2_005A9150 *texCoords, unsigned int divisions, unsigned char flag);
+	void AddQuad(const cS3DVector3 *vertices, const cS3DVector2 *texCoords, unsigned int divisions, unsigned char flag);
 
 private:
 	std::vector<tTriangle_005A9150> mTriangles;                          // +0x220
 };
 
 #pragma code_seg(".text$005A9150")
-void cSC4TriangleParticlesEffect_005A9150::AddQuad(const cS3DVector3 *vertices, const cS3DVector2_005A9150 *texCoords, unsigned int divisions, unsigned char flag)
+void cSC4TriangleParticlesEffect_005A9150::AddQuad(const cS3DVector3 *vertices, const cS3DVector2 *texCoords, unsigned int divisions, unsigned char flag)
 {
-	cS3DTransform_005A9150 transform(mTransform);
+	cS3DTransform transform(mTransform);
 	float step = 1.0 / divisions;
 	cS3DVector3 rowEdge_005A9150((vertices[1] - vertices[2]) * step);
 	cS3DVector3 columnEdge_005A9150((vertices[3] - vertices[2]) * step);
@@ -113,14 +76,14 @@ void cSC4TriangleParticlesEffect_005A9150::AddQuad(const cS3DVector3 *vertices, 
 	transform.TransformVector(center_005A9150);
 	cS3DVector3 origin(vertices[2]);
 	transform.TransformPoint(origin);
-	cS3DVector2_005A9150 rowTexEdge_005A9150((texCoords[1] - texCoords[2]) * step);
-	cS3DVector2_005A9150 columnTexEdge_005A9150((texCoords[3] - texCoords[2]) * step);
+	cS3DVector2 rowTexEdge_005A9150((texCoords[1] - texCoords[2]) * step);
+	cS3DVector2 columnTexEdge_005A9150((texCoords[3] - texCoords[2]) * step);
 
 	int index = mTriangles.size();
 	for (unsigned int row = 0; row < divisions; ++row)
 	{
 		cS3DVector3 position(rowEdge_005A9150 * row + origin);
-		cS3DVector2_005A9150 texCoord_005A9150(rowTexEdge_005A9150 * row + texCoords[2]);
+		cS3DVector2 texCoord_005A9150(rowTexEdge_005A9150 * row + texCoords[2]);
 		for (unsigned int column = 0; column < divisions; ++column)
 		{
 			tTriangle_005A9150 triangle;

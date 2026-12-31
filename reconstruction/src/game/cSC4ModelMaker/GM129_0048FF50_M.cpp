@@ -1,6 +1,7 @@
 // cSC4UndergroundConnectionOccupant::Draw (00656E90), override of the virtual base at +0x24c
 #include <math.h>
 #include <vector>
+#include "cS3DVector3.h"
 
 template <class T> class cRZAutoRefCount
 {
@@ -20,13 +21,9 @@ typedef unsigned int uint32_t;
 extern float g_unsetComponent_00B4683C;
 extern float g_one_00B0CFA0;
 
-struct cS3DVector3 {
-    float x, y, z;
-    cS3DVector3() : x(g_unsetComponent_00B4683C), y(g_unsetComponent_00B4683C), z(g_unsetComponent_00B4683C) {}
-    cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    float Length() const { return sqrtf(x * x + (y * y + z * z)); }
-    cS3DVector3 &operator*=(float scale) { x *= scale; y *= scale; z *= scale; return *this; }
-};
+__forceinline float Length(const cS3DVector3 &vector)
+{ return sqrtf(vector.x * vector.x + (vector.y * vector.y + vector.z * vector.z)); }
+
 struct cS3DVector4 {
     float x, y, z, w;
     cS3DVector4() : x(g_unsetComponent_00B4683C), y(g_unsetComponent_00B4683C), z(g_unsetComponent_00B4683C), w(g_unsetComponent_00B4683C) {}
@@ -284,7 +281,7 @@ int cSC4UndergroundConnectionOccupant::Draw(SC4DrawContext *context, bool select
             {
                 for (uint32_t i = 0; i < mMesh.list_0x20.size() - 2; i += 2)
                 {
-                    cS3DVector3 normal;
+                    cS3DVector3 normal(g_unsetComponent_00B4683C);
                     const sConnectionVertex *vertices = mMesh.list_0x20.begin();
                     sPoint3 corners[3];
                     corners[0].x = vertices[i].x;
@@ -297,7 +294,7 @@ int cSC4UndergroundConnectionOccupant::Draw(SC4DrawContext *context, bool select
                     corners[2].y = vertices[i + 2].y;
                     corners[2].z = vertices[i + 2].z;
                     GetNormalToTriangle(&corners[0], &corners[1], &corners[2], &normal);
-                    normal *= g_one_00B0CFA0 / normal.Length();
+                    normal *= g_one_00B0CFA0 / Length(normal);
                     cColor4 shade;
                     g_lightingManager_00B43DD0->GetLightingManager()->GetShade(&shade, &normal);
                     context->SetShade(&shade);

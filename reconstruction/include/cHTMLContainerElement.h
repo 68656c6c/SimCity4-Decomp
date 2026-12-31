@@ -34,6 +34,8 @@ public:
 	void DrawEnsured(cHTMLDrawContext *ctx);     // 0x009099C1
 	void DrawIfSet(cHTMLDrawContext *ctx);       // 0x00908F85
 
+	bool HasChildren() const { return children.size() > 0; }   // our name
+
 protected:
 	std::vector<cHTMLElement *> children;   // +0x1C
 };

@@ -421,9 +421,9 @@ bool cGZWinListBox::GetFlag160()
 bool cGZWinListBox::Ext13()
 {
 	if (b160)
-		PostMsg(notificationTarget, 3, 0x08710E0F, GetID(), Slot12());
+		PostMsg(notificationTarget, 3, 0x08710E0F, GetID(), GetSelection());
 	else
-		SendMsg(notificationTarget, 3, 0x08710E0F, GetID(), Slot12());
+		SendMsg(notificationTarget, 3, 0x08710E0F, GetID(), GetSelection());
 	return true;
 }
 
@@ -431,9 +431,9 @@ bool cGZWinListBox::Ext13()
 bool cGZWinListBox::Ext14()
 {
 	if (b160)
-		PostMsg(notificationTarget, 3, 0x08710E10, GetID(), Slot12());
+		PostMsg(notificationTarget, 3, 0x08710E10, GetID(), GetSelection());
 	else
-		SendMsg(notificationTarget, 3, 0x08710E10, GetID(), Slot12());
+		SendMsg(notificationTarget, 3, 0x08710E10, GetID(), GetSelection());
 	return true;
 }
 

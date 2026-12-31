@@ -1,6 +1,6 @@
 #ifndef SC4_CMSGTARGETINFOW_H
 #define SC4_CMSGTARGETINFOW_H
-// The name is ours.
+// The name is ours; the original is probably cGZWinMgrBase::MessageTargetInfo (the Mac pair of 0x009DBADD, the constructor of the list of them).
 
 #include "cGZMessage.h"
 #include "cIGZWin.h"

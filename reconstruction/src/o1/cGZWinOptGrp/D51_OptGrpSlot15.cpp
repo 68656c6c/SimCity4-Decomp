@@ -141,10 +141,10 @@ public:
 	virtual void SetAutoFillType(int32_t a, int32_t b);
 	virtual bool GetAutoFillType(int32_t *a, int32_t *b);
 	bool SetOptionFlag(uint32_t flag, bool set);   // 0x009C73B1
-	bool Helper7630();   // 0x009C7630
+	bool update_font_flags_label();   // 0x009C7630
 	bool Helper7686();   // 0x009C7686
 	bool Helper76E9();   // 0x009C76E9
-	void Helper7768();   // 0x009C7768
+	void update_button_colors();   // 0x009C7768
 	bool Helper7A8A();   // 0x009C7A8A
 	bool Helper7B29();   // 0x009C7B29
 	bool Helper7D0A();   // 0x009C7D0A
@@ -220,7 +220,7 @@ bool cGZWinOptGrp::Slot15(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32
 			child->Slot19(objectC);
 			child->Slot05(4, (flags >> 1) & 1);
 			result = ChildAdd(child->AsIGZWin());
-			Helper7768();
+			update_button_colors();
 			Helper8002(GetW(), GetH());
 			InvalidateSelfAndParents();
 			if (child)

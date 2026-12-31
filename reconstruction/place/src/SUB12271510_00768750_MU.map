@@ -8,8 +8,8 @@ R ??_7cIGZUnknown@@6B@
 R __real@4b400000
 R ??1?$allocator@D@_STL@@QAE@XZ
 R ??4?$cRZAutoRefCount@VcISC4BudgetSimulator_00768750@@@@QAEAAV0@PAVcISC4BudgetSimulator_00768750@@@Z
-R ??4?$cRZAutoRefCount@VcIGZWinTextEdit_00768750@@@@QAEAAV0@PAVcIGZWinTextEdit_00768750@@@Z
-R ?AsPPVoid@?$cRZAutoRefCount@VcIGZWinTextEdit_00768750@@@@QAEPAPAXXZ
+R ??4?$cRZAutoRefCount@VcIGZWinTextEdit@@@@QAEAAV0@PAVcIGZWinTextEdit@@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZWinTextEdit@@@@QAEPAPAXXZ
 R ?AsPPVoid@?$cRZAutoRefCount@VcIGZWinSlider@@@@QAEPAPAXXZ
 R ?AsPPVoid@?$cRZAutoRefCount@VcIGZWinBtn@@@@QAEPAPAXXZ
 R ??_7cIGZString@@6B@

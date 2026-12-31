@@ -53,7 +53,7 @@ bool cGZWin::ProcessCursorMessage(cGZMessage &msg)
 		if (type == 7 || type == 8 || type == 9)
 		{
 			PullToFront();
-			SetFocusSelf();
+			SetFocus();
 		}
 		ScreenToWindowCoordinates((int32_t &)msg.data1, (int32_t &)msg.data2);
 		if (type == 0xd)

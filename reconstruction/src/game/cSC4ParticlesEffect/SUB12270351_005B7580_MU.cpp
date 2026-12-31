@@ -5,6 +5,7 @@
 #include "cRZAutoRefCount.h"
 #include <vector>
 #include "cRZRandom.h"
+#include "cS3DBox3.h"
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 
@@ -66,11 +67,7 @@ struct tFloatRange_005B7580
 	float low, high;
 	float Random() const { return RandomInRange_005B7580(low, high); }
 };
-struct cS3DBox3_005B7580
-{
-	cS3DVector3_005B7580 min, max;
-};
-__forceinline cS3DVector3_005B7580 RandomPointInBox_005B7580(const cS3DBox3_005B7580 &box)
+__forceinline cS3DVector3_005B7580 RandomPointInBox_005B7580(const cS3DBox3 &box)
 {
 	cS3DVector3_005B7580 point;
 	point.x = RandomInRange_005B7580(box.min.x, box.max.x);
@@ -104,7 +101,7 @@ struct cSC4ParticlesDescription_005B7580
 	char pad_0x09[3];
 	tFloatRange_005B7580 lifetime;           // 0x0c
 	char pad_0x14[0x30 - 0x14];
-	cS3DBox3_005B7580 emitDirection;         // 0x30
+	cS3DBox3 emitDirection;         // 0x30
 	tFloatRange_005B7580 emitSpeed;          // 0x48
 	char pad_0x50[0x68 - 0x50];
 	float sizeVariation;            // 0x68
@@ -166,7 +163,7 @@ public:
 	float field_0x1e4;
 	const tEffectContext_005B7580 *context;                 // 0x1e8
 	char pad_0x1ec[0x200 - 0x1ec];
-	cS3DBox3_005B7580 emitBox;                              // 0x200
+	cS3DBox3 emitBox;                              // 0x200
 };
 
 #pragma code_seg(".text$005B7580")

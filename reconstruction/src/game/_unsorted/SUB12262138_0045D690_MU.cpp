@@ -6,6 +6,7 @@
 #include "cISC4City.h"
 #include "cISC4FloraSimulator.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4PropManager.h"
 
 struct cLotObject_0045D690   // 0x34 bytes
 {
@@ -175,40 +176,6 @@ public:
 	virtual void vfn_0x34_0045D690();
 	virtual void vfn_0x38_0045D690();
 	virtual cLotListIterator_0045D690 *GetLotIterator();   // 0x3c
-};
-class cISC4PropManager
-{
-public:
-	virtual void vfn_0x00_0045D690();
-	virtual void vfn_0x04_0045D690();
-	virtual void vfn_0x08_0045D690();
-	virtual void vfn_0x0c_0045D690();
-	virtual void vfn_0x10_0045D690();
-	virtual void vfn_0x14_0045D690();
-	virtual void vfn_0x18_0045D690();
-	virtual void vfn_0x1c_0045D690();
-	virtual void vfn_0x20_0045D690();
-	virtual void vfn_0x24_0045D690();
-	virtual void vfn_0x28_0045D690();
-	virtual void vfn_0x2c_0045D690();
-	virtual void vfn_0x30_0045D690();
-	virtual void vfn_0x34_0045D690();
-	virtual void vfn_0x38_0045D690();
-	virtual void vfn_0x3c_0045D690();
-	virtual void vfn_0x40_0045D690();
-	virtual void vfn_0x44_0045D690();
-	virtual void vfn_0x48_0045D690();
-	virtual void vfn_0x4c_0045D690();
-	virtual void vfn_0x50_0045D690();
-	virtual void vfn_0x54_0045D690();
-	virtual void vfn_0x58_0045D690();
-	virtual void vfn_0x5c_0045D690();
-	virtual void vfn_0x60_0045D690();
-	virtual void vfn_0x64_0045D690();
-	virtual void vfn_0x68_0045D690();
-	virtual void vfn_0x6c_0045D690();
-	virtual void vfn_0x70_0045D690();
-	virtual void RemovePropA(cISC4Occupant *occupant);   // 0x74
 };
 extern cISC4City *DAT_00b43cec_0045D690;
 

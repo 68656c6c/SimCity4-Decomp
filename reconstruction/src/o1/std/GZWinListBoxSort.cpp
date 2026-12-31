@@ -120,7 +120,7 @@ bool cGZWinListBox::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
         return true;
     }
     CaptureMouse();
-    if (!(idx >= GetCount() || idx == Slot12()))
+    if (!(idx >= GetCount() || idx == GetSelection()))
         SelectItem(idx, true);
     if (unk120 == idx)
     {

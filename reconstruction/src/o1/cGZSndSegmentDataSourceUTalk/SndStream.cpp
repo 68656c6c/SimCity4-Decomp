@@ -260,7 +260,7 @@ bool cStmA::HasBuffer()
 	return buffer3C != 0;
 }
 
-// (cStmA::GetName, 0x0096C061, is the same code as cSndSystem::GetSoundPath in w12_snd.cpp)
+// (cStmA::GetName, 0x0096C061, is the same code as cGZSndSys::GetSoundPath in w12_snd.cpp)
 
 #pragma code_seg(".text$0096C065")
 bool cStmA::IsLocked()

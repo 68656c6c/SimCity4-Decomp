@@ -8,6 +8,7 @@
 #include "cIGZWin.h"
 #include "cISC4City.h"
 #include "cISC4Lot.h"
+#include "cISC4LotManager.h"
 
 // codegen-only: novtable, the string constructors here store only the cRZString vtable
 class __declspec(novtable) cIGZUnknownNV
@@ -204,17 +205,6 @@ public:
 	virtual uint32_t GetType();                      // +0x1c
 	virtual void GetPosition(cS3DVector3 &position); // +0x20
 };
-class cOccupant_00437D10 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void GetPosition(cS3DVector3 &position); // +0x20
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual int GetHighlight();                      // +0x40
-	virtual void SetHighlight(int highlight, int arg2);   // +0x44
-};
 struct cCondition_00437D10
 {
 	float value;
@@ -223,7 +213,7 @@ struct cCondition_00437D10
 class cISC4BuildingOccupant_00437D10 : public cIGZUnknown     // iid 0x87DDA3A9
 {
 public:
-	virtual cOccupant_00437D10 *AsOccupant();                 // +0x0c
+	virtual cISC4Occupant *AsOccupant();                 // +0x0c
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20();
 	virtual const cCondition_00437D10 &vfn_0x24();
@@ -233,17 +223,7 @@ public:
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void GetName(cIGZString &name);          // +0x4c
 };
-class cISC4LotManager_00437D10
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual cISC4Lot *GetLot_00437D10(const cS3DVector3 &position);     // +0x14
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual cISC4Lot *GetOccupantLot(cOccupant_00437D10 *occupant);     // +0x38
-};
-extern cISC4LotManager_00437D10 *gLotManager_00437D10;                 // 0xB43D08
+extern cISC4LotManager *gLotManager_00437D10;                 // 0xB43D08
 
 class cISC4View3DWin_00437D10
 {
@@ -326,10 +306,10 @@ bool cSC4MySimInputControlChangeHouse_00437D10::OnMouseMove(int x, int y, uint32
 		&& building->vfn_0x24().AtLeast(kMinCondition_00437D10) && building->vfn_0x2c() == 1
 		&& target->query.vfn_0x1c(building, 1, 1))
 	{
-		cISC4LotManager_00437D10 *lotManager = gLotManager_00437D10;
+		cISC4LotManager *lotManager = gLotManager_00437D10;
 		int level = lotManager->GetOccupantLot(building->AsOccupant())->GetOccupantWealth();
 		building->GetName(name);
-		cOccupant_00437D10 *occupant = building->AsOccupant();
+		cISC4Occupant *occupant = building->AsOccupant();
 		cISC4Lot *lot = gLotManager_00437D10->GetOccupantLot(occupant);
 		bool ready = false;
 		if (lot)
@@ -376,7 +356,7 @@ bool cSC4MySimInputControlChangeHouse_00437D10::OnMouseMove(int x, int y, uint32
 			callout->SetGauge(gauge_00437D10.image, 3, fraction);
 			callout->SetTitle(name);
 			cS3DVector3 position;
-			building->AsOccupant()->GetPosition(position);
+			building->AsOccupant()->GetPosition(&position);
 			int cellX, cellZ;
 			gCity_00437D10->PositionToCell(position.x, position.z, cellX, cellZ);
 			cISC4ResidentialSimulator_00437D10 *source = gResidentialSimulator_00437D10;

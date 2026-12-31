@@ -54,11 +54,6 @@ public:
 	virtual void vfn_0x3c() = 0;
 	virtual void SetMode(int mode) = 0;               // +0x40
 };
-class cISCPropertyHolder_004902E0 : public cIGZUnknown
-{
-public:
-	virtual bool HasProperty(uint32_t id) = 0;        // +0x0c
-};
 class cISC43DPlaceableObject_004902E0 : public cIGZUnknown
 {
 public:
@@ -69,7 +64,7 @@ class cISC4Occupant_004902E0 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0; virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0;
-	virtual cISCPropertyHolder_004902E0 *AsPropertyHolder() = 0;   // +0x18
+	virtual cISCPropertyHolder *AsPropertyHolder() = 0;   // +0x18
 	virtual void vfn_0x1c() = 0; virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0;
 	virtual void vfn_0x2c() = 0; virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0;
 	virtual void vfn_0x3c() = 0; virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0;
@@ -86,14 +81,14 @@ struct cSC4App_004902E0 { char pad_0x00[0x24]; cSC4GlobalSettings_004902E0 *sett
 extern cSC4App_004902E0 *DAT_00b43cc4_004902E0;
 uint32_t GetModelResourceType_004902E0(cISC4Occupant_004902E0 *occupant);                        // 0x00496950, the name is a guess
 bool GetAnimatedModelFromResourceKey_004902E0(cGZPersistResourceKey &key, cIS3DModelInstanceAnimated_004902E0 **model); // 0x007FEDE0
-bool GetUint8Property_004902E0(cISCPropertyHolder_004902E0 *holder, uint32_t id, uint8_t &value);   // 0x005FD3C0
+bool GetUint8Property_004902E0(cISCPropertyHolder *holder, uint32_t id, uint8_t &value);   // 0x005FD3C0
 float *MaxElement_004902E0(float *first, float *last);         // 0x00466660, std::max_element
 class cSC4ModelMaker_004902E0
 {
 public:
 	cIS3DModelInstance_004902E0 *AddModel(cISC4Occupant_004902E0 *occupant, const cGZPersistResourceKey &modelKey, int, int rotation, bool useRotation, const cS3DVector3 *position, const cS3DVector3 *offset);
 	cIS3DModelInstance_004902E0 *CreatePlaceHolderModelInstance(cISC4Occupant_004902E0 *occupant, int zoom, int viewRotation, int rotation, bool isFixed);   // 0x0048F920
-	void FindModelTransform(cISCPropertyHolder_004902E0 *properties, bool useRotation, int rotation, const cS3DVector3 *position, const cS3DVector3 *offset, cS3DTransform_004902E0 *transform);   // 0x0048FA40
+	void FindModelTransform(cISCPropertyHolder *properties, bool useRotation, int rotation, const cS3DVector3 *position, const cS3DVector3 *offset, cS3DTransform_004902E0 *transform);   // 0x0048FA40
 
 	char pad_0x000[0x10];
 	cIGZPersistResourceManager *resourceManager;      // +0x10
@@ -117,7 +112,7 @@ cIS3DModelInstance_004902E0 *cSC4ModelMaker_004902E0::AddModel(cISC4Occupant_004
 {
 	cIS3DModelInstance_004902E0 *instance = 0;
 	uint32_t type = GetModelResourceType_004902E0(occupant);
-	cISCPropertyHolder_004902E0 *properties = occupant->AsPropertyHolder();
+	cISCPropertyHolder *properties = occupant->AsPropertyHolder();
 	cIS3DResModel *resource = 0;
 	cGZPersistResourceKey key = modelKey;
 	if (type != 0 && (type == 0xea123be1 || type == 0xaa123bf9))

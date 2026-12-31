@@ -5,29 +5,19 @@
 #include <set>
 #include "cRZString.h"
 #include "cBrowserString.h"
+#include "cHTMLAnchor.h"
+#include "cHTMLBODY.h"
 #include "cHTMLDocument.h"
+#include "cIGZWWWSystem.h"
+#include "cRZURL.h"
 #include "cHtmlSink.h"
 
-class cHTMLElement
-{
-public:
-	virtual ~cHTMLElement();
-	char body[0x24];
-};
 extern std::set<int> gTagSet00B6250C;
 extern std::set<int> gTagSet00B624E8;
 bool IsInTagSet(int tag, const std::set<int> &set);  // 0x008FEE4A (cdecl)
 
 extern int gHtml62490, gHtml62498, gHtml6249c;
 #define FLD(T, off) (*(T *)((char *)this + (off)))
-
-class cHTMLContainerElement : public cHTMLElement
-{
-public:
-	cHTMLContainerElement(int id);   // 0x008FECBD
-	int Count() { return *(int **)((char *)this + 0x20) - *(int **)((char *)this + 0x1c); }
-	bool Has() { return (unsigned)Count() > 0; }
-};
 
 struct cStrTmp
 {
@@ -37,35 +27,7 @@ struct cStrTmp
 	unsigned rc;
 };
 
-class cHtmlItem04 : public cHTMLContainerElement
-{
-public:
-	cHtmlItem04();   // 0x009087A7
-	void SetP28(const cRZString *src);   // 0x008FFE8F
-	void SetP2C(const cRZString *src);   // 0x008FFEB8
-	void SetP30(const cRZString *src);   // 0x008FFEE1
-	cRZString *p28, *p2c, *p30;
-};
-struct cURL2
-{
-	cURL2();   // 0x008216E0
-	~cURL2();   // 0x008128A0
-	void Resolve(cRZString *rel, void *base);   // 0x00823A90
-	cRZString *Get();   // 0x008216C0
-	char unknown_0x00[0xc0];
-};
-struct cObjV
-{
-	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-	virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-	virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-	virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-	virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-	virtual bool Check(cRZString *s);
-};
-struct cDocX { char unknown_0x00[0x30]; int v30; int v34; };
-struct cPtrVec { void PushBack(cHtmlItem04 *const &p); };   // 0x008FF785
+struct cPtrVec { void PushBack(cHTMLAnchor *const &p); };   // 0x008FF785
 
 class cHtmlItem22 : public cHTMLContainerElement
 {
@@ -103,7 +65,7 @@ top:
 		ParseBLOCK(item);
 		goto top;
 	}
-	if ((state == 0x6e || (ok = SkipUntilToken(0x6e))) && item->Has())
+	if ((state == 0x6e || (ok = SkipUntilToken(0x6e))) && item->HasChildren())
 	{
 		sink->Add(item);
 		return ok;
@@ -259,21 +221,21 @@ bool cHTMLDocument::ParseAnchor(cHtmlSink *sink)
 	cRZString str;
 	bool ok = true;
 	bool found = false;
-	cHtmlItem04 *item = new cHtmlItem04;
+	cHTMLAnchor *item = new cHTMLAnchor;
 	if (FindAttribute("HREF", &str, 1))
 	{
-		item->SetP28(&str);
-		if (FLD(void *, 0xb8))
+		item->SetHRef(str);
+		if (documentURL)
 		{
-			cURL2 url;
-			url.Resolve(&str, FLD(void *, 0xb8));
-			item->SetP2C(url.Get());
+			cRZURL url;
+			url.ChangeURL(str, documentURL);
+			item->SetFullURL(url.GetFullURL());
 		}
 		found = true;
 	}
 	if (FindAttribute("NAME", &str, 1))
 	{
-		item->SetP30(&str);
+		item->SetName(str);
 		FLD(cPtrVec, 0xc8).PushBack(item);
 	}
 	EndTagX("ParseA", "A");
@@ -282,16 +244,16 @@ bool cHTMLDocument::ParseAnchor(cHtmlSink *sink)
 	if (found)
 	{
 		int v;
-		cObjV *o = FLD(cObjV *, 0x30);
-		if (o && item->p2c && o->Check(item->p2c))
+		cIGZWWWSystem *web = system;
+		if (web && item->fullURL && web->IsVisitedURL(*item->fullURL))
 		{
-			cDocX *doc = FLD(cDocX *, 0x14);
-			v = doc ? doc->v34 : gHtml62498;
+			cHTMLBODY *root = body;
+			v = root ? root->visitedLinkColor : gHtml62498;
 		}
 		else
 		{
-			cDocX *doc = FLD(cDocX *, 0x14);
-			v = doc ? doc->v30 : gHtml62490;
+			cHTMLBODY *root = body;
+			v = root ? root->linkColor : gHtml62490;
 		}
 		FLD(int, 0x150) |= 4;
 		FLD(int, 0x14c) = v;

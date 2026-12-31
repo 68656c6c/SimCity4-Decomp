@@ -8,6 +8,7 @@
 #include "cRZString.h"
 #include "cIGZWin.h"
 #include "cRZDirectory.h"
+#include "cGZWinListBox.h"
 
 struct cGraphicFileLess_007BBD70_007BBD70
 {
@@ -17,41 +18,6 @@ struct cGraphicFileLess_007BBD70_007BBD70
 bool RZGetFileExtension_00918417_007BBD70(const cIGZString &path, cIGZString &extension);
 extern "C" int __cdecl _strnicmp_00A044F0_007BBD70(const char *left, const char *right, unsigned int count);
 
-class cIGZWinListBox_007BBD70_007BBD70
-{
-public:
-	virtual void vfn_0x00_007BBD70();
-	virtual void vfn_0x04_007BBD70();
-	virtual void vfn_0x08_007BBD70();
-	virtual void vfn_0x0c_007BBD70();
-	virtual void vfn_0x10_007BBD70();
-	virtual void vfn_0x14_007BBD70();
-	virtual void vfn_0x18_007BBD70();
-	virtual void vfn_0x1c_007BBD70();
-	virtual void vfn_0x20_007BBD70();
-	virtual void vfn_0x24_007BBD70();
-	virtual void vfn_0x28_007BBD70();
-	virtual void vfn_0x2c_007BBD70();
-	virtual int GetSelection();   // 0x30
-	virtual void vfn_0x34_007BBD70();
-	virtual void vfn_0x38_007BBD70();
-	virtual void vfn_0x3c_007BBD70();
-	virtual void vfn_0x40_007BBD70();
-	virtual void vfn_0x44_007BBD70();
-	virtual void vfn_0x48_007BBD70();
-	virtual void vfn_0x4c_007BBD70();
-	virtual void vfn_0x50_007BBD70();
-	virtual void vfn_0x54_007BBD70();
-	virtual void vfn_0x58_007BBD70();
-	virtual void vfn_0x5c_007BBD70();
-	virtual void vfn_0x60_007BBD70();
-	virtual void vfn_0x64_007BBD70();
-	virtual void vfn_0x68_007BBD70();
-	virtual void vfn_0x6c_007BBD70();
-	virtual void vfn_0x70_007BBD70();
-	virtual void vfn_0x74_007BBD70();
-	virtual int GetItemCount();   // 0x78
-};
 class cSC4WinSnapshotAlbum_007BBD70_007BBD70
 {
 public:
@@ -64,7 +30,7 @@ public:
 	uint8_t pad_0x00[0x0c];
 	cIGZWin *mpWin;
 	uint8_t pad_0x10[0x24 - 0x10];
-	cIGZWinListBox_007BBD70_007BBD70 *mpAlbumList;        // +0x24
+	cIGZWinListBox *mpAlbumList;        // +0x24
 	uint8_t pad_0x28[0x40 - 0x28];
 	cRZString mAlbumRoot;                        // +0x40
 	std::vector<cRZString> mAlbums;              // +0x54
@@ -87,7 +53,7 @@ bool cSC4WinSnapshotAlbum_007BBD70_007BBD70::RefreshGraphicList(bool *changed)
 		{
 			if (mpAlbumList)
 			{
-				if (mpAlbumList->GetItemCount() != 0)
+				if (mpAlbumList->GetCount() != 0)
 					mCurrentAlbum = mAlbums[mpAlbumList->GetSelection()];
 				else
 				{

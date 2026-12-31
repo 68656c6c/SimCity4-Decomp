@@ -1,6 +1,6 @@
-// cSC4Advice (clsid 0x8A09F5F4, interface cISC4Advice_0040D330 0x8A09F5F5; Mac: cSC4Advice in
-// ext/mac/.../function-details.tsv, method order of the cISC4Advice_0040D330 interface matches
-// the vtable at 0x00A808B8). Layout (inferred): +0 cISC4Advice_0040D330, +4 cRZUnknown (vtable
+// cSC4Advice (clsid 0x8A09F5F4, interface cISC4Advice 0x8A09F5F5; Mac: cSC4Advice in
+// ext/mac/.../function-details.tsv, method order of the cISC4Advice interface matches
+// the vtable at 0x00A808B8). Layout (inferred): +0 cISC4Advice, +4 cRZUnknown (vtable
 // 0xA8089C), +0xC cIGZSerializable_0040D330 (vtable 0xA80884), members from +0x10.
 #include <string>
 #include <list>
@@ -13,10 +13,10 @@
 // event subject (location/object) of an advice; only the used slots
                    // 0x00B207C4
 
-// ---- cSC4Advisor_0040D330 (Mac: cSC4Advisor_0040D330, 0x40D380-0x411000) and its derived_0040D330 class
+// ---- cSC4Advisor (Mac: cSC4Advisor, 0x40D380-0x411000) and its derived_0040D330 class
 // cSC4AdvisorBase (Mac name; Windows vtable 0xA812CC). Layout (inferred):
-// +0 cRZUnknown (vtable 0xA81204), +8 cISC4Advisor_0040D330 (0xA811B0), +0xC cIGZSerializable_0040D330
-// (0xA81194), +0x10 cIGZMessageTarget_0040D330 (0xA81184), members from +0x14.
+// +0 cRZUnknown (vtable 0xA81204), +8 cISC4Advisor (0xA811B0), +0xC cIGZSerializable_0040D330
+// (0xA81194), +0x10 cIGZMessageTarget2 (0xA81184), members from +0x14.
 #include <map>
 #include <list>
 #include "cISCLua.h"

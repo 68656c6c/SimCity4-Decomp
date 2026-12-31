@@ -3,45 +3,34 @@
 #pragma intrinsic(sqrt)
 #include "cRZRandom.h"
 #include "cISC4ComponentEffect.h"
+#include "cS3DMatrix3.h"
+#include "cS3DVector3.h"
 extern float DAT_00b0a664_005B3000;   // 1.0f
-struct Vec3_005B3000
+__forceinline cS3DVector3 & operator/=(cS3DVector3 &vector, float divisor)
+{ float factor = DAT_00b0a664_005B3000 / divisor; vector.x *= factor; vector.y *= factor; vector.z *= factor; return vector; }
+
+__forceinline void SetLength(cS3DVector3 &vector, float length)
 {
-	float x, y, z;
-	Vec3_005B3000() {}
-	Vec3_005B3000(float px, float py, float pz) : x(px), y(py), z(pz) {}
-	Vec3_005B3000(const Vec3_005B3000 &o) : x(o.x), y(o.y), z(o.z) {}
-	Vec3_005B3000 &operator=(const Vec3_005B3000 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	float operator[](int i) const { return (&x)[i]; }
-	float &operator[](int i) { return (&x)[i]; }
-	Vec3_005B3000 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-	Vec3_005B3000 &operator/=(float divisor) { float factor = DAT_00b0a664_005B3000 / divisor; x *= factor; y *= factor; z *= factor; return *this; }
-	// codegen-only: __forceinline (tested: as a plain inline function cl calls it, the original has it inline)
-	__forceinline void SetLength(float length)
-	{
-		float square = x * x + y * y + z * z;
-		if (square > 0.0f)
-			*this *= length / (float)sqrt(square);
-	}
-};
-struct Matrix3_005B3000
-{
-	Vec3_005B3000 rows[3];
-};
+	float square = vector.x * vector.x + vector.y * vector.y + vector.z * vector.z;
+	if (square > 0.0f)
+		vector *= length / (float)sqrt(square);
+}
+
 // row vector times matrix: the inverse of a rotation
-inline Vec3_005B3000 operator*(const Vec3_005B3000 &v, const Matrix3_005B3000 &a)
+inline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DMatrix3 &a)
 {
-	return Vec3_005B3000(v.x * a.rows[0].x + v.y * a.rows[1].x + v.z * a.rows[2].x, v.x * a.rows[0].y + v.y * a.rows[1].y + v.z * a.rows[2].y,
+	return cS3DVector3(v.x * a.rows[0].x + v.y * a.rows[1].x + v.z * a.rows[2].x, v.x * a.rows[0].y + v.y * a.rows[1].y + v.z * a.rows[2].y,
 		v.x * a.rows[0].z + v.y * a.rows[1].z + v.z * a.rows[2].z);
 }
 struct cS3DTransform_005B3000
 {
 	unsigned char serial;   // +0x0, change counter
 	unsigned char flags;    // +0x1
-	Matrix3_005B3000 rotation;       // +0x4
-	Vec3_005B3000 position;          // +0x28
+	cS3DMatrix3 rotation;       // +0x4
+	cS3DVector3 position;          // +0x28
 	float scale;            // +0x34
 	// codegen-only: __forceinline (tested: as a plain inline function cl calls it, the original has it inline)
-	__forceinline void InverseTransformVector(Vec3_005B3000 &v) const { v = v * rotation; v /= scale; }
+	__forceinline void InverseTransformVector(cS3DVector3 &v) const { v = v * rotation; v /= scale; }
 };
 extern cRZRandom gRandom_005B3000;                // 0xB22DF8
 inline float RandomInRange_005B3000(double low, double high) { return (float)gRandom_005B3000.RandomDoubleRangeUniform(low, high); }
@@ -52,11 +41,11 @@ struct FloatRange_005B3000
 };
 struct cS3DBox_005B3000
 {
-	Vec3_005B3000 low, high;
+	cS3DVector3 low, high;
 	// codegen-only: __forceinline (tested: as a plain inline function cl calls it, the original has it inline)
-	__forceinline Vec3_005B3000 RandomPoint() const
+	__forceinline cS3DVector3 RandomPoint() const
 	{
-		Vec3_005B3000 point;
+		cS3DVector3 point;
 		point[0] = RandomInRange_005B3000(low[0], high[0]);
 		point[1] = RandomInRange_005B3000(low[1], high[1]);
 		point[2] = RandomInRange_005B3000(low[2], high[2]);
@@ -75,7 +64,7 @@ struct ParticlesDescription_005B3000                      // reference-counted w
 	FloatRange_005B3000 lifeTime;                 // +0x028
 	cS3DBox_005B3000 directions;                  // +0x030
 	char pad_0x48[0x98];
-	Vec3_005B3000 field_0xe0;
+	cS3DVector3 field_0xe0;
 	char pad_0xec[0x88];
 	FloatRange_005B3000 field_0x174;
 	FloatRange_005B3000 speed;                    // +0x17C
@@ -126,17 +115,17 @@ public:
 	int field_0x128;
 	char pad_0x12c[0xc];
 	int field_0x138;
-	Vec3_005B3000 field_0x13c;
+	cS3DVector3 field_0x13c;
 	float field_0x148;
 	char pad_0x14c[4];
-	Vec3_005B3000 velocity;                       // +0x150
+	cS3DVector3 velocity;                       // +0x150
 	bool hasEdgeNormal;                  // +0x15c
-	Vec3_005B3000 edgeNormal;                     // +0x160
+	cS3DVector3 edgeNormal;                     // +0x160
 	char pad_0x16c[0x1c];
 	int transition;                      // +0x188
 	int field_0x18c;
 	float delay;                         // +0x190
-	Vec3_005B3000 worldPosition;                  // +0x194
+	cS3DVector3 worldPosition;                  // +0x194
 };
 #pragma code_seg(".text$005B3000")
 void cSC4ParticlesEffect_005B3000::Start(int newTransition)
@@ -156,7 +145,7 @@ void cSC4ParticlesEffect_005B3000::Start(int newTransition)
 				velocity[1] = 0.0f;               // by index: the binary reads the description only after this store
 				if (description->Flag(24))
 				{
-					velocity.SetLength(description->speed.Random());
+					SetLength(velocity, description->speed.Random());
 					field_0x148 = description->field_0x174.Random();
 				}
 				else

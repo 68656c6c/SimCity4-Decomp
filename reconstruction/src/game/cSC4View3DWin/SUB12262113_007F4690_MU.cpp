@@ -5,6 +5,7 @@
 #include "cRZAutoRefCount.h"
 #include <set>
 #include "cGZMessage.h"
+#include "cIGZCommandServer.h"
 
 // a value and the button id it belongs to
 struct sIdValue_007F4690_007F4690
@@ -113,28 +114,6 @@ public:
 	virtual void vfn_0x24();
 	virtual void vfn_0x28();
 	virtual void vfn_0x2c(int unknown, uint32_t id, int unknown2, int unknown3, int unknown4);   // 0x2c
-};
-class cIGZCommandServer_007F4690_007F4690 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_007F4690();
-	virtual void vfn_0x10_007F4690();
-	virtual void vfn_0x14_007F4690();
-	virtual void vfn_0x18_007F4690();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28();
-	virtual void vfn_0x2c();
-	virtual void vfn_0x30_007F4690();
-	virtual void vfn_0x34_007F4690();
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c_007F4690();
-	virtual void vfn_0x40_007F4690();
-	virtual void vfn_0x44_007F4690();
-	virtual void vfn_0x48_007F4690();
-	virtual void vfn_0x4c_007F4690();
-	virtual void vfn_0x50(uint32_t command, int unknown, int unknown2);   // 0x50
 };
 class cISC4DayNight_007F4690_007F4690 : public cIGZUnknown
 {
@@ -277,7 +256,7 @@ public:
 	virtual cISC4CityWindow_007F4690_007F4690 *GetAdvisorSystem();   // 0x144
 	virtual cISC4ViewInputControl_007F4690_007F4690 *GetTutorialSystem();   // 0x148
 };
-extern cIGZCommandServer_007F4690_007F4690 *DAT_00b43cb0_007F4690;
+extern cIGZCommandServer *DAT_00b43cb0_007F4690;
 extern cIGZSound_007F4690_007F4690 *DAT_00b43cb8_007F4690;
 extern cISC4City_007F4690_007F4690 *DAT_00b43cec_007F4690;
 extern cISC4DayNight_007F4690_007F4690 *DAT_00b43db8_007F4690;
@@ -481,10 +460,10 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 				sound_007F4690->vfn_0x2c(1, 0x4a5c31d7, 0, 0, 0);
 		}
 	case 0x44:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935e3f, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935e3f, 0, 0);
 		break;
 	case 0x98f4f6c:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935e2d, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935e2d, 0, 0);
 		break;
 	case 0x991ee13:
 		if (win)
@@ -506,7 +485,7 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 			InvokeSecondaryMenu_007E5C10_007F4690(0xc9930681, 0x699306ed, win, 0x991ee39);
 		break;
 	case 0xb954123:
-		DAT_00b43cb0_007F4690->vfn_0x50(0xb980581, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0xb980581, 0, 0);
 		break;
 	case 0x41:
 	case 0x15200002:
@@ -545,10 +524,10 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 		break;
 	case 0x2992f72c:
 		CloseTertiaryMenu_007F4690();
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935dee, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935dee, 0, 0);
 		break;
 	case 0x2a4fbb08:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935cc9, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935cc9, 0, 0);
 		break;
 	case 0x29:
 	case 0x31:
@@ -563,10 +542,10 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 			DoTransport_007F3C10_007F4690(win, message);
 		break;
 	case 0x4992046a:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935cb7, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935cb7, 0, 0);
 		break;
 	case 0x4a4fbb60:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935cb2, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935cb2, 0, 0);
 		break;
 	case 0x4bb92c1f:
 		{
@@ -602,29 +581,29 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 		}
 		break;
 	case 0x6a4fbb31:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935cb0, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935cb0, 0, 0);
 		break;
 	case 0x8998bbdf:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935cb5, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935cb5, 0, 0);
 		break;
 	case 0x8a4fbaea:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935ccc, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935ccc, 0, 0);
 		break;
 	case 0x8b96b73e:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935cf4, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935cf4, 0, 0);
 		break;
 	case 0x99887766:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935cf3, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935cf3, 0, 0);
 		break;
 	case 0xa98f4f88:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935e34, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935e34, 0, 0);
 		break;
 	case 0xa994824d:
 		if (win)
 			InvokeSecondaryMenu_007E5C10_007F4690(0xe99237ff, 0xc99237a0, win, id);
 		break;
 	case 0xaa5543a1:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x2a94a5b6, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x2a94a5b6, 0, 0);
 		break;
 	case 0xa9ed5617:
 		if (win)
@@ -634,7 +613,7 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 		}
 		break;
 	case 0xaba7ed0a:
-		DAT_00b43cb0_007F4690->vfn_0x50(0xabcdee11, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0xabcdee11, 0, 0);
 		break;
 	case 0xab9537b7:
 		if (win)
@@ -657,26 +636,26 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 		DoDayNight_007E70C0_007F4690(id);
 		break;
 	case 0xc998bb81:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935cad, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935cad, 0, 0);
 		break;
 	case 0xca58ebb7:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935e2a, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935e2a, 0, 0);
 		break;
 	case 0xcb95412c:
-		DAT_00b43cb0_007F4690->vfn_0x50(0xb980587, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0xb980587, 0, 0);
 		break;
 	case 0xe9920494:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935cba, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935cba, 0, 0);
 		break;
 	case 0xe991ee2f:
 		if (win)
 			InvokeSecondaryMenu_007E5C10_007F4690(0x4992f764, 0xe992f711, win, 0xe991ee2f);
 		break;
 	case 0xe999c820:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935d36, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935d36, 0, 0);
 		break;
 	case 0xe99237b4:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6a935dc9, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6a935dc9, 0, 0);
 		break;
 	case 0x36:
 	case 0xa32ddd2:
@@ -701,7 +680,7 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 			DoLandscape_007ED720_007F4690(win, message);
 		break;
 	case 0xeb9541eb:
-		DAT_00b43cb0_007F4690->vfn_0x50(0x6b98058a, 0, 0);
+		DAT_00b43cb0_007F4690->ExecuteCommand(0x6b98058a, 0, 0);
 		break;
 	case 0xea6fa936:
 		field_0x30c->HideWindow();

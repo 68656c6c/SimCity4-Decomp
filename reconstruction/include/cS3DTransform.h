@@ -5,12 +5,16 @@
 
 struct cS3DTransform
 {
-	cS3DTransform() : changeCount(0), changeFlags(0) { SetIdentity(); }
-	cS3DTransform(const cS3DTransform &other) : changeCount(0), rotation(other.rotation), position(other.position), scale(other.scale)
+	enum { kTranslated = 1, kScaled = 2, kRotated = 4 };   // the bits of changeFlags
+
+	__forceinline cS3DTransform() : changeCount(0), changeFlags(0) { SetIdentity(); }
+	// For the sources that show the fill of the vector constructor: see cS3DVector3.h.
+	__forceinline explicit cS3DTransform(const float &all) : changeCount(0), changeFlags(0), rotation(all), position(all) { SetIdentity(); }
+	__forceinline cS3DTransform(const cS3DTransform &other) : changeCount(0), rotation(other.rotation), position(other.position), scale(other.scale)
 	{
 		changeFlags = other.changeFlags;
 	}
-	cS3DTransform &operator=(const cS3DTransform &other)
+	__forceinline cS3DTransform &operator=(const cS3DTransform &other)
 	{
 		++changeCount;
 		rotation = other.rotation;
@@ -20,7 +24,7 @@ struct cS3DTransform
 		return *this;
 	}
 
-	void SetIdentity()
+	__forceinline void SetIdentity()
 	{
 		rotation.SetIdentity();
 		scale = 1.0f;
@@ -28,33 +32,70 @@ struct cS3DTransform
 		changeFlags = 0;
 		changeCount = 0;
 	}
-	void SetPosition(const cS3DVector3 &newPosition)
+	// Only a transform that something was set in changes, and the change is counted.
+	__forceinline void Reset()
+	{
+		if (changeFlags) {
+			rotation.SetIdentity();
+			scale = 1.0f;
+			position.Set(0.0f, 0.0f, 0.0f);
+			changeFlags = 0;
+			++changeCount;
+		}
+	}
+	__forceinline void SetPosition(const cS3DVector3 &newPosition)
 	{
 		position = newPosition;
-		changeFlags |= 1;
+		changeFlags |= kTranslated;
 		++changeCount;
 	}
-	void SetScale(float newScale)
+	__forceinline void SetScale(float newScale)
 	{
 		scale = newScale;
 		if (newScale == 1.0f)
-			changeFlags &= ~2;
+			changeFlags &= ~kScaled;
 		else
-			changeFlags |= 2;
+			changeFlags |= kScaled;
 		++changeCount;
 	}
-	void RotateY(float angle)
+	__forceinline void SetRotation(const cS3DMatrix3 &newRotation)
+	{
+		rotation = newRotation;
+		changeFlags |= kRotated;
+		++changeCount;
+	}
+	__forceinline void ClearRotation()
+	{
+		if (changeFlags & kRotated) {
+			rotation.SetIdentity();
+			changeFlags &= ~kRotated;
+			++changeCount;
+		}
+	}
+	__forceinline void RotateX(float angle)
+	{
+		rotation.RotateX(angle);
+		changeFlags |= kRotated;
+		++changeCount;
+	}
+	__forceinline void RotateY(float angle)
 	{
 		rotation.RotateY(angle);
-		changeFlags |= 4;
+		changeFlags |= kRotated;
 		++changeCount;
 	}
-	void TransformVector(cS3DVector3 &vector) const
+	__forceinline void RotateZ(float angle)
+	{
+		rotation.RotateZ(angle);
+		changeFlags |= kRotated;
+		++changeCount;
+	}
+	__forceinline void TransformVector(cS3DVector3 &vector) const
 	{
 		vector = rotation * vector;
 		vector *= scale;
 	}
-	void TransformPoint(cS3DVector3 &point) const
+	__forceinline void TransformPoint(cS3DVector3 &point) const
 	{
 		point = rotation * point;
 		point *= scale;
@@ -62,7 +103,7 @@ struct cS3DTransform
 	}
 
 	unsigned char changeCount;    // goes up with every change
-	unsigned char changeFlags;    // 1: position, 2: scale, 4: rotation set
+	unsigned char changeFlags;    // what was set in: kTranslated ...
 	cS3DMatrix3 rotation;         // +0x04
 	cS3DVector3 position;         // +0x28
 	float scale;                  // +0x34

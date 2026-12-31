@@ -3,6 +3,7 @@
 
 #include "gzcom.h"
 
+// the values of a sound property
 class cSndValue
 {
 public:

@@ -10,6 +10,7 @@
 #include "cIGZFramework.h"
 #include "cISC43DRender.h"
 #include "cISC4City.h"
+#include "cS3DVector3.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_004C38D0 { cIGZAllocatorService *p; ~AllocHold_004C38D0(); };   // 0x411870
@@ -53,21 +54,7 @@ template <class T, class U> inline bool operator!=(const ListAlloc_004C38D0<T> &
 
 extern float DAT_00b21858_004C38D0;                             // 0x00B21858, fill value of an unset vector component
 
-struct cS3DVector3_004C38D0
-{
-	float x, y, z;
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
-	enum tNoInit_004C38D0 { kNoInit };
-	explicit cS3DVector3_004C38D0(tNoInit_004C38D0) {}
-	cS3DVector3_004C38D0() : x(DAT_00b21858_004C38D0), y(DAT_00b21858_004C38D0), z(DAT_00b21858_004C38D0) {}
-	cS3DVector3_004C38D0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_004C38D0(const cS3DVector3_004C38D0 &v) : x(v.x), y(v.y), z(v.z) {}
-	cS3DVector3_004C38D0 &operator=(const cS3DVector3_004C38D0 &v) { x = v.x; y = v.y; z = v.z; return *this; }
-	cS3DVector3_004C38D0 operator+(const cS3DVector3_004C38D0 &v) const { return cS3DVector3_004C38D0(x + v.x, y + v.y, z + v.z); }
-	cS3DVector3_004C38D0 operator*(float scale) const { return cS3DVector3_004C38D0(x * scale, y * scale, z * scale); }
-};
-typedef std::vector<cS3DVector3_004C38D0> PathPoints_004C38D0;
+typedef std::vector<cS3DVector3> PathPoints_004C38D0;
 
 struct cSC4Rect_004C38D0
 {
@@ -196,13 +183,13 @@ class cISC4PathInfo_004C38D0
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10_004C38D0();
-	virtual const PathPoints_004C38D0 *GetBestPath(int kind, uint8_t entryEdge, uint8_t exitEdge, const cS3DVector3_004C38D0 &from, int, int);   // +0x14
+	virtual const PathPoints_004C38D0 *GetBestPath(int kind, uint8_t entryEdge, uint8_t exitEdge, const cS3DVector3 &from, int, int);   // +0x14
 	virtual void vfn_0x18_004C38D0(); virtual void vfn_0x1c_004C38D0();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50_004C38D0(); virtual void vfn_0x54_004C38D0();
-	virtual void GetPathMidpoint(const PathPoints_004C38D0 *path, cS3DVector3_004C38D0 &middle);   // +0x58
+	virtual void GetPathMidpoint(const PathPoints_004C38D0 *path, cS3DVector3 &middle);   // +0x58
 };
 
 class cISC4NetworkOccupant_004C38D0
@@ -258,7 +245,7 @@ public:
 	bool Init();                                          // 0x007DCD90
 	void SetScale(float scale);                           // 0x008B6DE0
 	void NewPath(cPathColor_004C38D0 color, float height, int arrows);   // 0x007DDC50
-	void AddPathVertex(const cS3DVector3_004C38D0 &vertex);        // 0x007DDB30
+	void AddPathVertex(const cS3DVector3 &vertex);        // 0x007DDB30
 private:
 	char pad_0x04[0x28];
 };
@@ -290,7 +277,7 @@ class cSC4ViewInputControlQuery_004C38D0   // TODO(layout): only the members use
 public:
 	void ShowAllRoutesThatIntersectCityRect(const cSC4Rect_004C38D0 &rect);
 	bool RouteIntersects_004C38D0(const cQueryRoute_004C38D0 &route, const cSC4Rect_004C38D0 &rect, bool all);                                          // 0x004C4AE0
-	void ShowRoute(cISC4RouteOccupant_004C38D0 *occupant, const cQueryRoute_004C38D0 &route, cS3DVector3_004C38D0 position, bool all, uint32_t mask);   // 0x004C5E20
+	void ShowRoute(cISC4RouteOccupant_004C38D0 *occupant, const cQueryRoute_004C38D0 &route, cS3DVector3 position, bool all, uint32_t mask);   // 0x004C5E20
 
 	char pad_0x00[0x48];
 	cRZAutoRefCount<cIGZWin> window;                      // +0x48
@@ -372,7 +359,7 @@ void cSC4ViewInputControlQuery_004C38D0::ShowAllRoutesThatIntersectCityRect(cons
 			float left, top, right, bottom;
 			city->CellCenterToPosition(bounds.left, bounds.top, left, top);
 			city->CellCenterToPosition(bounds.right, bounds.bottom, right, bottom);
-			cS3DVector3_004C38D0 center_004C38D0(cS3DVector3_004C38D0::kNoInit);
+			cS3DVector3 center_004C38D0(0);
 			center_004C38D0[0] = (right + left) * 0.5f;
 			center_004C38D0[2] = (bottom + top) * 0.5f;
 			center_004C38D0[1] = GetClampedAltitude_004C38D0(terrain, center_004C38D0[0], center_004C38D0[2]);
@@ -405,7 +392,7 @@ void cSC4ViewInputControlQuery_004C38D0::ShowAllRoutesThatIntersectCityRect(cons
 			float left, top, right, bottom;
 			city->CellCenterToPosition(bounds.left, bounds.top, left, top);
 			city->CellCenterToPosition(bounds.right, bounds.bottom, right, bottom);
-			cS3DVector3_004C38D0 center_004C38D0(cS3DVector3_004C38D0::kNoInit);
+			cS3DVector3 center_004C38D0(0);
 			center_004C38D0[0] = (right + left) * 0.5f;
 			center_004C38D0[2] = (bottom + top) * 0.5f;
 			center_004C38D0[1] = GetClampedAltitude_004C38D0(terrain, center_004C38D0[0], center_004C38D0[2]);
@@ -424,12 +411,12 @@ void cSC4ViewInputControlQuery_004C38D0::ShowAllRoutesThatIntersectCityRect(cons
 #pragma code_seg()
 
 #pragma code_seg(".text$004C5E20")
-void cSC4ViewInputControlQuery_004C38D0::ShowRoute(cISC4RouteOccupant_004C38D0 *occupant, const cQueryRoute_004C38D0 &route, cS3DVector3_004C38D0 position, bool returnTrip, uint32_t mask)
+void cSC4ViewInputControlQuery_004C38D0::ShowRoute(cISC4RouteOccupant_004C38D0 *occupant, const cQueryRoute_004C38D0 &route, cS3DVector3 position, bool returnTrip, uint32_t mask)
 {
 	cISC4TrafficNetwork_004C38D0 *occupantManager = gTrafficNetwork_004C38D0;
 	cISC4City *city = gCity_004C38D0;
 	cISTETerrain *terrain = city->GetTerrain();
-	cS3DVector3_004C38D0 start, end, from, to;
+	cS3DVector3 start(DAT_00b21858_004C38D0), end(DAT_00b21858_004C38D0), from(DAT_00b21858_004C38D0), to(DAT_00b21858_004C38D0);
 	uint8_t lastType = 9;                                 // 9: nothing drawn yet, 10: after a link to another city
 	uint32_t count = 0;
 	bool visible = true;
@@ -477,7 +464,7 @@ void cSC4ViewInputControlQuery_004C38D0::ShowRoute(cISC4RouteOccupant_004C38D0 *
 			const CompressedRoute_004C38D0 *link = gTrafficSimulator_004C38D0->GetFerryRouteBetweenTiles(lastX, lastZ, cell.x, cell.z);
 			if (link)
 			{
-				cS3DVector3_004C38D0 point;
+				cS3DVector3 point(DAT_00b21858_004C38D0);
 				lastType = 10;
 				if (mask & 0x80000000)
 				{
@@ -564,14 +551,14 @@ void cSC4ViewInputControlQuery_004C38D0::ShowRoute(cISC4RouteOccupant_004C38D0 *
 					{
 						if (startsAtCell)
 							start.y = from.y - style.height;
-						pathView->AddPathVertex(cS3DVector3_004C38D0(start.x, start.y + style.height, start.z));
+						pathView->AddPathVertex(cS3DVector3(start.x, start.y + style.height, start.z));
 					}
 					pathView->AddPathVertex(from);
 				}
 				if (cell.entryEdge != 0xff && cell.exitEdge != 0xff && cell.exitEdge != (cell.entryEdge + 2) % 4)
 				{
 					// a turn: pull the middle of the path towards the corner
-					cS3DVector3_004C38D0 middle;
+					cS3DVector3 middle(DAT_00b21858_004C38D0);
 					pathInfo->GetPathMidpoint(path, middle);
 					middle.y += style.height;
 					middle = (to + from) * 0.25f + middle * 0.5f;
@@ -582,7 +569,7 @@ void cSC4ViewInputControlQuery_004C38D0::ShowRoute(cISC4RouteOccupant_004C38D0 *
 		}
 		else if (cityCells_004C38D0.Contains(cell.x, cell.z))
 		{
-			cS3DVector3_004C38D0 cellPosition;
+			cS3DVector3 cellPosition(DAT_00b21858_004C38D0);
 			city->CellCenterToPosition(cell.x, cell.z, cellPosition.x, cellPosition.z);
 			cellPosition.y = GetClampedAltitude_004C38D0(terrain, cellPosition.x, cellPosition.z) + style.height;
 			if (cell.pathType != lastType)

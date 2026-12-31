@@ -76,7 +76,7 @@ bool cGZWinTextEdit::GZPaint()
 	uint32_t lineStart = 0;
 	uint32_t lineEnd = 0;
 	int32_t extraX = 0;
-	bool focused = GetFocusWindow() == static_cast<cIGZWin *>(this);
+	bool focused = GetFocus() == static_cast<cIGZWin *>(this);
 	uint32_t foreground = ConvertPackedRGBToNative(colors[kColorText]);
 	uint32_t background = ConvertPackedRGBToNative(colors[kColorTextBackground]);
 	uint32_t selectedForeground = ConvertPackedRGBToNative(colors[kColorHighlighted]);

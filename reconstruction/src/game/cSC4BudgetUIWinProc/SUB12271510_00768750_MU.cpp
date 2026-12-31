@@ -9,6 +9,7 @@
 
 #include <stdlib.h>
 #include "cIGZWinMgr.h"
+#include "cIGZWinTextEdit.h"
 struct cGZMessage
 {
 	uint32_t type;
@@ -99,86 +100,7 @@ public:
 	virtual int GetValue();   // 0x20
 	virtual void SetValue(int value);   // 0x24
 };
-class cIGZWinTextEdit_00768750
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_00768750();
-	virtual void vfn_0x10_00768750();
-	virtual cIGZWin *AsIGZWin();   // 0x14
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c_00768750();
-	virtual void vfn_0x20_00768750();
-	virtual void vfn_0x24_00768750();
-	virtual void vfn_0x28_00768750();
-	virtual void vfn_0x2c_00768750();
-	virtual void vfn_0x30_00768750();
-	virtual void vfn_0x34_00768750();
-	virtual void vfn_0x38_00768750();
-	virtual void vfn_0x3c_00768750();
-	virtual void vfn_0x40_00768750();
-	virtual void vfn_0x44_00768750();
-	virtual void vfn_0x48_00768750();
-	virtual void vfn_0x4c_00768750();
-	virtual void vfn_0x50_00768750();
-	virtual void vfn_0x54_00768750();
-	virtual void vfn_0x58_00768750();
-	virtual void vfn_0x5c_00768750();
-	virtual void vfn_0x60_00768750();
-	virtual void vfn_0x64_00768750();
-	virtual void vfn_0x68_00768750();
-	virtual void vfn_0x6c_00768750();
-	virtual void vfn_0x70();   // 0x70
-	virtual void vfn_0x74_00768750();
-	virtual void vfn_0x78_00768750();
-	virtual void vfn_0x7c_00768750();
-	virtual void vfn_0x80_00768750();
-	virtual void vfn_0x84_00768750();
-	virtual void vfn_0x88_00768750();
-	virtual void vfn_0x8c_00768750();
-	virtual void vfn_0x90_00768750();
-	virtual void vfn_0x94_00768750();
-	virtual void vfn_0x98_00768750();
-	virtual void vfn_0x9c_00768750();
-	virtual void vfn_0xa0_00768750();
-	virtual void vfn_0xa4_00768750();
-	virtual void vfn_0xa8();
-	virtual void vfn_0xac_00768750();
-	virtual void vfn_0xb0_00768750();
-	virtual void GetText(cRZString &text);   // 0xb4
-	virtual void vfn_0xb8_00768750();
-	virtual int GetTextLength();   // 0xbc
-	virtual void SetText(const cRZString &text, bool notify);   // 0xc0
-	virtual void vfn_0xc4_00768750();
-	virtual void vfn_0xc8_00768750();
-	virtual void vfn_0xcc_00768750();
-	virtual void vfn_0xd0_00768750();
-	virtual void vfn_0xd4_00768750();
-	virtual void vfn_0xd8_00768750();
-	virtual void vfn_0xdc_00768750();
-	virtual void vfn_0xe0_00768750();
-	virtual void vfn_0xe4_00768750();
-	virtual void vfn_0xe8_00768750();
-	virtual void vfn_0xec_00768750();
-	virtual void vfn_0xf0_00768750();
-	virtual void vfn_0xf4_00768750();
-	virtual void vfn_0xf8_00768750();
-	virtual void vfn_0xfc_00768750();
-	virtual void vfn_0x100_00768750();
-	virtual void vfn_0x104_00768750();
-	virtual void vfn_0x108_00768750();
-	virtual void vfn_0x10c_00768750();
-	virtual void vfn_0x110_00768750();
-	virtual void vfn_0x114_00768750();
-	virtual void vfn_0x118_00768750();
-	virtual void vfn_0x11c_00768750();
-	virtual void vfn_0x120_00768750();
-	virtual void vfn_0x124_00768750();
-	virtual void vfn_0x128_00768750();
-	virtual void SetSelection(int start, int end);   // 0x12c
-};
+
 class cISC4BudgetSimulator_00768750
 {
 public:
@@ -370,20 +292,20 @@ bool cSC4BudgetUIWinProc_00768750::DoWinProcMessage(cIGZWin *sender, cGZMessage 
 			if (message.GetData2() == 0xd)
 			{
 				cIGZWin *panel = window->AsIGZWin()->GetParentWin()->GetChildWindowFromIDRecursive(0xaa3ac002);
-				cRZAutoRefCount<cIGZWinTextEdit_00768750> edit;
-				edit = reinterpret_cast<cIGZWinTextEdit_00768750 *>(message.data1);
+				cRZAutoRefCount<cIGZWinTextEdit> edit;
+				edit = reinterpret_cast<cIGZWinTextEdit *>(message.data1);
 				int index = (edit->AsIGZWin()->GetID() - 0xff) % 12;
 				if (panel->GetChildAsRecursive(index + 0x100, 0x231a1c57, edit.AsPPVoid()))
 				{
 					edit->SetSelection(0, edit->GetTextLength());
-					edit->vfn_0x70();
+					edit->ScrollToStart();
 					FUN_00913c46_00768750()->GZSetFocus(edit->AsIGZWin());
 				}
 			}
 			break;
 		case 0x9b1552d9:
 		{
-			cIGZWinTextEdit_00768750 *edit = reinterpret_cast<cIGZWinTextEdit_00768750 *>(message.data1);
+			cIGZWinTextEdit *edit = reinterpret_cast<cIGZWinTextEdit *>(message.data1);
 			int index = edit->AsIGZWin()->GetID() - 0x100;
 			// the binary has this test too (either comparison enters the block), so it is always true
 			if (index >= 0 || index < 12)
@@ -407,7 +329,7 @@ bool cSC4BudgetUIWinProc_00768750::DoWinProcMessage(cIGZWin *sender, cGZMessage 
 					int tenths = slider->GetValue();
 					FormatPercent_00768750(tenths / 10, tenths - tenths / 10 * 10, text);
 					edit->SetText(text, false);
-					edit->vfn_0x70();
+					edit->ScrollToStart();
 				}
 			}
 			break;
@@ -435,11 +357,11 @@ bool cSC4BudgetUIWinProc_00768750::DoWinProcMessage(cIGZWin *sender, cGZMessage 
 				uint32_t index = message.data1 - 0x200;
 				uint32_t tenths = message.GetData2();
 				FormatPercent_00768750(tenths / 10, tenths - tenths / 10 * 10, text);
-				cRZAutoRefCount<cIGZWinTextEdit_00768750> edit;
+				cRZAutoRefCount<cIGZWinTextEdit> edit;
 				if (window->AsIGZWin()->GetParentWin()->GetChildAsRecursive(index + 0x100, 0x231a1c57, edit.AsPPVoid()))
 				{
 					edit->SetText(text, false);
-					edit->vfn_0x70();
+					edit->ScrollToStart();
 				}
 				budgetSim->SetTaxRate(index, message.GetData2() * 0.1f);
 				FUN_00766d00_00768750();

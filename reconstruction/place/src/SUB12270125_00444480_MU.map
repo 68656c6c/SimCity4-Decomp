@@ -6,5 +6,5 @@ R ??0?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@PAVcIGZUnknown@@@Z
 R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
 R ?AsPPVoid@?$cRZAutoRefCount@VcISC4Lot_00444480@@@@QAEPAPAXXZ
 R ?AsPPVoid@?$cRZAutoRefCount@VcISC4PowerLineOccupant_00444480@@@@QAEPAPAXXZ
-R ?AsPPVoid@?$cRZAutoRefCount@VcISC4PowerPoleOccupant_00444480@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@UcISC4PowerPoleOccupant@@@@QAEPAPAXXZ
 R ?AsPPVoid@?$cRZAutoRefCount@VcISC4BuildingOccupant@@@@QAEPAPAXXZ

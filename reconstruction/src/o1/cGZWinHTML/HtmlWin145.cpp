@@ -1,861 +1,297 @@
 // flags: o1
-#include "cRZCriticalSection.h"
-// More cHW (HTML window) methods; this-relative offsets are those of the original object (names inferred).
-#include "cRZAutoRefCount.h"
+// cGZWinHTML: input, scroll bars, areas and scrolling to an anchor.
+#include "cGZWinHTML.h"
+#include "cHTMLAnchor.h"
+#include "cHTMLBODY.h"
+#include "cRZSize.h"
+#include "cHTMLDocument.h"
+#include "cIGZCursor.h"
 #include "cIGZFramework.h"
-#include "cHTMLDrawContext.h"
+#include "cIGZWWWSystem.h"
+#include "cIGZWinScrollbar.h"
+#include "models/RZSysServPtr.h"
 
-struct sz;
-
-struct cGZWinS
-{
-	void SetFillColorRGBCall(unsigned char r, unsigned char g, unsigned char b);   // 0x0099BFAC
-	void SetArea(int a, int b, int c, int d);   // 0x0099C837 (cGZWin::SetArea)
-};
-struct B99b774
-{
-	bool QueryInterface(uint32_t iid, void **ppv);   // 0x0099B774
-};
-
-struct IfWinS
-{
-	virtual void g0();
-	virtual void g1();
-	virtual void g2();
-	virtual void g3();
-	virtual void g4();
-	virtual void g5();
-	virtual void g6();
-	virtual void g7();
-	virtual void g8();
-	virtual void g9();
-	virtual void g10();
-	virtual void g11();
-	virtual void g12();
-	virtual void g13();
-	virtual void g14();
-	virtual void g15();
-	virtual void g16();
-	virtual void g17();
-	virtual void g18();
-	virtual void g19();
-	virtual void g20();
-	virtual void g21();
-	virtual void g22();
-	virtual void g23();
-	virtual void g24();
-	virtual void g25();
-	virtual void g26();
-	virtual void g27();
-	virtual void g28();
-	virtual void g29();
-	virtual void g30();
-	virtual void g31();
-	virtual void g32();
-	virtual void g33();
-	virtual void g34();
-	virtual void g35();
-	virtual void g36();
-	virtual void g37();
-	virtual void g38();
-	virtual void g39();
-	virtual void g40();
-	virtual int w();
-	virtual int h();
-	virtual void g43();
-	virtual void g44();
-	virtual void g45();
-	virtual void g46();
-	virtual void g47();
-	virtual void g48();
-	virtual void g49();
-	virtual void g50();
-	virtual void g51();
-	virtual void g52();
-	virtual void g53();
-	virtual void g54();
-	virtual void setrect(int,int,int,int);
-	virtual void g56();
-	virtual void g57();
-	virtual void g58();
-	virtual void g59();
-	virtual void g60();
-	virtual void g61();
-	virtual void g62();
-	virtual int getid();
-};
-struct IfObjP
-{
-	virtual void g0();
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void g3();
-	virtual void g4();
-	virtual void g5();
-	virtual void g6();
-	virtual void g7();
-	virtual void g8();
-	virtual void g9();
-	virtual void g10();
-	virtual void g11();
-	virtual void* v30();
-};
-struct IfScroll
-{
-	virtual void g0();
-	virtual void g1();
-	virtual void g2();
-	virtual IfWinS* win();
-	virtual void g4();
-	virtual void setpos(int);
-	virtual int getpos();
-	virtual void setrange(int,int);
-	virtual void g8();
-	virtual void g9();
-	virtual void g10();
-	virtual void g11();
-	virtual void g12();
-	virtual void g13();
-	virtual void g14();
-	virtual void setpage(int,int);
-	virtual void g16();
-	virtual void v44(void*,IfObjP*,int);
-};
-struct SP { IfObjP *p; __forceinline void Set(IfObjP *q) { if (q) q->AddRef(); if (p) p->Release(); p = q; } };
-template <class T> inline const T &mn(const T &a, const T &b) { return a < b ? a : b; }
-template <class T> inline const T &mx(const T &a, const T &b) { return a > b ? a : b; }
-struct SV
-{
-	virtual void g0();
-	virtual void g1();
-	virtual void g2();
-	virtual void g3();
-	virtual void g4();
-	virtual void g5();
-	virtual void get24(int*,int*);
-	virtual void setpos2(int,int);
-	virtual void g8();
-	virtual void g9();
-	virtual void getsz(sz*);
-	virtual void g11();
-	virtual void g12();
-	virtual void g13();
-	virtual void g14();
-	virtual void g15();
-	virtual void g16();
-	virtual void g17();
-	virtual void g18();
-	virtual void g19();
-	virtual void g20();
-	virtual void g21();
-	virtual void g22();
-	virtual void g23();
-	virtual void g24();
-	virtual void g25();
-	virtual void g26();
-	virtual void g27();
-	virtual void v70(int);
-};
-struct sDims { char unknown_0x00[0x14]; int w14, h18; };
-struct sObjR { char unknown_0x00[9]; bool b9; char unknown_0x0a[2]; int l, t, r, b; };
-struct IfM148
-{
-	virtual void g0();
-	virtual void g1();
-	virtual void g2();
-	virtual void g3();
-	virtual void g4();
-	virtual void g5();
-	virtual void g6();
-	virtual void g7();
-	virtual void g8();
-	virtual void g9();
-	virtual void g10();
-	virtual void g11();
-	virtual sDims* dims();
-	virtual sObjR* get34(int);
-	virtual bool b38();
-	virtual void v3c(int);
-};
-struct IfD
-{
-	virtual void g0();
-	virtual void g1();
-	virtual void g2();
-	virtual void v3(void*);
-	virtual void v4();
-};
-struct sPt { int a, b; };
-void F8FB654(void *, void *, void *);   // 0x008FB654 (cdecl)
-struct IfX48
-{
-	virtual void g0();
-	virtual void g1();
-	virtual void g2();
-	virtual void g3();
-	virtual void g4();
-	virtual void g5();
-	virtual void g6();
-	virtual void g7();
-	virtual void g8();
-	virtual void g9();
-	virtual void g10();
-	virtual void g11();
-	virtual void g12();
-	virtual void g13();
-	virtual void g14();
-	virtual void g15();
-	virtual void g16();
-	virtual void g17();
-	virtual void g18();
-	virtual void g19();
-	virtual void g20();
-	virtual void g21();
-	virtual void g22();
-	virtual void g23();
-	virtual void g24();
-	virtual void g25();
-	virtual void g26();
-	virtual void g27();
-	virtual void g28();
-	virtual void g29();
-	virtual void g30();
-	virtual void g31();
-	virtual void g32();
-	virtual void g33();
-	virtual void g34();
-	virtual void g35();
-	virtual void g36();
-	virtual void g37();
-	virtual void g38();
-	virtual void g39();
-	virtual void g40();
-	virtual void g41();
-	virtual void g42();
-	virtual void g43();
-	virtual void g44();
-	virtual void g45();
-	virtual void g46();
-	virtual void g47();
-	virtual void g48();
-	virtual void g49();
-	virtual void g50();
-	virtual void g51();
-	virtual void g52();
-	virtual void g53();
-	virtual void g54();
-	virtual void g55();
-	virtual void g56();
-	virtual void g57();
-	virtual void g58();
-	virtual void g59();
-	virtual void g60();
-	virtual void g61();
-	virtual void g62();
-	virtual void g63();
-	virtual void g64();
-	virtual void g65();
-	virtual void g66();
-	virtual void g67();
-	virtual void g68();
-	virtual void g69();
-	virtual void g70();
-	virtual void g71();
-	virtual void g72();
-	virtual void g73();
-	virtual void g74();
-	virtual void g75();
-	virtual void g76();
-	virtual void g77();
-	virtual void g78();
-	virtual void g79();
-	virtual void g80();
-	virtual void g81();
-	virtual void g82();
-	virtual void g83();
-	virtual void g84();
-	virtual void g85();
-	virtual void g86();
-	virtual void g87();
-	virtual void g88();
-	virtual void g89();
-	virtual void g90();
-	virtual void g91();
-	virtual void update();
-};
-struct cPreV
-{
-	virtual void g0();
-	virtual uint32_t AddRef();
-	virtual void g2();
-	virtual void g3();
-	virtual void g4();
-	virtual void g5();
-	virtual void g6();
-	virtual void g7();
-	virtual void g8();
-	virtual void g9();
-	virtual void g10();
-	virtual void g11();
-	virtual void g12();
-	virtual void g13();
-	virtual void setchild(IfWinS*);
-	virtual void g15();
-	virtual void g16();
-	virtual void g17();
-	virtual void g18();
-	virtual void g19();
-	virtual void g20();
-	virtual void g21();
-	virtual void g22();
-	virtual void g23();
-	virtual void g24();
-	virtual void g25();
-	virtual void g26();
-	virtual void g27();
-	virtual void g28();
-	virtual void g29();
-	virtual void g30();
-	virtual void g31();
-	virtual void g32();
-	virtual void g33();
-	virtual void g34();
-	virtual void g35();
-	virtual void g36();
-	virtual void g37();
-	virtual void g38();
-	virtual void g39();
-	virtual void g40();
-	virtual int w();
-	virtual int h();
-	virtual void g43();
-	virtual void g44();
-	virtual void g45();
-	virtual void g46();
-	virtual void g47();
-	virtual void g48();
-	virtual void g49();
-	virtual void g50();
-	virtual void g51();
-	virtual void g52();
-	virtual void g53();
-	virtual void g54();
-	virtual void g55();
-	virtual void g56();
-	virtual void g57();
-	virtual void g58();
-	virtual void g59();
-	virtual void g60();
-	virtual void g61();
-	virtual void g62();
-	virtual void g63();
-	virtual void g64();
-	virtual void g65();
-	virtual void g66();
-	virtual void g67();
-	virtual void g68();
-	virtual void g69();
-	virtual void g70();
-	virtual void g71();
-	virtual void g72();
-	virtual void g73();
-	virtual void g74();
-	virtual void g75();
-	virtual void g76();
-	virtual void g77();
-	virtual void g78();
-	virtual void g79();
-	virtual void g80();
-	virtual void g81();
-	virtual void g82();
-	virtual void g83();
-	virtual void g84();
-	virtual void v154(int,int);
-	virtual void g86();
-	virtual void g87();
-	virtual void g88();
-	virtual void g89();
-	virtual void g90();
-	virtual void g91();
-	virtual void update();
-	virtual void g93();
-	virtual void g94();
-	virtual void g95();
-	virtual void g96();
-	virtual void g97();
-	virtual void g98();
-	virtual void g99();
-	virtual void g100();
-	virtual void g101();
-	virtual void g102();
-	virtual void g103();
-	virtual void g104();
-	virtual void g105();
-	virtual void g106();
-	virtual void g107();
-	virtual int colorcall(unsigned char,unsigned char,unsigned char);
-	virtual void g109();
-	virtual void g110();
-	virtual void g111();
-	virtual void g112();
-	virtual void g113();
-	virtual void g114();
-	virtual void g115();
-	virtual void g116();
-	virtual void g117();
-	virtual void g118();
-	virtual void g119();
-	virtual void g120();
-	virtual void g121();
-	virtual void g122();
-	virtual void g123();
-	virtual void g124();
-	virtual void g125();
-	virtual void g126();
-	virtual void g127();
-	virtual void g128();
-	virtual void g129();
-	virtual void g130();
-	virtual void g131();
-	virtual void g132();
-	virtual void g133();
-	virtual void g134();
-	virtual void g135();
-	virtual void g136();
-	virtual void g137();
-	virtual void g138();
-	virtual void g139();
-	virtual void g140();
-	virtual void g141();
-	virtual void g142();
-	virtual void g143();
-	virtual void g144();
-	virtual int notify(int,void*);
-};
-struct Rect { int l, t, r, b; int w() const { return r - l; } };
-struct RectU { union { Rect rc; struct { int rl, rt, rr, rb; }; }; int w() const { return rr - rl; } };
-#include "cRZRect.h"
-#include "cIGZPersistCacheStrategy.h"
-
-struct sz { int w, h; bool Eq(const sz *o); };   // 0x00798070
 cIGZFramework *RZGetFramework();   // 0x008793EC
-struct cSysSrv
-{
-	void *p;
-	cSysSrv();
-};
-struct cSubA
-{
-	virtual void a0();
-	bool F9A7();
-	void SetGutters(int a, int b, int c, int d);
-};
-struct cSubB { virtual void b0(); };
-struct IfOut
-{
-	virtual void g0(); virtual void g1(); virtual void g2(); virtual void g3();
-	virtual void g4(); virtual void g5(); virtual void g6(); virtual void g7();
-	virtual void v8(void *);
-	virtual void v9(void *);
-	int kind;
-	char unknown_0x08[0x20];
-	int f28, f2c;
-};
-struct IfSub
-{
-	virtual void g0();
-	virtual void g1();
-	virtual void g2();
-	virtual void g3();
-	virtual void g4();
-	virtual void g5();
-	virtual void g6();
-	virtual void g7();
-	virtual void g8();
-	virtual void g9();
-	virtual void g10();
-	virtual void g11();
-	virtual void g12();
-	virtual void g13();
-	virtual void g14();
-	virtual void g15();
-	virtual void g16();
-	virtual void g17();
-	virtual void g18();
-	virtual void g19();
-	virtual void g20();
-	virtual void g21();
-	virtual void g22();
-	virtual void g23();
-	virtual void g24();
-	virtual void v64(int);
-};
-struct cHWlow
-{
-	char unknown_0x00[0x20];
-	cRZRect rc24;
-	char unknown_0x30[0x14];
-	IfX48* m48;
-	char unknown_0x48[0x5C];
-	int fa8;
-	int fac;
-	int fb0;
-	int fb4;
-	char unknown_0xb4[0x20];
-};
-struct cHWm
-{
-	int fe0;
-	char unknown_0x04[0x8];
-	cRZRect rcEC;
-	RectU rc;
-	char unknown_0x2c[0x10];
-	int i11c;
-	char unknown_0x40[0x28];
-	IfM148* m148;
-	char cs14c[8];
-	char unknown_0x74[0x10];
-	int m164;
-	int m168;
-	char unknown_0x8c[0x14];
-	uint32_t flags;
-	int ins0;
-	int ins1;
-	int ins2;
-	int ins3;
-	char unknown_0xb4[0x10];
-	IfScroll* m1a4;
-	IfScroll* m1a8;
-	SP m1ac;
-	SP m1b0;
-	cRZRect rc1b4;
-	cRZRect rc1c4;
-};
-struct cPre : cPreV, cHWlow {};
-struct cSlow
-{
-	char unknown_0x00[0x20];
-	cRZRect rc24;
-	char unknown_0x30[0x3C];
-	IfM148* m70;
-	char unknown_0x70[0x58];
-	IfScroll* mcc;
-	IfScroll* md0;
-	SP md4;
-	SP md8;
-	cRZRect rcDC;
-	cRZRect rcEC;
-};
-struct cSubS : SV, cSlow
-{
-	void FAD0E(int w, int h);
-	bool ScrollToAnchor(int y);
-	void GetDocumentSize(sPt *out);
-	bool SetScrollBarImageVertical(IfObjP *obj, cRZRect *r);
-	bool SetScrollBarImageHorizontal(IfObjP *obj, cRZRect *r);
-};
-struct cHW : cPre, cSubA, cSubB, cHWm
-{
-	bool QueryInterface(uint32_t iid, void **ppv);
-	void SetFillColor(unsigned char a, unsigned char b, unsigned char c);
-	void F776(bool a);
-	void F88A();
-	bool F9F4(uint32_t id, int arg);
-	bool GZOnMouseDownL(int a, int b, int c);
-	bool GZOnMouseUpL(int a, int b, int c);
-	bool GZOnMouseMove(int a, int b, int c);
-	bool FAC01();
-	bool FAFA2(bool a, bool b);
-	bool FB31A();
-	void SetTextSizeTable(void *p);
-	void SetArea(int a, int b, int c, int d);
-	void F559();   // 0x008FA559
-	void F6F3(bool a, bool b);   // 0x008FA6F3
-	bool F57D(int a, int b, int c);   // 0x008FA57D
-};
+void CopyTextSizes(const uint32_t *first, const uint32_t *last, uint32_t *out);   // 0x008FB654, the library's copy
+
 
 #pragma code_seg(".text$008FA40C")
-bool cHW::QueryInterface(uint32_t iid, void **ppv)
+bool cGZWinHTML::QueryInterface(uint32_t iid, void **outPtr)
 {
 	switch (iid)
 	{
 	case 1:
-		*ppv = (cSubA *)this;
+		*outPtr = static_cast<cIGZWinHTML *>(this);
 		break;
 	case 0x22ba0121:
-		*ppv = this;
+		*outPtr = static_cast<cIGZWin *>(this);
 		break;
 	case 0x452294aa:
-		*ppv = (cSubB *)this;
+		*outPtr = static_cast<cIGZMessageTarget2 *>(this);
 		break;
 	case 0x4a11fd4a:
-		*ppv = (cSubA *)this;
+		*outPtr = static_cast<cIGZWinHTML *>(this);
 		break;
 	default:
-		return ((B99b774 *)this)->QueryInterface(iid, ppv);
+		return cGZWin::QueryInterface(iid, outPtr);
 	}
 	AddRef();
 	return true;
 }
 
 #pragma code_seg(".text$008FA62A")
-void cHW::SetFillColor(unsigned char a, unsigned char b, unsigned char c)
+void cGZWinHTML::SetFillColor(uint8_t red, uint8_t green, uint8_t blue)
 {
-	((cGZWinS *)this)->SetFillColorRGBCall(a, b, c);
-	i11c = colorcall(a, b, c);
+	cGZWin::SetFillColor(red, green, blue);
+	layout.f3c = MakeFillColor(red, green, blue);
 }
 
 #pragma code_seg(".text$008FA776")
-void cHW::F776(bool a)
+void cGZWinHTML::SetScrollBarValues(bool rangeToo)
 {
-	if (m148 && m148->dims())
+	if (document && document->GetBody())
 	{
-		sDims *o = m148->dims();
-		if (m1a4)
+		cHTMLBODY *body = document->GetBody();
+		if (verticalBar)
 		{
-			if (a)
+			if (rangeToo)
 			{
-				int range = o->h18;
-				int page = range / 0x14;
-				int vis = rc.rb - rc.rt;
-				int pos = range - vis;
-				if (pos < 0)
-					pos = 0;
-				m1a4->setrange(0, pos);
-				m1a4->setpage(page, range / vis + 1);
+				int range = body->area.bottom;
+				int line = range / 0x14;
+				int visible = layout.r1.Height();
+				int last = range - visible;
+				if (last < 0)
+					last = 0;
+				verticalBar->SetMinMax(0, last);
+				verticalBar->SetLineAndPageCount(line, range / visible + 1);
 			}
-			m1a4->setpos(rc.rt);
+			verticalBar->SetValue(layout.r1.top);
 		}
-		if (m1a8)
+		// the original sets the vertical bar here too
+		if (horizontalBar)
 		{
-			if (a)
+			if (rangeToo)
 			{
-				int range = o->w14;
-				int vis = rc.w();
-				int page = range / 0xf;
-				int pos = range - vis;
-				if (pos < 0)
-					pos = 0;
-				m1a4->setrange(0, pos);
-				m1a4->setpage(page, range / vis + 1);
+				int range = body->area.right;
+				int visible = layout.r1.Width();
+				int line = range / 0xf;
+				int last = range - visible;
+				if (last < 0)
+					last = 0;
+				verticalBar->SetMinMax(0, last);
+				verticalBar->SetLineAndPageCount(line, range / visible + 1);
 			}
-			m1a4->setpos(rc.rl);
+			verticalBar->SetValue(layout.r1.left);
 		}
 	}
 }
 
 #pragma code_seg(".text$008FA88A")
-void cHW::F88A()
+void cGZWinHTML::SetScrollBarSizes()
 {
-	if (m1a4)
+	if (verticalBar)
 	{
-		IfWinS *a = m1a4->win();
-		IfWinS *b = m1a4->win();
-		b->setrect(1 - a->w() + w(), 0, w(), h());
+		cIGZWin *sized = verticalBar->AsIGZWin();
+		cIGZWin *bar = verticalBar->AsIGZWin();
+		bar->SetArea(1 - sized->GetW() + GetW(), 0, GetW(), GetH());
 	}
-	if (m1a8)
+	if (horizontalBar)
 	{
-		IfWinS *a = m1a8->win();
-		IfWinS *b = m1a8->win();
-		b->setrect(0, h() - a->h(), w(), h());
+		cIGZWin *sized = horizontalBar->AsIGZWin();
+		cIGZWin *bar = horizontalBar->AsIGZWin();
+		bar->SetArea(0, GetH() - sized->GetH(), GetW(), GetH());
 	}
 }
 
 #pragma code_seg(".text$008FA948")
-cSysSrv::cSysSrv()
+template <>
+cRZSysServPtrGame<cIGZWWWSystem, 0x449b1912, 0x449b1939>::cRZSysServPtrGame()
 {
-	p = 0;
-	cIGZFramework *fw = RZGetFramework();
-	if (fw)
-		fw->GetSystemService(0x449b1939, 0x449b1912, &p);
+	srv = 0;
+	cIGZFramework *framework = RZGetFramework();
+	if (framework)
+		framework->GetSystemService(0x449b1939, 0x449b1912, reinterpret_cast<void **>(&srv));
 }
 
-
-
 #pragma code_seg(".text$008FAAA8")
-bool cHW::GZOnMouseDownL(int a, int b, int c)
+bool cGZWinHTML::GZOnMouseDownL(int32_t x, int32_t y, uint32_t flags)
 {
-	IfOut *out;
-	cRZAutoRefCount<cIGZPersistCacheStrategy> hold((cIGZPersistCacheStrategy *)this);
-	cRZCriticalSectionHolder lock(*(cRZCriticalSection *)cs14c);
-	if (F57D((int)&out, a, b))
-		out->v8((char *)this + 0xe0);
+	cHTMLElement *hit;
+	cRZAutoRefCount<cGZWinHTML> hold(this);
+	cRZCriticalSectionHolder lock(documentLock);
+	if (HitTestDocument(&hit, x, y))
+		hit->Slot8(&layout);
 	return true;
 }
 
 #pragma code_seg(".text$008FAB08")
-bool cHW::GZOnMouseUpL(int a, int b, int c)
+bool cGZWinHTML::GZOnMouseUpL(int32_t x, int32_t y, uint32_t flags)
 {
-	IfOut *out;
-	cRZAutoRefCount<cIGZPersistCacheStrategy> hold((cIGZPersistCacheStrategy *)this);
-	cRZCriticalSectionHolder lock(*(cRZCriticalSection *)cs14c);
-	if (F57D((int)&out, a, b))
+	cHTMLElement *hit;
+	cRZAutoRefCount<cGZWinHTML> hold(this);
+	cRZCriticalSectionHolder lock(documentLock);
+	if (HitTestDocument(&hit, x, y))
 	{
-		out->v9((char *)this + 0xe0);
-		if (out->kind == 4)
+		hit->Slot9(&layout);
+		if (hit->id == 4)
 		{
-			int v = out->f2c;
-			if (!v)
-				v = out->f28;
-			if (v)
-				((IfSub *)((char *)this + 0xd8))->v64(v);
+			cHTMLAnchor *anchor = static_cast<cHTMLAnchor *>(hit);
+			cRZString *url = anchor->fullURL;
+			if (!url)
+				url = anchor->href;
+			if (url)
+				DoLinkJump(*url);
 		}
 	}
 	return true;
 }
 
 #pragma code_seg(".text$008FAB8B")
-bool cHW::GZOnMouseMove(int a, int b, int c)
+bool cGZWinHTML::GZOnMouseMove(int32_t x, int32_t y, uint32_t flags)
 {
-	IfOut *out;
-	cRZCriticalSectionHolder lock(*(cRZCriticalSection *)cs14c);
-	if (flags & 0x20)
+	cHTMLElement *hit;
+	cRZCriticalSectionHolder lock(documentLock);
+	if (htmlFlags & kFollowLinks)
 	{
-		if (F57D((int)&out, a, b) && out->kind == 4 && (out->f28 || out->f2c))
-			v154(m164, 1);
+		if (HitTestDocument(&hit, x, y) && hit->id == 4 && (static_cast<cHTMLAnchor *>(hit)->href || static_cast<cHTMLAnchor *>(hit)->fullURL))
+			SetCursor(linkCursor, true);
 		else
-			v154(m168, 1);
+			SetCursor(normalCursor, true);
 	}
 	return true;
 }
 
 #pragma code_seg(".text$008FAC82")
-void cHW::SetArea(int a, int b, int c, int d)
+void cGZWinHTML::SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom)
 {
-	sz old;
-	old.w = fb0 - fa8;
-	old.h = fb4 - fac;
-	((cGZWinS *)this)->SetArea(a, b, c, d);
-	FAC01();
-	sz nw;
-	nw.w = fb0 - fa8;
-	nw.h = fb4 - fac;
-	if (!old.Eq(&nw))
-		F559();
-	else if (m48)
-		m48->update();
+	cRZPoint oldSize;
+	oldSize.x = area.right - area.left;
+	oldSize.y = area.bottom - area.top;
+	cGZWin::SetArea(left, top, right, bottom);
+	SetHTMLPaintArea();
+	cRZPoint newSize;
+	newSize.x = area.right - area.left;
+	newSize.y = area.bottom - area.top;
+	if (!(oldSize == newSize))
+		RecalculateAll();
+	else if (parent)
+		parent->InvalidateSelfAndParents();
 }
 
 #pragma code_seg(".text$008FB127")
-void cSubA::SetGutters(int a, int b, int c, int d)
+void cGZWinHTML::SetGutters(int32_t left, int32_t top, int32_t right, int32_t bottom)
 {
-	*(int *)((char *)this + 0xac) = a;
-	*(int *)((char *)this + 0xb0) = b;
-	*(int *)((char *)this + 0xb4) = c;
-	*(int *)((char *)this + 0xb8) = d;
-	cHW *m = (cHW *)((char *)this - 0xd8);
-	m->FAC01();
-	m->F559();
+	gutterLeft = left;
+	gutterTop = top;
+	gutterRight = right;
+	gutterBottom = bottom;
+	SetHTMLPaintArea();
+	RecalculateAll();
 }
 
-
 #pragma code_seg(".text$008FADE4")
-bool cSubS::ScrollToAnchor(int y)
+bool cGZWinHTML::ScrollToAnchor(const cIGZString &anchor)
 {
-	sObjR *o = m70->get34(y);
-	if (o && o->b9)
+	cHTMLElement *element = document->FindAnchor(anchor);
+	if (element && element->flag9)
 	{
-		int *p = (int *)this;
-		int h = p[-0x24 / 4] - p[0xb8 / 4] - p[0xb0 / 4] - p[-0x2c / 4];
-		int w = p[-0x28 / 4] - p[0xb4 / 4] - p[0xac / 4] - p[-0x30 / 4];
-		int x;
-		get24(&x, &y);
-		if (o->r > x + w)
-			x += o->l - o->r + w;
-		if (o->l < x)
-			x = o->l;
-		if (o->b > y + h)
-			y += o->t - o->b + h;
-		if (o->t < y)
-			y = o->t;
-		setpos2(x, y);
+		int32_t height = area.bottom - gutterBottom - gutterTop - area.top;
+		int32_t width = area.right - gutterRight - gutterLeft - area.left;
+		int32_t x, y;
+		GetScrollPosition(x, y);
+		if (element->area.right > x + width)
+			x += element->area.left - element->area.right + width;
+		if (element->area.left < x)
+			x = element->area.left;
+		if (element->area.bottom > y + height)
+			y += element->area.top - element->area.bottom + height;
+		if (element->area.top < y)
+			y = element->area.top;
+		SetScrollPosition(x, y);
 		return true;
 	}
 	return false;
 }
 
-
-
-
 #pragma code_seg(".text$008FB31A")
-bool cHW::FB31A()
+bool cGZWinHTML::TestForPossibleScrollBarAdditionOrRemoval()
 {
-	if (m148 && m148->dims())
+	if (document && document->GetBody())
 	{
-		bool a0 = false, a1 = false, a2 = false, a3 = false;
-		sDims *d = m148->dims();
-		uint32_t f = flags;
-		if (f & 8)
+		bool addVertical = false, addHorizontal = false, removeVertical = false, removeHorizontal = false;
+		cHTMLBODY *body = document->GetBody();
+		uint32_t f = htmlFlags;
+		if (f & kVerticalScrollBar)
 		{
-			if (d->h18 > rc.rb - rc.rt)
+			if (body->area.bottom > layout.r1.Height())
 			{
-				if (!m1a4)
-					a0 = true;
+				if (!verticalBar)
+					addVertical = true;
 			}
-			else if (m1a4)
-				a2 = true;
+			else if (verticalBar)
+				removeVertical = true;
 		}
-		if (f & 4)
+		if (f & kHorizontalScrollBar)
 		{
-			if (d->w14 > rc.w())
+			if (body->area.right > layout.r1.Width())
 			{
-				if (!m1a8)
-					a1 = true;
+				if (!horizontalBar)
+					addHorizontal = true;
 			}
-			else if (m1a8)
-				a3 = true;
+			else if (horizontalBar)
+				removeHorizontal = true;
 		}
-		if (a2 || a3)
-			F6F3(a2, a3);
-		if (a0 || a1)
-			FAFA2(a0, a1);
+		if (removeVertical || removeHorizontal)
+			RemoveScrollBar(removeVertical, removeHorizontal);
+		if (addVertical || addHorizontal)
+			AddScrollBar(addVertical, addHorizontal);
 	}
 	return true;
 }
 
 #pragma code_seg(".text$008FB5E5")
-void cSubS::GetDocumentSize(sPt *out)
+void cGZWinHTML::GetDocumentSize(cRZSize &size)
 {
-	sDims *d = m70->dims();
-	if (d)
+	cHTMLBODY *body = document->GetBody();
+	if (body)
 	{
-		if (!m70->b38())
+		if (!document->IsLaidOut())
 		{
-			cHTMLDrawContext *ctx = (cHTMLDrawContext *)((char *)this + 8);
-			ctx->InitForFreshPainting();
-			((IfD *)d)->v3(ctx);
-			((IfD *)d)->v4();
-			m70->v3c(1);
-			((cHW *)((char *)this - 0xd8))->FB31A();
+			cHTMLDrawContext *context = &layout;
+			context->InitForFreshPainting();
+			body->Slot3(context);
+			body->Slot4();
+			document->SetLaidOut(true);
+			TestForPossibleScrollBarAdditionOrRemoval();
 		}
-		out->a = d->w14;
-		out->b = d->h18;
+		size.width = body->area.right;
+		size.height = body->area.bottom;
 	}
 	else
 	{
-		out->b = 0;
-		out->a = 0;
+		size.height = 0;
+		size.width = 0;
 	}
 }
 
 #pragma code_seg(".text$008FB66F")
-void cHW::SetTextSizeTable(void *p)
+void cGZWinHTML::SetTextSizeTable(const uint32_t *sizes)
 {
-	F8FB654(p, (char *)p + 0x1c, (char *)this + 0x12c);
+	CopyTextSizes(sizes, sizes + 7, textSizes);
 }
 
 #pragma code_seg(".text$008FAC01")
-bool cHW::FAC01()
+bool cGZWinHTML::SetHTMLPaintArea()
 {
-	cRZRect old = rcEC;
-	rcEC = rc24;
-	cRZRect *e = &rcEC;
-	e->left += ins0;
-	rcEC.right -= ins2;
-	rcEC.top += ins1;
-	rcEC.bottom -= ins3;
-	rc.rr = rc.rl + e->right - e->left;
-	rc.rb = rc.rt - e->top + e->bottom;
-	return !(old == *e);
+	cRZRect old = layout.r0;
+	layout.r0 = rect24;
+	cRZRect *paintArea = &layout.r0;
+	paintArea->left += gutterLeft;
+	layout.r0.right -= gutterRight;
+	layout.r0.top += gutterTop;
+	layout.r0.bottom -= gutterBottom;
+	layout.r1.right = layout.r1.left + paintArea->right - paintArea->left;
+	layout.r1.bottom = layout.r1.top - paintArea->top + paintArea->bottom;
+	return !(old == *paintArea);
 }
 #pragma code_seg()

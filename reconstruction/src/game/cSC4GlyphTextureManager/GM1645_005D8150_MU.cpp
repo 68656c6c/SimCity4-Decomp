@@ -1,6 +1,6 @@
 #include "cIGZFont.h"
 #include "gzcom.h"
-struct cIGZString : cIGZUnknown {};
+#include "cIGZString.h"
 struct d16Draw_005D8150 { virtual void s0_005D8150(); virtual void s1(); virtual void s2(); virtual void s3_005D8150(); virtual void s4_005D8150(); virtual cIGZFont *GetFont(unsigned int id); };
 d16Draw_005D8150 *d16GetDraw_005D8150();
 void *operator new(unsigned int);

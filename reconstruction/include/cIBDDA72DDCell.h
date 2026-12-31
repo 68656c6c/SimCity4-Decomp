@@ -4,12 +4,14 @@
 #include "gzcom.h"
 
 struct cBDDA72DDCellData;
+class cIBDDA72DDInner;
 
+// what a child's grid cells (and the playing list entries) implement
 // the cell object (constructor 0x009458D6, 0x5C bytes)
 class cIBDDA72DDCell : public cIGZUnknown
 {
 public:
-	virtual void Unused03() = 0;
+	virtual cIBDDA72DDInner *GetInner() = 0;             // +0x0C
 	virtual void SetData(cBDDA72DDCellData *data) = 0;   // +0x10
 	virtual void Start() = 0;                            // +0x14
 	virtual void Update() = 0;                           // +0x18

@@ -9,6 +9,7 @@
 #include <list>
 #include "cISC4Occupant.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "cS3DVector3.h"
 #pragma intrinsic(fabs)
 
 #define VP_(a, b) a##b
@@ -19,25 +20,13 @@
 
 extern float DAT_00b22978_005620E0;          // fill value of an unset vector component
 
-struct cS3DVector3_005620E0
+__forceinline void SetLength(cS3DVector3 &self, float length)
 {
-	float x, y, z;
-	cS3DVector3_005620E0() : x(DAT_00b22978_005620E0), y(DAT_00b22978_005620E0), z(DAT_00b22978_005620E0) {}
-	cS3DVector3_005620E0(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3_005620E0(const cS3DVector3_005620E0 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_005620E0 &operator=(const cS3DVector3_005620E0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_005620E0 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-	cS3DVector3_005620E0 &operator-=(const cS3DVector3_005620E0 &o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
-	float LengthSquared_005620E0() const { return x * x + y * y + z * z; }
-	float Length() const { return (float)sqrt(LengthSquared_005620E0()); }
-	// codegen-only: __forceinline (same as in the matched 0055E550; the plain form leaves a call, the binary expands it)
-	__forceinline void SetLength(float length)
-	{
-		float square = LengthSquared_005620E0();
+		float square = self.LengthSquared();
 		if (square > 0.0f)
-			*this *= length / (float)sqrt(square);
+			self *= length / (float)sqrt(square);
 	}
-};
+
 struct cS3DVector2_005620E0 { float x, z; };
 
 class cSC4Vehicle_005620E0;
@@ -55,13 +44,13 @@ class cISC4Automaton_005620E0
 {
 public:
 	V4 V4 V4 V1 V1 V1
-	virtual void GetOrientation(cS3DVector3_005620E0 &direction);                       // +0x3c
+	virtual void GetOrientation(cS3DVector3 &direction);                       // +0x3c
 	V4 V4 V4 V1 V1 V1
 	virtual bool CheckAutomataFlag(int flag);                                          // +0x7c
 	V4 V1 V1
 	virtual float GetActualSpeed();                                                // +0x98
 	V16 V4 V4 V1 V1
-	virtual void HandleCollision(cSC4Vehicle_005620E0 *other, const cS3DVector3_005620E0 &position);   // +0x104
+	virtual void HandleCollision(cSC4Vehicle_005620E0 *other, const cS3DVector3 &position);   // +0x104
 };
 
 // oriented footprint_005620E0 of an automaton on the ground (members from the matched constructor 0050A310)
@@ -72,7 +61,7 @@ struct cOrientedFootprint_005620E0
 	cS3DVector2_005620E0 halfSize;     // +0x0c
 	cS3DVector2_005620E0 field_0x14;
 	cS3DVector2_005620E0 direction;    // +0x1c
-	cOrientedFootprint_005620E0(void *automaton, cS3DVector3_005620E0 position, float scale);  // 0x50A310
+	cOrientedFootprint_005620E0(void *automaton, cS3DVector3 position, float scale);  // 0x50A310
 	bool Intersects(const cOrientedFootprint_005620E0 &other) const;                  // 0x506450
 	float GetArea() const { return halfSize.x * halfSize.z * 4.0f; }
 };
@@ -99,23 +88,23 @@ public:
 class cSC4Vehicle_005620E0 : public cVehicleBase_005620E0, public cISC4Occupant
 {
 public:
-	char DoCollisionCheck(cS3DVector3_005620E0 &difference, float &sizeRatio);
+	char DoCollisionCheck(cS3DVector3 &difference, float &sizeRatio);
 
 	char pad_0x08[0x58 - 8];
-	cS3DVector3_005620E0 direction;                                                   // +0x58
+	cS3DVector3 direction;                                                   // +0x58
 	char pad_0x64[0x1a0 - 0x64];
 	cInterpolator_005620E0 currentSpeed;                                              // +0x1a0
 };
 #pragma code_seg(".text$005620E0")
-char cSC4Vehicle_005620E0::DoCollisionCheck(cS3DVector3_005620E0 &difference, float &sizeRatio)
+char cSC4Vehicle_005620E0::DoCollisionCheck(cS3DVector3 &difference, float &sizeRatio)
 {
 	char count = 0;
 	cISC4OccupantManager_005620E0 *manager = DAT_00b43d0c_005620E0;
 	cOccupantList_005620E0 occupants;
 	cISC4Automaton_005620E0 *other = 0;
 	float fastest = -FLT_MAX;
-	cS3DVector3_005620E0 middle;
-	cS3DVector3_005620E0 velocity_005620E0(direction);
+	cS3DVector3 middle(DAT_00b22978_005620E0);
+	cS3DVector3 velocity_005620E0(direction);
 	float ownSpeed = currentSpeed.GetValue();
 	float square = velocity_005620E0.x * velocity_005620E0.x + velocity_005620E0.z * velocity_005620E0.z + velocity_005620E0.y * velocity_005620E0.y;
 	if (square > 0.0f)
@@ -135,7 +124,7 @@ char cSC4Vehicle_005620E0::DoCollisionCheck(cS3DVector3_005620E0 &difference, fl
 	{
 		if (!occupants.empty())
 		{
-			cOrientedFootprint_005620E0 footprint_005620E0(this, cS3DVector3_005620E0(0.0f, 0.0f, 0.0f), 1.0f);
+			cOrientedFootprint_005620E0 footprint_005620E0(this, cS3DVector3(0.0f, 0.0f, 0.0f), 1.0f);
 			float area = footprint_005620E0.GetArea();
 			cOccupantList_005620E0::iterator end = occupants.end();
 			for (cOccupantList_005620E0::iterator it = occupants.begin(); it != end; ++it)
@@ -154,14 +143,14 @@ char cSC4Vehicle_005620E0::DoCollisionCheck(cS3DVector3_005620E0 &difference, fl
 				if (!other->CheckAutomataFlag(1))
 				{
 					cISC4Automaton_005620E0 *automaton = other;   // in a register over the next two calls; the later uses read `other` again
-					cOrientedFootprint_005620E0 otherFootprint_005620E0(automaton, cS3DVector3_005620E0(0.0f, 0.0f, 0.0f), 1.0f);
+					cOrientedFootprint_005620E0 otherFootprint_005620E0(automaton, cS3DVector3(0.0f, 0.0f, 0.0f), 1.0f);
 					if (ShouldCollide_005620E0(automaton) && footprint_005620E0.Intersects(otherFootprint_005620E0))
 					{
 						++count;
 						float otherArea = otherFootprint_005620E0.GetArea();
-						cS3DVector3_005620E0 relative;
+						cS3DVector3 relative(DAT_00b22978_005620E0);
 						other->GetOrientation(relative);
-						relative.SetLength(other->GetActualSpeed());
+						SetLength(relative, other->GetActualSpeed());
 						relative -= velocity_005620E0;
 						float relativeSpeed = relative.Length();
 						float ratio = otherArea / area;

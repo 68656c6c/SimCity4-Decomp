@@ -3,6 +3,7 @@
 // class factories; on start it registers two system services and hands a
 // third object to the 0x23CECBA0 service, which it also notifies on shutdown.
 #include "GZCOMDirectorSupport.h"
+#include "cISndService.h"
 
 // a smart pointer to the system service 0x23CECBA0 (out of line in the
 // original)
@@ -66,47 +67,10 @@ public:
 	cIService23CECBA0 *p;
 };
 
-class cIService913C9E : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void Unused20() = 0;
-	virtual void Unused21() = 0;
-	virtual void Unused22() = 0;
-	virtual void Unused23() = 0;
-	virtual void Unused24() = 0;
-	virtual void Unused25() = 0;
-	virtual void Unused26() = 0;
-	virtual void Unused27() = 0;
-	virtual void Unused28() = 0;
-	virtual void Unused29() = 0;
-	virtual void Unused30() = 0;
-	virtual void Unused31() = 0;
-	virtual void Unused32() = 0;
-	virtual void Unused33() = 0;
-	virtual void Unknown34() = 0;
-};
-
-cIService913C9E *GetService913C9E();  // 0x00913C9E (the cached 0x23CECBA0 service)
+cISndService *GetService913C9E();  // 0x00913C9E (the cached 0x23CECBA0 service)
 
 DECLARE_OPAQUE_CLASS(cClassE41CE9FD, 0x128)   // constructor 0x00968773
-DECLARE_OPAQUE_CLASS(cClass7AF85B98, 0xA8)   // constructor 0x00969AF1
+DECLARE_OPAQUE_CLASS(cGZSndMgr, 0xA8)   // constructor 0x00969AF1
 DECLARE_OPAQUE_CLASS(cClassDC1F73D6, 0x10)   // constructor 0x00969E08
 DECLARE_OPAQUE_CLASS(cClass1D07EB4B, 0xF84)   // constructor 0x0096B1F5
 DECLARE_OPAQUE_CLASS(cClassBB7051F5, 0x64)   // constructor 0x0096B919
@@ -133,7 +97,7 @@ static cIGZUnknown *CreateClassE41CE9FD()
 #pragma code_seg(".text$009663F8")
 static cIGZUnknown *CreateClass7AF85B98()
 {
-	return new cClass7AF85B98;
+	return new cGZSndMgr;
 }
 
 #pragma code_seg(".text$00966411")
@@ -195,7 +159,7 @@ uint32_t cCOMDirectorE9D3A40B::GetDirectorID() const
 bool cCOMDirectorE9D3A40B::PreAppShutdown()
 {
 	if (GetService913C9E())
-		GetService913C9E()->Unknown34();
+		GetService913C9E()->DisableForward();
 	return true;
 }
 

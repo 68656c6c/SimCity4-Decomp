@@ -18,8 +18,8 @@ public:
 	virtual void Slot5(cHTMLDrawContext *ctx) {}
 	virtual bool IsLeaf() { return false; }
 	virtual int HitTest(cHTMLElement **hit, int x, int y);
-	virtual void Slot8(int) {}
-	virtual void Slot9(int) {}
+	virtual void Slot8(cHTMLDrawContext *ctx) {}   // mouse button down on the element (0x008FAAA8)
+	virtual void Slot9(cHTMLDrawContext *ctx) {}   // mouse button up on the element (0x008FAB08)
 	virtual void Slot10(int arg) {}
 
 	bool Visible(cHTMLDrawContext *ctx);   // 0x00908F93

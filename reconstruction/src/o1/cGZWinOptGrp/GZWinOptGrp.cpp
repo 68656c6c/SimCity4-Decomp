@@ -23,6 +23,8 @@
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
+#include "cIGZWinOptGrp.h"
+#include "cGZWinOptGrp.h"
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -53,20 +55,11 @@ public:
 	virtual void Slot19(uint32_t arg);   // slot 19
 };
 
-class cIGZOptGrpFont : public cIGZUnknown
-{
-public:
-	virtual void U03(); virtual void U04(); virtual void U05(); virtual void U06();
-	virtual void U07(); virtual void U08(); virtual void U09(); virtual void U10();
-	virtual void U11();
-	virtual int32_t CharHeight();   // slot 12
-};
-
 class cIGZOptGrpService : public cIGZUnknown
 {
 public:
 	virtual void U03(); virtual void U04();
-	virtual cIGZOptGrpFont *GetFont(uint32_t id);   // slot 5
+	virtual cIGZFont *GetFont(uint32_t id);   // slot 5
 };
 typedef cRZSysServPtrGame<cIGZOptGrpService, 0x22C2EB1F, 0xC2C2EB0F> cOptGrpSvcPtr;   // ctor 0x007B2480, dtor 0x007B24B0
 
@@ -83,109 +76,7 @@ public:
 	virtual void SetFont(cIGZUnknown *font);   // slot 18
 };
 
-class cIGZWinOptGrp : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;
-	virtual bool Slot04(uint32_t flag) = 0;
-	virtual bool Slot05(uint32_t a, bool b) = 0;
-	virtual bool SetGutters(uint8_t x, uint8_t y) = 0;               // 6
-	virtual bool GetGutters(uint32_t *x, uint32_t *y) = 0;
-	virtual bool SetLabelFont(cIGZUnknown *obj) = 0;                   // 8
-	virtual bool SetBtnFont(cIGZUnknown *obj) = 0;
-	virtual bool SetFontColor(int32_t index, uint32_t color) = 0;   // 10
-	virtual bool GetFontColor(int32_t index, uint32_t *color) = 0;
-	virtual bool Slot12(int32_t index) = 0;
-	virtual bool Slot13() = 0;
-	virtual bool Slot14(uint32_t id) = 0;
-	virtual bool Slot15(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e) = 0;
-	virtual bool Slot16(uint32_t id) = 0;
-	virtual bool Slot17(uint32_t id, int32_t a, int32_t b) = 0;
-	virtual bool Slot18(uint32_t id, int32_t a, int32_t b) = 0;
-	virtual bool Slot19(uint32_t id, void **out) = 0;
-	virtual bool SetBackBMP(cIGZUnknown *obj) = 0;                   // 20
-	virtual bool SetOutlineColors(uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // 21
-	virtual bool GetOutlineColors(uint32_t *a, uint32_t *b, uint32_t *c, uint32_t *d) = 0;
-	virtual bool Slot23() = 0;
-	virtual bool Slot24() = 0;
-	virtual bool Slot25() = 0;
-	virtual bool Slot26() = 0;
-	virtual bool Slot27(cRZRect *out) = 0;
-	virtual void SetAutoFillType(int32_t a, int32_t b) = 0;                 // 28
-	virtual bool GetAutoFillType(int32_t *a, int32_t *b) = 0;
-};
-
 bool __cdecl OptGrpEnumCb7543(cIGZWin *parent, uint32_t id, void *object, void *context);   // 0x009C7543
-
-class cGZWinOptGrp : public cGZWin, public cIGZWinOptGrp
-{
-public:
-	cGZWinOptGrp();   // 0x009C7BB8
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
-	virtual uint32_t SetFlag(uint32_t flag, bool value);
-	virtual cIGZString &SetCaption(cIGZString const &text);
-	virtual bool GZPaint();
-	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnCommand(uint32_t command, uint32_t data);
-	virtual ~cGZWinOptGrp();
-	virtual cIGZWin *AsIGZWin();
-	virtual bool Slot04(uint32_t flag);
-	virtual bool Slot05(uint32_t a, bool b);
-	virtual bool SetGutters(uint8_t x, uint8_t y);
-	virtual bool GetGutters(uint32_t *x, uint32_t *y);
-	virtual bool SetLabelFont(cIGZUnknown *obj);
-	virtual bool SetBtnFont(cIGZUnknown *obj);
-	virtual bool SetFontColor(int32_t index, uint32_t color);
-	virtual bool GetFontColor(int32_t index, uint32_t *color);
-	virtual bool Slot12(int32_t index);
-	virtual bool Slot13();
-	virtual bool Slot14(uint32_t id);
-	virtual bool Slot15(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
-	virtual bool Slot16(uint32_t id);
-	virtual bool Slot17(uint32_t id, int32_t a, int32_t b);
-	virtual bool Slot18(uint32_t id, int32_t a, int32_t b);
-	virtual bool Slot19(uint32_t id, void **out);
-	virtual bool SetBackBMP(cIGZUnknown *obj);
-	virtual bool SetOutlineColors(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
-	virtual bool GetOutlineColors(uint32_t *a, uint32_t *b, uint32_t *c, uint32_t *d);
-	virtual bool Slot23();
-	virtual bool Slot24();
-	virtual bool Slot25();
-	virtual bool Slot26();
-	virtual bool Slot27(cRZRect *out);
-	virtual void SetAutoFillType(int32_t a, int32_t b);
-	virtual bool GetAutoFillType(int32_t *a, int32_t *b);
-	bool SetOptionFlag(uint32_t flag, bool set);   // 0x009C73B1
-	bool Helper7630();   // 0x009C7630
-	bool Helper7686();   // 0x009C7686
-	bool Helper76E9();   // 0x009C76E9
-	void Helper7768();   // 0x009C7768
-	bool Helper7A8A();   // 0x009C7A8A
-	bool Helper7B29();   // 0x009C7B29
-	bool Helper7D0A();   // 0x009C7D0A
-	bool Helper8002(int32_t a, int32_t b);   // 0x009C8002
-	bool Helper7C6C(cRZRect *out);   // 0x009C7C6C
-	bool Helper7E26(cRZRect *out);   // 0x009C7E26
-
-protected:
-	uint32_t flags;                            // +0xDC
-	int32_t unkE0;                             // +0xE0
-	int32_t unkE4;                             // +0xE4
-	int32_t unkE8;                             // +0xE8
-	uint8_t gutterX, gutterY;                  // +0xEC
-	uint16_t colorW0, colorW1, colorW2, colorW3;   // +0xEE
-	uint32_t unkF8;                            // +0xF8
-	cIGZUnknown *objectA;                      // +0xFC
-	cIGZUnknown *objectB;                      // +0x100
-	cIGZUnknown *objectC;                      // +0x104
-	int32_t stateColors[5];                    // +0x108
-};
 
 #pragma code_seg(".text$009C7094")
 bool cGZWinOptGrp::QueryInterface(uint32_t iid, void **outPtr)
@@ -206,10 +97,10 @@ bool cGZWinOptGrp::QueryInterface(uint32_t iid, void **outPtr)
 bool cGZWinOptGrp::Shutdown()
 {
 	HideWindow();
-	if (objectA)
+	if (backBitmap)
 	{
-		objectA->Release();
-		objectA = 0;
+		backBitmap->Release();
+		backBitmap = 0;
 	}
 	SetLabelFont(0);
 	SetBtnFont(0);
@@ -222,7 +113,7 @@ bool cGZWinOptGrp::GZOnCommand(uint32_t command, uint32_t data)
 {
 	if (command != 0x287259F6)
 		return false;
-	Slot14(data);
+	SetValue(data);
 	return true;
 }
 
@@ -234,21 +125,21 @@ void cGZWinOptGrp::SetAutoFillType(int32_t a, int32_t b)
 }
 
 #pragma code_seg(".text$009C7340")
-bool cGZWinOptGrp::GetAutoFillType(int32_t *a, int32_t *b)
+bool cGZWinOptGrp::GetAutoFillType(int32_t &a, int32_t &b) const
 {
-	*a = unkE4;
-	*b = unkE8;
+	a = unkE4;
+	b = unkE8;
 	return true;
 }
 
 #pragma code_seg(".text$009C7357")
-bool cGZWinOptGrp::SetBackBMP(cIGZUnknown *obj)
+bool cGZWinOptGrp::SetBackBMP(cIGZBuffer *obj)
 {
 	if (obj)
 		obj->AddRef();
-	if (objectA)
-		objectA->Release();
-	objectA = obj;
+	if (backBitmap)
+		backBitmap->Release();
+	backBitmap = obj;
 	return true;
 }
 
@@ -257,15 +148,15 @@ bool cGZWinOptGrp::SetGutters(uint8_t x, uint8_t y)
 {
 	gutterX = x;
 	gutterY = y;
-	Slot24();
+	AutoSize();
 	return true;
 }
 
 #pragma code_seg(".text$009C7398")
-bool cGZWinOptGrp::GetGutters(uint32_t *x, uint32_t *y)
+bool cGZWinOptGrp::GetGutters(int32_t &x, int32_t &y) const
 {
-	*x = gutterX;
-	*y = gutterY;
+	x = gutterX;
+	y = gutterY;
 	return true;
 }
 
@@ -281,21 +172,21 @@ bool cGZWinOptGrp::SetOutlineColors(uint32_t a, uint32_t b, uint32_t c, uint32_t
 }
 
 #pragma code_seg(".text$009C7478")
-bool cGZWinOptGrp::GetOutlineColors(uint32_t *a, uint32_t *b, uint32_t *c, uint32_t *d)
+bool cGZWinOptGrp::GetOutlineColors(uint32_t &a, uint32_t &b, uint32_t &c, uint32_t &d) const
 {
-	*a = ConvertPackedRGBToNative(colorW0);
-	*b = ConvertPackedRGBToNative(colorW1);
-	*c = ConvertPackedRGBToNative(colorW2);
-	*d = ConvertPackedRGBToNative(colorW3);
+	a = const_cast<cGZWinOptGrp *>(this)->ConvertPackedRGBToNative(colorW0);
+	b = const_cast<cGZWinOptGrp *>(this)->ConvertPackedRGBToNative(colorW1);
+	c = const_cast<cGZWinOptGrp *>(this)->ConvertPackedRGBToNative(colorW2);
+	d = const_cast<cGZWinOptGrp *>(this)->ConvertPackedRGBToNative(colorW3);
 	return true;
 }
 
 #pragma code_seg(".text$009C74DD")
-bool cGZWinOptGrp::GetFontColor(int32_t index, uint32_t *color)
+bool cGZWinOptGrp::GetFontColor(int32_t index, uint32_t &color) const
 {
 	if (index < 5 && stateColors[index] != -1)
 	{
-		*color = stateColors[index];
+		color = stateColors[index];
 		return true;
 	}
 	return false;
@@ -308,9 +199,9 @@ cGZWinOptGrp::~cGZWinOptGrp()
 }
 
 #pragma code_seg(".text$009C7924")
-bool cGZWinOptGrp::Slot05(uint32_t a, bool b)
+bool cGZWinOptGrp::SetOptGrpFlag(int32_t a, bool b)
 {
-	return SetOptionFlag(a, b);
+	return set_opt_grp_flag(a, b);
 }
 
 #pragma code_seg(".text$009C7A3B")
@@ -323,15 +214,15 @@ bool cGZWinOptGrp::SetFontColor(int32_t index, uint32_t color)
 		{
 			if (index <= 4)
 			{
-				Helper7686();
-				Helper7768();
+				update_font_flags_button();
+				update_button_colors();
 				return true;
 			}
 		}
 		else
 		{
-			Helper7630();
-			Helper76E9();
+			update_font_flags_label();
+			update_label_color();
 			return true;
 		}
 	}
@@ -340,7 +231,7 @@ bool cGZWinOptGrp::SetFontColor(int32_t index, uint32_t color)
 
 #pragma code_seg(".text$009C7BB8")
 cGZWinOptGrp::cGZWinOptGrp()
-	: unkE0(0), unkE4(0), colorW0(0), colorW1(0), colorW2(0), colorW3(0), unkF8(0), objectA(0), objectB(0), objectC(0)
+	: unkE0(0), unkE4(0), colorW0(0), colorW1(0), colorW2(0), colorW3(0), unkF8(0), backBitmap(0), labelFont(0), buttonFont(0)
 {
 	flags = 0xB;
 	unkE8 = 0x80;
@@ -364,7 +255,7 @@ bool __cdecl OptGrpEnumSetFlag2(cIGZWin *parent, uint32_t id, void *object, void
 }
 
 #pragma code_seg(".text$009C712F")
-bool cGZWinOptGrp::Slot16(uint32_t id)
+bool cGZWinOptGrp::OptBtnDelete(uint32_t id)
 {
 	cIGZWin *win = GetChildWindowFromID(id);
 	if (IsWindowValid(win))
@@ -379,7 +270,7 @@ bool cGZWinOptGrp::Slot16(uint32_t id)
 }
 
 #pragma code_seg(".text$009C717D")
-bool cGZWinOptGrp::Slot17(uint32_t id, int32_t a, int32_t b)
+bool cGZWinOptGrp::OptBtnMoveTo(uint32_t id, int32_t a, int32_t b)
 {
 	cIGZWin *win = GetChildWindowFromID(id);
 	if (IsWindowValid(win))
@@ -391,7 +282,7 @@ bool cGZWinOptGrp::Slot17(uint32_t id, int32_t a, int32_t b)
 }
 
 #pragma code_seg(".text$009C71BE")
-bool cGZWinOptGrp::Slot18(uint32_t id, int32_t a, int32_t b)
+bool cGZWinOptGrp::OptBtnSize(uint32_t id, int32_t a, int32_t b)
 {
 	cIGZWin *win = GetChildWindowFromID(id);
 	if (IsWindowValid(win))
@@ -403,9 +294,9 @@ bool cGZWinOptGrp::Slot18(uint32_t id, int32_t a, int32_t b)
 }
 
 #pragma code_seg(".text$009C71FF")
-bool cGZWinOptGrp::Slot19(uint32_t id, void **out)
+bool cGZWinOptGrp::GetOptBtn(uint32_t id, cIGZWinBtn **out)
 {
-	return GetChildAs(id, 0x8810, out);
+	return GetChildAs(id, 0x8810, reinterpret_cast<void **>(out));
 }
 
 #pragma code_seg(".text$009C723F")
@@ -427,21 +318,21 @@ void __cdecl OptGrpEnumCall19(cIGZWin *parent, uint32_t id, void *object, void *
 }
 
 #pragma code_seg(".text$009C7630")
-bool cGZWinOptGrp::Helper7630()
+bool cGZWinOptGrp::update_font_flags_label()
 {
 	if (flags & 1)
 	{
-		if (!objectB)
+		if (!labelFont)
 			return false;
-		int32_t v = ((cIGZOptGrpFont *)objectB)->CharHeight();
-		SetOptionFlag(0x100000, stateColors[0] != v);
-		SetOptionFlag(0x400000, stateColors[1] != v);
+		int32_t v = labelFont->GetFontColor();
+		set_opt_grp_flag(0x100000, stateColors[0] != v);
+		set_opt_grp_flag(0x400000, stateColors[1] != v);
 	}
 	return true;
 }
 
 #pragma code_seg(".text$009C76E9")
-bool cGZWinOptGrp::Helper76E9()
+bool cGZWinOptGrp::update_label_color()
 {
 	if (flags & 1)
 	{
@@ -462,19 +353,19 @@ bool cGZWinOptGrp::Helper76E9()
 }
 
 #pragma code_seg(".text$009C7686")
-bool cGZWinOptGrp::Helper7686()
+bool cGZWinOptGrp::update_font_flags_button()
 {
-	if (!objectC)
+	if (!buttonFont)
 		return false;
-	int32_t v = ((cIGZOptGrpFont *)objectC)->CharHeight();
-	SetOptionFlag(0x1000000, stateColors[2] != v);
-	SetOptionFlag(0x2000000, stateColors[3] != v);
-	SetOptionFlag(0x4000000, stateColors[4] != v);
+	int32_t v = buttonFont->GetFontColor();
+	set_opt_grp_flag(0x1000000, stateColors[2] != v);
+	set_opt_grp_flag(0x2000000, stateColors[3] != v);
+	set_opt_grp_flag(0x4000000, stateColors[4] != v);
 	return true;
 }
 
 #pragma code_seg(".text$009C7768")
-void cGZWinOptGrp::Helper7768()
+void cGZWinOptGrp::update_button_colors()
 {
 	InvalidateSelfAndParents();
 	EnumChildren(0x8810, OptGrpEnumCb7543, &stateColors[0]);
@@ -487,31 +378,31 @@ uint32_t cGZWinOptGrp::SetFlag(uint32_t flag, bool value)
 	if (flag == 2)
 	{
 		EnumChildren(0x8810, OptGrpEnumSetFlag2, &value);
-		Helper7630();
-		Helper76E9();
+		update_font_flags_label();
+		update_label_color();
 	}
 	return result;
 }
 
 #pragma code_seg(".text$009C792F")
-bool cGZWinOptGrp::Slot24()
+bool cGZWinOptGrp::AutoSize()
 {
 	cRZRect r;
-	if (Slot27(&r))
+	if (GetMinMaxInfo(r))
 		SetSize(r.left, r.top);
 	return true;
 }
 
 #pragma code_seg(".text$009C83C2")
-bool cGZWinOptGrp::Slot27(cRZRect *out)
+bool cGZWinOptGrp::GetMinMaxInfo(cRZRect &out)
 {
 	if (unkE4 == 0)
-		return Helper7E26(out);
-	return Helper7C6C(out);
+		return get_min_max_info_auto(&out);
+	return get_min_max_info_manual(&out);
 }
 
 #pragma code_seg(".text$009C73B1")
-bool cGZWinOptGrp::SetOptionFlag(uint32_t flag, bool set)
+bool cGZWinOptGrp::set_opt_grp_flag(uint32_t flag, bool set)
 {
 	if (set)
 		flags |= flag;
@@ -521,7 +412,7 @@ bool cGZWinOptGrp::SetOptionFlag(uint32_t flag, bool set)
 	{
 	case 1:
 		if (set)
-			Helper7D0A();
+			create_main_caption();
 		else
 			ChildDelete(GetChildWindowFromID(0x2E3A3E5));
 		break;
@@ -534,39 +425,39 @@ bool cGZWinOptGrp::SetOptionFlag(uint32_t flag, bool set)
 }
 
 #pragma code_seg(".text$009C7960")
-bool cGZWinOptGrp::SetLabelFont(cIGZUnknown *obj)
+bool cGZWinOptGrp::SetLabelFont(cIGZFont *obj)
 {
 	if (obj)
 		obj->AddRef();
-	if (objectB)
-		objectB->Release();
-	objectB = obj;
+	if (labelFont)
+		labelFont->Release();
+	labelFont = obj;
 	if (flags & 1)
 	{
 		cIGZChildText *child = 0;
 		if (GetChildAs(0x2E3A3E5, 0x212CDC1F, (void **)&child))
 		{
-			child->SetFont(objectB);
+			child->SetFont(labelFont);
 			child->Slot5(0, 0);
 			child->Release();
 		}
 	}
-	Helper7630();
-	Helper76E9();
+	update_font_flags_label();
+	update_label_color();
 	return true;
 }
 
 #pragma code_seg(".text$009C79E9")
-bool cGZWinOptGrp::SetBtnFont(cIGZUnknown *obj)
+bool cGZWinOptGrp::SetBtnFont(cIGZFont *obj)
 {
 	if (obj)
 		obj->AddRef();
-	if (objectC)
-		objectC->Release();
-	objectC = obj;
+	if (buttonFont)
+		buttonFont->Release();
+	buttonFont = obj;
 	EnumChildren(0x8810, (EnumChildrenCallback)OptGrpEnumCall19, obj);
-	Helper7686();
-	Helper7768();
+	update_font_flags_button();
+	update_button_colors();
 	return true;
 }
 
@@ -584,7 +475,7 @@ void cGZWinOptGrp::SetArea(int32_t left, int32_t top, int32_t right, int32_t bot
 		if (unkE4 == 0)
 			unkE8 = h;
 		cRZRect rc;
-		if (Slot27(&rc))
+		if (GetMinMaxInfo(rc))
 		{
 			if (w < rc.left)
 				w = rc.left;
@@ -597,7 +488,7 @@ void cGZWinOptGrp::SetArea(int32_t left, int32_t top, int32_t right, int32_t bot
 		}
 	}
 	cGZWin::SetArea(left, top, left + w, top + h);
-	Helper8002(w, h);
+	on_layout(w, h);
 }
 
 #pragma code_seg()

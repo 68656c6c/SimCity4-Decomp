@@ -13,7 +13,13 @@
 #include "cRZRandom.h"
 #include "cIGZMessageServer2.h"
 #include "cISCLua.h"
-#include "cSC4AdvisorSystemI.h"
+#include "cISC4AdviceSubject.h"
+#include "cISC4Advice.h"
+#include "cISC4Ordinance.h"
+#include "cISC4HistoryWarehouse.h"
+#include "cIGZDate.h"
+#include "cISC4Advisor.h"
+#include "cISC4AdvisorSystem.h"
 
 // ---- game.* Lua extensions at 0x409690-0x40AD10 (w25).
 // Stand-in interfaces use offsets only; names from the Mac build / gzcom-dll headers.
@@ -21,35 +27,10 @@ struct lua_State_0040AC10;
 extern "C" double atan(double);
 #pragma intrinsic(atan)
 
-class cISC4AdviceSubjectI_0040AC10 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0;
-	virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0; virtual void S07() = 0;
-	virtual cIGZUnknown *GetObject() = 0;                  // +0x20
-	virtual uint32_t GetData1() = 0;                       // +0x24
-	virtual void S10() = 0; virtual void S11() = 0; virtual void S12() = 0;
-	virtual bool Clone(cISC4AdviceSubjectI_0040AC10 **out) = 0;     // +0x34
-};
 
-class cISC4AdviceI_0040AC10 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual int GetAdvisorID() = 0;                        // +0x2C
-	virtual void S12() = 0; virtual void S13() = 0;
-	virtual bool SetFlags(int flags, bool on) = 0;         // +0x38
-	virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0;
-	virtual void S18() = 0; virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0;
-	virtual void S22() = 0; virtual void S23() = 0; virtual void S24() = 0;
-	virtual cISC4AdviceSubjectI_0040AC10 *GetEventSubject() = 0;    // +0x64
-	virtual int GetEventID() = 0;                          // +0x68
-};
 
 struct sPct_0040AC10 { sPct_0040AC10() {} float v; };   // SC4Percentage (0..1)
 
-class cISC4AdviceI_0040AC10;
 
 class cINdCancelI_0040AC10 : public cIGZUnknown
 {
@@ -65,19 +46,8 @@ public:
 	virtual void Cancel() = 0;                             // +0x88
 };
 
-extern cSC4AdvisorSystemI *gAdvisorSystem_0040AC10;   // 0x00B207C0
+extern cISC4AdvisorSystem *gAdvisorSystem_0040AC10;   // 0x00B207C0
 
-class cISC4OrdinanceI_0040AC10 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual int64_t GetEnactmentIncome() = 0;              // +0x2C
-	virtual int64_t GetRetracmentIncome() = 0;             // +0x30
-	virtual void S13() = 0; virtual void S14() = 0; virtual void S15() = 0; virtual void S16() = 0;
-	virtual void S17() = 0; virtual void S18() = 0; virtual void S19() = 0;
-	virtual int64_t GetMonthlyAdjustedIncome() = 0;        // +0x50
-};
 class cISC4OrdinanceSimI_0040AC10 : public cIGZUnknown
 {
 public:
@@ -88,43 +58,22 @@ public:
 	virtual bool SetOrdinanceOn(uint32_t id, bool on) = 0; // +0x34
 	virtual void S14() = 0; virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0;
 	virtual void S18() = 0; virtual void S19() = 0;
-	virtual cISC4OrdinanceI_0040AC10 *GetOrdinanceByID(uint32_t id) = 0;   // +0x50
+	virtual cISC4Ordinance *GetOrdinanceByID(uint32_t id) = 0;   // +0x50
 };
 extern cISC4OrdinanceSimI_0040AC10 *gOrdinanceSim_0040AC10;   // 0x00B43D90
 
 // the history warehouse (cISC4HistoryWarehouse, global 0x00B43DC0)
-class cIGZDate_0040AC10;
-class cISC4HistoryWarehouseI_0040AC10 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0;
-	virtual bool GetCount(uint32_t type, const cIGZDate_0040AC10 &start, const cIGZDate_0040AC10 &end, float &count) = 0;   // +0x14
-	virtual bool GetTrend(uint32_t type, const cIGZDate_0040AC10 &start, const cIGZDate_0040AC10 &end, float &m, float &b) = 0;   // +0x18
-	virtual void S07() = 0;
-	virtual bool GetPoint(uint32_t type, const cIGZDate_0040AC10 &date, float &value) = 0;   // +0x20
-};
-extern cISC4HistoryWarehouseI_0040AC10 *gHistory_0040AC10;   // 0x00B43DC0
+extern cISC4HistoryWarehouse *gHistory_0040AC10;   // 0x00B43DC0
 
 // the date service (global 0x00B43D5C): GetCurrentDate() at +0x1C
 class cIDateServiceI_0040AC10 : public cIGZUnknown
 {
 public:
 	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual cIGZDate_0040AC10 *GetCurrentDate() = 0;                // +0x1C
+	virtual cIGZDate *GetCurrentDate() = 0;                // +0x1C
 };
 extern cIDateServiceI_0040AC10 *gDateService_0040AC10;   // 0x00B43D5C
 
-class cIGZDate_0040AC10 : public cIGZUnknown
-{
-public:
-	virtual void S03(); virtual void S04(); virtual void S05(); virtual void S06();
-	virtual void S07(); virtual void S08(); virtual void S09(); virtual void S10();
-	virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14();
-	virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18();
-	virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22();
-	virtual void S23(); virtual void S24(); virtual void S25();
-	virtual uint32_t DayNumber() const = 0;
-};
 
 struct sCondStatus_0040AC10
 {
@@ -171,26 +120,6 @@ extern cITutorialI_0040AC10 *gGame_0040AC10;     // 0x00B43C94 (inferred: the ob
 
 extern cIGZMessageServer2 *gMessageServer_0040AC10;   // 0x00B43CCC
 
-template <class T> class cAdvRef_0040AC10
-{
-public:
-	cAdvRef_0040AC10() : p(0) {}
-	~cAdvRef_0040AC10() { if (p) p->Release(); }
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	T *p;
-};
-
 struct sLuaRef_0040AC10
 {
 	cISCLua *p;
@@ -208,11 +137,11 @@ struct sLuaRef_0040AC10
 int __cdecl LUAExtension_nd_cancel_0040AC10(lua_State_0040AC10 *L)
 {
     sLuaRef_0040AC10 lua(L);
-    cSC4AdvisorSystemI *sys = gAdvisorSystem_0040AC10;
+    cISC4AdvisorSystem *sys = gAdvisorSystem_0040AC10;
     sys->GetContextAdvice();
-    if (lua->GetTop() > 0 && lua->IsUserData(-1) && lua->ToUserData(-1) && lua->Tag(-1) == sys->S22(0))
+    if (lua->GetTop() > 0 && lua->IsUserData(-1) && lua->ToUserData(-1) && lua->Tag(-1) == sys->GetDataTag(0))
     {
-        cISC4AdviceSubjectI_0040AC10 *subject = reinterpret_cast<cISC4AdviceSubjectI_0040AC10 *>(lua->ToUserTag(-1));
+        cISC4AdviceSubject *subject = reinterpret_cast<cISC4AdviceSubject *>(lua->ToUserTag(-1));
         if (subject && subject->GetObject())
         {
             cRZAutoRefCount<cINdCancelI_0040AC10> target;

@@ -14,60 +14,21 @@
 #include "cISCLua.h"
 #include "cLUAExtensionsCollector.h"
 #include "cLUAExtensionsCollectorUI.h"
+#include "cISC4AdviceSubject.h"
+#include "cISC4Advice.h"
+#include "cISC4Advisor.h"
+#include "cISC4Ordinance.h"
+#include "cISC4AdvisorSystem.h"
 
 // ---- Lua extension stubs (cLUAExtensionsCollector, game.* Lua functions).
 // Names are from the Mac build (LUAExtension_*); stand-in interfaces use offsets only.
 struct lua_State;
 
-class cISC4AdviceSubjectI : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0;
-	virtual float GetX() = 0;                              // +0x10
-	virtual float GetZ() = 0;                              // +0x14
-	virtual bool IsLocation() = 0;                         // +0x18
-	virtual void S07() = 0;
-	virtual cIGZUnknown *GetObject() = 0;                  // +0x20
-};
 
-class cISC4AdviceI : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual int GetAdvisorID() = 0;                        // +0x2C
-	virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0; virtual void S15() = 0;
-	virtual void S16() = 0; virtual void S17() = 0;
-	virtual cIGZString *GetTextTitle() = 0;                // +0x48
-};
 
-class cISC4AdvisorI : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0;
-	virtual cIGZString *GetName() = 0;                     // +0x18
-};
 
-class cSC4AdvisorSystemI : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0;
-	virtual void TriggerEvent(int guid, int flags) = 0;    // +0x3C
-	virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0; virtual void S19() = 0;
-	virtual cISC4AdviceI *GetContextAdvice() = 0;          // +0x50
-	virtual void S21() = 0;
-	virtual int S22(int index) = 0;                        // +0x58
-};
 // (the Mac build has GetAdvisor(id) at +0x1C; modelled below as a second view)
-class cSC4AdvisorSystemJ : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual cISC4AdvisorI *GetAdvisor(int id) = 0;          // +0x1C
-};
-extern cSC4AdvisorSystemI *gAdvisorSystem;   // 0x00B207C0
+extern cISC4AdvisorSystem *gAdvisorSystem;   // 0x00B207C0
 
 extern float gInvalidFloat;             // 0x00B207C8
 
@@ -89,14 +50,6 @@ public:
 };
 extern cISC4RendererI *gRenderer;     // 0x00B43DD0
 
-class cISC4OrdinanceI : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0;
-	virtual void S06() = 0;
-	virtual cIGZString *GetName() = 0;                      // +0x1C
-	virtual cIGZString *GetDescription() = 0;               // +0x20
-};
 class cISC4OrdinanceSimI : public cIGZUnknown
 {
 public:
@@ -105,7 +58,7 @@ public:
 	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0;
 	virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0;
 	virtual void S19() = 0;
-	virtual cISC4OrdinanceI *GetOrdinance(int guid) = 0;    // +0x50
+	virtual cISC4Ordinance *GetOrdinance(int guid) = 0;    // +0x50
 };
 extern cISC4OrdinanceSimI *gOrdinanceSim;   // 0x00B43D90
 
@@ -155,13 +108,13 @@ struct sLuaRef
 int __cdecl LUAExtension_advice_info(lua_State *L)
 {
 	sLuaRef lua(L);
-	cSC4AdvisorSystemI *sys = gAdvisorSystem;
-	cISC4AdviceI *advice = sys->GetContextAdvice();
+	cISC4AdvisorSystem *sys = gAdvisorSystem;
+	cISC4Advice *advice = sys->GetContextAdvice();
 	cRZString msg("No context advice available...\n");
 	if (advice)
 	{
 		cIGZString *title = advice->GetTextTitle();
-		cIGZString *name = ((cSC4AdvisorSystemJ *)sys)->GetAdvisor(advice->GetAdvisorID())->GetName();
+		cIGZString *name = sys->GetAdvisor(advice->GetAdvisorID())->GetName();
 		RZStringSprintf(&msg, "\tAdvisor : %s\n\tAdvice title : %s\n ", name->ToChar(), title->ToChar());
 	}
 	gAdviceMessageBox(&cRZString("game.advice_info()"), &msg);
@@ -188,19 +141,19 @@ int __cdecl LUAExtension_camera_zoom(lua_State *L)
 int __cdecl LUAExtension_ordinance_description(lua_State *L)
 {
 	sLuaRef lua(L);
-	cSC4AdvisorSystemI *sys = gAdvisorSystem;
+	cISC4AdvisorSystem *sys = gAdvisorSystem;
 	sys->GetContextAdvice();
 	cISC4OrdinanceSimI *ords = gOrdinanceSim;
 	if (ords && lua->GetTop() > 0 && lua->IsNumber(-1))
 	{
 		int id = (int)lua->ToNumber(-1);
-		cISC4OrdinanceI *ord = ords->GetOrdinance(id);
+		cISC4Ordinance *ord = ords->GetOrdinance(id);
 		if (ord)
 		{
 			cIGZString *s = new cRZString(cRZString("").Sprintf("Ordinance Description #%08x", id));
 			s->AddRef();
 			s->Copy(*ord->GetDescription());
-			lua->PushUserData(s, sys->S22(1));
+			lua->PushUserData(s, sys->GetDataTag(1));
 			return 1;
 		}
 	}
@@ -212,19 +165,19 @@ int __cdecl LUAExtension_ordinance_description(lua_State *L)
 int __cdecl LUAExtension_ordinance_name(lua_State *L)
 {
 	sLuaRef lua(L);
-	cSC4AdvisorSystemI *sys = gAdvisorSystem;
+	cISC4AdvisorSystem *sys = gAdvisorSystem;
 	sys->GetContextAdvice();
 	cISC4OrdinanceSimI *ords = gOrdinanceSim;
 	if (ords && lua->GetTop() > 0 && lua->IsNumber(-1))
 	{
 		int id = (int)lua->ToNumber(-1);
-		cISC4OrdinanceI *ord = ords->GetOrdinance(id);
+		cISC4Ordinance *ord = ords->GetOrdinance(id);
 		if (ord)
 		{
 			cIGZString *s = new cRZString(cRZString("").Sprintf("Ordinance Name #%08x", id));
 			s->AddRef();
 			s->Copy(*ord->GetName());
-			lua->PushUserData(s, sys->S22(1));
+			lua->PushUserData(s, sys->GetDataTag(1));
 			return 1;
 		}
 	}
@@ -236,11 +189,11 @@ int __cdecl LUAExtension_ordinance_name(lua_State *L)
 int __cdecl LUAExtension_trigger_event(lua_State *L)
 {
 	sLuaRef lua(L);
-	cSC4AdvisorSystemI *sys = gAdvisorSystem;
+	cISC4AdvisorSystem *sys = gAdvisorSystem;
 	if (lua->GetTop() > 0 && lua->IsNumber(-1))
 	{
 		int guid = (int)lua->ToNumber(-1);
-		sys->TriggerEvent(guid, 0);
+		sys->PushEvent(guid, 0);
 		return 0;
 	}
 	gAdviceMessageBox(&cRZString("LUAExtension_trigger_event()"), &cRZString("'eventGUID' was not specified or was not a valid number."));
@@ -405,13 +358,13 @@ int __cdecl LUAExtension_tool_button(lua_State *L)
 int __cdecl LUAExtension_window_query(lua_State *L)
 {
 	sLuaRef lua(L);
-	cSC4AdvisorSystemI *sys = gAdvisorSystem;
+	cISC4AdvisorSystem *sys = gAdvisorSystem;
 	sys->GetContextAdvice();
 	if (lua->GetTop() != 0 && lua->Type(-1) == 7 && lua->ToUserData(-1) != 0)
 	{
-		if (lua->Tag(-1) == sys->S22(0))
+		if (lua->Tag(-1) == sys->GetDataTag(0))
 		{
-			cISC4AdviceSubjectI *subj = reinterpret_cast<cISC4AdviceSubjectI *>(lua->ToUserTag(-1));
+			cISC4AdviceSubject *subj = reinterpret_cast<cISC4AdviceSubject *>(lua->ToUserTag(-1));
 			if (subj && subj->GetObject())
 			{
 				cRZAutoRefCount<cISC4Location> loc;

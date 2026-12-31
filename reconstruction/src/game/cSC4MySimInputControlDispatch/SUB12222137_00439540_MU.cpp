@@ -3,13 +3,8 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZMessageTarget2.h"
 #include "cISC4View3DWin.h"
+#include "cIGZMessageServer2.h"
 
-class cIGZMessageServer2 : public cIGZUnknown
-{
-public:
-	virtual bool vfn_0x0c() = 0; virtual bool vfn_0x10_00439540() = 0; virtual bool vfn_0x14_00439540() = 0;
-	virtual bool RemoveNotification(cIGZMessageTarget2 *target, uint32_t messageType) = 0;   // +0x18
-};
 extern cIGZMessageServer2 *gMessageServer_00439540;   // 0x00B43CCC
 
 class cISC4Occupant : public cIGZUnknown

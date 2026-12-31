@@ -15,10 +15,10 @@ S ?AddRef@cRZRadio@@WCA@AEIXZ .text$008D36C3
 S ?Release@cRZRadio@@WCA@AEIXZ .text$008D36CB
 S ??_GcRZRadio@@UAEPAXI@Z .text$008D38C9
 S ?Init@cRZRadio@@WBM@AE_NXZ .text$008D51DB
-S ??_7cIGZMessageTarget@@6B@ .rdata$00A931C4
-L ??_7cIGZMessageTarget@@6B@
+S ??_7cISndHandler@@6B@ .rdata$00A931C4
+L ??_7cISndHandler@@6B@
 S ??_7cIGZRadio@@6B@ .rdata$00ACC1F8
-S ??_7cRZRadio@@6BcIGZMessageTarget@@@ .rdata$00ACC2FC
+S ??_7cRZRadio@@6BcISndHandler@@@ .rdata$00ACC2FC
 S ??_7cRZRadio@@6BcIGZRadio@@@ .rdata$00ACC310
 S ??_7cRZRadio@@6BcRZUnknown@@@ .rdata$00ACC3A4
 S ??_7cRZRadio@@6BcIGZSystemService@@@ .rdata$00ACC3C0
@@ -47,8 +47,8 @@ R ??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A
 R ??1cRZString@@UAE@XZ
 R ??_7cRZString@@6B@
 R ??_GcRZString@@UAEPAXI@Z
-R ?SetSoundSystem@cRZRadio@@UAEXPAVcMsgServer@@@Z
-R ?GetRadioSound@cRZRadio@@UAEPAVcRadioSound@@XZ
+R ?SetSoundSystem@cRZRadio@@UAEXPAVcISndService@@@Z
+R ?GetRadioSound@cRZRadio@@UAEPAVcI206077D2@@XZ
 R ?GetVolume@cRZRadio@@UAEHXZ
 R ?SetOnDemandState@cRZRadio@@UAEX_N@Z
 R ?reserve@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXI@Z

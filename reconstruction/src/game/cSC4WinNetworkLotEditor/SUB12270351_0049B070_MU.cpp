@@ -14,6 +14,8 @@
 #include "cIGZWin.h"
 #include "cIGZWinBtn.h"
 #include "cIGZWinGrid.h"
+#include "cIGZWinOptGrp.h"
+#include "cIGZWinSpinner.h"
 
 // codegen-only: copies of cIGZString.h (novtable added: no interface vtable store in the inlined constructor)
 // and cRZString.h; with the plain interface rel is 0.009 instead of 0.004.
@@ -102,27 +104,6 @@ protected:
 	uint32_t refCount;
 };
 
-class cIGZWinSpinner_0049B070
-{
-public:
-	virtual void vfn_0x00_0049B070(); virtual void vfn_0x04_0049B070(); virtual void vfn_0x08_0049B070(); virtual void vfn_0x0C_0049B070();
-	virtual void vfn_0x10_0049B070(); virtual void vfn_0x14_0049B070();
-	virtual void SetSpinnerFlag(uint32_t flag, bool on);   // +0x18
-	virtual void vfn_0x1C_0049B070();
-	virtual int GetValue();   // +0x20
-	virtual void SetValue(int value);   // +0x24
-};
-class cIGZWinOptGrp_0049B070
-{
-public:
-	virtual void vfn_0x00_0049B070(); virtual void vfn_0x04_0049B070();
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0C_0049B070(); virtual void vfn_0x10_0049B070(); virtual void vfn_0x14_0049B070(); virtual void vfn_0x18_0049B070();
-	virtual void vfn_0x1C_0049B070(); virtual void vfn_0x20_0049B070(); virtual void vfn_0x24_0049B070(); virtual void vfn_0x28_0049B070();
-	virtual void vfn_0x2C_0049B070(); virtual void vfn_0x30_0049B070();
-	virtual int GetValue();   // +0x34
-	virtual void SetValue(int value);   // +0x38
-};
 struct CellCoordinates { int column, row; };
 class cModalWindowHost_0049B070
 {
@@ -229,11 +210,11 @@ void cSC4WinNetworkLotEditor_0049B070::DoNetworkCompatibilitiesUI()
 	cIGZWinBtn *button = 0;
 	cIGZWinGrid *networkList = 0;
 	cIGZWinGrid *wealthList = 0;
-	cIGZWinSpinner_0049B070 *variantSpinner = 0;
-	cIGZWinSpinner_0049B070 *minSpinner = 0;
-	cIGZWinSpinner_0049B070 *maxSpinner = 0;
+	cIGZWinSpinner *variantSpinner = 0;
+	cIGZWinSpinner *minSpinner = 0;
+	cIGZWinSpinner *maxSpinner = 0;
 	cIGZWinBtn *edgeButton = 0;
-	cIGZWinOptGrp_0049B070 *stageOptions = 0;
+	cIGZWinOptGrp *stageOptions = 0;
 	int left, top, width, height;
 	for (int row = 0; row < 4; ++row)
 	{

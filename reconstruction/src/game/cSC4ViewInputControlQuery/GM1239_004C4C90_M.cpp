@@ -9,21 +9,14 @@
 #include "cISC4LotManager.h"
 #pragma intrinsic(fabs)
 #include "cISC4Occupant.h"
+#include "cS3DVector3.h"
 
 extern float gUnsetComponent_00B21858;      // fill value of an unset vector component
 
-struct cS3DVector3
+__forceinline bool operator==(const cS3DVector3 &vector, const cS3DVector3 &other)
 {
-	float x, y, z;
-	cS3DVector3() : x(gUnsetComponent_00B21858), y(gUnsetComponent_00B21858), z(gUnsetComponent_00B21858) {}
-	cS3DVector3 &operator=(const cS3DVector3 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	// codegen-only: __forceinline, as a plain inline member (tested in this final source) the comparison stays a
-	// call, the original expands it here.
-	__forceinline bool operator==(const cS3DVector3 &other) const
-	{
-		return (float)fabs(x - other.x) < 0.0001f && (float)fabs(y - other.y) < 0.0001f && (float)fabs(z - other.z) < 0.0001f;
-	}
-};
+	return (float)fabs(vector.x - other.x) < 0.0001f && (float)fabs(vector.y - other.y) < 0.0001f && (float)fabs(vector.z - other.z) < 0.0001f;
+}
 
 class cISCPropertyHolder;
 
@@ -260,7 +253,7 @@ bool cSC4ViewInputControlQuery::OnMouseMove(int x, int y, uint32_t modifiers)
 		}
 		else
 		{
-			cS3DVector3 position;
+			cS3DVector3 position(gUnsetComponent_00B21858);
 			if (window->PickTerrain(x, y, position, false))
 			{
 				int cellX, cellZ;

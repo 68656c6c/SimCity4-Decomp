@@ -1,25 +1,17 @@
 // flags: o1
-// Release of a held interface, ignoring exceptions (names inferred).
-struct cIfH
-{
-	virtual void v0();
-	virtual void v1();
-	virtual void Release();
-};
-struct cHoldH
-{
-	cIfH *p;
-	void F96D();
-};
+// The destructor of the service pointer to the web system: releases it, ignoring exceptions.
+#include "cIGZWWWSystem.h"
+#include "models/RZSysServPtr.h"
 
 #pragma code_seg(".text$008FA96D")
-void cHoldH::F96D()
+template <>
+cRZSysServPtrGame<cIGZWWWSystem, 0x449b1912, 0x449b1939>::~cRZSysServPtrGame()
 {
-	if (p)
+	if (srv)
 	{
 		try
 		{
-			p->Release();
+			srv->Release();
 		}
 		catch (...)
 		{

@@ -11,6 +11,7 @@
 #include "cISC4AEMSEvents.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4VisualEffect.h"
+#include "cS3DTransform.h"
 
 extern float kVectorDefault_005603F0;                // 00B22978, fill value of an unset vector component
 extern const float kUnitLength_005603F0;             // 00B0A0E8, 1.0f
@@ -18,98 +19,45 @@ extern const float kNoDestination_005603F0;          // 00A952E0, -1.0f
 
 // codegen-only: the __forceinline marks below: the original expands these functions here, and each mark tested alone as
 // plain inline raises rel from 0 to between 0.044 and 0.349.
-struct cS3DVector3_005603F0
-{
-	cS3DVector3_005603F0() : x(kVectorDefault_005603F0), y(kVectorDefault_005603F0), z(kVectorDefault_005603F0) {}
-	cS3DVector3_005603F0(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
-	cS3DVector3_005603F0(const cS3DVector3_005603F0 &other) : x(other[0]), y(other[1]), z(other[2]) {}
-	cS3DVector3_005603F0 &operator=(const cS3DVector3_005603F0 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	__forceinline bool operator==(const cS3DVector3_005603F0 &other) const
-	{
-		return (float)fabs(x - other.x) < 0.0001f && (float)fabs(y - other.y) < 0.0001f && (float)fabs(z - other.z) < 0.0001f;
-	}
-	cS3DVector3_005603F0 operator+(const cS3DVector3_005603F0 &other) const { return cS3DVector3_005603F0(x + other.x, y + other.y, z + other.z); }
-	cS3DVector3_005603F0 operator-() const { return cS3DVector3_005603F0(-x, -y, -z); }
-	__forceinline cS3DVector3_005603F0 operator-(const cS3DVector3_005603F0 &other) const { return cS3DVector3_005603F0(x - other.x, y - other.y, z - other.z); }
-	cS3DVector3_005603F0 operator*(float factor) const { return cS3DVector3_005603F0(x * factor, y * factor, z * factor); }
-	cS3DVector3_005603F0 &operator*=(float factor) { x *= factor; y *= factor; z *= factor; return *this; }
-	__forceinline cS3DVector3_005603F0 operator/(float divisor) const { return *this * (kUnitLength_005603F0 / divisor); }
-	// the binary adds the squares of x and z first and that of y last (0x00560F61 to 0x00560F73)
-	float LengthSquared() const { return y * y + (z * z + x * x); }
-	__forceinline float Length() const { return (float)sqrt(LengthSquared()); }
-	__forceinline void Normalize()
-	{
-		float factor = kUnitLength_005603F0 / Length();
-		*this *= factor;
-	}
-	__forceinline void SetLength(float length)
-	{
-		float lengthSquared = LengthSquared();
-		if (lengthSquared > 0.0f)
-		{
-			*this *= length / (float)sqrt(lengthSquared);
-		}
-	}
-	float operator[](int i) const { return (&x)[i]; }
-	float x, y, z;
-};
 
-extern const cS3DVector3_005603F0 kNoDirection_005603F0;      // 00B09A04, (-1, -1, -1)
-
-struct cS3DMatrix3_005603F0
-{
-	cS3DVector3_005603F0 rows[3];
-	__forceinline cS3DMatrix3_005603F0() {}
-	cS3DVector3_005603F0 GetColumn(int i) const { return cS3DVector3_005603F0((&rows[0].x)[i], (&rows[1].x)[i], (&rows[2].x)[i]); }
-	void SetColumn(int i, const cS3DVector3_005603F0 &column) { (&rows[0].x)[i] = column.x; (&rows[1].x)[i] = column.y; (&rows[2].x)[i] = column.z; }
-	void SetIdentity()
-	{
-		SetColumn(0, cS3DVector3_005603F0(1.0f, 0.0f, 0.0f));
-		SetColumn(1, cS3DVector3_005603F0(0.0f, 1.0f, 0.0f));
-		SetColumn(2, cS3DVector3_005603F0(0.0f, 0.0f, 1.0f));
-	}
-	__forceinline void RotateY(float angle)
-	{
-		float c = (float)cos(angle);
-		float s = (float)sin(angle);
-		cS3DVector3_005603F0 side = GetColumn(0);
-		cS3DVector3_005603F0 front = GetColumn(2);
-		SetColumn(0, side * c - front * s);
-		SetColumn(2, side * s + front * c);
-	}
-	cS3DVector3_005603F0 operator*(const cS3DVector3_005603F0 &v) const
-	{
-		return cS3DVector3_005603F0(rows[0].x * v.x + rows[0].y * v.y + rows[0].z * v.z,
-			rows[1].x * v.x + rows[1].y * v.y + rows[1].z * v.z,
-			rows[2].x * v.x + rows[2].y * v.y + rows[2].z * v.z);
-	}
-};
+extern const cS3DVector3 kNoDirection_005603F0;      // 00B09A04, (-1, -1, -1)
 
 // TransformVector as in the matched 005A9150, 005A9820 and 005AA700, RotateY on the transform as in 0055ED10.
-struct cS3DTransform
+__forceinline bool operator==(const cS3DVector3 &vector, const cS3DVector3 &other)
 {
-	unsigned char changeCount;
-	unsigned char changeFlags;              // 1: moved, 4: rotated
-	cS3DMatrix3_005603F0 rotation;                   // +0x04
-	cS3DVector3_005603F0 position;                   // +0x28
-	float scale;                            // +0x34
-	__forceinline cS3DTransform()
+	return (float)fabs(vector.x - other.x) < 0.0001f && (float)fabs(vector.y - other.y) < 0.0001f && (float)fabs(vector.z - other.z) < 0.0001f;
+}
+
+__forceinline cS3DVector3 operator/(const cS3DVector3 &vector, float divisor)
+{ return vector * (kUnitLength_005603F0 / divisor); }
+
+// the binary adds the squares of x and z first and that of y last (0x00560F61 to 0x00560F73)
+__forceinline float LengthSquared(const cS3DVector3 &vector)
+{ return vector.y * vector.y + (vector.z * vector.z + vector.x * vector.x); }
+
+__forceinline float Length(const cS3DVector3 &vector)
+{ return (float)sqrt(LengthSquared(vector)); }
+
+__forceinline void Normalize(cS3DVector3 &vector)
+{
+	float factor = kUnitLength_005603F0 / Length(vector);
+	vector *= factor;
+}
+
+__forceinline void SetLength(cS3DVector3 &vector, float length)
+{
+	float lengthSquared = LengthSquared(vector);
+	if (lengthSquared > 0.0f)
 	{
-		rotation.SetIdentity();
-		scale = 1.0f;
-		position = cS3DVector3_005603F0(0.0f, 0.0f, 0.0f);
-		changeFlags = 0;
-		changeCount = 0;
+		vector *= length / (float)sqrt(lengthSquared);
 	}
-	__forceinline void RotateY(float angle) { rotation.RotateY(angle); changeFlags |= 4; ++changeCount; }
-	__forceinline void TransformVector(cS3DVector3_005603F0 &v) const { v = rotation * v; v *= scale; }
-	void SetPosition(const cS3DVector3_005603F0 &newPosition)
-	{
-		position = newPosition;
-		changeFlags |= 1;
-		changeCount++;
-	}
-};
+}
+
+__forceinline cS3DVector3 GetColumn(const cS3DMatrix3 &matrix, int i)
+{ return cS3DVector3((&matrix.rows[0].x)[i], (&matrix.rows[1].x)[i], (&matrix.rows[2].x)[i]); }
+
+__forceinline void SetColumn(cS3DMatrix3 &matrix, int i, const cS3DVector3 &column)
+{ (&matrix.rows[0].x)[i] = column.x; (&matrix.rows[1].x)[i] = column.y; (&matrix.rows[2].x)[i] = column.z; }
 
 // Fast float to integer conversions of the engine: add 1.5 * 2^23 and take the bits.
 __forceinline int FloorToInt_005603F0(float value)
@@ -129,7 +77,7 @@ __forceinline int CeilToInt_005603F0(float value)
 	return result;
 }
 
-typedef std::vector<cS3DVector3_005603F0> tPathPoints_005603F0;
+typedef std::vector<cS3DVector3> tPathPoints_005603F0;
 
 class cISC4PathInfo_005603F0
 {
@@ -137,18 +85,18 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual const tPathPoints_005603F0 *GetPath(unsigned long pathKey, float *length);   // +0x0C
 	virtual void vfn_0x10();
-	virtual const tPathPoints_005603F0 *GetBestPath(int kind, unsigned char entrySide, unsigned char exitSide, const cS3DVector3_005603F0 &position, unsigned long *pathKey, float *length);   // +0x14
-	virtual std::vector<unsigned long> GetPathsNearStartPoint(int kind, const cS3DVector3_005603F0 &position, unsigned char entrySide, unsigned char exitSide, float radius);   // +0x18
+	virtual const tPathPoints_005603F0 *GetBestPath(int kind, unsigned char entrySide, unsigned char exitSide, const cS3DVector3 &position, unsigned long *pathKey, float *length);   // +0x14
+	virtual std::vector<unsigned long> GetPathsNearStartPoint(int kind, const cS3DVector3 &position, unsigned char entrySide, unsigned char exitSide, float radius);   // +0x18
 	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual int SnapPointToPath(cS3DVector3_005603F0 &position, const tPathPoints_005603F0 *path);   // +0x4C
+	virtual int SnapPointToPath(cS3DVector3 &position, const tPathPoints_005603F0 *path);   // +0x4C
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
 	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
 	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
-	virtual bool GetPathIntersection(unsigned long pathKey, const cS3DVector3_005603F0 &position, const cS3DVector3_005603F0 &direction, float minCosine, cS3DVector3_005603F0 *point, unsigned long *adjacentKey, int *pointIndex);   // +0x9C
+	virtual bool GetPathIntersection(unsigned long pathKey, const cS3DVector3 &position, const cS3DVector3 &direction, float minCosine, cS3DVector3 *point, unsigned long *adjacentKey, int *pointIndex);   // +0x9C
 };
 
 // Smoothly changing value, member functions out of line.
@@ -176,9 +124,9 @@ struct tGroundMarker_005603F0
 struct tAutomataStatePlayerDrive_005603F0
 {
 	char pad_0x00[0x38];
-	cS3DVector3_005603F0 heading;                    // +0x38
-	cS3DVector3_005603F0 rearPosition;               // +0x44
-	cS3DVector3_005603F0 rearHeading;                // +0x50
+	cS3DVector3 heading;                    // +0x38
+	cS3DVector3 rearPosition;               // +0x44
+	cS3DVector3 rearHeading;                // +0x50
 	float steeringAngle;                    // +0x5c
 	unsigned int damage;                    // +0x60
 	char pad_0x64[0x70 - 0x64];
@@ -193,6 +141,7 @@ struct tAutomataStatePlayerDrive_005603F0
 	bool changeLaneRight;                   // +0xe7
 	char pad_0xe8[0x228 - 0xe8];
 	bool offRoad;                           // +0x228
+	tAutomataStatePlayerDrive_005603F0() : heading(kVectorDefault_005603F0), rearPosition(kVectorDefault_005603F0), rearHeading(kVectorDefault_005603F0) {}
 };
 
 struct tAutomataPlayerDriveParams_005603F0
@@ -252,7 +201,7 @@ public:
 	virtual void vfn_0x30();
 	virtual void Remove(int flags);   // +0x34
 	virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void MoveTo(const cS3DVector3_005603F0 &position, const cS3DVector3_005603F0 &direction);   // +0x40
+	virtual void MoveTo(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
 	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50();
 	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60();
 	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70();
@@ -301,7 +250,7 @@ public:
 	virtual void vfn_0x204(); virtual void vfn_0x208();
 	virtual void vfn_0x20C();
 	virtual void SetPath(cISC4NetworkOccupant *occupant, unsigned long pathKey, const tPathPoints_005603F0 *path, bool keepPosition);   // +0x210
-	virtual bool InterpolateAlongPath(float distance, const cS3DVector3_005603F0 &from, cS3DVector3_005603F0 &to, int *pointIndex, const tPathPoints_005603F0 *path, float *pathDistance);   // +0x214
+	virtual bool InterpolateAlongPath(float distance, const cS3DVector3 &from, cS3DVector3 &to, int *pointIndex, const tPathPoints_005603F0 *path, float *pathDistance);   // +0x214
 	virtual void vfn_0x218(); virtual void vfn_0x21C(); virtual void vfn_0x220(); virtual void vfn_0x224();
 	virtual void vfn_0x228(); virtual void vfn_0x22C(); virtual void vfn_0x230(); virtual void vfn_0x234();
 	virtual void vfn_0x238(); virtual void vfn_0x23C(); virtual void vfn_0x240(); virtual void vfn_0x244();
@@ -312,27 +261,27 @@ public:
 	virtual void vfn_0x288(); virtual void vfn_0x28C(); virtual void vfn_0x290(); virtual void vfn_0x294();
 	virtual void vfn_0x298(); virtual void vfn_0x29C(); virtual void vfn_0x2A0(); virtual void vfn_0x2A4();
 	virtual void vfn_0x2A8();
-	virtual void GetEdgeFromVector(cISC4NetworkOccupant *occupant, const cS3DVector3_005603F0 &heading, unsigned char *exitSide, int flags);   // +0x2AC
+	virtual void GetEdgeFromVector(cISC4NetworkOccupant *occupant, const cS3DVector3 &heading, unsigned char *exitSide, int flags);   // +0x2AC
 	virtual void vfn_0x2B0(); virtual void vfn_0x2B4(); virtual void vfn_0x2B8(); virtual void vfn_0x2BC();
 	virtual void vfn_0x2C0(); virtual void vfn_0x2C4(); virtual void vfn_0x2C8(); virtual void vfn_0x2CC();
 	virtual void vfn_0x2D0(); virtual void vfn_0x2D4(); virtual void vfn_0x2D8(); virtual void vfn_0x2DC();
 	virtual void vfn_0x2E0(); virtual void vfn_0x2E4(); virtual void vfn_0x2E8();
 	virtual bool DoPlayerDriveOffRoadTick(float stepTime, tAutomataStatePlayerDrive_005603F0 *state, float distance, tAutomataPlayerDriveParams_005603F0 *tuning, cISC4NetworkOccupant *occupant);   // +0x2EC
 	virtual void vfn_0x2F0(); virtual void vfn_0x2F4();
-	virtual bool DoCollisionCheck(cS3DVector3_005603F0 &normal, float &force);   // +0x2F8
+	virtual bool DoCollisionCheck(cS3DVector3 &normal, float &force);   // +0x2F8
 	
-	cISC4NetworkOccupant *PlayerDriveGetNetwork(tAutomataStatePlayerDrive_005603F0 *state, bool *onRoad, const cS3DVector3_005603F0 &position, cS3DVector3_005603F0 *out);   // 0x0055C030
+	cISC4NetworkOccupant *PlayerDriveGetNetwork(tAutomataStatePlayerDrive_005603F0 *state, bool *onRoad, const cS3DVector3 &position, cS3DVector3 *out);   // 0x0055C030
 	float UpdateSpeed(tAutomataStatePlayerDrive_005603F0 *state, tAutomataPlayerDriveParams_005603F0 *tuning, bool startedBackward, bool onRoad, float elapsed);           // 0x0055EA20
-	const tPathPoints_005603F0 *FindLevelPath(cISC4PathInfo_005603F0 *pathInfo, const std::vector<unsigned long> &pathKeys, cS3DVector3_005603F0 &position,
+	const tPathPoints_005603F0 *FindLevelPath(cISC4PathInfo_005603F0 *pathInfo, const std::vector<unsigned long> &pathKeys, cS3DVector3 &position,
 	unsigned long *pathKey, int *pointIndex);   // 0x0055BF70
-	bool ChooseNewPlayerDriveDestination(const cS3DVector3_005603F0 &heading);                                      // 0x0055F930
-	void Collide(cS3DVector3_005603F0 normal, float force, tAutomataStatePlayerDrive_005603F0 *state, tAutomataPlayerDriveParams_005603F0 *tuning);   // 0x0055F7B0
+	bool ChooseNewPlayerDriveDestination(const cS3DVector3 &heading);                                      // 0x0055F930
+	void Collide(cS3DVector3 normal, float force, tAutomataStatePlayerDrive_005603F0 *state, tAutomataPlayerDriveParams_005603F0 *tuning);   // 0x0055F7B0
 	void UpdateAfterDamage(tAutomataStatePlayerDrive_005603F0 *state, tAutomataPlayerDriveParams_005603F0 *tuning);                  // 0x0055F3F0
 	
 	char pad_0x04[0x40 - 0x04];
-	cS3DVector3_005603F0 position;                       // +0x040
-	cS3DVector3_005603F0 destination;                    // +0x04c
-	cS3DVector3_005603F0 direction;                      // +0x058
+	cS3DVector3 position;                       // +0x040
+	cS3DVector3 destination;                    // +0x04c
+	cS3DVector3 direction;                      // +0x058
 	char pad_0x64[0x7c - 0x64];
 	float length;                               // +0x07c
 	char pad_0x80[0x94 - 0x80];
@@ -347,16 +296,16 @@ public:
 	int currentPointIndex;                      // +0x1fc
 	char pad_0x200[0x260 - 0x200];
 	float pathDistance;                         // +0x260
-	cS3DVector3_005603F0 frontHitch;                     // +0x264
-	cS3DVector3_005603F0 hitchDirection;                 // +0x270
+	cS3DVector3 frontHitch;                     // +0x264
+	cS3DVector3 hitchDirection;                 // +0x270
 };
 
 // 0x0055BF70 (integrated, same bytes here). codegen-only: the body is visible; without it cl swaps the registers of the
 // drive state and the occupant through the whole function.
-inline const tPathPoints_005603F0 *cSC4Vehicle_005603F0::FindLevelPath(cISC4PathInfo_005603F0 *pathInfo, const std::vector<unsigned long> &pathKeys, cS3DVector3_005603F0 &position,
+inline const tPathPoints_005603F0 *cSC4Vehicle_005603F0::FindLevelPath(cISC4PathInfo_005603F0 *pathInfo, const std::vector<unsigned long> &pathKeys, cS3DVector3 &position,
 	unsigned long *pathKey, int *pointIndex)
 {
-	cS3DVector3_005603F0 saved = position;
+	cS3DVector3 saved = position;
 	unsigned int count = pathKeys.size();
 	const tPathPoints_005603F0 *path = 0;
 	for (unsigned int i = 0; i < count; i++)
@@ -379,7 +328,7 @@ inline const tPathPoints_005603F0 *cSC4Vehicle_005603F0::FindLevelPath(cISC4Path
 #pragma code_seg(".text$005603F0")
 bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 {
-	cS3DVector3_005603F0 oldPosition = position;
+	cS3DVector3 oldPosition = position;
 	tAutomataStatePlayerDrive_005603F0 *state = GetState();
 	if (!state)
 		return false;
@@ -428,13 +377,13 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 			StopNamedEffects(effectName, 0);
 		}
 
-		cS3DVector3_005603F0 heading = direction;
-		cS3DTransform steering;
+		cS3DVector3 heading = direction;
+		cS3DTransform steering(kVectorDefault_005603F0);
 		steering.RotateY(state->steeringAngle);
 		steering.TransformVector(heading);
-		cS3DVector3_005603F0 center;
-		cS3DVector3_005603F0 pathPoint;
-		cS3DVector3_005603F0 steeredHeading = heading;
+		cS3DVector3 center(kVectorDefault_005603F0);
+		cS3DVector3 pathPoint(kVectorDefault_005603F0);
+		cS3DVector3 steeredHeading = heading;
 
 		if (CheckAutomataFlag(0x2000) || frontHitch == kNoDirection_005603F0)
 		{
@@ -468,18 +417,18 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 				Remove(0);
 				return true;
 			}
-			cS3DVector3_005603F0 segment = (*currentPath)[currentPointIndex + 1] - (*currentPath)[currentPointIndex];
-			if (segment.Length() > 0.00001f)
+			cS3DVector3 segment = (*currentPath)[currentPointIndex + 1] - (*currentPath)[currentPointIndex];
+			if (Length(segment) > 0.00001f)
 			{
 				heading = segment;
-				heading.Normalize();
+				Normalize(heading);
 				if (!(hitchDirection == kNoDirection_005603F0))
 					heading = (heading * 2.0f + hitchDirection) / 3.0f;
 			}
 			else if (!(hitchDirection == kNoDirection_005603F0))
 				heading = hitchDirection;
 			else
-				heading = cS3DVector3_005603F0(0.0f, 0.0f, 1.0f);
+				heading = cS3DVector3(0.0f, 0.0f, 1.0f);
 
 			destination = pathPoint;
 			center = pathPoint - heading * length * 0.5f;
@@ -491,7 +440,7 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 			state->rearHeading = heading;
 			state->heading = heading;
 
-			cS3DVector3_005603F0 normal;
+			cS3DVector3 normal(kVectorDefault_005603F0);
 			float force = 1.0f;
 			if (DoCollisionCheck(normal, force))
 			{
@@ -510,7 +459,7 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 			const tPathPoints_005603F0 *path = currentPathInfo->GetBestPath(1, entrySide, exitSide, frontHitch, &pathKey, 0);
 			if (path && path != currentPath)
 			{
-				cS3DVector3_005603F0 point = frontHitch;
+				cS3DVector3 point = frontHitch;
 				int pointIndex = currentPathInfo->SnapPointToPath(point, path);
 				if ((float)fabs(point.y - frontHitch.y) < 4.0f)
 				{
@@ -523,13 +472,13 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 
 		if (GetActualSpeed() > 0.0f && currentPath && (state->changeLaneLeft || state->changeLaneRight))
 		{
-			cS3DVector3_005603F0 side(-direction.z, 0.0f, direction.x);
+			cS3DVector3 side(-direction.z, 0.0f, direction.x);
 			if (state->changeLaneLeft)
 				side = -side;
-			side.Normalize();
-			cS3DVector3_005603F0 point;
+			Normalize(side);
+			cS3DVector3 point(kVectorDefault_005603F0);
 			unsigned long pathKey = 0;
-			side.SetLength(5.0f);
+			SetLength(side, 5.0f);
 			side = direction + side;
 			int pointIndex;
 			if (currentPathInfo->GetPathIntersection(currentPathKey, position, side, 0.8f, &point, &pathKey, &pointIndex))
@@ -566,7 +515,7 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 		for (unsigned int step = 0; step < stepCount; step++)
 		{
 			moved = DoPlayerDriveOffRoadTick(stepTime, state, stepDistance, tuning, occupant);
-			cS3DVector3_005603F0 normal;
+			cS3DVector3 normal(kVectorDefault_005603F0);
 			float force = 1.0f;
 			if (DoCollisionCheck(normal, force))
 			{
@@ -578,7 +527,7 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 
 	if (state->effect)
 	{
-		cS3DTransform transform;
+		cS3DTransform transform(kVectorDefault_005603F0);
 		transform.SetPosition(position);
 		state->effect->SetSourceTransform(transform);
 	}
@@ -609,7 +558,7 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 			}
 		}
 	}
-	actualSpeed = (position - oldPosition).Length() / elapsed;
+	actualSpeed = Length(position - oldPosition) / elapsed;
 	return moved;
 }
 #pragma code_seg()

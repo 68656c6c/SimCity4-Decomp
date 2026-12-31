@@ -5,6 +5,6 @@ R ??$__uninitialized_copy@PAUtMeshTriangle_00471CF0@@PAU1@@_STL@@YAPAUtMeshTrian
 R ?reserve@?$vector@UtMeshTriangle_00471CF0@@V?$allocator@UtMeshTriangle_00471CF0@@@_STL@@@_STL@@QAEXI@Z
 R ?resize@?$cGameVector_00471CF0@PAVcISC4ModelPart_00471CF0@@@@QAEXIABQAVcISC4ModelPart_00471CF0@@@Z
 R ?resize@?$cGameVector_00471CF0@UtFlamePlacement_00471CF0@@@@QAEXIABUtFlamePlacement_00471CF0@@@Z
-R ?resize@?$cGameVector_00471CF0@UcS3DTransform_00471CF0@@@@QAEXI@Z
+R ?resize@?$cGameVector_00471CF0@UcS3DTransform@@@@QAEXI@Z
 R __real@3f800000
 R __real@0000000000000000

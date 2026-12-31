@@ -12,6 +12,8 @@
 #include "cRZRandom.h"
 #include "cIGZAllocatorService.h"
 #include "cIGZCheatCodeManager.h"
+#include "cIGZFramework.h"
+#include "cIGZPersistDBSegment.h"
 
 class cRZString : public cIGZString, public std::string
 {
@@ -76,21 +78,8 @@ protected:
 #include "cIGZMessage2.h"
 #include "cIGZCommandParameterSet.h"
 #include "cIGZMessage2Standard.h"
+#include "cISC4App.h"
 
-class cIGZFramework
-{
-public:
-	virtual void vfn_0x00_005C8830(); virtual void vfn_0x04_005C8830(); virtual void vfn_0x08_005C8830(); virtual void vfn_0x0c_005C8830();
-	virtual void vfn_0x10_005C8830();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void **out);   // +0x14
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20_005C8830(); virtual void vfn_0x24_005C8830();
-	virtual void vfn_0x28_005C8830(); virtual void vfn_0x2c_005C8830(); virtual void vfn_0x30_005C8830(); virtual void vfn_0x34_005C8830();
-	virtual void vfn_0x38_005C8830(); virtual void vfn_0x3c_005C8830(); virtual void vfn_0x40_005C8830(); virtual void vfn_0x44_005C8830();
-	virtual void vfn_0x48_005C8830(); virtual void vfn_0x4c_005C8830(); virtual void vfn_0x50_005C8830(); virtual void vfn_0x54();
-	virtual void vfn_0x58_005C8830(); virtual void vfn_0x5c(); virtual void vfn_0x60_005C8830(); virtual void vfn_0x64_005C8830();
-	virtual void vfn_0x68_005C8830(); virtual void vfn_0x6c_005C8830(); virtual void vfn_0x70_005C8830();
-	virtual void SetDebugOutput(int mode);   // +0x74
-};
 cIGZFramework *RZGetFramework();
 struct AllocHold_005C8830 { cIGZAllocatorService *p; ~AllocHold_005C8830(); };   // 0x411870
 extern cIGZAllocatorService *gOccupantListAllocService_005C8830;   // 0xB207E4
@@ -143,42 +132,6 @@ public:
 	void resize(size_type n) { resize(n, T()); }
 };
 
-class cISC4App_005C8830
-{
-public:
-	virtual void vfn_0x00_005C8830(); virtual void vfn_0x04_005C8830(); virtual void vfn_0x08_005C8830(); virtual void vfn_0x0c_005C8830();
-	virtual void vfn_0x10_005C8830(); virtual void vfn_0x14_005C8830(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20_005C8830(); virtual void vfn_0x24_005C8830(); virtual void vfn_0x28_005C8830(); virtual void vfn_0x2c_005C8830();
-	virtual void vfn_0x30_005C8830(); virtual void vfn_0x34_005C8830(); virtual void vfn_0x38_005C8830(); virtual void vfn_0x3c_005C8830();
-	virtual void vfn_0x40_005C8830(); virtual void vfn_0x44_005C8830(); virtual void vfn_0x48_005C8830(); virtual void vfn_0x4c_005C8830();
-	virtual void vfn_0x50_005C8830(); virtual void vfn_0x54(); virtual void vfn_0x58_005C8830(); virtual void vfn_0x5c();
-	virtual void vfn_0x60_005C8830();
-	virtual int GetAppState();   // +0x64
-	virtual void vfn_0x68_005C8830(); virtual void vfn_0x6c_005C8830(); virtual void vfn_0x70_005C8830(); virtual void vfn_0x74_005C8830();
-	virtual void vfn_0x78_005C8830(); virtual void vfn_0x7c_005C8830(); virtual void vfn_0x80_005C8830(); virtual void vfn_0x84_005C8830();
-	virtual void vfn_0x88_005C8830(); virtual void vfn_0x8c_005C8830(); virtual void vfn_0x90_005C8830(); virtual void vfn_0x94_005C8830();
-	virtual void vfn_0x98_005C8830(); virtual void vfn_0x9c_005C8830(); virtual void vfn_0xa0_005C8830(); virtual void vfn_0xa4_005C8830();
-	virtual void vfn_0xa8_005C8830(); virtual void vfn_0xac_005C8830(); virtual void vfn_0xb0_005C8830(); virtual void vfn_0xb4_005C8830();
-	virtual void vfn_0xb8_005C8830(); virtual void vfn_0xbc_005C8830();
-	virtual void *vfn_0xc0();   // +0xc0, returns the address of a member
-	virtual void vfn_0xc4_005C8830(); virtual void vfn_0xc8_005C8830();
-	virtual void GetAppDirectory(cIGZString &path);   // +0xcc
-	virtual void GetCDAppDirectory(cIGZString &path);   // +0xd0
-	virtual void GetDataDirectory(cIGZString &path, int language);   // +0xd4
-	virtual void GetCDDataDirectory(cIGZString &path, int language);   // +0xd8
-	virtual void GetPluginDirectory(cIGZString &path);   // +0xdc
-	virtual void GetCDPluginDirectory(cIGZString &path);   // +0xe0
-	virtual void vfn_0xe4_005C8830();
-	virtual void GetUserDataDirectory(cIGZString &path);   // +0xe8
-	virtual void GetUserPluginDirectory(cIGZString &path);   // +0xec
-	virtual void GetRegionsDirectory(cIGZString &path);   // +0xf0
-	virtual void GetMySimDirectory(cIGZString &path);   // +0xf4
-	virtual void GetAlbumDirectory(cIGZString &path);   // +0xf8
-	virtual void vfn_0xfc_005C8830();
-	virtual void GetTempDirectory(cIGZString &path);   // +0x100
-	virtual void vfn_0x104_005C8830();
-	virtual void GetTestScriptDirectory(cIGZString &path);   // +0x108
-};
 // Class not known; method names after the commands that use them.
 class Class_00B43CBC_005C8830
 {
@@ -239,19 +192,6 @@ public:
 	~cLuaScriptServerPtr_005C8830();   // 0x004495C0
 	cIGZLuaScriptServer_005C8830 *p;
 };
-class cIGZPersistDBSegment_005C8830 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_005C8830(); virtual void vfn_0x10_005C8830(); virtual void vfn_0x14_005C8830(); virtual void vfn_0x18();
-	virtual void vfn_0x1c(); virtual void vfn_0x20_005C8830(); virtual void vfn_0x24_005C8830(); virtual void vfn_0x28_005C8830();
-	virtual void vfn_0x2c_005C8830(); virtual void vfn_0x30_005C8830(); virtual void vfn_0x34_005C8830(); virtual void vfn_0x38_005C8830();
-	virtual void vfn_0x3c_005C8830(); virtual void vfn_0x40_005C8830(); virtual void vfn_0x44_005C8830(); virtual void vfn_0x48_005C8830();
-	virtual void vfn_0x4c_005C8830();
-	virtual uint32_t GetRecordSize(const cGZPersistResourceKey &key);   // +0x50
-	virtual void vfn_0x54(); virtual void vfn_0x58_005C8830(); virtual void vfn_0x5c(); virtual void vfn_0x60_005C8830();
-	virtual void vfn_0x64_005C8830(); virtual void vfn_0x68_005C8830(); virtual void vfn_0x6c_005C8830();
-	virtual bool ReadRecord(const cGZPersistResourceKey &key, char *buffer, uint32_t *size);   // +0x70
-};
 class cIGZPersistResourceManager_005C8830
 {
 public:
@@ -307,10 +247,10 @@ struct cWaitingScripts_005C8830
 	std::set<cRZString> arrived;
 };
 
-extern cISC4App_005C8830 *gApp_005C8830;                             // 0x00B43C94
+extern cISC4App *gApp_005C8830;                             // 0x00B43C94
 extern Class_00B43CBC_005C8830 *DAT_00b43cbc_005C8830;
-class cISC4City_005C8830;
-extern cISC4City_005C8830 *gCity_005C8830;                           // 0x00B43CEC
+class cISC4City;
+extern cISC4City *gCity_005C8830;                           // 0x00B43CEC
 extern cISC4OccupantManager_005C8830 *gOccupantManager_005C8830;     // 0x00B43D0C
 extern cIGZPersistResourceManager_005C8830 *gResourceManager_005C8830;   // 0x00B43CA8
 extern cIGZCheatCodeManager *gCheatCodeManager_005C8830;   // 0x00B43CAC
@@ -472,7 +412,7 @@ bool cGZMiscCommandSystemSupport_005C8830::DoMessage(cIGZMessage2 *message)
 			(*parameters)[0]->GetValString(name);
 			(*parameters)[1]->GetValBool(checkDebugger);
 			if (checkDebugger)
-				CreateException_005C8830(&name, gApp_005C8830->vfn_0xc0());
+				CreateException_005C8830(&name, gApp_005C8830->GetExceptionReportsDirectory3());
 			else
 				CreateException_005C8830(&name);
 			return true;
@@ -499,11 +439,11 @@ bool cGZMiscCommandSystemSupport_005C8830::DoMessage(cIGZMessage2 *message)
 			if (framework)
 			{
 				if (parameters->CompareParameterString(0, "None", false))
-					framework->SetDebugOutput(0);
+					framework->SetDebugLevel(0);
 				else if (parameters->CompareParameterString(0, "Logging", false))
-					framework->SetDebugOutput(1);
+					framework->SetDebugLevel(1);
 				else
-					framework->SetDebugOutput(2);
+					framework->SetDebugLevel(2);
 			}
 			return true;
 		}
@@ -669,14 +609,14 @@ bool cGZMiscCommandSystemSupport_005C8830::DoMessage(cIGZMessage2 *message)
 				{
 					cGZPersistResourceKey key((*parameters)[0]->GetValUint32(), (*parameters)[1]->GetValUint32(), (*parameters)[2]->GetValUint32());
 					cIGZPersistResourceManager_005C8830 *manager = gResourceManager_005C8830;
-					cRZAutoRefCount<cIGZPersistDBSegment_005C8830> segment;
+					cRZAutoRefCount<cIGZPersistDBSegment> segment;
 					if (manager->FindDBSegment(key, segment.AsPPVoid()))
 					{
 						uint32_t size = segment->GetRecordSize(key);
 						if (size)
 						{
 							cRZString data(size);
-							segment->ReadRecord(key, data.begin(), &size);
+							segment->ReadRecord(key, data.begin(), size);
 							cRZString keyText;
 							FormatString_005C8830(&data, "0x%08x 0x%08x 0x%08x", key.type, key.group, key.instance);
 							cGameVector_005C8830<cRZString> values;
@@ -733,7 +673,7 @@ bool cGZMiscCommandSystemSupport_005C8830::DoMessage(cIGZMessage2 *message)
 		}
 		case 0xcbb14bdc:   // GetDirectory
 		{
-			cISC4App_005C8830 *app = gApp_005C8830;
+			cISC4App *app = gApp_005C8830;
 			cRZString path;
 			if (parameters->CompareParameterString(0, "App", false))
 				app->GetAppDirectory(path);

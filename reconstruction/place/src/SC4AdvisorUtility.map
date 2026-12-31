@@ -1,6 +1,6 @@
 # COMDATs of src/game/cSC4AdvisorUtility/SC4AdvisorUtility.cpp placed at their original addresses (tools/check.py)
 S ??_GcSC4AdvisorUtility@@UAEPAXI@Z .text$00420E20
-S ??_7cSC4AdvisorUtility@@6BcIGZMessageTarget@@@ .rdata$00A83B10
+S ??_7cSC4AdvisorUtility@@6BcIGZMessageTarget2@@@ .rdata$00A83B10
 S ??_7cSC4AdvisorUtility@@6BcIGZSerializable@@@ .rdata$00A83B20
 S ??_7cSC4AdvisorUtility@@6BcISC4Advisor@@@ .rdata$00A83B38
 S ??_7cSC4AdvisorUtility@@6BcRZUnknown@@@ .rdata$00A83B8C

@@ -41,8 +41,8 @@ public:
 	virtual uint32_t Release();
 	virtual uint32_t Schedule(TimerFunc func, void *arg, uint32_t interval, bool oneShot, bool fixedRate);
 	virtual bool Cancel(uint32_t id);
-	virtual uint32_t Pause();
-	virtual uint32_t Resume();
+	virtual uint32_t SetPriority(int32_t priority);
+	virtual uint32_t GetPriority();
 	virtual uint32_t GetThreadId();
 	virtual uint32_t Run(void *param);
 
@@ -121,15 +121,15 @@ uint32_t cRZScheduler::Release()
 }
 
 #pragma code_seg(".text$00933653")
-uint32_t cRZScheduler::Pause()
+uint32_t cRZScheduler::SetPriority(int32_t priority)
 {
-	return thread.Slot10();
+	return thread.SetPriority(priority);
 }
 
 #pragma code_seg(".text$0093365B")
-uint32_t cRZScheduler::Resume()
+uint32_t cRZScheduler::GetPriority()
 {
-	return thread.Slot9();
+	return thread.GetPriority();
 }
 
 #pragma code_seg(".text$0093347A")

@@ -2992,3 +2992,223 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	008AFCF0	RbIt::PostInc	_Rb_tree_iterator::operator++	_Rb_tree::erase	plain function, call order, class cannot be checked	none		3.cf51.3
 2026-12-31	00933C6B	h2RunStaticInit	_String_base::_M_throw_length_error		nothing	none		3.cf51.3
 2026-12-31	009DBC2D	cHashIterW::Next	_Ht_iterator::operator++		nothing	none		3.cf51.3
+2026-12-31	004082F0	cSC4Advice_004082F0::Read	cSC4Advice::Read	cSC4Advice::Read	64-bit Mac pair	likely	0.950	3.cf51.3
+2026-12-31	0040D910	cSC4Advisor::PostAdvisorMessage	cSC4AdvisorBase::post_self_update	cSC4AdvisorBase::post_self_update	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	0040DF20	cSC4Advisor::OnAdviceActivation	cSC4Advisor::on_advice_activation	cSC4Advisor::on_advice_activation	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	0040DF90	cSC4Advisor::OnAdviceDeactivation	cSC4Advisor::on_advice_deactivation	cSC4Advisor::on_advice_deactivation	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	0040F3A0	cSC4Advisor_0040F3A0::GetHeadAnimID	cSC4Advisor::GetHeadAnimID	cSC4Advisor::GetHeadAnimID	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	00411570	cSC4AdvisorBase_00411570::DoMessage	cSC4AdvisorBase::DoMessage	cSC4AdvisorBase::DoMessage	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	00424450	cSC4CitySituationAdvice_00424450::GetProgressText	cSC4CitySituationAdvice::GetProgressText	cSC4CitySituationAdvice::GetProgressText	both Mac pairings and header	certain		3.cf51.3
+2026-12-31	00449C70	cSC4App_00449C70::OnIdle	cSC4App::OnIdle	cSC4App::OnIdle	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	00459E40	cSC4City_00459E40::WriteRetainedRecords	cSC4City::WriteRetainedRecords	cSC4City::WriteRetainedRecords	plain function, similar body, class fits neighbours	estimated		3.cf51.3
+2026-12-31	006026A0	cSC4City_006026A0::SetDifficultyLevel	cSC4City::SetDifficultyLevel	cSC4City::SetDifficultyLevel	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	006AAC60	cSC4City_006AAC60::SetCitySerialNumber	cSC4City::SetCitySerialNumber	cSC4City::SetCitySerialNumber	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	006CE0F0	cSC4City_006CE0F0::SetBirthDate	cSC4City::SetBirthDate	cSC4City::SetBirthDate	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	006DC680	cSC4City_006DC680::GetHistoryWarehouse	cSC4City::GetHistoryWarehouse	cSC4City::GetHistoryWarehouse	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	006DC690	cSC4City_006DC680::GetFireProtectionSimulator	cSC4City::GetFireProtectionSimulator	cSC4City::GetFireProtectionSimulator	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	006DC6A0	cSC4City_006DC680::GetFlammabilitySimulator	cSC4City::GetFlammabilitySimulator	cSC4City::GetFlammabilitySimulator	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	006DC6B0	cSC4City_006DC680::GetOrdinanceSimulator	cSC4City::GetOrdinanceSimulator	cSC4City::GetOrdinanceSimulator	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	007FF110	cSC4City_007FF110::GetIndustrialSimulator	cSC4City::GetIndustrialSimulator	cSC4City::GetIndustrialSimulator	both Mac pairings, something against	disputed		3.cf51.3
+2026-12-31	007FF120	cSC4City_007FF110::GetFloraSimulator	cSC4City::GetFloraSimulator	cSC4City::GetFloraSimulator	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	008D319B	cRZRadio_008D319B::DoMessage	cRZRadio::DoEvent	cRZRadio::DoEvent	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008D4687	cRZRadio_008D4687::Init	cRZRadio::Init	cRZRadio::Init	both Mac pairings and header	certain		3.cf51.3
+2026-12-31	008D490B	cRZRadio_008D490B::SetStation	cRZRadio::SetStation	cRZRadio::SetStation	one Mac pairing and header	likely	0.957	3.cf51.3
+2026-12-31	008FA31D	Thunk8FA31D	OnRefreshTimer		nothing	none		3.cf51.3
+2026-12-31	008FA45D	cHW::SetFlagBits	cGZWinHTML::SetFlag	cGZWinHTML::SetFlag	archive pair	likely	0.927	3.cf51.3
+2026-12-31	008FA478	cHW::ClearFlagBits	cGZWinHTML::ClearFlag	cGZWinHTML::ClearFlag	archive pair	likely	0.927	3.cf51.3
+2026-12-31	008FA495	cHW::TestFlagBits	cGZWinHTML::IsFlagSet	cGZWinHTML::IsFlagSet	archive pair	likely	0.927	3.cf51.3
+2026-12-31	008FA4A8	cHW::SetFlagsRaw	cGZWinHTML::SetFlags	cGZWinHTML::SetFlags	archive pair	likely	0.927	3.cf51.3
+2026-12-31	008FA4BB	cHW::GetRect	cGZWinHTML::GetGutters	cGZWinHTML::GetGutters	archive pair	likely	0.927	3.cf51.3
+2026-12-31	008FA559	cHW::F559	cGZWinHTML::RecalculateAll	cGZWinHTML::RecalculateAll	plain function, call order, class fits neighbours	open		3.cf51.3
+2026-12-31	008FA57D	cHW::F57D	cGZWinHTML::HitTestDocument		nothing	none		3.cf51.3
+2026-12-31	008FA5F3	cHW::SetChild388	cGZWinHTML::SetWWWSystem	cGZWinHTML::SetWWWSystem	archive pair	likely	0.927	3.cf51.3
+2026-12-31	008FA65C	cHW::Get24	cGZWinHTML::GetScrollPosition	cGZWinHTML::GetScrollPosition	archive pair	likely	0.927	3.cf51.3
+2026-12-31	008FA671	cHW::GetRectOf	cGZWinHTML::GetAnchorPosition	cGZWinHTML::GetAnchorPosition	archive pair	likely	0.927	3.cf51.3
+2026-12-31	008FA69F	cHW::Get51	cGZWinHTML::GetScrollBarImageVertical	cGZWinHTML::GetScrollBarImageVertical	archive pair	likely	0.927	3.cf51.3
+2026-12-31	008FA6C9	cHW::Get52	cGZWinHTML::GetScrollBarImageHorizontal	cGZWinHTML::GetScrollBarImageHorizontal	archive pair	likely	0.927	3.cf51.3
+2026-12-31	008FA6F3	cHW::F6F3	cGZWinHTML::RemoveScrollBar	cGZWinHTML::RemoveScrollBar	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008FA776	cHW::F776	cGZWinHTML::SetScrollBarValues	cGZWinHTML::SetScrollBarValues	plain function, similar body, class fits neighbours	estimated		3.cf51.3
+2026-12-31	008FA88A	cHW::F88A	cGZWinHTML::SetScrollBarSizes	cGZWinHTML::SetScrollBarSizes	plain function, similar body, class fits neighbours	estimated		3.cf51.3
+2026-12-31	008FA96D	cHoldH::F96D	cRZSysServPtrGame::~cRZSysServPtrGame		nothing	none		3.cf51.3
+2026-12-31	008FA9A7	cGZWinHTML_008FA9A7::CancelCurrentLoadRequest	cGZWinHTML::CancelCurrentLoadRequest	cGZWinHTML::CancelCurrentLoadRequest	archive pair	likely	0.927	3.cf51.3
+2026-12-31	008FA9F4	cGZWinHTML_008FA9F4::GZOnCommand	cGZWinHTML::GZOnCommand	cGZWinHTML::GZOnCommand	both Mac pairings and header	certain		3.cf51.3
+2026-12-31	008FAC01	cHW::FAC01	cGZWinHTML::SetHTMLPaintArea	cGZWinHTML::SetHTMLPaintArea	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008FAD0E	cGZWinHTML_008FAD0E::SetScrollPosition	cGZWinHTML::SetScrollPosition	cGZWinHTML::SetScrollPosition	archive pair	likely	0.927	3.cf51.3
+2026-12-31	008FAFA2	cHW::FAFA2	cGZWinHTML::AddScrollBar	cGZWinHTML::AddScrollBar	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008FB168	cGZWinHTML::LoadURL	cGZWinHTML::SetURL	cGZWinHTML::SetURL	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008FB31A	cHW::FB31A	cGZWinHTML::TestForPossibleScrollBarAdditionOrRemoval	cGZWinHTML::TestForPossibleScrollBarAdditionOrRemoval	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008FB6B2	cHW::Dtor	cGZWinHTML::~cGZWinHTML	cGZWinHTML::~	plain function, 64-bit Mac pair	estimated		3.cf51.3
+2026-12-31	008FB733	cHW::Get38c	cGZWinHTML::GetLoadStatus	cGZWinHTML::GetLoadStatus	archive pair	likely	0.927	3.cf51.3
+2026-12-31	008FB771	cGZWinHTML_008FB771::DoLinkJump	cGZWinHTML::DoLinkJump	cGZWinHTML::DoLinkJump	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008FB7FE	cGZWinHTML_008FB7FE::GZOnKeyDown	cGZWinHTML::GZOnKeyDown	cGZWinHTML::GZOnKeyDown	both Mac pairings and header	certain		3.cf51.3
+2026-12-31	008FBBF7	cHW::F7	cGZWinHTML::SetURL	cGZWinHTML::SetURL	similar body, class fits neighbours	likely		3.cf51.3
+2026-12-31	008FBDE4	cGZWinHTML::LoadDocument	cGZWinHTML::InternalSetDocument	cGZWinHTML::InternalSetDocument	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008FC2BD	cHW2::F	cGZWinHTML::AppendToURL		nothing	none		3.cf51.3
+2026-12-31	008FC327	cHW::GetStr208	cGZWinHTML::GetURL	cGZWinHTML::GetURL	archive pair	likely	0.927	3.cf51.3
+2026-12-31	008FC350	cHW::GetStr2c8	cGZWinHTML::GetNewURL	cGZWinHTML::GetNewURL	archive pair	likely	0.927	3.cf51.3
+2026-12-31	00927E28	cRZLanguageManager_00927E28::GetAllAvailableLanguages	cRZLanguageManager::GetAllAvailableLanguages	cRZLanguageManager::GetAllAvailableLanguagesIntoStringList	archive pair, other name proposed	disputed		3.cf51.3
+2026-12-31	0092901A	cRZLanguageUtility_0092901A::MakeMoneyString	cRZLanguageUtility::MakeMoneyString	cRZLanguageUtility::MakeMoneyString	one Mac pairing and header	likely	0.957	3.cf51.3
+2026-12-31	00933653	cRZScheduler::Pause	cRZScheduler::SetPriority		nothing	none		3.cf51.3
+2026-12-31	0093365B	cRZScheduler::Resume	cRZScheduler::GetPriority		nothing	none		3.cf51.3
+2026-12-31	0093FA19	cHitChannel::GetObject28Value	cHitChannel::GetObject28	cRZDiskRadioStation::Shutdown	weak Mac pairing, class does not fit neighbours	none		3.cf51.3
+2026-12-31	00947F58	cClass3C1CF59E_00947F58::OnTick	cFreshPlayer::Tick		nothing	none		3.cf51.3
+2026-12-31	00948EBB	cClassBDDA72DD::Unknown12	cClassBDDA72DD::FadeTo		nothing	none		3.cf51.3
+2026-12-31	00948F38	cClassBDDA72DD::SetMode58	cClassBDDA72DD::SetMode40B4		nothing	none		3.cf51.3
+2026-12-31	00948F4D	cClassBDDA72DD::SetMode5C	cClassBDDA72DD::SetMode40B8		nothing	none		3.cf51.3
+2026-12-31	00949348	cClassBDDA72DD::GetChild24	cClassBDDA72DD::GetData		nothing	none		3.cf51.3
+2026-12-31	0094970D	cClassBDDA72DD::OnTick	cClassBDDA72DD::Tick	cFreshDimensionPlayer::Update	another Mac pairing and 64-bit Mac pair	none		3.cf51.3
+2026-12-31	00949AE8	cClassBDDA72DD::SetFlag135	cClassBDDA72DD::SetFlag21		nothing	none		3.cf51.3
+2026-12-31	00949AF7	cClassBDDA72DD::SetFlag60	cClassBDDA72DD::SetFlag40BC		nothing	none		3.cf51.3
+2026-12-31	00949B03	cClassBDDA72DD::SetValuesD8	cClassBDDA72DD::SetValues40A4		nothing	none		3.cf51.3
+2026-12-31	00949B40	cClassBDDA72DD::GetValue14C	cClassBDDA72DD::GetValue34		nothing	none		3.cf51.3
+2026-12-31	00949C27	cClassBDDA72DD::LoadChild	cClassBDDA72DD::Load	cFreshDimensionPlayer::LoadScore	64-bit Mac pair	none		3.cf51.3
+2026-12-31	00949E8D	cClassBDDA72DD::SetValue164	cClassBDDA72DD::SetValue4088	cFreshDimensionPlayer::SetPlayPercent	similar body, class fits neighbours	none		3.cf51.3
+2026-12-31	0094A039	cClassBDDA72DD::SetValue14C	cClassBDDA72DD::SetValue34	cFreshDimensionPlayer::SetZoom	64-bit Mac pair	none		3.cf51.3
+2026-12-31	00968F11	cClass7AF85B98::T3	cGZSndMgr::Tick	cGZSndMgr::Update	both Mac pairings	none		3.cf51.3
+2026-12-31	0097621F	cGZPersistDBSerialRecord_0097621F::GetFieldVariant	cGZPersistDBSerialRecord::GetFieldVariant		nothing	none		3.cf51.3
+2026-12-31	0099BDE4	cGZWin::SetFocusSelf	cGZWin::SetFocus	cGZWin::SetFocus	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	0099BDF3	cGZWin::GetFocusWindow	cGZWin::GetFocus	cGZWin::GetFocus	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009A5FC4	cRZRectOrder_009A5FC4::Normalize	cRZRectOrder::Normalize	list::clear	plain function, similar body, class cannot be checked	none		3.cf51.3
+2026-12-31	009A619F	cGZWinGrid::SetGridArea	cGZWinGrid::SetArea	cGZWinGrid::SetArea	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009A6284	cGZWinGrid::SetFlagBits	cGZWinGrid::SetFlag	cGZWinGrid::SetFlag	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009A6C14	cGZWinGrid::Slot89	cGZWinGrid::GetColRowCellFormatExtra	cGZWinGrid::GetColRowCellFormatExtra	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009A9F6A	cGZWinGrid_009A5FC4::GZOnMouseDownL	cGZWinGrid::GZOnMouseDownL	cGZWinGrid::GZOnMouseDownL	both Mac pairings and header	certain		3.cf51.3
+2026-12-31	009AA7E3	cGZWinGrid::Slot87	cGZWinGrid::GetColCellFormatExtra	cGZWinGrid::GetColCellFormatExtra	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009AA7FB	cGZWinGrid::Slot88	cGZWinGrid::GetRowCellFormatExtra	cGZWinGrid::GetRowCellFormatExtra	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009AA8AA	cGZWinGrid::Slot113	cGZWinGrid::GetCellBitmap	cGZWinGrid::GetCellBitmap	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009AA8E2	cGZWinGrid::Slot115	cGZWinGrid::GetCellWindow	cGZWinGrid::GetCellWindow	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009AB1DC	cGZWinGrid::Slot122	cGZWinGrid::GetColumnExtraData	cGZWinGrid::GetColumnExtraData	later round and 64-bit Mac pair	open		3.cf51.3
+2026-12-31	009AB23E	cGZWinGrid::Slot124	cGZWinGrid::GetRowExtraData	cGZWinGrid::GetRowExtraData	later round and 64-bit Mac pair	open		3.cf51.3
+2026-12-31	009AEE63	cGZWinGrid_009AEE63::UpdateVisibleExtents	cGZWinGrid::RecalculateAll	cGZWinGrid::RecalculateAll	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009AF121	cGZWinGrid::Initialize	cGZWinGrid::Init	cGZWinGrid::Init	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009AFCCB	cGZWinGrid::Slot06	cGZWinGrid::Refresh	cGZWinGrid::Refresh	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009B0075	cGZWinBtn::SetGutters2	cGZWinBtn::SetGutters	cGZWinBtn::SetGutters	interface header, the others name another slot	likely		3.cf51.3
+2026-12-31	009B008D	cGZWinBtn::GetGutters_009B008D	cGZWinBtn::GetGutters	cGZWinBtn::GetGutters	both Mac pairings and header	certain		3.cf51.3
+2026-12-31	009B0116	cGZWinBtn::GetGutters4	cGZWinBtn::GetGutters	cGZWinBtn::GetGutters	interface header, the others name another slot	likely		3.cf51.3
+2026-12-31	009B014F	cGZWinBtn::SetFontColorNative	cGZWinBtn::SetFontColor	cGZWinBtn::SetFontColor	interface header, the others name another slot	likely		3.cf51.3
+2026-12-31	009B0174	cGZWinBtn::SetFontColorPacked	cGZWinBtn::SetFontColor	cGZWinBtn::SetFontColor	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009B01AB	cGZWinBtn::GetFontColorNative	cGZWinBtn::GetFontColor	cGZWinBtn::GetFontColor	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009B0575	cGZWinBtn_009B0575::btn_paint_bmp	cGZWinBtn::btn_paint_bmp	cGZWinBtn::btn_paint_bmp	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009B09B7	cGZWinBtn_009B09B7::update_text_size	cGZWinBtn::update_text_size	cGZWinBtn::update_text_size	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009B0F9E	cGZWinBtn::SetGutters_009B0F9E	cGZWinBtn::SetGutters	cGZWinBtn::SetGutters	both Mac pairings and header	certain		3.cf51.3
+2026-12-31	009B0FF1	cGZWinBtn::GetFontColorPacked	cGZWinBtn::GetFontColor	cGZWinBtn::GetFontColor	interface header, the others name another slot	likely		3.cf51.3
+2026-12-31	009B14E4	cGZWinBtn_009B14E4::SetCaption	cGZWinBtn::SetCaption	cGZWinBtn::SetCaption	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009B1541	cGZWinBtn_009B1541::btn_paint_label	cGZWinBtn::btn_paint_label	cGZWinBtn::btn_paint_label	plain function, similar body, class fits neighbours	estimated		3.cf51.3
+2026-12-31	009BE96A	cGZWinTextEdit_009BE96A::FindText	cGZWinTextEdit::FindText	cGZWinTextEdit::FindText	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009C16C3	cGZWinText::SetTextColor0	cGZWinText::SetTextColor	cGZWinText::ClearTextColor	pops 4 bytes more than the arguments	none		3.cf51.3
+2026-12-31	009C16D1	cGZWinText::GetTextColor0	cGZWinText::GetTextColor	Class_00ABA118::GetTextColor	interface header, the others name another slot	likely		3.cf51.3
+2026-12-31	009C1864	cGZWinText::SetTextColorRef	cGZWinText::SetTextColor	cGZWinText::GetTextColor	archive pair of a later round	none		3.cf51.3
+2026-12-31	009C1931	cGZWinText::GetTextColorRef	cGZWinText::GetTextColor	cGZWinText::GetTextColor	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009C1967	cGZWinText::GetTextColorIdx	cGZWinText::GetTextColor	cGZWinText::SetTextColor	archive pair of a later round	none		3.cf51.3
+2026-12-31	009C198E	cGZWinText::ClearTextColorIdx	cGZWinText::ClearTextColor	Class_00ABA118::ClearTextColor	interface header, the others name another slot	likely		3.cf51.3
+2026-12-31	009C4840	cGZWinSpinner_009C4840::CalcMousePos	cGZWinSpinner::calc_mouse_pos	cGZWinSpinner::calc_mouse_pos	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009C495E	cGZWinSpinner::SetFontColorRef	cGZWinSpinner::SetFontColor	cGZWinSpinner::SetFontColor	interface header, the others name another slot	likely		3.cf51.3
+2026-12-31	009C4995	cGZWinSpinner::GetFontColorRef	cGZWinSpinner::GetFontColor	cGZWinSpinner::GetFontColor	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009C49C2	cGZWinSpinner::GetFontColorRaw	cGZWinSpinner::GetFontColor	cGZWinSpinner::GetFontColor	interface header, the others name another slot	likely		3.cf51.3
+2026-12-31	009C4BBC	cGZWinSpinner::RequeryArea	cGZWinSpinner::requery_area	cGZWinSpinner::requery_area	plain function, similar body, class fits neighbours	estimated		3.cf51.3
+2026-12-31	009C54A2	cGZWinSpinner_009C54A2::SetArea	cGZWinSpinner::SetArea		nothing	none		3.cf51.3
+2026-12-31	009C55F3	cGZWinSpinner_009C55F3::GZPaint	cGZWinSpinner::GZPaint	cGZWinSpinner::GZPaint	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009C594E	cGZWinSpinner::SetFontColorRaw	cGZWinSpinner::SetFontColor	cGZWinSpinner::SetFontColor	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009C5F4E	cGZWinLineInput::NotifyChanged	cGZWinLineInput::send_line_input_completed_msg	cGZWinLineInput::send_line_input_completed_msg	unique text or constant	likely	0.953	3.cf51.3
+2026-12-31	009C5F72	cGZWinLineInput::NotifyChanged2	cGZWinLineInput::send_line_input_changed_msg	cGZWinLineInput::send_line_input_changed_msg	unique text or constant	likely	0.953	3.cf51.3
+2026-12-31	009C5FEB	cGZWinLineInput::DrawBackground	cGZWinLineInput::paint_outline	cGZWinLineInput::paint_outline	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009C6096	cGZWinLineInput::Slot37	cGZWinLineInput::PlaySoundA	cGZWinLineInput::PlaySoundA	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009C610B	cGZWinLineInput_009C610B::PosFromX	cGZWinLineInput::FindTextIndexFromCursorLocation	cGZWinLineInput::FindTextIndexFromCursorLocation	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009C61D1	cGZWinLineInput_009C61D1::UpdateViewLocation	cGZWinLineInput::UpdateViewLocation	cGZWinLineInput::UpdateViewLocation	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009C647A	cGZWinLineInput::EraseRange	cGZWinLineInput::DeleteChar	cGZWinLineInput::DeleteChar	plain function, similar body, class fits neighbours	estimated		3.cf51.3
+2026-12-31	009C69E0	cGZWinLineInput_009C69E0::DrawSegment	cGZWinLineInput::draw_text	cGZWinLineInput::draw_text	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009C6B03	cGZWinLineInput_009C6B03::GZPaint	cGZWinLineInput::GZPaint	cGZWinLineInput::GZPaint	both Mac pairings and header	certain		3.cf51.3
+2026-12-31	009C712F	cGZWinOptGrp::Slot16	cGZWinOptGrp::OptBtnDelete	cGZWinOptGrp::OptBtnDelete	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009C717D	cGZWinOptGrp::Slot17	cGZWinOptGrp::OptBtnMoveTo	cGZWinOptGrp::OptBtnMoveTo	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009C71BE	cGZWinOptGrp::Slot18	cGZWinOptGrp::OptBtnSize	cGZWinOptGrp::OptBtnSize	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009C71FF	cGZWinOptGrp::Slot19	cGZWinOptGrp::GetOptBtn	cGZWinOptGrp::GetOptBtn	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009C7288	cGZWinOptGrp::Slot14	cGZWinOptGrp::SetValue	cGZWinOptGrp::SetValue	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009C73B1	cGZWinOptGrp::SetOptionFlag	cGZWinOptGrp::set_opt_grp_flag	cGZWinOptGrp::set_opt_grp_flag	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009C74FE	cGZWinOptGrp::Slot12	cGZWinOptGrp::ClearFontColor	cGZWinOptGrp::ClearFontColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009C7630	cGZWinOptGrp::Helper7630	cGZWinOptGrp::update_font_flags_label	cGZWinOptGrp::update_font_flags_label	plain function, call order, class fits neighbours	open		3.cf51.3
+2026-12-31	009C7686	cGZWinOptGrp::Helper7686	cGZWinOptGrp::update_font_flags_button	cGZWinOptGrp::update_font_flags_button	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009C76E9	cGZWinOptGrp::Helper76E9	cGZWinOptGrp::update_label_color	cGZWinOptGrp::update_label_color	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009C7768	cGZWinOptGrp::Helper7768	cGZWinOptGrp::update_button_colors	cGZWinOptGrp::update_button_colors	plain function, similar body, class fits neighbours	estimated		3.cf51.3
+2026-12-31	009C7803	cGZWinOptGrp_009C7803::GZPaint	cGZWinOptGrp::GZPaint	cGZWinOptGrp::GZPaint	one Mac pairing and header	likely	0.957	3.cf51.3
+2026-12-31	009C7924	cGZWinOptGrp::Slot05	cGZWinOptGrp::SetOptGrpFlag	cGZWinOptGrp::SetOptGrpFlag	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009C792F	cGZWinOptGrp::Slot24	cGZWinOptGrp::AutoSize	cGZWinOptGrp::AutoSize	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009C7C6C	cGZWinOptGrp::Helper7C6C	cGZWinOptGrp::get_min_max_info_manual	cGZWinOptGrp::get_min_max_info_manual	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009C7E26	cGZWinOptGrp_009C7E26::Helper7E26	cGZWinOptGrp::get_min_max_info_auto	cGZWinOptGrp::get_min_max_info_auto	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009C8002	cGZWinOptGrp::Helper8002	cGZWinOptGrp::on_layout	cGZWinOptGrp::on_layout	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009C83C2	cGZWinOptGrp::Slot27	cGZWinOptGrp::GetMinMaxInfo	cGZWinOptGrp::GetMinMaxInfo	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009CB269	cGZWinB::AutoSize	cGZWinOutline::ResizeToFitVertexBounds	cGZWinOutline::ResizeToFitVertexBounds	64-bit Mac pair, by position only	open		3.cf51.3
+2026-12-31	009CB2EE	cGZWinB::GetRect	cGZWinOutline::GetVertexBounds	cGZWinOutline::GetVertexBounds	64-bit Mac pair, by position only	open		3.cf51.3
+2026-12-31	009CB303	cGZWinB::GetPointCount	cGZWinOutline::GetPolyCount	cGZWinOutline::GetPolyCount	64-bit Mac pair, by position only	open		3.cf51.3
+2026-12-31	009CB317	cGZWinB::GetPoints	cGZWinOutline::GetShapePoly		nothing	none		3.cf51.3
+2026-12-31	009CB449	cGZWinB::GetColor0Native	cGZWinOutline::GetFillColorNative		nothing	none		3.cf51.3
+2026-12-31	009CB459	cGZWinB::SetColor1Native	cGZWinOutline::SetDarkOutlineColor	cGZWinOutline::SetDarkOutlineColor	64-bit Mac pair	likely	0.950	3.cf51.3
+2026-12-31	009CB497	cGZWinB::SetColor2Native	cGZWinOutline::SetLightOutlineColor	cGZWinOutline::SetLightOutlineColor	64-bit Mac pair	likely	0.950	3.cf51.3
+2026-12-31	009CB4D5	cGZWinB::GetColor1Native	cGZWinOutline::GetDarkOutlineColor	cGZWinOutline::GetDarkOutlineColor	64-bit Mac pair, another weak Mac pairing disagrees	likely		3.cf51.3
+2026-12-31	009CB500	cGZWinB::GetColor2Native	cGZWinOutline::GetLightOutlineColor	cGZWinOutline::GetLightOutlineColor	64-bit Mac pair	likely	0.950	3.cf51.3
+2026-12-31	009CBD01	cGZWinB::SetStyle	cGZWinOutline::SetFlags	cGZWinOutline::SetFlags	later round and 64-bit Mac pair	open		3.cf51.3
+2026-12-31	009CBE10	cGZWinB::ResetItems	cGZWinOutline::ClearScanlines		nothing	none		3.cf51.3
+2026-12-31	009CBEEE	cGZWinB_009CBEEE::BuildItems	cGZWinOutline::BuildScanlines	cGZWinOutline::BuildScanlines	plain function, 64-bit Mac pair	estimated		3.cf51.3
+2026-12-31	009CC050	cGZWinB::SetPointsImpl	cGZWinOutline::SetShapePoly	cGZWinOutline::SetShapePoly	64-bit Mac pair	likely	0.950	3.cf51.3
+2026-12-31	009CC417	DnDEnumCb	SetDestWinForDragAndDropManager	SetDestWinForDragAndDropManager	plain function, 64-bit Mac pair	estimated		3.cf51.3
+2026-12-31	009CC6F3	cGZWinDnDMgr::ClearDragState	cGZWinDragAndDropManager::ClearDragData	cGZWinDragAndDropManager::ClearDragData	plain function, similar body, class fits neighbours	estimated		3.cf51.3
+2026-12-31	009CC740	cGZWinDnDMgr::PlaceImage	cGZWinDragAndDropManager::AddWindow	cGZWinDragAndDropManager::AddWindow	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009CC7F4	cGZWinDnDMgr::SendTo	cGZWinDragAndDropManager::SendMessage	cGZWinDragAndDropManager::SendMessageA	plain function, similar body, class fits neighbours	none		3.cf51.3
+2026-12-31	009CC8AA	cGZWinDnDMgr::StartCapture	cGZWinDragAndDropManager::StartCaptureSourceWindowImage	cGZWinDragAndDropManager::StartCaptureSourceWindowImage	plain function, similar body, class fits neighbours	estimated		3.cf51.3
+2026-12-31	009CC95C	cGZWinDnDMgr::Send	cGZWinDragAndDropManager::SendMessage	cGZWinDragAndDropManager::SendMessageA	plain function, similar body, class fits neighbours	none		3.cf51.3
+2026-12-31	009CC999	cGZWinDnDMgr_009CC999::EndCapture	cGZWinDragAndDropManager::EndCaptureSourceWindowImage	cGZWinDragAndDropManager::EndCaptureSourceWindowImage	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009CD300	cGZWinFlatRect::SetEdgeFlags	cGZWinFlatRect::SetOutlineFlags	cGZWinFlatRect::SetOutlineFlags	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009CD6EC	cGZWinFlatRect::GetAnchor	cGZWinFlatRect::GetSizeMode	cGZWinFlatRect::GetSizeMode	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009CD92E	cGZWinMsgBox_009CD92E::GZPaint	cGZWinMsgBox::GZPaint	cGZWinMsgBox::GZPaint	both Mac pairings and header	certain		3.cf51.3
+2026-12-31	009CE781	cGZWinE::GetChild	cGZWinCombo::GetTextEdit	cGZWinCombo::GetTextEdit	archive, by position only	open		3.cf51.3
+2026-12-31	009CE973	cGZWinE::AddFlag	cGZWinCombo::SetFlag	cGZWinCombo::SetFlag	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009CE9C0	cGZWinCombo_009CE9C0::SetFlag	cGZWinCombo::SetFlag	cGZWinCombo::SetFlag	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CEA7A	cGZWinE::SetValue58	cGZWinCombo::SetComboDownColor	cGZWinCombo::SetComboDownColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CEA94	cGZWinE::GetValue58	cGZWinCombo::GetComboDownColor	cGZWinCombo::GetComboDownColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CEAA2	cGZWinE::SetColor	cGZWinCombo::SetFontColor	cGZWinCombo::SetFontColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CEB0B	cGZWinE::GetColorRaw	cGZWinCombo::GetFontColor	cGZWinCombo::GetFontColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CEB16	cGZWinE::GetColor	cGZWinCombo::GetFontColor		nothing	none		3.cf51.3
+2026-12-31	009CEB34	cGZWinE::ClearColor	cGZWinCombo::ClearFontColor	cGZWinCombo::ClearFontColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CEB45	cGZWinE::SetByte5C	cGZWinCombo::SetBtnGutter	cGZWinCombo::SetBtnGutter	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CEB79	cGZWinE::GetByte5C	cGZWinCombo::GetBtnGutter	cGZWinCombo::GetBtnGutter	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CEBF4	cGZWinE::GetBytes5D	cGZWinCombo::GetTextGutters	cGZWinCombo::GetTextGutters	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CEC4A	cGZWinE::GetBool	cGZWinCombo::GetEditable	cGZWinCombo::GetEditable	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CEC4E	cGZWinE::SetBool	cGZWinCombo::SetEditable	cGZWinCombo::SetEditable	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CEC8A	cGZWinE::SetValue28	cGZWinCombo::SetHighlightColor	cGZWinCombo::SetHighlightColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CECB8	cGZWinE::GetValue28	cGZWinCombo::GetHighlightColor	cGZWinCombo::GetHighlightColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CECD1	cGZWinE::SetFloat	cGZWinCombo::SetHighlightFillAlpha	cGZWinCombo::SetHighlightFillAlpha	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CED04	cGZWinE::GetFloat	cGZWinCombo::GetHighlightFillAlpha	cGZWinCombo::GetHighlightFillAlpha	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CED12	cGZWinE::SetValue30	cGZWinCombo::SetDropDownOutlineColor	cGZWinCombo::SetDropDownOutlineColor	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009CED1E	cGZWinE::GetValue30	cGZWinCombo::GetDropDownOutlineColor	cGZWinCombo::GetDropDownOutlineColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CEDE5	cGZWinCombo::GetSelectionText	cGZWinCombo::GetSelection	cGZWinCombo::GetSelection	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CEE2C	cGZWinCombo::RemoveStringByText	cGZWinCombo::RemoveString	cGZWinCombo::RemoveString	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009CEE5E	cGZWinCombo::GetTextEdit	cGZWinCombo::get_text_edit	cGZWinCombo::get_text_edit	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009CF071	cGZWinE::PostSelectionChanged	cGZWinCombo::send_combo_changed_msg	cGZWinCombo::send_combo_changed_msg	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009CF122	cGZWinCombo_009CF122::SetComboDownArrow	cGZWinCombo::SetComboDownArrow	cGZWinCombo::SetComboDownArrow	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009CF241	cGZWinCombo_009CF241::GZPaint	cGZWinCombo::GZPaint	cGZWinCombo::GZPaint	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009CF3C8	cGZWinCombo_009CF3C8::do_drop_down	cGZWinCombo::do_drop_down	cGZWinCombo::do_drop_down	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009CF6EC	cGZWinCombo_009CF6EC::RemoveString	cGZWinCombo::RemoveString	cGZWinCombo::RemoveString	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009CF975	cGZWinCombo_009CF975::InsertString	cGZWinCombo::InsertString	cGZWinCombo::InsertString	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009D22BD	cGZWinF::GetItemInt20	cGZWinF2::GetItemObj		nothing	none		3.cf51.3
+2026-12-31	009D5D44	cGZWinKeyAcceleratorF31::TestForAccelerator_009D5D44	cGZWinKeyAcceleratorF31::TestForAccelerator	cRZWinKeyAccelerator::TestForAccelerator	both Mac pairings and header	certain		3.cf51.3
+2026-12-31	009D5DE4	cGZWinKeyAcceleratorF31::TestForAccelerator_009D5DE4	cGZWinKeyAcceleratorF31::TestForAccelerator	cRZWinKeyAccelerator::TestForAccelerator	both Mac pairings and header	certain		3.cf51.3
+2026-12-31	009D5E1A	cGZWinKeyAcceleratorF31::TestForAccelerator_009D5E1A	cGZWinKeyAcceleratorF31::TestForAccelerator	cRZWinKeyAccelerator::TestForAccelerator	both Mac pairings and header	certain		3.cf51.3
+2026-12-31	009D5F6B	cGZWinKeyAcceleratorF31::TestForAccelerator_009D5F6B	cGZWinKeyAcceleratorF31::TestForAccelerator	cRZWinKeyAccelerator::TestForAccelerator	both Mac pairings and header	certain		3.cf51.3
+2026-12-31	009D600F	cGZWinKeyAcceleratorF31::RegisterAccelerator_009D600F	cGZWinKeyAcceleratorF31::RegisterAccelerator	cRZWinKeyAccelerator::RegisterAccelerator	both Mac pairings and header	certain		3.cf51.3
+2026-12-31	009D7DE1	cRI::SetPos147	cGZWinScrollbar2::SetValue	cGZWinScrollbar2::SetValue	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009D7FDB	cRW::OnTimerR	cGZWinScrollbar2::TimerCallback	cGZWinScrollbar2::TimerCallback	plain function, 64-bit Mac pair	estimated		3.cf51.3
+2026-12-31	009D80AD	cRW::CalcSizes	cGZWinScrollbar2::CalcImageSizes	cGZWinScrollbar2::CalcImageSizes	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009D8343	cRW_009D8343::Relayout	cGZWinScrollbar2::CalcPositions	cGZWinScrollbar2::CalcPositions	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009D85BC	cRW_009D85BC::HitPart	cGZWinScrollbar2::PickPart	cGZWinScrollbar2::PickPart	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009D951B	cRW::DelDtorR	cGZWinScrollbar2::~cGZWinScrollbar2		nothing	none		3.cf51.3
+2026-12-31	009DAF7E	cGZWinMgrBase::SendMessageToTargetMsg	cGZWinMgrBase::SendMessageToTarget	cGZWinMgrBase::SendMessageToTarget	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009DB3CE	cGZWinMgrBase_009DB3CE::ProcessMouseMessage	cGZWinMgrBase::ProcessMouseMessage	cGZWinMgrBase::ProcessMouseMessage	later round and 64-bit Mac pair	open		3.cf51.3
+2026-12-31	009DB667	cGZWinMgrBase_009DB667::GZSetCapture	cGZWinMgrBase::GZSetCapture	cGZWinMgrBase::GZSetCapture	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009DB8A4	cGZWinMgrBase_009DB8A4::CleanUpWindowReferences	cGZWinMgrBase::CleanUpWindowReferences	cGZWinMgrBase::CleanUpWindowReferences	later round and 64-bit Mac pair	open		3.cf51.3
+2026-12-31	009DBA4F	cGZWinMgrBase::Slot57	cGZWinMgrBase::DestroyCondemnedWindows	cGZWinMgrBase::DestroyCondemnedWindows	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009DBAA4	cGZWinMgrBase::Slot58	cGZWinMgrBase::IsWindowOrParentInCondemnedList	cGZWinMgrBase::IsWindowOrParentInCondemnedList	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009DC087	cGZWinMgrBase_009DC087::IsWindowValid	cGZWinMgrBase::IsWindowValid	cGZWinMgrBase::IsWindowValid	later round and 64-bit Mac pair	open		3.cf51.3
+2026-12-31	009DC225	cGZWinMgrBase::AddWindowToValidList	cGZWinMgrBase::AppendToPlotStrategy	cGZWinMgrBase::AppendToPlotStrategy	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009DC24E	cGZWinMgrBase::PostMessageToTargetMsg	cGZWinMgrBase::PostMessageToTarget	cGZWinMgrBase::PostMessageToTarget	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009DC2D1	cGZWinMgrBase_009DC2D1::ProcessPostedMessages	cGZWinMgrBase::ProcessPostedMessages	cGZWinMgrBase::ProcessPostedMessages	later round and 64-bit Mac pair	open		3.cf51.3
+2026-12-31	009DC47B	cGZWinMgrBase::Slot55	cGZWinMgrBase::InvalidateAllWindows	cGZWinMgrBase::InvalidateAllWindows	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009DC586	cGZWinMgrBase_009DC586::AddWindowToValidList	cGZWinMgrBase::AddWindowToValidList	cGZWinMgrBase::AddWindowToValidList	archive pair of a later round	open	0.544	3.cf51.3

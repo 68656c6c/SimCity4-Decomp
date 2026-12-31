@@ -1,5 +1,6 @@
 #include <list>
 #include <algorithm>
+#include "cIGZMessageServer.h"
 // List allocator on the game's allocator service (allocate = 00413DD0, not inlined here).
 template <class T> struct ServiceAllocator_006E1DB0 {
     typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
@@ -41,11 +42,6 @@ public:
     static void *operator new(unsigned int size);   // 009133DA
     char pad_0x04[0x28];   // TODO(layout): only the size (0x2c) is known
 };
-class cIGZMessageServer_006E1DB0 {
-public:
-    virtual void vfn_0x00_006E1DB0(); virtual void vfn_0x04_006E1DB0(); virtual void vfn_0x08_006E1DB0(); virtual void vfn_0x0C_006E1DB0();
-    virtual void MessagePost(cGZMessage *message, int flags);   // +0x10
-};
 // TODO(layout): only the first and last members are used here
 struct AnchorInfo_006E1DB0 { int container; int pad_0x04[6]; int pad_0x1c; };
 class AnchorContainer_006E1DB0 {
@@ -75,7 +71,7 @@ public:
     void DoOccupantInserted(cISC4Occupant_006E1DB0 *occupant);
     void ProtectionOccupantInserted_006E1DB0(cISC4Occupant_006E1DB0 *occupant);   // 006F6610
     char pad_0x00[0x68];   // TODO(layout): only the members used here are known
-    cIGZMessageServer_006E1DB0 *messageServer;
+    cIGZMessageServer *messageServer;
     AnchorManager_006E1DB0 *anchors;
     char pad_0x70[0xcc - 0x70];
     OccupantList_006E1DB0 jails;
@@ -98,7 +94,7 @@ void PoliceMessageTarget_006E1DB0::DoOccupantInserted(cISC4Occupant_006E1DB0 *oc
             message->AddRef();
         message->SetType(0xa949569a);
         message->SetData(simulator);
-        messageServer->MessagePost(message, 0);
+        messageServer->MessagePost(*message, 0);
         message->Release();
     }
     if (simulator->IsJail(occupant))

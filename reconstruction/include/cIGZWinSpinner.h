@@ -32,10 +32,10 @@ public:
 	virtual bool SetFont(cIGZFont *font) = 0;
 	virtual bool SetFontStyle(uint32_t style) = 0;   // slot 20
 	virtual bool GetFontStyle(uint32_t &style) = 0;
-	virtual bool SetFontColor(int32_t index, cRZColor color) = 0;   // slot 23
-	virtual bool SetFontColor(int32_t index, uint32_t color) = 0;   // slot 22
-	virtual bool GetFontColor(int32_t index, cRZColor &color) = 0;   // slot 25
-	virtual bool GetFontColor(int32_t index, uint32_t &color) = 0;   // slot 24
+	virtual bool SetFontColor(int32_t index, uint32_t color) = 0;   // slot 23
+	virtual bool SetFontColor(int32_t index, cRZColor color) = 0;   // slot 22
+	virtual bool GetFontColor(int32_t index, uint32_t &color) = 0;   // slot 25
+	virtual bool GetFontColor(int32_t index, cRZColor &color) = 0;   // slot 24
 	virtual bool ClearFontColor(int32_t index) = 0;
 	virtual bool SetTextAlignment(int32_t value) = 0;
 	virtual bool GetTextAlignment(int32_t &value) const = 0;

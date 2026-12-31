@@ -5,6 +5,8 @@
 #include "cIGZWinMgr.h"
 #include "cGZPersistResourceKey.h"
 #include "cISC4App.h"
+#include "cIGZWinBMP.h"
+#include "cSC4Advisor.h"
 
 class cISC4City_00438860 : public cIGZUnknown
 {
@@ -79,12 +81,7 @@ public:
 	virtual void vfn_0x118_00438860();
 	virtual cIGZUnknown *vfn_0x11c();   // 0x11c
 };
-class cIGZWinBMP_00438860 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00438860();
-	virtual void SetBMP(cIGZBuffer *image);   // 0x10
-};
+
 class cIGZWinOwner_00438860 : public cIGZUnknown
 {
 public:
@@ -136,12 +133,7 @@ public:
 	virtual uint32_t GetBitmapID();   // 0x58
 	virtual const cRZString &GetBitmapFile();   // 0x5c
 };
-class cSC4Advisor_00438860 : public cIGZUnknown
-{
-public:
-	char pad_0x04[0xb8 - 0x04];
-};
-class cSC4MySim_00438860 : public cSC4Advisor_00438860, public cISC4MySim_00438860   // the cISC4MySim_00438860 part starts at 0xb8
+class cSC4MySim_00438860 : public cSC4Advisor, public cISC4MySim_00438860   // the cISC4MySim_00438860 part starts at 0xb8
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **object);
@@ -212,7 +204,7 @@ bool cSC4MySimInputControl_00438860::Init(cSC4MySim_00438860 *sim)
 				}
 				if (buffer.Load())
 				{
-					cRZAutoRefCount<cIGZWinBMP_00438860> picture;
+					cRZAutoRefCount<cIGZWinBMP> picture;
 					if (panel->AsWin()->GetChildAsRecursive(0xea9457ba, 0xc12cea13, picture.AsPPVoid()))
 						picture->SetBMP(buffer.image);
 					if (frame->GetChildAsRecursive(0xea9457bb, 0xc12cea13, picture.AsPPVoid()))

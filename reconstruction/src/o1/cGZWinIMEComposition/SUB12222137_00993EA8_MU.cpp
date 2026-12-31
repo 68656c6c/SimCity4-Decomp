@@ -7,6 +7,7 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZWin.h"
 #include "cIGZWinMgr.h"
+#include "cGZWin.h"
 
 class cIGZWinIMEComposition_00993EA8
 {
@@ -32,21 +33,6 @@ public:
 	virtual void imeSlot_0x7C_00993EA8() = 0;   // +0x7C
 	virtual void vfn_0x80_00993EA8();
 	virtual void imeSlot_0x84_00993EA8() = 0;   // +0x84
-};
-
-class cGZWin : public cIGZWin
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	bool IsInitialized();   // 0x0099BC31
-	bool WinMgrCall29();    // 0x0099BDFE
-protected:
-	cIGZWinMgr *winMgr;        // +0x04
-	uint8_t unknown08[0x40];
-	cIGZWin *parent;           // +0x48
-	uint8_t unknown4C[0x8C];
 };
 
 class cIGZWinTextEdit_00993EA8
@@ -162,7 +148,7 @@ bool cGZWinIMEComposition_00993EA8::Init()
 			targetWindow->QueryInterface(0x231A1C57, targetEdit.AsPPVoid());
 		imeSlot_0x7C_00993EA8();
 		SetWindowPosition_00993EA8();
-		WinMgrCall29();
+		CaptureMouse();
 		tMessageServerPtr_00993EA8 messageServer;
 		if (messageServer)
 		{

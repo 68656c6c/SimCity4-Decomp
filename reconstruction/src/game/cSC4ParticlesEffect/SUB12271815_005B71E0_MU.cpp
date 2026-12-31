@@ -1,33 +1,23 @@
+#include "cS3DVector3.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
 // cSC4ParticlesEffect: put a new particle on the terrain, or reject it (member names inferred from the use).
 extern const float DAT_00b0a664_005B71E0;            // 1.0f, as in the matched 005B3000 and 005B7580
-struct cS3DVector3_005B71E0
-{
-	float x, y, z;
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
-	cS3DVector3_005B71E0() {}
-	cS3DVector3_005B71E0(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3_005B71E0(const cS3DVector3_005B71E0 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3_005B71E0 &operator=(const cS3DVector3_005B71E0 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3_005B71E0 &operator+=(const cS3DVector3_005B71E0 &o) { x += o.x; y += o.y; z += o.z; return *this; }
-	cS3DVector3_005B71E0 &operator-=(const cS3DVector3_005B71E0 &o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
-	cS3DVector3_005B71E0 &operator/=(float s) { return *this *= DAT_00b0a664_005B71E0 / s; }
-	cS3DVector3_005B71E0 &operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
-};
+__forceinline cS3DVector3 & operator/=(cS3DVector3 &vector, float s)
+{ return vector *= DAT_00b0a664_005B71E0 / s; }
+
 struct cS3DMatrix3_005B71E0
 {
-	cS3DVector3_005B71E0 rows[3];
+	cS3DVector3 rows[3];
 };
-inline float Dot_005B71E0(const cS3DVector3_005B71E0 &a, const cS3DVector3_005B71E0 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
-inline cS3DVector3_005B71E0 operator*(const cS3DMatrix3_005B71E0 &a, const cS3DVector3_005B71E0 &v) { return cS3DVector3_005B71E0(Dot_005B71E0(a.rows[0], v), Dot_005B71E0(a.rows[1], v), Dot_005B71E0(a.rows[2], v)); }
+inline float Dot_005B71E0(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+inline cS3DVector3 operator*(const cS3DMatrix3_005B71E0 &a, const cS3DVector3 &v) { return cS3DVector3(Dot_005B71E0(a.rows[0], v), Dot_005B71E0(a.rows[1], v), Dot_005B71E0(a.rows[2], v)); }
 // Row vector times matrix: the inverse of a rotation. Found by trying: without the parentheses round the whole sums cl stores x after z
 // at the end of PlaceParticle (2 rows). The matched 005B3000 and 00582600 are exact with and without them.
-inline cS3DVector3_005B71E0 operator*(const cS3DVector3_005B71E0 &v, const cS3DMatrix3_005B71E0 &a)
+inline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DMatrix3_005B71E0 &a)
 {
-	return cS3DVector3_005B71E0((v.x * a.rows[0].x + v.y * a.rows[1].x + v.z * a.rows[2].x),
+	return cS3DVector3((v.x * a.rows[0].x + v.y * a.rows[1].x + v.z * a.rows[2].x),
 	                   (v.x * a.rows[0].y + v.y * a.rows[1].y + v.z * a.rows[2].y),
 	                   (v.x * a.rows[0].z + v.y * a.rows[1].z + v.z * a.rows[2].z));
 }
@@ -36,16 +26,16 @@ struct cS3DTransform_005B71E0
 	unsigned char changeCount;              // +0x00
 	unsigned char flags;                    // +0x01
 	cS3DMatrix3_005B71E0 rotation;                   // +0x04
-	cS3DVector3_005B71E0 position;                   // +0x28
+	cS3DVector3 position;                   // +0x28
 	float scale;                            // +0x34
 	// codegen-only: __forceinline on both members (tested plain, each alone: cl leaves a call)
-	__forceinline void TransformPoint(const cS3DVector3_005B71E0 &v, cS3DVector3_005B71E0 &result) const
+	__forceinline void TransformPoint(const cS3DVector3 &v, cS3DVector3 &result) const
 	{
 		result = rotation * v;
 		result *= scale;
 		result += position;
 	}
-	__forceinline void InverseTransformPoint(cS3DVector3_005B71E0 &v) const { v -= position; v /= scale; v = v * rotation; }   // as in 005B8DC0
+	__forceinline void InverseTransformPoint(cS3DVector3 &v) const { v -= position; v /= scale; v = v * rotation; }   // as in 005B8DC0
 };
 // The original shifts the word and tests bit 0, and it keeps the masked copy in memory.
 struct cParticleFlags_005B71E0
@@ -71,7 +61,7 @@ struct sParticle_005B71E0
 {
 	bool alive;               // +0x00
 	char pad_0x01[0xb];
-	cS3DVector3_005B71E0 position;     // +0x0c
+	cS3DVector3 position;     // +0x0c
 };
 struct cISTETerrain_005B71E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual float GetAltitude(float x, float z); };           // +0x34
 struct cISC4SeaportDeveloper_005B71E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual uint8_t vfn_0x40(int cellX, int cellZ); };  // +0x40
@@ -98,9 +88,9 @@ public:
 	float citySizeX;                        // +0x1f4
 	float citySizeZ;                        // +0x1f8
 	float baseAltitude;                     // +0x1fc
-	cS3DVector3_005B71E0 emitBoxMin;                 // +0x200
-	cS3DVector3_005B71E0 emitBoxMax;                 // +0x20c
-	__forceinline bool AcceptsPosition(const cS3DVector3_005B71E0 &position, float &altitude) const
+	cS3DVector3 emitBoxMin;                 // +0x200
+	cS3DVector3 emitBoxMax;                 // +0x20c
+	__forceinline bool AcceptsPosition(const cS3DVector3 &position, float &altitude) const
 	{
 		if (!(position[0] >= 0.0f && position[2] >= 0.0f && position[0] < citySizeX && position[2] < citySizeZ))
 			return false;
@@ -132,8 +122,8 @@ public:
 #pragma code_seg(".text$005B71E0")
 bool cSC4ParticlesEffect_005B71E0::PlaceParticle(sParticle_005B71E0 *particle)
 {
-	cS3DVector3_005B71E0 localPosition(particle->position);
-	cS3DVector3_005B71E0 position;
+	cS3DVector3 localPosition(particle->position);
+	cS3DVector3 position;
 	transform.TransformPoint(localPosition, position);
 	float altitude;
 	if (!AcceptsPosition(position, altitude))

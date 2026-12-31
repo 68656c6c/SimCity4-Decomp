@@ -7,7 +7,10 @@
 #include "sLineEntry.h"
 #include "sYEntry.h"
 
+class cGZWinHTML;
+class cHTMLDocument;
 class cHtmlCell;
+class cIGZBuffer;
 
 // Its name in the 64-bit Mac edition (names/mac64_pairs.tsv): cHTMLDrawContext.
 struct cHTMLDrawContext
@@ -31,16 +34,16 @@ struct cHTMLDrawContext
 	void Op579(int v);                                  // 0x008FE579
 	void RenderLineElements(bool force);                             // 0x008FE1BB
 
-	int pad00;
-	int pad04;
-	int pad08;
+	cGZWinHTML *window;       // +0x00 (0x008FC0F6)
+	cHTMLDocument *document;  // +0x04 (0x008FBDE4)
+	cIGZBuffer *buffer;       // +0x08, the window's GetBufferToDrawTo (0x008FC0F6, 0x008FB3F5)
 	cRZRect r0;               // +0x0C
 	cRZRect r1;               // +0x1C
 	int f2c;
 	int f30;
 	int f34;                  // +0x34 (cursorX)
 	int cursorY;              // +0x38
-	int f3c;
+	int f3c;                  // +0x3C, the window's fill colour (0x008FA62A)
 	int f40;
 	int f44;
 	int f48;

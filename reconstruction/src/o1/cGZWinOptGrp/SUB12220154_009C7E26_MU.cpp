@@ -24,6 +24,7 @@
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
 #include "cIGZWinOptGrp.h"
+#include "cGZWinOptGrp.h"
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -34,7 +35,7 @@ typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactor
 // 0x612CE0C3 = cIGZWinSpinner): a number field with up/down buttons. Second
 // base cIGZWinSpinner at +0xD8. Interface methods are numbered by vtable slot.
 
-// ---- cGZWinOptGrp_009C7E26 (name from the registry: "GZWinOptGrp" = class 0xA1336CC1,
+// ---- cGZWinOptGrp (name from the registry: "GZWinOptGrp" = class 0xA1336CC1,
 // interface id 0xA1336CC0 at +0xD8; names inferred). A container window that
 // lays its children out in rows, with images and colours per state.
 struct cWords4_009C7E26
@@ -78,76 +79,6 @@ public:
 	virtual void SetFont_009C7E26(cIGZUnknown *font);   // slot 18
 };
 
-class cGZWinOptGrp_009C7E26 : public cGZWin, public cIGZWinOptGrp
-{
-public:
-	cGZWinOptGrp_009C7E26();   // 0x009C7BB8
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
-	virtual uint32_t SetFlag(uint32_t flag, bool value);
-	virtual cIGZString &SetCaption(cIGZString const &text);
-	virtual bool GZPaint();
-	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnCommand(uint32_t command, uint32_t data);
-	virtual ~cGZWinOptGrp_009C7E26();
-	virtual cIGZWin *AsIGZWin();
-	virtual bool GetOptGrpFlag(int32_t flag) const;
-	virtual bool SetOptGrpFlag(int32_t a, bool b);
-	virtual bool SetGutters(uint8_t x, uint8_t y);
-	virtual bool GetGutters(int32_t &x, int32_t &y) const;
-	virtual bool SetLabelFont(cIGZFont *obj);
-	virtual bool SetBtnFont(cIGZFont *obj);
-	virtual bool SetFontColor(int32_t index, uint32_t color);
-	virtual bool GetFontColor(int32_t index, uint32_t &color) const;
-	virtual bool ClearFontColor(int32_t index);
-	virtual uint32_t GetValue() const;
-	virtual bool SetValue(uint32_t id);
-	virtual bool OptBtnAdd(uint32_t a, const cIGZString &b, uint32_t c, cIGZBuffer *d, const cRZRect &e);
-	virtual bool OptBtnDelete(uint32_t id);
-	virtual bool OptBtnMoveTo(uint32_t id, int32_t a, int32_t b);
-	virtual bool OptBtnSize(uint32_t id, int32_t a, int32_t b);
-	virtual bool GetOptBtn(uint32_t id, cIGZWinBtn **out);
-	virtual bool SetBackBMP(cIGZBuffer *obj);
-	virtual bool SetOutlineColors(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
-	virtual bool GetOutlineColors(uint32_t &a, uint32_t &b, uint32_t &c, uint32_t &d) const;
-	virtual bool SetBtnCLSID(uint32_t clsid);
-	virtual bool AutoSize();
-	virtual bool LayoutW(int32_t unknown1);
-	virtual bool LayoutH(int32_t unknown1);
-	virtual bool GetMinMaxInfo(cRZRect &out);
-	virtual void SetAutoFillType(int32_t a, int32_t b);
-	virtual bool GetAutoFillType(int32_t &a, int32_t &b) const;
-	bool SetOptionFlag_009C7E26(uint32_t flag, bool set);   // 0x009C73B1
-	bool Helper7630_009C7E26();   // 0x009C7630
-	bool Helper7686_009C7E26();   // 0x009C7686
-	bool Helper76E9_009C7E26();   // 0x009C76E9
-	void Helper7768_009C7E26();   // 0x009C7768
-	bool Helper7A8A_009C7E26();   // 0x009C7A8A
-	bool Helper7B29_009C7E26();   // 0x009C7B29
-	bool Helper7D0A_009C7E26();   // 0x009C7D0A
-	bool Helper8002_009C7E26(int32_t a, int32_t b);   // 0x009C8002
-	bool Helper7C6C_009C7E26(cRZRect *out);   // 0x009C7C6C
-	bool Helper7E26(cRZRect *out);   // 0x009C7E26
-
-protected:
-	uint32_t flags;                            // +0xDC
-	int32_t unkE0;                             // +0xE0
-	int32_t unkE4;                             // +0xE4
-	int32_t unkE8;                             // +0xE8
-	uint8_t gutterX, gutterY;                  // +0xEC
-	uint16_t colorW0, colorW1, colorW2, colorW3;   // +0xEE
-	uint32_t unkF8;                            // +0xF8
-	cIGZUnknown *objectA;                      // +0xFC
-	cIGZUnknown *objectB;                      // +0x100
-	cIGZUnknown *objectC;                      // +0x104
-	int32_t stateColors[5];                    // +0x108
-};
-
 class cIGZOptBtn184_009C7E26 : public cIGZUnknown
 {
 public:
@@ -155,7 +86,7 @@ public:
 };
 
 #pragma code_seg(".text$009C7E26")
-bool cGZWinOptGrp_009C7E26::Helper7E26(cRZRect *out)
+bool cGZWinOptGrp::get_min_max_info_auto(cRZRect *out)
 {
 	int32_t limit = unkE8 - gutterY;
 	int32_t columnWidth = 0;

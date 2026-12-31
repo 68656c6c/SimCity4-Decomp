@@ -6,10 +6,14 @@
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
 #include "cISC4City.h"
+#include "cISC4NeighborDeal.h"
+#include "cISC4Occupant.h"
+#include "cISC4View3DWin.h"
+#include "cISC4ViewInputControl.h"
 
 struct cRect_006EFB70 { int left, top, right, bottom; };
 struct cPoint_006EFB70 { int x, z; };
-class cISCPropertyHolder_006EFB70;
+class cISCPropertyHolder;
 
 class cIGZMessage2Standard_006EFB70 : public cIGZUnknown
 {
@@ -44,14 +48,6 @@ public:
 	virtual void vfn_0x78_006EFB70();
 	virtual void vfn_0x7c_006EFB70();
 	virtual cIGZUnknown *GetIGZUnknown();   // 0x80
-};
-class cISC4Occupant_006EFB70 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006EFB70();
-	virtual void vfn_0x10_006EFB70();
-	virtual void vfn_0x14_006EFB70();
-	virtual cISCPropertyHolder_006EFB70 *AsPropertyHolder();   // 0x18
 };
 class cISC4PowerLineOccupant_006EFB70 : public cIGZUnknown
 {
@@ -170,7 +166,7 @@ public:
 	virtual void vfn_0x2c_006EFB70();
 	virtual void vfn_0x30_006EFB70();
 	virtual void vfn_0x34_006EFB70();
-	virtual cISC4Lot_006EFB70 *GetOccupantLot(cISC4Occupant_006EFB70 *occupant);   // 0x38
+	virtual cISC4Lot_006EFB70 *GetOccupantLot(cISC4Occupant *occupant);   // 0x38
 };
 class cISC4DataView_006EFB70 : public cIGZUnknown
 {
@@ -191,51 +187,6 @@ public:
 	virtual void vfn_0x10_006EFB70();
 	virtual cISC4DataView_006EFB70 *GetDataView(int type, int flag);   // 0x14
 };
-class cISC4NeighborDeal_006EFB70 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006EFB70();
-	virtual void vfn_0x10_006EFB70();
-	virtual void vfn_0x14_006EFB70();
-	virtual void vfn_0x18_006EFB70();
-	virtual void vfn_0x1c_006EFB70();
-	virtual uint32_t GetType();   // 0x20
-};
-class cIGZWin : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006EFB70();
-	virtual void vfn_0x10_006EFB70();
-	virtual uint32_t GetID();   // 0x14
-};
-class cISC4View3DWin_006EFB70 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006EFB70();
-	virtual void vfn_0x10_006EFB70();
-	virtual void vfn_0x14_006EFB70();
-	virtual void vfn_0x18_006EFB70();
-	virtual void vfn_0x1c_006EFB70();
-	virtual void vfn_0x20_006EFB70();
-	virtual void vfn_0x24_006EFB70();
-	virtual void vfn_0x28_006EFB70();
-	virtual void vfn_0x2c_006EFB70();
-	virtual void vfn_0x30_006EFB70();
-	virtual void vfn_0x34_006EFB70();
-	virtual void vfn_0x38_006EFB70();
-	virtual void vfn_0x3c_006EFB70();
-	virtual void vfn_0x40_006EFB70();
-	virtual void vfn_0x44_006EFB70();
-	virtual void vfn_0x48_006EFB70();
-	virtual void vfn_0x4c_006EFB70();
-	virtual void vfn_0x50_006EFB70();
-	virtual void vfn_0x54_006EFB70();
-	virtual void vfn_0x58_006EFB70();
-	virtual void vfn_0x5c_006EFB70();
-	virtual cIGZWin *GetCurrentViewInputControl();   // 0x60
-	virtual void vfn_0x64_006EFB70();
-	virtual void RemoveCurrentViewInputControl(int flag);   // 0x68
-};
 class cISC4LotDeveloper_006EFB70 : public cIGZUnknown
 {
 public:
@@ -248,14 +199,14 @@ public:
 
 extern cISC4LotManager_006EFB70 *DAT_00b43d08_006EFB70;
 extern cISC4LotDeveloper_006EFB70 *DAT_00b43d00_006EFB70;
-extern cISC4View3DWin_006EFB70 *DAT_00b43dc4_006EFB70;
+extern cISC4View3DWin *DAT_00b43dc4_006EFB70;
 cISC4DataViewManager_006EFB70 *GetDataViewManager_006EFB70();                                        // 0x00602680
-bool GetProperty_006EFB70(cISCPropertyHolder_006EFB70 *holder, uint32_t id, int *value);             // 0x005FD480
+bool GetProperty_006EFB70(cISCPropertyHolder *holder, uint32_t id, int *value);             // 0x005FD480
 
 struct cPowerPlant_006EFB70
 {
 	uint32_t field_0x00;
-	cISC4Occupant_006EFB70 *occupant;
+	cISC4Occupant *occupant;
 };
 
 class cISC4PowerSimulator_006EFB70 : public cIGZUnknown
@@ -323,7 +274,7 @@ private:
 	cISC4City *mCity;                                 // +0x18
 	char pad_0x01c[0x298 - 0x1c];
 	std::list<cPowerPlant_006EFB70> mPowerPlants;              // +0x298
-	std::vector<cISC4Occupant_006EFB70 *> mPowerLines;         // +0x29c
+	std::vector<cISC4Occupant *> mPowerLines;         // +0x29c
 	char pad_0x2a8[0x2b8 - 0x2a8];
 	int mPowerLineCount;                              // +0x2b8
 	char pad_0x2bc[0x338 - 0x2bc];
@@ -365,10 +316,10 @@ bool cSC4PowerSimulator_006EFB70::DoMessage(cIGZMessage2Standard_006EFB70 *messa
 	}
 	case 0x26d31ec1:
 	{
-		std::vector<cISC4Occupant_006EFB70 *>::iterator it = mPowerLines.begin();
+		std::vector<cISC4Occupant *>::iterator it = mPowerLines.begin();
 		while (it != mPowerLines.end())
 		{
-			cISC4Occupant_006EFB70 *occupant = *it;
+			cISC4Occupant *occupant = *it;
 			cRZAutoRefCount<cISC4PowerLineOccupant_006EFB70> powerLine;
 			if (occupant->QueryInterface(0x26bb767e, powerLine.AsPPVoid()) && !powerLine->IsConnected(1))
 			{
@@ -415,12 +366,12 @@ bool cSC4PowerSimulator_006EFB70::DoMessage(cIGZMessage2Standard_006EFB70 *messa
 			{
 				int plantType;
 				// own statement: the binary makes this call before it pushes the other two arguments
-				cISCPropertyHolder_006EFB70 *properties = (*it).occupant->AsPropertyHolder();
+				cISCPropertyHolder *properties = (*it).occupant->AsPropertyHolder();
 				if (GetProperty_006EFB70(properties, 0x27812853, &plantType) && plantType == 5)
 					lots.push_back(DAT_00b43d08_006EFB70->GetOccupantLot((*it).occupant));
 			}
 			DAT_00b43d00_006EFB70->ShowLots(1, &lots, 0, 1, 0, 0, 0, 0);
-			cIGZWin *tool = DAT_00b43dc4_006EFB70->GetCurrentViewInputControl();
+			cISC4ViewInputControl *tool = DAT_00b43dc4_006EFB70->GetCurrentViewInputControl();
 			if (tool && tool->GetID() == 0x88f154fb)
 				DAT_00b43dc4_006EFB70->RemoveCurrentViewInputControl(0);
 		}
@@ -437,7 +388,7 @@ bool cSC4PowerSimulator_006EFB70::DoMessage(cIGZMessage2Standard_006EFB70 *messa
 	case 0xea418d8f:
 		if (message->GetData1() == 0)
 		{
-			cRZAutoRefCount<cISC4NeighborDeal_006EFB70> deal;
+			cRZAutoRefCount<cISC4NeighborDeal> deal;
 			cIGZUnknown *object = message->GetIGZUnknown();
 			if (object && object->QueryInterface(0x0773fef1, deal.AsPPVoid()))
 			{

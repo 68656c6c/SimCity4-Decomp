@@ -14,7 +14,14 @@
 #include "cRZDate.h"
 #include "cIGZMessageServer2.h"
 #include "cISCLua.h"
-#include "cSC4AdvisorSystemI.h"
+#include "cISC4AdviceSubject.h"
+#include "cISC4MySim.h"
+#include "cISC4Ordinance.h"
+#include "cISC4HistoryWarehouse.h"
+#include "cGZDate.h"
+#include "cISC4Advice.h"
+#include "cISC4Advisor.h"
+#include "cISC4AdvisorSystem.h"
 
 // ---- game.* Lua extensions at 0x409690-0x40AD10 (w25).
 // Stand-in interfaces use offsets only; names from the Mac build / gzcom-dll headers.
@@ -22,86 +29,11 @@ struct lua_State;
 extern "C" double atan(double);
 #pragma intrinsic(atan)
 
-class cISC4AdviceSubjectI : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0;
-	virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0; virtual void S07() = 0;
-	virtual cIGZUnknown *GetObject() = 0;                  // +0x20
-	virtual uint32_t GetData1() = 0;                       // +0x24
-	virtual void S10() = 0; virtual void S11() = 0; virtual void S12() = 0;
-	virtual bool Clone(cISC4AdviceSubjectI **out) = 0;     // +0x34
-};
-
-class cISC4AdviceI : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual int GetAdvisorID() = 0;                        // +0x2C
-	virtual void S12() = 0; virtual void S13() = 0;
-	virtual bool SetFlags(int flags, bool on) = 0;         // +0x38
-	virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0;
-	virtual void S18() = 0; virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0;
-	virtual void S22() = 0; virtual void S23() = 0; virtual void S24() = 0;
-	virtual cISC4AdviceSubjectI *GetEventSubject() = 0;    // +0x64
-	virtual int GetEventID() = 0;                          // +0x68
-};
 
 struct sPct { sPct() {} float v; };   // SC4Percentage (0..1)
-class cISC4MySimI : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0;
-	virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0;
-	virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0;
-	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0; virtual void S26() = 0;
-	virtual void S27() = 0; virtual void S28() = 0; virtual void S29() = 0; virtual void S30() = 0;
-	virtual void S31() = 0; virtual void S32() = 0; virtual void S33() = 0; virtual void S34() = 0;
-	virtual void S35() = 0; virtual void S36() = 0; virtual void S37() = 0;
-	virtual void GetTable(int index) = 0;                  // +0x98
-	virtual void S39() = 0; virtual void S40() = 0; virtual void S41() = 0; virtual void S42() = 0;
-	virtual void S43() = 0; virtual void S44() = 0; virtual void S45() = 0; virtual void S46() = 0;
-	virtual void S47() = 0; virtual void S48() = 0; virtual void S49() = 0;
-	virtual int DistanceToClosest(uint32_t type) = 0;          // +0xC8
-	virtual int DistanceToClosestSpecial(uint32_t type) = 0;   // +0xCC
-	virtual sPct LocalSchoolGrade(uint32_t type) = 0;          // +0xD0
-	virtual sPct LocalHospitalGrade(uint32_t type) = 0;        // +0xD4
-	virtual void S54() = 0; virtual void S55() = 0; virtual void S56() = 0; virtual void S57() = 0;
-	virtual void S58() = 0; virtual void S59() = 0; virtual void S60() = 0; virtual void S61() = 0;
-	virtual void S62() = 0; virtual void S63() = 0; virtual void S64() = 0; virtual void S65() = 0;
-	virtual void S66() = 0;
-	virtual bool CreateDispatchTool() = 0;                     // +0x10C
-};
 
-class cISC4AdviceI;
-class cISC4AdvisorI : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0;
-	virtual cIGZString *GetName() = 0;                     // +0x18
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0;
-	virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0;
-	virtual void S19() = 0;
-	virtual bool RetireAdvice(cISC4AdviceI *advice) = 0;   // +0x50
-};
+extern cISC4AdvisorSystem *gAdvisorSystem;   // 0x00B207C0
 
-extern cSC4AdvisorSystemI *gAdvisorSystem;   // 0x00B207C0
-
-class cISC4OrdinanceI : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual int64_t GetEnactmentIncome() = 0;              // +0x2C
-	virtual int64_t GetRetracmentIncome() = 0;             // +0x30
-	virtual void S13() = 0; virtual void S14() = 0; virtual void S15() = 0; virtual void S16() = 0;
-	virtual void S17() = 0; virtual void S18() = 0; virtual void S19() = 0;
-	virtual int64_t GetMonthlyAdjustedIncome() = 0;        // +0x50
-};
 class cISC4OrdinanceSimI : public cIGZUnknown
 {
 public:
@@ -112,22 +44,12 @@ public:
 	virtual bool SetOrdinanceOn(uint32_t id, bool on) = 0; // +0x34
 	virtual void S14() = 0; virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0;
 	virtual void S18() = 0; virtual void S19() = 0;
-	virtual cISC4OrdinanceI *GetOrdinanceByID(uint32_t id) = 0;   // +0x50
+	virtual cISC4Ordinance *GetOrdinanceByID(uint32_t id) = 0;   // +0x50
 };
 extern cISC4OrdinanceSimI *gOrdinanceSim;   // 0x00B43D90
 
 // the history warehouse (cISC4HistoryWarehouse, global 0x00B43DC0)
-class cIGZDate;
-class cISC4HistoryWarehouseI : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0;
-	virtual bool GetCount(uint32_t type, const cIGZDate &start, const cIGZDate &end, float &count) = 0;   // +0x14
-	virtual bool GetTrend(uint32_t type, const cIGZDate &start, const cIGZDate &end, float &m, float &b) = 0;   // +0x18
-	virtual void S07() = 0;
-	virtual bool GetPoint(uint32_t type, const cIGZDate &date, float &value) = 0;   // +0x20
-};
-extern cISC4HistoryWarehouseI *gHistory;   // 0x00B43DC0
+extern cISC4HistoryWarehouse *gHistory;   // 0x00B43DC0
 
 // the date service (global 0x00B43D5C): GetCurrentDate() at +0x1C
 class cIDateServiceI : public cIGZUnknown
@@ -137,31 +59,6 @@ public:
 	virtual cIGZDate *GetCurrentDate() = 0;                // +0x1C
 };
 extern cIDateServiceI *gDateService;   // 0x00B43D5C
-
-class cIGZDate : public cIGZUnknown
-{
-public:
-	virtual void S03(); virtual void S04(); virtual void S05(); virtual void S06();
-	virtual void S07(); virtual void S08(); virtual void S09(); virtual void S10();
-	virtual void S11(); virtual void S12(); virtual void S13(); virtual void S14();
-	virtual void S15(); virtual void S16(); virtual void S17(); virtual void S18();
-	virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22();
-	virtual void S23(); virtual void S24(); virtual void S25();
-	virtual uint32_t DayNumber() const = 0;
-};
-class cGZDate : public cRZDate, public cIGZDate
-{
-public:
-	cGZDate(const cIGZDate &d);
-	cGZDate(uint32_t dateCode);
-	virtual ~cGZDate();
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual uint32_t DayNumber() const;
-protected:
-	uint32_t refCount;
-};
 
 class cSC4RewardAdvisorI : public cIGZUnknown
 {
@@ -281,26 +178,6 @@ public:
 	virtual void SetIGZUnknown(cIGZUnknown *unknown);    // +0x84
 };
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
-
-template <class T> class cAdvRef
-{
-public:
-	cAdvRef() : p(0) {}
-	~cAdvRef() { if (p) p->Release(); }
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	T *p;
-};
 
 struct sLuaRef
 {
@@ -487,7 +364,7 @@ __declspec(noinline) int __cdecl OrdinanceMoneyHelper(lua_State *L, int which)
 	if (ords && lua->GetTop() > 0 && lua->IsNumber(-1))
 	{
 		int id = (int)lua->ToNumber(-1);
-		cISC4OrdinanceI *ord = ords->GetOrdinanceByID(id);
+		cISC4Ordinance *ord = ords->GetOrdinanceByID(id);
 		if (ord)
 		{
 			switch (which)
@@ -523,7 +400,7 @@ int __cdecl LUAExtension_ordinance_monthly_cost(lua_State *L) { return Ordinance
 int __cdecl LUAExtension_event_feedback(lua_State *L)
 {
 	sLuaRef lua(L);
-	cISC4AdviceI *advice = gAdvisorSystem->GetContextAdvice();
+	cISC4Advice *advice = gAdvisorSystem->GetContextAdvice();
 	if (advice)
 	{
 		cIGZMessage2 *msg = new cIGZMessage2;
@@ -531,10 +408,10 @@ int __cdecl LUAExtension_event_feedback(lua_State *L)
 			msg->AddRef();
 		msg->SetType(advice->GetEventID());
 		{
-			cAdvRef<cIGZUnknown> subject;
+			cRZAutoRefCount<cIGZUnknown> subject;
 			if (advice->GetEventSubject())
 			{
-				cISC4AdviceSubjectI *s = advice->GetEventSubject();
+				cISC4AdviceSubject *s = advice->GetEventSubject();
 				s->QueryInterface(1, subject.AsPPVoid());
 				msg->SetIGZUnknown(subject.p);
 			}
@@ -555,7 +432,7 @@ int __cdecl LUAExtension_event_feedback(lua_State *L)
 int __cdecl LUAExtension_expire_advice(lua_State *L)
 {
 	sLuaRef lua(L);
-	cISC4AdviceI *advice = gAdvisorSystem->GetContextAdvice();
+	cISC4Advice *advice = gAdvisorSystem->GetContextAdvice();
 	if (advice)
 		advice->SetFlags(8, true);
 	return 0;
@@ -565,11 +442,11 @@ int __cdecl LUAExtension_expire_advice(lua_State *L)
 int __cdecl LUAExtension_retire_advice(lua_State *L)
 {
 	sLuaRef lua(L);
-	cSC4AdvisorSystemI *sys = gAdvisorSystem;
-	cISC4AdviceI *advice = sys->GetContextAdvice();
+	cISC4AdvisorSystem *sys = gAdvisorSystem;
+	cISC4Advice *advice = sys->GetContextAdvice();
 	if (advice)
 	{
-		cISC4AdvisorI *advisor = sys->GetAdvisor(advice->GetAdvisorID());
+		cISC4Advisor *advisor = sys->GetAdvisor(advice->GetAdvisorID());
 		if (advisor)
 			advisor->RetireAdvice(advice);
 	}
@@ -580,15 +457,15 @@ int __cdecl LUAExtension_retire_advice(lua_State *L)
 int __cdecl LUAExtension_advice_subject(lua_State *L)
 {
 	sLuaRef lua(L);
-	cSC4AdvisorSystemI *sys = gAdvisorSystem;
-	cISC4AdviceSubjectI *subject = sys->GetContextAdvice()->GetEventSubject();
+	cISC4AdvisorSystem *sys = gAdvisorSystem;
+	cISC4AdviceSubject *subject = sys->GetContextAdvice()->GetEventSubject();
 	if (subject)
 	{
-		cAdvRef<cISC4AdviceSubjectI> copy;
+		cRZAutoRefCount<cISC4AdviceSubject> copy;
 		if (subject->Clone(&copy.p))
 		{
 			copy->AddRef();
-			lua->PushUserData(copy, sys->S22(0));
+			lua->PushUserData(copy, sys->GetDataTag(0));
 			return 1;
 		}
 	}
@@ -625,9 +502,9 @@ int __cdecl LUAExtension_game_difficulty(lua_State *L)
 int __cdecl LUAExtension_mysim_dispatch_tool(lua_State *L)
 {
 	sLuaRef lua(L);
-	cSC4AdvisorSystemI *sys = gAdvisorSystem;
-	cISC4AdvisorI *advisor = sys->GetAdvisor(sys->GetContextAdvice()->GetAdvisorID());
-	cISC4MySimI *mysim;
+	cISC4AdvisorSystem *sys = gAdvisorSystem;
+	cISC4Advisor *advisor = sys->GetAdvisor(sys->GetContextAdvice()->GetAdvisorID());
+	cISC4MySim *mysim;
 	if (advisor && advisor->QueryInterface(0x0A1DA42F, (void **)&mysim))
 		mysim->CreateDispatchTool();
 	return 0;
@@ -637,7 +514,7 @@ int __cdecl LUAExtension_mysim_dispatch_tool(lua_State *L)
 int __cdecl LUAExtension_random_chance(lua_State *L)
 {
 	sLuaRef lua(L);
-	cSC4AdvisorSystemI *sys = gAdvisorSystem;
+	cISC4AdvisorSystem *sys = gAdvisorSystem;
 	if (sys->GetContextAdvice() && lua->GetTop() > 0 && lua->IsNumber(-1))
 	{
 		double percent = lua->ToNumber(-1);
@@ -655,7 +532,7 @@ int __cdecl LUAExtension_random_chance(lua_State *L)
 int __cdecl LUAExtension_reward_instance_count(lua_State *L)
 {
 	sLuaRef lua(L);
-	cSC4AdvisorSystemI *sys = gAdvisorSystem;
+	cISC4AdvisorSystem *sys = gAdvisorSystem;
 	cISC4CivicSimI *civ = gCivicSim;
 	if (civ && lua->GetTop() > 0)
 	{
@@ -675,7 +552,7 @@ int __cdecl LUAExtension_reward_instance_count(lua_State *L)
 				lua->PushNumber((double)st->flags);
 				return 1;
 			}
-			cISC4AdvisorI *advisor = sys->GetAdvisor(0x17);
+			cISC4Advisor *advisor = sys->GetAdvisor(0x17);
 			cRZAutoRefCount<cSC4RewardAdvisorI> reward;
 			if (advisor && advisor->QueryInterface(0x2A5F877D, reward.AsPPVoid()) && reward->Fn411F50(id))
 				lua->PushNumber((double)reward->Fn411F10(id));

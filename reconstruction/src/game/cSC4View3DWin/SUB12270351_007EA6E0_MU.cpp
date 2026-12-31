@@ -4,66 +4,10 @@
 #include "models/RZString.h"
 #include "cRZDate.h"
 #include "cISC4Simulator.h"
+#include "cGZDate.h"
 
-// cGZDate_007EA6E0 layout (reconstruction/src/o1/cGZDate_007EA6E0/GZDate.cpp): cRZDate {vptr, dateCode},
+// cGZDate layout (reconstruction/src/o1/cGZDate/GZDate.cpp): cRZDate {vptr, dateCode},
 // cIGZDate vptr at +8, refCount at +0xc.
-class cIGZDate : public cIGZUnknown
-{
-public:
-	virtual void Set(uint32_t day, uint32_t year) = 0;
-	virtual void Set(uint32_t month, uint32_t day, uint32_t year) = 0;
-	virtual void vfn_0x14_007EA6E0() = 0;
-	virtual void Set(uint32_t dateCode) = 0;
-	virtual void Set(const char *monthAbbr, uint32_t day, uint32_t year) = 0;
-	virtual void Copy(const cIGZDate &src) = 0;
-	virtual void Clone_007EA6E0(cIGZDate **out) = 0;
-	virtual bool Between_007EA6E0(const cIGZDate &lower, const cIGZDate &upper) const = 0;
-	virtual int CompareTo(const cIGZDate &other) const = 0;
-	virtual uint32_t WeekDay_007EA6E0() const = 0;
-	virtual uint32_t Year() const = 0;
-	virtual uint32_t DayOfYear_007EA6E0() const = 0;
-	virtual uint32_t DayOfMonth() const = 0;          // +0x3c
-	virtual uint32_t FirstDayOfMonth_007EA6E0() const = 0;
-	virtual uint32_t FirstDayOfMonth_007EA6E0(uint32_t month) const = 0;
-	virtual uint32_t Hash() const = 0;
-	virtual bool IsValid() const = 0;
-	virtual int Leap_007EA6E0() const = 0;
-	virtual void MaxDate_007EA6E0(const cIGZDate &other, cIGZDate &result) const = 0;
-	virtual void MinDate_007EA6E0(const cIGZDate &other, cIGZDate &result) const = 0;
-	virtual uint32_t Month() const = 0;               // +0x5c
-};
-class cGZDate_007EA6E0 : public cRZDate, public cIGZDate
-{
-public:
-	cGZDate_007EA6E0();      // 0x00913177
-	~cGZDate_007EA6E0();     // 0x009128BF
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Set(uint32_t day, uint32_t year);
-	virtual void Set(uint32_t month, uint32_t day, uint32_t year);
-	virtual void vfn_0x14_007EA6E0();
-	virtual void Set(uint32_t dateCode);
-	virtual void Set(const char *monthAbbr, uint32_t day, uint32_t year);
-	virtual void Copy(const cIGZDate &src);
-	virtual void Clone_007EA6E0(cIGZDate **out);
-	virtual bool Between_007EA6E0(const cIGZDate &lower, const cIGZDate &upper) const;
-	virtual int CompareTo(const cIGZDate &other) const;
-	virtual uint32_t WeekDay_007EA6E0() const;
-	virtual uint32_t Year() const;    // 0x00912964
-	virtual uint32_t DayOfYear_007EA6E0() const;
-	virtual uint32_t DayOfMonth() const;          // +0x3c
-	virtual uint32_t FirstDayOfMonth_007EA6E0() const;
-	virtual uint32_t FirstDayOfMonth_007EA6E0(uint32_t month) const;
-	virtual uint32_t Hash() const;
-	virtual bool IsValid() const;
-	virtual int Leap_007EA6E0() const;
-	virtual void MaxDate_007EA6E0(const cIGZDate &other, cIGZDate &result) const;
-	virtual void MinDate_007EA6E0(const cIGZDate &other, cIGZDate &result) const;
-	virtual uint32_t Month() const;               // +0x5c
-protected:
-	uint32_t refCount;
-};
 
 struct LanguageUtility_007EA6E0 {   // as in 0x0078C3F0: slot 9 formats a time, slot 10 a date
 	virtual void vfn_0x00_007EA6E0(); virtual void vfn_0x04_007EA6E0(); virtual void vfn_0x08_007EA6E0(); virtual void vfn_0x0c_007EA6E0();
@@ -111,7 +55,7 @@ void cSC4View3DWin_007EA6E0::UpdateSimulationClock()
 		LanguageUtility_007EA6E0 *fmt = RZGetService0054B7D5_007EA6E0()->GetLanguageUtility(0);
 		cIGZDate *simDate = simulator->GetSimDate();
 		cRZString text;
-		cGZDate_007EA6E0 start;
+		cGZDate start;
 		DAT_00b43d5c_007EA6E0->GetSimStartDate(start);
 		int years = simDate->Year() - start.Year();
 		while (years > 10000)

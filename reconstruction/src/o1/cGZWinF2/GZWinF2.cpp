@@ -12,9 +12,9 @@
 #pragma code_seg(".text$009D0081")
 void cGZWinF2::SetInt180(int32_t v)
 {
-	if (int180 != v)
+	if (defaultColors[3] != v)
 	{
-		int180 = v;
+		defaultColors[3] = v;
 		if (!vec.empty())
 		{
 			dirty = true;

@@ -5,6 +5,7 @@
 #include "cIGZWinMgr.h"
 #include "cGZPersistResourceKey.h"
 #include "cISC4App.h"
+#include "cIGZWinBMP.h"
 
 class cISC4City_0043A730 : public cIGZUnknown
 {
@@ -79,12 +80,7 @@ public:
 	virtual void vfn_0x118_0043A730();
 	virtual cIGZUnknown *vfn_0x11c();   // 0x11c
 };
-class cIGZWinBMP_0043A730 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0043A730();
-	virtual void SetBMP(cIGZBuffer *image);   // 0x10
-};
+
 class cIGZWinOwner_0043A730 : public cIGZUnknown
 {
 public:
@@ -209,7 +205,7 @@ bool cSC4MySimInputControl_0043A730::Init(cSC4MySim_0043A730 *sim)
 				}
 				if (buffer.Load())
 				{
-					cRZAutoRefCount<cIGZWinBMP_0043A730> picture;
+					cRZAutoRefCount<cIGZWinBMP> picture;
 					if (panel->AsWin()->GetChildAsRecursive(0xea9457ba, 0xc12cea13, picture.AsPPVoid()))
 						picture->SetBMP(buffer.image);
 					if (frame->GetChildAsRecursive(0xea9457bb, 0xc12cea13, picture.AsPPVoid()))

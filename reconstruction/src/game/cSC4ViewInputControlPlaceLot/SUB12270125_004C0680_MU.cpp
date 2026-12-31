@@ -11,10 +11,11 @@
 #include "cRZAutoRefCount.h"
 #include "cISC4TrafficSimulator.h"
 #include "cISTETerrain.h"
+#include "cISC4Occupant.h"
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 
-class cISCPropertyHolder_004C0680;
+class cISCPropertyHolder;
 
 // An object of a lot configuration.
 struct cISC4LotConfigurationObject_004C0680
@@ -58,24 +59,10 @@ public:
 	virtual void vfn_0x3C_004C0680(); virtual void vfn_0x40_004C0680(); virtual void vfn_0x44_004C0680(); virtual void vfn_0x48_004C0680();
 	virtual void AddFamily(tBuildingSet_004C0680 &buildings, uint32_t family);   // +0x4C
 };
-class cISC4Occupant_004C0680 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_004C0680(); virtual void vfn_0x10_004C0680(); virtual void vfn_0x14_004C0680();
-	virtual cISCPropertyHolder_004C0680 *AsPropertyHolder();   // +0x18
-	virtual void vfn_0x1C_004C0680(); virtual void vfn_0x20_004C0680(); virtual void vfn_0x24_004C0680(); virtual void vfn_0x28_004C0680();
-	virtual void vfn_0x2C_004C0680(); virtual void vfn_0x30_004C0680(); virtual void vfn_0x34_004C0680(); virtual void vfn_0x38_004C0680();
-	virtual void vfn_0x3C_004C0680(); virtual void vfn_0x40_004C0680(); virtual void vfn_0x44_004C0680(); virtual void vfn_0x48_004C0680();
-	virtual void vfn_0x4C_004C0680(); virtual void vfn_0x50_004C0680(); virtual void vfn_0x54_004C0680();
-	virtual bool IsOccupantGroup(uint32_t group);   // +0x58
-	virtual void vfn_0x5C_004C0680(); virtual void vfn_0x60_004C0680(); virtual void vfn_0x64_004C0680(); virtual void vfn_0x68_004C0680();
-	virtual void vfn_0x6C_004C0680(); virtual void vfn_0x70_004C0680();
-	virtual void SetFlag(uint32_t flags);   // +0x74
-};
 class cISC4PreviewOccupant_004C0680 : public cIGZUnknown
 {
 public:
-	virtual cISC4Occupant_004C0680 *AsOccupant();   // +0x0C
+	virtual cISC4Occupant *AsOccupant();   // +0x0C
 };
 class cISC4PropManager_004C0680
 {
@@ -96,21 +83,21 @@ public:
 	virtual void vfn_0x20_004C0680(); virtual void vfn_0x24_004C0680(); virtual void vfn_0x28_004C0680(); virtual void vfn_0x2C_004C0680();
 	virtual void vfn_0x30_004C0680(); virtual void vfn_0x34_004C0680(); virtual void vfn_0x38_004C0680(); virtual void vfn_0x3C_004C0680();
 	virtual void vfn_0x40_004C0680(); virtual void vfn_0x44_004C0680(); virtual void vfn_0x48_004C0680(); virtual void vfn_0x4C_004C0680();
-	virtual bool GetOccupantCoverage(cISC4Occupant_004C0680 *occupant, const float &funding, float &strength, float &radius);   // +0x50
+	virtual bool GetOccupantCoverage(cISC4Occupant *occupant, const float &funding, float &strength, float &radius);   // +0x50
 	virtual void vfn_0x54_004C0680();
-	virtual bool IsPoliceStation(cISC4Occupant_004C0680 *occupant);   // +0x58
+	virtual bool IsPoliceStation(cISC4Occupant *occupant);   // +0x58
 };
 class cISC4FireProtectionSimulator_004C0680
 {
 public:
 	virtual void vfn_0x00_004C0680(); virtual void vfn_0x04_004C0680(); virtual void vfn_0x08_004C0680(); virtual void vfn_0x0C_004C0680();
 	virtual void vfn_0x10_004C0680(); virtual void vfn_0x14_004C0680(); virtual void vfn_0x18_004C0680();
-	virtual bool IsFireStation(cISC4Occupant_004C0680 *occupant);   // +0x1C
+	virtual bool IsFireStation(cISC4Occupant *occupant);   // +0x1C
 	virtual void vfn_0x20_004C0680(); virtual void vfn_0x24_004C0680(); virtual void vfn_0x28_004C0680(); virtual void vfn_0x2C_004C0680();
 	virtual void vfn_0x30_004C0680(); virtual void vfn_0x34_004C0680(); virtual void vfn_0x38_004C0680(); virtual void vfn_0x3C_004C0680();
 	virtual void vfn_0x40_004C0680(); virtual void vfn_0x44_004C0680(); virtual void vfn_0x48_004C0680(); virtual void vfn_0x4C_004C0680();
 	virtual void vfn_0x50_004C0680();
-	virtual bool GetOccupantCoverage(cISC4Occupant_004C0680 *occupant, const float &funding, float &strength, float &radius);   // +0x54
+	virtual bool GetOccupantCoverage(cISC4Occupant *occupant, const float &funding, float &strength, float &radius);   // +0x54
 };
 class cISC4ResidentialSimulator_004C0680
 {
@@ -127,7 +114,7 @@ public:
 	virtual void vfn_0x90_004C0680(); virtual void vfn_0x94_004C0680(); virtual void vfn_0x98_004C0680(); virtual void vfn_0x9C_004C0680();
 	virtual void vfn_0xA0_004C0680(); virtual void vfn_0xA4_004C0680(); virtual void vfn_0xA8_004C0680(); virtual void vfn_0xAC_004C0680();
 	virtual void vfn_0xB0_004C0680();
-	virtual bool GetOccupantCoverage(cISC4Occupant_004C0680 *occupant, const float &funding, float &strength, float &radius);   // +0xB4
+	virtual bool GetOccupantCoverage(cISC4Occupant *occupant, const float &funding, float &strength, float &radius);   // +0xB4
 };
 class cISC4CoverageHelper_004C0680
 {
@@ -250,10 +237,10 @@ extern cISC4PoliceSimulator_004C0680 *DAT_00b43d98_004C0680;
 extern cISC4TrafficSimulator *DAT_00b43da8_004C0680;
 extern cIGZGraphicSystem *DAT_00b43c9c_004C0680;
 
-void SetPropertyValue_004C0680(cISCPropertyHolder_004C0680 *properties, uint32_t property, int value);          // 0x005FE210
-bool GetPropertyValue_004C0680(cISCPropertyHolder_004C0680 *properties, uint32_t property, uint32_t &value);    // 0x005FD480
-bool GetPropertyValue_004C0680(cISCPropertyHolder_004C0680 *properties, uint32_t property, bool &value);        // 0x005FD390
-bool GetPropertyValue_004C0680(cISCPropertyHolder_004C0680 *properties, uint32_t property, uint8_t &value);     // 0x005FD3C0
+void SetPropertyValue_004C0680(cISCPropertyHolder *properties, uint32_t property, int value);          // 0x005FE210
+bool GetPropertyValue_004C0680(cISCPropertyHolder *properties, uint32_t property, uint32_t &value);    // 0x005FD480
+bool GetPropertyValue_004C0680(cISCPropertyHolder *properties, uint32_t property, bool &value);        // 0x005FD390
+bool GetPropertyValue_004C0680(cISCPropertyHolder *properties, uint32_t property, uint8_t &value);     // 0x005FD3C0
 
 class cSC4ViewInputControlPlaceLot_004C0680
 {
@@ -324,7 +311,7 @@ void cSC4ViewInputControlPlaceLot_004C0680::CreatePreview()
 					cISC4FireProtectionSimulator_004C0680 *fire = DAT_00b43d78_004C0680;
 					cISC4ResidentialSimulator_004C0680 *civic = DAT_00b43da4_004C0680;
 					cISC4PoliceSimulator_004C0680 *police = DAT_00b43d98_004C0680;
-					cISC4Occupant_004C0680 *occupant = mBuilding->AsOccupant();
+					cISC4Occupant *occupant = mBuilding->AsOccupant();
 					occupant->SetFlag(0x10);
 					SetPropertyValue_004C0680(occupant->AsPropertyHolder(), 0x029244db, 1);
 					SetPropertyValue_004C0680(occupant->AsPropertyHolder(), 0x29f013e6, 1);
@@ -333,7 +320,7 @@ void cSC4ViewInputControlPlaceLot_004C0680::CreatePreview()
 					transparency.value = 0.0f;
 					SetMaterialValue_004C0680(mMaterials, transparency, 0);
 					mCoverageCategories = 0;
-					cISCPropertyHolder_004C0680 *properties = occupant->AsPropertyHolder();
+					cISCPropertyHolder *properties = occupant->AsPropertyHolder();
 					if (police->IsPoliceStation(occupant))
 					{
 						mCoverageCategories |= 1;
@@ -402,7 +389,7 @@ void cSC4ViewInputControlPlaceLot_004C0680::CreatePreview()
 				if (propManager->CreateProp(propID, &prop))
 				{
 					bool isShown = false;
-					cISC4Occupant_004C0680 *occupant = prop->AsOccupant();
+					cISC4Occupant *occupant = prop->AsOccupant();
 					occupant->SetFlag(0x10);
 					GetPropertyValue_004C0680(occupant->AsPropertyHolder(), 0x4a89fcf3, isShown);
 					if (isShown)

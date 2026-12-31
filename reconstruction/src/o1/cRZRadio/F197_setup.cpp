@@ -2,7 +2,7 @@
 // 0x008D49F8 cRZRadio::SetupDiskStations (f197, from f175's near miss)
 // cRZRadio (service id 0x1D07B39F, ctor 0x008D35AB, size 0x90): the radio service.
 // Bases: cRZSystemService (+0, cRZUnknown at +4), cIGZRadio (+0x1C, vtable 0x00ACC310),
-// cIGZMessageTarget (+0x20, vtable 0x00ACC2FC). Methods that override cIGZRadio
+// the sound event handler cISndHandler (+0x20, vtable 0x00ACC2FC). Methods that override cIGZRadio
 // virtuals only are compiled with the secondary this. Names from the Mac build / gzcom.
 #include <string>
 #include <vector>
@@ -10,11 +10,10 @@
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZString.h"
-#include "cGZMessage.h"
 #include "cRZUnknown.h"
 #include "cRZTimer.h"
-#include "cIGZMessageTarget.h"
 #include "cIGZRadioStation.h"
+#include "cRZRadio.h"
 
 struct sStr78;
 
@@ -36,143 +35,9 @@ class cIGZRadio;
 template <class B, int N> struct IdxB {};
 template <class B, int N> struct FillOn : FillOn<B, N - 1> { virtual void f(IdxB<B, N>) = 0; };
 template <class B> struct FillOn<B, 0> : B { };
-class cSnd0 : public cIGZUnknown
-{
-public:
-	virtual void S3() = 0;
-	virtual void S4() = 0;
-	virtual void S5() = 0;
-	virtual void Play(u32 volume, u32 b, u32 c) = 0;
-	virtual bool IsReady() = 0;
-	virtual void Stop() = 0;
-};
-class cSnd1 : public FillOn<cSnd0, 11>
-{
-public:
-	virtual u32 Get20() = 0;
-	virtual void SetVolume(u32 volume) = 0;
-	virtual void Set22(u32 a, u32 b, u32 c) = 0;
-	virtual bool Get23() = 0;
-};
-class cRadioSound : public FillOn<cSnd1, 12>
-{
-public:
-	virtual void SetSong(const cRZString *song, int flag) = 0;
-};
-
-// the message server (+0x68): slot 7 posts, slot 16 removes a target
-class cMsgServer : public cIGZUnknown
-{
-public:
-	virtual void S3() = 0;
-	virtual void S4() = 0;
-	virtual bool PostData(u32 id, void *data, u32 a, u32 b, u32 c, u32 d) = 0;
-	virtual void S6() = 0;
-	virtual bool Post(u32 id, u32 a, u32 b, u32 c, u32 d) = 0;
-	virtual void S8() = 0;
-	virtual void S9() = 0;
-	virtual void S10() = 0;
-	virtual void S11() = 0;
-	virtual void S12() = 0;
-	virtual void S13() = 0;
-	virtual void S14() = 0;
-	virtual bool Add(void *target) = 0;
-	virtual bool Remove(void *target) = 0;
-};
 
 // the framework (0x008793EC): slots 9-12
 class cIGZSystemService;
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() = 0;
-};
-
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService(uint32_t id, int32_t priority);
-	virtual ~cRZSystemService();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(int32_t totalTickFrames);
-	virtual bool OnIdle(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;        // +0x0C
-	int32_t servicePriority;   // +0x10
-	int32_t tickPriority;      // +0x14
-	bool running;              // +0x18
-};
-
-class cIGZRadio : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnIdle() = 0;
-	virtual cRadioSound *GetRadioSound() = 0;
-	virtual bool PlaySong(const cIGZString &song) = 0;
-	virtual void PlayNextSong(bool toggle) = 0;
-	virtual bool GetCurrentStation(u32 &id) = 0;
-	virtual bool GetCurrentStation(char *name) = 0;
-	virtual cIGZRadioStation *GetStation(u32 id) = 0;
-	virtual bool SetStation(u32 id) = 0;
-	virtual cIGZRadioStation *GetStation(const char *name) = 0;
-	virtual bool SetStation(const char *name, void *fade) = 0;
-	virtual int32_t GetVolume() = 0;
-	virtual bool SetVolume(u32 volume) = 0;
-	virtual int32_t GetStationCount() = 0;
-	virtual bool IsStationAvailable(const char *name) = 0;
-	virtual bool AddStation(cIGZRadioStation *station) = 0;
-	virtual bool RemoveStation(cIGZRadioStation *station, bool release) = 0;
-	virtual bool RemoveStation(const char *name, bool release) = 0;
-	virtual bool RemoveAllStations(bool release) = 0;
-	virtual bool TurnOn(bool toggle) = 0;
-	virtual bool IsOn() = 0;
-	virtual void Mute(bool toggle) = 0;
-	virtual bool GetOption(u32 option) = 0;
-	virtual void SetOption(bool value, u32 option) = 0;
-	virtual bool GetRadioDirectory(cIGZString &path) = 0;
-	virtual cIGZString &SetRadioDirectory(const cIGZString &path) = 0;
-	virtual void SetOnDemandState(bool state) = 0;
-	virtual void StopPlayback() = 0;
-	virtual bool GetCurrentSong(cRZString *song) = 0;
-	virtual void SetCurrentSong(const cRZString &song) = 0;
-	virtual bool IsPlaying() = 0;
-	virtual void ReadSettings(void *settings) = 0;
-	virtual void WriteSettings(void *settings) = 0;
-};
-
-// the language manager (+0x64): slot 15
-class cLangMgr { public:
-    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
-    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
-    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
-    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0;
-	virtual bool GetLanguageDirectoryName(cRZString *out, u32 lang) = 0;
-};
 
 bool RZDirectoryExists(const cRZString &path);   // 0x0091B312 (cdecl)
 
@@ -319,96 +184,6 @@ extern const char *gRS58;   // 0x00B16058
 struct sStrB { void *vt; std::string s; u32 rc; sStrB(); sStrB &operator=(const sStr78 &src); };   // 0x00578390, 0x00424380
 // list iterator: *it is an inline call, so &val+4 is not folded into the node offset
 struct cSIt { cSNode *p; cSIt(cSNode *q) : p(q) {} cRZString &operator*() const { return p->val; } };
-class cRZRadio : public cRZSystemService, public cIGZRadio, public cIGZMessageTarget
-{
-public:
-	cRZRadio();
-	virtual ~cRZRadio();
-
-	// cIGZUnknown (all three bases)
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	// cIGZSystemService / cIGZRadio (shared)
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(int32_t totalTickFrames);
-
-	// new virtuals (primary vtable, slots 13-19)
-	virtual void SetField64(cIGZService0054B7D5 *v);
-	virtual void SetSoundSystem(cMsgServer *server) { messages = server; }
-	virtual bool IsFading();
-	virtual bool SetupDiskStations();
-	virtual bool DoesAtLeastOneSoundEntryExistForTheGivenDirectory(const cRZString &dir);
-	virtual bool GetLanguageDirectoryName(u32 lang, cRZString *out);
-	virtual void FinalRelease();
-
-	// cIGZRadio
-	virtual bool OnIdle();
-	virtual cRadioSound *GetRadioSound() { return sound; }
-	virtual bool PlaySong(const cIGZString &song);
-	virtual void PlayNextSong(bool toggle);
-	virtual bool GetCurrentStation(u32 &id);
-	virtual bool GetCurrentStation(char *name);
-	virtual cIGZRadioStation *GetStation(u32 id);
-	virtual bool SetStation(u32 id);
-	virtual cIGZRadioStation *GetStation(const char *name);
-	virtual bool SetStation(const char *name, void *fade);
-	virtual int32_t GetVolume() { return volume; }
-	virtual bool SetVolume(u32 volume);
-	virtual int32_t GetStationCount();
-	virtual bool IsStationAvailable(const char *name);
-	virtual bool AddStation(cIGZRadioStation *station);
-	virtual bool RemoveStation(cIGZRadioStation *station, bool release);
-	virtual bool RemoveStation(const char *name, bool release);
-	virtual bool RemoveAllStations(bool release);
-	virtual bool TurnOn(bool toggle);
-	virtual bool IsOn();
-	virtual void Mute(bool toggle);
-	virtual bool GetOption(u32 option);
-	virtual void SetOption(bool value, u32 option);
-	virtual bool GetRadioDirectory(cIGZString &path);
-	virtual cIGZString &SetRadioDirectory(const cIGZString &path);
-	virtual void SetOnDemandState(bool state) { b70 = state; }
-	virtual void StopPlayback();
-	virtual bool GetCurrentSong(cRZString *song);
-	virtual void SetCurrentSong(const cRZString &song);
-	virtual bool IsPlaying();
-	virtual void ReadSettings(void *settings);
-	virtual void WriteSettings(void *settings);
-
-	// cIGZMessageTarget
-	virtual bool DoMessage(cGZMessage &message);
-
-	void NotifyStop();                 // 0x008D2C20
-	void NotifyPlayNext(bool toggle);  // 0x008D2C39
-	void NotifyVolume(u32 volume);     // 0x008D2C5F
-	void NotifyChanged();              // 0x008D2C7D
-	void NotifyStation(u32 a, u32 b);  // 0x008D2BFF
-	void ApplyVolume(const cRZString *song);   // 0x008D3132
-	void PostSong(const cRZString &song);       // 0x008D3BF8
-
-protected:
-	bool initialized;                  // +0x24
-	u32 refs;                          // +0x28
-	u32 f2c;                           // +0x2C
-	std::vector<cIGZRadioStation *> stations;   // +0x30
-	u32 volume;                        // +0x3C
-	u32 muteCount;                     // +0x40
-	bool on;                           // +0x44
-	u32 current;                       // +0x48
-	bool opt0, opt1, opt2;             // +0x4C..+0x4E
-	cRZString directory;               // +0x50
-	cLangMgr *languageManager;        // +0x64
-	cMsgServer *messages;              // +0x68
-	cRadioSound *sound;                // +0x6C
-	bool b70, b71;                     // +0x70, +0x71
-	cRZString f74;                     // +0x74
-	bool playing;                      // +0x88
-	bool b89;                          // +0x89
-	u32 savedVolume;                   // +0x8C
-};
 
 bool RZDirectoryExists(const cRZString &path);   // 0x0091B312 (cdecl) (already declared above)
 

@@ -1,6 +1,7 @@
 // cSC4Watercraft::DoFollowingTick: a boat that is towed turns towards the stern of its leader and is pulled along behind it.
 #include <math.h>
 #include "cISTETerrain.h"
+#include "cS3DMatrix3.h"
 #pragma intrinsic(sqrt, sin, cos, acos)
 
 // codegen-only: __forceinline on three members of cS3DMatrix3, as in 0055E550, where the plain forms were
@@ -10,56 +11,12 @@ extern const float DAT_00b0a18c;    // 1.0f
 extern const float DAT_00b0a15c;    // 10.0f
 extern float DAT_00b22a80;          // fill value of an unset vector component
 
-struct cS3DVector3
-{
-	float x, y, z;
-	cS3DVector3() : x(DAT_00b22a80), y(DAT_00b22a80), z(DAT_00b22a80) {}
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
-	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
-	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
-	float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
-	cS3DVector3 Cross(const cS3DVector3 &o) const { return cS3DVector3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x); }
-	float LengthSquared() const { return x * x + y * y + z * z; }
-	float Length() const { return (float)sqrt(LengthSquared()); }
-	void Normalize() { float scale = DAT_00b0a18c / Length(); x *= scale; y *= scale; z *= scale; }
-};
-
 // same members as in the integrated 00546F30 and 0062D450
-struct cS3DMatrix3
-{
-	cS3DVector3 rows[3];
-	__forceinline cS3DMatrix3() {}
-	void SetIdentity()
-	{
-		SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
-		SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f));
-		SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
-	}
-	cS3DVector3 Column(int i) const { return cS3DVector3(rows[0][i], rows[1][i], rows[2][i]); }
-	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-	__forceinline void RotateY(float angle)
-	{
-		float cosine = (float)cos(angle);
-		float sine = (float)sin(angle);
-		cS3DVector3 side = Column(0);
-		cS3DVector3 front = Column(2);
-		SetColumn(0, side * cosine - front * sine);
-		SetColumn(2, side * sine + front * cosine);
-	}
-	__forceinline cS3DVector3 operator*(const cS3DVector3 &v) const
-	{
-		return cS3DVector3(rows[0][0] * v.x + rows[0][1] * v.y + rows[0][2] * v.z,
-		                   rows[1][0] * v.x + rows[1][1] * v.y + rows[1][2] * v.z,
-		                   rows[2][0] * v.x + rows[2][1] * v.y + rows[2][2] * v.z);
-	}
-};
+__forceinline float Length(const cS3DVector3 &vector)
+{ return (float)sqrt(vector.LengthSquared()); }
+
+__forceinline void Normalize(cS3DVector3 &vector)
+{ float scale = DAT_00b0a18c / Length(vector); vector.x *= scale; vector.y *= scale; vector.z *= scale; }
 
 // the binary stores the value in a slot of its own ([esp+0x14]) and tests its bits
 inline bool IsNaN(const float &value)
@@ -126,15 +83,15 @@ bool cSC4Watercraft::DoFollowingTick(float elapsed)
 	target.y = DAT_00b43cf4->GetSeaLevel();
 	cS3DVector3 toLeader = leader->GetSternPosition() - position;
 	toLeader[1] = 0.0f;
-	toLeader.Normalize();
+	Normalize(toLeader);
 	float maximumTurn = elapsed * turnSpeed;
-	direction.Normalize();
-	toLeader.Normalize();
+	Normalize(direction);
+	Normalize(toLeader);
 	float angle = acosf(toLeader.Dot(direction)) * 57.29578f;
 	if (IsNaN(angle))
 		angle = 0.0f;
 	cS3DVector3 pull = target - GetBowPosition();
-	float pullLength = pull.Length();
+	float pullLength = Length(pull);
 	if (angle < 1.0f && pullLength < 1.0f)
 		return true;
 	distance = pullLength - distance;
@@ -142,10 +99,10 @@ bool cSC4Watercraft::DoFollowingTick(float elapsed)
 	angle *= direction.Cross(toLeader).y < 0.0f ? -1.0f : 1.0f;
 	if (distance > 0.0f)
 	{
-		pull.Normalize();
+		Normalize(pull);
 		pull *= distance;
 		position += pull;
-		cS3DMatrix3 rotation;
+		cS3DMatrix3 rotation(DAT_00b22a80);
 		rotation.SetIdentity();
 		rotation.RotateY(angle * 0.017453292f);
 		direction = rotation * direction;

@@ -3,7 +3,6 @@ S _kMaxPerCall .rdata$00A95D50
 L _kMaxPerCall
 S _sOne .data$00B09A14
 L _sOne
-R ??0cS3DVector3@@QAE@XZ
 R __real@4b400000
 R ??0cGZPersistResourceKey@@QAE@XZ
 R __real@3f000000

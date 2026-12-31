@@ -10,7 +10,12 @@
 #include "cRZString.h"
 #include "cRZVariant.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZWinHTML.h"
 #include "cIGZWinProc.h"
+#include "cRZSize.h"
+#include "cISC4Advice.h"
+#include "cIGZFontService.h"
+#include "cIGZFont.h"
 
 class cIGZWin : public cIGZUnknown
 {
@@ -52,36 +57,7 @@ public:
 	virtual void vfn_0x1b8_00762F20(); virtual void vfn_0x1bc_00762F20(); virtual void vfn_0x1c0_00762F20(); virtual void vfn_0x1c4_00762F20();
 	virtual void SetParam(uint32_t id, cRZVariant *value);    // +0x1C8
 };
-class cIGZWinText_00762F20 : public cIGZUnknown                           // iid 0x4A11FD4A
-{
-public:
-	virtual cIGZWin *AsIGZWin();                                 // +0x0C
-	virtual void vfn_0x10_00762F20(); virtual void vfn_0x14_00762F20(); virtual void vfn_0x18_00762F20(); virtual void vfn_0x1c_00762F20(); virtual void vfn_0x20_00762F20();
-	virtual void vfn_0x24_00762F20();
-	virtual void GetTextExtent(cRZPoint &extent);                // +0x28
-	virtual void vfn_0x2c_00762F20(); virtual void vfn_0x30_00762F20(); virtual void vfn_0x34_00762F20(); virtual void vfn_0x38_00762F20(); virtual void vfn_0x3c_00762F20();
-	virtual void vfn_0x40_00762F20(); virtual void vfn_0x44_00762F20(); virtual void vfn_0x48_00762F20(); virtual void vfn_0x4c_00762F20(); virtual void vfn_0x50_00762F20();
-	virtual void vfn_0x54_00762F20();
-	virtual void SetHTMLText(const std::string &text, const cIGZString &baseURL);   // +0x58
-	virtual void vfn_0x5c_00762F20(); virtual void vfn_0x60_00762F20(); virtual void vfn_0x64_00762F20(); virtual void vfn_0x68_00762F20(); virtual void vfn_0x6c_00762F20();
-	virtual void SetTextFlag(int flag);                          // +0x70
-};
-class cIGZFontStyle_00762F20 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00762F20(); virtual void vfn_0x10_00762F20();
-	virtual void GetFaceName(cIGZString &name);                  // +0x14
-	virtual bool GetStyleFlag(int flag);                         // +0x18
-	virtual void vfn_0x1c_00762F20(); virtual void vfn_0x20_00762F20(); virtual void vfn_0x24_00762F20();
-	virtual int GetPointSize();                                  // +0x28
-};
-class cIGZFontService_00762F20 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00762F20(); virtual void vfn_0x10_00762F20();
-	virtual cIGZFontStyle_00762F20 *GetFontStyle(uint32_t id);            // +0x14
-};
-cIGZFontService_00762F20 *RZGetFontService_00762F20();                             // 0x913C72
+cIGZFontService *RZGetFontService_00762F20();                             // 0x913C72
 class cSC4AdvisorUIImageWinProc_00762F20 : public cIGZWinProc             // vtable 0xA83AC0
 {
 public:
@@ -101,37 +77,24 @@ public:
 	virtual void vfn_0x0c_00762F20(); virtual void vfn_0x10_00762F20(); virtual void vfn_0x14_00762F20(); virtual void vfn_0x18_00762F20();
 	virtual void SetWinProc(cSC4AdvisorUIImageWinProc_00762F20 *proc);    // +0x1C
 };
-class cISC4Advice_00762F20 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00762F20(); virtual void vfn_0x10_00762F20(); virtual void vfn_0x14_00762F20();
-	virtual int GetMood();                                       // +0x18
-	virtual void vfn_0x1c_00762F20(); virtual void vfn_0x20_00762F20(); virtual void vfn_0x24_00762F20(); virtual void vfn_0x28_00762F20();
-	virtual int GetAdvisorID();                                    // +0x2C
-	virtual void vfn_0x30_00762F20(); virtual void vfn_0x34_00762F20(); virtual void vfn_0x38_00762F20(); virtual void vfn_0x3c_00762F20(); virtual void vfn_0x40_00762F20();
-	virtual void vfn_0x44_00762F20();
-	virtual const cIGZString *GetTextTitle();                        // +0x48
-	virtual void vfn_0x4c_00762F20();
-	virtual const cIGZString *GetTextMessage();                  // +0x50
-};
 class cSC4AdviceTracker_00762F20
 {
 public:
-	void SetupDialog(cIGZWin *dialog, cISC4Advice_00762F20 *advice);
+	void SetupDialog(cIGZWin *dialog, cISC4Advice *advice);
 	char pad_0x00[0x14];
 	cRZAutoRefCount<cSC4AdvisorUIImageWinProc_00762F20> imageProc;        // +0x14
 };
 #pragma code_seg(".text$00762F20")
-void cSC4AdviceTracker_00762F20::SetupDialog(cIGZWin *dialog, cISC4Advice_00762F20 *advice)
+void cSC4AdviceTracker_00762F20::SetupDialog(cIGZWin *dialog, cISC4Advice *advice)
 {
 	if (dialog && advice)
 	{
-		cRZAutoRefCount<cIGZWinText_00762F20> text;
+		cRZAutoRefCount<cIGZWinHTML> text;
 		if (dialog->GetChildAsRecursive(2, 0x4a11fd4a, text.AsPPVoid()))
 		{
 			cRZString html;
-			cIGZFontStyle_00762F20 *titleStyle = RZGetFontService_00762F20()->GetFontStyle(0x4a809914);
-			cIGZFontStyle_00762F20 *bodyStyle = RZGetFontService_00762F20()->GetFontStyle(0x4a809915);
+			cIGZFont *titleStyle = RZGetFontService_00762F20()->SystemFont(0x4a809914);
+			cIGZFont *bodyStyle = RZGetFontService_00762F20()->SystemFont(0x4a809915);
 			cRZString titleFace_00762F20("Arta");
 			cRZString bodyFace_00762F20("Arta");
 			bool titleBold = false;
@@ -140,19 +103,19 @@ void cSC4AdviceTracker_00762F20::SetupDialog(cIGZWin *dialog, cISC4Advice_00762F
 			uint32_t bodySize = 3;
 			if (titleStyle)
 			{
-				titleStyle->GetFaceName(titleFace_00762F20);
-				titleBold = titleStyle->GetStyleFlag(1);
-				titleSize = static_cast<uint32_t>(titleStyle->GetPointSize() * 4 + 8) / 18;
+				titleStyle->GetName(titleFace_00762F20);
+				titleBold = titleStyle->GetStyle(1);
+				titleSize = static_cast<uint32_t>(titleStyle->GetSize() * 4 + 8) / 18;
 			}
 			if (bodyStyle)
 			{
-				bodyStyle->GetFaceName(bodyFace_00762F20);
-				bodyBold = bodyStyle->GetStyleFlag(1);
-				bodySize = static_cast<uint32_t>(bodyStyle->GetPointSize() * 4 + 8) / 18;
+				bodyStyle->GetName(bodyFace_00762F20);
+				bodyBold = bodyStyle->GetStyle(1);
+				bodySize = static_cast<uint32_t>(bodyStyle->GetSize() * 4 + 8) / 18;
 			}
 			uint8_t fillRed, fillGreen, fillBlue;
 			text->AsIGZWin()->GetFillColor(fillRed, fillGreen, fillBlue);
-			text->SetTextFlag(0x40);
+			text->ClearFlag(0x40);
 			uint8_t textRed, textGreen, textBlue;
 			uint8_t linkRed, linkGreen, linkBlue;
 			if (advice->GetMood() < 3)
@@ -177,14 +140,14 @@ void cSC4AdviceTracker_00762F20::SetupDialog(cIGZWin *dialog, cISC4Advice_00762F
 				textRed, textGreen, textBlue, fillRed, fillGreen, fillBlue, linkRed, linkGreen, linkBlue,
 				titleFace_00762F20.ToChar(), titleSize, titleBold ? "<B>" : "", advice->GetTextTitle()->ToChar(), titleBold ? "</B>" : "",
 				bodyFace_00762F20.ToChar(), bodySize, bodyBold ? "<B>" : "", advice->GetTextMessage()->ToChar(), bodyBold ? "</B>" : "");
-			text->SetHTMLText(html, cRZString("sc4://"));
-			cRZPoint extent;
-			text->GetTextExtent(extent);
-			extent.y += 20;
+			text->SetDocument(html, cRZString("sc4://"));
+			cRZSize extent;
+			text->GetDocumentSize(extent);
+			extent.height += 20;
 			cRZRect area = text->AsIGZWin()->GetArea();
-			if (extent.y > area.Height())
+			if (extent.height > area.Height())
 			{
-				int growth = extent.y - area.Height();
+				int growth = extent.height - area.Height();
 				if (dialog->GetH() + growth > 450)
 					growth = 450 - dialog->GetH();
 				dialog->SetSize(dialog->GetW(), dialog->GetH() + growth);

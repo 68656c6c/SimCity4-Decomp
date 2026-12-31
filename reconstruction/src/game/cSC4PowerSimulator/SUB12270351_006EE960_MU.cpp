@@ -14,6 +14,9 @@
 #include "cISC4LineItem.h"
 #include "cISC4DepartmentBudget.h"
 #include "SC4Percentage.h"
+#include "cISC4Occupant.h"
+#include "cISC4NeighborConnection.h"
+#include "cISC4NeighborDeal.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_006EE960 { cIGZAllocatorService *p; ~AllocHold_006EE960(); };   // 0x411870
@@ -142,58 +145,10 @@ private:
 	int field_0x04, field_0x08, mCount;
 };
 
-class cISC4Occupant_006EE960
-{
-public:
-	virtual void vfn_0x00_006EE960();
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0C_006EE960(); virtual void vfn_0x10_006EE960(); virtual void vfn_0x14_006EE960();
-	virtual cISCPropertyHolder *AsPropertyHolder();   // +0x18
-	virtual void vfn_0x1C_006EE960();
-	virtual void GetPosition(cS3DVector3 *position);   // +0x20
-	virtual void vfn_0x24_006EE960(); virtual void vfn_0x28_006EE960(); virtual void vfn_0x2C_006EE960();
-	virtual void SetRemovalFlags_006EE960(int powered);   // +0x30
-};
-class cISC4NeighborConnection_006EE960
-{
-public:
-	virtual void vfn_0x00_006EE960();
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0C_006EE960(); virtual void vfn_0x10_006EE960(); virtual void vfn_0x14_006EE960();
-	virtual void GetConnectionCell(int *x, int *z);   // +0x18
-	virtual void vfn_0x1C_006EE960(); virtual void vfn_0x20_006EE960(); virtual void vfn_0x24_006EE960(); virtual void vfn_0x28_006EE960();
-	virtual void vfn_0x2C_006EE960();
-	virtual void SetVisitedThisCycle(int visited);   // +0x30
-	virtual bool GetIsActive();   // +0x34
-	virtual void SetIsActive(bool active);   // +0x38
-};
-class cISC4RegionalCity_006EE960;
-class cISC4NeighborDeal_006EE960
-{
-public:
-	virtual void vfn_0x00_006EE960();
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0C_006EE960(); virtual void vfn_0x10_006EE960(); virtual void vfn_0x14_006EE960(); virtual void vfn_0x18_006EE960();
-	virtual cISC4RegionalCity_006EE960 *GetCityOnOtherSideOfConnection();   // +0x1C
-	virtual void vfn_0x20_006EE960(); virtual void vfn_0x24_006EE960();
-	virtual int GetAmount();   // +0x28
-	virtual void vfn_0x2C_006EE960(); virtual void vfn_0x30_006EE960(); virtual void vfn_0x34_006EE960(); virtual void vfn_0x38_006EE960();
-	virtual void vfn_0x3C_006EE960(); virtual void vfn_0x40_006EE960(); virtual void vfn_0x44_006EE960(); virtual void vfn_0x48_006EE960();
-	virtual void vfn_0x4C_006EE960();
-	virtual int GetAmountUsed();   // +0x50
-	virtual void SetAmountUsed(int amount);   // +0x54
-	virtual void vfn_0x58_006EE960(); virtual void vfn_0x5C_006EE960(); virtual void vfn_0x60_006EE960(); virtual void vfn_0x64_006EE960();
-	virtual void vfn_0x68_006EE960(); virtual void vfn_0x6C_006EE960(); virtual void vfn_0x70_006EE960(); virtual void vfn_0x74_006EE960();
-	virtual void vfn_0x78_006EE960(); virtual void vfn_0x7C_006EE960(); virtual void vfn_0x80_006EE960(); virtual void vfn_0x84_006EE960();
-	virtual void vfn_0x88_006EE960(); virtual void vfn_0x8C_006EE960(); virtual void vfn_0x90_006EE960();
-	virtual void SetFlags(uint32_t flag, bool on);   // +0x94
-};
+class cISC4RegionalCity;
 // the constructor calls at 0x00421A90 push no allocator argument, so the list type has its own default constructor
-class DealList_006EE960 : public std::list<cRZAutoRefCount<cISC4NeighborDeal_006EE960>, PowerListAlloc_006EE960<cRZAutoRefCount<cISC4NeighborDeal_006EE960> > > {};
-typedef std::list<cRZAutoRefCount<cISC4NeighborConnection_006EE960>, OccupantListAlloc_006EE960<cRZAutoRefCount<cISC4NeighborConnection_006EE960> > > ConnectionList_006EE960;
+class DealList_006EE960 : public std::list<cRZAutoRefCount<cISC4NeighborDeal>, PowerListAlloc_006EE960<cRZAutoRefCount<cISC4NeighborDeal> > > {};
+typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, OccupantListAlloc_006EE960<cRZAutoRefCount<cISC4NeighborConnection> > > ConnectionList_006EE960;
 
 class cISC4NeighborsSimulator_006EE960
 {
@@ -202,9 +157,9 @@ public:
 	virtual void vfn_0x10_006EE960(); virtual void vfn_0x14_006EE960(); virtual void vfn_0x18_006EE960(); virtual void vfn_0x1C_006EE960();
 	virtual void vfn_0x20_006EE960(); virtual void vfn_0x24_006EE960(); virtual void vfn_0x28_006EE960(); virtual void vfn_0x2C_006EE960();
 	virtual void vfn_0x30_006EE960();
-	virtual cISC4NeighborConnection_006EE960 *FindConnectionOnOtherSide(cISC4NeighborConnection_006EE960 *connection);   // +0x34
+	virtual cISC4NeighborConnection *FindConnectionOnOtherSide(cISC4NeighborConnection *connection);   // +0x34
 	virtual void vfn_0x38_006EE960();
-	virtual cISC4NeighborConnection_006EE960 *FindUnvisitedConnection(int type, cISC4RegionalCity_006EE960 *city);   // +0x3C
+	virtual cISC4NeighborConnection *FindUnvisitedConnection(int type, cISC4RegionalCity *city);   // +0x3C
 	virtual void vfn_0x40_006EE960();
 	virtual void GetConnectionsOfType(int type, ConnectionList_006EE960 *connections);   // +0x44
 	virtual void vfn_0x48_006EE960(); virtual void vfn_0x4C_006EE960(); virtual void vfn_0x50_006EE960(); virtual void vfn_0x54_006EE960();
@@ -234,7 +189,7 @@ private:
 };
 extern cIGZMessageServer2 *gMessageServer_006EE960;  // 0xB43CCC
 
-typedef std::pair<uint32_t, cISC4Occupant_006EE960 *> cPowerPlantEntry_006EE960;   // output, plant (submissions/match/006EBA30.cpp)
+typedef std::pair<uint32_t, cISC4Occupant *> cPowerPlantEntry_006EE960;   // output, plant (submissions/match/006EBA30.cpp)
 
 enum { kPeriods = 12, kFields = 10 };
 enum { kStateStart, kStatePlants, kStateConsumers, kStateRecord, kStateIdle };
@@ -265,11 +220,11 @@ public:
 
 private:
 	void ResetWireBits_006EE960(const cCellRect *rect);                          // 0x006EB020
-	void UpdateRect_006EE960(cCellRect *rect, cISC4Occupant_006EE960 *occupant);      // 0x006ED6E0
+	void UpdateRect_006EE960(cCellRect *rect, cISC4Occupant *occupant);      // 0x006ED6E0
 	void UpdatePowerGrid_006EE960(int x, int z);                                 // 0x006EE110
-	void GetConnectionCell(cISC4NeighborConnection_006EE960 *connection, int *x, int *z);  // 0x006EB280
+	void GetConnectionCell(cISC4NeighborConnection *connection, int *x, int *z);  // 0x006EB280
 	void UpdatePoweredLots_006EE960();                                           // 0x006EBD00
-	void AgePowerPlant_006EE960(cISC4Occupant_006EE960 *plant);                      // 0x006EC8F0
+	void AgePowerPlant_006EE960(cISC4Occupant *plant);                      // 0x006EC8F0
 
 	char pad_0x04[0x10];
 	bool mbInitialized;                      // +0x14
@@ -440,15 +395,15 @@ void cSC4PowerSimulator_006EE960::DoIdle(uint32_t)
 			mNeighborsSimulator->FindDeals(0x4773ffe0, &deals);
 			for (it = deals.begin(); it != deals.end(); ++it)
 			{
-				cISC4NeighborDeal_006EE960 *deal = *it;
-				cISC4RegionalCity_006EE960 *city = deal->GetCityOnOtherSideOfConnection();
+				cISC4NeighborDeal *deal = *it;
+				cISC4RegionalCity *city = deal->GetCityOnOtherSideOfConnection();
 				if (deal->GetAmountUsed() < deal->GetAmount())
 				{
-					cISC4NeighborConnection_006EE960 *connection = mNeighborsSimulator->FindUnvisitedConnection(4, city);
+					cISC4NeighborConnection *connection = mNeighborsSimulator->FindUnvisitedConnection(4, city);
 					while (connection)
 					{
 						connection->SetVisitedThisCycle(1);
-						cISC4NeighborConnection_006EE960 *otherSide = mNeighborsSimulator->FindConnectionOnOtherSide(connection);
+						cISC4NeighborConnection *otherSide = mNeighborsSimulator->FindConnectionOnOtherSide(connection);
 						if (otherSide && otherSide->GetIsActive())
 						{
 							int x, z;
@@ -495,7 +450,7 @@ void cSC4PowerSimulator_006EE960::DoIdle(uint32_t)
 			mNeighborsSimulator->FindDeals(0x4773ffe1, &importDeals);
 			for (it = importDeals.begin(); it != importDeals.end(); ++it)
 			{
-				cISC4NeighborDeal_006EE960 *importDeal = *it;
+				cISC4NeighborDeal *importDeal = *it;
 				if (importDeal->GetAmountUsed() < importDeal->GetAmount())
 					importDeal->SetFlags(0x20, true);
 			}
@@ -532,12 +487,12 @@ void cSC4PowerSimulator_006EE960::DoIdle(uint32_t)
 			for (ConnectionList_006EE960::iterator it = connections.begin(); it != connections.end(); ++it)
 			{
 				int x, z;
-				cISC4NeighborConnection_006EE960 *connection = *it;
+				cISC4NeighborConnection *connection = *it;
 				if (connection)
 				{
 					int maxX = gCity_006EE960->CellCountX() - 1;
 					int maxZ = gCity_006EE960->CellCountZ() - 1;
-					connection->GetConnectionCell(&x, &z);
+					connection->GetConnectionCell(x, z);
 					if (x < 0)
 						x = 0;
 					if (z < 0)
@@ -557,5 +512,5 @@ void cSC4PowerSimulator_006EE960::DoIdle(uint32_t)
 	}
 }
 #pragma code_seg()
-// @place 00411D70 ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborConnection_006EE960@@@@V?$OccupantListAlloc_006EE960@V?$cRZAutoRefCount@VcISC4NeighborConnection_006EE960@@@@@@@_STL@@QAEXXZ
-// @place 00421660 ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborDeal_006EE960@@@@V?$PowerListAlloc_006EE960@V?$cRZAutoRefCount@VcISC4NeighborDeal_006EE960@@@@@@@_STL@@QAEXXZ
+// @place 00411D70 ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@V?$OccupantListAlloc_006EE960@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@@@@_STL@@QAEXXZ
+// @place 00421660 ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@V?$PowerListAlloc_006EE960@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@@@@_STL@@QAEXXZ

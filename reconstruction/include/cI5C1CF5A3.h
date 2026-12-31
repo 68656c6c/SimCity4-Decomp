@@ -3,12 +3,12 @@
 
 #include "gzcom.h"
 
-class cClass7DD9C9F2;
+class cFreshCell;
 
 class cI5C1CF5A3 : public cIGZUnknown
 {
 public:
-	virtual cClass7DD9C9F2 *GetCellData(int32_t x, int32_t y, uint32_t) = 0;
+	virtual cFreshCell *GetCellData(int32_t x, int32_t y, uint32_t) = 0;
 };
 
 #endif

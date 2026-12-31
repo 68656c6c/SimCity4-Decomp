@@ -8,6 +8,7 @@ class cIGZRadio;
 class cIGZString;
 class cRZString;
 
+// a radio station (implemented by cRZDiskRadioStation)
 class cIGZRadioStation : public cIGZUnknown
 {
 public:

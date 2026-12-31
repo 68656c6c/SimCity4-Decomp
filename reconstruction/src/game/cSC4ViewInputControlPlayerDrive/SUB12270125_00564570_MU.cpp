@@ -6,6 +6,7 @@
 #include "cIGZPersistResourceManager.h"
 #include "cIGZBuffer.h"
 #include "cIGZWinProc.h"
+#include "cIGZWinGen.h"
 
 #define V4_00564570(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
@@ -51,15 +52,6 @@ class cViewColorSink_00564570 : public cIGZUnknown
 public:
 	virtual void vfn_0x0c_00564570(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(int, int);                // +0x20
-};
-
-// interface 0x5386d516
-class cIGZWinGen_00564570 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00564570();
-	virtual void vfn_0x10_00564570(); virtual void vfn_0x14_00564570(); virtual void vfn_0x18_00564570();
-	virtual void SetWinProc(cIGZWinProc *proc);     // +0x1c
 };
 
 class cIGZWin : public cIGZUnknown
@@ -163,7 +155,7 @@ void cSC4ViewInputControlPlayerDrive_00564570::ShowUI(uint32_t instance)
 					}
 
 					cRZAutoRefCount<cViewColorSink_00564570> colorSink;
-					cRZAutoRefCount<cIGZWinGen_00564570> part;
+					cRZAutoRefCount<cIGZWinGen> part;
 					if (GetWindow_00564570()->QueryInterface(0x5386d516, part.AsPPVoid()))
 						part->SetWinProc(this);
 					if (GetWindow_00564570()->GetChildAs(0x0bc3b559, 0xca318385, colorSink.AsPPVoid()))
@@ -173,7 +165,7 @@ void cSC4ViewInputControlPlayerDrive_00564570::ShowUI(uint32_t instance)
 					CreateWindowFromScript_00564570(secondKey_00564570, view->AsIGZWin(), 0xec1a5cbf, 0x22ba0121, GetSecondWindow_00564570().AsPPVoid());
 					if (GetSecondWindow_00564570())
 					{
-						cRZAutoRefCount<cIGZWinGen_00564570> secondPart;
+						cRZAutoRefCount<cIGZWinGen> secondPart;
 						GetSecondWindow_00564570()->vfn_0x118();
 						GetSecondWindow_00564570()->GZWinMoveTo((view->AsIGZWin()->GetW() - GetSecondWindow_00564570()->GetW()) / 2, view->AsIGZWin()->GetH() - GetSecondWindow_00564570()->GetH());
 						if (GetSecondWindow_00564570()->QueryInterface(0x5386d516, secondPart.AsPPVoid()))

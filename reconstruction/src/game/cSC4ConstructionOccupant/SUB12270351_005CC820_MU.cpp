@@ -4,70 +4,18 @@
 #pragma intrinsic(sin, cos)
 #include "cS3DVector3.h"
 #include "cIGZPersistResourceManager.h"
+#include "cS3DTransform.h"
 // codegen-only: __forceinline on the two constructors and the two RotateY, as in 00547EF0 and 0055E550: a plain inline RotateY
 // leaves a call here (tested), the binary has none
-struct cS3DMatrix3_005CC820
-{
-	cS3DVector3 rows[3];
-	inline cS3DMatrix3_005CC820() {}
-	void SetIdentity()
-	{
-		SetColumn_005CC820(0, cS3DVector3(1.0f, 0.0f, 0.0f));
-		SetColumn_005CC820(1, cS3DVector3(0.0f, 1.0f, 0.0f));
-		SetColumn_005CC820(2, cS3DVector3(0.0f, 0.0f, 1.0f));
-	}
-	cS3DVector3 Column_005CC820(int i) const { return cS3DVector3(rows[0][i], rows[1][i], rows[2][i]); }
-	void SetColumn_005CC820(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-	__forceinline void RotateY(float angle)
-	{
-		float cosine = (float)cos(angle);
-		float sine = (float)sin(angle);
-		cS3DVector3 side = Column_005CC820(0);
-		cS3DVector3 front = Column_005CC820(2);
-		SetColumn_005CC820(0, side * cosine - front * sine);
-		SetColumn_005CC820(2, side * sine + front * cosine);
-	}
-};
 
-struct cS3DTransform_005CC820
-{
-	enum { kTranslated = 1, kScaled = 2, kRotated = 4 };
-
-	unsigned char changeCount;     // +0x00
-	unsigned char changeFlags;     // +0x01
-	cS3DMatrix3_005CC820 rotation;          // +0x04
-	cS3DVector3 position;          // +0x28
-	float scale;                   // +0x34
-
-	inline cS3DTransform_005CC820()
-	{
-		rotation.SetIdentity();
-		scale = 1.0f;
-		position.Set(0.0f, 0.0f, 0.0f);
-		changeFlags = 0;
-		changeCount = 0;
-	}
-	void SetPosition(const cS3DVector3 &newPosition)
-	{
-		position = newPosition;
-		changeFlags |= kTranslated;
-		++changeCount;
-	}
-	__forceinline void RotateY(float angle)
-	{
-		rotation.RotateY(angle);
-		changeFlags |= kRotated;
-		++changeCount;
-	}
-};
 class cISC4ModelInstance_005CC820 : public cIGZUnknown         // the interface names are guesses
 {
 public:
 	virtual void vfn_0x0c() = 0;
 	virtual void Attach(void *owner) = 0;             // +0x10
 	virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0; virtual void vfn_0x20() = 0;
-	virtual void GetTransform(cS3DTransform_005CC820 *transform) = 0;   // +0x24
-	virtual void SetTransform(cS3DTransform_005CC820 *transform) = 0;   // +0x28
+	virtual void GetTransform(cS3DTransform *transform) = 0;   // +0x24
+	virtual void SetTransform(cS3DTransform *transform) = 0;   // +0x28
 };
 class cISC4ModelResource_005CC820 : public cIGZUnknown
 {
@@ -111,7 +59,7 @@ void cSC4ConstructionOccupant_005CC820::CreateCrane(float x, float z, int type)
 		if (instance)
 		{
 			craneModel = instance;
-			cS3DTransform_005CC820 transform;
+			cS3DTransform transform;
 			instance->GetTransform(&transform);
 			cranePosition = cS3DVector3(x, 0.0f, z);
 			transform.SetPosition(cranePosition);

@@ -1,1 +1,49 @@
 # COMDATs of src/game/cSC4AudioSoundManager/CLN2_00_M.cpp placed at their original addresses (tools/check.py)
+S ?Free@?$cBlockPool@$0CAAA@$0EAAAAAEC@@@QAEXPAX@Z .text$00458F00
+K ?Free@?$cBlockPool@$0CAAA@$0EAAAAAEC@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0CAAA@$0EAAAAADK@@@QAEXPAX@Z .text$00477660
+K ?Free@?$cBlockPool@$0CAAA@$0EAAAAADK@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0CAAA@$0EAAAAAEF@@@QAEXPAX@Z .text$004B0070
+K ?Free@?$cBlockPool@$0CAAA@$0EAAAAAEF@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0CAAA@$0EAAAAAFA@@@QAEXPAX@Z .text$004F5670
+K ?Free@?$cBlockPool@$0CAAA@$0EAAAAAFA@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0IAA@$0EAAAAAFP@@@QAEXPAX@Z .text$004F59C0
+K ?Free@?$cBlockPool@$0IAA@$0EAAAAAFP@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0CAAA@$0EAAAAADP@@@QAEXPAX@Z .text$004F82A0
+K ?Free@?$cBlockPool@$0CAAA@$0EAAAAADP@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0BAAA@$0EAAAAADD@@@QAEXPAX@Z .text$0053DC10
+K ?Free@?$cBlockPool@$0BAAA@$0EAAAAADD@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0BAAAA@$0EAAAAAEO@@@QAEXPAX@Z .text$00545410
+K ?Free@?$cBlockPool@$0BAAAA@$0EAAAAAEO@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0BAAAA@$0EAAAAAEG@@@QAEXPAX@Z .text$0055F600
+K ?Free@?$cBlockPool@$0BAAAA@$0EAAAAAEG@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0IAAA@$0EAAAAADK@@@QAEXPAX@Z .text$005CD210
+K ?Free@?$cBlockPool@$0IAAA@$0EAAAAADK@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0BAAAA@$0EAAAAAEN@@@QAEXPAX@Z .text$005D5F20
+K ?Free@?$cBlockPool@$0BAAAA@$0EAAAAAEN@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0EAAA@$0EAAAAADD@@@QAEXPAX@Z .text$005DFD90
+K ?Free@?$cBlockPool@$0EAAA@$0EAAAAADD@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0EAAA@$0EAAAAAEF@@@QAEXPAX@Z .text$005E1780
+K ?Free@?$cBlockPool@$0EAAA@$0EAAAAAEF@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0CAAA@$0EAAAAADI@@@QAEXPAX@Z .text$005E32F0
+K ?Free@?$cBlockPool@$0CAAA@$0EAAAAADI@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0IAA@$0EAAAAALO@@@QAEXPAX@Z .text$005E5A40
+K ?Free@?$cBlockPool@$0IAA@$0EAAAAALO@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0BAAA@$0EAAAAAFP@@@QAEXPAX@Z .text$005E5A90
+K ?Free@?$cBlockPool@$0BAAA@$0EAAAAAFP@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0CAAA@$0EAAAAAFP@@@QAEXPAX@Z .text$005E5AE0
+K ?Free@?$cBlockPool@$0CAAA@$0EAAAAAFP@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0EAAA@$0EAAAAAFP@@@QAEXPAX@Z .text$005E5B30
+K ?Free@?$cBlockPool@$0EAAA@$0EAAAAAFP@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0IAAA@$0EAAAAAFP@@@QAEXPAX@Z .text$005E5B80
+K ?Free@?$cBlockPool@$0IAAA@$0EAAAAAFP@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0BAAAA@$0EAAAAAFP@@@QAEXPAX@Z .text$005E5BD0
+K ?Free@?$cBlockPool@$0BAAAA@$0EAAAAAFP@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0BAAAA@$0EAAAAACP@@@QAEXPAX@Z .text$005E5C20
+K ?Free@?$cBlockPool@$0BAAAA@$0EAAAAACP@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0BAAAA@$0EAAAAABH@@@QAEXPAX@Z .text$005E5C70
+K ?Free@?$cBlockPool@$0BAAAA@$0EAAAAABH@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0BAAA@$0EAAAAADP@@@QAEXPAX@Z .text$005EC150
+K ?Free@?$cBlockPool@$0BAAA@$0EAAAAADP@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0EAAA@$0EAAAAAEM@@@QAEXPAX@Z .text$005EEE50
+K ?Free@?$cBlockPool@$0EAAA@$0EAAAAAEM@@@QAEXPAX@Z

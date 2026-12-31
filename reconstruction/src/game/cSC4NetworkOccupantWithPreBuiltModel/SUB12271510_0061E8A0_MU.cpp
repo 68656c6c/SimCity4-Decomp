@@ -2,74 +2,42 @@
 #include <math.h>
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
+#include "cS3DTransform.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 #define SLOT_0061E8A0(n) virtual void vfn_##n();
 
-// codegen-only: __forceinline on the constructors and setters of cS3DMatrix3_0061E8A0 and cS3DTransform_0061E8A0, because the
+// codegen-only: __forceinline on the constructors and setters of cS3DMatrix3 and cS3DTransform, because the
 // original expands them; with plain inline bodies cl left them all as calls (tested in the first version of this file).
-struct cS3DMatrix3_0061E8A0
+__forceinline void SetRotation(cS3DMatrix3 &matrix, float angleX, float angleY, float angleZ)
 {
-	cS3DVector3 rows[3];
-	__forceinline cS3DMatrix3_0061E8A0() {}
-	void SetColumn_0061E8A0(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-	void SetIdentity()
-	{
-		SetColumn_0061E8A0(0, cS3DVector3(1.0f, 0.0f, 0.0f));
-		SetColumn_0061E8A0(1, cS3DVector3(0.0f, 1.0f, 0.0f));
-		SetColumn_0061E8A0(2, cS3DVector3(0.0f, 0.0f, 1.0f));
-	}
-	__forceinline void SetRotation(float angleX, float angleY, float angleZ)
-	{
-		float cosX = (float)cos(angleX);
-		float sinX = (float)sin(angleX);
-		float cosY = (float)cos(angleY);
-		float sinY = (float)sin(angleY);
-		float cosZ = (float)cos(angleZ);
-		float sinZ = (float)sin(angleZ);
-		float sinYcosX = sinY * cosX;
-		float sinYsinX = sinY * sinX;
-		rows[0].Set(cosZ * cosY, -(sinZ * cosY), sinY);
-		rows[1].Set(sinYsinX * cosZ + sinZ * cosX, cosZ * cosX - sinYsinX * sinZ, -(cosY * sinX));
-		rows[2].Set(sinZ * sinX - sinYcosX * cosZ, sinYcosX * sinZ + cosZ * sinX, cosY * cosX);
-	}
-};
-struct cS3DTransform_0061E8A0
+	float cosX = (float)cos(angleX);
+	float sinX = (float)sin(angleX);
+	float cosY = (float)cos(angleY);
+	float sinY = (float)sin(angleY);
+	float cosZ = (float)cos(angleZ);
+	float sinZ = (float)sin(angleZ);
+	float sinYcosX = sinY * cosX;
+	float sinYsinX = sinY * sinX;
+	matrix.rows[0].Set(cosZ * cosY, -(sinZ * cosY), sinY);
+	matrix.rows[1].Set(sinYsinX * cosZ + sinZ * cosX, cosZ * cosX - sinYsinX * sinZ, -(cosY * sinX));
+	matrix.rows[2].Set(sinZ * sinX - sinYcosX * cosZ, sinYcosX * sinZ + cosZ * sinX, cosY * cosX);
+}
+
+__forceinline void SetRotation(cS3DTransform &transform, float angleX, float angleY, float angleZ)
 {
-	uint8_t changeCount_0061E8A0;
-	uint8_t changeFlags_0061E8A0;
-	cS3DMatrix3_0061E8A0 rotation;                                        // +0x04
-	cS3DVector3 position;                                        // +0x28
-	float scale;                                                 // +0x34
-	__forceinline cS3DTransform_0061E8A0() : changeCount_0061E8A0(0), changeFlags_0061E8A0(0) { SetIdentity(); }
-	void SetIdentity()
-	{
-		rotation.SetIdentity();
-		scale = 1.0f;
-		position.Set(0.0f, 0.0f, 0.0f);
-		changeFlags_0061E8A0 = 0;
-		changeCount_0061E8A0 = 0;
-	}
-	__forceinline void SetRotation(float angleX, float angleY, float angleZ)
-	{
-		rotation.SetRotation(angleX, angleY, angleZ);
-		changeFlags_0061E8A0 |= 4;
-		++changeCount_0061E8A0;
-	}
-	__forceinline void MirrorX()
-	{
-		rotation.rows[0] = -rotation.rows[0];
-		changeFlags_0061E8A0 |= 4;
-		++changeCount_0061E8A0;
-	}
-	__forceinline void SetPosition(const cS3DVector3 &position_)
-	{
-		position = position_;
-		changeFlags_0061E8A0 |= 1;
-		++changeCount_0061E8A0;
-	}
-};
+	SetRotation(transform.rotation, angleX, angleY, angleZ);
+	transform.changeFlags |= cS3DTransform::kRotated;
+	++transform.changeCount;
+}
+
+__forceinline void MirrorX(cS3DTransform &transform)
+{
+	transform.rotation.rows[0] = -transform.rotation.rows[0];
+	transform.changeFlags |= cS3DTransform::kRotated;
+	++transform.changeCount;
+}
 
 struct cGZPersistResourceKey
 {
@@ -150,8 +118,8 @@ public:
 	virtual void vfn_0x0c();
 	virtual void SetOwner(cISC4Occupant_0061E8A0 *occupant);           // +0x10
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual void GetTransform(cS3DTransform_0061E8A0 &transform);         // +0x24
-	virtual void SetTransform(const cS3DTransform_0061E8A0 &transform);   // +0x28
+	virtual void GetTransform(cS3DTransform &transform);         // +0x24
+	virtual void SetTransform(const cS3DTransform &transform);   // +0x28
 	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void GetMaterial(cModelMaterial_0061E8A0 &material);          // +0x3c
 	virtual void SetDrawAttributes(const cModelMaterial_0061E8A0 &material);    // +0x40
@@ -255,14 +223,14 @@ void cSC4NetworkOccupantWithPreBuiltModel_0061E8A0::GetModelInstances(int zoom, 
             cRZAutoRefCount<cSC4NetworkOccupantModelInstance_0061E8A0> instance(new cSC4NetworkOccupantModelInstance_0061E8A0);
             if (instance && instance->Init(model, 0))
             {
-                cS3DTransform_0061E8A0 transform;
+                cS3DTransform transform;
                 instance->GetTransform(transform);
                 cS3DVector3 position;
                 GetPosition_0061E8A0(&position);
                 float angle = viewIndependent ? GetViewAngle_0061E8A0(modelRotation) : -DAT_00b43dd8_0061E8A0->yaw;
-                transform.SetRotation(0.0f, angle, 0.0f);
+                SetRotation(transform, 0.0f, angle, 0.0f);
                 if (GetFlip_0061E8A0())
-                    transform.MirrorX();
+                    MirrorX(transform);
                 position.x += modelOffset.x;
                 position.y += modelOffset.y;
                 position.z += modelOffset.z;
@@ -349,14 +317,14 @@ void cSC4NetworkOccupantWithPreBuiltModel_0061E8A0::GetModelInstances(int zoom, 
                 cRZAutoRefCount<cSC4NetworkOccupantModelInstance_0061E8A0> instance(new cSC4NetworkOccupantModelInstance_0061E8A0);
                 if (instance && instance->Init(model, 0))
                 {
-                    cS3DTransform_0061E8A0 transform;
+                    cS3DTransform transform;
                     instance->GetTransform(transform);
                     cS3DVector3 position;
                     GetPosition_0061E8A0(&position);
                     float angle = viewIndependent ? GetViewAngle_0061E8A0(modelRotation) : -DAT_00b43dd8_0061E8A0->yaw;
-                    transform.SetRotation(0.0f, angle + secondaryAngle, 0.0f);
+                    SetRotation(transform, 0.0f, angle + secondaryAngle, 0.0f);
                     if (GetFlip_0061E8A0())
-                        transform.MirrorX();
+                        MirrorX(transform);
                     position.x += secondaryOffset.x + modelOffset.x;
                     position.y += secondaryOffset.y + modelOffset.y;
                     position.z += secondaryOffset.z + modelOffset.z;

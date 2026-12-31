@@ -11,6 +11,7 @@
 #include "cIGZWin.h"
 #include "cIGZWinGen.h"
 #include "cISC4App.h"
+#include "cISC4City.h"
 
 #define SLOT_007EB320(n) virtual void vfn_##n();
 #define SLOT4_007EB320(n) SLOT_007EB320(n##0) SLOT_007EB320(n##4) SLOT_007EB320(n##8) SLOT_007EB320(n##c)
@@ -89,27 +90,9 @@ struct SC4Preferences
 	char mayorName[0x200];                                // +0x26c
 	int difficulty;                                       // +0x46c
 };
-class cISC4City_007EB320
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual void SetCityName(const cIGZString &name);     // +0x34
-	virtual void vfn_0x38();
-	virtual void vfn_0x3c(bool);                          // +0x3c
-	virtual void vfn_0x40();
-	virtual void SetMayorName(const cIGZString &name);    // +0x44
-	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual void vfn_0x58();
-	virtual void vfn_0x5c(bool);                          // +0x5c
-	virtual void vfn_0x60();
-	virtual void SetDifficultyLevel(int difficulty);           // +0x64
-};
 extern cISC4App *gApp_007EB320;             // 0x00B43C94
 extern cModalWindowHost_007EB320 *gModalWindows_007EB320; // 0x00B43CE0
-extern cISC4City_007EB320 *gCity_007EB320;                 // 0x00B43CEC
+extern cISC4City *gCity_007EB320;                 // 0x00B43CEC
 cIGZWin *CreateWindowFromScript_007EB320(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id);   // 0x005F9390
 bool SC4LimitStringLength_007EB320(cIGZString &text, uint32_t maxLength);                                   // 0x005F88D0
 
@@ -198,7 +181,7 @@ bool cSC4View3DWin_007EB320::DoEstablishCityDialog()
 				SC4LimitStringLength_007EB320(name, 0x1ff);
 				strcpy(preferences->cityName, name.c_str());
 				gCity_007EB320->SetCityName(name);
-				gCity_007EB320->vfn_0x3c(true);
+				gCity_007EB320->SetCityNameChanged(true);
 				nameEdit->Release();
 			}
 			if (dialog->GetChildAsRecursive(0xaa4149d2, 0x231a1c57, reinterpret_cast<void **>(&nameEdit)))
@@ -211,7 +194,7 @@ bool cSC4View3DWin_007EB320::DoEstablishCityDialog()
 			}
 			cRZAutoRefCount<cISC4App> app(gApp_007EB320);
 			app->SavePreferences();
-			gCity_007EB320->vfn_0x5c(true);
+			gCity_007EB320->SetEstablished(true);
 		}
 		winProc->Shutdown();
 		windowManager->vfn_0x5c(dialog);

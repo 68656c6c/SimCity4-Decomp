@@ -3,6 +3,7 @@
 // the calls through another object's vtable go through pad classes whose slot
 // index matches the original's call.
 #include <stddef.h>
+#include "cGZWin.h"
 
 typedef unsigned int uint32_t;
 #define H11_AT(T, off) (*reinterpret_cast<T *>(reinterpret_cast<char *>(this) + (off)))
@@ -92,12 +93,6 @@ public:
 	virtual uint32_t Call();
 };
 
-class cGZWin
-{
-public:
-	virtual void SetArea(void *p);   // 0x009D7D97
-};
-
 extern "C" __declspec(dllimport) int __stdcall ShowCursor(int show);   // __imp__ShowCursor@4 (0xA80520)
 
 class cWinMgrH5
@@ -113,9 +108,9 @@ protected:
 };
 
 #pragma code_seg(".text$009D7D97")
-void cGZWin::SetArea(void *p)
+void cGZWin::SetArea(const cRZRect &p)
 {
-	uint32_t *a = (uint32_t *)p;
+	uint32_t *a = (uint32_t *)&p;
 	reinterpret_cast<IH11Pad55 *>(this)->Call(a[0], a[1], a[2], a[3]);
 }
 #pragma code_seg(".text$009DA82A")

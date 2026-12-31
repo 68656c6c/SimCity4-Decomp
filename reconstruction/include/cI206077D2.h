@@ -4,8 +4,9 @@
 #include "gzcom.h"
 
 class cIGZString;
+class cRZString;
 
-// +0xC interface (same layout as the sound object's primary)
+// the sound object, interface 0x206077D2; slot 36 is given a song by the radio (0x008D3132)
 class cI206077D2 : public cIGZUnknown
 {
 public:
@@ -42,7 +43,7 @@ public:
 	virtual bool SetName(cIGZString *) = 0;
 	virtual bool GetName(uint32_t) = 0;
 	virtual bool Unknown35(uint32_t, uint32_t, uint32_t) = 0;
-	virtual bool Unknown36(uint32_t, uint32_t) = 0;
+	virtual bool Unknown36(const cRZString *name, uint32_t) = 0;
 };
 
 #endif

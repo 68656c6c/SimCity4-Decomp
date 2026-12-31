@@ -7,7 +7,7 @@ struct cS3DBox3 {
 	cS3DVector3 min;
 	cS3DVector3 max;
 	// an empty box: the minimum is above the maximum
-	cS3DBox3() { min.Set(1.0f, 1.0f, 1.0f); max.Set(0.0f, 0.0f, 0.0f); }
+	__forceinline cS3DBox3() { min.Set(1.0f, 1.0f, 1.0f); max.Set(0.0f, 0.0f, 0.0f); }
 };
 
 #endif

@@ -1,24 +1,13 @@
 // cSC4TriangleParticlesEffect: emits particles from the quads of a model, each quad split into divisions x divisions
 // pieces. Member names are taken from what the function does with them; classes as in 0x005A9150.
 #include <vector>
+#include "cS3DVector3.h"
+#include "cS3DVector2.h"
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 
 extern float gUnsetComponent_005A9E10;                 // 0x00B216F8, fill value of an unset vector component
 
-struct cS3DVector3_005A9E10
-{
-	float x, y, z;
-
-	cS3DVector3_005A9E10() : x(gUnsetComponent_005A9E10), y(gUnsetComponent_005A9E10), z(gUnsetComponent_005A9E10) {}
-	cS3DVector3_005A9E10(const cS3DVector3_005A9E10 &o) : x(o.x), y(o.y), z(o.z) {}
-};
-struct cS3DVector2_005A9E10
-{
-	float x, y;
-
-	cS3DVector2_005A9E10() : x(0.0f), y(0.0f) {}
-};
 struct tTriangle_005A9E10                              // 0x3c bytes
 {
 	tTriangle_005A9E10(const tTriangle_005A9E10 &o);            // 0x005A6220
@@ -29,8 +18,8 @@ struct tTriangle_005A9E10                              // 0x3c bytes
 		return *this;
 	}
 
-	cS3DVector3_005A9E10 corners[3];
-	cS3DVector2_005A9E10 texCoords[3];                 // +0x24
+	cS3DVector3 corners[3];
+	cS3DVector2 texCoords[3];                 // +0x24
 };
 
 struct tVertexGroup_005A9E10
@@ -84,7 +73,7 @@ class cSC4TriangleParticlesEffect_005A9E10
 {
 public:
 	void BuildQuads();
-	void AddQuad(const cS3DVector3_005A9E10 *vertices, const cS3DVector2_005A9E10 *texCoords, unsigned int divisions, unsigned char flag);   // 0x005A9150
+	void AddQuad(const cS3DVector3 *vertices, const cS3DVector2 *texCoords, unsigned int divisions, unsigned char flag);   // 0x005A9150
 
 private:
 	char pad_0x000[0x24];
@@ -116,8 +105,8 @@ void cSC4TriangleParticlesEffect_005A9E10::BuildQuads()
 				unsigned int count = group->vertexCount;
 				if ((count & 3) == 0)
 				{
-					std::vector<cS3DVector3_005A9E10> positions(count);
-					std::vector<cS3DVector2_005A9E10> texCoords(count);
+					std::vector<cS3DVector3> positions(count);
+					std::vector<cS3DVector2> texCoords(count);
 					ReadVertexComponent_005A9E10(count, group->vertices, &positions[0], group->stride, 0, 0);
 					ReadVertexComponent_005A9E10(count, group->vertices, &texCoords[0], group->stride, 7, 0);
 					float divisions = (float)sqrt(*mDensity * mArea) * mDetail->divisionScale;

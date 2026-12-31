@@ -4,66 +4,19 @@
 #include <string>
 #include <vector>
 #include "cIGZVariant.h"
+#include "cISCProperty.h"
+#include "cISCPropertyHolder.h"
+#include "cSCPropertyHelp.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZPersistResourceManager.h"
 #include "cSLString.h"
 #include "cIGZGraphicSystem.h"
 #include "cGZPersistResourceKey.h"
+#include "cIGZFont.h"
 
 class cIGZImage_0076D3D0;
 
-class cIGZFont_0076D3D0
-{
-public:
-	virtual void vfn_0x00_0076D3D0();
-	virtual void vfn_0x04_0076D3D0();
-	virtual void vfn_0x08_0076D3D0();
-	virtual void vfn_0x0c_0076D3D0();
-	virtual void vfn_0x10_0076D3D0();
-	virtual void vfn_0x14_0076D3D0();
-	virtual void vfn_0x18_0076D3D0();
-	virtual void vfn_0x1c_0076D3D0();
-	virtual void vfn_0x20_0076D3D0();
-	virtual void vfn_0x24_0076D3D0();
-	virtual void vfn_0x28_0076D3D0();
-	virtual void vfn_0x2c_0076D3D0();
-	virtual void vfn_0x30_0076D3D0();
-	virtual void vfn_0x34_0076D3D0();
-	virtual void vfn_0x38_0076D3D0();
-	virtual void vfn_0x3c_0076D3D0();
-	virtual void vfn_0x40_0076D3D0();
-	virtual void vfn_0x44_0076D3D0();
-	virtual void vfn_0x48_0076D3D0();
-	virtual void vfn_0x4c_0076D3D0();
-	virtual void vfn_0x50_0076D3D0();
-	virtual void vfn_0x54_0076D3D0();
-	virtual void vfn_0x58_0076D3D0();
-	virtual void vfn_0x5c_0076D3D0();
-	virtual void vfn_0x60_0076D3D0();
-	virtual void vfn_0x64_0076D3D0();
-	virtual void vfn_0x68_0076D3D0();
-	virtual void vfn_0x6c_0076D3D0();
-	virtual void vfn_0x70_0076D3D0();
-	virtual void vfn_0x74_0076D3D0();
-	virtual void vfn_0x78_0076D3D0();
-	virtual void vfn_0x7c_0076D3D0();
-	virtual void vfn_0x80_0076D3D0();
-	virtual void vfn_0x84_0076D3D0();
-	virtual void vfn_0x88_0076D3D0();
-	virtual void vfn_0x8c_0076D3D0();
-	virtual void vfn_0x90_0076D3D0();
-	virtual void vfn_0x94_0076D3D0();
-	virtual void vfn_0x98_0076D3D0();
-	virtual void vfn_0x9c_0076D3D0();
-	virtual void vfn_0xa0_0076D3D0();
-	virtual void vfn_0xa4_0076D3D0();
-	virtual void vfn_0xa8_0076D3D0();
-	virtual void vfn_0xac_0076D3D0();
-	virtual void vfn_0xb0_0076D3D0();
-	virtual void vfn_0xb4_0076D3D0();
-	virtual void CalculateTextArea(const char* text, uint32_t length, cRZRect& bounds, int wrap, int align);   // 0xb8
-};
 class cIGZFontSystem_0076D3D0
 {
 public:
@@ -72,7 +25,7 @@ public:
 	virtual void vfn_0x08_0076D3D0();
 	virtual void vfn_0x0c_0076D3D0();
 	virtual void vfn_0x10_0076D3D0();
-	virtual cIGZFont_0076D3D0* GetFont(uint32_t id);   // 0x14
+	virtual cIGZFont* GetFont(uint32_t id);   // 0x14
 };
 class cIGZWin
 {
@@ -163,7 +116,7 @@ public:
 	virtual void vfn_0x14c_0076D3D0();
 	virtual void vfn_0x150_0076D3D0();
 	virtual void vfn_0x154_0076D3D0();
-	virtual void SetNotificationTarget(class cIGZWinProc_0076D3D0* target);   // 0x158
+	virtual void SetNotificationTarget(class cIGZWinProc* target);   // 0x158
 	virtual void vfn_0x15c_0076D3D0();
 	virtual void vfn_0x160_0076D3D0();
 	virtual void vfn_0x164_0076D3D0();
@@ -236,7 +189,7 @@ public:
 	virtual void axes_0x00_0076D3D0();
 	virtual void axes_0x04_0076D3D0();
 	virtual void axes_0x08_0076D3D0();
-	virtual void SetFont(cIGZFont_0076D3D0* font, uint32_t flags);   // 0x0c
+	virtual void SetFont(cIGZFont* font, uint32_t flags);   // 0x0c
 	int pad_0x04;
 	cRZString text;     // 0x08
 	cRZRect area;       // 0x1c
@@ -281,7 +234,7 @@ public:
 	virtual void SetBorderColor(uint32_t color);   // 0x48
 	virtual void vfn_0x4c_0076D3D0();
 	virtual void vfn_0x50_0076D3D0();
-	virtual void SetLabelFont(int axis, cIGZFont_0076D3D0* font, uint32_t color);   // 0x54
+	virtual void SetLabelFont(int axis, cIGZFont* font, uint32_t color);   // 0x54
 	virtual void vfn_0x58_0076D3D0();
 	virtual void axes_0x5c(int axis, int value);   // 0x5c
 	virtual void vfn_0x60_0076D3D0();
@@ -289,7 +242,7 @@ public:
 	virtual void vfn_0x68_0076D3D0();
 	virtual void vfn_0x6c_0076D3D0();
 	virtual void vfn_0x70_0076D3D0();
-	virtual void SetAxisTitleFont(int axis, cIGZFont_0076D3D0* font, uint32_t color);   // 0x74
+	virtual void SetAxisTitleFont(int axis, cIGZFont* font, uint32_t color);   // 0x74
 	virtual void axes_0x78(int axis, int value);   // 0x78
 	virtual void SetGridColor(uint32_t color);   // 0x7c
 	virtual void axes_0x80(int axis, int value);   // 0x80
@@ -299,7 +252,7 @@ public:
 	virtual void vfn_0x90_0076D3D0();
 	virtual void SetTitle(const cRZString& title, int align);   // 0x94
 	virtual void vfn_0x98_0076D3D0();
-	virtual void SetTitleFont(cIGZFont_0076D3D0* font, uint32_t color);   // 0x9c
+	virtual void SetTitleFont(cIGZFont* font, uint32_t color);   // 0x9c
 	virtual void vfn_0xa0_0076D3D0();
 	virtual void vfn_0xa4_0076D3D0();
 	virtual void vfn_0xa8_0076D3D0();
@@ -354,30 +307,6 @@ public:
 	virtual void SetFillColor(uint32_t color, uint32_t line);   // 0x3c
 	virtual void SetLineColor(uint32_t color, uint32_t line);   // 0x40
 };
-class cISCProperty_0076D3D0
-{
-public:
-	virtual void vfn_0x00_0076D3D0();
-	virtual void vfn_0x04_0076D3D0();
-	virtual void vfn_0x08_0076D3D0();
-	virtual void vfn_0x0c_0076D3D0();
-	virtual void vfn_0x10_0076D3D0();
-	virtual cIGZVariant* GetPropertyValue();   // 0x14
-};
-class cISCPropertyHolder_0076D3D0
-{
-public:
-	virtual void vfn_0x00_0076D3D0();
-	virtual void vfn_0x04_0076D3D0();
-	virtual void vfn_0x08_0076D3D0();
-	virtual void vfn_0x0c_0076D3D0();
-	virtual void vfn_0x10_0076D3D0();
-	virtual void vfn_0x14_0076D3D0();
-	virtual void vfn_0x18_0076D3D0();
-	virtual void vfn_0x1c_0076D3D0();
-	virtual void vfn_0x20_0076D3D0();
-	virtual cISCProperty_0076D3D0* GetProperty(uint32_t id);   // 0x24
-};
 class cISCResExemplar_0076D3D0
 {
 public:
@@ -388,7 +317,7 @@ public:
 	virtual void vfn_0x10_0076D3D0();
 	virtual void vfn_0x14_0076D3D0();
 	virtual void vfn_0x18_0076D3D0();
-	virtual cISCPropertyHolder_0076D3D0* AsISCPropertyHolder();   // 0x1c
+	virtual cISCPropertyHolder* AsISCPropertyHolder();   // 0x1c
 };
 class cIGZWinFrame_0076D3D0
 {
@@ -446,10 +375,7 @@ extern cIGZPersistResourceManager* gResourceManager_0076D3D0;   // 0x00B43CA8
 extern uint32_t gGraphButtonIDs_0076D3D0[3];                    // 0x00B0DAA4
 cIGZGraphicSystem* RZGetGraphicSystem();               // 0x00913C1A
 cIGZFontSystem_0076D3D0* RZGetFontSystem_0076D3D0();                     // 0x00913C72
-bool GetProperty(cISCPropertyHolder_0076D3D0* holder, uint32_t id, uint32_t& value);    // 0x005FD480
-bool GetProperty(cISCPropertyHolder_0076D3D0* holder, uint32_t id, float& value);       // 0x005FD4F0
-bool GetProperty(cISCPropertyHolder_0076D3D0* holder, uint32_t id, cRZString& value);   // 0x005FD570
-bool GetLocalizedString_0076D3D0(cRZString& value, cISCPropertyHolder_0076D3D0* holder, uint32_t id, int flags);   // 0x00603220
+bool GetLocalizedString_0076D3D0(cRZString& value, cISCPropertyHolder* holder, uint32_t id, int flags);   // 0x00603220
 
 // an image loaded by its resource key
 class cSC4ImageHolder_0076D3D0
@@ -481,7 +407,7 @@ private:
 	char pad_0x00[0x10];
 	uint32_t mGraphType;                               // 0x10
 	int pad_0x14;
-	class cIGZWinProc_0076D3D0* mpNotificationTarget;           // 0x18
+	class cIGZWinProc* mpNotificationTarget;           // 0x18
 	int pad_0x1c;
 	cRZAutoRefCount<cIGZWin> mpWindow;                 // 0x20
 	cRZAutoRefCount<cGraphWindow_0076D3D0> mpGraph;             // 0x24
@@ -510,10 +436,10 @@ void cSC4GraphsViewWinProc_0076D3D0::ShowGraph(uint32_t graphID)
 	{
 		uint32_t graphType = 0;
 		cRZString title;
-		cISCPropertyHolder_0076D3D0* properties = exemplar->AsISCPropertyHolder();
-		GetProperty(properties, 0xaa4c0d1b, graphType);
+		cISCPropertyHolder* properties = exemplar->AsISCPropertyHolder();
+		cSCPropertyHelp::GetPropertyValue(properties, 0xaa4c0d1b, graphType);
 		if (!GetLocalizedString_0076D3D0(title, properties, 0x8a416a99, 0))
-			GetProperty(properties, 0x20, title);
+			cSCPropertyHelp::GetPropertyValue(properties, 0x20, title);
 		if (mGraphType != graphType)
 		{
 			mSeries.clear();
@@ -561,8 +487,8 @@ void cSC4GraphsViewWinProc_0076D3D0::ShowGraph(uint32_t graphID)
 		mpWindow->ChildAdd(mpGraph);
 
 		uint32_t textColor = RZGetGraphicSystem()->ConvertRGBValueToNative(0x3f, 0x49, 0x67);
-		cIGZFont_0076D3D0* titleFont = RZGetFontSystem_0076D3D0()->GetFont(0xe9c86b5f);
-		cIGZFont_0076D3D0* labelFont = RZGetFontSystem_0076D3D0()->GetFont(0xe9c86b6e);
+		cIGZFont* titleFont = RZGetFontSystem_0076D3D0()->GetFont(0xe9c86b5f);
+		cIGZFont* labelFont = RZGetFontSystem_0076D3D0()->GetFont(0xe9c86b6e);
 		mpGraph->SetTitleFont(titleFont, textColor);
 		mpGraph->SetLabelFont(0, labelFont, textColor);
 		mpGraph->SetLabelFont(1, labelFont, textColor);
@@ -585,17 +511,17 @@ void cSC4GraphsViewWinProc_0076D3D0::ShowGraph(uint32_t graphID)
 		{
 			mpGraph->SetPlotArea(cRZRect(45, 20, area.Width() - 110, area.Height() - 20));
 			cIGZLineGraph_0076D3D0* graph = 0;
-			cIGZFont_0076D3D0* legendFont = RZGetFontSystem_0076D3D0()->GetFont(0xe9c86b5e);
+			cIGZFont* legendFont = RZGetFontSystem_0076D3D0()->GetFont(0xe9c86b5e);
 			if (mpGraph->QueryInterface(0x12cf2351, (void**)&graph))
 			{
 				mpGraph->axes_0x5c(0, 1);
 				mpGraph->axes_0x80(0, 0);
-				cISCProperty_0076D3D0* dataIDs = properties->GetProperty(0x6a4aee40);
-				cISCProperty_0076D3D0* secondDataIDs = properties->GetProperty(0x6a4aee5f);
-				cISCProperty_0076D3D0* operations = properties->GetProperty(0x6a4aee68);
-				cISCProperty_0076D3D0* names = properties->GetProperty(0x6a4aeedc);
-				cISCProperty_0076D3D0* colors = properties->GetProperty(0x6a4aeedf);
-				cISCProperty_0076D3D0* scales = properties->GetProperty(0x6a4aeee2);
+				const cISCProperty* dataIDs = properties->GetProperty(0x6a4aee40);
+				const cISCProperty* secondDataIDs = properties->GetProperty(0x6a4aee5f);
+				const cISCProperty* operations = properties->GetProperty(0x6a4aee68);
+				const cISCProperty* names = properties->GetProperty(0x6a4aeedc);
+				const cISCProperty* colors = properties->GetProperty(0x6a4aeedf);
+				const cISCProperty* scales = properties->GetProperty(0x6a4aeee2);
 				if (dataIDs)
 					mSeriesCount = dataIDs->GetPropertyValue()->GetCount();
 				else
@@ -685,9 +611,9 @@ void cSC4GraphsViewWinProc_0076D3D0::ShowGraph(uint32_t graphID)
 				mMaximum = -FLT_MAX;
 				mMinimum = FLT_MAX;
 				mStep = 0.0f;
-				GetProperty(properties, 0xea4aedc6, mMinimum);
-				GetProperty(properties, 0x6a4aeded, mMaximum);
-				GetProperty(properties, 0x6a4aedef, mStep);
+				cSCPropertyHelp::GetPropertyValue(properties, 0xea4aedc6, mMinimum);
+				cSCPropertyHelp::GetPropertyValue(properties, 0x6a4aeded, mMaximum);
+				cSCPropertyHelp::GetPropertyValue(properties, 0x6a4aedef, mStep);
 				RefreshGraph_0076D3D0();
 				graph->Release();
 			}
@@ -700,13 +626,13 @@ void cSC4GraphsViewWinProc_0076D3D0::ShowGraph(uint32_t graphID)
 			if (!mpGraph->QueryInterface(0x22cf2351, (void**)&graph))
 				break;
 			graph->SetLineCount(1);
-			cISCProperty_0076D3D0* dataIDs = properties->GetProperty(0x6a4aee40);
-			cISCProperty_0076D3D0* names = properties->GetProperty(0x6a4aeedc);
-			cISCProperty_0076D3D0* scales = properties->GetProperty(0x6a4aeee2);
-			cISCProperty_0076D3D0* lines = properties->GetProperty(0x6a4aeee3);
-			cISCProperty_0076D3D0* fillColors = properties->GetProperty(0x6a4aeee4);
-			cISCProperty_0076D3D0* lineColors = properties->GetProperty(0x6a4aeee5);
-			cISCProperty_0076D3D0* operations = properties->GetProperty(0x6a4aee68);
+			const cISCProperty* dataIDs = properties->GetProperty(0x6a4aee40);
+			const cISCProperty* names = properties->GetProperty(0x6a4aeedc);
+			const cISCProperty* scales = properties->GetProperty(0x6a4aeee2);
+			const cISCProperty* lines = properties->GetProperty(0x6a4aeee3);
+			const cISCProperty* fillColors = properties->GetProperty(0x6a4aeee4);
+			const cISCProperty* lineColors = properties->GetProperty(0x6a4aeee5);
+			const cISCProperty* operations = properties->GetProperty(0x6a4aee68);
 			if (dataIDs)
 				mSeriesCount = dataIDs->GetPropertyValue()->GetCount();
 			else
@@ -781,9 +707,9 @@ void cSC4GraphsViewWinProc_0076D3D0::ShowGraph(uint32_t graphID)
 			mMaximum = -FLT_MAX;
 			mMinimum = FLT_MAX;
 			mStep = 0.0f;
-			GetProperty(properties, 0xea4aedc6, mMinimum);
-			GetProperty(properties, 0x6a4aeded, mMaximum);
-			GetProperty(properties, 0x6a4aedef, mStep);
+			cSCPropertyHelp::GetPropertyValue(properties, 0xea4aedc6, mMinimum);
+			cSCPropertyHelp::GetPropertyValue(properties, 0x6a4aeded, mMaximum);
+			cSCPropertyHelp::GetPropertyValue(properties, 0x6a4aedef, mStep);
 			RefreshGraph_0076D3D0();
 			graph->Release();
 			break;

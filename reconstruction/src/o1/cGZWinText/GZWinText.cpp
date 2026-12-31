@@ -25,6 +25,8 @@ typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactor
 
 #include <string>
 #include "cIGZFontService.h"
+#include "cIGZWinText.h"
+#include "cGZWinText.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinText (name from the Mac build symbols and the interface ID
@@ -33,114 +35,6 @@ typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactor
 // (overloads would be regrouped by the compiler); names after the Mac build.
 
 cIGZFontService *RZGetFontService();   // 0x00913C72 (the draw service)
-
-template <class T>
-class cRZAutoRefCountA : public cRZAutoRefCount<T>
-{
-public:
-	cRZAutoRefCountA &Assign(T *obj);   // 0x005447B0 (shared by all instances)
-};
-
-struct cFontColor
-{
-	cFontColor() : value(0xFF000000) {}
-	uint32_t value;
-};
-
-class cIGZWinText : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;
-	virtual cIGZString &SetCaption(cIGZString const &caption) = 0;
-	virtual bool FitWindowToText(bool a, bool b) = 0;
-	virtual bool GetWinTextFlag(uint32_t flag) = 0;
-	virtual bool SetWinTextFlag(uint32_t flag, bool value) = 0;
-	virtual bool SetTextColorIdx(int32_t index, uint32_t color) = 0;       // slot 8
-	virtual bool SetTextColorRef(int32_t index, uint32_t color) = 0;       // 9
-	virtual bool SetTextColor0(uint32_t color) = 0;                        // 10
-	virtual bool GetTextColorIdx(int32_t index, uint32_t *color) = 0;      // 11
-	virtual bool GetTextColorRef(int32_t index, uint32_t *color) = 0;      // 12
-	virtual bool GetTextColor0(uint32_t *color) = 0;                       // 13
-	virtual bool ClearTextColorIdx(int32_t index) = 0;                     // 14
-	virtual bool ClearTextColor() = 0;                                     // 15
-	virtual bool SetBackgroundOpaque(bool value) = 0;
-	virtual bool IsBackgroundOpaque() = 0;
-	virtual bool SetFont(cIGZFont *font) = 0;
-	virtual bool SetFontStyle(uint32_t style) = 0;
-	virtual bool GetFontStyle(uint32_t *style) = 0;
-	virtual bool SetAlignment(uint32_t alignment) = 0;
-	virtual bool GetAlignment(uint32_t *alignment) = 0;
-	virtual bool SetGutters(int8_t x, int8_t y) = 0;
-	virtual bool GetGutters(int8_t *x, int8_t *y) = 0;
-	virtual bool SetTextOffsets(int8_t x, int8_t y) = 0;
-	virtual bool GetTextOffsets(int8_t *x, int8_t *y) = 0;
-	virtual void SetOutlineUse(bool use, uint32_t color) = 0;
-	virtual void GetOutlineUse(bool *use, uint32_t *color) = 0;
-};
-
-class cGZWinText : public cGZWin, public cIGZWinText
-{
-public:
-	cGZWinText();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool DoMessage(cGZMessage &msg);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
-	virtual cIGZString &SetCaption(cIGZString const &text);
-	virtual bool GZPaint();
-	virtual void SetFillColor(uint32_t color);
-	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);
-	virtual ~cGZWinText();
-	virtual cIGZWin *AsIGZWin();
-	virtual bool FitWindowToText(bool a, bool b);
-	virtual bool GetWinTextFlag(uint32_t flag);
-	virtual bool SetWinTextFlag(uint32_t flag, bool value);
-	virtual bool SetTextColorIdx(int32_t index, uint32_t color);
-	virtual bool SetTextColorRef(int32_t index, uint32_t color);
-	virtual bool SetTextColor0(uint32_t color);
-	virtual bool GetTextColorIdx(int32_t index, uint32_t *color);
-	virtual bool GetTextColorRef(int32_t index, uint32_t *color);
-	virtual bool GetTextColor0(uint32_t *color);
-	virtual bool ClearTextColorIdx(int32_t index);
-	virtual bool ClearTextColor();
-	virtual bool SetBackgroundOpaque(bool value);
-	virtual bool IsBackgroundOpaque();
-	virtual bool SetFont(cIGZFont *newFont);
-	virtual bool SetFontStyle(uint32_t style);
-	virtual bool GetFontStyle(uint32_t *style);
-	virtual bool SetAlignment(uint32_t newAlignment);
-	virtual bool GetAlignment(uint32_t *outAlignment);
-	virtual bool SetGutters(int8_t x, int8_t y);
-	virtual bool GetGutters(int8_t *x, int8_t *y);
-	virtual bool SetTextOffsets(int8_t x, int8_t y);
-	virtual bool GetTextOffsets(int8_t *x, int8_t *y);
-	virtual void SetOutlineUse(bool use, uint32_t color);
-	virtual void GetOutlineUse(bool *use, uint32_t *color);
-	void GetMinTextArea(cRZRect &area, bool multiLine, bool bounded);   // 0x009C1BD9
-	void CalcTextPos();   // 0x009C1E6D
-
-protected:
-	const std::string &CaptionString() const
-	{
-		return *reinterpret_cast<const std::string *>(reinterpret_cast<const char *>(&caption) + 4);
-	}
-
-	cRZAutoRefCountA<cIGZFont> font;   // +0xDC
-	uint32_t fontStyle;                // +0xE0
-	int8_t gutterX, gutterY;           // +0xE4
-	int8_t offsetX, offsetY;           // +0xE6
-	cRZRect textPos;                   // +0xE8
-	uint32_t textFlags;                // +0xF8
-	uint32_t outlineColor;             // +0xFC
-	uint32_t unknown100;
-	uint32_t alignment;                // +0x104
-	cFontColor colors[2];              // +0x108 (0xDEADBEEF: unset)
-	uint32_t horizontalAlign;          // +0x110
-};
 
 #pragma code_seg(".text$009C160F")
 bool cGZWinText::QueryInterface(uint32_t iid, void **outPtr)
@@ -178,21 +72,21 @@ void cGZWinText::SetFillColor(uint32_t color)
 }
 
 #pragma code_seg(".text$009C16C3")
-bool cGZWinText::SetTextColor0(uint32_t color)
+bool cGZWinText::SetTextColor(uint32_t color)
 {
-	return SetTextColorRef(0, color);
+	return SetTextColor(0, color);
 }
 
 #pragma code_seg(".text$009C16D1")
-bool cGZWinText::GetTextColor0(uint32_t *color)
+bool cGZWinText::GetTextColor(uint32_t &color)
 {
-	return GetTextColorRef(0, color);
+	return GetTextColor(0, color);
 }
 
 #pragma code_seg(".text$009C16DF")
 bool cGZWinText::ClearTextColor()
 {
-	return ClearTextColorIdx(0);
+	return ClearTextColor(0);
 }
 
 #pragma code_seg(".text$009C16E7")
@@ -222,21 +116,21 @@ bool cGZWinText::SetFontStyle(uint32_t style)
 }
 
 #pragma code_seg(".text$009C1745")
-bool cGZWinText::GetFontStyle(uint32_t *style)
+bool cGZWinText::GetFontStyle(uint32_t &style)
 {
 	if (fontStyle)
 	{
-		*style = fontStyle;
+		style = fontStyle;
 		return true;
 	}
 	return false;
 }
 
 #pragma code_seg(".text$009C175B")
-bool cGZWinText::GetGutters(int8_t *x, int8_t *y)
+bool cGZWinText::GetGutters(int8_t &x, int8_t &y)
 {
-	*x = gutterX;
-	*y = gutterY;
+	x = gutterX;
+	y = gutterY;
 	return true;
 }
 
@@ -249,10 +143,10 @@ bool cGZWinText::SetTextOffsets(int8_t x, int8_t y)
 }
 
 #pragma code_seg(".text$009C1785")
-bool cGZWinText::GetTextOffsets(int8_t *x, int8_t *y)
+bool cGZWinText::GetTextOffsets(int8_t &x, int8_t &y)
 {
-	*x = offsetX;
-	*y = offsetY;
+	x = offsetX;
+	y = offsetY;
 	return true;
 }
 
@@ -267,16 +161,16 @@ void cGZWinText::SetOutlineUse(bool use, uint32_t color)
 }
 
 #pragma code_seg(".text$009C17B7")
-void cGZWinText::GetOutlineUse(bool *use, uint32_t *color)
+void cGZWinText::GetOutlineUse(bool &use, uint32_t &color)
 {
-	*use = (textFlags & 8) != 0;
-	*color = outlineColor;
+	use = (textFlags & 8) != 0;
+	color = outlineColor;
 }
 
 #pragma code_seg(".text$009C17D1")
-bool cGZWinText::GetAlignment(uint32_t *outAlignment)
+bool cGZWinText::GetAlignment(uint32_t &outAlignment)
 {
-	*outAlignment = alignment;
+	outAlignment = alignment;
 	return true;
 }
 
@@ -309,28 +203,28 @@ bool cGZWinText::Shutdown()
 {
 	if (IsInitialized())
 	{
-		font.Assign(NULL);
+		font = NULL;
 		return cGZWin::Shutdown();
 	}
 	return true;
 }
 
 #pragma code_seg(".text$009C1864")
-bool cGZWinText::SetTextColorRef(int32_t index, uint32_t color)
+bool cGZWinText::SetTextColor(int32_t index, uint32_t color)
 {
 	uint32_t packed = ConvertNativeToPackedRGB(color);
-	return SetTextColorIdx(index, packed);
+	return SetTextColor(index, cRZColor(packed));
 }
 
 #pragma code_seg(".text$009C1931")
-bool cGZWinText::GetTextColorRef(int32_t index, uint32_t *color)
+bool cGZWinText::GetTextColor(int32_t index, uint32_t &color)
 {
 	if (index >= 0 && index <= 1)
 	{
 		uint32_t packed = colors[index].value;
 		if (packed != 0xDEADBEEF)
 		{
-			*color = ConvertPackedRGBToNative(packed);
+			color = ConvertPackedRGBToNative(packed);
 			return true;
 		}
 	}
@@ -338,14 +232,14 @@ bool cGZWinText::GetTextColorRef(int32_t index, uint32_t *color)
 }
 
 #pragma code_seg(".text$009C1967")
-bool cGZWinText::GetTextColorIdx(int32_t index, uint32_t *color)
+bool cGZWinText::GetTextColor(int32_t index, cRZColor &color)
 {
 	if (index >= 0 && index <= 1)
 	{
 		uint32_t packed = colors[index].value;
 		if (packed != 0xDEADBEEF)
 		{
-			*color = packed;
+			color = packed;
 			return true;
 		}
 	}
@@ -353,14 +247,14 @@ bool cGZWinText::GetTextColorIdx(int32_t index, uint32_t *color)
 }
 
 #pragma code_seg(".text$009C198E")
-bool cGZWinText::ClearTextColorIdx(int32_t index)
+bool cGZWinText::ClearTextColor(uint32_t index)
 {
 	switch (index)
 	{
 	case 0:
-		return SetTextColorRef(0, font->GetFontColor());
+		return SetTextColor(0, font->GetFontColor());
 	case 1:
-		return SetTextColorRef(1, font->GetFontBackgroundColor());
+		return SetTextColor(1, font->GetFontBackgroundColor());
 	}
 	return false;
 }
@@ -370,15 +264,15 @@ bool cGZWinText::SetGutters(int8_t x, int8_t y)
 {
 	gutterX = x;
 	gutterY = y;
-	CalcTextPos();
+	calc_text_pos();
 	return true;
 }
 
 #pragma code_seg(".text$009C20B2")
-cIGZString &cGZWinText::SetCaption(cIGZString const &text)
+cIGZString &cGZWinText::SetCaption(const cIGZString &text)
 {
 	cGZWin::SetCaption(text);
-	CalcTextPos();
+	calc_text_pos();
 	InvalidateSelfAndParents();
 }
 
@@ -403,7 +297,7 @@ cGZWinText::~cGZWinText()
 bool cGZWinText::FitWindowToText(bool a, bool b)
 {
 	cRZRect area;
-	GetMinTextArea(area, a, b);
+	get_min_text_area(area, a, b);
 	area.right += gutterX * 2;
 	area.bottom += gutterY * 2;
 	SetSize(area.right - area.left, area.bottom - area.top);
@@ -411,7 +305,7 @@ bool cGZWinText::FitWindowToText(bool a, bool b)
 }
 
 #pragma code_seg(".text$009C1F89")
-bool cGZWinText::SetWinTextFlag(uint32_t flag, bool value)
+bool cGZWinText::SetWinTextFlag(int32_t flag, bool value)
 {
 	if (value)
 		textFlags |= flag;
@@ -425,7 +319,7 @@ bool cGZWinText::SetWinTextFlag(uint32_t flag, bool value)
 		InvalidateSelfAndParents();
 		break;
 	case 2:
-		CalcTextPos();
+		calc_text_pos();
 		InvalidateSelfAndParents();
 		break;
 	}
@@ -437,17 +331,17 @@ bool cGZWinText::SetFont(cIGZFont *newFont)
 {
 	if (newFont != font)
 	{
-		font.Assign(newFont);
+		font = newFont;
 		if (font)
 		{
 			if (colors[0].value == 0xDEADBEEF)
-				SetTextColorRef(0, font->GetFontColor());
+				SetTextColor(0, font->GetFontColor());
 			if (colors[1].value == 0xDEADBEEF)
-				SetTextColorRef(1, font->GetFontBackgroundColor());
+				SetTextColor(1, font->GetFontBackgroundColor());
 		}
-		SetTextColorIdx(0, colors[0].value);
-		SetTextColorIdx(1, colors[1].value);
-		CalcTextPos();
+		SetTextColor(0, colors[0]);
+		SetTextColor(1, colors[1]);
+		calc_text_pos();
 		InvalidateSelfAndParents();
 	}
 	return true;
@@ -466,7 +360,7 @@ void cGZWinText::SetArea(int32_t left, int32_t top, int32_t right, int32_t botto
 	bool heightChanged = height != GetH();
 	cGZWin::SetArea(left, top, right, bottom);
 	if (widthChanged || heightChanged)
-		CalcTextPos();
+		calc_text_pos();
 }
 
 #pragma code_seg()

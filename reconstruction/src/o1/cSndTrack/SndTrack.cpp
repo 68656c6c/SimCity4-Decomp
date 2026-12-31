@@ -985,7 +985,7 @@ bool cHitTrackPlayer::Notify()
 // Callbacks over a child sound: if its id source (0x456B8F1D) reports `id`, stop (0x93AB4B)
 // or restart (0x93ABD4) it. Both return false when they matched. (names inferred)
 #pragma code_seg(".text$0093AB4B")
-bool SndStopIfId(cIGZUnknown *object, uint32_t id)
+bool SndStopIfId(cIGZUnknown *object, uint32_t id, uint32_t)
 {
 	cRZAutoRefCount<cITrack> track;
 	if (object->QueryInterface(0xBB1BE367, (void **)&track.p))
@@ -1001,7 +1001,7 @@ bool SndStopIfId(cIGZUnknown *object, uint32_t id)
 }
 
 #pragma code_seg(".text$0093ABD4")
-bool SndRestartIfId(cIGZUnknown *object, uint32_t id)
+bool SndRestartIfId(cIGZUnknown *object, uint32_t id, uint32_t)
 {
 	cRZAutoRefCount<cITrack> track;
 	if (object->QueryInterface(0xBB1BE367, (void **)&track.p))

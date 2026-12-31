@@ -25,7 +25,7 @@
 #include "models/RZSysServPtr.h"
 #include "cGZWinListBox.h"
 #include "cIGZWinLineInput.h"
-#include "cGZWinF2.h"
+#include "cGZWinLineInput.h"
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -65,7 +65,7 @@ public:
 	virtual void U03(); virtual void U04(); virtual void U05(); virtual void U06(); virtual void U07();
 	virtual bool Play(cIGZUnknown *obj);   // slot 8
 	virtual void U09(); virtual void U10(); virtual void U11(); virtual void U12();
-	virtual bool Find(uint32_t type, uint32_t iid, cIGZUnknown **out, void *obj, uint32_t a, uint32_t b, uint32_t c);   // slot 13
+	virtual bool Find(uint32_t type, uint32_t iid, cIGZUnknown **out, uint32_t soundID, uint32_t a, uint32_t b, uint32_t c);   // slot 13
 };
 cIGZLineSvc *RZGetLineSvc();   // 0x00913C9E
 
@@ -87,104 +87,6 @@ struct cTmpStr2
 	void *vp;
 	std::string str;
 	uint32_t refCount;
-};
-
-class cGZWinLineInput : public cGZWin, public cIGZWinLineInput
-{
-public:
-	cGZWinLineInput(bool flag);   // 0x009C68AC
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
-	virtual uint32_t SetFlag(uint32_t flag, bool value);
-	virtual bool GZPaint();
-	virtual bool GZOnCharacter(uint8_t character);
-	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnSetFocus(cIGZWin *lostFocus);
-	virtual bool GZOnKillFocus(cIGZWin *gainedFocus);
-	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);
-	virtual ~cGZWinLineInput();
-	virtual cIGZWin *AsIGZWin();
-	virtual bool SetFont(cIGZFont *font);
-	virtual bool SetFontColor(int32_t index, uint32_t color);
-	virtual bool SetFontColor(uint32_t color);
-	virtual bool GetFontColor(int32_t index, uint32_t *color);
-	virtual bool ClearFontColor(int32_t index);
-	virtual bool SetFilled(bool value);
-	virtual bool IsFilled();
-	virtual bool SetOutlineType(int32_t type);
-	virtual bool GetOutlineType(int32_t *type);
-	virtual bool SetOutlineColor(uint32_t color);
-	virtual bool SetOutlineColor(int32_t index, uint32_t color);
-	virtual bool GetOutlineColor(int32_t index, uint32_t *color);
-	virtual bool SetOutline(bool value);
-	virtual bool SetHighlightFillColor(uint32_t color);
-	virtual bool GetHighlightFillColor(uint32_t *color);
-	virtual bool SetHighlightFillAlpha(float alpha);
-	virtual bool GetHighlightFillAlpha(float *alpha);
-	virtual int32_t GetText(cIGZString *out);
-	virtual bool SetText(const char *text);
-	virtual bool SetTextString(cIGZString *text);
-	virtual bool SetTextString2(cIGZString *text);
-	virtual bool SetCursorLoc(uint32_t pos);
-	virtual bool GetCursorLoc(uint32_t *pos);
-	virtual bool IsEditable();
-	virtual bool SetEditable(bool value);
-	virtual bool SetCharacterLimit(int32_t limit);
-	virtual bool GetCharacterLimit(int32_t *limit);
-	virtual bool SetSelection(uint32_t start, uint32_t length);
-	virtual bool GetSelection(uint32_t *start, uint32_t *length);
-	virtual bool SetGutters(uint8_t a, uint8_t b, uint8_t c, uint8_t d);
-	virtual bool GetGutters(uint8_t *a, uint8_t *b, uint8_t *c, uint8_t *d);
-	virtual bool GetMinMaxInfo(cRZRect *out);
-	virtual bool SetSoundID(int32_t index, void *image);
-	virtual bool Slot37(int32_t index);
-	cIGZWin *Fn99BDF3();      // 0x0099BDF3
-	void SetFillColorNativeCall(uint32_t color);   // 0x0099BF1F
-
-	uint32_t LenWithoutSelection()
-	{
-		uint32_t n = text.size();
-		if (selStart != selEnd)
-			n -= abs(selEnd - selStart);
-		return n;
-	}
-	void DrawBackground();                     // 0x009C5FEB
-	bool UpdateScroll();                       // 0x009C61D1
-	int32_t PosFromX(int32_t x);               // 0x009C610B
-	bool EraseRange(uint32_t pos, uint32_t n); // 0x009C647A
-	void DrawSegment(int32_t x, int32_t y, uint32_t pos, uint32_t n, uint32_t flags);   // 0x009C69E0
-	bool InsertChar(int32_t ch, uint32_t pos); // 0x009C6F14
-	void NotifyChanged();      // 0x009C5F4E
-	void NotifyChanged2();     // 0x009C5F72
-
-protected:
-	int32_t encoding;                          // +0xDC
-	uint32_t caret;                            // +0xE0
-	int32_t selStart;                          // +0xE4
-	int32_t selEnd;                            // +0xE8
-	uint32_t scroll;                           // +0xEC
-	cLIText text;                              // +0xF0
-	uint8_t flag104;                           // +0x104
-	uint8_t pad105[3];
-	cIGZFont *font;                        // +0x108
-	int32_t fontHeight;                        // +0x10C
-	uint32_t fontColors[3];                    // +0x110
-	int32_t backgroundType;                    // +0x11C
-	uint32_t colors[4];                        // +0x120
-	uint32_t caretColor;                       // +0x130
-	float alpha;                               // +0x134
-	bool flag138;                              // +0x138
-	bool flag139;                              // +0x139
-	uint8_t pad13A[2];
-	int32_t limit;                             // +0x13C
-	int8_t gutters[4];                        // +0x140
-	void *images[3];                           // +0x144
 };
 
 #pragma code_seg(".text$009C59B6")
@@ -468,11 +370,11 @@ bool cGZWinLineInput::GetGutters(uint8_t *a, uint8_t *b, uint8_t *c, uint8_t *d)
 }
 
 #pragma code_seg(".text$009C5F34")
-bool cGZWinLineInput::SetSoundID(int32_t index, void *image)
+bool cGZWinLineInput::SetSoundID(int32_t index, uint32_t soundID)
 {
 	if (index < 3)
 	{
-		images[index] = image;
+		soundIDs[index] = soundID;
 		return true;
 	}
 	return false;
@@ -516,13 +418,13 @@ bool cGZWinLineInput::GetMinMaxInfo(cRZRect *out)
 }
 
 #pragma code_seg(".text$009C5F4E")
-void cGZWinLineInput::NotifyChanged()
+void cGZWinLineInput::send_line_input_completed_msg()
 {
 	SendMsg(notificationTarget, 3, 0xA8711130, GetID(), 0);
 }
 
 #pragma code_seg(".text$009C5F72")
-void cGZWinLineInput::NotifyChanged2()
+void cGZWinLineInput::send_line_input_changed_msg()
 {
 	SendMsg(notificationTarget, 3, 0xA871112F, GetID(), 0);
 }
@@ -542,9 +444,9 @@ void cGZWinLineInput::SetArea(int32_t left, int32_t top, int32_t right, int32_t 
 }
 
 #pragma code_seg(".text$009C6096")
-bool cGZWinLineInput::Slot37(int32_t index)
+bool cGZWinLineInput::PlaySoundA(int32_t index)
 {
-	void **slot = &images[index];
+	uint32_t *slot = &soundIDs[index];
 	cIGZLineSvc *svc;
 	cIGZUnknown *obj;
 	if (*slot)
@@ -592,7 +494,7 @@ bool cGZWinLineInput::SetSelection(uint32_t start, uint32_t length)
 	selStart = start;
 	selEnd = start + length;
 	caret = start + length;
-	cGZWinLineInput::UpdateScroll();
+	cGZWinLineInput::UpdateViewLocation();
 	InvalidateSelfAndParents();
 	return true;
 }
@@ -625,7 +527,7 @@ bool cGZWinLineInput::SetTextString(cIGZString *str)
 	if (!flag104)
 	{
 		flag104 = 1;
-		NotifyChanged2();
+		send_line_input_changed_msg();
 		flag104 = 0;
 	}
 	caret = 0;
@@ -656,17 +558,17 @@ bool cGZWinLineInput::GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags)
 		int32_t pos;
 		if (flags & 1)
 		{
-			pos = PosFromX(x);
+			pos = FindTextIndexFromCursorLocation(x);
 			caret = pos;
 		}
 		else
 		{
-			SetCursorLoc(PosFromX(x));
+			SetCursorLoc(FindTextIndexFromCursorLocation(x));
 			pos = caret;
 			selStart = pos;
 		}
 		selEnd = pos;
-		UpdateScroll();
+		UpdateViewLocation();
 		InvalidateSelfAndParents();
 	}
 	return true;
@@ -678,7 +580,7 @@ bool cGZWinLineInput::GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags)
 	if (IsMouseCaptured())
 	{
 		ReleaseMouse();
-		selEnd = PosFromX(x);
+		selEnd = FindTextIndexFromCursorLocation(x);
 	}
 	return true;
 }
@@ -688,7 +590,7 @@ bool cGZWinLineInput::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 {
 	if (IsMouseCaptured())
 	{
-		int32_t pos = PosFromX(x);
+		int32_t pos = FindTextIndexFromCursorLocation(x);
 		if (selEnd != pos)
 		{
 			selEnd = pos;
@@ -699,12 +601,12 @@ bool cGZWinLineInput::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 }
 
 #pragma code_seg(".text$009C647A")
-bool cGZWinLineInput::EraseRange(uint32_t pos, uint32_t n)
+bool cGZWinLineInput::DeleteChar(uint32_t pos, uint32_t n)
 {
 	if (pos > 0 && pos <= text.size() && n > 0)
 	{
 		text.erase(pos - 1, n);
-		NotifyChanged2();
+		send_line_input_changed_msg();
 		return true;
 	}
 	return false;
@@ -716,15 +618,15 @@ bool cGZWinLineInput::InsertChar(int32_t ch, uint32_t pos)
 	if (text.size() < (uint32_t)limit)
 	{
 		text.insert(pos, 1, (char)ch);
-		NotifyChanged2();
+		send_line_input_changed_msg();
 		return true;
 	}
-	Slot37(1);
+	PlaySoundA(1);
 	return false;
 }
 
 #pragma code_seg(".text$009C5FEB")
-void cGZWinLineInput::DrawBackground()
+void cGZWinLineInput::paint_outline()
 {
 	if (backgroundType == 2)
 		RZDrawBevel(member6C, &rect24, colors[0], colors[1]);
@@ -790,7 +692,7 @@ bool cGZWinLineInput::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 		return SendMsg(notificationTarget, 5, key, modifiers, 0);
 	case 0xD:
 		if (flag139)
-			NotifyChanged();
+			send_line_input_completed_msg();
 		if (selStart != selEnd)
 		{
 			selStart = caret;
@@ -804,7 +706,7 @@ bool cGZWinLineInput::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 			if (caret != 0 && flag139)
 			{
 				uint32_t n = RZPreviousCharLength(text.data(), caret, encoding);
-				EraseRange(caret - n, n);
+				DeleteChar(caret - n, n);
 				caret -= n;
 				selStart = caret;
 				selEnd = caret;
@@ -827,7 +729,7 @@ bool cGZWinLineInput::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 		{
 			if (flag139 && text.size() != 0)
 			{
-				EraseRange(caret + 1, RZCharLength(text.data() + caret, text.size() - caret, encoding));
+				DeleteChar(caret + 1, RZCharLength(text.data() + caret, text.size() - caret, encoding));
 				changed = true;
 			}
 			if (selStart != selEnd)
@@ -843,7 +745,7 @@ bool cGZWinLineInput::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 			int32_t lo = std::min(selStart, selEnd);
 			int32_t hi = std::max(selStart, selEnd);
 			if (cGZWinLineInput::IsEditable())
-				EraseRange(lo + 1, hi - lo);
+				DeleteChar(lo + 1, hi - lo);
 			SetCursorLoc(lo);
 			changed = true;
 		}
@@ -925,12 +827,12 @@ bool cGZWinLineInput::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 	}
 	return true;
 scrollCheck:
-	UpdateScroll();
+	UpdateViewLocation();
 	if (changed)
 		InvalidateSelfAndParents();
 	return true;
 scrollAndInvalidate:
-	UpdateScroll();
+	UpdateViewLocation();
 	InvalidateSelfAndParents();
 	return true;
 }

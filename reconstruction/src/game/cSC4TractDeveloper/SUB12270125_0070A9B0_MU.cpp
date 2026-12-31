@@ -4,6 +4,7 @@
 #include "cISC4Demolition.h"
 #include "cISC4Lot.h"
 #include "cISC4LotDeveloper.h"
+#include "cISC4LotManager.h"
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -23,16 +24,6 @@ struct DevelopmentPlot_0070A9B0_0070A9B0 {
 };
 typedef std::list<cRZAutoRefCount<cISC4Lot> > LotRefList_0070A9B0_0070A9B0;
 extern cISC4Demolition *gDemolition_0070A9B0_0070A9B0;
-struct cISC4LotManager_0070A9B0_0070A9B0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54();
-    virtual bool PlaceLot(int x, int z, int width, int depth, int facing, cISC4Lot **out, int, int, int);
-    virtual void vfn_0x5c(); virtual void RemoveLot(cISC4Lot *);
-};
 struct cBuildingClass_0070A9B0_0070A9B0 { char pad_0x00[8]; unsigned short capacity; };
 struct cISC4BuildingDevelopmentSimulator_0070A9B0_0070A9B0 {
     V16 V16 V4 V1 V1 V1 virtual cBuildingClass_0070A9B0_0070A9B0 *GetBuildingProfile(int);
@@ -43,7 +34,7 @@ struct cSC4TractDeveloper_0070A9B0_0070A9B0 {
     cISC4BuildingDevelopmentSimulator_0070A9B0_0070A9B0 *simulator;
     char pad_0x20[8];
     cISC4LotDeveloper *lotDeveloper;
-    cISC4LotManager_0070A9B0_0070A9B0 *lotManager;
+    cISC4LotManager *lotManager;
     char pad_0x30[0xbc - 0x30];
     int demand, built, lastBuilt;
     char pad_0xc8[0xf0 - 0xc8];
@@ -99,7 +90,7 @@ void cSC4TractDeveloper_0070A9B0_0070A9B0::Build(DevelopmentPlot_0070A9B0_0070A9
     lots.push_back(plot->lot);
     gDemolition_0070A9B0_0070A9B0->DemolishLots(1, reinterpret_cast<const std::list<cISC4Lot *> &>(lots), 0, 0x800, 0, 0, 0, 0);
     built -= plot->capacity;
-    lotManager->RemoveLot(plot->lot);
+    lotManager->DeleteLot(plot->lot);
     int limit = demand - built + plot->capacity;
     if (limit == 0)
     {
@@ -109,7 +100,7 @@ void cSC4TractDeveloper_0070A9B0_0070A9B0::Build(DevelopmentPlot_0070A9B0_0070A9
     for (int i = 0; i < plot->count; i++)
     {
         cISC4Lot *placed = 0;
-        lotManager->PlaceLot(x, z, width, depth, plot->facing, &placed, 0, 0, 0);
+        lotManager->CreateLotIfPossible(x, z, width, depth, plot->facing, &placed, 0, 0, 0);
         if (placed)
         {
             if (built < limit)

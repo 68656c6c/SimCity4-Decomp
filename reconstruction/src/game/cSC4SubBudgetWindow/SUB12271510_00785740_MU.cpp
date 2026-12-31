@@ -12,6 +12,8 @@
 #include "cISC4Occupant.h"
 #include "cISCPropertyHolder.h"
 #include "SC4Percentage.h"
+#include "cISC4ResidentialSimulator.h"
+#include "cISC4PowerSimulator.h"
 // query data of a school or hospital: 0x00414210 is its constructor, expanded in the first case and called in the second
 struct tQueryData_00785740
 {
@@ -78,39 +80,6 @@ public:
 	virtual void vfn_0x7c_00785740();
 	virtual void GetLocallyFundedItemsByPurpose(uint32_t type, std::list<cRZAutoRefCount<cISCPropertyHolder> >& out);   // 0x80
 };
-class cISC4ResidentialSimulator_00785740
-{
-public:
-	virtual void vfn_0x00_00785740();
-	virtual void vfn_0x04_00785740();
-	virtual void vfn_0x08_00785740();
-	virtual void vfn_0x0c_00785740();
-	virtual void vfn_0x10_00785740();
-	virtual void vfn_0x14_00785740();
-	virtual void vfn_0x18_00785740();
-	virtual void vfn_0x1c_00785740();
-	virtual void vfn_0x20_00785740();
-	virtual void vfn_0x24_00785740();
-	virtual void vfn_0x28_00785740();
-	virtual void vfn_0x2c_00785740();
-	virtual void vfn_0x30_00785740();
-	virtual void vfn_0x34_00785740();
-	virtual void vfn_0x38_00785740();
-	virtual void vfn_0x3c_00785740();
-	virtual void vfn_0x40_00785740();
-	virtual void vfn_0x44_00785740();
-	virtual void vfn_0x48_00785740();
-	virtual void vfn_0x4c_00785740();
-	virtual void vfn_0x50_00785740();
-	virtual void vfn_0x54_00785740();
-	virtual void vfn_0x58_00785740();
-	virtual void vfn_0x5c_00785740();
-	virtual void vfn_0x60_00785740();
-	virtual void vfn_0x64_00785740();
-	virtual bool GetSchoolQueryData(cISC4Occupant* school, tQueryData_00785740& data);   // 0x68
-	virtual bool GetHospitalQueryData(cISC4Occupant* hospital, tQueryData_00785740& data);   // 0x6c
-	virtual void EstimateCurrentOccupantCapacity(cISC4Occupant* building, uint32_t& capacity, uint32_t& staff);   // 0x70
-};
 class cISC4FireProtectionSimulator_00785740
 {
 public:
@@ -156,65 +125,10 @@ public:
 	virtual void vfn_0x60_00785740();
 	virtual SC4Percentage GetStationEfficiency(cISC4Occupant* station);   // 0x64
 };
-class cISC4PowerSimulator_00785740
-{
-public:
-	virtual void vfn_0x00_00785740();
-	virtual void vfn_0x04_00785740();
-	virtual void vfn_0x08_00785740();
-	virtual void vfn_0x0c_00785740();
-	virtual void vfn_0x10_00785740();
-	virtual void vfn_0x14_00785740();
-	virtual void vfn_0x18_00785740();
-	virtual void vfn_0x1c_00785740();
-	virtual void vfn_0x20_00785740();
-	virtual void vfn_0x24_00785740();
-	virtual void vfn_0x28_00785740();
-	virtual void vfn_0x2c_00785740();
-	virtual void vfn_0x30_00785740();
-	virtual void vfn_0x34_00785740();
-	virtual void vfn_0x38_00785740();
-	virtual void vfn_0x3c_00785740();
-	virtual void vfn_0x40_00785740();
-	virtual void vfn_0x44_00785740();
-	virtual void vfn_0x48_00785740();
-	virtual void vfn_0x4c_00785740();
-	virtual void vfn_0x50_00785740();
-	virtual void vfn_0x54_00785740();
-	virtual void vfn_0x58_00785740();
-	virtual void vfn_0x5c_00785740();
-	virtual void vfn_0x60_00785740();
-	virtual void vfn_0x64_00785740();
-	virtual void vfn_0x68_00785740();
-	virtual void vfn_0x6c_00785740();
-	virtual void vfn_0x70_00785740();
-	virtual void vfn_0x74_00785740();
-	virtual void vfn_0x78_00785740();
-	virtual void vfn_0x7c_00785740();
-	virtual void vfn_0x80_00785740();
-	virtual void GetOccupantPowerProduced(cISC4Occupant* plant, uint32_t& maximum, uint32_t& produced);   // 0x84
-	virtual void vfn_0x88_00785740();
-	virtual void vfn_0x8c_00785740();
-	virtual void vfn_0x90_00785740();
-	virtual void vfn_0x94_00785740();
-	virtual void vfn_0x98_00785740();
-	virtual void vfn_0x9c_00785740();
-	virtual void vfn_0xa0_00785740();
-	virtual void vfn_0xa4_00785740();
-	virtual void vfn_0xa8_00785740();
-	virtual void vfn_0xac_00785740();
-	virtual void vfn_0xb0_00785740();
-	virtual void vfn_0xb4_00785740();
-	virtual void vfn_0xb8_00785740();
-	virtual void vfn_0xbc_00785740();
-	virtual void vfn_0xc0_00785740();
-	virtual bool GetMonthlyPowerGenerationCost(cISC4Occupant* plant, __int64& cost);   // 0xc4
-	virtual bool GetPowerPlantFundingPercentage(cISC4Occupant* plant, SC4Percentage& funding);   // 0xc8
-};
 extern cISC4City* DAT_00b43cec_00785740;
-extern cISC4ResidentialSimulator_00785740* DAT_00b43da4_00785740;
+extern cISC4ResidentialSimulator* DAT_00b43da4_00785740;
 extern cISC4FireProtectionSimulator_00785740* DAT_00b43d78_00785740;
-extern cISC4PowerSimulator_00785740* DAT_00b43da0_00785740;
+extern cISC4PowerSimulator* DAT_00b43da0_00785740;
 extern cISC4PoliceSimulator_00785740* DAT_00b43d98_00785740;
 bool nsGZWinUtils_SetWindowVisible_00785740(cIGZWin* w, uint32_t id, bool visible, bool b);
 bool nsGZWinUtils_SetWindowCaption_00785740(cIGZWin* w, uint32_t id, cIGZString* s);
@@ -254,10 +168,10 @@ void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebui
 	cISC4BudgetSimulator* budgetSim = DAT_00b43cec_00785740->GetBudgetSimulator();
 	cISC4DepartmentBudget* department = budgetSim->GetDepartmentBudget(budgetID);
 	std::list<cRZAutoRefCount<cISCPropertyHolder> > occupants;
-	cISC4ResidentialSimulator_00785740* residentialSim = DAT_00b43da4_00785740;
+	cISC4ResidentialSimulator* residentialSim = DAT_00b43da4_00785740;
 	cISC4PoliceSimulator_00785740* policeSim = DAT_00b43d98_00785740;
 	cISC4FireProtectionSimulator_00785740* fireSim = DAT_00b43d78_00785740;
-	cISC4PowerSimulator_00785740* powerSim = DAT_00b43da0_00785740;
+	cISC4PowerSimulator* powerSim = DAT_00b43da0_00785740;
 	department->GetLocallyFundedItemsByPurpose(occupantType, occupants);
 	occupantCount = occupants.size();
 	int maxRows = std::min<int>(occupantCount, 9);
@@ -291,7 +205,7 @@ void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebui
 			if (occupant)
 			{
 				tQueryData_00785740 info;
-				if (residentialSim->GetSchoolQueryData(occupant, info))
+				if (residentialSim->GetSchoolQueryData(occupant, &info))
 				{
 					uint32_t capacity, staff;
 					residentialSim->EstimateCurrentOccupantCapacity(occupant, capacity, staff);
@@ -333,7 +247,7 @@ void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebui
 			if (occupant)
 			{
 				tQueryData_00785740 info;
-				if (residentialSim->GetHospitalQueryData(occupant, info))
+				if (residentialSim->GetHospitalQueryData(occupant, &info))
 				{
 					uint32_t capacity, staff;
 					residentialSim->EstimateCurrentOccupantCapacity(occupant, capacity, staff);

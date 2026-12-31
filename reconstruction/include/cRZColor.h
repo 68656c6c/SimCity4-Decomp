@@ -1,13 +1,14 @@
 #ifndef SC4_CRZCOLOR_H
 #define SC4_CRZCOLOR_H
-// cRZColor: a packed colour of 4 bytes, 0xAARRGGBB, opaque white unless set (the constructor of cGZWin, 0x0099DA25).
+// cRZColor: a packed colour of 4 bytes, 0xAARRGGBB, opaque black unless set (its constructor, 0x008FE5AC, writes 0xFF000000;
+// the constructors of cGZWinText and cGZWinSpinner pass it to the array constructor). The constructors of cGZWin set their colour to opaque white.
 // A class of its own and not a plain number: cGZWin has SetFillColor(cRZColor) and SetFillColor(uint32_t) side by side,
 // and the constructor of cGZWinBtn (0x009B1D26) writes the four bytes one by one before it passes the colour by value.
 #include "gzcom.h"
 
 struct cRZColor
 {
-	cRZColor() : value(0xFFFFFFFF) {}
+	cRZColor() : value(0xFF000000) {}   // 0x008FE5AC
 	explicit cRZColor(uint32_t packed) : value(packed) {}
 	operator uint32_t() const { return value; }
 	cRZColor &operator=(uint32_t packed) { value = packed; return *this; }

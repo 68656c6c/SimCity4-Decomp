@@ -1,7 +1,7 @@
 // flags: o1
 // cFreshCellPlayer (name not known; class ID 0xBDD9D7A5, interface 0x5DD9D787,
-// vtable 0x00AD48A0, 0x5C bytes): one cell of a cClass3C1CF59E grid (see
-// w3_3c1cf59e.cpp). It plays the cell data (cClass7DD9C9F2) it is given
+// vtable 0x00AD48A0, 0x5C bytes): one cell of a cFreshPlayer grid (see
+// w3_3c1cf59e.cpp). It plays the cell data (cFreshCell) it is given
 // through a sound object at +0x1C, with a volume, a 3-value position, a
 // range and a state (+0x20: 0 idle, 2 started, 3 playing). Its second base
 // (+4, vtable 0x00AD487C, constructor 0x0097996D) holds the virtual
@@ -11,8 +11,8 @@
 #include "gzcom.h"
 #include "cFreshCellPlayer.h"
 
-class cClass3C1CF59E;
-class cClass7DD9C9F2;
+class cFreshPlayer;
+class cFreshCell;
 
 // (only the parts of the owner and the cell data used here)
 struct cBDD9D7A5Owner

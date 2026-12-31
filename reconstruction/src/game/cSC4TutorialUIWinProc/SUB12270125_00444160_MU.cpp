@@ -7,6 +7,7 @@
 #include "cIGZWinGen.h"
 #include "cISC4Simulator.h"
 #include "cISC4App.h"
+#include "cIGZWin.h"
 
 struct cGZWinMessage_00444160
 {
@@ -43,43 +44,13 @@ public:
 	virtual void vfn_0x54_00444160(); virtual void vfn_0x58_00444160(); virtual void vfn_0x5C_00444160(); virtual void vfn_0x60_00444160();
 	virtual void SetText(cRZString *text);   // +0x64
 };
-class cIGZWin;
 class cIGZWinMgr : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0C_00444160(); virtual void vfn_0x10_00444160(); virtual void vfn_0x14_00444160(); virtual void vfn_0x18_00444160(); virtual void vfn_0x1C_00444160(); virtual void vfn_0x20_00444160();
 	virtual bool GZWinMsgPost(uint32_t type, cIGZWin *window, uint32_t data);   // +0x24
 };
-class cIGZWin : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_00444160(); virtual void vfn_0x10_00444160(); virtual void vfn_0x14_00444160();
-	virtual cIGZWinMgr *GetWindowManager();   // +0x18
-	virtual void vfn_0x1C_00444160(); virtual void vfn_0x20_00444160(); virtual void vfn_0x24(); virtual void vfn_0x28_00444160(); virtual void vfn_0x2C_00444160(); virtual void vfn_0x30(); virtual void vfn_0x34_00444160(); virtual void vfn_0x38_00444160(); virtual void vfn_0x3C_00444160();
-	virtual void vfn_0x40(); virtual void vfn_0x44_00444160(); virtual void vfn_0x48_00444160(); virtual void vfn_0x4C_00444160(); virtual void vfn_0x50_00444160(); virtual void vfn_0x54_00444160();
-	virtual void vfn_0x58_00444160(); virtual void vfn_0x5C_00444160(); virtual void vfn_0x60_00444160();
-	virtual void vfn_0x64_00444160();
-	virtual void vfn_0x68_00444160(); virtual void vfn_0x6C_00444160(); virtual void vfn_0x70_00444160(); virtual void vfn_0x74_00444160(); virtual void vfn_0x78_00444160(); virtual void vfn_0x7C_00444160();
-	virtual void vfn_0x80_00444160(); virtual void vfn_0x84_00444160(); virtual void vfn_0x88_00444160();
-	virtual cIGZWin *GetChildWindowFromIDRecursive(uint32_t id);   // +0x8C
-	virtual void vfn_0x90_00444160(); virtual void vfn_0x94_00444160(); virtual void vfn_0x98_00444160(); virtual void vfn_0x9C_00444160(); virtual void vfn_0xA0_00444160(); virtual void vfn_0xA4_00444160();
-	virtual void vfn_0xA8_00444160(); virtual void vfn_0xAC_00444160(); virtual void vfn_0xB0_00444160(); virtual void vfn_0xB4_00444160(); virtual void vfn_0xB8_00444160(); virtual void vfn_0xBC_00444160();
-	virtual void vfn_0xC0_00444160(); virtual void vfn_0xC4_00444160(); virtual void vfn_0xC8_00444160(); virtual void vfn_0xCC_00444160(); virtual void vfn_0xD0_00444160(); virtual void vfn_0xD4_00444160();
-	virtual void vfn_0xD8_00444160(); virtual void vfn_0xDC_00444160(); virtual void vfn_0xE0_00444160(); virtual void vfn_0xE4_00444160(); virtual void vfn_0xE8_00444160(); virtual void vfn_0xEC_00444160();
-	virtual void vfn_0xF0_00444160(); virtual void vfn_0xF4_00444160(); virtual void vfn_0xF8_00444160(); virtual void vfn_0xFC_00444160(); virtual void vfn_0x100_00444160(); virtual void vfn_0x104_00444160();
-	virtual void vfn_0x108_00444160(); virtual void vfn_0x10C_00444160(); virtual void vfn_0x110_00444160(); virtual void vfn_0x114_00444160();
-	virtual void HideWindow();   // +0x118
-	virtual void vfn_0x11C_00444160(); virtual void vfn_0x120_00444160(); virtual void vfn_0x124_00444160(); virtual void vfn_0x128_00444160(); virtual void vfn_0x12C_00444160(); virtual void vfn_0x130_00444160();
-	virtual void vfn_0x134_00444160(); virtual void vfn_0x138_00444160(); virtual void vfn_0x13C_00444160(); virtual void vfn_0x140_00444160(); virtual void vfn_0x144_00444160(); virtual void vfn_0x148_00444160();
-	virtual void vfn_0x14C_00444160(); virtual void vfn_0x150_00444160(); virtual void vfn_0x154_00444160();
-	virtual void SetNotificationTarget(cIGZWin *window);   // +0x158
-	virtual void vfn_0x15C_00444160(); virtual void vfn_0x160_00444160(); virtual void vfn_0x164_00444160(); virtual void vfn_0x168_00444160(); virtual void vfn_0x16C_00444160(); virtual void vfn_0x170_00444160();
-	virtual void vfn_0x174_00444160(); virtual void vfn_0x178_00444160(); virtual void vfn_0x17C_00444160(); virtual void vfn_0x180_00444160(); virtual void vfn_0x184_00444160(); virtual void vfn_0x188_00444160();
-	virtual void vfn_0x18C_00444160(); virtual void vfn_0x190_00444160(); virtual void vfn_0x194_00444160(); virtual void vfn_0x198_00444160(); virtual void vfn_0x19C_00444160(); virtual void vfn_0x1A0_00444160();
-	virtual void vfn_0x1A4_00444160(); virtual void vfn_0x1A8_00444160(); virtual void vfn_0x1AC_00444160(); virtual void vfn_0x1B0_00444160(); virtual void vfn_0x1B4_00444160(); virtual void vfn_0x1B8_00444160();
-	virtual void vfn_0x1BC_00444160(); virtual void vfn_0x1C0_00444160();
-	virtual bool GetParam(uint32_t key, cIGZVariant **variant);   // +0x1C4
-};
+
 
 // handles the sc4:// links of the tutorial texts
 class cSC4HTMLLinkHandler_00444160

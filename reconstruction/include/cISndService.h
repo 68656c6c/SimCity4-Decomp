@@ -3,6 +3,7 @@
 
 #include "gzcom.h"
 
+class cI5B34F0AF;
 class cIGZString;
 class cISnd5B523BA4;
 class cISndChild;
@@ -13,18 +14,18 @@ class cRZCriticalSection;
 
 typedef bool (*tObjectCallback)(cIGZUnknown *, uint32_t, uint32_t);
 
-// the primary interface 0x106077D2: slots 3..50
+// the primary interface 0x106077D2: slots 3..50. The same interface as cIGZSndSys.h, with names of ours
 class cISndService : public cIGZUnknown
 {
 public:
 	virtual cISndListener *GetListenerInterface() = 0;           // +0x0C
 	virtual cISndEnvironment *GetEnvironmentInterface() = 0;     // +0x10
-	virtual bool Svc05(uint32_t id, uint32_t value, uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;
-	virtual bool Svc06(uint32_t id, uint32_t p33, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26) = 0;
+	virtual bool Svc05(uint32_t id, cIGZString *text, uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;
+	virtual bool Svc06(uint32_t id, cIGZUnknown *object, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26) = 0;
 	virtual bool Svc07(uint32_t id, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26) = 0;
-	virtual bool Dispatch(cIGZUnknown *arg) = 0;                 // +0x20
-	virtual bool Svc09(uint32_t id, uint32_t value, uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;
-	virtual bool Svc10(uint32_t id, uint32_t p33, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26) = 0;
+	virtual bool Dispatch(cISnd5B523BA4 *event) = 0;                 // +0x20
+	virtual bool Svc09(uint32_t id, cIGZString *text, uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;
+	virtual bool Svc10(uint32_t id, cIGZUnknown *object, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26) = 0;
 	virtual bool Svc11(uint32_t id, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26) = 0;
 	virtual bool SubmitSound(cISnd5B523BA4 *sound) = 0;          // +0x30
 	virtual bool CreateSound(uint32_t id, uint32_t iid, void **out, uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // +0x34
@@ -44,8 +45,8 @@ public:
 	virtual bool NextConfigName(uint32_t offset, cIGZString *name) = 0;   // +0x6C
 	virtual uint32_t GetVolume() = 0;                            // +0x70
 	virtual bool ApplyVolume(uint32_t unused) = 0;               // +0x74
-	virtual bool AddTarget(cIGZUnknown *target, uint32_t priority) = 0;   // +0x78
-	virtual bool RemoveTarget(cIGZUnknown *target) = 0;          // +0x7C
+	virtual bool AddTarget(cI5B34F0AF *target, uint32_t priority) = 0;   // +0x78
+	virtual bool RemoveTarget(cI5B34F0AF *target) = 0;          // +0x7C
 	virtual bool ForEachTarget(tObjectCallback callback, uint32_t a, uint32_t b) = 0;   // +0x80
 	virtual bool EnableForward() = 0;                            // +0x84
 	virtual bool DisableForward() = 0;                           // +0x88

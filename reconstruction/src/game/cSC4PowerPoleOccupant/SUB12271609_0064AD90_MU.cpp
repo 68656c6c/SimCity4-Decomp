@@ -5,60 +5,33 @@
 #include "gzcom.h"
 #include "cIGZPersistResourceManager.h"
 #include "cGZPersistResourceKey.h"
+#include "cS3DTransform.h"
 
 // Matrix and transform text as in 0x005EE800 (SetRotation as in the matched 0x0061E8A0). The vector constructor leaves its fields unset here:
 // SetModelPosition_0064AD90 (0x0064AC70) of the same class passes such a vector to GetPosition without a store before it.
 // codegen-only: __forceinline on the two constructors and the two SetRotation members, as in the matched 0x0061E8A0; each
 // was compiled as a plain member in this file, and the result is then not exact.
-struct cS3DMatrix3_0064AD90
+__forceinline void SetRotation(cS3DMatrix3 &matrix, float angleX, float angleY, float angleZ)
 {
-	cS3DVector3 rows[3];
-	__forceinline cS3DMatrix3_0064AD90() {}
-	void SetColumn_0064AD90(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-	void SetIdentity()
-	{
-		SetColumn_0064AD90(0, cS3DVector3(1.0f, 0.0f, 0.0f));
-		SetColumn_0064AD90(1, cS3DVector3(0.0f, 1.0f, 0.0f));
-		SetColumn_0064AD90(2, cS3DVector3(0.0f, 0.0f, 1.0f));
-	}
-	__forceinline void SetRotation(float angleX, float angleY, float angleZ)
-	{
-		float cosX = cosf(angleX);
-		float sinX = sinf(angleX);
-		float cosY = cosf(angleY);
-		float sinY = sinf(angleY);
-		float cosZ = cosf(angleZ);
-		float sinZ = sinf(angleZ);
-		float sinYcosX = sinY * cosX;
-		float sinYsinX = sinY * sinX;
-		rows[0].Set(cosZ * cosY, -(sinZ * cosY), sinY);
-		rows[1].Set(sinYsinX * cosZ + sinZ * cosX, cosZ * cosX - sinYsinX * sinZ, -(cosY * sinX));
-		rows[2].Set(sinZ * sinX - sinYcosX * cosZ, sinYcosX * sinZ + cosZ * sinX, cosY * cosX);
-	}
-};
-struct cS3DTransform_0064AD90
-{
-	uint8_t changeCount;
-	uint8_t changeFlags;                                    // +0x01: 1 position, 4 rotation
-	cS3DMatrix3_0064AD90 rotation;                                   // +0x04
-	cS3DVector3 position;                                   // +0x28
-	float scale;                                            // +0x34
+	float cosX = cosf(angleX);
+	float sinX = sinf(angleX);
+	float cosY = cosf(angleY);
+	float sinY = sinf(angleY);
+	float cosZ = cosf(angleZ);
+	float sinZ = sinf(angleZ);
+	float sinYcosX = sinY * cosX;
+	float sinYsinX = sinY * sinX;
+	matrix.rows[0].Set(cosZ * cosY, -(sinZ * cosY), sinY);
+	matrix.rows[1].Set(sinYsinX * cosZ + sinZ * cosX, cosZ * cosX - sinYsinX * sinZ, -(cosY * sinX));
+	matrix.rows[2].Set(sinZ * sinX - sinYcosX * cosZ, sinYcosX * sinZ + cosZ * sinX, cosY * cosX);
+}
 
-	__forceinline cS3DTransform_0064AD90()
-	{
-		rotation.SetIdentity();
-		scale = 1.0f;
-		position.Set(0.0f, 0.0f, 0.0f);
-		changeFlags = 0;
-		changeCount = 0;
-	}
-	__forceinline void SetRotation(float angleX, float angleY, float angleZ)
-	{
-		rotation.SetRotation(angleX, angleY, angleZ);
-		changeFlags |= 4;
-		++changeCount;
-	}
-};
+__forceinline void SetRotation(cS3DTransform &transform, float angleX, float angleY, float angleZ)
+{
+	SetRotation(transform.rotation, angleX, angleY, angleZ);
+	transform.changeFlags |= cS3DTransform::kRotated;
+	++transform.changeCount;
+}
 
 class cISC4Occupant_0064AD90;
 class cISC43DModel_0064AD90 : public cIGZUnknown
@@ -67,8 +40,8 @@ public:
 	virtual void vfn_0x0c_0064AD90();
 	virtual void SetOccupant(cISC4Occupant_0064AD90 *occupant);                      // +0x10
 	virtual void vfn_0x14_0064AD90(); virtual void vfn_0x18_0064AD90(); virtual void vfn_0x1c_0064AD90(); virtual void vfn_0x20_0064AD90();
-	virtual void GetTransform(cS3DTransform_0064AD90 *transform);                    // +0x24
-	virtual void SetTransform(const cS3DTransform_0064AD90 *transform);              // +0x28
+	virtual void GetTransform(cS3DTransform *transform);                    // +0x24
+	virtual void SetTransform(const cS3DTransform *transform);              // +0x28
 };
 
 class cISC4ModelResource_0064AD90 : public cIGZUnknown
@@ -159,9 +132,9 @@ bool cSC4PowerPoleOccupant_0064AD90::LoadModel()
 					SetModelPosition_0064AD90();
 					model->SetOccupant(&occupantBase);
 					SC4ViewUtilities_0064AD90 *view = gView_00B43DD8_0064AD90;
-					cS3DTransform_0064AD90 transform;
+					cS3DTransform transform;
 					model->GetTransform(&transform);
-					transform.SetRotation(0.0f, -view->yaw, 0.0f);
+					SetRotation(transform, 0.0f, -view->yaw, 0.0f);
 					model->SetTransform(&transform);
 				}
 				resource->Release();

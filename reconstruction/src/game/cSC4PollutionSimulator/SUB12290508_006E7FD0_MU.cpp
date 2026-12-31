@@ -10,24 +10,16 @@
 #include "cISC4ZoneManager.h"
 #include "cISC4OrdinanceSimulator.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4Occupant.h"
 
-class cISCPropertyHolder_006E7FD0;
-class cISCProperty_006E7FD0;
+class cISCPropertyHolder;
+class cISCProperty;
 
 // 0x005FD480: reads a uint32 property
-bool GetPropertyValue_006E7FD0(cISCPropertyHolder_006E7FD0 *holder, uint32_t propertyID, uint32_t &value);
+bool GetPropertyValue_006E7FD0(cISCPropertyHolder *holder, uint32_t propertyID, uint32_t &value);
 
-class cISC4Occupant_006E7FD0
-{
-public:
-	virtual void vfn_0x00();
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISCPropertyHolder_006E7FD0 *AsPropertyHolder();   // +0x18
-};
 typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborDeal> > > NeighborDealList_006E7FD0;
-typedef std::list<cISC4Occupant_006E7FD0 *> OccupantList_006E7FD0;
+typedef std::list<cISC4Occupant *> OccupantList_006E7FD0;
 
 class cISC4ByteGrid_006E7FD0
 {
@@ -114,7 +106,7 @@ public:
 	virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4();
 	virtual void vfn_0xB8(); virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4();
 	virtual void vfn_0xC8(); virtual void vfn_0xCC(); virtual void vfn_0xD0();
-	virtual bool GetCurrentCapacity(uint32_t type, cISC4Occupant_006E7FD0 *occupant, uint32_t &capacity);   // +0xD4
+	virtual bool GetCurrentCapacity(uint32_t type, cISC4Occupant *occupant, uint32_t &capacity);   // +0xD4
 };
 
 class cSC4PollutionSimulator_006E7FD0 : public cISC4PollutionSimulator_006E7FD0
@@ -184,7 +176,7 @@ void cSC4PollutionSimulator_006E7FD0::DoDailySimulation()
 	OccupantList_006E7FD0::iterator plant = mWaterPlants.begin(), lastPlant = mWaterPlants.end();
 	for (; plant != lastPlant; ++plant, ++waterPlantCount)
 	{
-		cISC4Occupant_006E7FD0 *occupant = *plant;
+		cISC4Occupant *occupant = *plant;
 		uint32_t capacity, used = 0;
 		if (GetCurrentCapacity(0xc8ebd131, occupant, capacity) && GetPropertyValue_006E7FD0(occupant->AsPropertyHolder(), 0x28ecf510, used))
 			waterCapacity += capacity >= used ? capacity - used : 0;
@@ -200,7 +192,7 @@ void cSC4PollutionSimulator_006E7FD0::DoDailySimulation()
 		uint32_t total;
 		if (GetCurrentCapacity(0xa8ebcf0c, *plant, total))
 			mIncineratorCapacity += total;
-		cISC4Occupant_006E7FD0 *occupant = *plant;
+		cISC4Occupant *occupant = *plant;
 		uint32_t capacity, used = 0;
 		if (GetCurrentCapacity(0xa8ebcf0c, occupant, capacity) && GetPropertyValue_006E7FD0(occupant->AsPropertyHolder(), 0xe8ecf641, used))
 			incineratorCapacity += capacity >= used ? capacity - used : 0;
@@ -216,7 +208,7 @@ void cSC4PollutionSimulator_006E7FD0::DoDailySimulation()
 		uint32_t total;
 		if (GetCurrentCapacity(0x48ebd0b1, *plant, total))
 			mEnergyCapacity += total;
-		cISC4Occupant_006E7FD0 *occupant = *plant;
+		cISC4Occupant *occupant = *plant;
 		uint32_t capacity, used = 0;
 		if (GetCurrentCapacity(0x48ebd0b1, occupant, capacity) && GetPropertyValue_006E7FD0(occupant->AsPropertyHolder(), 0x88ecf76c, used))
 			energyCapacity += capacity >= used ? capacity - used : 0;

@@ -485,7 +485,7 @@ bool cGZWinGrid_009A6FD7::Method9A6FD7(bool vertical, bool horizontal)
 				else
 					scrollBarV->SetImage(&scrollAreaV, scrollImageV, 0);
 			}
-			cIGZWin *focused = GetFocusWindow();
+			cIGZWin *focused = GetFocus();
 			ChildAdd(scrollBarV->AsIGZWin());
 			FocusWindow(focused);
 		}
@@ -505,7 +505,7 @@ bool cGZWinGrid_009A6FD7::Method9A6FD7(bool vertical, bool horizontal)
 				else
 					scrollBarH->SetImage(&scrollAreaH, scrollImageH, 0);
 			}
-			cIGZWin *focused = GetFocusWindow();
+			cIGZWin *focused = GetFocus();
 			ChildAdd(scrollBarH->AsIGZWin());
 			FocusWindow(focused);
 		}

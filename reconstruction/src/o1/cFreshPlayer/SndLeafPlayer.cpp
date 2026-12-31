@@ -1,5 +1,5 @@
 // flags: o1
-// cClass3C1CF59E (name not known; class ID 0x3C1CF59E, created by director
+// cFreshPlayer (name from the Mac build; class ID 0x3C1CF59E, created by director
 // 0xFD53FF17 and by cClassBDDA72DD::LoadChild, 0x4144 bytes, constructor
 // 0x009489AE): the leaf implementation of interface 0xDC1CF595 (vtable
 // 0x00AD4B48, 37 interface slots and 28 of its own) that cClassBDDA72DD
@@ -8,7 +8,7 @@
 // (0..0x400) with a fader thread object, and the same 3x3 grid settings as
 // cClassBDDA72DD. Its +4 interface (vtable 0x00AD4B34) is the tick target it
 // registers with the 0x23CECBA0 service while started. A static critical
-// section (0x00B634AC) guards most methods. All names below are inferred.
+// section (0x00B634AC) guards most methods. The member names below are inferred unless a remark says otherwise.
 #include <string.h>
 #include <stdlib.h>
 #include <list>
@@ -23,114 +23,24 @@
 #include "cIGZPersistDBSegment.h"
 #include "cIGZPersistDBSerialRecord.h"
 #include "cIGZPersistResourceManager.h"
-#include "cIBDDA72DDTarget.h"
+#include "cI5B34F0AF.h"
 #include "cFreshScore.h"
 #include "cBDDA72DDPos.h"
 #include "cIBDDA72DDCell.h"
 #include "cBDDA72DDCellSide.h"
 #include "cBDDA72DDCellObj.h"
 #include "cGZPersistResourceKey.h"
+#include "cISndService.h"
+#include "cIDC1CF595.h"
+#include "cFreshPlayer.h"
 
 #pragma intrinsic(memset)
 
 class cIDC1CF595;
 
-class cIService913C9E : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void Unused20() = 0;
-	virtual void Unused21() = 0;
-	virtual void Unused22() = 0;
-	virtual void Unused23() = 0;
-	virtual void Unused24() = 0;
-	virtual void Unused25() = 0;
-	virtual void Unused26() = 0;
-	virtual void Unused27() = 0;
-	virtual void Unused28() = 0;
-	virtual void Unused29() = 0;
-	virtual bool AddTarget(cIGZUnknown *target, uint32_t priority) = 0;   // +0x78
-	virtual bool RemoveTarget(cIGZUnknown *target) = 0;                   // +0x7C
-};
+cISndService *GetService913C9E();  // 0x00913C9E (the cached 0x23CECBA0 service)
 
-cIService913C9E *GetService913C9E();  // 0x00913C9E (the cached 0x23CECBA0 service)
-
-template <class T> class cRZAutoRefCountW3
-{
-public:
-	cRZAutoRefCountW3() : p(0) {}
-	~cRZAutoRefCountW3()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCountW3 &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	T *p;
-};
-
-class cClass3C1CF59E;
-typedef void (*FaderCallback)(cClass3C1CF59E *owner);
-
-// the fade thread object (constructor 0x00932C23, 0x28 bytes, vtable 0x00AD1F14)
-class cBDDA72DDFader
-{
-public:
-	cBDDA72DDFader();
-	virtual ~cBDDA72DDFader();
-	virtual void SetInterval(uint32_t ms);
-	virtual void Unused02();
-	virtual void Unused03();
-	virtual void Unused04();
-	virtual void Start(int32_t steps, uint32_t);
-	virtual void Unused06();
-	virtual void Stop();
-	virtual void Unused08();
-	virtual void Unused09();
-	virtual void SetCallback(FaderCallback callback, cClass3C1CF59E *owner);
-private:
-	uint8_t data[0x24];
-};
-
-// one entry of the data record's grid
-struct cBDDA72DDCellData
-{
-	uint8_t pad[0x40];
-	int32_t chance;         // +0x40
-	uint8_t pad44[0x18];
-	int32_t type;           // +0x5C
-	uint32_t pad60;
-	std::list<cBDDA72DDPos> linked;   // +0x64
-};
+class cFreshPlayer;
 
 extern int32_t gBDDA72DDChanceTable[21];   // 0x00B16F30
 
@@ -172,186 +82,8 @@ private:
 	cIGZPersistResourceManager *p;
 };
 
-class cIDC1CF595 : public cIGZUnknown
-{
-public:
-	virtual bool LoadFromId(const cGZPersistResourceKey &key) = 0;
-	virtual bool Init() = 0;
-	virtual bool Load(const cIGZString &path, uint32_t key) = 0;
-	virtual cFreshScore *GetData(uint32_t key) = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool Start() = 0;
-	virtual bool IsStarted() = 0;
-	virtual bool Stop() = 0;
-	virtual bool SetVolume(uint32_t volume) = 0;
-	virtual bool FadeTo(uint32_t time, int32_t volume, bool stopAfter) = 0;
-	virtual bool SetX(uint32_t x) = 0;
-	virtual bool SetY(uint32_t y) = 0;
-	virtual bool SetValue34(uint32_t value) = 0;
-	virtual bool SetValue4088(uint32_t value) = 0;
-	virtual bool SetValue24(uint32_t value) = 0;
-	virtual uint32_t GetX() = 0;
-	virtual uint32_t GetY() = 0;
-	virtual uint32_t GetValue34() = 0;
-	virtual bool SetFlag21(bool flag) = 0;
-	virtual int32_t GetFirstColumn() = 0;
-	virtual int32_t GetLastColumn() = 0;
-	virtual int32_t GetFirstRow() = 0;
-	virtual int32_t GetLastRow() = 0;
-	virtual cBDDA72DDCellObj *GetCell(int32_t x, int32_t y, uint32_t) = 0;
-	virtual bool SetSeed(uint32_t seed) = 0;
-	virtual bool SetFlag40BC(bool flag) = 0;
-	virtual bool SetValues40A4(int32_t a, int32_t b) = 0;
-	virtual bool SetMode40B4(uint32_t mode) = 0;
-	virtual bool SetMode40B8(uint32_t mode) = 0;
-	virtual bool SetGridFlag(uint32_t row, uint32_t col, bool flag) = 0;
-	virtual bool SetGridValues(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c) = 0;
-	virtual void SetTriple(const cGZPersistResourceKey &value) = 0;
-	virtual const cGZPersistResourceKey &GetTriple() = 0;
-	virtual void SetObject4140(cIGZUnknown *object) = 0;
-};
-
-class cClass3C1CF59E : public cIDC1CF595, public cIBDDA72DDTarget
-{
-public:
-	cClass3C1CF59E();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool LoadFromId(const cGZPersistResourceKey &key);
-	virtual bool Init();
-	virtual bool Load(const cIGZString &path, uint32_t key);
-	virtual cFreshScore *GetData(uint32_t key);
-	virtual bool Shutdown();
-	virtual bool Start();
-	virtual bool IsStarted();
-	virtual bool Stop();
-	virtual bool SetVolume(uint32_t volume);
-	virtual bool FadeTo(uint32_t time, int32_t volume, bool stopAfter);
-	virtual bool SetX(uint32_t x);
-	virtual bool SetY(uint32_t y);
-	virtual bool SetValue34(uint32_t value);
-	virtual bool SetValue4088(uint32_t value);
-	virtual bool SetValue24(uint32_t value);
-	virtual uint32_t GetX();
-	virtual uint32_t GetY();
-	virtual uint32_t GetValue34();
-	virtual bool SetFlag21(bool flag);
-	virtual int32_t GetFirstColumn();
-	virtual int32_t GetLastColumn();
-	virtual int32_t GetFirstRow();
-	virtual int32_t GetLastRow();
-	virtual cBDDA72DDCellObj *GetCell(int32_t x, int32_t y, uint32_t);
-	virtual bool SetSeed(uint32_t seed);
-	virtual bool SetFlag40BC(bool flag);
-	virtual bool SetValues40A4(int32_t a, int32_t b);
-	virtual bool SetMode40B4(uint32_t mode);
-	virtual bool SetMode40B8(uint32_t mode);
-	virtual bool SetGridFlag(uint32_t row, uint32_t col, bool flag);
-	virtual bool SetGridValues(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c);
-	virtual void SetTriple(const cGZPersistResourceKey &value);
-	virtual const cGZPersistResourceKey &GetTriple();
-	virtual void SetObject4140(cIGZUnknown *object);
-
-	virtual void OnTick(uint32_t);
-
-	// introduced here (slots 37-64)
-	virtual ~cClass3C1CF59E();
-	virtual bool LoadPath(const cIGZString &path);
-	virtual bool LoadFile(const cRZString &directory, const cRZString &name);
-	virtual bool SetDataAndName(cFreshScore *data, const cRZString &name);
-	virtual bool StartWithVolume(uint32_t volume);
-	virtual void StopFade();
-	virtual bool SetVolumeUnlocked(uint32_t volume);
-	virtual bool Unknown44(uint32_t);
-	virtual uint32_t GetValue30();
-	virtual bool GetName(cRZString &name);
-	virtual bool SetRadius(uint32_t x, uint32_t y);
-	virtual bool GetRadius(uint32_t &x, uint32_t &y);
-	virtual void SetValue408C(uint32_t value);
-	virtual void SetFlag4090(bool flag);
-	virtual void SetValues6C(uint32_t a, uint32_t b);
-	virtual bool IsInRange(int32_t x, int32_t y);
-	virtual bool StopUnlocked();
-	virtual bool FindBestCell(int32_t &outX, int32_t &outY, int32_t type);
-	virtual bool PickFreeCell(int32_t &outX, int32_t &outY);
-	virtual void StopCell(int32_t x, int32_t y);
-	virtual bool StartCell(int32_t x, int32_t y);
-	virtual int32_t RateCell(int32_t cellX, int32_t cellY, int32_t type);
-	virtual int32_t CountPlaying();
-	virtual int32_t CountFlagged();
-	virtual int32_t CountChecked();
-	virtual bool Recount();
-	virtual int32_t Unknown63();
-	virtual int32_t Unknown64();
-
-	static void FadeCallback(cClass3C1CF59E *owner);   // 0x00948321
-
-protected:
-	int32_t FadeTime(int32_t value);        // 0x009475FB
-	void FadeStep();                        // 0x0094761C
-	void UpdateCounts();                    // 0x009476C3
-	bool CanStart(cBDDA72DDCellObj *cell);  // 0x00947AD9
-
-	static cRZCriticalSection sLock;        // 0x00B634AC
-
-	bool loaded;                            // +0x08
-	int32_t refCount;                       // +0x0C
-	cRZRandom *random;                      // +0x10
-	uint32_t volume;                        // +0x14
-	cRZTimer *timer;                        // +0x18
-	cFreshScore *data;                   // +0x1C
-	bool started;                           // +0x20
-	bool flag21;                            // +0x21
-	uint32_t value24;                       // +0x24
-	int32_t y;                              // +0x28
-	int32_t x;                              // +0x2C
-	uint32_t value30;                       // +0x30
-	uint32_t value34;                       // +0x34
-	int32_t cellCount;                      // +0x38
-	int32_t value3C;                        // +0x3C
-	int32_t value40;                        // +0x40
-	int32_t value44;                        // +0x44
-	uint32_t value48;                       // +0x48
-	uint32_t value4C;                       // +0x4C
-	int32_t typeCount;                      // +0x50
-	int32_t radiusY;                        // +0x54
-	int32_t radiusX;                        // +0x58
-	int32_t value5C;                        // +0x5C
-	int32_t value60;                        // +0x60
-	int32_t value64;                        // +0x64
-	int32_t value68;                        // +0x68
-	uint32_t value6C;                       // +0x6C
-	uint32_t value70;                       // +0x70
-	cBDDA72DDCellObj *cells[64][64];        // +0x74
-	cRZString name;                         // +0x4074
-	int32_t value4088;                      // +0x4088
-	uint32_t value408C;                     // +0x408C
-	bool flag4090;                          // +0x4090
-	bool fading;                            // +0x4091
-	cBDDA72DDFader *fader;                  // +0x4094
-	int32_t fadeStep;                       // +0x4098
-	int32_t fadeTarget;                     // +0x409C
-	bool stopAfterFade;                     // +0x40A0
-	int32_t value40A4;                      // +0x40A4
-	int32_t value40A8;                      // +0x40A8
-	uint32_t lastRow;                       // +0x40AC
-	uint32_t lastColumn;                    // +0x40B0
-	uint32_t mode40B4;                      // +0x40B4
-	uint32_t mode40B8;                      // +0x40B8
-	bool flag40BC;                          // +0x40BC
-	bool gridFlags[3][3];                   // +0x40BD
-	int32_t gridA[3][3];                    // +0x40C8
-	int32_t gridB[3][3];                    // +0x40EC
-	int32_t gridC[3][3];                    // +0x4110
-	cGZPersistResourceKey triple;                 // +0x4134
-	cRZAutoRefCountW3<cIGZUnknown> object4140;   // +0x4140
-};
-
 #pragma code_seg(".text$009489AE")
-cClass3C1CF59E::cClass3C1CF59E()
+cFreshPlayer::cFreshPlayer()
 	: loaded(false), refCount(0), random(0), volume(0x400), timer(0), data(0),
 	  started(false), flag21(false), value24(0), y(1), x(1), value30(1), value34(1),
 	  cellCount(0xF), value3C(0), value40(1), value44(0), value48(0), value4C(4),
@@ -383,7 +115,7 @@ cClass3C1CF59E::cClass3C1CF59E()
 }
 
 #pragma code_seg(".text$00948C54")
-cClass3C1CF59E::~cClass3C1CF59E()
+cFreshPlayer::~cFreshPlayer()
 {
 	if (random)
 	{
@@ -394,7 +126,7 @@ cClass3C1CF59E::~cClass3C1CF59E()
 }
 
 #pragma code_seg(".text$00946FE6")
-bool cClass3C1CF59E::QueryInterface(uint32_t iid, void **outPtr)
+bool cFreshPlayer::QueryInterface(uint32_t iid, void **outPtr)
 {
 	if (iid != 0xDC1CF595)
 		return false;
@@ -404,7 +136,7 @@ bool cClass3C1CF59E::QueryInterface(uint32_t iid, void **outPtr)
 }
 
 #pragma code_seg(".text$00947004")
-uint32_t cClass3C1CF59E::Release()
+uint32_t cFreshPlayer::Release()
 {
 	if (refCount == 1)
 	{
@@ -415,7 +147,7 @@ uint32_t cClass3C1CF59E::Release()
 }
 
 #pragma code_seg(".text$0094701E")
-bool cClass3C1CF59E::Init()
+bool cFreshPlayer::Init()
 {
 	cRZCriticalSectionHolder lock(sLock);
 	if (loaded)
@@ -460,21 +192,21 @@ bool cClass3C1CF59E::Init()
 }
 
 #pragma code_seg(".text$00947150")
-bool cClass3C1CF59E::StartWithVolume(uint32_t newVolume)
+bool cFreshPlayer::StartWithVolume(uint32_t newVolume)
 {
 	SetVolume(newVolume);
 	return Start();
 }
 
 #pragma code_seg(".text$00947167")
-bool cClass3C1CF59E::Stop()
+bool cFreshPlayer::Stop()
 {
 	cRZCriticalSectionHolder lock(sLock);
 	return StopUnlocked();
 }
 
 #pragma code_seg(".text$00947197")
-void cClass3C1CF59E::StopFade()
+void cFreshPlayer::StopFade()
 {
 	if (fading)
 	{
@@ -489,7 +221,7 @@ void cClass3C1CF59E::StopFade()
 }
 
 #pragma code_seg(".text$009471EE")
-bool cClass3C1CF59E::IsInRange(int32_t cellX, int32_t cellY)
+bool cFreshPlayer::IsInRange(int32_t cellX, int32_t cellY)
 {
 	bool result;
 	if (abs(cellX - x) > radiusX)
@@ -500,7 +232,7 @@ bool cClass3C1CF59E::IsInRange(int32_t cellX, int32_t cellY)
 }
 
 #pragma code_seg(".text$00947519")
-void cClass3C1CF59E::StopCell(int32_t cellX, int32_t cellY)
+void cFreshPlayer::StopCell(int32_t cellX, int32_t cellY)
 {
 	value5C = cellX;
 	value60 = cellY;
@@ -512,14 +244,14 @@ void cClass3C1CF59E::StopCell(int32_t cellX, int32_t cellY)
 }
 
 #pragma code_seg(".text$00947559")
-bool cClass3C1CF59E::SetVolume(uint32_t newVolume)
+bool cFreshPlayer::SetVolume(uint32_t newVolume)
 {
 	cRZCriticalSectionHolder lock(sLock);
 	return SetVolumeUnlocked(newVolume);
 }
 
 #pragma code_seg(".text$0094758E")
-bool cClass3C1CF59E::SetVolumeUnlocked(uint32_t newVolume)
+bool cFreshPlayer::SetVolumeUnlocked(uint32_t newVolume)
 {
 	if (loaded)
 	{
@@ -538,7 +270,7 @@ bool cClass3C1CF59E::SetVolumeUnlocked(uint32_t newVolume)
 }
 
 #pragma code_seg(".text$009475FB")
-int32_t cClass3C1CF59E::FadeTime(int32_t value)
+int32_t cFreshPlayer::FadeTime(int32_t value)
 {
 	if (value24 == 0)
 		return -1;
@@ -546,7 +278,7 @@ int32_t cClass3C1CF59E::FadeTime(int32_t value)
 }
 
 #pragma code_seg(".text$0094761C")
-void cClass3C1CF59E::FadeStep()
+void cFreshPlayer::FadeStep()
 {
 	if (sLock.IsLocked())
 		return;
@@ -571,7 +303,7 @@ void cClass3C1CF59E::FadeStep()
 }
 
 #pragma code_seg(".text$009476C3")
-void cClass3C1CF59E::UpdateCounts()
+void cFreshPlayer::UpdateCounts()
 {
 	cellCount = 0;
 	typeCount = 0;
@@ -600,7 +332,7 @@ void cClass3C1CF59E::UpdateCounts()
 }
 
 #pragma code_seg(".text$0094776D")
-bool cClass3C1CF59E::SetValue34(uint32_t value)
+bool cFreshPlayer::SetValue34(uint32_t value)
 {
 	if (loaded)
 		value34 = value;
@@ -608,7 +340,7 @@ bool cClass3C1CF59E::SetValue34(uint32_t value)
 }
 
 #pragma code_seg(".text$0094777F")
-bool cClass3C1CF59E::SetValue4088(uint32_t value)
+bool cFreshPlayer::SetValue4088(uint32_t value)
 {
 	if (loaded)
 		value4088 = value;
@@ -616,7 +348,7 @@ bool cClass3C1CF59E::SetValue4088(uint32_t value)
 }
 
 #pragma code_seg(".text$00947794")
-bool cClass3C1CF59E::SetFlag21(bool flag)
+bool cFreshPlayer::SetFlag21(bool flag)
 {
 	if (loaded)
 		flag21 = flag;
@@ -624,7 +356,7 @@ bool cClass3C1CF59E::SetFlag21(bool flag)
 }
 
 #pragma code_seg(".text$009477A6")
-int32_t cClass3C1CF59E::CountPlaying()
+int32_t cFreshPlayer::CountPlaying()
 {
 	int32_t count = 0;
 	for (int32_t i = 0; i < data->width; i++)
@@ -639,7 +371,7 @@ int32_t cClass3C1CF59E::CountPlaying()
 }
 
 #pragma code_seg(".text$0094780D")
-int32_t cClass3C1CF59E::CountFlagged()
+int32_t cFreshPlayer::CountFlagged()
 {
 	int32_t count = 0;
 	for (int32_t i = 0; i < data->width; i++)
@@ -654,7 +386,7 @@ int32_t cClass3C1CF59E::CountFlagged()
 }
 
 #pragma code_seg(".text$00947858")
-int32_t cClass3C1CF59E::CountChecked()
+int32_t cFreshPlayer::CountChecked()
 {
 	int32_t count = 0;
 	for (int32_t i = 0; i < data->width; i++)
@@ -669,7 +401,7 @@ int32_t cClass3C1CF59E::CountChecked()
 }
 
 #pragma code_seg(".text$009478BF")
-bool cClass3C1CF59E::Recount()
+bool cFreshPlayer::Recount()
 {
 	if (loaded)
 	{
@@ -682,7 +414,7 @@ bool cClass3C1CF59E::Recount()
 }
 
 #pragma code_seg(".text$009478EA")
-bool cClass3C1CF59E::SetRadius(uint32_t newX, uint32_t newY)
+bool cFreshPlayer::SetRadius(uint32_t newX, uint32_t newY)
 {
 	radiusX = newX;
 	radiusY = newY;
@@ -690,7 +422,7 @@ bool cClass3C1CF59E::SetRadius(uint32_t newX, uint32_t newY)
 }
 
 #pragma code_seg(".text$009478FD")
-bool cClass3C1CF59E::GetRadius(uint32_t &outX, uint32_t &outY)
+bool cFreshPlayer::GetRadius(uint32_t &outX, uint32_t &outY)
 {
 	outX = radiusX;
 	outY = radiusY;
@@ -698,14 +430,14 @@ bool cClass3C1CF59E::GetRadius(uint32_t &outX, uint32_t &outY)
 }
 
 #pragma code_seg(".text$00947914")
-void cClass3C1CF59E::SetValues6C(uint32_t a, uint32_t b)
+void cFreshPlayer::SetValues6C(uint32_t a, uint32_t b)
 {
 	value6C = a;
 	value70 = b;
 }
 
 #pragma code_seg(".text$00947925")
-int32_t cClass3C1CF59E::Unknown63()
+int32_t cFreshPlayer::Unknown63()
 {
 	int32_t result = value4088 * data->value10 / 100;
 	int32_t height = data->height - 1;
@@ -722,13 +454,13 @@ int32_t cClass3C1CF59E::Unknown63()
 }
 
 #pragma code_seg(".text$00947982")
-int32_t cClass3C1CF59E::Unknown64()
+int32_t cFreshPlayer::Unknown64()
 {
 	return data->value14 * value4088 / 100;
 }
 
 #pragma code_seg(".text$00947996")
-int32_t cClass3C1CF59E::GetFirstColumn()
+int32_t cFreshPlayer::GetFirstColumn()
 {
 	int32_t first = x - radiusX;
 	if (first < 0)
@@ -737,7 +469,7 @@ int32_t cClass3C1CF59E::GetFirstColumn()
 }
 
 #pragma code_seg(".text$009479A1")
-int32_t cClass3C1CF59E::GetLastColumn()
+int32_t cFreshPlayer::GetLastColumn()
 {
 	int32_t last = radiusX + x;
 	if (last >= data->width)
@@ -746,7 +478,7 @@ int32_t cClass3C1CF59E::GetLastColumn()
 }
 
 #pragma code_seg(".text$009479B5")
-int32_t cClass3C1CF59E::GetFirstRow()
+int32_t cFreshPlayer::GetFirstRow()
 {
 	int32_t first = y - radiusY;
 	if (first < 0)
@@ -755,7 +487,7 @@ int32_t cClass3C1CF59E::GetFirstRow()
 }
 
 #pragma code_seg(".text$009479C0")
-int32_t cClass3C1CF59E::GetLastRow()
+int32_t cFreshPlayer::GetLastRow()
 {
 	int32_t last = radiusY + y;
 	if (last >= data->height)
@@ -764,7 +496,7 @@ int32_t cClass3C1CF59E::GetLastRow()
 }
 
 #pragma code_seg(".text$009479D4")
-bool cClass3C1CF59E::SetSeed(uint32_t seed)
+bool cFreshPlayer::SetSeed(uint32_t seed)
 {
 	random->Seed(seed);
 	value3C = 0;
@@ -786,7 +518,7 @@ bool cClass3C1CF59E::SetSeed(uint32_t seed)
 }
 
 #pragma code_seg(".text$00947A2A")
-bool cClass3C1CF59E::SetGridFlag(uint32_t row, uint32_t col, bool flag)
+bool cFreshPlayer::SetGridFlag(uint32_t row, uint32_t col, bool flag)
 {
 	if (row < 3 && col < 3)
 	{
@@ -797,7 +529,7 @@ bool cClass3C1CF59E::SetGridFlag(uint32_t row, uint32_t col, bool flag)
 }
 
 #pragma code_seg(".text$00947A55")
-bool cClass3C1CF59E::SetGridValues(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c)
+bool cFreshPlayer::SetGridValues(uint32_t row, uint32_t col, int32_t a, int32_t b, int32_t c)
 {
 	if (row < 3 && col < 3)
 	{
@@ -810,7 +542,7 @@ bool cClass3C1CF59E::SetGridValues(uint32_t row, uint32_t col, int32_t a, int32_
 }
 
 #pragma code_seg(".text$00947AA9")
-bool cClass3C1CF59E::SetMode40B4(uint32_t mode)
+bool cFreshPlayer::SetMode40B4(uint32_t mode)
 {
 	if (mode >= 3)
 		return false;
@@ -819,7 +551,7 @@ bool cClass3C1CF59E::SetMode40B4(uint32_t mode)
 }
 
 #pragma code_seg(".text$00947AC1")
-bool cClass3C1CF59E::SetMode40B8(uint32_t mode)
+bool cFreshPlayer::SetMode40B8(uint32_t mode)
 {
 	if (mode >= 3)
 		return false;
@@ -828,7 +560,7 @@ bool cClass3C1CF59E::SetMode40B8(uint32_t mode)
 }
 
 #pragma code_seg(".text$00947D28")
-bool cClass3C1CF59E::Shutdown()
+bool cFreshPlayer::Shutdown()
 {
 	StopFade();
 	cRZCriticalSectionHolder lock(sLock);
@@ -859,7 +591,7 @@ bool cClass3C1CF59E::Shutdown()
 }
 
 #pragma code_seg(".text$00947DB8")
-bool cClass3C1CF59E::Start()
+bool cFreshPlayer::Start()
 {
 	cRZCriticalSectionHolder lock(sLock);
 	if (loaded)
@@ -882,19 +614,19 @@ bool cClass3C1CF59E::Start()
 			SetX(data->y);
 			started = true;
 			if (GetService913C9E())
-				GetService913C9E()->AddTarget(static_cast<cIBDDA72DDTarget *>(this), 0xFA);
+				GetService913C9E()->AddTarget(static_cast<cI5B34F0AF *>(this), 0xFA);
 		}
 	}
 	return true;
 }
 
 #pragma code_seg(".text$00947E90")
-bool cClass3C1CF59E::StopUnlocked()
+bool cFreshPlayer::StopUnlocked()
 {
 	if (loaded && started)
 	{
 		if (GetService913C9E())
-			GetService913C9E()->RemoveTarget(static_cast<cIBDDA72DDTarget *>(this));
+			GetService913C9E()->RemoveTarget(static_cast<cI5B34F0AF *>(this));
 		StopFade();
 		if (timer)
 		{
@@ -916,7 +648,7 @@ bool cClass3C1CF59E::StopUnlocked()
 }
 
 #pragma code_seg(".text$009482C5")
-bool cClass3C1CF59E::StartCell(int32_t cellX, int32_t cellY)
+bool cFreshPlayer::StartCell(int32_t cellX, int32_t cellY)
 {
 	if (cells[cellX][cellY]->IsPlaying())
 		StopCell(cellX, cellY);
@@ -933,13 +665,13 @@ bool cClass3C1CF59E::StartCell(int32_t cellX, int32_t cellY)
 }
 
 #pragma code_seg(".text$00948321")
-void cClass3C1CF59E::FadeCallback(cClass3C1CF59E *owner)
+void cFreshPlayer::FadeCallback(void *owner)
 {
-	owner->FadeStep();
+	static_cast<cFreshPlayer *>(owner)->FadeStep();
 }
 
 #pragma code_seg(".text$0094832A")
-bool cClass3C1CF59E::FadeTo(uint32_t time, int32_t newVolume, bool stopAfter)
+bool cFreshPlayer::FadeTo(uint32_t time, int32_t newVolume, bool stopAfter)
 {
 	cRZCriticalSectionHolder lock(sLock);
 	cRZTimer unused(4);
@@ -958,17 +690,17 @@ bool cClass3C1CF59E::FadeTo(uint32_t time, int32_t newVolume, bool stopAfter)
 	}
 	else if (!fading)
 	{
-		fader = new cBDDA72DDFader;
-		fader->SetCallback(FadeCallback, this);
-		fader->SetInterval(100);
-		fader->Start((int32_t)time / 20, 0);
+		fader = new cRZCallbackTimer;
+		fader->SetCallback2(FadeCallback, this);
+		fader->SetResolution(100);
+		fader->StartPeriodic((int32_t)time / 20, 0);
 		fading = true;
 	}
 	return true;
 }
 
 #pragma code_seg(".text$00948420")
-bool cClass3C1CF59E::SetValue24(uint32_t value)
+bool cFreshPlayer::SetValue24(uint32_t value)
 {
 	cRZCriticalSectionHolder lock(sLock);
 	bool ok = IsStarted() && value24 != value;
@@ -987,7 +719,7 @@ bool cClass3C1CF59E::SetValue24(uint32_t value)
 }
 
 #pragma code_seg(".text$009484A0")
-bool cClass3C1CF59E::SetY(uint32_t value)
+bool cFreshPlayer::SetY(uint32_t value)
 {
 	if (loaded)
 	{
@@ -1010,7 +742,7 @@ bool cClass3C1CF59E::SetY(uint32_t value)
 }
 
 #pragma code_seg(".text$00948504")
-bool cClass3C1CF59E::SetX(uint32_t value)
+bool cFreshPlayer::SetX(uint32_t value)
 {
 	if (loaded)
 	{
@@ -1033,38 +765,38 @@ bool cClass3C1CF59E::SetX(uint32_t value)
 }
 
 #pragma code_seg(".text$00948568")
-void cClass3C1CF59E::SetObject4140(cIGZUnknown *object)
+void cFreshPlayer::SetObject4140(cIGZUnknown *object)
 {
 	object4140 = object;
 }
 
 #pragma code_seg(".text$00948B7F")
-cFreshScore *cClass3C1CF59E::GetData(uint32_t)
+cFreshScore *cFreshPlayer::GetData(uint32_t)
 {
 	return data;
 }
 
 #pragma code_seg(".text$00948B85")
-bool cClass3C1CF59E::IsStarted()
+bool cFreshPlayer::IsStarted()
 {
 	return started;
 }
 
 #pragma code_seg(".text$00948B89")
-cBDDA72DDCellObj *cClass3C1CF59E::GetCell(int32_t cellX, int32_t cellY, uint32_t)
+cBDDA72DDCellObj *cFreshPlayer::GetCell(int32_t cellX, int32_t cellY, uint32_t)
 {
 	return cells[cellX][cellY];
 }
 
 #pragma code_seg(".text$00948B9B")
-bool cClass3C1CF59E::SetFlag40BC(bool flag)
+bool cFreshPlayer::SetFlag40BC(bool flag)
 {
 	flag40BC = flag;
 	return true;
 }
 
 #pragma code_seg(".text$00948BAA")
-bool cClass3C1CF59E::SetValues40A4(int32_t a, int32_t b)
+bool cFreshPlayer::SetValues40A4(int32_t a, int32_t b)
 {
 	value40A4 = a;
 	value40A8 = b;
@@ -1072,38 +804,38 @@ bool cClass3C1CF59E::SetValues40A4(int32_t a, int32_t b)
 }
 
 #pragma code_seg(".text$00948BC3")
-void cClass3C1CF59E::SetValue408C(uint32_t value)
+void cFreshPlayer::SetValue408C(uint32_t value)
 {
 	value408C = value;
 }
 
 #pragma code_seg(".text$00948BD0")
-void cClass3C1CF59E::SetFlag4090(bool flag)
+void cFreshPlayer::SetFlag4090(bool flag)
 {
 	flag4090 = flag;
 }
 
 #pragma code_seg(".text$00948BDD")
-void cClass3C1CF59E::SetTriple(const cGZPersistResourceKey &value)
+void cFreshPlayer::SetTriple(const cGZPersistResourceKey &value)
 {
 	triple = value;
 }
 
 #pragma code_seg(".text$00948BFA")
-const cGZPersistResourceKey &cClass3C1CF59E::GetTriple()
+const cGZPersistResourceKey &cFreshPlayer::GetTriple()
 {
 	return triple;
 }
 
 #pragma code_seg(".text$00948C11")
-bool cClass3C1CF59E::Load(const cIGZString &path, uint32_t)
+bool cFreshPlayer::Load(const cIGZString &path, uint32_t)
 {
 	cRZString copy(path);
 	return LoadPath(copy);
 }
 
 #pragma code_seg(".text$00948E0B")
-bool cClass3C1CF59E::SetDataAndName(cFreshScore *newData, const cRZString &newName)
+bool cFreshPlayer::SetDataAndName(cFreshScore *newData, const cRZString &newName)
 {
 	cRZCriticalSectionHolder lock(sLock);
 	data = newData;
@@ -1112,14 +844,14 @@ bool cClass3C1CF59E::SetDataAndName(cFreshScore *newData, const cRZString &newNa
 }
 
 #pragma code_seg(".text$00948E4E")
-bool cClass3C1CF59E::GetName(cRZString &out)
+bool cFreshPlayer::GetName(cRZString &out)
 {
 	out = name;
 	return true;
 }
 
 #pragma code_seg(".text$00947AD9")
-bool cClass3C1CF59E::CanStart(cBDDA72DDCellObj *cell)
+bool cFreshPlayer::CanStart(cBDDA72DDCellObj *cell)
 {
 	uint32_t count = 0;
 	for (uint32_t row = 0; row < mode40B4 + 1; row++)
@@ -1159,7 +891,7 @@ bool cClass3C1CF59E::CanStart(cBDDA72DDCellObj *cell)
 }
 
 #pragma code_seg(".text$00948573")
-int32_t cClass3C1CF59E::RateCell(int32_t cellX, int32_t cellY, int32_t type)
+int32_t cFreshPlayer::RateCell(int32_t cellX, int32_t cellY, int32_t type)
 {
 	cBDDA72DDCellData *cellData = data->cells[cellX][cellY];
 	cBDDA72DDCellObj *cell = cells[cellX][cellY];
@@ -1213,7 +945,7 @@ int32_t cClass3C1CF59E::RateCell(int32_t cellX, int32_t cellY, int32_t type)
 }
 
 #pragma code_seg(".text$00947C38")
-bool cClass3C1CF59E::LoadFromId(const cGZPersistResourceKey &key)
+bool cFreshPlayer::LoadFromId(const cGZPersistResourceKey &key)
 {
 	bool result = false;
 	SetTriple(key);

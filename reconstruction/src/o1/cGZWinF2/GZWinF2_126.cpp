@@ -244,10 +244,10 @@ cGZWinF2::cGZWinF2() : f0DC(0), root(0), defObj(0), count(11), flag11C(false), d
 	surf(0), sbA(0), sbB(0), pos158(0), pad15C(0), limit160(0), pad164(0), base168(0), pair16Ca(0), pair16Cb(1),
 	rect184(0, 0, 0, 0), rect194(0, 0, 0, 0)
 {
-	f174 = 0xDEADBEEF;
-	f178 = 0xDEADBEEF;
-	f17C = 0xDEADBEEF;
-	int180 = 0xDEADBEEF;
+	defaultColors[0] = 0xDEADBEEF;
+	defaultColors[1] = 0xDEADBEEF;
+	defaultColors[2] = 0xDEADBEEF;
+	defaultColors[3] = 0xDEADBEEF;
 }
 
 

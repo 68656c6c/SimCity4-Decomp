@@ -20,6 +20,7 @@
 #include "cISC4Simulator.h"
 #include "cISCPropertyHolder.h"
 #include "cISCResExemplar.h"
+#include "cGZDate.h"
 
 // Same class as the shared cRZAutoRefCount.h, with the copy constructor that list nodes need.
 
@@ -66,33 +67,6 @@ public:
 };
 template <class T, class U> inline bool operator==(const ListAlloc_006D38F0<T> &, const ListAlloc_006D38F0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_006D38F0<T> &, const ListAlloc_006D38F0<U> &) { return false; }
-
-class cIGZDate : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_006D38F0(); virtual void vfn_0x10_006D38F0(); virtual void vfn_0x14_006D38F0(); virtual void vfn_0x18_006D38F0();
-	virtual void vfn_0x1C_006D38F0(); virtual void vfn_0x20_006D38F0(); virtual void vfn_0x24_006D38F0(); virtual void vfn_0x28_006D38F0();
-	virtual void vfn_0x2C_006D38F0(); virtual void vfn_0x30_006D38F0(); virtual void vfn_0x34_006D38F0(); virtual void vfn_0x38_006D38F0();
-	virtual void vfn_0x3C_006D38F0(); virtual void vfn_0x40_006D38F0(); virtual void vfn_0x44_006D38F0(); virtual void vfn_0x48_006D38F0();
-	virtual void vfn_0x4C_006D38F0(); virtual void vfn_0x50_006D38F0(); virtual void vfn_0x54_006D38F0(); virtual void vfn_0x58_006D38F0();
-	virtual void vfn_0x5C_006D38F0(); virtual void vfn_0x60_006D38F0(); virtual void vfn_0x64_006D38F0(); virtual void vfn_0x68_006D38F0();
-	virtual void vfn_0x6C_006D38F0(); virtual void vfn_0x70_006D38F0(); virtual void vfn_0x74_006D38F0(); virtual void vfn_0x78_006D38F0();
-	virtual void vfn_0x7C_006D38F0(); virtual void vfn_0x80_006D38F0(); virtual void vfn_0x84_006D38F0();
-	virtual int32_t operator-(const cIGZDate &other) const;   // +0x88
-	virtual int32_t operator+(int32_t days) const;   // +0x8C
-};
-class cGZDate_006D38F0 : public cRZDate, public cIGZDate
-{
-public:
-	cGZDate_006D38F0();                        // 0x913177
-	cGZDate_006D38F0(const cIGZDate &date);    // 0x912DFA
-	cGZDate_006D38F0(uint32_t dateCode);       // 0x912E7B
-	virtual ~cGZDate_006D38F0();               // 0x9128BF
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	uint32_t refCount;
-};
 
 typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, ListAlloc_006D38F0<cRZAutoRefCount<cISC4NeighborDeal> > > DealList_006D38F0;
 typedef std::list<cRZAutoRefCount<cISC4RegionalCity>, ListAlloc_006D38F0<cRZAutoRefCount<cISC4RegionalCity> > > CityList_006D38F0;
@@ -215,20 +189,20 @@ bool cSC4NeighborsSimulator_006D38F0::Init()
 					{
 						deal->SetFlags(0x80, false);
 						deals.push_back(deal);
-						cGZDate_006D38F0 startDate;
-						cGZDate_006D38F0 currentDate;
-						cGZDate_006D38F0 expirationDate;
-						cGZDate_006D38F0 suspensionDate;
-						cGZDate_006D38F0 today_006D38F0(*gSimulator_006D38F0->GetSimDate());
+						cGZDate startDate;
+						cGZDate currentDate;
+						cGZDate expirationDate;
+						cGZDate suspensionDate;
+						cGZDate today_006D38F0(*gSimulator_006D38F0->GetSimDate());
 						deal->GetCurrentDate(currentDate);
 						deal->GetStartDate(startDate);
 						deal->GetExpirationDate(expirationDate);
 						deal->GetSuspensionDate(suspensionDate);
 						int32_t days = today_006D38F0 - currentDate;
-						deal->SetCurrentDate(cGZDate_006D38F0(currentDate + days));
-						deal->SetStartDate(cGZDate_006D38F0(startDate + days));
-						deal->SetExpirationDate(cGZDate_006D38F0(expirationDate + days));
-						deal->SetSuspensionDate(cGZDate_006D38F0(suspensionDate + days));
+						deal->SetCurrentDate(cGZDate(currentDate + days));
+						deal->SetStartDate(cGZDate(startDate + days));
+						deal->SetExpirationDate(cGZDate(expirationDate + days));
+						deal->SetSuspensionDate(cGZDate(suspensionDate + days));
 					}
 					neighborDeals.pop_back();
 				}

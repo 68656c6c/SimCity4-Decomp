@@ -9,6 +9,7 @@
 #include "cIGZMessageTarget.h"
 #include "cISC4App.h"
 #include "cISC4EffectsManager.h"
+#include "cISC4WeatherSimulator.h"
 
 cIGZCOM *RZGetGZCOM_00594A30();                              // 0x0090DDF1
 cIGZFramework *RZGetFramework();                    // 0x008793EC
@@ -45,10 +46,6 @@ public:
 	virtual float GetCellSize();   // 0x18
 	virtual int CellCountX();   // 0x1c
 	virtual int CellCountZ();   // 0x20
-};
-class cISC4WeatherSimulator_00594A30 : public cIGZUnknown
-{
-public:
 };
 class cISC4DrawDevice_00594A30 : public cIGZUnknown {};
 class cSC4RenderWindow_00594A30
@@ -192,7 +189,7 @@ private:
 	int effectCount;                                // +0x1B8
 	int activeCount;                                // +0x1BC
 	char pad_0x1C0[0xb88 - 0x1c0];
-	cRZAutoRefCount<cISC4WeatherSimulator_00594A30> weather;          // +0xB88
+	cRZAutoRefCount<cISC4WeatherSimulator> weather;          // +0xB88
 	char pad_0xB8C[0xc78 - 0xb8c];
 	cRZAutoRefCount<cISC4ModelCache_00594A30> modelCache;    // +0xC78
 	cRZAutoRefCount<cISC4SoundSystem_00594A30> soundSystem;  // +0xC7C
@@ -212,7 +209,7 @@ extern cISC4App *gApp_00594A30;                              // 0xB43C94
 extern cIGZCheatCodeManager_00594A30 *gCheatCodeManager_00594A30;     // 0xB43CAC
 extern cIGZMessageServer *gMessageServer_00594A30;           // 0xB43CCC
 extern cISTETerrain_00594A30 *gTerrainGrid_00594A30;                            // 0xB43CF8
-extern cISC4WeatherSimulator_00594A30 *gWeatherSimulator_00594A30;                      // 0xB43DAC
+extern cISC4WeatherSimulator *gWeatherSimulator_00594A30;                      // 0xB43DAC
 extern cISC4Renderer_00594A30 *gRenderer_00594A30;                    // 0xB43DD0
 extern const char *kEffectsCheat_00594A30;                   // 0xB0A260
 extern const char *kEffectCheat_00594A30;                    // 0xB0A264

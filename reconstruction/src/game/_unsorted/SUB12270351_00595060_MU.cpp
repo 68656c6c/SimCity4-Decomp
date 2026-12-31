@@ -9,6 +9,7 @@
 #include "cISC4VisualEffect.h"
 #include "cISC4EffectsManager.h"
 #include "cISC4WeatherSimulator.h"
+#include "cISC4App.h"
 
 // smart pointer whose copies share the object
 
@@ -79,29 +80,6 @@ public:
 	virtual void vfn_0x18_00595060() = 0;
 	virtual void AddNotification2_00595060(cIGZMessageTarget *target, uint32_t messageID) = 0;      // 0x1c
 	virtual void RemoveNotification2(cIGZMessageTarget *target, uint32_t messageID) = 0;   // 0x20
-};
-class cISC4App_00595060 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_00595060() = 0;
-	virtual void vfn_0x10_00595060() = 0;
-	virtual void vfn_0x14_00595060() = 0;
-	virtual void vfn_0x18_00595060() = 0;
-	virtual void vfn_0x1c_00595060() = 0;
-	virtual void vfn_0x20_00595060() = 0;
-	virtual void vfn_0x24_00595060() = 0;
-	virtual void vfn_0x28() = 0;
-	virtual void vfn_0x2c_00595060() = 0;
-	virtual void vfn_0x30_00595060() = 0;
-	virtual void vfn_0x34_00595060() = 0;
-	virtual void vfn_0x38_00595060() = 0;
-	virtual void vfn_0x3c_00595060() = 0;
-	virtual void vfn_0x40_00595060() = 0;
-	virtual void vfn_0x44_00595060() = 0;
-	virtual void vfn_0x48_00595060() = 0;
-	virtual void vfn_0x4c_00595060() = 0;
-	virtual void vfn_0x50_00595060() = 0;
-	virtual bool GetDebugFunctionalityEnabled() = 0;   // 0x54
 };
 class cISC4HotKeyManager_00595060 : public cIGZUnknown
 {
@@ -313,7 +291,7 @@ private:
 typedef std::vector<cRZAutoRefCount<cSC4PooledEffect_00595060> > cEffectPool_00595060;
 typedef std::vector<cRZAutoRefCount<cSC4ComponentEffect_00595060> > cComponentPool_00595060;
 
-extern cISC4App_00595060 *DAT_00b43c94_00595060;
+extern cISC4App *DAT_00b43c94_00595060;
 extern cIGZCheatCodeManager_00595060 *DAT_00b43cac_00595060;
 extern cIGZMessageServer *DAT_00b43ccc_00595060;
 

@@ -10,6 +10,7 @@
 #include "tCellPoint.h"
 #include "cCellRect.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4Occupant.h"
 
 struct tNetworkConnections_0071A860;
 class cISC4TransitSwitches_0071A860;
@@ -47,16 +48,6 @@ public:
 	virtual bool PathConnectionExists(int networkMask, int side, int otherSide);   // +0xD4
 };
 
-class cISC4Occupant_0071A860
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);   // +0x00
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0C_0071A860(); virtual void vfn_0x10_0071A860(); virtual void vfn_0x14_0071A860(); virtual void vfn_0x18_0071A860();
-	virtual void vfn_0x1C_0071A860();
-	virtual void GetPosition(cS3DVector3 &position);   // +0x20
-};
 
 typedef std::vector<std::vector<unsigned long> > tPieceIDGrid_0071A860;
 
@@ -72,7 +63,7 @@ public:
 	virtual tPieceIDGrid_0071A860 *GetPieceIDs();   // +0x60
 };
 
-typedef std::list<cISC4Occupant_0071A860 *, cGZAllocatorServiceSTLAllocator<cISC4Occupant_0071A860 *> > tOccupantList_0071A860;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > tOccupantList_0071A860;
 
 class cISC4OccupantManager_0071A860
 {
@@ -283,11 +274,11 @@ void cSC4TrafficSimulator_0071A860::UpdateNetworkMap(int x1, int z1, int x2, int
 	}
 
 	tOccupantList_0071A860 occupants;
-	std::list<cISC4Occupant_0071A860 *> unusedOccupants;
+	std::list<cISC4Occupant *> unusedOccupants;
 	gOccupantManager_0071A860->GetOccupants(&occupants, minCell, maxCell, 0xc772bf98, -1);
 	for (tOccupantList_0071A860::iterator it = occupants.begin(); it != occupants.end(); ++it)
 	{
-		cISC4Occupant_0071A860 *occupant = *it;
+		cISC4Occupant *occupant = *it;
 		cISC4NetworkOccupant_0071A860 *network;
 		if (occupant->QueryInterface(0xa821ef94, (void **)&network))
 		{
@@ -307,7 +298,7 @@ void cSC4TrafficSimulator_0071A860::UpdateNetworkMap(int x1, int z1, int x2, int
 			}
 			cS3DVector3 position;
 			int cellX, cellZ;
-			occupant->GetPosition(position);
+			occupant->GetPosition(&position);
 			city->PositionToCell(position.x, position.z, cellX, cellZ);
 			cISC4PathInfo_0071A860 *networkPieces = 0;
 			tCellLinks_0071A860 &cell = Cell_0071A860(cellX, cellZ);

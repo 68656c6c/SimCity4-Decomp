@@ -1,4 +1,5 @@
 #include "SC4CellRegion.h"
+#include "cISC4Lot.h"
 
 class cISC4OccupantFilter_0047BE20
 {
@@ -35,21 +36,6 @@ public:
 	virtual void vfn_0x10_0047BE20(); virtual void vfn_0x14_0047BE20();
 	virtual void vfn_0x18(int, const SC4CellRegion<int32_t> &region, int, int flags, int, int, int, int, int, int, int);
 };
-class cISC4Lot_0047BE20
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_0047BE20(); virtual void vfn_0x10_0047BE20(); virtual void vfn_0x14_0047BE20(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20_0047BE20(); virtual void vfn_0x24_0047BE20(); virtual void vfn_0x28_0047BE20(); virtual void vfn_0x2c_0047BE20(); virtual void vfn_0x30_0047BE20();
-	virtual void vfn_0x34_0047BE20(); virtual void vfn_0x38(); virtual void vfn_0x3c_0047BE20(); virtual void vfn_0x40_0047BE20(); virtual void vfn_0x44_0047BE20();
-	virtual void vfn_0x48_0047BE20(); virtual void vfn_0x4c_0047BE20(); virtual void vfn_0x50_0047BE20(); virtual void vfn_0x54_0047BE20(); virtual void vfn_0x58();
-	virtual void vfn_0x5c_0047BE20(); virtual void vfn_0x60_0047BE20(); virtual void vfn_0x64(); virtual void vfn_0x68_0047BE20(); virtual void vfn_0x6c_0047BE20();
-	virtual void vfn_0x70_0047BE20(); virtual void vfn_0x74_0047BE20(); virtual void vfn_0x78_0047BE20(); virtual void vfn_0x7c_0047BE20(); virtual void vfn_0x80_0047BE20();
-	virtual void vfn_0x84_0047BE20(); virtual void vfn_0x88_0047BE20(); virtual void vfn_0x8c_0047BE20();
-	virtual void vfn_0x90(int value);
-};
 class cSC4LotConfiguration_0047BE20
 {
 public:
@@ -70,7 +56,7 @@ public:
 	virtual void vfn_0x30_0047BE20(); virtual void vfn_0x34_0047BE20(); virtual void vfn_0x38(); virtual void vfn_0x3c_0047BE20();
 	virtual void vfn_0x40_0047BE20(); virtual void vfn_0x44_0047BE20(); virtual void vfn_0x48_0047BE20(); virtual void vfn_0x4c_0047BE20();
 	virtual void vfn_0x50_0047BE20(); virtual void vfn_0x54_0047BE20();
-	virtual bool vfn_0x58(int cellX, int cellZ, int width, int depth, int, cISC4Lot_0047BE20 **lot, int, uint8_t, cSC4LotConfiguration_0047BE20 *configuration);
+	virtual bool vfn_0x58(int cellX, int cellZ, int width, int depth, int, cISC4Lot **lot, int, uint8_t, cSC4LotConfiguration_0047BE20 *configuration);
 	virtual void vfn_0x5c_0047BE20(); virtual void vfn_0x60_0047BE20();
 	virtual void vfn_0x64(int left, int top, int right, int bottom);
 };
@@ -79,7 +65,7 @@ class cISC4BuildingDeveloper_0047BE20
 public:
 	virtual void vfn_0x00_0047BE20(); virtual void vfn_0x04_0047BE20(); virtual void vfn_0x08_0047BE20(); virtual void vfn_0x0c_0047BE20();
 	virtual void vfn_0x10_0047BE20(); virtual void vfn_0x14_0047BE20(); virtual void vfn_0x18();
-	virtual void vfn_0x1c(cISC4Lot_0047BE20 *lot, cSC4LotConfiguration_0047BE20 *configuration, int, int);
+	virtual void vfn_0x1c(cISC4Lot *lot, cSC4LotConfiguration_0047BE20 *configuration, int, int);
 };
 class cISC4BuildingDevelopmentSimulator_0047BE20
 {
@@ -135,7 +121,7 @@ void cSC4WinLotConfigurationEditor_0047BE20::Refresh3DView()
 		filter->Release();
 		lotManager->vfn_0x64(0, 0, 26, 26);
 		cISC4BuildingDevelopmentSimulator_0047BE20 *city = DAT_00b43d68_0047BE20;
-		cISC4Lot_0047BE20 *lot = 0;
+		cISC4Lot *lot = 0;
 		uint8_t zone = mLotConfiguration->vfn_0x38();
 		if (field_0x1e0 == 0)
 		{
@@ -147,7 +133,7 @@ void cSC4WinLotConfigurationEditor_0047BE20::Refresh3DView()
 		if (lotManager->vfn_0x58(1, 1, mLotConfiguration->mWidth, mLotConfiguration->mDepth, 2, &lot, 1, zone, mLotConfiguration))
 		{
 			city->vfn_0x90()->vfn_0x1c(lot, mLotConfiguration, field_0x1e4, 0);
-			lot->vfn_0x90(field_0x1dc);
+			lot->SetCondition(field_0x1dc);
 			lot->Release();
 		}
 	}

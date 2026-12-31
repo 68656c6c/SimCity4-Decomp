@@ -7,68 +7,18 @@
 #include "cS3DVector3.h"
 #include "cISC4Automaton.h"
 #include "cISC4Occupant.h"
+#include "cS3DTransform.h"
 
 extern float DAT_00b21600_0046B8F0;                             // 0x00B21600, fill value of an unset vector component
 
-// cS3DMatrix3_0046B8F0 as in 0055E550, cS3DTransform_0046B8F0 as in 0058F720
+// cS3DMatrix3 as in 0055E550, cS3DTransform as in 0058F720
 // codegen-only: __forceinline on the two constructors and RotateY, taken over from there (cl leaves calls to the plain
 // members there; plain forms tested here too: worse)
-struct cS3DMatrix3_0046B8F0
+__forceinline void ClearPosition(cS3DTransform &transform)
 {
-	cS3DVector3 rows[3];
-	__forceinline cS3DMatrix3_0046B8F0() {}
-	void SetIdentity()
-	{
-		SetColumn_0046B8F0(0, cS3DVector3(1.0f, 0.0f, 0.0f));
-		SetColumn_0046B8F0(1, cS3DVector3(0.0f, 1.0f, 0.0f));
-		SetColumn_0046B8F0(2, cS3DVector3(0.0f, 0.0f, 1.0f));
-	}
-	cS3DVector3 Column_0046B8F0(int i) const { return cS3DVector3(rows[0][i], rows[1][i], rows[2][i]); }
-	void SetColumn_0046B8F0(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-	__forceinline void RotateY(float angle)
-	{
-		float cosine = (float)cos(angle);
-		float sine = (float)sin(angle);
-		cS3DVector3 side = Column_0046B8F0(0);
-		cS3DVector3 front = Column_0046B8F0(2);
-		SetColumn_0046B8F0(0, side * cosine - front * sine);
-		SetColumn_0046B8F0(2, side * sine + front * cosine);
-	}
-};
-struct cS3DTransform_0046B8F0
-{
-	unsigned char changeCount_0046B8F0;
-	unsigned char changeFlags_0046B8F0;      // 1: moved, 2: scaled, 4: rotated
-	cS3DMatrix3_0046B8F0 rotation;           // +0x04
-	cS3DVector3 position;           // +0x28
-	float scale;                    // +0x34
-	__forceinline cS3DTransform_0046B8F0() : changeCount_0046B8F0(0), changeFlags_0046B8F0(0) { SetIdentity(); }
-	void SetIdentity()
-	{
-		rotation.SetIdentity();
-		scale = 1.0f;
-		position.Set(0.0f, 0.0f, 0.0f);
-		changeFlags_0046B8F0 = 0;
-		changeCount_0046B8F0 = 0;
-	}
-	void ClearPosition()
-	{
-		changeFlags_0046B8F0 &= ~1;
-		changeCount_0046B8F0++;
-	}
-	void SetPosition(const cS3DVector3 &place)
-	{
-		position = place;
-		changeFlags_0046B8F0 |= 1;
-		changeCount_0046B8F0++;
-	}
-	__forceinline void RotateY(float angle)
-	{
-		rotation.RotateY(angle);
-		changeFlags_0046B8F0 |= 4;
-		changeCount_0046B8F0++;
-	}
-};
+	transform.changeFlags &= ~cS3DTransform::kTranslated;
+	transform.changeCount++;
+}
 
 struct cModelDrawState_0046B8F0
 {
@@ -92,8 +42,8 @@ public:
 	virtual void vfn_b_0xc_0046B8F0();
 	virtual void vfn_b_0x10_0046B8F0(); virtual void vfn_b_0x14_0046B8F0(); virtual void vfn_b_0x18_0046B8F0(); virtual void vfn_b_0x1c_0046B8F0();
 	virtual void vfn_b_0x20_0046B8F0();
-	virtual void GetTransform(cS3DTransform_0046B8F0 &transform);   // +0x24
-	virtual void SetTransform(const cS3DTransform_0046B8F0 &transform);   // +0x28
+	virtual void GetTransform(cS3DTransform &transform);   // +0x24
+	virtual void SetTransform(const cS3DTransform &transform);   // +0x28
 };
 class cISC4AnimatedModel_0046B8F0 : public virtual cISC4Transformable_0046B8F0
 {
@@ -202,16 +152,16 @@ void cSC4DispatchVehicleView_0046B8F0::Update3DModelIndicator(int visible, cDisp
 		marker->modelProcessor->LightModel(DAT_00b43ddc_0046B8F0, 0);
 
 	cS3DVector3 position(DAT_00b21600_0046B8F0);
-	marker->occupant->GetPosition(reinterpret_cast<cS3DVector3 *>(&position));
+	marker->occupant->GetPosition(&position);
 	int zoom, rotation;
 	DAT_00b43dd8_0046B8F0->GetZoomAndRotation(zoom, rotation);
 	marker->model->SetZoomAndRotation(zoom, rotation);
 	position[1] += 10.0f;
 	position[1] += (float)(marker->height * 0.5f);
 	{
-		cS3DTransform_0046B8F0 transform;
+		cS3DTransform transform;
 		marker->model->GetTransform(transform);
-		transform.ClearPosition();
+		ClearPosition(transform);
 		transform.SetPosition(position);
 		transform.RotateY(DAT_00b07f6c_0046B8F0 * 0.017453292f);
 		marker->model->SetTransform(transform);

@@ -9,24 +9,12 @@
 #include "cRZUnknown.h"
 #include "cRZString.h"
 #include "cRZVariant.h"
+#include "cIGZCommandParameterSet.h"
 
 extern const char *kLuaEntryKey_00881260;   // 0x00B12270
 
 enum { kLuaRegistryIndex = -10000 };
 
-class cIGZCommandParameterSet_00881260   // TODO(layout)
-{
-public:
-	virtual void vfn_0x0_00881260(); virtual void vfn_0x4_00881260(); virtual void vfn_0x8_00881260(); virtual void vfn_0xc_00881260();
-	virtual void SetParameterCount(uint32_t count);   // +0x10
-	virtual void vfn_0x14_00881260();
-	virtual cIGZVariant *GetParameter(uint32_t id);   // +0x18
-	virtual void SetParameter(uint32_t id, cRZVariant *value);   // +0x1c
-	virtual void vfn_0x20_00881260(); virtual void vfn_0x24_00881260(); virtual void vfn_0x28_00881260(); virtual void vfn_0x2c_00881260();
-	virtual void vfn_0x30_00881260();
-	virtual uint32_t GetFirstParameterID();   // +0x34
-	virtual uint32_t GetNextParameterID(uint32_t id);   // +0x38
-};
 class cISC4GameDataRegistry_00881260   // TODO(layout)
 {
 public:
@@ -39,7 +27,7 @@ public:
 	virtual bool IsValidEntry(void *key);   // +0x30
 	virtual bool IsNodeEntry(void *key);   // +0x34
 	virtual void vfn_0x38_00881260(); virtual void vfn_0x3c_00881260();
-	virtual void DoValueCall(void *method, cIGZCommandParameterSet_00881260 *arguments, cIGZCommandParameterSet_00881260 *results);   // +0x40
+	virtual void DoValueCall(void *method, cIGZCommandParameterSet *arguments, cIGZCommandParameterSet *results);   // +0x40
 };
 const uint32_t kStatusParameterID = 0x2B999D2B;   // the key of cGZCommandParameterSet::SetStatusParameterValue
 
@@ -48,8 +36,8 @@ class cSCLua : public cRZUnknown, public cIGZLua5Thread   // TODO(layout)
 {
 public:
 	char pad_0xc[0x4c - 0xc];
-	cIGZCommandParameterSet_00881260 *arguments;    // +0x4c
-	cIGZCommandParameterSet_00881260 *results;      // +0x50
+	cIGZCommandParameterSet *arguments;    // +0x4c
+	cIGZCommandParameterSet *results;      // +0x50
 };
 
 #pragma code_seg(".text$00881260")
@@ -97,7 +85,7 @@ int __cdecl LuaCallScriptMethod_00881260(lua_State *L)
 				value.SetValFloat64(0.0);
 				break;
 			}
-			host->arguments->SetParameter(i - 1, &value);
+			host->arguments->SetParameter(i - 1, value);
 		}
 
 		registry->DoValueCall(method, host->arguments, host->results);

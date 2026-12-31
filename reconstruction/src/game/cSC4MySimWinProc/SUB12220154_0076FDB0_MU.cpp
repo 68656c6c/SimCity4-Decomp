@@ -10,58 +10,16 @@
 #include "cRZString.h"
 #include "cRZVariant.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZWinBMP.h"
+#include "cIGZWin.h"
 
 struct sColor_0076FDB0
 {
     unsigned char red, green, blue, alpha;
     sColor_0076FDB0(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { alpha = a; blue = b; green = g; red = r; }
 };
-class cIGZWin;
 typedef void (*tWinCallback)(cIGZWin *window, void *context);
-class cIGZWin
-{
-public:
-    virtual bool QueryInterface(unsigned riid, void **ppvObj);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-    virtual void vfn_0x0c_0076FDB0(); virtual void vfn_0x10_0076FDB0(); virtual void vfn_0x14_0076FDB0(); virtual void vfn_0x18_0076FDB0(); virtual void vfn_0x1c_0076FDB0();
-    virtual void vfn_0x20_0076FDB0(); virtual void vfn_0x24_0076FDB0(); virtual void vfn_0x28_0076FDB0(); virtual void vfn_0x2c_0076FDB0(); virtual void vfn_0x30_0076FDB0();
-    virtual void vfn_0x34_0076FDB0(); virtual void vfn_0x38_0076FDB0(); virtual void vfn_0x3c_0076FDB0(); virtual void vfn_0x40_0076FDB0(); virtual void vfn_0x44_0076FDB0();
-    virtual void vfn_0x48(); virtual void vfn_0x4c_0076FDB0(); virtual void vfn_0x50_0076FDB0(); virtual void vfn_0x54_0076FDB0(); virtual void vfn_0x58_0076FDB0();
-    virtual void PullToFront();                                     // +0x5C
-    virtual void vfn_0x60_0076FDB0(); virtual void vfn_0x64_0076FDB0(); virtual void vfn_0x68_0076FDB0(); virtual void vfn_0x6c_0076FDB0(); virtual void vfn_0x70_0076FDB0();
-    virtual void vfn_0x74_0076FDB0(); virtual void vfn_0x78_0076FDB0(); virtual void vfn_0x7c_0076FDB0();
-    virtual void EnumChildren_0076FDB0(unsigned id, tWinCallback callback, void *context); // +0x80
-    virtual void vfn_0x84_0076FDB0();
-    virtual cIGZWin *GetChildWindowFromID(unsigned id);            // +0x88
-    virtual cIGZWin *GetChildWindowFromIDRecursive(unsigned id);   // +0x8C
-    virtual void vfn_0x90_0076FDB0();
-    virtual bool GetChildAsRecursive(unsigned id, unsigned riid, void **ppvObj); // +0x94
-    virtual void vfn_0x98_0076FDB0(); virtual void vfn_0x9c_0076FDB0(); virtual void vfn_0xa0_0076FDB0();
-    virtual unsigned GetW();                                       // +0xA4
-    virtual unsigned GetH();                                       // +0xA8
-    virtual void vfn_0xac_0076FDB0(); virtual void vfn_0xb0_0076FDB0(); virtual void vfn_0xb4_0076FDB0(); virtual void vfn_0xb8_0076FDB0(); virtual void vfn_0xbc_0076FDB0();
-    virtual void vfn_0xc0_0076FDB0(); virtual void vfn_0xc4_0076FDB0(); virtual void vfn_0xc8_0076FDB0(); virtual void vfn_0xcc_0076FDB0(); virtual void vfn_0xd0_0076FDB0();
-    virtual void vfn_0xd4_0076FDB0(); virtual void vfn_0xd8_0076FDB0(); virtual void vfn_0xdc_0076FDB0();
-    virtual void GZWinMoveTo(int x, int y);                        // +0xE0
-    virtual void vfn_0xe4_0076FDB0(); virtual void vfn_0xe8_0076FDB0(); virtual void vfn_0xec_0076FDB0(); virtual void vfn_0xf0_0076FDB0(); virtual void vfn_0xf4_0076FDB0();
-    virtual void vfn_0xf8_0076FDB0(); virtual void vfn_0xfc_0076FDB0(); virtual void vfn_0x100_0076FDB0(); virtual void vfn_0x104_0076FDB0(); virtual void vfn_0x108_0076FDB0();
-    virtual void vfn_0x10c_0076FDB0();
-    virtual void SetFlag(unsigned flag, bool on);                  // +0x110
-    virtual void vfn_0x114();
-    virtual void HideWindow();                                    // +0x118
-    virtual void vfn_0x11c_0076FDB0(); virtual void vfn_0x120_0076FDB0(); virtual void vfn_0x124_0076FDB0();
-    virtual void SetCaption(const cIGZString &caption);            // +0x128
-    virtual void vfn_0x12c_0076FDB0(); virtual void vfn_0x130_0076FDB0(); virtual void vfn_0x134_0076FDB0(); virtual void vfn_0x138_0076FDB0(); virtual void vfn_0x13c_0076FDB0();
-    virtual void vfn_0x140_0076FDB0(); virtual void vfn_0x144_0076FDB0(); virtual void vfn_0x148_0076FDB0(); virtual void vfn_0x14c_0076FDB0(); virtual void vfn_0x150_0076FDB0();
-    virtual void vfn_0x154_0076FDB0(); virtual void vfn_0x158_0076FDB0(); virtual void vfn_0x15c_0076FDB0(); virtual void vfn_0x160_0076FDB0(); virtual void vfn_0x164_0076FDB0();
-    virtual void vfn_0x168_0076FDB0(); virtual void vfn_0x16c_0076FDB0(); virtual void vfn_0x170_0076FDB0(); virtual void vfn_0x174_0076FDB0(); virtual void vfn_0x178_0076FDB0();
-    virtual void vfn_0x17c_0076FDB0(); virtual void vfn_0x180_0076FDB0(); virtual void vfn_0x184_0076FDB0(); virtual void vfn_0x188_0076FDB0(); virtual void vfn_0x18c_0076FDB0();
-    virtual void vfn_0x190_0076FDB0(); virtual void vfn_0x194_0076FDB0(); virtual void vfn_0x198_0076FDB0(); virtual void vfn_0x19c_0076FDB0(); virtual void vfn_0x1a0_0076FDB0();
-    virtual void vfn_0x1a4_0076FDB0(); virtual void vfn_0x1a8_0076FDB0(); virtual void vfn_0x1ac_0076FDB0(); virtual void vfn_0x1b0_0076FDB0(); virtual void vfn_0x1b4_0076FDB0();
-    virtual void vfn_0x1b8_0076FDB0(); virtual void vfn_0x1bc_0076FDB0(); virtual void vfn_0x1c0_0076FDB0(); virtual void vfn_0x1c4_0076FDB0();
-    virtual void SetParam(unsigned id, class cRZVariant *value); // +0x1C8
-};
+
 struct cISCPropertyHolder_0076FDB0;
 class cSC4Vehicle_0076FDB0 : public cIGZUnknown          // interface of a drivable automaton
 {
@@ -111,12 +69,7 @@ public:
     virtual void SetTipText(const cIGZString &text);              // +0x8C
 };
 struct cIGZBuffer;
-class cIGZWinBMP_0076FDB0 : public cIGZUnknown                             // iid 0xC12CEA13
-{
-public:
-    virtual cIGZWin *AsIGZWin();                                  // +0x0C
-    virtual void SetBuffer(cIGZBuffer *buffer);                   // +0x10
-};
+
 class cSLBuffer_0076FDB0
 {
 public:
@@ -204,13 +157,13 @@ void cSC4MySimWinProc_0076FDB0::DisplayVehicleIcons(cIGZWin *window)
         if (it == end)
             break;
         cRZAutoRefCount<cIGZWinBtn_0076FDB0> button;
-        cRZAutoRefCount<cIGZWinBMP_0076FDB0> picture;
+        cRZAutoRefCount<cIGZWinBMP> picture;
         cSC4Vehicle_0076FDB0 *vehicle = it->second;
         cISCPropertyHolder_0076FDB0 *properties = vehicle->GetProperties();
         if (window->GetChildAsRecursive(i + 0x34560000, 0x8810, button.AsPPVoid()))
         {
             cRZString name;
-            button->AsIGZWin()->vfn_0x114();
+            button->AsIGZWin()->ShowWindow();
             if (!GetPropertyValue_0076FDB0(properties, 0x899afbad, name) && !GetLocalizedString_0076FDB0(name, properties, 0x8a416a99, false)
                 && !GetPropertyValue_0076FDB0(properties, 0x20, name))
                 name = cRZString("(Automata needs a name!)");
@@ -219,13 +172,13 @@ void cSC4MySimWinProc_0076FDB0::DisplayVehicleIcons(cIGZWin *window)
         }
         if (window->GetChildAsRecursive(i + 0x23450000, 0xc12cea13, picture.AsPPVoid()))
         {
-            picture->AsIGZWin()->vfn_0x114();
+            picture->AsIGZWin()->ShowWindow();
             uint32_t icon;
             if (GetPropertyValue_0076FDB0(properties, 0xebfc5e5e, icon))
             {
                 cSLBuffer_0076FDB0 buffer(0, 0x4c06f888, icon, true, 0);
                 if (buffer.buffer)
-                    picture->SetBuffer(buffer.buffer);
+                    picture->SetBMP(buffer.buffer);
             }
         }
     }

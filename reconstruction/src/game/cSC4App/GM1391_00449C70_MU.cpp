@@ -1,4 +1,4 @@
-// near misses for cSC4App_00449C70 (see w26_app1.cpp for the class)
+// near misses for cSC4App (see w26_app1.cpp for the class)
 #include <algorithm>
 #include <string>
 #include <list>
@@ -16,6 +16,7 @@
 #include "cGZAppBase.h"
 #include "cIGZWinMessageTarget.h"
 #include "cRZThread.h"
+#include "cSC4App.h"
 
 class cIGZMessage2 : public cIGZUnknown
 {
@@ -62,7 +63,7 @@ extern cIGZMessageServer2 *gMessageServer_00449C70;   // 0x00B43CCC
 
 class cGlobalCA8_00449C70 : public cIGZUnknown { public: virtual void S3(); virtual void S4(); virtual void S5_00449C70(); virtual void S6_00449C70(); virtual void S7_00449C70(); virtual void S8(); virtual void S9_00449C70(); virtual void S10_00449C70(); virtual void S11_00449C70(); virtual void S12(); virtual void S13_00449C70(); virtual void S14_00449C70(); virtual void S15_00449C70(); virtual void S16(); virtual void S17_00449C70(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30_00449C70(); virtual void S31_00449C70(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37_00449C70(); virtual void S38(); virtual void S39_00449C70(); virtual void S40(); virtual void S41_00449C70(); virtual void S42();  virtual void Slot43(); };
 extern cGlobalCA8_00449C70 *gGlobalCA8_00449C70;   // 0x00B43CA8
-class cGZMessage; class cIGZCheatCodeManager_00449C70; class cIGZGimexFactory_00449C70; class cIGZWin; class cISC4City_00449C70;
+class cGZMessage; class cIGZCheatCodeManager_00449C70; class cIGZGimexFactory_00449C70; class cIGZWin; class cISC4City;
 class cISC4FeatureManager_00449C70; class cISC4Nation_00449C70; class cISC4Region_00449C70; class cISC4RegionalCity_00449C70;
 class cISC4RenderProperties_00449C70; class cISCLua_00449C70; class cISCStringDetokenizer_00449C70; class cISLWinLocationSaver_00449C70;
 class SC4NewCitySpecification_00449C70; class SC4Preferences_00449C70; class SC4String_00449C70;
@@ -70,110 +71,30 @@ template <typename T> class cRZAutoRefCount;
 
 // Field offsets in the cISC4App-override functions are relative to the cISC4App subobject
 // (full object + 0xC); the compiler adjusts them: AT is written in that frame.
-#define AT(T, off) (*(T *)((char *)this + 0xC + (off)))
-#define OB(T, off) (*(T *)((char *)this + (off)))
-#define mAppName AT(cRZString, 0x58)
-#define mAppDir AT(cRZString, 0x6C)
-#define mCDAppDir AT(cRZString, 0x80)
-#define mPluginDir AT(cRZString, 0xBC)
-#define mCDPluginDir AT(cRZString, 0xD0)
-#define mSkuDir AT(cRZString, 0xF8)
-#define mUserDataDir AT(cRZString, 0x10C)
-#define mUserPluginDir AT(cRZString, 0x120)
-#define mRegionsDir AT(cRZString, 0x134)
-#define mMySimDir AT(cRZString, 0x148)
-#define mAlbumDir AT(cRZString, 0x15C)
-#define mHTTPCacheDir AT(cRZString, 0x170)
-#define mTempDir AT(cRZString, 0x184)
-#define mExceptionDir AT(cRZString, 0x198)
-#define mTestScriptDir AT(cRZString, 0x1AC)
 
-// cSC4App_00449C70: bases cIGZMessageTarget (+0, vtable 0xA86C2C), cIGZMessageTarget2 (+4), cIGZWinMessageTarget (+8),
+// cSC4App: bases cIGZMessageTarget (+0, vtable 0xA86C2C), cIGZMessageTarget2 (+4), cIGZWinMessageTarget (+8),
 // cISC4App (+0xC, 0xA86AF0), cGZApp (+0x10).
-class cSC4App_00449C70 : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZWinMessageTarget, public cISC4App, public cGZAppBase
-{
-public:
-	char data[0x700];
-	virtual void GetAppName(cIGZString &szNameOut);
-	virtual void GetAppDirectory(cIGZString &szPathOut);
-	virtual void GetCDAppDirectory(cIGZString &szPathOut);
-	virtual void GetPluginDirectory(cIGZString &szPathOut);
-	virtual void GetCDPluginDirectory(cIGZString &szPathOut);
-	virtual void GetSkuSpecificDirectory(cIGZString &szPathOut);
-	virtual void GetUserDataDirectory(cIGZString &szPathOut);
-	virtual void GetUserPluginDirectory(cIGZString &szPathOut);
-	virtual void GetRegionsDirectory(cIGZString &szPathOut);
-	virtual void GetMySimDirectory(cIGZString &szPathOut);
-	virtual void GetAlbumDirectory(cIGZString &szPathOut);
-	virtual void GetHTTPCacheDirectory(cIGZString &szPathOut);
-	virtual void GetTempDirectory(cIGZString &szPathOut);
-	virtual void GetExceptionReportsDirectory(cIGZString &szPathOut);
-	virtual void GetTestScriptDirectory(cIGZString &szPathOut);
-	virtual void GetAppIniFileName(cIGZString &szPathOut);
-	virtual void GetAppPreferencesFileName(cIGZString &szPathOut);
-	virtual bool GetDebugFunctionalityEnabled(void);
-	virtual void SetDebugFunctionalityEnabled(bool b);
-	virtual bool GetPopupDialogsEnabled(void);
-	virtual void SetPopupDialogsEnabled(bool b);
-	virtual SC4Preferences *GetPreferences(void);
-	virtual SC4NewCitySpecification *GetNewCitySpecification(void);
-	virtual void *GetDebugConsole(void);
-	virtual cIGZGimexFactory *GetGimexFactory(void);
-	virtual cISCStringDetokenizer *GetStringDetokenizer(void);
-	virtual cISLWinLocationSaver *GetWinLocationSaver(void);
-	virtual cRZString *GetExceptionReportsDirectory2(void) const;
-	virtual cRZString *GetExceptionReportsDirectory3(void) const;
-	virtual void *GetGlyphTextureManager(void);
-	virtual void *GetTutorialRegistry(void);
-	virtual bool IsRunFirstTimeAfterInstall(void);
-	virtual cISC4RenderProperties *GetRenderProperties(void);
-	virtual cISCLua *GetLuaInterpreter(void);
-	virtual cISC4Region *GetRegion(void);
-	virtual void EnableFullGamePauseOnAppFocusLoss(bool bEnable);
-	void PostCityMessage_00449C70(cISC4City_00449C70 *city, uint32_t type, uint32_t d1, uint32_t d2, bool post);
-	void PostSC4AppMessage_00449C70(uint32_t type, bool post);
-	virtual void RunMessageServerPump(uint32_t dwMinMessages, uint32_t dwMaxMessages, uint32_t dwMaxTime);
-	virtual void RunMessageServer2Pump(uint32_t dwMinMessages, uint32_t dwMaxMessages, uint32_t dwMaxTime);
-	virtual bool OnIdle(uint32_t unknown1);
-	virtual void ApplyVideoPreferences(const SC4VideoPreferences &sPreferences);
-	virtual void GetAutoVideoPreferences(SC4VideoPreferences &pPreferencesOut);
-	virtual void GetDataDirectory(cIGZString &szPathOut, int32_t index);
-	virtual void GetCDDataDirectory(cIGZString &szPathOut, int32_t index);
-	virtual void GetAppPreferencesFilePath(cIGZString &szPathOut);
-	virtual bool RegisterShutdownCallbackFunction(ShutdownCallback pfCallback, void *pUnknown);
-	virtual bool UnregisterShutdownCallbackFunction(ShutdownCallback pfCallback, void *pUnknown);
-	virtual bool DoMessage(cGZMessage &msg);
-	virtual bool WindowSetup_00449C70();
-	virtual bool WindowShutdown_00449C70();
-	virtual void ReadPreferences_00449C70();
-	virtual bool ReadCommandLine_00449C70();
-	virtual void SetupWinCtrlMgr_00449C70();
-	virtual void P9_00449C70();
-	virtual void SetupFontSet_00449C70();
-	virtual void FullGamePause_00449C70(bool b);
-	virtual void GainLoseFocus_00449C70(bool b);
-};
 #pragma code_seg(".text$00449C70")
-bool cSC4App_00449C70::OnIdle(uint32_t)
+bool cSC4App::OnIdle(uint32_t)
 {
-	if (AT(cRZTimer, 0x354).GetElapsedTime() > 1000)
+	if (mTimer_0x360.GetElapsedTime() > 1000)
 	{
-		AT(cRZTimer, 0x354).Restart();
+		mTimer_0x360.Restart();
 		uint32_t value;
-		cRZTimer *t384 = &AT(cRZTimer, 0x384);
+		cRZTimer *t384 = &mTimer_0x390;
 		if (t384->GetElapsedTime() >= 300)
 		{
 			value = 60;
-			AT(cRZTimer, 0x36C).Restart();
+			mTimer_0x378.Restart();
 		}
 		else
 		{
-			value = AT(cRZTimer, 0x36C).GetElapsedTime();
-			uint32_t limit = AT(uint32_t, 0x39C);
+			value = mTimer_0x378.GetElapsedTime();
+			uint32_t limit = mTime_0x3A8;
 			if (value <= limit)
 				goto skip;
 
-			AT(cRZTimer, 0x36C).SetElapsedTime((unsigned __int64)(limit - AT(uint32_t, 0x3A0)));
+			mTimer_0x378.SetElapsedTime((unsigned __int64)(limit - mTime_0x3AC));
 		}
 		t384->Restart();
 		if (cIGZMessageServer2 *server = gMessageServer_00449C70)
@@ -187,19 +108,19 @@ bool cSC4App_00449C70::OnIdle(uint32_t)
 			msg->Release();
 		}
 	skip:
-		if (AT(cRZTimer, 0x314).GetElapsedTime() > AT(uint32_t, 0x32C))
+		if (mTimer_0x320.GetElapsedTime() > mTime_0x338)
 		{
-			AT(cRZTimer, 0x314).Restart();
+			mTimer_0x320.Restart();
 			this->SavePreferences();
 		}
-		if (AT(cRZTimer, 0x334).GetElapsedTime() > AT(uint32_t, 0x34C))
+		if (mTimer_0x340.GetElapsedTime() > mTime_0x358)
 		{
-			AT(cRZTimer, 0x334).Restart();
+			mTimer_0x340.Restart();
 			if (cGlobalCA8_00449C70 *x = gGlobalCA8_00449C70)
 				x->Slot43();
 		}
 	}
-	if (AT(bool, 0x5C5))
+	if (mFlag5D1)
 		cRZThread::SleepCurrentThread(250000);
 	return false;
 }

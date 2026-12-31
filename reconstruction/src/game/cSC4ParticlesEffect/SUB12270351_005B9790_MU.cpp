@@ -1,36 +1,25 @@
 #include <algorithm>
 #include <math.h>
 #include <vector>
+#include "cS3DVector3.h"
 
 typedef unsigned int uint32_t;
 
-struct cS3DVector3_005B9790
-{
-	cS3DVector3_005B9790() {}
-	cS3DVector3_005B9790(float x, float y, float z) : fX(x), fY(y), fZ(z) {}
-	cS3DVector3_005B9790 &operator=(const cS3DVector3_005B9790 &other) { fX = other.fX; fY = other.fY; fZ = other.fZ; return *this; }
-	cS3DVector3_005B9790 &operator+=(const cS3DVector3_005B9790 &other) { fX += other.fX; fY += other.fY; fZ += other.fZ; return *this; }
-	cS3DVector3_005B9790 &operator*=(float factor) { fX *= factor; fY *= factor; fZ *= factor; return *this; }
-	float LengthSquared() const { return fX * fX + (fY * fY + fZ * fZ); }
-	float fX;
-	float fY;
-	float fZ;
-};
-inline cS3DVector3_005B9790 operator+(const cS3DVector3_005B9790 &a, const cS3DVector3_005B9790 &b) { return cS3DVector3_005B9790(a.fX + b.fX, a.fY + b.fY, a.fZ + b.fZ); }
-inline cS3DVector3_005B9790 operator-(const cS3DVector3_005B9790 &a, const cS3DVector3_005B9790 &b) { return cS3DVector3_005B9790(a.fX - b.fX, a.fY - b.fY, a.fZ - b.fZ); }
-inline cS3DVector3_005B9790 operator*(const cS3DVector3_005B9790 &v, float factor) { return cS3DVector3_005B9790(v.fX * factor, v.fY * factor, v.fZ * factor); }
-inline cS3DVector3_005B9790 operator*(float factor, const cS3DVector3_005B9790 &v) { return cS3DVector3_005B9790(factor * v.fX, factor * v.fY, factor * v.fZ); }
+__forceinline float LengthSquared(const cS3DVector3 &vector)
+{ return vector.x * vector.x + (vector.y * vector.y + vector.z * vector.z); }
+
+inline cS3DVector3 operator*(float factor, const cS3DVector3 &v) { return cS3DVector3(factor * v.x, factor * v.y, factor * v.z); }
 
 struct cS3DTransform_005B9790
 {
-	cS3DVector3_005B9790 Rotate(float x, float y, float z) const
+	cS3DVector3 Rotate(float x, float y, float z) const
 	{
-		return cS3DVector3_005B9790(x * rotation[0][0] + y * rotation[0][1] + z * rotation[0][2],
+		return cS3DVector3(x * rotation[0][0] + y * rotation[0][1] + z * rotation[0][2],
 			x * rotation[1][0] + y * rotation[1][1] + z * rotation[1][2],
 			x * rotation[2][0] + (y * rotation[2][1] + z * rotation[2][2]));	// the binary groups this row like this
 	}
 	float rotation[3][3];
-	cS3DVector3_005B9790 translation;
+	cS3DVector3 translation;
 	float scale;
 };
 
@@ -81,9 +70,9 @@ struct cParticle_005B9790
 	bool alive;
 	float age;
 	float lifetime;
-	cS3DVector3_005B9790 position;
+	cS3DVector3 position;
 	float field_0x18;
-	cS3DVector3_005B9790 velocity;
+	cS3DVector3 velocity;
 };
 
 extern float DAT_00b0a664_005B9790;	// 1.0f, in the data section; the other 1.0f of this function are literals
@@ -95,7 +84,7 @@ public:
 	bool UpdateParticlePhysics(cParticle_005B9790 *particle, float time);
 private:
 	void MoveInTractorBeam_005B9790(cParticle_005B9790 *particle, float step);	// 0x5B6600
-	bool CollideWithTerrain_005B9790(cParticle_005B9790 *particle, cS3DVector3_005B9790 *worldPosition, float step);	// 0x5B8DC0
+	bool CollideWithTerrain_005B9790(cParticle_005B9790 *particle, cS3DVector3 *worldPosition, float step);	// 0x5B8DC0
 	void CollideWithBuildings_005B9790(cParticle_005B9790 *particle);	// 0x5B8020
 
 	char pad_0x00[0x24];
@@ -103,9 +92,9 @@ private:
 	char pad_0x28[0xa0];
 	cS3DTransform_005B9790 mTransform;	// +0xc8
 	char pad_0xfc[0x40];
-	cS3DVector3_005B9790 mAcceleration;	// +0x13c
+	cS3DVector3 mAcceleration;	// +0x13c
 	char pad_0x148[0x30];
-	cS3DVector3_005B9790 mAttractor;	// +0x178
+	cS3DVector3 mAttractor;	// +0x178
 	char pad_0x184[0x70];
 	float mCitySizeX;	// +0x1f4
 	float mCitySizeZ;
@@ -127,45 +116,45 @@ bool cSC4ParticlesEffect_005B9790::UpdateParticlePhysics(cParticle_005B9790 *par
 			MoveInTractorBeam_005B9790(particle, step);
 		else
 		{
-			cS3DVector3_005B9790 move = step * particle->velocity;
-			particle->position.fX += move.fX;
-			particle->position.fY += move.fY;
-			particle->position.fZ += move.fZ;
+			cS3DVector3 move = step * particle->velocity;
+			particle->position.x += move.x;
+			particle->position.y += move.y;
+			particle->position.z += move.z;
 		}
-		cS3DVector3_005B9790 gain = step * mAcceleration;
+		cS3DVector3 gain = step * mAcceleration;
 		// the sum is kept in three slots of its own (0x14 to 0x1c) before it is written back
-		float velocityX = gain.fX + particle->velocity.fX;
-		float velocityY = gain.fY + particle->velocity.fY;
-		float velocityZ = gain.fZ + particle->velocity.fZ;
-		particle->velocity.fX = velocityX;
-		particle->velocity.fY = velocityY;
-		particle->velocity.fZ = velocityZ;
+		float velocityX = gain.x + particle->velocity.x;
+		float velocityY = gain.y + particle->velocity.y;
+		float velocityZ = gain.z + particle->velocity.z;
+		particle->velocity.x = velocityX;
+		particle->velocity.y = velocityY;
+		particle->velocity.z = velocityZ;
 		if (mDescription->HasFlag(27))
 		{
-			cS3DVector3_005B9790 direction = mAttractor - particle->position;
-			float lengthSquared = direction.LengthSquared();
+			cS3DVector3 direction = mAttractor - particle->position;
+			float lengthSquared = LengthSquared(direction);
 			if (lengthSquared > 0.0f)
 			{
 				float length = sqrtf(lengthSquared);
 				direction *= DAT_00b0a664_005B9790 / length;
 				float strength = mDescription->attractorStrength.Sample(std::min(length / mDescription->attractorRange, 1.0f));
-				cS3DVector3_005B9790 pull = direction * strength;
-				particle->velocity.fX += pull.fX;
-				particle->velocity.fY += pull.fY;
-				particle->velocity.fZ += pull.fZ;
+				cS3DVector3 pull = direction * strength;
+				particle->velocity.x += pull.x;
+				particle->velocity.y += pull.y;
+				particle->velocity.z += pull.z;
 			}
 		}
 		float damping = 1.0f - time * mDescription->damping;
-		particle->velocity.fX *= damping;
-		particle->velocity.fY *= damping;
-		particle->velocity.fZ *= damping;
+		particle->velocity.x *= damping;
+		particle->velocity.y *= damping;
+		particle->velocity.z *= damping;
 		// each component is loaded once and used for all three rows
-		float x = particle->position.fX;
-		float y = particle->position.fY;
-		float z = particle->position.fZ;
-		cS3DVector3_005B9790 worldPosition = mTransform.Rotate(x, y, z) * mTransform.scale;
+		float x = particle->position.x;
+		float y = particle->position.y;
+		float z = particle->position.z;
+		cS3DVector3 worldPosition = mTransform.Rotate(x, y, z) * mTransform.scale;
 		worldPosition += mTransform.translation;
-		if (worldPosition.fX > 0.0f && worldPosition.fZ > 0.0f && worldPosition.fX < mCitySizeX && worldPosition.fZ < mCitySizeZ)
+		if (worldPosition.x > 0.0f && worldPosition.z > 0.0f && worldPosition.x < mCitySizeX && worldPosition.z < mCitySizeZ)
 		{
 			if (mDescription->HasFlag(8) || mDescription->HasFlag(10))
 			{

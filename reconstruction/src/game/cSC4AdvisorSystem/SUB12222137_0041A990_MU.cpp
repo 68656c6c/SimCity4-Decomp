@@ -57,7 +57,7 @@ public:
 	virtual bool RemoveAdvisor(int32_t dwAdvisorID);
 	virtual cISC4Advisor *GetAdvisor(int32_t dwAdvisorID);
 	virtual std::map<int32_t, cRZAutoRefCount<cISC4Advisor> > &GetAdvisors();
-	virtual void *GetRandom();
+	virtual cRZRandom *GetRandom();
 	virtual cISCLua *GetScriptingContext();
 	virtual bool DoLink(const cIGZString &szUnknown);
 	virtual bool SetGlobalValue(const char *pszTuningVar, double dValue);

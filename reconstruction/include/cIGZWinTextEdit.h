@@ -62,7 +62,7 @@ public:
 	virtual void GetText(cIGZString &text) = 0;   // slot 45
 	virtual void GetText(char *textBuffer, uint32_t *length) = 0;   // slot 44
 	virtual uint32_t GetTextLength() = 0;
-	virtual bool SetText(char *text, uint32_t textLength, bool sendTextChangedMessage) = 0;   // slot 49
+	virtual bool SetText(const char *text, uint32_t textLength, bool sendTextChangedMessage) = 0;   // slot 49
 	virtual void SetText(const cIGZString &text, bool sendTextChangedMessage) = 0;   // slot 48
 	virtual uint32_t InsertText(char *text, uint32_t textLength, uint32_t index) = 0;   // slot 51
 	virtual void InsertText(char *text, uint32_t textLength, uint32_t line, uint32_t column) = 0;   // slot 50

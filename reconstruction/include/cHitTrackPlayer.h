@@ -32,6 +32,7 @@
 #include "cIPropertyStore.h"
 #include "cSndValue.h"
 #include "models/RZSysServPtr.h"
+#include "cISndService.h"
 class cISndSync;
 class cISndIdSource;
 class cISndObj28;
@@ -89,41 +90,7 @@ public:
 	T *p;
 };
 
-// the sound service 0x106077D2 (as GetService913C9E in w3_3c1cf59e.cpp)
-class cIService913C9E : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual void Unused09() = 0;
-	virtual void Unused10() = 0;
-	virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual void Unused13() = 0;
-	virtual void Unused14() = 0;
-	virtual void Unused15() = 0;
-	virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Unused18() = 0;
-	virtual void Unused19() = 0;
-	virtual void Unused20() = 0;
-	virtual void Unused21() = 0;
-	virtual void Unused22() = 0;
-	virtual void Unused23() = 0;
-	virtual void Unused24() = 0;
-	virtual void Unused25() = 0;
-	virtual void Unused26() = 0;
-	virtual void Unused27() = 0;
-	virtual void Unused28() = 0;
-	virtual void Unused29() = 0;
-	virtual bool AddTarget(cI5B34F0AF *target, uint32_t priority) = 0;   // +0x78
-	virtual bool RemoveTarget(cI5B34F0AF *target) = 0;                   // +0x7C
-};
-cIService913C9E *GetService913C9E();  // 0x00913C9E
+cISndService *GetService913C9E();  // 0x00913C9E
 
 class cISndInfoB : public cIGZUnknown
 {
@@ -268,7 +235,7 @@ public:
 
 extern int gSndTrackCount;   // 0x00B633B4
 
-class cIGZService106077D2 : public cIService913C9E {};
+class cIGZService106077D2 : public cISndService {};
 
 class cHitTrackPlayer : public cITrack, public cIPropertyStore, public cI306077D2,
 	public cI206077D2, public cIAA11A64F, public cI5B34F0AF, public cIDD583E2D,
@@ -371,7 +338,7 @@ public:
 	virtual bool SetName(cIGZString *);
 	virtual bool GetName(uint32_t);
 	virtual bool Unknown35(uint32_t, uint32_t, uint32_t);
-	virtual bool Unknown36(uint32_t, uint32_t);
+	virtual bool Unknown36(const cRZString *name, uint32_t);
 
 	// 0xAA11A64F
 	virtual bool Notify();

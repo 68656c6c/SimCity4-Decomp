@@ -1,145 +1,14 @@
 // flags: o1
-// A window over the framework's base class cGZWin (cGZWin.h) and its interface cIGZWin.
-#include <stddef.h>
-#include <time.h>
-#include <stdlib.h>
-#include <list>
-#include <map>
-#include <string>
-#include <algorithm>
+// The message box; class and members in cGZWinMsgBox.h.
 #include "gzcom.h"
-#include "cRZAutoRefCount.h"
-#include "cRZUnknown.h"
-#include "cRZRect.h"
-#include "cGZWin.h"
-#include "cIGZBuffer.h"
-#include "cIGZCursor.h"
-#include "cIGZDrawContext.h"
-#include "cIGZDrawSystem.h"
-#include "cIGZGraphicSystem.h"
-#include "cIGZWinCtrlMgr.h"
-#include "cIGZWinKeyAccelerator.h"
+#include "cGZWinMsgBox.h"
 #include "cIGZWinMgr.h"
-#include "models/RZSysServPtr.h"
-#include "cMsgStr.h"
-
-typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
-typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-#pragma warning(disable: 4716)
-// ---- cGZWinMsgBox (Mac name; interface id 0x57C at +0xDC): a modal message
-// box window on cGZWinY (0xAE2398, the keyboard-post base at +0xD8, whose
-// members are defined elsewhere). Vtables 0xAE2648 (window), 0xAE2638 (cIGZWinY),
-// 0xAE2604 (cIGZWinMsgBox).
-class cIGZWinY : public cIGZUnknown
-{
-public:
-	virtual void Post(uint32_t data) = 0;   // slot 3
-};
-
-class cGZWinY : public cGZWin, public cIGZWinY
-{
-public:
-	cGZWinY();   // 0x009CDB5A
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);   // 0x009DA629
-	virtual uint32_t AddRef();   // 0x008FB729
-	virtual uint32_t Release();   // 0x008FB72E
-	virtual bool GZOnCharacter(uint8_t character);   // 0x0091559A
-	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);   // 0x009DA676
-	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);   // 0x0092B33A
-	virtual ~cGZWinY();   // 0x009DA656
-	virtual void Post(uint32_t data);   // 0x009DA6C5
-};
-
-class cIGZMsgImage : public cIGZUnknown
-{
-public:
-	virtual void u03() = 0; virtual void u04() = 0; virtual void u05() = 0; virtual void u06() = 0;
-	virtual void u07() = 0; virtual void u08() = 0; virtual void u09() = 0; virtual void u10() = 0;
-	virtual void u11() = 0;
-	virtual int32_t Prepare(const cRZRect *rect, uint32_t a, uint32_t b) = 0;   // slot 12
-};
-
-class cIGZWinMgrD : public cIGZUnknown
-{
-public:
-	virtual void u03() = 0; virtual void u04() = 0; virtual void u05() = 0; virtual void u06() = 0;
-	virtual void u07() = 0; virtual void u08() = 0;
-	virtual bool GZWinMsgPost(uint32_t a, uint32_t b, uint32_t c) = 0;   // 9
-	virtual void u10() = 0; virtual void u11() = 0; virtual void u12() = 0; virtual void u13() = 0;
-	virtual void u14() = 0; virtual void u15() = 0; virtual void u16() = 0; virtual void u17() = 0;
-	virtual void u18() = 0; virtual void u19() = 0; virtual void u20() = 0; virtual void u21() = 0;
-	virtual void u22() = 0; virtual void u23() = 0;
-	virtual bool IsWindowValid(cIGZWin *win) = 0;   // 24
-};
-
-class cIGZWinD : public cIGZUnknown
-{
-public:
-	virtual void u03() = 0; virtual void u04() = 0; virtual void u05() = 0;
-	virtual cIGZWinMgrD *GetWinMgr() = 0;   // slot 6
-};
-
-class cIGZWinMsgBox : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // 3
-	virtual bool CreateDlgText(cIGZString *text, uint32_t flags) = 0;   // 4
-	virtual bool CreateDlgTitle(cIGZString *text, cIGZString *caption, uint32_t flags) = 0;   // 5
-	virtual bool DestroyDlg() = 0;   // 6
-	virtual void SetTitleFillRGB(uint8_t red, uint8_t green, uint8_t blue) = 0;   // 7
-	virtual void SetTitleFill(uint32_t color) = 0;   // 8
-	virtual cIGZWin *GetDefaultButton() = 0;   // 9
-	virtual cIGZWin *GetCancelButton() = 0;   // 10
-	virtual cIGZWin *GetTitleText() = 0;   // 11
-	virtual cIGZWin *GetMessageText() = 0;   // 12
-};
-
-class cGZWinMsgBox : public cGZWinY, public cIGZWinMsgBox
-{
-public:
-	cGZWinMsgBox();   // 0x009CDBA5
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool GZPaint();
-	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnCommand(uint32_t command, uint32_t data);
-	virtual ~cGZWinMsgBox();
-	virtual cIGZWin *AsIGZWin();
-	virtual bool CreateDlgText(cIGZString *text, uint32_t flags);
-	virtual bool CreateDlgTitle(cIGZString *text, cIGZString *caption, uint32_t flags);
-	virtual bool DestroyDlg();
-	virtual void SetTitleFillRGB(uint8_t red, uint8_t green, uint8_t blue);
-	virtual void SetTitleFill(uint32_t color);
-	virtual cIGZWin *GetDefaultButton();   // 0x009D8564
-	virtual cIGZWin *GetCancelButton();   // 0x009D858F
-	virtual cIGZWin *GetTitleText();
-	virtual cIGZWin *GetMessageText();
-
-protected:
-	cMsgStr text;                // +0xE0
-	uint32_t style;              // +0xF4
-	uint32_t titleFill;          // +0xF8
-	cIGZUnknown *defaultButton;  // +0xFC
-	cIGZUnknown *cancelButton;   // +0x100
-	cIGZWin *titleText;          // +0x104
-	cIGZWin *messageText;        // +0x108
-	cIGZMsgImage *image;         // +0x10C
-	uint32_t frameA;             // +0x110
-	uint32_t frameB;             // +0x114
-};
 
 #pragma code_seg(".text$009CD88C")
 bool cGZWinMsgBox::QueryInterface(uint32_t iid, void **outPtr)
 {
 	if (iid != 0x57C)
-		return cGZWinY::QueryInterface(iid, outPtr);
+		return cGZWinDlg::QueryInterface(iid, outPtr);
 	*outPtr = static_cast<cIGZWinMsgBox *>(this);
 	AddRef();
 	return true;
@@ -225,7 +94,7 @@ bool cGZWinMsgBox::GZOnCommand(uint32_t command, uint32_t data)
 {
 	if (command != 0x287259F6)
 		return false;
-	((cIGZWinD *)(cIGZWin *)this)->GetWinMgr()->GZWinMsgPost(0xF, (uint32_t)(cGZWin *)this, data);
+	GetWindowManager()->GZWinMsgPost(0xF, (uint32_t)(cGZWin *)this, data);
 	return true;
 }
 
@@ -236,10 +105,10 @@ cIGZWin *cGZWinMsgBox::AsIGZWin()
 }
 
 #pragma code_seg(".text$009CDAB2")
-bool cGZWinMsgBox::CreateDlgTitle(cIGZString *text, cIGZString *caption, uint32_t flags)
+bool cGZWinMsgBox::CreateDlgTitle(const cIGZString &text, const cIGZString &caption, uint32_t flags)
 {
-	(*(cIGZString *)&this->text) = *text;
-	SetCaption(*caption);
+	static_cast<cIGZString &>(this->text) = text;
+	SetCaption(caption);
 	style = flags;
 	defaultButton = 0;
 	cancelButton = 0;
@@ -250,9 +119,9 @@ bool cGZWinMsgBox::CreateDlgTitle(cIGZString *text, cIGZString *caption, uint32_
 }
 
 #pragma code_seg(".text$009CDAF1")
-bool cGZWinMsgBox::CreateDlgText(cIGZString *text, uint32_t flags)
+bool cGZWinMsgBox::CreateDlgText(const cIGZString &text, uint32_t flags)
 {
-	(*(cIGZString *)&this->text) = *text;
+	static_cast<cIGZString &>(this->text) = text;
 	style = flags;
 	defaultButton = 0;
 	cancelButton = 0;
@@ -296,13 +165,13 @@ cGZWinMsgBox::cGZWinMsgBox()
 }
 
 #pragma code_seg(".text$009CDC23")
-cIGZWin *cGZWinMsgBox::GetTitleText()
+cIGZWinText *cGZWinMsgBox::GetTitleText()
 {
 	return titleText;
 }
 
 #pragma code_seg(".text$009CDC27")
-cIGZWin *cGZWinMsgBox::GetMessageText()
+cIGZWinText *cGZWinMsgBox::GetMessageText()
 {
 	return messageText;
 }

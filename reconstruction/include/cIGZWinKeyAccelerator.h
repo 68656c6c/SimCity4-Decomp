@@ -19,7 +19,7 @@ public:
 	virtual bool TestForAccelerator(const cGZMessage &input, cGZMessage &msg) = 0;   // slot 11
 	virtual bool TestForAccelerator(uint32_t keyCode, uint32_t modifiers, bool keyDown, uint32_t &messageID) = 0;   // slot 10
 	virtual bool TestForAccelerator(uint32_t keyCode, uint32_t modifiers, bool keyDown, cGZMessage &msg) = 0;   // slot 9
-	virtual bool GetKeysForAccelerator(uint32_t keyCode, uint32_t *keys, uint32_t &keyCount) = 0;   // slot 13
+	virtual uint32_t GetKeysForAccelerator(uint32_t keyCode, uint32_t *keys, uint32_t &keyCount) = 0;   // slot 13; 0x009D5EDE returns the number of keys, gzcom-dll has bool
 	virtual bool ProcessAccelerator(const cGZMessage &msg) = 0;
 };
 

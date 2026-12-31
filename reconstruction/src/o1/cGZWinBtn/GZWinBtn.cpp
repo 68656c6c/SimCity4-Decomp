@@ -29,6 +29,8 @@ typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactor
 #include <string>
 #include <algorithm>
 #include "cRZCallbackTimer.h"
+#include "cIGZWinBtn.h"
+#include "cGZWinBtn.h"
 #pragma warning(disable: 4716)
 
 // ---- cGZWinBtn (name from the Mac build symbols, interface ID 0x8810 =
@@ -128,185 +130,6 @@ struct cTipRequest
 typedef void (__cdecl *TimerFunc)(void *arg);
 class cIGZScheduler;
 
-class cIGZWinBtn : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;                                    // 3
-	virtual bool GetBtnFlag(int32_t flag) = 0;                          // 4
-	virtual bool SetBtnFlag(int32_t flag, bool value) = 0;              // 5
-	virtual bool ToggleOn() = 0;                                        // 6
-	virtual bool ToggleOff() = 0;                                       // 7
-	virtual int32_t IsOn() = 0;                                         // 8
-	virtual bool SetChecked(bool value) = 0;                            // 9
-	virtual int32_t IsChecked() = 0;                                    // 10
-	virtual int32_t GetStyle() = 0;                                     // 11
-	virtual bool SetStyle(int32_t style, cIGZBuffer *image, const cRZRect *area) = 0;   // 12
-	virtual bool SetButtonStyle(int32_t style) = 0;                     // 13
-	virtual int32_t GetImageW() = 0;                                    // 14
-	virtual int32_t GetImageH() = 0;                                    // 15
-	virtual bool GetImageArea(cRZRect *area) = 0;                       // 16
-	virtual bool SetBuffer(cIGZBuffer *image) = 0;                      // 17
-	virtual bool GetBuffer(cIGZBuffer **image) = 0;                     // 18
-	virtual bool SetFont(cIGZFont *font) = 0;                           // 19
-	virtual bool SetFontStyle(uint32_t style) = 0;                      // 20
-	virtual bool GetFontStyle(uint32_t *style) = 0;                     // 21
-	virtual bool SetFontColorPacked(int32_t index, uint32_t color) = 0;    // 22
-	virtual bool SetFontColorNative(int32_t index, uint32_t color) = 0;    // 23
-	virtual bool GetFontColorPacked(int32_t index, uint32_t *color) = 0;   // 24
-	virtual bool GetFontColorNative(int32_t index, uint32_t *color) = 0;   // 25
-	virtual bool ClearFontColor(int32_t index) = 0;                     // 26
-	virtual bool SetCaptionStyle(int32_t style) = 0;                    // 27
-	virtual bool GetCaptionStyle(int32_t *style) = 0;                   // 28
-	virtual bool SetGutters_009B0F9E(uint8_t a, uint8_t b, uint8_t c, uint8_t d) = 0;   // 29
-	virtual bool SetGutters2(uint8_t a, uint8_t b) = 0;                 // 30
-	virtual bool GetGutters4(int32_t *a, int32_t *b, int32_t *c, int32_t *d) = 0;   // 31
-	virtual bool GetGutters_009B008D(int32_t *a, int32_t *b) = 0;               // 32
-	virtual bool FitSizeToContent() = 0;                                // 33
-	virtual bool GetMinMaxInfo(cRZRect *info) = 0;                      // 34
-	virtual bool SetTipText(cIGZString *text) = 0;                      // 35
-	virtual bool GetTipText(cIGZString *text) = 0;                      // 36
-	virtual bool ClearTipText() = 0;                                    // 37
-	virtual bool SetTipPlacementType(int32_t type) = 0;                 // 38
-	virtual bool GetTipPlacementType(int32_t *type) = 0;                // 39
-	virtual bool SetTipPlacementOffsets(int32_t x, int32_t y) = 0;      // 40
-	virtual bool GetTipPlacementOffsets(int32_t *x, int32_t *y) = 0;    // 41
-	virtual bool SetTipColor(int32_t index, uint8_t red, uint8_t green, uint8_t blue) = 0;   // 42
-	virtual bool GetTipColor(int32_t index, uint8_t *red, uint8_t *green, uint8_t *blue) = 0;   // 43
-	virtual void Flash(uint32_t count, uint32_t period) = 0;            // 44
-	virtual bool SetSoundID(int32_t type, uint32_t soundID) = 0;        // 45
-	virtual uint32_t GetSoundID(int32_t type) = 0;                      // 46
-	virtual void SetID(uint32_t id) = 0;                                // 47 (also cGZWin's)
-	virtual uint32_t GetID() const = 0;                                 // 48 (also cGZWin's)
-	virtual cIGZString &SetCaption(cIGZString const &text) = 0;         // 49 (also cGZWin's)
-	virtual cIGZString *GetCaption() const = 0;                         // 50 (also cGZWin's)
-	// (the interface's vtable at 0x00ADDA20 ends here, at 51 slots; slots 51
-	// and 52 of cGZWinBtn's primary vtable are cGZWinBtn's own new virtuals,
-	// ButtonActivated and ButtonRightClicked, declared in the class)
-};
-
-class cGZWinBtn : public cIGZWinBtn, public cGZWin
-{
-public:
-	cGZWinBtn();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool DoMessage(cGZMessage &msg);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
-	virtual uint32_t SetFlag(uint32_t flag, bool value);
-	virtual void SetKeyEquivalent(uint32_t value);
-	virtual bool GZPaint();
-	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnMouseMove(int32_t x, int32_t z, uint32_t flags); // 0x0092973B
-	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseDownR(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseUpR(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnCaptureChanged(cIGZWin *oldCapture, cIGZWin *newCapture);
-	virtual bool GZOnMouseEnter(cIGZWin *previous);
-	virtual bool GZOnMouseExit(cIGZWin *data);
-	virtual ~cGZWinBtn();
-	virtual cIGZWin *AsIGZWin();
-	virtual bool GetBtnFlag(int32_t flag);
-	virtual bool SetBtnFlag(int32_t flag, bool value);
-	virtual bool ToggleOn();
-	virtual bool ToggleOff();
-	virtual int32_t IsOn();
-	virtual bool SetChecked(bool value);
-	virtual int32_t IsChecked();
-	virtual int32_t GetStyle();
-	virtual bool SetStyle(int32_t style, cIGZBuffer *image, const cRZRect *area);
-	virtual bool SetButtonStyle(int32_t style);
-	virtual int32_t GetImageW();
-	virtual int32_t GetImageH();
-	virtual bool GetImageArea(cRZRect *area);
-	virtual bool SetBuffer(cIGZBuffer *image);
-	virtual bool GetBuffer(cIGZBuffer **image);
-	virtual bool SetFont(cIGZFont *font);
-	virtual bool SetFontStyle(uint32_t style);
-	virtual bool GetFontStyle(uint32_t *style);
-	virtual bool SetFontColorPacked(int32_t index, uint32_t color);
-	virtual bool SetFontColorNative(int32_t index, uint32_t color);
-	virtual bool GetFontColorPacked(int32_t index, uint32_t *color);
-	virtual bool GetFontColorNative(int32_t index, uint32_t *color);
-	virtual bool ClearFontColor(int32_t index);
-	virtual bool SetCaptionStyle(int32_t style);
-	virtual bool GetCaptionStyle(int32_t *style);
-	virtual bool SetGutters_009B0F9E(uint8_t a, uint8_t b, uint8_t c, uint8_t d);
-	virtual bool SetGutters2(uint8_t a, uint8_t b);
-	virtual bool GetGutters4(int32_t *a, int32_t *b, int32_t *c, int32_t *d);
-	virtual bool GetGutters_009B008D(int32_t *a, int32_t *b);
-	virtual bool FitSizeToContent();
-	virtual bool GetMinMaxInfo(cRZRect *info);
-	virtual bool SetTipText(cIGZString *text);
-	virtual bool GetTipText(cIGZString *text);
-	virtual bool ClearTipText();
-	virtual bool SetTipPlacementType(int32_t type);
-	virtual bool GetTipPlacementType(int32_t *type);
-	virtual bool SetTipPlacementOffsets(int32_t x, int32_t y);
-	virtual bool GetTipPlacementOffsets(int32_t *x, int32_t *y);
-	virtual bool SetTipColor(int32_t index, uint8_t red, uint8_t green, uint8_t blue);
-	virtual bool GetTipColor(int32_t index, uint8_t *red, uint8_t *green, uint8_t *blue);
-	virtual void Flash(uint32_t count, uint32_t period);
-	virtual bool SetSoundID(int32_t type, uint32_t soundID);
-	virtual uint32_t GetSoundID(int32_t type);
-	virtual void SetID(uint32_t id);
-	virtual uint32_t GetID() const;
-	virtual cIGZString &SetCaption(cIGZString const &text);
-	virtual cIGZString *GetCaption() const;
-	virtual bool ButtonActivated();
-	virtual bool ButtonRightClicked();
-
-	bool set_btn_flag(int32_t flag, bool value);   // 0x009B13DD
-	void play_sound(int32_t type);                 // 0x009B071A
-	void update_text_size();                       // 0x009B09B7
-	void update_text_pos(const cRZRect *area);     // 0x009B0B87
-	bool on_layout(int32_t width, int32_t height); // 0x009B0C08
-	bool hide_tip();                               // 0x009B101E
-	bool show_tip();                               // 0x009B1AC0
-	static void __cdecl FlashTick(void *arg);      // 0x009B0311
-	bool btn_paint_bmp();                          // 0x009B0575
-	bool btn_paint_flat();                         // 0x009B066C
-	void btn_paint_label();                        // 0x009B1541
-
-protected:
-	const std::string &CaptionString() const
-	{
-		return *reinterpret_cast<const std::string *>(reinterpret_cast<const char *>(&caption) + 4);
-	}
-	std::string &TipString()
-	{
-		return *reinterpret_cast<std::string *>(reinterpret_cast<char *>(&tipText) + 4);
-	}
-
-	uint32_t btnFlags;                     // +0xDC
-	cRZString unusedString;                // +0xE0
-	int16_t textX, textY;                  // +0xF4
-	int16_t textW, textH;                  // +0xF8
-	int32_t captionStyle;                  // +0xFC
-	int16_t captionAlign;                  // +0x100
-	uint8_t gutterL, gutterT, gutterR, gutterB;   // +0x102
-	cRZAutoRefCountA<cIGZFont> font;       // +0x108
-	uint32_t fontStyle;                    // +0x10C
-	uint32_t fontColors[6];                // +0x110 (0x8000000: unset)
-	uint32_t soundIDs[3];                  // +0x128
-	int32_t style;                         // +0x134
-	int32_t state;                         // +0x138
-	cRZRect imageRect;                     // +0x13C
-	int32_t drawX, drawY, drawZ;           // +0x14C
-	cRZAutoRefCountA<cIGZBuffer> image;    // +0x158
-	cRZString tipText;                     // +0x15C
-	uint32_t tipHandle;                    // +0x170
-	uint32_t tipFlags;                     // +0x174
-	int16_t tipOffsetX, tipOffsetY;        // +0x178
-	uint32_t tipColors[3];                 // +0x17C
-	uint32_t flashCount;                   // +0x188
-	cRZCallbackTimer flashTimer;           // +0x18C
-};
-
 #pragma code_seg(".text$009AFFD3")
 bool cGZWinBtn::QueryInterface(uint32_t iid, void **outPtr)
 {
@@ -344,56 +167,56 @@ int32_t cGZWinBtn::GetStyle()
 }
 
 #pragma code_seg(".text$009B0034")
-bool cGZWinBtn::GetCaptionStyle(int32_t *out)
+bool cGZWinBtn::GetCaptionStyle(int32_t &out) const
 {
-	*out = captionStyle;
+	out = captionStyle;
 	return true;
 }
 
 #pragma code_seg(".text$009B0045")
-bool cGZWinBtn::GetFontStyle(uint32_t *out)
+bool cGZWinBtn::GetFontStyle(uint32_t &out)
 {
 	if (fontStyle)
 	{
-		*out = fontStyle;
+		out = fontStyle;
 		return true;
 	}
 	return false;
 }
 
 #pragma code_seg(".text$009B005E")
-bool cGZWinBtn::GetImageArea(cRZRect *area)
+bool cGZWinBtn::GetImageArea(cRZRect &area) const
 {
-	*area = imageRect;
+	area = imageRect;
 	return true;
 }
 
 #pragma code_seg(".text$009B0075")
-bool cGZWinBtn::SetGutters2(uint8_t a, uint8_t b)
+bool cGZWinBtn::SetGutters(uint8_t a, uint8_t b)
 {
-	return SetGutters_009B0F9E(a, b, a, b);
+	return SetGutters(a, b, a, b);
 }
 
 #pragma code_seg(".text$009B008D")
-bool cGZWinBtn::GetGutters_009B008D(int32_t *a, int32_t *b)
+bool cGZWinBtn::GetGutters(int32_t &a, int32_t &b) const
 {
-	*a = gutterL;
-	*b = gutterT;
+	a = gutterL;
+	b = gutterT;
 	return true;
 }
 
 #pragma code_seg(".text$009B0116")
-bool cGZWinBtn::GetGutters4(int32_t *a, int32_t *b, int32_t *c, int32_t *d)
+bool cGZWinBtn::GetGutters(int32_t &a, int32_t &b, int32_t &c, int32_t &d) const
 {
-	*a = gutterL;
-	*b = gutterT;
-	*d = gutterB;
-	*c = gutterR;
+	a = gutterL;
+	b = gutterT;
+	d = gutterB;
+	c = gutterR;
 	return true;
 }
 
 #pragma code_seg(".text$009B014F")
-bool cGZWinBtn::SetFontColorNative(int32_t index, uint32_t color)
+bool cGZWinBtn::SetFontColor(int32_t index, uint32_t color)
 {
 	if (fontColors[index] != color)
 	{
@@ -404,7 +227,7 @@ bool cGZWinBtn::SetFontColorNative(int32_t index, uint32_t color)
 }
 
 #pragma code_seg(".text$009B0174")
-bool cGZWinBtn::SetFontColorPacked(int32_t index, uint32_t color)
+bool cGZWinBtn::SetFontColor(int32_t index, cRZColor color)
 {
 	uint32_t native = ConvertPackedRGBToNative(color);
 	if (fontColors[index] != native)
@@ -416,12 +239,12 @@ bool cGZWinBtn::SetFontColorPacked(int32_t index, uint32_t color)
 }
 
 #pragma code_seg(".text$009B01AB")
-bool cGZWinBtn::GetFontColorNative(int32_t index, uint32_t *color)
+bool cGZWinBtn::GetFontColor(int32_t index, uint32_t &color) const
 {
 	uint32_t value = fontColors[index];
 	if (value != 0x8000000)
 	{
-		*color = value;
+		color = value;
 		return true;
 	}
 	return false;
@@ -430,7 +253,7 @@ bool cGZWinBtn::GetFontColorNative(int32_t index, uint32_t *color)
 #pragma code_seg(".text$009B01CC")
 bool cGZWinBtn::ClearFontColor(int32_t index)
 {
-	SetFontColorNative(index, 0x8000000);
+	SetFontColor(index, 0x8000000);
 	return true;
 }
 
@@ -442,9 +265,9 @@ bool cGZWinBtn::SetTipPlacementType(int32_t type)
 }
 
 #pragma code_seg(".text$009B0252")
-bool cGZWinBtn::GetTipPlacementType(int32_t *type)
+bool cGZWinBtn::GetTipPlacementType(int32_t &type) const
 {
-	*type = tipFlags;
+	type = tipFlags;
 	return true;
 }
 
@@ -457,10 +280,10 @@ bool cGZWinBtn::SetTipPlacementOffsets(int32_t x, int32_t y)
 }
 
 #pragma code_seg(".text$009B0280")
-bool cGZWinBtn::GetTipPlacementOffsets(int32_t *x, int32_t *y)
+bool cGZWinBtn::GetTipPlacementOffsets(int32_t &x, int32_t &y) const
 {
-	*x = tipOffsetX;
-	*y = tipOffsetY;
+	x = tipOffsetX;
+	y = tipOffsetY;
 	return true;
 }
 
@@ -472,12 +295,12 @@ bool cGZWinBtn::SetTipColor(int32_t index, uint8_t red, uint8_t green, uint8_t b
 }
 
 #pragma code_seg(".text$009B02C3")
-bool cGZWinBtn::GetTipColor(int32_t index, uint8_t *red, uint8_t *green, uint8_t *blue)
+bool cGZWinBtn::GetTipColor(int32_t index, uint8_t &red, uint8_t &green, uint8_t &blue) const
 {
-	uint32_t *slot = &tipColors[index];
-	*red = (uint8_t)(*slot >> 16);
-	*green = (uint8_t)(*slot >> 8);
-	*blue = (uint8_t)*slot;
+	const uint32_t *slot = &tipColors[index];
+	red = (uint8_t)(*slot >> 16);
+	green = (uint8_t)(*slot >> 8);
+	blue = (uint8_t)*slot;
 	return true;
 }
 
@@ -489,33 +312,33 @@ bool cGZWinBtn::SetSoundID(int32_t type, uint32_t soundID)
 }
 
 #pragma code_seg(".text$009B0303")
-uint32_t cGZWinBtn::GetSoundID(int32_t type)
+uint32_t cGZWinBtn::GetSoundID(int32_t type) const
 {
 	return soundIDs[type];
 }
 
 #pragma code_seg(".text$009B048D")
-int32_t cGZWinBtn::IsOn()
+bool cGZWinBtn::IsOn() const
 {
 	return btnFlags & 1;
 }
 
 #pragma code_seg(".text$009B0559")
-int32_t cGZWinBtn::GetImageW()
+int32_t cGZWinBtn::GetImageW() const
 {
 	return imageRect.Width();
 }
 
 #pragma code_seg(".text$009B0568")
-int32_t cGZWinBtn::GetImageH()
+int32_t cGZWinBtn::GetImageH() const
 {
 	return imageRect.bottom - imageRect.top;
 }
 
 #pragma code_seg(".text$009B10BF")
-bool cGZWinBtn::GetBuffer(cIGZBuffer **out)
+bool cGZWinBtn::GetBuffer(cIGZBuffer *&out) const
 {
-	*out = image;
+	out = image;
 	return true;
 }
 
@@ -566,11 +389,11 @@ bool cGZWinBtn::ButtonRightClicked()
 }
 
 #pragma code_seg(".text$009B01DF")
-bool cGZWinBtn::SetTipText(cIGZString *text)
+bool cGZWinBtn::SetTipText(const cIGZString &text)
 {
-	if (text->Strlen())
+	if (text.Strlen())
 	{
-		tipText.Copy(*text);
+		tipText.Copy(text);
 		SetBtnFlag(0x100, true);
 	}
 	else
@@ -582,9 +405,9 @@ bool cGZWinBtn::SetTipText(cIGZString *text)
 }
 
 #pragma code_seg(".text$009B022D")
-bool cGZWinBtn::GetTipText(cIGZString *text)
+bool cGZWinBtn::GetTipText(cIGZString &text) const
 {
-	text->Copy(tipText);
+	text.Copy(tipText);
 	return true;
 }
 
@@ -637,7 +460,7 @@ bool cGZWinBtn::SetFontStyle(uint32_t newStyle)
 }
 
 #pragma code_seg(".text$009B0F9E")
-bool cGZWinBtn::SetGutters_009B0F9E(uint8_t a, uint8_t b, uint8_t c, uint8_t d)
+bool cGZWinBtn::SetGutters(uint8_t a, uint8_t b, uint8_t c, uint8_t d)
 {
 	gutterL = a;
 	gutterT = b;
@@ -648,12 +471,12 @@ bool cGZWinBtn::SetGutters_009B0F9E(uint8_t a, uint8_t b, uint8_t c, uint8_t d)
 }
 
 #pragma code_seg(".text$009B0FF1")
-bool cGZWinBtn::GetFontColorPacked(int32_t index, uint32_t *color)
+bool cGZWinBtn::GetFontColor(int32_t index, cRZColor &color) const
 {
 	uint32_t value = fontColors[index];
 	if (value != 0x8000000)
 	{
-		*color = ConvertNativeToPackedRGB(value);
+		color = const_cast<cGZWinBtn *>(this)->ConvertNativeToPackedRGB(value);
 		return true;
 	}
 	return false;
@@ -788,8 +611,8 @@ bool cGZWinBtn::Shutdown()
 			flashTimer.Stop();
 		hide_tip();
 		HideWindow();
-		image.Assign(NULL);
-		font.Assign(NULL);
+		image = NULL;
+		font = NULL;
 		cGZWin::Shutdown();
 	}
 	return true;
@@ -872,7 +695,7 @@ bool cGZWinBtn::GZOnKeyUp(uint32_t key, uint32_t modifiers)
 bool cGZWinBtn::FitSizeToContent()
 {
 	cRZRect info;
-	if (GetMinMaxInfo(&info))
+	if (GetMinMaxInfo(info))
 	{
 		if (info.left != 0 || info.top != 0)
 			SetSize(info.left, info.top);
@@ -1068,7 +891,7 @@ bool cGZWinBtn::SetFont(cIGZFont *newFont)
 {
 	if (font != newFont)
 	{
-		font.Assign(newFont);
+		font = newFont;
 		if (font)
 		{
 			uint32_t foreground = font->GetFontColor();
@@ -1193,7 +1016,7 @@ bool cGZWinBtn::SetStyle(int32_t newStyle, cIGZBuffer *buffer, const cRZRect *ar
 			return false;
 		}
 		if (buffer != image)
-			image.Assign(buffer);
+			image = buffer;
 		int32_t bottom;
 		if (area)
 		{
@@ -1266,7 +1089,7 @@ bool cGZWinBtn::show_tip()
 
 
 #pragma code_seg(".text$009A62BC")
-bool cGZWinBtn::GetBtnFlag(int32_t flag)
+bool cGZWinBtn::GetBtnFlag(int32_t flag) const
 {
 	return (btnFlags & flag) != 0;
 }

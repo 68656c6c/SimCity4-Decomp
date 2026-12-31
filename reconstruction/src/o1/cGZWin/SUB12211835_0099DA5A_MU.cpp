@@ -45,7 +45,7 @@ cGZWin::cGZWin(cIGZWinMgr *mgr, cIGZKeyboard *kb)
 	  cursor(NULL), keyAccelerator(NULL), iteratingFilters(false), fadeA(500), fadeB(500),
 	  keyEquivalent(0), unknownA0(0), unknownA4(0), area(0, 0, 0, 0), rectB8(0, 0, 0, 0),
 	  flags(0x8903),
-	  fillColor(0)
+	  shadeColor(0xFFFFFFFF), fillColor(0)
 {
 	winMgr = mgr;
 	keyboard = kb;

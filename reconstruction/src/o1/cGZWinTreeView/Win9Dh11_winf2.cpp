@@ -26,10 +26,10 @@ void cGZWinF2::EnsureRoot()
 		n->f34 = 0;
 		n->f38 = 1;
 		n->obj = defObj;
-		n->f24 = f174;
-		n->f28 = f17C;
-		n->f2C = f178;
-		n->f30 = int180;
+		n->f24 = defaultColors[0];
+		n->f28 = defaultColors[2];
+		n->f2C = defaultColors[1];
+		n->f30 = defaultColors[3];
 		int32_t key = f0DC++;
 		root = n;
 		items[key] = n;

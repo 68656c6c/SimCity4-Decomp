@@ -11,188 +11,35 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 #include "cIGZIStream.h"
-#include "cIGZMessageTarget.h"
+#include "cIGZMessageTarget2.h"
 #include "cIGZOStream.h"
 #include "cIGZSerializable.h"
 #include "cISC4Advice.h"
 #include "cISC4Advisor.h"
 #include "cSLString.h"
+#include "cSC4AdvisorBase.h"
 
 // event subject (location/object) of an advice; only the used slots
                    // 0x00B207C4
 
 // text reference: a cRZString plus a three-word key (class derived from cRZString,
 // vtable 0x00A812F8; constructor at 0x00417A30)
-struct sTextKey_00413D30
-{
-	int32_t a, b, c;
-	sTextKey_00413D30() : a(0), b(0), c(0) {}
-};
 
-class cTextRefBase_00413D30 : public cRZString
-{
-public:
-	cTextRefBase_00413D30();                  // 0x00603000 (vtable 0xA85478)
-	cTextRefBase_00413D30(uint32_t group, uint32_t instance, bool flag);   // 0x00603580
-	void GetKey_00413D30(sTextKey_00413D30 *key) const;   // 0x00602F70
-	int32_t keyA, keyB, keyC;
-};
 
-class cISC4AdviceSubject_00413D30;
-
-// ---- cSC4Advisor_00413D30 (Mac: cSC4Advisor_00413D30, 0x40D380-0x411000) and its derived class
-// cSC4AdvisorBase_00413D30 (Mac name; Windows vtable 0xA812CC). Layout (inferred):
+// ---- cSC4Advisor (Mac: cSC4Advisor, 0x40D380-0x411000) and its derived class
+// cSC4AdvisorBase (Mac name; Windows vtable 0xA812CC). Layout (inferred):
 // +0 cRZUnknown (vtable 0xA81204), +8 cISC4Advisor (0xA811B0), +0xC cIGZSerializable
-// (0xA81194), +0x10 cIGZMessageTarget (0xA81184), members from +0x14.
+// (0xA81194), +0x10 cIGZMessageTarget2 (0xA81184), members from +0x14.
 #include <map>
 #include <list>
 
 // reference-counting smart pointer with copy semantics (the framework's cRZAutoRefCount
 // as used for containers: copy constructor AddRefs, assignment swaps references)
-template <class T> class cAdvRef_00413D30
-{
-public:
-	cAdvRef_00413D30() : p(0) {}
-	cAdvRef_00413D30(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	cAdvRef_00413D30(const cAdvRef_00413D30 &o) : p(o.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cAdvRef_00413D30()
-	{
-		if (p)
-			p->Release();
-	}
-	cAdvRef_00413D30 &operator=(const cAdvRef_00413D30 &o)
-	{
-		if (&o != this)
-		{
-			T *q = o.p;
-			T *old = p;
-			if (q != old)
-			{
-				if (q)
-					q->AddRef();
-				p = q;
-				if (old)
-					old->Release();
-			}
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-	void **AsPPVoid()
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-	T *p;
-};
 
-class cGZMessage;
 
 // the entries of the current-advice list (16 bytes)
-struct sAdviceEntry_00413D30
-{
-	cAdvRef_00413D30<cISC4Advice> advice;
-	int32_t f4, f8, fc;
-};
 
-struct cAdviceLess_00413D30
-{
-	bool operator()(const cAdvRef_00413D30<cISC4Advice> &a, const cAdvRef_00413D30<cISC4Advice> &b) const;   // 0x0040D990
-};
-
-class cSC4Advisor_00413D30 : public cRZUnknown, public cISC4Advisor, public cIGZSerializable, public cIGZMessageTarget
-{
-public:
-	cSC4Advisor_00413D30();                           // 0x0040FEA0
-	virtual ~cSC4Advisor_00413D30();                  // 0x0040F250
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef() { return cRZUnknown::AddRef(); }
-	virtual uint32_t Release() { return cRZUnknown::Release(); }
-
-	virtual bool Init(int32_t id);
-	virtual bool Shutdown();
-	virtual int32_t GetID() const;
-	virtual cRZString *GetName() const;
-	virtual bool SetName(const cIGZString &name);
-	virtual cRZString *GetPersonalName() const;
-	virtual bool SetPersonalName(const cIGZString &name);
-	virtual std::list<std::pair<int32_t, cRZAutoRefCount<cISC4Advice> > > &GetCurrentAdvices() const;
-	virtual std::list<std::pair<int32_t, cRZAutoRefCount<cISC4Advice> > > &GetCurrentAdvices();
-	virtual cISC4Advice *GetAdviceByGUID(int32_t guid);
-	virtual cISC4Advice *GetAdviceBySessionID(int32_t sessionID) const;
-	virtual bool Simulate(int32_t mode);
-	virtual int32_t GetHeadAnimCount(bool gender);
-	virtual bool SetHeadAnim(bool gender, int32_t anim);
-	virtual int32_t GetHeadAnimID(int32_t index);
-	virtual bool PushEvent(int32_t guid, cISC4AdviceSubject *subject);
-	virtual bool CommandWouldTrigger(uint32_t commandID);
-	virtual bool RetireAdvice(cISC4Advice *advice);
-
-	virtual bool Write(cIGZOStream &out);
-	virtual bool Read(cIGZIStream &in);
-	virtual uint32_t GetGZCLSID();
-
-	virtual bool DoMessage(cGZMessage &msg);
-
-	virtual void simulate_day_00413D30();             // Mac names
-	virtual void simulate_day_events_00413D30();
-	virtual void simulate_month_00413D30();
-
-	void PostAdvisorMessage_00413D30(uint32_t a, uint32_t b);   // 0x0040D910 (inferred name)
-	void OnAdviceActivation_00413D30(sAdviceEntry_00413D30 *entry);     // 0x0040DF20 (Mac: on_advice_activation)
-	void OnAdviceDeactivation_00413D30(sAdviceEntry_00413D30 *entry);   // 0x0040DF90 (Mac: on_advice_deactivation)
-	void SimulateDayBase_00413D30();                  // 0x0040F460 (non-virtual alias of simulate_day_00413D30, for calls)
-
-protected:
-	int32_t m14;                              // +0x14
-	cSLString mName;                           // +0x18
-	cSLString mPersonalName;                   // +0x38
-	int32_t m58, mDay, mID, mCursor, m68;     // +0x58 .. +0x68 (+0x5C = current day, +0x60 = id)
-	std::map<uint32_t, int32_t> m6c;          // +0x6C
-	std::map<cAdvRef_00413D30<cISC4Advice>, int32_t, cAdviceLess_00413D30> mPending;   // +0x78
-	std::vector<sAdviceEntry_00413D30> mAdvices;       // +0x84
-	int32_t mHeadIndex;                       // +0x90
-	bool mHeadGender;                         // +0x94
-	std::vector<int32_t> mHeads0;             // +0x98
-	std::vector<int32_t> mHeads1;             // +0xA4
-	std::list<std::pair<int32_t, cAdvRef_00413D30<cIGZUnknown> > > mB0;   // +0xB0
-	bool mB4;                                 // +0xB4
-};
-
-// the derived advisor class (Mac name: cSC4AdvisorBase_00413D30; vtable 0xA812CC)
-class cSC4AdvisorBase_00413D30 : public cSC4Advisor_00413D30
-{
-public:
-	cSC4AdvisorBase_00413D30();                       // 0x0040FFF0
-	virtual ~cSC4AdvisorBase_00413D30();              // 0x0040FCC0
-
-	virtual bool Init(int32_t id);
-	virtual bool Shutdown();
-	virtual bool DoMessage(cGZMessage &msg);
-	virtual void simulate_day_00413D30();
-	virtual void simulate_month_00413D30();
-	virtual void update_variables_00413D30();
-
-protected:
-	bool mB8;                                 // +0xB8
-	bool mB9;                                 // +0xB9
-	int32_t mBC;                              // +0xBC
-};
+// the derived advisor class (Mac name: cSC4AdvisorBase; vtable 0xA812CC)
 
 // raw red-black tree node/header (STLport _Rb_tree layout), for iteration the original inlined
 struct sRbNode_00413D30
@@ -238,13 +85,13 @@ public:
 	}
 	T *const p;
 };
-inline const cAdvRef_00413D30<cISC4Advice> &AdvKey_00413D30(const cAdvKeyRef_00413D30<cISC4Advice> &k)
+inline const cRZAutoRefCount<cISC4Advice> &AdvKey_00413D30(const cAdvKeyRef_00413D30<cISC4Advice> &k)
 {
-	return *(const cAdvRef_00413D30<cISC4Advice> *)&k;
+	return *(const cRZAutoRefCount<cISC4Advice> *)&k;
 }
 
 // ---- cSC4AdvisorHQ_00413D30 (vtable 0xA81FDC); member +0xC0 (bool)
-class cSC4AdvisorHQ_00413D30 : public cSC4AdvisorBase_00413D30
+class cSC4AdvisorHQ_00413D30 : public cSC4AdvisorBase
 {
 public:
 	cSC4AdvisorHQ_00413D30() : mC0_00413D30(false) {}            // inline in the factory (0x00413D40)
@@ -253,8 +100,8 @@ public:
 	virtual bool Init(int32_t id);             // 0x00415A00
 	virtual bool Shutdown();                   // 0x00413EE0
 	virtual uint32_t GetGZCLSID();             // 0x00413D30
-	virtual bool DoMessage(cGZMessage &msg); // 0x00415960
-	virtual void update_variables_00413D30();           // 0x00415480
+	virtual bool DoMessage(cIGZMessage2 *msg); // 0x00415960
+	virtual void update_variables();           // 0x00415480
 	void update_occupant_variables_00413D30();          // 0x00414290
 protected:
 	bool mC0_00413D30;                                  // +0xC0

@@ -5,7 +5,7 @@ S ??_GcGZPersistBinaryResource@@UAEPAXI@Z .text$0098400F
 S ??_7cGZPersistBinaryResourceFactory@@6B@ .rdata$00ADA45C
 S ??_7cIGZPersistBinaryResource@@6B@ .rdata$00ADA48C
 S ??_7cGZPersistBinaryResource@@6BcIGZPersistBinaryResource@@@ .rdata$00ADA4A4
-S ??_7cGZPersistBinaryResource@@6BcGZPersistResourceF@@@ .rdata$00ADA4BC
+S ??_7cGZPersistBinaryResource@@6BcGZPersistResourceImpl@@@ .rdata$00ADA4BC
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ?AddRef@cGZPersistBinaryResource@@WBI@AEIXZ

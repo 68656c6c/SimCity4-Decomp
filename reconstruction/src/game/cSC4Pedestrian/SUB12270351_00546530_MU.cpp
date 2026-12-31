@@ -6,31 +6,20 @@
 #include "cISC4Automaton.h"
 #include "cISC4City.h"
 #include "gzcom.h"
+#include "cS3DVector3.h"
 
 extern const float DAT_00b0a00c_00546530;   // 1.0f
 extern float DAT_00b228dc_00546530;         // fill value of an unset vector component
 
-struct cS3DVector3
+__forceinline cS3DVector3 & operator/=(cS3DVector3 &vector, float f)
+{ return vector *= DAT_00b0a00c_00546530 / f; }
+
+__forceinline void SetLength(cS3DVector3 &vector, float length)
 {
-	float x, y, z;
-	float &operator[](int i) { return (&x)[i]; }
-	const float &operator[](int i) const { return (&x)[i]; }
-	cS3DVector3() : x(DAT_00b228dc_00546530), y(DAT_00b228dc_00546530), z(DAT_00b228dc_00546530) {}
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3(const cS3DVector3 &o) : x(o[0]), y(o[1]), z(o[2]) {}
-	cS3DVector3 &operator+=(const cS3DVector3 &o) { x += o[0]; y += o[1]; z += o[2]; return *this; }
-	cS3DVector3 &operator*=(const float &f) { x *= f; y *= f; z *= f; return *this; }
-	cS3DVector3 &operator/=(float f) { return *this *= DAT_00b0a00c_00546530 / f; }
-	float LengthSquared_00546530() const { return x * x + y * y + z * z; }
-	float Length() const { return (float)sqrt((double)LengthSquared_00546530()); }
-	// codegen-only: __forceinline here and below, cl calls the plain members in this function
-	__forceinline void SetLength(float length)
-	{
-		float square = LengthSquared_00546530();
-		if (square > 0.0f)
-			*this *= length / (float)sqrt((double)square);
-	}
-};
+	float square = vector.LengthSquared();
+	if (square > 0.0f)
+		vector *= length / (float)sqrt((double)square);
+}
 
 class cAutomatonHolder_00546530 : public cIGZUnknown
 {
@@ -162,10 +151,10 @@ bool cSC4Pedestrian_00546530::DoRiotFollowerTick(float dt)
 	else
 	{
 		cS3DVector3 side(-direction[2], 0.0f, direction[0]);
-		side.SetLength((float)DAT_00b21d78_00546530.RandomDoubleRangeUniform(-0.6, 0.6));
+		SetLength(side, (float)DAT_00b21d78_00546530.RandomDoubleRangeUniform(-0.6, 0.6));
 		heading += side;
 	}
-	cS3DVector3 toLeader;
+	cS3DVector3 toLeader(DAT_00b228dc_00546530);
 	leader->GetPosition(toLeader);
 	toLeader[0] -= position[0];
 	toLeader[2] -= position[2];

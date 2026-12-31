@@ -3,10 +3,10 @@
 // class factories. Unlike most directors it declares its (empty) destructor.
 #include "GZCOMDirectorSupport.h"
 
-DECLARE_OPAQUE_CLASS_AT(cClass3C1CF59E, 0x4144, 0x4)   // constructor 0x009489AE
+DECLARE_OPAQUE_CLASS_AT(cFreshPlayer, 0x4144, 0x4)   // constructor 0x009489AE
 DECLARE_OPAQUE_CLASS(cFreshScore, 0x4048)   // constructor 0x0094585F
 DECLARE_OPAQUE_CLASS_AT(cClassBDDA72DD, 0x190, 0x4)   // constructor 0x00949902
-DECLARE_OPAQUE_CLASS(cClass7DD9C9F2, 0x68)   // constructor 0x00945DCC
+DECLARE_OPAQUE_CLASS(cFreshCell, 0x68)   // constructor 0x00945DCC
 DECLARE_OPAQUE_CLASS(cFreshCellPlayer, 0x5C)   // constructor 0x00945C6C
 
 class cCOMDirectorFD53FF17 : public cRZCOMDllDirector
@@ -20,7 +20,7 @@ public:
 #pragma code_seg(".text$009456A4")
 static cIGZUnknown *CreateClass3C1CF59E()
 {
-	return new cClass3C1CF59E;
+	return new cFreshPlayer;
 }
 
 #pragma code_seg(".text$00945675")
@@ -38,7 +38,7 @@ static cIGZUnknown *CreateClassBDDA72DD()
 #pragma code_seg(".text$0094565F")
 static cIGZUnknown *CreateClass7DD9C9F2()
 {
-	return new cClass7DD9C9F2;
+	return new cFreshCell;
 }
 
 #pragma code_seg(".text$0094568E")

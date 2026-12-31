@@ -8,6 +8,7 @@
 #include "cIGZFramework.h"
 #include "cISC4City.h"
 #include "gzcom.h"
+#include "cISC4Occupant.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_006A0E50 { cIGZAllocatorService *p; ~AllocHold_006A0E50(); };	// 0x411870
@@ -49,33 +50,15 @@ template <class T, class U> inline bool operator==(const ListAlloc_006A0E50<T> &
 template <class T, class U> inline bool operator!=(const ListAlloc_006A0E50<T> &, const ListAlloc_006A0E50<U> &) { return false; }
 
 extern float gVectorDefault_006A0E50;	// 0xB4861C
-struct cS3DVector3_006A0E50
+__forceinline float Length(const cS3DVector3 &vector)
 {
-	cS3DVector3_006A0E50() { x = gVectorDefault_006A0E50; y = gVectorDefault_006A0E50; z = gVectorDefault_006A0E50; }
-	cS3DVector3_006A0E50(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
-	cS3DVector3_006A0E50(const cS3DVector3_006A0E50 &other) : x(other.x), y(other.y), z(other.z) {}
-	cS3DVector3_006A0E50 &operator=(const cS3DVector3_006A0E50 &other) { x = other.x; y = other.y; z = other.z; return *this; }
-	cS3DVector3_006A0E50 operator-(const cS3DVector3_006A0E50 &other) const { return cS3DVector3_006A0E50(x - other.x, y - other.y, z - other.z); }
-	float Length() const
-	{
-		float sum = y * y;	// the binary adds y, z, then x
-		sum += z * z;
-		sum += x * x;
-		return sqrtf(sum);
-	}
-	float x, y, z;
-};
+	float sum = vector.y * vector.y;	 
+	sum += vector.z * vector.z;
+	sum += vector.x * vector.x;
+	return sqrtf(sum);
+}
 
-struct cISC4Occupant_006A0E50 : cIGZUnknown
-{
-	virtual void vfn_0x0c_006A0E50();
-	virtual void vfn_0x10_006A0E50();
-	virtual void vfn_0x14_006A0E50();
-	virtual void vfn_0x18_006A0E50();
-	virtual void vfn_0x1c_006A0E50();
-	virtual void GetPosition(cS3DVector3_006A0E50 *position);
-};
-typedef std::list<cISC4Occupant_006A0E50 *, ListAlloc_006A0E50<cISC4Occupant_006A0E50 *> > OccupantList_006A0E50;
+typedef std::list<cISC4Occupant *, ListAlloc_006A0E50<cISC4Occupant *> > OccupantList_006A0E50;
 
 struct cISC4CrimeProp_006A0E50 : cIGZUnknown
 {
@@ -93,14 +76,14 @@ struct cISC4CrimeProp_006A0E50 : cIGZUnknown
 
 struct cISC4OccupantFilter_006A0E50 : cIGZUnknown
 {
-	virtual bool IsOccupantIncluded_006A0E50(cISC4Occupant_006A0E50 *occupant);
+	virtual bool IsOccupantIncluded_006A0E50(cISC4Occupant *occupant);
 	virtual bool vfn_0x10_006A0E50(uint32_t type);
 	virtual bool vfn_0x14_006A0E50(uint32_t type);
 };
 struct cISC4OccupantTypeFilter_006A0E50 : cIGZUnknown
 {
-	virtual uint32_t vfn_0x0c_006A0E50(cISC4Occupant_006A0E50 *occupant);
-	virtual bool vfn_0x10_006A0E50(cISC4Occupant_006A0E50 *occupant);
+	virtual uint32_t vfn_0x0c_006A0E50(cISC4Occupant *occupant);
+	virtual bool vfn_0x10_006A0E50(cISC4Occupant *occupant);
 	virtual uint32_t vfn_0x14_006A0E50();
 };
 struct cSC4OccupantFilter_006A0E50 : cISC4OccupantFilter_006A0E50, cISC4OccupantTypeFilter_006A0E50
@@ -109,15 +92,15 @@ struct cSC4OccupantFilter_006A0E50 : cISC4OccupantFilter_006A0E50, cISC4Occupant
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual uint32_t vfn_0x0c_006A0E50(cISC4Occupant_006A0E50 *occupant);
-	virtual bool vfn_0x10_006A0E50(cISC4Occupant_006A0E50 *occupant);
+	virtual uint32_t vfn_0x0c_006A0E50(cISC4Occupant *occupant);
+	virtual bool vfn_0x10_006A0E50(cISC4Occupant *occupant);
 	virtual uint32_t vfn_0x14_006A0E50();
 	uint32_t refCount;
 };
 struct cSC4CrimePropFilter_006A0E50 : cSC4OccupantFilter_006A0E50
 {
 	cSC4CrimePropFilter_006A0E50() {}
-	virtual bool IsOccupantIncluded_006A0E50(cISC4Occupant_006A0E50 *occupant);
+	virtual bool IsOccupantIncluded_006A0E50(cISC4Occupant *occupant);
 	virtual bool vfn_0x10_006A0E50(uint32_t type);
 	virtual bool vfn_0x14_006A0E50(uint32_t type);
 };
@@ -177,10 +160,10 @@ extern cISC4City *gCity_006A0E50;	// 0xB43CEC
 class cSC4CrimeSimulator_006A0E50
 {
 public:
-	cISC4CrimeProp_006A0E50 *GetNearestCrimeProp(const cS3DVector3_006A0E50 &position, float radius);
+	cISC4CrimeProp_006A0E50 *GetNearestCrimeProp(const cS3DVector3 &position, float radius);
 };
 #pragma code_seg(".text$006A0E50")
-cISC4CrimeProp_006A0E50 *cSC4CrimeSimulator_006A0E50::GetNearestCrimeProp(const cS3DVector3_006A0E50 &position, float radius)
+cISC4CrimeProp_006A0E50 *cSC4CrimeSimulator_006A0E50::GetNearestCrimeProp(const cS3DVector3 &position, float radius)
 {
 	cS3DVector3 maximum, minimum;
 	minimum.y = -3.4028235e+38f;
@@ -192,17 +175,17 @@ cISC4CrimeProp_006A0E50 *cSC4CrimeSimulator_006A0E50::GetNearestCrimeProp(const 
 	maximum.z = radius + position.z;
 	cRZAutoRefCount<cISC4OccupantManager> manager_006A0E50(gCity_006A0E50->GetOccupantManager());
 	float nearestDistance = radius;
-	cS3DVector3_006A0E50 offset;
+	cS3DVector3 offset(gVectorDefault_006A0E50);
 	cRZAutoRefCount<cISC4OccupantFilter_006A0E50> filter(new cSC4CrimePropFilter_006A0E50);
 	OccupantList_006A0E50 occupants;
 	if (manager_006A0E50->GetOccupants(&occupants, &minimum, &maximum, filter, -1))
 	{
 		for (OccupantList_006A0E50::iterator it = occupants.begin(); it != occupants.end(); ++it)
 		{
-			cISC4Occupant_006A0E50 *occupant = *it;
+			cISC4Occupant *occupant = *it;
 			occupant->GetPosition(&offset);
 			offset = offset - position;
-			float distance = offset.Length();
+			float distance = Length(offset);
 			if (distance < nearestDistance)
 			{
 				cRZAutoRefCount<cISC4CrimeProp_006A0E50> candidate;

@@ -1,19 +1,16 @@
 #include "cRZAutoRefCount.h"
 #include "cWinV.h"
 #include "gzcom.h"
+#include "cIGZFramework.h"
 #define FLD_008B1BF0(t, o) (*(t *)((char *)this + (o)))
-struct cIGZFrameworkX_008B1BF0 {
-    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
-    virtual void vfn_0x10() = 0;
-    virtual bool GetSystemService(uint32_t srv, uint32_t iid, void **out) = 0; };
-cIGZFrameworkX_008B1BF0 *RZGetFramework();   // 0x008793EC
+cIGZFramework *RZGetFramework();   // 0x008793EC
 template <class T, uint32_t iid, uint32_t srv>
 struct cSvcP_008B1BF0
 {
 	T *p;
 	cSvcP_008B1BF0() : p(0)
 	{
-		cIGZFrameworkX_008B1BF0 *f = RZGetFramework();
+		cIGZFramework *f = RZGetFramework();
 		if (f)
 			f->GetSystemService(srv, iid, (void **)&p);
 	}

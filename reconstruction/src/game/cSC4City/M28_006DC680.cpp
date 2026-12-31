@@ -1,3 +1,4 @@
+#include "cSC4City.h"
 typedef unsigned int uint32_t; typedef int int32_t;
 typedef int code(...);
 unsigned int __fastcall FUN_006dadb0(int arg1, int _edx, int *arg2, unsigned int *arg3, unsigned int *arg4, unsigned int *arg5, unsigned char *arg6, int arg7);
@@ -36,45 +37,28 @@ class cISC4FireProtectionSimulator;
 class cISC4FlammabilitySimulator;
 class cISC4OrdinanceSimulator;
 
-class cSC4City_006DC680
-{
-public:
-  cISC4HistoryWarehouse *GetHistoryWarehouse();
-  cISC4FireProtectionSimulator *GetFireProtectionSimulator();
-  cISC4FlammabilitySimulator *GetFlammabilitySimulator();
-  cISC4OrdinanceSimulator *GetOrdinanceSimulator();
-
-  char unknown_0x000[0x128];
-  cISC4HistoryWarehouse *historyWarehouse;
-  char unknown_0x12c[0x48];
-  cISC4FireProtectionSimulator *fireProtectionSimulator;
-  cISC4FlammabilitySimulator *flammabilitySimulator;
-  char unknown_0x17c[0x10];
-  cISC4OrdinanceSimulator *ordinanceSimulator;
-};
-
 #pragma code_seg(".text$006DC680")
-cISC4HistoryWarehouse *cSC4City_006DC680::GetHistoryWarehouse()
+cISC4HistoryWarehouse *cSC4City::GetHistoryWarehouse() const
 {
-  return historyWarehouse;
+  return mHistoryWarehouse;
 }
 
 #pragma code_seg(".text$006DC690")
-cISC4FireProtectionSimulator *cSC4City_006DC680::GetFireProtectionSimulator()
+cISC4FireProtectionSimulator *cSC4City::GetFireProtectionSimulator() const
 {
-  return fireProtectionSimulator;
+  return mFireProtectionSimulator;
 }
 
 #pragma code_seg(".text$006DC6A0")
-cISC4FlammabilitySimulator *cSC4City_006DC680::GetFlammabilitySimulator()
+cISC4FlammabilitySimulator *cSC4City::GetFlammabilitySimulator() const
 {
-  return flammabilitySimulator;
+  return mFlammabilitySimulator;
 }
 
 #pragma code_seg(".text$006DC6B0")
-cISC4OrdinanceSimulator *cSC4City_006DC680::GetOrdinanceSimulator()
+cISC4OrdinanceSimulator *cSC4City::GetOrdinanceSimulator() const
 {
-  return ordinanceSimulator;
+  return mOrdinanceSimulator;
 }
 
 #pragma code_seg(".text$006DC710")

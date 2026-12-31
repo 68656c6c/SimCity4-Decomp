@@ -3,57 +3,16 @@
 #include "cISC43DRender.h"
 
 #include "cRZAutoRefCount.h"
+#include "cS3DTransform.h"
 #pragma intrinsic(fabs)
 
 // default fill value of an unset vector component
 extern float gUnsetComponent_00B46894_00662290_00662290;
 
 // codegen-only: the three __forceinline marks; plain inline leaves calls the original does not have (rel 0.17 to 0.32).
-struct cS3DMatrix3_00662290_00662290
-{
-	cS3DVector3 rows[3];
-	__forceinline cS3DMatrix3_00662290_00662290() {}
-	cS3DMatrix3_00662290_00662290 &operator=(const cS3DMatrix3_00662290_00662290 &other) { rows[0] = other.rows[0]; rows[1] = other.rows[1]; rows[2] = other.rows[2]; return *this; }
-	void SetColumn_00662290(int i, const cS3DVector3 &column) { (&rows[0].x)[i] = column.x; (&rows[1].x)[i] = column.y; (&rows[2].x)[i] = column.z; }
-	void SetIdentity()
-	{
-		SetColumn_00662290(0, cS3DVector3(1.0f, 0.0f, 0.0f));
-		SetColumn_00662290(1, cS3DVector3(0.0f, 1.0f, 0.0f));
-		SetColumn_00662290(2, cS3DVector3(0.0f, 0.0f, 1.0f));
-	}
-};
 
-struct cS3DTransform_00662290_00662290
-{
-	uint8_t changeCount;
-	uint8_t changeFlags;     // 1: moved, 2: scaled, 4: rotated
-	cS3DMatrix3_00662290_00662290 rotation;    // +0x04
-	cS3DVector3 position;    // +0x28
-	float scale;             // +0x34
-	__forceinline cS3DTransform_00662290_00662290()
-	{
-		rotation.SetIdentity();
-		scale = 1.0f;
-		position = cS3DVector3(0.0f, 0.0f, 0.0f);
-		changeFlags = 0;
-		changeCount = 0;
-	}
-	void SetPosition(const cS3DVector3 &newPosition)
-	{
-		position = newPosition;
-		changeFlags |= 1;
-		changeCount++;
-	}
-	__forceinline void SetScale(float newScale)
-	{
-		scale = newScale;
-		if (newScale == 1.0f)
-			changeFlags &= ~2;
-		else
-			changeFlags |= 2;
-		changeCount++;
-	}
-};
+__forceinline void SetColumn_00662290(cS3DMatrix3 &matrix, int i, const cS3DVector3 &column)
+{ (&matrix.rows[0].x)[i] = column.x; (&matrix.rows[1].x)[i] = column.y; (&matrix.rows[2].x)[i] = column.z; }
 
 class cISC4Effect_00662290_00662290
 {
@@ -65,7 +24,7 @@ public:
 	virtual void Stop(int transition);                                 // +0x10
 	virtual bool IsRunning();                                          // +0x14
 	virtual void vfn_0x18_00662290(); virtual void vfn_0x1c_00662290();
-	virtual void SetMarkerTransform(const cS3DTransform_00662290_00662290 &transform);   // +0x20
+	virtual void SetMarkerTransform(const cS3DTransform &transform);   // +0x20
 };
 
 class cSC4LocalGridHelper_00662290_00662290
@@ -183,7 +142,7 @@ bool cSC4ViewInputControlNetworkTool_00662290_00662290::OnMouseMove(int x, int y
 			mGridHelper.Show(!mMode->IsHidden());
 			if (mMarker)
 			{
-				cS3DTransform_00662290_00662290 transform;
+				cS3DTransform transform;
 				int countX, countZ;
 				mPlacement->GetCellCount(countX, countZ);
 				if (countX > 1)

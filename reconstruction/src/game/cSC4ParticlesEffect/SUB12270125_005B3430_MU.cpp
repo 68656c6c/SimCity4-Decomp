@@ -1,5 +1,7 @@
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
+#include "cS3DMatrix3.h"
+#include "cS3DTransform.h"
 
 // Value of a vector component that has not been set, as in the constructor of this class (matched 005B2B50)
 union tUnsetComponent_005B3430
@@ -15,39 +17,6 @@ inline float UnsetValue_005B3430()
 	return unset_005B3430.value;
 }
 
-struct Matrix3_005B3430
-{
-	cS3DVector3 rows[3];
-	Matrix3_005B3430() {}
-	Matrix3_005B3430 &operator=(const Matrix3_005B3430 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; return *this; }
-	cS3DVector3 operator*(const cS3DVector3 &v) const { return cS3DVector3(rows[0].Dot(v), rows[1].Dot(v), rows[2].Dot(v)); }
-};
-struct cS3DTransform_005B3430
-{
-	unsigned char serial;   // +0x0, change counter
-	unsigned char flags;    // +0x1
-	Matrix3_005B3430 rotation;       // +0x4
-	cS3DVector3 position;          // +0x28
-	float scale;            // +0x34
-	// codegen-only: __forceinline (tested: as a plain inline function cl calls it, the original has it inline)
-	__forceinline cS3DTransform_005B3430 &operator=(const cS3DTransform_005B3430 &o)
-	{
-		serial++;
-		rotation = o.rotation;
-		position = o.position;
-		scale = o.scale;
-		flags = o.flags;
-		return *this;
-	}
-	void SetPosition(const cS3DVector3 &p) { position = p; flags |= 1; serial++; }
-	// codegen-only: __forceinline (tested: as a plain inline function cl calls it, the original has it inline)
-	__forceinline void TransformPoint(cS3DVector3 &v) const
-	{
-		v = rotation * v;
-		v *= scale;
-		v += position;
-	}
-};
 struct cS3DBox_005B3430
 {
 	cS3DVector3 low, high;
@@ -67,7 +36,7 @@ public:
 	virtual void Start(int transition);
 	virtual void Stop_005B3430(int transition);
 	virtual void vfn_0x08_005B3430();
-	virtual void SetTransforms(const cS3DTransform_005B3430 &localTransform, const cS3DTransform_005B3430 &parentTransform);
+	virtual void SetTransforms(const cS3DTransform &localTransform, const cS3DTransform &parentTransform);
 };
 class cEffectState_005B3430                       // second base (+0x04)
 {
@@ -77,12 +46,12 @@ public:
 class cSC4ParticlesEffect_005B3430 : public cISC4ComponentEffect_005B3430, public cEffectState_005B3430
 {
 public:
-	virtual void SetTransforms(const cS3DTransform_005B3430 &localTransform, const cS3DTransform_005B3430 &parentTransform);
+	virtual void SetTransforms(const cS3DTransform &localTransform, const cS3DTransform &parentTransform);
 	char pad_0x08[0x1c];
 	cRZAutoRefCount<ParticlesDescription_005B3430> description;   // +0x24
 	char pad_0x28[0x64];
-	cS3DTransform_005B3430 local;                 // +0x8c
-	cS3DTransform_005B3430 parent;                // +0xc4
+	cS3DTransform local;                 // +0x8c
+	cS3DTransform parent;                // +0xc4
 	char pad_0xfc[0x98];
 	cS3DVector3 worldPosition;                  // +0x194
 	cS3DBox_005B3430 worldBounds;                 // +0x1a0
@@ -92,7 +61,7 @@ public:
 	bool field_0x21a;                    // +0x21a
 };
 #pragma code_seg(".text$005B3430")
-void cSC4ParticlesEffect_005B3430::SetTransforms(const cS3DTransform_005B3430 &localTransform, const cS3DTransform_005B3430 &parentTransform)
+void cSC4ParticlesEffect_005B3430::SetTransforms(const cS3DTransform &localTransform, const cS3DTransform &parentTransform)
 {
 	local = localTransform;
 	parent = parentTransform;

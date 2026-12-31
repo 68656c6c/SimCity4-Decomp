@@ -8,3 +8,6 @@ S ??_7cGZWinGrid@@6BcGZWin@@@ .rdata$00ADD7B0
 R __real@3f800000
 R __real@00000000
 R ?AddRef@cGZWinGrid@@W3AEIXZ
+N ?Init@cGZWinGrid@@UAE_NXZ ?Init@cGZWinGrid@@W3AE_NXZ
+N ?SetArea@cGZWinGrid@@UAEXHHHH@Z ?SetArea@cGZWinGrid@@W3AEXHHHH@Z
+N ?Shutdown@cGZWinGrid@@UAE_NXZ ?Shutdown@cGZWinGrid@@W3AE_NXZ

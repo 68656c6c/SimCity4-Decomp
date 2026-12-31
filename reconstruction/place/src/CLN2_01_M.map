@@ -1,1 +1,35 @@
 # COMDATs of src/game/cSC4View3DWin/CLN2_01_M.cpp placed at their original addresses (tools/check.py)
+S ?Free@?$cBlockPool@$0EAAA@$0EAAAAADI@@@QAEXPAX@Z .text$005EEED0
+K ?Free@?$cBlockPool@$0EAAA@$0EAAAAADI@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0EAAA@$0EAAAAAFK@@@QAEXPAX@Z .text$005EEF10
+K ?Free@?$cBlockPool@$0EAAA@$0EAAAAAFK@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0BAAAA@$0EAAAAACC@@@QAEXPAX@Z .text$005F5380
+K ?Free@?$cBlockPool@$0BAAAA@$0EAAAAACC@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0EAAA@$0EAAAAAEB@@@QAEXPAX@Z .text$005F82A0
+K ?Free@?$cBlockPool@$0EAAA@$0EAAAAAEB@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0IAA@$0EAAAAADG@@@QAEXPAX@Z .text$005FE890
+K ?Free@?$cBlockPool@$0IAA@$0EAAAAADG@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0BAAA@$0EAAAAADG@@@QAEXPAX@Z .text$005FE8D0
+K ?Free@?$cBlockPool@$0BAAA@$0EAAAAADG@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0IAAA@$0EAAAAADB@@@QAEXPAX@Z .text$00605120
+K ?Free@?$cBlockPool@$0IAAA@$0EAAAAADB@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0IAAA@$0EAAAAADP@@@QAEXPAX@Z .text$0061BD40
+K ?Free@?$cBlockPool@$0IAAA@$0EAAAAADP@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0IAAA@$0EAAAAADD@@@QAEXPAX@Z .text$0061E7E0
+K ?Free@?$cBlockPool@$0IAAA@$0EAAAAADD@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0IAAA@$0EAAAAAFE@@@QAEXPAX@Z .text$0064ABB0
+K ?Free@?$cBlockPool@$0IAAA@$0EAAAAAFE@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0EAAA@$0EAAAAAFH@@@QAEXPAX@Z .text$006BFFF0
+K ?Free@?$cBlockPool@$0EAAA@$0EAAAAAFH@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0IAA@$0EAAAAADP@@@QAEXPAX@Z .text$0070FD50
+K ?Free@?$cBlockPool@$0IAA@$0EAAAAADP@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0BAAA@$0EAAAAADK@@@QAEXPAX@Z .text$007C5690
+K ?Free@?$cBlockPool@$0BAAA@$0EAAAAADK@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0EAAA@$0EAAAAADK@@@QAEXPAX@Z .text$007FD820
+K ?Free@?$cBlockPool@$0EAAA@$0EAAAAADK@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0BAAA@$0EAAAAAEF@@@QAEXPAX@Z .text$007FEE10
+K ?Free@?$cBlockPool@$0BAAA@$0EAAAAAEF@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0IAAA@$0EAAAAAEC@@@QAEXPAX@Z .text$007FEE50
+K ?Free@?$cBlockPool@$0IAAA@$0EAAAAAEC@@@QAEXPAX@Z
+S ?Free@?$cBlockPool@$0CAAA@$0EAAAAADA@@@QAEXPAX@Z .text$00804570
+K ?Free@?$cBlockPool@$0CAAA@$0EAAAAADA@@@QAEXPAX@Z

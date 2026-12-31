@@ -9,7 +9,7 @@ class cRZSystemService : public cIGZSystemService, public cRZUnknown
 public:
 	void Unknown949ADE();   // 0x00949ADE (name unknown)
 public:
-	cRZSystemService(uint32_t id, int32_t priority);
+	cRZSystemService(uint32_t id, int32_t priority);   // 0x0091DE0F
 	cRZSystemService(uint32_t id, int32_t priority, int32_t tickPriority);   // 0x0091DDCF
 	virtual ~cRZSystemService();   // 0x0091DD53
 

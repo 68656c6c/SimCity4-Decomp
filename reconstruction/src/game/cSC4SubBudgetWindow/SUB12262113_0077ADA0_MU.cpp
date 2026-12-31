@@ -4,61 +4,11 @@
 #include "cIGZWinBtn.h"
 #include "cIGZWin.h"
 #include "cIGZWinText.h"
+#include "cISC4Ordinance.h"
+#include "cISC4OrdinanceSimulator.h"
 
-class cISC4Ordinance_0077ADA0
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-	virtual void vfn_0x0c_0077ADA0();
-	virtual void vfn_0x10_0077ADA0();
-	virtual __int64 GetCurrentMonthlyIncome();   // 0x14
-	virtual void vfn_0x18_0077ADA0();
-	virtual const cRZString& GetName();   // 0x1c
-	virtual void vfn_0x20_0077ADA0();
-	virtual void vfn_0x24_0077ADA0();
-	virtual void vfn_0x28_0077ADA0();
-	virtual void vfn_0x2c_0077ADA0();
-	virtual void vfn_0x30_0077ADA0();
-	virtual void vfn_0x34_0077ADA0();
-	virtual void vfn_0x38_0077ADA0();
-	virtual void vfn_0x3c_0077ADA0();
-	virtual void vfn_0x40_0077ADA0();
-	virtual void vfn_0x44_0077ADA0();
-	virtual void vfn_0x48_0077ADA0();
-	virtual void vfn_0x4c_0077ADA0();
-	virtual void vfn_0x50_0077ADA0();
-	virtual void vfn_0x54_0077ADA0();
-	virtual bool IsIncomeOrdinance();   // 0x58
-};
-class cISC4OrdinanceSimulator_0077ADA0
-{
-public:
-	virtual void vfn_0x00_0077ADA0();
-	virtual void vfn_0x04_0077ADA0();
-	virtual void vfn_0x08_0077ADA0();
-	virtual void vfn_0x0c_0077ADA0();
-	virtual void vfn_0x10_0077ADA0();
-	virtual void vfn_0x14_0077ADA0();
-	virtual void vfn_0x18_0077ADA0();
-	virtual void vfn_0x1c_0077ADA0();
-	virtual void vfn_0x20_0077ADA0();
-	virtual void vfn_0x24_0077ADA0();
-	virtual void vfn_0x28_0077ADA0();
-	virtual void vfn_0x2c_0077ADA0();
-	virtual void GetOrdinanceAvailableArray(uint32_t* ids, uint32_t* count);   // 0x30
-	virtual void vfn_0x34_0077ADA0();
-	virtual void vfn_0x38_0077ADA0();
-	virtual void vfn_0x3c_0077ADA0();
-	virtual void vfn_0x40_0077ADA0();
-	virtual void vfn_0x44_0077ADA0();
-	virtual void vfn_0x48_0077ADA0();
-	virtual void vfn_0x4c_0077ADA0();
-	virtual cISC4Ordinance_0077ADA0* GetOrdinanceByID(uint32_t id);   // 0x50
-};
 struct cSC4OrdinanceRowFlags_0077ADA0 { bool available; bool enabled; };
-extern cISC4OrdinanceSimulator_0077ADA0* DAT_00b43d90_0077ADA0;
+extern cISC4OrdinanceSimulator* DAT_00b43d90_0077ADA0;
 void FormatMoney_0077ADA0(__int64 value, cRZString& out);   // 0x005F9AB0
 
 class cSC4SubBudgetWindow_0077ADA0
@@ -95,13 +45,13 @@ void cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget(cIGZWin* buttons)
 {
 	uint32_t buttonID = 300;
 	uint32_t labelID = 500;
-	cISC4OrdinanceSimulator_0077ADA0* simulator = DAT_00b43d90_0077ADA0;
+	cISC4OrdinanceSimulator* simulator = DAT_00b43d90_0077ADA0;
 	cRZString text;
 	uint32_t shown;
 	uint32_t index;
 	unsigned long i;   // not the element type of rowItems: push_back copies it to a temporary
 
-	simulator->GetOrdinanceAvailableArray(ordinanceIDs, &ordinanceCount);
+	simulator->GetOrdinanceAvailableArray(ordinanceIDs, ordinanceCount);
 	uint32_t id = 0xabcde01;
 	rowItems.clear();
 
@@ -119,8 +69,8 @@ void cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget(cIGZWin* buttons)
 				if (index >= incomeScroll && shown < 9)
 				{
 					// fetched before the label window is looked up
-					cISC4Ordinance_0077ADA0* ordinance = simulator->GetOrdinanceByID(ordinanceIDs[i]);
-					win->GetChildWindowFromIDRecursive(id++)->SetCaption(ordinance->GetName());
+					cISC4Ordinance* ordinance = simulator->GetOrdinanceByID(ordinanceIDs[i]);
+					win->GetChildWindowFromIDRecursive(id++)->SetCaption(*ordinance->GetName());
 					if (ordinanceFlags[i].enabled)
 					{
 						FormatMoney_0077ADA0(cost * costScale, text);
@@ -198,7 +148,7 @@ void cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget(cIGZWin* buttons)
 					cIGZWinText* label = 0;
 					if (win->GetChildWindowFromIDRecursive(id++)->QueryInterface(0x212cdc1f, (void**)&label))
 					{
-						label->SetCaption(simulator->GetOrdinanceByID(ordinanceIDs[i])->GetName());
+						label->SetCaption(*simulator->GetOrdinanceByID(ordinanceIDs[i])->GetName());
 						label->Release();
 						label = 0;
 					}

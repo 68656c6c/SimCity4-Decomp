@@ -3,13 +3,10 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
+#include "cS3DVector3.h"
 
-struct cS3DVector3_004E48A0 {
-    float x, y, z;
-    cS3DVector3_004E48A0() {}
-    // the binary stores z, y, x
-    void Set(float ax, float ay, float az) { z = az; y = ay; x = ax; }
-};
+__forceinline void Set(cS3DVector3 &vector, float ax, float ay, float az)
+{ vector.z = az; vector.y = ay; vector.x = ax; }
 
 // 0x40 bytes. The two 64-bit members explain the padding at +0x2c, which nothing sets or copies.
 // Implicit operator= 0x4E41F0, implicit destructor 0x459220
@@ -21,13 +18,13 @@ struct cBuildingProfile_004E48A0 {
     std::vector<std::map<unsigned long, unsigned short> > field_0xc;
     char field_0x18_004E48A0;
     int field_0x1c_004E48A0;
-    cS3DVector3_004E48A0 field_0x20;
+    cS3DVector3 field_0x20;
     __int64 field_0x30_004E48A0;
     __int64 field_0x38_004E48A0;
     cBuildingProfile_004E48A0()
         : purpose(0), field_0x4_004E48A0(0), field_0x8_004E48A0(0), field_0xa_004E48A0(0), field_0x18_004E48A0(0), field_0x1c_004E48A0(0), field_0x30_004E48A0(0), field_0x38_004E48A0(0)
     {
-        field_0x20.Set(0.0f, 0.0f, 0.0f);
+        Set(field_0x20, 0.0f, 0.0f, 0.0f);
     }
 };
 

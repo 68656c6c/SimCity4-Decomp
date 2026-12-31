@@ -2,19 +2,9 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cISC4RegionalCity.h"
 // TODO(layout): regional city interface, only the slot used here
-class cISC4RegionalCity_007ADC20 : public cIGZUnknown {
-public:
-    virtual void vfn_0x0c_007ADC20(); virtual void vfn_0x10_007ADC20(); virtual void vfn_0x14_007ADC20(); virtual void vfn_0x18_007ADC20();
-    virtual void vfn_0x1c_007ADC20(); virtual void vfn_0x20(); virtual void vfn_0x24_007ADC20(); virtual void vfn_0x28_007ADC20();
-    virtual void vfn_0x2c_007ADC20(); virtual void vfn_0x30_007ADC20(); virtual void vfn_0x34_007ADC20(); virtual void vfn_0x38_007ADC20();
-    virtual void vfn_0x3c_007ADC20(); virtual void vfn_0x40_007ADC20(); virtual void vfn_0x44_007ADC20(); virtual void vfn_0x48_007ADC20();
-    virtual void vfn_0x4c_007ADC20(); virtual void vfn_0x50_007ADC20(); virtual void vfn_0x54_007ADC20(); virtual void vfn_0x58_007ADC20();
-    virtual void vfn_0x5c_007ADC20(); virtual void vfn_0x60_007ADC20(); virtual void vfn_0x64_007ADC20(); virtual void vfn_0x68_007ADC20();
-    virtual void vfn_0x6c_007ADC20(); virtual void vfn_0x70_007ADC20(); virtual void vfn_0x74_007ADC20(); virtual void vfn_0x78_007ADC20();
-    virtual void GetCitySaveFilePath(cRZString &name);   // +0x7c
-};
-struct cRegionalCityRef_007ADC20 { cISC4RegionalCity_007ADC20 *city; };
+struct cRegionalCityRef_007ADC20 { cISC4RegionalCity *city; };
 class cIGZView3D_007ADC20 { public:
     virtual void vfn_0x00_007ADC20(); virtual void vfn_0x04_007ADC20(); virtual void vfn_0x08_007ADC20(); virtual void vfn_0x0c_007ADC20();
     virtual void vfn_0x10_007ADC20(); virtual void vfn_0x14_007ADC20(); virtual void vfn_0x18_007ADC20(); virtual void vfn_0x1c_007ADC20();
@@ -45,8 +35,8 @@ public:
 };
 // AddRefs on construction, Releases on destruction (codegen: fixes cRZString store scheduling)
 struct CityRef_007ADC20 {
-    cISC4RegionalCity_007ADC20 *p;
-    CityRef_007ADC20(cISC4RegionalCity_007ADC20 *c) : p(c) { if (p) p->AddRef(); }
+    cISC4RegionalCity *p;
+    CityRef_007ADC20(cISC4RegionalCity *c) : p(c) { if (p) p->AddRef(); }
     ~CityRef_007ADC20() { p->Release(); }
 };
 #pragma code_seg(".text$007ADC20")

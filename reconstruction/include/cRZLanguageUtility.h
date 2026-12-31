@@ -32,15 +32,15 @@ public:
 	virtual bool MakeFormattedMoneyString(double value, cIGZString& outString, cIGZString const& format, cIGZString const* currencySymbol);
 	virtual bool MakeNumberString(int64_t value, cIGZString& outString);
 	virtual bool MakeFormattedNumberString(double value, cIGZString& outString, cIGZString const& format);
-	virtual bool ConvertToLowerCase(cIGZString const& source, cIGZString& dest);
-	virtual bool ConvertToUpperCase(cIGZString const& source, cIGZString& dest);
+	virtual void ConvertToLowerCase(cIGZString const& source, cIGZString& dest);
+	virtual void ConvertToUpperCase(cIGZString const& source, cIGZString& dest);
 	virtual int32_t CompareStrings(cIGZString const& s1, cIGZString const& s2, bool caseSensitive);
 	virtual int32_t GetCharacterSetFromLanguage();
 	virtual bool DoesLanguageUseCharacterSet(int32_t charSet);
 	virtual uint8_t GetLanguageRoadDrivingSide();
-	virtual uint8_t GetMeasurementSystem();
+	virtual uint32_t GetMeasurementSystem();
 	virtual bool AreFirstAndLastNamesReversed();
-	virtual bool DoesLanguageUseInputMethodEditing();
+	virtual uint32_t DoesLanguageUseInputMethodEditing();
 	virtual bool DoesLanguageUseMultiByteCharacters();
 	virtual void SetLanguage(uint32_t languageID);
 	virtual void SetCountry(uint32_t countryID);
@@ -50,7 +50,7 @@ protected:
 	uint32_t language;      // +0x08
 	uint32_t country;       // +0x0C
 	uint8_t initialized;    // +0x10
-	cRZString currencySymbol;   // +0x14
+	cRZString space;            // +0x14 (non-breaking space between symbol and amount)
 };
 
 #endif

@@ -3,6 +3,11 @@
 #include <math.h>
 #include <vector>
 #include "cRZString.h"
+#include "cISC4ResidentialSimulator.h"
+#include "cISC4LotManager.h"
+#include "cISC4NetworkOccupant.h"
+#include "cS3DVector2.h"
+#include "cS3DVector3.h"
 
 #define SLOTS4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define SLOTS16(a) SLOTS4(a##0) SLOTS4(a##1) SLOTS4(a##2) SLOTS4(a##3)
@@ -10,33 +15,8 @@
 extern float gZero;       // 0x00B227CC
 static float sOne = 1.0f; // 0x00B09A14
 
-struct cS3DVector3
-{
-	float x, y, z;
-	cS3DVector3() : x(gZero), y(gZero), z(gZero) {}
-	cS3DVector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-	cS3DVector3(const cS3DVector3 &v) : x(v.x), y(v.y), z(v.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &v) { x = v.x; y = v.y; z = v.z; return *this; }
-	cS3DVector3 &operator*=(float scale) { x *= scale; y *= scale; z *= scale; return *this; }
-	// grouping as in the integrated 0x00516530
-	float Length() const { return sqrtf(x * x + (y * y + z * z)); }
-};
-inline cS3DVector3 operator+(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x + b.x, a.y + b.y, a.z + b.z); }
-inline cS3DVector3 operator-(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.x - b.x, a.y - b.y, a.z - b.z); }
-inline cS3DVector3 operator*(const cS3DVector3 &a, float scale) { return cS3DVector3(a.x * scale, a.y * scale, a.z * scale); }
-
-struct cS3DVector2
-{
-	float x, y;
-	cS3DVector2() {}
-	cS3DVector2(float ax, float ay) : x(ax), y(ay) {}
-	cS3DVector2(const cS3DVector2 &v) : x(v.x), y(v.y) {}
-	cS3DVector2 &operator=(const cS3DVector2 &v) { x = v.x; y = v.y; return *this; }
-	float Length() const { return sqrtf(x * x + y * y); }
-};
-inline cS3DVector2 operator+(const cS3DVector2 &a, const cS3DVector2 &b) { return cS3DVector2(a.x + b.x, a.y + b.y); }
-inline cS3DVector2 operator-(const cS3DVector2 &a, const cS3DVector2 &b) { return cS3DVector2(a.x - b.x, a.y - b.y); }
-inline cS3DVector2 operator*(const cS3DVector2 &a, float scale) { return cS3DVector2(a.x * scale, a.y * scale); }
+__forceinline float Length(const cS3DVector3 &vector)
+{ return sqrtf(vector.x * vector.x + (vector.y * vector.y + vector.z * vector.z)); }
 
 void RotatePoint(const cS3DVector2 *center, const cS3DVector2 *point, float angle, cS3DVector2 *result);   // 0x005D77A0
 float Distance(const cS3DVector2 *a, const cS3DVector2 *b);                                                // 0x005D76A0
@@ -84,21 +64,6 @@ public:
 	virtual bool IsOccupantGroup(uint32_t group);  // +0x58
 };
 
-class cISC4ResidentialSimulator
-{
-public:
-	virtual void slotA00(); virtual void slotA01(); virtual void slotA02(); virtual void slotA03();
-	virtual void slotA10(); virtual void slotA11(); virtual void slotA12(); virtual void slotA13();
-	virtual void slotA20(); virtual void slotA21(); virtual void slotA22(); virtual void slotA23();
-	virtual void slotA30(); virtual void slotA31(); virtual void slotA32(); virtual void slotA33();
-	virtual int GetPopulation();                                             // +0x40
-	virtual void slotB0(); virtual void slotB1(); virtual void slotB2(); virtual void slotB3();
-	virtual void slotC0(); virtual void slotC1(); virtual void slotC2(); virtual void slotC3();
-	virtual void vfn_0x64();
-	virtual void vfn_0x68(cISC4Occupant *building, tBuildingInfo *info);
-	virtual void vfn_0x6C(cISC4Occupant *building, tBuildingInfo *info);
-};
-
 struct tCapacity { float value; tCapacity(); tCapacity(const tCapacity &); };
 class cISC4Lot
 {
@@ -108,24 +73,7 @@ public:
 	SLOTS16(slotC) SLOTS16(slotD) SLOTS4(slotE) virtual void vfn_0xF0();
 	virtual tCapacity GetOccupancy();   // +0xF4
 };
-class cISC4LotManager
-{
-public:
-	virtual void slotA0(); virtual void slotA1(); virtual void slotA2(); virtual void slotA3(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual cISC4Lot *GetLot(int x, int z, int flags);   // +0x18
-	virtual void vfn_0x1C(); virtual void slotB0(); virtual void slotB1(); virtual void slotB2(); virtual void slotB3(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual cISC4Lot *GetOccupantLot(cISC4Occupant *occupant);   // +0x38
-};
 extern cISC4LotManager *gpLotManager;   // 0x00B43D08
-
-class cISC4NetworkOccupant
-{
-public:
-	virtual void slotA0(); virtual void slotA1(); virtual void slotA2(); virtual void slotA3();
-	virtual void slotB0(); virtual void slotB1(); virtual void slotB2(); virtual void slotB3();
-	virtual void vfn_0x20();
-	virtual bool HasAnyNetworkFlag(int networkFlags);   // +0x24
-};
 
 class cISC4TrafficNetwork
 {
@@ -389,7 +337,7 @@ void cSC4AutomataGenerator::TriggerGenerator(int, float elapsed)
 			{
 				if (mSource->IsOccupantGroup(0x1507))
 				{
-					residential->vfn_0x6C(mSource, &info);
+					residential->GetHospitalQueryData(mSource, &info);
 					count = FastRound(info.occupancy * settings->rate);
 				}
 				else
@@ -403,7 +351,7 @@ void cSC4AutomataGenerator::TriggerGenerator(int, float elapsed)
 			}
 			else
 			{
-				residential->vfn_0x68(mSource, &info);
+				residential->GetSchoolQueryData(mSource, &info);
 				count = FastRound(info.occupancy * settings->rate);
 			}
 		}
@@ -415,8 +363,8 @@ void cSC4AutomataGenerator::TriggerGenerator(int, float elapsed)
 	if (count > 0)
 	{
 		count = std::min(count, kMaxPerCall);
-		cS3DVector3 center;
-		cS3DVector3 position;
+		cS3DVector3 center(gZero);
+		cS3DVector3 position(gZero);
 		cISC4AutomataControllerManager *world = city->GetAutomataControllerManager();
 		if (!world)
 			return;
@@ -458,7 +406,7 @@ void cSC4AutomataGenerator::TriggerGenerator(int, float elapsed)
 				cS3DVector2 target(flatCenter.x + 10000.0f, flatCenter.y);
 				RotatePoint(&flatCenter, &target, angle, &target);
 				cS3DVector3 direction(target.x - flatCenter.x, 0.0f, target.y - flatCenter.y);
-				direction *= sOne / direction.Length();
+				direction *= sOne / Length(direction);
 				cS3DVector2 hit;
 				if (GetBoundingBoxIntersection(flatCenter, target, &hit))
 					position = direction * radius + cS3DVector3(hit.x, center.y, hit.y);
@@ -497,7 +445,7 @@ void cSC4AutomataGenerator::TriggerGenerator(int, float elapsed)
 				if (!gpCity->GetTrafficNetwork()->ConstrainPointToNetworkTile(position, networkFlags))
 					continue;
 				position.y = gpCity->GetTrafficNetwork()->GetRoadAltitude(position.x, position.z);
-				radius = (center - position).Length();
+				radius = Length(center - position);
 			}
 			if (mGroup == 0 || mGroupCount >= mGroupLimit)
 				ChooseGroup();

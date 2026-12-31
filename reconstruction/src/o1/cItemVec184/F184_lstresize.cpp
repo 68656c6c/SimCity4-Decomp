@@ -10,6 +10,7 @@
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
 #include "cGZWin.h"
+#include "cGZWinOutline.h"
 #include "cIGZBuffer.h"
 #include "cIGZCursor.h"
 #include "cIGZDrawContext.h"
@@ -26,76 +27,10 @@ typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactor
 #include <vector>
 #include "cIGZFontService.h"
 
-struct cPoint2 { cPoint2(); int32_t x, y; };   // ctor 0x00441A50
-
 // (a 4-byte element with out-of-line copy, assignment and destructor)
+// A row of cGZWinOutline::scanlines, which is a list of uint32_t. These copies are named for int: symbols.txt has the names for uint32_t
+// at other copies (erase 0x00891BAD, copy constructor 0x00916712) than the ones the program calls here (0x0093A22B, 0x0099D8F3).
 typedef std::list<int> cItem;
-
-class cIGZWinB : public cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-	virtual void SetStyle(uint32_t style) = 0;   // slot 3
-	virtual uint32_t GetStyle() = 0;
-	virtual void SetColor(int32_t index, uint8_t red, uint8_t green, uint8_t blue) = 0;
-	virtual void GetColor(int32_t index, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;
-	virtual uint32_t GetColor0Native() = 0;
-	virtual void SetFillColor(uint32_t color) = 0;
-	virtual void SetColor1Native(uint32_t color) = 0;
-	virtual uint32_t GetColor1Native() = 0;
-	virtual uint32_t GetColor2Native() = 0;
-	virtual void SetColor2Native(uint32_t color) = 0;
-	virtual void Slot13() = 0;
-	virtual void AutoSize(bool grow) = 0;
-	virtual void GetRect(cRZRect *out) = 0;
-	virtual int32_t GetPointCount() = 0;
-	virtual bool GetPoints(cPoint2 *out) = 0;
-	virtual cIGZWin *AsIGZWin() = 0;
-};
-
-class cGZWinB : public cIGZWinB, public cGZWin
-{
-public:
-	cGZWinB();
-	virtual bool DoMessage(cGZMessage &msg);   // 0x009CD718 (override; not matched yet)
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
-	virtual void SetFillColor(uint32_t color);
-	virtual bool GZPaint();
-	virtual ~cGZWinB();
-	virtual void SetStyle(uint32_t newStyle);
-	virtual uint32_t GetStyle();
-	virtual void SetColor(int32_t index, uint8_t red, uint8_t green, uint8_t blue);
-	virtual void GetColor(int32_t index, uint8_t &red, uint8_t &green, uint8_t &blue);
-	virtual uint32_t GetColor0Native();
-	virtual void SetColor1Native(uint32_t color);
-	virtual uint32_t GetColor1Native();
-	virtual uint32_t GetColor2Native();
-	virtual void SetColor2Native(uint32_t color);
-	virtual void Slot13();
-	virtual void AutoSize(bool grow);
-	virtual void GetRect(cRZRect *out);
-	virtual int32_t GetPointCount();
-	virtual bool GetPoints(cPoint2 *out);
-	virtual cIGZWin *AsIGZWin();
-	void ResetItems();   // 0x009CBE10
-	void BuildItems();   // 0x009CBEEE
-	bool SetPointsImpl(int32_t n, const cPoint2 *pts, bool autosize, bool shrink);   // 0x009CC050 (slot 13)
-
-protected:
-	uint32_t style;        // +0xDC
-	uint32_t color1;       // +0xE0 (0xFFrrggbb)
-	uint32_t color2;       // +0xE4
-	int32_t pointCount;    // +0xE8
-	cPoint2 *points;       // +0xEC
-	bool built;            // +0xF0
-	cRZRect rect;          // +0xF4
-	std::vector<cItem> items;   // +0x104
-};
 
 struct cLBx184
 {

@@ -11,6 +11,7 @@
 #include "cIGZWin.h"
 #include "cIGZWinBtn.h"
 #include "cIGZWinText.h"
+#include "cIGZFontService.h"
 
 class cGZWin : public cIGZWin
 {
@@ -141,14 +142,7 @@ private:
 	cIGZGraphicSystem *service;
 };
 // (only the slot used here)
-class cIGZFontService_0066D240 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0066D240();
-	virtual void vfn_0x10_0066D240();
-	virtual void *GetFont(uint32_t id);   // 0x14
-};
-cIGZFontService_0066D240 *RZGetFontService_0066D240();   // 0x00913C72
+cIGZFontService *RZGetFontService_0066D240();   // 0x00913C72
 
 // the line graph window: a window with its axes and its plot, sizes from the
 // member offsets and the allocation (0x254 bytes)
@@ -412,7 +406,7 @@ bool cSCGeneralResponseCurveEntryView_0066D240::Init()
 		cGraphicSystemServicePtr_0066D240 graphics;
 		black = graphics->ConvertRGBValueToNative(0, 0, 0);
 	}
-	void *font = RZGetFontService_0066D240()->GetFont(0x68963c4c);
+	void *font = RZGetFontService_0066D240()->SystemFont(0x68963c4c);
 	cGZWinLineGraph_0066D240 *graph = new cGZWinLineGraph_0066D240;
 	graph->AddRef();
 	graph->SetID(0x26c10a3d);
@@ -431,7 +425,7 @@ bool cSCGeneralResponseCurveEntryView_0066D240::Init()
 	graph->AxesCall_0x68(1, 0);
 	graph->AxesCall_0x68(0, 0);
 	graph->PlotCall_0x0c(font, 0x80000000);
-	graph->AxesCall_0x9c(RZGetFontService_0066D240()->GetFont(0xc8963c5c), 0x80000000);
+	graph->AxesCall_0x9c(RZGetFontService_0066D240()->SystemFont(0xc8963c5c), 0x80000000);
 	graph->PlotCall_0x14(-1);
 	ChildAdd(graph);
 	graph->Release();

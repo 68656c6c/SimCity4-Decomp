@@ -147,218 +147,98 @@ G72_E_004614D0_006C1070_00418C40 *__cdecl G72_004614D0_006C1070(G72_E_004614D0_0
 }
 
 
-struct G88X_005EEE90_00458F00_00418C40 : cPoolPages { void Free_00458F00(void *p); };
-#pragma code_seg(".text$00458F00")
-void G88X_005EEE90_00458F00_00418C40::Free_00458F00(void *p)
-{
-	if (p)
-		FreePoolBlock<0x2000, 0x40000042>(*this, p);
-}
+template void cBlockPool<0x2000, 0x40000042>::Free(void *block);
+// @place 00458F00 ?Free@?$cBlockPool@$0CAAA@$0EAAAAAEC@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_00477660_00418C40 : cPoolPages { void Free_00477660(void *p); };
-#pragma code_seg(".text$00477660")
-void G88X_005EEE90_00477660_00418C40::Free_00477660(void *p)
-{
-	if (p)
-		FreePoolBlock<0x2000, 0x4000003a>(*this, p);
-}
+template void cBlockPool<0x2000, 0x4000003a>::Free(void *block);
+// @place 00477660 ?Free@?$cBlockPool@$0CAAA@$0EAAAAADK@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_004B0070_00418C40 : cPoolPages { void Free_004B0070(void *p); };
-#pragma code_seg(".text$004B0070")
-void G88X_005EEE90_004B0070_00418C40::Free_004B0070(void *p)
-{
-	if (p)
-		FreePoolBlock<0x2000, 0x40000045>(*this, p);
-}
+template void cBlockPool<0x2000, 0x40000045>::Free(void *block);
+// @place 004B0070 ?Free@?$cBlockPool@$0CAAA@$0EAAAAAEF@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_004F5670_00418C40 : cPoolPages { void Free_004F5670(void *p); };
-#pragma code_seg(".text$004F5670")
-void G88X_005EEE90_004F5670_00418C40::Free_004F5670(void *p)
-{
-	if (p)
-		FreePoolBlock<0x2000, 0x40000050>(*this, p);
-}
+template void cBlockPool<0x2000, 0x40000050>::Free(void *block);
+// @place 004F5670 ?Free@?$cBlockPool@$0CAAA@$0EAAAAAFA@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_004F59C0_00418C40 : cPoolPages { void Free_004F59C0(void *p); };
-#pragma code_seg(".text$004F59C0")
-void G88X_005EEE90_004F59C0_00418C40::Free_004F59C0(void *p)
-{
-	if (p)
-		FreePoolBlock<0x800, 0x4000005f>(*this, p);
-}
+template void cBlockPool<0x800, 0x4000005f>::Free(void *block);
+// @place 004F59C0 ?Free@?$cBlockPool@$0IAA@$0EAAAAAFP@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_004F82A0_00418C40 : cPoolPages { void Free_004F82A0(void *p); };
-#pragma code_seg(".text$004F82A0")
-void G88X_005EEE90_004F82A0_00418C40::Free_004F82A0(void *p)
-{
-	if (p)
-		FreePoolBlock<0x2000, 0x4000003f>(*this, p);
-}
+template void cBlockPool<0x2000, 0x4000003f>::Free(void *block);
+// @place 004F82A0 ?Free@?$cBlockPool@$0CAAA@$0EAAAAADP@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_0053DC10_00418C40 : cPoolPages { void Free_0053DC10(void *p); };
-#pragma code_seg(".text$0053DC10")
-void G88X_005EEE90_0053DC10_00418C40::Free_0053DC10(void *p)
-{
-	if (p)
-		FreePoolBlock<0x1000, 0x40000033>(*this, p);
-}
+template void cBlockPool<0x1000, 0x40000033>::Free(void *block);
+// @place 0053DC10 ?Free@?$cBlockPool@$0BAAA@$0EAAAAADD@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_00545410_00418C40 : cPoolPages { void Free_00545410(void *p); };
-#pragma code_seg(".text$00545410")
-void G88X_005EEE90_00545410_00418C40::Free_00545410(void *p)
-{
-	if (p)
-		FreePoolBlock<0x10000, 0x4000004e>(*this, p);
-}
+template void cBlockPool<0x10000, 0x4000004e>::Free(void *block);
+// @place 00545410 ?Free@?$cBlockPool@$0BAAAA@$0EAAAAAEO@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_0055F600_00418C40 : cPoolPages { void Free_0055F600(void *p); };
-#pragma code_seg(".text$0055F600")
-void G88X_005EEE90_0055F600_00418C40::Free_0055F600(void *p)
-{
-	if (p)
-		FreePoolBlock<0x10000, 0x40000046>(*this, p);
-}
+template void cBlockPool<0x10000, 0x40000046>::Free(void *block);
+// @place 0055F600 ?Free@?$cBlockPool@$0BAAAA@$0EAAAAAEG@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_005CD210_00418C40 : cPoolPages { void Free_005CD210(void *p); };
-#pragma code_seg(".text$005CD210")
-void G88X_005EEE90_005CD210_00418C40::Free_005CD210(void *p)
-{
-	if (p)
-		FreePoolBlock<0x8000, 0x4000003a>(*this, p);
-}
+template void cBlockPool<0x8000, 0x4000003a>::Free(void *block);
+// @place 005CD210 ?Free@?$cBlockPool@$0IAAA@$0EAAAAADK@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_005D5F20_00418C40 : cPoolPages { void Free_005D5F20(void *p); };
-#pragma code_seg(".text$005D5F20")
-void G88X_005EEE90_005D5F20_00418C40::Free_005D5F20(void *p)
-{
-	if (p)
-		FreePoolBlock<0x10000, 0x4000004d>(*this, p);
-}
+template void cBlockPool<0x10000, 0x4000004d>::Free(void *block);
+// @place 005D5F20 ?Free@?$cBlockPool@$0BAAAA@$0EAAAAAEN@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_005DFD90_00418C40 : cPoolPages { void Free_005DFD90(void *p); };
-#pragma code_seg(".text$005DFD90")
-void G88X_005EEE90_005DFD90_00418C40::Free_005DFD90(void *p)
-{
-	if (p)
-		FreePoolBlock<0x4000, 0x40000033>(*this, p);
-}
+template void cBlockPool<0x4000, 0x40000033>::Free(void *block);
+// @place 005DFD90 ?Free@?$cBlockPool@$0EAAA@$0EAAAAADD@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_005E1780_00418C40 : cPoolPages { void Free_005E1780(void *p); };
-#pragma code_seg(".text$005E1780")
-void G88X_005EEE90_005E1780_00418C40::Free_005E1780(void *p)
-{
-	if (p)
-		FreePoolBlock<0x4000, 0x40000045>(*this, p);
-}
+template void cBlockPool<0x4000, 0x40000045>::Free(void *block);
+// @place 005E1780 ?Free@?$cBlockPool@$0EAAA@$0EAAAAAEF@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_005E32F0_00418C40 : cPoolPages { void Free_005E32F0(void *p); };
-#pragma code_seg(".text$005E32F0")
-void G88X_005EEE90_005E32F0_00418C40::Free_005E32F0(void *p)
-{
-	if (p)
-		FreePoolBlock<0x2000, 0x40000038>(*this, p);
-}
+template void cBlockPool<0x2000, 0x40000038>::Free(void *block);
+// @place 005E32F0 ?Free@?$cBlockPool@$0CAAA@$0EAAAAADI@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_005E5A40_00418C40 : cPoolPages { void Free_005E5A40(void *p); };
-#pragma code_seg(".text$005E5A40")
-void G88X_005EEE90_005E5A40_00418C40::Free_005E5A40(void *p)
-{
-	if (p)
-		FreePoolBlock<0x800, 0x400000be>(*this, p);
-}
+template void cBlockPool<0x800, 0x400000be>::Free(void *block);
+// @place 005E5A40 ?Free@?$cBlockPool@$0IAA@$0EAAAAALO@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_005E5A90_00418C40 : cPoolPages { void Free_005E5A90(void *p); };
-#pragma code_seg(".text$005E5A90")
-void G88X_005EEE90_005E5A90_00418C40::Free_005E5A90(void *p)
-{
-	if (p)
-		FreePoolBlock<0x1000, 0x4000005f>(*this, p);
-}
+template void cBlockPool<0x1000, 0x4000005f>::Free(void *block);
+// @place 005E5A90 ?Free@?$cBlockPool@$0BAAA@$0EAAAAAFP@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_005E5AE0_00418C40 : cPoolPages { void Free_005E5AE0(void *p); };
-#pragma code_seg(".text$005E5AE0")
-void G88X_005EEE90_005E5AE0_00418C40::Free_005E5AE0(void *p)
-{
-	if (p)
-		FreePoolBlock<0x2000, 0x4000005f>(*this, p);
-}
+template void cBlockPool<0x2000, 0x4000005f>::Free(void *block);
+// @place 005E5AE0 ?Free@?$cBlockPool@$0CAAA@$0EAAAAAFP@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_005E5B30_00418C40 : cPoolPages { void Free_005E5B30(void *p); };
-#pragma code_seg(".text$005E5B30")
-void G88X_005EEE90_005E5B30_00418C40::Free_005E5B30(void *p)
-{
-	if (p)
-		FreePoolBlock<0x4000, 0x4000005f>(*this, p);
-}
+template void cBlockPool<0x4000, 0x4000005f>::Free(void *block);
+// @place 005E5B30 ?Free@?$cBlockPool@$0EAAA@$0EAAAAAFP@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_005E5B80_00418C40 : cPoolPages { void Free_005E5B80(void *p); };
-#pragma code_seg(".text$005E5B80")
-void G88X_005EEE90_005E5B80_00418C40::Free_005E5B80(void *p)
-{
-	if (p)
-		FreePoolBlock<0x8000, 0x4000005f>(*this, p);
-}
+template void cBlockPool<0x8000, 0x4000005f>::Free(void *block);
+// @place 005E5B80 ?Free@?$cBlockPool@$0IAAA@$0EAAAAAFP@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_005E5BD0_00418C40 : cPoolPages { void Free_005E5BD0(void *p); };
-#pragma code_seg(".text$005E5BD0")
-void G88X_005EEE90_005E5BD0_00418C40::Free_005E5BD0(void *p)
-{
-	if (p)
-		FreePoolBlock<0x10000, 0x4000005f>(*this, p);
-}
+template void cBlockPool<0x10000, 0x4000005f>::Free(void *block);
+// @place 005E5BD0 ?Free@?$cBlockPool@$0BAAAA@$0EAAAAAFP@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_005E5C20_00418C40 : cPoolPages { void Free_005E5C20(void *p); };
-#pragma code_seg(".text$005E5C20")
-void G88X_005EEE90_005E5C20_00418C40::Free_005E5C20(void *p)
-{
-	if (p)
-		FreePoolBlock<0x10000, 0x4000002f>(*this, p);
-}
+template void cBlockPool<0x10000, 0x4000002f>::Free(void *block);
+// @place 005E5C20 ?Free@?$cBlockPool@$0BAAAA@$0EAAAAACP@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_005E5C70_00418C40 : cPoolPages { void Free_005E5C70(void *p); };
-#pragma code_seg(".text$005E5C70")
-void G88X_005EEE90_005E5C70_00418C40::Free_005E5C70(void *p)
-{
-	if (p)
-		FreePoolBlock<0x10000, 0x40000017>(*this, p);
-}
+template void cBlockPool<0x10000, 0x40000017>::Free(void *block);
+// @place 005E5C70 ?Free@?$cBlockPool@$0BAAAA@$0EAAAAABH@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_005EC150_00418C40 : cPoolPages { void Free_005EC150(void *p); };
-#pragma code_seg(".text$005EC150")
-void G88X_005EEE90_005EC150_00418C40::Free_005EC150(void *p)
-{
-	if (p)
-		FreePoolBlock<0x1000, 0x4000003f>(*this, p);
-}
+template void cBlockPool<0x1000, 0x4000003f>::Free(void *block);
+// @place 005EC150 ?Free@?$cBlockPool@$0BAAA@$0EAAAAADP@@@QAEXPAX@Z
 
 
-struct G88X_005EEE90_005EEE50_00418C40 : cPoolPages { void Free_005EEE50(void *p); };
-#pragma code_seg(".text$005EEE50")
-void G88X_005EEE90_005EEE50_00418C40::Free_005EEE50(void *p)
-{
-	if (p)
-		FreePoolBlock<0x4000, 0x4000004c>(*this, p);
-}
+template void cBlockPool<0x4000, 0x4000004c>::Free(void *block);
+// @place 005EEE50 ?Free@?$cBlockPool@$0EAAA@$0EAAAAAEM@@@QAEXPAX@Z
 

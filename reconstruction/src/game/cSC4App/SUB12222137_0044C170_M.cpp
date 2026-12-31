@@ -3,6 +3,7 @@
 #include "cIGZMessageTarget.h"
 #include "cIGZMessageTarget2.h"
 #include "cRZSystemService.h"
+#include "cRZCrashReporter.h"
 
 struct _EXCEPTION_POINTERS;
 extern "C" struct _EXCEPTION_POINTERS *__cdecl _exception_info(void);
@@ -14,11 +15,6 @@ class cRZCmdLine;
 class cIGZMessage2;
 class cGZMessage;
 
-class cRZCrashReporter
-{
-public:
-	long HandleException(_EXCEPTION_POINTERS *exception);   // 0x00920415
-};
 
 class cIGZApp : public cIGZUnknown {};
 

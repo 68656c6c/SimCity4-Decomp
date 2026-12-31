@@ -10,7 +10,7 @@
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
-#include "cSLString.h"
+#include "cADVString.h"
 
 class cIGZIStream_004085D0;
 class cIGZOStream_004085D0;
@@ -176,8 +176,8 @@ public:
 protected:
 	std::vector<int> m10;
 	cRZString m1c;
-	cSLString mTitle_004085D0;                 // +0x30
-	cSLString mMessage_004085D0;               // +0x50
+	cADVString mTitle_004085D0;                 // +0x30
+	cADVString mMessage_004085D0;               // +0x50
 	int32_t mFlags_004085D0;                  // +0x70
 	int32_t mAdvisorID_004085D0;              // +0x74
 	int32_t mPriority_004085D0;               // +0x78

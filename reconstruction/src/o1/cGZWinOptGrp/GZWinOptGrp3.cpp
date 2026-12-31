@@ -23,6 +23,8 @@
 #include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
+#include "cIGZWinOptGrp.h"
+#include "cGZWinOptGrp.h"
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
@@ -64,109 +66,7 @@ public:
 };
 typedef cRZSysServPtrGame<cIGZOptGrpService, 0x22C2EB1F, 0xC2C2EB0F> cOptGrpSvcPtr;   // ctor 0x007B2480, dtor 0x007B24B0
 
-class cIGZWinOptGrp : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;
-	virtual bool Slot04(uint32_t flag) = 0;
-	virtual bool Slot05(uint32_t a, bool b) = 0;
-	virtual bool SetGutters(uint8_t x, uint8_t y) = 0;               // 6
-	virtual bool GetGutters(uint32_t *x, uint32_t *y) = 0;
-	virtual bool SetLabelFont(cIGZUnknown *obj) = 0;                   // 8
-	virtual bool SetBtnFont(cIGZUnknown *obj) = 0;
-	virtual bool SetFontColor(int32_t index, uint32_t color) = 0;   // 10
-	virtual bool GetFontColor(int32_t index, uint32_t *color) = 0;
-	virtual bool Slot12(int32_t index) = 0;
-	virtual bool Slot13() = 0;
-	virtual bool Slot14(uint32_t id) = 0;
-	virtual bool Slot15(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e) = 0;
-	virtual bool Slot16(uint32_t id) = 0;
-	virtual bool Slot17(uint32_t id, int32_t a, int32_t b) = 0;
-	virtual bool Slot18(uint32_t id, int32_t a, int32_t b) = 0;
-	virtual bool Slot19(uint32_t id, void **out) = 0;
-	virtual bool SetBackBMP(cIGZUnknown *obj) = 0;                   // 20
-	virtual bool SetOutlineColors(uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // 21
-	virtual bool GetOutlineColors(uint32_t *a, uint32_t *b, uint32_t *c, uint32_t *d) = 0;
-	virtual bool Slot23() = 0;
-	virtual bool Slot24() = 0;
-	virtual bool Slot25() = 0;
-	virtual bool Slot26() = 0;
-	virtual bool Slot27(cRZRect *out) = 0;
-	virtual void SetAutoFillType(int32_t a, int32_t b) = 0;                 // 28
-	virtual bool GetAutoFillType(int32_t *a, int32_t *b) = 0;
-};
-
 bool __cdecl OptGrpEnumCb7543(cIGZWin *parent, uint32_t id, void *object, void *context);   // 0x009C7543
-
-class cGZWinOptGrp : public cGZWin, public cIGZWinOptGrp
-{
-public:
-	cGZWinOptGrp();   // 0x009C7BB8
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
-	virtual uint32_t SetFlag(uint32_t flag, bool value);
-	virtual cIGZString &SetCaption(cIGZString const &text);
-	virtual bool GZPaint();
-	virtual bool GZOnKeyDown(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnCommand(uint32_t command, uint32_t data);
-	virtual ~cGZWinOptGrp();
-	virtual cIGZWin *AsIGZWin();
-	virtual bool Slot04(uint32_t flag);
-	virtual bool Slot05(uint32_t a, bool b);
-	virtual bool SetGutters(uint8_t x, uint8_t y);
-	virtual bool GetGutters(uint32_t *x, uint32_t *y);
-	virtual bool SetLabelFont(cIGZUnknown *obj);
-	virtual bool SetBtnFont(cIGZUnknown *obj);
-	virtual bool SetFontColor(int32_t index, uint32_t color);
-	virtual bool GetFontColor(int32_t index, uint32_t *color);
-	virtual bool Slot12(int32_t index);
-	virtual bool Slot13();
-	virtual bool Slot14(uint32_t id);
-	virtual bool Slot15(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
-	virtual bool Slot16(uint32_t id);
-	virtual bool Slot17(uint32_t id, int32_t a, int32_t b);
-	virtual bool Slot18(uint32_t id, int32_t a, int32_t b);
-	virtual bool Slot19(uint32_t id, void **out);
-	virtual bool SetBackBMP(cIGZUnknown *obj);
-	virtual bool SetOutlineColors(uint32_t a, uint32_t b, uint32_t c, uint32_t d);
-	virtual bool GetOutlineColors(uint32_t *a, uint32_t *b, uint32_t *c, uint32_t *d);
-	virtual bool Slot23();
-	virtual bool Slot24();
-	virtual bool Slot25();
-	virtual bool Slot26();
-	virtual bool Slot27(cRZRect *out);
-	virtual void SetAutoFillType(int32_t a, int32_t b);
-	virtual bool GetAutoFillType(int32_t *a, int32_t *b);
-	bool SetOptionFlag(uint32_t flag, bool set);   // 0x009C73B1
-	bool Helper7630();   // 0x009C7630
-	bool Helper7686();   // 0x009C7686
-	bool Helper76E9();   // 0x009C76E9
-	void Helper7768();   // 0x009C7768
-	bool Helper7A8A();   // 0x009C7A8A
-	bool Helper7B29();   // 0x009C7B29
-	bool Helper7D0A();   // 0x009C7D0A
-	bool Helper8002(int32_t a, int32_t b);   // 0x009C8002
-	bool Helper7C6C(cRZRect *out);   // 0x009C7C6C
-	bool Helper7E26(cRZRect *out);   // 0x009C7E26
-
-protected:
-	uint32_t flags;                            // +0xDC
-	int32_t unkE0;                             // +0xE0
-	int32_t unkE4;                             // +0xE4
-	int32_t unkE8;                             // +0xE8
-	uint8_t gutterX, gutterY;                  // +0xEC
-	uint16_t colorW0, colorW1, colorW2, colorW3;   // +0xEE
-	uint32_t unkF8;                            // +0xF8
-	cIGZUnknown *objectA;                      // +0xFC
-	cIGZUnknown *objectB;                      // +0x100
-	cIGZUnknown *objectC;                      // +0x104
-	int32_t stateColors[5];                    // +0x108
-};
 
 class cIGZOptGrpChild70 : public cIGZUnknown
 {
@@ -182,7 +82,7 @@ public:
 };
 
 #pragma code_seg(".text$009C7288")
-bool cGZWinOptGrp::Slot14(uint32_t id)
+bool cGZWinOptGrp::SetValue(uint32_t id)
 {
 	cIGZOptGrpChild70 *obj = 0;
 	if (GetChildAs(unkF8, 0x8810, (void **)&obj))
@@ -211,7 +111,7 @@ bool __cdecl OptGrpEnumCb7543(cIGZWin *parent, uint32_t id, void *object, void *
 		return false;
 	cIGZOptGrpChild70 *child = (cIGZOptGrpChild70 *)object;
 	int32_t *colors = (int32_t *)context;
-	if (grp->Slot04(0x1000000))
+	if (grp->GetOptGrpFlag(0x1000000))
 	{
 		child->SetStateColor(0, colors[2]);
 		child->SetStateColor(1, colors[2]);
@@ -221,7 +121,7 @@ bool __cdecl OptGrpEnumCb7543(cIGZWin *parent, uint32_t id, void *object, void *
 		child->ClearStateColor(0);
 		child->ClearStateColor(1);
 	}
-	if (grp->Slot04(0x2000000))
+	if (grp->GetOptGrpFlag(0x2000000))
 	{
 		child->SetStateColor(2, colors[3]);
 		child->SetStateColor(3, colors[3]);
@@ -231,7 +131,7 @@ bool __cdecl OptGrpEnumCb7543(cIGZWin *parent, uint32_t id, void *object, void *
 		child->ClearStateColor(2);
 		child->ClearStateColor(3);
 	}
-	if (grp->Slot04(0x4000000))
+	if (grp->GetOptGrpFlag(0x4000000))
 	{
 		child->SetStateColor(4, colors[4]);
 		child->SetStateColor(5, colors[4]);

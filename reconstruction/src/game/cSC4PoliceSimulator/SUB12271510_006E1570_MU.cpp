@@ -4,6 +4,7 @@
 #include "cIGZFramework.h"
 #include "cISC4Occupant.h"
 #include "SC4Percentage.h"
+#include "cIGZMessageServer.h"
 // List allocator on the game's allocator service.
 cIGZFramework *RZGetFramework();
 class cIGZAllocatorService_006E1570_006E1570 {
@@ -58,11 +59,6 @@ public:
     static void *operator new(unsigned int size);   // 009133DA
     char pad_0x04[0x28];   // TODO(layout): only the size (0x2c) is known
 };
-class cIGZMessageServer_006E1570_006E1570 {
-public:
-    virtual void vfn_0x00_006E1570_006E1570(); virtual void vfn_0x04_006E1570_006E1570(); virtual void vfn_0x08_006E1570_006E1570(); virtual void vfn_0x0C_006E1570_006E1570();
-    virtual void MessagePost(cGZMessage *message, int flags);   // +0x10
-};
 struct sStationInfo_006E1570 { unsigned long id; int field_0x04[3]; long funding; int field_0x14[2]; SC4Percentage strength; };
 class AnchorContainer_006E1570_006E1570 {
 public:
@@ -90,7 +86,7 @@ public:
     virtual void DoOccupantInserted_006E1570(cISC4Occupant *occupant);    // +0x1c
     virtual void DoOccupantRemoved(cISC4Occupant *occupant);     // +0x20, 006F64F0
     char pad_0x04[0x68 - 4];   // TODO(layout): only the members used here are known
-    cIGZMessageServer_006E1570_006E1570 *messageServer;
+    cIGZMessageServer *messageServer;
     AnchorManager_006E1570_006E1570 *anchors;
     char pad_0x70[0xcc - 0x70];
 };
@@ -136,7 +132,7 @@ void cSC4PoliceSimulator_006E1570_006E1570::DoOccupantRemoved(cISC4Occupant *occ
             message->AddRef();
         message->SetType(0xa949569a);
         message->SetData(static_cast<cISC4PoliceSimulator_006E1570_006E1570 *>(this));
-        messageServer->MessagePost(message, 0);
+        messageServer->MessagePost(*message, 0);
         message->Release();
     }
 }

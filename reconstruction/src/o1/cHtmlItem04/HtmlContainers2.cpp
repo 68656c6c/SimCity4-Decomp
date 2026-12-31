@@ -8,34 +8,7 @@
 #include "cHTMLDrawContext.h"
 #include "cHTMLElement.h"
 #include "cHTMLContainerElement.h"
-
-class cHtmlWin
-{
-public:
-	virtual void S00(); virtual void S01(); virtual void S02(); virtual void S03();
-	virtual void S04(); virtual void S05(); virtual void S06(); virtual void S07();
-	virtual void S08(); virtual void S09(); virtual void S10(); virtual void S11();
-	virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15();
-	virtual void S16(); virtual void S17(); virtual void S18(); virtual void S19();
-	virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23();
-	virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27();
-	virtual ~cHtmlWin();
-};
-
-// item id 0x04 (vtable 0x00ACE290): three owned windows
-class cHtmlItem04 : public cHTMLContainerElement
-{
-public:
-	cHtmlItem04();
-	virtual ~cHtmlItem04();
-	virtual bool IsLeaf();
-	virtual void Slot8(int arg);
-	virtual void Slot9(int arg);
-protected:
-	cHtmlWin *win28;
-	cHtmlWin *win2C;
-	cHtmlWin *win30;
-};
+#include "cHTMLAnchor.h"
 
 // item id 0x10 (vtable 0x00ACE264)
 class cHtmlItem10 : public cHTMLContainerElement
@@ -105,22 +78,22 @@ cHtmlItem10::cHtmlItem10() : cHTMLContainerElement(0x10), ptr28(0), flag38(false
 }
 
 #pragma code_seg(".text$009087A7")
-cHtmlItem04::cHtmlItem04() : cHTMLContainerElement(4), win28(0), win2C(0), win30(0)
+cHTMLAnchor::cHTMLAnchor() : cHTMLContainerElement(4), href(0), fullURL(0), name(0)
 {
 }
 
 #pragma code_seg(".text$009087C6")
-bool cHtmlItem04::IsLeaf()
+bool cHTMLAnchor::IsLeaf()
 {
-	return win28 != 0 || win2C != 0;
+	return href != 0 || fullURL != 0;
 }
 
 #pragma code_seg(".text$009087D6")
-cHtmlItem04::~cHtmlItem04()
+cHTMLAnchor::~cHTMLAnchor()
 {
-	delete win28;
-	delete win2C;
-	delete win30;
+	delete href;
+	delete fullURL;
+	delete name;
 }
 
 #pragma code_seg()

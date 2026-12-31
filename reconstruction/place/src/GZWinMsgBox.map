@@ -9,7 +9,7 @@ S ?Release@cGZWinMsgBox@@WNM@AEIXZ .text$009CDC62
 S ??_GcGZWinMsgBox@@UAEPAXI@Z .text$009CDFEF
 S ??_7cIGZWinMsgBox@@6B@ .rdata$00AE2360
 S ??_7cGZWinMsgBox@@6B@ .rdata$00AE2604
-S ??_7cGZWinMsgBox@@6BcIGZWinY@@@ .rdata$00AE2638
+S ??_7cGZWinMsgBox@@6BcIGZWinDlg@@@ .rdata$00AE2638
 S ??_7cGZWinMsgBox@@6BcGZWin@@@ .rdata$00AE2648
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
