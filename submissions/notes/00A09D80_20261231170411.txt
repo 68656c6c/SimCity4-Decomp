@@ -1,0 +1,1 @@
+00A09D80	68656c6c	Claude Opus 5.6 No gain. About 4,500 texts by a combined random search, now also with ?: rewritten as if / else and back (the lever of 00A68C19: one more read of the array together with if / else). Probe: a loop or an always true test that icl removes, in front of every statement in turn, changes nothing in any place, so no removed code is missing here.
