@@ -1,6 +1,7 @@
 // flags:
 #include <list>
 #include "cISC4Lot.h"
+#include "cISC4NeighborConnection.h"
 #include "cISC4TrafficSource.h"
 
 struct cSC4LimitTimer_0071E1B0 { int64_t deadline; };
@@ -83,26 +84,15 @@ public:
 private:
 	T *mpObject_0071E1B0;
 };
-// The two lists that the queue walks hold different object types; only the used slots are known.
-class cISC4TransitObject_0071E1B0
-{
-public:
-	virtual void vfn_0x00();
-	virtual uint32_t AddRef();
-	virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual cISC4TrafficSource *vfn_0x10();                // +0x10
-	virtual void vfn_0x14();
-	virtual void GetCell(int &x, int &z);               // +0x18
-};
 struct cLotRange_0071E1B0 { std::list<cISC4Lot *>::iterator current; std::list<cISC4Lot *> *lots; };
 class cOccupantQueue_0071E1B0
 {
 public:
-	// In-class copy of 0x007107F0 (integrated, not byte-verified here): the occupant pointer stays in a register over
+	// In-class copy of 0x007107F0 (integrated, not byte-verified here): the source pointer stays in a register over
 	// unrelated calls in the binary although its address is passed, so the body was visible.
-	bool GetNext(cISC4TrafficSource **occupant, short &x, short &z)
+	bool GetNext(cISC4TrafficSource **source, short &x, short &z)
 	{
-		int cellX, cellZ;
+		int32_t cellX, cellZ;
 		if (!mLotsDone)
 		{
 			if (mLots->lots && mLots->current != mLots->lots->end())
@@ -111,7 +101,7 @@ public:
 				lot->GetLocation(cellX, cellZ);
 				x = cellX;
 				z = cellZ;
-				*occupant = lot->AsTrafficSource();
+				*source = lot->AsTrafficSource();
 				lot->AddRef();
 				return true;
 			}
@@ -119,12 +109,12 @@ public:
 		}
 		if (mCurrent != mEnd)
 		{
-			cISC4TransitObject_0071E1B0 *object = *mCurrent;
-			object->GetCell(cellX, cellZ);
+			cISC4NeighborConnection *connection = *mCurrent;
+			connection->GetConnectionCell(cellX, cellZ);
 			x = cellX;
 			z = cellZ;
-			*occupant = object->vfn_0x10();
-			object->AddRef();
+			*source = connection->AsTrafficSource();
+			connection->AddRef();
 			++mCurrent;
 			return true;
 		}
@@ -132,8 +122,8 @@ public:
 	}
 private:
 	cLotRange_0071E1B0 *mLots;
-	std::list<cISC4TransitObject_0071E1B0 *>::iterator mEnd;
-	std::list<cISC4TransitObject_0071E1B0 *>::iterator mCurrent;
+	std::list<cISC4NeighborConnection *>::iterator mEnd;
+	std::list<cISC4NeighborConnection *>::iterator mCurrent;
 	int mLotsDone;
 };
 
@@ -142,7 +132,7 @@ class cSC4TrafficSimulator_0071E1B0
 public:
 	bool WorkOnConfirmTrips(const cSC4LimitTimer_0071E1B0 &timer);
 private:
-	void ConfirmTrips_0071E1B0(cISC4TrafficSource *occupant);         // 0x0071D920
+	void ConfirmTrips_0071E1B0(cISC4TrafficSource *source);         // 0x0071D920
 	char pad_0x000[0x83c];
 	int mConfirmX;                                      // +0x83c
 	int mConfirmZ;                                      // +0x840
@@ -156,17 +146,17 @@ bool cSC4TrafficSimulator_0071E1B0::WorkOnConfirmTrips(const cSC4LimitTimer_0071
 {
 	static cTimeSlice_0071E1B0 slice;
 	cTimeBudget_0071E1B0 budget_0071E1B0(timer, &slice);
-	cRZAutoRefCount<cISC4TrafficSource> occupant;
+	cRZAutoRefCount<cISC4TrafficSource> source;
 
 	while (!budget_0071E1B0.IsExpired())
 	{
 		short x, z;
-		if (!mOccupantQueue->GetNext(occupant.AsPPObj(), x, z))
+		if (!mOccupantQueue->GetNext(source.AsPPObj(), x, z))
 			return true;
 		mCellX = mConfirmX = x;
 		mCellZ = mConfirmZ = z;
-		occupant->UpdateTrafficVolume();
-		ConfirmTrips_0071E1B0(occupant);
+		source->UpdateTrafficVolume();
+		ConfirmTrips_0071E1B0(source);
 	}
 	return false;
 }

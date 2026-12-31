@@ -1,3 +1,5 @@
+#include "cSC4TripData.h"
+
 template<class B, int N> struct G166P_Idx_007136B0 {};
 template<class B, int N> struct G166P_Fill_007136B0 : G166P_Fill_007136B0<B, N-1> { virtual void f(G166P_Idx_007136B0<B, N>) = 0; };
 template<class B> struct G166P_Fill_007136B0<B, 0> : B {};
@@ -8,7 +10,6 @@ struct G166P_Grid_007136B0 {
     virtual G166P_Cell_007136B0 *At(int x, int y, int z);
 };
 extern G166P_Grid_007136B0 *DAT_00b43d08;
-struct G166P_Req_007136B0 { char unknown_0x00[0x18]; unsigned need; unsigned char cls; char unknown_0x1d[3]; short x, y; };
 struct G166P_L0_007136B0 : G166P_Fill_007136B0<G166P_Z_007136B0, 0x50/4> {};
 struct G166P_Obj_007136B0 : G166P_L0_007136B0 {
     virtual int V50(int cell, unsigned c);
@@ -16,13 +17,13 @@ struct G166P_Obj_007136B0 : G166P_L0_007136B0 {
     int minx, miny, maxx, maxy;
     int Lookup_007114E0(int a, int x, int y);
     unsigned Cap_0070DFF0(int cell, unsigned c);
-    bool Check(G166P_Req_007136B0 *r);
+    bool Check(cSC4TripData &trip);
 };
 #pragma code_seg(".text$007136B0")
-bool G166P_Obj_007136B0::Check(G166P_Req_007136B0 *r)
+bool G166P_Obj_007136B0::Check(cSC4TripData &trip)
 {
-    int x = r->x;
-    int y = r->y;
+    int x = trip.destinationX;
+    int y = trip.destinationZ;
     int cell = 0;
     if (x < minx || y < miny || x > maxx || y > maxy)
     {
@@ -39,8 +40,8 @@ bool G166P_Obj_007136B0::Check(G166P_Req_007136B0 *r)
     unsigned avail = 0;
     if (cell)
     {
-        avail = (V50(cell, r->cls)) - Cap_0070DFF0(cell, r->cls);
+        avail = (V50(cell, trip.wealth)) - Cap_0070DFF0(cell, trip.wealth);
     }
-    return r->need <= avail;
+    return trip.travellers <= avail;
 }
 #pragma code_seg()

@@ -1,5 +1,7 @@
 #include <list>
-#include <vector>
+#include "cISC4Lot.h"
+#include "cISC4NeighborConnection.h"
+#include "cISC4TrafficSource.h"
 struct TimeArg_0071D020 { __int64 deadline; };
 __int64 ReadTimeStamp_0071D020();
 extern float gMillisecondsPerTick_0071D020;   // 0xB0A840
@@ -54,30 +56,10 @@ struct Budget_0071D020
     }
     bool Tick() { count += step; return (count & 0x3ff) == 0 && OutOfTime_0071D020(); }
 };
-// TODO(layout): vector element types are guesses, offsets and sizes are not.
-struct Trip_0071D020
-{
-    std::vector<int> path;
-    std::vector<int> transfers;
-    int travellers;
-    char purpose;
-    char wealth;
-    char flags;
-    char state;
-    short destinationX, destinationZ;
-    float cost;
-};
-typedef std::list<Trip_0071D020> TripList_0071D020;
-struct TripSource_0071D020
-{
-    virtual bool QueryInterface(unsigned long, void **);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-    virtual TripList_0071D020 *GetTrips();
-};
+typedef std::list<cSC4TripData> TripList_0071D020;
 struct TripSourcePtr_0071D020
 {
-    TripSource_0071D020 *object;
+    cISC4TrafficSource *object;
     TripSourcePtr_0071D020() : object(0) {}
     TripSourcePtr_0071D020(const TripSourcePtr_0071D020 &other) : object(other.object) { if (object) object->AddRef(); }
     ~TripSourcePtr_0071D020() { if (object) object->Release(); }
@@ -85,8 +67,8 @@ struct TripSourcePtr_0071D020
     {
         if (&other != this)
         {
-            TripSource_0071D020 *old = object;
-            TripSource_0071D020 *source = other.object;
+            cISC4TrafficSource *old = object;
+            cISC4TrafficSource *source = other.object;
             if (source != old)
             {
                 if (source)
@@ -98,80 +80,57 @@ struct TripSourcePtr_0071D020
         }
         return *this;
     }
-    TripSource_0071D020 **AsPPObj()
+    cISC4TrafficSource **AsPPObj()
     {
         if (object)
         {
-            TripSource_0071D020 *old = object;
+            cISC4TrafficSource *old = object;
             object = 0;
             old->Release();
         }
         return &object;
     }
-    TripSource_0071D020 *operator->() const { return object; }
+    cISC4TrafficSource *operator->() const { return object; }
 };
-struct TripBuilding_0071D020
-{
-    virtual bool QueryInterface(unsigned long, void **);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-    virtual void vfn_0x0c_0071D020();
-    virtual TripSource_0071D020 *GetTripSource();
-    virtual void vfn_0x14_0071D020(); virtual void vfn_0x18_0071D020(); virtual void vfn_0x1c_0071D020(); virtual void vfn_0x20_0071D020(); virtual void vfn_0x24_0071D020();
-    virtual void vfn_0x28_0071D020(); virtual void vfn_0x2c_0071D020(); virtual void vfn_0x30_0071D020(); virtual void vfn_0x34_0071D020(); virtual void vfn_0x38_0071D020();
-    virtual void vfn_0x3c_0071D020(); virtual void vfn_0x40_0071D020(); virtual void vfn_0x44_0071D020(); virtual void vfn_0x48_0071D020(); virtual void vfn_0x4c_0071D020();
-    virtual void vfn_0x50_0071D020();
-    virtual void GetCell(int *x, int *z);
-};
-struct TripConnection_0071D020
-{
-    virtual bool QueryInterface(unsigned long, void **);
-    virtual unsigned long AddRef();
-    virtual unsigned long Release();
-    virtual void vfn_0x0c_0071D020();
-    virtual TripSource_0071D020 *GetTripSource();
-    virtual void vfn_0x14_0071D020();
-    virtual void GetCell(int *x, int *z);
-};
-struct BuildingNode_0071D020 { BuildingNode_0071D020 *next, *previous; TripBuilding_0071D020 *building; };
-struct ConnectionNode_0071D020 { ConnectionNode_0071D020 *next, *previous; TripConnection_0071D020 *connection; };
-struct BuildingList_0071D020 { BuildingNode_0071D020 *head; };
-struct BuildingCursor_0071D020 { BuildingNode_0071D020 *node; BuildingList_0071D020 *list; };
+struct LotNode_0071D020 { LotNode_0071D020 *next, *previous; cISC4Lot *lot; };
+struct ConnectionNode_0071D020 { ConnectionNode_0071D020 *next, *previous; cISC4NeighborConnection *connection; };
+struct LotList_0071D020 { LotNode_0071D020 *head; };
+struct LotCursor_0071D020 { LotNode_0071D020 *node; LotList_0071D020 *list; };
 struct TripSourceIterator_0071D020
 {
-    BuildingCursor_0071D020 *buildings;
+    LotCursor_0071D020 *lots;
     ConnectionNode_0071D020 *connectionsEnd;
     ConnectionNode_0071D020 *connection;
     int state;
     // codegen-only: noinline copy of 0x7107F0 (logic from its integrated source, not byte-verified here), visible so cl
     // knows that the address of the caller's smart pointer does not escape
-    __declspec(noinline) bool GetNext(TripSource_0071D020 **source, short *x, short *z)
+    __declspec(noinline) bool GetNext(cISC4TrafficSource **source, short *x, short *z)
     {
-        int cellX, cellZ;
+        int32_t cellX, cellZ;
         if (state == 0)
         {
-            BuildingCursor_0071D020 *cursor = buildings;
+            LotCursor_0071D020 *cursor = lots;
             if (cursor->list && cursor->node != cursor->list->head)
             {
-                BuildingNode_0071D020 *node = cursor->node;
+                LotNode_0071D020 *node = cursor->node;
                 cursor->node = node->next;
-                TripBuilding_0071D020 *building = node->building;
-                building->GetCell(&cellX, &cellZ);
+                cISC4Lot *lot = node->lot;
+                lot->GetLocation(cellX, cellZ);
                 *x = (short)cellX;
                 *z = (short)cellZ;
-                *source = building->GetTripSource();
-                building->AddRef();
+                *source = lot->AsTrafficSource();
+                lot->AddRef();
                 return true;
             }
             state = 1;
         }
         if (connection != connectionsEnd)
         {
-            TripConnection_0071D020 *origin = connection->connection;
-            origin->GetCell(&cellX, &cellZ);
+            cISC4NeighborConnection *origin = connection->connection;
+            origin->GetConnectionCell(cellX, cellZ);
             *x = (short)cellX;
             *z = (short)cellZ;
-            *source = origin->GetTripSource();
+            *source = origin->AsTrafficSource();
             origin->AddRef();
             connection = connection->next;
             return true;
@@ -206,9 +165,9 @@ class cSC4TrafficSimulator_0071D020
 {
 public:
     bool WorkOnReRouteTrips(TimeArg_0071D020 *limit);
-    bool HasCapacity_0071D020(Trip_0071D020 *trip);                      // 0x7136B0
-    void SetupTrip_0071D020(TripSearch_0071D020 *search, Trip_0071D020 *trip);    // 0x70EC40
-    int FindPath_0071D020(TripSearch_0071D020 *search, Trip_0071D020 *trip);      // 0x71C6C0
+    bool HasCapacity_0071D020(cSC4TripData *trip);                      // 0x7136B0
+    void SetupTrip_0071D020(TripSearch_0071D020 *search, cSC4TripData *trip);    // 0x70EC40
+    int FindPath_0071D020(TripSearch_0071D020 *search, cSC4TripData *trip);      // 0x71C6C0
 
     char pad_0x000[0x830];
     PathFinder_0071D020 *finder;             // +0x830
@@ -256,8 +215,8 @@ bool cSC4TrafficSimulator_0071D020::WorkOnReRouteTrips(TimeArg_0071D020 *limit)
             resetFinders = false;
         }
         TripSourcePtr_0071D020 source(search.source);
-        TripList_0071D020::iterator it = source->GetTrips()->begin();
-        TripList_0071D020::iterator end = source->GetTrips()->end();
+        TripList_0071D020::iterator it = source->GetTripDataList()->begin();
+        TripList_0071D020::iterator end = source->GetTripDataList()->end();
         while (it != end)
         {
             if (budget_0071D020.Tick())
@@ -265,7 +224,7 @@ bool cSC4TrafficSimulator_0071D020::WorkOnReRouteTrips(TimeArg_0071D020 *limit)
                 budget_0071D020.expired = true;
                 break;
             }
-            Trip_0071D020 &trip = *it;
+            cSC4TripData &trip = *it;
             if (trip.state == 1)
             {
                 if (search.state == 0)
@@ -300,7 +259,7 @@ bool cSC4TrafficSimulator_0071D020::WorkOnReRouteTrips(TimeArg_0071D020 *limit)
         }
         if (it == end)
         {
-            for (TripList_0071D020::iterator first = source->GetTrips()->begin(); first != end; ++first)
+            for (TripList_0071D020::iterator first = source->GetTripDataList()->begin(); first != end; ++first)
             {
                 if ((*first).state == 0)
                 {
@@ -308,10 +267,10 @@ bool cSC4TrafficSimulator_0071D020::WorkOnReRouteTrips(TimeArg_0071D020 *limit)
                     ++other;
                     while (other != end)
                     {
-                        if ((*first).state != 3 && (*other).purpose == (*first).purpose && (*other).wealth == (*first).wealth)
+                        if ((*first).state != 3 && (*other).wealth == (*first).wealth && (*other).strategy == (*first).strategy)
                         {
                             (*first).travellers += (*other).travellers;
-                            other = source->GetTrips()->erase(other);
+                            other = source->GetTripDataList()->erase(other);
                         }
                         else
                             ++other;

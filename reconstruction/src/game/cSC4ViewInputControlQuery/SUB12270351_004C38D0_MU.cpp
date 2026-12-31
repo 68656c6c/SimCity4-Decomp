@@ -6,68 +6,18 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZWin.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC43DRender.h"
 #include "cISC4City.h"
 #include "cS3DVector3.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4TrafficNetworkMap.h"
 #include "cISC4PathInfo.h"
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_004C38D0 { cIGZAllocatorService *p; ~AllocHold_004C38D0(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService_00B207DC_004C38D0;   // 0x00B207DC
-
-template <class T> class ListAlloc_004C38D0
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_004C38D0<U> other; };
-	ListAlloc_004C38D0() {}
-	ListAlloc_004C38D0(const ListAlloc_004C38D0 &) {}
-	template <class U> ListAlloc_004C38D0(const ListAlloc_004C38D0<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_004C38D0()
-	{
-		if (gListAllocService_00B207DC_004C38D0 == 0)
-		{
-			AllocHold_004C38D0 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_00B207DC_004C38D0 = hold.p;
-		}
-		return gListAllocService_00B207DC_004C38D0;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_004C38D0()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_004C38D0()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_004C38D0<T> &, const ListAlloc_004C38D0<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_004C38D0<T> &, const ListAlloc_004C38D0<U> &) { return false; }
-
+#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4Lot.h"
+#include "cISC4NeighborConnection.h"
+#include "cISC4TrafficSource.h"
 
 extern float DAT_00b21858_004C38D0;                             // 0x00B21858, fill value of an unset vector component
-
-
-struct cSC4Rect_004C38D0
-{
-	int left, top, right, bottom;
-	cSC4Rect_004C38D0() {}
-	cSC4Rect_004C38D0(int left_, int top_, int right_, int bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
-	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
-	bool Intersects(const cSC4Rect_004C38D0 &r) const
-	{
-		return right >= r.left && left <= r.right && bottom >= r.top && top <= r.bottom;
-	}
-};
 
 struct cPathColor_004C38D0 { uint8_t blue, green, red, alpha; };
 
@@ -94,17 +44,6 @@ extern cISC4City *gCity_004C38D0;                                  // 0x00B43CEC
 
 typedef std::vector<uint8_t> CompressedRoute_004C38D0;
 
-struct cQueryRoute_004C38D0
-{
-	CompressedRoute_004C38D0 path;                                 // +0x00
-	CompressedRoute_004C38D0 returnPath;                           // +0x0c
-	uint32_t travellers;                                  // +0x18
-	char pad_0x1c[2];
-	uint8_t flags;                                        // +0x1e
-	char pad_0x1f;
-	short cellX, cellZ;                                   // +0x20
-};
-
 struct cRouteCell_004C38D0
 {
 	short x, z;                                           // +0x00
@@ -129,31 +68,15 @@ private:
 	cRouteCell_004C38D0 cell;
 };
 
-typedef std::list<cQueryRoute_004C38D0> RouteList_004C38D0;
-
-class cISC4RouteOccupant_004C38D0
-{
-public:
-	virtual void vfn_0x00_004C38D0(); virtual void vfn_0x04_004C38D0(); virtual void vfn_0x08_004C38D0();
-	virtual RouteList_004C38D0 &GetRoutes();                       // +0x0c
-	virtual void vfn_0x10_004C38D0();
-	virtual cSC4Rect_004C38D0 GetCellBounds();                     // +0x14
-};
-
-class cISC4RouteOwner_004C38D0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual cISC4RouteOccupant_004C38D0 *AsRouteOccupant();        // +0x10
-};
+typedef std::list<cSC4TripData> TripList_004C38D0;
 
 // an iterator over a list together with the list
-struct cRouteOwnerIterator_004C38D0
+struct cLotIterator_004C38D0
 {
-	std::list<cISC4RouteOwner_004C38D0 *>::iterator current;       // +0x00
-	std::list<cISC4RouteOwner_004C38D0 *> *owners;                 // +0x04
-	bool AtEnd() const { return !owners || current == owners->end(); }
-	cISC4RouteOwner_004C38D0 *GetNext() { return *current++; }
+	std::list<cISC4Lot *>::iterator current;       // +0x00
+	std::list<cISC4Lot *> *lots;                 // +0x04
+	bool AtEnd() const { return !lots || current == lots->end(); }
+	cISC4Lot *GetNext() { return *current++; }
 };
 
 class cISC4LotManager_004C38D0
@@ -163,11 +86,11 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30_004C38D0(); virtual void vfn_0x34_004C38D0(); virtual void vfn_0x38_004C38D0();
-	virtual cRouteOwnerIterator_004C38D0 *GetOwners();             // +0x3c
+	virtual cLotIterator_004C38D0 *GetLots();             // +0x3c
 };
 extern cISC4LotManager_004C38D0 *gLotManager_004C38D0;                  // 0x00B43D08
 
-typedef std::list<cISC4RouteOwner_004C38D0 *, ListAlloc_004C38D0<cISC4RouteOwner_004C38D0 *> > OwnerList_004C38D0;
+typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborConnection> > > ConnectionList_004C38D0;
 class cISC4NeighborsSimulator_004C38D0
 {
 public:
@@ -175,11 +98,9 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void GetAllConnections(OwnerList_004C38D0 &owners);            // +0x40
+	virtual void GetAllConnections(ConnectionList_004C38D0 &connections);       // +0x40
 };
 extern cISC4NeighborsSimulator_004C38D0 *gNeighborsSimulator_004C38D0;          // 0x00B43D8C
-
-
 
 extern cISC4TrafficNetworkMap *gTrafficNetwork_004C38D0;            // 0x00B43D54
 
@@ -236,9 +157,9 @@ extern const cPathStyle_004C38D0 kPathStyles_004C38D0[9];                   // 0
 class cSC4ViewInputControlQuery_004C38D0   // TODO(layout): only the members used here
 {
 public:
-	void ShowAllRoutesThatIntersectCityRect(const cSC4Rect_004C38D0 &rect);
-	bool RouteIntersects_004C38D0(const cQueryRoute_004C38D0 &route, const cSC4Rect_004C38D0 &rect, bool all);                                          // 0x004C4AE0
-	void ShowRoute(cISC4RouteOccupant_004C38D0 *occupant, const cQueryRoute_004C38D0 &route, cS3DVector3 position, bool all, uint32_t mask);   // 0x004C5E20
+	void ShowAllRoutesThatIntersectCityRect(const SC4Rect<int32_t> &rect);
+	bool DoesRouteCrossCell(cSC4TripData &route, const SC4Rect<int32_t> &rect, bool all);   // 0x004C4AE0
+	void ShowRoute(cISC4TrafficSource *source, cSC4TripData &route, cS3DVector3 position, bool all, uint32_t mask);   // 0x004C5E20
 
 	char pad_0x00[0x48];
 	cRZAutoRefCount<cIGZWin> window;                      // +0x48
@@ -265,7 +186,7 @@ static __declspec(noinline) float GetClampedAltitude_004C38D0(cISTETerrain *terr
 #pragma code_seg()
 
 #pragma code_seg(".text$004CA460")
-void cSC4ViewInputControlQuery_004C38D0::ShowAllRoutesThatIntersectCityRect(const cSC4Rect_004C38D0 &rect)
+void cSC4ViewInputControlQuery_004C38D0::ShowAllRoutesThatIntersectCityRect(const SC4Rect<int32_t> &rect)
 {
 	cISC4City *city = gCity_004C38D0;
 	cISTETerrain *terrain = city->GetTerrain();
@@ -304,18 +225,18 @@ void cSC4ViewInputControlQuery_004C38D0::ShowAllRoutesThatIntersectCityRect(cons
 	if (!GetButtonToggleState_004C38D0(window, 1))
 		mask &= ~0x80000000;
 
-	cRouteOwnerIterator_004C38D0 *owner = gLotManager_004C38D0->GetOwners();
-	while (!owner->AtEnd())
+	cLotIterator_004C38D0 *lots = gLotManager_004C38D0->GetLots();
+	while (!lots->AtEnd())
 	{
-		cISC4RouteOccupant_004C38D0 *occupant = owner->GetNext()->AsRouteOccupant();
-		if (occupant)
+		cISC4TrafficSource *source = lots->GetNext()->AsTrafficSource();
+		if (source)
 		{
-			RouteList_004C38D0 &routes = occupant->GetRoutes();
-			RouteList_004C38D0::iterator route = routes.begin();
-			RouteList_004C38D0::iterator end = routes.end();
-			cSC4Rect_004C38D0 bounds = occupant->GetCellBounds();
+			TripList_004C38D0 &routes = *source->GetTripDataList();
+			TripList_004C38D0::iterator route = routes.begin();
+			TripList_004C38D0::iterator end = routes.end();
+			SC4Rect<int32_t> bounds = source->GetSourceCells();
 			bool intersects = false;
-			if (rect.Intersects(occupant->GetCellBounds()))
+			if (rect.Intersects(source->GetSourceCells()))
 				intersects = true;
 			float left, top, right, bottom;
 			city->CellCenterToPosition(bounds.left, bounds.top, left, top);
@@ -326,29 +247,29 @@ void cSC4ViewInputControlQuery_004C38D0::ShowAllRoutesThatIntersectCityRect(cons
 			center_004C38D0[1] = GetClampedAltitude_004C38D0(terrain, center_004C38D0[0], center_004C38D0[2]);
 			for (; route != end; ++route)
 			{
-				const cQueryRoute_004C38D0 &current = *route;
+				cSC4TripData &current = *route;
 				if ((current.flags & 8) && !(current.flags & 2))
 				{
-					if (intersects || RouteIntersects_004C38D0(current, rect, all))
-						ShowRoute(occupant, current, center_004C38D0, all, mask);
+					if (intersects || DoesRouteCrossCell(current, rect, all))
+						ShowRoute(source, current, center_004C38D0, all, mask);
 				}
 			}
 		}
 	}
 
-	OwnerList_004C38D0 owners;
-	gNeighborsSimulator_004C38D0->GetAllConnections(owners);
-	for (OwnerList_004C38D0::iterator it = owners.begin(), last = owners.end(); it != last; ++it)
+	ConnectionList_004C38D0 connections;
+	gNeighborsSimulator_004C38D0->GetAllConnections(connections);
+	for (ConnectionList_004C38D0::iterator it = connections.begin(), last = connections.end(); it != last; ++it)
 	{
-		cISC4RouteOccupant_004C38D0 *occupant = (*it)->AsRouteOccupant();
-		if (occupant)
+		cISC4TrafficSource *source = (*it)->AsTrafficSource();
+		if (source)
 		{
-			RouteList_004C38D0 &routes = occupant->GetRoutes();
-			RouteList_004C38D0::iterator route = routes.begin();
-			RouteList_004C38D0::iterator end = routes.end();
-			cSC4Rect_004C38D0 bounds = occupant->GetCellBounds();
+			TripList_004C38D0 &routes = *source->GetTripDataList();
+			TripList_004C38D0::iterator route = routes.begin();
+			TripList_004C38D0::iterator end = routes.end();
+			SC4Rect<int32_t> bounds = source->GetSourceCells();
 			bool intersects = false;
-			if (rect.Intersects(occupant->GetCellBounds()))
+			if (rect.Intersects(source->GetSourceCells()))
 				intersects = true;
 			float left, top, right, bottom;
 			city->CellCenterToPosition(bounds.left, bounds.top, left, top);
@@ -359,11 +280,11 @@ void cSC4ViewInputControlQuery_004C38D0::ShowAllRoutesThatIntersectCityRect(cons
 			center_004C38D0[1] = GetClampedAltitude_004C38D0(terrain, center_004C38D0[0], center_004C38D0[2]);
 			for (; route != end; ++route)
 			{
-				const cQueryRoute_004C38D0 &current = *route;
+				cSC4TripData &current = *route;
 				if ((current.flags & 8) && !(current.flags & 2))
 				{
-					if (intersects || RouteIntersects_004C38D0(current, rect, all))
-						ShowRoute(occupant, current, center_004C38D0, all, mask);
+					if (intersects || DoesRouteCrossCell(current, rect, all))
+						ShowRoute(source, current, center_004C38D0, all, mask);
 				}
 			}
 		}
@@ -372,7 +293,7 @@ void cSC4ViewInputControlQuery_004C38D0::ShowAllRoutesThatIntersectCityRect(cons
 #pragma code_seg()
 
 #pragma code_seg(".text$004C5E20")
-void cSC4ViewInputControlQuery_004C38D0::ShowRoute(cISC4RouteOccupant_004C38D0 *occupant, const cQueryRoute_004C38D0 &route, cS3DVector3 position, bool returnTrip, uint32_t mask)
+void cSC4ViewInputControlQuery_004C38D0::ShowRoute(cISC4TrafficSource *source, cSC4TripData &route, cS3DVector3 position, bool returnTrip, uint32_t mask)
 {
 	cISC4TrafficNetworkMap *occupantManager = gTrafficNetwork_004C38D0;
 	cISC4City *city = gCity_004C38D0;
@@ -383,9 +304,9 @@ void cSC4ViewInputControlQuery_004C38D0::ShowRoute(cISC4RouteOccupant_004C38D0 *
 	bool visible = true;
 	bool startsAtCell = false;
 	bool reversed = false;
-	cSC4Rect_004C38D0 cityCells_004C38D0(0, 0, city->CellCountX() - 1, city->CellCountZ() - 1);
-	cSC4Rect_004C38D0 bounds;
-	bounds = occupant->GetCellBounds();
+	SC4Rect<int32_t> cityCells_004C38D0(0, 0, city->CellCountX() - 1, city->CellCountZ() - 1);
+	SC4Rect<int32_t> bounds;
+	bounds = source->GetSourceCells();
 	short lastX, lastZ, endX, endZ;
 	cSC4CompressedRouteReader_004C38D0 reader;
 
@@ -393,27 +314,27 @@ void cSC4ViewInputControlQuery_004C38D0::ShowRoute(cISC4RouteOccupant_004C38D0 *
 	{
 		// the way back has its own path, from the route's cell to the occupant
 		startsAtCell = true;
-		reader.SetRoute(&route.returnPath);
+		reader.SetRoute(&route.returnRoute);
 		end = position;
 		endX = bounds.left;
 		endZ = bounds.top;
-		lastX = route.cellX;
-		lastZ = route.cellZ;
+		lastX = route.destinationX;
+		lastZ = route.destinationZ;
 		// the original passes the still unset point here
 		end.y = GetClampedAltitude_004C38D0(terrain, to[0], to[2]);
-		city->CellCenterToPosition(route.cellX, route.cellZ, start.x, start.z);
+		city->CellCenterToPosition(route.destinationX, route.destinationZ, start.x, start.z);
 	}
 	else
 	{
 		reversed = returnTrip;
-		reader.SetRoute(&route.path);
+		reader.SetRoute(&route.route);
 		start = position;
 		lastX = bounds.left;
 		lastZ = bounds.top;
-		endX = route.cellX;
-		endZ = route.cellZ;
+		endX = route.destinationX;
+		endZ = route.destinationZ;
 		start.y = GetClampedAltitude_004C38D0(terrain, start.x, start.z);
-		city->CellCenterToPosition(route.cellX, route.cellZ, end.x, end.z);
+		city->CellCenterToPosition(route.destinationX, route.destinationZ, end.x, end.z);
 	}
 	to = start;
 

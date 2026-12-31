@@ -1,33 +1,8 @@
 #include <list>
 #include <vector>
 #include "cISC4Lot.h"
+#include "cISC4TrafficSource.h"
 #include "SC4Rect.h"
-
-struct TrafficTrip_00711610                                  // list node payload, 0x2c bytes (as in integrated 006C27E0)
-{
-	std::vector<char> path;
-	std::vector<char> transfers;
-	unsigned int travellers;                        // +0x18
-	unsigned char purpose;                          // +0x1c
-	unsigned char wealth;                           // +0x1d
-	unsigned char flags;
-	unsigned char state;
-	short destinationX, destinationZ;
-	float cost;
-	int field_0x28;
-};
-typedef std::list<TrafficTrip_00711610> TrafficTripList_00711610;
-
-class cISC4TrafficSource
-{
-public:
-	virtual bool QueryInterface(unsigned long iid, void **object);
-	virtual unsigned long AddRef();
-	virtual unsigned long Release();
-	virtual TrafficTripList_00711610 *GetTripDataList();                                    // +0x0c
-	virtual void UpdateTrafficVolume();                                             // +0x10
-	virtual SC4Rect<int32_t> GetRect();                                        // +0x14
-};
 
 class cISC4PathFinder_00711610
 {
@@ -73,7 +48,7 @@ bool cSC4TrafficSimulator_00711610::SetupPathFinderForLot(cISC4PathFinder_007116
 		return false;
 
 	cISC4TrafficSource *source = lot->AsTrafficSource();
-	TrafficTripList_00711610 *trips = source->GetTripDataList();
+	std::list<cSC4TripData> *trips = source->GetTripDataList();
 	if (trips->empty())
 	{
 		source->UpdateTrafficVolume();
@@ -81,35 +56,35 @@ bool cSC4TrafficSimulator_00711610::SetupPathFinderForLot(cISC4PathFinder_007116
 			return false;
 	}
 
-	// travellers per wealth level
+	// travellers per travel strategy
 	std::vector<unsigned int> travellers(3);
-	TrafficTripList_00711610::iterator end = trips->end();
-	for (TrafficTripList_00711610::iterator trip = trips->begin(); trip != end; ++trip)
-		travellers[trip->wealth] += trip->travellers;
+	std::list<cSC4TripData>::iterator end = trips->end();
+	for (std::list<cSC4TripData>::iterator trip = trips->begin(); trip != end; ++trip)
+		travellers[trip->strategy] += trip->travellers;
 
-	int wealth = 0;
+	int strategy = 0;
 	for (int i = 1; i < 3; ++i)
-		if (travellers[i] > travellers[wealth])
-			wealth = i;
+		if (travellers[i] > travellers[strategy])
+			strategy = i;
 
-	int purpose = trips->front().purpose;
-	pathFinder->SetStartRect(source->GetRect());
+	int wealth = trips->front().wealth;
+	pathFinder->SetStartRect(source->GetSourceCells());
 	pathFinder->ClearAllFlags();
 	pathFinder->ClearAllTravelTypeFlags();
 	pathFinder->SetStartingCostArray(0);
 	pathFinder->SetMaxTripLength(tripScale);
 	pathFinder->SetTripDestinationFilter(0);
 	pathFinder->ClearAllDestinationFlags();
-	pathFinder->SetDestinationFlag(1 << purpose);
+	pathFinder->SetDestinationFlag(1 << wealth);
 
-	switch (purpose)
+	switch (wealth)
 	{
 	case 0:
 	case 1:
 	case 2:
 		pathFinder->SetTravelTypeFlag(0x1cf, false);
 		pathFinder->SetTravelTypeFlag(3, true);
-		switch (wealth)
+		switch (strategy)
 		{
 		case 0:
 			pathFinder->SetStartingCostArray(startingCosts[1]);

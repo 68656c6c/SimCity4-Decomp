@@ -4,35 +4,9 @@
 #include <vector>
 #include "cISC4NeighborConnection.h"
 #include "cISC4NeighborsSimulator.h"
+#include "cISC4TrafficSource.h"
 
-struct cCellRect_0070F0A0
-{
-	int left, top, right, bottom;
-	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
-};
-// Same record as in 0x0071D020; travelTypes follows the members used there.
-struct tTrip_0070F0A0
-{
-	std::vector<uint8_t> path;                      // node +0x08
-	std::vector<uint8_t> transfers;
-	uint32_t travellers;                            // node +0x20
-	uint8_t purpose;
-	uint8_t wealth;
-	uint8_t flags;                                  // node +0x26
-	uint8_t state;
-	short destinationX, destinationZ;
-	float cost;                                     // node +0x2c
-	int travelTypes;                                // node +0x30, one bit per travel type
-};
-typedef std::list<tTrip_0070F0A0> tTripList_0070F0A0;
-class cTripSource_0070F0A0
-{
-public:
-	virtual void vfn_0x00_0070F0A0(); virtual void vfn_0x04_0070F0A0(); virtual void vfn_0x08_0070F0A0();
-	virtual tTripList_0070F0A0 &GetTrips();                  // +0x0c
-	virtual void vfn_0x10_0070F0A0();
-	virtual void GetArea(cCellRect_0070F0A0 &area);          // +0x14
-};
+typedef std::list<cSC4TripData> tTripList_0070F0A0;
 class cSimGridUint8_0070F0A0
 {
 public:
@@ -58,9 +32,9 @@ inline int RoundToInt_0070F0A0(float value)
 class cSC4TrafficSimulator_0070F0A0
 {
 public:
-	void AddFinishedTrips(cTripSource_0070F0A0 *source);
+	void AddFinishedTrips(cISC4TrafficSource *source);
 	// Counts the travellers of a trip that uses the given travel type (inferred: the original repeats this code nine times).
-	void AddTravelType_0070F0A0(const tTrip_0070F0A0 &trip, int type)
+	void AddTravelType_0070F0A0(const cSC4TripData &trip, int type)
 	{
 		if (trip.travelTypes & (1 << type))
 			mTravelTypeCounts[type] += trip.travellers;
@@ -69,9 +43,9 @@ private:
 	char pad_0x000[0x44];
 	cSimGridUint8_0070F0A0 *mTripCostGrid;                   // +0x044
 	char pad_0x048[0x18c - 0x48];
-	cCellRect_0070F0A0 mBounds;                              // +0x18c
+	SC4Rect<int32_t> mBounds;                              // +0x18c
 	char pad_0x19c[0x1cc - 0x19c];
-	uint32_t mTravellers[3];                        // +0x1cc, by purpose
+	uint32_t mTravellers[3];                        // +0x1cc, by wealth
 	uint32_t mArrivals[3];                          // +0x1d8
 	char pad_0x1e4[0x430 - 0x1e4];
 	std::vector<uint32_t> mTravelTypeCounts;        // +0x430
@@ -87,19 +61,19 @@ private:
 };
 
 #pragma code_seg(".text$0070F0A0")
-void cSC4TrafficSimulator_0070F0A0::AddFinishedTrips(cTripSource_0070F0A0 *source)
+void cSC4TrafficSimulator_0070F0A0::AddFinishedTrips(cISC4TrafficSource *source)
 {
 	float totalCost = 0.0f;
 	int count = 0;
 	bool failed = false;
-	tTripList_0070F0A0::iterator it = source->GetTrips().begin();
-	tTripList_0070F0A0::iterator end = source->GetTrips().end();
+	tTripList_0070F0A0::iterator it = source->GetTripDataList()->begin();
+	tTripList_0070F0A0::iterator end = source->GetTripDataList()->end();
 	if (it == end)
 		return;
 	do
 	{
 		++mTripCount;
-		tTrip_0070F0A0 &trip = *it;
+		cSC4TripData &trip = *it;
 		if (trip.state == 3)
 		{
 			trip.flags |= 8;
@@ -109,14 +83,14 @@ void cSC4TrafficSimulator_0070F0A0::AddFinishedTrips(cTripSource_0070F0A0 *sourc
 			count += travellers;
 			if (!(trip.flags & 2))
 			{
-				if (trip.purpose < 3)
+				if (trip.wealth < 3)
 				{
-					mTravellers[trip.purpose] += travellers;
-					mArrivals[trip.purpose] += trip.travellers;
+					mTravellers[trip.wealth] += travellers;
+					mArrivals[trip.wealth] += trip.travellers;
 					mTotalCost += trip.travellers * trip.cost;
 					mTotalTravellers += trip.travellers;
 				}
-				else if (trip.purpose == 3)
+				else if (trip.wealth == 3)
 				{
 					mFreightCost += cost;
 					mFreightCount += trip.travellers;
@@ -139,9 +113,9 @@ void cSC4TrafficSimulator_0070F0A0::AddFinishedTrips(cTripSource_0070F0A0 *sourc
 			uint32_t travellers = trip.travellers;
 			totalCost += travellers * mMaxTripCost;
 			count += travellers;
-			if (trip.purpose < 3 && !(trip.flags & 2))
-				mTravellers[trip.purpose] += travellers;
-			if (trip.purpose == 3)
+			if (trip.wealth < 3 && !(trip.flags & 2))
+				mTravellers[trip.wealth] += travellers;
+			if (trip.wealth == 3)
 			{
 				mFreightCost += trip.travellers * mMaxTripCost;
 				mFreightCount += trip.travellers;
@@ -155,8 +129,7 @@ void cSC4TrafficSimulator_0070F0A0::AddFinishedTrips(cTripSource_0070F0A0 *sourc
 	if (count == 0)
 		return;
 	float averageCost = totalCost / count;
-	cCellRect_0070F0A0 area;
-	source->GetArea(area);
+	SC4Rect<int32_t> area = source->GetSourceCells();
 	if (mBounds.Contains(area.left, area.top))
 	{
 		uint8_t value = 0;

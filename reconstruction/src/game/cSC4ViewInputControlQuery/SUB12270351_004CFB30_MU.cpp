@@ -3,24 +3,8 @@
 #include <string>
 #include "cRZString.h"
 #include "cISC4Lot.h"
+#include "cISC4TrafficSource.h"
 #include "cSLString.h"
-
-struct cTrafficTrip_004CFB30
-{
-	int pad_0x00[6];
-	int volume;           // +0x18
-	uint16_t field_0x1c;
-	uint8_t flags;        // +0x1e
-	uint8_t field_0x1f;
-	int pad_0x20[2];
-	uint32_t travelTypes; // +0x28, one bit per travel type
-};
-
-class cISC4TrafficSource : public cIGZUnknown
-{
-public:
-	virtual const std::list<cTrafficTrip_004CFB30> &GetTripDataList() = 0;   // +0x0c
-};
 
 const int kTravelTypeCount = 9;
 extern const uint32_t kTravelTypeNames_004CFB30[kTravelTypeCount];   // 0x00B09604, text instance IDs
@@ -33,10 +17,10 @@ void __stdcall GetTravelVolumeText_004CFB30(cISC4Lot *occupant, cRZString &text)
 		cISC4TrafficSource *trafficSource = occupant->AsTrafficSource();
 		if (trafficSource)
 		{
-			const std::list<cTrafficTrip_004CFB30> &trips = trafficSource->GetTripDataList();
+			const std::list<cSC4TripData> &trips = *trafficSource->GetTripDataList();
 			uint32_t volumes[kTravelTypeCount];
 			memset(volumes, 0, sizeof(volumes));
-			for (std::list<cTrafficTrip_004CFB30>::const_iterator it = trips.begin(); it != trips.end(); ++it)
+			for (std::list<cSC4TripData>::const_iterator it = trips.begin(); it != trips.end(); ++it)
 			{
 				if ((it->flags & 8) && !(it->flags & 2))
 				{
@@ -47,7 +31,7 @@ void __stdcall GetTravelVolumeText_004CFB30(cISC4Lot *occupant, cRZString &text)
 					for (int i = 0; i < kTravelTypeCount; ++i)
 					{
 						if (travelTypes & (1 << i))
-							volumes[i] += it->volume;
+							volumes[i] += it->travellers;
 					}
 				}
 			}

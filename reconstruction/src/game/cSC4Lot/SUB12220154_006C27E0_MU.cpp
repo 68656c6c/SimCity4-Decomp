@@ -2,26 +2,27 @@
 #include <list>
 #include <algorithm>
 // cSC4Lot_006C27E0 traffic source: rebuilds the trips that start at this lot (006C27E0)
+// cSC4TripData.h; private because the list of this type is placed by its name
 struct Trip_006C27E0
 {
-    std::vector<char> path;
-    std::vector<char> transfers;
+    std::vector<char> route;
+    std::vector<char> returnRoute;
     unsigned travellers;                        // +0x18
-    unsigned char purpose;
-    unsigned char wealth;
+    unsigned char wealth;                       // +0x1c, 3: freight
+    unsigned char strategy;                     // +0x1d
     unsigned char flags;
     unsigned char state;
     short destinationX, destinationZ;
     float cost;                            // +0x24
-    int field_0x28;
-    Trip_006C27E0(int count, unsigned char tripPurpose, unsigned char tripWealth, unsigned char tripFlags, unsigned char tripState)
+    int travelTypes;
+    Trip_006C27E0(int count, unsigned char tripWealth, unsigned char tripStrategy, unsigned char tripFlags, unsigned char tripState)
     {
         travellers = count;
-        purpose = tripPurpose;
+        wealth = tripWealth;
         flags = tripFlags;
         cost = 0.0f;
         state = tripState;
-        wealth = tripWealth;
+        strategy = tripStrategy;
     }
 };
 typedef std::list<Trip_006C27E0> TripList_006C27E0;
@@ -67,7 +68,7 @@ struct cTrafficShares_006C27E0                      // 0xB43DA8
     virtual void vfn_0x3c_006C27E0(); virtual void vfn_0x40_006C27E0(); virtual void vfn_0x44_006C27E0(); virtual void vfn_0x48_006C27E0(); virtual void vfn_0x4c_006C27E0();
     virtual void vfn_0x50_006C27E0(); virtual void vfn_0x54_006C27E0(); virtual void vfn_0x58_006C27E0(); virtual void vfn_0x5c_006C27E0(); virtual void vfn_0x60_006C27E0();
     virtual void vfn_0x64_006C27E0();
-    virtual void GetWealthShares(int wealth, std::vector<Fraction_006C27E0> &shares_006C27E0); // +0x68
+    virtual void GetTravelStrategyPercentages(int wealthType, std::vector<Fraction_006C27E0> &shares_006C27E0); // +0x68
     virtual float GetTripsPerJob();                         // +0x6C
 };
 extern cTrafficRates_006C27E0 *gTrafficRates_006C27E0;
@@ -107,7 +108,7 @@ public:
 
     char pad_0x20[0x84 - 0x20];
     TripList_006C27E0 trips;                        // +0x84
-    unsigned char wealthRoll;              // +0x88
+    unsigned char strategyRoll;              // +0x88
 };
 #pragma code_seg(".text$006C27E0")
 void cSC4Lot_006C27E0::UpdateTrafficVolume()
@@ -116,7 +117,7 @@ void cSC4Lot_006C27E0::UpdateTrafficVolume()
     GetLocation_006C27E0(x, z);
     unsigned short counts[3] = {0, 0, 0};
     unsigned short total = 0;
-    unsigned char purpose;
+    unsigned char wealth;
     switch (GetZoneType_006C27E0())
     {
     case 1:
@@ -125,24 +126,24 @@ void cSC4Lot_006C27E0::UpdateTrafficVolume()
         if (vfn_0x94_006C27E0())
         {
             float rate = gTrafficRates_006C27E0->GetTripRate(x, z).value;
-            purpose = 0;
-            int wealth = 1;
+            wealth = 0;
+            int wealthType = 1;
             unsigned short residents = GetTravelPopulation_006C27E0(0x1010);
             if (residents == 0)
             {
                 residents = GetTravelPopulation_006C27E0(0x1020);
                 if (residents > 0)
                 {
-                    purpose = 1;
-                    wealth = 2;
+                    wealth = 1;
+                    wealthType = 2;
                 }
                 if (residents == 0)
                 {
                     residents = GetTravelPopulation_006C27E0(0x1030);
                     if (residents > 0)
                     {
-                        purpose = 2;
-                        wealth = 3;
+                        wealth = 2;
+                        wealthType = 3;
                     }
                 }
             }
@@ -150,14 +151,14 @@ void cSC4Lot_006C27E0::UpdateTrafficVolume()
             {
                 total = std::max<unsigned>(FloorToInt_006C27E0(residents * rate), 1);
                 std::vector<Fraction_006C27E0> shares_006C27E0(3, Fraction_006C27E0(0.0f));
-                gTrafficShares_006C27E0->GetWealthShares(wealth, shares_006C27E0);
+                gTrafficShares_006C27E0->GetTravelStrategyPercentages(wealthType, shares_006C27E0);
                 if (total < 50)
                 {
                     unsigned char sum = 1;
                     for (int i = 0; i < 3; ++i)
                     {
                         sum += RoundToInt_006C27E0(shares_006C27E0[i].value * 100.0f);
-                        if (wealthRoll < sum)
+                        if (strategyRoll < sum)
                         {
                             counts[i] = total;
                             break;
@@ -172,14 +173,14 @@ void cSC4Lot_006C27E0::UpdateTrafficVolume()
             }
         }
         else
-            purpose = 0;
+            wealth = 0;
         break;
     case 7:
     case 8:
     case 9:
         if (!vfn_0x70_006C27E0() || vfn_0xec_006C27E0() != 0)
             return;
-        purpose = 3;
+        wealth = 3;
         if (vfn_0x94_006C27E0())
         {
             cTrafficShares_006C27E0 *source = gTrafficShares_006C27E0;
@@ -196,7 +197,7 @@ void cSC4Lot_006C27E0::UpdateTrafficVolume()
         if (!trips.empty() && ((*trips.begin()).flags & 2))
             return;
         trips.clear();
-        trips.push_back(Trip_006C27E0(1, purpose, 0, 2, 0));
+        trips.push_back(Trip_006C27E0(1, wealth, 0, 2, 0));
         return;
     }
     TripList_006C27E0::iterator it = trips.begin();
@@ -207,18 +208,18 @@ void cSC4Lot_006C27E0::UpdateTrafficVolume()
         else
             ++it;
     }
-    for (int wealth = 0; wealth < 3; ++wealth)
+    for (int strategy = 0; strategy < 3; ++strategy)
     {
-        unsigned wanted = counts[wealth];
+        unsigned wanted = counts[strategy];
         unsigned present = 0;
         it = trips.begin();
         while (it != end)
         {
-            if ((*it).purpose != purpose)
+            if ((*it).wealth != wealth)
                 it = trips.erase(it);
             else
             {
-                if ((*it).wealth == wealth)
+                if ((*it).strategy == strategy)
                     present += (*it).travellers;
                 ++it;
             }
@@ -229,7 +230,7 @@ void cSC4Lot_006C27E0::UpdateTrafficVolume()
             bool found = false;
             for (it = trips.begin(); it != end && missing > 0; ++it)
             {
-                if ((*it).wealth == wealth)
+                if ((*it).strategy == strategy)
                 {
                     found = true;
                     if ((*it).state == 4 || (*it).state == 5)
@@ -240,7 +241,7 @@ void cSC4Lot_006C27E0::UpdateTrafficVolume()
                 }
             }
             if (missing != 0)
-                trips.push_back(Trip_006C27E0(missing, purpose, wealth, 0, found ? 4 : 0));
+                trips.push_back(Trip_006C27E0(missing, wealth, strategy, 0, found ? 4 : 0));
         }
         else if (present > wanted)
         {
@@ -248,7 +249,7 @@ void cSC4Lot_006C27E0::UpdateTrafficVolume()
             it = trips.begin();
             while (it != end && excess > 0)
             {
-                if ((*it).wealth == wealth && (*it).state == 4)
+                if ((*it).strategy == strategy && (*it).state == 4)
                 {
                     Trip_006C27E0 &trip = *it;
                     if (trip.travellers > excess)
@@ -269,7 +270,7 @@ void cSC4Lot_006C27E0::UpdateTrafficVolume()
             it = trips.begin();
             while (it != end && excess > 0)
             {
-                if ((*it).wealth == wealth)
+                if ((*it).strategy == strategy)
                 {
                     Trip_006C27E0 &trip = *it;
                     if (trip.travellers > excess)

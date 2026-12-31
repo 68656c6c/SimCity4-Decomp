@@ -1,36 +1,30 @@
+#include "cSC4TripData.h"
+#include "SC4Rect.h"
+
 struct Cell_4C4 { short x, y; char type; char unknown_0x05[7]; };
-struct Reader_4C4 { char d[0x18]; void SetData(void* r); bool GetNext(Cell_4C4*); };
-struct Rect_4C4 { int x0, y0, x1, y1; };
-struct Route_4C4 { char unknown_0x00[0x1e]; unsigned char flags; char p2; short x; short y; };
-struct Q_4C4 { char unknown_0x00[0x98]; int mode; bool Does(Route_4C4* r, Rect_4C4* rc, bool alt); };
-#define IN_4C4(X,Y) ((X) >= rc->x0 && (Y) >= rc->y0 && (X) <= rc->x1 && (Y) <= rc->y1)
+struct Reader_4C4 { char d[0x18]; void SetData(const cRouteSteps *route); bool GetNext(Cell_4C4*); };
+struct Q_4C4 { char unknown_0x00[0x98]; int mode; bool DoesRouteCrossCell(cSC4TripData &trip, const SC4Rect<int32_t> &rect, bool alt); };
 #pragma code_seg(".text$004C4AE0")
-bool Q_4C4::Does(Route_4C4* r, Rect_4C4* rc, bool alt)
+bool Q_4C4::DoesRouteCrossCell(cSC4TripData &trip, const SC4Rect<int32_t> &rect, bool alt)
 {
-    int x = r->x; int y = r->y;
-    if (IN_4C4(x, y)) return true;
+    int x = trip.destinationX;
+    int y = trip.destinationZ;
+    if (rect.Contains(x, y)) return true;
     Reader_4C4 rd;
-    if (!(r->flags & 1) && alt) rd.SetData((char*)r + 0xc);
-    else rd.SetData(r);
+    if (!(trip.flags & 1) && alt) rd.SetData(&trip.returnRoute);
+    else rd.SetData(&trip.route);
     Cell_4C4 c;
     if (mode == 1) {
         while (rd.GetNext(&c)) {
-            if (c.type != 6) { int cx = c.x; int cy = c.y; if (IN_4C4(cx, cy)) return true; }
+            if (c.type != 6) { int cx = c.x; int cy = c.y; if (rect.Contains(cx, cy)) return true; }
         }
     } else if (mode == 2) {
         while (rd.GetNext(&c)) {
-            if (c.type == 6) { int cx = c.x; int cy = c.y; if (IN_4C4(cx, cy)) return true; }
+            if (c.type == 6) { int cx = c.x; int cy = c.y; if (rect.Contains(cx, cy)) return true; }
         }
     } else {
-        while (rd.GetNext(&c)) { int cx = c.x; int cy = c.y; if (IN_4C4(cx, cy)) return true; }
+        while (rd.GetNext(&c)) { int cx = c.x; int cy = c.y; if (rect.Contains(cx, cy)) return true; }
     }
     return false;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
