@@ -1,20 +1,7 @@
 // flags: o1
 #include "cGZWinGrid.h"
-
-class cIGZFont : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-};
-
-// (the font service: slot 5 looks a font up by ID)
-class cIGZFontSvc : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZFont *GetFont(uint32_t id) = 0;   // slot 5
-};
-cIGZFontSvc *RZGetFontSvc();   // 0x00913C72
+#include "cIGZFont.h"
+#include "cIGZWinCtrlMgr.h"
 
 inline void SetUnset(int32_t &slot, int32_t v) { if (slot == 0x40000000) slot = v; }
 inline void SetUnset(uint32_t &slot, uint32_t v) { if (slot == 0x40000000) slot = v; }
@@ -27,7 +14,7 @@ void cGZWinGrid::SetDefaultFormatting()
 	CellFormat *f = &defaultFormat;
 	if (!f->font)
 	{
-		f->font = RZGetFontSvc()->GetFont(0x68963C4C);
+		f->font = RZGetWinCtrlMgr()->SystemFont(0x68963C4C);
 		if (f->font)
 			f->font->AddRef();
 	}
@@ -50,7 +37,7 @@ void cGZWinGrid::SetDefaultFormatting()
 	CellFormat *g = &headingFormat;
 	if (!g->font)
 	{
-		g->font = RZGetFontSvc()->GetFont(0x68963C4C);
+		g->font = RZGetWinCtrlMgr()->SystemFont(0x68963C4C);
 		if (g->font)
 			g->font->AddRef();
 	}

@@ -1,22 +1,15 @@
 // flags: o1
 #include "cGZWinGrid.h"
 
-class cIGZCtlA : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
-};
-
 #pragma code_seg()
 #pragma code_seg()
 
-#define BARWIN(m) (static_cast<cIGZCtlA *>(m)->AsIGZWin())
 #pragma code_seg(".text$009A7405")
 bool cGZWinGrid::SetScrollBarPositions()
 {
 	if (scrollBarV)
 	{
-		cIGZWin *bar = BARWIN(scrollBarV);
+		cIGZWin *bar = scrollBarV->AsIGZWin();
 		cRZRect area(GetW() - bar->GetW(), 0, GetW(), GetH());
 		if (flags & 8)
 		{
@@ -25,12 +18,12 @@ bool cGZWinGrid::SetScrollBarPositions()
 				++area.top;
 		}
 		if (scrollBarH)
-			area.bottom -= BARWIN(scrollBarH)->GetH();
-		BARWIN(scrollBarV)->SetArea(area.left, area.top, area.right, area.bottom);
+			area.bottom -= scrollBarH->AsIGZWin()->GetH();
+		scrollBarV->AsIGZWin()->SetArea(area.left, area.top, area.right, area.bottom);
 	}
 	if (scrollBarH)
 	{
-		cIGZWin *bar = BARWIN(scrollBarH);
+		cIGZWin *bar = scrollBarH->AsIGZWin();
 		cRZRect area(0, GetH() - bar->GetH(), GetW(), GetH());
 		if (flags & 0x10)
 		{
@@ -39,8 +32,8 @@ bool cGZWinGrid::SetScrollBarPositions()
 				++area.left;
 		}
 		if (scrollBarV)
-			area.right -= BARWIN(scrollBarV)->GetW();
-		BARWIN(scrollBarH)->SetArea(area.left, area.top, area.right, area.bottom);
+			area.right -= scrollBarV->AsIGZWin()->GetW();
+		scrollBarH->AsIGZWin()->SetArea(area.left, area.top, area.right, area.bottom);
 	}
 	return true;
 }

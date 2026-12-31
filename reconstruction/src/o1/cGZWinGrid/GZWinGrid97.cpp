@@ -1,12 +1,6 @@
 // flags: o1
 #include "cGZWinGrid.h"
 
-class cIGZCtlA : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
-};
-
 #pragma code_seg()
 #pragma code_seg(".text$009A64EE")
 bool cGZWinGrid::ScrollToColumn(int32_t x)
@@ -183,14 +177,14 @@ bool cGZWinGrid::RemoveScrollBar(bool vertical, bool horizontal)
 	if (vertical && scrollBarV)
 	{
 		changed = true;
-		static_cast<cGZWin *>(this)->ChildDelete(reinterpret_cast<cIGZCtlA *>(scrollBarV)->AsIGZWin());
+		static_cast<cGZWin *>(this)->ChildDelete(scrollBarV->AsIGZWin());
 		scrollBarV->Release();
 		scrollBarV = 0;
 	}
 	if (horizontal && scrollBarH)
 	{
 		changed = true;
-		static_cast<cGZWin *>(this)->ChildDelete(reinterpret_cast<cIGZCtlA *>(scrollBarH)->AsIGZWin());
+		static_cast<cGZWin *>(this)->ChildDelete(scrollBarH->AsIGZWin());
 		scrollBarH->Release();
 		scrollBarH = 0;
 	}
@@ -201,15 +195,15 @@ bool cGZWinGrid::RemoveScrollBar(bool vertical, bool horizontal)
 #pragma code_seg()
 
 #pragma code_seg(".text$009A81BE")
-void cGZWinGrid::SetFlags(uint32_t f)
+void cGZWinGrid::SetFlags(int32_t newFlags)
 {
-	if (f != flags)
+	if (static_cast<uint32_t>(newFlags) != flags)
 	{
-		uint32_t changed = flags ^ f;
-		flags = f;
+		uint32_t changed = flags ^ newFlags;
+		flags = newFlags;
 		if (changed & 6)
 		{
-			RemoveScrollBar(!(f & 4), !(f & 2));
+			RemoveScrollBar(!(newFlags & 4), !(newFlags & 2));
 			layoutDirty = 1;
 			RequestRedraw();
 		}

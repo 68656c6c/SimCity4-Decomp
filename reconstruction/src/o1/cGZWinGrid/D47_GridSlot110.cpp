@@ -6,9 +6,9 @@
 #pragma code_seg()
 
 #pragma code_seg(".text$009A7C69")
-bool cGZWinGrid::DoCursorHitTest(int32_t x, int32_t z, int32_t &kind, CellCoordinates &cell)
+bool cGZWinGrid::DoCursorHitTest(int32_t x, int32_t z, CursorHitTestResult &result, CellCoordinates &cell)
 {
-	kind = 0;
+	result.value = 0;
 	cell.column = 0;
 	cell.row = 0;
 	cRZRect area, r;
@@ -18,7 +18,7 @@ bool cGZWinGrid::DoCursorHitTest(int32_t x, int32_t z, int32_t &kind, CellCoordi
 		GetCellArea(r);
 		if (r.ContainsInclusive(x, z))
 		{
-			kind = 5;
+			result.value = 5;
 			goto locate;
 		}
 		if ((flags & 8) && (flags & 0x10))
@@ -27,21 +27,21 @@ bool cGZWinGrid::DoCursorHitTest(int32_t x, int32_t z, int32_t &kind, CellCoordi
 			bool inColumns = x >= gutters[0] && x < headerSizes[1];
 			if (inRows && !inColumns)
 			{
-				kind = 3;
+				result.value = 3;
 				goto locate;
 			}
 			else if (!inRows && inColumns)
 			{
-				kind = 2;
+				result.value = 2;
 				goto locate;
 			}
 			else if (inRows && inColumns)
-				kind = 4;
+				result.value = 4;
 		}
 	}
 	else
-		kind = 1;
-	if (kind != 5 && kind != 3 && kind != 2)
+		result.value = 1;
+	if (result.value != 5 && result.value != 3 && result.value != 2)
 		goto done;
 locate:
 	{
@@ -69,13 +69,13 @@ locate:
 				break;
 			}
 		}
-		if (kind == 3)
+		if (result.value == 3)
 			cell.row = 0;
-		else if (kind == 2)
+		else if (result.value == 2)
 			cell.column = 0;
 	}
 done:
-	return kind != 0;
+	return result.value != 0;
 }
 
 #pragma code_seg()

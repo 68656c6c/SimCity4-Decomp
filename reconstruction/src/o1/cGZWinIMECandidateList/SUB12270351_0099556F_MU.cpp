@@ -3,9 +3,11 @@
 // candidates of the input method, sizes it and keeps the window inside its parent.
 #include <algorithm>
 #include <string>
+#include "cIGZWin.h"
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZFont.h"
 
 extern "C" void __cdecl RZStringSprintf_0099556F(cRZString *string, const char *format, ...);   // 0x0090F574
 uint32_t RZTextToString_0099556F(const unsigned short *src, uint32_t length, int encoding, cIGZString &dest);   // 0x00911358
@@ -194,58 +196,6 @@ struct cIGZWinGrid_0099556F
 	virtual void vfn_0x1bc_0099556F();
 	virtual void SetCellTextValue(int col, int row, const char *text, int len, int a, int b);
 };
-struct cIGZFont_0099556F
-{
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_0099556F();
-	virtual void vfn_0x10_0099556F();
-	virtual void vfn_0x14_0099556F();
-	virtual void vfn_0x18_0099556F();
-	virtual void vfn_0x1c_0099556F();
-	virtual void vfn_0x20_0099556F();
-	virtual void vfn_0x24_0099556F();
-	virtual void vfn_0x28_0099556F();
-	virtual void vfn_0x2c_0099556F();
-	virtual void vfn_0x30_0099556F();
-	virtual void vfn_0x34_0099556F();
-	virtual void vfn_0x38_0099556F();
-	virtual void vfn_0x3c_0099556F();
-	virtual void vfn_0x40_0099556F();
-	virtual void vfn_0x44_0099556F();
-	virtual void vfn_0x48_0099556F();
-	virtual void vfn_0x4c_0099556F();
-	virtual void vfn_0x50_0099556F();
-	virtual void vfn_0x54_0099556F();
-	virtual void vfn_0x58_0099556F();
-	virtual void vfn_0x5c_0099556F();
-	virtual void vfn_0x60_0099556F();
-	virtual void vfn_0x64_0099556F();
-	virtual void vfn_0x68_0099556F();
-	virtual void vfn_0x6c_0099556F();
-	virtual void vfn_0x70_0099556F();
-	virtual void vfn_0x74_0099556F();
-	virtual void vfn_0x78_0099556F();
-	virtual void vfn_0x7c_0099556F();
-	virtual void vfn_0x80_0099556F();
-	virtual void vfn_0x84_0099556F();
-	virtual void vfn_0x88_0099556F();
-	virtual void vfn_0x8c_0099556F();
-	virtual void vfn_0x90_0099556F();
-	virtual int CharHeight(int a, int b);
-	virtual void vfn_0x98_0099556F();
-	virtual void vfn_0x9c_0099556F();
-	virtual void vfn_0xa0_0099556F();
-	virtual void vfn_0xa4_0099556F();
-	virtual void vfn_0xa8_0099556F();
-	virtual void vfn_0xac_0099556F();
-	virtual void vfn_0xb0_0099556F();
-	virtual void vfn_0xb4_0099556F();
-	virtual void vfn_0xb8_0099556F();
-	virtual void vfn_0xbc_0099556F();
-	virtual int GetStringWidth(const char *text, int len);
-};
 struct cIGZWinParent_0099556F
 {
 	virtual void vfn_0x00_0099556F();
@@ -404,7 +354,7 @@ struct cGZWinIMECandidateList_0099556F : cIGZWinBase_0099556F, cIGZWinSelf_00995
 	cIGZWinParent_0099556F *parent;
 	char pad_0x50[0xfc];
 	cRZAutoRefCount<cIGZWinGrid_0099556F> grid;
-	cRZAutoRefCount<cIGZFont_0099556F> font;
+	cRZAutoRefCount<cIGZFont> font;
 	void SetupWindow(cGZIMECandidateListData_0099556F *data);
 };
 
@@ -425,13 +375,13 @@ void cGZWinIMECandidateList_0099556F::SetupWindow(cGZIMECandidateListData_009955
 		cRZString str;
 		RZStringSprintf_0099556F(&str, "%d", i + 1);
 		grid->SetCellTextValue(0, i, str.data(), str.size(), 1, 0);
-		int w = font->GetStringWidth(str.data(), str.size()) + 2;
+		int w = font->GetStringWidth(const_cast<char *>(str.data()), str.size()) + 2;
 		if (numWidth < w)
 			numWidth = w;
 		cWideString_0099556F wide(data->items[i]);
 		RZTextToString_0099556F(wide.data(), wide.size(), 0x10, str);
 		grid->SetCellTextValue(1, i, str.data(), str.size(), 1, 0);
-		w = font->GetStringWidth(str.data(), str.size()) + 2;
+		w = font->GetStringWidth(const_cast<char *>(str.data()), str.size()) + 2;
 		if (textWidth < w)
 			textWidth = w;
 	}

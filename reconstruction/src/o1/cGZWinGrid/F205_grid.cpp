@@ -2,13 +2,6 @@
 #include "cGZWinGrid.h"
 #include "cIGZWinMgr.h"
 
-class cIGZCtlA : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
-};
-
-#define BARWIN(m) (static_cast<cIGZCtlA *>(m)->AsIGZWin())
 #pragma code_seg()
 #pragma code_seg(".text$009A7826")
 bool cGZWinGrid::GZOnMouseUpL(int32_t x, int32_t z, uint32_t mouseFlags)
@@ -23,7 +16,7 @@ bool cGZWinGrid::GZOnMouseUpL(int32_t x, int32_t z, uint32_t mouseFlags)
 		{
 			int32_t px = x;
 			int32_t pz = z;
-			bar = BARWIN(scrollBarV);
+			bar = scrollBarV->AsIGZWin();
 			WindowToWindowCoordinates(bar, px, pz);
 			if (px >= 0 && pz >= 0 && px < bar->GetW() && pz < bar->GetH())
 			{
@@ -41,7 +34,7 @@ bool cGZWinGrid::GZOnMouseUpL(int32_t x, int32_t z, uint32_t mouseFlags)
 		{
 			int32_t px = x;
 			int32_t pz = z;
-			bar = BARWIN(scrollBarH);
+			bar = scrollBarH->AsIGZWin();
 			WindowToWindowCoordinates(bar, px, pz);
 			if (px >= 0 && pz >= 0 && px < bar->GetW() && pz < bar->GetH())
 			{
@@ -56,16 +49,16 @@ bool cGZWinGrid::GZOnMouseUpL(int32_t x, int32_t z, uint32_t mouseFlags)
 				return result;
 			}
 		}
-		int32_t kind;
+		CursorHitTestResult result;
 		CellCoordinates cell;
-		if (!DoCursorHitTest(x, z, kind, cell))
+		if (!DoCursorHitTest(x, z, result, cell))
 			return true;
 		{
 		cGZMessage msgF;
 		msgF.data3 = 0;
 		lastHit.cell.column = cell.column;
 		lastHit.cell.row = cell.row;
-		lastHit.result = kind;
+		lastHit.result = result.value;
 		msgF.data1 = (uint32_t)static_cast<cIGZWinGrid *>(this);
 		msgF.data2 = (uint32_t)&lastHit.result;
 		msgF.type = 0x9A1552D3;
