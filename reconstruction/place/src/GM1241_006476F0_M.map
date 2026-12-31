@@ -1,1 +1,11 @@
 # COMDATs of src/game/cSC4NetworkTunnelOccupant/GM1241_006476F0_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4NetworkTunnelOccupant_006476F0@@6BcInterfaceG_006476F0@@@ .rdata$00AA9198
+S ??_7cSC4NetworkTunnelOccupant_006476F0@@6BcInterfaceF_006476F0@@@ .rdata$00AA91E4
+S ??_7cSC4NetworkTunnelOccupant_006476F0@@6BcInterfaceE_006476F0@@@ .rdata$00AA91E8
+S ??_7cSC4NetworkTunnelOccupant_006476F0@@6BcInterfaceD_006476F0@@@ .rdata$00AA9200
+S ??_7cSC4NetworkTunnelOccupant_006476F0@@6BcInterfaceC_006476F0@@@ .rdata$00AA9264
+S ??_7cSC4NetworkTunnelOccupant_006476F0@@6BcInterfaceB_006476F0@@@ .rdata$00AA9280
+S ??_7cSC4NetworkTunnelOccupant_006476F0@@6BcInterfaceA_006476F0@@@ .rdata$00AA9308
+S ??_8cSC4NetworkTunnelOccupant_006476F0@@7B@ .rdata$00AA9450
+R ??_7cInterfaceG_006476F0@@6B@
+R ?MethodG@cSC4NetworkTunnelOccupant_006476F0@@$4PPPPPPPM@A@AEXXZ

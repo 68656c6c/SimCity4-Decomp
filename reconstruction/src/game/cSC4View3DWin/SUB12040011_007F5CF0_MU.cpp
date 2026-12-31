@@ -1,4 +1,5 @@
 #include <list>
+#include "cRZString.h"
 //@@block 007F5CF0
 typedef unsigned int uint;
 #define VP_(a,b) a##b
@@ -8,19 +9,10 @@ typedef unsigned int uint;
 #define V16 V4 V4 V1 V4 V1 V4
 void* __cdecl FUN_0090cf54_007F5CF0(uint);
 void __cdecl FUN_0090cf63_007F5CF0(void*);
-struct cIGZString { V4 V1 V1 V1 virtual uint Strlen(); };
 struct SStr_007F5CF0 {
   char* b; char* e; char* c;
   __forceinline SStr_007F5CF0() { b = 0; e = 0; c = 0; char* p = (char*)FUN_0090cf54_007F5CF0(8); b = p; e = p; c = p + 8; *p = 0; }
   __forceinline ~SStr_007F5CF0() { if (b) FUN_0090cf63_007F5CF0(b); }
-};
-struct cRZString : SStr_007F5CF0 {
-  int x;
-  V4 V4 V4 V1 virtual void Copy(cIGZString*);
-  V1 V1 V1 V1 V4 virtual void Erase(int, int);
-  __forceinline cRZString() { x = 0; }
-  __forceinline void Set(cIGZString* p) { Copy(p); }
-  __forceinline ~cRZString() {}
 };
 struct Entry_007F5CF0 { uint id; uint prio; cRZString s1; cRZString s2; uint x; Entry_007F5CF0() {} Entry_007F5CF0(const Entry_007F5CF0& o); };
 typedef std::list<Entry_007F5CF0> EList_007F5CF0;
@@ -51,20 +43,20 @@ void cSC4View3DWin_007F5CF0::SetCursorText(uint id, uint prio, cIGZString* s1, c
             e.id = id;
             e.prio = prio;
             if (s1)
-                e.s1.Set(s1);
+                e.s1 = *s1;
             if (s2)
-                e.s2.Set(s2);
+                e.s2 = *s2;
             e.x = x;
             texts.insert(it, e);
         }
         else
         {
             if (s1)
-                (*it).s1.Set(s1);
+                (*it).s1 = *s1;
             else
                 (*it).s1.Erase(0, -1);
             if (s2)
-                (*it).s2.Set(s2);
+                (*it).s2 = *s2;
             else
                 (*it).s1.Erase(0, -1);
             (*it).x = x;

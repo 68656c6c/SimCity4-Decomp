@@ -1,5 +1,6 @@
 //@@block 0066E900
 #include <string>
+#include "cRZVariant.h"
 struct __declspec(novtable) cIGZString_G { virtual void s0() = 0; };
 struct cRZString_G : cIGZString_G, std::string {
     int refCount;
@@ -7,7 +8,6 @@ struct cRZString_G : cIGZString_G, std::string {
     virtual ~cRZString_G();
     virtual void s0();
 };
-struct cRZVariant { cRZVariant(); char d[0x14]; };
 struct tPropertyInfo {
     char pad_0xad[0x10]; cRZString_G s1; cRZString_G s2; char pad_0xad1[8]; cRZString_G s3; char pad_0xad2[8]; cRZVariant v;
     tPropertyInfo();

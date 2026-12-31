@@ -1,38 +1,22 @@
-//@@block 0063DA30
-void __cdecl Free_0063DA30(void *p);
-extern int PTR_00A80810_0063DA30;
-struct Str_0063DA30 { void *p; int x[3]; virtual ~Str_0063DA30() { if (p) Free_0063DA30(p); } };
-struct Vec_0063DA30 { void *p; int x[2]; ~Vec_0063DA30() { if (p) Free_0063DA30(p); } };
-struct N_0063DA30 { N_0063DA30 *next; Str_0063DA30 s; Vec_0063DA30 a; Vec_0063DA30 b; };
-struct S_0063DA30 { int pad0; unsigned **b; unsigned **e; int pad1; int cnt; };
-#pragma code_seg(".text$0063DA30")
-void __fastcall FUN_0063da30(S_0063DA30 *arg1)
+// @place 0063DA30 ?clear@?$hashtable@U?$pair@$$CBVcRZString@@UtValue_0063DA30@@@_STL@@VcRZString@@UtNameHash_0063DA30@@U?$_Select1st@U?$pair@$$CBVcRZString@@UtValue_0063DA30@@@_STL@@@2@U?$equal_to@VcRZString@@@2@V?$allocator@U?$pair@$$CBVcRZString@@UtValue_0063DA30@@@_STL@@@2@@_STL@@QAEXXZ
+#include <string>
+#include "cRZString.h"
+#include <vector>
+#include <hash_map>
+
+struct tNameHash_0063DA30
 {
-  unsigned *pu1;
-  unsigned *pu2;
-  unsigned u3;
+	size_t operator()(const cRZString &name) const;
+};
 
-  for (u3 = 0; u3 < (unsigned)(arg1->e - arg1->b); u3++) {
-      pu2 = arg1->b[u3];
-      while (pu2 != 0) {
-        pu1 = (unsigned *)*pu2;
-        if (pu2[9] != 0) {
-          Free_0063DA30((void *)pu2[9]);
-        }
-        if (pu2[6] != 0) {
-          Free_0063DA30((void *)pu2[6]);
-        }
-        ((volatile unsigned *)pu2)[1] = (unsigned)&PTR_00A80810_0063DA30;
-        unsigned p2 = ((volatile unsigned *)pu2)[2];
-        if (p2 != 0) {
-          Free_0063DA30((void *)p2);
-        }
-        Free_0063DA30(pu2);
-        pu2 = pu1;
-      }
-      arg1->b[u3] = 0;
-  }
-  arg1->cnt = 0;
-}
-#pragma code_seg()
+struct tValue_0063DA30
+{
+	std::vector<int> first;
+	std::vector<int> second;
+};
 
+typedef std::pair<const cRZString, tValue_0063DA30> tPair_0063DA30;
+typedef std::hashtable<tPair_0063DA30, cRZString, tNameHash_0063DA30, std::_Select1st<tPair_0063DA30>, std::equal_to<cRZString>, std::allocator<tPair_0063DA30> > tHashTable_0063DA30;
+
+template void tHashTable_0063DA30::clear();
+// submitted: 68656c6c; model claude-opus-5-6

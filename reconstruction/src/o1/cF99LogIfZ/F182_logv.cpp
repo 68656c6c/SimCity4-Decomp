@@ -5,9 +5,9 @@
 // Names inferred.
 #include <string>
 #include <set>
-#include "cIGZString.h"
 #include <string.h>
 #include <stdarg.h>
+#include "cRZString.h"
 typedef unsigned int u32;
 struct cF99AllocI
 {
@@ -54,63 +54,6 @@ template <class _T1, class _T2, int _N> inline A<_T2, _N> __stl_alloc_create(con
 
 template <class T, class U, int N> bool operator==(const A<T, N> &, const A<U, N> &) { return true; }
 template <class T, class U, int N> bool operator!=(const A<T, N> &, const A<U, N> &) { return false; }
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString();
-	// (with its default arguments, also the copy constructor)
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	cRZString(const char *src) : std::string(src), refCount(0) {}
-	cRZString(const char *src, uint32_t length);
-	cRZString(const cIGZString &src);
-	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString(const std::string &src);
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-	virtual ~cRZString() {}
-
-	void MakeLower();
-
-
-
-
-
-
-
-
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
-};
 
 typedef std::basic_string<char, std::char_traits<char>, A<char, 1> > strB;
 struct cStrB : public strB
@@ -169,7 +112,14 @@ struct cF99Rec
 	cF99StrBuf msg;
 	cF99Rec(const void *src);   // 0x00934573
 };
-struct cF99RecList { LNode *volatile head; void PopFront(); };   // 0x009345A2
+struct cF99RecList
+{
+	LNode *head;
+	bool empty() const { return head->next == head; }
+	LNode *begin() const { return head->next; }
+	const void *front() const { return &begin()->value; }
+	void PopFront();
+};   // 0x009345A2
 struct cF99InsRes { void *it; bool inserted; };
 struct cF99StrSet2 { cF99InsRes Insert(const cStrB &k); };   // 0x00934BD4
 
@@ -187,11 +137,11 @@ struct cF99LogPrim
 struct cF99LogIfZ
 {
 	virtual void v0();
-	bool RemoveBackend(const char *name);   // 0x00934E3B
-	bool AddBackend(const char *name, cF99Be *be);   // 0x00934D4B (slot 3)
+	bool RemoveOutputBackEnd(const char *name);   // 0x00934E3B
+	bool AddOutputBackEnd(const char *name, cF99Be *be);   // 0x00934D4B (slot 3)
 	__forceinline bool Has(const char *name) { return names->find(cStrB(name)) != names->end(); }
-	void LogG(const char *group, const char *fmt, ...);               // 0x00935148
-	void LogL(const char *group, int level, const char *fmt, ...);    // 0x009351B8
+	void Output(const char *group, const char *fmt, ...);               // 0x00935148
+	void OutputLevel(const char *group, int level, const char *fmt, ...);    // 0x009351B8
 
 	unsigned char pad_0xad4[8];
 	cF99BeList backends;       // +0x0C
@@ -206,7 +156,7 @@ struct cF99LogIfZ
 };
 
 #pragma code_seg(".text$00934D4B")
-bool cF99LogIfZ::AddBackend(const char *name, cF99Be *be)
+bool cF99LogIfZ::AddOutputBackEnd(const char *name, cF99Be *be)
 {
 	cNameSet::iterator f;
 	{
@@ -229,7 +179,7 @@ bool cF99LogIfZ::AddBackend(const char *name, cF99Be *be)
 }
 
 #pragma code_seg(".text$00934E3B")
-bool cF99LogIfZ::RemoveBackend(const char *name)
+bool cF99LogIfZ::RemoveOutputBackEnd(const char *name)
 {
 	cNameSet::iterator f;
 	{
@@ -258,10 +208,9 @@ bool cF99LogPrim::OnTick(u32)
 	((cF99LockI *)&lockVp)->Lock();
 	for (;;)
 	{
-		LNode *h = q.head;
-		if (h->next == h)
+		if (q.empty())
 			break;
-		cF99Rec rec(&q.head->next->prev + 1);
+		cF99Rec rec(q.front());
 		q.PopFront();
 		((cF99LockI *)&lockVp)->Unlock();
 		Log3(rec.group.c_str(), rec.level, *(const char **)(rec.msg.d + 4));
@@ -272,7 +221,7 @@ bool cF99LogPrim::OnTick(u32)
 }
 
 #pragma code_seg(".text$00935148")
-void cF99LogIfZ::LogG(const char *group, const char *fmt, ...)
+void cF99LogIfZ::Output(const char *group, const char *fmt, ...)
 {
 	if (inited && group && fmt)
 	{
@@ -286,7 +235,7 @@ void cF99LogIfZ::LogG(const char *group, const char *fmt, ...)
 }
 
 #pragma code_seg(".text$009351B8")
-void cF99LogIfZ::LogL(const char *group, int level, const char *fmt, ...)
+void cF99LogIfZ::OutputLevel(const char *group, int level, const char *fmt, ...)
 {
 	if (inited && group && fmt)
 	{
@@ -299,3 +248,4 @@ void cF99LogIfZ::LogL(const char *group, int level, const char *fmt, ...)
 	}
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

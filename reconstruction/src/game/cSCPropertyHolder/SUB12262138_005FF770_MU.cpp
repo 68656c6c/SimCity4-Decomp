@@ -2,6 +2,7 @@
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZVariant.h"
 
 // the property objects come from a block pool (as in the integrated 0x005FDFD0)
 struct cPoolNode_005FF770 { cPoolNode_005FF770 *next; };
@@ -13,41 +14,6 @@ struct cBlockPool_005FF770
 	cPoolNode_005FF770 *TakeBlock();                        // 0x0090CF9A
 };
 extern cBlockPool_005FF770 DAT_00b0a9e8_005FF770;
-
-class cRZVariant                                   // constructor 0x009166D4
-{
-public:
-	cRZVariant();
-	virtual void vfn_0x00_005FF770();
-	virtual void vfn_0x04_005FF770();
-	virtual void vfn_0x08_005FF770();
-	virtual void vfn_0x0c_005FF770();
-	virtual void vfn_0x10_005FF770();
-	virtual void vfn_0x14_005FF770();
-	virtual void vfn_0x18_005FF770();
-	virtual void vfn_0x1c_005FF770();
-	virtual void vfn_0x20_005FF770();
-	virtual void vfn_0x24_005FF770();
-	virtual void vfn_0x28_005FF770();
-	virtual void vfn_0x2c_005FF770();
-	virtual void vfn_0x30_005FF770();
-	virtual void vfn_0x34_005FF770();
-	virtual void vfn_0x38_005FF770();
-	virtual void vfn_0x3c_005FF770();
-	virtual void vfn_0x40_005FF770();
-	virtual void vfn_0x44_005FF770();
-	virtual void vfn_0x48_005FF770();
-	virtual void vfn_0x4c_005FF770();
-	virtual void vfn_0x50_005FF770();
-	virtual void vfn_0x54_005FF770();
-	virtual void vfn_0x58_005FF770();
-	virtual void vfn_0x5c_005FF770();
-	virtual void vfn_0x60_005FF770();
-	virtual void vfn_0x64_005FF770();
-	virtual void SetValue(uint32_t value);     // +0x68
-private:
-	int field_0x04[4];
-};
 
 class cISCProperty_005FF770 : public cIGZUnknown            // vtable 0x00AA6C54
 {
@@ -131,11 +97,11 @@ void cSCPropertyHolder_005FF770::AddProperty(uint32_t id, uint32_t value, bool u
 	std::vector<tPropertyEntry_005FF770>::iterator it = std::lower_bound(properties.begin(), last, entry, less);
 	if (it != last && it->id == id)
 	{
-		it->property->GetPropertyValue()->SetValue(value);
+		it->property->GetPropertyValue()->SetValUint32(value);
 		return;
 	}
 	entry.property = new cSCBaseProperty_005FF770(id);
-	entry.property->GetPropertyValue()->SetValue(value);
+	entry.property->GetPropertyValue()->SetValUint32(value);
 	properties.insert(it, entry);
 }
 #pragma code_seg()

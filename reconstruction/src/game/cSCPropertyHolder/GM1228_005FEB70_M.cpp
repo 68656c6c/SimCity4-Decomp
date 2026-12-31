@@ -1,20 +1,41 @@
-//@@block 005FEB70
-struct G65P_005FEB70 { unsigned k; int v; };
-G65P_005FEB70 * __cdecl G65L_005FE940(G65P_005FEB70 *f, G65P_005FEB70 *l, G65P_005FEB70 *kk, unsigned k, int z);
-struct G65C_005FEB70 { char pad_0xad[8]; G65P_005FEB70 *first; G65P_005FEB70 *last; int Get(unsigned k); };
-#pragma code_seg(".text$005FEB70")
-int G65C_005FEB70::Get(unsigned k)
+#include <vector>
+#include <algorithm>
+
+struct sProperty_005FEB70
 {
-    G65P_005FEB70 key;
-    G65P_005FEB70 *e = last;
-    key.v = 0;
-    key.k = k;
-    G65P_005FEB70 *p = G65L_005FE940(first, e, &key, (unsigned)(*(int * volatile*)&k), 0);
-    if (p != e && p->k == k)
-        return p->v;
-    return 0;
+	unsigned int key;
+	int value;
+
+	sProperty_005FEB70() : value(0) {}
+};
+
+struct sPropertyLess_005FEB70
+{
+	bool operator()(const sProperty_005FEB70 &a, const sProperty_005FEB70 &b) const { return a.key < b.key; }
+};
+
+typedef std::vector<sProperty_005FEB70> tPropertyList_005FEB70;
+
+class cSCPropertyHolder_005FEB70
+{
+public:
+	int GetProperty(unsigned int key);
+
+private:
+	char pad_0x00[0x08];
+	tPropertyList_005FEB70 properties;   // +0x08, sorted by key
+};
+
+#pragma code_seg(".text$005FEB70")
+int cSCPropertyHolder_005FEB70::GetProperty(unsigned int key)
+{
+	sProperty_005FEB70 wanted;
+	wanted.key = key;
+	sPropertyLess_005FEB70 less;
+	tPropertyList_005FEB70::iterator it = std::lower_bound(properties.begin(), properties.end(), wanted, less);
+	if (it != properties.end() && it->key == key)
+		return it->value;
+	return 0;
 }
 #pragma code_seg()
-
-
-
+// submitted: 68656c6c; model claude-opus-5-6

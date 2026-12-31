@@ -5,52 +5,7 @@
 #include <vector>
 #include <algorithm>
 #include <string>
-
-
-// codegen-only: novtable, the original stores only the table of cRZString; the plain form
-// was tested in this file.
-class __declspec(novtable) cIGZString
-{
-public:
-	virtual void vfn_0x00_007BBD70();
-	virtual void vfn_0x04_007BBD70();
-	virtual void vfn_0x08_007BBD70();
-	virtual void vfn_0x0c_007BBD70();
-	virtual void vfn_0x10_007BBD70();
-	virtual void vfn_0x14_007BBD70();
-	virtual void vfn_0x18_007BBD70();
-	virtual void vfn_0x1c_007BBD70();
-	virtual void vfn_0x20_007BBD70();
-	virtual void vfn_0x24_007BBD70();
-	virtual void vfn_0x28_007BBD70();
-	virtual void vfn_0x2c_007BBD70();
-	virtual void vfn_0x30_007BBD70();
-	virtual void vfn_0x34_007BBD70();
-	virtual void vfn_0x38_007BBD70();
-	virtual void vfn_0x3c_007BBD70();
-	virtual void vfn_0x40_007BBD70();
-	virtual void vfn_0x44_007BBD70();
-	virtual void vfn_0x48_007BBD70();
-	virtual void vfn_0x4c_007BBD70();
-	virtual void vfn_0x50_007BBD70();
-	virtual void vfn_0x54_007BBD70();
-	virtual void vfn_0x58_007BBD70();
-	virtual void vfn_0x5c_007BBD70();
-	virtual void vfn_0x60_007BBD70();
-	virtual void vfn_0x64_007BBD70();
-	virtual void vfn_0x68_007BBD70();
-	virtual void vfn_0x6c_007BBD70();   // 0x6c
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}    // out-of-line copy 0x00578390
-	cRZString(const cRZString &src) : std::string(src, 0, std::string::npos), refCount(0) {}
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }   // out-of-line copy 0x00424380
-	virtual ~cRZString() {}
-
-	uint32_t refCount;
-};
+#include "cRZString.h"
 
 class cRZDirectory_007BBD70_007BBD70
 {

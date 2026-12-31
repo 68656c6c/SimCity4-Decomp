@@ -9,6 +9,7 @@
 #include <vector>
 #include <stddef.h>
 #include "gzcom.h"
+#include "cRZString.h"
 
 class cIGZSerializable;
 class cIGZPersistResource2;
@@ -37,21 +38,6 @@ public:
 	void **AsPPVoid() { return (void **)&p; }
 
 	T *p;
-};
-
-class cIGZString : public cIGZUnknown
-{
-};
-
-class cRZString : public cIGZString
-{
-public:
-	cRZString();   // 0x00578390
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-private:
-	uint8_t data[0x14 - 4];
 };
 
 class cIGZCOM : public cIGZUnknown

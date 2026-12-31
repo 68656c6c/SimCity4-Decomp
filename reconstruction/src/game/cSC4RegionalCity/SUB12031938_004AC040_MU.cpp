@@ -1,3 +1,4 @@
+#include "cRZString.h"
 //@@block 004AC040
 void* __cdecl RZAlloc_004AC040(unsigned int n);          // 0x90cf54
 
@@ -51,11 +52,6 @@ struct RZStringData_004AC040 {
         end.data = m + 8;
         *m = 0;
     }
-};
-struct cRZString : RZStringData_004AC040 {
-    int refCount;
-    __forceinline cRZString() : refCount(0) {}
-    virtual ~cRZString();
 };
 
 struct CityStats_004AC040 {

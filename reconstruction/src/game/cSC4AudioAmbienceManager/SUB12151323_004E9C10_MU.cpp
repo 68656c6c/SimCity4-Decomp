@@ -1,3 +1,4 @@
+#include "cRZString.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -13,13 +14,6 @@ struct cRZStringBase_004E9C10 {
         mEnd = mBegin; mCap = mBegin + 8; *mBegin = 0;
     }
     __forceinline ~cRZStringBase_004E9C10() { if (mBegin) RZSTLFree_004E9C10(mBegin); }
-};
-struct cRZString : cRZStringBase_004E9C10 {
-    virtual void vfn_0x0_004E9C10();
-    int mRefCount;
-    __forceinline cRZString() { mRefCount = 0; }
-    __forceinline ~cRZString() {}
-    int __fastcall Sprintf(const char* fmt, ...);
 };
 struct cSC4AudioAmbienceLayer_004E9C10 {
     virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); virtual void DoMessage();

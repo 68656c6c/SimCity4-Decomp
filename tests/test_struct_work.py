@@ -111,6 +111,68 @@ class Patch(unittest.TestCase):
         os.remove(os.path.join(self.root, P))
         self.assertIn((P, 'removed'), gate.gate(self.base, self.commit(), shard)[1])
 
+    def test_contribution(self):
+        head, new = 'reconstruction/include/cBar.h', 'reconstruction/include/cNew.h'
+        self.write(head, 'struct cBar { int a; };\n')
+        self.base = self.commit()
+        ask = lambda head=None, by='me', more=(): gate.contribution(self.base, head, by, more)
+        self.write(P, OLD.replace('#include "gzcom.h"\n', '#include "gzcom.h"\n#include "cBar.h"\n#include "cNew.h"\n#include <vector>\n'))
+        self.write(head, 'struct cBar { int b; };\n')
+        self.write(new, 'struct cNew { int a; };\n')
+        for at in (None, self.commit()):                       # in the working tree and as a commit
+            s, bad = ask(at, more={'files': ['tools/x.py'], 'includes': ['windows.h'], 'may_lose': ['T']})
+            self.assertEqual((s['files'], s['headers'], s['new'], bad), ([P], [head], [new], []))
+            self.assertEqual((s['may_lose'], 'windows.h' in s['includes']), (['T'], False))       # reasons count, paths and includes do not
+            self.assertEqual(gate.gate(self.base, at, s)[1], [])
+        self.write(P, OLD.replace('return t->a;', 'return t->a;   // codegen-only: x'))
+        self.assertEqual(ask()[1], [(P, 'a new codegen-only form')])
+
+    def test_contribution_refused(self):
+        bad = ['reconstruction/symbols.txt', 'reconstruction/src/game/cFoo/New.cpp', 'reconstruction/include/stl/a.h', 'reconstruction/include/sc4_asm.h', 'names/chosen.tsv',
+               'submissions/match/00401000.cpp', 'tools/x.py', 'tests/x.py', 'docs/x.md', 'work/x.txt', 'structural/x.toml', 'reconstruction/place/src/Foo.map', 'README.md', 'reconstruction/include/a b.h']
+        for p in bad:
+            self.write(p, 'y\n')
+        os.remove(os.path.join(self.root, P))
+        for at in (None, self.commit()):
+            self.assertEqual(sorted(p for p, _ in gate.contribution(self.base, at, 'me')[1]), sorted(bad + [P]))
+        self.assertIn('own', dict(gate.contribution(self.base, at, 'me')[1])['submissions/match/00401000.cpp'])
+
+    def test_contribution_size(self):
+        many = [P.replace('Foo.cpp', 'F%d.cpp' % i) for i in range(gate.MAX_SOURCES + 1)]
+        for p in many:
+            self.write(p, OLD)
+        self.base = self.commit()
+        for p in many:
+            self.write(p, OLD.replace('F(', 'Get('))
+        self.assertIn('split it', gate.contribution(self.base, None, 'me')[1][0][1])
+        self.write('reconstruction/include/cOne.h', 'int a;\n')
+        self.assertEqual(gate.contribution(self.base, None, 'me')[1], [])
+        self.write('reconstruction/include/cTwo.h', 'int a;\n')
+        self.assertEqual(gate.contribution(self.base, None, 'me')[1], [('reconstruction/include/cTwo.h', 'one new header per pull request')])
+
+    def test_where_the_branch_left_main(self):
+        self.git('update-ref', 'refs/remotes/origin/main', self.base)
+        self.git('checkout', '-qb', 'mine')
+        self.write(P, OLD.replace('F(', 'Get('))
+        mine = self.commit()
+        self.git('checkout', '-qb', 'later', self.base)
+        self.write('tools/x.py', 'x\n')
+        self.git('update-ref', 'refs/remotes/upstream/main', self.commit())
+        for ref in (None, 'refs/remotes/upstream/main'):       # main has moved on: what others did there is not part of the pull request
+            self.assertEqual(gate.fork_point(ref, mine), self.base)
+        self.assertEqual(gate.contribution(self.base, mine, '')[0]['files'], [P])
+
+    def test_statements_about_names(self):
+        from nameproof import records
+        line = b'{"op":"retract","at":"aaaaaaaaaaaa:2","why":"wrong"}\n'
+        data = b'{"kind":"batch","v":1,"by":"me","on":"2026-12-30","reader":"person"}\n' + line
+        p = 'names/records/2026-12/me-%s.jsonl' % records.hashlib.sha256(data).hexdigest()[:12]
+        self.write(p, data.decode())
+        self.assertEqual(gate.contribution(self.base, None, 'me')[1], [])
+        self.assertIn('somebody else', gate.contribution(self.base, None, 'you')[1][0][1])
+        self.write(p, data.decode() + line.decode())
+        self.assertTrue(gate.contribution(self.base, None, 'me')[1])
+
     def test_new_header_may_change_later(self):
         h = 'reconstruction/include/cBar.h'
         shard = {'files': [], 'new': [h]}
@@ -178,8 +240,38 @@ class Patch(unittest.TestCase):
             self.assertEqual(w[6], [('vtable = &PTR_FUN_00abcb60', '*a = &PTR_FUN_00abcb60')])
 
     def test_not_scanned(self):
+        self.write('.git/info/exclude', '.local/\n')             # as in the real repository: the index and the reports
+        self.write('reconstruction/decompiled.txt', '00401000 10 text  # ?F@@YAHPAUT@@@Z  src/game/cFoo/Foo.cpp\n')
+        self.base = self.commit()
         self.write(P, OLD + '#define HEAD(n) int n() {\nHEAD(f)\n    return 1;\n}\n')
         self.assertEqual([p for p, _ in gate.ratchet(self.base, [P], {})[3]], [P])
+        for head in (None, self.commit()):
+            self.assertIn('NOT SCANNED', dict(gate.gate(self.base, head, {'files': [P]})[1])[P])
+        code, text = self.run_main('gate', '--pr', '--base', self.base)
+        self.assertEqual((code, text.splitlines()[-1][:8]), (1, 'NOT GOOD'))
+        self.assertIn('1 refusals', text)
+        code, text = self.run_main('verify', '--pr', '--base', self.base)
+        self.assertEqual(code, 1)
+        self.assertRegex(text, 'objects: not compared, this comes first: .*NOT SCANNED')
+
+    def run_main(self, *args):
+        with contextlib.redirect_stdout(io.StringIO()) as f:
+            code = struct_work.main(list(args))
+        return code, f.getvalue()
+
+    def test_base_behind_main(self):
+        self.write('tools/x.py', 'x\n')
+        later = self.commit()
+        self.git('update-ref', 'refs/remotes/origin/main', later)
+        self.assertIsNone(gate.behind(later, None))
+        self.assertEqual(gate.behind(self.base, None), (later, 1))
+        self.write(P, OLD.replace('F(', 'Get('))
+        code, text = self.run_main('gate', '--pr', '--base', self.base)
+        self.assertEqual(code, 1)
+        self.assertTrue(text.startswith('BASE TOO OLD: %s is 1 commits behind %s' % (self.base[:9], later[:9])), text)
+        self.assertNotIn('TOO OLD', self.run_main('gate', '--pr')[1])
+        self.write('tools/x.py', 'y\n')
+        self.assertIn('git fetch', self.run_main('gate', '--pr')[1].splitlines()[0])
 
     def test_sample(self):
         h, folders = 'reconstruction/include/a.h', ('game', 'o1', 'vc6pp')
@@ -293,6 +385,20 @@ class Report(unittest.TestCase):
         self.assertIn('1 ACCEPTED', text)
         self.assertIn('an unused inline copy', text)
         self.assertNotIn('UNDECIDED', text)
+
+    def test_one_name_in_two_sources_counts_once(self):
+        r = {'path': P, 'verdict': 'EQUAL', 'diff': [], 'unsure': [], 'functions': 1, 'ren': {'?f@@YAXXZ': ['?g@@YAXXZ']}, 'bind': {'?g@@YAXXZ': 0x401000}}
+        text = struct_work.show_check([r, dict(r, path=P.replace('Foo.cpp', 'Bar.cpp'))])
+        self.assertIn('linker names changed: 1 (1 new', '\n'.join(text))
+        self.assertEqual(sum('?g@@YAXXZ' in x for x in text), 1)
+
+    def test_every_option_is_explained(self):
+        args = [sys.executable, os.path.join(os.path.dirname(struct_work.__file__), 'sc4.py'), 'struct', 'verify', '--help']
+        r = subprocess.run(args, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        listed = r.stdout[r.stdout.index('options:'):]
+        for o in ('--base BASE', '--head HEAD', '--pr ', '--accept ACCEPT', '--jobs JOBS'):
+            self.assertRegex(listed, re.escape(o) + r'\s+\S')
 
     def test_a_source_of_which_nothing_is_placed(self):
         def judge(rows, shard={}, **k):
@@ -626,6 +732,25 @@ class Slots(unittest.TestCase):
         self.assertEqual(self.scan(FACE.replace('cBig big, bool all', 'cBig big'))[0], [('ret', 'Take')])
         self.assertEqual(self.scan(FACE.replace('cPoint Where', 'const cPoint *Where'))[0], [('ret', '*Where')])
 
+    def test_a_guessed_vtable(self):
+        """no vtable carries the name of the interface: one of an unrelated class that is as long as an incomplete declaration must not contradict it"""
+        args = ['int a', '', 'int a, int b', 'int a', '', 'int a', 'int a', 'int a, int b, int c', '']
+        full = ['virtual void Do%s(%s) = 0;' % ('ABCDEFGHI'[i], a) for i, a in enumerate(args)]
+        pops = [8, 0, 0] + [4 * len(vslots.split_args(a)) for a in args]
+        prog = vslots.Program('no such folder')
+        prog.exe, prog.md = True, True
+        prog.faces['cLone'] = {i: ('Do' + 'ABCDEFGHI'[i - 3], tuple(map(vslots.kind, vslots.split_args(a)))) for i, a in enumerate(args, 3)}
+        wrong = pops[:8] + [0] + pops[9:]
+        prog.at, prog.pops = lambda t, i: (t, i), lambda f: (pops if f[0] == 0xA90000 else wrong)[f[1]]
+
+        def found(n, tables):
+            prog.tables = tables
+            t = HEAD + 'class cLone : public cUnknown\n{\npublic:\n\t%s\n};\n' % '\n\t'.join(full[:n - 3])
+            d = vslots.scan({self.H: HEAD.encode()}, {self.H: t.encode()}, {self.H: HEAD}.get, {self.H: t}.get, prog)
+            return d['found'], d['compared']
+        self.assertEqual(found(10, {0xA80000: (10, 'cOther', 0), 0xA90000: (12, 'Class_00A90000', 0)}), ([], 7))
+        self.assertEqual(found(12, {0xA80000: (12, 'cOther', 0)}), ([], 8))      # nothing better: the slot counts as not compared
+
     def test_what_was_there_before_is_counted_only(self):
         wrong = FACE.replace('cBig big, bool all', 'cBig big')
         found, d = self.scan(wrong.replace('int a) = 0;   // +0x10', 'int now) = 0;   // +0x10'), wrong)
@@ -695,6 +820,23 @@ class Names(unittest.TestCase):
     def test_declared_with_its_address(self):
         b = b'struct cSC4AuraSimulator { int GetMinMayorRating(); // 0x0068D1E0\n};'
         self.assertEqual([va for _, va, _ in original.compare(original.rows({P: None}, {P: b}))], ['0068D1E0'])
+
+
+class Grades(unittest.TestCase):
+    def test_new_names_with_their_evidence(self):
+        import name_evidence as tool
+        cand = lambda name, grade, rate: dict(name=name, grade=grade, rate=rate, situation='x', yes=[], no=[], split=False)
+        said = {'00401000': [cand(('cFoo', 'Go'), 'likely', 0.93)], '00402000': [cand(('cFoo', 'Stop'), 'open', 0.6)], '00403000': []}
+        model = types.SimpleNamespace(state=lambda va, cs: '', candidates=lambda va, s: [cand(('cFoo', 'Go'), 'open', 0.7)])
+        was, original._app = original._app, types.SimpleNamespace(d=types.SimpleNamespace(size=said), m=model, candidates=said.get, said={'00401000': [1]})
+        try:
+            rows = original.grades([('p', va, 'cFoo::Slot3', 'cFoo::' + n) for va, n in (('00401000', 'Go'), ('00402000', 'Stop'), ('00403000', 'Run'), ('00404000', 'None'))] +
+                                   [('p', '00403000', 'cBar::Run', 'cFoo::Run')])
+            self.assertEqual([r[3].split(':')[0] for r in rows], ['original name, likely 93%; without what readers say', 'open 60%', 'our own name'])
+            self.assertIn('NOT the original', original.grades([('p', '00401000', 'cFoo::Slot3', 'cFoo::Other')])[0][3])
+            self.assertEqual(tool.own('cFoo::Go'), ('cFoo', 'Go'))
+        finally:
+            original._app = was
 
 
 class Ledger(unittest.TestCase):

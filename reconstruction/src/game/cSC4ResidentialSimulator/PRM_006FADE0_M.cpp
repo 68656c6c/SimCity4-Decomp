@@ -1,21 +1,24 @@
-struct G123_Sim_006FADE0 {
-    char pad_0xad0[0x19c];
-    char vec19c[0xc];
-    unsigned *begin;
-    unsigned *end;
-    unsigned Size() { return end - begin; }
-    void Sub_006FACE0(void *e, int a, int b);
-    void GetSchoolBuildings(int a, int b);
-};
-#pragma code_seg(".text$006FADE0")
-void G123_Sim_006FADE0::GetSchoolBuildings(int a, int b)
+#include <vector>
+
+class cSC4ResidentialSimulator_006FADE0
 {
-    unsigned i = 0;
-    while (i < Size())
-    {
-        Sub_006FACE0((&(*(unsigned * volatile*)&begin)[i]), a, b);
-        ++i;
-    }
-    Sub_006FACE0(vec19c, a, b);
+public:
+	void GetSchoolBuildings(int a, int b);
+
+private:
+	void AddFromList(void *list, int a, int b);   // 0x006FACE0
+
+	char pad_0x00[0x19c];
+	char ownList[0xc];             // +0x19c
+	std::vector<unsigned> lists;   // +0x1a8
+};
+
+#pragma code_seg(".text$006FADE0")
+void cSC4ResidentialSimulator_006FADE0::GetSchoolBuildings(int a, int b)
+{
+	for (unsigned i = 0; i < lists.size(); ++i)
+		AddFromList(&lists[i], a, b);
+	AddFromList(ownList, a, b);
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

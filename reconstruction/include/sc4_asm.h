@@ -7,7 +7,7 @@
 // Every helper has two forms:
 //     #ifdef SC4_SUPPORTS_<NAME>  ...the original instructions...  #else  ...portable C++, same meaning...  #endif
 //     SC4_SUPPORTS_X86    fld/fistp, bswap, ud2, bsf    SC4_SUPPORTS_RDTSC    cpuid, rdtsc
-//     SC4_SUPPORTS_SSE    pminsw (processor test)
+//     SC4_SUPPORTS_SSE    pminsw (processor test)    SC4_SUPPORTS_3DNOW   two sample loops of the sound library
 // The exact build (reconstruction/flags*.rsp and `./sc4 check`) defines the macros. A build without them gets the
 // portable forms (same results, other bytes).
 //
@@ -59,6 +59,35 @@ inline unsigned RZSwap32(unsigned value)
 	return value;
 }
 
+#pragma warning(push)
+#ifdef __INTEL_COMPILER
+#pragma warning(disable: 1011)       // the result is left in eax by the instruction
+#else
+#pragma warning(disable: 4035)
+#endif
+// The same, for code that takes the result from the register: no store after the instruction (Gimex, MPEG audio).
+inline unsigned RZSwap32Result(unsigned value)
+{
+	__asm
+	{
+		mov eax, value
+		bswap eax
+	}
+}
+
+// RoundToInt for code that takes the result from the register: it goes through a pushed slot, not through a local.
+inline int RoundToIntResult(float value)
+{
+	__asm
+	{
+		fld value
+		push eax
+		fistp dword ptr [esp]
+		pop eax
+	}
+}
+#pragma warning(pop)
+
 // Crashes on purpose with an illegal instruction, to test the crash handler.
 inline void RaiseIllegalInstruction()
 {
@@ -98,6 +127,16 @@ inline unsigned RZSwap32(unsigned value)
 	return value << 24 | (value & 0xff00) << 8 | (value >> 8 & 0xff00) | value >> 24;
 }
 
+inline unsigned RZSwap32Result(unsigned value)
+{
+	return RZSwap32(value);
+}
+
+inline int RoundToIntResult(float value)
+{
+	return RoundToInt(value);
+}
+
 inline void RaiseIllegalInstruction()
 {
 	RaiseException(EXCEPTION_ILLEGAL_INSTRUCTION, 0, 0, 0);
@@ -133,6 +172,169 @@ inline void ProbeSSE()
 		RaiseException(EXCEPTION_ILLEGAL_INSTRUCTION, 0, 0, 0);
 #endif
 }
+
+//------------------------------------------------------------------------------------------------------------------
+// SC4_SUPPORTS_3DNOW
+// Two whole functions of the sound library, written by hand in assembly: they save the registers themselves, in an order
+// no compiler gives, so the macros define the complete function (naked) under the name they get. One use each. From the
+// end to the start: single samples until the count is a multiple of 8, then eight at a time.
+
+#ifdef SC4_SUPPORTS_3DNOW
+
+// dst[i] = src[i] for count samples of 16 bits (the pxor is never reached; what it would clear is shifted out later)
+#define SC4_DEFINE_SAMPLES_TO_FLOAT(name) \
+	extern "C" __declspec(naked) void __cdecl name(int count, const short *src, float *dst) \
+	{ __asm { \
+		__asm push ebp \
+		__asm mov ebp, esp \
+		__asm push ecx \
+		__asm push esi \
+		__asm push edi \
+		__asm mov ecx, count \
+		__asm mov esi, src \
+		__asm mov edi, dst \
+		__asm single: \
+		__asm test ecx, 7 \
+		__asm je eight \
+		__asm movd mm1, dword ptr [esi + ecx*2 - 2] \
+		__asm pslld mm1, 16 \
+		__asm psrad mm1, 16 \
+		__asm pi2fd mm1, mm1 \
+		__asm movd dword ptr [edi + ecx*4 - 4], mm1 \
+		__asm sub ecx, 1 \
+		__asm je done \
+		__asm jmp single \
+		__asm pxor mm0, mm0 \
+		__asm eight: \
+		__asm movq mm1, qword ptr [esi + ecx*2 - 16] \
+		__asm movq mm3, qword ptr [esi + ecx*2 - 8] \
+		__asm movq mm2, mm1 \
+		__asm movq mm4, mm3 \
+		__asm punpcklwd mm1, mm0 \
+		__asm punpckhwd mm2, mm0 \
+		__asm punpcklwd mm3, mm0 \
+		__asm punpckhwd mm4, mm0 \
+		__asm pslld mm1, 16 \
+		__asm pslld mm2, 16 \
+		__asm pslld mm3, 16 \
+		__asm pslld mm4, 16 \
+		__asm psrad mm1, 16 \
+		__asm psrad mm2, 16 \
+		__asm psrad mm3, 16 \
+		__asm psrad mm4, 16 \
+		__asm pi2fd mm1, mm1 \
+		__asm pi2fd mm2, mm2 \
+		__asm pi2fd mm3, mm3 \
+		__asm pi2fd mm4, mm4 \
+		__asm movq qword ptr [edi + ecx*4 - 32], mm1 \
+		__asm movq qword ptr [edi + ecx*4 - 24], mm2 \
+		__asm movq qword ptr [edi + ecx*4 - 16], mm3 \
+		__asm movq qword ptr [edi + ecx*4 - 8], mm4 \
+		__asm sub ecx, 8 \
+		__asm jg eight \
+		__asm done: \
+		__asm femms \
+		__asm pop edi \
+		__asm pop esi \
+		__asm pop ecx \
+		__asm leave \
+		__asm ret \
+	} }
+
+// dst[i] += level * src[i] for count samples
+#define SC4_DEFINE_MIX_SAMPLES(name) \
+	extern "C" __declspec(naked) void __cdecl name(int count, float level, const float *src, float *dst) \
+	{ __asm { \
+		__asm push ebp \
+		__asm mov ebp, esp \
+		__asm push ecx \
+		__asm push esi \
+		__asm push edi \
+		__asm mov ecx, count \
+		__asm mov esi, src \
+		__asm mov edi, dst \
+		__asm movd mm0, level \
+		__asm movq mm1, mm0 \
+		__asm psllq mm0, 32 \
+		__asm por mm0, mm1 \
+		__asm single: \
+		__asm test ecx, 7 \
+		__asm je eight \
+		__asm movd mm1, dword ptr [esi + ecx*4 - 4] \
+		__asm pfmul mm1, mm0 \
+		__asm movd mm2, dword ptr [edi + ecx*4 - 4] \
+		__asm pfadd mm1, mm2 \
+		__asm movd dword ptr [edi + ecx*4 - 4], mm1 \
+		__asm sub ecx, 1 \
+		__asm je done \
+		__asm jmp single \
+		__asm eight: \
+		__asm movq mm1, qword ptr [esi + ecx*4 - 32] \
+		__asm movq mm2, qword ptr [esi + ecx*4 - 24] \
+		__asm movq mm3, qword ptr [esi + ecx*4 - 16] \
+		__asm movq mm4, qword ptr [esi + ecx*4 - 8] \
+		__asm pfmul mm1, mm0 \
+		__asm pfmul mm2, mm0 \
+		__asm pfmul mm3, mm0 \
+		__asm pfmul mm4, mm0 \
+		__asm pfadd mm1, qword ptr [edi + ecx*4 - 32] \
+		__asm movq qword ptr [edi + ecx*4 - 32], mm1 \
+		__asm pfadd mm2, qword ptr [edi + ecx*4 - 24] \
+		__asm movq qword ptr [edi + ecx*4 - 24], mm2 \
+		__asm pfadd mm3, qword ptr [edi + ecx*4 - 16] \
+		__asm movq qword ptr [edi + ecx*4 - 16], mm3 \
+		__asm pfadd mm4, qword ptr [edi + ecx*4 - 8] \
+		__asm movq qword ptr [edi + ecx*4 - 8], mm4 \
+		__asm sub ecx, 8 \
+		__asm jg eight \
+		__asm done: \
+		__asm pop edi \
+		__asm pop esi \
+		__asm pop ecx \
+		__asm femms \
+		__asm leave \
+		__asm ret \
+	} }
+
+#else
+
+#define SC4_DEFINE_SAMPLES_TO_FLOAT(name) \
+	extern "C" void __cdecl name(int count, const short *src, float *dst) \
+	{ \
+		while (count & 7) \
+		{ \
+			count--; \
+			dst[count] = (float)src[count]; \
+			if (count == 0) \
+				return; \
+		} \
+		do \
+		{ \
+			count -= 8; \
+			for (int i = 7; i >= 0; i--) \
+				dst[count + i] = (float)src[count + i]; \
+		} while (count > 0); \
+	}
+
+#define SC4_DEFINE_MIX_SAMPLES(name) \
+	extern "C" void __cdecl name(int count, float level, const float *src, float *dst) \
+	{ \
+		while (count & 7) \
+		{ \
+			count--; \
+			dst[count] += level * src[count]; \
+			if (count == 0) \
+				return; \
+		} \
+		do \
+		{ \
+			count -= 8; \
+			for (int i = 7; i >= 0; i--) \
+				dst[count + i] += level * src[count + i]; \
+		} while (count > 0); \
+	}
+
+#endif
 
 //------------------------------------------------------------------------------------------------------------------
 // SC4_SUPPORTS_RDTSC

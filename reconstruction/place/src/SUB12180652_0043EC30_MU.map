@@ -25,4 +25,4 @@ R ??4cRZString@@QAEAAV0@ABV0@@Z
 R ??_C@_09MCJFNGNA@condition?$AA@
 N ?Copy@cRZString@@UAEXABVcIGZString@@@Z ?Copy@cRZString@@UAEXABVcIGZString@@@Z$F
 N ?FromChar@cRZString@@UAEXPBD@Z ?FromChar@cRZString@@UAEXPBD@Z$F
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F

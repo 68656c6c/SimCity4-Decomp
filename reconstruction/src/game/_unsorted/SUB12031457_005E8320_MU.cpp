@@ -1,40 +1,8 @@
 //@@block 005E8320
 #include <string>
 #include <map>
+#include "cRZString.h"
 typedef unsigned int uint32_t;
-class __declspec(novtable) cIGZUnknown { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class __declspec(novtable) cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1) : std::string(src, position, count), refCount(0) {}
-	cRZString &operator=(const cRZString &src);
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	bool BeginsWith(const char *s, uint32_t n) const;
-	cRZString Substr(uint32_t pos, uint32_t n) const;
-	bool operator<(const cRZString &o) const;
-protected:
-	uint32_t refCount;
-};
 extern cRZString gPrefix_005E8320_005E8320;
 extern "C" int __cdecl IsAlpha_9EF61D_005E8320(int c);
 
@@ -66,11 +34,11 @@ void Slf_005E8320::InitEffectsList()
                 for (PropMap_005E8320::iterator it = h->props.begin(); it != h->props.end(); ++it) {
                     cRZString name((*it).first);
                     if (name.BeginsWith(gPrefix_005E8320_005E8320.ToChar(), gPrefix_005E8320_005E8320.Strlen())) {
-                        cRZString value(name.Substr(gPrefix_005E8320_005E8320.Strlen(), (uint32_t)-1));
+                        cRZString value(name.Mid(gPrefix_005E8320_005E8320.Strlen(), (uint32_t)-1));
                         if (IsAlpha_9EF61D_005E8320(*value.ToChar())) {
                             uint32_t pos = value.Find("_", 0, true);
                             if (pos != (uint32_t)-1)
-                                value = value.Substr(pos + 1, (uint32_t)-1);
+                                value = value.Mid(pos + 1, (uint32_t)-1);
                         }
                         OnProp_005E8320(&name, &value, &(*it).second);
                     }

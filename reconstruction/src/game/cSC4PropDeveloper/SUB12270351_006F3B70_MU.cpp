@@ -2,39 +2,13 @@
 #include <hash_map>
 #include <list>
 #include <vector>
+#include "cIGZVariant.h"
 extern float DAT_00b4a5b8_006F3B70;
 struct cS3DVector3_006F3B70
 {
 	float x, y, z;
 	cS3DVector3_006F3B70() {}
 	cS3DVector3_006F3B70(float a, float b, float c) : x(a), y(b), z(c) {}
-};
-struct cIGZVariant
-{
-	virtual void vfn_0x00_006F3B70(); virtual void vfn_0x04_006F3B70(); virtual void vfn_0x08_006F3B70(); virtual void vfn_0x0c_006F3B70();
-	virtual unsigned GetCount();   // +0x10
-	virtual void vfn_0x14_006F3B70(); virtual void vfn_0x18_006F3B70(); virtual void vfn_0x1c_006F3B70(); virtual void vfn_0x20_006F3B70(); virtual void vfn_0x24_006F3B70(); virtual void vfn_0x28_006F3B70();
-	virtual void vfn_0x2c_006F3B70(); virtual void vfn_0x30_006F3B70(); virtual void vfn_0x34_006F3B70(); virtual void vfn_0x38_006F3B70(); virtual void vfn_0x3c_006F3B70(); virtual void vfn_0x40_006F3B70();
-	virtual void vfn_0x44_006F3B70(); virtual void vfn_0x48_006F3B70(); virtual void vfn_0x4c_006F3B70(); virtual void vfn_0x50_006F3B70(); virtual void vfn_0x54_006F3B70(); virtual void vfn_0x58_006F3B70();
-	virtual void vfn_0x5c_006F3B70(); virtual void vfn_0x60_006F3B70(); virtual void vfn_0x64_006F3B70(); virtual void vfn_0x68_006F3B70(); virtual void vfn_0x6c_006F3B70(); virtual void vfn_0x70_006F3B70();
-	virtual void vfn_0x74_006F3B70(); virtual void vfn_0x78_006F3B70(); virtual void vfn_0x7c_006F3B70(); virtual void vfn_0x80_006F3B70(); virtual void vfn_0x84_006F3B70(); virtual void vfn_0x88_006F3B70();
-	virtual void vfn_0x8c_006F3B70(); virtual void vfn_0x90_006F3B70(); virtual void vfn_0x94_006F3B70(); virtual void vfn_0x98_006F3B70(); virtual void vfn_0x9c_006F3B70(); virtual void vfn_0xa0_006F3B70();
-	virtual void vfn_0xa4_006F3B70(); virtual void vfn_0xa8_006F3B70(); virtual void vfn_0xac_006F3B70(); virtual void vfn_0xb0_006F3B70(); virtual void vfn_0xb4_006F3B70(); virtual void vfn_0xb8_006F3B70();
-	virtual void vfn_0xbc_006F3B70(); virtual void vfn_0xc0_006F3B70(); virtual void vfn_0xc4_006F3B70(); virtual void vfn_0xc8_006F3B70(); virtual void vfn_0xcc_006F3B70(); virtual void vfn_0xd0_006F3B70();
-	virtual void vfn_0xd4_006F3B70(); virtual void vfn_0xd8_006F3B70(); virtual void vfn_0xdc_006F3B70(); virtual void vfn_0xe0_006F3B70(); virtual void vfn_0xe4_006F3B70(); virtual void vfn_0xe8_006F3B70();
-	virtual void vfn_0xec_006F3B70(); virtual void vfn_0xf0_006F3B70(); virtual void vfn_0xf4_006F3B70(); virtual void vfn_0xf8_006F3B70(); virtual void vfn_0xfc_006F3B70(); virtual void vfn_0x100_006F3B70();
-	virtual void vfn_0x104_006F3B70(); virtual void vfn_0x108_006F3B70(); virtual void vfn_0x10c_006F3B70(); virtual void vfn_0x110_006F3B70(); virtual void vfn_0x114_006F3B70(); virtual void vfn_0x118_006F3B70();
-	virtual void vfn_0x11c_006F3B70(); virtual void vfn_0x120_006F3B70();
-	virtual unsigned *AsUint32();   // +0x124
-	virtual void vfn_0x128_006F3B70(); virtual void vfn_0x12c_006F3B70(); virtual void vfn_0x130_006F3B70(); virtual void vfn_0x134_006F3B70(); virtual void vfn_0x138_006F3B70(); virtual void vfn_0x13c_006F3B70();
-	virtual void vfn_0x140_006F3B70(); virtual void vfn_0x144_006F3B70(); virtual void vfn_0x148_006F3B70(); virtual void vfn_0x14c_006F3B70(); virtual void vfn_0x150_006F3B70(); virtual void vfn_0x154_006F3B70();
-	virtual void vfn_0x158_006F3B70(); virtual void vfn_0x15c_006F3B70(); virtual void vfn_0x160_006F3B70(); virtual void vfn_0x164_006F3B70(); virtual void vfn_0x168_006F3B70(); virtual void vfn_0x16c_006F3B70();
-	virtual void vfn_0x170_006F3B70(); virtual void vfn_0x174_006F3B70(); virtual void vfn_0x178_006F3B70();
-	virtual unsigned char *RefUint8();   // +0x17c
-	virtual void vfn_0x180_006F3B70(); virtual void vfn_0x184_006F3B70(); virtual void vfn_0x188_006F3B70(); virtual void vfn_0x18c_006F3B70(); virtual void vfn_0x190_006F3B70(); virtual void vfn_0x194_006F3B70();
-	virtual void vfn_0x198_006F3B70(); virtual void vfn_0x19c_006F3B70(); virtual void vfn_0x1a0_006F3B70(); virtual void vfn_0x1a4_006F3B70(); virtual void vfn_0x1a8_006F3B70(); virtual void vfn_0x1ac_006F3B70();
-	virtual void vfn_0x1b0_006F3B70(); virtual void vfn_0x1b4_006F3B70(); virtual void vfn_0x1b8_006F3B70();
-	virtual float *RefFloat32();   // +0x1bc
 };
 struct cISCProperty_006F3B70
 {
@@ -202,7 +176,7 @@ void cSC4PropDeveloper_006F3B70::HandleInsertOccupant(cISC4Occupant_006F3B70 *oc
 		property = properties->GetProperty(0xa751675);
 		if (property)
 		{
-			unsigned startDate = *property->GetPropertyValue()->AsUint32();
+			unsigned startDate = property->GetPropertyValue()->AsUint32();
 			unsigned char duration = 0;
 			unsigned char offset = 0;
 			unsigned long interval = 1;

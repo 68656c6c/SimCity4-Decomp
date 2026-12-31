@@ -1,0 +1,19 @@
+# COMDATs of src/game/cSC43DRender/SUB12301402_007C86D0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3dc90fdb .rdata$00ABAB28
+S __real@c024000000000000 .rdata$00ABAB30
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R __real@4b400000
+R __real@3f000000
+R ??$min@M@_STL@@YAABMABM0@Z
+R ??$__copy@PBUtCurveValue_007C86D0@@PAU1@H@_STL@@YAPAUtCurveValue_007C86D0@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z
+R __real@3f800000
+R __real@00000000
+R __real@4f800000
+R ?_M_insert_overflow@?$vector@UcS3DVector2_007C86D0@@V?$allocator@UcS3DVector2_007C86D0@@@_STL@@@_STL@@IAEXPAUcS3DVector2_007C86D0@@ABU3@ABU__false_type@2@I_N@Z
+R __real@3f19999a
+R __real@44200000
+R __real@41200000
+R __real@4024000000000000
+N __real@4b400000 __real@4b400000$00ABAA28

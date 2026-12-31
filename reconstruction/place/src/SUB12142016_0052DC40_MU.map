@@ -6,7 +6,6 @@ S ??_C@_0BD@ENOKHAEF@get_current_target?$AA@ .rdata$00A98024
 S ??_C@_0BD@DJAJJGAF@activate_situation?$AA@ .rdata$00A98038
 S ??_C@_0BC@KGHICOOK@get_success_count?$AA@ .rdata$00A9804C
 S ??_C@_06FGHBLKF@sitmgr?$AA@ .rdata$00A98060
-R ??1cRZString@@QAE@XZ
 R ?_M_insert_overflow@?$vector@UARC_0052DC40@@V?$allocator@UARC_0052DC40@@@_STL@@@_STL@@IAEXPAUARC_0052DC40@@ABU3@ABU__false_type@2@I_N@Z
 R ??_C@_0BG@CHEFBABP@num_targets_remaining?$AA@
 R ??_C@_0BB@MPOOHFNP@cur_target_index?$AA@

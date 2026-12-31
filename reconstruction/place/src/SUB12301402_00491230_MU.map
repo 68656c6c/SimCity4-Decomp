@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4ModelMaker/SUB12301402_00491230_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??$QueryFor_00491230@VcISC4PropOccupant_00491230@@@@YA?AV?$cRZAutoRefCount@VcISC4PropOccupant_00491230@@@@PAVcIGZUnknown@@IPAVcISC4PropOccupant_00491230@@@Z
+R ??$QueryFor_00491230@VcISC4FloraOccupant_00491230@@@@YA?AV?$cRZAutoRefCount@VcISC4FloraOccupant_00491230@@@@PAVcIGZUnknown@@IPAVcISC4FloraOccupant_00491230@@@Z
+R ??0?$vector@UcS3DVector3_00491230@@V?$allocator@UcS3DVector3_00491230@@@_STL@@@_STL@@QAE@I@Z
+R ??0?$vector@UcS3DVector2_00491230@@V?$allocator@UcS3DVector2_00491230@@@_STL@@@_STL@@QAE@I@Z
+R __real@bff921fb60000000

@@ -1,35 +1,63 @@
-//@@block 005D3250
-struct N328d { int c0; N328d *parent, *left, *right; };
-struct I328d { virtual void v0(); virtual void v1(); virtual void Rel(); };
-struct M328d {
-  N328d *head; unsigned count;
-  void Erase_005D2FE0(N328d *n);
-  void clear() {
-    if (count != 0) {
-      Erase_005D2FE0(head->parent);
-      head->left = head;
-      head->parent = 0;
-      head->right = head;
-      count = 0;
-    }
-  }
-};
-struct Z328d {
-  char pad_0xad[0xc]; char f0c; char pad_0xad1[3]; M328d m10; int pad2; M328d m1c; int pad3; int f28, f2c; char f30, f31; char pad_0xad4[2]; I328d *f34;
-  void F();
-};
-#pragma code_seg(".text$005D3250")
-void Z328d::F()
+#include <map>
+#include <set>
+
+class cIReference_005D3250
 {
-  f0c = 0;
-  m10.clear();
-  m1c.clear();
-  *(volatile int*)&f28 = 0; *(volatile int*)&f2c = 0; *(volatile char*)&f30 = 0; *(volatile char*)&f31 = 0;
-  I328d *p = *(I328d *volatile *)&f34;
-  if (p) { f34 = 0; p->Rel(); }
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void Release();
+};
+
+struct sReference_005D3250
+{
+	cIReference_005D3250 *object;
+
+	void Reset()
+	{
+		cIReference_005D3250 *old = object;
+		if (old)
+		{
+			object = 0;
+			old->Release();
+		}
+	}
+};
+
+struct tValue_005D3250
+{
+	int field_0x00, field_0x04;
+	std::set<int> ids;
+};
+
+typedef std::map<int, tValue_005D3250> tValueMap_005D3250;
+
+class cOwner_005D3250
+{
+public:
+	void Reset();
+
+private:
+	char pad_0x00[0xc];
+	bool field_0x0c;
+	tValueMap_005D3250 first;      // +0x10
+	tValueMap_005D3250 second;     // +0x1c
+	int field_0x28, field_0x2c;
+	bool field_0x30, field_0x31;
+	sReference_005D3250 reference;   // +0x34
+};
+
+#pragma code_seg(".text$005D3250")
+void cOwner_005D3250::Reset()
+{
+	field_0x0c = false;
+	first.clear();
+	second.clear();
+	field_0x28 = 0;
+	field_0x2c = 0;
+	field_0x30 = false;
+	field_0x31 = false;
+	reference.Reset();
 }
 #pragma code_seg()
-
-
-
-
+// submitted: 68656c6c; model claude-opus-5-6

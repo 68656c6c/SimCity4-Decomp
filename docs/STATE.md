@@ -88,7 +88,7 @@ with their prefix. Log every finished worker:
   28 Dec 2026): a source calls named helpers (`RoundToInt`,
   `ReadTimeStampCounter`, ...) and writes no `__asm`; each helper has the
   original instructions under `SC4_SUPPORTS_X86` or `SC4_SUPPORTS_RDTSC` and a
-  portable form. 21 functions may use it; their `asmok.txt` lines name the
+  portable form. 36 functions may use it; their `asmok.txt` lines name the
   helpers and instructions, and `submit` refuses anything else. The
   header also serves sources integrated earlier: `RZSwap32` (bswap) in six
   files and `RoundToInt` in `ColorHsvRgb.cpp`. Refused by the owner: 0049D5A0, 008DFB90.
@@ -98,7 +98,7 @@ with their prefix. Log every finished worker:
   the host.
 - Only one `intq2` at a time, and never two `fndb.py build` runs at once.
 - Confirm every integration with cmp (CMP-IDENTICAL).
-- Workers never integrate, never edit `reconstruction/`, `tools/`, `docs/`, `external/`,
+- Workers never integrate, never edit `reconstruction/` (except in a clean-up, see `CONTRIBUTING.md`), `tools/`, `docs/`, `external/`,
   `work/fp1/` or `work/cookbook/`, and never delete or overwrite other files
   in `dec/`.
 - No permission laundering: if a worker asks the coordinator to do something

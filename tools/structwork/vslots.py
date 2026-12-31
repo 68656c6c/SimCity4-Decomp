@@ -325,7 +325,8 @@ class Program:
 
     def of(self, name, text, count, notes, want):
         """vtables that a class, or the classes that implement it, have: named in its text, by the class tables, by the functions that its comments
-        name, and else those with as many slots that pop the same. One that says something else about most functions belongs to something else."""
+        name, and else those with as many slots that pop the same, a guess. One that says something else about most functions belongs to something else.
+        (vtables, guessed?)"""
         by = collections.Counter(t for va in notes for t in self.uses.get(va, ()))
         said = {int(a, 16) for t in TABLE.findall(text) for a in ADDRESS.findall(t)}
         stem = re.sub(r'^cIGZ', 'c[GR]Z', re.sub(r'^cISC4', 'cSC4', name))
@@ -336,11 +337,13 @@ class Program:
             share, n, _ = self.fit(t, want)
             if n < 3 or share >= 0.7:
                 out.append(t)
-        if not out and self.exe and count > 9:
+        guess = not out
+        if guess and self.exe and count > 9:
+            count = max([count] + [i + 1 for i in self.faces.get(name, ())])      # a declaration may stop before the last slot of the interface
             rank = {t: self.fit(t, want) for t, (n, _, _) in self.tables.items() if count <= n < count + 3}
             rank = {t: s for t, (s, n, k) in rank.items() if s >= 0.85 and n > 7 and k > 2}
             out = sorted(t for t, s in rank.items() if s == max(rank.values()))[:5]
-        return out[:12]
+        return out[:12], guess
 
 
 def judge(view, src, name, prog):
@@ -357,7 +360,7 @@ def judge(view, src, name, prog):
         src.raw[src.types[name][2]:src.types[name][3]].split('{', 1)[1].split('\n')[0]
     want = {i: view.pops(table[i]) for i in range(len(table)) if table[i]}
     why, notes = [], {int(x, 16) for i in own if table[i] for x in ADDRESS.findall(table[i].note.split(';')[0])}
-    fit = prog.of(short, head, len(table), notes, want)
+    fit, guess = prog.of(short, head, len(table), notes, want)
     sig = {i: (cxx.bare(table[i].name), tuple(map(kind, table[i].args))) for i in range(len(table)) if table[i]}
     known = [prog.faces[short]] if short in prog.faces else []
     known += [prog.names[t] for t in fit if t in prog.names]
@@ -398,7 +401,8 @@ def judge(view, src, name, prog):
                 break
         got = {p for p in (prog.pops(a) for a in here) if p is not None}
         empty = re.fullmatch(r'void \w+\(\)(?: const)?(?: = 0)?|.*\b(?:Slot|vfn|Unk|Unknown|Unused|v)_?(?:0x)?[0-9A-Fa-f]+\w*\(\).*', v.raw) and re.search(r'\d', v.name)
-        if want[i] is None or not got or len(got) > 1 or empty and not want[i]:      # (a place holder says nothing about arguments)
+        doubt = guess and got != {want[i]} and sig[i] in full                  # a guessed vtable against the class tables: it is another class
+        if want[i] is None or not got or len(got) > 1 or empty and not want[i] or doubt:      # (a place holder says nothing about arguments)
             blind.append(i)
         else:
             done += 1

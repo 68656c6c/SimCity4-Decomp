@@ -1,5 +1,6 @@
 #include <hash_map>
 #include <vector>
+#include "cIGZVariant.h"
 
 struct tCurvePoint_00512940 {
     float x, y;
@@ -37,14 +38,6 @@ struct tSpawnRecord_00512940 {
 
 #define V1_00512940(n) virtual void vfn_##n();
 #define V8_00512940(n) V1_00512940(n##0) V1_00512940(n##1) V1_00512940(n##2) V1_00512940(n##3) V1_00512940(n##4) V1_00512940(n##5) V1_00512940(n##6) V1_00512940(n##7)
-
-class cIGZVariant
-{
-public:
-    V8_00512940(a) V8_00512940(b) V8_00512940(c) V8_00512940(d) V8_00512940(e) V8_00512940(f) V8_00512940(g) V8_00512940(h) V8_00512940(i) V8_00512940(j) V8_00512940(k) V8_00512940(l) V8_00512940(m)   // 104 slots
-    V1_00512940(n0) V1_00512940(n1) V1_00512940(n2) V1_00512940(n3) V1_00512940(n4) V1_00512940(n5) V1_00512940(n6)
-    virtual const float *RefFloat32();                                    // +0x1bc
-};
 
 class cISCProperty_00512940
 {

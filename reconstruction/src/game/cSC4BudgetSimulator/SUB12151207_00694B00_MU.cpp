@@ -2,18 +2,11 @@
 #include <set>
 #include <list>
 #include <string>
+#include "cRZString.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-struct __declspec(novtable) cIGZString { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
-class cRZString : public cIGZString, public std::string {
-public:
-    cRZString() : refCount(0) {}
-    virtual ~cRZString() {}
-    cRZString& operator=(const cRZString& s) { std::string::operator=(s); return *this; }
-    unsigned refCount;
-};
 class cSLString_00694B00 : public cRZString {
 public:
     cSLString_00694B00(unsigned group, unsigned instance, int flag);

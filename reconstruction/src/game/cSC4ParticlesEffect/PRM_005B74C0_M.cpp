@@ -1,37 +1,93 @@
-typedef unsigned u32;
-struct Sa79_005B74C0 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual int Create(u32 clsid, u32 iid, void *out); };
-Sa79_005B74C0 *__cdecl GetSrv79_008793EC();
-struct Lk79_005B74C0 { void Cleanup(); };
-struct Ld79_005B74C0 { virtual void l0(); virtual void l1(); virtual void l2(); virtual void l3(); virtual void l4(); virtual bool Load(int a, Lk79_005B74C0 **out); };
-struct Ho79_005B74C0 { Ld79_005B74C0 *p; ~Ho79_005B74C0(); };
-struct Ps79_005B74C0 { char pad_0xad[0x68]; int f68; Lk79_005B74C0 *f6c; void SetTex(int a); };
-#pragma code_seg(".text$005B74C0")
-void Ps79_005B74C0::SetTex(int a)
+class cTexture_005B74C0
 {
-    f68 = 0;
-    Ho79_005B74C0 h;
-    h.p = 0;
-    Sa79_005B74C0 *s = GetSrv79_008793EC();
-    if (s != 0)
-    {
-        s->Create(0x1ac0e11a, 0xfac0e219, &h);
-    }
-    Ld79_005B74C0 *t;
-    Ld79_005B74C0 * c_226 = *(Ld79_005B74C0 * volatile*)&h.p;
-    if ((t = c_226) != 0)
-    {
-        Lk79_005B74C0 **pp = &f6c;
-        Lk79_005B74C0 *old = f6c;
-        if (old)
-        {
-            *pp = 0;
-            old->Cleanup();
-        }
-        Ld79_005B74C0 * c_227 = t;
-        if (c_227->Load(a, pp))
-        {
-            f68 = **(int **)f6c;
-        }
-    }
+public:
+	void Cleanup();
+
+	int *id;
+};
+
+class cITextureLoader_005B74C0
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual bool Load(int name, cTexture_005B74C0 **texture);   // +0x14
+};
+
+class cIServiceManager_005B74C0
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual int Create(unsigned int classId, unsigned int interfaceId, void **object);   // +0x14
+};
+
+cIServiceManager_005B74C0 *GetServiceManager_005B74C0();   // 0x008793EC
+
+class cLoaderPtr_005B74C0
+{
+public:
+	cLoaderPtr_005B74C0() : object(0) {}
+	~cLoaderPtr_005B74C0();
+
+	void **AsOut() { return (void **)&object; }
+	operator bool() const { return object != 0; }
+	cITextureLoader_005B74C0 *operator->() const { return object; }
+
+private:
+	cITextureLoader_005B74C0 *object;
+};
+
+class cTexturePtr_005B74C0
+{
+public:
+	cTexture_005B74C0 **AsOut()
+	{
+		cTexture_005B74C0 *old = object;
+		if (old)
+		{
+			object = 0;
+			old->Cleanup();
+		}
+		return &object;
+	}
+
+	cTexture_005B74C0 *operator->() const { return object; }
+
+private:
+	cTexture_005B74C0 *object;
+};
+
+class cSC4ParticlesEffect_005B74C0
+{
+public:
+	void SetTexture(int name);
+
+private:
+	char pad_0x00[0x68];
+	int textureId;            // +0x68
+	cTexturePtr_005B74C0 texture;    // +0x6c
+};
+
+#pragma code_seg(".text$005B74C0")
+void cSC4ParticlesEffect_005B74C0::SetTexture(int name)
+{
+	textureId = 0;
+	cLoaderPtr_005B74C0 loader;
+	cIServiceManager_005B74C0 *manager = GetServiceManager_005B74C0();
+	if (manager)
+		manager->Create(0x1ac0e11a, 0xfac0e219, loader.AsOut());
+	if (loader)
+	{
+		if (loader->Load(name, texture.AsOut()))
+			textureId = *texture->id;
+	}
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

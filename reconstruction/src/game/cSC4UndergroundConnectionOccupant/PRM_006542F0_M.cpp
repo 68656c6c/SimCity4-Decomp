@@ -1,29 +1,127 @@
-struct G87_Mgr_006542F0 { virtual void v0_006542F0(); virtual void v1_006542F0(); virtual void v2_006542F0(); virtual void v3_006542F0(); virtual void v4_006542F0(); virtual void v5_006542F0(); virtual void v6_006542F0(); virtual void v7_006542F0(); virtual void v8_006542F0(); virtual void v9_006542F0(); virtual void v10_006542F0(); virtual void v11_006542F0(); virtual void v12_006542F0(); virtual void v13_006542F0(); virtual void v14_006542F0(); virtual void v15_006542F0(); virtual void v16_006542F0(); virtual void v17_006542F0(); virtual void v18_006542F0(); virtual void v19_006542F0(); virtual void v20_006542F0(); virtual void v21_006542F0(); virtual void v22_006542F0(); virtual void v23_006542F0(); virtual void v24_006542F0(); virtual void v25_006542F0(); virtual void v26_006542F0(); virtual void v27_006542F0(); virtual void v28_006542F0(); virtual void v29_006542F0(); virtual void v30_006542F0(); virtual void Notify_006542F0(void *p, int k); };
-extern G87_Mgr_006542F0 *DAT_00b43dd0;
-struct G87_O_006542F0 {
-	virtual void w0_006542F0(); virtual void w1_006542F0(); virtual void w2_006542F0(); virtual void w3_006542F0(); virtual void w4_006542F0(); virtual void w5_006542F0(); virtual void w6_006542F0(); virtual void w7_006542F0(); virtual void w8_006542F0(); virtual void w9_006542F0(); virtual void w10_006542F0(); virtual void w11_006542F0(); virtual void w12_006542F0(); virtual void w13_006542F0(); virtual void w14_006542F0(); virtual void w15_006542F0(); virtual void w16_006542F0(); virtual void w17_006542F0(); virtual void w18_006542F0(); virtual void w19_006542F0(); virtual void w20_006542F0(); virtual void w21_006542F0(); virtual void w22_006542F0(); virtual void w23_006542F0(); virtual void w24_006542F0(); virtual void w25_006542F0(); virtual void w26_006542F0(); virtual void w27_006542F0(); virtual void w28_006542F0(); virtual void w29_006542F0(); virtual void w30_006542F0(); virtual void w31_006542F0(); virtual void w32_006542F0(); virtual void w33_006542F0(); virtual void w34_006542F0(); virtual void w35_006542F0(); virtual void w36_006542F0(); virtual void w37_006542F0(); virtual void w38_006542F0(); virtual void w39_006542F0(); virtual void w40_006542F0(); virtual void w41_006542F0(); virtual void Get_006542F0(void *a, void *b);
-	char pad_0xad1[0x2b];
-	unsigned char fl;
-	char pad_0xad2[0xc];
-	int *vb;
-	char pad_0x40[0x17c - 0x40];
-	char flag; char pad_0xad4[3]; char d180[12]; char d18c[12];
-	void Model_006542F0();
-};
-#pragma code_seg(".text$006542F0")
-void G87_O_006542F0::Model_006542F0()
+class cIModelOwner_006542F0
 {
-    if (!flag)
-    {
-        flag = 1;
-        Get_006542F0(d180, d18c);
-        if (fl & 2)
-        {
-            char *q = (char *)this + (*(int * volatile*)&vb)[1] + 0x3c;
-            char * c_46 = q;
-            char * c_9 = c_46;
-            DAT_00b43dd0->Notify_006542F0(c_9, 3);
-        }
-    }
+public:
+	virtual void OwnerMethod();
+
+private:
+	int unknown;
+};
+
+class cIModelManager_006542F0
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual void vfn_0x20();
+	virtual void vfn_0x24();
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual void vfn_0x34();
+	virtual void vfn_0x38();
+	virtual void vfn_0x3c();
+	virtual void vfn_0x40();
+	virtual void vfn_0x44();
+	virtual void vfn_0x48();
+	virtual void vfn_0x4c();
+	virtual void vfn_0x50();
+	virtual void vfn_0x54();
+	virtual void vfn_0x58();
+	virtual void vfn_0x5c();
+	virtual void vfn_0x60();
+	virtual void vfn_0x64();
+	virtual void vfn_0x68();
+	virtual void vfn_0x6c();
+	virtual void vfn_0x70();
+	virtual void vfn_0x74();
+	virtual void vfn_0x78();
+	virtual void Notify(cIModelOwner_006542F0 *owner, int event);   // +0x7c
+};
+
+extern cIModelManager_006542F0 *gModelManager_006542F0;   // 0x00B43DD0
+
+class cOccupantBase_006542F0
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual void vfn_0x20();
+	virtual void vfn_0x24();
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual void vfn_0x34();
+	virtual void vfn_0x38();
+	virtual void vfn_0x3c();
+	virtual void vfn_0x40();
+	virtual void vfn_0x44();
+	virtual void vfn_0x48();
+	virtual void vfn_0x4c();
+	virtual void vfn_0x50();
+	virtual void vfn_0x54();
+	virtual void vfn_0x58();
+	virtual void vfn_0x5c();
+	virtual void vfn_0x60();
+	virtual void vfn_0x64();
+	virtual void vfn_0x68();
+	virtual void vfn_0x6c();
+	virtual void vfn_0x70();
+	virtual void vfn_0x74();
+	virtual void vfn_0x78();
+	virtual void vfn_0x7c();
+	virtual void vfn_0x80();
+	virtual void vfn_0x84();
+	virtual void vfn_0x88();
+	virtual void vfn_0x8c();
+	virtual void vfn_0x90();
+	virtual void vfn_0x94();
+	virtual void vfn_0x98();
+	virtual void vfn_0x9c();
+	virtual void vfn_0xa0();
+	virtual void vfn_0xa4();
+	virtual void GetBounds(char *minimum, char *maximum);   // +0xa8
+
+protected:
+	char pad_0x04[0x2b];
+	unsigned char flags;   // +0x2f
+	char pad_0x30[0x0c];
+};
+
+class cOccupant_006542F0 : public cOccupantBase_006542F0, public virtual cIModelOwner_006542F0
+{
+public:
+	void CreateModel();
+
+private:
+	char pad_0x40[0x13c];
+	bool modelCreated;    // +0x17c
+	char pad_0x17d[3];
+	char minimum[12];     // +0x180
+	char maximum[12];     // +0x18c
+};
+
+#pragma code_seg(".text$006542F0")
+void cOccupant_006542F0::CreateModel()
+{
+	if (!modelCreated)
+	{
+		modelCreated = true;
+		GetBounds(minimum, maximum);
+		if (flags & 2)
+			gModelManager_006542F0->Notify(this, 3);
+	}
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

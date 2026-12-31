@@ -1,25 +1,65 @@
-//@@block 0060AA50
-struct R309_0060AA50 { virtual void s0_0060AA50(); virtual void s1(); virtual void s2(); virtual void s3_0060AA50(); virtual void s4_0060AA50(); virtual void s5_0060AA50(); };
-struct B309_0060AA50 { void Base(); };
-void __cdecl Del_005E5620_0060AA50(void*);
-extern char PTR_00aa75dc_0060AA50;
-extern char PTR_00aa75c8_0060AA50;
-struct S309_0060AA50 { void* v[0x40]; S309_0060AA50* D(unsigned char f); };
-#pragma code_seg(".text$0060AA50")
-S309_0060AA50* S309_0060AA50::D(unsigned char f)
+// @place 0060AA50 ??_G?$tObject_0060AA50@$0A@@@QAEPAXI@Z
+class cIUnknown_0060AA50
 {
-	*(volatile int*)this = (int)&PTR_00aa75dc_0060AA50;
-	*(volatile int*)((char*)this + 4) = (int)&PTR_00aa75c8_0060AA50;
-	R309_0060AA50 *r4 = *(R309_0060AA50 * volatile *)&v[4];
-	if (r4) r4->s2();
-	if (v[3]) ((R309_0060AA50*)v[3])->s2();
-	((B309_0060AA50*)&v[1])->Base();
-	if (f & 1) Del_005E5620_0060AA50(this);
-	return this;
-}
-#pragma code_seg()
+public:
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
+};
 
+struct tAutoPtr_0060AA50
+{
+	tAutoPtr_0060AA50() : object(0) {}
+	~tAutoPtr_0060AA50() { if (object) object->Release(); }
+	tAutoPtr_0060AA50 &operator=(cIUnknown_0060AA50 *other)
+	{
+		cIUnknown_0060AA50 *old = object;
+		if (other != old)
+		{
+			if (other)
+				other->AddRef();
+			object = other;
+			if (old)
+				old->Release();
+		}
+		return *this;
+	}
+	cIUnknown_0060AA50 *object;
+};
 
+// reference counting base, 8 bytes
+class cRZUnknown_0060AA50
+{
+public:
+	cRZUnknown_0060AA50();
+	~cRZUnknown_0060AA50();
+	virtual void UnknownMethod();
 
+private:
+	int refCount;
+};
 
+class __declspec(novtable) cInterfaceA_0060AA50
+{
+public:
+	virtual void MethodA();
+};
 
+template <int N> class tObject_0060AA50 : public cInterfaceA_0060AA50, public cRZUnknown_0060AA50
+{
+public:
+	tObject_0060AA50() {}
+	~tObject_0060AA50() {}
+	void DeleteSelf() { delete this; }   // our helper, not in the original: the destructor is in no vtable, so only a delete makes the compiler generate this function
+	static void operator delete(void *object);   // 0x005E5620
+	virtual void MethodA();
+	virtual void UnknownMethod();
+
+private:
+	tAutoPtr_0060AA50 first;    // +0x0c
+	tAutoPtr_0060AA50 second;   // +0x10
+};
+
+// the function is the scalar deleting destructor, which the compiler generates
+template class tObject_0060AA50<0>;
+// submitted: 68656c6c; model claude-opus-5-6

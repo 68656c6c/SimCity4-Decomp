@@ -1,36 +1,16 @@
-struct G95K_004A3470 { int a, b, c; };
-struct G95P_004A3470 { unsigned long key; G95K_004A3470 v; };
-struct G95N_004A3470 { G95N_004A3470 *next; G95P_004A3470 val; };
-struct G95H_004A3470 {
-    int pad; G95N_004A3470 **b0, **e0;
-    G95P_004A3470 *Ins(G95P_004A3470 *p);
-    G95K_004A3470 *Idx(const unsigned long *k);
-};
-#pragma code_seg(".text$004A3470")
-G95K_004A3470 *G95H_004A3470::Idx(const unsigned long *k)
+// @place 004A3470 ??A?$hash_map@KUtValue_004A3470@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUtValue_004A3470@@@_STL@@@3@@_STL@@QAEAAUtValue_004A3470@@ABK@Z
+// STLport's hash_map<>::operator[](), instantiated from the library headers.
+#include <hash_map>
+
+struct tValue_004A3470
 {
-    int long key = *k;
-    G95N_004A3470 *n = (*(G95N_004A3470 ** volatile *)&b0)[key % (unsigned)(e0 - b0)];
-    for (; n; n = n->next)
-    {
-        if (n->val.key == key)
-        {
-            break;
-        }
-    }
-    G95N_004A3470 * c_13 = n;
-    if (!c_13)
-    {
-        G95P_004A3470 p;
-        p.key = key;
-        p.v.a = 0;
-        p.v.b = 0;
-        p.v.c = 0;
-        return &Ins(&p)->v;
-    }
-    else
-    {
-        return &c_13->val.v;
-    }
-}
-#pragma code_seg()
+	tValue_004A3470() : field_0x00(0), field_0x04(0), field_0x08(0) {}
+	tValue_004A3470(const tValue_004A3470 &other) : field_0x00(other.field_0x00), field_0x04(other.field_0x04), field_0x08(other.field_0x08) {}
+
+	int field_0x00, field_0x04, field_0x08;
+};
+
+typedef std::hash_map<unsigned long, tValue_004A3470> tValueMap_004A3470;
+
+template tValue_004A3470 &tValueMap_004A3470::operator[](const unsigned long &);
+// submitted: 68656c6c; model claude-opus-5-6

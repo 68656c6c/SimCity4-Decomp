@@ -8,201 +8,10 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-#include "cIGZString.h"
-
+#include "cIGZVariant.h"
+#include "cRZString.h"
 
 // cGZPersistDBSerialRecord_0097621F Get/SetFieldVariant_0097621F (stream type ids differ from cIGZVariant::Type)
-
-
-
-class cIGZVariant : public cIGZUnknown
-{
-public:
-
-	static const uint16_t TypeArray = 0x8000;
-
-	enum Type
-	{
-		Empty = 0x0000,
-		Bool = 0x0001,
-		Uint8 = 0x0002,
-		Sint8 = 0x0003,
-		Uint16 = 0x0004,
-		Sint16 = 0x0005,
-		Uint32 = 0x0006,
-		Sint32 = 0x0007,
-		Uint64 = 0x0008,
-		Sint64 = 0x0009,
-		Float32 = 0x000a,
-		Float64 = 0x000b,
-		Char = 0x000c,
-		RZUnicodeChar = 0x000d,
-		RZChar = 0x000e,
-		VoidPtr = 0x000f,
-		IGZUnknown = 0x0010,
-		VoidArray = TypeArray,
-		BoolArray = TypeArray | Bool,
-		Uint8Array = TypeArray | Uint8,
-		Sint8Array = TypeArray | Sint8,
-		Uint16Array = TypeArray | Uint16,
-		Sint16Array = TypeArray | Sint16,
-		Uint32Array = TypeArray | Uint32,
-		Sint32Array = TypeArray | Sint32,
-		Uint64Array = TypeArray | Uint64,
-		Sint64Array = TypeArray | Sint64,
-		Float32Array = TypeArray | Float32,
-		Float64Array = TypeArray | Float64,
-		CharArray = TypeArray | Char,
-		RZUnicodeCharArray = TypeArray | RZUnicodeChar,
-		RZCharArray = TypeArray | RZChar,
-		VoidPtrArray = TypeArray | VoidPtr,
-	};
-
-	virtual uint16_t GetType_0097621F() const = 0;
-	virtual uint32_t GetCount() const = 0;
-	virtual bool Erase() = 0;
-	virtual bool CopyFrom_0097621F(cIGZVariant const& value) = 0;
-	virtual bool CreateCopy_0097621F(cIGZVariant** value) const = 0;
-	virtual bool CanGetVal_0097621F() const = 0;
-
-	virtual bool GetValBool_0097621F(bool& value) const = 0;
-	virtual bool GetValBool_0097621F() const = 0;
-	virtual void SetValBool(bool value) = 0;
-
-	virtual bool GetValUint8_0097621F(uint8_t& value) const = 0;
-	virtual uint8_t GetValUint8_0097621F() const = 0;
-	virtual void SetValUint8(uint8_t value) = 0;
-
-	virtual bool GetValSint8_0097621F(int8_t& value) const = 0;
-	virtual int8_t GetValSint8_0097621F() const = 0;
-	virtual void SetValSint8_0097621F(int8_t value) = 0;
-
-	virtual bool GetValUint16_0097621F(uint16_t& value) const = 0;
-	virtual uint16_t GetValUint16_0097621F() const = 0;
-	virtual void SetValUint16_0097621F(uint16_t value) = 0;
-
-	virtual bool GetValSint16_0097621F(int16_t& value) const = 0;
-	virtual int16_t GetValSint16_0097621F() const = 0;
-	virtual void SetValSint16_0097621F(int16_t value) = 0;
-
-	virtual bool GetValUint32_0097621F(uint32_t& value) const = 0;
-	virtual uint32_t GetValUint32_0097621F() const = 0;
-	virtual void SetValUint32(uint32_t value) = 0;
-
-	virtual bool GetValSint32_0097621F(int32_t& value) const = 0;
-	virtual int32_t GetValSint32_0097621F() const = 0;
-	virtual void SetValSint32(int32_t value) = 0;
-
-	virtual bool GetValUint64_0097621F(uint64_t& value) const = 0;
-	virtual uint64_t GetValUint64_0097621F() const = 0;
-	virtual void SetValUint64(uint64_t value) = 0;
-
-	virtual bool GetValSint64_0097621F(int64_t& value) const = 0;
-	virtual int64_t GetValSint64_0097621F() const = 0;
-	virtual void SetValSint64(int64_t value) = 0;
-
-	virtual bool GetValFloat32_0097621F(float& value) const = 0;
-	virtual float GetValFloat32_0097621F() const = 0;
-	virtual void SetValFloat32(float vlaue) = 0;
-
-	virtual bool GetValFloat64_0097621F(double& value) const = 0;
-	virtual double GetValFloat64_0097621F() const = 0;
-	virtual void SetValFloat64(double value) = 0;
-
-	virtual bool GetValChar_0097621F(char& value) const = 0;
-	virtual char GetValChar_0097621F() const = 0;
-	virtual void SetValChar_0097621F(char value) = 0;
-
-	virtual bool GetValRZUnicodeChar_0097621F(uint16_t& value) const = 0;
-	virtual uint16_t GetValRZUnicodeChar_0097621F() const = 0;
-	virtual void SetValRZUnicodeChar_0097621F(uint16_t value) = 0;
-
-	virtual bool GetValRZChar_0097621F(char& value) const = 0;
-	virtual char GetValRZChar_0097621F() const = 0;
-	virtual void SetValRZChar_0097621F(char value) = 0;
-
-	virtual bool GetValVoidPtr_0097621F(void** value) const = 0;
-	virtual void* GetValVoidPtr_0097621F() const = 0;
-	virtual void SetValVoidPtr_0097621F(void* value) = 0;
-
-	virtual bool CreateValString_0097621F(cIGZString** value) const = 0;
-	virtual bool GetValString_0097621F(cIGZString& value) const = 0;
-	virtual void SetValString_0097621F(cIGZString const& value) = 0;
-
-	virtual bool GetValVoid_0097621F(void* value, uint32_t& length) const = 0;
-	virtual void SetValVoid_0097621F(void* value, uint32_t length) = 0;
-
-	virtual bool GetValUnknown_0097621F(cIGZUnknown** outValue) = 0;
-	virtual cIGZUnknown* GetValUnknown_0097621F() = 0;
-	virtual void SetValUnknown_0097621F(cIGZUnknown* value) = 0;
-
-	virtual bool& AsBool_0097621F() = 0;
-	virtual bool AsBool_0097621F() const = 0;
-	virtual uint8_t& AsUint8_0097621F() = 0;
-	virtual uint8_t AsUint8_0097621F() const = 0;
-	virtual int8_t& AsSint8_0097621F() = 0;
-	virtual int8_t AsSint8_0097621F() const = 0;
-	virtual uint16_t& AsUint16_0097621F() = 0;
-	virtual uint16_t AsUint16_0097621F() const = 0;
-	virtual int16_t& AsSint16_0097621F() = 0;
-	virtual int16_t AsSint16_0097621F() const = 0;
-	virtual uint32_t& AsUint32_0097621F() = 0;
-	virtual uint32_t AsUint32_0097621F() const = 0;
-	virtual int32_t& AsSint32_0097621F() = 0;
-	virtual int32_t AsSint32_0097621F() const = 0;
-	virtual uint64_t& AsUint64_0097621F() = 0;
-	virtual uint64_t AsUint64_0097621F() const = 0;
-	virtual int64_t& AsSint64_0097621F() = 0;
-	virtual int64_t AsSint64_0097621F() const = 0;
-	virtual float& AsFloat32_0097621F() = 0;
-	virtual float AsFloat32_0097621F() const = 0;
-	virtual double& AsFloat64_0097621F() = 0;
-	virtual double AsFloat64_0097621F() const = 0;
-	virtual char& AsChar_0097621F() = 0;
-	virtual char AsChar_0097621F() const = 0;
-	virtual uint16_t& AsRZUnicodeChar_0097621F() = 0;
-	virtual uint16_t AsRZUnicodeChar_0097621F() const = 0;
-	virtual char& AsRZChar_0097621F() = 0;
-	virtual char AsRZChar_0097621F() const = 0;
-	virtual void*& AsVoidPtr_0097621F() = 0;
-	virtual void* AsVoidPtr_0097621F() const = 0;
-
-	virtual bool* RefBool_0097621F() const = 0;
-	virtual void RefBool_0097621F(bool* value, uint32_t length) = 0;
-	virtual uint8_t* RefUint8_0097621F() const = 0;
-	virtual void RefUint8_0097621F(uint8_t* value, uint32_t length) = 0;
-	virtual int8_t* RefSint8_0097621F() const = 0;
-	virtual void RefSint8_0097621F(int8_t* value, uint32_t length) = 0;
-	virtual uint16_t* RefUint16_0097621F() const = 0;
-	virtual void RefUint16_0097621F(uint16_t* value, uint32_t length) = 0;
-	virtual int16_t* RefSint16_0097621F() const = 0;
-	virtual void RefSint16_0097621F(int16_t* value, uint32_t length) = 0;
-	virtual uint32_t* RefUint32_0097621F() const = 0;
-	virtual void RefUint32_0097621F(uint32_t* value, uint32_t length) = 0;
-	virtual int32_t* RefSint32_0097621F() const = 0;
-	virtual void RefSint32_0097621F(int32_t* value, uint32_t length) = 0;
-	virtual uint64_t* RefUint64_0097621F() const = 0;
-	virtual void RefUint64_0097621F(uint64_t* value, uint32_t length) = 0;
-	virtual int64_t* RefSint64_0097621F() const = 0;
-	virtual void RefSint64_0097621F(int64_t* value, uint32_t length) = 0;
-	virtual float* RefFloat32_0097621F() const = 0;
-	virtual void RefFloat32_0097621F(float* value, uint32_t length) = 0;
-	virtual double* RefFloat64_0097621F() const = 0;
-	virtual void RefFloat64_0097621F(double* value, uint32_t length) = 0;
-	virtual char* RefChar_0097621F() const = 0;
-	virtual void RefChar_0097621F(char* value, uint32_t length) = 0;
-	virtual uint16_t* RefRZUnicodeChar_0097621F() const = 0;
-	virtual void RefRZUnicodeChar_0097621F(uint16_t* value, uint32_t length) = 0;
-	virtual char* RefRZChar() const = 0;
-	virtual void RefRZChar(char* value, uint32_t length) = 0;
-	virtual void** RefVoidPtr_0097621F() const = 0;
-	virtual void RefVoidPtr_0097621F(void** value, uint32_t length) = 0;
-	virtual void* RefVoid() const = 0;
-	virtual void RefVoid(void* value, uint32_t length) = 0;
-	virtual cIGZUnknown* RefIGZUnknown_0097621F() const = 0;
-	virtual bool RefIGZUnknown_0097621F(uint32_t riid, void** ppvObj) = 0;
-	virtual void RefIGZUnknown_0097621F(cIGZUnknown* value) = 0;
-};
 
 class cIGZIStream_0097621F;
 class cIGZOStream_0097621F;
@@ -332,57 +141,6 @@ protected:
 	uint32_t refCount;
 	bool useLittleEndian;
 	cRZAutoRefCount<cIGZVariant> userData;
-};
-
-
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString();
-	// (with its default arguments, also the copy constructor)
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	cRZString(const char *src);   // 0x00408480
-	cRZString(const char *src, uint32_t length);
-	cRZString(const cIGZString &src);
-	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString(const std::string &src);
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-	virtual ~cRZString() {}
-
-	void MakeLower();
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
 };
 
 struct cGZPersistResourceKey
@@ -574,8 +332,6 @@ protected:
 	bool useLittleEndian;   // +0x3C
 };
 
-
-
 class f110VarStub_0097621F
 {
 public:
@@ -634,9 +390,9 @@ bool cGZPersistDBSerialRecord_0097621F::GetFieldVariant(cIGZVariant **outPtr)
 		break;
 	}
 	SCALAR_CASE_0097621F(1, GetFieldUint8_0097621F, uint8_t, SetValUint8)
-	SCALAR_CASE_0097621F(5, GetFieldSint8_0097621F, int8_t, SetValSint8_0097621F)
-	SCALAR_CASE_0097621F(2, GetFieldUint16_0097621F, uint16_t, SetValUint16_0097621F)
-	SCALAR_CASE_0097621F(6, GetFieldSint16_0097621F, int16_t, SetValSint16_0097621F)
+	SCALAR_CASE_0097621F(5, GetFieldSint8_0097621F, int8_t, SetValSint8)
+	SCALAR_CASE_0097621F(2, GetFieldUint16_0097621F, uint16_t, SetValUint16)
+	SCALAR_CASE_0097621F(6, GetFieldSint16_0097621F, int16_t, SetValSint16)
 	SCALAR_CASE_0097621F(3, GetFieldUint32_0097621F, uint32_t, SetValUint32)
 	SCALAR_CASE_0097621F(7, GetFieldSint32_0097621F, int32_t, SetValSint32)
 	case 4:
@@ -671,7 +427,7 @@ bool cGZPersistDBSerialRecord_0097621F::GetFieldVariant(cIGZVariant **outPtr)
 			variant->SetValFloat64(v);
 		break;
 	}
-	SCALAR_CASE_0097621F(12, GetFieldUint8_0097621F, uint8_t, SetValRZChar_0097621F)
+	SCALAR_CASE_0097621F(12, GetFieldUint8_0097621F, uint8_t, SetValRZChar)
 	case 0x8000:
 	{
 		if (!GetFieldUint32_0097621F(count))
@@ -687,19 +443,19 @@ bool cGZPersistDBSerialRecord_0097621F::GetFieldVariant(cIGZVariant **outPtr)
 		delete[] heap;
 		break;
 	}
-	ARRAY_CASE_0097621F(0x800B, bool, uint8_t, GetFieldUint8_0097621F, RefBool_0097621F)
-	ARRAY_CASE_0097621F(0x8001, uint8_t, uint8_t, GetFieldUint8_0097621F, RefUint8_0097621F)
-	ARRAY_CASE_0097621F(0x8005, int8_t, int8_t, GetFieldSint8_0097621F, RefSint8_0097621F)
-	ARRAY_CASE_0097621F(0x8002, uint16_t, uint16_t, GetFieldUint16_0097621F, RefUint16_0097621F)
-	ARRAY_CASE_0097621F(0x8006, int16_t, int16_t, GetFieldSint16_0097621F, RefSint16_0097621F)
-	ARRAY_CASE_0097621F(0x8003, uint32_t, uint32_t, GetFieldUint32_0097621F, RefUint32_0097621F)
-	ARRAY_CASE_0097621F(0x8007, int32_t, int32_t, GetFieldSint32_0097621F, RefSint32_0097621F)
-	ARRAY_CASE_0097621F(0x8004, uint64_t, uint64_t, GetFieldUint64_0097621F, RefUint64_0097621F)
-	ARRAY_CASE_0097621F(0x8008, int64_t, int64_t, GetFieldSint64_0097621F, RefSint64_0097621F)
-	ARRAY_CASE_0097621F(0x8009, float, float, GetFieldFloat32_0097621F, RefFloat32_0097621F)
-	ARRAY_CASE_0097621F(0x800A, double, double, GetFieldFloat64_0097621F, RefFloat64_0097621F)
-	ARRAY_CASE_0097621F(0x8011, char, uint8_t, GetFieldUint8_0097621F, RefChar_0097621F)
-	ARRAY_CASE_0097621F(0x8010, uint16_t, uint16_t, GetFieldUint16_0097621F, RefRZUnicodeChar_0097621F)
+	ARRAY_CASE_0097621F(0x800B, bool, uint8_t, GetFieldUint8_0097621F, RefBool)
+	ARRAY_CASE_0097621F(0x8001, uint8_t, uint8_t, GetFieldUint8_0097621F, RefUint8)
+	ARRAY_CASE_0097621F(0x8005, int8_t, int8_t, GetFieldSint8_0097621F, RefSint8)
+	ARRAY_CASE_0097621F(0x8002, uint16_t, uint16_t, GetFieldUint16_0097621F, RefUint16)
+	ARRAY_CASE_0097621F(0x8006, int16_t, int16_t, GetFieldSint16_0097621F, RefSint16)
+	ARRAY_CASE_0097621F(0x8003, uint32_t, uint32_t, GetFieldUint32_0097621F, RefUint32)
+	ARRAY_CASE_0097621F(0x8007, int32_t, int32_t, GetFieldSint32_0097621F, RefSint32)
+	ARRAY_CASE_0097621F(0x8004, uint64_t, uint64_t, GetFieldUint64_0097621F, RefUint64)
+	ARRAY_CASE_0097621F(0x8008, int64_t, int64_t, GetFieldSint64_0097621F, RefSint64)
+	ARRAY_CASE_0097621F(0x8009, float, float, GetFieldFloat32_0097621F, RefFloat32)
+	ARRAY_CASE_0097621F(0x800A, double, double, GetFieldFloat64_0097621F, RefFloat64)
+	ARRAY_CASE_0097621F(0x8011, char, uint8_t, GetFieldUint8_0097621F, RefChar)
+	ARRAY_CASE_0097621F(0x8010, uint16_t, uint16_t, GetFieldUint16_0097621F, RefRZUnicodeChar)
 	case 0x800C:
 	{
 		cRZString str;

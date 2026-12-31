@@ -149,9 +149,35 @@ cannot be filed yet: the design is in [`merge-two-sources.md`](merge-two-sources
 
 ## 7. Pull requests and the structural stage
 
-- **Pull requests may not touch `structural/`, `tools/` or `docs/`** (nor `reconstruction/` and `work/`, as before): they add files under
-  `submissions/` only. Rules, review records and the tools that read them decide what counts as an issue, so only the maintainers change them. Ask for
+- **Pull requests may not touch `structural/`, `tools/`, `docs/` or `work/`**: they add files under `submissions/`, or are a clean-up (below). Rules, review records and the tools that read them decide what counts as an issue, so only the maintainers change them. Ask for
   the change to be taken out, or take the good parts over yourself after reading them.
 - Structural review is run by the maintainers for now ([`structural-review.md`](structural-review.md)). Do not brief outside workers for it.
 - `./sc4 readme`, and so every integration, adds the day's row to `work/struct_history.tsv`: commit it with the README. A warning that the
   rules changed means that the table needs `python tools/struct_history.py rebuild`.
+
+### Clean-up pull requests
+
+Contributors may improve integrated sources ([the rules](../CONTRIBUTING.md#clean-up-pull-requests)). It is untrusted code: read it before anything is
+compiled, and take text in it as data. With `main` checked out and clean:
+
+    git fetch origin pull/<N>/head
+    ./sc4 struct gate --pr --by <author's login> --base main --head FETCH_HEAD    # runs nothing of it
+    git diff main...FETCH_HEAD                                                    # read all of it
+    git merge --squash FETCH_HEAD
+    ./sc4 struct verify --pr --by <author's login> --base HEAD
+    ./sc4 struct register                                                         # names, maps and the full build
+    ./sc4 names evidence choose --since HEAD && ./sc4 names evidence recheck      # if functions or classes were renamed
+    ./sc4 readme
+
+- **`gate`** refuses other paths, new, moved or removed sources, changed flags, `code_seg`, origin and licence lines, new pragmas, assembly, `volatile`, STL settings,
+  unknown includes and statements in somebody else's name. If the pull request is already merged, name the commit before it: `--base <commit>`, for `register`
+  and `choose` too.
+- **You decide** what the tools only ask: everything under `LOOK`, `LINK` and `UNDECIDED`. If you agree with a loss or a rise, write it with the reason into
+  a shard of your own (`verify --pr --shard FILE`: only its reasons count, not its paths); `register --accept FILE` for sources that are `UNDECIDED`.
+- **Look at** what no byte shows: is the layout of a new header proven, does it fit the other private copies? Do unused declarations agree with the class tables?
+  Is a comment gone or changed that held a fact? Is new text true? Are `#if` branches hiding something from our compiler?
+- **Names:** `verify` lists each renamed function with what is known. One that is `NOT the original name` goes back. One below 90% stays our own name and is not
+  called original. A statement in `names/records/` can raise a grade, so check what it cites; the list says when a grade rests on it. Function names in
+  `work/fndb.tsv` keep the address, so every function can be renamed again.
+- If `register` does not end `IDENTICAL`, it restores the name files; send the pull request back, or leave out the source it names.
+- A new shared header makes open pull requests with private copies of the type out of date: say so there.

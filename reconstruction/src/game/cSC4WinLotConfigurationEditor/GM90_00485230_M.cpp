@@ -1,17 +1,36 @@
-struct G90N_00485230 { G90N_00485230 *next; unsigned val; };
-struct G90H_00485230 { int pad; G90N_00485230 **b0; G90N_00485230 **b1; int pad2; unsigned cnt;
-  void Resize(unsigned n); G90N_00485230 *NewNode(const unsigned *v);
-  unsigned *Ins(const unsigned *v); };
-#pragma code_seg(".text$00485230")
-unsigned *G90H_00485230::Ins(const unsigned *v)
+#include <vector>
+
+struct sNode_00485230
 {
-    Resize(cnt + 1);
-    unsigned n = *v % (unsigned)(b1 - b0);
-    G90N_00485230 *first = (*(G90N_00485230 ** volatile *)&b0)[n];
-    G90N_00485230 *nd = NewNode(v);
-    nd->next = first;
-    b0[n] = nd;
-    ++cnt;
-    return &nd->val;
+	sNode_00485230 *next;
+	unsigned int value;
+};
+
+class cHashSet_00485230
+{
+public:
+	unsigned int *Insert(const unsigned int &value);
+
+private:
+	void Resize(unsigned int newCount);
+	sNode_00485230 *NewNode(const unsigned int &value);
+
+	int functors;
+	std::vector<sNode_00485230 *> buckets;   // +0x04
+	unsigned int count;               // +0x10
+};
+
+#pragma code_seg(".text$00485230")
+unsigned int *cHashSet_00485230::Insert(const unsigned int &value)
+{
+	Resize(count + 1);
+	unsigned int index = value % buckets.size();
+	sNode_00485230 *first = buckets[index];
+	sNode_00485230 *node = NewNode(value);
+	node->next = first;
+	buckets[index] = node;
+	++count;
+	return &node->value;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

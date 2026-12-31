@@ -1,1 +1,14 @@
 # COMDATs of src/game/_unsorted/GM1053_005EF810_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cObject_005EF810@@6BcInterfaceH_005EF810@@@ .rdata$00AA49B0
+S ??_7cObject_005EF810@@6BcModelBase_005EF810@@@ .rdata$00AA49FC
+S ??_7cObject_005EF810@@6BcInterfaceF_005EF810@@@ .rdata$00AA4A00
+S ??_7cObject_005EF810@@6BcInterfaceE_005EF810@@@ .rdata$00AA4A18
+S ??_7cObject_005EF810@@6BcInterfaceD_005EF810@@@ .rdata$00AA4A7C
+S ??_7cObject_005EF810@@6BcInterfaceC_005EF810@@@ .rdata$00AA4A98
+S ??_7cObject_005EF810@@6BcInterfaceB_005EF810@@@ .rdata$00AA4B20
+S ??_7cObject_005EF810@@6BcInterfaceA_005EF810@@@ .rdata$00AA4B30
+S ??_8cObject_005EF810@@7B@ .rdata$00AA4B90
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??_7cInterfaceH_005EF810@@6B@
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ?MethodH@cObject_005EF810@@$4PPPPPPPM@A@AEXXZ

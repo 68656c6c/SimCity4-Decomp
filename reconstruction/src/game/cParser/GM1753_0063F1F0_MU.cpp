@@ -1,3 +1,4 @@
+#include "cRZString.h"
 //@@block 0063F1F0
 typedef unsigned int uint;
 #define VP_(a,b) a##b
@@ -8,7 +9,6 @@ typedef unsigned int uint;
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 void __cdecl FUN_0090cf63_0063F1F0(void*);
 struct SStr_0063F1F0 { char* b; char* e; char* c; __forceinline ~SStr_0063F1F0() { if (b) FUN_0090cf63_0063F1F0(b); } };
-struct cRZString : SStr_0063F1F0 { int x; V1 cRZString(const char*); __forceinline ~cRZString() {} };
 struct cRZStringX_0063F1F0 : cRZString { cRZStringX_0063F1F0(const char*); ~cRZStringX_0063F1F0(); };
 struct SRaw_0063F1F0 { int size() const { return e - b; }  char* b; char* e; char* c; };
 bool __cdecl FUN_00418a40_0063F1F0(SRaw_0063F1F0*, const char*);

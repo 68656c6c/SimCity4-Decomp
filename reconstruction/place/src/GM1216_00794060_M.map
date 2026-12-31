@@ -1,1 +1,5 @@
 # COMDATs of src/game/_unsorted/GM1216_00794060_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cInterfaceA_00794060@@6B@ .rdata$00AB5B0C
+S ??_7cObject_00794060@@6BcInterfaceA_00794060@@@ .rdata$00AB5B20
+S ??_7cObject_00794060@@6BcRZUnknown_00794060@@@ .rdata$00AB5B34
+S ??_7cObject_00794060@@6BcWindowBase_00794060@@@ .rdata$00AB5B48

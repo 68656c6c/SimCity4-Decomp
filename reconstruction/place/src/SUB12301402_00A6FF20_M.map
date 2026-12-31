@@ -1,0 +1,3 @@
+# COMDATs of src/game/_unsorted/SUB12301402_00A6FF20_M.cpp placed at their original addresses (tools/check.py)
+S ?gLUAExtensionsCollector@@3VcLUAExtensionsCollector@@A .data$00B207D8
+S ?gLUAExtensionsCollectorUI@@3VcLUAExtensionsCollectorUI@@A .data$00B207D9

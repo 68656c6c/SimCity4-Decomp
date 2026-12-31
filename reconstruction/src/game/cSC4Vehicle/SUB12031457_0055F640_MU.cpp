@@ -1,21 +1,6 @@
 //@@block 0055F640
 #include <deque>
-class cIGZOStream_0055F640 {
-public:
-    virtual bool QueryInterface(unsigned, void **);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-    virtual bool Flush();
-    virtual bool SetSint8_0055F640(char);
-    virtual bool SetUint8_0055F640(unsigned char);
-    virtual bool SetSint16_0055F640(short);
-    virtual bool SetUint16(unsigned short);
-    virtual bool SetSint32(long);
-    virtual bool SetUint32(unsigned long);
-    virtual bool SetSint64_0055F640(__int64);
-    virtual bool SetUint64_0055F640(unsigned __int64);
-    virtual bool SetFloat32(float);
-};
+#include "cIGZOStream.h"
 class cObj55F640_0055F640 {
 public:
     virtual void s0_0055F640();
@@ -80,7 +65,7 @@ public:
     virtual void GetPos(long &x, long &z);
 };
 struct Ent55F640_0055F640 { cObj55F640_0055F640 *obj; unsigned long id; };
-void __cdecl WriteStr_5da580_0055F640(cIGZOStream_0055F640 &s, const void *str);
+void __cdecl WriteStr_5da580_0055F640(cIGZOStream &s, const void *str);
 extern char g_b09a04_0055F640[];
 class cSC4Vehicle55F640_0055F640 {
 public:
@@ -88,11 +73,11 @@ public:
     float f258;
     char str25c[0x274 - 0x25c];
     std::deque<Ent55F640_0055F640> path;
-    bool WriteBase_0055F640(cIGZOStream_0055F640 &s);
-    bool Write(cIGZOStream_0055F640 &s);
+    bool WriteBase_0055F640(cIGZOStream &s);
+    bool Write(cIGZOStream &s);
 };
 #pragma code_seg(".text$0055F640")
-bool cSC4Vehicle55F640_0055F640::Write(cIGZOStream_0055F640 &s)
+bool cSC4Vehicle55F640_0055F640::Write(cIGZOStream &s)
 {
     s.SetUint16(2);
     bool ok = WriteBase_0055F640(s);

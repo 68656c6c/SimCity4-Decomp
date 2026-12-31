@@ -1,41 +1,43 @@
 // flags: o1
-// f191 near miss: 0x0092B468 (cl keeps cnt in a register, original does cmp/dec on memory)
-// f191: small framework members: stream-buffer helpers, auto-ref pair copy, locale copy.
-#include <deque>
-
-namespace _STL {
-}
-
-struct sBuf191
+struct sStreamBuffer_0092B468
 {
-	char *ptr;
-	int cnt;
+	unsigned char *next;
+	int remaining;
+
+	int Take()
+	{
+		unsigned char *current = next;
+		--remaining;
+		next = current + 1;
+		return *current;
+	}
 };
-struct sStream191
+
+class cStream_0092B468
 {
-	virtual void V0();
-	virtual void V1();
-	virtual void V2();
-	virtual void V3();
-	virtual void V4();
-	virtual void V5();
-	virtual void V6();
-	virtual void V7();
-	virtual int Underflow();
-	sBuf191 *buf;
-	int Peek();
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual int Underflow();   // +0x20
+
+	int Get();
+
+private:
+	sStreamBuffer_0092B468 *buffer;
 };
 
 #pragma code_seg(".text$0092B468")
-int sStream191::Peek()
+int cStream_0092B468::Get()
 {
-	sBuf191 *b = buf;
-	if (*(volatile int *)&b->cnt > 0) {
-		char *p = b->ptr;
-		b->cnt = b->cnt - 1;
-		b->ptr = p + 1;
-		return (unsigned char)*p;
-	}
+	if (buffer->remaining > 0)
+		return buffer->Take();
 	return Underflow();
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

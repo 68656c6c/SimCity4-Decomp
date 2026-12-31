@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <hash_set>
+#include "cRZString.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
@@ -25,23 +26,6 @@ class cIGZMessageTarget_004C0430 : public cIGZUnknown_004C0430             // vt
 {
 public:
     virtual bool DoMessage(cIGZMessage2_004C0430 *message);
-};
-
-// codegen-only: novtable, the constructor stores only the cRZString vtable (without it 5 rows differ)
-class __declspec(novtable) cIGZString
-{
-public:
-    virtual bool QueryInterface(uint32_t riid, void **object);
-    virtual uint32_t AddRef();
-    virtual uint32_t Release();
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-    cRZString() : refCount(0) {}
-    virtual ~cRZString() {}
-private:
-    uint32_t refCount;
 };
 
 class cSC4LocalGridHelper_004C0430                          // one pointer, cleared by its constructor

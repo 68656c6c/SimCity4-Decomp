@@ -1,35 +1,7 @@
 #include <string>
+#include "cRZString.h"
 typedef unsigned int uint32_t;
 
-// codegen-only: novtable, plain form tested (worse)
-class __declspec(novtable) cIGZUnknownNV { public: virtual bool QueryInterface(uint32_t riid, void** ppv) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class __declspec(novtable) cIGZString : public cIGZUnknownNV
-{
-public:
-	virtual void FromChar(const char* s) = 0;
-	virtual void FromChar(const char* s, uint32_t len) = 0;
-	virtual const char* ToChar() const = 0;
-	virtual const char* Data() const = 0;
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	cRZString(const cRZString& src, uint32_t position = 0, uint32_t count = (uint32_t)-1) : std::string(src, position, count), refCount(0) {}
-	cRZString(const char* s);
-	cRZString& operator=(const cRZString& s) { std::string::operator=(s); return *this; }
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void** ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char* s);
-	virtual void FromChar(const char* s, uint32_t len);
-	virtual const char* ToChar() const;
-	virtual const char* Data() const;
-	virtual void Sprintf(const char* format, ...);
-protected:
-	uint32_t refCount;
-};
 class cSLString_00785740 : public cRZString
 {
 public:
@@ -37,13 +9,6 @@ public:
 	uint32_t type, group, instance;
 };
 
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void** ppv);   // 0x00
-	virtual uint32_t AddRef();   // 0x04
-	virtual uint32_t Release();   // 0x08
-};
 class cIGZWin
 {
 public:
@@ -485,7 +450,6 @@ public:
 	void set_item_00785740(cIGZWin* w, uint32_t id, cISCPropertyHolder_00785740* item);   // 0x007795A0
 	void updateIndividualBudget(cIGZWin* w, char rebuild);
 };
-
 
 #pragma code_seg(".text$00785740")
 void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebuild)

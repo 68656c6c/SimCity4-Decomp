@@ -1,64 +1,112 @@
-// NM 00991DA0 ctor: orig 89 B
-// NM 00991E00 deleting dtor: orig 67 B
-// NM 00991EC0 Init(w,h,u,x,y): orig 542 B
-// A window-surface object (names inferred): base 0x4C bytes (ctor 0x8272E0), a second
-// base at +0x4C (vtable 0xADB388) carrying the "initialised" flag at +0x50.
-typedef unsigned int uint32_t;
-#define FLD(t, o) (*(t *)((char *)this + (o)))
-#define VF(t, o) (*(volatile t *)((char *)this + (o)))
-
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-#define SLOT(NAME, N, R, ARGS) struct NAME : Fill<N> { virtual R s ARGS = 0; };
-
-void RZFree(void *);   // 0x005E5620
-
-SLOT(CT_Rel, 1, void, ())
-SLOT(CT_AddRef, 1, uint32_t, ())
-SLOT(CT_QI, 0, bool, (uint32_t, void **))
-SLOT(CT_s3, 3, bool, (void *))
-SLOT(Sf_s3, 3, bool, (int, int, int, int))
-SLOT(Sf_s2, 2, uint32_t, ())
-SLOT(Sf_s6, 6, bool, (int))
-SLOT(Sf_s7, 7, void, (int))
-SLOT(Sf_s18, 18, void, (void *, int))
-SLOT(Fac_s3, 3, void, (void *))
-SLOT(Com_s3, 3, bool, (uint32_t, uint32_t, void **))
-SLOT(Ob_s3, 3, void *, ())
-SLOT(Ob_s7, 7, void, (void *, void *))
-SLOT(Ob_s22, 22, void, (int))
-SLOT(Ob_s23, 23, void, (int))
-SLOT(Rel2, 2, void, ())
-SLOT(Main_s45, 45, void, ())
-
-struct cSvcPtrW { void *p; cSvcPtrW(); ~cSvcPtrW(); };   // 0x00449720 / 0x004495C0
-
-struct Obj
+// @place 00991E00 ??_G?$tObject_00991E00@$0A@@@UAEPAXI@Z
+// A window-surface object (names inferred): base 0x4C bytes (constructor 0x008272E0), a second base at +0x4C
+// (vtable 0x00ADB388) carrying the "initialised" flag at +0x50.
+class cIUnknown_00991E00
 {
-	Obj *f991DA0();
-	Obj *f991E00(uint32_t flags);
-	bool f991EC0(int w, int h, int u, int x, int y);
-	void ctorBase();   // 0x008272E0
-	void dtorBase991();   // 0x00826880
-	void ctorX();   // 0x00991E50
+public:
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
 
-
-#pragma code_seg(".text$00991E00")
-Obj *Obj::f991E00(uint32_t flags)
+struct tAutoPtr_00991E00
 {
-	VF(uint32_t, 0) = 0xadb418;
-	VF(uint32_t, 4) = 0xadb400;
-	VF(uint32_t, 0x4c) = 0xadb388;
-	void *p = *(void *volatile *)((char *)this + 0x84);
-	if (p)
-		((Rel2 *)p)->s();
-	dtorBase991();
-	if (flags & 1)
-		RZFree(this);
-	return this;
-}
+	tAutoPtr_00991E00() : object(0) {}
+	~tAutoPtr_00991E00() { if (object) object->Release(); }
+	tAutoPtr_00991E00 &operator=(cIUnknown_00991E00 *other)
+	{
+		cIUnknown_00991E00 *old = object;
+		if (other != old)
+		{
+			if (other)
+				other->AddRef();
+			object = other;
+			if (old)
+				old->Release();
+		}
+		return *this;
+	}
+	cIUnknown_00991E00 *object;
+};
 
-// Init (0x00991EC0) gets the sub-object at +0x4C of the window object as `this`.
-#pragma code_seg()
+class __declspec(novtable) cInterfaceA_00991E00
+{
+public:
+	virtual void MethodA();
+	virtual void Slot1();
+	virtual void Slot2();
+	virtual void Slot3();
+	virtual void Slot4();
+	virtual void Slot5();
+	virtual void Slot6();
+	virtual void Slot7();
+	virtual void Slot8();
+	virtual void Slot9();
+	virtual void Slot10();
+	virtual void Slot11();
+	virtual void Slot12();
+	virtual void Slot13();
+	virtual void Slot14();
+	virtual void Slot15();
+	virtual void Slot16();
+	virtual void Slot17();
+	virtual void Slot18();
+	virtual void Slot19();
+	virtual void Slot20();
+	virtual void Slot21();
+	virtual void Slot22();
+	virtual void Slot23();
+	virtual void Slot24();
+	virtual void Slot25();
+	virtual void Slot26();
+	virtual void Slot27();
+	virtual void Slot28();
+	virtual void Slot29();
+	virtual void Slot30();
+	virtual void Slot31();
+	virtual void Slot32();
+	virtual void Slot33();
+	virtual void Slot34();
+	virtual void Slot35();
+	virtual void Slot36();
+	virtual void Slot37();
+	virtual void Slot38();
+	virtual void Slot39();
+};
+
+class __declspec(novtable) cInterfaceB_00991E00
+{
+public:
+	virtual void MethodB();
+};
+
+class __declspec(novtable) cInterfaceC_00991E00
+{
+public:
+	virtual void MethodC();
+};
+
+struct tBase_00991E00 : public cInterfaceA_00991E00, public cInterfaceB_00991E00
+{
+	~tBase_00991E00();   // 0x00826880
+	int data[0x11];
+};
+
+template <int N> class tObject_00991E00 : public tBase_00991E00, public cInterfaceC_00991E00
+{
+public:
+	tObject_00991E00() {}
+	virtual ~tObject_00991E00() {}
+	static void operator delete(void *object);   // 0x005E5620
+	virtual void MethodA();
+	virtual void MethodB();
+	virtual void MethodC();
+
+private:
+	int unknown[13];
+	tAutoPtr_00991E00 reference;   // +0x84
+};
+
+// the function is the scalar deleting destructor, which the compiler generates
+template class tObject_00991E00<0>;
+// submitted: 68656c6c; model claude-opus-5-6

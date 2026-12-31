@@ -1,21 +1,5 @@
 #include <string>
-
-// codegen-only: novtable as in the integrated string headers; the plain form stores the interface vtable first (343 B), tested
-struct __declspec(novtable) cIGZString
-{
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-};
-
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	cRZString(const cRZString &other) : std::string(other, 0, std::string::npos), refCount(0) {}
-	cRZString &operator=(const cRZString &other) { std::string::operator=(other); return *this; }
-	virtual ~cRZString() {}
-
-	unsigned refCount;
-};
+#include "cRZString.h"
 
 class cRZFile
 {

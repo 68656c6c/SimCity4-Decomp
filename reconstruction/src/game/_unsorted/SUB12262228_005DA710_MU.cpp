@@ -1,3 +1,4 @@
+#include "cIGZIStream.h"
 extern float DAT_00b23044_005DA710;
 struct cS3DVector3_005DA710 {
     float x, y, z;
@@ -31,29 +32,13 @@ struct cS3DTransform_005DA710 {
         changeCount++;
     }
 };
-struct cIGZIStream_005DA710
-{
-    virtual void vfn_0x00_005DA710();
-    virtual void vfn_0x04_005DA710();
-    virtual void vfn_0x08_005DA710();
-    virtual void vfn_0x0C_005DA710();
-    virtual void vfn_0x10_005DA710();
-    virtual void GetUint8(unsigned char *value);
-    virtual void vfn_0x18_005DA710();
-    virtual void vfn_0x1C_005DA710();
-    virtual void vfn_0x20_005DA710();
-    virtual void vfn_0x24_005DA710();
-    virtual void vfn_0x28_005DA710();
-    virtual void vfn_0x2C_005DA710();
-    virtual void GetFloat32(float *value);
-};
-void __cdecl FUN_005da650_005DA710(cIGZIStream_005DA710 *stream, cS3DMatrix3_005DA710 *matrix);
+void __cdecl FUN_005da650_005DA710(cIGZIStream *stream, cS3DMatrix3_005DA710 *matrix);
 #pragma code_seg(".text$005DA710")
 // Reads a transform: a byte of flags, then the rotation (4), position (1) and scale (2) it announces.
-cIGZIStream_005DA710 *__cdecl FUN_005da710_005DA710(cIGZIStream_005DA710 *stream, cS3DTransform_005DA710 *transform)
+cIGZIStream *__cdecl FUN_005da710_005DA710(cIGZIStream *stream, cS3DTransform_005DA710 *transform)
 {
     unsigned char present;
-    stream->GetUint8(&present);
+    stream->GetUint8(present);
     if (transform->changeFlags)
         transform->SetIdentity();
     if (present & 4)
@@ -67,9 +52,9 @@ cIGZIStream_005DA710 *__cdecl FUN_005da710_005DA710(cIGZIStream_005DA710 *stream
     if (present & 1)
     {
         cS3DVector3_005DA710 position;
-        stream->GetFloat32(&position.x);
-        stream->GetFloat32(&position.y);
-        stream->GetFloat32(&position.z);
+        stream->GetFloat32(position.x);
+        stream->GetFloat32(position.y);
+        stream->GetFloat32(position.z);
         transform->position = position;
         transform->changeFlags |= 1;
         transform->changeCount++;
@@ -77,7 +62,7 @@ cIGZIStream_005DA710 *__cdecl FUN_005da710_005DA710(cIGZIStream_005DA710 *stream
     if (present & 2)
     {
         float scale;
-        stream->GetFloat32(&scale);
+        stream->GetFloat32(scale);
         transform->scale = scale;
         if (scale == 1.0f)
             transform->changeFlags &= ~2;

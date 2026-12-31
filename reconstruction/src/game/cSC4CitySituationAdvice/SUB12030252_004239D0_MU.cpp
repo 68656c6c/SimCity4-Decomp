@@ -1,13 +1,12 @@
 #include <string>
 #include <vector>
+#include "cRZString.h"
 //@@block 004239D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct cIGZStr_004239D0 { virtual void f0_004239D0(); };
-struct cRZString : cIGZStr_004239D0 { std::string s; unsigned rc; cRZString() : rc(0) {} virtual ~cRZString() {} };
 struct Lua_004239D0 {
   V4 V1 V1 virtual int s6();
   virtual void s7(int);

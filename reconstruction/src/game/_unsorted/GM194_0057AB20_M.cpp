@@ -1,66 +1,111 @@
-typedef unsigned int u32;
-struct Sa_0057AB20 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
-    virtual int Create(u32 clsid, u32 iid, void *out); };
-struct G194W_0057AB20 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void *Alloc(int n);
-};
-struct G194I_0057AB20 {
-    virtual void i0();
-    virtual unsigned AddRef();
-};
-struct Hold_0057AB20 { G194W_0057AB20 *p; void F00411870(); };
-Sa_0057AB20 *__cdecl GetSrv_8793EC();
-extern G194W_0057AB20 *g_B207E4;
-struct G194N_0057AB20 { G194N_0057AB20 *next, *prev; G194I_0057AB20 *val; };
-struct G194R_0057AB20 { int F_009136b1(int n); };
-struct G194_0057AB20 {
-    char pad_0xad0[0x18]; G194R_0057AB20 rng; char pad_0x19[0xec - 0x19];
-    G194N_0057AB20 *head;
-    void M(G194I_0057AB20 *a);
-};
-#pragma code_seg(".text$0057AB20")
-void G194_0057AB20::M(G194I_0057AB20 *a)
+#include <list>
+
+class cIGZFramework_0057AB20
 {
-    G194N_0057AB20 *h = head;
-    int r = 0;
-    int n = 0;
-    G194N_0057AB20 *c = h->next;
-    if (c != h) {
-        do { c = c->next; ++n; } while (c != h);
-        if (n != 0) {
-            G194N_0057AB20 *h2 = (*(G194N_0057AB20 *volatile *)&head);
-            int k = 0;
-            G194N_0057AB20 *d = h2->next;
-            if (d != h2) {
-                do { d = d->next; ++k; } while (d != h2);
-            }
-            r = rng.F_009136b1(k);
-        }
-    }
-    G194N_0057AB20 *pos = (*(G194N_0057AB20 *volatile *)&head)->next;
-    if (r > 0) {
-        do { pos = pos->next; } while (--r != 0);
-    }
-    a->AddRef();
-    if (g_B207E4 == 0) {
-        Hold_0057AB20 loc;
-        loc.p = 0;
-        Sa_0057AB20 *s = GetSrv_8793EC();
-        if (s != 0)
-            s->Create(0x3ae4bea3, 0x3ae4beab, &loc);
-        g_B207E4 = loc.p;
-        loc.F00411870();
-    }
-    G194N_0057AB20 *p = (G194N_0057AB20 *)g_B207E4->Alloc(12);
-    if (&p->val) p->val = a;
-    G194N_0057AB20 *q = pos->prev;
-    p->next = pos;
-    p->prev = q;
-    q->next = p;
-    pos->prev = p;
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual bool GetSystemService(unsigned int service, unsigned int interfaceId, void **object);   // +0x14
+};
+
+cIGZFramework_0057AB20 *RZGetFramework_0057AB20();   // 0x008793EC
+
+class cIGZAllocatorService_0057AB20
+{
+public:
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
+	virtual void *Allocate(unsigned int size);   // +0x0c
+	virtual void Deallocate(void *memory);       // +0x10
+};
+
+struct tAllocatorServicePtr_0057AB20
+{
+	tAllocatorServicePtr_0057AB20() : service(0)
+	{
+		cIGZFramework_0057AB20 *framework = RZGetFramework_0057AB20();
+		if (framework)
+			framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&service);
+	}
+	~tAllocatorServicePtr_0057AB20();   // 0x00411870
+	cIGZAllocatorService_0057AB20 *service;
+};
+
+extern cIGZAllocatorService_0057AB20 *gNodeAllocator_0057AB20;   // 0x00B207E4
+
+inline cIGZAllocatorService_0057AB20 *GetNodeAllocator_0057AB20()
+{
+	if (!gNodeAllocator_0057AB20)
+	{
+		tAllocatorServicePtr_0057AB20 allocator;
+		gNodeAllocator_0057AB20 = allocator.service;
+	}
+	return gNodeAllocator_0057AB20;
+}
+
+template <class T>
+class tNodeAllocator_0057AB20
+{
+public:
+	typedef T value_type;
+	typedef T *pointer;
+	typedef const T *const_pointer;
+	typedef T &reference;
+	typedef const T &const_reference;
+	typedef unsigned int size_type;
+	typedef int difference_type;
+	template <class U> struct rebind { typedef tNodeAllocator_0057AB20<U> other; };
+
+	tNodeAllocator_0057AB20() {}
+	template <class U> tNodeAllocator_0057AB20(const tNodeAllocator_0057AB20<U> &) {}
+	pointer allocate(size_type count, const void * = 0) { return (pointer)GetNodeAllocator_0057AB20()->Allocate(count * sizeof(T)); }
+	void deallocate(pointer memory, size_type) { GetNodeAllocator_0057AB20()->Deallocate(memory); }
+};
+
+class cOccupant_0057AB20
+{
+public:
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
+};
+
+typedef std::list<cOccupant_0057AB20 *, tNodeAllocator_0057AB20<cOccupant_0057AB20 *> > tOccupantList_0057AB20;
+
+class cRandom_0057AB20
+{
+public:
+	int Uniform(int range);   // 0x009136B1
+};
+
+class cFire_0057AB20
+{
+public:
+	void AddOccupant(cOccupant_0057AB20 *occupant);
+
+private:
+	char pad_0x00[0x18];
+	cRandom_0057AB20 random;            // +0x18
+	char pad_0x19[0xd3];
+	tOccupantList_0057AB20 occupants;   // +0xec
+};
+
+#pragma code_seg(".text$0057AB20")
+// Inserts the occupant at a random place in the list.
+void cFire_0057AB20::AddOccupant(cOccupant_0057AB20 *occupant)
+{
+	int index = 0;
+	if (occupants.size())
+		index = random.Uniform(occupants.size());
+	tOccupantList_0057AB20::iterator position = occupants.begin();
+	for (; index > 0; --index)
+		++position;
+	occupant->AddRef();
+	occupants.insert(position, occupant);
 }
 #pragma code_seg()
-
+// submitted: 68656c6c; model claude-opus-5-6

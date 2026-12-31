@@ -1,37 +1,28 @@
-//@@block 00711460
-struct Nd_711460_00711460 { Nd_711460_00711460 *next; unsigned k; int v; };
-extern int DAT_00ab31d0_00711460;
-struct It_711460_00711460 { Nd_711460_00711460 *c; It_711460_00711460(Nd_711460_00711460 *n) : c(n) {} };
-struct T_711460_00711460 {
-    char pad_0xad[0x17c];
-    Nd_711460_00711460 **bb; Nd_711460_00711460 **be;
-    static It_711460_00711460 Look_00711460(Nd_711460_00711460 *f, unsigned key) { Nd_711460_00711460 *q = f; for (; q; q = q->next) if (q->k == key) break; return It_711460_00711460(q); }
-    int *Get(unsigned char a, unsigned char b, unsigned char c, char d);
-};
-#pragma code_seg(".text$00711460")
-int *T_711460_00711460::Get(unsigned char a, unsigned char b, unsigned char c, char d)
+#include <hash_map>
+
+extern int kEmptyValue_00711460;   // 0x00AB31D0
+
+typedef std::hash_map<unsigned int, int> tValueMap_00711460;
+
+class cSC4TrafficSimulator_00711460
 {
-    bool f = d != 0;
-    unsigned key = (((((unsigned)f << 8) | c) << 8) | a) << 8 | b;
-    Nd_711460_00711460 ** c_182 = *(Nd_711460_00711460 ** volatile*)&bb;
-    unsigned n = be - c_182;
-    unsigned idx = key % n;
-    {
-        It_711460_00711460 it = Look_00711460(bb[idx], key);
-        if (!it.c)
-        {
-            return &DAT_00ab31d0_00711460;
-        }
-        return &it.c->v;
-    }
+public:
+	int *GetTrafficEdgeDensity(unsigned char a, unsigned char b, unsigned char c, char d);
+
+private:
+	char pad_0x00[0x178];
+	tValueMap_00711460 values;   // +0x178
+};
+
+#pragma code_seg(".text$00711460")
+int *cSC4TrafficSimulator_00711460::GetTrafficEdgeDensity(unsigned char a, unsigned char b, unsigned char c, char d)
+{
+	bool flag = d != 0;
+	unsigned int key = (((((unsigned int)flag << 8) | c) << 8) | a) << 8 | b;
+	tValueMap_00711460::iterator it = values.find(key);
+	if (it == values.end())
+		return &kEmptyValue_00711460;
+	return &it->second;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-
+// submitted: 68656c6c; model claude-opus-5-6

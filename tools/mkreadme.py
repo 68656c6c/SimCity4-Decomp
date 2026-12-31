@@ -395,7 +395,7 @@ def chart_waterfall(rows):
     top = level = rows[0]['issues']
     for _, c in per:
         top = max(top, level + c['added_new'] + c['added_existing']); level += c['added_new'] + c['added_existing'] - c['resolved']
-    step = nice_step(top * 1.08); hi = step * math.ceil(top * 1.08 / step)
+    step = int(nice_step(top * 1.08)); hi = step * math.ceil(top * 1.08 / step)
     py = lambda v: T + (H - T - B) * (hi - v) / hi
     col = (W - L - R) / (len(per) + 2)
     body, _ = legend(L, 10, [('Counted in all', TOTAL)] + [(l, c) for _, l, c in CHANGES], W - L - 16)

@@ -1,16 +1,20 @@
-struct G334N_006B8C30 { G334N_006B8C30 *next; int b; int val; };
+#include <list>
+
+typedef std::list<int>::iterator tIntListIterator;
+
 #pragma code_seg(".text$006B8C30")
-void FUN_006B8C30(G334N_006B8C30 **out, G334N_006B8C30 *f, G334N_006B8C30 *l, G334N_006B8C30 *d, int *x)
+// std::remove_copy over a list: copies every element that differs from value.
+tIntListIterator RemoveCopy_006B8C30(tIntListIterator first, tIntListIterator last, tIntListIterator result, const int &value)
 {
-    for (; f != l; f = f->next)
-    {
-        if (f->val != *x)
-        {
-            d->val = f->val;
-            d = d->next;
-        }
-    }
-    G334N_006B8C30 ** c_35 = *(G334N_006B8C30 ** volatile*)&out;
-    *c_35 = d;
+	for (; first != last; ++first)
+	{
+		if (!(*first == value))
+		{
+			*result = *first;
+			++result;
+		}
+	}
+	return result;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

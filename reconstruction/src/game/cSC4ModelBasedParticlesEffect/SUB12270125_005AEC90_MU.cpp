@@ -1,31 +1,10 @@
 #include <stddef.h>
 #include <string>
 #include <vector>
+#include "cRZString.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
-// Local copy of cIGZString/cRZString: the original inlines the default constructor and uses the
-// string reference that Sprintf returns; the shared header declares neither.
-// codegen-only: novtable (without it the vtable pointer of the base is stored first)
-class __declspec(novtable) cIGZString
-{
-public:
-	virtual void vfn_0x00_005AEC90(); virtual void vfn_0x04_005AEC90(); virtual void vfn_0x08_005AEC90(); virtual void vfn_0x0c_005AEC90(); virtual void vfn_0x10_005AEC90();
-	virtual const char *ToChar() const;                      // +0x14
-	virtual void vfn_0x18_005AEC90(); virtual void vfn_0x1c_005AEC90(); virtual void vfn_0x20_005AEC90(); virtual void vfn_0x24_005AEC90(); virtual void vfn_0x28_005AEC90(); virtual void vfn_0x2c_005AEC90(); virtual void vfn_0x30_005AEC90(); virtual void vfn_0x34_005AEC90(); virtual void vfn_0x38_005AEC90(); virtual void vfn_0x3c_005AEC90(); virtual void vfn_0x40_005AEC90(); virtual void vfn_0x44_005AEC90(); virtual void vfn_0x48_005AEC90(); virtual void vfn_0x4c_005AEC90(); virtual void vfn_0x50_005AEC90(); virtual void vfn_0x54_005AEC90(); virtual void vfn_0x58_005AEC90(); virtual void vfn_0x5c_005AEC90(); virtual void vfn_0x60_005AEC90(); virtual void vfn_0x64_005AEC90(); virtual void vfn_0x68_005AEC90();
-	virtual cIGZString &Sprintf(const char *format, ...);    // +0x6c
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	~cRZString() {}
-	virtual void vfn_0x00_005AEC90(); virtual void vfn_0x04_005AEC90(); virtual void vfn_0x08_005AEC90(); virtual void vfn_0x0c_005AEC90(); virtual void vfn_0x10_005AEC90();
-	virtual const char *ToChar() const;
-	virtual void vfn_0x18_005AEC90(); virtual void vfn_0x1c_005AEC90(); virtual void vfn_0x20_005AEC90(); virtual void vfn_0x24_005AEC90(); virtual void vfn_0x28_005AEC90(); virtual void vfn_0x2c_005AEC90(); virtual void vfn_0x30_005AEC90(); virtual void vfn_0x34_005AEC90(); virtual void vfn_0x38_005AEC90(); virtual void vfn_0x3c_005AEC90(); virtual void vfn_0x40_005AEC90(); virtual void vfn_0x44_005AEC90(); virtual void vfn_0x48_005AEC90(); virtual void vfn_0x4c_005AEC90(); virtual void vfn_0x50_005AEC90(); virtual void vfn_0x54_005AEC90(); virtual void vfn_0x58_005AEC90(); virtual void vfn_0x5c_005AEC90(); virtual void vfn_0x60_005AEC90(); virtual void vfn_0x64_005AEC90(); virtual void vfn_0x68_005AEC90();
-	virtual cIGZString &Sprintf(const char *format, ...);
-	uint32_t refCount;
-};
 struct cS3DVector3_005AEC90
 {
 	float x, y, z;

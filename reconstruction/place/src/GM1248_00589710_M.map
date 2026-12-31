@@ -1,1 +1,10 @@
 # COMDATs of src/game/_unsorted/GM1248_00589710_M.cpp placed at their original addresses (tools/check.py)
+S ??$_M_range_insert@PAUtElement_00589710@@@?$vector@UtElement_00589710@@V?$allocator@UtElement_00589710@@@_STL@@@_STL@@QAEXPAUtElement_00589710@@00ABUforward_iterator_tag@1@@Z .text$00589710
+K ??$_M_range_insert@PAUtElement_00589710@@@?$vector@UtElement_00589710@@V?$allocator@UtElement_00589710@@@_STL@@@_STL@@QAEXPAUtElement_00589710@@00ABUforward_iterator_tag@1@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??$__copy_backward@PAUtElement_00589710@@PAU1@H@_STL@@YAPAUtElement_00589710@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__copy@PAUtElement_00589710@@PAU1@H@_STL@@YAPAUtElement_00589710@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__uninitialized_copy@PAUtElement_00589710@@PAU1@@_STL@@YAPAUtElement_00589710@@PAU1@00ABU__false_type@0@@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??$__destroy_aux@PAUtElement_00589710@@@_STL@@YAXPAUtElement_00589710@@0ABU__false_type@0@@Z

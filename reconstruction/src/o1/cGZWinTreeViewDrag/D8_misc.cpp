@@ -1,6 +1,5 @@
 // flags: o1
 #define FLD(t, o) (*(t *)((char *)this + (o)))
-#define VF(t, o) (*(volatile t *)((char *)this + (o)))
 #define AT(t, p, o) (*(t *)((char *)(p) + (o)))
 
 template <int N> struct Idx {};
@@ -36,10 +35,10 @@ struct R4
 	int l, t, r, b;
 };
 struct CObj { void Fn9D067F(int a, int x, int y, int z); };   // 0x009D067F
-struct WinC { bool GZOnMouseMove(int x, int z, unsigned flags); };
+struct cGZWinTreeViewDrag_009D141A { bool GZOnMouseMove(int x, int z, unsigned flags); };
 
 #pragma code_seg(".text$009D141A")
-bool WinC::GZOnMouseMove(int x, int z, unsigned flags)
+bool cGZWinTreeViewDrag_009D141A::GZOnMouseMove(int x, int z, unsigned flags)
 {
 	((VT3<0xf4, void, void *, int *, int *> *)this)->s(vcall<0x2c, void *>(this), &x, &z);
 	vcall<0xe0, void>(this, x - FLD(int, 0xe4), z - FLD(int, 0xe8));
@@ -62,28 +61,25 @@ bool WinC::GZOnMouseMove(int x, int z, unsigned flags)
 struct RecF2 { int a; R4 r; };
 struct VecF2
 {
-	char *b;
-	char *volatile e;
-	char *c;
+	RecF2 *b;
+	RecF2 *e;
+	RecF2 *c;
+	RecF2 *begin() { return b; }
+	RecF2 *end() { return e; }
+	unsigned size() const { return e - b; }
 	void resize2(unsigned n, const RecF2 *v);
 	void resize(unsigned n);
-	void erase(char *first, char *last);   // 0x009D1F65
-	void insert_n(char *pos, unsigned count, const RecF2 *v);   // 0x009D2A50
+	void erase(RecF2 *first, RecF2 *last);   // 0x009D1F65
+	void insert_n(RecF2 *pos, unsigned count, const RecF2 *v);   // 0x009D2A50
 };
 
 #pragma code_seg(".text$009D390D")
 void VecF2::resize2(unsigned n, const RecF2 *v)
 {
-	char *last = e;
-	char *first = b;
-	unsigned sz = (last - first) / 0x14;
-	if (n < sz)
-		erase(first + n * 0x14, last);
+	if (n < size())
+		erase(begin() + n, end());
 	else
-	{
-		char *e2 = e;
-		insert_n(e2, n - (unsigned)((e2 - first) / 0x14), v);
-	}
+		insert_n(end(), n - size(), v);
 }
 
 #pragma code_seg(".text$009D3F21")
@@ -115,3 +111,4 @@ F151::F151(const F151 &o) : cF172Str(o, 0, (unsigned)-1)
 }
 
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

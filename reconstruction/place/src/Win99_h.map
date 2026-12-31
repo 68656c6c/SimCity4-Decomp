@@ -1,1 +1,8 @@
 # COMDATs of src/o1/_unsorted/Win99_h.cpp placed at their original addresses (tools/check.py)
+S ??_7cWinManager_00996271@@6B@ .rdata$00ADBFB8
+S ??_7cWinManager_00996271@@6BcInterfaceC_00996271@@@ .rdata$00ADBFC8
+S ??_7cWinManager_00996271@@6BcInterfaceB_00996271@@@ .rdata$00ADBFE0
+S ??_7cWinManager_00996271@@6BcInterfaceA_00996271@@@ .rdata$00ADC018
+S ??_7cInterfaceD_00996271@@6B@ .rdata$00ADC060
+R ??_7cWindow_0099AF6E@@6BcInterfaceB_0099AF6E@@@
+R ??_7cWindow_0099AF6E@@6BcWinBase_0099AF6E@@@

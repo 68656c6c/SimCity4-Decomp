@@ -1,5 +1,5 @@
 """What a structural patch may do: paths and content (gate), issues per file (ratchet), functions kept (ledger), and the
-shards that say which files are whose (deal)."""
+shards that say which files are whose (deal). A pull request of a contributor needs no shard: `contribution` makes one from fixed rules."""
 import collections
 import json
 import os
@@ -78,19 +78,92 @@ def content(path, old, new, shard):
     return out
 
 
-def gate(ref, head, shard):
-    """[(path, why refused)] of a commit `head`, or of the working tree when it is None. Nothing of the patch is run."""
-    bad, files, add = [], set(shard['files']) | set(shard.get('headers', ())), set(shard.get('new', ()))
+MAX_SOURCES, MAX_NEW_HEADERS = 25, 1
+HEADER = re.compile(re.escape(INC) + r'(?:models/)?[A-Za-z]\w*\.h\Z')
+OWN_HEADERS = {INC + 'sc4_asm.h', INC + 'sc4_mmx.h'}               # how assembly is written: for the maintainers
+STANDARD = ('algorithm bitset cctype cfloat climits cmath cstddef cstdio cstdlib cstring ctime deque exception fstream functional hash_map hash_set iomanip iosfwd '
+            'iostream iterator limits list map memory new numeric queue set slist sstream stack stdexcept streambuf string typeinfo utility vector '
+            'assert.h ctype.h float.h limits.h math.h memory.h stdarg.h stddef.h stdio.h stdlib.h string.h time.h').split()
+RECORD = re.compile(r'names/records/\d{4}-\d\d/[\w.-]+\.jsonl\Z')
+CODEGEN = re.compile(r'\bcodegen-only\b')
+ELSEWHERE = [('submissions/', 'new matches and notes go into a pull request of their own'),
+             ('names/', 'the integrator writes this file after registering the names; a contributor adds files to names/records/ only'),
+             (INC, 'STLport and the headers for assembly are for the maintainers; a new header is a .h file in reconstruction/include/'),
+             (SRC, 'only sources that exist already may change; new, moved and removed ones are for the integrator'),
+             ('reconstruction/', 'name files, placement maps and build files are written by the integrator'), ('', 'not part of a clean-up pull request')]
+
+
+def changes(ref, head):
+    """[(status letter, path, old mode, new mode)] of a commit, or of the working tree when head is None (then without modes)"""
     if head:
         raw = trees.git('diff', '--raw', '--no-renames', '--no-abbrev', '-z', ref, head).decode('utf-8', 'replace').split('\0')
         rows = [(raw[i].split(), raw[i + 1]) for i in range(0, len(raw) - 1, 2)]
-        ch = [(r[4], p, r[0].lstrip(':'), r[1]) for r, p in rows]
-    else:
-        raw = trees.git('diff', '--name-status', '--no-renames', '-z', ref).decode().split('\0')
-        ch = [(raw[i], raw[i + 1], '', '') for i in range(0, len(raw) - 1, 2)]
-        ch += [('A', p, '', '') for p in trees.git('ls-files', '-o', '--exclude-standard', '-z').decode().split('\0') if p]
+        return [(r[4], p, r[0].lstrip(':'), r[1]) for r, p in rows]
+    raw = trees.git('diff', '--name-status', '--no-renames', '-z', ref).decode().split('\0')
+    ch = [(raw[i], raw[i + 1], '', '') for i in range(0, len(raw) - 1, 2)]
+    return ch + [('A', p, '', '') for p in trees.git('ls-files', '-o', '--exclude-standard', '-z').decode().split('\0') if p]
+
+
+def fork_point(ref, head):
+    """The commit a pull request starts from. ref: the branch it is for, or None: the main branch of the remote it has most in common with"""
+    def base(r):
+        return trees.git('merge-base', r, head or 'HEAD').decode().strip()
+    if ref:
+        return base(ref)
+    rs = [r for r in trees.git('for-each-ref', '--format=%(refname)', 'refs/remotes').decode().split() if r.endswith('/main')] or ['refs/heads/main']
+    return min((base(r) for r in rs), key=lambda b: int(trees.git('rev-list', '--count', '%s..%s' % (b, head or 'HEAD'))))
+
+
+def behind(base, head):
+    """(the commit where the branch left the newest main branch known here, commits between) if `base` is older than that, else None"""
+    try:
+        fork = fork_point(None, head)
+    except trees.Fail:                                         # no main branch here
+        return None
+    n = int(trees.git('rev-list', '--count', '%s..%s' % (base, fork)))
+    return (fork, n) if n and trees.git('merge-base', base, fork).decode().strip() == base else None
+
+
+def contribution(ref, head, by, more=()):
+    """(shard, [(path, why refused)]) of a contributor's clean-up: integrated sources, shared headers, one new header, statements about names by `by`.
+    more: a shard of which only the reasons count (may_lose, accepted_rises, accepted), never its paths."""
+    s, bad = {'files': [], 'headers': [], 'new': []}, []
+    for c, p, _, _ in changes(ref, head):
+        if c == 'M' and trees.is_source(p):
+            s['files'].append(p)
+        elif c in 'AM' and HEADER.match(p) and p not in OWN_HEADERS:
+            s['headers' if c == 'M' else 'new'].append(p)
+        elif c == 'A' and RECORD.match(p):
+            s['new'].append(p)
+            bad += record(p, trees.old_texts(head, [p])[p] if head else trees.new_text(p), by)
+        else:
+            bad.append((p, next(w for q, w in ELSEWHERE if p.startswith(q))))
+    heads = [p for p in s['new'] if p.startswith(INC)]
+    if len(heads) > MAX_NEW_HEADERS:
+        bad += [(p, 'one new header per pull request') for p in heads[1:]]
+    if len(s['files']) > MAX_SOURCES and not heads + s['headers']:
+        bad.append(('%d sources' % len(s['files']), 'more than %d without a shared header that they are converted to: split it' % MAX_SOURCES))
+    old, new = trees.old_texts(ref, s['files']), trees.old_texts(head, s['files']) if head else {p: trees.new_text(p) for p in s['files']}
+    bad += [(p, 'a new codegen-only form') for p in s['files'] if len(CODEGEN.findall(new[p].decode('latin-1'))) > len(CODEGEN.findall(old[p].decode('latin-1')))]
+    have = trees.git('ls-tree', '-r', '--name-only', head or ref, '--', INC).decode().splitlines() + heads
+    s['includes'] = STANDARD + sorted(p[len(INC):] for p in have if HEADER.match(p) and p not in OWN_HEADERS)
+    s.update({k: more[k] for k in ('may_lose', 'accepted_rises', 'accepted') if more and k in more})
+    return s, bad
+
+
+def record(path, data, by):
+    """why a file of statements about names is refused: it has to be whole, and in the name of the author of the pull request"""
+    from nameproof import records, sources
+    size = {r['va']: (int(r['size'] or 0), r['region']) for r in sources.table('work/fndb.tsv')}
+    bad = records.parse(data, records.Bodies(size), path.rsplit('/', 1)[-1], [by] if by else None)[1]
+    return [(path, w) for w in bad]
+
+
+def gate(ref, head, shard):
+    """[(path, why refused)] of a commit `head`, or of the working tree when it is None. Nothing of the patch is run."""
+    bad, files, add = [], set(shard['files']) | set(shard.get('headers', ())), set(shard.get('new', ()))
     good = []
-    for s, p, m, n in ch:
+    for s, p, m, n in changes(ref, head):
         if s == 'M' and p in files | add or s == 'A' and p in add:     # what the shard may add it may also change later
             if s == 'M' and m != n or n not in ('', '100644'):
                 bad.append((p, 'file mode %s, before %s' % (n, m)))
@@ -104,7 +177,13 @@ def gate(ref, head, shard):
     new = trees.old_texts(head, good) if head else {p: trees.new_text(p) for p in good}
     for p in good:
         bad += [(p, w) for w in content(p, old[p], new[p], shard)]
-    return good, bad
+    return good, bad + [(p, 'NOT SCANNED, no other result about the file counts: %s' % w) for p, w in unread(new)]
+
+
+def unread(texts):
+    """[(path, why)] of the sources and headers, {path: bytes}, that the scanner cannot read to the end"""
+    rows = [(p, cxx.Source(texts[p].decode('latin-1')).unread) for p in sorted(texts) if texts[p] is not None and p.startswith((SRC, INC))]
+    return [x for x in rows if x[1]]
 
 
 def taken(ref, head, paths, shard, jobs=2):
@@ -236,7 +315,6 @@ def ratchet(ref, paths, shard):
     (a, i, qa), (b, j, qb) = issue_table(old, ho, common, ledger), issue_table(new, hn, common, ledger)
     gates = {i for i, g in counting().values() if g}
     fine = {(x['file'], x['rule']): x for x in shard.get('accepted_rises', ()) if str(x.get('reason', '')).strip()}
-    unread = [(p, cxx.Source(new[p].decode('latin-1')).unread) for p in sorted(new)]
     allow, worse, total = shard.get('may_rise', {}), [], collections.defaultdict(lambda: [0, 0])
     for p in b:
         x = a.get(p, collections.Counter())
@@ -248,7 +326,7 @@ def ratchet(ref, paths, shard):
                 why = y['reason'] if y and b[p][r] <= y.get('to', 0) else None
                 more = [(q, before(q, old.get(p))) for q in (qb[p, r] - qa[p, r])][:3]
                 worse.append((p, r, x[r], b[p][r], r in gates and not why, why, more))
-    return worse, {r: tuple(v) for r, v in total.items()}, (i, j), [x for x in unread if x[1]]
+    return worse, {r: tuple(v) for r, v in total.items()}, (i, j), unread(new)
 
 
 # --- no function lost

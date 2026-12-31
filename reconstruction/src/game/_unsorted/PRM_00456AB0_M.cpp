@@ -1,17 +1,42 @@
-void __cdecl G97F_Free_0090CF63(void *p);
-struct G97F_Str_00456AB0 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27();  virtual void V28(int x); };
-struct G97F_N456AB0_00456AB0 { G97F_N456AB0_00456AB0 *next; G97F_N456AB0_00456AB0 *prev; G97F_Str_00456AB0 data; };
-struct G97F_00456AB0 { void Erase(G97F_N456AB0_00456AB0 **out, G97F_N456AB0_00456AB0 *it); };
-#pragma code_seg(".text$00456AB0")
-void G97F_00456AB0::Erase(G97F_N456AB0_00456AB0 **out, G97F_N456AB0_00456AB0 *it)
+// @place 00456AB0 ?erase@?$list@VcListItem_00456AB0@@V?$allocator@VcListItem_00456AB0@@@_STL@@@_STL@@QAE?AU?$_List_iterator@VcListItem_00456AB0@@U?$_Nonconst_traits@VcListItem_00456AB0@@@_STL@@@2@U32@@Z
+// STLport's list<>::erase(), instantiated from the library headers.
+#include <list>
+
+class cListItem_00456AB0
 {
-    G97F_N456AB0_00456AB0 *p = it->prev;
-    G97F_N456AB0_00456AB0 *n = it->next;
-    p->next = n;
-    n->prev = p;
-    it->data.V28(0);
-    G97F_Free_0090CF63(it);
-    G97F_N456AB0_00456AB0 ** c_30 = *(G97F_N456AB0_00456AB0 ** volatile*)&out;
-    *c_30 = n;
-}
-#pragma code_seg()
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual void vfn_0x20();
+	virtual void vfn_0x24();
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual void vfn_0x34();
+	virtual void vfn_0x38();
+	virtual void vfn_0x3c();
+	virtual void vfn_0x40();
+	virtual void vfn_0x44();
+	virtual void vfn_0x48();
+	virtual void vfn_0x4c();
+	virtual void vfn_0x50();
+	virtual void vfn_0x54();
+	virtual void vfn_0x58();
+	virtual void vfn_0x5c();
+	virtual void vfn_0x60();
+	virtual void vfn_0x64();
+	virtual void vfn_0x68();
+	virtual void vfn_0x6c();
+	virtual ~cListItem_00456AB0();   // +0x70
+};
+
+typedef std::list<cListItem_00456AB0> tItemList_00456AB0;
+
+template tItemList_00456AB0::iterator tItemList_00456AB0::erase(tItemList_00456AB0::iterator);
+// submitted: 68656c6c; model claude-opus-5-6

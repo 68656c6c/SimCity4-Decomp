@@ -72,7 +72,8 @@ void Ins_MSIRP(Exec_008ACDAE *exc)
     }
     {
         int dy = z1->curY[pt] - z0->curY[rp0];
-        v -= exc->project(exc, ((*(int * volatile*)&z1->curX)[pt] - z0->curX[rp0]), dy);
+        const int *baseX = z0->curX;
+        v -= exc->project(exc, z1->curX[pt] - baseX[rp0], dy);
     }
     exc->move(exc, z1, pt, v);
     exc->rp1 = rp0;
@@ -86,3 +87,4 @@ void Ins_MSIRP(Exec_008ACDAE *exc)
 #pragma code_seg()
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

@@ -1,1 +1,4 @@
 # COMDATs of src/o1/_unsorted/D38_SvRel.cpp placed at their original addresses (tools/check.py)
+S ??_7cObject_00878E1F@@6BcInterfaceB_00878E1F@@@ .rdata$00AC2F3C
+S ??_7cObject_00878E1F@@6BcInterfaceA_00878E1F@@@ .rdata$00AC2F70
+R ??_7cInterfaceB_00878E1F@@6B@

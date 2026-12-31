@@ -1,23 +1,46 @@
-//@@block 005C22F0
-extern char VT_00aa1388;
-extern char VT_00aa1408;
-extern char VT_00aa13f0;
-extern char VT_00aa13bc;
-struct gm1252_T91DE0F { int m(unsigned a0, int a1); };
-struct gm1252_V5C22F0 { int m(); };
-#pragma code_seg(".text$005C22F0")
-int gm1252_V5C22F0::m()
+class cInterfaceA_005C22F0
 {
-    int r1 = ((gm1252_T91DE0F *)this)->m(0x1cab77d3, 0);
-    *(volatile int *)((char *)this + 28) = (int)&VT_00aa1388;
-    *(int *)this = (int)&VT_00aa1408;
-    *(int *)((char *)this + 4) = (int)&VT_00aa13f0;
-    *(int *)((char *)this + 28) = (int)&VT_00aa13bc;
-    *(int *)((char *)this + 32) = 0;
-    return (int)this;
+public:
+	virtual void MethodA();
+};
+
+class cInterfaceB_005C22F0
+{
+public:
+	virtual void MethodB();
+};
+
+class cInterfaceC_005C22F0
+{
+public:
+	virtual void MethodC();
+};
+
+class cBase_005C22F0 : public cInterfaceA_005C22F0, public cInterfaceB_005C22F0
+{
+public:
+	cBase_005C22F0(unsigned classID, int unused);   // 0x0091DE0F
+
+private:
+	int data[5];
+};
+
+class cObject_005C22F0 : public cBase_005C22F0, public cInterfaceC_005C22F0
+{
+public:
+	cObject_005C22F0();
+	virtual void MethodA();
+	virtual void MethodB();
+	virtual void MethodC();
+
+private:
+	int value;   // +0x20
+};
+
+#pragma code_seg(".text$005C22F0")
+cObject_005C22F0::cObject_005C22F0()
+	: cBase_005C22F0(0x1CAB77D3, 0), value(0)
+{
 }
 #pragma code_seg()
-
-
-
-
+// submitted: 68656c6c; model claude-opus-5-6

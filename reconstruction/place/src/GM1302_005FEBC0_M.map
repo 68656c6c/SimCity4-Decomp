@@ -1,1 +1,3 @@
 # COMDATs of src/game/cSCPropertyHolder/GM1302_005FEBC0_M.cpp placed at their original addresses (tools/check.py)
+R ?erase@?$vector@UsProperty_005FEBC0@@V?$allocator@UsProperty_005FEBC0@@@_STL@@@_STL@@QAEPAUsProperty_005FEBC0@@PAU3@@Z
+R ??$__lower_bound@PAUsProperty_005FEBC0@@U1@UsPropertyLess_005FEBC0@@H@_STL@@YAPAUsProperty_005FEBC0@@PAU1@0ABU1@UsPropertyLess_005FEBC0@@PAH@Z

@@ -1,15 +1,9 @@
 // flags: o1
 // cGZWinPanel_009C2BA6::GZPaint: background by style (edge bitmap, stretched bitmap, fill colour), then the caption of style 0
 #include "cRZRect.h"
+#include "cIGZString.h"
 
 typedef unsigned int uint32_t;
-struct cIGZString
-{
-	virtual void s00_009C2BA6(); virtual void s04_009C2BA6(); virtual void s08_009C2BA6(); virtual void s0c_009C2BA6();
-	virtual void s10_009C2BA6(); virtual void s14_009C2BA6();
-	virtual const char *Data();
-	virtual uint32_t Strlen();
-};
 struct cIGZBuffer
 {
 	virtual void b00_009C2BA6(); virtual void b04_009C2BA6(); virtual void b08_009C2BA6(); virtual void b0c_009C2BA6();

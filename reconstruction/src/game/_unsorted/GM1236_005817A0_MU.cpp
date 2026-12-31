@@ -1,24 +1,82 @@
-//@@block 005817A0
-struct R309_005817A0 { virtual void s0_005817A0(); virtual void s1(); virtual void s2(); virtual void s3_005817A0(); virtual void s4_005817A0(); virtual void s5(); };
-struct B309_005817A0 { void Base(); };
-void __cdecl Del_005E5620_005817A0(void*);
-extern char PTR_00a9edd0_005817A0;
-extern char PTR_00a9edbc_005817A0;
-struct S309_005817A0 { void* v[0x40]; S309_005817A0* D(unsigned char f); };
-#pragma code_seg(".text$005817A0")
-S309_005817A0* S309_005817A0::D(unsigned char f)
+// @place 005817A0 ??_G?$tObject_005817A0@$0A@@@QAEPAXI@Z
+class cIUnknown_005817A0
 {
-	*(void *volatile *)&v[0] = &PTR_00a9edd0_005817A0;
-	*(void *volatile *)&v[1] = &PTR_00a9edbc_005817A0;
-	{ R309_005817A0 *p = *(R309_005817A0 *volatile *)&v[4]; if (p) p->s2(); }
-	{ R309_005817A0 *p = *(R309_005817A0 *volatile *)&v[3]; if (p) p->s5(); }
-	((B309_005817A0*)&v[1])->Base();
-	if (f & 1) Del_005E5620_005817A0(this);
-	return this;
-}
-#pragma code_seg()
+public:
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
+};
 
+struct tAutoPtr_005817A0
+{
+	tAutoPtr_005817A0() : object(0) {}
+	~tAutoPtr_005817A0() { if (object) object->Release(); }
+	tAutoPtr_005817A0 &operator=(cIUnknown_005817A0 *other)
+	{
+		cIUnknown_005817A0 *old = object;
+		if (other != old)
+		{
+			if (other)
+				other->AddRef();
+			object = other;
+			if (old)
+				old->Release();
+		}
+		return *this;
+	}
+	cIUnknown_005817A0 *object;
+};
 
+// reference counting base, 8 bytes
+class cRZUnknown_005817A0
+{
+public:
+	cRZUnknown_005817A0();
+	~cRZUnknown_005817A0();
+	virtual void UnknownMethod();
 
+private:
+	int refCount;
+};
 
+class __declspec(novtable) cInterfaceA_005817A0
+{
+public:
+	virtual void MethodA();
+};
 
+class cIShutdown_005817A0
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void Shutdown();   // +0x14
+};
+
+struct tShutdownPtr_005817A0
+{
+	~tShutdownPtr_005817A0() { if (object) object->Shutdown(); }
+	cIShutdown_005817A0 *object;
+};
+
+template <int N> class tObject_005817A0 : public cInterfaceA_005817A0, public cRZUnknown_005817A0
+{
+public:
+	tObject_005817A0() {}
+	~tObject_005817A0() {}
+	void DeleteSelf() { delete this; }   // our helper, not in the original: the destructor is in no vtable, so only a delete makes the compiler generate this function
+	static void operator delete(void *object);   // 0x005E5620
+	virtual void MethodA();
+	virtual void UnknownMethod();
+
+private:
+	tShutdownPtr_005817A0 child;    // +0x0c
+	tAutoPtr_005817A0 reference;   // +0x10
+};
+
+// the function is the scalar deleting destructor, which the compiler generates
+template class tObject_005817A0<0>;
+// submitted: 68656c6c; model claude-opus-5-6

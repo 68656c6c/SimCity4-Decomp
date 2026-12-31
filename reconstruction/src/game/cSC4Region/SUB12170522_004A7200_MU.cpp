@@ -1,27 +1,12 @@
 #include <hash_map>
 #include <string>
+#include "cRZString.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 typedef unsigned int uint;
-struct __declspec(novtable) cIGZString {
-    virtual void vfn_0x0_004A7200(); virtual void vfn_0x4_004A7200(); virtual void vfn_0x8_004A7200(); virtual void vfn_0xc_004A7200();
-    virtual void vfn_0x10_004A7200(); virtual void vfn_0x14_004A7200(); virtual void vfn_0x18_004A7200(); virtual void vfn_0x1c_004A7200();
-    virtual void vfn_0x20_004A7200(); virtual void vfn_0x24_004A7200(); virtual void vfn_0x28_004A7200(); virtual void vfn_0x2c_004A7200();
-    virtual void vfn_0x30_004A7200(); virtual void vfn_0x34_004A7200(); virtual void vfn_0x38_004A7200(); virtual void vfn_0x3c_004A7200();
-    virtual void vfn_0x40_004A7200(); virtual void vfn_0x44_004A7200(); virtual void vfn_0x48_004A7200(); virtual void vfn_0x4c_004A7200();
-    virtual void vfn_0x50_004A7200(); virtual void vfn_0x54_004A7200(); virtual void vfn_0x58_004A7200(); virtual void vfn_0x5c_004A7200();
-    virtual void vfn_0x60_004A7200(); virtual void vfn_0x64_004A7200(); virtual void vfn_0x68_004A7200(); virtual void vfn_0x6c_004A7200();
-};
-class cRZString : public cIGZString, public std::string {
-public:
-    cRZString() : refCount(0) {}
-    cRZString& operator=(const cRZString& s) { std::string::operator=(s); return *this; }
-    virtual ~cRZString() {}
-    unsigned refCount;
-};
 
 struct CityT_004A7200 {
     V1 V1

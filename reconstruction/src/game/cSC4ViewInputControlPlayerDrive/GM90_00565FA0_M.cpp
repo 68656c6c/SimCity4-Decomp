@@ -1,23 +1,35 @@
-struct G90T_00565FA0 { virtual void v0(); virtual void AddRef(); };
-struct G90N_00565FA0 { G90N_00565FA0 *next; G90N_00565FA0 *prev; G90T_00565FA0 *val; };
-void *__cdecl G90Alloc_00565FA0(unsigned n);
-struct G90C_00565FA0 { char pad_0xad[0x64]; G90N_00565FA0 *head; void Add(G90T_00565FA0 *t); };
-#pragma code_seg(".text$00565FA0")
-void G90C_00565FA0::Add(G90T_00565FA0 *t)
+#include <list>
+#include <algorithm>
+
+class cIReference_00565FA0
 {
-    if (!t) return;
-    G90N_00565FA0 *h = head;
-    G90N_00565FA0 *n = h->next;
-    while (n != h && n->val != t) n = n->next;
-    if (n != *(G90N_00565FA0 * volatile *)&head) return;
-    t->AddRef();
-    G90N_00565FA0 *pos = head;
-    G90N_00565FA0 *nn = (G90N_00565FA0 *)G90Alloc_00565FA0(sizeof(G90N_00565FA0));
-    if (&nn->val) nn->val = t;
-    G90N_00565FA0 *pr = pos->prev;
-    nn->next = pos;
-    nn->prev = pr;
-    pr->next = nn;
-    pos->prev = nn;
+public:
+	virtual void vfn_0x00();
+	virtual void AddRef();
+};
+
+class cSC4ViewInputControlPlayerDrive_00565FA0
+{
+public:
+	void Add(cIReference_00565FA0 *object);
+
+private:
+	char pad_0x00[0x64];
+	std::list<cIReference_00565FA0 *> objects;   // +0x64
+};
+
+#pragma code_seg(".text$00565FA0")
+void cSC4ViewInputControlPlayerDrive_00565FA0::Add(cIReference_00565FA0 *object)
+{
+	if (object)
+	{
+		std::list<cIReference_00565FA0 *>::iterator it = std::find(objects.begin(), objects.end(), object);
+		if (it == objects.end())
+		{
+			object->AddRef();
+			objects.push_back(object);
+		}
+	}
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

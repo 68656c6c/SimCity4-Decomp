@@ -1,1 +1,8 @@
 # COMDATs of src/game/cSTEWaterRipple/GM1173_00761790_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cObject_00761790@@6BcInterfaceC_00761790@@@ .rdata$00AB45FC
+S ??_7cObject_00761790@@6BcRZUnknown_00761790@@@ .rdata$00AB460C
+S ??_7cObject_00761790@@6BcInterfaceA_00761790@@@ .rdata$00AB4624
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??_7cInterfaceC_00761790@@6B@
+R ??_7cInterfaceA_00761790@@6B@
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

@@ -1,7 +1,7 @@
 # Reviewing structure
 
 **Reviews by contributors are not accepted yet.** For now only the maintainers add files under `structural/`; a pull request
-that does so will be sent back. This page describes the process they use and which is meant to be opened later.
+that does so will be sent back. Clean-ups of the source are welcome: [CONTRIBUTING.md](../CONTRIBUTING.md#clean-up-pull-requests). This page describes the process they use and which is meant to be opened later.
 
 You read functions or types and say where they break a rule. You change no code. What you write is stored, checked by a script,
 and later read by the people who fix it. What the levels mean: [`decompilation-levels.md`](decompilation-levels.md), a draft that will be
@@ -109,6 +109,7 @@ About one reader finding in six quotes the same code as a script issue, so the t
 | `ratchet` | does no rule count higher in a touched file? It prints two figures: *occurrences* (each repeat counts, candidates too) and *issues* as `review history` counts them (a repeat in one function once, unused declarations once per file, no candidates; a type that several files defined before the change still counts as such, so the history can fall by more) |
 | `gate --shard S` | only the shard's files; no new pragma, assembly, `volatile`, include, define of a reserved name or other line ending? No member or virtual function gone from a type that stays (unless `may_lose` in the shard names the type)? |
 | `verify --shard S` | all of these, with a report |
+| `gate --pr`, `verify --pr` | the same for a contributor's [clean-up](../CONTRIBUTING.md#clean-up-pull-requests): fixed rules say which paths may change, no shard is needed, and new function names are listed with their evidence |
 | `ledger` | is every row of `decompiled.txt` still there? |
 | `register` | maintainers: put the changed linker names into the name files and build once |
 
@@ -126,7 +127,8 @@ brought the difference. These are questions, not refusals: a base may be wrong, 
 **Declarations of virtual functions** that no compiled code uses can be wrong with equal bytes. `gate` and `verify` lay out the vtable of every class that the
 patch changes and list what the program contradicts: a `slot` comment or an address that belongs to another slot, a name or overload that the class tables have
 elsewhere, a function that pops other bytes than its declared arguments take (a structure returned by value takes 4 more for the hidden pointer), and a function that
-has the name but not the arguments of a virtual one of its base. They say how many slots could not be compared. Arguments of the same size are not told apart.
+has the name but not the arguments of a virtual one of its base. Where no vtable carries the name of a class, one is guessed from slots and bytes; it never contradicts
+a declaration that the class tables confirm. They say how many slots could not be compared. Arguments of the same size are not told apart.
 
 A new declaration can give a **called function or a global another linker name** without a change in the bytes. `check` compares the address with
 the name files: another address is DIFFERENT; a name that no file knows and nothing linked uses is UNDECIDED; a name that no file knows but whose address the

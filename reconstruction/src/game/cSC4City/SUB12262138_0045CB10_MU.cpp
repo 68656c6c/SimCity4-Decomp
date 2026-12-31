@@ -1,24 +1,7 @@
 #include <string>
 #include <vector>
 #include "gzcom.h"
-
-class cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char *text) = 0;   // (the other methods are not used here)
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString();   // 0x00578390
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char *text);
-protected:
-	uint32_t refCount;
-};
+#include "cRZString.h"
 
 template <class T> class cRZAutoRefCount
 {

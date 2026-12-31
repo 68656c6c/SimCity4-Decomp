@@ -9,6 +9,7 @@
 #include <deque>
 #include <stddef.h>
 #include "gzcom.h"
+#include "cIGZString.h"
 
 class cIGZSerializable;
 
@@ -34,10 +35,6 @@ public:
 	void **AsPPVoid() { return (void **)&p; }
 
 	T *p;
-};
-
-class cIGZString : public cIGZUnknown
-{
 };
 
 class cIGZOStream : public cIGZUnknown
@@ -205,7 +202,6 @@ protected:
 	int32_t refCount;                                       // +0x04
 	cSurveyorStack surveyors;          // +0x08
 };
-
 
 template class std::deque<cRZAutoRefCount<cIGZPersistSurveyorWriter> >;
 

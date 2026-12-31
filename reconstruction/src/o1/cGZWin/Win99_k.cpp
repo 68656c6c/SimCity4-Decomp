@@ -19,7 +19,7 @@ template <> struct Fill<0> {};
 VS(24, bool, (IQI *))
 VS(23, void, (IQI *))
 struct CW : public IQI { virtual bool QI(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; virtual void v3() = 0; virtual void v4() = 0; virtual bool s5() = 0; };
-struct R4 { int l, t, r, b; void SetLR(int x, int y) { l = x; r = y; } void SetTB(int x, int y) { t = x; b = y; } };
+struct R4 { int l, t, r, b; void SetX(int left, int width) { l = left; r = l + width; } void SetY(int top, int height) { t = top; b = t + height; } };
 struct cGZWin_0099B774 : public IQI
 {
 	virtual bool QI(uint32_t, void **);
@@ -59,15 +59,11 @@ int cGZWin_0099B774::FitRectToWindow(R4 *p, int m)
 	int h = rc->b - rc->t;
 	if (p->l < 0)
 	{
-		int v = *(volatile int *)&p->r;
-		p->l = m;
-		*(volatile int *)&p->r = v;
+		p->SetX(m, p->r - m);
 	}
 	if (p->t < 0)
 	{
-		int v = *(volatile int *)&p->b;
-		p->t = m;
-		*(volatile int *)&p->b = v;
+		p->SetY(m, p->b - m);
 	}
 	if (p->r > w)
 	{
@@ -84,3 +80,4 @@ int cGZWin_0099B774::FitRectToWindow(R4 *p, int m)
 	return 0;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

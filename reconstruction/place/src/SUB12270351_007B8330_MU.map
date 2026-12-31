@@ -36,5 +36,5 @@ R ??4cRZString@@QAEAAV0@ABV0@@Z
 R __real@3d800000
 R ??_C@_05LLAMLEHD@?$CFI64d?$AA@
 R ??_C@_02DPKJAMEF@?$CFd?$AA@
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
 N __real@3d800000 __real@3d800000$00A8E174

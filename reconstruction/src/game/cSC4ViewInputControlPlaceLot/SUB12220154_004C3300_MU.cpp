@@ -1,6 +1,7 @@
 #include <math.h>
 #include <string.h>
 #include <string>
+#include "cRZString.h"
 #pragma intrinsic(memcmp, fabs)
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -10,24 +11,6 @@
 typedef unsigned int uint32_t;
 
 extern float DAT_00a90688_004C3300;
-class __declspec(novtable) cIGZString {
-public:
-    virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-    virtual uint32_t AddRef() = 0;
-    virtual uint32_t Release() = 0;
-};
-class cRZString : public cIGZString, public std::string {   // vtable 0xA80810
-public:
-    cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1)
-        : std::string(src, position, count), refCount(0) {}
-    cRZString();
-    cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-    virtual ~cRZString() {}
-    virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-    virtual uint32_t AddRef();
-    virtual uint32_t Release();
-    uint32_t refCount;
-};
 class cSLString_004C3300 : public cRZString {
 public:
     uint32_t key[3];

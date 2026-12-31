@@ -1,22 +1,35 @@
-typedef unsigned int u32;
-void __cdecl G97Free_0090CF63(void *p);
-struct G97R_007E9330 { virtual void v0(); virtual void v1(); virtual u32 Release(); };
-struct G97L_007E9330 { G97L_007E9330 *next; G97L_007E9330 *prev; G97R_007E9330 *data; };
-struct G97_007E9330 { void Erase(G97L_007E9330 **out, G97L_007E9330 *it); };
-#pragma code_seg(".text$007E9330")
-void G97_007E9330::Erase(G97L_007E9330 **out, G97L_007E9330 *it)
+#include <list>
+
+class cIReference_007E9330
 {
-    G97L_007E9330 *p = it->prev;
-    G97L_007E9330 *n = it->next;
-    p->next = n;
-    n->prev = p;
-    G97R_007E9330 *d = it->data;
-    if (d)
-    {
-        d->Release();
-    }
-    G97Free_0090CF63(it);
-    G97L_007E9330 ** c_11 = *(G97L_007E9330 ** volatile*)&out;
-    *c_11 = n;
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual unsigned int Release();
+};
+
+struct sReference_007E9330
+{
+	cIReference_007E9330 *object;
+
+	~sReference_007E9330() { if (object) object->Release(); }
+};
+
+typedef std::list<sReference_007E9330> tReferenceList_007E9330;
+
+class cOwner_007E9330
+{
+public:
+	tReferenceList_007E9330::iterator Erase(tReferenceList_007E9330::iterator position);
+
+private:
+	tReferenceList_007E9330 references;
+};
+
+#pragma code_seg(".text$007E9330")
+tReferenceList_007E9330::iterator cOwner_007E9330::Erase(tReferenceList_007E9330::iterator position)
+{
+	return references.erase(position);
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

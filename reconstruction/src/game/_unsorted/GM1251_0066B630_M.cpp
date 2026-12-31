@@ -1,22 +1,50 @@
-//@@block 0066B630
-extern char PTR_PTR_00aab098, PTR_FUN_00aadee8, PTR_FUN_00aadec0, PTR_FUN_00aadeb0;
-struct Base_0066B630 { char pad_0xad[0x100]; Base_0066B630(); };
-struct B100_0066B630 { void *vt; __forceinline B100_0066B630() { vt = &PTR_PTR_00aab098; } };
-struct S_0066B630 : Base_0066B630, B100_0066B630 {
-    volatile int a, b, c;
-    S_0066B630();
-};
-#pragma code_seg(".text$0066B630")
-S_0066B630::S_0066B630()
+#include <vector>
+
+class cInterfaceA_0066B630
 {
-    void * volatile *w = (void * volatile *)this;
-    w[0] = &PTR_FUN_00aadee8;
-    w[0xd8 / 4] = &PTR_FUN_00aadec0;
-    w[0x40] = &PTR_FUN_00aadeb0;
-    a = 0;
-    b = 0;
-    c = 0;
+public:
+	virtual void MethodA();
+};
+
+class cInterfaceB_0066B630
+{
+public:
+	virtual void MethodB();
+};
+
+class cWindowPart_0066B630
+{
+public:
+	virtual void WindowMethod();
+
+private:
+	int data[0x35];
+};
+
+class cWindow_0066B630 : public cWindowPart_0066B630, public cInterfaceA_0066B630
+{
+public:
+	cWindow_0066B630();
+
+private:
+	int data[9];
+};
+
+class cObject_0066B630 : public cWindow_0066B630, public cInterfaceB_0066B630
+{
+public:
+	cObject_0066B630();
+	virtual void WindowMethod();
+	virtual void MethodA();
+	virtual void MethodB();
+
+private:
+	std::vector<int> items;   // +0x104
+};
+
+#pragma code_seg(".text$0066B630")
+cObject_0066B630::cObject_0066B630()
+{
 }
 #pragma code_seg()
-
-
+// submitted: 68656c6c; model claude-opus-5-6

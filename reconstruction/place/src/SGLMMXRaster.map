@@ -1,1 +1,3 @@
 # COMDATs of src/game/cFullObj/SGLMMXRaster.cpp placed at their original addresses (tools/check.py)
+S _gTriangleQueue .bss$00B5CA98
+L _gTriangleQueue

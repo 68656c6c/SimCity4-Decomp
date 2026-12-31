@@ -1,1 +1,4 @@
 # COMDATs of src/game/_unsorted/PRM_006AA480_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Rebalance_for_erase@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
+R ?find@?$_Rb_tree@KU?$pair@$$CBKPAVcEffect_006AA480@@@_STL@@U?$_Select1st@U?$pair@$$CBKPAVcEffect_006AA480@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVcEffect_006AA480@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKPAVcEffect_006AA480@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKPAVcEffect_006AA480@@@_STL@@@2@@2@ABK@Z

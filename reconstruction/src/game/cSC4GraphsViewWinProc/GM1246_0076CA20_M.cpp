@@ -1,14 +1,18 @@
-//@@block 0076CA20
-extern char vt_a80810_76ca20[];
-void __cdecl Free_76ca20(void *p);
-struct E_76ca20 {
-    char pad_0xad[0x18]; void * volatile vt; void * volatile p; char rest[0x30 - 0x20];
-    void D() { vt = vt_a80810_76ca20; void *q = p; if (q) Free_76ca20(q); }
-};
-#pragma code_seg(".text$0076CA20")
-void __cdecl Destroy_76ca20(E_76ca20 *first, E_76ca20 *last)
+#include <string>
+#include "cRZString.h"
+
+struct sEntry_0076CA20
 {
-    for (; first != last; ++first)
-        first->D();
+	int field_0x00[6];
+	cRZString name;   // +0x18
+	int field_0x2c;
+};
+
+#pragma code_seg(".text$0076CA20")
+void DestroyRange_0076CA20(sEntry_0076CA20 *first, sEntry_0076CA20 *last)
+{
+	for (; first != last; ++first)
+		first->~sEntry_0076CA20();
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

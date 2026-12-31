@@ -1,21 +1,28 @@
 #include <new>
-struct Sub { int a, b, c; Sub(const Sub &); };
-struct E {
-  int a, b; Sub s1; Sub s2; int c, d;
-  E(const E &o) : a(o.a), b(o.b), s1(o.s1), s2(o.s2), c(o.c), d(o.d) {}
-};
-#pragma code_seg(".text$00587960")
-E *FUN_00587960(E *dst, unsigned n, E *src)
+
+struct sPart_00587960
 {
-    dst = (E *)(*(E * volatile*)&dst);
-    for (; n > 0; --n)
-    {
-        if (dst)
-        {
-            new (dst) E(*src);
-        }
-        dst++;
-    }
-    return dst;
+	int a, b, c;
+
+	sPart_00587960(const sPart_00587960 &other);   // 0x00464760
+};
+
+struct sRecord_00587960
+{
+	int field_0x00, field_0x04;
+	sPart_00587960 first;    // +0x08
+	sPart_00587960 second;   // +0x14
+	int field_0x20, field_0x24;
+};
+
+#pragma code_seg(".text$00587960")
+// std::uninitialized_fill_n for the record.
+sRecord_00587960 *FillRecords_00587960(sRecord_00587960 *first, unsigned int count, const sRecord_00587960 &value)
+{
+	sRecord_00587960 *current = first;
+	for (; count > 0; --count, ++current)
+		new (current) sRecord_00587960(value);
+	return current;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

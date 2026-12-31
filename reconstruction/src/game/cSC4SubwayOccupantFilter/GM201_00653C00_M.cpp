@@ -1,31 +1,91 @@
-struct G201Q_00653C00 { virtual void d0(); virtual void d1(); virtual void Release(); virtual void e3(); virtual void e4(); virtual void e5(); virtual void e6(); virtual void e7(); virtual void e8(); virtual void e9(); virtual void e10(); virtual void e11(); virtual unsigned M30(); };
-struct G201Obj_00653C00 {
-    virtual bool QI(unsigned id, void **out); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual unsigned M18(); virtual unsigned M1C(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual bool M58(unsigned v);
-};
-struct cSC4SubwayOccupantFilter_00653C00 {
-    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual bool M14(unsigned v);
-    bool IsOccupantIncluded(G201Obj_00653C00 *o);
-};
-bool __cdecl FUN_00653b80(G201Obj_00653C00 *o);
-#pragma code_seg(".text$00653C00")
-bool cSC4SubwayOccupantFilter_00653C00::IsOccupantIncluded(G201Obj_00653C00 *o)
+class cINetworkOccupant_00653C00
 {
-    G201Obj_00653C00 *q = *(G201Obj_00653C00 * volatile *)&o;
-    G201Q_00653C00 *p;
-    if (q->QI(0xa821ef94, (void **)&o)) {
-        bool b = (((G201Q_00653C00 *)o)->M30() & 0x1f4f) != 0;
-        ((G201Q_00653C00 *)o)->Release();
-        if (b) return true;
-    }
-    if (q->QI(0xca15ed6b, (void **)&p)) {
-        p->Release();
-        return true;
-    }
-    if (FUN_00653b80(q)) return true;
-    if (q->M1C() == 0xc7cc75f1) {
-        if (q->M58(0x4217)) return true;
-        if (q->M58(0x4208)) return true;
-    }
-    return M14(q->M18());
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void Release();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual void vfn_0x20();
+	virtual void vfn_0x24();
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual unsigned int GetNetworkFlags();   // +0x30
+};
+
+class cIOccupant_00653C00
+{
+public:
+	virtual bool QueryInterface(unsigned int id, void **out);
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual unsigned int GetGroup();    // +0x18
+	virtual unsigned int GetType();     // +0x1c
+	virtual void vfn_0x20();
+	virtual void vfn_0x24();
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual void vfn_0x34();
+	virtual void vfn_0x38();
+	virtual void vfn_0x3c();
+	virtual void vfn_0x40();
+	virtual void vfn_0x44();
+	virtual void vfn_0x48();
+	virtual void vfn_0x4c();
+	virtual void vfn_0x50();
+	virtual void vfn_0x54();
+	virtual bool IsInGroup(unsigned int group);   // +0x58
+};
+
+bool IsSubwayBuilding_00653C00(cIOccupant_00653C00 *occupant);   // 0x00653B80
+
+class cSC4SubwayOccupantFilter_00653C00
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual bool IsGroupIncluded(unsigned int group);   // +0x14
+
+	bool IsOccupantIncluded(cIOccupant_00653C00 *occupant);
+};
+
+#pragma code_seg(".text$00653C00")
+bool cSC4SubwayOccupantFilter_00653C00::IsOccupantIncluded(cIOccupant_00653C00 *occupant)
+{
+	cINetworkOccupant_00653C00 *network;
+	if (occupant->QueryInterface(0xa821ef94, (void **)&network))
+	{
+		bool included = (network->GetNetworkFlags() & 0x1f4f) != 0;
+		network->Release();
+		if (included)
+			return true;
+	}
+	cINetworkOccupant_00653C00 *other;
+	if (occupant->QueryInterface(0xca15ed6b, (void **)&other))
+	{
+		other->Release();
+		return true;
+	}
+	if (IsSubwayBuilding_00653C00(occupant))
+		return true;
+	if (occupant->GetType() == 0xc7cc75f1)
+	{
+		if (occupant->IsInGroup(0x4217))
+			return true;
+		if (occupant->IsInGroup(0x4208))
+			return true;
+	}
+	return IsGroupIncluded(occupant->GetGroup());
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

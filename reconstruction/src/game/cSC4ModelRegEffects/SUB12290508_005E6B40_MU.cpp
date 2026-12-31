@@ -178,8 +178,7 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 };
-#define SLOT(n) virtual void vfn_##n();
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
+// this and cIS3DModelInstance: slot names and arguments from the interface tables (the first argument of Start, Stop and SetVectorParams is an enumeration there)
 class cISC4VisualEffect_005E6B40
 {
 public:
@@ -188,17 +187,21 @@ public:
 	virtual uint32_t Release();
 	virtual void Start(int mode);                              // +0x0c
 	virtual void Stop(int mode);                               // +0x10
-	virtual bool IsStarted();                                  // +0x14
-	SLOT(0x18) SLOT(0x1c)
+	virtual bool IsStarted() const;                            // +0x14
+	virtual bool IsStopping() const;
+	virtual void SetEffectTransform(const cS3DTransform_005E6B40 &transform);
 	virtual void SetSourceTransform(const cS3DTransform_005E6B40 &transform); // +0x20
-	SLOT(0x24) SLOT(0x28)
-	virtual void SetVectorParams(int id, const cS3DVector3_005E6B40 *values, int count);   // +0x2c
+	virtual bool SetModelFromOccupant(class cISC4Occupant *occupant);
+	virtual void SetFinishNotifyMessage(uint32_t, uint32_t);
+	virtual bool SetVectorParams(int id, const cS3DVector3_005E6B40 *values, int count);   // +0x2c
 };
 // the interface with the ID 0xA818EDD8 of an animated model; the reference count lies in a virtual base
 class cIS3DModelInstanceAnimated_005E6B40 : public virtual cIUnknownBase_005E6B40
 {
 public:
-	SLOT4(0x0) SLOT4(0x1) SLOT(0x20) SLOT(0x24) SLOT(0x28)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual int GetFrame();                                    // +0x2c
 };
 class cIS3DModelInstance_005E6B40
@@ -207,7 +210,12 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	SLOT(0xc) SLOT4(0x1) SLOT(0x20)
+	virtual cIGZUnknown *GetOwner();                           // +0x0c
+	virtual void SetOwner(cIGZUnknown *owner);
+	virtual void *GetCustomData();
+	virtual void SetCustomData(void *data);
+	virtual void GetBounds(class cS3DBoundingBox &bounds);
+	virtual void GetWorldBounds(class cS3DBoundingBox &bounds);
 	virtual void GetTransform(cS3DTransform_005E6B40 &transform);       // +0x24
 };
 struct tEffectKey_005E6B40
@@ -230,7 +238,7 @@ struct tModelEffect_005E6B40
 class cSC4ModelRegEffects_005E6B40
 {
 public:
-	SLOT(0x0) SLOT(0x4) SLOT(0x8) SLOT(0xc)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual bool UpdateEffects(const cS3DVector3_005E6B40 *position, const cS3DVector3_005E6B40 *direction, float speed);   // +0x10
 
 	cRZAutoRefCount<cIS3DModelInstance_005E6B40> mModel;      // +0x4; a plain pointer is loaded a second time

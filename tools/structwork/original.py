@@ -91,6 +91,37 @@ def from_objects(res, names):
     return out
 
 
+def grades(changes):
+    """[(address, name before, name now, what is known about it)] for the functions whose method got another name, for the reader of a pull request"""
+    if not changes:
+        return []
+    import name_evidence as tool
+    from nameproof import choices
+    e, out = app(), {}
+    for _, va, old, new in changes:
+        name = tool.own(new)
+        if va not in e.d.size or va in out or old and tool.own(old)[1] == name[1] or tool.MADE.match(name[1]) or tool.HANDLER.match(new):
+            continue
+        best, ours, grade = choices.today(e.m, va, name, e.candidates(va))
+        rate = ' %.0f%%' % (100 * ours['rate']) if ours and ours['rate'] is not None else ''
+        alone = choices.today(e.m, va, name, e.m.candidates(va, ()))[2] if e.said.get(va) else grade
+        if grade in tool.AVAILABLE:
+            what = 'original name, %s%s' % (grade, rate)
+        elif ours:
+            what = '%s%s: not proven to be the original name' % (grade, rate)
+        elif best and best['grade'] in tool.AVAILABLE:
+            what = 'NOT the original name %s (%s)' % (tool.full(best['name']), best['grade'])
+        else:
+            what = 'our own name: nothing is known about it, the pull request has to say what shows it'
+        out[va] = (va, old, new, what + ('; without what readers say: %s' % alone if alone != grade else ''))
+    return [out[va] for va in sorted(out)]
+
+
+def show_grades(rows, limit=100):
+    return ['functions with another name: %d' % len(rows)] * bool(rows) + ['  %s %s, before %s: %s' % (va, new, old or 'none', w) for va, old, new, w in rows[:limit]] + \
+        ['  ... the report lists all'] * (len(rows) > limit)
+
+
 def show(found, limit=40):
     if not found:
         return []

@@ -1,43 +1,23 @@
-struct Node_0069B550 { Node_0069B550 *next; unsigned pad; unsigned key; };
-struct HT_0069B550 {
-    int pad;
-    Node_0069B550 **b;
-    Node_0069B550 **e;
-    int pad2;
-    int cnt;
-    unsigned char Free(Node_0069B550 *n);
-    void Erase(Node_0069B550 **pp);
-};
-#pragma code_seg(".text$0069B550")
-void HT_0069B550::Erase(Node_0069B550 **pp)
+// @place 0069B550 ?erase@?$hashtable@U?$pair@$$CBIUtValue_0069B550@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUtValue_0069B550@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUtValue_0069B550@@@_STL@@@2@@_STL@@QAEXABU?$_Ht_iterator@U?$pair@$$CBIUtValue_0069B550@@@_STL@@U?$_Const_traits@U?$pair@$$CBIUtValue_0069B550@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUtValue_0069B550@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUtValue_0069B550@@@_STL@@@2@@2@@Z
+// STLport's hashtable<>::erase(const const_iterator &), instantiated from the library headers. The members of the value come from its destructor in 0x0069AC70.
+#include <hash_map>
+#include <vector>
+
+struct tElement_0069B550
 {
-    Node_0069B550 *n = *pp;
-    if (n)
-    {
-        Node_0069B550 ** c_12 = e;
-        unsigned i = n->key % (unsigned)(c_12 - (*(Node_0069B550 ** volatile*)&b));
-        Node_0069B550 *f;
-        f = b[i];
-        if (f == n)
-        {
-            b[i] = f->next;
-            Free(f);
-            cnt--;
-            return;
-        }
-        Node_0069B550 *c = f->next;
-        while (c)
-        {
-            if (c == n)
-            {
-                f->next = c->next;
-                Free(c);
-                cnt--;
-                return;
-            }
-            f = c;
-            c = c->next;
-        }
-    }
-}
-#pragma code_seg()
+	~tElement_0069B550();
+	int field_0x00;
+};
+
+struct tValue_0069B550
+{
+	double field_0x00;
+	int field_0x08;
+	std::vector<tElement_0069B550> elements;
+};
+
+typedef std::pair<const unsigned int, tValue_0069B550> tPair_0069B550;
+typedef std::hashtable<tPair_0069B550, unsigned int, std::hash<unsigned int>, std::_Select1st<tPair_0069B550>, std::equal_to<unsigned int>, std::allocator<tPair_0069B550> > tHashTable_0069B550;
+
+template void tHashTable_0069B550::erase(const tHashTable_0069B550::const_iterator &);
+// submitted: 68656c6c; model claude-opus-5-6

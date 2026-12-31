@@ -1,23 +1,8 @@
 #include <hash_map>
 #include <string>
 #include <vector>
+#include "cRZString.h"
 typedef unsigned int uint32_t;
-class __declspec(novtable) cIGZString {
-public:
-    virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-    virtual uint32_t AddRef() = 0;
-    virtual uint32_t Release() = 0;
-};
-class cRZString : public cIGZString, public std::string {   // vtable 0xA80810
-public:
-    cRZString() : refCount(0) {}
-    virtual ~cRZString() {}
-    virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-    virtual uint32_t AddRef();
-    virtual uint32_t Release();
-    virtual cIGZString &Sprintf(const char *format, ...);   // 0x90F574
-    uint32_t refCount;
-};
 
 template <class T> class cRZAutoRefCount {
 public:
@@ -50,11 +35,6 @@ public:
     operator T *() const { return p; }
 
     T *p;
-};
-struct cIGZUnknown {
-    virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-    virtual uint32_t AddRef();
-    virtual uint32_t Release();
 };
 struct cISC4AudioFilter_004E7010 : cIGZUnknown { virtual bool Init(); };
 struct cIGZCOM : cIGZUnknown { virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **ppvObj); };

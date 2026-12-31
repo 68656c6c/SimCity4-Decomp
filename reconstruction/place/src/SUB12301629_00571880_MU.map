@@ -1,0 +1,9 @@
+# COMDATs of src/game/cSC4Watercraft/SUB12301629_00571880_MU.cpp placed at their original addresses (tools/check.py)
+R ??$__copy@PAUcPathStep_00571880@@PAU1@H@_STL@@YAPAUcPathStep_00571880@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R __real@00000000
+R ?erase@?$vector@UcPathStep_00571880@@V?$allocator@UcPathStep_00571880@@@_STL@@@_STL@@QAEPAUcPathStep_00571880@@PAU3@@Z
+R __real@3c8efa35
+R __real@42652ee1
+R __real@3dcccccd
+R __real@3f000000
+N __real@3c8efa35 __real@3c8efa35$00A9DA58

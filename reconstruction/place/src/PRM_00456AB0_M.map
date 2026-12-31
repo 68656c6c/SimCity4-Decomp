@@ -1,1 +1,4 @@
 # COMDATs of src/game/_unsorted/PRM_00456AB0_M.cpp placed at their original addresses (tools/check.py)
+S ?erase@?$list@VcListItem_00456AB0@@V?$allocator@VcListItem_00456AB0@@@_STL@@@_STL@@QAE?AU?$_List_iterator@VcListItem_00456AB0@@U?$_Nonconst_traits@VcListItem_00456AB0@@@_STL@@@2@U32@@Z .text$00456AB0
+K ?erase@?$list@VcListItem_00456AB0@@V?$allocator@VcListItem_00456AB0@@@_STL@@@_STL@@QAE?AU?$_List_iterator@VcListItem_00456AB0@@U?$_Nonconst_traits@VcListItem_00456AB0@@@_STL@@@2@U32@@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

@@ -1,32 +1,7 @@
 #include <string>
+#include "cRZString.h"
 typedef unsigned int uint32_t;
 
-class cIGZUnknown { public: virtual bool QueryInterface(uint32_t riid, void** ppv) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
-class cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char* s) = 0;
-	virtual void FromChar(const char* s, uint32_t len) = 0;
-	virtual const char* ToChar() const = 0;
-	virtual const char* Data() const = 0;
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	cRZString(const cRZString& src, uint32_t position = 0, uint32_t count = (uint32_t)-1) : std::string(src, position, count), refCount(0) {}
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void** ppv);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char* s);
-	virtual void FromChar(const char* s, uint32_t len);
-	virtual const char* ToChar() const;
-	virtual const char* Data() const;
-	virtual void Sprintf(const char* format, ...);
-protected:
-	uint32_t refCount;
-};
 class cSLString_0078BCA0 : public cRZString
 {
 public:
@@ -224,15 +199,15 @@ public:
 	bool on_button_activated_0078BCA0(cIGZWin* w, uint32_t id);                              // 0x0078B120
 	bool on_init_0078BCA0(cIGZWin* w);                                                       // 0x007876B0
 	bool on_shutdown_0078BCA0(cIGZWin* w);                                                   // 0x0077E440
-	bool DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t code, uint32_t id, int data);
+	bool DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t notifyCode, uint32_t id, int data);
 };
 #pragma code_seg(".text$0078BCA0")
-bool cSC4SubBudgetWindow_0078BCA0::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t code, uint32_t id, int data)
+bool cSC4SubBudgetWindow_0078BCA0::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t notifyCode, uint32_t id, int data)
 {
 	switch (msg)
 	{
 	case 5:
-		switch (code)
+		switch (notifyCode)
 		{
 		case 0xd:
 		case 0x73:
@@ -249,7 +224,7 @@ bool cSC4SubBudgetWindow_0078BCA0::DoWinMsg(cIGZWin* win, uint32_t msg, uint32_t
 		}
 		break;
 	case 3:
-		switch (code)
+		switch (notifyCode)
 		{
 		case 0xe8711255:
 			for (uint32_t i = 0; i < rows.size(); ++i)

@@ -5,10 +5,8 @@
 // messages come from a pool guarded by a critical section.
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZString.h"
 
-class cIGZString : public cIGZUnknown
-{
-};
 class cIGZSerializable : public cIGZUnknown
 {
 };

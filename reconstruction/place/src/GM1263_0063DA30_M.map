@@ -1,1 +1,13 @@
 # COMDATs of src/game/std/GM1263_0063DA30_M.cpp placed at their original addresses (tools/check.py)
+S ?clear@?$hashtable@U?$pair@$$CBVcRZString@@UtValue_0063DA30@@@_STL@@VcRZString@@UtNameHash_0063DA30@@U?$_Select1st@U?$pair@$$CBVcRZString@@UtValue_0063DA30@@@_STL@@@2@U?$equal_to@VcRZString@@@2@V?$allocator@U?$pair@$$CBVcRZString@@UtValue_0063DA30@@@_STL@@@2@@_STL@@QAEXXZ .text$0063DA30
+K ?clear@?$hashtable@U?$pair@$$CBVcRZString@@UtValue_0063DA30@@@_STL@@VcRZString@@UtNameHash_0063DA30@@U?$_Select1st@U?$pair@$$CBVcRZString@@UtValue_0063DA30@@@_STL@@@2@U?$equal_to@VcRZString@@@2@V?$allocator@U?$pair@$$CBVcRZString@@UtValue_0063DA30@@@_STL@@@2@@_STL@@QAEXXZ
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??1cRZString@@UAE@XZ
+R ??_7cRZString@@6B@
+R ??_GcRZString@@UAEPAXI@Z

@@ -1,1 +1,9 @@
 # COMDATs of src/game/std/SUB12151742_00A6CC10_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??$__uninitialized_copy@PBUcTilePiece_00A6CF00@@PAU1@@_STL@@YAPAUcTilePiece_00A6CF00@@PBU1@0PAU1@ABU__false_type@0@@Z
+R ?_M_insert_overflow@?$vector@UcTilePiece_00A6CF00@@V?$allocator@UcTilePiece_00A6CF00@@@_STL@@@_STL@@IAEXPAUcTilePiece_00A6CF00@@ABU3@ABU__false_type@2@I_N@Z
+R ?_M_push_back_aux_v@?$deque@UcTileCell_00A6CF00@@V?$allocator@UcTileCell_00A6CF00@@@_STL@@@_STL@@IAEXABUcTileCell_00A6CF00@@@Z
+R ?clear@?$deque@UcTileCell_00A6CF00@@V?$allocator@UcTileCell_00A6CF00@@@_STL@@@_STL@@QAEXXZ

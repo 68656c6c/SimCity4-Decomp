@@ -2,6 +2,7 @@
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cRZVariant.h"
 
 // the property objects come from a block pool (as in the integrated 0x005FDFD0)
 struct cPoolNode_005FF860 { cPoolNode_005FF860 *next; };
@@ -15,70 +16,6 @@ struct cBlockPool_005FF860
 extern cBlockPool_005FF860 DAT_00b0a9e8_005FF860;
 
 class cIGZString;
-class cRZVariant                                   // constructor 0x009166D4
-{
-public:
-	cRZVariant();
-	virtual void vfn_0x00_005FF860();
-	virtual void vfn_0x04_005FF860();
-	virtual void vfn_0x08_005FF860();
-	virtual void vfn_0x0c_005FF860();
-	virtual void vfn_0x10_005FF860();
-	virtual void vfn_0x14_005FF860();
-	virtual void vfn_0x18_005FF860();
-	virtual void vfn_0x1c_005FF860();
-	virtual void vfn_0x20_005FF860();
-	virtual void vfn_0x24_005FF860();
-	virtual void vfn_0x28_005FF860();
-	virtual void vfn_0x2c_005FF860();
-	virtual void vfn_0x30_005FF860();
-	virtual void vfn_0x34_005FF860();
-	virtual void vfn_0x38_005FF860();
-	virtual void vfn_0x3c_005FF860();
-	virtual void vfn_0x40_005FF860();
-	virtual void vfn_0x44_005FF860();
-	virtual void vfn_0x48_005FF860();
-	virtual void vfn_0x4c_005FF860();
-	virtual void vfn_0x50_005FF860();
-	virtual void vfn_0x54_005FF860();
-	virtual void vfn_0x58_005FF860();
-	virtual void vfn_0x5c_005FF860();
-	virtual void vfn_0x60_005FF860();
-	virtual void vfn_0x64_005FF860();
-	virtual void vfn_0x68_005FF860();
-	virtual void vfn_0x6c_005FF860();
-	virtual void vfn_0x70_005FF860();
-	virtual void vfn_0x74_005FF860();
-	virtual void vfn_0x78_005FF860();
-	virtual void vfn_0x7c_005FF860();
-	virtual void vfn_0x80_005FF860();
-	virtual void vfn_0x84_005FF860();
-	virtual void vfn_0x88_005FF860();
-	virtual void vfn_0x8c_005FF860();
-	virtual void vfn_0x90_005FF860();
-	virtual void vfn_0x94_005FF860();
-	virtual void vfn_0x98_005FF860();
-	virtual void vfn_0x9c_005FF860();
-	virtual void vfn_0xa0_005FF860();
-	virtual void vfn_0xa4_005FF860();
-	virtual void vfn_0xa8_005FF860();
-	virtual void vfn_0xac_005FF860();
-	virtual void vfn_0xb0_005FF860();
-	virtual void vfn_0xb4_005FF860();
-	virtual void vfn_0xb8_005FF860();
-	virtual void vfn_0xbc_005FF860();
-	virtual void vfn_0xc0_005FF860();
-	virtual void vfn_0xc4_005FF860();
-	virtual void vfn_0xc8_005FF860();
-	virtual void vfn_0xcc_005FF860();
-	virtual void vfn_0xd0_005FF860();
-	virtual void vfn_0xd4_005FF860();
-	virtual void vfn_0xd8_005FF860();
-	virtual void vfn_0xdc_005FF860();
-	virtual void SetValue(const cIGZString &value);     // +0xe0
-private:
-	int field_0x04[4];
-};
 
 class cISCProperty_005FF860 : public cIGZUnknown            // vtable 0x00AA6C54
 {
@@ -162,11 +99,11 @@ void cSCPropertyHolder_005FF860::AddProperty(uint32_t id, const cIGZString &valu
 	std::vector<tPropertyEntry_005FF860>::iterator it = std::lower_bound(properties.begin(), last, entry, less);
 	if (it != last && it->id == id)
 	{
-		it->property->GetPropertyValue()->SetValue(value);
+		it->property->GetPropertyValue()->SetValString(value);
 		return;
 	}
 	entry.property = new cSCBaseProperty_005FF860(id);
-	entry.property->GetPropertyValue()->SetValue(value);
+	entry.property->GetPropertyValue()->SetValString(value);
 	properties.insert(it, entry);
 }
 #pragma code_seg()

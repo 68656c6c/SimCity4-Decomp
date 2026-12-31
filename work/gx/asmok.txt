@@ -412,8 +412,8 @@
 00864A90
 # special entries of work/gx/mmx.txt, looked at one by one:
 008DE2E0 sc4_asm.h: ProbeSSE (pminsw mm0, mm0) processor test inside __try
-0086FC70 3DNow! (pi2fd): the mm3dnow.h intrinsics of cl 13.10 were not tried on it (the control flow looks hand-written) - SC4_SUPPORTS_3DNOW
-0086FD20 3DNow! (pfmul/pfadd): the same - SC4_SUPPORTS_3DNOW
+0086FC70 sc4_asm.h: SC4_DEFINE_SAMPLES_TO_FLOAT (3DNow!: pi2fd, whole hand-written function) sound library: 16-bit samples to float
+0086FD20 sc4_asm.h: SC4_DEFINE_MIX_SAMPLES (3DNow!: pfmul, pfadd, whole hand-written function) sound library: mix with a level
 # through the helpers of sc4_asm.h only (owner, 28 Dec 2026); in brackets the instructions, besides moves:
 0068BF50 sc4_asm.h: ReadTimeStampCounter (rdtsc) limit timer: start
 0068BF80 sc4_asm.h: ReadTimeStampCounter (rdtsc) limit timer: expired
@@ -441,3 +441,16 @@
 # 00407000 (pmaddwd filter: not yet looked at closely enough; add when a worker shows intrinsics cannot match it),
 # 004CC240 00695790 (already integrated), 0081FD70 (not a function start in fndb).
 00812390 sc4_asm.h: RZSwap16, RZSwap32 (bswap) cFTPConnection::cFTPConnection, port number
+# 30 Dec 2026, decided under the owner's mandate for the open questions:
+00A408E0 sc4_asm.h: RZSwap32Result (bswap) MPEG picture reader: macroblock address increment
+00A409E0 sc4_asm.h: RZSwap32Result (bswap) MPEG picture reader: luma DC
+00A40AE0 sc4_asm.h: RZSwap32Result (bswap) MPEG picture reader: chroma DC
+00A41050 sc4_asm.h: RZSwap32Result (bswap) MPEG picture reader: MPEG-1 intra block
+00A41400 sc4_asm.h: RZSwap32Result (bswap) MPEG picture reader: MPEG-2 intra block
+00A41F30 sc4_asm.h: RZSwap32Result (bswap) MPEG picture reader: intra macroblock
+00A675E0 sc4_asm.h: RZSwap32Result (bswap) MPEG audio decoder: side information
+0082FFD0 sc4_asm.h: RoundToIntResult (fld, fistp) cGZDrawContextRenderToBuffer::SetBltSource
+00720430 sc4_asm.h: QueryTimeStampCounter (cpuid, rdtsc) cSC4TrafficSimulator::PrepareAfterLoad, time limits
+00816EE0 sc4_asm.h: RZSwap16, RZSwap32 (bswap) cFTPDownloadQueue::RunThread, port number
+# 30 Dec 2026, approved by the owner:
+0082FDB0 sc4_asm.h: RoundToIntResult (fld, fistp) cGZDrawContextRenderToBuffer::SetGradientTransform

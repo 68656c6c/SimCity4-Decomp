@@ -1,1 +1,10 @@
 # COMDATs of src/game/_unsorted/GM1255_005E0860_M.cpp placed at their original addresses (tools/check.py)
+S ??_G?$tObject_005E0860@$0A@@@QAEPAXI@Z .text$005E0860
+K ??_G?$tObject_005E0860@$0A@@@QAEPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??_7?$tObject_005E0860@$0A@@@6BtBase_005E0860@@@
+R ??_7?$tObject_005E0860@$0A@@@6BcInterfaceD_005E0860@@@
+R ??_7?$tObject_005E0860@$0A@@@6BcInterfaceC_005E0860@@@
+R ??_7?$tObject_005E0860@$0A@@@6BcInterfaceB_005E0860@@@
+R ??_7?$tObject_005E0860@$0A@@@6BcInterfaceA_005E0860@@@

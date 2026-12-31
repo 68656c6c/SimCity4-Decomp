@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4WinRegionView/SUB12301402_007B5430_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AB95AC
+L __real@4b400000
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??$__copy@PAUtScreenIcon_007B5430@@PAU1@H@_STL@@YAPAUtScreenIcon_007B5430@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z

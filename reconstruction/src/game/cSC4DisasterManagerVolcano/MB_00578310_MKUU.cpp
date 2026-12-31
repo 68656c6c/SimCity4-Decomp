@@ -1,47 +1,44 @@
-void *__cdecl G82Alloc_0090CF54_00578310_00578310(unsigned);
-void __cdecl G82Free_0090CF63_00578310_00578310(void *);
-struct G82V_00578310_00578310_00578310 { virtual void s0_00578310_00578310(); virtual void s1(); virtual void Release(); };
-struct G82N_00578310_00578310_00578310 { G82N_00578310_00578310_00578310 *next, *prev; G82V_00578310_00578310_00578310 *v; };
-inline G82N_00578310_00578310_00578310 *G82find_00578310_00578310(G82N_00578310_00578310_00578310 *f, G82N_00578310_00578310_00578310 *l, G82V_00578310_00578310_00578310 *x)
+#include <algorithm>
+#include <list>
+
+class cIUnknown_00578310
 {
-    while (f != l && f->v != x) f = f->next;
-    return f;
-}
-struct G82_00578310_00578310_00578310 {
-    int v0; int v4; int v8; G82N_00578310_00578310_00578310 *head; char flag; char pad_0xad[7]; G82N_00578310_00578310_00578310 *pos;
-    bool Op(G82V_00578310_00578310_00578310 *x);
+public:
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
 };
-#pragma code_seg(".text$00578310")
-bool G82_00578310_00578310_00578310::Op(G82V_00578310_00578310_00578310 *x)
+
+typedef std::list<cIUnknown_00578310 *> tObjectList_00578310;
+
+class cObject_00578310
 {
-    if (flag)
-    {
-        G82N_00578310_00578310_00578310 *at = pos;
-        G82N_00578310_00578310_00578310 *n = (G82N_00578310_00578310_00578310 *)G82Alloc_0090CF54_00578310_00578310(sizeof(G82N_00578310_00578310_00578310));
-        if (&n->v)
-        {
-            n->v = x;
-        }
-        G82N_00578310_00578310_00578310 *pr = at->prev;
-        n->next = at;
-        n->prev = pr;
-        pr->next = n;
-        at->prev = n;
-        return true;
-    }
-    G82N_00578310_00578310_00578310 *h = head;
-    G82N_00578310_00578310_00578310 *n = G82find_00578310_00578310(h->next, h, x);
-    G82N_00578310_00578310_00578310 * c_22 = *(G82N_00578310_00578310_00578310 * volatile*)&head;
-    if (n == c_22)
-    {
-        return false;
-    }
-    G82N_00578310_00578310_00578310 *nx = n->next;
-    G82N_00578310_00578310_00578310 *pv = n->prev;
-    pv->next = nx;
-    nx->prev = pv;
-    G82Free_0090CF63_00578310_00578310(n);
-    x->Release();
-    return true;
+public:
+	bool Notify(cIUnknown_00578310 *object);
+
+private:
+	int unknown[3];
+	tObjectList_00578310 objects;             // +0x0c
+	bool inserting;                    // +0x10
+	char pad_0x11[7];
+	tObjectList_00578310::iterator position;  // +0x18
+};
+
+#pragma code_seg(".text$00578310")
+bool cObject_00578310::Notify(cIUnknown_00578310 *object)
+{
+	if (inserting)
+	{
+		objects.insert(position, object);
+		return true;
+	}
+
+	tObjectList_00578310::iterator i = std::find(objects.begin(), objects.end(), object);
+	if (i == objects.end())
+		return false;
+	objects.erase(i);
+	object->Release();
+	return true;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

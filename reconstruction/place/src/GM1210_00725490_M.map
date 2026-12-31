@@ -1,1 +1,6 @@
 # COMDATs of src/game/cSC4WaterPathFinder/GM1210_00725490_M.cpp placed at their original addresses (tools/check.py)
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??_7cISerializable_00725490@@6B@
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??_7cSimGrid_00725490@@6BcISerializable_00725490@@@
+R ??_7cSimGrid_00725490@@6BcISimGrid_00725490@@@

@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4LocalGridHelper/SUB12300302_005FB360_MU.cpp placed at their original addresses (tools/check.py)
+R __real@3f800000
+R __real@3fb0000000000000
+R __real@41800000
+N __real@41800000 __real@41800000$00A8D45C

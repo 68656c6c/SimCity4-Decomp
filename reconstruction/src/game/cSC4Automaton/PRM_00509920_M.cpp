@@ -1,22 +1,28 @@
-struct E181 { int a; int b; };
-struct G181_00509920 {
-  char pad_0xad[0xb4];
-  E181 **b4;
-  E181 **b8;
-  int M();
-};
-#pragma code_seg(".text$00509920")
-int G181_00509920::M()
+#include <vector>
+
+struct sItem_00509920
 {
-    int r;
-    r = 0;
-    E181 ** c_182 = b4;
-    E181 ** c_4 = c_182;
-    if (c_4 != (*(E181 ** volatile*)&b8))
-    {
-        r = b8[-1]->b;
-    }
-    return r;
-    E181 ** c_159 = *(E181 ** volatile*)&b8;
+	int field_0x00;
+	int value;
+};
+
+class cOwner_00509920
+{
+public:
+	int GetLastValue();
+
+private:
+	char pad_0x00[0xb4];
+	std::vector<sItem_00509920 *> items;   // +0xb4
+};
+
+#pragma code_seg(".text$00509920")
+int cOwner_00509920::GetLastValue()
+{
+	int value = 0;
+	if (!items.empty())
+		value = items.back()->value;
+	return value;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

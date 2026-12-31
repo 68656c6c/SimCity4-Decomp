@@ -5,37 +5,7 @@
 #include <list>
 #include <vector>
 #include <stddef.h>
-
-typedef unsigned char uint8_t;
-typedef unsigned short uint16_t;
-typedef short int16_t;
-typedef unsigned int uint32_t;
-typedef int int32_t;
-typedef __int64 int64_t;
-
-class cIGZOStream_00712400
-{
-public:
-    virtual bool QueryInterface(uint32_t iid, void** out);
-    virtual uint32_t AddRef();
-    virtual uint32_t Release();
-    virtual bool Flush();
-    virtual void SetSint8(char value);
-    virtual void SetUint8(uint8_t value);
-    virtual void SetSint16(int16_t value);
-    virtual void SetUint16(uint16_t value);
-    virtual void SetSint32(int32_t value);
-    virtual void SetUint32(uint32_t value);
-    virtual void SetSint64(int64_t value);
-    virtual void SetUint64(unsigned __int64 value);
-    virtual void SetFloat32(float value);
-    virtual void SetFloat64(double value);
-    virtual void vfn_0x38();
-    virtual void vfn_0x3c();
-    virtual void vfn_0x40();
-    virtual void vfn_0x44();
-    virtual bool GetError();
-};
+#include "cIGZOStream.h"
 
 class cIGZSerializable_00712400
 {
@@ -43,15 +13,15 @@ public:
     virtual bool QueryInterface(uint32_t iid, void** out);
     virtual uint32_t AddRef();
     virtual uint32_t Release();
-    virtual bool Write(cIGZOStream_00712400& stream) const;   // 0x0c
+    virtual bool Write(cIGZOStream& stream) const;   // 0x0c
 };
 class cS3DVector3_00712400 { public: float x, y, z; };
 
-bool __cdecl SC4WriteGZSerializable_00712400(cIGZOStream_00712400& stream, const cIGZSerializable_00712400* object);
-cIGZOStream_00712400& __cdecl WriteBool_00712400(cIGZOStream_00712400& stream, bool value);
-cIGZOStream_00712400& __cdecl WriteRecordA_00712400(cIGZOStream_00712400& stream, const void* record);
-cIGZOStream_00712400& __cdecl WriteRecordB_00712400(cIGZOStream_00712400& stream, const void* record);
-cIGZOStream_00712400& __cdecl operator<<(cIGZOStream_00712400& stream, const cS3DVector3_00712400& v);
+bool __cdecl SC4WriteGZSerializable_00712400(cIGZOStream& stream, const cIGZSerializable_00712400* object);
+cIGZOStream& __cdecl WriteBool_00712400(cIGZOStream& stream, bool value);
+cIGZOStream& __cdecl WriteRecordA_00712400(cIGZOStream& stream, const void* record);
+cIGZOStream& __cdecl WriteRecordB_00712400(cIGZOStream& stream, const void* record);
+cIGZOStream& __cdecl operator<<(cIGZOStream& stream, const cS3DVector3_00712400& v);
 
 class cTrafficMapEntry_00712400
 {
@@ -62,7 +32,7 @@ public:
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-    virtual bool Write(cIGZOStream_00712400& stream);
+    virtual bool Write(cIGZOStream& stream);
 };
 
 struct TileTrafficBlock_00712400
@@ -198,7 +168,7 @@ public:
 class cSC4TrafficSimulator_00712400 : public cSC4TrafficSimulatorBase_00712400, public cIGZSerializable_00712400
 {
 public:
-    virtual bool Write(cIGZOStream_00712400& stream) const;
+    virtual bool Write(cIGZOStream& stream) const;
 
 private:
     uint8_t pad_0x0c[0x30 - 0x0c];
@@ -322,48 +292,48 @@ SC4_OFFSET_CHECK_00712400(FerryRoute_00712400, inUse, 0x1c);
 SC4_OFFSET_CHECK_00712400(FerryDock_00712400, a, 0x24);
 
 // The simple types go to the stream through inline operators, as the larger ones do through functions.
-inline cIGZOStream_00712400& operator<<(cIGZOStream_00712400& stream, uint8_t value)
+inline cIGZOStream& operator<<(cIGZOStream& stream, uint8_t value)
 {
     stream.SetUint8(value);
     return stream;
 }
-inline cIGZOStream_00712400& operator<<(cIGZOStream_00712400& stream, uint16_t value)
+inline cIGZOStream& operator<<(cIGZOStream& stream, uint16_t value)
 {
     stream.SetUint16(value);
     return stream;
 }
-inline cIGZOStream_00712400& operator<<(cIGZOStream_00712400& stream, int16_t value)
+inline cIGZOStream& operator<<(cIGZOStream& stream, int16_t value)
 {
     stream.SetSint16(value);
     return stream;
 }
-inline cIGZOStream_00712400& operator<<(cIGZOStream_00712400& stream, uint32_t value)
+inline cIGZOStream& operator<<(cIGZOStream& stream, uint32_t value)
 {
     stream.SetUint32(value);
     return stream;
 }
-inline cIGZOStream_00712400& operator<<(cIGZOStream_00712400& stream, int32_t value)
+inline cIGZOStream& operator<<(cIGZOStream& stream, int32_t value)
 {
     stream.SetSint32(value);
     return stream;
 }
-inline cIGZOStream_00712400& operator<<(cIGZOStream_00712400& stream, float value)
+inline cIGZOStream& operator<<(cIGZOStream& stream, float value)
 {
     stream.SetFloat32(value);
     return stream;
 }
-inline cIGZOStream_00712400& operator<<(cIGZOStream_00712400& stream, double value)
+inline cIGZOStream& operator<<(cIGZOStream& stream, double value)
 {
     stream.SetFloat64(value);
     return stream;
 }
-inline cIGZOStream_00712400& operator<<(cIGZOStream_00712400& stream, int64_t value)
+inline cIGZOStream& operator<<(cIGZOStream& stream, int64_t value)
 {
     stream.SetSint64(value);
     return stream;
 }
 #pragma code_seg(".text$00712400")
-bool cSC4TrafficSimulator_00712400::Write(cIGZOStream_00712400& stream) const
+bool cSC4TrafficSimulator_00712400::Write(cIGZOStream& stream) const
 {
     stream << static_cast<uint16_t>(0x29);
     stream << static_cast<int32_t>(0xd);

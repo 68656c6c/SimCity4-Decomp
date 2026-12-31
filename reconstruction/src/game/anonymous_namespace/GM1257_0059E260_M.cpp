@@ -1,35 +1,42 @@
-//@@block 0059E260
-struct VA_0059E260 { char *a, *b, *c; bool Range_00407FA0(const char *f, const char *l, void *k); void Assign_00408A70(char *f, char *l, void *k); };
-struct SK_0059E260 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void s13(int a, void *p); };
-extern const char DAT_00a80bf0[];
-void __cdecl Del_0090cf63(void *p);
-#pragma code_seg(".text$0059E260")
-void __stdcall F_0059E260(char *t)
+#include <string>
+#include "cRZString.h"
+
+class cISink_0059E260
 {
-    char *ss = *(char * volatile *)&t;
-    SK_0059E260 *sk = *(SK_0059E260 **)(ss + 0x90);
-    if (sk)
-    {
-        sk->s13(*(int *)(ss + 0x3c8), (void *)(ss + 0x3d8));
-    }
-    struct { int x; VA_0059E260 loc; int y; } L;
-    VA_0059E260 &tmp = L.loc;
-    tmp.a = 0;
-    tmp.b = 0;
-    tmp.c = 0;
-    tmp.Range_00407FA0(DAT_00a80bf0, DAT_00a80bf0, &t);
-    VA_0059E260 *v = (VA_0059E260 *)(ss + 0x3c8);
-    char * c_115 = *(char * volatile*)&tmp.a;
-    char *p = c_115;
-    if (&tmp != v)
-    {
-        v->Assign_00408A70(p, tmp.b, &t);
-    }
-    if (p)
-    {
-        Del_0090cf63(p);
-    }
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1c();
+	virtual void vfn_0x20();
+	virtual void vfn_0x24();
+	virtual void vfn_0x28();
+	virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual void vfn_0x34(const char *text, int *value);   // +0x34
+};
+
+struct sOwner_0059E260
+{
+	char pad_0x00[0x90];
+	cISink_0059E260 *sink;   // +0x90
+	char pad_0x94[0x334];
+	std::string text;   // +0x3c8
+	int field_0x3d4;
+	int field_0x3d8;
+};
+
+#pragma code_seg(".text$0059E260")
+void __stdcall ResetText_0059E260(sOwner_0059E260 *owner)
+{
+	cISink_0059E260 *sink = owner->sink;
+	if (sink)
+		sink->vfn_0x34(owner->text.c_str(), &owner->field_0x3d8);
+	owner->text = cRZString("");
 }
 #pragma code_seg()
-
-
+// submitted: 68656c6c; model claude-opus-5-6

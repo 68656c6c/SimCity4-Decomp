@@ -2,6 +2,7 @@
 #include <vector>
 #include <string>
 #include "cRZRect.h"
+#include "cRZString.h"
 typedef unsigned int uint32_t;
 
 template <class T> struct cRZAutoRefCount {
@@ -12,26 +13,6 @@ template <class T> struct cRZAutoRefCount {
 	void **AsPPVoid();                                  // 0x4F20A0, the same out of line
 	T *operator->() const { return object; }
 	operator T *() const { return object; }
-};
-struct cIGZUnknown {
-	virtual bool QueryInterface(uint32_t iid, void **out); // +0x00
-	virtual uint32_t AddRef();                          // +0x04
-	virtual uint32_t Release();                         // +0x08
-};
-class __declspec(novtable) cIGZString {
-public:
-	virtual bool QueryInterface(uint32_t iid, void **out) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-class cRZString : public cIGZString, public std::string {   // vtable 0xA80810
-public:
-	cRZString();                                        // 0x578390
-	virtual ~cRZString() {}                             // 0x414250
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	uint32_t refCount;
 };
 struct cGZColor_00646260 {
 	unsigned char blue, green, red, alpha;

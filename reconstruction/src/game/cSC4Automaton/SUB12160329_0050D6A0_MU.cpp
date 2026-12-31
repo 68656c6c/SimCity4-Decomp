@@ -1,23 +1,12 @@
 #include <string>
 #include <map>
 #include <hash_map>
+#include "cRZString.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-class cIGZStringNV_0050D6A0_0050D6A0
-{
-public:
-    virtual bool QueryInterface(unsigned riid, void **ppvObj);
-    virtual unsigned AddRef();
-    virtual unsigned Release();
-};
-class cRZString : public cIGZStringNV_0050D6A0_0050D6A0, public std::string
-{
-public:
-    unsigned refCount;
-};
 struct Auto_0050D6A0_0050D6A0 {
     V1 V1 V1
     virtual void SetA(int);

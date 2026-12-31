@@ -1,13 +1,5 @@
 #include <string>
-struct __declspec(novtable) cIGZString { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
-class cRZString : public cIGZString, public std::string {
-public:
-    cRZString();
-    cRZString(const char *s, unsigned n) : std::string(s, n), refCount(0) {}
-    bool Split(char sep, cRZString *rest);
-    virtual ~cRZString() {}
-    unsigned refCount;
-};
+#include "cRZString.h"
 struct cIGZUrl_0078D140 {
     virtual void v0_0078D140(); virtual void v1_0078D140(); virtual void v2_0078D140(); virtual void v3(); virtual void v4(); virtual void v5_0078D140();
     virtual const char *Data(); virtual unsigned Len();
@@ -32,7 +24,7 @@ bool __stdcall HandleUrl_0078D140(cIGZUrl_0078D140 *url, int unused)
     {
         s.erase(0, 13);
         cRZString rest;
-        s.Split('?', &rest);
+        s.SplitTokenSeparated('?', rest);
     }
     else if (s.find("advice") == 6 && s.size() >= 12 && s[12] == '/')
     {

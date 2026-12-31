@@ -20,6 +20,6 @@ N ?Insert@cRZString@@UAEAAVcIGZString@@IABV2@@Z ?Insert@cRZString@@UAEAAVcIGZStr
 N ?Find@cRZString@@UBEIPBDI_N@Z ?Find@cRZString@@UBEIPBDI_N@Z$F
 N ?FromChar@cRZString@@UAEXPBD@Z ?FromChar@cRZString@@UAEXPBD@Z$F
 N ?FromChar@cRZString@@UAEXPBDI@Z ?FromChar@cRZString@@UAEXPBDI@Z$F
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
 N ?Replace@cRZString@@UAEAAVcIGZString@@IPBDI@Z ?Replace@cRZString@@UAEAAVcIGZString@@IPBDI@Z$F
 N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F

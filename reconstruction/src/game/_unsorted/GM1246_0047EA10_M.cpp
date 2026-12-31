@@ -1,16 +1,24 @@
-//@@block 0047EA10
-extern char vt_a80810_47ea10[];
-void __cdecl Free_47ea10(void *p);
-struct T_47ea10 {
-    void * volatile vt; void * volatile p;
-    ~T_47ea10() { vt = vt_a80810_47ea10; void *q = p; if (q) Free_47ea10(q); }
-};
-struct E_47ea10 { int a; int b; T_47ea10 t; };
-inline void Dealloc_47ea10(void *p) { if (p) Free_47ea10(p); }
-#pragma code_seg(".text$0047EA10")
-void __stdcall Delete_47ea10(E_47ea10 *e)
+#include <memory>
+#include <string>
+#include "cRZString.h"
+
+struct sNode_0047EA10
 {
-    e->~E_47ea10();
-    Dealloc_47ea10(e);
+	int field_0x00, field_0x04;
+	cRZString name;   // +0x08
+};
+
+class cOwner_0047EA10
+{
+public:
+	void DeleteNode(sNode_0047EA10 *node);
+};
+
+#pragma code_seg(".text$0047EA10")
+void cOwner_0047EA10::DeleteNode(sNode_0047EA10 *node)
+{
+	node->~sNode_0047EA10();
+	std::allocator<sNode_0047EA10>().deallocate(node, 1);
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

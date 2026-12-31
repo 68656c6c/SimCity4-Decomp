@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4NetworkTool/SUB12300940_00636690_MU.cpp placed at their original addresses (tools/check.py)
+R ?InsertEqualityConstraint@cSC4NetworkTool_00636690@@QAEXHH@Z
+R ?GetCrossSections@cSC4NetworkTool_00636690@@QAE_NPAUcSC4NetworkCellInfo_00636690@@HHPAH11PA_N@Z

@@ -1,28 +1,63 @@
-//@@block 0078D080
-struct gm1249_IR_0078D080 { virtual void v0(); virtual void v1(); virtual void v2(); };
-extern char gm1249_VT_00ab55a0[], gm1249_VT_00ab5584[];
-void gm1249_Free_005e5620(void *);
-struct gm1249_O_0078D080 {
-    void * volatile vt0; int f4; void * volatile vt8; gm1249_IR_0078D080 *fc;
-    void Base_0090d964();
-    gm1249_O_0078D080 *Dtor(unsigned char flags);
-};
-#pragma code_seg(".text$0078D080")
-gm1249_O_0078D080 *gm1249_O_0078D080::Dtor(unsigned char flags)
+// @place 0078D080 ??_G?$tObject_0078D080@$0A@@@UAEPAXI@Z
+class cIUnknown_0078D080
 {
-    vt0 = gm1249_VT_00ab55a0;
-    vt8 = gm1249_VT_00ab5584;
-    gm1249_IR_0078D080 * c_4 = *(gm1249_IR_0078D080 * volatile*)&fc;
-    if (c_4)
-    {
-        c_4->v2();
-    }
-    Base_0090d964();
-    if (flags & 1)
-    {
-        gm1249_Free_005e5620(this);
-    }
-    return this;
-}
-#pragma code_seg()
+public:
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
+};
 
+struct tAutoPtr_0078D080
+{
+	tAutoPtr_0078D080() : object(0) {}
+	~tAutoPtr_0078D080() { if (object) object->Release(); }
+	tAutoPtr_0078D080 &operator=(cIUnknown_0078D080 *other)
+	{
+		cIUnknown_0078D080 *old = object;
+		if (other != old)
+		{
+			if (other)
+				other->AddRef();
+			object = other;
+			if (old)
+				old->Release();
+		}
+		return *this;
+	}
+	cIUnknown_0078D080 *object;
+};
+
+// reference counting base, 8 bytes
+class cRZUnknown_0078D080
+{
+public:
+	cRZUnknown_0078D080();
+	virtual ~cRZUnknown_0078D080();   // slot 0
+	virtual void UnknownMethod();
+
+private:
+	int refCount;
+};
+
+class __declspec(novtable) cInterfaceA_0078D080
+{
+public:
+	virtual void MethodA();
+};
+
+template <int N> class tObject_0078D080 : public cRZUnknown_0078D080, public cInterfaceA_0078D080
+{
+public:
+	tObject_0078D080() {}
+	virtual ~tObject_0078D080() {}
+	static void operator delete(void *object);   // 0x005E5620
+	virtual void MethodA();
+	virtual void UnknownMethod();
+
+private:
+	tAutoPtr_0078D080 reference;   // +0x0c
+};
+
+// the function is the scalar deleting destructor, which the compiler generates
+template class tObject_0078D080<0>;
+// submitted: 68656c6c; model claude-opus-5-6

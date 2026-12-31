@@ -1,53 +1,41 @@
 // flags: o1
-// Small methods of the sound stream/buffer class (service FDED7F31; names
-// inferred). See dec/f19_snd1.cpp for the notation.
-#include <stddef.h>
-#include "gzcom.h"
-#include <string.h>
-
-template <int N> struct SlotIdx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(SlotIdx<N>) = 0; };
-template <> struct Fill<0> {};
-#define IFACE(name, slot, ret, args) struct name : Fill<slot> { virtual ret m args = 0; }
-#define FLD(T, off) (*(T *)((char *)this + (off)))
-
-struct IComBase
+// Constructor of the sound stream/buffer class (service FDED7F31; names inferred).
+class __declspec(novtable) cInterfaceA_00878E1F
 {
-	virtual long __stdcall QI(const void *, void **) = 0;
-	virtual uint32_t __stdcall AddRef() = 0;
-	virtual uint32_t __stdcall Release() = 0;
+public:
+	virtual void MethodA();
 };
-template <int N> struct CFill : CFill<N - 1> { virtual void f(SlotIdx<N>) = 0; };
-template <> struct CFill<3> : IComBase {};
-#define CIFACE(name, slot, ret, args) struct name : CFill<slot> { virtual ret __stdcall m args = 0; }
-CIFACE(DSGetCurPos, 4, long, (uint32_t *, uint32_t *));
-CIFACE(DSGetPan, 7, long, (long *));
-CIFACE(DSGetFreq, 8, long, (uint32_t *));
-CIFACE(DSGetStatus, 9, long, (uint32_t *));
-CIFACE(DSSetCurPos, 13, long, (uint32_t));
-CIFACE(DSSetVol, 15, long, (long));
-CIFACE(DSSetPan, 16, long, (long));
-CIFACE(DSSetFreq, 17, long, (uint32_t));
-IFACE(S18b, 18, bool, ());
-IFACE(S28i, 28, int, ());
 
-IFACE(S4v, 4, void, ());
-IFACE(S37d, 37, void, (int));
-IFACE(S6r, 6, uint32_t, ());
-IFACE(S7r, 7, uint32_t, ());
-IFACE(S35v, 35, void, (uint32_t, uint32_t, uint32_t));
-
-IFACE(S16b, 16, bool, ());
-struct SVrel { SVrel *M8E1F(); };
-#pragma code_seg(".text$00878E1F")
-SVrel *SVrel::M8E1F()
+class cInterfaceB_00878E1F
 {
-	FLD(volatile uint32_t, 4) = 0xAC2AD8;
-	FLD(volatile float, 0xC) = 1.0f;
-	{ uint32_t *p = &FLD(uint32_t, 8); *p = 0; }
-	FLD(uint32_t, 0x10) = 0;
-	FLD(uint32_t, 0) = 0xAC2F70;
-	FLD(uint32_t, 4) = 0xAC2F3C;
-	return this;
+public:
+	virtual void MethodB();
+};
+
+class __declspec(novtable) cBase_00878E1F : public cInterfaceA_00878E1F, public cInterfaceB_00878E1F
+{
+public:
+	cBase_00878E1F() : f08(0), f0c(1.0f), f10(0) {}
+	virtual void MethodA();
+	virtual void MethodB();
+
+private:
+	int f08;
+	float f0c;
+	int f10;
+};
+
+class cObject_00878E1F : public cBase_00878E1F
+{
+public:
+	cObject_00878E1F();
+	virtual void MethodA();
+	virtual void MethodB();
+};
+
+#pragma code_seg(".text$00878E1F")
+cObject_00878E1F::cObject_00878E1F()
+{
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

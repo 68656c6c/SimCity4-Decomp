@@ -1,1 +1,5 @@
 # COMDATs of src/game/cSC4CheatCodeEntryDialog/GM378_0079BD00_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cObject_0079BD00@@6B@ .rdata$00AB7010
+S ??_7cObject_0079BD00@@6BcInterfaceA_0079BD00@@@ .rdata$00AB7020
+S ??_7cObject_0079BD00@@6BcWindowPart_0079BD00@@@ .rdata$00AB7078
+R ??_7cInterfaceB_0079BD00@@6B@

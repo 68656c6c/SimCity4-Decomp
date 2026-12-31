@@ -1,1 +1,10 @@
 # COMDATs of src/game/_unsorted/GM1650_0042F5D0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??_7cInterfaceB_0042F5D0@@6B@
+R ??_7cInterfaceC_0042F5D0@@6B@
+R ?erase@?$vector@UtAutoPtr_0042F5D0@@V?$allocator@UtAutoPtr_0042F5D0@@@_STL@@@_STL@@QAEPAUtAutoPtr_0042F5D0@@PAU3@0@Z
+R ?_M_fill_insert@?$vector@UtAutoPtr_0042F5D0@@V?$allocator@UtAutoPtr_0042F5D0@@@_STL@@@_STL@@QAEXPAUtAutoPtr_0042F5D0@@IABU3@@Z
+R ??_7cObject_0042F5D0@@6BcInterfaceC_0042F5D0@@@
+R ??_7cObject_0042F5D0@@6BcInterfaceB_0042F5D0@@@
+R ??_7cObject_0042F5D0@@6BcInterfaceA_0042F5D0@@@

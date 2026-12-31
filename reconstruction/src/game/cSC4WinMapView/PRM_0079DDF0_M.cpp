@@ -1,13 +1,10 @@
-extern const float K79a, K79b;
+extern const float kValueWithoutDivisor_0079DDF0;   // 0x00A81054
+extern const float kScale_0079DDF0;                 // 0x00A80AA0
+
 #pragma code_seg(".text$0079DDF0")
-void F79(short *p, short d)
+void ScaleAndDivide_0079DDF0(short *value, unsigned short divisor)
 {
-    if (0 == d)
-    {
-        short * c_6 = *(short * volatile*)&p;
-        *c_6 = (short)K79a;
-        return;
-    }
-    *p = (short)((float)*p * K79b / (float)(unsigned short)d);
+	*value = (short)(divisor == 0 ? kValueWithoutDivisor_0079DDF0 : (float)*value * kScale_0079DDF0 / (float)divisor);
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

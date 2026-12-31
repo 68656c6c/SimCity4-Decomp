@@ -1,35 +1,48 @@
-//@@block 0057EFD0
-struct G130Q_0057EFD0_0057EFD0 { virtual int QI(unsigned iid, void **out); };
-struct G130H_0057EFD0_0057EFD0 { void *p; G130H_0057EFD0_0057EFD0() { p = 0; } };
-struct G130N_0057EFD0_0057EFD0 { G130N_0057EFD0_0057EFD0 *next; int pad; G130Q_0057EFD0_0057EFD0 *obj; };
-struct G130I_0057EFD0_0057EFD0 {
-    virtual void v0_0057EFD0(); virtual void V1();
-    G130I_0057EFD0_0057EFD0 *Ctor_0057EF20();
-    void Init_0057ED10();
-};
-struct G130C_0057EFD0_0057EFD0 {
-    int a[5];
-    G130N_0057EFD0_0057EFD0 *head;
-    void *Get_0057EFD0();
-};
-void *__cdecl G130New_005E55E0_0057EFD0(unsigned n);
-#pragma code_seg(".text$0057EFD0")
-void *G130C_0057EFD0_0057EFD0::Get_0057EFD0()
+#include <list>
+
+class cIUnknown_0057EFD0
 {
-    if (head->next == (G130N_0057EFD0_0057EFD0 *)head) {
-        G130I_0057EFD0_0057EFD0 *p = (G130I_0057EFD0_0057EFD0 *)G130New_005E55E0_0057EFD0(0x40);
-        if (p) p = p->Ctor_0057EF20(); else p = 0;
-        p->Init_0057ED10();
-        p->V1();
-        return p;
-    }
-    G130Q_0057EFD0_0057EFD0 *o = (*(G130N_0057EFD0_0057EFD0 * volatile *)&head)->next->obj;
-    void *r = 0;
-    o->QI(0xebfb0403, &r);
-    return r;
+public:
+	virtual bool QueryInterface(unsigned int id, void **out);
+};
+
+class cDisasterInstance_0057EFD0
+{
+public:
+	virtual void vfn_0x00();
+	virtual void AddRef();
+
+	cDisasterInstance_0057EFD0();   // 0x0057EF20
+	void Init();             // 0x0057ED10
+
+private:
+	char pad_0x04[0x3c];
+};
+
+class cSC4DisasterManagerToxic_0057EFD0
+{
+public:
+	void *GetInstance();
+
+private:
+	int fields[5];
+	std::list<cIUnknown_0057EFD0 *> instances;   // +0x14
+};
+
+#pragma code_seg(".text$0057EFD0")
+void *cSC4DisasterManagerToxic_0057EFD0::GetInstance()
+{
+	if (instances.empty())
+	{
+		cDisasterInstance_0057EFD0 *created = new cDisasterInstance_0057EFD0;
+		created->Init();
+		created->AddRef();
+		return created;
+	}
+	cIUnknown_0057EFD0 *first = instances.front();
+	void *instance = 0;
+	first->QueryInterface(0xebfb0403, &instance);
+	return instance;
 }
 #pragma code_seg()
-
-
-
-
+// submitted: 68656c6c; model claude-opus-5-6

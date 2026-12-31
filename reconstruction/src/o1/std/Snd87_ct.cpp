@@ -3,6 +3,8 @@
 // inferred). See dec/f19_snd1.cpp for the notation.
 #include <stddef.h>
 #include "gzcom.h"
+#include <string>
+#include "cRZString.h"
 #include <string.h>
 
 template <int N> struct SlotIdx {};
@@ -106,162 +108,97 @@ struct cSndSvcPtr
 	~cSndSvcPtr();   // 0x007CE1A0
 	void *p;
 };
-struct sCSInit { void Ctor(); };   // 0x00930B91
-struct cNameTmp91 { void Ctor(const void *name); };   // 0x0040AE00
-struct SVct
+struct cSndLock { cSndLock(); ~cSndLock(); uint32_t data[2]; };   // 0x00930B91, 0x00930B02
+struct IRelease91 { virtual void a0(); virtual void a1(); virtual void Release(); };
+struct tSndRef { tSndRef() : object(0) {} ~tSndRef() { if (object) object->Release(); } IRelease91 *object; };
+struct __declspec(novtable) cSndI0 { virtual void i0(); };
+struct cSndI1 { virtual void i1(); };
+struct cSndI2 { virtual void i2(); };
+struct cSndI3 { virtual void i3(); };
+struct cSndI4 { virtual void i4(); };
+struct cSndI5 { virtual void i5(); };
+struct SVct : cSndI0, cSndI1, cSndI2, cSndI3, cSndI4, cSndI5
 {
-	SVct *Ctor();
-	SVct *Ctor2(const void *name, int x);   // 0x008778A2
-	void Dtor();                            // 0x00877A12
+	SVct();
+	SVct(const cIGZString &name, int x);   // 0x008778A2
+	~SVct();                         // 0x00877A12
+	virtual void i0(); virtual void i1(); virtual void i2(); virtual void i3(); virtual void i4(); virtual void i5();
 	bool M6990();                           // 0x00876990
 	void M6A7B();                           // 0x00876A7B
 	void M64B6();                           // 0x008764B6
+
+	tSndRef f18;
+	cRZString f1c;
+	uint32_t f30;
+	cRZString f34;
+	bool f48, f49, f4a, f4b, f4c, f4d, f4e, f4f;
+	uint32_t f50;
+	bool f54;
+	uint32_t f58, f5c, f60;
+	cSndLock lock;            // +0x64
+	bool f6c;
+	uint32_t f70, f74;
+	void *f78;
+	int f7c;
+	void *buffers[8];         // +0x80
+	uint32_t fa0;
+	char fa4[0x14];
+	void *fb8;
+	bool fbc;
+	uint32_t fc0, fc4, fc8;
+	bool fcc;
+	void *fd0, *fd4;
 };
-struct sCSDtor91 { void Dtor(); };          // 0x00930B02
-struct cLITextD { void Dtor(); };           // 0x00414250
-struct IRelease91 { virtual void a0(); virtual void a1(); virtual void Release(); };
 #pragma code_seg(".text$00877672")
-SVct *SVct::Ctor()
+SVct::SVct()
+	: f30(0), f48(false), f49(false), f4a(false), f4b(false), f4c(false), f4d(false), f4e(false), f4f(false), f50(0x400), f54(false), f58(0), f5c(2), f60(0x40), f6c(false), f78(0), f7c(0), fa0(0), fb8(0), fbc(false), fc0(1), fc4(0x100E0), fc8(0), fcc(false), fd0(0), fd4(0)
 {
-	FLD(volatile uint32_t, 4) = 0xAC2BAC;
-	FLD(volatile uint32_t, 8) = 0xAC2BC0;
-	FLD(volatile uint32_t, 0xC) = 0xA943C0;
-	FLD(volatile uint32_t, 0x10) = 0xAC2BDC;
-	FLD(volatile uint32_t, 0x14) = 0xAC2BF0;
-	FLD(volatile uint32_t, 0) = 0xAC2C88;
-	FLD(volatile uint32_t, 4) = 0xAC2C70;
-	FLD(volatile uint32_t, 8) = 0xAC2C54;
-	FLD(volatile uint32_t, 0xC) = 0xAC2C44;
-	FLD(volatile uint32_t, 0x10) = 0xAC2C30;
-	FLD(volatile uint32_t, 0x14) = 0xAC2C18;
-	FLD(volatile uint32_t, 0x18) = 0;
-	FLD(cLIText, 0x1C).Ctor();
-	FLD(uint32_t, 0x30) = 0;
-	FLD(cLIText, 0x34).Ctor();
-	FLD(bool, 0x48) = false;
-	FLD(bool, 0x49) = false;
-	FLD(bool, 0x4A) = false;
-	FLD(bool, 0x4B) = false;
-	FLD(bool, 0x4C) = false;
-	FLD(bool, 0x4D) = false;
-	FLD(bool, 0x4E) = false;
-	FLD(bool, 0x4F) = false;
-	FLD(uint32_t, 0x50) = 0x400;
-	FLD(bool, 0x54) = false;
-	FLD(uint32_t, 0x58) = 0;
-	FLD(uint32_t, 0x5C) = 2;
-	FLD(uint32_t, 0x60) = 0x40;
-	FLD(sCSInit, 0x64).Ctor();
-	FLD(bool, 0x6C) = false;
-	FLD(void *, 0x78) = 0;
-	FLD(void *, 0x7C) = 0;
-	FLD(uint32_t, 0xA0) = 0;
-	FLD(void *, 0xB8) = 0;
-	FLD(bool, 0xBC) = false;
-	FLD(uint32_t, 0xC0) = 1;
-	FLD(uint32_t, 0xC4) = 0x100E0;
-	FLD(uint32_t, 0xC8) = 0;
-	FLD(bool, 0xCC) = false;
-	FLD(void *, 0xD0) = 0;
-	FLD(void *, 0xD4) = 0;
 	for (int i = 0; i < 8; i++)
-		FLD(void *, 0x80 + i * 4) = 0;
-	memset(&FLD(char, 0xA4), 0, 0x14);
+		buffers[i] = 0;
+	memset(fa4, 0, 0x14);
 	cRZSysServPtrGameB<cIGZService106077D2, 0x106077D2, 0x23CECBA0> a;
-	FLD(void *, 0xD0) = a.srv;
+	fd0 = a.srv;
 	cSndSvcPtr b;
-	FLD(void *, 0xD4) = b.p;
+	fd4 = b.p;
 	{
-		cRZCriticalSectionHolder lock(gSndCS);
+		cRZCriticalSectionHolder guard(gSndCS);
 		gSndBufs.insert((uint32_t)this);
 	}
-	return this;
 }
 #pragma code_seg(".text$008778A2")
-SVct *SVct::Ctor2(const void *name, int x)
+SVct::SVct(const cIGZString &name, int x)
+	: f30(0), f34(name), f48(false), f49(false), f4a(false), f4b(false), f4c(false), f4d(false), f4e(false), f4f(false), f50(0x400), f54(false), f58(0), f5c(1), f60(0x40), f6c(false), f78(0), f7c(x), fa0(0), fb8(0), fbc(false), fc0(1), fc4(0x100E0), fc8(0), fd0(0), fd4(0)
 {
-	FLD(volatile uint32_t, 4) = 0xAC2BAC;
-	FLD(volatile uint32_t, 8) = 0xAC2BC0;
-	FLD(volatile uint32_t, 0xC) = 0xA943C0;
-	FLD(volatile uint32_t, 0x10) = 0xAC2BDC;
-	FLD(volatile uint32_t, 0x14) = 0xAC2BF0;
-	FLD(volatile uint32_t, 0) = 0xAC2C88;
-	FLD(volatile uint32_t, 4) = 0xAC2C70;
-	FLD(volatile uint32_t, 8) = 0xAC2C54;
-	FLD(volatile uint32_t, 0xC) = 0xAC2C44;
-	FLD(volatile uint32_t, 0x10) = 0xAC2C30;
-	FLD(volatile uint32_t, 0x14) = 0xAC2C18;
-	FLD(volatile uint32_t, 0x18) = 0;
-	FLD(cLIText, 0x1C).Ctor();
-	FLD(uint32_t, 0x30) = 0;
-	FLD(cNameTmp91, 0x34).Ctor(name);
-	FLD(bool, 0x48) = false;
-	FLD(bool, 0x49) = false;
-	FLD(bool, 0x4A) = false;
-	FLD(bool, 0x4B) = false;
-	FLD(bool, 0x4C) = false;
-	FLD(bool, 0x4D) = false;
-	FLD(bool, 0x4E) = false;
-	FLD(bool, 0x4F) = false;
-	FLD(uint32_t, 0x50) = 0x400;
-	FLD(bool, 0x54) = false;
-	FLD(uint32_t, 0x58) = 0;
-	FLD(uint32_t, 0x5C) = 1;
-	FLD(uint32_t, 0x60) = 0x40;
-	FLD(sCSInit, 0x64).Ctor();
-	FLD(int, 0x7C) = x;
-	FLD(uint32_t, 0xC0) = 1;
-	FLD(bool, 0x6C) = false;
-	FLD(void *, 0x78) = 0;
-	FLD(uint32_t, 0xA0) = 0;
-	FLD(void *, 0xB8) = 0;
-	FLD(bool, 0xBC) = false;
-	FLD(uint32_t, 0xC4) = 0x100E0;
-	FLD(uint32_t, 0xC8) = 0;
-	FLD(void *, 0xD0) = 0;
-	FLD(void *, 0xD4) = 0;
 	for (int i = 0; i < 8; i++)
-		FLD(void *, 0x80 + i * 4) = 0;
-	memset(&FLD(char, 0xA4), 0, 0x14);
+		buffers[i] = 0;
+	memset(fa4, 0, 0x14);
 	cRZSysServPtrGameB<cIGZService106077D2, 0x106077D2, 0x23CECBA0> a;
-	FLD(void *, 0xD0) = a.srv;
+	fd0 = a.srv;
 	cSndSvcPtr b;
-	FLD(void *, 0xD4) = b.p;
+	fd4 = b.p;
 	{
-		cRZCriticalSectionHolder lock(gSndCS);
+		cRZCriticalSectionHolder guard(gSndCS);
 		gSndBufs.insert((uint32_t)this);
 	}
-	return this;
 }
-
 #pragma code_seg(".text$00877A12")
-void SVct::Dtor()
+SVct::~SVct()
 {
-	FLD(uint32_t, 0) = 0xAC2C88;
-	FLD(uint32_t, 4) = 0xAC2C70;
-	FLD(uint32_t, 8) = 0xAC2C54;
-	FLD(uint32_t, 0xC) = 0xAC2C44;
-	FLD(uint32_t, 0x10) = 0xAC2C30;
-	FLD(uint32_t, 0x14) = 0xAC2C18;
 	{
-		cRZCriticalSectionHolder lock(gSndCS);
+		cRZCriticalSectionHolder guard(gSndCS);
 	}
 	if (M6990())
 		M6A7B();
 	{
-		cRZCriticalSectionHolder lock(gSndCS);
+		cRZCriticalSectionHolder guard(gSndCS);
 		tSndBufSet91::iterator it = gSndBufs.find((uint32_t)this);
 		if (it != gSndBufs.end())
 			gSndBufs.erase(it);
 	}
 	M64B6();
-	FLD(sCSDtor91, 0x64).Dtor();
-	FLD(cLITextD, 0x34).Dtor();
-	FLD(cLITextD, 0x1C).Dtor();
-	if (FLD(IRelease91 *, 0x18))
-		FLD(IRelease91 *, 0x18)->Release();
 }
 
 #pragma code_seg()
 
 template class std::set<uint32_t, LessU91>;
+// submitted: 68656c6c; model claude-opus-5-6

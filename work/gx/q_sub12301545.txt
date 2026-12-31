@@ -1,0 +1,11 @@
+dec/sub12301545_R_004405D0_m.cpp:!GM37_I_M.cpp
+dec/sub12301545_R_00876097_m.cpp:!SndDSBuffer.cpp
+dec/sub12301545_R_0087707E_m.cpp:!Snd87_ct.cpp
+dec/sub12301545_R_008D3EE0_m.cpp:!F175_disk.cpp
+dec/sub12301545_R_009299F5_m.cpp:!D38_PairF83.cpp
+dec/sub12301545_R_00934D4B_m.cpp:!F182_logv.cpp
+dec/sub12301545_R_00943489_m.cpp:!PRM_00943489_M.cpp
+dec/sub12301545_R_00996271_m.cpp:!Win99_h.cpp
+dec/sub12301545_R_0099B774_m.cpp:!Win99_k.cpp
+dec/sub12301545_R_009A5B6E_m.cpp:!D43_FileBrowserSlot22.cpp
+dec/sub12301545_R_009D141A_m.cpp:!D8_misc.cpp

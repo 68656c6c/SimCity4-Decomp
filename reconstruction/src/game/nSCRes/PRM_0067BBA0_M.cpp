@@ -1,23 +1,34 @@
-struct G85E_0067BBA0 { char b[0x1c]; };
-struct G85S_0067BBA0 { int f0; char *f4; char *f8; int len() { return f8 - f4; } };
-void __cdecl G85X_0067A250(G85E_0067BBA0 *, char *);
-extern char DAT_00aaeda0[];
-extern char DAT_00b024f4[];
-void __declspec(noreturn) __stdcall G85T_009EF84F(void *, void *);
-float __cdecl G85P_0067BB20(char *s, G85S_0067BBA0 **end);
-#pragma code_seg(".text$0067BBA0")
-float __cdecl ParseFloat_0067BBA0(G85S_0067BBA0 *o)
+#include <string>
+
+struct tException_0067BBA0   // 0x1c bytes
 {
-    G85S_0067BBA0 * c_38 = *(G85S_0067BBA0 * volatile*)&o;
-    G85S_0067BBA0 *s = c_38;
-    char *b = c_38->f4;
-    float v = G85P_0067BB20(b, &o);
-    G85E_0067BBA0 e;
-    if (s->len() + b != (char *)o)
-    {
-        G85X_0067A250(&e, DAT_00aaeda0);
-        G85T_009EF84F(&e, DAT_00b024f4);
-    }
-    return v;
+	char data[0x1c];
+};
+
+struct tToken_0067BBA0
+{
+	int type;
+	std::string text;   // +0x04
+};
+
+float ParseNumber_0067BBA0(const char *text, char **end);                  // 0x0067BB20
+void MakeException_0067BBA0(tException_0067BBA0 *exception, const char *message);   // 0x0067A250
+extern "C" __declspec(noreturn) void __stdcall ThrowException_0067BBA0(void *exception, void *type);   // 0x009EF84F
+extern char gExceptionType_0067BBA0[];   // 0x00B024F4
+
+#pragma code_seg(".text$0067BBA0")
+float ParseFloat_0067BBA0(tToken_0067BBA0 *token)
+{
+	char *end;
+	const char *begin = token->text.data();
+	float value = ParseNumber_0067BBA0(begin, &end);
+	if (token->text.size() + begin != end)
+	{
+		tException_0067BBA0 exception;
+		MakeException_0067BBA0(&exception, "Bad real number");
+		ThrowException_0067BBA0(&exception, gExceptionType_0067BBA0);
+	}
+	return value;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

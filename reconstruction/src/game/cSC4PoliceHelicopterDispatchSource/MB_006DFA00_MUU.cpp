@@ -1,55 +1,69 @@
-//@@block 006DFA00
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct cIPropHolder_006DFA00_006DFA00;
-struct cObj_006DFA00_006DFA00 { V4 V1 V1 virtual cIPropHolder_006DFA00_006DFA00 *GetPropHolder(); };
-extern bool FUN_005fe3c0_006DFA00_006DFA00(cIPropHolder_006DFA00_006DFA00 *h, unsigned id, unsigned v);
-struct cBits_006DFA00_006DFA00 {
-    V4 V1 V1 V1 virtual void Get(cObj_006DFA00_006DFA00 *o, unsigned *mask, unsigned *base, unsigned *count);
-    bool DispatchFromStation(cObj_006DFA00_006DFA00 *o, unsigned *pIdx);
-};
-#pragma code_seg(".text$006DFA00")
-bool cBits_006DFA00_006DFA00::DispatchFromStation(cObj_006DFA00_006DFA00 *o, unsigned *pIdx)
+class cIPropertyHolder_006DFA00;
+
+class cIOccupant_006DFA00
 {
-    unsigned base = 0;
-    unsigned mask;
-    unsigned count;
-    Get(o, &mask, &base, &count);
-    int t = 1;
-    do { t <<= 1; } while (t != 0);
-    unsigned idx;
-    unsigned bit;
-    if (*pIdx > 0) {
-        idx = *pIdx - base;
-        if (idx <= count)
-            bit = 1 << idx;
-        else
-            return false;
-    } else {
-        idx = 0;
-        if (count > 0) {
-            do {
-                bit = 1 << idx;
-                if (mask & bit) break;
-                idx++;
-            } while (idx < count);
-        } else {
-            bit = *(volatile unsigned *)&count;
-        }
-    }
-    unsigned r = idx + base;
-    mask &= ~bit;
-    FUN_005fe3c0_006DFA00_006DFA00(o->GetPropHolder(), 0xec0b0709, mask);
-    *pIdx = r;
-    return true;
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual cIPropertyHolder_006DFA00 *GetProperties();   // +0x18
+};
+
+bool SetUintProperty_006DFA00(cIPropertyHolder_006DFA00 *holder, unsigned int id, unsigned int value);   // 0x005FE3C0
+
+class cSC4PoliceHelicopterDispatchSource_006DFA00
+{
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual void vfn_0x14();
+	virtual void vfn_0x18();
+	virtual void GetVehicles(cIOccupant_006DFA00 *station, unsigned int &mask, unsigned int &base, unsigned int &count);   // +0x1c
+
+	bool DispatchFromStation(cIOccupant_006DFA00 *station, unsigned int &vehicle);
+};
+
+#pragma code_seg(".text$006DFA00")
+bool cSC4PoliceHelicopterDispatchSource_006DFA00::DispatchFromStation(cIOccupant_006DFA00 *station, unsigned int &vehicle)
+{
+	unsigned int base = 0;
+	unsigned int mask;
+	unsigned int count;
+	GetVehicles(station, mask, base, count);
+
+	for (int limit = 1; limit != 0; limit <<= 1)
+		;   // empty loop in the original
+
+	unsigned int index;
+	unsigned int bit;   // stays unset when count is 0, as in the original
+	if (vehicle > 0)
+	{
+		index = vehicle - base;
+		if (index <= count)
+			bit = 1 << index;
+		else
+			return false;
+	}
+	else
+	{
+		for (index = 0; index < count; ++index)
+		{
+			bit = 1 << index;
+			if (mask & bit)
+				break;
+		}
+	}
+	unsigned int found = index + base;
+	mask &= ~bit;
+	SetUintProperty_006DFA00(station->GetProperties(), 0xec0b0709, mask);
+	vehicle = found;
+	return true;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
+// submitted: 68656c6c; model claude-opus-5-6

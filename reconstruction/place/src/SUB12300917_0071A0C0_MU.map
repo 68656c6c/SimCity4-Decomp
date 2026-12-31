@@ -1,0 +1,27 @@
+# COMDATs of src/game/cSC4TrafficSimulator/SUB12300917_0071A0C0_MU.cpp placed at their original addresses (tools/check.py)
+S ?sAdaptiveStep@?1??WorkOnCreateMaps@cSC4TrafficSimulator@@QAE_NABVcSC4LimitTimer_0071A0C0@@@Z@4UcAdaptiveStep_0071A0C0@@A .bss$00B4B348
+S ?$S1@?1??WorkOnCreateMaps@cSC4TrafficSimulator@@QAE_NABVcSC4LimitTimer_0071A0C0@@@Z@4IA .bss$00B4B350
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?IsExpired@cSC4LimitTimer_0071A0C0@@QBE_NXZ
+R __real@4b400000
+R ??$min@M@_STL@@YAABMABM0@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
+R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABV?$allocator@PAX@1@@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??0?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@ABV01@@Z
+R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
+R ??4?$vector@UtPendingCell_0071A0C0@@V?$allocator@UtPendingCell_0071A0C0@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ??A?$hash_map@KUtJunctionTraffic_0071A0C0@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUtJunctionTraffic_0071A0C0@@@_STL@@@3@@_STL@@QAEAAUtJunctionTraffic_0071A0C0@@ABK@Z
+R __real@4f800000
+R __real@3f800000
+R __real@00000000
+N __real@4b400000 __real@4b400000$00AB32D8

@@ -1,58 +1,106 @@
-//@@block 0057A720
-typedef unsigned int u32;
-struct G195Sa_0057A720 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
-    virtual int Create(u32 clsid, u32 iid, void *out); };
-struct G195Sb_0057A720 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void *Alloc(int n); virtual void Free(void *p); };
-struct G195Hold_0057A720 { G195Sb_0057A720 *p; void F00411870(); };
-G195Sa_0057A720 *__cdecl GetSrv_8793EC();
-extern G195Sb_0057A720 *g_B207E4;
-struct G195E_0057A720 { virtual void v0(); virtual void v1(); virtual void Release(); };
-struct G195Node_0057A720 { G195Node_0057A720 *next, *prev; G195E_0057A720 *val; };
-struct G195T_0057A720 {
-    char pad_0xad[0xec];
-    G195Node_0057A720 *head;
-    void Proc_005796E0(G195E_0057A720 *e);
-    void F();
-};
-#pragma code_seg(".text$0057A720")
-void G195T_0057A720::F()
+#include <list>
+
+class cIGZFramework_0057A720
 {
-    int i = 0;
-    G195Node_0057A720 * c_85 = *(G195Node_0057A720 * volatile*)&head;
-    G195Node_0057A720 *h0 = c_85;
-    if (h0->next == h0)
-    {
-        return;
-    }
-    do
-    {
-        G195Node_0057A720 *n = head->next;
-        G195E_0057A720 *e;
-        e = n->val;
-        Proc_005796E0(e);
-        e->Release();
-        G195Node_0057A720 *nx = n->next;
-        G195Node_0057A720 *pv = n->prev;
-        pv->next = nx;
-        nx->prev = pv;
-        if (g_B207E4 == 0)
-        {
-            G195Hold_0057A720 loc;
-            loc.p = g_B207E4;
-            G195Sa_0057A720 *s = GetSrv_8793EC();
-            if (s != 0)
-            {
-                s->Create(0x3ae4bea3, 0x3ae4beab, &loc);
-            }
-            g_B207E4 = loc.p;
-            loc.F00411870();
-        }
-        g_B207E4->Free(n);
-    }
-    while (++i <= 4 && head->next != head);
+public:
+	virtual void vfn_0x00();
+	virtual void vfn_0x04();
+	virtual void vfn_0x08();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual bool GetSystemService(unsigned int service, unsigned int interfaceId, void **object);   // +0x14
+};
+
+cIGZFramework_0057A720 *RZGetFramework_0057A720();   // 0x008793EC
+
+class cIGZAllocatorService_0057A720
+{
+public:
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
+	virtual void *Allocate(unsigned int size);   // +0x0c
+	virtual void Deallocate(void *memory);       // +0x10
+};
+
+struct tAllocatorServicePtr_0057A720
+{
+	tAllocatorServicePtr_0057A720() : service(0)
+	{
+		cIGZFramework_0057A720 *framework = RZGetFramework_0057A720();
+		if (framework)
+			framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&service);
+	}
+	~tAllocatorServicePtr_0057A720();   // 0x00411870
+	cIGZAllocatorService_0057A720 *service;
+};
+
+extern cIGZAllocatorService_0057A720 *gNodeAllocator_0057A720;   // 0x00B207E4
+
+inline cIGZAllocatorService_0057A720 *GetNodeAllocator_0057A720()
+{
+	if (!gNodeAllocator_0057A720)
+	{
+		tAllocatorServicePtr_0057A720 allocator;
+		gNodeAllocator_0057A720 = allocator.service;
+	}
+	return gNodeAllocator_0057A720;
+}
+
+template <class T>
+class tNodeAllocator_0057A720
+{
+public:
+	typedef T value_type;
+	typedef T *pointer;
+	typedef const T *const_pointer;
+	typedef T &reference;
+	typedef const T &const_reference;
+	typedef unsigned int size_type;
+	typedef int difference_type;
+	template <class U> struct rebind { typedef tNodeAllocator_0057A720<U> other; };
+
+	tNodeAllocator_0057A720() {}
+	template <class U> tNodeAllocator_0057A720(const tNodeAllocator_0057A720<U> &) {}
+	pointer allocate(size_type count, const void * = 0) { return (pointer)GetNodeAllocator_0057A720()->Allocate(count * sizeof(T)); }
+	void deallocate(pointer memory, size_type) { GetNodeAllocator_0057A720()->Deallocate(memory); }
+};
+
+class cOccupant_0057A720
+{
+public:
+	virtual void QueryInterface();
+	virtual void AddRef();
+	virtual void Release();
+};
+
+typedef std::list<cOccupant_0057A720 *, tNodeAllocator_0057A720<cOccupant_0057A720 *> > tOccupantList_0057A720;
+
+class cFire_0057A720
+{
+public:
+	void ReleaseSomeOccupants();
+	void RemoveOccupant(cOccupant_0057A720 *occupant);   // 0x005796E0
+
+private:
+	char pad_0x00[0xec];
+	tOccupantList_0057A720 occupants;   // +0xec
+};
+
+#pragma code_seg(".text$0057A720")
+void cFire_0057A720::ReleaseSomeOccupants()
+{
+	int count = 0;
+	while (!occupants.empty())
+	{
+		tOccupantList_0057A720::iterator first = occupants.begin();
+		cOccupant_0057A720 *occupant = *first;
+		RemoveOccupant(occupant);
+		occupant->Release();
+		occupants.erase(first);
+		if (++count > 4)
+			break;
+	}
 }
 #pragma code_seg()
-
-
-
-
+// submitted: 68656c6c; model claude-opus-5-6

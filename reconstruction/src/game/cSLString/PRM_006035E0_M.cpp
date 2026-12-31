@@ -1,30 +1,26 @@
-struct V121_006035E0 { virtual void vfn_0x0(); };
-struct Str121_006035E0 {
-    char *a, *b, *c, *d;
-    void Assign_00408A70(char *first, char *last, void *x);
-};
-struct SL121_006035E0 : V121_006035E0 {
-    Str121_006035E0 str;
-    int x14, x18, x1c;
-    SL121_006035E0 *Assign(SL121_006035E0 *o);
-};
-#pragma code_seg(".text$006035E0")
-SL121_006035E0 *SL121_006035E0::Assign(SL121_006035E0 *o)
+#include <string>
+#include "cRZString.h"
+
+class cSLString_006035E0 : public cRZString
 {
-    SL121_006035E0 * c_1 = *(SL121_006035E0 * volatile*)&o;
-    SL121_006035E0 *c = c_1;
-    if (c != this)
-    {
-        Str121_006035E0 *s;
-        s = c ? &c->str : 0;
-        if (s != &str)
-        {
-            str.Assign_00408A70(s->a, s->b, &o);
-        }
-        x14 = c->x14;
-        x18 = c->x18;
-        x1c = c->x1c;
-    }
-    return this;
+public:
+	cSLString_006035E0 &operator=(const cSLString_006035E0 &other);
+
+private:
+	int field_0x14, field_0x18, field_0x1c;
+};
+
+#pragma code_seg(".text$006035E0")
+cSLString_006035E0 &cSLString_006035E0::operator=(const cSLString_006035E0 &other)
+{
+	if (&other != this)
+	{
+		cRZString::operator=(other);
+		field_0x14 = other.field_0x14;
+		field_0x18 = other.field_0x18;
+		field_0x1c = other.field_0x1c;
+	}
+	return *this;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

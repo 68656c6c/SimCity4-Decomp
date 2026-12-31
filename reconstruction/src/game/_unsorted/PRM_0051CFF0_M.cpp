@@ -1,24 +1,38 @@
-struct G126N_0051CFF0 { G126N_0051CFF0 *next; unsigned key; int val; };
-struct G126T_0051CFF0 {
-  char pad_0xad[0x78];
-  G126N_0051CFF0 **b0;
-  G126N_0051CFF0 **b1;
-  int Fn_0051CFF0(unsigned k);
-};
-#pragma code_seg(".text$0051CFF0")
-int G126T_0051CFF0::Fn_0051CFF0(unsigned k)
+#include <vector>
+
+struct sNode_0051CFF0
 {
-    unsigned r = 0;
-    G126N_0051CFF0 *p = (*(G126N_0051CFF0 ** volatile *)&b0)[k % (unsigned)(b1 - b0)];
-    while (p && p->key != k)
-    {
-        p = p->next;
-    }
-    G126N_0051CFF0 * c_34 = p;
-    if (c_34)
-    {
-        r = c_34->val;
-    }
-    return r;
+	sNode_0051CFF0 *next;
+	unsigned int key;
+	int value;
+};
+
+class cOwner_0051CFF0
+{
+public:
+	int GetValue(unsigned int key);
+
+private:
+	sNode_0051CFF0 *Lookup(const unsigned int &key) const
+	{
+		sNode_0051CFF0 *node;
+		for (node = buckets[key % buckets.size()]; node && node->key != key; node = node->next)
+			;
+		return node;
+	}
+
+	char pad_0x00[0x78];
+	std::vector<sNode_0051CFF0 *> buckets;   // +0x78
+};
+
+#pragma code_seg(".text$0051CFF0")
+int cOwner_0051CFF0::GetValue(unsigned int key)
+{
+	int value = 0;
+	sNode_0051CFF0 *node = Lookup(key);
+	if (node)
+		value = node->value;
+	return value;
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

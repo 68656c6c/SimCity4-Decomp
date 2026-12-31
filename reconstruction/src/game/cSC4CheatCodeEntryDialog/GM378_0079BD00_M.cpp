@@ -1,23 +1,64 @@
-struct Pt20_0079BD00 { int a[5]; };
-extern Pt20_0079BD00 *DAT_00b4dfdc;
-extern Pt20_0079BD00 *DAT_00b4dfe0;
-struct W_0079BD00 {
-  void FUN_009c2cec(int a);
-  W_0079BD00 *FUN_0079bd00();
+#include <vector>
+
+class cInterfaceA_0079BD00
+{
+public:
+	virtual void MethodA();
 };
+
+class cInterfaceB_0079BD00
+{
+public:
+	virtual void MethodB();
+};
+
+class cWindowPart_0079BD00
+{
+public:
+	virtual void WindowMethod();
+
+private:
+	int data[0x35];
+};
+
+class cWindow_0079BD00 : public cWindowPart_0079BD00, public cInterfaceA_0079BD00
+{
+public:
+	cWindow_0079BD00(int parameter);
+
+private:
+	int data[12];
+};
+
+struct tHistoryEntry_0079BD00   // 0x14 bytes
+{
+	int data[5];
+};
+
+extern std::vector<tHistoryEntry_0079BD00> gHistory_0079BD00;   // 0x00B4DFDC
+
+class cObject_0079BD00 : public cWindow_0079BD00, public cInterfaceB_0079BD00
+{
+public:
+	cObject_0079BD00();
+	virtual void WindowMethod();
+	virtual void MethodA();
+	virtual void MethodB();
+
+private:
+	int unknown110;
+	int unknown114;
+	int unknown118;
+	int historyPosition;   // +0x11c
+};
+
 #pragma code_seg(".text$0079BD00")
-W_0079BD00 *W_0079BD00::FUN_0079bd00() {
-  volatile unsigned *p = (volatile unsigned *)this;
-  FUN_009c2cec(0);
-  p[0x43] = 0xa86864;
-  p[0] = 0xab7078;
-  p[0x36] = 0xab7020;
-  p[0x43] = 0xab7010;
-  p[0x44] = 0;
-  p[0x47] = DAT_00b4dfe0 - DAT_00b4dfdc;
-  p[0x45] = 0;
-  p[0x46] = 0;
-  return this;
+cObject_0079BD00::cObject_0079BD00()
+	: cWindow_0079BD00(0), unknown110(0)
+{
+	historyPosition = gHistory_0079BD00.size();
+	unknown114 = 0;
+	unknown118 = 0;
 }
 #pragma code_seg()
-
+// submitted: 68656c6c; model claude-opus-5-6

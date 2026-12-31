@@ -1,31 +1,68 @@
-//@@block 004F0510
-struct U1284_4F0510 { void Init(); };
-extern char PTR_a81174_4F0510[], PTR_a94018_4F0510[], PTR_a931c4_4F0510[], PTR_a941e8_4F0510[], PTR_a941d4_4F0510[], PTR_a941b8_4F0510[], PTR_a941a0_4F0510[], PTR_a94190_4F0510[];
-#pragma code_seg(".text$004F0510")
-int * __fastcall FUN_004f0510(int *p)
+#include <vector>
+
+class cInterfaceA_004F0510
 {
-    int *v = p + 5;
-    p[0] = (int)PTR_a81174_4F0510;
-    {
-        int * c_210 = p;
-        U1284_4F0510 *u = (U1284_4F0510 *)(c_210 + 2);
-        int * c_20 = c_210;
-        c_20[1] = (int)PTR_a94018_4F0510;
-        u->Init();
-        *(int volatile *)v = (int)PTR_a931c4_4F0510;
-        *(char *)(c_20 + 6) = 0;
-        c_20[7] = 0;
-        c_20[0] = (int)PTR_a941e8_4F0510;
-        c_20[1] = (int)PTR_a941d4_4F0510;
-        *(int *)u = (int)PTR_a941b8_4F0510;
-    }
-    p[3] = (int)PTR_a941a0_4F0510;
-    *v = (int)PTR_a94190_4F0510;
-    p[8] = 0;
-    p[9] = 0;
-    p[10] = 0;
-    p[0xb] = 0;
-    p[0xc] = 0;
-    return p;
+public:
+	virtual void MethodA();
+};
+
+class cInterfaceB_004F0510
+{
+public:
+	virtual void MethodB();
+};
+
+class cInterfaceC_004F0510
+{
+public:
+	virtual void MethodC();
+};
+
+class cInterfaceD_004F0510
+{
+public:
+	virtual void MethodD();
+};
+
+class cUnknownBase_004F0510 : public cInterfaceC_004F0510, public cInterfaceD_004F0510
+{
+public:
+	cUnknownBase_004F0510();   // 0x005EA080
+
+private:
+	int unknown08;
+};
+
+class cInterfaceE_004F0510
+{
+public:
+	cInterfaceE_004F0510() : f04(false), f08(0) {}
+	virtual void MethodE();
+
+private:
+	bool f04;
+	int f08;
+};
+
+class cObject_004F0510 : public cInterfaceA_004F0510, public cInterfaceB_004F0510, public cUnknownBase_004F0510, public cInterfaceE_004F0510
+{
+public:
+	cObject_004F0510();
+	virtual void MethodA();
+	virtual void MethodB();
+	virtual void MethodC();
+	virtual void MethodD();
+	virtual void MethodE();
+
+private:
+	std::vector<int> items;   // +0x20
+	int f2c, f30;
+};
+
+#pragma code_seg(".text$004F0510")
+cObject_004F0510::cObject_004F0510()
+	: f2c(0), f30(0)
+{
 }
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6

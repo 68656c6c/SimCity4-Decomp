@@ -17,38 +17,9 @@
 #include <string.h>
 #include <string>
 #include <list>
+#include "cRZString.h"
 typedef unsigned int uint32_t;
-class __declspec(novtable) cIGZUnknown { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
 
-class __declspec(novtable) cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual cIGZString &operator=(const cIGZString &other) = 0;
-	virtual void Copy(const cIGZString &src) = 0;
-	virtual void Resize(uint32_t newLength) = 0;
-	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Append(const cIGZString &src) = 0;
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Erase(uint32_t position, uint32_t length) = 0;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual void Sprintf(const char *format, ...) = 0;
-};
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
@@ -58,52 +29,6 @@ template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008B5600<N>) = 0
 template <> struct Fill<0> {};
 
 struct lua_State_008B5600 { char pad_0xad0[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
-typedef int (*lua_CFunction)(lua_State_008B5600 *L);
-
-struct sDbgCtx_008B5600 { char pad_0xad[0x49]; char flag; char pad_0xad2[2]; int line; };
-
-// cSCLua_008B5600 slots (see LuaThreads.cpp)
-class cSCLua_008B5600 : public Fill<4>
-{
-public:
-	virtual lua_State_008B5600 *GetContext_008B5600() = 0;      // 4
-	virtual sDbgCtx_008B5600 *GetUserContext_008B5600() = 0;          // 5
-	virtual void s6_008B5600() = 0; virtual void s7_008B5600() = 0; virtual void s8_008B5600() = 0; virtual void s9_008B5600() = 0;
-	virtual int V10_008B5600() = 0;
-	virtual void s11_008B5600() = 0; virtual void s12_008B5600() = 0; virtual void s13_008B5600() = 0;
-	virtual int GetTop_008B5600() = 0;               // 14
-	virtual void SetTop(int idx) = 0;       // 15
-	virtual void PushValue_008B5600(int idx) = 0;    // 16
-	virtual void Remove(int idx) = 0;       // 17
-	virtual void Insert(int idx) = 0;       // 18
-	virtual void Pop_008B5600(int n) = 0;            // 19
-	virtual void s20_008B5600() = 0; virtual void s21_008B5600() = 0; virtual void s22_008B5600() = 0;
-	virtual int Type(int idx) = 0;          // 23
-	virtual void s24_008B5600() = 0; virtual void s25_008B5600() = 0; virtual void s26_008B5600() = 0; virtual void s27_008B5600() = 0;
-	virtual void s28_008B5600() = 0; virtual void s29_008B5600() = 0; virtual void s30_008B5600() = 0; virtual void s31_008B5600() = 0;
-	virtual void s32_008B5600() = 0; virtual void s33_008B5600() = 0; virtual void s34_008B5600() = 0; virtual void s35_008B5600() = 0;
-	virtual void s36_008B5600() = 0; virtual void s37_008B5600() = 0; virtual void s38_008B5600() = 0; virtual void s39_008B5600() = 0;
-	virtual void s40_008B5600() = 0; virtual void s41_008B5600() = 0; virtual void s42_008B5600() = 0; virtual void s43_008B5600() = 0;
-	virtual void s44_008B5600() = 0; virtual void s45_008B5600() = 0; virtual void s46_008B5600() = 0; virtual void s47_008B5600() = 0;
-	virtual void PushNil_008B5600() = 0; virtual void PushNumber_008B5600(double n) = 0; virtual void s50_008B5600() = 0;
-	virtual void PushString_008B5600(const char *s) = 0;                    // 51
-	virtual void PushCClosure_008B5600(lua_CFunction fn, int n) = 0;        // 52
-	virtual void s53_008B5600() = 0;
-	virtual void PushLightUserData_008B5600(void *p) = 0;                   // 54
-	virtual void *NewUserData_008B5600(unsigned sz) = 0;                    // 55
-	virtual void PushNewTable_008B5600() = 0;                                   // 56
-	virtual void s57_008B5600() = 0;
-	virtual void RawGet_008B5600(int idx) = 0;                              // 58
-	virtual void s59_008B5600() = 0; virtual void s60_008B5600() = 0; virtual void s61_008B5600() = 0; virtual void s62_008B5600() = 0;
-	virtual void s63_008B5600() = 0; virtual void s64_008B5600() = 0;
-	virtual void RawSet_008B5600(int idx) = 0;                              // 65
-	virtual void s66_008B5600() = 0; virtual void s67_008B5600() = 0;
-	virtual void SetMetaTable_008B5600(int idx) = 0;                        // 68
-};
-
-inline cSCLua_008B5600 *LuaHostOf_008B5600(lua_State_008B5600 *L) { return ((cSCLua_008B5600 **)L)[-1]; }
-
-class cIGZString;
 
 class cIGZFramework : public Fill<5> { public: virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **out) = 0; };
 cIGZFramework *RZGetFramework();
@@ -122,46 +47,6 @@ struct cSvcP_008B5600
 	}
 	~cSvcP_008B5600();
 	operator T *() const { return p; }
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	cRZString(const char *src) : std::string(src), refCount(0) {}
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1) : std::string(src, position, count), refCount(0) {}
-	cRZString(const std::string &src) : std::string(src), refCount(0) {}
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-protected:
-	uint32_t refCount;
 };
 #include <new>
 void RZSTLFree_008B5600(void *);

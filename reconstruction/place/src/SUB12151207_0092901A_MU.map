@@ -1,6 +1,6 @@
 # COMDATs of src/o1/cRZLanguageUtilityD5/SUB12151207_0092901A_MU.cpp placed at their original addresses (tools/check.py)
 S ??_C@_04BFAHMMK@?$CFlld?$AA@ .rdata$00ACEED0
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
 N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z

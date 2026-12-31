@@ -1,4 +1,5 @@
 #include "cRZRect.h"
+#include "cRZVariant.h"
 
 #define SLOT_0074A470(n) virtual void vfn_0x##n();
 #define SLOT4_0074A470(n) SLOT_0074A470(n##0) SLOT_0074A470(n##4) SLOT_0074A470(n##8) SLOT_0074A470(n##c)
@@ -19,22 +20,6 @@ struct cTerrainBrush_0074A470                                    // 0x38 bytes
 	int notifyFlags;                                    // +0x20
 	cRZRect changedArea;                                // +0x24
 	float altitude;                                     // +0x34
-};
-class cRZVariant
-{
-public:
-	cRZVariant(float value);                            // 0x915E0B
-	virtual ~cRZVariant();                              // 0x915EB5
-private:
-	char pad_0x04[0x10];
-};
-class cIGZVariant
-{
-public:
-	SLOT4_0074A470(0) SLOT4_0074A470(1) SLOT4_0074A470(2) SLOT4_0074A470(3) SLOT4_0074A470(4) SLOT4_0074A470(5)
-	virtual int GetValSint32();                         // +0x60
-	SLOT_0074A470(64) SLOT_0074A470(68) SLOT_0074A470(6c) SLOT4_0074A470(7) SLOT4_0074A470(8)
-	virtual float GetValFloat32();                      // +0x90
 };
 class cIGZCommandParameters_0074A470
 {
@@ -193,8 +178,8 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard_0074A470 *message)
 			}
 			case 0xc4a6af2:
 			{
-				int x = parameters->GetParameter(0)->GetValSint32();
-				int z = parameters->GetParameter(1)->GetValSint32();
+				int x = parameters->GetParameter(0)->GetValUint32();
+				int z = parameters->GetParameter(1)->GetValUint32();
 				if (VertexIsInBounds_0074A470(x, z))
 				{
 					float altitude = GetAltitudeAtVertex_0074A470(x, z);
@@ -206,15 +191,15 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard_0074A470 *message)
 			}
 			case 0xc4a6af3:
 			{
-				int x1 = parameters->GetParameter(0)->GetValSint32();
-				int z1 = parameters->GetParameter(1)->GetValSint32();
+				int x1 = parameters->GetParameter(0)->GetValUint32();
+				int z1 = parameters->GetParameter(1)->GetValUint32();
 				int x2 = x1;
 				int z2 = z1;
 				int altitudeIndex = 2;
 				if (parameters->GetCount() >= 4)
 				{
-					x2 = parameters->GetParameter(2)->GetValSint32();
-					z2 = parameters->GetParameter(3)->GetValSint32();
+					x2 = parameters->GetParameter(2)->GetValUint32();
+					z2 = parameters->GetParameter(3)->GetValUint32();
 					altitudeIndex = 4;
 				}
 				if (VertexIsInBounds_0074A470(x1, z1) && VertexIsInBounds_0074A470(x2, z2))
@@ -257,7 +242,7 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard_0074A470 *message)
 					cVec2_0074A470 to(parameters->GetParameter(3)->GetValFloat32(), z2);
 					if (LocationIsInBounds_0074A470(from.x, from.z) && LocationIsInBounds_0074A470(to.x, to.z))
 					{
-						int brushId = parameters->GetParameter(0)->GetValSint32();
+						int brushId = parameters->GetParameter(0)->GetValUint32();
 						cTerrainBrush_0074A470 brush;
 						brush.from = from;
 						brush.to = to;

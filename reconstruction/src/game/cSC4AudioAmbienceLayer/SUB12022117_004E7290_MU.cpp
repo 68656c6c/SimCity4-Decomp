@@ -1,15 +1,8 @@
 //@@block 004E7290
 #include <list>
 #include <string>
+#include "cRZString.h"
 extern float DAT_00b2194c_004E7290;
-struct __declspec(novtable) cIGZString { virtual void QueryInterface() = 0; };
-class cRZString : public cIGZString, public std::string
-{
-public:
-    cRZString() : refCount(0) {}
-    virtual void QueryInterface();
-    int refCount;
-};
 struct cS3DVector3_004E7290 {
     float x, y, z;
     __forceinline cS3DVector3_004E7290() : x(DAT_00b2194c_004E7290), y(DAT_00b2194c_004E7290), z(DAT_00b2194c_004E7290) {}

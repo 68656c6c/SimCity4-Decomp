@@ -1,0 +1,20 @@
+# COMDATs of src/game/cSC4ModelBasedParticlesEffect/SUB12301753_005ADD50_MU.cpp placed at their original addresses (tools/check.py)
+R _atan2f
+R ?atan2@@YAMMM@Z
+R __real@00000000
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R __real@3f800000
+R __real@4b400000
+R __real@3f000000
+R __real@3fe0000000000000
+R ?ApplyFakePerspective@cSC4ModelBasedParticlesEffect_005ADD50@@AAE_NMPBUSC4ViewUtilities_005ADD50@@PAUcSC4MBParticle_005ADD50@@AAUcS3DVector3_005ADD50@@AAM@Z
+R ??_C@_0BB@KIBLNMGM@camera_collision?$AA@
+R __real@4f800000
+R ?ProcessModelParticle@cSC4ModelBasedParticlesEffect_005ADD50@@AAEXPAUcSC4MBParticle_005ADD50@@MMAAUcS3DVector3_005ADD50@@AAUcS3DTransform_005ADD50@@@Z
+R __real@40c90fdb
+R __real@3d888889
+R __real@447a0000
+R __real@3f947ae147ae147b
+R __real@0000000000000000
+N __real@447a0000 __real@447a0000$00A8FAF0
+N __real@4b400000 __real@4b400000$00AA0BFC

@@ -1,1 +1,4 @@
 # COMDATs of src/game/SC4PathInfoView/GM1251_00542F50_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cObject_00542F50@@6BcRZUnknown_00542F50@@@ .rdata$00A99F30
+S ??_7cObject_00542F50@@6BcInterfaceA_00542F50@@@ .rdata$00A99F48
+R ??_7cInterfaceA_00542F50@@6B@

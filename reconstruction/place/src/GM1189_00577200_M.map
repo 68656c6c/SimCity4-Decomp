@@ -1,1 +1,6 @@
 # COMDATs of src/game/cSC4DisasterInstanceEffect/GM1189_00577200_M.cpp placed at their original addresses (tools/check.py)
+S ??_7cObject_00577200@@6B@ .rdata$00A9E190
+S ??_7cObject_00577200@@6BcInterfaceC_00577200@@@ .rdata$00A9E1A8
+S ??_7cObject_00577200@@6BcInterfaceB_00577200@@@ .rdata$00A9E1B8
+S ??_7cObject_00577200@@6BcInterfaceA_00577200@@@ .rdata$00A9E1E8
+S ??_7cInterfaceD_00577200@@6B@ .rdata$00A9E20C

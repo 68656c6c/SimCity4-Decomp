@@ -9,6 +9,7 @@
 #include <deque>
 #include <stddef.h>
 #include "gzcom.h"
+#include "cIGZString.h"
 
 class cIGZSerializable;
 class cIGZPersistResource2;
@@ -35,10 +36,6 @@ public:
 	void **AsPPVoid() { return (void **)&p; }
 
 	T *p;
-};
-
-class cIGZString : public cIGZUnknown
-{
 };
 
 class cIGZOStream : public cIGZUnknown

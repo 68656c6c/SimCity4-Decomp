@@ -1,6 +1,6 @@
 #include <string>
 #include <hash_map>
-#include "gzcom.h"
+#include "cIGZLua5Thread.h"
 #include "cRZAutoRefCount.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -9,22 +9,11 @@
 #define V8 V4 V4
 #define V16 V8 V8
 void RZFillDwords_0041B3A0(void *dst, uint32_t value, uint32_t count);   // 0x00910003
-// the script interpreter's value stack (slots not used here are placeholders)
-class cIGZScriptStack_0041B3A0
-{
-public:
-    V1
-    virtual void AddRef();                      // 0x04
-    virtual void Release();                     // 0x08
-    V8 V1 V1 V1
-    virtual int GetTop();                       // 0x38
-    virtual void SetTop(int top);               // 0x3c
-};
 class cIGZScriptThread_0041B3A0
 {
 public:
     V1 V1 V1
-    virtual cIGZScriptStack_0041B3A0 *GetStack();        // 0x0c
+    virtual cIGZLua5Thread *GetStack();        // 0x0c
 };
 class cISC4LuaInterpreter_0041B3A0
 {
@@ -48,7 +37,7 @@ bool ReadNameValueTable_0041B3A0(cISC4LuaInterpreter_0041B3A0 *lua, NameValueMap
 class cScriptStackGuard_0041B3A0
 {
 public:
-    cScriptStackGuard_0041B3A0(cIGZScriptStack_0041B3A0 *s) : stack(s)
+    cScriptStackGuard_0041B3A0(cIGZLua5Thread *s) : stack(s)
     {
         if (stack)
         {
@@ -67,7 +56,7 @@ public:
         }
     }
     int top;
-    cIGZScriptStack_0041B3A0 *stack;
+    cIGZLua5Thread *stack;
 };
 
 class cSC4AdvisorSystem_0041B3A0

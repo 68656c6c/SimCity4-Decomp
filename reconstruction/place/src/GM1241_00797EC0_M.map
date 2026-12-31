@@ -1,1 +1,6 @@
 # COMDATs of src/game/cSC4WinAuraBar/GM1241_00797EC0_M.cpp placed at their original addresses (tools/check.py)
+S ??_G?$tObject_00797EC0@$0A@@@UAEPAXI@Z .text$00797EC0
+K ??_G?$tObject_00797EC0@$0A@@@UAEPAXI@Z
+S ??_7?$tObject_00797EC0@$0A@@@6BcInterfaceA_00797EC0@@@ .rdata$00AB6488
+S ??_7?$tObject_00797EC0@$0A@@@6BcRZUnknown_00797EC0@@@ .rdata$00AB64A0
+S ??_7?$tObject_00797EC0@$0A@@@6BcWindowBase_00797EC0@@@ .rdata$00AB64B8

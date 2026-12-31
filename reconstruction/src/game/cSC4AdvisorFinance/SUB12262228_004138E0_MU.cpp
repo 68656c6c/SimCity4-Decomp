@@ -9,148 +9,15 @@
 #include "gzcom.h"
 #include "cRZUnknown.h"
 #include "cRZAutoRefCount.h"
-class __declspec(novtable) cIGZUnknownNV
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-
-class __declspec(novtable) cIGZString : public cIGZUnknownNV
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual cIGZString &operator=(const cIGZString &other) = 0;
-	virtual void Copy(const cIGZString &src) = 0;
-	virtual void Resize(uint32_t newLength) = 0;
-	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Append(const cIGZString &src) = 0;
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Erase(uint32_t position, uint32_t length) = 0;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual cIGZString &Sprintf(const char *format, ...) = 0;
-};
-
-
-// --- cRZString (work/w2_rzstring_v5.h)
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	// (with its default arguments, also the copy constructor)
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
-	cRZString(const char *src) : std::string(src), refCount(0) {}
-	cRZString(const char *src, uint32_t length);
-	cRZString(const cIGZString &src);
-	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
-	cRZString(const std::string &src);
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-	virtual ~cRZString() {}
-
-	void MakeLower();
-	cIGZString &CopyAssign_004138E0(const cIGZString &other);   // 0x0090E230 (non-virtual alias of operator=)
-
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual cIGZString &Sprintf(const char *format, ...);
-
-protected:
-	uint32_t refCount;
-};
-
-
-class cIGZIStream_004138E0;
-class cIGZOStream_004138E0;
-
-class cIGZOStream_004138E0 : public cIGZUnknown
-{
-public:
-	virtual void Flush() = 0;
-	virtual bool SetSint8_004138E0(int8_t value) = 0;
-	virtual bool SetUint8_004138E0(uint8_t value) = 0;
-	virtual bool SetSint16_004138E0(int16_t value) = 0;
-	virtual bool SetUint16_004138E0(uint16_t value) = 0;
-	virtual bool SetSint32_004138E0(int32_t value) = 0;
-	virtual bool SetUint32_004138E0(uint32_t value) = 0;
-	virtual bool SetSint64_004138E0(int64_t value) = 0;
-	virtual bool SetUint64_004138E0(uint64_t value) = 0;
-	virtual bool SetFloat32_004138E0(float value) = 0;
-	virtual bool SetFloat64_004138E0(double value) = 0;
-	virtual bool SetRZCharStr_004138E0(const char *str) = 0;
-	virtual bool SetGZStr_004138E0(const cIGZString &str) = 0;
-	virtual bool SetGZSerializable_004138E0(const cIGZUnknown &data) = 0;
-	virtual bool SetVoid_004138E0(const void *buffer, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
-
-class cIGZIStream_004138E0 : public cIGZUnknown
-{
-public:
-	virtual bool Skip(uint32_t n) = 0;
-	virtual bool GetSint8_004138E0(int8_t &v) = 0;
-	virtual bool GetUint8_004138E0(uint8_t &v) = 0;
-	virtual bool GetSint16_004138E0(int16_t &v) = 0;
-	virtual bool GetUint16_004138E0(uint16_t &v) = 0;
-	virtual bool GetSint32_004138E0(int32_t &v) = 0;
-	virtual bool GetUint32_004138E0(uint32_t &v) = 0;
-	virtual bool GetSint64_004138E0(int64_t &v) = 0;
-	virtual bool GetUint64_004138E0(uint64_t &v) = 0;
-	virtual bool GetFloat32_004138E0(float &v) = 0;
-	virtual bool GetFloat64_004138E0(double &v) = 0;
-	virtual bool GetRZCharStr_004138E0(char *p, uint32_t max) = 0;
-	virtual bool GetGZStr_004138E0(cIGZString &s) = 0;
-	virtual bool GetGZSerializable_004138E0(cIGZUnknown &s) = 0;
-	virtual bool GetVoid_004138E0(void *p, uint32_t size) = 0;
-	virtual bool GetError() = 0;
-};
+#include "cRZString.h"
+#include "cIGZOStream.h"
+#include "cIGZIStream.h"
 
 class cIGZSerializable_004138E0 : public cIGZUnknown
 {
 public:
-	virtual bool Write(cIGZOStream_004138E0 &out) = 0;
-	virtual bool Read(cIGZIStream_004138E0 &in) = 0;
+	virtual bool Write(cIGZOStream &out) = 0;
+	virtual bool Read(cIGZIStream &in) = 0;
 	virtual uint32_t GetGZCLSID() = 0;
 };
 
@@ -179,7 +46,7 @@ class cTextRef_004138E0 : public cTextRefBase_004138E0
 public:
 	cTextRef_004138E0() {}
 	cTextRef_004138E0(const char *s);     // 0x00417A30
-	virtual cIGZString &operator=(const cIGZString &other) { return CopyAssign_004138E0(other); }
+	virtual cIGZString &operator=(const cIGZString &other) { return cRZString::operator=(other); }
 };
 
 class cISC4AdviceSubject_004138E0;
@@ -215,14 +82,12 @@ public:
 	virtual bool UpdateText_004138E0() = 0;
 };
 
-
 // ---- cSC4Advisor_004138E0 (Mac: cSC4Advisor_004138E0, 0x40D380-0x411000) and its derived class
 // cSC4AdvisorBase_004138E0 (Mac name; Windows vtable 0xA812CC). Layout (inferred):
 // +0 cRZUnknown (vtable 0xA81204), +8 cISC4Advisor_004138E0 (0xA811B0), +0xC cIGZSerializable_004138E0
 // (0xA81194), +0x10 cIGZMessageTarget_004138E0 (0xA81184), members from +0x14.
 #include <map>
 #include <list>
-
 
 // reference-counting smart pointer with copy semantics (the framework's cRZAutoRefCount
 // as used for containers: copy constructor AddRefs, assignment swaps references)
@@ -394,8 +259,8 @@ public:
 	virtual bool CommandWouldTrigger_004138E0(uint32_t commandID);
 	virtual bool RetireAdvice_004138E0(cISC4Advice_004138E0 *advice);
 
-	virtual bool Write(cIGZOStream_004138E0 &out);
-	virtual bool Read(cIGZIStream_004138E0 &in);
+	virtual bool Write(cIGZOStream &out);
+	virtual bool Read(cIGZIStream &in);
 	virtual uint32_t GetGZCLSID();
 
 	virtual bool DoMessage(cIGZMessage2_004138E0 *msg);
@@ -424,8 +289,6 @@ protected:
 	std::list<std::pair<int32_t, cAdvRef_004138E0<cIGZUnknown> > > mB0;   // +0xB0
 	bool mB4;                                 // +0xB4
 };
-
-
 
 // the derived advisor class (Mac name: cSC4AdvisorBase_004138E0; vtable 0xA812CC)
 class cSC4AdvisorBase_004138E0 : public cSC4Advisor_004138E0

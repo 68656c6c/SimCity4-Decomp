@@ -137,7 +137,6 @@ struct cGZWinChildList_009B1541
 	int32_t lockCount;
 };
 
-
 class cIGZWinMessageFilter_009B1541 : public cIGZUnknown
 {
 public:
@@ -1086,9 +1085,6 @@ protected:
 	cRZCallbackTimer_009B1541 flashTimer;           // +0x18C
 };
 
-
-
-
 #pragma code_seg(".text$009B1541")
 void cGZWinBtn_009B1541::btn_paint_label()
 {
@@ -1128,12 +1124,12 @@ void cGZWinBtn_009B1541::btn_paint_label()
 				rect.bottom = textH + rect.top;
 				if (rect.top < rect24.top)
 					rect.top = rect24.top;
-				font->DrawTextParagraph((cIGZWinDraw_009B1541 *)member68, &rect, *(const char *const volatile *)&text, text.size(), captionAlign, foreground,
+				font->DrawTextParagraph((cIGZWinDraw_009B1541 *)member68, &rect, CaptionString().data(), text.size(), captionAlign, foreground,
 					background, &rect24, 0);
 			}
 			else
 			{
-				font->DrawString((cIGZWinDraw_009B1541 *)member68, textX + rect24.left + shift, textY + rect24.top + shift, *(const char *const volatile *)&text,
+				font->DrawString((cIGZWinDraw_009B1541 *)member68, textX + rect24.left + shift, textY + rect24.top + shift, CaptionString().data(),
 					text.size(), foreground, background, &rect24, 0);
 			}
 		}
@@ -1141,3 +1137,4 @@ void cGZWinBtn_009B1541::btn_paint_label()
 }
 
 #pragma code_seg()
+// submitted: 68656c6c; model claude-opus-5-6
