@@ -163,6 +163,20 @@ def orphans(names, res, everywhere):
     return {x for x in names if not everywhere.get(x)} - {x for r in res for x in r['undefined'] + r['defined'] + r['weak']}
 
 
+def split_copy(a, new, r, names):
+    """may name `a` of source r become several, `new`? Only an inline copy that the map drops (R), when it became copies for several types that
+    all stand for the function `a` stood for: each is then dropped by its own name (drops.txt, gamecopies.txt)"""
+    src = r['path'][len('reconstruction/'):]
+    placed, dropped, _ = names.map(os.path.splitext(src.rsplit('/', 1)[-1])[0])
+    game = names.game if src.split('/')[1] in layout.GAMECODE_SETS else {}
+
+    def at(x):
+        return game.get(x) or names.at.get(x) or r['bind'].get(x)
+    if a not in dropped or a in placed or a in {x for _, x in names.rows.get(src, ())}:      # (a row R can be outdated)
+        return False
+    return bool(at(a)) and all(x in r['defined'] and at(x) == at(a) for x in new)
+
+
 def plan(res, jobs=2, purge=True):
     """({file below reconstruction/: new text}, [problems], counts)"""
     bad, n = [], collections.Counter()
@@ -174,7 +188,7 @@ def plan(res, jobs=2, purge=True):
             bad.append('%s: %s' % (src, r['verdict']))
         per[src] = r
         for a, b in r['ren'].items():
-            if a in r['was_defined'] and len(b) > 1:
+            if a in r['was_defined'] and len(b) > 1 and not split_copy(a, b, r, names):
                 bad.append('%s: %s would get two names' % (src, a))
             new[a] |= set(b)
     zero = {w[2] for w in map(str.split, read('symbols_placeholder.txt').split('\n')) if len(w) > 2 and w[0] == '00000000'}

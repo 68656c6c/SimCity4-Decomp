@@ -569,6 +569,53 @@ class DroppedByName(unittest.TestCase):
         self.assertEqual((bad, set(rows.split())), ([], {'00402000', 'F', self.OLD, self.NEW}))
 
 
+class SplitCopy(unittest.TestCase):
+    """an inline copy of one type that becomes copies of two types, both for the same function of the original; the name of one is known"""
+    OLD, NEW, AT = '??0?$Ref@K@@QAE@XZ', ['??0?$Ref@I@@QAE@XZ', '??0?$Ref@PAH@@QAE@XZ'], 0x402000
+
+    def plan(self, edit=lambda r: None, row='R %s\n', rows='', path=P):
+        """([names in the new symbols.txt], [problems]). row: what the map says about the old copy; rows: more of decompiled.txt"""
+        with tempfile.TemporaryDirectory() as d:
+            src = path[len('reconstruction/'):]
+            texts = {'decompiled.txt': '00401000 B text  # ?f@@YAXXZ  %s\n' % src + rows, 'symbols_src.txt': '', 'symbols_placeholder.txt': '',
+                     'symbols.txt': ''.join('00402000 F %s\n' % x for x in (self.OLD, self.NEW[0])), 'place/drops.txt': '%s\n%s\n' % (self.OLD, self.NEW[0]),
+                     'place/src/Foo.map': row.replace('%s', self.OLD)}
+            for p, t in texts.items():
+                os.makedirs(os.path.dirname(os.path.join(d, p)), exist_ok=True)
+                with open(os.path.join(d, p), 'w', newline='') as f:
+                    f.write(t)
+            call = b'\xe8\0\0\0\0\xe8\0\0\0\0\xc3'
+            for n, copies in (('a', [self.OLD]), ('b', self.NEW)):
+                coff_object(os.path.join(d, n), [('.text$00401000', 0x60000020, call, [(1, 1, 20), (6, len(copies), 20)], 0)] +
+                            [('.text', 0x60001020, b'\x90\xc3', [], 2) for _ in copies],
+                            [('?f@@YAXXZ', 0, 1, 0x20, 2)] + [(x, 0, i + 2, 0x20, 2) for i, x in enumerate(copies)])
+            c = objeq.Compare(os.path.join(d, 'a'), os.path.join(d, 'b'), objeq.Names(d), 'Foo', True)
+            r = dict(path=path, verdict=c.verdict, accepted='tried', ren={k: sorted(v) for k, v in c.ren.items()}, bind=c.bind, kind=c.kind, asks=c.asks,
+                     undefined=c.undefined, was_defined=c.was_defined, defined=c.defined, weak=c.weak, static=c.static)
+            self.assertEqual((c.diff, r['ren'], r['bind']), ([], {self.OLD: self.NEW}, {self.NEW[1]: self.AT}))
+            edit(r)
+            real, register.EP, register.RAW = (register.EP, register.RAW), d, os.path.join(d, 'none')      # (no last build to look through)
+            names, objeq.Names = objeq.Names, lambda real=objeq.Names: real(d)
+            try:
+                new, bad, _ = register.plan([r], 1)
+            finally:
+                (register.EP, register.RAW), objeq.Names = real, names
+            return new.get('symbols.txt'), bad
+
+    def test_dropped_copy_may_split(self):
+        self.assertEqual(self.plan(), (''.join('00402000 F %s\n' % x for x in self.NEW), []))
+
+    def test_two_names_are_refused(self):
+        two = 'src/game/cFoo/Foo.cpp: %s would get two names' % self.OLD
+        text = '00402000 1 text  # %s  src/game/cFoo/Foo.cpp\n' % self.OLD
+        for what, args in (('not dropped', dict(row='')), ('placed', dict(rows=text)), ('placed by the map', dict(row='S %s .text$00402000\nR %s\n')),
+                           ('no address', dict(edit=lambda r: r['bind'].pop(self.NEW[1]))),
+                           ('another function', dict(edit=lambda r: r['bind'].update({self.NEW[1]: 0x403000}))),
+                           ('not defined', dict(edit=lambda r: r['defined'].remove(self.NEW[1])))):
+            with self.subTest(what):
+                self.assertIn(two, self.plan(**args)[1])
+
+
 class UnusedCopy(unittest.TestCase):
     """an inline copy that the build does not use, and the name of a function it calls"""
     def verdict(self, new, linked=True):
