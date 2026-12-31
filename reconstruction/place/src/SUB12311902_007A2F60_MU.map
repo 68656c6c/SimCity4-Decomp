@@ -1,0 +1,27 @@
+# COMDATs of src/game/cSC4WinMapView/SUB12311902_007A2F60_MU.cpp placed at their original addresses (tools/check.py)
+S __real@bfeccccccccccccd .rdata$00AB8168
+S __real@3feccccccccccccd .rdata$00AB8170
+S ?phase@?CP@??Update@cSC4WinMapView@@QAEXXZ@4IA .bss$00B4E1A8
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZBuffer@@@@QAEPAPAXXZ
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
+R ?_M_fill_insert@?$vector@FV?$allocator@F@_STL@@@_STL@@QAEXPAFIABF@Z
+R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z
+R ?_M_insert_overflow@?$vector@UcCell@@V?$allocator@UcCell@@@_STL@@@_STL@@IAEXPAUcCell@@ABU3@ABU__false_type@2@I_N@Z
+R ?push_back@?$vector@UcCell@@V?$allocator@UcCell@@@_STL@@@_STL@@QAEXABUcCell@@@Z
+R ?resize@?$cGameVector@F@@QAEXIABF@Z
+R ?SetCells@SC4MarkedCellView@@QAEXABV?$vector@UcCell@@V?$allocator@UcCell@@@_STL@@@_STL@@@Z
+R ??1?$vector@V?$cGameVector@F@@V?$allocator@V?$cGameVector@F@@@_STL@@@_STL@@QAE@XZ
+R ??0?$list@UcTrafficRoute@@V?$allocator@UcTrafficRoute@@@_STL@@@_STL@@QAE@ABV?$allocator@UcTrafficRoute@@@1@@Z
+R ??1?$list@UcTrafficRoute@@V?$allocator@UcTrafficRoute@@@_STL@@@_STL@@QAE@XZ
+R ?resize@?$cGameVector@V?$cGameVector@F@@@@QAEXI@Z
+R __real@00000000
+R __real@4f800000
+R __real@41f0000000000000
+R __real@406fe00000000000
+R __real@0000000000000000

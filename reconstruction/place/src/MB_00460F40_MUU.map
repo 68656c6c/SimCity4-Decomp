@@ -1,1 +1,7 @@
 # COMDATs of src/game/cSC4COMDirector/MB_00460F40_MUU.cpp placed at their original addresses (tools/check.py)
+S ??_7cSC4COMDirector@@6BcIGZFrameworkHooks@@@ .rdata$00A87E44
+S ??_7cSC4COMDirector@@6BcIGZCOMDllDirector@@@ .rdata$00A87E70
+R ?QueryInterface@cRZCOMDllDirector@@W3AE_NIPAPAX@Z
+R ?AddRef@cRZCOMDllDirector@@W3AEIXZ
+R ?Release@cRZCOMDllDirector@@W3AEIXZ
+R ??_GcSC4COMDirector@@UAEPAXI@Z

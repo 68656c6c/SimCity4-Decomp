@@ -3309,3 +3309,4 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	006299A0	cSC4NetworkTool_006299A0::UpdateDemolition	cSC4NetworkTool_006299A0::UpdateOccupantHighlights	cSC4NetworkTool::UpdateOccupantHighlights	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2026-12-31	006BA840	cRZCellMapBool_006BA840::operator=	cRZCellMapBool::operator=	cRZCellMap::operator=	plain function, second 64-bit table, likely	estimated		4.cf51.3
 2026-12-31	006BB570	SC4CellRegion_006BB570::SC4CellRegion_006BB570	SC4CellRegion::SC4CellRegion	SC4CellRegion::=	plain function, similar body, class cannot be checked	open		4.cf51.3
+2026-12-31	00460F40	cSC4COMDirector_00460F40_00460F40::GetDirectorID	cSC4COMDirector::GetDirectorID	cSC4COMDirector::GetDirectorID	one Mac pairing and header	likely	0.957	4.cf51.3

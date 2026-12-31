@@ -215,6 +215,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 0045F380	1	noratheexplora		match	0045F380	file	SUB12101000_0045F380_MU.cpp		
 0045FB00	1	noratheexplora		match	0045FB00	file	SUB12101000_0045FB00_MU.cpp		
 0045FDC0	1	noratheexplora		match	0045FDC0	file	SUB12101000_0045FDC0_MU.cpp		
+00460090	1	noratheexplora	Claude Opus 5.6	merge	00460090	line	MB_00460F40_MUU.cpp		
+00460090	2	ploppable-llama	claude-opus-5-6	merge	00460090	line	MB_00460F40_MUU.cpp		c59e83e3c344
 00461210	1	ploppable-llama	claude-opus-5-5	match	00461210	file	SUB12151411_00461210_M.cpp		
 00461310	1	c1-a	opus	match	00461310	file	SUB12110049_00461310_MU.cpp		
 00461C10	1	noratheexplora	Claude Opus 5.6	match	00461C10	file	SUB12301629_00461C10_M.cpp		
@@ -1848,6 +1850,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 006278A0	1	noratheexplora	Claude Opus 5.6	match	006278A0	file	SUB12270351_006278A0_MU.cpp		
 00628390	1	noratheexplora	Claude Opus 5.6	match	00628390	file	SUB12270351_00628390_MU.cpp		
 00628BD0	1	noratheexplora	Claude Opus 5.6	match	00628BD0	file	SUB12270351_00628BD0_MU.cpp		
+00629210	1	noratheexplora	Claude Opus 5.6	match	00629210	file	SUB12311902_00629210_MU.cpp		
+00629210	2	ploppable-llama	claude-opus-5-6	match	00629210	file	SUB12311902_00629210_MU.cpp		163f6c1c153a
 006299A0	1	noratheexplora	Claude Opus 5.6	match	006299A0	file	SUB12270351_006299A0_MU.cpp		
 0062A1D0	1	wave22-b	claude-opus-5-5	match	0062A1D0	file	SUB12040040_0062A1D0_MU.cpp		
 0062BF60	1	noratheexplora	claude	match	0062BF60	file	SUB12121206_0062BF60_MU.cpp		
@@ -2757,6 +2761,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 007388C0	2	noratheexplora		match	007388C0	file	SUB12140814_007388C0_MU.cpp		
 007394B0	1	noratheexplora	Claude Opus 5.6	match	007394B0	file	SUB12222137_007394B0_MU.cpp		
 00739EC0	1	noratheexplora		fix	00739EC0	file	SUB12102000_00739EC0_MU.cpp	fixes-bug: best draft returned before setting link to -1 and copied the slot from uninitialised locals	
+0073A1B0	1	noratheexplora	Claude Opus 5.6	match	0073A1B0	file	SUB12311902_0073A1B0_MU.cpp		
+0073A1B0	2	ploppable-llama	claude-opus-5-6	match	0073A1B0	file	SUB12311902_0073A1B0_MU.cpp		c98efd5fc901
 0073AC90	1	noratheexplora	Claude Opus 5.6	match	0073AC90	file	SUB12262138_0073AC90_MU.cpp		
 0073B3B0	1	alfrothull	claude-opus-5-6	match	0073B3B0	file	SUB12310224_0073B3B0_MU.cpp		
 0073B8A0	1	noratheexplora	Claude Opus 5.6	match	0073B8A0 0073C9A0	file	SUB12270351_0073B8A0_MU.cpp		
@@ -3062,6 +3068,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 007A2380	1	noratheexplora	Claude Opus 5.6	match	007A2380 007A2AE0 007A2C70	file	SUB12220154_007A2380_MU.cpp		
 007A2740	1	noratheexplora	Claude Opus 5.6	match	007A2740	file	SUB12220154_007A2740_MU.cpp		
 007A2E00	1	noratheexplora	Claude Opus 5.6	match	007A2E00	file	SUB12270351_007A2E00_MU.cpp		
+007A2F60	1	noratheexplora	Claude Opus 5.6	match	007A2F60	file	SUB12311902_007A2F60_MU.cpp		
+007A2F60	2	ploppable-llama	claude-opus-5-6	match	007A2F60	file	SUB12311902_007A2F60_MU.cpp		bb7fa0654671
 007A49B0	1	noratheexplora	Claude Opus 5.6	match	007A49B0	file	SUB12270351_007A49B0_MU.cpp		
 007A6220	1	68656c6c	claude-opus-5-6	match	007A6220	file	PRM_007A6220_M.cpp		
 007A65D0	1	noratheexplora	Claude Opus 5.6	match	007A65D0 007A67F0	file	SUB12220154_007A65D0_MU.cpp		
@@ -5070,6 +5078,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 00941930	1	noratheexplora	Claude Opus 5.6	match	00941930	file	SUB12222137_00941930_MU.cpp		
 009425A2	1	noratheexplora	Claude Opus 5.6	match	009425A2	file	SUB12301000_009425A2_MU.cpp		
 0094286B	1	noratheexplora	Claude Opus 5.6	match	0094286B	file	SUB12222137_0094286B_MU.cpp		
+00942D87	1	noratheexplora	Claude Opus 5.6	merge	00942D87	line	F188_str.cpp		
+00942D87	2	ploppable-llama	claude-opus-5-6	merge	00942D87	line	F188_str.cpp		f03269de52e9
 00942F24	1	noratheexplora	Claude Opus 5.6	match	00942F24	file	SUB12222137_00942F24_MU.cpp		
 00943376	1	noratheexplora	Claude Opus 5.5	match	00943376	file	SUB12192322_00943376_MU.cpp		
 00943489	1	68656c6c	claude-opus-5-6	match	00943489	file	PRM_00943489_M.cpp		

@@ -1,4 +1,3 @@
-
 #include <vector>
 #include <list>
 #include <algorithm>
@@ -8,7 +7,9 @@ struct tCellPoint
 {
 	tCellPoint() {}
 	tCellPoint(const tCellPoint &src) { x = src.x; z = src.z; }
-	tCellPoint &operator=(const tCellPoint &src) { x = src.x; z = src.z; return *this; }
+	// codegen-only: Set, used for start and end below. That directions[] is filled by a block assignment (the one the compiler makes) is shown by
+	// the second zero register at its first store; how start and end are moved is inferred. With start = before 1,896 bytes come out.
+	void Set(int newX, int newZ) { x = newX; z = newZ; }
 	int x, z;
 	tCellPoint(int cellX, int cellZ) : x(cellX), z(cellZ) {}
 	tCellPoint operator+(const tCellPoint &other) const { return tCellPoint(x + other.x, z + other.z); }
@@ -169,7 +170,7 @@ bool cSC4NetworkTool::PlaceNetworkOccupants(int fromX, int fromZ, int toX, int t
 					if (GetNetworkOccupant(before.x, before.z, filter, occupant.AsPPVoid()))
 					{
 						if (occupant->IsOfType(type))
-							start = before;
+							start.Set(before.x, before.z);
 						else
 							segments.push_back(tCellSegment(from, before));
 					}
@@ -177,12 +178,12 @@ bool cSC4NetworkTool::PlaceNetworkOccupants(int fromX, int fromZ, int toX, int t
 					{
 						tCachedCell *cell = worldCache.FindCell((before.z << 16) + before.x);
 						if (cell && (cell->networkFlags & networkMask))
-							start = before;
+							start.Set(before.x, before.z);
 					}
 					if (GetNetworkOccupant(after.x, after.z, filter, occupant.AsPPVoid()))
 					{
 						if (occupant->IsOfType(type))
-							end = after;
+							end.Set(after.x, after.z);
 						else
 							segments.push_back(tCellSegment(after, to));
 					}
@@ -190,7 +191,7 @@ bool cSC4NetworkTool::PlaceNetworkOccupants(int fromX, int fromZ, int toX, int t
 					{
 						tCachedCell *cell = worldCache.FindCell((after.z << 16) + after.x);
 						if (cell && (cell->networkFlags & networkMask))
-							end = after;
+							end.Set(after.x, after.z);
 					}
 					anchorPoints.clear();
 					anchorPoints.push_back(start);
@@ -215,5 +216,3 @@ bool cSC4NetworkTool::PlaceNetworkOccupants(int fromX, int fromZ, int toX, int t
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00629210

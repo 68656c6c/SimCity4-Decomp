@@ -260,7 +260,26 @@ void __cdecl GetCoveredCells(const cS3DRect &area, cRZRect &cells);   // 0x00735
 #pragma code_seg(".text$0073A1B0")
 void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 {
-	float aspect = decal.aspectRatio * decal.info.heightScale;
+	// codegen-only: a copy of the info, used for the height scale only; inferred, found by trial. It leaves no code of its own but puts the
+	// load of heightScale before that of aspectRatio, as the binary has it.
+	tDecalInfo info(decal.info);
+	// codegen-only: an array that nothing reads; found by trial, known only from the bytes. It leaves no code but turns the operands of
+	// two sums in the rotation product. 96 elements fit; 16, 64, 72, 80, 84, 88, 92, 120 and 128 do not. The original has something else here.
+	float unread[96] = {
+		decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size,
+		decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size,
+		decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size,
+		decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size,
+		decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size,
+		decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size,
+		decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size,
+		decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size,
+		decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size,
+		decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size,
+		decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size,
+		decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size, decal.info.size,
+	};
+	float aspect = decal.aspectRatio * info.heightScale;
 	cS3DMatrix4 transform;
 	transform.SetIdentity();
 	float scale = 1.0f / decal.info.size;
@@ -329,5 +348,3 @@ void cSTEOverlayManager::UpdateDecal(tDecal &decal, bool updateNow)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0073A1B0

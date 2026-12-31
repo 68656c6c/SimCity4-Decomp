@@ -5546,3 +5546,7 @@ date	function	new	original	grade
 2026-12-31	005336C0	cSC4FireTruck::SetDispatchState	cSC4FireTruck::SetDispatchState	certain
 2026-12-31	005372F0	cSC4Helicopter::AI_AimSpotlight	cSC4Helicopter::AI_AimSpotlight	certain
 2026-12-31	006F4080	cSC4PropDeveloper::UpdateTract	cSC4PropDeveloper::UpdateTract	certain
+2026-12-31	00460090	cSC4COMDirector::cSC4COMDirector	cSC4COMDirector::=	certain
+2026-12-31	00629210	cSC4NetworkTool::PlaceNetworkOccupants	cSC4NetworkTool::PlaceNetworkOccupants	certain
+2026-12-31	0073A1B0	cSTEOverlayManager::UpdateDecal	cSTEOverlayManager::UpdateDecal	certain
+2026-12-31	007A2F60	cSC4WinMapView::Update	cSC4WinMapView::Update	certain

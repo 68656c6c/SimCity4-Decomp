@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSTEOverlayManager/SUB12311902_0073A1B0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@40c90fdb .rdata$00AB3914
+L __real@40c90fdb
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R __real@3ff0000000000000
+R __real@00000000
+R __real@3f000000
+R __real@3f800000

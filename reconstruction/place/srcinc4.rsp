@@ -1,3 +1,5 @@
+/INCLUDE:??_C@_0BF@BHBCPJBI@?$DM?1TD?$DO?$DMTD?5WIDTH?$DN?$CC?$CFd?$CC?$DO?$AA@
+/INCLUDE:??_C@_0BF@BJILOMMD@GZWinEnableUserInput?$AA@
 /INCLUDE:??_C@_0BF@BLDLHPBP@glMultiTexCoord4sARB?$AA@
 /INCLUDE:??_C@_0BF@BNEDMIFM@GetWindowsDirectoryW?$AA@
 /INCLUDE:??_C@_0BF@BPGOJPFP@ReturnToCenterFactor?$AA@
@@ -1667,6 +1669,3 @@
 /INCLUDE:??_C@_0N@LKEHBKHK@Untranslated?$AA@
 /INCLUDE:??_C@_0N@LLBHEJDK@kTextureBits?$AA@
 /INCLUDE:??_C@_0N@LNNCPGLB@success_text?$AA@
-/INCLUDE:??_C@_0N@MAPDFHBD@filenamefont?$AA@
-/INCLUDE:??_C@_0N@MDJJJHMB@kernel32?4dll?$AA@
-/INCLUDE:??_C@_0N@MEPAMF@optionmoveto?$AA@

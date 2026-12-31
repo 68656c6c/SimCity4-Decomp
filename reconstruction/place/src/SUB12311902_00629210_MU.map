@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4NetworkTool/SUB12311902_00629210_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??$__copy@PAUtPathStep@@PAU1@H@_STL@@YAPAUtPathStep@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ?clear@?$vector@UtCellPoint@@V?$allocator@UtCellPoint@@@_STL@@@_STL@@QAEXXZ
+R ?_M_insert_overflow@?$vector@UtCellPoint@@V?$allocator@UtCellPoint@@@_STL@@@_STL@@IAEXPAUtCellPoint@@ABU3@ABU__false_type@2@I_N@Z
+R ?push_back@?$vector@UtCellPoint@@V?$allocator@UtCellPoint@@@_STL@@@_STL@@QAEXABUtCellPoint@@@Z

@@ -10345,7 +10345,6 @@
 00000000 X ?QueryInterface@cPropMap28@@WBI@AE_NIPAPAX@Z  # src/o1/cPropMap28/F188_pm28.cpp
 00000000 X ?Release@cPropMap28@@UAEIXZ  # src/o1/cPropMap28/F188_pm28.cpp
 00000000 X ?Release@cPropMap28@@WBI@AEIXZ  # src/o1/cPropMap28/F188_pm28.cpp
-00000000 X ?SetDefaultName@cCmdHelper@@QAEXPAVcRZString@@PAX@Z  # src/o1/cCmdHelper/F188_str.cpp
 00000000 X ?Sub@cChildMapX@@QAEAAV?$cRZAutoRefCountW3@VcIDC1CF595@@@@ABI@Z  # src/o1/cChildMapX/F188_childmap.cpp
 00000000 X ?InsertUnique@cVarTree@@QAEXPAUcInsertResult@@ABUcVarPair@@@Z  # src/o1/cVarTree/F188_vartree.cpp
 00000000 X ?ParseMp3Header@@YAHPBEPAH@Z  # src/o1/_unsorted/F188_mp3.cpp
@@ -24774,7 +24773,6 @@
 00000000 X ??_C@_08EEOHOBEO@Settings?$AA@  # src/game/cSC4App/MB_00455060_MUU.cpp
 00000000 X ??_C@_0BL@HHPOEGHI@Terrain?5Load?1Save?5Location?$AA@  # src/game/cSC4App/MB_00455060_MUU.cpp
 00000000 X ?FUN_00455060_00455060_00455060@@YADPAUPar_00455060_00455060@@@Z  # src/game/cSC4App/MB_00455060_MUU.cpp
-00000000 X ?GetDirectorID@cSC4COMDirector_00460F40_00460F40@@UBEIXZ  # src/game/cSC4COMDirector/MB_00460F40_MUU.cpp
 00000000 X ?InitDispatch@DM854_00469E50_00469E50@@QAE_NPAUInfo854_00469E50_00469E50@@@Z  # src/game/cSC4DispatchManager/MB_00469E50_MKUU.cpp
 00000000 X ?Update@G196F_004710D0_004710D0_004710D0@@QAEXH@Z  # src/game/cSC4Flame/MB_004710D0_MUU.cpp
 00000000 X ?FUN_004774C0_004774C0_004774C0@@YIPAHPAH@Z  # src/game/cSC4LandfillOccupant/MB_004774C0_MUU.cpp
@@ -39994,3 +39992,15 @@
 00000000 X ??_C@_0L@BOGFJKOE@?9?5netscape?$AA@  # src/game/cGZHttpService/SUB12311838_005C3140_MU.cpp
 00000000 X ?FindBrowserCommand@cGZHttpService@@QAEXAAVcRZString@@@Z  # src/game/cGZHttpService/SUB12311838_005C3140_MU.cpp
 00000000 X ?SetDispatchState@cSC4FireTruck@@UAEXI@Z  # src/game/cSC4FireTruck/SUB12311838_005336C0_MU.cpp
+00000000 X ?Update@cSC4WinMapView@@QAEXXZ  # src/game/cSC4WinMapView/SUB12311902_007A2F60_MU.cpp
+00000000 X __real@3feccccccccccccd  # src/game/cSC4WinMapView/SUB12311902_007A2F60_MU.cpp
+00000000 X __real@bfeccccccccccccd  # src/game/cSC4WinMapView/SUB12311902_007A2F60_MU.cpp
+00000000 X ??0cSC4COMDirector@@QAE@XZ  # src/game/cSC4COMDirector/MB_00460F40_MUU.cpp
+00000000 X ??_7cSC4COMDirector@@6BcIGZCOMDllDirector@@@  # src/game/cSC4COMDirector/MB_00460F40_MUU.cpp
+00000000 X ??_7cSC4COMDirector@@6BcIGZFrameworkHooks@@@  # src/game/cSC4COMDirector/MB_00460F40_MUU.cpp
+00000000 X ??_EcSC4COMDirector@@UAEPAXI@Z  # src/game/cSC4COMDirector/MB_00460F40_MUU.cpp
+00000000 X ?GetDirectorID@cSC4COMDirector@@UBEIXZ  # src/game/cSC4COMDirector/MB_00460F40_MUU.cpp
+00000000 X ?PlaceNetworkOccupants@cSC4NetworkTool@@UAE_NHHHHIPAUcSC4NetworkConstructionCrew@@_NH@Z  # src/game/cSC4NetworkTool/SUB12311902_00629210_MU.cpp
+00000000 X ?HandleOptions@cCmdD5@@QAE_NPBDPAPBDHH@Z  # src/o1/cCmdHelper/F188_str.cpp
+00000000 X ?SetDefaultName@cCmdHelper@@QAEXPAVcRZString@@PAX@Z  # src/o1/cCmdHelper/F188_str.cpp
+00000000 X ?UpdateDecal@cSTEOverlayManager@@QAEXAAUtDecal@@_N@Z  # src/game/cSTEOverlayManager/SUB12311902_0073A1B0_MU.cpp

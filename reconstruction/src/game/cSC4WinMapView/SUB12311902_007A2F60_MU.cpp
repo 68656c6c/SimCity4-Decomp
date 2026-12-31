@@ -3,32 +3,9 @@
 #include <list>
 #include <map>
 #include "gzcom.h"
+#include "cRZAutoRefCount.h"
+#include "cRZRect.h"
 
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	operator T *() const { return p; }
-	T *operator->() const { return p; }
-	void **AsPPVoid()   // 0x004F20A0
-	{
-		if (p)
-		{
-			T *old = p;
-			p = 0;
-			old->Release();
-		}
-		return (void **)&p;
-	}
-	T *p;
-};
-struct cGZRect
-{
-	int left, top, right, bottom;
-	cGZRect() {}
-	cGZRect(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-};
 struct cGZBufferColorType
 {
 	int type;
@@ -55,6 +32,15 @@ public:
 			insert(end(), count - size(), fill);
 	}
 	void resize(size_type count) { resize(count, T()); }
+	// codegen-only: the three named locals. An operator of its own and its locals are inferred: the order of the terms in the two flow sums of
+	// Update (0x007A3C21) follows from the number of values cl counts before them. With vector's own operator[] 29 rows differ.
+	T &operator[](size_type index)
+	{
+		iterator const first = begin();
+		iterator const place = first + index;
+		T &value = *place;
+		return value;
+	}
 };
 
 // the simulator's cell maps: rows of columns
@@ -124,7 +110,7 @@ public:
 	virtual void vfn_0x98(); virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4();
 	virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4();
 	virtual void vfn_0xb8();
-	virtual void GetArea(cGZRect &area);   // 0xbc
+	virtual void GetArea(cRZRect &area);   // 0xbc
 };
 class cGZWin
 {
@@ -143,13 +129,13 @@ public:
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual void Refresh();   // 0x24
 };
-class cIGZFrameWork
+class cIGZCOM
 {
 public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void *ppv);   // 0x0c
 };
-cIGZFrameWork *RZGetFrameWork();   // 0x0090DDF1
+cIGZCOM *GZCOM();   // 0x0090DDF1
 struct cCamera { char pad_0x00[0x10c]; int offset; };
 class SC4MarkedCellView;
 class cISC43DRender
@@ -401,7 +387,7 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void GetBoundingCityCells(cGZRect &rect);   // 0x2c
+	virtual void GetBoundingCityCells(cRZRect &rect);   // 0x2c
 };
 class cMapListener
 {
@@ -454,7 +440,7 @@ extern cFontManager *gFontManager;   // 0x00B43CD0
 extern cISC4BuildingDevelopmentSimulator *gBuildingDevelopmentSimulator;   // 0x00B43D68
 void CopyWithOffset(cIGZBuffer *target, cIGZBuffer *source, int x, int z, int offset);             // 0x0079E600
 void DrawCircle(cIGZBuffer *target, float x, float z, float radius, uint32_t color);               // 0x0079E130
-void DrawOutline(cIGZBuffer *target, const cGZRect *rect, uint32_t color);                         // 0x0079E0C0
+void DrawOutline(cIGZBuffer *target, const cRZRect *rect, uint32_t color);                         // 0x0079E0C0
 uint32_t GetTickTime();                                                                            // 0x00932A45
 
 // codegen-only: __forceinline, the original has all ten copies in place (plain inline leaves calls, rel 0.208)
@@ -474,6 +460,27 @@ struct cFlowDirection
 	float x, z;
 	cFlowDirection(float flowX, float flowZ) : x(flowX), z(flowZ) {}
 };
+
+// codegen-only: the three maps of the traffic view are created by one inline function; written out three times 39 rows differ.
+// __forceinline: plain inline leaves the calls.
+template <class M> __forceinline M *CreateMap(uint32_t classID)
+{
+	M *map = new M(classID);
+	map->AddRef();
+	map->Init();
+	map->SetCellShift(1);
+	map->Fill(0);
+	return map;
+}
+// The value of a map in a cell of a route. codegen-only: x, z, line and value as named locals; inferred like the locals of operator[] above.
+template <class T> inline T &Cell(cGameVector<cGameVector<T> > &grid, const cRouteCell &cell)
+{
+	const short x = cell.x;
+	const short z = cell.z;
+	cGameVector<T> &line = grid[x];
+	T &value = line[z];
+	return value;
+}
 
 class cSC4WinMapView
 {
@@ -536,14 +543,14 @@ void cSC4WinMapView::Update()
 	cRZAutoRefCount<cViewColorSink> colorSink;
 	if (mWindow.GetParentWin()->GetChildAsRecursive(0x4203, 0xca318385, colorSink.AsPPVoid()))
 	{
-		cGZRect area;
+		cRZRect area;
 		colorSink->AsIGZWin()->GetArea(area);
-		const int width = area.right - area.left;
-		const int height = area.bottom - area.top;
+		const int width = area.Width();
+		const int height = area.Height();
 		if (mMode)
 		{
 			cIGZBuffer *buffer = 0;
-			RZGetFrameWork()->GetClassObject(0xc470d325, 0x20732180, &buffer);
+			GZCOM()->GetClassObject(0xc470d325, 0x20732180, &buffer);
 			buffer->Init(width, height, cGZBufferColorType(9, 32));
 			buffer->Fill(0, 0);
 			switch (mMode)
@@ -678,21 +685,9 @@ void cSC4WinMapView::Update()
 			case 0x4c:
 			{
 				cISC4TrafficSimulator *traffic = gTrafficSim;
-				cUint16Map *volumeMap = new cUint16Map(0x49b9e604);
-				volumeMap->AddRef();
-				volumeMap->Init();
-				volumeMap->SetCellShift(1);
-				volumeMap->Fill(0);
-				cSint16Map *flowXMap = new cSint16Map(0x49b9e605);
-				flowXMap->AddRef();
-				flowXMap->Init();
-				flowXMap->SetCellShift(1);
-				flowXMap->Fill(0);
-				cSint16Map *flowZMap = new cSint16Map(0x49b9e605);
-				flowZMap->AddRef();
-				flowZMap->Init();
-				flowZMap->SetCellShift(1);
-				flowZMap->Fill(0);
+				cUint16Map *volumeMap = CreateMap<cUint16Map>(0x49b9e604);
+				cSint16Map *flowXMap = CreateMap<cSint16Map>(0x49b9e605);
+				cSint16Map *flowZMap = CreateMap<cSint16Map>(0x49b9e605);
 				const int rowCount = volumeMap->GetRowCount();
 				const int columnCount = volumeMap->GetColumnCount();
 				const uint16_t minimumVolume = (uint16_t)((mMaximumVolume + 0x17f) >> 8);
@@ -712,36 +707,38 @@ void cSC4WinMapView::Update()
 					const std::list<cTrafficRoute>::iterator end = routes.end();
 					for (std::list<cTrafficRoute>::iterator it = routes.begin(); it != end; ++it)
 					{
+						// codegen-only: the named reference, some more values in front of the flow sums; without it 17 rows differ
+						const cTrafficRoute &route = *it;
 						cSC4CompressedRouteReader reader;
 						cRouteCell cell;
-						reader.SetRoute(&it->outbound);
+						reader.SetRoute(&route.outbound);
 						while (reader.GetNext(&cell))
 						{
-							const int count = evening ? it->outboundEvening : it->outboundMorning;
-							volumes[cell.x][cell.z] += count;
-							const int flowX = flowsX[cell.x][cell.z];
-							const int flowZ = flowsZ[cell.x][cell.z];
+							const int count = evening ? route.outboundEvening : route.outboundMorning;
+							Cell(volumes, cell) += count;
+							const int flowX = Cell(flowsX, cell);
+							const int flowZ = Cell(flowsZ, cell);
 							switch (cell.exitEdge)
 							{
-							case 0: flowsX[cell.x][cell.z] = ClampToSint16(flowX - count); break;
-							case 1: flowsZ[cell.x][cell.z] = ClampToSint16(flowZ - count); break;
-							case 2: flowsX[cell.x][cell.z] = ClampToSint16(flowX + count); break;
-							case 3: flowsZ[cell.x][cell.z] = ClampToSint16(flowZ + count); break;
+							case 0: Cell(flowsX, cell) = ClampToSint16(flowX - count); break;
+							case 1: Cell(flowsZ, cell) = ClampToSint16(flowZ - count); break;
+							case 2: Cell(flowsX, cell) = ClampToSint16(flowX + count); break;
+							case 3: Cell(flowsZ, cell) = ClampToSint16(flowZ + count); break;
 							}
 						}
-						reader.SetRoute(&it->inbound);
+						reader.SetRoute(&route.inbound);
 						while (reader.GetNext(&cell))
 						{
-							const int count = evening ? it->inboundEvening : it->inboundMorning;
-							volumes[cell.x][cell.z] += count;
-							const int flowX = flowsX[cell.x][cell.z];
-							const int flowZ = flowsZ[cell.x][cell.z];
+							const int count = evening ? route.inboundEvening : route.inboundMorning;
+							Cell(volumes, cell) += count;
+							const int flowX = Cell(flowsX, cell);
+							const int flowZ = Cell(flowsZ, cell);
 							switch (cell.exitEdge)
 							{
-							case 0: flowsX[cell.x][cell.z] = ClampToSint16(flowX - count); break;
-							case 1: flowsZ[cell.x][cell.z] = ClampToSint16(flowZ - count); break;
-							case 2: flowsX[cell.x][cell.z] = ClampToSint16(flowX + count); break;
-							case 3: flowsZ[cell.x][cell.z] = ClampToSint16(flowZ + count); break;
+							case 0: Cell(flowsX, cell) = ClampToSint16(flowX - count); break;
+							case 1: Cell(flowsZ, cell) = ClampToSint16(flowZ - count); break;
+							case 2: Cell(flowsX, cell) = ClampToSint16(flowX + count); break;
+							case 3: Cell(flowsZ, cell) = ClampToSint16(flowZ + count); break;
 							}
 						}
 					}
@@ -1009,13 +1006,13 @@ void cSC4WinMapView::Update()
 					{
 						if (it->first)
 						{
-							cGZRect rect;
+							cRZRect rect;
 							it->first->GetBoundingCityCells(rect);
 							rect.left = rect.left * width / columns;
 							rect.top = rect.top * height / rows;
 							rect.right = (rect.right + 1) * width / columns;
 							rect.bottom = (rect.bottom + 1) * height / rows;
-							cGZRect outline(rect.left, rect.top, rect.right + 1, rect.bottom + 1);
+							cRZRect outline(rect.left, rect.top, rect.right + 1, rect.bottom + 1);
 							DrawOutline(buffer, &outline, mOutlineColor);
 						}
 					}
@@ -1047,5 +1044,3 @@ void cSC4WinMapView::Update()
 	mUpdateTime = GetTickTime();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 007A2F60

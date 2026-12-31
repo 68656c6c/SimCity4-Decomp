@@ -151,3 +151,13 @@ isolating test compile unless marked plausible. Machine-readable index: work/coo
 - No effect: size of the caller, derived or member object, by-value or default argument, ?:.
 - The factors are fitted to about 320 generated functions without EH, not read from the compiler.
 - Fix: count the conditions and loops around the place in the original, then look for the one that is missing or too many. Example: 004F44C0.
+
+## 31. Constructs that turn the operands of a sum and leave no code
+- They count only with an initialiser: unread locals without one change nothing (0 to 31 in 0056AF90).
+- A named local, a named reference or an accessor with named locals in front of the sum is the first thing to try: it can be the original's
+  text. 007A2F60 needed all three, 32 named locals move the compiler's temporaries by 32.
+- In 007A2F60 the terms of an unrolled integer sum changed places when the numbers of the temporaries (tvN in a /FAs listing) passed a multiple of
+  1024, and the number of named locals in front of the loop counted modulo 8. Read from this one function, not proved.
+- A copy of a record, used for one field only, turned one pair of loads in 0073A1B0.
+- A member stored to itself in front of an inline product turns the sum of that member (seen in 005BEC20, not exact).
+- Forms found by trial are marked `codegen-only:`. Look for the natural form first.
