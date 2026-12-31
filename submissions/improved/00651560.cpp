@@ -72,6 +72,8 @@ struct cPoleConnection                                           // the two pole
 {
 	cSC4PowerPoleOccupant *first, *second;
 	bool reconnectFirst, reconnectSecond;                        // +0x08
+
+	~cPoleConnection() {}                                        // by score: turns the operands in the first push_back on released
 };
 struct cPoleLink
 {
