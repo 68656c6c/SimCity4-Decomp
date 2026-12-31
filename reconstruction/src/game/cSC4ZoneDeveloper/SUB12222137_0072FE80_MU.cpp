@@ -2,13 +2,8 @@
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4ZoneDeveloper.h"
-#include "SC4Rect.h"
+#include "SC4CellRegion.h"
 
-class cSC4CellRegion_0072FE80
-{
-public:
-	SC4Rect<int> mBounds;
-};
 class cISC4NetworkManager : public cIGZUnknown
 {
 public:
@@ -22,7 +17,7 @@ extern const uint32_t kNetworkMasks_0072FE80[];   // 0x00AB3680, 1 << network ty
 class cSC4ZoneDeveloper_0072FE80 : public cISC4ZoneDeveloper
 {
 public:
-	void LayInJogStreets(cSC4CellRegion_0072FE80 *region, int networkType);
+	void LayInJogStreets(SC4CellRegion<int32_t> *region, int networkType);
 
 private:
 	cISC4NetworkOccupant *GetNetworkOccupant_0072FE80(int x, int z, uint32_t networkMask);                // 0x0072FCA0
@@ -65,7 +60,7 @@ bool cSC4ZoneDeveloper_0072FE80::ConnectsAcrossEdge(int x, int z, uint32_t netwo
 	return connected;
 }
 #pragma code_seg(".text$00730D30")
-void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(cSC4CellRegion_0072FE80 *region, int networkType)
+void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(SC4CellRegion<int32_t> *region, int networkType)
 {
 	uint32_t networkMask = kNetworkMasks_0072FE80[networkType];
 	if (region->mBounds.top > 0)

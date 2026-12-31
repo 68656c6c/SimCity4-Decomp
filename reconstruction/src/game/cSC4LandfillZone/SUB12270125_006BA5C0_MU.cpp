@@ -1,14 +1,7 @@
 // Marks the four landfill cells that touch the corner (x, z) as not valid. Class layout as in 006BBEF0.
 #include <vector>
-#include "tCellRect.h"
-#include "cRZCellMapBool.h"
+#include "SC4CellRegion.h"
 
-class cSC4CellRegion_006BA5C0
-{
-public:
-	tCellRect mBounds;
-	cRZCellMapBool mCells;
-};
 class cLandfillCell_006BA5C0   // the class name is inferred, as in 006BBEF0
 {
 public:
@@ -30,7 +23,7 @@ public:
 
 	int refCount;
 	bool field_0x08;
-	cSC4CellRegion_006BA5C0 *region;             // +0x0c
+	SC4CellRegion<int32_t> *region;             // +0x0c
 	int cellCount;                      // +0x10
 	int depth;                          // +0x14
 	int width;                          // +0x18

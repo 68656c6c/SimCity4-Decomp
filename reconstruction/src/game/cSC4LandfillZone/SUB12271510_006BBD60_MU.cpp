@@ -2,20 +2,7 @@
 // Classes as in the matched 006BC150 (AddRegionToZone).
 #include <vector>
 #include "cRZAutoRefCount.h"
-#include "cRZRect.h"
-#include "cRZCellMapBool.h"
-void *GameNew_006BBD60(uint32_t size);   // 0x005E55E0
-void GameDelete_006BBD60(void *p);       // 0x005E5620
-class cSC4CellRegion_006BBD60
-{
-public:
-	cSC4CellRegion_006BBD60(const cSC4CellRegion_006BBD60 &other);   // 0x006BB570
-	void *operator new(size_t size) { return GameNew_006BBD60(size); }
-	void operator delete(void *p) { GameDelete_006BBD60(p); }
-
-	cRZRect mBounds;
-	cRZCellMapBool mCells;   // +0x10
-};
+#include "SC4CellRegion.h"
 struct tCell_006BBD60
 {
 	tCell_006BBD60() {}
@@ -47,7 +34,7 @@ class cISC4City_006BBD60;
 class cSC4LandfillZone_006BBD60
 {
 public:
-	cSC4LandfillZone_006BBD60(const cSC4CellRegion_006BBD60 &region);
+	cSC4LandfillZone_006BBD60(const SC4CellRegion<int32_t> &region);
 	virtual bool QueryInterface(uint32_t iid, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
@@ -56,7 +43,7 @@ public:
 
 	int mRefCount_006BBD60;                        // +0x04
 	bool field_0x08_006BBD60;
-	cSC4CellRegion_006BBD60 *mRegion_006BBD60;              // +0x0c
+	SC4CellRegion<int32_t> *mRegion_006BBD60;              // +0x0c
 	int mHeapCount_006BBD60;                       // +0x10
 	int mDepth_006BBD60, mWidth_006BBD60;                   // +0x14
 	std::vector<cGarbageHeap_006BBD60> mHeaps;     // +0x1c
@@ -73,13 +60,13 @@ public:
 };
 
 #pragma code_seg(".text$006BBD60")
-cSC4LandfillZone_006BBD60::cSC4LandfillZone_006BBD60(const cSC4CellRegion_006BBD60 &region)
+cSC4LandfillZone_006BBD60::cSC4LandfillZone_006BBD60(const SC4CellRegion<int32_t> &region)
 	: mRefCount_006BBD60(0), field_0x08_006BBD60(false), mRegion_006BBD60(0), mHeapCount_006BBD60(0), mDepth_006BBD60(0), mWidth_006BBD60(0),
 	  field_0x28_006BBD60(false), field_0x29_006BBD60(false), field_0x2c_006BBD60(0), mChanged_006BBD60(true), field_0x34_006BBD60(0), mLevel_006BBD60(0.0f), mFirstCell_006BBD60(0, 0),
 	  field_0x48_006BBD60(0), field_0x4c_006BBD60(0), field_0x50_006BBD60(0), field_0x54_006BBD60(0), field_0x58_006BBD60(0), mCity_006BBD60(0),
 	  field_0x60_006BBD60(0), field_0x64_006BBD60(0), field_0x68_006BBD60(0), field_0x6c_006BBD60(0)
 {
-	mRegion_006BBD60 = new cSC4CellRegion_006BBD60(region);
+	mRegion_006BBD60 = new SC4CellRegion<int32_t>(region);
 	mWidth_006BBD60 = mRegion_006BBD60->mBounds.right - mRegion_006BBD60->mBounds.left;
 	mDepth_006BBD60 = mRegion_006BBD60->mBounds.bottom - mRegion_006BBD60->mBounds.top;
 	mHeapCount_006BBD60 = mWidth_006BBD60 * mDepth_006BBD60;

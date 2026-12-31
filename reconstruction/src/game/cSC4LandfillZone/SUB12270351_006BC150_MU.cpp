@@ -2,63 +2,11 @@
 // and the old ones are copied back.
 #include <vector>
 #include "cRZAutoRefCount.h"
-#include "cRZRect.h"
 #include "cISC4City.h"
 #include "cISC4Occupant.h"
 #include "cISC4PropManager.h"
+#include "SC4CellRegion.h"
 
-void *GameNew_006BC150(uint32_t size);   // 0x005E55E0
-void GameDelete_006BC150(void *p);       // 0x005E5620
-// one bit for each cell
-class cRZCellMapBool_006BC150
-{
-public:
-	cRZCellMapBool_006BC150(uint32_t width, uint32_t height, const bool &fill);   // 0x004422A0
-	virtual ~cRZCellMapBool_006BC150()                                            // vtable 0x00A86364
-	{
-		if (mColumns)
-		{
-			for (uint32_t x = 0; x < mWidth; ++x)
-				GameDelete_006BC150(mColumns[x]);
-			GameDelete_006BC150(mColumns);
-		}
-	}
-	bool GetValue(uint32_t x, uint32_t z) const { return (mColumns[x][z >> 5] & (1 << (z & 31))) != 0; }
-	void SetValue(uint32_t x, uint32_t z, bool value)
-	{
-		uint32_t index = z >> 5;
-		if (value)
-			mColumns[x][index] |= 1 << (z & 31);
-		else
-			mColumns[x][index] &= ~(1 << (z & 31));
-	}
-
-	uint32_t mWidth, mHeight, mWordsPerColumn;
-	uint32_t **mColumns;
-};
-class cSC4CellRegion_006BC150
-{
-public:
-	// (right and bottom belong to the rectangle here, hence + 1)
-	cSC4CellRegion_006BC150(const cRZRect &bounds, bool fill) : mBounds(bounds), mCells_006BC150(bounds.Width() + 1, bounds.Height() + 1, fill) {}
-	void *operator new(size_t size) { return GameNew_006BC150(size); }
-	void operator delete(void *p) { GameDelete_006BC150(p); }
-	bool Contains(int x, int z) const
-	{
-		uint32_t column = x - mBounds.left, row = z - mBounds.top;
-		if (column < mCells_006BC150.mWidth && row < mCells_006BC150.mHeight)
-			return mCells_006BC150.GetValue(column, row);
-		return false;
-	}
-	void SetCell(int x, int z, bool value)
-	{
-		uint32_t column = x - mBounds.left, row = z - mBounds.top;
-		mCells_006BC150.SetValue(column, row, value);
-	}
-
-	cRZRect mBounds;
-	cRZCellMapBool_006BC150 mCells_006BC150;   // +0x10
-};
 struct tCell_006BC150
 {
 	tCell_006BC150() {}
@@ -80,12 +28,12 @@ public:
 class cSC4LandfillZone_006BC150
 {
 public:
-	void AddRegionToZone(cSC4CellRegion_006BC150 *region);
-	void LevelRect_006BC150(const cRZRect &cells, float height, bool immediate);   // 0x006BA6B0
+	void AddRegionToZone(SC4CellRegion<int32_t> *region);
+	void LevelRect_006BC150(const SC4Rect<int32_t> &cells, float height, bool immediate);   // 0x006BA6B0
 	void InvalidateSurroundingHeaps_006BC150(int x, int z);                        // 0x006BA5C0
 
 	char pad_0x00[0x0c];
-	cSC4CellRegion_006BC150 *mRegion;              // +0x0c
+	SC4CellRegion<int32_t> *mRegion;              // +0x0c
 	int mHeapCount;                       // +0x10
 	int mDepth, mWidth;                   // +0x14
 	std::vector<cGarbageHeap_006BC150> mHeaps;     // +0x1c
@@ -100,7 +48,7 @@ public:
 };
 
 #pragma code_seg(".text$006BC150")
-void cSC4LandfillZone_006BC150::AddRegionToZone(cSC4CellRegion_006BC150 *region)
+void cSC4LandfillZone_006BC150::AddRegionToZone(SC4CellRegion<int32_t> *region)
 {
 	if (mZot)
 	{
@@ -115,14 +63,14 @@ void cSC4LandfillZone_006BC150::AddRegionToZone(cSC4CellRegion_006BC150 *region)
 
 	uint32_t oldHeapCount = mHeapCount;
 	std::vector<cGarbageHeap_006BC150> oldHeaps_006BC150(mHeaps);
-	cSC4CellRegion_006BC150 *newRegion;
+	SC4CellRegion<int32_t> *newRegion;
 	{
-		cRZRect bounds;
+		SC4Rect<int32_t> bounds;
 		bounds.left = mRegion->mBounds.left < region->mBounds.left ? mRegion->mBounds.left : region->mBounds.left;
 		bounds.top = mRegion->mBounds.top < region->mBounds.top ? mRegion->mBounds.top : region->mBounds.top;
 		bounds.right = mRegion->mBounds.right > region->mBounds.right ? mRegion->mBounds.right : region->mBounds.right;
 		bounds.bottom = mRegion->mBounds.bottom > region->mBounds.bottom ? mRegion->mBounds.bottom : region->mBounds.bottom;
-		newRegion = new cSC4CellRegion_006BC150(bounds, false);
+		newRegion = new SC4CellRegion<int32_t>(bounds, false);
 	}
 	for (int x = mRegion->mBounds.left; x <= mRegion->mBounds.right; ++x)
 	{
@@ -139,7 +87,7 @@ void cSC4LandfillZone_006BC150::AddRegionToZone(cSC4CellRegion_006BC150 *region)
 			if (region->Contains(x, z))
 			{
 				newRegion->SetCell(x, z, true);
-				LevelRect_006BC150(cRZRect(x, z, x + 1, z + 1), mLevel, false);
+				LevelRect_006BC150(SC4Rect<int32_t>(x, z, x + 1, z + 1), mLevel, false);
 			}
 		}
 	}

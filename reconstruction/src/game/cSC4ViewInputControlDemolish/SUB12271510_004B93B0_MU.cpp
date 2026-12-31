@@ -11,7 +11,7 @@
 #include "cISC4OccupantFilter.h"
 #include "cISC4OccupantManager.h"
 #include "cISC4View3DWin.h"
-#include "SC4Rect.h"
+#include "SC4CellRegion.h"
 
 // As cRZAutoRefCount.h, with a copy constructor and a destructor that clears the pointer (0x004B94A9).
 template <class T> class cRZAutoRefCount
@@ -107,41 +107,6 @@ template <class T, class U> inline bool operator!=(const cRZListAllocator_004B93
 
 typedef std::list<cISC4Occupant *, cRZListAllocator_004B93B0<cISC4Occupant *> > tOccupantList_004B93B0;
 
-// One bit per cell.
-class cRZCellMapBool_004B93B0
-{
-public:
-	cRZCellMapBool_004B93B0(uint32_t width, uint32_t height, const bool &fill);   // 0x004422A0
-	virtual ~cRZCellMapBool_004B93B0() { DestroyData_004B93B0(); }
-	void DestroyData_004B93B0();   // 0x00441A60
-	void SetValue(uint32_t x, uint32_t z, bool value)
-	{
-		uint32_t index = z >> 5;
-		if (value)
-			mColumns[x][index] |= 1 << (z & 31);
-		else
-			mColumns[x][index] &= ~(1 << (z & 31));
-	}
-
-	uint32_t mWidth, mHeight, mWordsPerColumn;
-	uint32_t **mColumns;
-};
-class cSC4CellRegion_004B93B0
-{
-public:
-	cSC4CellRegion_004B93B0(const SC4Rect<int> &bounds, bool fill)
-		: mBounds_004B93B0(bounds), mCells_004B93B0(bounds.Width(), bounds.Height(), fill) {}
-	int GetCellCount() const { return mBounds_004B93B0.Width() * mBounds_004B93B0.Height(); }
-	void SetCell(int x, int z, bool value)
-	{
-		uint32_t column = x - mBounds_004B93B0.left, row = z - mBounds_004B93B0.top;
-		mCells_004B93B0.SetValue(column, row, value);
-	}
-
-	SC4Rect<int> mBounds_004B93B0;
-	cRZCellMapBool_004B93B0 mCells_004B93B0;
-};
-
 extern cISC4View3DWin *DAT_00b43dc4_004B93B0;
 
 // The original copies the pointer and releases the first holder: a holder returned by value.
@@ -158,9 +123,9 @@ public:
 	void SetColor(const cRZColor_004B93B0 &color);               // 0x007DCB30
 	void SetOutlineColor(const cRZColor_004B93B0 &color);        // 0x007DC2F0
 	void ClearMarkedCells_004B93B0();                            // 0x007DCD00
-	void AddMarkedCells_004B93B0(const cSC4CellRegion_004B93B0 &region);  // 0x004B9250
+	void AddMarkedCells_004B93B0(const SC4CellRegion<int32_t> &region);  // 0x004B9250
 	// The original loads the region before the first of these two calls.
-	void SetMarkedCells(const cSC4CellRegion_004B93B0 &region) { ClearMarkedCells_004B93B0(); AddMarkedCells_004B93B0(region); }
+	void SetMarkedCells(const SC4CellRegion<int32_t> &region) { ClearMarkedCells_004B93B0(); AddMarkedCells_004B93B0(region); }
 };
 
 class cSC4ViewInputControl_004B93B0
@@ -192,10 +157,10 @@ private:
 	cISC4OccupantFilter *mPickFilter;                  // +0x3C
 	cISC4OccupantManager *mOccupantManager;            // +0x40
 	bool mPlaySound;                                   // +0x44
-	SC4Rect<int> mPickedCells;                         // +0x48
+	SC4Rect<int32_t> mPickedCells;                         // +0x48
 	tCell_004B93B0 mDragStart;                                  // +0x58
 	tCell_004B93B0 mDragEnd;                                    // +0x60
-	cSC4CellRegion_004B93B0 *mRegion;                           // +0x68
+	SC4CellRegion<int32_t> *mRegion;                           // +0x68
 	bool mCanDemolish;                                 // +0x6C
 	cRZAutoRefCount<cISC4Occupant> mPickedOccupant;    // +0x70
 	cRZAutoRefCount<cISC4Occupant> mHighlighted;       // +0x74
@@ -214,7 +179,7 @@ private:
 void cSC4ViewInputControlDemolish_004B93B0::UpdateSelectedRegion()
 {
 	bool isDrag = mDragStart != mDragEnd;
-	SC4Rect<int> cells;
+	SC4Rect<int32_t> cells;
 	if (isDrag)
 	{
 		tCell_004B93B0 start = mDragStart, end = mDragEnd;
@@ -234,7 +199,7 @@ void cSC4ViewInputControlDemolish_004B93B0::UpdateSelectedRegion()
 
 	// Lots that reach over the edge of the selected cells are demolished as a whole.
 	cRZAutoRefCount<cISC4OccupantFilter> filter(GetActiveOccupantFilter_004B93B0());
-	SC4Rect<int> expanded = cells;
+	SC4Rect<int32_t> expanded = cells;
 	bool isExpanded = false;
 	for (int x = cells.left; x <= cells.right; ++x)
 	{
@@ -246,7 +211,7 @@ void cSC4ViewInputControlDemolish_004B93B0::UpdateSelectedRegion()
 				cISC4BuildingOccupant *building = lot->GetBuilding();
 				if (!building || !filter || filter->IsOccupantIncluded(building->AsOccupant()))
 				{
-					SC4Rect<int> bounds;
+					SC4Rect<int32_t> bounds;
 					lot->GetBoundingRect(bounds);
 					if (bounds.left < cells.left || bounds.right > cells.right || bounds.top < cells.top || bounds.bottom > cells.bottom)
 					{
@@ -262,11 +227,11 @@ void cSC4ViewInputControlDemolish_004B93B0::UpdateSelectedRegion()
 	}
 	if (!isExpanded)
 	{
-		mRegion = new cSC4CellRegion_004B93B0(cells, true);
+		mRegion = new SC4CellRegion<int32_t>(cells, true);
 	}
 	else
 	{
-		mRegion = new cSC4CellRegion_004B93B0(expanded, false);
+		mRegion = new SC4CellRegion<int32_t>(expanded, false);
 		for (int x = cells.left; x <= cells.right; ++x)
 			for (int z = cells.top; z <= cells.bottom; ++z)
 				mRegion->SetCell(x, z, true);
@@ -280,7 +245,7 @@ void cSC4ViewInputControlDemolish_004B93B0::UpdateSelectedRegion()
 					cISC4BuildingOccupant *building = lot->GetBuilding();
 					if (!building || !filter || filter->IsOccupantIncluded(building->AsOccupant()))
 					{
-						SC4Rect<int> bounds;
+						SC4Rect<int32_t> bounds;
 						lot->GetBoundingRect(bounds);
 						if (bounds.left < cells.left || bounds.right > cells.right || bounds.top < cells.top || bounds.bottom > cells.bottom)
 							mRegion->SetCell(x, z, true);
@@ -294,7 +259,7 @@ void cSC4ViewInputControlDemolish_004B93B0::UpdateSelectedRegion()
 	if (mSingleOccupant)
 		mCanDemolish = mDemolition->DemolishOccupant(false, mPickedOccupant, 1, 1, &mCost, false, 0);
 	else
-		mCanDemolish = mDemolition->DemolishRegion(false, reinterpret_cast<const SC4CellRegion<int32_t> &>(*mRegion), 1, 1, false, 0, &mCost, 0, 0, 0, 0);
+		mCanDemolish = mDemolition->DemolishRegion(false, *mRegion, 1, 1, false, 0, &mCost, 0, 0, 0, 0);
 
 	if (mHighlighted)
 	{

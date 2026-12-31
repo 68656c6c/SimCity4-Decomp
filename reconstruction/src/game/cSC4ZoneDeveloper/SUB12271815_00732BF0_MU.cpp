@@ -6,13 +6,7 @@
 #include "cISC4Demand.h"
 #include "cISC4LotConfiguration.h"
 #include "cSC4LotConfigurationObject.h"
-#include "SC4Rect.h"
-
-class cSC4CellRegion_00732BF0
-{
-public:
-	SC4Rect<int32_t> mBounds;
-};
+#include "SC4CellRegion.h"
 
 class cISC4TractGrid_00732BF0
 {
@@ -129,7 +123,7 @@ int32_t GetZoneDensity_00732BF0(int32_t zoneType);   // 0x00458960
 class cSC4ZoneDeveloper_00732BF0
 {
 public:
-	void ChooseLotSize(cSC4CellRegion_00732BF0 *region);
+	void ChooseLotSize(SC4CellRegion<int32_t> *region);
 private:
 	uint8_t pad_0x00[0x20];
 	cISC4BuildingDevelopmentSimulator_00732BF0 *mDevelopmentSimulator;   // +0x20
@@ -144,7 +138,7 @@ private:
 };
 
 #pragma code_seg(".text$00732BF0")
-void cSC4ZoneDeveloper_00732BF0::ChooseLotSize(cSC4CellRegion_00732BF0 *region)
+void cSC4ZoneDeveloper_00732BF0::ChooseLotSize(SC4CellRegion<int32_t> *region)
 {
 	int32_t density = GetZoneDensity_00732BF0(mZoneType);
 

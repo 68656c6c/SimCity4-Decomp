@@ -1,31 +1,4 @@
-#include "SC4Rect.h"
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
-typedef int int32_t;
-
-typedef SC4Rect<int32_t> tCellRect_0047BE20;
-
-class cRZCellMapBool_0047BE20
-{
-public:
-	cRZCellMapBool_0047BE20(uint32_t width, uint32_t height, const bool &fill);   // 0x4422A0
-	virtual ~cRZCellMapBool_0047BE20() { DestroyData_0047BE20(); }
-	void DestroyData_0047BE20();                                             // 0x441A60
-private:
-	uint32_t mWidth, mHeight, mWordsPerColumn;
-	uint32_t **mData;
-};
-class cSC4CellRegion_0047BE20
-{
-public:
-	cSC4CellRegion_0047BE20(const tCellRect_0047BE20 &cells, bool fill)          // 0x442640, visible as in 005C5380 (not byte-verified here)
-		: mBounds_0047BE20(cells), mCells_0047BE20(cells.right - cells.left + 1, cells.bottom - cells.top + 1, fill)
-	{
-	}
-private:
-	tCellRect_0047BE20 mBounds_0047BE20;
-	cRZCellMapBool_0047BE20 mCells_0047BE20;
-};
+#include "SC4CellRegion.h"
 
 class cISC4OccupantFilter_0047BE20
 {
@@ -60,7 +33,7 @@ class cISC4Demolition_0047BE20
 public:
 	virtual void vfn_0x00_0047BE20(); virtual void vfn_0x04_0047BE20(); virtual void vfn_0x08_0047BE20(); virtual void vfn_0x0c_0047BE20();
 	virtual void vfn_0x10_0047BE20(); virtual void vfn_0x14_0047BE20();
-	virtual void vfn_0x18(int, const cSC4CellRegion_0047BE20 &region, int, int flags, int, int, int, int, int, int, int);
+	virtual void vfn_0x18(int, const SC4CellRegion<int32_t> &region, int, int flags, int, int, int, int, int, int, int);
 };
 class cISC4Lot_0047BE20
 {
@@ -154,7 +127,7 @@ void cSC4WinLotConfigurationEditor_0047BE20::Refresh3DView()
 	cISC4Demolition_0047BE20 *lotDeveloper = DAT_00b43d00_0047BE20;
 	if (mLotConfiguration)
 	{
-		cSC4CellRegion_0047BE20 region(tCellRect_0047BE20(0, 0, 26, 26), true);
+		SC4CellRegion<int32_t> region(SC4Rect<int32_t>(0, 0, 26, 26), true);
 		cISC4OccupantFilter_0047BE20 *filter = new cLotEditorFilter_0047BE20;
 		// the binary builds this filter but does not pass it on
 		filter->AddRef();
@@ -180,7 +153,7 @@ void cSC4WinLotConfigurationEditor_0047BE20::Refresh3DView()
 	}
 	else
 	{
-		cSC4CellRegion_0047BE20 region(tCellRect_0047BE20(0, 0, 26, 26), true);
+		SC4CellRegion<int32_t> region(SC4Rect<int32_t>(0, 0, 26, 26), true);
 		lotDeveloper->vfn_0x18(1, region, 0, 0x2000, 0, 0, 0, 0, 0, 0, 0);
 		lotManager->vfn_0x64(0, 0, 26, 26);
 	}

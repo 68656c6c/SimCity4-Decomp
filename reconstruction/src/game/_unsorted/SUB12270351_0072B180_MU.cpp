@@ -1,50 +1,8 @@
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
 #include "cISC4ZoneDeveloper.h"
-#include "tCellRect.h"
+#include "SC4CellRegion.h"
 
-class cRZCellMapBool_0072B180
-{
-public:
-	cRZCellMapBool_0072B180(uint32_t width, uint32_t height, const bool &fill);   // 0x4422A0
-	virtual ~cRZCellMapBool_0072B180() { DestroyData_0072B180(); }
-	void DestroyData_0072B180();   // 0x441A60
-	bool IsValid(uint32_t x, uint32_t z) const { return x < mWidth && z < mHeight; }
-	bool GetValue(uint32_t x, uint32_t z) const { return (mColumns[x][z >> 5] & (1 << (z & 31))) != 0; }
-	void SetValue(uint32_t x, uint32_t z, bool value)
-	{
-		uint32_t index = z >> 5;
-		if (value)
-			mColumns[x][index] |= 1 << (z & 31);
-		else
-			mColumns[x][index] &= ~(1 << (z & 31));
-	}
-
-	uint32_t mWidth, mHeight, mWordsPerColumn;
-	uint32_t **mColumns;
-};
-class cSC4CellRegion_0072B180
-{
-public:
-	cSC4CellRegion_0072B180(const tCellRect &bounds, bool fill) : mBounds(bounds), mCells_0072B180(bounds.Width(), bounds.Height(), fill) {}
-
-	bool GetCell(int x, int z) const
-	{
-		uint32_t column = x - mBounds.left, row = z - mBounds.top;
-		bool value = false;
-		if (mCells_0072B180.IsValid(column, row))
-			value = mCells_0072B180.GetValue(column, row);
-		return value;
-	}
-	void SetCell(int x, int z, bool value) 
-	{
-		uint32_t column = x - mBounds.left, row = z - mBounds.top;
-		mCells_0072B180.SetValue(column, row, value);
-	}
-
-	tCellRect mBounds;
-	cRZCellMapBool_0072B180 mCells_0072B180;   // +0x10
-};
 class cRegionView_0x40_0072B180   // the class name is not known
 {
 public:
@@ -59,7 +17,7 @@ public:
 	virtual void vfn_0x20_0072B180();
 	virtual void vfn_0x24_0072B180();
 	virtual void vfn_0x28_0072B180();
-	virtual void ShowRegion(const cSC4CellRegion_0072B180 *region, int, int, int, int, int, int, int, int, int);   // +0x2c
+	virtual void ShowRegion(const SC4CellRegion<int32_t> *region, int, int, int, int, int, int, int, int, int);   // +0x2c
 };
 class cLotDeveloper_0x50_0072B180   // the class name is not known
 {
@@ -115,7 +73,7 @@ public:
 class cSC4ZoneDeveloper_0072B180 : public cISC4ZoneDeveloper, public cISC4LotManager
 {
 public:
-	void UpdateRegion(const cSC4CellRegion_0072B180 &region);
+	void UpdateRegion(const SC4CellRegion<int32_t> &region);
 
 	char pad_0x08[0x40 - 0x08];
 	cRegionView_0x40_0072B180 *field_0x40;
@@ -128,11 +86,11 @@ struct cCellIterator_0072B180
 	char state; // 0 before the first cell, 1 running, 2 finished
 	int x, z;
 	int step;
-	tCellRect bounds;
+	SC4Rect<int32_t> bounds;
 	cCellIterator_0072B180() : step(1) {}
 	void SetBounds(int left, int top, int right, int bottom)
 	{
-		bounds = tCellRect(left, top, right, bottom);
+		bounds = SC4Rect<int32_t>(left, top, right, bottom);
 		if (bounds.right < bounds.left)
 			bounds.right = bounds.left;
 		if (bounds.bottom < bounds.top)
@@ -169,17 +127,17 @@ struct cCellIterator_0072B180
 };
 #pragma code_seg(".text$0072B180")
 // Updates the lots in a region and shows the cells that have none.
-void cSC4ZoneDeveloper_0072B180::UpdateRegion(const cSC4CellRegion_0072B180 &region)
+void cSC4ZoneDeveloper_0072B180::UpdateRegion(const SC4CellRegion<int32_t> &region)
 {
 	cCellIterator_0072B180 cell;
 	cell.SetBounds(region.mBounds.left, region.mBounds.top, region.mBounds.right, region.mBounds.bottom);
 	cell.SetPosition(region.mBounds.left, region.mBounds.top);
 	bool changed = false;
-	cSC4CellRegion_0072B180 emptyCells_0072B180(region.mBounds, false);
+	SC4CellRegion<int32_t> emptyCells_0072B180(region.mBounds, false);
 	bool updateAll = field_0x50->vfn_0xb8();
 	while (cell.GetNext())
 	{
-		if (!region.GetCell(cell.x, cell.z))
+		if (!region.Contains(cell.x, cell.z))
 			continue;
 		cISC4Lot *lot = GetLot(cell.x, cell.z, true);
 		if (lot)

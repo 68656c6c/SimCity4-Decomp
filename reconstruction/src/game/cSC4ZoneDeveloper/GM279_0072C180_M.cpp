@@ -4,41 +4,13 @@
 #include "cISC4LotManager.h"
 #include "cISC4ZoneDeveloper.h"
 #include "cISC4ZoneManager.h"
-#include "SC4Rect.h"
+#include "SC4CellRegion.h"
 
 template <class T> struct SC4Point
 {
 	T x, y;
 	SC4Point() {}
 	SC4Point(T x_, T y_) : x(x_), y(y_) {}
-};
-// one bit for each cell
-class cCellBitMap
-{
-public:
-	bool Get(uint32_t x, uint32_t z) const
-	{
-		return (mColumns[x][z >> 5] & (1 << (z & 31))) != 0;
-	}
-	int32_t field_0x00;
-	uint32_t mWidth;                      // +0x04
-	uint32_t mHeight;                     // +0x08
-	int32_t field_0x0C;
-	uint32_t **mColumns;                  // +0x10
-};
-class cSC4CellRegion
-{
-public:
-	bool Contains(int32_t x, int32_t z) const
-	{
-		uint32_t column = x - mBounds.left, row = z - mBounds.top;
-		bool value = false;
-		if (column < mCells.mWidth && row < mCells.mHeight)
-			value = mCells.Get(column, row);
-		return value;
-	}
-	SC4Rect<int32_t> mBounds;
-	cCellBitMap mCells;                   // +0x10
 };
 // walks the cells of an area row by row; constructor, SetArea and Start as in the integrated 0x0060FC30
 class cScanningIterator
@@ -141,7 +113,7 @@ public:
 class cSC4ZoneDeveloper : public cISC4ZoneDeveloper, public cISC4LotManager
 {
 public:
-	void HighlightParcels(const cSC4CellRegion &region);
+	void HighlightParcels(const SC4CellRegion<int32_t> &region);
 
 private:
 	void GetBorderTexture(const int32_t *edges, int32_t &texture, uint8_t &rotation, uint8_t &mirrored);   // 0x0072C180
@@ -178,7 +150,7 @@ void cSC4ZoneDeveloper::GetBorderTexture(const int32_t *edges, int32_t &texture,
 #pragma code_seg()
 #pragma code_seg(".text$0072DB60")
 // Edge styles, in the order z-1, x+1, z+1, x-1: 0 inside a parcel, 1 border, 2 front of the parcel.
-void cSC4ZoneDeveloper::HighlightParcels(const cSC4CellRegion &region)
+void cSC4ZoneDeveloper::HighlightParcels(const SC4CellRegion<int32_t> &region)
 {
 	cGZPersistResourceKey texture;
 	texture.type = 0x7AB50E44;

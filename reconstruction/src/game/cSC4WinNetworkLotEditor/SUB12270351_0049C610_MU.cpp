@@ -1,26 +1,6 @@
 #include "cISC4Demolition.h"
 #include "cISC4LotManager.h"
-#include "cCellRect.h"
-
-// One bit per cell, a column of 32-bit words for each x.
-class cRZCellMapBool_0049C610
-{
-public:
-	cRZCellMapBool_0049C610(uint32_t width, uint32_t height, const bool &fill);   // 0x004422A0
-	virtual ~cRZCellMapBool_0049C610() { DestroyData_0049C610(); }
-	void DestroyData_0049C610();                                                  // 0x00441A60
-private:
-	uint32_t mWidth, mHeight, mWordsPerColumn;
-	uint32_t **mColumns;
-};
-class cSC4CellRegion_0049C610
-{
-public:
-	cSC4CellRegion_0049C610(const cCellRect &bounds, bool fill) : mBounds_0049C610(bounds), mCells_0049C610(bounds.Width(), bounds.Height(), fill) {}
-private:
-	cCellRect mBounds_0049C610;
-	cRZCellMapBool_0049C610 mCells_0049C610;
-};
+#include "SC4CellRegion.h"
 
 extern cISC4Demolition *gService_00B43D00_0049C610;
 extern cISC4LotManager *gLotManager_0049C610;   // 0x00B43D08
@@ -68,8 +48,8 @@ void cSC4WinNetworkLotEditor_0049C610::Refresh3DView()
 	cISC4LotManager *lotManager = gLotManager_0049C610;
 	if (mActive)
 	{
-		cSC4CellRegion_0049C610 region(cCellRect(0, 0, 3, 3), true);
-		highlighter->DemolishRegion(1, reinterpret_cast<const SC4CellRegion<int32_t> &>(region), 0, 0x2000, 0, 0, 0, 0, 0, 0, 0);
+		SC4CellRegion<int32_t> region(SC4Rect<int32_t>(0, 0, 3, 3), true);
+		highlighter->DemolishRegion(1, region, 0, 0x2000, 0, 0, 0, 0, 0, 0, 0);
 		lotManager->DeleteLots(0, 0, 3, 3);
 		UpdateNetworkLotConfiguration_0049C610();
 		mTarget->vfn_0x34(mConfiguration);
@@ -81,8 +61,8 @@ void cSC4WinNetworkLotEditor_0049C610::Refresh3DView()
 	}
 	else
 	{
-		cSC4CellRegion_0049C610 region(cCellRect(0, 0, 3, 3), true);
-		highlighter->DemolishRegion(1, reinterpret_cast<const SC4CellRegion<int32_t> &>(region), 0, 0x2000, 0, 0, 0, 0, 0, 0, 0);
+		SC4CellRegion<int32_t> region(SC4Rect<int32_t>(0, 0, 3, 3), true);
+		highlighter->DemolishRegion(1, region, 0, 0x2000, 0, 0, 0, 0, 0, 0, 0);
 		lotManager->DeleteLots(0, 0, 3, 3);
 	}
 }

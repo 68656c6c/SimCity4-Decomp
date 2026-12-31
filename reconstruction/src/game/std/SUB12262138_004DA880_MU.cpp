@@ -6,7 +6,7 @@
 #include "cISC4City.h"
 #include "cISC4LotManager.h"
 #include "cISC4ZoneManager.h"
-#include "tCellRect.h"
+#include "SC4CellRegion.h"
 
 struct tCell_004DA880
 {
@@ -15,38 +15,6 @@ struct tCell_004DA880
 	bool operator==(const tCell_004DA880 &other) const { return x == other.x && z == other.z; }
 };
 typedef std::list<tCell_004DA880> tCellList_004DA880;
-
-// One bit per cell, a column of 32-bit words for each x.
-class cRZCellMapBool_004DA880
-{
-public:
-	cRZCellMapBool_004DA880(unsigned int width, unsigned int height, const bool &fill);   // 0x4422A0
-	virtual ~cRZCellMapBool_004DA880();
-	void SetValue(unsigned int x, unsigned int z, const bool &value)
-	{
-		unsigned int index = z >> 5;
-		if (value)
-			mColumns[x][index] |= 1 << (z & 31);
-		else
-			mColumns[x][index] &= ~(1 << (z & 31));
-	}
-
-	unsigned int mWidth, mHeight, mWordsPerColumn;
-	unsigned int **mColumns;                          // +0x10
-};
-class cSC4CellRegion_004DA880
-{
-public:
-	cSC4CellRegion_004DA880(const tCellRect &bounds, bool fill) : mBounds_004DA880(bounds), mCells_004DA880(bounds.Width(), bounds.Height(), fill) {}
-	void SetCell(int x, int z, bool value)
-	{
-		unsigned int column = x - mBounds_004DA880.left, row = z - mBounds_004DA880.top;
-		mCells_004DA880.SetValue(column, row, value);
-	}
-
-	tCellRect mBounds_004DA880;
-	cRZCellMapBool_004DA880 mCells_004DA880;                            // +0x10
-};
 
 extern cISC4City *gCity_004DA880;                        // 0xB43CEC
 
@@ -58,7 +26,7 @@ struct cSC4ViewInputControlZone_004DA880
 	char pad_0x38[4];
 	int mZoneType;                                    // +0x3c
 	bool CanFillCell(const tCell_004DA880 &cell, const tCell_004DA880 &start, int maximumDistance, const tCellList_004DA880 &cells);
-	cSC4CellRegion_004DA880 *FloodFillRegion(tCell_004DA880 start);
+	SC4CellRegion<int32_t> *FloodFillRegion(tCell_004DA880 start);
 };
 
 // A cell can be filled when its zone suits the tool, it is not in the list yet and it is less than
@@ -91,7 +59,7 @@ bool cSC4ViewInputControlZone_004DA880::CanFillCell(const tCell_004DA880 &cell, 
 // Region of the cells connected with the start cell, or 0 when the start cell itself cannot be filled.
 // The caller owns the region.
 #pragma code_seg(".text$004DAA20")
-cSC4CellRegion_004DA880 *cSC4ViewInputControlZone_004DA880::FloodFillRegion(tCell_004DA880 start)
+SC4CellRegion<int32_t> *cSC4ViewInputControlZone_004DA880::FloodFillRegion(tCell_004DA880 start)
 {
 	cISC4City *city = gCity_004DA880;
 	int lastX = city->CellCountX() - 1;
@@ -100,7 +68,7 @@ cSC4CellRegion_004DA880 *cSC4ViewInputControlZone_004DA880::FloodFillRegion(tCel
 	if (CanFillCell(start, start, 8, cells))
 		cells.push_back(start);
 
-	tCellRect bounds(start.x, start.z, start.x, start.z);
+	SC4Rect<int32_t> bounds(start.x, start.z, start.x, start.z);
 	for (tCellList_004DA880::iterator it = cells.begin(); it != cells.end(); ++it)
 	{
 		if ((*it).x < bounds.left)
@@ -138,7 +106,7 @@ cSC4CellRegion_004DA880 *cSC4ViewInputControlZone_004DA880::FloodFillRegion(tCel
 	}
 	if (!cells.empty())
 	{
-		cSC4CellRegion_004DA880 *region = new cSC4CellRegion_004DA880(bounds, false);
+		SC4CellRegion<int32_t> *region = new SC4CellRegion<int32_t>(bounds, false);
 		for (tCellList_004DA880::iterator it = cells.begin(); it != cells.end(); ++it)
 			region->SetCell((*it).x, (*it).z, true);
 		return region;
