@@ -14738,6 +14738,7 @@ $L8431
 ??_C@_07HKOKNOGK@Tirsdag?$AA@
 ??_C@_07HLDBEEGP@?1STRONG?$AA@
 ??_C@_07HLDEFCCE@Augusti?$AA@
+??_C@_07HLELOFGH@Powered?$AA@
 ??_C@_07HMEJHHOG@octobre?$AA@
 ??_C@_07HNJBKMPI@preroll?$AA@
 ??_C@_07HNKOMAPI@nd_cost?$AA@
@@ -15465,6 +15466,7 @@ $L8431
 ??_C@_09MOENGBGN@Automaton?$AA@
 ??_C@_09MOJCPIPI@Fevereiro?$AA@
 ??_C@_09MONNBKNO@forecolor?$AA@
+??_C@_09MPAJCHBE@Unpowered?$AA@
 ??_C@_09NAGNMODO@SimNation?$AA@
 ??_C@_09NBFGCHLF@preferDir?$AA@
 ??_C@_09NBOCBBBP@SavedCity?$AA@
@@ -15498,6 +15500,7 @@ $L8431
 ??_C@_09OJFIDCEK@StackWalk?$AA@
 ??_C@_09OLOOIIPK@fopqbkgnd?$AA@
 ??_C@_09OMALPMGL@Transpose?$AA@
+??_C@_09OMCOGLCE@?5?$CFs?3?5?$CF?40f?$AA@
 ??_C@_09OMEHJBAL@destroyed?$AA@
 ??_C@_09ONEINPNJ@Animation?$AA@
 ??_C@_09ONIDCPFK@?i?$IH?$JB?f?$JL?$JM?f?$JH?$KF?$AA@
@@ -15950,6 +15953,7 @@ $L8431
 ??_C@_0BC@IMIOGNMG@UK?5path?5remapping?$AA@
 ??_C@_0BC@IMPHBIEB@kRenderStaticView?$AA@
 ??_C@_0BC@IOHKLCEK@Unknown?5enum?5?8?$CFs?8?$AA@
+??_C@_0BC@IPDHCPKH@Trip?5length?$CIn?1a?$CJ?5?$AA@
 ??_C@_0BC@JACMHNBP@german?9luxembourg?$AA@
 ??_C@_0BC@JBJOLKMF@HKEY_CLASSES_ROOT?$AA@
 ??_C@_0BC@JDMIDJLL@0x?$CF04x?30x?$CF08x?5?$CFs?4?$AA@
@@ -16142,6 +16146,7 @@ $L8431
 ??_C@_0BD@NPHOKPBO@SetFileAttributesW?$AA@
 ??_C@_0BD@OBOMJEGH@l_clinic_funding_l?$AA@
 ??_C@_0BD@ODENEFJE@kParticleLODOffset?$AA@
+??_C@_0BD@ODPMBBBP@Trip?5length?$CI?$CF?42f?$CJ?5?$AA@
 ??_C@_0BD@OGCAKDDP@l_hospital_grade_l?$AA@
 ??_C@_0BD@OHLLLJLK@GetModuleFileNameW?$AA@
 ??_C@_0BD@OIEBMGCC@g_im_demand_extrap?$AA@
@@ -17185,6 +17190,7 @@ $L8431
 ??_C@_0CA@PCCKBDBN@All?5unspecified?5groups?5showing?5?$AA@
 ??_C@_0CA@PDCJHFAE@TrainDerailmentThrottleDuration?$AA@
 ??_C@_0CA@PIHAFBHL@filenameforegroundcolordisabled?$AA@
+??_C@_0CA@POEDDJKO@Used?5landfill?5capacity?3?5?$CF?40f?$CF?$CF?6?$AA@
 ??_C@_0CA@POELHNNA@?$HM?5?5?5Existing?5capacity?3?5?5?5?5?5?5?$CFd?6?$AA@
 ??_C@_0CB@A@?5?5?5?5with?5?$CFd?5x?5?$CFd?5thumbnail?5image@
 ??_C@_0CB@A@Didn?8t?5expect?5more?5than?5one?5scan@
@@ -17338,6 +17344,7 @@ $L8431
 ??_C@_0CE@DCJNLOCC@DefaultSndDataSourcePlayer2DClas@
 ??_C@_0CE@DJNOHIIG@fileextensionbackgroundcolorhili@
 ??_C@_0CE@DPPGHPIA@fileextensionforegroundcolorhili@
+??_C@_0CE@EIFDCPBB@?5?$CFs?3?5cap?$CI?$CF?40f?$CJ?5vol?$CI?$CF?40f?$CJ?5cong?$CI?$CF?4@
 ??_C@_0CE@HBAGEB@JFIF?5APP0?5marker?0?5density?5?$CFdx?$CFd?5@
 ??_C@_0CE@HMOGFGIH@Too?5many?5network?5checks?5in?5one?5r@
 ??_C@_0CE@JABFKPDI@CrashSpeedAnimateCollisionThresh@
@@ -17757,6 +17764,7 @@ $L8431
 ??_C@_0FO@EBKJHDLG@Unable?5to?5find?5game?5data?4?5This?5i@
 ??_C@_0FP@NHNIINDH@?6?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN@
 ??_C@_0GB@POCLOHO@HTTP?11?41?5200?5OK?6Server?3?5cRZNetCo@
+??_C@_0GC@HGPJGICP@Zoned?3?5?$CFs?6Land?5Value?5?$CFd?3?$CFd?5?$CI?$CFs?$CJ?6@
 ??_C@_0GC@MCILIHHE@cInternetService?3?3LaunchBrowser?5@
 ??_C@_0GC@MENLKMOF@?5?5?5?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9@
 ??_C@_0GD@MEBDDMMO@?$CFs?$CF33s?5_Grow_?5_TOA__?5_LPLC_?5_LCL@
@@ -18507,6 +18515,7 @@ $L8431
 ??_C@_0O@GOOOPOOL@?5?5?5?5?5?5Uint32?5?$AA@
 ??_C@_0O@GPIKDHBE@strikethrough?$AA@
 ??_C@_0O@GPJEFDNB@g_num_schools?$AA@
+??_C@_0O@HDDLIFFI@Jobs?5?$CFd?3?$CFd?3?$CFd?$AA@
 ??_C@_0O@HEAAHLMK@?5?$CIunwatered?$CJ?6?$AA@
 ??_C@_0O@HEEPFCGL@drivelistsize?$AA@
 ??_C@_0O@HFJHIBPH@kDrawLotWalls?$AA@
@@ -57549,6 +57558,7 @@ $L8431
 ?IsSituationAvailable@cSC4CitySituationManager_00525BC0@@QAE_NPAUIU_52_00525BC0@@@Z
 ?IsSocketConnected@cRZNetStreamSocket_008212A0@@QAE_NXZ
 ?IsSomething@cThing_008268B0@@QAE_NXZ
+?IsSongEnabled@cSC4AudioPreferencesWinProc@@QAE_NPBVcIGZString@@@Z
 ?IsSongEnabled_004F2140@cSC4AudioPreferencesWinProc_004F2140@@QAE_NPAVcIGZString@@@Z
 ?IsSpaceAt_008FFF91@@YA_NABVcRZString@@I@Z
 ?IsSpaceAt_009056DA@@YA_NABVcRZString@@I@Z
@@ -83578,6 +83588,7 @@ $L8431
 ?gFlagTblK_0094C1A4@@3QBUFlagEnt_0094C1A4@@B
 ?gFlaggedTexture_00742F60@@3PAIA
 ?gFlags_00B4B100_00716AE0@@3PA_NA
+?gFlammabilitySimulator@@3PAVcISC4FlammabilitySimulator@@A
 ?gFlammabilitySimulator_00416030@@3PAVcISC4FlammabilitySimulator@@A
 ?gFlatAreaBorder_0074A220@@3HA
 ?gFlatAreaHighLimit_0074A220@@3MA
@@ -83930,6 +83941,7 @@ $L8431
 ?gMaxTerrainHeight_00745020@@3MA
 ?gMaxTerrainHeight_00746440@@3MA
 ?gMaxWaterChange_006E7FD0@@3IA
+?gMayorMusicFolder@@3VcRZString@@A
 ?gMayorMusicFolder@@3VcRZString_00A72160@@A
 ?gMayorRating_007B8330@@3PAVcISC4MayorRating_007B8330@@A
 ?gMediumEffectExtent_004672E0@@3IA
@@ -84069,6 +84081,7 @@ $L8431
 ?gNetworkManager_007153C0@@3PAVcISC4NetworkManager_007153C0@@A
 ?gNetworkManager_00720430@@3PAVcISC4NetworkManager@@A
 ?gNetworkManager_0072B480@@3PAUcISC4NetworkManager_0072B480@@A
+?gNetworkNames@@3PAPBDA
 ?gNetworkNames_0049B070@@3PAPBDA
 ?gNetworkOfTravelType_006DA060@@3PAHA
 ?gNetworkOfTravelType_006DA060_006D8A90@@3PAHA
@@ -84178,6 +84191,7 @@ $L8431
 ?gPlumbingSimulator_004CF8A0@@3PAVcISC4PlumbingSimulator@@A
 ?gPoliceSimulator_00416030@@3PAVcISC4PoliceSimulator_00416030@@A
 ?gPolice_007D20E0@@3PAUIPol_007D20E0@@A
+?gPollutionSimulator@@3PAVcISC4PollutionSimulator@@A
 ?gPollutionSimulator_004C9520@@3PAVcISC4PollutionSimulator_004C9520@@A
 ?gPollutionSimulator_0068F190@@3PAVcISC4PollutionSimulator_0068F190@@A
 ?gPollutionSimulator_006EC8F0@@3PAVcISC4PollutionSimulator@@A
@@ -84277,6 +84291,7 @@ $L8431
 ?gRadiationEffectCurve_006E63C0@@3PAVcSC4ResponseCurve@@A
 ?gRadioDirName@@3PBDB
 ?gRadioDirNameX@@3PBDB
+?gRadioStationsFolder@@3VcRZString@@A
 ?gRadioStationsFolder@@3VcRZString_00A72160@@A
 ?gRailBridge_00623310@@3UcSC4NetworkTypeInfo_00623310@@A
 ?gRainFallFactor@@3MA
@@ -84332,6 +84347,7 @@ $L8431
 ?gRegSep2_0092212C@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A
 ?gRegionIni_004A5BE0@@3PBDB
 ?gRegionManager_004A51C0@@3PAVcRegionManager_004A51C0@@A
+?gRegionMusicFolder@@3VcRZString@@A
 ?gRegionMusicFolder@@3VcRZString_00A72160@@A
 ?gRegionViewState_007B1900@@3PAUcSC4RegionViewState_007B1900@@A
 ?gRegion_006D4C10@@3PAUcISC4RegionalCityManager_006D4C10@@A
@@ -84770,6 +84786,7 @@ $L8431
 ?gTravelTimeCurve_007103B0@@3VcSC4ResponseCurve_007103B0@@A
 ?gTravelTypeAffected_007103B0@@3PA_NA
 ?gTravelTypeNameIds_004CFD20@@3PAIA
+?gTravelTypeNames@@3PAPBDA
 ?gTriggerSystem_007F3E50@@3PAVcISC4TriggerSystem_007F3E50@@A
 ?gTripCostCurve_00716AE0@@3VcSC4ResponseCurve_00716AE0@@A
 ?gTryEnterCriticalSection@@3P6GHPAU_RTL_CRITICAL_SECTION@@@ZA

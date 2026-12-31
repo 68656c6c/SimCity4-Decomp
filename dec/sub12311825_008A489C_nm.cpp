@@ -117,7 +117,6 @@ extern "C" int FixMul16(int a, int b);   // 0x008A1C52
 extern "C" int FixDiv16(int a, int b);   // 0x008A1D6C
 void T1AddZones(T1Cache *t, long scale, long *vals, int n, long x, Zone *z, int *outN);   // 0x008A35EA
 
-// codegen-only: the local index in NEW_GROUP, NEW_SUB8 and NEW_SUB16, and groupCount (both change the operand order or registers); known only from the bytes
 // allocates the five arrays of a stem group, 20 entries each
 #define ALLOC_ARRAYS(g) \
 	(g).idx = (short *)tsi_AllocMem(t->mem, 20 * sizeof(short)); \
@@ -133,10 +132,9 @@ void T1AddZones(T1Cache *t, long scale, long *vals, int n, long x, Zone *z, int 
 
 #define NEW_GROUP(groups, k) \
 	{ \
-		int index = k; \
-		groups[index].count = 0; \
-		groups[index].cap = 20; \
-		ALLOC_ARRAYS(groups[index]); \
+		groups[k].count = 0; \
+		groups[k].cap = 20; \
+		ALLOC_ARRAYS(groups[k]); \
 	}
 
 #define GROW_GROUP(groups, k) \
@@ -159,18 +157,25 @@ void T1AddZones(T1Cache *t, long scale, long *vals, int n, long x, Zone *z, int 
 		groups[k].idx = 0; \
 	}
 
+// The growth macros keep the number of entries in a local; no instruction shows it, it only changes the operand order (by score only).
 #define GROW_LIST(l) \
-	if ((l).count >= (l).cap) \
 	{ \
-		(l).cap += 10; \
-		(l).p = (short *)tsi_ReAllocMem(t->mem, (l).p, (l).cap * sizeof(short)); \
+		short count = (l).count; \
+		if (count >= (l).cap) \
+		{ \
+			(l).cap += 10; \
+			(l).p = (short *)tsi_ReAllocMem(t->mem, (l).p, (l).cap * sizeof(short)); \
+		} \
 	}
 
 #define GROW_LIST_TO(l, n) \
-	if ((n) >= (l).cap) \
 	{ \
-		(l).cap += 10; \
-		(l).p = (short *)tsi_ReAllocMem(t->mem, (l).p, (l).cap * sizeof(short)); \
+		int count = n; \
+		if (count >= (l).cap) \
+		{ \
+			(l).cap += 10; \
+			(l).p = (short *)tsi_ReAllocMem(t->mem, (l).p, (l).cap * sizeof(short)); \
+		} \
 	}
 
 #define GROW_GROUPS(groups, gcap, sub8, sub16, n) \
@@ -192,66 +197,69 @@ void T1AddZones(T1Cache *t, long scale, long *vals, int n, long x, Zone *z, int 
 		} \
 	}
 
-// before, first and after: only the first pass keeps its number of groups in groupCount
-#define BUILD_GROUPS(groups, gcap, sub8, sub16, list, list2, stream, repl, vals, before, first, after) \
-	before; i = 0; j = 0; k = first; cur = 0; m = 0; \
-	NEW_GROUP(groups, k); \
-	if (vals.count > 0) \
+// Both arms end with the new group: the compiler joins the ends again, but only with two copies is k read again at 008A595E and
+// stored from edi at 008A4AA7.
+#define BUILD_GROUPS(groups, gcap, sub8, sub16, list, list2, stream, repl, vals) \
 	{ \
-		do \
+		int m; \
+		i = 0; j = 0; k = 0; cur = 0; m = 0; \
+		NEW_GROUP(groups, k); \
+		if (vals.count > 0) \
 		{ \
-			newGroup = 0; \
-			while (cur == stream.p[j] && i < vals.count) \
+			do \
 			{ \
-				groups[k].idx[groups[k].count] = vals.p[i]; \
-				groups[k].count++; \
-				if (groups[k].count >= groups[k].cap) \
-					GROW_GROUP(groups, k); \
-				i++; \
-				j++; \
-				list.p[k] = cur; \
-			} \
-			list.count++; \
-			if (stream.p[j] == -999) \
-			{ \
-				if (groups[k].count > 0) \
+				newGroup = 0; \
+				while (cur == stream.p[j] && i < vals.count) \
 				{ \
-					newGroup = 1; k++; \
+					groups[k].idx[groups[k].count] = vals.p[i]; \
+					groups[k].count++; \
+					if (groups[k].count >= groups[k].cap) \
+						GROW_GROUP(groups, k); \
+					i++; \
+					j++; \
+					list.p[k] = cur; \
 				} \
-				GROW_LIST(list); \
-				list.p[k] = repl.p[m]; m++; j++; \
-				cur = stream.p[j]; \
-				GROW_GROUPS(groups, gcap, sub8, sub16, k); \
-				GROW_LIST_TO(list2, k); \
-				if (newGroup) \
+				list.count++; \
+				if (stream.p[j] == -999) \
 				{ \
+					if (groups[k].count > 0) \
+					{ \
+						newGroup = 1; k++; \
+					} \
+					GROW_LIST(list); \
+					list.p[k] = repl.p[m]; m++; j++; \
+					cur = stream.p[j]; \
+					GROW_GROUPS(groups, gcap, sub8, sub16, k); \
+					GROW_LIST_TO(list2, k); \
+					if (newGroup) \
+					{ \
+						NEW_GROUP(groups, k); \
+					} \
+					k++; \
+					list.count++; \
+					GROW_LIST(list); \
+					GROW_GROUPS(groups, gcap, sub8, sub16, k); \
+					GROW_LIST_TO(list2, k); \
 					NEW_GROUP(groups, k); \
 				} \
-				k++; \
-				list.count++; \
-				GROW_LIST(list); \
-				GROW_GROUPS(groups, gcap, sub8, sub16, k); \
-				GROW_LIST_TO(list2, k); \
-			} \
-			else \
-			{ \
-				cur = stream.p[j]; \
-				k++; \
-				GROW_LIST(list); \
-				GROW_GROUPS(groups, gcap, sub8, sub16, k); \
-				GROW_LIST_TO(list2, k); \
-			} \
-			NEW_GROUP(groups, k); \
-		} while (i < vals.count); \
-		after; \
+				else \
+				{ \
+					cur = stream.p[j]; \
+					k++; \
+					GROW_LIST(list); \
+					GROW_GROUPS(groups, gcap, sub8, sub16, k); \
+					GROW_LIST_TO(list2, k); \
+					NEW_GROUP(groups, k); \
+				} \
+			} while (i < vals.count); \
+		} \
 	}
 
 #define NEW_SUB8(sub8, k) \
 	{ \
-		int index = k; \
-		sub8[index].p = (short *)tsi_AllocMem(t->mem, 20 * sizeof(short)); \
-		sub8[index].count = 0; \
-		sub8[index].cap = 20; \
+		sub8[k].p = (short *)tsi_AllocMem(t->mem, 20 * sizeof(short)); \
+		sub8[k].count = 0; \
+		sub8[k].cap = 20; \
 	}
 
 #define BUILD_SUB8(sub8, list, stream, vals) \
@@ -283,12 +291,11 @@ void T1AddZones(T1Cache *t, long scale, long *vals, int n, long x, Zone *z, int 
 
 #define NEW_SUB16(sub16, k) \
 	{ \
-		int index = k; \
-		sub16[index].p0 = (short *)tsi_AllocMem(t->mem, 20 * sizeof(short)); \
-		sub16[index].p1 = (short *)tsi_AllocMem(t->mem, 20 * sizeof(short)); \
-		sub16[index].p2 = (short *)tsi_AllocMem(t->mem, 20 * sizeof(short)); \
-		sub16[index].count = 0; \
-		sub16[index].cap = 20; \
+		sub16[k].p0 = (short *)tsi_AllocMem(t->mem, 20 * sizeof(short)); \
+		sub16[k].p1 = (short *)tsi_AllocMem(t->mem, 20 * sizeof(short)); \
+		sub16[k].p2 = (short *)tsi_AllocMem(t->mem, 20 * sizeof(short)); \
+		sub16[k].count = 0; \
+		sub16[k].cap = 20; \
 	}
 
 #define BUILD_SUB16(sub16, list, n, stream, v0, v1, v2) \
@@ -717,7 +724,6 @@ static __declspec(noinline) void T1StemOut(T1Cache *t, short *hCount, short *vCo
 #pragma code_seg(".text$008A489C")
 static __declspec(noinline) void T1HintDriver(T1Cache *t)
 {
-	int m;
 	int k;
 	int i;
 	int j;
@@ -728,7 +734,6 @@ static __declspec(noinline) void T1HintDriver(T1Cache *t)
 	int newGroup;
 	short cur;
 	int old;
-	int groupCount;
 
 	t->hList.p = (short *)tsi_AllocMem(t->mem, 11 * sizeof(short));
 	t->hList.cap = 10;
@@ -743,14 +748,14 @@ static __declspec(noinline) void T1HintDriver(T1Cache *t)
 	t->vGroups = (StemGroup *)tsi_AllocMem(t->mem, 11 * sizeof(StemGroup));
 	t->hGroupCap = 10;
 	t->vGroupCap = 10;
-	for (i = 0; i < 10; i++)
+	for (g = 0; g < 10; g++)
 	{
-		t->hGroups[i].idx = 0;
-		t->hGroups[i].count = 0;
-		t->hGroups[i].cap = 20;
-		t->vGroups[i].idx = 0;
-		t->vGroups[i].count = 0;
-		t->vGroups[i].cap = 20;
+		t->hGroups[g].idx = 0;
+		t->hGroups[g].count = 0;
+		t->hGroups[g].cap = 20;
+		t->vGroups[g].idx = 0;
+		t->vGroups[g].count = 0;
+		t->vGroups[g].cap = 20;
 	}
 	t->hList2.p = (short *)tsi_AllocMem(t->mem, 10 * sizeof(short));
 	t->hList2.cap = 10;
@@ -760,39 +765,37 @@ static __declspec(noinline) void T1HintDriver(T1Cache *t)
 	t->vList2.count = 0;
 	t->hSub8 = (ShortArr *)tsi_AllocMem(t->mem, 10 * sizeof(ShortArr));
 	t->vSub8 = (ShortArr *)tsi_AllocMem(t->mem, 10 * sizeof(ShortArr));
-	for (i = 0; i < 10; i++)
+	for (g = 0; g < 10; g++)
 	{
-		t->hSub8[i].p = 0;
-		t->hSub8[i].count = 0;
-		t->vSub8[i].p = 0;
-		t->vSub8[i].count = 0;
+		t->hSub8[g].p = 0;
+		t->hSub8[g].count = 0;
+		t->vSub8[g].p = 0;
+		t->vSub8[g].count = 0;
 	}
 	t->hSub16 = (Sub16 *)tsi_AllocMem(t->mem, 10 * sizeof(Sub16));
 	t->vSub16 = (Sub16 *)tsi_AllocMem(t->mem, 10 * sizeof(Sub16));
-	for (i = 0; i < 10; i++)
+	for (g = 0; g < 10; g++)
 	{
-		t->hSub16[i].p0 = 0;
-		t->hSub16[i].p1 = 0;
-		t->hSub16[i].p2 = 0;
-		t->hSub16[i].count = 0;
-		t->vSub16[i].p0 = 0;
-		t->vSub16[i].p1 = 0;
-		t->vSub16[i].p2 = 0;
-		t->vSub16[i].count = 0;
+		t->hSub16[g].p0 = 0;
+		t->hSub16[g].p1 = 0;
+		t->hSub16[g].p2 = 0;
+		t->hSub16[g].count = 0;
+		t->vSub16[g].p0 = 0;
+		t->vSub16[g].p1 = 0;
+		t->vSub16[g].p2 = 0;
+		t->vSub16[g].count = 0;
 	}
 
-	BUILD_GROUPS(t->hGroups, t->hGroupCap, t->hSub8, t->hSub16, t->hList, t->hList2, t->hStream, t->hRepl, t->hVals,
-		groupCount = 0, groupCount, groupCount = k);
-	t->numGroups = groupCount;
-	FREE_GROUP(t->hGroups, groupCount);
+	BUILD_GROUPS(t->hGroups, t->hGroupCap, t->hSub8, t->hSub16, t->hList, t->hList2, t->hStream, t->hRepl, t->hVals);
+	t->numGroups = k;
+	FREE_GROUP(t->hGroups, k);
 	if (t->numGroups == 1)
 	{
 		t->hList.p[0] = -999;
 		t->numGroups = 1;
 	}
 
-	BUILD_GROUPS(t->vGroups, t->vGroupCap, t->vSub8, t->vSub16, t->vList, t->vList2, t->vStream, t->vRepl, t->vVals,
-		(void)0, 0, (void)0);
+	BUILD_GROUPS(t->vGroups, t->vGroupCap, t->vSub8, t->vSub16, t->vList, t->vList2, t->vStream, t->vRepl, t->vVals);
 	if (k > t->numGroups)
 		t->numGroups = k;
 	FREE_GROUP(t->vGroups, k);
@@ -802,15 +805,15 @@ static __declspec(noinline) void T1HintDriver(T1Cache *t)
 		t->numGroups = 1;
 	}
 
-	for (m = 0; m < t->numGroups; m++)
+	for (int n = 0; n < t->numGroups; n++)
 	{
-		if (t->hGroups[m].idx == 0)
+		if (t->hGroups[n].idx == 0)
 		{
-			ALLOC_GROUP(t->hGroups, m);
+			ALLOC_GROUP(t->hGroups, n);
 		}
-		if (t->vGroups[m].idx == 0)
+		if (t->vGroups[n].idx == 0)
 		{
-			ALLOC_GROUP(t->vGroups, m);
+			ALLOC_GROUP(t->vGroups, n);
 		}
 	}
 
@@ -827,10 +830,8 @@ static __declspec(noinline) void T1HintDriver(T1Cache *t)
 
 	for (g = 0; g < t->numGroups; g++)
 	{
-		StemGroup *h = &t->hGroups[g];
-		T1StemsA(t, 0, h->count, h->idx, h->a, -1);
-		StemGroup *v = &t->vGroups[g];
-		T1StemsB(t, 0, v->count, v->idx, v->a, -1);
+		T1StemsA(t, 0, t->hGroups[g].count, t->hGroups[g].idx, t->hGroups[g].a, -1);
+		T1StemsB(t, 0, t->vGroups[g].count, t->vGroups[g].idx, t->vGroups[g].a, -1);
 		if (t->hSub8[g].count > 0 || t->vSub8[g].count > 0)
 		{
 			if (t->hGroups[g].count + t->hSub8[g].count >= t->hGroups[g].cap)
@@ -846,12 +847,8 @@ static __declspec(noinline) void T1HintDriver(T1Cache *t)
 				GROW_GROUP(t->hGroups, g);
 			if (t->vSub16[g].count + t->vGroups[g].count >= t->vGroups[g].cap)
 				GROW_GROUP(t->vGroups, g);
-			Sub16 *sv = &t->vSub16[g];
-			Sub16 *sh = &t->hSub16[g];
-			StemGroup *vg = &t->vGroups[g];
-			StemGroup *hg = &t->hGroups[g];
-			T1StemOut(t, &hg->count, &vg->count, hg->idx, hg->a, vg->idx, vg->a,
-				sh->p1, sh->p2, sv->p1, sv->p2, sh->p0, sv->p0, &sh->count, &sv->count);
+			T1StemOut(t, &t->hGroups[g].count, &t->vGroups[g].count, t->hGroups[g].idx, t->hGroups[g].a, t->vGroups[g].idx, t->vGroups[g].a,
+				t->hSub16[g].p1, t->hSub16[g].p2, t->vSub16[g].p1, t->vSub16[g].p2, t->hSub16[g].p0, t->vSub16[g].p0, &t->hSub16[g].count, &t->vSub16[g].count);
 		}
 	}
 	T1ScaleStems(t);
@@ -967,4 +964,6 @@ void T1SetupHints(T1Cache *t, long n, long fuzz, long scale, long shift, long *v
 #pragma code_seg()
 // helpers-match: 008A3774 008A3A5B 008A3B53 008A3E03 008A3F3A 008A69F9 (file-static; integrated with their caller 008A489C once it matches)
 // submitted: 68656c6c; model claude-opus-5-6
+// improves: 008A489C
+// submitted: noratheexplora; model Claude Opus 5.6
 // improves: 008A489C 008A3774 008A3A5B 008A3B53 008A3E03 008A3F3A 008A69F9

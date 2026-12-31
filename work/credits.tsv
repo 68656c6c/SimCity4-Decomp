@@ -613,6 +613,7 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 004CD820	1	noratheexplora	Claude Opus 5.6	match	004CD820	file	SUB12220154_004CD820_MU.cpp		
 004CDF80	1	noratheexplora	Claude Opus 5.6	match	004CDF80 004CE440	place	SUB12220616_004CE440_MU.cpp		
 004CE320	2	alfrothull	claude-opus-5-6	merge	004CE320	line	SUB12220616_004CE440_MU.cpp		
+004CE8A0	1	noratheexplora	Claude Opus 5.6	match	004CE8A0	file	SUB12311825_004CE8A0_MU.cpp		79252aa45399
 004CF2B0	1	noratheexplora	Claude Opus 5.6	match	004CF2B0	file	SUB12222137_004CF2B0_MU.cpp		
 004CF8A0	1	noratheexplora	Claude Opus 5.6	match	004CF8A0	file	SUB12271609_004CF8A0_MU.cpp		
 004CFB30	1	noratheexplora	Claude Opus 5.6	match	004CFB30	file	SUB12270351_004CFB30_MU.cpp		
@@ -717,6 +718,7 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 004F2910	1	noratheexplora	Claude Opus 5.6	match	004F2910	file	SUB12220154_004F2910_MU.cpp		
 004F2A70	1	x7-a	claude-opus-5-5	match	004F2A70	file	SUB12071242_004F2A70_MU.cpp		
 004F2B70	1	ploppable-llama	claude-opus-5-5	match	004F2B70	file	SUB12152015_004F2B70_MU.cpp		
+004F2D70	1	noratheexplora	Claude Opus 5.6	match	004F2D70	file	SUB12311825_004F2D70_MU.cpp		dc0647c8210a
 004F3410	1	ploppable-llama	claude-opus-5-5	match	004F3410	file	SUB12171053_004F3410_MU.cpp		
 004F5520	1	noratheexplora	GPT-6	match	004F5520	file	SUB12191120_004F5520_MU.cpp		
 004F5860	1	68656c6c	claude-opus-5-6	match	004F5860	file	PRM_004F5860_M.cpp		

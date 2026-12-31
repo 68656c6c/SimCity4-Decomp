@@ -5541,3 +5541,5 @@ date	function	new	original	grade
 2026-12-31	004D12A0	cSC4ViewInputControlQuery::WriteDetailedDebugInfo	cSC4ViewInputControlQuery::WriteDetailedDebugInfo	likely
 2026-12-31	006A3ED0	cSC4DemandSimulator::EvaluateConnectionUtilization	cSC4DemandSimulator::EvaluateConnectionUtilization	certain
 2026-12-31	00468410	cSC4Demolition::DemolishRegion	cSC4Demolition::DemolishRegion	certain
+2026-12-31	004CE8A0	cSC4ViewInputControlQuery::DescribeCell	cSC4ViewInputControlQuery::DescribeCell	certain
+2026-12-31	004F2D70	cSC4AudioPreferencesWinProc::IsSongEnabled	cSC4AudioPreferencesWinProc::IsSongEnabled	certain

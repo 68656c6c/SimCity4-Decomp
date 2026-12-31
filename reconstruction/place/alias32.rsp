@@ -1,3 +1,4 @@
+"/alternatename:?ParseFloat_005A16B0@@YAMABVcRZString@@@Z=?ParseFloat_0067BBA0@@YAMPAUtToken_0067BBA0@@@Z"
 "/alternatename:?ParseFloat_005A30B0@@YAMABVcRZString@@@Z=?ParseFloat_0067BBA0@@YAMPAUtToken_0067BBA0@@@Z"
 "/alternatename:?ParseFloat_0067BBA0@@YAMH@Z=?ParseFloat_0067BBA0@@YAMPAUtToken_0067BBA0@@@Z"
 "/alternatename:?ParseFloat_0067BBA0@@YAMPAD@Z=?ParseFloat_0067BBA0@@YAMPAUtToken_0067BBA0@@@Z"
@@ -838,5 +839,3 @@
 "/alternatename:?QueryInterface@cGZWin@@UAE_NIPAPAX@Z=?QueryInterface@cGZWin_0099B774@@QAE_NIPAPAX@Z"
 "/alternatename:?QueryInterface@cGZWin@@UAE_NIPAPAX@Z$F=?QueryInterface@cGZWin_0099B774@@QAE_NIPAPAX@Z"
 "/alternatename:?QueryInterface@cGZWinCombo@@UAE_NIPAPAX@Z$F=?QueryInterface@cGZWinCombo@@UAE_NIPAPAX@Z"
-"/alternatename:?QueryInterface@cGZWinHTML@@WNI@AE_NIPAPAX@Z=?m008FA40C@?$tkDD8@$0A@@@WNI@AEXXZ"
-"/alternatename:?QueryInterface@cGZWinHTML@@WNM@AE_NIPAPAX@Z=?m008FA40C@?$tkDDC@$0A@@@WNM@AEXXZ"

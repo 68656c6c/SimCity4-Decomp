@@ -11478,7 +11478,6 @@
 00000000 X ?Describe@cGZSCImageConv@@UAE_NPAVtNameSink@@@Z
 00000000 X ?DescribeBuilding@cSC4ViewInputControlQuery@@SAXPAVcISC4Occupant@@AAVcRZString@@@Z
 00000000 X ?DescribeBuilding_004D5E30@@YAXPAVcISC4Occupant_004D5E30@@AAVcRZString@@@Z
-00000000 X ?DescribeCell@cSC4ViewInputControlQuery@@SAXIABUcS3DVector3@@AAVcRZString@@@Z
 00000000 X ?DescribeCell_004D5E30@@YAXIPAMAAVcRZString@@@Z
 00000000 X ?DescribeDemand_004D5E30@@YAXHHAAVcRZString@@@Z
 00000000 X ?DescribeLot@cSC4ViewInputControlQuery_004D5E30@@QAEXPAVcISC4Lot_004D5E30@@AAVcRZString@@@Z

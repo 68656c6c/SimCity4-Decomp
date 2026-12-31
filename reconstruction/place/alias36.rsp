@@ -1,3 +1,5 @@
+"/alternatename:?SC4CreateWindowFromScript_0043A730@@YA_NABUcGZPersistResourceKey@@PAVcIGZWin@@IIPAPAX@Z=?G92M_005F9480@@YA_NHHHHH@Z"
+"/alternatename:?SC4CreateWindowFromScript_004BD6B0@@YAPAUWin@@PAUKey@@HI@Z=?F86_005F9390@@YAHHHH@Z"
 "/alternatename:?SC4CreateWindowFromScript_007638E0@@YA_NABUcGZPersistResourceKey@@PAVcIGZWinGen@@IIPAPAX@Z=?G92M_005F9480@@YA_NHHHHH@Z"
 "/alternatename:?SC4CreateWindowFromScript_00764030@@YA_NABUcGZPersistResourceKey@@PAVcIGZWin@@IIPAPAX@Z=?G92M_005F9480@@YA_NHHHHH@Z"
 "/alternatename:?SC4CreateWindowFromScript_5f9480@@YA_NPAUKey_5120@@HIIPAPAUcIGZWin_5120@@@Z=?G92M_005F9480@@YA_NHHHHH@Z"
@@ -897,5 +899,3 @@
 "/alternatename:?SetMode@G90V_007514F0@@QAEXH@Z=?SetDepth@G200_007D4480@@QAEXH@Z"
 "/alternatename:?SetModel@DC_7dd@@QAEXPBUXf_7dd@@@Z=?SetModelTransform@SC4DrawContext_007D3400@@QAEXPBUcS3DTransform_007D3400@@@Z"
 "/alternatename:?SetModel@G50_Proc_0050D3C0@@QAEDH@Z=?SetModel@cS3DVertexColorizer_008038D0@@QAE_NPAVcIGZUnknown@@@Z"
-"/alternatename:?SetModel@L84@@QAEXPAUC84@@@Z=?M@G114T_00801C40@@QAEXPAUG114T_Mod_00801C40@@@Z"
-"/alternatename:?SetModel@cS3DModelProcessor_0046F240@@QAEXPAVcIGZUnknown@@@Z=?SetModel@cS3DVertexColorizer_008038D0@@QAE_NPAVcIGZUnknown@@@Z"

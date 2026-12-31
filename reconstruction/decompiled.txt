@@ -42340,3 +42340,14 @@
 00A68C19 2AC text  # ?Dequantize@MpegDecoder@@QAEXPAMHHPAH@Z  src/o1/_unsorted/SUB12311801_00A68C19_MU.cpp
 00AFF8D0 8 rdata  # __real@406a400000000000  src/o1/_unsorted/SUB12311801_00A68C19_MU.cpp
 00A5A400 1140 text  # ?DXT1_encode_block@@YAXPAIPAEIII@Z  src/icl/_unsorted/SUB12311812_00A5A400_MU.cpp
+004CE8A0 A04 text  # ?DescribeCell@cSC4ViewInputControlQuery@@SAXIABUcS3DVector3@@AAVcRZString@@@Z  src/game/cSC4ViewInputControlQuery/SUB12311825_004CE8A0_MU.cpp
+00A91A10 E rdata  # ??_C@_0O@HDDLIFFI@Jobs?5?$CFd?3?$CFd?3?$CFd?$AA@  src/game/cSC4ViewInputControlQuery/SUB12311825_004CE8A0_MU.cpp
+00A91A20 12 rdata  # ??_C@_0BC@IPDHCPKH@Trip?5length?$CIn?1a?$CJ?5?$AA@  src/game/cSC4ViewInputControlQuery/SUB12311825_004CE8A0_MU.cpp
+00A91A34 13 rdata  # ??_C@_0BD@ODPMBBBP@Trip?5length?$CI?$CF?42f?$CJ?5?$AA@  src/game/cSC4ViewInputControlQuery/SUB12311825_004CE8A0_MU.cpp
+00A91A48 A rdata  # ??_C@_09OMCOGLCE@?5?$CFs?3?5?$CF?40f?$AA@  src/game/cSC4ViewInputControlQuery/SUB12311825_004CE8A0_MU.cpp
+00A91A54 24 rdata  # ??_C@_0CE@EIFDCPBB@?5?$CFs?3?5cap?$CI?$CF?40f?$CJ?5vol?$CI?$CF?40f?$CJ?5cong?$CI?$CF?4@  src/game/cSC4ViewInputControlQuery/SUB12311825_004CE8A0_MU.cpp
+00A91A78 20 rdata  # ??_C@_0CA@POEDDJKO@Used?5landfill?5capacity?3?5?$CF?40f?$CF?$CF?6?$AA@  src/game/cSC4ViewInputControlQuery/SUB12311825_004CE8A0_MU.cpp
+00A91A98 62 rdata  # ??_C@_0GC@HGPJGICP@Zoned?3?5?$CFs?6Land?5Value?5?$CFd?3?$CFd?5?$CI?$CFs?$CJ?6@  src/game/cSC4ViewInputControlQuery/SUB12311825_004CE8A0_MU.cpp
+00A91AFC A rdata  # ??_C@_09MPAJCHBE@Unpowered?$AA@  src/game/cSC4ViewInputControlQuery/SUB12311825_004CE8A0_MU.cpp
+00A91B08 8 rdata  # ??_C@_07HLELOFGH@Powered?$AA@  src/game/cSC4ViewInputControlQuery/SUB12311825_004CE8A0_MU.cpp
+004F2D70 444 text  # ?IsSongEnabled@cSC4AudioPreferencesWinProc@@QAE_NPBVcIGZString@@@Z  src/game/cSC4AudioPreferencesWinProc/SUB12311825_004F2D70_MU.cpp

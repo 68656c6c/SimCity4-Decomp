@@ -809,6 +809,7 @@
 /INCLUDE:??_C@_07HKOKNOGK@Tirsdag?$AA@
 /INCLUDE:??_C@_07HLDBEEGP@?1STRONG?$AA@
 /INCLUDE:??_C@_07HLDEFCCE@Augusti?$AA@
+/INCLUDE:??_C@_07HLELOFGH@Powered?$AA@
 /INCLUDE:??_C@_07HMEJHHOG@octobre?$AA@
 /INCLUDE:??_C@_07HNJBKMPI@preroll?$AA@
 /INCLUDE:??_C@_07HNKOMAPI@nd_cost?$AA@
@@ -1469,6 +1470,7 @@
 /INCLUDE:??_C@_09MOENGBGN@Automaton?$AA@
 /INCLUDE:??_C@_09MOJCPIPI@Fevereiro?$AA@
 /INCLUDE:??_C@_09MONNBKNO@forecolor?$AA@
+/INCLUDE:??_C@_09MPAJCHBE@Unpowered?$AA@
 /INCLUDE:??_C@_09NAGNMODO@SimNation?$AA@
 /INCLUDE:??_C@_09NBFGCHLF@preferDir?$AA@
 /INCLUDE:??_C@_09NBOCBBBP@SavedCity?$AA@
@@ -1500,6 +1502,7 @@
 /INCLUDE:??_C@_09OJFIDCEK@StackWalk?$AA@
 /INCLUDE:??_C@_09OLOOIIPK@fopqbkgnd?$AA@
 /INCLUDE:??_C@_09OMALPMGL@Transpose?$AA@
+/INCLUDE:??_C@_09OMCOGLCE@?5?$CFs?3?5?$CF?40f?$AA@
 /INCLUDE:??_C@_09OMEHJBAL@destroyed?$AA@
 /INCLUDE:??_C@_09ONEINPNJ@Animation?$AA@
 /INCLUDE:??_C@_09ONIDCPFK@?i?$IH?$JB?f?$JL?$JM?f?$JH?$KF?$AA@
@@ -1906,6 +1909,7 @@
 /INCLUDE:??_C@_0BC@IMIOGNMG@UK?5path?5remapping?$AA@
 /INCLUDE:??_C@_0BC@IMPHBIEB@kRenderStaticView?$AA@
 /INCLUDE:??_C@_0BC@IOHKLCEK@Unknown?5enum?5?8?$CFs?8?$AA@
+/INCLUDE:??_C@_0BC@IPDHCPKH@Trip?5length?$CIn?1a?$CJ?5?$AA@
 /INCLUDE:??_C@_0BC@JBJOLKMF@HKEY_CLASSES_ROOT?$AA@
 /INCLUDE:??_C@_0BC@JDMIDJLL@0x?$CF04x?30x?$CF08x?5?$CFs?4?$AA@
 /INCLUDE:??_C@_0BC@JIBFOBMK@fileextensionfont?$AA@
@@ -2067,6 +2071,7 @@
 /INCLUDE:??_C@_0BD@NPHOKPBO@SetFileAttributesW?$AA@
 /INCLUDE:??_C@_0BD@OBOMJEGH@l_clinic_funding_l?$AA@
 /INCLUDE:??_C@_0BD@ODENEFJE@kParticleLODOffset?$AA@
+/INCLUDE:??_C@_0BD@ODPMBBBP@Trip?5length?$CI?$CF?42f?$CJ?5?$AA@
 /INCLUDE:??_C@_0BD@OGCAKDDP@l_hospital_grade_l?$AA@
 /INCLUDE:??_C@_0BD@OHLLLJLK@GetModuleFileNameW?$AA@
 /INCLUDE:??_C@_0BD@OIEBMGCC@g_im_demand_extrap?$AA@
@@ -2211,8 +2216,3 @@
 /INCLUDE:??_C@_0BF@BHBCPJBI@?$DM?1TD?$DO?$DMTD?5WIDTH?$DN?$CC?$CFd?$CC?$DO?$AA@
 /INCLUDE:??_C@_0BF@BJILOMMD@GZWinEnableUserInput?$AA@
 /INCLUDE:??_C@_0BF@BLDLHPBP@glMultiTexCoord4sARB?$AA@
-/INCLUDE:??_C@_0BF@BNEDMIFM@GetWindowsDirectoryW?$AA@
-/INCLUDE:??_C@_0BF@BPGOJPFP@ReturnToCenterFactor?$AA@
-/INCLUDE:??_C@_0BF@BPHKDFNL@cSC4WeatherSimulator?$AA@
-/INCLUDE:??_C@_0BF@BPKCNHJA@glMultiTexCoord2dARB?$AA@
-/INCLUDE:??_C@_0BF@CIKLPNBK@ga_bridge_congestion?$AA@

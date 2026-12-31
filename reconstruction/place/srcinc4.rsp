@@ -1,3 +1,8 @@
+/INCLUDE:??_C@_0BF@BNEDMIFM@GetWindowsDirectoryW?$AA@
+/INCLUDE:??_C@_0BF@BPGOJPFP@ReturnToCenterFactor?$AA@
+/INCLUDE:??_C@_0BF@BPHKDFNL@cSC4WeatherSimulator?$AA@
+/INCLUDE:??_C@_0BF@BPKCNHJA@glMultiTexCoord2dARB?$AA@
+/INCLUDE:??_C@_0BF@CIKLPNBK@ga_bridge_congestion?$AA@
 /INCLUDE:??_C@_0BF@CJADIFLI@PropertyUint32Uint32?$AA@
 /INCLUDE:??_C@_0BF@CMGOMAIE@glMultiTexCoord3iARB?$AA@
 /INCLUDE:??_C@_0BF@CNNNAJCH@g_city_r1_population?$AA@
@@ -684,6 +689,7 @@
 /INCLUDE:??_C@_0CA@PCCKBDBN@All?5unspecified?5groups?5showing?5?$AA@
 /INCLUDE:??_C@_0CA@PDCJHFAE@TrainDerailmentThrottleDuration?$AA@
 /INCLUDE:??_C@_0CA@PIHAFBHL@filenameforegroundcolordisabled?$AA@
+/INCLUDE:??_C@_0CA@POEDDJKO@Used?5landfill?5capacity?3?5?$CF?40f?$CF?$CF?6?$AA@
 /INCLUDE:??_C@_0CA@POELHNNA@?$HM?5?5?5Existing?5capacity?3?5?5?5?5?5?5?$CFd?6?$AA@
 /INCLUDE:??_C@_0CB@BAJMOFON@g_waste_to_energy_building_count@
 /INCLUDE:??_C@_0CB@CACAPMP@g_elevated_congestion_tile_count@
@@ -789,6 +795,7 @@
 /INCLUDE:??_C@_0CE@DCJNLOCC@DefaultSndDataSourcePlayer2DClas@
 /INCLUDE:??_C@_0CE@DJNOHIIG@fileextensionbackgroundcolorhili@
 /INCLUDE:??_C@_0CE@DPPGHPIA@fileextensionforegroundcolorhili@
+/INCLUDE:??_C@_0CE@EIFDCPBB@?5?$CFs?3?5cap?$CI?$CF?40f?$CJ?5vol?$CI?$CF?40f?$CJ?5cong?$CI?$CF?4@
 /INCLUDE:??_C@_0CE@HMOGFGIH@Too?5many?5network?5checks?5in?5one?5r@
 /INCLUDE:??_C@_0CE@JABFKPDI@CrashSpeedAnimateCollisionThresh@
 /INCLUDE:??_C@_0CE@JEDCHBPD@TRACK?5ERROR?3?5kTrackCmdNand?5lDest@
@@ -1086,6 +1093,7 @@
 /INCLUDE:??_C@_0FO@EBKJHDLG@Unable?5to?5find?5game?5data?4?5This?5i@
 /INCLUDE:??_C@_0FP@NHNIINDH@?6?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN?$DN@
 /INCLUDE:??_C@_0GB@POCLOHO@HTTP?11?41?5200?5OK?6Server?3?5cRZNetCo@
+/INCLUDE:??_C@_0GC@HGPJGICP@Zoned?3?5?$CFs?6Land?5Value?5?$CFd?3?$CFd?5?$CI?$CFs?$CJ?6@
 /INCLUDE:??_C@_0GC@MCILIHHE@cInternetService?3?3LaunchBrowser?5@
 /INCLUDE:??_C@_0GC@MENLKMOF@?5?5?5?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9?9@
 /INCLUDE:??_C@_0GD@MEBDDMMO@?$CFs?$CF33s?5_Grow_?5_TOA__?5_LPLC_?5_LCL@
@@ -1664,15 +1672,3 @@
 /INCLUDE:??_C@_0N@MPEMAOAO@g_year_count?$AA@
 /INCLUDE:??_C@_0N@NAPIFJDI@GZWinFolders?$AA@
 /INCLUDE:??_C@_0N@NGOKNDEC@GetDirectory?$AA@
-/INCLUDE:??_C@_0N@NGOMGEID@l_tract_hq_h?$AA@
-/INCLUDE:??_C@_0N@NHCBIINN@rootexpanded?$AA@
-/INCLUDE:??_C@_0N@NJNINGAM@Font?5Aliases?$AA@
-/INCLUDE:??_C@_0N@NKAEBFIE@coloroutline?$AA@
-/INCLUDE:??_C@_0N@NLIHOLOP@iexplore?4exe?$AA@
-/INCLUDE:??_C@_0N@NOODLLAE@INT_OVERFLOW?$AA@
-/INCLUDE:??_C@_0N@NPLLKIHN@MaxTurnAngle?$AA@
-/INCLUDE:??_C@_0N@OBPBEJP@kViewOffsetY?$AA@
-/INCLUDE:??_C@_0N@OBPOIHHG@?$DMempty?5list?$DO?$AA@
-/INCLUDE:??_C@_0N@OEIKONFC@ignoreLength?$AA@
-/INCLUDE:??_C@_0N@OGKFHKNC@job_location?$AA@
-/INCLUDE:??_C@_0N@OKFAMOHD@acceleration?$AA@

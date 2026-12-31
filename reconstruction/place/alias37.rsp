@@ -1,3 +1,5 @@
+"/alternatename:?SetModel@L84@@QAEXPAUC84@@@Z=?M@G114T_00801C40@@QAEXPAUG114T_Mod_00801C40@@@Z"
+"/alternatename:?SetModel@cS3DModelProcessor_0046F240@@QAEXPAVcIGZUnknown@@@Z=?SetModel@cS3DVertexColorizer_008038D0@@QAE_NPAVcIGZUnknown@@@Z"
 "/alternatename:?SetModel@cS3DModelProcessor_00514340@@QAE_NPAX@Z=?SetModel@cS3DVertexColorizer_008038D0@@QAE_NPAVcIGZUnknown@@@Z"
 "/alternatename:?SetModel@cS3DModelProcessor_0054CBA0_0054CBA0@@QAE_NPAX@Z=?SetModel@cS3DVertexColorizer_008038D0@@QAE_NPAVcIGZUnknown@@@Z"
 "/alternatename:?SetModel@cS3DModelProcessor_0054CF60@@QAE_NPAX@Z=?SetModel@cS3DVertexColorizer_008038D0@@QAE_NPAVcIGZUnknown@@@Z"
@@ -881,5 +883,3 @@
 "/alternatename:?ShutdownD@Obj@@QAE_NXZ=?Shutdown@cGZWin@@UAE_NXZ"
 "/alternatename:?ShutdownFramework@cGZFramework@@IAEXXZ=?HookAbortiveQuit@cGZFramework@@IAE_NXZ"
 "/alternatename:?Shutdown_00434670@Disp@@QAEXXZ=?F@G198_00434670@@QAE_NXZ"
-"/alternatename:?Shutdown_004897F0@G1262D_00489D70@@QAEXXZ=?Shutdown@G143_004897F0@@QAE_NXZ"
-"/alternatename:?Shutdown_004BAC30@@YIIH@Z=?Shutdown@cSC4ViewInputControlEffect_004BAC30@@QAE_NXZ"

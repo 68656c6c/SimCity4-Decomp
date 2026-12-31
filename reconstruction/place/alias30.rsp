@@ -40,7 +40,7 @@
 "/alternatename:?IsSideRaised@cSC4TileEdges@@QBE_NH@Z=?Has@G11E4@@QAE_NI@Z"
 "/alternatename:?IsSimpleDiagonalNetwork_006335E0@@YA_NPAUCell_006335E0@@H@Z=?G16Diag@@YAHHH@Z"
 "/alternatename:?IsSimpleDiagonalNetwork_00633A60@@YA_NPAUCellInfo_00633A60@@H@Z=?G16Diag@@YAHHH@Z"
-"/alternatename:?IsSongEnabled_004F2140@cSC4AudioPreferencesWinProc_004F2140@@QAE_NPAVcIGZString@@@Z=_sub_004F2D70"
+"/alternatename:?IsSongEnabled_004F2140@cSC4AudioPreferencesWinProc_004F2140@@QAE_NPAVcIGZString@@@Z=?IsSongEnabled@cSC4AudioPreferencesWinProc@@QAE_NPBVcIGZString@@@Z"
 "/alternatename:?IsSpaceAt_008FFF91@@YA_NABVcRZString@@I@Z=?ParseFrom@@YAHABVcRZString@@H@Z"
 "/alternatename:?IsSpaceAt_009056DA@@YA_NABVcRZString@@I@Z=?ParseFrom@@YAHABVcRZString@@H@Z"
 "/alternatename:?IsStageAllowed_007097E0@@YA_NHH@Z=?G126Fn_00695340@@YA_NHH@Z"
@@ -902,4 +902,3 @@
 "/alternatename:?Method1@cPairF83@@UAEXXZ=?m009297B0@?$tkD4@$0A@@@W3AEXXZ"
 "/alternatename:?Method6F6EE0@cSC4ResidentialSimulator_006FF520@@QAEXXZ=?FUN_006f6ee0@@YIXH@Z"
 "/alternatename:?Method9A917D@cGridCellMap@@QAEHPAH@Z=?GetMinUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z"
-"/alternatename:?Method9A91A6@cGridCellMap@@QAEHPAH@Z=?GetMaxUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z"

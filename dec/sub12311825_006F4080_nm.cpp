@@ -39,8 +39,8 @@ cIGZFramework *RZGetFramework();   // 0x008793EC
 struct cIGZAllocatorService
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Alloc(uint32_t size);   // +0x0c
-	virtual void Free(void *block);       // +0x10
+	virtual void *Allocate(uint32_t size);   // +0x0c
+	virtual void Deallocate(void *block);       // +0x10
 };
 struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x00411870
 extern cIGZAllocatorService *DAT_00b207e4;
@@ -71,8 +71,8 @@ public:
 		}
 		return DAT_00b207e4;
 	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Alloc(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Free(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { Service()->Deallocate(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -190,10 +190,10 @@ public:
 class cISC4PropRequester : public cIGZUnknown
 {
 public:
-	virtual uint32_t GetDemand(const cCellRect &cells) = 0;                        // +0x0c
+	virtual uint32_t GetRequestedShare(const cCellRect &cells) = 0;                        // +0x0c
 	virtual uint32_t vfn_0x10() = 0;
-	virtual bool ChoosesProp() = 0;                                                // +0x14
-	virtual uint32_t ChooseProp(std::vector<uint32_t> &propTypes, int cellX, int cellZ) = 0;   // +0x18
+	virtual bool UsesCustomPropSelector() = 0;                                                // +0x14
+	virtual uint32_t SelectProp(std::vector<uint32_t> &propTypes, int cellX, int cellZ) = 0;   // +0x18
 };
 
 bool GetPropertyValue(cISCPropertyHolder *properties, uint32_t id, uint32_t &value);   // 0x005FD480
@@ -256,7 +256,7 @@ void cSC4PropDeveloper::UpdateTract(int tractX, int tractZ)
 	hasDemand.assign(requesterCount, false);
 	for (int i = 0; i < requesterCount; ++i)
 	{
-		demands[i] = requesters[i]->GetDemand(cells);
+		demands[i] = requesters[i]->GetRequestedShare(cells);
 		hasDemand[i] = demands[i] > 0;
 		totalDemand += demands[i];
 	}
@@ -334,50 +334,51 @@ void cSC4PropDeveloper::UpdateTract(int tractX, int tractZ)
 							break;
 						}
 					}
-					if (!found)
+					if (found)
+					{
+						if (isFree[index])
+						{
+							isFree[index] = false;
+							--freeCount;
+							bool keep = false;
+							uint32_t requester;
+							if (GetPropertyValue(prop->AsPropertyHolder(), 0x89a1c16c, requester))
+							{
+								keep = true;
+								if (requesters[requester]->UsesCustomPropSelector())
+								{
+									keep = false;
+									cISC4PropOccupant *propOccupant;
+									if (prop->QueryInterface(0xe9793a65, reinterpret_cast<void **>(&propOccupant)))
+									{
+										propTypes[0] = propOccupant->GetPropType();
+										if (requesters[requester]->SelectProp(propTypes, x, z) == propTypes[0])
+											keep = true;
+										propOccupant->Release();
+									}
+								}
+								if (keep)
+								{
+									prop->AddRef();
+									placed[requester].push_back(sPropPlace(x, z, objects, index, prop));
+									++placedCounts[requester];
+								}
+								else
+								{
+									propManager->RemovePropA(prop);
+									isFree[index] = true;
+									++freeCount;
+								}
+							}
+							if (keep)
+								++placedCount;
+						}
+					}
+					else
 					{
 						--placedCount;
 						prop->Release();
 						continue;
-					}
-					if (!isFree[index])
-					{
-						prop->Release();
-						continue;
-					}
-					isFree[index] = false;
-					--freeCount;
-					uint32_t requester;
-					if (GetPropertyValue(prop->AsPropertyHolder(), 0x89a1c16c, requester))
-					{
-						bool keep = true;
-						if (requesters[requester]->ChoosesProp())
-						{
-							keep = false;
-							cISC4PropOccupant *propOccupant;
-							if (prop->QueryInterface(0xe9793a65, reinterpret_cast<void **>(&propOccupant)))
-							{
-								propTypes[0] = propOccupant->GetPropType();
-								if (requesters[requester]->ChooseProp(propTypes, x, z) == propTypes[0])
-									keep = true;
-								propOccupant->Release();
-							}
-						}
-						if (keep)
-						{
-							prop->AddRef();
-							placed[requester].push_back(sPropPlace(x, z, objects, index, prop));
-							++placedCounts[requester];
-							++placedCount;
-						}
-						else
-						{
-							propManager->RemovePropA(prop);
-							isFree[index] = true;
-							++freeCount;
-							prop->Release();
-							continue;
-						}
 					}
 				}
 				prop->Release();

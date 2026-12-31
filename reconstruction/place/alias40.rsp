@@ -1,3 +1,5 @@
+"/alternatename:?UpdateWater_006E7B60@cSC4PollutionSimulator_006E7B60@@QAEXXZ=?UpdatePollutionVisualEffect@cSC4PollutionSimulator_006E63C0@@QAEXXZ"
+"/alternatename:?UpdateWealth_006C3100@cSC4Lot_006C3100@@QAEXXZ=?FUN_006c1430@Lot6C1_006C1430@@QAEXXZ"
 "/alternatename:?UpdateZoom_007F53C0@cSC4View3DWin_007F53C0@@QAEXXZ=?UpdateZoomButtons@cSC4View3DWin@@QAEXXZ"
 "/alternatename:?Update_004209D0@G226_Win54_0054A660@@QAEXXZ=?DoPaint@W@@QAEXXZ"
 "/alternatename:?Update_00437130@cSC4MySimDispatch_00437130@@QAEXXZ=?updateState@cSC4MySimDispatch_004365C0@@QAE_NXZ"
@@ -571,4 +573,3 @@
 "/alternatename:?_M_erase@?$_Rb_tree@GU?$pair@$$CBGE@_STL@@U?$_Select1st@U?$pair@$$CBGE@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGE@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBGE@_STL@@@2@@Z=?Erase_00695DD0@RbTree_00695DD0_007E6030@@QAEXPAURbNode_00695DD0_007E6030@@@Z"
 "/alternatename:?_M_erase@?$_Rb_tree@GU?$pair@$$CBGF@_STL@@U?$_Select1st@U?$pair@$$CBGF@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGF@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBGF@_STL@@@2@@Z=?Erase_00695D50@RbTree_00695D50_007E6030@@QAEXPAURbNode_00695D50_007E6030@@@Z"
 "/alternatename:?_M_erase@?$_Rb_tree@GU?$pair@$$CBGG@_STL@@U?$_Select1st@U?$pair@$$CBGG@_STL@@@2@U?$less@G@2@V?$allocator@U?$pair@$$CBGG@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBGG@_STL@@@2@@Z=?Erase_00695D90@RbTree_00695D90_007E6030@@QAEXPAURbNode_00695D90_007E6030@@@Z"
-"/alternatename:?_M_erase@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$LI@$00@@V?$allocator@H@2@@_STL@@AAEXPAU?$_Rb_tree_node@H@2@@Z=?_M_erase@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@I@_STL@@@3@U?$LR@$00@@V?$allocator@U?$pair@$$CBVcRZString@@I@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@I@_STL@@@2@@Z"
