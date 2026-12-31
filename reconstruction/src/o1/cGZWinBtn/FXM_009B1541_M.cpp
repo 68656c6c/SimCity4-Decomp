@@ -13,6 +13,9 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
+#include "models/RZSysServPtr.h"
+#include "cIGZBuffer.h"
+#include "cIGZCursor.h"
 
 class cIGZString_009B1541 : public cIGZUnknown
 {
@@ -172,26 +175,6 @@ public:
 	virtual void ClearEffect() = 0;                // slot 27
 };
 
-class cIGZCursor_009B1541 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void SetCursor(bool show) = 0;   // slot 5
-};
-
-class cIGZCursorManager_009B1541 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual void Unused04() = 0;
-	virtual void Unused05() = 0;
-	virtual void Unused06() = 0;
-	virtual void Unused07() = 0;
-	virtual void Unused08() = 0;
-	virtual cIGZCursor_009B1541 *GetCursor(uint32_t id) = 0;   // slot 9
-};
-
 // (only the slots used here)
 class cIGZWinMgr_009B1541 : public cIGZUnknown
 {
@@ -225,7 +208,7 @@ public:
 	virtual bool Unknown29(cIGZWin_009B1541 *win) = 0;
 	virtual bool Unknown30(cIGZWin_009B1541 *win) = 0;
 	virtual void Unused31() = 0;
-	virtual cIGZCursorManager_009B1541 *GetCursorManager() = 0;   // slot 32
+	virtual cIGZCursorManager *GetCursorManager() = 0;   // slot 32
 	virtual void Unused33() = 0;
 	virtual void Unused34() = 0;
 	virtual void Unused35() = 0;
@@ -254,7 +237,6 @@ public:
 };
 
 // (the graphics system and draw buffers make colours: slots 34 and 30)
-class cIGZBuffer_009B1541;
 
 class cIGZGraphicSystem_009B1541 : public cIGZUnknown
 {
@@ -262,7 +244,7 @@ public:
 	virtual void CreateBuffer(cIGZWinSurface_009B1541 **surface) = 0;   // slot 3
 	virtual void Unused04() = 0; virtual void Unused05() = 0;
 	virtual void Unused06() = 0; virtual void Unused07() = 0;
-	virtual cIGZBuffer_009B1541 *ActiveDrawBuffer() = 0;   // slot 8
+	virtual cIGZBuffer *ActiveDrawBuffer() = 0;   // slot 8
 	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
 	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
 	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
@@ -279,18 +261,6 @@ public:
 
 cIGZGraphicSystem_009B1541 *RZGetGraphicSystem();   // 0x00913C1A
 
-// (cRZSysServPtr, under a name of its own as elsewhere: these calls go to the
-// game-code copies of its constructors and of its destructor, 0x004495C0)
-template <class T_009B1541, uint32_t iid, uint32_t srvid>
-class cRZSysServPtrGame_009B1541
-{
-public:
-	cRZSysServPtrGame_009B1541();
-	~cRZSysServPtrGame_009B1541();
-	operator T_009B1541*() const { return srv; }
-protected:
-	T_009B1541 *srv;
-};
 
 class cIGZWinSurfaceFactory_009B1541 : public cIGZUnknown
 {
@@ -299,8 +269,8 @@ public:
 	virtual bool CreateSurface(cIGZWinSurface_009B1541 **surface, int32_t width, int32_t height, uint32_t flags) = 0;   // slot 5
 };
 
-typedef cRZSysServPtrGame_009B1541<cIGZGraphicSystem_009B1541, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
-typedef cRZSysServPtrGame_009B1541<cIGZWinSurfaceFactory_009B1541, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
+typedef cRZSysServPtrGame<cIGZGraphicSystem_009B1541, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
+typedef cRZSysServPtrGame<cIGZWinSurfaceFactory_009B1541, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
 // (a drawing context: the slots used here)
 class cIGZWinDraw_009B1541 : public cIGZUnknown
@@ -350,22 +320,6 @@ public:
 };
 
 cIGZDrawService_009B1541 *RZGetDrawService();   // 0x00913C72
-
-class cIGZBuffer_009B1541 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue) = 0;   // slot 30
-	virtual void ConvertNativeValueToRGB(uint32_t color, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
-};
 
 class __declspec(novtable) cIGZWin_009B1541 : public cIGZUnknown
 {
@@ -455,7 +409,7 @@ public:
 	virtual cIGZWin_009B1541 *IsChildKeyEquivalent(uint32_t key, uint32_t modifiers) = 0;
 	virtual void Slot083() = 0;
 	virtual void UpdateCursor() = 0;
-	virtual void SetCursor(cIGZCursor_009B1541 *cursor, bool update) = 0;
+	virtual void SetCursor(cIGZCursor *cursor, bool update) = 0;
 	virtual void SetNotificationTarget(cIGZWin_009B1541 *target) = 0;
 	virtual cIGZWin_009B1541 *GetNotificationTarget() = 0;
 	virtual bool GZPaint() = 0;
@@ -464,14 +418,14 @@ public:
 	virtual void InvalidateSelf() = 0;
 	virtual void InvalidateSelfAndParents() = 0;
 	virtual cIGZWinDraw_009B1541 *GetDrawContext() = 0;
-	virtual cIGZBuffer_009B1541 *GetBufferToDrawTo() = 0;
+	virtual cIGZBuffer *GetBufferToDrawTo() = 0;
 	virtual void Slot095() = 0;
 	virtual void Slot095Recursive() = 0;
 	virtual void Slot097() = 0;
 	virtual void Slot097Recursive() = 0;
 	virtual void Slot099() = 0;
 	virtual bool Slot100(bool value) = 0;
-	virtual cIGZBuffer_009B1541 *GetPrivateBuffer() = 0;
+	virtual cIGZBuffer *GetPrivateBuffer() = 0;
 	virtual bool GetFillColor(uint32_t &color) = 0;
 	virtual uint32_t GetFillColorNative() = 0;
 	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue) = 0;
@@ -618,7 +572,7 @@ public:
 	virtual cIGZWin_009B1541 *IsChildKeyEquivalent(uint32_t key, uint32_t modifiers);
 	virtual void Slot083();
 	virtual void UpdateCursor();
-	virtual void SetCursor(cIGZCursor_009B1541 *cursor, bool update);
+	virtual void SetCursor(cIGZCursor *cursor, bool update);
 	virtual void SetNotificationTarget(cIGZWin_009B1541 *target);
 	virtual cIGZWin_009B1541 *GetNotificationTarget();
 	virtual bool GZPaint();
@@ -627,14 +581,14 @@ public:
 	virtual void InvalidateSelf();
 	virtual void InvalidateSelfAndParents();
 	virtual cIGZWinDraw_009B1541 *GetDrawContext();
-	virtual cIGZBuffer_009B1541 *GetBufferToDrawTo();
+	virtual cIGZBuffer *GetBufferToDrawTo();
 	virtual void Slot095();
 	virtual void Slot095Recursive();
 	virtual void Slot097();
 	virtual void Slot097Recursive();
 	virtual void Slot099();
 	virtual bool Slot100(bool value);
-	virtual cIGZBuffer_009B1541 *GetPrivateBuffer();
+	virtual cIGZBuffer *GetPrivateBuffer();
 	virtual bool GetFillColor(uint32_t &color);
 	virtual uint32_t GetFillColorNative();
 	virtual void GetFillColorRGB(uint8_t &red, uint8_t &green, uint8_t &blue);
@@ -702,7 +656,7 @@ public:
 	bool WinMgrCall28();
 	bool WinMgrCall30();
 	bool IsWindowValid(cIGZWin_009B1541 *win);
-	cIGZCursorManager_009B1541 *GetCursorManager();
+	cIGZCursorManager *GetCursorManager();
 	void UnlockChildren(cGZWinChildList_009B1541 *list);
 	void InvalidateParentChain();
 	bool FocusWindow(cIGZWin_009B1541 *win);
@@ -721,12 +675,12 @@ protected:
 	cIGZWin_009B1541 *notificationTarget;              // +0x4C
 	cRZString_009B1541 caption;                        // +0x50
 	cIGZWinSurface_009B1541 *surface;                  // +0x64
-	cIGZBuffer_009B1541 *member68;                     // +0x68
+	cIGZBuffer *member68;                     // +0x68
 	cIGZWinDraw_009B1541 *member6C;                    // +0x6C (the buffer's drawing context)
 	bool dirty;                               // +0x70
 	bool suppressPresent;                     // +0x71
 	uint8_t unknown72[2];
-	cIGZCursor_009B1541 *cursor;                       // +0x74
+	cIGZCursor *cursor;                       // +0x74
 	cIGZWinKeyAccelerator_009B1541 *keyAccelerator;    // +0x78
 	ParamMap params;                          // +0x7C
 	FilterList filters;                       // +0x88
@@ -820,7 +774,7 @@ public:
 };
 cIGZBtnSound_009B1541 *RZGetBtnSound();   // 0x00913C9E
 
-void RZDrawNineSlice(cIGZWinDraw_009B1541 *draw, cIGZBuffer_009B1541 *image, const cRZRect *corner, const cRZRect *dest, int32_t flag);   // 0x008D8800
+void RZDrawNineSlice(cIGZWinDraw_009B1541 *draw, cIGZBuffer *image, const cRZRect *corner, const cRZRect *dest, int32_t flag);   // 0x008D8800
 void RZDrawBevelRect(cIGZWinDraw_009B1541 *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
 void RZDrawRectangleOutline(cIGZWinDraw_009B1541 *draw, const cRZRect *rect, uint32_t color, int32_t width);        // 0x008D9360
 cIGZBtnService_009B1541 *RZGetBtnService();   // 0x00913C72
@@ -920,13 +874,13 @@ public:
 	virtual bool SetChecked(bool value) = 0;                            // 9
 	virtual int32_t IsChecked() = 0;                                    // 10
 	virtual int32_t GetStyle() = 0;                                     // 11
-	virtual bool SetStyle(int32_t style, cIGZBuffer_009B1541 *image, const cRZRect *area) = 0;   // 12
+	virtual bool SetStyle(int32_t style, cIGZBuffer *image, const cRZRect *area) = 0;   // 12
 	virtual bool SetButtonStyle(int32_t style) = 0;                     // 13
 	virtual int32_t GetImageW() = 0;                                    // 14
 	virtual int32_t GetImageH() = 0;                                    // 15
 	virtual bool GetImageArea(cRZRect *area) = 0;                       // 16
-	virtual bool SetBuffer(cIGZBuffer_009B1541 *image) = 0;                      // 17
-	virtual bool GetBuffer(cIGZBuffer_009B1541 **image) = 0;                     // 18
+	virtual bool SetBuffer(cIGZBuffer *image) = 0;                      // 17
+	virtual bool GetBuffer(cIGZBuffer **image) = 0;                     // 18
 	virtual bool SetFont(cIGZFont_009B1541 *font) = 0;                           // 19
 	virtual bool SetFontStyle(uint32_t style) = 0;                      // 20
 	virtual bool GetFontStyle(uint32_t *style) = 0;                     // 21
@@ -996,13 +950,13 @@ public:
 	virtual bool SetChecked(bool value);
 	virtual int32_t IsChecked();
 	virtual int32_t GetStyle();
-	virtual bool SetStyle(int32_t style, cIGZBuffer_009B1541 *image, const cRZRect *area);
+	virtual bool SetStyle(int32_t style, cIGZBuffer *image, const cRZRect *area);
 	virtual bool SetButtonStyle(int32_t style);
 	virtual int32_t GetImageW();
 	virtual int32_t GetImageH();
 	virtual bool GetImageArea(cRZRect *area);
-	virtual bool SetBuffer(cIGZBuffer_009B1541 *image);
-	virtual bool GetBuffer(cIGZBuffer_009B1541 **image);
+	virtual bool SetBuffer(cIGZBuffer *image);
+	virtual bool GetBuffer(cIGZBuffer **image);
 	virtual bool SetFont(cIGZFont_009B1541 *font);
 	virtual bool SetFontStyle(uint32_t style);
 	virtual bool GetFontStyle(uint32_t *style);
@@ -1075,7 +1029,7 @@ protected:
 	int32_t state;                         // +0x138
 	cRZRect imageRect;                     // +0x13C
 	int32_t drawX, drawY, drawZ;           // +0x14C
-	cRZAutoRefCountA_009B1541<cIGZBuffer_009B1541> image;    // +0x158
+	cRZAutoRefCountA_009B1541<cIGZBuffer> image;    // +0x158
 	cRZString_009B1541 tipText;                     // +0x15C
 	uint32_t tipHandle;                    // +0x170
 	uint32_t tipFlags;                     // +0x174

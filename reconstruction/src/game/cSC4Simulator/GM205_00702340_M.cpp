@@ -1,17 +1,8 @@
 #include "cIGZIStream.h"
-
-class cOldBlock_00702340
-{
-public:
-	cOldBlock_00702340(int size);   // 0x0088FEDF
-	~cOldBlock_00702340();          // 0x00A6D837
-
-private:
-	int fields[6];
-};
+#include "cRZTimer.h"
 
 void ReadFlag_00702340(cIGZIStream &stream, void *flag);              // 0x005D9FA0
-void ReadOldBlock_00702340(cIGZIStream &stream, cOldBlock_00702340 &block);  // 0x005DA1C0
+void ReadOldBlock_00702340(cIGZIStream &stream, cRZTimer &block);  // 0x005DA1C0
 void ReadDate_00702340(cIGZIStream &stream, void *date);              // 0x005DA170
 
 class cSC4Simulator_00702340
@@ -53,7 +44,7 @@ bool cSC4Simulator_00702340::Read(cIGZIStream &stream)
 	}
 	if (version < 4)
 	{
-		cOldBlock_00702340 oldBlock(4);
+		cRZTimer oldBlock(4);
 		ReadOldBlock_00702340(stream, oldBlock);
 	}
 	ReadDate_00702340(stream, &field_0xe4);

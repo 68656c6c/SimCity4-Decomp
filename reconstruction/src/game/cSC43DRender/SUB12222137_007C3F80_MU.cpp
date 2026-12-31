@@ -1,15 +1,9 @@
+#include "cS3DVector3.h"
+
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
 struct cVector2_007C3F80 { float x, y; };
-struct cVector3_007C3F80
-{
-	float x, y, z;
-
-	cVector3_007C3F80() {}
-	cVector3_007C3F80(float X, float Y, float Z) : x(X), y(Y), z(Z) {}
-};
-inline cVector3_007C3F80 operator-(const cVector3_007C3F80 &a, const cVector3_007C3F80 &b) { return cVector3_007C3F80(a.x - b.x, a.y - b.y, a.z - b.z); }
 
 struct cRect_007C3F80
 {
@@ -23,21 +17,21 @@ struct cTexturedVertex_007C3F80 { float x, y, z, u, v; };
 float RoundDownToMultiple_007C3F80(float value, int multiple);                               // 0x007F6D70
 float RoundUpToMultiple_007C3F80(float value, int multiple);                                 // 0x007F6DB0
 void GetBounds_007C3F80(const cVector2_007C3F80 *points, int count, cVector2_007C3F80 *low, cVector2_007C3F80 *high);   // 0x005D6BA0
-void IntersectGroundPlane_007C3F80(const cVector3_007C3F80 *point, const cVector3_007C3F80 *direction, cVector3_007C3F80 *hit);  // 0x007F6AB0
+void IntersectGroundPlane_007C3F80(const cS3DVector3 *point, const cS3DVector3 *direction, cS3DVector3 *hit);  // 0x007F6AB0
 
 class cS3DCamera_007C3F80
 {
 public:
 	bool IsValid();                                                                 // 0x007F6610
 	void GetGroundCorners(cVector2_007C3F80 *a, cVector2_007C3F80 *b, cVector2_007C3F80 *c, cVector2_007C3F80 *d);      // 0x007F8290
-	void GetViewBounds(int x, int y, cVector3_007C3F80 *low, cVector3_007C3F80 *high);                // 0x007F9B40
-	void Project(cVector3_007C3F80 *point);                                                  // 0x007F78E0
+	void GetViewBounds(int x, int y, cS3DVector3 *low, cS3DVector3 *high);                // 0x007F9B40
+	void Project(cS3DVector3 *point);                                                  // 0x007F78E0
 
 	char pad_0x00[0xc0];
-	cVector3_007C3F80 mTarget;       // +0xC0
-	cVector3_007C3F80 mNear;         // +0xCC
+	cS3DVector3 mTarget;       // +0xC0
+	cS3DVector3 mNear;         // +0xCC
 	char pad_0xD8[0x24];
-	cVector3_007C3F80 mFar;          // +0xFC
+	cS3DVector3 mFar;          // +0xFC
 	char pad_0x108[0x120];
 	bool mbSubViewport;     // +0x228
 	int mSubLeft, mSubTop, mSubRight, mSubBottom;  // +0x22C
@@ -189,7 +183,7 @@ void cSC43DRender_007C3F80::ClearViewport(bool everything)
 				vertices[3].u = 1.0f;
 				vertices[3].v = 1.0f;
 
-				cVector3_007C3F80 viewLow, viewHigh;
+				cS3DVector3 viewLow, viewHigh;
 				mCamera->GetViewBounds(0, 0, &viewLow, &viewHigh);
 				viewLow.x = RoundDownToMultiple_007C3F80(viewLow.x, tileSize);
 				viewLow.z = RoundDownToMultiple_007C3F80(viewLow.z, tileSize);
@@ -219,8 +213,8 @@ void cSC43DRender_007C3F80::ClearViewport(bool everything)
 				}
 
 				// clear the parts of the viewport above and below the ground plane
-				cVector3_007C3F80 direction = mCamera->mTarget - mCamera->mNear;
-				cVector3_007C3F80 horizon;
+				cS3DVector3 direction = mCamera->mTarget - mCamera->mNear;
+				cS3DVector3 horizon;
 				IntersectGroundPlane_007C3F80(&mCamera->mNear, &direction, &horizon);
 				mCamera->Project(&horizon);
 				if ((float)mViewportHeight > horizon.y)

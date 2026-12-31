@@ -4,6 +4,8 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cIGZIStream.h"
+#include "cISC4Lot.h"
+#include "gzcom.h"
 
 class cIGZSerializable_006C35F0 : public cIGZUnknown
 {
@@ -11,27 +13,6 @@ public:
 	virtual bool Write(void *stream);
 	virtual char Read(cIGZIStream *stream);	// byte result: the binary computes it with sbb al,al (bool gives sbb eax,eax)
 	virtual uint32_t GetGZCLSID();
-};
-
-// only the slots used here are named
-class cISC4Lot_006C35F0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_006C35F0(); virtual void vfn_0x10_006C35F0(); virtual void vfn_0x14_006C35F0(); virtual void vfn_0x18_006C35F0(); virtual void vfn_0x1c_006C35F0(); virtual void vfn_0x20_006C35F0();
-	virtual void vfn_0x24_006C35F0(); virtual void vfn_0x28_006C35F0(); virtual void vfn_0x2c_006C35F0(); virtual void vfn_0x30_006C35F0(); virtual void vfn_0x34_006C35F0(); virtual void vfn_0x38_006C35F0();
-	virtual void vfn_0x3c_006C35F0(); virtual void vfn_0x40_006C35F0(); virtual void vfn_0x44_006C35F0(); virtual void vfn_0x48_006C35F0(); virtual void vfn_0x4c_006C35F0(); virtual void vfn_0x50_006C35F0();
-	virtual void vfn_0x54_006C35F0(); virtual void vfn_0x58_006C35F0(); virtual void vfn_0x5c_006C35F0(); virtual void vfn_0x60_006C35F0(); virtual void vfn_0x64_006C35F0(); virtual void vfn_0x68_006C35F0();
-	virtual void vfn_0x6c_006C35F0(); virtual void vfn_0x70_006C35F0(); virtual void vfn_0x74_006C35F0(); virtual void vfn_0x78_006C35F0(); virtual void vfn_0x7c_006C35F0(); virtual void vfn_0x80_006C35F0();
-	virtual void vfn_0x84_006C35F0(); virtual void vfn_0x88_006C35F0(); virtual void vfn_0x8c_006C35F0(); virtual void vfn_0x90_006C35F0(); virtual void vfn_0x94_006C35F0(); virtual void vfn_0x98_006C35F0();
-	virtual void vfn_0x9c_006C35F0(); virtual void vfn_0xa0_006C35F0(); virtual void vfn_0xa4_006C35F0(); virtual void vfn_0xa8_006C35F0(); virtual void vfn_0xac_006C35F0();
-	virtual void vfn_0xb0_006C35F0(bool value);
-	virtual void vfn_0xb4_006C35F0(); virtual void vfn_0xb8_006C35F0(); virtual void vfn_0xbc_006C35F0(); virtual void vfn_0xc0_006C35F0(); virtual void vfn_0xc4_006C35F0(); virtual void vfn_0xc8_006C35F0();
-	virtual void vfn_0xcc_006C35F0(); virtual void vfn_0xd0_006C35F0(); virtual void vfn_0xd4_006C35F0(); virtual void vfn_0xd8_006C35F0(); virtual void vfn_0xdc_006C35F0(); virtual void vfn_0xe0_006C35F0();
-	virtual void vfn_0xe4_006C35F0(); virtual void vfn_0xe8_006C35F0(); virtual void vfn_0xec_006C35F0(); virtual void vfn_0xf0_006C35F0(); virtual void vfn_0xf4_006C35F0(); virtual void vfn_0xf8_006C35F0();
-	virtual void vfn_0xfc_006C35F0(); virtual void vfn_0x100_006C35F0(); virtual void vfn_0x104_006C35F0(); virtual void vfn_0x108_006C35F0();
-	virtual void SetHasPower_006C35F0(bool historical);
-	virtual void vfn_0x110_006C35F0();
-	virtual void vfn_0x114_006C35F0(bool value);
 };
 
 cIGZIStream *ReadBool_006C35F0(cIGZIStream *stream, bool *value);	// 0x5D9FA0
@@ -68,7 +49,7 @@ typedef std::map<unsigned long, uint16_t> CapacityMap_006C35F0;
 // the game's resize() takes only the count (0x6C3560)
 struct CapacityMapVector_006C35F0 : std::vector<CapacityMap_006C35F0> { void resize(uint32_t count); };
 
-class cSC4Lot_006C35F0 : public cISC4Lot_006C35F0, public cIGZSerializable_006C35F0
+class cSC4Lot_006C35F0 : public cISC4Lot, public cIGZSerializable_006C35F0
 {
 public:
 	virtual char Read(cIGZIStream *stream);
@@ -107,7 +88,7 @@ char cSC4Lot_006C35F0::Read(cIGZIStream *stream)
 {
 	uint16_t version;
 	loaded = true;
-	stream->GetUint16(version);
+	stream->GetUint16(reinterpret_cast<unsigned short &>(version));
 	if (version > 8)
 		return false;
 	stream->GetUint32(field_0x30);
@@ -127,10 +108,10 @@ char cSC4Lot_006C35F0::Read(cIGZIStream *stream)
 	else
 	{
 		uint8_t *corner = bounds;	// kept in ebx over the four calls
-		stream->GetUint8(corner[0]);
-		stream->GetUint8(corner[1]);
-		stream->GetUint8(corner[2]);
-		stream->GetUint8(corner[3]);
+		stream->GetUint8(*corner);
+		stream->GetUint8(*(corner + 1));
+		stream->GetUint8(*(corner + 2));
+		stream->GetUint8(*(corner + 3));
 	}
 	if (version < 6)
 	{
@@ -182,7 +163,7 @@ char cSC4Lot_006C35F0::Read(cIGZIStream *stream)
 	{
 		bool value;
 		ReadBool_006C35F0(stream, &value);
-		vfn_0x114_006C35F0(value);
+		SetVerticesAreLocked(value);
 	}
 	stream->GetUint32(field_0x38);
 	stream->GetUint32(field_0x3c);
@@ -192,9 +173,9 @@ char cSC4Lot_006C35F0::Read(cIGZIStream *stream)
 		ReadBool_006C35F0(stream, &value);
 		SetFlag8_006C35F0(value);
 		ReadBool_006C35F0(stream, &value);
-		SetHasPower_006C35F0(value);
+		SetHasPower(value);
 		ReadBool_006C35F0(stream, &value);
-		vfn_0xb0_006C35F0(value);
+		SetHistorical(value);
 	}
 	stream->GetUint8(field_0x83);
 	ReadGZSerializable_006C35F0(stream, 0x6a233069, &building, 0);
@@ -211,8 +192,8 @@ char cSC4Lot_006C35F0::Read(cIGZIStream *stream)
 		{
 			unsigned long key;
 			uint16_t value;
-			stream->GetUint32((uint32_t &)key);
-			stream->GetUint16(value);
+			stream->GetUint32(*((uint32_t *)&key));
+			stream->GetUint16(reinterpret_cast<unsigned short &>(value));
 			capacities[i][key] = value;
 		}
 	}
@@ -222,8 +203,8 @@ char cSC4Lot_006C35F0::Read(cIGZIStream *stream)
 	{
 		unsigned long key;
 		uint16_t value;
-		stream->GetUint32((uint32_t &)key);
-		stream->GetUint16(value);
+		stream->GetUint32(*((uint32_t *)&key));
+		stream->GetUint16(reinterpret_cast<unsigned short &>(value));
 		jobs[key] = value;
 	}
 	stream->GetFloat32(field_0x6c);

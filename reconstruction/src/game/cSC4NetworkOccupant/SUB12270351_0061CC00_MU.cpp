@@ -3,6 +3,8 @@
 // constructor 0x0061BDD0; member, material and helper names, and SetComplexPieceOrigin_0061CC00, are inferred from their use here.
 #include <vector>
 #include "cIGZIStream.h"
+#include "cIGZSerializable.h"
+#include "cISC4NetworkOccupant.h"
 
 // The game's resize takes the fill value by reference (0x0061CAF0, two arguments, pointer to the value).
 template <class T> class cGameVector_0061CC00 : public std::vector<T>
@@ -43,94 +45,8 @@ void ReadTransform_005DA710_0061CC00(cIGZIStream &stream, cS3DTransform_0061CC00
 uint32_t ConvertNetworkFlags_006191A0_0061CC00(uint32_t flags);
 bool ReadObject_005D9820_0061CC00(cIGZIStream &stream, uint32_t riid, void **object);
 
-class cISC4NetworkOccupant_0061CC00
-{
-public:
-	virtual void vfn_0x00_0061CC00();
-	virtual void vfn_0x04_0061CC00();
-	virtual void vfn_0x08_0061CC00();
-	virtual void vfn_0x0c_0061CC00();
-	virtual void vfn_0x10_0061CC00();
-	virtual void vfn_0x14_0061CC00();
-	virtual void vfn_0x18_0061CC00();
-	virtual void SetRetrofitFlag_0061CC00(bool retrofit);	// 0x1c
-	virtual void vfn_0x20_0061CC00();
-	virtual void vfn_0x24_0061CC00();
-	virtual void vfn_0x28_0061CC00();
-	virtual void vfn_0x2c_0061CC00();
-	virtual void vfn_0x30_0061CC00();
-	virtual void vfn_0x34_0061CC00();
-	virtual void vfn_0x38_0061CC00();
-	virtual void vfn_0x3c_0061CC00();
-	virtual void vfn_0x40_0061CC00();
-	virtual void vfn_0x44_0061CC00();
-	virtual void vfn_0x48_0061CC00();
-	virtual void vfn_0x4c_0061CC00();
-	virtual void vfn_0x50_0061CC00();
-	virtual void vfn_0x54_0061CC00();
-	virtual void vfn_0x58_0061CC00();
-	virtual void vfn_0x5c_0061CC00();
-	virtual void vfn_0x60_0061CC00();
-	virtual void vfn_0x64_0061CC00();
-	virtual void vfn_0x68_0061CC00();
-	virtual void vfn_0x6c_0061CC00();
-	virtual void vfn_0x70_0061CC00();
-	virtual void vfn_0x74_0061CC00();
-	virtual void vfn_0x78_0061CC00();
-	virtual void vfn_0x7c_0061CC00();
-	virtual void vfn_0x80_0061CC00();
-	virtual void vfn_0x84_0061CC00();
-	virtual void vfn_0x88_0061CC00();
-	virtual void vfn_0x8c_0061CC00();
-	virtual void vfn_0x90_0061CC00();
-	virtual void vfn_0x94_0061CC00();
-	virtual void vfn_0x98_0061CC00();
-	virtual void vfn_0x9c_0061CC00();
-	virtual void vfn_0xa0_0061CC00();
-	virtual void vfn_0xa4_0061CC00();
-	virtual void vfn_0xa8_0061CC00();
-	virtual void vfn_0xac_0061CC00();
-	virtual void vfn_0xb0_0061CC00();
-	virtual void vfn_0xb4_0061CC00();
-	virtual void vfn_0xb8_0061CC00();
-	virtual void vfn_0xbc_0061CC00();
-	virtual void vfn_0xc0_0061CC00();
-	virtual void vfn_0xc4_0061CC00();
-	virtual void vfn_0xc8_0061CC00();
-	virtual void vfn_0xcc_0061CC00();
-	virtual void vfn_0xd0_0061CC00();
-	virtual void vfn_0xd4_0061CC00();
-	virtual void vfn_0xd8_0061CC00();
-	virtual void vfn_0xdc_0061CC00();
-	virtual void vfn_0xe0_0061CC00();
-	virtual void vfn_0xe4_0061CC00();
-	virtual void vfn_0xe8_0061CC00();
-	virtual void vfn_0xec_0061CC00();
-	virtual void vfn_0xf0_0061CC00();
-	virtual void vfn_0xf4_0061CC00();
-	virtual void vfn_0xf8_0061CC00();
-	virtual void vfn_0xfc_0061CC00();
-	virtual void vfn_0x100_0061CC00();
-	virtual void vfn_0x104_0061CC00();
-	virtual void vfn_0x108_0061CC00();
-	virtual void vfn_0x10c_0061CC00();
-	virtual void vfn_0x110_0061CC00();
-	virtual void vfn_0x114_0061CC00();
-	virtual void vfn_0x118_0061CC00();
-	virtual void vfn_0x11c_0061CC00();
-	virtual void SetComplexPieceOrigin_0061CC00(int x, int z);	// 0x120
-};
 class cISC4Occupant_0061CC00 { public: virtual void vfn_0x00_occupant_0061CC00(); };
-class cIGZSerializable_0061CC00
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Write(void *stream);
-	virtual bool Read(cIGZIStream &stream);
-};
-class cSC4Occupant_0061CC00 : public cISC4Occupant_0061CC00, public cIGZSerializable_0061CC00
+class cSC4Occupant_0061CC00 : public cISC4Occupant_0061CC00, public cIGZSerializable
 {
 public:
 	virtual bool Read(cIGZIStream &stream);	// 0x005E8D60
@@ -177,7 +93,7 @@ inline int FloorToInt_0061CC00(float value)
 	return low;
 }
 
-class cSC4NetworkOccupant_0061CC00 : public cISC4NetworkOccupant_0061CC00, public cSC4Occupant_0061CC00, public cS3DModelInstanceBasic_0061CC00
+class cSC4NetworkOccupant_0061CC00 : public cISC4NetworkOccupant, public cSC4Occupant_0061CC00, public cS3DModelInstanceBasic_0061CC00
 {
 public:
 	virtual bool Read(cIGZIStream &stream);
@@ -272,10 +188,10 @@ bool cSC4NetworkOccupant_0061CC00::Read(cIGZIStream &stream)
 				stream.GetFloat32(offsetZ);
 				int x = FloorToInt_0061CC00(((mVertices[2].x + mVertices[0].x) * 0.5f + offsetX) * 0.0625f);
 				int z = FloorToInt_0061CC00(((mVertices[2].z + mVertices[0].z) * 0.5f + offsetZ) * 0.0625f);
-				SetComplexPieceOrigin_0061CC00(x, z);
+				SetComplexPieceOrigin(x, z);
 			}
 			if (version < 8)
-				SetRetrofitFlag_0061CC00(true);
+				SetRetrofitFlag(true);
 		}
 		ReadObject_005D9820_0061CC00(stream, 0xa9667793, &mField_0x140);
 		stream.GetSint64(mField_0x170);
