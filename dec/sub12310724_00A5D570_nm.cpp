@@ -1,4 +1,5 @@
 // flags: icl
+// Origin: Gimex/codex, the EA image library that is linked into the game (S3TC/DXT encoder, names inferred).
 
 extern "C" double fabs(double);
 extern "C" double floor(double);
@@ -41,8 +42,8 @@ extern "C" double QuantizeEndPoints(int levels, int count, double (*points)[3], 
     int c, e, k, i, j, m;
 
     for (c = 0; c < 3; c++) {
-        double s = scale[c];
         int bits = channelBits_BBEB00[c];
+        double s = scale[c];
         int step = 1 << (8 - bits);
         int mask = 0x100 - step;
         for (k = 0; k < 2; k++) {
@@ -170,8 +171,8 @@ extern "C" double QuantizeEndPoints(int levels, int count, double (*points)[3], 
             double db = points[i][2] - blue[j];
             double d = (dr * dr + dg * dg + db * db) * weights[i];
             if (d < least) {
-                nearest = j;
                 least = d;
+                nearest = j;
             }
         }
         total += least;
@@ -181,4 +182,4 @@ extern "C" double QuantizeEndPoints(int levels, int count, double (*points)[3], 
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6
-// improves: 00A5D570
+// submitted: 68656c6c; model claude-opus-5-6
