@@ -10,6 +10,7 @@
 #include "cISC4FloraSimulator.h"
 #include "cISC4Occupant.h"
 #include "cRZCmdLine.h"
+#include "SC4Rect.h"
 
 uint32_t ParseUint32_006B2F70(const char *text);   // 0x90FE93
 
@@ -28,7 +29,6 @@ struct cIGZMessage2Standard_006B2F70
 	virtual uint32_t GetData3();      // +0x4c
 };
 struct cISC4Simulator_006B2F70 { virtual void vfn_0x00_006B2F70(); virtual void vfn_0x04_006B2F70(); virtual void vfn_0x08_006B2F70(); virtual void vfn_0x0c_006B2F70(); virtual void vfn_0x10_006B2F70(); virtual bool IsRunning(); };   // +0x14
-struct sCellRect_006B2F70 { int left, top, right, bottom; };
 struct cSC4StaticFloraData;
 extern std::vector<uint32_t> gFloraTypes_006B2F70;             // 0xB49044
 extern std::map<int, cSC4StaticFloraData *> gFloraInfo_006B2F70;        // 0xB49050
@@ -57,7 +57,7 @@ struct cSC4FloraSimulator_006B2F70 : cISC4FloraSimulator, cIGZMessageTarget2_006
 	bool DropSeed_006B2F70(uint32_t type, float x, float z);               // 0x6B0980
 	void DoDailySimulation_006B2F70();                                     // 0x6B16D0
 	void DoMonthlySimulation_006B2F70();                                   // 0x6B2CB0
-	void TerrainChanged_006B2F70(sCellRect_006B2F70 *cells);                        // 0x6B1AB0
+	void TerrainChanged_006B2F70(SC4Rect<int32_t> *cells);                        // 0x6B1AB0
 	void OccupantRemoved_006B2F70(cISC4Occupant *occupant, uint32_t a);    // 0x6B1190
 	void OccupantInserted_006B2F70(cISC4Occupant *occupant, uint32_t a);   // 0x6B04F0
 	void LoadFloraData_006B2F70();                                         // 0x6B0760
@@ -164,7 +164,7 @@ bool cSC4FloraSimulator_006B2F70::DoMessage(cIGZMessage2Standard_006B2F70 *messa
 		{
 			uint32_t cornerX = message->GetData1();
 			uint32_t cornerZ = message->GetData2();
-			sCellRect_006B2F70 cells;
+			SC4Rect<int32_t> cells;
 			cells.left = (int)(cornerX >> 16) - 1;
 			cells.top = (int)(cornerZ >> 16) - 1;
 			cells.right = (unsigned short)cornerX;

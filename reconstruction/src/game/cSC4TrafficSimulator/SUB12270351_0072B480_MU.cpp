@@ -1,16 +1,12 @@
 #include <vector>
 #include "cISC4City.h"
+#include "SC4Rect.h"
 
 struct sFloatRect_0072B480
 {
 	float left, top, right, bottom;
 	sFloatRect_0072B480() {}
 	sFloatRect_0072B480(const sFloatRect_0072B480 &o) : left(o.left), top(o.top), right(o.right), bottom(o.bottom) {}
-};
-struct sCellRect_0072B480
-{
-	int left, top, right, bottom;
-	void Offset(int x, int z) { left += x; top += z; right += x; bottom += z; }
 };
 // One object of a lot configuration (0x34 bytes).
 struct sLotObject_0072B480
@@ -50,7 +46,7 @@ struct cISC4NetworkManager_0072B480
 extern cISC4NetworkManager_0072B480 *gNetworkManager_0072B480;          // 0xB43CF0
 // 0x4BDFD0, body as in its integrated source (GM1780_004BDFD0_MU.cpp, not byte-verified here). Visible, as the original
 // caller keeps the edges of the rotated rectangle in registers and spill slots: cl knew that the callee does not keep the address.
-inline void RotateCellRect_0072B480(uint32_t rotation, int width, int depth, sCellRect_0072B480 *cells, sCellRect_0072B480 *out)
+inline void RotateCellRect_0072B480(uint32_t rotation, int width, int depth, SC4Rect<int32_t> *cells, SC4Rect<int32_t> *out)
 {
 	width = width - 1;
 	depth = depth - 1;
@@ -90,12 +86,12 @@ public:
 	cISC4City *city;                                  // +0x24
 	char pad_0x28[0xc];
 	cISC4OccupantManager_0072B480 *occupantManager;            // +0x34
-	int CheckPlacement(sCellRect_0072B480 lotCells, int rotation, cISC4LotConfiguration_0072B480 *lot);
+	int CheckPlacement(SC4Rect<int32_t> lotCells, int rotation, cISC4LotConfiguration_0072B480 *lot);
 };
 
 #pragma code_seg(".text$0072B480")
 // Returns 5 or 6 when an object of that kind would be blocked at the cells of the lot, 8 when the lot fits.
-int cSC4ZoneDeveloper_0072B480::CheckPlacement(sCellRect_0072B480 lotCells, int rotation, cISC4LotConfiguration_0072B480 *lot)
+int cSC4ZoneDeveloper_0072B480::CheckPlacement(SC4Rect<int32_t> lotCells, int rotation, cISC4LotConfiguration_0072B480 *lot)
 {
 	bool blocked5 = false;
 	bool blocked6 = false;
@@ -108,7 +104,7 @@ int cSC4ZoneDeveloper_0072B480::CheckPlacement(sCellRect_0072B480 lotCells, int 
 		{
 			uint32_t id = objects[i].ids.empty() ? 0 : objects[i].ids.front();
 			sFloatRect_0072B480 bounds = objects[i].bounds;
-			sCellRect_0072B480 source, cells;
+			SC4Rect<int32_t> source, cells;
 			city->PositionToCell(bounds.right + 8.0f, bounds.bottom + 8.0f, source.left, source.top);
 			city->PositionToCell(bounds.left + 8.0f, bounds.top + 8.0f, source.right, source.bottom);
 			--source.right;
@@ -128,7 +124,7 @@ int cSC4ZoneDeveloper_0072B480::CheckPlacement(sCellRect_0072B480 lotCells, int 
 			}
 			if (id == 1)
 			{
-				sCellRect_0072B480 front = cells;
+				SC4Rect<int32_t> front = cells;
 				switch ((objects[i].rotation + rotation + 2) % 4)
 				{
 				case 0:
@@ -164,7 +160,7 @@ int cSC4ZoneDeveloper_0072B480::CheckPlacement(sCellRect_0072B480 lotCells, int 
 		else if (objects[i].kind == 6)
 		{
 			sFloatRect_0072B480 bounds = objects[i].bounds;
-			sCellRect_0072B480 source, cells;
+			SC4Rect<int32_t> source, cells;
 			city->PositionToCell(bounds.right + 8.0f, bounds.bottom + 8.0f, source.left, source.top);
 			city->PositionToCell(bounds.left + 8.0f, bounds.top + 8.0f, source.right, source.bottom);
 			--source.right;

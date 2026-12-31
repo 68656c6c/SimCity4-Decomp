@@ -10,8 +10,8 @@
 #include "cISC4Occupant.h"
 #include "cISC4View3DWin.h"
 #include "cISC4ViewInputControl.h"
+#include "SC4Rect.h"
 
-struct cRect_006EFB70 { int left, top, right, bottom; };
 struct cPoint_006EFB70 { int x, z; };
 class cISCPropertyHolder;
 
@@ -30,7 +30,7 @@ public:
 	virtual void vfn_0x30_006EFB70();
 	virtual void vfn_0x34_006EFB70();
 	virtual uint32_t GetData2();   // 0x38
-	virtual const cRect_006EFB70 *GetVoid2();   // 0x3c
+	virtual const SC4Rect<int32_t> *GetVoid2();   // 0x3c
 	virtual void vfn_0x40_006EFB70();
 	virtual void vfn_0x44_006EFB70();
 	virtual void vfn_0x48_006EFB70();
@@ -97,7 +97,7 @@ public:
 	virtual void vfn_0x2c_006EFB70();
 	virtual void vfn_0x30_006EFB70();
 	virtual void vfn_0x34_006EFB70();
-	virtual bool GetBoundingRect(cRect_006EFB70 *bounds);   // 0x38
+	virtual bool GetBoundingRect(SC4Rect<int32_t> *bounds);   // 0x38
 	virtual void vfn_0x3c_006EFB70();
 	virtual void vfn_0x40_006EFB70();
 	virtual void vfn_0x44_006EFB70();
@@ -178,7 +178,7 @@ public:
 	virtual void vfn_0x1c_006EFB70();
 	virtual void vfn_0x20_006EFB70();
 	virtual void vfn_0x24_006EFB70();
-	virtual void SetArea(cRect_006EFB70 area, int value);   // 0x28
+	virtual void SetArea(SC4Rect<int32_t> area, int value);   // 0x28
 };
 class cISC4DataViewManager_006EFB70 : public cIGZUnknown
 {
@@ -336,7 +336,7 @@ bool cSC4PowerSimulator_006EFB70::DoMessage(cIGZMessage2Standard_006EFB70 *messa
 	}
 	case 0x07699455:
 	{
-		const cRect_006EFB70 *area = message->GetVoid2();
+		const SC4Rect<int32_t> *area = message->GetVoid2();
 		cISC4DataView_006EFB70 *view = GetDataViewManager_006EFB70()->GetDataView(5, 0);
 		view->AddRef();
 		view->Begin();
@@ -408,7 +408,7 @@ bool cSC4PowerSimulator_006EFB70::DoMessage(cIGZMessage2Standard_006EFB70 *messa
 			{
 				if (lot->GetState() == 1)
 				{
-					cRect_006EFB70 bounds;
+					SC4Rect<int32_t> bounds;
 					lot->GetBoundingRect(&bounds);
 					int x = (bounds.left + bounds.right) / 2;
 					int z = (bounds.top + bounds.bottom) / 2;

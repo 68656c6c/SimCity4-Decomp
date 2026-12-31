@@ -14,6 +14,7 @@
 #include "cISC4LotManager.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4NeighborConnection.h"
+#include "SC4Rect.h"
 
 struct tLotCursor_0071E7E0;
 class cRefCounted_0071E7E0
@@ -167,21 +168,13 @@ private:
 	char pad_0x04[0x305c - 4];
 };
 
-struct cCellRect_0071E7E0
-{
-	int left, top, right, bottom;
-	cCellRect_0071E7E0() {}
-	cCellRect_0071E7E0(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
-	void Set(int l, int t, int r, int b) { left = l; top = t; right = r; bottom = b; }
-};
 struct tCellIterator_0071E7E0                                // 0x20 bytes, see 0x0071A0C0
 {
 	char state;                                     // 0 = new, 1 = running, 2 = finished
 	char field_0x01_0071E7E0;
 	int x, z;
 	int step;
-	cCellRect_0071E7E0 area;                                 // +0x10
+	SC4Rect<int32_t> area;                                 // +0x10
 	tCellIterator_0071E7E0() : state(0), field_0x01_0071E7E0(0), x(0), z(0), step(1), area(0x80000000, 0x80000000, 0x7fffffff, 0x7fffffff) {}
 	tCellIterator_0071E7E0(int step_) : step(step_), area(0x80000000, 0x80000000, 0x7fffffff, 0x7fffffff) { Restart(0, 0); }
 	void Restart(int startX, int startZ)
@@ -192,7 +185,7 @@ struct tCellIterator_0071E7E0                                // 0x20 bytes, see 
 		if (!area.Contains(startX, startZ))
 			state = 2;
 	}
-	void SetArea(const cCellRect_0071E7E0 &newArea)
+	void SetArea(const SC4Rect<int32_t> &newArea)
 	{
 		area = newArea;
 		if (area.right < area.left)
@@ -288,7 +281,7 @@ private:
 	cISC4SimGrid_0071E7E0 *mGrid_0x170;
 	cISC4SimGrid_0071E7E0 *mLoadGrid;
 	char pad_0x178[0x18c - 0x178];
-	cCellRect_0071E7E0 mBounds;                              // +0x18c
+	SC4Rect<int32_t> mBounds;                              // +0x18c
 	char pad_0x19c[0x1c0 - 0x19c];
 	int mTotals[3], mOldTotals[3], mNewTotals[3];   // +0x1c0
 	char pad_0x1e4[0x6fc - 0x1e4];
@@ -483,7 +476,7 @@ bool cSC4TrafficSimulator_0071E7E0::Init()
 		if (!mCellIterator)
 		{
 			mCellIterator = new tCellIterator_0071E7E0(1);
-			mCellIterator->SetArea(cCellRect_0071E7E0(0, 0, mLastX, mLastZ));
+			mCellIterator->SetArea(SC4Rect<int32_t>(0, 0, mLastX, mLastZ));
 			field_0x814 = 0;
 			field_0x81c = false;
 		}
@@ -501,7 +494,7 @@ bool cSC4TrafficSimulator_0071E7E0::Init()
 		if (!mBorderIterator)
 		{
 			mBorderIterator = new tCellIterator_0071E7E0;
-			cCellRect_0071E7E0 area = mBounds;               // one cell more on every side; changed in this order at 0x71F5C9
+			SC4Rect<int32_t> area = mBounds;               // one cell more on every side; changed in this order at 0x71F5C9
 			area.left--;
 			area.right++;
 			area.top--;

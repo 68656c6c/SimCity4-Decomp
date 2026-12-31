@@ -4,6 +4,7 @@
 #include <vector>
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
+#include "SC4Rect.h"
 
 struct cDeadline_0070FEF0 { __int64 ticks; };
 __int64 ReadTimeStamp_0070FEF0();
@@ -60,11 +61,6 @@ private:
 	cTimeSlice_0070FEF0 *slice;
 };
 
-struct cSC4Rect_0070FEF0
-{
-	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
-	int left, top, right, bottom;
-};
 
 extern cISC4LotManager *gLotManager_0070FEF0;                // 0xB43D08
 
@@ -105,7 +101,7 @@ private:
 	char pad_0x000[0x44];
 	cSC4SimGridUint8_0070FEF0 *lotGrid;                      // +0x044
 	char pad_0x048[0x18c - 0x48];
-	cSC4Rect_0070FEF0 cityRect;                              // +0x18c
+	SC4Rect<int32_t> cityRect;                              // +0x18c
 	char pad_0x19c[0x904 - 0x19c];
 	cLotCursor_0070FEF0 *lotCursor;                          // +0x904
 	char pad_0x908[4];
@@ -187,8 +183,8 @@ bool cSC4TrafficSimulator_0070FEF0::SpreadLotValues(const cDeadline_0070FEF0 &li
 					directions &= ~(1 << direction);
 				}
 			}
-			cSC4Rect_0070FEF0 bounds;
-			lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
+			SC4Rect<int32_t> bounds;
+			lot->GetBoundingRect(bounds);
 			for (x = bounds.left; x <= bounds.right; x++)
 			{
 				for (z = bounds.top; z <= bounds.bottom; z++)

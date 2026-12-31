@@ -1,21 +1,17 @@
 #include <vector>
 #include "gzcom.h"
+#include "SC4Rect.h"
 
 typedef std::vector<std::vector<uint8_t> > ByteGrid_006F6A70;
 typedef std::vector<std::vector<int16_t> > ShortGrid_006F6A70;
 
-struct sCellRect_006F6A70
-{
-	int x0, z0, x1, z1;
-	int GetWidth() const { return x1 - x0 + 1; }
-};
 
 // Visits the cells of a rectangle in random order.
 struct cRandomCellIterator_006F6A70
 {
 	uint8_t state;
 	bool isStepped;
-	sCellRect_006F6A70 rect;               // +0x04
+	SC4Rect<int32_t> rect;               // +0x04
 	int cellCount;                // +0x14
 	std::vector<uint16_t> cells;  // +0x18
 	int index, current, step;     // +0x24
@@ -44,8 +40,8 @@ struct cRandomCellIterator_006F6A70
 		else if (++index <= cellCount)
 		{
 			current = (step + current) % cellCount;
-			*x = current % rect.GetWidth() + rect.x0;
-			*z = current / rect.GetWidth() + rect.z0;
+			*x = current % rect.Width() + rect.left;
+			*z = current / rect.Width() + rect.top;
 			if (index == cellCount)
 				state = 2;
 			return true;

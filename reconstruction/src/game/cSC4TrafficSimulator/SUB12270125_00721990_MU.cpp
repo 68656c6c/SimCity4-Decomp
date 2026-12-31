@@ -1,4 +1,5 @@
 // cSC4TrafficSimulator_00721990::Read: reads the whole state of the traffic simulator from a savegame.
+#include "SC4Rect.h"
 #include <map>
 #include <list>
 #include <vector>
@@ -57,12 +58,6 @@ public:
 			insert(end(), count - size(), value);
 	}
 };
-struct cCellRect_00721990
-{
-	int left, top, right, bottom;
-	cCellRect_00721990() : left((int)0x80000000), top((int)0x80000000), right(0x7fffffff), bottom(0x7fffffff) {}
-	bool Contains(int x, int z) const { return left <= x && top <= z && right >= x && bottom >= z; }
-};
 struct tCellCursorState_00721990
 {
 	uint8_t flags;
@@ -71,15 +66,15 @@ struct tCellCursorState_00721990
 struct tCellIterator_00721990 : public tCellCursorState_00721990   // 0x20 bytes
 {
 	int step;
-	cCellRect_00721990 bounds;
-	tCellIterator_00721990() : step(1) { x = 0; z = 0; flags = 0; if (!bounds.Contains(0, 0)) flags = 2; }
+	SC4Rect<int32_t> bounds;
+	tCellIterator_00721990() : step(1), bounds((int)0x80000000, (int)0x80000000, 0x7fffffff, 0x7fffffff) { x = 0; z = 0; flags = 0; if (!bounds.Contains(0, 0)) flags = 2; }
 };
 struct tLotCursor_00721990   // 0x20 bytes
 {
 	uint8_t field_0x00, field_0x01;
 	int x, z, step;
-	cCellRect_00721990 bounds;
-	tLotCursor_00721990() : field_0x00(0), field_0x01(0), x(0), z(0), step(1) {}
+	SC4Rect<int32_t> bounds;
+	tLotCursor_00721990() : field_0x00(0), field_0x01(0), x(0), z(0), step(1), bounds((int)0x80000000, (int)0x80000000, 0x7fffffff, 0x7fffffff) {}
 };
 void ReadCellIterator_00721990(cIGZIStream_00721990 *stream, tCellIterator_00721990 *iterator);                // 0x005DA410
 void ReadLotCursor_00721990(cIGZIStream_00721990 *stream, tLotCursor_00721990 *cursor);                        // 0x005DA320
@@ -276,7 +271,7 @@ private:
 	float field_0x864;
 	uint8_t field_0x868;
 	bool field_0x869;
-	cCellRect_00721990 field_0x86c;
+	SC4Rect<int32_t> field_0x86c;
 	uint32_t field_0x87c;
 	bool field_0x880;
 	char pad_0x881[0x894 - 0x881];
@@ -597,7 +592,7 @@ bool cSC4TrafficSimulator_00721990::Read(cIGZIStream_00721990 *stream)
 	}
 	stream->GetUint8(field_0x868);
 	stream->GetUint32(field_0x850);
-	cCellRect_00721990 &area = field_0x86c;
+	SC4Rect<int32_t> &area = field_0x86c;
 	stream->GetSint32(area.left);
 	stream->GetSint32(area.top);
 	stream->GetSint32(area.right);

@@ -7,11 +7,11 @@
 #include "cS3DVector3.h"
 #include "cIGZCOM.h"
 #include "gzcom.h"
+#include "SC4Rect.h"
 
 struct cISC4BuildingDevelopmentSimulator_0069CA80 { enum DeveloperType_0069CA80 { kDeveloperNone }; };
 typedef cISC4BuildingDevelopmentSimulator_0069CA80::DeveloperType_0069CA80 DeveloperType_0069CA80;
 
-struct sCellRect_0069CA80 { int left, top, right, bottom; };
 struct cISC4Building_0069CA80
 {
 	virtual void vfn_0x00_0069CA80(); virtual void vfn_0x04_0069CA80(); virtual void vfn_0x08_0069CA80(); virtual void vfn_0x0c_0069CA80(); virtual void vfn_0x10_0069CA80(); virtual void vfn_0x14_0069CA80(); virtual void vfn_0x18_0069CA80(); virtual void vfn_0x1c_0069CA80(); virtual void vfn_0x20_0069CA80(); virtual void vfn_0x24_0069CA80(); virtual void vfn_0x28_0069CA80();
@@ -32,7 +32,7 @@ struct cISC4BuildingOccupant_0069CA80
 	virtual void vfn_0x00_0069CA80(); virtual void vfn_0x04_0069CA80(); virtual void vfn_0x08_0069CA80(); virtual void vfn_0x0c_0069CA80(); virtual void vfn_0x10_0069CA80(); virtual void vfn_0x14_0069CA80(); virtual void vfn_0x18_0069CA80(); virtual void vfn_0x1c_0069CA80(); virtual void vfn_0x20_0069CA80();
 	virtual cISC4Building_0069CA80 *GetBuilding();           // +0x24
 	virtual void vfn_0x28_0069CA80(); virtual void vfn_0x2c_0069CA80(); virtual void vfn_0x30_0069CA80(); virtual void vfn_0x34_0069CA80();
-	virtual void GetCellRect(sCellRect_0069CA80 *out);       // +0x38
+	virtual void GetCellRect(SC4Rect<int32_t> *out);       // +0x38
 	virtual void vfn_0x3c_0069CA80(); virtual void vfn_0x40_0069CA80(); virtual void vfn_0x44_0069CA80(); virtual void vfn_0x48_0069CA80(); virtual void vfn_0x4c_0069CA80(); virtual void vfn_0x50_0069CA80(); virtual void vfn_0x54_0069CA80(); virtual void vfn_0x58_0069CA80(); virtual void vfn_0x5c_0069CA80(); virtual void vfn_0x60_0069CA80(); virtual void vfn_0x64_0069CA80(); virtual void vfn_0x68_0069CA80(); virtual void vfn_0x6c_0069CA80(); virtual void vfn_0x70_0069CA80(); virtual void vfn_0x74_0069CA80(); virtual void vfn_0x78_0069CA80(); virtual void vfn_0x7c_0069CA80(); virtual void vfn_0x80_0069CA80(); virtual void vfn_0x84_0069CA80(); virtual void vfn_0x88_0069CA80(); virtual void vfn_0x8c_0069CA80(); virtual void vfn_0x90_0069CA80(); virtual void vfn_0x94_0069CA80(); virtual void vfn_0x98_0069CA80(); virtual void vfn_0x9c_0069CA80(); virtual void vfn_0xa0_0069CA80(); virtual void vfn_0xa4_0069CA80(); virtual void vfn_0xa8_0069CA80(); virtual void vfn_0xac_0069CA80(); virtual void vfn_0xb0_0069CA80(); virtual void vfn_0xb4_0069CA80();
 	virtual uint32_t GetBuildingType(int index);    // +0xb8
 	virtual void vfn_0xbc_0069CA80();
@@ -108,7 +108,7 @@ struct cSC4BuildingDevelopmentSimulator_0069CA80
 void cSC4BuildingDevelopmentSimulator_0069CA80::DoBuildingChanged(cISC4BuildingOccupant_0069CA80 *occupant, DeveloperType_0069CA80 type, bool added)
 {
 	sBuildingRecord_0069CA80 &record = gBuildingRecords_0069CA80[occupant->GetBuildingType(0)];
-	sCellRect_0069CA80 rect;
+	SC4Rect<int32_t> rect;
 	occupant->GetCellRect(&rect);
 	uint8_t cellValue;
 	if (added)

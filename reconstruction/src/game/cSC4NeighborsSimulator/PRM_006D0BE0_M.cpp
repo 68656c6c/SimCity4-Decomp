@@ -8,6 +8,7 @@
 #include "cISTETerrain.h"
 #include "cISC4NeighborConnection.h"
 #include "cISC4City.h"
+#include "SC4Rect.h"
 
 // List allocator on the game's allocator service.
 cIGZFramework *RZGetFramework();
@@ -50,7 +51,6 @@ public:
 };
 template <class T, class U, cIGZAllocatorService_006D42B0 *&service> inline bool operator==(const ServiceAllocator_006D42B0<T, service> &, const ServiceAllocator_006D42B0<U, service> &) { return true; }
 template <class T, class U, cIGZAllocatorService_006D42B0 *&service> inline bool operator!=(const ServiceAllocator_006D42B0<T, service> &, const ServiceAllocator_006D42B0<U, service> &) { return false; }
-struct SC4CellRect { int left, top, right, bottom; };
 class cISC4LotOccupant_006D42B0 : public cIGZUnknown {
 public:
     virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0(); virtual void vfn_0x20_006D42B0(); virtual void vfn_0x24_006D42B0(); virtual void vfn_0x28_006D42B0(); virtual void vfn_0x2C_006D42B0(); virtual void vfn_0x30_006D42B0();
@@ -85,7 +85,7 @@ typedef std::list<cRZAutoRefCount<cISC4RegionalCity_006D42B0>, ServiceAllocator_
 class cISC4PropManager_006D42B0 {
 public:
     virtual void vfn_0x00_006D42B0(); virtual void vfn_0x04_006D42B0(); virtual void vfn_0x08_006D42B0(); virtual void vfn_0x0C_006D42B0(); virtual void vfn_0x10_006D42B0(); virtual void vfn_0x14_006D42B0(); virtual void vfn_0x18_006D42B0(); virtual void vfn_0x1C_006D42B0(); virtual void vfn_0x20_006D42B0(); virtual void vfn_0x24_006D42B0(); virtual void vfn_0x28_006D42B0(); virtual void vfn_0x2C_006D42B0(); virtual void vfn_0x30_006D42B0(); virtual void vfn_0x34_006D42B0(); virtual void vfn_0x38_006D42B0(); virtual void vfn_0x3C_006D42B0(); virtual void vfn_0x40_006D42B0(); virtual void vfn_0x44_006D42B0();
-    virtual void GetCityProps(OccupantList &occupants, const SC4CellRect *cells);   // +0x48
+    virtual void GetCityProps(OccupantList &occupants, const SC4Rect<int32_t> *cells);   // +0x48
 };
 class cISC4OccupantManager_006D42B0 {
 public:
@@ -115,7 +115,7 @@ public:
 class cSC4NeighborsSimulator : public cISC4NeighborsSimulator_006D42B0, public cIGZMessageTarget2_006D42B0 {
 public:
     virtual bool DoMessage(cIGZMessage2Standard *message);
-    void DoTerrainChanged(const SC4CellRect *cells);   // 006D0BE0
+    void DoTerrainChanged(const SC4Rect<int32_t> *cells);   // 006D0BE0
     // codegen-only: __forceinline; the original expands this body here with its own this pointer (inferred helper)
     __forceinline void SendDealsToCities()
     {
@@ -151,7 +151,7 @@ public:
 };
 #pragma code_seg(".text$006D0BE0")
 // Moves the props of the neighbor connections in the changed cells to the new terrain height.
-void cSC4NeighborsSimulator::DoTerrainChanged(const SC4CellRect *cells)
+void cSC4NeighborsSimulator::DoTerrainChanged(const SC4Rect<int32_t> *cells)
 {
     int lastX = city->CellCountX() - 1;
     int lastZ = city->CellCountZ() - 1;
@@ -177,7 +177,7 @@ void cSC4NeighborsSimulator::DoTerrainChanged(const SC4CellRect *cells)
             if (type == 3 || type == 7 || type == 11)
                 position.y += 15.5f;
             OccupantList occupants;
-            SC4CellRect cell;
+            SC4Rect<int32_t> cell;
             cell.left = x;
             cell.top = z;
             cell.right = x;
@@ -208,7 +208,7 @@ bool cSC4NeighborsSimulator::DoMessage(cIGZMessage2Standard *message)
         {
             unsigned int columns = message->GetData1();   // first and last vertex, packed
             unsigned int rows = message->GetData2();
-            SC4CellRect cells;
+            SC4Rect<int32_t> cells;
             cells.left = static_cast<int>(columns >> 16) - 1;
             cells.top = static_cast<int>(rows >> 16) - 1;
             cells.right = static_cast<unsigned short>(columns);

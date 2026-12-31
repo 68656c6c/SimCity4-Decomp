@@ -9,17 +9,9 @@
 #include "cISC4LotManager.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
+#include "SC4Rect.h"
 
 struct cISCPropertyHolder;
-struct tCellRect_006ECC50
-{
-	int left, top, right, bottom;
-	void SetCell(int x, int z)
-	{
-		right = left = x;
-		bottom = top = z;
-	}
-};
 struct cS3DBoundingBox_006ECC50
 {
 	cS3DVector3 minimum, maximum;
@@ -114,8 +106,8 @@ struct cSC4PowerSimulator_006ECC50
 	int powerSourceCountByType[22];                   // +0x2e0
 	bool dirty;                                       // +0x338
 
-	void ExpandRectToIncludeNeighborhood(tCellRect_006ECC50 &cells) const;               // 0x6EAE20
-	void MarkCells_006ECC50(const tCellRect_006ECC50 *cells);           // 0x6EAFD0
+	void ExpandRectToIncludeNeighborhood(SC4Rect<int32_t> &cells) const;               // 0x6EAE20
+	void MarkCells_006ECC50(const SC4Rect<int32_t> *cells);           // 0x6EAFD0
 	void DoOccupantInserted(cISC4Occupant *occupant);
 };
 #pragma pack(pop)
@@ -126,7 +118,7 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 	if (!enabled)
 		return;
 	uint32_t type = occupant->GetType();
-	tCellRect_006ECC50 cells;
+	SC4Rect<int32_t> cells;
 	if (type == 0x2890d4de)
 	{
 		cIPowerLineOccupant_006ECC50 *line;
@@ -136,7 +128,8 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 			{
 				int x, z;
 				line->GetCell(&x, &z);
-				cells.SetCell(x, z);
+				cells.right = cells.left = x;
+				cells.bottom = cells.top = z;
 				ExpandRectToIncludeNeighborhood(cells);
 				MarkCells_006ECC50(&cells);
 				powerLines.push_back(line);
@@ -160,7 +153,8 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 			{
 				int x, z;
 				pole->GetCell(&x, &z);
-				cells.SetCell(x, z);
+				cells.right = cells.left = x;
+				cells.bottom = cells.top = z;
 				ExpandRectToIncludeNeighborhood(cells);
 				MarkCells_006ECC50(&cells);
 				dirty = true;
@@ -177,7 +171,8 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 			{
 				int x, z;
 				network->GetOccupiedCell(reinterpret_cast<uint32_t &>(x), reinterpret_cast<uint32_t &>(z));
-				cells.SetCell(x, z);
+				cells.right = cells.left = x;
+				cells.bottom = cells.top = z;
 				MarkCells_006ECC50(&cells);
 				dirty = true;
 			}
@@ -193,7 +188,7 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 		float centerX = (box.minimum.x + box.maximum.x) * 0.5f;
 		int x = (int)(centerX / terrain->GetCellSizeX());
 		int z = (int)(centerZ / terrain->GetCellSizeZ());
-		occupant->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(cells));
+		occupant->GetBoundingCityCells(cells);
 		ExpandRectToIncludeNeighborhood(cells);
 		MarkCells_006ECC50(&cells);
 

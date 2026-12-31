@@ -1,6 +1,8 @@
 // cSC4TrafficSimulator_00717EC0: depth-first walk over the connected networks of one
 // travel type. Each visited side of a cell is stamped with the current walk id;
 // the id is advanced when anything was stamped.
+#include "gzcom.h"
+#include "SC4Rect.h"
 #include <deque>
 #include <vector>
 
@@ -50,10 +52,6 @@ struct LinkIterator_00717EC0 {
 };
 struct LinkMap_00717EC0 { LinkIterator_00717EC0 find(const unsigned short& key); };   // 0x60D170
 
-struct CellRect_00717EC0 {
-  int minX; int minZ; int maxX; int maxZ;
-  bool Contains(int x, int z) const { return x >= minX && z >= minZ && x <= maxX && z <= maxZ; }
-};
 
 extern int gTypeBit_00717EC0[];        // 0xAB3244
 extern int gDirX_00717EC0[];           // 0xAB325C
@@ -71,7 +69,7 @@ public:
   char pad_0x88[0xc8 - 0x88];
   LinkMap_00717EC0 links;
   char pad_0xc9[0x18c - 0xc9];
-  CellRect_00717EC0 bounds;
+  SC4Rect<int32_t> bounds;
   char pad_0x19c[0x704 - 0x19c];
   GridSource_00717EC0* grid;
 

@@ -3,8 +3,8 @@
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
 #include "cISC4PathInfo.h"
+#include "SC4Rect.h"
 
-struct tCellBounds_0054FA10 { int x1, z1, x2, z2; };
 class cSC4TrafficAutomaton_0054FA10
 {
 public:
@@ -88,8 +88,8 @@ public:
 bool cSC4TrafficAutomataManager_0054FA10::PopulateNetworkOccupantForCrimeLayer(cISC4NetworkOccupant *occupant, cTrafficCell_0054FA10 *cell, float scale, unsigned crime, int wealth)
 {
     bool populated = false;
-    tCellBounds_0054FA10 bounds;
-    occupant->AsOccupant()->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
+    SC4Rect<int32_t> bounds;
+    occupant->AsOccupant()->GetBoundingCityCells(bounds);
     float wanted = crime * crimeDensity * gAutomataDensity_0054FA10 * scale;
     float count = 0.0f;
     for (std::list<cSC4TrafficAutomaton_0054FA10 *>::iterator it = cell->automata.begin(); it != cell->automata.end(); ++it)

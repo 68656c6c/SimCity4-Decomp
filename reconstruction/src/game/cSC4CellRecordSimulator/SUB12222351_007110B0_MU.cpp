@@ -4,6 +4,7 @@
 #include <list>
 #include <vector>
 #include "cSC4SimGridUint32.h"
+#include "SC4Rect.h"
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
 typedef unsigned char uint8_t;
@@ -63,7 +64,6 @@ private:
 	cTimeSlice_007110B0 *slice;
 };
 
-struct cSC4Rect_007110B0 { int left, top, right, bottom; };
 
 // walks the cells of a rectangle
 struct cCellIterator_007110B0
@@ -72,7 +72,7 @@ struct cCellIterator_007110B0
 	bool borderOnly;                                // +0x01
 	int x, z;                                       // +0x04
 	int step;                                       // +0x0c
-	cSC4Rect_007110B0 bounds;                                // +0x10
+	SC4Rect<int32_t> bounds;                                // +0x10
 	bool Next(int &cellX, int &cellZ)
 	{
 		if (state == 2)

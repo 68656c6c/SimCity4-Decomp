@@ -2,8 +2,8 @@
 #include <list>
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
+#include "SC4Rect.h"
 
-struct CellRect_004B4120 { int left, top, right, bottom; };
 
 // pool page: 8 KB aligned, free list at +8, used count at +0xc
 struct PoolPage_004B4120 { PoolPage_004B4120 *next, *prev; void *freeList; int usedCount; };
@@ -44,7 +44,7 @@ private:
 	void RemoveOccupantInfo_004B4120(cISC4NetworkOccupant *occupant);           // 0x004B3620
 	void RemoveOccupantReferences_004B4120(cISC4NetworkOccupant *occupant);     // 0x004B3C80
 	void ReleaseTileInfo_004B4120(TileInfo_004B4120 *info);                       // 0x004AFB10
-	void OnBoundsChanged_004B4120(cISC4NetworkOccupant *occupant, CellRect_004B4120 *bounds);   // 0x004B34A0
+	void OnBoundsChanged_004B4120(cISC4NetworkOccupant *occupant, SC4Rect<int32_t> *bounds);   // 0x004B34A0
 	TileInfo_004B4120 **GetTile_004B4120(int x, int z) { return &mTiles[(z << mWidthShift) + x]; }
 
 	char pad_0x00[0x18];
@@ -58,8 +58,8 @@ bool cOccupantTileGrid_004B4120::RemoveOccupant(cISC4NetworkOccupant *occupant)
 {
 	RemoveOccupantInfo_004B4120(occupant);
 	RemoveOccupantReferences_004B4120(occupant);
-	CellRect_004B4120 bounds;
-	occupant->AsOccupant()->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
+	SC4Rect<int32_t> bounds;
+	occupant->AsOccupant()->GetBoundingCityCells(bounds);
 	for (int x = bounds.left; x <= bounds.right; x++)
 	{
 		for (int z = bounds.top; z <= bounds.bottom; z++)

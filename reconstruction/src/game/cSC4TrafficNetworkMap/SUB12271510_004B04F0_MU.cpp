@@ -1,18 +1,7 @@
 #include <hash_map>
 #include "cISC4City.h"
+#include "SC4Rect.h"
 
-struct tCellRect_004B04F0
-{
-	int left, top, right, bottom;
-	void Inflate(int amount)
-	{
-		left -= amount;
-		top -= amount;
-		right += amount;
-		bottom += amount;
-	}
-	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
-};
 struct tWorldRect_004B04F0
 {
 	float left, top, right, bottom;
@@ -56,7 +45,7 @@ private:
 	char pad_0x24[4];
 	tTrafficMap_004B04F0 entries;          // 0x28
 	char pad_0x3c[0x60 - 0x3c];
-	tCellRect_004B04F0 visibleCells;       // 0x60
+	SC4Rect<int32_t> visibleCells;       // 0x60
 	char pad_0x70[0xa44 - 0x70];
 	cSC4View_004B04F0 *view;               // 0xa44
 };
@@ -64,7 +53,7 @@ private:
 // Updates the network entries of the cells that came into view since the last call.
 bool cSC4TrafficNetworkMap_004B04F0::HandleViewChanged()
 {
-	tCellRect_004B04F0 previous = visibleCells;
+	SC4Rect<int32_t> previous = visibleCells;
 	tWorldRect_004B04F0 area = view->GetVisibleArea();
 	int x, z;
 	GetCity_004B04F0()->PositionToCell(area.left, area.top, x, z);
