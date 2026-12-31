@@ -94,5 +94,57 @@ class DefaultOfWeakExternal(unittest.TestCase):
         self.assertEqual(self.default(('_f', 0, EXTERNAL), ('_g', 3, EXTERNAL)), 1)
 
 
+class ExternalData1(unittest.TestCase):
+    """a constant with external linkage in the .data1 of an Intel C++ object, behind a jump table"""
+    VA, CODE_VA = 0x600010, 0x401100
+    CONSTANT = bytes(range(1, 13))
+
+    def problem(self, name='.data1', intel=True, change=None, symbol=('_weights', 8, 0), elsewhere=(), taken=(), target=0x24):
+        text = coff.Section(1, '.text$%08X' % self.CODE_VA, 0x40, b'\x90' * 0x40, [], CODE)
+        label = coff.Symbol(0, '_f', 0, 1, 0x20, EXTERNAL)
+        text.symbols.append(label)
+        table = (0x10).to_bytes(4, 'little') + (0x24).to_bytes(4, 'little')
+        data = coff.Section(2, name, 20, table + self.CONSTANT, [(0, 0, coff.REL_DIR32), (4, 0, coff.REL_DIR32)], 0xc0600040)
+        sym = coff.Symbol(1, symbol[0], symbol[1], 2, symbol[2], EXTERNAL)
+        data.symbols.append(sym)
+        note = coff.Section(3, '.drectve', 0, b'-?comment:"Intel(R) C++ Compiler for 32-bit applications"' if intel else b'', [], 0xa00)
+        o = SimpleNamespace(sections=[text, data, note], symbols={0: label, 1: sym})
+        original = bytearray((self.CODE_VA + 0x10).to_bytes(4, 'little') + (self.CODE_VA + target).to_bytes(4, 'little') + self.CONSTANT)
+        if change is not None:
+            original[change] ^= 1
+        img = Image(b'')
+        img.data = bytes(0x10) + bytes(original) + bytes(0x10)
+        img.secs = [(name, 0x600000, len(img.data), 0, len(img.data))]
+        return place.external_data1_problem(img, o, data, self.VA, elsewhere, taken)
+
+    def test_accepted(self):
+        self.assertIsNone(self.problem())
+        self.assertIsNone(self.problem(elsewhere={'_other'}, taken=[(0x600000, 0x10), (0x600024, 4)]))
+
+    def test_one_wrong_byte(self):
+        for i in range(20):
+            self.assertIn('not the original', self.problem(change=i))
+
+    def test_wrong_target_of_a_relocated_word(self):
+        self.assertIn('0x00600014', self.problem(target=0x20))
+
+    def test_other_sections_stay_refused(self):
+        for name in ('.data', '.rdata', '.data1$00600010'):
+            self.assertIn('not a plain .data1', self.problem(name=name))
+
+    def test_other_compilers_stay_refused(self):
+        self.assertIn('not from Intel', self.problem(intel=False))
+
+    def test_symbol_defined_elsewhere(self):
+        self.assertIn('elsewhere', self.problem(elsewhere={'_weights'}))
+
+    def test_symbol_that_is_no_data_here(self):
+        self.assertIn('not data', self.problem(symbol=('_weights', 8, 0x20)))
+        self.assertIn('not data', self.problem(symbol=('_weights', 20, 0)))
+
+    def test_range_another_source_places(self):
+        self.assertIn('overlaps', self.problem(taken=[(0x600020, 4)]))
+
+
 if __name__ == '__main__':
     unittest.main()

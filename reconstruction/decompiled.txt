@@ -38621,8 +38621,6 @@
 00A0FDA0 1E0 text  # ?ConvertScanline_00A0FDA0@@YAXPAE0HHHH@Z  src/icl/_unsorted/SUB12280105_00A0FDA0_MU.cpp
 00A20B40 D60 text  # ?lib_A20B40_00A20B40@@YAHPAEPAUGINFO_00A20B40@@H0HHHHH@Z  src/icl/_unsorted/SUB12280105_00A20B40_MU.cpp
 00BBD820 10 data1  # _2il0floatpacket.3  src/icl/_unsorted/SUB12280105_00A20B40_MU.cpp
-00A22780 1410 text  # ?lib_A22780_00A22780@@YAHPAUShapeGroup_00A22780@@PAUGINFO_00A22780@@PAEHHH@Z  src/icl/_unsorted/SUB12280105_00A22780_MU.cpp
-00BBD8F0 2C data1  # _2il0floatpacket.3  src/icl/_unsorted/SUB12280105_00A22780_MU.cpp
 00A3BA50 1210 text  # ?lib_A3BA50_00A3BA50@@YAXPAMPAH@Z  src/icl/_unsorted/SUB12280105_00A3BA50_MU.cpp
 00BBE840 4 data1  # _2il0floatpacket.1  src/icl/_unsorted/SUB12280105_00A3BA50_MU.cpp
 00A3CC60 420 text  # ?lib_A3CC60_00A3CC60@@YAXPBIHHHH@Z  src/icl/_unsorted/SUB12280105_00A3CC60_MU.cpp
@@ -42336,3 +42334,6 @@
 004677F0 15B text  # ?RebuildLotCells@@YAXPAVcISC4Lot@@_NIH@Z  src/game/cSC4Demolition/SUB12311725_00468410_MU.cpp
 00468410 DDE text  # ?DemolishRegion@cSC4Demolition@@UAE_N_NPAV?$SC4CellRegion@H@@II0PAVcISC4OccupantFilter@@PA_JPAV?$set@V?$cRZAutoRefCount@VcISC4Occupant@@@@U?$less@V?$cRZAutoRefCount@VcISC4Occupant@@@@@_STL@@V?$allocator@V?$cRZAutoRefCount@VcISC4Occupant@@@@@3@@_STL@@PAVcISC4Occupant@@HH@Z  src/game/cSC4Demolition/SUB12311725_00468410_MU.cpp
 00A2A000 380 text  # ?lib_A2A000@@YAXPAEH0HHHH@Z  src/icl/_unsorted/SUB12311738_00A2A000_MU.cpp
+00A218A0 870 text  # ?lib_A218A0@@YAXPAUShapeInfo@@HPAUARGB@@PAPAEPAHHH@Z  src/icl/_unsorted/SUB12280105_00A22780_MU.cpp
+00A22780 1410 text  # ?lib_A22780@@YAHPAUShapeGroup@@PAUGINFO@@PAEHHH@Z  src/icl/_unsorted/SUB12280105_00A22780_MU.cpp
+00BBD840 100 data1  # .data1  src/icl/_unsorted/SUB12280105_00A22780_MU.cpp

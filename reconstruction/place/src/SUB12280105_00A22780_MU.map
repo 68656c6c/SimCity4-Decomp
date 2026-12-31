@@ -1,3 +1,2 @@
 # COMDATs of src/icl/_unsorted/SUB12280105_00A22780_MU.cpp placed at their original addresses (tools/check.py)
-S _2il0floatpacket.3 .data1$00BBD8F0
-L _2il0floatpacket.3
+S .data1~1 .data1$00BBD840

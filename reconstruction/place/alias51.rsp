@@ -195,7 +195,7 @@
 "/alternatename:?lib1_A123E0@@YAPAXH@Z=_png_get_io_ptr"
 "/alternatename:?lib1_A123F0@@YAXHPBD@Z=_png_error"
 "/alternatename:?lib1_A15890@@YAXHHH@Z=_png_destroy_read_struct"
-"/alternatename:?lib1_A22780@@YAHHHHHHHH@Z=?lib_A22780_00A22780@@YAHPAUShapeGroup_00A22780@@PAUGINFO_00A22780@@PAEHHH@Z"
+"/alternatename:?lib1_A22780@@YAHHHHHHHH@Z=?lib_A22780@@YAHPAUShapeGroup@@PAUGINFO@@PAEHHH@Z"
 "/alternatename:?lib1_A25F00@@YAXH@Z=?lib1_A25F00@@YAXPAUTbl@@@Z"
 "/alternatename:?lib1_A29610@@YAXPAE0@Z=?lib_A29610_00A29610_00A29610@@YAXPAEPBE@Z"
 "/alternatename:?lib1_A299B0@@YAXPAUTrip@@0@Z=?lib_A299B0_00A299B0_00A299B0@@YAXPBHPAH@Z"
@@ -217,3 +217,4 @@
 "/alternatename:?lib_A0FF80_00A10640_00A10640@@YAXPAUjpeg_decompress_struct_00A10640@@@Z=?lib1_A0FF80@@YAXPAH@Z"
 "/alternatename:?lib_A0FFB0_00A102B0_00A102B0@@YAHPAUjpeg_decompress_struct_00A102B0@@@Z=?lib_A0FFB0_00A0FFB0@@YAHPAUjpeg_decompress_struct_00A0FFB0@@@Z"
 "/alternatename:?lib_A0FFB0_00A10640_00A10640@@YAHPAUjpeg_decompress_struct_00A10640@@@Z=?lib_A0FFB0_00A0FFB0@@YAHPAUjpeg_decompress_struct_00A0FFB0@@@Z"
+"/alternatename:?lib_A1C200@@YAXXZ=?lib1_A1C200@@YAXPAUlib1Cinfo@@@Z"

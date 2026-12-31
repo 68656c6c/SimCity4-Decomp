@@ -27,6 +27,7 @@ struct cSegment
 	int field_0x08;
 	cSegment() : first(0), last(0), field_0x08(0) {}
 	cSegment(const cSegment &other) : first(other.first), last(other.last), field_0x08(other.field_0x08) {}
+	~cSegment() {}
 };
 
 class cIGZUnknown

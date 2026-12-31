@@ -31,7 +31,7 @@ import capstone
 sys.path.insert(0, os.path.dirname(__file__))
 import coff  # noqa: E402
 import layout  # noqa: E402
-from place import Image, data_matches, reloc_mask, pattern as data_pattern  # noqa: E402
+from place import Image, data_matches, external_data1_problem, reloc_mask, pattern as data_pattern  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REF = os.path.join(HERE, '..', 'work', 'reference.exe')
@@ -154,6 +154,7 @@ def main():
     occupied_data = {}   # data ranges other objects place: start -> size
     data_names = {}      # name -> addresses other objects place data under it
     other_data = []      # (start, size) of every data range other objects place (several per start)
+    other_data1 = []     # the same for .data1
     alias_renames = []   # (name, per-address alias) for references to another file's copy
     ep1 =os.path.join(HERE, '..', 'reconstruction')
     # --free <VA,VA,...>: addresses the source that places them now gives up in the same integration
@@ -172,6 +173,8 @@ def main():
                         other_data.append((int(tok[0], 16), int(tok[1], 16)))
                         if len(tok) > 4 and tok[3] == '#':
                             data_names.setdefault(tok[4], set()).add(int(tok[0], 16))
+                    elif tok[2] == 'data1':
+                        other_data1.append((int(tok[0], 16), int(tok[1], 16)))
     # where names already live (library placement, absolute bindings): a call
     # in a placed copy to a code COMDAT that would be dropped for another
     # object's code must resolve by name to the address the original calls
@@ -232,8 +235,27 @@ def main():
                     return 'data' if va < sva + rsize else 'bss'
         return t.kind
 
+    def defined_elsewhere():
+        """names that libraries, bindings or other sources define"""
+        names = set(known_at)
+        for path in (os.path.join(ep1, 'symbols_src.txt'), os.path.join(ep1, 'symbols_placeholder.txt')):
+            if os.path.exists(path):
+                for line in open(path):
+                    w = line.split()
+                    if len(w) > 2 and not (opts.get('--src') and line.rstrip().endswith('  # ' + opts['--src'])):
+                        names.add(w[2])
+        return names
+
     def static_data_problem(t, tva, overlap=True):
         """None if non-COMDAT data section t (file statics) may be placed at tva, else why not"""
+        if t.name == '.data1' and overlap:
+            # (31 Dec) Intel C++ puts a constant with external linkage behind the jump tables of the file (three floats
+            # behind the last table of 00A22780). Placed like a symbol-less .data1, by section name and position: the
+            # map must not give the section's address to the symbol, which need not be at its start.
+            why = external_data1_problem(img, obj, t, tva, defined_elsewhere(), other_data1)
+            if why is None:
+                t.label = lambda: t.name
+            return why
         if t.is_code or any(s2.external for s2 in t.symbols):
             return 'not a section of file statics only; avoid file-level statics'
         if not re.match(r'\.(data|rdata|bss)(\$|$)', t.name):

@@ -3304,3 +3304,4 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	006E1830	cSC4PoliceSimulator_006E1830::UpdateStrike	cSC4PoliceSimulator_006E1830::UpdateStrikingState	cSC4PoliceSimulator::UpdateStrikingState	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2026-12-31	006EBF60	cSC4PowerSimulator_006EBF60::RemoveOccupant	cSC4PowerSimulator_006EBF60::DoOccupantRemoved	cSC4PowerSimulator::DoOccupantRemoved	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2026-12-31	006FD0F0	cSC4ResidentialSimulator_006FD0F0::UpdateCoverageGrid	cSC4ResidentialSimulator_006FD0F0::UpdateCoverageMap	cSC4ResidentialSimulator::UpdateCoverageMap	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	00A22780	lib_A22780_00A22780	lib_A22780		nothing	none		4.cf51.3

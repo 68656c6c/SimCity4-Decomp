@@ -5608,6 +5608,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 00A20A20	1	noratheexplora		match	00A20A20	file	SUB12131057_00A20A20_MU.cpp		
 00A20AF0	1	m3-a	opus	match	00A20AF0 00A2BA90 00A2BC90 00A2BCF0 00A2BD30	file	SUB12110815_00A20AF0_M.cpp		
 00A20B40	1	alfrothull	claude-opus-5-6	match	00A20B40	file	SUB12280105_00A20B40_MU.cpp		
+00A218A0	2	alfrothull	claude-opus-5-6	merge	00A218A0	line	SUB12280105_00A22780_MU.cpp		
+00A218A0	3	68656c6c	claude-opus-5-6	merge	00A218A0	line	SUB12280105_00A22780_MU.cpp		ca66d2768e76
 00A22110	1	m3-a	opus	match	00A22110	file	SUB12110815_00A22110_M.cpp		
 00A22210	1	alfrothull	claude-opus-5-6	match	00A22210	file	SUB12280128_00A22210_MU.cpp		
 00A22340	1	alfrothull	claude-opus-5-6	match	00A22340	file	SUB12280128_00A22340_M.cpp		

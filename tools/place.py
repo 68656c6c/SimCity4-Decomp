@@ -121,6 +121,43 @@ def data_matches(img, sec, va):
     return all(m or x == y for x, y, m in zip(sec.data, b, mask))
 
 
+
+def external_data1_problem(img, obj, sec, va, elsewhere=(), taken=()):
+    """None if .data1 section sec of an Intel C++ object, which has external symbols (`extern const float w[3] = {...}`;
+    a static one leaves nothing), may be placed at va, else why not. Every byte has to be the original's; a relocated
+    word has to be the address of code in one of this object's .text$<VA> sections, and that address the original's.
+    elsewhere: names something else defines or binds; taken: (start, size) of the .data1 ranges others place."""
+    if not any(s.name == '.drectve' and b'comment:"Intel(R) C++ Compiler' in bytes(s.data) for s in obj.sections):
+        return '.data1 with an external symbol in an object that is not from Intel C++'
+    if sec.name != '.data1' or sec.is_code or sec.is_comdat or not sec.size or len(sec.data) != sec.size:
+        return 'not a plain .data1 section with contents'
+    for s in sec.symbols:
+        if s.external and (s.type & 0x20 or not 0 <= s.value < sec.size):
+            return '%s is not data in this section' % s.name
+        if s.external and s.name in elsewhere:
+            return '%s is also defined or bound elsewhere' % s.name
+    if not any(n == '.data1' and sva <= va and va + sec.size <= sva + vsize for n, sva, vsize, raw, rsize in img.secs):
+        return '0x%08X-0x%08X is not in the .data1 of the original' % (va, va + sec.size)
+    for a, n in taken:
+        if a < va + sec.size and va < a + n:
+            return 'its range 0x%08X-0x%08X overlaps .data1 another source places at 0x%08X' % (va, va + sec.size, a)
+    want = bytearray(sec.data)
+    for off, symidx, typ in sec.relocs:
+        sym = obj.symbols[symidx]
+        m = sym.defined and re.match(r'\.text\$([0-9A-Fa-f]{8})$', obj.sections[sym.secnum - 1].name)
+        if typ != coff.REL_DIR32 or not m:
+            return 'the word at +0x%X is not the address of code placed by its section name' % off
+        target = sym.value + struct.unpack_from('<I', sec.data, off)[0]
+        if not 0 <= target < obj.sections[sym.secnum - 1].size:
+            return 'the word at +0x%X points outside the code' % off
+        struct.pack_into('<I', want, off, int(m.group(1), 16) + target)
+    have = img.bytes_at(va, sec.size)
+    if have is None or bytes(have) != bytes(want):
+        at = next((i for i in range(sec.size) if have is None or have[i] != want[i]))
+        return 'byte 0x%08X is not the original\'s' % (va + at)
+    return None
+
+
 class Placer:
     def __init__(self, img, objs, exclude=(), hints=None):
         self.img = img
