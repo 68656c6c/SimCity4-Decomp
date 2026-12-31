@@ -13,19 +13,8 @@
 
 namespace nSGLDX7
 {
-using nSGLGL::cIGZGDriver;
 using nSGLGL::cIGZGSnapshotExtension;
 using nSGLGL::cIGZGLightingExtension;
-using nSGLGL::sGDMode;
-using nSGLGL::cGDCombiner;
-using nSGLGL::eGDTextureStageCombineScaleParamType;
-using nSGLGL::eGDTextureStageCombineScaleParam;
-using nSGLGL::eGDTextureStageCombineOperandType;
-using nSGLGL::eGDBlend;
-using nSGLGL::eGDTextureStageCombineSourceParamType;
-using nSGLGL::eGDTextureStageCombineSourceParam;
-using nSGLGL::eGDTextureStageCombineParamType;
-using nSGLGL::eGDTextureStageCombineModeParam;
 
 typedef long (__stdcall *PFNDIRECTDRAWCREATEEX)(void *guid, void **dd, const void *iid, void *outer);
 extern const char kIIDDirectDraw7[16];   // 0x00AED0C0
@@ -172,7 +161,7 @@ private:
 	IDDSurface7 *depth;      // +0x20
 	HMODULE ddrawModule;     // +0x24
 	HWND window;             // +0x28
-	bool unknown2C, unknown2D, unknown2E, unknown2F, unknown30;
+	bool unknown2C, unknown2D, unknown2E, unknown2F, isHardware;
 	int32_t deviceChoice;    // +0x34
 	int32_t unknown38, unknown3C, width, height;   // +0x38..+0x44
 };
@@ -398,13 +387,13 @@ long cDXContext::CreateSurfaces()
 {
 	ReleaseSurfaces();
 	long hr;
-	if (unknown30)
+	if (isHardware)
 		hr = dd->SetCooperativeLevel(window, 0x11);
 	else
 		hr = dd->SetCooperativeLevel(window, 8);
 	if (hr < 0)
 		return hr;
-	if (unknown30)
+	if (isHardware)
 	{
 		hr = dd->SetDisplayMode(width, height, unknown38, 0, 0);
 		if (hr < 0)
@@ -432,7 +421,7 @@ long cDXContext::CreateSurfaces()
 selected:
 	sDDSurfaceDesc2 desc = { 0x7c };
 	int backCount;
-	if (unknown2D && unknown30)
+	if (unknown2D && isHardware)
 	{
 		backCount = unknown3C;
 		for (;;)
@@ -486,7 +475,7 @@ selected:
 			return hr;
 		unknown2E = true;
 	}
-	if (!unknown30)
+	if (!isHardware)
 	{
 		IDDClipper *clipper;
 		hr = dd->CreateClipper(0, (void **)&clipper, NULL);

@@ -103,7 +103,7 @@ void cGDriver::TexStageCombine(eGDTextureStageCombineSourceParamType type, eGDTe
 }
 
 #pragma code_seg(".text$00885220")
-void cGDriver::TexStageCombine(eGDTextureStageCombineOperandType type, eGDBlend param)
+void cGDriver::TexStageCombine(eGDTextureStageCombineOperandParamType type, eGDBlend param)
 {
 	if (!mode.supportsTextureEnvCombine)
 	{

@@ -24,7 +24,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 };
 
-class cGDriver : public cGDriverBase_008DA9A0, public cIGLColorBufferCopy_008DA9A0, public nSGLGL::cIGZGDriver   // TODO(layout): members used here only
+class cGDriver : public cGDriverBase_008DA9A0, public cIGLColorBufferCopy_008DA9A0, public cIGZGDriver   // TODO(layout): members used here only
 {
 public:
 	virtual void Clear(uint32_t mask);   // slot 11 of the base at +8

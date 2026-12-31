@@ -10,7 +10,6 @@
 
 namespace nSGLDX7
 {
-using nSGLGL::cIGZGDriver;
 using nSGLGL::cIGZGBufferRegionExtension;
 using nSGLGL::cIGZGSnapshotExtension;
 using nSGLGL::cIGZGLightingExtension;

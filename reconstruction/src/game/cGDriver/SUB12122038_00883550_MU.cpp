@@ -11,20 +11,9 @@
 
 namespace nSGLDX7
 {
-using nSGLGL::cIGZGDriver;
 using nSGLGL::cIGZGBufferRegionExtension;
 using nSGLGL::cIGZGSnapshotExtension;
 using nSGLGL::cIGZGLightingExtension;
-using nSGLGL::sGDMode;
-using nSGLGL::cGDCombiner;
-using nSGLGL::eGDTextureStageCombineScaleParamType;
-using nSGLGL::eGDTextureStageCombineScaleParam;
-using nSGLGL::eGDTextureStageCombineOperandType;
-using nSGLGL::eGDBlend;
-using nSGLGL::eGDTextureStageCombineSourceParamType;
-using nSGLGL::eGDTextureStageCombineSourceParam;
-using nSGLGL::eGDTextureStageCombineParamType;
-using nSGLGL::eGDTextureStageCombineModeParam;
 
 struct D3DMATERIAL7_00883550 { float diffuse[4], ambient[4], specular[4], emissive[4]; float power; };
 
@@ -79,7 +68,7 @@ public:
 	virtual bool Unknown08(uint32_t);
 	virtual bool CanDoPartialRegionWrites();
 	virtual bool Unknown10();
-	virtual bool CopyColorBuffer(int32_t x, int32_t y, int32_t width, int32_t height, void *out);
+	virtual cIGZBuffer *CopyColorBuffer(int32_t x, int32_t y, int32_t width, int32_t height, cIGZBuffer *out);
 	virtual void EnableLighting(bool enable);
 	virtual void EnableLight(uint32_t light, bool enable);
 	virtual void LightModelAmbient(float r, float g, float b, float a);
@@ -90,13 +79,13 @@ public:
 	virtual void Unused08(uint32_t, uint32_t);
 	virtual void Unused09(uint32_t, uint32_t);
 	virtual void DrawArrays(uint32_t gdPrimType, int32_t first, int32_t count);
-	virtual uint32_t MakeVertexFormat(uint32_t count, intptr_t gdElementTypes);
+	virtual uint32_t MakeVertexFormat(uint32_t count, eGDElementType *gdElementTypes);
 	virtual uint32_t MakeVertexFormat(uint32_t gdVertexFormat);
-	virtual uint32_t VertexFormatStride(uint32_t gdVertexFormat);
-	virtual uint32_t VertexFormatNumElements(uint32_t format, uint32_t elementType);
+	virtual uint32_t VertexFormatStride(uint32_t gdVertexFormat) const;
+	virtual uint32_t VertexFormatNumElements(uint32_t format, uint32_t elementType) const;
 	virtual void DrawElements(uint32_t gdPrimType, int32_t count, uint32_t gdType, const void *indices);
 	virtual void InterleavedArrays(uint32_t gdVertexFormat, int32_t stride, const void *pointer);
-	virtual uint32_t VertexFormatElementOffset(uint32_t format, uint32_t elementType, uint32_t index);
+	virtual uint32_t VertexFormatElementOffset(uint32_t format, uint32_t elementType, uint32_t index) const;
 	virtual void Clear(uint32_t gdBufferBits);
 	virtual void ClearColor(float r, float g, float b, float a);
 	virtual void ClearDepth(double depth);
@@ -142,18 +131,18 @@ public:
 	virtual void TexStageMatrix(const float *m, uint32_t a, uint32_t b, uint32_t gdTexMatFlags);
 	virtual void TexStageCombine(eGDTextureStageCombineParamType type, eGDTextureStageCombineModeParam param);
 	virtual void TexStageCombine(eGDTextureStageCombineSourceParamType type, eGDTextureStageCombineSourceParam param);
-	virtual void TexStageCombine(eGDTextureStageCombineOperandType type, eGDBlend param);
+	virtual void TexStageCombine(eGDTextureStageCombineOperandParamType type, eGDBlend param);
 	virtual void TexStageCombine(eGDTextureStageCombineScaleParamType type, eGDTextureStageCombineScaleParam param);
 	virtual void SetTexture(uint32_t texture, uint32_t stage);
-	virtual intptr_t GetTexture(uint32_t stage);
+	virtual intptr_t GetTexture(uint32_t stage) const;
 	virtual intptr_t CreateTexture(uint32_t internalFormat, uint32_t width, uint32_t height, uint32_t levels, uint32_t gdTexHintFlags);
-	virtual void LoadTextureLevel(uint32_t texture, int32_t level, uint32_t x, uint32_t y, uint32_t width, uint32_t height, uint32_t format, uint32_t type, uint32_t stride, const void *pixels);
+	virtual void LoadTextureLevel(uint32_t texture, uint32_t level, uint32_t x, uint32_t y, uint32_t width, uint32_t height, uint32_t format, uint32_t type, uint32_t stride, const void *pixels);
 	virtual void SetCombiner(const cGDCombiner &combiner, uint32_t stage);
-	virtual uint32_t CountVideoModes() const;
+	virtual uint32_t CountVideoModes();
 	virtual void GetVideoModeInfo(uint32_t index, sGDMode &mode);
 	virtual void GetVideoModeInfo(sGDMode &mode);
 	virtual void SetVideoMode(int32_t index, void *window, bool a, bool b);
-	virtual void PolygonOffset(int32_t units);
+	virtual void PolygonOffset(uint32_t units);
 	virtual void BitBlt(int32_t x, int32_t y, int32_t width, int32_t height, uint32_t format, uint32_t type, const void *pixels, bool a, const void *b);
 	virtual void StretchBlt(int32_t x, int32_t y, int32_t width, int32_t height, int32_t srcWidth, int32_t srcHeight, uint32_t format, uint32_t type, const void *pixels, bool a, const void *b);
 	virtual void BitBltAlpha(int32_t x, int32_t y, int32_t width, int32_t height, uint32_t format, uint32_t type, const void *pixels, bool a, const void *b, uint32_t c);
@@ -163,7 +152,7 @@ public:
 	virtual void SetViewport();
 	virtual void SetViewport(int32_t x, int32_t y, int32_t width, int32_t height);
 	virtual void GetViewport(int32_t rect[4]);
-	virtual const char *GetDriverInfo() const;
+	virtual const char *GetDriverInfo();
 	virtual uint32_t GetGZCLSID() const;
 	virtual bool Init();
 	virtual bool Shutdown();

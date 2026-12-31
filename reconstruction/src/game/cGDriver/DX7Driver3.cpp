@@ -37,7 +37,7 @@ intptr_t cGDriver::CreateTexture(uint32_t internalFormat, uint32_t width, uint32
 }
 
 #pragma code_seg(".text$00883040")
-void cGDriver::LoadTextureLevel(uint32_t texture, int32_t level, uint32_t x, uint32_t y, uint32_t width, uint32_t height, uint32_t format, uint32_t type, uint32_t stride, const void *pixels)
+void cGDriver::LoadTextureLevel(uint32_t texture, uint32_t level, uint32_t x, uint32_t y, uint32_t width, uint32_t height, uint32_t format, uint32_t type, uint32_t stride, const void *pixels)
 {
 	devState->Prepare();
 	cTexMgr *t = texMgr;

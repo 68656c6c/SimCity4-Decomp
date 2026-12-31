@@ -12,7 +12,6 @@
 
 namespace nSGLDX7
 {
-using nSGLGL::sGDMode;
 
 // one video mode as the driver lists it (sGDMode plus a pixel-format word)
 struct sDXMode_00888A30
