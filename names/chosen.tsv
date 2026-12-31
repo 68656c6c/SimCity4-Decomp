@@ -3291,3 +3291,8 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	006D4C10	cSC4TrafficSource_006D4C10::UpdateTrips	cSC4TrafficSource_006D4C10::UpdateTrafficVolume	cSC4NeighborConnection::UpdateTrafficVolume	second 64-bit table, candidate	open	0.852	4.cf51.3
 2026-12-31	0070E160	G170B_Trip_0070E160::F0070E160	cSC4TripData::Read	cSC4TripData::Read	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2026-12-31	0070F0A0	cSC4TrafficSimulator_0070F0A0::AddFinishedTrips	cSC4TrafficSimulator_0070F0A0::CompleteTripSourceCalculations	cSC4TrafficSimulator::CompleteTripSourceCalculations	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	0056F3F0	FUN_0056f3f0	cSC4Watercraft_0056F3F0::Ferry_InitializeCurrentRoute	cSC4Watercraft::Ferry_InitializeCurrentRoute	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	0056F510	FUN_0056f510	cSC4Watercraft_0056F510::SetNbrRouteData	cSC4Watercraft::SetNbrRouteData	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	0056FD60	cSC4WatercraftManager_0056FD60::CreateFerryCourses	cSC4WatercraftManager_0056FD60::CreateFerryStruct	cSC4WatercraftManager::CreateFerryStruct	pops 4 bytes more than the arguments	open		4.cf51.3
+2026-12-31	006D64B0	G120_006D64B0::M	cSC4CompressedRouteReader::SetData	cSC4CompressedRouteReader::SetData	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	006D6510	cSC4CompressedRouteReader_006D6510::GetNext	cSC4CompressedRouteReader::GetNext	cSC4CompressedRouteReader::GetNext	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3

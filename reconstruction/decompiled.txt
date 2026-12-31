@@ -16121,7 +16121,7 @@
 00619790 3F text  # ?M@G120_00619790@@QAEXHEE@Z  src/game/_unsorted/GM120_00619790_M.cpp
 00671DE0 B2 text  # ??4G120_00671DE0@@QAEAAU0@ABU0@@Z  src/game/std/GM120_00671DE0_M.cpp
 006B3820 69 text  # ?G120_Cmp006B3820@@YAIPBUG120P_006B3820@@0@Z  src/game/cSC4GrowthDeveloper/GM120_006B3820_M.cpp
-006D64B0 58 text  # ?M@G120_006D64B0@@QAEXPAUG120V_006D64B0@@@Z  src/game/cSC4CompressedRouteReader/GM120_006D64B0_M.cpp
+006D64B0 58 text  # ?SetData@cSC4CompressedRouteReader@@QAEXPAV?$vector@EV?$allocator@E@_STL@@@_STL@@@Z  src/game/cSC4CompressedRouteReader/GM120_006D64B0_M.cpp
 006E37E0 37 text  # ?GetPollutionValue@cSC4PollutionSimulator_006E37E0@@QAEFHHH@Z  src/game/cSC4PollutionSimulator/GM120_006E37E0_M.cpp
 00747C90 44 text  # ?GetCostPerBrushApplication@G120_00747C90@@QAE_JI@Z  src/game/cSTETerrain/GM120_00747C90_M.cpp
 00798380 5F text  # ?M@G120_00798380@@QAEXI@Z  src/game/cSC4WinCalloutBox/GM120_00798380_M.cpp
@@ -21446,7 +21446,7 @@
 0054E050 144 text  # ?DoAnimationTick@TA@@QAEDHM@Z  src/game/cSC4TrafficAutomaton/PRM_0054E050_M.cpp
 00552DE0 293 text  # ?Tick@Spawner@@QAEDM@Z  src/game/cSC4TrafficAutomataManager/PRM_00552DE0_M.cpp
 00566890 1DF text  # ?DoMessage@DriveMsg@@QAEDPAUIMsg@@@Z  src/game/cSC4ViewInputControlPlayerDrive/PRM_00566890_M.cpp
-0056F3F0 8D text  # ?FUN_0056f3f0@@YIXHHUFInfo56@@@Z  src/game/cSC4Watercraft/PRM_0056F3F0_M.cpp
+0056F3F0 8D text  # ?Ferry_InitializeCurrentRoute@cSC4Watercraft_0056F3F0@@QAEXUFerryStationInformation@@@Z  src/game/cSC4Watercraft/PRM_0056F3F0_M.cpp
 005D7E20 E0 text  # ?OnTick@C_5D7E@@QAEDI@Z  src/game/cSC4GlyphTextureManager/PRM_005D7E20_M.cpp
 00A8FAF4 4 rdata  # __real@3f8ccccd  src/game/cSC4GlyphTextureManager/PRM_005D7E20_M.cpp
 005FDD40 80 text  # ?FUN_005fdd40@@YAPAUE5FD@@PAU1@00@Z  src/game/_unsorted/PRM_005FDD40_M.cpp
@@ -22058,7 +22058,7 @@
 007D1AB0 85 text  # ?Cats@G151_H_007D1AB0@@QAEIPAUG151_Occ_007D1AB0@@@Z  src/game/cSC4CoverageRadiusEffectHelper/GM1158_007D1AB0_M.cpp
 005BDE90 77 text  # ?FUN_005bde90@@YAPAIPAIH0@Z  src/game/_unsorted/GM1159_005BDE90_M.cpp
 006BC630 129 text  # ?F006BC630@C@@QAEXHH@Z  src/game/cSC4LandfillZone/GM1159_006BC630_M.cpp
-0070E320 1C1 text  # ?ConfirmRoute@Traffic@@QAEDPAX@Z  src/game/cSC4TrafficSimulator/GM1159_0070E320_M.cpp
+0070E320 1C1 text  # ?ConfirmRoute@cSC4TrafficSimulator_0070E320@@QAE_NAAV?$vector@EV?$allocator@E@_STL@@@_STL@@@Z  src/game/cSC4TrafficSimulator/GM1159_0070E320_M.cpp
 007E6C60 131 text  # ?RecalcScrollVelocity@View845c@@QAEXXZ  src/game/cSC4View3DWin/GM1159_007E6C60_MK.cpp
 00ABCB50 8 rdata  # __real@3ff3333340000000  src/game/cSC4View3DWin/GM1159_007E6C60_MK.cpp
 00533DC0 1D9 text  # ?SetState@Heli_3dc0@@QAEXH@Z  src/game/cSC4Helicopter/GM1160_00533DC0_M.cpp
@@ -28795,7 +28795,7 @@
 00A9DA78 4 rdata  # __real@3f490fd0  src/game/cSC4Watercraft/SUB12031412_00567310_MU.cpp
 00A9DA7C 4 rdata  # __real@45fa0000  src/game/cSC4Watercraft/SUB12031412_00567310_MU.cpp
 00A9DA80 4 rdata  # __real@3ea0d97c  src/game/cSC4Watercraft/SUB12031412_00567310_MU.cpp
-0056F510 158 text  # ?FUN_0056f510@@YIXPAUWc56_0056F510@@HUVU56_0056F510@@PAUOb56_0056F510@@@Z  src/game/cSC4Watercraft/SUB12031412_0056F510_MU.cpp
+0056F510 158 text  # ?SetNbrRouteData@cSC4Watercraft_0056F510@@QAEXV?$vector@EV?$allocator@E@_STL@@@_STL@@PAVcISC4Occupant@@@Z  src/game/cSC4Watercraft/SUB12031412_0056F510_MU.cpp
 00572CF0 53E text  # ?DoAnimationTick@cSC4Automaton_00572CF0@@QAE_NHM@Z  src/game/cSC4Watercraft/SUB12031412_00572CF0_MU.cpp
 00A9DA40 4 rdata  # __real@476a6000  src/game/cSC4Watercraft/SUB12031412_00572CF0_MU.cpp
 00B22AC8 4 bss  # ?sMinMove@?BL@??DoAnimationTick@cSC4Automaton_00572CF0@@QAE_NHM@Z@4MA  src/game/cSC4Watercraft/SUB12031412_00572CF0_MU.cpp
@@ -32882,7 +32882,7 @@
 00B49B18 18 bss  # ?random@?9??CreateDealProposition@cSC4NeighborsSimulator_006D0520@@QAE_NIIIAAV?$list@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@U?$DealAlloc_006D0520@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@@@@_STL@@_N@Z@4VcRZRandom@@A  src/game/cSC4NeighborsSimulator/SUB12220154_006D0520_MU.cpp
 00B49B30 4 bss  # ?$S1@?9??CreateDealProposition@cSC4NeighborsSimulator_006D0520@@QAE_NIIIAAV?$list@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@U?$DealAlloc_006D0520@V?$cRZAutoRefCount@UcISC4NeighborDeal_006D0520@@@@@@@_STL@@_N@Z@4IA  src/game/cSC4NeighborsSimulator/SUB12220154_006D0520_MU.cpp
 006D4C10 433 text  # ?UpdateTrafficVolume@cSC4TrafficSource_006D4C10@@UAEXXZ  src/game/_unsorted/SUB12220154_006D4C10_MU.cpp
-006D6510 1DB text  # ?GetNext@cSC4CompressedRouteReader_006D6510@@QAE_NPAUsRouteCell_006D6510@@@Z  src/game/cSC4CompressedRouteReader/SUB12220154_006D6510_MU.cpp
+006D6510 1DB text  # ?GetNext@cSC4CompressedRouteReader@@QAE_NAAUUncompressedData@1@@Z  src/game/cSC4CompressedRouteReader/SUB12220154_006D6510_MU.cpp
 006E1C90 112 text  # ?EndJailbreak@cSC4PoliceSimulator_006E1C90@@UAE_NPAVcISC4Occupant@@@Z  src/game/cSC4PoliceSimulator/SUB12220154_006E1C90_MU.cpp
 006E1DB0 1C2 text  # ?DoOccupantInserted@PoliceMessageTarget_006E1DB0@@QAEXPAVcISC4Occupant_006E1DB0@@@Z  src/game/cSC4PoliceSimulator/SUB12220154_006E1DB0_MU.cpp
 00467B50 2C text  # ?push_back@?$list@PAVcISC4Occupant_006E1DB0@@U?$ServiceAllocator_006E1DB0@PAVcISC4Occupant_006E1DB0@@@@@_STL@@QAEXABQAVcISC4Occupant_006E1DB0@@@Z  src/game/cSC4PoliceSimulator/SUB12220154_006E1DB0_MU.cpp
@@ -35183,7 +35183,7 @@
 005687C0 3E0 text  # ?Crash_InanimateCollisionDetection@cSC4Watercraft_005687C0@@QAE_NXZ  src/game/cSC4Watercraft/SUB12270351_005687C0_MU.cpp
 00568C10 C1 text  # ?FindOverlapping@cSC4WatercraftManager_00568C10@@QAEPAVcSC4Automaton_00568C10@@UcS3DVector3@@PAV2@@Z  src/game/cSC4WatercraftManager/SUB12270351_00568C10_MU.cpp
 00569E70 494 text  # ?ApplyPitch@cSC4Watercraft_00569E70@@QAEXPAUcS3DTransform_00569E70@@@Z  src/game/cSC4Watercraft/SUB12270351_00569E70_MU.cpp
-0056FD60 3D5 text  # ?CreateFerryCourses@cSC4WatercraftManager_0056FD60@@IAEXU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant@@@@UcOccupantHash_0056FD60@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@@2@@_STL@@PAUcFerryTripInfo_0056FD60@@PAUcFerryCourse_0056FD60@@2@Z  src/game/cSC4WatercraftManager/SUB12270351_0056FD60_MU.cpp
+0056FD60 3D5 text  # ?CreateFerryStruct@cSC4WatercraftManager_0056FD60@@IAEXU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant@@@@UcOccupantHash_0056FD60@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@@2@@_STL@@PAUcFerryTripInfo_0056FD60@@PAUFerryStationInformation_0056FD60@@2@Z  src/game/cSC4WatercraftManager/SUB12270351_0056FD60_MU.cpp
 005723D0 399 text  # ?PopulateVisibleArea@cSC4WatercraftManager_005723D0@@QAEXM@Z  src/game/cSC4WatercraftManager/SUB12270351_005723D0_MU.cpp
 00A9DEF8 8 rdata  # __real@3fa99999a0000000  src/game/cSC4WatercraftManager/SUB12270351_005723D0_MU.cpp
 00B22AC0 4 bss  # ?timeSinceBoat@?1??PopulateVisibleArea@cSC4WatercraftManager_005723D0@@QAEXM@Z@4MA  src/game/cSC4WatercraftManager/SUB12270351_005723D0_MU.cpp
@@ -36071,7 +36071,7 @@
 006E9980 24E text  # ?doMonthlySimulation@cSC4PortDeveloper@@QAEXXZ  src/game/cPortLot/GM143_006E91C0_M.cpp
 00AB2758 4 rdata  # __real@4b400000  src/game/cPortLot/GM143_006E91C0_M.cpp
 0070D780 4C text  # ?GetDirection@@YAHFFFF@Z  src/game/_unsorted/PRM_0070D780_M.cpp
-00719910 7AC text  # ?ApplyRoute@cSC4TrafficSimulator@@QAEXPBXIUcSC4Rect@@FFHE@Z  src/game/_unsorted/PRM_0070D780_M.cpp
+00719910 7AC text  # ?ApplyRoute@cSC4TrafficSimulator@@QAEXAAV?$vector@EV?$allocator@E@_STL@@@_STL@@IUcSC4Rect@@FFHE@Z  src/game/_unsorted/PRM_0070D780_M.cpp
 00AB3158 4 rdata  # __real@3f4ccccd  src/game/_unsorted/PRM_0070D780_M.cpp
 0070DDD0 A0 text  # ?GetNeighborCell@cSC4TrafficSimulator@@QAEHHHPAH0@Z  src/game/cSC4TrafficSimulator/GM22_0070DDD0_M.cpp
 0071C0C0 182 text  # ?UpdateNeighborConnection@cSC4TrafficSimulator@@QAEXPAUtNetworkNode@@HH@Z  src/game/cSC4TrafficSimulator/GM22_0070DDD0_M.cpp

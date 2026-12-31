@@ -1,57 +1,36 @@
-typedef unsigned char uint8_t;
-struct sRouteCell_006D6510
-{
-	short x, z;           // +0x00
-	uint8_t inFlags;      // +0x04
-	uint8_t outFlags;     // +0x05
-	uint8_t isStep;       // +0x06
-	uint8_t entryEdge;    // +0x07
-	uint8_t exitEdge;     // +0x08
-	uint8_t field_0x09;
-};
-struct sRouteBytes_006D6510 { uint8_t *begin, *end, *endOfStorage; };
+#include "cSC4CompressedRouteReader.h"
+
 extern const int kStepX_006D6510[4];   // 0xAB20D8
 extern const int kStepZ_006D6510[4];   // 0xAB20E8
-struct cSC4CompressedRouteReader_006D6510
-{
-	const sRouteBytes_006D6510 *bytes;   // +0x00
-	const uint8_t *next;        // +0x04
-	uint8_t stepsLeft;          // +0x08
-	uint8_t stepIndex;          // +0x09
-	uint8_t stepBits;           // +0x0a
-	bool done;                  // +0x0b
-	sRouteCell_006D6510 cell;            // +0x0c
-	bool GetNext(sRouteCell_006D6510 *out);
-};
 inline int AbsValue_006D6510(int value) { int result = value; if (result < 0) result = -result; return result; }
 #pragma code_seg(".text$006D6510")
-bool cSC4CompressedRouteReader_006D6510::GetNext(sRouteCell_006D6510 *out)
+bool cSC4CompressedRouteReader::GetNext(UncompressedData &data)
 {
 	if (done)
 		return false;
-	*out = cell;
+	data = cell;
 	if (stepsLeft == 0)
 	{
-		if (next == bytes->end)
+		if (next == route->end())
 		{
 			done = true;
-			out->exitEdge = 0xff;
-			out->outFlags = out->inFlags;
+			data.exitEdge = 0xff;
+			data.nextTravelType = data.travelType;
 			return true;
 		}
 		uint8_t head = *next++;
-		cell.inFlags = head & 0x3f;
-		out->outFlags = head & 0x3f;
+		cell.travelType = head & 0x3f;
+		data.nextTravelType = head & 0x3f;
 		if (head & 0x40)
 		{
 			stepsLeft = *next++;
 			stepIndex = 3;
-			cell.field_0x09 = 0;
+			cell.leavesStop = 0;
 			if (stepsLeft == 0)
 			{
 				done = true;
-				out->outFlags = out->inFlags;
-				out->exitEdge = 0xff;
+				data.nextTravelType = data.travelType;
+				data.exitEdge = 0xff;
 				return true;
 			}
 		}
@@ -59,10 +38,10 @@ bool cSC4CompressedRouteReader_006D6510::GetNext(sRouteCell_006D6510 *out)
 		{
 			cell.x = *next++;
 			cell.z = *next++;
-			cell.field_0x09 = head >> 7;
+			cell.leavesStop = head >> 7;
 			cell.isStep = 0;
-			int dx = cell.x - out->x;
-			int dz = cell.z - out->z;
+			int dx = cell.x - data.x;
+			int dz = cell.z - data.z;
 			if (dx != 0 && dz != 0)
 			{
 				if (AbsValue_006D6510(dx) > AbsValue_006D6510(dz))
@@ -98,25 +77,25 @@ bool cSC4CompressedRouteReader_006D6510::GetNext(sRouteCell_006D6510 *out)
 			if (dx == 0)
 			{
 				if (dz < 0)
-					out->exitEdge = 1;
+					data.exitEdge = 1;
 				else
-					out->exitEdge = 3;
+					data.exitEdge = 3;
 			}
 			else if (dz == 0)
 			{
 				if (dx < 0)
-					out->exitEdge = 0;
+					data.exitEdge = 0;
 				else
-					out->exitEdge = 2;
+					data.exitEdge = 2;
 			}
 			else
 			{
 				cell.isStep = 0;
-				out->exitEdge = 0xff;
-				out->entryEdge = 0xff;
+				data.exitEdge = 0xff;
+				data.entryEdge = 0xff;
 			}
-			if (out->exitEdge != 0xff)
-				cell.entryEdge = (out->exitEdge - 2) & 3;
+			if (data.exitEdge != 0xff)
+				cell.entryEdge = (data.exitEdge - 2) & 3;
 			return true;
 		}
 	}
@@ -124,14 +103,14 @@ bool cSC4CompressedRouteReader_006D6510::GetNext(sRouteCell_006D6510 *out)
 	if (stepIndex == 0)
 		stepBits = *next++;
 	uint8_t edge = stepBits & 3;
-	out->exitEdge = edge;
+	data.exitEdge = edge;
 	cell.entryEdge = (edge - 2) & 3;
 	stepBits >>= 2;
 	--stepsLeft;
 	cell.x += kStepX_006D6510[edge];
 	cell.z += kStepZ_006D6510[edge];
 	cell.isStep = 1;
-	out->outFlags = cell.inFlags;
+	data.nextTravelType = cell.travelType;
 	return true;
 }
 #pragma code_seg()

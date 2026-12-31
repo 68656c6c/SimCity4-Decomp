@@ -1,3 +1,6 @@
+"/alternatename:?DoCursorUpdate@cSC4ViewInputControlZone@@QAEXXZ=?DoCursorUpdate@Zone4DB_004DBD40@@QAEXXZ"
+"/alternatename:?DoDaily@A8Sim_006AFA60@@QAEXH@Z=?DoDaily@cSC4FlammabilitySimulator_006AF8D0@@QAEXH@Z"
+"/alternatename:?DoDaily@Sim_007241B0@@QAE_NXZ=?DoDailySimulation@cSC4TrafficSimulator_007215C0@@QAE_NXZ"
 "/alternatename:?DoDailySimulation@cSC4LotDeveloper@@QAE_NXZ=?DoDailySimulation@cSC4LotDeveloper_006CD770@@QAE_NXZ"
 "/alternatename:?DoDailySimulation_006B2F70@cSC4FloraSimulator_006B2F70@@QAEXXZ=?DoDailySimulation@C3Sim@@QAEXXZ"
 "/alternatename:?DoDailySimulation_006a7600@Sim844_006A9470@@QAEXXZ=?DoDailySimulation@DS878@@QAEXXZ"
@@ -916,6 +919,3 @@
 "/alternatename:?Engine_DetectCollision_0056D310@cSC4Watercraft_0056D310@@QAEXXZ=?Engine_DetectCollision@cSC4Watercraft_0056C090@@QAE_NXZ"
 "/alternatename:?Engine_MovementPossible_0056BD80@cSC4Watercraft_0056BD80@@QAE_NXZ=?Engine_MovementPossible@cSC4Watercraft_0056C090@@QAE_NXZ"
 "/alternatename:?Engine_MovementPossible_0056D310@cSC4Watercraft_0056D310@@QAE_NXZ=?Engine_MovementPossible@cSC4Watercraft_0056C090@@QAE_NXZ"
-"/alternatename:?EnlargeBlock2_007A7FF0@@YAXPAIH0HHH@Z=?G213Up_007A6E60_007A6E60@@YAXPAHH0HII@Z"
-"/alternatename:?EnlargeBlock4_007A7FF0@@YAXPAIH0HHH@Z=?Enlarge4x@cPixelScaler_007A6EE0@@SAXPAIH0HII@Z"
-"/alternatename:?EnsureCaretVisible_009C0A95@cGZWinTextEdit_009C0A95@@QAEXXZ=?PutInsertionPositionInView@cGZWinTextEdit@@QAEXXZ"

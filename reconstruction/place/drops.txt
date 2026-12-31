@@ -5253,8 +5253,6 @@ $L8431
 ??0cSC4CellRegion_005C5380@@QAE@ABU?$SC4Rect@H@@_N@Z
 ??0cSC4CitySituationAdvice@@QAE@XZ
 ??0cSC4City_00459F30@@QAE@XZ
-??0cSC4CompressedRouteReader@@QAE@PBX@Z
-??0cSC4CompressedRouteReader_0060C0A0@@QAE@ABV?$vector@EV?$allocator@E@_STL@@@_STL@@@Z
 ??0cSC4ConfigRuleManager7D@@QAE@XZ
 ??0cSC4ConstructionOccupant@@QAE@XZ
 ??0cSC4CreditsWinProc_0076B110@@QAE@XZ
@@ -8696,6 +8694,8 @@ $L8431
 ??4E804B20_00804B20@@QAEAAU0@ABU0@@Z
 ??4E@@QAEAAU0@ABU0@@Z
 ??4FVec_0058B3A0@@QAEAAU0@ABU0@@Z
+??4FerryStationInformation@@QAEAAU0@ABU0@@Z
+??4FerryStationInformation_0056FD60@@QAEAAU0@ABU0@@Z
 ??4G118T_0063DD30@@QAEAAU0@ABU0@@Z
 ??4G120_0058B4A0@@QAEPAU0@ABU0@@Z
 ??4G120_00671DE0@@QAEAAU0@ABU0@@Z
@@ -8786,7 +8786,6 @@ $L8431
 ??4VB_6268_00626860@@QAEAAU0@ABU0@@Z
 ??4VB_9D80_005A9D80@@QAEAAU0@ABU0@@Z
 ??4VFV58_0058BFF0@@QAEAAU0@ABU0@@Z
-??4VU56_0056F510@@QAEAAU0@ABU0@@Z
 ??4V_0043B580@@QAEAAU0@ABU0@@Z
 ??4V_007F6010@@QAEAAU0@ABU0@@Z
 ??4V_1307_462_00462C10@@QAEAAU0@ABU0@@Z
@@ -8831,7 +8830,6 @@ $L8431
 ??4cElemF@@QAEAAU0@ABU0@@Z
 ??4cElemG@@QAEAAU0@ABU0@@Z
 ??4cElemH@@QAEAAU0@ABU0@@Z
-??4cFerryCourse_0056FD60@@QAEAAU0@ABU0@@Z
 ??4cFerryTrip_005736A0@@QAEAAU0@ABU0@@Z
 ??4cFontPtr_009BFF6E@@QAEAAU0@PAVcIGZFont_009BFF6E@@@Z
 ??4cGZMessage@@QAEAAU0@ABU0@@Z
@@ -22278,7 +22276,7 @@ $L8431
 ?ApplyRoundBrush@cSTETerrain_0074D730@@AAEXIIMMP81@AEXABUtBrushContext_0074D730@@HHM@ZHPAU2@PAUtCellRect@@@Z
 ?ApplyRoute@TS__0071D920@@QAEXPAV?$vector@EV?$allocator@E@_STL@@@_STL@@IU?$SC4Rect@H@@FFEE@Z
 ?ApplyRoute@cSC4TrafficSimulator@@AAEXPBUcRouteSteps@@IU?$SC4Rect@H@@FFHE@Z
-?ApplyRoute@cSC4TrafficSimulator@@QAEXPBXIUcSC4Rect@@FFHE@Z
+?ApplyRoute@cSC4TrafficSimulator@@QAEXAAV?$vector@EV?$allocator@E@_STL@@@_STL@@IUcSC4Rect@@FFHE@Z
 ?ApplyRules@cSC4ConfigRuleManager_007D10B0@@QAEXXZ
 ?ApplyRules@cSC4NetworkTool@@AAEHABU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBIUtOverrideRule@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUtOverrideRule@@@_STL@@@2@@_STL@@U12@@_STL@@AAUtSolvedCell@@1H@Z
 ?ApplyRules@cSC4NetworkTool_00634D70@@AAEHABU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBIUtOverrideRule_00634D70@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUtOverrideRule_00634D70@@@_STL@@@2@@_STL@@U12@@_STL@@AAUtSolvedCell@@1H@Z
@@ -24171,6 +24169,7 @@ $L8431
 ?CalculateNumberOfLines@cTextFont@@QAEIPBDII@Z
 ?CalculateNumberOfLines_00899AAB@cGZFont_00899AAB@@UAEKPBXKK@Z
 ?CalculateRecyclingCenterEffect@cSC4PollutionSimulator_006E6DA0@@QAEXXZ
+?CalculateSimSpeedModifier@cSC4AutomataManager_005736A0@@QAEXXZ
 ?CalculateTextArea@cTextFont@@QAEXPBDIPAUsRect@@_N2@Z
 ?CalculateTextArea_00899AAB@cGZFont_00899AAB@@UAEXPBXKAAUcRZRect@@JJJ@Z
 ?CalculateTextArea_00899AAB@cGZFont_00899AAB@@UAEXPBXKAAUcRZRect@@_N2@Z
@@ -25556,7 +25555,7 @@ $L8431
 ?Cond_005E8CD0@G189A_005F0A10@@QAE_NPAUG189S_005F0A10@@@Z
 ?Configure@cGZThreadService@@UAEXABVcIGZString@@II@Z
 ?ConfirmRoute@TS__0071D920@@QAE_NPAV?$vector@EV?$allocator@E@_STL@@@_STL@@@Z
-?ConfirmRoute@Traffic@@QAEDPAX@Z
+?ConfirmRoute@cSC4TrafficSimulator_0070E320@@QAE_NAAV?$vector@EV?$allocator@E@_STL@@@_STL@@@Z
 ?ConfirmTrips@TS__0071D920@@QAEXPAVcISC4TrafficSource@@@Z
 ?ConfirmTrips_0071E1B0@cSC4TrafficSimulator_0071E1B0@@AAEXPAVcISC4TrafficSource@@@Z
 ?Connect@Ftp_00815D30@@QAE_NXZ
@@ -26507,9 +26506,9 @@ $L8431
 ?CreateException@@YAXABVcRZString@@@Z
 ?CreateException_005C8830@@YAXPAVcRZString@@@Z
 ?CreateException_005C8830@@YAXPAVcRZString@@PAX@Z
-?CreateFerryCourses@cSC4WatercraftManager_0056FD60@@IAEXU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant@@@@UcOccupantHash_0056FD60@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@@2@@_STL@@PAUcFerryTripInfo_0056FD60@@PAUcFerryCourse_0056FD60@@2@Z
 ?CreateFerryCourses_00570DF0@cSC4WatercraftManager_00570DF0@@IAEXU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant@@@@UcOccupantHash_00570DF0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@@2@@_STL@@PAUcFerryTripInfo_00570DF0@@PAUcFerryCourse_00570DF0@@2@Z
-?CreateFerryCourses_005736A0@cSC4WatercraftManager_005736A0@@IAEXU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcOccupantHash_005736A0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@@_STL@@PAUcFerryTripInfo_005736A0@@PAUcFerryCourse_005736A0@@2@Z
+?CreateFerryStruct@cSC4WatercraftManager_0056FD60@@IAEXU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant@@@@UcOccupantHash_0056FD60@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_0056FD60@@@_STL@@@2@@_STL@@PAUcFerryTripInfo_0056FD60@@PAUFerryStationInformation_0056FD60@@2@Z
+?CreateFerryStruct@cSC4WatercraftManager_005736A0@@IAEXU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcOccupantHash_005736A0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@@_STL@@PAUcFerryTripInfo_005736A0@@PAUFerryStationInformation_005736A0@@2@Z
 ?CreateFireDisasterManager_00579AE0@@YAPAVcISC4DisasterManagerFire_00579AE0@@XZ
 ?CreateFlames@cSC4FireOccupant_00472380@@QAEXXZ
 ?CreateFlatAreas@cSTETerrain_0074A220@@QAEX_N@Z
@@ -26570,6 +26569,7 @@ $L8431
 ?CreateLotTexture@cSC4ConstructionOccupant_005CF380@@QAEXXZ
 ?CreateLotToFaceRoad@cSC4ZoneDeveloper@@QAE_NHHHHAAV?$list@IV?$allocator@I@_STL@@@_STL@@PAPAVcISC4Lot@@@Z
 ?CreateMade@@YAPAVcMade@@XZ
+?CreateMarinaBoat@cSC4WatercraftManager_005736A0@@IAE_NU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@V?$cRZAutoRefCount@VcSC4Watercraft_005736A0@@@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@V?$cRZAutoRefCount@VcSC4Watercraft_005736A0@@@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcOccupantHash_005736A0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@V?$cRZAutoRefCount@VcSC4Watercraft_005736A0@@@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@V?$cRZAutoRefCount@VcSC4Watercraft_005736A0@@@@@_STL@@@2@@_STL@@I@Z
 ?CreateMaterial@G115M_00800D70@@QAE_NPAUG115S_00800D70@@PAPAUG115D_00800D70@@@Z
 ?CreateMessage2Standard@@YAPAVcRZMessage2Standard@@XZ
 ?CreateMessage@cGZMessageServer2@@UAE_NIIPAPAX@Z
@@ -30573,7 +30573,7 @@ $L8431
 ?DAT_00b43cec_00567C90@@3PAUB_G567_00567C90@@A
 ?DAT_00b43cec_005687C0@@3PAVcISC4City@@A
 ?DAT_00b43cec_0056C090@@3PAUcAutomataManager_0056C090@@A
-?DAT_00b43cec_0056F510@@3PAUApp56_0056F510@@A
+?DAT_00b43cec_0056F510@@3PAVcISC4City@@A
 ?DAT_00b43cec_0056FD60@@3PAVcISC4City@@A
 ?DAT_00b43cec_005704D0@@3PAUIWSrc_005704D0@@A
 ?DAT_00b43cec_00570DF0@@3PAVcISC4City@@A
@@ -30731,7 +30731,7 @@ $L8431
 ?DAT_00b43cf4_0055E1F0@@3PAVcISTETerrain@@A
 ?DAT_00b43cf4_005637E0@@3PAVcISTETerrain@@A
 ?DAT_00b43cf4_00565A10@@3PAUcIScaleSrc_00565A10@@A
-?DAT_00b43cf4_0056F510@@3PAUTer56_0056F510@@A
+?DAT_00b43cf4_0056F510@@3PAVcISTETerrain@@A
 ?DAT_00b43cf4_0056FD60@@3PAVcISTETerrain@@A
 ?DAT_00b43cf4_00571880@@3PAVcISTETerrain@@A
 ?DAT_00b43cf4_005723D0@@3PAVcISTETerrain@@A
@@ -40561,9 +40561,6 @@ $L8431
 ?FUN_0056a310@@YIXPAH@Z
 ?FUN_0056d670@@YIXPAX@Z
 ?FUN_0056d770@@YIPAHPAHH0@Z
-?FUN_0056d920@T56d920@@QAEXPAUFInfo56@@@Z
-?FUN_0056f3f0@@YIXHHUFInfo56@@@Z
-?FUN_0056f510@@YIXPAUWc56_0056F510@@HUVU56_0056F510@@PAUOb56_0056F510@@@Z
 ?FUN_0056f740@@YAIZZ
 ?FUN_005732f0@@YIXPAH@Z
 ?FUN_00573520@@YIPAHPAHH00@Z
@@ -42481,9 +42478,6 @@ $L8431
 ?FUN_006d5cf0@@YIIHHII@Z
 ?FUN_006d5df0@@YAXHPAEPAG1@Z
 ?FUN_006d5e50_006D5E50@@YGMHHHHHH@Z
-?FUN_006d64b0@Reader@@QAEXPAX@Z
-?FUN_006d64b0@T6d64b0@@QAEXH@Z
-?FUN_006d6510@Reader@@QAEDPAUPt@@@Z
 ?FUN_006d6880@@YAPAEPAE00ABUTT@@@Z
 ?FUN_006d6880@@YAPAEPBE0PAE@Z
 ?FUN_006d90f0@Map71_0071CB80@@QAEPAUE71_0071CB80@@PAH@Z
@@ -42614,7 +42608,6 @@ $L8431
 ?FUN_00724c50@WP_00725170@@QAEXPAUNode_00725170@@HHH@Z
 ?FUN_00725010@Pool_00725170@@QAEPAUNode_00725170@@I@Z
 ?FUN_007255b0@@YAIXZ
-?FUN_007257c0@@YAIZZ
 ?FUN_007257c0_004A8570@@YAHHHHPADH@Z
 ?FUN_007259b0_00726890@@YAHM@Z
 ?FUN_007267f0_007267F0@@YAXPAUE7_007267F0@@HHU1@@Z
@@ -45506,8 +45499,10 @@ $L8431
 ?Fence_00484700@G223E_00486770@@QAEXHHI@Z
 ?Ferry_00573340@g868h_W_00573340@@QAEXXZ
 ?Ferry_DockRequests@Watercraft_005704D0@@QAEXXZ
+?Ferry_InitializeCurrentRoute@cSC4Watercraft_0056F3F0@@QAEXUFerryStationInformation@@@Z
 ?Ferry_OtherStationInformation@cSC4Watercraft_00572770@@QAE?AUcStationInformation_00572770@@XZ
 ?Ferry_OtherStationInformation_005704D0@Watercraft_005704D0@@QAEPAUStInfo_005704D0@@PAU2@@Z
+?Ferry_SetStationInformation@cSC4Watercraft_005736A0@@QAEXUFerryStationInformation_005736A0@@0_N@Z
 ?Fetch@Net_5C2090_005C2090_005C2090@@QAE_NPAUUrl_5C2090_005C2090_005C2090@@PAUSink_5C2090_005C2090_005C2090@@@Z
 ?Fetch@cRegFinderP@@UAE_NI@Z
 ?FileDelete_004DF0A0@@YA_NPAVcRZString@@@Z
@@ -51352,7 +51347,7 @@ $L8431
 ?GetDistressedPowerPlantCount@cSC4PowerSimulator_006EFA10@@QAEIXZ
 ?GetDistributedGroupPositionsAvg@G132O_004F7AF0@@QAE_NIHHPAHHH@Z
 ?GetDistributedGroupPositionsAvgIntersected@G127_ASM_004F58B0@@QAE_NHHHHPAHHH@Z
-?GetDockPosition_0056FD60@cSC4WatercraftManager_0056FD60@@IAE_NPAVcISC4Occupant@@PAUcS3DVector3@@1_N@Z
+?GetDockPosition@cSC4WatercraftManager_0056FD60@@IAE_NPAVcISC4Occupant@@PAUcS3DVector3@@1_N@Z
 ?GetDocument@cGZWinHTML@@UAE_NAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
 ?GetDocument@cHTMLDocument@@UAEPBDXZ
 ?GetDocumentSize@cGZWinHTML@@UAEXAAUcRZSize@@@Z
@@ -52596,8 +52591,6 @@ $L8431
 ?GetNext@RandomIterator_006AF8D0@@QAE_NPAH0@Z
 ?GetNext@RandomIterator_006E7130@@QAE_NPAJ0@Z
 ?GetNext@RandomIterator_0075F340_0075F340@@QAE_NPAH0@Z
-?GetNext@Rd56_0056F510@@QAEDPAUCe56_0056F510@@@Z
-?GetNext@Reader_4C4@@QAE_NPAUCell_4C4@@@Z
 ?GetNext@ScanningIterator_0060CEE0@@QAE_NPAH0@Z
 ?GetNext@SpiralIterator@@QAE_NAAH0@Z
 ?GetNext@SpiralIterator_00440920@@QAE_NAAH0@Z
@@ -52621,12 +52614,7 @@ $L8431
 ?GetNext@cRandomCellIterator_006F6A70@@QAE_NPAH0@Z
 ?GetNext@cRandomIterator_00709200@@QAE_NAAH0@Z
 ?GetNext@cS3DTriangleIterator_00803370@@QAE_NPAH@Z
-?GetNext@cSC4CompressedRouteReader@@QAEDPAUsCellStep@@@Z
-?GetNext@cSC4CompressedRouteReader@@QAE_NPAUtRouteCell@@@Z
-?GetNext@cSC4CompressedRouteReader_004C38D0@@QAE_NPAUcRouteCell_004C38D0@@@Z
-?GetNext@cSC4CompressedRouteReader_0056FD60@@QAE_NPAUsRouteCell_0056FD60@@@Z
-?GetNext@cSC4CompressedRouteReader_0060C0A0@@QAE_NAAUsRouteCell_0060C0A0@@@Z
-?GetNext@cSC4CompressedRouteReader_006D6510@@QAE_NPAUsRouteCell_006D6510@@@Z
+?GetNext@cSC4CompressedRouteReader@@QAE_NAAUUncompressedData@1@@Z
 ?GetNext@cSC4LotSafeIterator_0068FA60@@QAE_NPAPAVcISC4Lot@@@Z
 ?GetNext@cScanningIterator_006BE7B0@@QAE_NAAH0@Z
 ?GetNext@cScanningIterator_006FF520@@QAE_NAAH0@Z
@@ -52890,7 +52878,7 @@ $L8431
 ?GetPathMidpoint@cSC4NetworkConstructionCrew@@QAE_NPAVcISC4NetworkOccupant@@00PAUcS3DVector3@@PAH_N@Z
 ?GetPathMidpoint@cSC4PathInfo@@UBE_NPBV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@AAUcS3DVector3@@@Z
 ?GetPathMidpoint_00605F60@cSC4NetworkConstructionCrew_00605F60@@QAE_NPAUOcc5F60_00605F60@@00PAUVec5F60_00605F60@@PAHH@Z
-?GetPathPriority_005736A0@cSC4WatercraftManager_005736A0@@IAEHPAVcSC4Watercraft_005736A0@@@Z
+?GetPathPriority@cSC4WatercraftManager_005736A0@@IAEHPAVcSC4Watercraft_005736A0@@@Z
 ?GetPathsFromEntryEdge@cSC4PathInfo@@UBEIHEAAV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z
 ?GetPathsNearEndPoint@cSC4PathInfo_0053E350@@QAE?AUcPathKeyList_0053E350@@IABUcS3DVector3@@EEM@Z
 ?GetPathsNearStartPoint@cSC4PathInfo_0053E150@@QAE?AUcPathKeyList_0053E150@@IABUcS3DVector3@@EEM@Z
@@ -55910,7 +55898,6 @@ $L8431
 ?Init@cSC4CellGrid_0051C090@@QAE_NXZ
 ?Init@cSC4City@@UAE_NXZ
 ?Init@cSC4CitySituationAdvice@@UAE_NH@Z
-?Init@cSC4CompressedRouteReader_004C3860@@QAEXPBV?$vector@EV?$allocator@E@_STL@@@_STL@@@Z
 ?Init@cSC4CrimeSimulator_006A15B0@@UAE_NXZ
 ?Init@cSC4DecalEffect_00591160_00591160_00591160@@QAEEXZ
 ?Init@cSC4DisasterInstanceEarthquake_00576BB0@@QAE_NHH@Z
@@ -57730,7 +57717,6 @@ $L8431
 ?LaunchCity_007AFAA0@cSC4WinRegionScreen_007AFAA0@@QAE_NPAVcISC4RegionalCity@@@Z
 ?LaunchFerry@cSC4WatercraftManager_00570DF0@@IAE_NU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant@@@@UcOccupantHash_00570DF0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@@2@@_STL@@0PAUcFerryTripInfo_00570DF0@@@Z
 ?LaunchFerry_005736A0@cSC4WatercraftManager_005736A0@@IAE_NU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcOccupantHash_005736A0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@@_STL@@0PAUcFerryTripInfo_005736A0@@@Z
-?LaunchHarborBoat_005736A0@cSC4WatercraftManager_005736A0@@IAE_NU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@V?$cRZAutoRefCount@VcSC4Watercraft_005736A0@@@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@V?$cRZAutoRefCount@VcSC4Watercraft_005736A0@@@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcOccupantHash_005736A0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@V?$cRZAutoRefCount@VcSC4Watercraft_005736A0@@@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@V?$cRZAutoRefCount@VcSC4Watercraft_005736A0@@@@@_STL@@@2@@_STL@@I@Z
 ?LaunchRegionalCity@cSC4WinRegionScreen_007ADC20@@QAE_NAAUcRegionalCityRef_007ADC20@@@Z
 ?LaunchTimeZeroEffects_005B87B0@Eff5B_005B87B0@@QAEXPAUPart5B_005B87B0@@@Z
 ?LaunchTimeZeroEffects_005B8B50@cSC4ParticlesEffect_005B8B50@@AAEXPAUcParticle_005B8B50@@@Z
@@ -58650,7 +58636,6 @@ $L8431
 ?M@G120_0045DDF0@@QAEXMMPAH0@Z
 ?M@G120_0048F490@@QAE_NPAUG120_Occ_0048F490@@HHI@Z
 ?M@G120_00619790@@QAEXHEE@Z
-?M@G120_006D64B0@@QAEXPAUG120V_006D64B0@@@Z
 ?M@G120_00798380@@QAEXI@Z
 ?M@G120_007E5910@@QAEXII@Z
 ?M@G120_007F6620@@QAEXPAM@Z
@@ -59752,7 +59737,6 @@ $L8431
 ?Next@cRZRandom@@QAEHI@Z
 ?Next@cRZRandom_0057AF10@@QAEHXZ
 ?Next@cRandomSequence_007184E0@@QAE_NAAH@Z
-?Next@cSC4CompressedRouteReader_004C3860@@QAE_NPAUcSC4RouteStep_004C3860@@@Z
 ?Next@cSC4LuaHost@@UAEHH@Z
 ?Next@cSC4LuaHost@@WDI@AEHH@Z
 ?Next@cSCLua@@UAEHH@Z
@@ -60242,7 +60226,6 @@ $L8431
 ?Open@cRZIniFile@@UAE_N_N@Z
 ?Open@cRZTextFile@@UAE_NIII@Z
 ?Open@cRZTextFileX@@QAE_NHHH@Z
-?Open@cSC4CompressedRouteReader_0056FD60@@QAEXPBUcRouteBytes_0056FD60@@@Z
 ?Open@cSC4DBSegmentIStream_005D22F0@@UAE_NPAVcISC4DBSegment@@ABUcGZPersistResourceKey@@@Z
 ?Open@cSC4FileTokenizer_00623020@@QAE_NPAX@Z
 ?Open@cSC4LuaHost@@UAE_NH@Z
@@ -62066,6 +62049,7 @@ $L8431
 ?PopulateNetworkOccupantForCrimeLayer@cSC4TrafficAutomataManager_0054FA10@@UAE_NPAVcISC4NetworkOccupant@@PAUcTrafficCell_0054FA10@@MIH@Z
 ?PopulateVisibleArea@Mgr_00552000@@QAEXM@Z
 ?PopulateVisibleArea@cSC4WatercraftManager_005723D0@@QAEXM@Z
+?PopulateVisibleArea@cSC4WatercraftManager_005736A0@@IAEXM@Z
 ?PopulateZone@cSC4LandfillZone_006BCD70@@QAEXXZ
 ?Population_007ED0F0@View3D_007ED0F0@@QAEXXZ
 ?Popup2_00485B00@@YAHPAUEd2_00485B00@@HHPAUVec2_00485B00@@HH@Z
@@ -69767,7 +69751,6 @@ $L8431
 ?SetCountry@cRZLangUtilityX@@UAEXI@Z
 ?SetCountry@cRZLanguageUtility@@UAEXI@Z
 ?SetCourses@cSC4Watercraft_00570DF0@@QAEXUcFerryCourse_00570DF0@@0_N@Z
-?SetCourses@cSC4Watercraft_005736A0@@QAEXUcFerryCourse_005736A0@@0_N@Z
 ?SetCraneYaw@cSC4ConstructionOccupant_005CBE10@@QAEXM@Z
 ?SetCraneYaw_005CD570@CO_005CD570@@QAEXM@Z
 ?SetCurrent@G145_00771940@@QAEXH_N0@Z
@@ -69846,9 +69829,8 @@ $L8431
 ?SetData@PCurve_006E2110@@QAEXABV?$vector@U?$SC4Point@M@@V?$allocator@U?$SC4Point@M@@@_STL@@@_STL@@@Z
 ?SetData@RC6EC_006EC820@@QAE_NPAX@Z
 ?SetData@RC_004CB740@@QAEXPAX@Z
-?SetData@Rd56_0056F510@@QAEHPAUVU56_0056F510@@@Z
-?SetData@Reader_4C4@@QAEXPBUcRouteSteps@@@Z
 ?SetData@cGZPersistBinaryResource@@UAE_NPAXI@Z
+?SetData@cSC4CompressedRouteReader@@QAEXPAV?$vector@EV?$allocator@E@_STL@@@_STL@@@Z
 ?SetDataAndName@cFreshPlayer@@UAE_NPAVcFreshScore@@ABVcRZString@@@Z
 ?SetDataDirectory@cGZFileSystem@@UAE_NABVcIGZString@@@Z
 ?SetDataSource@TB843_007BF670@@QAEXIMM@Z
@@ -70756,6 +70738,7 @@ $L8431
 ?SetName_006639A0@@YAXPAUcRZStringArg_006639A0@@PAUcSC4Thing_006639A0@@U1@H@Z
 ?SetNames@CrashReporter44_0044ACD0@@QAEXABVcRZString@@0@Z
 ?SetNames@cRZCrashReporterY@@QAEXABVcRZString@@0@Z
+?SetNbrRouteData@cSC4Watercraft_0056F510@@QAEXV?$vector@EV?$allocator@E@_STL@@@_STL@@PAVcISC4Occupant@@@Z
 ?SetNetworkFilter@cDataMapFilter_007A49B0@@QAEX_N@Z
 ?SetNetworkFlag@G57_0065A900@@QAEXH@Z
 ?SetNewDirectoryEntryFilter@cRZDirectory@@QAEXABVcRZString@@_N@Z
@@ -71205,7 +71188,6 @@ $L8431
 ?SetRotation@cOwner_007C22F0@@QAEXXZ
 ?SetRotation@cSC4View3DWin_007E61D0@@QAE_NH@Z
 ?SetRotationsCreatedFor@cSC43DPlaceableObject_005EBBF0@@QAEXH@Z
-?SetRoute@cSC4CompressedRouteReader_004C38D0@@QAEXPBV?$vector@EV?$allocator@E@_STL@@@_STL@@@Z
 ?SetRoute@cSC4Watercraft_005710A0@@QAEXV?$vector@EV?$allocator@E@_STL@@@_STL@@PAVcISC4Occupant@@@Z
 ?SetRouteInfo@G106T_005559D0@@QAE_NPAUG106R_005559D0@@_NH@Z
 ?SetRow@cRowsFloat8@@QAEXABV?$vector@MV?$allocator@M@_STL@@@_STL@@I@Z
@@ -75409,7 +75391,6 @@ $L8431
 ?UpdateBalanceSheetInfo@gm611Budget@@QAEXXZ
 ?UpdateBars@cGZWinF2@@QAEXXZ
 ?UpdateBars@cGZWinTreeView_009D354F@@QAEXXZ
-?UpdateBoats_005736A0@cSC4WatercraftManager_005736A0@@IAEXM@Z
 ?UpdateBothGridsByPosition_006F64F0@cSC4ProtectionSimulator_64F0_006F64F0@@QAEXMMM@Z
 ?UpdateBounds@cCellGroup_005DF370_005DF370@@QAEXPA_N@Z
 ?UpdateBounds@cSC4TerrainMeshOwner_007609B0@@QAEXAAUcTerrainMesh_007609B0@@@Z
@@ -75703,7 +75684,6 @@ $L8431
 ?UpdateSignpost@cSC4WinRegionView_007B59B0@@QAEXPAUSign@@@Z
 ?UpdateSignpostHeights@PD6F_006F1270@@QAEXH@Z
 ?UpdateSimSpeed_00507BF0_0050A7B0@cSC4AutomataManager_0050A7B0@@QAEXXZ
-?UpdateSimSpeed_005736A0@cSC4AutomataManager_005736A0@@QAEXXZ
 ?UpdateSimulationClock@cSC4View3DWin_007EA6E0@@QAEXXZ
 ?UpdateSituationFields@Adv_00423E20@@QAEXXZ
 ?UpdateSituationFields@cSC4CitySituationAdvice@@UAEXXZ

@@ -5,6 +5,7 @@
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
 #include "cISC4TrafficSimulator.h"
+#include "cSC4CompressedRouteReader.h"
 
 struct cRGBAColor_0060C0A0 { uint8_t red, green, blue, alpha; };
 
@@ -50,24 +51,6 @@ public:
 	virtual void vfn_0x78_0060C0A0(); virtual void vfn_0x7c_0060C0A0();
 	virtual void AddViewObject(void *view, int layer, int priority);   // +0x80
 };
-typedef std::vector<uint8_t> tCompressedRoute_0060C0A0;
-struct sRouteCell_0060C0A0
-{
-	short x, z;
-	uint8_t inFlags, outFlags, isStep, entryEdge, exitEdge, field_0x09;
-};
-class cSC4CompressedRouteReader_0060C0A0
-{
-public:
-	cSC4CompressedRouteReader_0060C0A0(const tCompressedRoute_0060C0A0 &route);   // 0x006D64B0
-	bool GetNext(sRouteCell_0060C0A0 &cell);                             // 0x006D6510
-private:
-	const tCompressedRoute_0060C0A0 *mRoute;
-	const uint8_t *mNext;
-	uint8_t mStepsLeft, mStepIndex, mStepBits;
-	bool mDone;
-	sRouteCell_0060C0A0 mCell;
-};
 class cISTETerrain_0060C0A0;
 extern cISC43DRender_0060C0A0 *DAT_00b43dd0_0060C0A0;
 extern cISTETerrain_0060C0A0 *DAT_00b43cf4_0060C0A0;
@@ -105,19 +88,20 @@ bool cSC4NetworkLayoutCustomView_0060C0A0::InitCustomView()
 		mPathView->Init();
 		std::vector<cS3DVector3> points;
 		std::vector<cS3DVector3> smoothed;
-		std::list<tCompressedRoute_0060C0A0> routes;
+		std::list<std::vector<uint8_t> > routes;
 		traffic->GetAllFerryRoutes(routes);
-		for (std::list<tCompressedRoute_0060C0A0>::iterator route = routes.begin(), last = routes.end(); route != last; ++route)
+		for (std::list<std::vector<uint8_t> >::iterator route = routes.begin(), last = routes.end(); route != last; ++route)
 		{
 			cRGBAColor_0060C0A0 color;
 			color.red = color.green = color.blue = color.alpha = 0xff;
 			mPathView->SetThickness(18.0f);
 			mPathView->NewPath(color, 2.0f, 0);
 			mPathView->SetPathTexture(0xabe9eb36, 0.25f);
-			cSC4CompressedRouteReader_0060C0A0 reader_0060C0A0(*route);
+			cSC4CompressedRouteReader reader;
+			reader.SetData(&*route);
 			points.clear();
-			sRouteCell_0060C0A0 cell;
-			while (reader_0060C0A0.GetNext(cell))
+			cSC4CompressedRouteReader::UncompressedData cell;
+			while (reader.GetNext(cell))
 				points.push_back(GetCellPosition_0060C0A0(terrain, cell.x, cell.z));
 
 			// Twice: every second point becomes the middle of the cubic curve through it and the next three.

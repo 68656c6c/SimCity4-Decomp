@@ -16,6 +16,7 @@
 #include "cISC4Lot.h"
 #include "cISC4NeighborConnection.h"
 #include "cISC4TrafficSource.h"
+#include "cSC4CompressedRouteReader.h"
 
 extern float DAT_00b21858_004C38D0;                             // 0x00B21858, fill value of an unset vector component
 
@@ -41,32 +42,6 @@ public:
 };
 
 extern cISC4City *gCity_004C38D0;                                  // 0x00B43CEC
-
-typedef std::vector<uint8_t> CompressedRoute_004C38D0;
-
-struct cRouteCell_004C38D0
-{
-	short x, z;                                           // +0x00
-	uint8_t pathType;                                     // +0x04
-	uint8_t nextPathType;                                 // +0x05
-	uint8_t isStep;                                       // +0x06
-	uint8_t entryEdge;                                    // +0x07, 0xff at the start of the route
-	uint8_t exitEdge;                                     // +0x08, 0xff at its end
-	uint8_t field_0x09;
-};
-
-class cSC4CompressedRouteReader_004C38D0
-{
-public:
-	void SetRoute(const CompressedRoute_004C38D0 *route);          // 0x006D64B0
-	bool GetNext(cRouteCell_004C38D0 *cell);                       // 0x006D6510
-private:
-	const CompressedRoute_004C38D0 *route;
-	const uint8_t *next;
-	uint8_t stepsLeft, stepIndex, stepBits;
-	bool done;
-	cRouteCell_004C38D0 cell;
-};
 
 typedef std::list<cSC4TripData> TripList_004C38D0;
 
@@ -115,7 +90,7 @@ public:
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70_004C38D0();
-	virtual const CompressedRoute_004C38D0 *GetFerryRouteBetweenTiles(int fromX, int fromZ, int toX, int toZ);   // +0x74
+	virtual std::vector<uint8_t> *GetFerryRouteBetweenTiles(int fromX, int fromZ, int toX, int toZ);   // +0x74
 };
 extern cISC4TrafficSimulator_004C38D0 *gTrafficSimulator_004C38D0;                      // 0x00B43DA8
 
@@ -125,7 +100,7 @@ public:
 	virtual void vfn_0x00_004C38D0(); virtual uint32_t AddRef(); virtual uint32_t Release();
 	cISC4ViewObject3D();                                       // 0x007DDD50
 	bool Init();                                          // 0x007DCD90
-	void SetScale(float scale);                           // 0x008B6DE0
+	void SetScale(float scale);   // 0x008B6DE0
 	void NewPath(cPathColor_004C38D0 color, float height, int arrows);   // 0x007DDC50
 	void AddPathVertex(const cS3DVector3 &vertex);        // 0x007DDB30
 private:
@@ -308,13 +283,13 @@ void cSC4ViewInputControlQuery_004C38D0::MakeRoutePath(cISC4TrafficSource *sourc
 	SC4Rect<int32_t> bounds;
 	bounds = source->GetSourceCells();
 	short lastX, lastZ, endX, endZ;
-	cSC4CompressedRouteReader_004C38D0 reader;
+	cSC4CompressedRouteReader reader;
 
 	if (!(route.flags & 1) && returnTrip)
 	{
 		// the way back has its own path, from the route's cell to the occupant
 		startsAtCell = true;
-		reader.SetRoute(&route.returnRoute);
+		reader.SetData(&route.returnRoute);
 		end = position;
 		endX = bounds.left;
 		endZ = bounds.top;
@@ -327,7 +302,7 @@ void cSC4ViewInputControlQuery_004C38D0::MakeRoutePath(cISC4TrafficSource *sourc
 	else
 	{
 		reversed = returnTrip;
-		reader.SetRoute(&route.route);
+		reader.SetData(&route.route);
 		start = position;
 		lastX = bounds.left;
 		lastZ = bounds.top;
@@ -338,12 +313,12 @@ void cSC4ViewInputControlQuery_004C38D0::MakeRoutePath(cISC4TrafficSource *sourc
 	}
 	to = start;
 
-	cRouteCell_004C38D0 cell;
-	while (reader.GetNext(&cell))
+	cSC4CompressedRouteReader::UncompressedData cell;
+	while (reader.GetNext(cell))
 	{
 		if (!cell.isStep)
 		{
-			const CompressedRoute_004C38D0 *link = gTrafficSimulator_004C38D0->GetFerryRouteBetweenTiles(lastX, lastZ, cell.x, cell.z);
+			std::vector<uint8_t> *link = gTrafficSimulator_004C38D0->GetFerryRouteBetweenTiles(lastX, lastZ, cell.x, cell.z);
 			if (link)
 			{
 				cS3DVector3 point(DAT_00b21858_004C38D0);
@@ -358,11 +333,11 @@ void cSC4ViewInputControlQuery_004C38D0::MakeRoutePath(cISC4TrafficSource *sourc
 					color.alpha = (1.0 - pow(0.75, route.travellers + 1.0)) * 255.0;
 					pathView->NewPath(color, 0.2f, 0);
 
-					cSC4CompressedRouteReader_004C38D0 linkReader;
-					linkReader.SetRoute(link);
+					cSC4CompressedRouteReader linkReader;
+					linkReader.SetData(link);
 					bool draw = true;                     // every other cell
-					cRouteCell_004C38D0 linkCell;
-					while (linkReader.GetNext(&linkCell))
+					cSC4CompressedRouteReader::UncompressedData linkCell;
+					while (linkReader.GetNext(linkCell))
 					{
 						if (draw)
 						{
@@ -379,7 +354,7 @@ void cSC4ViewInputControlQuery_004C38D0::MakeRoutePath(cISC4TrafficSource *sourc
 
 		lastX = cell.x;
 		lastZ = cell.z;
-		const cPathStyle_004C38D0 &style = kPathStyles_004C38D0[cell.pathType];
+		const cPathStyle_004C38D0 &style = kPathStyles_004C38D0[cell.travelType];
 		cISC4TrafficNetworkMap::TileInfo *node = occupantManager->SafeGetTileInfoAtCell(lastX, lastZ);
 		bool found = false;
 		for (; node; node = node->next)
@@ -411,7 +386,7 @@ void cSC4ViewInputControlQuery_004C38D0::MakeRoutePath(cISC4TrafficSource *sourc
 			from.y += style.height;
 			to[1] += style.height;
 
-			visible = (mask & (1 << cell.pathType)) != 0;
+			visible = (mask & (1 << cell.travelType)) != 0;
 			if (visible)
 			{
 				// a new piece with its own arrow at every eighth cell
@@ -423,7 +398,7 @@ void cSC4ViewInputControlQuery_004C38D0::MakeRoutePath(cISC4TrafficSource *sourc
 					else
 						newPiece = (cell.x & 7) == 0;
 				}
-				if (cell.pathType != lastType || newPiece)
+				if (cell.travelType != lastType || newPiece)
 				{
 					cPathColor_004C38D0 color = style.color;
 					color.alpha = (1.0 - pow(1.0f - style.transparency, route.travellers + 1.0f)) * 255.0;
@@ -454,11 +429,11 @@ void cSC4ViewInputControlQuery_004C38D0::MakeRoutePath(cISC4TrafficSource *sourc
 			cS3DVector3 cellPosition(DAT_00b21858_004C38D0);
 			city->CellCenterToPosition(cell.x, cell.z, cellPosition.x, cellPosition.z);
 			cellPosition.y = GetClampedAltitude_004C38D0(terrain, cellPosition.x, cellPosition.z) + style.height;
-			if (cell.pathType != lastType)
+			if (cell.travelType != lastType)
 			{
 				if (visible && lastType < 9)
 					pathView->AddPathVertex(cellPosition);
-				visible = (mask & (1 << cell.pathType)) != 0;
+				visible = (mask & (1 << cell.travelType)) != 0;
 				if (visible)
 				{
 					cPathColor_004C38D0 color = style.color;
@@ -470,7 +445,7 @@ void cSC4ViewInputControlQuery_004C38D0::MakeRoutePath(cISC4TrafficSource *sourc
 			}
 			to = cellPosition;
 		}
-		lastType = cell.pathType;
+		lastType = cell.travelType;
 		++count;
 	}
 

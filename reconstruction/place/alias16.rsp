@@ -1,3 +1,6 @@
+"/alternatename:?EnlargeBlock2_007A7FF0@@YAXPAIH0HHH@Z=?G213Up_007A6E60_007A6E60@@YAXPAHH0HII@Z"
+"/alternatename:?EnlargeBlock4_007A7FF0@@YAXPAIH0HHH@Z=?Enlarge4x@cPixelScaler_007A6EE0@@SAXPAIH0HII@Z"
+"/alternatename:?EnsureCaretVisible_009C0A95@cGZWinTextEdit_009C0A95@@QAEXXZ=?PutInsertionPositionInView@cGZWinTextEdit@@QAEXXZ"
 "/alternatename:?EnsureFirstLine_009BF5B7@cGZWinTextEdit_009BF5B7@@QAEXXZ=?EnsureLine@TE@@QAEXXZ"
 "/alternatename:?EnsureVar_00944D45@cClassBA2E7953_00944D45@@QAE_NPBUcIName_00944D45@@@Z=?EnsureVar@cClassBA2E7953@@QAE_NPBUcIName@@@Z"
 "/alternatename:?Enter@AsInst_004F6B30@@QAE_NPAUAsRegion_004F6B30@@@Z=?AddInstance@tGroup_004F6050@@QAE_NPBUtAudioInstance_004F6050@@@Z"
@@ -657,6 +660,3 @@
 "/alternatename:?F006244b0@G138_00624860@@QAEPAUG138R_00624860@@HH@Z=?F@C_6244B0_006244B0@@QAEIII@Z"
 "/alternatename:?F006267d0@El_006312C0@@QAEXPBU1@@Z=?Assign@T_6267D0_006267D0@@QAEPAU1@PBU1@@Z"
 "/alternatename:?F006310f0@Vc_006312C0@@QAEXPAUEl_006312C0@@PBU2@PBQBU2@HH@Z=?_M_insert_overflow@?$vector@UtNetworkTile_00632060@@V?$allocator@UtNetworkTile_00632060@@@_STL@@@_STL@@IAEXPAUtNetworkTile_00632060@@ABU3@ABU__false_type@2@I_N@Z"
-"/alternatename:?F0063f400_0063F700@@YAXH@Z=?ReadSupportStructureInfo_0063F400@@YAXIPAV?$hash_map@IUT63@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUT63@@@_STL@@@3@@_STL@@@Z"
-"/alternatename:?F00645570@gthkS2@@QAEXXZ=?Abort@G196A_00645570@@QAEXXZ"
-"/alternatename:?F00648a90@C_00648BC0@@QAEXXZ=?FUN_00648a90_00648A90@@YA_NXZ"

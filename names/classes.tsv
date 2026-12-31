@@ -658,3 +658,6 @@ date	functions	old	new	original	grade	version
 2026-12-31	0064EFE0	cSC4PowerLineTool_0064EFE0	cSC4PowerLineTool	cSC4PowerLineTool	certain	4.cf51.3
 2026-12-31	0070E0B0	G183_T_0070E0B0	cSC4TripData	cSC4TripData	certain	4.cf51.3
 2026-12-31	0070E160	G170B_Trip_0070E160	cSC4TripData	cSC4TripData	certain	4.cf51.3
+2026-12-31	006D64B0	G120_006D64B0	cSC4CompressedRouteReader	cSC4CompressedRouteReader	certain	4.cf51.3
+2026-12-31	006D6510	cSC4CompressedRouteReader_006D6510	cSC4CompressedRouteReader	cSC4CompressedRouteReader	certain	4.cf51.3
+2026-12-31	0070E320	Traffic	cSC4TrafficSimulator_0070E320	cSC4TrafficSimulator	certain	4.cf51.3

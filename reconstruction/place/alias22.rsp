@@ -1,5 +1,3 @@
-"/alternatename:?F_00795020_00797430@G235_00797430_00797430@@QAEXXZ=?UpdateStatusText@cSC4WinAnimationRecorder_00795020@@QAEXXZ"
-"/alternatename:?F_00795e50_00797430@G235_00797430_00797430@@QAEXXZ=?WriteOutputBitmaps@cSC4WinAnimationRecorder_00795E50@@QAEEXZ"
 "/alternatename:?F_00797290_00797430@G235_00797430_00797430@@QAEXXZ=?Stop@Rec@@QAEDXZ"
 "/alternatename:?F_007AC620@G119_W_007AD3B0@@QAEXHH@Z=?SetMouseScroll@cSC4WinRegionScroll_007AC620@@QAEXHH@Z"
 "/alternatename:?F_007B5430_007B5D50@G1724_007B5D50_007B5D50@@QAEXPAUG1724C_007B5D50_007B5D50@@@Z=?UpdateCity@cSC4WinRegionView@@QAEXPAUsRegionCityInfo_007B5430@@@Z"
@@ -122,6 +120,7 @@
 "/alternatename:?Ferry_00573340@g868h_W_00573340@@QAEXXZ=?Ferry_DockRequests@Watercraft_005704D0@@QAEXXZ"
 "/alternatename:?Ferry_OtherStationInformation@cSC4Watercraft_00572770@@QAE?AUcStationInformation_00572770@@XZ=?Get@G171_W_0056F480@@QAEPAUG171_FS_0056F480@@PAU2@@Z"
 "/alternatename:?Ferry_OtherStationInformation_005704D0@Watercraft_005704D0@@QAEPAUStInfo_005704D0@@PAU2@@Z=?Get@G171_W_0056F480@@QAEPAUG171_FS_0056F480@@PAU2@@Z"
+"/alternatename:?Ferry_SetStationInformation@cSC4Watercraft_005736A0@@QAEXUFerryStationInformation_005736A0@@0_N@Z=?F@G162W_0056F670@@QAEXUG162F_0056F670@@0_N@Z"
 "/alternatename:?FileDelete_004DF0A0@@YA_NPAVcRZString@@@Z=?DeleteFileByName@cRZFile@@KA_NABVcIGZString@@@Z"
 "/alternatename:?FileDelete_0097AC93@@YA_NPAX@Z=?DeleteFileByName@cRZFile@@KA_NABVcIGZString@@@Z"
 "/alternatename:?FileExists@@YADPAVcRZString@@@Z=?FileExists@cRZFile@@KA_NABVcIGZString@@@Z"
