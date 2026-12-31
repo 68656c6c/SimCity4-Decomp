@@ -117,11 +117,9 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 	spans.resize(mRowCount + 1);
 	gRowsAlongX_00B464F0 = sideX != 0;
 	bool lastStepWasX = true;
-	// codegen-only: an iterator beside the pointer to the current row; known only from the bytes
-	std::vector<cSpan>::iterator nextSpan = spans.begin();
-	spans[row].low = 100000;
-	spans[row].high = -100000;
-	cSpan *span = &*nextSpan;
+	cSpan *span = &spans[row];
+	span->low = 100000;
+	span->high = -100000;
 	for (;;)
 	{
 		if (gRowsAlongX_00B464F0)
@@ -176,15 +174,22 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 				x--;
 			lastStepWasX = true;
 		}
-		// codegen-only: a reference to the chosen parameter; known only from the bytes
-		const int &sameRow = lastStepWasX ? sideX : sideZ;
-		if (!sameRow)
+		if (lastStepWasX)
+		{
+			if (!sideX)
+			{
+				row++;
+				span++;
+				spans[row].low = 100000;
+				spans[row].high = -100000;
+			}
+		}
+		else if (!sideZ)
 		{
 			row++;
-			++nextSpan;
+			span++;
 			spans[row].low = 100000;
 			spans[row].high = -100000;
-			span = &*nextSpan;
 		}
 	}
 	int widen;

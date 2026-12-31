@@ -476,41 +476,43 @@ void RenderBitmap(ScanConverter *sc, int unused, unsigned char boundsOnly, Alloc
 				long column = position - left;
 				Crossing *second;
 				Crossing *first = sc->columns[position];
-				if (first && (second = first->next) != 0)
+				if (!first)
+					continue;
+				second = first->next;
+				if (!second)
+					continue;
+				winding = 0;
+				do
 				{
-					winding = 0;
-					do
+					long y0, y1;
+					FIND_SPAN_KEYS(y0, y1)
+					y0 >>= 1;
+					y1 >>= 1;
+					if (y1 - y0 < 64)
 					{
-						long y0, y1;
-						FIND_SPAN_KEYS(y0, y1)
-						y0 >>= 1;
-						y1 >>= 1;
-						if (y1 - y0 < 64)
+						long row0 = (y0 + y1 - 64) >> 7;
+						long row1 = row0 + 1;
+						if (row0 < bottom)
+							row0 = bottom;
+						if (row1 >= top)
+							row1 = top - 1;
+						if (!(bitmap[(column >> 3) + ROW_OFFSET(row0)] & (0x80 >> (column & 7))) &&
+							!(bitmap[(column >> 3) + ROW_OFFSET(row1)] & (0x80 >> (column & 7))))
 						{
-							long row0 = (y0 + y1 - 64) >> 7;
-							long row1 = row0 + 1;
-							if (row0 < bottom)
-								row0 = bottom;
-							if (row1 >= top)
-								row1 = top - 1;
-							if (!(bitmap[(column >> 3) + ROW_OFFSET(row0)] & (0x80 >> (column & 7))) &&
-								!(bitmap[(column >> 3) + ROW_OFFSET(row1)] & (0x80 >> (column & 7))))
-							{
-								long middle = first->key >> 1;
-								row1 = second->key >> 1;
-								if (middle > centreY)
-									middle = (middle + row1 - 2) >> 1;
-								else
-									middle = (middle + row1 + 1) >> 1;
-								middle >>= 6;
-								long offset = ROW_OFFSET(middle);
-								bitmap[(column >> 3) + offset] |= (0x80 >> (column & 7));
-								used = 1;
-							}
+							long middle = first->key >> 1;
+							row1 = second->key >> 1;
+							if (middle > centreY)
+								middle = (middle + row1 - 2) >> 1;
+							else
+								middle = (middle + row1 + 1) >> 1;
+							middle >>= 6;
+							long offset = ROW_OFFSET(middle);
+							bitmap[(column >> 3) + offset] |= (0x80 >> (column & 7));
+							used = 1;
 						}
-						first = second->next;
-					} while (first && (second = first->next) != 0);
-				}
+					}
+					first = second->next;
+				} while (first && (second = first->next) != 0);
 			}
 			sc->columnDropoutUsed |= used;
 		}
@@ -521,4 +523,3 @@ void RenderBitmap(ScanConverter *sc, int unused, unsigned char boundsOnly, Alloc
 // submitted: 68656c6c; model claude-opus-5-6
 // improves: 008AAB3E
 // submitted: 68656c6c; model claude-opus-5-6
-// improves: 008AAB3E
