@@ -1,6 +1,4 @@
 #include <string.h>
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4Demand.h"
 #include "cISC4DemandSimulator.h"
 #include "cISC4Lot.h"
@@ -8,6 +6,8 @@
 #include "cISC4NeighborConnection.h"
 #include "cISC4NeighborsSimulator.h"
 #include "cISCPropertyHolder.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cRZAutoRefCount.h"
 typedef unsigned int u32_0070DE70;
 #define V4_0070DE70(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define V16_0070DE70(n) V4_0070DE70(n##a) V4_0070DE70(n##b) V4_0070DE70(n##c) V4_0070DE70(n##d)
@@ -366,49 +366,13 @@ inline uint32_t GetVal(cISCPropertyHolder *holder, int index)
 #include <new>
 #include <list>
 #include <vector>
-cIGZFramework *RZGetFramework();
-struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
-extern cIGZAllocatorService *DAT_00b207dc;   // 0xB207DC
 
-template <class T> class ListAlloc
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc<U> other; };
-	ListAlloc() {}
-	ListAlloc(const ListAlloc &) {}
-	template <class U> ListAlloc(const ListAlloc<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service()
-	{
-		if (DAT_00b207dc == 0)
-		{
-			AllocHold hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			DAT_00b207dc = hold.p;
-		}
-		return DAT_00b207dc;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc<T> &, const ListAlloc<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const ListAlloc<U> &) { return false; }
 
 typedef std::vector<unsigned long> tValueArray;
 bool GetPropertyValues(cISCPropertyHolder *holder, uint32_t id, tValueArray &values);         // 0x005FF510
 void SetPropertyValues(cISCPropertyHolder *holder, uint32_t id, const tValueArray &values);   // 0x005FE6B0
 
-typedef std::list<cISC4NeighborConnection *, ListAlloc<cISC4NeighborConnection *> > tConnectionList;
+typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborConnection> > > tConnectionList;
 extern cISC4NeighborsSimulator *DAT_00b43d8c;
 
 

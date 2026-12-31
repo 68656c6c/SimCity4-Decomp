@@ -1,45 +1,9 @@
 #include <list>
 #include <new>
 #include <stddef.h>
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
-cIGZFramework *RZGetFramework();
-struct AllocHold_00494DA0 { cIGZAllocatorService *p; ~AllocHold_00494DA0(); };   // 0x411870
-extern cIGZAllocatorService *gOccupantAllocService_00494DA0;   // 0xB207E4
+#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4Occupant.h"
 
-template <class T> class OccupantAlloc_00494DA0
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef OccupantAlloc_00494DA0<U> other; };
-	OccupantAlloc_00494DA0() {}
-	OccupantAlloc_00494DA0(const OccupantAlloc_00494DA0 &) {}
-	template <class U> OccupantAlloc_00494DA0(const OccupantAlloc_00494DA0<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_00494DA0()
-	{
-		if (gOccupantAllocService_00494DA0 == 0)
-		{
-			AllocHold_00494DA0 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gOccupantAllocService_00494DA0 = hold.p;
-		}
-		return gOccupantAllocService_00494DA0;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00494DA0()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00494DA0()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const OccupantAlloc_00494DA0<T> &, const OccupantAlloc_00494DA0<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const OccupantAlloc_00494DA0<T> &, const OccupantAlloc_00494DA0<U> &) { return false; }
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -80,8 +44,7 @@ bool StrEq_00494DA0(const StdStr_00494DA0*, const char*);
 __forceinline bool IsOff_00494DA0(const RZStr_00494DA0& v) { return v.s.e - v.s.b == 3 && memcmp(v.s.b, "off", v.s.e - v.s.b) == 0; }
 struct Cfg_00494DA0 { V4 V4 virtual bool GetString(const RZStr_00494DA0&, RZStr_00494DA0&, bool); };
 struct Fw_00494DA0 { V4 V1 virtual bool GetService_00494DA0(uint, uint, void*); V4 V4 V4 V1 V1 V1 virtual Cfg_00494DA0* GetCfg(); };
-struct Occ_00494DA0 { V1 V1 virtual void Release(); V4 virtual int Id(); V16 V4 V4 virtual bool Flag(int); };
-typedef std::list<Occ_00494DA0*, OccupantAlloc_00494DA0<Occ_00494DA0*> > List_00494DA0;
+typedef std::list<cISC4Occupant*, cGZAllocatorServiceSTLAllocator<cISC4Occupant*> > List_00494DA0;
 struct OccMgr_00494DA0 { V1 virtual void AddRef(); virtual void Release(); V16 V16 V1 V1 V1 virtual void Fill(List_00494DA0*, int, int, int, int); };
 struct Prov_00494DA0 { V16 V16 V4 virtual R_00494DA0* Get(); };
 struct City_00494DA0 { V1 virtual void AddRef(); virtual void Release(); V4 virtual int SizeX(); virtual int SizeZ(); };
@@ -109,8 +72,8 @@ struct cSC4ModelMaker_00494DA0
     OccMgr_00494DA0* f54; R_00494DA0* f58; int f5c; char p60[0x68 - 0x60]; R_00494DA0* f68; R_00494DA0* f6c; City_00494DA0* f70; AnimC_00494DA0* f74;
     char p78[0xb8 - 0x78]; bool bgOn; char pb9[3]; BgLoader_00494DA0* bg; char pc0; bool ignoreBugs; char pc2[0x10c - 0xc2];
     int f10c, f110;
-    void DoOccCreated_00494DA0(Occ_00494DA0*, bool, int);
-    void DoOccShown_00494DA0(Occ_00494DA0*, bool, int);
+    void DoOccCreated_00494DA0(cISC4Occupant*, bool, int);
+    void DoOccShown_00494DA0(cISC4Occupant*, bool, int);
     void UpdateRect_00494DA0();
     void DoPostCityInit();
 };
@@ -178,9 +141,9 @@ void cSC4ModelMaker_00494DA0::DoPostCityInit()
         List_00494DA0::iterator end = l.end();
         for (; it != end; ++it)
         {
-            Occ_00494DA0* occupant = *it;
-            bool shown = occupant->Flag(4);
-            int id = occupant->Id();
+            cISC4Occupant* occupant = *it;
+            bool shown = occupant->IsFlagSet(4);
+            int id = occupant->GetType();
             DoOccCreated_00494DA0(occupant, shown, id);
             DoOccShown_00494DA0(occupant, shown, id);
             occupant->Release();

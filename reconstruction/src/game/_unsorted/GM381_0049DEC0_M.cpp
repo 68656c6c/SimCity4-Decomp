@@ -4,48 +4,9 @@
 #include <deque>
 #include <new>
 #include "cRZCriticalSection.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4Occupant.h"
 #include "cISC4OccupantFilter.h"
-
-cIGZFramework *RZGetFramework();
-struct cAllocatorHolder { cIGZAllocatorService *p; ~cAllocatorHolder(); };   // 0x411870
-extern cIGZAllocatorService *DAT_00b207e4;   // 0xB207E4
-
-template <class T> class ListAlloc
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc<U> other; };
-	ListAlloc() {}
-	ListAlloc(const ListAlloc &) {}
-	template <class U> ListAlloc(const ListAlloc<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service()
-	{
-		if (DAT_00b207e4 == 0)
-		{
-			cAllocatorHolder hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			DAT_00b207e4 = hold.p;
-		}
-		return DAT_00b207e4;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc<T> &, const ListAlloc<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const ListAlloc<U> &) { return false; }
+#include "cGZAllocatorServiceSTLAllocator.h"
 
 struct cTilePoint { int x, z; };
 // scoped lock on a critical section
@@ -61,7 +22,7 @@ private:
 
 // a cell lists its occupants; bit 0 is set when the occupant can only be met in this cell
 typedef std::list<uint32_t> OccupantCell;
-typedef std::list<cISC4Occupant *, ListAlloc<cISC4Occupant *> > OccupantList;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList;
 
 // occupants already met during a walk over several cells
 class cVisitedOccupants

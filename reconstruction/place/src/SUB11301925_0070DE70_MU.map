@@ -11,7 +11,7 @@ R ??$fill@PAII@_STL@@YAXPAI0ABI@Z
 R ??$fill_n@PAKIK@_STL@@YAPAKPAKIABK@Z
 R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
 R ??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@PAK@Z
-R ?clear@?$_List_base@PAVcISC4NeighborConnection@@V?$ListAlloc@PAVcISC4NeighborConnection@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@V?$cGZAllocatorServiceSTLAllocator@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@@@@_STL@@QAEXXZ
 R ??$__uninitialized_copy@PAIPAI@_STL@@YAPAIPAI00ABU__true_type@0@@Z
 R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@@Z
 R ?erase@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEPAIPAI0@Z

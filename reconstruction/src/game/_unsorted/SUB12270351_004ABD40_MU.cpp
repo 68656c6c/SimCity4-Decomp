@@ -1,47 +1,10 @@
 #include <list>
 #include <new>
 #include <stddef.h>
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4App.h"
 #include "cISC4City.h"
-cIGZFramework *RZGetFramework();
-struct AllocHold_004ABD40_004ABD40 { cIGZAllocatorService *p; ~AllocHold_004ABD40_004ABD40(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService_004ABD40_004ABD40;   // 0xB20D58
+#include "cGZAllocatorServiceSTLAllocator.h"
 
-template <class T> class ListAlloc_004ABD40_004ABD40
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_004ABD40_004ABD40<U> other; };
-	ListAlloc_004ABD40_004ABD40() {}
-	ListAlloc_004ABD40_004ABD40(const ListAlloc_004ABD40_004ABD40 &) {}
-	template <class U> ListAlloc_004ABD40_004ABD40(const ListAlloc_004ABD40_004ABD40<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_004ABD40_004ABD40()
-	{
-		if (gListAllocService_004ABD40_004ABD40 == 0)
-		{
-			AllocHold_004ABD40_004ABD40 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_004ABD40_004ABD40 = hold.p;
-		}
-		return gListAllocService_004ABD40_004ABD40;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_004ABD40_004ABD40()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_004ABD40_004ABD40()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_004ABD40_004ABD40<T> &, const ListAlloc_004ABD40_004ABD40<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_004ABD40_004ABD40<T> &, const ListAlloc_004ABD40_004ABD40<U> &) { return false; }
 
 #ifndef VP
 #define VP_(a,b) a##b
@@ -68,7 +31,7 @@ private:
     T *p;
 };
 typedef AutoRef_004ABD40_004ABD40<F6Ref_004ABD40> tItem_004ABD40_004ABD40;
-typedef std::list<tItem_004ABD40_004ABD40, ListAlloc_004ABD40_004ABD40<tItem_004ABD40_004ABD40> > tItemList_004ABD40_004ABD40;
+typedef std::list<tItem_004ABD40_004ABD40, cGZAllocatorServiceSTLAllocator<tItem_004ABD40_004ABD40> > tItemList_004ABD40_004ABD40;
 extern cISC4City *DAT_00b43cec_004ABD40;
 extern cISC4App *DAT_00b43c94_004ABD40;
 struct F6Sub_004ABD40 { void FUN_004a8570(); };

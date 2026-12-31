@@ -3,10 +3,9 @@
 #include <hash_set>
 #include <stddef.h>
 #include <new>
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4City.h"
 #include "cISC4FloraSimulator.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 
 struct cLotObject_0045D690   // 0x34 bytes
 {
@@ -50,49 +49,7 @@ public:
 	virtual bool GetLotTag(unsigned long *id);   // 0x6c
 };
 
-// The framework's allocator service, looked up on first use, behind the lists that cross interfaces.
-cIGZFramework *RZGetFramework();   // 0x008793EC
-struct cAllocatorServiceHolder_0045D690
-{
-	cIGZAllocatorService *p;
-	~cAllocatorServiceHolder_0045D690();   // 0x00411870
-};
-extern cIGZAllocatorService *DAT_00b207e4_0045D690;
-
-template <class T> class cGZAllocatorServiceSTLAllocator_0045D690
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef cGZAllocatorServiceSTLAllocator_0045D690<U> other; };
-	cGZAllocatorServiceSTLAllocator_0045D690() {}
-	cGZAllocatorServiceSTLAllocator_0045D690(const cGZAllocatorServiceSTLAllocator_0045D690 &) {}
-	template <class U> cGZAllocatorServiceSTLAllocator_0045D690(const cGZAllocatorServiceSTLAllocator_0045D690<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_0045D690()
-	{
-		if (DAT_00b207e4_0045D690 == 0)
-		{
-			cAllocatorServiceHolder_0045D690 holder;
-			holder.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&holder.p);
-			DAT_00b207e4_0045D690 = holder.p;
-		}
-		return DAT_00b207e4_0045D690;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_0045D690()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_0045D690()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const cGZAllocatorServiceSTLAllocator_0045D690<T> &, const cGZAllocatorServiceSTLAllocator_0045D690<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const cGZAllocatorServiceSTLAllocator_0045D690<T> &, const cGZAllocatorServiceSTLAllocator_0045D690<U> &) { return false; }
-typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator_0045D690<cISC4Occupant *> > tOccupantList_0045D690;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > tOccupantList_0045D690;
 
 class cISC4LotConfiguration_0045D690
 {

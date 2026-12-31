@@ -16,6 +16,6 @@ S ??_C@_0BF@LCOPJLJD@g_fire_station_count?$AA@ .rdata$00A824A8
 S ??_C@_0BB@NLAGPALJ@g_fire_funding_p?$AA@ .rdata$00A824C0
 R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
 R ?AsPPVoid@?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAPAXXZ
-R ??1?$_List_base@PAVcISC4Occupant@@V?$ListAlloc_00416030@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
+R ??1?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
 R __real@41f0000000000000
 R __real@42c80000

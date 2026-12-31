@@ -5,7 +5,7 @@ R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ??0?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@PAVcIGZUnknown@@@Z
 R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
 R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
-R ?clear@?$_List_base@PAVcISC4Occupant_004930F0@@V?$ListAlloc_004930F0@PAVcISC4Occupant_004930F0@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@PAVcISC4Occupant_004930F0@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant_004930F0@@@@@_STL@@QAEXXZ
 R ??_7cSC4OccupantTypeFilter_004930F0@@6BcISC4OccupantTypeFilter_004930F0@@@
 R ??_7cSC4OccupantTypeFilter_004930F0@@6BcISC4OccupantFilter_004930F0@@@
 R ?QueryInterface@cSC4OccupantFilter_004930F0@@W3AE_NIPAPAX@Z

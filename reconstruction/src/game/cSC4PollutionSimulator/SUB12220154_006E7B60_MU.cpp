@@ -2,58 +2,17 @@
 #include <new>
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
-cIGZFramework *RZGetFramework();
-struct AllocHold_006E7B60 { cIGZAllocatorService *p; ~AllocHold_006E7B60(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService_006E7B60;   // 0xB20D58
+#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4NeighborDeal.h"
 
-template <class T> class ListAlloc_006E7B60
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_006E7B60<U> other; };
-	ListAlloc_006E7B60() {}
-	ListAlloc_006E7B60(const ListAlloc_006E7B60 &) {}
-	template <class U> ListAlloc_006E7B60(const ListAlloc_006E7B60<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_006E7B60()
-	{
-		if (gListAllocService_006E7B60 == 0)
-		{
-			AllocHold_006E7B60 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_006E7B60 = hold.p;
-		}
-		return gListAllocService_006E7B60;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_006E7B60()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_006E7B60()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_006E7B60<T> &, const ListAlloc_006E7B60<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_006E7B60<T> &, const ListAlloc_006E7B60<U> &) { return false; }
-struct Occ_006E7B60 { virtual void vfn_0x00_006E7B60(); virtual uint32_t AddRef(); virtual uint32_t Release(); virtual void vfn_0x0c_006E7B60(); virtual void vfn_0x10_006E7B60();
-    virtual void vfn_0x14_006E7B60(); virtual void vfn_0x18_006E7B60(); virtual void vfn_0x1c_006E7B60(); virtual void vfn_0x20_006E7B60(); virtual void vfn_0x24_006E7B60();
-    virtual int GetValue(); virtual void vfn_0x2c_006E7B60(); virtual void vfn_0x30_006E7B60(); virtual void vfn_0x34_006E7B60(); virtual void vfn_0x38_006E7B60();
-    virtual void vfn_0x3c_006E7B60(); virtual void vfn_0x40_006E7B60(); virtual void vfn_0x44_006E7B60(); virtual void vfn_0x48_006E7B60(); virtual void vfn_0x4c_006E7B60();
-    virtual void vfn_0x50_006E7B60(); virtual void Touch(int); };
-typedef std::list<cRZAutoRefCount<Occ_006E7B60>, ListAlloc_006E7B60<cRZAutoRefCount<Occ_006E7B60> > > OccList_006E7B60;
+typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborDeal> > > DealList_006E7B60;
 struct OccMgr_006E7B60 { virtual void vfn_0x00_006E7B60(); virtual void vfn_0x04_006E7B60(); virtual void vfn_0x08_006E7B60(); virtual void vfn_0x0c_006E7B60(); virtual void vfn_0x10_006E7B60();
     virtual void vfn_0x14_006E7B60(); virtual void vfn_0x18_006E7B60(); virtual void vfn_0x1c_006E7B60(); virtual void vfn_0x20_006E7B60(); virtual void vfn_0x24_006E7B60();
     virtual void vfn_0x28_006E7B60(); virtual void vfn_0x2c_006E7B60(); virtual void vfn_0x30_006E7B60(); virtual void vfn_0x34_006E7B60(); virtual void vfn_0x38_006E7B60();
     virtual void vfn_0x3c_006E7B60(); virtual void vfn_0x40_006E7B60(); virtual void vfn_0x44_006E7B60(); virtual void vfn_0x48_006E7B60(); virtual void vfn_0x4c_006E7B60();
     virtual void vfn_0x50_006E7B60(); virtual void vfn_0x54_006E7B60(); virtual void vfn_0x58_006E7B60(); virtual void vfn_0x5c_006E7B60(); virtual void vfn_0x60_006E7B60();
     virtual void vfn_0x64_006E7B60(); virtual void vfn_0x68_006E7B60(); virtual void vfn_0x6c_006E7B60(); virtual void vfn_0x70_006E7B60(); virtual void vfn_0x74_006E7B60();
-    virtual void GetOccupants(unsigned int, OccList_006E7B60 *); };
+    virtual void FindDeals(unsigned int, DealList_006E7B60 *); };
 struct Stat_006E7B60 { virtual void vfn_0x00_006E7B60(); virtual void vfn_0x04_006E7B60(); virtual void vfn_0x08_006E7B60(); virtual void vfn_0x0c_006E7B60(); virtual void vfn_0x10_006E7B60();
     virtual void vfn_0x14_006E7B60(); virtual void vfn_0x18_006E7B60(); virtual void vfn_0x1c_006E7B60(); virtual void vfn_0x20_006E7B60(); virtual void vfn_0x24_006E7B60();
     virtual void vfn_0x28_006E7B60(); virtual void vfn_0x2c_006E7B60(); virtual void Set(__int64); };
@@ -118,19 +77,19 @@ public:
 #pragma code_seg(".text$006E7B60")
 void cSC4PollutionSimulator_006E7B60::DoMonthlySimulation()
 {
-    OccList_006E7B60 list;
-    occMgr->GetOccupants(0x4773ffe5, &list);
+    DealList_006E7B60 list;
+    occMgr->FindDeals(0x4773ffe5, &list);
     while (!list.empty()) {
-        list.front()->Touch(0);
+        list.front()->SetAmountUsed(0);
         list.pop_front();
     }
     list.clear();
-    occMgr->GetOccupants(0x4773ffe4, &list);
+    occMgr->FindDeals(0x4773ffe4, &list);
     __int64 total = 0;
     while (!list.empty()) {
-        Occ_006E7B60 *o = list.front();
-        o->Touch(0);
-        total += o->GetValue();
+        cISC4NeighborDeal *deal = list.front();
+        deal->SetAmountUsed(0);
+        total += deal->GetAmount();
         list.pop_front();
     }
     __int64 q = (__int64)((current_0x168 + current_0x170 + total + current_0x160) * scale);

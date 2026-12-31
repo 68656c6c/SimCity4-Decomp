@@ -5,72 +5,13 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4City.h"
 #include "cISC4Occupant.h"
 #include "cISC4PowerSimulator.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4NeighborDeal.h"
 
-cIGZFramework *RZGetFramework();
-struct AllocHold_006EE110 { cIGZAllocatorService *p; ~AllocHold_006EE110(); };   // 0x411870
-extern cIGZAllocatorService *gPowerListAllocService_006EE110;   // 0xB20D58
-
-template <class T> class PowerListAlloc_006EE110
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef PowerListAlloc_006EE110<U> other; };
-	PowerListAlloc_006EE110() {}
-	PowerListAlloc_006EE110(const PowerListAlloc_006EE110 &) {}
-	template <class U> PowerListAlloc_006EE110(const PowerListAlloc_006EE110<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_006EE110()
-	{
-		if (gPowerListAllocService_006EE110 == 0)
-		{
-			AllocHold_006EE110 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gPowerListAllocService_006EE110 = hold.p;
-		}
-		return gPowerListAllocService_006EE110;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_006EE110()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_006EE110()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const PowerListAlloc_006EE110<T> &, const PowerListAlloc_006EE110<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const PowerListAlloc_006EE110<T> &, const PowerListAlloc_006EE110<U> &) { return false; }
-
-class cISC4PowerConsumer_006EE110
-{
-public:
-	virtual void vfn_0x00_006EE110();
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-	virtual void vfn_0x0C_006EE110(); virtual void vfn_0x10_006EE110(); virtual void vfn_0x14_006EE110(); virtual void vfn_0x18_006EE110();
-	virtual int GetType();   // +0x1C
-	virtual void vfn_0x20_006EE110(); virtual void vfn_0x24_006EE110();
-	virtual int GetCapacity();   // +0x28
-	virtual void vfn_0x2C_006EE110(); virtual void vfn_0x30_006EE110(); virtual void vfn_0x34_006EE110(); virtual void vfn_0x38_006EE110();
-	virtual void vfn_0x3C_006EE110(); virtual void vfn_0x40_006EE110(); virtual void vfn_0x44_006EE110(); virtual void vfn_0x48_006EE110();
-	virtual void vfn_0x4C_006EE110();
-	virtual int GetAmount();   // +0x50
-	virtual void SetAmount(int amount);   // +0x54
-	virtual void vfn_0x58_006EE110(); virtual void vfn_0x5C_006EE110(); virtual void vfn_0x60_006EE110(); virtual void vfn_0x64_006EE110();
-	virtual void vfn_0x68_006EE110(); virtual void vfn_0x6C_006EE110(); virtual void vfn_0x70_006EE110(); virtual void vfn_0x74_006EE110();
-	virtual void vfn_0x78_006EE110(); virtual void vfn_0x7C_006EE110(); virtual void vfn_0x80_006EE110(); virtual void vfn_0x84_006EE110();
-	virtual void vfn_0x88_006EE110(); virtual void vfn_0x8C_006EE110(); virtual void vfn_0x90_006EE110();
-	virtual void SetFlag(uint32_t flag, bool on);   // +0x94
-};
-typedef std::list<cRZAutoRefCount<cISC4PowerConsumer_006EE110>, PowerListAlloc_006EE110<cRZAutoRefCount<cISC4PowerConsumer_006EE110> > > ConsumerList_006EE110;
+typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborDeal> > > DealList_006EE110;
 
 class cISC4OccupantManager
 {
@@ -87,7 +28,7 @@ public:
 	virtual void vfn_0x48_006EE110(); virtual void vfn_0x4C_006EE110(); virtual void vfn_0x50_006EE110(); virtual void vfn_0x54_006EE110();
 	virtual void vfn_0x58_006EE110(); virtual void vfn_0x5C_006EE110(); virtual void vfn_0x60_006EE110(); virtual void vfn_0x64_006EE110();
 	virtual void vfn_0x68_006EE110(); virtual void vfn_0x6C_006EE110(); virtual void vfn_0x70_006EE110(); virtual void vfn_0x74_006EE110();
-	virtual void GetConsumers(uint32_t type, ConsumerList_006EE110 *consumers);   // +0x78
+	virtual void FindDeals(uint32_t type, DealList_006EE110 *consumers);   // +0x78
 };
 
 struct cCellRect_006EE110
@@ -185,7 +126,7 @@ public:
 
 private:
 	uint32_t GetCurrentPowerProduced_006EE110(cISC4Occupant *plant);                     // 0x006EB1C0
-	bool IsNeighborConnectedToCurrentGrid_006EE110(int type, bool notify, bool mark);    // 0x006EDB40
+	bool IsNeighborConnectedToCurrentGrid_006EE110(cISC4RegionalCity *neighbor, bool notify, bool mark);    // 0x006EDB40
 	void SetPlantUsage_006EE110(uint32_t used, uint32_t capacity);                       // 0x006EBC10
 
 	// same index arithmetic as the test in 0x006EDB40
@@ -261,37 +202,37 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 	mProduced += produced;
 
 	int demand = 0;
-	ConsumerList_006EE110 consumers;
-	mOccupantManager->GetConsumers(0x4773ffe0, &consumers);
-	ConsumerList_006EE110::iterator it;   // one variable for the three loops: they share the slot at +0x10
+	DealList_006EE110 consumers;
+	mOccupantManager->FindDeals(0x4773ffe0, &consumers);
+	DealList_006EE110::iterator it;   // one variable for the three loops: they share the slot at +0x10
 	for (it = consumers.begin(); it != consumers.end(); ++it)
 	{
-		cISC4PowerConsumer_006EE110 *consumer = *it;
-		int type = consumer->GetType();
-		if (consumer->GetAmount() < consumer->GetCapacity() && IsNeighborConnectedToCurrentGrid_006EE110(type, true, false))
-			demand += consumer->GetCapacity() - consumer->GetAmount();
+		cISC4NeighborDeal *deal = *it;
+		cISC4RegionalCity *neighbor = deal->GetCityOnOtherSideOfConnection();
+		if (deal->GetAmountUsed() < deal->GetAmount() && IsNeighborConnectedToCurrentGrid_006EE110(neighbor, true, false))
+			demand += deal->GetAmount() - deal->GetAmountUsed();
 	}
 
 	uint32_t supply = demand - (uint32_t)(produced * -1.1f);
 	uint32_t available = (uint32_t)(supply / mConsumptionScale);
 
-	ConsumerList_006EE110 importers;
-	mOccupantManager->GetConsumers(0x4773ffe1, &importers);
+	DealList_006EE110 importers;
+	mOccupantManager->FindDeals(0x4773ffe1, &importers);
 	for (it = importers.begin(); it != importers.end(); ++it)
 	{
-		cISC4PowerConsumer_006EE110 *importer = *it;
-		int type = importer->GetType();
-		if (importer->GetAmount() < importer->GetCapacity() && IsNeighborConnectedToCurrentGrid_006EE110(type, false, available > 0))
+		cISC4NeighborDeal *deal = *it;
+		cISC4RegionalCity *neighbor = deal->GetCityOnOtherSideOfConnection();
+		if (deal->GetAmountUsed() < deal->GetAmount() && IsNeighborConnectedToCurrentGrid_006EE110(neighbor, false, available > 0))
 		{
-			int amount = std::min<int>(available, importer->GetCapacity() - importer->GetAmount());
+			int amount = std::min<int>(available, deal->GetAmount() - deal->GetAmountUsed());
 			if (amount > 0)
 			{
 				mExported += amount;
 				available -= amount;
-				importer->SetAmount(importer->GetAmount() + amount);
+				deal->SetAmountUsed(deal->GetAmountUsed() + amount);
 			}
 			else
-				importer->SetFlag(0x20, true);
+				deal->SetFlags(0x20, true);
 		}
 	}
 
@@ -345,17 +286,17 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 	mConsumed += supply - unused;
 	int used = supply - unused;
 
-	mOccupantManager->GetConsumers(0x4773ffe0, &consumers);
+	mOccupantManager->FindDeals(0x4773ffe0, &consumers);
 	for (it = consumers.begin(); it != consumers.end(); ++it)
 	{
-		cISC4PowerConsumer_006EE110 *consumer = *it;
-		int type = consumer->GetType();
-		if (consumer->GetAmount() < consumer->GetCapacity() && IsNeighborConnectedToCurrentGrid_006EE110(type, false, false))
+		cISC4NeighborDeal *deal = *it;
+		cISC4RegionalCity *neighbor = deal->GetCityOnOtherSideOfConnection();
+		if (deal->GetAmountUsed() < deal->GetAmount() && IsNeighborConnectedToCurrentGrid_006EE110(neighbor, false, false))
 		{
-			int amount = std::min(used, consumer->GetCapacity() - consumer->GetAmount());
+			int amount = std::min(used, deal->GetAmount() - deal->GetAmountUsed());
 			mLocalConsumed += amount;
 			used -= amount;
-			consumer->SetAmount(consumer->GetAmount() + amount);
+			deal->SetAmountUsed(deal->GetAmountUsed() + amount);
 		}
 	}
 	SetPlantUsage_006EE110(used, std::max<int>(produced, used));

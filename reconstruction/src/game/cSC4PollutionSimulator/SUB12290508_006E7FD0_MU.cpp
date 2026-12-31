@@ -4,51 +4,12 @@
 #include <stddef.h>
 #include "cISCPropertyHolder.h"
 #include "cRZAutoRefCount.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4NeighborDeal.h"
 #include "cISC4NeighborsSimulator.h"
 #include "cCellRect.h"
 #include "cISC4ZoneManager.h"
 #include "cISC4OrdinanceSimulator.h"
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_006E7FD0 { cIGZAllocatorService *p; ~AllocHold_006E7FD0(); };   // 0x411870
-extern cIGZAllocatorService *gNeighborDealAllocService_006E7FD0;   // 0xB20D58
-
-template <class T> class ListAlloc_006E7FD0
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_006E7FD0<U> other; };
-	ListAlloc_006E7FD0() {}
-	ListAlloc_006E7FD0(const ListAlloc_006E7FD0 &) {}
-	template <class U> ListAlloc_006E7FD0(const ListAlloc_006E7FD0<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service()
-	{
-		if (gNeighborDealAllocService_006E7FD0 == 0)
-		{
-			AllocHold_006E7FD0 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gNeighborDealAllocService_006E7FD0 = hold.p;
-		}
-		return gNeighborDealAllocService_006E7FD0;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_006E7FD0<T> &, const ListAlloc_006E7FD0<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_006E7FD0<T> &, const ListAlloc_006E7FD0<U> &) { return false; }
+#include "cGZAllocatorServiceSTLAllocator.h"
 
 class cISCPropertyHolder_006E7FD0;
 class cISCProperty_006E7FD0;
@@ -65,7 +26,7 @@ public:
 	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cISCPropertyHolder_006E7FD0 *AsPropertyHolder();   // +0x18
 };
-typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, ListAlloc_006E7FD0<cRZAutoRefCount<cISC4NeighborDeal> > > NeighborDealList_006E7FD0;
+typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborDeal> > > NeighborDealList_006E7FD0;
 typedef std::list<cISC4Occupant_006E7FD0 *> OccupantList_006E7FD0;
 
 class cISC4ByteGrid_006E7FD0

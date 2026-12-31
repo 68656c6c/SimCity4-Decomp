@@ -2,5 +2,5 @@
 S ??_C@_0BL@CBMOGBOJ@IgnoreMissingModelDataBugs?$AA@ .rdata$00A8EE54
 S ??_C@_0BB@HPBNLGP@backgroundLoader?$AA@ .rdata$00A8EE70
 R ??_C@_03MCADLMAF@off?$AA@
-R ?clear@?$_List_base@PAUOcc_00494DA0@@V?$OccupantAlloc_00494DA0@PAUOcc_00494DA0@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
 R ??_C@_02LIELOMNJ@on?$AA@

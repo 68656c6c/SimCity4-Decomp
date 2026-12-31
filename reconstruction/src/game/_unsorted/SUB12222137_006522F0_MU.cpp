@@ -2,51 +2,14 @@
 #include <new>
 #include <vector>
 #include "cS3DVector3.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4Occupant.h"
-
-cIGZFramework *RZGetFramework();                                      // 0x008793EC
-struct AllocatorServiceHolder_006522F0 { cIGZAllocatorService *service; ~AllocatorServiceHolder_006522F0(); };   // 0x00411870
-extern cIGZAllocatorService *gListAllocatorService_006522F0;                   // 0x00B207E4
-
-// Allocator of the game's occupant lists: takes the nodes from the framework's allocator service.
-template <class T> class cServiceAllocator_006522F0
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef cServiceAllocator_006522F0<U> other; };
-	cServiceAllocator_006522F0() {}
-	cServiceAllocator_006522F0(const cServiceAllocator_006522F0 &) {}
-	template <class U> cServiceAllocator_006522F0(const cServiceAllocator_006522F0<U> &) {}
-	static cIGZAllocatorService *Service_006522F0()
-	{
-		if (gListAllocatorService_006522F0 == 0)
-		{
-			AllocatorServiceHolder_006522F0 holder;
-			holder.service = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&holder.service);
-			gListAllocatorService_006522F0 = holder.service;
-		}
-		return gListAllocatorService_006522F0;
-	}
-	T *allocate(size_type count, const void * = 0) { return (T *)Service_006522F0()->Allocate(count * sizeof(T)); }
-	void deallocate(T *memory, size_type) { Service_006522F0()->Deallocate(memory); }
-	void construct(T *memory, const T &value) { new (memory) T(value); }
-	void destroy(T *memory) { memory->~T(); }
-};
-template <class T, class U> inline bool operator==(const cServiceAllocator_006522F0<T> &, const cServiceAllocator_006522F0<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const cServiceAllocator_006522F0<T> &, const cServiceAllocator_006522F0<U> &) { return false; }
+#include "cGZAllocatorServiceSTLAllocator.h"
 
 struct tCell_006522F0 { int x, z; };
 struct SC4Rect_006522F0 { int left, top, right, bottom; };
 typedef std::vector<tCell_006522F0> tCellPath_006522F0;
 
-typedef std::list<cISC4Occupant *, cServiceAllocator_006522F0<cISC4Occupant *> > tOccupantList_006522F0;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > tOccupantList_006522F0;
 
 class cISC4PowerPole_006522F0
 {
