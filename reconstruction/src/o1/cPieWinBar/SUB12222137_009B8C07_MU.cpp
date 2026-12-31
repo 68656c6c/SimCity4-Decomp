@@ -2,28 +2,7 @@
 #include <algorithm>
 #include <vector>
 #include "cGZGraph.h"
-
-class cIGZFont : public cIGZUnknown
-{
-public:
-	virtual void U03() = 0; virtual void U04() = 0; virtual void U05() = 0; virtual void U06() = 0;
-	virtual void U07() = 0; virtual void U08() = 0; virtual void U09() = 0; virtual void U10() = 0;
-	virtual void U11() = 0; virtual void U12() = 0; virtual void U13() = 0; virtual void U14() = 0;
-	virtual void U15() = 0; virtual void U16() = 0; virtual void U17() = 0; virtual void U18() = 0;
-	virtual void U19() = 0; virtual void U20() = 0; virtual void U21() = 0; virtual void U22() = 0;
-	virtual void U23() = 0; virtual void U24() = 0; virtual void U25() = 0; virtual void U26() = 0;
-	virtual void U27() = 0; virtual void U28() = 0; virtual void U29() = 0; virtual void U30() = 0;
-	virtual void U31() = 0; virtual void U32() = 0; virtual void U33() = 0; virtual void U34() = 0;
-	virtual void U35() = 0; virtual void U36() = 0;
-	virtual int32_t GetHeight(int32_t a, int32_t b) = 0;   // 37
-	virtual void U38() = 0; virtual void U39() = 0; virtual void U40() = 0; virtual void U41() = 0;
-	virtual void U42() = 0; virtual void U43() = 0; virtual void U44() = 0; virtual void U45() = 0;
-	virtual void U46() = 0; virtual void U47() = 0;
-	virtual int32_t GetWidth(const char *text, int32_t length) = 0;   // 48
-	virtual void U49() = 0; virtual void U50() = 0; virtual void U51() = 0;
-	virtual void DrawText(cIGZBuffer *c, cRZRect *r, const char *text, int32_t length, int32_t a,
-		int32_t color, int32_t backColor, int32_t d, int32_t e) = 0;   // 52
-};
+#include "cIGZFont.h"
 
 struct cElemB
 {
@@ -115,7 +94,7 @@ void cGZBarGraph::DrawTickText(cIGZBuffer *buffer, int32_t axes)
 			if (font)
 			{
 				color = tickTextColors[0];
-				height = font->GetHeight(0, 0);
+				height = font->CharHeight(0, 0);
 				margin = GetMaxTickLengthForAxis(0);
 				for (i = 0, count = std::min(rows[0].size(), categoryNames.size()); i < count; ++i)
 				{
@@ -124,15 +103,15 @@ void cGZBarGraph::DrawTickText(cIGZBuffer *buffer, int32_t axes)
 					{
 						cRZRect rect;
 						C28(i, &rect);
-						int32_t width = font->GetWidth(label.c_str(), label.size());
+						int32_t width = font->GetStringWidth(const_cast<char *>(label.c_str()), label.size());
 						rect.top = graphArea.bottom + margin;
 						rect.bottom = rect.top + height;
 						rect.left = rect.left + ((rect.right - rect.left) / 2 - width / 2) - 1;
 						rect.right = width + rect.left + 2;
 						if (color == 0x80000000)
-							font->DrawText(buffer, &rect, label.c_str(), label.size(), 1, 0x8000000, 0x8000000, 0, 0);
+							font->DrawTextParagraph(buffer, rect, const_cast<char *>(label.c_str()), label.size(), 1, 0x8000000, 0x8000000, 0, 0);
 						else
-							font->DrawText(buffer, &rect, label.c_str(), label.size(), 1, color, 0x8000000, 0, 0);
+							font->DrawTextParagraph(buffer, rect, const_cast<char *>(label.c_str()), label.size(), 1, color, 0x8000000, 0, 0);
 					}
 				}
 			}
@@ -148,7 +127,7 @@ void cGZBarGraph::DrawTickText(cIGZBuffer *buffer, int32_t axes)
 			if (font)
 			{
 				color = tickTextColors[1];
-				height = font->GetHeight(0, 0);
+				height = font->CharHeight(0, 0);
 				margin = GetMaxTickLengthForAxis(1);
 				for (i = 0, count = std::min(rows[0].size(), categoryNames.size()); i < count; ++i)
 				{
@@ -157,15 +136,15 @@ void cGZBarGraph::DrawTickText(cIGZBuffer *buffer, int32_t axes)
 					{
 						cRZRect rect;
 						C28(i, &rect);
-						int32_t width = font->GetWidth(label.c_str(), label.size());
+						int32_t width = font->GetStringWidth(const_cast<char *>(label.c_str()), label.size());
 						rect.right = graphArea.left - margin;
 						rect.left = rect.right - width;
 						rect.top += (rect.bottom - rect.top) / 2 - height / 2;
 						rect.bottom = rect.top + height + 1;
 						if (color == 0x80000000)
-							font->DrawText(buffer, &rect, label.c_str(), label.size(), 1, 0x8000000, 0x8000000, 0, 0);
+							font->DrawTextParagraph(buffer, rect, const_cast<char *>(label.c_str()), label.size(), 1, 0x8000000, 0x8000000, 0, 0);
 						else
-							font->DrawText(buffer, &rect, label.c_str(), label.size(), 1, color, 0x8000000, 0, 0);
+							font->DrawTextParagraph(buffer, rect, const_cast<char *>(label.c_str()), label.size(), 1, color, 0x8000000, 0, 0);
 					}
 				}
 			}

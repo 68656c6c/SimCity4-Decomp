@@ -2,6 +2,7 @@
 #include <vector>
 #include "cGZGraph.h"
 #include "cIGZBuffer.h"
+#include "cIGZFont.h"
 
 struct cElemA
 {
@@ -108,26 +109,6 @@ public:
 };
 
 #pragma code_seg()
-
-class cIGZFont : public cIGZUnknown
-{
-public:
-	virtual void U03() = 0; virtual void U04() = 0; virtual void U05() = 0; virtual void U06() = 0;
-	virtual void U07() = 0; virtual void U08() = 0; virtual void U09() = 0; virtual void U10() = 0;
-	virtual void U11() = 0; virtual void U12() = 0; virtual void U13() = 0; virtual void U14() = 0;
-	virtual void U15() = 0; virtual void U16() = 0; virtual void U17() = 0; virtual void U18() = 0;
-	virtual void U19() = 0; virtual void U20() = 0; virtual void U21() = 0; virtual void U22() = 0;
-	virtual void U23() = 0; virtual void U24() = 0; virtual void U25() = 0; virtual void U26() = 0;
-	virtual void U27() = 0; virtual void U28() = 0; virtual void U29() = 0; virtual void U30() = 0;
-	virtual void U31() = 0; virtual void U32() = 0; virtual void U33() = 0; virtual void U34() = 0;
-	virtual void U35() = 0; virtual void U36() = 0; virtual void U37() = 0; virtual void U38() = 0;
-	virtual void U39() = 0; virtual void U40() = 0; virtual void U41() = 0; virtual void U42() = 0;
-	virtual void U43() = 0; virtual void U44() = 0; virtual void U45() = 0; virtual void U46() = 0;
-	virtual void U47() = 0; virtual void U48() = 0; virtual void U49() = 0; virtual void U50() = 0;
-	virtual void U51() = 0; virtual void U52() = 0; virtual void U53() = 0; virtual void U54() = 0;
-	virtual bool LockSurfaceForFontUse(void *surface) = 0;   // 55
-	virtual bool UnlockSurfaceForFontUse(void *surface) = 0;     // 56
-};
 
 #pragma code_seg(".text$009B5FB1")
 void cGZLineGraph::DrawGraphData(cIGZBuffer *buffer)

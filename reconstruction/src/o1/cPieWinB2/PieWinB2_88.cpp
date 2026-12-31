@@ -1,9 +1,9 @@
 // flags: o1
 #include <vector>
 #include "cGZGraph.h"
+#include "cS3DVector2.h"
 
-struct cPiePt { float x, y; };
-typedef std::vector<cPiePt> cPieRow;
+typedef std::vector<cS3DVector2> cPieRow;
 
 struct cElemC
 {

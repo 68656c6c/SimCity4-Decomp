@@ -1,8 +1,7 @@
 // flags: o1
 #include "cGZGraph.h"
 #include "cIGZBuffer.h"
-
-class cIGZFont : public cIGZUnknown {};   // nothing of its own is used here
+#include "cIGZFont.h"
 
 #pragma code_seg(".text$009B1E73")
 bool cGZGraph::QueryInterface(uint32_t iid, void **outPtr)

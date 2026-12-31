@@ -3,8 +3,7 @@
 // the interface at +0x22C, then call the base class.
 #include <vector>
 #include "cGZGraph.h"
-
-class cIGZFont : public cIGZUnknown {};   // nothing of its own is used here
+#include "cIGZFont.h"
 
 struct cElemA
 {

@@ -3,9 +3,10 @@
 // "dingbats"; "arial" then "helvetica"), set it through the interface at +0x22C, then call the base class.
 #include <vector>
 #include "cGZGraph.h"
+#include "cIGZFont.h"
+#include "cS3DVector2.h"
 
-struct cPiePt { float x, y; };
-typedef std::vector<cPiePt> cPieRow;
+typedef std::vector<cS3DVector2> cPieRow;
 
 struct cElemC
 {
@@ -25,8 +26,6 @@ struct cElemD
 	cElemD();   // 0x009B750D
 	cElemD &operator=(const cElemD &o);   // 0x009B97FB
 };
-
-class cIGZFont : public cIGZUnknown {};   // nothing of its own is used here
 
 // ---- 0x00ADEA90
 class cIGZScatterGraph

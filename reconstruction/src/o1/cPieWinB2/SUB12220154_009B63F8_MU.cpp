@@ -1,9 +1,10 @@
 // flags: o1
 #include <vector>
 #include "cGZGraph.h"
+#include "cIGZFont.h"
+#include "cS3DVector2.h"
 
-struct cPiePt { float x, y; };
-typedef std::vector<cPiePt> cPieRow;
+typedef std::vector<cS3DVector2> cPieRow;
 struct cPieScreenPt { int32_t x, y; };
 
 struct cElemC
@@ -74,16 +75,6 @@ public:
 	std::vector<cElemC> elems;   // +0x240
 	cIGZFont *symbolFont;   // +0x24C
 	int32_t i250;
-};
-
-template <int N> struct cPieIdx {};
-template <int N> struct cPieFill : cPieFill<N - 1> { virtual void f(cPieIdx<N>) = 0; };
-template <> struct cPieFill<0> : cIGZUnknown {};
-class cIGZFont : public cPieFill<52>
-{
-public:
-	virtual bool LockSurfaceForFontUse(void *surface) = 0;   // 55
-	virtual bool UnlockSurfaceForFontUse(void *surface) = 0;   // 56
 };
 
 #pragma code_seg(".text$009B63F8")

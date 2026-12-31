@@ -2,15 +2,9 @@
 // cGZWinPanel_009C2BA6::GZPaint: background by style (edge bitmap, stretched bitmap, fill colour), then the caption of style 0
 #include "cRZRect.h"
 #include "cIGZString.h"
+#include "cIGZBuffer.h"
+#include "cIGZFont.h"
 
-typedef unsigned int uint32_t;
-struct cIGZBuffer
-{
-	virtual void b00_009C2BA6(); virtual void b04_009C2BA6(); virtual void b08_009C2BA6(); virtual void b0c_009C2BA6();
-	virtual void b10_009C2BA6(); virtual void b14_009C2BA6(); virtual void b18_009C2BA6(); virtual void b1c_009C2BA6();
-	virtual void b20_009C2BA6(); virtual void b24_009C2BA6(); virtual void b28_009C2BA6(); virtual void b2c_009C2BA6();
-	virtual const cRZRect *GetBufferArea();
-};
 struct cIGZCanvas_009C2BA6
 {
 	virtual void c00_009C2BA6(); virtual void c04_009C2BA6(); virtual void c08_009C2BA6(); virtual void c0c_009C2BA6();
@@ -27,25 +21,6 @@ struct cIGZCanvas_009C2BA6
 	virtual void FillRect(cRZRect *r);
 	virtual void c90_009C2BA6(); virtual void c94_009C2BA6();
 	virtual void Blit(cIGZBuffer *buffer, const cRZRect *source, const cRZRect *target);
-};
-struct cIGZFont_009C2BA6
-{
-	virtual void f00_009C2BA6(); virtual void f04(); virtual void f08(); virtual void f0c_009C2BA6();
-	virtual void f10(); virtual void f14(); virtual void f18_009C2BA6(); virtual void f1c_009C2BA6();
-	virtual void f20(); virtual void f24(); virtual void f28(); virtual void f2c_009C2BA6();
-	virtual void f30(); virtual void f34(); virtual void f38(); virtual void f3c_009C2BA6();
-	virtual void f40(); virtual void f44_009C2BA6(); virtual void f48_009C2BA6(); virtual void f4c_009C2BA6();
-	virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5c_009C2BA6();
-	virtual void f60_009C2BA6(); virtual void f64_009C2BA6(); virtual void f68_009C2BA6(); virtual void f6c_009C2BA6();
-	virtual void f70_009C2BA6(); virtual void f74_009C2BA6(); virtual void f78_009C2BA6(); virtual void f7c_009C2BA6();
-	virtual void f80_009C2BA6(); virtual void f84_009C2BA6(); virtual void f88_009C2BA6(); virtual void f8c_009C2BA6();
-	virtual void f90_009C2BA6();
-	virtual int Height(int a, int b);
-	virtual void f98_009C2BA6(); virtual void f9c_009C2BA6();
-	virtual void fa0_009C2BA6(); virtual void fa4_009C2BA6(); virtual void fa8_009C2BA6(); virtual void fac_009C2BA6();
-	virtual void fb0_009C2BA6(); virtual void fb4_009C2BA6(); virtual void fb8_009C2BA6(); virtual void fbc_009C2BA6();
-	virtual void fc0_009C2BA6(); virtual void fc4_009C2BA6(); virtual void fc8_009C2BA6(); virtual void fcc_009C2BA6();
-	virtual bool DrawText(void *buf, cRZRect *r, const char *s, uint32_t n, int one, uint32_t a, uint32_t b, int c, int d);
 };
 extern int gPanelH_009C2BA6;   // 0x00B17C38
 extern cRZRect gPanelBlt_009C2BA6;   // 0x00B17C24
@@ -76,7 +51,7 @@ struct cGZWinPanel_009C2BA6
 	void *buf;          // 0x68
 	cIGZCanvas_009C2BA6 *draw;   // 0x6c
 	char p70[0x70];
-	cIGZFont_009C2BA6 *font;     // 0xe0
+	cIGZFont *font;     // 0xe0
 	int pe4;
 	cIGZBuffer *bmp;   // 0xe8
 	char pec[0x1c];
@@ -100,8 +75,8 @@ bool cGZWinPanel_009C2BA6::GZPaint()
 	}
 	if (style == 0 && GetCaption()->Strlen())
 	{
-		cRZRect rc(0, (gPanelH_009C2BA6 - font->Height(0, 0)) / 2, GetW(), gPanelH_009C2BA6);
-		return font->DrawText(buf, &rc, GetCaption()->Data(), GetCaption()->Strlen(), 1, 0x8000000, 0x8000000, 0, 0);
+		cRZRect rc(0, (gPanelH_009C2BA6 - font->CharHeight(0, 0)) / 2, GetW(), gPanelH_009C2BA6);
+		return font->DrawTextParagraph(buf, rc, const_cast<char *>(GetCaption()->Data()), GetCaption()->Strlen(), 1, 0x8000000, 0x8000000, 0, 0);
 	}
 	return true;
 }

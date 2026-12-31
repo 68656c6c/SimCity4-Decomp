@@ -1,31 +1,25 @@
 #include <hash_map>
 #include <list>
 #include "cIGZIStream.h"
+#include "cS3DVector3.h"
 
 extern float DAT_00b227cc_0051B520;
-
-struct cS3DVector3_0051B520_0051B520
-{
-    float x, y, z;
-    cS3DVector3_0051B520_0051B520() : x(DAT_00b227cc_0051B520), y(DAT_00b227cc_0051B520), z(DAT_00b227cc_0051B520) {}
-    cS3DVector3_0051B520_0051B520(const cS3DVector3_0051B520_0051B520 &o) : x(o.x), y(o.y), z(o.z) {}
-    cS3DVector3_0051B520_0051B520 &operator=(const cS3DVector3_0051B520_0051B520 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-};
 
 class cISC4Automaton_0051B520_0051B520;
 
 bool __cdecl ReadGZSerializable_0051B520_0051B520(cIGZIStream *stream, unsigned long iid, void *object, int flags);
-cIGZIStream *__cdecl ReadVector3_0051B520_0051B520(cIGZIStream *stream, cS3DVector3_0051B520_0051B520 *value);
+cIGZIStream *__cdecl ReadVector3_0051B520_0051B520(cIGZIStream *stream, cS3DVector3 *value);
 cIGZIStream *__cdecl ReadBool_0051B520_0051B520(cIGZIStream *stream, bool *value);
 
 typedef std::list<cISC4Automaton_0051B520_0051B520 *> AutomatonList_0051B520_0051B520;
 
 struct sControllerInfo_0051B520_0051B520
 {
+	sControllerInfo_0051B520_0051B520() : minPos(DAT_00b227cc_0051B520), maxPos(DAT_00b227cc_0051B520) { }
     AutomatonList_0051B520_0051B520 automata;
     unsigned long count;             // +0x04
-    cS3DVector3_0051B520_0051B520 minPos;     // +0x08
-    cS3DVector3_0051B520_0051B520 maxPos;     // +0x14
+    cS3DVector3 minPos;     // +0x08
+    cS3DVector3 maxPos;     // +0x14
     bool active;                     // +0x20
 };
 
@@ -122,7 +116,7 @@ int cSC4AutomataControllerManager_0051B520_0051B520::Read(cIGZIStream *stream)
             if (info)
                 info->automata.push_back(automaton);
         }
-        cS3DVector3_0051B520_0051B520 pos;
+        cS3DVector3 pos(DAT_00b227cc_0051B520);
         ReadVector3_0051B520_0051B520(stream, &pos);
         if (info)
             info->minPos = pos;
