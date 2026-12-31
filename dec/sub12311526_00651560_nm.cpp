@@ -72,6 +72,8 @@ struct cPoleConnection                                           // the two pole
 {
 	cSC4PowerPoleOccupant *first, *second;
 	bool reconnectFirst, reconnectSecond;                        // +0x08
+
+	~cPoleConnection() {}                                        // by score: turns the operands in the first push_back on released
 };
 struct cPoleLink
 {
@@ -135,14 +137,13 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 {
 	std::vector<cPoleConnection> released;
 	released.clear();
-	int count;   // shared by the tile loop and the connection search; by score only
 	std::vector<cPoleInfo>::iterator pole;
 	std::vector<cPoleInfo>::iterator end;
 	for (int i = 0, crossingCount = crossings.size(); i < crossingCount; i++)
 	{
 		std::vector<int> &tiles = crossings[i];
 		std::vector<int> found;
-		count = tiles.size();
+		int count = tiles.size();   // one variable with the number of found poles below (slot 0x20)
 		for (int j = 0; j < count; j++)
 		{
 			pole = poles.begin();
@@ -163,15 +164,18 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 				index++;
 			}
 		}
-		int foundCount = found.size();
-		for (int a = 0; a < (int)found.size(); a++)
+		count = found.size();
+		if (count > 0)
 		{
-			int first = found[a];
-			for (int b = 0; b < foundCount; b++)
+			for (int a = 0; a < count; a++)
 			{
-				int second = found[b];
-				if (fabsf((float)poles[first].x - (float)poles[second].x) + fabsf((float)poles[first].z - (float)poles[second].z) == 1.0f)
-					LinkPoles(&poles[first], &poles[second], -1);
+				int first = found[a];
+				for (int b = 0; b < count; b++)
+				{
+					int second = found[b];
+					if (fabsf((float)poles[first].x - (float)poles[second].x) + fabsf((float)poles[first].z - (float)poles[second].z) == 1.0f)
+						LinkPoles(&poles[first], &poles[second], -1);
+				}
 			}
 		}
 	}
@@ -237,11 +241,11 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 		pole->split.first = 0;
 		pole->split.second = 0;
 
-		count = pole->occupant->GetNumberOfConnections();
+		int connectionCount = pole->occupant->GetNumberOfConnections();
 		for (std::vector<cPoleLink>::iterator link = pole->links.begin(), linkEnd = pole->links.end(); link != linkEnd; ++link)
 		{
 			cPoleInfo *other = &poles[0] + link->pole;
-			for (int i = 0; i < count; i++)
+			for (int i = 0; i < connectionCount; i++)
 			{
 				cSC4PowerPoleOccupant *connected = pole->occupant->GetConnectionOccupant(i);
 				if (connected == other->occupant)
@@ -361,3 +365,5 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
+// submitted: 68656c6c; model claude-opus-5-6
+// improves: 00651560

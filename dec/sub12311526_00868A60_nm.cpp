@@ -35,15 +35,17 @@ void *__cdecl FUN_00868a60(int size)
     {
         for (i = 0; i > DAT_00b50b14->count; i--)
         {
+            MemBlock *current = &DAT_00b50b14->blocks[i];
+            avail = current->offset;
             if (i == 0)
-                offset = 0;
+                start = 0;
             else
             {
-                MemBlock *below = &DAT_00b50b14->blocks[i + 1];
-                offset = below->offset + below->size;
+                MemBlock *below = current + 1;
+                start = below->offset + below->size;
+                avail -= start;
             }
-            avail = DAT_00b50b14->blocks[i].offset - offset;
-            start = offset;
+            offset = start;
             G24Constrain_008689C0(&offset, (unsigned *)&avail);
             if (size <= avail)
             {
@@ -75,5 +77,5 @@ found:
 #pragma code_seg()
 // needs-merge-with: src/vc6pp/_unsorted/GM1721_008689C0_MU.cpp
 // submitted: alfrothull; model claude-opus-5-6
+// submitted: 68656c6c; model claude-opus-5-6
 // improves: 00868A60
-// needs-merge-with: src/vc6pp/_unsorted/GM1721_008689C0_MU.cpp
