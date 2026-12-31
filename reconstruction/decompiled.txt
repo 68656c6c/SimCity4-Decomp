@@ -42202,3 +42202,4 @@
 00AB4124 14 rdata  # ??_C@_0BE@CFMGNGJM@MiscTerrainTunables?$AA@  src/game/cSTETerrain/SUB12311300_0074DC30_M.cpp
 00AB4138 11 rdata  # ??_C@_0BB@IMFCAPIO@RaiseLowerAmount?$AA@  src/game/cSTETerrain/SUB12311300_0074DC30_M.cpp
 00AB414C 10 rdata  # ??_C@_0BA@NEFGLAMO@TextureMapTable?$AA@  src/game/cSTETerrain/SUB12311300_0074DC30_M.cpp
+00407000 98C text  # _SynthesisMatrix  src/game/_unsorted/SUB12311514_00407000_M.cpp

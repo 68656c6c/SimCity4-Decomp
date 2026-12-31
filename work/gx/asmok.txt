@@ -438,7 +438,6 @@
 00977054 sc4_asm.h: RZSwap16, RZSwap32 (bswap) cGZPersistDBSerialRecord::GetFieldString, 16-bit characters
 # rejected: 00660E80 and 00770740 (pcmpgtd/emms are jump-table data mis-disassembled), 008E0100 (emms only:
 # _mm_empty()), 007A2F60 007F1C10 0086FB50 (SSE xmm code: xmmintrin.h intrinsics exist in cl 13.10),
-# 00407000 (pmaddwd filter: not yet looked at closely enough; add when a worker shows intrinsics cannot match it),
 # 004CC240 00695790 (already integrated), 0081FD70 (not a function start in fndb).
 00812390 sc4_asm.h: RZSwap16, RZSwap32 (bswap) cFTPConnection::cFTPConnection, port number
 # 30 Dec 2026, decided under the owner's mandate for the open questions:
@@ -454,3 +453,6 @@
 00816EE0 sc4_asm.h: RZSwap16, RZSwap32 (bswap) cFTPDownloadQueue::RunThread, port number
 # 30 Dec 2026, approved by the owner:
 0082FDB0 sc4_asm.h: RoundToIntResult (fld, fistp) cGZDrawContextRenderToBuffer::SetGradientTransform
+# 31 Dec 2026, approved by the owner (was held back until intrinsics were tried: cl 13.10 with mmintrin.h gives 2737 bytes
+# with an ebp frame and an aligned stack, icl 2544 bytes; neither saves ecx and edx or loads a table address with lea):
+00407000 sc4_asm.h: SC4_DEFINE_SYNTHESIS_MATRIX (MMX: pmaddwd, whole hand-written function) sound library: matrix of the MPEG audio filter

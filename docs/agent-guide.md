@@ -27,6 +27,9 @@ get stuck there.
 5. **Stuck on one pattern?** Search the knowledge docs for it:
    - `work/cookbook/cookbook.md`: numbered rules with examples
    - `work/cookbook/stack_slots.md`: only stack slots differ: how cl shares and orders them
+   - `work/cookbook/register_choice.md`: only registers differ: which values get one, and which
+   - `work/cookbook/operand_order.md`: the operands of a float product or sum are exchanged
+   - `work/cookbook/reload_order.md`: two loads at the exit of a loop are exchanged
    - `work/gx/TECHNIQUES.md`: by topic (signatures, classes, slots, loops, floats)
    - `work/HANDBOOK.md` section 10: the codegen catalog
    - `work/BRIEF_near.md`, `work/gx/BRIEF_gmatch.md`: more levers for near misses

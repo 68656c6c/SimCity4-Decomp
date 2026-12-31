@@ -17,7 +17,7 @@
 <text x='691' y='23' fill='#8b949e'>Set aside</text>
 <rect x='778' y='12' width='12' height='12' rx='3' fill='#8b949e40'/>
 <text x='796' y='23' fill='#8b949e'>Padding, data, no function</text>
-<text x='16' y='78' fill='#8b949e' font-weight='600' font-size='14'>Game code</text><text x='101' y='78' fill='#8b949e' font-size='11'>0x407000-0x864B60, 4,328.2 KB of functions, 96.59% integrated</text>
+<text x='16' y='78' fill='#8b949e' font-weight='600' font-size='14'>Game code</text><text x='101' y='78' fill='#8b949e' font-size='11'>0x407000-0x864B60, 4,328.2 KB of functions, 96.64% integrated</text>
 <text x='86' y='109' fill='#8b949e' font-size='10' text-anchor='end'>0x407000</text>
 <rect x='92' y='99' width='990.00' height='13' fill='#8b949e' fill-opacity='0.25'/>
 <text x='86' y='137' fill='#8b949e' font-size='10' text-anchor='end'>0x437000</text>
@@ -66,8 +66,7 @@
 <rect x='92' y='715' width='990.00' height='13' fill='#8b949e' fill-opacity='0.25'/>
 <text x='86' y='753' fill='#8b949e' font-size='10' text-anchor='end'>0x857000</text>
 <rect x='92' y='743' width='282.79' height='13' fill='#8b949e' fill-opacity='0.25'/>
-<rect x='92.00' y='99' width='12.31' height='13' fill='#e8963a'/>
-<rect x='104.33' y='99' width='346.25' height='13' fill='#2f9e44'/>
+<rect x='92.00' y='99' width='358.58' height='13' fill='#2f9e44'/>
 <rect x='450.60' y='99' width='0.15' height='13' fill='#8fce6b'/>
 <rect x='450.68' y='99' width='631.32' height='13' fill='#2f9e44'/>
 <rect x='92.00' y='127' width='846.27' height='13' fill='#2f9e44'/>

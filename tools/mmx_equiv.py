@@ -5,7 +5,8 @@
                                        lane, plus random packed 4-channel values
     python tools/mmx_equiv.py --cpp    also builds tools/mmx_equiv.cpp in the build container
                                        (exact flags, /DSC4_SUPPORTS_MMX) and runs it there: the
-                                       header's asm MulColor against Sc4MulColorPortable on the CPU
+                                       header's asm MulColor against Sc4MulColorPortable on the CPU, and the
+                                       two forms of SC4_DEFINE_SYNTHESIS_MATRIX (sc4_asm.h, 00407000)
 
 Proving a new kernel the same way: write a model function below that executes the original
 instructions on 64-bit values with the MMX lane semantics (the helpers here: unpack, pmullw,
@@ -110,8 +111,10 @@ def run_cpp():
     try_dir = os.path.join(d, 'buildroot', 'try')
     os.makedirs(os.path.join(try_dir, 'include'), exist_ok=True)
     import shutil
-    shutil.copy(os.path.join(d, 'tools', 'mmx_equiv.cpp'), os.path.join(try_dir, 'mmx_equiv.cpp'))
-    shutil.copy(os.path.join(d, 'reconstruction', 'include', 'sc4_mmx.h'), os.path.join(try_dir, 'include', 'sc4_mmx.h'))
+    for n in ('mmx_equiv.cpp', 'mmx_equiv_portable.cpp'):
+        shutil.copy(os.path.join(d, 'tools', n), os.path.join(try_dir, n))
+    for n in ('sc4_mmx.h', 'sc4_asm.h'):
+        shutil.copy(os.path.join(d, 'reconstruction', 'include', n), os.path.join(try_dir, 'include', n))
     bat = os.path.join(try_dir, 'job_mmx_equiv.bat')
     # compile with the exact flags, then link separately: STLport's headers ask for its
     # library (#pragma comment(lib)), which the test does not need
@@ -119,11 +122,11 @@ def run_cpp():
         f.write('@echo off\n'
                 'call "C:\\Program Files\\Microsoft Visual Studio .NET 2003\\Common7\\Tools\\vsvars32.bat" >nul\n'
                 'cd /d C:\\SimCity4\\SC4000Projects\\Ep1\n'
-                'cl /nologo /c /IC:\\SimCity4\\try\\include @flags.rsp /FoC:\\SimCity4\\try\\mmx_equiv.obj '
-                'C:\\SimCity4\\try\\mmx_equiv.cpp || exit 1\n'
+                'for %%f in (mmx_equiv mmx_equiv_portable) do cl /nologo /c /IC:\\SimCity4\\try\\include @flags.rsp '
+                '/FoC:\\SimCity4\\try\\%%f.obj C:\\SimCity4\\try\\%%f.cpp || exit 1\n'
                 'cd /d C:\\SimCity4\\try\n'
                 'link /nologo /INCREMENTAL:NO /NODEFAULTLIB:stlport_vc7_static.lib /OUT:mmx_equiv.exe '
-                'mmx_equiv.obj libcmt.lib kernel32.lib >nul || exit 1\n'
+                'mmx_equiv.obj mmx_equiv_portable.obj libcmt.lib kernel32.lib >nul || exit 1\n'
                 'mmx_equiv.exe\n')
     p = subprocess.run([sh, os.path.join(d, 'tools', 'cbox.sh'), 'run', 'cmd', '/c',
                         'C:\\SimCity4\\try\\job_mmx_equiv.bat'], capture_output=True, text=True,

@@ -227,7 +227,7 @@ rc /fo %OBJ%\simcity4.res scaffold\simcity4.rc || goto fail
 set SRCOBJ=
 if exist %OBJ%\src\*.obj set SRCOBJ=%OBJ%\src\*.obj
 rem (data.obj before the libraries: sections are ordered by first mention, and libs also use .data1)
-link /nologo /NODEFAULTLIB /ENTRY:sub_00407000 /SUBSYSTEM:WINDOWS /FIXED /INCREMENTAL:NO ^
+link /nologo /NODEFAULTLIB /ENTRY:SynthesisMatrix /SUBSYSTEM:WINDOWS /FIXED /INCREMENTAL:NO ^
   /OPT:REF /OPT:ICF /FILEALIGN:0x1000 /SAFESEH:NO /MAP:%OUT%\linked.map /OUT:%OUT%\linked.exe ^
   @place\libs\includes.txt @place\srcinc0.rsp @place\srcinc1.rsp ^
   @place\srcinc2.rsp @place\srcinc3.rsp @place\srcinc4.rsp @place\srcinc5.rsp ^

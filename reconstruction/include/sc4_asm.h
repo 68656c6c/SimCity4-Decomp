@@ -7,6 +7,7 @@
 // Every helper has two forms:
 //     #ifdef SC4_SUPPORTS_<NAME>  ...the original instructions...  #else  ...portable C++, same meaning...  #endif
 //     SC4_SUPPORTS_X86    fld/fistp, bswap, ud2, bsf    SC4_SUPPORTS_RDTSC    cpuid, rdtsc
+//     SC4_SUPPORTS_MMX    the matrix of an MPEG audio filter
 //     SC4_SUPPORTS_SSE    pminsw (processor test)    SC4_SUPPORTS_3DNOW   two sample loops of the sound library
 // The exact build (reconstruction/flags*.rsp and `./sc4 check`) defines the macros. A build without them gets the
 // portable forms (same results, other bytes).
@@ -157,6 +158,203 @@ inline unsigned short RZSwap16(unsigned short value)
 {
 	return (unsigned short)(RZSwap32(value) >> 16);
 }
+
+//------------------------------------------------------------------------------------------------------------------
+// SC4_SUPPORTS_MMX (besides the span loop kernels of sc4_mmx.h)
+// The matrix step of an MPEG audio synthesis filter in 16-bit fixed point: one whole function written by hand in
+// assembly. It saves and restores ecx and edx, which compiled code leaves to the caller, loads the table addresses with
+// lea, and overlaps each row of the matrix with the next; the MMX intrinsics give none of that (cl 13.10 and icl).
+// One use. The macro defines the complete function (naked) under the name it gets:
+//     void name(short *high, short *low, const short *bands)
+// For k = 0 to 31, with one value per subband in bands[0..31]:
+//     value(k) = sum over i of bands[i] * cos(pi / 64 * (2 * i + 1) * k)
+//     value(0..16) goes to high[256], high[240], ... high[0]; value(16..31) to low[0], low[16], ... low[240]
+// The cosine is the same for i and 31 - i if k is even, and has the other sign if k is odd. So 16 products are enough:
+// evenRows[k / 2] times bands[i] + bands[31 - i], oddRows[k / 2] times bands[i] - bands[31 - i] (const short [16][16],
+// the cosines with 14 fraction bits). Nothing saturates: sums and differences of bands wrap at 16 bits, the sum of the
+// products wraps at 32 bits, and a value is the low 16 bits of it after >> 14.
+// The function leaves the MMX state in use: its caller has to clear it (SC4_EMMS).
+
+#ifdef SC4_SUPPORTS_MMX
+
+#pragma warning(disable: 4799)        // no emms at the end of the function, as in the original
+
+// The product of one row (16 shorts at eax + row * 32) and the 16 shorts in mm0 to mm3; the value is left in dx.
+// The rows overlap: at the start mm4 and mm5 hold the first half of this row, and dx still the value of the row before.
+// storeBefore stores that one, storeAgain a second time (row 8 has two places); next4 and next5 load the first half of the
+// row after.
+#define SC4_SYNTHESIS_ROW(row, storeBefore, storeAgain, next4, next5) \
+	__asm pmaddwd mm4, mm0 \
+	__asm movq mm6, qword ptr [eax + row*32 + 16] \
+	__asm pmaddwd mm5, mm1 \
+	__asm movq mm7, qword ptr [eax + row*32 + 24] \
+	__asm pmaddwd mm6, mm2 \
+	storeBefore \
+	__asm pmaddwd mm7, mm3 \
+	storeAgain \
+	__asm paddd mm6, mm4 \
+	next4 \
+	__asm paddd mm7, mm5 \
+	next5 \
+	__asm paddd mm6, mm7 \
+	__asm movq mm7, mm6 \
+	__asm psrlq mm6, 32 \
+	__asm paddd mm6, mm7 \
+	__asm psrad mm6, 14 \
+	__asm movd edx, mm6
+// The pieces a row takes: the first half of a row; dx to output[index] (ebx: high, ecx: low); nothing.
+#define SC4_SYNTHESIS_LOAD4(row)            __asm movq mm4, qword ptr [eax + row*32]
+#define SC4_SYNTHESIS_LOAD5(row)            __asm movq mm5, qword ptr [eax + row*32 + 8]
+#define SC4_SYNTHESIS_STORE(output, index)  __asm mov word ptr [output + index*2], dx
+#define SC4_SYNTHESIS_NONE
+// A row with another one after it.
+#define SC4_SYNTHESIS_ROW_NEXT(row, after, storeBefore) \
+	SC4_SYNTHESIS_ROW(row, storeBefore, SC4_SYNTHESIS_NONE, SC4_SYNTHESIS_LOAD4(after), SC4_SYNTHESIS_LOAD5(after))
+
+#define SC4_DEFINE_SYNTHESIS_MATRIX(name, evenRows, oddRows) \
+	extern "C" __declspec(naked) void __cdecl name(short *high, short *low, const short *bands) \
+	{ __asm { \
+		__asm push ebx \
+		__asm push ecx \
+		__asm push edx \
+		__asm mov edx, [esp + 24]                   /* bands */ \
+		__asm lea eax, evenRows \
+		__asm mov ebx, [esp + 16]                   /* high */ \
+		__asm mov ecx, [esp + 20]                   /* low */ \
+		__asm sub esp, 32                           /* the 16 differences */ \
+		/* mm4 to mm7 = bands[31..16], the upper half in reverse order */ \
+		__asm movq mm4, qword ptr [edx + 56] \
+		__asm movq mm5, qword ptr [edx + 48] \
+		__asm movq mm0, mm4 \
+		__asm movq mm6, qword ptr [edx + 40] \
+		__asm movq mm1, mm5 \
+		__asm movq mm7, qword ptr [edx + 32] \
+		__asm movq mm2, mm6 \
+		__asm movq mm3, mm7 \
+		__asm punpckhdq mm4, mm4 \
+		__asm punpckhdq mm5, mm5 \
+		__asm punpckhdq mm6, mm6 \
+		__asm punpckhdq mm7, mm7 \
+		__asm psrlq mm4, 16 \
+		__asm punpckldq mm0, mm0 \
+		__asm psrlq mm5, 16 \
+		__asm punpckldq mm1, mm1 \
+		__asm psrlq mm6, 16 \
+		__asm punpckldq mm2, mm2 \
+		__asm psrlq mm7, 16 \
+		__asm punpckldq mm3, mm3 \
+		__asm psrlq mm0, 16 \
+		__asm punpckldq mm4, mm0 \
+		__asm psrlq mm1, 16 \
+		__asm movq mm0, qword ptr [edx] \
+		__asm punpckldq mm5, mm1 \
+		__asm movq mm1, qword ptr [edx + 8] \
+		__asm psrlq mm2, 16 \
+		__asm punpckldq mm6, mm2 \
+		__asm psrlq mm3, 16 \
+		__asm movq mm2, qword ptr [edx + 16] \
+		__asm punpckldq mm7, mm3 \
+		__asm movq mm3, qword ptr [edx + 24] \
+		/* the differences, for the odd rows */ \
+		__asm psubw mm0, mm4 \
+		__asm movq qword ptr [esp], mm0 \
+		__asm psubw mm1, mm5 \
+		__asm movq qword ptr [esp + 8], mm1 \
+		__asm psubw mm2, mm6 \
+		__asm movq qword ptr [esp + 16], mm2 \
+		__asm psubw mm3, mm7 \
+		__asm movq qword ptr [esp + 24], mm3 \
+		/* mm0 to mm3 = the sums, for the even rows */ \
+		__asm movq mm0, qword ptr [edx] \
+		__asm movq mm1, qword ptr [edx + 8] \
+		__asm paddw mm0, mm4 \
+		__asm movq mm2, qword ptr [edx + 16] \
+		__asm paddw mm1, mm5 \
+		__asm movq mm3, qword ptr [edx + 24] \
+		__asm paddw mm2, mm6 \
+		SC4_SYNTHESIS_LOAD4(0) \
+		__asm paddw mm3, mm7 \
+		SC4_SYNTHESIS_LOAD5(0) \
+		SC4_SYNTHESIS_ROW_NEXT(0, 1, SC4_SYNTHESIS_NONE) \
+		SC4_SYNTHESIS_STORE(ebx, 256) \
+		SC4_SYNTHESIS_ROW_NEXT(1, 2, SC4_SYNTHESIS_NONE) \
+		SC4_SYNTHESIS_ROW_NEXT(2, 3, SC4_SYNTHESIS_STORE(ebx, 224)) \
+		SC4_SYNTHESIS_ROW_NEXT(3, 4, SC4_SYNTHESIS_STORE(ebx, 192)) \
+		SC4_SYNTHESIS_ROW_NEXT(4, 5, SC4_SYNTHESIS_STORE(ebx, 160)) \
+		SC4_SYNTHESIS_ROW_NEXT(5, 6, SC4_SYNTHESIS_STORE(ebx, 128)) \
+		SC4_SYNTHESIS_ROW_NEXT(6, 7, SC4_SYNTHESIS_STORE(ebx, 96)) \
+		SC4_SYNTHESIS_ROW_NEXT(7, 8, SC4_SYNTHESIS_STORE(ebx, 64)) \
+		SC4_SYNTHESIS_ROW_NEXT(8, 9, SC4_SYNTHESIS_STORE(ebx, 32)) \
+		SC4_SYNTHESIS_ROW(9, SC4_SYNTHESIS_STORE(ebx, 0), SC4_SYNTHESIS_STORE(ecx, 0), SC4_SYNTHESIS_LOAD4(10), SC4_SYNTHESIS_LOAD5(10)) \
+		SC4_SYNTHESIS_ROW_NEXT(10, 11, SC4_SYNTHESIS_STORE(ecx, 32)) \
+		SC4_SYNTHESIS_ROW_NEXT(11, 12, SC4_SYNTHESIS_STORE(ecx, 64)) \
+		SC4_SYNTHESIS_ROW_NEXT(12, 13, SC4_SYNTHESIS_STORE(ecx, 96)) \
+		SC4_SYNTHESIS_ROW_NEXT(13, 14, SC4_SYNTHESIS_STORE(ecx, 128)) \
+		SC4_SYNTHESIS_ROW_NEXT(14, 15, SC4_SYNTHESIS_STORE(ecx, 160)) \
+		SC4_SYNTHESIS_ROW(15, SC4_SYNTHESIS_STORE(ecx, 192), SC4_SYNTHESIS_NONE, SC4_SYNTHESIS_NONE, SC4_SYNTHESIS_NONE) \
+		/* the odd rows with the differences */ \
+		__asm lea eax, oddRows \
+		__asm movq mm0, qword ptr [esp] \
+		__asm movq mm1, qword ptr [esp + 8] \
+		__asm movq mm2, qword ptr [esp + 16] \
+		__asm movq mm3, qword ptr [esp + 24] \
+		SC4_SYNTHESIS_LOAD4(0) \
+		SC4_SYNTHESIS_LOAD5(0) \
+		SC4_SYNTHESIS_ROW_NEXT(0, 1, SC4_SYNTHESIS_STORE(ecx, 224)) \
+		SC4_SYNTHESIS_ROW_NEXT(1, 2, SC4_SYNTHESIS_STORE(ebx, 240)) \
+		SC4_SYNTHESIS_ROW_NEXT(2, 3, SC4_SYNTHESIS_STORE(ebx, 208)) \
+		SC4_SYNTHESIS_ROW_NEXT(3, 4, SC4_SYNTHESIS_STORE(ebx, 176)) \
+		SC4_SYNTHESIS_ROW_NEXT(4, 5, SC4_SYNTHESIS_STORE(ebx, 144)) \
+		SC4_SYNTHESIS_ROW_NEXT(5, 6, SC4_SYNTHESIS_STORE(ebx, 112)) \
+		SC4_SYNTHESIS_ROW_NEXT(6, 7, SC4_SYNTHESIS_STORE(ebx, 80)) \
+		SC4_SYNTHESIS_ROW_NEXT(7, 8, SC4_SYNTHESIS_STORE(ebx, 48)) \
+		SC4_SYNTHESIS_ROW_NEXT(8, 9, SC4_SYNTHESIS_STORE(ebx, 16)) \
+		SC4_SYNTHESIS_ROW_NEXT(9, 10, SC4_SYNTHESIS_STORE(ecx, 16)) \
+		SC4_SYNTHESIS_ROW_NEXT(10, 11, SC4_SYNTHESIS_STORE(ecx, 48)) \
+		SC4_SYNTHESIS_ROW_NEXT(11, 12, SC4_SYNTHESIS_STORE(ecx, 80)) \
+		SC4_SYNTHESIS_ROW_NEXT(12, 13, SC4_SYNTHESIS_STORE(ecx, 112)) \
+		SC4_SYNTHESIS_ROW_NEXT(13, 14, SC4_SYNTHESIS_STORE(ecx, 144)) \
+		SC4_SYNTHESIS_ROW_NEXT(14, 15, SC4_SYNTHESIS_STORE(ecx, 176)) \
+		SC4_SYNTHESIS_ROW(15, SC4_SYNTHESIS_STORE(ecx, 208), SC4_SYNTHESIS_NONE, SC4_SYNTHESIS_NONE, SC4_SYNTHESIS_NONE) \
+		SC4_SYNTHESIS_STORE(ecx, 240) \
+		__asm add esp, 32 \
+		__asm pop edx \
+		__asm pop ecx \
+		__asm pop ebx \
+		__asm ret \
+	} }
+
+#else
+
+#define SC4_DEFINE_SYNTHESIS_MATRIX(name, evenRows, oddRows) \
+	inline short name##Row(const short *row, const short *values) \
+	{ \
+		unsigned sum = 0;                           /* unsigned: wraps */ \
+		for (int i = 0; i < 16; i++) \
+			sum += (unsigned)(row[i] * values[i]); \
+		return (short)((int)sum >> 14); \
+	} \
+	extern "C" void __cdecl name(short *high, short *low, const short *bands) \
+	{ \
+		short sums[16], differences[16]; \
+		int i, row; \
+		for (i = 0; i < 16; i++) \
+		{ \
+			sums[i] = (short)(bands[i] + bands[31 - i]); \
+			differences[i] = (short)(bands[i] - bands[31 - i]); \
+		} \
+		for (row = 0; row < 8; row++) \
+			high[256 - row * 32] = name##Row(evenRows[row], sums); \
+		high[0] = low[0] = name##Row(evenRows[8], sums); \
+		for (row = 9; row < 16; row++) \
+			low[(row - 8) * 32] = name##Row(evenRows[row], sums); \
+		for (row = 0; row < 8; row++) \
+			high[240 - row * 32] = name##Row(oddRows[row], differences); \
+		for (row = 8; row < 16; row++) \
+			low[(row - 8) * 32 + 16] = name##Row(oddRows[row], differences); \
+	}
+
+#endif
 
 //------------------------------------------------------------------------------------------------------------------
 // SC4_SUPPORTS_SSE
