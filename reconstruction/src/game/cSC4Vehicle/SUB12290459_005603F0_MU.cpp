@@ -12,6 +12,7 @@
 #include "cISC4NetworkOccupant.h"
 #include "cISC4VisualEffect.h"
 #include "cS3DTransform.h"
+#include "cISC4PathInfo.h"
 
 extern float kVectorDefault_005603F0;                // 00B22978, fill value of an unset vector component
 extern const float kUnitLength_005603F0;             // 00B0A0E8, 1.0f
@@ -77,27 +78,7 @@ __forceinline int CeilToInt_005603F0(float value)
 	return result;
 }
 
-typedef std::vector<cS3DVector3> tPathPoints_005603F0;
 
-class cISC4PathInfo_005603F0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual const tPathPoints_005603F0 *GetPath(unsigned long pathKey, float *length);   // +0x0C
-	virtual void vfn_0x10();
-	virtual const tPathPoints_005603F0 *GetBestPath(int kind, unsigned char entrySide, unsigned char exitSide, const cS3DVector3 &position, unsigned long *pathKey, float *length);   // +0x14
-	virtual std::vector<unsigned long> GetPathsNearStartPoint(int kind, const cS3DVector3 &position, unsigned char entrySide, unsigned char exitSide, float radius);   // +0x18
-	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual int SnapPointToPath(cS3DVector3 &position, const tPathPoints_005603F0 *path);   // +0x4C
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
-	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
-	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8C();
-	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
-	virtual bool GetPathIntersection(unsigned long pathKey, const cS3DVector3 &position, const cS3DVector3 &direction, float minCosine, cS3DVector3 *point, unsigned long *adjacentKey, int *pointIndex);   // +0x9C
-};
 
 // Smoothly changing value, member functions out of line.
 struct cSmoothedValue_005603F0
@@ -249,8 +230,8 @@ public:
 	virtual bool DoPlayerDriveTick(float elapsed);   // +0x1CC
 	virtual void vfn_0x204(); virtual void vfn_0x208();
 	virtual void vfn_0x20C();
-	virtual void SetPath(cISC4NetworkOccupant *occupant, unsigned long pathKey, const tPathPoints_005603F0 *path, bool keepPosition);   // +0x210
-	virtual bool InterpolateAlongPath(float distance, const cS3DVector3 &from, cS3DVector3 &to, int *pointIndex, const tPathPoints_005603F0 *path, float *pathDistance);   // +0x214
+	virtual void SetPath(cISC4NetworkOccupant *occupant, uint32_t pathKey, const cISC4PathInfo::tPathPoints *path, bool keepPosition);   // +0x210
+	virtual bool InterpolateAlongPath(float distance, const cS3DVector3 &from, cS3DVector3 &to, int *pointIndex, const cISC4PathInfo::tPathPoints *path, float *pathDistance);   // +0x214
 	virtual void vfn_0x218(); virtual void vfn_0x21C(); virtual void vfn_0x220(); virtual void vfn_0x224();
 	virtual void vfn_0x228(); virtual void vfn_0x22C(); virtual void vfn_0x230(); virtual void vfn_0x234();
 	virtual void vfn_0x238(); virtual void vfn_0x23C(); virtual void vfn_0x240(); virtual void vfn_0x244();
@@ -272,8 +253,8 @@ public:
 	
 	cISC4NetworkOccupant *PlayerDriveGetNetwork(tAutomataStatePlayerDrive_005603F0 *state, bool *onRoad, const cS3DVector3 &position, cS3DVector3 *out);   // 0x0055C030
 	float UpdateSpeed(tAutomataStatePlayerDrive_005603F0 *state, tAutomataPlayerDriveParams_005603F0 *tuning, bool startedBackward, bool onRoad, float elapsed);           // 0x0055EA20
-	const tPathPoints_005603F0 *FindLevelPath(cISC4PathInfo_005603F0 *pathInfo, const std::vector<unsigned long> &pathKeys, cS3DVector3 &position,
-	unsigned long *pathKey, int *pointIndex);   // 0x0055BF70
+	const cISC4PathInfo::tPathPoints *FindLevelPath(cISC4PathInfo *pathInfo, const std::vector<uint32_t> &pathKeys, cS3DVector3 &position,
+	uint32_t *pathKey, int *pointIndex);   // 0x0055BF70
 	bool ChooseNewPlayerDriveDestination(const cS3DVector3 &heading);                                      // 0x0055F930
 	void Collide(cS3DVector3 normal, float force, tAutomataStatePlayerDrive_005603F0 *state, tAutomataPlayerDriveParams_005603F0 *tuning);   // 0x0055F7B0
 	void UpdateAfterDamage(tAutomataStatePlayerDrive_005603F0 *state, tAutomataPlayerDriveParams_005603F0 *tuning);                  // 0x0055F3F0
@@ -290,9 +271,9 @@ public:
 	cSmoothedValue_005603F0 currentSpeed;                // +0x1a0
 	char pad_0x1b0[0x1ec - 0x1b0];
 	cRZAutoRefCount<cISC4NetworkOccupant> currentOccupant;      // +0x1ec
-	cRZAutoRefCount<cISC4PathInfo_005603F0> currentPathInfo;             // +0x1f0
-	unsigned long currentPathKey;                    // +0x1f4
-	const tPathPoints_005603F0 *currentPath;             // +0x1f8
+	cRZAutoRefCount<cISC4PathInfo> currentPathInfo;             // +0x1f0
+	uint32_t currentPathKey;                    // +0x1f4
+	const cISC4PathInfo::tPathPoints *currentPath;             // +0x1f8
 	int currentPointIndex;                      // +0x1fc
 	char pad_0x200[0x260 - 0x200];
 	float pathDistance;                         // +0x260
@@ -302,15 +283,15 @@ public:
 
 // 0x0055BF70 (integrated, same bytes here). codegen-only: the body is visible; without it cl swaps the registers of the
 // drive state and the occupant through the whole function.
-inline const tPathPoints_005603F0 *cSC4Vehicle_005603F0::FindLevelPath(cISC4PathInfo_005603F0 *pathInfo, const std::vector<unsigned long> &pathKeys, cS3DVector3 &position,
-	unsigned long *pathKey, int *pointIndex)
+inline const cISC4PathInfo::tPathPoints *cSC4Vehicle_005603F0::FindLevelPath(cISC4PathInfo *pathInfo, const std::vector<uint32_t> &pathKeys, cS3DVector3 &position,
+	uint32_t *pathKey, int *pointIndex)
 {
 	cS3DVector3 saved = position;
 	unsigned int count = pathKeys.size();
-	const tPathPoints_005603F0 *path = 0;
+	const cISC4PathInfo::tPathPoints *path = 0;
 	for (unsigned int i = 0; i < count; i++)
 	{
-		unsigned long key = pathKeys[i];
+		uint32_t key = pathKeys[i];
 		*pathKey = key;
 		path = pathInfo->GetPath(key, 0);
 		if (path)
@@ -388,13 +369,13 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 		if (CheckAutomataFlag(0x2000) || frontHitch == kNoDirection_005603F0)
 		{
 			// back on the road: look for the path nearest to the vehicle
-			cISC4PathInfo_005603F0 *pathInfo = reinterpret_cast<cISC4PathInfo_005603F0 *>(occupant->GetPathInfo());
-			unsigned long pathKey = 0;
-			const tPathPoints_005603F0 *path = 0;
+			cISC4PathInfo *pathInfo = occupant->GetPathInfo();
+			uint32_t pathKey = 0;
+			const cISC4PathInfo::tPathPoints *path = 0;
 			unsigned char exitSide = 0xff;
 			GetEdgeFromVector(occupant, steeredHeading, &exitSide, 1);
 			int pointIndex = currentPointIndex;
-			std::vector<unsigned long> pathKeys = pathInfo->GetPathsNearStartPoint(1, frontHitch, 0xff, exitSide, 16.0f);
+			std::vector<uint32_t> pathKeys = pathInfo->GetPathsNearStartPoint(1, frontHitch, 0xff, exitSide, 16.0f);
 			if (!pathKeys.empty())
 				path = FindLevelPath(pathInfo, pathKeys, frontHitch, &pathKey, &pointIndex);
 			if (!path)
@@ -452,11 +433,11 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 		if ((currentPath && -tuning->turnAngle > state->steeringAngle) || state->steeringAngle > tuning->turnAngle)
 		{
 			// steered far enough to take a turn on this piece of road
-			unsigned long pathKey = 0;
+			uint32_t pathKey = 0;
 			unsigned char entrySide = reinterpret_cast<const unsigned char *>(&currentPathKey)[1];
 			unsigned char exitSide;
 			GetEdgeFromVector(currentOccupant, steeredHeading, &exitSide, 1);
-			const tPathPoints_005603F0 *path = currentPathInfo->GetBestPath(1, entrySide, exitSide, frontHitch, &pathKey, 0);
+			const cISC4PathInfo::tPathPoints *path = currentPathInfo->GetBestPath(1, entrySide, exitSide, frontHitch, &pathKey, 0);
 			if (path && path != currentPath)
 			{
 				cS3DVector3 point = frontHitch;
@@ -477,11 +458,11 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 				side = -side;
 			Normalize(side);
 			cS3DVector3 point(kVectorDefault_005603F0);
-			unsigned long pathKey = 0;
+			uint32_t pathKey = 0;
 			SetLength(side, 5.0f);
 			side = direction + side;
 			int pointIndex;
-			if (currentPathInfo->GetPathIntersection(currentPathKey, position, side, 0.8f, &point, &pathKey, &pointIndex))
+			if (currentPathInfo->GetPathIntersection(currentPathKey, position, side, 0.8f, point, pathKey, pointIndex))
 			{
 				currentPathInfo->SnapPointToPath(point, currentPathInfo->GetPath(pathKey, 0));
 				if ((float)fabs(point.y - position.y) < 4.0f)

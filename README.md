@@ -46,8 +46,8 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 | Issues only in the types and declarations they use | 42.73% |
 | Issues in their own code | 14.43% |
 
-- **Counted by scripts:** 40,919 issues in 25,875 functions, 1,581 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
-- **Since 2026-12-03:** 26,638 came with new functions, 11,969 appeared in existing ones, 58,919 were resolved.
+- **Counted by scripts:** 40,887 issues in 25,875 functions, 1,580 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 26,638 came with new functions, 11,969 appeared in existing ones, 58,951 were resolved.
 - **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
 - **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
@@ -70,14 +70,14 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
 | Functions | 4,804 | 1,731 | 17,324 | 73% |
-| Types | 24,972 | 1,909 | 15,366 | 36% |
-| Members | 20,927 | 15,445 | 31,306 | 46% |
-| Virtual methods | 11,808 | 1,908 | 22,386 | 62% |
-| Parameters | 4,331 | 17,547 | 26,460 | 55% |
-| Locals | 3,682 | 29,210 | 50,545 | 61% |
+| Types | 24,972 | 1,909 | 15,362 | 36% |
+| Members | 20,927 | 15,445 | 31,307 | 46% |
+| Virtual methods | 11,807 | 1,908 | 22,400 | 62% |
+| Parameters | 4,331 | 17,542 | 26,466 | 55% |
+| Locals | 3,682 | 29,209 | 50,547 | 61% |
 | Globals | 3,761 | 12 | 1,291 | 25% |
 | Other | 437 | 154 | 5,065 | 90% |
-| **All** | 74,722 | 67,916 | 169,743 | 54% |
+| **All** | 74,721 | 67,910 | 169,762 | 54% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 

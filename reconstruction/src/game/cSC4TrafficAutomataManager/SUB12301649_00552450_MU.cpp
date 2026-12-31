@@ -3,6 +3,7 @@
 #include <deque>
 #include "cS3DVector3.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4PathInfo.h"
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -11,18 +12,6 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-class cISC4PathInfo_00552450
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50();
-	// +0x54 (0x0053EE90): the midpoint farthest from `from` among the paths of this type
-	virtual bool GetDispatchDestination(int pathType, const cS3DVector3 &from, cS3DVector3 &position, unsigned long *pathKey) const;
-};
 
 class cISC4TrafficNetworkMap_00552450
 {
@@ -78,7 +67,7 @@ bool cSC4TrafficAutomataManager_00552450::GetDispatchDestinationPoint(cSC4Traffi
 		cISC4NetworkOccupant *occupant = networkMap->GetOccupant(step.x, step.z);
 		if (occupant)
 		{
-			cISC4PathInfo_00552450 *pathInfo = reinterpret_cast<cISC4PathInfo_00552450 *>(occupant->GetPathInfo());
+			cISC4PathInfo *pathInfo = occupant->GetPathInfo();
 			if (pathInfo)
 			{
 				int pathType = GetPathTypeForLayer(automaton->GetLayer());

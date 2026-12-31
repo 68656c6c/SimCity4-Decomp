@@ -780,7 +780,7 @@
 "/alternatename:?AddToTickManager_00446420@N_Coord_00446420@@QAEXPAUN_Occ_00446420@@_N@Z=?Reg@G166R_Obj_00446150@@QAEXPAUG166R_M1_00446150@@_N@Z"
 "/alternatename:?AddToToastList@cSC4DisasterInstanceFire_0057AF10@@QAEXPAVcISC4Occupant@@@Z=?AddOccupant@cFire_0057AB20@@QAEXPAVcOccupant_0057AB20@@@Z"
 "/alternatename:?AddTraffic_004AFE50@cSC4TrafficNetworkMap_004AFE50@@QAEXPAVcSC4NetworkTract_004AFE50@@UtCellSide_004AFE50@@EPAG@Z=?FUN_004aee70@Map@@QAEXPAUTract@@UDir@@EPAG@Z"
-"/alternatename:?AddTransitStop_0071A860@cSC4TrafficSimulator_0071A860@@QAEXHHPAVcISC4PathInfo_0071A860@@HH@Z=?MarkStationLanes@cSC4TrafficSimulator_00715940@@QAEXHHPAVcPathSource_00715940@@HH@Z"
+"/alternatename:?AddTransitStop_0071A860@cSC4TrafficSimulator_0071A860@@QAEXHHPAVcISC4PathInfo@@HH@Z=?MarkStationLanes@cSC4TrafficSimulator_00715940@@QAEXHHPAVcPathSource_00715940@@HH@Z"
 "/alternatename:?AddTri_005AA3A0@Builder@@QAEXPAUPosVec_005AA3A0@@PAUPairVec_005AA3A0@@PAUTri_005AA3A0@@MI@Z=?SubdivideTriangle@cSC4TriangleParticlesEffect_005A9FF0@@QAEXAAV?$vector@UcS3DVector3_005A9FF0@@V?$allocator@UcS3DVector3_005A9FF0@@@_STL@@@_STL@@AAV?$vector@UcS3DVector2_005A9FF0@@V?$allocator@UcS3DVector2_005A9FF0@@@_STL@@@3@PBHME@Z"
 "/alternatename:?AddTriangle@cTriangleQueue@nSGLDX7@@QAEXPBUcRasterVertex@2@00@Z=?AddTriangle@cTriangleQueue_008E05D0@@QAEXPBUcRasterVertex_008E05D0@@00@Z"
 "/alternatename:?AddTriangle_005A9FF0@cSC4TriangleParticlesEffect_005A9FF0@@QAEXPBUcS3DVector3_005A9FF0@@PBUcS3DVector2_005A9FF0@@PBHE@Z=?AddTriangle@cSC4TriangleParticlesEffect_005A9820@@QAEXPBUcS3DVector3_005A9820@@PBUcS3DVector2@@PBHE@Z"

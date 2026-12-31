@@ -10,39 +10,18 @@
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #include "gzcom.h"
+#include "cISC4PathInfo.h"
 
 extern const float DAT_00b0a0e8;    // 1.0f
 extern float DAT_00b22978;          // fill value of an unset vector component
 
-struct cS3DVector3
+inline bool IsNear(const cS3DVector3 &a, const cS3DVector3 &b)
 {
-	float x, y, z;
-	cS3DVector3() : x(DAT_00b22978), y(DAT_00b22978), z(DAT_00b22978) {}
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3 operator*(float f) const { return cS3DVector3(x * f, y * f, z * f); }
-	bool operator==(const cS3DVector3 &o) const
-	{
-		return fabs(x - o.x) < 0.0001f && fabs(y - o.y) < 0.0001f && fabs(z - o.z) < 0.0001f;
-	}
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-	void Scale(const float &s) { x *= s; y *= s; z *= s; }
-	float Dot(float o_x, float o_y, float o_z) const { return x * o_x + y * o_y + z * o_z; }
-	float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
-	float LengthSquared() const { return x * x + y * y + z * z; }
-	cS3DVector3 operator+(const cS3DVector3 &o) const { return cS3DVector3(x + o.x, y + o.y, z + o.z); }
-	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-};
-inline cS3DVector3 operator*(float f, const cS3DVector3 &v) { return cS3DVector3(f * v.x, f * v.y, f * v.z); }
-typedef std::vector<cS3DVector3> cPathPoints;
+	return fabs(a.x - b.x) < 0.0001f && fabs(a.y - b.y) < 0.0001f && fabs(a.z - b.z) < 0.0001f;
+}
+inline void Scale(cS3DVector3 &vector, const float &factor) { vector.x *= factor; vector.y *= factor; vector.z *= factor; }
+inline float Dot(const cS3DVector3 &vector, float x, float y, float z) { return vector.x * x + vector.y * y + vector.z * z; }
 
-class cISC4PathInfo : public cIGZUnknown
-{
-public:
-	virtual const cPathPoints *GetPath(uint32_t pathKey, int flags);   // +0x0c
-};
 extern cISC4City *DAT_00b43cec;
 
 struct tPathNode
@@ -65,7 +44,7 @@ public:
 	char pad_0x000[0x58];
 	cS3DVector3 direction;              // +0x58
 	char pad_0x064[0x1f8 - 0x64];
-	const cPathPoints *path;            // +0x1f8
+	const cISC4PathInfo::tPathPoints *path;            // +0x1f8
 	int segment;                        // +0x1fc
 };
 
@@ -107,21 +86,21 @@ char cSC4Vehicle::IntersectSegmentSphere(const cS3DVector3 &from, const cS3DVect
 bool cSC4Vehicle::FindHitFacingCenter(const cS3DVector3 &start, const cS3DVector3 &end, const cS3DVector3 &center, float radius, cS3DVector3 &hit, float minCosine)
 {
     bool found = false;
-    if (!(start == end))
+    if (!IsNear(start, end))
     {
-        cS3DVector3 secondHit;
+        cS3DVector3 secondHit(DAT_00b22978);
         cS3DVector3 direction = end - start;
-        direction.Scale(DAT_00b0a0e8 / direction.Length());
+        Scale(direction, DAT_00b0a0e8 / direction.Length());
         unsigned char hits = IntersectSegmentSphere(start, end, center, radius, hit, secondHit);
         if (hits == 2)
         {
-            cS3DVector3 toCenter;
+            cS3DVector3 toCenter(DAT_00b22978);
             toCenter = center - secondHit;
             float distance = toCenter.Length();
             if (distance > 1e-5f)
             {
-                toCenter.Scale(DAT_00b0a0e8 / distance);
-                if (direction.Dot(toCenter.x, toCenter.y, toCenter.z) >= minCosine)
+                Scale(toCenter, DAT_00b0a0e8 / distance);
+                if (Dot(direction, toCenter.x, toCenter.y, toCenter.z) >= minCosine)
                 {
                     hit = secondHit;
                     found = true;
@@ -130,14 +109,14 @@ bool cSC4Vehicle::FindHitFacingCenter(const cS3DVector3 &start, const cS3DVector
         }
         if (!found && hits >= 1)
         {
-            cS3DVector3 toCenter;
+            cS3DVector3 toCenter(DAT_00b22978);
             toCenter = center - hit;
             float distance = toCenter.Length();
             if (distance > 1e-5f)
             {
                 cS3DVector3 facing = toCenter;
-                facing.Scale(DAT_00b0a0e8 / distance);
-                if (direction.Dot(facing.x, facing.y, facing.z) >= minCosine)
+                Scale(facing, DAT_00b0a0e8 / distance);
+                if (Dot(direction, facing.x, facing.y, facing.z) >= minCosine)
                 {
                     found = true;
                 }
@@ -152,9 +131,9 @@ bool cSC4Vehicle::FindHitFacingCenter(const cS3DVector3 &start, const cS3DVector
 bool cSC4Vehicle::FindBackPosition(const cS3DVector3 &position, cS3DVector3 &back, float distance, const cPathHistory &history)
 {
 	DAT_00b43cec->GetTrafficNetwork();
-	const cPathPoints *points = path;
-	cS3DVector3 point;
-	cS3DVector3 lastPoint;
+	const cISC4PathInfo::tPathPoints *points = path;
+	cS3DVector3 point(DAT_00b22978);
+	cS3DVector3 lastPoint(DAT_00b22978);
 	bool found = false;
 	cPathHistory::const_reverse_iterator it = history.rend();
 	if (points)
@@ -187,7 +166,7 @@ bool cSC4Vehicle::FindBackPosition(const cS3DVector3 &position, cS3DVector3 &bac
 			const tPathNode &node = *(it.base() - 1);
 			if (!node.occupant)
 				break;
-			cISC4PathInfo *info = reinterpret_cast<cISC4PathInfo *>(node.occupant->GetPathInfo());
+			cISC4PathInfo *info = node.occupant->GetPathInfo();
 			if (!info)
 				break;
 			points = info->GetPath(node.pathKey, 0);
@@ -208,10 +187,10 @@ bool cSC4Vehicle::FindBackPosition(const cS3DVector3 &position, cS3DVector3 &bac
 				back = position - step * distance;
 			}
 			else
-				back = position - distance * direction;
+				back = position - direction * distance;
 		}
 		else
-			back = position - distance * direction;
+			back = position - direction * distance;
 	}
 	return found;
 }

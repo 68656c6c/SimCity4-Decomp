@@ -33065,7 +33065,7 @@
 00000000 X ??_C@_08LJKLHBJP@AddTypes?$AA@  # src/game/anonymous_namespace/SUB12270125_006416B0_MU.cpp
 00000000 X ??_C@_0N@PCKGMCAG@RotationRing?$AA@  # src/game/anonymous_namespace/SUB12270125_006416B0_MU.cpp
 00000000 X ?ReadIntersectionOrderingEntries_006416B0@@YAXPBVcRZString@@0PAX@Z  # src/game/anonymous_namespace/SUB12270125_006416B0_MU.cpp
-00000000 X ?GetPathInfo@cSC4SubwayOccupant_006537E0@@QAEPAUcISC4PathInfo_006537E0@@XZ  # src/game/cSC4SubwayOccupant/SUB12270125_006537E0_MU.cpp
+00000000 X ?GetPathInfo@cSC4SubwayOccupant_006537E0@@QAEPAVcISC4PathInfo@@XZ  # src/game/cSC4SubwayOccupant/SUB12270125_006537E0_MU.cpp
 00000000 X ?GetBoundingBox@cSC4UndergroundConnectionOccupant_00654340@@UAEXPAUcS3DBox3@@@Z  # src/game/cSC4UndergroundConnectionOccupant/SUB12270125_00654340_MU.cpp
 00000000 X ?Initialize@cSC4UndergroundConnectionOccupant_00654710@@QAE_NHH@Z  # src/game/cSC4UndergroundConnectionOccupant/SUB12270125_00654710_MU.cpp
 00000000 X ?revertResource@cSCExemplarResourceView_00669990@@QAEXXZ  # src/game/cSCExemplarResourceView/SUB12270125_00669990_MU.cpp
@@ -34936,7 +34936,7 @@
 00000000 X __real@3b449ba6  # src/game/cSC4Helicopter/SUB12271510_00534AB0_MU.cpp
 00000000 X ?GetNewDirection@cSC4Helicopter_00535820@@QAEXABUcS3DVector3@@AAU2@@Z  # src/game/cSC4Helicopter/SUB12271510_00535820_MU.cpp
 00000000 X ?DoStopSignTick@cSC4TrafficAutomaton_005500D0@@QAE_NM@Z  # src/game/cSC4TrafficAutomaton/SUB12271510_005500D0_MU.cpp
-00000000 X ?ChooseBestPath@cSC4TrafficAutomaton_00552520@@UAE_NU?$_Deque_iterator@UtLookaheadNode_00552520@@U?$_Nonconst_traits@UtLookaheadNode_00552520@@@_STL@@@_STL@@ABUcS3DVector3@@AAKAAM@Z  # src/game/cSC4TrafficAutomaton/SUB12271510_00552520_MU.cpp
+00000000 X ?ChooseBestPath@cSC4TrafficAutomaton_00552520@@UAE_NU?$_Deque_iterator@UtLookaheadNode_00552520@@U?$_Nonconst_traits@UtLookaheadNode_00552520@@@_STL@@@_STL@@ABUcS3DVector3@@AAIAAM@Z  # src/game/cSC4TrafficAutomaton/SUB12271510_00552520_MU.cpp
 00000000 X ?MoveCars@cSC4Train_0055A050@@QAEXM@Z  # src/game/cSC4Train/SUB12271510_0055A050_MU.cpp
 00000000 X ?ChooseNewPlayerDriveDestination@cSC4Vehicle_0055F930@@QAE_NABUcS3DVector3@@@Z  # src/game/cSC4Vehicle/SUB12271510_0055F930_MU.cpp
 00000000 X ?GetPlayerDriveLotIntersection@cSC4Vehicle_00561D20@@QAE_NPBUcS3DVector3@@0PAUcS3DVector2_00561D20@@1@Z  # src/game/cSC4Vehicle/SUB12271510_00561D20_MU.cpp

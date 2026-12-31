@@ -5,6 +5,7 @@
 
 class cIS3DModelInstance;
 class cISC4Occupant;
+class cISC4PathInfo;
 struct cS3DVector3;
 class cSC4EdgeConnectionStore;
 
@@ -57,7 +58,7 @@ public:
 	virtual void MarkLightingUpdateNeeded() = 0;
 	virtual bool ConnectsToNeighbor(int32_t unknown1, int32_t type) = 0;
 	virtual cISC4Occupant *AsOccupant() = 0;
-	virtual void *GetPathInfo() = 0;
+	virtual cISC4PathInfo *GetPathInfo() = 0;
 	virtual void ReleasePathInfo() = 0;   // slot 50
 	virtual void SetPathIDOverride(uint32_t unknown1) = 0;
 	virtual uint32_t GetPathIDOverride() = 0;

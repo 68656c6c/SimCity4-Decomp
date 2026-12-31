@@ -7,12 +7,12 @@
 #include "cS3DVector3.h"
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4PathInfo.h"
 
 extern const float DAT_00b0a088_00556460;    // 1.0f
 extern float DAT_00b22954_00556460;          // fill value of an unset vector component
 
 inline void Normalize(cS3DVector3 &v) { v *= DAT_00b0a088_00556460 / v.Length(); }
-typedef std::vector<cS3DVector3> cPathPoints_00556460;
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -20,12 +20,6 @@ typedef std::vector<cS3DVector3> cPathPoints_00556460;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-class cISC4PathInfo_00556460
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual cPathPoints_00556460 *GetPath(int pathId, int);                              // +0x0c
-};
 extern cISC4City *DAT_00b43cec_00556460;
 
 struct tPassedTile_00556460                                   // sixteen in each node of the deque
@@ -51,7 +45,7 @@ public:
 	V16 V16 V16 V1
 	virtual void vfn_0x14c(float elapsed);
 	V16 V16 V16
-	virtual void SetPath(cISC4NetworkOccupant *occupant, int pathId, cPathPoints_00556460 *path, bool);   // +0x210
+	virtual void SetPath(cISC4NetworkOccupant *occupant, int pathId, const cISC4PathInfo::tPathPoints *path, bool);   // +0x210
 	V16 V16 V4 V4 V4 V1
 	virtual void SetPathPos(const cS3DVector3 &position);                 // +0x2c8
 	virtual const cS3DVector3 &GetPrevOrient();                             // +0x2cc
@@ -69,7 +63,7 @@ public:
 	cISC4NetworkOccupant *occupant;            // +0x1ec
 	int field_0x1f0;
 	int pathId;                         // +0x1f4
-	cPathPoints_00556460 *path;                  // +0x1f8
+	const cISC4PathInfo::tPathPoints *path;                  // +0x1f8
 	unsigned int segment;               // +0x1fc
 	char pad_0x200[0x264 - 0x200];
 	cS3DVector3 front;                  // +0x264
@@ -86,7 +80,7 @@ void cSC4TrailerVehicle_00556460::TickFollowingCars(float elapsed)
 	cS3DVector3 point(DAT_00b22954_00556460);
 	cS3DVector3 nextPoint(DAT_00b22954_00556460);
 	cS3DVector3 couplingPoint(DAT_00b22954_00556460);
-	cPathPoints_00556460 *carPath = path;
+	const cISC4PathInfo::tPathPoints *carPath = path;
 	bool onPath = false;
 	cPassedTiles_00556460::reverse_iterator tile = tiles.rend();
 	float opacity = GetOpacity_00556460();
@@ -138,7 +132,7 @@ void cSC4TrailerVehicle_00556460::TickFollowingCars(float elapsed)
 				cISC4NetworkOccupant *passedOccupant = passed.occupant;
 				if (!passedOccupant)
 					continue;
-				cISC4PathInfo_00556460 *pathInfo = reinterpret_cast<cISC4PathInfo_00556460 *>(passedOccupant->GetPathInfo());
+				cISC4PathInfo *pathInfo = passedOccupant->GetPathInfo();
 				if (!pathInfo)
 					continue;
 				carPath = pathInfo->GetPath(passed.pathId, 0);

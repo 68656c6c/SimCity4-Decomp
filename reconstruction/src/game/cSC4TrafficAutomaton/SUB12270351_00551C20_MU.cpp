@@ -3,10 +3,8 @@
 #include "cRZAutoRefCount.h"
 #include "cISC4NetworkOccupant.h"
 #include "gzcom.h"
+#include "cISC4PathInfo.h"
 
-class cISC4PathInfo_00551C20 : public cIGZUnknown
-{
-};
 
 class cSC4TrafficNetworkMap_00551C20
 {
@@ -34,7 +32,7 @@ public:
 
 	char pad_0x000[0x1ec];
 	cRZAutoRefCount<cISC4NetworkOccupant> occupant;   // +0x1ec
-	cRZAutoRefCount<cISC4PathInfo_00551C20> pathInfo;          // +0x1f0
+	cRZAutoRefCount<cISC4PathInfo> pathInfo;          // +0x1f0
 	union
 	{
 		uint32_t pathKey;               // +0x1f4

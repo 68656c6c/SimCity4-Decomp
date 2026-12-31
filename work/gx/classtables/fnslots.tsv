@@ -3665,7 +3665,7 @@ function	vftable	slot	class	offset	method	mac_name	evidence	fix
 0053FD70	00A99E70	32	cSC4PathInfo	0		cSC4PathInfo::MakeTunnelPaths(cISC4NetworkOccupant*, cISC4NetworkOccupant*)	anchor
 0053E650	00A99E70	33	cSC4PathInfo	0			
 0053E550	00A99E70	34	cSC4PathInfo	0		cSC4PathInfo::GetStopPointCount(cISC4PathInfo::tPathType, unsigned char, unsigned char, unsigned char) const	anchor
-0053E740	00A99E70	35	cSC4PathInfo	0		cSC4PathInfo::GetStopPointCount(unsigned long) const	aligned
+0053E740	00A99E70	35	cSC4PathInfo	0		cSC4PathInfo::GetStopPoint(cS3DVector3&, unsigned long) const	aligned	order; was cSC4PathInfo::GetStopPointCount(unsigned long) const
 0053D060	00A99E70	36	cSC4PathInfo	0		cSC4PathInfo::GetStopPoint(cS3DVector3&, cISC4PathInfo::tPathType, unsigned char, unsigned char, unsigned char) const	anchor
 0053F100	00A99E70	37	cSC4PathInfo	0		cSC4PathInfo::GetCenterLane(cISC4PathInfo::tPathType, unsigned char, unsigned char) const	anchor
 0053F000	00A99E70	38	cSC4PathInfo	0		cSC4PathInfo::GetJunctionKeys(cISC4PathInfo::tPathType, unsigned char, std::vector<unsigned long, std::allocator<unsigned long> >&) const	anchor

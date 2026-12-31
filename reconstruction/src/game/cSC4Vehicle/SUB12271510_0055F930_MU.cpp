@@ -4,21 +4,9 @@
 #include "cS3DVector3.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4TrafficNetworkMap.h"
+#include "cISC4PathInfo.h"
 
-typedef std::vector<cS3DVector3> cPathPoints_0055F930;
-typedef std::vector<unsigned long> cPathKeys_0055F930;
 
-class cISC4PathInfo_0055F930
-{
-public:
-	virtual void vfn_0x00_0055F930();
-	virtual void vfn_0x04_0055F930();
-	virtual void vfn_0x08_0055F930();
-	virtual const cPathPoints_0055F930 *GetPath(unsigned long pathKey, float *length);   // 0x0c
-	virtual void vfn_0x10_0055F930();
-	virtual void vfn_0x14_0055F930();
-	virtual cPathKeys_0055F930 GetPathsNearStartPoint(int pathType, const cS3DVector3 &position, uint8_t from, uint8_t to, float radius);   // 0x18
-};
 extern cISC4TrafficNetworkMap *DAT_00b43d54_0055F930;
 class cSC4Vehicle_0055F930
 {
@@ -155,7 +143,7 @@ public:
 	virtual void vfn_0x204_0055F930();
 	virtual void vfn_0x208_0055F930();
 	virtual void vfn_0x20c_0055F930();
-	virtual void SetPath(cISC4NetworkOccupant *newOccupant, unsigned long newPathKey, const cPathPoints_0055F930 *newPath, bool keepPosition);   // 0x210
+	virtual void SetPath(cISC4NetworkOccupant *newOccupant, uint32_t newPathKey, const cISC4PathInfo::tPathPoints *newPath, bool keepPosition);   // 0x210
 	virtual void vfn_0x214_0055F930();
 	virtual void vfn_0x218_0055F930();
 	virtual void vfn_0x21c_0055F930();
@@ -200,8 +188,8 @@ public:
 
 	char pad_0x004[0x1ec - 0x04];
 	cRZAutoRefCount<cISC4NetworkOccupant> occupant;   // 0x1ec
-	cISC4PathInfo_0055F930 *pathInfo;                          // 0x1f0
-	unsigned long pathKey;                            // 0x1f4, the low byte is the side where the path ends
+	cISC4PathInfo *pathInfo;                          // 0x1f0
+	uint32_t pathKey;                            // 0x1f4, the low byte is the side where the path ends
 	char pad_0x1f8[0x264 - 0x1f8];
 	cS3DVector3 front;                                // 0x264
 };
@@ -217,12 +205,12 @@ bool cSC4Vehicle_0055F930::ChooseNewPlayerDriveDestination(const cS3DVector3 &ta
 	if (neighbor)
 	{
 		cISC4NetworkOccupant *next = neighbor->occupant;
-		cISC4PathInfo_0055F930 *paths = reinterpret_cast<cISC4PathInfo_0055F930 *>(next->GetPathInfo());
-		unsigned long nextKey = 0;
+		cISC4PathInfo *paths = next->GetPathInfo();
+		uint32_t nextKey = 0;
 		uint8_t exitEdge;
 		GetEdgeFromVector_0055F930(next, target, exitEdge, true);
-		const cPathPoints_0055F930 *nextPath = 0;
-		cPathKeys_0055F930 keys = paths->GetPathsNearStartPoint(1, front, opposite, exitEdge, 4.0f);
+		const cISC4PathInfo::tPathPoints *nextPath = 0;
+		std::vector<uint32_t> keys = paths->GetPathsNearStartPoint(1, front, opposite, exitEdge, 4.0f);
 		if (!keys.empty())
 		{
 			nextKey = keys[0];
@@ -230,7 +218,7 @@ bool cSC4Vehicle_0055F930::ChooseNewPlayerDriveDestination(const cS3DVector3 &ta
 		}
 		if (!nextPath)
 		{
-			cPathKeys_0055F930 anyKeys = paths->GetPathsNearStartPoint(1, front, opposite, 0xff, 4.0f);
+			std::vector<uint32_t> anyKeys = paths->GetPathsNearStartPoint(1, front, opposite, 0xff, 4.0f);
 			if (!anyKeys.empty())
 			{
 				nextKey = anyKeys[0];

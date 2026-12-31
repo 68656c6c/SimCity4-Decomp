@@ -4,6 +4,7 @@
 #include "cS3DVector3.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
+#include "cISC4PathInfo.h"
 
 struct cSC4Path_0053FD70
 {
@@ -12,10 +13,6 @@ struct cSC4Path_0053FD70
 };
 typedef std::hash_map<unsigned long, cSC4Path_0053FD70> PathMap_0053FD70;
 struct CellRect_0053FD70 { int x0, z0, x1, z1; };
-struct cISC4PathInfo_0053FD70 {
-    virtual void vfn_0x00_0053FD70(); virtual void vfn_0x04_0053FD70(); virtual void vfn_0x08_0053FD70();
-    virtual std::vector<cS3DVector3> *GetPath(unsigned long key, float *length);
-};
 struct cSC4PathInfo_0053FD70 {
     char pad_0x00[0x1c];
     PathMap_0053FD70 paths;
@@ -32,7 +29,7 @@ void cSC4PathInfo_0053FD70::MakeTunnelPaths(cISC4NetworkOccupant *from, cISC4Net
     else if (fromRect.z0 < toRect.z0) direction = 3;
     else if (fromRect.x0 > toRect.x0) direction = 0;
     else if (fromRect.z0 > toRect.z0) direction = 1;
-    cISC4PathInfo_0053FD70 *otherInfo = reinterpret_cast<cISC4PathInfo_0053FD70 *>(to->GetPathInfo());
+    cISC4PathInfo *otherInfo = to->GetPathInfo();
     if (otherInfo)
     {
         PathMap_0053FD70::iterator it;
@@ -42,7 +39,7 @@ void cSC4PathInfo_0053FD70::MakeTunnelPaths(cISC4NetworkOccupant *from, cISC4Net
             if ((unsigned char)key == direction)
             {
                 std::vector<cS3DVector3> &points = (*it).second.points;
-                std::vector<cS3DVector3> *other = otherInfo->GetPath(key, 0);
+                const std::vector<cS3DVector3> *other = otherInfo->GetPath(key, 0);
                 if (other && !other->empty())
                 {
                     cS3DVector3 first = other->front();

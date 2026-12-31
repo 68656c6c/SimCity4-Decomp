@@ -13,6 +13,7 @@
 #include "cS3DVector3.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4TrafficNetworkMap.h"
+#include "cISC4PathInfo.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_004C38D0 { cIGZAllocatorService *p; ~AllocHold_004C38D0(); };   // 0x411870
@@ -55,7 +56,6 @@ template <class T, class U> inline bool operator!=(const ListAlloc_004C38D0<T> &
 
 extern float DAT_00b21858_004C38D0;                             // 0x00B21858, fill value of an unset vector component
 
-typedef std::vector<cS3DVector3> PathPoints_004C38D0;
 
 struct cSC4Rect_004C38D0
 {
@@ -179,19 +179,6 @@ public:
 };
 extern cISC4NeighborsSimulator_004C38D0 *gNeighborsSimulator_004C38D0;          // 0x00B43D8C
 
-class cISC4PathInfo_004C38D0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10_004C38D0();
-	virtual const PathPoints_004C38D0 *GetBestPath(int kind, uint8_t entryEdge, uint8_t exitEdge, const cS3DVector3 &from, int, int);   // +0x14
-	virtual void vfn_0x18_004C38D0(); virtual void vfn_0x1c_004C38D0();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50_004C38D0(); virtual void vfn_0x54_004C38D0();
-	virtual void GetPathMidpoint(const PathPoints_004C38D0 *path, cS3DVector3 &middle);   // +0x58
-};
 
 
 extern cISC4TrafficNetworkMap *gTrafficNetwork_004C38D0;            // 0x00B43D54
@@ -482,9 +469,9 @@ void cSC4ViewInputControlQuery_004C38D0::ShowRoute(cISC4RouteOccupant_004C38D0 *
 				break;
 			}
 		}
-		cISC4PathInfo_004C38D0 *pathInfo;
-		const PathPoints_004C38D0 *path;
-		if (found && node->occupant && (pathInfo = reinterpret_cast<cISC4PathInfo_004C38D0 *>(node->occupant->GetPathInfo())) != 0
+		cISC4PathInfo *pathInfo;
+		const cISC4PathInfo::tPathPoints *path;
+		if (found && node->occupant && (pathInfo = node->occupant->GetPathInfo()) != 0
 			&& (path = reversed ? pathInfo->GetBestPath(style.pathKind, cell.exitEdge, cell.entryEdge, to, 0, 0)
 				: pathInfo->GetBestPath(style.pathKind, cell.entryEdge, cell.exitEdge, to, 0, 0)) != 0)
 		{

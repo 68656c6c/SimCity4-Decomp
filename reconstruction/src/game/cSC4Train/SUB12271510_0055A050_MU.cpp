@@ -9,6 +9,7 @@
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4TrafficNetworkMap.h"
+#include "cISC4PathInfo.h"
 
 extern float kVectorDefault_0055A050;                // 00B22964
 
@@ -22,14 +23,7 @@ inline bool operator==(const cS3DVector3 &v, const cS3DVector3 &other)
 extern const cS3DVector3 kNoDirection_0055A050;      // 00B09A04
 extern const float kUnitLength_0055A050;             // 00B0A090, 1.0f
 
-typedef std::vector<cS3DVector3> tPathPoints_0055A050;
 
-class cISC4PathInfo_0055A050
-{
-public:
-	virtual void vfn_0x00_0055A050(); virtual void vfn_0x04_0055A050(); virtual void vfn_0x08_0055A050();
-	virtual const tPathPoints_0055A050 *GetPath(unsigned long pathKey, float *length);   // +0x0C
-};
 
 class cSC4TrafficAutomaton_0055A050;
 
@@ -38,7 +32,7 @@ extern cISC4City *gCity_0055A050;                    // 00B43CEC
 struct tTrailSegment_0055A050
 {
     cISC4NetworkOccupant *occupant;
-    unsigned long pathKey;
+    uint32_t pathKey;
 };
 
 class cSC4TrafficAutomaton_0055A050
@@ -84,7 +78,7 @@ public:
 	virtual void vfn_0x1E0_0055A050(); virtual void vfn_0x1E4_0055A050(); virtual void vfn_0x1E8_0055A050(); virtual void vfn_0x1EC_0055A050();
 	virtual void vfn_0x1F0_0055A050(); virtual void vfn_0x1F4_0055A050(); virtual void vfn_0x1F8_0055A050(); virtual void vfn_0x1FC_0055A050();
 	virtual void vfn_0x200_0055A050(); virtual void vfn_0x204_0055A050(); virtual void vfn_0x208_0055A050(); virtual void vfn_0x20C_0055A050();
-	virtual void SetPath(cISC4NetworkOccupant *occupant, unsigned long pathKey, const tPathPoints_0055A050 *path, bool);   // +0x210
+	virtual void SetPath(cISC4NetworkOccupant *occupant, uint32_t pathKey, const cISC4PathInfo::tPathPoints *path, bool);   // +0x210
 	virtual void vfn_0x214_0055A050(); virtual void vfn_0x218_0055A050(); virtual void vfn_0x21C_0055A050(); virtual void vfn_0x220_0055A050();
 	virtual cISC4NetworkOccupant *GetNetworkOccupant();   // +0x224
 };
@@ -100,8 +94,8 @@ public:
     char pad_0x64[0x1ec - 0x64];
     cISC4NetworkOccupant *currentOccupant;      // +0x1ec
     int field_0x1f0;
-    unsigned long currentPathKey;                         // +0x1f4
-    const tPathPoints_0055A050 *currentPath;             // +0x1f8
+    uint32_t currentPathKey;                         // +0x1f4
+    const cISC4PathInfo::tPathPoints *currentPath;             // +0x1f8
     char pad_0x1fc[0x264 - 0x1fc];
     cS3DVector3 frontHitch;                     // +0x264
     cS3DVector3 hitchDirection;                 // +0x270
@@ -124,7 +118,7 @@ public:
 void cSC4Train_0055A050::MoveCars(float elapsed)
 {
     cISC4TrafficNetworkMap *trafficNetwork = gCity_0055A050->GetTrafficNetwork();
-    const tPathPoints_0055A050 *path = currentPath;
+    const cISC4PathInfo::tPathPoints *path = currentPath;
     bool onPath = false;
     bool placeFront = true;
     unsigned int pointIndex;
@@ -135,7 +129,7 @@ void cSC4Train_0055A050::MoveCars(float elapsed)
     std::deque<tTrailSegment_0055A050>::reverse_iterator segment = trail.rend();
     float opacity = GetOpacity_0055A050();
     cISC4NetworkOccupant *occupant = currentOccupant;
-    unsigned long pathKey = currentPathKey;
+    uint32_t pathKey = currentPathKey;
     if (path)
     {
         previousPoint = path->back();
@@ -192,7 +186,7 @@ void cSC4Train_0055A050::MoveCars(float elapsed)
                     cISC4NetworkOccupant *trailOccupant = trailSegment.occupant;
                     if (trailOccupant)
                     {
-                        cISC4PathInfo_0055A050 *pathInfo = reinterpret_cast<cISC4PathInfo_0055A050 *>(trailOccupant->GetPathInfo());
+                        cISC4PathInfo *pathInfo = trailOccupant->GetPathInfo();
                         if (pathInfo)
                         {
                             path = pathInfo->GetPath(trailSegment.pathKey, 0);

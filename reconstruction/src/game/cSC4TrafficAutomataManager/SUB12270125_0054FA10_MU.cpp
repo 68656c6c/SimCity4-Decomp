@@ -2,19 +2,9 @@
 #include "cS3DVector3.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
+#include "cISC4PathInfo.h"
 
 struct tCellBounds_0054FA10 { int x1, z1, x2, z2; };
-class cISC4PathInfo_0054FA10
-{
-public:
-    virtual void vfn_0x00_0054FA10(); virtual void vfn_0x04_0054FA10(); virtual void vfn_0x08_0054FA10(); virtual void vfn_0x0c_0054FA10(); virtual void vfn_0x10_0054FA10();
-    virtual void vfn_0x14_0054FA10(); virtual void vfn_0x18_0054FA10(); virtual void vfn_0x1c_0054FA10(); virtual void vfn_0x20_0054FA10();
-    virtual int GetRandomPathWildcard(int type, int from, int to, void *random, unsigned &index, int);   // +0x24
-    virtual void vfn_0x28_0054FA10(); virtual void vfn_0x2c_0054FA10(); virtual void vfn_0x30_0054FA10(); virtual void vfn_0x34_0054FA10(); virtual void vfn_0x38_0054FA10();
-    virtual void vfn_0x3c_0054FA10(); virtual void vfn_0x40_0054FA10(); virtual void vfn_0x44_0054FA10(); virtual void vfn_0x48_0054FA10(); virtual void vfn_0x4c_0054FA10();
-    virtual void vfn_0x50_0054FA10(); virtual void vfn_0x54_0054FA10(); virtual void vfn_0x58_0054FA10();
-    virtual void GetRandomPathPoint(unsigned index, cS3DVector3 &position);                       // +0x5C
-};
 class cSC4TrafficAutomaton_0054FA10
 {
 public:
@@ -46,7 +36,7 @@ public:
     virtual void vfn_0x1dc_0054FA10(); virtual void vfn_0x1e0_0054FA10(); virtual void vfn_0x1e4_0054FA10(); virtual void vfn_0x1e8_0054FA10(); virtual void vfn_0x1ec_0054FA10();
     virtual void vfn_0x1f0_0054FA10(); virtual void vfn_0x1f4_0054FA10(); virtual void vfn_0x1f8_0054FA10(); virtual void vfn_0x1fc_0054FA10(); virtual void vfn_0x200_0054FA10();
     virtual void vfn_0x204_0054FA10(); virtual void vfn_0x208_0054FA10(); virtual void vfn_0x20c_0054FA10();
-    virtual void SetPath(cISC4NetworkOccupant *occupant, unsigned index, int path, int);   // +0x210
+    virtual void SetPath(cISC4NetworkOccupant *occupant, unsigned index, const cISC4PathInfo::tPathPoints *path, int);   // +0x210
     void SetKind(int kind);                                      // 0x54E690
 
     char pad_0x004[0x1e4 - 4];
@@ -114,11 +104,11 @@ bool cSC4TrafficAutomataManager_0054FA10::PopulateNetworkOccupantForCrimeLayer(c
     }
     if (count < wanted)
     {
-        cISC4PathInfo_0054FA10 *paths = reinterpret_cast<cISC4PathInfo_0054FA10 *>(occupant->GetPathInfo());
+        cISC4PathInfo *paths = occupant->GetPathInfo();
         if (paths)
         {
             unsigned index;
-            int path = paths->GetRandomPathWildcard(crimePathType, 0xff, 0xff, random, index, 0);
+            const cISC4PathInfo::tPathPoints *path = paths->GetRandomPathWildcard(crimePathType, 0xff, 0xff, reinterpret_cast<cRZRandomSuper *>(random), &index, 0);
             if (path)
             {
                 cS3DVector3 position(DAT_00b2293c_0054FA10, DAT_00b2293c_0054FA10, DAT_00b2293c_0054FA10);

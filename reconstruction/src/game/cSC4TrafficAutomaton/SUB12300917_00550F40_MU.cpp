@@ -1,6 +1,7 @@
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4TrafficNetworkMap.h"
+#include "cISC4PathInfo.h"
 
 template <class T> class cRZAutoRefCount
 {
@@ -34,20 +35,11 @@ private:
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-class cRZRandom_00550F40;   // the generator at 0x00B21D78
+class cRZRandomSuper;   // the generator at 0x00B21D78
 
-class cISC4PathInfo_00550F40
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	// Picks one of the paths from an edge; 0xff as the other edge stands for any.
-	virtual void *GetRandomPathWildcard(int travelType, uint8_t fromEdge, uint8_t toEdge, cRZRandom_00550F40 *random, uint32_t *pathId, float *length);   // +0x24
-};
 
 extern cISC4City *DAT_00b43cec_00550F40;
-extern cRZRandom_00550F40 DAT_00b21d78_00550F40;
+extern cRZRandomSuper DAT_00b21d78_00550F40;
 
 // A path id holds the travel type in bits 24 to 27, the edge a path comes from in bits 8 to 15 and the edge it leads to in bits 0 to 7.
 inline int GetTravelType_00550F40(uint32_t pathId) { return (pathId >> 24) & 0xf; }
@@ -71,9 +63,9 @@ public:
 
 private:
 	// codegen-only: the getter; known only from the bytes, the direct call gives other code
-	static inline cISC4PathInfo_00550F40 *GetPathInfo(cISC4NetworkOccupant *occupant)
+	static inline cISC4PathInfo *GetPathInfo(cISC4NetworkOccupant *occupant)
 	{
-		return reinterpret_cast<cISC4PathInfo_00550F40 *>(occupant->GetPathInfo());
+		return occupant->GetPathInfo();
 	}
 	// Fills in the edges in the order of preference, returns a count (used below as the number of them that carry traffic).
 	uint8_t GetEdgesByDensity(cISC4NetworkOccupant *occupant, cISC4TrafficNetworkMap::TileInfo *info, uint8_t fromEdge, uint8_t *edges);   // 0x0054E6F0
@@ -95,7 +87,7 @@ bool cSC4TrafficAutomaton::ChooseLookaheadTileByDensity(const tLookaheadNode_005
 		if (next.occupant)
 		{
 			uint8_t fromEdge = ((uint8_t)pathId + 2) % 4;
-			cISC4PathInfo_00550F40 *pathInfo = GetPathInfo(next.occupant);
+			cISC4PathInfo *pathInfo = GetPathInfo(next.occupant);
 			uint8_t edges[4];
 			uint8_t edgeCount = GetEdgesByDensity(next.occupant, info, fromEdge, edges);
 			uint8_t i;

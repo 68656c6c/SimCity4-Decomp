@@ -3,6 +3,7 @@
 #include "cGZPersistResourceKey.h"
 #include "cS3DVector3.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4PathInfo.h"
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -11,17 +12,6 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-class cRZRandomSuper_0054F8A0;
-
-class cISC4PathInfo_0054F8A0                                  // slots as in the class table of cSC4PathInfo (0x00A99E70)
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual const std::vector<cS3DVector3> *GetPath(uint32_t pathKey, float *length);              // +0x0c
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual bool GetRandomPathWildcard(int pathType, uint8_t entryEdge, uint8_t exitEdge, cRZRandomSuper_0054F8A0 *random, uint32_t *pathKey, float *length);   // +0x24
-};
 class cSC4TrafficAutomaton_0054F8A0                           // vtable 0x00A9C068
 {
 public:
@@ -46,7 +36,7 @@ public:
 
 	void GetModelForOccupant_0054F8A0(uint32_t type, cISC4NetworkOccupant *occupant, int layer, cGZPersistResourceKey &model);   // 0x0054DD50
 	bool IsTrafficAutomaton_0054F8A0(cSC4TrafficAutomaton_0054F8A0 *automaton);                                // 0x0054D150
-	cRZRandomSuper_0054F8A0 *Random_0054F8A0() { return reinterpret_cast<cRZRandomSuper_0054F8A0 *>(random); }
+	cRZRandomSuper *Random_0054F8A0() { return reinterpret_cast<cRZRandomSuper *>(random); }
 
 	char pad_0x004[0x50 - 4];
 	char random[0xa8c - 0x50];                                                               // +0x50
@@ -60,7 +50,7 @@ cSC4TrafficAutomaton_0054F8A0 *cSC4TrafficAutomataManager_0054F8A0::SpawnOccupan
 	cSC4TrafficAutomaton_0054F8A0 *automaton = 0;
 	if (occupant)
 	{
-		cISC4PathInfo_0054F8A0 *pathInfo = reinterpret_cast<cISC4PathInfo_0054F8A0 *>(occupant->GetPathInfo());
+		cISC4PathInfo *pathInfo = occupant->GetPathInfo();
 		if (!pathInfo)
 			return 0;
 		if (!pathType)

@@ -122,7 +122,7 @@ public:
 	virtual void MarkLightingUpdateNeeded();
 	virtual bool ConnectsToNeighbor(int32_t unknown1, int32_t type);
 	virtual cISC4Occupant *AsOccupant();
-	virtual void *GetPathInfo();
+	virtual cISC4PathInfo *GetPathInfo();
 	virtual void ReleasePathInfo();
 	virtual void SetPathIDOverride(uint32_t unknown1);
 	virtual uint32_t GetPathIDOverride();

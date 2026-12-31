@@ -7,6 +7,7 @@
 #include "cISC4NetworkOccupant.h"
 #include "cISTETerrain.h"
 #include "cISC4TrafficNetworkMap.h"
+#include "cISC4PathInfo.h"
 #pragma intrinsic(sqrt, fabs, sin, cos)
 
 extern const float DAT_00b0a0e8_0055ED10;    // 1.0f
@@ -110,14 +111,6 @@ struct cS3DTransform_0055ED10
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-struct cISC4PathInfo_0055ED10 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-    virtual int GetBestPath(int type, unsigned char entryEdge, unsigned char exitEdge, const cS3DVector3_0055ED10 &position, unsigned long *key, float *length);    // +0x14
-    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual int SnapPointToAnyPath(cS3DVector3_0055ED10 &point, int type, unsigned long *keyOut);            // +0x50
-};
 struct OccupantRef_0055ED10 { cISC4NetworkOccupant *object; OccupantRef_0055ED10 &operator=(cISC4NetworkOccupant *occupant); operator cISC4NetworkOccupant *() const { return object; } };
 extern cISC4City *DAT_00b43cec_0055ED10;
 extern cISC4TrafficNetworkMap *DAT_00b43d54_0055ED10;
@@ -213,11 +206,11 @@ cISC4NetworkOccupant *cSC4Vehicle_0055ED10::PlayerDriveGetNetwork(tAutomataState
         node = node->next;
         if (occupant && occupant->HasAnyNetworkFlag(0x1f4f))
         {
-            cISC4PathInfo_0055ED10 *network = reinterpret_cast<cISC4PathInfo_0055ED10 *>(occupant->GetPathInfo());
-            if (network && network->GetBestPath(1, 0xff, 0xff, this->position, 0, 0))
+            cISC4PathInfo *network = occupant->GetPathInfo();
+            if (network && network->GetBestPath(1, 0xff, 0xff, reinterpret_cast<const cS3DVector3 &>(this->position), 0, 0))
             {
                 float height = occupant->GetAltitude(point[0], point[2]);
-                if (network->SnapPointToAnyPath(point, 1, 0) == -1)
+                if (network->SnapPointToAnyPath(reinterpret_cast<cS3DVector3 &>(point), 1, 0) == -1)
                     point[1] = height;
                 else if (!occupant->HasAnyNetworkFlag(0x40341004) && fabs(height - position[1]) < (float)fabs(point[1] - position[1]))
                     point[1] = height;

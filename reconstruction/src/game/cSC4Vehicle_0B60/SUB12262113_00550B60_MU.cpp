@@ -4,6 +4,7 @@
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #include "cS3DVector3.h"
+#include "cISC4PathInfo.h"
 #pragma intrinsic(fabs, sqrt)
 
 extern const float DAT_00b0a07c_00550B60;    // 1.0f
@@ -21,7 +22,6 @@ __forceinline bool IsNear(const cS3DVector3 &vector, const cS3DVector3 &o)
 }
 
 extern const cS3DVector3 DAT_00b09a04_00550B60;    // marks a vector that is not valid
-typedef std::vector<cS3DVector3> cPathPoints_00550B60;
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -31,19 +31,6 @@ typedef std::vector<cS3DVector3> cPathPoints_00550B60;
 #define V64 V16 V16 V16 V16
 
 class cSC4TrafficAutomaton_00550B60;
-class cISC4PathInfo_00550B60
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual const cPathPoints_00550B60 *FindPath(int travelType, int fromEdge, unsigned char toEdge, const cS3DVector3 &position,
-		unsigned int &pathKey, int arg);                                        // +0x14
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void vfn_0x48();
-	virtual int SnapToPath(cS3DVector3 &position, const cPathPoints_00550B60 *path);     // +0x4c
-};
 class cISC4AutomataManager
 {
 public:
@@ -70,7 +57,7 @@ public:
 	V64 V16 V4 V4 V1 V1
 	virtual bool GetChaseVector_00550B60(cS3DVector3 &vector);                      // +0x1e8
 	V4 V4 V1
-	virtual void SetPath(cISC4NetworkOccupant *occupant, unsigned int pathKey, const cPathPoints_00550B60 *path, bool keepPosition);   // +0x210
+	virtual void SetPath(cISC4NetworkOccupant *occupant, unsigned int pathKey, const cISC4PathInfo::tPathPoints *path, bool keepPosition);   // +0x210
 	V16 V16 V4 V1 V1
 	virtual void GetNearestEdge_00550B60(cISC4NetworkOccupant *occupant, const cS3DVector3 &vector, unsigned char &edge, int arg);     // +0x2ac
 	V1 V1
@@ -104,7 +91,7 @@ bool cSC4TrafficAutomaton_00550B60::SnapToPath()
 	cISC4NetworkOccupant *occupant = automataManager->GetNetworkOccupant(cellX, cellZ);
 	if (!occupant)
 		return false;
-	cISC4PathInfo_00550B60 *pathInfo = reinterpret_cast<cISC4PathInfo_00550B60 *>(occupant->GetPathInfo());
+	cISC4PathInfo *pathInfo = occupant->GetPathInfo();
 	if (!pathInfo)
 		return false;
 	int travelType = trafficManager->GetTravelType(this);
@@ -120,12 +107,12 @@ bool cSC4TrafficAutomaton_00550B60::SnapToPath()
 		GetNearestEdge_00550B60(occupant, attraction, edge, 1);
 	}
 	unsigned int pathKey;
-	const cPathPoints_00550B60 *path = pathInfo->FindPath(travelType, 0xff, edge, position, pathKey, 0);
+	const cISC4PathInfo::tPathPoints *path = pathInfo->GetBestPath(travelType, 0xff, edge, position, &pathKey, 0);
 	if (!path)
 		return false;
 	SetPath(occupant, pathKey, path, true);
 	newPosition = position;
-	segment = pathInfo->SnapToPath(newPosition, path);
+	segment = pathInfo->SnapPointToPath(newPosition, path);
 	if (segment < 0)
 		segment = 0;
 	if (path->size() > 1)

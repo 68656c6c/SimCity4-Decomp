@@ -4,16 +4,8 @@
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
 #include "cCellRect.h"
+#include "cISC4PathInfo.h"
 
-class cISC4PathInfo_004B4300
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30_004B4300();
-	virtual bool IsIntersection(uint32_t pathType);       // +0x34
-};
 
 // the traffic an occupant sends over its four edges; the types as in 0x004B4DE0
 struct tEdgeState_004B4300
@@ -67,7 +59,7 @@ void cSC4TrafficNetworkMap_004B4300::AddOccupant(cISC4NetworkOccupant *occupant)
 {
 	if (occupant)
 	{
-		cISC4PathInfo_004B4300 *pathInfo = reinterpret_cast<cISC4PathInfo_004B4300 *>(occupant->GetPathInfo());
+		cISC4PathInfo *pathInfo = occupant->GetPathInfo();
 		if (pathInfo && (pathInfo->IsIntersection(1) || pathInfo->IsIntersection(3)))
 		{
 			std::pair<OccupantTrafficMap_004B4300::iterator, bool> result = traffic.insert(OccupantTrafficMap_004B4300::value_type(occupant, tOccupantTraffic_004B4300()));
