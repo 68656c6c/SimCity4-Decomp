@@ -1,0 +1,1 @@
+004FE050	68656c6c	Claude Opus 5.6 No gain (0.002, 2 rows: mov dl, 4 at 004FE275 one place off). About 21,900 random texts: small natural edits mixed with tests whose two arms are equal (diagnosis only). None is exact or better.

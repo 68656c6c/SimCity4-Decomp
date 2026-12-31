@@ -1,0 +1,1 @@
+006562B0	68656c6c	Claude Opus 5.6 No gain (0.004, 4 rows, the place of one product in two sums at 006568B4 and 00656ABC). About 6,000 random texts: small natural edits mixed with tests whose two arms are equal (diagnosis only). None better.

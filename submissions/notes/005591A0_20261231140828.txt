@@ -1,0 +1,1 @@
+005591A0	68656c6c	Claude Opus 5.6 No gain (0.003, the store of 0 at 00559272 and the jmp behind it are missing). About 15,000 random texts: small natural edits mixed with tests whose two arms are equal (diagnosis only). None better.

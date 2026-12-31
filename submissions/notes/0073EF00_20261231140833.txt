@@ -1,0 +1,1 @@
+0073EF00	68656c6c	Claude Opus 5.6 One lead, not filed as a source: the water share kept in the variable level (level = depth / total; and level passed to the eight moves) gives 0.043 for 0.047, 4 rows of stack offsets. level is not read again after the drops, so the meaning is the same. By score only.
