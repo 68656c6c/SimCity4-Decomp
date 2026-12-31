@@ -619,6 +619,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 004D32D0	1	ef-c	claude-opus-5-5	match	004D32D0	file	SUB12071700_004D32D0_MU.cpp		
 004D3B40	1	68656c6c	claude-opus-5-6	match	004D3B40	file	GM201_004D3B40_M.cpp		
 004D3C30	1	noratheexplora	Claude Opus 5.6	match	004D3C30	file	SUB12220616_004D3C30_MU.cpp		
+004D4140	2	ploppable-llama		merge	004D4140	line	GM1239_004C4C90_M.cpp		
+004D4140	3	noratheexplora	Claude Opus 5.6	merge	004D4140	line	GM1239_004C4C90_M.cpp		35c4ab5d6cf3
 004D4D70	1	noratheexplora	Claude Opus 5.6	match	004D4D70	file	SUB12270125_004D4D70_MU.cpp		
 004D4FD0	1	noratheexplora	Claude Opus 5.6	match	004D4FD0	file	SUB12222351_004D4FD0_MU.cpp		
 004D6C70	1	ploppable-llama	claude-opus-5-5	match	004D6C70	file	SUB12180257_004D6C70_MU.cpp		
@@ -1834,6 +1836,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 0062E630	2	alfrothull	claude-opus-5-6	match	0062E630 0062F760 0062FDB0 0062FED0 00630570 00632580 00632830	shared	SUB12220616_0062F760_MU.cpp		
 0062E690	1	noratheexplora		match	0062E690	file	SUB12132316_0062E690_MU.cpp		
 0062EB80	1	noratheexplora	Claude Opus 5.6	match	0062EB80	file	SUB12270125_0062EB80_MU.cpp		
+0062EEB0	1	ploppable-llama		match	0062EEB0	file	SUB12311327_0062EEB0_MU.cpp		
+0062EEB0	2	noratheexplora	Claude Opus 5.6	match	0062EEB0	file	SUB12311327_0062EEB0_MU.cpp		92dd851b871a
 0062F9D0	1	draft1-a	claude-opus-5-5	match	0062F9D0	file	SUB12041551_0062F9D0_MU.cpp		
 0062FB90	1	ploppable-llama	claude-opus-5-5	match	0062FB90	file	SUB12131207_0062FB90_MU.cpp		
 006307A0	1	alfrothull	claude-opus-5-6	match	006307A0	file	SUB12291120_006307A0_MU.cpp		
@@ -3469,6 +3473,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 008267B0	1	noratheexplora	claude-opus-5-5	match	008267B0	file	SUB12081157_008267B0_MU.cpp		
 00826810	1	wave8-b	claude-opus-5-5	match	00826810	file	SUB12011938_00826810_MU.cpp		
 00826AD0	1	noratheexplora	claude-opus-5-5	match	00826AD0	file	SUB12081157_00826AD0_MU.cpp		
+00826B80	2	ploppable-llama		merge	00826B80	line	SUB12012016_00825C90_MU.cpp		
+00826B80	3	alfrothull	claude-opus-5-6	merge	00826B80	line	SUB12012016_00825C90_MU.cpp		f3749652fb33
 008270C0	1	noratheexplora	Claude Opus 5.5	match	008270C0 00827130 008271C0 00827260 00827380 00930F70	shared	SUB12211835_00930F70_MU.cpp		
 008270C0	2	alfrothull	claude-opus-5-6	match	008270C0 00827130 008271C0 00827260 00827380 00930F70	shared	SUB12211835_00930F70_MU.cpp		
 008272E0	1	noratheexplora		match	008272E0	file	SUB12101000_008272E0_MU.cpp		

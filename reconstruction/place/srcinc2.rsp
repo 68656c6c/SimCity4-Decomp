@@ -764,6 +764,8 @@
 /INCLUDE:??_7cQM158D5@@6BSvcAD5@@@
 /INCLUDE:??_7cQM158D5@@6BSvcBD5@@@
 /INCLUDE:??_7cQueryListener_004D3C30@@6B@
+/INCLUDE:??_7cQueryOccupantFilter@@6BcISC4OccupantFilter@@@
+/INCLUDE:??_7cQueryOccupantFilter@@6BcISC4OccupantFilterCreator@@@
 /INCLUDE:??_7cRZCOMDllDirector@@6BcIGZCOMDllDirector@@@
 /INCLUDE:??_7cRZCOMDllDirector@@6BcIGZFrameworkHooks@@@
 /INCLUDE:??_7cRZCallbackTimer@@6B@
@@ -2223,6 +2225,3 @@
 /INCLUDE:??_C@_05CJDDEJDD@PATCH?$AA@
 /INCLUDE:??_C@_05CLMJGDKL@?$CF08lx?$AA@
 /INCLUDE:??_C@_05CLOOKOFG@shift?$AA@
-/INCLUDE:??_C@_05CNDJFPDP@?$CF02x?5?$AA@
-/INCLUDE:??_C@_05CNGKOBCN@Type?3?$AA@
-/INCLUDE:??_C@_05COBDKNFI@OLIVE?$AA@

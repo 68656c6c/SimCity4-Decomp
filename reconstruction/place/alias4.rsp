@@ -618,6 +618,7 @@
 "/alternatename:??0cBrowserString@@QAE@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:??0cBrowserString@@QAE@XZ=??0gm1269_578390@@QAE@XZ"
 "/alternatename:??0cBtnGuard_00455E20@@QAE@H@Z=??0cBtnGuard@@QAE@_N@Z"
+"/alternatename:??0cBuildingInfo@@QAE@XZ=??0Q_00414210@@QAE@XZ"
 "/alternatename:??0cByteVecF101@@QAE@ABUcAllocF101@@@Z=??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z"
 "/alternatename:??0cCellBitmap_004DAD40@@QAE@IIAB_N@Z=?Init_004422A0@G136Sub_00442640_004422A0@@QAEPAU1@IIPBD@Z"
 "/alternatename:??0cCellC_0092AF7C@@QAE@XZ=??0?$map@HUS1@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHUS1@@@_STL@@@3@@_STL@@QAE@XZ"
@@ -1149,4 +1150,3 @@
 "/alternatename:??0cRZHTTPClient_008F9BED@@QAE@XZ=??0T818_00818210@@QAE@XZ"
 "/alternatename:??0cRZINetSocketAddress@@QAE@GI@Z=??0G77_0081E7D0@@QAE@GI@Z"
 "/alternatename:??0cRZINetSocket_00812390@@QAE@XZ=@FUN_00821630@4"
-"/alternatename:??0cRZIniFile@@QAE@ABVcRZString_00451260@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"

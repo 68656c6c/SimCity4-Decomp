@@ -3279,3 +3279,5 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	005425C0	cSC4PathInfo_005425C0::CopyPaths	cSC4PathInfo::CopyPaths	cSC4PathInfo::CopyPaths	both Mac pairings	certain	0.980	4.cf51.3
 2026-12-31	00542880	G101P_00542880::NewPath	cSC4PathInfo::AddPath		nothing	none		4.cf51.3
 2026-12-31	005428B0	C542_005428B0::F	cSC4PathInfo::AddStop		nothing	none		4.cf51.3
+2026-12-31	004C4C90	PickOccupant	cSC4ViewInputControlQuery::PickQueriableOccupant	cSC4ViewInputControlQuery::PickQueriableOccupant	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	004CF2B0	DescribeLot_004CF2B0	cSC4ViewInputControlQuery::DescribePopulation	cSC4ViewInputControlQuery::DescribePopulation	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3

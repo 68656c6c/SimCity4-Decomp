@@ -1,6 +1,6 @@
 // cSC4NetworkTool: places the occupant of an elevated network piece, builds the four support columns below it down to the terrain
 // and adds the four triangles of every guide segment of the piece.
-// (names inferred from the use, from the integrated callees 0x00643B70 and 0x00624860 and from the interface of the occupant)
+// The methods and the types of their arguments have the names of the Mac edition; the members are named after their use.
 typedef unsigned char uint8_t; typedef unsigned int uint32_t;
 #include <vector>
 #include <list>
@@ -19,6 +19,16 @@ struct cS3DVector3
 	cS3DVector3() {}
 	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
 	float x, y, z;
+};
+
+// One object, not three locals: in the original's frame bottom, center and top lie in this order at esp+0x18, although
+// separate locals would be laid out by their number of uses (top before center), and nothing later in the function shares
+// their 20 bytes, so the object is declared at the top level of the function. Its real name is not known.
+struct tColumnExtent
+{
+	float bottom;
+	cS3DVector3 center;
+	float top;
 };
 struct cTriangleIndices { long a, b, c; };
 
@@ -73,6 +83,7 @@ public:
 	SLOT(34) SLOT(38) SLOT(3c) SLOT4(4) SLOT4(5) SLOT4(6) SLOT(70) SLOT(74)
 	virtual float GetAltitude(float x, float z);                     // +0x78
 };
+class cISC4OccupantFilter;
 class cISC4OccupantRules
 {
 public:
@@ -96,7 +107,7 @@ struct tPieceSegment            // 32 bytes
 	float halfHeight;
 	uint32_t texture;
 };
-struct tNetworkPiece
+struct tBridgePiece
 {
 	int kind, field_0x04, field_0x08, id;
 	uint8_t rotation;
@@ -106,7 +117,7 @@ struct tNetworkPiece
 	bool hasProps;              // 0x40
 	std::vector<tPieceSegment> segments;   // 0x44
 };
-struct tNetworkCell
+struct cSC4NetworkCellInfo
 {
 	char pad_0x00[0x54];
 	bool field_0x54;
@@ -115,7 +126,7 @@ struct tNetworkCell
 	char pad_0x68[0x40];
 	uint32_t vertices[4];       // 0xa8
 };
-struct tNetworkRules
+struct cSC4NetworkBridgeTypeInfo
 {
 	char pad_0x00[0x80];
 	float *columnOffsets;     // 0x80, by rotation
@@ -124,20 +135,19 @@ struct tNetworkRules
 	char pad_0x90[0x40];
 	float baseHeight;           // 0xd0
 };
-float *MinElement(float *first, float *last);                        // 0x0062DB90
 
 class cSC4NetworkTool
 {
 public:
 	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT4(7) SLOT4(8) SLOT4(9) SLOT4(a) SLOT4(b) SLOT4(c)
 	SLOT(d0) SLOT(d4)
-	virtual void CreateNetworkOccupant(tNetworkCell *cell, cISC4NetworkOccupant **occupant, uint32_t *key, uint32_t type);   // +0xd8
+	virtual void CreateNetworkOccupant(cSC4NetworkCellInfo *cell, cISC4NetworkOccupant **occupant, uint32_t *key, uint32_t type);   // +0xd8
 
-	void PlacePiece(tNetworkPiece *piece, tNetworkCell *cell, tNetworkRules *rules, std::list<cISC4NetworkOccupant *> *created);
-	void AddModel(cISC4NetworkOccupant *occupant, int id, const cS3DVector3 *offset, uint8_t rotation, int index);    // 0x00624860
-	cISC4PieceExemplar *GetExemplar(int id, int index);              // 0x006244B0
-	void AddProps(cISC4NetworkOccupant *occupant, tNetworkPiece *piece, tNetworkCell *cell, tNetworkRules *rules);    // 0x0062DF30
-	void vfn_006272F0(int x, int z, int value);                      // 0x006272F0
+	void InsertBridgePiece(tBridgePiece *piece, cSC4NetworkCellInfo *cell, cSC4NetworkBridgeTypeInfo *rules, std::list<cISC4NetworkOccupant *> *created);
+	void SetExemplarForOccupant(cISC4NetworkOccupant *occupant, int id, const cS3DVector3 *offset, uint8_t rotation, int index);    // 0x00624860
+	cISC4PieceExemplar *GetOccupantExemplar(int id, int index);              // 0x006244B0
+	void AddSuspendedBridgeStructures(cISC4NetworkOccupant *occupant, tBridgePiece *piece, cSC4NetworkCellInfo *cell, cSC4NetworkBridgeTypeInfo *rules);    // 0x0062DF30
+	void ClearNetworkOccsFromCell(int x, int z, cISC4OccupantFilter *filter);                      // 0x006272F0
 	static void AddSupportColumnToOccupant(cISC4NetworkOccupant *occupant, const cS3DVector3 *top, const cS3DVector3 *bottom, bool reversed);   // 0x00643B70
 
 	char pad_0x04[0x40];
@@ -148,11 +158,11 @@ public:
 	char pad_0x51[0x1b7];
 	int field_0x208;
 	char pad_0x20c[0x158];
-	int field_0x364;
+	cISC4OccupantFilter *field_0x364;
 };
 
 #pragma code_seg(".text$0062EEB0")
-void cSC4NetworkTool::PlacePiece(tNetworkPiece *piece, tNetworkCell *cell, tNetworkRules *rules, std::list<cISC4NetworkOccupant *> *created)
+void cSC4NetworkTool::InsertBridgePiece(tBridgePiece *piece, cSC4NetworkCellInfo *cell, cSC4NetworkBridgeTypeInfo *rules, std::list<cISC4NetworkOccupant *> *created)
 {
 	cRZAutoRefCount<cISC4NetworkOccupant> occupant;
 	uint32_t key[12];
@@ -163,7 +173,7 @@ void cSC4NetworkTool::PlacePiece(tNetworkPiece *piece, tNetworkCell *cell, tNetw
 	offset.y = piece->height - position.y;
 	offset.z = 0.0f;
 	offset.x = 0.0f;
-	AddModel(occupant, piece->id, &offset, piece->rotation, 0);
+	SetExemplarForOccupant(occupant, piece->id, &offset, piece->rotation, 0);
 	occupant->SetQuadDraw(piece->id, piece->rotation);
 	occupant->ClearNetworkFlag(0x2000000);
 	occupant->ClearNetworkFlag(0x4000000);
@@ -173,55 +183,54 @@ void cSC4NetworkTool::PlacePiece(tNetworkPiece *piece, tNetworkCell *cell, tNetw
 	else
 		occupant->SetNetworkFlag(0x4000);
 
-	cISC4PieceExemplar *exemplar = GetExemplar(piece->id, 0);
+	cISC4PieceExemplar *exemplar = GetOccupantExemplar(piece->id, 0);
 	if (exemplar)
 	{
 		if (!exemplar->AsPropertyHolder()->HasProperty(0xabe1b5a3))
 		{
-			occupant->vfn_0x110(*MinElement(cell->cornerHeights, cell->cornerHeights + 4) - rules->baseHeight);
+			occupant->vfn_0x110(*std::min_element(cell->cornerHeights, cell->cornerHeights + 4) - rules->baseHeight);
 		}
 		exemplar->Release();
 	}
 
+	tColumnExtent column;
 	if (piece->columnHeight >= 0.0f)
 	{
-		cS3DVector3 center;
-		occupant->AsOccupant()->GetPosition(&center);
+		occupant->AsOccupant()->GetPosition(&column.center);
 		int firstCorner = piece->rotation * 8;
-		float top = center.y - piece->columnHeight;
-		float bottom = 3.4028235e38f;
+		column.top = column.center.y - piece->columnHeight;
+		column.bottom = 3.4028235e38f;
 		for (int i = 0; i < 4; ++i)
 		{
 			float altitude = terrain->GetVertexAltitude(cell->vertices[i]);
-			if (altitude < bottom)
-				bottom = altitude;
+			if (altitude < column.bottom)
+				column.bottom = altitude;
 		}
-		if (top >= bottom)
+		if (column.top >= column.bottom)
 		{
-			int kind = piece->kind;
 			cS3DVector3 middle[4];
 			cS3DVector3 low[4];
 			cS3DVector3 high[4];
 			for (int i = 0; i < 4; ++i)
 			{
-				if (kind == 1)
+				if (piece->kind == 1)
 				{
 					const float *corner = &rules->columnOffsetsKind1[firstCorner + i * 2];
-					high[i].x = center.x + corner[0];
-					high[i].z = center.z + corner[1];
+					high[i].x = column.center.x + corner[0];
+					high[i].z = column.center.z + corner[1];
 				}
 				else
 				{
 					const float *corner = &rules->columnOffsets[firstCorner + i * 2];
-					high[i].x = center.x + corner[0];
-					high[i].z = center.z + corner[1];
+					high[i].x = column.center.x + corner[0];
+					high[i].z = column.center.z + corner[1];
 				}
-				high[i].y = top;
+				high[i].y = column.top;
 				low[i].x = high[i].x;
-				low[i].y = bottom;
+				low[i].y = column.bottom;
 				low[i].z = high[i].z;
 			}
-			float ground = terrain->GetAltitude(center.x, center.z);
+			float ground = terrain->GetAltitude(column.center.x, column.center.z);
 			if ((low[0].y + low[1].y + low[2].y + low[3].y) * 0.25f < ground)
 			{
 				for (int i = 0; i < 4; ++i)
@@ -230,11 +239,7 @@ void cSC4NetworkTool::PlacePiece(tNetworkPiece *piece, tNetworkCell *cell, tNetw
 					middle[i].z = low[i].z;
 				}
 				for (int i = 0; i < 4; ++i)
-					{
-						float limit = ground;
-						limit -= 0.01;
-						middle[i].y = std::min(high[i].y, limit);
-					}
+					middle[i].y = std::min<float>(high[i].y, ground - 0.01);
 				if ((high[0].y + high[1].y + high[2].y + high[3].y) * 0.25f > ground)
 					AddSupportColumnToOccupant(occupant, high, middle, false);
 				AddSupportColumnToOccupant(occupant, middle, low, false);
@@ -247,27 +252,29 @@ void cSC4NetworkTool::PlacePiece(tNetworkPiece *piece, tNetworkCell *cell, tNetw
 	}
 
 	if (piece->hasProps)
-		AddProps(occupant, piece, cell, rules);
+		AddSuspendedBridgeStructures(occupant, piece, cell, rules);
 
 	if (!piece->segments.empty())
 	{
 		for (std::vector<tPieceSegment>::iterator segment = piece->segments.begin(), end = piece->segments.end(); segment != end; ++segment)
 		{
+			tPieceSegment &s = *segment;
 			cS3DVector3 vertices[4];
 			cTriangleIndices triangles[4];
 			float texCoords[8];
-			vertices[0].x = segment->from.x;
-			vertices[0].y = segment->from.y + segment->halfHeight;
-			vertices[0].z = segment->from.z;
-			vertices[1].x = segment->from.x;
-			vertices[1].y = segment->from.y - segment->halfHeight;
-			vertices[1].z = segment->from.z;
-			vertices[2].x = segment->to.x;
-			vertices[2].y = segment->to.y - segment->halfHeight;
-			vertices[2].z = segment->to.z;
-			vertices[3].x = segment->to.x;
-			vertices[3].y = segment->to.y + segment->halfHeight;
-			vertices[3].z = segment->to.z;
+			// y before x: found by trial (30 forms); decides only the order of the two operands of the sums
+			vertices[0].y = s.from.y + s.halfHeight;
+			vertices[0].x = s.from.x;
+			vertices[0].z = s.from.z;
+			vertices[1].x = s.from.x;
+			vertices[1].y = s.from.y - s.halfHeight;
+			vertices[1].z = s.from.z;
+			vertices[2].x = s.to.x;
+			vertices[2].y = s.to.y - s.halfHeight;
+			vertices[2].z = s.to.z;
+			vertices[3].x = s.to.x;
+			vertices[3].y = s.to.y + s.halfHeight;
+			vertices[3].z = s.to.z;
 			texCoords[0] = 0.0f;
 			texCoords[1] = 1.0f;
 			texCoords[2] = 0.0f;
@@ -288,15 +295,15 @@ void cSC4NetworkTool::PlacePiece(tNetworkPiece *piece, tNetworkCell *cell, tNetw
 			triangles[3].a = 0;
 			triangles[3].b = 3;
 			triangles[3].c = 2;
-			occupant->AddPart(vertices, texCoords, triangles[0], segment->texture);
-			occupant->AddPart(vertices, texCoords, triangles[1], segment->texture);
-			occupant->AddPart(vertices, texCoords, triangles[2], segment->texture);
-			occupant->AddPart(vertices, texCoords, triangles[3], segment->texture);
+			occupant->AddPart(vertices, texCoords, triangles[0], s.texture);
+			occupant->AddPart(vertices, texCoords, triangles[1], s.texture);
+			occupant->AddPart(vertices, texCoords, triangles[2], s.texture);
+			occupant->AddPart(vertices, texCoords, triangles[3], s.texture);
 		}
 	}
 
 	if (field_0x50)
-		vfn_006272F0(piece->field_0x04, piece->field_0x08, field_0x364);
+		ClearNetworkOccsFromCell(piece->field_0x04, piece->field_0x08, field_0x364);
 	occupant->vfn_0x48(1);
 	if (occupantRules)
 		cell->field_0x54 = occupantRules->vfn_0x50(occupant->AsOccupant(), field_0x208);
@@ -307,5 +314,3 @@ void cSC4NetworkTool::PlacePiece(tNetworkPiece *piece, tNetworkCell *cell, tNetw
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0062EEB0

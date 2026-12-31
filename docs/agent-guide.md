@@ -26,6 +26,7 @@ get stuck there.
    for block layout.
 5. **Stuck on one pattern?** Search the knowledge docs for it:
    - `work/cookbook/cookbook.md`: numbered rules with examples
+   - `work/cookbook/stack_slots.md`: only stack slots differ: how cl shares and orders them
    - `work/gx/TECHNIQUES.md`: by topic (signatures, classes, slots, loops, floats)
    - `work/HANDBOOK.md` section 10: the codegen catalog
    - `work/BRIEF_near.md`, `work/gx/BRIEF_gmatch.md`: more levers for near misses

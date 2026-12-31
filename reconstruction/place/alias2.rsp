@@ -272,6 +272,7 @@
 "/alternatename:??$make_heap@PAUS16@@USCmp@@@_STL@@YAXPAUS16@@0USCmp@@@Z=??$__make_heap@PAUS16@@USCmp@@U1@H@_STL@@YAXPAUS16@@0USCmp@@0PAH@Z"
 "/alternatename:??$merge@PAHPAHPAHUSortCmp@@@_STL@@YAPAHPAH0000USortCmp@@@Z=?f155Merge@@YAPAHPAH0000USortCmp@@@Z"
 "/alternatename:??$min@M@_STL@@YAABMABM0@Z=?min_float@@YAABMABM0@Z"
+"/alternatename:??$min_element@PAM@_STL@@YAPAMPAM0@Z=?G131_min_0062DB90@@YAPAMPAM0@Z"
 "/alternatename:??$mismatch@V?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@PAD@_STL@@YA?AU?$pair@V?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@PAD@0@V?$istreambuf_iterator@DV?$char_traits@D@_STL@@@0@0PAD@Z=?mismatch@_STL@@YA?AU?$pair@V?$istreambuf_iterator@DV?$char_traits@D@_STL@@@_STL@@PAD@1@V?$istreambuf_iterator@DV?$char_traits@D@_STL@@@1@0PAD@Z"
 "/alternatename:??$mismatch@V?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@PAG@_STL@@YA?AU?$pair@V?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@PAG@0@V?$istreambuf_iterator@GV?$char_traits@G@_STL@@@0@0PAG@Z=?mismatch@_STL@@YA?AU?$pair@V?$istreambuf_iterator@GV?$char_traits@G@_STL@@@_STL@@PAG@1@V?$istreambuf_iterator@GV?$char_traits@G@_STL@@@1@0PAG@Z"
 "/alternatename:??$partial_sort@PAKUG14c_Cmp@@@_STL@@YAXPAK00UG14c_Cmp@@@Z=?Fn_006A8710@@YAXPAH00UCmp_8710@@@Z"

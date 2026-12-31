@@ -1,3 +1,10 @@
+/INCLUDE:??_C@_0BG@LEMIJFKB@Docking?5constraint?5on?$AA@
+/INCLUDE:??_C@_0BG@LHEJPIBE@all?5buildings?5too?5big?$AA@
+/INCLUDE:??_C@_0BG@LIOBKLLD@g_train_station_count?$AA@
+/INCLUDE:??_C@_0BG@LLHOEHD@SndDataSourceCreators?$AA@
+/INCLUDE:??_C@_0BG@LLJPPNNB@_dofile_from_resource?$AA@
+/INCLUDE:??_C@_0BG@LNIOEBLD@Uint64?3?$CFd?3?$HL0x?$CF08x?$CF08x?$AA@
+/INCLUDE:??_C@_0BG@MDEKDAFN@glMultiTexCoord2ivARB?$AA@
 /INCLUDE:??_C@_0BG@MELFOIGB@l_subway_congestion_h?$AA@
 /INCLUDE:??_C@_0BG@MGFBABPL@placement_effects_3x3?$AA@
 /INCLUDE:??_C@_0BG@MHBMEFBF@?$CFd?5decals?0?5?$CFd?5shadows?$AA@
@@ -199,6 +206,7 @@
 /INCLUDE:??_C@_0BJ@KGJEEIEN@g_large_airport_s2_count?$AA@
 /INCLUDE:??_C@_0BJ@KLJONAJE@?$HM?5?5?5Build?5attempt?5?$CI?$CFs?$CJ?3?6?$AA@
 /INCLUDE:??_C@_0BJ@KPNNKBCP@?2VarFileInfo?2Translation?$AA@
+/INCLUDE:??_C@_0BJ@LCPEHFBG@?$FLBuilding?5?$CFs?$FN?5?$FLLot?3?5?$CFs?$FN?6?$AA@
 /INCLUDE:??_C@_0BJ@LDJACKND@Parent?5Cohort?5Properties?$AA@
 /INCLUDE:??_C@_0BJ@LEIBDNBK@Bad?5numerical?5expression?$AA@
 /INCLUDE:??_C@_0BJ@LFOOCJEN@g_monorail_station_count?$AA@
@@ -211,6 +219,7 @@
 /INCLUDE:??_C@_0BJ@MPDIIEED@?5model?30x?$CF8x?50x?$CF8x?50x?$CF8x?$AA@
 /INCLUDE:??_C@_0BJ@NAFMMENP@l_power_plant_funding_pl?$AA@
 /INCLUDE:??_C@_0BJ@NAOBCNMJ@?$DM?$DPxml?5version?$DN?$CC?$CFd?4?$CFd?$CC?$DP?$DO?6?$AA@
+/INCLUDE:??_C@_0BJ@NEIJNDNO@Query?5cell?5?$CI?$CFd?0?5?$CFd?$CJ?3?5?$CFs?6?$AA@
 /INCLUDE:??_C@_0BJ@NOGLDMGO@Couldn?8t?5open?5file?5?8?$CFs?8?6?$AA@
 /INCLUDE:??_C@_0BJ@NPGDPNBO@PlopMode_Police_Inactive?$AA@
 /INCLUDE:??_C@_0BJ@OBDNJKEE@HighwayIntersectionInfo_?$AA@
@@ -309,6 +318,7 @@
 /INCLUDE:??_C@_0BM@BLPHKEOD@g_train_freight_depot_count?$AA@
 /INCLUDE:??_C@_0BM@CPLFAMLK@kBackingStoreMaxZoomTerrain?$AA@
 /INCLUDE:??_C@_0BM@DNHBDGED@g_recycling_center_effect_p?$AA@
+/INCLUDE:??_C@_0BM@EAPGDCOM@?$FLBuilding?5?$CFs?$FN?5?$FLLot?3?5?$CFs?$FN?5?$CFs?6?$AA@
 /INCLUDE:??_C@_0BM@EKAJLEJK@kRenderModelThresholdScroll?$AA@
 /INCLUDE:??_C@_0BM@EKBICFCM@Duplicate?5Flora?5?$CIControl?9D?$CJ?$AA@
 /INCLUDE:??_C@_0BM@EODGDJK@Unknown?5implementation?5type?$AA@
@@ -570,6 +580,7 @@
 /INCLUDE:??_C@_0CF@MAPBLMNF@?$CFs?$CFs?5?$CF04u?4?$CF02u?4?$CF02u?5?$CF02u?4?$CF02u?4?$CF0@
 /INCLUDE:??_C@_0CF@MHAJIEJA@TRACK?5ERROR?3?5kTrackCmdKillTrack?5@
 /INCLUDE:??_C@_0CF@MMLEHPJC@TRACK?5ERROR?3?5kTrackCmdGetVar?5lSr@
+/INCLUDE:??_C@_0CF@NABCGKIF@?0?5traffic?5cap?$CI?$CF?40f?$CJ?5vol?$CI?$CFd?$CJ?5cong@
 /INCLUDE:??_C@_0CF@NOIIMAP@fileextensionbackgroundcolordisa@
 /INCLUDE:??_C@_0CF@ODIDLKIH@Waste?5to?5energy?5capacity?5used?3?5?$CF@
 /INCLUDE:??_C@_0CF@OEINABDN@fileextensionforegroundcolordisa@
@@ -778,6 +789,7 @@
 /INCLUDE:??_C@_0EA@EAJCCBFH@Cheat?5code?5usage?3?5renderprop?5?$DMpr@
 /INCLUDE:??_C@_0EA@IFIDKHCD@The?5lot?5you?5are?5trying?5to?5delete@
 /INCLUDE:??_C@_0EA@LCJOHKEN@SimCity?54?5will?5run?5with?5the?5soft@
+/INCLUDE:??_C@_0EA@MKHKCPMH@Query?5cell?5?$CI?$CFd?0?5?$CFd?$CJ?3?5Piece?5Id?3?5?$CF@
 /INCLUDE:??_C@_0EA@NFGHEJMC@HKEY_LOCAL_MACHINE?2Software?2Maxi@
 /INCLUDE:??_C@_0EB@HLGIHMGO@?6?6Reason?3?5The?5footprint?5was?5out?5@
 /INCLUDE:??_C@_0EC@GIJIIHPB@?$HM?5?5?5?5?5Want?5building?5capacity?5?$FL?$CFd@
@@ -825,6 +837,7 @@
 /INCLUDE:??_C@_0GD@MEBDDMMO@?$CFs?$CF33s?5_Grow_?5_TOA__?5_LPLC_?5_LCL@
 /INCLUDE:??_C@_0GE@KJIFEADJ@R?5demand?5mc$?3?$CFd?0?5c$?3?$CFd?0?5d$?3?$CFd?6R?5@
 /INCLUDE:??_C@_0GF@CBFNPEBH@Kan?5ikke?5finde?5spil?9data?4?5Dette?5@
+/INCLUDE:??_C@_0GF@LLKACMJB@Query?5cell?5?$CI?$CFd?0?5?$CFd?$CJ?3?5Id?5?$CF08lx?0?5f@
 /INCLUDE:??_C@_0GF@OFLBDGIK@Error?5?3?5cSC4AudioAmbienceLayer?3?3@
 /INCLUDE:??_C@_0GH@MDOGIGJH@?$DMHTML?$DO?$DMHEAD?$DO?$DM?1HEAD?$DO?$DMBODY?5BACKGRO@
 /INCLUDE:??_C@_0GH@NJKDCAEI@Kan?5ikke?5finne?5spilldata?4?5Dette?5@
@@ -1598,6 +1611,7 @@
 /INCLUDE:??_C@_0P@DLFOOMHB@monopoly?5piece?$AA@
 /INCLUDE:??_C@_0P@DNEIKPHC@g_city_has_sea?$AA@
 /INCLUDE:??_C@_0P@DOGPPFMD@GetDateAndTime?$AA@
+/INCLUDE:??_C@_0P@EAKCBBMP@?5EQ?3?5?$CFf?5HQ?3?5?$CFf?$AA@
 /INCLUDE:??_C@_0P@EALABCDN@?5?5?5Flags?3?5?$CF08x?$AA@
 /INCLUDE:??_C@_0P@EEIMHDPB@CacheEntry?$CF05u?$AA@
 /INCLUDE:??_C@_0P@EEJGPGD@All?5Backends?3?6?$AA@
@@ -1720,24 +1734,3 @@
 /INCLUDE:??_EcGDriver@nSGLDX7@@WBA@AEPAXI@Z
 /INCLUDE:??_EcGDriver@nSGLGL@@WBE@AEPAXI@Z
 /INCLUDE:??_EcGZAlphaBlt@@W3AEPAXI@Z
-/INCLUDE:??_EcGZApp@@W3AEPAXI@Z
-/INCLUDE:??_EcGZCanvasW32@@WBI@AEPAXI@Z
-/INCLUDE:??_EcGZDBReadRecordPackedFile@@W3AEPAXI@Z
-/INCLUDE:??_EcGZDBReadRecordPackedFile@@WBM@AEPAXI@Z
-/INCLUDE:??_EcGZDBReadRecordPackedFile@@WCM@AEPAXI@Z
-/INCLUDE:??_EcGZDBReadRecordRAM@@W3AEPAXI@Z
-/INCLUDE:??_EcGZDBReadRecordRAM@@WBM@AEPAXI@Z
-/INCLUDE:??_EcGZDBReadRecordRAM@@WCM@AEPAXI@Z
-/INCLUDE:??_EcGZDBRecordBase@@W3AEPAXI@Z
-/INCLUDE:??_EcGZDBRecordBase@@WBM@AEPAXI@Z
-/INCLUDE:??_EcGZDBRecordBase@@WCM@AEPAXI@Z
-/INCLUDE:??_EcGZDBSDFRecord@@W7AEPAXI@Z
-/INCLUDE:??_EcGZDBSDFRecord@@WCA@AEPAXI@Z
-/INCLUDE:??_EcGZDBSDFRecord@@WDA@AEPAXI@Z
-/INCLUDE:??_EcGZDBSegmentPackedFile@@W3AEPAXI@Z
-/INCLUDE:??_EcGZDBWriteRecordPackedFile@@W3AEPAXI@Z
-/INCLUDE:??_EcGZDBWriteRecordPackedFile@@WBM@AEPAXI@Z
-/INCLUDE:??_EcGZDBWriteRecordPackedFile@@WCM@AEPAXI@Z
-/INCLUDE:??_EcGZFileSystem@@W3AEPAXI@Z
-/INCLUDE:??_EcGZMemRecord79@@W3AEPAXI@Z
-/INCLUDE:??_EcGZMemRecord79@@WBM@AEPAXI@Z

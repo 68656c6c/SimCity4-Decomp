@@ -1,3 +1,13 @@
+/INCLUDE:?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ABV12@II@Z
+/INCLUDE:?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ID@Z
+/INCLUDE:?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBDI@Z
+/INCLUDE:?assign@?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAEAAV12@IG@Z
+/INCLUDE:?b08@cGfxDriverDD@@WBFA@AEXH@Z
+/INCLUDE:?b09@cGfxDriverDD@@WBFA@AEXXZ
+/INCLUDE:?back@?$deque@IV?$allocator@I@_STL@@@_STL@@QAEAAIXZ
+/INCLUDE:?back@?$deque@ULook_558_00558FA0@@V?$allocator@ULook_558_00558FA0@@@_STL@@@_STL@@QAEAAULook_558_00558FA0@@XZ
+/INCLUDE:?back@?$deque@UP8_1729_55F900@@V?$allocator@UP8_1729_55F900@@@_STL@@@_STL@@QAEAAUP8_1729_55F900@@XZ
+/INCLUDE:?back@?$deque@UcResourceInfo@cGZPersistBinaryReader@@V?$allocator@UcResourceInfo@cGZPersistBinaryReader@@@_STL@@@_STL@@QAEAAUcResourceInfo@cGZPersistBinaryReader@@XZ
 /INCLUDE:?back@?$deque@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@@_STL@@@_STL@@QAEAAV?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@XZ
 /INCLUDE:?begin@?$cRZSparseMatrix@PAX@@QAE?AUIterator@1@XZ
 /INCLUDE:?begin@?$deque@UtLookaheadNode_00553AA0@@V?$allocator@UtLookaheadNode_00553AA0@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@UtLookaheadNode_00553AA0@@U?$_Nonconst_traits@UtLookaheadNode_00553AA0@@@_STL@@@2@XZ

@@ -1,3 +1,6 @@
+/INCLUDE:?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUtValue_00693D30@@@_STL@@U?$_Select1st@U?$pair@$$CBHUtValue_00693D30@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUtValue_00693D30@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUtValue_00693D30@@@_STL@@@2@@Z
+/INCLUDE:?_M_erase@?$_Rb_tree@HU?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@@Z
+/INCLUDE:?_M_erase@?$_Rb_tree@HU?$pair@$$CBHV?$list@Uf151H0_i@@V?$allocator@Uf151H0_i@@@_STL@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBHV?$list@Uf151H0_i@@V?$allocator@Uf151H0_i@@@_STL@@@_STL@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$list@Uf151H0_i@@V?$allocator@Uf151H0_i@@@_STL@@@_STL@@@_STL@@@2@@_STL@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBHV?$list@Uf151H0_i@@V?$allocator@Uf151H0_i@@@_STL@@@_STL@@@_STL@@@2@@Z
 /INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$F48L@$03@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
 /INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$L@$00@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
 /INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$L@$03@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
@@ -479,13 +482,3 @@
 /INCLUDE:?append@?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAEAAV12@PBGI@Z
 /INCLUDE:?assign@?$__char_traits_base@GG@_STL@@SAPAGPAGIG@Z
 /INCLUDE:?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ABV12@@Z
-/INCLUDE:?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ABV12@II@Z
-/INCLUDE:?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ID@Z
-/INCLUDE:?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBDI@Z
-/INCLUDE:?assign@?$basic_string@GV?$char_traits@G@_STL@@V?$allocator@G@2@@_STL@@QAEAAV12@IG@Z
-/INCLUDE:?b08@cGfxDriverDD@@WBFA@AEXH@Z
-/INCLUDE:?b09@cGfxDriverDD@@WBFA@AEXXZ
-/INCLUDE:?back@?$deque@IV?$allocator@I@_STL@@@_STL@@QAEAAIXZ
-/INCLUDE:?back@?$deque@ULook_558_00558FA0@@V?$allocator@ULook_558_00558FA0@@@_STL@@@_STL@@QAEAAULook_558_00558FA0@@XZ
-/INCLUDE:?back@?$deque@UP8_1729_55F900@@V?$allocator@UP8_1729_55F900@@@_STL@@@_STL@@QAEAAUP8_1729_55F900@@XZ
-/INCLUDE:?back@?$deque@UcResourceInfo@cGZPersistBinaryReader@@V?$allocator@UcResourceInfo@cGZPersistBinaryReader@@@_STL@@@_STL@@QAEAAUcResourceInfo@cGZPersistBinaryReader@@XZ

@@ -809,29 +809,61 @@ struct cAdaptiveStep
 	int balance;
 	cAdaptiveStep(uint32_t s) : step(s), balance(0) {}
 };
-class cDeadline
+__int64 ReadTimeStamp_006DD380();
+extern float gTicksPerMillisecond;       // 0x00B0A83C
+// the bodies of 0x68BF50, 0x68BF80, 0x68CC20 and 0x68B960 are visible (as in the integrated 0x006FF520, 0x006B5F20): cl then knows that the slice does not escape
+class cSC4LimitTimer
 {
 public:
-	cDeadline(int milliseconds);   // 0x0068BF50
-	bool IsPast();                 // 0x0068BF80
+	__declspec(noinline) void Start(int milliseconds) { __int64 now = ReadTimeStamp_006DD380(); deadline = now + (__int64)(milliseconds * gTicksPerMillisecond); }   // 0x0068BF50
+	__declspec(noinline) bool IsPast() { return deadline - ReadTimeStamp_006DD380() < 0; }   // 0x0068BF80
 private:
-	__int64 time;
+	__int64 deadline;
 };
-class cTimeSlice : public cDeadline
+class cTimeSlice
 {
 public:
-	cTimeSlice(int milliseconds, cAdaptiveStep& s) : cDeadline(milliseconds), count(0), step(s.step), expired(false), adaptive(&s) {}   // 0x0068CC20
-	~cTimeSlice();   // 0x0068B960
+	cTimeSlice(int milliseconds, cAdaptiveStep& s)   // 0x0068CC20
+	{
+		timer.Start(milliseconds);
+		count = 0; step = s.step; expired = false; adaptive = &s;
+	}
+	~cTimeSlice()   // 0x0068B960
+	{
+		int checks = count >> 10;
+		if (checks != 0)
+		{
+			if (checks > 20)
+			{
+				if (++adaptive->balance >= 16)
+				{
+					adaptive->balance = 0;
+					if (adaptive->step > 1)
+						adaptive->step >>= 1;
+				}
+			}
+			else if (checks < 5)
+			{
+				if (--adaptive->balance <= -4)
+				{
+					adaptive->balance = 0;
+					if (adaptive->step < 0x400)
+						adaptive->step *= 2;
+				}
+			}
+		}
+	}
 	bool Advance()
 	{
 		count += step;
-		if ((count & 0x3ff) == 0 && IsPast())
+		if ((count & 0x3ff) == 0 && timer.IsPast())
 		{
 			expired = true;
 			return true;
 		}
 		return false;
 	}
+	cSC4LimitTimer timer;
 	uint32_t count;            // 0x08
 	uint32_t step;
 	bool expired;              // 0x10
@@ -843,13 +875,6 @@ struct cPipeCell
 	uint8_t x, z;
 	cPipeCell() {}
 	cPipeCell(uint8_t cellX, uint8_t cellZ) : x(cellX), z(cellZ) {}
-};
-// the row address is formed first at the accesses in the binary
-struct cCellFlagGrid
-{
-	uint8_t* cells;
-	uint32_t width, height;
-	uint8_t Get(uint32_t z, uint32_t x) const { return (cells + z * width)[x]; }
 };
 struct cWaterProducer
 {
@@ -864,14 +889,6 @@ struct cWaterProducer
 	cRZAutoRefCount<cISC4Occupant> occupant;   // 0x2c
 };
 
-// one bit per cell
-class cCellBitMap
-{
-public:
-	bool Test(int x, int z) const { return TestCellBit(bits, pitch, x, z); }
-	uint32_t* bits;
-	int pitch;
-};
 class cSC4PlumbingSimulator
 {
 public:
@@ -883,6 +900,7 @@ private:
 	void SetOccupantCells(cISC4WaterMap* map, cISC4Occupant* occupant, uint8_t flags);   // 0x006DAE30
 	int GetCellConsumption(int x, int z);                             // 0x006DCDA0
 	bool IsNeighborConnected(int neighborID, bool markVisited);         // 0x006DCEE0
+	uint8_t GetCellFlags(uint32_t x, uint32_t z) const { return mCellFlags[z * mCellCountX + x]; }
 	cWaterProducer* FindProducer(uint32_t x, uint32_t z)
 	{
 		for (std::list<cWaterProducer>::iterator it = mProducers.begin(); it != mProducers.end(); ++it)
@@ -905,8 +923,11 @@ private:
 	cISC4WaterMap* mPreviousWaterMap;         // 0x34
 	std::deque<cPipeCell> mOpenCells;         // 0x38
 	std::deque<cPipeCell> mPipeCells;         // 0x60
-	cCellFlagGrid mCellFlags;                 // 0x88
-	cCellBitMap mVisited;                     // 0x94
+	uint8_t* mCellFlags;                      // 0x88
+	uint32_t mCellCountX;                     // 0x8c
+	uint32_t mCellCountZ;                     // 0x90
+	uint32_t* mVisited;                       // 0x94
+	int mVisitedPitch;                        // 0x98
 	int mCycleCount;                          // 0x9c
 	int pad_0xa0[2];
 	uint32_t mMaxDistance;                    // 0xa8
@@ -964,6 +985,7 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 		mProducersChanged = false;
 		mState = 0;
 	}
+	NeighborDealList::iterator deal_it;   // one iterator for the deal loops of all states, as in cSC4PowerSimulator::DoIdle
 	switch (mState)
 	{
 	case 0:
@@ -973,12 +995,12 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 		{
 			NeighborDealList importDeals;
 			mNeighborsSimulator->FindDeals(0x4773ffe2, &importDeals);
-			for (NeighborDealList::iterator it = importDeals.begin(); it != importDeals.end(); ++it)
-				(*it)->SetAmountUsed(0);
+			for (deal_it = importDeals.begin(); deal_it != importDeals.end(); ++deal_it)
+				(*deal_it)->SetAmountUsed(0);
 			NeighborDealList exportDeals;
 			mNeighborsSimulator->FindDeals(0x4773ffe3, &exportDeals);
-			for (NeighborDealList::iterator it = exportDeals.begin(); it != exportDeals.end(); ++it)
-				(*it)->SetAmountUsed(0);
+			for (deal_it = exportDeals.begin(); deal_it != exportDeals.end(); ++deal_it)
+				(*deal_it)->SetAmountUsed(0);
 			NeighborConnectionList connections;
 			mNeighborsSimulator->GetConnectionsOfType(5, connections);
 			for (NeighborConnectionList::iterator it = connections.begin(); it != connections.end(); ++it)
@@ -1003,7 +1025,7 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 		mCellIterator->Reset(0, 0);
 		int x, z;
 		while (mCellIterator->GetNext(x, z))
-			cells[x][z] = (mCellFlags.Get(z, x) >> 1) & 8;
+			cells[x][z] = (GetCellFlags(x, z) >> 1) & 8;
 		for (std::list<cWaterProducer>::iterator it = mProducers.begin(); it != mProducers.end(); ++it)
 		{
 			(*it).active = false;
@@ -1015,18 +1037,17 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 	}
 	case 3:
 	{
-		int x;
 		mImportCapacity = 0;
 		if (mCurrentProducer == 0)
 		{
-			int z;
+			int x, z;
 			int supply;
 			bool found = false;
 			NeighborDealList importDeals;
 			mNeighborsSimulator->FindDeals(0x4773ffe2, &importDeals);
-			for (NeighborDealList::iterator it = importDeals.begin(); it != importDeals.end(); ++it)
+			for (deal_it = importDeals.begin(); deal_it != importDeals.end(); ++deal_it)
 			{
-				cISC4NeighborDeal* deal = *it;
+				cISC4NeighborDeal* deal = *deal_it;
 				int neighborID = deal->GetNeighborID();
 				if (deal->GetAmountUsed() < deal->GetAmount())
 				{
@@ -1070,11 +1091,11 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 			}
 			mOpenCells.clear();
 			mPipeCells.clear();
-			ClearCellBits(mVisited.bits, mVisited.pitch);
+			ClearCellBits(mVisited, mVisitedPitch);
 			cPipeCell cell(x, z);
 			mOpenCells.push_back(cell);
 			mPipeCells.push_back(cell);
-			SetCellBit(mVisited.bits, mVisited.pitch, cell.x, cell.z);
+			SetCellBit(mVisited, mVisitedPitch, cell.x, cell.z);
 			mSupply = supply;
 			mUsed = 0;
 		}
@@ -1083,7 +1104,7 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 		{
 			cell = mOpenCells.front();
 			mOpenCells.pop_front();
-			uint8_t flags = mCellFlags.Get(cell.z, cell.x);
+			uint8_t flags = GetCellFlags(cell.x, cell.z);
 			if (flags & 0x20)
 			{
 				cWaterProducer* producer = FindProducer(cell.x, cell.z);
@@ -1101,19 +1122,19 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 			if ((flags & 1) && cell.x > 0)
 			{
 				cPipeCell next(cell.x - 1, cell.z);
-				if ((mCellFlags.Get(next.z, next.x) & 0x10) && !mVisited.Test(next.x, next.z))
+				if ((GetCellFlags(next.x, next.z) & 0x10) && !TestCellBit(mVisited, mVisitedPitch, next.x, next.z))
 				{
-					SetCellBit(mVisited.bits, mVisited.pitch, next.x, next.z);
+					SetCellBit(mVisited, mVisitedPitch, next.x, next.z);
 					mOpenCells.push_back(next);
 					mPipeCells.push_back(next);
 				}
 			}
-			if ((flags & 4) && cell.x < mCellFlags.width - 1)
+			if ((flags & 4) && cell.x < mCellCountX - 1)
 			{
 				cPipeCell next(cell.x + 1, cell.z);
-				if ((mCellFlags.Get(next.z, next.x) & 0x10) && !mVisited.Test(next.x, next.z))
+				if ((GetCellFlags(next.x, next.z) & 0x10) && !TestCellBit(mVisited, mVisitedPitch, next.x, next.z))
 				{
-					SetCellBit(mVisited.bits, mVisited.pitch, next.x, next.z);
+					SetCellBit(mVisited, mVisitedPitch, next.x, next.z);
 					mOpenCells.push_back(next);
 					mPipeCells.push_back(next);
 				}
@@ -1121,19 +1142,19 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 			if ((flags & 2) && cell.z > 0)
 			{
 				cPipeCell next(cell.x, cell.z - 1);
-				if ((mCellFlags.Get(next.z, next.x) & 0x10) && !mVisited.Test(next.x, next.z))
+				if ((GetCellFlags(next.x, next.z) & 0x10) && !TestCellBit(mVisited, mVisitedPitch, next.x, next.z))
 				{
-					SetCellBit(mVisited.bits, mVisited.pitch, next.x, next.z);
+					SetCellBit(mVisited, mVisitedPitch, next.x, next.z);
 					mOpenCells.push_back(next);
 					mPipeCells.push_back(next);
 				}
 			}
-			if ((flags & 8) && cell.z < mCellFlags.height - 1)
+			if ((flags & 8) && cell.z < mCellCountZ - 1)
 			{
 				cPipeCell next(cell.x, cell.z + 1);
-				if ((mCellFlags.Get(next.z, next.x) & 0x10) && !mVisited.Test(next.x, next.z))
+				if ((GetCellFlags(next.x, next.z) & 0x10) && !TestCellBit(mVisited, mVisitedPitch, next.x, next.z))
 				{
-					SetCellBit(mVisited.bits, mVisited.pitch, next.x, next.z);
+					SetCellBit(mVisited, mVisitedPitch, next.x, next.z);
 					mOpenCells.push_back(next);
 					mPipeCells.push_back(next);
 				}
@@ -1151,9 +1172,9 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 		mProduced += produced;
 		NeighborDealList exportDeals;
 		mNeighborsSimulator->FindDeals(0x4773ffe3, &exportDeals);
-		for (NeighborDealList::iterator it = exportDeals.begin(); it != exportDeals.end(); ++it)
+		for (deal_it = exportDeals.begin(); deal_it != exportDeals.end(); ++deal_it)
 		{
-			cISC4NeighborDeal* deal = *it;
+			cISC4NeighborDeal* deal = *deal_it;
 			int neighborID = deal->GetNeighborID();
 			__int64 amount = std::min(mSupply, (__int64)(deal->GetAmount() - deal->GetAmountUsed()));
 			if (amount > 0)
@@ -1185,7 +1206,7 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 				--mCellsLeft;
 				cell = mPipeCells.front();
 				mPipeCells.pop_front();
-				if (mCellFlags.Get(cell.z, cell.x) & 0x40)
+				if (GetCellFlags(cell.x, cell.z) & 0x40)
 				{
 					mUsed += (int)(GetCellConsumption(cell.x, cell.z) * mConsumptionScale);
 					if (mUsed > mSupply)
@@ -1195,46 +1216,46 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 					}
 				}
 				cells[cell.x][cell.z] |= 1;
-				if (cell.x > 0 && !mVisited.Test(cell.x - 1, cell.z))
+				if (cell.x > 0 && !TestCellBit(mVisited, mVisitedPitch, cell.x - 1, cell.z))
 				{
-					SetCellBit(mVisited.bits, mVisited.pitch, cell.x - 1, cell.z);
+					SetCellBit(mVisited, mVisitedPitch, cell.x - 1, cell.z);
 					mPipeCells.push_back(cPipeCell(cell.x - 1, cell.z));
 				}
-				if (cell.x < mCellFlags.width - 1 && !mVisited.Test(cell.x + 1, cell.z))
+				if (cell.x < mCellCountX - 1 && !TestCellBit(mVisited, mVisitedPitch, cell.x + 1, cell.z))
 				{
-					SetCellBit(mVisited.bits, mVisited.pitch, cell.x + 1, cell.z);
+					SetCellBit(mVisited, mVisitedPitch, cell.x + 1, cell.z);
 					mPipeCells.push_back(cPipeCell(cell.x + 1, cell.z));
 				}
-				if (cell.z > 0 && !mVisited.Test(cell.x, cell.z - 1))
+				if (cell.z > 0 && !TestCellBit(mVisited, mVisitedPitch, cell.x, cell.z - 1))
 				{
-					SetCellBit(mVisited.bits, mVisited.pitch, cell.x, cell.z - 1);
+					SetCellBit(mVisited, mVisitedPitch, cell.x, cell.z - 1);
 					mPipeCells.push_back(cPipeCell(cell.x, cell.z - 1));
 				}
-				if (cell.z < mCellFlags.height - 1 && !mVisited.Test(cell.x, cell.z + 1))
+				if (cell.z < mCellCountZ - 1 && !TestCellBit(mVisited, mVisitedPitch, cell.x, cell.z + 1))
 				{
-					SetCellBit(mVisited.bits, mVisited.pitch, cell.x, cell.z + 1);
+					SetCellBit(mVisited, mVisitedPitch, cell.x, cell.z + 1);
 					mPipeCells.push_back(cPipeCell(cell.x, cell.z + 1));
 				}
 				if (mDistance < mMaxDistance / 2)
 				{
-					if (cell.x > 0 && cell.z > 0 && !mVisited.Test(cell.x - 1, cell.z - 1))
+					if (cell.x > 0 && cell.z > 0 && !TestCellBit(mVisited, mVisitedPitch, cell.x - 1, cell.z - 1))
 					{
-						SetCellBit(mVisited.bits, mVisited.pitch, cell.x - 1, cell.z - 1);
+						SetCellBit(mVisited, mVisitedPitch, cell.x - 1, cell.z - 1);
 						mPipeCells.push_back(cPipeCell(cell.x - 1, cell.z - 1));
 					}
-					if (cell.x < mCellFlags.width - 1 && cell.z > 0 && !mVisited.Test(cell.x + 1, cell.z - 1))
+					if (cell.x < mCellCountX - 1 && cell.z > 0 && !TestCellBit(mVisited, mVisitedPitch, cell.x + 1, cell.z - 1))
 					{
-						SetCellBit(mVisited.bits, mVisited.pitch, cell.x + 1, cell.z - 1);
+						SetCellBit(mVisited, mVisitedPitch, cell.x + 1, cell.z - 1);
 						mPipeCells.push_back(cPipeCell(cell.x + 1, cell.z - 1));
 					}
-					if (cell.x > 0 && cell.z < mCellFlags.height - 1 && !mVisited.Test(cell.x - 1, cell.z + 1))
+					if (cell.x > 0 && cell.z < mCellCountZ - 1 && !TestCellBit(mVisited, mVisitedPitch, cell.x - 1, cell.z + 1))
 					{
-						SetCellBit(mVisited.bits, mVisited.pitch, cell.x - 1, cell.z + 1);
+						SetCellBit(mVisited, mVisitedPitch, cell.x - 1, cell.z + 1);
 						mPipeCells.push_back(cPipeCell(cell.x - 1, cell.z + 1));
 					}
-					if (cell.x < mCellFlags.width - 1 && cell.z < mCellFlags.height - 1 && !mVisited.Test(cell.x + 1, cell.z + 1))
+					if (cell.x < mCellCountX - 1 && cell.z < mCellCountZ - 1 && !TestCellBit(mVisited, mVisitedPitch, cell.x + 1, cell.z + 1))
 					{
-						SetCellBit(mVisited.bits, mVisited.pitch, cell.x + 1, cell.z + 1);
+						SetCellBit(mVisited, mVisitedPitch, cell.x + 1, cell.z + 1);
 						mPipeCells.push_back(cPipeCell(cell.x + 1, cell.z + 1));
 					}
 				}
@@ -1246,9 +1267,9 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 		{
 			NeighborDealList importDeals;
 			mNeighborsSimulator->FindDeals(0x4773ffe2, &importDeals);
-			for (NeighborDealList::iterator it = importDeals.begin(); it != importDeals.end(); ++it)
+			for (deal_it = importDeals.begin(); deal_it != importDeals.end(); ++deal_it)
 			{
-				cISC4NeighborDeal* deal = *it;
+				cISC4NeighborDeal* deal = *deal_it;
 				int neighborID = deal->GetNeighborID();
 				__int64 amount = std::min((__int64)(deal->GetAmount() - deal->GetAmountUsed()), mUsed);
 				if (amount > 0 && IsNeighborConnected(neighborID, false))
@@ -1278,7 +1299,6 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 	}
 	case 5:
 	{
-		int x, z;
 		std::list<cSC4WaterConsumer*>::iterator it = mConsumers.begin();
 		std::list<cSC4WaterConsumer*>::iterator last = mConsumers.end();
 		mConsumerCount = 0;
@@ -1286,6 +1306,7 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 		while (it != last)
 		{
 			cSC4WaterConsumer* consumer = *it;
+			int x, z;
 			consumer->GetCell(x, z);
 			bool watered = mWaterMap->GetCell(x, z) & 1;
 			consumer->SetWatered(watered);
@@ -1296,6 +1317,7 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 		mNeighborsSimulator->GetConnectionsOfType(5, connections);
 		for (NeighborConnectionList::iterator connection = connections.begin(); connection != connections.end(); ++connection)
 		{
+			int x, z;
 			GetConnectionCell(*connection, &x, &z);
 			(*connection)->SetWatered((mWaterMap->GetCell(x, z) & 1) != 0);
 		}
@@ -1310,7 +1332,7 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 		int x, z;
 		while (mCellIterator->GetNext(x, z))
 		{
-			uint8_t flags = mCellFlags.Get(z, x);
+			uint8_t flags = GetCellFlags(x, z);
 			if (flags & 0x60)
 			{
 				uint8_t water = (cells[x][z] & 1) | 2;
@@ -1339,7 +1361,9 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 				return false;
 		}
 		mCellIterator->Reset(0, 0);
-		std::swap(mWaterMap, mPreviousWaterMap);
+		cISC4WaterMap* map = mWaterMap;
+		mWaterMap = mPreviousWaterMap;
+		mPreviousWaterMap = map;
 		mState = 7;
 		return true;
 	}
@@ -1444,9 +1468,9 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 		{
 			NeighborDealList exportDeals;
 			mNeighborsSimulator->FindDeals(0x4773ffe3, &exportDeals);
-			for (NeighborDealList::iterator it = exportDeals.begin(); it != exportDeals.end(); ++it)
+			for (deal_it = exportDeals.begin(); deal_it != exportDeals.end(); ++deal_it)
 			{
-				cISC4NeighborDeal* deal = *it;
+				cISC4NeighborDeal* deal = *deal_it;
 				if (deal->GetAmountUsed() < deal->GetAmount())
 					deal->SetFlag(0x20, true);
 			}
@@ -1462,6 +1486,5 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 	return true;
 }
 #pragma code_seg()
-// fixes-bug: State 8 zeroes the budget item's field +0x18 (the index); the original zeroes the funding at +0x1c (006DECD2) and never initialises +0x18, so the draft passes the budget simulator an item with an uninitialised funding. The cSC4ResponseCurve local is declared 0xc bytes, but its constructor (007D0410) writes 0x10.
+// submitted: ploppable-llama
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 006DD380

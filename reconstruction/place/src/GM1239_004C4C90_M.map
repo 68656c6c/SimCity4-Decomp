@@ -5,3 +5,107 @@ S ??_7cSC4HoverQueriableOccupantFilter@@6BcISC4OccupantFilterCreator@@@ .rdata$0
 S ??_7cSC4HoverQueriableOccupantFilter@@6BcISC4OccupantFilter@@@ .rdata$00A909B0
 S ??_7cSC4QueryRouteOccupantFilter@@6BcISC4OccupantFilterCreator@@@ .rdata$00A909CC
 S ??_7cSC4QueryRouteOccupantFilter@@6BcISC4OccupantFilter@@@ .rdata$00A909E4
+S ??_7cQueryOccupantFilter@@6BcISC4OccupantFilterCreator@@@ .rdata$00A90B00
+S ??_7cQueryOccupantFilter@@6BcISC4OccupantFilter@@@ .rdata$00A90B18
+S ??_C@_0ID@MPIMDDJN@I?5Demand?5mc$?3?$CFd?0?5c$?3?$CFd?0?5d$?3?$CFd?6I?5@ .rdata$00A91398
+S ??_C@_0GE@KJIFEADJ@R?5demand?5mc$?3?$CFd?0?5c$?3?$CFd?0?5d$?3?$CFd?6R?5@ .rdata$00A91420
+S ??_C@_0DN@JOEJBAND@Cs?5demand?3?5d$?3?$CFd?$DL?5d$$?3?$CFd?$DL?5d$$$?3?$CF@ .rdata$00A91484
+S ??_C@_0BF@MPKFJAHL@?$CFs?5?$CF?40f?$CF?$CF?5?$CI?$CF?40f?$CF?$CF?$CJ?0?5?$AA@ .rdata$00A91B68
+S ??_C@_0BJ@NEIJNDNO@Query?5cell?5?$CI?$CFd?0?5?$CFd?$CJ?3?5?$CFs?6?$AA@ .rdata$00A92690
+S ??_C@_0BJ@LCPEHFBG@?$FLBuilding?5?$CFs?$FN?5?$FLLot?3?5?$CFs?$FN?6?$AA@ .rdata$00A926AC
+S ??_C@_0BM@EAPGDCOM@?$FLBuilding?5?$CFs?$FN?5?$FLLot?3?5?$CFs?$FN?5?$CFs?6?$AA@ .rdata$00A926C8
+S ??_C@_0P@EAKCBBMP@?5EQ?3?5?$CFf?5HQ?3?5?$CFf?$AA@ .rdata$00A926E4
+S ??_C@_08MBFNBOCM@?3?5no?5lot?$AA@ .rdata$00A926F4
+S ??_C@_06IINFAHFO@?$CFs?5?$CFs?6?$AA@ .rdata$00A92704
+S ??_C@_0BA@FOFBMKPL@no?5lot?5template?$AA@ .rdata$00A9270C
+S ??_C@_0CF@NABCGKIF@?0?5traffic?5cap?$CI?$CF?40f?$CJ?5vol?$CI?$CFd?$CJ?5cong@ .rdata$00A9271C
+S ??_C@_0EA@MKHKCPMH@Query?5cell?5?$CI?$CFd?0?5?$CFd?$CJ?3?5Piece?5Id?3?5?$CF@ .rdata$00A92748
+S ??_C@_0GF@LLKACMJB@Query?5cell?5?$CI?$CFd?0?5?$CFd?$CJ?3?5Id?5?$CF08lx?0?5f@ .rdata$00A92788
+S ??_C@_0BD@PGBMIPEJ@Query?5extra2?3?5none?$AA@ .rdata$00A927F0
+S ??_C@_0BC@LEJKNKCJ@Query?5extra?3?5none?$AA@ .rdata$00A92804
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??0cS3DVector3@@QAE@XZ
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ??0?$cRZAutoRefCount@VcISC4Lot@@@@QAE@PAVcISC4Lot@@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4NetworkOccupant@@@@QAEPAPAXXZ
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAPAXXZ
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
+R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??_7cIGZString@@6B@
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIM@_STL@@U?$_Select1st@U?$pair@$$CBIM@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIM@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIM@_STL@@@2@@Z
+R ?clear@?$_List_base@PAVcISC4Occupant@@V?$ListAlloc@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
+R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
+R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??1?$_List_base@PAVcISC4Occupant@@V?$ListAlloc@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+R ??$append@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ??0cBuildingInfo@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??0cRZString@@QAE@PBD@Z
+R ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z
+R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ABV12@@Z
+R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD@Z
+R ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z
+R ??Y?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z
+R ??Y?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD@Z
+R ??4cRZString@@QAEAAV0@ABV0@@Z
+R ??_C@_01EEMJAFIK@?6?$AA@
+R __real@42c80000
+R __real@3f800000
+R __real@00000000
+R __real@3c23d70a
+R ??_C@_02KPKGIFEI@Im?$AA@
+R ??_C@_02NCNBHBAN@Ih?$AA@
+R ??_C@_02HOGEDOAB@Id?$AA@
+R ??_C@_05DNGPPBPB@Co$$$?$AA@
+R ??_C@_02GCPMILNG@Ir?$AA@
+R ??_C@_04ILGHMCLE@Co$$?$AA@
+R ??_C@_04JBKICKJD@Cs$$?$AA@
+R ??_C@_05JIHPILHC@Cs$$$?$AA@
+R ??_C@_03PAEFOAJP@Cs$?$AA@
+R ??_C@_02JOGODNJF@R$?$AA@
+R ??_C@_03HBBDOIFA@R$$?$AA@
+R ??_C@_04JKPCKDLK@R$$$?$AA@
+R ?DescribeCell@cSC4ViewInputControlQuery@@SAXIABUcS3DVector3@@AAVcRZString@@@Z
+R __real@3b808081
+R ??_C@_01CLKCMJKC@?5?$AA@
+R __real@4f800000
+R ??_C@_09MGGCAGPF@Spaceport?$AA@
+R ??_C@_07NNODGMFI@Seaport?$AA@
+R ??_C@_07KBJPEAEP@Airport?$AA@
+R ??_C@_08LMCCGEHK@Military?$AA@
+R ??_C@_04OHJIHAFH@None?$AA@
+R ??_C@_07NBCGADJA@Unknown?$AA@
+R ??_C@_02LMMGGCAJ@?3?5?$AA@
+R ??_C@_07DPIHCDDD@?$CFs_?$CF08x?$AA@
+R ??_C@_02KAJCLHKP@no?$AA@
+R ??_C@_03ICICOMAL@yes?$AA@
+R ??_C@_05LBJMNBOG@empty?$AA@
+R ??_C@_05BNKNJDAB@Query?$AA@
+N ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ ?Sprintf@cRZString@@UAAAAVcIGZString@@PBDZZ$F

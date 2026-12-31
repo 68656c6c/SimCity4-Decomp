@@ -1,3 +1,6 @@
+/INCLUDE:??_C@_05CNDJFPDP@?$CF02x?5?$AA@
+/INCLUDE:??_C@_05CNGKOBCN@Type?3?$AA@
+/INCLUDE:??_C@_05COBDKNFI@OLIVE?$AA@
 /INCLUDE:??_C@_05COMBPBMD@PWD?$AN?6?$AA@
 /INCLUDE:??_C@_05CPAMKKHF@5?5?f?$JM?$II?$AA@
 /INCLUDE:??_C@_05CPDMJNBI@datan?$AA@
@@ -341,6 +344,7 @@
 /INCLUDE:??_C@_06IFNLNCGM@Paused?$AA@
 /INCLUDE:??_C@_06IGECGLFO@STRING?$AA@
 /INCLUDE:??_C@_06IGKCHOPE@VALIGN?$AA@
+/INCLUDE:??_C@_06IINFAHFO@?$CFs?5?$CFs?6?$AA@
 /INCLUDE:??_C@_06IJDLPEM@length?$AA@
 /INCLUDE:??_C@_06IJLDJAHJ@Subway?$AA@
 /INCLUDE:??_C@_06IKLLLDHL@normal?$AA@
@@ -927,6 +931,7 @@
 /INCLUDE:??_C@_08LOBJEACC@Mittwoch?$AA@
 /INCLUDE:??_C@_08LOGMHGHG@lodRange?$AA@
 /INCLUDE:??_C@_08LPJDKAFL@_terrain?$AA@
+/INCLUDE:??_C@_08MBFNBOCM@?3?5no?5lot?$AA@
 /INCLUDE:??_C@_08MBINMDHM@december?$AA@
 /INCLUDE:??_C@_08MCLONFBO@RMD?5?$CFs?$AN?6?$AA@
 /INCLUDE:??_C@_08MCNOGLF@windings?$AA@
@@ -1287,6 +1292,7 @@
 /INCLUDE:??_C@_0BA@FNIPEHFO@GZWinShowWindow?$AA@
 /INCLUDE:??_C@_0BA@FNLANHCL@success_timeout?$AA@
 /INCLUDE:??_C@_0BA@FNOBOONO@balloon_sound_f?$AA@
+/INCLUDE:??_C@_0BA@FOFBMKPL@no?5lot?5template?$AA@
 /INCLUDE:??_C@_0BA@FONAGFP@System?5memory?3?5?$AA@
 /INCLUDE:??_C@_0BA@FOPNCHHE@ga_flammability?$AA@
 /INCLUDE:??_C@_0BA@GAMNDAAC@g_airport_count?$AA@
@@ -1637,6 +1643,7 @@
 /INCLUDE:??_C@_0BC@KNBMEBEO@IsDebuggerPresent?$AA@
 /INCLUDE:??_C@_0BC@KOBAHBHH@g_c_demand_extrap?$AA@
 /INCLUDE:??_C@_0BC@KPKNCBIA@Render?5Properties?$AA@
+/INCLUDE:??_C@_0BC@LEJKNKCJ@Query?5extra?3?5none?$AA@
 /INCLUDE:??_C@_0BC@LJAIEJJF@Sound?3?5?$CFu?0?53D?3?5?$CFu?$AA@
 /INCLUDE:??_C@_0BC@MGDMLNJP@Exception?5Reports?$AA@
 /INCLUDE:??_C@_0BC@MIKHBGIB@fx_00_searchlight?$AA@
@@ -1786,6 +1793,7 @@
 /INCLUDE:??_C@_0BD@OMILCNII@GetModuleBaseNameA?$AA@
 /INCLUDE:??_C@_0BD@ONBGCCLG@GZWinSetWindowText?$AA@
 /INCLUDE:??_C@_0BD@PBDDIPAE@g_water_tile_count?$AA@
+/INCLUDE:??_C@_0BD@PGBMIPEJ@Query?5extra2?3?5none?$AA@
 /INCLUDE:??_C@_0BD@PHEHLLHP@RecordedAnimations?$AA@
 /INCLUDE:??_C@_0BD@PHEJOMOJ@Delete?5Flora?5?$CIDel?$CJ?$AA@
 /INCLUDE:??_C@_0BD@PIMBKNHM@?$CFs?$CFs?5?$CF03d_?$CF03d?4bmp?$AA@
@@ -2122,10 +2130,3 @@
 /INCLUDE:??_C@_0BG@KNPILOPB@cSC4PlumbingSimulator?$AA@
 /INCLUDE:??_C@_0BG@LBCGGPIL@g_city_cs3_population?$AA@
 /INCLUDE:??_C@_0BG@LEMBKEMG@byextensiondescending?$AA@
-/INCLUDE:??_C@_0BG@LEMIJFKB@Docking?5constraint?5on?$AA@
-/INCLUDE:??_C@_0BG@LHEJPIBE@all?5buildings?5too?5big?$AA@
-/INCLUDE:??_C@_0BG@LIOBKLLD@g_train_station_count?$AA@
-/INCLUDE:??_C@_0BG@LLHOEHD@SndDataSourceCreators?$AA@
-/INCLUDE:??_C@_0BG@LLJPPNNB@_dofile_from_resource?$AA@
-/INCLUDE:??_C@_0BG@LNIOEBLD@Uint64?3?$CFd?3?$HL0x?$CF08x?$CF08x?$AA@
-/INCLUDE:??_C@_0BG@MDEKDAFN@glMultiTexCoord2ivARB?$AA@
