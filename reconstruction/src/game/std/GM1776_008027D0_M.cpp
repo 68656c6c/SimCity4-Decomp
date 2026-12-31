@@ -12,3 +12,5 @@ struct E27D0 {
 typedef std::vector<E27D0> V27D0;
 template void V27D0::_M_insert_overflow(E27D0 *, const E27D0 &, const std::__false_type &, V27D0::size_type, bool);
 // @place 008027D0 ?_M_insert_overflow@?$vector@UE27D0@@V?$allocator@UE27D0@@@_STL@@@_STL@@IAEXPAUE27D0@@ABU3@ABU__false_type@2@I_N@Z
+// @place 00802450 ??$__uninitialized_copy@PAUE27D0@@PAU1@@_STL@@YAPAUE27D0@@PAU1@00ABU__false_type@0@@Z
+// @place 008024A0 ??$__uninitialized_fill_n@PAUE27D0@@IU1@@_STL@@YAPAUE27D0@@PAU1@IABU1@ABU__false_type@0@@Z

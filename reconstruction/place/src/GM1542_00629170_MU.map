@@ -1,2 +1,6 @@
 # COMDATs of src/game/cSC4NetworkTool/GM1542_00629170_MU.cpp placed at their original addresses (tools/check.py)
-R ?_M_insert_overflow@?$vector@UE629_00629170@@V?$allocator@UE629_00629170@@@_STL@@@_STL@@IAEXPAUE629_00629170@@ABU3@ABU__false_type@2@I_N@Z
+S ?_M_insert_overflow@?$vector@UE629_00629170@@V?$allocator@UE629_00629170@@@_STL@@@_STL@@IAEXPAUE629_00629170@@ABU3@ABU__false_type@2@I_N@Z .text$00626330
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??$__uninitialized_copy@PAUE629_00629170@@PAU1@@_STL@@YAPAUE629_00629170@@PAU1@00ABU__false_type@0@@Z
+R ??$__uninitialized_fill_n@PAUE629_00629170@@IU1@@_STL@@YAPAUE629_00629170@@PAU1@IABU1@ABU__false_type@0@@Z

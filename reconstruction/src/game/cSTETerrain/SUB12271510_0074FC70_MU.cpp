@@ -79,3 +79,4 @@ void ReadBrushDescription_0074FC70(const cGZPersistResourceKey &key)
 	resource->Release();
 }
 #pragma code_seg()
+// @place 0074DBF0 ??1?$pair@$$CBKUsBrushDescription_0074FC70@@@_STL@@QAE@XZ

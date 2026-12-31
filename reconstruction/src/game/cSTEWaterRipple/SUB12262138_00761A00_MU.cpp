@@ -61,3 +61,5 @@ void cSTEWaterRipple_00761A00::CreateShoreObject(const std::deque<long> &cells)
 	}
 }
 #pragma code_seg()
+// @place 007618B0 ?_M_insert_overflow@?$vector@UtShoreObject_00761A00@@V?$allocator@UtShoreObject_00761A00@@@_STL@@@_STL@@IAEXPAUtShoreObject_00761A00@@ABU3@ABU__false_type@2@I_N@Z
+// @place 007606F0 ?clear@?$_List_base@UtRipple_00761A00@@V?$allocator@UtRipple_00761A00@@@_STL@@@_STL@@QAEXXZ

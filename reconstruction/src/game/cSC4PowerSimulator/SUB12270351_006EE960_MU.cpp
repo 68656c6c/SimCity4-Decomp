@@ -557,3 +557,5 @@ void cSC4PowerSimulator_006EE960::DoIdle(uint32_t)
 	}
 }
 #pragma code_seg()
+// @place 00411D70 ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborConnection_006EE960@@@@V?$OccupantListAlloc_006EE960@V?$cRZAutoRefCount@VcISC4NeighborConnection_006EE960@@@@@@@_STL@@QAEXXZ
+// @place 00421660 ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborDeal_006EE960@@@@V?$PowerListAlloc_006EE960@V?$cRZAutoRefCount@VcISC4NeighborDeal_006EE960@@@@@@@_STL@@QAEXXZ

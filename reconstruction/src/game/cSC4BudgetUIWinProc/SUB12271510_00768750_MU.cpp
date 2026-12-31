@@ -606,3 +606,4 @@ bool cSC4BudgetUIWinProc_00768750::DoWinProcMessage(cIGZWin *sender, cGZMessage 
 	return false;
 }
 #pragma code_seg()
+// @place 00692110 ?push_back@?$vector@UcSC4BudgetLoan_00768750@@V?$allocator@UcSC4BudgetLoan_00768750@@@_STL@@@_STL@@QAEXABUcSC4BudgetLoan_00768750@@@Z

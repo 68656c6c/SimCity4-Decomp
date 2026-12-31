@@ -4,3 +4,4 @@ struct A274_0064E200 { char d[16]; ~A274_0064E200(); };
 struct B274_0064E200 { char d[12]; ~B274_0064E200(); };
 struct S274_0064E200 { char pad_u1[4]; A274_0064E200 a; B274_0064E200 b; B274_0064E200 c; S274_0064E200(); S274_0064E200(const S274_0064E200&); S274_0064E200& operator=(const S274_0064E200&); };
 template class std::vector<S274_0064E200>;
+// @place 0064D2A0 ??$uninitialized_fill_n@PAUS274_0064E200@@IU1@@_STL@@YAPAUS274_0064E200@@PAU1@IABU1@@Z

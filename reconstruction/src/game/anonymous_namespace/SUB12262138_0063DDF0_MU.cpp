@@ -98,3 +98,4 @@ int cParser_0063DDF0::NextToken()
 	return c;
 }
 #pragma code_seg()
+// @place 005FA540 ?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBDI@Z

@@ -118,3 +118,4 @@ void cSC4LotBaseTextureOccupant_005E0B20::SetTextureSpecification(const LotBaseT
 	UpdateFlags_005E0B20(b);
 }
 #pragma code_seg()
+// @place 005E0550 ??$?0PBULotBaseTextureSpecification_005E0B20@@@?$vector@ULotBaseTextureSpecification_005E0B20@@V?$allocator@ULotBaseTextureSpecification_005E0B20@@@_STL@@@_STL@@QAE@PBULotBaseTextureSpecification_005E0B20@@0@Z

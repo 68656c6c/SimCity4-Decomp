@@ -10,3 +10,4 @@ struct R_005907A0 {
 #pragma code_seg(".text$005907A0")
 template std::vector<R_005907A0>& std::vector<R_005907A0>::operator=(const std::vector<R_005907A0>&);
 #pragma code_seg()
+// @place 00587140 ??$_Destroy@PAUR_005907A0@@@_STL@@YAXPAUR_005907A0@@0@Z

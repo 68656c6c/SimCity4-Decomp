@@ -275,3 +275,5 @@ bool G626Sim_006D21A0::ProposeDeals(G626DealList_006D21A0& out, bool commit)
     return true;
 }
 #pragma code_seg()
+// @place 004A4A50 ?erase@?$list@UG626Ref_006D21A0@@V?$G626CAlloc_006D21A0@UG626Ref_006D21A0@@@@@_STL@@QAE?AU?$_List_iterator@UG626Ref_006D21A0@@U?$_Nonconst_traits@UG626Ref_006D21A0@@@_STL@@@2@U32@@Z
+// @place 00411FE0 ??1?$_List_base@UG626Ref_006D21A0@@V?$G626CAlloc_006D21A0@UG626Ref_006D21A0@@@@@_STL@@QAE@XZ

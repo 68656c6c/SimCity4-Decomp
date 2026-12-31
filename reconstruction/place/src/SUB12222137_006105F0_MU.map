@@ -1,5 +1,8 @@
 # COMDATs of src/game/cSC4NetworkManager/SUB12222137_006105F0_MU.cpp placed at their original addresses (tools/check.py)
+S ?push_back@?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@QAEXABUtCellPoint_006105F0@@@Z .text$004467A0
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@41800000
 R __real@3f847ae147ae147b
 R __real@00000000
@@ -11,7 +14,7 @@ R ??1?$_List_base@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@
 R ??0?$list@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcISC4NetworkOccupant@@@1@@Z
 R ?push_back@?$list@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@QAEXABQAVcISC4NetworkOccupant@@@Z
 R ?push_back@?$vector@PAVcISC4NetworkTool_006105F0@@V?$allocator@PAVcISC4NetworkTool_006105F0@@@_STL@@@_STL@@QAEXABQAVcISC4NetworkTool_006105F0@@@Z
-R ?push_back@?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@QAEXABUtCellPoint_006105F0@@@Z
+R ?_M_insert_overflow@?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@IAEXPAUtCellPoint_006105F0@@ABU3@ABU__false_type@2@I_N@Z
 R ??1?$vector@V?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@V?$allocator@V?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@@2@@_STL@@QAE@XZ
 R ?resize@?$vector@V?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@V?$allocator@V?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@@2@@_STL@@QAEXI@Z
 N __real@41800000 __real@41800000$00A8D45C

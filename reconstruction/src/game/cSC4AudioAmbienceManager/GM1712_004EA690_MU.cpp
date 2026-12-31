@@ -50,3 +50,4 @@ bool cSC4AudioAmbienceManager_004EA690::AddAlarmOccupant(IAlarmOcc_004EA690 *occ
     return true;
 }
 #pragma code_seg()
+// @place 004EA100 ?_M_create_node@?$list@UsAlarmInfo_004EA690@@V?$allocator@UsAlarmInfo_004EA690@@@_STL@@@_STL@@IAEPAU?$_List_node@UsAlarmInfo_004EA690@@@2@ABUsAlarmInfo_004EA690@@@Z

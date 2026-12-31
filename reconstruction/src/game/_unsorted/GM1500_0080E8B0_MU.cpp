@@ -75,5 +75,4 @@ bool Win_80E8B0_0080E8B0::Read(IStream_80E8B0_0080E8B0 *s)
     return !s->GetError();
 }
 #pragma code_seg()
-
-
+// @place 0080DFC0 ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKURef_80E8B0_0080E8B0@@@_STL@@U?$_Select1st@U?$pair@$$CBKURef_80E8B0_0080E8B0@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKURef_80E8B0_0080E8B0@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKURef_80E8B0_0080E8B0@@@_STL@@@2@@Z

@@ -412,3 +412,4 @@ uint32_t cSC4TractDeveloper_0070D130::Grow(const cGrowthProfile_0070D130 &profil
 	return mCapacityBuilt;
 }
 #pragma code_seg()
+// @place 007062D0 ??$__insertion_sort@PAPAUcCandidateLot_0070D130@@P6A_NPBU1@0@Z@_STL@@YAXPAPAUcCandidateLot_0070D130@@0P6A_NPBU1@1@Z@Z

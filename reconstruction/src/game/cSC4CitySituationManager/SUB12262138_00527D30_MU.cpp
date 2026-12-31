@@ -103,3 +103,4 @@ void cSC4CitySituationManager_00527D30::CollectNetworkCells(tNetworkCell_00527D3
 	}
 }
 #pragma code_seg()
+// @place 00525A50 ?count@?$hashtable@UtNetworkCell_00527D30@@U1@UtNetworkCellHash_00527D30@@U?$_Identity@UtNetworkCell_00527D30@@@_STL@@U?$equal_to@UtNetworkCell_00527D30@@@4@V?$allocator@UtNetworkCell_00527D30@@@4@@_STL@@QBEIABUtNetworkCell_00527D30@@@Z

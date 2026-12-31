@@ -142,3 +142,4 @@ void cSC4TriangleParticlesEffect_005A9150::AddQuad(const cS3DVector3 *vertices, 
 	}
 }
 #pragma code_seg()
+// @place 005A8D90 ?_M_insert_overflow@?$vector@UtTriangle_005A9150@@V?$allocator@UtTriangle_005A9150@@@_STL@@@_STL@@IAEXPAUtTriangle_005A9150@@ABU3@ABU__false_type@2@I_N@Z

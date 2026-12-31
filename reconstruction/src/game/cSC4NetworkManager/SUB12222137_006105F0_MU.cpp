@@ -468,3 +468,4 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 	return true;
 }
 #pragma code_seg()
+// @place 004467A0 ?push_back@?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@QAEXABUtCellPoint_006105F0@@@Z

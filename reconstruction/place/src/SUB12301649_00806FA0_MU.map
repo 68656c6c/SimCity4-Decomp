@@ -1,4 +1,6 @@
 # COMDATs of src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp placed at their original addresses (tools/check.py)
+S ??0?$vector@UsRegistrationPoint_00806FA0@@V?$allocator@UsRegistrationPoint_00806FA0@@@_STL@@@_STL@@QAE@ABV01@@Z .text$00804600
+S ??$__copy@PAV?$tSharedRef_00806FA0@UcS3DMaterial_00806FA0@@@@PAV1@H@_STL@@YAPAV?$tSharedRef_00806FA0@UcS3DMaterial_00806FA0@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z .text$008048D0
 S ??_C@_04CHHNJBEM@3DMD?$AA@ .rdata$00ABD2DC
 S ??_C@_04BCAEOPJE@INDX?$AA@ .rdata$00ABD2EC
 S ??_C@_04JDKLPIAI@VERT?$AA@ .rdata$00ABD2F4
@@ -47,8 +49,8 @@ R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??$__uninitialized_copy@PAGPAG@_STL@@YAPAGPAG00ABU__true_type@0@@Z
 R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?Release@cS3DMaterial_00806FA0@@QAEIXZ
 R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
-R ??0?$vector@UsRegistrationPoint_00806FA0@@V?$allocator@UsRegistrationPoint_00806FA0@@@_STL@@@_STL@@QAE@ABV01@@Z
 R ?_M_find@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@V?$vector@UsRegistrationPoint_00806FA0@@V?$allocator@UsRegistrationPoint_00806FA0@@@_STL@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@V?$vector@UsRegistrationPoint_00806FA0@@V?$allocator@UsRegistrationPoint_00806FA0@@@_STL@@@_STL@@@_STL@@@3@U?$less@VcRZString@@@3@V?$allocator@U?$pair@$$CBVcRZString@@V?$vector@UsRegistrationPoint_00806FA0@@V?$allocator@UsRegistrationPoint_00806FA0@@@_STL@@@_STL@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@V?$vector@UsRegistrationPoint_00806FA0@@V?$allocator@UsRegistrationPoint_00806FA0@@@_STL@@@_STL@@@_STL@@@2@ABVcRZString@@@Z
 R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
 R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
@@ -62,7 +64,6 @@ R ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator
 R ?Release@cS3DMesh_00806FA0@@QAEIXZ
 R ?resize@?$tVector_00806FA0@GV?$tPoolAllocator_00806FA0@G@@@@QAEXIABG@Z
 R ?_M_insert_overflow@?$vector@UsRegistrationPoint_00806FA0@@V?$allocator@UsRegistrationPoint_00806FA0@@@_STL@@@_STL@@IAEXPAUsRegistrationPoint_00806FA0@@ABU3@ABU__false_type@2@I_N@Z
-R ??$__copy@PAV?$tSharedRef_00806FA0@UcS3DMaterial_00806FA0@@@@PAV1@H@_STL@@YAPAV?$tSharedRef_00806FA0@UcS3DMaterial_00806FA0@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 R ??$__destroy_aux@PAV?$tSharedRef_00806FA0@UcS3DMaterial_00806FA0@@@@@_STL@@YAXPAV?$tSharedRef_00806FA0@UcS3DMaterial_00806FA0@@@@0ABU__false_type@0@@Z
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@IIABV?$allocator@D@1@@Z
 R ?resize@?$tVector_00806FA0@DV?$tPoolAllocator_00806FA0@D@@@@QAEXIABD@Z

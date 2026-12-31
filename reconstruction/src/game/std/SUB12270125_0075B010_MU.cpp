@@ -60,3 +60,4 @@ bool cSTETerrainView3D_0075B010::FUN_0075b010(uint32_t row, const cTextureRun_00
 	return cellRow != 0;
 }
 #pragma code_seg()
+// @place 0075AD10 ?_M_insert_overflow@?$vector@UcCellRow_0075B010@@V?$allocator@UcCellRow_0075B010@@@_STL@@@_STL@@IAEXPAUcCellRow_0075B010@@ABU3@ABU__false_type@2@I_N@Z

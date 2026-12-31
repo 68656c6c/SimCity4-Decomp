@@ -28,3 +28,4 @@ M75_006769B0::iterator UpperBound75_006769B0(M75_006769B0::iterator first, M75_0
     return first;
 }
 #pragma code_seg()
+// @place 006761D0 ?compare@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEHIIABV12@II@Z

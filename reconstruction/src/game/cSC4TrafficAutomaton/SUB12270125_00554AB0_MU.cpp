@@ -167,3 +167,4 @@ bool cSC4TrafficAutomaton_00554AB0::BeginRoute(bool resume)
 	}
 }
 #pragma code_seg()
+// @place 00551F70 ?pop_front@?$deque@UtRouteStep_00554AB0@@V?$allocator@UtRouteStep_00554AB0@@@_STL@@@_STL@@QAEXXZ

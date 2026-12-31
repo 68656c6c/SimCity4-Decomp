@@ -2,3 +2,4 @@
 #include <vector>
 struct S274_00804C80 { char d[52]; S274_00804C80(); S274_00804C80(const S274_00804C80&); ~S274_00804C80(); S274_00804C80& operator=(const S274_00804C80&); };
 template class std::vector<S274_00804C80>;
+// @place 008046B0 ??$uninitialized_fill_n@PAUS274_00804C80@@IU1@@_STL@@YAPAUS274_00804C80@@PAU1@IABU1@@Z

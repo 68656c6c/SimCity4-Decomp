@@ -119,3 +119,4 @@ int __stdcall ConvertKeyStringToValue_005C66B0(cRZString &key)
 	return value;
 }
 #pragma code_seg()
+// @place 005C6610 ?find_first_not_of@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDI@Z

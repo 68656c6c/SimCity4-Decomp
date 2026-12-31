@@ -1,4 +1,5 @@
 # COMDATs of src/game/cSC4NetworkLotManager/SUB12290508_0060EF40_MU.cpp placed at their original addresses (tools/check.py)
+S ?count@?$hash_set@GUcCellKeyHash_0060EF40@@U?$equal_to@G@_STL@@V?$allocator@G@3@@_STL@@QBEIABG@Z .text$0060D1B0
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
 R ?__stl_new@_STL@@YAPAXI@Z
@@ -23,7 +24,6 @@ R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
 R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
 R ??$__uninitialized_copy@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
 R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
-R ?count@?$hash_set@GUcCellKeyHash_0060EF40@@U?$equal_to@G@_STL@@V?$allocator@G@3@@_STL@@QBEIABG@Z
 R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
 R ?begin@?$hashtable@GGUcCellKeyHash_0060EF40@@U?$_Identity@G@_STL@@U?$equal_to@G@3@V?$allocator@G@3@@_STL@@QBE?AU?$_Ht_iterator@GU?$_Const_traits@G@_STL@@GUcCellKeyHash_0060EF40@@U?$_Identity@G@2@U?$equal_to@G@2@V?$allocator@G@2@@2@XZ
 R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z

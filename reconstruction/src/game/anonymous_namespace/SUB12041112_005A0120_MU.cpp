@@ -80,3 +80,4 @@ void __stdcall GroupParticlesParse_005A0120(Args_005A0120* args, PParser_005A012
     parser->recs.push_back(rec);
 }
 #pragma code_seg()
+// @place 0059EDC0 ?_M_insert_overflow@?$vector@URec_005A0120@@V?$allocator@URec_005A0120@@@_STL@@@_STL@@IAEXPAURec_005A0120@@ABU3@ABU__false_type@2@I_N@Z

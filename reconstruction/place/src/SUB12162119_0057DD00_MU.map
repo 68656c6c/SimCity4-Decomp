@@ -1,3 +1,4 @@
 # COMDATs of src/game/cSC4DisasterInstanceRiot/SUB12162119_0057DD00_MU.cpp placed at their original addresses (tools/check.py)
+S ?insert@?$list@URiotLeader_844_0057DD00@@V?$allocator@URiotLeader_844_0057DD00@@@_STL@@@_STL@@QAE?AU?$_List_iterator@URiotLeader_844_0057DD00@@U?$_Nonconst_traits@URiotLeader_844_0057DD00@@@_STL@@@2@U32@ABURiotLeader_844_0057DD00@@@Z .text$0057D8D0
 S __real@4030000000000000 .rdata$00A96010
-R ?insert@?$list@URiotLeader_844_0057DD00@@V?$allocator@URiotLeader_844_0057DD00@@@_STL@@@_STL@@QAE?AU?$_List_iterator@URiotLeader_844_0057DD00@@U?$_Nonconst_traits@URiotLeader_844_0057DD00@@@_STL@@@2@U32@ABURiotLeader_844_0057DD00@@@Z
+R ?__stl_new@_STL@@YAPAXI@Z

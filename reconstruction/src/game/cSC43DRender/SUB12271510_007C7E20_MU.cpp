@@ -142,3 +142,4 @@ bool cSC43DRender_007C7E20::PickTerrainAlways(const cS3DVector3 &origin, const c
 	return found;
 }
 #pragma code_seg()
+// @place 007C6EC0 ?insert@?$vector@UcS3DVector4_007C7E20@@V?$allocator@UcS3DVector4_007C7E20@@@_STL@@@_STL@@QAEPAUcS3DVector4_007C7E20@@PAU3@ABU3@@Z

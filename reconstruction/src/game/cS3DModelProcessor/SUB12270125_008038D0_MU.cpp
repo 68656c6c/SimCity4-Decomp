@@ -259,3 +259,5 @@ bool cS3DVertexColorizer_008038D0::SetModel(cIGZUnknown *newModel)
 	return false;
 }
 #pragma code_seg()
+// @place 00511040 ??$__destroy_aux@PAV?$cRZAutoRefCount@VcS3DVertexBuffer_008038D0@@@@@_STL@@YAXPAV?$cRZAutoRefCount@VcS3DVertexBuffer_008038D0@@@@0ABU__false_type@0@@Z
+// @place 005105C0 ??$__copy@PAV?$cRZAutoRefCount@VcS3DVertexBuffer_008038D0@@@@PAV1@H@_STL@@YAPAV?$cRZAutoRefCount@VcS3DVertexBuffer_008038D0@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z

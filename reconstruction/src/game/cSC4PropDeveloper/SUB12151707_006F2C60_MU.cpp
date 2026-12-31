@@ -124,3 +124,4 @@ char PD_006F2C60::Shutdown()
     return 1;
 }
 #pragma code_seg()
+// @place 006F2970 ?clear@?$hashtable@U?$pair@$$CBKV?$list@PAUObj_006F2C60@@V?$allocator@PAUObj_006F2C60@@@_STL@@@_STL@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKV?$list@PAUObj_006F2C60@@V?$allocator@PAUObj_006F2C60@@@_STL@@@_STL@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKV?$list@PAUObj_006F2C60@@V?$allocator@PAUObj_006F2C60@@@_STL@@@_STL@@@_STL@@@2@@_STL@@QAEXXZ

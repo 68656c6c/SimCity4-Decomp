@@ -340,3 +340,4 @@ bool cSC4TrafficNetworkMap_004B4DE0::Read(cIGZIStream &s)
     return !s.GetError();
 }
 #pragma code_seg()
+// @place 004B37B0 ?erase@?$vector@V?$vector@ULaneEntry_004B4DE0@@V?$allocator@ULaneEntry_004B4DE0@@@_STL@@@_STL@@V?$allocator@V?$vector@ULaneEntry_004B4DE0@@V?$allocator@ULaneEntry_004B4DE0@@@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@ULaneEntry_004B4DE0@@V?$allocator@ULaneEntry_004B4DE0@@@_STL@@@2@PAV32@0@Z

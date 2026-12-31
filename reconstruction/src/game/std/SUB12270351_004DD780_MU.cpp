@@ -455,3 +455,5 @@ checked:
 	return allowed;
 }
 #pragma code_seg()
+// @place 004DD050 ?_M_insert_overflow@?$vector@UtZonedCell_004DD780@@V?$allocator@UtZonedCell_004DD780@@@_STL@@@_STL@@IAEXPAUtZonedCell_004DD780@@ABU3@ABU__false_type@2@I_N@Z
+// @place 004DC710 ??$find@U?$_List_iterator@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@@_STL@@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@YA?AU?$_List_iterator@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@@0@U10@0ABV?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@Z

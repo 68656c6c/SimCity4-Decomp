@@ -152,3 +152,4 @@ void cSC4ResidentialSimulator_006FD0F0::UpdateCoverageGrid(GridVector_006FD0F0 &
 	}
 }
 #pragma code_seg()
+// @place 006FCB40 ?clear@?$_List_base@UtOrdinanceEffect_006FD0F0@@V?$allocator@UtOrdinanceEffect_006FD0F0@@@_STL@@@_STL@@QAEXXZ

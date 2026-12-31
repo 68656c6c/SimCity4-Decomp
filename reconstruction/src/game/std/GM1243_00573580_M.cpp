@@ -46,7 +46,5 @@ struct T_00573580 { RP_00573580 r; F_00573580 f; char c; };
 template class std::vector<T_00573580>;
 
 // @place 00573580 ?_M_insert_overflow@?$vector@UT_00573580@@V?$allocator@UT_00573580@@@_STL@@@_STL@@IAEXPAUT_00573580@@ABU3@ABU__false_type@2@I_N@Z
-
-
-
-
+// @place 00570CC0 ??$__uninitialized_fill_n@PAUT_00573580@@IU1@@_STL@@YAPAUT_00573580@@PAU1@IABU1@ABU__false_type@0@@Z
+// @place 00570D10 ??$__uninitialized_copy@PAUT_00573580@@PAU1@@_STL@@YAPAUT_00573580@@PAU1@00ABU__false_type@0@@Z

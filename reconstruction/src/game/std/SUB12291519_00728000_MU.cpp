@@ -9,3 +9,5 @@ struct VectorPair_00728000
 };
 template class std::vector<VectorPair_00728000>;
 // @place 00728000 ?_M_fill_insert@?$vector@UVectorPair_00728000@@V?$allocator@UVectorPair_00728000@@@_STL@@@_STL@@QAEXPAUVectorPair_00728000@@IABU3@@Z
+// @place 00725860 ??$__copy_backward@PAUVectorPair_00728000@@PAU1@H@_STL@@YAPAUVectorPair_00728000@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+// @place 007266F0 ??$__uninitialized_copy@PAUVectorPair_00728000@@PAU1@@_STL@@YAPAUVectorPair_00728000@@PAU1@00ABU__false_type@0@@Z

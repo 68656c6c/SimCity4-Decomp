@@ -80,3 +80,4 @@ done:
 	return result;
 }
 #pragma code_seg()
+// @place 0044ED40 ?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ABV12@II@Z

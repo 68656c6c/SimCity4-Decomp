@@ -1,7 +1,10 @@
 # COMDATs of src/game/std/SUB12220154_00704450_MU.cpp placed at their original addresses (tools/check.py)
+S ??$__find@PAVcRZString@@V1@@_STL@@YAPAVcRZString@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z .text$00702760
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?RangeInit_00704450@cSLString_00704450@@QAEXPBD0ABUrandom_access_iterator_tag@_STL@@@Z
 R ??_C@_0N@GOPDCEEB@basic_string?$AA@
-R ??$__find@PAVcRZString@@V1@@_STL@@YAPAVcRZString@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z
+R ?size@?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QBEIXZ
 R ??0cRZString@@QAE@ABV0@II@Z
 R ??_7cRZString@@6B@
 R ??_GcRZString@@UAEPAXI@Z

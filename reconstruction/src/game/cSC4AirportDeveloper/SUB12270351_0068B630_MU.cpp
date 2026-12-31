@@ -89,3 +89,4 @@ void cSC4AirportDeveloper_0068B630::DoMonthlyTick()
 	}
 }
 #pragma code_seg()
+// @place 0068B570 ??_E?$list@PAUcPortLot_0068B630@@V?$allocator@PAUcPortLot_0068B630@@@_STL@@@_STL@@QAEPAXI@Z

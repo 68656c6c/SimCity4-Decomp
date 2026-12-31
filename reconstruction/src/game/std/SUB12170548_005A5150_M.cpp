@@ -4,3 +4,4 @@
 struct T5150 { int a; std::string s; T5150() : a(0) {} };
 template void std::vector<T5150>::resize(size_t);
 // @place 005A5150 ?resize@?$vector@UT5150@@V?$allocator@UT5150@@@_STL@@@_STL@@QAEXI@Z
+// @place 0058AFF0 ?erase@?$vector@UT5150@@V?$allocator@UT5150@@@_STL@@@_STL@@QAEPAUT5150@@PAU3@0@Z

@@ -78,3 +78,4 @@ void cSC4MySimPool_0043B860::LoadImportedMySims()
 	file->Release();
 }
 #pragma code_seg()
+// @place 0043B450 ?_M_insert_overflow@?$vector@UcMySimTemplate_0043B860@@V?$allocator@UcMySimTemplate_0043B860@@@_STL@@@_STL@@IAEXPAUcMySimTemplate_0043B860@@ABU3@ABU__false_type@2@I_N@Z

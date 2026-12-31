@@ -104,3 +104,4 @@ cSC4PowerPoleOccupant_0064DFC0::~cSC4PowerPoleOccupant_0064DFC0()
     field_0xbc.AsPPVoid();             // releases and clears the pointer
 }
 #pragma code_seg()
+// @place 0064D450 ??$__destroy_aux@PAUtPoleConnection_0064DFC0@@@_STL@@YAXPAUtPoleConnection_0064DFC0@@0ABU__false_type@0@@Z

@@ -937,3 +937,4 @@ bool cGZMiscCommandSystemSupport_005C8830::DoMessage(cIGZMessage2 *message)
 	return true;
 }
 #pragma code_seg()
+// @place 005C7130 ?erase@?$map@IUcWaitingScripts_005C8830@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIUcWaitingScripts_005C8830@@@_STL@@@3@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIUcWaitingScripts_005C8830@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUcWaitingScripts_005C8830@@@_STL@@@2@@2@@Z

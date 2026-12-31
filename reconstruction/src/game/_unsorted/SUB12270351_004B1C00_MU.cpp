@@ -68,3 +68,4 @@ bool cSC4TrafficNetworkMap_004B1C00::EnterNetwork(cSC4TrafficAutomaton_004B1C00*
     return entered;
 }
 #pragma code_seg()
+// @place 004B0BE0 ?push_front@?$list@PAVcSC4TrafficAutomaton_004B1C00@@V?$allocator@PAVcSC4TrafficAutomaton_004B1C00@@@_STL@@@_STL@@QAEXABQAVcSC4TrafficAutomaton_004B1C00@@@Z

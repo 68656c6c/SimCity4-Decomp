@@ -1,7 +1,9 @@
 # COMDATs of src/game/cSC4WinMapView/SUB12270351_007A1390_MU.cpp placed at their original addresses (tools/check.py)
+S ?_M_erase@?$_Rb_tree@UcPlacedModel_007A1390@@U1@U?$_Identity@UcPlacedModel_007A1390@@@_STL@@U?$less@UcPlacedModel_007A1390@@@3@V?$allocator@UcPlacedModel_007A1390@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@UcPlacedModel_007A1390@@@2@@Z .text$0079FAD0
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
 R ?_Rebalance_for_erase@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
 R ?insert_equal@?$_Rb_tree@UcPlacedModel_007A1390@@U1@U?$_Identity@UcPlacedModel_007A1390@@@_STL@@U?$less@UcPlacedModel_007A1390@@@3@V?$allocator@UcPlacedModel_007A1390@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@UcPlacedModel_007A1390@@U?$_Nonconst_traits@UcPlacedModel_007A1390@@@_STL@@@2@U32@ABUcPlacedModel_007A1390@@@Z
-R ?_M_erase@?$_Rb_tree@UcPlacedModel_007A1390@@U1@U?$_Identity@UcPlacedModel_007A1390@@@_STL@@U?$less@UcPlacedModel_007A1390@@@3@V?$allocator@UcPlacedModel_007A1390@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@UcPlacedModel_007A1390@@@2@@Z

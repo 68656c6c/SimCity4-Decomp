@@ -23,3 +23,5 @@ typedef std::vector<R587D40> V587D40;
 template void V587D40::_M_range_insert<R587D40*>(R587D40*, R587D40*, R587D40*, const std::forward_iterator_tag&);
 // @place 00587D40 ??$_M_range_insert@PAUR587D40@@@?$vector@UR587D40@@V?$allocator@UR587D40@@@_STL@@@_STL@@QAEXPAUR587D40@@00ABUforward_iterator_tag@1@@Z
 #pragma code_seg()
+// @place 00587810 ?_M_clear@?$vector@UR587D40@@V?$allocator@UR587D40@@@_STL@@@_STL@@IAEXXZ
+// @place 00586B70 ??$__uninitialized_copy@PAUR587D40@@PAU1@@_STL@@YAPAUR587D40@@PAU1@00ABU__false_type@0@@Z

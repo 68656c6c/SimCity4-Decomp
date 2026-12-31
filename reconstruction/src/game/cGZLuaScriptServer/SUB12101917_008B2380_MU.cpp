@@ -85,3 +85,4 @@ bool cDbgWinX_008B2380::Fn8B2380(bool x)
 	--depth;
 	return true;
 }
+// @place 008AFCF0 ??E?$_Rb_tree_iterator@U?$pair@$$CBIPAUsInfoX_008B2380@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIPAUsInfoX_008B2380@@@_STL@@@2@@_STL@@QAE?AU01@H@Z

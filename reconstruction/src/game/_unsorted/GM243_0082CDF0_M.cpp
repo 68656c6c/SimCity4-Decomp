@@ -283,3 +283,4 @@ void cSC4MeshNetworkOccupant::AddVertices(bool flipU, bool flipV, tMeshVertexLis
 	}
 }
 #pragma code_seg()
+// @place 0082C140 ??$__uninitialized_copy@PAUcMeshVertex@@PAU1@@_STL@@YAPAUcMeshVertex@@PAU1@00ABU__false_type@0@@Z

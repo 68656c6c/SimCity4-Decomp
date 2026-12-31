@@ -1,14 +1,18 @@
 # COMDATs of src/game/cSC4MySimDispatch/SUB12271210_00435840_MU.cpp placed at their original addresses (tools/check.py)
+S ??A?$deque@UcRouteData_00435840@@V?$allocator@UcRouteData_00435840@@@_STL@@@_STL@@QAEAAUcRouteData_00435840@@I@Z .text$00432BA0
+S ?clear@?$deque@VcLocation_00435840@cSC4MySimDispatch_00435840@@V?$allocator@VcLocation_00435840@cSC4MySimDispatch_00435840@@@_STL@@@_STL@@QAEXXZ .text$00433870
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??0cS3DVector3@@QAE@XZ
 R ??9cLocation_00435840@cSC4MySimDispatch_00435840@@QBE_NABV01@@Z
 R ??4?$cRZAutoRefCount@VcISC4Occupant@@@@QAEAAV0@PAVcISC4Occupant@@@Z
 R ?AsPPVoid@?$cRZAutoRefCount@VcISC4Automaton@@@@QAEPAPAXXZ
 R ?getAutomaton@cSC4MySimDispatch_00435840@@AAE_NPAPAX@Z
+R ?_M_advance@?$_Deque_iterator_base@UcRouteData_00435840@@@_STL@@QAEXH@Z
 R ?_M_initialize_map@?$_Deque_base@UcRouteData_00435840@@V?$allocator@UcRouteData_00435840@@@_STL@@@_STL@@IAEXI@Z
 R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
 R ??1?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
-R ??A?$deque@UcRouteData_00435840@@V?$allocator@UcRouteData_00435840@@@_STL@@@_STL@@QAEAAUcRouteData_00435840@@I@Z
 R ??1?$deque@UcRouteData_00435840@@V?$allocator@UcRouteData_00435840@@@_STL@@@_STL@@QAE@XZ
 R ?_M_push_back_aux_v@?$deque@UcRouteData_00435840@@V?$allocator@UcRouteData_00435840@@@_STL@@@_STL@@IAEXABUcRouteData_00435840@@@Z
-R ?clear@?$deque@VcLocation_00435840@cSC4MySimDispatch_00435840@@V?$allocator@VcLocation_00435840@cSC4MySimDispatch_00435840@@@_STL@@@_STL@@QAEXXZ

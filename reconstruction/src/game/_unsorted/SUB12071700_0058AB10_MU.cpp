@@ -38,3 +38,4 @@ void G58_Mgr_0058AB10::Add(const char* name, const G58_D_0058AB10& d)
     vec[idx]->Set(d);
 }
 #pragma code_seg()
+// @place 00588260 ?_M_insert_overflow@?$vector@UG58_Ref_0058AB10@@V?$allocator@UG58_Ref_0058AB10@@@_STL@@@_STL@@IAEXPAUG58_Ref_0058AB10@@ABU3@ABU__false_type@2@I_N@Z

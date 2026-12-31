@@ -1,4 +1,10 @@
 # COMDATs of src/game/std/GM270_006A2840_M.cpp placed at their original addresses (tools/check.py)
+S ?_M_create_node@?$_Rb_tree@KU?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@U?$_Select1st@U?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@@2@ABU?$pair@$$CBKUEconomyLink_006A2840@@@2@@Z .text$006A2640
 S ?_M_insert@?$_Rb_tree@KU?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@U?$_Select1st@U?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKUEconomyLink_006A2840@@@2@0@Z .text$006A2840
 K ?_M_insert@?$_Rb_tree@KU?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@U?$_Select1st@U?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKUEconomyLink_006A2840@@@2@0@Z
-R ?_M_create_node@?$_Rb_tree@KU?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@U?$_Select1st@U?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBKUEconomyLink_006A2840@@@_STL@@@2@ABU?$pair@$$CBKUEconomyLink_006A2840@@@2@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?_Rebalance_for_erase@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z

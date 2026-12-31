@@ -26,3 +26,6 @@ struct L67_00805B30 {
 };
 template class std::vector<L67_00805B30>;
 // @place 00805B30 ?_M_fill_insert@?$vector@UL67_00805B30@@V?$allocator@UL67_00805B30@@@_STL@@@_STL@@QAEXPAUL67_00805B30@@IABU3@@Z
+// @place 00804930 ??$__copy_backward@PAUL67_00805B30@@PAU1@H@_STL@@YAPAUL67_00805B30@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+// @place 008042E0 ??$__uninitialized_copy@PAUL67_00805B30@@PAU1@@_STL@@YAPAUL67_00805B30@@PAU1@00ABU__false_type@0@@Z
+// @place 00804310 ??$uninitialized_fill_n@PAUL67_00805B30@@IU1@@_STL@@YAPAUL67_00805B30@@PAU1@IABU1@@Z

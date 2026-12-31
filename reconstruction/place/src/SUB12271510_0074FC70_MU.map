@@ -1,6 +1,9 @@
 # COMDATs of src/game/cSTETerrain/SUB12271510_0074FC70_MU.cpp placed at their original addresses (tools/check.py)
+S ??1?$pair@$$CBKUsBrushDescription_0074FC70@@@_STL@@QAE@XZ .text$0074DBF0
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
@@ -11,8 +14,8 @@ R ?erase@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEPAMPAM0@Z
 R ?_M_insert_overflow@?$vector@MV?$allocator@M@_STL@@@_STL@@IAEXPAMABMABU__true_type@2@I_N@Z
 R ?_M_fill_insert@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEXPAMIABM@Z
 R ?resize@?$cGameVector_0074FC70@M@@QAEXIABM@Z
+R ??$__destroy_aux@PAUsBrushComponent_0074FC70@@@_STL@@YAXPAUsBrushComponent_0074FC70@@0ABU__false_type@0@@Z
 R ??0sBrushDescription_0074FC70@@QAE@ABU0@@Z
 R ??1sBrushDescription_0074FC70@@QAE@XZ
-R ??1?$pair@$$CBKUsBrushDescription_0074FC70@@@_STL@@QAE@XZ
 R ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKUsBrushDescription_0074FC70@@@_STL@@U?$_Select1st@U?$pair@$$CBKUsBrushDescription_0074FC70@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUsBrushDescription_0074FC70@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKUsBrushDescription_0074FC70@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKUsBrushDescription_0074FC70@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBKUsBrushDescription_0074FC70@@@2@@Z
 R ?erase@?$_Rb_tree@KU?$pair@$$CBKUsBrushDescription_0074FC70@@@_STL@@U?$_Select1st@U?$pair@$$CBKUsBrushDescription_0074FC70@@@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUsBrushDescription_0074FC70@@@_STL@@@2@@_STL@@QAEIABK@Z

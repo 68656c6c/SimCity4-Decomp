@@ -59,3 +59,4 @@ cISC4VisualEffect *cSC4ModelRegEffects_005E8810::AddEffect(const cRZString &key,
 	return result;
 }
 #pragma code_seg()
+// @place 005E8250 ??0?$pair@$$CBVcRZString@@UsEffectEntry_005E8810@@@_STL@@QAE@ABVcRZString@@ABUsEffectEntry_005E8810@@@Z

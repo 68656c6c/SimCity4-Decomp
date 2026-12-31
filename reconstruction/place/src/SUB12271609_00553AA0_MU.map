@@ -1,4 +1,5 @@
 # COMDATs of src/game/cSC4TrafficAutomaton/SUB12271609_00553AA0_MU.cpp placed at their original addresses (tools/check.py)
-R ?begin@?$deque@UtLookaheadNode_00553AA0@@V?$allocator@UtLookaheadNode_00553AA0@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@UtLookaheadNode_00553AA0@@U?$_Nonconst_traits@UtLookaheadNode_00553AA0@@@_STL@@@2@XZ
-R ??E?$_Deque_iterator@UtLookaheadNode_00553AA0@@U?$_Nonconst_traits@UtLookaheadNode_00553AA0@@@_STL@@@_STL@@QAEAAU01@XZ
-R ?pop_front@?$deque@UtLookaheadNode_00553AA0@@V?$allocator@UtLookaheadNode_00553AA0@@@_STL@@@_STL@@QAEXXZ
+S ??E?$_Deque_iterator@UtLookaheadNode_00553AA0@@U?$_Nonconst_traits@UtLookaheadNode_00553AA0@@@_STL@@@_STL@@QAEAAU01@XZ .text$00504C40
+S ?pop_front@?$deque@UtLookaheadNode_00553AA0@@V?$allocator@UtLookaheadNode_00553AA0@@@_STL@@@_STL@@QAEXXZ .text$00553720
+S ?begin@?$deque@UtLookaheadNode_00553AA0@@V?$allocator@UtLookaheadNode_00553AA0@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@UtLookaheadNode_00553AA0@@U?$_Nonconst_traits@UtLookaheadNode_00553AA0@@@_STL@@@2@XZ .text$006C5FE0
+R ?__stl_delete@_STL@@YAXPAX@Z

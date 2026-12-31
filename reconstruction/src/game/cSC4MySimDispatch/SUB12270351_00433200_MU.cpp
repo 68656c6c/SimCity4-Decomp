@@ -43,3 +43,4 @@ bool cSC4MySimDispatch_00433200::StartPathLeg()
 }
 #pragma code_seg()
 #pragma code_seg()
+// @place 00431AF0 ?_M_advance@?$_Deque_iterator_base@USwitchPathSegment_00433200@@@_STL@@QAEXH@Z

@@ -179,3 +179,4 @@ void cSC4ConfigRuleManager_007D10B0::ApplyRules()
 	}
 }
 #pragma code_seg()
+// @place 007D07A0 ??$__destroy_aux@PAUtOption_007D10B0@@@_STL@@YAXPAUtOption_007D10B0@@0ABU__false_type@0@@Z

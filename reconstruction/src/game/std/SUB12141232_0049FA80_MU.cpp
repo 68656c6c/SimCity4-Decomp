@@ -12,3 +12,5 @@ C49_0049FA80::C49_0049FA80() : v0_0049FA80(0),v1_0049FA80(0),v2_0049FA80(0),v3(0
 {
 }
 #pragma code_seg()
+// @place 0049EB90 ?_M_initialize_map@?$_Deque_base@UP49_0049FA80@@V?$allocator@UP49_0049FA80@@@_STL@@@_STL@@IAEXI@Z
+// @place 0049EC50 ?_M_fill_initialize@?$deque@UP49_0049FA80@@V?$allocator@UP49_0049FA80@@@_STL@@@_STL@@IAEXABUP49_0049FA80@@@Z

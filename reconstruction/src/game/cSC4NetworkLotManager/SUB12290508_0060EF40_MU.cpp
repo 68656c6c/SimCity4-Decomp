@@ -139,3 +139,4 @@ void cSC4NetworkLotManager_0060EF40::UpdateGroup(int x, int z)
 	}
 }
 #pragma code_seg()
+// @place 0060D1B0 ?count@?$hash_set@GUcCellKeyHash_0060EF40@@U?$equal_to@G@_STL@@V?$allocator@G@3@@_STL@@QBEIABG@Z

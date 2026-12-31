@@ -552,3 +552,5 @@ void cSC4WatercraftManager_005736A0::DoAnimationTick(uint32_t tick, float elapse
 	cSC4AutomataManager_005736A0::DoAnimationTick(tick, elapsed);
 }
 #pragma code_seg()
+// @place 00570C50 ?clear@?$_List_base@UcFerryTrip_005736A0@@V?$allocator@UcFerryTrip_005736A0@@@_STL@@@_STL@@QAEXXZ
+// @place 00573230 ?erase@?$vector@UcFerryTripInfo_005736A0@@V?$allocator@UcFerryTripInfo_005736A0@@@_STL@@@_STL@@QAEPAUcFerryTripInfo_005736A0@@PAU3@@Z

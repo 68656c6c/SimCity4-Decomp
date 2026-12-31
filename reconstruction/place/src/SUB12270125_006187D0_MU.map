@@ -1,4 +1,5 @@
 # COMDATs of src/game/_unsorted/SUB12270125_006187D0_MU.cpp placed at their original addresses (tools/check.py)
+S ?push_back@?$vector@UcColorVertex_006187D0@@U?$cPoolAllocator_006187D0@UcColorVertex_006187D0@@@@@_STL@@QAEXABUcColorVertex_006187D0@@@Z .text$00615F80
 S ?ClipPolygonY_006187D0@cColorMeshClipper_006187D0@@QAEXPBGPBIH@Z .text$00618030
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?Interpolate_006187D0@@YA?AUcColorVertex_006187D0@@ABU1@0M@Z
@@ -8,5 +9,4 @@ R ?GetOutcode_006187D0@cColorMeshClipper_006187D0@@ABEHMMM@Z
 R ??$fill_n@PAGIG@_STL@@YAPAGPAGIABG@Z
 R ?_M_insert_overflow@?$vector@GU?$cPoolAllocator_006187D0@G@@@_STL@@IAEXPAGABGABU__true_type@2@I_N@Z
 R ?_M_insert_overflow@?$vector@UcColorVertex_006187D0@@U?$cPoolAllocator_006187D0@UcColorVertex_006187D0@@@@@_STL@@IAEXPAUcColorVertex_006187D0@@ABU3@ABU__false_type@2@I_N@Z
-R ?push_back@?$vector@UcColorVertex_006187D0@@U?$cPoolAllocator_006187D0@UcColorVertex_006187D0@@@@@_STL@@QAEXABUcColorVertex_006187D0@@@Z
 R ?ClipPolygonXZ_006187D0@cColorMeshClipper_006187D0@@QAEXPBGPBIH@Z

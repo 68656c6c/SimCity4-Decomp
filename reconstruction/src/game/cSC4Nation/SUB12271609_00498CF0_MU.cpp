@@ -302,3 +302,5 @@ void cSC4Nation_00498CF0::ResetTutorialCities()
 		window->CreateRegionScreen();
 }
 #pragma code_seg()
+// @place 00497360 ??$__find@U?$_List_iterator@VcRZString@@U?$_Nonconst_traits@VcRZString@@@_STL@@@_STL@@VcRZString@@@_STL@@YA?AU?$_List_iterator@VcRZString@@U?$_Nonconst_traits@VcRZString@@@_STL@@@0@U10@0ABVcRZString@@ABUinput_iterator_tag@0@@Z
+// @place 00498110 ?clear@?$_List_base@UtTutorialCity_00498CF0@@V?$allocator@UtTutorialCity_00498CF0@@@_STL@@@_STL@@QAEXXZ

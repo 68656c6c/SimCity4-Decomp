@@ -106,3 +106,4 @@ bool cSC4WinMapView_007A1390::UpdatePlacedModels()
 	return changed;
 }
 #pragma code_seg()
+// @place 0079FAD0 ?_M_erase@?$_Rb_tree@UcPlacedModel_007A1390@@U1@U?$_Identity@UcPlacedModel_007A1390@@@_STL@@U?$less@UcPlacedModel_007A1390@@@3@V?$allocator@UcPlacedModel_007A1390@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@UcPlacedModel_007A1390@@@2@@Z

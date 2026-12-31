@@ -8,4 +8,4 @@ struct S12_004477B0 { unsigned *a, *b, *c; S12_004477B0() {} S12_004477B0(const 
     ~S12_004477B0() { unsigned *p = a; Destroy_00446ce0(p, b, TD_004477B0()); if (p) RZSTLFree(p); } };
 template class std::vector<S12_004477B0 >;
 // @place 004477B0 ?_M_fill_insert@?$vector@US12_004477B0@@V?$allocator@US12_004477B0@@@_STL@@@_STL@@QAEXPAUS12_004477B0@@IABU3@@Z
-
+// @place 00447040 ??$__uninitialized_copy@PAUS12_004477B0@@PAU1@@_STL@@YAPAUS12_004477B0@@PAU1@00ABU__false_type@0@@Z

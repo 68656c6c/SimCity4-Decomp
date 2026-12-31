@@ -1,4 +1,5 @@
 # COMDATs of src/game/cSC4ResidentialSimulator/SUB12291120_006FF520_MU.cpp placed at their original addresses (tools/check.py)
+S ?allocate@?$ListAlloc_006FF520@U?$_List_node@PAVcISC4Occupant_006FF520@@@_STL@@@@QAEPAU?$_List_node@PAVcISC4Occupant_006FF520@@@_STL@@IPBX@Z .text$00413DD0
 S ?history@?DG@??DoDailySimulation@cSC4ResidentialSimulator_006FF520@@QAE_NH@Z@4UcSliceHistory_006FF520@@A .bss$00B4AF98
 S ?history@?DA@??DoDailySimulation@cSC4ResidentialSimulator_006FF520@@QAE_NH@Z@4UcSliceHistory_006FF520@@A .bss$00B4AFA0
 S ?history@?CH@??DoDailySimulation@cSC4ResidentialSimulator_006FF520@@QAE_NH@Z@4UcSliceHistory_006FF520@@A .bss$00B4AFA8
@@ -17,7 +18,6 @@ R ??1?$allocator@D@_STL@@QAE@XZ
 R ??_7cIGZString@@6B@
 R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
 R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
-R ?allocate@?$ListAlloc_006FF520@U?$_List_node@PAVcISC4Occupant_006FF520@@@_STL@@@@QAEPAU?$_List_node@PAVcISC4Occupant_006FF520@@@_STL@@IPBX@Z
 R ?clear@?$_List_base@PAVcISC4Occupant_006FF520@@V?$ListAlloc_006FF520@PAVcISC4Occupant_006FF520@@@@@_STL@@QAEXXZ
 R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
 R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ

@@ -1,6 +1,10 @@
 # COMDATs of src/game/_unsorted/SUB12270351_005A9150_MU.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert_overflow@?$vector@UtTriangle_005A9150@@V?$allocator@UtTriangle_005A9150@@@_STL@@@_STL@@IAEXPAUtTriangle_005A9150@@ABU3@ABU__false_type@2@I_N@Z .text$005A8D90
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??0cS3DVector3@@QAE@XZ
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
-R ?_M_insert_overflow@?$vector@UtTriangle_005A9150@@V?$allocator@UtTriangle_005A9150@@@_STL@@@_STL@@IAEXPAUtTriangle_005A9150@@ABU3@ABU__false_type@2@I_N@Z
+R ??$__uninitialized_copy@PAUtTriangle_005A9150@@PAU1@@_STL@@YAPAUtTriangle_005A9150@@PAU1@00ABU__false_type@0@@Z
 R __real@4f800000
 R __real@3f000000
 R __real@3ff0000000000000

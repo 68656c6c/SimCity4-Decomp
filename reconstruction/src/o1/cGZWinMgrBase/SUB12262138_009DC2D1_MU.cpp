@@ -350,3 +350,4 @@ void cGZWinMgrBase_009DC2D1::ProcessPostedMessages()
 	}
 }
 #pragma code_seg()
+// @place 009DBC2D ??E?$_Ht_iterator@PAVcIGZWin@@U?$_Const_traits@PAVcIGZWin@@@_STL@@PAV1@UcWinPtrHash_009DC2D1@@U?$_Identity@PAVcIGZWin@@@3@U?$equal_to@PAVcIGZWin@@@3@V?$allocator@PAVcIGZWin@@@3@@_STL@@QAEAAU01@XZ

@@ -40,3 +40,4 @@ cSC4Path_00540960 *cSC4PathInfo_00540960::AddPath(unsigned long key)
 	return path;
 }
 #pragma code_seg()
+// @place 0050BCB0 ??0?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@QAE@ABV01@@Z

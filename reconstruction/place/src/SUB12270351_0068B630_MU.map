@@ -1,9 +1,13 @@
 # COMDATs of src/game/cSC4AirportDeveloper/SUB12270351_0068B630_MU.cpp placed at their original addresses (tools/check.py)
+S ??_E?$list@PAUcPortLot_0068B630@@V?$allocator@PAUcPortLot_0068B630@@@_STL@@@_STL@@QAEPAXI@Z .text$0068B570
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ??_I@YGXPAXIHP6EX0@Z@Z
+R ??1?$_List_base@PAUcPortLot_0068B630@@V?$allocator@PAUcPortLot_0068B630@@@_STL@@@_STL@@QAE@XZ
 R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
-R ??_E?$list@PAUcPortLot_0068B630@@V?$allocator@PAUcPortLot_0068B630@@@_STL@@@_STL@@QAEPAXI@Z
+R ?erase@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEPAHPAH0@Z
 R ??_F?$list@PAUcPortLot_0068B630@@V?$allocator@PAUcPortLot_0068B630@@@_STL@@@_STL@@QAEXXZ
 R __real@4f800000
 R __real@00000000

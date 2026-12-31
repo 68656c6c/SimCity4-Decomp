@@ -305,3 +305,4 @@ bool g868e_Tool_00644FD0::OnMouseMove(int x, int y, unsigned int modifiers)
     return true;
 }
 #pragma code_seg()
+// @place 00645180 ??$__find@PAUsGridCell_00645F50@@U1@@_STL@@YAPAUsGridCell_00645F50@@PAU1@0ABU1@ABUrandom_access_iterator_tag@0@@Z

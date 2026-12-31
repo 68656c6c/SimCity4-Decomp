@@ -361,3 +361,4 @@ bool cSC4WinMapView_007A1A00::UpdateHighlights()
 	return RefreshHighlights_007A1A00();
 }
 #pragma code_seg()
+// @place 007A0AE0 ?insert@?$multiset@UHighlight_007A1A00@@U?$less@UHighlight_007A1A00@@@_STL@@V?$allocator@UHighlight_007A1A00@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@UHighlight_007A1A00@@U?$_Const_traits@UHighlight_007A1A00@@@_STL@@@2@ABUHighlight_007A1A00@@@Z

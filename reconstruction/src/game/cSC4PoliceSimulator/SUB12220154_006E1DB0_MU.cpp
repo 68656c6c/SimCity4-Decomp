@@ -124,3 +124,4 @@ void PoliceMessageTarget_006E1DB0::DoOccupantInserted(cISC4Occupant_006E1DB0 *oc
     }
 }
 #pragma code_seg()
+// @place 00467B50 ?push_back@?$list@PAVcISC4Occupant_006E1DB0@@U?$ServiceAllocator_006E1DB0@PAVcISC4Occupant_006E1DB0@@@@@_STL@@QAEXABQAVcISC4Occupant_006E1DB0@@@Z

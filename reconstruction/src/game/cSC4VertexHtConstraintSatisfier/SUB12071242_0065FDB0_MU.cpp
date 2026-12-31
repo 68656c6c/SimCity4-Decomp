@@ -33,3 +33,4 @@ void A16Sat_0065FDB0::InsertEquality(int a, int b)
     }
 }
 #pragma code_seg()
+// @place 0065EAA0 ??_G?$set@HULess_0065FDB0_0065FDB0@@V?$allocator@H@_STL@@@_STL@@QAEPAXI@Z

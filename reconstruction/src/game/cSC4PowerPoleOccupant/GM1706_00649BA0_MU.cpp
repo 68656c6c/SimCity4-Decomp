@@ -303,3 +303,4 @@ void cSC4PowerPoleOccupant::ConnectTo(cSC4PowerPoleOccupant *other, const tWireM
 	mConnections.push_back(connection);
 }
 #pragma code_seg()
+// @place 0064E0E0 ?_M_insert_overflow@?$vector@UtPoleConnection_0064D510@@V?$allocator@UtPoleConnection_0064D510@@@_STL@@@_STL@@IAEXPAUtPoleConnection_0064D510@@ABU3@ABU__false_type@2@I_N@Z

@@ -251,3 +251,4 @@ uint32_t cSC4DispatchVehicleView_0046F240::TrackOccupant(cISC4Occupant_0046F240 
 	return 0;
 }
 #pragma code_seg()
+// @place 0046F050 ?_M_insert@?$_Rb_tree@EU?$pair@$$CBEUcDispatchMarker_0046F240@@@_STL@@U?$_Select1st@U?$pair@$$CBEUcDispatchMarker_0046F240@@@_STL@@@2@U?$less@E@2@V?$allocator@U?$pair@$$CBEUcDispatchMarker_0046F240@@@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBEUcDispatchMarker_0046F240@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBEUcDispatchMarker_0046F240@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBEUcDispatchMarker_0046F240@@@2@0@Z

@@ -81,3 +81,4 @@ void cHTMLDocument_009059FC::RegisterItem(cHTMLElement_009059FC *item, const cRZ
 	}
 }
 #pragma code_seg()
+// @place 008FF76C ??1?$pair@$$CBVcRZString@@UNamedItems_009059FC@@@_STL@@QAE@XZ

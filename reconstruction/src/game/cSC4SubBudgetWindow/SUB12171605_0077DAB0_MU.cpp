@@ -1239,3 +1239,5 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 		w->GetChildWindowFromIDRecursive(0x454)->SetFlag(1, false);
 }
 #pragma code_seg()
+// @place 0077D7E0 ?_M_insert_overflow@?$vector@UBudgetItem@@V?$allocator@UBudgetItem@@@_STL@@@_STL@@IAEXPAUBudgetItem@@ABU3@ABU__false_type@2@I_N@Z
+// @place 0077E5A0 ?push_back@?$vector@UBudgetRow@@V?$allocator@UBudgetRow@@@_STL@@@_STL@@QAEXABUBudgetRow@@@Z

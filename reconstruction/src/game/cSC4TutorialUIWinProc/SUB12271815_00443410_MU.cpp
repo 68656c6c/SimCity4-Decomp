@@ -97,3 +97,5 @@ void cSC4TutorialUIWinProc_00443410::DoSpecialDocumentProcessing(cRZString &doc)
 	}
 }
 #pragma code_seg()
+// @place 00442E90 ?resize@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXID@Z
+// @place 004425C0 ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@II@Z

@@ -110,3 +110,4 @@ void cSC4TutorialUIWinProc_00443180::ShowUIHintsForUsers()
 	}
 }
 #pragma code_seg()
+// @place 00426A60 ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKI@_STL@@U?$_Select1st@U?$pair@$$CBKI@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKI@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKI@_STL@@@2@@Z

@@ -238,3 +238,5 @@ bool cSC4LotConfiguration_00479F70::Load(const cGZPersistResourceKey &key, bool 
 	return result;
 }
 #pragma code_seg()
+// @place 00479670 ??0?$vector@UcSC4LotConfigurationObject_00479F70@@V?$allocator@UcSC4LotConfigurationObject_00479F70@@@_STL@@@_STL@@QAE@ABV01@@Z
+// @place 00479910 ?_M_insert_overflow@?$vector@UcSC4LotConfigurationObject_00479F70@@V?$allocator@UcSC4LotConfigurationObject_00479F70@@@_STL@@@_STL@@IAEXPAUcSC4LotConfigurationObject_00479F70@@ABU3@ABU__false_type@2@I_N@Z

@@ -5,3 +5,4 @@ struct Cmp { bool operator()(const P &a, const P &b) const { return a.f < b.f; }
 #pragma code_seg(".text$005906C0")
 template void std::__introsort_loop<P *, P, int, Cmp>(P *, P *, P *, int, Cmp);
 #pragma code_seg()
+// @place 0058F9D0 ??$__partial_sort@PAUP@@U1@UCmp@@@_STL@@YAXPAUP@@000UCmp@@@Z

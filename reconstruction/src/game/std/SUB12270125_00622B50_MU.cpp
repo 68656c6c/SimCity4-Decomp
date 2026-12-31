@@ -180,3 +180,7 @@ void __stdcall ExpandTileRules_00622B50(TileRuleMap_00622B50 *expanded, const Ti
 	}
 }
 #pragma code_seg()
+// @place 00622460 ?_M_insert@?$_Rb_tree@IU?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBIUcSC4TileRule_00622B50@@@2@0@Z
+// @place 00622190 ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@@Z
+// @place 00622540 ??$insert_equal@U?$_Rb_tree_iterator@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@@_STL@@@?$_Rb_tree@IU?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUcSC4TileRule_00622B50@@@_STL@@@2@@1@0@Z
+// @place 00621700 ??0?$vector@UsNetworkTile_00622B50@@V?$allocator@UsNetworkTile_00622B50@@@_STL@@@_STL@@QAE@ABV01@@Z

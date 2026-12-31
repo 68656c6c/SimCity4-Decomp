@@ -128,3 +128,5 @@ void Maker7b_00492530::Unload()
         m10->Update();
 }
 #pragma code_seg()
+// @place 00413FE0 ??1?$_List_base@PAUOcc7b_00492530@@V?$GzAlloc_00492530@PAUOcc7b_00492530@@@@@_STL@@QAE@XZ
+// @place 00413E60 ?clear@?$_List_base@PAUOcc7b_00492530@@V?$GzAlloc_00492530@PAUOcc7b_00492530@@@@@_STL@@QAEXXZ

@@ -5,3 +5,4 @@ struct Wt267_0073E7E0 { int a,b,c,d,e,f,g,h; char i;
  Wt267_0073E7E0(const Wt267_0073E7E0& o) { a=o.a; b=o.b; c=o.c; d=o.d; e=o.e; f=o.f; g=o.g; h=o.h; i=o.i; } };
 template class std::vector<Wt267_0073E7E0>;
 // @place 0073E7E0 ?_M_fill_insert@?$vector@UWt267_0073E7E0@@V?$allocator@UWt267_0073E7E0@@@_STL@@@_STL@@QAEXPAUWt267_0073E7E0@@IABU3@@Z
+// @place 0073DDC0 ?_M_insert_overflow@?$vector@UWt267_0073E7E0@@V?$allocator@UWt267_0073E7E0@@@_STL@@@_STL@@IAEXPAUWt267_0073E7E0@@ABU3@ABU__false_type@2@I_N@Z

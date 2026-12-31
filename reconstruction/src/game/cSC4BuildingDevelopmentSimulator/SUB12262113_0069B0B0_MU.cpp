@@ -220,3 +220,4 @@ void cSC4BuildingDevelopmentSimulator_0069B0B0::Develop()
 	}
 }
 #pragma code_seg()
+// @place 006989D0 ??0?$_Rb_tree@IU?$pair@$$CBIPAUcSC4DevelopItem_0069B0B0@@@_STL@@U?$_Select1st@U?$pair@$$CBIPAUcSC4DevelopItem_0069B0B0@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIPAUcSC4DevelopItem_0069B0B0@@@_STL@@@2@@_STL@@QAE@ABV01@@Z

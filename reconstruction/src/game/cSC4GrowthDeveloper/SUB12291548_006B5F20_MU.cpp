@@ -1000,3 +1000,4 @@ void cSC4GrowthDeveloper_006B5F20::DoIdle(int milliseconds)
 	}
 }
 #pragma code_seg()
+// @place 00626130 ?clear@?$vector@UcGrowthCell_006B5F20@@V?$allocator@UcGrowthCell_006B5F20@@@_STL@@@_STL@@QAEXXZ

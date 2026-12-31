@@ -1,3 +1,8 @@
 # COMDATs of src/game/std/SUB12270125_0075B010_MU.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert_overflow@?$vector@UcCellRow_0075B010@@V?$allocator@UcCellRow_0075B010@@@_STL@@@_STL@@IAEXPAUcCellRow_0075B010@@ABU3@ABU__false_type@2@I_N@Z .text$0075AD10
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cCellRow_0075B010@@QAE@ABU0@@Z
-R ?_M_insert_overflow@?$vector@UcCellRow_0075B010@@V?$allocator@UcCellRow_0075B010@@@_STL@@@_STL@@IAEXPAUcCellRow_0075B010@@ABU3@ABU__false_type@2@I_N@Z
+R ??$__uninitialized_copy@PAUcCellRow_0075B010@@PAU1@@_STL@@YAPAUcCellRow_0075B010@@PAU1@00ABU__false_type@0@@Z
+R ??$__uninitialized_fill_n@PAUcCellRow_0075B010@@IU1@@_STL@@YAPAUcCellRow_0075B010@@PAU1@IABU1@ABU__false_type@0@@Z
+R ??$__destroy_aux@PAUcCellRow_0075B010@@@_STL@@YAXPAUcCellRow_0075B010@@0ABU__false_type@0@@Z

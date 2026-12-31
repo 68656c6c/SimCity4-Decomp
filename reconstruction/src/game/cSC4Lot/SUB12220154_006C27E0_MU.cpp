@@ -291,3 +291,4 @@ void cSC4Lot_006C27E0::UpdateTrafficVolume()
     }
 }
 #pragma code_seg()
+// @place 006C0FF0 ?clear@?$_List_base@UTrip_006C27E0@@V?$allocator@UTrip_006C27E0@@@_STL@@@_STL@@QAEXXZ

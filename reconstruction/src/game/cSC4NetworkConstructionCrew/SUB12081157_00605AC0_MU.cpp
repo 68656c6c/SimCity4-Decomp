@@ -203,3 +203,4 @@ int cSC4NetworkConstructionCrew::CreateCrewsForSegment(int first, int last, tOcc
     return last + 1;
 }
 #pragma code_seg()
+// @place 00606AE0 ??$__destroy_aux@PAUtCrew@@@_STL@@YAXPAUtCrew@@0ABU__false_type@0@@Z

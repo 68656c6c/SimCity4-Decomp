@@ -44,3 +44,4 @@ bool cRZNameLookup_0081E020::AddNameToCache(cRZString *name, uint32_t address, u
 	return true;
 }
 #pragma code_seg()
+// @place 0081DBC0 ??0?$pair@$$CBVcRZString@@UCachedAddress_0081E020@@@_STL@@QAE@ABVcRZString@@ABUCachedAddress_0081E020@@@Z

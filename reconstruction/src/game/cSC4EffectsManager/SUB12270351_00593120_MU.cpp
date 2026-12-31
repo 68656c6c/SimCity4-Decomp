@@ -296,3 +296,4 @@ bool cSC4EffectsManager_00593120::Draw(SC4DrawContext_00593120 *context)
 	return true;
 }
 #pragma code_seg()
+// @place 0058F980 ??$__insertion_sort@PAUtDepthEntry_00593120@@UtDepthLess_00593120@@@_STL@@YAXPAUtDepthEntry_00593120@@0UtDepthLess_00593120@@@Z

@@ -11,3 +11,4 @@ void Own683_00683770::Remove(const E683_00683770& e)
         v.erase(it);
 }
 #pragma code_seg()
+// @place 006834D0 ??$__find@PAUE683_00683770@@U1@@_STL@@YAPAUE683_00683770@@PAU1@0ABU1@ABUrandom_access_iterator_tag@0@@Z

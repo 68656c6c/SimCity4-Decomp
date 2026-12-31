@@ -184,3 +184,4 @@ bool cSC4WinAdviceList_00793400::DoMessage(cGZMessage *message)
 	}
 }
 #pragma code_seg()
+// @place 00793280 ??$advance@U?$_List_iterator@UcListEntry_00793400@@U?$_Nonconst_traits@UcListEntry_00793400@@@_STL@@@_STL@@H@_STL@@YAXAAU?$_List_iterator@UcListEntry_00793400@@U?$_Nonconst_traits@UcListEntry_00793400@@@_STL@@@0@H@Z

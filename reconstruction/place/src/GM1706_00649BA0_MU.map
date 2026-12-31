@@ -1,4 +1,5 @@
 # COMDATs of src/game/cSC4PowerPoleOccupant/GM1706_00649BA0_MU.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert_overflow@?$vector@UtPoleConnection_0064D510@@V?$allocator@UtPoleConnection_0064D510@@@_STL@@@_STL@@IAEXPAUtPoleConnection_0064D510@@ABU3@ABU__false_type@2@I_N@Z .text$0064E0E0
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cS3DVector3@@QAE@XZ
@@ -10,11 +11,19 @@ R __real@3f000000
 R __real@3c23d70a
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ??$__copy@PAUcS3DVector3@@PAU1@H@_STL@@YAPAUcS3DVector3@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__uninitialized_copy@PBUcS3DVector3@@PAU1@@_STL@@YAPAUcS3DVector3@@PBU1@0PAU1@ABU__false_type@0@@Z
 R ??$__copy_backward@PAUcS3DVector3@@PAU1@H@_STL@@YAPAUcS3DVector3@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$_M_allocate_and_copy@PBUcS3DVector3@@@?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@IAEPAUcS3DVector3@@IPBU2@0@Z
+R ??$__copy@PBUcS3DVector3@@PAU1@H@_STL@@YAPAUcS3DVector3@@PBU1@0PAU1@ABUrandom_access_iterator_tag@0@PAH@Z
 R ??0?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@QAE@ABV01@@Z
+R ??$__uninitialized_copy@PAV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@0@PAV10@00ABU__false_type@0@@Z
+R ??4?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 R ?_M_insert_overflow@?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@IAEXPAUcS3DVector3@@ABU3@ABU__false_type@2@I_N@Z
+R ??$__copy@PAV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
 R ?_M_fill_insert@?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@QAEXPAUcS3DVector3@@IABU3@@Z
 R ?erase@?$vector@V?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@V?$allocator@V?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@2@PAV32@0@Z
+R ?_M_clear@?$vector@V?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@V?$allocator@V?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@@2@@_STL@@IAEXXZ
 R ??0tPoleConnection_0064D510@@QAE@ABU0@@Z
 R ?_M_insert_overflow@?$vector@V?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@V?$allocator@V?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@@2@@_STL@@IAEXPAV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@2@ABV32@ABU__false_type@2@I_N@Z
-R ?_M_insert_overflow@?$vector@UtPoleConnection_0064D510@@V?$allocator@UtPoleConnection_0064D510@@@_STL@@@_STL@@IAEXPAUtPoleConnection_0064D510@@ABU3@ABU__false_type@2@I_N@Z
+R ??$__uninitialized_copy@PAUtPoleConnection_0064D510@@PAU1@@_STL@@YAPAUtPoleConnection_0064D510@@PAU1@00ABU__false_type@0@@Z
+R ??$__destroy_aux@PAUtPoleConnection_0064D510@@@_STL@@YAXPAUtPoleConnection_0064D510@@0ABU__false_type@0@@Z

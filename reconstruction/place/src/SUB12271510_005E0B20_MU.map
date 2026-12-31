@@ -1,7 +1,11 @@
 # COMDATs of src/game/cSC4LotBaseTextureOccupant/SUB12271510_005E0B20_MU.cpp placed at their original addresses (tools/check.py)
+S ??$?0PBULotBaseTextureSpecification_005E0B20@@@?$vector@ULotBaseTextureSpecification_005E0B20@@V?$allocator@ULotBaseTextureSpecification_005E0B20@@@_STL@@@_STL@@QAE@PBULotBaseTextureSpecification_005E0B20@@0@Z .text$005E0550
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??Y?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QAEAAU01@H@Z
+R ??$fill@PAIH@_STL@@YAXPAI0ABH@Z
 R ??$__copy@PAULotBaseTextureSpecification_005E0B20@@PAU1@H@_STL@@YAPAULotBaseTextureSpecification_005E0B20@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??$__uninitialized_copy@PBULotBaseTextureSpecification_005E0B20@@PAU1@@_STL@@YAPAULotBaseTextureSpecification_005E0B20@@PBU1@0PAU1@ABU__false_type@0@@Z
 R ??H?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QBE?AU01@H@Z
 R ??A?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAE?AU_Bit_reference@1@I@Z
 R ?_M_initialize@?$vector@_NV?$allocator@_N@_STL@@@_STL@@IAEXI@Z
-R ??$?0PBULotBaseTextureSpecification_005E0B20@@@?$vector@ULotBaseTextureSpecification_005E0B20@@V?$allocator@ULotBaseTextureSpecification_005E0B20@@@_STL@@@_STL@@QAE@PBULotBaseTextureSpecification_005E0B20@@0@Z

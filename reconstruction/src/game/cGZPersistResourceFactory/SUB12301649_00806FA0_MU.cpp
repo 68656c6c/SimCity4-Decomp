@@ -693,3 +693,5 @@ bool cS3DResModelFactory_00806FA0::SerialRead(cIGZPersistResource_00806FA0 *reso
 	return false;
 }
 #pragma code_seg()
+// @place 00804600 ??0?$vector@UsRegistrationPoint_00806FA0@@V?$allocator@UsRegistrationPoint_00806FA0@@@_STL@@@_STL@@QAE@ABV01@@Z
+// @place 008048D0 ??$__copy@PAV?$tSharedRef_00806FA0@UcS3DMaterial_00806FA0@@@@PAV1@H@_STL@@YAPAV?$tSharedRef_00806FA0@UcS3DMaterial_00806FA0@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z

@@ -1,4 +1,5 @@
 # COMDATs of src/game/_unsorted/GM1719_00814F60_MU.cpp placed at their original addresses (tools/check.py)
+S ?clear@?$_List_base@UToken@@V?$allocator@UToken@@@_STL@@@_STL@@QAEXXZ .text$00812970
 S ??_C@_09KACPEDIO@STOR?5?$CFs?$AN?6?$AA@ .rdata$00ABF664
 S ??_C@_0BJ@FJLKMNPA@PORT?5?$CFd?0?$CFd?0?$CFd?0?$CFd?0?$CFd?0?$CFd?$AN?6?$AA@ .rdata$00ABF670
 S ??_C@_08NFILCCME@TYPE?5I?$AN?6?$AA@ .rdata$00ABF68C
@@ -67,7 +68,6 @@ R ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD
 R ??Y?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z
 R ??Y?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD@Z
 R ?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBDI@Z
-R ?clear@?$_List_base@UToken@@V?$allocator@UToken@@@_STL@@@_STL@@QAEXXZ
 R ??4cRZString@@QAEAAV0@ABV0@@Z
 N ?Write@cRZFile@@UAE_NPBXI@Z ?Write@cRZFile@@UAE_NPBXI@Z$F
 N ?Close@cRZFile@@UAE_NXZ ?Close@cRZFile@@UAE_NXZ$F

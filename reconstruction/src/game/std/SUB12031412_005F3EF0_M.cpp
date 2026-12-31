@@ -15,3 +15,4 @@ struct Y_005F3EF0 {
 typedef std::vector<Y_005F3EF0> S12_005F3EF0;
 template class std::vector<S12_005F3EF0 >;
 // @place 005F3EF0 ?_M_fill_insert@?$vector@V?$vector@UY_005F3EF0@@V?$allocator@UY_005F3EF0@@@_STL@@@_STL@@V?$allocator@V?$vector@UY_005F3EF0@@V?$allocator@UY_005F3EF0@@@_STL@@@_STL@@@2@@_STL@@QAEXPAV?$vector@UY_005F3EF0@@V?$allocator@UY_005F3EF0@@@_STL@@@2@IABV32@@Z
+// @place 005F3DB0 ?_M_insert_overflow@?$vector@V?$vector@UY_005F3EF0@@V?$allocator@UY_005F3EF0@@@_STL@@@_STL@@V?$allocator@V?$vector@UY_005F3EF0@@V?$allocator@UY_005F3EF0@@@_STL@@@_STL@@@2@@_STL@@IAEXPAV?$vector@UY_005F3EF0@@V?$allocator@UY_005F3EF0@@@_STL@@@2@ABV32@ABU__false_type@2@I_N@Z

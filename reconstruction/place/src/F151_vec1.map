@@ -1,4 +1,5 @@
 # COMDATs of src/o1/std/F151_vec1.cpp placed at their original addresses (tools/check.py)
+S ??$fill@PAUf151W36_0@@U1@@_STL@@YAXPAUf151W36_0@@0ABU1@@Z .text$00896BF6
 S ?_M_insert_overflow@?$vector@Uf151W4_0@@U?$f151Al@Uf151W4_0@@@@@_STL@@IAEXPAUf151W4_0@@ABU3@ABU__true_type@2@I_N@Z .text$00897D22
 K ?_M_insert_overflow@?$vector@Uf151W4_0@@U?$f151Al@Uf151W4_0@@@@@_STL@@IAEXPAUf151W4_0@@ABU3@ABU__true_type@2@I_N@Z
 S ?_M_fill_insert@?$vector@Uf151W36_0@@U?$f151Al@Uf151W36_0@@@@@_STL@@QAEXPAUf151W36_0@@IABU3@@Z .text$0089874D
@@ -31,6 +32,7 @@ S ??0?$_Vector_base@Uf151W4_0@@U?$f151Al@Uf151W4_0@@@@@_STL@@QAE@IABU?$f151Al@Uf
 K ??0?$_Vector_base@Uf151W4_0@@U?$f151Al@Uf151W4_0@@@@@_STL@@QAE@IABU?$f151Al@Uf151W4_0@@@@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$__uninitialized_fill_n@PAUf151W4_0@@IU1@@_STL@@YAPAUf151W4_0@@PAU1@IABU1@ABU__false_type@0@@Z
 R ??$fill_n@PAUf151W4_0@@IU1@@_STL@@YAPAUf151W4_0@@PAU1@IABU1@@Z
 R ??$__uninitialized_fill_n@PAUf151W4_1@@IU1@@_STL@@YAPAUf151W4_1@@PAU1@IABU1@ABU__false_type@0@@Z
@@ -44,7 +46,6 @@ R ??$__uninitialized_fill_n@PAUf151W16_0@@IU1@@_STL@@YAPAUf151W16_0@@PAU1@IABU1@
 R ??$uninitialized_fill_n@PAUf151W28_0@@IU1@@_STL@@YAPAUf151W28_0@@PAU1@IABU1@@Z
 R ??$uninitialized_fill_n@PAUf151W36_0@@IU1@@_STL@@YAPAUf151W36_0@@PAU1@IABU1@@Z
 R ??$fill@PAUf151W28_0@@U1@@_STL@@YAXPAUf151W28_0@@0ABU1@@Z
-R ??$fill@PAUf151W36_0@@U1@@_STL@@YAXPAUf151W36_0@@0ABU1@@Z
 R ??$__copy_backward@PAUf151W4_0@@PAU1@H@_STL@@YAPAUf151W4_0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 R ??$__uninitialized_copy@PAUf151W4_0@@PAU1@@_STL@@YAPAUf151W4_0@@PAU1@00ABU__false_type@0@@Z
 R ??$__uninitialized_copy@PAUf151W8_0@@PAU1@@_STL@@YAPAUf151W8_0@@PAU1@00ABU__false_type@0@@Z

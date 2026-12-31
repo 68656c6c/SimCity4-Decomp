@@ -251,3 +251,4 @@ void cSC4TrafficSimulator_0071E2F0::DoLotDeactivated(cISC4Lot *lot)
 			connectionMap[x + 1][z + 1] = 0;
 }
 #pragma code_seg()
+// @place 00714660 ?clear@?$_List_base@UcRoutePath_0071E2F0@@V?$allocator@UcRoutePath_0071E2F0@@@_STL@@@_STL@@QAEXXZ

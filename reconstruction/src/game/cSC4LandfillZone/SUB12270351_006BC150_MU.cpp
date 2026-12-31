@@ -177,3 +177,4 @@ void cSC4LandfillZone_006BC150::AddRegionToZone(cSC4CellRegion_006BC150 *region)
 	mChanged = true;
 }
 #pragma code_seg()
+// @place 006BA220 ??$__copy@PAVcGarbageHeap_006BC150@@PAV1@H@_STL@@YAPAVcGarbageHeap_006BC150@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z

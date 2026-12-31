@@ -247,3 +247,4 @@ bool DoNeighborConnectionQueryDialog_004CC6E0(cISC4Occupant *occupant)
 	return false;
 }
 #pragma code_seg()
+// @place 00411D50 ?size@?$list@UtQueryContext_004CC6E0@@V?$allocator@UtQueryContext_004CC6E0@@@_STL@@@_STL@@QBEIXZ

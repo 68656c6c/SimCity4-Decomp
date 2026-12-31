@@ -154,3 +154,4 @@ void Adv2_00421AB0::update_neighbor_deal_variables()
     flags &= ~4u;
 }
 #pragma code_seg()
+// @place 00421760 ??1?$_List_base@U?$AR_00421AB0_00421AB0@UDeal_00421AB0_00421AB0@@@@V?$A_00421AB0_00421AB0@U?$AR_00421AB0_00421AB0@UDeal_00421AB0_00421AB0@@@@$1?DAT_00b20d58_00421AB0_00421AB0@@3PAUMem_00421AB0_00421AB0@@A@@@_STL@@QAE@XZ

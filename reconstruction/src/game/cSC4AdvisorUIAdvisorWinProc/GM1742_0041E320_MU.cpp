@@ -57,3 +57,4 @@ void K41E_T_0041E320::Init()
     Setup_0041E320();
 }
 #pragma code_seg()
+// @place 0041D7F0 ?_M_erase@?$_Rb_tree@PAUIWin41_0041E320@@PAU1@U?$_Identity@PAUIWin41_0041E320@@@_STL@@U?$less@PAUIWin41_0041E320@@@3@V?$allocator@PAUIWin41_0041E320@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@PAUIWin41_0041E320@@@2@@Z

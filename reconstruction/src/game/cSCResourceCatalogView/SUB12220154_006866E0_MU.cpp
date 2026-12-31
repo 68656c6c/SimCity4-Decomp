@@ -163,3 +163,4 @@ void RegisterTypesFromIni_006866E0(const cRZString &key, const cRZString &value,
 	}
 }
 #pragma code_seg()
+// @place 006865B0 ?_M_insert_overflow@?$vector@UtResourceViewType_006866E0@@V?$allocator@UtResourceViewType_006866E0@@@_STL@@@_STL@@IAEXPAUtResourceViewType_006866E0@@ABU3@ABU__false_type@2@I_N@Z

@@ -1,4 +1,7 @@
 # COMDATs of src/game/cSC4TrafficSimulator/SUB12301705_00720430_MU.cpp placed at their original addresses (tools/check.py)
+S ?_M_insert@?$_Rb_tree@IU?$pair@$$CBIUtCellXZ_00720430@@@_STL@@U?$_Select1st@U?$pair@$$CBIUtCellXZ_00720430@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUtCellXZ_00720430@@@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIUtCellXZ_00720430@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUtCellXZ_00720430@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBIUtCellXZ_00720430@@@2@0@Z .text$00710EC0
+S ??$__copy@PAUtSubnetwork_00720430@@PAU1@H@_STL@@YAPAUtSubnetwork_00720430@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z .text$00714000
+S ??$__destroy_aux@PAUtSubnetwork_00720430@@@_STL@@YAXPAUtSubnetwork_00720430@@0ABU__false_type@0@@Z .text$00716A70
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ?Contains@cRZRect@@QBE_NHH@Z
@@ -8,9 +11,7 @@ R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIUtCellXZ_00720430@@@_STL@@U?$_Select1st@U?$
 R ?clear@?$_List_base@PAUcISC4Occupant_00720430@@V?$OccupantListAlloc_00720430@PAUcISC4Occupant_00720430@@@@@_STL@@QAEXXZ
 R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
 R ?begin@?$hashtable@U?$pair@$$CBIUtTransitSwitch_00720430@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUtTransitSwitch_00720430@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUtTransitSwitch_00720430@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBIUtTransitSwitch_00720430@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUtTransitSwitch_00720430@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUtTransitSwitch_00720430@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUtTransitSwitch_00720430@@@_STL@@@2@@2@XZ
-R ?_M_insert@?$_Rb_tree@IU?$pair@$$CBIUtCellXZ_00720430@@@_STL@@U?$_Select1st@U?$pair@$$CBIUtCellXZ_00720430@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUtCellXZ_00720430@@@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIUtCellXZ_00720430@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUtCellXZ_00720430@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBIUtCellXZ_00720430@@@2@0@Z
-R ??$__destroy_aux@PAUtSubnetwork_00720430@@@_STL@@YAXPAUtSubnetwork_00720430@@0ABU__false_type@0@@Z
-R ??$__copy@PAUtSubnetwork_00720430@@PAU1@H@_STL@@YAPAUtSubnetwork_00720430@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ??4?$_Rb_tree@IU?$pair@$$CBIJ@_STL@@U?$_Select1st@U?$pair@$$CBIJ@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIJ@_STL@@@2@@_STL@@QAEAAV01@ABV01@@Z
 R ??4?$vector@UtSubnetwork_00720430@@V?$allocator@UtSubnetwork_00720430@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 R ?_M_fill_insert@?$vector@UtSubnetwork_00720430@@V?$allocator@UtSubnetwork_00720430@@@_STL@@@_STL@@QAEXPAUtSubnetwork_00720430@@IABU3@@Z
 R __real@42c80000

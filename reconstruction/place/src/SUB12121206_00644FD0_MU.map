@@ -1,8 +1,12 @@
 # COMDATs of src/game/cSC4NetworkToolUI/SUB12121206_00644FD0_MU.cpp placed at their original addresses (tools/check.py)
+S ??$__find@PAUsGridCell_00645F50@@U1@@_STL@@YAPAUsGridCell_00645F50@@PAU1@0ABU1@ABUrandom_access_iterator_tag@0@@Z .text$00645180
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
 R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ??0cS3DVector3@@QAE@XZ
 R ??9@YA_NABUsGridCell_00645F50@@0@Z
 R __real@3f800000
-R ??$__find@PAUsGridCell_00645F50@@U1@@_STL@@YAPAUsGridCell_00645F50@@PAU1@0ABU1@ABUrandom_access_iterator_tag@0@@Z
 R ?clear@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXXZ
 R ?_M_insert_overflow@?$vector@UsGridCell_00645F50@@V?$allocator@UsGridCell_00645F50@@@_STL@@@_STL@@IAEXPAUsGridCell_00645F50@@ABU3@ABU__false_type@2@I_N@Z
 R ?push_back@?$vector@UsGridCell_00645F50@@V?$allocator@UsGridCell_00645F50@@@_STL@@@_STL@@QAEXABUsGridCell_00645F50@@@Z

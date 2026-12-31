@@ -14,4 +14,5 @@ void DQ_6CCE30_006CCE30::resize(size_type __new_size, const value_type &__x)
         insert(end(), __new_size - __len, __x);
 }
 #pragma code_seg()
-
+// @place 006C7020 ?_M_new_elements_at_back@?$deque@PAUBOcc_6CCE30_006CCE30@@V?$allocator@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@IAEXI@Z
+// @place 006C6FD0 ?_M_new_elements_at_front@?$deque@PAUBOcc_6CCE30_006CCE30@@V?$allocator@PAUBOcc_6CCE30_006CCE30@@@_STL@@@_STL@@IAEXI@Z

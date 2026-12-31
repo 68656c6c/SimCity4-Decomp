@@ -651,3 +651,4 @@ bool cSC4ResidentialSimulator_006FF520::DoDailySimulation(int milliseconds)
 	return finished;
 }
 #pragma code_seg()
+// @place 00413DD0 ?allocate@?$ListAlloc_006FF520@U?$_List_node@PAVcISC4Occupant_006FF520@@@_STL@@@@QAEPAU?$_List_node@PAVcISC4Occupant_006FF520@@@_STL@@IPBX@Z

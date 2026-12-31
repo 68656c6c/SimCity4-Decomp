@@ -17,5 +17,4 @@ struct E1547_5A46 {
 };
 template class std::vector<E1547_5A46>;
 // @place 005A46E0 ?_M_fill_insert@?$vector@UE1547_5A46@@V?$allocator@UE1547_5A46@@@_STL@@@_STL@@QAEXPAUE1547_5A46@@IABU3@@Z
-
-
+// @place 005880C0 ?_M_insert_overflow@?$vector@UE1547_5A46@@V?$allocator@UE1547_5A46@@@_STL@@@_STL@@IAEXPAUE1547_5A46@@ABU3@ABU__false_type@2@I_N@Z

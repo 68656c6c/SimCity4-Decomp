@@ -185,3 +185,4 @@ bool cSC4AutomataScriptSystem_00522860::ImportBehaviorTable(int index, BehaviorT
     return true;
 }
 #pragma code_seg()
+// @place 00521350 ?_M_insert_overflow@?$vector@UBehaviorState_00522860@@V?$allocator@UBehaviorState_00522860@@@_STL@@@_STL@@IAEXPAUBehaviorState_00522860@@ABU3@ABU__false_type@2@I_N@Z

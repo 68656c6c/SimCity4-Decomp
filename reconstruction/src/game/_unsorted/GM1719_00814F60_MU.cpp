@@ -1375,3 +1375,4 @@ char Ftp_00812AA0::Rename(RZStr_00812AA0* from, RZStr_00812AA0* to)
     return ok;
 }
 #pragma code_seg()
+// @place 00812970 ?clear@?$_List_base@UToken@@V?$allocator@UToken@@@_STL@@@_STL@@QAEXXZ

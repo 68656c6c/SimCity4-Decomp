@@ -50,4 +50,4 @@ g88C* Pool0D40::Alloc()
     return p;
 }
 #pragma code_seg()
-
+// @place 0058FF70 ?_M_insert_overflow@?$vector@U?$ARef0D40@Ug88C@@@@V?$allocator@U?$ARef0D40@Ug88C@@@@@_STL@@@_STL@@IAEXPAU?$ARef0D40@Ug88C@@@@ABU3@ABU__false_type@2@I_N@Z

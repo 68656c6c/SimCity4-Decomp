@@ -313,3 +313,4 @@ bool cSC4TutorialTask_00441360::Setup(cILuaState_00441360 *luaState, uint32_t n)
 	return true;
 }
 #pragma code_seg()
+// @place 00441230 ?_M_insert_overflow@?$vector@V?$vector@UsTaskCell_00441360@@V?$allocator@UsTaskCell_00441360@@@_STL@@@_STL@@V?$allocator@V?$vector@UsTaskCell_00441360@@V?$allocator@UsTaskCell_00441360@@@_STL@@@_STL@@@2@@_STL@@IAEXPAV?$vector@UsTaskCell_00441360@@V?$allocator@UsTaskCell_00441360@@@_STL@@@2@ABV32@ABU__false_type@2@I_N@Z

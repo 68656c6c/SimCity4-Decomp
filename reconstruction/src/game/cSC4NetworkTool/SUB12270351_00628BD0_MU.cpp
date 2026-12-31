@@ -251,3 +251,4 @@ bool cSC4NetworkTool_00628BD0::AttemptNeighborConnections(int flags, int type)
 	return false;
 }
 #pragma code_seg()
+// @place 00627100 ?push_back@?$vector@UsNeighborConnection_00628BD0@@V?$allocator@UsNeighborConnection_00628BD0@@@_STL@@@_STL@@QAEXABUsNeighborConnection_00628BD0@@@Z

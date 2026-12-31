@@ -145,3 +145,4 @@ bool Riot844_0057DD00::AddRiotLeader(unsigned x, unsigned z, bool b)
     return occupant != 0;
 }
 #pragma code_seg()
+// @place 0057D8D0 ?insert@?$list@URiotLeader_844_0057DD00@@V?$allocator@URiotLeader_844_0057DD00@@@_STL@@@_STL@@QAE?AU?$_List_iterator@URiotLeader_844_0057DD00@@U?$_Nonconst_traits@URiotLeader_844_0057DD00@@@_STL@@@2@U32@ABURiotLeader_844_0057DD00@@@Z

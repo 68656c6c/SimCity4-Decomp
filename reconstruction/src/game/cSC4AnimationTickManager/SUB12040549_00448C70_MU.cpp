@@ -60,3 +60,4 @@ bool ATM_448C70_00448C70::SetNewPriority(Tgt_448C70_00448C70 *t, unsigned rate)
     return AddTickableObject_00448C70(t, (unsigned)-1);
 }
 #pragma code_seg()
+// @place 004480B0 ?erase@?$hashtable@PAUTgt_448C70_00448C70@@PAU1@UPtrHash_448C70_00448C70@@U?$_Identity@PAUTgt_448C70_00448C70@@@_STL@@U?$equal_to@PAUTgt_448C70_00448C70@@@4@U?$Al_448C70_00448C70@PAUTgt_448C70_00448C70@@@@@_STL@@QAEXABU?$_Ht_iterator@PAUTgt_448C70_00448C70@@U?$_Const_traits@PAUTgt_448C70_00448C70@@@_STL@@PAU1@UPtrHash_448C70_00448C70@@U?$_Identity@PAUTgt_448C70_00448C70@@@3@U?$equal_to@PAUTgt_448C70_00448C70@@@3@U?$Al_448C70_00448C70@PAUTgt_448C70_00448C70@@@@@2@@Z

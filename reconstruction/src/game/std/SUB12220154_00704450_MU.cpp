@@ -112,3 +112,4 @@ void cSC4Simulator_00704450::CollectAgentNames(NameVector_00704450 &out)
 	while (--left);
 }
 #pragma code_seg()
+// @place 00702760 ??$__find@PAVcRZString@@V1@@_STL@@YAPAVcRZString@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z

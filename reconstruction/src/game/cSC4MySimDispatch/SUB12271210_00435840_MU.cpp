@@ -583,3 +583,5 @@ bool cSC4MySimDispatch_00435840::switchTravel()
 	return true;
 }
 #pragma code_seg()
+// @place 00433870 ?clear@?$deque@VcLocation_00435840@cSC4MySimDispatch_00435840@@V?$allocator@VcLocation_00435840@cSC4MySimDispatch_00435840@@@_STL@@@_STL@@QAEXXZ
+// @place 00432BA0 ??A?$deque@UcRouteData_00435840@@V?$allocator@UcRouteData_00435840@@@_STL@@@_STL@@QAEAAUcRouteData_00435840@@I@Z

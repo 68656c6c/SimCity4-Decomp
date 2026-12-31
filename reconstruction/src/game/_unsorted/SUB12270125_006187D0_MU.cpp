@@ -351,3 +351,4 @@ void cColorMeshClipper_006187D0::AddTriangles(const unsigned short *indices, int
 	}
 }
 #pragma code_seg()
+// @place 00615F80 ?push_back@?$vector@UcColorVertex_006187D0@@U?$cPoolAllocator_006187D0@UcColorVertex_006187D0@@@@@_STL@@QAEXABUcColorVertex_006187D0@@@Z

@@ -1,3 +1,5 @@
 # COMDATs of src/game/std/SUB12141232_0049FA80_MU.cpp placed at their original addresses (tools/check.py)
-R ?_M_initialize_map@?$_Deque_base@UP49_0049FA80@@V?$allocator@UP49_0049FA80@@@_STL@@@_STL@@IAEXI@Z
-R ?_M_fill_initialize@?$deque@UP49_0049FA80@@V?$allocator@UP49_0049FA80@@@_STL@@@_STL@@IAEXABUP49_0049FA80@@@Z
+S ?_M_initialize_map@?$_Deque_base@UP49_0049FA80@@V?$allocator@UP49_0049FA80@@@_STL@@@_STL@@IAEXI@Z .text$0049EB90
+S ?_M_fill_initialize@?$deque@UP49_0049FA80@@V?$allocator@UP49_0049FA80@@@_STL@@@_STL@@IAEXABUP49_0049FA80@@@Z .text$0049EC50
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

@@ -181,3 +181,4 @@ bool cSC4WatercraftManager_005749E0::Read(cIGZIStream *stream)
 	return stream->GetError() == 0;
 }
 #pragma code_seg()
+// @place 0056D670 ?clear@?$hashtable@U?$pair@$$CBVcOccupantRef_005749E0@@V1@@_STL@@VcOccupantRef_005749E0@@UcOccupantRefHash_005749E0@@U?$_Select1st@U?$pair@$$CBVcOccupantRef_005749E0@@V1@@_STL@@@2@U?$equal_to@VcOccupantRef_005749E0@@@2@V?$allocator@U?$pair@$$CBVcOccupantRef_005749E0@@V1@@_STL@@@2@@_STL@@QAEXXZ

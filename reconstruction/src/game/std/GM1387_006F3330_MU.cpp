@@ -19,5 +19,4 @@ void V_6F_006F3330::FUN_006f3330(size_t __n, const L_6F_006F3330& __val)
         erase(std::fill_n(begin(), __n, __val), end());
 }
 #pragma code_seg()
-
-
+// @place 006F1EF0 ??$__copy@PAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z

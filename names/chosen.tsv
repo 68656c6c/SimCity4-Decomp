@@ -2745,3 +2745,250 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	008B87A0	cSCLua::V95	cSCLua::PushUserTag	cGZLua5Thread::PushUserTag	both Mac pairings	certain	0.980	3.cf51.3
 2026-12-31	008B87F0	cSCLua::V96	cSCLua::ToUserTag	cGZLua5Thread::ToUserTag	archive pair	likely	0.927	3.cf51.3
 2026-12-31	00930833	cRZTextFile_00930833::ReadLine	cRZTextFile::ReadLine	cRZTextFile::ReadLine	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	00408000	G92S_00408000::Ctor	basic_string::basic_string	throw_out_of_range	calls or slot order	none		3.cf51.3
+2026-12-31	0040DAB0	d26A0040DAB0::Free_0040DAB0	_Rb_tree::_M_erase	vector::~	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	0040E260	G176_0040E260	__copy		nothing	none		3.cf51.3
+2026-12-31	0040EB00	G119_T_0040EB00::Assign	_Rb_tree::operator=	_Rb_tree::operator=	plain function, similar body, class cannot be checked	open		3.cf51.3
+2026-12-31	0040EBC0	Str_0040EBC0::Append	append	string::append	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	0040F0C0	G276_0040F0C0_Set_0040F0C0::Copy_0040F0C0	_Rb_tree::_Rb_tree		nothing	none		3.cf51.3
+2026-12-31	0040FD90	G1305V_40FD90::Ovf	vector::_M_insert_overflow	vector::push_back	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	00411D50	FUN_00411d50	list::size		nothing	none		3.cf51.3
+2026-12-31	00411D70	Lst_00411D70::Clear	_List_base::clear	list::clear	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	00413DD0	AlC::Alloc	ListAlloc_006FF520::allocate	ilist::=	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	00413E60	G24Lst::Clear	_List_base::clear	list::clear	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	00418B10	d26A00418B10::Free_00418B10	_Rb_tree::_M_erase		nothing	none		3.cf51.3
+2026-12-31	0041D7F0	d26A0041D7F0::Free_0041D7F0	_Rb_tree::_M_erase	_Rb_tree::~	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	00421660	Lst_00421660::Clear	_List_base::clear	list::clear	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	00421760	d26ListD::Dtor_00421760	_List_base::~_List_base	ilist::~	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	00426A60	d26A00426A60::Free_00426A60	_Rb_tree::_M_erase	_Rb_tree::clear	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	00431AF0	G127_It_00431AF0::Add	_Deque_iterator_base::_M_advance	deque::clear	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	00432BA0	G91I_00432BA0::Idx	deque::operator[]	_Deque_iterator::operator[]	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	00432D40	F00432D40	_Destroy		nothing	none		3.cf51.3
+2026-12-31	00433950	G85_00433950::M	deque::_M_push_back_aux_v	deque::push_back	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	0043B450	G239V_0043B450::Ov_0043B450	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	0043BB90	G68_0043BB90::Clear	vector::clear	vector::clear	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	00441230	G239V_00441230::Ov_00441230	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	004425C0	G159_S_004425C0::F	basic_string::erase	string::erase	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	00442E90	G133S_00442E90::Resize	basic_string::resize		nothing	none		3.cf51.3
+2026-12-31	00447040	G47F_00447040	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	004480B0	H_004480B0::Erase	hashtable::erase		nothing	none		3.cf51.3
+2026-12-31	0044ED40	G128S_0044ED40_0044ED40_0044ED40::A	basic_string::assign	string::assign	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	00462D10	C1	__uninitialized_copy	memmove	calls or slot order	none		3.cf51.3
+2026-12-31	0046F050	Tree0046F050_0046F050::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	0046F860	F0046F860	__distance		nothing	none		3.cf51.3
+2026-12-31	0046FE80	FUN_0046fe80	__uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	004703B0	G253F_004703B0	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	004714E0	G243_V_004714E0::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	00473290	FUN_00473290	deque::_M_pop_front_aux		nothing	none		3.cf51.3
+2026-12-31	00479910	G176_V_00479910::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	004928C0	V_004928C0::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	00497360	Find	__find	list::erase	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	00498110	FUN_00498110	_List_base::clear		nothing	none		3.cf51.3
+2026-12-31	0049EB90	G169_0049EB90::F	_Deque_base::_M_initialize_map	deque::=	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	0049EC50	FUN_0049ec50	deque::_M_fill_initialize		nothing	none		3.cf51.3
+2026-12-31	0049ECC0	G184F_0049ECC0	__destroy_aux		nothing	none		3.cf51.3
+2026-12-31	004A0350	G245_004A0350V_004A0350::Erase	vector::erase	vector::clear	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	004A4A50	G151_L_004A4A50::Erase	list::erase		nothing	none		3.cf51.3
+2026-12-31	004B0BE0	FUN_004b0be0	list::push_front		nothing	none		3.cf51.3
+2026-12-31	004B2330	G33Rng	fill		nothing	none		3.cf51.3
+2026-12-31	004B2F30	FUN_004b2f30_004B2F30	hashtable::_M_delete_node		nothing	none		3.cf51.3
+2026-12-31	004B37B0	G184V_004B37B0::Erase	vector::erase		nothing	none		3.cf51.3
+2026-12-31	004B3950	G176_V_004B3950::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	004B6450	G57_004B6450_004B6450::W004B6450	list::insert		nothing	none		3.cf51.3
+2026-12-31	004B6EF0	M323::Free	_Rb_tree::_M_erase		nothing	none		3.cf51.3
+2026-12-31	004DC710	FUN_004dc710_004DC710	find	find	similar body	likely	0.946	3.cf51.3
+2026-12-31	004DD050	G243_V_004DD050::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	004EA100	L4EA_004EA100::Create	list::_M_create_node		nothing	none		3.cf51.3
+2026-12-31	004F5D50	G176_V_004F5D50::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	00504C40	I_00504C40::f_00504C40	_Deque_iterator::operator++		nothing	none		3.cf51.3
+2026-12-31	0050BA20	G190_F_0050BA20	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	0050BCB0	FUN_0050bcb0	vector::vector		nothing	none		3.cf51.3
+2026-12-31	005105C0	gm299X_005105C0	__copy		nothing	none		3.cf51.3
+2026-12-31	00511040	G107F_00511040	__destroy_aux		nothing	none		3.cf51.3
+2026-12-31	0051C880	FUN_0051c880	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	00521350	G176_V_00521350::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	00525A50	G133H_00525A50_00525A50::Count	hashtable::count		nothing	none		3.cf51.3
+2026-12-31	00526440	FUN_00526440_00526440	list::insert		nothing	none		3.cf51.3
+2026-12-31	00530A20	G120_00530A20::M	deque::_M_new_elements_at_front		nothing	none		3.cf51.3
+2026-12-31	00530C70	C_00530C70::F	deque::_M_reserve_elements_at_back		nothing	none		3.cf51.3
+2026-12-31	005357F0	F_005357F0	find		nothing	none		3.cf51.3
+2026-12-31	0053D600	FUN_0053d600	__copy		nothing	none		3.cf51.3
+2026-12-31	00551F70	gm54It00551F70_00551F70::Inc00551F70	deque::pop_front		nothing	none		3.cf51.3
+2026-12-31	00553720	G255Dq_00553720::PopFront	deque::pop_front		nothing	none		3.cf51.3
+2026-12-31	00553780	D_553::FUN_00553780	deque::_M_push_back_aux_v		nothing	none		3.cf51.3
+2026-12-31	00560250	G176_D_00560250::F	deque::_M_push_back_aux_v		nothing	none		3.cf51.3
+2026-12-31	0056D670	G253H_0056D670::Clear	hashtable::clear		nothing	none		3.cf51.3
+2026-12-31	00570C50	G1278_00570C50::Clear_00570C50	_List_base::clear		nothing	none		3.cf51.3
+2026-12-31	00570CC0	Fn_00570CC0	__uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	00570D10	G255F_00570D10	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	00573230	G321T_00573230::Fn	vector::erase		nothing	none		3.cf51.3
+2026-12-31	0057D8D0	FUN_0057d8d0	list::insert		nothing	none		3.cf51.3
+2026-12-31	00584660	G126T_00584660::Fn_00584660	hashtable::clear	hashtable::clear	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	00586B70	Copy_00586B70	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	00586BF0	G69Cp_00586BF0	__uninitialized_copy	vector::push_back	plain function, similar body, class cannot be checked	none		3.cf51.3
+2026-12-31	00586C30	Fn_00586C30	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	00586C70	Copy_00586C70	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	00587140	F_00587140	_Destroy		nothing	none		3.cf51.3
+2026-12-31	005877D0	G46V_005877D0::Free	vector::_M_clear		nothing	none		3.cf51.3
+2026-12-31	00587810	G47_00587810::F	vector::_M_clear		nothing	none		3.cf51.3
+2026-12-31	005879C0	Fn_005879C0	__uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	005880C0	V_005880C0::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	00588190	Vec_8190_00588190::Grow	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	00588260	V_00588260::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	00588390	G248_00588390	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	00588480	G255F_00588480	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	00588560	FUN_00588560	__copy		nothing	none		3.cf51.3
+2026-12-31	00589490	G47F_00589490	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	0058AF00	G243_V_0058AF00::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	0058AFF0	G245_0058AFF0V_0058AFF0::Erase	vector::erase		nothing	none		3.cf51.3
+2026-12-31	0058B2D0	F_0058B2D0	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	0058B300	G248_0058B300	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	0058B330	F0058B330	__destroy_aux		nothing	none		3.cf51.3
+2026-12-31	0058F980	F_0058F980	__insertion_sort		nothing	none		3.cf51.3
+2026-12-31	0058F9D0	FUN_0058f9d0_0058F9D0	__partial_sort		nothing	none		3.cf51.3
+2026-12-31	0058FF70	G176_V_0058FF70::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	005905C0	G176_V_005905C0::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	0059EDC0	G176_V_0059EDC0::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	005A4C70	G184F_005A4C70	fill		nothing	none		3.cf51.3
+2026-12-31	005A6420	G56F_005A6420	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	005A6450	G248_005A6450	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	005A8D90	G176_V_005A8D90::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	005AB660	G248_005AB660	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	005BB390	G43H_Free_005BB390	hashtable::_M_delete_node		nothing	none		3.cf51.3
+2026-12-31	005C6610	TS_005C6610_005C6610::FUN_005c6610	basic_string::find_first_not_of	string::find_first_not_of	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	005C7130	G40Q::M	map::erase		nothing	none		3.cf51.3
+2026-12-31	005E0550	V16_005E0550::V16_005E0550	?0PBULotBaseTextureSpecification_005E0B20		nothing	none		3.cf51.3
+2026-12-31	005F3A70	G243_V_005F3A70::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	005F3DB0	G243_V_005F3DB0::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	005F51B0	F	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	005FA540	S_005FA540_005FA540::F	basic_string::assign		nothing	none		3.cf51.3
+2026-12-31	006002B0	G145T_006002B0::Erase	_Rb_tree::erase		nothing	none		3.cf51.3
+2026-12-31	00606870	C_00606870::M	vector::clear		nothing	none		3.cf51.3
+2026-12-31	00606AE0	G109F_00606AE0	__destroy_aux		nothing	none		3.cf51.3
+2026-12-31	0060D1B0	H_0060D1B0::f_0060D1B0	hash_set::count		nothing	none		3.cf51.3
+2026-12-31	00613640	G239V_00613640::Ov_00613640	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	00615F80	L252_00615F80::PushBack	vector::push_back		nothing	none		3.cf51.3
+2026-12-31	00619D90	Copy_00619D90	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	00619DC0	F	fill		nothing	none		3.cf51.3
+2026-12-31	0061BB30	F	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	00621110	G253F_00621110	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	00621150	FUN_00621150	__uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	00621550	FUN_00621550	__uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	00621580	G253F_00621580	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	00621700	FUN_00621700	vector::vector		nothing	none		3.cf51.3
+2026-12-31	00622190	G255_00622190::Erase	_Rb_tree::_M_erase		nothing	none		3.cf51.3
+2026-12-31	00622460	Tree_00622460::insert	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	00622540	G306T_00622540::Range_00622540	insert_equal		nothing	none		3.cf51.3
+2026-12-31	00626130	G257_00626130::M	vector::clear		nothing	none		3.cf51.3
+2026-12-31	00626330	G243_V_00626330::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	00627100	L252_00627100::PushBack	vector::push_back	vector::push_back	plain function, similar body, class cannot be checked	open		3.cf51.3
+2026-12-31	0062BFE0	G243_V_0062BFE0::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	006310F0	G239V_006310F0::Ov_006310F0	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	006337B0	G181_006337B0::Less	less::operator()		nothing	none		3.cf51.3
+2026-12-31	0063BFF0	G190_F_0063BFF0	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	0063C070	G181_0063C070::M	_Rb_tree::_M_lower_bound		nothing	none		3.cf51.3
+2026-12-31	00641680	G248_00641680	__uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	00645180	F_00645180	__find		nothing	none		3.cf51.3
+2026-12-31	0064D2A0	G248_0064D2A0	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	0064D450	G176_0064D450	__destroy_aux		nothing	none		3.cf51.3
+2026-12-31	0064E0E0	G176_V_0064E0E0::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	0065EAA0	FUN_0065eaa0	set::~set		nothing	none		3.cf51.3
+2026-12-31	00667BB0	G1329T_00667BB0_00667BB0::M	_Rb_tree::_M_lower_bound		nothing	none		3.cf51.3
+2026-12-31	00667C00	G1314_00667C00_00667C00::M	_Rb_tree::_M_upper_bound		nothing	none		3.cf51.3
+2026-12-31	0066E360	Tree_0066E360::Erase_0066E360	_Rb_tree::_M_erase	_Rb_tree::clear	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	00676690	TS_00676690_00676690::FUN_00676690	basic_string::find_first_of	string::find_first_of	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	006818C0	G176_V_006818C0::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	006834D0	FUN_006834d0	__find		nothing	none		3.cf51.3
+2026-12-31	006865B0	G269_V_006865B0::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	0068B570	A365j_0068B570::Del	list::~list		nothing	none		3.cf51.3
+2026-12-31	00690090	F	fill		nothing	none		3.cf51.3
+2026-12-31	00690420	F	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	00692110	G142C_00692110::PushBack	vector::push_back	cRZAutoRefCount::operator=	plain function, call order, class does not fit neighbours	none		3.cf51.3
+2026-12-31	00695CA0	G181_00695CA0::Less	less::operator()		nothing	none		3.cf51.3
+2026-12-31	006989D0	G276_006989D0_Set_006989D0::Copy_006989D0	_Rb_tree::_Rb_tree		nothing	none		3.cf51.3
+2026-12-31	006A2640	G125T_006A2640::F	_Rb_tree::_M_create_node		nothing	none		3.cf51.3
+2026-12-31	006A9880	Copy_006A9880	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	006B49F0	G56F_006B49F0	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	006B4A20	G248_006B4A20	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	006BA220	G82Copy_006BA220_006BA220	__copy	vector::=	plain function, similar body, class cannot be checked	none		3.cf51.3
+2026-12-31	006C0FF0	G184L_006C0FF0::Clear	_List_base::clear		nothing	none		3.cf51.3
+2026-12-31	006C5FE0	G255C_006C5FE0::Get	deque::begin		nothing	none		3.cf51.3
+2026-12-31	006C6FD0	B94_006C6FD0::FUN_006c6fd0	deque::_M_new_elements_at_front		nothing	none		3.cf51.3
+2026-12-31	006C7020	FUN_006c7020	deque::_M_new_elements_at_back		nothing	none		3.cf51.3
+2026-12-31	006D6130	G190_F_006D6130	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	006D66F0	F	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	006DB060	G184F_006DB060	__destroy_aux		nothing	none		3.cf51.3
+2026-12-31	006E9150	Copy_006E9150	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	006F1EF0	G251F_006F1EF0	__copy		nothing	none		3.cf51.3
+2026-12-31	006F2970	C_006F2970::F	hashtable::clear		nothing	none		3.cf51.3
+2026-12-31	006FCB40	G130B_006FCB40::Dtor_006FCB40	_List_base::clear	_List_base::~	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	00702760	FUN_00702760	__find		nothing	none		3.cf51.3
+2026-12-31	00705AD0	G276_00705AD0_Set_00705AD0::Copy_00705AD0	_Rb_tree::_Rb_tree		nothing	none		3.cf51.3
+2026-12-31	00705B80	T00705B80_00705B80::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	007062D0	FUN_007062d0	__insertion_sort		nothing	none		3.cf51.3
+2026-12-31	00710EC0	G166X_00710EC0::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	00714000	gm327X_00714000	__copy		nothing	none		3.cf51.3
+2026-12-31	00714660	G68_00714660::Clear	_List_base::clear	FerryTerminal::~	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	00716A70	D279_00716A70	__destroy_aux		nothing	none		3.cf51.3
+2026-12-31	00718930	G253H_00718930::Clear	hashtable::clear		nothing	none		3.cf51.3
+2026-12-31	007257C0	G159_F_007257C0	__copy	vector::clear	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	00725860	Copy_00725860_00725860	__copy_backward		nothing	none		3.cf51.3
+2026-12-31	007266F0	G269Copy_007266F0	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	0072B950	G331::M	_Rb_tree::_M_lower_bound		nothing	none		3.cf51.3
+2026-12-31	00735350	Copy_00735350	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	0073DDC0	G243_V_0073DDC0::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	0074DBF0	F74DBF0::V	pair::~pair		nothing	none		3.cf51.3
+2026-12-31	007598A0	G1278B_007598A0::Clear_007598A0	_List_base::clear		nothing	none		3.cf51.3
+2026-12-31	007599B0	G190_F_007599B0	__destroy_aux		nothing	none		3.cf51.3
+2026-12-31	0075AD10	G243_V_0075AD10::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	007606F0	G69_007606F0::Clear	_List_base::clear	list::clear	plain function, call order, class cannot be checked	open		3.cf51.3
+2026-12-31	007618B0	G176_V_007618B0::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	0076C9F0	G248_0076C9F0	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	0077AC20	Copy_0077AC20	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	0077D7E0	V_0077D7E0::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	0077D8C0	G243_V_0077D8C0::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	00793280	G77_Adv_00793280	advance	advance	calls or slot order	open	0.702	3.cf51.3
+2026-12-31	0079FAD0	G319T_0079FAD0::F	_Rb_tree::_M_erase		nothing	none		3.cf51.3
+2026-12-31	0079FBD0	G242_0079FBD0::Ins	_Rb_tree::_M_insert		nothing	none		3.cf51.3
+2026-12-31	007A0AE0	G124T_007A0AE0::Insert	multiset::insert	cSC4WinMapView::AddNewHighlight	plain function, similar body, class fits neighbours	none		3.cf51.3
+2026-12-31	007AEDA0	G248_007AEDA0	__uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	007B35F0	Copy_007B35F0	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	007B3630	Fn_007B3630	__uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	007B3D80	V_007B3D80::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	007D01F0	G331	__uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	007D0470	F007D0470	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	007D07A0	G269D_007D07A0	__destroy_aux		nothing	none		3.cf51.3
+2026-12-31	007D0A50	G243_V_007D0A50::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	007D51D0	G248_007D51D0	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	007D5AB0	G176_V_007D5AB0::Ovf	vector::_M_insert_overflow		nothing	none		3.cf51.3
+2026-12-31	007DE110	G248_007DE110	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	007DE140	G248_007DE140	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	007DE170	FUN_007de170	__destroy_aux		nothing	none		3.cf51.3
+2026-12-31	007DE1B0	FUN_007de1b0	__destroy_aux		nothing	none		3.cf51.3
+2026-12-31	007EFEE0	F007EFEE0	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	007EFF10	G56F_007EFF10	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	00802450	FUN_00802450_00802450	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	008024A0	F008024A0	__uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	008042E0	UCopy_008042E0_008042E0	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	00804310	UFill_00804310_008042E0	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	00804340	UCopy_00804340_008042E0	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	00804370	UFill_00804370_008042E0	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	008043A0	UCopy_008043A0_008042E0	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	008043D0	UFill_008043D0_008042E0	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	008046B0	G248_008046B0	uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	008048D0	F008048D0_008048D0	__copy		nothing	none		3.cf51.3
+2026-12-31	00804930	gm299X_00804930_00804930	__copy_backward		nothing	none		3.cf51.3
+2026-12-31	00804A20	G103U_00804A20_00804A20	fill		nothing	none		3.cf51.3
+2026-12-31	00805150	DestroyRange_00805150	__destroy_aux		nothing	none		3.cf51.3
+2026-12-31	00806990	F806990_00806990	__partial_sort		nothing	none		3.cf51.3
+2026-12-31	0080DFC0	G107_0080DFC0::Erase	_Rb_tree::_M_erase		nothing	none		3.cf51.3
+2026-12-31	00812970	FUN_00812970	_List_base::clear		nothing	none		3.cf51.3
+2026-12-31	0081DDE0	G47_0081DDE0::F	list::push_back		nothing	none		3.cf51.3
+2026-12-31	0082C140	F	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	00896BF6	h6Fill36	fill		nothing	none		3.cf51.3
+2026-12-31	00896CC2	h6CopyE36	_Construct		nothing	none		3.cf51.3
+2026-12-31	00896CD8	h6FillN	__uninitialized_fill_n		nothing	none		3.cf51.3
+2026-12-31	008975D1	h6CopyRange36	__uninitialized_copy		nothing	none		3.cf51.3
+2026-12-31	008AFCF0	RbIt::PostInc	_Rb_tree_iterator::operator++	_Rb_tree::erase	plain function, call order, class cannot be checked	none		3.cf51.3
+2026-12-31	00933C6B	h2RunStaticInit	_String_base::_M_throw_length_error		nothing	none		3.cf51.3
+2026-12-31	009DBC2D	cHashIterW::Next	_Ht_iterator::operator++		nothing	none		3.cf51.3

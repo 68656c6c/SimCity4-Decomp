@@ -336,3 +336,4 @@ void cSC4MySim_0042C0E0::init_balloons()
 	}
 }
 #pragma code_seg()
+// @place 0077D8C0 ?_M_insert_overflow@?$vector@UcBalloonInfo_0042C0E0@cSC4MySim_0042C0E0@@V?$allocator@UcBalloonInfo_0042C0E0@cSC4MySim_0042C0E0@@@_STL@@@_STL@@IAEXPAUcBalloonInfo_0042C0E0@cSC4MySim_0042C0E0@@ABU34@ABU__false_type@2@I_N@Z

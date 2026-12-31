@@ -43,3 +43,4 @@ template class std::vector<f151Q4_0, f151Al<f151Q4_0> >;
 // @place 009A96E2 ??$uninitialized_fill_n@PAUf151W4_1@@IU1@@_STL@@YAPAUf151W4_1@@PAU1@IABU1@@Z
 // @place 009CA719 ??$uninitialized_fill_n@PAUf151W4_2@@IU1@@_STL@@YAPAUf151W4_2@@PAU1@IABU1@@Z
 // @place 009D16D9 ??0?$_Vector_base@Uf151W4_0@@U?$f151Al@Uf151W4_0@@@@@_STL@@QAE@IABU?$f151Al@Uf151W4_0@@@@@Z
+// @place 00896BF6 ??$fill@PAUf151W36_0@@U1@@_STL@@YAXPAUf151W36_0@@0ABU1@@Z

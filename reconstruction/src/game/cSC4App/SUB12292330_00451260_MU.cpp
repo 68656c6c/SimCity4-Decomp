@@ -255,3 +255,4 @@ int cSC4App::AddCodePlugins(const cRZString_00451260 &directory)
 	return addedCount;
 }
 #pragma code_seg()
+// @place 0040EBC0 ??$append@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z

@@ -1,6 +1,12 @@
 # COMDATs of src/game/cSC4TractDeveloper/SUB12262113_0070D130_MU.cpp placed at their original addresses (tools/check.py)
+S ??$__insertion_sort@PAPAUcCandidateLot_0070D130@@P6A_NPBU1@0@Z@_STL@@YAXPAPAUcCandidateLot_0070D130@@0P6A_NPBU1@1@Z@Z .text$007062D0
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??$fill_n@PAKIK@_STL@@YAPAKPAKIABK@Z
+R ??$__unguarded_linear_insert@PAPAUcCandidateLot_0070D130@@PAU1@P6A_NPBU1@0@Z@_STL@@YAXPAPAUcCandidateLot_0070D130@@PAU1@P6A_NPBU1@2@Z@Z
+R ??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@PAK@Z
 R ?_M_create_node@?$list@HV?$allocator@H@_STL@@@_STL@@IAEPAU?$_List_node@H@2@ABH@Z
 R ?_M_erase@?$_Rb_tree@PAVcISC4Lot_0070D130@@PAV1@U?$_Identity@PAVcISC4Lot_0070D130@@@_STL@@U?$less@PAVcISC4Lot_0070D130@@@3@V?$allocator@PAVcISC4Lot_0070D130@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@PAVcISC4Lot_0070D130@@@2@@Z
 R ?_M_erase@?$_Rb_tree@PAVcISC4LotConfiguration_0070D130@@PAV1@U?$_Identity@PAVcISC4LotConfiguration_0070D130@@@_STL@@U?$less@PAVcISC4LotConfiguration_0070D130@@@3@V?$allocator@PAVcISC4LotConfiguration_0070D130@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@PAVcISC4LotConfiguration_0070D130@@@2@@Z
@@ -14,6 +20,5 @@ R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_
 R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@ABV01@@Z
 R ??4?$vector@KV?$allocator@K@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 R ?_M_fill_insert@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXPAKIABK@Z
-R ??$__insertion_sort@PAPAUcCandidateLot_0070D130@@P6A_NPBU1@0@Z@_STL@@YAXPAPAUcCandidateLot_0070D130@@0P6A_NPBU1@1@Z@Z
 R ??$__introsort_loop@PAPAUcCandidateLot_0070D130@@PAU1@HP6A_NPBU1@0@Z@_STL@@YAXPAPAUcCandidateLot_0070D130@@00HP6A_NPBU1@1@Z@Z
 R ?resize@cOutcomeCounts_0070D130@@QAEXIABV?$vector@KV?$allocator@K@_STL@@@_STL@@@Z

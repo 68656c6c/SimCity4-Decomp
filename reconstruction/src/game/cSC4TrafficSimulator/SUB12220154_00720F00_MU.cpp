@@ -378,3 +378,4 @@ bool cSC4TrafficSimulator_00720F00::DoStep(uint32_t timeLimit)
 	return finished;
 }
 #pragma code_seg()
+// @place 00606870 ?clear@?$vector@UCellPosition_00720F00@@V?$allocator@UCellPosition_00720F00@@@_STL@@@_STL@@QAEXXZ

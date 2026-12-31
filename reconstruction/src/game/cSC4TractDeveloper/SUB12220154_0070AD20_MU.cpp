@@ -69,3 +69,4 @@ void cSC4TractDeveloper_0070AD20::RecordBuildAttempt()
 }
 #pragma code_seg()
 #pragma code_seg()
+// @place 00705AD0 ??0?$_Rb_tree@PAUcISC4LotConfiguration_0070AD20@@PAU1@U?$_Identity@PAUcISC4LotConfiguration_0070AD20@@@_STL@@U?$less@PAUcISC4LotConfiguration_0070AD20@@@3@V?$allocator@PAUcISC4LotConfiguration_0070AD20@@@3@@_STL@@QAE@ABV01@@Z

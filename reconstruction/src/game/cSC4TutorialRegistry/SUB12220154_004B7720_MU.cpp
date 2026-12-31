@@ -196,3 +196,5 @@ bool cSC4TutorialRegistry_004B7720::Init()
 	return true;
 }
 #pragma code_seg()
+// @place 004B6EF0 ?_M_erase@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@V?$list@UsTutorialEntry_004B7720@@V?$allocator@UsTutorialEntry_004B7720@@@_STL@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@V?$list@UsTutorialEntry_004B7720@@V?$allocator@UsTutorialEntry_004B7720@@@_STL@@@_STL@@@_STL@@@3@U?$less@VcRZString@@@3@V?$allocator@U?$pair@$$CBVcRZString@@V?$list@UsTutorialEntry_004B7720@@V?$allocator@UsTutorialEntry_004B7720@@@_STL@@@_STL@@@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@V?$list@UsTutorialEntry_004B7720@@V?$allocator@UsTutorialEntry_004B7720@@@_STL@@@_STL@@@_STL@@@2@@Z
+// @place 004B6450 ?insert@?$list@UsTutorialEntry_004B7720@@V?$allocator@UsTutorialEntry_004B7720@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UsTutorialEntry_004B7720@@U?$_Nonconst_traits@UsTutorialEntry_004B7720@@@_STL@@@2@U32@ABUsTutorialEntry_004B7720@@@Z

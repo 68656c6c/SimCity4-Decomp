@@ -10,6 +10,5 @@ struct T1319e {
 };
 template void std::vector<T1319e, std::allocator<T1319e> >::_M_fill_insert(T1319e*, size_t, const T1319e&);
 // @place 0058C8E0 ?_M_fill_insert@?$vector@UT1319e@@V?$allocator@UT1319e@@@_STL@@@_STL@@QAEXPAUT1319e@@IABU3@@Z
-
-
-
+// @place 0058B300 ??$uninitialized_fill_n@PAUT1319e@@IU1@@_STL@@YAPAUT1319e@@PAU1@IABU1@@Z
+// @place 0058B2D0 ??$__uninitialized_copy@PAUT1319e@@PAU1@@_STL@@YAPAUT1319e@@PAU1@00ABU__false_type@0@@Z

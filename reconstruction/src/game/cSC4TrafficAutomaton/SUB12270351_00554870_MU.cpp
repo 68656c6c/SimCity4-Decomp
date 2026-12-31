@@ -117,3 +117,4 @@ bool cSC4TrafficAutomaton_00554870::ChooseLookaheadTiles()
 	return chosen;
 }
 #pragma code_seg()
+// @place 00553780 ?_M_push_back_aux_v@?$deque@UtLookaheadNode_00554870@cSC4TrafficAutomaton_00554870@@V?$allocator@UtLookaheadNode_00554870@cSC4TrafficAutomaton_00554870@@@_STL@@@_STL@@IAEXABUtLookaheadNode_00554870@cSC4TrafficAutomaton_00554870@@@Z

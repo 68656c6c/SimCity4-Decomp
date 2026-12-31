@@ -182,3 +182,4 @@ int cSC4NetworkTool_0063B340::FindIntersections(int runCount, int network)
 	return runCount;
 }
 #pragma code_seg()
+// @place 0062BFE0 ?_M_insert_overflow@?$vector@UtPlacedIntersection_0063B340@@V?$allocator@UtPlacedIntersection_0063B340@@@_STL@@@_STL@@IAEXPAUtPlacedIntersection_0063B340@@ABU3@ABU__false_type@2@I_N@Z

@@ -441,3 +441,5 @@ bool cSC4EffectsManager_00595060::Shutdown()
 	return true;
 }
 #pragma code_seg()
+// @place 00588560 ??$__copy@PAUcSequenceDescription_00595060@@PAU1@H@_STL@@YAPAUcSequenceDescription_00595060@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+// @place 0058B330 ??$__destroy_aux@PAU?$cNamedCollection_00595060@V?$cRZAutoRefCount@VcSC4SharedResource_00595060@@@@@@@_STL@@YAXPAU?$cNamedCollection_00595060@V?$cRZAutoRefCount@VcSC4SharedResource_00595060@@@@@@0ABU__false_type@0@@Z

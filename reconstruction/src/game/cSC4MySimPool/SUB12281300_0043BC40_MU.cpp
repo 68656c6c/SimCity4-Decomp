@@ -413,3 +413,4 @@ bool cSC4MySimPool_0043BC40::Import(uint32_t &count)
 	return false;
 }
 #pragma code_seg()
+// @place 0043BB90 ?clear@?$vector@UcMySimTemplate_0043BC40@@V?$allocator@UcMySimTemplate_0043BC40@@@_STL@@@_STL@@QAEXXZ

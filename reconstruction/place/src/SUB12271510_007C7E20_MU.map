@@ -1,8 +1,12 @@
 # COMDATs of src/game/cSC43DRender/SUB12271510_007C7E20_MU.cpp placed at their original addresses (tools/check.py)
+S ?insert@?$vector@UcS3DVector4_007C7E20@@V?$allocator@UcS3DVector4_007C7E20@@@_STL@@@_STL@@QAEPAUcS3DVector4_007C7E20@@PAU3@ABU3@@Z .text$007C6EC0
 S __real@3c23d70a .rdata$00ABAB1C
 L __real@3c23d70a
 S __real@bee4f8b588e368f1 .rdata$00ABAB20
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??$__copy_backward@PAUcS3DVector4_007C7E20@@PAU1@H@_STL@@YAPAUcS3DVector4_007C7E20@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 R ??0?$vector@UcS3DVector4_007C7E20@@V?$allocator@UcS3DVector4_007C7E20@@@_STL@@@_STL@@QAE@I@Z
-R ?insert@?$vector@UcS3DVector4_007C7E20@@V?$allocator@UcS3DVector4_007C7E20@@@_STL@@@_STL@@QAEPAUcS3DVector4_007C7E20@@PAU3@ABU3@@Z
+R ?_M_insert_overflow@?$vector@UcS3DVector4_007C7E20@@V?$allocator@UcS3DVector4_007C7E20@@@_STL@@@_STL@@IAEXPAUcS3DVector4_007C7E20@@ABU3@ABU__false_type@2@I_N@Z
 R __real@3f800000
 R __real@00000000

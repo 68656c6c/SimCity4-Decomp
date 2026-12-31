@@ -128,3 +128,6 @@ bool cSC4TrafficAutomaton_00553AA0::ChooseNewDestination()
 	return found;
 }
 #pragma code_seg()
+// @place 00553720 ?pop_front@?$deque@UtLookaheadNode_00553AA0@@V?$allocator@UtLookaheadNode_00553AA0@@@_STL@@@_STL@@QAEXXZ
+// @place 006C5FE0 ?begin@?$deque@UtLookaheadNode_00553AA0@@V?$allocator@UtLookaheadNode_00553AA0@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@UtLookaheadNode_00553AA0@@U?$_Nonconst_traits@UtLookaheadNode_00553AA0@@@_STL@@@2@XZ
+// @place 00504C40 ??E?$_Deque_iterator@UtLookaheadNode_00553AA0@@U?$_Nonconst_traits@UtLookaheadNode_00553AA0@@@_STL@@@_STL@@QAEAAU01@XZ

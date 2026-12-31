@@ -7,3 +7,4 @@ struct T_007B3B60 {
 };
 // @place 007B3B60 ??0?$vector@UT_007B3B60@@V?$allocator@UT_007B3B60@@@_STL@@@_STL@@QAE@I@Z
 template std::vector<T_007B3B60>::vector(unsigned int);
+// @place 007B3630 ??$__uninitialized_fill_n@PAUT_007B3B60@@IU1@@_STL@@YAPAUT_007B3B60@@PAU1@IABU1@ABU__false_type@0@@Z

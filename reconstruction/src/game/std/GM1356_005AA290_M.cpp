@@ -8,4 +8,4 @@ template class std::vector<E_005AA290>;
 // @place 005AA290 ?_M_fill_insert@?$vector@UE_005AA290@@V?$allocator@UE_005AA290@@@_STL@@@_STL@@QAEXPAUE_005AA290@@IABU3@@Z
 #pragma code_seg(".text$005AA290")
 #pragma code_seg()
-
+// @place 005A6450 ??$uninitialized_fill_n@PAUE_005AA290@@IU1@@_STL@@YAPAUE_005AA290@@PAU1@IABU1@@Z

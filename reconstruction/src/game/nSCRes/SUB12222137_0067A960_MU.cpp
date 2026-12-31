@@ -22,3 +22,4 @@ cRZString NextToken_0067A960(cRZString &source, const char *delimiters)
 	return token_0067A960;
 }
 #pragma code_seg()
+// @place 00676690 ?find_first_of@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDI@Z

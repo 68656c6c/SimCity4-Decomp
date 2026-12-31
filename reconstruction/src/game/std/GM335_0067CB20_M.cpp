@@ -4,3 +4,4 @@ struct SX0067CB20_0067CB20{int a; IU0067CB20_0067CB20*p; SX0067CB20_0067CB20():a
  SX0067CB20_0067CB20&operator=(const SX0067CB20_0067CB20&o){ if(&o!=this){ a=o.a; IU0067CB20_0067CB20*n=o.p; IU0067CB20_0067CB20*old=p; if(n!=old){ if(n)n->AddRef(); p=n; if(old)old->Release(); } } return *this;} };
 template class std::vector<SX0067CB20_0067CB20>;
 // @place 0067CB20 ?reserve@?$vector@USX0067CB20_0067CB20@@V?$allocator@USX0067CB20_0067CB20@@@_STL@@@_STL@@QAEXI@Z
+// @place 0077AC20 ??$__uninitialized_copy@PAUSX0067CB20_0067CB20@@PAU1@@_STL@@YAPAUSX0067CB20_0067CB20@@PAU1@00ABU__false_type@0@@Z

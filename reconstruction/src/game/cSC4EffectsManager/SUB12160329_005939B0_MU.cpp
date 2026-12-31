@@ -44,3 +44,4 @@ bool Mgr_005939B0::CreateVisualEffect(const char* s, Eff_005939B0** out)
     return true;
 }
 #pragma code_seg()
+// @place 00408000 ??0?$basic_string@DUEffTraits_005939B0@@V?$allocator@D@_STL@@@_STL@@QAE@PBDABV?$allocator@D@1@@Z

@@ -77,3 +77,4 @@ void cSCResManager_00681DA0::AddInputFilePath(const char *path, unsigned char fl
 	mChanged = true;
 }
 #pragma code_seg()
+// @place 006818C0 ?_M_insert_overflow@?$vector@UcInputPath_00681DA0@@V?$allocator@UcInputPath_00681DA0@@@_STL@@@_STL@@IAEXPAUcInputPath_00681DA0@@ABU3@ABU__false_type@2@I_N@Z

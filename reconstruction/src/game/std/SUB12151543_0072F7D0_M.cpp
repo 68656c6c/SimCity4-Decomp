@@ -21,3 +21,4 @@ struct L412h {
 };
 template V412h &std::map<K412h, V412h, L412h>::operator[](const K412h &);
 // @place 0072F7D0 ??A?$map@UK412h@@UV412h@@UL412h@@V?$allocator@U?$pair@$$CBUK412h@@UV412h@@@_STL@@@_STL@@@_STL@@QAEAAUV412h@@ABUK412h@@@Z
+// @place 0072B950 ?_M_lower_bound@?$_Rb_tree@UK412h@@U?$pair@$$CBUK412h@@UV412h@@@_STL@@U?$_Select1st@U?$pair@$$CBUK412h@@UV412h@@@_STL@@@3@UL412h@@V?$allocator@U?$pair@$$CBUK412h@@UV412h@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUK412h@@UV412h@@@_STL@@@2@ABUK412h@@@Z

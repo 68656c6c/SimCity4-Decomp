@@ -50,3 +50,4 @@ void This836h_00672F70::Map(int a, int b, int c, int d)
     }
 }
 #pragma code_seg()
+// @place 0066E360 ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIU?$Ref836h_00672F70@UEd836h_00672F70@@@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$Ref836h_00672F70@UEd836h_00672F70@@@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIU?$Ref836h_00672F70@UEd836h_00672F70@@@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIU?$Ref836h_00672F70@UEd836h_00672F70@@@@@_STL@@@2@@Z

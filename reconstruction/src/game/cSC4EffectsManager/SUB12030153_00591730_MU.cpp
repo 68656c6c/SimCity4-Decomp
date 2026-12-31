@@ -429,3 +429,4 @@ void cSC4EffectsManager_00591730::UpdateVisualEffect(cSC4VisualEffect_00591730 *
     }
 }
 #pragma code_seg()
+// @place 005905C0 ?_M_insert_overflow@?$vector@UtComponent_00591730@@V?$allocator@UtComponent_00591730@@@_STL@@@_STL@@IAEXPAUtComponent_00591730@@ABU3@ABU__false_type@2@I_N@Z

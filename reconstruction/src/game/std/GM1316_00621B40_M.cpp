@@ -32,8 +32,5 @@ template class std::vector<E1316_00621B40, A1316_00621B40<E1316_00621B40> >;
 // @place 00621B40 ?_M_insert_overflow@?$vector@UE1316_00621B40@@U?$A1316_00621B40@UE1316_00621B40@@@@@_STL@@IAEXPAUE1316_00621B40@@ABU3@ABU__false_type@2@I_N@Z
 #pragma code_seg(".text$00621B40")
 #pragma code_seg()
-
-
-
-
-
+// @place 00621150 ??$__uninitialized_fill_n@PAUE1316_00621B40@@IU1@@_STL@@YAPAUE1316_00621B40@@PAU1@IABU1@ABU__false_type@0@@Z
+// @place 00621110 ??$__uninitialized_copy@PAUE1316_00621B40@@PAU1@@_STL@@YAPAUE1316_00621B40@@PAU1@00ABU__false_type@0@@Z

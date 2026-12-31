@@ -1,6 +1,8 @@
 # COMDATs of src/game/std/GM335_0067CB20_M.cpp placed at their original addresses (tools/check.py)
 S ?reserve@?$vector@USX0067CB20_0067CB20@@V?$allocator@USX0067CB20_0067CB20@@@_STL@@@_STL@@QAEXI@Z .text$0067CB20
 K ?reserve@?$vector@USX0067CB20_0067CB20@@V?$allocator@USX0067CB20_0067CB20@@@_STL@@@_STL@@QAEXI@Z
+S ??$__uninitialized_copy@PAUSX0067CB20_0067CB20@@PAU1@@_STL@@YAPAUSX0067CB20_0067CB20@@PAU1@00ABU__false_type@0@@Z .text$0077AC20
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
-R ??$__uninitialized_copy@PAUSX0067CB20_0067CB20@@PAU1@@_STL@@YAPAUSX0067CB20_0067CB20@@PAU1@00ABU__false_type@0@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_clear@?$vector@USX0067CB20_0067CB20@@V?$allocator@USX0067CB20_0067CB20@@@_STL@@@_STL@@IAEXXZ

@@ -11,3 +11,4 @@ struct E642
 };
 template void std::vector<E642>::_M_insert_overflow(E642 *, const E642 &, const std::__false_type &, size_t, bool);
 // @place 00642030 ?_M_insert_overflow@?$vector@UE642@@V?$allocator@UE642@@@_STL@@@_STL@@IAEXPAUE642@@ABU3@ABU__false_type@2@I_N@Z
+// @place 00641680 ??$__uninitialized_fill_n@PAUE642@@IU1@@_STL@@YAPAUE642@@PAU1@IABU1@ABU__false_type@0@@Z

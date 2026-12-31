@@ -78,3 +78,4 @@ void cSTETerrainView3D_0075B1D0::FUN_0075b1d0(const std::vector<uint32_t> &rows,
 	}
 }
 #pragma code_seg()
+// @place 007599B0 ??$__destroy_aux@PAUcCellRow_0075B1D0@@@_STL@@YAXPAUcCellRow_0075B1D0@@0ABU__false_type@0@@Z

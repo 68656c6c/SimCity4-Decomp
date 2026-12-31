@@ -28,3 +28,5 @@ struct RefPtr_00805270 {
 typedef std::vector<RefPtr_00805270> RefPtrVec_00805270;
 template void RefPtrVec_00805270::_M_fill_insert(RefPtrVec_00805270::iterator, RefPtrVec_00805270::size_type, const RefPtr_00805270 &);
 // @place 00805270 ?_M_fill_insert@?$vector@URefPtr_00805270@@V?$allocator@URefPtr_00805270@@@_STL@@@_STL@@QAEXPAURefPtr_00805270@@IABU3@@Z
+// @place 008043A0 ??$__uninitialized_copy@PAURefPtr_00805270@@PAU1@@_STL@@YAPAURefPtr_00805270@@PAU1@00ABU__false_type@0@@Z
+// @place 008043D0 ??$uninitialized_fill_n@PAURefPtr_00805270@@IU1@@_STL@@YAPAURefPtr_00805270@@PAU1@IABU1@@Z

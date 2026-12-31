@@ -209,3 +209,4 @@ void cSC4CitySituationManager::HandleSituationTriggered(cISC4CitySituationAdvice
 	}
 }
 #pragma code_seg()
+// @place 00526440 ?insert@?$list@UcSituationEntry_0052A380@@V?$allocator@UcSituationEntry_0052A380@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UcSituationEntry_0052A380@@U?$_Nonconst_traits@UcSituationEntry_0052A380@@@_STL@@@2@U32@ABUcSituationEntry_0052A380@@@Z

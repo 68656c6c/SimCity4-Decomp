@@ -563,3 +563,6 @@ void cSC4TrafficSimulator_00720430::PrepareAfterLoad()
 	UpdateRoadsBudget();
 }
 #pragma code_seg()
+// @place 00714000 ??$__copy@PAUtSubnetwork_00720430@@PAU1@H@_STL@@YAPAUtSubnetwork_00720430@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+// @place 00716A70 ??$__destroy_aux@PAUtSubnetwork_00720430@@@_STL@@YAXPAUtSubnetwork_00720430@@0ABU__false_type@0@@Z
+// @place 00710EC0 ?_M_insert@?$_Rb_tree@IU?$pair@$$CBIUtCellXZ_00720430@@@_STL@@U?$_Select1st@U?$pair@$$CBIUtCellXZ_00720430@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUtCellXZ_00720430@@@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIUtCellXZ_00720430@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIUtCellXZ_00720430@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBIUtCellXZ_00720430@@@2@0@Z

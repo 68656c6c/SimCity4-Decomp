@@ -137,3 +137,4 @@ int cRZNameLookup_0081E400::DoLookup(const cRZString *name, uint32_t *id, cIGZMe
 	return kLookupPending;
 }
 #pragma code_seg()
+// @place 0081DDE0 ?push_back@?$list@UcRZNameLookupEntry_0081E400@@V?$allocator@UcRZNameLookupEntry_0081E400@@@_STL@@@_STL@@QAEXABUcRZNameLookupEntry_0081E400@@@Z

@@ -377,3 +377,4 @@ void cSC4Helicopter_0053BBA0::AI_PursueGoal(float dt)
 	}
 }
 #pragma code_seg()
+// @place 005357F0 ??$find@U?$_List_iterator@UcS3DVector3_0053BBA0@@U?$_Nonconst_traits@UcS3DVector3_0053BBA0@@@_STL@@@_STL@@UcS3DVector3_0053BBA0@@@_STL@@YA?AU?$_List_iterator@UcS3DVector3_0053BBA0@@U?$_Nonconst_traits@UcS3DVector3_0053BBA0@@@_STL@@@0@U10@0ABUcS3DVector3_0053BBA0@@@Z

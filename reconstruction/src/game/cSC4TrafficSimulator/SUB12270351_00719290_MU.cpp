@@ -326,3 +326,4 @@ bool cSC4TrafficSimulator_00719290::Shutdown()
 	return true;
 }
 #pragma code_seg()
+// @place 00718930 ?clear@?$hashtable@U?$pair@$$CBIUNetworkEntry_00719290@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUNetworkEntry_00719290@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUNetworkEntry_00719290@@@_STL@@@2@@_STL@@QAEXXZ

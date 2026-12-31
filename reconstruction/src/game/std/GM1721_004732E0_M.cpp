@@ -17,3 +17,4 @@ public:
 };
 // @place 004732E0 ?pop_front@?$deque@UGeneralMessageTargetInfo@cGZMessageServer2@@V?$allocator@UGeneralMessageTargetInfo@cGZMessageServer2@@@_STL@@@_STL@@QAEXXZ
 template void std::deque<cGZMessageServer2::GeneralMessageTargetInfo>::pop_front();
+// @place 00473290 ?_M_pop_front_aux@?$deque@UGeneralMessageTargetInfo@cGZMessageServer2@@V?$allocator@UGeneralMessageTargetInfo@cGZMessageServer2@@@_STL@@@_STL@@IAEXXZ
