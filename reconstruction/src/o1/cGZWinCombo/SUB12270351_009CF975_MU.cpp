@@ -1,7 +1,5 @@
 // flags: o1
-// The combo box; class and members in cGZWinCombo.h.
-#include <list>
-#include "gzcom.h"
+// cGZWinCombo: adds one string at an index: 0 is the front, -2 or past the end the back.
 #include "cGZWinCombo.h"
 
 #pragma code_seg(".text$009CF975")
@@ -24,7 +22,7 @@ bool cGZWinCombo::InsertString(const cIGZString &text, int32_t index)
 					strings.insert(it, line);
 				}
 				stringCount++;
-				dirty = true;
+				stringWidthDirty = true;
 				return true;
 			}
 		}
@@ -36,7 +34,7 @@ bool cGZWinCombo::InsertString(const cIGZString &text, int32_t index)
 		strings.push_back(line);
 	}
 	stringCount++;
-	dirty = true;
+	stringWidthDirty = true;
 	return true;
 }
 #pragma code_seg()

@@ -1,36 +1,34 @@
 // flags: o1
-// The combo box; class and members in cGZWinCombo.h.
-#include <list>
-#include "gzcom.h"
+// cGZWinCombo: selects a string and shows it in the text field, without blanks and tabs at its ends.
 #include "cGZWinCombo.h"
+#include "cIGZWinTextEdit.h"
 
 #pragma code_seg(".text$009CF8C7")
-bool cGZWinCombo::SetSelection(int32_t index, bool notify)
+bool cGZWinCombo::SetSelection(int32_t index, bool sendChangedNotification)
 {
-	do {
-	if (index < 0) break;
-	if (index >= stringCount) break;
+	if (index < 0)
+		return false;
+	if (index >= stringCount)
+		return false;
 	selection = index;
 	cIGZWinTextEdit *edit = get_text_edit();
 	if (edit)
 	{
 		std::list<cRZString>::iterator it = strings.begin();
-		int32_t n = index;
-		while (n > 0)
+		int32_t remaining = index;
+		while (remaining > 0)
 		{
 			++it;
-			n--;
+			remaining--;
 		}
-		cRZString tmp(*it);
-		tmp.Trim();
-		edit->SetText(tmp.data(), tmp.size(), 0);
+		cRZString text(*it);
+		text.Trim();
+		edit->SetText(text.data(), text.size(), false);
 	}
 	InvalidateSelfAndParents();
-	if (notify)
+	if (sendChangedNotification)
 		send_combo_changed_msg();
 	return true;
-	} while (0);
-	return false;
 }
 
 #pragma code_seg()

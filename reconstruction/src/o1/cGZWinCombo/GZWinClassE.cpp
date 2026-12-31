@@ -1,12 +1,11 @@
 // flags: o1
-// The combo box; class and members in cGZWinCombo.h.
-#include <list>
-#include "gzcom.h"
+// cGZWinCombo: flags, colors, gutters and the other small methods.
 #include "cGZWinCombo.h"
 #include "cGZWinTextEdit.h"
+#include "cIGZFont.h"
 
-extern const float gFloatMin;   // 0x00A81054
-extern const float gFloatMax;   // 0x00A81228
+extern const float gFloatMin;   // 0x00A81054, 0.0f
+extern const float gFloatMax;   // 0x00A81228, 1.0f
 
 #pragma code_seg(".text$009CE74A")
 bool cGZWinCombo::QueryInterface(uint32_t iid, void **outPtr)
@@ -26,9 +25,9 @@ bool cGZWinCombo::QueryInterface(uint32_t iid, void **outPtr)
 #pragma code_seg(".text$009CE781")
 cIGZWinTextEdit *cGZWinCombo::GetTextEdit()
 {
-	cIGZWinTextEdit *child = get_text_edit();
-	if (child)
-		return child;
+	cIGZWinTextEdit *edit = get_text_edit();
+	if (edit)
+		return edit;
 	if (create_text_edit())
 		return get_text_edit();
 	return 0;
@@ -37,26 +36,26 @@ cIGZWinTextEdit *cGZWinCombo::GetTextEdit()
 #pragma code_seg(".text$009CE973")
 void cGZWinCombo::SetFlag(int32_t mask)
 {
-	if (!(mask & flags))
-		SetFlags(flags | mask);
+	if (!(mask & comboFlags))
+		SetFlags(comboFlags | mask);
 }
 
 #pragma code_seg(".text$009CE9A5")
 void cGZWinCombo::SetFlags(int32_t newFlags)
 {
-	if (newFlags == flags)
+	if (newFlags == comboFlags)
 		return;
-	int32_t changed = flags ^ newFlags;
-	flags = newFlags;
-	if (changed & 1)
-		dirty = true;
+	uint32_t changed = comboFlags ^ newFlags;
+	comboFlags = newFlags;
+	if (changed & kFlagFitWidth)
+		stringWidthDirty = true;
 }
 
 #pragma code_seg(".text$009CE98B")
 void cGZWinCombo::ClearFlag(int32_t mask)
 {
-	if (mask & flags)
-		SetFlags(flags & ~mask);
+	if (mask & comboFlags)
+		SetFlags(comboFlags & ~mask);
 }
 
 #pragma code_seg(".text$009CEC0B")
@@ -67,40 +66,40 @@ void cGZWinCombo::SetFont(cIGZFont *newFont)
 	font = newFont;
 	if (newFont)
 		newFont->AddRef();
-	cIGZWinTextEdit *child = get_text_edit();
-	if (child)
-		child->SetFont(font);
+	cIGZWinTextEdit *edit = get_text_edit();
+	if (edit)
+		edit->SetFont(font);
 }
 
 #pragma code_seg(".text$009CEAA2")
 bool cGZWinCombo::SetFontColor(int32_t index, uint32_t color)
 {
-	if (index < 0 || index >= 3)
+	if (index < 0 || index >= kFontColorCount)
 		return false;
 	bool changed = fontColors[index] != color;
 	fontColors[index] = color;
 	if (changed)
 	{
 		InvalidateSelfAndParents();
-		cIGZWinTextEdit *child = get_text_edit();
-		if (child)
+		cIGZWinTextEdit *edit = get_text_edit();
+		if (edit)
 		{
-			uint32_t id;
+			int32_t textColor;
 			switch (index)
 			{
-			case 0:
-				id = 0;
+			case kFontColorNormal:
+				textColor = cGZWinTextEdit::kColorText;
 				break;
-			case 1:
-				id = 2;
+			case kFontColorDisabled:
+				textColor = cGZWinTextEdit::kColorDisabled;
 				break;
-			case 2:
-				id = 4;
+			case kFontColorHighlighted:
+				textColor = cGZWinTextEdit::kColorHighlighted;
 				break;
 			default:
 				return false;
 			}
-			child->SetFontColor(id, color);
+			edit->SetFontColor(textColor, color);
 		}
 	}
 	return true;
@@ -109,10 +108,10 @@ bool cGZWinCombo::SetFontColor(int32_t index, uint32_t color)
 #pragma code_seg(".text$009CEB16")
 bool cGZWinCombo::GetFontColor(int32_t index, uint32_t &color) const
 {
-	uint32_t c = fontColors[index];
-	if (c != 0xDEADBEEF)
+	uint32_t current = fontColors[index];
+	if (current != kColorNotSet)
 	{
-		color = c;
+		color = current;
 		return true;
 	}
 	return false;
@@ -127,46 +126,46 @@ uint32_t cGZWinCombo::GetFontColor(int32_t index) const
 #pragma code_seg(".text$009CEB34")
 void cGZWinCombo::ClearFontColor(int32_t index)
 {
-	SetFontColor(index, 0xDEADBEEF);
+	SetFontColor(index, kColorNotSet);
 }
 
 #pragma code_seg(".text$009CEC8A")
-bool cGZWinCombo::SetHighlightColor(uint32_t value)
+bool cGZWinCombo::SetHighlightColor(uint32_t color)
 {
-	highlightColor = value;
-	cIGZWinTextEdit *child = get_text_edit();
-	if (child)
-		child->SetFontColor(5, highlightColor);
+	highlightColor = color;
+	cIGZWinTextEdit *edit = get_text_edit();
+	if (edit)
+		edit->SetFontColor(cGZWinTextEdit::kColorHighlightedBackground, highlightColor);
 	return true;
 }
 
 #pragma code_seg(".text$009CECB8")
-bool cGZWinCombo::GetHighlightColor(uint32_t &value) const
+bool cGZWinCombo::GetHighlightColor(uint32_t &color) const
 {
-	uint32_t v = highlightColor;
-	if (v != 0xDEADBEEF)
+	uint32_t current = highlightColor;
+	if (current != kColorNotSet)
 	{
-		value = v;
+		color = current;
 		return true;
 	}
 	return false;
 }
 
 #pragma code_seg(".text$009CECD1")
-bool cGZWinCombo::SetHighlightFillAlpha(float value)
+bool cGZWinCombo::SetHighlightFillAlpha(float alpha)
 {
-	highlightAlpha = value;
-	if (highlightAlpha < gFloatMin)
-		highlightAlpha = 0;
-	if (highlightAlpha > gFloatMax)
-		highlightAlpha = 1;
+	highlightFillAlpha = alpha;
+	if (highlightFillAlpha < gFloatMin)
+		highlightFillAlpha = 0;
+	if (highlightFillAlpha > gFloatMax)
+		highlightFillAlpha = 1;
 	return true;
 }
 
 #pragma code_seg(".text$009CED04")
-bool cGZWinCombo::GetHighlightFillAlpha(float &value) const
+bool cGZWinCombo::GetHighlightFillAlpha(float &alpha) const
 {
-	value = highlightAlpha;
+	alpha = highlightFillAlpha;
 	return true;
 }
 
@@ -179,59 +178,59 @@ bool cGZWinCombo::GetEditable() const
 #pragma code_seg(".text$009CEC4E")
 bool cGZWinCombo::SetEditable(bool value)
 {
-	cIGZWinTextEdit *child = get_text_edit();
-	if (child)
+	cIGZWinTextEdit *edit = get_text_edit();
+	if (edit)
 	{
 		if (value)
-			child->SetFlag(1);
+			edit->SetFlag(cGZWinTextEdit::kFlagEditable);
 		else
-			child->ClearFlag(1);
+			edit->ClearFlag(cGZWinTextEdit::kFlagEditable);
 	}
 	editable = value;
 	return true;
 }
 
 #pragma code_seg(".text$009CED12")
-bool cGZWinCombo::SetDropDownOutlineColor(uint32_t value)
+bool cGZWinCombo::SetDropDownOutlineColor(uint32_t color)
 {
-	outlineColor = value;
+	dropDownOutlineColor = color;
 	return true;
 }
 
 #pragma code_seg(".text$009CED1E")
-bool cGZWinCombo::GetDropDownOutlineColor(uint32_t &value) const
+bool cGZWinCombo::GetDropDownOutlineColor(uint32_t &color) const
 {
-	value = outlineColor;
+	color = dropDownOutlineColor;
 	return true;
 }
 
 #pragma code_seg(".text$009CEA7A")
-bool cGZWinCombo::SetComboDownColor(uint32_t value)
+bool cGZWinCombo::SetComboDownColor(uint32_t color)
 {
-	arrowColor = value;
+	comboDownColor = color;
 	InvalidateSelfAndParents();
 	return true;
 }
 
 #pragma code_seg(".text$009CEA94")
-bool cGZWinCombo::GetComboDownColor(uint32_t &value) const
+bool cGZWinCombo::GetComboDownColor(uint32_t &color) const
 {
-	value = arrowColor;
+	color = comboDownColor;
 	return true;
 }
 
 #pragma code_seg(".text$009CEB45")
-bool cGZWinCombo::SetBtnGutter(int8_t value)
+bool cGZWinCombo::SetBtnGutter(int8_t width)
 {
-	btnWidth = value;
+	btnGutter = width;
 	layout(GetW(), GetH());
 	return true;
 }
 
 #pragma code_seg(".text$009CEB79")
-bool cGZWinCombo::GetBtnGutter(int8_t &value) const
+bool cGZWinCombo::GetBtnGutter(int8_t &width) const
 {
-	value = btnWidth;
+	width = btnGutter;
 	return true;
 }
 
@@ -244,7 +243,7 @@ bool cGZWinCombo::GetTextGutters(int8_t &x, int8_t &y) const
 }
 
 #pragma code_seg(".text$009CED2C")
-bool cGZWinCombo::GZOnMouseDownL(int32_t x, int32_t z, uint32_t mouseFlags)
+bool cGZWinCombo::GZOnMouseDownL(int32_t x, int32_t y, uint32_t flags)
 {
 	do_drop_down();
 	return true;

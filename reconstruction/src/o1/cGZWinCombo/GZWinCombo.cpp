@@ -1,30 +1,32 @@
 // flags: o1
-// The combo box; class and members in cGZWinCombo.h.
-#include <list>
-#include "gzcom.h"
+// cGZWinCombo: construction, setup, and access to the strings.
 #include "cGZWinCombo.h"
+#include "cIGZWinTextEdit.h"
 #include "cIGZWinCtrlMgr.h"
+#include "cIGZFont.h"
+#include "cIGZBuffer.h"
+#include "cIGZString.h"
 
 #pragma code_seg(".text$009CE7B3")
 bool cGZWinCombo::Init()
 {
 	if (IsInitialized())
 		return true;
-	cIGZWinCtrlMgr *svc = RZGetWinCtrlMgr();
-	if (svc)
+	cIGZWinCtrlMgr *ctrlMgr = RZGetWinCtrlMgr();
+	if (ctrlMgr)
 	{
 		if (!arrowImage)
-			SetComboDownArrow(svc->SystemBMP(0x68963ED8), 0);
-		if (arrowColor == 0xDEADBEEF)
-			SetComboDownColor(svc->DefaultColor(0x28963F93));
+			SetComboDownArrow(ctrlMgr->SystemBMP(0x68963ED8), 0);
+		if (comboDownColor == kColorNotSet)
+			SetComboDownColor(ctrlMgr->DefaultColor(0x28963F93));
 		if (!font)
-			SetFont(svc->SystemFont(0x68963C4C));
-		if (fontColors[1] == 0xDEADBEEF)
-			SetFontColor(1, svc->DefaultColor(0x08963FB9));
-		if (fontColors[2] == 0xDEADBEEF)
-			SetFontColor(2, svc->DefaultColor(0x28963FBC));
-		if (highlightColor == 0xDEADBEEF)
-			SetHighlightColor(svc->DefaultColor(0x88963FB4));
+			SetFont(ctrlMgr->SystemFont(0x68963C4C));
+		if (fontColors[kFontColorDisabled] == kColorNotSet)
+			SetFontColor(kFontColorDisabled, ctrlMgr->DefaultColor(0x08963FB9));
+		if (fontColors[kFontColorHighlighted] == kColorNotSet)
+			SetFontColor(kFontColorHighlighted, ctrlMgr->DefaultColor(0x28963FBC));
+		if (highlightColor == kColorNotSet)
+			SetHighlightColor(ctrlMgr->DefaultColor(0x88963FB4));
 	}
 	if (!font)
 		return false;
@@ -53,12 +55,12 @@ bool cGZWinCombo::Shutdown()
 }
 
 #pragma code_seg(".text$009CEA4B")
-void cGZWinCombo::SetFillColor(uint32_t color)
+void cGZWinCombo::SetFillColor(uint32_t nativeColor)
 {
-	cGZWin::SetFillColor(color);
+	cGZWin::SetFillColor(nativeColor);
 	cIGZWinTextEdit *edit = get_text_edit();
 	if (edit)
-		edit->AsIGZWin()->SetFillColor(color);
+		edit->AsIGZWin()->SetFillColor(nativeColor);
 }
 
 #pragma code_seg(".text$009CEB87")
@@ -81,7 +83,7 @@ bool cGZWinCombo::DoMessage(cGZMessage &msg)
 {
 	switch (msg.type)
 	{
-	case 0x9B1552D5:
+	case 0x9B1552D5:   // return in the text field
 		send_combo_changed_msg();
 		break;
 	case 0x9B1552D6:
@@ -106,11 +108,11 @@ bool cGZWinCombo::GetSelection(int32_t &index, cIGZString &text) const
 #pragma code_seg(".text$009CEDFF")
 bool cGZWinCombo::GetStringFromIndex(int32_t index, cIGZString &text) const
 {
-	const cRZString *string;
-	bool result = get_string_address_from_index(index, string);
+	const cRZString *entry;
+	bool result = get_string_address_from_index(index, entry);
 	if (result)
 	{
-		text.Copy(*string);
+		text.Copy(*entry);
 		result = true;
 	}
 	return result;
@@ -120,7 +122,7 @@ bool cGZWinCombo::GetStringFromIndex(int32_t index, cIGZString &text) const
 cIGZWinTextEdit *cGZWinCombo::get_text_edit()
 {
 	cIGZWinTextEdit *edit = 0;
-	if (GetChildAs(0x53430D98, 0x231A1C57, (void **)&edit))
+	if (GetChildAs(kTextEditID, 0x231A1C57, reinterpret_cast<void **>(&edit)))
 	{
 		edit->Release();
 		return edit;
@@ -132,37 +134,37 @@ cIGZWinTextEdit *cGZWinCombo::get_text_edit()
 bool cGZWinCombo::layout(int32_t width, int32_t height)
 {
 	if (!arrowImage)
-		frameH = height;
-	arrowX = width - frameW;
-	arrowY = (height - frameH) / 2;
+		arrowHeight = height;
+	arrowX = width - arrowWidth;
+	arrowY = (height - arrowHeight) / 2;
 	cIGZWinTextEdit *edit = get_text_edit();
 	if (edit)
-		edit->AsIGZWin()->SetSize(arrowX - btnWidth, height);
+		edit->AsIGZWin()->SetSize(arrowX - btnGutter, height);
 	InvalidateSelfAndParents();
 	return true;
 }
 
 #pragma code_seg(".text$009CF1FB")
-bool cGZWinCombo::GetComboDownArrow(cIGZBuffer *&image, cRZRect &rect) const
+bool cGZWinCombo::GetComboDownArrow(cIGZBuffer *&image, cRZRect &imageArea) const
 {
 	image = arrowImage;
-	cRZRect r;
-	r.left = imgLeft;
-	r.top = imgTop;
-	r.right = imgLeft + frameW * 4;
-	r.bottom = frameH + imgTop;
-	rect = r;
+	cRZRect area;
+	area.left = arrowImageLeft;
+	area.top = arrowImageTop;
+	area.right = arrowImageLeft + arrowWidth * 4;
+	area.bottom = arrowHeight + arrowImageTop;
+	imageArea = area;
 	return image != 0;
 }
 
 #pragma code_seg(".text$009CF2DD")
 bool cGZWinCombo::GetMinMaxInfo(cRZRect &info)
 {
-	info.left = frameW;
+	info.left = arrowWidth;
 	if (arrowImage)
 	{
-		info.left = frameW;
-		info.top = frameH;
+		info.left = arrowWidth;
+		info.top = arrowHeight;
 	}
 	else
 	{
@@ -171,11 +173,11 @@ bool cGZWinCombo::GetMinMaxInfo(cRZRect &info)
 	}
 	if (get_text_edit())
 	{
-		info.left += btnWidth + 1;
-		int32_t h = info.top;
-		if (h < 1)
-			h = 1;
-		info.top = h;
+		info.left += btnGutter + 1;
+		int32_t height = info.top;
+		if (height < 1)
+			height = 1;
+		info.top = height;
 	}
 	info.right = 0x7FFFFFFF;
 	info.bottom = 0x7FFFFFFF;
@@ -201,11 +203,11 @@ bool cGZWinCombo::GetIndexFromString(int32_t &index, const cIGZString &text) con
 #pragma code_seg(".text$009CF38C")
 bool cGZWinCombo::get_string_address_from_index(int32_t index, const cRZString *&text) const
 {
-	int32_t n = stringCount;
-	if (index <= n - 1)
+	int32_t count = stringCount;
+	if (index <= count - 1)
 	{
 		std::list<cRZString>::const_iterator it = strings.begin();
-		for (int32_t i = 0; i < n; i++)
+		for (int32_t i = 0; i < count; i++)
 		{
 			if (i == index)
 			{
@@ -220,32 +222,32 @@ bool cGZWinCombo::get_string_address_from_index(int32_t index, const cRZString *
 
 #pragma code_seg(".text$009CF772")
 #pragma optimize("y", off)
-cGZWinCombo::cGZWinCombo(bool ed) : flags(0)
+cGZWinCombo::cGZWinCombo(bool editable) : comboFlags(0)
 {
 	selection = -1;
-	highlightAlpha = 1.0f;
-	locked = false;
+	highlightFillAlpha = 1.0f;
+	droppedDown = false;
 	stringCount = 0;
 	font = 0;
-	highlightColor = 0xDEADBEEF;
-	outlineColor = 0;
-	editable = ed;
+	highlightColor = kColorNotSet;
+	dropDownOutlineColor = 0;
+	this->editable = editable;
 	arrowImage = 0;
-	imgLeft = 0;
-	imgTop = 0;
-	frameW = 0x10;
-	frameH = 8;
+	arrowImageLeft = 0;
+	arrowImageTop = 0;
+	arrowWidth = 0x10;
+	arrowHeight = 8;
 	arrowX = 0;
 	arrowY = 0;
-	frameX = 0;
-	arrowColor = 0xDEADBEEF;
-	btnWidth = 1;
+	arrowFrameX = 0;
+	comboDownColor = kColorNotSet;
+	btnGutter = 1;
 	textGutterX = 3;
 	textGutterY = 0;
-	dirty = false;
-	textWidth = 0;
-	for (int i = 0; i < 3; i++)
-		fontColors[i] = 0xDEADBEEF;
+	stringWidthDirty = false;
+	maxStringWidth = 0;
+	for (int i = 0; i < kFontColorCount; i++)
+		fontColors[i] = kColorNotSet;
 	SetFillColor(RZGetWinCtrlMgr()->DefaultColor(0xA8963FB2));
 }
 

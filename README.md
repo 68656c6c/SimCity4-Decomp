@@ -70,14 +70,14 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
 | Functions | 4,809 | 1,731 | 17,319 | 73% |
-| Types | 25,005 | 1,918 | 15,350 | 36% |
+| Types | 25,005 | 1,918 | 15,358 | 36% |
 | Members | 20,962 | 15,465 | 31,282 | 46% |
 | Virtual methods | 11,849 | 1,908 | 22,433 | 62% |
-| Parameters | 4,330 | 17,586 | 26,426 | 55% |
-| Locals | 3,686 | 29,255 | 50,502 | 61% |
+| Parameters | 4,330 | 17,585 | 26,428 | 55% |
+| Locals | 3,686 | 29,244 | 50,513 | 61% |
 | Globals | 3,761 | 12 | 1,291 | 25% |
-| Other | 441 | 154 | 5,034 | 89% |
-| **All** | 74,843 | 68,029 | 169,637 | 54% |
+| Other | 441 | 154 | 5,043 | 89% |
+| **All** | 74,843 | 68,017 | 169,667 | 54% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 

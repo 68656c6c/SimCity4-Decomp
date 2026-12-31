@@ -1,32 +1,30 @@
 // flags: o1
-// The combo box; class and members in cGZWinCombo.h.
-#include <list>
-#include "gzcom.h"
+// cGZWinCombo: paints the arrow button, from its image or as a bevel.
 #include "cGZWinCombo.h"
+#include "cIGZBuffer.h"
 #include "cIGZDrawContext.h"
 
-void __cdecl RZDrawBevelRect(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
+void RZDrawBevelRect(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
 
 #pragma code_seg(".text$009CF241")
 bool cGZWinCombo::GZPaint()
 {
-	cIGZBuffer *img = arrowImage;
-	cRZRect dst;
-	int32_t dx = arrowX + rect24.left;
-	int32_t dy = arrowY + rect24.top;
-	dst.left = dx;
-	dst.right = dx + frameW;
-	dst.top = dy;
-	dst.bottom = dy + frameH;
-	if (img)
+	cIGZBuffer *image = arrowImage;
+	cRZRect target;
+	int32_t x = arrowX + rect24.left;
+	int32_t y = arrowY + rect24.top;
+	target.left = x;
+	target.right = x + arrowWidth;
+	target.top = y;
+	target.bottom = y + arrowHeight;
+	if (image)
 	{
-		cRZRect src(frameX, imgTop, frameX + frameW, imgTop + frameH);
-		member6C->Blt(img, src, dst);
+		cRZRect source(arrowFrameX, arrowImageTop, arrowFrameX + arrowWidth, arrowImageTop + arrowHeight);
+		member6C->Blt(image, source, target);
 	}
 	else
-		RZDrawBevelRect(member6C, &dst, arrowColor, !locked, 1);
+		RZDrawBevelRect(member6C, &target, comboDownColor, !droppedDown, 1);
 	return true;
 }
-
 
 #pragma code_seg()

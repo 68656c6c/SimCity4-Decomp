@@ -14,6 +14,16 @@ struct cRZRect;
 class cIGZWinCombo : public cIGZUnknown
 {
 public:
+	// The Mac build has this type for the index of SetFontColor; the names of its values are ours.
+	// The combo box passes the colors on to its text field as kColorText, kColorDisabled and kColorHighlighted.
+	enum tFontColorIdx
+	{
+		kFontColorNormal = 0,
+		kFontColorDisabled = 1,
+		kFontColorHighlighted = 2,
+		kFontColorCount = 3
+	};
+
 	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
 	virtual cIGZWinTextEdit *GetLineInput() = 0;
 	virtual cIGZWinTextEdit *GetTextEdit() = 0;
