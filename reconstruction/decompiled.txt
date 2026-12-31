@@ -3352,12 +3352,12 @@
 00A92D28 8 rdata  # __real@3fe0000000000000  src/game/cDX7View/SoftDriverColor.cpp
 00AA74E8 8 rdata  # __real@3fd0000000000000  src/game/cDX7View/SoftDriverColor.cpp
 00ACC4B8 8 rdata  # __real@40ffffe000000000  src/game/cDX7View/SoftDriverColor.cpp
-009A1EE6 29 text  # ??0cBrowserEntryA@@QAE@XZ  src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
-009A1DB8 1C text  # ??1cBrowserEntryA@@QAE@XZ  src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
-009A1F0F 16 text  # ??0cBrowserEntryC@@QAE@XZ  src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
-009A1F25 17 text  # ??0cBrowserEntryD@@QAE@XZ  src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
-009A1F3C 1F text  # ??0cBrowserEntryB@@QAE@XZ  src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
-009A1F5B 1C text  # ??1cBrowserEntryB@@QAE@XZ  src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
+009A1EE6 29 text  # ??0FileListEntry@cGZWinFileBrowser@@QAE@XZ  src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
+009A1DB8 1C text  # ??1FileListEntry@cGZWinFileBrowser@@QAE@XZ  src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
+009A1F0F 16 text  # ??0FilterEntry@cGZWinFileBrowser@@QAE@XZ  src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
+009A1F25 17 text  # ??0DriveListEntry@cGZWinFileBrowser@@QAE@XZ  src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
+009A1F3C 1F text  # ??0SelectionStrings@cGZWinFileBrowser@@QAE@XZ  src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
+009A1F5B 1C text  # ??1SelectionStrings@cGZWinFileBrowser@@QAE@XZ  src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
 0099FC70 18 text  # ?Release@cGZWinFileBrowser@@UAEIXZ  src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
 0099FC88 22 text  # ?QueryInterface@cGZWinFileBrowser@@UAE_NIPAPAX@Z  src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
 0099FCAA 55 text  # ?EndDialog@cGZWinFileBrowser@@UAEXI@Z  src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
@@ -3372,7 +3372,7 @@
 009A0089 2D text  # ?SetArea@cGZWinFileBrowser@@UAEXHHHH@Z  src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
 009A00B6 24 text  # ?SetCurrentDirectoryLocation@cGZWinFileBrowser@@UAE_NPAVcIGZString@@@Z  src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
 009A00DA 22 text  # ?GetDefaultSelection@cGZWinFileBrowser@@UAE_NPAIPAVcIGZString@@1@Z  src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
-009A00FC 35 text  # ?GetSelectionInternal@cGZWinFileBrowser@@UAE_NPAUcGZFileBrowserSelection@@@Z  src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
+009A00FC 35 text  # ?GetSelectionInternal@cGZWinFileBrowser@@UAE_NPAUSelection@cIGZWinFileBrowser@@@Z  src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
 009A0131 14 text  # ?SetNewDirectoryName@cGZWinFileBrowser@@UAE_NPAVcIGZString@@@Z  src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
 009A0145 2B text  # ?SetFileSort@cGZWinFileBrowser@@UAE_NII@Z  src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
 009A0170 1D text  # ?GetFileSort@cGZWinFileBrowser@@UAE_NPAI0@Z  src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
@@ -6205,7 +6205,7 @@
 0047AA30 8 text  # ?QueryInterface@cGZWinFileBrowser@@W3AE_NIPAPAX@Z  src/o1/cGZWinFileBrowser/GZWinFileBrowser3.cpp
 0047AA40 8 text  # ?Release@cGZWinFileBrowser@@W3AEIXZ  src/o1/cGZWinFileBrowser/GZWinFileBrowser3.cpp
 005F8F80 8 text  # ?AddRef@cGZWinFileBrowser@@W3AEIXZ  src/o1/cGZWinFileBrowser/GZWinFileBrowser3.cpp
-009A305A 33 text  # ?erase@?$vector@V?$vector@IV?$allocator@I@_STL@@@_STL@@V?$allocator@V?$vector@IV?$allocator@I@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@IV?$allocator@I@_STL@@@2@PAV32@0@Z  src/o1/cGZWinFileBrowser/GZWinFileBrowser3.cpp
+009A305A 33 text  # ?erase@?$vector@V?$vector@PAUFilterEntry@cGZWinFileBrowser@@V?$allocator@PAUFilterEntry@cGZWinFileBrowser@@@_STL@@@_STL@@V?$allocator@V?$vector@PAUFilterEntry@cGZWinFileBrowser@@V?$allocator@PAUFilterEntry@cGZWinFileBrowser@@@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@PAUFilterEntry@cGZWinFileBrowser@@V?$allocator@PAUFilterEntry@cGZWinFileBrowser@@@_STL@@@2@PAV32@0@Z  src/o1/cGZWinFileBrowser/GZWinFileBrowser3.cpp
 009A3232 8 text  # ??_EcGZWinFileBrowser@@W3AEPAXI@Z  src/o1/cGZWinFileBrowser/GZWinFileBrowser3.cpp
 009A35DD 1C text  # ??_GcGZWinFileBrowser@@UAEPAXI@Z  src/o1/cGZWinFileBrowser/GZWinFileBrowser3.cpp
 00ADCF30 25C rdata  # ??_7cGZWinFileBrowser@@6BcGZWin@@@  src/o1/cGZWinFileBrowser/GZWinFileBrowser3.cpp
@@ -12810,7 +12810,7 @@
 0087A74B C7 text  # ?OnTick@cGZFramework@@UAEXI@Z  src/o1/cGZFramework/D45_OnTick.cpp
 009D80AD 296 text  # ?CalcImageSizes@cGZWinScrollbar2@@QAEXXZ  src/o1/cGZWinScrollbar2/D45_CalcSizes.cpp
 008E1160 6F text  # ?IsWin95@@YA_NXZ  src/game/_unsorted/D46_IsWin95.cpp
-009A423E 167 text  # ?Slot19@cGZWinFileBrowser@@UAE_NI@Z  src/o1/cGZWinFileBrowser/D46_Slot19.cpp
+009A423E 167 text  # ?SetSelection@cGZWinFileBrowser@@UAE_NPAVcIGZString@@@Z  src/o1/cGZWinFileBrowser/D46_Slot19.cpp
 0093B508 1C6 text  # ?UpdatePitch@cHitTrackPlayer@@QAE_NXZ  src/o1/cHitTrackPlayer/D46_SyncPan.cpp
 00AD2B80 8 rdata  # __real@3ff0f38f92d97963  src/o1/cHitTrackPlayer/D46_SyncPan.cpp
 008986E3 6A text  # ?Reserve@sU16Vec2@@QAEXI@Z  src/o1/cGZFont/D48_U16Reserve.cpp
@@ -33052,7 +33052,7 @@
 009913B0 8A text  # ?ShutdownCache@cGZBufferSimGLCache_009913B0@@QAEXXZ  src/game/_unsorted/SUB12220154_009913B0_MU.cpp
 0099C498 260 text  # ?PlotPresent@cGZWin@@UAE_NXZ  src/o1/cGZWin/SUB12220154_0099C498_MU.cpp
 009A0FEE 175 text  # ?MakeButtonImage@cGZWinFileBrowser@@QAE_NPAPAVcIGZBuffer@@@Z  src/o1/cGZWinFileBrowser/SUB12220154_009A0FEE_MU.cpp
-009A330C 13B text  # ?Slot93@cGZWinFileBrowser_009A330C@@UAE_NXZ  src/o1/cGZWinFileBrowser/SUB12220154_009A330C_MU.cpp
+009A330C 13B text  # ?Slot93@cGZWinFileBrowser@@UAE_NXZ  src/o1/cGZWinFileBrowser/SUB12220154_009A330C_MU.cpp
 009A3B67 15A text  # ?FitStringIntoWidth_009A3B67@@YAXAAVcRZString@@HPAVcIGZFont@@@Z  src/o1/cGZWinFileBrowser/SUB12220154_009A3B67_MU.cpp
 009A7405 172 text  # ?SetScrollBarPositions@cGZWinGrid@@QAE_NXZ  src/o1/cGZWinGrid/SUB12220154_009A7405_MU.cpp
 009AD817 11A text  # ?ScrollCellsHorizontally@cGZWinGrid@@UAE_NH@Z  src/o1/cGZWinGrid/SUB12220154_009AD817_MU.cpp

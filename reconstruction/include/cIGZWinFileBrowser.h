@@ -3,7 +3,6 @@
 
 #include "gzcom.h"
 
-struct cGZFileBrowserSelection;
 class cIGZBuffer;
 class cIGZFont;
 class cIGZString;
@@ -12,6 +11,18 @@ class cIGZWin;
 class __declspec(novtable) cIGZWinFileBrowser : public cIGZUnknown
 {
 public:
+	// What is selected, filled by slots 18 and 90 (0x009A00FC). The strings belong to the window. The name is the original one (Mac signature of
+	// 0x009A00FC); the member names are ours.
+	struct Selection
+	{
+		uint32_t type;           // 0: the parent directory, 1: a directory, 2: a file
+		uint32_t filterValue;    // +0x04, of the filter that a file came through; else 0
+		cIGZString *path;        // +0x08, directory and name
+		cIGZString *directory;   // +0x0C
+		cIGZString *name;        // +0x10
+	};
+	typedef char Selection_size[sizeof(Selection) == 0x14 ? 1 : -1];
+
 	virtual cIGZWin *AsIGZWin() = 0;                                     // 3
 	virtual void EndDialog(uint32_t code) = 0;                           // 4
 	virtual void SetFlagBits(uint32_t flag) = 0;                         // 5
@@ -27,8 +38,8 @@ public:
 	virtual bool Slot15(cIGZString *path) = 0;                           // 15 (ChangeDirectory?)
 	virtual bool GetDirectoryTextB(cIGZString *out) = 0;                 // 16
 	virtual bool SetCurrentDirectoryLocation(cIGZString *path) = 0;      // 17
-	virtual bool Slot18(cGZFileBrowserSelection *out) = 0;                                 // 18
-	virtual bool Slot19(uint32_t a) = 0;                                 // 19
+	virtual bool Slot18(Selection *out) = 0;                                 // 18
+	virtual bool SetSelection(cIGZString *path) = 0;                     // 19
 	virtual bool Slot20(uint32_t index, cIGZString *name, cIGZUnknown **object, uint32_t *value, uint32_t filterIndex) = 0;   // 20
 	virtual bool Slot21(cIGZString *name, cIGZUnknown *object, uint32_t value, uint32_t filterIndex) = 0;   // 21
 	virtual bool Slot22(cIGZString *name, uint32_t filterIndex) = 0;                     // 22
@@ -99,7 +110,7 @@ public:
 	virtual void SetBackgroundTransparent(bool transparent) = 0;         // 87
 	virtual bool Slot88() = 0;                                           // 88 (thunk to GZPaint)
 	virtual void FinalRelease() = 0;                                     // 89
-	virtual bool GetSelectionInternal(cGZFileBrowserSelection *out) = 0; // 90
+	virtual bool GetSelectionInternal(Selection *out) = 0; // 90
 	virtual bool Slot91() = 0;                                           // 91
 	virtual void Slot92() = 0;                                           // 92
 	virtual bool Slot93() = 0;                                           // 93

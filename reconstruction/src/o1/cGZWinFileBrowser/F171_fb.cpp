@@ -31,30 +31,14 @@ typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactor
 
 #include <string>
 #include <algorithm>
-#include "cFileBrowserField.h"
 #include "cFileListColumn.h"
 #include "cGZWinFileBrowser.h"
+#include "cIGZWinBtn.h"
+#include "cIGZWinCombo.h"
+#include "cIGZWinGrid.h"
+#include "cIGZWinText.h"
+#include "cIGZWinTextEdit.h"
 #pragma warning(disable: 4716)
-
-// ---- cGZWinFileBrowser (name from the Mac build symbols; interface ID
-// 0x3AA52E64 = cIGZWinFileBrowser): a file-chooser window. Like cGZWinBtn the
-// interface is the FIRST base (cIGZWinFileBrowser at +0, cGZWin at +4, own
-// members from +0xDC). cGZWin overrides are compiled with `this` at +4; the
-// interface side is named after the Mac symbols where the code agrees with
-// them (inferred), else numbered by vtable slot.
-
-// (controls: AsIGZWin sits at slot 3 for most, at slot 5 for the list controls)
-class cIGZCtlA : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
-};
-class cIGZCtlB : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 5
-};
 
 __forceinline void ReleaseSlot171(cIGZUnknown **pp)
 {
@@ -71,28 +55,28 @@ bool cGZWinFileBrowser::Shutdown()
 	Slot104();
 	Slot105();
 	LayoutControls();
-	ReleaseSlot171(&controlE8[0]);
-	ReleaseSlot171(&controlE8[1]);
-	ReleaseSlot171(&controlE8[2]);
-	ReleaseSlot171(&controlE8[3]);
-	ReleaseSlot171(&controlE8[4]);
-	ReleaseSlot171(&controlE8[5]);
-	ReleaseSlot171(&controlE8[6]);
-	ReleaseSlot171(&controlE8[7]);
-	ReleaseSlot171(&controlE8[8]);
-	ReleaseSlot171(&controlE8[9]);
-	ReleaseSlot171(&controlE8[10]);
-	ReleaseSlot171(&controlE8[11]);
-	ReleaseSlot171(&controlE8[12]);
+	ReleaseSlot171((cIGZUnknown **)&driveGrid);
+	ReleaseSlot171((cIGZUnknown **)&driveListGrid);
+	ReleaseSlot171((cIGZUnknown **)&driveListButton);
+	ReleaseSlot171((cIGZUnknown **)&parentDirectoryButton);
+	ReleaseSlot171((cIGZUnknown **)&newDirectoryButton);
+	ReleaseSlot171((cIGZUnknown **)&fileGrid);
+	ReleaseSlot171((cIGZUnknown **)&nameEdit);
+	ReleaseSlot171((cIGZUnknown **)&filterCombo);
+	ReleaseSlot171((cIGZUnknown **)&okButton);
+	ReleaseSlot171((cIGZUnknown **)&cancelButton);
+	ReleaseSlot171((cIGZUnknown **)&lookInLabel);
+	ReleaseSlot171((cIGZUnknown **)&fileNameLabel);
+	ReleaseSlot171((cIGZUnknown **)&fileTypeLabel);
 	ReleaseSlot171((cIGZUnknown **)&defaultFont);
 	for (int i = 0; i < 7; i++)
 		ReleaseSlot171((cIGZUnknown **)&iconBuffers[i]);
 	for (int i = 0; i < 4; i++)
 		ReleaseSlot171((cIGZUnknown **)&buttonBuffers[i]);
 	ReleaseSlot171((cIGZUnknown **)&bgImage);
-	ReleaseSlot171((cIGZUnknown **)&fields[0].font);
-	ReleaseSlot171((cIGZUnknown **)&fields[1].font);
-	ReleaseSlot171((cIGZUnknown **)&fields[3].font);
+	ReleaseSlot171((cIGZUnknown **)&nameField.font);
+	ReleaseSlot171((cIGZUnknown **)&typeField.font);
+	ReleaseSlot171((cIGZUnknown **)&driveField.font);
 	return cGZWin::Shutdown();
 }
 #pragma code_seg()
@@ -109,91 +93,91 @@ void cGZWinFileBrowser::EnableChildControl(uint32_t id, bool enable)
 			switch (id)
 			{
 			case 0:
-				if (controlE8[0])
+				if (driveGrid)
 				{
-					ChildRemove(static_cast<cIGZCtlB *>(controlE8[0])->AsIGZWin());
-					controlE8[0]->Release();
-					controlE8[0] = NULL;
+					ChildRemove(driveGrid->AsIGZWin());
+					driveGrid->Release();
+					driveGrid = NULL;
 				}
 				break;
 			case 2:
-				if (controlE8[2])
+				if (driveListButton)
 				{
-					ChildRemove(static_cast<cIGZCtlA *>(controlE8[2])->AsIGZWin());
-					controlE8[2]->Release();
-					controlE8[2] = NULL;
+					ChildRemove(driveListButton->AsIGZWin());
+					driveListButton->Release();
+					driveListButton = NULL;
 				}
 				break;
 			case 3:
-				if (controlE8[3])
+				if (parentDirectoryButton)
 				{
-					ChildRemove(static_cast<cIGZCtlA *>(controlE8[3])->AsIGZWin());
-					controlE8[3]->Release();
-					controlE8[3] = NULL;
+					ChildRemove(parentDirectoryButton->AsIGZWin());
+					parentDirectoryButton->Release();
+					parentDirectoryButton = NULL;
 				}
 				break;
 			case 4:
-				if (controlE8[4])
+				if (newDirectoryButton)
 				{
-					ChildRemove(static_cast<cIGZCtlA *>(controlE8[4])->AsIGZWin());
-					controlE8[4]->Release();
-					controlE8[4] = NULL;
+					ChildRemove(newDirectoryButton->AsIGZWin());
+					newDirectoryButton->Release();
+					newDirectoryButton = NULL;
 				}
 				break;
 			case 6:
-				if (controlE8[6])
+				if (nameEdit)
 				{
-					ChildRemove(static_cast<cIGZCtlB *>(controlE8[6])->AsIGZWin());
-					controlE8[6]->Release();
-					controlE8[6] = NULL;
+					ChildRemove(nameEdit->AsIGZWin());
+					nameEdit->Release();
+					nameEdit = NULL;
 				}
 				break;
 			case 7:
-				if (controlE8[7])
+				if (filterCombo)
 				{
-					ChildRemove(static_cast<cIGZCtlA *>(controlE8[7])->AsIGZWin());
-					controlE8[7]->Release();
-					controlE8[7] = NULL;
+					ChildRemove(filterCombo->AsIGZWin());
+					filterCombo->Release();
+					filterCombo = NULL;
 				}
 				break;
 			case 8:
-				if (controlE8[8])
+				if (okButton)
 				{
-					ChildRemove(static_cast<cIGZCtlA *>(controlE8[8])->AsIGZWin());
-					controlE8[8]->Release();
-					controlE8[8] = NULL;
+					ChildRemove(okButton->AsIGZWin());
+					okButton->Release();
+					okButton = NULL;
 				}
 				break;
 			case 9:
-				if (controlE8[9])
+				if (cancelButton)
 				{
-					ChildRemove(static_cast<cIGZCtlA *>(controlE8[9])->AsIGZWin());
-					controlE8[9]->Release();
-					controlE8[9] = NULL;
+					ChildRemove(cancelButton->AsIGZWin());
+					cancelButton->Release();
+					cancelButton = NULL;
 				}
 				break;
 			case 10:
-				if (controlE8[10])
+				if (lookInLabel)
 				{
-					ChildRemove(static_cast<cIGZCtlA *>(controlE8[10])->AsIGZWin());
-					controlE8[10]->Release();
-					controlE8[10] = NULL;
+					ChildRemove(lookInLabel->AsIGZWin());
+					lookInLabel->Release();
+					lookInLabel = NULL;
 				}
 				break;
 			case 11:
-				if (controlE8[11])
+				if (fileNameLabel)
 				{
-					ChildRemove(static_cast<cIGZCtlA *>(controlE8[11])->AsIGZWin());
-					controlE8[11]->Release();
-					controlE8[11] = NULL;
+					ChildRemove(fileNameLabel->AsIGZWin());
+					fileNameLabel->Release();
+					fileNameLabel = NULL;
 				}
 				break;
 			case 12:
-				if (controlE8[12])
+				if (fileTypeLabel)
 				{
-					ChildRemove(static_cast<cIGZCtlA *>(controlE8[12])->AsIGZWin());
-					controlE8[12]->Release();
-					controlE8[12] = NULL;
+					ChildRemove(fileTypeLabel->AsIGZWin());
+					fileTypeLabel->Release();
+					fileTypeLabel = NULL;
 				}
 				break;
 			}

@@ -32,17 +32,9 @@ typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactor
 
 #include <string>
 #include <algorithm>
-#include "cFileBrowserField.h"
 #include "cFileListColumn.h"
 #include "cGZWinFileBrowser.h"
 #pragma warning(disable: 4716)
-
-// ---- cGZWinFileBrowser (name from the Mac build symbols; interface ID
-// 0x3AA52E64 = cIGZWinFileBrowser): a file-chooser window. Like cGZWinBtn the
-// interface is the FIRST base (cIGZWinFileBrowser at +0, cGZWin at +4, own
-// members from +0xDC). cGZWin overrides are compiled with `this` at +4; the
-// interface side is named after the Mac symbols where the code agrees with
-// them (inferred), else numbered by vtable slot.
 
 #pragma code_seg(".text$0099EE91")
 void cGZWinFileBrowser::SetButtonBuffer(uint32_t index, cIGZBuffer *buffer)
@@ -58,23 +50,23 @@ void cGZWinFileBrowser::SetButtonBuffer(uint32_t index, cIGZBuffer *buffer)
 			buttonBuffers[index] = buffer;
 			if (index == 0)
 			{
-				if (button108)
-					button108->SetBuffer(buffer);
+				if (okButton)
+					okButton->SetBuffer(buffer);
 			}
 			else if (index == 1)
 			{
-				if (button10C)
-					button10C->SetBuffer(buffer);
+				if (cancelButton)
+					cancelButton->SetBuffer(buffer);
 			}
 			else if (index == 2)
 			{
-				if (buttonF4)
-					buttonF4->SetBuffer(buffer);
+				if (parentDirectoryButton)
+					parentDirectoryButton->SetBuffer(buffer);
 			}
 			else if (index == 3)
 			{
-				if (buttonF8)
-					buttonF8->SetBuffer(buffer);
+				if (newDirectoryButton)
+					newDirectoryButton->SetBuffer(buffer);
 			}
 		}
 	}

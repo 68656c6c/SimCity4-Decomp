@@ -3159,12 +3159,12 @@
 00000000 X __real@3ff0000000000000  # src/game/cDX7View/SoftDriverColor.cpp
 00000000 X __real@40ffffe000000000  # src/game/cDX7View/SoftDriverColor.cpp
 00000000 X __real@bff0000000000000  # src/game/cDX7View/SoftDriverColor.cpp
-00000000 X ??0cBrowserEntryA@@QAE@XZ  # src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
-00000000 X ??0cBrowserEntryB@@QAE@XZ  # src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
-00000000 X ??0cBrowserEntryC@@QAE@XZ  # src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
-00000000 X ??0cBrowserEntryD@@QAE@XZ  # src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
-00000000 X ??1cBrowserEntryA@@QAE@XZ  # src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
-00000000 X ??1cBrowserEntryB@@QAE@XZ  # src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
+00000000 X ??0FileListEntry@cGZWinFileBrowser@@QAE@XZ  # src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
+00000000 X ??0SelectionStrings@cGZWinFileBrowser@@QAE@XZ  # src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
+00000000 X ??0FilterEntry@cGZWinFileBrowser@@QAE@XZ  # src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
+00000000 X ??0DriveListEntry@cGZWinFileBrowser@@QAE@XZ  # src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
+00000000 X ??1FileListEntry@cGZWinFileBrowser@@QAE@XZ  # src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
+00000000 X ??1SelectionStrings@cGZWinFileBrowser@@QAE@XZ  # src/o1/cBrowserEntryB/GZWinFileBrowserEntries.cpp
 00000000 X ??_7cRZString@@6B@  # src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
 00000000 X ??_EcRZString@@UAEPAXI@Z  # src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
 00000000 X ?ClearFlagBits@cGZWinFileBrowser@@UAEXI@Z  # src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
@@ -3192,7 +3192,7 @@
 00000000 X ?GetOutlineUse@cGZWinFileBrowser@@UAE_NXZ  # src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
 00000000 X ?GetParentDirectoryText@cGZWinFileBrowser@@UAE_NPAVcIGZString@@@Z  # src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
 00000000 X ?GetRowHeight@cGZWinFileBrowser@@UAEIXZ  # src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
-00000000 X ?GetSelectionInternal@cGZWinFileBrowser@@UAE_NPAUcGZFileBrowserSelection@@@Z  # src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
+00000000 X ?GetSelectionInternal@cGZWinFileBrowser@@UAE_NPAUSelection@cIGZWinFileBrowser@@@Z  # src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
 00000000 X ?GetTypeColumnWidth@cGZWinFileBrowser@@UAEIXZ  # src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
 00000000 X ?GetTypeFieldAlignment@cGZWinFileBrowser@@UAEHXZ  # src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
 00000000 X ?GetTypeFieldColors@cGZWinFileBrowser@@UAEIH@Z  # src/o1/cGZWinFileBrowser/GZWinFileBrowser.cpp
@@ -6055,7 +6055,7 @@
 00000000 X ?GoToParentDirectory@cGZWinFileBrowser@@QAE_NXZ  # src/o1/cGZWinFileBrowser/GZWinFileBrowser3.cpp
 00000000 X ?QueryInterface@cGZWinFileBrowser@@W3AE_NIPAPAX@Z  # src/o1/cGZWinFileBrowser/GZWinFileBrowser3.cpp
 00000000 X ?Release@cGZWinFileBrowser@@W3AEIXZ  # src/o1/cGZWinFileBrowser/GZWinFileBrowser3.cpp
-00000000 X ?erase@?$vector@V?$vector@IV?$allocator@I@_STL@@@_STL@@V?$allocator@V?$vector@IV?$allocator@I@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@IV?$allocator@I@_STL@@@2@PAV32@0@Z  # src/o1/cGZWinFileBrowser/GZWinFileBrowser3.cpp
+00000000 X ?erase@?$vector@V?$vector@PAUFilterEntry@cGZWinFileBrowser@@V?$allocator@PAUFilterEntry@cGZWinFileBrowser@@@_STL@@@_STL@@V?$allocator@V?$vector@PAUFilterEntry@cGZWinFileBrowser@@V?$allocator@PAUFilterEntry@cGZWinFileBrowser@@@_STL@@@_STL@@@2@@_STL@@QAEPAV?$vector@PAUFilterEntry@cGZWinFileBrowser@@V?$allocator@PAUFilterEntry@cGZWinFileBrowser@@@_STL@@@2@PAV32@0@Z  # src/o1/cGZWinFileBrowser/GZWinFileBrowser3.cpp
 00000000 X ?GZOnMouseWheel@cGZWinHTML@@UAE_NHHIH@Z  # src/o1/cHW/HtmlWindow2.cpp
 00000000 X ?Shutdown@cGZWinHTML@@UAE_NXZ  # src/o1/cHW/HtmlWindow2.cpp
 00000000 X ??1?$cRZSysServPtrGame@VcIGZWWWSystem@@$0EEJLBJBC@$0EEJLBJDJ@@@QAE@XZ  # src/o1/cHoldH/HtmlWindowEH.cpp
@@ -12627,7 +12627,7 @@
 00000000 X ?OnTick@cGZFramework@@UAEXI@Z  # src/o1/cGZFramework/D45_OnTick.cpp
 00000000 X ?CalcImageSizes@cGZWinScrollbar2@@QAEXXZ  # src/o1/cGZWinScrollbar2/D45_CalcSizes.cpp
 00000000 X ?IsWin95@@YA_NXZ  # src/game/_unsorted/D46_IsWin95.cpp
-00000000 X ?Slot19@cGZWinFileBrowser@@UAE_NI@Z  # src/o1/cGZWinFileBrowser/D46_Slot19.cpp
+00000000 X ?SetSelection@cGZWinFileBrowser@@UAE_NPAVcIGZString@@@Z  # src/o1/cGZWinFileBrowser/D46_Slot19.cpp
 00000000 X ?UpdatePitch@cHitTrackPlayer@@QAE_NXZ  # src/o1/cHitTrackPlayer/D46_SyncPan.cpp
 00000000 X __real@3ff0f38f92d97963  # src/o1/cHitTrackPlayer/D46_SyncPan.cpp
 00000000 X ?Reserve@sU16Vec2@@QAEXI@Z  # src/o1/cGZFont/D48_U16Reserve.cpp
@@ -31477,7 +31477,7 @@
 00000000 X ?ShutdownCache@cGZBufferSimGLCache_009913B0@@QAEXXZ  # src/game/_unsorted/SUB12220154_009913B0_MU.cpp
 00000000 X ?PlotPresent@cGZWin@@UAE_NXZ  # src/o1/cGZWin/SUB12220154_0099C498_MU.cpp
 00000000 X ?MakeButtonImage@cGZWinFileBrowser@@QAE_NPAPAVcIGZBuffer@@@Z  # src/o1/cGZWinFileBrowser/SUB12220154_009A0FEE_MU.cpp
-00000000 X ?Slot93@cGZWinFileBrowser_009A330C@@UAE_NXZ  # src/o1/cGZWinFileBrowser/SUB12220154_009A330C_MU.cpp
+00000000 X ?Slot93@cGZWinFileBrowser@@UAE_NXZ  # src/o1/cGZWinFileBrowser/SUB12220154_009A330C_MU.cpp
 00000000 X ?FitStringIntoWidth_009A3B67@@YAXAAVcRZString@@HPAVcIGZFont@@@Z  # src/o1/cGZWinFileBrowser/SUB12220154_009A3B67_MU.cpp
 00000000 X ?SetScrollBarPositions@cGZWinGrid@@QAE_NXZ  # src/o1/cGZWinGrid/SUB12220154_009A7405_MU.cpp
 00000000 X ?ScrollCellsHorizontally@cGZWinGrid@@UAE_NH@Z  # src/o1/cGZWinGrid/SUB12220154_009AD817_MU.cpp

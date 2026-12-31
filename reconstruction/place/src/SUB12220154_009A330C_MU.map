@@ -17,7 +17,7 @@ R ??1?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ
 R ??0?$_List_base@W4eDriveKind_009A330C@@V?$allocator@W4eDriveKind_009A330C@@@_STL@@@_STL@@QAE@ABV?$allocator@W4eDriveKind_009A330C@@@1@@Z
 R ??1?$_List_base@W4eDriveKind_009A330C@@V?$allocator@W4eDriveKind_009A330C@@@_STL@@@_STL@@QAE@XZ
 R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
-R ?push_back@?$list@PAUcDriveEntry_009A330C@@V?$allocator@PAUcDriveEntry_009A330C@@@_STL@@@_STL@@QAEXABQAUcDriveEntry_009A330C@@@Z
+R ?push_back@?$list@PAUDriveListEntry@cGZWinFileBrowser@@V?$allocator@PAUDriveListEntry@cGZWinFileBrowser@@@_STL@@@_STL@@QAEXABQAUDriveListEntry@cGZWinFileBrowser@@@Z
 R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
 R ??1cRZString@@UAE@XZ
 R ??_7cRZString@@6B@

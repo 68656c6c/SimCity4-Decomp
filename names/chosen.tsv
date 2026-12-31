@@ -3245,3 +3245,5 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	009C7B29	cGZWinOptGrp_009C7B29::Helper7B29	cGZWinOptGrp::check_label_font	cGZWinOptGrp::check_label_font	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2026-12-31	009C7D0A	cGZWinOptGrp_009C7D0A::Helper7D0A	cGZWinOptGrp::create_main_caption	cGZWinOptGrp::create_main_caption	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2026-12-31	009C82A2	cGZWinOptGrp::Slot15	cGZWinOptGrp::OptBtnAdd	cGZWinOptGrp::OptBtnAdd	both Mac pairings	certain	0.980	4.cf51.3
+2026-12-31	009A330C	cGZWinFileBrowser_009A330C::Slot93	cGZWinFileBrowser::Slot93		nothing	none		4.cf51.3
+2026-12-31	009A423E	cGZWinFileBrowser::Slot19	cGZWinFileBrowser::SetSelection	cGZWinFileBrowser::SetSelection	64-bit Mac pair	likely	0.950	4.cf51.3

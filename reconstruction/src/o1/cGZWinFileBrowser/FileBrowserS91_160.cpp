@@ -1,363 +1,26 @@
 // flags: o1
-// cGZWin (name inferred): the framework's window base class behind the game's
-// windows (its constructor is 0x0099D938, its own vtable 0x00ADC8D8), over the
-// 148 slots of cIGZWin. Slot names follow gzcom-dll's cIGZWin where
-// the code confirms them, else what the code does.
-#include <stddef.h>
-#include <time.h>
-#include <list>
-#include <map>
-#include <algorithm>
+// A file browser window (cGZWinFileBrowser.h).
 #include "gzcom.h"
-#include <vector>
-#include "cRZAutoRefCount.h"
-
-#include <string>
-#include "cIGZString.h"
-#include "cRZRect.h"
-#include "cGZWin.h"
+#include "cGZWinBtn.h"
+#include "cGZWinCombo.h"
+#include "cGZWinFileBrowser.h"
+#include "cGZWinGrid.h"
+#include "cGZWinText.h"
+#include "cGZWinTextEdit.h"
 #include "cIGZBuffer.h"
-#include "cIGZCursor.h"
-#include "cIGZDrawContext.h"
-#include "cIGZDrawSystem.h"
-#include "cIGZGraphicSystem.h"
-#include "cIGZWinCtrlMgr.h"
-#include "cIGZWinKeyAccelerator.h"
-#include "cIGZWinMgr.h"
-#include "models/RZSysServPtr.h"
 #include "cIGZCOM.h"
-#include "cIGZFont.h"
+#include "cIGZGraphicSystem.h"
+#include "cIGZWin.h"
+#include "cIGZWinCtrlMgr.h"
+#include "models/RZSysServPtr.h"
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
-typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
-#include <string>
-#include <algorithm>
-#include "cFileListColumn.h"
-#include "cAllocTemp.h"
-#include "cBrowserEntryB.h"
-#include "cFileBrowserFieldM.h"
-#include "cFilterSetVec2.h"
-#include "cIGZWinFileBrowser.h"
-#include "cList158.h"
-#pragma warning(disable: 4716)
-
-// ---- cGZWinFileBrowser (name from the Mac build symbols; interface ID
-// 0x3AA52E64 = cIGZWinFileBrowser): a file-chooser window. Like cGZWinBtn the
-// interface is the FIRST base (cIGZWinFileBrowser at +0, cGZWin at +4, own
-// members from +0xDC). cGZWin overrides are compiled with `this` at +4; the
-// interface side is named after the Mac symbols where the code agrees with
-// them (inferred), else numbered by vtable slot.
-
-// (the interface's selection record, filled by slot 90)
-struct cGZFileBrowserSelection
-{
-	uint32_t a;
-	uint32_t b;
-	cIGZString *c;
-	cIGZString *d;
-	cIGZString *e;
-};
-
-void __cdecl RZSTLFree(void *p);   // 0x0090CF63
-struct cPtrVec
-{
-	uint32_t *start, *finish, *end;
-	cPtrVec() : start(0), finish(0), end(0) {}
-	~cPtrVec() { if (start) RZSTLFree(start); }
-};
-struct cControls
-{
-	__forceinline cControls() { p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0; p[4] = 0; p[5] = 0; p[6] = 0; p[7] = 0; p[8] = 0; p[9] = 0; p[10] = 0; p[11] = 0; p[12] = 0; }
-	cIGZUnknown *&operator[](int i) { return p[i]; }
-	cIGZUnknown *p[13];
-};
-struct cGutters3
-{
-	__forceinline cGutters3() { v[0] = 0; v[1] = 0; v[2] = 0; }
-	uint32_t &operator[](int i) { return v[i]; }
-	uint32_t v[3];
-};
-struct cStr20 { uint8_t d[0x14]; };
-struct cVec148 { cVec148() : a(0), b(0), c(0) {} cStr20 *a, *b, *c; ~cVec148(); void Resize(uint32_t n);   /* 0x005C87A0 */ int32_t Count() const { return b - a; } };
-struct cDriveEntry;
-struct cBrowserEntryC
-{
-	cBrowserEntryC();    // 0x009A1F0F
-	uint32_t a;
-	cIGZUnknown *b;
-	cBrowserStringM s1;   // +0x8
-	void *Destroy(uint32_t flag);   // 0x009A2E07 (the scalar deleting destructor)
-};
-class cGZWinFileBrowser : public cIGZWinFileBrowser, public cGZWin
-{
-public:
-	cGZWinFileBrowser();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool DoMessage(cGZMessage &msg);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual void SetArea(int32_t left, int32_t top, int32_t right, int32_t bottom);
-	virtual uint32_t SetFlag(uint32_t flag, bool value);
-	virtual bool GZPaint();
-	virtual ~cGZWinFileBrowser();
-	virtual cIGZWin *AsIGZWin();
-	virtual void EndDialog(uint32_t code);
-	virtual void SetFlagBits(uint32_t flag);
-	virtual void SetFlagsAll(uint32_t flags);
-	virtual void ClearFlagBits(uint32_t flag);
-	virtual bool IsFlagBitSet(uint32_t flag);
-	virtual uint32_t GetFlagBits();
-	virtual cIGZWin *GetChildControl(uint32_t id);
-	virtual void EnableChildControl(uint32_t id, bool enable);
-	virtual void SetIconBuffer(uint32_t index, cIGZBuffer *buffer);
-	virtual void SetButtonBuffer(uint32_t index, cIGZBuffer *buffer);
-	virtual bool GetDirectoryTextA(cIGZString *out);
-	virtual bool Slot15(cIGZString *path);
-	virtual bool GetDirectoryTextB(cIGZString *out);
-	virtual bool SetCurrentDirectoryLocation(cIGZString *path);
-	virtual bool Slot18(cGZFileBrowserSelection *out);
-	virtual bool Slot19(uint32_t a);
-	virtual bool Slot20(uint32_t index, cIGZString *name, cIGZUnknown **object, uint32_t *value, uint32_t filterIndex);
-	virtual bool Slot21(cIGZString *name, cIGZUnknown *object, uint32_t value, uint32_t filterIndex);
-	virtual bool Slot22(cIGZString *name, uint32_t filterIndex);
-	virtual bool Slot23(cIGZString *name, uint32_t filterIndex);
-	virtual bool Slot24(uint32_t value, uint32_t filterIndex);
-	virtual bool Refresh();
-	virtual bool SetCurrentFilterSet(uint32_t index);
-	virtual bool GetDefaultSelection(uint32_t *id, cIGZString *a, cIGZString *b);
-	virtual bool SetDefaultSelection(uint32_t id, cIGZString *a, cIGZString *b);
-	virtual bool SetNewDirectoryName(cIGZString *name);
-	virtual void Slot30();
-	virtual bool Slot31(cIGZString *path);
-	virtual void Slot32();
-	virtual bool Slot33(cIGZString *path);
-	virtual bool GetFileSort(uint32_t *column, uint32_t *direction);
-	virtual bool SetFileSort(uint32_t column, uint32_t direction);
-	virtual bool GetDirectorySort(uint32_t *direction);
-	virtual bool SetDirectorySort(uint32_t direction);
-	virtual bool GetFileListLayout3(uint32_t *a, uint32_t *b, uint32_t *c);
-	virtual bool GetFileListLayout2(uint32_t *order, uint32_t *count);
-	virtual bool SetFileListLayout3(uint32_t a, uint32_t b, uint32_t c);
-	virtual bool SetFileListLayout2(uint32_t *order, uint32_t count);
-	virtual cIGZFont *GetNameFieldFont();
-	virtual uint32_t GetNameFieldColors(int32_t index);
-	virtual int32_t GetNameFieldAlignment();
-	virtual bool SetNameFieldFont(cIGZFont *font);
-	virtual bool SetNameFieldColors(int32_t index, uint32_t color);
-	virtual bool SetNameFieldAlignment(int8_t alignment);
-	virtual cIGZFont *GetTypeFieldFont();
-	virtual uint32_t GetTypeFieldColors(int32_t index);
-	virtual int32_t GetTypeFieldAlignment();
-	virtual bool SetTypeFieldFont(cIGZFont *font);
-	virtual bool SetTypeFieldColors(int32_t index, uint32_t color);
-	virtual bool SetTypeFieldAlignment(int8_t alignment);
-	virtual cIGZFont *GetDriveFieldFont();
-	virtual uint32_t GetDriveFieldColors(int32_t index);
-	virtual int32_t GetDriveFieldAlignment();
-	virtual bool SetDriveFieldFont(cIGZFont *font);
-	virtual bool SetDriveFieldColors(int32_t index, uint32_t color);
-	virtual bool SetDriveFieldAlignment(int8_t alignment);
-	virtual uint32_t GetIconColumnWidth();
-	virtual bool SetIconColumnWidth(uint32_t width);
-	virtual uint32_t GetTypeColumnWidth();
-	virtual bool SetTypeColumnWidth(uint32_t width);
-	virtual uint32_t GetRowHeight();
-	virtual bool SetRowHeight(uint32_t height);
-	virtual bool GetLineGrid(bool *enabled, uint32_t *color);
-	virtual bool SetLineGrid(bool enabled, uint32_t color);
-	virtual bool GetColumnGrid(bool *enabled, uint32_t *color);
-	virtual bool SetColumnGrid(bool enabled, uint32_t color);
-	virtual bool GetHighlightColor(uint32_t *a, uint32_t *b);
-	virtual bool SetHighlightColor(uint32_t a, uint32_t b);
-	virtual bool GetGutters(uint32_t *a, uint32_t *b, uint32_t *c);
-	virtual bool SetGutters(uint32_t a, uint32_t b, uint32_t c);
-	virtual cIGZFont *GetDefaultFont();
-	virtual bool SetDefaultFont(cIGZFont *font);
-	virtual bool GetParentDirectoryText(cIGZString *out);
-	virtual bool SetParentDirectoryText(cIGZString *text);
-	virtual bool GetOutlineUse();
-	virtual bool SetOutlineUse(bool use);
-	virtual uint32_t GetDriveListSize();
-	virtual bool SetDriveListSize(uint32_t size);
-	virtual uint32_t GetBackgroundColor();
-	virtual bool SetBackgroundColor(uint32_t color);
-	virtual cIGZBuffer *GetBackgroundImage();
-	virtual bool SetBackgroundImage(cIGZBuffer *image);
-	virtual bool GetBackgroundTransparent();
-	virtual void SetBackgroundTransparent(bool transparent);
-	virtual bool Slot88();
-	virtual void FinalRelease();
-	virtual bool GetSelectionInternal(cGZFileBrowserSelection *out);
-	virtual bool Slot91();
-	virtual void Slot92();
-	virtual bool Slot93();
-	virtual void Slot94();
-	virtual bool Slot95();
-	virtual void Slot96();
-	virtual void Slot97();
-	virtual void Slot98();
-	virtual bool Slot99();
-	virtual bool Slot100(uint32_t a);
-	virtual bool Slot101(uint32_t a);
-	virtual bool Slot102(uint32_t a);
-	virtual bool Slot103(uint32_t a);
-	virtual bool Slot104();
-	virtual bool Slot105();
-	virtual bool LayoutControls();
-	bool ClearFilterSets();   // 0x009A35F9
-	void SelectFirstDrive();   // 0x009A32AB
-	bool GoToParentDirectory();   // 0x009A2BC4
-	bool ActivateEntry(uint32_t index);   // 0x009A3447
-	int32_t FindRowByText(cRZString *text);   // 0x009A2CCF
-	bool LoadIconSlot(uint32_t index);   // 0x009A0EAD
-	bool CreateDefaultImage(uint32_t index, cIGZUnknown **out);   // 0x009A1163
-	bool MakeButtonImage(cIGZBuffer **out);   // 0x009A0FEE
-	void PaintIconPlaceholder(uint32_t index, cIGZBuffer *surf, cRZRect *rect);   // 0x0099EF11
-
-protected:
-	cPtrVec entries;                       // +0xDC
-	cControls controls;                    // +0xE8 .. +0x11C
-	uint8_t controlEnabled[13];            // +0x11C
-	uint8_t pad129[3];
-	uint32_t fileSortColumn;               // +0x12C
-	uint32_t fileSortDirection;            // +0x130
-	uint32_t directorySort;                // +0x134
-	void *compareFn;                       // +0x138
-	cFilterSetVec2 filterSets;             // +0x13C (a vector of 12-byte entries)
-	cVec148 vec148;                        // +0x148
-	uint32_t currentFilterSet;             // +0x154
-	cList158 list158;                      // +0x158 (std::list)
-	uint8_t byte15C;                       // +0x15C
-	uint8_t pad15D[3];
-	uint32_t dialogFlags;                  // +0x160
-	uint32_t gutter0, gutter1, gutter2;    // +0x164
-	cBrowserStringM currentDirectory;      // +0x170
-	cBrowserStringM string184;             // +0x184
-	uint32_t selectionId;                  // +0x198
-	uint32_t unknown19C;                   // +0x19C
-	cBrowserStringM defaultSelection;      // +0x1A0
-	cRZString parentDirectoryText;         // +0x1B4
-	cRZString newDirectoryName;            // +0x1C8
-	cFileListColumn columns[6];            // +0x1DC
-	uint32_t rowHeight;                    // +0x224
-	uint32_t columnCount;                  // +0x228
-	uint32_t unknown22C;                   // +0x22C
-	uint32_t driveListSize;                // +0x230
-	uint32_t unknown234;                   // +0x234
-	cFileBrowserFieldM field0, field1, field2, field3;   // +0x238 (name, type, ?, drive)
-	cIGZFont *defaultFont;                 // +0x2C8
-	cIGZBuffer *iconBuffers[7];            // +0x2CC
-	uint32_t unknown2E8;                   // +0x2E8
-	uint32_t unknown2EC;                   // +0x2EC
-	cIGZBuffer *buttonBuffers[4];          // +0x2F0
-	uint32_t lineGridColor;                // +0x300 (0x40000000: off)
-	uint32_t columnGridColor;              // +0x304
-	uint8_t outlineUse;                  // +0x308
-	uint8_t bgOpaque;                 // +0x309
-	uint8_t pad30A[2];
-	uint32_t bgColor;                      // +0x30C
-	cIGZBuffer *bgImage;                   // +0x310
-	uint32_t unknown314;                   // +0x314
-	uint32_t unknown318;                   // +0x318
-	uint8_t layoutDirty;                   // +0x31C
-	uint8_t pad31D[3];
-	cBrowserEntryB selected;               // +0x320
-};
-
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
 cIGZCOM *GZCOM();   // 0x0090DDF1
-struct cIGZNameLookup {
-    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
-    virtual void vfn_0x10() = 0;
-    virtual cIGZFont *FindFont(uint32_t id) = 0; virtual void m6() = 0; virtual void *Find(uint32_t id) = 0; };   // slots 5 and 7
-cIGZNameLookup *GetNameTable();   // 0x00913C72
-
-// ---- Slot91 (0x009A1F77): builds the browser's child controls ----
-template <class B, int N> struct IdxB {};
-template <class B, int N> struct FillB : FillB<B, N - 1> { virtual void f(IdxB<B, N>); };
-template <class B> struct FillB<B, 0> : B {};
-struct cUnk0 : cIGZUnknown { virtual bool QueryInterface(uint32_t iid, void **p); virtual uint32_t AddRef(); virtual uint32_t Release(); };
-
-// grid control (class daa6b9bf / interface daa6b9be)
-struct cG1 : FillB<cUnk0, 2> { virtual cIGZWin *AsWin(); };   // slot 5
-struct cG2 : FillB<cG1, 4> { virtual void m10(uint32_t a); };   // 0x28
-struct cG3 : FillB<cG2, 1> { virtual void m12(uint32_t a); };   // 0x30
-struct cG4 : FillB<cG3, 2> { virtual void SetFont(cIGZFont *f); };   // 0x3c
-struct cG5 : FillB<cG4, 1> { virtual void m17(uint32_t color, uint32_t flag); };   // 0x44
-struct cG6 : FillB<cG5, 6> { virtual void m24(uint32_t a, uint32_t b, uint32_t c, uint32_t d); };   // 0x60
-struct cG7 : FillB<cG6, 2> { virtual void m27(unsigned char outline, uint32_t color); };   // 0x6c
-struct cG8 : FillB<cG7, 2> { virtual void m30(uint32_t a, uint32_t b, uint32_t c); };   // 0x78
-struct cG9 : FillB<cG8, 25> { virtual void m56(uint32_t color); };   // 0xe0
-struct cG10 : FillB<cG9, 1> { virtual void m58(uint32_t a, uint32_t b); };   // 0xe8
-struct cIGridP : FillB<cG10, 26> { virtual void m85(int32_t a, int32_t b, void *p); };   // 0x154
-
-struct cF160Grid : cIGridP
-{
-	cF160Grid(uint32_t f);   // 0x009ABC95
-	uint8_t pad[0x2e8 - 4];
-};
-
-// button control (class 22ecfc47 / interface 8810)
-struct cB1 : FillB<cUnk0, 0> { virtual cIGZWin *AsWin(); };   // slot 3
-struct cB2 : FillB<cB1, 1> { virtual void m5(uint32_t a, uint32_t b); };   // 0x14
-struct cB3 : FillB<cB2, 6> { virtual void m12(uint32_t a, void *img, uint32_t b); };   // 0x30
-struct cIBtnP : FillB<cB3, 4> { virtual void SetBuf(cIGZBuffer *buf); };   // 0x44
-struct cF160Btn : cIBtnP
-{
-	cF160Btn();   // 0x009B1C27
-	uint8_t pad[0x1b4 - 4];
-};
-
-struct cImgP : FillB<cUnk0, 9> { virtual uint32_t GetInfo(); };   // 0x30
-
-struct cF160Base { virtual void Unused0(); uint8_t pad[0xd4]; };
-
-// edit-like control (class 231a1c58 / interface 231a1c57), interface 0xD8 into the object
-struct cE1 : FillB<cUnk0, 2> { virtual cIGZWin *AsWin(); };   // slot 5
-struct cE2 : FillB<cE1, 3> { virtual void m9(cIGZFont *f); };   // 0x24
-struct cE3 : FillB<cE2, 2> { virtual void m12(uint32_t a, uint32_t b); };   // 0x30
-struct cIEditP : FillB<cE3, 63> { virtual void m76(uint32_t a); };   // 0x130
-struct cF160Edit : cF160Base, cIEditP
-{
-	cF160Edit(uint32_t f);   // 0x009C01AF
-	uint8_t pad2[0x290 - 0xd8 - 4];
-};
-
-// list-like control (class 59b / interface 412ce496), interface 0xD8 into the object
-struct cL1 : FillB<cUnk0, 0> { virtual cIGZWin *AsWin(); };   // slot 3
-struct cL2 : FillB<cL1, 7> { virtual void m11(cIGZFont *f); };   // 0x2c
-struct cL3 : FillB<cL2, 0> { virtual void m12(uint32_t a, uint32_t b); };   // 0x30
-struct cL4 : FillB<cL3, 3> { virtual void m16(uint32_t a); };   // 0x40
-struct cL4b : FillB<cL4, 4> { virtual void m21(uint32_t a); };   // 0x54
-struct cL5 : FillB<cL4b, 5> { virtual void m27(void *p, uint32_t i); };   // 0x6c
-struct cIListP : FillB<cL5, 0> { virtual void m28(uint32_t a, uint32_t b); };   // 0x70
-struct cF160List : cF160Base, cIListP
-{
-	cF160List(uint32_t f);   // 0x009CF772
-	uint8_t pad2[0x13c - 0xd8 - 4];
-};
-
-// label-like control (class 592 / interface 212cdc1f), interface 0xD8 into the object
-struct cT1 : FillB<cUnk0, 0> { virtual cIGZWin *AsWin(); };   // slot 3
-struct cT2 : FillB<cT1, 3> { virtual void m7(uint32_t a, uint32_t b); };   // 0x1c
-struct cITxtP : FillB<cT2, 2> { virtual void m10(uint32_t a); };   // 0x28
-struct cF160Txt : cF160Base, cITxtP
-{
-	cF160Txt();   // 0x009C19C8
-	uint8_t pad2[0x114 - 0xd8 - 4];
-};
-
-struct cIWinRect : Fill<0xd8 / 4> { virtual void SetAreaRect(const cRZRect *r); };
 extern cRZRect gRectB17B2C, gRectB17B3C, gRectB17B4C, gRectB17B5C, gRectB17B6C, gRectB17B7C, gRectB17B8C, gRectB17B9C, gRectB17BAC, gRectB17BBC, gRectB17BCC, gRectB17BDC;
-extern const char *gStrB17B18, *gStrB17B1C, *gStrB17B20, *gStrB17B24, *gStrB17B28;
-#define CTLP(T, k) reinterpret_cast<T *>(controls[k])
-#define WINP(T, k) reinterpret_cast<cIWinRect *>(reinterpret_cast<T *>(controls[k])->AsWin())
+extern const char *gStrB17B18, *gStrB17B1C, *gStrB17B20, *gStrB17B24, *gStrB17B28;   // "OK", "Cancel", "Look in:", "File name:", "Files of type:"
 
+// builds the child controls of the browser
 #pragma code_seg(".text$009A1F77")
 bool cGZWinFileBrowser::Slot91()
 {
@@ -365,233 +28,233 @@ bool cGZWinFileBrowser::Slot91()
 	uint32_t white = static_cast<cIGZGraphicSystem *>(cGraphicSystemPtr())->ConvertRGBValueToNative(0xFF, 0xFF, 0xFF);
 	if (controlEnabled[0])
 	{
-		if (!GZCOM()->GetClassObject(0xDAA6B9BF, 0xDAA6B9BE, (void **)&controls[0]))
+		if (!GZCOM()->GetClassObject(0xDAA6B9BF, 0xDAA6B9BE, (void **)&driveGrid))
 		{
-			cF160Grid *o = new cF160Grid(0x19BFF);
-			controls[0] = o;
+			cIGZWinGrid *o = new cGZWinGrid(0x19BFF);
+			driveGrid = o;
 			o->AddRef();
 		}
-		CTLP(cG1, 0)->AsWin()->SetID(0xBAA55D50);
-		WINP(cG1, 0)->SetAreaRect(&gRectB17B2C);
-		CTLP(cIGridP, 0)->m30(2, 0, 1);
+		driveGrid->AsIGZWin()->SetID(0xBAA55D50);
+		driveGrid->AsIGZWin()->SetArea(gRectB17B2C);
+		driveGrid->ActLikeAListbox(2, 0, true);
 		if (defaultFont)
-			CTLP(cIGridP, 0)->SetFont(defaultFont);
-		CTLP(cIGridP, 0)->m58(0x40000000, 0x40000000);
-		CTLP(cIGridP, 0)->m56(white);
-		CTLP(cIGridP, 0)->m24(1, 1, 1, 1);
-		CTLP(cIGridP, 0)->m27(outlineUse, black);
-		CTLP(cIGridP, 0)->m17(black, 0);
-		CTLP(cIGridP, 0)->m17(white, 1);
-		CTLP(cIGridP, 0)->m12(0x800);
-		CTLP(cIGridP, 0)->m12(2);
-		CTLP(cIGridP, 0)->m12(4);
-		CTLP(cIGridP, 0)->m10(0x20000);
-		CTLP(cIGridP, 0)->AsWin()->SetH(rowHeight + 2);
-		CTLP(cIGridP, 0)->m85(-1, -1, &field3);
-		ChildAdd(CTLP(cIGridP, 0)->AsWin());
+			driveGrid->SetDefaultFont(defaultFont);
+		driveGrid->SetGridColors(0x40000000, 0x40000000);
+		driveGrid->SetBackgroundColor(white);
+		driveGrid->SetGutters(1, 1, 1, 1);
+		driveGrid->SetOutlineUse(outlineUse, black);
+		driveGrid->SetDefaultFontColor(black, 0);
+		driveGrid->SetDefaultFontColor(white, 1);
+		driveGrid->ClearFlag(0x800);
+		driveGrid->ClearFlag(2);
+		driveGrid->ClearFlag(4);
+		driveGrid->SetFlag(0x20000);
+		driveGrid->AsIGZWin()->SetH(rowHeight + 2);
+		driveGrid->SetCellFormat(-1, -1, driveField);
+		ChildAdd(driveGrid->AsIGZWin());
 	}
 	if (controlEnabled[2])
 	{
-		cIGZNameLookup *names = GetNameTable();
-		if (!GZCOM()->GetClassObject(0x22ECFC47, 0x8810, (void **)&controls[2]))
+		cIGZWinCtrlMgr *ctrlMgr = RZGetWinCtrlMgr();
+		if (!GZCOM()->GetClassObject(0x22ECFC47, 0x8810, (void **)&driveListButton))
 		{
-			cF160Btn *o = new cF160Btn;
-			controls[2] = o;
+			cIGZWinBtn *o = new cGZWinBtn;
+			driveListButton = o;
 			o->AddRef();
 		}
-		CTLP(cB1, 2)->AsWin()->SetID(0xBAA55D52);
-		WINP(cB1, 2)->SetAreaRect(&gRectB17B3C);
-		CTLP(cIBtnP, 2)->m5(0x20, 0);
-		cImgP *img = names ? reinterpret_cast<cImgP *>(names->Find(0x68963ED8)) : 0;
+		driveListButton->AsIGZWin()->SetID(0xBAA55D52);
+		driveListButton->AsIGZWin()->SetArea(gRectB17B3C);
+		driveListButton->SetBtnFlag(0x20, false);
+		cIGZBuffer *img = ctrlMgr ? ctrlMgr->SystemBMP(0x68963ED8) : 0;
 		if (img)
 			img->AddRef();
 		else
-			MakeButtonImage(reinterpret_cast<cIGZBuffer **>(&img));
-		cIBtnP **pb = (cIBtnP **)&controls[2]; (*pb)->m12(2, img, img->GetInfo());
+			MakeButtonImage(&img);
+		driveListButton->SetStyle(2, img, img->GetBufferArea());
 		img->Release();
-		ChildAdd(CTLP(cB1, 2)->AsWin());
+		ChildAdd(driveListButton->AsIGZWin());
 	}
 	if (controlEnabled[5])
 	{
-		if (!GZCOM()->GetClassObject(0xDAA6B9BF, 0xDAA6B9BE, (void **)&controls[5]))
+		if (!GZCOM()->GetClassObject(0xDAA6B9BF, 0xDAA6B9BE, (void **)&fileGrid))
 		{
-			cF160Grid *o = new cF160Grid(0x19BFF);
-			controls[5] = o;
+			cIGZWinGrid *o = new cGZWinGrid(0x19BFF);
+			fileGrid = o;
 			o->AddRef();
 		}
-		CTLP(cG1, 5)->AsWin()->SetID(0xBAA55D55);
-		WINP(cG1, 5)->SetAreaRect(&gRectB17B4C);
-		CTLP(cIGridP, 5)->m30(columnCount, 1, 0);
+		fileGrid->AsIGZWin()->SetID(0xBAA55D55);
+		fileGrid->AsIGZWin()->SetArea(gRectB17B4C);
+		fileGrid->ActLikeAListbox(columnCount, 1, false);
 		if (defaultFont)
-			CTLP(cIGridP, 5)->SetFont(defaultFont);
-		CTLP(cIGridP, 5)->m58(columnGridColor, lineGridColor);
-		CTLP(cIGridP, 5)->m56(white);
-		CTLP(cIGridP, 5)->m17(black, 0);
-		CTLP(cIGridP, 5)->m17(white, 1);
-		CTLP(cIGridP, 5)->m24(1, 1, 1, 1);
-		CTLP(cIGridP, 5)->m27(outlineUse, black);
-		CTLP(cIGridP, 5)->m12(2);
-		CTLP(cIGridP, 5)->m10(0x20000);
-		ChildAdd(CTLP(cIGridP, 5)->AsWin());
+			fileGrid->SetDefaultFont(defaultFont);
+		fileGrid->SetGridColors(columnGridColor, lineGridColor);
+		fileGrid->SetBackgroundColor(white);
+		fileGrid->SetDefaultFontColor(black, 0);
+		fileGrid->SetDefaultFontColor(white, 1);
+		fileGrid->SetGutters(1, 1, 1, 1);
+		fileGrid->SetOutlineUse(outlineUse, black);
+		fileGrid->ClearFlag(2);
+		fileGrid->SetFlag(0x20000);
+		ChildAdd(fileGrid->AsIGZWin());
 	}
 	if (controlEnabled[3])
 	{
-		if (!GZCOM()->GetClassObject(0x22ECFC47, 0x8810, (void **)&controls[3]))
+		if (!GZCOM()->GetClassObject(0x22ECFC47, 0x8810, (void **)&parentDirectoryButton))
 		{
-			cF160Btn *o = new cF160Btn;
-			controls[3] = o;
+			cIGZWinBtn *o = new cGZWinBtn;
+			parentDirectoryButton = o;
 			o->AddRef();
 		}
-		CTLP(cB1, 3)->AsWin()->SetID(0xBAA55D53);
-		WINP(cB1, 3)->SetAreaRect(&gRectB17B5C);
-		CTLP(cIBtnP, 3)->m5(0x20, 0);
+		parentDirectoryButton->AsIGZWin()->SetID(0xBAA55D53);
+		parentDirectoryButton->AsIGZWin()->SetArea(gRectB17B5C);
+		parentDirectoryButton->SetBtnFlag(0x20, false);
 		if (buttonBuffers[2])
 		{
-			CTLP(cIBtnP, 3)->SetBuf(buttonBuffers[2]);
-			CTLP(cIBtnP, 3)->m12(2, buttonBuffers[2], 0);
+			parentDirectoryButton->SetBuffer(buttonBuffers[2]);
+			parentDirectoryButton->SetStyle(2, buttonBuffers[2], 0);
 		}
-		ChildAdd(CTLP(cB1, 3)->AsWin());
+		ChildAdd(parentDirectoryButton->AsIGZWin());
 	}
 	if (controlEnabled[4])
 	{
-		if (!GZCOM()->GetClassObject(0x22ECFC47, 0x8810, (void **)&controls[4]))
+		if (!GZCOM()->GetClassObject(0x22ECFC47, 0x8810, (void **)&newDirectoryButton))
 		{
-			cF160Btn *o = new cF160Btn;
-			controls[4] = o;
+			cIGZWinBtn *o = new cGZWinBtn;
+			newDirectoryButton = o;
 			o->AddRef();
 		}
-		CTLP(cB1, 4)->AsWin()->SetID(0xBAA55D54);
-		WINP(cB1, 4)->SetAreaRect(&gRectB17B6C);
-		CTLP(cIBtnP, 4)->m5(0x20, 0);
+		newDirectoryButton->AsIGZWin()->SetID(0xBAA55D54);
+		newDirectoryButton->AsIGZWin()->SetArea(gRectB17B6C);
+		newDirectoryButton->SetBtnFlag(0x20, false);
 		if (buttonBuffers[3])
 		{
-			CTLP(cIBtnP, 4)->SetBuf(buttonBuffers[3]);
-			CTLP(cIBtnP, 4)->m12(2, buttonBuffers[3], 0);
+			newDirectoryButton->SetBuffer(buttonBuffers[3]);
+			newDirectoryButton->SetStyle(2, buttonBuffers[3], 0);
 		}
-		ChildAdd(CTLP(cB1, 4)->AsWin());
+		ChildAdd(newDirectoryButton->AsIGZWin());
 	}
 	if (controlEnabled[6])
 	{
-		if (!GZCOM()->GetClassObject(0x231A1C58, 0x231A1C57, (void **)&controls[6]))
+		if (!GZCOM()->GetClassObject(0x231A1C58, 0x231A1C57, (void **)&nameEdit))
 		{
-			cIEditP *o = new cF160Edit(0x11FF);
-			controls[6] = o;
+			cIGZWinTextEdit *o = new cGZWinTextEdit(0x11FF);
+			nameEdit = o;
 			o->AddRef();
 		}
-		CTLP(cE1, 6)->AsWin()->SetID(0xBAA55D56);
-		WINP(cE1, 6)->SetAreaRect(&gRectB17B7C);
-		CTLP(cIEditP, 6)->m76(0x200);
-		CTLP(cIEditP, 6)->m76(0x800);
-		CTLP(cIEditP, 6)->m9(defaultFont);
-		CTLP(cIEditP, 6)->m12(0, black);
-		CTLP(cIEditP, 6)->m12(1, white);
-		CTLP(cIEditP, 6)->m12(4, white);
-		CTLP(cIEditP, 6)->m12(5, black);
-		ChildAdd(CTLP(cE1, 6)->AsWin());
+		nameEdit->AsIGZWin()->SetID(0xBAA55D56);
+		nameEdit->AsIGZWin()->SetArea(gRectB17B7C);
+		nameEdit->SetFlag(0x200);
+		nameEdit->SetFlag(0x800);
+		nameEdit->SetFont(defaultFont);
+		nameEdit->SetFontColor(0, black);
+		nameEdit->SetFontColor(1, white);
+		nameEdit->SetFontColor(4, white);
+		nameEdit->SetFontColor(5, black);
+		ChildAdd(nameEdit->AsIGZWin());
 	}
 	if (controlEnabled[7])
 	{
-		if (!GZCOM()->GetClassObject(0x59B, 0x412CE496, (void **)&controls[7]))
+		if (!GZCOM()->GetClassObject(0x59B, 0x412CE496, (void **)&filterCombo))
 		{
-			cIListP *o = new cF160List(1);
-			controls[7] = o;
+			cIGZWinCombo *o = new cGZWinCombo(true);
+			filterCombo = o;
 			o->AddRef();
 		}
-		CTLP(cL1, 7)->AsWin()->SetID(0xBAA55D57);
-		WINP(cL1, 7)->SetAreaRect(&gRectB17B8C);
-		CTLP(cIListP, 7)->m21(0);
-		CTLP(cIListP, 7)->m11(defaultFont);
-		CTLP(cL1, 7)->AsWin()->SetFillColor(white);
-		ChildAdd(CTLP(cL1, 7)->AsWin());
-		CTLP(cIListP, 7)->m12(0, black);
-		CTLP(cIListP, 7)->m12(2, white);
-		CTLP(cIListP, 7)->m16(black);
-		if (vec148.a != vec148.b)
+		filterCombo->AsIGZWin()->SetID(0xBAA55D57);
+		filterCombo->AsIGZWin()->SetArea(gRectB17B8C);
+		filterCombo->SetEditable(false);
+		filterCombo->SetFont(defaultFont);
+		filterCombo->AsIGZWin()->SetFillColor(white);
+		ChildAdd(filterCombo->AsIGZWin());
+		filterCombo->SetFontColor(0, black);
+		filterCombo->SetFontColor(2, white);
+		filterCombo->SetHighlightColor(black);
+		if (!filterSetDescriptions.empty())
 		{
-			int32_t n = vec148.Count();
+			int32_t n = filterSetDescriptions.size();
 			for (int32_t i = 0; i < n; i++)
-				CTLP(cIListP, 7)->m27(&vec148.a[i], i);
-			CTLP(cIListP, 7)->m28(currentFilterSet, 0);
+				filterCombo->InsertString(filterSetDescriptions[i], i);
+			filterCombo->SetSelection(currentFilterSet, false);
 		}
 	}
 	if (controlEnabled[8])
 	{
-		if (!GZCOM()->GetClassObject(0x22ECFC47, 0x8810, (void **)&controls[8]))
+		if (!GZCOM()->GetClassObject(0x22ECFC47, 0x8810, (void **)&okButton))
 		{
-			cF160Btn *o = new cF160Btn;
-			controls[8] = o;
+			cIGZWinBtn *o = new cGZWinBtn;
+			okButton = o;
 			o->AddRef();
 		}
-		CTLP(cB1, 8)->AsWin()->SetID(0xBAA55D58);
-		WINP(cB1, 8)->SetAreaRect(&gRectB17B9C);
-		CTLP(cB1, 8)->AsWin()->SetCaption(cRZString(gStrB17B18));
-		CTLP(cIBtnP, 8)->m12(2, 0, 0);
-		CTLP(cIBtnP, 8)->m5(0x20, 0);
+		okButton->AsIGZWin()->SetID(0xBAA55D58);
+		okButton->AsIGZWin()->SetArea(gRectB17B9C);
+		okButton->AsIGZWin()->SetCaption(cRZString(gStrB17B18));
+		okButton->SetStyle(2, 0, 0);
+		okButton->SetBtnFlag(0x20, false);
 		if (buttonBuffers[0])
-			CTLP(cIBtnP, 8)->SetBuf(buttonBuffers[0]);
-		ChildAdd(CTLP(cB1, 8)->AsWin());
+			okButton->SetBuffer(buttonBuffers[0]);
+		ChildAdd(okButton->AsIGZWin());
 	}
 	if (controlEnabled[9])
 	{
-		if (!GZCOM()->GetClassObject(0x22ECFC47, 0x8810, (void **)&controls[9]))
+		if (!GZCOM()->GetClassObject(0x22ECFC47, 0x8810, (void **)&cancelButton))
 		{
-			cF160Btn *o = new cF160Btn;
-			controls[9] = o;
+			cIGZWinBtn *o = new cGZWinBtn;
+			cancelButton = o;
 			o->AddRef();
 		}
-		CTLP(cB1, 9)->AsWin()->SetID(0xBAA55D59);
-		WINP(cB1, 9)->SetAreaRect(&gRectB17BAC);
-		CTLP(cB1, 9)->AsWin()->SetCaption(cRZString(gStrB17B1C));
-		CTLP(cIBtnP, 9)->m12(2, 0, 0);
-		CTLP(cIBtnP, 9)->m5(0x20, 0);
+		cancelButton->AsIGZWin()->SetID(0xBAA55D59);
+		cancelButton->AsIGZWin()->SetArea(gRectB17BAC);
+		cancelButton->AsIGZWin()->SetCaption(cRZString(gStrB17B1C));
+		cancelButton->SetStyle(2, 0, 0);
+		cancelButton->SetBtnFlag(0x20, false);
 		if (buttonBuffers[1])
-			CTLP(cIBtnP, 9)->SetBuf(buttonBuffers[1]);
-		ChildAdd(CTLP(cB1, 9)->AsWin());
+			cancelButton->SetBuffer(buttonBuffers[1]);
+		ChildAdd(cancelButton->AsIGZWin());
 	}
 	if (controlEnabled[10])
 	{
-		if (!GZCOM()->GetClassObject(0x592, 0x212CDC1F, (void **)&controls[10]))
+		if (!GZCOM()->GetClassObject(0x592, 0x212CDC1F, (void **)&lookInLabel))
 		{
-			cITxtP *o = new cF160Txt;
-			controls[10] = o;
+			cIGZWinText *o = new cGZWinText;
+			lookInLabel = o;
 			o->AddRef();
 		}
-		CTLP(cT1, 10)->AsWin()->SetID(0xBAA55D5A);
-		WINP(cT1, 10)->SetAreaRect(&gRectB17BBC);
-		CTLP(cT1, 10)->AsWin()->SetCaption(cRZString(gStrB17B20));
-		CTLP(cITxtP, 10)->m10(black);
-		CTLP(cITxtP, 10)->m7(4, 0);
-		ChildAdd(CTLP(cT1, 10)->AsWin());
+		lookInLabel->AsIGZWin()->SetID(0xBAA55D5A);
+		lookInLabel->AsIGZWin()->SetArea(gRectB17BBC);
+		lookInLabel->AsIGZWin()->SetCaption(cRZString(gStrB17B20));
+		lookInLabel->SetTextColor(black);
+		lookInLabel->SetWinTextFlag(4, false);
+		ChildAdd(lookInLabel->AsIGZWin());
 	}
 	if (controlEnabled[11])
 	{
-		if (!GZCOM()->GetClassObject(0x592, 0x212CDC1F, (void **)&controls[11]))
+		if (!GZCOM()->GetClassObject(0x592, 0x212CDC1F, (void **)&fileNameLabel))
 		{
-			cITxtP *o = new cF160Txt;
-			controls[11] = o;
+			cIGZWinText *o = new cGZWinText;
+			fileNameLabel = o;
 			o->AddRef();
 		}
-		CTLP(cT1, 11)->AsWin()->SetID(0xBAA55D5B);
-		WINP(cT1, 11)->SetAreaRect(&gRectB17BCC);
-		CTLP(cT1, 11)->AsWin()->SetCaption(cRZString(gStrB17B24));
-		CTLP(cITxtP, 11)->m10(black);
-		CTLP(cITxtP, 11)->m7(4, 0);
-		ChildAdd(CTLP(cT1, 11)->AsWin());
+		fileNameLabel->AsIGZWin()->SetID(0xBAA55D5B);
+		fileNameLabel->AsIGZWin()->SetArea(gRectB17BCC);
+		fileNameLabel->AsIGZWin()->SetCaption(cRZString(gStrB17B24));
+		fileNameLabel->SetTextColor(black);
+		fileNameLabel->SetWinTextFlag(4, false);
+		ChildAdd(fileNameLabel->AsIGZWin());
 	}
 	if (controlEnabled[12])
 	{
-		if (!GZCOM()->GetClassObject(0x592, 0x212CDC1F, (void **)&controls[12]))
+		if (!GZCOM()->GetClassObject(0x592, 0x212CDC1F, (void **)&fileTypeLabel))
 		{
-			cITxtP *o = new cF160Txt;
-			controls[12] = o;
+			cIGZWinText *o = new cGZWinText;
+			fileTypeLabel = o;
 			o->AddRef();
 		}
-		CTLP(cT1, 12)->AsWin()->SetID(0xBAA55D5C);
-		WINP(cT1, 12)->SetAreaRect(&gRectB17BDC);
-		CTLP(cT1, 12)->AsWin()->SetCaption(cRZString(gStrB17B28));
-		CTLP(cITxtP, 12)->m10(black);
-		CTLP(cITxtP, 12)->m7(4, 0);
-		ChildAdd(CTLP(cT1, 12)->AsWin());
+		fileTypeLabel->AsIGZWin()->SetID(0xBAA55D5C);
+		fileTypeLabel->AsIGZWin()->SetArea(gRectB17BDC);
+		fileTypeLabel->AsIGZWin()->SetCaption(cRZString(gStrB17B28));
+		fileTypeLabel->SetTextColor(black);
+		fileTypeLabel->SetWinTextFlag(4, false);
+		ChildAdd(fileTypeLabel->AsIGZWin());
 	}
 	return true;
 }
