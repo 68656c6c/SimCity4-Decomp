@@ -1028,41 +1028,53 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 			if ((flags & 1) && cell.x > 0)
 			{
 				cPipeCell next(cell.x - 1, cell.z);
-				if ((GetCellFlags(next.x, next.z) & 0x10) && !TestCellBit(mVisited, mVisitedPitch, next.x, next.z))
+				if (GetCellFlags(next.x, next.z) & 0x10)
 				{
-					SetCellBit(mVisited, mVisitedPitch, next.x, next.z);
-					mOpenCells.push_back(next);
-					mPipeCells.push_back(next);
+					if (!TestCellBit(mVisited, mVisitedPitch, next.x, next.z))
+					{
+						SetCellBit(mVisited, mVisitedPitch, next.x, next.z);
+						mOpenCells.push_back(next);
+						mPipeCells.push_back(next);
+					}
 				}
 			}
 			if ((flags & 4) && cell.x < mCellCountX - 1)
 			{
 				cPipeCell next(cell.x + 1, cell.z);
-				if ((GetCellFlags(next.x, next.z) & 0x10) && !TestCellBit(mVisited, mVisitedPitch, next.x, next.z))
+				if (GetCellFlags(next.x, next.z) & 0x10)
 				{
-					SetCellBit(mVisited, mVisitedPitch, next.x, next.z);
-					mOpenCells.push_back(next);
-					mPipeCells.push_back(next);
+					if (!TestCellBit(mVisited, mVisitedPitch, next.x, next.z))
+					{
+						SetCellBit(mVisited, mVisitedPitch, next.x, next.z);
+						mOpenCells.push_back(next);
+						mPipeCells.push_back(next);
+					}
 				}
 			}
 			if ((flags & 2) && cell.z > 0)
 			{
 				cPipeCell next(cell.x, cell.z - 1);
-				if ((GetCellFlags(next.x, next.z) & 0x10) && !TestCellBit(mVisited, mVisitedPitch, next.x, next.z))
+				if (GetCellFlags(next.x, next.z) & 0x10)
 				{
-					SetCellBit(mVisited, mVisitedPitch, next.x, next.z);
-					mOpenCells.push_back(next);
-					mPipeCells.push_back(next);
+					if (!TestCellBit(mVisited, mVisitedPitch, next.x, next.z))
+					{
+						SetCellBit(mVisited, mVisitedPitch, next.x, next.z);
+						mOpenCells.push_back(next);
+						mPipeCells.push_back(next);
+					}
 				}
 			}
 			if ((flags & 8) && cell.z < mCellCountZ - 1)
 			{
 				cPipeCell next(cell.x, cell.z + 1);
-				if ((GetCellFlags(next.x, next.z) & 0x10) && !TestCellBit(mVisited, mVisitedPitch, next.x, next.z))
+				if (GetCellFlags(next.x, next.z) & 0x10)
 				{
-					SetCellBit(mVisited, mVisitedPitch, next.x, next.z);
-					mOpenCells.push_back(next);
-					mPipeCells.push_back(next);
+					if (!TestCellBit(mVisited, mVisitedPitch, next.x, next.z))
+					{
+						SetCellBit(mVisited, mVisitedPitch, next.x, next.z);
+						mOpenCells.push_back(next);
+						mPipeCells.push_back(next);
+					}
 				}
 			}
 		}
@@ -1395,4 +1407,5 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 // submitted: ploppable-llama
 // submitted: noratheexplora; model Claude Opus 5.6
 // submitted: ploppable-llama; model claude-opus-5-6
+// submitted: 68656c6c; model claude-opus-5-6
 // improves: 006DD380
