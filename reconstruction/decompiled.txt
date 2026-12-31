@@ -25414,7 +25414,7 @@
 004D3880 BE text  # ?SetOrGetResidentialBuildingCommute_004D3880@@YA_NHI_NPAUOcc_4D3_004D3880@@@Z  src/game/cSC4ViewInputControlQuery/GM1671_004D3880_MU.cpp
 004209D0 192 text  # ?DoPaint@W@@QAEXXZ  src/game/cSC4AdvisorUIImageWinProc/LW_004209D0_22_MU.cpp
 00A83B00 8 rdata  # __real@3feb333333333333  src/game/cSC4AdvisorUIImageWinProc/LW_004209D0_22_MU.cpp
-00972233 30F text  # ?CompactDatabase@cGZDBSegmentPackedFile_00972233@@UAE_NXZ  src/o1/cGZDBSegmentPackedFile/GM1673_00972233_MU.cpp
+00972233 30F text  # ?CompactDatabase@cGZDBSegmentPackedFile@@UAE_NXZ  src/o1/cGZDBSegmentPackedFile/GM1673_00972233_MU.cpp
 0059F3B0 8 text  # ?SG_VTD_0059F3B0_0059F3B0@@YIXPAD@Z  src/game/anonymous_namespace/SG_VTD_0059F3B0_MU.cpp
 0059F3C0 E text  # ?SG_VTD_0059F3C0_0059F3C0@@YIXPAD@Z  src/game/anonymous_namespace/SG_VTD_0059F3C0_MU.cpp
 0059F3D0 E text  # ?SG_VTD_0059F3D0_0059F3D0@@YIXPAD@Z  src/game/anonymous_namespace/SG_VTD_0059F3D0_MU.cpp
@@ -29672,7 +29672,7 @@
 008DEE80 DE text  # ??1cTexTable_008DEE80@@QAE@XZ  src/game/cTexTable/SUB12101736_008DEE80_MU.cpp
 0090FCEF A1 text  # ?RZHexToULong_0090FCEF@@YAKPBD@Z  src/o1/_unsorted/SUB12101736_0090FCEF_MU.cpp
 0090FD90 103 text  # ?RZHexToUInt64_0090FD90@@YA_KPBD@Z  src/o1/_unsorted/SUB12101736_0090FD90_MU.cpp
-0096F3ED A7 text  # ?DoAbortRecord@cGZDBSegmentPackedFile@@UAE_NPAVcIGZPersistDBRecord_0096F3ED@@@Z  src/o1/cGZDBSegmentPackedFile/SUB12101736_0096F3ED_MU.cpp
+0096F3ED A7 text  # ?DoAbortRecord@cGZDBSegmentPackedFile@@UAE_NPAVcIGZPersistDBRecord@@@Z  src/o1/cGZDBSegmentPackedFile/SUB12101736_0096F3ED_MU.cpp
 00977856 A2 text  # ?Rgb24To32@cBmpConv_00977856@@QAE_NPBUsBmpInfo_00977856@@PBE@Z  src/o1/cGZPersistBufferResource/SUB12101736_00977856_MU.cpp
 0099B5BF E6 text  # ?f99B5BF@Obj@@QAE_NI_N@Z  src/o1/cSC4WinLotConfigurationEditor/SUB12101736_0099B5BF_M.cpp
 009B09B7 1D0 text  # ?update_text_size@cGZWinBtn@@QAEXXZ  src/o1/cGZWinBtn/SUB12101736_009B09B7_MU.cpp
@@ -33043,7 +33043,7 @@
 00A6F293 A text  # __ehhandler$?DecompressData@cGZDBSegmentPackedFile@@QAE_NPBEIAAPAEAAI@Z  src/o1/cGZDBSegmentPackedFile/SUB12220154_0096E617_MU.cpp
 00B03500 50 rdata  # .xdata$x  src/o1/cGZDBSegmentPackedFile/SUB12220154_0096E617_MU.cpp
 0096E99A AD text  # ?WriteEmptyHeaderRecord@cGZDBSegmentPackedFile@@QAE_NXZ  src/o1/cGZDBSegmentPackedFile/SUB12220154_0096E99A_MU.cpp
-009712D7 C5 text  # ?DoCreateNewRecord@cGZDBSegmentPackedFile@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord_009712D7@@@Z  src/o1/cGZDBSegmentPackedFile/SUB12220154_009712D7_MU.cpp
+009712D7 C5 text  # ?DoCreateNewRecord@cGZDBSegmentPackedFile@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord@@@Z  src/o1/cGZDBSegmentPackedFile/SUB12220154_009712D7_MU.cpp
 00971587 90 text  # ?SetRecordCompressed@cGZDBSegmentPackedFile@@UAEXABUcGZPersistResourceKey@@_NI@Z  src/o1/cGZDBSegmentPackedFile/SUB12220154_00971587_MU.cpp
 009777AB AB text  # ?Rgb24SwapRB@cBmpConv_009777AB@@QAE_NPBUsBmpInfo_009777AB@@PBE@Z  src/o1/cBmpConv/SUB12220154_009777AB_MU.cpp
 0097A1F8 23D text  # ?FileNameToKey@cGZFileNameToResKeyConverterDefault_0097A1F8@@UAE_NABVcIGZString@@AAUcGZPersistResourceKey@@@Z  src/o1/cGZFileNameToResKeyConverterDefault/SUB12220154_0097A1F8_MU.cpp
@@ -33519,7 +33519,7 @@
 00942F24 178 text  # ?CreateInstance@cHitResourceFactory_00942F24@@UAE_NIIPAPAXII@Z  src/o1/cHitResourceFactory/SUB12222137_00942F24_MU.cpp
 00AD4638 6 rdata  # ??_C@_05BFDCPAGB@Track?$AA@  src/o1/cHitResourceFactory/SUB12222137_00942F24_MU.cpp
 00946C2C 3BA text  # ?Start@cFreshCellPlayer_00946C2C@@UAE_NXZ  src/o1/cFreshCellPlayer/SUB12222137_00946C2C_MU.cpp
-00971617 2A2 text  # ?WriteOpenRecord@cGZDBSegmentPackedFile@@QAE_NPAVcGZDBRecordBase_00971617@@ABUcGZPersistResourceKey@@@Z  src/o1/cGZDBSegmentPackedFile/SUB12222137_00971617_MU.cpp
+00971617 2A2 text  # ?WriteOpenRecord@cGZDBSegmentPackedFile@@QAE_NPAVcGZDBRecordPackedFile@@ABUcGZPersistResourceKey@@@Z  src/o1/cGZDBSegmentPackedFile/SUB12222137_00971617_MU.cpp
 00971B1D 1AA text  # ?DoWriteRecord@cGZDBSegmentPackedFile@@UAE_NABUcGZPersistResourceKey@@PAXI@Z  src/o1/cGZDBSegmentPackedFile/SUB12222137_00971B1D_MU.cpp
 0097989F 49 text  # ?_M_find@?$_Rb_tree@UcGZPersistResourceKey@@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@3@U?$less@UcGZPersistResourceKey@@@3@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBUcGZPersistResourceKey@@PAVtRecShell_00971B1D@@@_STL@@@2@ABUcGZPersistResourceKey@@@Z  src/o1/cGZDBSegmentPackedFile/SUB12222137_00971B1D_MU.cpp
 009725FB 166 text  # ?FindHeaderRecord@cGZDBSegmentPackedFile@@QAEIXZ  src/o1/cGZDBSegmentPackedFile/SUB12222137_009725FB_MU.cpp
@@ -35940,7 +35940,7 @@
 009691BD 13F text  # ?insert_unique@?$_Rb_tree@IU?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@U?$_Select1st@U?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBIVcCountedRef_009691BD@@@_STL@@@2@@2@U32@ABU?$pair@$$CBIVcCountedRef_009691BD@@@2@@Z  src/o1/std/SUB12270351_009691BD_M.cpp
 0096B86B 57 text  # ?GetName@cStmWavC_0096B86B@@UAE_NPAVcIGZString@@@Z  src/o1/cGZSndSegmentDataSourceUTalk/SUB12270351_0096B86B_MU.cpp
 0096FA30 3B text  # ?GetRecordCompressed@cGZDBSegmentPackedFile@@UAE_NABUcGZPersistResourceKey@@@Z  src/o1/cGZDBSegmentPackedFile/SUB12270351_0096FA30_MU.cpp
-0097042E 8F text  # ?DoGetRecordSize@cGZDBSegmentPackedFile@@UAEHABUcGZPersistResourceKey@@@Z  src/o1/cGZDBSegmentPackedFile/SUB12270351_0097042E_MU.cpp
+0097042E 8F text  # ?DoGetRecordSize@cGZDBSegmentPackedFile@@UAEIABUcGZPersistResourceKey@@@Z  src/o1/cGZDBSegmentPackedFile/SUB12270351_0097042E_MU.cpp
 009704BD 14F text  # ?DoReadRecord@cGZDBSegmentPackedFile@@UAEIABUcGZPersistResourceKey@@PAXAAI@Z  src/o1/cGZDBSegmentPackedFile/SUB12270351_009704BD_MU.cpp
 009718B9 C8 text  # ?ReadCompressedSetRecord@cGZDBSegmentPackedFile@@QAE_NXZ  src/o1/cGZDBSegmentPackedFile/SUB12270351_009718B9_MU.cpp
 00971A55 C8 text  # ?DoDeleteRecord@cGZDBSegmentPackedFile@@UAE_NABUcGZPersistResourceKey@@@Z  src/o1/cGZDBSegmentPackedFile/SUB12270351_00971A55_MU.cpp
@@ -40246,7 +40246,7 @@
 00822DF0 131 text  # ?ParseURLFTP@cRZURL_00822DF0@@QAE_NAAVcRZString@@@Z  src/game/cRZURL/SUB12291748_00822DF0_MU.cpp
 00888820 20C text  # ?LookupDriverVersion_00888820@@YA_NPAUsDeviceIdentifier_00888820@@@Z  src/game/_unsorted/SUB12291748_00888820_MU.cpp
 00913F1A E7 text  # ?GetIndexOfSwitch@cRZCmdLine_00913F1A@@UBEHDH@Z  src/o1/cRZCmdLine/SUB12291748_00913F1A_MU.cpp
-00971178 15F text  # ?DoOpenRecordForWrite@cGZDBSegmentPackedFile@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord_00971178@@@Z  src/o1/cGZDBSegmentPackedFile/SUB12291748_00971178_MU.cpp
+00971178 15F text  # ?DoOpenRecordForWrite@cGZDBSegmentPackedFile@@UAE_NABUcGZPersistResourceKey@@PAPAVcIGZPersistDBRecord@@@Z  src/o1/cGZDBSegmentPackedFile/SUB12291748_00971178_MU.cpp
 0097D0C5 15A text  # ?LoadBmp@cGZImageConv2_0097D0C5@@QAE_NPAVcIGZPersistDBSerialRecord@@PBUtFmt_0097D0C5@@@Z  src/o1/cGZImageConv2/SUB12291748_0097D0C5_MU.cpp
 0087C120 61 text  # ?ResetClientState@cGDriver@nSGLGL@@QAEXXZ  src/game/cGDriver/GLDriver.cpp
 0087C240 EE text  # ?SetupTexCoordArrays@cGDriver@nSGLGL@@QAEXXZ  src/game/cGDriver/GLDriver.cpp

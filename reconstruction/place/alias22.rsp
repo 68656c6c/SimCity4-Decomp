@@ -98,7 +98,6 @@
 "/alternatename:?FileExists@@YA_NPAVcRZString@@@Z=?FileExists@cRZFile@@KA_NABVcIGZString@@@Z"
 "/alternatename:?FileExists@cRZFile@@SA_NABVcIGZString@@@Z=?FileExists@cRZFile@@KA_NABVcIGZString@@@Z"
 "/alternatename:?FileExists@cRZFile@@YA_NABVcIGZString@@@Z=?FileExists@cRZFile@@KA_NABVcIGZString@@@Z"
-"/alternatename:?FileExistsD6_00972233@@YA_NPBVcStrD6_00972233@@@Z=?FileExists@cRZFile@@KA_NABVcIGZString@@@Z"
 "/alternatename:?FileExists_4A6@@YA_NPAURZ_4A6@@@Z=?FileExists@cRZFile@@KA_NABVcIGZString@@@Z"
 "/alternatename:?FileSize@@YAIPAX@Z=?RZGetFileSizeByName@@YAIABVcIGZString@@@Z"
 "/alternatename:?FileSize_008FD76C@NetworkFileCache_008FD76C@@QAEHPBVcRZString@@@Z=?FileSize@NetworkFileCache@@QAEHPBVcRZString@@@Z"

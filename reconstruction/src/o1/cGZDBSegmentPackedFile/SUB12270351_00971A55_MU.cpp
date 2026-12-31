@@ -190,7 +190,7 @@ public:
 	virtual bool GetRecordAsIGZFile(cIGZPersistDBRecord *record, cIGZFile **outFile);
 	virtual uint32_t GetRecordSizeRaw(const cGZPersistResourceKey &key);
 	virtual uint32_t ReadRecordRaw(const cGZPersistResourceKey &key, void *buffer, uint32_t &recordSize);
-	virtual bool WriteRecordRaw(const cGZPersistResourceKey &key, void *buffer, uint32_t recordSize);
+	virtual uint32_t WriteRecordRaw(const cGZPersistResourceKey &key, void *buffer, uint32_t recordSize);
 	virtual uint32_t GetRecordPosition(const cGZPersistResourceKey &key);
 	virtual uint32_t GetUsedTypeCount();
 	virtual uint32_t GetUsedGroupCount();

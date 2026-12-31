@@ -31,7 +31,7 @@ public:
 	virtual bool GetRecordAsIGZFile(cIGZPersistDBRecord *record, cIGZFile **outFile) = 0;
 	virtual uint32_t GetRecordSizeRaw(const cGZPersistResourceKey &key) = 0;
 	virtual uint32_t ReadRecordRaw(const cGZPersistResourceKey &key, void *buffer, uint32_t &recordSize) = 0;
-	virtual bool WriteRecordRaw(const cGZPersistResourceKey &key, void *buffer, uint32_t recordSize) = 0;   // slot 20
+	virtual uint32_t WriteRecordRaw(const cGZPersistResourceKey &key, void *buffer, uint32_t recordSize) = 0;   // slot 20; not bool: 0x00971FE2 fills all of eax, the callers at 0x00970971 and 0x00970AA0 test it
 	virtual uint32_t GetRecordPosition(const cGZPersistResourceKey &key) = 0;
 	virtual uint32_t GetUsedTypeCount() = 0;
 	virtual uint32_t GetUsedGroupCount() = 0;
