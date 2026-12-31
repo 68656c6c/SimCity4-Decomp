@@ -42337,3 +42337,5 @@
 00A218A0 870 text  # ?lib_A218A0@@YAXPAUShapeInfo@@HPAUARGB@@PAPAEPAHHH@Z  src/icl/_unsorted/SUB12280105_00A22780_MU.cpp
 00A22780 1410 text  # ?lib_A22780@@YAHPAUShapeGroup@@PAUGINFO@@PAEHHH@Z  src/icl/_unsorted/SUB12280105_00A22780_MU.cpp
 00BBD840 100 data1  # .data1  src/icl/_unsorted/SUB12280105_00A22780_MU.cpp
+00A68C19 2AC text  # ?Dequantize@MpegDecoder@@QAEXPAMHHPAH@Z  src/o1/_unsorted/SUB12311801_00A68C19_MU.cpp
+00AFF8D0 8 rdata  # __real@406a400000000000  src/o1/_unsorted/SUB12311801_00A68C19_MU.cpp

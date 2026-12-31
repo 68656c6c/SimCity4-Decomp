@@ -5746,6 +5746,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 00A688B3	1	noratheexplora	Claude Opus 5.5	match	00A688B3	file	SUB12211855_00A688B3_MU.cpp		
 00A68AFB	1	noratheexplora		match	00A68AFB	file	SUB12152015_00A68AFB_MU.cpp		
 00A68AFB	2	noratheexplora		match	00A68AFB	file	SUB12152015_00A68AFB_MU.cpp		
+00A68C19	1	alfrothull	claude-opus-5-6	match	00A68C19	file	SUB12311801_00A68C19_MU.cpp		
+00A68C19	2	68656c6c	claude-opus-5-6	match	00A68C19	file	SUB12311801_00A68C19_MU.cpp		0e041ec786a6
 00A68EC5	1	alfrothull	claude-opus-5-6	match	00A68EC5	file	SUB12282045_00A68EC5_MU.cpp		
 00A69004	1	noratheexplora	GPT-6.3 Astra	match	00A69004	file	SUB12262027_00A69004_MU.cpp		
 00A69065	1	68656c6c	claude-opus-5-6	match	00A69065	file	SUB12310337_00A69065_MU.cpp		

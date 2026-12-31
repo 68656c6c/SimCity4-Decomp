@@ -84,7 +84,10 @@ void MpegDecoder::Dequantize(float *xr, int ch, int gr, int *is)
             xr[i] = 0.0f;
         else {
             int quantized = is[i];
-            xr[i] = quantized > 0 ? g * g_pow43[quantized] : -(g * g_pow43[-quantized]);
+            if (is[i] > 0)
+                xr[i] = g * g_pow43[quantized];
+            else
+                xr[i] = -(g * g_pow43[-quantized]);
         }
     }
     for (i = 0; i < nonZero[ch]; i++) {
@@ -128,5 +131,3 @@ void MpegDecoder::Dequantize(float *xr, int ch, int gr, int *is)
         xr[i] = 0.0f;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 00A68C19
