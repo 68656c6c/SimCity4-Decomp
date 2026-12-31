@@ -1,4 +1,5 @@
 #include <vector>
+#include "cSC4TripData.h"
 
 typedef std::vector<unsigned char> cSC4CompressedRoute_004C3860;
 
@@ -25,29 +26,21 @@ protected:
     int mReserved;
 };
 
-struct cSC4PathRecord_004C3860
-{
-    cSC4CompressedRoute_004C3860 mForwardRoute;
-    cSC4CompressedRoute_004C3860 mReverseRoute;
-    unsigned char unknown_0x18[6];
-    unsigned char mFlags;
-};
-
 class cSC4ViewInputControlQuery_004C3860
 {
 public:
-    unsigned int GetRouteDirectionMask(const cSC4PathRecord_004C3860* record, bool reverse);
+    unsigned int GetRouteTravelTypes(cSC4TripData &trip, bool reverse);
 };
 
 #pragma code_seg(".text$004C3860")
-unsigned int cSC4ViewInputControlQuery_004C3860::GetRouteDirectionMask(const cSC4PathRecord_004C3860* record, bool reverse)
+unsigned int cSC4ViewInputControlQuery_004C3860::GetRouteTravelTypes(cSC4TripData &trip, bool reverse)
 {
     unsigned int mask = 0;
     cSC4CompressedRouteReader_004C3860 reader;
-    if (!(record->mFlags & 1) && reverse)
-        reader.Init(&record->mReverseRoute);
+    if (!(trip.flags & 1) && reverse)
+        reader.Init(&trip.returnRoute);
     else
-        reader.Init(&record->mForwardRoute);
+        reader.Init(&trip.route);
 
     cSC4RouteStep_004C3860 step;
     while (reader.Next(&step))

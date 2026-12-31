@@ -1,11 +1,17 @@
-struct G390A_006C22D0 { char pad_u1[4]; unsigned char a, b, c, d; void F(unsigned *o); };
-#pragma code_seg(".text$006C22D0")
-void G390A_006C22D0::F(unsigned *o)
+#include "cISC4TrafficSource.h"
+
+// the traffic source part of cSC4Lot, at +0x1c of the lot
+class cSC4Lot_006C22D0 : public cISC4TrafficSource
 {
-    unsigned d_ = d, c_ = c, b_ = b, a_ = a;
-    o[0] = a_;
-    o[2] = c_;
-    o[1] = b_;
-    o[3] = d_;
+public:
+	virtual SC4Rect<int32_t> GetSourceCells();
+
+	SC4Rect<uint8_t> bounds;   // +0x20 of the lot
+};
+
+#pragma code_seg(".text$006C22D0")
+SC4Rect<int32_t> cSC4Lot_006C22D0::GetSourceCells()
+{
+	return SC4Rect<int32_t>(bounds.left, bounds.top, bounds.right, bounds.bottom);
 }
 #pragma code_seg()

@@ -1,181 +1,116 @@
-typedef unsigned char uchar;
-typedef unsigned short ushort;
-void RZFree__0071D920(void* p);
-struct S16__0071D920 { int a, b, c, d; };
-struct Trip__0071D920 {
-  void* v1; int p4[2]; void* v2; int p10[2]; int f18;
-  uchar k0, k1, f1e, state; ushort f20, f22;
-};
-struct Node__0071D920 { Node__0071D920* next; Node__0071D920* prev; Trip__0071D920 t; };
-struct List__0071D920 { Node__0071D920* head; };
-struct Src__0071D920 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual List__0071D920* v3(); virtual void vfn_0x10(); virtual S16__0071D920* v5(S16__0071D920* r); };
-struct TS__0071D920 {
-  char pad_u1[0x914]; int f914; char pad_0x918[0x26];
-  int f940, f944, f948, p94c, f950, f954, f958, f95c, f960, f964, f968;
-  char Capacity_0071D920(Trip__0071D920* t);
-  unsigned char Confirm_0071D920(Trip__0071D920* t);
-  void Apply(Trip__0071D920* t, int n, S16__0071D920 s, ushort a, ushort b, uchar kind, uchar mode);
-  void ConfirmTrips(Src__0071D920* src);
-};
-#pragma code_seg(".text$0071D920")
-void TS__0071D920::ConfirmTrips(Src__0071D920* src)
+#include <list>
+#include <vector>
+#include "cISC4TrafficSource.h"
+
+struct TS__0071D920
 {
-    List__0071D920* list = src->v3();
-    Node__0071D920* end = list->head;
-    Node__0071D920* n;
-    uchar mode;
-    int cnt = ++f954;
-    for (n = list->head->next; n != end; n = n->next)
-    {
-        if (n->t.state == 0)
-        {
-            f964++;
-        }
-    }
-    {
-        char go = (cnt & 3) == f950;
-        if (go)
-        {
-            Node__0071D920* x;
-            for (x = list->head->next; x != end; x = x->next)
-            {
-                if (x->t.state == 3)
-                {
-                    Node__0071D920* c = x->next;
-                    while (c != end)
-                    {
-                        if (c->t.k0 == x->t.k0 && c->t.k1 == x->t.k1)
-                        {
-                            x->t.f18 += c->t.f18;
-                            x->t.state = 0;
-                            src->v3();
-                            Node__0071D920* pv = c->prev;
-                            Node__0071D920* c_401 = c->next;
-                            Node__0071D920 *al_352 = c_401;
-                            pv->next = al_352;
-                            al_352->prev = pv;
-                            if (c->t.v2)
-                            {
-                                RZFree__0071D920(c->t.v2);
-                            }
-                            if (c->t.v1)
-                            {
-                                RZFree__0071D920(c->t.v1);
-                            }
-                            RZFree__0071D920(c);
-                            c = c_401;
-                        }
-                        else
-                        {
-                            c = c->next;
-                        }
-                    }
-                    if (x->t.state == 0)
-                    {
-                        f95c++;
-                    }
-                }
-            }
-        }
-        for (n = list->head->next; n != end; n = n->next)
-        {
-            Trip__0071D920* t = &n->t;
-            f914++;
-            uchar st = t->state;
-            if (st == 3)
-            {
-                if (Capacity_0071D920(t))
-                {
-                    t->state = t->k0 != 3;
-                    if ((!go))
-                    {
-                        if ((Confirm_0071D920(t)))
-                        {
-                            uchar f;
-                            f = t->f1e;
-                            char dry = (f >> 1) & 1;
-                            mode = t->k0;
-                            if (mode != 3)
-                            {
-                                if (f & 1)
-                                {
-                                    if (!dry)
-                                    {
-                                        S16__0071D920 s0;
-                                        {
-                                            S16__0071D920* r0 = src->v5(&s0);
-                                            Apply(t, t->f18, *r0, t->f20, t->f22, 2, mode);
-                                        }
-                                    }
-                                    t->state = 3;
-                                    f948++;
-                                }
-                                else
-                                {
-                                    Trip__0071D920* r = (Trip__0071D920*)&t->v2;
-                                    if (Confirm_0071D920(r))
-                                    {
-                                        if (!dry)
-                                        {
-                                            S16__0071D920 s1;
-                                            S16__0071D920* r1 = src->v5(&s1);
-                                            Apply(t, t->f18, *r1, t->f20, t->f22, 0, t->k0);
-                                            S16__0071D920 s2;
-                                            S16__0071D920* r2 = src->v5(&s2);
-                                            Apply(r, t->f18, *r2, t->f20, t->f22, 1, t->k0);
-                                        }
-                                        t->state = 3;
-                                        f948++;
-                                    }
-                                    else
-                                    {
-                                        f960++;
-                                    }
-                                }
-                            }
-                            else
-                            {
-                                if (!dry)
-                                {
-                                    S16__0071D920 s3;
-                                    {
-                                        S16__0071D920* r3 = src->v5(&s3);
-                                        Apply(t, t->f18, *r3, t->f20, t->f22, 0, 3);
-                                    }
-                                }
-                                t->state = 3;
-                                f948++;
-                            }
-                        }
-                    }
-                }
-                else
-                {
-                    t->state = 0;
-                    f958++;
-                }
-            }
-            else
-            {
-                if (st == 5)
-                {
-                    t->state = 0;
-                    f968++;
-                }
-            }
-            st = t->state;
-            if (st == 1)
-            {
-                f940++;
-            }
-            else
-            {
-                if (st == 0)
-                {
-                    f944++;
-                }
-            }
-        }
-    }
+	char pad_u1[0x914];
+	int f914;
+	char pad_0x918[0x26];
+	int f940, f944, f948, p94c, f950, f954, f958, f95c, f960, f964, f968;
+
+	bool CapacityStillAvailable(cSC4TripData *trip);
+	bool ConfirmRoute(std::vector<uint8_t> *route);
+	void ApplyRoute(std::vector<uint8_t> *route, uint32_t travellers, SC4Rect<int32_t> cells, int16_t destinationX, int16_t destinationZ, uint8_t kind, uint8_t wealth);
+	void ConfirmTrips(cISC4TrafficSource *source);
+};
+
+#pragma code_seg(".text$0071D920")
+void TS__0071D920::ConfirmTrips(cISC4TrafficSource *source)
+{
+	std::list<cSC4TripData> *trips = source->GetTripDataList();
+	std::list<cSC4TripData>::iterator end = trips->end();
+	std::list<cSC4TripData>::iterator it;
+	int count = ++f954;
+	for (it = trips->begin(); it != end; ++it)
+	{
+		if (it->state == 0)
+			f964++;
+	}
+	bool merge = (count & 3) == f950;
+	if (merge)
+	{
+		// groups of the same wealth and strategy become one
+		for (it = trips->begin(); it != end; ++it)
+		{
+			if (it->state == 3)
+			{
+				std::list<cSC4TripData>::iterator other = it;
+				++other;
+				while (other != end)
+				{
+					if (other->wealth == it->wealth && other->strategy == it->strategy)
+					{
+						it->travellers += other->travellers;
+						it->state = 0;
+						other = source->GetTripDataList()->erase(other);
+					}
+					else
+						++other;
+				}
+				if (it->state == 0)
+					f95c++;
+			}
+		}
+	}
+	for (it = trips->begin(); it != end; ++it)
+	{
+		cSC4TripData &trip = *it;
+		f914++;
+		if (trip.state == 3)
+		{
+			if (CapacityStillAvailable(&trip))
+			{
+				trip.state = trip.wealth != 3;
+				if (!merge && ConfirmRoute(&trip.route))
+				{
+					bool isDry = (trip.flags >> 1) & 1;
+					if (trip.wealth != 3)
+					{
+						if (trip.flags & 1)
+						{
+							if (!isDry)
+								ApplyRoute(&trip.route, trip.travellers, source->GetSourceCells(), trip.destinationX, trip.destinationZ, 2, trip.wealth);
+							trip.state = 3;
+							f948++;
+						}
+						else if (ConfirmRoute(&trip.returnRoute))
+						{
+							if (!isDry)
+							{
+								ApplyRoute(&trip.route, trip.travellers, source->GetSourceCells(), trip.destinationX, trip.destinationZ, 0, trip.wealth);
+								ApplyRoute(&trip.returnRoute, trip.travellers, source->GetSourceCells(), trip.destinationX, trip.destinationZ, 1, trip.wealth);
+							}
+							trip.state = 3;
+							f948++;
+						}
+						else
+							f960++;
+					}
+					else
+					{
+						if (!isDry)
+							ApplyRoute(&trip.route, trip.travellers, source->GetSourceCells(), trip.destinationX, trip.destinationZ, 0, 3);
+						trip.state = 3;
+						f948++;
+					}
+				}
+			}
+			else
+			{
+				trip.state = 0;
+				f958++;
+			}
+		}
+		else if (trip.state == 5)
+		{
+			trip.state = 0;
+			f968++;
+		}
+		if (trip.state == 1)
+			f940++;
+		else if (trip.state == 0)
+			f944++;
+	}
 }
 #pragma code_seg()

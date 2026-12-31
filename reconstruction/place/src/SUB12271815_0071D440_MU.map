@@ -6,4 +6,4 @@ R ?__stl_delete@_STL@@YAXPAX@Z
 R ?IsPastDeadline@cTimeSlice_0071D440@@QAE_NXZ
 R ??1cTimeSlice_0071D440@@QAE@XZ
 R ?MillisecondsLeft@cTimeSlice_0071D440@@QAEHXZ
-R ?GetNext@TripSourceIterator_0071D440@@QAE_NPAPAUcTripSource_0071D440@@PAF1@Z
+R ?GetNext@TripSourceIterator_0071D440@@QAE_NPAPAVcISC4TrafficSource@@PAF1@Z

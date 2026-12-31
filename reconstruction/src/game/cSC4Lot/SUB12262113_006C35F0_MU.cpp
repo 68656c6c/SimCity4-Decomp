@@ -5,6 +5,7 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZIStream.h"
 #include "cISC4Lot.h"
+#include "cSC4TripData.h"
 #include "gzcom.h"
 
 class cIGZSerializable_006C35F0 : public cIGZUnknown
@@ -23,25 +24,6 @@ class cSCPropertyHolder_006C35F0
 public:
 	bool Read(cIGZIStream *stream);
 	char pad_0x00[0x18];
-};
-
-// path of a trip; its copy constructor is the shared one at 0x459E80
-struct cTripPath_006C35F0 : std::vector<uint8_t>
-{
-	cTripPath_006C35F0() {}
-	cTripPath_006C35F0(const cTripPath_006C35F0 &other);
-};
-
-struct cSC4TripData_006C35F0
-{
-	cTripPath_006C35F0 path0;
-	cTripPath_006C35F0 path1;
-	uint32_t time;
-	uint8_t field_0x1c, field_0x1d, field_0x1e, field_0x1f;
-	uint16_t field_0x20, field_0x22;
-	float length;
-	uint32_t destination;
-	bool Read(cIGZIStream *stream);	// 0x70E160
 };
 
 typedef std::map<unsigned long, uint16_t> CapacityMap_006C35F0;
@@ -79,7 +61,7 @@ public:
 	uint8_t field_0x7a, field_0x7b, field_0x7c, field_0x7d, field_0x7e;
 	uint8_t habitationState;	// +0x7f
 	uint8_t field_0x80, field_0x81, field_0x82, field_0x83;
-	std::list<cSC4TripData_006C35F0> trips;	// +0x84
+	std::list<cSC4TripData> trips;	// +0x84
 	uint8_t field_0x88;
 };
 
@@ -217,8 +199,8 @@ char cSC4Lot_006C35F0::Read(cIGZIStream *stream)
 		stream->GetUint32(tripCount);
 		for (uint32_t i = 0; i < tripCount; i++)
 		{
-			cSC4TripData_006C35F0 trip;
-			if (!trip.Read(stream))
+			cSC4TripData trip;
+			if (!trip.Read(*stream))
 				return false;
 			trips.push_back(trip);
 		}

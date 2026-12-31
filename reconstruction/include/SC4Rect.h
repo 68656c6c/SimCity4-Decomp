@@ -13,6 +13,7 @@ template <class T> struct SC4Rect
 	T Height() const { return bottom - top + 1; }
 	// Inline in the original too: written out in the condition of 0x0074D010, cl no longer expands visited.lower_bound() behind it.
 	bool Contains(T x, T z) const { return x >= left && z >= top && x <= right && z <= bottom; }   // 0x0043FDE0 for int
+	bool Intersects(const SC4Rect &other) const { return right >= other.left && left <= other.right && bottom >= other.top && top <= other.bottom; }
 	void Set(T newLeft, T newTop, T newRight, T newBottom)
 	{
 		left = newLeft;

@@ -1,22 +1,16 @@
 // cSC4TrafficSimulator: runs the path search of one trip and applies the route it finds. When the search
 // asks for a way back as well, the second path finder is set up from the first one and run after it.
 // Returns the result of the path finder: 0 no path, 2 not finished yet.
-#include <vector>
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
-
-struct cSC4Rect
-{
-	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }   // out-of-line copy at 0x43FDE0
-	int left, top, right, bottom;
-};
+#include "cSC4TripData.h"
+#include "SC4Rect.h"
 
 struct tPathNode
 {
 	char pad_0x00[0x13];
 	uint8_t travelType;                             // +0x13
 };
-typedef std::vector<uint8_t> tCompressedRoute;
 
 class cSC4PathFinder
 {
@@ -37,13 +31,13 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual bool vfn_0x78();                        // true when no way back is needed
 	virtual void vfn_0x7c();
-	virtual void GetCompressedRoute(tCompressedRoute *route, uint32_t *travelTypes);   // +0x80
+	virtual void GetCompressedRoute(cRouteSteps *route, uint32_t *travelTypes);   // +0x80
 
 	char pad_0x04[0xc];
 	tPathNode *path;                                // +0x10
 	char pad_0x14[4];
-	cSC4Rect goal;                                  // +0x18
-	cSC4Rect start;                                 // +0x28
+	SC4Rect<int32_t> goal;                                  // +0x18
+	SC4Rect<int32_t> start;                                 // +0x28
 	char pad_0x38[0x58 - 0x38];
 	int startX, startZ;                             // +0x58, the cell where the path begins
 	char pad_0x60[4];
@@ -62,20 +56,6 @@ public:
 
 extern cISC4LotManager *gLotManager;                // 0xB43D08
 
-struct tTrip
-{
-	tCompressedRoute route;                         // +0x00
-	tCompressedRoute returnRoute;                   // +0x0c
-	int travellers;                                 // +0x18
-	uint8_t purpose;                                // +0x1c
-	uint8_t wealth;
-	bool isOneWay : 1;                              // +0x1e
-	bool isNotApplied : 1;
-	uint8_t state;
-	uint16_t destinationX, destinationZ;            // +0x20
-	int field_0x24;
-	uint32_t travelTypes;                           // +0x28, one bit for each
-};
 struct tTripSearch
 {
 	enum { kFindRoute = 0, kFindRouteAgain = 1, kFindReturnRoute = 2 };
@@ -95,9 +75,9 @@ const int kHighwayFlags = 0x1108;
 class cSC4TrafficSimulator
 {
 public:
-	int PerformPathSearch(tTripSearch *search, tTrip *trip);
+	int PerformPathSearch(tTripSearch *search, cSC4TripData *trip);
 private:
-	void ApplyRoute(const tCompressedRoute *route, uint32_t travellers, cSC4Rect destination, short toX, short toZ, int tripDirection, uint8_t purpose);   // 0x719910
+	void ApplyRoute(const cRouteSteps *route, uint32_t travellers, SC4Rect<int32_t> destination, short toX, short toZ, int tripDirection, uint8_t wealth);   // 0x719910
 	tNeighborConnection *GetTrafficNeighborConnection(int x, int z);   // 0x70F970
 	void FindHighwayReturnTile(int *x, int *z, bool unknown);          // 0x70DD30
 
@@ -108,7 +88,7 @@ private:
 	tNeighborConnection *northConnections; char pad_0x98[8];
 	tNeighborConnection *eastConnections; char pad_0xa4[8];
 	tNeighborConnection *southConnections; char pad_0xb0[0x18c - 0xb0];
-	cSC4Rect cityRect;                              // +0x18c
+	SC4Rect<int32_t> cityRect;                              // +0x18c
 	char pad_0x19c[0x830 - 0x19c];
 	cSC4PathFinder *pathFinder;                     // +0x830
 	cSC4PathFinder *returnPathFinder;               // +0x834
@@ -178,9 +158,9 @@ void cSC4TrafficSimulator::FindHighwayReturnTile(int *cellX, int *cellZ, bool fl
 }
 #pragma code_seg()
 #pragma code_seg(".text$0071C6C0")
-int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, tTrip *trip)
+int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, cSC4TripData *trip)
 {
-	bool notApplied = trip->isNotApplied;
+	bool notApplied = (trip->flags >> 1) & 1;
 	cSC4PathFinder *finder = pathFinder;
 	cSC4PathFinder *returnFinder = returnPathFinder;
 	int result;
@@ -205,20 +185,20 @@ int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, tTrip *trip)
 		{
 			finder->GetCompressedRoute(&trip->route, &trip->travelTypes);
 			if (!notApplied)
-				ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 0, trip->purpose);
+				ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 0, trip->wealth);
 			search->state = tTripSearch::kFindRoute;
 			return result;
 		}
 		if (finder->vfn_0x78())
 		{
-			trip->isOneWay = true;
+			trip->flags |= 1;
 			finder->GetCompressedRoute(&trip->route, &trip->travelTypes);
 			if (!notApplied)
-				ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 2, trip->purpose);
+				ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 2, trip->wealth);
 			search->state = tTripSearch::kFindRoute;
 			return result;
 		}
-		trip->isOneWay = false;
+		trip->flags &= ~1;
 		if (cityRect.Contains(finder->startX, finder->startZ))
 		{
 			cISC4LotManager *lotManager = gLotManager;
@@ -284,8 +264,8 @@ int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, tTrip *trip)
 	trip->travelTypes |= returnTravelTypes;
 	if (!notApplied)
 	{
-		ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 0, trip->purpose);
-		ApplyRoute(&trip->returnRoute, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 1, trip->purpose);
+		ApplyRoute(&trip->route, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 0, trip->wealth);
+		ApplyRoute(&trip->returnRoute, finder->GetTrafficArrived(), finder->goal, trip->destinationX, trip->destinationZ, 1, trip->wealth);
 	}
 	return result;
 }

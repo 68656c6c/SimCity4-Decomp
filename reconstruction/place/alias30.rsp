@@ -1,4 +1,3 @@
-"/alternatename:?IsPropertyHolderIncluded_005DCAD0@cSC4FlagOccupantFilter_005DCAD0@@UAE_NPAVcISCPropertyHolder_005DCAD0@@@Z=?IsPropertyHolderIncluded@G117J_005E96E0_005E96E0@@QAE_NPAUG117J_H_005E96E0@@@Z"
 "/alternatename:?IsProtectionGridCellZoned_006F6A70@cSC4ProtectionSimulator_006F6A70@@AAE_NHHPAV?$vector@V?$vector@EV?$allocator@E@_STL@@@_STL@@V?$allocator@V?$vector@EV?$allocator@E@_STL@@@_STL@@@2@@_STL@@@Z=?F006F6180@G170N_P_006F6180@@QAE_NHHPAUG170N_Grid_006F6180@@@Z"
 "/alternatename:?IsPtD@Obj@@QAE_NHH@Z=?IsPointInWindowWindowCoordinates@cGZWin@@UAE_NHH@Z"
 "/alternatename:?IsReady@cStmX@@UAE_NXZ=?IsReady@cStmX@@QAE_NXZ"
@@ -897,3 +896,4 @@
 "/alternatename:?Method9ACC5A@cGZWinGrid@@QAEXHHH@Z=?SetSizeCachedActualForRow@cGZWinGrid@@QAEXHHH@Z"
 "/alternatename:?Method9ACC5A_009AD1E8@cGZWinGrid_009AD1E8@@QAEXHHH@Z=?SetSizeCachedActualForRow@cGZWinGrid@@QAEXHHH@Z"
 "/alternatename:?Method9ACC5A_009ADE44@cGZWinGrid_009ADE44@@QAEXHHH@Z=?SetSizeCachedActualForRow@cGZWinGrid@@QAEXHHH@Z"
+"/alternatename:?Method9ACD43@cGZWinGrid@@QAEXHHH@Z=?SetSizeCachedActualForColumn@cGZWinGrid@@QAEXHHH@Z"

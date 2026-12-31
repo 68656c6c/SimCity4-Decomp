@@ -5,5 +5,4 @@ R ?__stl_delete@_STL@@YAXPAX@Z
 R ??1Budget_0071D020@@QAE@XZ
 R ?OutOfTime_0071D020@Budget_0071D020@@QAE_NXZ
 R ?MillisecondsLeft@Budget_0071D020@@QAEHXZ
-R ?GetNext@TripSourceIterator_0071D020@@QAE_NPAPAUTripSource_0071D020@@PAF1@Z
-R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ?GetNext@TripSourceIterator_0071D020@@QAE_NPAPAVcISC4TrafficSource@@PAF1@Z

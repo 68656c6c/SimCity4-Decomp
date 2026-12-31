@@ -3284,3 +3284,10 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	0064EFE0	cSC4PowerLineTool_0064EFE0::ComputePolePosition	cSC4PowerLineTool::ComputePolePosition	cSC4PowerLineTool::ComputePolePosition	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2026-12-31	0064F170	S_64F170_0064F170::Find	cSC4PowerLineTool::IsPairSplit	cSC4PowerLineTool::IntersectionIsInList	plain function, second 64-bit table, candidate	none		4.cf51.3
 2026-12-31	0064F1D0	W_0064F1D0::F	cSC4PowerLineTool::HasPoleAtCellOf	cSC4PowerLineTool::PoleIsInList	plain function, second 64-bit table, candidate	none		4.cf51.3
+2026-12-31	004C3860	cSC4ViewInputControlQuery_004C3860::GetRouteDirectionMask	cSC4ViewInputControlQuery_004C3860::GetRouteTravelTypes	cSC4ViewInputControlQuery::GetRouteTravelTypes	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	004C4AE0	Q_4C4::Does	Q_4C4::DoesRouteCrossCell	cSC4ViewInputControlQuery::DoesRouteCrossCell	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	004C5E20	cSC4ViewInputControlQuery_004C38D0::ShowRoute	cSC4ViewInputControlQuery_004C38D0::MakeRoutePath	cSC4ViewInputControlQuery::MakeRoutePath	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	006C22D0	G390A_006C22D0::F	cSC4Lot_006C22D0::GetSourceCells		nothing	none		4.cf51.3
+2026-12-31	006D4C10	cSC4TrafficSource_006D4C10::UpdateTrips	cSC4TrafficSource_006D4C10::UpdateTrafficVolume	cSC4NeighborConnection::UpdateTrafficVolume	second 64-bit table, candidate	open	0.852	4.cf51.3
+2026-12-31	0070E160	G170B_Trip_0070E160::F0070E160	cSC4TripData::Read	cSC4TripData::Read	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	0070F0A0	cSC4TrafficSimulator_0070F0A0::AddFinishedTrips	cSC4TrafficSimulator_0070F0A0::CompleteTripSourceCalculations	cSC4TrafficSimulator::CompleteTripSourceCalculations	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3

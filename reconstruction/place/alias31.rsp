@@ -1,4 +1,3 @@
-"/alternatename:?Method9ACD43@cGZWinGrid@@QAEXHHH@Z=?SetSizeCachedActualForColumn@cGZWinGrid@@QAEXHHH@Z"
 "/alternatename:?Method9ACD43_009ADE44@cGZWinGrid_009ADE44@@QAEXHHH@Z=?SetSizeCachedActualForColumn@cGZWinGrid@@QAEXHHH@Z"
 "/alternatename:?Method9AD6FA@cGZWinGrid@@QAEHHHPAUcGridCellEntry@@@Z=?CalculateCellHeight@cGZWinGrid@@QAEHHHPAVCellData@cIGZWinGrid@@@Z"
 "/alternatename:?Method9ADE44_009AECB7@Grid_009AECB7@@QAEXHHHH@Z=?MakeRoom@cGZWinGrid_009ADE44@@QAE_NHHHH@Z"
@@ -911,3 +910,4 @@
 "/alternatename:?ParseFloat_0067BBA0_0059CE40_0059CE40_0059CE40@@YAMPAUArg_0059CE40_0059CE40_0059CE40_0059CE40@@@Z=?ParseFloat_0067BBA0@@YAMPAUtToken_0067BBA0@@@Z"
 "/alternatename:?ParseFloat_0067BBA0_005A1220@@YAMPAVcRZString@@@Z=?ParseFloat_0067BBA0@@YAMPAUtToken_0067BBA0@@@Z"
 "/alternatename:?ParseFloat_0067BBA0_005A20C0@@YAMPAURec2_005A20C0@@@Z=?ParseFloat_0067BBA0@@YAMPAUtToken_0067BBA0@@@Z"
+"/alternatename:?ParseFloat_0067BBA0_005A2400@@YAMPBUItem2400_005A2400@@@Z=?ParseFloat_0067BBA0@@YAMPAUtToken_0067BBA0@@@Z"
