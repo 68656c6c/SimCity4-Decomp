@@ -8,6 +8,7 @@
 #include "cS3DVector3.h"
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4TrafficNetworkMap.h"
 
 extern float kVectorDefault_0055A050;                // 00B22964
 
@@ -31,22 +32,6 @@ public:
 };
 
 class cSC4TrafficAutomaton_0055A050;
-
-class cISC4TrafficNetwork
-{
-public:
-	virtual void vfn_0x00_0055A050(); virtual void vfn_0x04_0055A050(); virtual void vfn_0x08_0055A050(); virtual void vfn_0x0C_0055A050();
-	virtual void vfn_0x10_0055A050(); virtual void vfn_0x14_0055A050(); virtual void vfn_0x18_0055A050(); virtual void vfn_0x1C_0055A050();
-	virtual void vfn_0x20_0055A050(); virtual void vfn_0x24_0055A050(); virtual void vfn_0x28_0055A050(); virtual void vfn_0x2C_0055A050();
-	virtual void vfn_0x30_0055A050(); virtual void vfn_0x34_0055A050(); virtual void vfn_0x38_0055A050(); virtual void vfn_0x3C_0055A050();
-	virtual void vfn_0x40_0055A050(); virtual void vfn_0x44_0055A050(); virtual void vfn_0x48_0055A050(); virtual void vfn_0x4C_0055A050();
-	virtual void vfn_0x50_0055A050(); virtual void vfn_0x54_0055A050(); virtual void vfn_0x58_0055A050(); virtual void vfn_0x5C_0055A050();
-	virtual void vfn_0x60_0055A050(); virtual void vfn_0x64_0055A050(); virtual void vfn_0x68_0055A050(); virtual void vfn_0x6C_0055A050();
-	virtual void vfn_0x70_0055A050(); virtual void vfn_0x74_0055A050(); virtual void vfn_0x78_0055A050(); virtual void vfn_0x7C_0055A050();
-	virtual void vfn_0x80_0055A050(); virtual void vfn_0x84_0055A050(); virtual void vfn_0x88_0055A050(); virtual void vfn_0x8C_0055A050();
-	virtual void vfn_0x90_0055A050(); virtual void vfn_0x94_0055A050(); virtual void vfn_0x98_0055A050();
-	virtual void UnmarkTrainInCell(cSC4TrafficAutomaton_0055A050 *train, int x, int z);   // +0x9C
-};
 
 extern cISC4City *gCity_0055A050;                    // 00B43CEC
 
@@ -138,7 +123,7 @@ public:
 #pragma code_seg(".text$0055A050")
 void cSC4Train_0055A050::MoveCars(float elapsed)
 {
-    cISC4TrafficNetwork *trafficNetwork = gCity_0055A050->GetTrafficNetwork();
+    cISC4TrafficNetworkMap *trafficNetwork = gCity_0055A050->GetTrafficNetwork();
     const tPathPoints_0055A050 *path = currentPath;
     bool onPath = false;
     bool placeFront = true;
@@ -250,7 +235,7 @@ void cSC4Train_0055A050::MoveCars(float elapsed)
                 {
                     int x, z;
                     lastOccupant->GetOccupiedCell(reinterpret_cast<uint32_t &>(x), reinterpret_cast<uint32_t &>(z));
-                    trafficNetwork->UnmarkTrainInCell(this, x, z);
+                    trafficNetwork->UnmarkTrainInCell(reinterpret_cast<cSC4TrafficAutomaton *>(this), x, z);
                 }
             }
             car->SetPath(occupant, pathKey, path, true);

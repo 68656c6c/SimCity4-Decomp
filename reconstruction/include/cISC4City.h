@@ -51,7 +51,7 @@ class cISC4ResidentialSimulator;
 class cISC4SeaportDeveloper;
 class cISC4Simulator;
 class cISC4TractDeveloper;
-class cISC4TrafficNetwork;
+class cISC4TrafficNetworkMap;
 class cISC4TrafficSimulator;
 class cISC4TutorialSystem;
 class cISC4WeatherSimulator;
@@ -102,7 +102,7 @@ public:
 	virtual cISC4LotConfigurationManager *GetLotConfigurationManager() const = 0;
 	virtual cISC4NetworkManager *GetNetworkManager() const = 0;
 	virtual cISC4DispatchManager *GetDispatchManager() const = 0;
-	virtual cISC4TrafficNetwork *GetTrafficNetwork() const = 0;   // slot 40
+	virtual cISC4TrafficNetworkMap *GetTrafficNetwork() const = 0;   // slot 40
 	virtual cISC4PropDeveloper *GetPropDeveloper() const = 0;
 	virtual cISC4NetworkLotManager *GetNetworkLotManager() const = 0;
 	virtual cISC4AutomataManager *GetVehicleManager() const = 0;

@@ -21235,7 +21235,7 @@
 00000000 X ?GetEdgeCells@cSC4WatercraftManager_005723D0@@QAEXAAHAAV?$vector@UcCell_005723D0@@V?$allocator@UcCell_005723D0@@@_STL@@@_STL@@@Z
 00000000 X ?GetEdgeCondition@cSC4TileEdges_00628BD0@@QAEEH@Z
 00000000 X ?GetEdges@G16Nb_00623C90@@QAEXPAH000@Z
-00000000 X ?GetEdgesByDensity@cSC4TrafficAutomaton@@AAEEPAVcISC4NetworkOccupant@@PAUtTileInfo_00550F40@@EPAE@Z
+00000000 X ?GetEdgesByDensity@cSC4TrafficAutomaton@@AAEEPAVcISC4NetworkOccupant@@PAUTileInfo@cISC4TrafficNetworkMap@@EPAE@Z
 00000000 X ?GetEffectsManager@cSC4City@@UBEPAVcISC4EffectsManager@@XZ
 00000000 X ?GetElapsed@Tmr3_00777640@@QAEIXZ
 00000000 X ?GetElapsed@cRZTimer_004BA510@@QAEIXZ

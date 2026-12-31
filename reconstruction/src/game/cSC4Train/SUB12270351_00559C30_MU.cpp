@@ -4,6 +4,7 @@
 #pragma intrinsic(sqrt)
 #include "cS3DVector3.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4TrafficNetworkMap.h"
 
 typedef std::vector<cS3DVector3> cPathPoints_00559C30;
 
@@ -25,17 +26,7 @@ public:
 		uint32_t *key, int arg);                                                              // +0x14
 	virtual std::vector<uint32_t> GetPathsNearStartPoint(int side, const cS3DVector3 &position, uint8_t from, uint8_t to, float tolerance);   // +0x18
 };
-class cISC4TrafficNetwork_00559C30
-{
-public:
-	V4 V4 V4 V1 V1 V1
-	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *tile, uint8_t direction, int arg, int side);   // +0x3c
-	V16 V4 V1 V1
-	virtual void MarkTrainInCell(cSC4Train_00559C30 *train, int x, int z);                  // +0x98
-	V1
-	virtual uint32_t GetTrainJunctionPath(cISC4NetworkOccupant *tile, uint8_t direction);   // +0xa0
-};
-extern cISC4TrafficNetwork_00559C30 *DAT_00b43d54_00559C30;
+extern cISC4TrafficNetworkMap *DAT_00b43d54_00559C30;
 
 class cSC4Train_00559C30
 {
@@ -59,15 +50,15 @@ public:
 #pragma code_seg(".text$00559C30")
 bool cSC4Train_00559C30::EnterNextTile(int arg)
 {
-	cISC4TrafficNetwork_00559C30 *manager = DAT_00b43d54_00559C30;
+	cISC4TrafficNetworkMap *manager = DAT_00b43d54_00559C30;
 	uint8_t exit = direction;
 	bool result = false;
 	uint8_t entry = (uint8_t)((exit + 2) % 4);
 	int trackSide = side & 0xf;
-	cISC4NetworkOccupant **neighbor = manager->GetTileInfoAtNeighborEdge(tile, exit, 0, trackSide);
+	cISC4TrafficNetworkMap::TileInfo *neighbor = manager->GetTileInfoAtNeighborEdge(tile, exit, 0, trackSide);
 	if (neighbor)
 	{
-		cISC4NetworkOccupant *next = *neighbor;
+		cISC4NetworkOccupant *next = neighbor->occupant;
 		cSC4PathInfo_00559C30 *paths = reinterpret_cast<cSC4PathInfo_00559C30 *>(next->GetPathInfo());
 		uint32_t key = manager->GetTrainJunctionPath(next, entry);
 		const cPathPoints_00559C30 *nextPath;
@@ -93,12 +84,12 @@ bool cSC4Train_00559C30::EnterNextTile(int arg)
 			StartTrip_00559C30(next, key, true);
 			int x;
 			next->GetOccupiedCell(reinterpret_cast<uint32_t &>(x), reinterpret_cast<uint32_t &>(arg));
-			manager->MarkTrainInCell(this, x, arg);
+			manager->MarkTrainInCell(reinterpret_cast<cSC4TrafficAutomaton *>(this), x, arg);
 			neighbor = manager->GetTileInfoAtNeighborEdge(next, (uint8_t)key, 0, 0);
-			if (neighbor && *neighbor)
+			if (neighbor && neighbor->occupant)
 			{
-				(*neighbor)->GetOccupiedCell(reinterpret_cast<uint32_t &>(x), reinterpret_cast<uint32_t &>(arg));
-				manager->MarkTrainInCell(this, x, arg);
+				neighbor->occupant->GetOccupiedCell(reinterpret_cast<uint32_t &>(x), reinterpret_cast<uint32_t &>(arg));
+				manager->MarkTrainInCell(reinterpret_cast<cSC4TrafficAutomaton *>(this), x, arg);
 			}
 			result = true;
 		}

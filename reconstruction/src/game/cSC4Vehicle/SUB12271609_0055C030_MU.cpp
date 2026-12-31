@@ -6,6 +6,7 @@
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISTETerrain.h"
+#include "cISC4TrafficNetworkMap.h"
 #pragma intrinsic(sqrt, fabs, sin, cos)
 
 extern const float DAT_00b0a0e8_0055ED10;    // 1.0f
@@ -118,15 +119,8 @@ struct cISC4PathInfo_0055ED10 {
     virtual int SnapPointToAnyPath(cS3DVector3_0055ED10 &point, int type, unsigned long *keyOut);            // +0x50
 };
 struct OccupantRef_0055ED10 { cISC4NetworkOccupant *object; OccupantRef_0055ED10 &operator=(cISC4NetworkOccupant *occupant); operator cISC4NetworkOccupant *() const { return object; } };
-struct tTileInfo_0055ED10 { cISC4NetworkOccupant *occupant; char pad_0x04[0x54 - 0x04]; tTileInfo_0055ED10 *next; };
-struct cISC4TrafficNetwork_0055ED10 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
-    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-    virtual tTileInfo_0055ED10 *SafeGetTileInfoAtCell(int cellX, int cellZ);    // +0x38
-};
 extern cISC4City *DAT_00b43cec_0055ED10;
-extern cISC4TrafficNetwork_0055ED10 *DAT_00b43d54_0055ED10;
+extern cISC4TrafficNetworkMap *DAT_00b43d54_0055ED10;
 inline int FastFloor_0055ED10(float x)
 {
     float t = (x - 0.5f) + 12582912.0f;
@@ -205,13 +199,13 @@ cISC4NetworkOccupant *cSC4Vehicle_0055ED10::PlayerDriveGetNetwork(tAutomataState
     *onNetwork = false;
     if (!DAT_00b43cec_0055ED10->LocationIsInBounds(point[0], point[2]))
         return 0;
-    cISC4TrafficNetwork_0055ED10 *grid = DAT_00b43d54_0055ED10;
+    cISC4TrafficNetworkMap *grid = DAT_00b43d54_0055ED10;
     int cellX = FastFloor_0055ED10(point[0] * 0.0625f);
     int cellZ = FastFloor_0055ED10(point[2] * 0.0625f);
     cISC4NetworkOccupant *best = 0;
     float bestHeight = FLT_MAX;
     float ground = DAT_00b43cec_0055ED10->GetTerrain()->GetAltitude(point[0], point[2]);
-    tTileInfo_0055ED10 *node = grid->SafeGetTileInfoAtCell(cellX, cellZ);
+    cISC4TrafficNetworkMap::TileInfo *node = grid->SafeGetTileInfoAtCell(cellX, cellZ);
     while (node)
     {
         point = position;

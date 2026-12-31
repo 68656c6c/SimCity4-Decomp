@@ -4,6 +4,7 @@
 #pragma intrinsic(sqrt)
 #include "cS3DVector3.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4TrafficNetworkMap.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -27,16 +28,7 @@ struct tLookaheadNode_00552520 {
     int field_0x8;
 };
 typedef std::deque<tLookaheadNode_00552520> TrafficPath_00552520;
-struct cISC4TrafficNetwork_00552520 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-    virtual unsigned short GetAutomataCountForLane(cISC4NetworkOccupant *occupant, unsigned long key); }; // +0x6c
-extern cISC4TrafficNetwork_00552520 *DAT_00b43d54_00552520;
+extern cISC4TrafficNetworkMap *DAT_00b43d54_00552520;
 extern float g_crowdingWeight_b21d2c_00552520;
 struct cSC4TrafficAutomaton_00552520 {
     V16 V4 V4 V4 V1 V1 V1
@@ -85,7 +77,7 @@ bool cSC4TrafficAutomaton_00552520::ChooseBestPath(TrafficPath_00552520::iterato
                         continue;
                     distance += nextDistance;
                 }
-                cISC4TrafficNetwork_00552520 *network = DAT_00b43d54_00552520;
+                cISC4TrafficNetworkMap *network = DAT_00b43d54_00552520;
                 cISC4NetworkOccupant *occupant = step->occupant;
                 float cost = network->GetAutomataCountForLane(occupant, key) * g_crowdingWeight_b21d2c_00552520 + distance;
                 if (cost >= 0.0f && cost < bestDistance)

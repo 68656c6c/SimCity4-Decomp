@@ -37,7 +37,6 @@ typedef std::vector<cS3DVector3_0055CAF0> cPathPoints_0055CAF0;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-class cISC4TrafficNetwork;
 extern cISC4City *DAT_00b43cec_0055CAF0;
 class cISC4PathFollower_0055CAF0
 {

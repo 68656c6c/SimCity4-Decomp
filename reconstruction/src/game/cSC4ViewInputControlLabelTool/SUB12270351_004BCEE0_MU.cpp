@@ -1,6 +1,7 @@
 #include "cS3DVector3.h"
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4TrafficNetworkMap.h"
 
 struct cPoint2_004BCEE0
 {
@@ -8,16 +9,8 @@ struct cPoint2_004BCEE0
 	cPoint2_004BCEE0(float px, float pz) : x(px), z(pz) {}
 };
 
-class cISC4TrafficNetwork_004BCEE0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual cISC4NetworkOccupant *GetOccupant(cS3DVector3 *pos, unsigned type, int which) = 0;   // +0x1c
-};
-
 extern cISC4City *DAT_00b43cec_004BCEE0;
-extern cISC4TrafficNetwork_004BCEE0 *DAT_00b43d54_004BCEE0;
+extern cISC4TrafficNetworkMap *DAT_00b43d54_004BCEE0;
 
 #pragma code_seg(".text$004BCEE0")
 // chooses the orientation for a piece on a network 6 tile and moves the position
@@ -27,7 +20,7 @@ void __stdcall FUN_004bcee0_004BCEE0(cS3DVector3 *pos, int *orientation)
 	*orientation = 1;
 	int cellX, cellZ;
 	DAT_00b43cec_004BCEE0->PositionToCell(pos->x, pos->z, cellX, cellZ);
-	cISC4NetworkOccupant *occupant = DAT_00b43d54_004BCEE0->GetOccupant(pos, 0x40, 1);
+	cISC4NetworkOccupant *occupant = DAT_00b43d54_004BCEE0->FindNetworkOccupant(&pos->x, 0x40, true);
 	if (!occupant)
 		return;
 

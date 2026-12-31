@@ -7,6 +7,15 @@
 #include "cISC4City.h"
 #include "gzcom.h"
 #include "cS3DVector3.h"
+#include "cISC4TrafficNetworkMap.h"
+
+// An expanded test: in the binary the failure block follows it directly. With the condition written out in the
+// caller (||, nested or separate ifs) cl moves that block to the end of the function.
+inline bool HasNetworkTile_00546530(cISC4TrafficNetworkMap *network, int cellX, int cellZ)
+{
+	cISC4TrafficNetworkMap::TileInfo *tile = network->SafeGetTileInfoAtCell(cellX, cellZ);
+	return tile && tile->occupant;
+}
 
 extern const float DAT_00b0a00c_00546530;   // 1.0f
 extern float DAT_00b228dc_00546530;         // fill value of an unset vector component
@@ -41,23 +50,6 @@ struct cGroupMember_00546530
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-class cISC4TrafficNetwork
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual int *SafeGetTileInfoAtCell_00546530(int cellX, int cellZ);        // +0x38
-
-	// An expanded test: in the binary the failure block follows it directly. With the condition written out in the
-	// caller (||, nested or separate ifs) cl moves that block to the end of the function.
-	bool HasRiot(int cellX, int cellZ)
-	{
-		int *cell = SafeGetTileInfoAtCell_00546530(cellX, cellZ);
-		return cell && *cell;
-	}
-};
 extern cISC4City *DAT_00b43cec_00546530;
 
 extern cRZRandomSuper DAT_00b21d78_00546530;
@@ -135,7 +127,7 @@ bool cSC4Pedestrian_00546530::DoRiotFollowerTick(float dt)
 	// both coordinates are converted before the map is asked for
 	int cellX = (int)(position[0] * 0.0625f);
 	int cellZ = (int)(position[2] * 0.0625f);
-	if (!DAT_00b43cec_00546530->GetTrafficNetwork()->HasRiot(cellX, cellZ))
+	if (!HasNetworkTile_00546530(DAT_00b43cec_00546530->GetTrafficNetwork(), cellX, cellZ))
 	{
 		Remove(0);
 		return false;

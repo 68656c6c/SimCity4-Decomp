@@ -5,6 +5,8 @@
 #include "cS3DVector3.h"
 #include "cISC4City.h"
 #include "gzcom.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4TrafficNetworkMap.h"
 
 extern const float DAT_00b0a0e8_0055D5A0;    // 1.0f
 extern float DAT_00b22978_0055D5A0;          // fill value of an unset vector component
@@ -54,14 +56,6 @@ class cISC4PathInfo_0055D5A0 : public cIGZUnknown
 public:
 	virtual const cPathPoints_0055D5A0 *GetPath(uint32_t pathKey, int flags);   // +0x0c
 };
-class cISC4NetworkOccupant_0055D5A0 : public cIGZUnknown
-{
-public:
-	V4 V1
-	virtual bool HasNetworkFlag(uint32_t flag);   // +0x20
-	V16 V16 V4 V4
-	virtual cISC4PathInfo_0055D5A0 *GetPathInfo();         // +0xc4
-};
 class cSoundPlayer_0055D5A0
 {
 public:
@@ -73,20 +67,6 @@ public:
 cSoundPlayer_0055D5A0 *GetSoundPlayer_0055D5A0();      // 0x00602640
 
 class cSC4Vehicle_0055D5A0;
-class cISC4TrafficNetwork
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual void AddVehicle(cSC4Vehicle_0055D5A0 *vehicle, cISC4NetworkOccupant_0055D5A0 *occupant);                      // +0x78
-	virtual void RemoveVehicle(cSC4Vehicle_0055D5A0 *vehicle, cISC4NetworkOccupant_0055D5A0 *occupant, uint32_t pathKey); // +0x7c
-};
 extern cISC4City *DAT_00b43cec_0055D5A0;
 
 class cTrafficCounter_0055D5A0
@@ -115,14 +95,14 @@ public:
 	V4 V1 V1
 	virtual void OffsetPathPoint_0055D5A0(cS3DVector3 &point);               // +0x274
 
-	void SetPath(cISC4NetworkOccupant_0055D5A0 *newOccupant, uint32_t newPathKey, const cPathPoints_0055D5A0 *newPath, bool keepPosition);
+	void SetPath(cISC4NetworkOccupant *newOccupant, uint32_t newPathKey, const cPathPoints_0055D5A0 *newPath, bool keepPosition);
 
 	char pad_0x004[0x7c - 4];
 	float length;                       // +0x7c
 	char pad_0x080[0xb0 - 0x80];
 	cTrafficCounter_0055D5A0 counter;            // +0xb0
 	char pad_0x0b1[0x1ec - 0xb1];
-	cRZAutoRefCount<cISC4NetworkOccupant_0055D5A0> occupant;   // +0x1ec
+	cRZAutoRefCount<cISC4NetworkOccupant> occupant;   // +0x1ec
 	cRZAutoRefCount<cISC4PathInfo_0055D5A0> pathInfo;          // +0x1f0
 	uint32_t pathKey;                   // +0x1f4
 	const cPathPoints_0055D5A0 *path;            // +0x1f8
@@ -132,15 +112,15 @@ public:
 };
 
 #pragma code_seg(".text$0055D5A0")
-void cSC4Vehicle_0055D5A0::SetPath(cISC4NetworkOccupant_0055D5A0 *newOccupant, uint32_t newPathKey, const cPathPoints_0055D5A0 *newPath, bool keepPosition)
+void cSC4Vehicle_0055D5A0::SetPath(cISC4NetworkOccupant *newOccupant, uint32_t newPathKey, const cPathPoints_0055D5A0 *newPath, bool keepPosition)
 {
 	cRZAutoRefCount<cISC4PathInfo_0055D5A0> info;
-	cRZAutoRefCount<cISC4NetworkOccupant_0055D5A0> oldOccupant_0055D5A0(occupant);
+	cRZAutoRefCount<cISC4NetworkOccupant> oldOccupant_0055D5A0(occupant);
 	uint32_t oldPathKey = GetPathKey_0055D5A0();
 	occupant = newOccupant;
 	if (newOccupant)
 	{
-		info = occupant->GetPathInfo();
+		info = reinterpret_cast<cISC4PathInfo_0055D5A0 *>(occupant->GetPathInfo());
 		if (info && !newPath)
 			newPath = info->GetPath(newPathKey, 0);
 	}
@@ -196,14 +176,14 @@ void cSC4Vehicle_0055D5A0::SetPath(cISC4NetworkOccupant_0055D5A0 *newOccupant, u
 				GetSoundPlayer_0055D5A0()->Stop(0xe);
 		}
 	}
-	cISC4TrafficNetwork *manager = DAT_00b43cec_0055D5A0->GetTrafficNetwork();
+	cISC4TrafficNetworkMap *manager = DAT_00b43cec_0055D5A0->GetTrafficNetwork();
 	if (manager)
 	{
 		if (oldOccupant_0055D5A0)
-			manager->RemoveVehicle(this, oldOccupant_0055D5A0, oldPathKey);
+			manager->ExitNetwork(reinterpret_cast<cSC4TrafficAutomaton *>(this), oldOccupant_0055D5A0, oldPathKey);
 		if (occupant)
 		{
-			manager->AddVehicle(this, occupant);
+			manager->EnterNetwork(reinterpret_cast<cSC4TrafficAutomaton *>(this), occupant);
 			if (GetDetectCollisions_0055D5A0())
 				counter.Set(GetTrafficType_0055D5A0());
 		}

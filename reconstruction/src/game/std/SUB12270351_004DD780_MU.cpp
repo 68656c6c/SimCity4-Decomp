@@ -20,6 +20,7 @@
 #include "cISC4LotConfiguration.h"
 #include "cISC4ZoneManager.h"
 #include "cISTETerrain.h"
+#include "cISC4TrafficNetworkMap.h"
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope; the shared header has no copy constructor.
 
@@ -90,13 +91,6 @@ public:
 typedef std::list<cRZAutoRefCount<cISC4Lot_004DD780> > tLotList_004DD780;
 typedef std::set<cRZAutoRefCount<cISC4Lot_004DD780> > tLotSet_004DD780;
 
-class cISC4TrafficNetwork_004DD780
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual cISC4NetworkOccupant *FindNetworkTile(int x, int z, uint32_t networks, bool a);   // +0x20
-};
 class cISC4LandfillDeveloper_004DD780
 {
 public:
@@ -109,7 +103,7 @@ class cISC4City_004DD780
 {
 public:
 	SLOT4_004DD780(0) SLOT4_004DD780(1) SLOT4_004DD780(2) SLOT4_004DD780(3) SLOT4_004DD780(4) SLOT4_004DD780(5) SLOT4_004DD780(6) SLOT4_004DD780(7) SLOT4_004DD780(8) SLOT4_004DD780(9)
-	virtual cISC4TrafficNetwork_004DD780 *GetTrafficNetwork();   // +0xa0
+	virtual cISC4TrafficNetworkMap *GetTrafficNetwork();   // +0xa0
 	SLOT_004DD780(a4) SLOT_004DD780(a8) SLOT_004DD780(ac) SLOT4_004DD780(b) SLOT4_004DD780(c) SLOT4_004DD780(d) SLOT4_004DD780(e) SLOT4_004DD780(f) SLOT4_004DD780(10) SLOT4_004DD780(11) SLOT4_004DD780(12)
 	SLOT_004DD780(130) SLOT_004DD780(134)
 	virtual cISC4LandfillDeveloper_004DD780 *GetLandfillDeveloper();         // +0x138
@@ -274,7 +268,7 @@ bool cSC4ZoneManager_004DD780::PlaceZone(cSC4CellRegion_004DD780 &region, uint32
 	{
 		DAT_00b43d68_004DD780->GetLotDeveloper();
 		cISC4LotManager_004DD780 *lotManager = DAT_00b43d08_004DD780;
-		cISC4TrafficNetwork_004DD780 *trafficNetwork = mCity->GetTrafficNetwork();
+		cISC4TrafficNetworkMap *trafficNetwork = mCity->GetTrafficNetwork();
 		std::vector<std::vector<char> > &cells = *mZoneGrid->GetCells();
 		for (int x = region.mBounds.left; x <= region.mBounds.right; x++)
 		{
@@ -286,7 +280,7 @@ bool cSC4ZoneManager_004DD780::PlaceZone(cSC4CellRegion_004DD780 &region, uint32
 				if (oldZoneType >= kZoneTypeCount)
 					oldZoneType = kZoneNone;
 
-				cISC4NetworkOccupant *network = trafficNetwork->FindNetworkTile(x, z, 0x1f4f, true);
+				cISC4NetworkOccupant *network = trafficNetwork->FindNetworkOccupant(x, z, 0x1f4f, true);
 				if (network && network->AsOccupant()->IsFlagSet(1) && zoneType != kZoneType14)
 				{
 					if (zoneType != kZoneNone)

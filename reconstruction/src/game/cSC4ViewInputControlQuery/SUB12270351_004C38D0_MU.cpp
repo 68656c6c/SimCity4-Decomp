@@ -11,6 +11,8 @@
 #include "cISC43DRender.h"
 #include "cISC4City.h"
 #include "cS3DVector3.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4TrafficNetworkMap.h"
 
 cIGZFramework *RZGetFramework();
 struct AllocHold_004C38D0 { cIGZAllocatorService *p; ~AllocHold_004C38D0(); };   // 0x411870
@@ -50,7 +52,6 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_004C38D0<T> &, const ListAlloc_004C38D0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_004C38D0<T> &, const ListAlloc_004C38D0<U> &) { return false; }
 
-#define V4_004C38D0(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
 extern float DAT_00b21858_004C38D0;                             // 0x00B21858, fill value of an unset vector component
 
@@ -192,35 +193,8 @@ public:
 	virtual void GetPathMidpoint(const PathPoints_004C38D0 *path, cS3DVector3 &middle);   // +0x58
 };
 
-class cISC4NetworkOccupant_004C38D0
-{
-public:
-	V4_004C38D0(0) V4_004C38D0(1)
-	virtual void vfn_0x20_004C38D0();
-	virtual bool HasAnyNetworkFlag(uint32_t type);           // +0x24
-	virtual void vfn_0x28_004C38D0(); virtual void vfn_0x2c_004C38D0();
-	V4_004C38D0(3) V4_004C38D0(4) V4_004C38D0(5) V4_004C38D0(6) V4_004C38D0(7) V4_004C38D0(8) V4_004C38D0(9) V4_004C38D0(a) V4_004C38D0(b)
-	virtual void vfn_0xc0_004C38D0();
-	virtual cISC4PathInfo_004C38D0 *GetPathInfo();    // +0xc4
-};
 
-struct cOccupantNode_004C38D0
-{
-	cISC4NetworkOccupant_004C38D0 *occupant;                              // +0x00
-	char pad_0x04[0x50];
-	cOccupantNode_004C38D0 *next;                                  // +0x54
-};
-
-class cISC4TrafficNetwork_004C38D0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30_004C38D0(); virtual void vfn_0x34_004C38D0();
-	virtual cOccupantNode_004C38D0 *SafeGetTileInfoAtCell(int cellX, int cellZ);   // +0x38
-};
-extern cISC4TrafficNetwork_004C38D0 *gTrafficNetwork_004C38D0;            // 0x00B43D54
+extern cISC4TrafficNetworkMap *gTrafficNetwork_004C38D0;            // 0x00B43D54
 
 class cISC4TrafficSimulator_004C38D0
 {
@@ -413,7 +387,7 @@ void cSC4ViewInputControlQuery_004C38D0::ShowAllRoutesThatIntersectCityRect(cons
 #pragma code_seg(".text$004C5E20")
 void cSC4ViewInputControlQuery_004C38D0::ShowRoute(cISC4RouteOccupant_004C38D0 *occupant, const cQueryRoute_004C38D0 &route, cS3DVector3 position, bool returnTrip, uint32_t mask)
 {
-	cISC4TrafficNetwork_004C38D0 *occupantManager = gTrafficNetwork_004C38D0;
+	cISC4TrafficNetworkMap *occupantManager = gTrafficNetwork_004C38D0;
 	cISC4City *city = gCity_004C38D0;
 	cISTETerrain *terrain = city->GetTerrain();
 	cS3DVector3 start(DAT_00b21858_004C38D0), end(DAT_00b21858_004C38D0), from(DAT_00b21858_004C38D0), to(DAT_00b21858_004C38D0);
@@ -498,7 +472,7 @@ void cSC4ViewInputControlQuery_004C38D0::ShowRoute(cISC4RouteOccupant_004C38D0 *
 		lastX = cell.x;
 		lastZ = cell.z;
 		const cPathStyle_004C38D0 &style = kPathStyles_004C38D0[cell.pathType];
-		cOccupantNode_004C38D0 *node = occupantManager->SafeGetTileInfoAtCell(lastX, lastZ);
+		cISC4TrafficNetworkMap::TileInfo *node = occupantManager->SafeGetTileInfoAtCell(lastX, lastZ);
 		bool found = false;
 		for (; node; node = node->next)
 		{
@@ -510,7 +484,7 @@ void cSC4ViewInputControlQuery_004C38D0::ShowRoute(cISC4RouteOccupant_004C38D0 *
 		}
 		cISC4PathInfo_004C38D0 *pathInfo;
 		const PathPoints_004C38D0 *path;
-		if (found && node->occupant && (pathInfo = node->occupant->GetPathInfo()) != 0
+		if (found && node->occupant && (pathInfo = reinterpret_cast<cISC4PathInfo_004C38D0 *>(node->occupant->GetPathInfo())) != 0
 			&& (path = reversed ? pathInfo->GetBestPath(style.pathKind, cell.exitEdge, cell.entryEdge, to, 0, 0)
 				: pathInfo->GetBestPath(style.pathKind, cell.entryEdge, cell.exitEdge, to, 0, 0)) != 0)
 		{

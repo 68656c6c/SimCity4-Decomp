@@ -8,6 +8,7 @@
 #include "cISC4Automaton.h"
 #include "cISC4City.h"
 #include "cISTETerrain.h"
+#include "cISC4TrafficNetworkMap.h"
 
 // smart pointer; the constructor from a pointer is a call in the original (0x004F20C0)
 template <class T> class cRZAutoRefCount
@@ -51,31 +52,9 @@ public:
 	char pad_0x2bc[0x2cc - 0x2bc];
 	bool field_0x2cc;   // 0x2cc
 };
-class cISC4TrafficNetwork_005723D0
-{
-public:
-	virtual void vfn_0x00_005723D0();
-	virtual void vfn_0x04_005723D0();
-	virtual void vfn_0x08_005723D0();
-	virtual void vfn_0x0c_005723D0();
-	virtual void vfn_0x10_005723D0();
-	virtual void vfn_0x14_005723D0();
-	virtual void vfn_0x18_005723D0();
-	virtual void vfn_0x1c_005723D0();
-	virtual void vfn_0x20_005723D0();
-	virtual void vfn_0x24_005723D0();
-	virtual void vfn_0x28_005723D0();
-	virtual void vfn_0x2c_005723D0();
-	virtual void vfn_0x30_005723D0();
-	virtual void vfn_0x34_005723D0();
-	virtual void vfn_0x38_005723D0();
-	virtual void vfn_0x3c_005723D0();
-	virtual void vfn_0x40_005723D0();
-	virtual const cRZRect &GetVisibleCellRect();   // 0x44
-};
 class cIGZMessageTarget2_005723D0;
 
-extern cISC4TrafficNetwork_005723D0 *DAT_00b43d54_005723D0;
+extern cISC4TrafficNetworkMap *DAT_00b43d54_005723D0;
 extern cISTETerrain *DAT_00b43cf4_005723D0;
 extern cISC4City *DAT_00b43cec_005723D0;
 extern cRZRandomSuper *DAT_00b22a78_005723D0;
@@ -119,7 +98,7 @@ public:
 inline void cSC4WatercraftManager_005723D0::GetEdgeCells(int &edge, std::vector<cCell_005723D0> &cells)
 {
 	edge %= 4;
-	cRZRect area = DAT_00b43d54_005723D0->GetVisibleCellRect();
+	SC4Rect<int32_t> area = DAT_00b43d54_005723D0->GetVisibleCellRect();
 	cS3DVector3 center_005723D0(0.0f, DAT_00b43cf4_005723D0->GetSeaLevel(), 0.0f);
 	float top = (float)area.top;
 	float left = (float)area.left;
@@ -173,7 +152,7 @@ void cSC4WatercraftManager_005723D0::PopulateVisibleArea(float elapsed)
 		if (DAT_00b22a78_005723D0 && DAT_00b22a78_005723D0->RandomDoubleUniform() > 0.1f)
 			return;
 	}
-	cRZRect area = DAT_00b43d54_005723D0->GetVisibleCellRect();
+	SC4Rect<int32_t> area = DAT_00b43d54_005723D0->GetVisibleCellRect();
 	cS3DVector3 center_005723D0(0.0f, DAT_00b43cf4_005723D0->GetSeaLevel(), 0.0f);
 	float top = (float)area.top;
 	float left = (float)area.left;

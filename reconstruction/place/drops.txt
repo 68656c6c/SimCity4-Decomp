@@ -30809,9 +30809,9 @@ $L6758
 ?DAT_00b43d50_0052DC40@@3PAUIU_0052DC40@@A
 ?DAT_00b43d50_007E9FA0@@3PAVcISC4Simulator@@A
 ?DAT_00b43d54@@3HA
-?DAT_00b43d54_00433200@@3PAVcISC4TrafficNetwork_00433200@@A
+?DAT_00b43d54_00433200@@3PAVcISC4TrafficNetworkMap@@A
 ?DAT_00b43d54_004BCB00@@3PAVcISC4OccupantGrid_004BCB00@@A
-?DAT_00b43d54_004BCEE0@@3PAVcISC4TrafficNetwork_004BCEE0@@A
+?DAT_00b43d54_004BCEE0@@3PAVcISC4TrafficNetworkMap@@A
 ?DAT_00b43d54_004BFB30@@3PAUOccs_004BFB30@@A
 ?DAT_00b43d54_004D9EE0@@3PAUM2_004D9EE0@@A
 ?DAT_00b43d54_00527D30@@3PAVcISC4NetworkTileMap_00527D30@@A
@@ -30821,15 +30821,15 @@ $L6758
 ?DAT_00b43d54_0054EB90@@3PAUG4eb9_0054EB90@@A
 ?DAT_00b43d54_0054FC30@@3PAUcISC4TrafficTileMap_0054FC30@@A
 ?DAT_00b43d54_00551C20@@3PAVcSC4TrafficNetworkMap_00551C20@@A
-?DAT_00b43d54_00552520@@3PAUcISC4TrafficNetwork_00552520@@A
+?DAT_00b43d54_00552520@@3PAVcISC4TrafficNetworkMap@@A
 ?DAT_00b43d54_00558FA0@@3PAUGl_558_00558FA0@@A
-?DAT_00b43d54_00559C30@@3PAVcISC4TrafficNetwork_00559C30@@A
+?DAT_00b43d54_00559C30@@3PAVcISC4TrafficNetworkMap@@A
 ?DAT_00b43d54_0055C030@@3PAUcISC4TrafficNetwork_0055C030@@A
 ?DAT_00b43d54_0055E550@@3PAVcISC4NetworkManager_0055E550@@A
-?DAT_00b43d54_0055ED10@@3PAUcISC4TrafficNetwork_0055ED10@@A
-?DAT_00b43d54_0055F930@@3PAVcISC4TrafficNetwork_0055F930@@A
+?DAT_00b43d54_0055ED10@@3PAVcISC4TrafficNetworkMap@@A
+?DAT_00b43d54_0055F930@@3PAVcISC4TrafficNetworkMap@@A
 ?DAT_00b43d54_00565A10@@3PAUcIRef_00565A10@@A
-?DAT_00b43d54_005723D0@@3PAVcISC4TrafficNetwork_005723D0@@A
+?DAT_00b43d54_005723D0@@3PAVcISC4TrafficNetworkMap@@A
 ?DAT_00b43d58@@3HA
 ?DAT_00b43d58_0045D690@@3PAVcIGZMessageServer_0045D690@@A
 ?DAT_00b43d58_0045D9D0@@3PAUcIGZMessageServer_0045D9D0@@A
@@ -45675,7 +45675,7 @@ $L6758
 ?FindNear@cSC4ControllerMgr16_00516410@@QAEPAUObj16_00516410@@MMMPAUKey16_00516410@@M@Z
 ?FindNearest@GGrid_004AF000@@QAE_NPAUcS3DVector3@@H@Z
 ?FindNearestBuilding@cFinder_00440920@@QAEHABUcRZRect@@@Z
-?FindNearestRoadTile@cSC4DisasterInstanceRiot_0057D4C0@@QAEPAVcISC4Occupant@@PAH0@Z
+?FindNearestRoadTile@cSC4DisasterInstanceRiot_0057D4C0@@QAEPAVcISC4NetworkOccupant@@PAH0@Z
 ?FindNearestRoadTile_0057DD00@Riot844_0057DD00@@QAEPAUcISC4Road_844_0057DD00@@PAI0@Z
 ?FindNetworkLot@cSC4ViewInputControlPlaceLot_004C1740@@AAE_NAAIAAHAAUcS3DVector3_004C1740@@AAU?$SC4Rect_004C1740@H@@@Z
 ?FindNetworkOccupant_00654710@@YA_NHHHPAPAVcIGZUnknown@@@Z
@@ -51111,7 +51111,7 @@ $L6758
 ?GetEdgeFlags@cGZWinFlatRect@@UAEIXZ
 ?GetEdgeSharedWithNeighboringCity_007438C0@@YA_NABU?$SC4Rect@H@@0AAU?$SC4Point_007438C0@H@@1@Z
 ?GetEdges@G16Nb_00623C90@@QAEXPAH000@Z
-?GetEdgesByDensity@cSC4TrafficAutomaton@@AAEEPAVcISC4NetworkOccupant@@PAUtTileInfo_00550F40@@EPAE@Z
+?GetEdgesByDensity@cSC4TrafficAutomaton@@AAEEPAVcISC4NetworkOccupant@@PAUTileInfo@cISC4TrafficNetworkMap@@EPAE@Z
 ?GetEditable@cGZWinCombo@@UBE_NXZ
 ?GetEffectDescription@G162Coll_0058B500@@QAE_NPBDPAUG162Eff_0058B500@@@Z
 ?GetEffectMaps@cSC4EffectsManager_0058FD40@@QAEPAXXZ
@@ -53678,7 +53678,7 @@ $L6758
 ?GetTrafficNeighborConnection@cSC4TrafficSimulator@@AAEPAUtNeighborConnection@@HH@Z
 ?GetTrafficNeighborConnection@cSC4TrafficSimulator_006D8710@@QAEPAUcTrafficNeighborConnection_006D8710@@HH@Z
 ?GetTrafficNeighborConnection_007153C0@cSC4TrafficSimulator_007153C0@@QAEPAUcTrafficNeighborConnection_007153C0@@HH@Z
-?GetTrafficNetwork@cSC4City@@UBEPAVcISC4TrafficNetwork@@XZ
+?GetTrafficNetwork@cSC4City@@UBEPAVcISC4TrafficNetworkMap@@XZ
 ?GetTrafficSimulator@cSC4City@@UBEPAVcISC4TrafficSimulator@@XZ
 ?GetTrafficStats@cSC4TrafficSimulator_0071FFB0@@QAEPAXXZ
 ?GetTrainJunctionKeys@cSC4TrafficNetworkMap_004B1B60_004B1B60@@QBEHPAUcISC4NetworkOccupant_004B1B60@@EAAV?$vector@KV?$allocator@K@_STL@@@_STL@@AAG@Z
@@ -70591,7 +70591,7 @@ $L6758
 ?SetPath@cRZFileD4@@QAEXABVcRZString@@@Z
 ?SetPath@cRZIniFile@@UAEXABVcRZString@@@Z
 ?SetPath@cRZURL_00823A90@@QAEXABVcRZString@@@Z
-?SetPath@cSC4Vehicle_0055D5A0@@QAEXPAVcISC4NetworkOccupant_0055D5A0@@IPBV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@_N@Z
+?SetPath@cSC4Vehicle_0055D5A0@@QAEXPAVcISC4NetworkOccupant@@IPBV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@_N@Z
 ?SetPath@cSndConfig@@UAE_NABVcIGZString@@@Z
 ?SetPathCall@cRZIniFile@@QAEXABVcRZString@@@Z
 ?SetPathTexture@cSC4PathView_0060C0A0@@QAEXIM@Z
@@ -73306,7 +73306,7 @@ $L6758
 ?StartTestEffect@@YGXAAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@PAVcEffectsTest@@@Z
 ?StartTimer_00775CC0@cSC4PickSimWinProc_00775CC0@@QAEXXZ
 ?StartTracking@Ms938_00435610@@QAEHPAHH@Z
-?StartTrip@cSC4PathAutomaton_0054E920@@QAE_NPAVcNetworkOccupant_0054E920@@I_N@Z
+?StartTrip@cSC4PathAutomaton_0054E920@@QAE_NPAVcISC4NetworkOccupant@@I_N@Z
 ?StartTrip@cSC4Train_005588D0@@UAE_NPAVcISC4NetworkOccupant@@I_N@Z
 ?StartTrip@cSC4Vehicle_005588D0@@UAE_NPAVcISC4NetworkOccupant@@I_N@Z
 ?StartTrip@cSC4Vehicle_0055D210@@QAE_NHHH@Z
@@ -84195,8 +84195,8 @@ $L6758
 ?gTrack51_0051EEE0@@3PBDB
 ?gTrafficAirFactor_006E7FD0@@3MA
 ?gTrafficClassesReady_0071E7E0@@3_NA
-?gTrafficNetwork_004C38D0@@3PAVcISC4TrafficNetwork_004C38D0@@A
-?gTrafficNetwork_00532660@@3PAUcISC4TrafficNetwork_00532660@@A
+?gTrafficNetwork_004C38D0@@3PAVcISC4TrafficNetworkMap@@A
+?gTrafficNetwork_00532660@@3PAVcISC4TrafficNetworkMap@@A
 ?gTrafficRates_006C27E0@@3PAUcTrafficRates_006C27E0@@A
 ?gTrafficShares_006C27E0@@3PAUcTrafficShares_006C27E0@@A
 ?gTrafficSimulator_004C38D0@@3PAVcISC4TrafficSimulator_004C38D0@@A
@@ -85796,7 +85796,7 @@ $L6758
 ?g_b43d44_0054C2E0@@3PAUCfg_0054C2E0@@A
 ?g_b43d44_0054C5B0@@3PAUCfg_0054C5B0@@A
 ?g_b43d54_004332F0@@3PAUNet_004332F0@@A
-?g_b43d54_0048FA40@@3PAVcISC4TrafficNetwork_0048FA40@@A
+?g_b43d54_0048FA40@@3PAVcISC4TrafficNetworkMap@@A
 ?g_b43d54_00571630@@3PAUcSC4TrafficNetworkMap_00571630@@A
 ?g_b43d54_0060D410@@3PAUIHandler887_0060D410@@A
 ?g_b43d5c@@3PAUG2876@@A

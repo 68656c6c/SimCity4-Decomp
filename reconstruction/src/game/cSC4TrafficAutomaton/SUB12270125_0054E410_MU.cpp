@@ -1,4 +1,6 @@
 #include "cISC4City.h"
+#include "cISC4TrafficNetworkMap.h"
+
 // 0x0054E410 (names inferred): walks from this occupant along at most 50 neighbours with the flags 0x10 and 0x20. When more than
 // two of them are free of flag 0x01, the last one of a watched type decides: false when fewer than `count` fit there.
 class cISC4OccupantType_0054E410
@@ -8,7 +10,6 @@ public:
     virtual void vfn_0x10_0054E410(); virtual void vfn_0x14_0054E410(); virtual void vfn_0x18_0054E410();
     virtual unsigned int GetType();                                         // +0x1c
 };
-struct sOccupantCell_0054E410;
 class cISC4FlowSimulator_0054E410
 {
 public:
@@ -32,18 +33,9 @@ public:
     virtual void vfn_0xfc_0054E410(); virtual void vfn_0x100_0054E410(); virtual void vfn_0x104_0054E410(); virtual void vfn_0x108_0054E410();
     virtual void vfn_0x10c_0054E410(); virtual void vfn_0x110_0054E410(); virtual void vfn_0x114_0054E410(); virtual void vfn_0x118_0054E410();
     virtual void vfn_0x11c_0054E410();
-    virtual void GetFlow(sOccupantCell_0054E410 *cell, int kind, int id, float factor, float *flow);      // +0x120, 4x4 values
+    virtual void GetFlow(cISC4NetworkOccupant *occupant, cISC4TrafficNetworkMap::TileInfo *tile, int id, float factor, float *flow);      // +0x120, 4x4 values
     virtual void vfn_0x124_0054E410(); virtual void vfn_0x128_0054E410();
     virtual double GetScale(int id);                                        // +0x12c
-};
-class cISC4TrafficNetwork
-{
-public:
-    virtual void vfn_0x00_0054E410(); virtual void vfn_0x04_0054E410(); virtual void vfn_0x08_0054E410(); virtual void vfn_0x0c_0054E410();
-    virtual void vfn_0x10_0054E410(); virtual void vfn_0x14_0054E410(); virtual void vfn_0x18_0054E410(); virtual void vfn_0x1c_0054E410();
-    virtual void vfn_0x20_0054E410(); virtual void vfn_0x24_0054E410(); virtual void vfn_0x28_0054E410(); virtual void vfn_0x2c_0054E410();
-    virtual void vfn_0x30_0054E410(); virtual void vfn_0x34_0054E410(); virtual void vfn_0x38_0054E410(); virtual void vfn_0x3c_0054E410();
-    virtual int GetTileInfoByNetwork(sOccupantCell_0054E410 *cell);                               // +0x40
 };
 extern cISC4City *g_b43cec_0054E410;
 extern const float DAT_00a84d2c_0054E410;            // 0.5f
@@ -103,7 +95,7 @@ public:
     virtual void vfn_0x204_0054E410(); virtual void vfn_0x208_0054E410(); virtual void vfn_0x20c_0054E410(); virtual void vfn_0x210_0054E410();
     virtual void vfn_0x214_0054E410(); virtual void vfn_0x218_0054E410(); virtual void vfn_0x21c_0054E410();
     virtual unsigned int GetEdges();                                        // +0x220
-    virtual sOccupantCell_0054E410 *GetCell();                                       // +0x224
+    virtual cISC4NetworkOccupant *GetNetworkOccupant();                                       // +0x224
     virtual void vfn_0x228_0054E410(); virtual void vfn_0x22c_0054E410(); virtual void vfn_0x230_0054E410(); virtual void vfn_0x234_0054E410();
     virtual void vfn_0x238_0054E410(); virtual void vfn_0x23c_0054E410(); virtual void vfn_0x240_0054E410(); virtual void vfn_0x244_0054E410();
     virtual void vfn_0x248_0054E410(); virtual void vfn_0x24c_0054E410(); virtual void vfn_0x250_0054E410(); virtual void vfn_0x254_0054E410();
@@ -145,13 +137,13 @@ bool cSC4ChainOccupant_0054E410::HasRoom()
         if (found && count > 2)
         {
             double scale = simulator->GetScale(GetId_0054E410());
-            sOccupantCell_0054E410 *cell = found->GetCell();
-            if (cell)
+            cISC4NetworkOccupant *network = found->GetNetworkOccupant();
+            if (network)
             {
                 float flow[4][4];
-                int kind = g_b43cec_0054E410->GetTrafficNetwork()->GetTileInfoByNetwork(cell);
+                cISC4TrafficNetworkMap::TileInfo *tile = g_b43cec_0054E410->GetTrafficNetwork()->GetTileInfoByNetwork(network);
                 float factor = simulator->vfn_0xa8(GetId_0054E410());
-                simulator->GetFlow(cell, kind, GetId_0054E410(), factor, &flow[0][0]);
+                simulator->GetFlow(network, tile, GetId_0054E410(), factor, &flow[0][0]);
                 unsigned int from = found->GetEdges();
                 unsigned int to = found->GetEdges();
                 double room = flow[(unsigned char)(from >> 8)][(unsigned char)to] * scale;

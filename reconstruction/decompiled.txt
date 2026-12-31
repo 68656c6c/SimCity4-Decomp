@@ -4247,7 +4247,7 @@
 004596C0 7 text  # ?GetSurfaceWater@cSC4City@@UBEPAVcISTESurfaceWater@@XZ  src/game/cSC4City/SC4City1.cpp
 004596D0 7 text  # ?Get24HourClock@cSC4City@@UBEPAVcISC424HourClock@@XZ  src/game/cSC4City/SC4City1.cpp
 004596E0 7 text  # ?GetAircraftManager@cSC4City@@UBEPAVcISC4AutomataManager@@XZ  src/game/cSC4City/SC4City1.cpp
-004596F0 7 text  # ?GetTrafficNetwork@cSC4City@@UBEPAVcISC4TrafficNetwork@@XZ  src/game/cSC4City/SC4City1.cpp
+004596F0 7 text  # ?GetTrafficNetwork@cSC4City@@UBEPAVcISC4TrafficNetworkMap@@XZ  src/game/cSC4City/SC4City1.cpp
 00459700 7 text  # ?GetWatercraftManager@cSC4City@@UBEPAVcISC4AutomataManager@@XZ  src/game/cSC4City/SC4City1.cpp
 00459710 7 text  # ?GetAutomataControllerManager@cSC4City@@UBEPAVcISC4AutomataControllerManager@@XZ  src/game/cSC4City/SC4City1.cpp
 00459720 7 text  # ?GetAutomataScriptSystem@cSC4City@@UBEPAVcISC4AutomataScriptSystem@@XZ  src/game/cSC4City/SC4City1.cpp
@@ -33977,7 +33977,7 @@
 00558510 3B9 text  # ?DoPathTick@cSC4Train_00558510@@QAE_NM@Z  src/game/cSC4Train/SUB12262113_00558510_MU.cpp
 00A9C7C8 4 rdata  # __real@38d1b717  src/game/cSC4Train/SUB12262113_00558510_MU.cpp
 0055D210 389 text  # ?StartTrip@cSC4Vehicle_0055D210@@QAE_NHHH@Z  src/game/cSC4Vehicle_D210/SUB12262113_0055D210_MU.cpp
-0055D5A0 428 text  # ?SetPath@cSC4Vehicle_0055D5A0@@QAEXPAVcISC4NetworkOccupant_0055D5A0@@IPBV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@_N@Z  src/game/cSC4Vehicle/SUB12262113_0055D5A0_MU.cpp
+0055D5A0 428 text  # ?SetPath@cSC4Vehicle_0055D5A0@@QAEXPAVcISC4NetworkOccupant@@IPBV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@_N@Z  src/game/cSC4Vehicle/SUB12262113_0055D5A0_MU.cpp
 0056D9A0 2BE text  # ??0cSC4Watercraft_0056D9A0_0056D9A0@@QAE@XZ  src/game/cSC4Watercraft/SUB12262113_0056D9A0_MU.cpp
 00A9DA8C 4 rdata  # ??_7cSC4Watercraft_0056D9A0_0056D9A0@@6BcAutomatonPart_0x38_0056D9A0@@@  src/game/cSC4Watercraft/SUB12262113_0056D9A0_MU.cpp
 00A9DA9C 4 rdata  # ??_7cSC4Watercraft_0056D9A0_0056D9A0@@6BcAutomatonPart_0x20_0056D9A0@@@  src/game/cSC4Watercraft/SUB12262113_0056D9A0_MU.cpp
@@ -34590,7 +34590,7 @@
 005425C0 235 text  # ?CopyPaths@cSC4PathInfo_005425C0@@QAEHEHH_N@Z  src/game/cSC4PathInfo/SUB12270125_005425C0_MU.cpp
 00544950 2E1 text  # ?DoStrikeTick@cSC4Pedestrian_00544950@@QAE_NH@Z  src/game/cSC4Pedestrian/SUB12270125_00544950_MU.cpp
 0054E410 1A0 text  # ?HasRoom@cSC4ChainOccupant_0054E410@@QAE_NXZ  src/game/cSC4TrafficAutomaton/SUB12270125_0054E410_MU.cpp
-0054E920 105 text  # ?StartTrip@cSC4PathAutomaton_0054E920@@QAE_NPAVcNetworkOccupant_0054E920@@I_N@Z  src/game/cSC4TrafficAutomaton/SUB12270125_0054E920_MU.cpp
+0054E920 105 text  # ?StartTrip@cSC4PathAutomaton_0054E920@@QAE_NPAVcISC4NetworkOccupant@@I_N@Z  src/game/cSC4TrafficAutomaton/SUB12270125_0054E920_MU.cpp
 0054FA10 1AB text  # ?PopulateNetworkOccupantForCrimeLayer@cSC4TrafficAutomataManager_0054FA10@@UAE_NPAVcISC4NetworkOccupant@@PAUcTrafficCell_0054FA10@@MIH@Z  src/game/cSC4TrafficAutomataManager/SUB12270125_0054FA10_MU.cpp
 00554AB0 264 text  # ?BeginRoute@cSC4TrafficAutomaton_00554AB0@@QAE_N_N@Z  src/game/cSC4TrafficAutomaton/SUB12270125_00554AB0_MU.cpp
 00551F70 41 text  # ?pop_front@?$deque@UtRouteStep_00554AB0@@V?$allocator@UtRouteStep_00554AB0@@@_STL@@@_STL@@QAEXXZ  src/game/cSC4TrafficAutomaton/SUB12270125_00554AB0_MU.cpp
@@ -35273,7 +35273,7 @@
 0057A7D0 350 text  # ?Ignite@FireSim_0057A7D0@@UAE_NPAUOcc_0057A7D0@@_NK1@Z  src/game/cSC4DisasterInstanceFire/SUB12270351_0057A7D0_MU.cpp
 0057B980 7C text  # ?IgniteCell@cSC4DisasterManagerFire_0057B980@@UAE_NKK_N0K@Z  src/game/_unsorted/SUB12270351_0057B980_MU.cpp
 0057BA00 6D text  # ?QuickBurnCell@cSC4DisasterManagerFire_0057B980@@UAE_NKK@Z  src/game/_unsorted/SUB12270351_0057B980_MU.cpp
-0057D4C0 155 text  # ?FindNearestRoadTile@cSC4DisasterInstanceRiot_0057D4C0@@QAEPAVcISC4Occupant@@PAH0@Z  src/game/cSC4DisasterInstanceRiot/SUB12270351_0057D4C0_MU.cpp
+0057D4C0 155 text  # ?FindNearestRoadTile@cSC4DisasterInstanceRiot_0057D4C0@@QAEPAVcISC4NetworkOccupant@@PAH0@Z  src/game/cSC4DisasterInstanceRiot/SUB12270351_0057D4C0_MU.cpp
 0057F090 EB text  # ?AddToxic@cSC4DisasterInstanceToxic_0057F090@@QAE_NHHH@Z  src/game/cSC4DisasterInstanceToxic/SUB12270351_0057F090_MU.cpp
 0057F820 F8 text  # ?SetState@cSC4DisasterInstanceVolcano_0057F820@@UAE_NH@Z  src/game/cSC4DisasterInstanceVolcano/SUB12270351_0057F820_MU.cpp
 00581F80 65 text  # ?Reset@cTransformUser_00581F80@@QAEXXZ  src/game/cSC4DecalEffect/SUB12270351_00581F80_MU.cpp

@@ -49885,7 +49885,6 @@
 007FF930 F ??0cS3DCamera_004202F0@@QAE@XZ
 007FFEF0 F ?GetProjectionMatrix@cS3DCamera_004202F0@@QAEPAY03$$CBMXZ
 00431AF0 F ?_M_advance@?$_Deque_iterator_base@USwitchPathSegment_00433200@@@_STL@@QAEXH@Z
-00B43D54 D ?DAT_00b43d54_00433200@@3PAVcISC4TrafficNetwork_00433200@@A
 00432C80 F ?insert_unique@?$_Rb_tree@JU?$pair@$$CBJUcModelOffset_00434760@@@_STL@@U?$_Select1st@U?$pair@$$CBJUcModelOffset_00434760@@@_STL@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJUcModelOffset_00434760@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJUcModelOffset_00434760@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBJUcModelOffset_00434760@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBJUcModelOffset_00434760@@@2@@Z
 004335F0 F ?_M_push_back_aux_v@?$deque@USwitchPathSegment_00434760@@V?$allocator@USwitchPathSegment_00434760@@@_STL@@@_STL@@IAEXABUSwitchPathSegment_00434760@@@Z
 00433950 F ?_M_push_back_aux_v@?$deque@UcLocation_00434760@@V?$allocator@UcLocation_00434760@@@_STL@@@_STL@@IAEXABUcLocation_00434760@@@Z
@@ -50146,7 +50145,6 @@
 005FB320 F ??0cSC4BaseViewInputControl_004BC310@@QAE@XZ
 00A81174 D ??_7cIGZListener_004BC310@@6B@
 007C61A0 F ?_M_insert_overflow@?$vector@UtEntry_004BC3B0_004BC3B0@@V?$allocator@UtEntry_004BC3B0_004BC3B0@@@_STL@@@_STL@@IAEXPAUtEntry_004BC3B0_004BC3B0@@ABU3@ABU__false_type@2@I_N@Z
-00B43D54 D ?DAT_00b43d54_004BCEE0@@3PAVcISC4TrafficNetwork_004BCEE0@@A
 004BCE80 F ?SetSelection_004BD5A0@cSC4ViewInputControlLabelTool_004BD5A0@@QAEXPAVcISC4TextDecalOccupant_004BD5A0@@@Z
 005447B0 F ??4?$cRZAutoRefCount@VcISC4TextDecalOccupant_004BD5A0@@@@QAEAAV0@PAVcISC4TextDecalOccupant_004BD5A0@@@Z
 00B21830 D ?gUnsetViewInputComponent_004BD5A0@@3MA
@@ -50161,7 +50159,6 @@
 00B09628 D ?kPathStyles_004C38D0@@3QBUcPathStyle_004C38D0@@B
 00B21858 D ?DAT_00b21858_004C38D0@@3MA
 00B43D08 D ?gLotManager_004C38D0@@3PAVcISC4LotManager_004C38D0@@A
-00B43D54 D ?gTrafficNetwork_004C38D0@@3PAVcISC4TrafficNetwork_004C38D0@@A
 00B43D8C D ?gNeighborsSimulator_004C38D0@@3PAVcISC4NeighborsSimulator_004C38D0@@A
 00B43DA8 D ?gTrafficSimulator_004C38D0@@3PAVcISC4TrafficSimulator_004C38D0@@A
 00B43DD8 D ?gCamera_004C38D0@@3PAVcSC4Camera_004C38D0@@A
@@ -50360,7 +50357,6 @@
 00532430 F ??4?$deque@UsPathStep_00532660@@V?$allocator@UsPathStep_00532660@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 006DB440 F ?clear@?$deque@UsPathStep_00532660@@V?$allocator@UsPathStep_00532660@@@_STL@@@_STL@@QAEXXZ
 00B21CB8 D ?gRoadNetworkType_00532660@@3EA
-00B43D54 D ?gTrafficNetwork_00532660@@3PAUcISC4TrafficNetwork_00532660@@A
 00A98F60 D __real@3ccccccd
 00B09B34 D ?g_one_b09b34_00535180@@3MB
 0050AF10 F ?SetOrientation@cSC4Automaton_00535560@@QAEXABUcS3DVector3_00535560@@@Z
@@ -50429,7 +50425,6 @@
 00554400 F ?CreateAccident@cAccidentCreator_005588D0@@QAE_NPAVcISC4Occupant_005588D0@@HH@Z
 00B0A090 D ?DAT_00b0a090_005588D0@@3MB
 00B22964 D ?DAT_00b22964_005588D0@@3MA
-00B43D54 D ?DAT_00b43d54_00559C30@@3PAVcISC4TrafficNetwork_00559C30@@A
 00554D20 F ?ReadAutomaton_0055BCF0@cSC4Vehicle_0055BCF0@@QAE_NAAVcIGZIStream_0055BCF0@@@Z
 00B22978 D ?DAT_00b22978_0055BCF0@@3MA
 00B09A04 D ?DAT_00b09a04_0055CAF0@@3UcS3DVector3_0055CAF0@@B
@@ -50487,7 +50482,6 @@
 00B0A18C D ?DAT_00b0a18c_005723D0@@3MB
 00B22A80 D ?DAT_00b22a80_005723D0@@3MA
 00B22ABC D ?DAT_00b22abc_005723D0@@3HA
-00B43D54 D ?DAT_00b43d54_005723D0@@3PAVcISC4TrafficNetwork_005723D0@@A
 00459E80 F ??0cRouteBytes_005736A0@@QAE@ABU0@@Z
 004B0390 F ?begin@?$hashtable@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcOccupantHash_005736A0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcOccupantHash_005736A0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@@2@XZ
 00507BF0 F ?UpdateSimSpeed_005736A0@cSC4AutomataManager_005736A0@@QAEXXZ
@@ -53184,11 +53178,9 @@
 00B09B34 D ?DAT_00b09b34_00535820@@3MB
 00505AB0 F ?GetTimeScale_005500D0@cSC4TrafficAutomaton_005500D0@@QAEMXZ
 00B21D2C D ?g_crowdingWeight_b21d2c_00552520@@3MA
-00B43D54 D ?DAT_00b43d54_00552520@@3PAUcISC4TrafficNetwork_00552520@@A
 00A9C7C8 D __real@38d1b717$00A9C7C8
 00B0A090 D ?kUnitLength_0055A050@@3MB
 00B22964 D ?kVectorDefault_0055A050@@3MA
-00B43D54 D ?DAT_00b43d54_0055F930@@3PAVcISC4TrafficNetwork_0055F930@@A
 00A9D0B8 D __real@4b400000$00A9D0B8
 004FA960 F ?GetValue@cInterpolator_005620E0@@QAEMXZ
 00506450 F ?Intersects@cOrientedFootprint_005620E0@@QBE_NABU1@@Z
@@ -55450,7 +55442,6 @@
 004FA960 F ?GetCurrent@cTimedSpeed_0055ED10@@QAEMXZ
 00B09A04 D ?DAT_00b09a04_0055ED10@@3UcS3DVector3_0055ED10@@B
 00B0A0E8 D ?DAT_00b0a0e8_0055ED10@@3MB
-00B43D54 D ?DAT_00b43d54_0055ED10@@3PAUcISC4TrafficNetwork_0055ED10@@A
 00462B90 F ?erase@?$vector@V?$RZVector_008DCD80@K@@V?$allocator@V?$RZVector_008DCD80@K@@@_STL@@@_STL@@QAEPAV?$RZVector_008DCD80@K@@PAV3@0@Z
 00462D40 F ?_M_fill_insert@?$vector@V?$RZVector_008DCD80@K@@V?$allocator@V?$RZVector_008DCD80@K@@@_STL@@@_STL@@QAEXPAV?$RZVector_008DCD80@K@@IABV3@@Z
 008DB8D0 F ?ResetTransforms@cWinDrv77_008DCD80@@QAEXXZ
@@ -56204,7 +56195,6 @@
 007F6CB0 F ?RotationToAngle_0048FA40@@YAMH@Z
 00B0947C D ?g_one_b0947c_0048FA40@@3MB
 00B216F8 D ?DAT_00b216f8_0048FA40@@3UcVectorComponent_0048FA40@@A
-00B43D54 D ?g_b43d54_0048FA40@@3PAVcISC4TrafficNetwork_0048FA40@@A
 0051B350 F ?Resize@CellVector_0051C090@@QAEXIABUOccupantCell_0051C090@@@Z
 005650A0 F ??1?$_List_base@PAVcSC4Occupant_0051C090@@V?$allocator@PAVcSC4Occupant_0051C090@@@_STL@@@_STL@@QAE@XZ
 005059C0 F ?ShouldCollide@cSC4Automaton_005304B0@@QAE_NPAV1@@Z
@@ -58861,7 +58851,6 @@
 0054DB10 F ??4?$cRZAutoRefCount@VcIGZSerializable@@@@QAEAAV0@ABV0@@Z
 0054DB10 F ??4?$cRZAutoRefCount@VcISC4Occupant@@@@QAEAAV0@ABV0@@Z
 0054DD50 F ?GetModelForOccupant_0054F8A0@cSC4TrafficAutomataManager_0054F8A0@@QAEXIPAVcISC4NetworkOccupant@@HAAUcGZPersistResourceKey@@@Z
-0054E6F0 F ?GetEdgesByDensity@cSC4TrafficAutomaton@@AAEEPAVcISC4NetworkOccupant@@PAUtTileInfo_00550F40@@EPAE@Z
 0054E920 F ?StartTrip@cSC4Vehicle_005588D0@@UAE_NPAVcISC4NetworkOccupant@@I_N@Z
 0054FC30 F ?FindLeaderInTile_00551C20@cSC4TrafficAutomaton_00551C20@@QAEPAV1@PAVcISC4NetworkOccupant@@III@Z
 00554400 F ?CreateAccident@cISC4AutomataManager@@QAE_NPAVcISC4Occupant@@HH@Z
@@ -61900,3 +61889,14 @@
 0097E4B6 F ?erase@?$hashtable@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@UcGZPersistResourceKey@@UResourceKeyHash@cGZDBSegmentPackedFile@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@U?$equal_to@UcGZPersistResourceKey@@@2@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@@_STL@@QAEIABUcGZPersistResourceKey@@@Z
 00AD7BE0 D ?gDBPFSearchString@@3QBDB
 00B17A14 D ?gRecPool@@3VtRecPool@@A
+0054E6F0 F ?GetEdgesByDensity@cSC4TrafficAutomaton@@AAEEPAVcISC4NetworkOccupant@@PAUTileInfo@cISC4TrafficNetworkMap@@EPAE@Z
+00B43D54 D ?DAT_00b43d54_00433200@@3PAVcISC4TrafficNetworkMap@@A
+00B43D54 D ?DAT_00b43d54_004BCEE0@@3PAVcISC4TrafficNetworkMap@@A
+00B43D54 D ?DAT_00b43d54_00552520@@3PAVcISC4TrafficNetworkMap@@A
+00B43D54 D ?DAT_00b43d54_00559C30@@3PAVcISC4TrafficNetworkMap@@A
+00B43D54 D ?DAT_00b43d54_0055ED10@@3PAVcISC4TrafficNetworkMap@@A
+00B43D54 D ?DAT_00b43d54_0055F930@@3PAVcISC4TrafficNetworkMap@@A
+00B43D54 D ?DAT_00b43d54_005723D0@@3PAVcISC4TrafficNetworkMap@@A
+00B43D54 D ?gTrafficNetwork_004C38D0@@3PAVcISC4TrafficNetworkMap@@A
+00B43D54 D ?gTrafficNetwork_00532660@@3PAVcISC4TrafficNetworkMap@@A
+00B43D54 D ?g_b43d54_0048FA40@@3PAVcISC4TrafficNetworkMap@@A

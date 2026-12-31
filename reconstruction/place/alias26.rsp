@@ -19,7 +19,7 @@
 "/alternatename:?GetEdgeCells@cSC4WatercraftManager_005723D0@@QAEXAAHAAV?$vector@UcCell_005723D0@@V?$allocator@UcCell_005723D0@@@_STL@@@_STL@@@Z=?Fn571630_00571630@@YGXAAHAAV?$vector@USC4Point_00571630@@V?$allocator@USC4Point_00571630@@@_STL@@@_STL@@@Z"
 "/alternatename:?GetEdgeCondition@cSC4TileEdges_00628BD0@@QAEEH@Z=?GetEdgeCondition@cSC4TileNeighborhoodCompact@@QAEIH@Z"
 "/alternatename:?GetEdges@G16Nb_00623C90@@QAEXPAH000@Z=?FUN_00620df0@@YIXPAEHHPAIPAH2@Z"
-"/alternatename:?GetEdgesByDensity@cSC4TrafficAutomaton@@AAEEPAVcISC4NetworkOccupant@@PAUtTileInfo_00550F40@@EPAE@Z=?F@S_E6F0_0054E6F0@@QAEXHHEH@Z"
+"/alternatename:?GetEdgesByDensity@cSC4TrafficAutomaton@@AAEEPAVcISC4NetworkOccupant@@PAUTileInfo@cISC4TrafficNetworkMap@@EPAE@Z=?F@S_E6F0_0054E6F0@@QAEXHHEH@Z"
 "/alternatename:?GetEffectsManager@cSC4City@@UBEPAVcISC4EffectsManager@@XZ=?d26G_004E76A0@@YIIPAD@Z"
 "/alternatename:?GetElapsed@Tmr3_00777640@@QAEIXZ=?GetElapsedTime@cRZTimer@@QAEIXZ"
 "/alternatename:?GetElapsed@cRZTimer_004BA510@@QAEIXZ=?GetElapsedTime@cRZTimer@@QAEIXZ"
@@ -768,4 +768,3 @@
 "/alternatename:?GetPropertyValue@@YA_NPAVcISCPropertyHolder@@IAAM@Z=?GetPropertyValue@cSCPropertyHelp@@SA_NPBVcISCPropertyHolder@@IAAM@Z"
 "/alternatename:?GetPropertyValue@@YA_NPAVcISCPropertyHolder@@IAAV?$vector@HV?$allocator@H@_STL@@@_STL@@@Z=?GetPropertyValue@cSCPropertyHelp@@SA_NPBVcISCPropertyHolder@@IAAV?$vector@HV?$allocator@H@_STL@@@_STL@@@Z"
 "/alternatename:?GetPropertyValue@@YA_NPAVcISCPropertyHolder@@IAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z=?GetPropertyValue@cSCPropertyHelp@@SA_NPBVcISCPropertyHolder@@IAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
-"/alternatename:?GetPropertyValue@@YA_NPAVcISCPropertyHolder@@IAA_J@Z=?GetPropertyValue@cSCPropertyHelp@@SA_NPBVcISCPropertyHolder@@IAA_J@Z"

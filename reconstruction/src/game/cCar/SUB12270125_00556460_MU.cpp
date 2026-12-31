@@ -26,7 +26,6 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cPathPoints_00556460 *GetPath(int pathId, int);                              // +0x0c
 };
-class cISC4TrafficNetwork;
 extern cISC4City *DAT_00b43cec_00556460;
 
 struct tPassedTile_00556460                                   // sixteen in each node of the deque

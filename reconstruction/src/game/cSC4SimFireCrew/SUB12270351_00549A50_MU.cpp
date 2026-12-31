@@ -6,6 +6,7 @@
 #include "cISC4EffectsManager.h"
 #include "cISC4Occupant.h"
 #include "cISC4VisualEffect.h"
+#include "cISC4TrafficNetworkMap.h"
 
 struct cS3DVector3
 {
@@ -76,13 +77,6 @@ struct cGZPersistResourceKey
 };
 float Atan2Neg_00549A50(float x, float z);                       // 0x007F82F0
 
-class cISC4TrafficNetwork
-{
-public:
-	virtual bool QueryInterface(unsigned int riid, void **ppvObj);   // +0x00
-	virtual unsigned int AddRef();   // +0x04
-	virtual unsigned int Release();   // +0x08
-};
 class cISC4FireTarget_00549A50
 {
 public:
@@ -227,7 +221,7 @@ extern const char *gFoamSplashEffect_00549A50;                   // 0x00B0A050
 bool cSC4SimFireCrew_00549A50::DoAnimationTick(unsigned int time, float elapsed)
 {
 	bool result = DoBaseAnimationTick_00549A50(time, elapsed);
-	cRZAutoRefCount<cISC4TrafficNetwork> holder_00549A50(gCity_00549A50->GetTrafficNetwork());
+	cRZAutoRefCount<cISC4TrafficNetworkMap> holder_00549A50(gCity_00549A50->GetTrafficNetwork());
 	bool spraying = mTruck->GetFlag(0x10) != 0;
 	if (!CheckAutomataFlag(1) && (spraying || mTruck->GetState() == 5))
 	{

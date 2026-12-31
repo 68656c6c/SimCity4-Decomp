@@ -4,14 +4,8 @@
 #include <vector>
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4TrafficNetworkMap.h"
 
-class cISC4TrafficNetwork
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual cISC4NetworkOccupant *FindNetworkTile(int x, int z, int flags, bool unknown);   // +0x20
-};
 extern cISC4City *DAT_00b43cec_0060EF40;
 extern const int kSideStepX_00AA7858_0060EF40[4];
 extern const int kSideStepZ_00AA7878_0060EF40[4];
@@ -50,14 +44,14 @@ private:
 #pragma code_seg(".text$0060EF40")
 void cSC4NetworkLotManager_0060EF40::UpdateGroup(int x, int z)
 {
-	cISC4TrafficNetwork *network = DAT_00b43cec_0060EF40->GetTrafficNetwork();
+	cISC4TrafficNetworkMap *network = DAT_00b43cec_0060EF40->GetTrafficNetwork();
 	tCellSet_0060EF40 todo;
 	tCellSet_0060EF40 same;
 	tCellSet_0060EF40 other;
 	std::vector<int> zoneTypeCounts(16);
 	std::vector<int> wealthCounts(4);
 	cSC4CellRect_0060EF40 city(0, 0, DAT_00b43cec_0060EF40->CellCountX(), DAT_00b43cec_0060EF40->CellCountZ());
-	cISC4NetworkOccupant *firstTile = network->FindNetworkTile(x, z, 0x40, true);
+	cISC4NetworkOccupant *firstTile = network->FindNetworkOccupant(x, z, 0x40, true);
 	if (!firstTile)
 		return;
 	bool isIntersection = firstTile->IsIntersection();
@@ -69,7 +63,7 @@ void cSC4NetworkLotManager_0060EF40::UpdateGroup(int x, int z)
 		todo.erase(todo.begin());
 		int cellX = key >> 8;
 		int cellZ = key & 0xff;
-		cISC4NetworkOccupant *tile = network->FindNetworkTile(cellX, cellZ, 0x40, true);
+		cISC4NetworkOccupant *tile = network->FindNetworkOccupant(cellX, cellZ, 0x40, true);
 		if (tile)
 		{
 			if (tile->IsIntersection() == isIntersection)
@@ -128,7 +122,7 @@ void cSC4NetworkLotManager_0060EF40::UpdateGroup(int x, int z)
 		uint16_t cellKey = *it;
 		int cellX = cellKey >> 8;
 		int cellZ = cellKey & 0xff;
-		cISC4NetworkOccupant *tile = network->FindNetworkTile(cellX, cellZ, 0x40, true);
+		cISC4NetworkOccupant *tile = network->FindNetworkOccupant(cellX, cellZ, 0x40, true);
 		if (tile && tile->IsUsable())
 		{
 			tile->SetUnderTexture(underTexture);

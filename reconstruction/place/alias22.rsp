@@ -388,7 +388,7 @@
 "/alternatename:?FindMinAndMaxHeights_00742660@cSTETerrain_00742660@@QAEXPBURect2660_00742660@@PAM1@Z=?GetHeightRange@cSC4TerrainMesh_00740FC0@@QAEXABUcRect_00740FC0@@AAM1@Z"
 "/alternatename:?FindModelTransform@cSC4ModelMaker@@QAEXPAVcISCPropertyHolder@@_NHABUcS3DVector3_00491230@@PBU3@AAUcS3DTransform_00491230@@@Z=?FindModelTransform@cSC4ModelMaker_0048FA40@@QAEXPAX_NHPBUcS3DVector3@@2PAUcS3DTransform_0048FA40@@@Z"
 "/alternatename:?FindModelTransform@cSC4ModelMaker_004902E0@@QAEXPAVcISCPropertyHolder@@_NHPBUcS3DVector3@@2PAUcS3DTransform_004902E0@@@Z=?FindModelTransform@cSC4ModelMaker_0048FA40@@QAEXPAX_NHPBUcS3DVector3@@2PAUcS3DTransform_0048FA40@@@Z"
-"/alternatename:?FindNearestRoadTile_0057DD00@Riot844_0057DD00@@QAEPAUcISC4Road_844_0057DD00@@PAI0@Z=?FindNearestRoadTile@cSC4DisasterInstanceRiot_0057D4C0@@QAEPAVcISC4Occupant@@PAH0@Z"
+"/alternatename:?FindNearestRoadTile_0057DD00@Riot844_0057DD00@@QAEPAUcISC4Road_844_0057DD00@@PAI0@Z=?FindNearestRoadTile@cSC4DisasterInstanceRiot_0057D4C0@@QAEPAVcISC4NetworkOccupant@@PAH0@Z"
 "/alternatename:?FindNetworkLot@cSC4ViewInputControlPlaceLot_004C1740@@AAE_NAAIAAHAAUcS3DVector3_004C1740@@AAU?$SC4Rect_004C1740@H@@@Z=?FUN_004bfb30@PlaceLot_004BFB30@@QAEDPAH0PAM0@Z"
 "/alternatename:?FindNetworkOccupant_00654710@@YA_NHHHPAPAVcIGZUnknown@@@Z=?F361_006585E0@@YA_NHHHPAPAUO361m@@@Z"
 "/alternatename:?FindNetworks_00708C00@cSC4TractDeveloper_00708C00@@QAEXPAUtProposal_00708C00@@@Z=?FindNetworks@TTD@@QAEXPAUT704@@@Z"

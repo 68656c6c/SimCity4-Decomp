@@ -7,15 +7,6 @@
 #define V16 V4 V4 V4 V4
 
 class cSC4TrafficAutomaton_0054E1A0;
-class cISC4NetworkOccupant_0054E1A0;
-
-class cISC4TrafficNetwork
-{
-public:
-	V16 V16 V1
-	// result 0: the way is free
-	virtual int CheckIntersection(cISC4NetworkOccupant_0054E1A0 *network, cSC4TrafficAutomaton_0054E1A0 *automaton, unsigned int pathKey, float &distance);   // +0x84
-};
 
 extern cISC4City *DAT_00b43cec_0054E1A0;
 extern float DAT_00b21c74_0054E1A0;
@@ -39,6 +30,8 @@ public:
 
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4TrafficNetworkMap.h"
 
 class cSC4TrafficAutomaton_0054E1A0 : public cIGZUnknown
 {
@@ -66,7 +59,7 @@ public:
 	char pad_0x008[0xb0 - 8];
 	cRZAutoRefCount<cSC4TrafficAutomaton_0054E1A0> blocker;  // +0x0b0
 	char pad_0x0b4[0x1ec - 0xb4];
-	cRZAutoRefCount<cISC4NetworkOccupant_0054E1A0> network;       // +0x1ec
+	cRZAutoRefCount<cISC4NetworkOccupant> network;       // +0x1ec
 	cRZAutoRefCount<cISC4PathInfo_0054E1A0> pathInfo;  // +0x1f0
 	char pad_0x1f4[3];
 	unsigned char pathSides;            // +0x1f7, highest byte of the path key, low half: side
@@ -75,7 +68,7 @@ public:
 #pragma code_seg(".text$0054E1A0")
 void cSC4TrafficAutomaton_0054E1A0::UpdateCollision()
 {
-	cISC4TrafficNetwork *manager = DAT_00b43cec_0054E1A0->GetTrafficNetwork();
+	cISC4TrafficNetworkMap *manager = DAT_00b43cec_0054E1A0->GetTrafficNetwork();
 	if (CheckAutomataFlag(8))
 	{
 		if (blocker && blocker->CheckAutomataFlag(1))
@@ -98,7 +91,7 @@ void cSC4TrafficAutomaton_0054E1A0::UpdateCollision()
 		distance = 1.7f;
 	else
 	{
-		int result = manager->CheckIntersection(network, this, GetPathKey_0054E1A0(), distance);
+		int result = manager->CheckIntersection(network, reinterpret_cast<cSC4TrafficAutomaton *>(this), GetPathKey_0054E1A0(), distance);
 		if (result != 0)
 		{
 			SetAutomataFlag_0054E1A0(0x10, 1);

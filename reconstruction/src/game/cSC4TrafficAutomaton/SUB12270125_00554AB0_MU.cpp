@@ -7,6 +7,7 @@
 #include "cS3DVector3.h"
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4TrafficNetworkMap.h"
 
 extern const float DAT_00b0a07c_00554AB0;    // 1.0f
 extern float DAT_00b2293c_00554AB0;          // fill value of an unset vector component
@@ -36,21 +37,6 @@ public:
 	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void GetPathMidpoint(const cPathPoints_00554AB0 *path, cS3DVector3 &position);   // +0x58
-};
-struct cTrafficCell_00554AB0
-{
-	cISC4NetworkOccupant *occupant;
-	char pad_0x04[0x54 - 0x04];
-	cTrafficCell_00554AB0 *next;                                                         // +0x54
-};
-class cISC4TrafficNetwork
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual cTrafficCell_00554AB0 *SafeGetTileInfoAtCell(int cellX, int cellZ);                 // +0x38
 };
 extern cISC4City *DAT_00b43cec_00554AB0;
 class cISC4TrafficManager_00554AB0
@@ -103,7 +89,7 @@ inline unsigned char GetEdge_00554AB0(int cellX, int cellZ, const tRouteStep_005
 }
 bool cSC4TrafficAutomaton_00554AB0::BeginRoute(bool resume)
 {
-	cISC4TrafficNetwork *automataManager = DAT_00b43cec_00554AB0->GetTrafficNetwork();
+	cISC4TrafficNetworkMap *automataManager = DAT_00b43cec_00554AB0->GetTrafficNetwork();
 	cISC4TrafficManager_00554AB0 *trafficManager = GetTrafficAutomataManager_00554AB0();
 	if (!trafficManager)
 		return false;
@@ -125,7 +111,7 @@ bool cSC4TrafficAutomaton_00554AB0::BeginRoute(bool resume)
 		step = route.front();
 		exitEdge = GetEdge_00554AB0(cellX, cellZ, step);
 	}
-	cTrafficCell_00554AB0 *cell = automataManager->SafeGetTileInfoAtCell(cellX, cellZ);
+	cISC4TrafficNetworkMap::TileInfo *cell = automataManager->SafeGetTileInfoAtCell(cellX, cellZ);
 	for (;;)
 	{
 		if (!cell)

@@ -7,6 +7,7 @@
 #include "cS3DVector3.h"
 #include "cRZRandom.h"
 #include "cISC4City.h"
+#include "cISC4TrafficNetworkMap.h"
 
 extern const float DAT_00b09978_0050CF90;   // 1.0f
 
@@ -18,23 +19,6 @@ inline void Normalize(cS3DVector3 &v)
 	v.z *= inverse;
 }
 
-class cISC4TrafficNetwork : public cIGZUnknown
-{
-public:
-	virtual void vfn_0xc_0050CF90() = 0; virtual void vfn_0x10_0050CF90() = 0; virtual void vfn_0x14_0050CF90() = 0; virtual void vfn_0x18_0050CF90() = 0;
-	virtual void vfn_0x1c_0050CF90() = 0; virtual void vfn_0x20_0050CF90() = 0; virtual void vfn_0x24_0050CF90() = 0; virtual void vfn_0x28_0050CF90() = 0;
-	virtual void vfn_0x2c_0050CF90() = 0; virtual void vfn_0x30_0050CF90() = 0; virtual void vfn_0x34_0050CF90() = 0; virtual void vfn_0x38_0050CF90() = 0;
-	virtual void vfn_0x3c_0050CF90() = 0; virtual void vfn_0x40_0050CF90() = 0; virtual void vfn_0x44_0050CF90() = 0;
-	virtual float GetRoadAltitude(float x, float z) = 0;   // +0x48
-	virtual void vfn_0x4c_0050CF90() = 0; virtual void vfn_0x50_0050CF90() = 0; virtual void vfn_0x54_0050CF90() = 0; virtual void vfn_0x58_0050CF90() = 0;
-	virtual void vfn_0x5c_0050CF90() = 0; virtual void vfn_0x60_0050CF90() = 0; virtual void vfn_0x64_0050CF90() = 0; virtual void vfn_0x68_0050CF90() = 0;
-	virtual void vfn_0x6c_0050CF90() = 0; virtual void vfn_0x70_0050CF90() = 0; virtual void vfn_0x74_0050CF90() = 0; virtual void vfn_0x78_0050CF90() = 0;
-	virtual void vfn_0x7c_0050CF90() = 0; virtual void vfn_0x80_0050CF90() = 0; virtual void vfn_0x84_0050CF90() = 0; virtual void vfn_0x88_0050CF90() = 0;
-	virtual void vfn_0x8c_0050CF90() = 0; virtual void vfn_0x90_0050CF90() = 0; virtual void vfn_0x94_0050CF90() = 0; virtual void vfn_0x98_0050CF90() = 0;
-	virtual void vfn_0x9c_0050CF90() = 0; virtual void vfn_0xa0_0050CF90() = 0; virtual void vfn_0xa4_0050CF90() = 0; virtual void vfn_0xa8_0050CF90() = 0;
-	virtual void vfn_0xac_0050CF90() = 0;
-	virtual void ConstrainVectorToNetworkTile(const cS3DVector3 &from, const cS3DVector3 &to, uint32_t type) = 0;   // +0xb0
-};
 extern cISC4City *DAT_00b43cec_0050CF90;
 
 extern cRZRandomSuper DAT_00b21d78_0050CF90;
@@ -200,7 +184,7 @@ bool cSC4Automaton_0050CF90::DoRandomWalkTick(float elapsed)
 		newDirection = newDirection * (elapsed * 0.002f) + direction;
 		Normalize(newDirection);
 		newPosition += newDirection * currentSpeed.GetCurrent() * GetSpeedModifier_0050CF90() * elapsed;
-		cISC4TrafficNetwork *trafficNetwork = DAT_00b43cec_0050CF90->GetTrafficNetwork();
+		cISC4TrafficNetworkMap *trafficNetwork = DAT_00b43cec_0050CF90->GetTrafficNetwork();
 		if (!CheckAutomataFlag_0050CF90(0x20000))
 			trafficNetwork->ConstrainVectorToNetworkTile(position, newPosition, 0xc49);
 		else if (!CheckAutomataFlag_0050CF90(0x40000))

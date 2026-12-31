@@ -1,3 +1,4 @@
+"/alternatename:?H@G174_R_004B8620@@QAEXHH@Z=?LockIndicator@gm12DV@@QAEXPAUgm12Ind@@_N@Z"
 "/alternatename:?H@G175_P_0069EEB0@@QAEXH@Z=?Step@cSC4SimStepper_0069ED30@@QAEXH@Z"
 "/alternatename:?H@G22D@@QAEXXZ=?ClearSelectedRegion@Demolish_4B8ED0@@QAEXXZ"
 "/alternatename:?H@G30O@@QAEXXZ=?F@G144_005F30A0@@QAEXXZ"
@@ -286,7 +287,7 @@
 "/alternatename:?Impl9888E0@@YAIII@Z=?LoadMaskBmp@@YAPAUSurfE@@PBDI@Z"
 "/alternatename:?Impl988A80@@YAII@Z=?LoadBmp@@YAPAUSurfE@@PBD@Z"
 "/alternatename:?Impl_00557320@G92V_005574F0@@QAEXHHHH@Z=?SetPath@G157C_00557320_00557320@@QAEXHHHH@Z"
-"/alternatename:?Impl_0055D5A0@G306V_00555A90@@QAEXHHHH@Z=?SetPath@cSC4Vehicle_0055D5A0@@QAEXPAVcISC4NetworkOccupant_0055D5A0@@IPBV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@_N@Z"
+"/alternatename:?Impl_0055D5A0@G306V_00555A90@@QAEXHHHH@Z=?SetPath@cSC4Vehicle_0055D5A0@@QAEXPAVcISC4NetworkOccupant@@IPBV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@_N@Z"
 "/alternatename:?Impl_00649820@G149Pole_0064A4D0@@QAEXMMMMH@Z=?Init@cLineIterator@@QAEXMMMMI@Z"
 "/alternatename:?ImplementGUIDragOperation_005C5380@cGZToolCommandSystemSupport_005C5380@@AAEXHHHH@Z=?ImplementGUIDragOperation_005C4740@@YGXHHHH@Z"
 "/alternatename:?ImportAir_00521C70@Sys_00521C70@@QAEDHPAX@Z=?ImportAirplaneParams@Sys@@QAEDHPAM@Z"

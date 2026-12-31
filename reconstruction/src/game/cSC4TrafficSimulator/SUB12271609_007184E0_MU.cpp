@@ -8,6 +8,7 @@
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #include "cCellRect.h"
+#include "cISC4TrafficNetworkMap.h"
 
 struct cFloatRect_007184E0 { float left, top, right, bottom; };
 class SC4ViewUtilities_007184E0
@@ -19,19 +20,6 @@ public:
 extern SC4ViewUtilities_007184E0 *DAT_00b43dd8_007184E0;
 
 class cISC4Occupant;
-struct tNetworkTile_007184E0
-{
-	cISC4NetworkOccupant *occupant;
-};
-class cISC4TrafficNetwork_007184E0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual tNetworkTile_007184E0 *SafeGetTileInfoAtCell(int x, int z);   // +0x38
-};
 class cISC4AutomataManager
 {
 public:
@@ -110,7 +98,7 @@ public:
 	void CheckForAccident();
 private:
 	char pad_0x000[0x1c];
-	cISC4TrafficNetwork_007184E0 *mTrafficNetwork;                   // +0x01c
+	cISC4TrafficNetworkMap *mTrafficNetwork;                   // +0x01c
 	char pad_0x020[0x13c - 0x20];
 	std::vector<tAccidentSite_007184E0> mAccidentSites;              // +0x13c
 	cRZTimer mAccidentTimer;                                // +0x148
@@ -150,7 +138,7 @@ void cSC4TrafficSimulator_007184E0::CheckForAccident()
 					if (cells.Contains(site.x, site.z))
 					{
 						cISC4AutomataManager *vehicleManager = DAT_00b43cec_007184E0->GetVehicleManager();
-						tNetworkTile_007184E0 *tile = mTrafficNetwork->SafeGetTileInfoAtCell(site.x, site.z);
+						cISC4TrafficNetworkMap::TileInfo *tile = mTrafficNetwork->SafeGetTileInfoAtCell(site.x, site.z);
 						if (tile)
 						{
 							cISC4NetworkOccupant *occupant = tile->occupant;
