@@ -158,3 +158,17 @@ compiled, and take text in it as data. With `main` checked out and clean:
   `work/fndb.tsv` keep the address, so every function can be renamed again.
 - If `register` does not end `IDENTICAL`, it restores the name files; send the pull request back, or leave out the source it names.
 - A new shared header makes open pull requests with private copies of the type out of date: say so there.
+
+### Our own clean-ups: no double work
+
+Contributors announce their clean-ups, and so must we. Before you brief any worker on a structural or semantic area:
+
+1. Read [issue #146](https://github.com/ploppable-llama/SimCity4-Decomp/issues/146) and `./sc4 claims areas`, which also lists the open pull requests with
+   clean-ups. Leave out every header, class and folder that somebody else has announced or changes.
+2. Claim the area with the command the contributors use: `./sc4 claims area <name> ...`. Only when it says `claimed` does the worker start. Exit code 10
+   means that somebody has it. `claims: skipped` means that nothing was posted: solve that first.
+3. A claim lasts 3 hours. A clean-up that takes longer renews it with the same command, until the area has landed; that is your task, not the worker's. An
+   open pull request keeps the area taken without a claim, but work in local clones is invisible to everybody else.
+4. Land each area by itself as soon as it is reviewed. Do not collect the branches of several workers for one large landing: while they wait,
+   contributors build the same headers (four of their pull requests overlapped with one such landing on 31 December 2026).
+5. Release it when it has landed, `./sc4 claims area-done <name> ...`, or when the work stops, `area-abandon`.

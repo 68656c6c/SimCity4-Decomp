@@ -13,6 +13,7 @@
     ./sc4 status-of <VA ...|FILE|->     status, size, rel, best file, integrated source of many VAs at once
     ./sc4 note <VA> "<text>"            leave what you learned for the next contributor (shown in packets)
     ./sc4 claims [status|list|busy|check|claim|done|abandon|prune]  optional advisory work claims (see AGENTS.md)
+    ./sc4 claims [area|area-done|area-abandon|areas] <NAME ...>  the same for clean-ups: a class, header, folder or file (CONTRIBUTING.md)
     ./sc4 release <VA> [VA ...]         give back a function `next` reserved that you will not work on
                                         (`next` leaves released/noted functions out for 12 h)
     ./sc4 check <file.cpp> [--json]     compile in the container and grade every function in the file
@@ -397,7 +398,8 @@ def claims_end(vas, how, a=()):
 
 
 def cmd_claims(a):
-    """Advisory work claims (tools/claims.py): status | list | busy | check VA.. | claim VA.. | done VA.. | abandon VA.. | prune [--dry-run]"""
+    """Advisory work claims (tools/claims.py): status | list | busy | check VA.. | claim VA.. | done VA.. | abandon VA.. | prune [--dry-run]
+    Clean-ups: areas [NAME..] | area NAME.. | area-done NAME.. | area-abandon NAME.."""
     import claims
     return claims.main(list(a))
 

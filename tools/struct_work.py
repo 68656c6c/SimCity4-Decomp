@@ -18,7 +18,8 @@
     struct register [--no-build] [--accept F] integrator only: rename in the name files what the sources renamed, build once
     struct deal NAME --out DIR [--type T ...] [--rule R ...] [--shards 3] [--size 40] [--folder game/] [--list F ...]
                 [--skip F ...] [--include H ...]    disjoint shards with the linter's findings; --list and --skip take a
-                                             source, a list of sources or another shard
+                                             source, a list of sources or another shard. Leaves out what others have claimed (./sc4 claims
+                                             areas) or change in an open pull request; --no-claims deals that too
 
 --accept names a file with lines "<source> TAB <reason>": sources whose UNDECIDED a maintainer has looked at.
 --base is a commit, HEAD without it. --jobs 2 compiles at once. --json prints one object. Exit codes: 0 good, 1 not, 2 usage, 3 sample.
@@ -112,6 +113,28 @@ def accept(res, shard, rows):
             r['unsure'].append('cannot be accepted: ' + ('no function of it was compared' if why else 'the reason is missing'))
 
 
+def others(names, by='', off=False):
+    """{path or type: [who else works on it]}, from the claims and the open pull requests; by: the login whose own work does not count.
+    Advice only: whatever goes wrong, the answer is {}."""
+    if off or not names or os.environ.get('SC4_CLAIMS') == '0':
+        return {}
+    try:
+        import claims
+        return claims.area_taken(names, by or claims.handle_default())
+    except Exception as e:
+        say('claims: skipped (%s)' % str(e)[:120])
+        return {}
+
+
+def show_others(busy, limit=10):
+    by = collections.defaultdict(list)
+    for n, why in busy.items():
+        for w in why:
+            by[w].append(n)
+    rows = ['  %s%s: %s' % (n[0], ' and %d more' % (len(n) - 1) if len(n) > 1 else '', w) for w, n in by.items()]
+    return rows[:limit] + ['  ... %d in all' % len(rows)] * (len(rows) > limit)
+
+
 def main(argv):
     p = argparse.ArgumentParser(prog='struct', description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('command', choices='check ratchet gate verify ledger register deal'.split())
@@ -130,7 +153,7 @@ def main(argv):
     for o, d, h in (('--jobs', 2, 'compiles at once (%(default)s)'), ('--shards', 3, 'deal: how many shards (%(default)s)'), ('--size', 40, 'deal: files in one shard (%(default)s)'),
                     ('--quick', 0, 'check: only a sample of so many sources, never GOOD')):
         p.add_argument(o, type=int, default=d, help=h)
-    for o, h in (('--json', 'print one JSON object'), ('--no-build', 'register: write the name files, do not build'), ('--keep', 'check, verify, register: keep the compiled objects'),
+    for o, h in (('--json', 'print one JSON object'), ('--no-build', 'register: write the name files, do not build'), ('--no-claims', 'deal, verify --pr: do not look at what others work on'), ('--keep', 'check, verify, register: keep the compiled objects'),
                  ('--pr', "gate, verify: a contributor's clean-up pull request instead of a shard")):
         p.add_argument(o, action='store_true', help=h)
     a = p.parse_args(argv)
@@ -230,6 +253,10 @@ def main(argv):
         d['ledger'] = {k: v for k, v in rows.items()}
         out += ['ledger, %s: %d rows, before %d; lost %d%s, new %d' % (
             k, v[1], v[0], len(v[2]), ' ' + ' '.join(x[0] for x in v[2][:10]) if v[2] else '', len(v[3])) for k, v in rows.items()]
+    if c == 'verify' and a.pr:
+        d['others'] = others(shard['files'] + shard['headers'] + [p for p in shard['new'] if p.startswith(trees.INC)], a.by, a.no_claims)
+        if d['others']:
+            out += ['HINT, no refusal: others work on %d of these files too:' % len(d['others'])] + show_others(d['others'])
     if c == 'register':
         for x in out:
             say(x)
@@ -238,11 +265,21 @@ def main(argv):
     if c == 'deal':
         if len(a.files) != 1 or not a.out or not (a.type or a.rule or a.list):
             p.error('deal NAME --out DIR and --type, --rule or --list')
-        shards, n = gate.deal(a.type, a.rule, a.shards, a.size, paths(a.skip), a.folder, a.include, paths(a.list))
+        busy = {}
+
+        def left_out(pick):
+            busy.update(others(pick + a.type, a.by, a.no_claims))
+            return busy
+        shards, n = gate.deal(a.type, a.rule, a.shards, a.size, paths(a.skip), a.folder, a.include, paths(a.list), left_out)
+        d['others'] = busy
         d['shards'] = [{'path': q, 'files': len(s['files']), 'findings': sum(map(len, s['findings'].values()))}
                        for q, s in zip(gate.write(shards, a.out, a.files[0]), shards)]
         out += ['%d files qualify, %d dealt' % (n, sum(x['files'] for x in d['shards']))] + [
             '  %(path)s: %(files)d files, %(findings)d findings' % x for x in d['shards']]
+        kept = {t: busy[t] for t in a.type if t in busy}
+        away = {p: w for p, w in busy.items() if p not in kept}
+        out += ['LOOK: others work on the type itself:'] * bool(kept) + show_others(kept)
+        out += ['%d files left out, others work on them (--no-claims deals them too):' % len(away)] * bool(away) + show_others(away)
     clean = ok
     if a.quick:                                              # whatever it saw, it did not see everything
         ok = False

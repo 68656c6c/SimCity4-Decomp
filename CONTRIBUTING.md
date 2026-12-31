@@ -87,10 +87,16 @@ What may change: existing sources in `reconstruction/src/`, headers in `reconstr
 integrator writes the name files, the placement maps and `names/chosen.tsv`. No new `volatile`, assembly, STL settings or `codegen-only` forms.
 Comments with facts, evidence, origin or credit stay.
 
-1. **Announce it** in [issue #146](https://github.com/ploppable-llama/SimCity4-Decomp/issues/146): the header, or the folder or files. Look there and at the
-   open pull requests first. (`./sc4 claims` is for single functions and expires after 3 hours.)
+1. **Announce it** with `./sc4 claims area <name> ...`: the class or header (`cRZRect`), or the folder or files
+   (`reconstruction/src/game/cFoo`). It first looks whether somebody else has claimed it or changes it in an open pull request, then posts one comment in the
+   [claims thread](https://github.com/ploppable-llama/SimCity4-Decomp/discussions/32). A claim lasts 3 hours. **If the clean-up takes longer, run the
+   same command again to renew it.** Once your pull request is open, it keeps the area taken without a claim. `./sc4 claims areas` lists what is taken;
+   `area-done` or `area-abandon` gives an area back. It needs `gh auth login`; without that, write in
+   [issue #146](https://github.com/ploppable-llama/SimCity4-Decomp/issues/146), which is for questions and discussion. Announcements made there until now still
+   count, so look there too.
    `./sc4 struct deal mine --out .local/deal --type cRZRect --shards 1 --size 25` lists files with a private copy of a type, with the linter's
-   findings; `--rule` and `--list` choose otherwise. It gives everybody the same files, so it does not replace the announcement.
+   findings; `--rule` and `--list` choose otherwise. It leaves out what others have claimed or change in an
+   open pull request, but it claims nothing for you.
 2. **Edit on a branch from the current `main`.** One topic, 25 sources at most, or one shared header with the sources converted to it. A new
    header is welcome where none exists, one per pull request: say in it what shows its layout.
 3. **For names:** `./sc4 names evidence show <address>` before you choose. If you know something the tool does not, add it with `support` or `dispute`, then

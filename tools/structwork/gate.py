@@ -357,9 +357,9 @@ def ledger(ref):
 
 # --- shards
 
-def deal(types=(), rules=(), shards=3, size=40, skip=(), folder='', includes=(), files=()):
+def deal(types=(), rules=(), shards=3, size=40, skip=(), folder='', includes=(), files=(), others=None):
     """Disjoint shards of files that hold private copies of `types` or hits of `rules`, or are in `files`, with these findings; folders stay
-    together where they fit."""
+    together where they fit. others(paths) names those that somebody else works on; they are left out."""
     ix = index.Index(trees.ROOT)
     ix.refresh(jobs=2)
     st = status.Status(ix, struct_history.STORE, rulefiles.load(struct_history.STORE), struct_history.config())
@@ -380,6 +380,9 @@ def deal(types=(), rules=(), shards=3, size=40, skip=(), folder='', includes=(),
     pick |= {p for p in files if os.path.isfile(os.path.join(trees.ROOT, p))}
     skip = {os.path.splitext(os.path.basename(x))[0].lower() for x in skip}
     pick = sorted(p for p in pick if p.startswith(SRC + folder) and os.path.splitext(os.path.basename(p))[0].lower() not in skip)
+    if others:
+        busy = others(pick)
+        pick = [p for p in pick if p not in busy]
     by = collections.defaultdict(list)
     for p in pick:
         by[os.path.dirname(p)].append(p)

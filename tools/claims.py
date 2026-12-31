@@ -15,6 +15,15 @@ set) is silent and lets the work go ahead.
     python tools/claims.py list                    # all claims, parsed
     python tools/claims.py prune [--dry-run]       # delete/edit own comments that are expired or done+integrated
 
+Clean-up work (CONTRIBUTING.md) is announced in the same thread, by area: a class or shared header (cGZWinCombo or cGZWinCombo.h),
+or a folder or file (reconstruction/src/game/cFoo; game/cFoo is enough).
+
+    python tools/claims.py area NAME [NAME ...]    # check, then post ONE comment (exit 10 = some taken); again = renew
+    python tools/claims.py area-done NAME ...      # finished: the area is free again, the line stays as a hint until it expires
+    python tools/claims.py area-abandon NAME ...   # given up: remove own line(s)
+    python tools/claims.py areas [NAME ...]        # live areas and open pull requests with clean-ups; with names: what
+                                                   # touches them (posts nothing, exit 10 = taken)
+
 Setup: the maintainer creates one discussion (any category) and sets THREAD below
 (or the environment variable SC4_CLAIMS_THREAD="OWNER/REPO#NUMBER"; "off" disables).
 Contributors need `gh auth login` with a token that may write discussions; without
@@ -37,7 +46,13 @@ edited. At most 8 cleanup calls per run, no extra read of the thread; comments o
 any line this tool does not understand, and `done` claims of submitted-but-not-integrated functions are
 never touched. SC4_CLAIM_PRUNE=0 turns the automatic run off; `prune` runs it by hand.
 
-Only the VA and the GitHub handle are posted; nothing else about the project, the
+Areas: lines "sc4-area v1 | NAME | handle | working | time", in comments of their own, which versions of this tool without areas
+ignore. They live as long as those of functions (SC4_CLAIM_TTL_H, SC4_CLAIM_DONE_H) and have the same limit per account. Work
+that takes longer is renewed with the same command, which edits the time in the comment. An area also counts as taken, without any claim,
+while an open pull request of somebody else changes that header or files there (read with gh, kept for 5 minutes). Names in comments and
+pull requests are untrusted: only what area_norm() accepts is used or printed. Expired and `done` lines of the own account go as above.
+
+Only the VA or area and the GitHub handle are posted; nothing else about the project, the
 machine or the user. Library use: from claims import busy, claim_many, done_many, abandon_many, prune
 (claim, done, abandon do one VA).
 """
@@ -78,6 +93,13 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STORE = os.environ.get('SC4_CLAIMS_STORE') or os.path.join(HERE, '.local', 'claims')
 PREFIX = 'sc4-claim v1'
 LINE = re.compile(r'^sc4-claim v1 \| ([0-9A-Fa-f]{6,8}) \| ([A-Za-z0-9_.-]{1,64}) \| (working|done) \| (\S{1,30})$')
+AREA_PREFIX = 'sc4-area v1'
+AREA_LINE = re.compile(r'sc4-area v1 \| (\S{1,120}) \| ([A-Za-z0-9_.-]{1,64}) \| (working|done) \| (\S{1,30})')
+_SEG = r'[A-Za-z0-9_][A-Za-z0-9_.-]{0,79}'
+AREA_WORD = re.compile(r'[A-Za-z_][A-Za-z0-9_]{0,63}')
+AREA_PATH = re.compile(r'reconstruction/(?:src/%s|include)(?:/%s)+' % (_SEG, _SEG))   # never a whole set such as src/game
+LOGIN = re.compile(r'[A-Za-z0-9_-]{1,39}')
+PULLS_S = 300                                                  # reuse one read of the open pull requests this long
 URL = re.compile(r'https://\S*discussioncomment-\d+')
 
 
@@ -112,7 +134,7 @@ def parse_time(s):
 
 def run(args, inp=None):
     try:
-        r = subprocess.run([GH] + args, input=inp, capture_output=True, text=True, timeout=TIMEOUT)
+        r = subprocess.run([GH] + args, input=inp, capture_output=True, encoding='utf-8', errors='replace', timeout=TIMEOUT)
     except (OSError, subprocess.SubprocessError) as e:
         raise Off('gh unavailable: %s' % e)
     if r.returncode != 0:
@@ -187,8 +209,10 @@ def _parse(n):
 
 
 class Claims(list):
-    """fetch() result: the list of claims plus .comments (per comment: id, url, who, clean, lines)."""
+    """fetch() result: the list of claims plus .comments (per comment: id, url, who, clean, lines) and
+    .areas (the comments with area lines: url, who, created, updated, body)."""
     comments = None
+    areas = ()
 
 
 def _cinfo(n):
@@ -251,18 +275,20 @@ def _cache_read():
             c = dict(c)
             c['lines'] = [dict(l, at=parse_time(l['at']) if l['at'] else None) for l in c['lines']]
             out.comments.append(c)
+        out.areas = [dict(c, created=parse_time(c['created']), updated=parse_time(c['updated'])) for c in d['areas']]
         return out
     except (OSError, ValueError, KeyError, TypeError, Off):
         return None
 
 
-def _cache_write(claims, comments=()):
+def _cache_write(claims, comments=(), areas=()):
     try:
         repo, num = thread()
         d = {'thread': '%s#%d' % (repo, num), 't': time.time(),
              'claims': [dict(c, at=stamp(c['at'])) for c in claims],
              'comments': [dict(c, lines=[dict(l, at=stamp(l['at']) if l['at'] else None) for l in c['lines']])
-                          for c in comments]}
+                          for c in comments],
+             'areas': [dict(c, created=stamp(c['created']), updated=stamp(c['updated'])) for c in areas]}
         _atomic(_cache_path(), json.dumps(d))
     except (OSError, Off):
         pass
@@ -293,16 +319,19 @@ def fetch(fresh=False):
         c = _cache_read()
         if c is not None:
             return c
-    out, cms = Claims(), []
+    out, cms, areas = Claims(), [], []
     for n in _nodes():
         out += _parse(n)
         ci = _cinfo(n)
         if ci:
             cms.append(ci)
+        ac = _area_comment(n)
+        if ac:
+            areas.append(ac)
     out.sort(key=lambda x: (x['at'], x['va']))
-    out.comments = cms
+    out.comments, out.areas = cms, areas
     if CACHE_S > 0:
-        _cache_write(out, cms)
+        _cache_write(out, cms, areas)
     return out
 
 
@@ -718,6 +747,300 @@ def abandon(va, who=None):
     return norm(va) in abandon_many([va], who)
 
 
+# ---- areas: clean-up work on a class, a header, a folder or a file
+
+def area_norm(name):
+    """The one spelling of an area: `cFoo` for a class or its header, else a path below reconstruction/. None when it is neither."""
+    s = str(name).replace('\\', '/')
+    s = re.sub(r'^(\./)+', '', s).rstrip('/')
+    if s.lower().startswith('reconstruction/include/') and s.count('/') == 2:
+        s = s.split('/')[2]
+    if '/' not in s:
+        s = re.sub(r'\.h$', '', s, flags=re.I)
+        return s if AREA_WORD.fullmatch(s) else None
+    if not s.startswith('reconstruction/'):
+        s = 'reconstruction/' + ('' if s.startswith(('src/', 'include/')) else 'src/') + s
+    return s if len(s) <= 120 and '..' not in s and AREA_PATH.fullmatch(s) else None
+
+
+def _area_words(path):
+    """The class folders and header names in a path, lower case: a claim for that class covers the path."""
+    p = path.lower().split('/')
+    if p[1] == 'include':
+        return [re.sub(r'\.h$', '', x) for x in p[2:]]
+    return [x for x in p[3:] if '.' not in x]
+
+
+def area_touch(a, b):
+    """Do two areas (as area_norm gives them) have work in common?"""
+    x, y = a.lower(), b.lower()
+    if '/' in x and '/' in y:
+        return (x + '/').startswith(y + '/') or (y + '/').startswith(x + '/')
+    if '/' in x or '/' in y:
+        word, path = (y, x) if '/' in x else (x, y)
+        return word in _area_words(path)
+    return x == y
+
+
+def _login(author):
+    who = (author or {}).get('login') or ''
+    return who if LOGIN.fullmatch(who) else ''
+
+
+def _area_comment(n):
+    """A comment that holds an area line, else None."""
+    body, created = n.get('body') or '', srv_time(n.get('createdAt'))
+    who = _login(n.get('author'))
+    if not who or created is None or not n.get('url') or not any(AREA_LINE.fullmatch(x.strip()) for x in body.splitlines()):
+        return None
+    return dict(url=n['url'], who=who, created=created, updated=srv_time(n.get('updatedAt')) or created, body=body)
+
+
+def _area_line(c, text):
+    """One line of comment `c` as a claim, or None. Owner and time are bounded by GitHub's own data, as for functions."""
+    m = AREA_LINE.fullmatch(text.strip())
+    name = area_norm(m.group(1)) if m else None
+    if not name:
+        return None
+    t = parse_time(m.group(4))
+    at = min(t, c['updated']) if t else c['created']
+    if at > now() + datetime.timedelta(minutes=5):
+        return None
+    return dict(area=name, who=c['who'], state=m.group(3), at=at, url=c['url'])
+
+
+def areas_live(data):
+    """Live area claims, oldest first; per account at most MAX_WORKING working and MAX_DONE done ones count."""
+    res, cnt = [], {}
+    for c in data.areas:
+        res += filter(None, (_area_line(c, x) for x in c['body'][:MAXCHARS].splitlines()[:MAXLINES]))
+    out = []
+    for a in sorted((a for a in res if live(a)), key=lambda a: (a['at'], a['area'])):
+        k = (a['who'].lower(), a['state'])
+        cnt[k] = cnt.get(k, 0) + 1
+        if cnt[k] <= (MAX_WORKING if a['state'] == 'working' else MAX_DONE):
+            out.append(a)
+    return out
+
+
+def pulls():
+    """Open pull requests that change something below reconstruction/: [{number, who, files (as area_norm gives them)}].
+    Read only; kept on disk for PULLS_S seconds."""
+    repo, _ = thread()
+    path = os.path.join(STORE, 'pulls.json')
+    d = _jload(path) if CACHE_S > 0 else None
+    try:
+        if d and d['repo'] == repo and 0 <= time.time() - d['t'] < PULLS_S:
+            return [dict(number=int(p['number']), who=str(p['who']), files=list(p['files'])) for p in d['pulls']]
+    except (KeyError, TypeError, ValueError):
+        pass
+    out = []
+    try:
+        for p in json.loads(run(['pr', 'list', '-R', repo, '--state', 'open', '--limit', '100', '--json', 'number,author,changedFiles,files'])):
+            num, names = int(p['number']), [f['path'] for f in p.get('files') or ()]
+            if (p.get('changedFiles') or 0) > len(names):          # the list stops at 100 files
+                try:
+                    names = run(['api', '--paginate', 'repos/%s/pulls/%d/files?per_page=100' % (repo, num), '--jq', '.[].filename']).splitlines()
+                except Off:
+                    pass
+            files = [area_norm(f) for f in names if f.startswith('reconstruction/')]
+            files = sorted({f for f in files if f})
+            if files:
+                out.append(dict(number=num, who=_login(p.get('author')) or 'unknown', files=files))
+    except (KeyError, TypeError, ValueError, AttributeError) as e:
+        raise Off('unexpected list of pull requests: %s' % type(e).__name__)
+    if CACHE_S > 0:
+        try:
+            _atomic(path, json.dumps(dict(repo=repo, t=time.time(), pulls=out)))
+        except OSError:
+            pass
+    return out
+
+
+def _pulls_or_none():
+    try:
+        return pulls()
+    except Off as e:
+        print('claims: open pull requests not looked at (%s)' % e, file=sys.stderr)
+        return []
+
+
+def area_taken(names, me, data=None):
+    """{name as given: [who has it, as text]} for the areas or files that a live claim or an open pull request of somebody else covers.
+    A claim of my own that is older than theirs keeps the area mine."""
+    me = me.lower()
+    claims_ = [a for a in areas_live(fetch() if data is None else data) if a['state'] == 'working']
+    mine, others = [a for a in claims_ if a['who'].lower() == me], [a for a in claims_ if a['who'].lower() != me]
+    under = {}                                                     # each changed file and each folder above it: the pull requests
+    for p in _pulls_or_none():
+        if p['who'].lower() == me:
+            continue
+        for f in p['files']:
+            parts = f.lower().split('/')
+            for i in range(1, len(parts) + 1):
+                under.setdefault('/'.join(parts[:i]), {}).setdefault(p['number'], (p['who'], []))[1].append(f)
+    res = {}
+    for given in names:
+        n = area_norm(given)
+        if not n:
+            continue
+        since = min((a['at'] for a in mine if area_touch(a['area'], n)), default=None)
+        why = ['%s, claimed by %s %s' % (a['area'], a['who'], _ago(a)) for a in others
+               if area_touch(a['area'], n) and (since is None or a['at'] < since)]
+        for num, (who, fs) in sorted(under.get(n.lower(), {}).items()):
+            why.append('pull request #%d by %s changes %s%s' % (num, who, fs[0] if '/' in fs[0] else fs[0] + '.h', ' and %d more' % (len(fs) - 1) if len(fs) > 1 else ''))
+        if why:
+            res[given] = why
+    return res
+
+
+def _ago(c):
+    return '%.1fh ago' % ((now() - c['at']).total_seconds() / 3600.0)
+
+
+def _area_text(name, who, state, ts=None):
+    return '%s | %s | %s | %s | %s' % (AREA_PREFIX, name, who, state, ts or stamp())
+
+
+def _area_edit(repo, c, change):
+    """Pass the area lines of an own comment through change(claim, text), which returns the new text or None to drop the line. One call at
+    most: an edit, or a delete when nothing is left. All other text stays. True when something changed."""
+    old = c['body'].splitlines()
+    new = []
+    for x in old:
+        a = _area_line(c, x)
+        x = change(a, x) if a else x
+        if x is not None:
+            new.append(x)
+    if new == old:
+        return False
+    if any(x.strip() for x in new):
+        run(['discussion', 'comment', c['url'], '-R', repo, '--edit', '--body-file', '-'], inp='\n'.join(new))
+    else:
+        run(['discussion', 'comment', c['url'], '-R', repo, '--delete', '--yes'])
+    _cache_drop()
+    return True
+
+
+def prune_areas(who, data, skip=(), limit=8, dry=False):
+    """Remove own area lines that are no longer live, from comments that hold nothing else than own area lines. Never raises."""
+    gone, calls = [], 0
+    for c in data.areas:
+        lines = [x for x in c['body'].splitlines() if x.strip()]
+        old = [a for a in (_area_line(c, x) for x in lines) if a and not live(a)]
+        if c['who'].lower() != who.lower() or c['url'] in skip or not old or calls >= limit or not all(_area_line(c, x) for x in lines):
+            continue
+        calls += 1
+        try:
+            if not dry:
+                _area_edit(thread()[0], c, lambda a, x: x if live(a) else None)
+            gone += [a['area'] for a in old]
+        except Off:
+            pass
+    return gone
+
+
+def area_claim(names, who=None):
+    """(posted, renewed, taken, over): announce areas with one comment; own live claims get the present time in their comment instead.
+    taken: {name: [who has it]}; over: names above the limit of MAX_WORKING live claims, not posted."""
+    repo, num = thread()
+    who = who or handle_default()
+    names = list({area_norm(n).lower(): area_norm(n) for n in names}.values())
+    with _lock('areas'):
+        data = fetch(fresh=True)
+        taken = area_taken(names, who, data)
+        mine = {a['area'].lower(): a for a in areas_live(data) if a['who'].lower() == who.lower() and a['state'] == 'working'}
+        free = [n for n in names if n not in taken]
+        renewed, new = [n for n in free if n.lower() in mine], [n for n in free if n.lower() not in mine]
+        room = max(0, min(MAX_WORKING - len(mine), MAXLINES))
+        new, over = new[:room], new[room:]
+        # reading stops at old comments, so a claim in one is moved to a new comment
+        urls = {mine[n.lower()]['url'] for n in renewed}
+        aged = {c['url'] for c in data.areas if c['url'] in urls and (now() - c['created']).total_seconds() / 3600.0 > DONE_H}
+        post = new + [n for n in renewed if mine[n.lower()]['url'] in aged]
+        if post:
+            ts = stamp()
+            run(['discussion', 'comment', str(num), '-R', repo, '--body-file', '-'], inp='\n'.join(_area_text(n, who, 'working', ts) for n in post))
+            _cache_drop()
+        again = {n.lower() for n in renewed}
+        for c in data.areas:
+            if c['url'] in urls and c['who'].lower() == who.lower():
+                _area_edit(repo, c, lambda a, x: x if a['state'] != 'working' or a['area'].lower() not in again
+                           else None if c['url'] in aged else _area_text(a['area'], who, 'working'))
+        if os.environ.get('SC4_CLAIM_PRUNE', '1') != '0':
+            prune_areas(who, data, urls)
+    return new, renewed, taken, over
+
+
+def area_end(names, who=None, done=True):
+    """Set own area claims to done, or remove them; returns the names that were found."""
+    repo, _ = thread()
+    who = who or handle_default()
+    want, found = {area_norm(n).lower() for n in names}, set()
+
+    def change(a, x):
+        if a['area'].lower() not in want or a['state'] != 'working':
+            return x
+        found.add(a['area'].lower())
+        return _area_text(a['area'], who, 'done') if done else None
+    with _lock('areas'):
+        for c in fetch(fresh=True).areas:
+            if c['who'].lower() == who.lower():
+                _area_edit(repo, c, change)
+    return [n for n in dict.fromkeys(map(area_norm, names)) if n.lower() in found]
+
+
+def main_area(cmd, args, who, js):
+    names = [area_norm(a) for a in args]
+    if None in names or (cmd != 'areas' and not names):
+        for a, n in zip(args, names):
+            if n is None:
+                print('not an area: %r' % a, file=sys.stderr)
+        print('usage: claims.py %s NAME ...: a class or header (cFoo, cFoo.h), or a folder or file (reconstruction/src/game/cFoo)' % cmd, file=sys.stderr)
+        return 2
+    if cmd == 'areas' and not names:
+        a, p = areas_live(fetch()), _pulls_or_none()
+        if js:
+            print(json.dumps({'areas': [dict(area=x['area'], who=x['who'], state=x['state'], at=stamp(x['at'])) for x in a], 'pulls': p}))
+            return 0
+        for x in a:
+            print('%s %s %s %s' % (x['area'], x['who'], x['state'], _ago(x)))
+        for x in p:
+            heads = [f + '.h' for f in x['files'] if '/' not in f]
+            print('pull request #%d %s: %d headers, %d other files%s' % (x['number'], x['who'], len(heads), len(x['files']) - len(heads),
+                                                                        ': ' + ' '.join(heads[:8]) + ' ...' * (len(heads) > 8) if heads else ''))
+        if not a and not p:
+            print('no live area, no open pull request that changes reconstruction/')
+        return 0
+    new, renewed, taken, over = [], [], {}, []
+    if cmd == 'areas':
+        taken = area_taken(names, who or handle_default())
+    elif cmd == 'area':
+        new, renewed, taken, over = area_claim(names, who)
+    else:
+        found = area_end(names, who, cmd == 'area-done')
+        for n in dict.fromkeys(names):
+            print('%s %s' % ('done' if cmd == 'area-done' else 'abandoned', n) if n in found else 'no claim of mine for %s' % n)
+        return 0
+    if js:
+        print(json.dumps(dict(claimed=new, renewed=renewed, taken=taken, over_limit=over)))
+    else:
+        for n in new:
+            print('claimed %s for %gh; the same command renews it' % (n, TTL_H))
+        for n in renewed:
+            print('renewed %s for %gh' % (n, TTL_H))
+        for n, why in taken.items():
+            for w in why:
+                print('taken: %s (%s)' % (n, w), file=sys.stderr)
+        for n in over:
+            print('not claimed: %s (an account can hold %d areas; area-done or area-abandon frees one)' % (n, MAX_WORKING), file=sys.stderr)
+        if cmd == 'areas':
+            for n in dict.fromkeys(names):
+                if n not in taken:
+                    print('free: %s' % n)
+    return 10 if taken else 1 if over else 0
+
+
 def _fmt(c):
     age = (now() - c['at']).total_seconds() / 3600.0 if c['at'] else -1
     return '%s %s %s %.1fh ago' % (c['va'], c['who'], c['state'], age)
@@ -736,6 +1059,8 @@ def main(argv):
         del args[i:i + 2]
     args = [a for a in args if a != '--json']
     try:
+        if cmd in ('area', 'area-done', 'area-abandon', 'areas'):
+            return main_area(cmd, args, who, js)
         if cmd == 'status':
             repo, num = thread()
             print('claims thread: %s#%d (handle %s, ttl %gh/%gh)' % (repo, num, who or handle_default(), TTL_H, DONE_H))
@@ -753,8 +1078,9 @@ def main(argv):
                     print(_fmt(c))
             return 10 if (cmd == 'check' and b) else 0
         if cmd == 'prune':
-            r = prune(who, dry='--dry-run' in args)
             dry = '--dry-run' in args
+            data = fetch()
+            r = prune(who, data, dry=dry)
             print('%s %d line(s) in %d call(s): %d comment(s) %s, %d edited' % (
                 'would remove' if dry else 'removed', len(r['removed']), r['calls'],
                 len(r['deleted']), 'to delete' if dry else 'deleted', len(r['edited'])))
@@ -766,6 +1092,9 @@ def main(argv):
                 print('deferred %d line(s) (call limit)' % r['deferred'])
             for e in r['errors']:
                 print('error: ' + e, file=sys.stderr)
+            old = prune_areas(who or handle_default(), data, dry=dry)
+            if old:
+                print('%s %d area line(s): %s' % ('would remove' if dry else 'removed', len(old), ' '.join(old)))
             return 0
         if cmd == 'claim' and args:
             posted, taken = claim_many(args, who)
@@ -779,7 +1108,7 @@ def main(argv):
             for v in dict.fromkeys(norm(a) for a in args):
                 print(('done %s' if cmd == 'done' else 'abandoned %s') % v if v in found else 'no claim of mine for %s' % v)
             return 0
-        print('usage: claims.py status|list|busy|check|claim|done|abandon|prune (see --help)', file=sys.stderr)
+        print('usage: claims.py status|list|busy|check|claim|done|abandon|prune|area|area-done|area-abandon|areas (see --help)', file=sys.stderr)
         return 2
     except Off as e:
         print('claims: skipped (%s)' % e, file=sys.stderr)
