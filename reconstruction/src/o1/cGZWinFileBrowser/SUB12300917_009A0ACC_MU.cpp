@@ -64,7 +64,7 @@ struct cIGZWinControl : cUnusedSlots<5>
 
 // Handles the messages of the browser's child controls; everything goes on to the window class.
 // 0xBAA55D50 is the closed drive list (one row), 0xBAA55D51 the dropped-down one, 0xBAA55D55 the file list.
-// Slot98 opens the dropped-down drive list, Slot99 closes it, Slot101 goes to the drive of a row.
+// PullDriveListDown opens the dropped-down drive list, Slot99 closes it, Slot101 goes to the drive of a row.
 #pragma code_seg(".text$009A0ACC")
 bool  cGZWinFileBrowser::DoMessage(cGZMessage &msg)
 {
@@ -74,11 +74,11 @@ bool  cGZWinFileBrowser::DoMessage(cGZMessage &msg)
 		if (msg.data1 == 0x287259F6)
 		{
 			if (msg.data2 == 0xBAA55D52)
-				Slot98();
+				PullDriveListDown();
 			else if (msg.data2 == 0xBAA55D53)
 				Slot30();
 			else if (msg.data2 == 0xBAA55D54)
-				Slot32();
+				CreateNewDirectory();
 			// codegen-only: two branches with the same call instead of one test with ||; known only from the bytes
 			else if (msg.data2 == 0xBAA55D58)
 				SendMsg(notificationTarget, msg);
@@ -116,7 +116,7 @@ bool  cGZWinFileBrowser::DoMessage(cGZMessage &msg)
 		if (control->AsIGZWin()->GetID() == 0xBAA55D50)
 		{
 			driveGrid->ClearSelection();
-			Slot98();
+			PullDriveListDown();
 		}
 		break;
 	}

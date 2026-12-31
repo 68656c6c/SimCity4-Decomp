@@ -38,10 +38,10 @@ public:
 	virtual bool Slot15(cIGZString *path) = 0;                           // 15 (ChangeDirectory?)
 	virtual bool GetDirectoryTextB(cIGZString *out) = 0;                 // 16
 	virtual bool SetCurrentDirectoryLocation(cIGZString *path) = 0;      // 17
-	virtual bool Slot18(Selection *out) = 0;                                 // 18
+	virtual bool Slot18(Selection *out) = 0;                                 // 18 (GetSelection in the Mac build, not certain)
 	virtual bool SetSelection(cIGZString *path) = 0;                     // 19
 	virtual bool Slot20(uint32_t index, cIGZString *name, cIGZUnknown **object, uint32_t *value, uint32_t filterIndex) = 0;   // 20
-	virtual bool Slot21(cIGZString *name, cIGZUnknown *object, uint32_t value, uint32_t filterIndex) = 0;   // 21
+	virtual bool Slot21(cIGZString *name, cIGZUnknown *object, uint32_t value, uint32_t filterIndex) = 0;   // 21 (AddFilter in the Mac build, with a cIGZBuffer * as object)
 	virtual bool Slot22(cIGZString *name, uint32_t filterIndex) = 0;                     // 22
 	virtual bool Slot23(cIGZString *name, uint32_t filterIndex) = 0;                     // 23
 	virtual bool Slot24(uint32_t value, uint32_t filterIndex) = 0;                     // 24
@@ -52,7 +52,7 @@ public:
 	virtual bool SetNewDirectoryName(cIGZString *name) = 0;              // 29
 	virtual void Slot30() = 0;                                           // 30
 	virtual bool Slot31(cIGZString *path) = 0;                                 // 31
-	virtual void Slot32() = 0;                                           // 32
+	virtual bool CreateNewDirectory() = 0;                               // 32
 	virtual bool Slot33(cIGZString *path) = 0;                                 // 33
 	virtual bool GetFileSort(uint32_t *column, uint32_t *direction) = 0;      // 34
 	virtual bool SetFileSort(uint32_t column, uint32_t direction) = 0;        // 35
@@ -116,15 +116,15 @@ public:
 	virtual bool Slot93() = 0;                                           // 93
 	virtual void Slot94() = 0;                                           // 94
 	virtual bool Slot95() = 0;                                           // 95
-	virtual void Slot96() = 0;                                           // 96
-	virtual void Slot97() = 0;                                           // 97
-	virtual void Slot98() = 0;                                           // 98
+	virtual bool UpdateFileList() = 0;                                   // 96
+	virtual bool UpdateDirectoryList() = 0;                              // 97
+	virtual bool PullDriveListDown() = 0;                                // 98
 	virtual bool Slot99() = 0;                                           // 99
 	virtual bool Slot100(uint32_t a) = 0;                                // 100
 	virtual bool Slot101(uint32_t a) = 0;                                // 101
-	virtual bool Slot102(uint32_t a) = 0;                                // 102
+	virtual bool Slot102(uint32_t a) = 0;                                // 102 (selects an entry of the file list)
 	virtual bool Slot103(uint32_t a) = 0;                                // 103
-	virtual bool Slot104() = 0;                                          // 104
+	virtual bool Slot104() = 0;                                          // 104 (deletes the entries of the file list)
 	virtual bool Slot105() = 0;                                          // 105
 	virtual bool LayoutControls() = 0;                                   // 106
 };

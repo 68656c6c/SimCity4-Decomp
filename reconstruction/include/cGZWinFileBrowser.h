@@ -49,9 +49,9 @@ public:
 	// std::sort (0x009A308D) takes all four by value.
 	struct FileListOrder
 	{
-		uint32_t fileSortColumn;
-		uint32_t fileSortDirection;
-		uint32_t directorySort;
+		uint32_t fileSortColumn;      // 0, 1: by name, up and down; 2, 3: by extension
+		uint32_t fileSortDirection;   // the same four values, for files that are equal in the first sort: not really a direction
+		uint32_t directorySort;       // 0, 2: directories by name, up; else down. 0, 1: directories before files
 		int (__cdecl *compare)(const FileListEntry *a, const FileListEntry *b, uint32_t fileSortColumn, uint32_t fileSortDirection, uint32_t directorySort);
 	};
 
@@ -72,7 +72,7 @@ public:
 		DriveListEntry();   // 0x009A1F25
 
 		cRZString name;
-		uint32_t type;      // +0x14, 0 to 4, from the kind of the drive (0x009A330C); each has its own icon
+		uint32_t type;      // +0x14, 0 to 4, from the kind of the drive (0x009A330C). The icons: 0 and 4 iconBuffers[3], 3 [4], 2 [5], 1 [6]. 5: a directory (0x009A4B2E)
 		cIGZBuffer *icon;   // +0x18
 		uint32_t depth;     // +0x1C, 0: a drive
 	};
@@ -98,7 +98,7 @@ public:
 	bool LoadIconSlot(uint32_t index);   // 0x009A0EAD
 	bool CreateDefaultImage(uint32_t index, cIGZUnknown **out);   // 0x009A1163
 	bool MakeButtonImage(cIGZBuffer **out);   // 0x009A0FEE
-	void PaintIconPlaceholder(uint32_t index, cIGZBuffer *surf, cRZRect *rect);   // 0x0099EF11
+	bool CreateDefaultIcon(uint32_t icon, cIGZBuffer *buffer, cRZRect *rect);   // 0x0099EF11
 	cGZWinFileBrowser();
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
@@ -139,7 +139,7 @@ public:
 	virtual bool SetNewDirectoryName(cIGZString *name);
 	virtual void Slot30();
 	virtual bool Slot31(cIGZString *path);
-	virtual void Slot32();
+	virtual bool CreateNewDirectory();
 	virtual bool Slot33(cIGZString *path);
 	virtual bool GetFileSort(uint32_t *column, uint32_t *direction);
 	virtual bool SetFileSort(uint32_t column, uint32_t direction);
@@ -203,9 +203,9 @@ public:
 	virtual bool Slot93();
 	virtual void Slot94();
 	virtual bool Slot95();
-	virtual void Slot96();
-	virtual void Slot97();
-	virtual void Slot98();
+	virtual bool UpdateFileList();
+	virtual bool UpdateDirectoryList();
+	virtual bool PullDriveListDown();
 	virtual bool Slot99();
 	virtual bool Slot100(uint32_t a);
 	virtual bool Slot101(uint32_t row);
@@ -257,7 +257,7 @@ protected:
 	cIGZWinGrid::CellFormat iconField;                       // +0x280
 	cIGZWinGrid::CellFormat driveField;                      // +0x2A4
 	cIGZFont *defaultFont;                                   // +0x2C8
-	cIGZBuffer *iconBuffers[7];                              // +0x2CC
+	cIGZBuffer *iconBuffers[7];                              // +0x2CC: the parent directory, a directory, a file, then the kinds of drives
 	uint32_t unknown2E8;                                     // +0x2E8
 	uint32_t unknown2EC;                                     // +0x2EC
 	cIGZBuffer *buttonBuffers[4];                            // +0x2F0
@@ -267,7 +267,7 @@ protected:
 	uint8_t bgOpaque;                                        // +0x309
 	uint32_t bgColor;                                        // +0x30C
 	cIGZBuffer *bgImage;                                     // +0x310
-	uint32_t unknown314;                                     // +0x314
+	uint32_t unknown314;                                     // +0x314, the width of a scroll bar (subtracted in 0x009A473F and 0x009A4EBA)
 	uint32_t unknown318;                                     // +0x318
 	uint8_t layoutDirty;                                     // +0x31C
 	SelectionStrings selected;                               // +0x320
