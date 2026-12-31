@@ -18,3 +18,5 @@
 00818F00
 # 005EBA70: dec/sub12290459_005EBA70_nm.cpp matches it only below the visible body of 005EA610 (not matching with the default STLport settings) in the same file
 005EBA70
+# 00A629A0: dec/sub12310735_00A61830_nm.cpp matches it only behind 00A61830 (not matching), whose constant pool it continues
+00A629A0

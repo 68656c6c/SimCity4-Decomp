@@ -135,14 +135,15 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 {
 	std::vector<cPoleConnection> released;
 	released.clear();
+	int count;   // shared by the tile loop and the connection search; by score only
 	std::vector<cPoleInfo>::iterator pole;
 	std::vector<cPoleInfo>::iterator end;
 	for (int i = 0, crossingCount = crossings.size(); i < crossingCount; i++)
 	{
 		std::vector<int> &tiles = crossings[i];
 		std::vector<int> found;
-		int tileCount = tiles.size();
-		for (int j = 0; j < tileCount; j++)
+		count = tiles.size();
+		for (int j = 0; j < count; j++)
 		{
 			pole = poles.begin();
 			end = poles.end();
@@ -162,13 +163,15 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 				index++;
 			}
 		}
+		int foundCount = found.size();
 		for (int a = 0; a < (int)found.size(); a++)
 		{
 			int first = found[a];
-			for (int b = 0; b < (int)found.size(); b++)
+			for (int b = 0; b < foundCount; b++)
 			{
-				if (fabsf((float)poles[first].x - (float)poles[found[b]].x) + fabsf((float)poles[first].z - (float)poles[found[b]].z) == 1.0f)
-					LinkPoles(&poles[first], &poles[found[b]], -1);
+				int second = found[b];
+				if (fabsf((float)poles[first].x - (float)poles[second].x) + fabsf((float)poles[first].z - (float)poles[second].z) == 1.0f)
+					LinkPoles(&poles[first], &poles[second], -1);
 			}
 		}
 	}
@@ -234,11 +237,11 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 		pole->split.first = 0;
 		pole->split.second = 0;
 
-		int connectionCount = pole->occupant->GetNumberOfConnections();
+		count = pole->occupant->GetNumberOfConnections();
 		for (std::vector<cPoleLink>::iterator link = pole->links.begin(), linkEnd = pole->links.end(); link != linkEnd; ++link)
 		{
-			cPoleInfo *other = &poles[link->pole];
-			for (int i = 0; i < connectionCount; i++)
+			cPoleInfo *other = &poles[0] + link->pole;
+			for (int i = 0; i < count; i++)
 			{
 				cSC4PowerPoleOccupant *connected = pole->occupant->GetConnectionOccupant(i);
 				if (connected == other->occupant)
@@ -358,4 +361,3 @@ void cSC4PowerLineTool::PlacePoles(bool reconnect)
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00651560

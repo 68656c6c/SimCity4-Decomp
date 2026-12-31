@@ -5261,3 +5261,6 @@ date	function	new	original	grade
 2026-12-31	00692FF0	cSC4BudgetSimulator::Init	cSC4BudgetSimulator::Init	certain
 2026-12-31	008B8F30	cGZLua5Thread::CallProtected	cGZLua5Thread::CallProtected	certain
 2026-12-31	009B07B7	cGZWinBtn::GetMinMaxInfo	cGZWinBtn::GetMinMaxInfo	certain
+2026-12-31	00479D10	cSC4LotConfiguration_00479D10::ConvertPropertiesToObjectArray	cSC4LotConfiguration::ConvertPropertiesToObjectArray	likely
+2026-12-31	004DBE40	cSC4ViewInputControlZone::OnMouseMove	cSC4ViewInputControlZone::OnMouseMove	certain
+2026-12-31	006CD940	cSC4LotDeveloper::DoMessage	cSC4LotDeveloper::DoMessage	certain
