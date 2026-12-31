@@ -5534,3 +5534,4 @@ date	function	new	original	grade
 2026-12-31	0074DC30	ReadTerrainIniFile	cSTETerrain::ReadTerrainIniFile	likely
 2026-12-31	00894ADF	cGZFontSys::FontAcquire	cGZFontSys::FontAcquire	certain
 2026-12-31	00971991	cGZDBSegmentPackedFile::DoCloseRecord	cGZDBSegmentPackedFile::DoCloseRecord	certain
+2026-12-31	007FC0A0	cS3DModelInstanceAnimated_007FC0A0::SetZoomAndRotation	cS3DModelInstanceAnimated::SetZoomAndRotation	likely

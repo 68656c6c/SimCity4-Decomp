@@ -1,3 +1,4 @@
+"/alternatename:?SetModelShade@SC4DrawContext@@QAEXPAVcISC4Model@@H@Z=?F@G169_007D31E0@@QAEXHPAUcS3DVector3@@@Z"
 "/alternatename:?SetModelShade@SC4DrawContext_005CC410@@QAEXPAVcS3DModelInstanceBase_005CC410@@PBUcS3DColor_005CC410@@@Z=?F@G169_007D31E0@@QAEXHPAUcS3DVector3@@@Z"
 "/alternatename:?SetModelShade@SC4DrawContext_007FEA90@@QAEXPAVcIS3DModelInstance_007FEA90@@PBUcS3DColor_007FEA90@@@Z=?F@G169_007D31E0@@QAEXHPAUcS3DVector3@@@Z"
 "/alternatename:?SetModelShade_007D5710@Ctx_007D5710@@QAEXPAUIInst_007D5710@@PAH@Z=?F@G169_007D31E0@@QAEXHPAUcS3DVector3@@@Z"
@@ -887,4 +888,3 @@
 "/alternatename:?Shutdown_0099A804@TC79_99a@@QAEDXZ=?Shutdown_0099A804@Obj@@QAE_NXZ"
 "/alternatename:?Shutdown_5B2440@G104B_005A6310@@QAEXXZ=?Shutdown@G105_P_005B2440@@QAE_NXZ"
 "/alternatename:?Shutdown_7435C0_0074C740_0074C740@Ter_74C740_0074C740_0074C740@@QAEXXZ=?Shutdown@cSTETerrain_007435C0@@QAEDXZ"
-"/alternatename:?Shutdown_7b53a0@gm1224_RV@@QAEDXZ=?Shutdown@G137W_007B53A0@@QAE_NXZ"

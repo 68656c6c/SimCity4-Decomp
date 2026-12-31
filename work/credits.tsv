@@ -3287,6 +3287,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 007FB680	1	wave9-b	claude-opus-5-5	match	007FB680	file	SUB12012016_007FB680_MU.cpp		
 007FB6B0	1	noratheexplora	Claude Opus 5.6	match	007FB6B0	file	SUB12270351_007FB6B0_MU.cpp		
 007FBFC0	1	c1-a	opus	match	007FBFC0	file	SUB12110049_007FBFC0_MU.cpp		
+007FC0A0	1	alfrothull	claude-opus-5-6	match	007FC0A0	file	SUB12311530_007FC0A0_M.cpp		
+007FC0A0	2	ploppable-llama		match	007FC0A0	file	SUB12311530_007FC0A0_M.cpp		f98e4ff5a353
 007FC480	1	ploppable-llama	claude-opus-5-5	match	007FC480	file	SUB12131207_007FC480_MU.cpp		
 007FC4B0	1	noratheexplora	Claude Opus 5.6	match	007FC4B0	file	SUB12270351_007FC4B0_MU.cpp		
 007FCC90	1	c1-a	opus	match	007FCC90	file	SUB12110049_007FCC90_MU.cpp		

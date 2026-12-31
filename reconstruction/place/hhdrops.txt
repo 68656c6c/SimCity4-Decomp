@@ -51839,6 +51839,7 @@ $L8431
 ?SetModelKey_00547630@cSC4RiotPolice_00547630@@QAE_NPAUcGZPersistResourceKey@@@Z
 ?SetModelPosition_0064AD90@cSC4PowerPoleOccupant_0064AD90@@QAEXXZ
 ?SetModelPosition_0064ac70@PPOuter@@QAEXXZ
+?SetModelResource@cS3DModelInstance_007FC0A0@@QAEXPAVcIS3DResModel@@@Z
 ?SetModelShade@Ctx_005EEC00@@QAEXPAX0@Z
 ?SetModelShade@SC4DrawContext@@QAEXPAVcISC4Model@@H@Z
 ?SetModelShade@SC4DrawContext_005CC410@@QAEXPAVcS3DModelInstanceBase_005CC410@@PBUcS3DColor_005CC410@@@Z
@@ -64321,6 +64322,7 @@ $L8431
 ?g_b43c94_498@@3PAUIApp_498@@A
 ?g_b43c94_4A6@@3PAUIApp_4A6@@A
 ?g_b43c9c_004E1060@@3PAUBus_004E1060@@A
+?g_b43ca8@@3PAVcIGZPersistResourceManager@@A
 ?g_b43ca8_0047FF30@@3PAUK11RM_0047FF30@@A
 ?g_b43ca8_0048CF10@@3PAURes_0048CF10@@A
 ?g_b43ca8_004E1060@@3PAUReg_004E1060@@A

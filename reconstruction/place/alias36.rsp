@@ -895,5 +895,5 @@
 "/alternatename:?SetModelKey_00547630@cSC4RiotPolice_00547630@@QAE_NPAUcGZPersistResourceKey@@@Z=?F@G1713_C_00510360_00510360@@QAE_NPBUG1713_V3_00510360_00510360@@@Z"
 "/alternatename:?SetModelPosition_0064AD90@cSC4PowerPoleOccupant_0064AD90@@QAEXXZ=?SetModelPosition@G998_PP_0064AC70@@QAEXXZ"
 "/alternatename:?SetModelPosition_0064ac70@PPOuter@@QAEXXZ=?SetModelPosition@G998_PP_0064AC70@@QAEXXZ"
+"/alternatename:?SetModelResource@cS3DModelInstance_007FC0A0@@QAEXPAVcIS3DResModel@@@Z=?M@G114T_00801C40@@QAEXPAUG114T_Mod_00801C40@@@Z"
 "/alternatename:?SetModelShade@Ctx_005EEC00@@QAEXPAX0@Z=?F@G169_007D31E0@@QAEXHPAUcS3DVector3@@@Z"
-"/alternatename:?SetModelShade@SC4DrawContext@@QAEXPAVcISC4Model@@H@Z=?F@G169_007D31E0@@QAEXHPAUcS3DVector3@@@Z"

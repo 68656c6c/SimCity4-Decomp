@@ -39,6 +39,9 @@ Examples, with `v0 = G0; v1 = G1; c();`, 8 uses of `v0`, `c();` and then `if (c(
   value stays in memory.
 - Values that cross no call take `eax`, `ecx`, `edx` in the order of their refs, equal refs by first definition. This is weaker: 352 of 400
   functions with two or three such values. From the fourth value on `esi`, `edi`, `ebx` follow, or a value is loaded again.
+- Seen once, not measured (007FC0A0): a short-lived value that is still in use while `ecx` is loaded for a call cannot be in `ecx`. When the original
+  has such a value in `edx` and the draft in `ecx`, look whether the original loads the object of the next call before a store that the draft does
+  first; there a local for the resource manager, set in front of the store, gave the match.
 
 ## 3. What counts as a ref
 

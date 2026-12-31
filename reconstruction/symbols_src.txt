@@ -39834,3 +39834,4 @@
 00000000 X ??_C@_0P@OKBBOCGB@RainFallFactor?$AA@  # src/game/cSTETerrain/SUB12311300_0074DC30_M.cpp
 00000000 X ?ReadTerrainIniFile@@YAXXZ  # src/game/cSTETerrain/SUB12311300_0074DC30_M.cpp
 00000000 X _SynthesisMatrix  # src/game/_unsorted/SUB12311514_00407000_M.cpp
+00000000 X ?SetZoomAndRotation@cS3DModelInstanceAnimated_007FC0A0@@UAEHHH@Z  # src/game/_unsorted/SUB12311530_007FC0A0_M.cpp

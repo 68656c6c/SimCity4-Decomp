@@ -70699,6 +70699,7 @@ $L8431
 ?SetModelPosition@G998_PP_0064AC70@@QAEXXZ
 ?SetModelPosition_0064AD90@cSC4PowerPoleOccupant_0064AD90@@QAEXXZ
 ?SetModelPosition_0064ac70@PPOuter@@QAEXXZ
+?SetModelResource@cS3DModelInstance_007FC0A0@@QAEXPAVcIS3DResModel@@@Z
 ?SetModelShade@Ctx_005EEC00@@QAEXPAX0@Z
 ?SetModelShade@SC4DrawContext@@QAEXPAVcISC4Model@@H@Z
 ?SetModelShade@SC4DrawContext_005CC410@@QAEXPAVcS3DModelInstanceBase_005CC410@@PBUcS3DColor_005CC410@@@Z
@@ -72006,6 +72007,7 @@ $L8431
 ?SetZoom@cThing_0048EAD0_0048E170@@QAEXI@Z
 ?SetZoomAndRotation@cISC4OccupantFilter@@QAEXHH@Z
 ?SetZoomAndRotation@cOwner_007C2320@@QAEXXZ
+?SetZoomAndRotation@cS3DModelInstanceAnimated_007FC0A0@@UAEHHH@Z
 ?SetZoomAndRotation@cSC4View3DWin_007E6380@@QAE_NHH@Z
 ?SetZoomLevelsCreatedFor@cSC43DPlaceableObject_005EBBF0@@QAEXH@Z
 ?SetZoomLimits@cSC4View3DWin_007E6150@@QAE_NHH@Z
@@ -86043,6 +86045,7 @@ $L8431
 ?g_b43c94_498@@3PAUIApp_498@@A
 ?g_b43c94_4A6@@3PAUIApp_4A6@@A
 ?g_b43c9c_004E1060@@3PAUBus_004E1060@@A
+?g_b43ca8@@3PAVcIGZPersistResourceManager@@A
 ?g_b43ca8_0047FF30@@3PAUK11RM_0047FF30@@A
 ?g_b43ca8_0048CF10@@3PAURes_0048CF10@@A
 ?g_b43ca8_004E1060@@3PAUReg_004E1060@@A
