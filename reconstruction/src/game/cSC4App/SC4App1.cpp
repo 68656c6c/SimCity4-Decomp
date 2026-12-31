@@ -426,6 +426,26 @@ void cSC4App::GetAppPreferencesFilePath(cIGZString &szPathOut)
 	szPathOut.Append(fileName.data(), fileName.size());
 }
 
+bool RZFileExists(const cRZString &path);   // 0x00919E96
+
+#pragma code_seg(".text$0044D570")
+void cSC4App::GetAppIniFilePath(cIGZString &szPathOut)
+{
+	cRZString fileName;
+	GetAppIniFileName(fileName);
+
+	cRZString path(mAppDir + fileName);
+	if (RZFileExists(path))
+	{
+		szPathOut.Copy(path);
+	}
+	else
+	{
+		szPathOut.FromChar(mUserDataDir.data(), mUserDataDir.size());
+		szPathOut.Append(fileName.data(), fileName.size());
+	}
+}
+
 #pragma code_seg(".text$0044C130")
 bool cSC4App::RegisterShutdownCallbackFunction(bool (*pfCallback)(void *), void *pUnknown)
 {

@@ -1,3 +1,10 @@
+/INCLUDE:??_EcRZSchedulerService@@W7AEPAXI@Z
+/INCLUDE:??_EcRZSystemService@@W3AEPAXI@Z
+/INCLUDE:??_EcSC424HourClock@@WBA@AEPAXI@Z
+/INCLUDE:??_EcSC4Advice@@W3AEPAXI@Z
+/INCLUDE:??_EcSC4AdviceNeghborDeal@@W3AEPAXI@Z
+/INCLUDE:??_EcSC4City@@WM@AEPAXI@Z
+/INCLUDE:??_EcSC4CitySituationAdvice@@W7AEPAXI@Z
 /INCLUDE:??_EcTabStrip152@@W3AEPAXI@Z
 /INCLUDE:??_EcTabWin2_152@@W3AEPAXI@Z
 /INCLUDE:??_EcWinG79AFF0@@W3AEPAXI@Z
@@ -1460,6 +1467,3 @@
 /INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$L@$05@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
 /INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
 /INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
-/INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessB@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
-/INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessC@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z
-/INCLUDE:?_M_erase@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessD@@V?$allocator@I@2@@_STL@@AAEXPAU?$_Rb_tree_node@I@2@@Z

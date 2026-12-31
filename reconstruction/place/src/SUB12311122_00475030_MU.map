@@ -1,0 +1,7 @@
+# COMDATs of src/game/cSC4GameDataRegistry/SUB12311122_00475030_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ??0?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAE@PAVcIGZMessageTarget2@@@Z
+R ??1?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAE@XZ
+R ??0?$cRZAutoRefCount@VcIGZMessageTarget2@@@@QAE@ABV0@@Z
+R ??$find@U?$_List_iterator@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@_STL@@@_STL@@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@_STL@@YA?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@_STL@@@0@U10@0ABV?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@Z
+R ?push_back@?$list@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZMessageTarget2@@@@@Z

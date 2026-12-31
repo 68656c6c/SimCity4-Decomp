@@ -1,1 +1,34 @@
 # COMDATs of src/game/cSC4DispatchVehicleView/GM1741_0046B830_MU.cpp placed at their original addresses (tools/check.py)
+S __real@42280000 .rdata$00A8819C
+S __real@42480000 .rdata$00A881A0
+L __real@42480000
+S __real@3fc90fdb .rdata$00A881B8
+L __real@3fc90fdb
+S __real@422c0000 .rdata$00A88260
+S __real@3fe00000 .rdata$00A88264
+S __real@41a80000 .rdata$00A88268
+R _atan2f
+R ?atan2@@YAMMM@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??0cS3DVector3@@QAE@XZ
+R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ??0?$cRZAutoRefCount@VcISC4Occupant@@@@QAE@PAVcISC4Occupant@@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4Automaton@@@@QAEPAPAXXZ
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_erase@?$_Rb_tree@PAVcISC4Occupant@@U?$pair@QAVcISC4Occupant@@E@_STL@@U?$_Select1st@U?$pair@QAVcISC4Occupant@@E@_STL@@@3@U?$less@PAVcISC4Occupant@@@3@V?$allocator@U?$pair@QAVcISC4Occupant@@E@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVcISC4Occupant@@E@_STL@@@2@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ??1?$_List_base@UcClipRect@@V?$allocator@UcClipRect@@@_STL@@@_STL@@QAE@XZ
+R ?_M_find@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@ABEPAU?$_Rb_tree_node@H@2@ABH@Z
+R ?find@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@QBE?AU?$_Rb_tree_iterator@HU?$_Const_traits@H@_STL@@@2@ABH@Z
+R ?find@?$_Rb_tree@PAVcISC4Occupant@@U?$pair@QAVcISC4Occupant@@E@_STL@@U?$_Select1st@U?$pair@QAVcISC4Occupant@@E@_STL@@@3@U?$less@PAVcISC4Occupant@@@3@V?$allocator@U?$pair@QAVcISC4Occupant@@E@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVcISC4Occupant@@E@_STL@@U?$_Nonconst_traits@U?$pair@QAVcISC4Occupant@@E@_STL@@@2@@2@ABQAVcISC4Occupant@@@Z
+R ??1?$map@PAVcISC4Occupant@@EU?$less@PAVcISC4Occupant@@@_STL@@V?$allocator@U?$pair@QAVcISC4Occupant@@E@_STL@@@3@@_STL@@QAE@XZ
+R ?insert_unique@?$_Rb_tree@PAVcISC4Occupant@@U?$pair@QAVcISC4Occupant@@E@_STL@@U?$_Select1st@U?$pair@QAVcISC4Occupant@@E@_STL@@@3@U?$less@PAVcISC4Occupant@@@3@V?$allocator@U?$pair@QAVcISC4Occupant@@E@_STL@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@QAVcISC4Occupant@@E@_STL@@U?$_Nonconst_traits@U?$pair@QAVcISC4Occupant@@E@_STL@@@2@@_STL@@_N@2@ABU?$pair@QAVcISC4Occupant@@E@2@@Z
+R __real@0000000000000000
+R __real@40000000
+R __real@3f000000
+R __real@3f800000
+R __real@3c23d70a
+R __real@00000000
+R __real@3a83126f

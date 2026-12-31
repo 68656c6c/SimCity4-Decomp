@@ -1,0 +1,5 @@
+# COMDATs of src/game/cSC4UndergroundOccupant/SUB12311122_0065C6B0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??0cGZPersistResourceKey@@QAE@XZ
+R ??0?$vector@MV?$allocator@M@_STL@@@_STL@@QAE@I@Z

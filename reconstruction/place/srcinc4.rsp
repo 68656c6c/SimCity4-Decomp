@@ -1,3 +1,6 @@
+/INCLUDE:??_C@_0BG@MPHPBLDD@Sint64?3?$CFd?3?$HL0x?$CF08x?$CF08x?$AA@
+/INCLUDE:??_C@_0BG@NBHKNKMA@g_city_cs1_population?$AA@
+/INCLUDE:??_C@_0BG@NGKGADBA@l_street_congestion_h?$AA@
 /INCLUDE:??_C@_0BG@NJKDCIDH@glMultiTexCoord3dvARB?$AA@
 /INCLUDE:??_C@_0BG@NOGIHIMF@g_region_i_population?$AA@
 /INCLUDE:??_C@_0BG@NOKDNJEA@sounddata?2testout?4txt?$AA@
@@ -682,6 +685,7 @@
 /INCLUDE:??_C@_0CO@GOBCPBIP@?$HM?5?5?5Growth?5was?5locked?5down?5on?5?$CFs@
 /INCLUDE:??_C@_0CO@JFCEFFED@Unknown?5exception?5while?5executin@
 /INCLUDE:??_C@_0CO@JKLJKHFO@TRACK?5ERROR?3?5kTrackCmdSeqGroupTr@
+/INCLUDE:??_C@_0CO@KBPCFDHE@AnimationFrames?5written?5OK?4?6?6?5Ou@
 /INCLUDE:??_C@_0CO@MDABBFII@Need?5at?5least?5?9name?5for?5anonymou@
 /INCLUDE:??_C@_0CP@BECGGIJN@FerryMaxDockingOrientationChange@
 /INCLUDE:??_C@_0CP@CCBJOHCH@cGZFrameWork?3?3AbortiveQuit?$CI?$CJ?3?5Ca@
@@ -1036,6 +1040,7 @@
 /INCLUDE:??_C@_0M@CKENBGMC@Output?5Type?$AA@
 /INCLUDE:??_C@_0M@CKNBKBNE@GZWinSlider?$AA@
 /INCLUDE:??_C@_0M@CLBCFEC@Property?5ID?$AA@
+/INCLUDE:??_C@_0M@CLMPBGFH@?9LuaScript?3?$AA@
 /INCLUDE:??_C@_0M@CMFFKFHP@Retry?9After?$AA@
 /INCLUDE:??_C@_0M@CMFKAEHM@task_action?$AA@
 /INCLUDE:??_C@_0M@CMKIAKEK@time_of_day?$AA@
@@ -1740,10 +1745,3 @@
 /INCLUDE:??_EcRZLanguageManager@@W7AEPAXI@Z
 /INCLUDE:??_EcRZPoolService@@W7AEPAXI@Z
 /INCLUDE:??_EcRZRadio@@W3AEPAXI@Z
-/INCLUDE:??_EcRZSchedulerService@@W7AEPAXI@Z
-/INCLUDE:??_EcRZSystemService@@W3AEPAXI@Z
-/INCLUDE:??_EcSC424HourClock@@WBA@AEPAXI@Z
-/INCLUDE:??_EcSC4Advice@@W3AEPAXI@Z
-/INCLUDE:??_EcSC4AdviceNeghborDeal@@W3AEPAXI@Z
-/INCLUDE:??_EcSC4City@@WM@AEPAXI@Z
-/INCLUDE:??_EcSC4CitySituationAdvice@@W7AEPAXI@Z

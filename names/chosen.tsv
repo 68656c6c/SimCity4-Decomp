@@ -3247,3 +3247,5 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	009C82A2	cGZWinOptGrp::Slot15	cGZWinOptGrp::OptBtnAdd	cGZWinOptGrp::OptBtnAdd	both Mac pairings	certain	0.980	4.cf51.3
 2026-12-31	009A330C	cGZWinFileBrowser_009A330C::Slot93	cGZWinFileBrowser::Slot93		nothing	none		4.cf51.3
 2026-12-31	009A423E	cGZWinFileBrowser::Slot19	cGZWinFileBrowser::SetSelection	cGZWinFileBrowser::SetSelection	64-bit Mac pair	likely	0.950	4.cf51.3
+2026-12-31	0046B830	FUN_0046b830_0046B830	testOverlap	cSC4DispatchVehicleView::testOverlap	plain function, similar body, class fits neighbours	estimated		4.cf51.3
+2026-12-31	004FD750	G96Alt_004FD750	cSC4Airplane::GetBaseAltitude	cSC4Airplane::GetBaseAltitude	plain function, similar body, class fits neighbours	estimated		4.cf51.3

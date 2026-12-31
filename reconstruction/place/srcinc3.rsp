@@ -1,3 +1,4 @@
+/INCLUDE:??_C@_05CPDMJNBI@datan?$AA@
 /INCLUDE:??_C@_05CPGBCEKK@brush?$AA@
 /INCLUDE:??_C@_05DCAJJKMN@2?5?f?$JM?$II?$AA@
 /INCLUDE:??_C@_05DCDOHKAB@Input?$AA@
@@ -388,6 +389,7 @@
 /INCLUDE:??_C@_06LAMLPGNF@?$CF?4_f?$CF?$CF?$AA@
 /INCLUDE:??_C@_06LBBHFDDG@August?$AA@
 /INCLUDE:??_C@_06LBOEMNGF@manual?$AA@
+/INCLUDE:??_C@_06LCDDPPCP@_water?$AA@
 /INCLUDE:??_C@_06LEPPGKLA@?4shtml?$AA@
 /INCLUDE:??_C@_06LGJEBFOF@strike?$AA@
 /INCLUDE:??_C@_06LGMEBDBC@Server?$AA@
@@ -666,7 +668,6 @@
 /INCLUDE:??_C@_07NDGHFJCH@Febrero?$AA@
 /INCLUDE:??_C@_07NDKBGILG@advices?$AA@
 /INCLUDE:??_C@_07NDNMJOLH@?$CD00FF00?$AA@
-/INCLUDE:??_C@_07NEKHPBCG@English?$AA@
 /INCLUDE:??_C@_07NFHJGOOB@?$CD008080?$AA@
 /INCLUDE:??_C@_07NGOGGLEH@?$CD800080?$AA@
 /INCLUDE:??_C@_07NHJPDDA@russian?$AA@
@@ -917,6 +918,7 @@
 /INCLUDE:??_C@_08LMFCAAAK@Vendredi?$AA@
 /INCLUDE:??_C@_08LOBJEACC@Mittwoch?$AA@
 /INCLUDE:??_C@_08LOGMHGHG@lodRange?$AA@
+/INCLUDE:??_C@_08LPJDKAFL@_terrain?$AA@
 /INCLUDE:??_C@_08MBINMDHM@december?$AA@
 /INCLUDE:??_C@_08MCLONFBO@RMD?5?$CFs?$AN?6?$AA@
 /INCLUDE:??_C@_08MCNOGLF@windings?$AA@
@@ -1095,6 +1097,7 @@
 /INCLUDE:??_C@_09HGNPGMLH@IGZWinBtn?$AA@
 /INCLUDE:??_C@_09HHAPBJBC@Instance?3?$AA@
 /INCLUDE:??_C@_09HHHJMLKL@marraskuu?$AA@
+/INCLUDE:??_C@_09HIEFAHEC@LuaScript?$AA@
 /INCLUDE:??_C@_09HIOHBBIA@?$CFu?5?$CFs?0?5?$CFs?$AA@
 /INCLUDE:??_C@_09HKAEBOOO@AccelRate?$AA@
 /INCLUDE:??_C@_09HKLEOMNK@?f?$JI?$JP?f?$JM?$JP?e?$JL?$JL?$AA@
@@ -1845,6 +1848,7 @@
 /INCLUDE:??_C@_0BE@JPKOGDIE@RoadBridgeExemplars?$AA@
 /INCLUDE:??_C@_0BE@KAKLHBIB@g_incinerator_count?$AA@
 /INCLUDE:??_C@_0BE@KKIOBLFM@g_num_izone_l_tiles?$AA@
+/INCLUDE:??_C@_0BE@KLJNMFIA@NetCommandGenerator?$AA@
 /INCLUDE:??_C@_0BE@KMEKDLPH@Lot_Direction_Arrow?$AA@
 /INCLUDE:??_C@_0BE@KMLNEBNP@l_library_funding_l?$AA@
 /INCLUDE:??_C@_0BE@KNOGEHDH@INVALID_DISPOSITION?$AA@
@@ -2120,6 +2124,3 @@
 /INCLUDE:??_C@_0BG@MMBEFEEA@Delete?5Lot?5Foundation?$AA@
 /INCLUDE:??_C@_0BG@MMKENJDL@ordinance_description?$AA@
 /INCLUDE:??_C@_0BG@MOFEOLNO@No?5such?5texture?3?5?8?$CFs?8?$AA@
-/INCLUDE:??_C@_0BG@MPHPBLDD@Sint64?3?$CFd?3?$HL0x?$CF08x?$CF08x?$AA@
-/INCLUDE:??_C@_0BG@NBHKNKMA@g_city_cs1_population?$AA@
-/INCLUDE:??_C@_0BG@NGKGADBA@l_street_congestion_h?$AA@

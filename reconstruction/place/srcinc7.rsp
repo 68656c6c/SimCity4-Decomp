@@ -1,3 +1,4 @@
+/INCLUDE:?clear@?$_List_base@U?$_List_iterator@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@@_STL@@@_STL@@V?$allocator@U?$_List_iterator@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@@_STL@@@_STL@@@2@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$_List_base@U?$pair@HV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@V?$allocator@U?$pair@HV?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@@2@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$_List_base@UDelayedAddOrRemove@cGZMessageServer2@@V?$allocator@UDelayedAddOrRemove@cGZMessageServer2@@@_STL@@@_STL@@QAEXXZ
 /INCLUDE:?clear@?$_List_base@UE265_004DE9D0@@V?$allocator@UE265_004DE9D0@@@_STL@@@_STL@@QAEXXZ

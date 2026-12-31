@@ -28,6 +28,7 @@
 "/alternatename:??$_Construct@U?$pair@$$CBIU?$pair@II@_STL@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBIU?$pair@II@_STL@@@0@ABU10@@Z=??$_Construct@U?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBIU?$pair@IPAVcGZCOMLibrary@@@_STL@@@0@ABU10@@Z"
 "/alternatename:??$_Construct@U?$pair@II@_STL@@U12@@_STL@@YAXPAU?$pair@II@0@ABU10@@Z=??$_Construct@UHoleRecord@cGZDBSegmentPackedFile@@U12@@_STL@@YAXPAUHoleRecord@cGZDBSegmentPackedFile@@ABU12@@Z"
 "/alternatename:??$_Construct@UE7E4_007E4C40@@U1@@_STL@@YAXPAUE7E4_007E4C40@@ABU1@@Z=?F7CF4C0@@YAXPAUT_7CF4C0_007CF4C0@@PBU1@@Z"
+"/alternatename:??$_Construct@UEntry_007E52A0@@U1@@_STL@@YAXPAUEntry_007E52A0@@ABU1@@Z=?FUN_007cf670@@YAXPAUgm1276_Pr_7CF670@@ABU1@@Z"
 "/alternatename:??$_Construct@UXform_4713@@U1@@_STL@@YAXPAUXform_4713@@ABU1@@Z=?Construct_07D0_004707D0@@YAXPAUXform_07D0_004707D0@@ABU1@@Z"
 "/alternatename:??$_Construct@UcRec1C@@U1@@_STL@@YAXPAUcRec1C@@ABU1@@Z=??$_Construct@USchedulerEntry@@U1@@_STL@@YAXPAUSchedulerEntry@@ABU1@@Z"
 "/alternatename:??$_Construct@Uf151W16_0@@U1@@_STL@@YAXPAUf151W16_0@@ABU1@@Z=??$_Construct@UcGZMessage@@U1@@_STL@@YAXPAUcGZMessage@@ABU1@@Z"
@@ -353,4 +354,3 @@
 "/alternatename:??$__copy@PBV?$map@KGU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@_STL@@PAV12@H@_STL@@YAPAV?$map@KGU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKG@_STL@@@2@@0@PBV10@0PAV10@ABUrandom_access_iterator_tag@0@PAH@Z=?G127_Copy_0064FA10_006C10A0@@YAPAUG127_E_0064FA10_006C10A0@@PAU1@00@Z"
 "/alternatename:??$__copy@PBV?$vector@IV?$allocator@I@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$vector@IV?$allocator@I@_STL@@@0@PBV10@0PAV10@ABUrandom_access_iterator_tag@0@PAH@Z=??$__copy@PAV?$vector@IV?$allocator@I@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$vector@IV?$allocator@I@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z"
 "/alternatename:??$__copy@U?$_Bit_iter@_NPB_N@_STL@@U?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@2@H@_STL@@YA?AU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@0@U?$_Bit_iter@_NPB_N@0@0U10@ABUrandom_access_iterator_tag@0@PAH@Z=??$__copy@U?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@U12@H@_STL@@YA?AU?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z"
-"/alternatename:??$__copy_backward@PAU?$S@$01@@PAU1@H@_STL@@YAPAU?$S@$01@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z=?h6CopyFwd36@@YAPAUh6R36@@PAU1@00@Z"

@@ -1,0 +1,8 @@
+# COMDATs of src/game/cSC4ParticlesEffect/SUB12311122_005B8DC0_MU.cpp placed at their original addresses (tools/check.py)
+S ??_C@_08LPJDKAFL@_terrain?$AA@ .rdata$00AA0F20
+S ??_C@_06LCDDPPCP@_water?$AA@ .rdata$00AA0F2C
+R ??0cS3DVector3@@QAE@XZ
+R __real@3f800000
+R __real@3dcccccd
+R __real@41200000
+R __real@00000000

@@ -40,6 +40,7 @@ public:
 	virtual void GetExceptionReportsDirectory(cIGZString &szPathOut);
 	virtual void GetTestScriptDirectory(cIGZString &szPathOut);
 	virtual void GetAppIniFileName(cIGZString &szPathOut);
+	virtual void GetAppIniFilePath(cIGZString &szPathOut);
 	virtual void GetAppPreferencesFileName(cIGZString &szPathOut);
 	virtual bool GetDebugFunctionalityEnabled(void);
 	virtual void SetDebugFunctionalityEnabled(bool b);
