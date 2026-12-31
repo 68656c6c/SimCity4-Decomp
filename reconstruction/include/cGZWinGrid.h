@@ -34,6 +34,10 @@ public:
 	};
 	struct Row
 	{
+		Row() {}
+		Row(int32_t number) : row(number) {}
+		bool GetCell(int32_t column, Cell **out);
+
 		int32_t row;
 		std::map<int32_t, Cell> cells;
 	};
@@ -58,6 +62,7 @@ public:
 	cRZSparseMatrix();                          // 0x009ABB63
 	~cRZSparseMatrix() { Reset(); }             // in 0x009ABF83
 	bool Reset();                               // 0x009AB9AB, for pointers 0x009AB9C5; our name
+	bool GetMatrixRow(int32_t row, Row **out);
 	bool GetCellPtr(int32_t column, int32_t row, T **out);                 // 0x009A9BD7
 	bool InsertCell(int32_t column, int32_t row, T *value, T *old);        // 0x009AC02F, for pointers 0x009AC157
 	bool RemoveCell(int32_t column, int32_t row, T *old);                  // 0x009AB6B4
@@ -81,6 +86,53 @@ public:
 	bool fixed;
 };
 
+// the lookup of a cell, as in RZSparseMatrix.cpp; the code of ClearCellFormat (0x009AB8FE) and others shows that the compiler saw these bodies
+template <class T> bool cRZSparseMatrix<T>::Row::GetCell(int32_t column, Cell **out)
+{
+	typename std::map<int32_t, Cell>::iterator it = cells.find(column);
+	if (it != cells.end())
+	{
+		*out = &it->second;
+		return true;
+	}
+	return false;
+}
+
+template <class T> bool cRZSparseMatrix<T>::GetMatrixRow(int32_t row, Row **out)
+{
+	typename RowMap::iterator it = rows.find(row);
+	if (it != rows.end())
+	{
+		*out = &it->second;
+		return true;
+	}
+	return false;
+}
+
+template <class T> bool cRZSparseMatrix<T>::GetCellPtr(int32_t column, int32_t row, T **out)
+{
+	Row *found;
+	if (GetMatrixRow(row, &found))
+	{
+		Cell *cell;
+		if (found->GetCell(column, &cell))
+		{
+			if (out)
+				*out = &cell->value;
+			return true;
+		}
+	}
+	return false;
+}
+
+// the pools of fixed-size blocks that cells and formats are allocated from; our names
+struct cGridBlockPool
+{
+	void *Allocate();   // 0x005A6290
+};
+extern cGridBlockPool gGridCellDataPool;     // 0x00B17C0C
+extern cGridBlockPool gGridCellFormatPool;   // 0x00B17BEC
+
 class cIGZWinGrid::CellCoordinates
 {
 public:
@@ -93,6 +145,8 @@ class cIGZWinGrid::CellFormat
 {
 public:
 	CellFormat();   // 0x009A5BF2
+	static void *operator new(size_t) { return gGridCellFormatPool.Allocate(); }   // for a plain CellFormat only: the pool has blocks of one size
+	static void operator delete(void *block);   // 0x009A5C20
 
 	cIGZFont *font;
 	uint32_t colors[6];          // +0x04, text and background: of an enabled cell, a disabled one, a selected one
@@ -118,6 +172,10 @@ public:
 class cIGZWinGrid::CellData
 {
 public:
+	CellData() : type(0), column(0), row(0), value(0), format(0), extraData(0), flags(0) {}
+	static void *operator new(size_t) { return gGridCellDataPool.Allocate(); }
+	static void operator delete(void *block);   // 0x009A5C9F
+
 	int32_t type;
 	int32_t column;
 	int32_t row;
