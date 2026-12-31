@@ -2,7 +2,7 @@
 <title>Structural issues by kind</title>
 <text x='318' y='26' fill='#8b949e' text-anchor='end'>Types declared again instead of shared</text>
 <rect x='330' y='12' width='380.0' height='18' rx='3' fill='#e8963a'/>
-<text x='718.0' y='26' fill='#8b949e' font-weight='600'>30,583 (74%)</text>
+<text x='718.0' y='26' fill='#8b949e' font-weight='600'>30,603 (74%)</text>
 <text x='318' y='54' fill='#8b949e' text-anchor='end'>Memory reached by offset or address</text>
 <rect x='330' y='40' width='44.8' height='18' rx='3' fill='#e8963a'/>
 <text x='382.8' y='54' fill='#8b949e' font-weight='600'>3,604 (9%)</text>
@@ -16,8 +16,8 @@
 <rect x='330' y='124' width='15.8' height='18' rx='3' fill='#e8963a'/>
 <text x='353.8' y='138' fill='#8b949e' font-weight='600'>1,272 (3%)</text>
 <text x='318' y='166' fill='#8b949e' text-anchor='end'>Leftovers of our tools: notes, generated names</text>
-<rect x='330' y='152' width='5.8' height='18' rx='3' fill='#e8963a'/>
-<text x='343.8' y='166' fill='#8b949e' font-weight='600'>463 (1%)</text>
+<rect x='330' y='152' width='5.7' height='18' rx='3' fill='#e8963a'/>
+<text x='343.7' y='166' fill='#8b949e' font-weight='600'>463 (1%)</text>
 <text x='318' y='194' fill='#8b949e' text-anchor='end'>Unused declarations</text>
 <rect x='330' y='180' width='1.0' height='18' rx='3' fill='#e8963a'/>
 <text x='338.2' y='194' fill='#8b949e' font-weight='600'>14 (0%)</text>

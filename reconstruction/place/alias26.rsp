@@ -1,3 +1,5 @@
+"/alternatename:?GetDefaultFontColor@cGZWinGrid@@UAE_NPAII@Z=?GetDefaultFontColor@cGZWinGrid@@UAE_NAAIH@Z"
+"/alternatename:?GetDefaultLibraryDirectory_00451A10@@YAXAAVcRZString@@@Z=?RZGetServiceE0203660String04@@YAXAAVcRZString@@@Z"
 "/alternatename:?GetDemolitionEffects@@YAPAVcISC4DemolitionEffects@@XZ=?F00602680@@YAHXZ"
 "/alternatename:?GetDemolitionUtility@cSC4City@@UBEPAVcISC4Demolition@@XZ=?FUN_007e56f0@@YIIH@Z"
 "/alternatename:?GetDepth@cAutomataGroup_0050CE60@@QAEHXZ=?FUN_0051c4a0@@YIHH@Z"
@@ -780,4 +782,3 @@
 "/alternatename:?GetPropertyIntDef_006FBAB0@@YA_NPAUcISCPropertyHolder_006FBAB0@@IAAH@Z=?GetPropertyValue@cSCPropertyHelp@@SA_NPBVcISCPropertyHolder@@IAAI@Z"
 "/alternatename:?GetPropertyInt_0068D700@@YA_NPAVcISCPropertyHolder@@IPAH@Z=?GetPropertyValue@cSCPropertyHelp@@SA_NPBVcISCPropertyHolder@@IAAH@Z"
 "/alternatename:?GetPropertyInt_006FBAB0@@YA_NPAUcISCPropertyHolder_006FBAB0@@IAAH@Z=?GetPropertyValue@cSCPropertyHelp@@SA_NPBVcISCPropertyHolder@@IAAH@Z"
-"/alternatename:?GetPropertyInt_0077DAB0@@YA_NPAVcISCPropertyHolder_0077DAB0@@IPAH@Z=?GetPropertyValue@cSCPropertyHelp@@SA_NPBVcISCPropertyHolder@@IAAH@Z"

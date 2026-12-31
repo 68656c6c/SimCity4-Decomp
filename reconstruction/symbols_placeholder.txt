@@ -5221,3 +5221,10 @@
 00000000 D ?Release@cSC4GenericDialogWinProc@@UAEIXZ
 00000000 D ?AddRef@cSC4GenericDialogWinProc@@UAEIXZ
 00000000 D ?QueryInterface@cSC4GenericDialogWinProc@@UAE_NIPAPAX@Z
+00000000 D ?FreeSharedObject_00806FA0@@YAXPAXI@Z
+00000000 D ?allocate@?$tPoolAllocator_00806FA0@D@@QAEPADI@Z
+00000000 D ?allocate@?$tPoolAllocator_00806FA0@G@@QAEPAGI@Z
+00000000 D ?allocate@?$tPoolAllocator_00806FA0@UsPrimitive_00806FA0@@@@QAEPAUsPrimitive_00806FA0@@I@Z
+00000000 D ?deallocate@?$tPoolAllocator_00806FA0@D@@QAEXPADI@Z
+00000000 D ?deallocate@?$tPoolAllocator_00806FA0@G@@QAEXPAGI@Z
+00000000 D ?deallocate@?$tPoolAllocator_00806FA0@UsPrimitive_00806FA0@@@@QAEXPAUsPrimitive_00806FA0@@I@Z

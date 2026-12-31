@@ -5539,3 +5539,4 @@ date	function	new	original	grade
 2026-12-31	004C3750	QueryDebugOutput	QueryDebugOutput	certain
 2026-12-31	004C6A60	WriteConnectionInfo	WriteConnectionInfo	likely
 2026-12-31	004D12A0	cSC4ViewInputControlQuery::WriteDetailedDebugInfo	cSC4ViewInputControlQuery::WriteDetailedDebugInfo	likely
+2026-12-31	006A3ED0	cSC4DemandSimulator::EvaluateConnectionUtilization	cSC4DemandSimulator::EvaluateConnectionUtilization	certain

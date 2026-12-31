@@ -1,3 +1,8 @@
+"/alternatename:?Update_007A49B0@cSC4WinMapView_007A49B0@@AAEXXZ=_sub_007A2F60"
+"/alternatename:?Update_007A54D0@cSC4WinMapView_007A54D0@@QAEXXZ=_sub_007A2F60"
+"/alternatename:?Update_007BF670@TB843_007BF670@@QAEXM@Z=?Update@C_7BED10_007BED10@@QAEXM@Z"
+"/alternatename:?Update_007D20E0@cHelper_007D20E0@@QAEXPAUIOcc_007D20E0@@MPBD@Z=?ShowEffect@cOccupantEffects_007D1E40@@QAEXIMPBD@Z"
+"/alternatename:?Update_007D6540@cSC4LightingManager_007D6540@@QAEXHH@Z=?Update@cSC4LightingManager_007DB840@@QAEXHH@Z"
 "/alternatename:?Update_00889E00@cPrimitiveManager_00889E00@nSGLDX7@@QAEJXZ=?Update@cPrimitiveManager_00889BF0@nSGLDX7@@QAEJXZ"
 "/alternatename:?Upload@cTexTable@@QAE_NIHHHHHHHPBXH@Z=?Upload@cTexTable_008DF550@@QAE_NIHHHHHHHPBXH@Z"
 "/alternatename:?Upload_008DF870@cTexTable_008DF870@@QAE_NIHHHHHHHPBXH@Z=?Upload@cTexTable_008DF550@@QAE_NIHHHHHHHPBXH@Z"
@@ -556,4 +561,3 @@
 "/alternatename:?_M_erase@?$_Rb_tree@HU?$pair@$$CBHM@_STL@@U?$_Select1st@U?$pair@$$CBHM@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHM@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHM@_STL@@@2@@Z=?Erase_007439D0@RbTree_007439D0_006BD9F0@@QAEXPAURbNode_007439D0_006BD9F0@@@Z"
 "/alternatename:?_M_erase@?$_Rb_tree@HU?$pair@$$CBHPAVAuraMap_0068DEC0@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVAuraMap_0068DEC0@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVAuraMap_0068DEC0@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHPAVAuraMap_0068DEC0@@@_STL@@@2@@Z=?Erase_0068C140@RbTree_0068C140_007E6030@@QAEXPAURbNode_0068C140_007E6030@@@Z"
 "/alternatename:?_M_erase@?$_Rb_tree@HU?$pair@$$CBHPAVcSC4Vehicle_0076FDB0@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAVcSC4Vehicle_0076FDB0@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAVcSC4Vehicle_0076FDB0@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHPAVcSC4Vehicle_0076FDB0@@@_STL@@@2@@Z=?Erase_0076E9B0@RbTree_0076E9B0_006BD9F0@@QAEXPAURbNode_0076E9B0_006BD9F0@@@Z"
-"/alternatename:?_M_erase@?$_Rb_tree@HU?$pair@$$CBHUtValue_005D3250@@@_STL@@U?$_Select1st@U?$pair@$$CBHUtValue_005D3250@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUtValue_005D3250@@@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHUtValue_005D3250@@@_STL@@@2@@Z=?F@O5D2@@QAEXPAUT5D2@@@Z"

@@ -1,3 +1,6 @@
+"/alternatename:?Rd_005da070@@YAXPAUSt@@PAX@Z=?G77_Rd3_005DA070@@YAPAUG77_S_005DA070@@PAU1@PAI@Z"
+"/alternatename:?Rd_005da1c0@@YAXPAUSt@@PAX@Z=?G154_Rd_005DA1C0@@YAPAUG154_S_005DA1C0@@PAU1@PAVcRZTimer@@@Z"
+"/alternatename:?Rd_009192A9@G291X_004DF680@@QAEDPAXPAH@Z=?ReadWithCount@cRZFile@@UAE_NPAXAAI@Z"
 "/alternatename:?Read2_0052FAE0@G85_00504C10@@QAE_NPAUG85S_00504C10@@@Z=?Read@D131_0052FAE0@@QAE_NPAUS131_0052FAE0@@@Z"
 "/alternatename:?Read2_0065E510@G106P_00648840@@QAE_NPAUG106S_00648840@@@Z=?Read@UOcc_0065E510@@QAE_NPAUStream_006574A0@@@Z"
 "/alternatename:?Read5BE240_005BE2A0@@YAXPAUIS5BE_005BE2A0@@PAX@Z=?F005BE240_005BE240@@YAPAUS@@PAU1@AAUV_005BE240@@@Z"
@@ -926,6 +929,3 @@
 "/alternatename:?Release@cRZMutex@@UAEIXZ=?Release@cRZThreadSignal@@UAEIXZ"
 "/alternatename:?Release@cRZOFStream_0092CE7B@@UAEIXZ=?Release@cRZOStream@@UAEIXZ"
 "/alternatename:?Release@cRZPoolAllocator@@UAEIXZ=?Release@cClipData78@@UAEIXZ"
-"/alternatename:?Release@cRZPoolService@@UAEIXZ=?Release@cGZMessageServer2@@UAEIXZ"
-"/alternatename:?Release@cRZPoolService@@W3AEIXZ=?Release@cRZSchedulerService@@W3AEIXZ"
-"/alternatename:?Release@cRZPoolService@@W7AEIXZ=?Release@cRZSchedulerService@@W7AEIXZ"

@@ -1,3 +1,5 @@
+"/alternatename:?IsPopupAllowed_00763450@@YA_NXZ=?SC4GetPopupModalDialogsSafe_005F9000@@YA_NXZ"
+"/alternatename:?IsPresent_00974E7A@cGZPersistResourceKeyList_00974E7A@@UAE_NABUcGZPersistResourceKey@@@Z=?IsPresent@cGZPersistResourceKeyList@@UAE_NABUcGZPersistResourceKey@@@Z"
 "/alternatename:?IsPropertyHolderIncluded_005DCAD0@cSC4FlagOccupantFilter_005DCAD0@@UAE_NPAVcISCPropertyHolder_005DCAD0@@@Z=?IsPropertyHolderIncluded@G117J_005E96E0_005E96E0@@QAE_NPAUG117J_H_005E96E0@@@Z"
 "/alternatename:?IsProtectionGridCellZoned_006F6A70@cSC4ProtectionSimulator_006F6A70@@AAE_NHHPAV?$vector@V?$vector@EV?$allocator@E@_STL@@@_STL@@V?$allocator@V?$vector@EV?$allocator@E@_STL@@@_STL@@@2@@_STL@@@Z=?F006F6180@G170N_P_006F6180@@QAE_NHHPAUG170N_Grid_006F6180@@@Z"
 "/alternatename:?IsPtD@Obj@@QAE_NHH@Z=?IsPointInWindowWindowCoordinates@cGZWin@@UAE_NHH@Z"
@@ -900,6 +902,3 @@
 "/alternatename:?Method9ACD43_009ADE44@cGZWinGrid_009ADE44@@QAEXHHH@Z=?SetSizeCachedActualForColumn@cGZWinGrid@@QAEXHHH@Z"
 "/alternatename:?Method9AD6FA@cGZWinGrid@@QAEHHHPAUcGridCellEntry@@@Z=?CalculateCellHeight@cGZWinGrid@@QAEHHHPAVCellData@cIGZWinGrid@@@Z"
 "/alternatename:?Method9ADE44_009AECB7@Grid_009AECB7@@QAEXHHHH@Z=?MakeRoom@cGZWinGrid_009ADE44@@QAE_NHHHH@Z"
-"/alternatename:?Method9AE282@cGZWinGrid@@QAE_NHHH@Z=?MakeRoomForRow@cGZWinGrid@@QAE_NHHH@Z"
-"/alternatename:?Method9AE2EF@cGZWinGrid@@QAE_NHHH@Z=?MakeRoomForColumn@cGZWinGrid@@QAE_NHHH@Z"
-"/alternatename:?Method9BF98B_009C04FE@cGZWinTextEdit_009C04FE@@QAEXXZ=?RecalculateAll@cGZWinTextEdit@@QAEXXZ"

@@ -1,3 +1,5 @@
+"/alternatename:?ParseHeader@HTTPMessage_0081B7A0@@QAEHABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z=?ParseHeader@HTTPMessage_0081ACF0@@QAEHABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z"
+"/alternatename:?ParseHeader@cMp3Decoder@@QAEHI@Z=?ProcessHeader@cMpegBase_00A667FE@@QAEHK@Z"
 "/alternatename:?ParseHeaders@cHTTPRequest@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z=?ParseHeader@HTTPMessage_0081ACF0@@QAEHABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z"
 "/alternatename:?ParseHeightRange_00597140@@YA?AUcS3DVector2@@PBV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@PBV?$vector@KV?$allocator@K@_STL@@@3@@Z=?ParseRange_005965B0@@YA?AUcS3DVector2@@ABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@ABV?$vector@IV?$allocator@I@_STL@@@3@@Z"
 "/alternatename:?ParseHex_005A0D40_005A0D40@@YAIABVcRZString@@@Z=?ParseUint_0067BC70@@YAKPAUtToken_0067BC70@@@Z"
@@ -839,6 +841,3 @@
 "/alternatename:?QueryInterface@cIGZMessageTargetS_00429890@@UAE_NIPAPAX@Z=?m00424B00@?$gthkD10@$0A@@@WBA@AEXXZ"
 "/alternatename:?QueryInterface@cIGZSerializableS_00429890@@UAE_NIPAPAX@Z=?m00424B00@?$gthkDC@$0A@@@WM@AEXXZ"
 "/alternatename:?QueryInterface@cIGZSerializable_005EA280@@UAE_NKPAPAX@Z=?m005E95D0@?$gthkD4@$0A@@@W3AEXXZ"
-"/alternatename:?QueryInterface@cIGZSerializable_005EB970@@UAE_NKPAPAX@Z=?m005E95D0@?$gthkD4@$0A@@@W3AEXXZ"
-"/alternatename:?QueryInterface@cIGZUnknown@@UAE_NIPAPAX@Z=?QueryInterface@cRZString@@UAE_NIPAPAX@Z"
-"/alternatename:?QueryInterface@cIGZUnknown_005140A0_005140A0@@UAE_NIPAPAX@Z=?m00505D80@?$gthkD38@$0A@@@WDI@AEXXZ"

@@ -66,6 +66,19 @@ Constants were added for diagnosis only; none of these forms is one to keep.
 - Why the constants of the loop itself count in some functions only.
 - Whether 00468410 and 00781C90 have the same cause as 00726BF0.
 
+## 6. A single `mov` in the wrong place: windows of 32
+
+Another kind of residue with a similar cause. Seen in one function (004FE050) over about 20 texts, not measured on generated code.
+
+An integer instruction that is free to move goes up to the start of a window of 32 of cl's own instructions, counted from the start of the block. One more
+internal instruction in front of it moves it by one place.
+
+- Each of these adds one: `2.0f * (a * b)` for `a * b * 2.0f`, `(float)sin(x)` for `sinf(x)`, `(float)cos(x)` for `cosf(x)`.
+- These add none: an `angle * -0.5f` turned round, an enumerator for a constant, accessors, a helper for two statements.
+- Use: count by how many places the `mov` is off, and choose spellings in front of it that add as many. Take the same number off behind it, so that the
+  later windows of the block stay where they were (the sum is 0 modulo 32).
+- Such a spelling is known only from the bytes. Mark it `codegen-only` in the source.
+
 ## Method
 
 1. Compare the `tvN` numbers of the listing for two texts that you believe to be equal. A form that moves them by a block of 32 is a real test; one

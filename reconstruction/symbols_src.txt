@@ -39448,8 +39448,6 @@
 00000000 X ?CalcShadowProjection@cSC4LightingManager@@UAE_NIPBUcS3DVector3@@PBUcS3DVector2@@ABUcS3DTransform@@PAM@Z  # src/game/cSC4LightingManager/SUB12311122_007D8C80_MU.cpp
 00000000 X ?InsertOverflow@EntryVector_007E52A0@@QAEXPAUEntry_007E52A0@@ABU2@ABU__false_type@_STL@@I_N@Z  # src/game/std/SUB12311122_007E52A0_MU.cpp
 00000000 X ?BuildDrawFrustumDataFromViewportRect@SC4ViewUtilities@@QAEXABUcPoint@@0@Z  # src/game/SC4ViewUtilities/SUB12311122_007F9F50_MU.cpp
-00000000 X ??0?$vector@UsRegistrationPoint_00806FA0@@V?$allocator@UsRegistrationPoint_00806FA0@@@_STL@@@_STL@@QAE@ABV01@@Z  # src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
-00000000 X ??0sMaterialDescription_00806FA0@@QAE@XZ  # src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
 00000000 X ?QueryInterface@cGZDrawContextAsBuffer@@UAE_NIPAPAX@Z  # src/game/cGZDrawContextAsBuffer/SUB12311122_0082AEA0_MU.cpp
 00000000 X ?FUN_00836af0@@YAXPBUSpan@@HUcGZBufferSurfaceDesc@@1@Z  # src/game/_unsorted/SUB12311122_00836AF0_MU.cpp
 00000000 X ?FUN_0084B6C0@@YAXPBUSpan@@HUcGZBufferSurfaceDesc@@1UcSpanImageInfo@@@Z  # src/game/_unsorted/SUB12311122_0084B6C0_MU.cpp
@@ -39949,3 +39947,17 @@
 00000000 X ?QueryDebugOutput@@YAXPBDZZ  # src/game/cSC4ViewInputControlQuery/GM1239_004C4C90_M.cpp
 00000000 X ?WriteDetailedDebugInfo@cSC4ViewInputControlQuery@@SAXHH@Z  # src/game/cSC4ViewInputControlQuery/GM1239_004C4C90_M.cpp
 00000000 X ?RenderBitmap@@YAXPAUScanConverter@@HEP6APAXPAXJ@Z1HPAEH@Z  # src/o1/_unsorted/SUB12311636_008AAB3E_MU.cpp
+00000000 X ?EvaluateConnectionUtilization@cSC4DemandSimulator@@QAEXXZ  # src/game/cSC4DemandSimulator/SUB12311647_006A3ED0_MU.cpp
+00000000 X __real@3fb8aa3b  # src/game/cSC4DemandSimulator/SUB12311647_006A3ED0_MU.cpp
+00000000 X ?UpdateOrientation@cSC4Airplane@@QAEXPBUcS3DVector3@@PAU2@PBUtFlightControls@@PAUcS3DTransform@@M@Z  # src/game/cSC4Airplane/SUB12311647_004FE050_MU.cpp
+00000000 X ??0?$vector@UsRegistrationPoint_00806FA0@@V?$allocator@UsRegistrationPoint_00806FA0@@@_STL@@@_STL@@QAE@ABV01@@Z  # src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
+00000000 X ??0sMaterialDescription_00806FA0@@QAE@XZ  # src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
+00000000 X ??_C@_04BCAEOPJE@INDX?$AA@  # src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
+00000000 X ??_C@_04BIKKPKFH@REGP?$AA@  # src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
+00000000 X ??_C@_04BNBJNBBC@ANIM?$AA@  # src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
+00000000 X ??_C@_04CHHNJBEM@3DMD?$AA@  # src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
+00000000 X ??_C@_04EADFCDLJ@MATS?$AA@  # src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
+00000000 X ??_C@_04FKFGIHAH@PRIM?$AA@  # src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
+00000000 X ??_C@_04JDKLPIAI@VERT?$AA@  # src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
+00000000 X ??_C@_04KBLHJHKJ@PROP?$AA@  # src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
+00000000 X ?SerialRead@cS3DResModelFactory_00806FA0@@QAE_NPAVcIGZPersistResource@@PAVcIGZPersistDBSerialRecord@@@Z  # src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp

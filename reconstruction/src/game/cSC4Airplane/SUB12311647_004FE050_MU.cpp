@@ -1,6 +1,7 @@
 // cSC4Airplane::UpdateOrientation: turns the controls into pitch, roll and heading angles and builds the rotation of the transform
 // from them; returns the new forward direction. Pitch and roll move no faster than their maximum rates; the heading turns by the
 // yaw rate without a limit. While flightState <= 1 the roll is set to 0 at once and the heading turns twice as fast.
+// The name of the function is graded "estimated" (64-bit Mac pair of a plain function), so it is probable and not certain.
 #include <math.h>
 #pragma intrinsic(sin, cos, sqrt)
 extern const float DAT_00b098f4;    // 1.0f
@@ -29,19 +30,21 @@ struct cS3DMatrix3
 {
 	cS3DVector3 rows[3];
 	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v[0]; rows[1][i] = v[1]; rows[2][i] = v[2]; }
+	// codegen-only: the place of the factor 2.0f, in front in four products and behind in five; known only from the bytes. It sets the place
+	// of mov dl, 4 (0x004FE275) and of the moves at the end of the function: cl moves those up in windows of 32 of its own instructions.
 	__forceinline void SetRotation(const cS3DVector3 &q, float w)
 	{
-		float yy = q.y * q.y * 2.0f;
-		float xx = q.x * q.x * 2.0f;
-		float zz = q.z * q.z * 2.0f;
+		float yy = 2.0f * (q.y * q.y);
+		float xx = 2.0f * (q.x * q.x);
+		float zz = 2.0f * (q.z * q.z);
 		rows[2][2] = 1.0f - xx - yy;
 		rows[1][1] = 1.0f - xx - zz;
 		rows[0][0] = 1.0f - yy - zz;
-		float xz = 2.0f * (q.z * q.x);
-		float xy = 2.0f * (q.y * q.x);
-		float xw = 2.0f * (q.x * w);
-		float yz = 2.0f * (q.z * q.y);
-		float yw = 2.0f * (q.y * w);
+		float xz = q.z * q.x * 2.0f;
+		float xy = q.y * q.x * 2.0f;
+		float xw = q.x * w * 2.0f;
+		float yz = q.z * q.y * 2.0f;
+		float yw = q.y * w * 2.0f;
 		float zw = 2.0f * (q.z * w);
 		rows[0][1] = xy + zw;
 		rows[0][2] = xz - yw;
@@ -56,10 +59,10 @@ struct cS3DMatrix3
 		cS3DVector3 q = Normalized(axis);
 		// codegen-only: the sine assigned inside the first product, and half reused for the cosine; known only from the bytes
 		float sine;
-		q.x = q.x * (sine = sinf(half));
-		q.y = q.y * sine;
-		q.z = q.z * sine;
-		half = cosf(half);
+		q.x = q.x * (sine = (float)sin(half));
+		q.y *= sine;
+		q.z *= sine;
+		half = (float)cos(half);
 		SetRotation(q, half);
 	}
 };
@@ -71,12 +74,14 @@ inline cS3DVector3 operator*(const cS3DMatrix3 &a, const cS3DVector3 &v)
 }
 struct cS3DTransform
 {
+	enum { kTranslated = 1, kScaled = 2, kRotated = 4 };   // the bits of changeFlags
+
 	unsigned char changeCount;
 	unsigned char changeFlags;       // 1 moved, 2 scaled, 4 rotated
 	cS3DMatrix3 rotation;            // +0x04
 	cS3DVector3 position;            // +0x28
 	float scale;                     // +0x34
-	__forceinline void SetRotation(const cS3DVector3 &axis, float angle) { rotation.SetAxisAngle(axis, angle); changeFlags |= 4; ++changeCount; }
+	__forceinline void SetRotation(const cS3DVector3 &axis, float angle) { rotation.SetAxisAngle(axis, angle); changeFlags |= kRotated; ++changeCount; }
 	__forceinline void SetDirection(const cS3DVector3 &direction, const cS3DVector3 &up)
 	{
 		cS3DVector3 forward(direction);
@@ -88,7 +93,7 @@ struct cS3DTransform
 		rotation.SetColumn(0, right);
 		rotation.SetColumn(1, newUp);
 		rotation.SetColumn(2, forward);
-		changeFlags |= 4;
+		changeFlags |= kRotated;
 		++changeCount;
 	}
 };
@@ -141,5 +146,3 @@ void cSC4Airplane::UpdateOrientation(const cS3DVector3 *velocity, cS3DVector3 *d
 	*direction = forward;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 004FE050

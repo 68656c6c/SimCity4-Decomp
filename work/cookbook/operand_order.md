@@ -66,6 +66,12 @@ Also open: in small functions with a 4 x 4 inverse and product (as in 00757650 a
 passed by reference, also when it does not begin at offset 0 of its struct. No natural form with a reference was found in which row 0 ranks
 first, as it does in 00757650.
 
+## 5. Flat sums of integers
+
+Seen in two functions, 006A3ED0 and 005EA610, not measured on generated code: the order of a flat integer sum can turn with an unrelated expression
+elsewhere in the function that gives the same code. In 006A3ED0 `(float)log((double)x)` for `logf(x)`, a few lines behind the sum, puts its three
+terms right; three orders of the sum in the text gave the same code.
+
 ## Method
 
 1. Make sure that it is operand order at all. An address loaded before or after an `add` (005372F0), or one `mov` at another place (00468410,

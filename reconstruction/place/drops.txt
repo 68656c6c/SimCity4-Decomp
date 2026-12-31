@@ -13478,6 +13478,7 @@ $L8431
 ??_C@_04BAJDEDPD@Root?$AA@
 ??_C@_04BAKLKFHD@C?$CD?$CD?$CD?$AA@
 ??_C@_04BBBDNBOK@dead?$AA@
+??_C@_04BCAEOPJE@INDX?$AA@
 ??_C@_04BDLIKKMN@__gc?$AA@
 ??_C@_04BDNNNDAF@nups?$AA@
 ??_C@_04BFAHMMK@?$CFlld?$AA@
@@ -13485,6 +13486,7 @@ $L8431
 ??_C@_04BFLOPACL@4?l?$JL?$JE?$AA@
 ??_C@_04BGHLKODH@2?f?$JM?$II?$AA@
 ??_C@_04BHIIPFEC@base?$AA@
+??_C@_04BIKKPKFH@REGP?$AA@
 ??_C@_04BILJKGCK@yuml?$AA@
 ??_C@_04BINJNOJD@HEAD?$AA@
 ??_C@_04BJJEOANI@kill?$AA@
@@ -13493,6 +13495,7 @@ $L8431
 ??_C@_04BKGOMBLK@__lt?$AA@
 ??_C@_04BKJOMPG@?$DN?$FLC?$FN?$AA@
 ??_C@_04BMIIGECP@Uuml?$AA@
+??_C@_04BNBJNBBC@ANIM?$AA@
 ??_C@_04BPGDLNPD@Iran?$AA@
 ??_C@_04BPGEPMEM@CODE?$AA@
 ??_C@_04CAGLFDOE@?$CFd?0?5?$AA@
@@ -13505,6 +13508,7 @@ $L8431
 ??_C@_04CGCJAAOA@CITE?$AA@
 ??_C@_04CGFJFPFD@none?$AA@
 ??_C@_04CGLAFBGF@Link?$AA@
+??_C@_04CHHNJBEM@3DMD?$AA@
 ??_C@_04CJGEDOF@next?$AA@
 ??_C@_04CKFJHKAP@find?$AA@
 ??_C@_04CKICAEFL@?$CF2ld?$AA@
@@ -13542,6 +13546,7 @@ $L8431
 ??_C@_04DMJJIPAH@icon?$AA@
 ??_C@_04DNCNJDPH@?5?7?6?$AN?$AA@
 ??_C@_04DPOGEILF@?$CF6d?5?$AA@
+??_C@_04EADFCDLJ@MATS?$AA@
 ??_C@_04EAMIABGE@juni?$AA@
 ??_C@_04EAPMNACM@idle?$AA@
 ??_C@_04EBFKILHN@dice?$AA@
@@ -13585,6 +13590,7 @@ $L8431
 ??_C@_04FIHNOPOL@asin?$AA@
 ??_C@_04FJHHDOBP@?$CFs?$DN?$DL?$AA@
 ??_C@_04FJHINJAO@tanh?$AA@
+??_C@_04FKFGIHAH@PRIM?$AA@
 ??_C@_04FMBJNPFB@flat?$AA@
 ??_C@_04FMEGDJGD@Date?$AA@
 ??_C@_04FMMLLGJG@8?f?$JM?$II?$AA@
@@ -13670,6 +13676,7 @@ $L8431
 ??_C@_04JBNCKMPM@Esc?4?$AA@
 ??_C@_04JCAPCJAP@?4tga?$AA@
 ??_C@_04JCMBDHCH@SPAN?$AA@
+??_C@_04JDKLPIAI@VERT?$AA@
 ??_C@_04JEAENMLI@ftp?4?$AA@
 ??_C@_04JEBEBIIO@ring?$AA@
 ??_C@_04JEPFEBGO@sept?$AA@
@@ -13689,6 +13696,7 @@ $L8431
 ??_C@_04JNIHBGGH@date?$AA@
 ??_C@_04JNPFOIOP@bank?$AA@
 ??_C@_04JPPACPLE@ordf?$AA@
+??_C@_04KBLHJHKJ@PROP?$AA@
 ??_C@_04KCHJIPFN@AREA?$AA@
 ??_C@_04KCMJEPHB@?0?5?$CFd?$AA@
 ??_C@_04KCNEHMIH@LEFT?$AA@
@@ -28212,9 +28220,13 @@ $L8431
 ?DAT_00b098f4_004FFD80@@3MB
 ?DAT_00b098f4_00501C30@@3MB
 ?DAT_00b098f4_00503030@@3MB
+?DAT_00b098f8@@3UcS3DVector3@@B
+?DAT_00b09904@@3UcS3DVector3@@B
 ?DAT_00b09904_004FD420@@3UcS3DVector3_004FD420@@B
 ?DAT_00b09904_005017C0@@3PADA
 ?DAT_00b09904_00501C30@@3VcS3DVector3@@B
+?DAT_00b09910@@3UcS3DVector3@@B
+?DAT_00b0991c@@3UcS3DVector3@@B
 ?DAT_00b09928@@3MB
 ?DAT_00b09930@@3MB
 ?DAT_00b09934@@3HA
@@ -36552,6 +36564,7 @@ $L8431
 ?EvaluateAuraProperty_004CB880@@YA_NHHDPAVcISCPropertyHolder@@I@Z
 ?EvaluateClearance@cSC4Airplane_004FD790@@QAEMPAUcS3DVector3@@0@Z
 ?EvaluateClearance_00502520@cSC4Airplane_00502520@@QAEMABUcS3DVector3@@0@Z
+?EvaluateConnectionUtilization@cSC4DemandSimulator@@QAEXXZ
 ?EvaluateOccupantAura_004CB880@@YA_NHHDPAVcISC4Occupant@@@Z
 ?EvaluateProposal_00708C00@cSC4TractDeveloper_00708C00@@QAEHPAVcISC4LotConfiguration@@PAUtProposal_00708C00@@H@Z
 ?EvaluateWire_0064D510@@YAXABUcS3DVector3@@000PAU1@H@Z
@@ -69110,6 +69123,7 @@ $L8431
 ?SerialRead@cGZPersistStringResourceFactory@@MAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z
 ?SerialRead@cRZWinKeyAcceleratorRes_00984587@@UAE_NPAVcSerialStream_00984587@@@Z
 ?SerialRead@cS3DFSHTextureFactory_00800860@@UAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord_00800860@@@Z
+?SerialRead@cS3DResModelFactory_00806FA0@@QAE_NPAVcIGZPersistResource@@PAVcIGZPersistDBSerialRecord@@@Z
 ?SerialRead@cSC4PathInfoFactory@@QAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z
 ?SerialRead@cSCResExemplarCohortFactory_0067DFD0@@QAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z
 ?SerialRead@cSCResExemplarFactory_0067DFD0@@QAE_NAAVcIGZPersistResource@@AAVcIGZPersistDBSerialRecord@@@Z
@@ -75719,6 +75733,7 @@ $L8431
 ?UpdateOnZoneChange@G33D@@QAEXHHHHH@Z
 ?UpdateOnZoneChange@cSC4PowerLineTool_006522F0@@UAEXU?$SC4Rect@H@@I@Z
 ?UpdateOrientation@cSC4Airplane@@QAEXPBUcS3DVector3@@PAU2@PBUcFlightControls@@PAUcS3DTransform@@M@Z
+?UpdateOrientation@cSC4Airplane@@QAEXPBUcS3DVector3@@PAU2@PBUtFlightControls@@PAUcS3DTransform@@M@Z
 ?UpdateOverlayManager@cSC4TextDecalOccupant@@QAEXXZ
 ?UpdateParticlePhysics@cSC4GeometrySourcedParticlesEffect_005A6520@@QAE_NPAUcSC4EffectsParticle_005A6520@@M@Z
 ?UpdateParticlePhysics@cSC4ParticlesEffect_005A6520@@QAE_NPAUcSC4EffectsParticle_005A6520@@M@Z
@@ -100920,6 +100935,7 @@ __real@3fa999999999999a
 __real@3fa99999a0000000
 __real@3fb0000000000000
 __real@3fb5555555555555
+__real@3fb8aa3b
 __real@3fb999999999999a
 __real@3fb99999a0000000
 __real@3fc00000

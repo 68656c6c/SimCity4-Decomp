@@ -1,0 +1,16 @@
+# COMDATs of src/game/cSC4DemandSimulator/SUB12311647_006A3ED0_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3fb8aa3b .rdata$00AB0E80
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_erase@?$_Rb_tree@PAVcISC4RegionalCity@@PAV1@U?$_Identity@PAVcISC4RegionalCity@@@_STL@@U?$less@PAVcISC4RegionalCity@@@3@V?$allocator@PAVcISC4RegionalCity@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@PAVcISC4RegionalCity@@@2@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?allocate@?$cGZAllocatorServiceSTLAllocator@U?$_List_node@V?$cRZAutoRefCount@VcISC4RegionalCity@@@@@_STL@@@@QAEPAU?$_List_node@V?$cRZAutoRefCount@VcISC4RegionalCity@@@@@_STL@@IPBX@Z
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@V?$cGZAllocatorServiceSTLAllocator@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4RegionalCity@@@@V?$cGZAllocatorServiceSTLAllocator@V?$cRZAutoRefCount@VcISC4RegionalCity@@@@@@@_STL@@QAEXXZ
+R ?insert_unique@?$_Rb_tree@PAVcISC4RegionalCity@@PAV1@U?$_Identity@PAVcISC4RegionalCity@@@_STL@@U?$less@PAVcISC4RegionalCity@@@3@V?$allocator@PAVcISC4RegionalCity@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAVcISC4RegionalCity@@U?$_Nonconst_traits@PAVcISC4RegionalCity@@@_STL@@@_STL@@_N@2@ABQAVcISC4RegionalCity@@@Z
+R ??1?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@V?$cGZAllocatorServiceSTLAllocator@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@@@@_STL@@QAE@XZ
+R ??1?$_List_base@V?$cRZAutoRefCount@VcISC4RegionalCity@@@@V?$cGZAllocatorServiceSTLAllocator@V?$cRZAutoRefCount@VcISC4RegionalCity@@@@@@@_STL@@QAE@XZ
+R ??A?$map@KPAVcISC4Demand@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKPAVcISC4Demand@@@_STL@@@3@@_STL@@QAEAAPAVcISC4Demand@@ABK@Z
+R __real@4f800000

@@ -1,3 +1,4 @@
+"/alternatename:?GetPropertyInt_0077DAB0@@YA_NPAVcISCPropertyHolder_0077DAB0@@IPAH@Z=?GetPropertyValue@cSCPropertyHelp@@SA_NPBVcISCPropertyHolder@@IAAH@Z"
 "/alternatename:?GetPropertyInts_0068D700@@YA_NPAVcISCPropertyHolder@@IAAV?$vector@HV?$allocator@H@_STL@@@_STL@@@Z=?GetPropertyValue@cSCPropertyHelp@@SA_NPBVcISCPropertyHolder@@IAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z"
 "/alternatename:?GetPropertyLocaleString_007EFF40_007EFF40@@YA_NAAVcRZString@@PAVcISCPropertyHolder@@IPAVcSCStringDetokenizer_007EFF40_007EFF40@@@Z=?G88F_00603220@@YA_NHHHH@Z"
 "/alternatename:?GetPropertyNameString_00684C90@@YAXIAAVcRZString@@@Z=?G78F_0066E3E0@@YAXHPAUG78S_0066E3E0@@@Z"
@@ -826,7 +827,3 @@
 "/alternatename:?H8130@G155_004F9750@@QAEXH@Z=?Pause@S_8130_004F8130@@QAE_N_N@Z"
 "/alternatename:?H8AB4CE@@YAXXZ=_Raise1101"
 "/alternatename:?H8ABCC2@@YAXXZ=_Set_YAxis"
-"/alternatename:?H8ABCF5@@YAXXZ=_Set_XAxis"
-"/alternatename:?H8ABD28@@YAXXZ=_Ins_SVTCA"
-"/alternatename:?H8ABD77@@YAXXZ=_Ins_SFVTCA"
-"/alternatename:?H8ABDB2@@YAXXZ=_Ins_SPVTL"

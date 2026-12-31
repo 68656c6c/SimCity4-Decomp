@@ -11,5 +11,5 @@ that they are modified. They repeat how the game's STLport was set up, as its co
 - `type_traits.h`: `char *` ranges are copied char by char, not with `memmove`, as in the string range constructor at 0x00408420.
   `const char *` ranges (0x00407FA0) and other types keep `memmove`.
 
-Known limits: 00806FA0 and 009434B7 matched only with the former set-up and are open again (#102). A few sources keep a line of
+Known limits: 009434B7 matched only with the former set-up and is open again (#102). A few sources keep a line of
 their own with a comment, for example `_OKToMemCpy` for another type.

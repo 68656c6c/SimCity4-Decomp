@@ -1,3 +1,6 @@
+"/alternatename:?Release@cRZPoolService@@UAEIXZ=?Release@cGZMessageServer2@@UAEIXZ"
+"/alternatename:?Release@cRZPoolService@@W3AEIXZ=?Release@cRZSchedulerService@@W3AEIXZ"
+"/alternatename:?Release@cRZPoolService@@W7AEIXZ=?Release@cRZSchedulerService@@W7AEIXZ"
 "/alternatename:?Release@cRZRefCount@@UAEIXZ$D=?Release@cRZRefCount@@UAEIXZ"
 "/alternatename:?Release@cRZRefCount@nSGLGL@@UAEIXZ=?Release@cRZRefCount@@UAEIXZ"
 "/alternatename:?Release@cRZRefCount_645D50_00645D50@@UAEIXZ=?m008DC550@?$tkDC@$0A@@@WM@AEXXZ"
@@ -916,5 +919,3 @@
 "/alternatename:?SC4GetPopupModalDialogsEnabled_0048C6D0@@YA_NXZ=?F005F9090@@YA_NXZ"
 "/alternatename:?SC4GetPopupModalDialogsEnabled_007F6200@@YA_NXZ=?F005F9090@@YA_NXZ"
 "/alternatename:?SC4GetPopupModalDialogsSafe_007F6200@@YA_NXZ=?SC4GetPopupModalDialogsSafe_005F9000@@YA_NXZ"
-"/alternatename:?SC4GetResourceAsFile_006436D0@@YA_NPBUResKey_6436_006436D0@@PAPAUFile_6436_006436D0@@H@Z=?FUN_005f9670@@YADPBXPAPAXI@Z"
-"/alternatename:?SC4GetSegmentVersion_005DC220@@YAIPAVcIGZPersistDBSegment@@@Z=?FUN_005dbf30_005DBF30@@YAIPAUS5db_005DBF30@@@Z"

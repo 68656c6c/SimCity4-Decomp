@@ -38,7 +38,8 @@ public:
 	void destroy(T *p) { p->~T(); }
 
 private:
-	// Asks the framework for the service the first time.
+	// Asks the framework for the service the first time. The two inline calls on found (AsPPObj and the conversion to a pointer) are inferred:
+	// they give no code, but use up inlining budget, and 0x006A3ED0 expands the right number of container destructors only with them.
 	static cIGZAllocatorService *GetService()
 	{
 		if (service == 0)
@@ -46,8 +47,8 @@ private:
 			cRZAutoRefCount<cIGZAllocatorService> found;
 			cIGZFramework *framework = RZGetFramework();
 			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&found.p);
-			service = found.p;
+				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)found.AsPPObj());
+			service = found;
 		}
 		return service;
 	}
