@@ -22,7 +22,6 @@ typedef std::vector<cS3DVector3> cPathPoints_00558510;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-class cISC4TrafficNetwork;
 extern cISC4City *DAT_00b43cec_00558510;
 class cISC4PathFollower_00558510
 {

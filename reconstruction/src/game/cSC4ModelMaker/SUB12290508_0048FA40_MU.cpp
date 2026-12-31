@@ -2,6 +2,7 @@
 #include <math.h>
 #include "cISC4NetworkOccupant.h"
 #include "cISTETerrain.h"
+#include "cISC4TrafficNetworkMap.h"
 #pragma intrinsic(sin, cos, sqrt)
 // One component of a vector as a struct around the float (inferred; the binary keeps the by-value copy of the fill
 // value on the stack, which a plain float never does; same in 007CC290, 005A8ED0, 005EE360).
@@ -73,15 +74,8 @@ struct cS3DTransform_0048FA40
 	void MarkRotated() { flags |= 4; serial++; }
 	void SetPosition(const cS3DVector3 &p) { position = p; flags |= 1; serial++; }
 };
-class cISC4TrafficNetwork_0048FA40
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual cISC4NetworkOccupant *GetNetworkOccupant(const cS3DVector3 *position, int networkTypes, int option);   // +0x1c
-};
 struct ModelSettings_0048FA40 { char pad_0x0[0x1c]; float angle; };
-extern cISC4TrafficNetwork_0048FA40 *g_b43d54_0048FA40;
+extern cISC4TrafficNetworkMap *g_b43d54_0048FA40;
 char GetBoolProperty_0048FA40(void *holder, unsigned int id, bool *value);       // 0x005FD390
 float RotationToAngle_0048FA40(int rotation);                                    // 0x007F6CB0
 void RotateAbout_0048FA40(const cS3DVector3 &origin, const cS3DVector3 &point, float angle, int axis, cS3DVector3 *result);   // 0x005D7710
@@ -130,7 +124,7 @@ void cSC4ModelMaker_0048FA40::FindModelTransform(void *properties, bool useRotat
 	transform->SetRotation(0.0f, angle, 0.0f);
 	if (followGround)
 	{
-		cISC4NetworkOccupant *network = g_b43d54_0048FA40->GetNetworkOccupant(position, 0x1f4f, 1);
+		cISC4NetworkOccupant *network = g_b43d54_0048FA40->FindNetworkOccupant(&position->x, 0x1f4f, true);
 		if (network || !terrain->IsPointHidden(position->x, position->z))
 		{
 			// three plain values: unlike origin, the binary keeps no by-value copy of the fill value here

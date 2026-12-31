@@ -1,5 +1,6 @@
 #include "cS3DVector3.h"
 #include "cISC4Automaton.h"
+#include "cISC4TrafficNetworkMap.h"
 
 extern const float DAT_00b227cc_0051BB60;    // the "unset" component of this translation unit
 
@@ -28,21 +29,11 @@ public:
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-class cISC4TrafficNetwork_0051BB60
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual float GetRoadAltitude(float x, float z);                                      // +0x48
-};
 class cISC4City_0051BB60
 {
 public:
 	V16 V16 V4 V4
-	virtual cISC4TrafficNetwork_0051BB60 *GetTrafficNetwork();                                               // +0xa0
+	virtual cISC4TrafficNetworkMap *GetTrafficNetwork();                                               // +0xa0
 	V4 V1 V1
 	virtual cSC4AutomataControllerManager_0051BB60 *GetAutomataControllerManager();            // +0xbc
 };

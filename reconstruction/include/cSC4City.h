@@ -64,7 +64,7 @@ public:
 	virtual cISC4LotConfigurationManager *GetLotConfigurationManager() const;
 	virtual cISC4NetworkManager *GetNetworkManager() const;
 	virtual cISC4DispatchManager *GetDispatchManager() const;
-	virtual cISC4TrafficNetwork *GetTrafficNetwork() const;
+	virtual cISC4TrafficNetworkMap *GetTrafficNetwork() const;
 	virtual cISC4PropDeveloper *GetPropDeveloper() const;
 	virtual cISC4NetworkLotManager *GetNetworkLotManager() const;
 	virtual cISC4AutomataManager *GetVehicleManager() const;
@@ -209,7 +209,7 @@ public:
 	cISC4AutomataManager *mWatercraftManager;        // +0x1DC
 	cISC4AutomataControllerManager *mAutomataControllerManager; // +0x1E0
 	cISC4AutomataScriptSystem *mAutomataScriptSystem; // +0x1E4
-	cISC4TrafficNetwork *mTrafficNetwork;            // +0x1E8
+	cISC4TrafficNetworkMap *mTrafficNetwork;            // +0x1E8
 	cISC4CitySituationManager *mCitySituationManager; // +0x1EC
 	cISTESurfaceWater *mSurfaceWater;                // +0x1F0
 	cISTETerrain *mTerrain;                          // +0x1F4

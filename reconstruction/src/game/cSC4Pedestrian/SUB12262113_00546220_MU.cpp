@@ -5,6 +5,15 @@
 #include "cS3DVector3.h"
 #include "cRZRandom.h"
 #include "cISC4City.h"
+#include "cISC4TrafficNetworkMap.h"
+
+// An expanded test: in the binary the failure block follows it directly. With the condition written out in the
+// caller cl moves that block to the end of the function.
+inline bool HasNetworkTile_00546220(cISC4TrafficNetworkMap *network, int cellX, int cellZ)
+{
+	cISC4TrafficNetworkMap::TileInfo *tile = network->SafeGetTileInfoAtCell(cellX, cellZ);
+	return tile && tile->occupant;
+}
 
 extern const float DAT_00b0a00c_00546220;   // 1.0f
 
@@ -21,23 +30,6 @@ inline void SetLength(cS3DVector3 &v, float length)
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-class cISC4TrafficNetwork
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual int *GetCell_00546220(int cellX, int cellZ);        // +0x38
-
-	// An expanded test: in the binary the failure block follows it directly. With the condition written out in the
-	// caller cl moves that block to the end of the function.
-	bool HasRiot(int cellX, int cellZ)
-	{
-		int *cell = GetCell_00546220(cellX, cellZ);
-		return cell && *cell;
-	}
-};
 class cISC4NetworkManager_00546220
 {
 public:
@@ -115,7 +107,7 @@ bool cSC4Pedestrian_00546220::DoRiotLeaderTick(float elapsed, bool start)
 	cRiotLeaderState_00546220 *state = GetState_00546220();
 	int riotX = (int)(position.x * 0.0625f);
 	int riotZ = (int)(position.z * 0.0625f);
-	if (!DAT_00b43cec_00546220->GetTrafficNetwork()->HasRiot(riotX, riotZ))
+	if (!HasNetworkTile_00546220(DAT_00b43cec_00546220->GetTrafficNetwork(), riotX, riotZ))
 	{
 		Remove(0);
 		return false;

@@ -2,6 +2,7 @@
 #include <math.h>
 #include "cISC4City.h"
 #include "cS3DVector3.h"
+#include "cISC4TrafficNetworkMap.h"
 #pragma intrinsic(sqrt)
 
 extern const float DAT_00b0a07c_00550190;    // 1.0f
@@ -17,14 +18,6 @@ __forceinline cS3DVector3 Normalized(const cS3DVector3 &self)
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-class cISC4TrafficNetwork
-{
-public:
-	V16 V1 V1
-	virtual float GetRoadAltitude(float x, float z);                                // +0x48
-	V16 V4 V4 V1
-	virtual bool ConstrainVectorToNetworkTile(const cS3DVector3 &from, cS3DVector3 &to, int surfaces);   // +0xb0
-};
 extern cISC4City *DAT_00b43cec_00550190;
 
 class cSC4TrafficAutomaton_00550190
@@ -86,7 +79,7 @@ bool cSC4TrafficAutomaton_00550190::DoStraightLineTick(float distance)
 		if (next.x < 0.0f || next.z < 0.0f || DAT_00b43cec_00550190->SizeX() <= next.x || DAT_00b43cec_00550190->SizeZ() <= next.z)
 			return false;
 		UpdateOrientation_00550190(next, direction_00550190);
-		cISC4TrafficNetwork *automataManager = DAT_00b43cec_00550190->GetTrafficNetwork();
+		cISC4TrafficNetworkMap *automataManager = DAT_00b43cec_00550190->GetTrafficNetwork();
 		if (!CheckAutomataFlag_00550190(0x20000))
 		{
 			int surfaces = vfn_0x234_00550190() ? 2 : 0xc49;

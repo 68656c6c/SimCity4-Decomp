@@ -1,4 +1,5 @@
 #include <deque>
+#include "cISC4TrafficNetworkMap.h"
 
 // one step of the commute; type 0xfe marks a change of vehicle
 struct SwitchPathSegment_00433200
@@ -6,14 +7,7 @@ struct SwitchPathSegment_00433200
 	unsigned char cellX, cellZ;
 	unsigned char travelType;
 };
-class cISC4TrafficNetwork_00433200
-{
-public:
-	virtual void vfn_0x00_00433200(); virtual void vfn_0x04_00433200(); virtual void vfn_0x08_00433200(); virtual void vfn_0x0c_00433200();
-	virtual void vfn_0x10_00433200(); virtual void vfn_0x14_00433200(); virtual void vfn_0x18_00433200(); virtual void vfn_0x1c_00433200();
-	virtual void *FindNetworkTile(int cellX, int cellZ, unsigned networkFlags, int unknown);   // +0x20
-};
-extern cISC4TrafficNetwork_00433200 *DAT_00b43d54_00433200;
+extern cISC4TrafficNetworkMap *DAT_00b43d54_00433200;
 class cSC4MySimDispatch_00433200
 {
 public:
@@ -29,11 +23,11 @@ public:
 #pragma code_seg(".text$00433200")
 bool cSC4MySimDispatch_00433200::StartPathLeg()
 {
-	cISC4TrafficNetwork_00433200 *net = DAT_00b43d54_00433200;
+	cISC4TrafficNetworkMap *net = DAT_00b43d54_00433200;
 	bool found = false;
 	for (; legStart < legEnd; legStart++)
 	{
-		if (net->FindNetworkTile(path[legStart].cellX, path[legStart].cellZ, 0x1fcf, 0))
+		if (net->FindNetworkOccupant(path[legStart].cellX, path[legStart].cellZ, 0x1fcf, false))
 		{
 			found = true;
 			break;

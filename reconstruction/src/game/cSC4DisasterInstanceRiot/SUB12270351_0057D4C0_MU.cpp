@@ -1,15 +1,8 @@
 #include "cRZRect.h"
 #include "cISC4City.h"
-#include "cISC4Occupant.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4TrafficNetworkMap.h"
 
-class cISC4TrafficNetwork {
-public:
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34();
-    virtual cISC4Occupant **SafeGetTileInfoAtCell(int x, int z);        // +0x38
-};
 extern cISC4City *gCity_0057D4C0;
 // called twice in one argument list, as in the matched 0x00610120: the binary reads the global once for both size calls
 inline cISC4City *City_0057D4C0() { return gCity_0057D4C0; }
@@ -97,25 +90,25 @@ done:
 
 class cSC4DisasterInstanceRiot_0057D4C0 {
 public:
-    cISC4Occupant *FindNearestRoadTile(int *px, int *pz);
+    cISC4NetworkOccupant *FindNearestRoadTile(int *px, int *pz);
 };
 #pragma code_seg(".text$0057D4C0")
-cISC4Occupant *cSC4DisasterInstanceRiot_0057D4C0::FindNearestRoadTile(int *px, int *pz)
+cISC4NetworkOccupant *cSC4DisasterInstanceRiot_0057D4C0::FindNearestRoadTile(int *px, int *pz)
 {
-	cISC4Occupant *found = 0;
+	cISC4NetworkOccupant *found = 0;
 	int x = *px;
 	int z = *pz;
-	cISC4TrafficNetwork *grid = City_0057D4C0()->GetTrafficNetwork();
+	cISC4TrafficNetworkMap *grid = City_0057D4C0()->GetTrafficNetwork();
 	SpiralIterator_0057D4C0 it;
 	it.SetBounds(0, 0, City_0057D4C0()->CellCountX() - 1, City_0057D4C0()->CellCountZ() - 1);
 	it.Reset(x, z);
 	while (it.ring < 8)
 	{
-		cISC4Occupant **cell = grid->SafeGetTileInfoAtCell(x, z);
-		if (cell)
+		cISC4TrafficNetworkMap::TileInfo *tile = grid->SafeGetTileInfoAtCell(x, z);
+		if (tile)
 		{
-			cISC4Occupant *occupant = *cell;
-			if (occupant->IsOccupantGroup(0) || occupant->IsOccupantGroup(3) || occupant->IsOccupantGroup(6))
+			cISC4NetworkOccupant *occupant = tile->occupant;
+			if (occupant->IsOfType(0) || occupant->IsOfType(3) || occupant->IsOfType(6))
 			{
 				*px = x;
 				*pz = z;

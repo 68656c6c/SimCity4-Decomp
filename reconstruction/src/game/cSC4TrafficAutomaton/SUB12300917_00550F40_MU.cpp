@@ -1,5 +1,6 @@
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4TrafficNetworkMap.h"
 
 template <class T> class cRZAutoRefCount
 {
@@ -44,21 +45,6 @@ public:
 	virtual void *GetRandomPathWildcard(int travelType, uint8_t fromEdge, uint8_t toEdge, cRZRandom_00550F40 *random, uint32_t *pathId, float *length);   // +0x24
 };
 
-struct tTileInfo_00550F40
-{
-	cRZAutoRefCount<cISC4NetworkOccupant> occupant;
-};
-
-class cISC4TrafficNetwork
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual tTileInfo_00550F40 *GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, uint8_t edge, bool create, int travelType);   // +0x3c
-};
-
 extern cISC4City *DAT_00b43cec_00550F40;
 extern cRZRandom_00550F40 DAT_00b21d78_00550F40;
 
@@ -89,7 +75,7 @@ private:
 		return reinterpret_cast<cISC4PathInfo_00550F40 *>(occupant->GetPathInfo());
 	}
 	// Fills in the edges in the order of preference, returns a count (used below as the number of them that carry traffic).
-	uint8_t GetEdgesByDensity(cISC4NetworkOccupant *occupant, tTileInfo_00550F40 *info, uint8_t fromEdge, uint8_t *edges);   // 0x0054E6F0
+	uint8_t GetEdgesByDensity(cISC4NetworkOccupant *occupant, cISC4TrafficNetworkMap::TileInfo *info, uint8_t fromEdge, uint8_t *edges);   // 0x0054E6F0
 	bool MustKeepToEdges();   // 0x0054EA30
 };
 
@@ -97,14 +83,14 @@ private:
 #pragma code_seg(".text$00550F40")
 bool cSC4TrafficAutomaton::ChooseLookaheadTileByDensity(const tLookaheadNode_00550F40 &from, tLookaheadNode_00550F40 &next)
 {
-	cISC4TrafficNetwork *network = DAT_00b43cec_00550F40->GetTrafficNetwork();
+	cISC4TrafficNetworkMap *network = DAT_00b43cec_00550F40->GetTrafficNetwork();
 	uint32_t pathId = from.pathId;
 	int travelType = GetTravelType_00550F40(pathId);
 	uint8_t previousEdge = GetFromEdge_00550F40(pathId);
-	tTileInfo_00550F40 *info = network->GetTileInfoAtNeighborEdge(from.occupant, (uint8_t)pathId, false, travelType);
+	cISC4TrafficNetworkMap::TileInfo *info = network->GetTileInfoAtNeighborEdge(from.occupant, (uint8_t)pathId, false, travelType);
 	if (info)
 	{
-		next.occupant = info->occupant;
+		next.occupant = reinterpret_cast<cRZAutoRefCount<cISC4NetworkOccupant> &>(info->occupant);
 		if (next.occupant)
 		{
 			uint8_t fromEdge = ((uint8_t)pathId + 2) % 4;

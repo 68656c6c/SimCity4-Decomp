@@ -8,6 +8,7 @@
 #include "cISC4NetworkOccupant.h"
 #include "cS3DVector2.h"
 #include "cS3DVector3.h"
+#include "cISC4TrafficNetworkMap.h"
 
 #define SLOTS4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define SLOTS16(a) SLOTS4(a##0) SLOTS4(a##1) SLOTS4(a##2) SLOTS4(a##3)
@@ -75,24 +76,6 @@ public:
 };
 extern cISC4LotManager *gpLotManager;   // 0x00B43D08
 
-class cISC4TrafficNetwork
-{
-public:
-	virtual void slotA0(); virtual void slotA1(); virtual void slotA2(); virtual void slotA3();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual cISC4NetworkOccupant **SafeGetTileInfoAtCell(int x, int z);         // +0x38
-	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual float GetRoadAltitude(float x, float z);                                // +0x48
-	virtual void slotB00(); virtual void slotB01(); virtual void slotB02(); virtual void slotB03();
-	virtual void slotB10(); virtual void slotB11(); virtual void slotB12(); virtual void slotB13();
-	virtual void slotB20(); virtual void slotB21(); virtual void slotB22(); virtual void slotB23();
-	virtual void slotB30(); virtual void slotB31(); virtual void slotB32(); virtual void slotB33();
-	virtual void slotC0(); virtual void slotC1(); virtual void slotC2(); virtual void slotC3();
-	virtual void slotD0(); virtual void slotD1(); virtual void slotD2(); virtual void slotD3();
-	virtual bool ConstrainPointToNetworkTile(const cS3DVector3 &position, int networkFlags);  // +0xAC
-};
 
 struct cISC4AutomataControllerManager { char pad_0x00[8]; int owner; };
 
@@ -102,7 +85,7 @@ public:
 	SLOTS16(slotA) SLOTS16(slotB) virtual void vfn_0x80();
 	virtual cISC4LotManager *GetLotManager();             // +0x84
 	SLOTS4(slotC) virtual void vfn_0x98(); virtual void vfn_0x9C();
-	virtual cISC4TrafficNetwork *GetTrafficNetwork();               // +0xA0
+	virtual cISC4TrafficNetworkMap *GetTrafficNetwork();               // +0xA0
 	SLOTS4(slotE) virtual void vfn_0xB4(); virtual void vfn_0xB8();
 	virtual cISC4AutomataControllerManager *GetAutomataControllerManager();                     // +0xBC
 	SLOTS16(slotF) SLOTS4(slotG)
@@ -244,7 +227,7 @@ __forceinline int FloorToCell(float value)
 }
 void cSC4AutomataGenerator::GetNetworkCells(std::vector<tCellPoint> *cells, int networkFlags)
 {
-	cISC4TrafficNetwork *networks = gpCity->GetTrafficNetwork();
+	cISC4TrafficNetworkMap *networks = gpCity->GetTrafficNetwork();
 	tGeneratorTemplate *settings = mTemplate;
 	tCellPoint cell;
 	tBoxCorner low, high;
@@ -300,8 +283,8 @@ void cSC4AutomataGenerator::GetNetworkCells(std::vector<tCellPoint> *cells, int 
 	{
 		for (int x = outer.left; x <= outer.right; x++)
 		{
-			cISC4NetworkOccupant **network = networks->SafeGetTileInfoAtCell(x, z);
-			if (network && (*network)->HasAnyNetworkFlag(networkFlags))
+			cISC4TrafficNetworkMap::TileInfo *tile = networks->SafeGetTileInfoAtCell(x, z);
+			if (tile && tile->occupant->HasAnyNetworkFlag(networkFlags))
 			{
 				if (x <= inner.left || x >= inner.right || z <= inner.top || z >= inner.bottom)
 				{

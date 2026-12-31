@@ -7,6 +7,7 @@
 #include "cISC43DRender.h"
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4TrafficNetworkMap.h"
 
 extern float DAT_00b228f0_00547EF0;          // fill value of an unset vector component
 extern const float DAT_00b0a05c_00547EF0;    // 1.0f
@@ -148,18 +149,6 @@ class cSC4Automaton_00547EF0 : public cISC4TrafficAutomaton_00547EF0, public cIS
 {
 };
 
-class cISC4TrafficNetwork
-{
-public:
-	virtual void vfn_0x00();
-	virtual void AddRef();
-	virtual void Release();
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual float GetRoadAltitude(float x, float z);                            // +0x48
-};
 extern cISC4City *DAT_00b43cec_00547EF0;
 
 // the models of the automata: the reference count and the transform are in a virtual base
@@ -206,7 +195,7 @@ public:
 	void AdjustPosition(cS3DVector3_00547EF0 *position);                             // 0x00547930
 	void PostSound(unsigned int id, cISC4Occupant *source, unsigned int sound, int, int, int);   // 0x00546D20
 
-	void PlaceOnGround(cISC4TrafficNetwork *trafficNetwork, cS3DVector3_00547EF0 &place)
+	void PlaceOnGround(cISC4TrafficNetworkMap *trafficNetwork, cS3DVector3_00547EF0 &place)
 	{
 		AdjustPosition(&place);
 		place.y = trafficNetwork->GetRoadAltitude(place.x, place.z);
@@ -227,7 +216,7 @@ public:
 #pragma code_seg(".text$00547EF0")
 void cSC4CrewMember_00547EF0::Setup()
 {
-	cISC4TrafficNetwork *trafficNetwork = DAT_00b43cec_00547EF0->GetTrafficNetwork();
+	cISC4TrafficNetworkMap *trafficNetwork = DAT_00b43cec_00547EF0->GetTrafficNetwork();
 	if (trafficNetwork)
 		trafficNetwork->AddRef();
 	if (leader->GetDispatchState() == 5)

@@ -3,6 +3,7 @@
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
 #include "cISC4NetworkOccupant.h"
+#include "cISC4TrafficNetworkMap.h"
 
 typedef std::vector<cS3DVector3> cPathPoints_0055F930;
 typedef std::vector<unsigned long> cPathKeys_0055F930;
@@ -18,27 +19,7 @@ public:
 	virtual void vfn_0x14_0055F930();
 	virtual cPathKeys_0055F930 GetPathsNearStartPoint(int pathType, const cS3DVector3 &position, uint8_t from, uint8_t to, float radius);   // 0x18
 };
-class cISC4TrafficNetwork_0055F930
-{
-public:
-	virtual void vfn_0x00_0055F930();
-	virtual void vfn_0x04_0055F930();
-	virtual void vfn_0x08_0055F930();
-	virtual void vfn_0x0c_0055F930();
-	virtual void vfn_0x10_0055F930();
-	virtual void vfn_0x14_0055F930();
-	virtual void vfn_0x18_0055F930();
-	virtual void vfn_0x1c_0055F930();
-	virtual void vfn_0x20_0055F930();
-	virtual void vfn_0x24_0055F930();
-	virtual void vfn_0x28_0055F930();
-	virtual void vfn_0x2c_0055F930();
-	virtual void vfn_0x30_0055F930();
-	virtual void vfn_0x34_0055F930();
-	virtual void vfn_0x38_0055F930();
-	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, uint8_t side, bool, int pathType);   // 0x3c
-};
-extern cISC4TrafficNetwork_0055F930 *DAT_00b43d54_0055F930;
+extern cISC4TrafficNetworkMap *DAT_00b43d54_0055F930;
 class cSC4Vehicle_0055F930
 {
 public:
@@ -228,14 +209,14 @@ public:
 // goes on to the cell at the end of the path, on a path that leaves it towards `target` or else on any path
 bool cSC4Vehicle_0055F930::ChooseNewPlayerDriveDestination(const cS3DVector3 &target)
 {
-	cISC4TrafficNetwork_0055F930 *network = DAT_00b43d54_0055F930;
+	cISC4TrafficNetworkMap *network = DAT_00b43d54_0055F930;
 	bool entered = false;
 	uint8_t side = (uint8_t)pathKey;
 	uint8_t opposite = (side + 2) % 4;
-	cISC4NetworkOccupant **neighbor = network->GetTileInfoAtNeighborEdge(occupant, side, false, 1);
+	cISC4TrafficNetworkMap::TileInfo *neighbor = network->GetTileInfoAtNeighborEdge(occupant, side, false, 1);
 	if (neighbor)
 	{
-		cISC4NetworkOccupant *next = *neighbor;
+		cISC4NetworkOccupant *next = neighbor->occupant;
 		cISC4PathInfo_0055F930 *paths = reinterpret_cast<cISC4PathInfo_0055F930 *>(next->GetPathInfo());
 		unsigned long nextKey = 0;
 		uint8_t exitEdge;

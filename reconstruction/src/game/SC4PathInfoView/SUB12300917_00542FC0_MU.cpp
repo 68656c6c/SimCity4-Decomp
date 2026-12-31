@@ -6,7 +6,7 @@
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #pragma intrinsic(sqrt, sin, cos)
-#include "cCellRect.h"
+#include "cISC4TrafficNetworkMap.h"
 
 extern unsigned char DAT_00b228c8_00542FC0;   // brightness of the marked paths, grows with every frame
 extern const float DAT_00b09ff8_00542FC0;     // 1.0f
@@ -129,23 +129,6 @@ public:
 	virtual void vfn_0x74();
 	virtual cPathMap_00542FC0 *GetPathMap();                                // +0x78
 };
-struct tTileInfo_00542FC0
-{
-	cISC4NetworkOccupant *occupant;
-	char pad_0x04[0x54 - 4];
-	tTileInfo_00542FC0 *next;                                          // +0x54
-};
-class cISC4TrafficNetwork
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30();
-	virtual tTileInfo_00542FC0 *GetTileInfoAtCell(int cellX, int cellZ);         // +0x34
-	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-	virtual const cCellRect *GetVisibleCellRect();                        // +0x44
-};
 extern cISC4City *DAT_00b43cec_00542FC0;
 
 class SC4PathInfoView
@@ -166,17 +149,17 @@ bool SC4PathInfoView::Update(SC4DrawContext_00542FC0 *context)
 	else
 		DAT_00b228c8_00542FC0 += 5;
 	cColouredVertex_00542FC0 vertices[25];   // outside the loops: the binary reads the vtable of the path info only after the vertex stores
-	cISC4TrafficNetwork *network = DAT_00b43cec_00542FC0->GetTrafficNetwork();
+	cISC4TrafficNetworkMap *network = DAT_00b43cec_00542FC0->GetTrafficNetwork();
 	if (network)
 	{
 		context->ResetModelViewTransform();
 		context->SetRenderState(renderState);
-		const cCellRect *bounds = network->GetVisibleCellRect();
-		for (int cellX = bounds->left; cellX <= bounds->right; ++cellX)
+		const SC4Rect<int32_t> &bounds = network->GetVisibleCellRect();
+		for (int cellX = bounds.left; cellX <= bounds.right; ++cellX)
 		{
-			for (int cellZ = bounds->top; cellZ <= bounds->bottom; ++cellZ)
+			for (int cellZ = bounds.top; cellZ <= bounds.bottom; ++cellZ)
 			{
-				for (tTileInfo_00542FC0 *tile = network->GetTileInfoAtCell(cellX, cellZ); tile; tile = tile->next)
+				for (cISC4TrafficNetworkMap::TileInfo *tile = network->GetTileInfoAtCell(cellX, cellZ); tile; tile = tile->next)
 				{
 					cISC4NetworkOccupant *occupant = tile->occupant;
 					cISC4PathInfo_00542FC0 *info = reinterpret_cast<cISC4PathInfo_00542FC0 *>(occupant->GetPathInfo());

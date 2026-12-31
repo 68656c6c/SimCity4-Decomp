@@ -208,7 +208,7 @@ cISC424HourClock *cSC4City::Get24HourClock() const { return m24HourClock; }
 #pragma code_seg(".text$004596E0")
 cISC4AutomataManager *cSC4City::GetAircraftManager() const { return mAircraftManager; }
 #pragma code_seg(".text$004596F0")
-cISC4TrafficNetwork *cSC4City::GetTrafficNetwork() const { return mTrafficNetwork; }
+cISC4TrafficNetworkMap *cSC4City::GetTrafficNetwork() const { return mTrafficNetwork; }
 #pragma code_seg(".text$00459700")
 cISC4AutomataManager *cSC4City::GetWatercraftManager() const { return mWatercraftManager; }
 #pragma code_seg(".text$00459710")

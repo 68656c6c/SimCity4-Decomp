@@ -4,15 +4,8 @@
 #include "cISC4OccupantManager.h"
 #include "cISC4ZoneManager.h"
 #include "SC4CellRegion.h"
+#include "cISC4TrafficNetworkMap.h"
 
-class cISC4NetworkOccupant_006BCD70;
-class cISC4TrafficNetwork
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual cISC4NetworkOccupant_006BCD70 *FindNetworkTile(int x, int z, uint32_t networkFlags, bool flag);   // +0x20
-};
 extern cISC4City *DAT_00b43cec_006BCD70;
 class cSC4LandfillZone_006BCD70
 {
@@ -54,7 +47,7 @@ void cSC4LandfillZone_006BCD70::PopulateZone()
 					mRegion->SetCell(x, z, false);
 					continue;
 				}
-				if (DAT_00b43cec_006BCD70->GetTrafficNetwork()->FindNetworkTile(x, z, 0x1f4f, true))
+				if (DAT_00b43cec_006BCD70->GetTrafficNetwork()->FindNetworkOccupant(x, z, 0x1f4f, true))
 				{
 					mRegion->SetCell(x, z, false);
 					continue;

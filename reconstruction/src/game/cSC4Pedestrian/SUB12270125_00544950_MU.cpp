@@ -4,6 +4,7 @@
 #include "cISC4LotManager.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
+#include "cISC4TrafficNetworkMap.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -26,16 +27,6 @@ public:
 	virtual void GetArea(cCellRect_00544950 *area);                            // +0x38
 };
 struct cSourceBuilding_00544950 { int field_0x00, field_0x04; cISC4Lot *building; };
-class cISC4TrafficNetwork
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, unsigned char edge, int kind, int side);   // +0x3c
-	virtual int GetTileInfoByNetwork(cISC4NetworkOccupant *occupant);                         // +0x40
-};
 extern cISC4City *DAT_00b43cec_00544950;
 extern cISC4LotManager *DAT_00b43d08_00544950;
 class cSC4Pedestrian_00544950
@@ -102,17 +93,17 @@ bool cSC4Pedestrian_00544950::DoStrikeTick(int arg)
 		area.right++;
 		area.bottom++;
 		bool moved = false;
-		cISC4TrafficNetwork *network = DAT_00b43cec_00544950->GetTrafficNetwork();
+		cISC4TrafficNetworkMap *network = DAT_00b43cec_00544950->GetTrafficNetwork();
 		if (!vfn_0x2b8_00544950() || !occupant || !network->GetTileInfoByNetwork(occupant))
 			return false;
 		unsigned int pathKey = GetPathKey_00544950();
 		unsigned int type;
 		unsigned char fromEdge, toEdge, lane;
 		DecodePathKey_00544950(pathKey, &type, &fromEdge, &toEdge, &lane);
-		cISC4NetworkOccupant **neighbour = network->GetTileInfoAtNeighborEdge(occupant, toEdge, 0, 0);
+		cISC4TrafficNetworkMap::TileInfo *neighbour = network->GetTileInfoAtNeighborEdge(occupant, toEdge, 0, 0);
 		if (!neighbour)
 			return false;
-		cISC4NetworkOccupant *next = *neighbour;
+		cISC4NetworkOccupant *next = neighbour->occupant;
 		if (!next)
 			return false;
 		cS3DVector3 position;
