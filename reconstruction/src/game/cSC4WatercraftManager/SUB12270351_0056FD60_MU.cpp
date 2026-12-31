@@ -1,4 +1,4 @@
-// cSC4WatercraftManager_0056FD60::CreateFerryCourses: fills in the way of a ferry over both routes of its trip
+// cSC4WatercraftManager_0056FD60::CreateFerryStruct: fills in the way of a ferry over both routes of its trip
 #include <hash_map>
 #include <list>
 #include <vector>
@@ -9,6 +9,7 @@
 #include "cISC4Occupant.h"
 #include "cISC4PropOccupant.h"
 #include "cISTETerrain.h"
+#include "cSC4CompressedRouteReader.h"
 
 template <class T> class cRZAutoRefCount
 {
@@ -100,7 +101,7 @@ inline cFerryTrip_0056FD60 &cFerryTrip_0056FD60::operator=(const cFerryTrip_0056
 }
 
 // (a boat's way over a route: 0x34 bytes)
-struct cFerryCourse_0056FD60
+struct FerryStationInformation_0056FD60
 {
 	cRZAutoRefCount<cISC4Occupant> station;
 	cRouteBytes_0056FD60 route;            // +0x04
@@ -135,8 +136,8 @@ public:
 	virtual void vfn_0xBC_0056FD60(); virtual void vfn_0xC0_0056FD60(); virtual void vfn_0xC4_0056FD60(); virtual void vfn_0xC8_0056FD60();
 	virtual void vfn_0xCC_0056FD60();
 	virtual void PushState_0056FD60(int state, int, float duration, int, int, int, int);   // +0xD0
-	void SetCourses_0056FD60(cFerryCourse_0056FD60 outbound, cFerryCourse_0056FD60 inbound, bool start);   // 0x0056F670
-	bool TruncatePath_0056FD60(int stepIndex);                                          // 0x0056D5F0
+	void Ferry_SetStationInformation(FerryStationInformation_0056FD60 outbound, FerryStationInformation_0056FD60 inbound, bool start);   // 0x0056F670
+	bool InvalidateLookaheadCell(int stepIndex);                                          // 0x0056D5F0
 	uint8_t pad_0x004[0x2a4 - 4];
 	std::vector<cPathStep_0056FD60> path;                                               // +0x2a4
 };
@@ -188,7 +189,7 @@ public:
 	virtual void vfn_0xE8_0056FD60(); virtual void vfn_0xEC_0056FD60(); virtual void vfn_0xF0_0056FD60(); virtual void vfn_0xF4_0056FD60();
 	virtual void vfn_0xF8_0056FD60();
 	virtual void DoAnimationTick_0056FD60(uint32_t tick, float elapsed);   // +0xFC
-	void UpdateSimSpeed_0056FD60();                  // 0x00507BF0
+	void CalculateSimSpeedModifier();                  // 0x00507BF0
 	
 	protected:
 	uint8_t pad_0x004[0x44 - 4];
@@ -201,7 +202,7 @@ public:
 protected:
 	// 0x00568CE0, body visible ahead of its caller: cl then knows that only the position is passed on to other functions
 	// (written after its assembly, not byte-verified here)
-	bool GetDockPosition_0056FD60(cISC4Occupant *dock, cS3DVector3 *position, cS3DVector3 *direction, bool alongSide)
+	bool GetPropPositionAndOrientation(cISC4Occupant *dock, cS3DVector3 *position, cS3DVector3 *direction, bool alongSide)
 	{
 		if (!dock)
 			return false;
@@ -237,7 +238,7 @@ protected:
 		return true;
 	}
 	bool ClearToLaunchBoat_0056FD60(int x, int z, int radius);                                                 // 0x00568FD0
-	void CreateFerryCourses(cFerryStationMap_0056FD60::iterator station, cFerryTripInfo_0056FD60 *trip, cFerryCourse_0056FD60 *outbound, cFerryCourse_0056FD60 *inbound);   // 0x0056FD60
+	void CreateFerryStruct(cFerryStationMap_0056FD60::iterator station, cFerryTripInfo_0056FD60 *trip, FerryStationInformation_0056FD60 *outbound, FerryStationInformation_0056FD60 *inbound);   // 0x0056FD60
 
 	uint8_t pad_0x048[0xa88 - 0x48];
 	bool ferryTripsChanged;        // +0xa88
@@ -246,27 +247,8 @@ protected:
 	cHarborMap_0056FD60 harbors;            // +0xab4
 };
 
-struct sRouteCell_0056FD60
-{
-	short x, z;
-	uint8_t inFlags, outFlags, isStep, entryEdge, exitEdge, field_0x09;
-};
-
-class cSC4CompressedRouteReader_0056FD60
-{
-public:
-	void Open(const cRouteBytes_0056FD60 *route);   // 0x006D64B0
-	bool GetNext(sRouteCell_0056FD60 *cell);        // 0x006D6510
-
-	const cRouteBytes_0056FD60 *bytes;
-	const uint8_t *next;
-	uint8_t stepsLeft, stepIndex, stepBits;
-	bool done;
-	sRouteCell_0056FD60 cell;   // +0x0c
-};
-
 #pragma code_seg(".text$0056FD60")
-void cSC4WatercraftManager_0056FD60::CreateFerryCourses(cFerryStationMap_0056FD60::iterator station, cFerryTripInfo_0056FD60 *trip, cFerryCourse_0056FD60 *outbound, cFerryCourse_0056FD60 *inbound)
+void cSC4WatercraftManager_0056FD60::CreateFerryStruct(cFerryStationMap_0056FD60::iterator station, cFerryTripInfo_0056FD60 *trip, FerryStationInformation_0056FD60 *outbound, FerryStationInformation_0056FD60 *inbound)
 {
 	float speed;
 	if (!trip->boat)
@@ -274,7 +256,7 @@ void cSC4WatercraftManager_0056FD60::CreateFerryCourses(cFerryStationMap_0056FD6
 	else
 		speed = trip->boat->GetRadius();
 	cS3DVector3 direction(DAT_00b22a80_0056FD60), position(DAT_00b22a80_0056FD60);
-	GetDockPosition_0056FD60((*station).second.dock, &position, &direction, false);
+	GetPropPositionAndOrientation((*station).second.dock, &position, &direction, false);
 	outbound->active = true;
 	position += direction * speed;
 	outbound->station = trip->trip.from;
@@ -291,7 +273,7 @@ void cSC4WatercraftManager_0056FD60::CreateFerryCourses(cFerryStationMap_0056FD6
 		if (destination != stations.end())
 		{
 			cS3DVector3 direction(DAT_00b22a80_0056FD60), position(DAT_00b22a80_0056FD60);
-			GetDockPosition_0056FD60((*destination).second.dock, &position, &direction, false);
+			GetPropPositionAndOrientation((*destination).second.dock, &position, &direction, false);
 			inbound->active = true;
 			position += direction * speed;
 			inbound->station = trip->trip.to;
@@ -307,17 +289,17 @@ void cSC4WatercraftManager_0056FD60::CreateFerryCourses(cFerryStationMap_0056FD6
 	}
 	else
 	{
-		cSC4CompressedRouteReader_0056FD60 reader;
-		sRouteCell_0056FD60 cell;
+		cSC4CompressedRouteReader reader;
+		cSC4CompressedRouteReader::UncompressedData cell;
 		int cells = 0;
-		reader.Open(&trip->trip.returnRoute);
-		while (reader.GetNext(&cell))
+		reader.SetData(&trip->trip.returnRoute);
+		while (reader.GetNext(cell))
 		{
 			++cells;
 			if (ClearToLaunchBoat_0056FD60(cell.x, cell.z, 2))
 			{
-				sRouteCell_0056FD60 nextCell;
-				if (reader.GetNext(&nextCell))
+				cSC4CompressedRouteReader::UncompressedData nextCell;
+				if (reader.GetNext(nextCell))
 				{
 					++cells;
 					cS3DVector3 position(DAT_00b22a80_0056FD60), nextPosition(DAT_00b22a80_0056FD60);

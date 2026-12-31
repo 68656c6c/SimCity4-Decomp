@@ -6,14 +6,13 @@
 #include "cISC4Occupant.h"
 #include "cISTESurfaceWater.h"
 #include "cS3DVector3.h"
+#include "cSC4CompressedRouteReader.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct TravelPoint { int x; int z; unsigned char flags; int dir; };
-struct sCellStep { short x; short z; int pad[2]; };
-struct cSC4CompressedRouteReader { char GetNext(sCellStep* out); char pad[0x18]; };
 // The bit of a direction in TravelPoint::flags: the directions tried from that point.
 inline unsigned char DirectionBit(unsigned char dir) { return 1 << dir; }
 struct cSC4Watercraft;
@@ -125,8 +124,8 @@ char cSC4Watercraft::Engine_AIPickLocation()
         {
             if (useSharedRoute)
             {
-                sCellStep step;
-                if (sharedRoute.GetNext(&step))
+                cSC4CompressedRouteReader::UncompressedData step;
+                if (sharedRoute.GetNext(step))
                 {
                     TravelPoint point;
                     point.x = step.x;
@@ -149,12 +148,12 @@ char cSC4Watercraft::Engine_AIPickLocation()
                         routeStarted = 1;
                         for (int k = 0; k < startOffset; k++)
                         {
-                            sCellStep skip;
-                            ownRoute.GetNext(&skip);
+                            cSC4CompressedRouteReader::UncompressedData skip;
+                            ownRoute.GetNext(skip);
                         }
                     }
-                    sCellStep step;
-                    if (ownRoute.GetNext(&step))
+                    cSC4CompressedRouteReader::UncompressedData step;
+                    if (ownRoute.GetNext(step))
                     {
                         TravelPoint point;
                         point.x = step.x;

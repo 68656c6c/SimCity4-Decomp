@@ -7,7 +7,10 @@
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
 #include "cISC4OrdinanceSimulator.h"
+#include "cSC4CompressedRouteReader.h"
+#include "SC4Rect.h"
 
+// Private: with the shared SC4Rect, ApplyRoute has other bytes from +35C, with its constructor and with Set.
 struct cSC4Rect
 {
 	cSC4Rect() {}
@@ -30,31 +33,6 @@ public:
 	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual std::vector<std::vector<T> > &GetData();   // +0x60
-};
-
-struct tRouteCell                                   // 10 bytes
-{
-	short x, z;                                     // +0x00
-	uint8_t travelType;                             // +0x04
-	uint8_t outTravelType;                          // +0x05
-	uint8_t isStep;                                 // +0x06
-	uint8_t entryEdge;                              // +0x07
-	uint8_t exitEdge;                               // +0x08
-	uint8_t isFerry;                                // +0x09
-};
-class cSC4CompressedRouteReader
-{
-public:
-	cSC4CompressedRouteReader(const void *route);   // 0x6D64B0
-	bool GetNext(tRouteCell *cell);                 // 0x6D6510
-private:
-	const void *bytes;                              // +0x00
-	const uint8_t *next;                            // +0x04
-	uint8_t stepsLeft;                              // +0x08
-	uint8_t stepIndex;                              // +0x09
-	uint8_t stepBits;                               // +0x0a
-	bool done;                                      // +0x0b
-	tRouteCell cell;                                // +0x0c
 };
 
 // value of the map of 0x6D90F0
@@ -154,17 +132,17 @@ inline unsigned long CellKey(uint8_t z, uint8_t x, uint8_t layer, uint8_t return
 }
 inline uint16_t StopKey(uint8_t x, int z) { return (x << 8) | z; }   // as in 0x006D91B0
 // inferred overload (found by trial): with StopKey(nextCell) at the one use the key is built with movzx cx
-inline uint16_t StopKey(const tRouteCell &cell) { return StopKey(cell.x, cell.z); }
+inline uint16_t StopKey(const cSC4CompressedRouteReader::UncompressedData &cell) { return StopKey(cell.x, cell.z); }
 
 class cSC4TrafficSimulator
 {
 public:
-	void ApplyRoute(const void *route, uint32_t travellers, cSC4Rect destination, short toX, short toZ, int tripDirection, uint8_t purpose);
+	void ApplyRoute(std::vector<uint8_t> *route, uint32_t travellers, cSC4Rect destination, short toX, short toZ, int tripDirection, uint8_t wealth);
 
 private:
 	tStopLink *FindStopLink(tTransitStop &stop, uint16_t otherKey);         // 0x70F9C0
 	tLotLink *FindLotLink(tTransitStop &stop, short x, short z);            // 0x70F9F0
-	void ApplyTrafficToDestination(uint32_t travellers, short x, short z, uint8_t layer, uint8_t purpose);   // 0x714740
+	void ApplyTrafficToDestination(uint32_t travellers, short x, short z, uint8_t layer, uint8_t wealth);   // 0x714740
 	tCellConnection *FindConnection(int travelType, int x, int z)
 	{
 		for (tCellConnection *connection = connections[x][z]; connection; connection = connection->next)
@@ -224,17 +202,18 @@ inline tLotLink *cSC4TrafficSimulator::FindLotLink(tTransitStop &stop, short x, 
 }
 
 #pragma code_seg(".text$00719910")
-void cSC4TrafficSimulator::ApplyRoute(const void *route, uint32_t travellers, cSC4Rect destination, short toX, short toZ, int tripDirection, uint8_t purpose)
+void cSC4TrafficSimulator::ApplyRoute(std::vector<uint8_t> *route, uint32_t travellers, cSC4Rect destination, short toX, short toZ, int tripDirection, uint8_t wealth)
 {
-	cSC4CompressedRouteReader reader(route);
+	cSC4CompressedRouteReader reader;
+	reader.SetData(route);
 	std::vector<std::vector<unsigned long> > &junctionIDs = junctionGrid->GetData();
 	float cars = (float)travellers;
 	if (gOrdinanceSimulator->IsOrdinanceOn(0xa2bf1ddc))
 		cars = (float)ceil((float)travellers * 0.8f);
 	float tripCost = 0.0f;
 	float junctionCost = 0.0f;
-	tRouteCell cell;
-	if (!reader.GetNext(&cell))
+	cSC4CompressedRouteReader::UncompressedData cell;
+	if (!reader.GetNext(cell))
 		return;
 
 	cSC4Rect bounds;
@@ -306,8 +285,8 @@ void cSC4TrafficSimulator::ApplyRoute(const void *route, uint32_t travellers, cS
 			amount = (float)travellers;
 		int count = RoundToInt(amount);
 		bool inCity = cityRect.Contains(x, z);
-		tRouteCell nextCell;
-		bool isLast = !reader.GetNext(&nextCell);
+		cSC4CompressedRouteReader::UncompressedData nextCell;
+		bool isLast = !reader.GetNext(nextCell);
 		if (inCity)
 		{
 			if (FindConnection(kLayerTravelType[layer], x, z) && countsTraffic[layer])
@@ -363,7 +342,7 @@ void cSC4TrafficSimulator::ApplyRoute(const void *route, uint32_t travellers, cS
 					backFlow = (uint16_t)backTotal;
 				}
 			}
-			if (!isLast && nextCell.isFerry)
+			if (!isLast && nextCell.leavesStop)
 			{
 				uint16_t stopKey = StopKey(x, z);
 				tTransitStopMap::iterator found = ferryStops.find(stopKey);
@@ -420,7 +399,7 @@ void cSC4TrafficSimulator::ApplyRoute(const void *route, uint32_t travellers, cS
 		if (isLast)
 		{
 			if (tripDirection != 1)
-				ApplyTrafficToDestination(travellers, toX, toZ, layer, purpose);
+				ApplyTrafficToDestination(travellers, toX, toZ, layer, wealth);
 			break;
 		}
 		cell = nextCell;

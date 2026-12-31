@@ -6,6 +6,7 @@
 #include "cISC4City.h"
 #include "cISC4TrafficSimulator.h"
 #include "cISCPropertyHolder.h"
+#include "cSC4CompressedRouteReader.h"
 
 template <class T> class cRZAutoRefCount
 {
@@ -131,7 +132,7 @@ inline cFerryTrip_005736A0 &cFerryTrip_005736A0::operator=(const cFerryTrip_0057
 }
 
 // (a boat's way over a route: 0x34 bytes)
-struct cFerryCourse_005736A0
+struct FerryStationInformation_005736A0
 {
 	cRZAutoRefCount<cISC4Occupant_005736A0> station;
 	cRouteBytes_005736A0 route;            // +0x04
@@ -166,8 +167,8 @@ public:
 	virtual void vfn_0xBC_005736A0(); virtual void vfn_0xC0_005736A0(); virtual void vfn_0xC4_005736A0(); virtual void vfn_0xC8_005736A0();
 	virtual void vfn_0xCC_005736A0();
 	virtual void PushState(int state, int, float duration, int, int, int, int);   // +0xD0
-	void SetCourses(cFerryCourse_005736A0 outbound, cFerryCourse_005736A0 inbound, bool start);   // 0x0056F670
-	bool TruncatePath(int stepIndex);                                          // 0x0056D5F0
+	void Ferry_SetStationInformation(FerryStationInformation_005736A0 outbound, FerryStationInformation_005736A0 inbound, bool start);   // 0x0056F670
+	bool InvalidateLookaheadCell(int stepIndex);                                          // 0x0056D5F0
 	uint8_t pad_0x004[0x2a4 - 4];
 	std::vector<cPathStep_005736A0> path;                                               // +0x2a4
 };
@@ -232,30 +233,11 @@ public:
 	virtual void vfn_0xE8_005736A0(); virtual void vfn_0xEC_005736A0(); virtual void vfn_0xF0_005736A0(); virtual void vfn_0xF4_005736A0();
 	virtual void vfn_0xF8_005736A0();
 	virtual void DoAnimationTick(uint32_t tick, float elapsed);   // +0xFC
-	void UpdateSimSpeed_005736A0();                  // 0x00507BF0
+	void CalculateSimSpeedModifier();                  // 0x00507BF0
 	
 	protected:
 	uint8_t pad_0x004[0x44 - 4];
 	std::list<cSC4Watercraft_005736A0 *> automata;   // +0x44
-};
-
-struct sRouteCell_005736A0
-{
-	short x, z;
-	uint8_t inFlags, outFlags, isStep, entryEdge, exitEdge, field_0x09;
-};
-
-class cSC4CompressedRouteReader_005736A0
-{
-public:
-	void Open(const cRouteBytes_005736A0 *route);   // 0x006D64B0
-	bool GetNext(sRouteCell_005736A0 *cell);        // 0x006D6510
-
-	const cRouteBytes_005736A0 *bytes;
-	const uint8_t *next;
-	uint8_t stepsLeft, stepIndex, stepBits;
-	bool done;
-	sRouteCell_005736A0 cell;   // +0x0c
 };
 
 class cSC4WatercraftManager_005736A0 : public cSC4AutomataManager_005736A0
@@ -264,12 +246,12 @@ public:
 	virtual void DoAnimationTick(uint32_t tick, float elapsed);
 
 protected:
-	bool GetDockPosition_005736A0(cISC4Occupant_005736A0 *dock, cS3DVector3_005736A0 *position, cS3DVector3_005736A0 *direction, bool alongSide);   // 0x00568CE0
+	bool GetPropPositionAndOrientation(cISC4Occupant_005736A0 *dock, cS3DVector3_005736A0 *position, cS3DVector3_005736A0 *direction, bool alongSide);   // 0x00568CE0
 	bool ClearToLaunchBoat_005736A0(int x, int z, int radius);                                                 // 0x00568FD0
-	int GetPathPriority_005736A0(cSC4Watercraft_005736A0 *boat);             // 0x00566E60
-	void UpdateBoats_005736A0(float elapsed);                       // 0x005723D0
+	int BoatPriority(cSC4Watercraft_005736A0 *boat);             // 0x00566E60
+	void PopulateVisibleArea(float elapsed);                       // 0x005723D0
 	// body visible, as matched in 0056FD60.cpp
-	void CreateFerryCourses_005736A0(cFerryStationMap_005736A0::iterator station, cFerryTripInfo_005736A0 *trip, cFerryCourse_005736A0 *outbound, cFerryCourse_005736A0 *inbound)   // 0x0056FD60
+	void CreateFerryStruct(cFerryStationMap_005736A0::iterator station, cFerryTripInfo_005736A0 *trip, FerryStationInformation_005736A0 *outbound, FerryStationInformation_005736A0 *inbound)   // 0x0056FD60
 	{
 		float speed;
 		if (!trip->boat)
@@ -277,7 +259,7 @@ protected:
 		else
 			speed = trip->boat->GetRadius();
 		cS3DVector3_005736A0 direction, position;
-		GetDockPosition_005736A0((*station).second.dock, &position, &direction, false);
+		GetPropPositionAndOrientation((*station).second.dock, &position, &direction, false);
 		outbound->active = true;
 		position += direction * speed;
 		outbound->station = trip->trip.from;
@@ -294,7 +276,7 @@ protected:
 			if (destination != stations.end())
 			{
 				cS3DVector3_005736A0 direction, position;
-				GetDockPosition_005736A0((*destination).second.dock, &position, &direction, false);
+				GetPropPositionAndOrientation((*destination).second.dock, &position, &direction, false);
 				inbound->active = true;
 				position += direction * speed;
 				inbound->station = trip->trip.to;
@@ -310,17 +292,17 @@ protected:
 		}
 		else
 		{
-			cSC4CompressedRouteReader_005736A0 reader;
-			sRouteCell_005736A0 cell;
+			cSC4CompressedRouteReader reader;
+			cSC4CompressedRouteReader::UncompressedData cell;
 			int cells = 0;
-			reader.Open(&trip->trip.returnRoute);
-			while (reader.GetNext(&cell))
+			reader.SetData(&trip->trip.returnRoute);
+			while (reader.GetNext(cell))
 			{
 				++cells;
 				if (ClearToLaunchBoat_005736A0(cell.x, cell.z, 2))
 				{
-					sRouteCell_005736A0 nextCell;
-					if (reader.GetNext(&nextCell))
+					cSC4CompressedRouteReader::UncompressedData nextCell;
+					if (reader.GetNext(nextCell))
 					{
 						++cells;
 						cS3DVector3_005736A0 position, nextPosition;
@@ -344,7 +326,7 @@ protected:
 		}
 	}
 	bool LaunchFerry_005736A0(cFerryStationMap_005736A0::iterator from, cFerryStationMap_005736A0::iterator to, cFerryTripInfo_005736A0 *trip);   // 0x00570DF0
-	bool LaunchHarborBoat_005736A0(cHarborMap_005736A0::iterator harbor, uint32_t boatType);                                   // 0x005710A0
+	bool CreateMarinaBoat(cHarborMap_005736A0::iterator harbor, uint32_t boatType);                                   // 0x005710A0
 
 	uint8_t pad_0x048[0xa88 - 0x48];
 	bool ferryTripsChanged;        // +0xa88
@@ -360,7 +342,7 @@ extern float DAT_00b0a184, DAT_00b0a188_005736A0;   // (their intervals)
 #pragma code_seg(".text$005736A0")
 void cSC4WatercraftManager_005736A0::DoAnimationTick(uint32_t tick, float elapsed)
 {
-	UpdateSimSpeed_005736A0();
+	CalculateSimSpeedModifier();
 	if (DAT_00b21b9c_005736A0)
 	{
 		cSC4AutomataManager_005736A0::DoAnimationTick(tick, elapsed);
@@ -405,7 +387,7 @@ void cSC4WatercraftManager_005736A0::DoAnimationTick(uint32_t tick, float elapse
 			cSC4Watercraft_005736A0 *boat = *i;
 			if (boat && boat->path.size())
 			{
-				int priority = GetPathPriority_005736A0(boat);
+				int priority = BoatPriority(boat);
 				for (std::list<cSC4Watercraft_005736A0 *>::iterator j = automata.begin(); j != automata.end(); ++j)
 				{
 					cSC4Watercraft_005736A0 *other = *j;
@@ -413,7 +395,7 @@ void cSC4WatercraftManager_005736A0::DoAnimationTick(uint32_t tick, float elapse
 					{
 						int stepCount = boat->path.size();
 						int otherStepCount = other->path.size();
-						int otherPriority = GetPathPriority_005736A0(other);
+						int otherPriority = BoatPriority(other);
 						for (int step = 0; step < stepCount - 1; ++step)
 						{
 							for (int otherStep = 0; otherStep < otherStepCount - 1; ++otherStep)
@@ -426,9 +408,9 @@ void cSC4WatercraftManager_005736A0::DoAnimationTick(uint32_t tick, float elapse
 									else
 									{
 										if (priority <= otherPriority)
-											other->TruncatePath(otherStep);
+											other->InvalidateLookaheadCell(otherStep);
 										else
-											boat->TruncatePath(step);
+											boat->InvalidateLookaheadCell(step);
 										goto nextBoat;
 									}
 								}
@@ -441,7 +423,7 @@ void cSC4WatercraftManager_005736A0::DoAnimationTick(uint32_t tick, float elapse
 		}
 	}
 
-	UpdateBoats_005736A0(elapsed);
+	PopulateVisibleArea(elapsed);
 
 	if (ferryTripsChanged)
 	{
@@ -467,9 +449,9 @@ void cSC4WatercraftManager_005736A0::DoAnimationTick(uint32_t tick, float elapse
 					known->trip = *current;
 					if (known->boat)
 					{
-						cFerryCourse_005736A0 outbound, inbound;
-						CreateFerryCourses_005736A0(station, known, &outbound, &inbound);
-						known->boat->SetCourses(outbound, inbound, false);
+						FerryStationInformation_005736A0 outbound, inbound;
+						CreateFerryStruct(station, known, &outbound, &inbound);
+						known->boat->Ferry_SetStationInformation(outbound, inbound, false);
 					}
 				}
 				else
@@ -541,11 +523,11 @@ void cSC4WatercraftManager_005736A0::DoAnimationTick(uint32_t tick, float elapse
 		if ((*harbor).first && !(*harbor).second)
 		{
 			if ((*harbor).first->AsPropertyHolder()->HasProperty(0x6c36283c))
-				LaunchHarborBoat_005736A0(harbor, 0x4411);
+				CreateMarinaBoat(harbor, 0x4411);
 			else if ((*harbor).first->AsPropertyHolder()->HasProperty(0xcc3a1723))
-				LaunchHarborBoat_005736A0(harbor, 0x4419);
+				CreateMarinaBoat(harbor, 0x4419);
 			else
-				LaunchHarborBoat_005736A0(harbor, 0x4416);
+				CreateMarinaBoat(harbor, 0x4416);
 		}
 	}
 
