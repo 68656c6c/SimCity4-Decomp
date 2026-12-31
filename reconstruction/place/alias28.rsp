@@ -1,3 +1,6 @@
+"/alternatename:?GetUserData@cRZOStreamBase@@UAEPAVcIGZVariant@@XZ=?GetType@cRZMessage2Standard@@UBEIXZ"
+"/alternatename:?GetUserDataPath_004DEDF0_004DEDF0@@YAXPAVcRZString@@@Z=?G24UserDataDirectory@@YAXH@Z"
+"/alternatename:?GetUserDirectory_007CFE10@@YAXPAVcRZString@@@Z=?gm66_00602270@@YAXH@Z"
 "/alternatename:?GetUserName@cFileVersionInfo_007CF780@@QAE_NPAVcRZString@@PBV2@@Z=?RZGetUserNameString@@YG_NPAVcRZString@@PBV1@@Z"
 "/alternatename:?GetUserNameString@cFileVersionInfo_007B8330@@QAE_NPAVcRZString@@PBV2@@Z=?RZGetUserNameString@@YG_NPAVcRZString@@PBV1@@Z"
 "/alternatename:?GetUsername@cRZURL_00823A90@@QAEABVcRZString@@XZ=?G310_00823860@@YIPAXPAUG310_U@@@Z"
@@ -989,5 +992,3 @@
 "/alternatename:?Init@tFileRd@@QAEXXZ=?AddRef@f104FileRd@@UAEIXZ"
 "/alternatename:?Init@tHoleSetD5@@QAEXXZ=??0?$map@IPAVcIGZVariant@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIPAVcIGZVariant@@@_STL@@@3@@_STL@@QAE@XZ"
 "/alternatename:?Init@tRandomObjD5@@QAEXH@Z=??0cRZRandom@@QAE@I@Z"
-"/alternatename:?InitAcceleratedTables_00A66B63@@YAXXZ=?FUN_00a6b8af_00A6B8AF@@YAXXZ"
-"/alternatename:?InitApplicationServices_007B1900@cSC4WinRegionScreen_007B1900@@AAEXXZ=?Init@Scr@@QAEXXZ"

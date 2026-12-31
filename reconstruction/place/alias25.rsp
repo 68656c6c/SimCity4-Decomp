@@ -1,3 +1,6 @@
+"/alternatename:?G257_Alloc_0063C1C0@@YAPAXI@Z=?RZSTLAlloc@@YAPAXI@Z"
+"/alternatename:?G257_Alloc_0090CF54@@YAPAXI@Z=?RZSTLAlloc@@YAPAXI@Z"
+"/alternatename:?G257_Rebal_004A83A0@@YAXPAUG257_N_004A83A0@@PAPAU1@@Z=?_Rebalance@@YAXPAU_Rb_tree_node_base@@AAPAU1@@Z"
 "/alternatename:?G257_Rebal_0063C1C0@@YAXPAUG257_N_0063C1C0@@PAPAU1@@Z=?_Rebalance@@YAXPAU_Rb_tree_node_base@@AAPAU1@@Z"
 "/alternatename:?G258F_0090CF63_00511900@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"
 "/alternatename:?G259Free_005E5620@@YAXPAX@Z=?G84L_DelArr_005E5620@@YAXPAX@Z"
@@ -1000,5 +1003,3 @@
 "/alternatename:?GetBounds_005DF880_005DF880@D_5DF880_005DF880_005DF880@@$4PPPPPPPM@A@AEHXZ=?m008018B0@?$vtdOB8@$0A@@@$4PPPPPPPM@LI@AEXXZ"
 "/alternatename:?GetBounds_005E17C0@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHXZ=?FUN_005e19b0@cThis_005E19B0@@QAEXXZ"
 "/alternatename:?GetBounds_007C3F80@@YAXPBUcVector2_007C3F80@@HPAU1@1@Z=?FUN_005d6ba0@@YAXPAMH00@Z"
-"/alternatename:?GetBowPosition@cSC4Watercraft@@QAE?AUcS3DVector3@@XZ=?F@S_00567AB0_00567AB0@@QAE?AUcS3DVector3@@XZ"
-"/alternatename:?GetBoxCorners_007D5030@@YAXABUcS3DBoundingBox_007D5030@@PAUcS3DVector3_007D5030@@@Z=?FUN_00800fa0@@YAXPAMPAUcS3DVector3@@@Z"

@@ -1,3 +1,5 @@
+"/alternatename:?IsEqual@cRZString@@UBE_NPBVcIGZString@@_N@Z$F=?IsEqual@cRZString@@UBE_NPBVcIGZString@@_N@Z"
+"/alternatename:?IsEqual@cRZStringF@@UBE_NABVcIGZString@@_N@Z=?IsEqual@cRZString@@UBE_NABVcIGZString@@_N@Z"
 "/alternatename:?IsEqual@cRZStringF@@UBE_NPBDI_N@Z=?IsEqual@cRZString@@UBE_NPBDI_N@Z"
 "/alternatename:?IsEqual@cRZStringF@@UBE_NPBVcIGZString@@_N@Z=?IsEqual@cRZString@@UBE_NPBVcIGZString@@_N@Z"
 "/alternatename:?IsEqual@cRZString_00451260@@UBE_NPBVcIGZString_00451260@@_N@Z=?IsEqual@cRZString@@UBE_NPBVcIGZString@@_N@Z"
@@ -916,4 +918,3 @@
 "/alternatename:?MakeColor@cWin687C20Primary@@QAEIIII@Z=?MakeFillColor@cGZWin@@UAEIEEE@Z"
 "/alternatename:?MakeDefaultStaticFloraData_006B0220_006B12D0@FloraSim_006B12D0@@QAEXPAUFloraData_006B12D0@@@Z=?MakeDefaultStaticFloraData_006B0220@@YGXPAI@Z"
 "/alternatename:?MakeDirectory91B738@@YA_NABVcRZString@@@Z=?MakeDirectoryTree@cRZDirectory@@SA_NABVcRZString@@@Z"
-"/alternatename:?MakeDirectoryName_004A5BE0@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PBV12@D@Z=?F408AE0_0044D440_0044D440@@YAPAUS40_D440_0044D440@@PAU1@PBU1@D@Z"

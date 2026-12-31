@@ -1,3 +1,5 @@
+/INCLUDE:??_C@_0BO@IFBOLHFC@AIMaxTurnChangePerMillisecond?$AA@
+/INCLUDE:??_C@_0BO@IPKGADA@kDoAutoZoomAndRotationChanges?$AA@
 /INCLUDE:??_C@_0BO@JCMHMBCK@Can?8t?5specify?5LOD?5in?5a?5select?$AA@
 /INCLUDE:??_C@_0BO@JMCIHEMD@g_nd_connection_present_water?$AA@
 /INCLUDE:??_C@_0BO@MCPPAKOG@Could?5not?5set?5global?5property?$AA@
@@ -835,6 +837,7 @@
 /INCLUDE:??_C@_0M@PHMGKGIP@CPUPriority?$AA@
 /INCLUDE:??_C@_0M@PJFAFINA@Sint16?3?$CFd?3?$HL?$AA@
 /INCLUDE:??_C@_0M@PJHCLKAJ@ThrottleMax?$AA@
+/INCLUDE:??_C@_0M@PJIDDHEL@total_funds?$AA@
 /INCLUDE:??_C@_0M@PKIDMIM@24HourClock?$AA@
 /INCLUDE:??_C@_0M@PKODFNFB@minmaxvalue?$AA@
 /INCLUDE:??_C@_0M@PLDNKMD@SetSeaLevel?$AA@
@@ -1017,6 +1020,7 @@
 /INCLUDE:??_C@_0O@BOIHNCOE@route?3?5?$CFd?0?5?$CFd?$AA@
 /INCLUDE:??_C@_0O@BOPDKANB@not?5specified?$AA@
 /INCLUDE:??_C@_0O@BPGMOOAJ@g_num_museums?$AA@
+/INCLUDE:??_C@_0O@CABMEJBM@deposit_funds?$AA@
 /INCLUDE:??_C@_0O@CBLIDGEI@failure_money?$AA@
 /INCLUDE:??_C@_0O@CDEHGHIH@coloroutlinel?$AA@
 /INCLUDE:??_C@_0O@CEDDDMIK@optionsetsize?$AA@
@@ -1878,5 +1882,3 @@
 /INCLUDE:?Blit_0083FC90@@YAXPAIHUcGZBufferSurfaceDesc@@1UcSpanImageInfo@@@Z
 /INCLUDE:?Blit_00840A20@@YAXPAIHUcGZBufferSurfaceDesc@@1UcSpanImageInfo@@@Z
 /INCLUDE:?Blit_008412E0@@YAXPAIHUcGZBufferSurfaceDesc@@1UcSpanImageInfo@@@Z
-/INCLUDE:?Blit_008417B0@@YAXPAIHUcGZBufferSurfaceDesc@@1UcSpanImageInfo@@@Z
-/INCLUDE:?Blit_00842110@@YAXPAIHUcGZBufferSurfaceDesc@@1UcSpanImageInfo@@@Z

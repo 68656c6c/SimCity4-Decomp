@@ -1,3 +1,4 @@
+/INCLUDE:??_C@_07ILALEAGF@bluebar?$AA@
 /INCLUDE:??_C@_07ILIDBOGA@nd_type?$AA@
 /INCLUDE:??_C@_07ILNBOIJH@Aliases?$AA@
 /INCLUDE:??_C@_07IONKNFNO@no?5park?$AA@
@@ -1208,6 +1209,7 @@
 /INCLUDE:??_C@_0BE@BMBOHDKF@l_power_plant_age_h?$AA@
 /INCLUDE:??_C@_0BE@CCFCOIHA@Not?5inside?5a?5block?$CB?$AA@
 /INCLUDE:??_C@_0BE@CDPKLCKE@atmospheric_effects?$AA@
+/INCLUDE:??_C@_0BE@CFHCIJKL@cSC4BudgetSimulator?$AA@
 /INCLUDE:??_C@_0BE@CLBHIOGC@Add?5New?5Prop?4?4?4?5?$CIP?$CJ?$AA@
 /INCLUDE:??_C@_0BE@CMIEGIJB@Power?5produced?3?5?$CFd?6?$AA@
 /INCLUDE:??_C@_0BE@COMEBFKG@g_num_izone_h_tiles?$AA@
@@ -1913,5 +1915,3 @@
 /INCLUDE:??_C@_0BO@HPHOELJA@?$CK?$CK?$CK_NOT_IN_TEXT_DATABASE_?$CK?$CK?$CK?5?$AA@
 /INCLUDE:??_C@_0BO@IEICNJMN@?$GAwhile?8?5condition?5too?5complex?$AA@
 /INCLUDE:??_C@_0BO@IELKJNJC@TRACK?5ERROR?3?5kTrackCmdCmp?5Src?$AA@
-/INCLUDE:??_C@_0BO@IFBOLHFC@AIMaxTurnChangePerMillisecond?$AA@
-/INCLUDE:??_C@_0BO@IPKGADA@kDoAutoZoomAndRotationChanges?$AA@

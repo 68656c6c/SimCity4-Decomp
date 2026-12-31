@@ -1,3 +1,5 @@
+"/alternatename:?QueryInterface@Holder93_3@@UAE_NIPAPAX@Z=?QueryInterface@cRZUnknown@@UAE_NIPAPAX@Z"
+"/alternatename:?QueryInterface@IEffectMapsSecond_0058FA60@@UAEXXZ=?m0058D9E0@?$gthkD10@$0A@@@WBA@AEXXZ"
 "/alternatename:?QueryInterface@IEffectMaps_0058FA60@@UAEXXZ=?m0058D9E0@?$gthkDC@$0A@@@WM@AEXXZ"
 "/alternatename:?QueryInterface@IEffectsDraw_0058FA60@@UAEXXZ=?m0058D9E0@?$gthkD4@$0A@@@W3AEXXZ"
 "/alternatename:?QueryInterface@IEffectsManager_0058FA60@@UAEXXZ=?QueryInterface@G308_C@@UAE_NIPAPAX@Z"
@@ -968,4 +970,3 @@
 "/alternatename:?RZSprintf_007898A0@@YAXPAVcRZString@@PBDZZ=?Sprintf@cRZString@@QAAAAV1@PBDZZ"
 "/alternatename:?RZStdToString_008F8C5A@@YAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAVcRZString@@@Z=?RZCharStringToRZString@@YAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAUsStr78@@@Z"
 "/alternatename:?RZStrFree882_004D0EE0_004D0EE0@@YAXPAX@Z=?RZSTLFree@@YAXPAX@Z"
-"/alternatename:?RZStrToUL_0052EB80@@YAKPBDPAPADH@Z=_strtoul"

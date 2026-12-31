@@ -6560,6 +6560,7 @@ $L6758
 ??1?$cRZSysServPtrGame@VcIGZFontService@@$0GFGLIOPM@$0FGLJAGO@@@QAE@XZ
 ??1?$cRZSysServPtrGame@VcIGZFontSystem_00993EA8@@$0CCMCOLBP@$0MCMCOLAP@@@QAE@XZ
 ??1?$cRZSysServPtrGame@VcIGZGraphicSystem@@$0HDCIDM@$0MEBGACFM@@@QAE@XZ
+??1?$cRZSysServPtrGame@VcIGZLua5@@$0OIJIONAD@$0OLOAOIGA@@@QAE@XZ
 ??1?$cRZSysServPtrGame@VcIGZLua5_00594A30@@$0OIJIONAD@$0OLOAOIGA@@@QAE@XZ
 ??1?$cRZSysServPtrGame@VcIGZLua5_00595060@@$0OIJIONAD@$0OLOAOIGA@@@QAE@XZ
 ??1?$cRZSysServPtrGame@VcIGZMessageServer2@@$0GFCCJEMH@$0EPKIEFL@@@QAE@XZ
@@ -14528,6 +14529,7 @@ $L6758
 ??_C@_06OJAIHGIC@unused?$AA@
 ??_C@_06OJHGLDPL@?$CInull?$CJ?$AA@
 ??_C@_06OKAKCHFA@newjob?$AA@
+??_C@_06OKFJEKDB@budget?$AA@
 ??_C@_06OLAPKHEJ@frames?$AA@
 ??_C@_06OLMBOMJH@Rotate?$AA@
 ??_C@_06OMDHIKNA@?$CFs?0?5?$CFs?$AA@
@@ -16078,6 +16080,7 @@ $L6758
 ??_C@_0BE@CBBDHBEP@stack?5overflow?5?$CI?$CFs?$CJ?$AA@
 ??_C@_0BE@CCFCOIHA@Not?5inside?5a?5block?$CB?$AA@
 ??_C@_0BE@CDPKLCKE@atmospheric_effects?$AA@
+??_C@_0BE@CFHCIJKL@cSC4BudgetSimulator?$AA@
 ??_C@_0BE@CLBHIOGC@Add?5New?5Prop?4?4?4?5?$CIP?$CJ?$AA@
 ??_C@_0BE@CMIEGIJB@Power?5produced?3?5?$CFd?6?$AA@
 ??_C@_0BE@COMEBFKG@g_num_izone_h_tiles?$AA@
@@ -18037,6 +18040,7 @@ $L6758
 ??_C@_0M@PHMGKGIP@CPUPriority?$AA@
 ??_C@_0M@PJFAFINA@Sint16?3?$CFd?3?$HL?$AA@
 ??_C@_0M@PJHCLKAJ@ThrottleMax?$AA@
+??_C@_0M@PJIDDHEL@total_funds?$AA@
 ??_C@_0M@PKIDMIM@24HourClock?$AA@
 ??_C@_0M@PKODFNFB@minmaxvalue?$AA@
 ??_C@_0M@PLDNKMD@SetSeaLevel?$AA@
@@ -18237,6 +18241,7 @@ $L6758
 ??_C@_0O@BOIHNCOE@route?3?5?$CFd?0?5?$CFd?$AA@
 ??_C@_0O@BOPDKANB@not?5specified?$AA@
 ??_C@_0O@BPGMOOAJ@g_num_museums?$AA@
+??_C@_0O@CABMEJBM@deposit_funds?$AA@
 ??_C@_0O@CBLIDGEI@failure_money?$AA@
 ??_C@_0O@CDEHGHIH@coloroutlinel?$AA@
 ??_C@_0O@CEDDDMIK@optionsetsize?$AA@
@@ -24331,6 +24336,7 @@ $L6758
 ?CallProtected@LuaB@@QAEHHHHH@Z
 ?CallProtected@LuaB_00880570@@QAEHHHHH@Z
 ?CallProtected@LuaIface40@@QAEHHH@Z
+?CallProtected@cGZLua5Thread@@UAEHHHH_N@Z
 ?CallProtected@cSCLua@@UAEHHHH_N@Z
 ?CallSlot6@cSlotCaller@@QAEIIPAUcTarget@@I@Z
 ?CallSlot7@cSlotCaller@@QAEIIPAUcTarget@@I@Z
@@ -32126,6 +32132,7 @@ $L6758
 ?DAT_00b47b4c@@3PADA
 ?DAT_00b47b50@@3PADA
 ?DAT_00b47b5c_0068B400@@3EA
+?DAT_00b47b70@@3_NA
 ?DAT_00b47b78_00693450@@3URand_00693450@@A
 ?DAT_00b48540@@3DA
 ?DAT_00b48544@@3PADA
@@ -53739,6 +53746,7 @@ $L6758
 ?GetMinMax@cGZWinSpinner@@UAE_NPAH0@Z
 ?GetMinMaxAverage@cSC4HistoryWarehouse_00476280@@UAE_NKABVcIGZDate_00476280@@0AAM11@Z
 ?GetMinMaxInfo@cGZWinBtn@@UAE_NPAUcRZRect@@@Z
+?GetMinMaxInfo@cGZWinBtn@@UBE_NAAUcRZRect@@@Z
 ?GetMinMaxInfo@cGZWinCombo@@UAE_NPAH@Z
 ?GetMinMaxInfo@cGZWinLineInput@@UAE_NPAUcRZRect@@@Z
 ?GetMinMaxInfo@cGZWinScrollbar@@UBE_NAAUcRZRect@@@Z
@@ -57230,6 +57238,7 @@ $L6758
 ?Init@cSC4AutomataManager_005066B0@@QAE_NXZ
 ?Init@cSC4AutomataScriptSystem_00523C80@@QAE_NXZ
 ?Init@cSC4Automaton_0056DE40@@UAE_NXZ
+?Init@cSC4BudgetSimulator@@UAE_NXZ
 ?Init@cSC4BuildingDevelopmentSimulator_0069D240@@QAE_NXZ
 ?Init@cSC4CellGrid_0051C090@@QAE_NXZ
 ?Init@cSC4City@@UAE_NXZ
@@ -63636,6 +63645,7 @@ $L6758
 ?PostD_007CB530@R684_007CB530@@QAEIXZ
 ?PostFloraTypesUpdatedMessage@G153_006B05E0@@QAEXXZ
 ?PostFrameWorkInit@cGZApp@@UAE_NXZ
+?PostFundsChanged@cSC4BudgetSimulator@@QAEXXZ
 ?PostGameMessage_0042D150@@YA_NIHHHHPAX@Z
 ?PostIdleMessageToSelf@cRZNetCommandGenerator@@AAEXXZ
 ?PostInc@RbIt@@QAE?AU1@H@Z
@@ -66972,6 +66982,7 @@ $L6758
 ?ReadSimulatorTunableValues@TD830_00706FC0@@QAEXXZ
 ?ReadSimulatorTunableValues@cSC424HourClock@@QAEXXZ
 ?ReadSimulatorTunableValues@cSC4AuraSimulator_0068D700@@QAEXXZ
+?ReadSimulatorTunableValues@cSC4BudgetSimulator@@QAEXXZ
 ?ReadSimulatorTunableValues@cSC4BudgetSimulator_00692210@@QAEXXZ
 ?ReadSimulatorTunableValues@cSC4BuildingDevelopmentSimulator_006959E0@@QAEXXZ
 ?ReadSimulatorTunableValues@cSC4FlammabilitySimulator_006AEB50@@QAEXXZ
@@ -67527,7 +67538,10 @@ $L6758
 ?RegisterResource@cGZPersistResourceManager@@UAE_NPAVcIGZPersistResource@@@Z
 ?RegisterResourceInternal@cGZPersistResourceManager@@UAE_NABUcGZPersistResourceKey@@PAVcIGZPersistResource@@@Z
 ?RegisterResourceTypes@cSCResourceCatalogView_00686D30@@AAEXXZ
+?RegisterScriptField@@YAXPA_JPBDP6AXXZPAVcSC4BudgetSimulator@@H3PAVcIGZLua5@@@Z
 ?RegisterScriptField_0042C0E0@@YAHPAXPBDP6A_NH0DPAVcIGZLua5_0042C0E0@@@Z0H02@Z
+?RegisterScriptFunction@@YAXP6AXXZPBD0PAVcSC4BudgetSimulator@@H2PAVcIGZLua5@@@Z
+?RegisterScriptObject@@YAXPAVcSC4BudgetSimulator@@PBDHHHPAVcIGZLua5@@@Z
 ?RegisterScriptObject_0042C0E0@@YAHPAXPBD0HHPAVcIGZLua5_0042C0E0@@@Z
 ?RegisterShutdownCallbackFunction@cSC4App@@UAE_NP6A_NPAX@Z0@Z
 ?RegisterTag8BF160@@YAXPAUcLuaHostImpl@@@Z
@@ -70316,6 +70330,7 @@ $L6758
 ?ScreenToWorldRay@cSC4View_004672E0@@QAEXHHPAUcS3DVector3@@0@Z
 ?ScriptAgeField_0042C0E0@@YA_NHPAXDPAVcIGZLua5_0042C0E0@@@Z
 ?ScriptArgSetupThreadArguments@cGZLuaScriptServer_008B2540@@QAE_NPAULuaThreadData_008B2540@@@Z
+?ScriptDepositFunds@@YAXXZ
 ?ScriptMoveValues_008BCD50@@YAXPAUsScriptState_008BCD50@@0H@Z
 ?ScriptNameField_0042C0E0@@YA_NHPAXDPAVcIGZLua5_0042C0E0@@@Z
 ?ScriptNewThread_008BCD50@@YAPAUsScriptState_008BCD50@@PAU1@@Z
@@ -70323,6 +70338,7 @@ $L6758
 ?ScriptPushPointer_008BCD50@@YAXPAUsScriptState_008BCD50@@PAX@Z
 ?ScriptSetRaw_008BCD50@@YAXPAUsScriptState_008BCD50@@H@Z
 ?ScriptSetTop_008BCD50@@YAXPAUsScriptState_008BCD50@@H@Z
+?ScriptTotalFunds@@YAXXZ
 ?ScrollByViewportAngle@Cam62_007F6200@@QAE_NHM@Z
 ?ScrollCallback_009BFF6E@cGZWinTextEdit_009BFF6E@@SAXPAX@Z
 ?ScrollCellsHorizontally@cGZWinGrid@@UAE_NH@Z
@@ -84585,6 +84601,7 @@ $L6758
 ?gApeEscapeController_0069E010@@3PBDB
 ?gApp4CA_004CA090@@3PAUApp4CA_004CA090@@A
 ?gApp@@3PAUcGameApp@@A
+?gApp@@3PAVcISC4App@@A
 ?gAppData_004AC040@@3PADA
 ?gAppName_0044C320@@3PBDB
 ?gAppView_00756D20@@3PAVcSC4AppView_00756D20@@A
@@ -84756,6 +84773,7 @@ $L6758
 ?gCellsPerMeter_007482C0_00742F60@@3MA
 ?gCellsPerStrip@@3HA
 ?gCellsPerStrip_00758EA0@@3IA
+?gCheatCodeManager@@3PAVcIGZCheatCodeManager@@A
 ?gCheatCodeManager_00594A30@@3PAVcIGZCheatCodeManager_00594A30@@A
 ?gCheatCodeManager_005C8830@@3PAVcIGZCheatCodeManager@@A
 ?gCheatCodeManager_007B1900@@3PAVcIGZCheatCodeManager_007B1900@@A
@@ -85273,6 +85291,7 @@ $L6758
 ?gHighCliffTextures_0074C800@@3PAIA
 ?gHighwayBridge_00623310@@3UcSC4NetworkTypeInfo_00623310@@A
 ?gHistory@@3PAVcISC4HistoryWarehouseI@@A
+?gHistoryWarehouse@@3PAVcISC4HistoryWarehouse@@A
 ?gHistoryWarehouse_006A8FF0@@3PAVcISC4HistoryWarehouse@@A
 ?gHistoryWarehouse_006EE960@@3PAVcISC4HistoryWarehouse_006EE960@@A
 ?gHistory_0079BD00@@3V?$vector@UtHistoryEntry_0079BD00@@V?$allocator@UtHistoryEntry_0079BD00@@@_STL@@@_STL@@A
@@ -85376,6 +85395,7 @@ $L6758
 ?gLM833f_005E3070@@3PAUILM833f_005E3070@@A
 ?gLUAExtensionsCollector@@3VcLUAExtensionsCollector@@A
 ?gLUAExtensionsCollectorUI@@3VcLUAExtensionsCollectorUI@@A
+?gLandValueSimulator@@3PAVcISC4LandValueSimulator@@A
 ?gLandValueSimulator_004C9520@@3PAVcISC4LandValueSimulator_004C9520@@A
 ?gLandfillDeveloper_00528580@@3PAUcISC4LandfillDeveloper_00528580@@A
 ?gLangStr1@@3PBDB
@@ -90493,6 +90513,7 @@ $L6758
 ?kMinCondition_00438EA0@@3MB
 ?kMinCondition_0043A0B0@@3MB
 ?kMinPadP@@3HB
+?kMoolahCheat@@3PBDB
 ?kMuseums_00b20824@@3V?$vector@IV?$allocator@I@_STL@@@_STL@@B
 ?kNeighborConnectionTypes_00628BD0@@3QBHB
 ?kNeighborX_00723620@@3QBHB
@@ -90555,6 +90576,7 @@ $L6758
 ?kRZNoLineStartKorean@@3QBGB
 ?kReceiverKey_005276A0@@3QBDB
 ?kRegionIconTypes_007B5430@@3QBUtRegionIconType_007B5430@@B
+?kRiskyMoneyCheat@@3PBDB
 ?kRotationMasks_00609A00@@3QBEB
 ?kRouteCapacity_00723620@@3QBGB
 ?kSC4CityFileExtension_005DC400@@3PBDB
@@ -90656,6 +90678,7 @@ $L6758
 ?kVtbl4444@@3QBDB
 ?kWallTriangles@@3QBUcTriangleIndices@@B
 ?kWaterCellShrinkEffect_00529B80@@3PBDB
+?kWeaknessPaysCheat@@3PBDB
 ?kWhite_005ADD50@@3UcS3DVector3_005ADD50@@B
 ?kWhite_00735F40@@3UcS3DVector3@@B
 ?kWordEnds@@3VcRZString@@B

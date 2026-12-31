@@ -39476,3 +39476,10 @@
 00000000 X ?Assist_DirIntoCell@cSC4Watercraft@@QAEXHAAH0@Z  # src/game/cSC4Watercraft/GM413_00567000_M.cpp
 00000000 X ?Engine_AIPickLocation@cSC4Watercraft@@QAEDXZ  # src/game/cSC4Watercraft/GM413_00567000_M.cpp
 00000000 X ?AddShadowDecal@cSTEOverlayManager@@QAEHIABUtVec2@@MM_N@Z  # src/game/cSTEOverlayManager/SUB12310224_0073B3B0_MU.cpp
+00000000 X ??_C@_06OKFJEKDB@budget?$AA@  # src/game/cSC4BudgetSimulator/SUB12310233_00692FF0_MU.cpp
+00000000 X ??_C@_0BE@CFHCIJKL@cSC4BudgetSimulator?$AA@  # src/game/cSC4BudgetSimulator/SUB12310233_00692FF0_MU.cpp
+00000000 X ??_C@_0M@PJIDDHEL@total_funds?$AA@  # src/game/cSC4BudgetSimulator/SUB12310233_00692FF0_MU.cpp
+00000000 X ??_C@_0O@CABMEJBM@deposit_funds?$AA@  # src/game/cSC4BudgetSimulator/SUB12310233_00692FF0_MU.cpp
+00000000 X ?Init@cSC4BudgetSimulator@@UAE_NXZ  # src/game/cSC4BudgetSimulator/SUB12310233_00692FF0_MU.cpp
+00000000 X ?CallProtected@cGZLua5Thread@@UAEHHHH_N@Z  # src/game/cGZLua5Thread/SUB12310233_008B8F30_MU.cpp
+00000000 X ?GetMinMaxInfo@cGZWinBtn@@UBE_NAAUcRZRect@@@Z  # src/o1/cGZWinBtn/SUB12310233_009B07B7_MU.cpp

@@ -1,3 +1,4 @@
+"/alternatename:?GetNextSwitchPathSegment_00435540@SimDispatch434_00435540@@QAE_NPAV?$deque@USwitchSeg_00435540@@V?$allocator@USwitchSeg_00435540@@@_STL@@@_STL@@_N@Z=?GetNextSwitchPathSegment@SimDispatch434_00434E30@@QAE_NPAV?$deque@USwitchSeg_00434E30@@V?$allocator@USwitchSeg_00434E30@@@_STL@@@_STL@@_N@Z"
 "/alternatename:?GetNext_00607AD0@NCC879_00607AD0@@QAE_NPAHPBQAUOcc879_00607AD0@@PAPAU2@PA_N@Z=?GetNextOccupant@cSC4NetworkConstructionCrew@@QAE_NABV?$list@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@ABQAVcISC4NetworkOccupant@@AAPAV4@AA_N@Z"
 "/alternatename:?GetNode@TripMap@@QAEPAUTripNode@@I@Z=?Get@G145H_006D7730@@QAEPAUG145Nd_006D7730@@I@Z"
 "/alternatename:?GetNode@cTripNodeHashMap_006D8A90@@QAEPAUcTripNode_006D8A90@@I@Z=?Get@G145H_006D7730@@QAEPAUG145Nd_006D7730@@I@Z"
@@ -792,6 +793,3 @@
 "/alternatename:?GetUserData@cRZIStream@@UAEPAVcIGZVariant@@XZ=?GetType@cRZMessage2Standard@@UBEIXZ"
 "/alternatename:?GetUserData@cRZIStreamBase@@UAEPAVcIGZVariant@@XZ=?GetType@cRZMessage2Standard@@UBEIXZ"
 "/alternatename:?GetUserData@cRZOStream@@UAEPAVcIGZVariant@@XZ=?GetType@cRZMessage2Standard@@UBEIXZ"
-"/alternatename:?GetUserData@cRZOStreamBase@@UAEPAVcIGZVariant@@XZ=?GetType@cRZMessage2Standard@@UBEIXZ"
-"/alternatename:?GetUserDataPath_004DEDF0_004DEDF0@@YAXPAVcRZString@@@Z=?G24UserDataDirectory@@YAXH@Z"
-"/alternatename:?GetUserDirectory_007CFE10@@YAXPAVcRZString@@@Z=?gm66_00602270@@YAXH@Z"

@@ -1,3 +1,4 @@
+"/alternatename:?ClipPolygonToEdge2D@@YAXPBUcS3DVector2@@00HPAU1@HPAH@Z=?ClipPolygonToEdge2D_005D7800@@YAXPBUcS3DVector2@@00HPAU1@HPAH@Z"
 "/alternatename:?ClipPolygonXZ_006185C0@cMeshClipper_006185C0@@QAEXPBGPBIH@Z=?ClipPolygonXZ@cMeshClipper_00616F60@@QAEXPBGPBIH@Z"
 "/alternatename:?ClipPolygonXZ_006187D0@cColorMeshClipper_006187D0@@QAEXPBGPBIH@Z=?ClipPolygonXZ@cColorMeshClipper_00617980@@QAEXPBGPBIH@Z"
 "/alternatename:?ClipPolygonXZ_006187D0@cMeshClipper_006187D0@@QAEXPBGPBIH@Z=?ClipPolygonXZ@cColorMeshClipper_00617980@@QAEXPBGPBIH@Z"
@@ -752,5 +753,3 @@
 "/alternatename:?Ctor8BD600@cLuaThreadsR@@QAEPAU1@XZ=??0cLuaThreads@@QAE@XZ"
 "/alternatename:?Ctor915cb7@G139R_007795A0@@QAEPAXH@Z=??0cRZVariant@@QAE@PAX@Z"
 "/alternatename:?Ctor9166d4@G89Y_Raw_0061A120@@QAEPAUG89Y_V_0061A120@@XZ=??0cRZVariant@@QAE@XZ"
-"/alternatename:?Ctor97212d@PF876@@QAEPAU1@XZ=??0cGZDBSegmentPackedFile@@QAE@XZ"
-"/alternatename:?Ctor@B5E@@QAEXXZ=??0G1278_PropEE0@@QAE@XZ"

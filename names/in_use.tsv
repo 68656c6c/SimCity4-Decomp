@@ -5258,3 +5258,6 @@ date	function	new	original	grade
 2026-12-30	0082FDB0	cGZDrawContextRenderToBuffer::SetGradientTransform	cGZDrawContextRenderToBuffer::SetGradientTransform	certain
 2026-12-30	007551C0	cSTETerrainView3D::DrawWaterBox	cSTETerrainView3D::DrawWaterBox	certain
 2026-12-31	00570620	cSC4Watercraft::Engine_AIPickLocation	cSC4Watercraft::Engine_AIPickLocation	certain
+2026-12-31	00692FF0	cSC4BudgetSimulator::Init	cSC4BudgetSimulator::Init	certain
+2026-12-31	008B8F30	cGZLua5Thread::CallProtected	cGZLua5Thread::CallProtected	certain
+2026-12-31	009B07B7	cGZWinBtn::GetMinMaxInfo	cGZWinBtn::GetMinMaxInfo	certain

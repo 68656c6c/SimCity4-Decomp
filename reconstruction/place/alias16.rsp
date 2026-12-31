@@ -1,3 +1,5 @@
+"/alternatename:?EnableFlora_006B2F70@cSC4FloraSimulator_006B2F70@@QAEX_N@Z=?F@G198_006B19E0@@QAEX_N@Z"
+"/alternatename:?EnableGrid@cSC4WinRegionView_007AFAA0@@QAEX_N@Z=?FUN_007b30d0@@YIXHHE@Z"
 "/alternatename:?EnableQuickCompression@cRZFastCompression3_0096E4DC@@QAEX_N@Z=?EnableQuickCompression@cRZFastCompression3@@QAEX_N@Z"
 "/alternatename:?EnableTexture@SC4DrawContext_005CC410@@QAEX_NH@Z=?Enable@DC@@QAEX_NH@Z"
 "/alternatename:?EnableTextureStateFlag@D1Ctx_007C3400@@QAEXHH@Z=?Enable@DC@@QAEX_NH@Z"
@@ -729,4 +731,3 @@
 "/alternatename:?F0066c570@G89K_M_0066CDB0@@QAEPAMPAF@Z=??A?$map@FMU?$less@F@_STL@@V?$allocator@U?$pair@$$CBFM@_STL@@@2@@_STL@@QAEAAMABF@Z"
 "/alternatename:?F00675F50@gthkS2@@QAEXXZ=?QueryInterface@Impl_675F50_00675F50@@UAE_NIPAPAX@Z"
 "/alternatename:?F00679120@G132T_Tgt_00679A20@@QAEXPAUG132T_Vec_00679A20@@@Z=?ParseCommandArguments@cCommandParser_679120_00679120@@QAEXAAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@@Z"
-"/alternatename:?F0067a660_007E4180_007E4180@@YAXPAUVec_007E4180_007E4180@@PAUA_007E4180_007E4180@@H@Z=?FindNonSwitchIndices@@YAIAAV?$vector@IV?$allocator@I@_STL@@@_STL@@ABV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@2@I@Z"

@@ -1,3 +1,5 @@
+"/alternatename:?InitAcceleratedTables_00A66B63@@YAXXZ=?FUN_00a6b8af_00A6B8AF@@YAXXZ"
+"/alternatename:?InitApplicationServices_007B1900@cSC4WinRegionScreen_007B1900@@AAEXXZ=?Init@Scr@@QAEXXZ"
 "/alternatename:?InitB@d24Ios@@QAEXPAUd24Fb@@@Z=?rdbuf@?$basic_ios@DV?$char_traits@D@_STL@@@_STL@@QAEPAV?$basic_streambuf@DV?$char_traits@D@_STL@@@2@PAV32@@Z"
 "/alternatename:?InitBR@K734_T@@QAEXXZ=?InitBoundaryRules@cSC4ZoneDeveloper_0072FF80@@QAEXXZ"
 "/alternatename:?InitBase@S_006881D0@@QAEDXZ=?Init@cGZWin@@UAE_NXZ"
@@ -595,5 +597,3 @@
 "/alternatename:?IsEnabled@cGZWin_007BE4E0@@UBE_NXZ=?IsEnabled@cGZWin@@UBE_NXZ"
 "/alternatename:?IsEqual@cGZPersistResourceKey@@QBE_NABU1@@Z=?Equals@cObj431_00431180@@QBEHPBH@Z"
 "/alternatename:?IsEqual@cRZString@@UBE_NABVcIGZString@@_N@Z$F=?IsEqual@cRZString@@UBE_NABVcIGZString@@_N@Z"
-"/alternatename:?IsEqual@cRZString@@UBE_NPBVcIGZString@@_N@Z$F=?IsEqual@cRZString@@UBE_NPBVcIGZString@@_N@Z"
-"/alternatename:?IsEqual@cRZStringF@@UBE_NABVcIGZString@@_N@Z=?IsEqual@cRZString@@UBE_NABVcIGZString@@_N@Z"

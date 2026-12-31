@@ -1,3 +1,4 @@
+"/alternatename:?MakeDirectoryName_004A5BE0@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PBV12@D@Z=?F408AE0_0044D440_0044D440@@YAPAUS40_D440_0044D440@@PAU1@PBU1@D@Z"
 "/alternatename:?MakeDirectoryName_004A6CD0@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PBV12@D@Z=?F408AE0_0044D440_0044D440@@YAPAUS40_D440_0044D440@@PAU1@PBU1@D@Z"
 "/alternatename:?MakeDirectoryTree@cRZDirectory_0043BC40@@SA_NABVcRZString@@@Z=?MakeDirectoryTree@cRZDirectory@@SA_NABVcRZString@@@Z"
 "/alternatename:?MakeError_00596F50@@YAXPAUtError_00596F50@@PBD@Z=??0ParseError_0067A250_0067A250_0067A250@@QAA@PBDZZ"
@@ -921,5 +922,3 @@
 "/alternatename:?P101@cWin687C20Primary@@UAEXXZ=?S25@cGZWinItems@@UAEHXZ"
 "/alternatename:?P102@cWin687C20Primary@@UAEXXZ=?GetFillColor@cGZWin@@UAE_NAAUcRZColor@@@Z"
 "/alternatename:?P103@cWin687C20Primary@@UAEXXZ=?GetFillColor@cGZWin@@UAEIXZ"
-"/alternatename:?P104@cWin687C20Primary@@UAEXXZ=?GetFillColor@cGZWin@@UAEXAAE00@Z"
-"/alternatename:?P105@cWin687C20Primary@@UAEXXZ=?SetFillColor@cGZWin@@UAE_NUcRZColor@@@Z"

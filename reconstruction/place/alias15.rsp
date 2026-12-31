@@ -1,3 +1,5 @@
+"/alternatename:?Distance2D_005560D0@@YAMABUcS3DVector2@@0@Z=?G45_005D6FC0@@YAMPBM0@Z"
+"/alternatename:?Distance2D_005D76A0_0057AF10@@YAMPBM0@Z=?G13_Len2D@@YAMPAM0@Z"
 "/alternatename:?Distance2D_006C5DC0@@YAMPBUcS3DVector2@@0@Z=?G13_Len2D@@YAMPAM0@Z"
 "/alternatename:?Distance@@YAMPBUcS3DVector2@@0@Z=?G13_Len2D@@YAMPAM0@Z"
 "/alternatename:?DistanceToRectangle@cSC4PathFinder@@AAEMHHUcRect@@@Z=?FUN_006d5e50_006D5E50@@YGMHHHHHH@Z"
@@ -938,5 +940,3 @@
 "/alternatename:?EnableDepthTestFlag@SC4DrawContext@@QAEX_N@Z=?Enable@G96W_007D27B0@@QAEX_N@Z"
 "/alternatename:?EnableDepthTestFlag@SC4DrawContext_007DC9F0@@QAEX_N@Z=?Enable@G96W_007D27B0@@QAEX_N@Z"
 "/alternatename:?EnableDepthWrite@SC4DrawContext_005CC410@@QAEX_N@Z=?M@C86_007D4010@@QAEX_N@Z"
-"/alternatename:?EnableFlora_006B2F70@cSC4FloraSimulator_006B2F70@@QAEX_N@Z=?F@G198_006B19E0@@QAEX_N@Z"
-"/alternatename:?EnableGrid@cSC4WinRegionView_007AFAA0@@QAEX_N@Z=?FUN_007b30d0@@YIXHHE@Z"
