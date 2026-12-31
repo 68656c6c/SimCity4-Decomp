@@ -19,6 +19,8 @@ struct cAdviceLess
 };
 
 // Slots 7 and 9 set no result (0x0040D3B0, 0x0040D3C0). Slots 10 and 11 return the map at +0x78 of cSC4Advisor (0x0040D3D0), not the list of gzcom-dll.
+typedef std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess> tCurrentAdvices;
+
 class cISC4Advisor : public cIGZUnknown
 {
 public:
@@ -29,8 +31,8 @@ public:
 	virtual void SetName(const cIGZString &szName) = 0;
 	virtual cRZString *GetPersonalName() const = 0;
 	virtual void SetPersonalName(const cIGZString &szName) = 0;
-	virtual std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess> *GetCurrentAdvices() const = 0;   // slot 11
-	virtual std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess> *GetCurrentAdvices() = 0;   // slot 10
+	virtual tCurrentAdvices &GetCurrentAdvices() const = 0;   // slot 11
+	virtual tCurrentAdvices &GetCurrentAdvices() = 0;   // slot 10
 	virtual cISC4Advice *GetAdviceByGUID(int32_t dwGUID) = 0;
 	virtual cISC4Advice *GetAdviceBySessionID(int32_t dwSessionID) const = 0;
 	virtual bool Simulate(int32_t dwUnknown) = 0;

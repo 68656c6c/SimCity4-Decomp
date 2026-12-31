@@ -1,45 +1,11 @@
-#include <string>
-#include <list>
-#include <string.h>
-#include <vector>
-#include "gzcom.h"
-#include "cRZUnknown.h"
-#include "cRZAutoRefCount.h"
-#include "cRZString.h"
 #include "cIGZCOM.h"
-#include "cIGZIStream.h"
-#include "cIGZOStream.h"
-#include "cSC4AdvisorBase.h"
-#include "cISC4AdviceSubject.h"
+#include "cISC4Advice.h"
+#include "cISC4AdvisorSystem.h"
+#include "cISC4DisasterInstanceFire.h"
+#include "cRZString.h"
+#include "cSC4Advisor.h"
 
 cIGZCOM *GZCOM();
-
-
-// event subject (location/object) of an advice; only the used slots
-                   // 0x00B207C4
-
-// text reference: a cRZString plus a three-word key (class derived from cRZString,
-// vtable 0x00A812F8; constructor at 0x00417A30)
-
-// (vtable 0xA812F8; the constructor at 0x00417A30 takes a char*)
-
-// interface cISC4Advice (0x8A09F5F5), method order as in the vtable at 0x00A808B8
-
-// ---- cSC4Advisor (Mac: cSC4Advisor, 0x40D380-0x411000) and its derived class
-// cSC4AdvisorBase (Mac name; Windows vtable 0xA812CC). Layout (inferred):
-// +0 cRZUnknown (vtable 0xA81204), +8 cISC4Advisor (0xA811B0), +0xC cIGZSerializable
-// (0xA81194), +0x10 cIGZMessageTarget2 (0xA81184), members from +0x14.
-#include <map>
-#include <list>
-#include "cISC4Advisor.h"
-#include "cISC4DisasterInstanceFire.h"
-#include "cISC4Advice.h"
-#include "cIGZSerializable.h"
-
-// reference-counting smart pointer with copy semantics (the framework's cRZAutoRefCount
-// as used for containers: copy constructor AddRefs, assignment swaps references)
-
-class cIGZMessage2;
 
 class cRZMessage2Standard_004169E0 : public cIGZUnknown
 {
@@ -84,30 +50,7 @@ public:
 	virtual void SetIGZUnknown_004169E0(cIGZUnknown *unknown);    // +0x84
 };
 
-// the entries of the current-advice list (16 bytes)
-
-class cAdvSysI_004169E0 : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool AddAdvisor_004169E0(cISC4Advisor *a) = 0;
-	virtual bool RemoveAdvisor_004169E0(int32_t id) = 0;
-	virtual cISC4Advisor *GetAdvisor_004169E0(int32_t id) = 0;
-	virtual void *GetAdvisors_004169E0() = 0;
-	virtual intptr_t GetRandom_004169E0() = 0;
-	virtual void *GetScriptingContext_004169E0() = 0;
-	virtual bool DoLink_004169E0(const cIGZString &s) = 0;
-	virtual bool SetGlobalValue(const char *name, double value) = 0;                      // +0x34
-	virtual bool SetGlobalValue(const char *name, cIGZString *value) = 0;
-	virtual bool SetLocalValue_004169E0(const char *name, double value, void *subject) = 0;
-	virtual bool PushEvent(int32_t evt, void *subject) = 0;
-	virtual bool SubscribeToEvent_004169E0(int32_t evt, cISC4Advisor *advisor) = 0;
-	virtual bool UnsubscribeFromEvent_004169E0(int32_t evt, cISC4Advisor *advisor) = 0;   // +0x44
-};
-extern cAdvSysI_004169E0 *gAdvisorSys_004169E0;   // 0x00B207C0
-
-// the derived advisor class (Mac name: cSC4AdvisorBase; vtable 0xA812CC)
+extern cISC4AdvisorSystem *gAdvisorSys;   // 0x00B207C0
 
 class cISC4SimpleOccupant_004169E0 : public cIGZUnknown
 {
@@ -115,7 +58,6 @@ public:
 	virtual void vfn_0x0C_004169E0() = 0; virtual void vfn_0x10_004169E0() = 0; virtual void vfn_0x14_004169E0() = 0; virtual void vfn_0x18_004169E0() = 0;
 	virtual uint32_t GetType() = 0;                     // +0x1C
 };
-// interface 0x6A26D050 of the advice subject (clsid 0x6A26D049); names inferred from the arguments
 class cISC4DisasterManagerBase_004169E0 : public cIGZUnknown
 {
 public:
@@ -188,7 +130,7 @@ private:
 bool cSC4AdvisorSafety_004169E0::DoMessage(cIGZMessage2 *msg2)
 {
 	cRZMessage2Standard_004169E0 *msg = reinterpret_cast<cRZMessage2Standard_004169E0 *>(msg2);
-	cAdvSysI_004169E0 *system = gAdvisorSys_004169E0;
+	cISC4AdvisorSystem *system = gAdvisorSys;
 	// Case order is inferred: the original expands AsPPVoid only in the fire and police strike cases, which it does
 	// when these two come first. The compiler lays the cases out by value, so the listing does not show the order.
 	switch (msg->GetType())
@@ -318,7 +260,7 @@ bool cSC4AdvisorSafety_004169E0::DoMessage(cIGZMessage2 *msg2)
 	case 0xAA1B2002:
 	{
 		// read again here: the original loads the global a second time in this case
-		cAdvSysI_004169E0 *system = gAdvisorSys_004169E0;
+		cISC4AdvisorSystem *system = gAdvisorSys;
 		sDisasterReport_004169E0 *report = gCity_004169E0->GetDisasterLayer()->GetDisasterCost();
 		if (report)
 		{
@@ -404,16 +346,16 @@ bool cSC4AdvisorSafety_004169E0::DoMessage(cIGZMessage2 *msg2)
 	case 0x99EF1143:
 		if (static_cast<cISC4SimpleOccupant_004169E0 *>(msg->GetVoid1())->GetType() == 0x278128A0)
 		{
-			if (mBC == 0)
+			if (mUpdateFlags == 0)
 				post_self_update(0, 0);
-			mBC |= 1;
+			mUpdateFlags |= 1;
 		}
 		cSC4AdvisorBase::DoMessage(msg2);
 		break;
 	case 0xCA8F3DB6:
-		if (mBC & 1)
+		if (mUpdateFlags & 1)
 			update_occupant_variables_004169E0();
-		mBC = 0;
+		mUpdateFlags = 0;
 		cSC4AdvisorBase::DoMessage(msg2);
 		break;
 	case 0xCA8DCDB4:

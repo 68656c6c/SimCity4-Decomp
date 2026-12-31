@@ -3414,12 +3414,10 @@
 00407990 D ?simulate_month@cSC4Advisor@@UAEXXZ
 00407990 D ?update_variables@cSC4AdvisorBase@@UAEXXZ
 0040ED30 D ?Shutdown@cSC4Advisor@@UAE_NXZ
-0040ED30 F ?ShutdownBase@sAdvisorIface@@QAE_NXZ
 0040F3A0 D ?GetHeadAnimID@cSC4Advisor@@UAEHH@Z
 0040F460 D ?simulate_day@cSC4Advisor@@UAEXXZ
 0040F710 D ?simulate_day_events@cSC4Advisor@@UAEXXZ
 00410100 D ?Init@cSC4Advisor@@UAE_NH@Z
-00410100 F ?InitBase@sAdvisorIface@@QAE_NH@Z
 00410AF0 D ?Read@cSC4Advisor@@UAE_NAAVcIGZIStream@@@Z
 00410F30 D ?DoMessage@cSC4Advisor@@UAE_NPAVcIGZMessage2@@@Z
 00411570 D ?DoMessage@cSC4AdvisorBase@@UAE_NPAVcIGZMessage2@@@Z
@@ -3541,7 +3539,6 @@
 00420130 D ?simulate_month@cSC4AdvisorBase@@UAEXXZ
 0057DB80 D ?AddRef@cSC4Advisor@@WBA@AEIXZ
 0057DB90 D ?Release@cSC4Advisor@@WBA@AEIXZ
-00B207C0 D ?gAdvisorSys@@3PAVcAdvSysI@@A
 00B43D64 D ?gBudgetSim@@3PAVcISC4BudgetSimS@@A
 0040F370 D ?QueryInterface@cSC4Advisor@@W7AE_NIPAPAX@Z
 0040F380 D ?QueryInterface@cSC4Advisor@@WM@AE_NIPAPAX@Z
@@ -32412,7 +32409,6 @@
 00A867A8 D __real@3e000000
 00A8ED98 D __real@3d000000
 00A8F778 D __real@4b400000$00A8F778
-00410E30 F ?Init@cSC4AdvisorBase_00415A00_00415A00@@UAE_NH@Z
 00414040 F ??$_M_range_insert@PBH@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEXPAHPBH1ABUforward_iterator_tag@1@@Z
 00A81F10 D ?gHQA_00415A00@@3QBHB
 00B207E8 D ?gHQVec0_00415A00@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A
@@ -36333,7 +36329,6 @@
 004BA7D0 F ??0Disp13_007E7130@@QAE@H@Z
 007E5D80 F ?InvokeTertiaryMenu_007E7130@Win13_007E7130@@QAEXIIHHH@Z
 00B43CEC D ?DAT_00b43cec_007E7130@@3PAUApp13_007E7130@@A
-0040EFF0 F ??A?$map@V?$cAdvRef_0040F710@VcISC4Advice_0040F710@@@@HUcAdviceLess_0040F710@@V?$allocator@U?$pair@$$CBV?$cAdvRef_0040F710@VcISC4Advice_0040F710@@@@H@_STL@@@_STL@@@_STL@@QAEAAHABV?$cAdvRef_0040F710@VcISC4Advice_0040F710@@@@@Z
 00408C70 F ?Init@Inner_004239D0@@UAEDH@Z
 005FB630 F ?FUN_005fb630_004239D0@@YADPAULua_004239D0@@PBDPADH@Z
 005FB6A0 F ?FUN_005fb6a0_004239D0@@YADPAULua_004239D0@@PBDH@Z
@@ -48436,16 +48431,10 @@
 00A80A78 D ??_C@_0BO@HPHOELJA@?$CK?$CK?$CK_NOT_IN_TEXT_DATABASE_?$CK?$CK?$CK?5?$AA@
 00B07C60 D ?PTR_DAT_00b07c60_00409300@@3PBDB
 00B07C98 D ?gAdvisorTable_0040FA10@@3PBDB
-00B207C0 D ?gAdvisorSystem_0040FA10@@3PAVcSC4AdvisorSystemI_0040FA10@@A
 00421030 F ?update_power_variables_00422770@cSC4AdvisorUtility_00422770@@QAEXXZ
 00421AB0 F ?update_neighbor_variables_00422770@cSC4AdvisorUtility_00422770@@QAEXXZ
 00A842EC D ??_C@_0P@GDNPBGO@g_power_strike?$AA@
-00B207C0 D ?gAdvisorSys_00422770@@3PAVcAdvSysI_00422770@@A
-0040DF20 F ?OnAdviceActivation_00422B40@cSC4Advisor_00422B40@@QAEXPAUsAdviceEntry_00422B40@@@Z
-0040EFF0 F ??A?$map@V?$cAdvRef_00422B40@VcISC4Advice_00422B40@@@@HUcAdviceLess_00422B40@@V?$allocator@U?$pair@$$CBV?$cAdvRef_00422B40@VcISC4Advice_00422B40@@@@H@_STL@@@_STL@@@_STL@@QAEAAHABV?$cAdvRef_00422B40@VcISC4Advice_00422B40@@@@@Z
 0040F080 F ?insert@?$multimap@HHU?$less@H@_STL@@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@2@ABU?$pair@$$CBHH@2@@Z
-00410070 F ?push_back@?$vector@UsAdviceEntry_00422B40@@V?$allocator@UsAdviceEntry_00422B40@@@_STL@@@_STL@@QAEXABUsAdviceEntry_00422B40@@@Z
-0054DB10 F ??4?$cAdvRef_00422B40@VcISC4Advice_00422B40@@@@QAEAAV0@ABV0@@Z
 005EA080 F ?Construct@cFilterBase_0042A700@@QAEXXZ
 009136B1 F ?RandomUint32Uniform@cRZRandom_0042A700@@QAEII@Z
 00A84B2C D ?PTR_FUN_00a84b2c_0042A700@@3DA
@@ -49858,7 +49847,6 @@
 00416030 F ?update_occupant_variables_004169E0@cSC4AdvisorSafety_004169E0@@QAEXXZ
 004177B0 F ?CombineGuids_004177B0_004169E0@@YAIII@Z
 00A82740 D ??_C@_0BB@JIPKDCM@g_transit_strike?$AA@
-00B207C0 D ?gAdvisorSys_004169E0@@3PAVcAdvSysI_004169E0@@A
 00B43CEC D ?gCity_004169E0@@3PAVcISC4City_004169E0@@A
 00417870 F ?Hour@cRZTime_00417AF0@@QBEIXZ
 004178B0 F ?Minute@cRZTime_00417AF0@@QBEIXZ
@@ -61426,7 +61414,6 @@
 009DC0AB F ?push_back@?$list@UcMsgTargetInfoW@@V?$allocator@UcMsgTargetInfoW@@@_STL@@@_STL@@QAEXABUcMsgTargetInfoW@@@Z
 00407AC0 D ?GetVisualTimeMode@cSC424HourClock@@UBEHXZ
 0040D3A0 D ?GetName@cSC4Advisor@@UBEPAVcRZString@@XZ
-0040D3D0 D ?GetCurrentAdvices@cSC4Advisor@@UBEPAV?$map@V?$cRZAutoRefCount@VcISC4Advice@@@@HUcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Advice@@@@H@_STL@@@_STL@@@_STL@@XZ
 0040DDF0 F ??$__uninitialized_copy@PAUcAdviceInfo@cSC4Advisor@@PAU12@@_STL@@YAPAUcAdviceInfo@cSC4Advisor@@PAU12@00ABU__false_type@0@@Z
 0040DE40 F ??$__uninitialized_fill_n@PAUcAdviceInfo@cSC4Advisor@@IU12@@_STL@@YAPAUcAdviceInfo@cSC4Advisor@@PAU12@IABU12@ABU__false_type@0@@Z
 0040E2E0 F ?Write@cSC4Advisor_004251A0@@QAE_NAAVcIGZOStream@@@Z
@@ -61900,3 +61887,6 @@
 00B43D54 D ?gTrafficNetwork_004C38D0@@3PAVcISC4TrafficNetworkMap@@A
 00B43D54 D ?gTrafficNetwork_00532660@@3PAVcISC4TrafficNetworkMap@@A
 00B43D54 D ?g_b43d54_0048FA40@@3PAVcISC4TrafficNetworkMap@@A
+0040D3D0 D ?GetCurrentAdvices@cSC4Advisor@@UBEAAV?$map@V?$cRZAutoRefCount@VcISC4Advice@@@@HUcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Advice@@@@H@_STL@@@_STL@@@_STL@@XZ
+00410070 F ?push_back@?$vector@UcAdviceInfo@cSC4Advisor@@V?$allocator@UcAdviceInfo@cSC4Advisor@@@_STL@@@_STL@@QAEXABUcAdviceInfo@cSC4Advisor@@@Z
+0054DB10 F ??4?$cRZAutoRefCount@VcISC4Advice@@@@QAEAAV0@ABV0@@Z

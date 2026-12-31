@@ -28724,7 +28724,7 @@
 007CDE60 220 text  # ?SetView@Cam_007CDE60@@QAEDHH@Z  src/game/_unsorted/SUB12030153_007CDE60_MU.cpp
 007D5710 396 text  # ?RenderModelInstance@Ctx_007D5710@@QAEXPAUIInst_007D5710@@PAUIMeshes_007D5710@@PAUState@@D@Z  src/game/SC4DrawContext/SUB12030153_007D5710_MU.cpp
 007E7130 E5 text  # ?DoDisasterCopingMenu@Win13_007E7130@@QAEXHPAUMsg13_007E7130@@@Z  src/game/cSC4View3DWin/SUB12030153_007E7130_MU.cpp
-0040F710 2F1 text  # ?simulate_day_events@cSC4Advisor_0040F710@@UAEXXZ  src/game/cSC4Advisor/SUB12030252_0040F710_MU.cpp
+0040F710 2F1 text  # ?simulate_day_events@cSC4Advisor@@UAEXXZ  src/game/cSC4Advisor/SUB12030252_0040F710_MU.cpp
 004239D0 348 text  # ?Init@Outer_004239D0@@UAEDH@Z  src/game/cSC4CitySituationAdvice/SUB12030252_004239D0_MU.cpp
 00A84698 11 rdata  # ??_C@_0BB@OFGHBIJA@training_mission?$AA@  src/game/cSC4CitySituationAdvice/SUB12030252_004239D0_MU.cpp
 00A846AC 15 rdata  # ??_C@_0BF@DICCPCEG@always_create_target?$AA@  src/game/cSC4CitySituationAdvice/SUB12030252_004239D0_MU.cpp
@@ -34499,7 +34499,7 @@
 00A919D0 11 rdata  # ??_C@_0BB@OFLPDFFE@unknown?5building?$AA@  src/game/cSC4ViewInputControlQuery/SUB12220616_004CE440_MU.cpp
 00409300 367 text  # ?refresh_text@cSC4Advice_00409300@@UAE_NXZ  src/game/cSC4MySimBalloonAdvice/SUB12270125_00409300_MU.cpp
 00A80A5C 1A rdata  # ??_C@_0BK@ODJCEKPC@?$DNtext?$EA?$CF08X?$DN?5?$CFs?5?$DNadv?$EA?$CF08X?$DN?$AA@  src/game/cSC4MySimBalloonAdvice/SUB12270125_00409300_MU.cpp
-0040FA10 2A4 text  # ?LoadHeads@cSC4Advisor_0040FA10@@QAE_NXZ  src/game/cSC4Advisor/SUB12270125_0040FA10_MU.cpp
+0040FA10 2A4 text  # ?load_heads@cSC4Advisor@@QAE_NXZ  src/game/cSC4Advisor/SUB12270125_0040FA10_MU.cpp
 00A81230 F rdata  # ??_C@_0P@CLHGKBJC@advisor_gender?$AA@  src/game/cSC4Advisor/SUB12270125_0040FA10_MU.cpp
 00A81240 D rdata  # ??_C@_0N@CDALDCFH@advisor_type?$AA@  src/game/cSC4Advisor/SUB12270125_0040FA10_MU.cpp
 00422770 248 text  # ?DoMessage@cSC4AdvisorUtility_00422770@@UAE_NPAVcIGZMessage2@@@Z  src/game/cSC4AdvisorUtility/SUB12270125_00422770_MU.cpp
@@ -38882,7 +38882,7 @@
 0040D390 4 text  # ?GetID@cSC4Advisor@@UBEHXZ  src/game/cSC4Advisor/SC4Advisor.cpp
 0040D3B0 9 text  # ?SetName@cSC4Advisor@@UAEXABVcIGZString@@@Z  src/game/cSC4Advisor/SC4Advisor.cpp
 0040D3C0 9 text  # ?SetPersonalName@cSC4Advisor@@UAEXABVcIGZString@@@Z  src/game/cSC4Advisor/SC4Advisor.cpp
-0040D3D0 4 text  # ?GetCurrentAdvices@cSC4Advisor@@UAEPAV?$map@V?$cRZAutoRefCount@VcISC4Advice@@@@HUcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Advice@@@@H@_STL@@@_STL@@@_STL@@XZ  src/game/cSC4Advisor/SC4Advisor.cpp
+0040D3D0 4 text  # ?GetCurrentAdvices@cSC4Advisor@@UAEAAV?$map@V?$cRZAutoRefCount@VcISC4Advice@@@@HUcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Advice@@@@H@_STL@@@_STL@@@_STL@@XZ  src/game/cSC4Advisor/SC4Advisor.cpp
 0040D3E0 41 text  # ?SetHeadAnim@cSC4Advisor@@UAE_N_NH@Z  src/game/cSC4Advisor/SC4Advisor.cpp
 0040D430 79 text  # ?QueryInterface@cSC4Advisor@@UAE_NIPAPAX@Z  src/game/cSC4Advisor/SC4Advisor.cpp
 0040D4B0 6 text  # ?GetAdvisorInterfaceID@@YAIXZ  src/game/cSC4Advisor/SC4Advisor.cpp

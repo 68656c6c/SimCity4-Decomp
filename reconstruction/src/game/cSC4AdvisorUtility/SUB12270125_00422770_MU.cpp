@@ -1,44 +1,13 @@
-// cSC4Advice (clsid 0x8A09F5F4, interface cISC4Advice 0x8A09F5F5; Mac: cSC4Advice in
-// ext/mac/.../function-details.tsv, method order of the cISC4Advice interface matches
-// the vtable at 0x00A808B8). Layout (inferred): +0 cISC4Advice, +4 cRZUnknown (vtable
-// 0xA8089C), +0xC cIGZSerializable (vtable 0xA80884), members from +0x10.
 #include <string>
-#include <list>
-#include <string.h>
-#include <vector>
-#include "gzcom.h"
-#include "cRZUnknown.h"
-#include "cRZAutoRefCount.h"
-#include "cRZString.h"
+#include <set>
 #include "cIGZCOM.h"
-#include "cIGZIStream.h"
-#include "cIGZOStream.h"
-#include "cIGZSerializable.h"
 #include "cISC4Advice.h"
-#include "cSLString.h"
+#include "cISC4AdviceSubject.h"
+#include "cISC4AdvisorSystem.h"
+#include "cRZString.h"
+#include "cSC4Advisor.h"
 
 cIGZCOM *GZCOM();
-
-// event subject (location/object) of an advice; only the used slots
-                   // 0x00B207C4
-
-// text reference: a cRZString plus a three-word key (class derived from cRZString,
-// vtable 0x00A812F8; constructor at 0x00417A30)
-
-// ---- cSC4Advisor (Mac: cSC4Advisor, 0x40D380-0x411000) and its derived class
-// cSC4AdvisorBase (Mac name; Windows vtable 0xA812CC). Layout (inferred):
-// +0 cRZUnknown (vtable 0xA81204), +8 cISC4Advisor (0xA811B0), +0xC cIGZSerializable
-// (0xA81194), +0x10 cIGZMessageTarget2 (0xA81184), members from +0x14.
-#include <map>
-#include <set>
-#include <list>
-#include "cISC4AdviceSubject.h"
-#include "cSC4AdvisorBase.h"
-
-// reference-counting smart pointer with copy semantics (the framework's cRZAutoRefCount
-// as used for containers: copy constructor AddRefs, assignment swaps references)
-
-class cIGZMessage2;
 
 class cRZMessage2Standard_00422770 : public cIGZUnknown
 {
@@ -83,30 +52,7 @@ public:
 	virtual void SetIGZUnknown_00422770(cIGZUnknown *unknown);    // +0x84
 };
 
-// the entries of the current-advice list (16 bytes)
-
-class cAdvSysI_00422770 : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool AddAdvisor_00422770(cISC4Advisor *a) = 0;
-	virtual bool RemoveAdvisor_00422770(int32_t id) = 0;
-	virtual cISC4Advisor *GetAdvisor_00422770(int32_t id) = 0;
-	virtual void *GetAdvisors_00422770() = 0;
-	virtual intptr_t GetRandom_00422770() = 0;
-	virtual void *GetScriptingContext_00422770() = 0;
-	virtual bool DoLink_00422770(const cIGZString &s) = 0;
-	virtual bool SetGlobalValue(const char *name, double value) = 0;                      // +0x34
-	virtual bool SetGlobalValue(const char *name, cIGZString *value) = 0;
-	virtual bool SetLocalValue_00422770(const char *name, double value, void *subject) = 0;
-	virtual bool PushEvent(int32_t evt, void *subject) = 0;
-	virtual bool SubscribeToEvent_00422770(int32_t evt, cISC4Advisor *advisor) = 0;
-	virtual bool UnsubscribeFromEvent_00422770(int32_t evt, cISC4Advisor *advisor) = 0;   // +0x44
-};
-extern cAdvSysI_00422770 *gAdvisorSys_00422770;   // 0x00B207C0
-
-// the derived advisor class (Mac name: cSC4AdvisorBase; vtable 0xA812CC)
+extern cISC4AdvisorSystem *gAdvisorSys;   // 0x00B207C0
 
 // ---- stand-in service interfaces (only the used slots)
 class cISC4SimpleOccupant_00422770 : public cIGZUnknown
@@ -120,55 +66,6 @@ public:
 	virtual void S20() = 0; virtual void S21() = 0;
 	virtual bool IsOccupantGroup_00422770(uint32_t group) = 0;   // +0x58
 };
-
-// raw red-black tree node/header (STLport _Rb_tree layout), for iteration the original inlined
-struct sRbNode_00422770
-{
-	char color;
-	sRbNode_00422770 *parent, *left, *right;
-	int32_t key, value;
-};
-inline sRbNode_00422770 *RbInc_00422770(sRbNode_00422770 *x)
-{
-	if (x->right != 0)
-	{
-		x = x->right;
-		while (x->left != 0)
-			x = x->left;
-	}
-	else
-	{
-		sRbNode_00422770 *y = x->parent;
-		while (x == y->right)
-		{
-			x = y;
-			y = y->parent;
-		}
-		if (x->right != y)
-			x = y;
-	}
-	return x;
-}
-// temporary key reference whose pointer the compiler knows is unchanged (const member)
-template <class T> class cAdvKeyRef_00422770
-{
-public:
-	cAdvKeyRef_00422770(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cAdvKeyRef_00422770()
-	{
-		if (p)
-			p->Release();
-	}
-	T *const p;
-};
-inline const cRZAutoRefCount<cISC4Advice> &AdvKey_00422770(const cAdvKeyRef_00422770<cISC4Advice> &k)
-{
-	return *(const cRZAutoRefCount<cISC4Advice> *)&k;
-}
 
 // ---- cSC4AdvisorUtility_00422770 (vtable 0xA83B8C); member +0xC0 (bool)
 class cSC4AdvisorUtility_00422770 : public cSC4AdvisorBase
@@ -195,12 +92,12 @@ protected:
 bool cSC4AdvisorUtility_00422770::DoMessage(cIGZMessage2 *message)
 {
 	cRZMessage2Standard_00422770 *standardMessage = reinterpret_cast<cRZMessage2Standard_00422770 *>(message);
-	cAdvSysI_00422770 *advisorSystem = gAdvisorSys_00422770;
+	cISC4AdvisorSystem *advisorSystem = gAdvisorSys;
 	switch (standardMessage->GetType())
 	{
 	case 0xCA358F85:
 		advisorSystem->SetGlobalValue("g_power_strike", 1.0);
-		gAdvisorSys_00422770->PushEvent(0xEA31A30A, 0);
+		gAdvisorSys->PushEvent(0xEA31A30A, 0);
 		break;
 	case 0x99EF1142:
 	case 0x99EF1143:
@@ -208,22 +105,22 @@ bool cSC4AdvisorUtility_00422770::DoMessage(cIGZMessage2 *message)
 		cISC4SimpleOccupant_00422770 *occupant = static_cast<cISC4SimpleOccupant_00422770 *>(standardMessage->GetVoid1());
 		if (occupant->GetType() == 0x278128A0 || occupant->GetType() == 0xC772BF98)
 		{
-			if (mBC == 0)
+			if (mUpdateFlags == 0)
 				post_self_update(0, 0);
-			mBC |= 3;
+			mUpdateFlags |= 3;
 		}
 		cSC4AdvisorBase::DoMessage(message);
 		break;
 	}
 	case 0xCA358F9C:
 		advisorSystem->SetGlobalValue("g_power_strike", 0.0);
-		gAdvisorSys_00422770->PushEvent(0x2A31A30F, 0);
+		gAdvisorSys->PushEvent(0x2A31A30F, 0);
 		break;
 	case 0xEA418D8F:
 	{
-		if (mBC == 0)
+		if (mUpdateFlags == 0)
 			post_self_update(0, 0);
-		mBC |= 4;
+		mUpdateFlags |= 4;
 		int32_t eventId;
 		switch (standardMessage->GetData1())
 		{
@@ -240,9 +137,9 @@ bool cSC4AdvisorUtility_00422770::DoMessage(cIGZMessage2 *message)
 		break;
 	}
 	case 0xCA8F3DB6:
-		if (mBC & 3)
+		if (mUpdateFlags & 3)
 			update_power_variables_00422770();
-		if (mBC & 4)
+		if (mUpdateFlags & 4)
 			update_neighbor_variables_00422770();
 		cSC4AdvisorBase::DoMessage(message);
 		break;

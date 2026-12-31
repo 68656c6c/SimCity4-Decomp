@@ -2,13 +2,13 @@
 <title>Structural issues by kind</title>
 <text x='318' y='26' fill='#8b949e' text-anchor='end'>Types declared again instead of shared</text>
 <rect x='330' y='12' width='380.0' height='18' rx='3' fill='#e8963a'/>
-<text x='718.0' y='26' fill='#8b949e' font-weight='600'>30,539 (74%)</text>
+<text x='718.0' y='26' fill='#8b949e' font-weight='600'>30,522 (74%)</text>
 <text x='318' y='54' fill='#8b949e' text-anchor='end'>Memory reached by offset or address</text>
-<rect x='330' y='40' width='44.9' height='18' rx='3' fill='#e8963a'/>
-<text x='382.9' y='54' fill='#8b949e' font-weight='600'>3,611 (9%)</text>
+<rect x='330' y='40' width='45.0' height='18' rx='3' fill='#e8963a'/>
+<text x='383.0' y='54' fill='#8b949e' font-weight='600'>3,611 (9%)</text>
 <text x='318' y='82' fill='#8b949e' text-anchor='end'>Objects and virtual calls built by hand</text>
 <rect x='330' y='68' width='41.8' height='18' rx='3' fill='#e8963a'/>
-<text x='379.8' y='82' fill='#8b949e' font-weight='600'>3,357 (8%)</text>
+<text x='379.8' y='82' fill='#8b949e' font-weight='600'>3,355 (8%)</text>
 <text x='318' y='110' fill='#8b949e' text-anchor='end'>Placeholder members and virtual functions</text>
 <rect x='330' y='96' width='22.8' height='18' rx='3' fill='#e8963a'/>
 <text x='360.8' y='110' fill='#8b949e' font-weight='600'>1,834 (4%)</text>
@@ -16,8 +16,8 @@
 <rect x='330' y='124' width='15.9' height='18' rx='3' fill='#e8963a'/>
 <text x='353.9' y='138' fill='#8b949e' font-weight='600'>1,278 (3%)</text>
 <text x='318' y='166' fill='#8b949e' text-anchor='end'>Leftovers of our tools: notes, generated names</text>
-<rect x='330' y='152' width='5.7' height='18' rx='3' fill='#e8963a'/>
-<text x='343.7' y='166' fill='#8b949e' font-weight='600'>462 (1%)</text>
+<rect x='330' y='152' width='5.8' height='18' rx='3' fill='#e8963a'/>
+<text x='343.8' y='166' fill='#8b949e' font-weight='600'>462 (1%)</text>
 <text x='318' y='194' fill='#8b949e' text-anchor='end'>Unused declarations</text>
 <rect x='330' y='180' width='1.0' height='18' rx='3' fill='#e8963a'/>
 <text x='338.2' y='194' fill='#8b949e' font-weight='600'>17 (0%)</text>

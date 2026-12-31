@@ -1,52 +1,17 @@
-// cSC4Advice (clsid 0x8A09F5F4, interface cISC4Advice 0x8A09F5F5; Mac: cSC4Advice in
-// ext/mac/.../function-details.tsv, method order of the cISC4Advice interface matches
-// the vtable at 0x00A808B8). Layout (inferred): +0 cISC4Advice, +4 cRZUnknown (vtable
-// 0xA8089C), +0xC cIGZSerializable (vtable 0xA80884), members from +0x10.
 #include <string>
-#include <list>
-#include <string.h>
-#include <vector>
-#include "gzcom.h"
-#include "cRZUnknown.h"
-#include "cRZAutoRefCount.h"
-#include "cRZString.h"
+#include <set>
 #include "cIGZIStream.h"
 #include "cIGZOStream.h"
 #include "cISC4Advice.h"
-#include "cIGZSerializable.h"
-#include "cSLString.h"
-
-// event subject (location/object) of an advice; only the used slots
-                   // 0x00B207C4
-
-// text reference: a cRZString plus a three-word key (class derived from cRZString,
-// vtable 0x00A812F8; constructor at 0x00417A30)
-
-
-// ---- cSC4Advisor (Mac: cSC4Advisor, 0x40D380-0x411000) and its derived class
-// cSC4AdvisorBase (Mac name; Windows vtable 0xA812CC). Layout (inferred):
-// +0 cRZUnknown (vtable 0xA81204), +8 cISC4Advisor (0xA811B0), +0xC cIGZSerializable
-// (0xA81194), +0x10 cIGZMessageTarget2 (0xA81184), members from +0x14.
-#include <map>
-#include <set>
-#include <list>
-#include "cRZMessage2Standard.h"
-#include "cSC4AdvisorBase.h"
-#include "cIGZMessageServer2.h"
 #include "cISC4AdvisorSystem.h"
-
-// reference-counting smart pointer with copy semantics (the framework's cRZAutoRefCount
-// as used for containers: copy constructor AddRefs, assignment swaps references)
-
-class cIGZMessage2;
+#include "cRZMessage2Standard.h"
+#include "cIGZMessageServer2.h"
+#include "cRZString.h"
+#include "cSC4Advisor.h"
 
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 
-// the entries of the current-advice list (16 bytes)
-
 extern cISC4AdvisorSystem *gAdvisorSys;   // 0x00B207C0
-
-// the derived advisor class (Mac name: cSC4AdvisorBase; vtable 0xA812CC)
 
 // ---- stand-in service interfaces (only the used slots)
 class cISC4DeptBudget : public cIGZUnknown
@@ -138,26 +103,6 @@ inline sRbNode *RbInc(sRbNode *x)
 	}
 	return x;
 }
-// temporary key reference whose pointer the compiler knows is unchanged (const member)
-template <class T> class cAdvKeyRef
-{
-public:
-	cAdvKeyRef(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cAdvKeyRef()
-	{
-		if (p)
-			p->Release();
-	}
-	T *const p;
-};
-inline const cRZAutoRefCount<cISC4Advice> &AdvKey(const cAdvKeyRef<cISC4Advice> &k)
-{
-	return *(const cRZAutoRefCount<cISC4Advice> *)&k;
-}
 
 class cSC4AdvisorCityPlanning : public cSC4AdvisorBase
 {
@@ -231,13 +176,12 @@ cISC4Advisor *CreateAdvisorCityPlanning()
 	return new cSC4AdvisorCityPlanning;
 }
 
-
 #pragma code_seg(".text$004118C0")
 bool cSC4AdvisorCityPlanning::Init(int32_t id)
 {
 	if (cSC4AdvisorBase::Init(id))
 	{
-		mB8 = true;
+		mUpdateVariables = true;
 		if (!mC0)
 		{
 			mC0 = true;
@@ -272,7 +216,6 @@ bool cSC4AdvisorCityPlanning::Shutdown()
 	}
 	return cSC4AdvisorBase::Shutdown();
 }
-
 
 #pragma code_seg(".text$00411C80")
 bool cSC4AdvisorCityPlanning::Write(cIGZOStream &out)
@@ -321,7 +264,6 @@ bool cSC4AdvisorCityPlanning::Read(cIGZIStream &in)
 	}
 	return !in.GetError();
 }
-
 
 #pragma code_seg(".text$00411F10")
 int32_t cSC4AdvisorCityPlanning::GetLandmarkCount(int32_t key)

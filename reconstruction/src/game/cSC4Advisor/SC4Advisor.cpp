@@ -39,7 +39,7 @@ extern const char *gMessageKey;  // 0x00B07C64
 #include <list>
 #include "cISCLua.h"
 #include "cISC4Advice.h"
-#include "cSC4AdvisorBase.h"
+#include "cSC4Advisor.h"
 #include "cIGZMessageServer2.h"
 #include "cISC4AdvisorSystem.h"
 
@@ -154,18 +154,18 @@ void cSC4Advisor::SetPersonalName(const cIGZString &name)
 }
 
 #pragma code_seg(".text$0040D3D0")
-std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess> *cSC4Advisor::GetCurrentAdvices()
+tCurrentAdvices &cSC4Advisor::GetCurrentAdvices()
 {
-	return &mPending;
+	return mCurrentAdvices;
 }
 
 #pragma code_seg(".text$0040D3E0")
-bool cSC4Advisor::SetHeadAnim(bool gender, int32_t anim)
+bool cSC4Advisor::SetHeadAnim(bool male, int32_t anim)
 {
-	if (anim >= 0 && anim < GetHeadAnimCount(gender))
+	if (anim >= 0 && anim < GetHeadAnimCount(male))
 	{
 		mHeadIndex = anim;
-		mHeadGender = gender;
+		mHeadMale = male;
 		return true;
 	}
 	mHeadIndex = -1;
@@ -227,16 +227,16 @@ bool cSC4Advisor::Simulate(int32_t mode)
 	}
 	else if (mode == 1)
 	{
-		++m58;
+		++mMonth;
 		simulate_month();
 	}
 	return true;
 }
 
 #pragma code_seg(".text$0040D870")
-int32_t cSC4Advisor::GetHeadAnimCount(bool gender)
+int32_t cSC4Advisor::GetHeadAnimCount(bool male)
 {
-	if (gender)
+	if (male)
 		return mMaleHeads.size();
 	return mFemaleHeads.size();
 }
@@ -289,8 +289,8 @@ static void SendNotification(bool post, cIGZUnknown *target, uint32_t type, uint
 #pragma code_seg(".text$0040DF20")
 void cSC4Advisor::on_advice_activation(cAdviceInfo &info)
 {
-	info.f4 = 0;
-	info.f8 = info.advice->GetTimeOutInDays() + mDay;
+	info.nextDay = 0;
+	info.timeOutDay = info.advice->GetTimeOutInDays() + mDay;
 	info.advice->SetFlags(2, true);
 	info.advice->SetFlags(8, false);
 	SendNotification(true, info.advice, 0x8A09FA64, 0);
@@ -304,10 +304,10 @@ void cSC4Advisor::on_advice_deactivation(cAdviceInfo &info)
 {
 	info.advice->SetFlags(0x40A, false);
 	if (info.advice->CheckFlags(4))
-		info.f4 = 0x7FFFFFFF;
+		info.nextDay = 0x7FFFFFFF;
 	else
-		info.f4 = info.advice->GetFrequencyInDays() + mDay;
-	info.f8 = 0;
+		info.nextDay = info.advice->GetFrequencyInDays() + mDay;
+	info.timeOutDay = 0;
 	info.advice->SetEventSubject(0);
 	SendNotification(false, info.advice, 0x8A09FA65, 0);
 }
@@ -330,9 +330,9 @@ bool cSC4Advisor::RetireAdvice(cISC4Advice *advice)
 {
 	if (advice && advice->CheckFlags(2))
 	{
-		std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess>::iterator it = mPending.find(advice);
+		std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess>::iterator it = mCurrentAdvices.find(advice);
 		cAdviceInfo *entry = &mAdvices[it->second];
-		mPending.erase(it);
+		mCurrentAdvices.erase(it);
 		on_advice_deactivation(*entry);
 		return true;
 	}
@@ -340,11 +340,11 @@ bool cSC4Advisor::RetireAdvice(cISC4Advice *advice)
 }
 
 #pragma code_seg(".text$0040EEC0")
-bool cSC4Advisor::PushEvent(int32_t guid, cISC4AdviceSubject *subject)
+bool cSC4Advisor::PushEvent(int32_t eventID, cISC4AdviceSubject *subject)
 {
 	cRZAutoRefCount<cIGZUnknown> rc(subject);
-	std::pair<int32_t, cRZAutoRefCount<cIGZUnknown> > p(guid, rc);
-	mB0.push_back(p);
+	std::pair<int32_t, cRZAutoRefCount<cIGZUnknown> > p(eventID, rc);
+	mEvents.push_back(p);
 	return true;
 }
 
@@ -352,10 +352,10 @@ bool cSC4Advisor::PushEvent(int32_t guid, cISC4AdviceSubject *subject)
 bool cSC4Advisor::Write(cIGZOStream &out)
 {
 	out.SetUint16(3);
-	out.SetSint32(m14);
+	out.SetSint32(mRow);
 	out.SetGZStr(mName);
 	out.SetGZStr(mPersonalName);
-	out.SetSint32(m58);
+	out.SetSint32(mMonth);
 	out.SetSint32(mDay);
 	out.SetSint32(mID);
 	out.SetSint32(mCursor);
@@ -365,19 +365,19 @@ bool cSC4Advisor::Write(cIGZOStream &out)
 	{
 		cAdviceInfo *e = &mAdvices[i];
 		WriteObjectRef(&out, e->advice);
-		out.SetSint32(e->f8);
-		out.SetSint32(e->fc);
-		out.SetSint32(e->f4);
+		out.SetSint32(e->timeOutDay);
+		out.SetSint32(e->lastMonth);
+		out.SetSint32(e->nextDay);
 		bool cur = e->advice->CheckFlags(2) != 0;
 		out.SetSint8(cur);
 		int32_t ev = e->advice->GetEventID();
 		out.SetSint32(ev);
 	}
 	int count = 0;
-	for (std::list<std::pair<int32_t, cRZAutoRefCount<cIGZUnknown> > >::iterator it = mB0.begin(); it != mB0.end(); ++it)
+	for (std::list<std::pair<int32_t, cRZAutoRefCount<cIGZUnknown> > >::iterator it = mEvents.begin(); it != mEvents.end(); ++it)
 		++count;
 	out.SetSint32(count);
-	for (std::list<std::pair<int32_t, cRZAutoRefCount<cIGZUnknown> > >::iterator it = mB0.begin(); it != mB0.end(); ++it)
+	for (std::list<std::pair<int32_t, cRZAutoRefCount<cIGZUnknown> > >::iterator it = mEvents.begin(); it != mEvents.end(); ++it)
 	{
 		out.SetSint32(it->first);
 		WriteObjectRef(&out, it->second);
@@ -388,29 +388,29 @@ bool cSC4Advisor::Write(cIGZOStream &out)
 #pragma code_seg(".text$0040ED30")
 bool cSC4Advisor::Shutdown()
 {
-	if (mB4)
+	if (mSubscribed)
 	{
 		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0xEA917750);
 		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x8A917759);
 		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x4A91DD6E);
 		gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x4A92ECEF);
-		mB4 = false;
+		mSubscribed = false;
 	}
 	mDay = 0;
-	m58 = 0;
-	mPending.clear();
+	mMonth = 0;
+	mCurrentAdvices.clear();
 	SendNotification(false, static_cast<cRZUnknown *>(this), 0x8A09FA67, 0);
 	uint32_t lastEvent = 0;
 	cISC4AdvisorSystem *system = gAdvisorSys;
-	while (!m6c.empty())
+	while (!mEventAdvices.empty())
 	{
-		uint32_t event = m6c.begin()->first;
+		uint32_t event = mEventAdvices.begin()->first;
 		if (lastEvent != event)
 		{
 			lastEvent = event;
 			system->UnsubscribeFromEvent(event, static_cast<cISC4Advisor *>(this));
 		}
-		m6c.erase(m6c.begin());
+		mEventAdvices.erase(mEventAdvices.begin());
 	}
 	while (!mAdvices.empty())
 	{
@@ -432,30 +432,30 @@ void cSC4Advisor::simulate_day()
 			mCursor = 0;
 		cAdviceInfo *entry = &mAdvices[mCursor];
 		if (!entry->advice->CheckFlags(2) && !entry->advice->CheckFlags(0x40) &&
-			entry->f4 <= mDay && entry->fc < m58)
+			entry->nextDay <= mDay && entry->lastMonth < mMonth)
 		{
-			entry->fc = m58;
+			entry->lastMonth = mMonth;
 			if (entry->advice->GetTrigger())
 			{
-				mPending[entry->advice] = mCursor;
+				mCurrentAdvices[entry->advice] = mCursor;
 				on_advice_activation(*entry);
 			}
 		}
 		mCursor++;
 	}
-	std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess>::iterator it = mPending.begin();
-	if (it != mPending.end())
+	std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess>::iterator it = mCurrentAdvices.begin();
+	if (it != mCurrentAdvices.end())
 	{
 		// a do loop: with while or for cl also expands the second SendNotification, which the original calls
 		do
 		{
 			std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess>::iterator cur = it++;
 			cAdviceInfo *entry = &mAdvices[cur->second];
-			if ((entry->f8 <= mDay && !entry->advice->CheckFlags(0x8000)) ||
+			if ((entry->timeOutDay <= mDay && !entry->advice->CheckFlags(0x8000)) ||
 				entry->advice->CheckFlags(8) ||
 				(!entry->advice->CheckFlags(0x100) && !entry->advice->GetTrigger()))
 			{
-				mPending.erase(cur);
+				mCurrentAdvices.erase(cur);
 				on_advice_deactivation(*entry);
 			}
 			else if (entry->advice->CheckFlags(0x10))
@@ -463,15 +463,15 @@ void cSC4Advisor::simulate_day()
 				entry->advice->UpdateText();
 				SendNotification(false, entry->advice, 0x8A09FA66, 0);
 			}
-		} while (it != mPending.end());
+		} while (it != mCurrentAdvices.end());
 	}
 	simulate_day_events();
 }
 
 #pragma code_seg(".text$0040FEA0")
 cSC4Advisor::cSC4Advisor()
-	: m14(0), mName(), mPersonalName(), m58(0), mDay(0), mID(0), mCursor(0), m68(0),
-	  mHeadIndex(-1), mHeadGender(true), mB4(false)
+	: mRow(0), mName(), mPersonalName(), mMonth(0), mDay(0), mID(0), mCursor(0), mAdviceType(0),
+	  mHeadIndex(-1), mHeadMale(true), mSubscribed(false)
 {
 }
 
@@ -489,13 +489,13 @@ cISC4Advisor *CreateAdvisor()
 
 #pragma code_seg(".text$00410100")
 // reads the advisor's row and its advices from the Lua tables: advices that are gone are removed, new ones created
-bool cSC4Advisor::Init(int32_t id)
+bool cSC4Advisor::Init(int32_t advisorRow)
 {
 	cISC4AdvisorSystem *system = gAdvisorSys;
 	cISCLua *lua = system->GetScriptingContext();
-	m14 = id;
+	mRow = advisorRow;
 	{
-		cTablePropertyReader reader(lua, gAdvisorTable, id);
+		cTablePropertyReader reader(lua, gAdvisorTable, advisorRow);
 		if (reader.mValid)
 		{
 			int32_t advisorID = reader.GetInt("id");
@@ -524,7 +524,7 @@ bool cSC4Advisor::Init(int32_t id)
 					mPersonalName.Copy(name);
 				}
 			}
-			m68 = reader.GetInt("advice_type");
+			mAdviceType = reader.GetInt("advice_type");
 			SendNotification(true, static_cast<cRZUnknown *>(this), 0x8A09FA68, 0);
 		}
 		else
@@ -543,7 +543,7 @@ bool cSC4Advisor::Init(int32_t id)
 	for (int32_t row = 1; row <= count; ++row)
 	{
 		cTablePropertyReader reader(lua, gAdviceTable, row);
-		if (reader.mValid && reader.GetInt("type") == m68)
+		if (reader.mValid && reader.GetInt("type") == mAdviceType)
 		{
 			int32_t guid = reader.GetInt("guid");
 			int32_t classID = reader.GetInt("class_id");
@@ -552,10 +552,10 @@ bool cSC4Advisor::Init(int32_t id)
 		}
 	}
 
-	while (!mPending.empty())
+	while (!mCurrentAdvices.empty())
 	{
-		mPending.begin()->first->SetFlags(2, false);
-		mPending.erase(mPending.begin());
+		mCurrentAdvices.begin()->first->SetFlags(2, false);
+		mCurrentAdvices.erase(mCurrentAdvices.begin());
 	}
 	SendNotification(false, static_cast<cRZUnknown *>(this), 0x8A09FA67, 0);
 
@@ -609,15 +609,15 @@ bool cSC4Advisor::Init(int32_t id)
 			cAdviceInfo entry;
 			advice->SetAdvisorID(GetID());
 			entry.advice = advice;
-			entry.f4 = mDay;
-			entry.f8 = 0;
-			entry.fc = m58 - 1;
+			entry.nextDay = mDay;
+			entry.timeOutDay = 0;
+			entry.lastMonth = mMonth - 1;
 			mAdvices.push_back(entry);
 		}
 		++added;
 	}
 
-	m6c.clear();
+	mEventAdvices.clear();
 	int32_t adviceCount = mAdvices.size();
 	for (int32_t i = 0; i < adviceCount; ++i)
 	{
@@ -625,35 +625,27 @@ bool cSC4Advisor::Init(int32_t id)
 		if (advice->CheckFlags(0x40))
 		{
 			int32_t event = advice->GetEventID();
-			m6c.insert(std::pair<const int32_t, int32_t>(event, i));
+			mEventAdvices.insert(std::pair<const int32_t, int32_t>(event, i));
 			system->SubscribeToEvent(event, static_cast<cISC4Advisor *>(this));
 		}
 	}
 	load_heads();
-	if (!mB4)
+	if (!mSubscribed)
 	{
 		gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0xEA917750);
 		gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x8A917759);
 		gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x4A91DD6E);
 		gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x4A92ECEF);
-		mB4 = true;
+		mSubscribed = true;
 	}
 	return true;
 }
-
-// (stand-in for the cISC4Advisor sub-object, to call cSC4Advisor's secondary-vtable
-// functions with the adjusted this pointer, as the original's qualified calls do)
-struct sAdvisorIface
-{
-	bool InitBase(int32_t id);               // 0x00410100
-	bool ShutdownBase();                     // 0x0040ED30
-};
 
 // the derived advisor class (Mac name: cSC4AdvisorBase; vtable 0xA812CC)
 
 #pragma code_seg(".text$0040FFF0")
 cSC4AdvisorBase::cSC4AdvisorBase()
-	: mB8(true), mB9(false), mBC(0)
+	: mUpdateVariables(true), mBaseSubscribed(false), mUpdateFlags(0)
 {
 }
 
@@ -675,14 +667,14 @@ void cSC4AdvisorBase::simulate_month()
 }
 
 #pragma code_seg(".text$00410E30")
-bool cSC4AdvisorBase::Init(int32_t id)
+bool cSC4AdvisorBase::Init(int32_t advisorRow)
 {
-	if (((sAdvisorIface *)((char *)this + 8))->InitBase(id))
+	if (cSC4Advisor::Init(advisorRow))
 	{
-		mB8 = true;
-		if (!mB9)
+		mUpdateVariables = true;
+		if (!mBaseSubscribed)
 		{
-			mB9 = true;
+			mBaseSubscribed = true;
 			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x99EF1142);
 			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x99EF1143);
 			gMessageServer->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0x26D31EC1);
@@ -763,9 +755,9 @@ bool cSC4Advisor::DoMessage(cIGZMessage2 *msg)
 				if (!advice->CheckFlags(0x80) && advice->GetTriggerString()->Find(cRZString("=(0)"), 0, true) == -1)
 				{
 					advice->SetFlags(0x600, true);
-					entry->fc = m58;
+					entry->lastMonth = mMonth;
 					entry->advice->SetEventSubject(0);
-					mPending[entry->advice] = index;
+					mCurrentAdvices[entry->advice] = index;
 					on_advice_activation(*entry);
 				}
 			}
@@ -784,9 +776,9 @@ bool cSC4Advisor::DoMessage(cIGZMessage2 *msg)
 						if (!advice->CheckFlags(0x80) && advice->GetTriggerString()->Find(cRZString("=(0)"), 0, true) == -1)
 						{
 							advice->SetFlags(0x400, true);
-							entry->fc = m58;
+							entry->lastMonth = mMonth;
 							entry->advice->SetEventSubject(0);
-							mPending[entry->advice] = index;
+							mCurrentAdvices[entry->advice] = index;
 							on_advice_activation(*entry);
 						}
 					}
@@ -806,11 +798,11 @@ bool cSC4Advisor::DoMessage(cIGZMessage2 *msg)
 	// fall through
 	case 0x8A917759:
 	{
-		std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess> pending(mPending);
-		mPending.clear();
+		std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess> pending(mCurrentAdvices);
+		mCurrentAdvices.clear();
 		SendNotification(false, static_cast<cRZUnknown *>(this), 0x8A09FA67, 0);
-		mPending = pending;
-		for (std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess>::iterator it = mPending.begin(); it != mPending.end(); ++it)
+		mCurrentAdvices = pending;
+		for (std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess>::iterator it = mCurrentAdvices.begin(); it != mCurrentAdvices.end(); ++it)
 		{
 			cISC4Advice *advice = it->first;
 			advice->SetFlags(2, false);
@@ -826,11 +818,11 @@ bool cSC4Advisor::DoMessage(cIGZMessage2 *msg)
 #pragma code_seg(".text$0040EF30")
 bool cSC4AdvisorBase::Shutdown()
 {
-	if (((sAdvisorIface *)((char *)this + 8))->ShutdownBase())
+	if (cSC4Advisor::Shutdown())
 	{
-		if (mB9)
+		if (mBaseSubscribed)
 		{
-			mB9 = false;
+			mBaseSubscribed = false;
 			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x99EF1142);
 			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x99EF1143);
 			gMessageServer->RemoveNotification(static_cast<cIGZMessageTarget2 *>(this), 0x26D31EC1);
@@ -845,10 +837,10 @@ bool cSC4AdvisorBase::Shutdown()
 #pragma code_seg(".text$0040FCE0")
 void cSC4AdvisorBase::simulate_day()
 {
-	if (mB8)
+	if (mUpdateVariables)
 	{
 		update_variables();
-		mB8 = false;
+		mUpdateVariables = false;
 	}
 	cSC4Advisor::simulate_day();
 }
@@ -856,7 +848,7 @@ void cSC4AdvisorBase::simulate_day()
 #pragma code_seg()
 
 #pragma code_seg()
-class cSC4AdvisorCitySituations_00413730 : public cSC4Advisor
+class cSC4AdvisorCitySituations_00413730 : public cSC4AdvisorBase
 {
 public:
 	virtual bool RetireAdvice(cISC4Advice *advice);
@@ -866,14 +858,14 @@ bool cSC4AdvisorCitySituations_00413730::RetireAdvice(cISC4Advice *advice)
 {
     if (advice && advice->CheckFlags(2))
     {
-        std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess>::iterator it = mPending.find(advice);
-        if (it != mPending.end())
+        std::map<cRZAutoRefCount<cISC4Advice>, int32_t, cAdviceLess>::iterator it = mCurrentAdvices.find(advice);
+        if (it != mCurrentAdvices.end())
         {
             uint32_t idx = it->second;
             if (idx < mAdvices.size())
             {
                 cAdviceInfo *entry = &mAdvices[idx];
-                mPending.erase(it);
+                mCurrentAdvices.erase(it);
                 on_advice_deactivation(*entry);
             }
         }

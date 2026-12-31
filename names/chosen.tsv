@@ -3230,3 +3230,5 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	009AD512	cGZWinGrid_009AD512::CopyCellData	cGZWinGrid::CopyCellData	cGZWinGrid::CopyCellData	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
 2026-12-31	009AD6FA	cGZWinGrid_009AD6FA::Method9AD6FA	cGZWinGrid::CalculateCellHeight	cGZWinGrid::CalculateCellHeight	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
 2026-12-31	00972233	cGZDBSegmentPackedFile_00972233::CompactDatabase	cGZDBSegmentPackedFile::CompactDatabase	cGZDBSegmentPackedFile::CompactDatabase	both Mac pairings and header	certain		3.cf51.3
+2026-12-31	0040F710	cSC4Advisor_0040F710::simulate_day_events	cSC4Advisor::simulate_day_events	cSC4Advisor::simulate_day_events	archive pair	likely	0.927	4.cf51.3
+2026-12-31	0040FA10	cSC4Advisor_0040FA10::LoadHeads	cSC4Advisor::load_heads	cSC4Advisor::load_heads	unique text or constant	likely	0.953	4.cf51.3
