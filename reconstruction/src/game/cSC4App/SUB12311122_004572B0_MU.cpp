@@ -5,9 +5,6 @@
 #include "cIGZCOM.h"
 #include "cIGZPersistDBSegment.h"
 #include "cISC4App.h"
-// codegen-only: bodiless trait as in 00643580: the game's string range constructor (0x00408420) copies char by char,
-// not with memmove as this STLport configuration does.
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 // cSC4App: mounts the *.dat files of the two data directories, the SKU directory, and for the plug-in and the user plug-in
 // directory first every database file with another extension, then the directory itself; then names the class of each
 // resource type (class from 00456BA0 and the cISC4App vtable 00A86AF0).

@@ -27,13 +27,6 @@ template <class T> struct A_00683830 {
     void construct(T *p, const T &v) { new (p) T(v); }
     void destroy(T *p) { p->~T(); }
 };
-#ifdef _STLP_NO_MEMBER_TEMPLATE_CLASSES
-namespace _STL {
-template <class _T1, class _T2> inline A_00683830<_T2>& __stl_alloc_rebind(A_00683830<_T1>& __a, const _T2*) { return (A_00683830<_T2>&)__a; }
-template <class _T1, class _T2> inline A_00683830<_T2> __stl_alloc_create(const A_00683830<_T1>&, const _T2*) { return A_00683830<_T2>(); }
-}
-#endif
-
 template class std::vector<K_00683830, A_00683830<K_00683830> >;
 // @place 00683830 ?_M_insert_overflow@?$vector@UK_00683830@@U?$A_00683830@UK_00683830@@@@@_STL@@IAEXPAUK_00683830@@ABU3@ABU__false_type@2@I_N@Z
 

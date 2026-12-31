@@ -1,5 +1,7 @@
 # COMDATs of src/o1/cGZFramework/SUB12271706_0087A812_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$fill_n@PAPAVcIGZSystemService@@IPAV1@@_STL@@YAPAPAVcIGZSystemService@@PAPAV1@IABQAV1@@Z
 R ??1?$cRZAutoRefCount@VcIGZSystemService@@@@QAE@XZ
 R ??0?$_STLP_alloc_proxy@PAPAVcIGZSystemService@@PAV1@V?$allocator@PAVcIGZSystemService@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcIGZSystemService@@@1@PAPAVcIGZSystemService@@@Z

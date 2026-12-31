@@ -1,8 +1,6 @@
 #include <string>
 #include <vector>
 #include "cRZString.h"
-// The game's STLport copies char* ranges with a __copy byte loop, not memmove.
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include "gzcom.h"
 
 #pragma code_seg(".text$0066EE80")

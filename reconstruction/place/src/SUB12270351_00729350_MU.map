@@ -1,4 +1,6 @@
 # COMDATs of src/game/cSC4WeatherSimulator/SUB12270351_00729350_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$__unguarded_linear_insert@PAUtCitySide_00729350@@U1@U?$less@UtCitySide_00729350@@@_STL@@@_STL@@YAXPAUtCitySide_00729350@@U1@U?$less@UtCitySide_00729350@@@0@@Z
 R ??$__insertion_sort@PAUtCitySide_00729350@@U?$less@UtCitySide_00729350@@@_STL@@@_STL@@YAXPAUtCitySide_00729350@@0U?$less@UtCitySide_00729350@@@0@@Z
 R ??$__introsort_loop@PAUtCitySide_00729350@@U1@HU?$less@UtCitySide_00729350@@@_STL@@@_STL@@YAXPAUtCitySide_00729350@@00HU?$less@UtCitySide_00729350@@@0@@Z

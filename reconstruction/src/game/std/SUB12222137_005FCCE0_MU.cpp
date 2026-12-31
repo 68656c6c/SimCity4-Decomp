@@ -1,8 +1,5 @@
 #include <string>
 #include <hash_map>
-// codegen-only: bodiless trait, plain form tested (0.518). The game's string copy constructor (0x00408A20, range body 0x00408420) copies char by char,
-// not with memmove as this STLport configuration does.
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #define SLOT_(a, b) a##b
 #define SLOT(a, b) SLOT_(a, b)
 #define S1 virtual void SLOT(slot_, __COUNTER__)();

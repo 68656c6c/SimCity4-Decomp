@@ -8,6 +8,7 @@
 #include "cIGZString.h"
 #include "cIGZAllocatorService.h"
 #include "cIGZFramework.h"
+#include <algorithm>   // trial form (#102) without evidence: decides a tie in cl for 006FF520
 
 // As cRZString.h, with the default constructor inline: the original expands it here.
 class cRZString : public cIGZString, public std::string

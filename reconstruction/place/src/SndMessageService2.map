@@ -13,13 +13,17 @@ S ??_7cGZSndMgr@@6BcI5B34F0AF@@@ .rdata$00AD72F0
 S ??_7cGZSndMgr@@6BcIDisp@@@ .rdata$00AD7300
 S ??_7cGZSndMgr@@6BcRZUnknown@@@ .rdata$00AD7380
 S ??_7cGZSndMgr@@6BcIGZSystemService@@@ .rdata$00AD7398
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
 R ??_7cI5B34F0AF@@6B@
 R ??0?$_List_base@V?$cRefA@VcIGZUnknown@@@@V?$allocator@V?$cRefA@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRefA@VcIGZUnknown@@@@@1@@Z
 R ??0?$_List_base@V?$cRefB@VcIGZUnknown@@@@V?$allocator@V?$cRefB@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRefB@VcIGZUnknown@@@@@1@@Z
+R ?clear@?$_List_base@V?$cRefA@VcIGZUnknown@@@@V?$allocator@V?$cRefA@VcIGZUnknown@@@@@_STL@@@_STL@@QAEXXZ
 R ??1?$_List_base@V?$cRefA@VcIGZUnknown@@@@V?$allocator@V?$cRefA@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@XZ
 R ?clear@?$_List_base@V?$cRefB@VcIGZUnknown@@@@V?$allocator@V?$cRefB@VcIGZUnknown@@@@@_STL@@@_STL@@QAEXXZ
 R ??1?$_List_base@V?$cRefB@VcIGZUnknown@@@@V?$allocator@V?$cRefB@VcIGZUnknown@@@@@_STL@@@_STL@@QAE@XZ
 R ?AddRef@cGZSndMgr@@W3AEIXZ
 R ?AddRef@cGZSndMgr@@WBM@AEIXZ
-R ??0cIGZUnknown@@QAE@XZ
-R ??_7cIGZUnknown@@6B@
+N ?AddRef@cGZSndMgr@@UAEIXZ ?AddRef@cGZSndMgr@@UAEIXZ$D

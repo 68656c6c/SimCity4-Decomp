@@ -1,3 +1,5 @@
 # COMDATs of src/o1/cGZFont/SUB12271609_0089838C_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?erase@?$list@PAIV?$allocator@PAI@_STL@@@_STL@@QAE?AU?$_List_iterator@PAIU?$_Nonconst_traits@PAI@_STL@@@2@U32@@Z
 R ?push_front@?$list@PAIV?$allocator@PAI@_STL@@@_STL@@QAEXABQAI@Z

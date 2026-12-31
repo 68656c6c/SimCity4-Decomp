@@ -1,11 +1,19 @@
 # COMDATs of src/game/cSC4AdvisorUtility/SUB12270125_00422B40_MU.cpp placed at their original addresses (tools/check.py)
-R ??4?$cRZAutoRefCount@VcISC4Advice@@@@QAEAAV0@ABV0@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4NeighborDeal@@@@QAEPAPAXXZ
 R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
 R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??4?$cRZAutoRefCount@VcISC4Advice@@@@QAEAAV0@ABV0@@Z
+R ??$__uninitialized_copy@PAUcAdviceInfo@cSC4Advisor@@PAU12@@_STL@@YAPAUcAdviceInfo@cSC4Advisor@@PAU12@00ABU__false_type@0@@Z
+R ??$__uninitialized_fill_n@PAUcAdviceInfo@cSC4Advisor@@IU12@@_STL@@YAPAUcAdviceInfo@cSC4Advisor@@PAU12@IABU12@ABU__false_type@0@@Z
 R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
 R ?_M_lower_bound@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBHH@_STL@@@2@ABH@Z
 R ?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHH@_STL@@@2@ABU?$pair@$$CBHH@2@@Z
 R ?_M_insert@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBHH@2@0@Z
 R ?insert@?$multimap@HHU?$less@H@_STL@@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHH@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHH@_STL@@@2@@2@ABU?$pair@$$CBHH@2@@Z
 R ??A?$map@V?$cRZAutoRefCount@VcISC4Advice@@@@HUcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Advice@@@@H@_STL@@@_STL@@@_STL@@QAEAAHABV?$cRZAutoRefCount@VcISC4Advice@@@@@Z
+R ?_M_clear@?$vector@UcAdviceInfo@cSC4Advisor@@V?$allocator@UcAdviceInfo@cSC4Advisor@@@_STL@@@_STL@@IAEXXZ
+R ?_M_insert_overflow@?$vector@UcAdviceInfo@cSC4Advisor@@V?$allocator@UcAdviceInfo@cSC4Advisor@@@_STL@@@_STL@@IAEXPAUcAdviceInfo@cSC4Advisor@@ABU34@ABU__false_type@2@I_N@Z
 R ?push_back@?$vector@UcAdviceInfo@cSC4Advisor@@V?$allocator@UcAdviceInfo@cSC4Advisor@@@_STL@@@_STL@@QAEXABUcAdviceInfo@cSC4Advisor@@@Z

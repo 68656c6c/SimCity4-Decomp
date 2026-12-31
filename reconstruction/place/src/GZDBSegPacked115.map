@@ -9,7 +9,19 @@ S ??_EcGZDBSegmentPackedFile@@W3AEPAXI@Z .text$0097018B
 S ??_GcGZDBSegmentPackedFile@@UAEPAXI@Z .text$009710D6
 S ??_7cGZDBSegmentPackedFile@@6BcGZPersistDBSegment@@@ .rdata$00AD8728
 S ??_7cGZDBSegmentPackedFile@@6BcIGZDBSegmentPackedFile@@@ .rdata$00AD87D0
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ??1?$allocator@D@_STL@@QAE@XZ
 R ?_M_increment@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXXZ
+R ?clear@?$_Rb_tree@UHoleRecord@cGZDBSegmentPackedFile@@U12@U?$_Identity@UHoleRecord@cGZDBSegmentPackedFile@@@_STL@@U?$less@UHoleRecord@cGZDBSegmentPackedFile@@@4@V?$allocator@UHoleRecord@cGZDBSegmentPackedFile@@@4@@_STL@@QAEXXZ
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??1?$_Rb_tree@UcGZPersistResourceKey@@U?$pair@$$CBUcGZPersistResourceKey@@PAVcGZDBRecordPackedFile@@@_STL@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@PAVcGZDBRecordPackedFile@@@_STL@@@3@U?$less@UcGZPersistResourceKey@@@3@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@PAVcGZDBRecordPackedFile@@@_STL@@@3@@_STL@@QAE@XZ
+R ??1?$_Rb_tree@UHoleRecord@cGZDBSegmentPackedFile@@U12@U?$_Identity@UHoleRecord@cGZDBSegmentPackedFile@@@_STL@@U?$less@UHoleRecord@cGZDBSegmentPackedFile@@@4@V?$allocator@UHoleRecord@cGZDBSegmentPackedFile@@@4@@_STL@@QAE@XZ
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ?clear@?$hashtable@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@UcGZPersistResourceKey@@UResourceKeyHash@cGZDBSegmentPackedFile@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@U?$equal_to@UcGZPersistResourceKey@@@2@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@@_STL@@QAEXXZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??1?$hashtable@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@UcGZPersistResourceKey@@UResourceKeyHash@cGZDBSegmentPackedFile@@U?$_Select1st@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@U?$equal_to@UcGZPersistResourceKey@@@2@V?$allocator@U?$pair@$$CBUcGZPersistResourceKey@@I@_STL@@@2@@_STL@@QAE@XZ
+R ??1?$hashtable@U?$pair@$$CBUKeyTGI@cGZDBSegmentPackedFile@@URecordDataInfo@2@@_STL@@UKeyTGI@cGZDBSegmentPackedFile@@UKeyTGIHash@4@U?$_Select1st@U?$pair@$$CBUKeyTGI@cGZDBSegmentPackedFile@@URecordDataInfo@2@@_STL@@@2@U?$equal_to@UKeyTGI@cGZDBSegmentPackedFile@@@2@V?$allocator@U?$pair@$$CBUKeyTGI@cGZDBSegmentPackedFile@@URecordDataInfo@2@@_STL@@@2@@_STL@@QAE@XZ
 R ??1cRZString@@UAE@XZ
 R ??_7cRZString@@6B@
 R ??_GcRZString@@UAEPAXI@Z

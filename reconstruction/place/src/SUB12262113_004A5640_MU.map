@@ -1,5 +1,8 @@
 # COMDATs of src/game/cSC4Region/SUB12262113_004A5640_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??Y?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QAEAAU01@H@Z
+R ??$fill@PAIH@_STL@@YAXPAI0ABH@Z
 R ??$__copy@PAUcCityLocation_004A5640@@PAU1@H@_STL@@YAPAUcCityLocation_004A5640@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 R ??H?$_Bit_iter@U_Bit_reference@_STL@@PAU12@@_STL@@QBE?AU01@H@Z
 R ??A?$vector@_NV?$allocator@_N@_STL@@@_STL@@QAE?AU_Bit_reference@1@I@Z

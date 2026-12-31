@@ -2,7 +2,12 @@
 S __real@3f800000 .data$00B07F68
 L __real@3f800000
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
-R ??1?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??0cS3DVector3@@QAE@XZ
+R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
 R ?_M_insert_overflow@?$vector@PAVcISC4PylonOccupant@@V?$allocator@PAVcISC4PylonOccupant@@@_STL@@@_STL@@IAEXPAPAVcISC4PylonOccupant@@ABQAV3@ABU__true_type@2@I_N@Z
+R ??1?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
+R ?push_back@?$vector@PAVcISC4PylonOccupant@@V?$allocator@PAVcISC4PylonOccupant@@@_STL@@@_STL@@QAEXABQAVcISC4PylonOccupant@@@Z
 R __real@00000000
 R __real@4f800000

@@ -1,6 +1,8 @@
 # COMDATs of src/game/cSimGridHolder/SUB12220154_004A18E0_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_7cGridOccupantFilter_004A18E0@@6BcIGZSerializableLike_004A18E0@@@
 R ??_7cGridOccupantFilter_004A18E0@@6BcISC4OccupantFilter_004A18E0@@@
 R ?QueryInterface@cGridOccupantFilter_004A18E0@@W3AEKKPAPAX@Z

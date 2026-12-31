@@ -1,3 +1,7 @@
 # COMDATs of src/game/cSC4ViewInputControlDemolish/SUB12271510_004B93B0_MU.cpp placed at their original addresses (tools/check.py)
+R ?DestroyData@cRZCellMapBool@@QAEXXZ
+R ??4?$cRZAutoRefCount@VcISC4Occupant@@@@QAEAAV0@PAVcISC4Occupant@@@Z
+R ??4?$cRZAutoRefCount@VcISC4Occupant@@@@QAEAAV0@ABV0@@Z
 R ??_7cRZCellMapBool@@6B@
+R ??0?$SC4CellRegion@H@@QAE@ABU?$SC4Rect@H@@_N@Z
 R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cRZListAllocator_004B93B0@PAVcISC4Occupant@@@@@_STL@@QAEXXZ

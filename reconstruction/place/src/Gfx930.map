@@ -3,4 +3,6 @@ S ??$__uninitialized_copy@PAU?$pair@HU?$pair@FF@_STL@@@_STL@@PAU12@@_STL@@YAPAU?
 S ??$__uninitialized_fill_n@PAU?$pair@HU?$pair@FF@_STL@@@_STL@@IU12@@_STL@@YAPAU?$pair@HU?$pair@FF@_STL@@@0@PAU10@IABU10@ABU__false_type@0@@Z .text$00932030
 S ?_M_insert_overflow@?$vector@U?$pair@HU?$pair@FF@_STL@@@_STL@@V?$allocator@U?$pair@HU?$pair@FF@_STL@@@_STL@@@2@@_STL@@IAEXPAU?$pair@HU?$pair@FF@_STL@@@2@ABU32@ABU__false_type@2@I_N@Z .text$00932180
 S __real@40f0000000000000 .rdata$00A8CEB0
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@3fe0000000000000

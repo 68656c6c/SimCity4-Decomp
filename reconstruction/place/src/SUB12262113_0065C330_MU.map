@@ -7,6 +7,7 @@ S ??_7cSC4MeshNetworkOccupant_0065C330@@6BcOccupantInterface1_0065C330@@@ .rdata
 S ??_7cSC4MeshNetworkOccupant_0065C330@@6BcOccupantInterface0_0065C330@@@ .rdata$00AAACB8
 S ??_7cSC4MeshNetworkOccupant_0065C330@@6B@ .rdata$00AAAD40
 S ??_8cSC4MeshNetworkOccupant_0065C330@@7B@ .rdata$00AAAEE8
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ??_7cS3DModelInstanceBase_0065C330@@6B@
 R ??_I@YGXPAXIHP6EX0@Z@Z

@@ -1,2 +1,3 @@
 # COMDATs of src/game/cSC4TrafficAutomaton/SUB12271510_00552520_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@00000000

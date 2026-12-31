@@ -1,3 +1,5 @@
 # COMDATs of src/game/cSC4PathFinder/GM1712_006D88B0_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_fill_assign@?$vector@PAUN_006D88B0_006D88B0@@V?$allocator@PAUN_006D88B0_006D88B0@@@_STL@@@_STL@@QAEXIABQAUN_006D88B0_006D88B0@@@Z

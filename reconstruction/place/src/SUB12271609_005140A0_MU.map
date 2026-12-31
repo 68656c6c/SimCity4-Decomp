@@ -8,6 +8,8 @@ S ??_7cSC4Automaton_005140A0@@6BcISC4Occupant_005140A0@@@ .rdata$00A95A38
 S ??_7cSC4Automaton_005140A0@@6BcISC4Automaton_005140A0@@@ .rdata$00A95AC0
 S _DAT_00b09970 .data$00B09970
 L _DAT_00b09970
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cGZPersistResourceKey@@QAE@XZ
 R ??_7cIGZMessageTarget2_005140A0@@6B@
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z

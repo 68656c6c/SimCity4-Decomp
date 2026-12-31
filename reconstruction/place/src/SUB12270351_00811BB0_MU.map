@@ -1,3 +1,4 @@
 # COMDATs of src/game/_unsorted/SUB12270351_00811BB0_MU.cpp placed at their original addresses (tools/check.py)
 S ??_7cClass00ABF478_00811BB0@@6B@ .rdata$00ABF478
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

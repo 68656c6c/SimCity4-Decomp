@@ -1,7 +1,10 @@
 # COMDATs of src/o1/cGZFramework/D49_RemoveSystemService.cpp placed at their original addresses (tools/check.py)
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$cRZAutoRefCount@VcIGZSystemService@@@@QAE@PAVcIGZSystemService@@@Z
 R ??1?$cRZAutoRefCount@VcIGZSystemService@@@@QAE@XZ
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ??_G?$cRZAutoRefCount@VcIGZSystemService@@@@QAEPAXI@Z
+R ?_Rebalance_for_erase@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
 R ??_G?$pair@$$CBHV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@QAEPAXI@Z
 R ??_G?$pair@$$CBIV?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@QAEPAXI@Z
 R ?erase@?$list@V?$cRZAutoRefCount@VcIGZSystemService@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZSystemService@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZSystemService@@@@@_STL@@@2@U32@@Z

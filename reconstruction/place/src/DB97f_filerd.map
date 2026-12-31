@@ -31,15 +31,38 @@ S ??_7cGZDBSDFRecord@@6BcRZOStream@@@ .rdata$00AD90D8
 S ??_7cGZDBSDFRecord@@6BcGZPersistDBRecord@@@ .rdata$00AD9138
 S ??_7cGZDBSDFRecord@@6BcIGZPersistDBSerialRecord@@@ .rdata$00AD9178
 S ??_7cGZDBSDFRecord@@6B@ .rdata$00AD9270
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??1cGZPersistDBSerialRecord@@UAE@XZ
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ??_7cIGZString@@6B@
+R ?SetSize@cGZDBSDFRecord@@W3AE_NI@Z
+R ?GetError@cGZPersistDBSerialRecord@@WBA@BE_NXZ
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
 N ?SetUint8@cRZOStream@@UAE_NE@Z ?SetUint8@cRZOStream@@UAE_NE@Z$D
 N ?SetFloat32@cRZOStream@@UAE_NM@Z ?SetFloat32@cRZOStream@@UAE_NM@Z$D
 N ?SetFloat64@cRZOStream@@UAE_NN@Z ?SetFloat64@cRZOStream@@UAE_NN@Z$D
 N ?SetUint16@cRZOStream@@UAE_NG@Z ?SetUint16@cRZOStream@@UAE_NG@Z$D
 N ?SetUint32@cRZOStream@@UAE_NI@Z ?SetUint32@cRZOStream@@UAE_NI@Z$D
 N ?SetUint64@cRZOStream@@UAE_N_K@Z ?SetUint64@cRZOStream@@UAE_N_K@Z$D
-R ??1cGZPersistDBSerialRecord@@UAE@XZ
-R ?SetSize@cGZDBSDFRecord@@W3AE_NI@Z
-R ?GetError@cGZPersistDBSerialRecord@@WBA@BE_NXZ
-R ??1cRZString@@UAE@XZ
-R ??_7cRZString@@6B@
-R ??_GcRZString@@UAEPAXI@Z
+N ?SetSize@cGZDBSDFRecord@@UAE_NI@Z ?SetSize@cGZDBSDFRecord@@UAE_NI@Z$D
+N ?V16@cGZDBSDFRecord@@UAE_NXZ ?V16@cGZDBSDFRecord@@UAE_NXZ$D
+N ?GetSize@cGZDBSDFRecord@@UAEIXZ ?GetSize@cGZDBSDFRecord@@UAEIXZ$D
+N ?GetPosition@cGZDBSDFRecord@@UAEIXZ ?GetPosition@cGZDBSDFRecord@@UAEIXZ$D
+N ?GetFieldVoid@cGZDBSDFRecord@@UAE_NPAXI@Z ?GetFieldVoid@cGZDBSDFRecord@@UAE_NPAXI@Z$D
+N ?SetFieldVoid@cGZDBSDFRecord@@UAE_NPBXI@Z ?SetFieldVoid@cGZDBSDFRecord@@UAE_NPBXI@Z$D
+N ?Flush@cGZDBSDFRecord@@UAEXXZ ?Flush@cGZDBSDFRecord@@UAEXXZ$D
+N ?SeekAbsolute@cGZDBSDFRecord@@UAE_NI@Z ?SeekAbsolute@cGZDBSDFRecord@@UAE_NI@Z$D
+N ?SeekRelative@cGZDBSDFRecord@@UAE_NH@Z ?SeekRelative@cGZDBSDFRecord@@UAE_NH@Z$D

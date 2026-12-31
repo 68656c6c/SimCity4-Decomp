@@ -1,3 +1,4 @@
 # COMDATs of src/game/_unsorted/GM1254_004E2450_M.cpp placed at their original addresses (tools/check.py)
 S ??_7gm1254_RC4E2@@6B@ .rdata$00A932EC
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

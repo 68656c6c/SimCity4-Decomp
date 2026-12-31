@@ -3,6 +3,8 @@ S ??_7G312_C@@6BG312_I2@@@ .rdata$00A9E7F0
 S ??_7G312_C@@6BG312_I1@@@ .rdata$00A9E800
 S ??_7G312_C@@6BG312_I0@@@ .rdata$00A9E818
 S ??_7G312_C@@6BcRZUnknown@@@ .rdata$00A9E838
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_7G312_I0@@6B@
 R ??_7G312_I1@@6B@
 R ??_7G312_I2@@6B@

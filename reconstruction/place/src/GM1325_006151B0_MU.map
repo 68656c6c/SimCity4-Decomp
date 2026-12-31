@@ -5,4 +5,7 @@ R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
 R ??$__uninitialized_fill_n@PAIII@_STL@@YAPAIPAIIABIABU__false_type@0@@Z
 R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
+R ??$fill@PAII@_STL@@YAXPAI0ABI@Z
 R ??$__uninitialized_copy@PAIPAI@_STL@@YAPAIPAI00ABU__false_type@0@@Z
+R ??$__uninitialized_copy@PBIPAI@_STL@@YAPAIPBI0PAIABU__true_type@0@@Z
+R ??$__uninitialized_copy@PAIPAI@_STL@@YAPAIPAI00ABU__true_type@0@@Z

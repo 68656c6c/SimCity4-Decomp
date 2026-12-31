@@ -4,6 +4,17 @@ S ??_GcGZWinPanel@@UAEPAXI@Z .text$009C2D48
 S ??_7cIGZWinPanel@@6B@ .rdata$00AE0190
 S ??_7cGZWinPanel@@6BcIGZWinPanel@@@ .rdata$00AE01E8
 S ??_7cGZWinPanel@@6BcGZWin@@@ .rdata$00AE0240
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
 R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??1?$allocator@D@_STL@@QAE@XZ
 R ?AddRef@cGZWinPanel@@WNI@AEIXZ
 R ?Release@cGZWinPanel@@WNI@AEIXZ
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+N ?QueryInterface@cGZWin@@UAE_NIPAPAX@Z ?QueryInterface@cGZWin@@UAE_NIPAPAX@Z$F
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+N ?SetArea@cGZWin@@UAEXHHHH@Z ?SetArea@cGZWin@@UAEXHHHH@Z$D
+N ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z$D

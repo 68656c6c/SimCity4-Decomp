@@ -1,1 +1,5 @@
 # COMDATs of src/game/cSC4ModelMaker/SUB12270125_0048F380_MU.cpp placed at their original addresses (tools/check.py)
+R ??0cGZPersistResourceKey@@QAE@XZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4BuildingOccupant@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4NetworkOccupant@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@UcISC4PropOccupant_0048F380@@@@QAEPAPAXXZ

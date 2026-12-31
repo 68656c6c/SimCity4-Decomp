@@ -1,7 +1,12 @@
 # COMDATs of src/o1eh/cRZWinList/RZWinListSlot3.cpp placed at their original addresses (tools/check.py)
 S __ehhandler$?Slot3@cRZWinList@@UAE_NABVcIGZString@@IPAPAX@Z .text$00A6F1D8
+S .xdata$x~1 .rdata$00B031FC
 S ??_7cRZString@@6B@ .rdata$00A80810
-S .xdata$x .rdata$00B031FC
-L .xdata$x
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??1cRZString@@UAE@XZ
 R ??_GcRZString@@UAEPAXI@Z

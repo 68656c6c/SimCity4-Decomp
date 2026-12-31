@@ -1,6 +1,8 @@
 # COMDATs of src/game/_unsorted/GM1735_006183C0_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$__copy_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
 R ??$__copy_backward_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
 R ??$fill@PAPAXPAX@_STL@@YAXPAPAX0ABQAX@Z
@@ -12,6 +14,7 @@ R ??$__copy_aux@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
 R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
 R ??$__uninitialized_copy@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
 R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
+R ?clear@?$hashtable@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@V?$allocator@K@2@@_STL@@QAEXXZ
 R ?_M_insert_overflow@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@IAEXPAPAXABQAXABU__true_type@2@I_N@Z
 R ?reserve@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXI@Z
 R ?_M_fill_insert@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXPAPAXIABQAX@Z

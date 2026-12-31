@@ -1,4 +1,6 @@
 # COMDATs of src/game/SCLuaHelp/SUB12262138_005FC420_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@4b400000
+R ??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@PAK@Z
 R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@@Z
 N __real@4b400000 __real@4b400000$00AA66F0

@@ -1,2 +1,4 @@
 # COMDATs of src/game/cSC4UndergroundNetworkTool/GM1536_00659240_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_insert_overflow@?$vector@UVisit65_00659240@@V?$allocator@UVisit65_00659240@@@_STL@@@_STL@@IAEXPAUVisit65_00659240@@ABU3@ABU__false_type@2@I_N@Z

@@ -1,3 +1,4 @@
 # COMDATs of src/o1/cGZWinGrid/SUB12270351_009A85B6_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?clear@?$_List_base@VCellCoordinates@cIGZWinGrid@@V?$allocator@VCellCoordinates@cIGZWinGrid@@@_STL@@@_STL@@QAEXXZ
 R __real@3f800000

@@ -30,14 +30,19 @@ S ??_7cGZWinDragAndDropManager@@6BcRZUnknown@@@ .rdata$00AE1FBC
 S ??_7cGZWinDragAndDropManager@@6BcIGZSystemService@@@ .rdata$00AE1FD4
 S ??_7cGZWinDragAndDropManager@@6BcIGZWinMessageFilter@@@ .rdata$00AE2008
 S ??_7cGZWinDragAndDropManager@@6BcIGZWinDragAndDropManager@@@ .rdata$00AE2018
-N ?AddRef@cRZSystemService@@UAEIXZ ?AddRef@cRZSystemService@@UAEIXZ$F
-N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
-N ?SetFillColor@cGZWin@@UAEXI@Z ?SetFillColorNative@cGZWin@@UAEXI@Z$D
-N ?SetArea@cGZWin@@UAEXHHHH@Z ?SetArea@cGZWin@@UAEXHHHH@Z$D
-N ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z$D
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
+R ??0?$cRZAutoRefCount@VcIGZWin@@@@QAE@PAVcIGZWin@@@Z
+R ??4?$cRZAutoRefCount@VcIGZWin@@@@QAEAAV0@PAVcIGZWin@@@Z
+R ??4?$cRZAutoRefCount@VcIGZBuffer@@@@QAEAAV0@PAVcIGZBuffer@@@Z
 R ??_G?$cRZAutoRefCount@VcIGZWin@@@@QAEPAXI@Z
+R ??0?$cRZAutoRefCount@VcIGZWin@@@@QAE@ABV0@@Z
 R ?erase@?$list@V?$cRZAutoRefCount@VcIGZWin@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@_STL@@@_STL@@QAE?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZWin@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZWin@@@@@_STL@@@2@U32@@Z
 R ??0?$_List_base@V?$cRZAutoRefCount@VcIGZWin@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcIGZWin@@@@@1@@Z
 R ??$find@U?$_List_iterator@V?$cRZAutoRefCount@VcIGZWin@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZWin@@@@@_STL@@@_STL@@V?$cRZAutoRefCount@VcIGZWin@@@@@_STL@@YA?AU?$_List_iterator@V?$cRZAutoRefCount@VcIGZWin@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcIGZWin@@@@@_STL@@@0@U10@0ABV?$cRZAutoRefCount@VcIGZWin@@@@@Z
+N ?AddRef@cRZSystemService@@UAEIXZ ?AddRef@cRZSystemService@@UAEIXZ$F
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+N ?SetArea@cGZWin@@UAEXHHHH@Z ?SetArea@cGZWin@@UAEXHHHH@Z$D
+N ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z ?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z$D

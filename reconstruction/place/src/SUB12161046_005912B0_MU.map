@@ -1,5 +1,6 @@
 # COMDATs of src/game/cSC4EffectsManager/SUB12161046_005912B0_MU.cpp placed at their original addresses (tools/check.py)
 S ??_7IEffectsManager_005912B0@@6B@ .rdata$00A9F0D8
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_7IEffectsDraw_005912B0@@6B@
 R ??_7IEffectsThird_005912B0@@6B@
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z

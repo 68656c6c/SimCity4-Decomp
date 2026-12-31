@@ -24,9 +24,12 @@ S ?_M_reserve_map_at_back@?$deque@PAVcIGZPersistDBSegment@@V?$allocator@PAVcIGZP
 S ??_7cGZPersistResourceKeyFilterByType@@6B@ .rdata$00AD8970
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_7cGZPersistResourceKeyFilter@@6B@
 R ??_GcGZPersistResourceKeyFilter@@UAEPAXI@Z
 R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
 R ?_M_decrement@?$_Deque_iterator_base@PAVcIGZPersistDBSegment@@@_STL@@QAEXXZ
 R ??0cGZPersistResourceKeyFilter@@QAE@XZ
 R ??_GcGZPersistResourceKeyFilterByType@@UAEPAXI@Z

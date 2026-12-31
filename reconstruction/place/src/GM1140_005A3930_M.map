@@ -5,8 +5,10 @@ S ??_C@_0DC@HKEMMHBO@argument?5out?5of?5range?3?5expecting@ .rdata$00AA05C0
 S ??_C@_08OHGOKOGA@rotation?$AA@ .rdata$00AA09E8
 S ??_C@_0N@BJMKIFJG@attachRadius?$AA@ .rdata$00AA09F4
 S ??_C@_05FECFKABJ@slave?$AA@ .rdata$00AA0A04
-R ??_C@_0BF@JKBPIMB@Not?5in?5effects?5block?$AA@
+R ??_R0?AVcIGZExceptionBase@@@8
 R __CT??_R0?AVcIGZExceptionBase@@@8??0cIGZExceptionBase@@QAE@ABV0@@Z4
+R ??_R0?AVcParseError@nSCRes@@@8
 R __CT??_R0?AVcParseError@nSCRes@@@8??0cParseError@nSCRes@@QAE@ABV01@@Z28
 R __CTA2?AVcParseError@nSCRes@@
 R __TI2?AVcParseError@nSCRes@@
+R ??_C@_0BF@JKBPIMB@Not?5in?5effects?5block?$AA@

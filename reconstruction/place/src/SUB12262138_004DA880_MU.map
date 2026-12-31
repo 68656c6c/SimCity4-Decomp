@@ -1,3 +1,8 @@
 # COMDATs of src/game/std/SUB12262138_004DA880_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?DestroyData@cRZCellMapBool@@QAEXXZ
+R ??_7cRZCellMapBool@@6B@
+R ??0?$SC4CellRegion@H@@QAE@ABU?$SC4Rect@H@@_N@Z
 R ??$__find@U?$_List_iterator@UtCell_004DA880@@U?$_Const_traits@UtCell_004DA880@@@_STL@@@_STL@@UtCell_004DA880@@@_STL@@YA?AU?$_List_iterator@UtCell_004DA880@@U?$_Const_traits@UtCell_004DA880@@@_STL@@@0@U10@0ABUtCell_004DA880@@ABUinput_iterator_tag@0@@Z
 R ??$find@U?$_List_iterator@UtCell_004DA880@@U?$_Const_traits@UtCell_004DA880@@@_STL@@@_STL@@UtCell_004DA880@@@_STL@@YA?AU?$_List_iterator@UtCell_004DA880@@U?$_Const_traits@UtCell_004DA880@@@_STL@@@0@U10@0ABUtCell_004DA880@@@Z

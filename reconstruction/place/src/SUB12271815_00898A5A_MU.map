@@ -1,5 +1,7 @@
 # COMDATs of src/o1/cGZFont/SUB12271815_00898A5A_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
 R ?_M_insert_overflow@?$vector@HV?$allocator@H@_STL@@@_STL@@IAEXPAHABHABU__true_type@2@I_N@Z
 R ?push_back@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEXABH@Z

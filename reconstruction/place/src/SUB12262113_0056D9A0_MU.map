@@ -5,3 +5,5 @@ S ??_7cSC4Watercraft_0056D9A0_0056D9A0@@6BcAutomatonPart_0x0c_0056D9A0@@@ .rdata
 S ??_7cSC4Watercraft_0056D9A0_0056D9A0@@6BcAutomatonPart_0x08_0056D9A0@@@ .rdata$00A9DB14
 S ??_7cSC4Watercraft_0056D9A0_0056D9A0@@6BcAutomatonPart_0x04_0056D9A0@@@ .rdata$00A9DB30
 S ??_7cSC4Watercraft_0056D9A0_0056D9A0@@6BcAutomatonPart_0x00_0056D9A0@@@ .rdata$00A9DBB8
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

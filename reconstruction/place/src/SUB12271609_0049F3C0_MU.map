@@ -1,7 +1,9 @@
 # COMDATs of src/game/std/SUB12271609_0049F3C0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?allocate@?$allocator@U?$_List_node@I@_STL@@@_STL@@QAEPAU?$_List_node@I@2@IPBX@Z
-R ?erase@?$list@IV?$allocator@I@_STL@@@_STL@@QAE?AU?$_List_iterator@IU?$_Nonconst_traits@I@_STL@@@2@U32@@Z
 R ?clear@?$_List_base@IV?$allocator@I@_STL@@@_STL@@QAEXXZ
+R ?erase@?$list@IV?$allocator@I@_STL@@@_STL@@QAE?AU?$_List_iterator@IU?$_Nonconst_traits@I@_STL@@@2@U32@@Z
 R ??1?$_List_base@IV?$allocator@I@_STL@@@_STL@@QAE@XZ
 R ??1?$list@IV?$allocator@I@_STL@@@_STL@@QAE@XZ
 R __real@3dcccccd

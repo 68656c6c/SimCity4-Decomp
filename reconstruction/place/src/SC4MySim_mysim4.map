@@ -1,2 +1,6 @@
 # COMDATs of src/game/cSC4MySim/SC4MySim_mysim4.cpp placed at their original addresses (tools/check.py)
 S ?push_back@?$list@HV?$allocator@H@_STL@@@_STL@@QAEXABH@Z .text$00427640
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_M_create_node@?$list@HV?$allocator@H@_STL@@@_STL@@IAEPAU?$_List_node@H@2@ABH@Z
+R ?insert@?$list@HV?$allocator@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@ABH@Z

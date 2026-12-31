@@ -1,3 +1,5 @@
 # COMDATs of src/game/std/GM1521_007C0E70_M.cpp placed at their original addresses (tools/check.py)
 S ??0?$vector@UE388m@@V?$allocator@UE388m@@@_STL@@@_STL@@QAE@I@Z .text$007C0E70
 K ??0?$vector@UE388m@@V?$allocator@UE388m@@@_STL@@@_STL@@QAE@I@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

@@ -2,6 +2,8 @@
 S ??_7cGZPersistResourceKeyFilterByTypeAndGroup_0047FC50@@6B@ .rdata$00A8D440
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z

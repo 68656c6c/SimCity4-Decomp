@@ -143,7 +143,7 @@ bool cSC4VehicleManager_00561500::HandleFundsChanged()
 			OccupantList_00561500 hospitals;
 			residential->GetHospitalBuildings(reinterpret_cast<std::list<cISC4Occupant *> &>(hospitals), 0);
 			cISC4DepartmentBudget *department = budget->GetDepartmentBudget(0xaa538cb3);
-			for (OccupantList_00561500::const_iterator it = hospitals.begin(); it != hospitals.end(); ++it)
+			for (OccupantList_00561500::const_iterator it = hospitals.begin(); it != hospitals.end(); it++)
 			{
 				cISC4Occupant *hospital = *it;
 				funded = department->IsLocallyFundedObjectInDepartment(hospital->AsPropertyHolder(), 0xea56549e);
@@ -158,14 +158,14 @@ bool cSC4VehicleManager_00561500::HandleFundsChanged()
 		OccupantList_00561500 schools;
 		residential->GetSchoolBuildings(reinterpret_cast<std::list<cISC4Occupant *> &>(schools), 0);
 		cISC4DepartmentBudget *department = budget->GetDepartmentBudget(0x4a538cc6);
-		for (OccupantList_00561500::const_iterator it = schools.begin(); it != schools.end(); ++it)
+		for (OccupantList_00561500::const_iterator it = schools.begin(); it != schools.end(); it++)
 		{
 			cISC4Occupant *school = *it;
 			funded = department->IsLocallyFundedObjectInDepartment(school->AsPropertyHolder(), 0x4a5654ba);
 			if (funded)
 				funded = department->GetLocalFundingPercent(school->AsPropertyHolder(), 0x4a5654ba) > DAT_00b22974_00561500;
 			const char *name;
-			for (int i = 0; (name = DAT_00b0a0bc_00561500[i]) != 0; ++i)
+			for (int i = 0; (name = DAT_00b0a0bc_00561500[i]) != 0; i++)
 			{
 				cISC4AutomataController *controller = mControllerManager->GetController(school, cRZString(name));
 				if (controller)

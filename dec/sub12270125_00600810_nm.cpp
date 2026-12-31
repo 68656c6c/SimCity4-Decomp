@@ -2,12 +2,6 @@
 #define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
 #include <string>
-namespace _STL
-{
-// codegen-only: bodiless trait as in 0041E4B0.cpp and 005D8330.cpp. The game's string range constructor (0x00408420)
-// copies char by char, and the original calls it here; without the trait the copy is expanded in place.
-template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret(); };
-}
 #include "gzcom.h"
 
 // codegen-only: a copy of cIGZString.h with novtable added, because the original constructors store only the

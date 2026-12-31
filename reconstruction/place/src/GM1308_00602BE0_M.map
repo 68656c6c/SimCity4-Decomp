@@ -1,3 +1,9 @@
 # COMDATs of src/game/cSLBuffer/GM1308_00602BE0_M.cpp placed at their original addresses (tools/check.py)
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??_7gm1308_S602@@6B@
 R ??_7gm1308_cSLBuffer@@6B@

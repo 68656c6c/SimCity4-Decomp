@@ -3,12 +3,6 @@
 #include <string.h>
 #include <string>
 #include "cRZString.h"
-namespace _STL
-{
-// codegen-only: the game's string range constructor (0x00408420) and the copies expanded in this function go char by
-// char, not with memmove as this STLport configuration does.
-template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } };
-}
 #include "gzcom.h"
 #include <vector>
 

@@ -1,6 +1,9 @@
 # COMDATs of src/game/cSC4AdvisorPopupTracker/SUB12220616_00763450_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$cRZAutoRefCount@VcISC4Advice_00763450@@@@QAE@ABV0@@Z
 R ??0?$cRZAutoRefCount@VcIGZMessage2_00763450@@@@QAE@PAVcIGZMessage2_00763450@@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZDialog_00763450@@@@QAEPAPAXXZ
 R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4Advice_00763450@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Advice_00763450@@@@@_STL@@@_STL@@QAEXXZ
-R ?push_back@?$list@V?$cRZAutoRefCount@VcISC4Advice_00763450@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Advice_00763450@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcISC4Advice_00763450@@@@@Z
 R ?pop_front@?$list@V?$cRZAutoRefCount@VcISC4Advice_00763450@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Advice_00763450@@@@@_STL@@@_STL@@QAEXXZ
+R ?push_back@?$list@V?$cRZAutoRefCount@VcISC4Advice_00763450@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Advice_00763450@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcISC4Advice_00763450@@@@@Z

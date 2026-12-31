@@ -5,3 +5,5 @@ S ?_M_pop_back_aux@?$deque@UGMTIF78@@V?$allocator@UGMTIF78@@@_STL@@@_STL@@IAEXXZ
 K ?_M_pop_back_aux@?$deque@UGMTIF78@@V?$allocator@UGMTIF78@@@_STL@@@_STL@@IAEXXZ
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

@@ -1,2 +1,4 @@
 # COMDATs of src/game/cSC4AudioPreferencesWinProc/SUB12220154_004F2910_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?push_back@?$vector@UTrackSettings_004F2910@@V?$allocator@UTrackSettings_004F2910@@@_STL@@@_STL@@QAEXABUTrackSettings_004F2910@@@Z

@@ -9,5 +9,9 @@ S ?AddRef@cClassA2FFB5D3@@UAEIXZ .text$00945942
 S ??_7cIGimexCodec@@6B@ .rdata$00ACE4B0
 S ??_7cClassA2FFB5D3@@6BcGZPersistResourceFactory@@@ .rdata$00ACE4FC
 S ??_7cClassA2FFB5D3@@6BcIGimexCodec@@@ .rdata$00ACE530
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
 R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??1?$allocator@D@_STL@@QAE@XZ
 R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z

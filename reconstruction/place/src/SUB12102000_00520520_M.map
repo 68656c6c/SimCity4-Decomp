@@ -3,6 +3,8 @@ S ?insert_unique_noresize@?$hashtable@U?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@
 K ?insert_unique_noresize@?$hashtable@U?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@_STL@@UcSC4ZoneKey@@UcSC4ZoneKeyHash@@U?$_Select1st@U?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@_STL@@@2@U?$equal_to@UcSC4ZoneKey@@@2@V?$allocator@U?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@_STL@@@2@UcSC4ZoneKey@@UcSC4ZoneKeyHash@@U?$_Select1st@U?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@_STL@@@2@U?$equal_to@UcSC4ZoneKey@@@2@V?$allocator@U?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@2@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
 R ??$__copy_backward_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
 R ??$fill@PAPAXPAX@_STL@@YAXPAPAX0ABQAX@Z

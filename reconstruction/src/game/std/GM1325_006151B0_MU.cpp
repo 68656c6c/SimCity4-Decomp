@@ -23,13 +23,6 @@ template <class T> struct A1325_006151B0_006151B0 {
     void construct(T *p, const T &v) { new (p) T(v); }
     void destroy(T *p) { p->~T(); }
 };
-#ifdef _STLP_NO_MEMBER_TEMPLATE_CLASSES
-namespace _STL {
-template <class _T1, class _T2> inline A1325_006151B0_006151B0<_T2>& __stl_alloc_rebind(A1325_006151B0_006151B0<_T1>& __a, const _T2*) { return (A1325_006151B0_006151B0<_T2>&)__a; }
-template <class _T1, class _T2> inline A1325_006151B0_006151B0<_T2> __stl_alloc_create(const A1325_006151B0_006151B0<_T1>&, const _T2*) { return A1325_006151B0_006151B0<_T2>(); }
-}
-#endif
-
 template <class T, class U> inline bool operator==(const A1325_006151B0_006151B0<T> &, const A1325_006151B0_006151B0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const A1325_006151B0_006151B0<T> &, const A1325_006151B0_006151B0<U> &) { return false; }
 template class std::vector<unsigned, A1325_006151B0_006151B0<unsigned> >;

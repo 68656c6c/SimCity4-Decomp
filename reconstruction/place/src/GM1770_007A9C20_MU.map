@@ -1,3 +1,5 @@
 # COMDATs of src/game/cSC4WinRegionClouds/GM1770_007A9C20_MU.cpp placed at their original addresses (tools/check.py)
 S __real@3f10000000000000 .rdata$00AB8B20
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@43000000

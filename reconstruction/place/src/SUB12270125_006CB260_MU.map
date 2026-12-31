@@ -1,4 +1,6 @@
 # COMDATs of src/game/cSC4LotDeveloper/SUB12270125_006CB260_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$cRZAutoRefCount@VcISC4Lot@@@@QAE@PAVcISC4Lot@@@Z
 R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4Lot@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@_STL@@QAEXXZ
 R ??1?$vector@V?$cRZAutoRefCount@VcISC4Lot@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@_STL@@QAE@XZ

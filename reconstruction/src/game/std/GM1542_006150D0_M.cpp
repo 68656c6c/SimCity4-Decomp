@@ -30,13 +30,6 @@ template <class T> struct PA_6150D0 {
     void construct(T *p, const T &v) { new (p) T(v); }
     void destroy(T *p) { p->~T(); }
 };
-#ifdef _STLP_NO_MEMBER_TEMPLATE_CLASSES
-namespace _STL {
-template <class _T1, class _T2> inline PA_6150D0<_T2>& __stl_alloc_rebind(PA_6150D0<_T1>& __a, const _T2*) { return (PA_6150D0<_T2>&)__a; }
-template <class _T1, class _T2> inline PA_6150D0<_T2> __stl_alloc_create(const PA_6150D0<_T1>&, const _T2*) { return PA_6150D0<_T2>(); }
-}
-#endif
-
 template class std::vector<B_6150D0, PA_6150D0<B_6150D0> >;
 // @place 006150D0 ?_M_insert_overflow@?$vector@UB_6150D0@@U?$PA_6150D0@UB_6150D0@@@@@_STL@@IAEXPAUB_6150D0@@ABU3@ABU__true_type@2@I_N@Z
 

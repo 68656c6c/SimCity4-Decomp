@@ -1,2 +1,4 @@
 # COMDATs of src/o1/cGZWinGrid/SUB12271510_009AA991_MU.cpp placed at their original addresses (tools/check.py)
 R ?ContainsInclusive@cRZRect@@QBE_NHH@Z
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?GetCellPtr@?$cRZSparseMatrix@PAVCellData@cIGZWinGrid@@@@QAE_NHHPAPAPAVCellData@cIGZWinGrid@@@Z

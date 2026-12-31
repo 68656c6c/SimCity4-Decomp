@@ -3,10 +3,6 @@
 #include <algorithm>
 #include <string>
 #include "cRZString.h"
-// The game's STLport copies char* ranges (string copy ctor, _M_range_initialize
-// at 0x408420) with a __copy byte loop, not memmove: char -> char is not
-// treated as OK-to-memcpy there. const char* ranges keep the memmove overload.
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 
 struct cRZDirectory_007BB5C0 {
     cRZDirectory_007BB5C0(const cRZString& path, bool a, bool b, bool c);

@@ -1,9 +1,6 @@
 #include <vector>
 #include <string>
 #include <hash_map>
-// codegen-only: the game's string range constructor copies byte by byte (loop at 0x58CF50);
-// with the repository header's memmove dispatch the same copy is a call (tested, no match).
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 
 struct cSC4EffectsCollection_0058CA50;
 

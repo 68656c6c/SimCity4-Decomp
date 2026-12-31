@@ -1,8 +1,15 @@
 # COMDATs of src/game/cSCExemplarResourceView/SUB12030113_006695A0_MU.cpp placed at their original addresses (tools/check.py)
 S ??_C@_0BB@DAGEBHIN@?$CI0x?$CF08X?0?50x?$CF08X?$CJ?$AA@ .rdata$00AAB358
 S ??_C@_06IMJBDBNO@0x?$CF08X?$AA@ .rdata$00AAB36C
-N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
-N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F
+R ??0cGZPersistResourceKey@@QAE@XZ
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??1cRZString@@UAE@XZ
 R ??_7cRZString@@6B@
 R ??_GcRZString@@UAEPAXI@Z
+N ?Sprintf@cRZString@@UAAXPBDZZ ?Sprintf@cRZString@@UAAXPBDZZ$F
+N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F

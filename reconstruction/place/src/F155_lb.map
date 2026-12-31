@@ -6,4 +6,11 @@ K ??$__adjust_heap@PAUf155LB0@@HU1@Uf155LBCmp0@@@_STL@@YAXPAUf155LB0@@HHU1@Uf155
 S ??$__pop_heap@PAUf155LB0@@U1@Uf155LBCmp0@@H@_STL@@YAXPAUf155LB0@@00U1@Uf155LBCmp0@@PAH@Z .text$009CAD9A
 K ??$__pop_heap@PAUf155LB0@@U1@Uf155LBCmp0@@H@_STL@@YAXPAUf155LB0@@00U1@Uf155LBCmp0@@PAH@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??$__push_heap@PAUf155LB0@@HU1@Uf155LBCmp0@@@_STL@@YAXPAUf155LB0@@HHU1@Uf155LBCmp0@@@Z

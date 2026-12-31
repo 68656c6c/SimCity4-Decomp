@@ -1,3 +1,6 @@
 # COMDATs of src/game/cGZDrawContext/SUB12081157_0082F9C0_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?erase@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEPAHPAH0@Z
 R ?reserve@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEXI@Z

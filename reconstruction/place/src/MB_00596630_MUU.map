@@ -1,7 +1,9 @@
 # COMDATs of src/game/anonymous_namespace/MB_00596630_MUU.cpp placed at their original addresses (tools/check.py)
 S ??_C@_0BI@GIKOHBAB@Unknown?5render?5property?$AA@ .rdata$00A9FCD8
 S ??_C@_0BK@CCNLFCGP@Wrong?5number?5of?5arguments?$AA@ .rdata$00A9FCF0
+R ??_R0?AVcIGZExceptionBase@@@8
 R __CT??_R0?AVcIGZExceptionBase@@@8??0cIGZExceptionBase@@QAE@ABV0@@Z4
+R ??_R0?AVcParseError@nSCRes@@@8
 R __CT??_R0?AVcParseError@nSCRes@@@8??0cParseError@nSCRes@@QAE@ABV01@@Z28
 R __CTA2?AVcParseError@nSCRes@@
 R __TI2?AVcParseError@nSCRes@@

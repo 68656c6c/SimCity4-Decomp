@@ -4,4 +4,6 @@ S ??1?$deque@UEE_00713E90@@V?$allocator@UEE_00713E90@@@_STL@@@_STL@@QAE@XZ .text
 K ??1?$deque@UEE_00713E90@@V?$allocator@UEE_00713E90@@@_STL@@@_STL@@QAE@XZ
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_destroy_nodes@?$_Deque_base@UEE_00713E90@@V?$allocator@UEE_00713E90@@@_STL@@@_STL@@IAEXPAPAUEE_00713E90@@0@Z

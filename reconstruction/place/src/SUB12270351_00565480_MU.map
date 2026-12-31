@@ -2,6 +2,8 @@
 S ??_7cSC4ViewInputControlPlayerDrive_00565480@@6BcIGZWinProc_00565480@@@ .rdata$00A9D98C
 S ??_7cSC4ViewInputControlPlayerDrive_00565480@@6BcIGZMessageTarget_00565480@@@ .rdata$00A9D9A0
 S ??_7cSC4ViewInputControlPlayerDrive_00565480@@6BcSC4BaseViewInputControl_00565480@@@ .rdata$00A9D9B0
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ

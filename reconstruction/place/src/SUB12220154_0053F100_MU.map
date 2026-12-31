@@ -1,3 +1,6 @@
 # COMDATs of src/game/cSC4PathInfo/SUB12220154_0053F100_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?begin@?$hashtable@U?$pair@$$CBIUtPath@cISC4PathInfo@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUtPath@cISC4PathInfo@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUtPath@cISC4PathInfo@@@_STL@@@2@@_STL@@QBE?AU?$_Ht_iterator@U?$pair@$$CBIUtPath@cISC4PathInfo@@@_STL@@U?$_Const_traits@U?$pair@$$CBIUtPath@cISC4PathInfo@@@_STL@@@2@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUtPath@cISC4PathInfo@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUtPath@cISC4PathInfo@@@_STL@@@2@@2@XZ
+R ?_M_skip_to_next@?$_Hashtable_iterator@U?$pair@$$CBIUtPath@cISC4PathInfo@@@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIUtPath@cISC4PathInfo@@@_STL@@@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIUtPath@cISC4PathInfo@@@_STL@@@2@@_STL@@QAEPAU?$_Hashtable_node@U?$pair@$$CBIUtPath@cISC4PathInfo@@@_STL@@@2@XZ
 R __real@3f000000

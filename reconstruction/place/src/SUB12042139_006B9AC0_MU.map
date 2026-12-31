@@ -1,3 +1,5 @@
 # COMDATs of src/game/cSC4LandfillDeveloper/SUB12042139_006B9AC0_MU.cpp placed at their original addresses (tools/check.py)
 S __real@3f800000 .data$00B0D2A8
 L __real@3f800000
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

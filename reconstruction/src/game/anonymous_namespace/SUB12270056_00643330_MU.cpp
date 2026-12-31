@@ -7,9 +7,6 @@
 #include <vector>
 #include <hash_map>
 #include "cRZString.h"
-// codegen-only: bodiless trait, plain form tested (0.512). The game's string range constructor (0x00408420) copies
-// char by char, not with memmove as this STLport configuration does, and is called out of line here.
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include "gzcom.h"
 
 // As integrated 0x00640E10 (operator[] of the same map).

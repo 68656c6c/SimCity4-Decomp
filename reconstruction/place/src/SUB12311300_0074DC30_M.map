@@ -1,0 +1,75 @@
+# COMDATs of src/game/cSTETerrain/SUB12311300_0074DC30_M.cpp placed at their original addresses (tools/check.py)
+S ??_C@_0BC@EMCMEANB@SedimentColorBlue?$AA@ .rdata$00AB3EF0
+S ??_C@_0BD@NFOCGHOE@SedimentColorGreen?$AA@ .rdata$00AB3F04
+S ??_C@_0BB@HEJJFFPG@SedimentColorRed?$AA@ .rdata$00AB3F18
+S ??_C@_0BB@EJBPJEKF@MaxSedimentAlpha?$AA@ .rdata$00AB3F2C
+S ??_C@_0BO@EJGKPFEK@SedimentInfluenceOnWaterColor?$AA@ .rdata$00AB3F40
+S ??_C@_0BE@ICDHONGI@DepositRateUnderSea?$AA@ .rdata$00AB3F60
+S ??_C@_0BL@ELIEDDMP@SedimentSpreadRateUnderSea?$AA@ .rdata$00AB3F74
+S ??_C@_0M@MFCGMHLJ@DepositRate?$AA@ .rdata$00AB3F90
+S ??_C@_0BH@GPHOPIJP@HydrErosionRateRampEnd?$AA@ .rdata$00AB3F9C
+S ??_C@_0BJ@IBKHJLEE@HydrErosionRateRampBegin?$AA@ .rdata$00AB3FB4
+S ??_C@_0P@CCPAFPF@MaxErosionRate?$AA@ .rdata$00AB3FD0
+S ??_C@_0P@CFJEGCME@MinErosionRate?$AA@ .rdata$00AB3FE0
+S ??_C@_0BI@KMDKIJEA@MaxSedimentPerUnitWater?$AA@ .rdata$00AB3FF0
+S ??_C@_0BC@KDHBJCHG@WaterSinkCapacity?$AA@ .rdata$00AB4008
+S ??_C@_0BE@FAKLMDHB@WaterSourceCapacity?$AA@ .rdata$00AB401C
+S ??_C@_0P@OKBBOCGB@RainFallFactor?$AA@ .rdata$00AB4030
+S ??_C@_0BG@DPLBECDH@SurfaceWaterThreshold?$AA@ .rdata$00AB4040
+S ??_C@_0CC@PBMBPALL@NumFlowStepsForGlobalWaterErosio@ .rdata$00AB4058
+S ??_C@_09JHAOBFJM@Hydrology?$AA@ .rdata$00AB407C
+S ??_C@_0CI@LOGNMABB@NumWaterErosionIterationsPerPlay@ .rdata$00AB4088
+S ??_C@_0O@OHIHPDCF@ErosionFactor?$AA@ .rdata$00AB40B0
+S ??_C@_0L@PMONNKPA@TalusAngle?$AA@ .rdata$00AB40C0
+S ??_C@_0BJ@MONNEOEG@NumIterationsPerSimMonth?$AA@ .rdata$00AB40CC
+S ??_C@_0M@IKHAJOGD@WindErosion?$AA@ .rdata$00AB40E8
+S ??_C@_0BK@EMOALKP@NumIterationsPerUserClick?$AA@ .rdata$00AB40F4
+S ??_C@_0BB@MMPAPCGA@EnableSimulation?$AA@ .rdata$00AB4110
+S ??_C@_0BE@CFMGNGJM@MiscTerrainTunables?$AA@ .rdata$00AB4124
+S ??_C@_0BB@IMFCAPIO@RaiseLowerAmount?$AA@ .rdata$00AB4138
+S ??_C@_0BA@NEFGLAMO@TextureMapTable?$AA@ .rdata$00AB414C
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
+R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
+R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
+R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
+R ??_C@_0N@GOPDCEEB@basic_string?$AA@
+R ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
+R ??_7cIGZString@@6B@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@U_String_reserve_t@1@IABV?$allocator@D@1@@Z
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
+R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
+R ??$append@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
+R ??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
+R ??0cRZString@@QAE@XZ
+R ??_7cRZString@@6B@
+R ??0cRZString@@QAE@PBD@Z
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
+R ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD0ABUforward_iterator_tag@1@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@@Z
+R ?append@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@ABV12@@Z
+R ??0cRZString@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
+R ??$?HDV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@ABV10@PBD@Z
+R __real@3ff0000000000000
+R __real@4000000000000000
+R __real@41800000
+R __real@4f800000
+N ?ToChar@cRZString@@UBEPBDXZ ?ToChar@cRZString@@UBEPBDXZ$F
+N __real@41800000 __real@41800000$00AB3B5C

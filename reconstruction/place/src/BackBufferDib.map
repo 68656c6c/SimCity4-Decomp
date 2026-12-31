@@ -21,6 +21,7 @@ S ??_7cDib@@6BcRZRefCount@@@ .rdata$00ACCA2C
 S ??_7cDib@@6BcBackBufIf@@@ .rdata$00ACCA40
 S ??_7cDDraw@@6BcRZRefCount@@@ .rdata$00ACCA9C
 S ??_7cDDraw@@6BcBackBufIf@@@ .rdata$00ACCAB0
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?AddRef@cDib@@UAEIXZ
 R ?Release@cDib@@UAEIXZ
 R ?Reset@cDib@@UAEXXZ

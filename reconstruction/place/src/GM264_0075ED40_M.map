@@ -1,4 +1,10 @@
 # COMDATs of src/game/std/GM264_0075ED40_M.cpp placed at their original addresses (tools/check.py)
 S ??A?$map@HUtDecalInfo_0075ED40@cSTEVolcanoLava_0075ED40@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHUtDecalInfo_0075ED40@cSTEVolcanoLava_0075ED40@@@_STL@@@4@@_STL@@QAEAAUtDecalInfo_0075ED40@cSTEVolcanoLava_0075ED40@@ABH@Z .text$0075ED40
 K ??A?$map@HUtDecalInfo_0075ED40@cSTEVolcanoLava_0075ED40@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHUtDecalInfo_0075ED40@cSTEVolcanoLava_0075ED40@@@_STL@@@4@@_STL@@QAEAAUtDecalInfo_0075ED40@cSTEVolcanoLava_0075ED40@@ABH@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?_Rebalance_for_erase@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z
 R ?insert_unique@?$_Rb_tree@HU?$pair@$$CBHUtDecalInfo_0075ED40@cSTEVolcanoLava_0075ED40@@@_STL@@U?$_Select1st@U?$pair@$$CBHUtDecalInfo_0075ED40@cSTEVolcanoLava_0075ED40@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUtDecalInfo_0075ED40@cSTEVolcanoLava_0075ED40@@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHUtDecalInfo_0075ED40@cSTEVolcanoLava_0075ED40@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHUtDecalInfo_0075ED40@cSTEVolcanoLava_0075ED40@@@_STL@@@2@@2@U32@ABU?$pair@$$CBHUtDecalInfo_0075ED40@cSTEVolcanoLava_0075ED40@@@2@@Z

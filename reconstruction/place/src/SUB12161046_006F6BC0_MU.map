@@ -1,9 +1,15 @@
 # COMDATs of src/game/cSC4ProtectionSimulator/SUB12161046_006F6BC0_MU.cpp placed at their original addresses (tools/check.py)
 S ??_C@_0BI@EIKEAGIJ@cSC4ProtectionSimulator?$AA@ .rdata$00A89624
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
 R ??_7RefBase6_006F6BC0@@6B@
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
 R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
-R ??_7RZS6_006F6BC0@@6B@
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
 R ??_7ProtGridA6@@6BRefBase6_006F6BC0@@@
 R ??_7ProtGridA6@@6B?$ISimGrid6T_006F6BC0@$00@@@
 R ??_7ProtGridB6@@6BRefBase6_006F6BC0@@@
 R ??_7ProtGridB6@@6B?$ISimGrid6T_006F6BC0@$01@@@
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??_7RZS6_006F6BC0@@6B@

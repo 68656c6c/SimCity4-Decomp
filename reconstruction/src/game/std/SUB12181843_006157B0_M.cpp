@@ -30,12 +30,6 @@ template <class T> struct PA_006157B0 {
     void construct(T *p, const T &v) { new (p) T(v); }
     void destroy(T *p) { p->~T(); }
 };
-#ifdef _STLP_NO_MEMBER_TEMPLATE_CLASSES
-namespace _STL {
-template <class _T1, class _T2> inline PA_006157B0<_T2>& __stl_alloc_rebind(PA_006157B0<_T1>& __a, const _T2*) { return (PA_006157B0<_T2>&)__a; }
-template <class _T1, class _T2> inline PA_006157B0<_T2> __stl_alloc_create(const PA_006157B0<_T1>&, const _T2*) { return PA_006157B0<_T2>(); }
-}
-#endif
 // @place 006157B0 ??0?$vector@UE_006157B0@@U?$PA_006157B0@UE_006157B0@@@@@_STL@@QAE@ABV01@@Z
 #pragma code_seg(".text$006157B0")
 template std::vector<E_006157B0, PA_006157B0<E_006157B0> >::vector(const std::vector<E_006157B0, PA_006157B0<E_006157B0> > &);

@@ -4,7 +4,6 @@ namespace std
 	// codegen-only: declared here, not defined, because the original calls the substring constructor (0x004089B0)
 	template <> basic_string<char, char_traits<char>, allocator<char> >::basic_string(const basic_string<char, char_traits<char>, allocator<char> > &src, size_t position, size_t count, const allocator<char> &);
 }
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include "cRZString.h"
 #include "cRZRandom.h"
 // The root interface has no vtable stores in this object (see gzcom.h).

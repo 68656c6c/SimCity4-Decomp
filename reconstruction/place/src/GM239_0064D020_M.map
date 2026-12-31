@@ -3,6 +3,7 @@ S ?_M_insert_overflow@?$vector@V?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3
 K ?_M_insert_overflow@?$vector@V?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@V?$allocator@V?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@@2@@_STL@@IAEXPAV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@2@ABV32@ABU__false_type@2@I_N@Z
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
+R ??$__uninitialized_copy@PBUcS3DVector3@@PAU1@@_STL@@YAPAUcS3DVector3@@PBU1@0PAU1@ABU__false_type@0@@Z
 R ??0?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@QAE@ABV01@@Z
 R ??$__uninitialized_copy@PAV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@0@PAV10@00ABU__false_type@0@@Z
 R ?_M_clear@?$vector@V?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@V?$allocator@V?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@@2@@_STL@@IAEXXZ

@@ -2,5 +2,5 @@
 S ?remove@?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEXABVcRZString@@@Z .text$007B6EF0
 K ?remove@?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEXABVcRZString@@@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
-R ?erase@?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE?AU?$_List_iterator@VcRZString@@U?$_Nonconst_traits@VcRZString@@@_STL@@@2@U32@@Z
 R ??$?8DV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@0@Z
+R ?erase@?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE?AU?$_List_iterator@VcRZString@@U?$_Nonconst_traits@VcRZString@@@_STL@@@2@U32@@Z

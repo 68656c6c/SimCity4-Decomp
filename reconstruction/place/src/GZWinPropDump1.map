@@ -18,13 +18,20 @@ S ??_C@_0O@FPHHCAIH@colorRBinside?$AA@ .rdata$00AD6EF8
 S ??_C@_0O@IBKBIBMI@colorLTinside?$AA@ .rdata$00AD6F08
 S ??_C@_07LBFCCLDB@colorRB?$AA@ .rdata$00AD6F18
 S ??_C@_07LLHCBAJM@colorLT?$AA@ .rdata$00AD6F20
+S ??_C@_0BC@CLMFHFDN@?$CFs?3?$CFd?3?$HL?$CF08x?0?$CF08x?$HN?$AA@ .rdata$00AD6F28
 S ??_C@_0EN@EDPJPAHE@?$CFs?3?$CFs?3?$CFs?3?$CFs?3?$CFs?3?$CFs?3?$CFs?3?$CFs?3?$CI?$CFd?0?$CFd?0?$CF@ .rdata$00AD6F40
 S ??_C@_04DKKAEHDH@Last?$AA@ .rdata$00AD6F90
 S ??_C@_07MCAEODGB@Default?$AA@ .rdata$00AD6F98
 S ??_C@_0BN@IJHHHNIC@?$CFs?3?$HL?$CF08x?0?$CF08x?$HN?3?$CI?$CFd?0?$CFd?0?$CFd?0?$CFd?$CJ?$AA@ .rdata$00AD6FA0
+S ??_C@_09FNDAHJIM@?$CFd?0?$CFd?0?$CFd?5?$AA@ .rdata$00AD6FC0
+S ??_C@_0O@BHPOBJAC@?$CFd?0?$CFd?0?$CF08x?0?$CFs?$AA@ .rdata$00AD6FCC
+S ??_C@_0CK@MGNKABEG@?$CFd?0?$CFd?0?$CF08x?0?$CFs?0?$CFs?0?$CF08x?0?$CF08x?0?$CF08x?0@ .rdata$00AD6FDC
+S ??_C@_06LJIOOKLP@NONAME?$AA@ .rdata$00AD7008
 S ??_C@_04MOOHIOBF@iid?$DN?$AA@ .rdata$00AD7010
 S ??_C@_06HKJBLAAM@clsid?$DN?$AA@ .rdata$00AD7018
 S ??_C@_07KFGDNAFA@0x?$CF08lx?$AA@ .rdata$00AD7020
+S ??_C@_02NEKEAGPN@?$DO?6?$AA@ .rdata$00AD7028
+S ??_C@_08LBHENIII@?$DMLEGACY?5?$AA@ .rdata$00AD702C
 R ??_C@_0N@KDBONHAF@passwordmode?$AA@
 R ??_C@_0BA@KENMMJFK@enableclipboard?$AA@
 R ??_C@_0BC@DFOJMDGO@notifyonlostfocus?$AA@
@@ -40,6 +47,9 @@ R ??_C@_0L@IPDDCPDO@vscrollbar?$AA@
 R ??_C@_0L@HDLDMAPD@hscrollbar?$AA@
 R ??_C@_07FJHHECNJ@wrapped?$AA@
 R ??_C@_08LJAEALMJ@editable?$AA@
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?uninitialized_copy@_STL@@YAPADPBD0PAD@Z
 R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
@@ -50,11 +60,11 @@ R ??_C@_02DKCKIIND@?$CFs?$AA@
 R ??_C@_06BJBFBFHM@0x?$CF08x?$AA@
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ??1?$allocator@D@_STL@@QAE@XZ
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ?_M_compare@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@SAHPBD000@Z
 R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
 R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
 R ??_C@_0N@GOPDCEEB@basic_string?$AA@
-R ??$__copy_ptrs@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
 R ??_7cIGZString@@6B@
 R ?clear@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXXZ
 R ?_M_construct_null@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD@Z
@@ -63,24 +73,25 @@ R ??$?MDV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA_NABV?$basic_string@DV?
 R ?max_size@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIXZ
 R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
 R ?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z
-R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
 R ?_M_find@?$_Rb_tree@HU?$pair@$$CBHVcRZString@@@_STL@@U?$_Select1st@U?$pair@$$CBHVcRZString@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVcRZString@@@_STL@@@2@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBHVcRZString@@@_STL@@@2@ABH@Z
-R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@U_String_reserve_t@1@IABV?$allocator@D@1@@Z
 R ??$_M_range_initialize@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPBD0ABUforward_iterator_tag@1@@Z
-R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
-R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??$__copy_aux@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
 R ?_M_find@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@H@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@H@_STL@@@3@U?$less@VcRZString@@@3@V?$allocator@U?$pair@$$CBVcRZString@@H@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@H@_STL@@@2@ABVcRZString@@@Z
 R ?_M_find@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@U?$pair@II@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@U?$pair@II@_STL@@@_STL@@@3@U?$less@VcRZString@@@3@V?$allocator@U?$pair@$$CBVcRZString@@U?$pair@II@_STL@@@_STL@@@3@@_STL@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@U?$pair@II@_STL@@@_STL@@@2@ABVcRZString@@@Z
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@U_String_reserve_t@1@IABV?$allocator@D@1@@Z
+R ??$__uninitialized_copy@PADPAD@_STL@@YAPADPAD00ABU__true_type@0@@Z
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
 R ??$uninitialized_copy@PADPAD@_STL@@YAPADPAD00@Z
 R ??$append@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABUforward_iterator_tag@1@@Z
 R ??$append@PBD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PBD0ABUforward_iterator_tag@1@@Z
 R ??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEXPAD0ABUforward_iterator_tag@1@@Z
-R ??1cRZString@@UAE@XZ
-R ??_7cRZString@@6B@
-R ??_GcRZString@@UAEPAXI@Z
-R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z
-R ?reserve@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXI@Z
 R ??0cRZString@@QAE@PBD@Z
+R ??_7cRZString@@6B@
+R ??1cRZString@@UAE@XZ
+R ??_GcRZString@@UAEPAXI@Z
 R ??_C@_02KAJCLHKP@no?$AA@
 R ??_C@_03ICICOMAL@yes?$AA@
 R ??_C@_06JIGBIGDN@nofill?$AA@
@@ -209,6 +220,73 @@ R ??_C@_06OGLEOHCN@minmax?$AA@
 R ??_C@_0BD@JBAPNBK@autonumbercurrency?$AA@
 R ??_C@_0BA@PADHEHBF@autonumbercomma?$AA@
 R ??_C@_0L@JCDIFMPI@autonumber?$AA@
+R ??_C@_06EOIELIPE@filter?$AA@
+R ??_C@_0BA@NPDBPKI@backgroundimage?$AA@
+R ??_C@_0BG@JLAKAJLA@backgroundtransparent?$AA@
+R ??_C@_0BA@CPFCGCFN@backgroundcolor?$AA@
+R ??_C@_0O@HEEPFCGL@drivelistsize?$AA@
+R ??_C@_0M@CIIBONGM@backdirtext?$AA@
+R ??_C@_0BJ@OGKHMAAC@highlightcolorbackground?$AA@
+R ??_C@_0BJ@OGIGMHDD@highlightcolorforeground?$AA@
+R ??_C@_0BA@EHJEGPGM@columngridcolor?$AA@
+R ??_C@_0BC@MPBIENGO@columngridenabled?$AA@
+R ??_C@_0O@GKJKIGA@linegridcolor?$AA@
+R ??_C@_0BA@GGKNBEEM@linegridenabled?$AA@
+R ??_C@_09BEKCHEFH@rowheight?$AA@
+R ??_C@_0BF@PLPFBPNN@extensioncolumnwidth?$AA@
+R ??_C@_0BA@DPJEKANK@iconcolumnwidth?$AA@
+R ??_C@_0BD@NEJGHGBH@drivenamealignment?$AA@
+R ??_C@_0CA@NNELANCN@drivenamebackgroundcolorhilited?$AA@
+R ??_C@_0CA@NLGDAKCL@drivenameforegroundcolorhilited?$AA@
+R ??_C@_0CB@EMAIGDBK@drivenamebackgroundcolordisabled@
+R ??_C@_0CB@KFGNOOCI@drivenameforegroundcolordisabled@
+R ??_C@_0BJ@FGEDOABA@drivenamebackgroundcolor?$AA@
+R ??_C@_0BJ@GOFKGFEI@drivenameforegroundcolor?$AA@
+R ??_C@_0O@LDKKDIGH@drivenamefont?$AA@
+R ??_C@_0BH@LPAPJPGH@fileextensionalignment?$AA@
+R ??_C@_0CE@DJNOHIIG@fileextensionbackgroundcolorhili@
+R ??_C@_0CE@DPPGHPIA@fileextensionforegroundcolorhili@
+R ??_C@_0CF@NOIIMAP@fileextensionbackgroundcolordisa@
+R ??_C@_0CF@OEINABDN@fileextensionforegroundcolordisa@
+R ??_C@_0BN@PMGPMCJA@fileextensionbackgroundcolor?$AA@
+R ??_C@_0BN@MEHGEHMI@fileextensionforegroundcolor?$AA@
+R ??_C@_0BC@JIBFOBMK@fileextensionfont?$AA@
+R ??_C@_06OJAIHGIC@unused?$AA@
+R ??_C@_07DLHCIBDH@default?$AA@
+R ??_C@_0BC@NMPOOIEH@filenamealignment?$AA@
+R ??_C@_0BP@KIOPFMNH@filenamebackgroundcolorhilited?$AA@
+R ??_C@_0BP@KOMHFLNB@filenameforegroundcolorhilited?$AA@
+R ??_C@_0CA@BBBFNMEJ@filenamebackgroundcolordisabled?$AA@
+R ??_C@_0CA@PIHAFBHL@filenameforegroundcolordisabled?$AA@
+R ??_C@_0BI@MEHKPPMC@filenamebackgroundcolor?$AA@
+R ??_C@_0BI@PMGDHKJK@filenameforegroundcolor?$AA@
+R ??_C@_0N@MAPDFHBD@filenamefont?$AA@
+R ??_C@_0M@LLJKKLKC@column3data?$AA@
+R ??_C@_0M@HAMGHIAH@column2data?$AA@
+R ??_C@_04DMJJIPAH@icon?$AA@
+R ??_C@_04MEMAJGDJ@name?$AA@
+R ??_C@_09ODADEDNA@extension?$AA@
+R ??_C@_0M@PGFCAKKJ@column1data?$AA@
+R ??_C@_05LBJMNBOG@empty?$AA@
+R ??_C@_0N@COFEEGMF@topascending?$AA@
+R ??_C@_0O@DJNODJBJ@topdescending?$AA@
+R ??_C@_0BA@PDGNNABK@bottomascending?$AA@
+R ??_C@_0O@NDDOAMJN@directorysort?$AA@
+R ??_C@_0BB@CPGPMPMK@bottomdescending?$AA@
+R ??_C@_0BC@OJJDKFBI@filesortsecondary?$AA@
+R ??_C@_0BB@DNPFOLFN@bynamedescending?$AA@
+R ??_C@_0BF@DJMEGMNK@byextensionascending?$AA@
+R ??_C@_0BA@IEMLNAJB@filesortprimary?$AA@
+R ??_C@_0BG@LEMBKEMG@byextensiondescending?$AA@
+R ??_C@_0BA@NOKABHED@bynameascending?$AA@
+R ??_C@_0BK@BGMMMHDI@defaultselectionextension?$AA@
+R ??_C@_0BF@NEBKOEOC@defaultselectionname?$AA@
+R ??_C@_07KLBLHACG@backdir?$AA@
+R ??_C@_03DAPAKLGM@dir?$AA@
+R ??_C@_0BF@HPBJCEJC@defaultselectiontype?$AA@
+R ??_C@_04DAMGJPCA@file?$AA@
+R ??_C@_0M@KFJNBCHF@defaultpath?$AA@
+R ?reserve@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXI@Z
 R ?push_back@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXD@Z
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@@Z
 R ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAEAAV01@PAD0ABU__false_type@1@@Z
@@ -277,11 +355,48 @@ R ??_C@_0BB@JFKEHEBC@rooticonexpanded?$AA@
 R ??_C@_0BB@DOKGEMJB@rooticonselected?$AA@
 R ??_C@_08CGGBEGCL@rooticon?$AA@
 R ??_C@_08DCDOAFOK@roottext?$AA@
-R ??_C@_0BA@CPFCGCFN@backgroundcolor?$AA@
 R ??_C@_0O@CIJIHMC@minmaxboxsize?$AA@
-R ??_C@_09BEKCHEFH@rowheight?$AA@
 R ??_C@_0L@GNGOCIED@icongutter?$AA@
 R ??_C@_0M@MANDGHNJ@multiselect?$AA@
 R ??_C@_0BB@JHMJKLAB@displaytreelines?$AA@
 R ??_C@_0BB@JIPEBOAO@displaynodeicons?$AA@
 R ??_C@_0M@HBNPBKN@displayroot?$AA@
+R ??_C@_0L@PKGBJAGL@wingridrow?$AA@
+R ??_C@_0L@LLPCGLAL@wingridcol?$AA@
+R ??_C@_0M@DBJMOPCM@wingridcell?$AA@
+R ??_C@_09FGGFJDAF@?$CF08x?0?$CF08x?$AA@
+R ??_C@_0L@BBNPMCKC@rowgridclr?$AA@
+R ??_C@_0L@FADCAFAF@colgridclr?$AA@
+R ??_C@_04CELAAMIG@fall?$AA@
+R ??_C@_08JHCALCNO@fdefault?$AA@
+R ??_C@_0M@GMHKECHE@fhlcelldata?$AA@
+R ??_C@_0L@LGEMBFCJ@fdrpdnmenu?$AA@
+R ??_C@_0N@BLNMEECI@fcelloverlap?$AA@
+R ??_C@_0O@FIJCFGNP@fdpastlastrow?$AA@
+R ??_C@_0O@BJABKNLP@fdpastlastcol?$AA@
+R ??_C@_0L@JGLLJJOC@ffixrowcnt?$AA@
+R ??_C@_0L@EACCKIAL@ffixcolcnt?$AA@
+R ??_C@_0M@FENFNPNI@fallownosel?$AA@
+R ??_C@_09OCKHJFJJ@fcellwrap?$AA@
+R ??_C@_0O@CFOPDKIJ@fdgridoutline?$AA@
+R ??_C@_09KGAEGKFH@fdoutline?$AA@
+R ??_C@_09OLOOIIPK@fopqbkgnd?$AA@
+R ??_C@_08PKKHEIIP@finsmode?$AA@
+R ??_C@_08BPJABJKB@frowgrid?$AA@
+R ??_C@_08MGJANKEM@fcolgrid?$AA@
+R ??_C@_0M@KGEJMFG@frowheading?$AA@
+R ??_C@_0M@ELIJFLPB@fcolheading?$AA@
+R ??_C@_08GHICHODP@fvscroll?$AA@
+R ??_C@_08OLDFNCG@fhscroll?$AA@
+R ??_C@_05HJFDGGCP@fedit?$AA@
+R ??_C@_05IPBEOFKK@fnone?$AA@
+R ??_C@_08CNODCPGI@rowhdrsz?$AA@
+R ??_C@_08PDIBLBGO@colhdrsz?$AA@
+R ??_C@_0L@HMKCEIHH@drowheight?$AA@
+R ??_C@_09CMNHHDFG@dcolwidth?$AA@
+R ??_C@_0L@MKNAGMJN@olinecolor?$AA@
+R ??_C@_0M@JLNJDIKC@maxselcount?$AA@
+R ??_C@_07JIAOFECB@selrule?$AA@
+R ??_C@_0N@KCJBDEO@textwrapping?$AA@
+R ??_C@_09PNBDGNCL@textalign?$AA@
+R ??_C@_09CEGAKJMA@fontcolor?$AA@

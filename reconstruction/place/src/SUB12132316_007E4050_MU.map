@@ -1,3 +1,5 @@
 # COMDATs of src/game/anonymous_namespace/SUB12132316_007E4050_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_insert_overflow@?$vector@UBE990_007E4050@@V?$allocator@UBE990_007E4050@@@_STL@@@_STL@@IAEXPAUBE990_007E4050@@ABU3@ABU__false_type@2@I_N@Z
 R ?_M_insert_overflow@?$vector@UIE990_007E4050@@V?$allocator@UIE990_007E4050@@@_STL@@@_STL@@IAEXPAUIE990_007E4050@@ABU3@ABU__false_type@2@I_N@Z

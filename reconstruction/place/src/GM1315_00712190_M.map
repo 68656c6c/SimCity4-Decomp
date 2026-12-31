@@ -2,4 +2,6 @@
 S ?_M_fill_assign@?$vector@CV?$allocator@C@_STL@@@_STL@@QAEXIABC@Z .text$00712190
 K ?_M_fill_assign@?$vector@CV?$allocator@C@_STL@@@_STL@@QAEXIABC@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$vector@CV?$allocator@C@_STL@@@_STL@@QAE@IABCABV?$allocator@C@1@@Z

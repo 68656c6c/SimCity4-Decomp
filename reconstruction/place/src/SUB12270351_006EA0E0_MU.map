@@ -1,2 +1,3 @@
 # COMDATs of src/game/cSC4PortDeveloper/SUB12270351_006EA0E0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
 R ?push_back@?$list@PAVcPort_006EA0E0@@V?$allocator@PAVcPort_006EA0E0@@@_STL@@@_STL@@QAEXABQAVcPort_006EA0E0@@@Z

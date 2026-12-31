@@ -1,7 +1,5 @@
 #include <string>
 #include <vector>
-// The game's STLport copies character ranges with a byte loop, not memmove (as in 0x00677B90 and 0x00678000).
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include "gzcom.h"
 class cIGZString : public cIGZUnknown
 {

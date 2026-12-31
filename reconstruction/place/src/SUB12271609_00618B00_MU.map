@@ -1,3 +1,4 @@
 # COMDATs of src/game/cClippedModel/SUB12271609_00618B00_MU.cpp placed at their original addresses (tools/check.py)
+R ?_Destroy@_STL@@YAXPAD0@Z
 R ??$min@M@_STL@@YAABMABM0@Z
 R ??4?$vector@UPrimitiveRange_00618B00@@V?$MeshAlloc_00618B00@UPrimitiveRange_00618B00@@@@@_STL@@QAEAAV01@ABV01@@Z

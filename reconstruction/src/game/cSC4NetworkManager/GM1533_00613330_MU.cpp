@@ -15,13 +15,6 @@ template <class T> struct gm1533_al61_00613330 {
     void destroy(T *p) { p->~T(); }
     bool operator==(const gm1533_al61_00613330 &) const { return true; }
 };
-#ifdef _STLP_NO_MEMBER_TEMPLATE_CLASSES
-namespace _STL {
-template <class _T1, class _T2> inline gm1533_al61_00613330<_T2>& __stl_alloc_rebind(gm1533_al61_00613330<_T1>& __a, const _T2*) { return (gm1533_al61_00613330<_T2>&)__a; }
-template <class _T1, class _T2> inline gm1533_al61_00613330<_T2> __stl_alloc_create(const gm1533_al61_00613330<_T1>&, const _T2*) { return gm1533_al61_00613330<_T2>(); }
-}
-#endif
-
 struct __declspec(novtable) cISC4NetworkManager_00613330 { virtual void a0_00613330(); };
 struct cIGZUnknown61_00613330 { virtual void b0_00613330(); };
 struct cIGZSerializable61_00613330 { virtual void c0_00613330(); };

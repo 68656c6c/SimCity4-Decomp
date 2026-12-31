@@ -1,7 +1,9 @@
 # COMDATs of src/game/anonymous_namespace/GM968_00596970_M.cpp placed at their original addresses (tools/check.py)
 S ??_C@_0CP@NBPAKBNF@couldn?8t?5find?5segment?5for?5effect@ .rdata$00A9FD40
 S ??_C@_0CL@EJJKLNAJ@couldn?8t?5save?5effects?5resource?5k@ .rdata$00A9FD70
+R ??_R0?AVcIGZExceptionBase@@@8
 R __CT??_R0?AVcIGZExceptionBase@@@8??0cIGZExceptionBase@@QAE@ABV0@@Z4
+R ??_R0?AVcParseError@nSCRes@@@8
 R __CT??_R0?AVcParseError@nSCRes@@@8??0cParseError@nSCRes@@QAE@ABV01@@Z28
 R __CTA2?AVcParseError@nSCRes@@
 R __TI2?AVcParseError@nSCRes@@

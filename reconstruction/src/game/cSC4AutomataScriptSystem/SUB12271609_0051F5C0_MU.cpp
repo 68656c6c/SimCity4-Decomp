@@ -9,9 +9,6 @@
 #include <vector>
 #include <hash_map>
 #include "cRZString.h"
-// codegen-only (tested in this source: without it the copy is a memmove call): the original copies char ranges between strings
-// byte by byte (the same specialisation as in 00520DF0 and the integrated 0051FDC0)
-namespace std { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 // the game's Lua interface (slots of vtable 0x00AC4148, the one of cSCLua that answers 0xEA10C4A2)
 class cISCLua_0051F5C0 : public cIGZUnknown
 {

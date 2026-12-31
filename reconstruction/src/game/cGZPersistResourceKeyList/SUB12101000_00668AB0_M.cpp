@@ -20,11 +20,5 @@ template <class T> struct A_00668AB0 {
     void construct(T *p, const T &v) { new (p) T(v); }
     void destroy(T *p) { p->~T(); }
 };
-#ifdef _STLP_NO_MEMBER_TEMPLATE_CLASSES
-namespace _STL {
-template <class _T1, class _T2> inline A_00668AB0<_T2>& __stl_alloc_rebind(A_00668AB0<_T1>& __a, const _T2*) { return (A_00668AB0<_T2>&)__a; }
-template <class _T1, class _T2> inline A_00668AB0<_T2> __stl_alloc_create(const A_00668AB0<_T1>&, const _T2*) { return A_00668AB0<_T2>(); }
-}
-#endif
 template class std::deque<K_00668AB0, A_00668AB0<K_00668AB0> >;
 // @place 00668AB0 ??1?$deque@UK_00668AB0@@U?$A_00668AB0@UK_00668AB0@@@@@_STL@@QAE@XZ

@@ -3,6 +3,8 @@ S ?_M_skip_to_next@?$_Hashtable_iterator@Uf155I0@@U1@Uf155IH0@@U?$_Identity@Uf15
 K ?_M_skip_to_next@?$_Hashtable_iterator@Uf155I0@@U1@Uf155IH0@@U?$_Identity@Uf155I0@@@_STL@@Uf155IE0@@V?$allocator@Uf155I0@@@4@@_STL@@QAEPAU?$_Hashtable_node@Uf155I0@@@2@XZ
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
 R ??$__copy_backward_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
 R ??$fill@PAPAXPAX@_STL@@YAXPAPAX0ABQAX@Z

@@ -5,4 +5,6 @@ S ?_M_insert_overflow@?$vector@UGh267_006BBC10@@V?$allocator@UGh267_006BBC10@@@_
 K ?_M_insert_overflow@?$vector@UGh267_006BBC10@@V?$allocator@UGh267_006BBC10@@@_STL@@@_STL@@IAEXPAUGh267_006BBC10@@ABU3@ABU__false_type@2@I_N@Z
 S ??_7Gh267_006BBC10@@6B@ .rdata$00AB15DC
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_GGh267_006BBC10@@UAEPAXI@Z

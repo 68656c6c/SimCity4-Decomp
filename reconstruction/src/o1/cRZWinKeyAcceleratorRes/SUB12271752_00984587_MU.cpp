@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <string>
+#include <vector>   // trial form (#102) without evidence: decides a tie in cl for 00984587
 #include <map>
 #include "gzcom.h"
 #include "cIGZString.h"

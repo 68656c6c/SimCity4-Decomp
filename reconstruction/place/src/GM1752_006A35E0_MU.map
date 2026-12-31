@@ -1,4 +1,5 @@
 # COMDATs of src/game/cSC4DemandSimulator/GM1752_006A35E0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_7B1_006A35E0@@6B@
 R ??_7B2_006A35E0@@6B@
 R ??_7C6A35E0_006A35E0@@6BB2_006A35E0@@@

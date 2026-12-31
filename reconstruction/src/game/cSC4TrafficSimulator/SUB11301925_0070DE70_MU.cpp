@@ -8,6 +8,7 @@
 #include "cISCPropertyHolder.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cRZAutoRefCount.h"
+#include "cRZRect.h"   // trial form (#102) without evidence: decides a tie in cl for 0070E4F0
 typedef unsigned int u32_0070DE70;
 #define V4_0070DE70(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define V16_0070DE70(n) V4_0070DE70(n##a) V4_0070DE70(n##b) V4_0070DE70(n##c) V4_0070DE70(n##d)

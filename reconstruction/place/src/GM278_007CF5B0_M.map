@@ -3,5 +3,7 @@ S ??$__uninitialized_copy@PBUS36_007CF5B0@@PAU1@@_STL@@YAPAUS36_007CF5B0@@PBU1@0
 S ??0?$vector@US36_007CF5B0@@V?$allocator@US36_007CF5B0@@@_STL@@@_STL@@QAE@ABV01@@Z .text$007CF5B0
 K ??0?$vector@US36_007CF5B0@@V?$allocator@US36_007CF5B0@@@_STL@@@_STL@@QAE@ABV01@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$vector@UPA_007CF5B0@@V?$allocator@UPA_007CF5B0@@@_STL@@@_STL@@QAE@ABV01@@Z
 R ??0?$vector@UPB_007CF5B0@@V?$allocator@UPB_007CF5B0@@@_STL@@@_STL@@QAE@ABV01@@Z

@@ -1,2 +1,3 @@
 # COMDATs of src/o1/cSndSystem/SUB12152038_00967DD4_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
 R ?push_back@?$list@V?$cRefA@VcI5B34F0AF@@@@V?$allocator@V?$cRefA@VcI5B34F0AF@@@@@_STL@@@_STL@@QAEXABV?$cRefA@VcI5B34F0AF@@@@@Z

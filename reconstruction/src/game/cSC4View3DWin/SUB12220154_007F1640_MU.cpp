@@ -74,7 +74,7 @@ bool cSC4View3DWin_007F1640::AddBackgroundImageToRenderer()
         // the original tests the pointer, not the text, so the loop only ends on a loaded image
         for (const char *extension = extensions[0]; extension && !image; extension += sizeof(extensions[0]))
         {
-            path = directory;
+            path.assign(directory);   // assign, and += below: trial forms (#102), 1 of 16 spellings that fit; the program does not show which
             path += "Background2D";
             path += extension;
             if (cRZFile::FileExists(path) && imageFactory->CreateImage(path, &image, 8))
@@ -96,13 +96,13 @@ bool cSC4View3DWin_007F1640::AddBackgroundImageToRenderer()
     {
         int zoom = (int)(float)cameraControl->zoom;
         pattern = directory + "Background3D";
-        pattern.push_back('0' + zoom);
+        pattern += (char)('0' + zoom);
         pattern += ".*";
         if (cRZDirectory_007F1640::DoesAnyEntryExistThatMatchesPattern(pattern))
         {
         for (const char *extension = extensions[0]; extension && !image; extension += sizeof(extensions[0]))
         {
-            path = directory;
+            path.assign(directory);
             path += "Background3D";
             path.push_back('0' + zoom);
             path += extension;

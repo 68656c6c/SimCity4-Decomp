@@ -1,6 +1,5 @@
 #include <string>
 #include "cRZString.h"
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include <list>
 #define SLOT_(a,b) a##b
 #define SLOT(a,b) SLOT_(a,b)

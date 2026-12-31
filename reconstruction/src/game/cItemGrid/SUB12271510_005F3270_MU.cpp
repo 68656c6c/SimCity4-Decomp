@@ -33,13 +33,6 @@ template <class T> struct gm1276_A_5F2F50_005F3270 {
     void construct(T *p, const T &v) { new (p) T(v); }
     void destroy(T *p) { p->~T(); }
 };
-#ifdef _STLP_NO_MEMBER_TEMPLATE_CLASSES
-namespace _STL {
-template <class _T1, class _T2> inline gm1276_A_5F2F50_005F3270<_T2>& __stl_alloc_rebind(gm1276_A_5F2F50_005F3270<_T1>& __a, const _T2*) { return (gm1276_A_5F2F50_005F3270<_T2>&)__a; }
-template <class _T1, class _T2> inline gm1276_A_5F2F50_005F3270<_T2> __stl_alloc_create(const gm1276_A_5F2F50_005F3270<_T1>&, const _T2*) { return gm1276_A_5F2F50_005F3270<_T2>(); }
-}
-#endif
-
 template <class T> inline bool operator==(const gm1276_A_5F2F50_005F3270<T> &, const gm1276_A_5F2F50_005F3270<T> &) { return true; }
 typedef std::vector<unsigned, gm1276_A_5F2F50_005F3270<unsigned> > OV72_005F3270;
 struct sCellRect_005F3270 { int x1, y1, x2, y2; };

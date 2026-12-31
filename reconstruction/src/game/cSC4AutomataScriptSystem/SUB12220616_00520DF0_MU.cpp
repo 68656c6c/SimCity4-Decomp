@@ -7,9 +7,6 @@
 #include <vector>
 #include <hash_map>
 #include "cRZString.h"
-// codegen-only (tested: without it the copy is a memmove call): the original copies char ranges between strings byte by byte (the same specialisation as in 00498270 and the
-// integrated 0051FDC0)
-namespace std { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 // cSC4AutomataScriptSystem_00520DF0::ImportOccupantGroup (00520DF0), name is a guess from the callers
 class cIGZLua5Thread_00520DF0
 {

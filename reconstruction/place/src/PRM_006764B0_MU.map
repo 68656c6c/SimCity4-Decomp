@@ -1,2 +1,4 @@
 # COMDATs of src/game/std/PRM_006764B0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$vector@PAUNode67_006764B0@@V?$allocator@PAUNode67_006764B0@@@_STL@@@_STL@@QAE@IABQAUNode67_006764B0@@ABV?$allocator@PAUNode67_006764B0@@@1@@Z

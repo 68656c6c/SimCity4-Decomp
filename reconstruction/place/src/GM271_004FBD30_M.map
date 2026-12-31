@@ -2,6 +2,8 @@
 S ?_M_fill_insert@?$vector@UWt271_004FBD30@@V?$allocator@UWt271_004FBD30@@@_STL@@@_STL@@QAEXPAUWt271_004FBD30@@IABU3@@Z .text$004FBD30
 K ?_M_fill_insert@?$vector@UWt271_004FBD30@@V?$allocator@UWt271_004FBD30@@@_STL@@@_STL@@QAEXPAUWt271_004FBD30@@IABU3@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$uninitialized_fill_n@PAUWt271_004FBD30@@IU1@@_STL@@YAPAUWt271_004FBD30@@PAU1@IABU1@@Z
 R ??$fill@PAUWt271_004FBD30@@U1@@_STL@@YAXPAUWt271_004FBD30@@0ABU1@@Z
 R ??$__copy_backward@PAUWt271_004FBD30@@PAU1@H@_STL@@YAPAUWt271_004FBD30@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z

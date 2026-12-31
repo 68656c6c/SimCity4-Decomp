@@ -1,3 +1,7 @@
 # COMDATs of src/game/cSC4LightingManager/SUB12222137_007D6540_MU.cpp placed at their original addresses (tools/check.py)
+R ??4?$cRZAutoRefCount@VcISTETerrain_007D6540@@@@QAEAAV0@PAVcISTETerrain_007D6540@@@Z
+R ??4?$cRZAutoRefCount@VcISTETerrainView_007D6540@@@@QAEAAV0@PAVcISTETerrainView_007D6540@@@Z
+R ??0?$cRZAutoRefCount@VcIGZMessage2@@@@QAE@PAVcIGZMessage2@@@Z
+R ??1?$cRZAutoRefCount@VcIGZMessage2@@@@QAE@XZ
 R __real@3f800000
 R __real@3ff0000000000000

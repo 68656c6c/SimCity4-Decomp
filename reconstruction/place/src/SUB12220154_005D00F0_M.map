@@ -9,6 +9,8 @@ S ??_7cSC4ConstructionOccupant@@6BcOccupantInterface0@@@ .rdata$00AA21B8
 S ??_7cSC4ConstructionOccupant@@6BcISecondInterface@@@ .rdata$00AA2240
 S ??_7cSC4ConstructionOccupant@@6BcISC4ConstructionOccupant@@@ .rdata$00AA2250
 S ??_8cSC4ConstructionOccupant@@7B@ .rdata$00AA2264
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cS3DVector3@@QAE@XZ
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ??_7cS3DModelInstanceBase@@6B@

@@ -288,9 +288,8 @@ void cSC4MySim_0042C0E0::init_balloons()
 	std::vector<tIndexMap_0042C0E0::iterator> balloonMessages;
 	for (tIndexMap_0042C0E0::iterator it = mMessageStates.begin(); it != mMessageStates.end(); )
 	{
-		tIndexMap_0042C0E0::value_type &entry = *it;   // one reference for both members, as in the integrated map walk 0x00702DF0
-		long message = entry.first;
-		long stateIndex = entry.second;
+		long message = it->first;
+		long stateIndex = it->second;
 		cRZAutoRefCount<cISC4MySimBalloonAdvice_0042C0E0> balloon;
 		if (mStates[stateIndex].object->QueryInterface(0x6b70e6d9, balloon.AsPPVoid()))
 		{

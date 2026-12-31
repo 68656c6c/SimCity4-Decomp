@@ -46,13 +46,6 @@ template <class T, int N> struct A
 	void construct(pointer p, const T &v) { new (p) T(v); }
 	void destroy(pointer p) { p->~T(); }
 };
-#ifdef _STLP_NO_MEMBER_TEMPLATE_CLASSES
-namespace _STL {
-template <class _T1, class _T2, int _N> inline A<_T2, _N>& __stl_alloc_rebind(A<_T1, _N>& __a, const _T2*) { return (A<_T2, _N>&)__a; }
-template <class _T1, class _T2, int _N> inline A<_T2, _N> __stl_alloc_create(const A<_T1, _N>&, const _T2*) { return A<_T2, _N>(); }
-}
-#endif
-
 template <class T, class U, int N> bool operator==(const A<T, N> &, const A<U, N> &) { return true; }
 template <class T, class U, int N> bool operator!=(const A<T, N> &, const A<U, N> &) { return false; }
 

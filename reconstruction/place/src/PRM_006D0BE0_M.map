@@ -1,5 +1,6 @@
 # COMDATs of src/game/cSC4NeighborsSimulator/PRM_006D0BE0_M.cpp placed at their original addresses (tools/check.py)
 S __real@41780000 .rdata$00AB1CA8
+R ??0cS3DVector3@@QAE@XZ
 R ?AsPPVoid@?$cRZAutoRefCount@VcISC4LotOccupant_006D42B0@@@@QAEPAPAXXZ
 R ?clear@?$_List_base@PAVcISC4Occupant@@V?$ServiceAllocator_006D42B0@PAVcISC4Occupant@@$E?DAT_00b207e4@@3PAVcIGZAllocatorService_006D42B0@@A@@@_STL@@QAEXXZ
 R ??1?$_List_base@V?$cRZAutoRefCount@VcISC4RegionalCity_006D42B0@@@@V?$ServiceAllocator_006D42B0@V?$cRZAutoRefCount@VcISC4RegionalCity_006D42B0@@@@$E?DAT_00b207e0@@3PAVcIGZAllocatorService_006D42B0@@A@@@_STL@@QAE@XZ

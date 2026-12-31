@@ -2,5 +2,7 @@
 S ?insert@?$vector@UP_00665DB0@@V?$allocator@UP_00665DB0@@@_STL@@@_STL@@QAEPAUP_00665DB0@@PAU3@ABU3@@Z .text$00665DB0
 K ?insert@?$vector@UP_00665DB0@@V?$allocator@UP_00665DB0@@@_STL@@@_STL@@QAEPAUP_00665DB0@@PAU3@ABU3@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$__copy_backward_ptrs@PAUP_00665DB0@@PAU1@@_STL@@YAPAUP_00665DB0@@PAU1@00ABU__false_type@0@@Z
 R ?_M_insert_overflow@?$vector@UP_00665DB0@@V?$allocator@UP_00665DB0@@@_STL@@@_STL@@IAEXPAUP_00665DB0@@ABU3@ABU__false_type@2@I_N@Z

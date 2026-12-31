@@ -1,2 +1,4 @@
 # COMDATs of src/game/std/SUB12040549_00647E60_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?begin@?$hashtable@U?$pair@$$CBKUElem_647E60_00647E60@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUElem_647E60_00647E60@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUElem_647E60_00647E60@@@_STL@@@2@@_STL@@QAE?AU?$_Ht_iterator@U?$pair@$$CBKUElem_647E60_00647E60@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKUElem_647E60_00647E60@@@_STL@@@2@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUElem_647E60_00647E60@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUElem_647E60_00647E60@@@_STL@@@2@@2@XZ

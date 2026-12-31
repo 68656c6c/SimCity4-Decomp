@@ -57,6 +57,9 @@ Write your own small variant scripts in `.local/` if you need them.
 
 ## Library code (STLport templates and the like)
 
+STLport is set up once for all sources, in three project headers (`docs/stl-setup.md`). Do not add `_STLP_*` defines or an
+`_OKToMemCpy<char, char>` specialisation to a file; when a container comes out differently, look for the cause in the source.
+
 A function that is an instance of a library template (an STLport
 `basic_string`, `vector`, `_Rb_tree` member, ...) is written as the real
 template, instantiated, and bound to its address with a hint line in the file:

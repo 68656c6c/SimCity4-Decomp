@@ -39,7 +39,10 @@ S ??_Gf151CC20_0@@QAEPAXI@Z .text$009DC527
 K ??_Gf151CC20_0@@QAEPAXI@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$__uninitialized_fill_n@PAUf151CB4_0@@IU1@@_STL@@YAPAUf151CB4_0@@PAU1@IABU1@ABU__false_type@0@@Z
+R ?_Transfer@?$_List_global@_N@_STL@@SAXPAU_List_node_base@2@00@Z
 R ??$__uninitialized_fill_n@PAUf151CB4_1@@IU1@@_STL@@YAPAUf151CB4_1@@PAU1@IABU1@ABU__false_type@0@@Z
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ??_I@YGXPAXIHP6EX0@Z@Z

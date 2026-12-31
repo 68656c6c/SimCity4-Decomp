@@ -1,6 +1,8 @@
 # COMDATs of src/game/cSC4NetworkToolUI/SUB12130045_00646D00_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$__find@PAHH@_STL@@YAPAHPAH0ABHABUrandom_access_iterator_tag@0@@Z
 R ?erase@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEPAHPAH@Z
 R ??$find@PAHH@_STL@@YAPAHPAH0ABH@Z

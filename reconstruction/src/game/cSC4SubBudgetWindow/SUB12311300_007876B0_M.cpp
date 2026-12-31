@@ -1,3 +1,4 @@
+// cSC4SubBudgetWindow::initValues (0x007876B0): fills a budget window with the income and expense rows of its departments.
 #include <string>
 #include <vector>
 typedef unsigned int uint32_t;
@@ -26,7 +27,7 @@ public:
 	virtual void FromChar(const char* s, uint32_t len);
 	virtual const char* ToChar() const;
 	virtual const char* Data() const;
-	virtual void Sprintf(const char* format, ...);
+	void Sprintf(const char* format, ...);   // 0x0090F574 (virtual in the full class)
 protected:
 	uint32_t refCount;
 };
@@ -60,7 +61,6 @@ public:
 	T* operator->() const { return p; }
 };
 struct cRZRect { int left, top, right, bottom; };
-class cIGZFont;
 
 class cIGZWin
 {
@@ -222,8 +222,8 @@ struct cSLBuffer
 	int pad_0x00;
 	cRZAutoRefCount<cIGZImage> image;           // 0x04
 	char pad_0x08[0x28];
-	cSLBuffer(uint32_t group, uint32_t type, uint32_t inst, int a4, int a5);   // 0x00602B70
-	~cSLBuffer();                                                              // 0x00602BE0
+	cSLBuffer(uint32_t type, uint32_t group, uint32_t instance, int format, bool flag);   // 0x00602B70
+	~cSLBuffer();                                                                         // 0x00602BE0
 };
 struct cSC4FundingRate { float value; };
 class cISC4LineItem
@@ -411,9 +411,9 @@ public:
 extern cISC4City* DAT_00b43cec;
 extern cISC4Simulator* DAT_00b43d5c;
 cIGZCOM* RZGetFramework_COM();                 // 0x0090DDF1
-void* RZGetFontSystem();              // 0x00913C72
+class cIGZService22C2EB1F;
+cIGZService22C2EB1F* RZGetService22C2EB1F();   // 0x00913C72
 void FormatMoney(__int64 value, cRZString& out);   // 0x005F9AB0
-void RZSprintf(cRZString* out, const char* format, ...);   // 0x0090F574
 struct cSC4BudgetSliderItem
 {
 	uint32_t id;
@@ -423,14 +423,6 @@ struct cSC4BudgetStartFunding
 {
 	cSC4FundingRate funding;
 	cRZAutoRefCount<cISC4DepartmentBudget> department;
-};
-// codegen-only: push_back is the copy at 0x0077E550, a noinline member with a visible body, because the binary
-// calls it for both uses here while the zero register and the slots show that cl knew its body; with the
-// container's own push_back cl expands the first use, with a declaration only the slots move (rel 0.127); retested with the smart pointer in cSLBuffer: still expanded
-class cSC4BudgetSliderItems : public std::vector<cSC4BudgetSliderItem>
-{
-public:
-	__declspec(noinline) void push_back(const cSC4BudgetSliderItem& item) { std::vector<cSC4BudgetSliderItem>::push_back(item); }
 };
 class cSC4SubBudgetWindow
 {
@@ -444,7 +436,7 @@ public:
 	uint32_t budgetKind;        // 0x20
 	uint32_t budgetID;          // 0x24
 	int periodMode;             // 0x28
-	cSC4BudgetSliderItems sliderItems;       // 0x2c
+	std::vector<cSC4BudgetSliderItem> sliderItems;       // 0x2c
 	std::vector<cSC4BudgetStartFunding> startFundings;   // 0x38
 	char pad_0x44[0x3c];
 	int curY;                   // 0x80
@@ -475,8 +467,8 @@ public:
 	}
 	int add_text(cIGZWin* parent, uint32_t id, int x, int y, const cRZString& s, int align, uint32_t font, int r, int g, int b);   // 0x00779660
 	void add_image(uint32_t image, int x, int y, cIGZWin* w, uint32_t id);   // 0x0077A250
-	void add_slider(cIGZWin* w, uint32_t id, int x, int y, int cx, int a, int b, int c, int d);   // 0x007794E0
-	void add_image_button2(cIGZWin* parent, uint32_t id, int x, int y, uint32_t imageId, int a6, int a7);   // 0x0077B960
+	void add_slider(cIGZWin* w, uint32_t id, int x, int y, int length, int kind, int minimum, int maximum, int value);   // 0x007794E0
+	void add_image_button2(cIGZWin* parent, uint32_t id, int x, int y, uint32_t imageId, int unused, int style);   // 0x0077B960
 	void SetupWindowBig(cIGZWin* w, uint32_t incomeCount, uint32_t expenseCount);   // 0x0077A6F0
 	void SetEmptyWindow(cIGZWin* w, const cRZString& title, const cRZString& text);   // 0x0077BEC0
 	void initOrdinanceBudget(cIGZWin* w);    // 0x0077C660
@@ -503,7 +495,7 @@ bool cSC4SubBudgetWindow::initValues(cIGZWin* w)
 	cRZString unusedText1;
 	cRZString unusedText2;
 	DAT_00b43d5c->HiddenPause();
-	RZGetFontSystem();
+	RZGetService22C2EB1F();
 	if (periodMode == 0)
 	{
 		incomeLabel = cSLString(0x6a3ff01c, 0xaa5690b0, 1);
@@ -545,7 +537,7 @@ bool cSC4SubBudgetWindow::initValues(cIGZWin* w)
 	}
 	if (budgetKind == 1)
 	{
-		cSLBuffer buffer(0x856ddbac, 0x46a006b0, 0x140155f2, 1, 0);
+		cSLBuffer buffer(0x856ddbac, 0x46a006b0, 0x140155f2, 1, false);
 		width = buffer.image->GetRect()->right;
 		rowHeight = buffer.image->GetRect()->bottom / 2;
 		initOrdinanceBudget(w);
@@ -554,7 +546,7 @@ bool cSC4SubBudgetWindow::initValues(cIGZWin* w)
 	}
 	if (budgetKind == 2)
 	{
-		cSLBuffer buffer(0x856ddbac, 0x46a006b0, 0x140155d2, 1, 0);
+		cSLBuffer buffer(0x856ddbac, 0x46a006b0, 0x140155d2, 1, false);
 		width = buffer.image->GetRect()->right;
 		rowHeight = buffer.image->GetRect()->bottom / 2;
 		initNeighborBudget(w);
@@ -619,7 +611,7 @@ bool cSC4SubBudgetWindow::initValues(cIGZWin* w)
 			lineItems[i]->Release();
 		lineItems.clear();
 	}
-	cSLBuffer buffer(0x856ddbac, 0x46a006b0, 0x140155d2, 1, 0);
+	cSLBuffer buffer(0x856ddbac, 0x46a006b0, 0x140155d2, 1, false);
 	width = buffer.image->GetRect()->right;
 	rowHeight = buffer.image->GetRect()->bottom / 2;
 	if (incomeRows == 0 && expenseRows == 0)
@@ -686,7 +678,7 @@ bool cSC4SubBudgetWindow::initValues(cIGZWin* w)
 						add_text(win, id++, 0x30, incomeY, incomeItemName, 0, 0xea85d305, 0x44, 0x55, 0x66);
 						FormatMoney(lineItems[i]->GetIncome() * costScale, valueText);
 						add_text(win, id++, width - 0x26, incomeY, valueText, 6, 0xea85d305, 0, 0x66, 0);
-						RZSprintf(&valueText, "%d", lineItems[i]->GetSecondaryInfoField());
+						valueText.Sprintf("%d", lineItems[i]->GetSecondaryInfoField());
 						add_text(win, id, 0x102, expenseY, valueText, 0, 0xea85d305, 0x44, 0x55, 0x66);
 						if (lineItems[i]->GetDisplayFlags() & 2)
 							win->GetChildWindowFromIDRecursive(id++)->SetFlag(1, true);
@@ -794,7 +786,7 @@ bool cSC4SubBudgetWindow::initValues(cIGZWin* w)
 						add_text(win, id++, 0x30, expenseY, expenseItemName, 0, 0xea85d305, 0x44, 0x55, 0x66);
 						FormatMoney(lineItems[i]->GetCurrentExpenses() * costScale, valueText);
 						add_text(win, id++, width - 0x26, expenseY, valueText, 6, 0xea85d305, 0x77, 0, 0);
-						RZSprintf(&valueText, "%d", lineItems[i]->GetSecondaryInfoField());
+						valueText.Sprintf("%d", lineItems[i]->GetSecondaryInfoField());
 						add_text(win, id, 0x102, expenseY, valueText, 0, 0xea85d305, 0x44, 0x55, 0x66);
 						if (lineItems[i]->GetDisplayFlags() & 2)
 							win->GetChildWindowFromIDRecursive(id++)->SetFlag(1, true);
@@ -858,5 +850,3 @@ bool cSC4SubBudgetWindow::initValues(cIGZWin* w)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 007876B0

@@ -1,2 +1,4 @@
 # COMDATs of src/game/anonymous_namespace/GM1527_007C0B80_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$vector@MV?$allocator@M@_STL@@@_STL@@QAE@I@Z

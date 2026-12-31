@@ -4,6 +4,8 @@ S ??_7cSC4ResidentialSimulator_00700510@@6BcIGZMessageTarget2_00700510@@@ .rdata
 S ??_7cSC4ResidentialSimulator_00700510@@6BcISC4ResidentialSimulator_00700510@@@ .rdata$00AB2C10
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_7cIGZMessageTarget2_00700510@@6B@
 R ??_7cIGZSerializable_00700510@@6B@
 R ??_H@YGXPAXIHP6EPAX0@Z@Z

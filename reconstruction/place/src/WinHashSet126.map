@@ -11,6 +11,8 @@ S ?insert_unique@?$hashtable@PAVcIGZWinX@@PAV1@UF126WinHash@@U?$_Identity@PAVcIG
 K ?insert_unique@?$hashtable@PAVcIGZWinX@@PAV1@UF126WinHash@@U?$_Identity@PAVcIGZWinX@@@_STL@@U?$equal_to@PAVcIGZWinX@@@4@V?$allocator@PAVcIGZWinX@@@4@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@PAVcIGZWinX@@U?$_Nonconst_traits@PAVcIGZWinX@@@_STL@@PAV1@UF126WinHash@@U?$_Identity@PAVcIGZWinX@@@3@U?$equal_to@PAVcIGZWinX@@@3@V?$allocator@PAVcIGZWinX@@@3@@_STL@@_N@2@ABQAVcIGZWinX@@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
 R ??$__copy_backward_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
 R ??$fill@PAPAXPAX@_STL@@YAXPAPAX0ABQAX@Z
@@ -18,12 +20,12 @@ R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
 R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
 R ??$__copy_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@PAPAX@Z
-R ?_M_new_node@?$hashtable@PAVcIGZWinX@@PAV1@UF126WinHash@@U?$_Identity@PAVcIGZWinX@@@_STL@@U?$equal_to@PAVcIGZWinX@@@4@V?$allocator@PAVcIGZWinX@@@4@@_STL@@AAEPAU?$_Hashtable_node@PAVcIGZWinX@@@2@ABQAVcIGZWinX@@@Z
 R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABV?$allocator@PAX@1@@Z
 R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
 R ??$__copy_aux@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
 R ?swap@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXAAV12@@Z
 R ??0?$_Vector_base@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV?$allocator@PAX@1@@Z
+R ?_M_new_node@?$hashtable@PAVcIGZWinX@@PAV1@UF126WinHash@@U?$_Identity@PAVcIGZWinX@@@_STL@@U?$equal_to@PAVcIGZWinX@@@4@V?$allocator@PAVcIGZWinX@@@4@@_STL@@AAEPAU?$_Hashtable_node@PAVcIGZWinX@@@2@ABQAVcIGZWinX@@@Z
 R ??0?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAE@IABQAXABV?$allocator@PAX@1@@Z
 R ??$__uninitialized_copy@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
 R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z

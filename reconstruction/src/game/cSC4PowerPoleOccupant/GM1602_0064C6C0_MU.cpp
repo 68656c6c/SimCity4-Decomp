@@ -1,4 +1,3 @@
-#undef _STLP_NO_FORCE_INSTANTIATE  // main 26 Nov: this source matches only with forced instantiation (ix1)
 struct Bnd_0064C6C0 { void Release(); };
 #include <hash_map>
 typedef std::hash_map<unsigned long, Bnd_0064C6C0*> HMap_0064C6C0;

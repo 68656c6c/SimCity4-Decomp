@@ -5531,3 +5531,6 @@ date	function	new	original	grade
 2026-12-31	0062EEB0	cSC4NetworkTool::InsertBridgePiece	cSC4NetworkTool::InsertBridgePiece	likely
 2026-12-31	00650840	cSC4PowerLineTool::DeterminePolePositions	cSC4PowerLineTool::DeterminePolePositions	certain
 2026-12-31	00899F71	cGZFont::GetStringWidth	cGZFont::GetStringWidth	certain
+2026-12-31	0074DC30	ReadTerrainIniFile	cSTETerrain::ReadTerrainIniFile	likely
+2026-12-31	00894ADF	cGZFontSys::FontAcquire	cGZFontSys::FontAcquire	certain
+2026-12-31	00971991	cGZDBSegmentPackedFile::DoCloseRecord	cGZDBSegmentPackedFile::DoCloseRecord	certain

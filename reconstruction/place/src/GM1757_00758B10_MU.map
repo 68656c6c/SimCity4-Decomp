@@ -1,1 +1,3 @@
 # COMDATs of src/game/cSTETerrainView3D/GM1757_00758B10_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

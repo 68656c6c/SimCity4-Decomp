@@ -1,5 +1,10 @@
 # COMDATs of src/game/cSC4DisasterInstanceFire/SUB12161046_0057A310_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??$fill_n@PAKIK@_STL@@YAPAKPAKIABK@Z
+R ??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@PAK@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@@Z
 R ??_7IdFilter_0057A310@@6BOFBase2_0057A310@@@
 R ??_7IdFilter_0057A310@@6BOFBase1_0057A310@@@
 R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z

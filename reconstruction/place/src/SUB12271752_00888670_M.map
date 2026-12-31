@@ -1,4 +1,6 @@
 # COMDATs of src/game/std/SUB12271752_00888670_M.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$fill@PAUsStage@nSGLDX7@@U12@@_STL@@YAXPAUsStage@nSGLDX7@@0ABU12@@Z
 R ??$__copy@PAUsStage@nSGLDX7@@PAU12@H@_STL@@YAPAUsStage@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
 R ??$__uninitialized_fill_n@PAUsStage@nSGLDX7@@IU12@@_STL@@YAPAUsStage@nSGLDX7@@PAU12@IABU12@ABU__false_type@0@@Z

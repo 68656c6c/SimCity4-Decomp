@@ -1,9 +1,6 @@
 // flags: o1
 // cGZDBSegmentPackedFile: a database segment stored in one packed file. The class is declared here only as far as
 // DoCloseRecord needs it; its other members are named in the matched files of the same class (0x00971617, 0x00971B1D).
-// codegen-only: STLport's forced instantiations are off: otherwise cl compiles the tree functions in this
-// file, knows their bodies and gives this and the iterator other registers.
-#define _STLP_NO_FORCE_INSTANTIATE 1
 #include <map>
 #include "gzcom.h"
 
@@ -158,4 +155,3 @@ bool cGZDBSegmentPackedFile::DoCloseRecord(cIGZPersistDBRecord *record)
 	return result;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,6 +1,7 @@
 # COMDATs of src/game/cSC4WinLotConfigurationEditor/GM1718_00486930_MU.cpp placed at their original addresses (tools/check.py)
 S ??_C@_0DE@KCPCDAJA@Are?5you?5sure?5you?5want?5to?5remove?5@ .rdata$00A8E2D0
 S ??_C@_0BG@MMBEFEEA@Delete?5Lot?5Foundation?$AA@ .rdata$00A8E304
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$_STLP_alloc_proxy@PAVcRZString@@V1@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@PAVcRZString@@@Z
 R ??0?$_Vector_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@@Z
 R ??0?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@@Z

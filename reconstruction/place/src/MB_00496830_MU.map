@@ -1,5 +1,7 @@
 # COMDATs of src/game/cSC4ModelMakerUtility/MB_00496830_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
 R ?erase@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEPAIPAI0@Z
 R ?erase@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEPAMPAM0@Z

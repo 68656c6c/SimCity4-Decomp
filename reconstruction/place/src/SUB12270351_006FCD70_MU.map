@@ -1,2 +1,4 @@
 # COMDATs of src/game/std/SUB12270351_006FCD70_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?clear@?$_List_base@VcSC4ResponseCurve@@V?$allocator@VcSC4ResponseCurve@@@_STL@@@_STL@@QAEXXZ

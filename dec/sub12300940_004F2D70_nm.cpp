@@ -1,7 +1,5 @@
 #include <string>
 #include <vector>
-// The game's STLport copies char* ranges with a __copy byte loop, not memmove.
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #define GZ_UNKNOWN_NOVTABLE   // the root interface has no vtable stores in game code
 #include "gzcom.h"
 

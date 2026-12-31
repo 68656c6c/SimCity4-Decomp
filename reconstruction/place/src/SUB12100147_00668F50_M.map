@@ -1,6 +1,8 @@
 # COMDATs of src/game/std/SUB12100147_00668F50_M.cpp placed at their original addresses (tools/check.py)
 S ??A?$map@KUS668@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKUS668@@@_STL@@@3@@_STL@@QAEAAUS668@@ABK@Z .text$00668F50
 K ??A?$map@KUS668@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKUS668@@@_STL@@@3@@_STL@@QAEAAUS668@@ABK@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z

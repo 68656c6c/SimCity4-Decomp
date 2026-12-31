@@ -2,6 +2,8 @@
 S ?_M_fill_insert@?$vector@US40_00589100@@V?$allocator@US40_00589100@@@_STL@@@_STL@@QAEXPAUS40_00589100@@IABU3@@Z .text$00589100
 K ?_M_fill_insert@?$vector@US40_00589100@@V?$allocator@US40_00589100@@@_STL@@@_STL@@QAEXPAUS40_00589100@@IABU3@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@ABV01@@Z
 R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
 R ??4?$vector@HV?$allocator@H@_STL@@@_STL@@QAEAAV01@ABV01@@Z

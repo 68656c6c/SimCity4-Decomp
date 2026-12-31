@@ -2,6 +2,8 @@
 S ??_7cSTEVolcanoLava_0075E820@@6BcIGZMessageTarget2_0075E820@@@ .rdata$00AB4580
 S ??_7cSTEVolcanoLava_0075E820@@6BcRZUnknown@@@ .rdata$00AB4590
 S ??_7cSTEVolcanoLava_0075E820@@6BcISTEEffect_0075E820@@@ .rdata$00AB45A8
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ??1?$allocator@G@_STL@@QAE@XZ

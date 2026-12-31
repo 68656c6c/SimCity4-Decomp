@@ -1,2 +1,5 @@
 # COMDATs of src/game/cSC4LotRetainingWallOccupant/SUB12270351_005E3400_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??0cS3DVector3@@QAE@XZ
 R ?FindWallModel_005E3400@@YA_NPAVcISC43DPlaceableObject_005E3400@@HPAPAVcSC4LotRetainingWallModel_005E3400@@@Z

@@ -2,3 +2,5 @@
 S ??0?$vector@UG259S_007CECE0@@V?$allocator@UG259S_007CECE0@@@_STL@@@_STL@@QAE@ABV01@@Z .text$007CECE0
 K ??0?$vector@UG259S_007CECE0@@V?$allocator@UG259S_007CECE0@@@_STL@@@_STL@@QAE@ABV01@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

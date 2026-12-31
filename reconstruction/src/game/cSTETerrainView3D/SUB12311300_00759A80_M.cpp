@@ -1,6 +1,4 @@
 // cSTETerrainView3D::DrawPipeCells (0x00759A80): draws the cells of the underground view in the colour of their water state.
-// STLport set-up: containers go through the allocator proxy (inferred from the number of expanded container functions).
-#define _STLP_DONT_USE_NESTED_TCLASS_THROUGHT_TPARAM 1
 #include <list>
 #include <new>
 #include "gzcom.h"
@@ -49,8 +47,6 @@ public:
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
 };
-// (STLport asks an allocator of its own for this when it does not use nested rebind classes)
-template <class T, class U> inline ListAlloc<U> &__stl_alloc_rebind(ListAlloc<T> &a, const U *) { return (ListAlloc<U> &)a; }
 template <class T, class U> inline bool operator==(const ListAlloc<T> &, const ListAlloc<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const ListAlloc<U> &) { return false; }
 
@@ -348,4 +344,3 @@ bool cSTETerrainView3D::DrawPipeCells(SC4DrawContext *context)
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

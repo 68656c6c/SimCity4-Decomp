@@ -1,6 +1,9 @@
 # COMDATs of src/game/std/GM1724_005EA440_MU.cpp placed at their original addresses (tools/check.py)
 S ??_7G1724_005EA440_005EA440@@6BG1724R_005EA440_005EA440@@@ .rdata$00AA4318
 S ??_7G1724_005EA440_005EA440@@6BG1724I_005EA440_005EA440@@@ .rdata$00AA4330
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ??_7G1724R_005EA440_005EA440@@6B@
+R ??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@PAK@Z
+R ??0?$vector@KV?$allocator@K@_STL@@@_STL@@QAE@ABV?$allocator@K@1@@Z

@@ -3,7 +3,6 @@
 #include <string.h>
 #include <string>
 #include "cRZString.h"
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 
 #include <algorithm>
 #include <functional>

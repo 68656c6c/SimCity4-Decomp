@@ -1,11 +1,13 @@
 # COMDATs of src/game/std/GM1522_007409B0_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
-R ?_M_initialize_map@?$_Deque_base@KV?$allocator@K@_STL@@@_STL@@IAEXI@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@c020000000000000
 R __real@4020000000000000
 R __real@0000000000000000
 R __real@4000000000000000
+R ?_M_initialize_map@?$_Deque_base@KV?$allocator@K@_STL@@@_STL@@IAEXI@Z
 R ?clear@?$deque@KV?$allocator@K@_STL@@@_STL@@QAEXXZ
 R ?_M_reallocate_map@?$deque@KV?$allocator@K@_STL@@@_STL@@IAEXI_N@Z
 R ?AnalyzeShoreAndCreateCliffs@cSTETerrain@@QAE_NABV?$deque@KV?$allocator@K@_STL@@@_STL@@@Z

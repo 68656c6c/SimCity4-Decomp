@@ -9,13 +9,11 @@
 #include "cRZAutoRefCount.h"
 #include "cIGZIStream.h"
 
-// The game copies characters and floats element by element where the build's STLport calls memmove: the copy constructor of
+// The game copies floats element by element where STLport calls memmove (characters: docs/stl-setup.md): the copy constructor of
 // vector<float> that the original uses (0x00464760, called in 0x00587920) runs the loop at 0x00464530. Without the float line
-// the fill values of the two tables with vector members keep their destructors here (41 rows); without the char line the copy of
-// the name in the insert is a memmove (22 rows).
+// the fill values of the two tables with vector members keep their destructors here (41 rows).
 namespace _STL
 {
-template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } };
 template <> struct _OKToMemCpy<float, float> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } };
 }
 #define SC4_MODEL_RZSTRING_NV

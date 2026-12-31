@@ -36,12 +36,6 @@ template <class T> struct cPoolAllocator_006175C0
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
 };
-#ifdef _STLP_NO_MEMBER_TEMPLATE_CLASSES
-namespace _STL {
-template <class T1, class T2> inline cPoolAllocator_006175C0<T2> &__stl_alloc_rebind(cPoolAllocator_006175C0<T1> &a, const T2 *) { return (cPoolAllocator_006175C0<T2> &)a; }
-template <class T1, class T2> inline cPoolAllocator_006175C0<T2> __stl_alloc_create(const cPoolAllocator_006175C0<T1> &, const T2 *) { return cPoolAllocator_006175C0<T2>(); }
-}
-#endif
 template <class T, class U> inline bool operator==(const cPoolAllocator_006175C0<T> &, const cPoolAllocator_006175C0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const cPoolAllocator_006175C0<T> &, const cPoolAllocator_006175C0<U> &) { return false; }
 

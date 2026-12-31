@@ -7,5 +7,7 @@ S ?clear@?$deque@UT20_A6CD60@@V?$allocator@UT20_A6CD60@@@_STL@@@_STL@@QAEXXZ .te
 K ?clear@?$deque@UT20_A6CD60@@V?$allocator@UT20_A6CD60@@@_STL@@@_STL@@QAEXXZ
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$vector@UE24_A6CD60@@V?$allocator@UE24_A6CD60@@@_STL@@@_STL@@QAE@ABV01@@Z
 R ?_M_reallocate_map@?$deque@UT20_A6CD60@@V?$allocator@UT20_A6CD60@@@_STL@@@_STL@@IAEXI_N@Z

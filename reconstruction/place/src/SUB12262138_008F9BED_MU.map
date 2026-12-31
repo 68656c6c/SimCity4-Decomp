@@ -4,6 +4,8 @@ S ??_7cGZWWWSystem_008F9BED@@6BcRZUnknown@@@ .rdata$00ACCDF8
 S ??_7cGZWWWSystem_008F9BED@@6BcIGZSystemService@@@ .rdata$00ACCE10
 S ??_7cGZWWWSystem_008F9BED@@6BcIGZWWWSystem_008F9BED@@@ .rdata$00ACCE48
 S ??_7cGZWWWSystem_008F9BED@@6BcIGZMessageTarget2@@@ .rdata$00ACCEC8
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ??_7cIGZMessageTarget2@@6B@

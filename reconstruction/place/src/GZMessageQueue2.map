@@ -3,7 +3,10 @@ S ?pop_back@?$list@V?$cRZAutoRefCount@VcIGZMessage2@@@@V?$allocator@V?$cRZAutoRe
 S ?push_front@?$list@V?$cRZAutoRefCount@VcIGZMessage2@@@@V?$allocator@V?$cRZAutoRefCount@VcIGZMessage2@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIGZMessage2@@@@@Z .text$0092DC08
 S ??_GcGZMessageQueue2@@UAEPAXI@Z .text$0092E27C
 S ??_7cGZMessageQueue2@@6B@ .rdata$00AD1AD0
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
 R ??0?$cRZAutoRefCount@VcIGZMessage2@@@@QAE@PAVcIGZMessage2@@@Z
 R ??1?$cRZAutoRefCount@VcIGZMessage2@@@@QAE@XZ
 R ??_G?$cRZAutoRefCount@VcIGZMessage2@@@@QAEPAXI@Z

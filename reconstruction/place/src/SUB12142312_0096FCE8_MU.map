@@ -1,3 +1,8 @@
 # COMDATs of src/o1/cGZDBSegmentPackedFile/SUB12142312_0096FCE8_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
 R ??0HoleRecord@cGZDBSegmentPackedFile@@QAE@XZ
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ??$_Construct@UHoleRecord@cGZDBSegmentPackedFile@@U12@@_STL@@YAXPAUHoleRecord@cGZDBSegmentPackedFile@@ABU12@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?insert@?$set@UHoleRecord@cGZDBSegmentPackedFile@@U?$less@UHoleRecord@cGZDBSegmentPackedFile@@@_STL@@V?$allocator@UHoleRecord@cGZDBSegmentPackedFile@@@4@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@UHoleRecord@cGZDBSegmentPackedFile@@U?$_Const_traits@UHoleRecord@cGZDBSegmentPackedFile@@@_STL@@@_STL@@_N@2@ABUHoleRecord@cGZDBSegmentPackedFile@@@Z

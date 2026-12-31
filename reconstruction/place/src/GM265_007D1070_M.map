@@ -2,4 +2,6 @@
 S ?push_back@?$vector@US265G_007D1070@@V?$allocator@US265G_007D1070@@@_STL@@@_STL@@QAEXABUS265G_007D1070@@@Z .text$007D1070
 K ?push_back@?$vector@US265G_007D1070@@V?$allocator@US265G_007D1070@@@_STL@@@_STL@@QAEXABUS265G_007D1070@@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_insert_overflow@?$vector@US265G_007D1070@@V?$allocator@US265G_007D1070@@@_STL@@@_STL@@IAEXPAUS265G_007D1070@@ABU3@ABU__false_type@2@I_N@Z

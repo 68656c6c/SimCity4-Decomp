@@ -1,6 +1,9 @@
 # COMDATs of src/game/std/GM383_0075AE00_M.cpp placed at their original addresses (tools/check.py)
 S ??4?$list@US383i_0075AE00@@V?$allocator@US383i_0075AE00@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z .text$0075AE00
 K ??4?$list@US383i_0075AE00@@V?$allocator@US383i_0075AE00@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Transfer@?$_List_global@_N@_STL@@SAXPAU_List_node_base@2@00@Z
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ??_I@YGXPAXIHP6EX0@Z@Z
 R ?erase@?$list@US383i_0075AE00@@V?$allocator@US383i_0075AE00@@@_STL@@@_STL@@QAE?AU?$_List_iterator@US383i_0075AE00@@U?$_Nonconst_traits@US383i_0075AE00@@@_STL@@@2@U32@0@Z

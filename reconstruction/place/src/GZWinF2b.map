@@ -13,7 +13,9 @@ K ?insert@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonc
 S ?push_back@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAEXABH@Z .text$009D31A2
 K ?push_back@?$list@HV?$cPoolAllocF@H@_STL@@@_STL@@QAEXABH@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?ContainsInclusive@cRZRect@@QBE_NHH@Z
 R __real@4f800000
+R ?_Transfer@?$_List_global@_N@_STL@@SAXPAU_List_node_base@2@00@Z
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ??_I@YGXPAXIHP6EX0@Z@Z
 R ?erase@?$vector@PAUcItemF2@@V?$allocator@PAUcItemF2@@@_STL@@@_STL@@QAEPAPAUcItemF2@@PAPAU3@@Z

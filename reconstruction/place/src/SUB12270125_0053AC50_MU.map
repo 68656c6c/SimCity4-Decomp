@@ -3,6 +3,8 @@ S __real@7f7fffff .rdata$00A98E90
 L __real@7f7fffff
 S __real@3cf5c28f .rdata$00A990A8
 L __real@3cf5c28f
+R ??0cS3DVector3@@QAE@XZ
+R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
 R ??1?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
 R __real@40000000
 R __real@41f00000

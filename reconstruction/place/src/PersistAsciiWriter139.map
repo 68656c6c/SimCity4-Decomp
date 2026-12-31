@@ -10,6 +10,8 @@ S ??_C@_0BD@DLGLCKBO@?5?5?5Dep?4?5Resource?5?$CD?$AA@ .rdata$00ADA31C
 S ??_C@_09MCLHPFDB@Resource?5?$AA@ .rdata$00ADA330
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_C@_01CLKCMJKC@?5?$AA@
 R ??_C@_01EEMJAFIK@?6?$AA@
 R ??_G?$cRZAutoRefCount@VcIGZPersistSurveyorWriter@@@@QAEPAXI@Z

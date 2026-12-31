@@ -98,6 +98,7 @@ template class std::vector<std::pair<u32, u32> >;
 // @place 0094C9BA ?clear@?$_Rb_tree@VcRZString@@V1@U?$_Identity@VcRZString@@@_STL@@U?$LR@$04@@V?$allocator@VcRZString@@@3@@_STL@@QAEXXZ
 // @place 0094CBE3 ??0?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@I@_STL@@@3@U?$LR@$00@@V?$allocator@U?$pair@$$CBVcRZString@@I@_STL@@@3@@_STL@@QAE@ABU?$LR@$00@@ABV?$allocator@U?$pair@$$CBVcRZString@@I@_STL@@@1@@Z
 // @place 00949188 ??0?$pair@$$CBIUcAutoRefI@@@_STL@@QAE@ABIABUcAutoRefI@@@Z
-// @place 009434B7 ??$_M_allocate_and_copy@PBUcAutoRefI@@@?$vector@UcAutoRefI@@V?$allocator@UcAutoRefI@@@_STL@@@_STL@@IAEPAUcAutoRefI@@IPBU2@0@Z
+// 009434B7 ??$_M_allocate_and_copy@PBUcAutoRefI@@@?$vector@UcAutoRefI@@V?$allocator@UcAutoRefI@@@_STL@@@_STL@@IAEPAUcAutoRefI@@IPBU2@0@Z is not exact since the STL set-up of #102:
+// the original expands the allocation, here _STLP_alloc_proxy::allocate is called
 // @place 009490C9 ??0?$pair@$$CBIUcAutoRefI@@@_STL@@QAE@ABU01@@Z
 // @place 00949327 ?_M_create_node@?$_Rb_tree@IU?$pair@$$CBIUcAutoRefI@@@_STL@@U?$_Select1st@U?$pair@$$CBIUcAutoRefI@@@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIUcAutoRefI@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBIUcAutoRefI@@@_STL@@@2@ABU?$pair@$$CBIUcAutoRefI@@@2@@Z

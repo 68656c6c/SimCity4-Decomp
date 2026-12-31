@@ -2,3 +2,5 @@
 S ?_M_insert_overflow@?$vector@UQ271_005BFE60@@V?$allocator@UQ271_005BFE60@@@_STL@@@_STL@@IAEXPAUQ271_005BFE60@@ABU3@ABU__false_type@2@I_N@Z .text$005BFE60
 K ?_M_insert_overflow@?$vector@UQ271_005BFE60@@V?$allocator@UQ271_005BFE60@@@_STL@@@_STL@@IAEXPAUQ271_005BFE60@@ABU3@ABU__false_type@2@I_N@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

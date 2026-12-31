@@ -3,6 +3,8 @@ S ?_M_find@?$hashtable@UcTileKey@@U1@UcTileKeyHash@@U?$_Identity@UcTileKey@@@_ST
 K ?_M_find@?$hashtable@UcTileKey@@U1@UcTileKeyHash@@U?$_Identity@UcTileKey@@@_STL@@UcTileKeyEq@@V?$allocator@UcTileKey@@@4@@_STL@@ABEPAU?$_Hashtable_node@UcTileKey@@@2@ABUcTileKey@@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
 R ??$__copy_backward_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
 R ??$fill@PAPAXPAX@_STL@@YAXPAPAX0ABQAX@Z

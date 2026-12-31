@@ -20,13 +20,6 @@ template <class T> struct RZAlloc_006DFF70 {
     void construct(T *p, const T &v) { new (p) T(v); }
     void destroy(T *p) { p->~T(); }
 };
-#ifdef _STLP_NO_MEMBER_TEMPLATE_CLASSES
-namespace _STL {
-template <class _T1, class _T2> inline RZAlloc_006DFF70<_T2>& __stl_alloc_rebind(RZAlloc_006DFF70<_T1>& __a, const _T2*) { return (RZAlloc_006DFF70<_T2>&)__a; }
-template <class _T1, class _T2> inline RZAlloc_006DFF70<_T2> __stl_alloc_create(const RZAlloc_006DFF70<_T1>&, const _T2*) { return RZAlloc_006DFF70<_T2>(); }
-}
-#endif
-
 struct __declspec(novtable) I0_006DFF70 { virtual void f0() = 0; };
 struct B1_006DFF70 { virtual void f1(); };
 struct B2_006DFF70 { virtual void f2(); };

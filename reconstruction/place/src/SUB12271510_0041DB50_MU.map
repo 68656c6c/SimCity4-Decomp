@@ -1,11 +1,14 @@
 # COMDATs of src/game/cSC4AdvisorUIAdvisorWinProc/SUB12271510_0041DB50_MU.cpp placed at their original addresses (tools/check.py)
 S ??_7cSC4AdvisorUIAdvisorWinProc_0041DB50@@6BcIGZMessageTarget_0041DB50_0041DB50@@@ .rdata$00A83538
 S ??_7cSC4AdvisorUIAdvisorWinProc_0041DB50@@6BcIGZWinProc@@@ .rdata$00A83548
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_7cIGZMessageTarget_0041DB50_0041DB50@@6B@
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ??_I@YGXPAXIHP6EX0@Z@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
+R ??_7cIGZWinProc@@6B@
 R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBII@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBII@_STL@@@2@@Z
 R ?clear@?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBII@_STL@@@2@@_STL@@QAEXXZ
 R ?QueryInterface@cSC4AdvisorUIAdvisorWinProc_0041DB50@@W3AE_NIPAPAX@Z

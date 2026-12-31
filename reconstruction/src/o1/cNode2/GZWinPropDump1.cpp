@@ -5,18 +5,81 @@
 // Real callers instead of a dummy: the dispatcher DumpWindow (0x965F73) calls the register-convention dumpers; it needs every callee matched.
 // Check against the integrated predecessor: tools/dec.sh dec/f105_dump.cpp --src src/o1/GZWinPropDump1.cpp (this file supersedes GZWinPropDump1.cpp).
 // DumpNumber 0x96017E and DumpTree 0x963688 added (the font map must be cRZString to int: its find is 0x94CA22).
-// Subset: only the matched functions; the dispatcher is stood in for by an anchor (DumpWindow 0x965F73 needs DumpFile 0x9613EE, which is not matched yet).
 #include <string.h>
 #include <string>
 #include <map>
 #include <utility>
 #include "gzcom.h"
-#include "cRZString.h"
-#include "cBrowserString.h"
-#include "cTextBuf.h"
+#include "cIGZString.h"
+class cRZString : public cIGZString, public std::string
+{
+public:
+	cRZString();
+	// (with its default arguments, also the copy constructor)
+	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1);
+	cRZString(const char *src) : std::string(src), refCount(0) {}
+	cRZString(const char *src, uint32_t length);
+	cRZString(const cIGZString &src);
+	cRZString(char c, uint32_t count) : std::string(count, c), refCount(0) {}
+	cRZString(const std::string &src);
+	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
+	virtual ~cRZString() {}
 
+	void MakeLower();
+
+
+
+
+
+
+
+
+
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+
+	virtual void FromChar(const char *otherStr);
+	virtual void FromChar(const char *otherStr, uint32_t length);
+	virtual const char *ToChar() const;
+	virtual const char *Data() const;
+	virtual uint32_t Strlen() const;
+	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
+	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
+	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
+	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
+	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
+	virtual cIGZString &operator=(const cIGZString &other);
+	virtual void Copy(const cIGZString &src);
+	virtual void Resize(uint32_t newLength);
+	virtual cIGZString &Append(const char *src, uint32_t srcLen);
+	virtual cIGZString &Append(const cIGZString &src);
+	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
+	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
+	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
+	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
+	virtual cIGZString &Erase(uint32_t position, uint32_t length);
+	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
+	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
+	virtual cIGZString &Sprintf(const char *format, ...);
+
+protected:
+	uint32_t refCount;
+};
+
+struct cBrowserString
+{
+	uint8_t data[0x14];
+	void Construct();   // 0x00578390
+	void Destroy() { reinterpret_cast<cRZString *>(this)->cRZString::~cRZString(); }
+	std::string &Str() { return *reinterpret_cast<std::string *>(data + 4); }
+};
+struct cTextBuf { void *vptr; std::string text; };
 // a cRZString copy whose destructor stores no vptr (layout copy; constructors are the original's out-of-line ones)
 struct cStrCopy { void *vt; std::string s; uint32_t rc; cStrCopy(const cIGZString &src); cStrCopy(const char *src); ~cStrCopy() {} const char *c_str() const { return s.c_str(); } };
+
 
 struct cPad_base {};
 template<int N> struct Idx {};
@@ -718,7 +781,9 @@ static __declspec(noinline) void DumpBorder(cBorderWin *win, cTextBuf *dst)
 }
 #pragma code_seg()
 
-struct cWinObj : Pad<110, cIGZUnknown> { virtual bool GetProp(uint32_t id, cPropVal **out) = 0; };   // 113 (0x1c4)
+// ---- window object and the class lookup / dump dispatcher --------------------------------
+struct cUnkW { virtual bool QI(uint32_t iid, void **pp) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
+struct cWinObj : Pad<110, cUnkW> { virtual bool GetProp(uint32_t id, cPropVal **out) = 0; };   // 113 (0x1c4)
 
 struct cClassEnt { uint32_t clsid; uint32_t iid; const char *name; };
 extern cClassEnt g_classTable[21];   // 0x00B16FA8
@@ -751,7 +816,7 @@ static __declspec(noinline) uint32_t LookupClass(cWinObj *win, cTextBuf *dst)
 	{
 		for (unsigned i = 0; i < 21; i++)
 		{
-			if (win->QueryInterface(g_classTable[i].iid, &qi))
+			if (win->QI(g_classTable[i].iid, &qi))
 			{
 				win->Release();
 				if (!iid)
@@ -796,7 +861,8 @@ static __declspec(noinline) uint32_t LookupClass(cWinObj *win, cTextBuf *dst)
 }
 #pragma code_seg()
 
-#define DISPATCH(ID, TYPE, CALL) case ID: { TYPE p = 0; if (obj->QueryInterface(ID, (void **)&p)) { CALL; ((cIGZUnknown *)p)->Release(); } break; }
+
+#define DISPATCH(ID, TYPE, CALL) case ID: { TYPE p = 0; if (obj->QI(ID, (void **)&p)) { CALL; ((cUnkW *)p)->Release(); } break; }
 
 #pragma code_seg()
 
@@ -1804,34 +1870,582 @@ static __declspec(noinline) void DumpTree(cTreeWin *tree, cTextBuf *dst)
 }
 #pragma code_seg()
 
-/// Anchor: keeps the register-convention statics referenced (their real caller DumpWindow is not matched yet).
-template<int N> struct cDumpAnchor
+// interface 0x3AA52E64 of the file list window (names inferred from the property names)
+class cFileWindow
 {
-	static __declspec(noinline) bool Run(cWinObj *obj, cTextBuf *dst)
-	{
-		uint32_t iid = LookupClass(obj, dst);
-		DumpFlags((const FlagEntry *)0, dst, iid, 0x11FF);
-		DumpWinBase((cBaseWin *)obj, dst);
-		switch (iid)
-		{
-		DISPATCH(0xC12CEA13, cDumpWin *, DumpImage(p, dst))
-		DISPATCH(0xC2AFA76F, cDumpWin *, DumpBevel(p, dst))
-		DISPATCH(0xE303E5AE, cBorderWin *, DumpBorder(p, dst))
-		DISPATCH(0x61325A2D, cScrollWin *, DumpScroll(p, dst))
-		DISPATCH(0xA13351B8, cListWin *, DumpList(p, dst))
-		DISPATCH(0x412CE496, cListBoxWin *, DumpListBox(p, dst))
-		DISPATCH(0x21335C59, cTextInWin *, DumpTextIn(p, dst))
-		DISPATCH(0x032F0B3C, cAnimWin *, DumpAnim(p, dst))
-		DISPATCH(0x212CDC1F, cDumpTextWin *, DumpText(p, dst))
-		DISPATCH(0x21325207, cSliderWin *, DumpSlider(p, dst))
-		DISPATCH(0x4132242B, cComboWin *, DumpCombo(p, dst))
-		DISPATCH(0x8810, cBtnWin *, DumpButton(p, dst))
-		DISPATCH(0xA1336CC0, cTabWin *, DumpTab(p, dst))
-		DISPATCH(0x231A1C57, cEditWin *, DumpEdit(p, dst))
-		DISPATCH(0x612CE0C3, cNumWin *, DumpNumber(dst, p))
-		DISPATCH(0x3AE8BAD2, cTreeWin *, DumpTree(p, dst))
-		}
-		return true;
-	}
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04();
+	virtual void Release();   // +0x08
+	virtual cDumpProps *GetProps();   // +0x0C
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
+	virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void GetDefaultPath(cRZString *path);   // +0x38
+	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+	virtual void vfn_0x4C();
+	virtual bool GetFilter(int index, cRZString *pattern, int *unreadValue, int *value, int flags);   // +0x50
+	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60();
+	virtual void vfn_0x64(); virtual void vfn_0x68();
+	virtual void GetDefaultSelection(int *type, cRZString *name, cRZString *extension);   // +0x6C
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7C();
+	virtual void vfn_0x80(); virtual void vfn_0x84();
+	virtual void GetFileSort(int *primary, int *secondary);   // +0x88
+	virtual void vfn_0x8C();
+	virtual void GetDirectorySort(int *order);   // +0x90
+	virtual void vfn_0x94();
+	virtual void GetColumnData(int *column1, int *column2, int *column3);   // +0x98
+	virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8();
+	virtual uint32_t GetFileNameColor(int index);   // +0xAC
+	virtual int GetFileNameAlignment();   // +0xB0
+	virtual void vfn_0xB4(); virtual void vfn_0xB8(); virtual void vfn_0xBC(); virtual void vfn_0xC0();
+	virtual uint32_t GetFileExtensionColor(int index);   // +0xC4
+	virtual int GetFileExtensionAlignment();   // +0xC8
+	virtual void vfn_0xCC(); virtual void vfn_0xD0(); virtual void vfn_0xD4(); virtual void vfn_0xD8();
+	virtual uint32_t GetDriveNameColor(int index);   // +0xDC
+	virtual int GetDriveNameAlignment();   // +0xE0
+	virtual void vfn_0xE4(); virtual void vfn_0xE8(); virtual void vfn_0xEC();
+	virtual int GetIconColumnWidth();   // +0xF0
+	virtual void vfn_0xF4();
+	virtual int GetExtensionColumnWidth();   // +0xF8
+	virtual void vfn_0xFC();
+	virtual int GetRowHeight();   // +0x100
+	virtual void vfn_0x104();
+	virtual void GetLineGrid(bool *enabled, uint32_t *color);   // +0x108
+	virtual void vfn_0x10C();
+	virtual void GetColumnGrid(bool *enabled, uint32_t *color);   // +0x110
+	virtual void vfn_0x114();
+	virtual void GetHighlightColors(uint32_t *foreground, uint32_t *background);   // +0x118
+	virtual void vfn_0x11C(); virtual void vfn_0x120(); virtual void vfn_0x124(); virtual void vfn_0x128();
+	virtual void vfn_0x12C();
+	virtual void GetBackDirText(cRZString *text);   // +0x130
+	virtual void vfn_0x134();
+	virtual bool HasOutline();   // +0x138
+	virtual void vfn_0x13C();
+	virtual int GetDriveListSize();   // +0x140
+	virtual void vfn_0x144();
+	virtual uint32_t GetBackgroundColor();   // +0x148
+	virtual void vfn_0x14C(); virtual void vfn_0x150(); virtual void vfn_0x154();
+	virtual bool IsBackgroundTransparent();   // +0x158
 };
-template struct cDumpAnchor<0>;
+
+// (dumps the properties of a file list window)
+#pragma code_seg(".text$009613EE")
+static __declspec(noinline) void DumpFile(cFileWindow *win, cTextBuf *dst)
+{
+	cRZString path;
+	int selectionType;
+	int primarySort, secondarySort, directorySort;
+	int column1, column2, column3;
+	int red, green, blue;
+	bool gridEnabled;
+	uint32_t gridColor;
+	uint32_t foreground, background;
+	int unreadValue, filterValue;
+	win->GetDefaultPath(&path);
+	WPQuoted(dst, cRZString("defaultpath"), path);
+
+	cRZString selectionName;
+	cRZString selectionExtension;
+	win->GetDefaultSelection(&selectionType, &selectionName, &selectionExtension);
+	switch (selectionType)
+	{
+	case 0: WPStr(dst, cRZString("defaultselectiontype"), cRZString("backdir")); break;
+	case 1: WPStr(dst, cRZString("defaultselectiontype"), cRZString("dir")); break;
+	case 2: WPStr(dst, cRZString("defaultselectiontype"), cRZString("file")); break;
+	}
+	WPQuoted(dst, cRZString("defaultselectionname"), selectionName);
+	WPQuoted(dst, cRZString("defaultselectionextension"), selectionExtension);
+
+	win->GetFileSort(&primarySort, &secondarySort);
+	switch (primarySort)
+	{
+	case 0: WPStr(dst, cRZString("filesortprimary"), cRZString("bynameascending")); break;
+	case 1: WPStr(dst, cRZString("filesortprimary"), cRZString("bynamedescending")); break;
+	case 2: WPStr(dst, cRZString("filesortprimary"), cRZString("byextensionascending")); break;
+	case 3: WPStr(dst, cRZString("filesortprimary"), cRZString("byextensiondescending")); break;
+	}
+	switch (secondarySort)
+	{
+	case 0: WPStr(dst, cRZString("filesortsecondary"), cRZString("bynameascending")); break;
+	case 1: WPStr(dst, cRZString("filesortsecondary"), cRZString("bynamedescending")); break;
+	case 2: WPStr(dst, cRZString("filesortsecondary"), cRZString("byextensionascending")); break;
+	case 3: WPStr(dst, cRZString("filesortsecondary"), cRZString("byextensiondescending")); break;
+	}
+	win->GetDirectorySort(&directorySort);
+	switch (directorySort)
+	{
+	case 0: WPStr(dst, cRZString("directorysort"), cRZString("topascending")); break;
+	case 1: WPStr(dst, cRZString("directorysort"), cRZString("topdescending")); break;
+	case 2: WPStr(dst, cRZString("directorysort"), cRZString("bottomascending")); break;
+	case 3: WPStr(dst, cRZString("directorysort"), cRZString("bottomdescending")); break;
+	}
+
+	win->GetColumnData(&column1, &column2, &column3);
+	switch (column1)
+	{
+	case 0: WPStr(dst, cRZString("column1data"), cRZString("icon")); break;
+	case 1: WPStr(dst, cRZString("column1data"), cRZString("name")); break;
+	case 2: WPStr(dst, cRZString("column1data"), cRZString("extension")); break;
+	case 5: WPStr(dst, cRZString("column1data"), cRZString("empty")); break;
+	}
+	switch (column2)
+	{
+	case 0: WPStr(dst, cRZString("column2data"), cRZString("icon")); break;
+	case 1: WPStr(dst, cRZString("column2data"), cRZString("name")); break;
+	case 2: WPStr(dst, cRZString("column2data"), cRZString("extension")); break;
+	case 5: WPStr(dst, cRZString("column2data"), cRZString("empty")); break;
+	}
+	switch (column3)
+	{
+	case 0: WPStr(dst, cRZString("column3data"), cRZString("icon")); break;
+	case 1: WPStr(dst, cRZString("column3data"), cRZString("name")); break;
+	case 2: WPStr(dst, cRZString("column3data"), cRZString("extension")); break;
+	case 5: WPStr(dst, cRZString("column3data"), cRZString("empty")); break;
+	}
+
+	cRZString fontName;
+	if (GetText(win->GetProps(), 0, &fontName))
+		WPStr(dst, cRZString("filenamefont"), fontName);
+	GetColorTable()->GetRGB(win->GetFileNameColor(0), &red, &green, &blue);
+	WP3(dst, cRZString("filenameforegroundcolor"), red, green, blue);
+	GetColorTable()->GetRGB(win->GetFileNameColor(1), &red, &green, &blue);
+	WP3(dst, cRZString("filenamebackgroundcolor"), red, green, blue);
+	GetColorTable()->GetRGB(win->GetFileNameColor(2), &red, &green, &blue);
+	WP3(dst, cRZString("filenameforegroundcolordisabled"), red, green, blue);
+	GetColorTable()->GetRGB(win->GetFileNameColor(3), &red, &green, &blue);
+	WP3(dst, cRZString("filenamebackgroundcolordisabled"), red, green, blue);
+	GetColorTable()->GetRGB(win->GetFileNameColor(4), &red, &green, &blue);
+	WP3(dst, cRZString("filenameforegroundcolorhilited"), red, green, blue);
+	GetColorTable()->GetRGB(win->GetFileNameColor(5), &red, &green, &blue);
+	WP3(dst, cRZString("filenamebackgroundcolorhilited"), red, green, blue);
+	switch (win->GetFileNameAlignment())
+	{
+	case 0: WPStr(dst, cRZString("filenamealignment"), cRZString("unused")); break;
+	case 1: WPStr(dst, cRZString("filenamealignment"), cRZString("default")); break;
+	case 2: WPStr(dst, cRZString("filenamealignment"), cRZString("left")); break;
+	case 3: WPStr(dst, cRZString("filenamealignment"), cRZString("center")); break;
+	case 4: WPStr(dst, cRZString("filenamealignment"), cRZString("right")); break;
+	}
+
+	if (GetText(win->GetProps(), 1, &fontName))
+		WPStr(dst, cRZString("fileextensionfont"), fontName);
+	GetColorTable()->GetRGB(win->GetFileExtensionColor(0), &red, &green, &blue);
+	WP3(dst, cRZString("fileextensionforegroundcolor"), red, green, blue);
+	GetColorTable()->GetRGB(win->GetFileExtensionColor(1), &red, &green, &blue);
+	WP3(dst, cRZString("fileextensionbackgroundcolor"), red, green, blue);
+	GetColorTable()->GetRGB(win->GetFileExtensionColor(2), &red, &green, &blue);
+	WP3(dst, cRZString("fileextensionforegroundcolordisabled"), red, green, blue);
+	GetColorTable()->GetRGB(win->GetFileExtensionColor(3), &red, &green, &blue);
+	WP3(dst, cRZString("fileextensionbackgroundcolordisabled"), red, green, blue);
+	GetColorTable()->GetRGB(win->GetFileExtensionColor(4), &red, &green, &blue);
+	WP3(dst, cRZString("fileextensionforegroundcolorhilited"), red, green, blue);
+	GetColorTable()->GetRGB(win->GetFileExtensionColor(5), &red, &green, &blue);
+	WP3(dst, cRZString("fileextensionbackgroundcolorhilited"), red, green, blue);
+	switch (win->GetFileExtensionAlignment())
+	{
+	case 0: WPStr(dst, cRZString("fileextensionalignment"), cRZString("unused")); break;
+	case 1: WPStr(dst, cRZString("fileextensionalignment"), cRZString("default")); break;
+	case 2: WPStr(dst, cRZString("fileextensionalignment"), cRZString("left")); break;
+	case 3: WPStr(dst, cRZString("fileextensionalignment"), cRZString("center")); break;
+	case 4: WPStr(dst, cRZString("fileextensionalignment"), cRZString("right")); break;
+	}
+
+	if (GetText(win->GetProps(), 2, &fontName))
+		WPStr(dst, cRZString("drivenamefont"), fontName);
+	GetColorTable()->GetRGB(win->GetDriveNameColor(0), &red, &green, &blue);
+	WP3(dst, cRZString("drivenameforegroundcolor"), red, green, blue);
+	GetColorTable()->GetRGB(win->GetDriveNameColor(1), &red, &green, &blue);
+	WP3(dst, cRZString("drivenamebackgroundcolor"), red, green, blue);
+	GetColorTable()->GetRGB(win->GetDriveNameColor(2), &red, &green, &blue);
+	WP3(dst, cRZString("drivenameforegroundcolordisabled"), red, green, blue);
+	GetColorTable()->GetRGB(win->GetDriveNameColor(3), &red, &green, &blue);
+	WP3(dst, cRZString("drivenamebackgroundcolordisabled"), red, green, blue);
+	GetColorTable()->GetRGB(win->GetDriveNameColor(4), &red, &green, &blue);
+	WP3(dst, cRZString("drivenameforegroundcolorhilited"), red, green, blue);
+	GetColorTable()->GetRGB(win->GetDriveNameColor(5), &red, &green, &blue);
+	WP3(dst, cRZString("drivenamebackgroundcolorhilited"), red, green, blue);
+	switch (win->GetDriveNameAlignment())
+	{
+	case 0: WPStr(dst, cRZString("drivenamealignment"), cRZString("unused")); break;
+	case 1: WPStr(dst, cRZString("drivenamealignment"), cRZString("default")); break;
+	case 2: WPStr(dst, cRZString("drivenamealignment"), cRZString("left")); break;
+	case 3: WPStr(dst, cRZString("drivenamealignment"), cRZString("center")); break;
+	case 4: WPStr(dst, cRZString("drivenamealignment"), cRZString("right")); break;
+	}
+
+	WPInt(dst, cRZString("iconcolumnwidth"), win->GetIconColumnWidth());
+	WPInt(dst, cRZString("extensioncolumnwidth"), win->GetExtensionColumnWidth());
+	WPInt(dst, cRZString("rowheight"), win->GetRowHeight());
+
+	win->GetLineGrid(&gridEnabled, &gridColor);
+	WPStr(dst, cRZString("linegridenabled"), gridEnabled == 1 ? cRZString("yes") : cRZString("no"));
+	GetColorTable()->GetRGB(gridColor, &red, &green, &blue);
+	WP3(dst, cRZString("linegridcolor"), red, green, blue);
+
+	win->GetColumnGrid(&gridEnabled, &gridColor);
+	WPStr(dst, cRZString("columngridenabled"), gridEnabled == 1 ? cRZString("yes") : cRZString("no"));
+	GetColorTable()->GetRGB(gridColor, &red, &green, &blue);
+	WP3(dst, cRZString("columngridcolor"), red, green, blue);
+
+	win->GetHighlightColors(&foreground, &background);
+	GetColorTable()->GetRGB(foreground, &red, &green, &blue);
+	WP3(dst, cRZString("highlightcolorforeground"), red, green, blue);
+	GetColorTable()->GetRGB(background, &red, &green, &blue);
+	WP3(dst, cRZString("highlightcolorbackground"), red, green, blue);
+
+	cRZString backDirText;
+	win->GetBackDirText(&backDirText);
+	WPQuoted(dst, cRZString("backdirtext"), backDirText);
+	WPInt(dst, cRZString("drivelistsize"), win->GetDriveListSize());
+	GetColorTable()->GetRGB(win->GetBackgroundColor(), &red, &green, &blue);
+	WP3(dst, cRZString("backgroundcolor"), red, green, blue);
+	WPStr(dst, cRZString("backgroundtransparent"), win->IsBackgroundTransparent() == 1 ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("outline"), win->HasOutline() == 1 ? cRZString("yes") : cRZString("no"));
+
+	int group, instance;
+	if (GetPair(win->GetProps(), &group, &instance, 0))
+		WPHex2(dst, cRZString("backgroundimage"), group, instance);
+
+	// (image 0 is the background, image n + 1 belongs to filter n)
+	cRZString pattern;
+	for (int index = 0; win->GetFilter(index, &pattern, &unreadValue, &filterValue, 0); ++index)
+	{
+		group = instance = 0;
+		GetPair(win->GetProps(), &group, &instance, index + 1);
+		cRZString filter;
+		RZStringSprintf(&filter, "%s:%d:{%08x,%08x}", pattern.c_str(), filterValue, group, instance);
+		WPQuoted(dst, cRZString("filter"), filter);
+	}
+}
+#pragma code_seg()
+
+struct cGridCell   // what the grid stores per cell, column and row (names inferred)
+{
+	uint32_t group;
+	uint32_t instance;   // (the size of a column or row)
+	uint32_t flags;      // (0x40000: the cell shows a text, 0x1000: it has a style)
+	cRZString text;
+	uint32_t nameId;
+	int style[5];
+};
+
+// cRZSparseMatrix<T> (name from the Mac version): a map from row to a row record, each holding a map from column to a cell record
+template <class T> class cRZSparseMatrix
+{
+public:
+	struct Cell { int column; T value; int Column() const { return column; } };
+	struct Row { int row; std::map<int, Cell> cells; };
+	typedef std::map<int, Row> RowMap;
+	typedef std::map<int, Cell> CellMap;
+	struct Iterator
+	{
+		cRZSparseMatrix *matrix;
+		typename RowMap::iterator row;
+		typename CellMap::iterator cell;
+		Iterator() {}
+		Iterator(cRZSparseMatrix *m, typename RowMap::iterator r, typename CellMap::iterator c) : matrix(m), row(r), cell(c) {}
+		int RowIndex() const { return row->second.row; }
+		Iterator &operator++();                      // 0x009A903E
+		bool operator==(const Iterator &o) const;    // 0x0095BC74
+	};
+	Iterator begin();   // 0x009A935D
+	Iterator end() { return Iterator(this, rows.end(), typename CellMap::iterator()); }
+
+	RowMap rows;
+};
+typedef cRZSparseMatrix<cGridCell> cGridMatrix;
+
+class cGridMatrixHolder
+{
+public:
+	virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0;
+	virtual void Release() = 0;   // +0x08
+	cGridMatrix *matrix;          // +0x04
+};
+
+// the windows' stored lists hang off these parameter objects
+class cGridParameter
+{
+public:
+	virtual void vfn_0x00() = 0;   // +0x0
+	virtual void vfn_0x04() = 0;   // +0x4
+	virtual void Release() = 0;   // +0x8
+	virtual uint32_t GetKind() = 0;   // +0xC
+	virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1C() = 0; virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2C() = 0; virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3C() = 0; virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4C() = 0; virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5C() = 0; virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0; virtual void vfn_0x6C() = 0; virtual void vfn_0x70() = 0; virtual void vfn_0x74() = 0; virtual void vfn_0x78() = 0; virtual void vfn_0x7C() = 0; virtual void vfn_0x80() = 0; virtual void vfn_0x84() = 0; virtual void vfn_0x88() = 0; virtual void vfn_0x8C() = 0; virtual void vfn_0x90() = 0; virtual void vfn_0x94() = 0; virtual void vfn_0x98() = 0; virtual void vfn_0x9C() = 0; virtual void vfn_0xA0() = 0; virtual void vfn_0xA4() = 0; virtual void vfn_0xA8() = 0; virtual void vfn_0xAC() = 0; virtual void vfn_0xB0() = 0; virtual void vfn_0xB4() = 0; virtual void vfn_0xB8() = 0; virtual void vfn_0xBC() = 0; virtual void vfn_0xC0() = 0; virtual void vfn_0xC4() = 0; virtual void vfn_0xC8() = 0; virtual void vfn_0xCC() = 0; virtual void vfn_0xD0() = 0; virtual void vfn_0xD4() = 0; virtual void vfn_0xD8() = 0; virtual void vfn_0xDC() = 0; virtual void vfn_0xE0() = 0; virtual void vfn_0xE4() = 0; virtual void vfn_0xE8() = 0; virtual void vfn_0xEC() = 0;
+	virtual bool GetHolder(int which, cGridMatrixHolder **out) = 0;   // +0xF0
+};
+class cGridProps
+{
+public:
+	virtual void vfn_0x00() = 0;   // +0x0
+	virtual void vfn_0x04() = 0;   // +0x4
+	virtual void Release() = 0;   // +0x8
+	virtual void vfn_0x0C() = 0; virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1C() = 0; virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2C() = 0; virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3C() = 0; virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4C() = 0; virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5C() = 0; virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0; virtual void vfn_0x6C() = 0; virtual void vfn_0x70() = 0; virtual void vfn_0x74() = 0; virtual void vfn_0x78() = 0; virtual void vfn_0x7C() = 0; virtual void vfn_0x80() = 0; virtual void vfn_0x84() = 0; virtual void vfn_0x88() = 0; virtual void vfn_0x8C() = 0; virtual void vfn_0x90() = 0; virtual void vfn_0x94() = 0; virtual void vfn_0x98() = 0; virtual void vfn_0x9C() = 0; virtual void vfn_0xA0() = 0; virtual void vfn_0xA4() = 0; virtual void vfn_0xA8() = 0; virtual void vfn_0xAC() = 0; virtual void vfn_0xB0() = 0; virtual void vfn_0xB4() = 0; virtual void vfn_0xB8() = 0; virtual void vfn_0xBC() = 0; virtual void vfn_0xC0() = 0; virtual void vfn_0xC4() = 0; virtual void vfn_0xC8() = 0; virtual void vfn_0xCC() = 0; virtual void vfn_0xD0() = 0; virtual void vfn_0xD4() = 0; virtual void vfn_0xD8() = 0; virtual void vfn_0xDC() = 0; virtual void vfn_0xE0() = 0; virtual void vfn_0xE4() = 0; virtual void vfn_0xE8() = 0; virtual void vfn_0xEC() = 0; virtual void vfn_0xF0() = 0; virtual void vfn_0xF4() = 0; virtual void vfn_0xF8() = 0; virtual void vfn_0xFC() = 0; virtual void vfn_0x100() = 0; virtual void vfn_0x104() = 0; virtual void vfn_0x108() = 0; virtual void vfn_0x10C() = 0; virtual void vfn_0x110() = 0; virtual void vfn_0x114() = 0; virtual void vfn_0x118() = 0; virtual void vfn_0x11C() = 0; virtual void vfn_0x120() = 0; virtual void vfn_0x124() = 0; virtual void vfn_0x128() = 0; virtual void vfn_0x12C() = 0; virtual void vfn_0x130() = 0; virtual void vfn_0x134() = 0; virtual void vfn_0x138() = 0; virtual void vfn_0x13C() = 0; virtual void vfn_0x140() = 0; virtual void vfn_0x144() = 0; virtual void vfn_0x148() = 0; virtual void vfn_0x14C() = 0; virtual void vfn_0x150() = 0; virtual void vfn_0x154() = 0; virtual void vfn_0x158() = 0; virtual void vfn_0x15C() = 0; virtual void vfn_0x160() = 0; virtual void vfn_0x164() = 0; virtual void vfn_0x168() = 0; virtual void vfn_0x16C() = 0; virtual void vfn_0x170() = 0; virtual void vfn_0x174() = 0; virtual void vfn_0x178() = 0; virtual void vfn_0x17C() = 0; virtual void vfn_0x180() = 0; virtual void vfn_0x184() = 0; virtual void vfn_0x188() = 0; virtual void vfn_0x18C() = 0; virtual void vfn_0x190() = 0; virtual void vfn_0x194() = 0; virtual void vfn_0x198() = 0; virtual void vfn_0x19C() = 0; virtual void vfn_0x1A0() = 0; virtual void vfn_0x1A4() = 0; virtual void vfn_0x1A8() = 0; virtual void vfn_0x1AC() = 0; virtual void vfn_0x1B0() = 0; virtual void vfn_0x1B4() = 0; virtual void vfn_0x1B8() = 0; virtual void vfn_0x1BC() = 0; virtual void vfn_0x1C0() = 0;
+	virtual bool GetProp(uint32_t id, cGridParameter **out) = 0;   // +0x1C4
+};
+class cGridDumpWin
+{
+public:
+	virtual void vfn_0x00() = 0;   // +0x0
+	virtual void vfn_0x04() = 0;   // +0x4
+	virtual void Release() = 0;   // +0x8
+	virtual void vfn_0x0C() = 0; virtual void vfn_0x10() = 0;
+	virtual cGridProps *GetProps() = 0;   // +0x14
+	virtual void vfn_0x18() = 0; virtual void vfn_0x1C() = 0; virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2C() = 0; virtual void vfn_0x30() = 0;
+	virtual bool IsFlag(uint32_t mask) = 0;   // +0x34
+	virtual void vfn_0x38() = 0; virtual void vfn_0x3C() = 0; virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0;
+	virtual void GetFontColorId(uint32_t *id, int idx) = 0;   // +0x48
+	virtual void vfn_0x4C() = 0; virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0;
+	virtual bool GetTextWrap() = 0;   // +0x58
+	virtual void GetGutters(int *a, int *b, int *c, int *d) = 0;   // +0x5C
+	virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0; virtual void vfn_0x6C() = 0;
+	virtual uint32_t GetOutlineColorId() = 0;   // +0x70
+	virtual void vfn_0x74() = 0; virtual void vfn_0x78() = 0; virtual void vfn_0x7C() = 0; virtual void vfn_0x80() = 0; virtual void vfn_0x84() = 0; virtual void vfn_0x88() = 0; virtual void vfn_0x8C() = 0; virtual void vfn_0x90() = 0; virtual void vfn_0x94() = 0;
+	virtual void GetSelRule(int *rule, int *maxCount) = 0;   // +0x98
+	virtual void vfn_0x9C() = 0; virtual void vfn_0xA0() = 0; virtual void vfn_0xA4() = 0; virtual void vfn_0xA8() = 0; virtual void vfn_0xAC() = 0; virtual void vfn_0xB0() = 0; virtual void vfn_0xB4() = 0; virtual void vfn_0xB8() = 0; virtual void vfn_0xBC() = 0; virtual void vfn_0xC0() = 0; virtual void vfn_0xC4() = 0; virtual void vfn_0xC8() = 0; virtual void vfn_0xCC() = 0; virtual void vfn_0xD0() = 0; virtual void vfn_0xD4() = 0; virtual void vfn_0xD8() = 0; virtual void vfn_0xDC() = 0; virtual void vfn_0xE0() = 0; virtual void vfn_0xE4() = 0; virtual void vfn_0xE8() = 0;
+	virtual void GetGridColorIds(uint32_t *colId, uint32_t *rowId) = 0;   // +0xEC
+	virtual void vfn_0xF0() = 0; virtual void vfn_0xF4() = 0; virtual void vfn_0xF8() = 0;
+	virtual int GetTextAlign() = 0;   // +0xFC
+	virtual void vfn_0x100() = 0; virtual void vfn_0x104() = 0; virtual void vfn_0x108() = 0; virtual void vfn_0x10C() = 0;
+	virtual int GetDefColWidth() = 0;   // +0x110
+	virtual int GetDefRowHeight() = 0;   // +0x114
+	virtual void vfn_0x118() = 0; virtual void vfn_0x11C() = 0; virtual void vfn_0x120() = 0; virtual void vfn_0x124() = 0; virtual void vfn_0x128() = 0;
+	virtual void GetHdrSizes(int *col, int *row) = 0;   // +0x12C
+};
+class cButtonService
+{
+public:
+	virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0C() = 0; virtual void vfn_0x10() = 0;
+	virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1C() = 0; virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0;
+	virtual void vfn_0x28() = 0; virtual void vfn_0x2C() = 0; virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0;
+	virtual void vfn_0x3C() = 0; virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4C() = 0;
+	virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5C() = 0; virtual void vfn_0x60() = 0;
+	virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0; virtual void vfn_0x6C() = 0; virtual void vfn_0x70() = 0; virtual void vfn_0x74() = 0;
+	virtual void vfn_0x78() = 0; virtual void vfn_0x7C() = 0; virtual void vfn_0x80() = 0; virtual void vfn_0x84() = 0; virtual void vfn_0x88() = 0;
+	virtual void vfn_0x8C() = 0; virtual void vfn_0x90() = 0;
+	virtual cIGZString *GetNamed(uint32_t id) = 0;   // +0x94
+};
+cButtonService *GetButtonService();   // 0x00913C72
+
+// static: the dispatcher below is its only caller
+// (dumps a grid window: its texts, colours, sizes and flags, then the stored cells, columns and rows)
+#pragma code_seg(".text$009647FB")
+static __declspec(noinline) void DumpGrid(cGridDumpWin *win, cTextBuf *dst)
+{
+	cRZString fontName;
+	if (GetText((cDumpProps *)win->GetProps(), 0, &fontName))
+		WPStr(dst, cRZString("font"), fontName);
+	{
+		uint32_t color;
+		int red, green, blue;
+		win->GetFontColorId(&color, 0);
+		GetColorTable()->GetRGB(color, &red, &green, &blue);
+		WP3(dst, cRZString("fontcolor"), red, green, blue);
+	}
+	WPInt(dst, cRZString("textalign"), win->GetTextAlign());
+	WPInt(dst, cRZString("textwrapping"), win->GetTextWrap() != 0);
+	int left, top, right, bottom;
+	win->GetGutters(&left, &top, &right, &bottom);
+	WPInt4(dst, cRZString("gutters"), left, top, right, bottom);
+	int selectionRule, maxSelectionCount;
+	win->GetSelRule(&selectionRule, &maxSelectionCount);
+	WPInt(dst, cRZString("selrule"), selectionRule);
+	WPInt(dst, cRZString("maxselcount"), maxSelectionCount);
+	{
+		uint32_t color = win->GetOutlineColorId();
+		int red, green, blue;
+		GetColorTable()->GetRGB(color, &red, &green, &blue);
+		WP3(dst, cRZString("olinecolor"), red, green, blue);
+	}
+	WPInt(dst, cRZString("dcolwidth"), win->GetDefColWidth());
+	WPInt(dst, cRZString("drowheight"), win->GetDefRowHeight());
+	win->IsFlag(8);
+	win->IsFlag(0x10);
+	int columnHeaderSize = 0, rowHeaderSize = 0;
+	win->GetHdrSizes(&columnHeaderSize, &rowHeaderSize);
+	WPInt(dst, cRZString("colhdrsz"), columnHeaderSize);
+	WPInt(dst, cRZString("rowhdrsz"), rowHeaderSize);
+
+	WPStr(dst, cRZString("fnone"), win->IsFlag(0) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fedit"), win->IsFlag(1) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fhscroll"), win->IsFlag(2) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fvscroll"), win->IsFlag(4) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fcolheading"), win->IsFlag(8) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("frowheading"), win->IsFlag(0x10) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fcolgrid"), win->IsFlag(0x20) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("frowgrid"), win->IsFlag(0x40) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("finsmode"), win->IsFlag(0x80) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fopqbkgnd"), win->IsFlag(0x100) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fdoutline"), win->IsFlag(0x200) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fdgridoutline"), win->IsFlag(0x400) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fcellwrap"), win->IsFlag(0x800) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fallownosel"), win->IsFlag(0x1000) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("ffixcolcnt"), win->IsFlag(0x2000) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("ffixrowcnt"), win->IsFlag(0x4000) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fdpastlastcol"), win->IsFlag(0x8000) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fdpastlastrow"), win->IsFlag(0x10000) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fcelloverlap"), win->IsFlag(0x20000) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fdrpdnmenu"), win->IsFlag(0x40000) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fhlcelldata"), win->IsFlag(0x80000) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fdefault"), win->IsFlag(0x19BFF) ? cRZString("yes") : cRZString("no"));
+	WPStr(dst, cRZString("fall"), win->IsFlag(-1) ? cRZString("yes") : cRZString("no"));
+
+	{
+		uint32_t columnGridColor, rowGridColor;
+		int red, green, blue;
+		win->GetGridColorIds(&columnGridColor, &rowGridColor);
+		GetColorTable()->GetRGB(columnGridColor, &red, &green, &blue);
+		WP3(dst, cRZString("colgridclr"), red, green, blue);
+		GetColorTable()->GetRGB(rowGridColor, &red, &green, &blue);
+		WP3(dst, cRZString("rowgridclr"), red, green, blue);
+	}
+
+	cGridParameter *parameter = 0;
+	if (win->GetProps()->GetProp(0x287A7136, &parameter))
+	{
+		if (parameter->GetKind() & 0x10)
+		{
+			cGridMatrixHolder *holder = 0;
+			if (parameter->GetHolder(1, &holder))
+			{
+				cGridMatrix *matrix = holder->matrix;
+				cGridMatrix::Iterator it = matrix->begin();
+				cGridMatrix::Iterator end = matrix->end();
+				while (!(it == end))
+				{
+					cGridMatrix::CellMap::iterator cell = it.cell;
+					cRZString content;
+					if (!(cell->second.value.flags & 0x40000))
+						RZStringSprintf(&content, "%08x,%08x", cell->second.value.group, cell->second.value.instance);
+					else
+						RZStringSprintf(&content, "%s", cell->second.value.text.c_str());
+					cIGZString *name = GetButtonService()->GetNamed(cell->second.value.nameId);
+					cRZString noName;
+					if (!name)
+					{
+						{
+							cRZString defaultName("NONAME");
+							noName = defaultName;
+						}
+						name = &noName;
+					}
+					cRZString line;
+					if (cell->second.value.flags & 0x1000)
+						RZStringSprintf(&line, "%d,%d,%08x,%s,%s,%08x,%08x,%08x,%08x,%08x", cell->second.Column(), it.RowIndex(), cell->second.value.flags, content.c_str(), name->ToChar(), cell->second.value.style[0], cell->second.value.style[1], cell->second.value.style[2], cell->second.value.style[3], cell->second.value.style[4]);
+					else
+						RZStringSprintf(&line, "%d,%d,%08x,%s", cell->second.Column(), it.RowIndex(), cell->second.value.flags, content.c_str());
+					WPQuoted(dst, cRZString("wingridcell"), line);
+					++it;
+				}
+				holder->Release();
+			}
+		}
+		parameter->Release();
+		parameter = 0;
+	}
+	if (win->GetProps()->GetProp(0xC88CCB6D, &parameter))
+	{
+		if (parameter->GetKind() & 0x10)
+		{
+			cGridMatrixHolder *holder = 0;
+			if (parameter->GetHolder(1, &holder))
+			{
+				cGridMatrix *matrix = holder->matrix;
+				cGridMatrix::Iterator it = matrix->begin();
+				cGridMatrix::Iterator end = matrix->end();
+				while (!(it == end))
+				{
+					cGridMatrix::CellMap::iterator cell = it.cell;
+					cRZString content;
+					cRZString line;
+					RZStringSprintf(&line, "%d,%d,%d ", cell->second.Column(), cell->second.value.instance, cell->second.value.flags);
+					WPQuoted(dst, cRZString("wingridcol"), line);
+					++it;
+				}
+				holder->Release();
+			}
+		}
+		parameter->Release();
+		parameter = 0;
+	}
+	if (win->GetProps()->GetProp(0xC88CCB6E, &parameter))
+	{
+		if (parameter->GetKind() & 0x10)
+		{
+			cGridMatrixHolder *holder = 0;
+			if (parameter->GetHolder(1, &holder))
+			{
+				cGridMatrix *matrix = holder->matrix;
+				cGridMatrix::Iterator it = matrix->begin();
+				cGridMatrix::Iterator end = matrix->end();
+				while (!(it == end))
+				{
+					cGridMatrix::CellMap::iterator cell = it.cell;
+					cRZString content;
+					cRZString line;
+					RZStringSprintf(&line, "%d,%d,%d ", it.RowIndex(), cell->second.value.instance, cell->second.value.flags);
+					WPQuoted(dst, cRZString("wingridrow"), line);
+					++it;
+				}
+				holder->Release();
+			}
+		}
+		parameter->Release();
+		parameter = 0;
+	}
+}
+#pragma code_seg()
+
+// (dumps one window: its class line, the common properties and those of its own interface)
+#pragma code_seg(".text$00965F73")
+static __declspec(noinline) bool DumpWindow(cWinObj *obj, cTextBuf *dst)
+{
+	dst->text.append(cRZString("<LEGACY "));
+	uint32_t iid = LookupClass(obj, dst);
+	DumpWinBase((cBaseWin *)obj, dst);
+	switch (iid)
+	{
+	DISPATCH(0xC12CEA13, cDumpWin *, DumpImage(p, dst))
+	DISPATCH(0xC2AFA76F, cDumpWin *, DumpBevel(p, dst))
+	DISPATCH(0xDAA6B9BE, cGridDumpWin *, DumpGrid(p, dst))
+	DISPATCH(0xE303E5AE, cBorderWin *, DumpBorder(p, dst))
+	DISPATCH(0xA1336CC0, cTabWin *, DumpTab(p, dst))
+	DISPATCH(0x5386D516, void *, Dump960D07(p, dst))
+	DISPATCH(0x612CE0C3, cNumWin *, DumpNumber(dst, p))
+	DISPATCH(0x61325A2D, cScrollWin *, DumpScroll(p, dst))
+	DISPATCH(0xA13351B8, cListWin *, DumpList(p, dst))
+	DISPATCH(0x4132242B, cComboWin *, DumpCombo(p, dst))
+	DISPATCH(0x231A1C57, cEditWin *, DumpEdit(p, dst))
+	DISPATCH(0x3AA52E64, cFileWindow *, DumpFile(p, dst))
+	DISPATCH(0x3AE8BAD2, cTreeWin *, DumpTree(p, dst))
+	DISPATCH(0x412CE496, cListBoxWin *, DumpListBox(p, dst))
+	DISPATCH(0x21335C59, cTextInWin *, DumpTextIn(p, dst))
+	DISPATCH(0x8810, cBtnWin *, DumpButton(p, dst))
+	DISPATCH(0x032F0B3C, cAnimWin *, DumpAnim(p, dst))
+	DISPATCH(0x212CDC1F, cDumpTextWin *, DumpText(p, dst))
+	DISPATCH(0x21325207, cSliderWin *, DumpSlider(p, dst))
+	}
+	dst->text.append(cRZString(">\n"));
+	return true;
+}
+#pragma code_seg()
+
+struct cDumpHost { virtual void s0() = 0; virtual void s1() = 0; virtual void s2() = 0; virtual cWinObj *GetWindow() = 0; bool CreateDump(cRZString **out); };
+#pragma code_seg(".text$0096638D")
+bool cDumpHost::CreateDump(cRZString **out)
+{
+	cWinObj *win = GetWindow();
+	if (win)
+	{
+		cRZString *s = new cRZString;
+		s->AddRef();
+		if (DumpWindow(win, (cTextBuf *)s))
+		{
+			*out = s;
+			return true;
+		}
+		s->Release();
+	}
+	return false;
+}
+#pragma code_seg()

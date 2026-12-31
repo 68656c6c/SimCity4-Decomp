@@ -8,6 +8,7 @@ S ??_7cHtmlItemLine@@6B@ .rdata$00ACE20C
 S ??_7cHtmlItem0E@@6B@ .rdata$00ACE238
 S ??_7cHtmlItem10@@6B@ .rdata$00ACE264
 S ??_7cHTMLAnchor@@6B@ .rdata$00ACE290
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?IsLeaf@cHTMLElement@@UAE_NXZ
 R ?Slot8@cHTMLElement@@UAEXPAUcHTMLDrawContext@@@Z
 R ?Slot9@cHTMLElement@@UAEXPAUcHTMLDrawContext@@@Z

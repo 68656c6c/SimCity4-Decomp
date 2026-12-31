@@ -3,6 +3,8 @@ S ?erase@?$deque@PAUQP7E50@@V?$allocator@PAUQP7E50@@@_STL@@@_STL@@QAE?AU?$_Deque
 K ?erase@?$deque@PAUQP7E50@@V?$allocator@PAUQP7E50@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@PAUQP7E50@@U?$_Nonconst_traits@PAUQP7E50@@@_STL@@@2@U32@0@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_destroy_nodes@?$_Deque_base@PAUQP7E50@@V?$allocator@PAUQP7E50@@@_STL@@@_STL@@IAEXPAPAPAUQP7E50@@0@Z
 R ??H?$_Deque_iterator@PAUQP7E50@@U?$_Nonconst_traits@PAUQP7E50@@@_STL@@@_STL@@QBE?AU01@H@Z
 R ??G?$_Deque_iterator@PAUQP7E50@@U?$_Nonconst_traits@PAUQP7E50@@@_STL@@@_STL@@QBE?AU01@H@Z

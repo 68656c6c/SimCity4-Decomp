@@ -3,8 +3,9 @@ S ?resize@?$hashtable@U?$pair@$$CBIH@_STL@@IUIdHash@@U?$_Select1st@U?$pair@$$CBI
 K ?resize@?$hashtable@U?$pair@$$CBIH@_STL@@IUIdHash@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$equal_to@I@2@V?$PoolAllocator@U?$pair@$$CBIH@_STL@@@@@_STL@@QAEXI@Z
 R ?deallocate@?$PoolAllocator@PAX@@QAEXPAPAXI@Z
 R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ?deallocate@?$_STLP_alloc_proxy@PAPAXPAXV?$PoolAllocator@U?$pair@$$CBIH@_STL@@@@@_STL@@QAEXPAPAXI@Z
 R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
 R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
 R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
-R ??0?$vector@PAXV?$PoolAllocator@PAX@@@_STL@@QAE@IABQAXABV?$PoolAllocator@PAX@@@Z
+R ??0?$vector@PAXV?$PoolAllocator@U?$pair@$$CBIH@_STL@@@@@_STL@@QAE@IABQAXABV?$PoolAllocator@U?$pair@$$CBIH@_STL@@@@@Z
 R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB

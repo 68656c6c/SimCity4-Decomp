@@ -2,7 +2,9 @@
 S __real@3e490fdb .rdata$00AA8708
 S __real@3f266666 .rdata$00AA870C
 L __real@3f266666
+R ?__stl_new@_STL@@YAPAXI@Z
 R ??0cGZPersistResourceKey@@QAE@XZ
+R ?push_back@?$list@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@QAEXABQAVcISC4NetworkOccupant@@@Z
 R __real@40800000
 R __real@c0800000
 R __real@3f000000

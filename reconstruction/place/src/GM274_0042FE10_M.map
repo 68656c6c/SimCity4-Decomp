@@ -2,4 +2,6 @@
 S ?erase@?$vector@US274_0042FE10@@V?$allocator@US274_0042FE10@@@_STL@@@_STL@@QAEPAUS274_0042FE10@@PAU3@0@Z .text$0042FE10
 K ?erase@?$vector@US274_0042FE10@@V?$allocator@US274_0042FE10@@@_STL@@@_STL@@QAEPAUS274_0042FE10@@PAU3@0@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$__copy@PAUS274_0042FE10@@PAU1@H@_STL@@YAPAUS274_0042FE10@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z

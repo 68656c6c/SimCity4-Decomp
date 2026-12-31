@@ -6,6 +6,7 @@ R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
 R ??$fill_n@PAGIG@_STL@@YAPAGPAGIABG@Z
 R ??$__copy_backward_ptrs@PAGPAG@_STL@@YAPAGPAG00ABU__true_type@0@@Z
 R ??$__copy_ptrs@PAGPAG@_STL@@YAPAGPAG00ABU__true_type@0@@Z
+R ??$fill@PAGG@_STL@@YAXPAG0ABG@Z
 R ??$__uninitialized_fill_n@PAGIG@_STL@@YAPAGPAGIABGABU__true_type@0@@Z
 R ??$uninitialized_fill_n@PAGIG@_STL@@YAPAGPAGIABG@Z
 R ??$__copy_aux@PAGPAG@_STL@@YAPAGPAG00ABU__true_type@0@@Z

@@ -2,3 +2,9 @@
 S ?tab1@?1??ParseTable@cHTMLDocument@@QAE_NPAVcHtmlSink@@@Z@4QBHB .rdata$00ACD4BC
 S ?tab2@?1??ParseTable@cHTMLDocument@@QAE_NPAVcHtmlSink@@@Z@4QBHB .rdata$00ACD4D4
 S ?tab3@?1??ParseTable@cHTMLDocument@@QAE_NPAVcHtmlSink@@@Z@4QBHB .rdata$00ACD4EC
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ

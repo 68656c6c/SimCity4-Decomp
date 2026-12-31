@@ -1,6 +1,14 @@
 # COMDATs of src/game/cSC4ViewInputControlQuery/SUB12102000_004CA130_M.cpp placed at their original addresses (tools/check.py)
 S ?ShowThingText@@YA_NHH_NPAUcISC4Thing@@@Z .text$004CA130
 K ?ShowThingText@@YA_NHH_NPAUcISC4Thing@@@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ??0cGZPersistResourceKey@@QAE@XZ
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??1cRZString@@UAE@XZ
 R ??_7cRZString@@6B@
 R ??_GcRZString@@UAEPAXI@Z
+R ??1cSLString@@UAE@XZ

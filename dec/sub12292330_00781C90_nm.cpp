@@ -1,9 +1,6 @@
 #include <string>
 #include <vector>
 #include <list>
-// codegen-only: bodiless trait, plain form tested (memmove). The game's string range constructor (0x00408420, expanded here)
-// copies char by char, not with memmove as this STLport configuration does.
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 typedef unsigned int uint32_t;
 
 #include "cRZString.h"

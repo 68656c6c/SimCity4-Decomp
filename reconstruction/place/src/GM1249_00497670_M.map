@@ -2,6 +2,8 @@
 S ??_7gm1249_C00497670@@6Bgm1249_00497670_I2@@@ .rdata$00A8EED4
 S ??_7gm1249_C00497670@@6Bgm1249_00497670_I1@@@ .rdata$00A8EEEC
 S ??_7gm1249_C00497670@@6Bgm1249_00497670_I0@@@ .rdata$00A8EF00
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_7gm1249_00497670_I1@@6B@
 R ??_7gm1249_00497670_I2@@6B@
 R ?_M_erase@?$_Rb_tree@HU?$pair@$$CBHH@_STL@@U?$_Select1st@U?$pair@$$CBHH@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHH@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBHH@_STL@@@2@@Z

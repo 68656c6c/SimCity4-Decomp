@@ -3,6 +3,8 @@ S ??_7cGZDBWriteRecordPackedFile@@6BcRZIStreamBase@@@ .rdata$00AD8528
 S ??_7cGZDBWriteRecordPackedFile@@6BcRZOStreamBase@@@ .rdata$00AD8588
 S ??_7cGZDBWriteRecordPackedFile@@6BcGZPersistDBRecordBase@@@ .rdata$00AD85E8
 S ??_7cGZDBWriteRecordPackedFile@@6BcIGZPersistDBSerialRecord@@@ .rdata$00AD8628
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??1tGZDBWriteBuffer@@QAE@XZ
 R ?QueryInterface@cGZPersistDBSerialRecordBase@@W3AE_NIPAPAX@Z
 R ?AddRef@cGZPersistDBSerialRecordBase@@W3AEIXZ
 R ?Release@cGZPersistDBSerialRecordBase@@W3AEIXZ

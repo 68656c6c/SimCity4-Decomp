@@ -2,4 +2,6 @@
 S ?_M_insert_overflow@?$vector@UG315R@@V?$allocator@UG315R@@@_STL@@@_STL@@IAEXPAUG315R@@ABU3@ABU__false_type@2@I_N@Z .text$007D0EB0
 K ?_M_insert_overflow@?$vector@UG315R@@V?$allocator@UG315R@@@_STL@@@_STL@@IAEXPAUG315R@@ABU3@ABU__false_type@2@I_N@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$__uninitialized_copy@PAUG315R@@PAU1@@_STL@@YAPAUG315R@@PAU1@00ABU__false_type@0@@Z

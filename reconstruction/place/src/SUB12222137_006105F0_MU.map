@@ -9,9 +9,9 @@ R __real@00000000
 R ??0?$cHeldRef_006105F0@VcISC4OccupantManager_006105F0@@@@QAE@PAVcISC4OccupantManager_006105F0@@@Z
 R ??0?$cHeldRef_006105F0@VcSC4NetworkORFilter_006105F0@@@@QAE@PAVcSC4NetworkORFilter_006105F0@@@Z
 R ??$find@PAPAVcISC4NetworkTool_006105F0@@PAV1@@_STL@@YAPAPAVcISC4NetworkTool_006105F0@@PAPAV1@0ABQAV1@@Z
-R ??0?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@QAE@ABV01@@Z
 R ??1?$_List_base@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@QAE@XZ
 R ??0?$list@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcISC4NetworkOccupant@@@1@@Z
+R ??0?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@QAE@ABV01@@Z
 R ?push_back@?$list@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@QAEXABQAVcISC4NetworkOccupant@@@Z
 R ?push_back@?$vector@PAVcISC4NetworkTool_006105F0@@V?$allocator@PAVcISC4NetworkTool_006105F0@@@_STL@@@_STL@@QAEXABQAVcISC4NetworkTool_006105F0@@@Z
 R ?_M_insert_overflow@?$vector@UtCellPoint_006105F0@@V?$allocator@UtCellPoint_006105F0@@@_STL@@@_STL@@IAEXPAUtCellPoint_006105F0@@ABU3@ABU__false_type@2@I_N@Z

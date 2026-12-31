@@ -8,13 +8,6 @@
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
 
-namespace _STL
-{
-// codegen-only: bodiless trait as in the matched 0x0041E4B0, plain form tested (rel 0.289, the title_007731A0's copy is expanded in
-// place). The game's string range constructor (0x00408420) copies char by char, not with memmove as this configuration does.
-template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret(); };
-}
-
 // Markup of the ticker lines (0x00B4DD6C and following; the text is what the static constructors pass).
 extern const cRZString kInactiveFont_00b4dd6c_007731A0;     // <FONT COLOR="#8e9499"
 extern const cRZString kNeutralFont_00b4dd94_007731A0;      // <FONT COLOR="#3f4967"

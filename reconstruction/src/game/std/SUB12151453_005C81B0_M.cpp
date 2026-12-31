@@ -1,5 +1,4 @@
 #include <string>
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include <set>
 struct cRZString_005C81B0 : public std::string {
   virtual ~cRZString_005C81B0() {}

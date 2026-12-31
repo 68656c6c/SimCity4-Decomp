@@ -3,4 +3,5 @@ S ??$__uninitialized_copy@PAV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@
 K ??$__uninitialized_copy@PAV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@PAV12@@_STL@@YAPAV?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@0@PAV10@00ABU__false_type@0@@Z
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
+R ??$__uninitialized_copy@PBUcS3DVector3@@PAU1@@_STL@@YAPAUcS3DVector3@@PBU1@0PAU1@ABU__false_type@0@@Z
 R ??0?$vector@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@QAE@ABV01@@Z

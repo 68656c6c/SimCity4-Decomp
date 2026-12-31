@@ -1,2 +1,4 @@
 # COMDATs of src/game/std/SUB12161921_00728220_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??4?$vector@URc_00728220_00728220@@V?$allocator@URc_00728220_00728220@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z

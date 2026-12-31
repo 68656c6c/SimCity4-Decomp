@@ -4,6 +4,7 @@ L __real@3dcccccd
 S __real@46fffe00 .rdata$00AB274C
 R __real@4b400000
 R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@V?$cGZAllocatorServiceSTLAllocator@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@@@@_STL@@QAEXXZ
+R ??1?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@V?$cGZAllocatorServiceSTLAllocator@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@@@@_STL@@QAE@XZ
 R __real@4f800000
 R __real@3f800000
 R __real@00000000

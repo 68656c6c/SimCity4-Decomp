@@ -6,5 +6,7 @@ S ?erase@?$deque@PAVcISC4BuildingOccupant_006C7C50@@V?$allocator@PAVcISC4Buildin
 K ?erase@?$deque@PAVcISC4BuildingOccupant_006C7C50@@V?$allocator@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@PAVcISC4BuildingOccupant_006C7C50@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@2@U32@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??H?$_Deque_iterator@PAVcISC4BuildingOccupant_006C7C50@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@_STL@@QBE?AU01@H@Z
 R ??$copy_backward@U?$_Deque_iterator@PAVcISC4BuildingOccupant_006C7C50@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@_STL@@U12@@_STL@@YA?AU?$_Deque_iterator@PAVcISC4BuildingOccupant_006C7C50@@U?$_Nonconst_traits@PAVcISC4BuildingOccupant_006C7C50@@@_STL@@@0@U10@00@Z

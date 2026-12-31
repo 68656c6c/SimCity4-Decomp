@@ -4,4 +4,6 @@ S ??1?$deque@UG251E_00433550@@V?$allocator@UG251E_00433550@@@_STL@@@_STL@@QAE@XZ
 K ??1?$deque@UG251E_00433550@@V?$allocator@UG251E_00433550@@@_STL@@@_STL@@QAE@XZ
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_destroy_nodes@?$_Deque_base@UG251E_00433550@@V?$allocator@UG251E_00433550@@@_STL@@@_STL@@IAEXPAPAUG251E_00433550@@0@Z

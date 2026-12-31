@@ -4,8 +4,6 @@
 #include "cIGZWin.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
-// The game's STLport copies char* ranges with a __copy byte loop, not memmove.
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cSLString.h"

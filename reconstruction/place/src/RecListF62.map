@@ -12,5 +12,8 @@ S ?_M_create_node@?$list@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@IAEPAU?$_L
 K ?_M_create_node@?$list@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@IAEPAU?$_List_node@URecF62@@@2@ABURecF62@@@Z
 S ?insert@?$list@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@QAE?AU?$_List_iterator@URecF62@@U?$_Nonconst_traits@URecF62@@@_STL@@@2@U32@ABURecF62@@@Z .text$009561F5
 K ?insert@?$list@URecF62@@V?$allocator@URecF62@@@_STL@@@_STL@@QAE?AU?$_List_iterator@URecF62@@U?$_Nonconst_traits@URecF62@@@_STL@@@2@U32@ABURecF62@@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Transfer@?$_List_global@_N@_STL@@SAXPAU_List_node_base@2@00@Z
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ??_I@YGXPAXIHP6EX0@Z@Z

@@ -1,7 +1,9 @@
 # COMDATs of src/game/anonymous_namespace/SUB12022227_00596810_MU.cpp placed at their original addresses (tools/check.py)
 S ??_C@_0BL@JOMJNPDF@Can?8t?5nest?5resource?5blocks?$AA@ .rdata$00A9FD24
-R ??_C@_0BK@CCNLFCGP@Wrong?5number?5of?5arguments?$AA@
+R ??_R0?AVcIGZExceptionBase@@@8
 R __CT??_R0?AVcIGZExceptionBase@@@8??0cIGZExceptionBase@@QAE@ABV0@@Z4
+R ??_R0?AVcParseError@nSCRes@@@8
 R __CT??_R0?AVcParseError@nSCRes@@@8??0cParseError@nSCRes@@QAE@ABV01@@Z28
 R __CTA2?AVcParseError@nSCRes@@
 R __TI2?AVcParseError@nSCRes@@
+R ??_C@_0BK@CCNLFCGP@Wrong?5number?5of?5arguments?$AA@

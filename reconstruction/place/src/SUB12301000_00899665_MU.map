@@ -9,8 +9,8 @@ R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
 R ??$__copy_ptrs@PAGPAG@_STL@@YAPAGPAG00ABU__true_type@0@@Z
 R ??$find@PBGH@_STL@@YAPBGPBG0ABH@Z
 R ??$__copy_aux@PAGPAG@_STL@@YAPAGPAG00ABU__true_type@0@@Z
-R ?_M_insert_overflow@?$vector@GV?$allocator@G@_STL@@@_STL@@IAEXPAGABGABU__true_type@2@I_N@Z
 R ??$__uninitialized_copy@PAGPAG@_STL@@YAPAGPAG00ABU__true_type@0@@Z
+R ?_M_insert_overflow@?$vector@GV?$allocator@G@_STL@@@_STL@@IAEXPAGABGABU__true_type@2@I_N@Z
 R ?push_back@?$vector@GV?$allocator@G@_STL@@@_STL@@QAEXABG@Z
 R ?insert@?$vector@GV?$allocator@G@_STL@@@_STL@@QAEPAGPAGABG@Z
 R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z

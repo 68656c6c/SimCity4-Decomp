@@ -1,5 +1,7 @@
 # COMDATs of src/game/cSC4TileEvaluator/SUB12220616_00623020_MU.cpp placed at their original addresses (tools/check.py)
 S ??_C@_0O@FNCDNDBD@?$CDTransmogrify?$AA@ .rdata$00AA834C
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
 R ??0?$vector@UTileCondition_00623020@@V?$allocator@UTileCondition_00623020@@@_STL@@@_STL@@QAE@ABV01@@Z
 R ??0?$vector@UTileResult_00623020@@V?$allocator@UTileResult_00623020@@@_STL@@@_STL@@QAE@ABV01@@Z

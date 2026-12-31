@@ -17,13 +17,19 @@ S ?AddRef@cHitChannel@@WBE@AEIXZ .text$0093FA09
 S ?Release@cHitChannel@@WBE@AEIXZ .text$0093FA11
 S ??_GcHitChannel@@UAEPAXI@Z .text$0093FDF6
 S ??_7cI09D002D2@@6B@ .rdata$00AC2BDC
+S ??_7cI306077D2@@6B@ .rdata$00AC2D78
+S ??_7cIPropertyStore@@6B@ .rdata$00AD2BC8
+S ??_7cIAA11A64F@@6B@ .rdata$00AD2BEC
 S __real@47c35000 .rdata$00AD3F18
+L __real@47c35000
 S ??_7cHitChannel@@6BcI09D002D2@@@ .rdata$00AD3F1C
 S ??_7cHitChannel@@6BcIAA11A64F@@@ .rdata$00AD3F30
 S ??_7cHitChannel@@6BcIPropertyStore@@@ .rdata$00AD3F40
 S ??_7cHitChannel@@6BcI5B34F0AF@@@ .rdata$00AD3F64
 S ??_7cHitChannel@@6BcI306077D2@@@ .rdata$00AD3F78
 S ??_7cHitChannel@@6BcI206077D2@@@ .rdata$00AD3FC0
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_7cSndValue@@6B@
 R ??_GcSndValue@@UAEPAXI@Z
 R ??0cIGZUnknown@@QAE@XZ
@@ -36,10 +42,7 @@ R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
 R ??4?$cRZAutoRefCount@VcIGZUnknown@@@@QAEAAV0@PAVcIGZUnknown@@@Z
 R ??0?$cRZAutoRefCount@VcIPropMap@@@@QAE@PAVcIPropMap@@@Z
 R ??_7cI206077D2@@6B@
-R ??_7cI306077D2@@6B@
 R ??_7cI5B34F0AF@@6B@
-R ??_7cIPropertyStore@@6B@
-R ??_7cIAA11A64F@@6B@
 R __real@00000000
 R ??_7?$tSndValue@I$0OLGBOEPH@@@6B@
 R ?CopyFrom@?$tSndValue@I$0OLGBOEPH@@@UAE_NPBVcSndValue@@@Z
@@ -62,5 +65,5 @@ R ??_G?$tSndValue@M$0KLMHIHAI@@@UAEPAXI@Z
 R ?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEXPAX@Z
 R ?CloneInto@?$tSndValue@M$0KLMHIHAI@@@UBEXPAX@Z
 R ??0?$_List_base@V?$cRZAutoRefCount@VcIPropMap@@@@V?$allocator@V?$cRZAutoRefCount@VcIPropMap@@@@@_STL@@@_STL@@QAE@ABV?$allocator@V?$cRZAutoRefCount@VcIPropMap@@@@@1@@Z
-R ?push_back@?$list@V?$cRZAutoRefCount@VcIPropMap@@@@V?$allocator@V?$cRZAutoRefCount@VcIPropMap@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIPropMap@@@@@Z
 R ??1?$_List_base@V?$cRZAutoRefCount@VcIPropMap@@@@V?$allocator@V?$cRZAutoRefCount@VcIPropMap@@@@@_STL@@@_STL@@QAE@XZ
+R ?push_back@?$list@V?$cRZAutoRefCount@VcIPropMap@@@@V?$allocator@V?$cRZAutoRefCount@VcIPropMap@@@@@_STL@@@_STL@@QAEXABV?$cRZAutoRefCount@VcIPropMap@@@@@Z

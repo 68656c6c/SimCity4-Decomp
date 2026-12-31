@@ -2,3 +2,5 @@
 S ??$__uninitialized_fill_n@PAUS265D_00506200@@IU1@@_STL@@YAPAUS265D_00506200@@PAU1@IABU1@ABU__false_type@0@@Z .text$00506200
 K ??$__uninitialized_fill_n@PAUS265D_00506200@@IU1@@_STL@@YAPAUS265D_00506200@@PAU1@IABU1@ABU__false_type@0@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

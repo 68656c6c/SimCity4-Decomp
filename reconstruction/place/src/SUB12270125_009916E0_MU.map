@@ -4,6 +4,8 @@ S ??_7cIGZBufferClient_009916E0@@6B@ .rdata$00ADB29C
 S ??_7cGZBufferSimGLCache_009916E0@@6BcRZRefCount@@@ .rdata$00ADB2B4
 S ??_7cGZBufferSimGLCache_009916E0@@6BcIGZBufferClient_009916E0@@@ .rdata$00ADB2C8
 S ??_7cGZBufferSimGLCache_009916E0@@6BcIGZBufferGLCache_009916E0@@@ .rdata$00ADB2E0
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ?_M_initialize_map@?$_Deque_base@UsEl_009916E0@@V?$allocator@UsEl_009916E0@@@_STL@@@_STL@@IAEXI@Z

@@ -1,1 +1,4 @@
 # COMDATs of src/game/cSC4ModelMaker/SUB12301735_00495B00_MU.cpp placed at their original addresses (tools/check.py)
+R ?allocate@?$cGZAllocatorServiceSTLAllocator@U?$_List_node@PAVcISC4Occupant@@@_STL@@@@QAEPAU?$_List_node@PAVcISC4Occupant@@@_STL@@IPBX@Z
+R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
+R ??1?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAE@XZ

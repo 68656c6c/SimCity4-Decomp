@@ -2,10 +2,17 @@
 S ?erase@?$vector@UcElemAT4@@V?$allocator@UcElemAT4@@@_STL@@@_STL@@QAEPAUcElemAT4@@PAU3@0@Z .text$009BBA10
 K ?erase@?$vector@UcElemAT4@@V?$allocator@UcElemAT4@@@_STL@@@_STL@@QAEPAUcElemAT4@@PAU3@0@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ??1?$allocator@D@_STL@@QAE@XZ
 R ??$__copy_ptrs@PAUcElemAT4@@PAU1@@_STL@@YAPAUcElemAT4@@PAU1@00ABU__false_type@0@@Z
 R ??$__copy_ptrs@PAUcElemBT4@@PAU1@@_STL@@YAPAUcElemBT4@@PAU1@00ABU__false_type@0@@Z
 R ??$__copy_ptrs@PAUcElemCT4@@PAU1@@_STL@@YAPAUcElemCT4@@PAU1@00ABU__false_type@0@@Z
 R ??$__copy_ptrs@PAUcElemDT4@@PAU1@@_STL@@YAPAUcElemDT4@@PAU1@00ABU__false_type@0@@Z
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??1cRZString@@UAE@XZ
 R ??_7cRZString@@6B@
 R ??_GcRZString@@UAEPAXI@Z

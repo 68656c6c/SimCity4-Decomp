@@ -4,6 +4,7 @@ S ??_7cSC4LotRetainingWallModel_005E17C0@@6BcIS3DModelInstance_005E17C0@@@ .rdat
 S ??_7cSC4LotRetainingWallModel_005E17C0@@6BcS3DModelInstanceBasic_005E17C0@@@ .rdata$00AA2EF4
 S ??_7cSC4LotRetainingWallModel_005E17C0@@6B@ .rdata$00AA2EF8
 S ??_8cSC4LotRetainingWallModel_005E17C0@@7B@ .rdata$00AA2F08
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_7cIS3DModelInstance_005E17C0@@6B@
 R ?vfn_0x00_005E17C0@cSC4LotRetainingWallModel_005E17C0@@W3AEXXZ
 R ?QueryInterface@cSC4LotRetainingWallModel_005E17C0@@$4PPPPPPPM@A@AEHHH@Z

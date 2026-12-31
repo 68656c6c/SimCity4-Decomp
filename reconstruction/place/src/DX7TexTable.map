@@ -5,6 +5,8 @@ K ?_M_insert_overflow@?$vector@UsSlotMap@@V?$allocator@UsSlotMap@@@_STL@@@_STL@@
 S ?_M_fill_insert@?$vector@UsTexEntry@@V?$allocator@UsTexEntry@@@_STL@@@_STL@@QAEXPAUsTexEntry@@IABU3@@Z .text$008DEF60
 S ?_M_fill_insert@?$vector@UsSlotMap@@V?$allocator@UsSlotMap@@@_STL@@@_STL@@QAEXPAUsSlotMap@@IABU3@@Z .text$008DF0B0
 K ?_M_fill_insert@?$vector@UsSlotMap@@V?$allocator@UsSlotMap@@@_STL@@@_STL@@QAEXPAUsSlotMap@@IABU3@@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ??$__uninitialized_copy@PAUsTexEntry@@PAU1@@_STL@@YAPAUsTexEntry@@PAU1@00ABU__false_type@0@@Z
 R ??$__uninitialized_copy@PAUsSlotMap@@PAU1@@_STL@@YAPAUsSlotMap@@PAU1@00ABU__false_type@0@@Z

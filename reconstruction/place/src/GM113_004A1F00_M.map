@@ -1,6 +1,8 @@
 # COMDATs of src/game/_unsorted/GM113_004A1F00_M.cpp placed at their original addresses (tools/check.py)
 S ??_7cOccupantListProperty@@6B@ .rdata$00A8F9CC
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ??$__find@PAPAVcISC4Occupant@@PAV1@@_STL@@YAPAPAVcISC4Occupant@@PAPAV1@0ABQAV1@ABUrandom_access_iterator_tag@0@@Z

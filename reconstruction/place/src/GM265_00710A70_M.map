@@ -3,3 +3,5 @@ S ??0?$vector@US265A_00710A70@@V?$allocator@US265A_00710A70@@@_STL@@@_STL@@QAE@I
 K ??0?$vector@US265A_00710A70@@V?$allocator@US265A_00710A70@@@_STL@@@_STL@@QAE@IABUS265A_00710A70@@ABV?$allocator@US265A_00710A70@@@1@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

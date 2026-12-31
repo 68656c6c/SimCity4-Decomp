@@ -3,9 +3,18 @@ S ?QueryInterface@cGZWinCombo@@WNI@AE_NIPAPAX@Z .text$009CF875
 S ??_7cIGZWinCombo@@6B@ .rdata$00AE28C8
 S ??_7cGZWinCombo@@6BcGZWin@@@ .rdata$00AE2970
 S ??_7cGZWinCombo@@6BcIGZWinCombo@@@ .rdata$00AE2BE8
-N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
+R ??0?$_STLP_alloc_proxy@PAU?$_List_node@VcRZString@@@_STL@@U12@V?$allocator@U?$_List_node@VcRZString@@@_STL@@@2@@_STL@@QAE@ABV?$allocator@U?$_List_node@VcRZString@@@_STL@@@1@PAU?$_List_node@VcRZString@@@1@@Z
+R ?clear@?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAEXXZ
+R ??0?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@@Z
+R ??1?$_List_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ
+R ??1?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ
 R ?AddRef@cGZWinCombo@@WNI@AEIXZ
 R ?Release@cGZWinCombo@@WNI@AEIXZ
 R ??_GcGZWinCombo@@UAEPAXI@Z
+N ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z ?SetCaption@cGZWin@@UAEAAVcIGZString@@ABV2@@Z$D
+N ?SetFillColor@cGZWin@@UAEXI@Z ?SetFillColor@cGZWin@@UAEXI@Z$F
+N ?QueryInterface@cGZWinCombo@@UAE_NIPAPAX@Z ?QueryInterface@cGZWinCombo@@UAE_NIPAPAX@Z$F

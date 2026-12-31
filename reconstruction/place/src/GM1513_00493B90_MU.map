@@ -1,2 +1,4 @@
 # COMDATs of src/game/cSC4ModelMaker/GM1513_00493B90_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?push_back@?$vector@UDeferredOccupantOperation_3B90_00493B90@@V?$allocator@UDeferredOccupantOperation_3B90_00493B90@@@_STL@@@_STL@@QAEXABUDeferredOccupantOperation_3B90_00493B90@@@Z

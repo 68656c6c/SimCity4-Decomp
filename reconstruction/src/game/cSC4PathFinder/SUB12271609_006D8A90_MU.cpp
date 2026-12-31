@@ -3,6 +3,7 @@
 // Returns false when there is no way to start.
 #include <algorithm>
 #include <list>
+#include "cRZString.h"   // trial form (#102) without evidence: decides a tie in cl for 006D8A90
 typedef unsigned char uint8_t;
 typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;

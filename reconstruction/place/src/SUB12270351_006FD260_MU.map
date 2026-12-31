@@ -1,4 +1,6 @@
 # COMDATs of src/game/cSC4ResidentialSimulator/SUB12270351_006FD260_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?GetOccupantEfficiencyRatings_006FD260@cSC4ResidentialSimulator_006FD260@@QAEXPAVcISC4Occupant_006FD260@@PAVSC4Percentage_006FD260@@1_N2@Z
 R __real@3c23d70a
 R __real@42c80000

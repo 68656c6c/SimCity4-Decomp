@@ -11,11 +11,18 @@ S ??_7Effects_0059EEC0@@6BEfxObj67_0059EEC0@@@ .rdata$00AA04E0
 S ??_8Effects_0059EEC0@@7BEfxC_0059EEC0@@@ .rdata$00AA04E8
 S ??_8Effects_0059EEC0@@7BEfxB_0059EEC0@@@ .rdata$00AA04F4
 S ??_8Effects_0059EEC0@@7BEfxObj67_0059EEC0@@@ .rdata$00AA04FC
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
 R ??_7EfxA_0059EEC0@@6B@
+R ??1?$allocator@D@_STL@@QAE@XZ
 R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
 R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
 R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
 R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ?a0_0059EEC0@Effects_0059EEC0@@$4PPPPPPPM@A@AEXXZ
 R ?b0_0059EEC0@Effects_0059EEC0@@$4PPPPPPPM@A@AEXXZ
 R ?c0_0059EEC0@Effects_0059EEC0@@$4PPPPPPPM@A@AEXXZ

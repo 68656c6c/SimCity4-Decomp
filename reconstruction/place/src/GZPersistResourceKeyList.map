@@ -11,15 +11,17 @@ S ??$copy@U?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPer
 S ?erase@?$deque@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@_STL@@@_STL@@QAE?AU?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@2@U32@@Z .text$00974D63
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_subtract@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QBEHABU12@@Z
 R ?_M_advance@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXH@Z
 R ??$_Construct@UcGZPersistResourceKey@@U1@@_STL@@YAXPAUcGZPersistResourceKey@@ABU1@@Z
 R ?_M_increment@?$_Deque_iterator_base@UcGZPersistResourceKey@@@_STL@@QAEXXZ
 R ?_M_pop_back_aux@?$deque@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@_STL@@@_STL@@IAEXXZ
 R ?_M_pop_front_aux@?$deque@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@_STL@@@_STL@@IAEXXZ
+R ??$__find@U?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@_STL@@UcGZPersistResourceKey@@@_STL@@YA?AU?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@0@U10@0ABUcGZPersistResourceKey@@ABUrandom_access_iterator_tag@0@@Z
 R ?pop_back@?$deque@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@_STL@@@_STL@@QAEXXZ
 R ?pop_front@?$deque@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@_STL@@@_STL@@QAEXXZ
-R ??$__find@U?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@_STL@@UcGZPersistResourceKey@@@_STL@@YA?AU?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@0@U10@0ABUcGZPersistResourceKey@@ABUrandom_access_iterator_tag@0@@Z
 R ?clear@?$deque@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@_STL@@@_STL@@QAEXXZ
 R ??$find@U?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@_STL@@UcGZPersistResourceKey@@@_STL@@YA?AU?$_Deque_iterator@UcGZPersistResourceKey@@U?$_Nonconst_traits@UcGZPersistResourceKey@@@_STL@@@0@U10@0ABUcGZPersistResourceKey@@@Z
 R ?_M_push_back_aux_v@?$deque@UcGZPersistResourceKey@@V?$allocator@UcGZPersistResourceKey@@@_STL@@@_STL@@IAEXABUcGZPersistResourceKey@@@Z

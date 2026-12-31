@@ -2,7 +2,6 @@
 #include <string>
 #include "cRZString.h"
 #include "cISC4App.h"
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 // 004DF0A0
 extern cISC4App* DAT_00b43c94_004F2B70;
 struct tSoundEntry_004F2B70 {

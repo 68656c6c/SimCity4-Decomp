@@ -82,12 +82,12 @@ Flags line (first line of a dec/source file):
 | `// flags: vc6 [opts]` | Visual C++ 6.0, `tools/dec_template_vc6.bat` (default `/O2 /MT /Zl`) | `src/vc6/<Class>/` |
 | `// flags: vc6pp [opts]` | Visual C++ 6.0 with the Processor Pack back end (`c2.dll` build 9044), `tools/dec_template_vc6pp.bat` (default `/O2 /MT /Zl` without `/Gy`); `__int64` instead of `long long` | `src/vc6pp/<Class>/` |
 
-`flags.rsp` defines `_STLP_NO_FORCE_INSTANTIATE`, so game sources and dec.sh
-both compile with it.
+STLport is set up in three project headers in `reconstruction/include/stl/`
+(`docs/stl-setup.md`); no source or draft carries set-up lines of its own.
 
 Other binary facts: STLport 4.6.x (`_STL` namespace, `_STLP_USE_NEWALLOC` ->
-`RZSTLAlloc`/`RZSTLFree` 0x90CF54/0x90CF63); the shipped version is a LATER
-4.6.x than the project's 4.6.0 headers (§10 STL); global `operator new`
+`RZSTLAlloc`/`RZSTLFree` 0x90CF54/0x90CF63); 4.6.0 with a few
+members of a later 4.6.x (§10 STL), set up as in `docs/stl-setup.md`; global `operator new`
 0x5E55E0, `delete` 0x5E5620; Lua 5.0 exact; LEAD MPEG at 0x407000 (hand MMX
 asm); `[0xA80514]`-style calls are imports (`__declspec(dllimport)`,
 `__stdcall`).
@@ -561,13 +561,13 @@ More levers: `work/BRIEF_fw.md` (framework), `work/burn/RULES_1126.md`,
   as a whole file built `/Od` (`// flags: od`), which allocates slots
   differently.
 
-### STL (later 4.6.x than the project's 4.6.0 headers)
+### STL (set-up: `docs/stl-setup.md`; a few members are from a later 4.6.x)
 - Differs in `insert_unique` (begin-case passes `__x`, `_M_insert(x,y,v)`),
   `list::clear`, `_M_clone_node` inlining, sized/fill ctors. Write those
   members by hand through a derived struct (`#define private public` +
   `#define protected public` before `<map>`/`<set>`), explicitly instantiate,
-  `// @place` hints. A custom allocator needs its own `rebind`; one-arg
-  `allocate` declared `__declspec(noinline)`.
+  `// @place` hints. A custom allocator needs its own `rebind`; the headers
+  supply `__stl_alloc_rebind` for it.
 - Element type matters only by size/copy semantics. Template members emit
   where the template is DEFINED (not your code_seg), so hints place them.
 - Two copies of one template (game /O2 copy vs framework /O1 copy): give the

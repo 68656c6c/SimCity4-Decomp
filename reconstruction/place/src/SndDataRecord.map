@@ -1,7 +1,23 @@
 # COMDATs of src/o1/cFreshScore/SndDataRecord.cpp placed at their original addresses (tools/check.py)
 S ??_GcFreshScore@@UAEPAXI@Z .text$0094601D
-S ??_7cRZString@@6B@ .rdata$00A80810
 S ??_7cFreshScore@@6B@ .rdata$00AD4818
+S ??_7cRZString@@6B@ .rdata$00A80810
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
 R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ??_7cIGZString@@6B@
+R ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@PAD@Z
+R ??0?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@ABV?$allocator@D@1@@Z
+R ??1?$_List_base@UcBDDA72DDPos@@V?$allocator@UcBDDA72DDPos@@@_STL@@@_STL@@QAE@XZ
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
+R ??0cRZString@@QAE@XZ
 R ??1cRZString@@UAE@XZ
 R ??_GcRZString@@UAEPAXI@Z
+R ??1cFreshCell@@QAE@XZ
+N ?FromChar@cRZString@@UAEXPBD@Z ?FromChar@cRZString@@UAEXPBD@Z$F

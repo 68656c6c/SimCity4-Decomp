@@ -3,12 +3,6 @@
 // codegen-only: plain form tested. The root interface has no vtable stores in this object.
 #define GZ_UNKNOWN_NOVTABLE
 #include <string>
-namespace _STL
-{
-// codegen-only: plain form tested (memmove in the title copy and in substr). The
-// game's string range constructor (0x00408420) copies char by char, not with memmove as this STLport configuration does.
-template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } };
-}
 #include "gzcom.h"
 
 // codegen-only: a copy of cIGZString.h with novtable added, because the original constructors store only

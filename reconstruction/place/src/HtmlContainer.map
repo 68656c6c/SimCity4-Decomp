@@ -4,6 +4,8 @@ S ?Slot2@cHTMLContainerElement@@UAE_NXZ .text$00949ADE
 S ??_7cHTMLElement@@6B@ .rdata$00ACD504
 S ??_7cHTMLContainerElement@@6B@ .rdata$00ACD5E8
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?Slot1@cHTMLElement@@UAEXPAV1@@Z
 R ?Slot2@cHTMLElement@@UAE_NXZ
 R ?Slot3@cHTMLElement@@UAEXPAUcHTMLDrawContext@@@Z

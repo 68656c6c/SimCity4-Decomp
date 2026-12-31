@@ -21,4 +21,6 @@ S ??_7cGDriver@nSGLDX7@@6BcIGZGLightingExtension@nSGLGL@@@ .rdata$00AC47AC
 S ??_7cGDriver@nSGLDX7@@6BcIGZGSnapshotExtension@nSGLGL@@@ .rdata$00AC47DC
 S ??_7cGDriver@nSGLDX7@@6BcIGZGBufferRegionExtension@1@@ .rdata$00AC47EC
 S ??_7cGDriver@nSGLDX7@@6BcRZRefCount@@@ .rdata$00AC4820
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ
+R ??_7cIGZUnknown@@6B@

@@ -91,6 +91,16 @@
  */
 #define   _STLP_USE_NEWALLOC   1  /* SimCity 4: allocator<T> uses __stl_new directly */
 
+/* SimCity 4 (issue #102): STLport 4.5.3 configured every Microsoft compiler like this (config/stl_msvc.h). Containers reach their
+   allocator through _STLP_alloc_proxy::allocate and __stl_alloc_rebind; the original has out-of-line copies of that one-argument
+   allocate (0x00933516, 0x009DB998). */
+#define _STLP_NO_MEMBER_TEMPLATE_CLASSES 1
+/* The bodies of the library's globals (tree rebalancing, hash primes) are compiled in every source, as flags.rsp has it for
+   the game code; library code (src/o1) needs it too: 00894ADF, 00971991, 0097B670. */
+#ifndef _STLP_NO_FORCE_INSTANTIATE
+# define _STLP_NO_FORCE_INSTANTIATE 1
+#endif
+
 /* 
  * Uncomment _STLP_USE_MALLOC to force allocator<T> to use plain "malloc" 
  * instead of STLport optimized node allocator engine.

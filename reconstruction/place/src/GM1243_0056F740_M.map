@@ -2,3 +2,5 @@
 S ??$__destroy_aux@PAUT_0056F740@@@_STL@@YAXPAUT_0056F740@@0ABU__false_type@0@@Z .text$0056F740
 K ??$__destroy_aux@PAUT_0056F740@@@_STL@@YAXPAUT_0056F740@@0ABU__false_type@0@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

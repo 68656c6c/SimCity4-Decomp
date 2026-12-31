@@ -1,2 +1,4 @@
 # COMDATs of src/game/_unsorted/SUB12041511_007A2150_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_fill_insert@?$vector@UIW_007A2150@@V?$allocator@UIW_007A2150@@@_STL@@@_STL@@QAEXPAUIW_007A2150@@IABU3@@Z

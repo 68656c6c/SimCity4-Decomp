@@ -1,6 +1,7 @@
 # COMDATs of src/game/cSC4TrafficSimulator/SUB12220154_0071D020_MU.cpp placed at their original addresses (tools/check.py)
 S ?slice@?1??WorkOnReRouteTrips@cSC4TrafficSimulator_0071D020@@QAE_NPAUTimeArg_0071D020@@@Z@4UTimeSlice_0071D020@@A .bss$00B4B354
 S ?$S1@?1??WorkOnReRouteTrips@cSC4TrafficSimulator_0071D020@@QAE_NPAUTimeArg_0071D020@@@Z@4IA .bss$00B4B35C
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??1Budget_0071D020@@QAE@XZ
 R ?OutOfTime_0071D020@Budget_0071D020@@QAE_NXZ
 R ?MillisecondsLeft@Budget_0071D020@@QAEHXZ

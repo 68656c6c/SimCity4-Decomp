@@ -2,6 +2,7 @@
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
+R ??0?$cRZAutoRefCount@VcIGZBuffer@@@@QAE@PAVcIGZBuffer@@@Z
 R ??4?$cRZAutoRefCount@VcIGZBuffer@@@@QAEAAV0@PAVcIGZBuffer@@@Z
 R ?AsPPVoid@?$cRZAutoRefCount@VcIGZBuffer@@@@QAEPAPAXXZ
 R ??$fill_n@PAKIK@_STL@@YAPAKPAKIABK@Z

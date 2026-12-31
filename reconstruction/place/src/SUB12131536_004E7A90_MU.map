@@ -2,6 +2,9 @@
 S ??_C@_0FB@FCLFJNOI@Error?5cSC4AudioAmbienceLayer?3?3_R@ .rdata$00A93520
 S ??_C@_0O@BILBECHA@Noname_0x?$CF08x?$AA@ .rdata$00A93574
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?erase@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEPAIPAI0@Z
+R ?clear@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXXZ
 R ?_M_insert_overflow@?$vector@UPt_004E7A90@@V?$allocator@UPt_004E7A90@@@_STL@@@_STL@@IAEXPAUPt_004E7A90@@ABU3@ABU__false_type@2@I_N@Z
 R __real@4f800000

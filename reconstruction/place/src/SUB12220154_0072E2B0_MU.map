@@ -1,2 +1,4 @@
 # COMDATs of src/game/cSC4ZoneDeveloper/SUB12220154_0072E2B0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ??0?$cRZAutoRefCount@VcISC4Lot@@@@QAE@PAVcISC4Lot@@@Z
 R ?GetNext@cBorderCellIterator_0072E2B0@@QAE_NPAH0@Z

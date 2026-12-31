@@ -1,6 +1,9 @@
 # COMDATs of src/game/nSCRes/SUB12270346_0067A660_M.cpp placed at their original addresses (tools/check.py)
 S ??_C@_0CA@OJHGKFAH@Expecting?5at?5least?5?$CFd?5arguments?$AA@ .rdata$00AAEC30
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?size@?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QBEIXZ
 R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
 R ??$__find_if@PBDU?$_Eq_char_bound@V?$char_traits@D@_STL@@@_STL@@@_STL@@YAPBDPBD0U?$_Eq_char_bound@V?$char_traits@D@_STL@@@0@ABUrandom_access_iterator_tag@0@@Z
 R ?erase@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEPAIPAI0@Z

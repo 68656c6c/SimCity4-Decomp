@@ -1,94 +1,8 @@
 // ReadTerrainIniFile (0x0074DC30): reads the terrain tunables (texture tables, wind erosion, hydrology) from the terrain ini resource (names inferred).
-// STLport set-up: containers go through the allocator proxy, as in 0x00759A80 (inferred from the number of expanded string constructors, 15).
-#define _STLP_DONT_USE_NESTED_TCLASS_THROUGHT_TPARAM 1
 #include <math.h>
 #include <string>
 #include "cRZAutoRefCount.h"
-// codegen-only: the game's library copies char * ranges byte by byte (see its out-of-line range
-// constructor at 0x00408420) and only const char * ranges with memmove (0x00407FA0).
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
-typedef unsigned int uint32_t;
-// codegen-only: novtable on both interfaces, because the constructors store only the
-// cRZString vtable (no interface vtable store before it); plain form tested on each: 0.055.
-class __declspec(novtable) cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj) = 0;
-	virtual uint32_t AddRef() = 0;
-	virtual uint32_t Release() = 0;
-};
-
-class __declspec(novtable) cIGZString : public cIGZUnknown
-{
-public:
-	virtual void FromChar(const char *otherStr) = 0;
-	virtual void FromChar(const char *otherStr, uint32_t length) = 0;
-	virtual const char *ToChar() const = 0;
-	virtual const char *Data() const = 0;
-	virtual uint32_t Strlen() const = 0;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const = 0;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const = 0;
-	virtual cIGZString &operator=(const cIGZString &other) = 0;
-	virtual void Copy(const cIGZString &src) = 0;
-	virtual void Resize(uint32_t newLength) = 0;
-	virtual cIGZString &Append(const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Append(const cIGZString &src) = 0;
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen) = 0;
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src) = 0;
-	virtual cIGZString &Erase(uint32_t position, uint32_t length) = 0;
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const = 0;
-	virtual void Sprintf(const char *format, ...) = 0;
-};
-class cRZString : public cIGZString, public std::string
-{
-public:
-	cRZString() : refCount(0) {}
-	cRZString(const char *src) : std::string(src), refCount(0) {}
-	cRZString(const cRZString &src, uint32_t position = 0, uint32_t count = (uint32_t)-1) : std::string(src, position, count), refCount(0) {}
-	cRZString(const std::string &src) : std::string(src), refCount(0) {}
-	cRZString &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
-	virtual ~cRZString() {}
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void FromChar(const char *otherStr);
-	virtual void FromChar(const char *otherStr, uint32_t length);
-	virtual const char *ToChar() const;
-	virtual const char *Data() const;
-	virtual uint32_t Strlen() const;
-	virtual bool IsEqual(const cIGZString *other, bool caseSensitive) const;
-	virtual bool IsEqual(const cIGZString &other, bool caseSensitive) const;
-	virtual bool IsEqual(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual int CompareTo(const cIGZString &other, bool caseSensitive) const;
-	virtual int CompareTo(const char *other, uint32_t otherLen, bool caseSensitive) const;
-	virtual cIGZString &operator=(const cIGZString &other);
-	virtual void Copy(const cIGZString &src);
-	virtual void Resize(uint32_t newLength);
-	virtual cIGZString &Append(const char *src, uint32_t srcLen);
-	virtual cIGZString &Append(const cIGZString &src);
-	virtual cIGZString &Insert(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Insert(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Replace(uint32_t position, const char *src, uint32_t srcLen);
-	virtual cIGZString &Replace(uint32_t position, const cIGZString &src);
-	virtual cIGZString &Erase(uint32_t position, uint32_t length);
-	virtual uint32_t Find(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t Find(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const char *needle, uint32_t position, bool caseSensitive) const;
-	virtual uint32_t RFind(const cIGZString &needle, uint32_t position, bool caseSensitive) const;
-	virtual void Sprintf(const char *format, ...);
-protected:
-	uint32_t refCount;
-};
-
-
+#include "cRZString.h"
 class cIGZFile : public cIGZUnknown
 {
 };
@@ -149,7 +63,7 @@ extern float gMaxSedimentAlpha;   // 0x00B0D5CC
 extern uint8_t gSedimentRed;   // 0x00B0D5D0
 extern uint8_t gSedimentGreen;   // 0x00B0D5D1
 extern uint8_t gSedimentBlue;   // 0x00B0D5D2
-extern float gRadiansPerDegree;   // 0x00B0D694
+extern float gRadiansPerDegree_0074DC30;   // 0x00B0D694
 
 #pragma code_seg(".text$0074DC30")
 void ReadTerrainIniFile()
@@ -176,7 +90,7 @@ void ReadTerrainIniFile()
 	if (ini.GetString("WindErosion", "TalusAngle", value))
 	{
 		float degrees = (float)RZStringToUint(value.ToChar());
-		gTalusAngle = gRadiansPerDegree * degrees;
+		gTalusAngle = gRadiansPerDegree_0074DC30 * degrees;
 	}
 	gTalusHeight = (float)(tan(gTalusAngle) * 16.0f);
 	gTalusHeightDiagonal = (float)(sqrt(2.0) * gTalusHeight);
@@ -201,9 +115,9 @@ void ReadTerrainIniFile()
 	if (ini.GetString("Hydrology", "MaxErosionRate", value))
 		gMaxErosionRate = RZStringToFloat(value.c_str());
 	if (ini.GetString("Hydrology", "HydrErosionRateRampBegin", value))
-		gErosionRateRampBegin = (float)(tan(RZStringToFloat(value.c_str()) * gRadiansPerDegree) * 16.0f);
+		gErosionRateRampBegin = (float)(tan(RZStringToFloat(value.c_str()) * gRadiansPerDegree_0074DC30) * 16.0f);
 	if (ini.GetString("Hydrology", "HydrErosionRateRampEnd", value))
-		gErosionRateRampEnd = (float)(tan(RZStringToFloat(value.c_str()) * gRadiansPerDegree) * 16.0f);
+		gErosionRateRampEnd = (float)(tan(RZStringToFloat(value.c_str()) * gRadiansPerDegree_0074DC30) * 16.0f);
 	if (ini.GetString("Hydrology", "DepositRate", value))
 		gDepositRate = RZStringToFloat(value.c_str());
 	if (ini.GetString("Hydrology", "SedimentSpreadRateUnderSea", value))
@@ -226,4 +140,3 @@ void ReadTerrainIniFile()
 		gSedimentBlue = (uint8_t)RZStringToUint(value.ToChar());
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

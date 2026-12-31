@@ -2,6 +2,8 @@
 S ?_M_fill_insert@?$vector@UT@@V?$allocator@UT@@@_STL@@@_STL@@QAEXPAUT@@IABU3@@Z .text$00471620
 K ?_M_fill_insert@?$vector@UT@@V?$allocator@UT@@@_STL@@@_STL@@QAEXPAUT@@IABU3@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0T@@QAE@XZ
 R ??$fill@PAUT@@U1@@_STL@@YAXPAUT@@0ABU1@@Z
 R ??$__copy_backward@PAUT@@PAU1@H@_STL@@YAPAUT@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z

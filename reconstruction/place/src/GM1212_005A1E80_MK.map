@@ -5,9 +5,11 @@ S ??_C@_0BG@MOFEOLNO@No?5such?5texture?3?5?8?$CFs?8?$AA@ .rdata$00AA06B4
 S ??_C@_04LNDCPPFO@draw?$AA@ .rdata$00AA06F0
 S ??_C@_04JEBEBIIO@ring?$AA@ .rdata$00AA078C
 S ??_C@_05ELAABIKM@water?$AA@ .rdata$00AA0794
-N ?FUN_009f0543@@YAHH@Z ?FUN_009f0543@@YAHH@Z$F
-R ??_C@_06LGDBIFHB@repeat?$AA@
+R ??_R0?AVcIGZExceptionBase@@@8
 R __CT??_R0?AVcIGZExceptionBase@@@8??0cIGZExceptionBase@@QAE@ABV0@@Z4
+R ??_R0?AVcParseError@nSCRes@@@8
 R __CT??_R0?AVcParseError@nSCRes@@@8??0cParseError@nSCRes@@QAE@ABV01@@Z28
 R __CTA2?AVcParseError@nSCRes@@
 R __TI2?AVcParseError@nSCRes@@
+R ??_C@_06LGDBIFHB@repeat?$AA@
+N ?FUN_009f0543@@YAHH@Z ?FUN_009f0543@@YAHH@Z$F

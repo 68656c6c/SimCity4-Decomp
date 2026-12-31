@@ -9,4 +9,6 @@ S ??$_Construct@USchedulerEntry@@U1@@_STL@@YAXPAUSchedulerEntry@@ABU1@@Z .text$0
 S ??_7cIGZRunnable@@6B@ .rdata$00A92E94
 S ??_7cRZScheduler@@6BcIGZRunnable@@@ .rdata$00AD1F68
 S ??_7cRZScheduler@@6BcIGZScheduler@@@ .rdata$00AD1F6C
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_insert_overflow@?$vector@USchedulerEntry@@V?$allocator@USchedulerEntry@@@_STL@@@_STL@@IAEXPAUSchedulerEntry@@ABU3@ABU__false_type@2@I_N@Z

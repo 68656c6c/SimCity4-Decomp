@@ -1,4 +1,5 @@
 # COMDATs of src/game/cSC4NetworkToolUI/GM1338_00645E90_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_7M50_645E90_00645E90@@6B@
 R ??_7D_645E90_00645E90@@6BB3_645E90_00645E90@@@
 R ??_7D_645E90_00645E90@@6BB2_645E90_00645E90@@@

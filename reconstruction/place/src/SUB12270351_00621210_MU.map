@@ -1,3 +1,5 @@
 # COMDATs of src/game/_unsorted/SUB12270351_00621210_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_insert_overflow@?$vector@UsNetworkTile_00621210@@V?$allocator@UsNetworkTile_00621210@@@_STL@@@_STL@@IAEXPAUsNetworkTile_00621210@@ABU3@ABU__false_type@2@I_N@Z
 R ?_M_insert_overflow@?$vector@UsTileInstance_00621210@@V?$allocator@UsTileInstance_00621210@@@_STL@@@_STL@@IAEXPAUsTileInstance_00621210@@ABU3@ABU__false_type@2@I_N@Z

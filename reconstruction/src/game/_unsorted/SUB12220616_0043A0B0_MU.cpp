@@ -10,6 +10,7 @@
 #ifndef SC4_MODEL_RZSTRING_H
 #define SC4_MODEL_RZSTRING_H
 #include <string>
+#include "cRZAutoRefCount.h"   // trial form (#102) without evidence: decides a tie in cl for 0043A0B0
 #include "gzcom.h"
 #include "cRZRect.h"
 #include "cS3DVector3.h"

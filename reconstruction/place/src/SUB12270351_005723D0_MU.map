@@ -2,6 +2,8 @@
 S __real@3fa99999a0000000 .rdata$00A9DEF8
 S ?timeSinceBoat@?1??PopulateVisibleArea@cSC4WatercraftManager_005723D0@@QAEXM@Z@4MA .bss$00B22AC0
 S ?$S1@?1??PopulateVisibleArea@cSC4WatercraftManager_005723D0@@QAEXM@Z@4IA .bss$00B22AC4
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cGZPersistResourceKey@@QAE@XZ
 R ?GetEdgeCells@cSC4WatercraftManager_005723D0@@QAEXAAHAAV?$vector@UcCell_005723D0@@V?$allocator@UcCell_005723D0@@@_STL@@@_STL@@@Z
 R __real@3f000000

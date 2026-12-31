@@ -2,3 +2,5 @@
 S ??$__uninitialized_copy@PAUS265F_00641640@@PAU1@@_STL@@YAPAUS265F_00641640@@PAU1@00ABU__false_type@0@@Z .text$00641640
 K ??$__uninitialized_copy@PAUS265F_00641640@@PAU1@@_STL@@YAPAUS265F_00641640@@PAU1@00ABU__false_type@0@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

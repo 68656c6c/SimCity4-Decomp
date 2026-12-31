@@ -4,4 +4,6 @@ S ??_7cSC4GlyphTextureManager@@6BGTM_B20@@@ .rdata$00AA2A78
 S ??_7cSC4GlyphTextureManager@@6BRSS_4@@@ .rdata$00AA2A88
 S ??_7cSC4GlyphTextureManager@@6BRSS_0@@@ .rdata$00AA2AA0
 S ??_7cSC4GlyphTextureManager@@6BGTM_B0@@@ .rdata$00AA2AD4
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_7GTM_B20@@6B@

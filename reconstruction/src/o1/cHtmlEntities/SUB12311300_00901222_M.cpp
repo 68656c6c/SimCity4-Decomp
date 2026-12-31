@@ -11,15 +11,15 @@ class cHtmlEntities   // (name inferred)
 public:
 	cRZString Lookup(const cRZString &name);
 private:
-	char pad_0x00[8];                    // TODO(layout): members not used here
-	std::map<cRZString, int> mEntities;  // 0x08
+	char pad_0x00[8];                     // TODO(layout): members not used here
+	std::map<cRZString, long> mEntities;   // 0x08
 };
 
 #pragma code_seg(".text$00901222")
 // Returns the character of a named entity, a question mark for an unknown name. The table is filled on first use.
 cRZString cHtmlEntities::Lookup(const cRZString &name)
 {
-	typedef std::map<cRZString, int> tEntityMap;
+	typedef std::map<cRZString, long> tEntityMap;
 	if (mEntities.empty())
 	{
 		mEntities.insert(tEntityMap::value_type(cRZString("quot"), 0x22));
@@ -138,5 +138,3 @@ cRZString cHtmlEntities::Lookup(const cRZString &name)
 	return text;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00901222

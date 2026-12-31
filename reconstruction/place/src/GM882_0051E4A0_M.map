@@ -10,6 +10,12 @@ S ??_C@_0BF@PGPABACD@RotationalDragFactor?$AA@ .rdata$00A96728
 S ??_C@_0L@BBFNHMBN@DragFactor?$AA@ .rdata$00A96740
 S ??_C@_0BA@HHLAOIN@SpeedMultiplier?$AA@ .rdata$00A9674C
 S ??_C@_05PMCMDMKN@Power?$AA@ .rdata$00A9675C
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
+R ??1?$allocator@D@_STL@@QAE@XZ
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
+R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??1cRZString@@UAE@XZ
 R ??_7cRZString@@6B@
 R ??_GcRZString@@UAEPAXI@Z

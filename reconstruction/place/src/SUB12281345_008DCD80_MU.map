@@ -1,6 +1,8 @@
 # COMDATs of src/game/cWinDrv77/SUB12281345_008DCD80_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@c0000000
 R __real@3f800000
 R ??$fill_n@PAKIK@_STL@@YAPAKPAKIABK@Z

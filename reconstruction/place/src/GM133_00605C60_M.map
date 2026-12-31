@@ -1,2 +1,4 @@
 # COMDATs of src/game/cSC4NetworkConstructionCrew/GM133_00605C60_M.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@4f800000

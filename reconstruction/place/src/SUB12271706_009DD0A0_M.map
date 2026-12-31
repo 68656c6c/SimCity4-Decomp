@@ -1,13 +1,15 @@
 # COMDATs of src/eh/std/SUB12271706_009DD0A0_M.cpp placed at their original addresses (tools/check.py)
 S __ehhandler$?__stl_throw_out_of_range@_STL@@YAXPBD@Z .text$00A6F2F0
-S __CT??_R0?AV__Named_exception@_STL@@@8??0__Named_exception@_STL@@QAE@ABV01@@Z268 .rdata$00B03604
 S __CT??_R0?AVlogic_error@_STL@@@8??0logic_error@_STL@@QAE@ABV01@@Z268 .rdata$00B03620
 S __CT??_R0?AVout_of_range@_STL@@@8??0out_of_range@_STL@@QAE@ABV01@@Z268 .rdata$00B0363C
 S __CTA4?AVout_of_range@_STL@@ .rdata$00B03658
 S __TI4?AVout_of_range@_STL@@ .rdata$00B0366C
-S .xdata$x~5 .rdata$00B036F0
+S .xdata$x~6 .rdata$00B036F0
+S __CT??_R0?AV__Named_exception@_STL@@@8??0__Named_exception@_STL@@QAE@ABV01@@Z268 .rdata$00B03604
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_release_lock@_STLP_mutex_base@_STL@@QAEXXZ
 R ?_Atomic_swap@_STL@@YAJPCJJ@Z
+R ?_Destroy@_STL@@YAXPAD0@Z
 R ??_7logic_error@_STL@@6B@
 R ??_Glogic_error@_STL@@UAEPAXI@Z
 R ??0out_of_range@_STL@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@1@@Z
@@ -24,6 +26,8 @@ R ?_M_acquire_lock@_STLP_mutex_base@_STL@@QAEXXZ
 R ?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z
 R ?_S_free_list@?$__node_alloc@$00$0A@@_STL@@0RCRAV_Node_alloc_obj@2@C
 R ?deallocate@?$__node_alloc@$00$0A@@_STL@@SAXPAXI@Z
+R ?_M_deallocate_block@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAEXXZ
+R ??1?$_String_base@DV?$allocator@D@_STL@@@_STL@@QAE@XZ
 R ??1?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@XZ
 R ??1LibraryString@@QAE@XZ
 R ??_R0?AVexception@@@8

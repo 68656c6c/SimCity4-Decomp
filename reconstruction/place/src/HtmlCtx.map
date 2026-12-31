@@ -1,8 +1,11 @@
 # COMDATs of src/o1/cHtmlCtx/HtmlCtx.cpp placed at their original addresses (tools/check.py)
 S ?push_back@?$vector@UsYEntry@@V?$allocator@UsYEntry@@@_STL@@@_STL@@QAEXABUsYEntry@@@Z .text$008FE4DE
 S ?push_back@?$vector@UsLineEntry@@V?$allocator@UsLineEntry@@@_STL@@@_STL@@QAEXABUsLineEntry@@@Z .text$009214A4
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$_Construct@UsLineEntry@@U1@@_STL@@YAXPAUsLineEntry@@ABU1@@Z
 R ??$_Construct@UsYEntry@@U1@@_STL@@YAXPAUsYEntry@@ABU1@@Z
+R ?clear@?$_List_base@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAEXXZ
 R ?erase@?$list@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAE?AU?$_List_iterator@PAVcHtmlCell@@U?$_Nonconst_traits@PAVcHtmlCell@@@_STL@@@2@U32@@Z
 R ??0?$_List_base@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAE@ABV?$allocator@PAVcHtmlCell@@@1@@Z
 R ??1?$_List_base@PAVcHtmlCell@@V?$allocator@PAVcHtmlCell@@@_STL@@@_STL@@QAE@XZ

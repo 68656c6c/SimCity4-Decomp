@@ -4,6 +4,8 @@ S ??_7cSC4DisasterInstanceFire_0057AD90@@6BFireI2_0057AD90@@@ .rdata$00A9E580
 S ??_7cSC4DisasterInstanceFire_0057AD90@@6BFireI1_0057AD90@@@ .rdata$00A9E590
 S ??_7cSC4DisasterInstanceFire_0057AD90@@6BFireI0_0057AD90@@@ .rdata$00A9E5B0
 S ??_7cSC4DisasterInstanceFire_0057AD90@@6BcRZUnknown@@@ .rdata$00A9E5F4
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_7FireI1_0057AD90@@6B@
 R ??_7FireI2_0057AD90@@6B@
 R ?_M_erase@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$allocator@H@2@@_STL@@AAEXPAU?$_Rb_tree_node@H@2@@Z

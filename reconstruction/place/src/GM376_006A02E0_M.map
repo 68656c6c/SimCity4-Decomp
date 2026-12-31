@@ -3,6 +3,8 @@ S ?_M_insert_overflow@?$vector@UW376j_006A02E0@@V?$allocator@UW376j_006A02E0@@@_
 S ?_M_fill_insert@?$vector@UW376j_006A02E0@@V?$allocator@UW376j_006A02E0@@@_STL@@@_STL@@QAEXPAUW376j_006A02E0@@IABU3@@Z .text$006A02E0
 K ?_M_fill_insert@?$vector@UW376j_006A02E0@@V?$allocator@UW376j_006A02E0@@@_STL@@@_STL@@QAEXPAUW376j_006A02E0@@IABU3@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$__uninitialized_fill_n@PAUW376j_006A02E0@@IU1@@_STL@@YAPAUW376j_006A02E0@@PAU1@IABU1@ABU__false_type@0@@Z
 R ??$fill@PAUW376j_006A02E0@@U1@@_STL@@YAXPAUW376j_006A02E0@@0ABU1@@Z
 R ??$__copy_backward@PAUW376j_006A02E0@@PAU1@H@_STL@@YAPAUW376j_006A02E0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z

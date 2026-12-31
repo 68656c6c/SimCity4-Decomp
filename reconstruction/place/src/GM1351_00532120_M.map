@@ -3,4 +3,6 @@ S ??$insert@U?$_Deque_iterator@URouteData_00532120@@U?$_Const_traits@URouteData_
 K ??$insert@U?$_Deque_iterator@URouteData_00532120@@U?$_Const_traits@URouteData_00532120@@@_STL@@@_STL@@@?$deque@URouteData_00532120@@V?$allocator@URouteData_00532120@@@_STL@@@_STL@@QAEXU?$_Deque_iterator@URouteData_00532120@@U?$_Nonconst_traits@URouteData_00532120@@@_STL@@@1@U?$_Deque_iterator@URouteData_00532120@@U?$_Const_traits@URouteData_00532120@@@_STL@@@1@1@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$_M_insert_dispatch@U?$_Deque_iterator@URouteData_00532120@@U?$_Const_traits@URouteData_00532120@@@_STL@@@_STL@@@?$deque@URouteData_00532120@@V?$allocator@URouteData_00532120@@@_STL@@@_STL@@QAEXU?$_Deque_iterator@URouteData_00532120@@U?$_Nonconst_traits@URouteData_00532120@@@_STL@@@1@U?$_Deque_iterator@URouteData_00532120@@U?$_Const_traits@URouteData_00532120@@@_STL@@@1@1ABU__false_type@1@@Z

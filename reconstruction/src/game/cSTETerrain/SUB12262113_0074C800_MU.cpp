@@ -4,9 +4,6 @@
 #include <string>
 #include "cRZString.h"
 #include "cRZIniFile.h"
-// codegen-only: the game's library copies char * ranges byte by byte (see its out-of-line range
-// constructor at 0x00408420) and only const char * ranges with memmove (0x00407FA0).
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 
 
 uint32_t RZStringToUint_0074C800(const char *text);              // 0x0090FE93

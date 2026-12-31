@@ -1,7 +1,4 @@
 #include <string>
-#ifndef NOSPEC
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
-#endif
 #include <hash_map>
 #include <vector>
 #include <algorithm>

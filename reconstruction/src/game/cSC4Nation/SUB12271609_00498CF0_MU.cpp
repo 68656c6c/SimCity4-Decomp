@@ -8,8 +8,6 @@
 #include "cISC4FeatureManager.h"
 #include "cISC4Region.h"
 #include "cISC4RegionalCity.h"
-// The game's STLport copies char * ranges with a byte loop, not memmove (as in 00498270).
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 // reconstruction/include/cIGZString.h and cRZString.h, with the constructors that this function expands defined inline.
 // codegen-only: novtable on cIGZString, as in the matched 00498270.
 class __declspec(novtable) cIGZString

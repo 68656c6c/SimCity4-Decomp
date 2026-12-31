@@ -1,2 +1,3 @@
 # COMDATs of src/game/cSC4PoliceSimulator/SUB12040040_006E1AF0_MU.cpp placed at their original addresses (tools/check.py)
 R __real@4b400000
+N __real@4b400000 __real@4b400000$00AB2324

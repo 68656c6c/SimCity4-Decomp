@@ -1,4 +1,6 @@
 # COMDATs of src/o1/cGZWinF2/GZWinF2c.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?allocate@?$allocator@UcRecF2@@@_STL@@QAEPAUcRecF2@@IPBX@Z
 R ??$fill@PAUcRecF2@@U1@@_STL@@YAXPAUcRecF2@@0ABU1@@Z
 R ??$__copy@PAUcRecF2@@PAU1@H@_STL@@YAPAUcRecF2@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z

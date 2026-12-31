@@ -1,4 +1,6 @@
 # COMDATs of src/game/cSC4BudgetSimulator/SUB12270125_006937B0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@3c23d70a
 R ?erase@?$vector@UBudgetItem_006937B0@@V?$allocator@UBudgetItem_006937B0@@@_STL@@@_STL@@QAEPAUBudgetItem_006937B0@@PAU3@0@Z
 R ?resize@?$vector@UBudgetItem_006937B0@@V?$allocator@UBudgetItem_006937B0@@@_STL@@@_STL@@QAEXI@Z

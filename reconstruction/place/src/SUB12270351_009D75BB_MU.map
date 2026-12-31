@@ -1,3 +1,5 @@
 # COMDATs of src/o1/cQP/SUB12270351_009D75BB_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?remove@?$list@PAVcIGZWinFolder_009D75BB@@V?$allocator@PAVcIGZWinFolder_009D75BB@@@_STL@@@_STL@@QAEXABQAVcIGZWinFolder_009D75BB@@@Z
 R ?push_front@?$list@PAVcIGZWinFolder_009D75BB@@V?$allocator@PAVcIGZWinFolder_009D75BB@@@_STL@@@_STL@@QAEXABQAVcIGZWinFolder_009D75BB@@@Z

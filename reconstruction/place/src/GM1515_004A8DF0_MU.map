@@ -1,2 +1,4 @@
 # COMDATs of src/game/cSC4RegionalCity/GM1515_004A8DF0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?_M_insert_overflow@?$vector@UEnt_4A8_004A8DF0@@V?$allocator@UEnt_4A8_004A8DF0@@@_STL@@@_STL@@IAEXPAUEnt_4A8_004A8DF0@@ABU3@ABU__false_type@2@I_N@Z

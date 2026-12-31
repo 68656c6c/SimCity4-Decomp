@@ -1,2 +1,3 @@
 # COMDATs of src/game/cSC4DynamicParticleSystem/SUB12270125_00584740_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?erase@?$hashtable@U?$pair@$$CBKUtCellObstacles_00584740@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUtCellObstacles_00584740@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUtCellObstacles_00584740@@@_STL@@@2@@_STL@@QAEXABU?$_Ht_iterator@U?$pair@$$CBKUtCellObstacles_00584740@@@_STL@@U?$_Const_traits@U?$pair@$$CBKUtCellObstacles_00584740@@@_STL@@@2@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUtCellObstacles_00584740@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUtCellObstacles_00584740@@@_STL@@@2@@2@@Z

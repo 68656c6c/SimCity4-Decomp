@@ -119,4 +119,5 @@ S ?g_00B4D59C@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4D59C
 S ?g_00B4E224@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4E224
 S ?g_00B4E230@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B4E230
 S ?g_00B62524@@3V?$vector@HV?$allocator@H@_STL@@@_STL@@A .bss$00B62524
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ

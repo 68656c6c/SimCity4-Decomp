@@ -9,12 +9,6 @@
 #include "cIGZWin.h"
 #include "cIGZWinBtn.h"
 
-namespace _STL
-{
-// codegen-only: the game's string range constructor (0x00408420) copies char by char, not with memmove as this configuration does; plain form tested (rel 0.502)
-template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } };
-}
-
 class cISC4Ordinance_0077C660
 {
 public:

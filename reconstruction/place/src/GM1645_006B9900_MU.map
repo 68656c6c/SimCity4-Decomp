@@ -1,1 +1,3 @@
 # COMDATs of src/game/cSC4LandfillDeveloper/GM1645_006B9900_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

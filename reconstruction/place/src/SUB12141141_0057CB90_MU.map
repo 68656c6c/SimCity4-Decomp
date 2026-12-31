@@ -1,3 +1,5 @@
 # COMDATs of src/game/cSC4DisasterInstancePipeBurst/SUB12141141_0057CB90_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$vector@UP_CB90_0057CB90@@V?$allocator@UP_CB90_0057CB90@@@_STL@@@_STL@@QAE@ABV01@@Z
 R ?_M_insert_overflow@?$vector@UP_CB90_0057CB90@@V?$allocator@UP_CB90_0057CB90@@@_STL@@@_STL@@IAEXPAUP_CB90_0057CB90@@ABU3@ABU__false_type@2@I_N@Z

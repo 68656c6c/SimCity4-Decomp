@@ -1,8 +1,6 @@
 // flags: o1
 // cGZFontSys::FontAcquire (vtable 0x00AC5488 slot 11): finds the registered font that fits a list of face names best
 // and returns an instance of it. Names inferred.
-// codegen-only: STLport without its explicit instantiations, known only from the bytes (the stack slots depend on it)
-#define _STLP_NO_FORCE_INSTANTIATE
 #include <string>
 #include <vector>
 #include <list>
@@ -161,4 +159,3 @@ done:
 	return result;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

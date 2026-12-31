@@ -2,6 +2,8 @@
 S ??_7cSC4MySimWinProc_0076F160@@6BcRZUnknown@@@ .rdata$00AB50EC
 S ??_7cSC4MySimWinProc_0076F160@@6BcIGZMessageTarget2@@@ .rdata$00AB5104
 S ??_7cSC4MySimWinProc_0076F160@@6BcIGZWinProc_0076F160@@@ .rdata$00AB5114
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ??_I@YGXPAXIHP6EX0@Z@Z

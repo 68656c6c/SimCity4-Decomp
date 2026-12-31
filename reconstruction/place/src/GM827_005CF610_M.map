@@ -1,13 +1,16 @@
 # COMDATs of src/game/cSC4ConstructionOccupant/GM827_005CF610_M.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$fill@PAHH@_STL@@YAXPAH0ABH@Z
 R ?_M_create_node@?$list@HV?$allocator@H@_STL@@@_STL@@IAEPAU?$_List_node@H@2@ABH@Z
-R ?insert@?$list@HV?$allocator@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@ABH@Z
 R ??1?$vector@HV?$allocator@H@_STL@@@_STL@@QAE@XZ
-R ?push_back@?$list@HV?$allocator@H@_STL@@@_STL@@QAEXABH@Z
+R ?insert@?$list@HV?$allocator@H@_STL@@@_STL@@QAE?AU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@U32@ABH@Z
 R ?erase@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEPAHPAH0@Z
 R ?_M_insert_overflow@?$vector@HV?$allocator@H@_STL@@@_STL@@IAEXPAHABHABU__true_type@2@I_N@Z
+R ?push_back@?$list@PAVcISC4PropOccupant@@V?$allocator@PAVcISC4PropOccupant@@@_STL@@@_STL@@QAEXABQAVcISC4PropOccupant@@@Z
+R ?push_back@?$list@HV?$allocator@H@_STL@@@_STL@@QAEXABH@Z
 R ?_M_fill_insert@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEXPAHIABH@Z
 R ?resize@?$cGameVector@H@@QAEXIABH@Z
 R __real@00000000

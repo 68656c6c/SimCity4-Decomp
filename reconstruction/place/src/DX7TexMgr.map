@@ -7,11 +7,14 @@ S ?erase@?$vector@UsTexSlot@nSGLDX7@@V?$allocator@UsTexSlot@nSGLDX7@@@_STL@@@_ST
 S ??_GcTexMgr@nSGLDX7@@UAEPAXI@Z .text$0088B070
 S __real@3f733333 .rdata$00A9BEF8
 S ??_7cTexMgr@nSGLDX7@@6B@ .rdata$00AC4F44
-N ?Release@cRZRefCount@@UAEIXZ ?Release@cRZRefCount@@UAEIXZ$D
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
 R ??0sTexSlot@nSGLDX7@@QAE@ABU01@@Z
 R ??4sTexSlot@nSGLDX7@@QAEAAU01@ABU01@@Z
 R ?erase@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEPAIPAI0@Z
+R ?clear@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXXZ
 R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z
 R ?_M_insert_overflow@?$vector@UsTexSlot@nSGLDX7@@V?$allocator@UsTexSlot@nSGLDX7@@@_STL@@@_STL@@IAEXPAUsTexSlot@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z
+N ?Release@cRZRefCount@@UAEIXZ ?Release@cRZRefCount@@UAEIXZ$D

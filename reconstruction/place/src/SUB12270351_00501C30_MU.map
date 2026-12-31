@@ -3,11 +3,13 @@ S __real@40c00000 .rdata$00A94968
 L __real@40c00000
 S __real@7f7fffff .rdata$00A94990
 L __real@7f7fffff
+R ??0cS3DVector3@@QAE@XZ
 R __real@3f000000
 R __real@3f800000
 R __real@322bcc76
 R __real@bf7ff972
 R __real@3f7ff972
+R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
 R ??1?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
 R __real@38d1b717
 R __real@3dcccccd

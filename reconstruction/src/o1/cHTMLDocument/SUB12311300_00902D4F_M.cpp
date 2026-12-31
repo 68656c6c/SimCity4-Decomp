@@ -3,11 +3,6 @@
 // maps an HTML tag name to the parser's tag number. The table is a hash_map:
 // its insert (0x0090116D) grows the buckets for count + 1 entries and returns
 // a two-word iterator and a flag, 12 bytes at ebp-0x10.
-// STLport set-up: containers go through the allocator proxy, the allocator calls RZSTLAlloc and RZSTLFree directly (inferred from the number of expanded destructors).
-#define _STLP_DONT_USE_NESTED_TCLASS_THROUGHT_TPARAM 1
-#include <stl/_new.h>
-#define __stl_new RZSTLAlloc
-#define __stl_delete RZSTLFree
 #include <hash_map>
 #include "cRZString.h"
 
@@ -200,4 +195,3 @@ void InitHtmlTagTable()
 	gHtmlTagTable.insert(cHtmlTagTable::value_type("/NOBR", 162));
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

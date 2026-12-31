@@ -2,6 +2,7 @@
 S ??_7cSC4FloraSimulator_006B1880@@6BcIGZSerializable_006B1880@@@ .rdata$00AB1394
 S ??_7cSC4FloraSimulator_006B1880@@6BcIGZMessageTarget2_006B1880@@@ .rdata$00AB13AC
 S ??_7cSC4FloraSimulator_006B1880@@6BcISC4FloraSimulator_006B1880@@@ .rdata$00AB13C0
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ??1?$allocator@G@_STL@@QAE@XZ

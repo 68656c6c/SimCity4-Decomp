@@ -3,6 +3,8 @@ S ?_M_insert@?$hashtable@U?$pair@$$CBKUG1519V_007D1BB0@@@_STL@@KU?$hash@K@2@U?$_
 K ?_M_insert@?$hashtable@U?$pair@$$CBKUG1519V_007D1BB0@@@_STL@@KU?$hash@K@2@U?$_Select1st@U?$pair@$$CBKUG1519V_007D1BB0@@@_STL@@@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKUG1519V_007D1BB0@@@_STL@@@2@@_STL@@QAEAAU?$pair@$$CBKUG1519V_007D1BB0@@@2@ABU32@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0?$_STLP_alloc_proxy@PAPAXPAXV?$allocator@PAX@_STL@@@_STL@@QAE@ABV01@@Z
 R ??$__copy_backward_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
 R ??$fill@PAPAXPAX@_STL@@YAXPAPAX0ABQAX@Z

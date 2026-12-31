@@ -1,7 +1,6 @@
 // @place 00589BD0 ?_M_copy_from@?$hashtable@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@U?$hash@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@U?$equal_to@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$RZSTLAllocator_00589BD0@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@@@_STL@@AAEXABV12@@Z
 #include <string>
 #include <hash_map>
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 void* RZSTLAlloc_00589BD0(unsigned size);   // 0x0090CF54
 void RZSTLFree_00589BD0(void* p);           // 0x0090CF63
 // The game's own (/O2) copy of this hash_map: a distinct allocator type keeps its

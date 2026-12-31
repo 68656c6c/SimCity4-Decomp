@@ -2,6 +2,8 @@
 S ?_M_fill_insert@?$vector@UWt271_00683950@@V?$allocator@UWt271_00683950@@@_STL@@@_STL@@QAEXPAUWt271_00683950@@IABU3@@Z .text$00683950
 K ?_M_fill_insert@?$vector@UWt271_00683950@@V?$allocator@UWt271_00683950@@@_STL@@@_STL@@QAEXPAUWt271_00683950@@IABU3@@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$uninitialized_fill_n@PAUWt271_00683950@@IU1@@_STL@@YAPAUWt271_00683950@@PAU1@IABU1@@Z
 R ??$fill@PAUWt271_00683950@@U1@@_STL@@YAXPAUWt271_00683950@@0ABU1@@Z
 R ??$__copy_backward@PAUWt271_00683950@@PAU1@H@_STL@@YAPAUWt271_00683950@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z

@@ -23,13 +23,6 @@ template <class T> struct A1316_00614D00_00614D00 {
     pointer address(reference x) const { return &x; }
     const_pointer address(const_reference x) const { return &x; }
 };
-#ifdef _STLP_NO_MEMBER_TEMPLATE_CLASSES
-namespace _STL {
-template <class _T1, class _T2> inline A1316_00614D00_00614D00<_T2>& __stl_alloc_rebind(A1316_00614D00_00614D00<_T1>& __a, const _T2*) { return (A1316_00614D00_00614D00<_T2>&)__a; }
-template <class _T1, class _T2> inline A1316_00614D00_00614D00<_T2> __stl_alloc_create(const A1316_00614D00_00614D00<_T1>&, const _T2*) { return A1316_00614D00_00614D00<_T2>(); }
-}
-#endif
-
 template <class T, class U> inline bool operator==(const A1316_00614D00_00614D00<T> &, const A1316_00614D00_00614D00<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const A1316_00614D00_00614D00<T> &, const A1316_00614D00_00614D00<U> &) { return false; }
 template class std::vector<unsigned short, A1316_00614D00_00614D00<unsigned short> >;

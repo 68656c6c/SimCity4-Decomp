@@ -1,6 +1,8 @@
 # COMDATs of src/game/cSTEWaterRipple/SUB12270351_007609B0_MU.cpp placed at their original addresses (tools/check.py)
 S _DAT_00b0d7cc .data$00B0D7CC
 L _DAT_00b0d7cc
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@4b400000
 R __real@3f000000
 R ??$__copy@PAUcCellRect_007609B0@@PAU1@H@_STL@@YAPAUcCellRect_007609B0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z

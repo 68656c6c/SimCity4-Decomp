@@ -1,4 +1,6 @@
 # COMDATs of src/game/cSC4LotDeveloper/SUB12161717_006C8650_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_7cIGZMessageTarget2_006C8650@@6B@
 R ??_7cSC4LotDeveloperBase8_006C8650@@6B@
 R ?_M_initialize_map@?$_Deque_base@PAUcISC4BuildingOccupant_006C8650@@V?$allocator@PAUcISC4BuildingOccupant_006C8650@@@_STL@@@_STL@@IAEXI@Z

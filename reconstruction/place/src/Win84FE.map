@@ -11,6 +11,7 @@ S ??_7cWin8739DFC1@@6BcWin687C20Secondary@@@ .rdata$00AB0184
 S ??_7cWin8739DFC1@@6BcWin687C20Primary@@@ .rdata$00AB01A8
 S ??_7cWin87C34EDA@@6BcWin687C20Secondary@@@ .rdata$00AB0404
 S ??_7cWin87C34EDA@@6BcWin687C20Primary@@@ .rdata$00AB0428
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_GcWin0A09AC46@@UAEPAXI@Z
 R ??_GcWinCA0CB10F@@UAEPAXI@Z
 R ??_GcWin8739DFC1@@UAEPAXI@Z

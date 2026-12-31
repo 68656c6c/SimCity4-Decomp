@@ -1,10 +1,15 @@
 # COMDATs of src/game/cSC4AutomataScriptSystem/GM1771_0051CBF0_MU.cpp placed at their original addresses (tools/check.py)
 S ??_C@_03MINGLPN@sfx?$AA@ .rdata$00A96354
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ??$fill_n@PAKIK@_STL@@YAPAKPAKIABK@Z
 R ??0?$_STLP_alloc_proxy@PAVcRZString@@V1@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@PAVcRZString@@@Z
 R ??0?$_Vector_base@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@@Z
 R ??0?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@ABV?$allocator@VcRZString@@@1@@Z
+R ?erase@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEPAKPAK0@Z
 R ??$_Destroy@PAVcRZString@@@_STL@@YAXPAVcRZString@@0@Z
 R ?clear@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXXZ
 R ??1?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@QAE@XZ
 R ?_M_insert_overflow@?$vector@KV?$allocator@K@_STL@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
+R ?push_back@?$vector@KV?$allocator@K@_STL@@@_STL@@QAEXABK@Z

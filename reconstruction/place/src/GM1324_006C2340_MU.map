@@ -5,5 +5,10 @@ S ??_7cSC4Lot6C_006C2340@@6BcISC4LotX6C_006C2340@@@ .rdata$00AB1914
 S ??_7cSC4Lot6C_006C2340@@6BcSCPropertyHolder6C_006C2340@@@ .rdata$00AB1930
 S ??_7cSC4Lot6C_006C2340@@6BcIGZSerializable6C_006C2340@@@ .rdata$00AB1994
 S ??_7cSC4Lot6C_006C2340@@6BcISC4Lot6C_006C2340@@@ .rdata$00AB19B0
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_7cIGZSerializable6C_006C2340@@6B@
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
 R ?_M_erase@?$_Rb_tree@IU?$pair@$$CBIH@_STL@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBIH@_STL@@@2@@Z
+R ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@_STL@@U?$_Select1st@U?$pair@$$CBKJ@_STL@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@_STL@@@2@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@_STL@@@2@@Z
+R ?clear@?$_Rb_tree@IU?$pair@$$CBIH@_STL@@U?$_Select1st@U?$pair@$$CBIH@_STL@@@2@U?$less@I@2@V?$allocator@U?$pair@$$CBIH@_STL@@@2@@_STL@@QAEXXZ

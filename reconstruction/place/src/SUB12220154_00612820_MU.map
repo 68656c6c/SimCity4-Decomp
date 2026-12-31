@@ -1,4 +1,8 @@
 # COMDATs of src/game/cSC4NetworkManager/SUB12220154_00612820_MU.cpp placed at their original addresses (tools/check.py)
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcIGZUnknown@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4NetworkOccupant@@@@QAEPAPAXXZ
+R ?allocate@?$cGZAllocatorServiceSTLAllocator@U?$_List_node@PAVcISC4Occupant@@@_STL@@@@QAEPAU?$_List_node@PAVcISC4Occupant@@@_STL@@IPBX@Z
+R ?clear@?$_List_base@PAVcISC4NetworkOccupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4NetworkOccupant@@@@@_STL@@QAEXXZ
 R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
 R ??1?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
-R ?clear@?$_List_base@PAVcISC4NetworkOccupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4NetworkOccupant@@@@@_STL@@QAEXXZ

@@ -3,6 +3,6 @@ S ?_M_insert_overflow@?$vector@UcCellRow_0075B010@@V?$allocator@UcCellRow_0075B0
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cCellRow_0075B010@@QAE@ABU0@@Z
+R ??$__destroy_aux@PAUcCellRow_0075B010@@@_STL@@YAXPAUcCellRow_0075B010@@0ABU__false_type@0@@Z
 R ??$__uninitialized_copy@PAUcCellRow_0075B010@@PAU1@@_STL@@YAPAUcCellRow_0075B010@@PAU1@00ABU__false_type@0@@Z
 R ??$__uninitialized_fill_n@PAUcCellRow_0075B010@@IU1@@_STL@@YAPAUcCellRow_0075B010@@PAU1@IABU1@ABU__false_type@0@@Z
-R ??$__destroy_aux@PAUcCellRow_0075B010@@@_STL@@YAXPAUcCellRow_0075B010@@0ABU__false_type@0@@Z

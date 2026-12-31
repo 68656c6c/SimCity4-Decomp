@@ -15,6 +15,8 @@ S ??_C@_0M@DDNMLOHO@global_wind?$AA@ .rdata$00AA02E8
 S ??_C@_04HHNJMEDN@wind?$AA@ .rdata$00AA02F4
 S ??_C@_07GFBFDLBM@gravity?$AA@ .rdata$00AA02FC
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@00000000
 R ?_M_insert_overflow@?$vector@MV?$allocator@M@_STL@@@_STL@@IAEXPAMABMABU__true_type@2@I_N@Z
 R ?push_back@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEXABM@Z

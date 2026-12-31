@@ -1,2 +1,4 @@
 # COMDATs of src/game/cSC4ResponseCurve/GM1310_005F4430_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??4?$vector@UG36D_005F4430@@V?$allocator@UG36D_005F4430@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z

@@ -2,6 +2,10 @@
 S ??4?$list@IU?$A@I$0EN@@@@_STL@@QAEAAV01@ABV01@@Z .text$00941838
 K ??4?$list@IU?$A@I$0EN@@@@_STL@@QAEAAV01@ABV01@@Z
 S ?erase@?$list@IU?$A@I$0EN@@@@_STL@@QAE?AU?$_List_iterator@IU?$_Nonconst_traits@I@_STL@@@2@U32@0@Z .text$009418A0
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ?allocate@?$allocator@U?$_List_node@I@_STL@@@_STL@@QAEPAU?$_List_node@I@2@IPBX@Z
+R ?_Transfer@?$_List_global@_N@_STL@@SAXPAU_List_node_base@2@00@Z
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ??_I@YGXPAXIHP6EX0@Z@Z
+R ?_M_create_node@?$list@IU?$A@I$0EN@@@@_STL@@IAEPAU?$_List_node@I@2@ABI@Z

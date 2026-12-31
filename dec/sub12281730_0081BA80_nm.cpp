@@ -13,7 +13,6 @@
 #pragma intrinsic(strlen, strcmp)
 // codegen-only (tested: without it the copy is a memmove call): the binary copies char ranges
 // between strings byte by byte, the same specialisation as in the integrated 00498270
-namespace std { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 
 #define V4(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 

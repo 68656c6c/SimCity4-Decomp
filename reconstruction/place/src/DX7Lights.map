@@ -7,7 +7,9 @@ S ??$uninitialized_fill_n@PAUsLight7@nSGLDX7@@IU12@@_STL@@YAPAUsLight7@nSGLDX7@@
 S ?_M_insert_overflow@?$vector@UsLight7@nSGLDX7@@V?$allocator@UsLight7@nSGLDX7@@@_STL@@@_STL@@IAEXPAUsLight7@nSGLDX7@@ABU34@ABU__false_type@2@I_N@Z .text$00885E70
 S ?_M_fill_insert@?$vector@UsLight7@nSGLDX7@@V?$allocator@UsLight7@nSGLDX7@@@_STL@@@_STL@@QAEXPAUsLight7@nSGLDX7@@IABU34@@Z .text$008865A0
 S ?resize@cLightVector@nSGLDX7@@QAEXIABUsLight7@2@@Z .text$00886B30
-S __real@4f800000 .rdata$00A80AA8
-S __real@3f000000 .rdata$00A84D2C
 S __real@bf000000 .rdata$00A949FC
 S __real@47efffffe0000000 .rdata$00AC4658
+S __real@4f800000 .rdata$00A80AA8
+S __real@3f000000 .rdata$00A84D2C
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z

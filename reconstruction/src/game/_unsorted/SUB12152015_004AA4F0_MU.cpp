@@ -2,7 +2,6 @@
 #include <string>
 #include "cRZString.h"
 #include "cRZPathParts.h"
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 // 004DF0A0
 extern const char* DAT_00b09574_004AA4F0;
 struct SC4NewCityPreferences_004AA4F0 {

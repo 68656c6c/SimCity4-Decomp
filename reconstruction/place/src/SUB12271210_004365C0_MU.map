@@ -2,9 +2,12 @@
 S ?setTravelType@cSC4MySimDispatch_004365C0@@AAE_NH@Z .text$00431270
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??9cLocation_004365C0@cSC4MySimDispatch_004365C0@@QBE_NABV01@@Z
 R ?setFlags@cSC4MySimDispatch_004365C0@@AAE_NI_N@Z
 R ?setState@cSC4MySimDispatch_004365C0@@AAE_NH@Z
+R ??4?$cRZAutoRefCount@VcISC4Occupant@@@@QAEAAV0@PAVcISC4Occupant@@@Z
 R ?AsPPVoid@?$cRZAutoRefCount@VcISC4TrafficAutomaton_004365C0@@@@QAEPAPAXXZ
 R ??0cLocation_004365C0@cSC4MySimDispatch_004365C0@@QAE@XZ
 R ??4cLocation_004365C0@cSC4MySimDispatch_004365C0@@QAEAAV01@ABV01@@Z

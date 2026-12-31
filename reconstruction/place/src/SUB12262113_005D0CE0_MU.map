@@ -3,4 +3,5 @@ S ?erase@?$vector@V?$vector@PAVcSharedTexture_005D0CE0@@V?$allocator@PAVcSharedT
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4Automaton@@@@QAEPAPAXXZ
 R ??$__copy@PAV?$vector@PAVcSharedTexture_005D0CE0@@V?$allocator@PAVcSharedTexture_005D0CE0@@@_STL@@@_STL@@PAV12@H@_STL@@YAPAV?$vector@PAVcSharedTexture_005D0CE0@@V?$allocator@PAVcSharedTexture_005D0CE0@@@_STL@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z

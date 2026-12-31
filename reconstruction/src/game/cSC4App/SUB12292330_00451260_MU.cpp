@@ -7,9 +7,6 @@
 #include <hash_map>
 #include "cIGZMessageTarget.h"
 #include "cIGZMessageTarget2.h"
-// codegen-only: bodiless trait, plain form tested (0.379). The game's string range constructor (0x00408420) copies
-// char by char, not with memmove as this STLport configuration does, and is called out of line here.
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
 #include "gzcom.h"

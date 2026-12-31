@@ -1,8 +1,11 @@
 # COMDATs of src/game/cSC4CitySituationManager/SUB12271609_0052B200_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??0cGZPersistResourceKey@@QAE@XZ
 R ??4?$cRZAutoRefCount@VcISC4Occupant@@@@QAEAAV0@PAVcISC4Occupant@@@Z
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4Occupant@@@@QAEPAPAXXZ
 R ??$fill@PAII@_STL@@YAXPAI0ABI@Z
 R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
 R ?CallTargetScriptFunction_0052B200@cSC4CitySituationManager_0052B200@@QAEPAVcISC4Occupant@@HABV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z

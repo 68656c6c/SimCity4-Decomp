@@ -5,9 +5,6 @@
 #include <string>
 #include "cRZString.h"
 #include "cISC4App.h"
-// codegen-only: the game's library copies char * ranges byte by byte (see its out-of-line range
-// constructor at 0x00408420) and only const char * ranges with memmove (0x00407FA0).
-namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include "gzcom.h"
 #include "cRZDirectory.h"
 

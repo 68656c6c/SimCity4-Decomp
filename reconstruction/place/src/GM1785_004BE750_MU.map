@@ -1,8 +1,13 @@
 # COMDATs of src/game/cSC4ViewInputControlPlaceLot/GM1785_004BE750_MU.cpp placed at their original addresses (tools/check.py)
 S ??_C@_0O@IEIODBGB@selection_red?$AA@ .rdata$00A908D8
 S ??_C@_0P@CCLHFBFC@selection_blue?$AA@ .rdata$00A908E8
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R __real@3f000000
 R __real@3f800000
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4VisualEffect@@@@QAEPAPAXXZ
+R ??4?$cRZAutoRefCount@VcISC4VisualEffect@@@@QAEAAV0@PAVcISC4VisualEffect@@@Z
+R ??$__copy@PAV?$cRZAutoRefCount@VcISC4VisualEffect@@@@PAV1@H@_STL@@YAPAV?$cRZAutoRefCount@VcISC4VisualEffect@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 R ?erase@?$vector@V?$cRZAutoRefCount@VcISC4VisualEffect@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4VisualEffect@@@@@_STL@@@_STL@@QAEPAV?$cRZAutoRefCount@VcISC4VisualEffect@@@@PAV3@0@Z
 R ?_M_fill_insert@?$vector@V?$cRZAutoRefCount@VcISC4VisualEffect@@@@V?$allocator@V?$cRZAutoRefCount@VcISC4VisualEffect@@@@@_STL@@@_STL@@QAEXPAV?$cRZAutoRefCount@VcISC4VisualEffect@@@@IABV3@@Z
 R __real@41000000

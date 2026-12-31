@@ -1,6 +1,8 @@
 # COMDATs of src/game/cS3DNormalBuilder/SUB12271510_00803370_MU.cpp placed at their original addresses (tools/check.py)
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
 R ??_H@YGXPAXIHP6EPAX0@Z@Z
 R ??$__copy@PAUcS3DVector3_00803370@@PAU1@H@_STL@@YAPAUcS3DVector3_00803370@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 R ?erase@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEPAMPAM0@Z
