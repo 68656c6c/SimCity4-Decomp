@@ -1,542 +1,48 @@
 // flags: o1
-// cGZWin (name inferred): the framework's window base class behind the game's
-// windows (its constructor is 0x0099D938, its own vtable 0x00ADC8D8), over the
-// 148 slots of cIGZWin. Slot names follow gzcom-dll's cIGZWin where
-// the code confirms them, else what the code does.
-#include <stddef.h>
-#include <time.h>
-#include <list>
-#include <vector>
-#include <string>
-#include <map>
-#include <algorithm>
-#include <float.h>
-#include "gzcom.h"
-#include "cRZAutoRefCount.h"
-#include "cRZRect.h"
-#include "cGZWin.h"
-#include "cIGZBuffer.h"
-#include "cIGZCursor.h"
-#include "cIGZDrawContext.h"
-#include "cIGZDrawSystem.h"
-#include "cIGZGraphicSystem.h"
-#include "cIGZWinCtrlMgr.h"
-#include "cIGZWinKeyAccelerator.h"
-#include "cIGZWinMgr.h"
-#include "models/RZSysServPtr.h"
+#include "cGZWinTextEdit.h"
+#include "cIGZFont.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
-
-typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
-typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
-
-#pragma warning(disable: 4716)
-typedef void (__cdecl *TimerFunc)(void *arg);
-class cIGZScheduler_009BE302;
-class cRZCallbackTimer_009BE302
-{
-public:
-	cRZCallbackTimer_009BE302();   // 0x00932C23
-	virtual ~cRZCallbackTimer_009BE302();
-	virtual bool SetPeriod_009BE302(uint32_t period);
-	virtual bool GetPeriod_009BE302(uint32_t *out);
-	virtual bool SetPeriod_2_009BE302(uint32_t interval);
-	virtual bool GetPeriod_2_009BE302(uint32_t *out);
-	virtual bool StartPeriodic_009BE302(uint32_t interval, cIGZUnknown *userObj);
-	virtual bool StartOneShot_009BE302(uint32_t delay, cIGZUnknown *userObj);
-	virtual bool Stop_009BE302();
-	virtual bool IsRunning_009BE302();
-	virtual bool SetCallback_009BE302(TimerFunc func, void *arg);
-	virtual bool SetCallback2_009BE302(TimerFunc func, void *arg);
-	virtual bool SetEnabled_009BE302(bool enable);
-	virtual bool Unused12();
-private:
-	bool enabled;
-	TimerFunc func;
-	void *arg;
-	uint32_t period;
-	uint32_t interval;
-	bool running;
-	bool oneShot;
-	uint32_t handle;
-	cIGZScheduler_009BE302 *scheduler;
-	cIGZUnknown *userObj;
-};
-
-class cIGZFont_009BE302;
-class cIGZBtnService_009BE302 : public cIGZUnknown
-{
-public:
-	virtual void Unused03(); virtual void Unused04();
-	virtual cIGZFont_009BE302 *GetFont(uint32_t id);   // slot 5
-};
-cIGZBtnService_009BE302 *RZGetBtnService_009BE302();   // 0x00913C72
-class cIGZPieScroll_009BE302 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin();   // slot 3
-};
-class cIGZBtnWinMgr_009BE302 : public cIGZUnknown
-{
-public:
-	virtual void Unused03(); virtual void Unused04(); virtual void Unused05();
-	virtual void Unused06(); virtual void Unused07(); virtual void Unused08();
-	virtual void Unused09(); virtual void Unused10(); virtual void Unused11();
-	virtual void Unused12(); virtual void Unused13();
-	virtual bool PostMsgData(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3);   // slot 14
-};
-cIGZBtnWinMgr_009BE302 *RZGetBtnWinMgr_009BE302();   // 0x00913C46
-
-// ---- cGZWinTextEdit_009BE302 (name from iid 0x231A1C57 = cIGZWinTextEdit): cGZWin first,
-// the 90-slot interface at +0xD8. Data is reached by offset (AT32/AT8 from
-// `this`: object start in cGZWin overrides, +0xD8 in interface methods).
-#define AT32(o) (*(int32_t *)((char *)this + (o)))
-#define AT8(o) (*(uint8_t *)((char *)this + (o)))
-
-class cIGZWinTextEditX_009BE302 : public cIGZUnknown
-{
-public:
-	virtual void S3() = 0;   // 3
-	virtual void S4() = 0;   // 4
-	virtual void S5_009BE302() = 0;   // 5
-	virtual void S6_009BE302() = 0;   // 6
-	virtual void S7_009BE302() = 0;   // 7
-	virtual uint32_t Slot8_009BE302() = 0;   // 8
-	virtual void SetFont_009BE302(cIGZFont_009BE302 *font) = 0;   // 9
-	virtual bool SetFontID_009BE302(uint32_t id) = 0;   // 10
-	virtual bool GetFontID_009BE302(uint32_t *id) = 0;   // 11
-	virtual bool SetFontColorIdx_009BE302(int32_t idx, uint32_t c) = 0;   // 12
-	virtual bool SetFontColorAll_009BE302(uint32_t c) = 0;   // 13
-	virtual bool GetFontColorIdx_009BE302(int32_t idx, uint32_t *out) = 0;   // 14
-	virtual bool SetColorX_009BE302(int32_t index, uint32_t value) = 0;   // 15
-	virtual bool GetColorX_009BE302(int32_t index, uint32_t *value) = 0;   // 16
-	virtual bool ClearFontColor_009BE302(int32_t idx) = 0;   // 17
-	virtual void SetCaretColor_009BE302(uint32_t c) = 0;   // 18
-	virtual void S19() = 0;   // 19
-	virtual void S20() = 0;   // 20
-	virtual void S21() = 0;   // 21
-	virtual void S22() = 0;   // 22
-	virtual void SetHighlightColor_009BE302(uint32_t c) = 0;   // 23
-	virtual void GetOutline_009BE302(uint32_t *color, uint8_t *flag) = 0;   // 24
-	virtual void SetBackground_009BE302(cIGZUnknown *image, uint8_t flag) = 0;   // 25
-	virtual void ScrollLineUp_009BE302() = 0;   // 26
-	virtual void ScrollLineDown_009BE302() = 0;   // 27
-	virtual void S28() = 0;   // 28
-	virtual void S29() = 0;   // 29
-	virtual void S30_009BE302() = 0;   // 30
-	virtual void S31_009BE302() = 0;   // 31
-	virtual void S32() = 0;   // 32
-	virtual void S33() = 0;   // 33
-	virtual void S34() = 0;   // 34
-	virtual void S35() = 0;   // 35
-	virtual void S36() = 0;   // 36
-	virtual void SetOutlineUse_009BE302(bool on, uint32_t color) = 0;   // 37
-	virtual void S38() = 0;   // 38
-	virtual void S39_009BE302() = 0;   // 39
-	virtual void S40() = 0;   // 40
-	virtual void S41_009BE302() = 0;   // 41
-	virtual void SetGutter_009BE302(uint32_t value) = 0;   // 42
-	virtual void S43_009BE302() = 0;   // 43
-	virtual void S44_009BE302() = 0;   // 44
-	virtual void S45_009BE302() = 0;   // 45
-	virtual void S46_009BE302() = 0;   // 46
-	virtual void S47() = 0;   // 47
-	virtual void S48() = 0;   // 48
-	virtual void S49() = 0;   // 49
-	virtual void Slot50(uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // 50
-	virtual void Slot51_009BE302(uint32_t a, uint32_t b, uint32_t c) = 0;   // 51
-	virtual void S52() = 0;   // 52
-	virtual void Slot53_009BE302(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e) = 0;   // 53
-	virtual void Slot54_009BE302(uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // 54
-	virtual void Slot55_009BE302(uint32_t a, uint32_t b, uint32_t c) = 0;   // 55
-	virtual void S56_009BE302() = 0;   // 56
-	virtual void S57_009BE302() = 0;   // 57
-	virtual void S58_009BE302() = 0;   // 58
-	virtual void Slot59_009BE302(int32_t &a, int32_t &b, int32_t x, int32_t z) = 0;   // 59
-	virtual void S60_009BE302() = 0;   // 60
-	virtual void S61_009BE302() = 0;   // 61
-	virtual void Slot62(uint32_t a, uint32_t b, uint32_t &index) = 0;   // 62
-	virtual void S63_009BE302() = 0;   // 63
-	virtual bool SetFlagX_009BE302(bool v) = 0;   // 64
-	virtual bool GetFlagX_009BE302() = 0;   // 65
-	virtual void S66_009BE302() = 0;   // 66
-	virtual bool GetValA_009BE302(uint32_t *out) = 0;   // 67
-	virtual void Slot68_009BE302(int32_t a, int32_t b) = 0;   // 68
-	virtual bool GetValB_009BE302(uint32_t *a, uint32_t *b) = 0;   // 69
-	virtual void S70_009BE302() = 0;   // 70
-	virtual void S71_009BE302() = 0;   // 71
-	virtual bool SetBlinkPeriod_009BE302(uint32_t v) = 0;   // 72
-	virtual bool GetBlinkPeriod_009BE302(uint32_t *out) = 0;   // 73
-	virtual bool GetValC_009BE302(uint32_t *a, uint32_t *b) = 0;   // 74
-	virtual void S75_009BE302() = 0;   // 75
-	virtual void AddEditFlag_009BE302(uint32_t f) = 0;   // 76
-	virtual void SetEditFlags_009BE302(uint32_t f) = 0;   // 77
-	virtual void RemoveEditFlag_009BE302(uint32_t f) = 0;   // 78
-	virtual bool HasEditFlag_009BE302(uint32_t f) = 0;   // 79
-	virtual void S80_009BE302() = 0;   // 80
-	virtual void S81_009BE302() = 0;   // 81
-	virtual void S82_009BE302() = 0;   // 82
-	virtual void S83_009BE302() = 0;   // 83
-	virtual void S84_009BE302() = 0;   // 84
-	virtual bool GetImageA_009BE302(void **image, cRZRect *area) = 0;   // 85
-	virtual bool GetImageB_009BE302(void **image, cRZRect *area) = 0;   // 86
-	virtual void S87_009BE302() = 0;   // 87
-	virtual void S88_009BE302() = 0;   // 88
-	virtual bool SetValD_009BE302(int32_t idx, uint32_t v) = 0;   // 89
-};
-
-class cGZWinTextEdit_009BE302 : public cGZWin, public cIGZWinTextEditX_009BE302
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual uint32_t SetFlag(uint32_t flag, bool value);
-	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnSetFocus(cIGZWin *lostFocus);
-	virtual bool GZOnKillFocus(cIGZWin *gainedFocus);
-	virtual bool GZOnMouseDownR(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseWheel(int32_t x, int32_t z, uint32_t flags, int32_t delta);
-	virtual void SetFillColor(uint32_t color);
-	virtual bool SetFillColor(cRZColor color);
-	void BlinkToggle_009BE302();   // 0x009BC60E
-	void BlinkOn_009BE302();   // 0x009BC635
-	void StartScrollTimer_009BE302();   // 0x009BCC74
-	void StopScrollTimer_009BE302();   // 0x009BCC93
-	virtual bool GZOnMouseDownL(int32_t x, int32_t z, uint32_t flags);
-	virtual void ShowWindow();
-	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);
-	void TrimTrailingNewline_009BE302();   // 0x009BD0AF
-	virtual uint32_t Slot8_009BE302();   // 8
-	virtual void SetFont_009BE302(cIGZFont_009BE302 *font);   // 9
-	virtual bool SetFontID_009BE302(uint32_t id);   // 10
-	virtual bool GetFontID_009BE302(uint32_t *id);   // 11
-	virtual bool SetFontColorIdx_009BE302(int32_t idx, uint32_t c);   // 12
-	virtual bool SetFontColorAll_009BE302(uint32_t c);   // 13
-	virtual bool GetFontColorIdx_009BE302(int32_t idx, uint32_t *out);   // 14
-	virtual bool SetColorX_009BE302(int32_t index, uint32_t value);   // 15
-	virtual bool GetColorX_009BE302(int32_t index, uint32_t *value);   // 16
-	virtual bool ClearFontColor_009BE302(int32_t idx);   // 17
-	virtual void SetCaretColor_009BE302(uint32_t c);   // 18
-	virtual void SetHighlightColor_009BE302(uint32_t c);   // 23
-	virtual void GetOutline_009BE302(uint32_t *color, uint8_t *flag);   // 24
-	virtual void SetBackground_009BE302(cIGZUnknown *image, uint8_t flag);   // 25
-	virtual void ScrollLineUp_009BE302();   // 26
-	virtual void ScrollLineDown_009BE302();   // 27
-	virtual void SetOutlineUse_009BE302(bool on, uint32_t color);   // 37
-	virtual void SetGutter_009BE302(uint32_t value);   // 42
-	virtual void Slot50(uint32_t a, uint32_t b, uint32_t c, uint32_t d);   // 50
-	virtual void Slot51_009BE302(uint32_t a, uint32_t b, uint32_t c);   // 51
-	virtual void Slot53_009BE302(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);   // 53
-	virtual void Slot54_009BE302(uint32_t a, uint32_t b, uint32_t c, uint32_t d);   // 54
-	virtual void Slot55_009BE302(uint32_t a, uint32_t b, uint32_t c);   // 55
-	virtual void Slot59_009BE302(int32_t &a, int32_t &b, int32_t x, int32_t z);   // 59
-	virtual void Slot62(uint32_t a, uint32_t b, uint32_t &index);   // 62
-	virtual bool SetFlagX_009BE302(bool v);   // 64
-	virtual bool GetFlagX_009BE302();   // 65
-	virtual bool GetValA_009BE302(uint32_t *out);   // 67
-	virtual void Slot68_009BE302(int32_t a, int32_t b);   // 68
-	virtual bool GetValB_009BE302(uint32_t *a, uint32_t *b);   // 69
-	virtual bool SetBlinkPeriod_009BE302(uint32_t v);   // 72
-	virtual bool GetBlinkPeriod_009BE302(uint32_t *out);   // 73
-	virtual bool GetValC_009BE302(uint32_t *a, uint32_t *b);   // 74
-	virtual void AddEditFlag_009BE302(uint32_t f);   // 76
-	virtual void SetEditFlags_009BE302(uint32_t f);   // 77
-	virtual void RemoveEditFlag_009BE302(uint32_t f);   // 78
-	virtual bool HasEditFlag_009BE302(uint32_t f);   // 79
-	virtual bool GetImageA_009BE302(void **image, cRZRect *area);   // 85
-	virtual bool GetImageB_009BE302(void **image, cRZRect *area);   // 86
-	virtual bool SetValD_009BE302(int32_t idx, uint32_t v);   // 89
-	bool SetBlinking_009BE302(bool on);   // 0x009BC65C
-
-	virtual bool Shutdown();
-	virtual bool DoMessage(cGZMessage &msg);
-	bool Fn99BE0A_009BE302();   // 0x0099BE0A
-	void AutoScroll_009BE302();   // 0x009BCCCE
-	bool ReleaseScrollbars_009BE302(bool a, bool b);   // 0x009BCDBA
-	static void PostBlinkMsg_009BE302(cIGZWin *win);   // 0x009BD16C
-	void Fn9BF98B_009BE302();   // 0x009BF98B
-protected:
-	uint8_t padDC[0xe0 - 0xdc];
-	char *text;                  // +0xE0
-	uint8_t padE4[0x118 - 0xe4];
-	uint32_t lineCount;          // +0x118
-	uint32_t textLen;            // +0x11C
-	uint8_t pad120[4];
-	uint32_t m124;               // +0x124
-	uint32_t editFlags;          // +0x128
-	uint8_t pad12C[0x158 - 0x12c];
-	int32_t textX, textY, textW, textH;   // +0x158
-	uint8_t pad168[0x1c0 - 0x168];
-	uint32_t caretColor, highlightColor, outlineColor;   // +0x1C0
-
-};
-
-template<int N> struct Idx_009BE302 {};
-template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009BE302<N>) = 0; };
-template<> struct Fill<0> {};
-
-// (the window manager's slot 34: where the cursor is, relative to a window)
-struct cTEMgr_009BE302 : Fill<34>
-{
-	virtual void GetCursorIn_009BE302(cIGZWin *win, int32_t *x, int32_t *z) = 0;
-};
-
-// (cGZWinTextEdit_009BE302's own virtuals behind the cGZWin ones, slots 152 and 153)
-struct cTEVT_009BE302 : Fill<152>
-{
-	virtual bool V260_009BE302() = 0;
-	virtual bool V264_009BE302() = 0;
-};
-
-// (a scrollbar-like object: slot 6 reads its value)
-class cTEScroll_009BE302 : public cIGZUnknown
-{
-public:
-	virtual void S3(); virtual void S4(); virtual void S5_009BE302();
-	virtual int32_t GetValue();   // slot 6
-};
-
-// (the text edit interface at +0xD8: slots 26 and 27 scroll a line and say
-// whether they did)
-struct cTEXI_009BE302 : Fill<26>
-{
-	virtual bool ScrollUp_009BE302() = 0;
-	virtual bool ScrollDown_009BE302() = 0;
-};
-
-struct cTE5447B0_009BE302 { void Fn_009BE302(uint32_t v); };   // 0x005447B0
-struct cTESvcPtr_009BE302 { cIGZBtnWinMgr_009BE302 *p; cTESvcPtr_009BE302(); ~cTESvcPtr_009BE302(); };   // 0x004177C0, 0x004177F0
-#define REL_AT(o) { cIGZUnknown **pp_ = (cIGZUnknown **)((char *)this + (o)); if (*pp_) { (*pp_)->Release(); *pp_ = 0; } }
-struct cTEV170_009BE302 : Fill<92> { virtual void V170_009BE302() = 0; };
-
-// (an image: slot 12 gives its natural area)
-struct cTEImg_009BE302 : Fill<12> { virtual const cRZRect *GetArea() = 0; };
-// (a scrollbar-like window: slot 17 shows an image area)
-struct cTEScrollW_009BE302 : Fill<17> { virtual void ShowImage_009BE302(const cRZRect *area, cIGZUnknown *img, int32_t z) = 0; };
-struct cTEI_009BE302
-{
-	uint8_t pad00[0xfc];
-	cTEScrollW_009BE302 *scrollA;   // +0xFC
-	cTEScrollW_009BE302 *scrollB;   // +0x100
-	cIGZUnknown *imgA;     // +0x104
-	cIGZUnknown *imgB;     // +0x108
-	cRZRect rectA;         // +0x10C
-	cRZRect rectB;         // +0x11C
-	bool SetImageA_009BE302(cIGZUnknown *img, const cRZRect *r);   // 0x009BD278
-	bool SetImageB_009BE302(cIGZUnknown *img, const cRZRect *r);   // 0x009BD2F9
-};
-
-struct cTEFont_009BE302;
-class cRZTimer_009BE302
-{
-public:
-	bool Fn88FEFB_009BE302();   // 0x0088FEFB
-	uint32_t GetElapsedTime_009BE302();   // 0x00890198
-	void Reset();   // 0x0088FF0A
-private:
-	uint32_t data[6];
-};
-struct cTEBtnSvc_009BE302 : Fill<17> { virtual cIGZPieScroll_009BE302 *Create(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e) = 0; };
-struct cTERemFlag_009BE302 : Fill<78> { virtual void RemoveEditFlag_009BE302(uint32_t f) = 0; };
-struct cTEI68_009BE302 : Fill<68> { virtual void Slot68_009BE302(int32_t a, int32_t b) = 0; };
-struct cTESend_009BE302 : Fill<144> { virtual bool SendMsgData(cIGZWin *win, uint32_t type, uint32_t d1, uint32_t d2, uint32_t d3) = 0; };
-// (the interface half of the object, this at +0xD8; slots called through it)
-struct cTEI2_009BE302 : Fill<59>
-{
-	virtual void Slot59_009BE302(int32_t &a, int32_t &b, int32_t x, int32_t z) = 0;   // 59
-	virtual void S60_009BE302() = 0;
-	virtual void Slot61_009BE302(uint32_t &a, uint32_t &b, uint32_t pos) = 0;   // 61
-	virtual void Slot62(uint32_t line, uint32_t col, uint32_t &index) = 0;   // 62
-	virtual uint32_t Slot63(uint32_t n) = 0;   // 63
-	uint32_t m4;
-	std::string text;   // +8
-	uint8_t pad14[0x30 - 0x14];
-	std::vector<uint32_t> lines;   // +0x30
-	uint32_t selLine, selCol, selIndex;   // +0x3C
-	uint32_t anchorA, anchorB;   // +0x48
-	uint32_t editFlags;   // +0x50
-	uint32_t mode;   // +0x54
-	uint8_t pad58[0x80 - 0x58];
-	int32_t m80;          // +0x80
-	int32_t gutter;       // +0x84
-	int32_t width88;      // +0x88
-	uint32_t pad8c;
-	int32_t visCount;     // +0x90
-	int32_t visFirst;     // +0x94
-	uint32_t pad98;
-	int32_t colPos;       // +0x9C
-	int32_t scrollX;      // +0xA0
-	uint8_t pada4[0xc8 - 0xa4];
-	cTEFont_009BE302 *font;        // +0xC8
-	uint8_t padcc[0xe8 - 0xcc];
-	uint32_t caretColor;  // +0xE8
-	uint32_t pathE8;
-	uint32_t outlineColor;   // +0xF0
-	int32_t charW;        // +0xF4
-	cGZWin *outer_009BE302() { return (cGZWin *)((char *)this - 0xd8); }
-	void GetIndexAt_009BE302(uint32_t *out, int32_t x, int32_t z);   // 0x009BD510
-	uint32_t LineLen_009BE302(uint32_t n);   // 0x009BD554
-	void GetLineCol_009BE302(uint32_t *line, uint32_t *col, uint32_t pos);   // 0x009BD593
-	bool OffsetIndex_009BE302(uint32_t line, uint32_t off, uint32_t *out);   // 0x009BD610
-	bool SetSelEnd_009BE302(uint32_t n);   // 0x009BD66E
-	bool SetCaretLC_009BE302(uint32_t line, uint32_t col);   // 0x009BD6B4
-	void MoveWords_009BE302(int32_t n);   // 0x009BD89D
-	bool SetSelection_009BE302(uint32_t a, uint32_t b);   // 0x009BD997
-	bool ScrollUpI_009BE302();   // 0x009BDE57
-	bool ScrollDownI_009BE302();   // 0x009BDE87
-	bool ScrollHome_009BE302();   // 0x009BDFC7
-	bool ScrollEnd_009BE302();   // 0x009BE009
-	bool PageUp();   // 0x009BE063
-	bool PageDown();   // 0x009BE0A9
-	bool FitHeight_009BE302();   // 0x009BE111
-	void GetText_009BE302(char *dst, uint32_t *n);   // 0x009BE2DB
-	void ColumnAtX_009BE302(uint32_t line, uint32_t *out, int32_t x);   // 0x009BE179
-	void PointAt_009BE302(uint32_t line, uint32_t col, int32_t *x, int32_t *y);   // 0x009BE239
-};
-
-// (character stepping for the text's encoding; remaining bytes, mode)
-uint32_t __stdcall NextCharLenA_009BE302(const char *p, uint32_t remaining, int32_t mode);   // 0x00912588
-uint32_t __cdecl PrevCharLenA_009BE302(const char *p, uint32_t pos, int32_t mode);   // 0x00912632
-uint32_t __cdecl NextCharLenB_009BE302(const char *p, uint32_t remaining, int32_t mode);   // 0x009106A9
-uint32_t __cdecl PrevCharLenB_009BE302(const char *p, uint32_t pos, int32_t mode);   // 0x0091073C
-
-// (the whole object seen from outside: members used by the caret movers)
-struct cTEFont_009BE302 : Fill<48> { virtual uint32_t TextWidth(const char *p, uint32_t len) = 0; };
-struct cTESvcB_009BE302 : Fill<8>
-{
-	virtual bool Use(cIGZUnknown *o) = 0;   // 8
-	virtual void S9_009BE302() = 0; virtual void S10_009BE302() = 0; virtual void S11_009BE302() = 0; virtual void S12() = 0;
-	virtual bool Get(uint32_t kind, uint32_t iid, cIGZUnknown **out, uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // 13
-};
-cTESvcB_009BE302 *RZGetTESvcB_009BE302();   // 0x00913C9E
-struct cTEScr_009BE302 : Fill<5>
-{
-	virtual void SetPos(int32_t p) = 0;   // 5
-	virtual void S6_009BE302() = 0;
-	virtual void SetRange_009BE302(int32_t lo, int32_t hi) = 0;   // 7
-	virtual void S8() = 0; virtual void S9_009BE302() = 0; virtual void S10_009BE302() = 0; virtual void S11_009BE302() = 0;
-	virtual void S12() = 0; virtual void S13_009BE302() = 0; virtual void S14_009BE302() = 0;
-	virtual void SetPage_009BE302(int32_t a, int32_t b) = 0;   // 15
-};
-struct cTEI35_009BE302 : Fill<35> { virtual int32_t LineCount_009BE302() = 0; };
-struct cTEOuter_009BE302
-{
-	uint8_t pad00[0xe0];
-	std::string text;   // +0xE0
-	uint8_t pad_ec[0x108 - 0xec];
-	std::vector<uint32_t> lines;   // +0x108
-	uint32_t selLine, selCol;   // +0x114
-	int32_t selIndex;           // +0x11C
-	uint32_t sel120, sel124;    // +0x120
-	uint32_t editFlags;         // +0x128
-	int32_t mode;               // +0x12C
-	uint8_t pad130[0x160 - 0x130];
-	int32_t width160;           // +0x160
-	int32_t height164;          // +0x164
-	int32_t visCount;           // +0x168
-	int32_t visFirst;           // +0x16C
-	uint8_t pad170[4];
-	int32_t colPos;             // +0x174
-	int32_t scrollX;            // +0x178
-	uint8_t pad17c[0x1a0 - 0x17c];
-	cRZAutoRefCount<cTEFont_009BE302> font;              // +0x1A0
-	uint8_t pad1a4[0x1cc - 0x1a4];
-	int32_t charW;              // +0x1CC
-	uint8_t pad1d0[4];
-	cIGZUnknown *scrollV;       // +0x1D4
-	cIGZUnknown *scrollH;       // +0x1D8
-	cIGZUnknown *imgV;          // +0x1DC
-	cIGZUnknown *imgH;          // +0x1E0
-	cRZRect rectV;              // +0x1E4
-	cRZRect rectH;              // +0x1F4
-	uint8_t pad204[0x27c - 0x204];
-	cIGZUnknown *kids[1];       // +0x27C
-	void MoveCaretOuter_009BE302(int32_t delta);   // 0x009BD71A
-	bool KidCheck_009BE302(uint32_t idx);   // 0x009BD9F2
-	void ClampSel_009BE302();   // 0x009BDA65
-	uint32_t GetScrollX_009BE302();   // 0x009BDDC2
-	void Fn9BCE3D_009BE302();   // 0x009BCE3D
-	void UpdateScrollbars_009BE302(bool full);   // 0x009BDCD1
-	bool ColLeft_009BE302();   // 0x009BDEC9
-	bool ColRight_009BE302();   // 0x009BDF39
-	uint32_t MaxLineWidth_009BE302(bool all);   // 0x009BDB00
-	void EnsureCaretVisible();   // 0x009BE302
-	bool CreateScrollbars_009BE302(bool v, bool h);   // 0x009BE477
-	bool SelectWord_009BE302();   // 0x009BE6CE
-	bool ReleaseScrollbars_009BE302(bool a, bool b);   // 0x009BCDBA
-	bool IsInit99BC31_009BE302();   // 0x0099BC31
-	void RefreshView_009BE302();   // 0x009BE945
-	void Fn9BF98B_009BE302();   // 0x009BF98B
-	bool LayoutScrollbars_009BE302();   // 0x009BE7AF
-};
-
-// (the same interface seen with the text as a vector: the caret mover)
-struct cTEI3_009BE302 : Fill<61>
-{
-	virtual void Slot61_009BE302(uint32_t &a, uint32_t &b, uint32_t pos) = 0;   // 61
-	uint32_t m4;
-	std::vector<char> text;   // +8
-	uint8_t pad14[0x3c - 0x14];
-	uint32_t selLine, selCol, selIndex;   // +0x3C
-	uint8_t pad48[0x54 - 0x48];
-	uint32_t mode;   // +0x54
-	void MoveCaretI_009BE302(int32_t delta);   // 0x009BD7FA
-};
+uint32_t RZCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
 
 #pragma code_seg(".text$009BE302")
-void cTEOuter_009BE302::EnsureCaretVisible()
+void cGZWinTextEdit::PutInsertionPositionInView()
 {
     char changed = false;
-    uint32_t line = selLine;
+    uint32_t line = insertion.line;
 
-    if (line < (uint32_t)visFirst)
+    if (line < (uint32_t)firstVisibleLine)
     {
-        visFirst = line;
+        firstVisibleLine = line;
         changed = true;
     }
     else
     {
-        if (line >= (uint32_t)(visFirst + visCount))
+        if (line >= (uint32_t)(firstVisibleLine + visibleLineCount))
         {
-            visFirst = line - visCount + 1;
+            firstVisibleLine = line - visibleLineCount + 1;
             changed = true;
         }
     }
-    cIGZUnknown *sh = scrollH;
-    if (sh || !(editFlags & 2) || (editFlags & 0x200))
+    cIGZWinScrollbar *scrollBar = horizontalScrollBar;
+    if (scrollBar || !(editFlags & kFlagWrap) || (editFlags & kFlagSingleLine))
     {
-        if (editFlags & 0x200)
+        if (editFlags & kFlagSingleLine)
         {
-            if ((uint32_t)colPos > selCol)
+            if ((uint32_t)firstVisibleColumn > insertion.column)
             {
-                colPos = selCol;
+                firstVisibleColumn = insertion.column;
             }
             else
             {
-                int32_t caretWidth = font->TextWidth(text.c_str(), selCol);
-                int32_t caretX = caretWidth - (int32_t)GetScrollX_009BE302();
-                if (caretX > width160)
+                int32_t caretWidth = font->GetStringWidth(text.begin(), insertion.column);
+                int32_t caretX = caretWidth - (int32_t)GetHorizontalScrollPixels();
+                if (caretX > visibleWidth)
                 {
-                    while ((uint32_t)colPos < text.size())
+                    while ((uint32_t)firstVisibleColumn < text.size())
                     {
-                        colPos += NextCharLenB_009BE302(text.c_str() + colPos, text.size() - colPos, mode);
-                        caretX = caretWidth - (int32_t)GetScrollX_009BE302();
-                        if (caretX < width160 * 3 / 4)
+                        firstVisibleColumn += RZCharLength(text.c_str() + firstVisibleColumn, text.size() - firstVisibleColumn, characterSet);
+                        caretX = caretWidth - (int32_t)GetHorizontalScrollPixels();
+                        if (caretX < visibleWidth * 3 / 4)
                         {
                             break;
                         }
@@ -547,19 +53,19 @@ void cTEOuter_009BE302::EnsureCaretVisible()
         }
         else
         {
-            if (sh || !(editFlags & 2))
+            if (scrollBar || !(editFlags & kFlagWrap))
             {
-                uint32_t lineStart = lines[line];
-                int32_t caretX = font->TextWidth(text.c_str() + lineStart, selCol) - (int32_t)GetScrollX_009BE302();
+                uint32_t lineStart = lineStarts[line];
+                int32_t caretX = font->GetStringWidth(text.begin() + lineStart, insertion.column) - (int32_t)GetHorizontalScrollPixels();
                 if (caretX >= 0)
                 {
-                    if (caretX < width160)
+                    if (caretX < visibleWidth)
                     {
                         goto done;
                     }
-                    caretX -= width160;
+                    caretX -= visibleWidth;
                 }
-                scrollX += caretX;
+                horizontalScroll += caretX;
                 changed = true;
             }
         }
@@ -568,7 +74,7 @@ void cTEOuter_009BE302::EnsureCaretVisible()
     if (changed)
     {
         update:
-        UpdateScrollbars_009BE302(false);
+        SetScrollBarValues(false);
     }
 }
 #pragma code_seg()

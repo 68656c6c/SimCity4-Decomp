@@ -2233,6 +2233,7 @@ $L6758
 ??0?$cRZSysServPtr@VcIGZMessageServer2@@$0GFCCJEMH@$0EPKIEFL@@@QAE@XZ
 ??0?$cRZSysServPtrGame@UcIGZService106077D2_00874DB8@@$0BAGAHHNC@$0CDMOMLKA@@@QAE@XZ
 ??0?$cRZSysServPtrGame@UcISvcGet@@$0LLBLNJKI@$0BLCMOGHB@@@QAE@XZ
+??0?$cRZSysServPtrGame@VcIGZClipboardManager@@$0HOMAABA@$0CHOLPPPN@@@QAE@XZ
 ??0?$cRZSysServPtrGame@VcIGZDrawSystem@@$0ELCOKDLD@$0OLCOKDML@@@QAE@XZ
 ??0?$cRZSysServPtrGame@VcIGZFontService@@$0GFGLIOPM@$0FGLJAGO@@@QAE@XZ
 ??0?$cRZSysServPtrGame@VcIGZFontSystem_00993EA8@@$0CCMCOLBP@$0MCMCOLAP@@@QAE@XZ
@@ -2268,6 +2269,7 @@ $L6758
 ??0?$cRZSysServPtrGame@VcIGZSvcBB1BD9A8@@$0LLBLNJKI@$0BLCMOGHB@@@QAE@XZ
 ??0?$cRZSysServPtrGame@VcIGZSvcBB1BD9A8_0093657D@@$0LLBLNJKI@$0BLCMOGHB@@@QAE@XZ
 ??0?$cRZSysServPtrGame@VcIGZWinColorService_0099A96E@@$0CCMCOLBP@$0MCMCOLAP@@@QAE@XZ
+??0?$cRZSysServPtrGame@VcIGZWinMgr@@$0FKE@$0KEBHEEFO@@@QAE@XZ
 ??0?$cRZSysServPtrGame@VcIGZWinSurfaceFactory@@$0ELCOKDLD@$0OLCOKDML@@@QAE@XZ
 ??0?$cRZSysServPtrGame@VcIGimexFileService@@$0GFGLIOPM@$0FGLJAGO@@@QAE@XZ
 ??0?$cRZSysServPtrGame@VcIGimexSurfaceService@@$0HDCIDM@$0MEBGACFM@@@QAE@XZ
@@ -3594,6 +3596,7 @@ $L6758
 ??0U_005772B0@@QAE@XZ
 ??0U_286_0062A1D0@@QAE@ABU0@@Z
 ??0U_5D2_005D2740@@QAE@XZ
+??0UndoRedoAction@cGZWinTextEdit@@QAE@XZ
 ??0Url78_0078CA40@@QAE@PBUKey78_0078CA40@@H@Z
 ??0V00464760@@QAE@ABU0@@Z
 ??0V306_005D31A0@@QAE@ABU0@@Z
@@ -4084,9 +4087,9 @@ $L6758
 ??0cGZWinScrollbar@@QAE@XZ
 ??0cGZWinSlider@@QAE@XZ
 ??0cGZWinSpinner@@QAE@XZ
+??0cGZWinTextEdit@@QAE@H@Z
 ??0cGZWinTextEdit_00796630@@QAE@I@Z
 ??0cGZWinTextEdit_00997DD1@@QAE@I@Z
-??0cGZWinTextEdit_009AE8CB@@QAE@I@Z
 ??0cGZWinText_00796630@@QAE@XZ
 ??0cGZWinY@@QAE@XZ
 ??0cGZWin_007BE4E0@@QAE@XZ
@@ -5022,12 +5025,8 @@ $L6758
 ??0cTEColor@@QAE@XZ
 ??0cTEElem@@QAE@ABU0@@Z
 ??0cTEElem@@QAE@XZ
-??0cTEElem_009C027E@@QAE@XZ
 ??0cTEObjX@@QAE@I@Z
-??0cTESvcPtr@@QAE@XZ
-??0cTESvcRef_009BFB9C@@QAE@XZ
 ??0cTETmpStr@@QAE@DI@Z
-??0cTEWork@@QAE@XZ
 ??0cTT48@@QAE@XZ
 ??0cTabList152@@QAE@ABUsAlloc152@@@Z
 ??0cTabStrip152_009D7858@@QAE@XZ
@@ -5626,6 +5625,7 @@ $L6758
 ??1?$cRZSysServPtr@VcIGZUnknown@@$0GGLCBHKB@$0KDEGANOL@@@QAE@XZ
 ??1?$cRZSysServPtrGame@UcIGZService106077D2_00874DB8@@$0BAGAHHNC@$0CDMOMLKA@@@QAE@XZ
 ??1?$cRZSysServPtrGame@UcISvcGet@@$0LLBLNJKI@$0BLCMOGHB@@@QAE@XZ
+??1?$cRZSysServPtrGame@VcIGZClipboardManager@@$0HOMAABA@$0CHOLPPPN@@@QAE@XZ
 ??1?$cRZSysServPtrGame@VcIGZCursorService_00452360@@$0MEHLHEHM@$0MEBGACFM@@@QAE@XZ
 ??1?$cRZSysServPtrGame@VcIGZDrawSystem@@$0ELCOKDLD@$0OLCOKDML@@@QAE@XZ
 ??1?$cRZSysServPtrGame@VcIGZDriverUser_0044C320@@$0PKMAOCBJ@$0BKMAOBBK@@@QAE@XZ
@@ -5669,6 +5669,7 @@ $L6758
 ??1?$cRZSysServPtrGame@VcIGZSvcBB1BD9A8_0093657D@@$0LLBLNJKI@$0BLCMOGHB@@@QAE@XZ
 ??1?$cRZSysServPtrGame@VcIGZTextLayout_0044D810@@$0PKDFGCPK@$0FKDFGOBF@@@QAE@XZ
 ??1?$cRZSysServPtrGame@VcIGZWinColorService_0099A96E@@$0CCMCOLBP@$0MCMCOLAP@@@QAE@XZ
+??1?$cRZSysServPtrGame@VcIGZWinMgr@@$0FKE@$0KEBHEEFO@@@QAE@XZ
 ??1?$cRZSysServPtrGame@VcIGZWinSurfaceFactory@@$0ELCOKDLD@$0OLCOKDML@@@QAE@XZ
 ??1?$cRZSysServPtrGame@VcIGimexFileService@@$0GFGLIOPM@$0FGLJAGO@@@QAE@XZ
 ??1?$cRZSysServPtrGame@VcIGimexSurfaceService@@$0HDCIDM@$0MEBGACFM@@@QAE@XZ
@@ -6699,7 +6700,6 @@ $L6758
 ??1cMsgServerHolder@nSGLDX7@@QAE@XZ
 ??1cMsgServerPtr_00994554@@QAE@XZ
 ??1cMsgStr@@QAE@XZ
-??1cMsgStr_009C027E@@QAE@XZ
 ??1cMySimTemplate_0043B860@@QAE@XZ
 ??1cNeighborConnectionList_005710A0@@QAE@XZ
 ??1cNumberServicePtr_0094B210@@QAE@XZ
@@ -6965,8 +6965,6 @@ $L6758
 ??1cSvcPtr_009399CB@@QAE@XZ
 ??1cSync152@@QAE@XZ
 ??1cSync152_007BE570@@QAE@XZ
-??1cTESvcPtr@@QAE@XZ
-??1cTESvcRef_009BFB9C@@QAE@XZ
 ??1cTT48@@QAE@XZ
 ??1cTablePropertyReader@@QAE@XZ
 ??1cTargetList@@QAE@XZ
@@ -7419,6 +7417,7 @@ $L6758
 ??4?$cRZAutoRefCount@VcIGZBuffer@@@@QAEAAV0@ABV0@@Z
 ??4?$cRZAutoRefCount@VcIGZBuffer@@@@QAEAAV0@PAVcIGZBuffer@@@Z
 ??4?$cRZAutoRefCount@VcIGZDirectoryScanner_00681DA0@@@@QAEAAV0@ABV0@@Z
+??4?$cRZAutoRefCount@VcIGZFont@@@@QAEAAV0@PAVcIGZFont@@@Z
 ??4?$cRZAutoRefCount@VcIGZFrameworkHooks@@@@QAEAAV0@PAVcIGZFrameworkHooks@@@Z
 ??4?$cRZAutoRefCount@VcIGZIStream@@@@QAEAAV0@PAVcIGZIStream@@@Z
 ??4?$cRZAutoRefCount@VcIGZImage_0099AC7E@@@@QAEAAV0@PAVcIGZImage_0099AC7E@@@Z
@@ -11198,7 +11197,6 @@ $L6758
 ??_7cStmXA_0096C5AA@@6B@
 ??_7cStmX_0096BD94@@6B@
 ??_7cSysCursor@@6B@
-??_7cTEWork@@6B@
 ??_7cTabStrip152@@6BcGZWin@@@
 ??_7cTabStrip152@@6BcIGZTabsA152@@@
 ??_7cTabWin2_152@@6BcGZWin@@@
@@ -17468,6 +17466,7 @@ $L6758
 ??_GTimeGetWChar_009E0E10@@UAEPAXI@Z
 ??_GTimePutChar_009E0E10@@UAEPAXI@Z
 ??_GTimePutWChar_009E0E10@@UAEPAXI@Z
+??_GUndoRedoAction@cGZWinTextEdit@@QAEPAXI@Z
 ??_GX_009EDF30@@UAEPAXI@Z
 ??_G_Messages@_STL@@UAEPAXI@Z
 ??_Gbad_cast@@UAEPAXI@Z
@@ -18526,6 +18525,7 @@ $L6758
 ?AddEditFlag@TE@@QAEXI@Z
 ?AddEvent_006A1DE0@Crime6A_006A1DE0@@QAEDPAUEv6A_006A1DE0@@@Z
 ?AddExtensionAssociation@cDirFiles@@UAE_NIABVcIGZString@@@Z
+?AddFirstLineLength@cGZWinTextEdit@@QAEXXZ
 ?AddFlag@GridP733_005F9F10@@UAEXH@Z
 ?AddFontAlias_0044D810@@YAXPBD0PAX@Z
 ?AddFontStyle_0044D810@@YAXPBD0PAX@Z
@@ -19338,7 +19338,7 @@ $L6758
 ?AddTriangle_005A9FF0@cSC4TriangleParticlesEffect_005A9FF0@@QAEXPBUcS3DVector3_005A9FF0@@PBUcS3DVector2_005A9FF0@@PBHE@Z
 ?AddTripNode@cSC4PathFinder@@AAEXHHEEMPAUcTripNode@@M_N@Z
 ?AddUndoDeletion_009C0A95@cGZWinTextEdit_009C0A95@@QAE_NPBUcTextEditCaret_009C0A95@@IPBDI@Z
-?AddUndoInsertion_009C07E1@cGZWinTextEdit_009C07E1@@QAE_NPBUcTESel_009C07E1@@IIIPBDI@Z
+?AddUndoRecordForTextInsertion@cGZWinTextEdit@@QAE_NABUInsertionPosition@1@IPBDI1I@Z
 ?AddUnique@cRegListQ@@UAE_NII@Z
 ?AddUntexturedSelection@cSC4NetworkPreview_006258C0@@QAEXPAHIPAMIH@Z
 ?AddUntexturedSelection_00620BC0@cSC4NetworkPreview_00620BC0@@QAEXPAHHHHH@Z
@@ -20312,8 +20312,6 @@ $L6758
 ?Aux@GM23V@@QAEXPAUGM23T@@PBU2@PBQBU2@HH@Z
 ?Aux_5A07B0@G64_005A0760@@QAEXPAUG64_005A0760_E_005A0760@@PBU2@PBDHH@Z
 ?Aux_5A17F0@V5A17A0@@QAEXPAUE5A17A0@@PBU2@PADHH@Z
-?AvailW@cGZWinTextEdit@@QAEIXZ
-?AvailW_009BFB9C@cGZWinTextEdit_009BFB9C@@QAEIXZ
 ?Avg@G_0045E910@@QAEHHHHH@Z
 ?Avg@G_0045EB10@@QAEHHHHH@Z
 ?Avg@RS938a@@QAEXHHPAUIGridA@@HH@Z
@@ -21033,7 +21031,6 @@ $L6758
 ?Blend_8576b0_0085E370_0085E370@@YAIIII@Z
 ?BlinkCallback_009BFF6E@cGZWinTextEdit_009BFF6E@@SAXPAX@Z
 ?BlinkOn_009C0A95@cGZWinTextEdit_009C0A95@@QAEXXZ
-?BlinkToggle@cGZWinTextEdit@@QAEXXZ
 ?Blit1555_00990FF0@@YAXPAXHPBXHHHI@Z
 ?Blit4444_00990FF0@@YAXPAXHPBXHHHI@Z
 ?Blit8888_00990FF0@@YAXPAXHPBXHHHI@Z
@@ -21756,8 +21753,6 @@ $L6758
 ?ClampLocation@cSC4AdviceSubject@@QAEXXZ
 ?ClampPlanePoint_007CBA90@CamCtl_7CD_007CBA90@@QAEXPBUV2_7CD_007CBA90@@0PAU2@@Z
 ?ClampRect_007394B0@@YAXABUcS3DRect_007394B0@@AAVcSC4CellRect_007394B0@@@Z
-?ClampSel@cTEOuter@@QAEXXZ
-?ClampSelection@cGZWinTextEdit@@QAEXXZ
 ?ClampTargetToScrollBounds_007CDC50@Cam_007CDC50@@QAEXXZ
 ?ClampToLot_00484850@cSC4WinLotConfigurationEditor_00484850@@QAEXPAUsLotObject_00484850@@_N@Z
 ?ClampToWorld@cSC4Airplane@@QAEXPAUcS3DVector3@@@Z
@@ -22960,7 +22955,6 @@ $L6758
 ?CreateRipplesForShore_00761CF0@cSTEWaterRipple_00761CF0@@QAEXPAURip1C_00761CF0@@@Z
 ?CreateSavePath_004A7200@@YAXPAVcRZString@@I0@Z
 ?CreateScaffolding_005D1090@cSC4ConstructionOccupant_005D1090_005D1090@@QAEXXZ
-?CreateScrollbars@cTEOuter@@QAE_N_N0@Z
 ?CreateSerial_004A7200@@YAIXZ
 ?CreateShoreObject_00761B70@cSTEWaterRipple_00761B70@@QAEXABV?$deque@JV?$allocator@J@_STL@@@_STL@@@Z
 ?CreateSnapshotAlbumWindow@cSC4WinSnapshotAlbum_007BDD60@@QAE_NPAPAVcIGZWin@@@Z
@@ -30937,11 +30931,8 @@ $L6758
 ?Engine_MovementPossible_0056D310@cSC4Watercraft_0056D310@@QAE_NXZ
 ?EnlargeBlock2_007A7FF0@@YAXPAIH0HHH@Z
 ?EnlargeBlock4_007A7FF0@@YAXPAIH0HHH@Z
-?EnsureCaretVisible@cGZWinTextEdit@@QAEXXZ
-?EnsureCaretVisible@cTEOuter@@QAEXXZ
 ?EnsureCaretVisible_009C0A95@cGZWinTextEdit_009C0A95@@QAEXXZ
 ?EnsureFirstLine_009BF5B7@cGZWinTextEdit_009BF5B7@@QAEXXZ
-?EnsureLine0_009BF3E0@cGZWinTextEdit_009BF3E0@@QAEXXZ
 ?EnsureRoot@cGZWinF2@@QAEXXZ
 ?EnsureVar_00944D45@cClassBA2E7953_00944D45@@QAE_NPBUcIName_00944D45@@@Z
 ?Enter@AsInst_004F6B30@@QAE_NPAUAsRegion_004F6B30@@@Z
@@ -31194,7 +31185,6 @@ $L6758
 ?EraseRange@WBuf@@QAEPAXPAX0@Z
 ?EraseRange@cChildVector@@QAEXPAUcPair@@0@Z
 ?EraseRange@cSet@@QAEXUSetIt@@0@Z
-?EraseRange@cTEU32Vec_009BF3E0@@QAEXPAI0@Z
 ?EraseRange@tGZDBWriteBuffer@@QAEPAEPAE0@Z
 ?EraseRecord@tRecData_0097BC17@@QAEXPAVcIGZPersistDBRecord_0097BC17@@@Z
 ?EraseSub@CurTree@@QAEXPAUCNode@@@Z
@@ -37591,21 +37581,8 @@ $L6758
 ?Fn969AD5@SvcBase@@QAEXXZ
 ?Fn98D9C0@cDD@@QAE_N_N@Z
 ?Fn996040@@YAHPBG0I@Z
-?Fn99BE0A@cGZWinTextEdit@@QAE_NXZ
-?Fn9BCBC5@cTEOuter@@QAEHXZ
-?Fn9BCC0E@cTEOuter@@QAEHXZ
-?Fn9BCE3D@cGZWinTextEdit@@QAEXXZ
-?Fn9BCE3D_009BE477@cTEOuter_009BE477@@QAEXXZ
 ?Fn9BD003@cGZWinTextEdit@@QAEXXZ
-?Fn9BE302@cGZWinTextEdit@@QAEXXZ
-?Fn9BE302_009C027E@cGZWinTextEdit_009C027E@@QAEXXZ
-?Fn9BE302_009C07E1@cGZWinTextEdit_009C07E1@@QAEXXZ
-?Fn9BE7AF@cGZWinTextEdit@@QAEXXZ
 ?Fn9BF530@cTEElem@@QAEXI@Z
-?Fn9BF98B@cGZWinTextEdit@@QAEXXZ
-?Fn9BF98B_009BE477@cTEOuter_009BE477@@QAEXXZ
-?Fn9BF98B_009BFB9C@cGZWinTextEdit_009BFB9C@@QAEXXZ
-?Fn9BF98B_009C027E@cGZWinTextEdit_009C027E@@QAEXXZ
 ?Fn9D067F@CObj@@QAEXHHHH@Z
 ?Fn9D0F85@F2Prim_009D14BF@@QAEXPAUItem_009D14BF@@HH@Z
 ?Fn9DA6EB@@YAII@Z
@@ -40949,7 +40926,6 @@ $L6758
 ?GetFloat_006DC9E0_006DC9E0@@YA_NPAUProps_006DC9E0_006DC9E0@@IPAM@Z
 ?GetFloraSimulator@cSC4City@@UBEPAXXZ
 ?GetFlowDirection_0075F4A0@cSTEVolcanoLava_0075F4A0@@AAEHH@Z
-?GetFocusWindow@cGZWinTextEdit_009BDB83@@AAEPAVcIGZWin@@XZ
 ?GetFont@cGZWinCtrlMgr_00997DD1@@QAEPAVcIGZFont@@I@Z
 ?GetFontBackgroundColor_00899AAB@cGZFont_00899AAB@@UBEKXZ
 ?GetFontColor@cGZWinCombo@@UAE_NHPAI@Z
@@ -41933,10 +41909,6 @@ $L6758
 ?GetScore_006B0980@Flora14_006B0980@@QAEMIMM@Z
 ?GetScriptDisplayName_008B4980@@YAXPAVcRZString@@@Z
 ?GetScriptingContext@cSC4AdvisorSystem_0041A990@@UAEPAVcISCLua@@XZ
-?GetScrollX@cGZWinTextEdit_009BDB83@@AAEIXZ
-?GetScrollX@cTEOuter@@QAEIXZ
-?GetScrollX@cTEOuter_009BF162@@QAEIXZ
-?GetScrollX_009BE302@cTEOuter_009BE302@@QAEIXZ
 ?GetSecondColor_007A2080@@YAHH@Z
 ?GetSecondRatingText_00437D10@@YAXMAAVcRZString@@@Z
 ?GetSecondRatingText_0043A0B0@@YAXMAAVcRZString@@@Z
@@ -44100,7 +44072,6 @@ $L6758
 ?IsInTagSet_00907CCA@@YA_NHABUsTagSetD4_00907CCA@@@Z
 ?IsInit99BC31@SubObj@@QAE_NXZ
 ?IsInit99BC31@WinN@@QAE_NXZ
-?IsInit99BC31@cTEOuter@@QAE_NXZ
 ?IsInit@cTEOuter_008FC0F6@@QAE_NXZ
 ?IsInitD@Obj@@QAE_NXZ
 ?IsInitD@ObjD@@QAE_NXZ
@@ -44468,7 +44439,6 @@ $L6758
 ?LayoutChildren@cHtmlContainer@@QAEXXZ
 ?LayoutControls@cGZWinFileBrowser@@UAE_NXZ
 ?LayoutParts_0099A0AF@cGZWinGen_0099A0AF@@AAE_NXZ
-?LayoutScrollbars@cTEOuter@@QAE_NXZ
 ?LayoutScrollbars_009C04FE@cGZWinTextEdit_009C04FE@@QAE_NXZ
 ?Lead_9108B4_004D8830@@YADDH@Z
 ?Leap@cGZDate@@UBE_NXZ
@@ -45241,7 +45211,6 @@ $L6758
 ?MaxCols_0090A448@cHtmlTable_0090A448@@QAEHXZ
 ?MaxDate@cGZDate@@UBEXABVcIGZDate@@AAV2@@Z
 ?MaxElement_004902E0@@YAPAMPAM0@Z
-?MaxLineWidth@cTEOuter@@QAEI_N@Z
 ?Max_00515220_00515E60@cSC4AutomataGenerator_00515E60@@QAEIPAUType5E6_00515E60@@@Z
 ?MayorBar_007ED0F0@View3D_007ED0F0@@QAEXXZ
 ?Mdy@cRZDate@@QBEXAAI00@Z
@@ -45682,11 +45651,8 @@ $L6758
 ?Next@sIter@@QAEXXZ
 ?NextArtRecord_0086DC50@@YAHPAUsArtRec_0086DC50@@@Z
 ?NextBorder@cCellScanner_007C4910@@QAE_NPAH0@Z
-?NextCharLenA@@YAIPBDIH@Z
 ?NextCharLenB@@YAIPBDIH@Z
 ?NextCharLenB_004D8670@@YAIPBDIH@Z
-?NextCharLenB_009BE302@@YAIPBDIH@Z
-?NextCharLenB_009BF162@@YAIPBDIH@Z
 ?NextCharLength@@YAIPBDIH@Z
 ?NextCharacterPosition_00905CF0@@YAIABVcRZString@@I@Z
 ?NextConfigName@cSndSystem@@UAE_NIPAVcIGZString@@@Z
@@ -47462,8 +47428,6 @@ $L6758
 ?Present@cWinDrv77_008E1A70@@QAEXHHHH_N@Z
 ?Present@cWinDrv77_008E1F00@@AAEXHHHH_N@Z
 ?Prev@cSC4AdviceWin_00775BE0@@QAEXXZ
-?PrevCharLenA@@YAIPBDIH@Z
-?PrevCharLenB@@YAIPBDIH@Z
 ?PrevLen_91073C_004D8830@@YAHPADHH@Z
 ?Previous@cGZDate@@UBEXIAAVcIGZDate@@@Z
 ?Prim@G228_00831000@@QAEXPAXH@Z
@@ -48424,8 +48388,6 @@ $L6758
 ?RZAtomicAdd@@YAHPAIH@Z
 ?RZAtomicAdd@@YAHPCIH@Z
 ?RZBinaryToHex@@YAXPBXIPAD@Z
-?RZByteLen_009BF162@@YAIPBDIH@Z
-?RZCharCount_009BF162@@YAIPBDIH@Z
 ?RZCharCount_009BF5B7@@YAIPBDIH@Z
 ?RZCharLength@@YAIPBDIH@Z
 ?RZCharLength_005D8570@@YAIPBDIH@Z
@@ -48453,7 +48415,6 @@ $L6758
 ?RZCopyToStd_008FA054@@YAXPBVcRZString@@PAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
 ?RZCopyToStd_009167C5@@YAXPBVcRZString@@PAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
 ?RZCountChars_004D8670@@YAIPBDIH@Z
-?RZCountChars_009BDB83@@YAIPBDIH@Z
 ?RZCpuidInfo@@YAGXZ
 ?RZCpuidSupported@@YAGXZ
 ?RZCreateDirectory_007BB320@@YA_NABVcRZString@@@Z
@@ -48475,10 +48436,10 @@ $L6758
 ?RZDrawBevelEdges_009995E7@@YAXPAVcIGZWinDraw@@PBUcRZRect@@II@Z
 ?RZDrawBevelRect@@YAXPAVcIGZDrawContext@@PBUcRZRect@@I_NH@Z
 ?RZDrawBevelRect@@YAXPAVcIGZWinDraw@@PBUcRZRect@@I_NH@Z
+?RZDrawBltEdge@@YAXPAVcIGZDrawContext@@PAVcIGZBuffer@@PAUcRZRect@@2_N@Z
 ?RZDrawBltEdge@@YAXPAVcIGZDrawContext@@PAVcIGZUnknown@@PAUcRZRect@@2_N@Z
 ?RZDrawBltEdgeP_009C2BA6@@YAXPAUcIGZCanvas_009C2BA6@@PAVcIGZBuffer@@PAUcRZRect@@2_N@Z
 ?RZDrawBltEdge_009995E7@@YAXPAVcIGZWinDraw@@PAVcIGZBuffer@@PBUcRZRect@@2_N@Z
-?RZDrawBltEdge_009BDB83@@YAXPAVcIGZWinDraw@@PAVcIGZUnknown@@PAUcRZRect@@2_N@Z
 ?RZDrawBltEdge_009CA19A@@YAXPAVcIGZWinDraw@@PAVcIGZWinSurface@@PAUcRZRect@@2_N@Z
 ?RZDrawBltStretch_007C0220@@YA_NPAVcIGZBuffer@@0PBUcRZRect@@11@Z
 ?RZDrawBltTiled_00776C30@@YAXPAVcIGZBuffer@@0PBUcRZRect@@1HHH@Z
@@ -48491,7 +48452,6 @@ $L6758
 ?RZDrawRectangleOutline@@YAXPAVcIGZDrawContext@@PBUcRZRect@@II@Z
 ?RZDrawRectangleOutline@@YAXPAVcIGZWinDraw@@PBUcRZRect@@IH@Z
 ?RZDrawRectangleOutline@@YAXPAVcIGZWinDraw@@PBUcRZRect@@II@Z
-?RZDrawRectangleOutline_009BDB83@@YAXPAVcIGZWinDraw@@PBUcRZRect@@IH@Z
 ?RZFileCreate_007BB320@@YA_NABVcRZString@@H@Z
 ?RZFileExists@@YA_NABVcIGZString@@@Z
 ?RZFileExists@@YA_NABVcIGZString_00451260@@@Z
@@ -48558,7 +48518,6 @@ $L6758
 ?RZGetAppPath_00890D3A@@YAXPADI@Z
 ?RZGetBtnService@@YAPAVcIGZBtnService@@XZ
 ?RZGetBtnService_009B09B7@@YAPAVcIGZBtnService_009B09B7@@XZ
-?RZGetBtnService_009BE477@@YAPAVcIGZBtnService_009BE477@@XZ
 ?RZGetBtnSound@@YAPAVcIGZBtnSound@@XZ
 ?RZGetBtnSound@@YAPAVcIGZSndSys@@XZ
 ?RZGetBtnSvc@@YAPAVcIGZBtnSvc@@XZ
@@ -48579,7 +48538,6 @@ $L6758
 ?RZGetCOM_00681DA0@@YAPAVcIGZCOM@@XZ
 ?RZGetCOM_0068DEC0@@YAPAVcIGZCOM@@XZ
 ?RZGetCharacterSet_009BFF6E@@YAHXZ
-?RZGetCodePage_009BFB9C@@YAHXZ
 ?RZGetComponentSystem_0046C8B0@@YAPAVcIGZComponentSystem_0046C8B0@@XZ
 ?RZGetCpuClass_00892EA0@@YAGXZ
 ?RZGetCpuFeatures_00892EA0@@YAIXZ
@@ -48750,7 +48708,6 @@ $L6758
 ?RZGetSystemCodePage@@YAHXZ
 ?RZGetSystemCodePage_00910855@@YAHXZ
 ?RZGetSystemName@@YAGPADH@Z
-?RZGetTEBtnService_009BFB9C@@YAPAVcTEBtnSvc_009BFB9C@@XZ
 ?RZGetTESvcB@@YAPAUcTESvcB@@XZ
 ?RZGetTESvcB_00875B2E@@YAPAUcISoundService_00875B2E@@XZ
 ?RZGetTempPath@@YA_NPAVcRZString@@@Z
@@ -48863,7 +48820,6 @@ $L6758
 ?RZNew_0097878C@@YAPAXI@Z
 ?RZNew_00978E35@@YAPAXI@Z
 ?RZNew_90cf54_0051D510@@YAPAXI@Z
-?RZNextCharLength_009BDB83@@YAIPBDIH@Z
 ?RZNextCharLength_009BF5B7@@YAIPBDIH@Z
 ?RZNextCharLength_009C04FE@@YAIPBDIH@Z
 ?RZNextCharLength_009C61D1@@YAIPBDIH@Z
@@ -49723,7 +49679,6 @@ $L6758
 ?Rebuild995954@WStrTableX@@QAEXXZ
 ?RebuildCurrentTexture_005F20A0@cSC4PylonOccupant_005F20A0@@QAE_NXZ
 ?RebuildDirtyCells_007249D0@cSC4WaterPathFinder_007249D0@@QAEXXZ
-?RebuildLines@cTEOuter@@QAEXI@Z
 ?RebuildLines_009BF5B7@cGZWinTextEdit_009BF5B7@@QAEXI@Z
 ?RebuildLines_009C04FE@cGZWinTextEdit_009C04FE@@QAEXI@Z
 ?RebuildMap@cSC4NetworkLayoutView_0060C0A0@@QAEXXZ
@@ -50750,7 +50705,6 @@ $L6758
 ?ReleasePsapi_00A73400@@YAXXZ
 ?ReleaseRequest@cHostF72@@QAEXPAVcIGZUnknown@@_N@Z
 ?ReleaseRequest@cHostF72_0094C1A4@@QAEXPAVcIGZUnknown@@_N@Z
-?ReleaseScrollbars@cTEOuter@@QAE_N_N0@Z
 ?ReleaseShellFunctions_00A791D0_00A791D0@@YAXXZ
 ?ReleaseSlot_007C7070@@YAXPAPAUSlot_007C7070@@@Z
 ?ReleaseSurfaces@cWinRasterDriver_008E12A0@@QAEXXZ
@@ -51132,7 +51086,6 @@ $L6758
 ?Resize00464130@G132Y_Vec_0082F1B0@@QAEXIPAH@Z
 ?Resize1@cFSV2@@QAEXI@Z
 ?Resize1@cFSV2_009A5AAB@@QAEXI@Z
-?Resize1@cTEU32Vec_009BF3E0@@QAEXI@Z
 ?Resize2@cTexTable@@QAEXIABUsTexEntry@@@Z
 ?Resize478140@Vb876_00478200@@QAEXI_N@Z
 ?Resize9958F0@PtrVec@@QAEXI@Z
@@ -51181,7 +51134,6 @@ $L6758
 ?Resize@cRowsVecC3@@QAEXI@Z
 ?Resize@cSC43DRender_007CB0B0@@QAEXXZ
 ?Resize@cStrVec@@QAEXI@Z
-?Resize@cTEU32Vec_009BF2E5@@QAEXIABI@Z
 ?Resize@cTexTable@@QAEXI@Z
 ?Resize@cTexTable_008DF330@@QAEXI@Z
 ?Resize@cVec148@@QAEXI@Z
@@ -52090,8 +52042,6 @@ $L6758
 ?SetBirthDate@cSC4City@@UAEXI@Z
 ?SetBlendFunc@DC_00752240_00752240@@QAEXHH@Z
 ?SetBlendFunc@SC4DrawContext_007DC9F0@@QAEXHH@Z
-?SetBlinking@cGZWinTextEdit@@QAE_N_N@Z
-?SetBlinking_009BFB9C@cGZWinTextEdit_009BFB9C@@QAE_N_N@Z
 ?SetBoolProperty@@YAXPAXKH@Z
 ?SetBtnGutter@cGZWinCombo@@UAE_NC@Z
 ?SetBtn_007EC2D0_007EC2D0@@YADPAUWin@@HH@Z
@@ -52683,7 +52633,6 @@ $L6758
 ?SetLighting@Ctx684_007CB530@@QAEXH@Z
 ?SetLighting@SC4DrawContext@@QAEX_N@Z
 ?SetLineGrid@cGZWinFileBrowser@@UAE_N_NI@Z
-?SetLineStart_009BF3E0@cGZWinTextEdit_009BF3E0@@QAEXII@Z
 ?SetLocalValue@cSC4AdvisorSystem_0041A990@@UAE_NPBDNPAVcISC4AdviceSubject@@@Z
 ?SetLookAt@cS3DCamera_007CC290@@QAEXPBUcS3DVector3_007CC290@@0@Z
 ?SetLooping@cClass206077D2@@UAE_NI@Z
@@ -54668,7 +54617,6 @@ $L6758
 ?StringToMethod@@YAHPBDI@Z
 ?Strip@Str778_00778810@@QAEXPADH@Z
 ?StripEndSegment_008D6196@cGZPlayList_008D6196@@QAE_NAAVcRZString@@@Z
-?StripNewlines@cTEOuter@@QAEIPADPAI@Z
 ?StripToList16_00885A00@nSGLDX7@@YAXHPBGPAGPAI2@Z
 ?StripToList32_00885A00@nSGLDX7@@YAXHPBIPAGPAI2@Z
 ?StripToList8_00885A00@nSGLDX7@@YAXHPBEPAGPAI2@Z
@@ -55170,7 +55118,6 @@ $L6758
 ?TrimString@@YAXPAVcRZString@@@Z
 ?TrimString_009056DA@@YAXPAVcRZString@@@Z
 ?TrimTrailingNewline@TE@@QAEXXZ
-?TrimTrailingNewline@cGZWinTextEdit@@QAEXXZ
 ?TrimTrailingNewline_009C0A95@cGZWinTextEdit_009C0A95@@QAEXXZ
 ?TrimTrailingZeros_0067C590@@YAXPAD@Z
 ?TruncatePath@cSC4Watercraft_005736A0@@QAE_NH@Z
@@ -55913,12 +55860,7 @@ $L6758
 ?UpdateScrollBars_008FB7FE@cGZWinHTML_008FB7FE@@QAEX_N@Z
 ?UpdateScrollBounds_007CDC50@Cam_007CDC50@@QAEXXZ
 ?UpdateScroll_007CB0B0@cSC43DRender_007CB0B0@@QAEXXZ
-?UpdateScrollbars@cGZWinTextEdit@@QAEX_N@Z
-?UpdateScrollbars@cTEOuter@@QAEX_N@Z
-?UpdateScrollbars_009BDFC7@cGZWinTextEdit_009BDFC7@@QAEX_N@Z
 ?UpdateScrollbars_009BE111@cGZWinTextEdit_009BE111@@AAEX_N@Z
-?UpdateScrollbars_009BE302@cTEOuter_009BE302@@QAEX_N@Z
-?UpdateScrollbars_009BE477@cTEOuter_009BE477@@QAEX_N@Z
 ?UpdateScrollbars_009BF5B7@cGZWinTextEdit_009BF5B7@@QAEX_N@Z
 ?UpdateScrollbars_009C04FE@cGZWinTextEdit_009C04FE@@QAEX_N@Z
 ?UpdateSelectedRegion@Demo@@QAEXXZ
@@ -59235,7 +59177,6 @@ $L6758
 ?append@SStr_498@@QAEXPBD0PAX@Z
 ?append@StdStr981o_00483C80@@QAEAAU1@PBD@Z
 ?append@StdStr@@QAEPAU1@PBD0PAX@Z
-?append@cTEStr@@QAEAAU1@PBDI@Z
 ?appendC@SStr_4D5_004D5C90@@QAEXPBD0ABUTag_4D5_004D5C90@@@Z
 ?appendR@SStr_4A6@@QAEXPBD0PAX@Z
 ?appendS@SStr_4D5_004D5C90@@QAEXPBD0ABUTag_4D5_004D5C90@@@Z
@@ -59299,7 +59240,6 @@ $L6758
 ?assign@cStr_0062BF60@@QAEXPBD0ABUcAlloc_0062BF60@@@Z
 ?assign@cStr_006639A0@@QAEXPBD0ABUcAlloc_006639A0@@@Z
 ?assign@cTEStr@@QAEAAU1@PBD0@Z
-?assign@cTEStr_009C027E@@QAEAAU1@PBD0@Z
 ?assign@sStr91@@QAEAAU1@PBD0@Z
 ?assignCohort@V66@@QAEXH@Z
 ?assignCohort_00669b90@This836a@@QAEXPAX@Z
@@ -61208,13 +61148,12 @@ $L6758
 ?erase@cF99ListD5@@QAE?AUIterD5@@U2@@Z
 ?erase@cGZPropertyTree_00980F87@@QAEXUcGZPropertyIter_00980F87@@0@Z
 ?erase@cItemList@@QAE?AULIter@@U2@@Z
+?erase@cLineStartVector@@QAEPAIPAI0@Z
 ?erase@cNtfStrTool@@QAEXII@Z
 ?erase@cPageListenerVec_008FFBFC@@QAEPAPAVcIPageListener_008FFBFC@@PAPAV2@0@Z
 ?erase@cStrList_009CF6EC@@QAE?AUcStrIter_009CF6EC@@U2@@Z
 ?erase@cStrVec@@QAEPAVcRZString@@PAV2@0@Z
 ?erase@cTEStr@@QAEXII@Z
-?erase@cTEStr_009BE614@@QAEXII@Z
-?erase@cTEStr_009C027E@@QAEXII@Z
 ?erase@cTextEditStepVector_009C04FE@@QAEPAXPAX0@Z
 ?erase@cVecA@@QAEXPAUcElemA@@0@Z
 ?erase@cVecB@@QAEXPAUcElemB@@0@Z
@@ -67157,7 +67096,6 @@ $L6758
 ?insert@V_0049FC70@@QAEXPAHIABH@Z
 ?insert@cMapF31@@QAE?AUcInsRetF31@@ABUcPairF31@@@Z
 ?insert@cRZIniNameMap_0091D168@@QAE?AU?$pair@PAUcRZIniNameNode_0091D168@@_N@_STL@@ABUcRZIniName_0091D168@@@Z
-?insert@cTEStr_009C027E@@QAEAAU1@IPBU1@@Z
 ?insert@tGroupSet@@QAE?AUtGroupInsertResult@@ABI@Z
 ?insert_00461B20@G93V_00461120_00461B20_005EEED0@@QAEXPAUG93E_00461120_00461B20_005EEED0@@IABU2@@Z
 ?insert_004623F0@G93V_00461120_004623F0_005EEED0@@QAEXPAUG93E_00461120_004623F0_005EEED0@@IABU2@@Z
@@ -72927,6 +72865,7 @@ $L6758
 ?push_back@?$vector@UTrackSettings_004F2910@@V?$allocator@UTrackSettings_004F2910@@@_STL@@@_STL@@QAEXABUTrackSettings_004F2910@@@Z
 ?push_back@?$vector@UTravelPoint@@V?$allocator@UTravelPoint@@@_STL@@@_STL@@QAEXABUTravelPoint@@@Z
 ?push_back@?$vector@UTunnelSpan_00638770@@V?$allocator@UTunnelSpan_00638770@@@_STL@@@_STL@@QAEXABUTunnelSpan_00638770@@@Z
+?push_back@?$vector@UUndoRedoAction@cGZWinTextEdit@@V?$allocator@UUndoRedoAction@cGZWinTextEdit@@@_STL@@@_STL@@QAEXABUUndoRedoAction@cGZWinTextEdit@@@Z
 ?push_back@?$vector@UWallVertex_0064C2C0@@V?$allocator@UWallVertex_0064C2C0@@@_STL@@@_STL@@QAEXABUWallVertex_0064C2C0@@@Z
 ?push_back@?$vector@UcBridgePiece@@V?$allocator@UcBridgePiece@@@_STL@@@_STL@@QAEXABUcBridgePiece@@@Z
 ?push_back@?$vector@UcCellPoint@@V?$allocator@UcCellPoint@@@_STL@@@_STL@@QAEXABUcCellPoint@@@Z
@@ -73194,7 +73133,6 @@ $L6758
 ?reserve@NStr@@QAEXH@Z
 ?reserve@PlainVertices_00618B00@@QAEXI@Z
 ?reserve@TexturedVertices_00618B00@@QAEXI@Z
-?reserve@cTEU32Res_009BFB9C@@QAEXI@Z
 ?resetPath_004365C0@cSC4MySimDispatch_004365C0@@AAEXXZ
 ?resetPiecesKey_00640320@@3VcRZString@@A
 ?resize2@HashSet@@QAEXI@Z
@@ -73440,6 +73378,8 @@ $L6758
 ?resize@cIndexVector@@QAEXIABG@Z
 ?resize@cIndexVector_0087DCA0@nSGLGL@@QAEXIABH@Z
 ?resize@cLightVector@nSGLDX7@@QAEXIABUsLight7@2@@Z
+?resize@cLineStartVector@@QAEXI@Z
+?resize@cLineStartVector@@QAEXIABI@Z
 ?resize@cOutcomeCounts_0070D130@@QAEXIABV?$vector@KV?$allocator@K@_STL@@@_STL@@@Z
 ?resize@cPortTableRow_006EA3F0@@QAEXIABM@Z
 ?resize@cPortTable_006EA3F0@@QAEXI@Z

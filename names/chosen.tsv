@@ -2283,3 +2283,92 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	009AE48F	cGZWinGrid_009AE48F::ScrollCellsVertically	cGZWinGrid::ScrollCellsVertically	cGZWinGrid::ScrollCellsVertically	both Mac pairings	certain	0.980	3.cf51.3
 2026-12-31	009AE813	cGZWinGrid::Slot106	cGZWinGrid::GetCellRect	cGZWinGrid::GetCellRect	both Mac pairings	certain	0.980	3.cf51.3
 2026-12-31	00567000	FUN_00567000	cSC4Watercraft::Assist_DirIntoCell		nothing	none		3.cf51.3
+2026-12-31	009BC60E	cGZWinTextEdit::BlinkToggle	cGZWinTextEdit::ToggleCaretVisibility	cGZWinTextEdit::ToggleCaretVisibility	plain function, similar body, class fits neighbours	estimated		3.cf51.3
+2026-12-31	009BC635	cGZWinTextEdit::BlinkOn	cGZWinTextEdit::MakeCaretVisible	cGZWinTextEdit::MakeCaretVisible	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BC65C	cGZWinTextEdit::SetBlinking	cGZWinTextEdit::StartCaretTimer	cGZWinTextEdit::StartCaretTimer	plain function, call order, class fits neighbours	open		3.cf51.3
+2026-12-31	009BC81C	cGZWinTextEdit::AddEditFlag	cGZWinTextEdit::SetFlag	cGZWinTextEdit::SetFlag	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BC837	cGZWinTextEdit::RemoveEditFlag	cGZWinTextEdit::ClearFlag	cGZWinTextEdit::ClearFlag	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BC854	cGZWinTextEdit::HasEditFlag	cGZWinTextEdit::IsFlagSet	cGZWinTextEdit::IsFlagSet	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BC864	cGZWinTextEdit::GetImageA	cGZWinTextEdit::GetScrollBarImageVertical	cGZWinTextEdit::GetScrollBarImageVertical	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BC88E	cGZWinTextEdit::GetImageB	cGZWinTextEdit::GetScrollBarImageHorizontal	cGZWinTextEdit::GetScrollBarImageHorizontal	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BC904	cGZWinTextEdit::SetFontID	cGZWinTextEdit::SetFontStyle	cGZWinTextEdit::SetFontStyle	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BC94E	cGZWinTextEdit::GetFontID	cGZWinTextEdit::GetFontStyle	cGZWinTextEdit::GetFontStyle	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BC967	cGZWinTextEdit::SetColorX	cGZWinTextEdit::SetColor	cGZWinTextEdit::SetColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BC97B	cGZWinTextEdit::GetColorX	cGZWinTextEdit::GetColor	cGZWinTextEdit::GetColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BC991	cGZWinTextEdit::GetOutline	cGZWinTextEdit::GetBackgroundImage	cGZWinTextEdit::GetBackgroundImage	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BC9AC	cGZWinTextEdit::SetBackground	cGZWinTextEdit::SetBackgroundImage	cGZWinTextEdit::SetBackgroundImage	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BCA09	cGZWinTextEdit::SetGutter	cGZWinTextEdit::SetTextGutterY	cGZWinTextEdit::SetTextGutterY	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BCA39	cGZWinTextEdit::Slot50	cGZWinTextEdit::InsertText	cGZWinTextEdit::InsertText	interface header, the others name another slot	likely		3.cf51.3
+2026-12-31	009BCA6B	cGZWinTextEdit::Slot54	cGZWinTextEdit::RemoveText		nothing	none		3.cf51.3
+2026-12-31	009BCA9D	cGZWinTextEdit::Slot53	cGZWinTextEdit::RemoveText		nothing	none		3.cf51.3
+2026-12-31	009BCAFE	cGZWinTextEdit::SetFlagX	cGZWinTextEdit::SetInsertMode	cGZWinTextEdit::SetInsertMode	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BCB14	cGZWinTextEdit::GetFlagX	cGZWinTextEdit::GetInsertMode	cGZWinTextEdit::GetInsertMode	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BCB20	cGZWinTextEdit::GetValA	cGZWinTextEdit::GetInsertionIndex	cGZWinLineInput::GetOutlineType	archive, by position only	disputed		3.cf51.3
+2026-12-31	009BCB2E	cGZWinTextEdit::GetValB	cGZWinTextEdit::GetInsertionLineAndColumn	cGZWinTextEdit::GetInsertionLineAndColumn	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BCB45	cGZWinTextEdit::SetBlinkPeriod	cGZWinTextEdit::SetCaretPeriod	cGZWinTextEdit::SetCaretPeriod	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BCB9D	cGZWinTextEdit::GetBlinkPeriod	cGZWinTextEdit::GetCaretPeriod	cGZWinTextEdit::GetCaretPeriod	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BCBAE	cGZWinTextEdit::GetValC	cGZWinTextEdit::GetSelection	cGZWinTextEdit::GetSelection	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BCBC5	cGZWinTextEdit_009BCBC5::AvailW	cGZWinTextEdit::CalculateVisibleWidth	cGZWinTextEdit::CalculateVisibleWidth	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BCC0E	cGZWinTextEdit_009BCBC5::AvailH	cGZWinTextEdit::CalculateVisibleHeight	cGZWinTextEdit::CalculateVisibleHeight	plain function, call order, class fits neighbours	open		3.cf51.3
+2026-12-31	009BCC57	cGZWinTextEdit::SetValD	cGZWinTextEdit::SetSoundID	cGZWinTextEdit::SetSoundID	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BCCAF	PostTextEditMsg	cGZWinTextEdit::ScrollTimerCallback	cGZWinTextEdit::ScrollTimerCallback	plain function, 64-bit Mac pair	estimated		3.cf51.3
+2026-12-31	009BCCCE	cGZWinTextEdit::AutoScroll	cGZWinTextEdit::DoCursorScroll	cGZWinTextEdit::DoCursorScroll	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BCDBA	cGZWinTextEdit::ReleaseScrollbars	cGZWinTextEdit::RemoveScrollBar	cGZWinTextEdit::RemoveScrollBar	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BCE3D	cGZWinTextEdit_009BCE3D::SetScrollBarSizes	cGZWinTextEdit::SetScrollBarSizes	cGZWinTextEdit::SetScrollBarSizes	plain function, call order, class fits neighbours	open		3.cf51.3
+2026-12-31	009BD0AF	cGZWinTextEdit::TrimTrailingNewline	cGZWinTextEdit::MoveInsertionPositionToBeforeReturnIfNecessary	cGZWinTextEdit::MoveInsertionPositionToBeforeReturnIfNecessary	plain function, 64-bit Mac pair	estimated		3.cf51.3
+2026-12-31	009BD16C	cGZWinTextEdit::PostBlinkMsg	cGZWinTextEdit::CaretTimerCallback	cGZWinTextEdit::CaretTimerCallback	plain function, similar body, class fits neighbours	estimated		3.cf51.3
+2026-12-31	009BD399	cGZWinTextEdit::GetCaretColorX	cGZWinTextEdit::GetCaretColor	cGZWinTextEdit::GetCaretColor	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BD3B9	cGZWinTextEdit::Slot8	cGZWinTextEdit::GetFont	cGZWinTextEdit::GetFont	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BD3C0	cGZWinTextEdit::SetFontColorAll	cGZWinTextEdit::SetFontColor	cGZWinTextEdit::SetFontColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BD3E1	cGZWinTextEdit::SetFontColorIdx	cGZWinTextEdit::SetFontColor		nothing	none		3.cf51.3
+2026-12-31	009BD406	cGZWinTextEdit::GetFontColorIdx	cGZWinTextEdit::GetFontColor	cGZWinTextEdit::GetFontColor	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BD47F	cGZWinTextEdit::GetHighlightColorX	cGZWinTextEdit::GetHighlightFillColor	cGZWinTextEdit::GetHighlightFillColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BD495	cGZWinTextEdit::SetHighlightColor	cGZWinTextEdit::SetHighlightFillColor	cGZWinTextEdit::SetHighlightFillColor	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BD4E4	cGZWinTextEdit::GetOutlineUseX	cGZWinTextEdit::GetOutlineUse	cGZWinTextEdit::GetOutlineUse	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BD510	cTEI2::GetIndexAt	cGZWinTextEdit::GetIndexFromPosition	cGZWinTextEdit::GetIndexFromPosition	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BD554	cTEI2::LineLen	cGZWinTextEdit::GetCharacterCountOfLine	cGZWinTextEdit::GetCharacterCountOfLine	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BD593	cTEI2::GetLineCol	cGZWinTextEdit::GetLineAndColumnFromIndex	cGZWinTextEdit::GetLineAndColumnFromIndex	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BD610	cTEI2_009BD610::OffsetIndex	cGZWinTextEdit::GetIndexFromLineAndColumn	cGZWinTextEdit::GetIndexFromLineAndColumn	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BD66E	cTEI2::SetSelEnd	cGZWinTextEdit::SetInsertionIndex	cGZWinTextEdit::SetInsertionIndex	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BD6B4	cTEI2::SetCaretLC	cGZWinTextEdit::SetInsertionLineAndColumn	cGZWinTextEdit::SetInsertionLineAndColumn	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BD71A	cTEOuter::MoveCaretOuter	cGZWinTextEdit::IncrementInsertionPositionByComposedCharacter	cGZWinTextEdit::IncrementInsertionPositionByComposedCharacter	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009BD7FA	cTEI3::MoveCaretI	cGZWinTextEdit::IncrementInsertionPosition	cGZWinTextEdit::IncrementInsertionPosition	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009BD89D	cGZWinTextEdit::MoveWords	cGZWinTextEdit::IncrementInsertionPositionByWord	cGZWinTextEdit::IncrementInsertionPositionByWord	archive pair	likely	0.927	3.cf51.3
+2026-12-31	009BD9F2	cTEOuter::KidCheck	cGZWinTextEdit::PlaySoundA	cGZWinTextEdit::PlaySoundA	similar body, class fits neighbours	likely		3.cf51.3
+2026-12-31	009BDA65	cTEOuter::ClampSel	cGZWinTextEdit::FixInsertionPositionIfBroken	cGZWinTextEdit::FixInsertionPositionIfBroken	plain function, similar body, class fits neighbours	estimated		3.cf51.3
+2026-12-31	009BDB00	cTEOuter::MaxLineWidth	cGZWinTextEdit::GetPixelWidthOfLongestLine	cGZWinTextEdit::GetPixelWidthOfLongestLine	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BDB83	cGZWinTextEdit_009BDB83::GetHorizontalLineMetrics	cGZWinTextEdit::GetHorizontalLineMetrics	cGZWinTextEdit::GetHorizontalLineMetrics	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BDCD1	cTEOuter::UpdateScrollbars	cGZWinTextEdit::SetScrollBarValues	cGZWinTextEdit::SetScrollBarValues	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BDDC2	cTEOuter::GetScrollX	cGZWinTextEdit::GetHorizontalScrollPixels	cGZWinTextEdit::GetHorizontalScrollPixels	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BDE57	cTEI2::ScrollUpI	cGZWinTextEdit::ScrollLineUp	cGZWinTextEdit::ScrollLineUp	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BDE87	cTEI2::ScrollDownI	cGZWinTextEdit::ScrollLineDown	cGZWinTextEdit::ScrollLineDown	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BDEC9	cTEOuter::ColLeft	cGZWinTextEdit::ScrollLeft	cGZWinTextEdit::ScrollLeft	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009BDF39	cTEOuter::ColRight	cGZWinTextEdit::ScrollRight	cGZWinTextEdit::ScrollRight	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009BDFC7	cGZWinTextEdit_009BDFC7::ScrollToStart	cGZWinTextEdit::ScrollToStart	cGZWinTextEdit::ScrollToStart	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BE009	cTEI2::ScrollEnd	cGZWinTextEdit::ScrollToEnd	cGZWinTextEdit::ScrollToEnd	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BE063	cTEI2::PageUp	cGZWinTextEdit::ScrollPageUp	cGZWinTextEdit::ScrollPageUp	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BE0A9	cTEI2::PageDown	cGZWinTextEdit::ScrollPageDown	cGZWinTextEdit::ScrollPageDown	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BE179	cTEI2::ColumnAtX	cGZWinTextEdit::GetColumnFromPosition	cGZWinTextEdit::GetColumnFromPosition	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009BE239	cTEI2::PointAt	cGZWinTextEdit::GetPositionFromLineAndColumn	cGZWinTextEdit::GetPositionFromLineAndColumn	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BE302	cTEOuter_009BE302::EnsureCaretVisible	cGZWinTextEdit::PutInsertionPositionInView	cGZWinTextEdit::PutInsertionPositionInView	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BE477	cTEOuter_009BE477::CreateScrollbars	cGZWinTextEdit::AddScrollBar	cGZWinTextEdit::AddScrollBar	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BE614	cGZWinTextEdit_009BE614::FixBadCharacterComposition	cGZWinTextEdit::FixBadCharacterComposition	cGZWinTextEdit::FixBadCharacterComposition	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BE6CE	cGZWinTextEdit::SelectWord	cGZWinTextEdit::SelectCurrentWord	cGZWinTextEdit::SelectCurrentWord	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BE7AF	cTEOuter::LayoutScrollbars	cGZWinTextEdit::TestForPossibleScrollBarAdditionOrRemoval	cGZWinTextEdit::TestForPossibleScrollBarAdditionOrRemoval	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BE945	cGZWinTextEdit::RefreshView	cGZWinTextEdit::UpdateScrollBarsAndWindowPosition	cGZWinTextEdit::UpdateScrollBarsAndWindowPosition	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BEA28	cGZWinTextEdit_009BDB83::GZPaint	cGZWinTextEdit::GZPaint	cGZWinTextEdit::GZPaint	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009BF162	cTEI2_009BF162::PointToIndex	cGZWinTextEdit::GetLineAndColumnFromPosition	cGZWinTextEdit::GetLineAndColumnFromPosition	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009BF2E5	cGZWinTextEdit_009BF2E5::SetLineStart	cGZWinTextEdit::SetLineLength		nothing	none		3.cf51.3
+2026-12-31	009BF335	cGZWinTextEdit::StripNewlines	cGZWinTextEdit::RemoveBadCharacters	cGZWinTextEdit::RemoveBadCharacters	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BF3E0	cGZWinTextEdit_009BF3E0::RebuildLines	cGZWinTextEdit::CalculateAllLineLengths	cGZWinTextEdit::CalculateAllLineLengths	plain function, 64-bit Mac pair	estimated		3.cf51.3
+2026-12-31	009BF578	cTEOuter::FilterStr	cGZWinTextEdit::RemoveBadCharacters	cGZWinTextEdit::RemoveBadCharacters	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BF776	cTEI2::DeleteChar	cGZWinTextEdit::RemoveChar	cGZWinTextEdit::RemoveChar	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009BF8A8	cTEI2::DeleteText	cGZWinTextEdit::RemoveText	cGZWinTextEdit::RemoveText	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009BF98B	cTEOuter::Fn9BF98B	cGZWinTextEdit::RecalculateAll	cGZWinTextEdit::RecalculateAll	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009BFB9C	cGZWinTextEdit_009BFB9C::Init	cGZWinTextEdit::Init	cGZWinTextEdit::Init	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009BFCEF	cGZWinTextEdit::if77	cGZWinTextEdit::SetFlags	cGZWinTextEdit::SetFlags	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009BFDC6	cGZWinTextEdit::if09	cGZWinTextEdit::SetFont	cGZWinTextEdit::SetFont	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009BFE03	cGZWinTextEdit::if40	cGZWinTextEdit::SetTextGutterX	cGZWinTextEdit::SetTextGutterX	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009C027E	cGZWinTextEdit_009C027E::Undo	cGZWinTextEdit::Undo	cGZWinTextEdit::Undo	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009C0396	cGZWinTextEdit_009C027E::Redo	cGZWinTextEdit::Redo	cGZWinTextEdit::Redo	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009C07E1	cGZWinTextEdit_009C07E1::InsertText	cGZWinTextEdit::InsertTextHighLevel	cGZWinTextEdit::InsertTextHighLevel	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3

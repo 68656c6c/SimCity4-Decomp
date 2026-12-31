@@ -2,26 +2,26 @@ kind	key	bytes	issues
 rule	alloc-by-address		1851
 rule	data-float-bits		33
 rule	data-image-address		208
-rule	decl-unused		419
+rule	decl-unused		397
 rule	fn-fastcall-member		504
 rule	hard-asm		337
-rule	hard-volatile		52
+rule	hard-volatile		51
 rule	header-shape-macro		8
 rule	lib-open-private		48
-rule	mem-offset-cast		2477
+rule	mem-offset-cast		2472
 rule	mem-offset-index		71
-rule	mem-offset-macro		753
+rule	mem-offset-macro		712
 rule	name-generated		1585
 rule	note-tool-marker		10269
 rule	obj-deleting-dtor		341
 rule	obj-static-guard		29
-rule	obj-this-adjust		1011
+rule	obj-this-adjust		991
 rule	obj-vtable-store		868
 rule	pad-false-offset		4781
 rule	steer-wrapper		1551
-rule	type-private-copy		41387
+rule	type-private-copy		41138
 rule	virt-by-offset		932
-rule	virt-filler		4314
+rule	virt-filler		4290
 cell	00407000	1192	51.0
 cell	00408000	4127	61.1
 cell	00409000	3263	50.0
@@ -1181,7 +1181,7 @@ cell	008AD000	4114	91.5
 cell	008AE000	2222	76.6
 cell	008AF000	3847	161.5
 cell	008B0000	3983	131.2
-cell	008B1000	3828	101.4
+cell	008B1000	3828	100.4
 cell	008B2000	3959	51.8
 cell	008B3000	4360	34.8
 cell	008B4000	3433	51.7
@@ -1241,7 +1241,7 @@ cell	008F8000	4414	80.5
 cell	008F9000	2679	28.5
 cell	008FA000	4312	138.0
 cell	008FB000	3899	83.9
-cell	008FC000	3392	56.6
+cell	008FC000	3392	55.6
 cell	008FD000	3603	59.0
 cell	008FE000	2872	81.6
 cell	008FF000	3692	55.9
@@ -1415,7 +1415,7 @@ cell	009AA000	2639	38.8
 cell	009AB000	1874	37.1
 cell	009AC000	3967	58.0
 cell	009AD000	3436	37.3
-cell	009AE000	3700	45.8
+cell	009AE000	3700	43.8
 cell	009AF000	3855	22.2
 cell	009B0000	4121	93.5
 cell	009B1000	4022	69.5
@@ -1429,11 +1429,11 @@ cell	009B8000	4037	23.0
 cell	009B9000	1828	18.8
 cell	009BA000	1563	14.7
 cell	009BB000	2361	32.0
-cell	009BC000	4045	170.8
-cell	009BD000	4026	123.9
-cell	009BE000	4410	72.1
-cell	009BF000	3952	96.2
-cell	009C0000	5322	58.0
+cell	009BC000	4045	44.1
+cell	009BD000	4026	19.9
+cell	009BE000	4410	27.3
+cell	009BF000	3952	32.8
+cell	009C0000	5322	39.0
 cell	009C1000	2531	71.8
 cell	009C2000	4343	100.2
 cell	009C3000	3771	9.0

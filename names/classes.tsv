@@ -385,3 +385,23 @@ date	functions	old	new	original	grade	version
 2026-12-31	009AAB01	cGZWinGrid_009AAB01	cGZWinGrid	cGZWinGrid	certain	3.cf51.3
 2026-12-31	009AD817	cGZWinGrid_009AD817	cGZWinGrid	cGZWinGrid	certain	3.cf51.3
 2026-12-31	009AE48F	cGZWinGrid_009AE48F	cGZWinGrid	cGZWinGrid	certain	3.cf51.3
+2026-12-31	009BCBC5 009BCC0E	cGZWinTextEdit_009BCBC5	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009BD19B	cTextEditI	cGZWinTextEdit	cGZWinTextEdit	likely	3.cf51.3
+2026-12-31	009BD510 009BD554 009BD593 009BD66E 009BD6B4 009BD997 009BDE57 009BDE87 009BE009 009BE063 009BE0A9 009BE2DB	cTEI2	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009BD610	cTEI2_009BD610	cGZWinTextEdit	cGZWinTextEdit	likely	3.cf51.3
+2026-12-31	009BD71A 009BD9F2 009BDA65 009BDCD1 009BDDC2 009BDEC9 009BDF39	cTEOuter	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009BD7FA	cTEI3	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009BDB00	cTEOuter	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009BDB83 009BEA28	cGZWinTextEdit_009BDB83	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009BDFC7	cGZWinTextEdit_009BDFC7	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009BE179 009BE239	cTEI2	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009BE302	cTEOuter_009BE302	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009BE477	cTEOuter_009BE477	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009BE614	cGZWinTextEdit_009BE614	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009BE7AF	cTEOuter	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009BF162	cTEI2_009BF162	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009BF578 009BF98B	cTEOuter	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009BF776 009BF8A8	cTEI2	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009BFB9C	cGZWinTextEdit_009BFB9C	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009C027E 009C0396	cGZWinTextEdit_009C027E	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
+2026-12-31	009C07E1	cGZWinTextEdit_009C07E1	cGZWinTextEdit	cGZWinTextEdit	certain	3.cf51.3
