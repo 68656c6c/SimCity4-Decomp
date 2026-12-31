@@ -1,0 +1,1 @@
+00938D8E	noratheexplora	Claude Opus 5.6 h38 b: read only, no new form compiled. Mac name cHitMan::ParseHitFile(cIGZFile&); 008105A0 is cHitMan::ParseHitFileFromIGZPersistRecordAsIGZFile(cGZPersistResourceKey&), the caller side. The parameter is a reference and slot 7 is Length(), slot 14 Read(void*, unsigned int); none of that changes the two jump targets that are left.
