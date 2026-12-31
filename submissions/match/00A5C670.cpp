@@ -36,7 +36,10 @@ extern "C" double SplitIntoLevelsBounded(int *levels, int count, double (*points
     static double bestNum;
     static double bestDen = 1.0;
     int split[4];
-    int i, j, k, c, m, used, distinct, level;
+    int i, j, k, c, m, used, distinct;
+    // Found by trial: the unsigned counter with its two casts to int. The binary shows the signed test and conversion, not the type.
+    // Support: the same declaration makes the sibling 0x00A5BFC0 exact; no signed form (over 3,000 texts for the two) does it for either.
+    unsigned int level;                                       // counts down past 0 below
     double num, den, scale, t;
     double first, last;                                       // distance of level 0 and of the last level from the mean level
     double firstSq, lastSq, cross, product;
@@ -134,7 +137,7 @@ extern "C" double SplitIntoLevelsBounded(int *levels, int count, double (*points
     if (distinct == 1) {
         // two groups only: split[1] = split[0]; both loops are in the original
         level = 2;
-        while (--level != -1)
+        while (level--)
             ;
         while (level++)
             split[level + 1] = split[level];
@@ -143,12 +146,12 @@ extern "C" double SplitIntoLevelsBounded(int *levels, int count, double (*points
     variance[2] = 0.0;
     levelSum[2] = 0.0;
     sum[2][0] = sum[2][1] = sum[2][2] = 0.0;
-    m = 0;
     level = 0;
+    m = 0;
     used = 0;
-    for (; level < 4; level++) {
+    for (; (int)level < 4; level++) {
         for (; m < split[level]; m++) {
-            double position = level;
+            double position = (int)level;
             levelSum[2] += position * w[m];
             variance[2] += position * position * w[m];
             sum[2][0] += position * p[m][0];
@@ -194,4 +197,3 @@ extern "C" double SplitIntoLevelsBounded(int *levels, int count, double (*points
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00A5C670
