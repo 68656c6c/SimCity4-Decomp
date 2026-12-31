@@ -1,7 +1,5 @@
 // cSC4StringSpecificationOccupantFilter::BuildFromParts (0x005EA610): reads the bounds, occupant types, building types and
 // network levels of an occupant filter from the words of its specification text.
-// codegen-only: the game's STLport containers allocate through the allocator proxy (counts in the inlining cost)
-#define _STLP_DONT_USE_NESTED_TCLASS_THROUGHT_TPARAM 1
 #include <vector>
 #include <float.h>
 #include <stdlib.h>
@@ -170,7 +168,7 @@ void cSC4StringSpecificationOccupantFilter::BuildFromParts(const std::vector<cRZ
 		cRZString positionKey("Position:");
 		if (part.Find(positionKey, 0, false) == 0)
 		{
-			cRZString value(part, positionKey.length(), part.size() - positionKey.length());
+			cRZString value(part, positionKey.length(), part.length() - positionKey.length());
 			bounds.min[0] = atoi(value.SplitToken(" ").c_str());
 			bounds.min.y = -FLT_MAX;
 			bounds.min[2] = atoi(value.SplitToken(" ").c_str());
@@ -182,7 +180,7 @@ void cSC4StringSpecificationOccupantFilter::BuildFromParts(const std::vector<cRZ
 		cRZString rectKey("Rect:");
 		if (part.Find(rectKey, 0, false) == 0)
 		{
-			cRZString value(part, rectKey.length(), part.size() - rectKey.length());
+			cRZString value(part, rectKey.length(), part.length() - rectKey.length());
 			bounds.min[0] = atoi(value.SplitToken(" ").c_str());
 			bounds.min[1] = -FLT_MAX;
 			bounds.min[2] = atoi(value.SplitToken(" ").c_str());
@@ -194,7 +192,7 @@ void cSC4StringSpecificationOccupantFilter::BuildFromParts(const std::vector<cRZ
 		cRZString boxKey("BBox:");
 		if (part.Find(boxKey, 0, false) == 0)
 		{
-			cRZString value(part, boxKey.length(), part.size() - boxKey.length());
+			cRZString value(part, boxKey.length(), part.length() - boxKey.length());
 			bounds.min[0] = atoi(value.SplitToken(" ").c_str());
 			bounds.min[1] = atoi(value.SplitToken(" ").c_str());
 			bounds.min[2] = atoi(value.SplitToken(" ").c_str());
@@ -206,7 +204,7 @@ void cSC4StringSpecificationOccupantFilter::BuildFromParts(const std::vector<cRZ
 		cRZString cellKey("Cell:");
 		if (part.Find(cellKey, 0, false) == 0)
 		{
-			cRZString value(part, cellKey.length(), part.size() - cellKey.length());
+			cRZString value(part, cellKey.length(), part.length() - cellKey.length());
 			bounds.min.x = atoi(value.SplitToken(" ").c_str()) / 16;
 			bounds.min.y = -FLT_MAX;
 			bounds.min.z = atoi(value.SplitToken(" ").c_str()) / 16;
@@ -218,7 +216,7 @@ void cSC4StringSpecificationOccupantFilter::BuildFromParts(const std::vector<cRZ
 		cRZString cellRectKey("CellRect:");
 		if (part.Find(cellRectKey, 0, false) == 0)
 		{
-			cRZString value(part, cellRectKey.length(), part.size() - cellRectKey.length());
+			cRZString value(part, cellRectKey.length(), part.length() - cellRectKey.length());
 			bounds.min[0] = atoi(value.SplitToken(" ").c_str()) / 16;
 			bounds.min[1] = -FLT_MAX;
 			bounds.min[2] = atoi(value.SplitToken(" ").c_str()) / 16;
@@ -297,3 +295,4 @@ void cSC4StringSpecificationOccupantFilter::BuildFromText(const cIGZString &text
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6
+// submitted: noratheexplora; model Claude Opus 5.6
