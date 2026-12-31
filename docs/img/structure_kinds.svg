@@ -7,8 +7,8 @@
 <rect x='330' y='40' width='108.1' height='18' rx='3' fill='#e8963a'/>
 <text x='446.1' y='54' fill='#8b949e' font-weight='600'>11,847 (16%)</text>
 <text x='318' y='82' fill='#8b949e' text-anchor='end'>Placeholder members and virtual functions</text>
-<rect x='330' y='68' width='83.3' height='18' rx='3' fill='#e8963a'/>
-<text x='421.3' y='82' fill='#8b949e' font-weight='600'>9,126 (12%)</text>
+<rect x='330' y='68' width='83.0' height='18' rx='3' fill='#e8963a'/>
+<text x='421.0' y='82' fill='#8b949e' font-weight='600'>9,097 (12%)</text>
 <text x='318' y='110' fill='#8b949e' text-anchor='end'>Memory reached by offset or address</text>
 <rect x='330' y='96' width='49.2' height='18' rx='3' fill='#e8963a'/>
 <text x='387.2' y='110' fill='#8b949e' font-weight='600'>5,395 (7%)</text>
