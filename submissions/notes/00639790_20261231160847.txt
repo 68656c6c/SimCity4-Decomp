@@ -1,0 +1,1 @@
+00639790	68656c6c	0.037 (was 0.038): an empty destructor on cSegment beside the copy constructor. It gives the registers of the binary where the front row block calls mSegments.insert (0063A3BF add eax, ecx; 0063A3C2 push eax). Combinations of eight and more changes score 0.035, each part without a reason in the binary; not filed.
