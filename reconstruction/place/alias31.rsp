@@ -1,3 +1,4 @@
+"/alternatename:?Method9A91D4@cGridCellMap@@QAEHPAH@Z=?GetMinUsedCol@?$cRZSparseMatrix@PAX@@QAEHPAH@Z"
 "/alternatename:?Method9A9225@Mat@@QAEHABQAX@Z=?GetMaxUsedCol@?$cRZSparseMatrix@PAX@@QAEHPAH@Z"
 "/alternatename:?Method9A9B7D@cGridCellMap@@QAEHH@Z=?GetColCountForRow@?$cRZSparseMatrix@PAX@@QAEHH@Z"
 "/alternatename:?Method9A9B9E@cGridCellMap@@QAEHH@Z=?GetRowCountForCol@?$cRZSparseMatrix@PAX@@QAEHH@Z"
@@ -909,4 +910,3 @@
 "/alternatename:?ParseFloat_005A0120@@YAMPBUItem_005A0120@@@Z=?ParseFloat_0067BBA0@@YAMPAUtToken_0067BBA0@@@Z"
 "/alternatename:?ParseFloat_005A08E0@@YAMABUArg@@@Z=?ParseFloat_0067BBA0@@YAMPAUtToken_0067BBA0@@@Z"
 "/alternatename:?ParseFloat_005A16B0@@YAMABVcRZString@@@Z=?ParseFloat_0067BBA0@@YAMPAUtToken_0067BBA0@@@Z"
-"/alternatename:?ParseFloat_005A30B0@@YAMABVcRZString@@@Z=?ParseFloat_0067BBA0@@YAMPAUtToken_0067BBA0@@@Z"

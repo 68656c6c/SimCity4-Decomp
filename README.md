@@ -10,7 +10,7 @@ goal is idiomatic, well-structured C++ with meaningful names, which people can r
 
 ![Share of the executable that matches](docs/img/overview_matching.svg)
 
-6,226.3 KB of 6,449.9 KB of code. The target is all of it.
+6,227.1 KB of 6,449.9 KB of code. The target is all of it.
 
 **2. Structural: is it built the way a C++ programmer would build it?**
 
@@ -61,7 +61,7 @@ How it is measured: [docs/structural-review.md](docs/structural-review.md).
 | Probably original | some evidence for it, but weaker or not measured | 1,711 | 5.80% |
 | Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,412 | 31.93% |
 | Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 2,536 | 8.60% |
-| No real name | made by a tool, or says little (`F`, `tmp`) | 7,721 | 26.19% |
+| No real name | made by a tool, or says little (`F`, `tmp`) | 7,722 | 26.19% |
 
 The chart at the top shows these shares per day, all judged with the evidence of today. Integrated functions only, without those that only pass a call on. For many functions no original name can be found; there the target means a name that somebody has checked against the code. Such checks are not recorded yet.
 
@@ -102,7 +102,7 @@ For another 2,949 functions there is only an estimate; they are not in the table
 | --- | ---: | ---: | ---: |
 | **Game code integrated** | 4,208.3 KB of 4,328.2 KB | **97.23%** | 19,508 of 19,562 |
 | Game code near or better | 4,312.1 KB | 99.63% | 19,552 |
-| Whole executable integrated | 6,226.3 KB of 6,449.9 KB | 96.53% | 35,522 of 35,649 |
+| Whole executable integrated | 6,227.1 KB of 6,449.9 KB | 96.55% | 35,523 of 35,649 |
 
 "Integrated" counts functions merged into the source tree plus 0.0 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -112,7 +112,7 @@ For another 2,949 functions there is only an estimate; they are not in the table
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Game code (0x407000-0x864B60) | 19,562 | 4,328.2 | 97.23% | 99.63% | 0.0 | 103.8 | 16.2 | 0.0 | 0.0 | 0.0 |
 | Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 96.74% | 99.75% | 0.0 | 45.1 | 1.9 | 1.9 | 0.0 | 0.0 |
-| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 91.23% | 97.24% | 0.0 | 37.6 | 2.8 | 13.2 | 1.3 | 0.0 |
+| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 91.37% | 97.24% | 0.0 | 36.7 | 2.8 | 13.2 | 1.3 | 0.0 |
 
 <details>
 <summary>Map of the binary, progress over time and what is left to match</summary>

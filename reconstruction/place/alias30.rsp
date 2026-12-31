@@ -1,3 +1,4 @@
+"/alternatename:?IsPastDeadline_0070F460@cTimeSlice_0070F460@@QAE_NXZ=?IsExpired@cSC4LimitTimer_0068BF50@@QBE_NXZ"
 "/alternatename:?IsPastDeadline_0070F6E0@cTimeSlice_0070F6E0@@QAE_NXZ=?IsExpired@cSC4LimitTimer_0068BF50@@QBE_NXZ"
 "/alternatename:?IsPathSeparator@@YA_NH@Z=?FUN_005f8fe0@@YAID@Z"
 "/alternatename:?IsPathSeparator_00895564@@YA_ND@Z=?FUN_005f8fe0@@YAID@Z"
@@ -902,4 +903,3 @@
 "/alternatename:?Method6F6EE0@cSC4ResidentialSimulator_006FF520@@QAEXXZ=?FUN_006f6ee0@@YIXH@Z"
 "/alternatename:?Method9A917D@cGridCellMap@@QAEHPAH@Z=?GetMinUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z"
 "/alternatename:?Method9A91A6@cGridCellMap@@QAEHPAH@Z=?GetMaxUsedRow@?$cRZSparseMatrix@PAX@@QAEHPAH@Z"
-"/alternatename:?Method9A91D4@cGridCellMap@@QAEHPAH@Z=?GetMinUsedCol@?$cRZSparseMatrix@PAX@@QAEHPAH@Z"

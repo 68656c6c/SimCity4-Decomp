@@ -1,3 +1,5 @@
+"/alternatename:?TakeBlock_004F7300@cInstancePool_004F7300@@AAEPAXXZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
+"/alternatename:?TakeBlock_004F9D70@Pool_004F9D70@@QAEPAXXZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
 "/alternatename:?TakeBlock_006C3100@cPoolRing_006C3100@@QAEPAXXZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
 "/alternatename:?TakeBlock_0070FB70@cPool_00b0d484_0070FB70@@QAEPAXXZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
 "/alternatename:?TakeResult@TexturedClipper_00618B00@@QAEGAAV?$vector@DV?$MeshAlloc_00618B00@D@@@_STL@@AAV?$vector@GV?$MeshAlloc_00618B00@G@@@3@@Z=?F@S24@@QAEHPAUBuf_00616DA0@@PAH@Z"
@@ -915,5 +917,3 @@
 "/alternatename:?UpdateVolume_00946C2C@cFreshCellPlayer_00946C2C@@IAEXXZ=?UpdateVolume@cFreshCellPlayer@@IAEXXZ"
 "/alternatename:?UpdateWater_006E7B60@cSC4PollutionSimulator_006E7B60@@QAEXXZ=?UpdatePollutionVisualEffect@cSC4PollutionSimulator_006E63C0@@QAEXXZ"
 "/alternatename:?UpdateWealth_006C3100@cSC4Lot_006C3100@@QAEXXZ=?FUN_006c1430@Lot6C1_006C1430@@QAEXXZ"
-"/alternatename:?UpdateZoom_007F53C0@cSC4View3DWin_007F53C0@@QAEXXZ=?UpdateZoomButtons@cSC4View3DWin@@QAEXXZ"
-"/alternatename:?Update_004209D0@G226_Win54_0054A660@@QAEXXZ=?DoPaint@W@@QAEXXZ"

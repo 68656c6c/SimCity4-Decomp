@@ -132,6 +132,7 @@ void lib_A2A000(unsigned char *data, int format, unsigned char *dst, int noHeade
 				PutKind(header, bigSize, 0x18, tileW, tileH);
 			lib_A598B0(pixels, header, 0);
 		}
+		// codegen-only: tested again in place of an else; known only from the bytes (with else two stack slots change places)
 		if (!noHeader) {
 			if (bigSize)
 				PutBytes(data + 2, size, 4);
@@ -147,10 +148,8 @@ void lib_A2A000(unsigned char *data, int format, unsigned char *dst, int noHeade
 		} else {
 			lib_A27950(w, h, stride, (unsigned int *)pixels, dst);
 		}
-		FreeBlock(pixels);
 	}
+	FreeBlock(pixels);
 	FreeBlock(header);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00A2A000

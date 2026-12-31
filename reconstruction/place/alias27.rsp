@@ -753,6 +753,7 @@
 "/alternatename:?Gimex_Alloc_90CD3D_00A1EDC0@@YGPAXI@Z=?Gimex_Alloc@@YGPAXI@Z"
 "/alternatename:?Gimex_Alloc_90CD3D_00A22340@@YGPAXI@Z=?Gimex_Alloc@@YGPAXI@Z"
 "/alternatename:?Gimex_Alloc_90CD3D_00A29BF0@@YGPAXI@Z=?Gimex_Alloc@@YGPAXI@Z"
+"/alternatename:?Gimex_Free_90CD4A@@YG_NPAX@Z=?Gimex_Free@@YG_NPAX@Z"
 "/alternatename:?Gimex_Free_90CD4A_00A0FAA0_00A0FAA0@@YGHPAX@Z=?Gimex_Free@@YG_NPAX@Z"
 "/alternatename:?Gimex_Free_90CD4A_00A102B0_00A102B0@@YGHPAX@Z=?Gimex_Free@@YG_NPAX@Z"
 "/alternatename:?Gimex_Free_90CD4A_00A1E680@@YG_NPAX@Z=?Gimex_Free@@YG_NPAX@Z"
@@ -827,4 +828,3 @@
 "/alternatename:?Grow_005C62B0@MsgPool_005C62B0@@QAEXXZ=?FUN_005a61b0@@YIXPAI@Z"
 "/alternatename:?Grow_005EBC60@G137P_005EBE20@@QAEXH@Z=?FUN_005ebc60@@YIXHHH@Z"
 "/alternatename:?Grow_006C26D0@Pool_006C26D0@@QAEPAXXZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
-"/alternatename:?Grow_00739FC0@T739_00739FC0@@QAEXPAUE739_00739FC0@@ABU2@ABUTT739_00739FC0@@I_N@Z=?_M_insert_overflow@?$vector@US36_279_007386A0@@V?$allocator@US36_279_007386A0@@@_STL@@@_STL@@IAEXPAUS36_279_007386A0@@ABU3@ABU__false_type@2@I_N@Z"

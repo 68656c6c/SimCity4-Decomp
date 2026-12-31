@@ -1,3 +1,5 @@
+"/alternatename:?Shutdown_0050BA50@cWatercraftBase_0056D0E0@@QAEXXZ=?Shutdown@AU842@@QAEDXZ"
+"/alternatename:?Shutdown_005110A0@G193_00552D00@@QAEXXZ=?Shutdown@C51_005110A0@@QAE_NXZ"
 "/alternatename:?Shutdown_005e8980@Occ842@@QAEDXZ=?Shutdown@G74G_Occ_005E8980@@QAE_NXZ"
 "/alternatename:?Shutdown_005fafd0@VIC_4bac30@@QAE_NXZ=?Shutdown@G82_005FAFD0@@QAE_NXZ"
 "/alternatename:?Shutdown_006AC860@G197H_006E0310@@QAEXXZ=?FUN_006ac860@@YIDH@Z"
@@ -1007,5 +1009,3 @@
 "/alternatename:?TakeBlock@cNodePool@@QAEPAXXZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
 "/alternatename:?TakeBlock_004B4710@cFixedPool_004B4710@@QAEPAUsFreeBlock_004B4710@@XZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
 "/alternatename:?TakeBlock_004B4DE0@cPoolRing_004B4DE0@@QAEPAXXZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
-"/alternatename:?TakeBlock_004F7300@cInstancePool_004F7300@@AAEPAXXZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
-"/alternatename:?TakeBlock_004F9D70@Pool_004F9D70@@QAEPAXXZ=?TakeBlock@cPoolRing@@QAEPAXXZ"

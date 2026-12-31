@@ -1,3 +1,4 @@
+"/alternatename:?RbDecrement_0040D500@@YAPAU_Rb_tree_node_base@_STL@@PAU12@@Z=?G128_0040D500@@YAPAUG128N_0040D500@@PAU1@@Z"
 "/alternatename:?RbIncrement@@YAPAXPAX@Z=?G78Inc_0040D4C0@@YAPAUG78N_0040D4C0@@PAU1@@Z"
 "/alternatename:?RbRebalanceForErase@@YAPAUtRbNode@@PAU1@PAPAU1@11@Z=?RbRebalanceForErase_0040DAF0@@YAPAURbN_0040DAF0@@PAU1@AAPAU1@11@Z"
 "/alternatename:?RbRotLeft_40D540_0040DAF0@@YAXPAURbN_0040DAF0@@AAPAU1@@Z=?d26RotateLeft_40D540@@YAXPAUd26Node_0040D540@@PAPAU1@@Z"
@@ -921,5 +922,3 @@
 "/alternatename:?Release@cPieWinB2@@UAEIXZ$D=?F008FB72E@tkS1@@QAEXXZ"
 "/alternatename:?Release@cPieWinB2@@WNI@AEIXZ=?Release@cGZWinSpinner@@WNI@AEIXZ"
 "/alternatename:?Release@cPieWinBar@@UAEIXZ=?F008FB72E@tkS1@@QAEXXZ"
-"/alternatename:?Release@cPieWinBar@@UAEIXZ$F=?F008FB72E@tkS1@@QAEXXZ"
-"/alternatename:?Release@cPieWinBar@@WCCM@AEIXZ=?Release@cPieWinB2@@WCCM@AEIXZ"

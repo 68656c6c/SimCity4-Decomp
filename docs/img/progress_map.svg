@@ -353,7 +353,7 @@
 <text x='911.99' y='912' fill='#8b949e' font-size='10'>cGZLegacyControl</text>
 <path d='M383.24 889 V887 H436.79 V889' fill='none' stroke='#8b949e' stroke-width='1' stroke-opacity='0.7'/>
 <text x='383.24' y='884' fill='#8b949e' font-size='10'>cHTMLDocument</text>
-<text x='16' y='1042' fill='#8b949e' font-weight='600' font-size='14'>Libraries and runtime</text><text x='200' y='1042' fill='#8b949e' font-size='11'>0x9E0000-0xA7FA2D, 626.2 KB of functions, 91.23% integrated</text>
+<text x='16' y='1042' fill='#8b949e' font-weight='600' font-size='14'>Libraries and runtime</text><text x='200' y='1042' fill='#8b949e' font-size='11'>0x9E0000-0xA7FA2D, 626.2 KB of functions, 91.37% integrated</text>
 <text x='86' y='1073' fill='#8b949e' font-size='10' text-anchor='end'>0x9E0000</text>
 <rect x='92' y='1063' width='990.00' height='13' fill='#8b949e' fill-opacity='0.25'/>
 <text x='86' y='1101' fill='#8b949e' font-size='10' text-anchor='end'>0xA10000</text>
@@ -377,9 +377,7 @@
 <rect x='453.74' y='1091' width='10.88' height='13' fill='#3b8eea'/>
 <rect x='464.62' y='1091' width='116.82' height='13' fill='#2f9e44'/>
 <rect x='581.44' y='1091' width='22.55' height='13' fill='#3b8eea'/>
-<rect x='604.00' y='1091' width='24.25' height='13' fill='#2f9e44'/>
-<rect x='628.25' y='1091' width='4.51' height='13' fill='#3b8eea'/>
-<rect x='632.76' y='1091' width='449.24' height='13' fill='#2f9e44'/>
+<rect x='604.00' y='1091' width='478.00' height='13' fill='#2f9e44'/>
 <rect x='92.00' y='1119' width='541.41' height='13' fill='#2f9e44'/>
 <rect x='633.41' y='1119' width='22.24' height='13' fill='#3b8eea'/>
 <rect x='655.64' y='1119' width='2.82' height='13' fill='#2f9e44'/>

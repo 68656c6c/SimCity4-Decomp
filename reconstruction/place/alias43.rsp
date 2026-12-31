@@ -1,3 +1,4 @@
+"/alternatename:?_M_insert_overflow@?$vector@UTravelPoint@@V?$allocator@UTravelPoint@@@_STL@@@_STL@@IAEXPAUTravelPoint@@ABU3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UcRZRect@@V?$allocator@UcRZRect@@@_STL@@@_STL@@IAEXPAUcRZRect@@ABU3@ABU__false_type@2@I_N@Z"
 "/alternatename:?_M_insert_overflow@?$vector@UVectorPair_00728000@@V?$allocator@UVectorPair_00728000@@@_STL@@@_STL@@IAEXPAUVectorPair_00728000@@ABU3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UWh_004F63B0@@V?$allocator@UWh_004F63B0@@@_STL@@@_STL@@IAEXPAUWh_004F63B0@@ABU3@ABU__false_type@2@I_N@Z"
 "/alternatename:?_M_insert_overflow@?$vector@UVertex_656150_00656150@@V?$allocator@UVertex_656150_00656150@@@_STL@@@_STL@@IAEXPAUVertex_656150_00656150@@ABU3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UcMeshVertex@@V?$allocator@UcMeshVertex@@@_STL@@@_STL@@IAEXPAUcMeshVertex@@ABU3@ABU__false_type@2@I_N@Z"
 "/alternatename:?_M_insert_overflow@?$vector@UVisit65_00659240@@V?$allocator@UVisit65_00659240@@@_STL@@@_STL@@IAEXPAUVisit65_00659240@@ABU3@ABU__false_type@2@I_N@Z=?_M_insert_overflow@?$vector@UsLuaReg@@V?$allocator@UsLuaReg@@@_STL@@@_STL@@IAEXPAUsLuaReg@@ABU3@ABU__false_type@2@I_N@Z"
@@ -455,6 +456,3 @@
 "/alternatename:?a0_006D4680@A_6D4680_006D4680@@UAEXXZ=?FactSecond_005D4A10@@YAXXZ"
 "/alternatename:?a0_006D4680@D_6D4680_006D4680@@UAEXXZ=?QueryInterface@cSC4NeighborConnection@@UAE_NIPAPAX@Z"
 "/alternatename:?a0_006E1F80@A6E_006E1F80@@UAEXXZ=?FactSecond_005D4A10@@YAXXZ"
-"/alternatename:?a0_006E1F80@C6E_006E1F80@@UAEXXZ=?QI@D216_006E0060@@UAE_NIPAPAX@Z"
-"/alternatename:?a0_006F6900@gm1322_X_6F6900_006F6900@@UAEXXZ=?FactSecond_005D4A10@@YAXXZ"
-"/alternatename:?a0_00704120@IA_70_00704120@@UAEXXZ=?FactSecond_005D4A10@@YAXXZ"

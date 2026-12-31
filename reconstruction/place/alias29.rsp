@@ -1,3 +1,4 @@
+"/alternatename:?Ins712120@G185O_0060DA50_Tab_0060DA50@@QAEPAUG185O_0060DA50_Pair_0060DA50@@PBU2@@Z=?FindOrInsert@H252_00712120@@QAEPAUP252_00712120@@ABU2@@Z"
 "/alternatename:?Ins77d7e0@G117D_Vec_0077E550@@QAEXPAUG117D_E_0077E550@@PBU2@PAXHH@Z=?_M_insert_overflow@?$vector@UBudgetItem@@V?$allocator@UBudgetItem@@@_STL@@@_STL@@IAEXPAUBudgetItem@@ABU3@ABU__false_type@2@I_N@Z"
 "/alternatename:?Ins@G124T_007A0AE0@@QAEXPAPAUG124N_007A0AE0@@PAU2@1PBUG124V_007A0AE0@@H@Z=?_M_insert@?$_Rb_tree@UV3@@U1@U?$_Identity@UV3@@@_STL@@U?$less@UV3@@@3@V?$allocator@UV3@@@3@@_STL@@AAE?AU?$_Rb_tree_iterator@UV3@@U?$_Nonconst_traits@UV3@@@_STL@@@2@PAU_Rb_tree_node_base@2@0ABUV3@@0@Z"
 "/alternatename:?Ins@G175_M_006721C0@@QAEXPAUG175_It_006721C0@@U2@ABUG175_P_006721C0@@@Z=?insert_unique@T_006718D0@@QAE?AUI_006718D0@@U2@PBK@Z"
@@ -516,4 +517,3 @@
 "/alternatename:?IsOver@cTimeLimit@@QAE_NXZ=?IsExpired@cSC4LimitTimer_0068BF50@@QBE_NXZ"
 "/alternatename:?IsOverTerrain_004D9B90@cSC4ViewInputControlTerrainScrubber_004D9B90@@AAE_NHH@Z=?F@G125C_004D8CB0@@QAE_NMM@Z"
 "/alternatename:?IsPastDeadline@cTimeSlice_0071D440@@QAE_NXZ=?IsExpired@cSC4LimitTimer_0068BF50@@QBE_NXZ"
-"/alternatename:?IsPastDeadline_0070F460@cTimeSlice_0070F460@@QAE_NXZ=?IsExpired@cSC4LimitTimer_0068BF50@@QBE_NXZ"
