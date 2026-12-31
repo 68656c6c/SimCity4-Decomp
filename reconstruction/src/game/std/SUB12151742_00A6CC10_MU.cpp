@@ -217,5 +217,3 @@ void cTileGrid_00A6CF00::Setup(const cTileSize_00A6CF00 &size, unsigned minTile,
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 00555350
 #include <hash_map>
 struct RC555 { int w[4]; RC555(const RC555& o); };
 struct V555 { int a, b, c, d; RC555 r; };

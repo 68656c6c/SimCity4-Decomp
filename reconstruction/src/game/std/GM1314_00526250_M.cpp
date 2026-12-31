@@ -1,4 +1,3 @@
-//@@block 00526250
 #include <hash_map>
 struct K1314_00526250 { unsigned short a, b; K1314_00526250(const K1314_00526250 &o) : a(o.a), b(o.b) {} };
 inline bool operator==(const K1314_00526250 &x, const K1314_00526250 &y) { return x.a == y.a && x.b == y.b; }

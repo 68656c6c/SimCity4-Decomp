@@ -1,15 +1,9 @@
-//@@block 007FDB80
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-
-struct Seq79_007FDB80 { char pad_0xad[0xc]; unsigned short w0c; bool Check(); };
-struct Cnt79_007FDB80 { V1 V1 V1 virtual unsigned short* S3(); };
+struct Seq79_007FDB80 { char unknown_0x00[0xc]; unsigned short w0c; bool Check(); };
+struct Cnt79_007FDB80 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual unsigned short* S3(); };
 struct Anim79_007FDB80 {
-    V4 V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
     virtual void SetFrame_007FDB80(int);
     char pad_0x4[0x30 - 4];
     Cnt79_007FDB80* m30;
@@ -75,8 +69,7 @@ int Anim79_007FDB80::Tick()
             }
             if (mMode == 3)
             {
-                int a_20 = n - 1;
-                SetFrame_007FDB80(a_20);
+                SetFrame_007FDB80(n - 1);
                 return 2;
             }
             if (mMode == 2)

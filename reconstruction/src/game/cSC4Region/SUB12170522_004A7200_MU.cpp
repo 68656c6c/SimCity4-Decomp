@@ -1,26 +1,25 @@
 #include <hash_map>
 #include <string>
 #include "cRZString.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 typedef unsigned int uint;
 
 struct CityT_004A7200 {
-    V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04();
     virtual void Release();
-    V1
+    virtual void vfn_0x0c();
     virtual void f10();
-    V1
+    virtual void vfn_0x14();
     virtual void f18(int a, int b, int c);
-    V16 V4
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
     virtual uint Id();
     virtual void SetId(uint id);
-    V1 V1
+    virtual void vfn_0x74(); virtual void vfn_0x78();
     virtual void f7c(cRZString* s);
-    V1
+    virtual void vfn_0x80();
     virtual void f84(cRZString* s);
 };
 struct Entry_004A7200 { CityT_004A7200* city; };
@@ -35,12 +34,13 @@ char SetAttr_004A7200(cRZString* a, int b, int c);
 bool ReadCity_004A7200(cRZString* a, CityT_004A7200** out);
 char WriteCity_004A7200(cRZString* a, CityT_004A7200* c);
 struct Region_004A7200 {
-    V4 V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void f20();
     virtual void f24();
-    V1
+    virtual void vfn_0x28();
     virtual Entry_004A7200* Find(int x, int y);
-    V1 V1
+    virtual void vfn_0x30(); virtual void vfn_0x34();
     virtual void Remove(Entry_004A7200** e);
     char pad[0x4c];
     CityMap_004A7200 tbl;
@@ -107,4 +107,3 @@ done:
     return ok;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 005C0150
 #include <string>
 #include <vector>
 #include "cRZAutoRefCount.h"
@@ -101,4 +100,3 @@ cTransformedEffect_005C0150::cTransformedEffect_005C0150()
 {
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

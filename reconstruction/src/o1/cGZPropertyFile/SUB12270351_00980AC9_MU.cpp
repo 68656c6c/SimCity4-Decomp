@@ -175,4 +175,3 @@ bool cGZPropertyFile_00980AC9::ReadAll(cIGZPropertyIO_00980AC9 *io)
 	return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

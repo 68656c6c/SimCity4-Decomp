@@ -10,10 +10,20 @@ struct Arg {
     V4 V4 V1 V1 V1 virtual void GetUint(unsigned*);
     V4 V4 V1 V1 V1 virtual void GetFloat(float*);
 };
-struct Args_0051D220 { V1 V1 V1 virtual unsigned Count(); V1 virtual Arg* Get(int); };
+struct Args_0051D220 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual unsigned Count(); virtual void vfn_0x10(); virtual Arg* Get(int); };
 struct Var_0051D220 { char d[0x14]; Var_0051D220 *Set(void*); void Clear(); };
-struct Ret_0051D220 { V4 V1 V1 V1 virtual void Push(int,Var_0051D220*); };
-struct Ctx_0051D220 { V4 V4 virtual int f8(int); V4 V4 V1 virtual int f18(int); };
+struct Ret_0051D220 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Push(int,Var_0051D220*); };
+struct Ctx_0051D220 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual int f8(int);
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44();
+    virtual int f18(int); };
 struct Auto_0051D220 { V64 V4 virtual void f68(); };
 extern float g_zero_0051D220;
 unsigned __cdecl ArgToID_0051D220(Arg*);
@@ -58,4 +68,3 @@ char __cdecl sCreateAutomaton_0051D220(int a1, Args_0051D220* args, Ret_0051D220
     return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

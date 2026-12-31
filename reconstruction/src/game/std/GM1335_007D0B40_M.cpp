@@ -1,4 +1,3 @@
-//@@block 007D0B40
 #include <vector>
 struct Y_007D0B40 { std::vector<long> a; std::vector<unsigned long> b; std::vector<unsigned int> c; };
 struct E_007D0B40 { int a; std::vector<Y_007D0B40> v; };

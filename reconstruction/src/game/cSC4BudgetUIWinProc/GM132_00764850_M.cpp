@@ -182,7 +182,7 @@ virtual void vfn_0x24(int a, G132AC_Y_00764850 *y, int b);
 G132AC_G_00764850 *__cdecl G132AC_F913C46();
 struct G132AC_00764850 {
  virtual void v0();
- char pad_0xad[0xc];
+ char unknown_0x04[0xc];
  G132AC_P_00764850 *p10; G132AC_Q_00764850 *p14;
  char pad_0x18[0x150-0x18];
  float f[12];

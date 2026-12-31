@@ -1,9 +1,6 @@
 // The parameter is translated in place, as in the matched neighbour 0x00610AD0.
 #include <vector>
 #include "gzcom.h"
-#define SLOT_(n) virtual void vfn_##n();
-#define SLOT(n) SLOT_(n)
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 
 struct tPathMapping_00610B40   // 16 bytes, filled by AddUKPathMapping (0x00612610); the field names are inferred
 {
@@ -16,7 +13,9 @@ struct tPathMapping_00610B40   // 16 bytes, filled by AddUKPathMapping (0x006126
 class cSC4NetworkManager_00610B40 : public cIGZUnknown
 {
 public:
-	SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT(0x30) SLOT(0x34) SLOT(0x38)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual uint32_t MapPath(uint32_t path);   // +0x3c
 
 private:
@@ -42,4 +41,3 @@ uint32_t cSC4NetworkManager_00610B40::MapPath(uint32_t path)
 	return path;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

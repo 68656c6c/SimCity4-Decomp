@@ -1,4 +1,3 @@
-//@@block 005DC3A0
 struct VB_5DC3A0_005DC3A0 { unsigned char *b, *e, *c; void resize(unsigned int, unsigned char const &); };
 struct DB_5DC3A0_005DC3A0 {
     virtual void s0_005DC3A0(); virtual void s1(); virtual void s2(); virtual void s3_005DC3A0(); virtual void s4_005DC3A0(); virtual void s5_005DC3A0(); virtual void s6_005DC3A0(); virtual void s7_005DC3A0(); virtual void s8_005DC3A0(); virtual void s9_005DC3A0(); virtual void s10_005DC3A0(); virtual void s11_005DC3A0(); virtual void s12_005DC3A0(); virtual void s13_005DC3A0(); virtual void s14_005DC3A0(); virtual void s15_005DC3A0(); virtual void s16_005DC3A0(); virtual void s17_005DC3A0(); virtual void s18_005DC3A0(); virtual void s19_005DC3A0();

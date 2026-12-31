@@ -26,6 +26,3 @@ unsigned long *G198_V_00802C00::Insert(unsigned long *pos, const unsigned long *
     return start + n;
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/_unsorted/GM198_00802C00_M.cpp

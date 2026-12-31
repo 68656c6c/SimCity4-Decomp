@@ -145,4 +145,3 @@ cNet_0081F4A0::cNet_0081F4A0()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

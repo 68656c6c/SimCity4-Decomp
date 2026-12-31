@@ -39,4 +39,3 @@ struct cSelectedCell
 
 template cSelectedCell &std::hash_map<uint32_t, cSelectedCell>::operator[](const uint32_t &);
 // @place 00751540 ??A?$hash_map@IUcSelectedCell@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUcSelectedCell@@@_STL@@@3@@_STL@@QAEAAUcSelectedCell@@ABI@Z
-// submitted: noratheexplora; model Claude Opus 5.6

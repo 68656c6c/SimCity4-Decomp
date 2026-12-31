@@ -1,35 +1,44 @@
-//@@block 0079F7F0
 #include <vector>
 #include <algorithm>
 #include "gzcom.h"
-#define PV_0079F7F0(n) virtual void pv##n();
 struct Key79_0079F7F0 { unsigned long a; unsigned long b; unsigned long c; unsigned long d; };
 struct Msg79_0079F7F0 : cIGZUnknown {
-    PV_0079F7F0(3) PV_0079F7F0(4) PV_0079F7F0(5) PV_0079F7F0(6)
+    virtual void pv3(); virtual void pv4(); virtual void pv5(); virtual void pv6();
     virtual unsigned long GetType();
-    PV_0079F7F0(8) PV_0079F7F0(9) PV_0079F7F0(10)
+    virtual void pv8(); virtual void pv9(); virtual void pv10();
     virtual void GetKey(Key79_0079F7F0*);
 };
 struct Typed79_0079F7F0 : cIGZUnknown {
-    PV_0079F7F0(3) PV_0079F7F0(4) PV_0079F7F0(5) PV_0079F7F0(6)
+    virtual void pv3(); virtual void pv4(); virtual void pv5(); virtual void pv6();
     virtual unsigned long GetType();
 };
 struct Filter79_0079F7F0 : cIGZUnknown {
     virtual bool Accept(Msg79_0079F7F0*);
 };
 struct Set79_0079F7F0 : cIGZUnknown {
-    PV_0079F7F0(3) PV_0079F7F0(4) PV_0079F7F0(5) PV_0079F7F0(6) PV_0079F7F0(7) PV_0079F7F0(8) PV_0079F7F0(9) PV_0079F7F0(10) PV_0079F7F0(11) PV_0079F7F0(12) PV_0079F7F0(13) PV_0079F7F0(14) PV_0079F7F0(15)
-    PV_0079F7F0(16) PV_0079F7F0(17) PV_0079F7F0(18) PV_0079F7F0(19) PV_0079F7F0(20) PV_0079F7F0(21)
+    virtual void pv3(); virtual void pv4(); virtual void pv5(); virtual void pv6();
+    virtual void pv7(); virtual void pv8(); virtual void pv9(); virtual void pv10();
+    virtual void pv11(); virtual void pv12(); virtual void pv13(); virtual void pv14();
+    virtual void pv15();
+    virtual void pv16(); virtual void pv17(); virtual void pv18(); virtual void pv19();
+    virtual void pv20(); virtual void pv21();
     virtual bool Contains(unsigned long);
 };
 struct Item79_0079F7F0 {
-    PV_0079F7F0(0) PV_0079F7F0(1) PV_0079F7F0(2) PV_0079F7F0(3) PV_0079F7F0(4) PV_0079F7F0(5) PV_0079F7F0(6) PV_0079F7F0(7) PV_0079F7F0(8) PV_0079F7F0(9) PV_0079F7F0(10) PV_0079F7F0(11) PV_0079F7F0(12) PV_0079F7F0(13)
-    PV_0079F7F0(14) PV_0079F7F0(15) PV_0079F7F0(16) PV_0079F7F0(17) PV_0079F7F0(18) PV_0079F7F0(19) PV_0079F7F0(20) PV_0079F7F0(21) PV_0079F7F0(22) PV_0079F7F0(23) PV_0079F7F0(24) PV_0079F7F0(25)
-    PV_0079F7F0(26) PV_0079F7F0(27) PV_0079F7F0(28) PV_0079F7F0(29) PV_0079F7F0(30) PV_0079F7F0(31) PV_0079F7F0(32)
+    virtual void pv0(); virtual void pv1(); virtual void pv2(); virtual void pv3();
+    virtual void pv4(); virtual void pv5(); virtual void pv6(); virtual void pv7();
+    virtual void pv8(); virtual void pv9(); virtual void pv10(); virtual void pv11();
+    virtual void pv12(); virtual void pv13();
+    virtual void pv14(); virtual void pv15(); virtual void pv16(); virtual void pv17();
+    virtual void pv18(); virtual void pv19(); virtual void pv20(); virtual void pv21();
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
     virtual int GetCount();
 };
 struct Mgr79_0079F7F0 {
-    PV_0079F7F0(0) PV_0079F7F0(1) PV_0079F7F0(2) PV_0079F7F0(3) PV_0079F7F0(4) PV_0079F7F0(5)
+    virtual void pv0(); virtual void pv1(); virtual void pv2(); virtual void pv3();
+    virtual void pv4(); virtual void pv5();
     virtual Item79_0079F7F0* Find(unsigned long, unsigned long, int);
 };
 extern Mgr79_0079F7F0* g_pMgr79_0079F7F0;
@@ -110,4 +119,3 @@ bool MsgFilter79_0079F7F0::Test(Msg79_0079F7F0* msg)
 
 
 #pragma code_seg()
-// submitted: noratheexplora

@@ -69,4 +69,3 @@ void cSC4DynamicParticleEffect_005843B0::SetDescription(cSC4DynamicParticleDescr
 	hasCollisionEffect = effectsManager->HasVisualEffect(text->ToChar());
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

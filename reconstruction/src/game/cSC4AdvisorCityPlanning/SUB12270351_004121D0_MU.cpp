@@ -366,4 +366,3 @@ bool cSC4AdvisorCityPlanning_004121D0::DoMessage(cIGZMessage2_004121D0 *message2
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

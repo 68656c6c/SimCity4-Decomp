@@ -10,7 +10,7 @@ struct G134It_00477D00 {
     }
 };
 struct cSC4LotConfiguration_00477D00 {
-    char pad_0xad[0x44];
+    char unknown_0x00[0x44];
     G134It_00477D00 beg;
     bool IsCompatibleWithZoneType(int i);
 };

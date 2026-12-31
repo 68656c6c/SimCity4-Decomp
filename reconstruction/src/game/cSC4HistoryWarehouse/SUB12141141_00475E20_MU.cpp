@@ -44,4 +44,3 @@ unsigned char HW_00475E20::DoDailySimulation(int)
     return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora

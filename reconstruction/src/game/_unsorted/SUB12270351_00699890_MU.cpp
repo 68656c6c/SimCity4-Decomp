@@ -5,8 +5,7 @@
 #include "cISC4Demand.h"
 #include "cISC4Simulator.h"
 
-#define SLOT_00699890(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
-#define SLOT4_00699890(n) SLOT_00699890(n##0) SLOT_00699890(n##4) SLOT_00699890(n##8) SLOT_00699890(n##c)
+// slots are named after their vtable offset
 
 struct tCell_00699890 { int x, z; };
 struct tDevelopmentSite_00699890
@@ -18,17 +17,25 @@ typedef std::vector<tDevelopmentSite_00699890> tDevelopmentSiteList_00699890;
 class cISC4Developer_00699890
 {
 public:
-	SLOT4_00699890(0) SLOT_00699890(10) SLOT_00699890(14) SLOT_00699890(18)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual int GetDeveloperType();                        // +0x1c
-	SLOT4_00699890(2)
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual tDevelopmentSiteList_00699890 *GetSites();              // +0x30
-	SLOT_00699890(34) SLOT_00699890(38) SLOT_00699890(3c) SLOT_00699890(40) SLOT_00699890(44)
+	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+	virtual void vfn_0x44();
 	virtual cISC4Demand *GetDemand();                      // +0x48
 };
 class cIGZDate
 {
 public:
-	SLOT4_00699890(0) SLOT4_00699890(1) SLOT4_00699890(2) SLOT4_00699890(3) SLOT4_00699890(4) SLOT4_00699890(5) SLOT_00699890(60) SLOT_00699890(64)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64();
 	virtual unsigned int DayNumber();                     // +0x68
 };
 extern cISC4Simulator *DAT_00b43d5c_00699890;
@@ -133,4 +140,3 @@ void cSC4BuildingDevelopmentSimulator_00699890::ScheduleDevelopment()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

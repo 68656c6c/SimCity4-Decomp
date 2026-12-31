@@ -72,4 +72,3 @@ unsigned char Sign_005F73A0::Init()
     return 1;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model permuter

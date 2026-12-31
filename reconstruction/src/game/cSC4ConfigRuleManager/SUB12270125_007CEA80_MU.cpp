@@ -67,4 +67,3 @@ bool cSC4ConfigRuleManager_007CEA80::FailsConditions(const tConfigConditions_007
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

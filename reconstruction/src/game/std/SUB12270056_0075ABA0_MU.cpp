@@ -58,6 +58,3 @@ void T876_0075ABA0::F(int idx)
     }
 }
 #pragma code_seg()
-// submitted: draft6-a; model claude-opus-5-5
-// improves: 0075ABA0
-// submitted: alfrothull; model claude-opus-5-6

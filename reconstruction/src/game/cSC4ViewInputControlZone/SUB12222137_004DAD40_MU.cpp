@@ -6,7 +6,6 @@
 #include "tCellRect.h"
 
 extern char PTR_FUN_00a86364_004DAD40;
-void G84L_DelArr_005E5620_004DAD40(void *block);
 
 // A width x height grid of bits: one heap block per column.
 struct cCellBitmap_004DAD40
@@ -21,8 +20,8 @@ struct cCellBitmap_004DAD40
 		if (columns)
 		{
 			for (unsigned int i = 0; i < width; ++i)
-				G84L_DelArr_005E5620_004DAD40(columns[i]);
-			G84L_DelArr_005E5620_004DAD40(columns);
+				operator delete(columns[i]);
+			operator delete(columns);
 		}
 	}
 };
@@ -68,4 +67,3 @@ void cSC4ViewInputControlZone_004DAD40::ClearHighlights()
 	DAT_00b43db0_004DAD40->SetHighlightedCells(region, mHighlightId, 0, 0);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

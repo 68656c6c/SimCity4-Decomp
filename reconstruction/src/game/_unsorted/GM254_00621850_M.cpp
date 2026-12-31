@@ -5,7 +5,7 @@ struct G222V_00621850 {
     G222V_00621850 &operator=(const G222V_00621850 &x);
 };
 G222E_00621850 *__cdecl G222Copy_006143E0(G222E_00621850 *f, G222E_00621850 *l, G222E_00621850 *d, void *tag, int z);
-void __cdecl G222Free_0090cf63(void *p);
+void RZSTLFree(void *block);
 void __cdecl G222UCopy_00621580(G222E_00621850 *f, G222E_00621850 *l, G222E_00621850 *d, void *tag);
 #pragma code_seg(".text$00621850")
 G222V_00621850 &G222V_00621850::operator=(const G222V_00621850 &x)
@@ -14,7 +14,7 @@ G222V_00621850 &G222V_00621850::operator=(const G222V_00621850 &x)
         unsigned xlen = x.finish - x.start;
         if (xlen > (unsigned)(eos - start)) {
             G222E_00621850 *tmp = Alloc_006215C0(xlen, x.start, x.finish);
-            if (start) G222Free_0090cf63(start);
+            if (start) RZSTLFree(start);
             start = tmp;
             eos = start + xlen;
         } else if ((unsigned)(finish - start) >= xlen) {

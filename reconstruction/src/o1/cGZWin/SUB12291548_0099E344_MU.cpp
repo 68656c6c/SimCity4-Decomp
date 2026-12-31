@@ -35,13 +35,6 @@ struct cRZColor32
 class cIGZKeyboard;
 class cIGZWin;
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef bool (*EnumChildrenCallback)(cIGZWin *parent, uint32_t id, void *object, void *context);
 typedef bool (*SortChildrenCallback)(cIGZWin *a, cIGZWin *b, void *context);
 typedef bool (*EnumParamsCallback)(cIGZWin *win, uint32_t key, cIGZVariant *value, void *context);
@@ -86,11 +79,7 @@ public:
 	virtual void ClearEffect() = 0;                // slot 27
 };
 
-cIGZWinMgr *RZGetWinMgr();   // 0x00913C46
-
 // (the graphics system and draw buffers make colours: slots 34 and 30)
-
-cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
 class cIGZWinSurfaceFactory : public cIGZUnknown
 {
@@ -120,34 +109,6 @@ public:
 	virtual void DrawLine(int32_t x1, int32_t y1, int32_t x2, int32_t y2) = 0;   // slot 34
 	virtual void FillRect(const cRZRect *rect) = 0;   // slot 35
 };
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZWinDraw *GetPixels() = 0;   // slot 4
-};
-
-// (an unidentified framework service: slot 32 looks up an effect by ID)
-class cIGZDrawService : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual void Unused30() = 0;
-	virtual void GetColor(uint32_t id, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
-	virtual void *GetEffect(uint32_t id) = 0;   // slot 32
-};
-
-cIGZDrawService *RZGetDrawService();   // 0x00913C72
 
 class __declspec(novtable) cIGZWin : public cIGZUnknown
 {
@@ -543,4 +504,3 @@ bool cGZWin::ChildDeleteAbsolute(cIGZWin *win)
 }
 
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

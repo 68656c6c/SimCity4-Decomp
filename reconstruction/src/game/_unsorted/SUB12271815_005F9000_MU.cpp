@@ -41,4 +41,3 @@ bool SC4GetPopupModalDialogsSafe_005F9000()
 	return !cIGZWinMgrPtr_005F9000()->IsModal() && DAT_00b43cec_005F9000 && DAT_00b43cec_005F9000->UIGetLockCount() == 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

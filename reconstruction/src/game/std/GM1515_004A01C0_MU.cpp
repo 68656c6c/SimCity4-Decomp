@@ -1,4 +1,3 @@
-//@@block 004A01C0
 #include <vector>
 #include <algorithm>
 struct PNode4A0_004A01C0 { PNode4A0_004A01C0 *next; unsigned long key; };
@@ -7,7 +6,7 @@ struct RandIter4A0_004A01C0 {
     int pad;
     std::vector<PNode4A0_004A01C0 *> buckets;
     std::vector<PNode4A0_004A01C0 *> keys;
-    char pad_0xad2[0x28];
+    char unknown_0x20[0x28];
     PNode4A0_004A01C0 *cur; PNode4A0_004A01C0 *first; PNode4A0_004A01C0 *last; PNode4A0_004A01C0 **node;
     bool Rehash();
 };

@@ -1,4 +1,3 @@
-//@@block 0074FB60
 struct R74FB60_0074FB60 { virtual void a(); virtual void b(); virtual void Release(); };
 struct El74FB60_0074FB60 { int a, b; R74FB60_0074FB60 *p; char pad_0xc[0x4c - 12]; };
 struct Nd74FB60_0074FB60 { int c; Nd74FB60_0074FB60 *parent; Nd74FB60_0074FB60 *left; Nd74FB60_0074FB60 *right; char pad_0x10[0x2c - 0x10]; El74FB60_0074FB60 *vb; El74FB60_0074FB60 *ve; };

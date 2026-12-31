@@ -16,4 +16,3 @@ void S_7C3F10_007C3F10::F(Obj_7C3F10_007C3F10 *o, int a, int b)
     G_7c1b30_007C3F10(&x.s, &x.t, a, b);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

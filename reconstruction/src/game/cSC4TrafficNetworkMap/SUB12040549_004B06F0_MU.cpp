@@ -15,7 +15,11 @@ struct CellMap_004B06F0 {
 };
 struct cISC4Occupant_004B06F0 { S16 S16 S16 S4 S4 S1 S1 S1 virtual void GetCell(int *x, int *z); };
 struct Grid_004B06F0 {
-    S4 S4 S4 S1 S1 S1 virtual int *Lookup(cISC4Occupant_004B06F0 *o, unsigned char side, int a, int b);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual int *Lookup(cISC4Occupant_004B06F0 *o, unsigned char side, int a, int b);
     char pad[0x28 - 4];
     CellMap_004B06F0 cells;
     char pad_0x29[0x60 - 0x29];
@@ -34,7 +38,6 @@ __forceinline void SideState_004B06F0(Side_004B06F0 &s, Cell_004B06F0 &c, int id
     else if (!s.blocked)
         r = s.type;
 }
-//@@block 004B06F0
 #pragma code_seg(".text$004B06F0")
 int Grid_004B06F0::CheckIntersection(cISC4Occupant_004B06F0 *obj, int id, unsigned char side, float *out)
 {
@@ -77,4 +80,3 @@ int Grid_004B06F0::CheckIntersection(cISC4Occupant_004B06F0 *obj, int id, unsign
     return r;
 }
 #pragma code_seg()
-// submitted: wave26-c; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 004DB240
 #include <set>
 #include "cRZAutoRefCount.h"
 // The root interface has no vtable stores in this object (see gzcom.h).
@@ -328,7 +327,3 @@ bool cSC4ViewInputControlZone::UpdateSelection()
 	return allowed;
 }
 #pragma code_seg()
-// needs-merge-with: src/game/cSC4ViewInputControlZone/GM1537_004DB0D0_MU.cpp
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4ViewInputControlZone/GM1537_004DB0D0_MU.cpp
-// merge-vas: 004DB240

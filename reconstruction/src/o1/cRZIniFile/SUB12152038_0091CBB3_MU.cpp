@@ -111,6 +111,3 @@ bool cRZIniFile_0091CBB3::ReadEntry(const cRZString &section, const cRZString &k
 	return false;
 }
 #pragma code_seg()
-// submitted: f1-b; model claude-fable-5-2
-// improves: 0091CBB3
-// submitted: noratheexplora

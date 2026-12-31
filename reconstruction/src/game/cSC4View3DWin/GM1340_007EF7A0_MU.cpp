@@ -1,6 +1,5 @@
-//@@block 007EF7A0
-void __cdecl FUN_0090cf63_007EF7A0(void *);
-struct Buf_007EF7A0_007EF7A0 { void *p; int a, b; __forceinline ~Buf_007EF7A0_007EF7A0() { if (p) FUN_0090cf63_007EF7A0(p); } };
+void RZSTLFree(void *block);
+struct Buf_007EF7A0_007EF7A0 { void *p; int a, b; __forceinline ~Buf_007EF7A0_007EF7A0() { if (p) RZSTLFree(p); } };
 struct S14_007EF7A0_007EF7A0 { virtual ~S14_007EF7A0_007EF7A0() {} Buf_007EF7A0_007EF7A0 b; int c; };
 struct V_007EF7A0_007EF7A0 { int obj; int pad; S14_007EF7A0_007EF7A0 A; S14_007EF7A0_007EF7A0 B; };
 struct N2_007EF7A0 { N2_007EF7A0 *next; N2_007EF7A0 *prev; V_007EF7A0_007EF7A0 v; };
@@ -23,7 +22,7 @@ void cSC4View3DWin_007EF7A0::ClearCursorText(int a)
                 p->next = q;
                 q->prev = p;
                 n->v.~V_007EF7A0_007EF7A0();
-                FUN_0090cf63_007EF7A0(n);
+                RZSTLFree(n);
                 break;
             }
             n = n->next;

@@ -19,4 +19,3 @@ bool __cdecl F4C8290_004C8290(P2_004C8290_004C8290 p, bool flag)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

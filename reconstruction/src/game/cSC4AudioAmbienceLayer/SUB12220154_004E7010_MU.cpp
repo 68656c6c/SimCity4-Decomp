@@ -82,5 +82,3 @@ void cSC4AudioAmbienceLayer_004E7010::_AddFilter(uint32_t id, int type)
     }
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

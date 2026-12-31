@@ -1,4 +1,3 @@
-//@@block 00672F70
 #include <map>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -51,4 +50,3 @@ void This836h_00672F70::Map(int a, int b, int c, int d)
     }
 }
 #pragma code_seg()
-// submitted: wave23-b; model claude-opus-5-5

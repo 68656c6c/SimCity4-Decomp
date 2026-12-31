@@ -59,4 +59,3 @@ GifFile_00A07000 *gen2_A07000_00A07000(void *h)
 	return f;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,17 +1,15 @@
-//@@block 00486080
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct LRect_00486080 { int l, t, r, b; };
 struct LWin_00486080 { V16 V16 V4 V4 V1 virtual int v41(); virtual int v42(); V4 V1 virtual LRect_00486080 *v48(); V4 V1 virtual void v54(LRect_00486080 *r); };
-struct LHold_00486080 { V1 V1 virtual void v2(); virtual LWin_00486080 *v3(); };
-struct LCfg_00486080 { char pad_0xad[0x20]; unsigned char w, h; };
+struct LHold_00486080 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void v2(); virtual LWin_00486080 *v3(); };
+struct LCfg_00486080 { char unknown_0x00[0x20]; unsigned char w, h; };
 struct LCE_00486080 {
     V16 V16 V4 virtual bool v36_00486080(unsigned a, unsigned b, LHold_00486080 **out); V16 V16 V16 V4 V1 V1 V1 virtual void v92_00486080();
-    char pad_0xad04[0x128];
+    char unknown_0x04[0x128];
     unsigned char f12c;
     char pad_0x12d[0x138 - 0x12d];
     LHold_00486080 *f138;
@@ -76,4 +74,3 @@ void LCE_00486080::SetLotSize_00486080(unsigned w, unsigned h, bool check)
     TriggerRedraw_0047e060_00486080();
     v92_00486080();
 }
-// submitted: wave27-b; model claude-opus-5-5

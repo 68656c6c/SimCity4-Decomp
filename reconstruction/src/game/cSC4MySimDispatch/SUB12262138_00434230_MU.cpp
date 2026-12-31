@@ -34,4 +34,3 @@ void cSC4MySimDispatch_00434230::SetNextPathLeg()
 	} while (!StartPathLeg_00434230() && legStart == legEnd && type != 0xfe && legStart < count);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -51,4 +51,3 @@ void cTexTable_008DEA60::FreeEntry(u32_008DEA60 tex)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

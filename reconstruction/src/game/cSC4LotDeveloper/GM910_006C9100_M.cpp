@@ -1,4 +1,3 @@
-//@@block 006C9100
 #define D1(n) virtual void n();
 #define D4(n) D1(n##a) D1(n##b) D1(n##c) D1(n##d)
 #define D16(n) D4(n##0) D4(n##1) D4(n##2) D4(n##3)
@@ -12,9 +11,14 @@ struct Q { virtual void v0(); virtual void v1(); virtual void v2(); };
 struct U { virtual char qi(u32 iid, void *out); };
 struct LN { LN *next; LN *prev; U *o; };
 struct List { LN *h; void Dtor_00413FE0(); };
-struct Sx { D4(a) D4(b) D4(c) D1(d) D1(e) virtual void v14(void *p); };
+struct Sx {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void d(); virtual void e();
+    virtual void v14(void *p); };
 struct Oc { D16(a) D16(b) D4(c) D4(d) D1(e) virtual char v41(List *l, void *a, void *b, u32 id, int f); D4(f) D1(g) D1(h) virtual void v48(List *l); };
-struct C { char pad_0xad[0x28]; Oc *o28; Q *GetFirstBuilding(Sx *s); };
+struct C { char unknown_0x00[0x28]; Oc *o28; Q *GetFirstBuilding(Sx *s); };
 #pragma code_seg(".text$006C9100")
 Q *C::GetFirstBuilding(Sx *s)
 {

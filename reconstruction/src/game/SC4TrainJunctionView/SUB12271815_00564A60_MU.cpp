@@ -48,4 +48,3 @@ cS3DTexture_00564A60 *SC4TrainJunctionView_00564A60::GetPathBitmap(unsigned char
 	return highlighted ? bitmaps[5] : bitmaps[4];
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

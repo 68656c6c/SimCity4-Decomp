@@ -1,10 +1,14 @@
-#define D1(n) virtual void n();
-#define D2(n) D1(n##a) D1(n##b)
-#define D4(n) D2(n##a) D2(n##b)
-#define D8(n) D4(n##a) D4(n##b)
-#define D16(n) D8(n##a) D8(n##b)
-struct D383n_00562ED0 { D16(va) D8(vb) D4(vc) D2(vd) D1(ve) virtual bool Chk(unsigned f); };
-struct W383n_00562ED0 { char pad_0xad[0x30]; D383n_00562ED0 *d; bool F(); };
+struct D383n_00562ED0 {
+    virtual void vaaaaa(); virtual void vaaaab(); virtual void vaaaba(); virtual void vaaabb();
+    virtual void vaabaa(); virtual void vaabab(); virtual void vaabba(); virtual void vaabbb();
+    virtual void vabaaa(); virtual void vabaab(); virtual void vababa(); virtual void vababb();
+    virtual void vabbaa(); virtual void vabbab(); virtual void vabbba(); virtual void vabbbb();
+    virtual void vbaaa(); virtual void vbaab(); virtual void vbaba(); virtual void vbabb();
+    virtual void vbbaa(); virtual void vbbab(); virtual void vbbba(); virtual void vbbbb();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual bool Chk(unsigned f); };
+struct W383n_00562ED0 { char unknown_0x00[0x30]; D383n_00562ED0 *d; bool F(); };
 #pragma code_seg(".text$00562ED0")
 bool W383n_00562ED0::F()
 {
@@ -20,5 +24,3 @@ bool W383n_00562ED0::F()
     return r;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4ViewInputControlPlayerDrive/PRM_00562ED0_M.cpp

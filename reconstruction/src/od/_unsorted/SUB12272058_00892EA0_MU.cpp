@@ -40,4 +40,3 @@ cCpuSample_00892EA0 RZMeasureCpuSpeedEx_00892EA0(int bsfClocks)
     return result;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

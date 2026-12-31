@@ -1,12 +1,15 @@
-//@@block 0042D880
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Str836m_0042D880 { char *b, *e; void Assign_00408a70(char *b, char *e, void *tag); };
-struct Base836m_0042D880 { V4 V4 V4 V1 V1 virtual void M38(int); };
+struct Base836m_0042D880 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void M38(int); };
 struct Ctl836m_0042D880 { virtual void v0_0042D880(); virtual void AddRef(); virtual void Release(); Ctl836m_0042D880 *Ctor_00439fc0(); char Init_0043a730(void *o); };
 struct ARC836m_0042D880 {
 	Ctl836m_0042D880 *p;
@@ -20,10 +23,16 @@ struct ARC836m_0042D880 {
 		return *this;
 	}
 };
-struct Mgr836m_0042D880 { V16 V4 V4 virtual Ctl836m_0042D880 *M60(); virtual void M64(Ctl836m_0042D880 *c, int n); virtual void M68(int); };
+struct Mgr836m_0042D880 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual Ctl836m_0042D880 *M60(); virtual void M64(Ctl836m_0042D880 *c, int n); virtual void M68(int); };
 extern Mgr836m_0042D880 *DAT_00b43dc4_0042D880;
 extern Ctl836m_0042D880 *DAT_00b20e0c_0042D880;
-void *__cdecl New_005e55e0_0042D880(unsigned n);
 struct Src836m_0042D880 { int vptr; Str836m_0042D880 s; };
 struct This836m_0042D880 {
 	V16 V16 V1 V1 virtual void M88_0042D880();
@@ -60,7 +69,7 @@ void This836m_0042D880::Setup(unsigned char a1, int a2, unsigned char a3, unsign
 make:
 	Ctl836m_0042D880 *c;
 	void *mem;
-	mem = New_005e55e0_0042D880(0x4c);
+	mem = operator new(0x4c);
 	if (mem) c = ((Ctl836m_0042D880 *)mem)->Ctor_00439fc0(); else c = 0;
 	if (c->Init_0043a730((char *)this - 0xb8)) {
 		*(ARC836m_0042D880 *)&DAT_00b20e0c_0042D880 = c;

@@ -1,4 +1,4 @@
-void __cdecl Free_0090CF63_00480310(void *p);
+void RZSTLFree(void *block);
 struct E_480310_00480310 { char d[0x28]; void *p; char t[8]; void Copy_4788d0(const E_480310_00480310 *s); void Assign_478950(const E_480310_00480310 *s); };
 struct Al_480310_00480310 { char c; Al_480310_00480310(){} };
 void __cdecl CopyBack_47d790_00480310(E_480310_00480310 *pos, E_480310_00480310 *s, E_480310_00480310 *l, Al_480310_00480310 *a, int z);
@@ -22,7 +22,7 @@ E_480310_00480310 *V_480310_00480310::Ins(E_480310_00480310 *pos, const E_480310
             tmp.Copy_4788d0(v);
             { Al_480310_00480310 al; CopyBack_47d790_00480310(pos, e - 2, e - 1, &al, 0); }
             pos->Assign_478950(&tmp);
-            if (tmp.p) Free_0090CF63_00480310(tmp.p);
+            if (tmp.p) RZSTLFree(tmp.p);
         }
     } else {
         Al_480310_00480310 al2;

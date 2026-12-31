@@ -1,4 +1,3 @@
-//@@block 00598120
 typedef unsigned int uint;
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 #pragma intrinsic(memcmp)
@@ -59,13 +58,12 @@ void cParticleCollisionCommand::FUN_00598120(Args* args, Block* blk)
         Arg* a_85 = args->begin;
         blk->death = FUN_00597bf0(a_85 + *DAT_00b22d2c.b, 0.0f, 1.0f);
     }
-    Args* c_121 = args;
-    if (FUN_0067a7d0(&DAT_00b22d2c, c_121, "deathByWater", 1))
+    if (FUN_0067a7d0(&DAT_00b22d2c, args, "deathByWater", 1))
     {
-        Arg* c_34 = c_121->begin;
+        Arg* c_34 = args->begin;
         blk->water = FUN_00597bf0(c_34 + *DAT_00b22d2c.b, 0.0f, 1.0f);
     }
-    if (FUN_0067a7d0(&DAT_00b22d2c, c_121, "destroyBuildings", 0))
+    if (FUN_0067a7d0(&DAT_00b22d2c, args, "destroyBuildings", 0))
     {
         blk->flags2 |= 1;
     }

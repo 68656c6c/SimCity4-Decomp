@@ -70,4 +70,3 @@ int MssProc_872600_00872600(Stage_00872600 *stage, int count, void *src, void *d
 	return count;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

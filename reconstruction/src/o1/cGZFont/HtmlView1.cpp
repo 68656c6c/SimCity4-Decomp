@@ -5,7 +5,7 @@
 #include "cRZString.h"
 
 struct cHashT { void *Find(const uint32_t *key); };   // 0x00968CD9 (hashtable::_M_find)
-struct cFontCache { char pad_0xad[0x18]; cHashT table; };
+struct cFontCache { char unknown_0x00[0x18]; cHashT table; };
 
 class cHtmlView
 {

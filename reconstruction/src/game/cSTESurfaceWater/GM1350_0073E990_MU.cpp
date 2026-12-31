@@ -1,4 +1,3 @@
-//@@block 0073E990
 #include <vector>
 struct Info_1350_0073E990 { int a, b, c, d; };
 struct Tgt_1350_0073E990 { virtual void t0_0073E990(); };

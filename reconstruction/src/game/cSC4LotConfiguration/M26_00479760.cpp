@@ -1,7 +1,7 @@
 void __fastcall FUN_00479760(int *arg1);
 bool __fastcall FUN_0047a870(int arg1, int _edx, int arg2);
 void __fastcall FUN_0047a8f0(int arg1, int _edx, int arg2, int arg3, int arg4, float *arg5, float *arg6);
-int FUN_0090cf63(...);
+void RZSTLFree(void *block);
 
 #pragma code_seg(".text$00479760")
 void __fastcall FUN_00479760(int *arg1)
@@ -12,11 +12,11 @@ void __fastcall FUN_00479760(int *arg1)
   i1 = arg1[1];
   for (i2 = *arg1; i2 != i1; i2 = i2 + 0x34) {
     if (*(int *)(i2 + 0x28) != 0) {
-      FUN_0090cf63(*(int *)(i2 + 0x28));
+      RZSTLFree((void *)*(int *)(i2 + 0x28));
     }
   }
   if (*arg1 != 0) {
-    FUN_0090cf63(*arg1);
+    RZSTLFree((void *)*arg1);
   }
   return;
 }

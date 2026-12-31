@@ -5,7 +5,7 @@ struct G136V_006505D0 {
     void Erase_006502F0(G136E_006505D0*, G136E_006505D0*);
 };
 struct G136C_006505D0 {
-    char pad_0xad[0x36c];
+    char unknown_0x00[0x36c];
     G136V_006505D0 v;
     void F();
 };

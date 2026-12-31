@@ -15,4 +15,3 @@ Named_009DCAC0_009DCAC0 *Named_009DCAC0_009DCAC0::DeleteFlagged(unsigned int fla
 	return this;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

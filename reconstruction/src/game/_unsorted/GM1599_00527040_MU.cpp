@@ -1,10 +1,11 @@
-//@@block 00527040
 #include <hash_map>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Strm_527_00527040 { V4 V1 V1 V1 virtual void s7(unsigned short); V1 virtual void s9(unsigned); V4 V4 virtual bool s18(); };
+struct Strm_527_00527040 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void s7(unsigned short); virtual void vfn_0x20(); virtual void s9(unsigned);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual bool s18(); };
 typedef std::hash_map<unsigned long, unsigned short> HSet_527_00527040;
 int __cdecl Out_005d9fd0_00527040(Strm_527_00527040 *s, unsigned char b);
 struct Mgr_527_00527040 {

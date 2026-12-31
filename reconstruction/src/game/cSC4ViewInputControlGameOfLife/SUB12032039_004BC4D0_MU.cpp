@@ -1,5 +1,4 @@
 #include <vector>
-//@@block 004BC4D0
 #pragma code_seg(".text$004BC4D0")
 struct Pt_004BC4D0 { int x; int y; Pt_004BC4D0(int a, int b) : x(a), y(b) {} };
 typedef std::vector<Pt_004BC4D0> PtVec_004BC4D0;
@@ -30,4 +29,3 @@ void Game_004BC4D0::Refresh()
     o->list.clear();
     o->Update(&marked);
 }
-// submitted: wave21-c; model claude-opus-5-5

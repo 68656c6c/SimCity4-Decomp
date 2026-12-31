@@ -1,4 +1,3 @@
-//@@block 00676B30
 #include <vector>
 struct G80B_00676B30_00676B30;
 struct G80P_00676B30_00676B30 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();

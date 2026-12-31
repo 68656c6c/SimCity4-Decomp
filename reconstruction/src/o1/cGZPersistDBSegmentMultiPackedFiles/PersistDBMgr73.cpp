@@ -37,7 +37,7 @@ typedef std::hash_map<cGZPersistResourceKey, cIGZPersistResource *, ResourceKeyH
 
 struct tMgr
 {
-	char pad_0xad[0x44];
+	char unknown_0x00[0x44];
 	bool open;       // +0x44
 	char pad_0x45[0x54 - 0x45];
 	tMap map;        // +0x54
@@ -104,12 +104,12 @@ struct tHash
 
 struct tMgr3 : tList
 {
-	char pad_0xad4[4];
+	char unknown_0x04[4];
 	cRZCriticalSection cs;     // +8
 	tListIf list;              // +0x10 (own vptr)
 	char pad_0x14[0x44 - 0x14];
 	bool open;                 // +0x44
-	char pad_0xad2[3];
+	char unknown_0x45[3];
 	tVec vec;                  // +0x48
 	tHash hash;                // +0x54
 	uint32_t SumSegments(uint32_t a, uint32_t b);
@@ -289,7 +289,7 @@ int tLd::LoadWith(uint32_t a, uint32_t b)
 // the manager's second interface (+0x10): the lock sits 8 bytes before it
 struct tMgrIf
 {
-	char pad_0xad[0x34];
+	char unknown_0x00[0x34];
 	bool open;           // +0x34 (object +0x44)
 	char pad_0x35[0x44 - 0x35];
 	tMap map;            // +0x44 (object +0x54)

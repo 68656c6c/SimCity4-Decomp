@@ -1,7 +1,7 @@
 #include "cS3DVector3.h"
 
 struct G146L_006BF560 {
-    char pad_0xad[0x20];
+    char unknown_0x00[0x20];
     unsigned char x0, z0, x1, z1;
     float y;
     void GetCenter(cS3DVector3 *c);

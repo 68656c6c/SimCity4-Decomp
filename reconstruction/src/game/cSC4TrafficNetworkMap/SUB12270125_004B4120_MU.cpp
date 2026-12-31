@@ -90,5 +90,3 @@ bool cOccupantTileGrid_004B4120::RemoveOccupant(cISC4NetworkOccupant *occupant)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the recorded draft called 004AFB10 (which releases the occupant and the list items) on the tile record after it was deleted; the original calls it before the delete

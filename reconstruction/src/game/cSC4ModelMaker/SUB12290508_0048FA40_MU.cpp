@@ -3,10 +3,6 @@
 #include "cISC4NetworkOccupant.h"
 #include "cISTETerrain.h"
 #pragma intrinsic(sin, cos, sqrt)
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 // One component of a vector as a struct around the float (inferred; the binary keeps the by-value copy of the fill
 // value on the stack, which a plain float never does; same in 007CC290, 005A8ED0, 005EE360).
 struct cVectorComponent_0048FA40
@@ -80,7 +76,8 @@ struct cS3DTransform_0048FA40
 class cISC4TrafficNetwork_0048FA40
 {
 public:
-	V4 V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual cISC4NetworkOccupant *GetNetworkOccupant(const cS3DVector3 *position, int networkTypes, int option);   // +0x1c
 };
 struct ModelSettings_0048FA40 { char pad_0x0[0x1c]; float angle; };
@@ -175,4 +172,3 @@ void cSC4ModelMaker_0048FA40::FindModelTransform(void *properties, bool useRotat
 	transform->SetPosition(origin);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

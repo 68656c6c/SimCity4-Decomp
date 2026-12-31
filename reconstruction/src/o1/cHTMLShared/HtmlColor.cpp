@@ -151,7 +151,7 @@ public:
 	void SetColor38(const cRZString &name);   // 0x0090820F
 	void SetColor34(const cRZString &name);   // 0x0090824C
 	void SetColor38Raw(unsigned color);       // 0x009083D7
-	char pad_0xad[0x30];
+	char unknown_0x00[0x30];
 	unsigned color30;
 	unsigned color34;
 	unsigned color38;

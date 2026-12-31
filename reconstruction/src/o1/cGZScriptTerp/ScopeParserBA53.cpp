@@ -86,9 +86,9 @@ struct cIViewF : public cIGZUnknown
 	virtual void Pairs(void *self, uint32_t value, void *pairs);   // slot 3
 };
 
-struct cVarUIntRaw { cVarUIntRaw(uint32_t v); char pad_0xad[0x14]; };   // 0x00915D6D
-struct cVarStrRaw { cVarStrRaw(const cIName *s); char pad_0xad[0x14]; };   // 0x00915CDE
-struct cScope54 { cScope54(); char pad_0xad[0x14]; };   // 0x009453D4
+struct cVarUIntRaw { cVarUIntRaw(uint32_t v); char unknown_0x00[0x14]; };   // 0x00915D6D
+struct cVarStrRaw { cVarStrRaw(const cIName *s); char unknown_0x00[0x14]; };   // 0x00915CDE
+struct cScope54 { cScope54(); char unknown_0x00[0x14]; };   // 0x009453D4
 
 struct cScopeVec
 {
@@ -115,7 +115,7 @@ struct cChildVector
 extern "C" int __cdecl isdigit(int c);
 uint32_t RZStringToULong(const char *s);   // 0x0090FE93
 void RZSTLFree(void *p);                   // 0x0090CF63
-struct cVarRaw { cVarRaw(); char pad_0xad[0x14]; };   // 0x009166D4
+struct cVarRaw { cVarRaw(); char unknown_0x00[0x14]; };   // 0x009166D4
 SLOTU(cIVarSet, 0xe0, void, (uint32_t))
 
 class cClassBA2E7953

@@ -1,12 +1,10 @@
-//@@block 00764DF0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
-extern "C" void __cdecl FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 
 struct cSLString {
     void* vt;
@@ -20,19 +18,23 @@ struct cGZWin {
     V16 V16 V4 V1 V1 virtual void SetCaption(cSLString* s);
 };
 
-struct cGZWinOwner { V4 V4 V1 V1 V1 virtual cGZWin* Root(); };
-struct cGZWinHost { V1 V1 V1 virtual cGZWinOwner* Owner(); };
+struct cGZWinOwner {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual cGZWin* Root(); };
+struct cGZWinHost { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual cGZWinOwner* Owner(); };
 
 #define BS_SET(id, text) { \
     cGZWin* w = root->GetChildWindowFromIDRecursive(id); \
     w->SetCaption(s.Init(0x6a3ff01c, text, 1)); \
     char* q = s.p; \
     s.vt = (void*)0xa80810; \
-    if (q) FUN_0090cf63(q); \
+    if (q) RZSTLFree(q); \
 }
 
 struct cSC4BudgetUIWinProc {
-    char pad_0xad0[0x10];
+    char unknown_0x00[0x10];
     cGZWinHost* host;
     char pad_0x14[0x198 - 0x14];
     int mode;

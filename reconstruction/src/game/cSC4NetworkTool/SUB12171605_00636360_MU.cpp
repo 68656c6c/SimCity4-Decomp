@@ -1,4 +1,3 @@
-//@@block 00636360
 template <class T> struct W_prmw_00636360 { T v; W_prmw_00636360() {} W_prmw_00636360(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00636360 &operator=(T x) { v = x; return *this; } };
 struct TileN_00636360 { W_prmw_00636360<unsigned> v; bool FUN_00620de0(int); };
 struct Cell_00636360 {
@@ -26,8 +25,7 @@ char Tool_00636360::GetCrossSections(Cell_00636360* c, int a, int dir, int* o1, 
     unsigned a_327;
     TileN_00636360* nb = &c->nb[a];
     unsigned mz;
-    unsigned char c_1186 = ((unsigned char)(nb->v >> (dir * 8)) & 3);
-    unsigned char c_530 = c_1186;
+    unsigned char c_530 = ((unsigned char)(nb->v >> (dir * 8)) & 3);
     unsigned char c_435;
     c_435 = c_530;
     if (!c_435)
@@ -54,8 +52,7 @@ char Tool_00636360::GetCrossSections(Cell_00636360* c, int a, int dir, int* o1, 
     unsigned nz = DAT_00aa8a60_00636360[dir] + c->z;
     unsigned b2 = w * nz + nx;
     o3[0] = t250[rot] + b2;
-    int* c_303 = o3;
-    c_303[1] = t270[rot] + b2;
+    o3[1] = t270[rot] + b2;
     if (nx < x240 && nz < x244)
     {
         a_327 = ((nz << 16) + nx);
@@ -63,13 +60,13 @@ char Tool_00636360::GetCrossSections(Cell_00636360* c, int a, int dir, int* o1, 
             Cell_00636360* n = FUN_00633220_00636360(a_327);
             if ((n != 0) && (n->b56))
             {
-                unsigned p = c_303[0];
+                unsigned p = o3[0];
                 {
-                    int q = c_303[1];
+                    int q = o3[1];
                     p += 100000;
                     q += 100000;
-                    c_303[0] = p;
-                    c_303[1] = q;
+                    o3[0] = p;
+                    o3[1] = q;
                 }
             }
         }
@@ -117,10 +114,7 @@ char Tool_00636360::GetCrossSections(Cell_00636360* c, int a, int dir, int* o1, 
         mz = DAT_00aa8a60_00636360[d] + c->z;
         b3 = w * mz + mx;
         o2[0] = t250[rot] + b3;
-        int* c_1115 = o2;
-        int* c_1053 = c_1115;
-        int* c_477 = c_1053;
-        c_477[1] = t270[rot] + b3;
+        o2[1] = t270[rot] + b3;
         if (nb->FUN_00620de0(d) && mx < x240)
         {
             if (mz < x244 && FUN_00636070_00636360(mx, mz))
@@ -129,14 +123,14 @@ char Tool_00636360::GetCrossSections(Cell_00636360* c, int a, int dir, int* o1, 
                     Cell_00636360* n = FUN_00633220_00636360((((mz << 16) + mx)));
                     if (0 != n && ((n->b56)))
                     {
-                        int p = c_1053[0];
+                        int p = o2[0];
                         {
                             unsigned q;
-                            q = c_1053[1];
+                            q = o2[1];
                             p += 100000;
                             q += 100000;
-                            c_1053[0] = p;
-                            c_1053[1] = q;
+                            o2[0] = p;
+                            o2[1] = q;
                         }
                     }
                 }
@@ -163,6 +157,3 @@ char Tool_00636360::GetCrossSections(Cell_00636360* c, int a, int dir, int* o1, 
     return 1;
 }
 #pragma code_seg()
-// submitted: wave27-c; model claude-opus-5-5
-// improves: 00636360
-// submitted: ploppable-llama; model claude-opus-5-5

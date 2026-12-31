@@ -1,4 +1,3 @@
-//@@block 00583E40
 extern float g_b22c34_00583E40;
 struct V3_583_00583E40 {
     float x, y, z;
@@ -47,6 +46,3 @@ Obj_583_00583E40::Obj_583_00583E40() : f7c_00583E40(0), f80_00583E40(0), f84_005
 {
 }
 #pragma code_seg()
-
-
-// submitted: exp-h; model claude-opus-5-5

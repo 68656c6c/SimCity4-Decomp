@@ -18,4 +18,3 @@ void lib_A299B0_00A299B0_00A299B0(const int *ycc, int *rgb)
 	rgb[2] = b;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -301,4 +301,3 @@ void cSC4PollutionSimulator_006E63C0::UpdatePollutionVisualEffect()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

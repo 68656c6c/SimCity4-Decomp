@@ -1,6 +1,6 @@
 #include <math.h>
-struct cSC4AudioAmbienceLayer { char pad_0xad[0x1e8]; int masterVolume; void SetScoreMasterVolume(int v); void Refresh(int); };
-struct cSC4LotConfiguration { char pad_0xad[0x80]; unsigned *begin, *end; bool IsCompatibleWithStyle(unsigned style); };
+struct cSC4AudioAmbienceLayer { char unknown_0x00[0x1e8]; int masterVolume; void SetScoreMasterVolume(int v); void Refresh(int); };
+struct cSC4LotConfiguration { char unknown_0x00[0x80]; unsigned *begin, *end; bool IsCompatibleWithStyle(unsigned style); };
 struct tRoll { bool Roll(int pct); };      // 0x00913A06
 extern tRoll g_roll;                       // 0x00B21D78
 struct cSC4Vehicle { 

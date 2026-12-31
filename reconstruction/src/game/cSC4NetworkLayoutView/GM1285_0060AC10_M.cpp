@@ -1,4 +1,3 @@
-//@@block 0060AC10
 #include <vector>
 struct I0_60AC10 { virtual void a0(); };
 struct cRZUnknown_60AC10 { cRZUnknown_60AC10(); virtual void u0(); int rc; };

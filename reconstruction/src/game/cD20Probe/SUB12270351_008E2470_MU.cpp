@@ -380,4 +380,3 @@ void cSoftwareDriver_008E2470::Init()
 	backBuffer->Shutdown();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

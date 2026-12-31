@@ -6,8 +6,6 @@
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
 
 cIGZFramework *RZGetFramework();
 
@@ -188,7 +186,7 @@ Obj13 *Obj13::Body8B2BD0()
 struct RbNode { int color; RbNode *parent, *left, *right; };
 struct Obj12;
 struct ObjB { void ctorSS(uint32_t a, int b); Obj12 *dtorBase(); };
-struct cNew4c { cNew4c(); char pad_0xad[0x4c]; };
+struct cNew4c { cNew4c(); char unknown_0x00[0x4c]; };
 struct sMap { RbNode *header; uint32_t count; };
 template <int N, class B> struct Pad : Pad<N - 1, B> { virtual void f(Idx<N>, B *) = 0; };
 template <class B> struct Pad<0, B> : B {};
@@ -240,5 +238,3 @@ cNew4c::cNew4c()
 	((uint32_t *)this)[0x48 / 4] = 0;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cGZLuaScriptServer/LuaDbgTypes80.cpp

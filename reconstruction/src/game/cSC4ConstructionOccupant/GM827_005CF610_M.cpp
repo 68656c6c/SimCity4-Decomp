@@ -244,8 +244,3 @@ void cSC4ConstructionOccupant::AddRoofProps(const cS3DBox3 &box)
 	} while (count != 0 && placed);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-vas: 005CF790
-// submitted: alfrothull; model claude-opus-5-6
-// merge-into: src/game/cSC4ConstructionOccupant/GM827_005CF610_M.cpp
-// merge-vas: 005CFA60

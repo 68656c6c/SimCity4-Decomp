@@ -1,4 +1,3 @@
-//@@block 0054DA50
 #define D1_0054DA50(a) virtual void a();
 #define D4_0054DA50(a) D1_0054DA50(a##0) D1_0054DA50(a##1) D1_0054DA50(a##2) D1_0054DA50(a##3)
 #define D16_0054DA50(a) D4_0054DA50(a##0) D4_0054DA50(a##1) D4_0054DA50(a##2) D4_0054DA50(a##3)

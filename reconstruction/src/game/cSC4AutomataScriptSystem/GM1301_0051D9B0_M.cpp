@@ -1,4 +1,3 @@
-//@@block 0051D9B0
 #include <string.h>
 #pragma intrinsic(strlen)
 struct StrB52 { char *s, *f, *e; void Range(const char *a, const char *b, const char &t); };

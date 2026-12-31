@@ -34,4 +34,3 @@ bool cGZBuffer_825F80_00825F80::ColorToRGB(unsigned int c, unsigned char* r, uns
     return false;
 }
 #pragma code_seg()
-// submitted: pilot1-c; model claude-opus-5-5

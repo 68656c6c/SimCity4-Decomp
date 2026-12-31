@@ -25,7 +25,6 @@ public:
 const int kTravelTypeCount = 9;
 extern const uint32_t kTravelTypeNames_004CFB30[kTravelTypeCount];   // 0x00B09604, text instance IDs
 
-//@@block 004CFB30
 #pragma code_seg(".text$004CFB30")
 void __stdcall GetTravelVolumeText_004CFB30(cISC4Lot *occupant, cRZString &text)
 {
@@ -71,4 +70,3 @@ void __stdcall GetTravelVolumeText_004CFB30(cISC4Lot *occupant, cRZString &text)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

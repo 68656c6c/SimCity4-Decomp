@@ -1,4 +1,3 @@
-//@@block 00706FC0
 #include <vector>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -13,17 +12,26 @@ struct Var830_00706FC0 {
     V64 V16 V16 V1 V1 virtual unsigned long *UInts();   // 0x19c
     V4 V1 V1 V1 virtual FP830_00706FC0 *Pair();      // 0x1bc
 };
-struct Prp830_00706FC0 { V4 V1 virtual Var830_00706FC0 *GetVariant(); };
-struct Props830_00706FC0 { V8 V1 virtual Prp830_00706FC0 *GetProperty(unsigned); };
-struct Res830_00706FC0 { V1 V1 virtual void Release(); V4 virtual Props830_00706FC0 *GetProps(); };
+struct Prp830_00706FC0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Var830_00706FC0 *GetVariant(); };
+struct Props830_00706FC0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Prp830_00706FC0 *GetProperty(unsigned); };
+struct Res830_00706FC0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Props830_00706FC0 *GetProps(); };
 struct K830_00706FC0 { unsigned t, g, i; };
-struct RM830_00706FC0 { V1 V1 V1 virtual bool Get(K830_00706FC0 *, unsigned, Res830_00706FC0 **, int, int); };
+struct RM830_00706FC0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Get(K830_00706FC0 *, unsigned, Res830_00706FC0 **, int, int); };
 extern RM830_00706FC0 *DAT_00b43ca8_00706FC0;
 bool FUN_005fd4f0_00706FC0(Props830_00706FC0 *, unsigned, float *);
 bool FUN_005fd390_00706FC0(Props830_00706FC0 *, unsigned, bool *);
 bool FUN_005fd450_00706FC0(Props830_00706FC0 *, unsigned, int *);
 struct TD830_00706FC0 {
-    char pad_0xad[0x40];
+    char unknown_0x00[0x40];
     float f40;
     FP830_00706FC0 f44;
     float f4c;
@@ -99,4 +107,3 @@ void TD830_00706FC0::ReadSimulatorTunableValues()
     }
 }
 #pragma code_seg()
-// submitted: wave16-b; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 00424600
 #include <string>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

@@ -215,6 +215,3 @@ picked:
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cLineIterator/GM1070_00649820_M.cpp
-// merge-vas: 0075A230

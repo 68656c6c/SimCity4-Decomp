@@ -1,10 +1,10 @@
-void *__cdecl G260_Alloc_0090CF54_00690AE0(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct N00690AE0_00690AE0 { char color; N00690AE0_00690AE0 *parent, *left, *right; int val[1]; };
 struct T00690AE0_00690AE0 { N00690AE0_00690AE0 *Copy(N00690AE0_00690AE0 *x, N00690AE0_00690AE0 *p); };
 #pragma code_seg(".text$00690AE0")
 N00690AE0_00690AE0 *T00690AE0_00690AE0::Copy(N00690AE0_00690AE0 *x, N00690AE0_00690AE0 *p)
 {
-    char *raw = (char *)G260_Alloc_0090CF54_00690AE0(20);
+    char *raw = (char *)RZSTLAlloc(20);
     int *pv = (int *)(raw + 0x10);
     if (pv) {
         pv[0] = x->val[0];
@@ -18,7 +18,7 @@ N00690AE0_00690AE0 *T00690AE0_00690AE0::Copy(N00690AE0_00690AE0 *x, N00690AE0_00
     p = top;
     x = x->left;
     while (x) {
-        char *raw2 = (char *)G260_Alloc_0090CF54_00690AE0(20);
+        char *raw2 = (char *)RZSTLAlloc(20);
         int *pv2 = (int *)(raw2 + 0x10);
         if (pv2) {
         pv2[0] = x->val[0];

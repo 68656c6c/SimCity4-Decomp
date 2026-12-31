@@ -1,8 +1,8 @@
-extern "C" void FUN_0090cf63_0051C140(void *);
+void RZSTLFree(void *block);
 extern void *PTR_00a80810_0051C140[];
 struct RZS51_0051C140 {
     void **vt;
-    struct Inner_0051C140 { char *b, *e, *c; ~Inner_0051C140() { if (b) FUN_0090cf63_0051C140(b); } } s;
+    struct Inner_0051C140 { char *b, *e, *c; ~Inner_0051C140() { if (b) RZSTLFree(b); } } s;
     int rc;
     RZS51_0051C140(const char *);   // 0x408480
     ~RZS51_0051C140() { vt = PTR_00a80810_0051C140; }
@@ -10,12 +10,22 @@ struct RZS51_0051C140 {
 template<int N> struct Idx_0051C140 {};
 template<int N> struct Fill : Fill<N-1> { virtual void f(Idx_0051C140<N>); };
 template<> struct Fill<0> { virtual void f(Idx_0051C140<0>); };
-struct IRef_0051C140 : Fill<0> { virtual void AddRef(); };
+struct IRef_0051C140 { virtual void vfn_0x00(); virtual void AddRef(); };
 struct IApp_0051C140 : Fill<47> { virtual IRef_0051C140 *Get30(); };   // 0xc0
 struct IApp2_0051C140 : Fill<85> { virtual IRef_0051C140 *Get56(); };  // 0x158
-struct IMsgSvr_0051C140 : Fill<4> { virtual void Add(void *, unsigned); };  // 0x14
-struct IPrefs_0051C140 : Fill<2> { virtual void Set(unsigned, RZS51_0051C140 &); };  // 0xc
-struct IFw_0051C140 : Fill<20> { virtual bool Ok(); };  // 0x54
+struct IMsgSvr_0051C140 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Add(void *, unsigned); };  // 0x14
+struct IPrefs_0051C140 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Set(unsigned, RZS51_0051C140 &); };  // 0xc
+struct IFw_0051C140 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual bool Ok(); };  // 0x54
 extern IApp_0051C140 *DAT_00b43cec_0051C140;
 extern IMsgSvr_0051C140 *DAT_00b43ccc_0051C140;
 extern IMsgSvr_0051C140 *DAT_00b43cac_0051C140;

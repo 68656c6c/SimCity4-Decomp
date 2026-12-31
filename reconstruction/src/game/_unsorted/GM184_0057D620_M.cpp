@@ -1,4 +1,4 @@
-void __cdecl FUN_0090cf63(void *p);
+void RZSTLFree(void *block);
 struct G184R_0057D620 { virtual void d0(); virtual void d1(); virtual void Release(); };
 struct G184N_0057D620 { G184N_0057D620 *next; G184N_0057D620 *prev; char pad_0x8[0x18 - 8]; G184R_0057D620 *r; };
 struct G184L_0057D620 { G184N_0057D620 *head; void Clear(); };
@@ -13,7 +13,7 @@ void G184L_0057D620::Clear()
             p = p->next;
             G184R_0057D620 *r = c->r;
             if (r) r->Release();
-            FUN_0090cf63(c);
+            RZSTLFree(c);
         } while (p != head);
     }
     head->next = head;

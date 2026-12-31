@@ -1,8 +1,7 @@
-//@@block 005ED7E0
 #include "cS3DVector3.h"
 
 struct C_5ED7E0_005ED7E0 {
-    char pad_0xad[0x40];
+    char unknown_0x00[0x40];
     cS3DVector3 mn, mx;
     char pad_0x58[0x70 - 0x58];
     cS3DVector3 c;

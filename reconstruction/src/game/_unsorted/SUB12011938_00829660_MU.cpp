@@ -21,4 +21,3 @@ void Blit4444To8888_00829660_00829660(BlitDest_00829660_00829660 d, BlitSource_0
     } while (--d.height);
 }
 #pragma code_seg()
-// submitted: wave8-a; model claude-opus-5-5

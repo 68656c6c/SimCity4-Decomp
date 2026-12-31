@@ -1,4 +1,3 @@
-//@@block 00695840
 #pragma code_seg(".text$00695840")
 int F695840(int x) {
     switch (x) {

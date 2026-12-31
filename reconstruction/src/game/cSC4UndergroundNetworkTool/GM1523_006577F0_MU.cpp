@@ -1,4 +1,3 @@
-//@@block 006577F0
 struct P6577F0_006577F0 { virtual void v0_006577F0(); virtual void v1_006577F0(); virtual void AddRef(); int pad; };
 struct Q6577F0_006577F0 { virtual bool QI(unsigned id, void **out); };
 struct R6577F0_006577F0 { virtual void r0_006577F0(); };

@@ -9,12 +9,7 @@
 #include <stdlib.h>
 #include "gzcom.h"
 #include "cIGZString.h"
-
-class cRZHashStringCRCInitializer
-{
-public:
-	cRZHashStringCRCInitializer();
-};
+#include "cRZHashStringCRCInitializer.h"
 
 #pragma code_seg(".text$00933015")
 long AtomicAdd(long *addend, long value)

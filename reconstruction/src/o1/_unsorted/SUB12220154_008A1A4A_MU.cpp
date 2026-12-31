@@ -103,4 +103,3 @@ int Chk_8a1a4a_008A1A4A(ByteStream_008A1A4A *in)
     return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

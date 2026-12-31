@@ -135,4 +135,3 @@ bool cSC4CompressedRouteReader_006D6510::GetNext(sRouteCell_006D6510 *out)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

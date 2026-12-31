@@ -167,4 +167,3 @@ void lib_A10820_00A10640_00A10640(jpeg_decompress_struct_00A10640 *cinfo)
 	JpegErrorMgr_00A10640 *err = reinterpret_cast<JpegErrorMgr_00A10640 *>(cinfo->err);
 	longjmp(err->setjmpBuffer, 1);
 }
-// submitted: alfrothull; model claude-opus-5-6

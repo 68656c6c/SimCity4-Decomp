@@ -1,4 +1,3 @@
-#define V10 virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8();
 struct G124C_0068C0D0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void M20(); virtual void M24(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void M34(); virtual void M38(); };
 struct G124D_0068C0D0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void M24(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void M34(); virtual void M38(); };
 extern G124D_0068C0D0 *DAT_00b43d98;

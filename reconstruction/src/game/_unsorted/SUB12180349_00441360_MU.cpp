@@ -313,4 +313,3 @@ bool cSC4TutorialTask_00441360::Setup(cILuaState_00441360 *luaState, uint32_t n)
 	return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -1,4 +1,4 @@
-struct G109F_007FCF60 { char pad_0xad[0xc]; unsigned short frame; bool Ready(); };
+struct G109F_007FCF60 { char unknown_0x00[0xc]; unsigned short frame; bool Ready(); };
 struct G109C_007FCF60 {
     char pad_u1[0x34]; G109F_007FCF60 *f; char pad_0x38[0x9c-0x38]; char dirty; char pad_u2[2]; unsigned char cur;
     void Init();

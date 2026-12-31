@@ -113,4 +113,3 @@ void RZDrawBltEdge_008D8800(cIGZEdgeDraw_008D8800 *draw, cIGZEdgeBuffer_008D8800
 		pixels->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

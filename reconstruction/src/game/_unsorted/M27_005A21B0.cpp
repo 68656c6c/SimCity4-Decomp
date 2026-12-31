@@ -8,22 +8,21 @@ typedef unsigned int u32;
 #define V4(o,off,a,b,c,d) ((int(__fastcall*)(void*,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d))
 #define V5(o,off,a,b,c,d,e) ((int(__fastcall*)(void*,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e))
 #define V6(o,off,a,b,c,d,e,f) ((int(__fastcall*)(void*,int,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e),(int)(f))
-extern "C" { void FUN_0090cf63(void*); }
+extern "C" { void RZSTLFree(void *block); }
 int __fastcall FUN_005a23d0(int,int,unsigned char);
-void FUN_005e5620(int);
 
 #pragma code_seg(".text$005A21B0")
 void __fastcall FUN_005a21b0(int t)
 {
-	if (P(t,8) != 0) FUN_0090cf63((void*)P(t,8));
+	if (P(t,8) != 0) RZSTLFree((void*)P(t,8));
 }
 
 
 #pragma code_seg(".text$005A23D0")
 int __fastcall FUN_005a23d0(int t, int dummy, unsigned char f)
 {
-	if (P(t,8) != 0) FUN_0090cf63((void*)P(t,8));
-	if (f & 1) FUN_005e5620(t);
+	if (P(t,8) != 0) RZSTLFree((void*)P(t,8));
+	if (f & 1) operator delete((void *)t);
 	return t;
 }
 

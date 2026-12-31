@@ -101,4 +101,3 @@ extern "C" void EncodeAlphaBlock(AlphaBlock *block)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,4 +1,3 @@
-//@@block 0060AAA0
 struct gm1261_G_RC { gm1261_G_RC(); virtual ~gm1261_G_RC(); virtual unsigned AddRef(); virtual unsigned Release(); unsigned n; };
 struct gm1261_G_I { virtual bool QI(unsigned, void **) = 0; virtual unsigned AddRef() = 0; virtual unsigned Release() = 0; virtual void a3() = 0; };
 struct gm1261_G_X : gm1261_G_I, gm1261_G_RC {

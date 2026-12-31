@@ -1,4 +1,3 @@
-//@@block 00410AF0
 // cSC4Advice (clsid 0x8A09F5F4, interface cISC4Advice 0x8A09F5F5; Mac: cSC4Advice in
 // ext/mac/.../function-details.tsv, method order of the cISC4Advice interface matches
 // the vtable at 0x00A808B8). Layout (inferred): +0 cISC4Advice, +4 cRZUnknown (vtable

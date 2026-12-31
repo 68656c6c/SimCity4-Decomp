@@ -255,4 +255,3 @@ int cSC4App::AddCodePlugins(const cRZString_00451260 &directory)
 	return addedCount;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

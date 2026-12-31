@@ -1,5 +1,4 @@
 #include "gzcom.h"
-//@@block 0047AE20
 struct Cur {
     void* vt; cIGZUnknown* h; char d[0x20];
     Cur(int g, int i);

@@ -1,4 +1,3 @@
-//@@block 00590A60
 #include <vector>
 template <class T> struct ARef59_00590A60_00590A60_00590A60 {
     T *p;

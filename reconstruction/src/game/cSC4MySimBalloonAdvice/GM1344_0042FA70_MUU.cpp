@@ -1,4 +1,3 @@
-//@@block 0042FA70
 #include <vector>
 struct g1344_A0_42F_0042FA70_0042FA70 { virtual void a0_0042FA70_0042FA70(); };
 struct g1344_A1_42F_0042FA70_0042FA70 { virtual void a1_0042FA70_0042FA70(); int x; };

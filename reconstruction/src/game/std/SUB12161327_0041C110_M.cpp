@@ -5,4 +5,3 @@
 #include <set>
 struct L41C : std::less<unsigned long> {};
 template class std::set<unsigned long, L41C>;
-// submitted: ploppable-llama; model claude-opus-5-5

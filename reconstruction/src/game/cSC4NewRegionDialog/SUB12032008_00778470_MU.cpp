@@ -1,5 +1,4 @@
 // NM 00778470: 434B same size (was rel .07); fixed vf19(int) neg/sbb and call order; left: epilogue pops hoisted before name dtor free call
-//@@block 00778470
 #include <string>
 struct __declspec(novtable) ZIS_00778470_00778470 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
 class ZRS_00778470_00778470 : public ZIS_00778470_00778470, public std::string {
@@ -27,16 +26,41 @@ struct RZStr859_00778470 {
   __forceinline ~RZStr859_00778470() { vt = VT859_a80810_00778470; if (s.b) rz_free859_00778470(s.b); }
 };
 struct SLStr859_00778470 : ZRS_00778470_00778470 { char ex[0xc]; SLStr859_00778470(unsigned g, unsigned i, int f); };
-struct Edit859_00778470 { V4 V1 V1 virtual const char* GetText(); virtual unsigned GetLen(); };
+struct Edit859_00778470 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual const char* GetText(); virtual unsigned GetLen(); };
 struct Win859_00778470 { V64 V4 V4 V1 virtual Edit859_00778470* vf73(); };
 struct Root859_00778470;
-struct Z859_00778470 { V4 V4 V1 virtual void vf9(int, Root859_00778470*, int); };
+struct Z859_00778470 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void vf9(int, Root859_00778470*, int); };
 struct Root859_00778470 { V4 V1 V1 virtual Z859_00778470* vf6(); V16 V4 V4 V4 virtual Win859_00778470* vf35(unsigned); };
-struct Y778_859_00778470 { V4 V4 virtual void vf8(); virtual void vf9(); V4 V4 V1 virtual void vf19(int); };
-struct M859_00778470 { V4 V4 V1 V1 V1 virtual Y778_859_00778470* vf11(int); V1 virtual int vf13(ZRS_00778470_00778470*); };
+struct Y778_859_00778470 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vf8(); virtual void vf9();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48();
+    virtual void vf19(int); };
+struct M859_00778470 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual Y778_859_00778470* vf11(int); virtual void vfn_0x30(); virtual int vf13(ZRS_00778470_00778470*); };
 struct G859_00778470 { V16 V16 V1 V1 virtual M859_00778470* vf34(); };
-struct Btn859_00778470 { V4 V4 V1 V1 virtual char vf10(); };
-struct Com859_00778470 { V4 V1 virtual void vf5(unsigned, unsigned, void*); };
+struct Btn859_00778470 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual char vf10(); };
+struct Com859_00778470 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void vf5(unsigned, unsigned, void*); };
 extern G859_00778470* g859_b43c94_00778470;
 extern "C" Com859_00778470* __cdecl get8793ec859_00778470();
 struct SysServPtr859_00778470 {
@@ -76,4 +100,3 @@ void Dlg859_00778470::GZOnOK()
         }
     }
 }
-// submitted: wave20-d; model claude-opus-5-5

@@ -1000,4 +1000,3 @@ void cSC4GrowthDeveloper_006B5F20::DoIdle(int milliseconds)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

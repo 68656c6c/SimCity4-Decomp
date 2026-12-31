@@ -1,4 +1,3 @@
-//@@block 005EEC00
 struct Ctx_005EEC00 {
   char _p[0x11];
   int idx;
@@ -74,8 +73,7 @@ int Burnt_005EEC00::Draw(Ctx_005EEC00* ctx, char flag)
         ctx->ClearTexTransform(0);
         ctx->ResetShade();
         ctx->SetDefaultRenderState();
-        Ctx_005EEC00* c_17 = ctx;
-        c_17->SetDepthOffset(0);
+        ctx->SetDepthOffset(0);
     }
     return 1;
 }

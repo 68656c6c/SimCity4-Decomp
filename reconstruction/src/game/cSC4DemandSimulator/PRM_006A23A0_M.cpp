@@ -1,4 +1,3 @@
-//@@block 006A23A0
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -8,10 +7,19 @@ typedef unsigned int uint;
 #define V64 V16 V16 V16 V16
 struct DKey { uint t, g, i; };
 struct DVal { V4 virtual uint Count(); V64 V16 V16 V1 V1 virtual uint* Data(); };
-struct DProp { V4 V1 virtual DVal* Value(); };
-struct DEx { V4 V4 V1 virtual DProp* Get(uint); };
-struct DRes { V1 V1 virtual void Release(); V4 virtual DEx* Exemplar(); };
-struct DMgr { V1 V1 V1 virtual char Load(DKey*, uint, DRes**, int, int); };
+struct DProp {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual DVal* Value(); };
+struct DEx {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual DProp* Get(uint); };
+struct DRes { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual DEx* Exemplar(); };
+struct DMgr { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Load(DKey*, uint, DRes**, int, int); };
 extern DMgr* DAT_00b43ca8;
 struct DOut { int f0; float a, b, c; };
 #pragma code_seg(".text$006A23A0")

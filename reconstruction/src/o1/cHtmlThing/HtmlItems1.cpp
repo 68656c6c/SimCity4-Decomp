@@ -179,14 +179,6 @@ void cHtmlRow::Layout(cHTMLDrawContext *ctx, cHtmlTable *table, int row, bool pl
 	}
 }
 #pragma code_seg()
-// needs-merge-with: src/o1/cHtmlThing/HtmlItems1.cpp
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00909FF2
-// needs-merge-with: src/o1/cHtmlThing/HtmlItems1.cpp
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/cHtmlThing/HtmlItems1.cpp
-// merge-vas: 00909FF2
-
 // Small accessors and helpers of the in-game browser (cHTMLDocument / cHTMLElement family)
 // in 0x900000-0x90A000. Class and member names are inferred; offsets are exact.
 #include <string>
@@ -194,11 +186,6 @@ void cHtmlRow::Layout(cHTMLDrawContext *ctx, cHtmlTable *table, int row, bool pl
 void RectUnion_009006B4(cRZRect *dst, const cRZRect *src);   // 0x005DC980 (cdecl)
 void Fn90A9EE_009006B4(int a, void *b);   // 0x0090A9EE (cdecl)
 extern int gHtml62490, gHtml62498, gHtml6249c_009006B4;
-class cHTMLDrawContext_009006B4
-{
-public:
-	void Op8FE19F();   // 0x008FE19F
-};
 class cHtmlThing_009006B4
 {
 public:

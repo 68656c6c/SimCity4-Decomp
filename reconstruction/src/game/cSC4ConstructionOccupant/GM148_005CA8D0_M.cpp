@@ -11,7 +11,7 @@ struct G148_M_005CA8D0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual
 extern G148_M_005CA8D0* DAT_00b43ccc;
 void *__cdecl G148_New_009133DA(unsigned);
 struct G148_C_005CA8D0 {
-    char pad_0xad[0x6c];
+    char unknown_0x00[0x6c];
     G148_P_005CA8D0* f6c;
     void F(float* p);
 };

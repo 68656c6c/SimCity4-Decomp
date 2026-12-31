@@ -79,5 +79,3 @@ bool cSTETerrainView3D_00757560::DoMessage(cIGZMessage2Standard *message)
 	return true;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

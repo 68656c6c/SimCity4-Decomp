@@ -167,4 +167,3 @@ void SC4DrawContext_007D3400::SetModelTransform(const cS3DTransform_007D3400 *tr
 	mViewTransformValid = false;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

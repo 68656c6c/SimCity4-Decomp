@@ -1,12 +1,13 @@
-//@@block 004EFE80
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 template <class T> struct W_prmw_004EFE80 { T v; W_prmw_004EFE80() {} W_prmw_004EFE80(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004EFE80 &operator=(T x) { v = x; return *this; } };
-struct Fw_004EFE80 { V4 V1 virtual void Get(unsigned a, unsigned b, void* out); };
+struct Fw_004EFE80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(unsigned a, unsigned b, void* out); };
 Fw_004EFE80* FUN_008793ec_004EFE80();
 struct SP_004EFE80 {
     void* p;
@@ -21,21 +22,37 @@ struct SP_004EFE80 {
     }
 };
 struct I0_H_004EFE80;
-struct Snd_004EFE80 { V4 V4 V4 V1 V1 V1 virtual void f3c(I0_H_004EFE80* h); };
-struct Cfg_004EFE80 { V4 V1 V1 V1 virtual int f1c(); };
+struct Snd_004EFE80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void f3c(I0_H_004EFE80* h); };
+struct Cfg_004EFE80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int f1c(); };
 struct Std_004EFE80 { char* b; char* e; char* c; void FUN_004081d0(char* s, char* t, char* d); };
 struct RZS_004EFE80 { void* vt; Std_004EFE80 s; W_prmw_004EFE80<int> x; void* FUN_00408480(int r); };
 struct Player_004EFE80 {
-    V16
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void f40(int v);
-    V4 V1 V1
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58();
     virtual void f5c(bool v);
-    V4 V1
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70();
     virtual void f74(RZS_004EFE80* s);
     virtual void f78(int v);
 };
-struct Disp_004EFE80 { V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void f14(void* h, unsigned id); };
-struct Disp2_004EFE80 { V4 V1 virtual void f14(void* h, unsigned id); };
+struct Disp_004EFE80 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void f14(void* h, unsigned id); };
+struct Disp2_004EFE80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f14(void* h, unsigned id); };
 struct Reg_004EFE80 { V16 V16 V4 V1 V1 virtual char* f98(); };
 struct R_004EFE80 {
     int p0; int v4; int v8; int vc; char pad_0x10[0x14];
@@ -48,7 +65,7 @@ extern Reg_004EFE80* DAT_00b43c94_004EFE80;
 extern char* DAT_00b21a0c_004EFE80;
 extern char* DAT_00b21a10_004EFE80;
 extern int DAT_00a80810_004EFE80;
-void FUN_0090cf63_004EFE80(void* p);
+void RZSTLFree(void *block);
 void FUN_004f2d40_004EFE80();
 int FUN_004f1f90_004EFE80(int a, int b);
 void FUN_004f2580_004EFE80();
@@ -89,8 +106,7 @@ char H::Init()
     {
         char d;
         RZS_004EFE80 s;
-        void* c_10 = c.p;
-        s.FUN_00408480(((Cfg_004EFE80*)c_10)->f1c());
+        s.FUN_00408480(((Cfg_004EFE80*)c.p)->f1c());
         s.s.FUN_004081d0(DAT_00b21a0c_004EFE80, DAT_00b21a10_004EFE80, &d);
         if (m4)
         {
@@ -101,7 +117,7 @@ char H::Init()
         s.vt = &DAT_00a80810_004EFE80;
         if (s.s.b)
         {
-            FUN_0090cf63_004EFE80(s.s.b);
+            RZSTLFree(s.s.b);
         }
     }
     Disp_004EFE80* disp = DAT_00b43cc8_004EFE80;
@@ -123,8 +139,7 @@ char H::Init()
     ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), 0x2a611b51);
     ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), 0xaa611b6e);
     ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), 0xaa650860);
-    I2_H_004EFE80* a_30 = static_cast<I2_H_004EFE80*>(this);
-    ((Disp2_004EFE80*)e.p)->f14(a_30, 0xaa650861);
+    ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), 0xaa650861);
     ((Disp2_004EFE80*)e.p)->f14(static_cast<I2_H_004EFE80*>(this), 0x4348b111);
     FUN_004f2d40_004EFE80();
     R_004EFE80* r = (R_004EFE80*)(DAT_00b43c94_004EFE80->f98() + 4);
@@ -161,6 +176,3 @@ char H::Init()
     return 1;
 }
 #pragma code_seg()
-
-
-// submitted: wave15-d; model claude-opus-5-5

@@ -13,33 +13,42 @@
 #include <utility>
 #include "cIGZSystemService.h"
 #include "cRZSystemService.h"
+#include "cSegCtor.h"
 
 typedef std::pair<unsigned, unsigned> tKV;
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> { };
-class cSegRange : public Fill<10>
-{
-public:
+class cSegRange { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0;
 	virtual bool Slot10(cSegRange *self, bool flag) = 0;
 	unsigned Find(unsigned key);               // 0x0093A130
 	unsigned FindByValue(int value);           // 0x0093A159
 	unsigned Resolve(unsigned key);            // 0x0093A1A1
 	unsigned FromAddress(unsigned addr);       // 0x0093A1C0
 protected:
-	char pad_0xad[0x10];
+	char unknown_0x04[0x10];
 	unsigned base;     // +0x14
 	unsigned size;     // +0x18
 	std::list<tKV> items;   // +0x1C
 };
 
 struct cLP { void PushBack(const tKV &); char d[0x1C]; };   // 0x006EC530
-struct cTarget { char pad_0xad[0x1C]; cLP list; void Add(unsigned a, unsigned b); };
+struct cTarget { char unknown_0x00[0x1C]; cLP list; void Add(unsigned a, unsigned b); };
 struct cIObjQ : cIGZUnknown { virtual unsigned Slot3() = 0; virtual unsigned Slot4() = 0; virtual unsigned Slot5() = 0; virtual void Slot6(unsigned) = 0; };
-struct cISvcQ : Fill<13> { virtual bool Locate(unsigned key, cIObjQ **obj, unsigned *offset) = 0; };
+struct cISvcQ {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0;
+    virtual bool Locate(unsigned key, cIObjQ **obj, unsigned *offset) = 0; };
 struct cSvcB48 { cSvcB48(); ~cSvcB48(); cISvcQ *p; };   // 0x004ED100 / 0x004ED130
-struct cIStrX : Fill<14> { virtual void Copy(cSegRange *src) = 0; };
+struct cIStrX {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0;
+    virtual void Copy(cSegRange *src) = 0; };
 
 class cIBase4 : public cIGZUnknown
 {
@@ -51,7 +60,6 @@ struct cDel48 { virtual void a(); virtual void b(); virtual void c(); virtual vo
 struct cAlloc48 { cAlloc48() {} };
 struct tSegNode { tSegNode *next; tSegNode *prev; cSegRange *elem; };
 struct cLB3 { cLB3(const cAlloc48 &); ~cLB3(); tSegNode *head; };
-struct cSegElem { ~cSegElem(); };   // 0x0093A462
 void __cdecl RZFree(void *p);   // 0x005E5620
 struct cStrBuf48c { cStrBuf48c(); ~cStrBuf48c(); char d[0x14]; };
 
@@ -242,10 +250,10 @@ cClass3BC9::~cClass3BC9()
 {
 	for (tSegNode *n = list.head->next; n != list.head; n = n->next)
 	{
-		cSegElem *e = (cSegElem *)n->elem;
+		cSegCtor *e = (cSegCtor *)n->elem;
 		if (e)
 		{
-			e->~cSegElem();
+			e->~cSegCtor();
 			RZFree(e);
 		}
 	}

@@ -44,4 +44,3 @@ void FUN_00755b60_00755B60(int side, int index, float height, float waterHeight)
 	DAT_00b4c760[side][2][index].v = (float)(DAT_00b4be08_00755B60 * height);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

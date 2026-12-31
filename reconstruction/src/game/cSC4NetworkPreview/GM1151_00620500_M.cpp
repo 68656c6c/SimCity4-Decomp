@@ -1,7 +1,6 @@
-//@@block 00620500
 struct M_620500 { char a, b; float m[13]; };
 struct O_620500 {
-    char pad_0xad[0xbc]; int f;
+    char unknown_0x00[0xbc]; int f;
     void S4480(int);
     void S2d20();
     void S3400(M_620500 *);

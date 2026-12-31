@@ -1,4 +1,3 @@
-//@@block 004DEAB0
 #include <string.h>
 #pragma intrinsic(strlen, memcmp)
 #define GV(T,a) (*(T*)(a))
@@ -9,8 +8,8 @@ struct SS {
     void FUN_00442a80(unsigned, char);
     void FUN_004425c0(unsigned, unsigned);
 };
-void *__cdecl FUN_0090cf54(unsigned);
-void __cdecl FUN_0090cf63(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 char __cdecl FUN_00918417(RS *, RS *);
 void *__cdecl FUN_009eeb70(void *, const void *, unsigned);
 int __cdecl FUN_009ef84a(const char *);
@@ -26,7 +25,7 @@ int __stdcall FUN_004deab0(char *file)
     B.b = 0;
     B.e = 0;
     B.c = 0;
-    char *p = (char *)FUN_0090cf54(8);
+    char *p = (char *)RZSTLAlloc(8);
     B.b = p;
     B.e = p;
     B.c = p + 8;
@@ -65,12 +64,12 @@ int __stdcall FUN_004deab0(char *file)
     B.vt = (void *)0xa80810;
     if (B.b)
     {
-        FUN_0090cf63(B.b);
+        RZSTLFree(B.b);
     }
     A.vt = (void *)0xa80810;
     if (A.b)
     {
-        FUN_0090cf63(A.b);
+        RZSTLFree(A.b);
     }
     return result;
 }

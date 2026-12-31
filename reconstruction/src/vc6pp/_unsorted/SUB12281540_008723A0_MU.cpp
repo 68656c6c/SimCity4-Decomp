@@ -13,4 +13,3 @@ int __cdecl SNDI_getb_008723A0(const unsigned char *p, int n)
 	return v;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

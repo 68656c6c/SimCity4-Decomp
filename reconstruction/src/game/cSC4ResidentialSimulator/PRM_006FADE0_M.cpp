@@ -21,4 +21,3 @@ void cSC4ResidentialSimulator_006FADE0::GetSchoolBuildings(int a, int b)
 	AddFromList(ownList, a, b);
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

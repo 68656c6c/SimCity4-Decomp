@@ -1,15 +1,8 @@
-//@@block 004F9050
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct O9050_004F9050 { V1 V1 V1 virtual void Set(int, long, int); virtual int Get(int); };
+struct O9050_004F9050 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Set(int, long, int); virtual int Get(int); };
 struct L9050_004F9050 { L9050_004F9050* next; };
 struct C9050_004F9050 {
-    char pad_0xad[0x10]; O9050_004F9050* m10; char pad_0x14[0xc]; cS3DVector3 a; char pad_0x2c[0x20]; L9050_004F9050* m4c; char pad_0x50[4]; cS3DVector3 b;
+    char unknown_0x00[0x10]; O9050_004F9050* m10; char pad_0x14[0xc]; cS3DVector3 a; char pad_0x2c[0x20]; L9050_004F9050* m4c; char pad_0x50[4]; cS3DVector3 b;
     void UpdatePosition(); void Effects_004F9050(); void Pan3D_004F9050();
 };
 #pragma code_seg(".text$004F9050")
@@ -37,5 +30,3 @@ void C9050_004F9050::UpdatePosition()
     m10->Set(0x22, (long)p.z, 0);
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: recorded draft passes an uninitialised vector to the three Set calls and assigns it afterwards; the original selects a (empty list) or b first. Also the message id check is a switch.

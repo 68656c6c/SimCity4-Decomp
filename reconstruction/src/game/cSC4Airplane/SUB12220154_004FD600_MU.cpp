@@ -111,8 +111,6 @@ bool cSC4Airplane_004FD600::AI_FollowVectorAndTurn(const cS3DVector3_004FD600 &d
     return done;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-
 // cSC4Airplane: steers towards the approach altitude. Returns 0 when the altitude is reached, 1 while climbing, -1 while descending.
 #pragma intrinsic(fabs)
 typedef int int32_t;
@@ -204,10 +202,6 @@ int32_t cSC4Airplane::AI_ApproachAltitude(float altitude, bool flapsDown, float 
 	return direction;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4Airplane/SUB12220154_004FD600_MU.cpp
-// merge-vas: 004FD8A0
-
 // cSC4Helicopter_005368B0: work the controls so that the helicopter flies along a vector (class shapes inferred; offsets from the asm).
 #pragma intrinsic(sqrt, sin, cos, fabs)
 extern float g_zero_b22898_005368B0;         // 0x00B22898
@@ -478,4 +472,3 @@ void cSC4Helicopter_005368B0::AI_FollowVector(const cS3DVector3_005368B0 &toGoal
 	ApplyControls(newRoll, newPitch);
 }
 #pragma code_seg()
-// merge-vas: 005368B0

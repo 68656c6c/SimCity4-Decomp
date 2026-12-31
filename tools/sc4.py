@@ -1358,7 +1358,8 @@ def _cmd_submit(a):
                                 (and the caller's, if its rel improved); the helpers are
                                 integrated together with the caller once it matches
       --dry-run              grade and decide, print where it would be filed, write nothing
-    --author and --model are recorded with the submission."""
+    --author and --model are recorded with the submission; the integrator moves them to work/credits.tsv
+    (tools/credits.py), so an integrated source names nobody."""
     opts = {}
     pos = []
     i = 0

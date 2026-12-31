@@ -1,9 +1,9 @@
-//@@block 006E8E20
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Msg10_006E8E20 { V4 virtual unsigned GetType();  V4 V1 virtual void* Get10(); V4 virtual int* Get15(); };
+struct Msg10_006E8E20 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned GetType();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24();
+    virtual void* Get10();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual int* Get15(); };
 struct Sim10_006E8E20 { void Daily(); void Begin(); void Monthly(); void OccChanged(void* o, bool added); void Update(); void ReadTun(); };
 struct Sub10_006E8E20 { char pad_u1[0x208]; bool flag; bool DoMessage(Msg10_006E8E20* m); };
 #pragma code_seg(".text$006E8E20")

@@ -1,4 +1,3 @@
-//@@block 005BD3C0
 #undef VP_
 #undef VP
 #undef V1
@@ -12,15 +11,25 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 template <class T> struct W_prmw_005BD3C0 { T v; W_prmw_005BD3C0() {} W_prmw_005BD3C0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005BD3C0 &operator=(T x) { v = x; return *this; } };
-struct Y5B_005BD3C0 { V4 V1 V1 virtual void F18(int, int); };
-struct X5B_005BD3C0 { V4 V1 V1 V1 virtual Y5B_005BD3C0 *F1c(unsigned); };
+struct Y5B_005BD3C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void F18(int, int); };
+struct X5B_005BD3C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Y5B_005BD3C0 *F1c(unsigned); };
 struct App5B_005BD3C0 { V64 V4 V4 virtual X5B_005BD3C0 *F120(); };
 struct Msg5B_005BD3C0 {
-    V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void F14(int);
-    V4 V1 virtual void F2c(int); V4 virtual void F40(int); V4 virtual void F54(int);
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void F14(int);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28();
+    virtual void F2c(int); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void F40(int);
+        virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+        virtual void F54(int);
     Msg5B_005BD3C0 *Ctor();
 };
-struct Mgr5B_005BD3C0 { V4 virtual void F10(Msg5B_005BD3C0 *, int); };
+struct Mgr5B_005BD3C0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void F10(Msg5B_005BD3C0 *, int); };
 struct Cfg5B_005BD3C0 { char pad_u1[0x14]; unsigned x14; char pad_0x18[0xc]; unsigned x24; unsigned x28; unsigned x2c; int x30; int x34; unsigned x38; };
 struct E5B_005BD3C0 {
     char pad_u2[0xc]; Cfg5B_005BD3C0 *cfg; char pad_0x10[0xc]; W_prmw_005BD3C0<int> x1c; int x20; char pad_0x24[8]; unsigned x2c; char pad_0x30[0x28]; W_prmw_005BD3C0<int> x58;
@@ -46,16 +55,14 @@ void __fastcall FUN_005bd3c0_005BD3C0(E5B_005BD3C0 *s)
     }
     if (s->cfg->x14 > 0)
     {
-        E5B_005BD3C0 * c_24 = s;
-        c_24->Demolish();
+        s->Demolish();
     }
     if (s->cfg->x2c > 0)
     {
         s->F80();
     }
     {
-        Cfg5B_005BD3C0 * c_15 = s->cfg;
-        if (c_15->x30 != 0)
+        if (s->cfg->x30 != 0)
         {
             Mgr5B_005BD3C0 *mg;
             mg = DAT_00b43ccc_005BD3C0;
@@ -68,12 +75,8 @@ void __fastcall FUN_005bd3c0_005BD3C0(E5B_005BD3C0 *s)
                     m->AddRef();
                 }
                 m->F14(s->cfg->x30);
-                int a_85 = s->x58;
-                m->F2c(a_85);
-                {
-                    int a_13 = s->x1c;
-                    m->F40(a_13);
-                }
+                m->F2c(s->x58);
+                m->F40(s->x1c);
                 m->F54(s->x20);
                 mg->F10(m, 0);
                 m->Release();

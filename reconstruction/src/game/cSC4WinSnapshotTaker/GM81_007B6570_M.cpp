@@ -1,6 +1,6 @@
 struct G81R_007B6570 { virtual void Q(); virtual void AddRef(); virtual void Release(); };
 struct G81_007B6570 {
-	char pad_0xad[0xd8]; bool on; char pad_u1[3]; G81R_007B6570 *a; char pad_u2[4]; G81R_007B6570 *b;
+	char unknown_0x00[0xd8]; bool on; char pad_u1[3]; G81R_007B6570 *a; char pad_u2[4]; G81R_007B6570 *b;
 	bool BaseShutdown();
 	bool Shutdown();
 };

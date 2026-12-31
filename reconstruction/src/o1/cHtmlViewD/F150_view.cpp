@@ -65,9 +65,9 @@ public:
 	BaseLike base8;             // +0x08
 	LockLike lock34;            // +0x34
 	cLIText s40;                // +0x40
-	char pad_0xad54[4];
+	char unknown_0x54[4];
 	cLIText s58;                // +0x58
-	char pad_0xad6c[4];
+	char unknown_0x6c[4];
 	cLIText s70;                // +0x70
 	cLIText s84;                // +0x84
 	cLIText s98;                // +0x98
@@ -75,7 +75,7 @@ public:
 	Vec3 vbc;                   // +0xbc
 	Vec3 vc8;                   // +0xc8
 	cLIText sd4;                // +0xd4
-	char pad_0xade8[4];
+	char unknown_0xe8[4];
 	cLIText sec;                // +0xec
 	cLIText s100;               // +0x100
 	HashLike h114;              // +0x114
@@ -85,7 +85,7 @@ public:
 	Vec3 v168;                  // +0x168
 	Vec3 v174;                  // +0x174
 	cLIText s180;               // +0x180
-	char pad_0xad194[4];
+	char unknown_0x194[4];
 	ListLike l198;              // +0x198
 
 	~cHtmlViewD();

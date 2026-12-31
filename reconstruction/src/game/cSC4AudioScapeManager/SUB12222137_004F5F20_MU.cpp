@@ -61,4 +61,3 @@ bool cSC4AudioScapeManager_004F5F20::PurgeScapes()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

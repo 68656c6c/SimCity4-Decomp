@@ -1,4 +1,3 @@
-//@@block 0053FFD0
 #include <hash_map>
 struct X0053FFD0_gm1554 { int d[3]; X0053FFD0_gm1554(const X0053FFD0_gm1554 &s); };
 struct V0053FFD0_gm1554 { X0053FFD0_gm1554 x; int i; char c; };

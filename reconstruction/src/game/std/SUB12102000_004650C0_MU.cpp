@@ -7,4 +7,3 @@ double* CopyD_004650C0(double* first, double* last, double* result)
     for (int n = last - first; n > 0; --n) { *r = *f; ++f; ++r; }
     return r;
 }
-// submitted: noratheexplora

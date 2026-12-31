@@ -1,4 +1,3 @@
-//@@block 00625860
 struct G122N_00625860 { G122N_00625860 *next; unsigned key; int val; };
 struct G122T_00625860 {
 	int pad;
@@ -29,8 +28,7 @@ int *G122_00625860::Get(unsigned k)
 		{
 			break;
 		}
-		G122N_00625860 *c_1 = n->next;
-		n = c_1;
+		n = n->next;
 	}
 	G122N_00625860 *c_2 = n;
 	if (c_2 == 0)

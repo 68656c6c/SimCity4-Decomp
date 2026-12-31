@@ -245,4 +245,3 @@ int32_t cGZWinGrid_009AD6FA::Method9AD6FA(int32_t col, int32_t row, cGridCellEnt
 	return height + cellGutterT + cellGutterB;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

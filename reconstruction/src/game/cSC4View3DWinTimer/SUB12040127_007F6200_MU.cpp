@@ -1,19 +1,24 @@
-//@@block 007F6200
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Timer62_007F6200 { char d[0x10]; unsigned GetElapsedTime(); void Restart(); };
 struct Cam62_007F6200 { bool ScrollByViewportAngle(int, float); };
 struct V3D62_007F6200 { void UpdateCostIndicator(float); void DoScrollEnd(); bool DoTemporarySimHiddenPause(); void DoTemporarySimHiddenResume(); };
-struct Src62_007F6200 { V4 V4 V1 virtual int vf9(); };
+struct Src62_007F6200 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual int vf9(); };
 struct Tgt62_007F6200 { char pad_u1[0x1c]; int m1c; };
-struct Ren62_007F6200 { V4 V4 V1 V1 virtual Tgt62_007F6200* vf10(); V4 V4 V1 V1 virtual void vf21(); };
-struct Obj62_007F6200 { V1 virtual void AddRef(); virtual void Release(); };
+struct Ren62_007F6200 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual Tgt62_007F6200* vf10();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vf21(); };
+struct Obj62_007F6200 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct LN62_007F6200 { LN62_007F6200* next; LN62_007F6200* prev; Obj62_007F6200* val; };
-struct Mgr62_007F6200 { V4 virtual void vf4(Obj62_007F6200*, int); };
+struct Mgr62_007F6200 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vf4(Obj62_007F6200*, int); };
 extern Mgr62_007F6200* g_b43ccc_007F6200;
 bool SC4GetPopupModalDialogsSafe_007F6200();
 bool SC4GetPopupModalDialogsEnabled_007F6200();
@@ -83,4 +88,3 @@ bool cSC4View3DWinTimer_007F6200::DoTimer()
     }
     return true;
 }
-// submitted: wave23-a; model claude-opus-5-5

@@ -1,13 +1,14 @@
-//@@block 0042E020
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 template <class T> struct W_prmw_0042E020 { T v; W_prmw_0042E020() {} W_prmw_0042E020(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0042E020 &operator=(T x) { v = x; return *this; } };
-struct In42E_0042E020 { V4 V4 virtual void S8(int *o); };
-struct Oc42E_0042E020 { V1 virtual void AddRef(); virtual void Release(); virtual In42E_0042E020 *S3(); };
+struct In42E_0042E020 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void S8(int *o); };
+struct Oc42E_0042E020 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual In42E_0042E020 *S3(); };
 struct Zn42E_0042E020 {
     V1
     virtual void AddRef();
@@ -17,8 +18,16 @@ struct Zn42E_0042E020 {
     V16 V1 V1 V1
     virtual int S41();
 };
-struct Mg42E_0042E020 { V4 V4 V4 V1 V1 virtual Zn42E_0042E020 *S14(In42E_0042E020 *i); };
-struct Yy42E_0042E020 { V4 V1 V1 V1 virtual unsigned char S7(int a, int b); };
+struct Mg42E_0042E020 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual Zn42E_0042E020 *S14(In42E_0042E020 *i); };
+struct Yy42E_0042E020 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual unsigned char S7(int a, int b); };
 struct Tt42E_0042E020 {
     V16 V16 V4 V1
     virtual float S37(unsigned char a, int b, int c);
@@ -26,19 +35,19 @@ struct Tt42E_0042E020 {
     V1 V1
     virtual Yy42E_0042E020 *S41();
 };
-struct Mm42E_0042E020 { V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void S5(unsigned t); char pad_[0x28]; Mm42E_0042E020(); void *operator new(unsigned n); };
-struct Dp42E_0042E020 { V1 V1 V1 virtual void S3(Mm42E_0042E020 *m); };
-struct Rf42E_0042E020 { V1 V1 virtual void Release(); };
+struct Mm42E_0042E020 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void S5(unsigned t); char pad_[0x28]; Mm42E_0042E020(); void *operator new(unsigned n); };
+struct Dp42E_0042E020 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void S3(Mm42E_0042E020 *m); };
+struct Rf42E_0042E020 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct Lc42E_0042E020 {
     Rf42E_0042E020 *p;
-    char pad_0xad[0x24];
+    char unknown_0x04[0x24];
     void Ctor();
     int SetByOccupant(In42E_0042E020 *i);
     void SetByCommute();
     __forceinline void Dtor() { if (p) p->Release(); }
 };
 struct Ds42E_0042E020 {
-    char pad_0xad[0x10];
+    char unknown_0x00[0x10];
     W_prmw_0042E020<char> m10;
     long Init();
     long SetDefaultDestination(Lc42E_0042E020 *l);
@@ -128,18 +137,14 @@ void Si42E_0042E020::SetOcc(Oc42E_0042E020 *o)
                 m24->S21(px, pz);
                 if (0 == m08)
                 {
-                    {
-                        Ds42E_0042E020 * c_53 = m154;
-                        c_53->Init();
-                    }
+                    m154->Init();
                     S57_0042E020(0);
                     S58_0042E020(0);
                 }
                 loc.Ctor();
                 loc.SetByOccupant(o->S3());
                 Lc42E_0042E020 c_308 = loc;
-                Lc42E_0042E020 * a_236 = &loc;
-                m154->SetDefaultDestination(a_236);
+                m154->SetDefaultDestination(&loc);
                 if (m08 == 0)
                 {
                     ((Ow42E_0042E020 *)((char *)this - 0xb8))->ResetAdvisorState();
@@ -166,11 +171,10 @@ void Si42E_0042E020::SetOcc(Oc42E_0042E020 *o)
                     int * c_258 = a;
                     c_258[0] = *(int *)&mc4;
                     c_258[1] = *(int *)&mc4;
-                    int * c_212 = c_258;
-                    c_212[2] = *(int *)&mc4;
-                    c_212[3] = *(int *)&mc4;
-                    c_212[4] = *(int *)&mc4;
-                    c_212[5] = *(int *)&mc4;
+                    c_258[2] = *(int *)&mc4;
+                    c_258[3] = *(int *)&mc4;
+                    c_258[4] = *(int *)&mc4;
+                    c_258[5] = *(int *)&mc4;
                     int * c_573 = b;
                     c_573[0] = *(int *)&mc8;
                     int * c_104;
@@ -195,11 +199,7 @@ void Si42E_0042E020::SetOcc(Oc42E_0042E020 *o)
                         Lc42E_0042E020 l2;
                         l2.Ctor();
                         l2.SetByCommute();
-                        {
-                            Ds42E_0042E020 * c_271 = m154;
-                            Lc42E_0042E020 * a_482 = &l2;
-                            c_271->SetCurrentCommuteDestination(a_482, 1);
-                        }
+                        m154->SetCurrentCommuteDestination(&l2, 1);
                         l2.Dtor();
                     }
                     ((Ow42E_0042E020 *)((char *)this - 0xb8))->DispatchCommute();
@@ -220,7 +220,3 @@ void Si42E_0042E020::SetOcc(Oc42E_0042E020 *o)
     }
 }
 #pragma code_seg()
-
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/_unsorted/GM1638_0042E020_MU.cpp

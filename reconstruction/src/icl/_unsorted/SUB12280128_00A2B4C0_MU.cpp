@@ -20,4 +20,3 @@ unsigned char lib_A2B4C0_00A2B4C0(const ARGB *pixel)
 	return (unsigned char)((pixel->a & 0xf0) | ((Round_00A2B4C0(luma) >> 4) & 0xf));
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

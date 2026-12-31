@@ -58,7 +58,6 @@ struct G164Oc_00612780_00612780 {
 };
 typedef std::list<G164Oc_00612780_00612780*> G164Li_00612780_00612780;
 struct G164Fm_00612780_00612780 { G164F_00612780_00612780 *Ctor_0061f530(unsigned id); };
-void *__cdecl G164_New_005e55e0_00612780(unsigned n);
 extern void *DAT_00b43d0c_00612780;
 struct G164N_00612780_00612780 {
     void Sub_00612300_00612780(G164Oc_00612780_00612780 *a, G164Li_00612780_00612780 *l, void *m, G164Oc_00612780_00612780 *b, G164F_00612780_00612780 *f);
@@ -75,7 +74,7 @@ bool G164N_00612780_00612780::GetAllIntersectionPieces(G164Oc_00612780_00612780 
     {
         b = a;
     }
-    void *mem = G164_New_005e55e0_00612780(0x10);
+    void *mem = operator new(0x10);
     G164F_00612780_00612780 *f = mem ? ((G164Fm_00612780_00612780*)mem)->Ctor_0061f530(0x1f4f) : 0;
     if (f)
     {

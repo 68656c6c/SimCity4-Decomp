@@ -45,4 +45,3 @@ void *cSC4DisasterManagerToxic_0057EFD0::GetInstance()
 	return instance;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

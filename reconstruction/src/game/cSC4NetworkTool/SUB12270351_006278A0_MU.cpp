@@ -72,7 +72,8 @@ inline cIGZUnknown *LoadResource_006278A0(cIGZPersistResourceManager *resources,
 class cISC4Occupant
 {
 public:
-	SLOT_006278A0(occ_0x00) SLOT_006278A0(occ_0x04) SLOT_006278A0(occ_0x08) SLOT_006278A0(occ_0x0c) SLOT_006278A0(occ_0x10) SLOT_006278A0(occ_0x14) SLOT_006278A0(occ_0x18) SLOT_006278A0(occ_0x1c)
+	virtual void vfn_occ_0x00(); virtual void vfn_occ_0x04(); virtual void vfn_occ_0x08(); virtual void vfn_occ_0x0c();
+	virtual void vfn_occ_0x10(); virtual void vfn_occ_0x14(); virtual void vfn_occ_0x18(); virtual void vfn_occ_0x1c();
 	virtual void GetPosition(cSC4WorldPoint_006278A0 *position);             // +0x20
 };
 class cSC4NetworkOccupantWithPreBuiltModel_006278A0 : public cISC4NetworkOccupant, public cISC4Occupant
@@ -85,9 +86,11 @@ public:
 class cPreBuiltModelSink_006278A0                                         // neutral name, the class is not known
 {
 public:
-	SLOT_006278A0(0x00) SLOT_006278A0(0x04) SLOT_006278A0(0x08) SLOT_006278A0(0x0c) SLOT_006278A0(0x10) SLOT_006278A0(0x14) SLOT_006278A0(0x18) SLOT_006278A0(0x1c)
-	SLOT_006278A0(0x20) SLOT_006278A0(0x24) SLOT_006278A0(0x28) SLOT_006278A0(0x2c) SLOT_006278A0(0x30) SLOT_006278A0(0x34) SLOT_006278A0(0x38) SLOT_006278A0(0x3c)
-	SLOT_006278A0(0x40) SLOT_006278A0(0x44) SLOT_006278A0(0x48) SLOT_006278A0(0x4c)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual bool vfn_0x50(cISC4Occupant *occupant, uint32_t flags);   // +0x50
 };
 struct cNetworkToolConfig_006278A0 { char pad_0x00[0xc]; uint32_t resourceGroup; };   // +0x0c
@@ -464,4 +467,3 @@ void cSC4NetworkTool_006278A0::InsertNetworkOccupant(cSC4NetworkCellInfo_006278A
 	occupant->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -13,4 +13,3 @@ D12StrR_009EC6A0_009EC750 WideCollate_009EC750::do_transform(const unsigned shor
 {
     return D12StrR_009EC6A0_009EC750(first, last);
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

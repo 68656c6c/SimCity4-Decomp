@@ -1,15 +1,14 @@
-//@@block 00694140
-void __cdecl FUN_0090cf63_00694140(void *p);
-struct P1316_00694140_00694140 { void *p; ~P1316_00694140_00694140() { if (p) FUN_0090cf63_00694140(p); } };
+void RZSTLFree(void *block);
+struct P1316_00694140_00694140 { void *p; ~P1316_00694140_00694140() { if (p) RZSTLFree(p); } };
 struct N1316_00694140_00694140 { int c; N1316_00694140_00694140 *parent, *left, *right; };
 struct TA1316_00694140_00694140 { N1316_00694140_00694140 *head; int count; int cmp;
     void Erase_006903a0_00694140(N1316_00694140_00694140 *n);
     ~TA1316_00694140_00694140() { if (count != 0) { Erase_006903a0_00694140(head->parent); head->left = head; head->parent = 0; head->right = head; count = 0; }
-        if (head) FUN_0090cf63_00694140(head); } };
+        if (head) RZSTLFree(head); } };
 struct TB1316_00694140_00694140 { N1316_00694140_00694140 *head; int count; int cmp;
     void Erase_00693d30_00694140(N1316_00694140_00694140 *n);
     ~TB1316_00694140_00694140() { if (count != 0) { Erase_00693d30_00694140(head->parent); head->left = head; head->parent = 0; head->right = head; count = 0; }
-        if (head) FUN_0090cf63_00694140(head); } };
+        if (head) RZSTLFree(head); } };
 struct L1316_00694140_00694140 { void *node; int x; ~L1316_00694140_00694140(); };
 struct __declspec(novtable) I0_1316_00694140_00694140 { virtual void a0_00694140() = 0; };
 struct __declspec(novtable) I1_1316_00694140_00694140 { virtual void b0_00694140() = 0; };

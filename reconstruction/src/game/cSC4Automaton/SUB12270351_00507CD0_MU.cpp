@@ -59,4 +59,3 @@ bool cSC4Automaton_00507CD0_00507CD0::DoMessage(cIGZMessage2 *message)
     return handled;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

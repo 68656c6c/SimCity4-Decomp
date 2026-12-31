@@ -1,4 +1,3 @@
-//@@block 006CFCA0
 struct G1519U_006CFCA0_006CFCA0 { virtual void v0_006CFCA0(); virtual void v1_006CFCA0(); virtual void Release(); };
 struct G1519A_006CFCA0_006CFCA0 { virtual void v0_006CFCA0(); virtual void v1_006CFCA0(); virtual void v2_006CFCA0(); virtual void v3(); virtual void Free(void *p); };
 struct G1519F_006CFCA0_006CFCA0 { virtual void v0_006CFCA0(); virtual void v1_006CFCA0(); virtual void v2_006CFCA0(); virtual void v3(); virtual void v4();

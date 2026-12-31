@@ -168,4 +168,3 @@ bool cSndTrack2D5_0093EAA1::SetTrackDef(cMsgIfD5t_0093EAA1 *msg)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

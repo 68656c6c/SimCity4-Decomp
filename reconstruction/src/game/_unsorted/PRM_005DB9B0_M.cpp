@@ -1,12 +1,8 @@
-//@@block 005DB9B0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern "C" void* __cdecl memmove(void*, const void*, unsigned int);
-struct G14k_Stream { V4 V1 virtual bool GetUint8(unsigned char&); V1 V1 V1 virtual bool GetUint32(unsigned&); };
+struct G14k_Stream {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool GetUint8(unsigned char&); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual bool GetUint32(unsigned&); };
 struct G14k_V8 {
     unsigned char* start; unsigned char* finish; unsigned char* eos;
     void fill_insert(unsigned char* pos, unsigned n, const unsigned char& x);

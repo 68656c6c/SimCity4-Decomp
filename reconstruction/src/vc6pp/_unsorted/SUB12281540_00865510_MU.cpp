@@ -35,4 +35,3 @@ int FUN_00865510(int *p)
 	return id;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

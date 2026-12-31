@@ -183,4 +183,3 @@ bool cSC4City_0045C1A0_0045C1A0::DoMessage(cIGZMessage2_0045C1A0_0045C1A0 *messa
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

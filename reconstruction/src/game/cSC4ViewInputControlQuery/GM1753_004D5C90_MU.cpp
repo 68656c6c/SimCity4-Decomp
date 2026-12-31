@@ -1,10 +1,3 @@
-//@@block 004D5C90
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int u32_004D5C90;
 void* Alloc_4D5_004D5C90(u32_004D5C90); void Free_4D5_004D5C90(void*);
 template <class T> struct W_prmw_004D5C90 { T v; W_prmw_004D5C90() {} W_prmw_004D5C90(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004D5C90 &operator=(T x) { v = x; return *this; } };
@@ -24,9 +17,17 @@ __forceinline Node_4D5_004D5C90* Dec_4D5_004D5C90(Node_4D5_004D5C90* x) {
     return x;
 }
 __forceinline SStr_4D5_004D5C90* AsStd_4D5_004D5C90(RZ_4D5_004D5C90* r) { return r ? &r->s : 0; }
-struct ILotMgr_4D5_004D5C90 { V4 V4 V4 V1 V1 virtual void* GetLot(void*); };
+struct ILotMgr_4D5_004D5C90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void* GetLot(void*); };
 extern ILotMgr_4D5_004D5C90* g_b43d08_4D5_004D5C90;
-struct IOcc_4D5_004D5C90 { V4 V1 V1 virtual void s6(); };
+struct IOcc_4D5_004D5C90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void s6(); };
 void GetLotHeadlines_4D5_004D5C90(void* lot, Map_4D5_004D5C90* m);
 #pragma code_seg(".text$004D5C90")
 void GetHeadlines_4D5_004D5C90(IOcc_4D5_004D5C90* occ, RZ_4D5_004D5C90* out)
@@ -46,12 +47,10 @@ void GetHeadlines_4D5_004D5C90(IOcc_4D5_004D5C90* occ, RZ_4D5_004D5C90* out)
         Tag_4D5_004D5C90 t;
         if (!out->s.empty())
         {
-            const char* a_2 = "\n" + 1;
-            out->s.appendC("\n", a_2, t);
+            out->s.appendC("\n", "\n" + 1, t);
         }
         SStr_4D5_004D5C90* s = AsStd_4D5_004D5C90(&Dec_4D5_004D5C90(cur)->val.str);
-        const char* a_200 = s->b;
-        out->s.appendS(a_200, s->e, t);
+        out->s.appendS(s->b, s->e, t);
         n++;
     }
 }

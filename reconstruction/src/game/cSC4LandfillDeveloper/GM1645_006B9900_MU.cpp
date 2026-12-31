@@ -1,21 +1,17 @@
-//@@block 006B9900
 #include <list>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct IStrm_6B_006B9900 { V4 V1 V1 V1 virtual bool GetUint16(unsigned short*); virtual bool GetUint32(long*); };
+struct IStrm_6B_006B9900 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual bool GetUint16(unsigned short*); virtual bool GetUint32(long*); };
 struct Item_6B_006B9900 {
-    V1 virtual void AddRef();
+    virtual void vfn_0x00(); virtual void AddRef();
     Item_6B_006B9900* FUN_006bbb60();
     bool FUN_006bbef0(IStrm_6B_006B9900* s);
 };
 struct Own_6B_006B9900 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     bool loaded;
-    char pad_0xad2[0x1b];
+    char unknown_0x0d[0x1b];
     std::list<Item_6B_006B9900*> items;
     bool FUN_006b9900(IStrm_6B_006B9900* s);
 };

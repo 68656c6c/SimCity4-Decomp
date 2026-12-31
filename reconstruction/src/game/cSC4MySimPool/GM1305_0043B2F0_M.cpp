@@ -22,4 +22,3 @@ sNamePair_0043B2F0 &sNamePair_0043B2F0::Assign(const sNamePair_0043B2F0 &other)
 	return *this;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

@@ -1,4 +1,3 @@
-//@@block 0071CD90
 #include <vector>
 #include <map>
 struct gm1704_Q16 { int a, b, c, d; };

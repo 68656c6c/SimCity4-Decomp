@@ -1,4 +1,3 @@
-//@@block 007658A0
 #include <set>
 #include <vector>
 #include "gzcom.h"
@@ -70,7 +69,3 @@ cSC4BudgetUIWinProc_007658A0::cSC4BudgetUIWinProc_007658A0()
     for (int i = 0; i < 12; i++) f150[i] = 0.0f;
 }
 #pragma code_seg()
-
-
-
-// submitted: noratheexplora

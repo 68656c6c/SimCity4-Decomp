@@ -185,4 +185,3 @@ void cSC4PowerSimulator_006EBD00::UpdatePoweredLots()
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,4 +1,3 @@
-//@@block 0074B5E0
 struct G220_I_0074B5E0_0074B5E0 { virtual void d0_0074B5E0(); virtual void d1_0074B5E0(); virtual void d2_0074B5E0(); virtual void d3_0074B5E0(); virtual void d4_0074B5E0(); virtual void d5_0074B5E0(); virtual void d6_0074B5E0(); virtual void d7_0074B5E0(); virtual void d8_0074B5E0();
     virtual int Fill(int a, unsigned *n); };
 struct G220_J_0074B5E0_0074B5E0 { virtual void d0_0074B5E0(); virtual void d1_0074B5E0(); virtual void d2_0074B5E0(); virtual void d3_0074B5E0(); virtual void d4_0074B5E0(); virtual void d5_0074B5E0(); virtual void d6_0074B5E0();
@@ -14,7 +13,7 @@ struct G220_V_0074B5E0_0074B5E0 { int *b; int *e; void *c;
     }
 };
 struct G220_T_0074B5E0_0074B5E0 {
-    char pad_0xad[0x104];
+    char unknown_0x00[0x104];
     G220_I_0074B5E0_0074B5E0 *svc; unsigned cnt; G220_V_0074B5E0_0074B5E0 vec;
     void F();
 };

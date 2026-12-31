@@ -1,4 +1,3 @@
-//@@block 007AD960
 struct E_007AD960 { int a, b, c; };
 void FUN_007ac4d0(E_007AD960* first, int hole, int len, E_007AD960 v, int comp);
 #pragma code_seg(".text$007AD960")

@@ -24,4 +24,3 @@ void FUN_00853420_00853420(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBuffe
     } while (--n);
 }
 #pragma code_seg()
-// submitted: r1-a; model claude-fable-5-2

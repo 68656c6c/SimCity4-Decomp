@@ -4,7 +4,7 @@ struct G220_L_005D21C0 { virtual void a0(); virtual void a1(); virtual void a2()
 struct G220_M_005D21C0 { G220_O_005D21C0 *Ctor_009134D6(); };
 void *__cdecl G220_New_009133DA(unsigned n);
 struct cSC4DBSegment_005D21C0 {
-    char pad_0xad[0x1d0]; G220_L_005D21C0 *l; int pad2; float pct;
+    char unknown_0x00[0x1d0]; G220_L_005D21C0 *l; int pad2; float pct;
     void SetPercentageCompletion(float v);
 };
 #pragma code_seg(".text$005D21C0")

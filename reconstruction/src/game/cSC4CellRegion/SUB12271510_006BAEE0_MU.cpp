@@ -126,6 +126,3 @@ void cSC4CellRegion_006BAEE0::Grow(int corners)
 	mCells.Swap(grown_006BAEE0);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 006BAEE0
-// submitted: noratheexplora; model Claude Opus 5.6

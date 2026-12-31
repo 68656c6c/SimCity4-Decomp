@@ -17,8 +17,10 @@ struct SurfaceInfo_008DCD80   // 0x24 bytes
 class cBackBuffer_008DCD80
 {
 public:
-	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c)
-	SLOT(0x20) SLOT(0x24) SLOT(0x28) SLOT(0x2c) SLOT(0x30) SLOT(0x34)
+	virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+	virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+	virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+	virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0;
 	virtual uint32_t GetBufferCount() = 0;        // +0x38
 	virtual bool Lock(SurfaceInfo_008DCD80 *info) = 0;     // +0x3c
 	virtual void Unlock() = 0;                    // +0x40
@@ -238,4 +240,3 @@ void cWinDrv77_008DCD80::OnOpened()
 	writeIndex = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -126,6 +126,3 @@ void cSC4EffectsManager_005900A0::EndCollection()
     }
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora; model Claude Opus 5.6

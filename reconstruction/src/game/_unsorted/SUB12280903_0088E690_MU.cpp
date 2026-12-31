@@ -32,4 +32,3 @@ void Convert1555BGRTo4444_0088E690(uint8_t *dst, const uint8_t *src, int dstStri
 }
 #pragma code_seg()
 }
-// submitted: alfrothull; model Claude Opus 5.6

@@ -1,5 +1,4 @@
 // 007A72B0: Swap(a,b) then a=-a (FP3); clamp result written back into a; draft had a dead "-a"
-//@@block 007A72B0
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,9 +6,19 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Cam_A_007A72B0 { char pad_0xad[0x10c]; unsigned int flags; char SetViewTargetPosition(float* p); };
-struct App_A_007A72B0 { V16 virtual Cam_A_007A72B0* GetCam(); };
-struct Ter_A_007A72B0 { V4 V4 V4 V1 virtual float GetAlt(float x, float z); };
+struct Cam_A_007A72B0 { char unknown_0x00[0x10c]; unsigned int flags; char SetViewTargetPosition(float* p); };
+struct App_A_007A72B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual Cam_A_007A72B0* GetCam(); };
+struct Ter_A_007A72B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual float GetAlt(float x, float z); };
 struct Map_A_007A72B0 { V64 V16 V4 V4 V1 virtual float SizeX(); virtual float SizeZ(); };
 extern App_A_007A72B0* DAT_00b43dd0_007A72B0;
 extern Ter_A_007A72B0* DAT_00b43cf4_007A72B0;

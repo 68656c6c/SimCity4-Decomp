@@ -6,4 +6,3 @@ struct T_00A72550 { I_00A72550 *p; ~T_00A72550() { if (p) p->Release(); } };
 #pragma code_seg(".text$00A72550")
 __declspec(selectany) T_00A72550 g_00A72550;
 #pragma code_seg()
-// submitted: dt-a; model opus

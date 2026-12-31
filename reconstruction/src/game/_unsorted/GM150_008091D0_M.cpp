@@ -7,7 +7,7 @@ struct G150P_008091D0 {
     virtual void Fn40();
 };
 struct G150T_008091D0 {
-    char pad_0xad[0x6c];
+    char unknown_0x00[0x6c];
     G150I_008091D0* f6c; G150I_008091D0* f70; G150I_008091D0* f74; G150I_008091D0* f78;
     bool Shutdown();
 };

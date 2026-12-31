@@ -29,4 +29,3 @@ void cBondList_00764BE0_00764BE0::IssueNewBonds()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

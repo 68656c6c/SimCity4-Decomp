@@ -43,4 +43,3 @@ void cSC4BudgetUIIncomeWinProc_007641F0::UpdateTotals()
 	SetMoneyText_007641F0(0x39, funds);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

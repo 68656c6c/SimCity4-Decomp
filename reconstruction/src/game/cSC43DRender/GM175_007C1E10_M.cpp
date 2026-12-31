@@ -1,11 +1,11 @@
 #include "cS3DVector3.h"
 
 struct G175_A_007C1E10 {
-	char pad_0xad[0x10]; int idx; char pad_0x14[0x28 - 0x14]; int w; int h;
+	char unknown_0x00[0x10]; int idx; char pad_0x14[0x28 - 0x14]; int w; int h;
 	void Conv(cS3DVector3 *v);
 };
 struct G175_T_007C1E10 {
-	char pad_0xad[0x114]; G175_A_007C1E10 *a;
+	char unknown_0x00[0x114]; G175_A_007C1E10 *a;
 	char pad_0x118[0x268 - 0x118]; float fx[4]; float fy[4];
 	void F(float *out);
 };

@@ -54,4 +54,3 @@ bool __cdecl GetChannelBits_008D2790(int fmt, int kind, int *pr, int *pb, int *p
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

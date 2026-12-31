@@ -2,13 +2,9 @@
 // vector<unsigned short> with the framework's own 16-bit allocator
 // (names inferred): reserve and the allocate-and-copy helper.
 #include "gzcom.h"
+#include "cW16Alloc.h"
 
 void __cdecl RZSTLFree(void *p);   // 0x0090CF63
-
-struct cW16Alloc131
-{
-	unsigned short *Allocate(uint32_t n);   // 0x0049CAF0
-};
 
 struct sU16Vec2
 {
@@ -35,7 +31,7 @@ void sU16Vec2::Reserve(uint32_t n)
 				RZSTLFree(first);
 		}
 		else
-			p = ((cW16Alloc131 *)pc)->Allocate(n);
+			p = ((cW16Alloc *)pc)->Allocate(n);
 		last = p + sz;
 		first = p;
 		cap = first + n;

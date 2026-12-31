@@ -1,4 +1,3 @@
-//@@block 0067BC00
 struct G139E_0067BC00 { char b[0x1c]; };
 struct G139S_0067BC00 { int p0; char *b; char *e; int size() { return e - b; } };
 float __cdecl F67bb20_0067BC00(char *s, char **end);

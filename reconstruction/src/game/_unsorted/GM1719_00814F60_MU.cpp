@@ -12,6 +12,7 @@
 #include "cRZCriticalSection.h"
 #include "cRZFile.h"
 #include "cRZURL.h"
+#include "cRZINetSocketAddress.h"
 
 class cRZThread
 {
@@ -21,22 +22,6 @@ public:
 	virtual uint32_t Begin(uint32_t (__cdecl *function)(void *), void *argument);   // 0x009208CB
 private:
 	uint32_t mThreadID;
-};
-
-class cRZINetSocketAddress
-{
-public:
-	cRZINetSocketAddress(uint16_t port, uint32_t address);   // 0x0081E7D0
-	uint8_t GetAddressByte(int index) const;                 // 0x0081E740
-	uint8_t GetPortByte(int index) const;                    // 0x0081E770
-	uint16_t GetPort() const;                                // 0x0081E760
-	void SetPort(uint16_t port);                             // 0x0081E790
-	uint32_t GetAddress() const;                             // 0x0060CE80
-	void SetAddress(uint32_t address);                       // 0x0081E7A0
-	void SetAddress(const char *text);                       // 0x0081E7B0
-	static bool IsAddressNumeric(const char *text);          // 0x0081E720
-private:
-	char mAddress[0x10];
 };
 
 class cRZINetSocket
@@ -982,10 +967,6 @@ uint32_t cFTPDownloadQueue::RunThread(ThreadContext *context)
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/GM1719_00814F60_MU.cpp
-// merge-vas: 00812B10 00813E90 00814560 008163D0
-
 struct Msg_00812AA0 : cIGZUnknown {
     virtual void v3(); virtual void v4();
     virtual void SetType(unsigned);

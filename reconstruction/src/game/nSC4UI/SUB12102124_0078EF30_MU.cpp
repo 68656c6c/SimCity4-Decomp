@@ -17,7 +17,7 @@ struct Reg_0078EF30 : cIGZUnknown {
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
     Reg_0078EF30();
-    char pad_0xad[0x90];
+    char unknown_0x04[0x90];
     void* operator new(unsigned int n) { return G20NewArray_0078EF30(n); }
 };
 struct Item_0078EF30;
@@ -78,5 +78,3 @@ void CreateCatalogItemList_0078EF30(OrderMap_0078EF30* out, ArSource_0078EF30* s
     reg->Release();
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model claude-opus-5-5

@@ -40,5 +40,3 @@ uint32_t cGZCheatCodeManager::DoesCheatCodeMatch(const cIGZString &str, uint32_t
 	return 0;
 }
 #pragma code_seg()
-
-// submitted: e9-a; model claude-fable-5-2

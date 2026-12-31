@@ -17,4 +17,3 @@ BOOL cGDriver::PreCreateWindow(CREATESTRUCTA &cs)
 #pragma code_seg()
 }
 #pragma optimize("", on)
-// submitted: alfrothull; model Claude Opus 5.6

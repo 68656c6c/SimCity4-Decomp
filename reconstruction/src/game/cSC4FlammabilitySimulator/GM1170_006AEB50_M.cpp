@@ -1,20 +1,13 @@
-//@@block 006AEB50
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Ps { V1 V1 V1 virtual char fc(unsigned); };
-struct Rs { V1 V1 virtual void f8(); V4 virtual Ps *f1c(); };
-struct Reg { V1 V1 V1 virtual char fc(unsigned *, unsigned, Rs **, int, int); };
+struct Ps { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char fc(unsigned); };
+struct Rs { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void f8(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual Ps *f1c(); };
+struct Reg { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char fc(unsigned *, unsigned, Rs **, int, int); };
 struct Curve { int *d; int a[3]; Curve *FUN_007d0410(); char FUN_005f4700(unsigned *, unsigned); };
 extern Reg *DAT_00b43ca8;
 char __cdecl FUN_005fd4f0(void *, unsigned, void *);
 char __cdecl FUN_005ff510(void *, unsigned, void *);
-void __cdecl FUN_0090cf63(void *);
-void __cdecl FUN_005e5620(void *);
-Curve *__cdecl FUN_005e55e0(unsigned);
+void RZSTLFree(void *block);
 struct cSC4FlammabilitySimulator_006AEB50 {
-    char pad_0xad[0x80];
+    char unknown_0x00[0x80];
     int m80, m84, m88, m8c, m90, m94, m98, m9c, ma0, ma4;
     Curve *ma8;
     void ReadSimulatorTunableValues();
@@ -55,19 +48,19 @@ void cSC4FlammabilitySimulator_006AEB50::ReadSimulatorTunableValues()
         FUN_005fd4f0(p, 0x29b4013e, &ma4);
         Curve *c = ma8;
         if (c) {
-            if (c->d) FUN_0090cf63(c->d);
-            FUN_005e5620(c);
+            if (c->d) RZSTLFree(c->d);
+            operator delete(c);
             ma8 = 0;
         }
         if (p->fc(0x29b4013d)) {
-            Curve *n = FUN_005e55e0(0x10);
+            Curve *n = (Curve *)operator new(0x10);
             if (n) n = n->FUN_007d0410();
             else n = 0;
             ma8 = n;
             n->FUN_005f4700(key, 0x29b4013d);
         }
         r->f8();
-        if (vec[0]) FUN_0090cf63(vec[0]);
+        if (vec[0]) RZSTLFree(vec[0]);
     }
 }
 #pragma code_seg()

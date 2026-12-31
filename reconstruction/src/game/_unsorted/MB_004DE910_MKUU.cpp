@@ -1,4 +1,3 @@
-//@@block 004DE910
 struct Tag13_004DE910_004DE910 {};
 struct SD13_004DE910_004DE910 { char* b; char* e; char* c; void Init(const SD13_004DE910_004DE910& s, unsigned pos, unsigned n, const Tag13_004DE910_004DE910& t); };
 struct RS13_004DE910_004DE910 : SD13_004DE910_004DE910 { virtual void v0_004DE910_004DE910(); int z; };

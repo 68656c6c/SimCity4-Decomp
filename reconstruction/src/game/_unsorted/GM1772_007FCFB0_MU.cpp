@@ -1,13 +1,12 @@
 #include <math.h>
-#define D1_007FCFB0(p) virtual void p();
-#define D2(p) D1_007FCFB0(p##a) D1_007FCFB0(p##b)
-#define D4_007FCFB0(p) D2(p##a) D2(p##b)
-#define D8_007FCFB0(p) D4_007FCFB0(p##a) D4_007FCFB0(p##b)
 struct S_007FCFB0_007FCFB0 {
-    D8_007FCFB0(a) D4_007FCFB0(b) D1_007FCFB0(c)
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
     virtual void v13_007FCFB0();
     virtual void v14_007FCFB0(float);
-    char pad_0xad[0x9c];
+    char unknown_0x04[0x9c];
     float speed; float pos; bool p4; signed char dir; char loop;
     long F(float dt);
 };
@@ -32,8 +31,7 @@ long S_007FCFB0_007FCFB0::F(float dt)
                     do
                     {
                         v13_007FCFB0();
-                        int c_149 = dir;
-                        pos = pos - c_149;
+                        pos = pos - dir;
                     }
                     while (fabs(pos) >= 1.0f);
                     return 2;
@@ -45,8 +43,7 @@ long S_007FCFB0_007FCFB0::F(float dt)
             else
             {
                 v13_007FCFB0();
-                int c_23 = dir;
-                pos = pos - c_23;
+                pos = pos - dir;
                 return 2;
             }
         }

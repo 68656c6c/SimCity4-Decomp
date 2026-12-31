@@ -1,6 +1,5 @@
-typedef unsigned int undefined4;
 int __fastcall FUN_0057f430(int arg1);
-undefined4 __fastcall FUN_0057f440(int arg1);
+unsigned int __fastcall FUN_0057f440(int arg1);
 
 #pragma code_seg(".text$0057F430")
 int __fastcall FUN_0057f430(int arg1)
@@ -12,12 +11,12 @@ int __fastcall FUN_0057f430(int arg1)
 }
 
 #pragma code_seg(".text$0057F440")
-undefined4 __fastcall FUN_0057f440(int arg1)
+unsigned int __fastcall FUN_0057f440(int arg1)
 {
-  undefined4 u1;
+  unsigned int u1;
   
   u1 = 2;
-  switch(*(undefined4 *)(arg1 + 0x24)) {
+  switch(*(unsigned int *)(arg1 + 0x24)) {
   case 0:
     return 0;
   case 1:

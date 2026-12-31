@@ -1,5 +1,4 @@
-//@@block 006990B0
-int FUN_0090cf63_006990B0_006990B0(...);
+void RZSTLFree(void *block);
 
 struct G699T_006990B0_006990B0 { int *head; int size; void F(int); };
 struct G699C_006990B0_006990B0 { void Erase(int arg1); };
@@ -18,7 +17,7 @@ void G699C_006990B0_006990B0::Erase(int arg1)
             {
                 t->F(*(int *)(e + 0xc));
                 int x = *(int *)(e + 8);
-                FUN_0090cf63_006990B0_006990B0(e);
+                RZSTLFree((void *)e);
                 e = x;
             }
             t->head[2] = (int)t->head;
@@ -28,9 +27,9 @@ void G699C_006990B0_006990B0::Erase(int arg1)
         }
         if (t->head != 0)
         {
-            FUN_0090cf63_006990B0_006990B0(t->head);
+            RZSTLFree(t->head);
         }
-        FUN_0090cf63_006990B0_006990B0(arg1);
+        RZSTLFree((void *)arg1);
         arg1 = nx;
     }
 }

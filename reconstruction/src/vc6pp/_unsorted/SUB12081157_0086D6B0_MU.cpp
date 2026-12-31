@@ -9,4 +9,3 @@ int FUN_0086d6b0_0086D6B0()
     return (g_s_00b50b14_0086D6B0->m8 - g_s_00b50b14_0086D6B0->m10) * 100 / g_s_00b50b14_0086D6B0->m8;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

@@ -55,4 +55,3 @@ void __cdecl MssOverlap_00870070(MssOverlapState_00870070 *s, int **cursor, int 
     s->f3c = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

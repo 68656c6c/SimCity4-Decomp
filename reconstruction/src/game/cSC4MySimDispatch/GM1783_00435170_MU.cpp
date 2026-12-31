@@ -22,11 +22,23 @@ struct cISC4TrafficAutomaton {
     V64 V64 V4 V4 V4 V1 V1 virtual bool SetRouteInfo(cRoute *route, int, int);      // +0x244
 };
 struct cAutomataManager {
-    V4 V4 V4 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
     virtual cISC4Automaton *CreateAutomaton(int kind, cS3DVector3 *position, unsigned flags, cModelKey *model, void *owner, int, int);   // +0x3c
 };
-struct cMySimResidence { V4 V4 virtual void GetCell(cCellPosition *cell); };
-struct cSubObject_0xb8 { V16 V1 V1 virtual bool vfn_0x48(); };
+struct cMySimResidence {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetCell(cCellPosition *cell); };
+struct cSubObject_0xb8 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual bool vfn_0x48(); };
 struct cMySimState { char pad_0x00[0xb8]; cSubObject_0xb8 field_0xb8; };
 struct cMySimLocation { int field_0x00; float x, z; char pad_0x0c[0xbc - 0xc]; bool IsValid(); void SetCell(int x, int z); };
 
@@ -218,6 +230,3 @@ int cSC4MySimDispatch::basicDispatch(cRoute *route, cISC4Automaton *candidate, b
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4MySimDispatch/GM1783_00435170_MU.cpp
-// merge-vas: 004352B0

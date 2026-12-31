@@ -1,4 +1,3 @@
-//@@block 005B6C40
 // cSC4ParticlesEffect_005B6C40::UpdateAttraction (name inferred): direction and strength of the attraction towards the wind source,
 // or towards the point the emitter box moves away from. Class as in 0x005B9790.
 #include <math.h>
@@ -156,4 +155,3 @@ void cSC4ParticlesEffect_005B6C40::UpdateAttraction()
 	mDrift = cS3DVector3(0.0f, 0.0f, 0.0f);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

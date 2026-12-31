@@ -1,4 +1,3 @@
-//@@block 005B08A0
 extern float DAT_00b22d54;
 struct G321P { float u, v; G321P(float a, float b) : u(a), v(b) {} };
 struct G321A { float x; G321P y;

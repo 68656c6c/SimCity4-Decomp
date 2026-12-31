@@ -35,4 +35,3 @@ float W_d4f0_0073D4F0::AltitudeAtWhichFloodingWillOccur(int x, int z)
     return best;
 }
 #pragma code_seg()
-// submitted: wave12-d; model claude-opus-5-5

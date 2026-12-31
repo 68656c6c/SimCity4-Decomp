@@ -166,4 +166,3 @@ void cSCLua_00881650::OnGameDataRegistryNotification(cISC4GameDataRegistry_00881
 	SetTop(top);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

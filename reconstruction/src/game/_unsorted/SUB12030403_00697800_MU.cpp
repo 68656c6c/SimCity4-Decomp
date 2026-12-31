@@ -1,4 +1,3 @@
-//@@block 00697800
 #include <map>
 #include <list>
 #include <hash_map>
@@ -100,4 +99,3 @@ bool C689_00697800::Write(cIGZOStream *s)
     return ok;
 }
 #pragma code_seg()
-// submitted: wave15-c; model claude-opus-5-5

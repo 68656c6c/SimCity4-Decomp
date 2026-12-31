@@ -1,4 +1,3 @@
-//@@block 00777BD0
 struct G186Msg_00777BD0_00777BD0 { unsigned type; unsigned a; unsigned b; };
 struct G186X_00777BD0_00777BD0;
 struct G186Z_00777BD0_00777BD0 {

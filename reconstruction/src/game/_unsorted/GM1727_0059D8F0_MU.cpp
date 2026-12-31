@@ -1,4 +1,3 @@
-//@@block 0059D8F0
 #pragma intrinsic(memcmp)
 extern "C" int __cdecl memcmp(const void *, const void *, unsigned);
 extern char DAT_00a80bf0_0059D8F0[];

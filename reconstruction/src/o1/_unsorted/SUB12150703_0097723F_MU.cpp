@@ -74,4 +74,3 @@ bool __stdcall f135Rows24to16_0097723F(tBuf_0097723F *b, const uint8_t *src, int
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

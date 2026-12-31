@@ -88,4 +88,3 @@ cSC4NetworkTunnelOccupant_006476F0::cSC4NetworkTunnelOccupant_006476F0()
 	flags |= 0x10c00000;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

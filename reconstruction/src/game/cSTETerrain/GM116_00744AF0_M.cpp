@@ -1,8 +1,8 @@
-struct G116E_00744AF0 { float h; char pad_0xad[0x1f]; unsigned char flags; char pad_0xad2[4]; };
-struct G116B_00744AF0 { char pad_0xad[0x18]; char *buf; };
+struct G116E_00744AF0 { float h; char unknown_0x04[0x1f]; unsigned char flags; char unknown_0x24[4]; };
+struct G116B_00744AF0 { char unknown_0x00[0x18]; char *buf; };
 extern float DAT_00b0d5e0;
 struct G116_00744AF0 {
-    char pad_0xad0[0x24];
+    char unknown_0x00[0x24];
     G116B_00744AF0 *blk;
     char pad_0x28[0x6c - 0x28];
     G116E_00744AF0 *ents;

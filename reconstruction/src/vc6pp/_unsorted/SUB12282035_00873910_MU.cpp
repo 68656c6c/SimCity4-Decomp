@@ -72,4 +72,3 @@ void __cdecl MssDesignFir_00873910(MssFirFilter_00873910 *f, int mode)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,4 +1,3 @@
-//@@block 005207A0
 void *__cdecl gm1322_New_5207A0_005207A0(unsigned);
 struct gm1322_BV_5207A0_005207A0 { void *b, *e, *c; gm1322_BV_5207A0_005207A0() : b(0), e(0), c(0) {} };
 struct gm1322_NE_5207A0_005207A0 { int n; gm1322_NE_5207A0_005207A0(int v) : n(v) {} };
@@ -7,7 +6,7 @@ struct gm1322_H_5207A0_005207A0 {
     void InitBuckets_005207A0(unsigned n);
     gm1322_H_5207A0_005207A0() : num(0) { InitBuckets_005207A0(100); }
 };
-struct gm1322_A_5207A0_005207A0 { gm1322_A_5207A0_005207A0(); char pad_0xad[0x2c]; };
+struct gm1322_A_5207A0_005207A0 { gm1322_A_5207A0_005207A0(); char unknown_0x00[0x2c]; };
 struct gm1322_N_5207A0_005207A0 { gm1322_N_5207A0_005207A0 *n0; gm1322_N_5207A0_005207A0 *n1; int n2; };
 struct gm1322_L_5207A0_005207A0 {
     gm1322_N_5207A0_005207A0 *node;

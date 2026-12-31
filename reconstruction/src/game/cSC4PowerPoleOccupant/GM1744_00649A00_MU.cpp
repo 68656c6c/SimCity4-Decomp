@@ -1,11 +1,10 @@
-//@@block 00649A00
 #include "cS3DVector3.h"
 
 extern const float DAT_00b46760, DAT_00b4675c_00649A00;
-struct G221E_00649A00_00649A00 { char pad_0xad[0xc]; unsigned x, z; int a, b; char pad_0x1c[0x2c - 0x1c]; };
+struct G221E_00649A00_00649A00 { char unknown_0x00[0xc]; unsigned x, z; int a, b; char pad_0x1c[0x2c - 0x1c]; };
 struct G221_00649A00_00649A00 {
-    char pad_0xad0[0x98]; cS3DVector3 c; G221E_00649A00_00649A00 *begin, *end; char pad_0xac[0xc8 - 0xac];
-    char dirty; char pad_0xad2[3]; unsigned minx, minz, maxx, maxz; char pad_0xdc[0x104 - 0xdc]; float h;
+    char unknown_0x00[0x98]; cS3DVector3 c; G221E_00649A00_00649A00 *begin, *end; char pad_0xac[0xc8 - 0xac];
+    char dirty; char unknown_0xc9[3]; unsigned minx, minz, maxx, maxz; char pad_0xdc[0x104 - 0xdc]; float h;
     void GetBBox(cS3DVector3 *mn, cS3DVector3 *mx);
 };
 #pragma code_seg(".text$00649A00")

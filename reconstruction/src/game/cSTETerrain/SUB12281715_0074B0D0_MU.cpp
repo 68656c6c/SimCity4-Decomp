@@ -89,4 +89,3 @@ void cSTETerrain_0074B0D0::ComputeCellsAndVertsAffectedByReconcilliation(const t
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

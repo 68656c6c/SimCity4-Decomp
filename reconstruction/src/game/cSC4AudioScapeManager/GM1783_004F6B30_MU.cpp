@@ -1,9 +1,5 @@
-//@@block 004F6B30
 #include <list>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-struct AsLock_004F6B30 { V1 virtual void Lock(); virtual void Unlock(); };
+struct AsLock_004F6B30 { virtual void vfn_0x00(); virtual void Lock(); virtual void Unlock(); };
 struct AsUNode_004F6B30 { AsUNode_004F6B30 *next; AsUNode_004F6B30 *prev; unsigned v; };
 struct AsUList_004F6B30
 {
@@ -14,7 +10,7 @@ struct AsUList_004F6B30
 struct AsRegion_004F6B30 { unsigned lo, hi; };
 struct AsInst_004F6B30
 {
-    char pad_0xad[0x24];
+    char unknown_0x00[0x24];
     AsUList_004F6B30 l24;
     AsUList_004F6B30 l28;
     int x2c;
@@ -31,7 +27,7 @@ struct AsPool_004F6B30 { void Free(AsInst_004F6B30 *p); };
 extern AsPool_004F6B30 g_asPool_b098a8_004F6B30;
 struct AsGroup_004F6B30
 {
-    char pad_0xad[0x18];
+    char unknown_0x00[0x18];
     int id;
     std::list<AsInst_004F6B30 *> insts;
     int nInsts;
@@ -42,7 +38,7 @@ struct AsGroup_004F6B30
 };
 struct cSC4AudioScapeManager_004F6B30
 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     int x0c;
     char pad_0x10[0x44 - 0x10];
     AsLock_004F6B30 lock;

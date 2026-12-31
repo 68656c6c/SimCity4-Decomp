@@ -67,4 +67,3 @@ void ResampleBilinear_0079EFD0(std::vector<TargetRow_0079EFD0> &target, const st
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

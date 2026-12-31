@@ -1,4 +1,3 @@
-//@@block 0046A510
 #include <list>
 struct __declspec(novtable) gm1249_0046A510_I0 { virtual void x0(); };
 struct gm1249_0046A510_I1 { virtual void x1(); };

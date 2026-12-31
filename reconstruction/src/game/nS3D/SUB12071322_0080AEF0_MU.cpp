@@ -58,4 +58,3 @@ void FUN_0080aef0_0080AEF0(int type, int n, int *out)
     out[2] = v + 2;
 }
 #pragma code_seg()
-// submitted: x6-a; model claude-opus-5-5

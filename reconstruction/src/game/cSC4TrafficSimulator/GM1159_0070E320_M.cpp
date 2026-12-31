@@ -1,4 +1,3 @@
-//@@block 0070E320
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct Pt { short x, y; u8 a, b, p6, c; u16 lane; };

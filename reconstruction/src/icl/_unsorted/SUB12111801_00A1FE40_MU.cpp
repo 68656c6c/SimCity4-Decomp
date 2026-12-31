@@ -32,4 +32,3 @@ unsigned char *lib_A1FE40_00A1FE40(unsigned char *dst, unsigned char *p0, unsign
 	return dst + 2;
 }
 #pragma code_seg()
-// submitted: n1-a; model opus

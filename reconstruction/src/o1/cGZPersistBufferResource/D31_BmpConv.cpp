@@ -16,10 +16,6 @@
 #include "gzcom.h"
 typedef unsigned short uint16_t;
 
-template<int N> struct Idx {};
-template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template<> struct Fill<0> {};
-
 struct sPixFmt0 { uint32_t code; };
 struct cDstSurf : cIGZUnknown
 {
@@ -70,7 +66,7 @@ struct sBmpInfo
 	uint32_t unk0;
 	int width;
 	int height;
-	char pad_0xad0[2];
+	char unknown_0x0c[2];
 	uint16_t bitCount;   // +0xE
 	char pad_0x10[0x28 - 0x10];
 	uint8_t palette[256][4];   // +0x28 (b,g,r,x)
@@ -79,7 +75,7 @@ struct sBmpInfo
 class cBmpConv
 {
 public:
-	char pad_0xad[0x1c];
+	char unknown_0x00[0x1c];
 	cDstSurf *surf;
 	bool Pal8To32(const sBmpInfo *info, const uint8_t *src);
 	bool Pal8To16(const sBmpInfo *info, const uint8_t *src);

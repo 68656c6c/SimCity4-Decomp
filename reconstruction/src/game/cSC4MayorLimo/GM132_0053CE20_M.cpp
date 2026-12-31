@@ -9,7 +9,7 @@ virtual void *Get();
 };
 struct G132S_Vec_0053CE20 { float *b, *e, *c; G132S_Vec_0053CE20() { b = 0; e = 0; c = 0; } };
 void __cdecl G132S_F005ffcc0(void *o, unsigned id, G132S_Vec_0053CE20 *v);
-void __cdecl G132S_Free0090cf63(void *p);
+void RZSTLFree(void *block);
 struct G132S_0053CE20 {
  int pad;
  G132S_Sub_0053CE20 sub;
@@ -29,7 +29,7 @@ bool G132S_0053CE20::Init()
  if (n > 0) a = (int)v.b[0];
  if (n > 1) b = v.b[1];
  if (n > 2) c = v.b[2];
- if (v.b) G132S_Free0090cf63(v.b);
+ if (v.b) RZSTLFree(v.b);
  return true;
 }
 #pragma code_seg()

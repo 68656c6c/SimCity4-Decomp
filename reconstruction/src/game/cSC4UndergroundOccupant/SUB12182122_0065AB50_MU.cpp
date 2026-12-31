@@ -71,4 +71,3 @@ void G995c_Obj_0065AB50::Update()
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

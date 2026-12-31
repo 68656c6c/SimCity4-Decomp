@@ -1,4 +1,3 @@
-//@@block 0069AB40
 #include <map>
 #include <set>
 template class std::map<unsigned int,std::set<__int64> >;

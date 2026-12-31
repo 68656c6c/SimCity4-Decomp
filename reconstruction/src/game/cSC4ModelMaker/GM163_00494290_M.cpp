@@ -8,7 +8,7 @@ struct G163_T_00494290 {
 struct G163_L_00494290 { void Push_004936A0(G163_T_00494290 *t); };
 struct G163_Q_00494290 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual bool Has(int a); };
 struct G163_S_00494290 {
-    char pad_0xad[0x5c];
+    char unknown_0x00[0x5c];
     G163_Q_00494290 *q;
     char pad_0x60[0xe4 - 0x60];
     G163_L_00494290 list;

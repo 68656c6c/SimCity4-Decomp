@@ -44,12 +44,11 @@ public:
 };
 
 // Virtual slots without a known role are named after their vtable offset.
-#define SLOT_005D43F0(n) virtual void vfn_0x##n();
 
 class cDBSegmentOwner_005D43F0
 {
 public:
-	SLOT_005D43F0(00) SLOT_005D43F0(04) SLOT_005D43F0(08)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cIGZPersistDBSegment *GetDBSegment();                  // +0x0c
 };
 
@@ -103,4 +102,3 @@ bool cSC4ObjectStore_005D43F0::AddObject(cIGZSerializable *object, uint32_t inst
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

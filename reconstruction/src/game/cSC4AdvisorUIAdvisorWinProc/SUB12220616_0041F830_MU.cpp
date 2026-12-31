@@ -22,14 +22,14 @@ public:
 class cSC4AdvicePane_0041F830 : public cIGZUnknown                             // the name is a guess
 {
 public:
-	SLOT_0041F830(0x0c) SLOT_0041F830(0x10) SLOT_0041F830(0x14) SLOT_0041F830(0x18)
+	virtual void vfn_0x0c() = 0; virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
 	virtual void vfn_0x1c(uint32_t value) = 0;
 };
 bool HandleTutorialMessage_0041F830(cGZMessage &message);      // 0x0043F530, the name is a guess
 class cSC4AdvisorUIAdvisorWinProc_0041F830
 {
 public:
-	SLOT_0041F830(0x00) SLOT_0041F830(0x04) SLOT_0041F830(0x08)
+	virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0;
 	virtual bool DoWinProcMessage(cIGZWin *window, cGZMessage &message);
 	void SetVisible_0041F830(bool visible);                    // 0x0041D580, the name is a guess
 	void vfn_41d710_0041F830();                                // 0x0041D710
@@ -172,4 +172,3 @@ bool cSC4AdvisorUIAdvisorWinProc_0041F830::DoWinProcMessage(cIGZWin *window, cGZ
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

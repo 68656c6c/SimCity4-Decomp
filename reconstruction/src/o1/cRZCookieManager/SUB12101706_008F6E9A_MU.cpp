@@ -116,4 +116,3 @@ bool cJar_008F6E9A::FindEntry(cURL_008F6E9A *url, sJarRec_008F6E9A **outRec, uns
     return false;
 }
 #pragma code_seg()
-// submitted: e7-a; model claude-fable-5-2

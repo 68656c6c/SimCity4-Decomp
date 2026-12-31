@@ -1,5 +1,5 @@
 struct G166I_Obj_00652D70 {
-    char pad_0xad[0x270];
+    char unknown_0x00[0x270];
     float f270, f274, f278;
     char pad_0x27c[0x28c - 0x27c];
     float f28c;

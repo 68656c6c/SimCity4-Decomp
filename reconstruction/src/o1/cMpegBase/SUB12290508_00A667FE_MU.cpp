@@ -105,4 +105,3 @@ int cMpegBase_00A667FE::ProcessHeader(unsigned long header)
     return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

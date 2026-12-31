@@ -11,4 +11,3 @@ extern "C" void FUN_00866780(SoundState* state)
 {
     state->value = *state->source;
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

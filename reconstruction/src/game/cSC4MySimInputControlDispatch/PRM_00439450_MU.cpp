@@ -1,5 +1,4 @@
 #include "cRZTimer.h"
-//@@block 00439450
 struct Disp9450_00439450 { virtual void d0_00439450(); virtual void d1_00439450(); virtual void d2_00439450(); virtual void d3_00439450(); virtual void d4_00439450();
     virtual bool AddNotification(void* target, unsigned msg); };
 struct FI0_9450_00439450 { virtual bool QueryInterface(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); };
@@ -21,8 +20,8 @@ struct AR9450_00439450 {
 };
 extern Disp9450_00439450* DAT_00b43ccc_00439450;
 struct VIC9450_00439450 {
-    void* vt; bool mbInit; char pad_0xad5[7]; unsigned m0c; unsigned m10; char pad_0xad14[0x14];
-    char target[0x18]; cRZTimer timer; unsigned m58; char pad_0xad5c[0x18]; bool b74; AR9450_00439450 filter;
+    void* vt; bool mbInit; char unknown_0x05[7]; unsigned m0c; unsigned m10; char unknown_0x14[0x14];
+    char target[0x18]; cRZTimer timer; unsigned m58; char unknown_0x5c[0x18]; bool b74; AR9450_00439450 filter;
     bool Init();
 };
 struct MySimDispatch9450_00439450 : VIC9450_00439450 { bool Init(); };

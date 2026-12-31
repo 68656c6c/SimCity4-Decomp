@@ -1,4 +1,3 @@
-//@@block 005B0F80
 #include <string>
 struct E5B0F80 { std::string s; int x; };
 #pragma code_seg(".text$005B0F80")

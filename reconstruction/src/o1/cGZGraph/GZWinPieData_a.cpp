@@ -5,14 +5,8 @@
 #include "gzcom.h"
 #include "cRZRect.h"
 
-extern "C" double __cdecl cos(double);
-extern "C" double __cdecl sin(double);
 extern const float gFloatMin;   // 0x00A81054
 extern float gScaleDeg;         // 0x00ADDE38
-
-template<int N> struct Idx {};
-template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template<> struct Fill<0> {};
 
 class cIGZPieCanvasA : public cIGZUnknown
 {

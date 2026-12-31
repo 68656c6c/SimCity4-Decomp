@@ -2,7 +2,7 @@ struct G147B_005C4EC0 { virtual void b0(); virtual void b1(); virtual void b2();
 struct G147A_005C4EC0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual G147B_005C4EC0 *Get(int i); };
 struct G147C_005C4EC0 { virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7(); virtual void c8(); virtual void c9(); virtual void c10(); virtual void c11(); virtual void c12(); virtual void c13(); virtual void c14(); virtual void c15(); virtual void c16(); virtual void c17(); virtual void c18(); virtual void c19(); virtual void c20(); virtual void c21(); virtual void c22(); virtual void c23(); virtual void c24(); virtual void c25(); virtual void c26(); virtual void c27(); virtual void c28(); virtual void c29(); virtual void c30(); virtual void c31(); virtual void c32(); virtual void c33(); virtual void c34(); virtual G147C_005C4EC0 *Op(void *x); };
 struct G147T_005C4EC0 {
-	char pad_0xad[0x1c];
+	char unknown_0x00[0x1c];
 	G147C_005C4EC0 *c;
 	G147C_005C4EC0 *F(G147A_005C4EC0 *a);
 };

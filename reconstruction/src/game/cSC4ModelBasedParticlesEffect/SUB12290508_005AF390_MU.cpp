@@ -114,9 +114,6 @@ __forceinline cS3DTransform operator*(const cS3DTransform &a, const cS3DTransfor
 	return result;
 }
 
-#define SLOT(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-
 extern cISC4EffectsManager *DAT_00b43d1c_005AF390;
 // by value: the binary holds the pointer in a register while it builds the name (also in 0x005AEF20)
 inline cISC4EffectsManager *GetEffectsManager_005AF390() { return DAT_00b43d1c_005AF390; }
@@ -158,7 +155,10 @@ public:
 class cIParticleHandler_005AF390
 {
 public:
-	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void DestroyParticle(tModelParticle_005AF390 *particle);     // +0x40
 };
 
@@ -217,4 +217,3 @@ void cSC4ModelBasedParticlesEffect_005AF390::DestroyParticle(tModelParticle_005A
 		mNextEffect->Stop(0);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

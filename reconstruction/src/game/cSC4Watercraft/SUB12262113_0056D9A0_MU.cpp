@@ -97,4 +97,3 @@ cSC4Watercraft_0056D9A0_0056D9A0::cSC4Watercraft_0056D9A0_0056D9A0() : cSC4Autom
     mClassId = 0x897f7ec2;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

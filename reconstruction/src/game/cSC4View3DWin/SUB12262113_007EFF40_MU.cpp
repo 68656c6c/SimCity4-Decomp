@@ -376,4 +376,3 @@ void cSC4View3DWin_007EFF40_007EFF40::AddBuildingsToItemList(int unused, cOccupa
 	detokenizer->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

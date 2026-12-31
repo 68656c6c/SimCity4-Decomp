@@ -1,5 +1,5 @@
 // flags: vc6pp
-struct G89C_E_0086D800 { char pad_0xad[0xb4]; int a; char pad_0xb8[0xe4-0xb8]; int (__cdecl *fn)(int,int); };
+struct G89C_E_0086D800 { char unknown_0x00[0xb4]; int a; char pad_0xb8[0xe4-0xb8]; int (__cdecl *fn)(int,int); };
 extern int *DAT_00b50900_0086D800;
 extern char *DAT_00b50ae4_0086D800;
 #pragma code_seg(".text$0086D800")

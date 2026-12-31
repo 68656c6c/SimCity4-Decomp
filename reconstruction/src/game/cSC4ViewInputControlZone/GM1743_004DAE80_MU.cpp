@@ -1,4 +1,3 @@
-//@@block 004DAE80
 #include <string>
 #include <set>
 struct gm1224_VIC_004DAE80 { virtual void v0_004DAE80(); int f04, f08; unsigned f0c; unsigned f10; int pad14[5]; gm1224_VIC_004DAE80(); };

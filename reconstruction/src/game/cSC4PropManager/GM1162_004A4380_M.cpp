@@ -1,4 +1,3 @@
-//@@block 004A4380
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,10 +5,22 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct Reg879 { V64 V4 V1 virtual void Register(void*, int); };
-struct RC879 { V1 virtual void AddRef(); };
-struct Res879 { V4 V1 V1 virtual void f6(unsigned, const char*, int); };
-struct MS879 { V4 V1 virtual void f5(void*, unsigned); };
-struct TM879 { V16 V1 V1 virtual void f18(int*); };
+struct RC879 { virtual void vfn_0x00(); virtual void AddRef(); };
+struct Res879 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f6(unsigned, const char*, int); };
+struct MS879 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f5(void*, unsigned); };
+struct TM879 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void f18(int*); };
 struct Flt879 { void* vt; void* vt2; int x8; int xc; int x10; void Ctor(); };
 extern unsigned char g879_once;
 extern Reg879* g879_reg;
@@ -21,10 +32,9 @@ extern RC879* g879_c;
 extern TM879* g879_tm;
 extern void* g879_vt1[];
 extern void* g879_vt2[];
-void* __cdecl FUN_005e55e0(unsigned);
 void __cdecl FUN_004a2a30();
 struct PM879 {
-    void* vt; char x4[8]; char inited; char pad_0xad[4];
+    void* vt; char x4[8]; char inited; char unknown_0x0d[4];
     RC879* x14; RC879* x18; RC879* x1c; RC879* x20; int x24;
     void LoadAll();
     bool Init();
@@ -38,8 +48,7 @@ bool PM879::Init()
         if (!g879_once)
         {
             g879_once = 1;
-            void* a_111 = (void*)FUN_004a2a30;
-            g879_reg->Register(a_111, 0);
+            g879_reg->Register((void*)FUN_004a2a30, 0);
             LoadAll();
         }
         g879_res->f6(0xbeaf1a2, "TextDecal", 0);
@@ -64,7 +73,7 @@ bool PM879::Init()
         }
         if (!x1c)
         {
-            Flt879* f = (Flt879*)FUN_005e55e0(0x14);
+            Flt879* f = (Flt879*)operator new(0x14);
             RC879* r;
             if (f)
             {

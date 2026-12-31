@@ -1,7 +1,4 @@
-//@@block 005C4240
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_005C4240 { T v; W_prmw_005C4240() {} W_prmw_005C4240(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005C4240 &operator=(T x) { v = x; return *this; } };
-// ---- end generated types ----
 struct Rel_005C4240 { virtual void v0_005C4240(); virtual void v1_005C4240(); virtual void Release(); };
 struct Obj2_005C4240 {
     virtual void v0_005C4240(); virtual void v1_005C4240(); virtual void v2_005C4240(); virtual void v3();
@@ -18,7 +15,7 @@ struct Ptr_005C4240 { Obj2_005C4240 *p; void Dtor_00562dd0(); };
 struct Sub2_005C4240 { void Clear_0091359f(void *owner, int z); };
 Fw_005C4240 *GetFw_008793ec_005C4240();
 struct T5 {
-    char pad_0xad[8]; W_prmw_005C4240<bool> on; char pad_u1[3]; Sub2_005C4240 sub; char pad_u2[0xb];
+    char unknown_0x00[8]; W_prmw_005C4240<bool> on; char pad_u1[3]; Sub2_005C4240 sub; char pad_u2[0xb];
     Rel_005C4240 *p18; Rel_005C4240 *p1c; Rel_005C4240 *p20;
     bool Shutdown();
 };

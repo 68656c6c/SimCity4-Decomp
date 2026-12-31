@@ -1,6 +1,5 @@
 #include <vector>
 #include "cRZString.h"
-//@@block 0052DC40
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -19,16 +18,22 @@ struct App_0052DC40 : IU_0052DC40 {
     V16
     virtual char* Slot38();
 };
-struct Notify : IU_0052DC40 { V1 V1 virtual void Sub(void* a, unsigned id); };
+struct Notify : IU_0052DC40 { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void Sub(void* a, unsigned id); };
 struct Trig_0052DC40 : IU_0052DC40 {
     virtual void Add(unsigned id, const cRZString& s);
-    V1 V1 V1
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual void Reg(void* a, int b);
 };
 struct Disp_0052DC40 : IU_0052DC40 { void ShowAll(int a, unsigned char b); };
-struct Src1_0052DC40 : IU_0052DC40 { V16 V1 V1 V1 virtual Disp_0052DC40* Get(); };
+struct Src1_0052DC40 : IU_0052DC40 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual Disp_0052DC40* Get(); };
 struct Src2_0052DC40 : IU_0052DC40 { V64 V4 virtual IU_0052DC40* Get(); };
-struct Svc_0052DC40 : IU_0052DC40 { V1 V1 virtual void Get(unsigned a, unsigned b, void* out); };
+struct Svc_0052DC40 : IU_0052DC40 { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void Get(unsigned a, unsigned b, void* out); };
 extern App_0052DC40* DAT_00b43c94_0052DC40;
 extern Trig_0052DC40* DAT_00b43cac_0052DC40;
 extern Notify* DAT_00b43ccc_0052DC40;
@@ -76,7 +81,14 @@ struct WMap_0052DC40 { short* idx(const int& k); };
 #define REG_0052DC40(f, n) { ScriptP_0052DC40 s; FUN_0058de80_0052DC40((void*)f, n, (void*)f, this, 0, this, s.p); }
 #define REGV_0052DC40(o, n) { ScriptP_0052DC40 s; FUN_00524970_0052DC40((char*)this + o, n, (void*)fn_524560_0052DC40, this, 2, 0, s.p); }
 struct CSM_0052DC40 {
-    V16 V4 V4 V4    V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
     virtual void Slot31();
     char pad4[0x10];
     char inited;
@@ -191,6 +203,3 @@ char CSM_0052DC40::Init()
     return 1;
 }
 #pragma code_seg()
-// submitted: wave15-b; model claude-opus-5-5
-// improves: 0052DC40
-// submitted: ploppable-llama; model claude-opus-5-5

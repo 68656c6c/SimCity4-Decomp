@@ -33,4 +33,3 @@ unsigned cGZDrawContextRenderToHardware_00A64110::Release()
         delete this;
     return remaining;
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

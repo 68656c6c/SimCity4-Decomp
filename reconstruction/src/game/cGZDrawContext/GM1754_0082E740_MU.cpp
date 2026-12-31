@@ -1,4 +1,3 @@
-//@@block 0082E740
 #include <vector>
 
 struct cSpan_0082E740
@@ -32,7 +31,7 @@ class T_0082FB90_0082E740
 {
 public:
 	void A_0082E740(const float *points, int count);
-	char pad_0xad0[0x28];
+	char unknown_0x00[0x28];
 	cISpanSink_0082E740 *sink;
 	char pad_0x2c[0x34 - 0x2c];
 	int clipLeft;

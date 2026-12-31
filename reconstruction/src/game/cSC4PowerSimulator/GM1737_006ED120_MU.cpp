@@ -43,7 +43,7 @@ struct E158_006ED120 { int x; G158O_006ED120_006ED120 *v; };
 typedef std::list<G158O_006ED120_006ED120 *, A158_006ED120<G158O_006ED120_006ED120 *> > OL158_006ED120;
 typedef std::list<E158_006ED120, A158_006ED120<E158_006ED120> > SL158_006ED120;
 struct cSC4PowerSimulator_006ED120 {
-    char pad_0xad[0x298];
+    char unknown_0x00[0x298];
     SL158_006ED120 l;
     void GetPowerPlants(OL158_006ED120 &out);
 };

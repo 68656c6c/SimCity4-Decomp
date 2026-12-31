@@ -28,4 +28,3 @@ void __cdecl FUN_0084CB80(const unsigned *spans, int n, cGZBufferSurfaceDesc dst
     } while (--n);
 }
 #pragma code_seg()
-// submitted: alfrothull; model Claude Opus 5.6

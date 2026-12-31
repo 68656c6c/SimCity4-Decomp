@@ -9,4 +9,3 @@ struct E_B130 { char c; std::set<Key_B130> s; std::vector<lua_State *> v; int d0
 typedef std::list<E_B130> L_B130;
 template L_B130 &L_B130::operator=(const L_B130 &);
 // @place 0070B130 ??4?$list@UE_B130@@V?$allocator@UE_B130@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
-// submitted: ploppable-llama; model claude-opus-5-5

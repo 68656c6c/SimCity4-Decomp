@@ -1,15 +1,16 @@
-//@@block 005F5200
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct DC5f {
   void FUN_007d3400(void*); void FUN_007d4420(int); void FUN_007d4530(void*); void FUN_007d2a30();
   int FUN_007d41e0(int, int, int); void FUN_007d3ef0(int, int); void FUN_007d2990(int, int, int, void*);
   void FUN_007d3140(void*); void FUN_007d4480(int); void FUN_007d4070(int, int); void FUN_007d3290();
 };
-struct Base5f { V4 V1 virtual char IsVisible(); };
-struct Obj5f { V4 V1 V1 V1 virtual int** GetTex(); };
+struct Base5f {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char IsVisible(); };
+struct Obj5f {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int** GetTex(); };
 extern char DAT_00b0a960;
 #pragma code_seg(".text$005F5200")
 int __fastcall FUN_005f5200(char* p, int edx_, DC5f* dc, int a2)

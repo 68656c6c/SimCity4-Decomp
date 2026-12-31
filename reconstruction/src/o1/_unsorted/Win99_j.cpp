@@ -2,7 +2,6 @@
 // f36: IME text edit window family, part 2 (0x99610A-0x9962D9).
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
-#define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -26,6 +25,7 @@ struct Obj
 	bool f9961E7(uint32_t);
 	void f9962D9(int, uint32_t, uint32_t, uint32_t);
 	void d995dfc();
+	char unknown_0x00[0x74]; int field_0x74; int field_0x78; char unknown_0x7c[0x1c]; void *field_0x98;
 };
 int f99623C(WStr *a, WStr *b);
 
@@ -40,13 +40,13 @@ Obj *Obj::f99610A(uint32_t flags)
 #pragma code_seg(".text$009961E7")
 bool Obj::f9961E7(uint32_t idx)
 {
-	if (idx < (uint32_t)((FLD(int, 0x78) - FLD(int, 0x74)) / 12))
+	if (idx < (uint32_t)((field_0x78 - field_0x74) / 12))
 	{
-		void *c = ImmGetContext(FLD(void *, 0x98));
+		void *c = ImmGetContext(field_0x98);
 		if (c)
 		{
 			int r = ImmNotifyIME(c, 0x12, 0, idx);
-			ImmReleaseContext(FLD(void *, 0x98), c);
+			ImmReleaseContext(field_0x98, c);
 			return r != 0;
 		}
 	}

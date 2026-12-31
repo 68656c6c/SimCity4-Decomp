@@ -542,7 +542,6 @@ bool cSC4ZoneDeveloper::CreateLot(int x, int z, int width, int depth, uint32_t f
 	return *result != 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
 extern const uint32_t kFacing0_0072D440, kFacing1_0072D440, kFacing2_0072D440, kFacing3_0072D440;   // 0x00AB36C4 .. 0x00AB36D0
 #pragma code_seg(".text$0072D440")
 // Fills an area with small lots: single cells for zone types 7 to 9, otherwise strips of free cells along the facing.
@@ -739,7 +738,6 @@ bool cSC4ZoneDeveloper::CreateLotRemnants(int x, int z, int width, int depth, ui
 	return result;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
 #pragma code_seg(".text$0072E9B0")
 // Divides the region into lots of one cell, with streets (if the zone wants streets) after every lotSize cells.
 void cSC4ZoneDeveloper::SimpleParcellize(int lotSize)
@@ -856,4 +854,3 @@ void cSC4ZoneDeveloper::SimpleParcellize(int lotSize)
 	DeleteAndClear(mRegion);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

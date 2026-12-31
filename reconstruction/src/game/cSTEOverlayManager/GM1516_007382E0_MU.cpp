@@ -1,8 +1,7 @@
-//@@block 007382E0
-void FUN_0090cf63_007382E0(void *);
+void RZSTLFree(void *block);
 struct G189N_007382E0_007382E0 { G189N_007382E0_007382E0 *next; int key; };
 struct G189S_007382E0_007382E0 {
-    char pad_0xad[0xe4]; int shift; int w; long pad2; G189N_007382E0_007382E0 **tab;
+    char unknown_0x00[0xe4]; int shift; int w; long pad2; G189N_007382E0_007382E0 **tab;
     void F(int id, int *r);
 };
 #pragma code_seg(".text$007382E0")
@@ -26,7 +25,7 @@ void G189S_007382E0_007382E0::F(int id, int *r)
                 if (n->key == id)
                 {
                     *pp = n->next;
-                    FUN_0090cf63_007382E0(n);
+                    RZSTLFree(n);
                 }
                 else
                     pp = &n->next;

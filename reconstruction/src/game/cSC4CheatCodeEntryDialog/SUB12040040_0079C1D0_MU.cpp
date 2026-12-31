@@ -1,4 +1,3 @@
-//@@block 0079C1D0
 #include <string>
 #include <vector>
 #include "cRZString.h"
@@ -28,7 +27,7 @@ extern IList1_0079C1D0* g_list_b43cac_0079C1D0;
 void SortRZStrings_0079C1D0(cRZString* f, cRZString* l);
 unsigned SC4DoPopupStringListMenu_0079C1D0(int id, int x, int y, const RZStrVec_0079C1D0& items, cRZString* out, int flags);
 struct cSC4CheatCodeEntryDialog_0079C1D0 {
-    char pad_0xad0[4]; IWin1_0079C1D0* m4; char pad_0xad8[0x40]; int m48; char pad_0xad4c[0xc4]; IEdit1_0079C1D0* m110;
+    char unknown_0x00[4]; IWin1_0079C1D0* m4; char unknown_0x08[0x40]; int m48; char unknown_0x4c[0xc4]; IEdit1_0079C1D0* m110;
     bool DoPopupStringListMenu();
 };
 #pragma code_seg(".text$0079C1D0")
@@ -67,4 +66,3 @@ bool cSC4CheatCodeEntryDialog_0079C1D0::DoPopupStringListMenu()
     return false;
 }
 #pragma code_seg()
-// submitted: wave22-c; model claude-opus-5-5

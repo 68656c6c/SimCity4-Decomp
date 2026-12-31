@@ -1,9 +1,8 @@
-//@@block 004A0620
-void __cdecl FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 struct gm1249_A_004A0620 { ~gm1249_A_004A0620(); int x[3]; };
 struct gm1249_B_004A0620 { ~gm1249_B_004A0620(); int x[9]; };
 struct gm1249_M_004A0620 { ~gm1249_M_004A0620(); int x[1]; };
-struct gm1249_V_004A0620 { void* p; ~gm1249_V_004A0620() { if (p) FUN_0090cf63(p); } };
+struct gm1249_V_004A0620 { void* p; ~gm1249_V_004A0620() { if (p) RZSTLFree(p); } };
 struct gm1249_I0_004A0620 { virtual void a0(); };
 struct gm1249_I1_004A0620 { virtual void a1(); };
 struct gm1249_I2_004A0620 { virtual void a2(); };

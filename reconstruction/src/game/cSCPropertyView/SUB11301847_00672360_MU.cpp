@@ -1,4 +1,3 @@
-//@@block 00672360
 struct Rd_00672360{
 virtual void d0_00672360(){}
 virtual void d1_00672360(){}
@@ -7,8 +6,8 @@ virtual void d3_00672360(){}
 virtual void d4_00672360(){}
 virtual int vfn_0x14();
 };
-void FUN_0090cf63_00672360(void*);
-struct Sb_00672360 { char *buf; int a, b; Sb_00672360(int, int, int, int *); ~Sb_00672360() { if (buf) FUN_0090cf63_00672360(buf); } };
+void RZSTLFree(void *block);
+struct Sb_00672360 { char *buf; int a, b; Sb_00672360(int, int, int, int *); ~Sb_00672360() { if (buf) RZSTLFree(buf); } };
 struct Sd_00672360 : Sb_00672360 { virtual void v0_00672360(){} int z; Sd_00672360(int p, int *q) : Sb_00672360(p, 0, -1, q) { z = 0; } ~Sd_00672360() { } void F1(); void F2(); };
 struct Mp_00672360 { int *Find(Sd_00672360 *); int *At(Sd_00672360 *); };
 extern Mp_00672360 DAT_00b46918_00672360;
@@ -24,8 +23,3 @@ void FUN_00672360_00672360(int p, Rd_00672360 *r)
     return;
   *DAT_00b46918_00672360.At(&s) = k;
 }
-
-
-
-
-// submitted: wave2-b; model claude-opus-5-5

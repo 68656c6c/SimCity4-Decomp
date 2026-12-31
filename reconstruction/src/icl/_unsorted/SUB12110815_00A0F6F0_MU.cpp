@@ -11,4 +11,3 @@ int lib_A0F6F0_00A0F6F0(unsigned char *p, int n)
 	return r;
 }
 #pragma code_seg()
-// submitted: m4-a; model opus

@@ -36,4 +36,3 @@ void lib_A1F800_00A1F800_00A1F800(unsigned char *yuyv, const unsigned char *prev
 	yuyv[3] = RoundToByte_00A1F800_00A1F800(v);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

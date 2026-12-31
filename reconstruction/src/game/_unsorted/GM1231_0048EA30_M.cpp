@@ -1,4 +1,3 @@
-//@@block 0048EA30
 typedef unsigned int uint;
 int __stdcall FUN_0048ea30(uint arg1);
 

@@ -1,11 +1,23 @@
-#define D1(n) virtual void n();
-#define D4(n) D1(n##a) D1(n##b) D1(n##c) D1(n##d)
-#define D16(n) D4(n##a) D4(n##b) D4(n##c) D4(n##d)
 struct O_007781A0 { virtual bool QI(unsigned id, O_007781A0 **out); virtual void AddRef(); virtual void Release();
-    D16(a) D1(b) D1(c) D1(d) virtual void V22(); };
-struct P_007781A0 { D16(a) D16(b) D1(c) D1(d) D1(e) virtual O_007781A0 *Get(int k); };
+    virtual void aaa(); virtual void aab(); virtual void aac(); virtual void aad();
+    virtual void aba(); virtual void abb(); virtual void abc(); virtual void abd();
+    virtual void aca(); virtual void acb(); virtual void acc(); virtual void acd();
+    virtual void ada(); virtual void adb(); virtual void adc(); virtual void add();
+    virtual void b(); virtual void c(); virtual void d();
+    virtual void V22(); };
+struct P_007781A0 {
+    virtual void aaa(); virtual void aab(); virtual void aac(); virtual void aad();
+    virtual void aba(); virtual void abb(); virtual void abc(); virtual void abd();
+    virtual void aca(); virtual void acb(); virtual void acc(); virtual void acd();
+    virtual void ada(); virtual void adb(); virtual void adc(); virtual void add();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual void c(); virtual void d(); virtual void vfn_0x88();
+    virtual O_007781A0 *Get(int k); };
 struct S_007781A0 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     P_007781A0 *p;
     char pad_0x10[0x48 - 0x10];
     int a0, a1, a2, a3, a4, a5, a6, a7;

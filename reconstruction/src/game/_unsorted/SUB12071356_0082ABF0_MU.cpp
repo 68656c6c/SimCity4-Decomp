@@ -1,6 +1,6 @@
 typedef unsigned int uint;
 struct PF_82ABF0_0082ABF0 {
-    char pad_0xad[0x2c];
+    char unknown_0x00[0x2c];
     int format;
     uint Convert(uint c);
 };
@@ -27,4 +27,3 @@ uint PF_82ABF0_0082ABF0::Convert(uint c)
     }
 }
 #pragma code_seg()
-// submitted: c1-a; model claude-opus-5-5

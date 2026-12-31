@@ -1,10 +1,8 @@
-//@@block 00525AF0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Y15_00525AF0 { V4 V1 V1 V1 virtual int Prio(); };
-struct O15_00525AF0 { V1 V1 V1 virtual Y15_00525AF0* Get(); };
+struct Y15_00525AF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int Prio(); };
+struct O15_00525AF0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Y15_00525AF0* Get(); };
 struct N15_00525AF0 { N15_00525AF0* next; N15_00525AF0* prev; O15_00525AF0* v; };
 struct L15_00525AF0 { N15_00525AF0* head; };
 __forceinline bool Less15_00525AF0(O15_00525AF0* a, O15_00525AF0* b)

@@ -148,4 +148,3 @@ bool cHTMLDocument_008FFAC2::ReadText()
 	return text.size() > 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

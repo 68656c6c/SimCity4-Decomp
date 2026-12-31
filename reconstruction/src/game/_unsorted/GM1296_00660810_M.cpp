@@ -1,4 +1,3 @@
-//@@block 00660810
 #include <hash_map>
 #include <vector>
 #include <list>

@@ -8,13 +8,16 @@ void* G20NewArray_004AE4E0(unsigned);
 struct WM_004AE4E0 { V64 V16 V4 V4 V4 V1 virtual int Width(); virtual int Height(); };
 extern WM_004AE4E0* g_pWM_004AE4E0;
 extern int g_a44_004AE4E0;
-struct IU_004AE4E0 { V1 virtual void AddRef(); };
+struct IU_004AE4E0 { virtual void vfn_0x00(); virtual void AddRef(); };
 extern IU_004AE4E0* g_a48_004AE4E0;
 struct FltBase_004AE4E0 { void* vt0; void* vt1; int ref; FltBase_004AE4E0(); void* operator new(unsigned n) { return G20NewArray_004AE4E0(n); } };
 extern "C" char PTR_FUN_00a8fe14, PTR_FUN_00a8fdfc, PTR_FUN_00a8fe48, PTR_FUN_00a8fe30_004AE4E0;
 struct FltA_004AE4E0 : FltBase_004AE4E0 { FltA_004AE4E0() { vt0 = &PTR_FUN_00a8fe14; vt1 = &PTR_FUN_00a8fdfc; } };
 struct FltB_004AE4E0 : FltBase_004AE4E0 { FltB_004AE4E0() { vt0 = &PTR_FUN_00a8fe48; vt1 = &PTR_FUN_00a8fe30_004AE4E0; } };
-struct Msg_004AE4E0 { V4 V1 virtual void Reg(void*, unsigned); };
+struct Msg_004AE4E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Reg(void*, unsigned); };
 extern Msg_004AE4E0* g_pMsg_004AE4E0;
 Msg_004AE4E0* G19A_004AE4E0();
 struct Target_004AE4E0 { void* vt; };
@@ -26,7 +29,6 @@ struct Obj_004AE4E0 {
     bool Init();
     void FUN_004adf50_004AE4E0();
 };
-//@@block 004AE4E0
 #pragma code_seg(".text$004AE4E0")
 bool Obj_004AE4E0::Init()
 {
@@ -56,4 +58,3 @@ bool Obj_004AE4E0::Init()
     }
     return true;
 }
-// submitted: wave20-d; model claude-opus-5-5

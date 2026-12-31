@@ -1,4 +1,3 @@
-//@@block 005F95E0
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cGZPersistResourceKey.h"

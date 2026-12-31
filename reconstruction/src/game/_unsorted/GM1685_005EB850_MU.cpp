@@ -1,4 +1,3 @@
-//@@block 005EB850
 extern float DAT_00b23198_005EB850;
 template <class T> struct Z_prmz_005EB850 { T v; Z_prmz_005EB850() : v(0) {} Z_prmz_005EB850(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } Z_prmz_005EB850 &operator=(T x) { v = x; return *this; } };
 template <class T> struct W_prmw_005EB850 { T v; W_prmw_005EB850() {} W_prmw_005EB850(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005EB850 &operator=(T x) { v = x; return *this; } };

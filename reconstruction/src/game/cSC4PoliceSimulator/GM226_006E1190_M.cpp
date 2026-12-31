@@ -6,9 +6,9 @@ struct G226_Police_006E1190 {
     virtual void v40(unsigned k);
     
     virtual void v41(unsigned k);
-    char pad_0xad0[0x14];
+    char unknown_0x04[0x14];
     G226_Rng_006E1190 rng;
-    char pad_0xad1[0xd4 - 0x18 - 1];
+    char unknown_0x19[0xd4 - 0x18 - 1];
     G226_Node_006E1190* list;
     void Calc_006E10C0(float* out, unsigned k);
     void Start_006E1190();

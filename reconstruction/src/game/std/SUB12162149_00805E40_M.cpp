@@ -11,4 +11,3 @@ struct RecLess_00805E40 {
 };
 template Rec_00805E40 *std::__unguarded_partition<Rec_00805E40 *, Rec_00805E40, RecLess_00805E40>(Rec_00805E40 *, Rec_00805E40 *, Rec_00805E40, RecLess_00805E40);
 // @place 00805E40 ??$__unguarded_partition@PAURec_00805E40@@U1@URecLess_00805E40@@@_STL@@YAPAURec_00805E40@@PAU1@0U1@URecLess_00805E40@@@Z
-// submitted: ploppable-llama; model claude-opus-5-5

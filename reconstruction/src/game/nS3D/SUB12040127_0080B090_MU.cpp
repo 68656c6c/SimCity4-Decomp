@@ -1,5 +1,4 @@
-//@@block 0080B090
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort; typedef unsigned int undefined4;
+typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
 extern const float DAT_00a84d2c_0080B090; extern const float DAT_00abd920_0080B090;
 #pragma code_seg(".text$0080B090")
 __forceinline int RND_80B_0080B090(double f) { float t = (f - DAT_00a84d2c_0080B090) + DAT_00abd920_0080B090; int r = *(int *)&t - 0x4b400000; int r1 = r + 1; if (f == (float)r1) r = r1; return r; }
@@ -12,7 +11,7 @@ void __fastcall FUN_0080b090_0080B090(int arg1, int _edx, int *arg2, uint *arg3)
   uint u4;
   uint u5;
   
-  switch(*(undefined4 *)(arg1 + 0x18)) {
+  switch(*(unsigned int *)(arg1 + 0x18)) {
   case 0:
     i2 = *(int *)(arg1 + 0x1c);
     *arg3 = (int)*(char *)(*arg2 + i2);
@@ -58,5 +57,3 @@ void __fastcall FUN_0080b090_0080B090(int arg1, int _edx, int *arg2, uint *arg3)
     return;
   }
 }
-
-// submitted: wave23-c; model claude-opus-5-5

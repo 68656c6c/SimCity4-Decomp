@@ -1,7 +1,7 @@
 struct G129_W_00430A40 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual int Id(); };
 struct G129_M_00430A40 { unsigned id; };
 struct cSC4MySimBalloonWinProc {
-    char pad_0xad[0x1c];
+    char unknown_0x00[0x1c];
     G129_W_00430A40* w;
     void Base_00430800();
     bool DoWinProcMessage(int a, G129_M_00430A40* m);

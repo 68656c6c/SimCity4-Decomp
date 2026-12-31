@@ -1,4 +1,3 @@
-//@@block 005AC890
 #include "cS3DVector3.h"
 #include "gzcom.h"
 
@@ -44,7 +43,7 @@ __forceinline Ref_5AC890_005AC890<Y_5AC890_005AC890> GetY_5AC890_005AC890(Model_
 }
 struct Holder_5AC890_005AC890 {
     void SetModel(Model_5AC890_005AC890 *m);
-    char pad_0xad0[0x220];
+    char unknown_0x00[0x220];
     Ref_5AC890_005AC890<Model_5AC890_005AC890> model;
     Ref_5AC890_005AC890<Y_5AC890_005AC890> y;
     char pad_0x228[0x274 - 0x228];

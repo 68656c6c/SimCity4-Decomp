@@ -2,8 +2,19 @@ template<int N> struct Idx_007B6B30 {};
 template<int N> struct Fill : Fill<N-1> { virtual void f(Idx_007B6B30<N>); };
 template<> struct Fill<0> { virtual void f(Idx_007B6B30<0>); };
 struct R7B_007B6B30 { int x0, y0, x1, y1; };
-struct PenL_007B6B30 : Fill<27> { virtual void Line(int, int, int, int, int, int); };  // 0x70
-struct LockP_007B6B30 : Fill<5> { virtual bool Lock(int); virtual void Unlock(int); };
+struct PenL_007B6B30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void Line(int, int, int, int, int, int); };  // 0x70
+struct LockP_007B6B30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual bool Lock(int); virtual void Unlock(int); };
 struct Blt7B_007B6B30 : Fill<51> { virtual void FillR(LockP_007B6B30*, R7B_007B6B30*, int, int, int, int, int, int, int); }; // 0xd0
 struct W7B_007B6B30 : Fill<102> {
     virtual int GetColor();   // 0x19c

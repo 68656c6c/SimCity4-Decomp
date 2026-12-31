@@ -26,4 +26,3 @@ typedef std::vector<unsigned long, tServiceAllocator<unsigned long> > tServiceVe
 
 template void tServiceVector::_M_insert_overflow(unsigned long *position, const unsigned long &value, const std::__true_type &, size_t count, bool atEnd);
 // @place 0092A2A6 ?_M_insert_overflow@?$vector@KV?$tServiceAllocator@K@@@_STL@@IAEXPAKABKABU__true_type@2@I_N@Z
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -10,7 +10,7 @@
 
 // ---- cHTMLDocument model (names inferred) ----
 #define FLD(t, o) (*(t *)((char *)this + (o)))
-struct sTagSetD4 { char pad_0xad[12]; };
+struct sTagSetD4 { char unknown_0x00[12]; };
 extern sTagSetD4 gTS_B624A4, gTS_B624B8, gTS_B624C4, gTS_B624D0, gTS_B624DC, gTS_B624E8, gTS_B624F4, gTS_B62500, gTS_B6250C, gTS_B62518;
 bool IsInTagSet(int tag, const sTagSetD4 &set);   // 0x008FEE4A (cdecl)
 
@@ -20,28 +20,30 @@ public:
 	virtual ~cHTMLElement();
 	char body[0x24];
 };
-struct cHtmlItemBlk : public cHTMLElement { cHtmlItemBlk(int kind, int idx); char pad_0xad[4]; };   // 0x908704, size 0x2c
+struct cHtmlItemBlk : public cHTMLElement { cHtmlItemBlk(int kind, int idx); char unknown_0x28[4]; };   // 0x908704, size 0x2c
 struct cHtmlItemY : public cHTMLElement { cHtmlItemY(); };   // 0x8FED34, size 0x28
-struct cHtmlItemZ : public cHTMLElement { cHtmlItemZ(); void SetStr(cRZString *s); char pad_0xad[0x14]; };   // SetStr 0x8FE68F   // 0x8FEE14, size 0x3c
+struct cHtmlItemZ : public cHTMLElement { cHtmlItemZ(); void SetStr(cRZString *s); char unknown_0x28[0x14]; };   // SetStr 0x8FE68F   // 0x8FEE14, size 0x3c
 
 template <int N> struct Idx4 {};
 template <int N> struct Fill4 : Fill4<N - 1> { virtual void f(Idx4<N>) = 0; };
 template <> struct Fill4<0> {};
 struct cColorSvc : Fill4<0x88 / 4> { virtual unsigned MakeColor(long r, long g, long b) = 0; };
 cColorSvc *GetColorSvc();   // 0x913C1A
-struct cHtmlItemTd : public cHTMLElement { cHtmlItemTd(); void F9083C5(cRZString *s); void F8FE64E(cRZString *s); char pad_0xad[0x6c]; };   // ctor 0x908723, size 0x94
+struct cHtmlItemTd : public cHTMLElement { cHtmlItemTd(); void F9083C5(cRZString *s); void F8FE64E(cRZString *s); char unknown_0x28[0x6c]; };   // ctor 0x908723, size 0x94
 struct cURL2
 {
 	cURL2();   // 0x8216E0
 	~cURL2();   // 0x8128A0
 	void Resolve(cRZString *rel, void *base);   // 0x823A90
 	cRZString *Get();   // 0x8216C0
-	char pad_0xad[0xc0];
+	char unknown_0x00[0xc0];
 };
-struct cDocBg { char pad_0xad[0x40]; char flag; void F8FE5D1(unsigned *c); void F9081D2(cRZString *s); void F90820F(cRZString *s); void F90824C(cRZString *s); };
-class cHTMLDocument : public Fill4<0x40 / 4>
-{
-public:
+struct cDocBg { char unknown_0x00[0x40]; char flag; void F8FE5D1(unsigned *c); void F9081D2(cRZString *s); void F90820F(cRZString *s); void F90824C(cRZString *s); };
+class cHTMLDocument { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
 	virtual void M40(cHTMLElement *q, cRZString *bg);
 	bool BodyTag();   // 0x907E42
 	bool F906ACD();
@@ -435,5 +437,3 @@ bool cHTMLDocument::BodyTag()
 	return r;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cHTMLDocument/D4_html.cpp

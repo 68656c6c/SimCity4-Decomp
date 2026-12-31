@@ -1,7 +1,6 @@
-//@@block 0045F280
 struct G397Vec_0045F280 { double *b; double *e; double *c; };
 struct G397b_0045F280 {
-    char pad_0xad0[0x1c];
+    char unknown_0x00[0x1c];
     int shift;
     char pad_0x20[0x38 - 0x20];
     G397Vec_0045F280 *tbl;
@@ -29,4 +28,3 @@ double G397b_0045F280::F(int x, int y, int w, int h)
     return r;
 }
 #pragma code_seg()
-// submitted: exp-f; model claude-opus-5-5

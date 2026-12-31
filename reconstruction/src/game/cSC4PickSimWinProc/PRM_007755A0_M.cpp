@@ -1,13 +1,14 @@
-//@@block 007755A0
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
-struct S4W { V4 V1 V1 virtual void f6(void *, unsigned char, void *, void *, int, void *, unsigned char); };
+struct S4W {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f6(void *, unsigned char, void *, void *, int, void *, unsigned char); };
 struct S4I {
     V1 V1 virtual void f2();
     virtual S4I *f3();
@@ -22,13 +23,13 @@ struct S4I {
 };
 struct S4Std { char *b, *e, *c; void FUN_00408a70(char *, char *, char *); };
 extern char PTR_FUN_00a80810;
-void *FUN_0090cf54(int);
-void FUN_0090cf63(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct S4Str {
     void *vt; S4Std s; int x;
     __forceinline S4Str() {
         s.b = 0; s.e = 0; s.c = 0;
-        char *p = (char *)FUN_0090cf54(8);
+        char *p = (char *)RZSTLAlloc(8);
         s.b = p; s.e = p; s.c = p + 8;
         *p = 0;
         vt = &PTR_FUN_00a80810;
@@ -36,7 +37,7 @@ struct S4Str {
     }
     __forceinline ~S4Str() {
         vt = &PTR_FUN_00a80810;
-        if (s.b) FUN_0090cf63(s.b);
+        if (s.b) RZSTLFree(s.b);
     }
 };
 struct S4Tmp { void *vt; S4Std s; int x; void FUN_00408480(const char *); };
@@ -71,7 +72,7 @@ void S4Proc::FUN_007755a0()
         str1.s.FUN_00408a70(b, t.s.e, &al);
         if (b)
         {
-            FUN_0090cf63(b);
+            RZSTLFree(b);
         }
     }
     if (a)
@@ -88,7 +89,7 @@ void S4Proc::FUN_007755a0()
         str2.s.FUN_00408a70(b, t.s.e, &al);
         if (b)
         {
-            FUN_0090cf63(b);
+            RZSTLFree(b);
         }
     }
     S4I *bb = 0;

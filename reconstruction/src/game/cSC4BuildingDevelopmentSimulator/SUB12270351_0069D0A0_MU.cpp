@@ -26,4 +26,3 @@ bool RegisterBuildingExemplar_0069D0A0(const cGZPersistResourceKey &key)
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

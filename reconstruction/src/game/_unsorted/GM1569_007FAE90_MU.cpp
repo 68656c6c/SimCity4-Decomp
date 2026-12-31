@@ -1,4 +1,3 @@
-//@@block 007FAE90
 struct Seq16_007FAE90 {
     unsigned short idx; unsigned short p2; unsigned short len; unsigned short p6;
     unsigned short* arr; unsigned short cur; unsigned char mode; signed char dir;

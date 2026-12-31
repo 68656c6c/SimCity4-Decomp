@@ -368,4 +368,3 @@ bool cSC4City_0045CB10::Read(cIGZIStream *stream)
 	return success;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

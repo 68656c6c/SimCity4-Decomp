@@ -1,4 +1,3 @@
-//@@block 007FD870
 struct M7FD { void C(int); };
 #pragma code_seg(".text$007FD870")
 unsigned * __fastcall FUN_007fd870(unsigned *p, int _edx, int most)

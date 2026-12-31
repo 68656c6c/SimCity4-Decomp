@@ -1,4 +1,3 @@
-//@@block 005885D0
 struct B464430 { int d[3]; void m464430(B464430 *s); };
 struct E588 { char a[0xc]; B464430 b; int c; E588 *m50c540(E588 *s); };
 #pragma code_seg(".text$005885D0")

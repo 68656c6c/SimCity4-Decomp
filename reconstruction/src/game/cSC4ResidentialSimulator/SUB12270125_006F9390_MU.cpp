@@ -43,4 +43,3 @@ cS3DFloat_006F9390 cSC4ResidentialSimulator_006F9390::GetChanceOfStrike(Departme
     return chance;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

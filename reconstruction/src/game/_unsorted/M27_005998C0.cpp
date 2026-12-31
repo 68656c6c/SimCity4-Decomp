@@ -8,7 +8,7 @@ typedef unsigned int u32;
 #define V4(o,off,a,b,c,d) ((int(__fastcall*)(void*,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d))
 #define V5(o,off,a,b,c,d,e) ((int(__fastcall*)(void*,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e))
 #define V6(o,off,a,b,c,d,e,f) ((int(__fastcall*)(void*,int,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e),(int)(f))
-extern "C" { void FUN_0090cf63(void*); }
+extern "C" { void RZSTLFree(void *block); }
 void FUN_005998c0();
 extern u32 PTR_FUN_00a80810[];
 
@@ -16,7 +16,7 @@ extern u32 PTR_FUN_00a80810[];
 void __fastcall FUN_005998c0(int t)
 {
 	P(t,8) = (u32)PTR_FUN_00a80810;
-	if (P(t,0xc) != 0) FUN_0090cf63((void*)P(t,0xc));
+	if (P(t,0xc) != 0) RZSTLFree((void*)P(t,0xc));
 }
 
 #pragma code_seg()

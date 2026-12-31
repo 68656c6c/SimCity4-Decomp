@@ -1,4 +1,3 @@
-//@@block 005A2A50
 #include <vector>
 #include <string>
 struct Tok2A_005A2A50 { int a; char* b; char* e; char* c; int d; };
@@ -29,7 +28,6 @@ extern void FUN_0067a250_005A2A50(void* e, const char* fmt, ...);
 __declspec(noreturn) extern void __stdcall FUN_009ef84f_005A2A50(void* e, void* ti);
 extern void FUN_0067a660_005A2A50(unsigned** g, Args_005A2A50* a, int n);
 extern char FUN_0067a7d0_005A2A50(unsigned** g, Args_005A2A50* a, const char* name, int n);
-extern void* FUN_005e55e0_005A2A50(unsigned n);
 extern int FUN_009f0543_005A2A50(int c);
 extern float ParseFloat_0067BBA0_005A2A50(void* a);
 extern unsigned* DAT_00b22d2c_005A2A50;
@@ -51,7 +49,7 @@ void __stdcall FUN_005a2a50_005A2A50(Args_005A2A50* a1, Parser_005A2A50* a2)
         FUN_0067a250_005A2A50(err, "sound description unimplemented");
         FUN_009ef84f_005A2A50(err, &DAT_00b024f4_005A2A50);
     }
-    void* m = FUN_005e55e0_005A2A50(0x1c);
+    void* m = operator new(0x1c);
     SD_005A2A50* d = m ? ((Mem_005A2A50*)m)->FUN_005be300() : 0;
     if (d)
         d->vfn_0x10();
@@ -90,14 +88,3 @@ void __stdcall FUN_005a2a50_005A2A50(Args_005A2A50* a1, Parser_005A2A50* a2)
     FUN_009ef84f_005A2A50(err, &DAT_00b024f4_005A2A50);
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

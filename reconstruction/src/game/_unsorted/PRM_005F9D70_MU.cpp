@@ -67,4 +67,3 @@ void SC4GetUserDataDirectory_005F9D70(cIGZString &path, bool create)
 	}
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

@@ -49,4 +49,3 @@ HashTab_008A1F0E *New_HashTab_008A1F0E(tsiMemObject_008A1F0E *mem, int n, Compar
 	return t;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

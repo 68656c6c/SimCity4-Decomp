@@ -216,7 +216,4 @@ bool cSC4Vehicle::FindBackPosition(const cS3DVector3 &position, cS3DVector3 &bac
 	return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4SphereProbe/SUB12220616_0055CFD0_MU.cpp
 // (0055BB10 has a source of its own by now, cSC4Vehicle/SUB12262138_0055BB10_MU.cpp; this function needs both callees visible)
-// merge-vas: 0055FE60

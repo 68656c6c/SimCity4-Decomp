@@ -1,4 +1,3 @@
-//@@block 0066D1E0
 struct G1268E_0066D1E0 { int a, b; };
 struct G1268V_0066D1E0 {
 	G1268E_0066D1E0 *b;

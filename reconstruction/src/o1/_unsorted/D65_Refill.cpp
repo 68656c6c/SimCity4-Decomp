@@ -46,5 +46,3 @@ void *__cdecl Refill147(unsigned __n)
 
 #pragma optimize("", on)
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/_unsorted/D65_Refill.cpp

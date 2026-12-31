@@ -87,4 +87,3 @@ bool cSC4WinRegionScroll_007AAF20::GZOnMouseMove(int x, int y, uint32_t modifier
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,6 +1,5 @@
 struct G110O_005EE790 { virtual void v0(); virtual void v1(); virtual void S8(); virtual void v3(); virtual void S10(int a); };
-struct G110Y_005EE790 { char pad_0xad[8]; char a[0x10]; char b[1]; };
-void __cdecl G110_del_5E5620(G110Y_005EE790 *y);
+struct G110Y_005EE790 { char unknown_0x00[8]; char a[0x10]; char b[1]; };
 struct G110A_005EE790 { void D_009128BF(); };
 struct G110_005EE790 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -24,7 +23,7 @@ bool G110_005EE790::Shutdown()
         if (y) {
             ((G110A_005EE790 *)(y->b))->D_009128BF();
             ((G110A_005EE790 *)(y->a))->D_009128BF();
-            G110_del_5E5620(y);
+            operator delete(y);
             *(G110Y_005EE790 **)((char *)this + 0x4c) = 0;
         }
         B_005E8980();

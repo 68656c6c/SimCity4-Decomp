@@ -1,11 +1,6 @@
-//@@block 0054AA30
 #include <vector>
 struct cIS3DModelInstanceAnimated_0054AA30;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct S54_0054AA30 { V4 virtual void W4(char); V1 V1 virtual void W7(int); };
+struct S54_0054AA30 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void W4(char); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void W7(int); };
 struct T54_0054AA30 {
     char pad_u1[0x108]; std::vector<cIS3DModelInstanceAnimated_0054AA30*> vec; char pad_0x114[0x354 - 0x114]; cIS3DModelInstanceAnimated_0054AA30 *f354, *f358;
     char Base(S54_0054AA30 *);

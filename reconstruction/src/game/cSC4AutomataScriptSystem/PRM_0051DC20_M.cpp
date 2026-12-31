@@ -1,9 +1,8 @@
-//@@block 0051DC20
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct LuaS { V4 V4 V1 V1 V1 virtual void pop(int); };
+struct LuaS {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void pop(int); };
 struct LuaRef {
   LuaS* L; void* vt; void* p; void* e; void* c; int x; int idx; char bad; char pad_u1[3];
   LuaRef* ctor(LuaS* l, void* a);
@@ -13,7 +12,7 @@ char __cdecl FUN_005fb5c0(LuaS*, const char*, void*, int);
 char __cdecl FUN_005fb4e0(LuaS*, const char*, void*, int);
 char __cdecl FUN_005fb6a0(LuaS*, const char*, int);
 char __cdecl FUN_005fc100(LuaS*, IVec*, int);
-void __cdecl FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 struct ScriptSys650 { char pad_u2[0x18]; LuaS* L; char Import(void* a, char* p); };
 #define RF(fn,name,off) fn(t.L, name, p + off, t.idx); if (t.idx == -1) goto done;
 #pragma code_seg(".text$0051DC20")
@@ -81,14 +80,14 @@ char ScriptSys650::Import(void* a, char* p)
             L->pop(1);
             if (v.b)
             {
-                FUN_0090cf63(v.b);
+                RZSTLFree(v.b);
             }
         }
     }
     t.vt = (void*)0xa80810;
     if (t.p)
     {
-        FUN_0090cf63(t.p);
+        RZSTLFree(t.p);
     }
     return 1;
 }

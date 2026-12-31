@@ -1,4 +1,3 @@
-//@@block 00565930
 struct RC_5930_00565930 { virtual void a0_00565930(); virtual void a1_00565930(); virtual void Release(); };
 struct AP_5930_00565930 { RC_5930_00565930 *p; __forceinline ~AP_5930_00565930() { if (p) p->Release(); } };
 struct Base_5930_00565930 { char b[0x30]; ~Base_5930_00565930(); };

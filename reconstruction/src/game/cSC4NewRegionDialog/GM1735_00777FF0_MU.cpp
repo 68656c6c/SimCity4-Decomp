@@ -1,6 +1,5 @@
-void *__cdecl FUN_005e55e0_00777FF0(unsigned n);
 struct G1735Tag7FF0_00777FF0 {};
-inline void *operator new(unsigned int n, G1735Tag7FF0_00777FF0) { return FUN_005e55e0_00777FF0(n); }
+inline void *operator new(unsigned int n, G1735Tag7FF0_00777FF0) { return ::operator new(n); }
 struct G1735Sub7FF0_00777FF0 { void Ctor_0090d957(); };
 struct G1735V7FF0_00777FF0 { virtual void a0_00777FF0(); virtual void AddRef(); virtual void Rel(); virtual void a3_00777FF0(); virtual void a4_00777FF0(); virtual int M14(int a); };
 struct G1735R7FF0_00777FF0 { unsigned vp; unsigned vp2; unsigned s8; unsigned f0c, f10, f14, f18;

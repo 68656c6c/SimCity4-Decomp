@@ -68,4 +68,3 @@ void cSC4TriangleParticlesEffect_005A9FF0::SubdivideTriangle(std::vector<cS3DVec
 	SubdivideTriangle(vertices, texCoords, half2, maxLength, flag);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

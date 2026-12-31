@@ -15,7 +15,12 @@ class cIGZCursor;
 class cISC4View3DWin_007E9390
 {
 public:
-	SLOT4_007E9390(0x0) SLOT4_007E9390(0x1) SLOT4_007E9390(0x2) SLOT4_007E9390(0x3) SLOT4_007E9390(0x4) SLOT4_007E9390(0x5)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual cISC4ViewInputControl *GetCurrentViewInputControl_007E9390();    // +0x60
 	uint32_t pad_0x04[2];
 };
@@ -74,4 +79,3 @@ bool cSC4View3DWin_007E9390::RemoveCurrentViewInputControl(bool keepCursor)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

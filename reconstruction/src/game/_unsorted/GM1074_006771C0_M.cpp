@@ -1,4 +1,3 @@
-//@@block 006771C0
 struct Arg67 { char d[0x14]; };
 struct Vec67 { Arg67* b; Arg67* e; };
 struct PErr67 { char d[28]; };

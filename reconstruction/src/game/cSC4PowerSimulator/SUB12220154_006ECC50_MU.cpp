@@ -1,4 +1,3 @@
-//@@block 006ECC50
 #include <vector>
 #include <list>
 #include "cS3DVector3.h"
@@ -273,4 +272,3 @@ void cSC4PowerSimulator_006ECC50::DoOccupantInserted(cISC4Occupant *occupant)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

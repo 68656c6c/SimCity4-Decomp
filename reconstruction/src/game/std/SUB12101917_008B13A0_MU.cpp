@@ -46,7 +46,7 @@ typedef std::vector<int, cRZAlloc_008B13A0<int> > tIntVec_008B13A0;
 typedef std::map<int, void *, std::less<int>, cRZAlloc_008B13A0<std::pair<const int, void *> > > tMap_008B13A0;
 struct Obj12_008B13A0
 {
-	char pad_0xad[0x3c];
+	char unknown_0x00[0x3c];
 	tMap_008B13A0 items;
 	void GetKeys(tIntVec_008B13A0 *out);
 };
@@ -60,4 +60,3 @@ void Obj12_008B13A0::GetKeys(tIntVec_008B13A0 *out)
 	}
 }
 #pragma code_seg()
-// submitted: f1-d; model claude-fable-5-2

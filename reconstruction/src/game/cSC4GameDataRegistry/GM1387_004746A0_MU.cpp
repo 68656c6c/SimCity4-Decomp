@@ -1,11 +1,4 @@
-//@@block 004746A0
 #include <list>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct T_47_004746A0 { int x; ~T_47_004746A0(); };
 struct L_47_004746A0 { void* h; void FUN_00473ec0(); };
 struct MNode_47_004746A0 { int c; MNode_47_004746A0* p; MNode_47_004746A0* l; MNode_47_004746A0* r; };
@@ -13,12 +6,16 @@ struct MapA_47_004746A0 { MNode_47_004746A0* h; int n; int cmp; void FUN_00473c6
 struct MapB_47_004746A0 { MNode_47_004746A0* h; int n; int cmp; void FUN_00473ca0(MNode_47_004746A0*); };
 struct H_47_004746A0 { std::list<T_47_004746A0*>* pl; };
 struct B2_47_004746A0;
-struct ISys_47_004746A0 { V4 V4 V1 V1 virtual void f28(B2_47_004746A0*); };
+struct ISys_47_004746A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void f28(B2_47_004746A0*); };
 ISys_47_004746A0* FUN_008793ec_004746A0();
 struct B1_47_004746A0 { virtual void a0_004746A0(); };
 struct B2_47_004746A0 { virtual bool Shutdown(); };
 struct D_47_004746A0 : B1_47_004746A0, B2_47_004746A0 {
-    char pad_0xad[0x18];
+    char unknown_0x08[0x18];
     H_47_004746A0* h;
     MapA_47_004746A0 ma;
     MapB_47_004746A0 mb;

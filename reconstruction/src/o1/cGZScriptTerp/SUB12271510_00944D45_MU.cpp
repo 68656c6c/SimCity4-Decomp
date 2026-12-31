@@ -359,4 +359,3 @@ bool cClassBA2E7953_00944D45::Parse_00944D45()
 	return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

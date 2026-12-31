@@ -1,19 +1,17 @@
-//@@block 0047ED90
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int uint;
-void __cdecl FUN_0090cf63_0047ED90(void *);
+void RZSTLFree(void *block);
 extern char PTR_00a80810_0047ED90;
 struct StdStr_0047ED90 { char *b, *e, *cap; void FUN_004081d0(char *, char *, char *); };
 struct cRZBase_0047ED90 {};
 struct cRZString : cRZBase_0047ED90 {
     void *vp; StdStr_0047ED90 s; int x;
     cRZString(const char *);
-    ~cRZString() { vp = &PTR_00a80810_0047ED90; if (s.b) FUN_0090cf63_0047ED90(s.b); }
+    ~cRZString() { vp = &PTR_00a80810_0047ED90; if (s.b) RZSTLFree(s.b); }
 };
 struct cRZString2_0047ED90 : cRZBase_0047ED90 {
     void *vp; StdStr_0047ED90 s; int x;
@@ -21,12 +19,23 @@ struct cRZString2_0047ED90 : cRZBase_0047ED90 {
     ~cRZString2_0047ED90();
 };
 struct IWin_0047ED90 { V16 V16 V4 V4 V4 virtual int MB(const cRZBase_0047ED90 &, const cRZBase_0047ED90 &, int, int, int); };
-struct IObj_0047ED90 { V16 V4 V4 V1 V1 V1 virtual char s27(void *); };
+struct IObj_0047ED90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual char s27(void *); };
 struct Info { uint id; char k[0xc]; cRZString path; IObj_0047ED90 *obj; Info(); int _pad_prm[1]; };
 char __cdecl FUN_0047bad0_0047ED90(uint, Info *);
 char __cdecl FUN_00919e96_0047ED90(cRZString *);
 char __cdecl FUN_0091ac34_0047ED90(cRZString *);
-struct IMgr_0047ED90 { V4 V1 V1 V1 virtual void s7(uint); virtual int s8(uint); };
+struct IMgr_0047ED90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void s7(uint); virtual int s8(uint); };
 extern IMgr_0047ED90 *DAT_00b43d18_0047ED90;
 struct Chooser_0047ED90 {
     char pad_u1[4]; IWin_0047ED90 *m4;
@@ -81,4 +90,3 @@ void Chooser_0047ED90::DoRequestDelete()
     }
 }
 #pragma code_seg()
-// submitted: wave15-c; model claude-opus-5-5

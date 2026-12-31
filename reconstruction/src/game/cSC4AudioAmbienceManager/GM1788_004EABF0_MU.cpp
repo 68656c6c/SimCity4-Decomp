@@ -6,7 +6,11 @@ struct V24_004EABF0 : RC_004EABF0 { virtual void v3(); virtual void v4(); virtua
     virtual void v10_004EABF0(); virtual void v11_004EABF0(); virtual void v12_004EABF0(); virtual void v13_004EABF0(); virtual void v14_004EABF0(); virtual void v15_004EABF0(); virtual void v16_004EABF0(); virtual void v17_004EABF0();
     virtual void Get(int a, int b, int *x, int *y); };
 struct App_004EABF0 : Fill<92> { virtual void Prep(); virtual int Count(); };
-struct Reg_004EABF0 : Fill<8> { virtual void Add(void *p); };
+struct Reg_004EABF0 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0;
+    virtual void Add(void *p); };
 template <class T> struct Ref_004EABF0 {
     T *p;
     __forceinline Ref_004EABF0 &operator=(T *q) { T *o = p; if (q != o) { if (q) q->AddRef(); p = q; if (o) o->Release(); } return *this; }
@@ -17,7 +21,6 @@ extern V24_004EABF0 *g_b43d0c_004EABF0;
 extern App_004EABF0 *g_b43cec_004EABF0;
 extern Reg_004EABF0 *g_b628ac_004EABF0;
 Reg_004EABF0 *__cdecl GetReg_8793ec_004EABF0();
-void *__cdecl Alloc_5e55e0_004EABF0(unsigned n);
 extern void *VT_00a93640_004EABF0;
 struct Obj8_004EABF0 { void *vt; int v; };
 struct M {
@@ -38,7 +41,7 @@ bool M::Start()
     m24.p->Get(n - 1, n - 1, &fa4, &fa8);
     fac = true;
     F92a0_004EABF0();
-    Obj8_004EABF0 *o = (Obj8_004EABF0 *)Alloc_5e55e0_004EABF0(8);
+    Obj8_004EABF0 *o = (Obj8_004EABF0 *)operator new(8);
     RC_004EABF0 *r;
     if (o) {
         o->vt = &VT_00a93640_004EABF0;

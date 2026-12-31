@@ -4,13 +4,19 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Obj_006F97F0 { V1 V1 virtual void Release(); V1 virtual void Shutdown(); };
+struct Obj_006F97F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void Shutdown(); };
 struct Tgt_006F97F0 { char d[8]; };
-struct Notif_006F97F0 { V1 V1 virtual void Release(); V1 V1 V1 virtual void Remove(Tgt_006F97F0 *, unsigned); };
+struct Notif_006F97F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void Remove(Tgt_006F97F0 *, unsigned); };
 struct Node_006F97F0 { Node_006F97F0 *next, *prev; };
 struct GLst_006F97F0 { Node_006F97F0 *h; void Clear(); };
 struct Glyph_006F97F0 { V16 V16 V16 virtual void Unregister(GLst_006F97F0 *); };
-struct Reg_006F97F0 { V16 V4 virtual void Unregister(Tgt_006F97F0 *); };
+struct Reg_006F97F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void Unregister(Tgt_006F97F0 *); };
 struct Grid_006F97F0 { V16 V16 V1 V1 virtual Glyph_006F97F0 *GetGlyph(); V4 V4 V4 V1 V1 V1 virtual Reg_006F97F0 *GetReg(); };
 extern Grid_006F97F0 *g_b43cec_006F97F0;
 struct ResSim2_006F97F0 {
@@ -117,4 +123,3 @@ bool ResSim2_006F97F0::Shutdown()
     return true;
 }
 #pragma code_seg()
-// submitted: draft8-a; model claude-opus-5-5

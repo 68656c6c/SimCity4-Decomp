@@ -240,4 +240,3 @@ void cSC4WinLotConfigurationEditor_00484850::AddNewLotConfigurationObject(int pi
 	InvalidateSelfAndParents();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

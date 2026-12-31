@@ -122,4 +122,3 @@ void cSC4TrafficAutomaton_005510D0::ApplySideOffset(cS3DVector3_005510D0 *positi
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -27,4 +27,3 @@ int MssRingRead_00870250(MssRing_00870250 *ring, int *pcount, char **pdst)
 	return count;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -35,4 +35,3 @@ void FUN_00825228_00825228(int *in, int *out)
     out[7] = f - d;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

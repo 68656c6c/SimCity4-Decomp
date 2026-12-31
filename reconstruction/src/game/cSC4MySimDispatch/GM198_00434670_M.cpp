@@ -4,7 +4,7 @@ struct G198Msg_00434670 {  virtual void d0(); virtual void d1(); virtual void d2
 G198X_00434670 *FUN_00602600();
 extern G198Msg_00434670 *DAT_00b43ccc;
 struct G198_00434670 {
-    char pad_0xad[8];
+    char unknown_0x00[8];
     char s8[0x10];
     char pad_0x18[0x34 - 0x18];
     int m34;

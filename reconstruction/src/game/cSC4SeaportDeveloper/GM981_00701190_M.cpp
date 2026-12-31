@@ -1,4 +1,3 @@
-//@@block 00701190
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,7 +6,12 @@
 #define V64 V16 V16 V16 V16
 struct R981d { int a, b, c, d; };
 struct P981d { int x, y; };
-struct Src981d { V4 V4 V4 V1 V1 virtual void GetRect(R981d *r); };
+struct Src981d {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void GetRect(R981d *r); };
 struct Map981d { V64 V16 V16 virtual void ToCell(int x, int y, int *cx, int *cy); };
 struct I1_981d { virtual void v0(); virtual int AddRef(); virtual int Release(); };
 struct I2_981d { virtual void w0(); };

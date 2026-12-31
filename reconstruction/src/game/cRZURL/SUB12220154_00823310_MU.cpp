@@ -55,4 +55,3 @@ bool ConvertPathFromURLToLocalForm_00823000(const cRZString &source, cRZString &
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

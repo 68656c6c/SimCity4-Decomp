@@ -23,4 +23,3 @@ struct sBuildingRecord
 };
 template sBuildingRecord &std::hash_map<uint32_t, sBuildingRecord>::operator[](const uint32_t &);
 // @place 0069B720 ??A?$hash_map@IUsBuildingRecord@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUsBuildingRecord@@@_STL@@@3@@_STL@@QAEAAUsBuildingRecord@@ABI@Z
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -130,4 +130,3 @@ void cSTETerrain_0074D010::GetNeighborEdgeHeights(tVertexHeights_0074D010 &heigh
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

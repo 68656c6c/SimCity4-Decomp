@@ -1,17 +1,15 @@
-//@@block 00774FC0
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 void* __cdecl RZSTLAlloc_00774FC0(unsigned int);
 void __cdecl RZSTLFree_00774FC0(void*);
 struct E5Text_00774FC0 { V1 V1 virtual void Release(); V16 V16 V4 V4 V1 V1 virtual void GetText(void* s); };
 struct E5Win_00774FC0 { V16 V16 V1 V1 V1 virtual E5Win_00774FC0* GetChild(unsigned); V1 virtual void Query(unsigned, unsigned, void*); V16 V4 V4 V4 V1 V1 virtual void Enable(int, bool); };
-struct E5Src_00774FC0 { V1 V1 V1 virtual E5Win_00774FC0* GetWin(); };
+struct E5Src_00774FC0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual E5Win_00774FC0* GetWin(); };
 extern void* g_a80810_00774FC0[];
 struct E5Str_00774FC0 { void** vt; char* b; char* e; char* c; int x; };
 struct E5Proc_00774FC0 { char p0[0x10]; E5Src_00774FC0* src; bool ValidateText(); };
@@ -26,8 +24,7 @@ bool E5Proc_00774FC0::ValidateText()
             E5Win_00774FC0* w = pm_src->GetWin();
             E5Text_00774FC0* p = 0;
             w->Query(0x8a243f1f, 0x231a1c57, &p);
-            E5Text_00774FC0* c_63 = p;
-            if (c_63 != 0)
+            if (p != 0)
             {
                 E5Win_00774FC0* c = w->GetChild(0xca243e0c);
                 E5Str_00774FC0 s;
@@ -48,8 +45,7 @@ bool E5Proc_00774FC0::ValidateText()
                 void** c_14 = s.vt;
                 s.vt = g_a80810_00774FC0;
                 s.x = 0;
-                void* a_219 = &s;
-                p->GetText(a_219);
+                p->GetText(&s);
                 bool res = false;
                 unsigned i = 0;
                 if (i < (s.e - s.b))
@@ -83,4 +79,3 @@ bool E5Proc_00774FC0::ValidateText()
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

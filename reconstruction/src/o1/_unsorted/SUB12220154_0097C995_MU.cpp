@@ -144,4 +144,3 @@ bool cGZImageConv2_0097C995::Fill24(const tBih_0097C995 *h, const uint8_t *src)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

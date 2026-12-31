@@ -7,4 +7,3 @@ typedef std::deque<G259E3_00531B50> D;
 template<> inline ptrdiff_t _STL::_Deque_iterator<G259E3_00531B50, _STL::_Nonconst_traits<G259E3_00531B50> >::operator-(const _Self& __x) const {
   return ptrdiff_t(42) * (_M_node - __x._M_node - 1) + (__x._M_last - __x._M_cur) + (_M_cur - _M_first); }
 template void D::insert<D::iterator>(D::iterator, D::iterator, D::iterator, const std::forward_iterator_tag&);
-// submitted: ploppable-llama; model claude-opus-5-5

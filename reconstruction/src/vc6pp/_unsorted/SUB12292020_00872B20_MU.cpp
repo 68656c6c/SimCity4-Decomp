@@ -26,4 +26,3 @@ void __cdecl MssSetBandPass_00872B20(MssBandPass_00872B20 *filter, MssBandParams
 	MssDesignFir_00872B20(&filter->fir, BAND_PASS);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

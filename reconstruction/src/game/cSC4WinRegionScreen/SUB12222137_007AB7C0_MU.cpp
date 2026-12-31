@@ -125,5 +125,3 @@ void cSC4WinRegionScreen_007AB7C0::ComputeBaseLimits()
 	}
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

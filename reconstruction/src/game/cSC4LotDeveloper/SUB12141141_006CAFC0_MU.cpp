@@ -1,11 +1,9 @@
 // 006CAFC0 TS::TestTravel_006CAFC0: bool s28/s29 returns, return n <= 2, s73 value kept in a local and passed on to FUN_006c9780_006CAFC0
-//@@block 006CAFC0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct O {
     V1 V1 V1 virtual O* s3();
     V1 virtual O* s5();
@@ -20,8 +18,16 @@ struct O {
     virtual void s64(void* buf);
     V4 V4 virtual unsigned* s73();
 };
-struct Q_006CAFC0 { V4 V1 V1 V1 virtual char s7(int a, unsigned char b); };
-struct P { V4 V4 V4 V1 virtual Q_006CAFC0* s13(); };
+struct Q_006CAFC0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual char s7(int a, unsigned char b); };
+struct P {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual Q_006CAFC0* s13(); };
 struct cSC4LotDeveloper_006CAFC0 {
     char pad[0x54];
     P* f54;
@@ -139,4 +145,3 @@ bool cSC4LotDeveloper_006CAFC0::TestTravel(O* lot, int* mode, int a3, int a4)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora

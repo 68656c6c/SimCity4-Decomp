@@ -4,7 +4,7 @@ struct G78P_007C0930 {
 	void Upd_007C0390();
 };
 struct G78_007C0930 {
-	char pad_0xad[0x2c]; int x, y;
+	char unknown_0x00[0x2c]; int x, y;
 	bool Run(int a, int b);
 };
 #pragma code_seg(".text$007C0930")

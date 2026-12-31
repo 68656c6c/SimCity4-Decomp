@@ -5,4 +5,3 @@ void __stdcall F49E150_0049E150(float a, float b, int *p, int *q) {
     *q = FtoI_0049E150(b * 0.015625f);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

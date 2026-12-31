@@ -1,10 +1,8 @@
-//@@block 007724C0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Rect4_007724C0 { int x0, y0, x1, y1; };
 struct Panel_007724C0;
 struct Win {
@@ -24,31 +22,44 @@ struct Win {
     virtual void SetOwner(void* p);
 };
 struct Root { V16 V16 V1 V1 V1 virtual Win* Child(unsigned id); };
-struct Panel_007724C0 { V4 V4 V1 V1 V1 virtual Root* GetRoot(); };
+struct Panel_007724C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual Root* GetRoot(); };
 struct RectSrc_007724C0 { V16 V16 V16 virtual Rect4_007724C0* Area(); };
-struct WinSrc_007724C0 { virtual char QI(unsigned, Win**); V1 V1 virtual RectSrc_007724C0* Parent(); };
+struct WinSrc_007724C0 { virtual char QI(unsigned, Win**); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual RectSrc_007724C0* Parent(); };
 struct FontMgr2_007724C0 { V16 V16 V1 V1 V1 virtual unsigned Height(); };
-struct Wcm_007724C0 { V4 V1 virtual FontMgr2_007724C0* Get(unsigned id); };
+struct Wcm_007724C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual FontMgr2_007724C0* Get(unsigned id); };
 Wcm_007724C0* RZ_WCM_007724C0();
 struct Slider_007724C0 { V16 V16 V4 V4 V1 virtual unsigned Lo(); virtual unsigned Hi(); V4 V4 V1 V1 virtual void SetRange(unsigned a, unsigned b); };
-struct TickTimer_007724C0 { V4 V4 V1 virtual void Set(void* fn, void* who); };
+struct TickTimer_007724C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void Set(void* fn, void* who); };
 void FUN_00772440_007724C0();
 template <class T> inline const T &Min7_007724C0(const T &a, const T &b) { return b < a ? b : a; }
 template <class T> inline const T &Min8_007724C0(const T &a, const T &b) { return a < b ? a : b; }
 struct NewsTicker_007724C0 {
-    V4 V1 V1 virtual void Layout();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Layout();
     char pad4[8];
     char inited;
-    char pad_0xadd[3];
+    char unknown_0x0d[3];
     TickTimer_007724C0 timer;
-    char pad_0xad14[0x24];
+    char unknown_0x14[0x24];
     Win* m38;
     Win* m3c;
     int pad40;
     Win* m44;
-    char pad_0xad48[0x1c];
+    char unknown_0x48[0x1c];
     Rect4_007724C0 area;
-    char pad_0xad74[0xc];
+    char unknown_0x74[0xc];
     unsigned line;
     char Init(Win* w);
 };

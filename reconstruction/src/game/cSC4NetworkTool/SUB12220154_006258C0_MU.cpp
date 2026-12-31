@@ -1,4 +1,3 @@
-//@@block 006258C0
 #include <vector>
 #include <list>
 #include <hash_map>
@@ -311,4 +310,3 @@ void cSC4NetworkTool_006258C0::InsertOccupantsForSolvedCells(std::vector<tSolved
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

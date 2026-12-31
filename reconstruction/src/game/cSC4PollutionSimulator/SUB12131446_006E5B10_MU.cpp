@@ -28,10 +28,10 @@ extern Curve684_006E5B10* DAT_00b49bc0_006E5B10;
 bool GetPropFloat_006E5B10(Props684_006E5B10*, unsigned, float*);  // 005fd4f0
 bool GetPropInt_006E5B10(Props684_006E5B10*, unsigned, int*);      // 005fd480
 struct Poll684_006E5B10 {
-    char pad_0xad[0xdc];
+    char unknown_0x00[0xdc];
     Curve684_006E5B10 cA;
     Curve684_006E5B10 cB;
-    char pad_0xadfc[0xd4];
+    char unknown_0xfc[0xd4];
     float x1d0;
     void ReadTun();
 };
@@ -98,6 +98,3 @@ void Poll684_006E5B10::ReadTun()
         obj->Release();
     }
 }
-// submitted: wave17-a; model claude-opus-5-5
-// improves: 006E5B10
-// submitted: noratheexplora

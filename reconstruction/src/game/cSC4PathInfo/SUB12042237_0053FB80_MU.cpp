@@ -43,4 +43,3 @@ Val_0053FB80* cSC4PathInfo_0053FB80::GetRandomPathWildcard(int a, uchar b, uchar
     return result;
 }
 #pragma code_seg()
-// submitted: draft8-a; model claude-opus-5-5

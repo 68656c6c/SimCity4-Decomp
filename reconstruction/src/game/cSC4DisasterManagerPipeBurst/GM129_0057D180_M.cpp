@@ -37,7 +37,7 @@ struct G129_I_0057D180 {
 extern G129_I_0057D180* DAT_00b43d0c;
 struct G129_P_0057D180 { int M(G129_O_0057D180* o); };
 struct G129_C_0057D180 {
-    char pad_0xad[0x1c];
+    char unknown_0x00[0x1c];
     int f;
     int F(int a1, G129_O_0057D180* a2);
 };

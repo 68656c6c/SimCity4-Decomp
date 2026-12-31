@@ -4,19 +4,7 @@
 #include <vector>
 #include <new>
 #include "cRZString.h"
-
-struct cElemAT1
-{
-	uint8_t b0, b1;
-	int32_t i4;
-	uint8_t b8;
-	int32_t iC;
-	int32_t i10;
-	cRZString s;   // +0x14
-	cElemAT1();
-	cElemAT1(const cElemAT1 &o);
-	cElemAT1 &operator=(const cElemAT1 &o);
-};
+#include "cElemA.h"
 
 struct cElemBT1
 {
@@ -52,7 +40,7 @@ struct cElemDT1
 	cElemDT1 &operator=(const cElemDT1 &o);   // 0x009BA38F
 };
 
-template class std::vector<cElemAT1>;
+template class std::vector<cElemA>;
 template class std::vector<cElemBT1>;
 template class std::vector<cElemCT1>;
 template class std::vector<cElemDT1>;

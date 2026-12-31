@@ -14,4 +14,3 @@ void FUN_00847830_00847830(uint *spans, int count, int base, int pitch)
     } while (--count);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

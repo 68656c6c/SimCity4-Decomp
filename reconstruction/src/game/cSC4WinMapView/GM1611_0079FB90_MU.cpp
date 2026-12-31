@@ -1,7 +1,6 @@
-//@@block 0079FB90
 #include <vector>
 struct G191_0079FB90_0079FB90 {
-	char pad_0xad[0xc];
+	char unknown_0x00[0xc];
 	std::vector<unsigned long> v;
 	void AddType(unsigned long t);
 };

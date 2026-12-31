@@ -160,4 +160,3 @@ void cSC4ModelBasedParticlesEffect_005AC610::SetModel(unsigned int modelID)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

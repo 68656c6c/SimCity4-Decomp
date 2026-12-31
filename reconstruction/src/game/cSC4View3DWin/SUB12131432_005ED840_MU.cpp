@@ -7,4 +7,3 @@ void C5E_005ED840::M(float x)
     if (t) t->s(a6c, x);
 }
 #pragma code_seg()
-// submitted: noratheexplora

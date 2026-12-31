@@ -71,27 +71,34 @@ struct cDataMapFilter_007A49B0 : cISC4OccupantFilter_007A49B0   // TODO(layout):
 class cISCProperty_007A49B0
 {
 public:
-	V4 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual cIGZVariant *GetPropertyValue();        // +0x14
 };
 class cISCPropertyHolder_007A49B0
 {
 public:
-	V8 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20();
 	virtual cISCProperty_007A49B0 *GetProperty(uint32_t id);   // +0x24
 };
 class cISCResExemplar_007A49B0 : public cIGZUnknown
 {
 public:
-	V4
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual cISCPropertyHolder_007A49B0 *AsISCPropertyHolder();   // +0x1c
 };
 class cISC4View3DWin_007A49B0
 {
 public:
-	V16 V2 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void SetCurrentViewFilterInfo(cISC4OccupantFilter_007A49B0 *&filter);   // +0x4c
-	V2 V1
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void SetCurrentViewLevel(int mode);             // +0x5c
 };
 class cISTETerrainView_007A49B0
@@ -106,7 +113,11 @@ struct cDayState_007A49B0 { uint8_t value; };   // (a class: the byte is passed 
 class cISC4ZoneManager_007A49B0
 {
 public:
-	V16 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40();
 	virtual uint8_t GetDefaultZoneDisplayAlpha();                  // +0x44
 	virtual void SetZoneDisplayAlpha(cDayState_007A49B0 state);      // +0x48
 };
@@ -126,14 +137,16 @@ class cViewColorSink_007A49B0 : public cIGZUnknown
 {
 public:
 	virtual cIGZWin *AsIGZWin();                    // +0x0c
-	V4
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void SetPart(int part, int state);      // +0x20
 	virtual void Refresh();                         // +0x24
 };
 class cGZWin
 {
 public:
-	V8 V2 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual cIGZWin *GetParentWin();                    // +0x2c
 	char pad_0x04[0x134 - 4];
 };
@@ -431,4 +444,3 @@ bool cSC4WinMapView_007A49B0::SetMapView(uint32_t view)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

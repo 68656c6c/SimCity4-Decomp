@@ -1,5 +1,4 @@
 #include "cRZTimer.h"
-//@@block 00797530
 #define PV_00797530(n) virtual void pv##n();
 struct View75_00797530 : cIGZUnknown {
     PV_00797530(3) PV_00797530(4) PV_00797530(5) PV_00797530(6) PV_00797530(7) PV_00797530(8) PV_00797530(9) PV_00797530(10) PV_00797530(11) PV_00797530(12) PV_00797530(13) PV_00797530(14) PV_00797530(15)
@@ -12,12 +11,14 @@ struct View75_00797530 : cIGZUnknown {
     virtual int Compute();
 };
 struct Mgr75_00797530 : cIGZUnknown {
-    PV_00797530(3) PV_00797530(4)
+    virtual void pv3(); virtual void pv4();
     virtual void SetValue(int, int, int);
     virtual void Remove(void*);
 };
 struct Notif75_00797530 : cIGZUnknown {
-    PV_00797530(3) PV_00797530(4) PV_00797530(5) PV_00797530(6) PV_00797530(7) PV_00797530(8) PV_00797530(9) PV_00797530(10) PV_00797530(11) PV_00797530(12) PV_00797530(13) PV_00797530(14)
+    virtual void pv3(); virtual void pv4(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
     virtual void Unregister(View75_00797530*);
 };
 struct Base75_00797530 {
@@ -27,7 +28,7 @@ struct Base75_00797530 {
 extern Mgr75_00797530* g_pMgr75_00797530;
 extern Notif75_00797530* g_pNotif75_00797530;
 struct Win75_00797530 : Base75_00797530 {
-    char pad_0xad0[0xd8];
+    char unknown_0x00[0xd8];
     View75_00797530* mpView;
     cIGZUnknown* mpDC;
     cIGZUnknown* mpE0;
@@ -90,4 +91,3 @@ bool Win75_00797530::Shutdown()
     return Base75_00797530::Shutdown();
 }
 #pragma code_seg()
-// submitted: wave20-a; model claude-opus-5-5

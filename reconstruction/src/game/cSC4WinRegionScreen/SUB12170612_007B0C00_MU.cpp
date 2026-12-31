@@ -34,8 +34,3 @@ RegionScr_007B0C00::RegionScr_007B0C00() :
     f10c.Set(DAT_00ab8b88_007B0C00, 0x11);
 }
 #pragma code_seg()
-// submitted: draft5-a; model claude-opus-5-5
-// improves: 007B0C00
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

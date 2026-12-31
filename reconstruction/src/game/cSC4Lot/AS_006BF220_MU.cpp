@@ -2,7 +2,7 @@ struct G186TV_006BF220_006BF220 { virtual void vfn_0x0(); virtual void vfn_0x4()
   virtual void A(int, int, int); virtual void B(int, int); };
 G186TV_006BF220_006BF220* FUN_00602160_006BF220();
 struct G186Lot_006BF220_006BF220 {
-    char pad_0xad[0x20];
+    char unknown_0x00[0x20];
     unsigned char x0, y0, x1, y1;
     int val;
     char pad_0x28[0x79 - 0x28];

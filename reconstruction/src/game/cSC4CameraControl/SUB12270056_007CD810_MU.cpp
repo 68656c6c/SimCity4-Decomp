@@ -1,4 +1,3 @@
-//@@block 007CD810
 #include "cS3DVector3.h"
 
 struct cRZMessage2Standard_007CD810 {
@@ -129,4 +128,3 @@ bool C::Set(const cS3DVector3 &position)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

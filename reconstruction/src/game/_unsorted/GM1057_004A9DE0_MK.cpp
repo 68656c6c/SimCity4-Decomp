@@ -1,4 +1,3 @@
-//@@block 004A9DE0
 struct P_E { int a, b, c, d; };
 typedef bool (__cdecl *P_Cmp)(const P_E&, const P_E&);
 P_E* __cdecl FUN_004a7bb0(P_E* first, P_E* last, P_E pivot, P_Cmp comp);

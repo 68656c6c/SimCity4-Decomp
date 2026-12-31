@@ -56,7 +56,7 @@ struct cIfA
 	virtual void v11();
 	virtual bool v12(int a);
 };
-struct cObjB { char pad_0xad[0xe8]; cObjB(); void F819650(cRZString *s); void F8196B0(cRZString *s); void F81cc10(int a); virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); void F817a40(int a); };   // 0x00817A40
+struct cObjB { char unknown_0x04[0xe8]; cObjB(); void F819650(cRZString *s); void F8196B0(cRZString *s); void F81cc10(int a); virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); void F817a40(int a); };   // 0x00817A40
 struct cObjC { void F813C50(cRZString *s); void F8120b0(int a); void F81cc10(int a); };   // 0x008120B0
 
 class cA

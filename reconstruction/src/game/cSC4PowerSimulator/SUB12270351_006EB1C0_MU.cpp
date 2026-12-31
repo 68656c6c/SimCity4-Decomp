@@ -22,4 +22,3 @@ unsigned long cSC4PowerSimulator_006EB1C0::GetCurrentPowerProduced(cISC4Occupant
     return power;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

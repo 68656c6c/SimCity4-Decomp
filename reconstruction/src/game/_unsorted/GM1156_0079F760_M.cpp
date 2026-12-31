@@ -1,4 +1,3 @@
-//@@block 0079F760
 int * __fastcall FUN_0079f760(int *arg1, int _edx, int *arg2);
 
 struct RC921 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); };

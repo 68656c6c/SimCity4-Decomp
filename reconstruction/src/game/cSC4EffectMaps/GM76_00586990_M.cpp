@@ -4,7 +4,7 @@ struct G76V_00586990 {
 	void Erase_004643B0(int x, int y);
 };
 struct G76W_00586990 {
-	char pad_0xad[0xc];
+	char unknown_0x00[0xc];
 	G76R_00586990 *p;
 	int pad1;
 	G76V_00586990 v;

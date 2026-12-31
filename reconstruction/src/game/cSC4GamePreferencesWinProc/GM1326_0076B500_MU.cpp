@@ -1,4 +1,3 @@
-//@@block 0076B500
 void __cdecl G1326_Del_76B500_0076B500(void *p);
 struct G1326Q_76B500_0076B500 { virtual void v0_0076B500(); virtual void v1_0076B500(); virtual void Rel(); };
 struct G1326RP_76B500_0076B500 { G1326Q_76B500_0076B500 *p; __forceinline ~G1326RP_76B500_0076B500() { if (p) p->Rel(); } };

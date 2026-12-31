@@ -1,12 +1,10 @@
 #include <list>
-//@@block 00525DC0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Q525_00525DC0 { V1 V1 virtual void Release(); };
+struct Q525_00525DC0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct Occ525_00525DC0 { virtual bool QI(unsigned iid, void** out); };
 struct P525_00525DC0 { V16 V16 V16 V4 V1 virtual bool Match(Q525_00525DC0* q); };
 struct W525_00525DC0 { P525_00525DC0* p; Q525_00525DC0* key; };
@@ -49,10 +47,9 @@ bool S525_00525DC0::InitiateSituationForOccupant(Occ525_00525DC0* o, P525_00525D
                 r = Init(p, q, 1);
             }
         }
-        Q525_00525DC0* c_13 = q;
-        if (c_13)
+        if (q)
         {
-            c_13->Release();
+            q->Release();
         }
     }
     return r;

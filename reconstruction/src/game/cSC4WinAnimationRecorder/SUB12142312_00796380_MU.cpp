@@ -3,7 +3,6 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZTimer.h"
-//@@block 00796380
 class cIGZPrefService_00796380
 {
 public:
@@ -81,7 +80,3 @@ cSC4WinAnimationRecorder_00796380::cSC4WinAnimationRecorder_00796380()
 	Setup_00796380();
 }
 #pragma code_seg()
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

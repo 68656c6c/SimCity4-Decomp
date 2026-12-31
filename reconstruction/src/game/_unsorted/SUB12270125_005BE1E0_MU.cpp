@@ -45,4 +45,3 @@ template <> void cGameVector_005BE1E0<tNamedRange_005BE1E0>::resize(size_type co
 	resize(count, tNamedRange_005BE1E0());
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -7,7 +7,10 @@
 struct Rc_006CB760_006CB760 { virtual bool QI_006CB760(unsigned id, void *out); virtual void AddRef(); virtual void Release(); };
 struct Alloc_006CB760_006CB760 : Rc_006CB760_006CB760 { virtual void *New(int n); virtual void Free(void *p); };
 struct ARef_006CB760_006CB760 { Alloc_006CB760_006CB760 *p; void FUN_00411870(); };
-struct Com_006CB760_006CB760 { V4 V1 virtual void Get(unsigned a, unsigned b, void *out); };
+struct Com_006CB760_006CB760 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(unsigned a, unsigned b, void *out); };
 Com_006CB760_006CB760 *FUN_008793ec_006CB760_006CB760();
 extern Alloc_006CB760_006CB760 *DAT_00b207e4_006CB760_006CB760;
 __forceinline Alloc_006CB760_006CB760 *GetAlloc_006CB760_006CB760() {
@@ -22,17 +25,37 @@ __forceinline Alloc_006CB760_006CB760 *GetAlloc_006CB760_006CB760() {
   return DAT_00b207e4_006CB760_006CB760;
 }
 struct Occ_006CB760_006CB760 : Rc_006CB760_006CB760 {
-  V4 V1 virtual void GetPos(float *p);      // +0x20
-  V16 V1 V1 virtual bool GetId(unsigned *id);  // +0x6c
+  virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+  virtual void vfn_0x1c();
+  virtual void GetPos(float *p);      // +0x20
+  virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+  virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+  virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+  virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+  virtual void vfn_0x64(); virtual void vfn_0x68();
+  virtual bool GetId(unsigned *id);  // +0x6c
 };
 struct Node_006CB760_006CB760 { Node_006CB760_006CB760 *next, *prev; Occ_006CB760_006CB760 *data; };
 struct OList_006CB760_006CB760 { Node_006CB760_006CB760 *h; ~OList_006CB760_006CB760(); };
 struct Elem_006CB760_006CB760 { char p[0x24]; unsigned id; char q[0xc]; };
 struct Cfg_006CB760_006CB760 { Elem_006CB760_006CB760 *b; };
-struct Bld_006CB760_006CB760 { V16 V4 V1 V1 V1 virtual Cfg_006CB760_006CB760 *Configs(); };  // +0x5c
+struct Bld_006CB760_006CB760 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual Cfg_006CB760_006CB760 *Configs(); };  // +0x5c
 struct Pt_006CB760_006CB760 { int x, z; };
 struct Rect_006CB760_006CB760 { Pt_006CB760_006CB760 a, b; };
-struct Lot_006CB760_006CB760 { V4 V4 V1 virtual Bld_006CB760_006CB760 *Building(); V4 virtual void GetBounds(Rect_006CB760_006CB760 *r); };
+struct Lot_006CB760_006CB760 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Bld_006CB760_006CB760 *Building();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void GetBounds(Rect_006CB760_006CB760 *r); };
 struct Grid_006CB760_006CB760 { V64 V16 V16 virtual void CellToWorld(int x, int z, float *wx, float *wz); };
 struct Mgr_006CB760_006CB760 { V16 V16 V4 V4 virtual bool GetOccupants(OList_006CB760_006CB760 *l, Pt_006CB760_006CB760 *a, Pt_006CB760_006CB760 *b, int f, int g); };
 struct S_006CB760_006CB760 {
@@ -89,4 +112,3 @@ bool S_006CB760_006CB760::GetLotConfigurationObjectOccupant(Lot_006CB760_006CB76
   return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

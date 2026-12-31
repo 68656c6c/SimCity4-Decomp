@@ -104,4 +104,3 @@ void PaintOccupantAverages_007A00B0(ByteGrid_007A00B0 &colors, const ByteGrid_00
 	delete iterator;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

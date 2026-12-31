@@ -1,19 +1,23 @@
-//@@block 00578BA0
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Info { char pad_u1[0x1c]; unsigned flags; };
-struct Occ_00578BA0 { virtual char QI(unsigned, Occ_00578BA0**); V1 virtual void Release(); V1 V1 V1 virtual int f6(); virtual int f7(); V1 V1 virtual Occ_00578BA0* f10(); virtual Info* f11(); virtual cIGZString* f12(); };
+struct Occ_00578BA0 { virtual char QI(unsigned, Occ_00578BA0**); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual int f6(); virtual int f7();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual Occ_00578BA0* f10(); virtual Info* f11(); virtual cIGZString* f12(); };
 struct BI_00578BA0 { cRZString name; __int64 val; BI_00578BA0(); };
 struct BIV_00578BA0 { char pad_u2[0x10]; void push(const BI_00578BA0&); };
 struct Stat_00578BA0 { int cnt; int pad; __int64 cost; };
-struct G_00578BA0 { V16 V4 V1 V1 virtual char f22(); };
+struct G_00578BA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual char f22(); };
 extern G_00578BA0* DAT_00b43cec_00578BA0;
 extern __int64 DAT_00b0a1c0_00578BA0;
 char GetProp_00578BA0(int, unsigned, __int64*);
@@ -25,14 +29,13 @@ void DLayer_00578BA0::DoOnOccupantRemoval(Occ_00578BA0* po)
     if (DAT_00b43cec_00578BA0->f22())
     {
         Occ_00578BA0* o = po->f10();
-        Occ_00578BA0* c_5 = o;
-        int id = c_5->f6();
+        int id = o->f6();
         __int64 val = 0;
-        int type = c_5->f7();
+        int type = o->f7();
         char ok = GetProp_00578BA0(id, 0x8a1c3e72, &val);
         if (type == 0x278128a0)
         {
-            if (c_5->QI(0x87dda3a9, &po))
+            if (o->QI(0x87dda3a9, &po))
             {
                 Info* info = po->f11();
                 m50++;
@@ -73,12 +76,7 @@ void DLayer_00578BA0::DoOnOccupantRemoval(Occ_00578BA0* po)
                 val = DAT_00b0a1c0_00578BA0;
             }
         }
-        __int64 c_4 = val;
-        m58 += c_4;
+        m58 += val;
     }
 }
 #pragma code_seg()
-
-
-
-// submitted: wave15-d; model claude-opus-5-5

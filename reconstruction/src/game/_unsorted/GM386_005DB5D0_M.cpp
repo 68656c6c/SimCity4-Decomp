@@ -1,4 +1,4 @@
-void __cdecl Del_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct Pt_005DB5D0 { unsigned x, y; };
 struct Vec_005DB5D0 {
     Pt_005DB5D0 *b, *e, *c;
@@ -32,7 +32,7 @@ St_005DB5D0 *__cdecl F_005DB5D0(St_005DB5D0 *s, Cv_005DB5D0 *cv)
         s->V12(&v.b[i].y);
     }
     cv->Set(&v);
-    if (v.b) Del_0090CF63(v.b);
+    if (v.b) RZSTLFree(v.b);
     return s;
 }
 #pragma code_seg()

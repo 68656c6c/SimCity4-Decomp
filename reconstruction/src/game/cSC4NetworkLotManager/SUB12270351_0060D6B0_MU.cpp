@@ -52,4 +52,3 @@ bool cSC4NetworkLotManager_0060D6B0::Write(cIGZOStream *stream)
     return !stream->GetError();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 00621180
 extern unsigned char tbl_00aa8328_00621180[];
 struct S {
     int a; unsigned char k; unsigned char f;

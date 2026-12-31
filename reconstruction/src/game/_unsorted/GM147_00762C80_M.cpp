@@ -4,7 +4,7 @@ struct G147S_00762C80 {
 };
 extern G147S_00762C80 *DAT_00b43ccc;
 struct G147T_00762C80 {
-	char pad_0xad[0xc];
+	char unknown_0x00[0xc];
 	char reg;
 	bool Shutdown();
 };

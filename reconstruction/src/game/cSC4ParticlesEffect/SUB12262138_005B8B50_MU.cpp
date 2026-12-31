@@ -1,4 +1,3 @@
-//@@block 005B8B50
 #include <vector>
 #include "cRZRandom.h"
 
@@ -137,4 +136,3 @@ void cSC4ParticlesEffect_005B8B50::EmitParticles(float time)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 00448C70
 #include <hash_set>
 #include <list>
 struct Tgt_448C70_00448C70 { virtual bool QueryInterface(unsigned long, void **); virtual void AddRef(); virtual void Release(); };
@@ -61,5 +60,3 @@ bool ATM_448C70_00448C70::SetNewPriority(Tgt_448C70_00448C70 *t, unsigned rate)
     return AddTickableObject_00448C70(t, (unsigned)-1);
 }
 #pragma code_seg()
-// submitted: wave26-b; model claude-opus-5-5
-// fixes-bug: best draft calls AddRef through vtable slot 0 and returns before t->Release() on the found path of rate==-1

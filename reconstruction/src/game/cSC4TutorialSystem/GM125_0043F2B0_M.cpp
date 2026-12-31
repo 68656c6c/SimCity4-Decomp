@@ -24,7 +24,7 @@ struct G125G_0043F2B0 {
 };
 extern G125G_0043F2B0 *DAT_00b43c94;
 struct G125T_0043F2B0 {
-    char pad_0xad[0xf];
+    char unknown_0x00[0xf];
     char f0f;
     int f10;
     int f14;

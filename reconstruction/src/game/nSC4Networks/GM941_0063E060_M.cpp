@@ -1,4 +1,3 @@
-//@@block 0063E060
 struct V0785 { int a, b, c; V0785 &operator=(const V0785 &); };
 struct VA785 { int a, b, c; VA785 &operator=(const VA785 &); };
 struct VB785 { int a, b, c; VB785 &operator=(const VB785 &); };

@@ -5,12 +5,12 @@
 #include "cISC4Advisor.h"
 #include "cISCLua.h"
 // Virtual slots without a known role are named after their vtable offset.
-#define SLOT_0040FA10(n) virtual void vfn_0x##n();
 
 class cSC4AdvisorSystemI_0040FA10 : public cIGZUnknown
 {
 public:
-	SLOT_0040FA10(c) SLOT_0040FA10(10) SLOT_0040FA10(14) SLOT_0040FA10(18) SLOT_0040FA10(1c) SLOT_0040FA10(20) SLOT_0040FA10(24)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual cISCLua *GetScriptingContext();    // +0x28
 };
 // reads the fields of one Lua table
@@ -120,4 +120,3 @@ bool cSC4Advisor_0040FA10::LoadHeads()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

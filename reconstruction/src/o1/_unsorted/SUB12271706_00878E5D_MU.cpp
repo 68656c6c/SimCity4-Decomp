@@ -260,4 +260,3 @@ bool cSndBuffer3D_00878E5D::CreateBuffer(bool restart)
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

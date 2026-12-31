@@ -59,4 +59,3 @@ void tile8_A1F530_00A1F530(int w, int h, int srcW, int srcH, int pitch, unsigned
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

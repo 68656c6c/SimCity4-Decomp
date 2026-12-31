@@ -417,4 +417,3 @@ int lib_A22780_00A22780(ShapeGroup_00A22780 *group, GINFO_00A22780 *info, unsign
 	return ok;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

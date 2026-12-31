@@ -1,4 +1,3 @@
-//@@block 0061BDD0
 #include <string.h>
 #pragma intrinsic(memset)
 
@@ -143,4 +142,3 @@ cSC4NetworkOccupant_0061BDD0::cSC4NetworkOccupant_0061BDD0()
 	field_0x16c = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

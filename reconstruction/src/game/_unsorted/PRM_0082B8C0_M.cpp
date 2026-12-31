@@ -12,8 +12,7 @@ struct G108D_0082B8C0 : G108A_0082B8C0, G108B_0082B8C0 { };
 bool G108B_0082B8C0::Shutdown()
 {
     G108B_0082B8C0 *p = ((G108D_0082B8C0 *)((char *)this - 4));
-    struct G108B_0082B8C0 * c_6 = p;
-    G108Get_0082B8C0()->Remove(c_6);
+    G108Get_0082B8C0()->Remove(p);
     return true;
 }
 #pragma code_seg()

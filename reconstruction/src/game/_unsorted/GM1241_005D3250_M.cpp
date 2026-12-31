@@ -60,4 +60,3 @@ void cOwner_005D3250::Reset()
 	reference.Reset();
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

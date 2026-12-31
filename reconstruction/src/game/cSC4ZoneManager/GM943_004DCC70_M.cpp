@@ -1,4 +1,3 @@
-//@@block 004DCC70
 struct G320N_004DCC70 { int color; G320N_004DCC70 *parent, *left, *right; };
 void __cdecl G320Fr_004DCC70(void *p);
 struct G320T_004DCC70 {

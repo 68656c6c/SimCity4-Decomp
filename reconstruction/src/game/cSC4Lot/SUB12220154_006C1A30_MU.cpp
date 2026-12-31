@@ -86,4 +86,3 @@ bool cSC4LotNetworkCheck_006C1A30::CheckNetworkAccess()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

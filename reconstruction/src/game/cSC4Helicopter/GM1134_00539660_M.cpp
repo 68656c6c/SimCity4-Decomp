@@ -1,4 +1,3 @@
-//@@block 00539660
 #include <math.h>
 #pragma intrinsic(fabs)
 #include "cS3DVector3.h"

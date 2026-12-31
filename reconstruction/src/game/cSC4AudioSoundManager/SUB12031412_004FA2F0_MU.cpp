@@ -1,5 +1,4 @@
 #include "gzcom.h"
-//@@block 004FA2F0
 struct IFw_004FA2F0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual bool GetSystemService(unsigned, unsigned, void*); };
 IFw_004FA2F0* RZGetFramework();
 struct IMgr_004FA2F0 : cIGZUnknown {
@@ -96,4 +95,3 @@ bool SndMgr_004FA2F0::Init()
     a.Release();
     return true;
 }
-// submitted: wave18-a; model claude-opus-5-5

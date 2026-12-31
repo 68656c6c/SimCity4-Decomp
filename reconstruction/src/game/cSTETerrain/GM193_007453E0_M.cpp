@@ -6,7 +6,7 @@ struct G193Ch_007453E0 {
 	void FUN_005d9d50();
 };
 struct G193_007453E0 {
-	char pad_0xad[0x18];
+	char unknown_0x00[0x18];
 	int m18;
 	char pad_0x1c[0x38 - 0x1c];
 	int m38;

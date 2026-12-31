@@ -1,17 +1,26 @@
-//@@block 00467530
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct M33_00467530 { float m[9]; };
 struct Xf876_00467530 { bool a, b; M33_00467530 r; cS3DVector3 t; float s; };
-struct Grid876_00467530 { V16 V1 V1 virtual void CellToWorld(int x, int z, float* ox, float* oz); };
-struct Terr876_00467530 { V4 V4 V4 V1 virtual float GetAlt(float x, float z); };
-struct Obj876_00467530 { V1 V1 virtual void Release(); virtual void Commit(int); V1 V1 V1 virtual void SetXf(Xf876_00467530*); };
-struct Fact876_00467530 { V4 V1 V1 virtual bool Create(unsigned id, unsigned flags, Obj876_00467530** out); };
+struct Grid876_00467530 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void CellToWorld(int x, int z, float* ox, float* oz); };
+struct Terr876_00467530 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual float GetAlt(float x, float z); };
+struct Obj876_00467530 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void Commit(int);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void SetXf(Xf876_00467530*); };
+struct Fact876_00467530 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual bool Create(unsigned id, unsigned flags, Obj876_00467530** out); };
 extern Grid876_00467530* g_b43d0c_00467530;
 extern Terr876_00467530* g_b43cf4_00467530;
 extern Fact876_00467530* g_b43d1c_00467530;
@@ -49,4 +58,3 @@ void __stdcall FUN_00467530_00467530(unsigned char a1, unsigned a2, int a3, int*
         o->Release();
 }
 #pragma code_seg()
-// submitted: wave5-c; model claude-opus-5-5

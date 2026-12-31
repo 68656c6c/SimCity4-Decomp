@@ -1,7 +1,6 @@
-//@@block 0050DB90
 struct Tag_1547_50D_0050DB90_0050DB90 {};
 inline Tag_1547_50D_0050DB90_0050DB90 MkTag_1547_50D_0050DB90_0050DB90() { return Tag_1547_50D_0050DB90_0050DB90(); }
-void __cdecl FUN_0090cf63_0050DB90_0050DB90(void *);
+void RZSTLFree(void *block);
 char *__cdecl FUN_009eeb70_0050DB90_0050DB90(char *d, const char *s, int n);
 unsigned *__cdecl FUN_00462d10_0050DB90_0050DB90(const unsigned *f, const unsigned *l, unsigned *d, const Tag_1547_50D_0050DB90_0050DB90 &);
 struct V_1547_50D_0050DB90_0050DB90 {
@@ -23,7 +22,7 @@ V_1547_50D_0050DB90_0050DB90 &V_1547_50D_0050DB90_0050DB90::operator=(const V_15
         const unsigned xlen = x.size();
         if (xlen > capacity()) {
             unsigned *tmp = AllocCopy_0050BC20_0050DB90(xlen, x.s, x.f);
-            if (s) FUN_0090cf63_0050DB90_0050DB90(s);
+            if (s) RZSTLFree(s);
             s = tmp;
             e = s + xlen;
         } else if (size() >= xlen) {

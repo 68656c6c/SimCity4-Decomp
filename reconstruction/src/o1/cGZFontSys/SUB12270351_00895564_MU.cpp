@@ -119,4 +119,3 @@ bool cGZFontSys_00895564::AddFont(const cIGZString &path)
 	return added;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

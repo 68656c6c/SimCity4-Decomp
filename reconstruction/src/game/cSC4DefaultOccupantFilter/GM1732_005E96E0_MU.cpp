@@ -1,4 +1,3 @@
-//@@block 005E96E0
 struct G117J_H_005E96E0 { virtual void v0_005E96E0(); virtual void v1_005E96E0(); virtual void v2_005E96E0(); virtual bool Has(unsigned id); };
 bool __cdecl Get005fd390_005E96E0(G117J_H_005E96E0 *h, unsigned id, bool *out);
 struct G117J_005E96E0_005E96E0 { bool IsPropertyHolderIncluded(G117J_H_005E96E0 *h); };

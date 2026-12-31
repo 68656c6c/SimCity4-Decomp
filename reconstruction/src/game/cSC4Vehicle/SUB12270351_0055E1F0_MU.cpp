@@ -1,4 +1,3 @@
-//@@block 0055E1F0
 // cSC4Vehicle_0055E1F0::DoPlummetTick: a vehicle that lost the ground below it. It rocks for a while, then falls until it hits the
 // terrain or the water, where a splash effect is started.
 #include <math.h>
@@ -163,4 +162,3 @@ bool cSC4Vehicle_0055E1F0::DoPlummetTick(float elapsed)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

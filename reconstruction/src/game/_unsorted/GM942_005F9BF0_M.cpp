@@ -1,13 +1,9 @@
-//@@block 005F9BF0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-extern "C" void *FUN_0090cf54(unsigned);
-extern "C" void FUN_0090cf63(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern "C" void FUN_009dd0a0(const char *);
 extern "C" void *memmove(void *, const void *, unsigned);
 extern void *VT_00a80810[];
-struct IStr { V1 V1 V1 virtual void Set(const char *, unsigned); V1 V1 virtual const char *Data(); virtual unsigned Len(); };
+struct IStr { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Set(const char *, unsigned); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual const char *Data(); virtual unsigned Len(); };
 struct RSub { void RangeInit(const char *, const char *, void *); };
 struct RStr {
     void *vp; char *b, *e, *c; int rc;
@@ -16,7 +12,7 @@ struct RStr {
     void Trim();
     __forceinline RStr() {
         b = 0; e = 0; c = 0;
-        char *p = (char *)FUN_0090cf54(8);
+        char *p = (char *)RZSTLAlloc(8);
         c = p + 8; b = p; e = p; *p = 0;
         vp = VT_00a80810; rc = 0;
     }
@@ -28,7 +24,7 @@ struct RStr {
         ((RSub *)&b)->RangeInit(p, p + n, &a);
         vp = VT_00a80810; rc = 0;
     }
-    __forceinline ~RStr() { vp = VT_00a80810; if (b) FUN_0090cf63(b); }
+    __forceinline ~RStr() { vp = VT_00a80810; if (b) RZSTLFree(b); }
 };
 extern "C" char FUN_0091917d(RStr *, RStr *, int);
 #pragma code_seg(".text$005F9BF0")

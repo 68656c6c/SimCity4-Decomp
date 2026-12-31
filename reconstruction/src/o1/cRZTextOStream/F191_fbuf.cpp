@@ -18,7 +18,7 @@ struct sFilebuf191
 	sFileBase191 base;       // +0x54
 	char pad_0x55[0x64 - 0x55];
 	bool flag64;
-	char pad_0xad2[3];
+	char unknown_0x65[3];
 	bool flag68;
 	char pad_0x69[0x74 - 0x69];
 	const char *start;       // +0x74

@@ -1,10 +1,3 @@
-//@@block 005C2A70
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 void* RzAlloc(unsigned n);
 void RzFree(void* p);
 extern void* VT_00a80810[];
@@ -57,8 +50,21 @@ struct RStr {
 };
 extern unsigned DAT_00b22f14;
 extern RStr DAT_00b22f00;
-struct Sink { V4 V4 V4 V1 V1 virtual void Set(RStr* s); };
-struct Filter { V4 V1 V1 V1 virtual unsigned Len(); V16 virtual unsigned Scan(char* c, int a, int b); };
+struct Sink {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void Set(RStr* s); };
+struct Filter {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual unsigned Len();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual unsigned Scan(char* c, int a, int b); };
 struct UrlEnc { char Encode(const RStr* in, Sink* out, Filter* filt); };
 #pragma code_seg(".text$005C2A70")
 char UrlEnc::Encode(const RStr* in, Sink* out, Filter* filt)
@@ -98,11 +104,9 @@ char UrlEnc::Encode(const RStr* in, Sink* out, Filter* filt)
                 {
                     unsigned v;
                     Filter* c_11 = *(Filter* volatile*)&filt;
-                    char* a_7 = &c;
-                    if (!c_11 || ((v = c_11->Scan(a_7, 0, 1)), v >= c_11->Len()))
+                    if (!c_11 || ((v = c_11->Scan(&c, 0, 1)), v >= c_11->Len()))
                     {
-                        char a_26 = '%';
-                        a.Push(a_26);
+                        a.Push('%');
                         unsigned h = c / 16 + 0x30;
                         if (h > 0x39)
                         {

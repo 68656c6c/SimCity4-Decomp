@@ -196,4 +196,3 @@ bool cSC4TutorialRegistry_004B7720::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

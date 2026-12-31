@@ -1,5 +1,5 @@
 struct S_0080B020_0080B020 {
-    char pad_0xad[0x10];
+    char unknown_0x00[0x10];
     int stride;
     char *base;
     void F(int *idx, int *out);

@@ -1,5 +1,4 @@
 // 007C2220: two vec3 locals constructed from a float global (B first, then A), clean rewrite of a junk draft
-//@@block 007C2220
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

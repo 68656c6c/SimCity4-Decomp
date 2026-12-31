@@ -1,6 +1,4 @@
-//@@block 00595FB0
-extern void *FUN_005e55e0(unsigned n);
-struct cCmd { static __forceinline void *operator new(unsigned n) { return FUN_005e55e0(n); } virtual void Run(); };
+struct cCmd { static __forceinline void *operator new(unsigned n) { return ::operator new(n); } virtual void Run(); };
 struct cLengthCmd : cCmd { virtual void Run(); };
 struct cAmplitudeCmd : cCmd { virtual void Run(); };
 struct cFrequencyCmd : cCmd { virtual void Run(); };

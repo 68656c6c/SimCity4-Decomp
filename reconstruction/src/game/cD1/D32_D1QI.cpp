@@ -4,7 +4,7 @@ class cLuaMainObj : public cRZUnknown
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **pp);
-	char pad_0xad[0x38];
+	char unknown_0x08[0x38];
 };
 class cD1 : public cLuaMainObj, public cSCLuaI
 {

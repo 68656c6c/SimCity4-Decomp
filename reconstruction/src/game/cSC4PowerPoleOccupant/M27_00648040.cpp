@@ -1,219 +1,150 @@
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned int uint; typedef unsigned char byte;
 typedef unsigned int uint32_t; typedef int int32_t;
-typedef int code(...); typedef double float10;
-undefined4  FUN_00648040();
+typedef int code(...);
+unsigned int  FUN_00648040();
 void __fastcall FUN_00648050(int arg1);
-int FUN_00648080(...);
-int FUN_006480e0(...);
-int FUN_00648110(...);
-int FUN_00648170(...);
-int FUN_006481a0(...);
-int FUN_006481e0(...);
-int FUN_006482f0(...);
-int FUN_006483c0(...);
-int FUN_00648440(...);
-undefined4 __fastcall FUN_00648460(int arg1);
-undefined4 __fastcall IsPlaced_00648470(int arg1);
-int FUN_006484b0(...);
-undefined4  GetModelInstanceOffset_006484C0();
-int FUN_006484d0(...);
+unsigned int __fastcall FUN_00648460(int arg1);
+unsigned int __fastcall IsPlaced_00648470(int arg1);
+unsigned int  GetModelInstanceOffset_006484C0();
 void  FUN_00648580();
-int FUN_006485d0(...);
-int FUN_006485e0(...);
-int FUN_00648600(...);
-int FUN_00648610(...);
-int FUN_00648630(...);
-int FUN_00648640(...);
-int FUN_00648670(...);
-int FUN_00648680(...);
-int FUN_006486b0(...);
-int FUN_006486c0(...);
 void  FUN_006487d0();
 bool __fastcall FUN_00648800(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006488a0(int arg1, int _edx, undefined4 *arg2);
-int FUN_006488f0(...);
-void  FUN_00648970(undefined4 *arg1);
-int FUN_006489b0(...);
-int FUN_006489f0(...);
-int FUN_00648a90(...);
-undefined4 __fastcall FUN_00648bc0(int *arg1);
-undefined4 __fastcall Init_00648BF0(int arg1, int _edx, undefined4 arg2);
+void __fastcall FUN_006488a0(int arg1, int _edx, unsigned int *arg2);
+void  FUN_00648970(unsigned int *arg1);
+unsigned int __fastcall FUN_00648bc0(int *arg1);
+unsigned int __fastcall Init_00648BF0(int arg1, int _edx, unsigned int arg2);
 void  FUN_00648e90();
-int FUN_00648ec0(...);
-undefined4  FUN_00648f30(undefined4 arg1);
-undefined4  FUN_00648f40();
-undefined4 __fastcall FUN_00648f50(undefined4 arg1, int _edx, byte arg2);
+unsigned int  FUN_00648f30(unsigned int arg1);
+unsigned int  FUN_00648f40();
+unsigned int __fastcall FUN_00648f50(unsigned int arg1, int _edx, byte arg2);
 int __fastcall FUN_00649190(int arg1);
 void __fastcall SetHighlight_006491E0(int arg1, int _edx, int arg2);
 bool __fastcall FUN_00649230(int arg1);
-undefined4  FUN_00649260();
+unsigned int  FUN_00649260();
 void __fastcall Shutdown_00649270(int arg1);
-void __fastcall GetConnectedPoles_00649290(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined1 *arg4);
-void __fastcall FUN_006492d0(int arg1, int _edx, int *arg2, int *arg3, undefined1 arg4);
-int QueryInterface_00649350(...);
+void __fastcall GetConnectedPoles_00649290(int arg1, int _edx, unsigned int *arg2, unsigned int *arg3, unsigned char *arg4);
+void __fastcall FUN_006492d0(int arg1, int _edx, int *arg2, int *arg3, unsigned char arg4);
 void  FUN_006493b0(float *arg1, float *arg2, float *arg3, float *arg4, int arg5, int arg6);
 void  FUN_006497e0();
-int FUN_00649820(...);
-undefined4 __fastcall FUN_006499b0(int arg1, int _edx, int arg2);
+unsigned int __fastcall FUN_006499b0(int arg1, int _edx, int arg2);
 void  FUN_006499d0();
-int FUN_00649a00(...);
 void __fastcall FUN_00649b30(int arg1);
-/* WARNING: Removing unreachable block (ram,0x00649bb2) */ undefined4 __fastcall FUN_00649ba0(int arg1, int _edx, byte arg2, float *arg3);
+/* WARNING: Removing unreachable block (ram,0x00649bb2) */ unsigned int __fastcall FUN_00649ba0(int arg1, int _edx, byte arg2, float *arg3);
 int __fastcall FUN_00649d80(int arg1);
-uint __fastcall FUN_00649dd0(int *arg1, int _edx, int arg2, undefined4 arg3);
+uint __fastcall FUN_00649dd0(int *arg1, int _edx, int arg2, unsigned int arg3);
 void __fastcall FUN_00649e60(int arg1, int _edx, int arg2);
 void __fastcall FUN_00649e80(int arg1, int _edx, char *arg2);
 void __fastcall FUN_00649f10(int arg1, int _edx, int arg2);
-int FUN_0064a0f0(...);
-int DoMessage_0064A140(...);
-int InitPowerLineControlVariables_0064A170(...);
-int FUN_0064a270(...);
 void  FUN_0064a2e0();
 bool __fastcall Write_0064A310(int arg1, int _edx, int *arg2);
-void __fastcall FUN_0064a460(int arg1, int _edx, undefined4 *arg2);
-void __fastcall FUN_0064a4a0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+void __fastcall FUN_0064a460(int arg1, int _edx, unsigned int *arg2);
+void __fastcall FUN_0064a4a0(int arg1, int _edx, unsigned int *arg2, unsigned int *arg3);
 void  FUN_0064a4d0(float arg1, float arg2, float arg3, float arg4);
 void __fastcall FUN_0064a560(int arg1, int _edx, int *arg2, char arg3);
-int FUN_0064a650(...);
-int FUN_0064a6c0(...);
-int FUN_0048c290(...);
-int FUN_005650a0(...);
-int FUN_005d99a0(...);
-int FUN_005d9fd0(...);
-int FUN_005e55e0(...);
-int FUN_005e5620(...);
-int FUN_005e8980(...);
-int QueryInterface_005E89C0(...);
-int FUN_005e8cd0(...);
-int FUN_005e9220(...);
-int FUN_005fd480(...);
-int FUN_005fd4f0(...);
-int FUN_0062caf0(...);
-int FUN_00654030(...);
-int FUN_00654710(...);
-int FUN_00654db0(...);
-int FUN_00654f00(...);
-int FUN_00657fd0(...);
-int FUN_0065a080(...);
-int FUN_0065ae80(...);
-int FUN_0065b040(...);
-int FUN_0065b140(...);
-int FUN_0065c070(...);
-int FUN_0065c0c0(...);
-int FUN_0065c330(...);
-int FUN_0065c6b0(...);
-int FUN_0090cf63(...);
-int FUN_0090cf9a(...);
-int FUN_0090cff9(...);
-int FUN_0090d031(...);
-int FUN_0090d8e0(...);
-int FUN_009eef04(...);
-extern undefined DAT_00aa962c;
-extern undefined DAT_00aa9970;
-extern undefined DAT_00b0b6d0;
-extern undefined DAT_00b0ba68;
-extern undefined DAT_00b0ba70;
-extern undefined DAT_00b0bc60;
-extern undefined DAT_00b0bc88;
-extern undefined DAT_00b0be88;
-extern undefined DAT_00b0be8c;
-extern undefined DAT_00b0be90;
-extern undefined DAT_00b0bec4;
-extern undefined DAT_00b0c0cc;
-extern undefined DAT_00b0c0d8;
-extern undefined DAT_00b0c198;
-extern undefined DAT_00b0c25c;
-extern undefined DAT_00b43ca8;
-extern undefined DAT_00b43ccc;
-extern undefined DAT_00b43cec;
-extern undefined DAT_00b43d0c;
-extern undefined DAT_00b45250;
-extern undefined DAT_00b46730;
-extern undefined DAT_00b46740;
-extern undefined DAT_00b46744;
-extern undefined DAT_00b46748;
-extern undefined DAT_00b4674c;
-extern undefined DAT_00b46750;
-extern undefined DAT_00b46754;
-extern undefined DAT_00b46778;
-extern undefined PTR_DAT_00b0bed0;
-extern undefined PTR_FUN_00aa9480;
-extern undefined PTR_FUN_00aa94cc;
-extern undefined PTR_FUN_00aa94d0;
-extern undefined PTR_FUN_00aa94e0;
-extern undefined PTR_FUN_00aa94f8;
-extern undefined PTR_FUN_00aa955c;
-extern undefined PTR_FUN_00aa9578;
-extern undefined PTR_FUN_00aa9648;
-extern undefined PTR_FUN_00aa9694;
-extern undefined PTR_FUN_00aa9698;
-extern undefined PTR_FUN_00aa96b0;
-extern undefined PTR_FUN_00aa9714;
-extern undefined PTR_FUN_00aa9730;
-extern undefined PTR_FUN_00aa97b8;
-extern undefined PTR_FUN_00aa9994;
-extern undefined PTR_FUN_00aa99a8;
-extern undefined PTR_FUN_00aa9b60;
-extern undefined PTR_FUN_00aa9b78;
-extern undefined PTR_FUN_00aa9bdc;
-extern undefined PTR_FUN_00aa9bf8;
-extern undefined PTR_FUN_00aa9c80;
-extern undefined PTR_PTR_00aa1f38;
-extern undefined PTR_PTR_00aa9b40;
+extern unsigned char DAT_00aa962c;
+extern unsigned char DAT_00aa9970;
+extern unsigned char DAT_00b0b6d0;
+extern unsigned char DAT_00b0ba68;
+extern unsigned char DAT_00b0ba70;
+extern unsigned char DAT_00b0bc60;
+extern unsigned char DAT_00b0bc88;
+extern unsigned char DAT_00b0be88;
+extern unsigned char DAT_00b0be8c;
+extern unsigned char DAT_00b0be90;
+extern unsigned char DAT_00b0bec4;
+extern unsigned char DAT_00b0c0cc;
+extern unsigned char DAT_00b0c0d8;
+extern unsigned char DAT_00b0c198;
+extern unsigned char DAT_00b0c25c;
+extern unsigned char DAT_00b43ca8;
+extern unsigned char DAT_00b43ccc;
+extern unsigned char DAT_00b43cec;
+extern unsigned char DAT_00b43d0c;
+extern unsigned char DAT_00b45250;
+extern unsigned char DAT_00b46730;
+extern unsigned char DAT_00b46740;
+extern unsigned char DAT_00b46744;
+extern unsigned char DAT_00b46748;
+extern unsigned char DAT_00b4674c;
+extern unsigned char DAT_00b46750;
+extern unsigned char DAT_00b46754;
+extern unsigned char DAT_00b46778;
+extern unsigned char PTR_DAT_00b0bed0;
+extern unsigned char PTR_FUN_00aa9480;
+extern unsigned char PTR_FUN_00aa94cc;
+extern unsigned char PTR_FUN_00aa94d0;
+extern unsigned char PTR_FUN_00aa94e0;
+extern unsigned char PTR_FUN_00aa94f8;
+extern unsigned char PTR_FUN_00aa955c;
+extern unsigned char PTR_FUN_00aa9578;
+extern unsigned char PTR_FUN_00aa9648;
+extern unsigned char PTR_FUN_00aa9694;
+extern unsigned char PTR_FUN_00aa9698;
+extern unsigned char PTR_FUN_00aa96b0;
+extern unsigned char PTR_FUN_00aa9714;
+extern unsigned char PTR_FUN_00aa9730;
+extern unsigned char PTR_FUN_00aa97b8;
+extern unsigned char PTR_FUN_00aa9994;
+extern unsigned char PTR_FUN_00aa99a8;
+extern unsigned char PTR_FUN_00aa9b60;
+extern unsigned char PTR_FUN_00aa9b78;
+extern unsigned char PTR_FUN_00aa9bdc;
+extern unsigned char PTR_FUN_00aa9bf8;
+extern unsigned char PTR_FUN_00aa9c80;
+extern unsigned char PTR_PTR_00aa1f38;
+extern unsigned char PTR_PTR_00aa9b40;
 
 void __fastcall FUN_00648050(int arg1);
-undefined4 __fastcall IsPlaced_00648470(int arg1);
+unsigned int __fastcall IsPlaced_00648470(int arg1);
 void  FUN_00648580();
 void  FUN_006487d0();
 bool __fastcall FUN_00648800(int arg1, int _edx, int *arg2);
-void __fastcall FUN_006488a0(int arg1, int _edx, undefined4 *arg2);
-void  FUN_00648970(undefined4 *arg1);
-undefined4 __fastcall FUN_00648bc0(int *arg1);
-undefined4 __fastcall Init_00648BF0(int arg1, int _edx, undefined4 arg2);
+void __fastcall FUN_006488a0(int arg1, int _edx, unsigned int *arg2);
+void  FUN_00648970(unsigned int *arg1);
+unsigned int __fastcall FUN_00648bc0(int *arg1);
+unsigned int __fastcall Init_00648BF0(int arg1, int _edx, unsigned int arg2);
 void  FUN_00648e90();
-undefined4  FUN_00648f30(undefined4 arg1);
-undefined4 __fastcall FUN_00648f50(undefined4 arg1, int _edx, byte arg2);
+unsigned int  FUN_00648f30(unsigned int arg1);
+unsigned int __fastcall FUN_00648f50(unsigned int arg1, int _edx, byte arg2);
 int __fastcall FUN_00649190(int arg1);
 void __fastcall SetHighlight_006491E0(int arg1, int _edx, int arg2);
 void __fastcall Shutdown_00649270(int arg1);
-void __fastcall GetConnectedPoles_00649290(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3, undefined1 *arg4);
-void __fastcall FUN_006492d0(int arg1, int _edx, int *arg2, int *arg3, undefined1 arg4);
+void __fastcall GetConnectedPoles_00649290(int arg1, int _edx, unsigned int *arg2, unsigned int *arg3, unsigned char *arg4);
+void __fastcall FUN_006492d0(int arg1, int _edx, int *arg2, int *arg3, unsigned char arg4);
 void  FUN_006493b0(float *arg1, float *arg2, float *arg3, float *arg4, int arg5, int arg6);
 void  FUN_006497e0();
 void  FUN_006499d0();
 void __fastcall FUN_00649b30(int arg1);
-/* WARNING: Removing unreachable block (ram,0x00649bb2) */ undefined4 __fastcall FUN_00649ba0(int arg1, int _edx, byte arg2, float *arg3);
-uint __fastcall FUN_00649dd0(int *arg1, int _edx, int arg2, undefined4 arg3);
+/* WARNING: Removing unreachable block (ram,0x00649bb2) */ unsigned int __fastcall FUN_00649ba0(int arg1, int _edx, byte arg2, float *arg3);
+uint __fastcall FUN_00649dd0(int *arg1, int _edx, int arg2, unsigned int arg3);
 void __fastcall FUN_00649e60(int arg1, int _edx, int arg2);
 void  FUN_0064a2e0();
 bool __fastcall Write_0064A310(int arg1, int _edx, int *arg2);
-void __fastcall FUN_0064a460(int arg1, int _edx, undefined4 *arg2);
-void __fastcall FUN_0064a4a0(int arg1, int _edx, undefined4 *arg2, undefined4 *arg3);
+void __fastcall FUN_0064a460(int arg1, int _edx, unsigned int *arg2);
+void __fastcall FUN_0064a4a0(int arg1, int _edx, unsigned int *arg2, unsigned int *arg3);
 void  FUN_0064a4d0(float arg1, float arg2, float arg3, float arg4);
 void __fastcall FUN_0064a560(int arg1, int _edx, int *arg2, char arg3);
 
 #pragma code_seg(".text$00648040")
-undefined4  FUN_00648040()
+unsigned int  FUN_00648040()
 {
   return 0xea0a5acf;
 }
 
 #pragma code_seg(".text$00648460")
-undefined4 __fastcall FUN_00648460(int arg1)
+unsigned int __fastcall FUN_00648460(int arg1)
 {
-  return *(undefined4 *)(arg1 + 0x264);
+  return *(unsigned int *)(arg1 + 0x264);
 }
 
 #pragma code_seg(".text$006484C0")
-undefined4  GetModelInstanceOffset_006484C0()
+unsigned int  GetModelInstanceOffset_006484C0()
 {
   return 0x6000000;
 }
 
 #pragma code_seg(".text$00648F40")
-undefined4  FUN_00648f40()
+unsigned int  FUN_00648f40()
 {
   return 0x49c05b9f;
 }
@@ -251,7 +182,7 @@ bool cSC4PowerPoleOccupant_00649210::IsPreview()
 }
 
 #pragma code_seg(".text$00649260")
-undefined4  FUN_00649260()
+unsigned int  FUN_00649260()
 {
   return 0xc9c05c5d;
 }
@@ -283,9 +214,9 @@ bool cSC4PowerLineOccupant_00649330::IsPreview()
 }
 
 #pragma code_seg(".text$006499B0")
-undefined4 __fastcall FUN_006499b0(int arg1, int _edx, int arg2)
+unsigned int __fastcall FUN_006499b0(int arg1, int _edx, int arg2)
 {
-  return *(undefined4 *)(arg2 * 0x2c + *(int *)(arg1 + 0xac));
+  return *(unsigned int *)(arg2 * 0x2c + *(int *)(arg1 + 0xac));
 }
 
 #pragma code_seg(".text$00649D80")
@@ -316,19 +247,19 @@ void cSC4PowerPoleOccupant_00649DA0::GetPosition(float *target)
 void __fastcall FUN_00649e80(int arg1, int _edx, char *arg2)
 {
   *arg2 = *arg2 + '\x01';
-  *(undefined4 *)(arg2 + 4) = *(undefined4 *)(arg1 + -0xb4);
-  *(undefined4 *)(arg2 + 8) = *(undefined4 *)(arg1 + -0xb0);
-  *(undefined4 *)(arg2 + 0xc) = *(undefined4 *)(arg1 + -0xac);
-  *(undefined4 *)(arg2 + 0x10) = *(undefined4 *)(arg1 + -0xa8);
-  *(undefined4 *)(arg2 + 0x14) = *(undefined4 *)(arg1 + -0xa4);
-  *(undefined4 *)(arg2 + 0x18) = *(undefined4 *)(arg1 + -0xa0);
-  *(undefined4 *)(arg2 + 0x1c) = *(undefined4 *)(arg1 + -0x9c);
-  *(undefined4 *)(arg2 + 0x20) = *(undefined4 *)(arg1 + -0x98);
-  *(undefined4 *)(arg2 + 0x24) = *(undefined4 *)(arg1 + -0x94);
-  *(undefined4 *)(arg2 + 0x28) = *(undefined4 *)(arg1 + -0x90);
-  *(undefined4 *)(arg2 + 0x2c) = *(undefined4 *)(arg1 + -0x8c);
-  *(undefined4 *)(arg2 + 0x30) = *(undefined4 *)(arg1 + -0x88);
-  *(undefined4 *)(arg2 + 0x34) = *(undefined4 *)(arg1 + -0x84);
+  *(unsigned int *)(arg2 + 4) = *(unsigned int *)(arg1 + -0xb4);
+  *(unsigned int *)(arg2 + 8) = *(unsigned int *)(arg1 + -0xb0);
+  *(unsigned int *)(arg2 + 0xc) = *(unsigned int *)(arg1 + -0xac);
+  *(unsigned int *)(arg2 + 0x10) = *(unsigned int *)(arg1 + -0xa8);
+  *(unsigned int *)(arg2 + 0x14) = *(unsigned int *)(arg1 + -0xa4);
+  *(unsigned int *)(arg2 + 0x18) = *(unsigned int *)(arg1 + -0xa0);
+  *(unsigned int *)(arg2 + 0x1c) = *(unsigned int *)(arg1 + -0x9c);
+  *(unsigned int *)(arg2 + 0x20) = *(unsigned int *)(arg1 + -0x98);
+  *(unsigned int *)(arg2 + 0x24) = *(unsigned int *)(arg1 + -0x94);
+  *(unsigned int *)(arg2 + 0x28) = *(unsigned int *)(arg1 + -0x90);
+  *(unsigned int *)(arg2 + 0x2c) = *(unsigned int *)(arg1 + -0x8c);
+  *(unsigned int *)(arg2 + 0x30) = *(unsigned int *)(arg1 + -0x88);
+  *(unsigned int *)(arg2 + 0x34) = *(unsigned int *)(arg1 + -0x84);
   arg2[1] = *(char *)(arg1 + -0xb7);
   return;
 }
@@ -337,20 +268,20 @@ void __fastcall FUN_00649e80(int arg1, int _edx, char *arg2)
 void __fastcall FUN_00649f10(int arg1, int _edx, int arg2)
 {
   *(char *)(arg1 + -0xb8) = *(char *)(arg1 + -0xb8) + '\x01';
-  *(undefined4 *)(arg1 + -0xb4) = *(undefined4 *)(arg2 + 4);
-  *(undefined4 *)(arg1 + -0xb0) = *(undefined4 *)(arg2 + 8);
-  *(undefined4 *)(arg1 + -0xac) = *(undefined4 *)(arg2 + 0xc);
-  *(undefined4 *)(arg1 + -0xa8) = *(undefined4 *)(arg2 + 0x10);
-  *(undefined4 *)(arg1 + -0xa4) = *(undefined4 *)(arg2 + 0x14);
-  *(undefined4 *)(arg1 + -0xa0) = *(undefined4 *)(arg2 + 0x18);
-  *(undefined4 *)(arg1 + -0x9c) = *(undefined4 *)(arg2 + 0x1c);
-  *(undefined4 *)(arg1 + -0x98) = *(undefined4 *)(arg2 + 0x20);
-  *(undefined4 *)(arg1 + -0x94) = *(undefined4 *)(arg2 + 0x24);
-  *(undefined4 *)(arg1 + -0x90) = *(undefined4 *)(arg2 + 0x28);
-  *(undefined4 *)(arg1 + -0x8c) = *(undefined4 *)(arg2 + 0x2c);
-  *(undefined4 *)(arg1 + -0x88) = *(undefined4 *)(arg2 + 0x30);
-  *(undefined4 *)(arg1 + -0x84) = *(undefined4 *)(arg2 + 0x34);
-  *(undefined1 *)(arg1 + -0xb7) = *(undefined1 *)(arg2 + 1);
+  *(unsigned int *)(arg1 + -0xb4) = *(unsigned int *)(arg2 + 4);
+  *(unsigned int *)(arg1 + -0xb0) = *(unsigned int *)(arg2 + 8);
+  *(unsigned int *)(arg1 + -0xac) = *(unsigned int *)(arg2 + 0xc);
+  *(unsigned int *)(arg1 + -0xa8) = *(unsigned int *)(arg2 + 0x10);
+  *(unsigned int *)(arg1 + -0xa4) = *(unsigned int *)(arg2 + 0x14);
+  *(unsigned int *)(arg1 + -0xa0) = *(unsigned int *)(arg2 + 0x18);
+  *(unsigned int *)(arg1 + -0x9c) = *(unsigned int *)(arg2 + 0x1c);
+  *(unsigned int *)(arg1 + -0x98) = *(unsigned int *)(arg2 + 0x20);
+  *(unsigned int *)(arg1 + -0x94) = *(unsigned int *)(arg2 + 0x24);
+  *(unsigned int *)(arg1 + -0x90) = *(unsigned int *)(arg2 + 0x28);
+  *(unsigned int *)(arg1 + -0x8c) = *(unsigned int *)(arg2 + 0x2c);
+  *(unsigned int *)(arg1 + -0x88) = *(unsigned int *)(arg2 + 0x30);
+  *(unsigned int *)(arg1 + -0x84) = *(unsigned int *)(arg2 + 0x34);
+  *(unsigned char *)(arg1 + -0xb7) = *(unsigned char *)(arg2 + 1);
   return;
 }
 #pragma code_seg()

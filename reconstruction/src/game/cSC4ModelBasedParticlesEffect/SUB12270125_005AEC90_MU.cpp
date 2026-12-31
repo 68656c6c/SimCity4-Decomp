@@ -125,4 +125,3 @@ void cSC4ModelBasedParticlesEffect_005AEC90::SetDescription(cSC4ParticlesDescrip
 	hasDeathEffect = HasEffect_005AEC90(cRZString().Sprintf("%s_death", description->name.c_str()));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

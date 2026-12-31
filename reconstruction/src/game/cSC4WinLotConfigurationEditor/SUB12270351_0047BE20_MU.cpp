@@ -191,4 +191,3 @@ void cSC4WinLotConfigurationEditor_0047BE20::Refresh3DView()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -32,4 +32,3 @@ cSLCursor_00602F10_00602F10::cSLCursor_00602F10_00602F10(unsigned long group, un
     Load();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

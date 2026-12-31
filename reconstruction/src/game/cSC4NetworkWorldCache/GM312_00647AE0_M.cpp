@@ -1,6 +1,6 @@
-void __cdecl FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 void __fastcall FUN_006479b0(void*);
-#define CC(off, fn) { unsigned* c = arg1 + off; fn(c); if (c[1] != 0) FUN_0090cf63((void*)c[1]); }
+#define CC(off, fn) { unsigned* c = arg1 + off; fn(c); if (c[1] != 0) RZSTLFree((void*)c[1]); }
 #pragma code_seg(".text$00647AE0")
 void __fastcall FUN_00647ae0(unsigned* arg1)
 {

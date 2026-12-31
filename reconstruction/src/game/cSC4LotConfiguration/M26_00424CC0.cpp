@@ -4,9 +4,6 @@ struct d26Sa { virtual void s0(); virtual void s1(); virtual void s2(); virtual 
     virtual int Create(uint32_t clsid, uint32_t iid, void *out); };
 d26Sa *__cdecl d26GetSrv_8793EC();   // 0x8793EC
 struct d26G { void *p; };
-unsigned char __fastcall d26G_00472BA0(char *p);
-uint32_t d26C_005053E0();
-uint32_t d26C_005053F0();
 
 #pragma code_seg(".text$00424CC0")
 char *__fastcall d26L_00424CC0(char *p)

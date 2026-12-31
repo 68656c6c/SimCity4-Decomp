@@ -86,4 +86,3 @@ sForwardJump_008EDEE0 cAsm_008EDEE0::JccRel8(int cc)
 	return sForwardJump_008EDEE0(out - 1);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

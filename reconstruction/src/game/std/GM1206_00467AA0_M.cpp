@@ -1,19 +1,23 @@
-//@@block 00467AA0
 typedef unsigned int u32;
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
-struct Sa : Fill<5> { virtual int Create(u32 clsid, u32 iid, void *out) = 0; };
-struct Sb : Fill<4> { virtual void Free(void *p) = 0; };
+struct Sa {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
+    virtual int Create(u32 clsid, u32 iid, void *out) = 0; };
+struct Sb {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void Free(void *p) = 0; };
 struct Hold { Sb *p; void F411870(); };
 Sa *__cdecl GetSrv_8793EC();
 extern Sb *g_B207E4;
-struct Rf : Fill<2> { virtual void Release() = 0; };
+struct Rf { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void Release() = 0; };
 struct Node { Node *next, *prev; Rf *obj; };
 struct Lst { Node *head; };
 struct Src : Fill<49> { virtual void Fn(Lst *l) = 0; };
-struct Flt : Fill<3> { virtual bool Test(Rf *o) = 0; };
-struct Own { char pad_0xad[0x1c]; Flt *flt; void F(Src *src, Lst *list); };
+struct Flt { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual bool Test(Rf *o) = 0; };
+struct Own { char unknown_0x00[0x1c]; Flt *flt; void F(Src *src, Lst *list); };
 #pragma code_seg(".text$00467AA0")
 void Own::F(Src *src, Lst *list)
 {

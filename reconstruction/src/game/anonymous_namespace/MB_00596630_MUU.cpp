@@ -1,16 +1,13 @@
-//@@block 00596630
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 struct I9Item_00596630_00596630 { void* vt; const char* b; const char* e; const char* c; int x; };
 struct I9Vec_00596630_00596630 { I9Item_00596630_00596630* b; I9Item_00596630_00596630* e; I9Item_00596630_00596630* c; };
 struct I9Props_00596630_00596630 {
-    V4 V4 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
     virtual void SetBool(int, bool); virtual void SetInt(int, int); virtual void SetFloat(int, float);
     virtual int FindBool(const char*); virtual int FindInt(const char*); virtual int FindFloat(const char*);
 };

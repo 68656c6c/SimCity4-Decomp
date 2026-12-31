@@ -22,4 +22,3 @@ void G311Fill_008491D0_008491D0(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZ
     } while (--n);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

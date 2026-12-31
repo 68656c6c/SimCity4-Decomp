@@ -1,4 +1,3 @@
-//@@block 0058DD30
 #pragma intrinsic(cos, fabs)
 extern "C" double cos(double); extern "C" double fabs(double);
 struct G234C_0058DD30_0058DD30 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void* Cal(); };
@@ -9,7 +8,7 @@ struct G234O_0058DD30_0058DD30 { virtual void vfn_0x0(); virtual void vfn_0x4();
 extern G234C_0058DD30_0058DD30* DAT_00b43d5c_0058DD30; extern G234G_0058DD30_0058DD30* DAT_00b43cec_0058DD30;
 extern const float DAT_00a81228_0058DD30;
 struct G234_0058DD30_0058DD30 {
-	char pad_0xad[0xdbc]; int fdbc; float fdc0; float fdc4; float fdc8; int fdcc;
+	char unknown_0x00[0xdbc]; int fdbc; float fdc0; float fdc4; float fdc8; int fdcc;
 	G234O_0058DD30_0058DD30* Obj_00602160_0058DD30();
 	void Do();
 };

@@ -6,7 +6,7 @@ struct G152St_005183D0 {
     virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
     virtual char Fin(); };
 struct G152A_005183D0 {
-    char pad_0xad[0x74]; int f74; unsigned short f78; char pad_u1[2]; int f7c; unsigned short f80; char pad_0x82[0x8c-0x82]; int f8c; int f90;
+    char unknown_0x00[0x74]; int f74; unsigned short f78; char pad_u1[2]; int f7c; unsigned short f80; char pad_0x82[0x8c-0x82]; int f8c; int f90;
     void Fn_00517FD0(G152St_005183D0 *s);
     bool Write(G152St_005183D0 *s);
 };

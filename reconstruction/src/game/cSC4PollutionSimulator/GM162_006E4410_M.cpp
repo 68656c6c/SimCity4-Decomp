@@ -1,4 +1,4 @@
-void __cdecl G162Del_0090cf63(void *p);
+void RZSTLFree(void *block);
 extern int DAT_00b0d408;
 struct G162PH_006E4410 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
@@ -13,7 +13,7 @@ struct G162Cv_006E4410 {
     void Ctor_007d0410();
     void Set_005f4620(void *p);
     float Out_005f4250(float v);
-    void Free() { if (b) G162Del_0090cf63(b); }
+    void Free() { if (b) RZSTLFree(b); }
 };
 bool __cdecl G162Prop_005fd4f0(G162PH_006E4410 *ph, unsigned id, float *out);
 struct cSC4PollutionSimulator_006E4410 {

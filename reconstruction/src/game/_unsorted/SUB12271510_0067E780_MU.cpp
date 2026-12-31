@@ -272,4 +272,3 @@ bool ReadPropertyLine_0067E780(cTextReader_0067E780 &reader, uint32_t &id, cIGZV
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

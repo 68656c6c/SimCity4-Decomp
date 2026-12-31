@@ -1,9 +1,15 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Ter5D_005D5A90 { V4 V1 V1 V1 virtual int W(); V4 virtual float H1(int); V16 V1 V1 virtual float H2(int); };
+struct Ter5D_005D5A90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int W();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual float H1(int);
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual float H2(int); };
 extern Ter5D_005D5A90 *g_ter5d_005D5A90;
 __forceinline int Rnd5D_005D5A90(float f) { float t = f * 0.0625f + 12582912.0f; return *(int *)&t - 0x4b400000; }
 __forceinline const float &Max5D_005D5A90(const float &a, const float &b) { return a < b ? b : a; }
@@ -40,4 +46,3 @@ char Fm5D_005D5A90::Fit(char force)
     return 1;
 }
 #pragma code_seg()
-// submitted: draft4-b; model claude-opus-5-5

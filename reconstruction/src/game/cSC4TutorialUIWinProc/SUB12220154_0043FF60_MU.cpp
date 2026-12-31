@@ -57,4 +57,3 @@ cIGZWin *cSC4TutorialPage_0043FF60::FindVisibleWindow()
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -182,4 +182,3 @@ void cGZDrawContextRenderToBuffer_008308D0_008308D0::FillPolygonAA(const float* 
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

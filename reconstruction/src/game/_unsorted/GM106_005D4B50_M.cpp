@@ -1,6 +1,6 @@
 struct G106X_005D4B50 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct G106D_005D4B50 {
-	char pad_0xad[9];
+	char unknown_0x00[9];
 	bool init;
 	char pad_0xa[0x4c-0xa];
 	G106X_005D4B50* a;

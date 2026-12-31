@@ -134,5 +134,3 @@ uint32_t cS3DModelInstanceAnimatedSprite_007FEA90::Draw(SC4DrawContext_007FEA90 
 	return 1;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

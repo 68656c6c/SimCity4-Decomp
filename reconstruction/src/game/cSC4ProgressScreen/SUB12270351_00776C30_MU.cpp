@@ -9,7 +9,9 @@
 class cIGZDisplay_00776C30
 {
 public:
-	SLOT4_00776C30(0) SLOT4_00776C30(1) SLOT4_00776C30(2)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void Begin();                                  // +0x30
 	virtual void Blit(cIGZBuffer *source, const cRZRect *sourceRect, const cRZRect *destRect);   // +0x34
 };
@@ -197,5 +199,3 @@ void cLoadingScreen_00776C30::Draw()
 	}
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

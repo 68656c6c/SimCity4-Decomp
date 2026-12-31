@@ -1,11 +1,9 @@
 #include "cRZTimer.h"
-//@@block 008102D0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct O1_810 { V1 V1 virtual void Release(); V1 V1 virtual void F5(); };
-struct O2_810 { V4 V1 V1 V1 virtual bool F7(); V1 virtual void F9(); };
+struct O1_810 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void F5(); };
+struct O2_810 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual bool F7(); virtual void vfn_0x20(); virtual void F9(); };
 struct HE_810 { int a, b, c; };
 struct Cmp_810 { char c; };
 void __cdecl Adj_810(HE_810*, int, int, HE_810, Cmp_810);

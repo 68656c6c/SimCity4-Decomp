@@ -1,4 +1,3 @@
-//@@block 004C0090
 struct Eff_c90_004C0090;
 struct Lot_c90_004C0090 {
     virtual void s0_004C0090(); virtual void s1(); virtual void Release(); virtual Eff_c90_004C0090 *GetEffect();
@@ -129,4 +128,3 @@ void PL_c90_004C0090::F()
     }
 }
 #pragma code_seg()
-// submitted: wave27-a; model claude-opus-5-5

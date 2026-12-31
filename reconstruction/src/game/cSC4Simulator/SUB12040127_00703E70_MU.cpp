@@ -1,5 +1,4 @@
 #include "cRZTimer.h"
-//@@block 00703E70
 struct Calib8_00703E70 { float v; void Tick(); };
 struct SimFull8_00703E70 { void SimulateTimePassage(); void SimulateAgents(); void SimulateIdleTime(); };
 extern float DAT_00b0a840_00703E70;
@@ -52,10 +51,3 @@ char SimT8_00703E70::OnTick(int dt)
     return 1;
 }
 #pragma code_seg()
-
-
-
-
-
-
-// submitted: wave23-c; model claude-opus-5-5

@@ -1,11 +1,11 @@
-struct G148_E_00477B60 { unsigned char type; char pad_0xad[0x33]; };
+struct G148_E_00477B60 { unsigned char type; char unknown_0x01[0x33]; };
 struct G148_V_00477B60 {
     G148_E_00477B60 *b, *e;
     int size() const { return e - b; }
     G148_E_00477B60& operator[](unsigned i) { return b[i]; }
 };
 struct cSC4LotConfiguration_00477B60 {
-    char pad_0xad[0x90];
+    char unknown_0x00[0x90];
     G148_V_00477B60 v;
     bool HasObjectsOfType(long t);
 };

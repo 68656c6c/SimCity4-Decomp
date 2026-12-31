@@ -35,4 +35,3 @@ bool GetEdgeSharedWithNeighboringCity_007438C0(const SC4Rect_007438C0<int>& city
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,11 +1,10 @@
-//@@block 00758BC0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Rel { V1 V1 virtual void Release(); };
+struct Rel { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct Tex { void Release(); };
 struct Fw { V64 V4 V1 V1 virtual void RemoveHook(void*, int); };
 extern Fw* DAT_00b43c94;
@@ -31,7 +30,6 @@ extern float DAT_00b4c734;
 extern float DAT_00b4c730;
 void FUN_00758750();
 void FUN_00756ca0();
-void FUN_005e5620(void*);
 struct TV { static char StaticShutdown(); };
 #pragma code_seg(".text$00758BC0")
 char TV::StaticShutdown()
@@ -47,7 +45,7 @@ char TV::StaticShutdown()
         for (int i = 0; i < 5; i++) {
             if (DAT_00b4c698[i]) { DAT_00b4c698[i]->Release(); DAT_00b4c698[i] = 0; }
             if (DAT_00b4c684[i]) { DAT_00b4c684[i]->Release(); DAT_00b4c684[i] = 0; }
-            if (DAT_00b4c670[i]) { FUN_005e5620(DAT_00b4c670[i]); DAT_00b4c670[i] = 0; }
+            if (DAT_00b4c670[i]) { operator delete(DAT_00b4c670[i]); DAT_00b4c670[i] = 0; }
         }
         if (DAT_00b4c7b4) { DAT_00b4c7b4->Release(); DAT_00b4c7b4 = 0; }
         for (Tex** p = DAT_00b4c628; (int)p < (int)(DAT_00b4c628 + 16); p++)

@@ -72,7 +72,8 @@ class cSC4DisasterInstanceFire_0057AF10;
 // the cISC4DisasterInstanceFire subobject (at +8 of cSC4DisasterInstanceFire_0057AF10)
 class cSC4DisasterInstanceFireIface_0057AF10 {
 public:
-    V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual bool Ignite_0057AF10(cISC4Occupant* occupant, int a, int seed, bool b); // 0x18
     int pad_0x4[3];
     cRZRandom_0057AF10 mRandom;                                  // 0x10
@@ -149,4 +150,3 @@ bool cSC4DisasterInstanceFireIface_0057AF10::IgniteCellRadius(unsigned int x, un
     return result;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

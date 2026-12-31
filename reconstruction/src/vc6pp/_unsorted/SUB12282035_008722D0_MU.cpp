@@ -20,4 +20,3 @@ MssHistory_008722D0 MssSrc_008722D0::GetHistory()
 	return history;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

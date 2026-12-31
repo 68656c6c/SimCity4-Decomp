@@ -11,8 +11,7 @@ char G_004E3500::F(int x, int y)
     {
         return c;
     }
-    O_004E3500* c_16 = DAT_00b43d14;
-    int r = c_16->V(x, y);
+    int r = DAT_00b43d14->V(x, y);
     b = y;
     a = x;
     if (r == 11)

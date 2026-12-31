@@ -22,4 +22,3 @@ void cSC4LotDeveloper_006C7860::CreateLotProps(cISC4Lot_006C7860* lot, cISC4LotC
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

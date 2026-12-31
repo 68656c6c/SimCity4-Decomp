@@ -1,7 +1,12 @@
-#define D4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
-struct Sv373a_0043F7A0 { D4(a) virtual void a4(); virtual void Reg(void *l, unsigned id); };
+struct Sv373a_0043F7A0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void Reg(void *l, unsigned id); };
 struct Sv373b_0043F7A0 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void Set(unsigned id, void *v); virtual void s4(); virtual void Reg(void *l, unsigned id); };
-struct Cf373_0043F7A0 { D4(a) D4(b) D4(c) D4(d) D4(e) virtual void z(); virtual char Query(); };
+struct Cf373_0043F7A0 {
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void z(); virtual char Query(); };
 struct Rs373_0043F7A0 { void *vt; char *p; char pad_0x08[12]; void *Mk(void *src); };
 extern Sv373a_0043F7A0 *DAT_00b43ccc;
 extern Sv373b_0043F7A0 *DAT_00b43cac;

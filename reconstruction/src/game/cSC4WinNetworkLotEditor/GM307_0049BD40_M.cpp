@@ -1,5 +1,5 @@
 struct E_0049BD40 { int a[13]; };
-void *__cdecl Al_0090CF54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct V_0049BD40 {
     E_0049BD40 *b, *e, *c;
     E_0049BD40 *Copy(unsigned n, E_0049BD40 *f, E_0049BD40 *l);
@@ -18,7 +18,7 @@ void V_0049BD40::Reserve(unsigned n)
             p = Copy(n, b, oe);
             Clear();
         } else {
-            p = n ? (E_0049BD40 *)Al_0090CF54(n * 0x34) : 0;
+            p = n ? (E_0049BD40 *)RZSTLAlloc(n * 0x34) : 0;
         }
         b = p;
         e = p + cnt;

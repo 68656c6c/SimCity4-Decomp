@@ -1,4 +1,3 @@
-//@@block 006F1360
 struct G229H_Node { G229H_Node* next; G229H_Node* prev; struct G229H_O* val; };
 struct G229H_Pos { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void GetPos(int* p); };
 struct G229H_O {
@@ -142,7 +141,7 @@ struct G229H_PM {
 extern G229H_Sim* DAT_00b43cec;
 extern G229H_PM* DAT_00b43d10;
 struct G229H_Dev {
-    char pad_0xad[0xa6c];
+    char unknown_0x00[0xa6c];
     G229H_Node* head;
     void Handle_006F1360(G229H_Occ* occ);
 };

@@ -38,7 +38,7 @@ struct G235H_00580A30 {
 extern G235G_00580A30 *DAT_00b43d1c;
 extern G235H_00580A30 *DAT_00b43cec;
 struct cSC4ViewInputControlTorch_00580A30 {
-    char pad_0xad[0x1c]; G235B_00580A30 *m1c; char pad_0x20[0x30 - 0x20];
+    char unknown_0x00[0x1c]; G235B_00580A30 *m1c; char pad_0x20[0x30 - 0x20];
     G235A_00580A30 *m30; int m34; char pad_0x38[0x3c - 0x38];
     int m3c, m40, m44; char pad_0x48[0x60 - 0x48];
     char on; char pad_0x61[0x68 - 0x61];

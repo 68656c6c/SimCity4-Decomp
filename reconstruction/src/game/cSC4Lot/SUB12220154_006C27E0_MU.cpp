@@ -291,4 +291,3 @@ void cSC4Lot_006C27E0::UpdateTrafficVolume()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

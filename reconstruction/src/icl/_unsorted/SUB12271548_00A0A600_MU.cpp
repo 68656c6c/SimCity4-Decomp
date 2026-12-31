@@ -170,4 +170,3 @@ int TGA_ReadRow_00A0A600_00A0A600(void *stream, unsigned char *dst, unsigned cha
 	return ok;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -15,11 +15,13 @@
 class cIViewInputControl_007E9460 : public cIGZUnknown
 {
 public:
-	SLOT_007E9460(0x0c) SLOT4_007E9460(0x1) SLOT_007E9460(0x20) SLOT_007E9460(0x24) SLOT_007E9460(0x28)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual bool vfn_0x2c();
-	SLOT4_007E9460(0x3) SLOT4_007E9460(0x4)
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual bool OnMouseMove(int32_t x, int32_t z, uint32_t flags);              // +0x50
-	SLOT_007E9460(0x54) SLOT_007E9460(0x58) SLOT_007E9460(0x5c) SLOT_007E9460(0x60)
+	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
 	virtual bool ShouldScroll();                                                 // +0x64, the name is a guess
 };
 
@@ -35,7 +37,9 @@ extern tGameSettings_007E9460 *gGameSettings_007E9460;                          
 class cEdgeScrollHost_007E9460                                                                // neutral name, the class is not known
 {
 public:
-	SLOT4_007E9460(0x0) SLOT4_007E9460(0x1) SLOT4_007E9460(0x2)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual bool vfn_0x30();
 };
 extern cEdgeScrollHost_007E9460 *gEdgeScrollHost_007E9460;                                                            // 0x00B43C9C
@@ -43,7 +47,12 @@ extern cEdgeScrollHost_007E9460 *gEdgeScrollHost_007E9460;                      
 class cISC4View3DWin_007E9460
 {
 public:
-	SLOT4_007E9460(0x0) SLOT4_007E9460(0x1) SLOT4_007E9460(0x2) SLOT4_007E9460(0x3) SLOT4_007E9460(0x4) SLOT4_007E9460(0x5)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual cIViewInputControl_007E9460 *GetCurrentViewInputControl_007E9460();                    // +0x60
 
 	uint32_t pad_0x04[2];
@@ -144,4 +153,3 @@ bool cSC4View3DWin_007E9460::GZOnMouseMove(int32_t x, int32_t z, uint32_t flags)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,12 +1,17 @@
-//@@block 005ED400
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Clk13 { V4 V4 V1 V1 virtual unsigned Hour(); V1 V1 virtual unsigned Minute(); };
+struct Clk13 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual unsigned Hour(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual unsigned Minute(); };
 extern Clk13* g_clk13;
-struct cSC4PropOccupant_005ED400 { V16 V4 V1 virtual void SetFlag(int, bool); char pad_0xad[0x5a]; char m5e, m5f; void SetTimeOfDayRange(float a, float b); };
+struct cSC4PropOccupant_005ED400 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual void SetFlag(int, bool); char unknown_0x04[0x5a]; char m5e, m5f; void SetTimeOfDayRange(float a, float b); };
 #pragma code_seg(".text$005ED400")
 void cSC4PropOccupant_005ED400::SetTimeOfDayRange(float a, float b)
 {

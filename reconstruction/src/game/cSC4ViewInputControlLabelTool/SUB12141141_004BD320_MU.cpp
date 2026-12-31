@@ -1,6 +1,5 @@
 #include "cS3DVector3.h"
 #define CC
-//@@block 004BD320
 #ifndef VP_
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -11,10 +10,20 @@
 #endif
 struct A3Terr_004BD320 { V64 V16 V4 V4 V4 V1 V1 V1 virtual void ToCell(float x, float z, int* cx, int* cz); };
 struct A3Lots_004BD320 { V16 V16 V1 V1 virtual bool IsRoad(int cx, int cz); };
-struct A3Occ_004BD320 { V4 V4 virtual bool IsType(int t); virtual bool HasFlag(int f); };
-struct A3OccMgr_004BD320 { V4 V4 virtual A3Occ_004BD320* Get(int cx, int cz, int t, int f); };
-struct A3Xf_004BD320 { V4 V4 V1 virtual void SetPos(cS3DVector3* p); };
-struct A3Decal_004BD320 { V1 V1 V1 virtual A3Xf_004BD320* GetXf(); V1 V1 virtual void SetScale(float s); V1 virtual void SetColor(cS3DVector3 c); virtual void SetOrient(int o); };
+struct A3Occ_004BD320 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual bool IsType(int t); virtual bool HasFlag(int f); };
+struct A3OccMgr_004BD320 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual A3Occ_004BD320* Get(int cx, int cz, int t, int f); };
+struct A3Xf_004BD320 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void SetPos(cS3DVector3* p); };
+struct A3Decal_004BD320 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual A3Xf_004BD320* GetXf(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void SetScale(float s); virtual void vfn_0x1c(); virtual void SetColor(cS3DVector3 c); virtual void SetOrient(int o); };
 extern A3Terr_004BD320* A3_g_b43cec_004BD320;
 extern A3Lots_004BD320* A3_g_b43cf4_004BD320;
 extern A3OccMgr_004BD320* A3_g_b43d54_004BD320;
@@ -49,4 +58,3 @@ void A3Tool_004BD320::UpdateTextDecal(cS3DVector3 pos, A3Decal_004BD320* decal)
     decal->SetOrient(o);
 }
 #pragma code_seg()
-// submitted: noratheexplora

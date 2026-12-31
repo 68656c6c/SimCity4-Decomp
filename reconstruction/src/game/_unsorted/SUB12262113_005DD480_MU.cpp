@@ -161,5 +161,3 @@ bool ReadRegionPictures_005DD480(cIGZPersistDBSegment *segment, cIGZBuffer **fir
 	return loaded;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6

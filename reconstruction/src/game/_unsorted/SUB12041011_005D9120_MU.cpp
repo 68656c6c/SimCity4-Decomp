@@ -1,8 +1,6 @@
 // 005D9120 GM_005D9120::GetGlyphTexture_005D9120 (font auto-ref local)
-//@@block 005D9120
-extern "C" void* FUN_005e55e0_005D9120(unsigned);
 extern "C" char PTR_FUN_00a80810_005D9120;
-extern "C" void FUN_0090cf63_005D9120(void*);
+void RZSTLFree(void *block);
 struct StdS_005D9120 { char*b,*e,*c; void* FUN_004089b0(void*,int,int,void*); };
 struct RZ_005D9120 { void* vt; StdS_005D9120 s; int ref; char* FUN_009d7e63(); };
 struct Key { char p[0x14]; int a14; void* FUN_00424380(Key*); };
@@ -35,7 +33,7 @@ char GM_005D9120::GetGlyphTexture(Key* k,GI_005D9120** out)
     if (!f)
         return 0;
     {
-        void* mem=FUN_005e55e0_005D9120(0x3c);
+        void* mem=operator new(0x3c);
         GI_005D9120* g= mem ? ((GI_005D9120*)mem)->FUN_005d8030() : 0;
         g->AddRef();
         RZ_005D9120 str;
@@ -61,7 +59,7 @@ char GM_005D9120::GetGlyphTexture(Key* k,GI_005D9120** out)
             str.vt=&PTR_FUN_00a80810_005D9120;
             if (str.s.b)
             {
-                FUN_0090cf63_005D9120(str.s.b);
+                RZSTLFree(str.s.b);
             }
             return 0;
         }
@@ -81,10 +79,9 @@ char GM_005D9120::GetGlyphTexture(Key* k,GI_005D9120** out)
         str.vt=&PTR_FUN_00a80810_005D9120;
         if (str.s.b)
         {
-            FUN_0090cf63_005D9120(str.s.b);
+            RZSTLFree(str.s.b);
         }
     }
     return 1;
 }
 #pragma code_seg()
-// submitted: wave27-a; model claude-opus-5-5

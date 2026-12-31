@@ -1,4 +1,3 @@
-//@@block 00555C70
 // cSC4TrailerVehicle_00555C70, slot 197 (+0x314): pulls the following cars behind the vehicle while it drives off the
 // roads. Each car's front hitch is put on the rear hitch of the car ahead, its rear hitch is steered after it.
 #include <math.h>
@@ -166,4 +165,3 @@ void cSC4TrailerVehicle_00555C70::TickFollowingCarsOffRoad(int driveState)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

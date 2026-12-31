@@ -1,4 +1,3 @@
-//@@block 00578D80
 char *__cdecl G68A_00578760_00578D80(char *a, char *b, char *c, char *t, int z);
 void __cdecl G68B_00578730_00578D80(char *a, char *b, char *t);
 struct G68V_00578D80_00578D80 {
@@ -14,7 +13,7 @@ struct G68V_00578D80_00578D80 {
 	void clear() { erase(beg, end); }
 };
 struct G68_00578D80_00578D80 {
-	char pad_0xad0[0x50]; int f50; char pad_0xad54[4]; int f58; int f5c; int f60; char pad_0xad64[4]; int f68; int f6c; int f70; char pad_0xad74[4]; int f78; int f7c; int f80; char pad_0xad84[4]; int f88; int f8c; int f90; char pad_0xad94[4]; int f98; int f9c; G68V_00578D80_00578D80 v;
+	char unknown_0x00[0x50]; int f50; char unknown_0x54[4]; int f58; int f5c; int f60; char unknown_0x64[4]; int f68; int f6c; int f70; char unknown_0x74[4]; int f78; int f7c; int f80; char unknown_0x84[4]; int f88; int f8c; int f90; char unknown_0x94[4]; int f98; int f9c; G68V_00578D80_00578D80 v;
 	void Reset();
 };
 #pragma code_seg(".text$00578D80")

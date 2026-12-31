@@ -1,4 +1,3 @@
-//@@block 0069AC70
 void __cdecl G1262Free_0069AC70(void*);
 void G1262Destroy_00459170(void*, void*, char*);
 inline void G1262Del_0069AC70(void *p) { if (p) G1262Free_0069AC70(p); }

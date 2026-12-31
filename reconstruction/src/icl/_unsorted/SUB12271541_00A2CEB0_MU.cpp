@@ -49,4 +49,3 @@ int TiledPixelOffset_00A2CEB0_00A2CEB0(int x, int y, int width, int bitsPerPixel
 	}
 	return 0;
 }
-// submitted: alfrothull; model claude-opus-5-6

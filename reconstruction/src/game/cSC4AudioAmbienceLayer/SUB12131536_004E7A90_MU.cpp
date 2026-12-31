@@ -1,14 +1,8 @@
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #define M(T,o) (*(T*)((char*)this+(o)))
 void* __cdecl op_new_004E7A90(unsigned n);
 void __cdecl op_del_004E7A90(void* p);
-struct Prop_004E7A90 { V1 virtual void AddRef(); virtual void Release(); };
+struct Prop_004E7A90 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 char __cdecl PStr_004E7A90(Prop_004E7A90* p, unsigned id, void* s);
 char __cdecl PVec_004E7A90(Prop_004E7A90* p, unsigned id, void* v);
 char __cdecl PU32_004E7A90(Prop_004E7A90* p, unsigned id, void* v);
@@ -19,13 +13,23 @@ struct EaseS_004E7A90 { void SetDelta(float a, float b); };
 typedef std::vector<Pt_004E7A90> PtVec_004E7A90;
 struct Curve_004E7A90 { void SetData(const PtVec_004E7A90& v); char Read(void* k, unsigned id); };
 struct Key12_004E7A90 { unsigned t, g, i; };
-struct ResI_004E7A90 { V1 V1 virtual void Release(); V4 virtual Prop_004E7A90* s7(); };
-struct ResMgr_004E7A90 { V1 V1 V1 virtual char s3(Key12_004E7A90*, unsigned, ResI_004E7A90**, int, int); };
+struct ResI_004E7A90 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Prop_004E7A90* s7(); };
+struct ResMgr_004E7A90 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char s3(Key12_004E7A90*, unsigned, ResI_004E7A90**, int, int); };
 extern ResMgr_004E7A90* g_b21950_004E7A90;
 extern char* g_b43cc4_004E7A90;
 struct RZS_004E7A90 { void* v; char* b; char* e; char* c; int f; void Sprintf(const char* f, ...); };
 extern void* vt_RZS_004E7A90;
-struct StrV_004E7A90 { V16 V4 V4 V1 V1 V1 virtual void Sprintf(const char* f, ...); };
+struct StrV_004E7A90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void Sprintf(const char* f, ...); };
 struct STmp_004E7A90 { void* a; char* b; char* e; char* c; STmp_004E7A90(const void* s); };
 struct StdS_004E7A90 { char* b; char* e; char* c; void assign(char* f, char* l, char* a); };
 extern const char k_empty_004E7A90[];
@@ -143,5 +147,3 @@ char Layer_004E7A90::ReadTuning(unsigned id)
     return 1;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora

@@ -34,4 +34,3 @@ cS3DVector2 FindDeepestCorner_005BA080(const Body2_005BA080 *body, const cS3DVec
 	return corner;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

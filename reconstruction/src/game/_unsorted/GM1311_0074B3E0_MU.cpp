@@ -1,4 +1,3 @@
-//@@block 0074B3E0
 void *__cdecl Alloc_0074B3E0_0074B3E0(unsigned);
 struct E_0074B3E0_0074B3E0 { int d[19]; void Cc_00749040(const E_0074B3E0_0074B3E0 *); };
 struct V_0074B3E0_0074B3E0 {

@@ -22,7 +22,7 @@ struct G129_S_005F5080 {
 };
 void __cdecl G129_Wr_005DA580(G129_S_005F5080* s, G129_V3_005F5080* v);
 struct G129_C_005F5080 {
-    char pad_0xad[0x88];
+    char unknown_0x00[0x88];
     char f88[0x44];
     int fcc, fd0, fd4;
     bool Base_005ECE90(G129_S_005F5080* s);

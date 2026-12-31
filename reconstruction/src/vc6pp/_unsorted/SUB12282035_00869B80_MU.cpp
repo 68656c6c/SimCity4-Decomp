@@ -106,4 +106,3 @@ int __cdecl FUN_00869b80_00869B80(int index)
     return index;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,4 +1,3 @@
-//@@block 0075FEE0
 // cSTEWaterRipple::PrepareRippleForDisplay (rewrite)
 // KEEP-WORSE: old draft returned before the second (reverse) alpha loop
 struct Rand75_0075FEE0 {
@@ -79,8 +78,7 @@ void WaterRipple75_0075FEE0::PrepareRippleForDisplay(Ripple75_0075FEE0 *r)
             }
             a = a0;
             int end = n - lim;
-            unsigned char c_109 = a1;
-            b = c_109;
+            b = a1;
             for (i = n - 1; i >= end;)
             {
                 r->b[i--].alpha = b;

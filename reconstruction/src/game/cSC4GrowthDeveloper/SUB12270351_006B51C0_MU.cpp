@@ -198,4 +198,3 @@ void cSC4GrowthDeveloper_006B51C0::UpdateLotCells(cISC4Lot *lot, int kind, bool 
 	cellTotal += total;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

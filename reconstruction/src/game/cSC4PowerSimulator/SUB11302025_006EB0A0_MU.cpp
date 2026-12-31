@@ -15,4 +15,3 @@ void cSC4PowerSimulator_006EB0A0::IsWired(int a, int b)
     FUN_00603dd0_006EB0A0(m2c8, m18->Get(), a, b);
 }
 #pragma code_seg()
-// submitted: wave4-c; model claude-opus-5-5

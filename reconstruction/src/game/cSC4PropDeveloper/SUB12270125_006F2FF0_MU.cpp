@@ -1,4 +1,3 @@
-//@@block 006F2FF0
 // cSC4PropDeveloper_006F2FF0::HandleRemoveOccupant: takes a removed prop out of the developer's lists (counterpart of 0x006F3B70).
 #include <algorithm>
 #include <hash_map>
@@ -134,4 +133,3 @@ void cSC4PropDeveloper_006F2FF0::HandleRemoveOccupant(cISC4Occupant *occupant)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

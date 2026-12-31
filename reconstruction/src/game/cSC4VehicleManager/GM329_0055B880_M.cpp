@@ -6,7 +6,7 @@ extern Obj0055B880_0055B880 *DAT_00b22970;
 extern Ev0055B880_0055B880 *DAT_00b43dd0;
 extern Cb0055B880_0055B880 *DAT_00b43ccc;
 struct cSC4VehicleManager_0055B880 {
-    char pad_0xad[0xc]; int f0c[10]; char b34; char pad_0x35[0xae0-0x35]; Sub0055B880_0055B880 *sub;
+    char unknown_0x00[0xc]; int f0c[10]; char b34; char pad_0x35[0xae0-0x35]; Sub0055B880_0055B880 *sub;
     void M552d00();
     bool Shutdown();
 };

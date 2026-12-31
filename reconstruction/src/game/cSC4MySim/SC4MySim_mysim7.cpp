@@ -83,7 +83,7 @@ struct SB
 	virtual void v44() = 0;
 };
 
-struct Rec3c { char pad_0xad[0x3c]; int m3c; void Fn434670(); };
+struct Rec3c { char unknown_0x00[0x3c]; int m3c; void Fn434670(); };
 
 // command tools created by the MySim (ChangeHouse, ChangeJob, Dispatch)
 struct M;

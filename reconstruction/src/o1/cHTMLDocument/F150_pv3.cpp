@@ -12,7 +12,7 @@
 class cHTMLDocument
 {
 public:
-	char pad_0xad0[0x28];
+	char unknown_0x00[0x28];
 	bool dirty;           // +0x28
 	char pad_0x29[0xe8 - 0x29];
 	int state;            // +0xE8

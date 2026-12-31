@@ -82,4 +82,3 @@ char G178_C_006196A0_006196A0::Exists(int idx, unsigned char a, unsigned char b)
     return (grid[idx][a] & (1 << b)) != 0;
 }
 #pragma code_seg()
-// submitted: wave12-b; model claude-opus-5-5

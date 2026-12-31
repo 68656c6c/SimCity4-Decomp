@@ -5,15 +5,15 @@ typedef unsigned int uint;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-void* __cdecl FUN_0090cf54_00485D60(uint);
-void __cdecl FUN_0090cf63_00485D60(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern char PTR_FUN_00a80810_00485D60;
 struct Str_00485D60 {
   void* vt; char* first; char* last; char* eos; int rc;
   void FUN_00578390();
   __forceinline void init() {
     first = 0; last = 0; eos = 0;
-    char* p = (char*)FUN_0090cf54_00485D60(8);
+    char* p = (char*)RZSTLAlloc(8);
     first = p; last = p; eos = p + 8;
     *p = 0;
     vt = &PTR_FUN_00a80810_00485D60; rc = 0;
@@ -21,7 +21,7 @@ struct Str_00485D60 {
   __forceinline void fini() {
     char* f = first;
     vt = &PTR_FUN_00a80810_00485D60;
-    if (f) FUN_0090cf63_00485D60(f);
+    if (f) RZSTLFree(f);
   }
 };
 void __cdecl FUN_0090f574_00485D60(Str_00485D60*, const char*, ...);
@@ -49,24 +49,33 @@ struct Win {
   V16 V4 V4 V4 V1 V1
   virtual char GetChild(uint, uint, ListW_00485D60**);
 };
-struct Mgr_00485D60 { V16 V4 V1 virtual void GetList(UVec_00485D60*); };
+struct Mgr_00485D60 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual void GetList(UVec_00485D60*); };
 struct Modal_00485D60 {
-  V4 V1 V1 virtual void End(Win*);
-  V1 V1 V1 virtual void Begin(Win*, int);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14();
+  virtual void End(Win*);
+  virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void Begin(Win*, int);
 };
 struct Editor_00485D60;
 struct Parent_00485D60 {
   V16 V16 V4 V1 virtual void Add(Editor_00485D60*);
   V1 V1 V1 virtual uint Run(Win*);
 };
-struct Found_00485D60 { char pad_0xad[0x20]; uint id; };
+struct Found_00485D60 { char unknown_0x00[0x20]; uint id; };
 Win* __cdecl ABI_005f9390_00485D60(Key*, void*, uint);
 extern void* DAT_00b43dc8_00485D60;
 extern Mgr_00485D60* DAT_00b43d68_00485D60;
 extern Modal_00485D60* DAT_00b43ce0_00485D60;
 struct Editor_00485D60 {
   V64 V16 V4 V4 V4 virtual void Refresh_00485D60();
-  Parent_00485D60* parent; char pad_0xad[0x124]; char dirty;
+  Parent_00485D60* parent; char unknown_0x08[0x124]; char dirty;
   void FUN_0047ff30_00485D60(uint, Str_00485D60*, Mgr_00485D60*);
   void FUN_00484530_00485D60(uint, int);
   void FUN_0047f0b0_00485D60();
@@ -130,7 +139,7 @@ char Editor_00485D60::FUN_00485d60(uint id, Found_00485D60* f)
         Refresh_00485D60();
       }
       list->Release();
-      if (v.first) FUN_0090cf63_00485D60(v.first);
+      if (v.first) RZSTLFree(v.first);
     }
     w->Close();
     w->Release();
@@ -138,5 +147,3 @@ char Editor_00485D60::FUN_00485d60(uint id, Found_00485D60* f)
   return result;
 }
 #pragma code_seg()
-// submitted: wave17-b; model claude-opus-5-5
-// fixes-bug: volatile best draft calls SetText(0,row) after row++

@@ -13,4 +13,3 @@ int lib_A1D5D0(int w, int h, int a, int b, int al)
 	return s;
 }
 #pragma code_seg()
-// submitted: m4-a; model opus

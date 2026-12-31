@@ -173,4 +173,3 @@ int cSC4TrafficNetworkMapSerializable_004B1CE0::Write(cIGZOStream& stream) const
     return !stream.GetError();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

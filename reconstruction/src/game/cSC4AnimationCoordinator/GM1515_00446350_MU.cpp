@@ -1,4 +1,3 @@
-//@@block 00446350
 #include <vector>
 void __cdecl RZSTLFree_00446350(void *);
 struct Ref446_00446350 { virtual void a0_00446350(); virtual void a1_00446350(); virtual void Release(); };

@@ -1,6 +1,5 @@
 #include "cRZTimer.h"
-//@@block 004F6140
-void *__cdecl FUN_0090cf54_004F6140(unsigned n);
+void *RZSTLAlloc(unsigned size);
 extern unsigned DAT_00b21ae8_004F6140;
 template <class T> struct W_prmw_004F6140 { T v; W_prmw_004F6140() {} W_prmw_004F6140(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004F6140 &operator=(T x) { v = x; return *this; } };
 struct CritSec6_004F6140 { CritSec6_004F6140(); char d[8]; };
@@ -9,7 +8,7 @@ struct ListN6_004F6140 { ListN6_004F6140 *next; ListN6_004F6140 *prev; void *dat
 struct List6_004F6140 {
     ListN6_004F6140 *node;
     List6_004F6140() : node(0) {
-        ListN6_004F6140 *n = (ListN6_004F6140 *)FUN_0090cf54_004F6140(12);
+        ListN6_004F6140 *n = (ListN6_004F6140 *)RZSTLAlloc(12);
         n->next = n;
         n->prev = n;
         node = n;
@@ -34,7 +33,7 @@ struct C6_004F6140 : IA6_004F6140, IB6_004F6140, IC6_004F6140 {
     List6_004F6140 m58;
     List6_004F6140 m5c;
     G6_004F6140 m60, m64, m68, m6c, m70, m74;
-    char pad_0xad78[8];
+    char unknown_0x78[8];
     struct K6_004F6140 { unsigned id; bool b; K6_004F6140() { b = false; id = 0x49e50ba1; } } m80;
     int m88_004F6140;
     int m8c_004F6140;

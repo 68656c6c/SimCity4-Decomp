@@ -131,4 +131,3 @@ bool cSC4Automaton_00545840::PushNeighbour(const cS3DVector3 &position, float el
 	return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

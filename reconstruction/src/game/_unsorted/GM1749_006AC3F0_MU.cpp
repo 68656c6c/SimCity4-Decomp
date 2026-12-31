@@ -1,4 +1,4 @@
-void __cdecl Del_0090CF63_006AC3F0(void *p);
+void RZSTLFree(void *block);
 struct Tag_006AC3F0_006AC3F0 { Tag_006AC3F0_006AC3F0() {} };
 struct V_006AC3F0_006AC3F0 {
     int a, b;
@@ -14,7 +14,7 @@ struct Nd_006AC3F0_006AC3F0 { int pad; V_006AC3F0_006AC3F0 v; };
 struct Tmp_006AC3F0_006AC3F0 {
     void *vt; void *mem; int rest[6];
     Nd_006AC3F0_006AC3F0 *Find_00603580(int a, int b, int c);
-    ~Tmp_006AC3F0_006AC3F0() { vt = (void *)0xa80810; if (mem) Del_0090CF63_006AC3F0(mem); }
+    ~Tmp_006AC3F0_006AC3F0() { vt = (void *)0xa80810; if (mem) RZSTLFree(mem); }
 };
 struct S_006AC3F0_006AC3F0 {
     char pad[0x18]; V_006AC3F0_006AC3F0 vec; char pad_0x20[0x28 - 0x20]; int f28; int f2c;

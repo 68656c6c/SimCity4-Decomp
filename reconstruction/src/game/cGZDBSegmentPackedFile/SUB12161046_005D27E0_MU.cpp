@@ -1,15 +1,10 @@
-//@@block 005D27E0
-typedef unsigned char undefined1;
-typedef unsigned int undefined4;
-undefined1 __fastcall FUN_005d27e0_005D27E0(undefined4 param_1, int _edx, undefined4 param_2, undefined4 *param_3, undefined4 param_4);
-int FUN_005e55e0_005D27E0(...);
+unsigned char __fastcall FUN_005d27e0_005D27E0(unsigned int self, int _edx, unsigned int param_2, unsigned int *param_3, unsigned int param_4);
 
-#define RV5D_005D27E0(n) virtual void a##n()
 struct I8_005D27E0_005D27E0 {
-    RV5D_005D27E0(0) = 0; RV5D_005D27E0(1) = 0; RV5D_005D27E0(2) = 0; RV5D_005D27E0(3) = 0; RV5D_005D27E0(4) = 0; RV5D_005D27E0(5) = 0; RV5D_005D27E0(6) = 0;
-    RV5D_005D27E0(7) = 0; RV5D_005D27E0(8) = 0; RV5D_005D27E0(9) = 0; RV5D_005D27E0(10) = 0; RV5D_005D27E0(11) = 0; RV5D_005D27E0(12) = 0; RV5D_005D27E0(13) = 0;
-    RV5D_005D27E0(14) = 0; RV5D_005D27E0(15) = 0; RV5D_005D27E0(16) = 0; RV5D_005D27E0(17) = 0; RV5D_005D27E0(18) = 0; RV5D_005D27E0(19) = 0; RV5D_005D27E0(20) = 0;
-    virtual char F(undefined4, undefined4, undefined4) = 0;
+    virtual void a0() = 0; virtual void a1() = 0; virtual void a2() = 0; virtual void a3() = 0; virtual void a4() = 0; virtual void a5() = 0; virtual void a6() = 0;
+    virtual void a7() = 0; virtual void a8() = 0; virtual void a9() = 0; virtual void a10() = 0; virtual void a11() = 0; virtual void a12() = 0; virtual void a13() = 0;
+    virtual void a14() = 0; virtual void a15() = 0; virtual void a16() = 0; virtual void a17() = 0; virtual void a18() = 0; virtual void a19() = 0; virtual void a20() = 0;
+    virtual char F(unsigned int, unsigned int, unsigned int) = 0;
 };
 struct cRZUnknown_005D27E0_005D27E0 {
     cRZUnknown_005D27E0_005D27E0();
@@ -18,21 +13,21 @@ struct cRZUnknown_005D27E0_005D27E0 {
 };
 struct Rec_005D27E0_005D27E0 : cRZUnknown_005D27E0_005D27E0, I8_005D27E0_005D27E0 {
     virtual char Q(unsigned, void*); virtual int AddRef(); virtual int Release();
-    RV5D_005D27E0(0); RV5D_005D27E0(1); RV5D_005D27E0(2); RV5D_005D27E0(3); RV5D_005D27E0(4); RV5D_005D27E0(5); RV5D_005D27E0(6);
-    RV5D_005D27E0(7); RV5D_005D27E0(8); RV5D_005D27E0(9); RV5D_005D27E0(10); RV5D_005D27E0(11); RV5D_005D27E0(12); RV5D_005D27E0(13);
-    RV5D_005D27E0(14); RV5D_005D27E0(15); RV5D_005D27E0(16); RV5D_005D27E0(17); RV5D_005D27E0(18); RV5D_005D27E0(19); RV5D_005D27E0(20);
-    virtual char F(undefined4, undefined4, undefined4);
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6();
+    virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13();
+    virtual void a14(); virtual void a15(); virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19(); virtual void a20();
+    virtual char F(unsigned int, unsigned int, unsigned int);
     bool c;
     int *vb_005D27E0, *ve, *vc_005D27E0;
     Rec_005D27E0_005D27E0() : c(1), vb_005D27E0(0), ve(0), vc_005D27E0(0) {}
-    static void *operator new(unsigned n) { return (void *)FUN_005e55e0_005D27E0(n); }
+    static void *operator new(unsigned n) { return (void *)::operator new(n); }
 };
 #pragma code_seg(".text$005D27E0")
-undefined1 __fastcall FUN_005d27e0_005D27E0(undefined4 param_1, int _edx, undefined4 param_2, undefined4 *param_3, undefined4 param_4)
+unsigned char __fastcall FUN_005d27e0_005D27E0(unsigned int self, int _edx, unsigned int param_2, unsigned int *param_3, unsigned int param_4)
 {
     // KEEP-WORSE
     char cVar1;
-    undefined1 uVar2;
+    unsigned char uVar2;
     Rec_005D27E0_005D27E0 *piVar3;
     *param_3 = 0;
     piVar3 = new Rec_005D27E0_005D27E0;
@@ -40,7 +35,7 @@ undefined1 __fastcall FUN_005d27e0_005D27E0(undefined4 param_1, int _edx, undefi
     {
         piVar3->AddRef();
     }
-    cVar1 = piVar3->F(param_1, param_2, param_4);
+    cVar1 = piVar3->F(self, param_2, param_4);
     if ('\0' != cVar1)
     {
         uVar2 = piVar3->Q(0x6999a8fb, param_3);
@@ -51,12 +46,3 @@ undefined1 __fastcall FUN_005d27e0_005D27E0(undefined4 param_1, int _edx, undefi
     return 0;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

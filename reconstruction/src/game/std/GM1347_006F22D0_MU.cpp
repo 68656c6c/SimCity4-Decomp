@@ -1,4 +1,3 @@
-//@@block 006F22D0
 #include <list>
 struct E_006F22D0_006F22D0 { int a, b, c, d; };
 #pragma code_seg(".text$006F22D0")

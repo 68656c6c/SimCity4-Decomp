@@ -1,8 +1,5 @@
-#define D1(p) virtual void p();
-#define D2(p) D1(p##a) D1(p##b)
-#define D4_0068B400(p) D2(p##a) D2(p##b)
 struct O388o_0068B400 { virtual void v0_0068B400(); virtual void AddRef(); virtual void Release(); virtual void v3(); virtual void v4(); virtual void Set(unsigned c); O388o_0068B400(); static void *operator new(unsigned n); char pad[0x28]; };
-struct Q388o_0068B400 { D4_0068B400(a) virtual void Post(O388o_0068B400 *o, int z); };
+struct Q388o_0068B400 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Post(O388o_0068B400 *o, int z); };
 struct I388o_0068B400 { char pad[0x20]; unsigned char type; };
 struct M388o_0068B400 { int pad; int f4; I388o_0068B400 *p8; };
 struct A388o_0068B400 {

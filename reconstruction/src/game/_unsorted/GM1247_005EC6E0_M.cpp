@@ -1,6 +1,5 @@
-//@@block 005EC6E0
-void __cdecl F6E0_0090cf63(void*);
-struct G6E0H { void* p; ~G6E0H() { if (p) F6E0_0090cf63(p); } };
+void RZSTLFree(void *block);
+struct G6E0H { void* p; ~G6E0H() { if (p) RZSTLFree(p); } };
 struct G6E0 {
     int pad04[4];
     G6E0H a;      // +0x14

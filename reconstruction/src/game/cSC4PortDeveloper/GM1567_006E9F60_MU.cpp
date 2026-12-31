@@ -1,21 +1,28 @@
-//@@block 006E9F60
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 template <class T> struct W_prmw_006E9F60 { T v; W_prmw_006E9F60() {} W_prmw_006E9F60(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_006E9F60 &operator=(T x) { v = x; return *this; } };
-struct R6e_006E9F60 { V1 V1 virtual void Release(); V1 V1 V1 virtual void Unreg(void*, unsigned); };
-struct X6e_006E9F60 { V1 virtual void AddRef(); };
-struct M6e_006E9F60 { V1 virtual void Lock(); virtual void Unlock(); V1 V1 V1 virtual X6e_006E9F60* Get(int, int, int); };
-struct Item6e_006E9F60 { virtual void Del(int); char pad_0xad[8]; char f0c; W_prmw_006E9F60<char> pad1; short f0e; short f10; char pad_0xad2[0xe]; X6e_006E9F60* f20; };
+struct R6e_006E9F60 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void Unreg(void*, unsigned); };
+struct X6e_006E9F60 { virtual void vfn_0x00(); virtual void AddRef(); };
+struct M6e_006E9F60 { virtual void vfn_0x00(); virtual void Lock(); virtual void Unlock();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual X6e_006E9F60* Get(int, int, int); };
+struct Item6e_006E9F60 { virtual void Del(int); char unknown_0x04[8]; char f0c; W_prmw_006E9F60<char> pad1; short f0e; short f10; char unknown_0x12[0xe]; X6e_006E9F60* f20; };
 struct Node6e_006E9F60 { Node6e_006E9F60* next; Node6e_006E9F60* prev; Item6e_006E9F60* val; };
-struct Reg6e_006E9F60 { V16 V4 virtual void Remove(void*); };
+struct Reg6e_006E9F60 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void Remove(void*); };
 struct Sim6e_006E9F60 { V16 V16 V16 V1 V1 virtual Reg6e_006E9F60* GetReg(); };
 extern M6e_006E9F60* DAT_00b43d08_006E9F60;
 extern Sim6e_006E9F60* DAT_00b43cec_006E9F60;
 void* FUN_009eeb70_006E9F60(void*, const void*, unsigned);
-void FUN_0090cf63_006E9F60(void*);
+void RZSTLFree(void *block);
 __forceinline Item6e_006E9F60** Copy6e_006E9F60(Item6e_006E9F60** first, Item6e_006E9F60** last, Item6e_006E9F60** dst)
 {
   if (last == first) return dst;
@@ -23,8 +30,8 @@ __forceinline Item6e_006E9F60** Copy6e_006E9F60(Item6e_006E9F60** first, Item6e_
   return (Item6e_006E9F60**)((char*)FUN_009eeb70_006E9F60(dst, first, n) + n);
 }
 struct Self6e_006E9F60 {
-  int pad0; char sub4[9]; char f0d; char pad_0xad0e[0xe];
-  R6e_006E9F60* f1c; R6e_006E9F60* f20; R6e_006E9F60* f24; R6e_006E9F60* f28; R6e_006E9F60* f2c; char pad_0xad30[0x14];
+  int pad0; char sub4[9]; char f0d; char unknown_0x0e[0xe];
+  R6e_006E9F60* f1c; R6e_006E9F60* f20; R6e_006E9F60* f24; R6e_006E9F60* f28; R6e_006E9F60* f2c; char unknown_0x30[0x14];
   Node6e_006E9F60* f44; Item6e_006E9F60** f48; Item6e_006E9F60** f4c;
   char Shutdown();
 };
@@ -74,10 +81,9 @@ char Self6e_006E9F60::Shutdown()
                                                         c_595 = m;
                                                         m = DAT_00b43d08_006E9F60;
                                                         {
-                                                            M6e_006E9F60* c_825 = m;
-                                                            c_825->Lock();
+                                                            m->Lock();
                                                             {
-                                                                c_77 = (c_825->Get(it->f0e, it->f10, 1));
+                                                                c_77 = (m->Get(it->f0e, it->f10, 1));
                                                                 c_397 = it->f20;
                                                                 *(&it->f20) = c_77;
                                                                 if (c_77 != 0)
@@ -85,7 +91,7 @@ char Self6e_006E9F60::Shutdown()
                                                                     c_77->AddRef();
                                                                 }
                                                             }
-                                                            c_825->Unlock();
+                                                            m->Unlock();
                                                         }
                                                     }
                                                     {
@@ -93,8 +99,7 @@ char Self6e_006E9F60::Shutdown()
                                                         *ps_f0c = 0;
                                                     }
                                                 }
-                                                Item6e_006E9F60* c_1074 = it;
-                                                c_1074->Del(1);
+                                                it->Del(1);
                                             }
                                         }
                                         {
@@ -103,7 +108,7 @@ char Self6e_006E9F60::Shutdown()
                                             {
                                                 Node6e_006E9F60 *d = q; q = (q->next);
                                                 {
-                                                    FUN_0090cf63_006E9F60(d);
+                                                    RZSTLFree(d);
                                                 }
                                             }
                                         }
@@ -161,10 +166,7 @@ char Self6e_006E9F60::Shutdown()
                                         f28 = 0;
                                     }
                                     Reg6e_006E9F60* c_1124 = r;
-                                    {
-                                        Sim6e_006E9F60* c_1180 = DAT_00b43cec_006E9F60;
-                                        r = c_1180->GetReg();
-                                    }
+                                    r = DAT_00b43cec_006E9F60->GetReg();
                                     c_361 = r;
                                     if (c_361)
                                     {
@@ -181,8 +183,3 @@ char Self6e_006E9F60::Shutdown()
     return 1;
 }
 #pragma code_seg()
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4PortDeveloper/GM1567_006E9F60_MU.cpp

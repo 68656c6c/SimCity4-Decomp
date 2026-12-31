@@ -1,7 +1,6 @@
-//@@block 00673CF0
 typedef unsigned int uint;
-extern "C" void* FUN_0090cf54_00673CF0(uint);
-extern "C" void FUN_0090cf63_00673CF0(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern "C" void FUN_00913dde_00673CF0(void*);
 template <class T> struct W_prmw_00673CF0 { T v; W_prmw_00673CF0() {} W_prmw_00673CF0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00673CF0 &operator=(T x) { v = x; return *this; } };
 struct SS_00673CF0 { char* b; char* e; char* c; void Range(char*, char*, char*); };
@@ -28,7 +27,7 @@ void processINI_00673CF0()
     s.s.b = 0;
     s.s.e = 0;
     s.s.c = 0;
-    char* p = (char*)FUN_0090cf54_00673CF0(8);
+    char* p = (char*)RZSTLAlloc(8);
     s.s.c = p + 8;
     s.s.b = p;
     s.s.e = p;
@@ -43,7 +42,7 @@ void processINI_00673CF0()
             d.s.b = 0;
             d.s.e = 0;
             d.s.c = 0;
-            char* q = (char*)FUN_0090cf54_00673CF0(8);
+            char* q = (char*)RZSTLAlloc(8);
             d.s.b = q;
             d.s.e = q;
             d.s.c = q + 8;
@@ -61,21 +60,20 @@ void processINI_00673CF0()
             f.s.Range(r->b, r->e, &al);
             f.vt = &PTR_FUN_00a80810_00673CF0;
             f.rc = 0;
-            Str_00673CF0* a_941 = &f;
-            ini.SetPath(a_941);
+            ini.SetPath(&f);
             f.vt = &PTR_FUN_00a80810_00673CF0;
             if (f.s.b)
             {
-                FUN_0090cf63_00673CF0(f.s.b);
+                RZSTLFree(f.s.b);
             }
             if (t.b)
             {
-                FUN_0090cf63_00673CF0(t.b);
+                RZSTLFree(t.b);
             }
             *(&d.vt) = &PTR_FUN_00a80810_00673CF0;
             if (d.s.b)
             {
-                FUN_0090cf63_00673CF0(d.s.b);
+                RZSTLFree(d.s.b);
             }
         }
         else
@@ -103,7 +101,6 @@ void processINI_00673CF0()
                     {
                         TN_00673CF0* it;
                         DAT_00b468f4_00673CF0.Find(&it, idp);
-                        it = it;
                         if (it == DAT_00b468f4_00673CF0.h)
                         {
                             ini.Enum(&s, FUN_00673a70_00673CF0, *idp);
@@ -155,7 +152,7 @@ void processINI_00673CF0()
     s.vt = &PTR_FUN_00a80810_00673CF0;
     if (s.s.b)
     {
-        FUN_0090cf63_00673CF0(s.s.b);
+        RZSTLFree(s.s.b);
     }
 }
 #pragma code_seg()

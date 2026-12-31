@@ -1,4 +1,3 @@
-//@@block 00752AF0
 struct TC { char p[0x22]; unsigned short f; };
 struct TA { char p[0x6c]; TC* cells; };
 extern int DAT_00b4c74c;

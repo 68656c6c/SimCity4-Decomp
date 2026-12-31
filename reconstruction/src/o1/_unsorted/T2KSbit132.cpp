@@ -11,7 +11,7 @@ struct InputStream {
 	void *nonRamID;                 // +8
 	unsigned char byteBuf;          // +0xC
 	unsigned char cache[512];       // +0xD
-	unsigned char pad_0xad20d[3];
+	unsigned char unknown_0x20d[3];
 	unsigned long cacheRemaining;   // +0x210
 	unsigned long cacheCount;       // +0x214
 	unsigned long cachePos;         // +0x218
@@ -68,12 +68,12 @@ struct BFont
 	int i0c;             // +0xc
 	int i10;             // +0x10
 	unsigned short w14, w16, w18;
-	char pad_0xad1a[6];
+	char unknown_0x1a[6];
 	unsigned short w20;  // +0x20
 	char pad_0x22[0x38 - 0x22];
 	int i38;             // +0x38
 	int i3c;             // +0x3c
-	char pad_0xad40[4];
+	char unknown_0x40[4];
 	int kind;            // +0x44
 	int count;           // +0x48
 	GlyphRec **list;     // +0x4c

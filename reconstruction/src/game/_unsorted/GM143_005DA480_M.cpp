@@ -5,7 +5,7 @@ struct G143W_005DA480 {
     virtual void PutInt(unsigned v);
     virtual void PutInt2(unsigned v);
 };
-struct G143D_005DA480 { unsigned char b; unsigned char pad_0xad[3]; unsigned a, c, d, e, f, g, h; };
+struct G143D_005DA480 { unsigned char b; unsigned char unknown_0x01[3]; unsigned a, c, d, e, f, g, h; };
 #pragma code_seg(".text$005DA480")
 G143W_005DA480 &__cdecl G143Out_005DA480(G143W_005DA480 &s, const G143D_005DA480 &v)
 {

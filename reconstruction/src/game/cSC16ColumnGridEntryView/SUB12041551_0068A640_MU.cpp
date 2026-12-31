@@ -24,7 +24,10 @@ struct View2_0068A640 {
     V4 V1 virtual float* d1bc();
 };
 struct Base2_0068A640 { V16 V16 V4 virtual void Find(unsigned, unsigned, Obj_0068A640**); };
-struct Sink_0068A640 { V4 V1 V1 virtual void Set(View2_0068A640*); };
+struct Sink_0068A640 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Set(View2_0068A640*); };
 struct GridView_0068A640 { void GetValue(Sink_0068A640*); };
 #pragma code_seg(".text$0068A640")
 void GridView_0068A640::GetValue(Sink_0068A640* out)
@@ -84,4 +87,3 @@ void GridView_0068A640::GetValue(Sink_0068A640* out)
     if (obj) obj->Release();
 }
 #pragma code_seg()
-// submitted: pilot2-e; model claude-opus-5-5

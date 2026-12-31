@@ -160,4 +160,3 @@ cGZFont_00899AAB::cGZFont_00899AAB()
 	face_00899AAB = new cGZFontFace_00899AAB;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

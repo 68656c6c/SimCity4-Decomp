@@ -253,6 +253,3 @@ int cIGZWin::DoHitTest(int x, int y, uint32_t flags, cLotObject **hitObject)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/GM1521_0047B310_MU.cpp
-// merge-vas: 00483DC0

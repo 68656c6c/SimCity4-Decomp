@@ -1,5 +1,4 @@
-//@@block 005FD080
-struct G231X_005FD080_005FD080 { char pad_0xad[0x18]; bool Q(unsigned id, void **out); };
+struct G231X_005FD080_005FD080 { char unknown_0x00[0x18]; bool Q(unsigned id, void **out); };
 struct G231Y_005FD080_005FD080 { bool Q(unsigned id, void **out); };
 struct G231B2_005FD080_005FD080 { virtual void v0_005FD080(); virtual void AddRef(); G231X_005FD080_005FD080 x;
   __forceinline bool QI(unsigned id, void **out) { switch (id) { case 1: case 0x452160ec: *out = this; AddRef(); return true; } return x.Q(id, out); } };

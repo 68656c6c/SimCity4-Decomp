@@ -38,4 +38,3 @@ void RList86F0_004A86F0::insert(iterator pos, const_iterator first, const_iterat
         RefList86F0_004A86F0::insert(pos, *first);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

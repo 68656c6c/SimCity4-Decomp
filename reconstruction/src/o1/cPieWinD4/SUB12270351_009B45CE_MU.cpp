@@ -192,4 +192,3 @@ void cGZLineGraph::DrawTicks(cIGZBuffer *buffer, int32_t axes)
 	buffer->Unlock(0x8004);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

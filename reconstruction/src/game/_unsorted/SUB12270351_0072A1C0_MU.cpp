@@ -33,4 +33,3 @@ cISC4Lot_0072A1C0* cSC4LotManager_0072A1C0::GetLot(const cS3DVector3& position)
     return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

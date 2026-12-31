@@ -85,6 +85,3 @@ bool __cdecl cSC4DispatchVehicleView::CollectCoveringWindow(cIGZWin *parent, uin
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4DispatchVehicleView/GM1326_0046C250_MU.cpp
-// merge-vas: 0046C3C0

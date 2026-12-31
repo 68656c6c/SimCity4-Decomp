@@ -1,4 +1,3 @@
-//@@block 0060EE50
 #include <hash_map>
 template <class T> struct W_prmw_0060EE50_0060EE50_0060EE50 { T v; W_prmw_0060EE50_0060EE50_0060EE50() {} W_prmw_0060EE50_0060EE50_0060EE50(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0060EE50_0060EE50_0060EE50 &operator=(T x) { v = x; return *this; } };
 struct __declspec(novtable) I0_0060EE50_0060EE50_0060EE50 { virtual void a0_0060EE50_0060EE50_0060EE50(); };

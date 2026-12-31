@@ -181,4 +181,3 @@ void cSC4ModelMaker_00492CC0::RebuildDynamicTexture(uint32_t index)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

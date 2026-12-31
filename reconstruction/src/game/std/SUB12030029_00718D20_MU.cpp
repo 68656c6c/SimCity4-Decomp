@@ -1,4 +1,3 @@
-//@@block 00718D20
 #include <hash_set>
 #include <vector>
 typedef unsigned int uint;
@@ -41,4 +40,3 @@ void Grid_00718D20::Collect(Rect_00718D20 *r, std::vector<int> *out)
         out->push_back(*it);
 }
 #pragma code_seg()
-// submitted: wave10-d; model claude-opus-5-5

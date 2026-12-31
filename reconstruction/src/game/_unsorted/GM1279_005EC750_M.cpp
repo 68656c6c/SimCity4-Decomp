@@ -1,4 +1,3 @@
-//@@block 005EC750
 struct G1279S14_005EC750 { int a, b, c; G1279S14_005EC750(const G1279S14_005EC750 &o); };
 struct G1279S2c_005EC750 { int a, b, c; G1279S2c_005EC750(const G1279S2c_005EC750 &o); };
 struct G1279X_005EC750 {

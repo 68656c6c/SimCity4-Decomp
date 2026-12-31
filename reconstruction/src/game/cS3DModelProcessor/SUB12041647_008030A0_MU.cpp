@@ -1,4 +1,3 @@
-//@@block 008030A0
 void __cdecl RZSTLFree_008030A0(void *);
 struct VA80_008030A0 { char p[0x2c]; short ref; unsigned Release(); };
 struct AR80_008030A0 {
@@ -41,4 +40,3 @@ Proc1174_008030A0::~Proc1174_008030A0()
     }
 }
 #pragma code_seg()
-// submitted: draft4-a; model claude-opus-5-5

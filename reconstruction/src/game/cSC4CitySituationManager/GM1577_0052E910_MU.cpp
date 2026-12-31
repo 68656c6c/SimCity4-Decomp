@@ -1,22 +1,36 @@
-//@@block 0052E910
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int uint;
-struct Rc_0052E910 { V1 virtual void AddRef(); virtual void Release(); };
+struct Rc_0052E910 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct Key { uint a; uint b; uint c; };
-struct Dlg_0052E910 { V1 V1 virtual void Release(); virtual Rc_0052E910* s3(); V1 V1 V1 virtual void s7(void*); };
+struct Dlg_0052E910 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual Rc_0052E910* s3();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void s7(void*); };
 struct Pause_0052E910 { void FUN_005f9320(int, int, int, int); void FUN_005f9360(); };
-struct AEMS_0052E910 { V4 V1 V1 virtual void s6(int); };
-struct PS_0052E910 { V4 V1 V1 virtual void* s6(); virtual uint s7(); };
-struct Sit_0052E910 { V4 V1 virtual PS_0052E910* s5(); };
-struct WM_0052E910 { V4 V1 V1 virtual void s6(Rc_0052E910*); V1 V1 V1 virtual void s10(Rc_0052E910*, int); };
+struct AEMS_0052E910 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void s6(int); };
+struct PS_0052E910 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void* s6(); virtual uint s7(); };
+struct Sit_0052E910 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual PS_0052E910* s5(); };
+struct WM_0052E910 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void s6(Rc_0052E910*); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void s10(Rc_0052E910*, int); };
 struct Main_0052E910 { V16 V16 V4 V1 virtual void s37(void*); V1 V1 V1 virtual void s41(Rc_0052E910*); };
-struct Obj_0052E910 { V1 V1 virtual void Release(); V1 V1 V1 V1 virtual void* s7(); };
-struct Res_0052E910 { V1 V1 V1 virtual char Get(Key*, uint, Obj_0052E910**, int, int); };
+struct Obj_0052E910 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void* s7(); };
+struct Res_0052E910 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Get(Key*, uint, Obj_0052E910**, int, int); };
 struct Snd_0052E910 { V16 V16 V16 V4 V4 virtual void s56(int); };
 extern WM_0052E910* DAT_00b43ce0_0052E910;
 extern Res_0052E910* DAT_00b43ca8_0052E910;

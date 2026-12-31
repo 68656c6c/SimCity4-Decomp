@@ -1,4 +1,3 @@
-//@@block 00580220
 struct g88PH { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual int Holder(); };
 bool __cdecl g88GetPropertyValue(int holder, unsigned id, bool &v);
 struct g88VICE {

@@ -144,4 +144,3 @@ int __stdcall lib_A0FAA0_00A0FAA0_00A0FAA0(GimexInstance_00A0FAA0 *instance, Gim
 	jpeg_destroy_A1BFD0_00A0FAA0_00A0FAA0(&cinfo);
 	return ok;
 }
-// submitted: alfrothull; model claude-opus-5-6

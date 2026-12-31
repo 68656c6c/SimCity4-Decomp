@@ -27,4 +27,3 @@ void StripToList8_00882690(int count, const uint8_t *in, uint16_t *out, uint32_t
 }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

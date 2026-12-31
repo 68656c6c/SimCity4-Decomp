@@ -1,14 +1,17 @@
-//@@block 006E96E0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Ent32_6E9_006E96E0 { char pad_0xad[0x10]; unsigned m10; char pad_0xad2[0xc]; };
-struct PP_6E9_006E96E0 { char pad_0xad[0xc]; unsigned count; char pad_0xad2[4]; Ent32_6E9_006E96E0* arr; };
+struct Ent32_6E9_006E96E0 { char unknown_0x00[0x10]; unsigned m10; char unknown_0x14[0xc]; };
+struct PP_6E9_006E96E0 { char unknown_0x00[0xc]; unsigned count; char unknown_0x10[4]; Ent32_6E9_006E96E0* arr; };
 struct Lot_6E9_006E96E0 { V16 V16 V1 virtual int s84(); };
 struct cPortLot_006E96E0;
-struct Arg_6E9_006E96E0 { V4 V4 V4 virtual unsigned s30(cPortLot_006E96E0*); };
+struct Arg_6E9_006E96E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual unsigned s30(cPortLot_006E96E0*); };
 struct cPortLot_006E96E0 {
     int m0; unsigned idx; PP_6E9_006E96E0* p;
     Lot_6E9_006E96E0* GetLot_006E96E0();

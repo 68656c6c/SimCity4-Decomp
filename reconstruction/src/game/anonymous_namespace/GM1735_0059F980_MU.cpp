@@ -1,7 +1,6 @@
-//@@block 0059F980
-void __cdecl Del59_0090cf63_0059F980(void *);
+void RZSTLFree(void *block);
 template <class T> struct W_prmw_0059F980 { T v; W_prmw_0059F980() {} W_prmw_0059F980(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0059F980 &operator=(T x) { v = x; return *this; } };
-struct S59_0059F980 { char *b, *e, *c; S59_0059F980(const S59_0059F980 &); ~S59_0059F980() { if (b) Del59_0090cf63_0059F980(b); } };
+struct S59_0059F980 { char *b, *e, *c; S59_0059F980(const S59_0059F980 &); ~S59_0059F980() { if (b) RZSTLFree(b); } };
 struct P59_0059F980 { S59_0059F980 first; int second; P59_0059F980(const S59_0059F980 &k) : first(k), second(0) {} };
 struct Nd59_0059F980 { W_prmw_0059F980<int> col; Nd59_0059F980 *p, *l, *r; S59_0059F980 k; int v; };
 struct It59_0059F980 { Nd59_0059F980 *n; It59_0059F980() {} It59_0059F980(Nd59_0059F980 *x) : n(x) {} It59_0059F980(const It59_0059F980 &o) : n(o.n) {} };

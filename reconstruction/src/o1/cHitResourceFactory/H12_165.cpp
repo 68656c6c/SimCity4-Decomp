@@ -138,7 +138,7 @@ public:
 	virtual uint32_t Release();
 	virtual bool Read(cIIn *a, cIDst *dst);
 	virtual bool Write(cIOut *a, cIEnum *b, uint32_t unused);
-	char pad_0xad[0x50];
+	char unknown_0x04[0x50];
 };
 // the primary interface of the property maps (Set at slot 3, a load at slot 12)
 struct cIMapX : public cIGZUnknown

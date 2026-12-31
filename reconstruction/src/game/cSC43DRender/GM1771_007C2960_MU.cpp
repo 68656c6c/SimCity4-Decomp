@@ -1,36 +1,26 @@
-//@@block 007C2960
-#undef VP_
-#undef VP
-#undef V1
-#undef V4
-#undef V16
-#undef V64
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Blt7C_007C2960 { V4 V1 V1 virtual void Blit(void *, int, int, int, int, int, int); };
+struct Blt7C_007C2960 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Blit(void *, int, int, int, int, int, int); };
 extern Blt7C_007C2960 *DAT_00b4e1f0_007C2960;
 extern void *DAT_00b4e1e4_007C2960;
 extern void *DAT_00b4e1e8_007C2960;
-struct R7C_007C2960 { char pad_u1[0x64]; unsigned char full; char pad_0x65[3]; int w, h; char pad_0x70[0x258 - 0x70]; int ox, oy; };
+struct R7C_007C2960 { char pad_u1[0x64]; unsigned char full; char pad_0x65[3]; int w, h; char pad_0x70[0x258 - 0x70]; int ox, oy; char FUN_007c2960_007C2960(int x, int y, int w, int h); };
 #pragma code_seg(".text$007C2960")
-char __fastcall FUN_007c2960_007C2960(R7C_007C2960 *s, int, int x, int y, int w, int h)
+char R7C_007C2960::FUN_007c2960_007C2960(int x, int y, int w, int h)
 {
     char ok = 0;
     int dx = x;
     int dy = y;
-    if (s->oy != 0 || s->ox != 0)
+    if (oy != 0 || ox != 0)
     {
-        x -= s->ox;
-        y -= s->oy;
+        x -= ox;
+        y -= oy;
         if (x < 0)
         {
             x = 0;
-            dx += s->ox;
-            w -= s->ox;
+            dx += ox;
+            w -= ox;
             if (w <= 0)
             {
                 return 1;
@@ -38,9 +28,9 @@ char __fastcall FUN_007c2960_007C2960(R7C_007C2960 *s, int, int x, int y, int w,
         }
         else
         {
-            if (x + w > s->w)
+            if (x + w > this->w)
             {
-                w = s->w - x;
+                w = this->w - x;
                 if (w <= 0)
                 {
                     return 1;
@@ -49,9 +39,9 @@ char __fastcall FUN_007c2960_007C2960(R7C_007C2960 *s, int, int x, int y, int w,
         }
         if (y < 0)
         {
-            dy += s->oy;
+            dy += oy;
             y = 0;
-            h -= s->oy;
+            h -= oy;
             if (h <= 0)
             {
                 return 1;
@@ -59,9 +49,9 @@ char __fastcall FUN_007c2960_007C2960(R7C_007C2960 *s, int, int x, int y, int w,
         }
         else
         {
-            if (y + h > s->h)
+            if (y + h > this->h)
             {
-                h = s->h - y;
+                h = this->h - y;
                 if (h <= 0)
                 {
                     return 1;
@@ -71,7 +61,7 @@ char __fastcall FUN_007c2960_007C2960(R7C_007C2960 *s, int, int x, int y, int w,
     }
     if (w > 0 && h > 0 && DAT_00b4e1f0_007C2960 && DAT_00b4e1e4_007C2960 && DAT_00b4e1e8_007C2960)
     {
-        if (!s->full && (w != s->w || h != s->h))
+        if (!full && (w != this->w || h != this->h))
             ok = 0;
         else
         {

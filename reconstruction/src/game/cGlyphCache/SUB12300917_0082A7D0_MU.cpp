@@ -151,4 +151,3 @@ bool cGlyphCache::DrawGlyphs(unsigned long font, int a1, cGlyphImage_0082A7D0 *g
     return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

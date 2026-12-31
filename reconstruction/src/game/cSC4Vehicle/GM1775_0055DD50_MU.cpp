@@ -1,16 +1,28 @@
-//@@block 0055DD50
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 #define F_0055DD50(T,o) (*(T*)((char*)this+(o)))
 struct M3D_0055DD50 { cS3DVector3 r0_0055DD50, r1_0055DD50, r2_0055DD50; M3D_0055DD50(float g) : r0_0055DD50(g, g, g), r1_0055DD50(g, g, g), r2_0055DD50(g, g, g) {} };
-struct Prm_0055DD50 { char a; char b; char pad_0xad[2]; M3D_0055DD50 m; cS3DVector3 pos; float w; Prm_0055DD50() : m(0), pos(0, 0, 0) {} };
-struct VB_0055DD50 { V4 V4 V1 V1 virtual void s10(Prm_0055DD50*); };
-struct Model_0055DD50 { virtual int s0(); V16 V1 virtual void s18(int, float); };
-struct Gl_0055DD50 { V16 V4 V4 V4 virtual void s28(int); V1 virtual void s30(int); };
+struct Prm_0055DD50 { char a; char b; char unknown_0x02[2]; M3D_0055DD50 m; cS3DVector3 pos; float w; Prm_0055DD50() : m(0), pos(0, 0, 0) {} };
+struct VB_0055DD50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void s10(Prm_0055DD50*); };
+struct Model_0055DD50 { virtual int s0();
+    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44();
+    virtual void s18(int, float); };
+struct Gl_0055DD50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void s28(int); virtual void vfn_0x74(); virtual void s30(int); };
 extern Gl_0055DD50* DAT_00b43dd0_0055DD50;
 extern float DAT_00b22978_0055DD50;
 char FUN_007fede0_0055DD50(void*, Model_0055DD50**);
@@ -49,10 +61,7 @@ void Veh_0055DD50::UpdateMotionBlur(int)
             p.w = 1.0f;
             p.b = 5;
             p.a = 2;
-            {
-                char* c_256 = ((char*)model + 4);
-                ((VB_0055DD50*)(c_256 + *(int*)(*(int*)c_256 + 4)))->s10((&p));
-            }
+            ((VB_0055DD50*)((((char*)model + 4)) + *(int*)(*(int*)(((char*)model + 4)) + 4)))->s10((&p));
         }
         {
             Gl_0055DD50* g = DAT_00b43dd0_0055DD50;

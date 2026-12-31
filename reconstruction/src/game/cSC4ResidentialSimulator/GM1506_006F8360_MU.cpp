@@ -1,4 +1,3 @@
-//@@block 006F8360
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -8,8 +7,21 @@ struct Val_6F83_006F8360 { int v; };
 struct Key_6F83_006F8360 { int k; int pad[6]; Val_6F83_006F8360 zero; Key_6F83_006F8360() { zero.v = 0; } };
 
 extern Val_6F83_006F8360 G_b0d440_006F8360;
-struct Src_6F83_006F8360 { V4 V1 V1 virtual int Id(); };
-struct Res_6F83_006F8360 { V4 V4 V1 V1 virtual Val_6F83_006F8360 *Value(); V16 V1 virtual bool IsDefault(int id, unsigned type); };
+struct Src_6F83_006F8360 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual int Id(); };
+struct Res_6F83_006F8360 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual Val_6F83_006F8360 *Value();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c();
+    virtual bool IsDefault(int id, unsigned type); };
 struct Db_6F83_006F8360 { V16 V4 V4 V4 virtual Res_6F83_006F8360 *Get(int key);
     V16 V4 V1 V1 virtual bool Find(int id, unsigned type, Key_6F83_006F8360 *key); };
 struct Own_6F83_006F8360

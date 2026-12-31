@@ -1,13 +1,6 @@
-//@@block 00554160
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 inline void* operator new(unsigned int, void* p) { return p; }
-void* FUN_0090cf54_00554160(unsigned);
-struct Obj4160_00554160 { V1 virtual void AddRef(); virtual void Release(); };
+void *RZSTLAlloc(unsigned size);
+struct Obj4160_00554160 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct Eff4160_00554160 { int a, b, c; int d[8]; Obj4160_00554160* m2c; char m30; int m34;
     __forceinline Eff4160_00554160() {
         a = 0; b = 0; c = 0;
@@ -20,7 +13,7 @@ struct EN4160_00554160 { EN4160_00554160* next; EN4160_00554160* prev; Eff4160_0
 struct EL4160_00554160 { EN4160_00554160* head;
     __forceinline void push_back(const Eff4160_00554160& v) {
         EN4160_00554160* pos = head;
-        EN4160_00554160* n = (EN4160_00554160*)FUN_0090cf54_00554160(0x40);
+        EN4160_00554160* n = (EN4160_00554160*)RZSTLAlloc(0x40);
         Eff4160_00554160* p = &n->data;
         if (p)
             new (p) Eff4160_00554160(v);
@@ -47,12 +40,11 @@ Eff4160_00554160* Mgr4160_00554160::CreateEffect(int p1, int p2, int p3, Obj4160
     Obj4160_00554160* old = e->m2c;
     if (p4 != old)
     {
-        Obj4160_00554160* c_79 = p4;
         if (p4 != 0)
         {
             p4->AddRef();
         }
-        e->m2c = c_79;
+        e->m2c = p4;
         if (old)
         {
             old->Release();

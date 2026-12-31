@@ -11,7 +11,7 @@ struct G235I_0069FC40_0069FC40 {
     virtual G235Grid_0069FC40_0069FC40 *Grid();
 };
 struct G235C_0069FC40_0069FC40 {
-    char pad_0xad0[0x5c]; G235I_0069FC40_0069FC40 *src; char pad_0x60[0x80 - 0x60];
+    char unknown_0x00[0x5c]; G235I_0069FC40_0069FC40 *src; char pad_0x60[0x80 - 0x60];
     int cy, cx; unsigned out; char pad_0x8c[0x16c - 0x8c]; float scale;
     void F();
 };

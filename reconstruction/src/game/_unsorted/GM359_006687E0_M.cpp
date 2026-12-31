@@ -1,5 +1,5 @@
 struct Node_006687E0 { int c; Node_006687E0 *parent, *left, *right; };
-void __cdecl Free_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct Tree30_006687E0 { Node_006687E0 *head; int count; int pad; void Erase_006679B0(Node_006687E0 *n);
     void Clear() { if (count != 0) { Erase_006679B0(head->parent); head->left = head; head->parent = 0; head->right = head; count = 0; } } };
 struct Tree40_006687E0 { Node_006687E0 *head; int count; int pad; void Erase_00667FC0(Node_006687E0 *n);
@@ -30,13 +30,13 @@ void S_006687E0::Dtor()
     s20.vp = (int)&VT_00aad9c4;
     v10 = (int)&VT_00aad9b4;
     t40.Clear();
-    if (t40.head) Free_0090CF63(t40.head);
+    if (t40.head) RZSTLFree(t40.head);
     l3c.D_00473EC0();
-    if (l3c.head) Free_0090CF63(l3c.head);
+    if (l3c.head) RZSTLFree(l3c.head);
     t30.Clear();
-    if (t30.head) Free_0090CF63(t30.head);
+    if (t30.head) RZSTLFree(t30.head);
     l2c.D_00473EC0();
-    if (l2c.head) Free_0090CF63(l2c.head);
+    if (l2c.head) RZSTLFree(l2c.head);
     s20.D_0090D964();
     Tail_0091DD53();
 }

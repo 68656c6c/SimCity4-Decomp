@@ -336,4 +336,3 @@ void __cdecl ReadIntersectionEntries(const cRZString &key, const cRZString &valu
 		rule->oneWayDirection = atoi(value.c_str());
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

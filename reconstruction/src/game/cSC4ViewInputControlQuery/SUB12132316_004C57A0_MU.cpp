@@ -5,11 +5,13 @@
 #define V4 V1 V1 V1 V1
 #define V8 V4 V4
 #define V16 V8 V8
-struct Proc5_004C57A0 { V1 virtual void AddRef(); virtual void Release(); };
+struct Proc5_004C57A0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 // member-function proc: vtable 00A90980, {vt, 0, owner}
 extern void* PTR_FUN_00a90980_004C57A0;
 struct QProc5_004C57A0 { void* vt; int m4; void* owner; __forceinline Proc5_004C57A0* Init(void* o) { vt = &PTR_FUN_00a90980_004C57A0; m4 = 0; owner = o; return (Proc5_004C57A0*)this; } };
-struct Hook5_004C57A0 { V2 virtual void Release(); V4 virtual void SetProc(Proc5_004C57A0*); };
+struct Hook5_004C57A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void SetProc(Proc5_004C57A0*); };
 struct W5_004C57A0 {
     virtual bool QI(unsigned, Hook5_004C57A0**);               // 0
     V1
@@ -40,20 +42,29 @@ struct WRef5_004C57A0 {
     __forceinline W5_004C57A0* operator->() const { return p; }
 };
 struct Box5_004C57A0 {
-    V1
+    virtual void vfn_0x00();
     virtual void AddRef();          // 1
     virtual void Release();         // 2
     virtual W5_004C57A0* Win();              // 3
-    V4 V2
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
     virtual void SetA(unsigned);    // 10 (+0x28)
     virtual void SetB(unsigned);    // 11 (+0x2c)
-    V4 V1
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
     virtual void SetRect(int*);     // 17 (+0x44)
     Box5_004C57A0* FUN_00799dd0();
 };
 struct Own5_004C57A0 { V2 V1 virtual W5_004C57A0* Win(); V16 V16 V2 V1 virtual char Flag(); };
-struct Disp5_004C57A0 { V4 V1 virtual void Add(void*, unsigned); };
-struct Timer5_004C57A0 { V8 V1 virtual void Set(void*, void*); };
+struct Disp5_004C57A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Add(void*, unsigned); };
+struct Timer5_004C57A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void Set(void*, void*); };
 char __cdecl FUN_005f9480_004C57A0(unsigned*, W5_004C57A0*, unsigned, unsigned, W5_004C57A0**);
 extern Disp5_004C57A0* DAT_00b43ccc_004C57A0;
 void FUN_004c4e70_004C57A0();
@@ -189,5 +200,3 @@ char Query5_004C57A0::Init()
     return 1;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora

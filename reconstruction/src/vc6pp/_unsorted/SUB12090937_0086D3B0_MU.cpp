@@ -1,7 +1,7 @@
 // flags: vc6pp
-struct Flt_0086D3B0 { char pad_0xad[0x18]; short kind; };
-struct Ent_0086D3B0 { char pad_0xad[0x18]; Flt_0086D3B0 *flt; char pad_0x1c[0xd4 - 0x1c]; char fd4[0x104 - 0xd4]; };
-struct V_0086D3B0 { char pad_0xad[0x1c]; unsigned short f1c; char pad_0x1e[0x80 - 0x1e]; };
+struct Flt_0086D3B0 { char unknown_0x00[0x18]; short kind; };
+struct Ent_0086D3B0 { char unknown_0x00[0x18]; Flt_0086D3B0 *flt; char pad_0x1c[0xd4 - 0x1c]; char fd4[0x104 - 0xd4]; };
+struct V_0086D3B0 { char unknown_0x00[0x1c]; unsigned short f1c; char pad_0x1e[0x80 - 0x1e]; };
 struct Obj_0086D3B0 { short f0; short id; };
 extern Ent_0086D3B0 *g_b50900_0086D3B0;
 extern V_0086D3B0 *g_b50ae4_0086D3B0;
@@ -34,4 +34,3 @@ void FUN_0086d3b0_0086D3B0(Obj_0086D3B0 *o, int val)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

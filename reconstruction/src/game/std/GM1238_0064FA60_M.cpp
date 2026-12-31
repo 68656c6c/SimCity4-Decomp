@@ -1,4 +1,3 @@
-//@@block 0064FA60
 #include <algorithm>
 struct SubX{int a,b,c; SubX& operator=(const SubX&);};
 struct SX0064FA60{int a,b,c,d,e; char f,g; SubX s; struct T3{int x,y,z;} t;};

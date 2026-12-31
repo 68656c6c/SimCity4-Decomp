@@ -3,7 +3,7 @@ struct G186P_006E3BC0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual 
 struct G186C_006E3BC0 { float Out_005f4250(float); };
 extern G186C_006E3BC0* DAT_00b49bac;
 struct G186S_006E3BC0 {
-    char pad_0xad[8];
+    char unknown_0x00[8];
     int GetRequestedShare(G186R_006E3BC0* r);
 };
 #pragma code_seg(".text$006E3BC0")

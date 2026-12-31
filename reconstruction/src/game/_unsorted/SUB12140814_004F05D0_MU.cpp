@@ -1,5 +1,4 @@
 // 004F05D0 C4f_004F05D0::Handle: pos is a float vector built by a 3-float ctor straight from the global float (gives the mov ecx,eax; mov edx,eax copies)
-//@@block 004F05D0
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,11 +6,28 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct Unk_004F05D0 { virtual char QI(unsigned, void *); virtual int AddRef(); virtual int Release(); };
-struct Win : Unk_004F05D0 { V4 V1 virtual void SetPos(cS3DVector3 *p); };
-struct Msg_004F05D0 : Unk_004F05D0 { V1 virtual unsigned Type(); };
-struct W : Unk_004F05D0 { V16 V4 V4 V4 V1 virtual Unk_004F05D0 *f80(); };
-struct B8_004F05D0 { V1 V1 V1 virtual char Accept(Win *w); };
-struct M20_004F05D0 { V4 V4 V4 V1 virtual void f34(unsigned id, Win *w, cS3DVector3 *pos, int z); virtual void f38(unsigned id, Win *w); };
+struct Win : Unk_004F05D0 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void SetPos(cS3DVector3 *p); };
+struct Msg_004F05D0 : Unk_004F05D0 { virtual void vfn_0x0c(); virtual unsigned Type(); };
+struct W : Unk_004F05D0 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual void vfn_0x7c();
+    virtual Unk_004F05D0 *f80(); };
+struct B8_004F05D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Accept(Win *w); };
+struct M20_004F05D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void f34(unsigned id, Win *w, cS3DVector3 *pos, int z); virtual void f38(unsigned id, Win *w); };
 struct G0c_004F05D0 { V16 V16 V4 V4 V4 virtual void fb0(void *fn, void *ctx, int a, int b, B8_004F05D0 *x); };
 extern G0c_004F05D0 *DAT_00b43d0c_004F05D0; extern float DAT_00b21a1c_004F05D0;
 void FUN_004f04d0_004F05D0();
@@ -79,4 +95,3 @@ bool C4f_004F05D0::Handle(Msg_004F05D0 *m)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

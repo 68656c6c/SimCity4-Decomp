@@ -98,4 +98,3 @@ bool cGZWinGrid_009AA477::AddCellToSelection(int32_t col, int32_t row, bool sele
 	return changed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

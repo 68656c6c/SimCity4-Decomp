@@ -130,4 +130,3 @@ bool RZDrawBltStretch_008D9020(cIGZBuffer *target, cIGZBuffer *image, const cRZR
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

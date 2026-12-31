@@ -1,8 +1,6 @@
-typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined4; typedef unsigned long long undefined8; typedef unsigned long long ulonglong; typedef long long longlong;
+typedef unsigned int uint;
 typedef unsigned int uint32_t; typedef int int32_t;
-typedef int code(...); typedef double float10;
+typedef int code(...);
 void  FUN_0084ab70(uint *arg1, int arg2, int arg3, int arg4);
 void  FUN_0084ac40(uint *arg1, int arg2, int arg3, int arg4);
 void  FUN_0084b030(uint *arg1, int arg2, int arg3, int arg4);

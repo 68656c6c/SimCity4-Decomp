@@ -145,4 +145,3 @@ bool cSC4WinText_007BE7A0::GZPaint()
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

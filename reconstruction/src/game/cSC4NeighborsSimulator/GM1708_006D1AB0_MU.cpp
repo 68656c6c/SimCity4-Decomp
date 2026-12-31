@@ -1,4 +1,3 @@
-//@@block 006D1AB0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -27,8 +26,11 @@ struct List6D1_006D1AB0 {
     It erase(It pos);
 };
 struct TList_006D1AB0 { Node_006D1AB0* head; void clear(); };
-struct IA { V1 V1 V1 virtual void* fc(unsigned n); virtual void f10(void* p); };
-struct Fw_006D1AB0 { V4 V1 virtual void f14(unsigned a, unsigned b, void* out); };
+struct IA { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void* fc(unsigned n); virtual void f10(void* p); };
+struct Fw_006D1AB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f14(unsigned a, unsigned b, void* out); };
 struct GS_006D1AB0 { V16 V16 V4 virtual C* f90(); };
 Fw_006D1AB0* GetFw_006D1AB0();
 extern GS_006D1AB0* g_gs_006D1AB0;
@@ -54,7 +56,11 @@ __forceinline IA* A2_006D1AB0() {
     return g_a2_006D1AB0;
 }
 struct X {
-    V16 virtual void f40(void* l);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void f40(void* l);
     void Run(List6D1_006D1AB0* list, char a2);
 };
 #pragma code_seg(".text$006D1AB0")

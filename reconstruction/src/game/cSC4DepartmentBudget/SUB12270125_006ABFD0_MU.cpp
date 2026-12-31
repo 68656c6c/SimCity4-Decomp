@@ -1,4 +1,3 @@
-//@@block 006ABFD0
 // cSC4DepartmentBudget_006ABFD0: changes the full (100 percent) cost of one locally funded budget item.
 // Class from the vtable slots and member offsets (submissions/improved/006AB340.cpp, integrated 006ABB50 and 006AB0C0).
 #include <math.h>
@@ -21,14 +20,14 @@ struct BudgetItem
 	SC4Percentage funding;                              // +0x1c
 };
 
-#define V_006ABFD0(n) virtual void vfn_##n();
-#define V4_006ABFD0(n) V_006ABFD0(n##0) V_006ABFD0(n##4) V_006ABFD0(n##8) V_006ABFD0(n##c)
 class cSC4LineItem_006ABFD0
 {
 public:
-	V4_006ABFD0(0x0) V4_006ABFD0(0x1) V_006ABFD0(0x20) V_006ABFD0(0x24) V_006ABFD0(0x28)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual __int64 GetCurrentExpenses();               // +0x2c
-	V_006ABFD0(0x30)
+	virtual void vfn_0x30();
 	virtual void AddToFullExpenses(__int64 change);       // +0x34
 	void SetCurrentExpenses(__int64 expenses) { currentExpenses = expenses < 0 ? 0 : expenses; }
 	char pad_0x08[0x38];                                // the vptr is padded to 8 bytes before this
@@ -49,11 +48,13 @@ inline int GetFundedCents_006ABFD0(__int64 cost, const SC4Percentage &funding)
 class cSC4DepartmentBudget_006ABFD0
 {
 public:
-	V4_006ABFD0(0x0) V4_006ABFD0(0x1) V_006ABFD0(0x20) V_006ABFD0(0x24)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual const SC4Percentage &GetFundingPercentage_006ABFD0(); // +0x28
-	V_006ABFD0(0x2c)
+	virtual void vfn_0x2c();
 	virtual const SC4Percentage &GetMaxAllowedFundingPercentage_006ABFD0(); // +0x30
-	V_006ABFD0(0x34)
+	virtual void vfn_0x34();
 	virtual __int64 GetIdealMonthlyFunding_006ABFD0();                  // +0x38
 	char pad_0x04[0x4c - 0x04];
 	LineItemMap_006ABFD0 lineItems;                              // +0x4c
@@ -90,4 +91,3 @@ void cSC4DepartmentBudget_006ABFD0::SetLocalFullFunding(cISCPropertyHolder *obje
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

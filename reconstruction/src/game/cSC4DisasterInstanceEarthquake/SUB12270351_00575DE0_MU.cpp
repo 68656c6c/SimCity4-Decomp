@@ -2,8 +2,6 @@
 #include <vector>
 #include "cISTETerrain.h"
 #include "cSC4ResponseCurve.h"
-#define SLOT_00575DE0(n) virtual void vfn_##n();
-#define SLOT4_00575DE0(n) SLOT_00575DE0(n##0) SLOT_00575DE0(n##4) SLOT_00575DE0(n##8) SLOT_00575DE0(n##c)
 extern cSC4ResponseCurve DAT_00b22b20_00575DE0;
 extern cSC4ResponseCurve DAT_00b22b30_00575DE0;
 // x and z on the ground, zero from the start. With the class of cS3DVector2.h, which has a copy constructor of its own, 00575DE0 is 4 bytes longer.
@@ -58,7 +56,8 @@ private:
 class cISTEEffect_00575DE0
 {
 public:
-	SLOT4_00575DE0(0x0) SLOT4_00575DE0(0x1)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void SetTransform(const cS3DTransform_00575DE0 &transform);        // +0x20
 };
 #undef SLOT4
@@ -227,4 +226,3 @@ bool cSC4DisasterInstanceEarthquake_00575DE0::DoDeformation(int elapsed)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

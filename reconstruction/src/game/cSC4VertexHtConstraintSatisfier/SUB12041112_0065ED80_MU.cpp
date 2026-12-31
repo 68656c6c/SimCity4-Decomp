@@ -7,11 +7,10 @@ typedef std::hash_map<int, Ent65_0065ED80> EntMap65_0065ED80;
 struct Mgr65_0065ED80 {
     char pad_u1[0x10]; int f10; char pad_0x14[0x14];
     EntMap65_0065ED80 ents;
-    char pad_0xad[0x50 - 0x28 - sizeof(EntMap65_0065ED80)];
+    char unknown_0x3c[0x50 - 0x28 - sizeof(EntMap65_0065ED80)];
     std::vector<std::pair<int, float> > pending;
     char Next(int *id, float *val, char *changed);
 };
-//@@block 0065ED80
 #pragma code_seg(".text$0065ED80")
 char Mgr65_0065ED80::Next(int *id, float *val, char *changed)
 {
@@ -82,4 +81,3 @@ char Mgr65_0065ED80::Next(int *id, float *val, char *changed)
     return 1;
 }
 #pragma code_seg()
-// submitted: wave29-a; model claude-opus-5-5

@@ -3,11 +3,11 @@ extern "C" char FUN_005fd480_0074F4A0(void *h, unsigned id, unsigned *o);
 extern "C" char FUN_005fd4f0_0074F4A0(void *h, unsigned id, float *o);
 extern "C" char FUN_005fd390_0074F4A0(void *h, unsigned id, char *o);
 extern "C" char FUN_005fd3c0_0074F4A0(void *h, unsigned id, char *o);
-extern "C" void FUN_0090cf63_0074F4A0(void *p);
+void RZSTLFree(void *block);
 struct FV7_0074F4A0 {
     float *b, *e, *c;
     FV7_0074F4A0() : b(0), e(0), c(0) {}
-    ~FV7_0074F4A0() { if (b) FUN_0090cf63_0074F4A0(b); }
+    ~FV7_0074F4A0() { if (b) RZSTLFree(b); }
 };
 extern "C" char FUN_005ffcc0_0074F4A0(void *h, unsigned id, FV7_0074F4A0 *o);
 struct Eff7_0074F4A0 { int a, b; };
@@ -104,6 +104,3 @@ bool FUN_0074f4a0_0074F4A0(void *h, Br7_0074F4A0 *o)
     }
     return cnt > 0;
 }
-
-
-// submitted: wave11-a; model claude-opus-5-5

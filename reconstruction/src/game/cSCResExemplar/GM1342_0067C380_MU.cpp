@@ -3,17 +3,24 @@
 #include "cISCResExemplar.h"
 #include "cISCResExemplarCohort.h"
 #include "cGZPersistResourceKey.h"
-//@@block 0067C380
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct I67_0067C380 { V1 V1 virtual void Release(); V1 V1 virtual void S14(int); V4 V1 virtual void S2c(int); V4 virtual void S40(int); V16 V1 V1 V1 virtual void S90(int); };
-struct C67_0067C380 { V1 V1 V1 virtual bool GetClassObject(unsigned, unsigned, I67_0067C380**); };
-struct Q67_0067C380 { V4 virtual void Post(I67_0067C380*, int); };
-struct M67_0067C380 { V4 V1 virtual bool Get(unsigned, unsigned, Q67_0067C380**); };
+struct I67_0067C380 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void S14(int);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28();
+    virtual void S2c(int);
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void S40(int);
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
+    virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
+    virtual void S90(int); };
+struct C67_0067C380 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool GetClassObject(unsigned, unsigned, I67_0067C380**); };
+struct Q67_0067C380 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Post(I67_0067C380*, int); };
+struct M67_0067C380 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool Get(unsigned, unsigned, Q67_0067C380**); };
 struct SP67_0067C380 { Q67_0067C380* p; void Dtor(); };
 C67_0067C380* FUN_0090ddf1_0067C380();
 M67_0067C380* FUN_008793ec_0067C380();
@@ -36,10 +43,13 @@ static __declspec(noinline) void FUN_0067c380_0067C380(int a, cGZPersistResource
     }
 }
 #pragma code_seg()
-struct O67_0067C380 { V1 virtual void AddRef(); virtual void Release(); };
+struct O67_0067C380 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct W67_0067C380 {
-    V4 V4 V1 V1 V1 virtual void Fill(cGZPersistResourceKey*); V1 V1 V1 virtual void Changed(int);
-    char pad_0xad4[0x2c];
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Fill(cGZPersistResourceKey*); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void Changed(int);
+    char unknown_0x04[0x2c];
     O67_0067C380* m30;
     void SetParent(O67_0067C380* o, bool notify);
 };
@@ -63,11 +73,13 @@ void W67_0067C380::SetParent(O67_0067C380* o, bool notify)
 }
 #pragma code_seg()
 
-//@@block 0067C510
 #pragma code_seg()
 struct W67_0067C510 {
-    V4 V4 V1 V1 V1 virtual void Fill(cGZPersistResourceKey*); V1 V1 V1 virtual void Changed(int);
-    char pad_0xad4[0x2c];
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Fill(cGZPersistResourceKey*); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void Changed(int);
+    char unknown_0x04[0x2c];
     O67_0067C380* m30;
     void SetCohort(O67_0067C380* o, bool notify);
 };
@@ -94,20 +106,8 @@ void W67_0067C510::SetCohort(O67_0067C380* o, bool notify)
 #include <vector>
 #include <algorithm>
 #pragma code_seg()
-struct W67_0067C380_0067DA00 {
-    V4 V4 V1 V1 V1 virtual void Fill(cGZPersistResourceKey*); V1 V1 V1 virtual void Changed(int);
-    char pad4[0x2c];
-    O67_0067C380* m30;
-    void Set(O67_0067C380* o, bool notify);
-};
 #pragma code_seg()
 #pragma code_seg()
-struct W67_0067C510_0067DA00 {
-    V4 V4 V1 V1 V1 virtual void Fill(cGZPersistResourceKey*); V1 V1 V1 virtual void Changed(int);
-    char pad4[0x2c];
-    O67_0067C380* m30;
-    void SetCohort(O67_0067C380* o, bool notify);
-};
 #pragma code_seg()
 struct Prop5_0067DA00 { virtual void v0(); virtual void AddRef(); virtual void Release(); virtual unsigned GetID(); };
 struct Ref5_0067DA00 {
@@ -117,7 +117,11 @@ struct Ref5_0067DA00 {
 };
 struct Pair5_0067DA00 { unsigned id; Ref5_0067DA00 ref; };
 struct Less5_0067DA00 { Less5_0067DA00() {} bool operator()(const Pair5_0067DA00 &a, const Pair5_0067DA00 &b) const { return a.id < b.id; } };
-struct Prim5_0067DA00 { V4 V4 V1 V1 V1 virtual void Fill(cGZPersistResourceKey *); char pad[0x18]; };
+struct Prim5_0067DA00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Fill(cGZPersistResourceKey *); char pad[0x18]; };
 struct Holder5_0067DA00 {
     virtual void AddProperty(Prop5_0067DA00 *p, bool notify);
     char pad[0x14];
@@ -196,11 +200,6 @@ void Outer5b_0067DA00::AddProperty(Prop5_0067DA00 *p, bool notify)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// merge-into: src/game/cSCResExemplar/GM1342_0067C380_MU.cpp
-// merge-vas: 0067DA00 0067DCE0
-
-//@@block 0067C380
 #pragma code_seg()
 #include "cRZAutoRefCount.h"
 // smart pointer whose assignment is not inlined
@@ -315,10 +314,6 @@ bool cSCResExemplar_0067C6C0::RemoveProperty(uint32_t id, bool notify)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-vas: 0067C6C0 0067C8C0
-
-//@@block 0067C380
 #pragma code_seg()
 // smart pointer with a copy constructor and an assignment that tests for itself
 class cPropertyRef_0067C7B0
@@ -439,4 +434,3 @@ void cSCResExemplar_0067C7B0::RemoveAllProperties(bool notify)
 	}
 }
 #pragma code_seg()
-// merge-vas: 0067C7B0 0067C9B0

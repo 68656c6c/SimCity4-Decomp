@@ -1,4 +1,3 @@
-//@@block 0051FF70
 void __cdecl Free_51FF70_0051FF70(void *);
 struct R_51FF70_0051FF70 { virtual void v0_0051FF70(); virtual void v1_0051FF70(); virtual void Release(); };
 struct AP_51FF70_0051FF70 { R_51FF70_0051FF70 *p; __forceinline ~AP_51FF70_0051FF70() { if (p) p->Release(); } };

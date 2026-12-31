@@ -32,5 +32,3 @@ void __cdecl DeallocateBytes181(void *p, unsigned n)
 
 #pragma optimize("", on)
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1eh/std/F181_alloc.cpp

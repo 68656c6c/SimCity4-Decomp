@@ -1,12 +1,13 @@
-//@@block 0048C6D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct IAllocSvc_0048C6D0 { V1 V1 V1 virtual void* fC(unsigned n); virtual void f10(void* p); };
-struct IFramework_0048C6D0 { V4 V1 virtual bool f14(unsigned a, unsigned b, void** out); };
+struct IAllocSvc_0048C6D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void* fC(unsigned n); virtual void f10(void* p); };
+struct IFramework_0048C6D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool f14(unsigned a, unsigned b, void** out); };
 IFramework_0048C6D0* RZGetFramework();
 struct SvcTmp_0048C6D0 { void* p; __forceinline SvcTmp_0048C6D0() : p(0) {} ~SvcTmp_0048C6D0(); };
 extern IAllocSvc_0048C6D0* g_alloc_b207e4_0048C6D0;
@@ -27,7 +28,7 @@ struct OccList5_0048C6D0 {
     void clear();
     __forceinline ~OccList5_0048C6D0() { clear(); LNode_0048C6D0* h = head; GetAlloc_0048C6D0()->f10(h); }
 };
-void __cdecl FUN_0090cf63_0048C6D0(void*);
+void RZSTLFree(void *block);
 struct PairRet5_0048C6D0 { void* it; void* ht; bool ok; PairRet5_0048C6D0(); };
 struct HashSet5_0048C6D0 {
     char hf[4]; unsigned* b; unsigned* e; unsigned* c; unsigned num;
@@ -37,10 +38,10 @@ struct HashSet5_0048C6D0 {
     void resize(unsigned n);
     PairRet5_0048C6D0 insert_unique_noresize(const unsigned& v);
     __forceinline PairRet5_0048C6D0 insert(const unsigned& v) { resize(num + 1); return insert_unique_noresize(v); }
-    __forceinline ~HashSet5_0048C6D0() { clear(); if (b) FUN_0090cf63_0048C6D0(b); }
+    __forceinline ~HashSet5_0048C6D0() { clear(); if (b) RZSTLFree(b); }
 };
-struct IOcc5_0048C6D0 { V1 V1 virtual void Release(); V1 V1 V1 virtual void* f18(); };
-struct R5_0048C6D0 { char pad_0xad[0xc]; int a; int b; void Set(int x, int y) { a = x; b = y; } };
+struct IOcc5_0048C6D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void* f18(); };
+struct R5_0048C6D0 { char unknown_0x00[0xc]; int a; int b; void Set(int x, int y) { a = x; b = y; } };
 struct IOM5_0048C6D0 { V16 V16 V4 V1 V1 virtual void f98(OccList5_0048C6D0* l, int x, int y, R5_0048C6D0* r, int n); };
 struct cSC4MissingPluginPacksDialog_0048C6D0 {
     virtual void v0_0048C6D0(); virtual void AddRef(); virtual void Release();
@@ -57,7 +58,7 @@ bool GetPropertyValue_0048C6D0(void* holder, unsigned id, unsigned* out);
 bool SC4GetPopupModalDialogsEnabled_0048C6D0();
 extern R5_0048C6D0* g_view_b43dd8_0048C6D0;
 extern IOM5_0048C6D0* g_om_b43d0c_0048C6D0;
-struct cSC4PluginCheck5_0048C6D0 { char pad_0xad[0x10]; R5_0048C6D0* m10; bool Check(); };
+struct cSC4PluginCheck5_0048C6D0 { char unknown_0x00[0x10]; R5_0048C6D0* m10; bool Check(); };
 #pragma code_seg(".text$0048C6D0")
 bool cSC4PluginCheck5_0048C6D0::Check()
 {
@@ -76,8 +77,7 @@ bool cSC4PluginCheck5_0048C6D0::Check()
         return false;
     }
     OccList5_0048C6D0 list;
-    int a_106 = -1;
-    om->f98(&list, 0, 0, m10, a_106);
+    om->f98(&list, 0, 0, m10, -1);
     LNode_0048C6D0* c_27 = list.head;
     for (LNode_0048C6D0* n = c_27->next; n != c_27; n = n->next)
     {

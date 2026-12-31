@@ -3,7 +3,7 @@ struct G128V_00755E80 { virtual void p0(); virtual void p1(); virtual void p2();
 extern unsigned char DAT_00b4c741;
 extern int DAT_00b4c744;
 extern int DAT_00b4c748;
-struct G128T_00755E80 { char pad_0xad[0x14]; G128V_00755E80 *v; void SetDisplayGridFlag(unsigned char f); };
+struct G128T_00755E80 { char unknown_0x00[0x14]; G128V_00755E80 *v; void SetDisplayGridFlag(unsigned char f); };
 #pragma code_seg(".text$00755E80")
 void G128T_00755E80::SetDisplayGridFlag(unsigned char f)
 {

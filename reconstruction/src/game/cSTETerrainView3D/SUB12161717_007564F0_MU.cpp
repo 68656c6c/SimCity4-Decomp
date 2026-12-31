@@ -41,4 +41,3 @@ void __stdcall UpdateLevelCellLighting_007564F0(int row, int start, int end)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora

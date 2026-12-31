@@ -1,16 +1,14 @@
-//@@block 0051D510
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-void* __cdecl RZNew_90cf54_0051D510(unsigned n);
-void __cdecl RZFree_90cf63_0051D510(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct StrBase_0051D510 {
     char* b; char* e; char* c;
-    __forceinline StrBase_0051D510() { b = 0; e = 0; c = 0; char* p = (char*)RZNew_90cf54_0051D510(8); c = p + 8; b = p; e = p; *p = 0; }
-    __forceinline ~StrBase_0051D510() { if (b) RZFree_90cf63_0051D510(b); }
+    __forceinline StrBase_0051D510() { b = 0; e = 0; c = 0; char* p = (char*)RZSTLAlloc(8); c = p + 8; b = p; e = p; *p = 0; }
+    __forceinline ~StrBase_0051D510() { if (b) RZSTLFree(b); }
 };
 struct cRZString : StrBase_0051D510 {
     int x;
@@ -18,7 +16,7 @@ struct cRZString : StrBase_0051D510 {
     virtual ~cRZString() {}
 };
 struct cRZVariant { char d[0x10]; cRZVariant(unsigned long v); /* 0x0091673D, the uint32 overload */ ~cRZVariant(); };
-struct IUnkS_0051D510 { V1 virtual void AddRef(); virtual void Release(); };
+struct IUnkS_0051D510 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct AutoRefS_0051D510 {
     IUnkS_0051D510* p;
     __forceinline AutoRefS_0051D510() : p(0) {}
@@ -27,10 +25,26 @@ struct AutoRefS_0051D510 {
 };
 struct IArgObj_0051D510 { V16 V16 V16 V4 V1 V1 V1 virtual void GetString(cRZString* s); };
 struct IArgObj2_0051D510 { V16 V16 V16 V4 V4 V4 virtual void GetCtl(unsigned iid, IUnkS_0051D510** out); };
-struct IArgs_0051D510 { V4 V1 virtual void* GetArg(int i); };
-struct IResult_0051D510 { V4 V1 V1 V1 virtual void Set(int i, const cRZVariant& v); };
-struct IScriptCtx_0051D510 { V4 V4 virtual unsigned f20(unsigned a); V4 V4 V1 virtual void* f48(unsigned a); };
-struct IAutomataMgr_0051D510 { V4 V1 virtual unsigned Attach(IUnkS_0051D510* ctl, cRZString* s, int x); };
+struct IArgs_0051D510 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void* GetArg(int i); };
+struct IResult_0051D510 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Set(int i, const cRZVariant& v); };
+struct IScriptCtx_0051D510 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual unsigned f20(unsigned a);
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44();
+    virtual void* f48(unsigned a); };
+struct IAutomataMgr_0051D510 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual unsigned Attach(IUnkS_0051D510* ctl, cRZString* s, int x); };
 struct ISC4AutomataSys_0051D510 { V16 V16 V4 V4 V4 V1 V1 V1 virtual IAutomataMgr_0051D510* fbc(); };
 extern ISC4AutomataSys_0051D510* g_auto_b43cec_0051D510;
 #pragma code_seg(".text$0051D510")
@@ -54,4 +68,3 @@ bool __cdecl sAttachController_0051D510(unsigned a1, IArgs_0051D510* args, IResu
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

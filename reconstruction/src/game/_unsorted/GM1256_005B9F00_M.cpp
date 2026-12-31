@@ -1,4 +1,3 @@
-//@@block 005B9F00
 #include <list>
 struct gm1256_W_5B9F00
 {

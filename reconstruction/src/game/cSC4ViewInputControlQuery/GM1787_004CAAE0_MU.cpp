@@ -1,4 +1,3 @@
-//@@block 004CAAE0
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -8,7 +7,10 @@
 #define V64 V16 V16 V16 V16
 struct Unk_004CAAE0 { virtual char QI(unsigned iid, void *out); virtual int AddRef(); virtual int Release(); };
 struct OccQ_004CAAE0 : Unk_004CAAE0 { V16 V1 V1 V1 virtual char f58(int); V4 V4 V4 V1 V1 V1 virtual unsigned f98(int); };
-struct Ob2c_004CAAE0 : Unk_004CAAE0 { V4 V1 virtual void GetPos(cS3DVector3 *); };
+struct Ob2c_004CAAE0 : Unk_004CAAE0 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3 *); };
 struct World { V64 V16 V4 virtual void f150(); V4 V4 V1 V1 virtual char f17c(float, float, int *, int *); };
 extern World *DAT_00b43cec_004CAAE0;
 struct QCtl_004CAAE0 {

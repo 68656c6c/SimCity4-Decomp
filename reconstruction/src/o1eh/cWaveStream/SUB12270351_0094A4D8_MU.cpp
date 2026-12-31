@@ -196,4 +196,3 @@ cWaveStream_0094A4D8::cWaveStream_0094A4D8() : refCount(0), decoder_0094A4D8(0),
     format.bitsPerSample = 16;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

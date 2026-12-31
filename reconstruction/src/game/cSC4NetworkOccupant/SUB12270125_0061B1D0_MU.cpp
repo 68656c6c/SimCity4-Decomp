@@ -28,11 +28,12 @@ struct cS3DTransform_0061B1D0
 };
 void TransformBox_0061B1D0(const cS3DTransform_0061B1D0 *transform, cS3DBox3 *box); // 0x7F8170
 
-#define SLOT4_0061B1D0(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 class cSC4NetworkOccupantBase_0061B1D0
 {
 public:
-	SLOT4_0061B1D0(0) SLOT4_0061B1D0(1) virtual void vfn_0x20_0061B1D0(); virtual void vfn_0x24_0061B1D0();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20_0061B1D0(); virtual void vfn_0x24_0061B1D0();
 	virtual void GetExtents_0061B1D0(cS3DVector3 *min, cS3DVector3 *max); // +0x28
 	char pad_0x04[0x58];                                         // TODO(layout): the other bases and members
 };
@@ -66,4 +67,3 @@ void cSC4NetworkOccupant_0061B1D0::GetBoundingBox(cS3DBox3 *box)
 	TransformBox_0061B1D0(&toLocal_0061B1D0, box);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 00640FA0
 #include <vector>
 #include <set>
 #include <string>

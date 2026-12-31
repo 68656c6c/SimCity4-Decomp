@@ -1,5 +1,5 @@
 struct G193Nd_00747A30 { int color; G193Nd_00747A30 *parent; G193Nd_00747A30 *left; G193Nd_00747A30 *right; };
-struct G193Fn_00747A30 { char pad_0xad[0x14]; int f14; char pad_0x18[0x74 - 0x18]; int f74; };
+struct G193Fn_00747A30 { char unknown_0x00[0x14]; int f14; char pad_0x18[0x74 - 0x18]; int f74; };
 struct G193R_00747A30 {
 	virtual void q0(); virtual void AddRef(); virtual void Release();
 	virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();

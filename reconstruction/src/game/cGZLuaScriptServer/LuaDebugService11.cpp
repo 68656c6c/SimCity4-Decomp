@@ -1,23 +1,29 @@
 #include "cIGZFramework.h"
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"
 
-struct cIFw2 : Fill<10> { virtual void s10(void *) = 0; };
+struct cIFw2 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0;
+    virtual void s10(void *) = 0; };
 struct cNodeK { int p0, p1; cNodeK *left; cNodeK *right; int key; };
-struct cP38b : Fill<4> { virtual void s4() = 0; };
-struct cP38 : Fill<3> { virtual cP38b *s3() = 0; };
-struct cP34 : Fill<5> { virtual void s5() = 0; };
+struct cP38b {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void s4() = 0; };
+struct cP38 { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual cP38b *s3() = 0; };
+struct cP34 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
+    virtual void s5() = 0; };
 struct cIRel { virtual bool qi(uint32_t, void **); virtual uint32_t AddRef(); virtual uint32_t Release(); };
 
-struct Obj12 : Fill<8>
-{
+struct Obj12 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
 	virtual void s8(int key) = 0;
 	bool Shutdown();
 	Obj12 *Body8B0320();

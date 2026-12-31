@@ -1,4 +1,3 @@
-//@@block 007E7270
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,26 +6,60 @@
 #define V64 V16 V16 V16 V16
 struct Pair { int a, b; };
 struct Inner_007E7270 { V16 V16 V16 V4 V1 V1 virtual void S54(void*); V4 V4 V4 V1 V1 V1 virtual void S70(); V4 V4 V4 V1 V1 V1 virtual void S86(void*); };
-struct Box_007E7270 { V1 virtual void AddRef(); virtual void Rel(); virtual Inner_007E7270* Get(); virtual void S4(int); V4 V1 virtual void S10(unsigned); virtual void S11(unsigned); V4 V1 V1 V1 virtual void S19(int); Box_007E7270* FUN_00799dd0(); };
-struct Menu_007E7270 { V1 virtual void AddRef(); virtual void Rel(); virtual Inner_007E7270* Get(); V4 V1 V1 virtual void S10(int); V1 virtual void S12(int, int, int); virtual Pair* S13(Pair*, unsigned); virtual unsigned S14(); V1 virtual void S16(int); V4 V1 virtual void S22(Box_007E7270*); };
-struct Tool_007E7270 { V4 V1 virtual int S5(int, int); V4 V4 V4 V1 V1 virtual int S20(); };
+struct Box_007E7270 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Rel(); virtual Inner_007E7270* Get(); virtual void S4(int);
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24();
+    virtual void S10(unsigned); virtual void S11(unsigned);
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void S19(int); Box_007E7270* FUN_00799dd0(); };
+struct Menu_007E7270 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Rel(); virtual Inner_007E7270* Get();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void S10(int);
+    virtual void vfn_0x2c();
+    virtual void S12(int, int, int); virtual Pair* S13(Pair*, unsigned); virtual unsigned S14();
+    virtual void vfn_0x3c();
+    virtual void S16(int);
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54();
+    virtual void S22(Box_007E7270*); };
+struct Tool_007E7270 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int S5(int, int);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual int S20(); };
 struct Ctl_007E7270 { V16 V16 V4 V4 V1 virtual int S41(); virtual int S42(); virtual int S43(); virtual int S44(); };
 struct Par_007E7270 { V16 V16 V1 V1 virtual Ctl_007E7270* S34(int); V4 V4 virtual int S43(); virtual int S44(); };
 struct F1_007E7270 { V4 V4 V4 V1 V1 virtual void S14(void*); V4 V4 virtual void S23(); V16 V16 V4 V4 V4 V1 virtual void S69(); V16 virtual void S86(void*); };
-struct W1_007E7270 { V4 V4 V4 V1 V1 virtual void S14(void*); };
+struct W1_007E7270 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void S14(void*); };
 struct Frame_007E7270 {
-    V1 virtual void AddRef(); V1 virtual void* Get();
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual void* Get();
     virtual void S4(int, int, int, int, int, int, int, int);
     virtual void S5(int, int, int, int, int, int);
     virtual void S6(void*);
     F1_007E7270 f1;
     Frame_007E7270* FUN_0079aff0();
 };
-struct Tut_007E7270 { V4 V4 virtual char S8(); V4 V1 V1 virtual void S15(Menu_007E7270*); };
+struct Tut_007E7270 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual char S8();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void S15(Menu_007E7270*); };
 struct Gm_007E7270 { V64 V16 V1 V1 virtual Tut_007E7270* S82(); };
 struct SLBuf_007E7270 { int a; int b; int rest[10]; void FUN_00602b00(void*, int, int); void FUN_00602be0(); };
 struct Key { unsigned a; unsigned b; int c; };
-extern "C" void* FUN_005e55e0_007E7270(int);
 extern "C" Gm_007E7270* DAT_00b43cec_007E7270;
 struct View3D_007E7270 {
     V16 V4 V4 V1 V1 V1 virtual void S27(int); V16 V4 V4 V4 V1 V1 V1 virtual void S59_007E7270();
@@ -47,7 +80,7 @@ struct View3D_007E7270 {
 #pragma code_seg(".text$007E7270")
 void View3D_007E7270::InvokeSecondaryMenu(int id, Par_007E7270* par, int child, Menu_007E7270* menu, int rsc, int* cfg)
 {
-    void* mem = FUN_005e55e0_007E7270(0x1b4);
+    void* mem = operator new(0x1b4);
     Box_007E7270* box = mem ? ((Box_007E7270*)mem)->FUN_00799dd0() : 0;
     W1_007E7270* base;
     unsigned n;
@@ -112,7 +145,7 @@ void View3D_007E7270::InvokeSecondaryMenu(int id, Par_007E7270* par, int child, 
     key.c = rsc;
     buf.FUN_00602b00(&key, 1, 0);
     data = buf.b;
-    mem = FUN_005e55e0_007E7270(0x150);
+    mem = operator new(0x150);
     fr = mem ? ((Frame_007E7270*)mem)->FUN_0079aff0() : 0;
     fr->AddRef();
     w1.S14(fr->Get());
@@ -145,4 +178,3 @@ void View3D_007E7270::InvokeSecondaryMenu(int id, Par_007E7270* par, int child, 
     buf.FUN_00602be0();
 }
 #pragma code_seg()
-// submitted: wave14-b; model claude-opus-5-5

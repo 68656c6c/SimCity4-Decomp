@@ -1,19 +1,14 @@
-//@@block 007F06B0
 #include <map>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-struct Item_007F06B0 { V1 V1 virtual void s2(); };
-struct CV_007F06B0 { V1 virtual void s1(); V1 V1 virtual void s4(Item_007F06B0*); CV_007F06B0* FUN_0079b500(); };
+struct Item_007F06B0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void s2(); };
+struct CV_007F06B0 { virtual void vfn_0x00(); virtual void s1(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void s4(Item_007F06B0*); CV_007F06B0* FUN_0079b500(); };
 typedef std::map<unsigned, Item_007F06B0*> RMap7F0_007F06B0;
 struct View_007F06B0 { void FUN_007eff40_007F06B0(int a, int b, int c, RMap7F0_007F06B0* m); CV_007F06B0* FUN_007f06b0(int a, int b, int c, int d, int e); };
-void* FUN_005e55e0_007F06B0(unsigned n);
 void CreateCatalogItemList_0078EF30_007F06B0(RMap7F0_007F06B0*, CV_007F06B0*, unsigned, unsigned, int, int);
 #pragma code_seg(".text$007F06B0")
 CV_007F06B0* View_007F06B0::FUN_007f06b0(int a, int b, int c, int d, int e)
 {
     RMap7F0_007F06B0 m;
-    void* mem = FUN_005e55e0_007F06B0(0x140);
+    void* mem = operator new(0x140);
     CV_007F06B0* v = mem ? ((CV_007F06B0*)mem)->FUN_0079b500() : 0;
     v->s1();
     if (d)

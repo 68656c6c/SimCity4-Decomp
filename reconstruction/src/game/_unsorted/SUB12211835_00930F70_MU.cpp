@@ -394,5 +394,3 @@ bool cGDISurface_00827380::DrawLine(int32_t x1, int32_t y1, int32_t x2, int32_t 
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5
-// submitted: alfrothull; model claude-opus-5-6

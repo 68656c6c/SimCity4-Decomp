@@ -128,4 +128,3 @@ void MpegDecoder_00A69C99::HuffmanDecode(int ch, int gr, int *is, int part2Start
         is[pos] = 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

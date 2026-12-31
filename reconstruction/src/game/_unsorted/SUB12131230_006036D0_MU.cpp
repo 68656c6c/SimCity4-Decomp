@@ -1,9 +1,4 @@
 #include "cIGZWin.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct cSLWinLocationSaver_006036D0 {
     virtual int QueryInterface();
     virtual int AddRef();
@@ -23,4 +18,3 @@ bool cSLWinLocationSaver_006036D0::GetWindowRestoreLocation(cIGZWin* win, long& 
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

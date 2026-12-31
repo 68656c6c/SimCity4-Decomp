@@ -43,4 +43,3 @@ bool C_00882A00_00882A00::QueryInterface(uint32_t iid, void **outPtr)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

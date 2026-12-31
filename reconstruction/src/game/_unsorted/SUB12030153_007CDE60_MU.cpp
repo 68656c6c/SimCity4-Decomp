@@ -1,5 +1,4 @@
 // NM 007CDE60 Cam_007CDE60::SetView: 544 B orig, ours 546; fixed draft bug (prev.b/tgt.b stores were after return). Remaining: orig re-reads cur.a after storing it, and compares against zero via esi (same zero-register pattern as 007CD540).
-//@@block 007CDE60
 extern "C" double __cdecl pow(double, double);
 #pragma intrinsic(pow)
 struct IMsg_007CDE60 {
@@ -99,4 +98,3 @@ char Cam_007CDE60::SetView(int a, int b)
     return 0;
 }
 #pragma code_seg()
-// submitted: wave13-d; model claude-opus-5-5

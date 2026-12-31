@@ -7,4 +7,3 @@ C431_00431320::C431_00431320() : m0_00431320(0), m1c_00431320(true), m1d_0043132
     m8 = (float)(r.b << 4);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

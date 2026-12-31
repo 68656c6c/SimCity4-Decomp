@@ -107,10 +107,6 @@ void cSpanList::ScanEdges(const cEdgeVertex *verts, int32_t count)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/std/Gfx930.cpp
-// merge-vas: 00932450
-
 // Small graphics helpers (all names inferred): the constructor of the bit masks of a pixel
 // format code, and a rectangle outline drawn as four lines through a
 // line-drawing interface (slot 28 of the target's vtable).
@@ -178,13 +174,15 @@ struct cRectI_00930BE0
 {
 	int32_t left, top, right, bottom;
 };
-#define SLOTS8(n) virtual void Unused##n##0(); virtual void Unused##n##1(); virtual void Unused##n##2(); virtual void Unused##n##3(); virtual void Unused##n##4(); virtual void Unused##n##5(); virtual void Unused##n##6(); virtual void Unused##n##7();
 class cILineTarget_00930BE0
 {
 public:
-	SLOTS8(a)
-	SLOTS8(b)
-	SLOTS8(c)
+	virtual void Unuseda0(); virtual void Unuseda1(); virtual void Unuseda2(); virtual void Unuseda3();
+	virtual void Unuseda4(); virtual void Unuseda5(); virtual void Unuseda6(); virtual void Unuseda7();
+	virtual void Unusedb0(); virtual void Unusedb1(); virtual void Unusedb2(); virtual void Unusedb3();
+	virtual void Unusedb4(); virtual void Unusedb5(); virtual void Unusedb6(); virtual void Unusedb7();
+	virtual void Unusedc0(); virtual void Unusedc1(); virtual void Unusedc2(); virtual void Unusedc3();
+	virtual void Unusedc4(); virtual void Unusedc5(); virtual void Unusedc6(); virtual void Unusedc7();
 	virtual void Unused24();
 	virtual void Unused25();
 	virtual void Unused26();

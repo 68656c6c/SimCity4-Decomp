@@ -1,4 +1,3 @@
-//@@block 00445CC0
 // near miss for cSC424HourClock::DoMessage (see w26_clock1.cpp for the class)
 #include <algorithm>
 #include <stdlib.h>

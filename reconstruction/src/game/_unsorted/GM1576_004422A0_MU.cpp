@@ -1,4 +1,3 @@
-//@@block 004422A0
 #include <new>
 struct G136Sub_00442640_004422A0 {
     void *vt;

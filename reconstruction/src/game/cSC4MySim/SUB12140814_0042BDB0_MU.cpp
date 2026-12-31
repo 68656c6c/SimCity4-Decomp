@@ -1,12 +1,7 @@
 #include <string>
-//@@block 0042BDB0
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 struct __declspec(novtable) ZIS859_0042BDB0 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
 class ZRS859_0042BDB0 : public ZIS859_0042BDB0, public std::string {
@@ -23,13 +18,20 @@ struct AR859_0042BDB0 {
   __forceinline ~AR859_0042BDB0() { if (p) p->Release(); }
   __forceinline IUnk859_0042BDB0** AsPPObj() { if (p) { IUnk859_0042BDB0* t = p; p = 0; t->Release(); } return &p; }
 };
-struct Fac859_0042BDB0 { V1 V1 virtual void Release(); V1 virtual void vf4(ZRS859_0042BDB0*, IUnk859_0042BDB0**, int); };
+struct Fac859_0042BDB0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vf4(ZRS859_0042BDB0*, IUnk859_0042BDB0**, int); };
 struct Key859_0042BDB0 { unsigned t, g, i; __forceinline Key859_0042BDB0(unsigned a, unsigned b, unsigned c) { t = a; g = b; i = c; } };
-struct RM859_0042BDB0 { V1 V1 V1 virtual bool vf3(const Key859_0042BDB0&, unsigned, IUnk859_0042BDB0**, int, int); };
-struct Com42_859_0042BDB0 { V1 V1 V1 virtual bool vf3(unsigned, unsigned, Fac859_0042BDB0**); };
+struct RM859_0042BDB0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool vf3(const Key859_0042BDB0&, unsigned, IUnk859_0042BDB0**, int, int); };
+struct Com42_859_0042BDB0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool vf3(unsigned, unsigned, Fac859_0042BDB0**); };
 extern RM859_0042BDB0* g859_b43ca8_0042BDB0;
 extern "C" Com42_859_0042BDB0* __cdecl GZCOM859_0042BDB0();
-struct MySim859_0042BDB0 { V16 V4 V1 V1 virtual int vf22_0042BDB0(); virtual ZRS859_0042BDB0* vf23_0042BDB0(); bool GetBitmapBuffer(IUnk859_0042BDB0** out); };
+struct MySim859_0042BDB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual int vf22_0042BDB0(); virtual ZRS859_0042BDB0* vf23_0042BDB0(); bool GetBitmapBuffer(IUnk859_0042BDB0** out); };
 #pragma code_seg(".text$0042BDB0")
 bool MySim859_0042BDB0::GetBitmapBuffer(IUnk859_0042BDB0** out)
 {
@@ -71,10 +73,3 @@ bool MySim859_0042BDB0::GetBitmapBuffer(IUnk859_0042BDB0** out)
     return false;
 }
 #pragma code_seg()
-
-
-
-// submitted: draft1-c; model claude-opus-5-5
-// improves: 0042BDB0
-
-// submitted: noratheexplora

@@ -1,4 +1,3 @@
-//@@block 0063DBB0
 #include <map>
 struct gm1254_A63D { int a, b, c; gm1254_A63D(); gm1254_A63D(const gm1254_A63D &o); };
 struct gm1254_B63D { int a, b, c; gm1254_B63D(); gm1254_B63D(const gm1254_B63D &o); };

@@ -270,4 +270,3 @@ bool cSC16ColumnGridEntryView_00689E50::Init()
 	return cGZWin::Init();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

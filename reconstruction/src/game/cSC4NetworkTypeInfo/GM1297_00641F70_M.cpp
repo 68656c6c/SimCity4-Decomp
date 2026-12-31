@@ -1,4 +1,3 @@
-//@@block 00641F70
 #include <vector>
 struct HM_641r {
     char h[4]; std::vector<void*> b; unsigned n;

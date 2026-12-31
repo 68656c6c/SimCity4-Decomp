@@ -1,16 +1,14 @@
-//@@block 007B7F90
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern "C" unsigned int strlen(const char*);
 #pragma intrinsic(strlen)
 extern int DAT_00a80810_007B7F90;
 extern char* DAT_00b0dbdc_007B7F90;
-char* FUN_0090cf54_007B7F90(unsigned n);
-void FUN_0090cf63_007B7F90(void* p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 void FUN_009eeb70_007B7F90(char* d, char* s, unsigned n);
 char FUN_00910928_007B7F90(char* s, unsigned n, int f);
 struct Std_007B7F90 {
@@ -25,7 +23,7 @@ struct RZS_007B7F90 {
     void* vt; Std_007B7F90 s; int x;
     __forceinline void init() {
         s.b = 0; s.e = 0; s.c = 0;
-        char* p = FUN_0090cf54_007B7F90(8);
+        char* p = (char*)RZSTLAlloc(8);
         s.b = p; s.e = p; s.c = p + 8;
         *p = 0;
         vt = &DAT_00a80810_007B7F90;
@@ -34,10 +32,15 @@ struct RZS_007B7F90 {
     __forceinline void kill() {
         char* p = s.b;
         vt = &DAT_00a80810_007B7F90;
-        if (p) FUN_0090cf63_007B7F90(p);
+        if (p) RZSTLFree(p);
     }
 };
-struct VZ_007B7F90 { V4 V4 V4 V1 virtual void f34(int v); };
+struct VZ_007B7F90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void f34(int v); };
 void FUN_005f9bf0_007B7F90(RZS_007B7F90* a, RZS_007B7F90* b);
 void FUN_005f8970_007B7F90(RZS_007B7F90* a, RZS_007B7F90* b, int c);
 char FUN_0091917d_007B7F90(RZS_007B7F90* a, RZS_007B7F90* b, int c);
@@ -48,17 +51,37 @@ struct Date_007B7F90 {
     int FUN_00912964();
     void FUN_009128bf();
 };
-struct B3_007B7F90 { V1 V1 V1 virtual int fc(); };
-struct B2_007B7F90 { V4 V4 virtual B3_007B7F90* f20(); };
+struct B3_007B7F90 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int fc(); };
+struct B2_007B7F90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual B3_007B7F90* f20(); };
 struct B1_007B7F90 { V16 V16 V1 V1 virtual B2_007B7F90* f88(); };
-struct Src_007B7F90 { V4 V4 V4 virtual void f30(RZS_007B7F90* s); };
+struct Src_007B7F90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void f30(RZS_007B7F90* s); };
 struct Tm_007B7F90 {
-    V4 V4 V4 V1 virtual int f34();
-    V1 virtual int f3c();
-    V1   V1 V1 V4 virtual int f5c();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual int f34();
+    virtual void vfn_0x38(); virtual int f3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual int f5c();
 };
-struct Clock_007B7F90 { V4 V1 virtual void f14(Date_007B7F90* d); V1 virtual Tm_007B7F90* f1c(); };
-struct Sink_007B7F90 { V4 V4 V1 V1 virtual void f28(int a, int b, int n, RZS_007B7F90* s, int k); };
+struct Clock_007B7F90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f14(Date_007B7F90* d); virtual void vfn_0x18(); virtual Tm_007B7F90* f1c(); };
+struct Sink_007B7F90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void f28(int a, int b, int n, RZS_007B7F90* s, int k); };
 struct LM_007B7F90 { V16 V16 V4 V1 V1 virtual Sink_007B7F90* f98(int a); };
 LM_007B7F90* FUN_00913d7a_007B7F90();
 extern Src_007B7F90* DAT_00b43cec_007B7F90;
@@ -155,4 +178,3 @@ char G_007B7F90::FUN_007b7f90(RZS_007B7F90* a, RZS_007B7F90* w)
     return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora

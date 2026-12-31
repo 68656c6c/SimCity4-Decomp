@@ -2,7 +2,7 @@ struct G128S_006B9880 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual 
 struct G128N_006B9880 { G128N_006B9880 *next; G128N_006B9880 *prev; struct G128E_006B9880 *val; };
 struct G128E_006B9880 { void Write_006BA900(G128S_006B9880 *s); };
 struct G128L_006B9880 {
-  char pad_0xad[0x28]; G128N_006B9880 *head;
+  char unknown_0x00[0x28]; G128N_006B9880 *head;
   bool Write(G128S_006B9880 *s);
 };
 #pragma code_seg(".text$006B9880")

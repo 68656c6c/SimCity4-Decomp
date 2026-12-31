@@ -18,7 +18,7 @@ struct G163_M_00469BE0 { G163_O_00469BE0 *Ctor_009134D6(); };
 void *__cdecl G163_New_009133DA(unsigned n);
 struct G163_P_00469BE0 { int a; int b; int c; int d; char flag; char pad_0x11[0x28 - 0x11]; G163_T_00469BE0 *t; };
 struct G163_B_00469BE0 {
-    char pad_0xad[0x18]; G163_L_00469BE0 *l;
+    char unknown_0x00[0x18]; G163_L_00469BE0 *l;
     bool Update(G163_P_00469BE0 *p, int state);
 };
 #pragma code_seg(".text$00469BE0")

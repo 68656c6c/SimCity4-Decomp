@@ -1,10 +1,3 @@
-//@@block 005A2810
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct S818_005A2810 { char* s; char* f; char* e; void FUN_00408a70(char*, char*, char*); };
 struct Rec818_005A2810 {
     S818_005A2810 str; int mode; unsigned flags; char pad_0x14[0x64 - 0x14]; short w; char pad_0x66[0x6c - 0x66];
@@ -12,17 +5,23 @@ struct Rec818_005A2810 {
 };
 struct Tok818_005A2810 { void* vt; char* s; char* f; char* e; int x; };
 struct Tv818_005A2810 { Tok818_005A2810* s; };
-struct Db818_005A2810 { V16 V1 V1 virtual char Find(char*, int, int); };
+struct Db818_005A2810 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual char Find(char*, int, int); };
 struct Err818_005A2810 { char d[0x1c]; };
 void FUN_0067a250_005A2810(Err818_005A2810*, const char*, char*);
 __declspec(noreturn) void __stdcall FUN_009ef84f_005A2810(void*, void*);
 extern int* DAT_00b22d2c_005A2810;
 extern char DAT_00b024f4_005A2810;
-void FUN_0090cf63_005A2810(void*);
+void RZSTLFree(void *block);
 struct VR818_005A2810 { Rec818_005A2810* s; Rec818_005A2810* f; Rec818_005A2810* e; void FUN_0059edc0(Rec818_005A2810*, Rec818_005A2810*, char*, int, int); };
 struct R818_005A2810 { void FUN_005888a0(Rec818_005A2810*); };
 struct P818_005A2810 {
-    char pad_0xad[0x90];
+    char unknown_0x00[0x90];
     Db818_005A2810* db;
     char pad_0x94[0x44c - 0x94];
     VR818_005A2810 v;
@@ -79,7 +78,7 @@ void P818_005A2810::Add(Tv818_005A2810* tok, int a2, int a3, char flag)
         }
         if (rec.str.s)
         {
-            FUN_0090cf63_005A2810(rec.str.s);
+            RZSTLFree(rec.str.s);
         }
     }
 }

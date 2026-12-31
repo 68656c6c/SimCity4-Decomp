@@ -1,4 +1,3 @@
-//@@block 00557A20
 typedef unsigned int uint; typedef unsigned char uchar;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -6,8 +5,15 @@ typedef unsigned int uint; typedef unsigned char uchar;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-#define FLD_00557A20(T,o) (*(T*)((char*)this+(o)))
-struct Sub_00557A20 { V4 V1 virtual char IsX(); V16 virtual char Has(uint); };
+struct Sub_00557A20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char IsX();
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual char Has(uint); };
 struct Tween_00557A20 { float cur; float tgt; int a; int b; float FUN_004fa960(); };
 struct Rand_00557A20 { double FUN_00913a46(double lo, double hi); uint FUN_00913a06(uint n); };
 extern Rand_00557A20 DAT_00b21d78_00557A20;
@@ -18,6 +24,8 @@ struct Train_00557A20 {
   V64 V64 V16 V16 V4 virtual void SetX_00557A20(int);
   char Init_00556F80_00557A20();
   char Init();
+  char unknown_0x04[0x7c]; float field_0x80; char unknown_0x84[0x248]; int field_0x2cc; char unknown_0x2d0[0x24]; int field_0x2f4;
+  char field_0x2f8;
 };
 #pragma code_seg(".text$00557A20")
 char Train_00557A20::Init()
@@ -28,7 +36,7 @@ char Train_00557A20::Init()
     {
         ok = Init_00556F80_00557A20();
         SetFlag(0x10000000, 0);
-        float r = FLD_00557A20(float, 0x80) = (float)DAT_00b21d78_00557A20.FUN_00913a46((float)DAT_00b21d0c_00557A20 * 0.0002777778f, (float)DAT_00b21d10_00557A20 * 0.0002777778f);
+        float r = field_0x80 = (float)DAT_00b21d78_00557A20.FUN_00913a46((float)DAT_00b21d0c_00557A20 * 0.0002777778f, (float)DAT_00b21d10_00557A20 * 0.0002777778f);
         Tween_00557A20* tw = (Tween_00557A20*)((char*)this + 0x1a0);
         if (r != tw->tgt)
         {
@@ -39,37 +47,37 @@ char Train_00557A20::Init()
         }
         if (s->Has(0x4216))
         {
-            FLD_00557A20(int, 0x2cc) = 0x4203;
+            field_0x2cc = 0x4203;
         }
         else
         {
             if (s->Has(0x4215))
             {
-                FLD_00557A20(int, 0x2cc) = 0x4201;
+                field_0x2cc = 0x4201;
             }
             else
             {
                 if (s->Has(0x4217))
                 {
-                    FLD_00557A20(int, 0x2cc) = 0x4208;
+                    field_0x2cc = 0x4208;
                 }
                 else
                 {
                     if (s->Has(0x422c))
                     {
-                        FLD_00557A20(int, 0x2cc) = 0x422d;
+                        field_0x2cc = 0x422d;
                     }
                     else
                     {
                         if (s->Has(0x422e))
                         {
-                            FLD_00557A20(int, 0x2cc) = 0x422f;
+                            field_0x2cc = 0x422f;
                         }
                     }
                 }
             }
         }
-        int t = FLD_00557A20(int, 0x2cc);
+        int t = field_0x2cc;
         if (t)
         {
             int v;
@@ -83,12 +91,9 @@ char Train_00557A20::Init()
             }
             SetX_00557A20(v);
         }
-        FLD_00557A20(int, 0x2f4) = 0;
-        FLD_00557A20(char, 0x2f8) = 0;
+        field_0x2f4 = 0;
+        field_0x2f8 = 0;
     }
     return ok;
 }
 #pragma code_seg()
-
-
-// submitted: wave27-a; model claude-opus-5-5

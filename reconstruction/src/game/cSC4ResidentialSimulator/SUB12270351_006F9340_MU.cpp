@@ -1,4 +1,3 @@
-//@@block 006F9340
 #include <list>
 #include <vector>
 #include "cSC4ResponseCurve.h"
@@ -39,4 +38,3 @@ void cSC4ResidentialSimulator_006F9340::GetOrdinanceModifiers(cISC4Occupant_006F
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

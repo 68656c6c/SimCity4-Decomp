@@ -1,4 +1,3 @@
-//@@block 006193D0
 void __fastcall FUN_006193d0(int arg1, int _edx, float *arg2);
 
 #pragma code_seg(".text$006193D0")

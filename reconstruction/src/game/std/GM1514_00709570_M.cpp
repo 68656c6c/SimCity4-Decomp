@@ -1,4 +1,3 @@
-//@@block 00709570
 #include <list>
 #include <vector>
 struct Set_9570 {

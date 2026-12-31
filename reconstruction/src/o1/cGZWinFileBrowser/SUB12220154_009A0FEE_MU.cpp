@@ -25,23 +25,8 @@
 #include "cIGZCOM.h"
 #include "cIGZFont.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #include <string>
 #include <algorithm>
@@ -56,24 +41,6 @@ public:
 // members from +0xDC). cGZWin overrides are compiled with `this` at +4; the
 // interface side is named after the Mac symbols where the code agrees with
 // them (inferred), else numbered by vtable slot.
-
-// (a cRZString seen from outside: vptr, then the std::string's start/finish)
-struct cRZStringView_009A0FEE
-{
-	void *vptr;
-	const char *start;
-	const char *finish;
-};
-
-// (the interface's selection record, filled by slot 90)
-struct cGZFileBrowserSelection_009A0FEE
-{
-	uint32_t a;
-	uint32_t b;
-	cIGZString *c;
-	cIGZString *d;
-	cIGZString *e;
-};
 
 void __cdecl RZSTLFree_009A0FEE(void *p);   // 0x0090CF63
 struct cPtrVec_009A0FEE
@@ -103,64 +70,25 @@ struct cBrowserEntryC_009A0FEE
 	cIGZUnknown *b;
 	cBrowserStringM s1;   // +0x8
 };
-struct cFSV2_009A0FEE : std::vector<std::vector<uint32_t> >
-{
-	void Resize1_009A0FEE(size_t n);   // 0x009A5A8A
-};
-struct cU32Vec_009A0FEE { uint32_t *s, *f, *e; void PushBack_009A0FEE(const uint32_t &x); /* 0x008FF785 (framework copy of vector<uint32_t>::push_back) */ };
 
-// (the window manager's slot 9: posts a message by type; used by EndDialog_009A0FEE)
-class cIGZWinMgrPost_009A0FEE : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void PostTyped_009A0FEE(uint32_t type, cIGZWin *win, uint32_t data) = 0;   // slot 9
-};
-
-// (controls: AsIGZWin sits at slot 3 for most, at slot 5 for the list controls)
-class cIGZCtlA_009A0FEE : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
-};
-class cIGZCtlB_009A0FEE : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 5
-};
-class cIGZCtlBtn_009A0FEE : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual bool SetBuffer_009A0FEE(cIGZBuffer *image) = 0;   // slot 17
-};
-class cIGZStringN_009A0FEE : public cIGZUnknown
-{
-public:
-	virtual void FromCharN_009A0FEE(const char *text, uint32_t length) = 0;   // slot 3
-};
-
-template <int N> struct Idx_009A0FEE {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009A0FEE<N>) = 0; };
-template <> struct Fill<0> {};
-struct cIGZProbe46_009A0FEE : Fill<0xb8 / 4> { virtual void m46_009A0FEE() = 0; };
-struct cIGZProbe30_009A0FEE : Fill<0x78 / 4> { virtual uint32_t m30_009A0FEE() = 0; };
-struct cIGZProbe5Win_009A0FEE : Fill<0x14 / 4> { virtual cIGZUnknown *m5_009A0FEE() = 0; };
-struct cIGZProbeA8_009A0FEE : Fill<0xa8 / 4> { virtual void ma8_009A0FEE(uint32_t *a, uint32_t *b) = 0; };
-struct cIGZProbe27_009A0FEE : Fill<0x6c / 4> { virtual void m27_009A0FEE(cIGZString *s, uint32_t i) = 0; };
 cIGZCOM *GZCOM();   // 0x0090DDF1
-struct cIGZNameLookup_009A0FEE : Fill<0x1c / 4> { virtual void *Find(uint32_t id) = 0; };   // slot 7
-struct cIGZSurfBlit_009A0FEE : Fill<0x74 / 4> { virtual void BlitFrom_009A0FEE(void *src, cRZRect *srcRect, cRZRect *dstRect, uint32_t z) = 0; };   // slot 29
-cIGZNameLookup_009A0FEE *GetNameTable_009A0FEE();   // 0x00913C72
 
-struct cIGZSurfFill_009A0FEE : Fill<0x48 / 4> { virtual void FillRect2(uint32_t color, cRZRect *rect) = 0; };   // slot 18
-struct cIGZSurfLine_009A0FEE : Fill<0x70 / 4> { virtual void Line2(int32_t x1, int32_t y1, int32_t x2, int32_t y2, uint32_t color, uint32_t z) = 0; };   // slot 28
+struct cIGZSurfFill_009A0FEE {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0;
+    virtual void FillRect2(uint32_t color, cRZRect *rect) = 0; };   // slot 18
+struct cIGZSurfLine_009A0FEE {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0;
+    virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0; virtual void vfn_0x6c() = 0;
+    virtual void Line2(int32_t x1, int32_t y1, int32_t x2, int32_t y2, uint32_t color, uint32_t z) = 0; };   // slot 28
 
 #pragma code_seg(".text$009A0FEE")
 bool cGZWinFileBrowser::MakeButtonImage(cIGZBuffer **out)
@@ -213,4 +141,3 @@ bool cGZWinFileBrowser::MakeButtonImage(cIGZBuffer **out)
 #pragma code_seg()
 #pragma code_seg()
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -23,10 +23,8 @@
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx_008B5600 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008B5600<N>) = 0; };
-template <> struct Fill<0> {};
 
-struct lua_State_008B5600 { char pad_0xad0[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
+struct lua_State_008B5600 { char unknown_0x00[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
 
 cIGZFramework *RZGetFramework();
 
@@ -47,6 +45,7 @@ struct cSvcP_008B5600
 };
 #include <new>
 #include "cIMemSvc.h"
+#include "cDbgMgr.h"
 void RZSTLFree_008B5600(void *);
 void *RZSTLAlloc_008B5600(uint32_t);
 #define VF(t, o) (*(t *)((char *)this + (o)))
@@ -132,7 +131,6 @@ struct cFrameD3_008B5600   // sub-object at +0x138 of the debugger window
 	void Fn8B2090_008B5600(int type, cRZString *out);
 	void Fn8B0690_008B5600(void *lua, cVar_008B5600 *v);
 };
-struct cSub14c_008B5600 { int Fn8AE780_008B5600(cIObj13c_008B5600 *a); bool Fn8B1D60_008B5600(cIObj13c_008B5600 *a, int idx, cRZString *name, int *row); };
 
 struct W1_008B5600 : Pad_008B5600<33, W0_008B5600> { virtual bool GetChildAs(uint32_t id, uint32_t iid, void **out) = 0; };   // 0x90
 struct W2_008B5600 : Pad_008B5600<71, W1_008B5600> { virtual uint32_t MakeColor(uint8_t r, uint8_t g, uint8_t b) = 0; };       // 0x1b0
@@ -151,10 +149,10 @@ struct cDbgWinD3_008B5600 : W3_008B5600
 	int level;                // 138
 	cRZAutoRefCount<cIObj13c_008B5600> f13c;  // 13c
 	W3_008B5600 *f140; W3_008B5600 *f144; W3_008B5600 *f148;
-	cSub14c_008B5600 s14c;             // 14c
+	cDbgMgr s14c;             // 14c
 	L22_008B5600 bps;                  // 150
 	int f154, f158, f15c;
-	bool b160, b161; char pad_0xad162[2];
+	bool b160, b161; char unknown_0x162[2];
 	int f164;
 
 	cFrameD3_008B5600 *fr() { return (cFrameD3_008B5600 *)&level; }
@@ -211,10 +209,7 @@ bool cDbgWinD3_008B5600::DoMessageD3(cGZMsgD3_008B5600 *m)
         {
             f04->v14(this, 0x2bab105e, 0, 0, 0);
             int a = 0, b = 0;
-            {
-                void * a_31 = &a;
-                mgr->v20(level, 0, 0, 0, a_31, &b, 0);
-            }
+            mgr->v20(level, 0, 0, 0, &a, &b, 0);
             if (a != 0)
             {
                 if (b != f158)
@@ -336,5 +331,3 @@ bool cDbgWinD3_008B5600::DoMessageD3(cGZMsgD3_008B5600 *m)
     return DoMessageBase_008B5600(m);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cGZWinLuaScriptView/PRM_008B5600_MU.cpp

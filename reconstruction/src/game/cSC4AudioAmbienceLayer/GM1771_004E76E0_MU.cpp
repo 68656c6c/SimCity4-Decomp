@@ -4,14 +4,14 @@
 #include "cRZString.h"
 typedef unsigned int uint32_t;
 
-extern "C" void FUN_0090cf63_004E76E0(void *);
+void RZSTLFree(void *block);
 struct U_4E7_004E76E0 { virtual bool QueryInterface(unsigned, void **) = 0; virtual unsigned AddRef() = 0; virtual unsigned Release() = 0; };
 struct R_4E7_004E76E0 { U_4E7_004E76E0 *p; ~R_4E7_004E76E0() { if (p) p->Release(); } };
-struct V_4E7_004E76E0 { void *b, *e, *c; ~V_4E7_004E76E0() { if (b) FUN_0090cf63_004E76E0(b); } };
+struct V_4E7_004E76E0 { void *b, *e, *c; ~V_4E7_004E76E0() { if (b) RZSTLFree(b); } };
 struct E_4E7_004E76E0 { ~E_4E7_004E76E0(); };   // 0x407990
 struct Q_4E7_004E76E0 { int x; ~Q_4E7_004E76E0(); };   // 0x5650a0
-struct L_4E7_004E76E0 { void *node; void clear(); ~L_4E7_004E76E0() { clear(); if (node) FUN_0090cf63_004E76E0(node); } };   // clear 0x4e6300
-struct S_4E7_004E76E0 { void *vt; void *b, *e, *c; int rc; ~S_4E7_004E76E0() { vt = (void *)0xa80810; if (b) FUN_0090cf63_004E76E0(b); } };
+struct L_4E7_004E76E0 { void *node; void clear(); ~L_4E7_004E76E0() { clear(); if (node) RZSTLFree(node); } };   // clear 0x4e6300
+struct S_4E7_004E76E0 { void *vt; void *b, *e, *c; int rc; ~S_4E7_004E76E0() { vt = (void *)0xa80810; if (b) RZSTLFree(b); } };
 struct T_4E7_004E76E0 {
     virtual ~T_4E7_004E76E0();
     char pad_u1[0x24];

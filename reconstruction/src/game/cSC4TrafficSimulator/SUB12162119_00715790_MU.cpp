@@ -76,4 +76,3 @@ void cSC4TrafficSimulator_00715790::Func(Occ_00715790* o, bool add)
 }
 #pragma code_seg()
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

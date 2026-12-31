@@ -1,4 +1,3 @@
-//@@block 004A45A0
 #include <vector>
 #include <algorithm>
 struct Pt_4A4_004A45A0 { long x, y, z; };

@@ -1,4 +1,4 @@
-struct G95R_006C40E0 { char pad_0xad[0x20]; int val; };
+struct G95R_006C40E0 { char unknown_0x00[0x20]; int val; };
 struct G95Q_006C40E0 { virtual void d0_0(); virtual void d0_1(); virtual void d0_2(); virtual void d0_3(); virtual void d0_4(); virtual void d0_5(); virtual int Nm(); };
 struct G95A_006C40E0 { virtual void d1_0(); virtual void d1_1(); virtual void d1_2(); virtual G95Q_006C40E0 *Up(); };
 struct G95B_006C40E0 { virtual void d0_0(); virtual void d0_1(); virtual void d0_2(); virtual void d0_3(); virtual void d0_4(); virtual void d0_5(); virtual void d0_6(); virtual void d0_7(); virtual void d0_8(); virtual void d0_9(); virtual void d0_10(); virtual void d0_11(); virtual void d0_12(); virtual void d0_13(); virtual void d0_14(); virtual void d0_15(); virtual void d0_16(); virtual void d0_17(); virtual void d0_18(); virtual void d0_19(); virtual void d0_20(); virtual void d0_21(); virtual void d0_22(); virtual void d0_23(); virtual G95R_006C40E0 *Find(); };

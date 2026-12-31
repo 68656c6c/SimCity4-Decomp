@@ -134,4 +134,3 @@ bool F2X_009D14BF::GZOnKeyDown(unsigned key, unsigned flags)
     return true;
 }
 #pragma code_seg()
-// submitted: f1-f; model claude-fable-5-2

@@ -16,9 +16,10 @@ class cRZRandomSuper_0054F8A0;
 class cISC4PathInfo_0054F8A0                                  // slots as in the class table of cSC4PathInfo (0x00A99E70)
 {
 public:
-	V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual const std::vector<cS3DVector3> *GetPath(uint32_t pathKey, float *length);              // +0x0c
-	V4 V1
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20();
 	virtual bool GetRandomPathWildcard(int pathType, uint8_t entryEdge, uint8_t exitEdge, cRZRandomSuper_0054F8A0 *random, uint32_t *pathKey, float *length);   // +0x24
 };
 class cSC4TrafficAutomaton_0054F8A0                           // vtable 0x00A9C068
@@ -107,4 +108,3 @@ cSC4TrafficAutomaton_0054F8A0 *cSC4TrafficAutomataManager_0054F8A0::SpawnOccupan
 	return automaton;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

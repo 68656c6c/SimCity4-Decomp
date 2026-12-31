@@ -220,4 +220,3 @@ void cSC4BudgetUIWinProc_00765C30::DisplayLoanWindow()
 	gpModalControl_00765C30->EndModal(dialog_00765C30);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

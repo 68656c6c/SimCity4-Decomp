@@ -1,6 +1,13 @@
-//@@block 0068BCA0
-#define D8(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7();
-struct Y_0068BCA0 { D8(a) D8(b) D8(c) D8(d) virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4();
+struct Y_0068BCA0 {
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void a4(); virtual void a5(); virtual void a6(); virtual void vfn_0x1c();
+    virtual void b0(); virtual void b1(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4();
     virtual void Get(int *out); };
 struct X_0068BCA0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6();
     virtual void Set(int a, int b, int c, int d); };

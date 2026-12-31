@@ -1,5 +1,4 @@
 #include "cRZString.h"
-//@@block 00497820
 typedef unsigned int uint32_t;
 #include <string>
 #include <string.h>
@@ -9,12 +8,16 @@ typedef unsigned int uint32_t;
 #define VP(a,b) VP_(a,b)
 #define VS4 VS5 VS5 VS5 VS5
 #define VS16 VS4 VS4 VS4 VS4
-struct Prefs49_00497820 { char pad_0xad[0xebc]; char region[0x40]; };
+struct Prefs49_00497820 { char unknown_0x00[0xebc]; char region[0x40]; };
 struct App49_00497820 { VS16 VS16 VS4 VS5 VS5 virtual Prefs49_00497820 *GetPrefs(); };
 extern App49_00497820 *g49_app_00497820;
-struct Rgn49_00497820 { VS5 VS5 VS5 virtual cIGZString *GetName(); };
+struct Rgn49_00497820 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual cIGZString *GetName(); };
 struct cSC4Nation_00497820 {
-  VS5 VS5 VS5 VS5 VS5 VS5 virtual int GetRegionCount_00497820(); VS4 virtual Rgn49_00497820 *GetRegion_00497820(int);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14();
+  virtual int GetRegionCount_00497820();
+      virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+      virtual Rgn49_00497820 *GetRegion_00497820(int);
   bool GetIndexOfCurrentRegionSettingInPreferences(uint32_t *idx);
 };
 #pragma code_seg(".text$00497820")

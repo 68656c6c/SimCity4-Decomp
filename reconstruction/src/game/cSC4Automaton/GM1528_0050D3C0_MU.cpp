@@ -1,4 +1,3 @@
-//@@block 0050D3C0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,7 +5,7 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 #include <vector>
-struct G50_B_0050D3C0 { V1 V1 virtual void Release(); };
+struct G50_B_0050D3C0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct G50_D_0050D3C0 : virtual G50_B_0050D3C0 { virtual void g(); };
 struct G50_E_0050D3C0 { int a, b, c; G50_E_0050D3C0& operator=(const G50_E_0050D3C0& o) { a = o.a; b = o.b; c = o.c; return *this; } };
 struct G50_Proc_0050D3C0 { char SetModel(int); };

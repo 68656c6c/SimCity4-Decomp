@@ -13,4 +13,3 @@ void __cdecl OpAny_00866A00_00866A00(OpNodeB_00866A00 *n)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

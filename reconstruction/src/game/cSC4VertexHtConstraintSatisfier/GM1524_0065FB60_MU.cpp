@@ -1,4 +1,3 @@
-//@@block 0065FB60
 #include <hash_map>
 struct H65F_0065FB60 { size_t operator()(unsigned long v) const { return v; } };
 struct V65F_0065FB60 { int a, b, c, d, e, x, one; };

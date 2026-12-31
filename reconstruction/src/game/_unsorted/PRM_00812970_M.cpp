@@ -1,8 +1,6 @@
-//@@block 00812970
-typedef unsigned char undefined;
 void __fastcall FUN_00812970(int *arg1);
-int FUN_0090cf63(...);
-extern undefined PTR_FUN_00a80810;
+void RZSTLFree(void *block);
+extern unsigned char PTR_FUN_00a80810;
 
 #pragma code_seg(".text$00812970")
 void __fastcall FUN_00812970(int *arg1)
@@ -21,9 +19,9 @@ void __fastcall FUN_00812970(int *arg1)
             int * c_3 = c_391;
             if (c_3[3] != 0)
             {
-                FUN_0090cf63(c_391[3]);
+                RZSTLFree((void *)c_391[3]);
             }
-            FUN_0090cf63(c_391);
+            RZSTLFree(c_391);
         }
         while (pi2 != (int *)*arg1);
     }

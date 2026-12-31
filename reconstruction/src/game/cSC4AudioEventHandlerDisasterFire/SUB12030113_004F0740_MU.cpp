@@ -1,20 +1,16 @@
 #include "cIGZMessageServer2.h"
 #include "cISC4AudioScapeManager.h"
-//@@block 004F0740
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct cIGZFrameWork_004F0740 { V4 V1 virtual bool GetSystemService(unsigned, unsigned, void**); };
+struct cIGZFrameWork_004F0740 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool GetSystemService(unsigned, unsigned, void**); };
 cIGZFrameWork_004F0740* RZGetFramework();
 extern void* g_rzstr_vt_004F0740[];
-void FreeStrBuf_0090cf63_004F0740(void*);
+void RZSTLFree(void *block);
 struct cIGZString {
     void* vt; char* b; char* e; char* c; unsigned rc;
     cIGZString* Ctor(const char*);
-    __forceinline void Dtor() { vt = g_rzstr_vt_004F0740; if (b) FreeStrBuf_0090cf63_004F0740(b); }
+    __forceinline void Dtor() { vt = g_rzstr_vt_004F0740; if (b) RZSTLFree(b); }
 };
 struct SPMsg_004F0740 {
     cIGZMessageServer2* p;
@@ -27,7 +23,7 @@ struct SPAsm_004F0740 {
     void Dtor();
 };
 struct cSC4AudioEventHandlerDisasterFire_004F0740 {
-    char pad_0xad[0x14]; bool inited; char pad_0xad2[7]; cISC4AudioScapeManager* mgr;
+    char unknown_0x00[0x14]; bool inited; char unknown_0x15[7]; cISC4AudioScapeManager* mgr;
     bool Init();
 };
 #pragma code_seg(".text$004F0740")
@@ -84,4 +80,3 @@ bool cSC4AudioEventHandlerDisasterFire_004F0740::Init()
     return true;
 }
 #pragma code_seg()
-// submitted: wave11-b; model claude-opus-5-5

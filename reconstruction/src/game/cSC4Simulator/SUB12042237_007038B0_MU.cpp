@@ -40,12 +40,15 @@ struct AgVal_007038B0 {
 };
 typedef std::map<AgKey_007038B0, AgVal_007038B0> AgMap_007038B0;
 struct AgClock_007038B0 { unsigned Now(); };
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct AgTimeSrc_007038B0 { V16 V4 V4 V1 V1 virtual int GetTime(); };
+struct AgTimeSrc_007038B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual int GetTime(); };
 struct SimFull8_00703E70_007038B0 {
     char pad_u1[0x78]; unsigned limit; char pad_0x7c[0xb0 - 0x7c]; int ids[10]; char pad_0xd8[4];
     char flags[0x14]; AgTimeSrc_007038B0 src; char pad_0xf4[0x114 - 0xf4];
@@ -95,4 +98,3 @@ void SimFull8_00703E70_007038B0::SimulateAgents()
     } while (clock.Now() < limit);
 }
 #pragma code_seg()
-// submitted: draft7-c; model claude-opus-5-5

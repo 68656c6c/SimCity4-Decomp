@@ -1,4 +1,3 @@
-//@@block 0048A9A0
 #include <hash_map>
 #include <hash_set>
 struct HA_A9A0_0048A9A0 { unsigned operator()(unsigned long k) const { return k; } };

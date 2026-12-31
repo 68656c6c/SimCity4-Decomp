@@ -1,4 +1,3 @@
-//@@block 005E9500
 #include <vector>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,10 +6,19 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct Var_5E9 { V4 virtual int s4(); V64 V16 V16 V1 V1 virtual unsigned long *s103(); };
-struct Prop_5E9 { V4 V1 virtual Var_5E9 *s5(); };
-struct Hold_5E9 { V4 V4 V1 virtual Prop_5E9 *s9(unsigned); };
-struct Obj_5E9 { virtual void q(); virtual void AddRef(); virtual void Release(); V4 virtual Hold_5E9 *s7(); };
-struct Res_5E9 { V1 V1 V1 virtual bool s3(unsigned, unsigned, void *, int, int); };
+struct Prop_5E9 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Var_5E9 *s5(); };
+struct Hold_5E9 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Prop_5E9 *s9(unsigned); };
+struct Obj_5E9 { virtual void q(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Hold_5E9 *s7(); };
+struct Res_5E9 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool s3(unsigned, unsigned, void *, int, int); };
 extern Res_5E9 *DAT_00b43ca8;
 #pragma code_seg(".text$005E9500")
 void F_005E9500(unsigned key, std::vector<unsigned long> *v)

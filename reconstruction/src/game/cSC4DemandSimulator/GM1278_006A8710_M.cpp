@@ -1,4 +1,3 @@
-//@@block 006A8710
 void __cdecl Free_8710(void *);
 struct H_8710 { int c; H_8710 *parent, *left, *right; };
 struct Cmp_8710 {

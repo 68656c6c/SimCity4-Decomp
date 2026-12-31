@@ -130,4 +130,3 @@ void cDrawContext_007D4340::SetTextureMatrix(const cS3DMatrix_007D4340 *matrix, 
 		stages[1].matrix = *matrix;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

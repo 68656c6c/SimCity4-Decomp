@@ -68,7 +68,7 @@ public:
 	void Init9DB1BC();   // 0x009DB1BC
 	void Shut9DB279();   // 0x009DB279
 protected:
-	char pad_0xad0[0x28];
+	char unknown_0x00[0x28];
 	bool inited;   // +0x28
 	char pad_0x29[0x168 - 0x29];
 	int32_t curX, curY;   // +0x168

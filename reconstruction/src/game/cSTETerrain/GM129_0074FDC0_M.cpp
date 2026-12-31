@@ -33,7 +33,6 @@ struct G129_M_0074FDC0 {
 };
 extern G129_M_0074FDC0* DAT_00b4bc40;
 void __cdecl G129_Init_0074FB60();
-void* __cdecl G129_Alloc_005E55E0(unsigned n);
 void __cdecl G129_Cb_0074FC70();
 #pragma code_seg(".text$0074FDC0")
 void G129_F_0074FDC0()
@@ -41,7 +40,7 @@ void G129_F_0074FDC0()
     if (DAT_00b4bc40) {
         G129_Init_0074FB60();
         G129_L_0074FDC0* l = 0;
-        void* m = G129_Alloc_005E55E0(0x14);
+        void* m = operator new(0x14);
         G129_O_0074FDC0* o = m ? ((G129_O_0074FDC0*)m)->Ctor(0x6534284a, 0x6a01fc2a) : 0;
         o->AddRef();
         if (DAT_00b4bc40->vfn_0x44(&l, &o->f8)) {

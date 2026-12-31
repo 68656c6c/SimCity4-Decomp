@@ -20,7 +20,7 @@ struct Xf_7CB_007CBD70 {
 };
 struct Cam_7CB_007CBD70 { Xf_7CB_007CBD70 *ViewXform(); };
 struct CamCtl_7CB_007CBD70 {
-    char pad_0xad[0xc]; Cam_7CB_007CBD70 *cam; cS3DVector3 pos;
+    char unknown_0x00[0xc]; Cam_7CB_007CBD70 *cam; cS3DVector3 pos;
     void ConvertCameraPlanePointToWorldPoint(const cS3DVector2 &p, cS3DVector3 *out);
 };
 #pragma code_seg(".text$007CBD70")

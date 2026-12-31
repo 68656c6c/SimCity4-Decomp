@@ -1,4 +1,3 @@
-//@@block 0054CD90
 struct S12 { int a; int b; int c; __forceinline S12(int x, int y, int z) { a = x; b = y; c = z; } __forceinline S12(const S12 &o) { a = o.a; b = o.b; c = o.c; } };
 struct VB0 { virtual void v0(); };
 struct VB4 { virtual void v4(); };
@@ -12,7 +11,7 @@ struct cSC4ModelRegEffects { cSC4ModelRegEffects(); char d[4]; };
 struct CarProc { int n; cS3DModelProcessor p; CarProc() : n(0) {} };
 struct CarFx { int e; cSC4ModelRegEffects fx; CarFx() : e(0) {} };
 struct cSC4Car : cSC4Vehicle {
-    CarProc p2b8; CarProc p2fc; char pad_0xad340[0x18]; char f358, f359; int f35c, f360; CarFx fx364;
+    CarProc p2b8; CarProc p2fc; char unknown_0x340[0x18]; char f358, f359; int f35c, f360; CarFx fx364;
     cSC4Car();
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc(); virtual void v20(); virtual void v38();
 };

@@ -1,4 +1,3 @@
-//@@block 005E0200
 struct TL_005E0200 { int* b; unsigned n; int At(unsigned i) const { return i < n ? b[i] : b[0]; } };
 struct B0_005E0200 {
     virtual void s0_005E0200(); virtual void s1(); virtual void s2(); virtual void s3_005E0200();
@@ -128,4 +127,3 @@ int TS_005E0200_005E0200::FUN_005e0200(Ctx_005E0200* ctx, char flag)
     ctx->f4c->s15(ctx, BY_005E0200(0xb4), BY_005E0200(0xb3), (char*)this - 0x24, (float)BY_005E0200(0xad) * 0.0039215689f, ctx->f20 == 8);
     return 1;
 }
-// submitted: noratheexplora

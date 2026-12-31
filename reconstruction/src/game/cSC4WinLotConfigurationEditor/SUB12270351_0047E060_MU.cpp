@@ -18,11 +18,11 @@ enum { kDrawFills = 0x8001, kDrawLines = 0x8004 };
 class cIGZWinCustom_0047E060
 {
 public:
-	SLOT_0047E060(0) SLOT_0047E060(4) SLOT_0047E060(8)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cIGZWin *AsIGZWin();                                                     // +0x0c
-	SLOT_0047E060(10)
+	virtual void vfn_0x10();
 	virtual bool GetBufferAs(uint32_t iid, void **buffer);                           // +0x14
-	SLOT_0047E060(18) SLOT_0047E060(1c)
+	virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void Invalidate(const cRZRect &area);                                    // +0x20
 };
 struct sNetworkEdge_0047E060 { signed char x0, z0, x1, z1; };
@@ -143,4 +143,3 @@ void cSC4WinLotConfigurationEditor_0047E060::UpdateControls()
 	context->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

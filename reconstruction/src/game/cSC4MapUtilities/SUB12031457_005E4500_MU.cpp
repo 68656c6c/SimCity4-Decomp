@@ -1,4 +1,3 @@
-//@@block 005E4500
 #include <math.h>
 struct Row_s005E4500_005E4500 { short *data; int a, b; };
 struct Grid_s005E4500_005E4500 { Row_s005E4500_005E4500 *rows; };
@@ -73,4 +72,3 @@ void FUN_005e4500_005E4500(Grid_s005E4500_005E4500 *g, int h, int w, int cx, int
         }
     }
 }
-// submitted: wave18-a; model claude-opus-5-5

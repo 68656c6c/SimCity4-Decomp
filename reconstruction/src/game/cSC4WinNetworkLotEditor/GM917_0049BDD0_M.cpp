@@ -1,4 +1,3 @@
-//@@block 0049BDD0
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,23 +6,31 @@ typedef unsigned int uint;
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 extern void* PTR_FUN_00a80810[];
-void __cdecl FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 struct Str49 { char* b; char* e; char* c; void FUN_00407fa0(const char*, const char*, const void*); };
 struct S49 {
   void* vptr; Str49 str; int flag;
 };
-struct El49 { V16 V4 V4 V4 virtual void Destroy(int); };
+struct El49 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void Destroy(int); };
 struct Vec49 {
   El49* b; El49* e; El49* c;
   void FUN_004522f0(S49*);
 };
 struct View49 { V16 V16 V16 V4 V4 V4 V1 virtual void GetPos(void*, int*, int*); };
-struct Holder49 { V1 V1 V1 virtual View49* Get(); };
+struct Holder49 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual View49* Get(); };
 struct Par49 { V16 V16 V4 V1 virtual void Done(void*); };
 int __cdecl FUN_005f9f10(void*, int, int, Vec49*, int, int);
-#define ADDMENU(s) { S49 t; t.str.b = 0; t.str.e = 0; t.str.c = 0; t.str.FUN_00407fa0(s, s + sizeof(s) - 1, &y); t.vptr = PTR_FUN_00a80810; t.flag = 0; v.FUN_004522f0(&t); if (t.str.b) FUN_0090cf63(t.str.b); }
+#define ADDMENU(s) { S49 t; t.str.b = 0; t.str.e = 0; t.str.c = 0; t.str.FUN_00407fa0(s, s + sizeof(s) - 1, &y); t.vptr = PTR_FUN_00a80810; t.flag = 0; v.FUN_004522f0(&t); if (t.str.b) RZSTLFree(t.str.b); }
 struct Ed49 {
-  void* vptr; Par49* par; char pad_0xad[0x130]; Holder49* h;
+  void* vptr; Par49* par; char unknown_0x08[0x130]; Holder49* h;
   char FUN_004852a0(int, int);
   char FUN_00480770();
   char FUN_0049a8a0();
@@ -166,7 +173,7 @@ void Ed49::Popup(int x, int y)
     }
     if (v.b)
     {
-        FUN_0090cf63(v.b);
+        RZSTLFree(v.b);
     }
 }
 #pragma code_seg()

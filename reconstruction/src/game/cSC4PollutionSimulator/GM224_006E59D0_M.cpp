@@ -1,4 +1,3 @@
-void *__cdecl G224M_New_005E55E0(unsigned);
 struct G224M_Reg_006E59D0 {
     virtual void s0();
     virtual void s1();
@@ -77,7 +76,7 @@ extern char DAT_00b49ba8;
 extern G224M_Reg_006E59D0 *DAT_00b43c94;
 extern short DAT_00b49b90;
 extern G224M_T_006E59D0 *DAT_00b49bac, *DAT_00b49bb0, *DAT_00b49bb4, *DAT_00b49bb8, *DAT_00b49bbc, *DAT_00b49bc0;
-#define G224M_ONE(g) if (!g) { void *m = G224M_New_005E55E0(16); g = m ? ((G224M_T_006E59D0 *)m)->Ctor_007d0410() : 0; }
+#define G224M_ONE(g) if (!g) { void *m = operator new(16); g = m ? ((G224M_T_006E59D0 *)m)->Ctor_007d0410() : 0; }
 struct G224M_S_006E59D0 { static bool StaticInit(); };
 #pragma code_seg(".text$006E59D0")
 bool G224M_S_006E59D0::StaticInit()

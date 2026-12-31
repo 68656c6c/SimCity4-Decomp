@@ -24,4 +24,3 @@ void FUN_00a6b8af_00A6B8AF(void)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora

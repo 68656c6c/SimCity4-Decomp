@@ -1,6 +1,5 @@
-//@@block 005BC310
 extern float DAT_00b22e48;
-struct O5BC310 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); char pad_0xad[0x30]; int f34; };
+struct O5BC310 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); char unknown_0x04[0x30]; int f34; };
 struct G5BC_I0 { virtual void i0(); };
 struct cRZRefCount { cRZRefCount(); virtual void r0(); int rc; };
 struct G5BC_P { O5BC310 *p; G5BC_P(O5BC310 *o) : p(o) { if (p) p->v4(); } };

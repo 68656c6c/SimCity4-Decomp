@@ -199,4 +199,3 @@ void cGZPieGraph::LoadDefaultFonts()
 	cGZGraph::LoadDefaultFonts();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

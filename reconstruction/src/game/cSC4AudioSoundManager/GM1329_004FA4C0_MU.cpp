@@ -1,4 +1,3 @@
-//@@block 004FA4C0
 struct Y_4FA4C0_004FA4C0 {
     virtual void v0_004FA4C0();
     virtual void AddRef();

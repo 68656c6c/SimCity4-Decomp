@@ -1,4 +1,3 @@
-//@@block 004E5110
 #include <vector>
 struct Ob_4E5110_004E5110 {
     virtual bool QueryInterface(unsigned long iid, void **pp);
@@ -25,7 +24,7 @@ struct App_4E5110_004E5110 {
     virtual Flags_4E5110_004E5110 *GetFlags(); // 0x98
 };
 extern App_4E5110_004E5110 *gApp_4E5110_004E5110;
-struct ObList_4E5110_004E5110 { Ob_4E5110_004E5110 **items; char pad_0xad[8]; int count; };
+struct ObList_4E5110_004E5110 { Ob_4E5110_004E5110 **items; char unknown_0x04[8]; int count; };
 struct AL_4E5110_004E5110 {
     char pad_u2[0x12c];
     bool mResult;
@@ -95,5 +94,3 @@ bool AL_4E5110_004E5110::CanHandle()
     return mResult;
 }
 #pragma code_seg()
-// submitted: wave26-b; model claude-opus-5-5
-// fixes-bug: best draft releases p twice on the normal path and returns m12c instead of false on the fail path

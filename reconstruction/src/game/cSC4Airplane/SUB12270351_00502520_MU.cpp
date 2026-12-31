@@ -56,7 +56,10 @@ extern cRZRandomSuper *DAT_00b21af4_00502520;
 class cSC4Airplane_00502520
 {
 public:
-	VFN4 VFN4 VFN4 VFN
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30();
 	virtual void Remove(int32_t state);                       // +0x34
 	float EvaluateClearance_00502520(const cS3DVector3 &position, const cS3DVector3 &direction);   // 0x4FD790
 	void PickRunwayDirection(int32_t airport, cS3DVector3 &start, cS3DVector3 &direction, bool landing);
@@ -105,4 +108,3 @@ void cSC4Airplane_00502520::PickRunwayDirection(int32_t airport, cS3DVector3 &st
 	Remove(0);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

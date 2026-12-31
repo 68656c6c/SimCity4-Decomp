@@ -29,4 +29,3 @@ void cSC4QueryDialogWinProc_004C5690::CloseDialog(uint32_t buttonID)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -17,15 +17,23 @@ struct ColB970_007EB970 { unsigned char b, g, r, a;
     ColB970_007EB970(unsigned char r_, unsigned char g_, unsigned char b_, unsigned char a_) { a = a_; r = r_; g = g_; b = b_; }
  ColB970_007EB970& Set(unsigned char r_, unsigned char g_, unsigned char b_, unsigned char a_) { a = a_; r = r_; g = g_; b = b_; return *this; } };
 struct TextB970_007EB970 { V64 V4 V4 V1 V1 virtual void SetText(const IStrB970_007EB970&); };
-struct CtlB970_007EB970 { virtual void QI_007EB970(); virtual void AddRef(); virtual void Release(); virtual TextB970_007EB970* GetText(); V4 virtual void SetColor(int, ColB970_007EB970); };
+struct CtlB970_007EB970 { virtual void QI_007EB970(); virtual void AddRef(); virtual void Release(); virtual TextB970_007EB970* GetText();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void SetColor(int, ColB970_007EB970); };
 struct RefB970_007EB970 { CtlB970_007EB970* p; RefB970_007EB970() : p(0) {} ~RefB970_007EB970() { if (p) p->Release(); }
     void** AsPPVoid() { if (p) { CtlB970_007EB970* t = p; p = 0; t->Release(); } return (void**)&p; }
     CtlB970_007EB970* operator->() { return p; } };
 struct WinB970_007EB970 { V16 V16 V4 V1 virtual bool GetChild(unsigned, unsigned, void**); };
-struct SimB970_007EB970 { V4 V1 V1 virtual int IsActive(); V4 V1 V1 virtual float GetA(); V1 virtual float GetB(); };
+struct SimB970_007EB970 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual int IsActive();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual float GetA(); virtual void vfn_0x38(); virtual float GetB(); };
 struct AppB970_007EB970 { V16 V16 V16 V1 virtual SimB970_007EB970* GetSim(); };
 extern AppB970_007EB970* DAT_00b43cec_007EB970;
-struct View724_007EB970 { char pad_0xad[0x40c]; WinB970_007EB970* win; void UpdateMissionStatusPanel(); };
+struct View724_007EB970 { char unknown_0x00[0x40c]; WinB970_007EB970* win; void UpdateMissionStatusPanel(); };
 #pragma code_seg(".text$007EB970")
 void View724_007EB970::UpdateMissionStatusPanel() {
     if (!win) return;
@@ -52,4 +60,3 @@ void View724_007EB970::UpdateMissionStatusPanel() {
     }
 }
 #pragma code_seg()
-// submitted: f6-a; model claude-fable-5-2

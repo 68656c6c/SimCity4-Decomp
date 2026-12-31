@@ -1,4 +1,3 @@
-//@@block 004BDB50
 struct G173_R_004BDB50 { int a, b, c, d;
     __forceinline void Clamp(G173_R_004BDB50 *q, int w, int h) const {
         q->a = a; q->b = b; q->c = c + 1; q->d = d + 1;
@@ -58,7 +57,7 @@ struct G173_I_004BDB50 {
     virtual void Put(G173_R_004BDB50 *r, float f, int x, int y);
 };
 struct G173_004BDB50 {
-    char pad_0xad0[0x28];
+    char unknown_0x00[0x28];
     G173_I_004BDB50 *i;
     char pad_0x2c[0x34 - 0x2c];
     int f34, f38;

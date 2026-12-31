@@ -11,20 +11,14 @@
 #include "cISC4View3DWin.h"
 #include "cISC4ResidentialSimulator.h"
 #include "cISC4City.h"
-
-class cRZTime_007B8330
-{
-public:
-	uint32_t Seconds_007B8330() const;
-	uint32_t mTime;
-};
+#include "cRZTime.h"
 
 class cIGZDate_007B8330 : public cIGZUnknown
 {
 public:
 	virtual void Set(uint32_t day, uint32_t year) = 0;
 	virtual void Set(uint32_t month, uint32_t day, uint32_t year) = 0;
-	virtual void Set(const cRZTime_007B8330 &time) = 0;
+	virtual void Set(const cRZTime &time) = 0;
 	virtual void Set(uint32_t dateCode) = 0;
 	virtual void Set(const char *monthAbbr, uint32_t day, uint32_t year) = 0;
 	virtual void Copy(const cIGZDate_007B8330 &src) = 0;
@@ -84,7 +78,7 @@ public:
 
 	virtual void Set(uint32_t day, uint32_t year);
 	virtual void Set(uint32_t month, uint32_t day, uint32_t year);
-	virtual void Set(const cRZTime_007B8330 &time);
+	virtual void Set(const cRZTime &time);
 	virtual void Set(uint32_t dateCode);
 	virtual void Set(const char *monthAbbr, uint32_t day, uint32_t year);
 	virtual void Copy(const cIGZDate_007B8330 &src);
@@ -325,4 +319,3 @@ bool MakeSnapshotDescription_007B8330(cRZString &text)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

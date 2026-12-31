@@ -38,4 +38,3 @@ bool cRayUtil_007F9080::GetRay(int screenX, int screenY, cS3DVector3 *origin, cS
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

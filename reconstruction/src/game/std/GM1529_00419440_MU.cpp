@@ -1,5 +1,4 @@
 #include <vector>
-//@@block 00419440
 struct V41_00419440 { int k; };
 struct N41_00419440 { N41_00419440* next; V41_00419440 val; };
 struct HT41_00419440 { int hf; std::vector<void*> bk; unsigned bkt_num(const V41_00419440& v); };

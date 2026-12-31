@@ -1,4 +1,3 @@
-//@@block 005140A0
 // cSC4Automaton_005140A0 constructor. The member classes follow from the destructor 0x00513E60: smart pointers at +0x98, +0xb0 and
 // +0xcc, vectors at +0xb4, +0xc0, +0x110 and +0x1c8, a list at +0x188. Member names are inferred.
 #include <list>
@@ -120,4 +119,3 @@ cSC4Automaton_005140A0::cSC4Automaton_005140A0(int, cGZPersistResourceKey key) :
 		AddModelResourceKey_005140A0(key);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

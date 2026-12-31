@@ -1,8 +1,8 @@
 struct S_004B2DE0 { int x; void F005650A0(); };
-struct N_004B2DE0 { N_004B2DE0 *next; unsigned key; char pad_0x8[0x5c - 8]; void *p; char pad_0xad2[8]; S_004B2DE0 s; };
-void FUN_0090cf63(void *p);
+struct N_004B2DE0 { N_004B2DE0 *next; unsigned key; char pad_0x8[0x5c - 8]; void *p; char unknown_0x60[8]; S_004B2DE0 s; };
+void RZSTLFree(void *block);
 struct V_004B2DE0 { N_004B2DE0 **b, **e; unsigned size() const { return (unsigned)(e - b); } N_004B2DE0 *&operator[](unsigned i) { return b[i]; } };
-struct H_004B2DE0 { char pad_0xad[4]; V_004B2DE0 bk; char pad_0xad2[4]; int count; void F004B2610(N_004B2DE0 *n); void Erase(N_004B2DE0 **pn); };
+struct H_004B2DE0 { char unknown_0x00[4]; V_004B2DE0 bk; char unknown_0x0c[4]; int count; void F004B2610(N_004B2DE0 *n); void Erase(N_004B2DE0 **pn); };
 #pragma code_seg(".text$004B2DE0")
 void H_004B2DE0::Erase(N_004B2DE0 **pn)
 {
@@ -13,8 +13,8 @@ void H_004B2DE0::Erase(N_004B2DE0 **pn)
     if (cur == p) {
       bk[k] = cur->next;
       cur->s.F005650A0();
-      if (cur->p) FUN_0090cf63(cur->p);
-      FUN_0090cf63(cur);
+      if (cur->p) RZSTLFree(cur->p);
+      RZSTLFree(cur);
       --count;
     } else {
       N_004B2DE0 *next = cur->next;

@@ -14,4 +14,3 @@ Pair_92D185_0092D185::Pair_92D185_0092D185(const Pair_92D185_0092D185 &o) : firs
 {
 }
 #pragma code_seg()
-// submitted: noratheexplora

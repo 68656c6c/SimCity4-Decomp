@@ -4,8 +4,6 @@
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 #include "cS3DVector3.h"
-#define SLOT_00501080(n) virtual void vfn_##n();
-#define SLOT4_00501080(n) SLOT_00501080(n##0) SLOT_00501080(n##4) SLOT_00501080(n##8) SLOT_00501080(n##c)
 template <class T> inline const T &Max(const T &a, const T &b) { return a < b ? b : a; }
 template <class T> inline const T &Min_00501080(const T &a, const T &b) { return b < a ? b : a; }
 // the clamps and decays work on the member through a reference: the state is reloaded after them
@@ -24,9 +22,11 @@ inline bool Damp_00501080(float &value, float factor)        // true when the va
 inline float Length(const cS3DVector3 &v) { return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
 struct cEffectSet_00501080                                    // the member at +0x18c
 {
-	SLOT4_00501080(0x0) SLOT_00501080(0x10)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual void Update();                            // +0x14
-	SLOT_00501080(0x18) SLOT_00501080(0x1c) SLOT4_00501080(0x2)
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual bool Play(const cRZString &name, bool, bool);   // +0x30, the name is a guess
 };
 struct cInterpolatedValue_00501080                            // evaluated by 0x004FA960
@@ -210,4 +210,3 @@ bool cSC4Airplane_00501080::TranslatePlayerDriveCommands(tAutomataStatePlayerDri
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

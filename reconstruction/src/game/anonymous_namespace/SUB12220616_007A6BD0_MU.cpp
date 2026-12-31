@@ -33,4 +33,3 @@ void Downsample4x4_007A6BD0(uint32_t *dest, int destPitch, const uint32_t *sourc
 	while (--height);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

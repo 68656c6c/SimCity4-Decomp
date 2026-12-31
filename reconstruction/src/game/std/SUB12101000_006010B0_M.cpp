@@ -37,4 +37,3 @@ std::pair<T60B::iterator, bool> T60B::insert_unique(const T60B::value_type &__v)
     return std::pair<iterator, bool>(__j, false);
 }
 // @place 006010B0 ?insert_unique@?$_Rb_tree@UStr60B@@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@U?$_Select1st@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@@3@UCmp60B@@V?$allocator@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUStr60B@@UV60B@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBUStr60B@@UV60B@@@2@@Z
-// submitted: noratheexplora; model claude-opus-5-5

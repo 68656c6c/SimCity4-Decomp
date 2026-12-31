@@ -23,4 +23,3 @@ void FUN_0083cc00_0083CC00(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBuffe
     } while (--n);
 }
 #pragma code_seg()
-// submitted: noratheexplora

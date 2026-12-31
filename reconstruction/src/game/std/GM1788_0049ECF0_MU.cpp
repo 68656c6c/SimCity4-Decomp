@@ -11,7 +11,7 @@ struct Ob11_0049ECF0 { L11_0049ECF0 *head; };
 struct In11_0049ECF0 { Ob11_0049ECF0 **b; Ob11_0049ECF0 **e; int c; int size() const { return e - b; } };
 void __cdecl FUN_005d99a0_0049ECF0(Ser11_0049ECF0 *s, unsigned v);
 struct T11_0049ECF0 {
-    char pad_0xad[0x18];
+    char unknown_0x00[0x18];
     int m18, m1c, m20, m24, m28, m2c, m30;
     In11_0049ECF0 *b, *e;
     bool Write(Ser11_0049ECF0 *s);
@@ -29,8 +29,7 @@ bool T11_0049ECF0::Write(Ser11_0049ECF0 *s)
     s->V8(m24);
     s->V8(m28);
     s->V8(m2c);
-    int a_107 = e - b;
-    s->V9(a_107);
+    s->V9(e - b);
     int n = e - b;
     for (int i = 0; i < n; i++)
     {

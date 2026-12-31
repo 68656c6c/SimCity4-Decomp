@@ -1,6 +1,4 @@
-//@@block 00588B10
-typedef unsigned int undefined4;
-undefined4 *  FUN_00588b10(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
+unsigned int *  FUN_00588b10(unsigned int *arg1, unsigned int *arg2, unsigned int *arg3);
 
 
 
@@ -29,18 +27,18 @@ undefined4 *  FUN_00588b10(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3)
 
 
 
-struct SL_00588B10 { void Init(undefined4 a, undefined4 b, void *c); };
+struct SL_00588B10 { void Init(unsigned int a, unsigned int b, void *c); };
 #pragma code_seg(".text$00588B10")
-undefined4 *  FUN_00588b10(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3)
+unsigned int *  FUN_00588b10(unsigned int *arg1, unsigned int *arg2, unsigned int *arg3)
 {
-  undefined4 *pu1;
-  undefined4 *pu2;
+  unsigned int *pu1;
+  unsigned int *pu2;
   
   pu1 = arg3;
   if (arg1 != arg2) {
     pu2 = arg1 + 3;
     do {
-      if (pu1 != (undefined4 *)0x0) {
+      if (pu1 != (unsigned int *)0x0) {
         *pu1 = 0;
         pu1[1] = 0;
         pu1[2] = 0;

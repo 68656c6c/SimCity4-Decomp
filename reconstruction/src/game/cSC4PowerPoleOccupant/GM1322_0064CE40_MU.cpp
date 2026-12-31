@@ -1,12 +1,7 @@
-//@@block 0064CE40
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 #define F64_0064CE40(T, o) (*(T*)((char*)this + (o)))
-struct S8_64_0064CE40 { V1 V1 V1 virtual void Init3(); V1 virtual bool IsInit(); };
-struct S24_64_0064CE40 { V1 V1 V1 virtual void SetOcc(int a); };
-struct G43_64_0064CE40 { char pad_0xad[0xc]; int c; int d; };
+struct S8_64_0064CE40 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Init3(); virtual void vfn_0x10(); virtual bool IsInit(); };
+struct S24_64_0064CE40 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void SetOcc(int a); };
+struct G43_64_0064CE40 { char unknown_0x00[0xc]; int c; int d; };
 extern G43_64_0064CE40* g_b43dd8_0064CE40;
 extern char g_b46764_0064CE40;
 bool StaticInit64_0064CE40();
@@ -18,7 +13,10 @@ struct Vec64_0064CE40 {
     void clear() { erase(b, e); }
 };
 struct PP64_0064CE40 {
-    V4 V4 V4 virtual void Show(int a);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void Show(int a);
     bool Init(int a, int b);
     bool LoadModel_0064CE40();
     void InitConnectionPoints_0064CE40();

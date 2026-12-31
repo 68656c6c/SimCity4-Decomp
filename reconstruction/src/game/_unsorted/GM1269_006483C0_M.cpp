@@ -1,4 +1,3 @@
-//@@block 006483C0
 extern char vt_aa962c_6483c0[], vt_aa1f38_6483c0[], vt_aa9578_6483c0[], vt_aa955c_6483c0[], vt_aa94f8_6483c0[], vt_aa94e0_6483c0[], vt_aa94d0_6483c0[], vt_aa94cc_6483c0[], vt_aa9480_6483c0[];
 struct UOcc_6483c0 { UOcc_6483c0* Ctor(int md); };
 struct C_6483c0 : UOcc_6483c0 {

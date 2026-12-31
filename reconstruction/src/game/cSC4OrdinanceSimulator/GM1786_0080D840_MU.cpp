@@ -1,19 +1,22 @@
-//@@block 0080D840
 #include <map>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define VS1 virtual void VP(vslot,__COUNTER__)();
-#define VS4 VS1 VS1 VS1 VS1
 struct IOrd_0080D840 {
-    VS4 VS1 VS1 virtual unsigned GetID();
-    VS4 VS4 VS1 VS1 virtual bool IsAvailable();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual unsigned GetID();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual bool IsAvailable();
     virtual bool IsIncome();
-    VS1 virtual __int64 GetMonthlyAmount();
+    virtual void vfn_0x4c(); virtual __int64 GetMonthlyAmount();
     virtual bool IsOn();
 };
 #pragma pack(push, 4)
 struct cSC4OrdinanceSimulator_0080D840 {
-    VS4 VS4 VS1 VS1 virtual void SetOrdinanceAvailable_0080D840(unsigned, bool);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void SetOrdinanceAvailable_0080D840(unsigned, bool);
     int pad[5];
     __int64 expense;
     __int64 income;

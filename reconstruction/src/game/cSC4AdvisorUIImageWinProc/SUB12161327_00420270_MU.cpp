@@ -12,4 +12,3 @@ struct D_420270_00420270 : X_420270_00420270, Y_420270_00420270 {
 #pragma code_seg(".text$00420270")
 D_420270_00420270::~D_420270_00420270() {}
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

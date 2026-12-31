@@ -1,4 +1,3 @@
-//@@block 0078D720
 struct G150W_0078D720_0078D720 {
     virtual void vfn_0x0();
     virtual void vfn_0x4();

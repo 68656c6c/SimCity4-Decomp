@@ -26,7 +26,14 @@ class cISCPropertyHolder;
 #define SLOT_006F6610(n) virtual void vfn_##n();
 #define SLOTS4_006F6610(n) SLOT_006F6610(n##0) SLOT_006F6610(n##1) SLOT_006F6610(n##2) SLOT_006F6610(n##3)
 #define SLOTS16_006F6610(n) SLOTS4_006F6610(n##0) SLOTS4_006F6610(n##1) SLOTS4_006F6610(n##2) SLOTS4_006F6610(n##3)
-class cIOverlay_006F6610 { public: SLOTS16_006F6610(a) SLOTS4_006F6610(b) SLOT_006F6610(c0) SLOT_006F6610(c1) virtual void Attach(cISCPropertyHolder *model, int property); };
+class cIOverlay_006F6610 { public:
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void Attach(cISCPropertyHolder *model, int property); };
 class cIOverlayManager_006F6610
 {
 public:
@@ -36,17 +43,33 @@ public:
 class cISimGrid_006F6610
 {
 public:
-	SLOTS16_006F6610(a) virtual float GetCellsPerMeter(); SLOT_006F6610(b0) SLOT_006F6610(b1) virtual void WorldToCell(float x, float z, int *cellX, int *cellZ);
-	SLOTS4_006F6610(c) virtual int GetData();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual float GetCellsPerMeter(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void WorldToCell(float x, float z, int *cellX, int *cellZ);
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual int GetData();
 };
-class cIResultGrid_006F6610 { public: SLOTS16_006F6610(a) SLOTS4_006F6610(b) SLOTS4_006F6610(c) virtual int GetData(); };
-class cIStationInfo_006F6610 { public: SLOTS4_006F6610(a) SLOT_006F6610(b0) SLOT_006F6610(b1) SLOT_006F6610(b2) virtual void GetVehicleSlots_006F6610(cISC4Occupant *station, int kind, unsigned *first, unsigned *count); };
+class cIResultGrid_006F6610 { public:
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual int GetData(); };
+class cIStationInfo_006F6610 { public:
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void GetVehicleSlots_006F6610(cISC4Occupant *station, int kind, unsigned *first, unsigned *count); };
 class cProtectionBase_006F6610
 {
 public:
-	SLOTS4_006F6610(a) SLOTS4_006F6610(b) SLOT_006F6610(c0) SLOT_006F6610(c1)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void ProtectionSetStationAvailabilityFlags_006F6610(cISC4Occupant *station, unsigned mask);
-	SLOT_006F6610(d0) SLOT_006F6610(d1) SLOT_006F6610(d2)
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual bool ProtectionGetStationEffect_006F6610(cISC4Occupant *station, ProtectionInfo_006F6610 *info);
 	virtual void ProtectionSetStationBaseCallNumber_006F6610(cISC4Occupant *station, unsigned first);
 };
@@ -124,4 +147,3 @@ void cSC4ProtectionSimulator_006F6610::AddStation(cISC4Occupant *station)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

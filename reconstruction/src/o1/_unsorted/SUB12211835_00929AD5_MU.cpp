@@ -98,4 +98,3 @@ int d18Link_00929AD5::Bind(int a, d18H_00929AD5 *b, d18H_00929AD5 *c)
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

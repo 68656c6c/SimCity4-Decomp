@@ -91,4 +91,3 @@ void T1AddZones_008A35EA(T1Cache_008A35EA *t, long scale, long *vals, int n, lon
 	*outN = k + 1;
 }
 #pragma code_seg()
-// submitted: alfrothull; model Claude Opus 5.6

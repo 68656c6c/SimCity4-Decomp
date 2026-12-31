@@ -2,13 +2,6 @@ struct N;
 struct Ob_00655520 { void Fn_008090e0_00655520(); };
 struct N { N *next; unsigned key; Ob_00655520 *val; };
 #define ADV(n, key) { N *nx = (n)->next; if (nx) (n) = nx; else { unsigned i = (key) % (unsigned)(t->e - t->b); unsigned cnt = t->e - t->b; (n) = 0; do { i++; if (i >= cnt) break; (n) = t->b[i]; } while (!(n)); } }
-//@@block 00655520
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Tex7_00655520 { void Release(); };
 struct HN7_00655520 { HN7_00655520* next; unsigned key; Tex7_00655520* val; };
 struct HT7_00655520;
@@ -16,7 +9,10 @@ struct It7_00655520 { HN7_00655520* cur; HT7_00655520* ht; };
 struct BV7_00655520 { HN7_00655520** b; HN7_00655520** e; unsigned size() const { return e - b; } HN7_00655520* operator[](unsigned i) const { return b[i]; } };
 struct HT7_00655520 { int h; BV7_00655520 v; void begin(It7_00655520* out); };
 struct K7_00655520 { unsigned a, b, c; };
-struct DB7_00655520 { V4 V1 V1 virtual void s6(K7_00655520*, Tex7_00655520**); };
+struct DB7_00655520 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void s6(K7_00655520*, Tex7_00655520**); };
 extern unsigned g7_b46834_00655520;
 extern HT7_00655520 g7_b46840_00655520;
 extern DB7_00655520* g7_b4682c_00655520;

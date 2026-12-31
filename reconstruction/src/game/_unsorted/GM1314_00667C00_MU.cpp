@@ -1,4 +1,3 @@
-//@@block 00667C00
 struct G1314_N_00667C00_00667C00 { int pad[2]; G1314_N_00667C00_00667C00* l; G1314_N_00667C00_00667C00* r; unsigned k1; unsigned k2; unsigned k3; };
 struct G1314_H_00667C00_00667C00 { G1314_N_00667C00_00667C00* root; };
 struct G1314_K_00667C00_00667C00 { unsigned a; unsigned b; unsigned c; };

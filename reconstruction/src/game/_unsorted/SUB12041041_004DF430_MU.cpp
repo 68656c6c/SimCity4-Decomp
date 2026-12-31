@@ -1,4 +1,3 @@
-//@@block 004DF430
 #include <string>
 struct __declspec(novtable) ZIS_004DF430_004DF430 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
 class ZRS_004DF430_004DF430 : public ZIS_004DF430_004DF430, public std::string {
@@ -52,4 +51,3 @@ bool __stdcall Fn4df430_004DF430(unsigned n, ZRS_004DF430_004DF430 *file)
     return ok;
 }
 #pragma code_seg()
-// submitted: wave28-b; model Claude Opus 5.5

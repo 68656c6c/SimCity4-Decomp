@@ -214,5 +214,3 @@ bool cSndStream3D_00877D7A_00877D7A::CreateBuffer(bool restart)
 	return true;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.5

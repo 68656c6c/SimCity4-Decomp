@@ -1,6 +1,6 @@
 struct G136E_00659410 { int a, b, c; };
 struct cSC4UndergroundNetworkTool_00659410 {
-    char pad_0xad[0x98];
+    char unknown_0x00[0x98];
     G136E_00659410* b0;
     G136E_00659410* e0;
     void* GetCellInfo_00633220(int);

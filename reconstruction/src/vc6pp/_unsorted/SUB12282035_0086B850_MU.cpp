@@ -56,4 +56,3 @@ int Vol_0086B850(Channel_0086B850* channel)
     return 16;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

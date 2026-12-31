@@ -1,8 +1,6 @@
-//@@block 0081F6F0
 extern "C" int __stdcall WSACleanup_0081F6F0(void);
 extern "C" int __stdcall WSAGetLastError_0081F6F0(void);
 extern "C" __declspec(dllimport) int __stdcall FreeLibrary_0081F6F0(void *);
-void __cdecl FUN_005e5620_0081F6F0(void*);
 struct IA_0081F6F0_0081F6F0 { virtual void a0_0081F6F0(); };
 struct IB_0081F6F0_0081F6F0 { virtual void b0_0081F6F0(); };
 struct B_0081F6F0_0081F6F0 : IA_0081F6F0_0081F6F0, IB_0081F6F0_0081F6F0 { char pad_0x8[0x20 - 8]; ~B_0081F6F0_0081F6F0(); };
@@ -17,6 +15,6 @@ V_0081F6F0_0081F6F0::~V_0081F6F0_0081F6F0()
             f24 = WSAGetLastError_0081F6F0();
         }
     }
-    lib->m.~H2_0081F6F0(); FUN_005e5620_0081F6F0(lib);
+    lib->m.~H2_0081F6F0(); operator delete(lib);
 }
 #pragma code_seg()

@@ -1,4 +1,4 @@
-//@@block 0060A7D0
+// 0060A7D0
 struct G106Q_0060A7D0_00829920 {
 	virtual void v0_00829920(); virtual void AddRef();
 	bool QueryInterface(unsigned id, void** out);

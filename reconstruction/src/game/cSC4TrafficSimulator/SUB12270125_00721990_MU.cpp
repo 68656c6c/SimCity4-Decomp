@@ -929,4 +929,3 @@ bool cSC4TrafficSimulator_00721990::Read(cIGZIStream_00721990 *stream)
 	return stream->GetError() == 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

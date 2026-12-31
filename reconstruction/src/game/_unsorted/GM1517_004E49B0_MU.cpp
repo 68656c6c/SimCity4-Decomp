@@ -1,10 +1,12 @@
-//@@block 004E49B0
 template <int N> struct Idx_49B0_004E49B0 {};
 template <int N> struct Fill_49B0_004E49B0 : Fill_49B0_004E49B0<N - 1> { virtual void f(Idx_49B0_004E49B0<N>) = 0; };
 template <> struct Fill_49B0_004E49B0<0> {};
 struct BP_49B0_004E49B0 { int kind; int d[15]; BP_49B0_004E49B0(const BP_49B0_004E49B0 &o); ~BP_49B0_004E49B0(); };
 struct Occ_49B0_004E49B0 : Fill_49B0_004E49B0<46> { virtual int GetID(int) = 0; };
-struct Mgr_49B0_004E49B0 : Fill_49B0_004E49B0<6> { virtual Occ_49B0_004E49B0 *Get(int, int, int) = 0; };
+struct Mgr_49B0_004E49B0 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0;
+    virtual Occ_49B0_004E49B0 *Get(int, int, int) = 0; };
 struct Prof_49B0_004E49B0 : Fill_49B0_004E49B0<39> { virtual BP_49B0_004E49B0 *Profile(int) = 0; };
 extern Mgr_49B0_004E49B0 *DAT_00b43d08_004E49B0;
 extern Prof_49B0_004E49B0 *DAT_00b43d68_004E49B0;

@@ -5,7 +5,7 @@ struct OS_509D90_00509D90 {
     virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual bool GetError();
 };
 void __cdecl F5da580_509D90_00509D90(OS_509D90_00509D90* s, void* p);
-struct Base_509D90_00509D90 { char pad_0xad[0x28]; bool BaseWrite_00509D90(OS_509D90_00509D90* s); };
+struct Base_509D90_00509D90 { char unknown_0x00[0x28]; bool BaseWrite_00509D90(OS_509D90_00509D90* s); };
 struct W509D90_00509D90 : Base_509D90_00509D90 { char f28[12]; int f34, f38; bool Write(OS_509D90_00509D90* s); };
 struct W509DE0_00509D90 : Base_509D90_00509D90 { int f28, f2c; unsigned char f30; bool Write(OS_509D90_00509D90* s); };
 struct W509E30_00509D90 : Base_509D90_00509D90 { int f28, f2c; bool Write(OS_509D90_00509D90* s); };

@@ -10,7 +10,7 @@ struct LN_5188C0_005188C0 { LN_5188C0_005188C0 *next; LN_5188C0_005188C0 *prev; 
 struct HN_5188C0_005188C0 { HN_5188C0_005188C0 *next; unsigned key; LN_5188C0_005188C0 *list; };
 struct Sub_5188C0_005188C0 { void Do_00517B70(C_5188C0_005188C0 *c); };
 struct M_5188C0_005188C0 {
-    char pad_0xad[0x1c];
+    char unknown_0x00[0x1c];
     Sub_5188C0_005188C0 sub;
     char pad_0x1d[0x5c - 0x1d];
     struct Bkts_005188C0
@@ -42,4 +42,3 @@ bool M_5188C0_005188C0::Run(unsigned k)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

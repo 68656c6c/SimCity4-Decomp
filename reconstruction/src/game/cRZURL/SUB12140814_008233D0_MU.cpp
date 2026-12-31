@@ -1,4 +1,3 @@
-//@@block 008233D0
 #include "cRZURL.h"
 #include <stdio.h>
 #include <string.h>
@@ -32,4 +31,3 @@ bool cRZURL::MakeURLStringFromComponents()
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

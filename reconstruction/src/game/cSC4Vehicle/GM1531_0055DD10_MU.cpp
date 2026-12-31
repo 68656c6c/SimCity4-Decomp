@@ -1,4 +1,3 @@
-//@@block 0055DD10
 struct C55D_0055DD10 {
     void Clear55be00_0055DD10();
     virtual void v0_0055DD10(); virtual void v1_0055DD10(); virtual void v2_0055DD10(); virtual void v3(); virtual void v4(); virtual void v5_0055DD10(); virtual void v6_0055DD10(); virtual void v7_0055DD10();

@@ -47,4 +47,3 @@ C_006B7310_006B7310::C_006B7310_006B7310()
   field_0xDC = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,5 +1,4 @@
 #include "cISC4City.h"
-//@@block 0054E1A0
 // cSC4TrafficAutomaton_0054E1A0::UpdateCollision: stops the automaton behind a blocked tile or vehicle, lets it go again when the way is free.
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -24,7 +23,10 @@ extern float DAT_00b21c74_0054E1A0;
 class cISC4PathInfo_0054E1A0
 {
 public:
-	V4 V4 V4 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30();
 	virtual bool vfn_0x34(int side);                                            // +0x34
 };
 
@@ -116,4 +118,3 @@ void cSC4TrafficAutomaton_0054E1A0::UpdateCollision()
 	Go_0054E1A0();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

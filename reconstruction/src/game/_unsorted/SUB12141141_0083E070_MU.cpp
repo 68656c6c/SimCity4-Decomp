@@ -33,4 +33,3 @@ void __stdcall Fill_0083E070_0083E070(unsigned* spans, int n, cGZBufferSurfaceDe
     } while (--n);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -12,4 +12,3 @@ struct L_00A75030 { N_00A75030 *h;
 #pragma code_seg(".text$00A75030")
 __declspec(selectany) L_00A75030 g_00A75030;
 #pragma code_seg()
-// submitted: s2-a; model opus

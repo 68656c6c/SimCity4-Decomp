@@ -185,4 +185,3 @@ cSC4UndergroundConnectionOccupant_00654F00::cSC4UndergroundConnectionOccupant_00
     mMatrix_0x110.SetIdentity();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

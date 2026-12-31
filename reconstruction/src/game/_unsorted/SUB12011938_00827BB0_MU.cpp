@@ -21,4 +21,3 @@ void Blit444To1555Keyed_00827BB0_00827BB0(int w, int h, Surface16_00827BB0_00827
   } while (--h);
 }
 #pragma code_seg()
-// submitted: wave8-d; model claude-opus-5-5

@@ -1,13 +1,11 @@
-//@@block 004BB160
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Ref_004BB160 { V1 V1 virtual void Release(); virtual void Done(int); };
+struct Ref_004BB160 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void Done(int); };
 struct Sinner_004BB160 { char* b; char* e; char* c; };
-struct Mgr_004BB160 { V4 V1 virtual char Has(char*); virtual char Get(int,int,Ref_004BB160**); };
+struct Mgr_004BB160 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char Has(char*); virtual char Get(int,int,Ref_004BB160**); };
 extern "C" Sinner_004BB160* FUN_0041e270_004BB160(Sinner_004BB160*,void*,const char*);
-extern "C" void FUN_0090cf63_004BB160(void*);
+void RZSTLFree(void *block);
 struct Trig_004BB160 {
   char pad_u1[0x70]; Mgr_004BB160* m70; char m74[0x14]; int m88; char m8c; char m8d; char m8e; char p8f; Ref_004BB160* m90; Ref_004BB160* m94; Ref_004BB160* m98; Ref_004BB160* m9c; Ref_004BB160* ma0;
   void Set(int id);
@@ -32,7 +30,7 @@ void Trig_004BB160::Set(int id)
     m8d = mg->Has(a_50);
     if (tmp.b)
     {
-        FUN_0090cf63_004BB160(tmp.b);
+        RZSTLFree(tmp.b);
     }
     nm = s ? m74 + 4 : 0;
     mg = m70;
@@ -40,7 +38,7 @@ void Trig_004BB160::Set(int id)
     m8e = mg->Has(a_5);
     if (tmp.b)
     {
-        FUN_0090cf63_004BB160(tmp.b);
+        RZSTLFree(tmp.b);
     }
     if (m8d || m8e)
     {

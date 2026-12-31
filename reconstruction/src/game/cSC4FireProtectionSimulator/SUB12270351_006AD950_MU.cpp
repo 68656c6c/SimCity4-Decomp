@@ -44,4 +44,3 @@ SC4Percentage cSC4FireProtectionSimulator_006AD950::GetChanceOfStrike()
     return chance;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 00581C10
 struct gm1261_A_RC_00581C10 { gm1261_A_RC_00581C10(); ~gm1261_A_RC_00581C10(); virtual unsigned AddRef(); virtual unsigned Release(); unsigned n; };
 struct gm1261_A_I_00581C10 { virtual bool QI_00581C10(unsigned, void **) = 0; };
 struct gm1261_A_X_00581C10 : gm1261_A_I_00581C10, gm1261_A_RC_00581C10 {

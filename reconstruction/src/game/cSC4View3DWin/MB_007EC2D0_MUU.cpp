@@ -1,10 +1,9 @@
-//@@block 007EC2D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct IW_007EC2D0_007EC2D0 { V1 V1 virtual void Release(); V1 virtual bool f10(int a); virtual void f14(int a, int b); };
+struct IW_007EC2D0_007EC2D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual bool f10(int a); virtual void f14(int a, int b); };
 struct Ref_007EC2D0_007EC2D0 {
     IW_007EC2D0_007EC2D0* p;
     __forceinline Ref_007EC2D0_007EC2D0() { p = 0; }
@@ -12,14 +11,24 @@ struct Ref_007EC2D0_007EC2D0 {
     void** PP();
 };
 struct Win { V16 V16 V4 V1 virtual bool f94(unsigned id, int a, void* out); };
-struct TT_007EC2D0_007EC2D0 { V1 V1 V1 virtual bool fc(int a); };
-struct GG_007EC2D0_007EC2D0 { V16 V4 V1 V1 virtual bool f58(); };
-struct UU_007EC2D0_007EC2D0 { V4 V1 virtual void f14(); };
+struct TT_007EC2D0_007EC2D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool fc(int a); };
+struct GG_007EC2D0_007EC2D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual bool f58(); };
+struct UU_007EC2D0_007EC2D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f14(); };
 extern GG_007EC2D0_007EC2D0* g_gg_007EC2D0_007EC2D0;
 char SetBtn_007EC2D0_007EC2D0(Win* w, int id, int a);
 struct View_007EC2D0_007EC2D0 {
     V16 V16 V16 V4 V4 V1 V1 V1 virtual void fec_007EC2D0_007EC2D0();
-    char pad_0xad0[0x10];
+    char unknown_0x04[0x10];
     TT_007EC2D0_007EC2D0* m14;
     char pad_0x18[0x125 - 0x18];
     char m125;

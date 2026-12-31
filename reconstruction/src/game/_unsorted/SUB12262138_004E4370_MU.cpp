@@ -76,5 +76,3 @@ bool cOccupantFilter_004E4370_004E4370::IsMatch(cIGZUnknown *occupant)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6

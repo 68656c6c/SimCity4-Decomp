@@ -1,4 +1,3 @@
-//@@block 006679F0
 struct K667_006679F0 { unsigned a, b, c; };
 struct N667_006679F0 { int f0, f4; N667_006679F0 *left; N667_006679F0 *right; K667_006679F0 k; };
 inline bool Less667_006679F0(const K667_006679F0 &x, const K667_006679F0 &y)

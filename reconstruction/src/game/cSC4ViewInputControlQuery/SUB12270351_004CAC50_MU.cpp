@@ -40,4 +40,3 @@ bool cSC4ViewInputControlQuery_004CAC50_004CAC50::Query()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

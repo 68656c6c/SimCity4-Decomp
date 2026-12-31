@@ -1,14 +1,14 @@
-//@@block 005811F0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-extern "C" void* Alloc_90cf54_005811F0(unsigned);
+void *RZSTLAlloc(unsigned size);
 extern int g_a80810_005811F0;
 struct SS58_005811F0 { void* vt; char* b; char* e; char* c; int x;
-    SS58_005811F0() { b = 0; e = 0; c = 0; b = (char*)Alloc_90cf54_005811F0(8); e = b; c = b + 8; *b = 0; vt = &g_a80810_005811F0; x = 0; }
+    SS58_005811F0() { b = 0; e = 0; c = 0; b = (char*)RZSTLAlloc(8); e = b; c = b + 8; *b = 0; vt = &g_a80810_005811F0; x = 0; }
     ~SS58_005811F0(); };
-struct St58_005811F0 { V4 V4 V4 V1 V1 V1 virtual void Read(SS58_005811F0*); };
+struct St58_005811F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void Read(SS58_005811F0*); };
 struct Str58_005811F0 { char* b; char* e; bool Assign(char*, char*, char*); };
 #ifndef SC4_PLACEMENT_NEW
 #define SC4_PLACEMENT_NEW
@@ -37,10 +37,3 @@ St58_005811F0* F5811F0_005811F0(St58_005811F0* s, Str58_005811F0* out)
     return s;
 }
 #pragma code_seg()
-
-
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

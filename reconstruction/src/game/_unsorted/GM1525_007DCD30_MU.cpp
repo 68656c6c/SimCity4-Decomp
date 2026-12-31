@@ -1,8 +1,7 @@
-//@@block 007DCD30
 #include <vector>
 struct P_7DCD30_007DCD30 { int a, b; P_7DCD30_007DCD30(int x, int y) : a(x), b(y) {} };
 struct S_7DCD30_007DCD30 {
-    char pad_0xad[0x10];
+    char unknown_0x00[0x10];
     std::vector<P_7DCD30_007DCD30> v;
     void Add(int a, int b);
 };

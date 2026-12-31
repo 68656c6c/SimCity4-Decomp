@@ -37,4 +37,3 @@ void cGZDrawContextRenderToBuffer::SetGradientTransform(const float (*matrix)[4]
 		hasGradient = false;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

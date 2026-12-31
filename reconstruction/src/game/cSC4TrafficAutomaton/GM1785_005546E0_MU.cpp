@@ -1,4 +1,3 @@
-//@@block 005546E0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -17,13 +16,16 @@ struct OD_005546E0 {
 };
 extern int DAT_00a952e0_005546E0;
 struct EM_005546E0 { int FUN_00554160(int, int, int, void *); };
-struct S174_005546E0 { char pad_0xad[0xab8]; EM_005546E0 em; };
+struct S174_005546E0 { char unknown_0x00[0xab8]; EM_005546E0 em; };
 struct PS_005546E0 { int FUN_00584250(OD_005546E0 *, int); };
 int FUN_00585110_005546E0();
 struct DQ1_005546E0 { void FUN_006db440(); };
 struct DQ2_005546E0 { void FUN_00554280(); };
 struct ARC_005546E0 { unsigned FUN_0054db10(void *); };
-struct IW_005546E0 { V8 virtual char s8(int); virtual char s9(int); };
+struct IW_005546E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual char s8(int); virtual char s9(int); };
 struct TA_005546E0 {
     V4 V1 virtual void *s5_005546E0(); V16 V8 virtual void s30_005546E0(int, int); V4 V1 virtual void s36_005546E0(int, float); V64 V64 V8 V1 virtual S174_005546E0 *s174_005546E0();
     char HandleEnterState(char *st);

@@ -1,4 +1,3 @@
-//@@block 006F4E90
 #include <hash_map>
 #include <list>
 #define VP_(a,b) a##b
@@ -12,19 +11,56 @@ typedef unsigned int u32_006F4E90;
 typedef unsigned char u8_006F4E90;
 struct Flag621_006F4E90 { bool v; };
 struct P621_006F4E90 { V16 V4 V1 virtual void s21(int*, int*); virtual void s22(u8_006F4E90*, u8_006F4E90*); V4 V4 V4 V1 V1 virtual char s37(); };
-struct Q621_006F4E90 { V16 V4 V1 V1 virtual void s22(u8_006F4E90*, u8_006F4E90*); };
-struct Lots621_006F4E90 { V4 V1 V1 virtual Q621_006F4E90* s6(int, int, int); };
-struct Prop621_006F4E90 { V4 V4 V4 V1 V1 virtual void s14(float*, float*); V1 virtual void s16(int); V4 virtual void s21(int, Flag621_006F4E90); virtual void z22_006F4E90(); };
-struct Prop621b_006F4E90 { V16 V4 V1 virtual void s21(int, int); };
+struct Q621_006F4E90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void s22(u8_006F4E90*, u8_006F4E90*); };
+struct Lots621_006F4E90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual Q621_006F4E90* s6(int, int, int); };
+struct Prop621_006F4E90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void s14(float*, float*); virtual void vfn_0x3c(); virtual void s16(int);
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void s21(int, Flag621_006F4E90); virtual void z22_006F4E90(); };
+struct Prop621b_006F4E90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual void s21(int, int); };
 struct Msg621_006F4E90 {
-  V1 virtual void AddRef(); virtual void Release(); V1 virtual u32_006F4E90 Type(); virtual void SetType(u32_006F4E90);
-  V1 V1 V1 virtual int s9(); virtual int s10(); virtual void s11(int); V1 V1 virtual int s14(); V1 virtual void s16(int);
-  V1 V1 virtual u32_006F4E90 s19(); V1 virtual void s21(int); V1 V1 virtual int s24(); V4 V1 V1 V1 virtual P621_006F4E90* s32();
+  virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual u32_006F4E90 Type(); virtual void SetType(u32_006F4E90);
+  virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual int s9(); virtual int s10(); virtual void s11(int); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual int s14(); virtual void vfn_0x3c(); virtual void s16(int);
+  virtual void vfn_0x44(); virtual void vfn_0x48(); virtual u32_006F4E90 s19(); virtual void vfn_0x50(); virtual void s21(int); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual int s24();
+      virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+      virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+      virtual P621_006F4E90* s32();
 };
-struct Clock621_006F4E90 { V4 V1 V1 virtual int s6(); V1 V1 V1 virtual u32_006F4E90 s10(); V1 V1 virtual u32_006F4E90 s13(); };
-struct Mode621_006F4E90 { V4 V4 V1 virtual char s9(); };
-struct Rng621_006F4E90 { V4 V1 V1 V1 virtual int s7(); };
-struct Bus621_006F4E90 { V4 virtual void s4(Msg621_006F4E90*, int); };
+struct Clock621_006F4E90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual int s6(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual u32_006F4E90 s10(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual u32_006F4E90 s13(); };
+struct Mode621_006F4E90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual char s9(); };
+struct Rng621_006F4E90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int s7(); };
+struct Bus621_006F4E90 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void s4(Msg621_006F4E90*, int); };
 extern Clock621_006F4E90* g_b43dbc_006F4E90;
 extern Mode621_006F4E90* g_b43ddc_006F4E90;
 extern Rng621_006F4E90* g_b43d5c_006F4E90;
@@ -114,8 +150,7 @@ bool Tgt621_006F4E90::DoMessage(Msg621_006F4E90* m)
         }
         case 0x44778234:
         {
-            Clock621_006F4E90* c_27 = g_b43dbc_006F4E90;
-            Clock621_006F4E90* c = c_27;
+            Clock621_006F4E90* c = g_b43dbc_006F4E90;
             if (c)
             {
                 int v = m->s14();
@@ -305,4 +340,3 @@ bool Tgt621_006F4E90::DoMessage(Msg621_006F4E90* m)
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -1,14 +1,12 @@
-//@@block 004B4000
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
-struct A_4B4000 { V4 V1 V1 virtual void f6(void *, unsigned); };
-struct R_4B4000 { V1 V1 virtual void Release(); };
+struct A_4B4000 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f6(void *, unsigned); };
+struct R_4B4000 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 A_4B4000 *FUN_00602600();
 extern A_4B4000 *DAT_00b43ccc;
 struct S_4B4000 {

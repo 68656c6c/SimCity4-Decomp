@@ -1,4 +1,3 @@
-//@@block 00615840
 #include <string.h>
 #pragma intrinsic(memset)
 struct TT_00615840_00615840 {};

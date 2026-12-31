@@ -1,4 +1,3 @@
-//@@block 007C10F0
 // Resizes an image row by row: each source row goes through the converter into 32-bit pixels, is resampled horizontally
 // into a ring of rows, and every target row is the vertical filter over that ring (names inferred).
 #include <vector>
@@ -90,6 +89,3 @@ void Resample(char *dest, int destPitch, char *source, int sourcePitch, int dest
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/GM903_007BFFC0_M.cpp
-// merge-vas: 007C10F0

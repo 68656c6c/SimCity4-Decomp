@@ -423,4 +423,3 @@ bool cSC4TrafficSimulator::WorkOnCreateMaps(const cSC4LimitTimer_0071A0C0 &limit
 	return false;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

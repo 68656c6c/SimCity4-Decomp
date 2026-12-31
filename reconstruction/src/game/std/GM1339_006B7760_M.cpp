@@ -1,4 +1,3 @@
-//@@block 006B7760
 #include <vector>
 struct E_006B7760 {
     std::vector<int> v; int x;

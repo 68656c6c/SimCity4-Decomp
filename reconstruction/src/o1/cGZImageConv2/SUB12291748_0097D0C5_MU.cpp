@@ -149,4 +149,3 @@ bool cGZImageConv2_0097D0C5::LoadBmp(cIGZPersistDBSerialRecord *rec, const tFmt_
 	return result;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -93,4 +93,3 @@ void ApplyGridToGrid_0068C270_0068C270(cISC4SimGrid_0068C270<short> *target, cIS
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

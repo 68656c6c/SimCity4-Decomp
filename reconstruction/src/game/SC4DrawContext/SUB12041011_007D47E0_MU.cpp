@@ -1,4 +1,3 @@
-//@@block 007D47E0
 #define VZP_(a,b) a##b
 #define VZP(a,b) VZP_(a,b)
 #define VZ1 virtual void VZP(vz972_,__COUNTER__)();
@@ -96,11 +95,3 @@ void DC972f_007D47E0::FUN_007d47e0()
     }
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-// submitted: wave27-a; model claude-opus-5-5

@@ -33,4 +33,3 @@ void RotateAbout_005D7710(const cS3DVector3 &origin, const cS3DVector3 &point, f
 	(*result)[second] = delta.y;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

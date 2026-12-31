@@ -85,4 +85,3 @@ void cSTEVolcanoLava_0075EDC0::AddDecal(int x, int z)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

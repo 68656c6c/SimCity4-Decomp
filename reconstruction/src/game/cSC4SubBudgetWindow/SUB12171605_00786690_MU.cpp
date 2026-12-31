@@ -264,8 +264,3 @@ void cSC4SubBudgetWindow_00786690::initIndividualBudget(cIGZWin* w)
 	initialized = true;
 }
 #pragma code_seg()
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -89,7 +89,7 @@ struct G129_B_006BA120 {
     virtual void vfn_0xc8(int a, int b, int c);
 };
 struct G129_C_006BA120 {
-    char pad_0xad[0x64];
+    char unknown_0x00[0x64];
     G129_B_006BA120* b;
     G129_A_006BA120* a;
     void F(int a1, int a2);

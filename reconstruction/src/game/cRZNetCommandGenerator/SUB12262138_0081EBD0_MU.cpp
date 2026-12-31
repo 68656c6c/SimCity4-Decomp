@@ -45,4 +45,3 @@ void __stdcall cRZNetCommandGenerator_0081EBD0::DecodeHTTPCommandLine(const cRZS
 	command->Trim();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

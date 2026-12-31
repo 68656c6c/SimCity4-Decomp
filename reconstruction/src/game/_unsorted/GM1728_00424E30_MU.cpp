@@ -1,12 +1,16 @@
-#define D4_00424E30(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 struct S_00424E30_00424E30 {
-    D4_00424E30(a) D4_00424E30(b)
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
     virtual int A(int x);
-    D4_00424E30(c) D4_00424E30(d) virtual void e0_00424E30();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void e0_00424E30();
     virtual int B(int x);
 };
 struct O_00424E30_00424E30 {
-    D4_00424E30(a) D4_00424E30(b) virtual void c0_00424E30(); virtual void c1_00424E30(); virtual void c2_00424E30();
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void c0_00424E30(); virtual void c1_00424E30(); virtual void c2_00424E30();
     virtual void Do(int x);
 };
 #pragma code_seg(".text$00424E30")

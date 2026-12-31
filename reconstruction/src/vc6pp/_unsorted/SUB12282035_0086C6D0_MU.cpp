@@ -67,4 +67,3 @@ void __cdecl SNDVOICEI_free_0086C6D0(int index)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

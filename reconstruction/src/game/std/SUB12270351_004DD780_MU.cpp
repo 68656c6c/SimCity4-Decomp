@@ -70,7 +70,9 @@ class cISC4BuildingOccupant_004DD780 : public cIGZUnknown
 {
 public:
 	virtual cISC4Occupant *AsOccupant();
-	SLOT4_004DD780(1) SLOT4_004DD780(2) SLOT_004DD780(30) SLOT_004DD780(34)
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual bool vfn_0x38(int flag);
 };
 class cISC4Lot_004DD780 : public cIGZUnknown
@@ -91,13 +93,16 @@ typedef std::set<cRZAutoRefCount<cISC4Lot_004DD780> > tLotSet_004DD780;
 class cISC4TrafficNetwork_004DD780
 {
 public:
-	SLOT4_004DD780(0) SLOT4_004DD780(1)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual cISC4NetworkOccupant *FindNetworkTile(int x, int z, uint32_t networks, bool a);   // +0x20
 };
 class cISC4LandfillDeveloper_004DD780
 {
 public:
-	SLOT4_004DD780(0) SLOT4_004DD780(1) SLOT_004DD780(20)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20();
 	virtual __int64 GetZoningCost(const cSC4CellRegion_004DD780 &region);   // +0x24
 };
 class cISC4City_004DD780
@@ -112,13 +117,28 @@ public:
 class cISC4OccupantManager_004DD780
 {
 public:
-	SLOT4_004DD780(0) SLOT4_004DD780(1) SLOT4_004DD780(2) SLOT4_004DD780(3) SLOT4_004DD780(4) SLOT4_004DD780(5) SLOT4_004DD780(6) SLOT4_004DD780(7) SLOT_004DD780(80)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+	virtual void vfn_0x80();
 	virtual bool GetFirstOccupantByStandardCityCell(cISC4BuildingOccupant_004DD780 **occupant, int x, int z, uint32_t type);   // +0x84
 };
 class cISC4LotDeveloper_004DD780
 {
 public:
-	SLOT4_004DD780(0) SLOT4_004DD780(1) SLOT4_004DD780(2) SLOT4_004DD780(3) SLOT4_004DD780(4) SLOT4_004DD780(5) SLOT4_004DD780(6) SLOT_004DD780(70)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70();
 	virtual float GetAreaSlope(const tCellRect &cells, bool a);   // +0x74
 };
 class cISC4BuildingDevelopmentSimulator_004DD780
@@ -130,19 +150,26 @@ public:
 class cISC4SimGrid_004DD780
 {
 public:
-	SLOT4_004DD780(0) SLOT4_004DD780(1) SLOT4_004DD780(2) SLOT4_004DD780(3) SLOT4_004DD780(4) SLOT4_004DD780(5)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual std::vector<std::vector<char> > *GetCells();   // +0x60
 };
 class cISC4LotManager_004DD780
 {
 public:
-	SLOT4_004DD780(0) SLOT_004DD780(10) SLOT_004DD780(14)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cISC4Lot_004DD780 *GetLot(int x, int z, bool a);     // +0x18
 };
 class cISC4ZoneDeveloper_004DD780
 {
 public:
-	SLOT4_004DD780(0) SLOT_004DD780(10) SLOT_004DD780(14)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void DoParcellization(cSC4CellRegion_004DD780 *region, int zoneType, bool test);   // +0x18
 };
 class cIGZMessage2 : public cIGZUnknown          // 0x2c bytes, the class of RZMessage2Standard.cpp
@@ -153,17 +180,19 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	SLOT_004DD780(0c) SLOT_004DD780(10)
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void SetType(uint32_t type);                // +0x14
-	SLOT_004DD780(18) SLOT_004DD780(1c) SLOT4_004DD780(2)
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void SetVoid1(void *data);                  // +0x30
-	SLOT_004DD780(34) SLOT_004DD780(38) SLOT_004DD780(3c) SLOT_004DD780(40)
+	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
 	virtual void SetVoid2(void *data);                  // +0x44
-	SLOT_004DD780(48) SLOT_004DD780(4c) SLOT_004DD780(50)
+	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
 	virtual void SetData3(uint32_t data);               // +0x54
-	SLOT_004DD780(58) SLOT_004DD780(5c) SLOT_004DD780(60) SLOT_004DD780(64)
+	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
 	virtual void SetData4(uint32_t data);               // +0x68
-	SLOT_004DD780(6c) SLOT4_004DD780(7) SLOT_004DD780(80)
+	virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+	virtual void vfn_0x7c(); virtual void vfn_0x80();
 	virtual void SetIGZUnknown(void *sender);               // +0x84
 private:
 	uint8_t pad_0x04[0x2c - 4];
@@ -426,4 +455,3 @@ checked:
 	return allowed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -63,4 +63,3 @@ int lib_A2BD30(int a, int b, int c, int d)
 	return 0x38;
 }
 #pragma code_seg()
-// submitted: m3-a; model opus

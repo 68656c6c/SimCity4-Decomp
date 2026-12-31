@@ -16,4 +16,3 @@ extern "C" char *FUN_00811fc0_00811FC0(char *s)
     return p;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

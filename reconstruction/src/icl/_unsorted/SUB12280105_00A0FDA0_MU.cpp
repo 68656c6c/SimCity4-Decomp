@@ -52,4 +52,3 @@ void ConvertScanline_00A0FDA0(unsigned char *src, unsigned char *dst, int width,
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

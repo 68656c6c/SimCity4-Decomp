@@ -1,8 +1,4 @@
 // flags: vc6pp
-struct OpDefP_0086A930 { int a, b, c; int count; short *vals; };
-struct OpNodeP_0086A930 { OpDefP_0086A930 *def; int x4, x8; int *args; int result; short *prev; };
-struct OpDefB_0086A930 { int a; unsigned char b4, cnt; };
-struct OpNodeB_0086A930 { OpDefB_0086A930 *def; int x4, x8; int *args; int result; };
 
 extern "C" void __cdecl Cleanup_86EAC0_0086A930(void);
 extern "C" int __cdecl atexit_9EF059_0086A930(void (__cdecl *)(void));
@@ -25,4 +21,3 @@ int __cdecl Init_0086A930_0086A930(void)
     return r;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

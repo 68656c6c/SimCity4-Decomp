@@ -16,4 +16,3 @@ int CompareCharRanges_009EC530(const char *first1, const char *last1, const char
 	return -1;
 }
 #pragma code_seg()
-// submitted: noratheexplora

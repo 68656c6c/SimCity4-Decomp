@@ -113,4 +113,3 @@ void cSC4LotDeveloper_006CB260::PickUnitToJoin(cISC4Lot *lot)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

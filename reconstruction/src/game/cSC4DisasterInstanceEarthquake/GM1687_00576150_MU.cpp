@@ -1,4 +1,3 @@
-//@@block 00576150
 template <class T> struct W_prmw_00576150 { T v; W_prmw_00576150() {} W_prmw_00576150(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00576150 &operator=(T x) { v = x; return *this; } };
 struct cRZUnknownD3_00576150 { virtual void u0_00576150(); int rc; cRZUnknownD3_00576150(); };
 struct I1_57_00576150 { virtual void i1(); };

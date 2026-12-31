@@ -1,5 +1,4 @@
-//@@block 0079CFE0
-struct G186G_0079CFE0 { char pad_0xad[0x69]; char f69; };
+struct G186G_0079CFE0 { char unknown_0x00[0x69]; char f69; };
 struct G186Svc_0079CFE0 {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void vfn_0x28(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void vfn_0x38(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual G186G_0079CFE0* Get();
 };
@@ -22,7 +21,6 @@ struct G186Win_0079CFE0 {
 };
 extern G186Svc_0079CFE0* DAT_00b43c94;
 extern char DAT_00b0db60[];
-void* FUN_005e55e0(unsigned);
 #pragma code_seg(".text$0079CFE0")
 bool G186Win_0079CFE0::Init()
 {
@@ -31,7 +29,7 @@ bool G186Win_0079CFE0::Init()
         G186Ob_0079CFE0* a = Mk();
         G186Ob_0079CFE0* b = Mk();
         Pos(0, 0, b->X(), a->Y());
-        G186Dlg_0079CFE0* p = (G186Dlg_0079CFE0*)FUN_005e55e0(0x228);
+        G186Dlg_0079CFE0* p = (G186Dlg_0079CFE0*)operator new(0x228);
         d8 = p ? p->Ctor_0080ffc0(1) : 0;
         d8->AddRef();
         d8->Pos(0, 0, 0x300, 0x180);

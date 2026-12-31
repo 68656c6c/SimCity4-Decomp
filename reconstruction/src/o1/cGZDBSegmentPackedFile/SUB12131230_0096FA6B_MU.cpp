@@ -330,4 +330,3 @@ bool cGZDBSegmentPackedFile::CloseOpenRecords()
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora

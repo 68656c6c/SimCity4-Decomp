@@ -1,4 +1,3 @@
-//@@block 00745BA0
 extern const float DAT_00aa6e60;
 extern const float DAT_00a81054;
 #define VP_(a,b) a##b

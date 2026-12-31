@@ -1,4 +1,3 @@
-//@@block 00762D30
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,7 +5,11 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 typedef unsigned int u32_00762D30;
-struct IB_762_00762D30 { V1 V1 virtual void Release(); V4 V4 V4 virtual bool Has(int); };
+struct IB_762_00762D30 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual bool Has(int); };
 struct IA_762_00762D30 { V1 V1 virtual void Release(); V16 V16 V16 V4 V4 V1 virtual bool Get(u32_00762D30, void**); };
 struct IWin_762_00762D30 { V64 V16 V16 V16 V1 virtual bool QI(u32_00762D30, void**); };
 struct Msg_762_00762D30 { u32_00762D30 type; u32_00762D30 m4; u32_00762D30 m8; };

@@ -1,4 +1,4 @@
-struct A736_007364F0 { char pad_0xad[0x2c]; int link; };
+struct A736_007364F0 { char unknown_0x00[0x2c]; int link; };
 struct L736_007364F0 { int x; int ids[8]; };
 struct Z736_007364F0 { int a; unsigned flags; char pad_0x8[0xb4 - 8]; };
 struct G163_S_007364F0_007364F0 {
@@ -22,4 +22,3 @@ void G163_S_007364F0_007364F0::F(int id, bool b)
     if (b & 1) zones[id].flags |= 0x40;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

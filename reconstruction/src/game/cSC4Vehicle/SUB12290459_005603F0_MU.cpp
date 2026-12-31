@@ -613,4 +613,3 @@ bool cSC4Vehicle_005603F0::DoPlayerDriveTick(float elapsed)
 	return moved;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

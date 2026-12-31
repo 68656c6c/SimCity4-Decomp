@@ -34,4 +34,3 @@ void __cdecl F0080B9F0_0080B9F0(const V_0080B9F0* d, M* o)
 }
 #pragma code_seg()
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

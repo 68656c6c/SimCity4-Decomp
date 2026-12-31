@@ -1,19 +1,17 @@
-//@@block 0057FB90
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct E20 { int d[5]; };
 struct Curve { E20* b; E20* e; float GetOutputValue(float); };
 struct cSTEVolcanoLava { void SetLavaProductionRate(float); void SetSolidificationRate(float); };
-struct Sub { V4 V4 virtual void SetState(int); };
+struct Sub {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void SetState(int); };
 extern bool g_b22bb9;
 extern Curve* g_b22bb4;
 extern Curve* g_b22bb0;
 extern float g_b0a1fc;
 extern float g_b0a1f8;
 struct cSC4DisasterInstanceVolcano {
-    void* vt; Sub m4; char pad_0xad[0x1c]; int m24; char pad_0xad2[0x18]; bool m40; char m41; bool m42; char pad_0xad3[9];
+    void* vt; Sub m4; char unknown_0x08[0x1c]; int m24; char unknown_0x28[0x18]; bool m40; char m41; bool m42; char unknown_0x43[9];
     cSTEVolcanoLava* m4c; unsigned m50;
     void EndVolcanoLava();
     void DoAnimationTick(unsigned);

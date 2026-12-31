@@ -1,4 +1,3 @@
-//@@block 00645D50
 #include <string>
 #include <vector>
 struct cRZRefCount_645D50_00645D50 { cRZRefCount_645D50_00645D50(); virtual unsigned AddRef(); virtual unsigned Release(); unsigned mnRefCount; };

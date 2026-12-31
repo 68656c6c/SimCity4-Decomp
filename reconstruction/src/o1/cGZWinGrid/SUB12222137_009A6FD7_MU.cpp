@@ -43,23 +43,8 @@ public:
 	virtual void SetImage(void *area, cIGZUnknown *image, int32_t flag) = 0;   // slot 17
 };
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #include <string>
 #include <algorithm>
@@ -71,12 +56,6 @@ public:
 // FIRST base (cIGZWinGrid_009A6FD7 at +0, cGZWin at +4, own members from +0xDC). cGZWin
 // overrides are compiled with `this` at +4. Interface slots are numbered; the
 // ones the code makes clear carry the Mac symbol names (inferred).
-
-class cIGZCtlA_009A6FD7 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
-};
 
 // (the nine-word cell format a grid keeps as its default: the font first)
 struct cCellFormat_009A6FD7
@@ -456,16 +435,6 @@ protected:
 };
 #pragma code_seg()
 
-// (helpers the slots below only call: the maps inside the grid, at offsets of
-struct cGridHeadingMap_009A6FD7
-{
-	cIGZString *Lookup(int32_t *key);   // 0x00671F80
-	void Clear();                             // 0x0066F8A0
-};
-struct cGridIndexMap_009A6FD7
-{
-	int32_t &Lookup(int32_t *key);   // 0x0096A7B0
-};
 struct cGridCellEntry_009A6FD7
 {
 	int32_t type;
@@ -484,54 +453,6 @@ struct cGridListNode_009A6FD7
 
 // (the format of one grid row/column/cell: 0x28 bytes, constructor 0x009A5BF2
 
-
-// (the surface a cell is measured against: slots 6 and 7 give the two extents)
-class cIGZCellTarget_009A6FD7 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual int32_t GetExtentA_009A6FD7() = 0;   // slot 6
-	virtual int32_t GetExtentB_009A6FD7() = 0;   // slot 7
-};
-// (a font that measures a text height from the target's extents: slot 37)
-class cIGZMeasureFont_009A6FD7 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual void Unused30() = 0; virtual void Unused31() = 0; virtual void Unused32() = 0;
-	virtual void Unused33() = 0; virtual void Unused34() = 0; virtual void Unused35() = 0;
-	virtual void Unused36() = 0;
-	virtual int32_t Measure(int32_t a, int32_t b) = 0;   // slot 37
-	virtual void U38_009A6FD7() = 0;
-	virtual void U39_009A6FD7() = 0;
-	virtual void U40_009A6FD7() = 0;
-	virtual void U41_009A6FD7() = 0;
-	virtual void U42_009A6FD7() = 0;
-	virtual int32_t MeasureText(const char *start, int32_t length, int32_t width) = 0;   // slot 43
-};
-struct cGridCellFormat_009A6FD7
-{
-	cIGZMeasureFont_009A6FD7 *font;   // +0x00
-	int32_t c4, c8, cC, c10, c14, c18;
-	uint8_t f1C, alignV, alignH, f1F;
-};
-struct cGridCellRec_009A6FD7
-{
-	uint8_t pad[0x20];
-	cGridCellFormat_009A6FD7 *format;   // +0x20
-	uint8_t pad24[4];
-	bool flagA;   // +0x28
-	bool flagB;   // +0x29
-};
-void __stdcall GridCellMetrics_009A6FD7(cIGZCellTarget_009A6FD7 *target, cGridCellRec_009A6FD7 *cell, cRZRect *rect, int32_t *vertical, int32_t *colorA, int32_t *colorB);
 
 // (the framework service at 0x00913C72 seen through its control factory, slot 17)
 class cIGZCtlFactory_009A6FD7 : public cIGZUnknown
@@ -596,4 +517,3 @@ bool cGZWinGrid_009A6FD7::Method9A6FD7(bool vertical, bool horizontal)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

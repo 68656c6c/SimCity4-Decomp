@@ -1,6 +1,4 @@
-//@@block 0047B480
 typedef unsigned int uint; typedef unsigned char byte;
-typedef unsigned int undefined4;
 void __fastcall FUN_0047b480(int arg1, int _edx, int arg2, char arg3);
 
 #pragma code_seg(".text$0047B480")
@@ -81,7 +79,7 @@ void __fastcall FUN_0047b480(int arg1, int _edx, int arg2, char arg3)
     LAB_0047b61c:
     if (*(float *)(arg2 + 4) < 0.0f)
     {
-        *(undefined4 *)(arg2 + 4) = 0;
+        *(unsigned int *)(arg2 + 4) = 0;
     }
     return;
 }

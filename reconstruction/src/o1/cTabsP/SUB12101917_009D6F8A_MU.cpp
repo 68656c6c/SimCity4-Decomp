@@ -21,24 +21,8 @@
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 template <int N> struct Idx_009D6F8A {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009D6F8A<N>) = 0; };
@@ -64,16 +48,6 @@ public:
 	virtual void mD0(void *buf, cRZRect *r, const char *data, unsigned len, int a, uint32_t b, uint32_t c, int d, int f) = 0;
 };
 class cObjMeasT_009D6F8A : public cIGZUnknown { public: virtual void M3_009D6F8A() = 0; virtual void M4_009D6F8A() = 0; virtual const char *M5_009D6F8A() = 0; virtual unsigned M6_009D6F8A() = 0; virtual unsigned M7_009D6F8A() = 0; };
-class cIGZSvc673960T_009D6F8A : public Fill<0x24 / 4> { public: virtual cISelT_009D6F8A *m24_009D6F8A(unsigned a, unsigned b, unsigned c, unsigned d, unsigned e) = 0; };
-class cIGZNameLookupT_009D6F8A : public Fill<0x14 / 4>
-{
-public:
-	virtual cIGZSizedT_009D6F8A *m14_009D6F8A(unsigned id) = 0;
-	virtual void m18_009D6F8A() = 0;
-	virtual cIGZSizedT_009D6F8A *m1c_009D6F8A(unsigned id) = 0;
-};
-
-cIGZNameLookupT_009D6F8A *GetNameTable_009D6F8A();   // 0x00913C72
 
 struct cTabEntryP_009D6F8A
 {
@@ -82,8 +56,6 @@ struct cTabEntryP_009D6F8A
 	int32_t id;         // +0x24
 };
 
-struct cEntryListT_009D6F8A { void PushBackT_009D6F8A(const cTabEntryP_009D6F8A &e); void DtorT_009D6F8A(); };   // 0x9D7712 is the list dtor
-struct cAccListT_009D6F8A { void DtorT_009D6F8A(); };   // 0x96EDBC (list<cAccelItem*> base dtor)   // list<entry>::push_back, 0x009D7BFF (shared with other lists)
 class cTabsP_009D6F8A;
 class cGZWinFolderRow_009D6F8A : public cGZWin
 {
@@ -116,49 +88,7 @@ public:
 
 __declspec(selectany) extern const int kMinPadP = 4;
 
-// ---- f147: the second window of the family (cTabsB in GZWinTabs.cpp; ctor 0x9D77CA)
-class cIQ10_009D6F8A : public Fill<0x28 / 4> { public: virtual void m28_009D6F8A(cIGZSizedT_009D6F8A *obj) = 0; };
-class cIQ12_009D6F8A : public Fill<0x30 / 4> { public: virtual void m30_009D6F8A() = 0; };
-class cIChildQ_009D6F8A : public Fill<7>
-{
-public:
-	virtual void m1c_009D6F8A() = 0;
-	virtual void s20_009D6F8A() = 0;
-	virtual bool m24_009D6F8A(uint32_t a) = 0;
-	virtual bool m28_009D6F8A(uint32_t a) = 0;
-	virtual bool m2c_009D6F8A(uint32_t a) = 0;
-	virtual bool m30_009D6F8A(uint32_t a) = 0;
-};
-struct cChildQ_009D6F8A : public cIChildQ_009D6F8A { cGZWin w; };
 struct cIWSvc147_009D6F8A;
-cIWSvc147_009D6F8A *GetSvc913d22_009D6F8A();   // 0x00913D22
-struct cPtrListT_009D6F8A { void RemoveT_009D6F8A(cChildQ_009D6F8A *const &p); void PushFrontT_009D6F8A(cChildQ_009D6F8A *const &p); };   // 0x92F4D7, 0x9D74D9
-
-class cQW_009D6F8A : public cGZWin
-{
-public:
-	bool InitQ_009D6F8A();                          // 0x009D6CF6
-	bool LayoutQ_009D6F8A();                        // 0x009D7459
-	bool OnClickQ_009D6F8A(int32_t x, int32_t y, uint32_t flags);   // 0x009D74F5
-	std::list<cTabEntryP_009D6F8A> texts;           // +0xD8
-	std::list<cChildQ_009D6F8A *> objs;             // +0xDC
-	cIGZSizedT_009D6F8A *objE0;                     // +0xE0
-	cIGZBuffer *objImg;                    // +0xE4
-	uint32_t halfW;                        // +0xE8
-	uint32_t height;                       // +0xEC
-	bool dirty;                            // +0xF0
-	int32_t count;                         // +0xF4 (named gap/count below by use)
-};
-
-class cQP_009D6F8A : public cIGZUnknown, public cQW_009D6F8A
-{
-public:
-	bool CallFirst9_009D6F8A(uint32_t a);           // 0x009D725D
-	bool RemoveBy30_009D6F8A(uint32_t a);           // 0x009D75BB
-	bool RemoveBy2C_009D6F8A(uint32_t a);           // 0x009D762C
-	bool AddText_009D6F8A(cIGZString *text, int32_t id);   // 0x009D7D14
-	void DtorBodyQ_009D6F8A();                      // 0x009D7BD5
-};
 
 #pragma code_seg(".text$009D6F8A")
 void cTabsP_009D6F8A::DrawTab(cTabEntryP_009D6F8A *e, bool sel, bool first, bool last)
@@ -204,4 +134,3 @@ void cTabsP_009D6F8A::DrawTab(cTabEntryP_009D6F8A *e, bool sel, bool first, bool
     }
 }
 #pragma code_seg()
-// submitted: f1-f; model claude-fable-5-2

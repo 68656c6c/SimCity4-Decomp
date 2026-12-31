@@ -1,10 +1,9 @@
 #include "gzcom.h"
 
-template <int N> struct Idx_00695910 {};
-template <int N> struct Fill_00695910 : Fill_00695910<N - 1> { virtual void f(Idx_00695910<N>) = 0; };
-template <> struct Fill_00695910<0> { virtual void f(Idx_00695910<0>) = 0; };
-
-struct cIView_00695910 : Fill_00695910<7> { virtual double GetDouble() = 0; }; // slot 8 (0x20)
+struct cIView_00695910 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual double GetDouble() = 0; }; // slot 8 (0x20)
 
 struct cOwner_00695910
 {

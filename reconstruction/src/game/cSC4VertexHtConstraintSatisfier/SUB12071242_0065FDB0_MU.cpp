@@ -33,4 +33,3 @@ void A16Sat_0065FDB0::InsertEquality(int a, int b)
     }
 }
 #pragma code_seg()
-// submitted: x3-a; model claude-opus-5-5

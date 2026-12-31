@@ -1,4 +1,3 @@
-//@@block 00725AF0
 extern "C" double __cdecl tan(double);
 #pragma intrinsic(tan)
 struct Key_00725AF0_00725AF0 { unsigned type, group, instance; Key_00725AF0_00725AF0(unsigned t, unsigned g, unsigned i) : type(t), group(g), instance(i) {} };
@@ -10,7 +9,7 @@ bool GetPropI_00725AF0_00725AF0(Holder_00725AF0_00725AF0* h, unsigned id, int& v
 bool GetPropF_00725AF0_00725AF0(Holder_00725AF0_00725AF0* h, unsigned id, float& v);
 bool GetPropB_00725AF0_00725AF0(Holder_00725AF0_00725AF0* h, unsigned id, bool& v);
 struct Obj_00725AF0_00725AF0 {
-    char pad_0xad[0x54];
+    char unknown_0x00[0x54];
     int m54, m58, m5c; int pad60; float m64, m68, m6c;
     char pad_0x70[0xcc - 0x70];
     int mcc; float md0, md4, md8;
@@ -72,4 +71,3 @@ void Obj_00725AF0_00725AF0::Load()
     }
 }
 #pragma code_seg()
-// submitted: wave24-b; model claude-opus-5-5

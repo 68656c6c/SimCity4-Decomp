@@ -1,9 +1,3 @@
-//@@block 004B4CF0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct Item4CF0 { unsigned key; float a; float b; short c; };
 struct Less4CF0 {};
 struct IVec4CF0 { Item4CF0* b; Item4CF0* e; Item4CF0* c; void push_back(const Item4CF0&); };
@@ -11,7 +5,12 @@ struct VV4CF0 { IVec4CF0* b; IVec4CF0* e; IVec4CF0* c; void resize(unsigned, con
 struct R4CF0 { void* vt; VV4CF0 v; };
 Item4CF0* FUN_004ae460(Item4CF0*, Item4CF0*, const Item4CF0&, const Less4CF0&);
 extern short DAT_00b217ec;
-struct ESrc { V16 virtual R4CF0 *Find(int a); short *Get(int a, int idx, unsigned id); };
+struct ESrc {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual R4CF0 *Find(int a); short *Get(int a, int idx, unsigned id); };
 #pragma code_seg(".text$004B4CF0")
 short *ESrc::Get(int a, int p2, unsigned id)
 {

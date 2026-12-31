@@ -7,4 +7,3 @@ typedef std::pair<const unsigned int, std::vector<int> > tPair_005845D0;
 typedef std::hashtable<tPair_005845D0, unsigned int, std::hash<unsigned int>, std::_Select1st<tPair_005845D0>, std::equal_to<unsigned int>, std::allocator<tPair_005845D0> > tHashTable_005845D0;
 
 template void tHashTable_005845D0::erase(const tHashTable_005845D0::const_iterator &);
-// submitted: 68656c6c; model claude-opus-5-6

@@ -12,4 +12,3 @@ E_007DE8B0_007DE8B0 *Copy_007DE8B0_007DE8B0(E_007DE8B0_007DE8B0 *first, E_007DE8
   return result;
 }
 #pragma code_seg()
-// submitted: c3-a; model opus

@@ -1,4 +1,3 @@
-//@@block 00728170
 #include <algorithm>
 struct F_8170 { float b, c; F_8170() {} F_8170(const F_8170 &o) : b(o.b), c(o.c) {} };
 struct E_8170 { int a; F_8170 f; };

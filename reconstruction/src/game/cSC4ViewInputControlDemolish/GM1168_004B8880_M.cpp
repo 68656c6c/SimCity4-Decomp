@@ -1,15 +1,23 @@
-//@@block 004B8880
-#define D1(x) virtual void x();
-#define D4(p) D1(p##0) D1(p##1) D1(p##2) D1(p##3)
 struct U {
-    D1(a0) D1(a1) virtual void Release(); D4(b) virtual unsigned Type(); D1(c0) virtual bool Q9(unsigned f);
+    virtual void a0(); virtual void a1(); virtual void Release(); virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual unsigned Type(); virtual void c0(); virtual bool Q9(unsigned f);
 };
 struct O {
     virtual bool QI(unsigned id, U **out);
-    D4(a) D1(b0) D1(b1) virtual unsigned Type(); D4(c) D1(d0) D1(d1) virtual bool Vf(int x);
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1();
+    virtual unsigned Type();
+        virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+        virtual void d0(); virtual void d1();
+        virtual bool Vf(int x);
 };
 struct G {
-    D4(a) D4(b) D4(c) D4(d) D4(e) D1(f0) D1(f1) virtual int Get();
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void d0(); virtual void d1(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual int Get();
 };
 struct F4b8880 { bool Fn(O *o); };
 #pragma code_seg(".text$004B8880")

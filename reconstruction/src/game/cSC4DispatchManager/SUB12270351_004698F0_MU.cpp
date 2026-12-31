@@ -1,4 +1,3 @@
-//@@block 004698F0
 #include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
 #include "cISC4Occupant.h"
@@ -10,31 +9,54 @@
 #define V64 V16 V16 V16 V16
 
 struct Int3_004698F0 { int a, b, c; };
-struct cITerrain_004698F0 { V4 V4 V4 V1 virtual float GetAltitude(float x, float z); };          // +0x34
+struct cITerrain_004698F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual float GetAltitude(float x, float z); };          // +0x34
 struct cIWorld_004698F0 { V64 V16 V4 virtual cITerrain_004698F0* GetTerrain(); };                         // +0x150
-struct cIGroup_004698F0 { V4 V4 V1 V1 V1 virtual void Find(int, int*, Int3_004698F0*, int*, cS3DVector3*); }; // +0x2c
+struct cIGroup_004698F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Find(int, int*, Int3_004698F0*, int*, cS3DVector3*); }; // +0x2c
 struct cIVehicle_004698F0 {
-    V1 virtual void AddRef();                                   // +0x4
-    V1 V1 V1
+    virtual void vfn_0x00(); virtual void AddRef();                                   // +0x4
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual cISC4Occupant* GetOccupant();                                        // +0x14
-    V1 V16
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58();
     virtual unsigned short GetKind();                           // +0x5c
     virtual void SetFlags(unsigned short);                      // +0x60
     virtual void SetState(int);                                 // +0x64
     virtual int GetRoute();                                     // +0x68
-    V1
+    virtual void vfn_0x6c();
     virtual void SetOwner(int);                                 // +0x70
-    V4 V4 V1 V1
+    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
+    virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90();
+    virtual void vfn_0x94(); virtual void vfn_0x98();
     virtual void SetDispatcher(void*);                          // +0x9c
 };
 struct Spawn_004698F0 { int kind; cS3DVector3 pos; int pad_0x10; };
 struct Pair { int a, b; int pad_0x8[3]; };
 struct cIVehicleMgr_004698F0 {
-    V16 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
     virtual void Attach(cIVehicle_004698F0*, Pair*, Spawn_004698F0*, int, int);                     // +0x44
     virtual cIVehicle_004698F0* Create(int, Pair*, Spawn_004698F0*, int, int, Int3_004698F0*, int);          // +0x48
 };
-struct cITrack_004698F0 { V4 V4 V1 V1 V1 virtual void SetRoute(int); V1 virtual void SetKind(unsigned short); }; // +0x2c / +0x34
+struct cITrack_004698F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void SetRoute(int); virtual void vfn_0x30(); virtual void SetKind(unsigned short); }; // +0x2c / +0x34
 struct cDispatchView_004698F0 { int TrackOccupant(cISC4Occupant*, int type, unsigned kind, int); };   // 0x46F240
 struct Req_004698F0 {
     int id;
@@ -49,19 +71,27 @@ struct Req_004698F0 {
     cITrack_004698F0* tracker;           // +0x28
 };
 struct cIMessage_004698F0 {
-    V1 virtual void AddRef(); virtual void Release(); V1 V1
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void SetType(unsigned);                              // +0x14
-    V4 V1
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28();
     virtual void SetId(int);                                     // +0x2c
-    V4
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void SetOwner(int);                                  // +0x40
-    V16
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
     virtual void SetSender(void*);                               // +0x84
 };
 struct cMessage_004698F0 : cIMessage_004698F0 { cMessage_004698F0* Construct(); };          // 0x9134D6
-struct cIQueue_004698F0 { V4 virtual void Post(cIMessage_004698F0*, int); };       // +0x10
+struct cIQueue_004698F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Post(cIMessage_004698F0*, int); };       // +0x10
 struct cSC4DispatchManager_004698F0 {
-    V4 V4 V4 V1 V1 V1 virtual cIGroup_004698F0* GetDispatchSource_004698F0(int);           // +0x3c
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual cIGroup_004698F0* GetDispatchSource_004698F0(int);           // +0x3c
     char dispatcher[0x14];      // +0x4
     cIQueue_004698F0* queue;             // +0x18
     cIWorld_004698F0* world;             // +0x1c
@@ -177,4 +207,3 @@ bool cSC4DispatchManager_004698F0::BeginDispatch(Req_004698F0* p)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

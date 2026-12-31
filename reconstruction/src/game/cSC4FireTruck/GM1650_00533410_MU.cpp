@@ -1,4 +1,3 @@
-//@@block 00533410
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -9,14 +8,28 @@
 struct Nd_00533410 { Nd_00533410 *next; Nd_00533410 *prev; };
 struct LS_00533410 { Nd_00533410 *head; void FUN_00413fe0(); };
 struct V3c_00533410 : cS3DVector3 { __forceinline V3c_00533410(const float &a, const float &b, const float &c) { x = a; y = b; z = c; } };
-struct X { V1 V1 virtual void f8(); V4 V4 V4 V1 virtual int f40(); };
-struct Cnt { virtual void qi(unsigned, void *); V1 virtual void f8(); V4 V4 virtual X *f2c(); };
+struct X { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void f8();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c();
+    virtual int f40(); };
+struct Cnt { virtual void qi(unsigned, void *); virtual void vfn_0x04(); virtual void f8();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual X *f2c(); };
 struct Ob_00533410 { virtual void qi(unsigned, void *); };
-struct Tbl_00533410 { V4 V1 V1 V1 virtual Ob_00533410 *f1c(unsigned); };
+struct Tbl_00533410 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Ob_00533410 *f1c(unsigned); };
 struct Mgr_00533410 { V1 virtual void f4(); virtual void f8(); V16 V16 V1 virtual char f90(LS_00533410 *, cS3DVector3 *, cS3DVector3 *, int, int); V4 V4 V1 V1 V1 virtual void fc0(LS_00533410 *); };
 struct Sim_00533410 { V16 V16 V1 V1 virtual Mgr_00533410 *f88(); V16 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V4 V1 V1 virtual Tbl_00533410 *f120(); };
-struct Al_00533410 { V1 V1 V1 virtual Nd_00533410 *fc(unsigned); };
-struct Fac_00533410 { V4 V1 virtual void f14(unsigned, unsigned, void *); };
+struct Al_00533410 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Nd_00533410 *fc(unsigned); };
+struct Fac_00533410 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f14(unsigned, unsigned, void *); };
 struct AP_00533410 { Al_00533410 *p; void FUN_00411870(); };
 extern Sim_00533410 *DAT_00b43cec_00533410;
 extern float DAT_00b22818_00533410;

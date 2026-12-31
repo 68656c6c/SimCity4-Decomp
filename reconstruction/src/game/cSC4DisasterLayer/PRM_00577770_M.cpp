@@ -39,4 +39,3 @@ bool cSC4DisasterLayer_00577770::GetPrevious(int *first, int *second, int *third
 	return true;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

@@ -1,4 +1,3 @@
-//@@block 0073BE00
 extern char PTR_00ab39e8, PTR_00ab39d0, PTR_00ab39b8, PTR_00ab39a8_0073BE00;
 struct RC73_0073BE00 { virtual void a(); virtual void b(); virtual void rel(); };
 struct B8_73_0073BE00 { void Dtor(); };

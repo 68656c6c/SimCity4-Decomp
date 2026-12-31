@@ -5,8 +5,6 @@
 #include "cS3DVector3.h"
 #include "cIGZPersistResourceManager.h"
 #include "cIS3DResModel.h"
-#define SLOT(n) virtual void vfn_##n() = 0;
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 struct cS3DBoundingBox
 {
 	cS3DVector3 low, high;
@@ -34,11 +32,12 @@ class cISC4Occupant_004902E0;
 class cIS3DModelInstance_004902E0 : public cIGZUnknown
 {
 public:
-	SLOT(0x0c)
+	virtual void vfn_0x0c() = 0;
 	virtual void SetOwner(cISC4Occupant_004902E0 *occupant) = 0;   // +0x10
-	SLOT(0x14) SLOT(0x18) SLOT(0x1c) SLOT(0x20) SLOT(0x24)
+	virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0; virtual void vfn_0x20() = 0;
+	virtual void vfn_0x24() = 0;
 	virtual void SetTransform(cS3DTransform_004902E0 *transform) = 0;   // +0x28
-	SLOT(0x2c) SLOT(0x30)
+	virtual void vfn_0x2c() = 0; virtual void vfn_0x30() = 0;
 	virtual short GetProperties() = 0;                // +0x34
 	virtual void SetProperties(short properties) = 0;   // +0x38
 };
@@ -46,11 +45,13 @@ class cIS3DModelInstanceAnimated_004902E0                              // from 0
 {
 public:
 	virtual cIS3DModelInstance_004902E0 *AsModelInstance() = 0;   // +0x00
-	SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT4(0x1)
+	virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0; virtual void vfn_0x10() = 0;
+	virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
 	virtual void SetView(int zoom, int rotation) = 0; // +0x20
-	SLOT(0x24) SLOT(0x28) SLOT(0x2c) SLOT(0x30) SLOT(0x34)
+	virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0; virtual void vfn_0x30() = 0;
+	virtual void vfn_0x34() = 0;
 	virtual void SetSpeed(float speed) = 0;           // +0x38
-	SLOT(0x3c)
+	virtual void vfn_0x3c() = 0;
 	virtual void SetMode(int mode) = 0;               // +0x40
 };
 class cISCPropertyHolder_004902E0 : public cIGZUnknown
@@ -61,17 +62,22 @@ public:
 class cISC43DPlaceableObject_004902E0 : public cIGZUnknown
 {
 public:
-	SLOT(0x0c) SLOT(0x10)
+	virtual void vfn_0x0c() = 0; virtual void vfn_0x10() = 0;
 	virtual void AddModel(cIS3DModelInstance_004902E0 *instance) = 0;   // +0x14
 };
 class cISC4Occupant_004902E0 : public cIGZUnknown
 {
 public:
-	SLOT(0x0c) SLOT(0x10) SLOT(0x14)
+	virtual void vfn_0x0c() = 0; virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0;
 	virtual cISCPropertyHolder_004902E0 *AsPropertyHolder() = 0;   // +0x18
-	SLOT(0x1c) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4)
+	virtual void vfn_0x1c() = 0; virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0;
+	virtual void vfn_0x2c() = 0; virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0;
+	virtual void vfn_0x3c() = 0; virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0;
+	virtual void vfn_0x4c() = 0;
 	virtual cISC43DPlaceableObject_004902E0 *GetOrCreatePlaceableObject() = 0;   // +0x50
-	SLOT(0x54) SLOT(0x58) SLOT(0x5c) SLOT4(0x6) SLOT4(0x7)
+	virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0; virtual void vfn_0x60() = 0;
+	virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0; virtual void vfn_0x6c() = 0; virtual void vfn_0x70() = 0;
+	virtual void vfn_0x74() = 0; virtual void vfn_0x78() = 0; virtual void vfn_0x7c() = 0;
 	virtual bool IsFlagSet(uint32_t flag) = 0;        // +0x80
 };
 struct ModelSettings_004902E0 { char pad_0x000[0x154]; float modelScale; };
@@ -177,4 +183,3 @@ cIS3DModelInstance_004902E0 *cSC4ModelMaker_004902E0::AddModel(cISC4Occupant_004
 	return instance;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

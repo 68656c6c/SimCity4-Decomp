@@ -1,4 +1,3 @@
-//@@block 0068D280
 void* __cdecl New_0068D280_0068D280(unsigned n);
 template <class T> struct W_prmw_0068D280 { T v; W_prmw_0068D280() {} W_prmw_0068D280(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0068D280 &operator=(T x) { v = x; return *this; } };
 struct __declspec(novtable) B0_0068D280_0068D280 { virtual void a0_0068D280() = 0; };

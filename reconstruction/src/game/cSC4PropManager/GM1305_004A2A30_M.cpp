@@ -1,4 +1,3 @@
-//@@block 004A2A30
 extern char DAT_00b21758;
 struct M4A2 { void Fn_008eba60(); };
 extern M4A2 DAT_00b21760;

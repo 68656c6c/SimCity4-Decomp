@@ -49,4 +49,3 @@ bool cSC4AdvisorSystem_0041A4F0::reload_data()
     app->GetTutorialRegistry()->SetLua(l);
     return true;
 }
-// submitted: noratheexplora

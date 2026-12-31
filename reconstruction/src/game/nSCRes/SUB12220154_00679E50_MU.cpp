@@ -15,4 +15,3 @@ bool nSCRes::UnhandledSwitchesArePresent(const std::vector<cRZString> &arguments
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

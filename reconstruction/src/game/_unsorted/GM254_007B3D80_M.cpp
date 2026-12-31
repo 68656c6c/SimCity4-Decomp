@@ -1,6 +1,6 @@
 struct O_007B3D80 { virtual void v0(); virtual void AddRef(); };
 struct E_007B3D80 { O_007B3D80 *p; char a; void Cc(const E_007B3D80 *s) { p = s->p; if (p) p->AddRef(); a = s->a; } };
-void *__cdecl Alloc_0090CF54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 E_007B3D80 *__cdecl Copy_007B35F0(E_007B3D80 *f, E_007B3D80 *l, E_007B3D80 *d, const bool *tag);
 E_007B3D80 *__cdecl Fill_007B3630(E_007B3D80 *d, unsigned n, const E_007B3D80 *x, const bool *tag);
 struct V_007B3D80 {
@@ -14,7 +14,7 @@ void V_007B3D80::Ovf(E_007B3D80 *pos, const E_007B3D80 *x, int tag, unsigned fil
 {
     unsigned sz = finish - start;
     unsigned len = sz + Max(sz, fill);
-    E_007B3D80 *ns = len ? (E_007B3D80 *)Alloc_0090CF54(len * 8) : 0;
+    E_007B3D80 *ns = len ? (E_007B3D80 *)RZSTLAlloc(len * 8) : 0;
     E_007B3D80 *nf = Copy_007B35F0(start, pos, ns, &atend);
     if (fill == 1) {
         if (nf) nf->Cc(x);

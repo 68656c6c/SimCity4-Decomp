@@ -6,11 +6,7 @@
 
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
-struct lua_State { char pad_0xad0[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
+struct lua_State { char unknown_0x00[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
 struct lua_Debug { int event; const char *name; const char *namewhat; const char *what; const char *source; int currentline; char rest[0x60 - 0x18]; };
 extern "C" {
 int lua_getstack(lua_State *L, int level, lua_Debug *ar);
@@ -38,6 +34,7 @@ struct cSvcP
 };
 #include <new>
 #include "cIMemSvc.h"
+#include "cDbgMgr.h"
 #define VF(t, o) (*(volatile t *)((char *)this + (o)))
 extern cIMemSvc *gMemSvc8B2;  // 0x00B5C42C (name inferred)
 typedef cSvcP<cIMemSvc, 0x3ae4beab, 0x3ae4bea3> cMemSvcP;
@@ -58,8 +55,7 @@ struct N20 { N20 *next, *prev; Obj20 d; };
 struct It20 { N20 *node; It20(N20 *n) : node(n) {} It20(const It20 &o) : node(o.node) {} };
 struct sAlloc { sAlloc() {} };
 struct L20 { N20 *head; L20(const sAlloc &a); It20 erase(It20 p); __declspec(noinline) void clear(); __declspec(noinline) ~L20(); __declspec(noinline) N20 *NewNode(const Obj20 &o); };
-struct DbgObj50 { cRZAutoRefCount<cIGZUnknown> lua; cRZString s4, s18, s2c; char pad_0xad[0x10]; L20 list; };
-struct cDbgMgr { bool GetPos(cIGZLua5Thread *lua, int level, cRZString *file, int *line); };
+struct DbgObj50 { cRZAutoRefCount<cIGZUnknown> lua; cRZString s4, s18, s2c; char unknown_0x40[0x10]; L20 list; };
 extern cDbgMgr gDbgMgr8B1;  // 0x00B5C428 (inferred)
 
 #pragma code_seg(".text$008B1B80")
@@ -101,7 +97,6 @@ bool cDbgMgr::GetPos(cIGZLua5Thread *lua, int level, cRZString *file, int *line)
 #pragma code_seg()
 
 #pragma code_seg()
-//@@block 008B1E00
 class cGZLuaScriptServer_008B1E00
 {
 public:
@@ -129,6 +124,3 @@ bool cGZLuaScriptServer_008B1E00::ShouldBreak(DbgObj50 *info)
 	return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cGZLua5DebugInfo/LuaDbg86_a.cpp
-// merge-vas: 008B1E00

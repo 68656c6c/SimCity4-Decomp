@@ -1,4 +1,3 @@
-//@@block 00585110
 struct G152N_00585110_00585110 { virtual void a0_00585110(); virtual void a1_00585110(); virtual void a2(); virtual void a3_00585110(); virtual void a4_00585110();
     virtual void M14(void *p, unsigned v); };
 G152N_00585110_00585110 *__cdecl G152_Get_00602600_00585110();

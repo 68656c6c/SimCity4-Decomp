@@ -1,4 +1,3 @@
-//@@block 00801040
 __forceinline float Max14_00801040(float a, float b) { return a > b ? a : b; }
 __forceinline float Min14_00801040(float a, float b) { return a < b ? a : b; }
 struct B14_00801040 {

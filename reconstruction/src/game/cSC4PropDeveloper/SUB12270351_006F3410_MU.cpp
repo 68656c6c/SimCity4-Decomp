@@ -103,4 +103,3 @@ cSC4PropDeveloper_006F3410::cSC4PropDeveloper_006F3410()
 	m14_006F3410.dirty = false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

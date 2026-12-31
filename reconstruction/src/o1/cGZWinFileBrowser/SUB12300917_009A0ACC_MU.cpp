@@ -214,4 +214,3 @@ bool  cGZWinFileBrowser::DoMessage(cGZMessage &msg)
 	return cGZWin::DoMessage(msg);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

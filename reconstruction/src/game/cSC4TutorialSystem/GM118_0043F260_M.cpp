@@ -4,7 +4,7 @@ struct G118S_0043F260 {
     virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual bool Fail();
 };
 struct G118C_0043F260 {
-    char pad_0xad[0xf]; unsigned char b; unsigned f10, f14;
+    char unknown_0x00[0xf]; unsigned char b; unsigned f10, f14;
     bool Write(G118S_0043F260 *s);
 };
 #pragma code_seg(".text$0043F260")

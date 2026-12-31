@@ -175,4 +175,3 @@ void cSC4DynamicParticleEffect_00585190::Start(int transition)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

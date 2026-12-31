@@ -13,7 +13,7 @@ struct V46_0046A5D0 {
     }
 };
 struct G108C_0046A5D0_0046A5D0 {
-    char pad_0xad[0x40]; V46_0046A5D0 v;
+    char unknown_0x00[0x40]; V46_0046A5D0 v;
     void Unregister(G108Obj_0046A5D0_0046A5D0 *o);
 };
 #pragma code_seg(".text$0046A5D0")
@@ -23,4 +23,3 @@ void G108C_0046A5D0_0046A5D0::Unregister(G108Obj_0046A5D0_0046A5D0 *o)
         if (it->p == o) { v.erase(it); return; }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

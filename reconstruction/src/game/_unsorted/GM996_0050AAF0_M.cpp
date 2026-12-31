@@ -1,16 +1,14 @@
-//@@block 0050AAF0
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #pragma intrinsic(sqrt)
 struct Ent50 { V4 V1 V1 V1 virtual void GetPos(cS3DVector3*); V4 V4 V1 virtual float Radius(); V16 V16 V16 V4 V1 V1 V1 virtual bool Near(Ent50*); };
 struct Node50 { Node50* next; Node50* prev; Ent50* e; };
 extern float g_b21ba4_aaf0;
-struct C50 { char pad_0xad[0x44]; Node50* list; Ent50* Find(Ent50* o, float extra); };
+struct C50 { char unknown_0x00[0x44]; Node50* list; Ent50* Find(Ent50* o, float extra); };
 #pragma code_seg(".text$0050AAF0")
 Ent50* C50::Find(Ent50* o, float extra)
 {

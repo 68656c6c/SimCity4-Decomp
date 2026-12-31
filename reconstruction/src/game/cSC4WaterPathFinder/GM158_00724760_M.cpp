@@ -11,9 +11,9 @@ struct G158R_00724760 { virtual void a0(); virtual void a1(); virtual void Relea
 void *__cdecl G158Memset_00910003(void *p, int c, unsigned n);
 extern G158L_00724760 *DAT_00b43ccc;
 struct G158S_00724760 {
-    char pad_0xad[0x301c];
+    char unknown_0x00[0x301c];
     int **p301c;
-    char pad_0xad2[8];
+    char unknown_0x3020[8];
     int *f3028;
     int *f302c;
     int f3030;
@@ -21,7 +21,7 @@ struct G158S_00724760 {
 struct G158_00724760 {
     virtual void v0();
     char on;
-    char pad_0xad[7];
+    char unknown_0x05[7];
     G158S_00724760 s;
     int f3040;
     G158R_00724760 *f3044;

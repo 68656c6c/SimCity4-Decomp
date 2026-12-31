@@ -49,17 +49,17 @@ struct G178_X_004E6840 {
 struct G178_N_004E6840 {
 	G178_N_004E6840 *next;
 	G178_N_004E6840 *prev;
-	char pad_0xad[0x14];
+	char unknown_0x08[0x14];
 	unsigned key;
 	G178_R_004E6840 *obj;
 };
 struct G178_L_004E6840 {
-	char pad_0xad[0x180];
+	char unknown_0x00[0x180];
 	G178_N_004E6840 *head;
 	char RemoveFreshnessScore(unsigned id);
 };
 extern G178_Q_004E6840 *DAT_00b21954;
-void __cdecl FUN_0090cf63(void *);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$004E6840")
 char G178_L_004E6840::RemoveFreshnessScore(unsigned id)
 {
@@ -84,7 +84,7 @@ char G178_L_004E6840::RemoveFreshnessScore(unsigned id)
 	pv->next = nx;
 	nx->prev = pv;
 	if (n->obj) n->obj->Release();
-	FUN_0090cf63(n);
+	RZSTLFree(n);
 	if (out) out->Release();
 	return 1;
 }

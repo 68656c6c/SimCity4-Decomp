@@ -1,4 +1,3 @@
-//@@block 004647A0
 int G44New(...);
 #pragma code_seg(".text$004647A0")
 int * __fastcall FUN_004647a0(int *arg1, int _edx, int arg2, int arg3)

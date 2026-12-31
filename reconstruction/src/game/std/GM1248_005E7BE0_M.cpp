@@ -1,4 +1,3 @@
-//@@block 005E7BE0
 #pragma intrinsic(memcmp)
 #include <map>
 #include <string>

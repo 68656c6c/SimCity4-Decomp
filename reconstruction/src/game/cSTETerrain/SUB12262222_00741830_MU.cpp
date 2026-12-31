@@ -16,4 +16,3 @@ void cSTETerrain_00741830::HideEvenTriangle(unsigned x, unsigned z, bool hide)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

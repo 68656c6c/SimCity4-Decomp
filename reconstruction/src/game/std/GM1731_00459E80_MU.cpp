@@ -1,4 +1,4 @@
-void *__cdecl Alloc_0090CF54_00459E80(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct V121_00459E80_00459E80 {
     char *b, *e, *cap;
     V121_00459E80_00459E80(const V121_00459E80_00459E80 &o);
@@ -10,7 +10,7 @@ V121_00459E80_00459E80::V121_00459E80_00459E80(const V121_00459E80_00459E80 &o)
     b = 0;
     e = 0;
     cap = 0;
-    char *p = n ? (char *)Alloc_0090CF54_00459E80(n) : 0;
+    char *p = n ? (char *)RZSTLAlloc(n) : 0;
     cap = p + n;
     b = p;
     e = p;

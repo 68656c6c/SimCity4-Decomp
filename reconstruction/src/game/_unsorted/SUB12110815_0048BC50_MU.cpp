@@ -38,4 +38,3 @@ bool C__0048BC50::DoMessage(Msg__0048BC50 *m)
     return true;
 }
 #pragma code_seg()
-// submitted: t1-a; model opus

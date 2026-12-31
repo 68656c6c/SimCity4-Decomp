@@ -84,4 +84,3 @@ bool cSC4App_00455330::CloseCity()
 	return closed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,4 @@
-struct G287_T_004BBA20 { char pad_0xad[0x160]; int a; int b; };
+struct G287_T_004BBA20 { char unknown_0x00[0x160]; int a; int b; };
 struct G287_S_004BBA20 { virtual void vfn_0x0(); virtual void AddRef(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
   virtual G287_T_004BBA20* Get(int id); };
 struct G287_V_004BBA20 {
@@ -9,8 +9,8 @@ struct G287_V_004BBA20 {
  virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8();
  virtual void Set(int v); };
 struct G287_C_004BBA20 {
-  char pad_0xad0[4]; char inited; char pad_0xad1[7]; int k1; int k2; char pad_0xad2[8]; G287_V_004BBA20* view; char pad_0xad3[8]; int id; G287_S_004BBA20* srv;
-  char pad_0xad4[1]; char flag; char pad_0xad5[6]; int e0; int e1; int e2; int e3;
+  char unknown_0x00[4]; char inited; char unknown_0x05[7]; int k1; int k2; char unknown_0x14[8]; G287_V_004BBA20* view; char unknown_0x20[8]; int id; G287_S_004BBA20* srv;
+  char unknown_0x30[1]; char flag; char unknown_0x32[6]; int e0; int e1; int e2; int e3;
   bool Init();
 };
 extern G287_S_004BBA20* g_287;

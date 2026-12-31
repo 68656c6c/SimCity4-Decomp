@@ -96,4 +96,3 @@ bool cSC4CitySituationManager_0052AB00::InitiateSituationByAutomataGroup(uint32_
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,17 +1,19 @@
-//@@block 00581D80
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 typedef unsigned int uint; typedef unsigned char uchar;
 template <class T> struct W_prmw_00581D80 { T v; W_prmw_00581D80() {} W_prmw_00581D80(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00581D80 &operator=(T x) { v = x; return *this; } };
 struct Params_00581D80 { char pad_u1[0xc]; uint b0 : 1; uint b1 : 1; uint b2 : 1; uint b3 : 1; bool B0() const { return b0; } bool B1() const { return b1; } bool B2() const { return b2; } bool B3() const { return b3; } uchar z; uchar rot; char pad_0x12[2]; float f14; };
 struct Cam_00581D80 { char pad_u2[0x108]; int zoom; bool SetZoom(float); short SetRotation(int); bool SetViewTargetPosition(void*); };
-struct IRend_00581D80 { V16 virtual Cam_00581D80* GetCam(); };
+struct IRend_00581D80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual Cam_00581D80* GetCam(); };
 struct Inner_00581D80 { char pad_u3[0x4bc]; bool b4bc; };
 struct G44_00581D80 { char pad_u4[0xc]; Inner_00581D80* m0c; };
-struct IMsg_00581D80 { V4 V1 virtual void Reg(void*, uint); };
+struct IMsg_00581D80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Reg(void*, uint); };
 extern G44_00581D80* DAT_00b43cc4_00581D80;
 extern IRend_00581D80* DAT_00b43dd0_00581D80;
 extern IMsg_00581D80* DAT_00b43ccc_00581D80;
@@ -37,22 +39,19 @@ void CamEffect_00581D80::Start(int)
             cam = c_6->GetCam();
             if (m10->B0() && ((DAT_00b43cc4_00581D80 != 0) && (DAT_00b43cc4_00581D80->m0c->b4bc)))
             {
-                uchar c_189 = m10->z;
-                c_13 = c_189;
+                c_13 = m10->z;
                 c_177 = c_13;
                 z = c_177;
                 if ((float)cam->zoom < (float)(z - 1))
                 {
-                    float a_223 = (float)z;
-                    cam->SetZoom(a_223);
+                    cam->SetZoom((float)z);
                 }
             }
             if (m10->B1())
             {
                 if (((DAT_00b43cc4_00581D80 && DAT_00b43cc4_00581D80->m0c->b4bc)))
                 {
-                    int a_210 = m10->rot;
-                    cam->SetRotation(a_210);
+                    cam->SetRotation(m10->rot);
                 }
             }
             if (m10->B2())

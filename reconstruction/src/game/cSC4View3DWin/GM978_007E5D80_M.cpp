@@ -1,13 +1,13 @@
-//@@block 007E5D80
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int u32;
 struct Key_D80 { u32 t, g, i; };
-struct IP_D80 { virtual int QI(u32, void**); virtual int AddRef(); virtual int Release(); V1 V1 V1 virtual void Set(int, int); };
+struct IP_D80 { virtual int QI(u32, void**); virtual int AddRef(); virtual int Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Set(int, int); };
 struct IW_D80 { virtual int QI(u32, void**); V16 V4 V1 V1 virtual void F23(); V16 V16 V4 V1 V1 V1 virtual void* F63(); V4 V1 virtual void F69(); V16 V16 V4 V4 V4 V1 V1 virtual void F116(void*); };
 IW_D80* SC4CreateWindowFromScript_D80(Key_D80*, void*, u32);
 char AlignWindowToWindow_D80(void*, u32, u32, int);

@@ -1,4 +1,3 @@
-//@@block 008129C0
 typedef unsigned int u4_008129C0;
 extern u4_008129C0 PTR_FUN_00a80810;
 struct S4089b0_008129C0 { void m4089b0(int, int, int, int *); };

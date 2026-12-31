@@ -44,4 +44,3 @@ bool cGZWinListBox::GZOnKeyDown(uint32_t key, uint32_t modifiers)
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

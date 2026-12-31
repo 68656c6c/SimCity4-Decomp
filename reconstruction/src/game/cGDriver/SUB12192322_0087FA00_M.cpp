@@ -29,4 +29,3 @@ void cGDriver::InitViewport(int32_t modeIndex)
 #pragma code_seg()
 
 }  // namespace nSGLGL
-// submitted: noratheexplora; model Claude Opus 5.5

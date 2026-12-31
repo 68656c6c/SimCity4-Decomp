@@ -12,4 +12,3 @@ int lib_A2BC40_00A2BC40(int a, int b, int c, int d)
 	return r;
 }
 #pragma code_seg()
-// submitted: n3-a; model opus

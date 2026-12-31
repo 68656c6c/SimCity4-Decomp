@@ -1,4 +1,3 @@
-//@@block 005F9920
 struct RIt_9920_005F9920 {
     char *cur;
     RIt_9920_005F9920() {}

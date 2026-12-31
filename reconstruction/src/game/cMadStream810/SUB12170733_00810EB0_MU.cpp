@@ -1,5 +1,4 @@
 #include <vector>
-//@@block 00810EB0
 struct cIGZIStream810_00810EB0 {
     virtual void vfn_0x0_00810EB0(); virtual void vfn_0x4_00810EB0(); virtual void vfn_0x8_00810EB0(); virtual void vfn_0xc_00810EB0();
     virtual void vfn_0x10_00810EB0(); virtual void vfn_0x14_00810EB0(); virtual void vfn_0x18_00810EB0(); virtual void vfn_0x1c_00810EB0();
@@ -92,4 +91,3 @@ bool cMadStream810_00810EB0::ReadAudioBlock()
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -15,4 +15,3 @@ int FUN_00869300_00869300(unsigned int angle)
     return -(int)sin_table_00869300[256 - i];
 }
 #pragma code_seg()
-// submitted: wave4-d; model claude-opus-5-5

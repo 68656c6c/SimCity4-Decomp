@@ -12,4 +12,3 @@ int lib1_A0DC90_00A0DC90(Pal_00A0DC90 *p, int n)
 	return gray;
 }
 #pragma code_seg()
-// submitted: m2-a; model opus

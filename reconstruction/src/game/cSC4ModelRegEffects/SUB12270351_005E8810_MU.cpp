@@ -59,4 +59,3 @@ cISC4VisualEffect *cSC4ModelRegEffects_005E8810::AddEffect(const cRZString &key,
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

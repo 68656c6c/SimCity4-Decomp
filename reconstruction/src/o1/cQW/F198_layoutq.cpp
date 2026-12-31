@@ -22,27 +22,8 @@
 #include "models/RZSysServPtr.h"
 #include "cGZWinFolderRow.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
-
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
 
 // ---- f147: tab-strip window (iface at +0, cGZWin at +4; ctor 0x9D774A)
 class cIGZSizedT : public cIGZUnknown
@@ -53,30 +34,8 @@ public:
 	virtual uint32_t GetWidth() = 0;    // slot 9
 	virtual uint32_t GetHeight() = 0;   // slot 10
 };
-class cISelT : public Fill<0x94 / 4>
-{
-public:
-	virtual int m94(int a, int b) = 0;
-	virtual void s98() = 0; virtual void s9c() = 0; virtual void sa0() = 0; virtual void sa4() = 0; virtual void sa8() = 0;
-	virtual void sac() = 0; virtual void sb0() = 0; virtual void sb4() = 0; virtual void sb8() = 0; virtual void sbc() = 0;
-	virtual int mC0(const char *a, unsigned b) = 0;
-	virtual void sc4() = 0; virtual void sc8() = 0; virtual void scc() = 0;
-	virtual void mD0(void *buf, cRZRect *r, const char *data, unsigned len, int a, uint32_t b, uint32_t c, int d) = 0;
-};
 class cObjMeasT : public cIGZUnknown { public: virtual void M3() = 0; virtual void M4() = 0; virtual const char *M5() = 0; virtual unsigned M6() = 0; virtual unsigned M7() = 0; };
-class cIGZSvc673960T : public Fill<0x24 / 4> { public: virtual cISelT *m24(unsigned a, unsigned b, unsigned c, unsigned d, unsigned e) = 0; };
-class cIGZNameLookupT : public Fill<0x14 / 4>
-{
-public:
-	virtual cIGZSizedT *m14(unsigned id) = 0;
-	virtual void m18() = 0;
-	virtual cIGZSizedT *m1c(unsigned id) = 0;
-};
 
-cIGZNameLookupT *GetNameTable();   // 0x00913C72
-
-struct cEntryListT { void PushBackT(const cTabEntryP &e); void DtorT(); };   // 0x9D7712 is the list dtor
-struct cAccListT { void DtorT(); };   // 0x96EDBC (list<cAccelItem*> base dtor)   // list<entry>::push_back, 0x009D7BFF (shared with other lists)
 class cTabsP;
 
 class cTabsP : public cIGZUnknown, public cGZWinFolderRow
@@ -94,12 +53,14 @@ public:
 
 __declspec(selectany) extern const int kMinPadP = 4;
 
-// ---- f147: the second window of the family (cTabsB in GZWinTabs.cpp; ctor 0x9D77CA)
-class cIQ10 : public Fill<0x28 / 4> { public: virtual void m28(cIGZSizedT *obj) = 0; };
-class cIQ12 : public Fill<0x30 / 4> { public: virtual void m30() = 0; };
-class cIChildQ : public Fill<7>
-{
-public:
+class cIQ12 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void m30() = 0; };
+class cIChildQ { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
 	virtual void m1c() = 0;
 	virtual void s20() = 0;
 	virtual bool m24(uint32_t a) = 0;
@@ -109,8 +70,6 @@ public:
 };
 struct cChildQ : public cIChildQ { cGZWin w; };
 struct cIWSvc147;
-cIWSvc147 *GetSvc913d22();   // 0x00913D22
-struct cPtrListT { void RemoveT(cChildQ *const &p); void PushFrontT(cChildQ *const &p); };   // 0x92F4D7, 0x9D74D9
 
 class cQW : public cGZWin
 {
@@ -126,16 +85,6 @@ public:
 	uint32_t height;                       // +0xEC
 	bool dirty;                            // +0xF0
 	int32_t count;                         // +0xF4 (named gap/count below by use)
-};
-
-class cQP : public cIGZUnknown, public cQW
-{
-public:
-	bool CallFirst9(uint32_t a);           // 0x009D725D
-	bool RemoveBy30(uint32_t a);           // 0x009D75BB
-	bool RemoveBy2C(uint32_t a);           // 0x009D762C
-	bool AddText(cIGZString *text, int32_t id);   // 0x009D7D14
-	void DtorBodyQ();                      // 0x009D7BD5
 };
 
 #pragma code_seg(".text$009D7459")

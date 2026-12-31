@@ -93,4 +93,3 @@ void cGZDrawContextRenderToHardware_00A646F0::UpdateTransform()
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

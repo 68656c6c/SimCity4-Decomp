@@ -1,4 +1,3 @@
-//@@block 007CF670
 #include <new>
 struct gm1276_Al_7CF670 { gm1276_Al_7CF670() {} };
 struct B7C {

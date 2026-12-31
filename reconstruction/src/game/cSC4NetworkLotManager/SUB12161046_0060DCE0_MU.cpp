@@ -1,4 +1,3 @@
-//@@block 0060DCE0
 #include <vector>
 #include <hash_map>
 #define VP_(a,b) a##b
@@ -9,7 +8,10 @@
 #define V64 V16 V16 V16 V16
 struct Unk_0060DCE0_0060DCE0 { virtual char QI_0060DCE0(unsigned, void*); virtual void AddRef(); virtual void Release(); };
 struct Cfg_0060DCE0_0060DCE0 : Unk_0060DCE0_0060DCE0 {};
-struct Xf_0060DCE0_0060DCE0 { V4 V4 virtual void GetPos(float *p); };
+struct Xf_0060DCE0_0060DCE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(float *p); };
 struct Occ_0060DCE0_0060DCE0 : Unk_0060DCE0_0060DCE0 {
     V16 V4 virtual unsigned GetType();                    // +0x5c
     virtual char GetB();                                            // +0x60
@@ -20,7 +22,6 @@ struct City_0060DCE0_0060DCE0 { V64 V16 V4 V4 V4 V1 V1 V1 virtual void WorldToCe
 extern City_0060DCE0_0060DCE0 *DAT_00b43cec_0060DCE0_0060DCE0;
 struct Rand_0060DCE0_0060DCE0 { unsigned Uniform(unsigned); };
 extern Rand_0060DCE0_0060DCE0 g_b44870_0060DCE0_0060DCE0;
-void *FUN_005e55e0_0060DCE0_0060DCE0(unsigned);
 template <class T> struct Ref_0060DCE0_0060DCE0 {
     T *p;
     __forceinline Ref_0060DCE0_0060DCE0() : p(0) {}
@@ -35,7 +36,7 @@ struct NetLot_0060DCE0_0060DCE0 : Unk_0060DCE0_0060DCE0 {
     int mc;
     int m10_0060DCE0;
     bool m14;
-    static __forceinline void *operator new(unsigned n) { return FUN_005e55e0_0060DCE0_0060DCE0(n); }
+    static __forceinline void *operator new(unsigned n) { return ::operator new(n); }
     __forceinline NetLot_0060DCE0_0060DCE0() : m10_0060DCE0(0), m14(false) {}
 };
 struct HNode_0060DCE0_0060DCE0 { HNode_0060DCE0_0060DCE0 *next; unsigned key; std::vector<Cfg_0060DCE0_0060DCE0 *> v; };
@@ -92,5 +93,3 @@ void NLM_0060DCE0_0060DCE0::DoNetworkOccupantInserted(Occ_0060DCE0_0060DCE0 *occ
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// submitted: ploppable-llama; model claude-opus-5-5

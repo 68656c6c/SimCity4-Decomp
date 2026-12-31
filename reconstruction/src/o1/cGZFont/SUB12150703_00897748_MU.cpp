@@ -187,4 +187,3 @@ bool cGZFont_00897748::CopyGlyphToSourceData(CachedBitmapData_00897748 *page, Ca
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

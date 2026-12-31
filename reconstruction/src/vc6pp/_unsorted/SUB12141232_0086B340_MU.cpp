@@ -40,4 +40,3 @@ int FUN_0086b340_0086B340(int *handle, SoundBank_0086B340 *bank)
     return 8;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -1,16 +1,15 @@
-typedef unsigned int undefined4;
-void __fastcall FUN_005eebd0_005EEBD0(int arg1, int _edx, undefined4 *arg2);
+void __fastcall FUN_005eebd0_005EEBD0(int arg1, int _edx, unsigned int *arg2);
 
 #pragma code_seg(".text$005EEBD0")
-void __fastcall FUN_005eebd0_005EEBD0(int arg1, int _edx, undefined4 *arg2)
+void __fastcall FUN_005eebd0_005EEBD0(int arg1, int _edx, unsigned int *arg2)
 {
-    undefined4 *pu1;
-    undefined4 c_44 = arg1;
+    unsigned int *pu1;
+    unsigned int c_44 = arg1;
     if ((*(int **)(c_44 + -0x40) != *(int **)(c_44 + -0x3c)))
     {
-        if ((pu1 = (undefined4 *)**(int **)(arg1 + -0x40), pu1 != (undefined4 *)0x0))
+        if ((pu1 = (unsigned int *)**(int **)(arg1 + -0x40), pu1 != (unsigned int *)0x0))
         {
-            *arg2 = *(undefined4 *)*pu1;
+            *arg2 = *(unsigned int *)*pu1;
             return;
         }
     }

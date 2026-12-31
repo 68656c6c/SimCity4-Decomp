@@ -130,4 +130,3 @@ void cSC4LandfillZone_006BA470::SetEmptyCellTexture(uint8_t cellX, uint8_t cellZ
 		mOccupantManager->vfn_0x50(occupant, 0);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

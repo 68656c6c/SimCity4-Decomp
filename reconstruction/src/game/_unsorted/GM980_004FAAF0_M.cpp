@@ -1,22 +1,52 @@
-//@@block 004FAAF0
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int u32;
 extern float g_b21af8_4FA;
-struct ITer_4FA { V4 V4 V1 V1 V1 virtual bool Inside(float, float); V1 virtual float Alt(float, float); V4 V4 V4 V1 V1 V1 virtual float Def(); };
-struct IProps_4FA { V16 V4 V1 V1 virtual bool Has(u32); };
-struct IOcc_4FA { V4 V1 virtual IProps_4FA* Props(); V4 virtual void SetPos(cS3DVector3*); V16 V16 V4 V4 V1 virtual void Anim(u32, u32, float, u32, u32, u32, u32); char pad_0xad[0x1e0]; u32 m1e4; };
+struct ITer_4FA {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual bool Inside(float, float); virtual void vfn_0x30(); virtual float Alt(float, float);
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual float Def(); };
+struct IProps_4FA {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual bool Has(u32); };
+struct IOcc_4FA { V4 V1 virtual IProps_4FA* Props(); V4 virtual void SetPos(cS3DVector3*); V16 V16 V4 V4 V1 virtual void Anim(u32, u32, float, u32, u32, u32, u32); char unknown_0x04[0x1e0]; u32 m1e4; };
 struct R4_4FA { u32 v; R4_4FA() {} };
-struct IA_4FA { V16 V4 V1 V1 virtual bool Has(u32); V1 V1 virtual R4_4FA Get(u32); };
-struct IB_4FA { V4 V1 V1 V1 virtual bool Has(u32); V1 V1 virtual R4_4FA Get(u32); };
+struct IA_4FA {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual bool Has(u32); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual R4_4FA Get(u32); };
+struct IB_4FA {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual bool Has(u32); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual R4_4FA Get(u32); };
 extern IA_4FA* g_b43d98_4FA; extern IB_4FA* g_b43d78_4FA; extern u32 g_b098dc_4FA; extern ITer_4FA* g_b43cf4_4FA;
 struct Lot_4FA { u32 m0; u32 m4; };
-struct X_4FA { V16 V1 V1 V1 virtual bool Find(u32, cS3DVector3*); IOcc_4FA* Dispatch(IOcc_4FA* o, Lot_4FA* l, u32 a3, u32 a4, u32 a5); };
+struct X_4FA {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual bool Find(u32, cS3DVector3*); IOcc_4FA* Dispatch(IOcc_4FA* o, Lot_4FA* l, u32 a3, u32 a4, u32 a5); };
 #pragma code_seg(".text$004FAAF0")
 IOcc_4FA* X_4FA::Dispatch(IOcc_4FA* o, Lot_4FA* lot, u32 a3, u32 a4, u32 a5)
 {

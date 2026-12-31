@@ -49,4 +49,3 @@ void cSC4TrafficAutomataManager_005539A0::RecallAutomatonFromNetwork(cTrafficTil
 		candidates[mRandom.RandomUint32Uniform(candidates.size())]->Remove(false);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

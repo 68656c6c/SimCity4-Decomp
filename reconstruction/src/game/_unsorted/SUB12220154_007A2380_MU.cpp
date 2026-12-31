@@ -383,7 +383,3 @@ void cSC4WinMapView_007A2380::DisplayGrid(std::vector<std::vector<short> > *grid
 	DisplayGrid(&scaled, view, cellSizeX, cellSizeZ);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: alfrothull; model claude-opus-5-6
-// merge-into: src/game/_unsorted/SUB12220154_007A2380_MU.cpp
-// merge-vas: 007A1020

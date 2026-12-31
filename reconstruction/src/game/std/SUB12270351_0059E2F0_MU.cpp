@@ -110,4 +110,3 @@ void cLightCommand_0059E2F0::Execute(ArgumentList_0059E2F0 &args, cEffectScriptL
 	BeginBlock_0059E2F0(loader);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

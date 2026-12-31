@@ -1,7 +1,7 @@
 struct G210_004B9DE0 {
 	virtual void v0();
 	virtual void AddRef();
-	char pad_0xad[0x24];
+	char unknown_0x04[0x24];
 	bool QI(unsigned id, void** out);
 };
 #pragma code_seg(".text$004B9DE0")

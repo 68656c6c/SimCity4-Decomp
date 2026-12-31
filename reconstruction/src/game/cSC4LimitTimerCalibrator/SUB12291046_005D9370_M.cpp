@@ -29,4 +29,3 @@ void cTickRateFilter_005D9370::Update()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

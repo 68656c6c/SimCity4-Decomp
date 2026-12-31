@@ -1,6 +1,6 @@
 struct W { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(int* p, int a, int b); };
 struct C {
-  char pad_0xad[0x2c]; W* w; int gap; int x1, y1, x2, y2; int r[4];
+  char unknown_0x00[0x2c]; W* w; int gap; int x1, y1, x2, y2; int r[4];
   void Mark();
 };
 #pragma code_seg(".text$004BDB00")

@@ -1,14 +1,11 @@
 #include <hash_map>
-//@@block 004F8DD0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct I4F_004F8DD0 { virtual bool QI(unsigned iid, void** out); V1 virtual void Release(); };
-struct P4F_004F8DD0 { virtual bool QI(unsigned iid, void** out); V1 virtual void Release(); V4 V4 V1 virtual void Reset(); };
-struct Q4F_004F8DD0 { V1 V1 virtual void Release(); virtual void Set(int k, int v); virtual int Get(int k, int d); };
+struct I4F_004F8DD0 { virtual bool QI(unsigned iid, void** out); virtual void vfn_0x04(); virtual void Release(); };
+struct P4F_004F8DD0 { virtual bool QI(unsigned iid, void** out); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c();
+    virtual void Reset(); };
+struct Q4F_004F8DD0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void Set(int k, int v); virtual int Get(int k, int d); };
 struct S4F_004F8DD0 { int rc; int f4; int f8; I4F_004F8DD0* src; void Unref(); };
 struct SM4F_004F8DD0 { char p[0x34]; std::hash_map<unsigned, S4F_004F8DD0*> m; bool ResetSound(unsigned key); };
 #pragma code_seg(".text$004F8DD0")
@@ -39,4 +36,3 @@ bool SM4F_004F8DD0::ResetSound(unsigned key)
     s->Unref();
     return true;
 }
-// submitted: wave26-a; model claude-opus-5-5

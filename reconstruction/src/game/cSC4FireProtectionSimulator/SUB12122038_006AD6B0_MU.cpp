@@ -14,4 +14,3 @@ bool Obj_006AD6B0_006AD6B0::Get(VT_006AD6B0_006AD6B0 *a, int *out)
 	return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

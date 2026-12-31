@@ -113,4 +113,3 @@ int __stdcall IJL_Write_00A0EB10_00A0EB10(GINSTANCE_00A0EB10 *instance, const GI
 	return ok;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

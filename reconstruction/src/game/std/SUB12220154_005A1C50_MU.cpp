@@ -80,4 +80,3 @@ void cParticleModelCommand_005A1C50::Parse(const TokenVector_005A1C50 &tokens, c
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

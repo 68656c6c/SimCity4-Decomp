@@ -4,25 +4,39 @@
 #include "cIGZString.h"
 #include "sNodeF83.h"
 
-template<int N> struct IdxF83 {};
-template<int N> struct FillF83 : FillF83<N - 1> { virtual void f(IdxF83<N>) = 0; };
-template<> struct FillF83<0> {};
-
 struct RefAF83 { void *p; void Assign(void *q); };   // 0x005447B0
 struct RefBF83 { void *p; void Assign(void *q); };   // 0x0094909A
 struct HolderF83 { HolderF83(); ~HolderF83(); void *val; };   // 0x00562DA0, 0x00562DD0
 
-struct IFw5 : FillF83<5> { virtual int m(unsigned a, unsigned b, unsigned c) = 0; };
-struct IFw8 : FillF83<8> { virtual int m(unsigned a, unsigned b, unsigned c) = 0; };
-struct IFw9 : FillF83<9> { virtual bool m(unsigned a, unsigned b, unsigned c, unsigned d) = 0; };
-struct IFw10 : FillF83<10> { virtual bool m(unsigned a, unsigned b, unsigned c) = 0; };
-struct IFw11 : FillF83<11> { virtual bool m(unsigned a, unsigned b) = 0; };
+struct IFw5 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
+    virtual int m(unsigned a, unsigned b, unsigned c) = 0; };
+struct IFw8 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual int m(unsigned a, unsigned b, unsigned c) = 0; };
+struct IFw9 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0;
+    virtual bool m(unsigned a, unsigned b, unsigned c, unsigned d) = 0; };
+struct IFw10 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0;
+    virtual bool m(unsigned a, unsigned b, unsigned c) = 0; };
+struct IFw11 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0;
+    virtual bool m(unsigned a, unsigned b) = 0; };
 
 struct cFwd2F83
 {
-	char pad_0xad[0x30];
+	char unknown_0x00[0x30];
 	RefBF83 r30;
-	char pad_0xad2[4];
+	char unknown_0x34[4];
 	void *p38;
 	bool SetCommandDispatcher(void *q);                                       // 0x00929B92
 	int ExecuteCommand_00929BA8(unsigned a, unsigned b, unsigned c);               // 0x00929BA8
@@ -80,7 +94,10 @@ bool cFwd2F83::ConvertCommandOutputToString(unsigned a, unsigned b)
 	return false;
 }
 
-struct IDelF83 : FillF83<7> { virtual void Del(int f) = 0; };
+struct IDelF83 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
+    virtual void Del(int f) = 0; };
 struct cRcF83
 {
 	void *vt;
@@ -108,7 +125,9 @@ struct cRefsF83
 	bool Shutdown_00929979();     // 0x00929979
 	bool Clear2();    // 0x00929A90
 };
-struct IRel : FillF83<4> { virtual void Rel() = 0; };
+struct IRel {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void Rel() = 0; };
 #pragma code_seg(".text$0092994D")
 bool cRefsF83::Init()
 {

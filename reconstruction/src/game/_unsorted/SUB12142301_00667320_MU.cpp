@@ -1,9 +1,6 @@
 #include "cIGZWin.h"
 #include "cIGZWinBtn.h"
 #include "cIGZWinText.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vfn_pad,__COUNTER__)();
 
 extern char PTR_FUN_00a80810_00667320_00667320;
 void* __cdecl RZSTLAlloc_00667320_00667320(unsigned int size);
@@ -44,14 +41,14 @@ struct cRZVariant {
 };
 
 struct cSCPropertyHolder_00667320 {
-    V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
     virtual unsigned int GetID();                       // 0x0c
-    V1
+    virtual void vfn_0x10();
     virtual void* GetValue();                           // 0x14
 };
 
 struct cIGZValueEditor_00667320 {
-    V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04();
     virtual int Release();                              // 0x08
     virtual cIGZWin* AsIGZWin();                        // 0x0c
 };
@@ -148,4 +145,3 @@ bool cSCEditValueDlg_00667320::Init()
     return result;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

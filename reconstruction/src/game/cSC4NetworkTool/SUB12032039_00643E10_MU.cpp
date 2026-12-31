@@ -299,6 +299,3 @@ void cSC4NetworkTool::AddSupportStructures(cISC4NetworkOccupant *occupant, cSC4N
 		AddSupportPylon(occupant, wall, cell);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4NetworkTool/SUB12032039_00643E10_MU.cpp
-// merge-vas: 00643FB0 00643830

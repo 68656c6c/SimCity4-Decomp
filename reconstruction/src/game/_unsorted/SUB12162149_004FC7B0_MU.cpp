@@ -42,4 +42,3 @@ void G995i_X_004FC7B0::Apply(const G995i_Item_004FC7B0& key, G995i_Vec_004FC7B0*
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

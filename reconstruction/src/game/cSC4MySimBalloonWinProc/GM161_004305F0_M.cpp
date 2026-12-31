@@ -103,13 +103,13 @@ struct G161Y_004305F0 {
 	virtual char Is();
 };
 struct G161_004305F0 {
-	char pad_0xad0[0x10];
+	char unknown_0x00[0x10];
 	int state; int pad14;
 	G161Y_004305F0 *y;
 	G161X_004305F0 *x;
-	char pad_0xad20[0x10];
+	char unknown_0x20[0x10];
 	cRZTimer z;
-	char pad_0xad31[0x23 - 0x17];
+	char unknown_0x48[0x23 - 0x17];
 	char enabled;
 	bool check_enabled();
 };

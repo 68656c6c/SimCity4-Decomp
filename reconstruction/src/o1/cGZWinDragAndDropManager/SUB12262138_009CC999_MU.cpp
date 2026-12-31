@@ -25,23 +25,8 @@
 #include "cIGZSystemService.h"
 #include "cRZSystemService.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #pragma warning(disable: 4716)
 // ---- cGZWinDnDMgr_009CC999 (Mac name cGZWinDragAndDropManager, GZIID 0x4C0874D7): the
@@ -168,23 +153,9 @@ public:
 	virtual void GetCursorScreenPosition_009CC999(int32_t &x, int32_t &z) = 0;
 };
 
-class cIGZMsgTargetD_009CC999 : public cIGZUnknown
-{
-public:
-	virtual bool DoMessage(cGZMessage *msg) = 0;
-};
-
-class cIGZWinD_009CC999 : public cIGZUnknown
-{
-public:
-	virtual void u03_009CC999() = 0; virtual void u04_009CC999() = 0; virtual void u05_009CC999() = 0;
-	virtual cIGZWinMgrD_009CC999 *GetWinMgr() = 0;   // slot 6
-};
-
 typedef std::list<cWinRef_009CC999> cWinRefList_009CC999;
 cIGZCOM *GZCOM();   // 0x0090DDF1
 struct cDnDSvcPtr_009CC999 { cIGZWinMgrD_009CC999 *p; cDnDSvcPtr_009CC999(); ~cDnDSvcPtr_009CC999(); };   // 0x004177C0, 0x004177F0
-bool __cdecl DnDEnumCb_009CC999(cIGZWin *parent, uint32_t id, void *object, void *context);   // 0x009CC417
 
 class cGZWinDnDMgr_009CC999 : public cIGZWinDnDMgr_009CC999, public cIGZWinMessageFilter, public cRZSystemService, public cGZWin
 {
@@ -257,4 +228,3 @@ void cGZWinDnDMgr_009CC999::EndCapture()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

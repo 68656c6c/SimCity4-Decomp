@@ -1,5 +1,4 @@
-//@@block 00676CC0
-void *__cdecl G259_Alloc_0090CF54_00676CC0(unsigned n);
+void *RZSTLAlloc(unsigned size);
 char *__cdecl G259_Mv_009EEB70_00676CC0(char *d, const char *s, unsigned n);
 struct G259V_00676CC0_00676CC0 {
     float *start, *finish, *eos;
@@ -19,8 +18,7 @@ void G259V_00676CC0_00676CC0::Ovf(float *pos, const float &x, int tag, unsigned 
     unsigned len = sz + Max(sz, fill);
     float *ns;
     float **q = &ns;
-    unsigned a_11 = len * 4;
-    *q = len ? (float *)G259_Alloc_0090CF54_00676CC0(a_11) : 0;
+    *q = len ? (float *)RZSTLAlloc(len * 4) : 0;
     float *nf = (float *)G259_ct_00676CC0(start, pos, ns);
     nf = G259_fn_00676CC0(nf, fill, x);
     if (!atend)

@@ -1,42 +1,49 @@
-//@@block 004EE970
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Qi { V1 V1 virtual void Release(); };
-struct Msg { virtual char QI(unsigned id, Qi** out); V1 V1 V1 virtual unsigned Type(); };
-struct MsgSrv { V4 V1 virtual void Add(void* who, unsigned id); virtual void Remove(void* who, unsigned id); };
+struct Qi { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
+struct Msg { virtual char QI(unsigned id, Qi** out); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned Type(); };
+struct MsgSrv {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Add(void* who, unsigned id); virtual void Remove(void* who, unsigned id); };
 struct MsgSrvPtr {
     MsgSrv* p;
     void Acquire();
     void Drop();
 };
-struct Stream { V4 V4 virtual void Stop(int a, int b); };
-struct Clock { char pad_0xad[0x28]; int f28; int f2c; };
+struct Stream {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void Stop(int a, int b); };
+struct Clock { char unknown_0x00[0x28]; int f28; int f2c; };
 struct RmMsg {
-    V1 virtual void AddRef();
+    virtual void vfn_0x00(); virtual void AddRef();
     virtual void Release();
-    V1 V1
+    virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void SetType(unsigned id);
-    V4 V1
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28();
     virtual void SetData(int v);
     RmMsg* Ctor();
 };
-struct App { V16 V4 V1 V1 virtual char IsCity(); };
-struct Sender { V4 virtual void Send(RmMsg* m, int a); };
+struct App {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual char IsCity(); };
+struct Sender { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Send(RmMsg* m, int a); };
 void* RmMsgAlloc(unsigned n);
 extern Clock* DAT_00b43dd8;
 extern App* DAT_00b43cec;
 extern Sender* DAT_00b43ccc;
 struct AudioEv {
-    char pad_0xad0[8];
+    char unknown_0x00[8];
     int m08;
-    char pad_0xad0c[8];
+    char unknown_0x0c[8];
     int m14;
     Stream* m18;
-    char pad_0xad1c[8];
+    char unknown_0x1c[8];
     int m24;
     int m28;
     char Handle(Msg* m);

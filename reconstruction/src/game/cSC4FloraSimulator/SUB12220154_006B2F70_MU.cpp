@@ -213,4 +213,3 @@ bool cSC4FloraSimulator_006B2F70::DoMessage(cIGZMessage2Standard_006B2F70 *messa
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

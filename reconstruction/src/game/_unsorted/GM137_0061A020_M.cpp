@@ -7,10 +7,9 @@ struct G137S_0061A020 {
 	 virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3(); virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7(); virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11(); virtual void u12(); virtual void u13();
 	virtual void Post(unsigned id, G137P_0061A020* p, int z);
 };
-void* G137Alloc_005E55E0(unsigned n);
 struct G137O_0061A020 { G137P_0061A020* Ctor_009166D4(); };
 struct G137N_0061A020 {
-	char pad_0xad[0xc];
+	char unknown_0x00[0xc];
 	G137S_0061A020 s;
 	void SetTypes(int a, int b);
 };
@@ -20,7 +19,7 @@ void G137N_0061A020::SetTypes(int a, int b)
 	int loc[2];
 	loc[0] = a;
 	loc[1] = b;
-	G137O_0061A020* o = (G137O_0061A020*)G137Alloc_005E55E0(0x14);
+	G137O_0061A020* o = (G137O_0061A020*)operator new(0x14);
 	G137P_0061A020* p = o ? o->Ctor_009166D4() : 0;
 	if (p) p->AddRef();
 	p->Set(loc, 2);

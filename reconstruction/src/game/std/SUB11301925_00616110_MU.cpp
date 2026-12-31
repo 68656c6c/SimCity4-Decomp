@@ -1,4 +1,3 @@
-//@@block 00616110
 struct G58V_00616110_00616110 { short *end; void Free00614380(short *p, int n); };
 struct G58N_00616110_00616110 { short *a; int pad; G58V_00616110_00616110 v; unsigned short ref; short pad2; };
 void __cdecl Free00800EC0_58_00616110(void *p, int sz);
@@ -14,4 +13,3 @@ void G58_00616110_00616110::Release()
     }
 }
 #pragma code_seg()
-// submitted: wave3-d; model claude-opus-5-5

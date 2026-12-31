@@ -13,4 +13,3 @@ void lib1_A59690(unsigned char *dst, int stride, unsigned char *s)
 	}
 }
 #pragma code_seg()
-// submitted: m2-a; model opus

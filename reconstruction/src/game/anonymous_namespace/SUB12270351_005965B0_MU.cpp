@@ -20,4 +20,3 @@ cS3DVector2 __cdecl ParseRange_005965B0(const tArgumentList_005965B0 &arguments,
 	return range;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

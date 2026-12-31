@@ -30,4 +30,3 @@ int cSC4TrafficNetworkMap_004B1B60_004B1B60::GetTrainJunctionKeys(cISC4NetworkOc
     return 0;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

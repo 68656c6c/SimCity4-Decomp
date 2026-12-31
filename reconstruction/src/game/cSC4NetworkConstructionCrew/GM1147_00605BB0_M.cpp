@@ -190,7 +190,3 @@ bool cSC4NetworkConstructionCrew::MoveVehicle(const tOccupantList &occupants, sV
 	return result;
 }
 #pragma code_seg()
-// merge-vas: 00606250
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4NetworkConstructionCrew/GM1147_00605BB0_M.cpp
-// merge-vas: 006061B0

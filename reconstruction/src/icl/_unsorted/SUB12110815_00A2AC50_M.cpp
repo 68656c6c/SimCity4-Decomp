@@ -46,4 +46,3 @@ unsigned int lib1_A2B860(unsigned char *p)
 	int b = (p[0] * 1023 + 128) / 255;
 	return (a << 30) | (r << 20) | (g << 10) | b;
 }
-// submitted: m2-a; model opus

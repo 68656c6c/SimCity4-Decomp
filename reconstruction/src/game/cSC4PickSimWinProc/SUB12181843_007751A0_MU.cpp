@@ -11,29 +11,30 @@
 #define V8 V4 V4
 #define V16 V8 V8
 #define V32 V16 V16
-#define V64 V32 V32
 
 // the picture shown on one list button
 class cIButtonImage_7751A0_007751A0
 {
 public:
-	V2
+	virtual void vfn_0x00(); virtual void vfn_0x04();
 	virtual uint32_t Release() = 0;               // +0x8
-	V1
+	virtual void vfn_0x0c();
 	virtual void vfn_0x10(uint32_t image) = 0;    // +0x10
 };
 
 class cIPanel_7751A0_007751A0
 {
 public:
-	V8 V2 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual cIGZWin *vfn_0x2c() = 0;   // +0x2c
 };
 
 class cIWinHost_7751A0_007751A0
 {
 public:
-	V2 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cIPanel_7751A0_007751A0 *vfn_0xc() = 0;   // +0xc
 };
 
@@ -141,4 +142,3 @@ void Pick_007751A0::Setup(uint32_t start)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

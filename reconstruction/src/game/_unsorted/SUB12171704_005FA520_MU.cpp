@@ -7,4 +7,3 @@ void FUN_005fa520_005FA520(unsigned a, int)
     FUN_005fa340_005FA520(a);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

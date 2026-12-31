@@ -50,4 +50,3 @@ void cGZPlayList::AddNextPathSegment(cRZString &s, cRZString &out)
 }
 
 #pragma code_seg()
-// submitted: noratheexplora

@@ -1,4 +1,3 @@
-//@@block 00748E90
 struct G180_E_00748E90
 {
 	int d[4];

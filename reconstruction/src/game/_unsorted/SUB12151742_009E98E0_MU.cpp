@@ -39,4 +39,3 @@ int WStreambuf_009E98E0_009E98E0::xsgetn(wchar_t *dst, int n)
     return got;
 }
 #pragma code_seg()
-// submitted: noratheexplora

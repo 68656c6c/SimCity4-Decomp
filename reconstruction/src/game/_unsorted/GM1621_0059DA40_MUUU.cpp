@@ -1,4 +1,3 @@
-//@@block 0059DA40
 #pragma intrinsic(memcmp)
 extern "C" int __stdcall memcmp(const void *, const void *, unsigned);
 extern char DAT_00a80bf0_0059DA40_0059DA40_0059DA40[];
@@ -14,7 +13,7 @@ struct Str_0059DA40_0059DA40_0059DA40 { char *b, *e; };
 struct Base { unsigned x; Str_0059DA40_0059DA40_0059DA40 s; };
 struct SS_0059DA40_0059DA40_0059DA40 { void F408a70(char *, char *, void *); };
 struct O { char *arr; };
-struct P { char pad_0xad[0x2f8]; Base bm; char pad_0x304[0x318-0x304]; SS_0059DA40_0059DA40_0059DA40 q; };
+struct P { char unknown_0x00[0x2f8]; Base bm; char pad_0x304[0x318-0x304]; SS_0059DA40_0059DA40_0059DA40 q; };
 #pragma code_seg(".text$0059DA40")
 void __stdcall F59da40_0059DA40_0059DA40_0059DA40(O *a, P *b)
 {

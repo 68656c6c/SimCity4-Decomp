@@ -39,4 +39,3 @@ unsigned int cSC4MissingPluginPackOccupantFilter_0048C300::AreModelsAvailableFor
 	return 2;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

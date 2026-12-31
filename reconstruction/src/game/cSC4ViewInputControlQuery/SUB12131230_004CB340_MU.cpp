@@ -1,12 +1,14 @@
-//@@block 004CB340
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Alloc_4CB_004CB340 { V1 V1 V1 virtual void* Alloc(unsigned n); };
+struct Alloc_4CB_004CB340 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void* Alloc(unsigned n); };
 extern Alloc_4CB_004CB340* DAT_00b20d58_004CB340;
-struct Srv_4CB_004CB340 { V4 V1 virtual bool GetService(unsigned a, unsigned b, void* out); };
+struct Srv_4CB_004CB340 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool GetService(unsigned a, unsigned b, void* out); };
 Srv_4CB_004CB340* GetSrv_8793EC_004CB340();
 struct Hold_0064FD00_004CB340 {
     Alloc_4CB_004CB340* p;
@@ -37,10 +39,15 @@ struct d26ListD_004CB340 {
 };
 struct Conn_4CB_004CB340;
 struct NS_4CB_004CB340 {
-    V4 V4 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
     virtual int HasConnection(int city, int x, int z);      // 11
     virtual Conn_4CB_004CB340* GetConnection(int x, int z);         // 12
-    V16
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
     virtual void GetDeals(unsigned key, Conn_4CB_004CB340* c, d26ListD_004CB340* out);  // 29
 };
 extern NS_4CB_004CB340* DAT_00b43d8c_004CB340;
@@ -84,5 +91,3 @@ bool _Q240_4cb340_004CB340(int win, int id, bool doSet, int x, int z, int city)
     return true;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora

@@ -58,4 +58,3 @@ bool cSC4FloraSimulator_006B2760::SaveObliterated(cIGZPersistDBSegment_006B2760 
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -24,4 +24,3 @@ bool G321W_0047AA50::F(unsigned p2, G321Msg_0047AA50 *m)
     return Base(p2, m);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

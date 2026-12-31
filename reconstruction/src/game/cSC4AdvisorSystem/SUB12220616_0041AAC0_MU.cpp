@@ -2,23 +2,30 @@
 #include "cISC4City.h"
 #include "cISCLua.h"
 typedef unsigned int uint;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern void* PTR_FUN_00a80810_0041AAC0[];
 extern char DAT_00b20d50_0041AAC0;
 void __cdecl RZSTLFree_0041AAC0(void*);
-struct cISC4CityArg_0041AAC0 { V16 V4 V1 V1 virtual char B58(); };
-struct cIGZStringArg_0041AAC0 { V4 V1 virtual const char* CStr(); };
+struct cISC4CityArg_0041AAC0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual char B58(); };
+struct cIGZStringArg_0041AAC0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual const char* CStr(); };
 struct cIGZMessage2_0041AAC0 {
-  V4 virtual uint GetType(); V4 virtual uint Get24(); virtual cISC4CityArg_0041AAC0* Get28();
-  V4 virtual cIGZStringArg_0041AAC0* Get3c();
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual uint GetType(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual uint Get24(); virtual cISC4CityArg_0041AAC0* Get28();
+  virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual cIGZStringArg_0041AAC0* Get3c();
 };
 struct cIGZMessage2 {
-  V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetType(uint); V4 V1 virtual void SetData1(int);
+  virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void SetType(uint);
+      virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+      virtual void vfn_0x28();
+      virtual void SetData1(int);
   cIGZMessage2* Construct();
 };
 void* __cdecl AllocateMessage_0041AAC0(uint);
@@ -60,12 +67,22 @@ struct cGZDate_0041AAC0 { char p[8]; cRZDate_0041AAC0 d; void Construct(); void 
 extern cIGZMessageServer2* DAT_00b43ccc_0041AAC0;
 extern cISC4City* DAT_00b43cec_0041AAC0;
 struct cISC424HourClock {
-  V4 V1 virtual void GetStart(cRZDate_0041AAC0*); V1 virtual int Now(); V4 V4 V1 V1 virtual char Paused();
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10();
+  virtual void GetStart(cRZDate_0041AAC0*); virtual void vfn_0x18(); virtual int Now();
+      virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+      virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+      virtual void vfn_0x40(); virtual void vfn_0x44();
+      virtual char Paused();
 };
 extern cISC424HourClock* DAT_00b43d5c_0041AAC0;
 struct cStopwatch_0041AAC0 { uint ElapsedMilliseconds(); void Restart(); };
 struct cISC4AdvisorSystem_0041AAC0 {
-  V4 V4 V4 V1 virtual void SetVar(const char*, double); V1 virtual void Post(uint, int);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30();
+  virtual void SetVar(const char*, double); virtual void vfn_0x38(); virtual void Post(uint, int);
   void PostTickMessage();
   void UpdateAdvisors(int);
   char ReloadScripts();
@@ -302,5 +319,3 @@ char cSC4AdvisorSystemTarget_0041AAC0::DoMessage(cIGZMessage2_0041AAC0* msg)
     return 1;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

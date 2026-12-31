@@ -47,4 +47,3 @@ MoneyPunctWide_009EDE40::MoneyPunctWide_009EDE40(unsigned refs) : LocaleFacet_00
 	InitMoneyFormats_009EDE40(posFormat, negFormat);
 }
 #pragma code_seg()
-// submitted: noratheexplora

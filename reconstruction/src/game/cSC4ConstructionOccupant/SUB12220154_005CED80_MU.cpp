@@ -6,22 +6,18 @@
 #include "cIGZPersistResourceManager.h"
 #include "cISCResExemplar.h"
 #include "cS3DBox3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vfn_,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 
 struct cISCPropertyHolder;
 struct cS3DModelInstance_005CED80 {
-    V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04();
     virtual void Release();                        // +0x08
-    V4
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual void GetBoundingBox(cS3DBox3 *box);    // +0x1c
 };
 struct cS3DModelResource_005CED80 {
-    V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04();
     virtual void Release();                        // +0x08
-    V1 V1
+    virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void GetModel(int index, cS3DModelInstance_005CED80 **model); // +0x14
 };
 // TODO(layout): only the words at +0x04 and +0x0c are read here
@@ -32,7 +28,10 @@ struct cNetworkPieceInfo_005CED80 {
     float field_0xc;
 };
 struct cPieceInfoManager_005CED80 {
-    V4 V4 V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
     virtual cNetworkPieceInfo_005CED80 *GetInfo(int id);    // +0x38
 };
 struct ConstructionPiece_005CED80 {
@@ -173,4 +172,3 @@ void cSC4ConstructionOccupant_005CED80::StaticInit()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

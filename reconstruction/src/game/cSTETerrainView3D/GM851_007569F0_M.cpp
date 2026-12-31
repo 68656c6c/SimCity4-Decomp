@@ -1,13 +1,16 @@
-//@@block 007569F0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct C_756 { int h; char pad_u1[0x20]; };
 struct VX_756 { int a; int h; char pad_u2[0x18]; };
 struct Rc_756 { int x0, y0, x1, y1; };
-struct Ter_756 { V16 V4 V4 V4 V1 virtual float H29(); char pad_u3[0x68]; C_756* m6c; };
+struct Ter_756 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70();
+    virtual float H29(); char pad_u3[0x68]; C_756* m6c; };
 extern int g_756_b4c74c, g_756_b4c748, g_756_b4c744;
 extern VX_756* g_756_b4c758;
 void __cdecl Edge_756(int, int, int, float);

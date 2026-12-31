@@ -504,4 +504,3 @@ void cGDriver::SetVideoMode(int32_t index, void *window, bool show, bool b)
 }
 }  // namespace nSGLDX7
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

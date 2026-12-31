@@ -423,6 +423,3 @@ int cSTEOverlayManager::AddRingDecal(uint32_t textureId, const cS3DVector2 &posi
 	return decals.Add(decal) | 0x80000000;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSTEOverlayManager/GM83_00738A10_M.cpp
-// merge-vas: 0073BF10

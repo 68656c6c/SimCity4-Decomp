@@ -1,4 +1,3 @@
-//@@block 004DCB40
 #include <map>
 struct G1266K_004DCB40 { bool operator()(const short &a, const short &b) const; };
 template class std::map<short, int, G1266K_004DCB40>;

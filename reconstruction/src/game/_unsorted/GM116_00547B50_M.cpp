@@ -1,6 +1,6 @@
 struct G116_X_00547B50 { virtual void v0(); virtual void AddRef(); virtual void Release(); virtual void v3(); virtual void v4(); virtual void Fn14(int a); };
 struct G116_00547B50 {
-    char pad_0xad[0x278];
+    char unknown_0x00[0x278];
     char mode;
     char pad_0x279[0x294 - 0x279];
     G116_X_00547B50 *obj;

@@ -37,7 +37,7 @@ struct G123_Tgt_006F7A60 {
     virtual void Put(unsigned a, unsigned b);
 };
 struct G123_Sim_006F7A60 {
-    char pad_0xad[0x7c];
+    char unknown_0x00[0x7c];
     G123_Grid_006F7A60 *g[4];
     void GetCellEQByWealth(unsigned a1, unsigned a2, unsigned char w);
 };

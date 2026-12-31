@@ -1,4 +1,3 @@
-//@@block 004AD290
 #include <vector>
 #include <map>
 typedef unsigned int uint32_t;
@@ -194,4 +193,3 @@ void cSC4RegionalCity_004AD290::UpdateCityCache(cISC4City_004AD290 *city)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

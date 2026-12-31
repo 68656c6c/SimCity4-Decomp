@@ -50,6 +50,3 @@ unsigned int cString::rfind(const char *pattern, unsigned int position, unsigned
 	return result != last ? result - first : npos;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/GM176_005C2380_M.cpp
-// merge-vas: 005C23E0

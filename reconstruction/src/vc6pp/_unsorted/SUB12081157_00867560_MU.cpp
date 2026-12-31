@@ -1,7 +1,7 @@
 // flags: vc6pp
 struct S98_00867560 { int v[38]; };
 struct S18 { int v[6]; };
-struct Src_00867560 { char pad_0xad[0x20]; S98_00867560 a; S18 b; };
+struct Src_00867560 { char unknown_0x00[0x20]; S98_00867560 a; S18 b; };
 extern "C" {
 extern S98_00867560 g_a_00867560;
 extern S18 g_b_00867560;
@@ -18,4 +18,3 @@ int FUN_00867560_00867560(Src_00867560 *s)
 }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

@@ -58,5 +58,3 @@ void cGZWinTextEdit::SetTextGutterX(uint32_t width)
 	}
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cGZWinTextEdit/F140_te2.cpp

@@ -53,4 +53,3 @@ tCellPattern_00627080::tCellPattern_00627080(int cellX, int cellZ, cSC4NetworkTo
 		edgeFlags = cell->edgeFlags[network];
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

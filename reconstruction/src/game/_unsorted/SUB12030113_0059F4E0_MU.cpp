@@ -1,6 +1,5 @@
-//@@block 0059F4E0
 extern char PTR_FUN_00a80810, PTR_FUN_00aa0494, PTR_FUN_00aa04a0, PTR_FUN_00aa04d4, PTR_FUN_00aa04e0_0059F4E0;
-void FUN_0090cf63_0059F4E0(void*);
+void RZSTLFree(void *block);
 struct R689_0059F4E0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void s2(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); };
 struct N689_0059F4E0 { int x0; N689_0059F4E0* parent; N689_0059F4E0* left; N689_0059F4E0* right; };
 struct T689_0059F4E0 {
@@ -8,14 +7,14 @@ struct T689_0059F4E0 {
     void FUN_006c6e90(); void FUN_0059bd10_0059F4E0(N689_0059F4E0*); void FUN_0059bcc0_0059F4E0(N689_0059F4E0*);
     void FUN_0058a420(); void FUN_0058a630(); void FUN_00583130(); void FUN_0090d964_0059F4E0();
     void FUN_0059ecb0(); void FUN_00679ab0();
-    __forceinline void c1() { if (n) { FUN_0059bd10_0059F4E0(h->parent); h->left = h; h->parent = 0; h->right = h; n = 0; } N689_0059F4E0* p = h; if (p) FUN_0090cf63_0059F4E0(p); }
-    __forceinline void c2() { if (n) { FUN_0059bcc0_0059F4E0(h->parent); h->left = h; h->parent = 0; h->right = h; n = 0; } N689_0059F4E0* p = h; if (p) FUN_0090cf63_0059F4E0(p); }
+    __forceinline void c1() { if (n) { FUN_0059bd10_0059F4E0(h->parent); h->left = h; h->parent = 0; h->right = h; n = 0; } N689_0059F4E0* p = h; if (p) RZSTLFree(p); }
+    __forceinline void c2() { if (n) { FUN_0059bcc0_0059F4E0(h->parent); h->left = h; h->parent = 0; h->right = h; n = 0; } N689_0059F4E0* p = h; if (p) RZSTLFree(p); }
 };
 #define O(off) (*(void**)(t + (off)))
-#define F_0059F4E0(off) if (O(off)) FUN_0090cf63_0059F4E0(O(off))
+#define F_0059F4E0(off) if (O(off)) RZSTLFree(O(off))
 #define R_0059F4E0(off) (*(R689_0059F4E0**)(t + (off)))
 #define TR_0059F4E0(off) ((T689_0059F4E0*)(t + (off)))
-struct SS689_0059F4E0 { void* b; __forceinline void Dtor() { if (b) FUN_0090cf63_0059F4E0(b); } };
+struct SS689_0059F4E0 { void* b; __forceinline void Dtor() { if (b) RZSTLFree(b); } };
 struct RZ689_0059F4E0 { void* vt; SS689_0059F4E0 s; __forceinline void Dtor() { vt = &PTR_FUN_00a80810; s.Dtor(); } };
 struct RC689_0059F4E0 { char pad_u1[0xc]; SS689_0059F4E0 s; char pad_0x10[0x34 - 0x10]; SS689_0059F4E0 s2; void FUN_0090d964_0059F4E0(); __forceinline void Destroy() { s2.Dtor(); s.Dtor(); FUN_0090d964_0059F4E0(); } };
 struct C689_0059F4E0 { void* vt; int* vb; void f(); };
@@ -62,6 +61,3 @@ void C689_0059F4E0::f()
     ((T689_0059F4E0*)this)->FUN_00679ab0();
 }
 #pragma code_seg()
-
-
-// submitted: wave11-d; model claude-opus-5-5

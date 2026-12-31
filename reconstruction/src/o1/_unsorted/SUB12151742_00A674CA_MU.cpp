@@ -32,4 +32,3 @@ unsigned cMpegBitReader_00A674CA::GetBits(unsigned count)
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora

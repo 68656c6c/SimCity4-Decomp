@@ -1,4 +1,3 @@
-//@@block 007A1310
 #include <vector>
 struct E388m_s007A1310 {
     int a, b, c;

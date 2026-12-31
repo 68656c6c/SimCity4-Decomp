@@ -10,4 +10,3 @@ int lib_A1FDF0_00A1FDF0(int a, int b)
 	return a;
 }
 #pragma code_seg()
-// submitted: n1-a; model opus

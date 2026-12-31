@@ -465,8 +465,3 @@ void cSC4Helicopter::YawPitchRollSlideReal(HELI_DATA *state, float seconds)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4Helicopter/GM1709_00534D80_MU.cpp
-// merge-vas: 00535D80
-// submitted: alfrothull; model claude-opus-5-6
-// merge-vas: 00533D50 00538860

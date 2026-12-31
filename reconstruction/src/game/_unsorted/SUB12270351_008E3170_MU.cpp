@@ -253,4 +253,3 @@ int ClipFlat_008E3170(const sPrimitive_008E3170 *primitive, u8_008E3170 *vertexC
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,5 +1,4 @@
 #include <list>
-//@@block 006D0010
 typedef unsigned int u32_006D0010;
 struct G230L_Sa_006D0010 { virtual void s0_006D0010(); virtual void s1(); virtual void s2(); virtual void s3_006D0010(); virtual void s4_006D0010();
     virtual int Create(u32_006D0010 clsid, u32_006D0010 iid, void *out); };
@@ -43,7 +42,7 @@ template <class T, class U> inline bool operator!=(const G230L_Al_006D0010<T>&, 
 typedef std::list<G230L_AR_006D0010, G230L_Al_006D0010<G230L_AR_006D0010> > G230L_LT_006D0010;
 struct G230L_List_006D0010 : G230L_LT_006D0010 { void Clear_00411D70(); };
 struct G230L_X_006D0010 {
-    char pad_0xad[0x1c]; G230L_List_006D0010 lst;
+    char unknown_0x00[0x1c]; G230L_List_006D0010 lst;
     void GetConnectionsOfTypeToCity(unsigned a, unsigned b, G230L_List_006D0010* out);
 };
 #pragma code_seg(".text$006D0010")

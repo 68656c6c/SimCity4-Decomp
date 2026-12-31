@@ -1,13 +1,20 @@
-//@@block 00734B90
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Ctl_00734B90 { V1 V1 virtual void Release(); V4 virtual void f1c(int); V4 V1 virtual int f34(); virtual void f38(int); };
+struct Ctl_00734B90 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void f1c(int);
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual int f34(); virtual void f38(int); };
 struct Win { virtual bool QI(unsigned, void*); V1 virtual void Release(); V16 V16 V1 virtual bool f90(int, unsigned, Ctl_00734B90**); V64 V4 V4 V4 V1 V1 V1 virtual void f1d0(void*); };
-struct Gui_00734B90 { V4 V1 V1 virtual void f18(Win*); V1 V1 V1 virtual void f28(Win*, int); };
+struct Gui_00734B90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f18(Win*); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void f28(Win*, int); };
 struct App_00734B90 { V16 V4 V1 V1 V1 virtual void f5c(Win*); V16 V1 virtual int fa4(Win*); };
 struct Key { unsigned a, b, c; };
 extern int DAT_00b43cc0_00734B90;
@@ -78,4 +85,3 @@ bool UI_00734B90::DoDialog(int* out)
     }
     return ok;
 }
-// submitted: wave11-c; model claude-opus-5-5

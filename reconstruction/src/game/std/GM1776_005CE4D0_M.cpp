@@ -1,4 +1,3 @@
-//@@block 005CE4D0
 #include <vector>
 struct E_E4D0 { int a, b, c, d; };
 typedef std::vector<E_E4D0> V_E4D0;

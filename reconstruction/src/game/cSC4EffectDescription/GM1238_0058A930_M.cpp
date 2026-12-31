@@ -1,4 +1,3 @@
-//@@block 0058A930
 #include <string>
 struct G { int a,b,c,d,e,f,g,h,i,pad[2]; std::string s; G(); };
 #pragma code_seg(".text$0058A930")

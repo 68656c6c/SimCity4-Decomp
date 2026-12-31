@@ -1,4 +1,3 @@
-//@@block 005E4D60
 struct G287_Row_005E4D60 { unsigned char* p; int b; unsigned c; };
 struct G287_Img_005E4D60 { G287_Row_005E4D60* rows; };
 #pragma code_seg(".text$005E4D60")
@@ -15,13 +14,12 @@ void G287_f_005E4D60(G287_Img_005E4D60* img, int h, int w)
             for (int x = 0; x < w; x++)
             {
                 unsigned char c0 = row[x];
-                unsigned char c_408 = c0;
                 acc++;
-                if (!(acc < c_408))
+                if (!(acc < c0))
                 {
-                    acc = c_408;
+                    acc = c0;
                 }
-                diff |= c_408 ^ acc;
+                diff |= c0 ^ acc;
                 row[x] = (unsigned char)acc;
             }
             acc = 0xff;
@@ -51,8 +49,7 @@ void G287_f_005E4D60(G287_Img_005E4D60* img, int h, int w)
             {
                 unsigned char v;
                 {
-                unsigned char* c_132 = (img->rows[y].p + x);
-                unsigned char c0 = *c_132;
+                unsigned char c0 = *((img->rows[y].p + x));
                 v = c0;
                 }
                 acc++;
@@ -66,15 +63,13 @@ void G287_f_005E4D60(G287_Img_005E4D60* img, int h, int w)
             acc = 0xff;
             for (int y = h - 1; y >= 0; y--)
             {
-                unsigned char* c_123 = (img->rows[y].p + x);
-                unsigned char c0 = *c_123;
-                unsigned char c_147 = c0;
+                unsigned char c0 = *((img->rows[y].p + x));
                 acc++;
-                if (!(acc < c_147))
+                if (!(acc < c0))
                 {
-                    acc = c_147;
+                    acc = c0;
                 }
-                diff |= c_147 ^ acc;
+                diff |= c0 ^ acc;
                 *(img->rows[y].p + x) = (unsigned char)acc;
             }
         }

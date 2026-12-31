@@ -14,7 +14,7 @@ template <> struct Fill<0> {};
 SLOT(G14, 0x14, void *, (uint32_t iid))
 struct HolderA
 {
-	char pad_0xad[0x1c];
+	char unknown_0x00[0x1c];
 	void *f996D25(uint32_t iid);
 };
 #pragma code_seg(".text$00996D25")

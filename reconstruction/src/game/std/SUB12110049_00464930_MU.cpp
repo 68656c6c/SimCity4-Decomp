@@ -14,7 +14,7 @@ struct UVec_00464930_00464930 {
 };
 struct Rows_00464930_00464930 { UVec_00464930_00464930 *s, *f, *e; void resize(unsigned n, const UVec_00464930_00464930 &x); };
 struct Grid_00464930_00464930 {
-    int vp; bool b; char pad_0xad[7];
+    int vp; bool b; char unknown_0x05[7];
     float f0, f1; int c, d, n, m; int g0, g1, g2, g3;
     Rows_00464930_00464930 rows;
     bool Read(IStream_00464930_00464930 *s);
@@ -50,4 +50,3 @@ bool Grid_00464930_00464930::Read(IStream_00464930_00464930 *s)
     return true;
 }
 #pragma code_seg()
-// submitted: c1-a; model opus

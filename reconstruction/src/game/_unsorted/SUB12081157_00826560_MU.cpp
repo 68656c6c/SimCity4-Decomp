@@ -15,4 +15,3 @@ void Surf_00826560::SetPixel(int x, int y, unsigned c)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

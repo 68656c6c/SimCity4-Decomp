@@ -1,12 +1,34 @@
-//@@block 006F7720
-#define D1(n) virtual void n();
-#define D4(n) D1(n##a) D1(n##b) D1(n##c) D1(n##d)
-struct US397a { D4(a) D4(b) D4(c) D4(d) D4(e) D1(f1) D1(f2) virtual unsigned short g(unsigned, unsigned); };
-struct FS397a { D4(a) D4(b) D4(c) D4(d) D4(e) D1(f1) D1(f2) virtual float g(unsigned, unsigned); };
-struct WS397a { D4(a) D4(b) D4(c) virtual unsigned w(); virtual unsigned h(); D4(e) D4(f) virtual float g(unsigned, unsigned); };
+struct US397a {
+    virtual void aa(); virtual void ab(); virtual void ac(); virtual void ad();
+    virtual void ba(); virtual void bb(); virtual void bc(); virtual void bd();
+    virtual void ca(); virtual void cb(); virtual void cc(); virtual void cd();
+    virtual void da(); virtual void db(); virtual void dc(); virtual void dd();
+    virtual void ea(); virtual void eb(); virtual void ec(); virtual void ed();
+    virtual void f1(); virtual void f2();
+    virtual unsigned short g(unsigned, unsigned); };
+struct FS397a {
+    virtual void aa(); virtual void ab(); virtual void ac(); virtual void ad();
+    virtual void ba(); virtual void bb(); virtual void bc(); virtual void bd();
+    virtual void ca(); virtual void cb(); virtual void cc(); virtual void cd();
+    virtual void da(); virtual void db(); virtual void dc(); virtual void dd();
+    virtual void ea(); virtual void eb(); virtual void ec(); virtual void ed();
+    virtual void f1(); virtual void f2();
+    virtual float g(unsigned, unsigned); };
+struct WS397a {
+    virtual void aa(); virtual void ab(); virtual void ac(); virtual void ad();
+    virtual void ba(); virtual void bb(); virtual void bc(); virtual void bd();
+    virtual void ca(); virtual void cb(); virtual void cc(); virtual void cd();
+    virtual unsigned w(); virtual unsigned h();
+    virtual void ea(); virtual void eb(); virtual void ec(); virtual void ed();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual float g(unsigned, unsigned); };
 struct cSC4ResidentialSimulator_006F7720 {
-    D4(a) D4(b) D4(c) D4(d) virtual int cnt();
-    char pad_0xad0[0x44]; US397a *a1; US397a *a2; US397a *a3; char pad_0xad1[0x28]; WS397a *w; FS397a *b2; FS397a *b3;
+    virtual void aa(); virtual void ab(); virtual void ac(); virtual void ad();
+    virtual void ba(); virtual void bb(); virtual void bc(); virtual void bd();
+    virtual void ca(); virtual void cb(); virtual void cc(); virtual void cd();
+    virtual void da(); virtual void db(); virtual void dc(); virtual void dd();
+    virtual int cnt();
+    char unknown_0x04[0x44]; US397a *a1; US397a *a2; US397a *a3; char unknown_0x54[0x28]; WS397a *w; FS397a *b2; FS397a *b3;
     float GetGlobalEQ();
 };
 #pragma code_seg(".text$006F7720")

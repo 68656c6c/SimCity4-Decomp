@@ -100,4 +100,3 @@ bool __stdcall F434_00434520(int a, int b)
     }
     return false;
 }
-// submitted: wave11-b; model claude-opus-5-5

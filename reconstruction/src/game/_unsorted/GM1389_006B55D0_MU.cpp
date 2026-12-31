@@ -1,4 +1,3 @@
-//@@block 006B55D0
 struct V6b5_006B55D0 { int a, b, c; };
 struct Tag6b5_006B55D0 {};
 typedef char (__cdecl *Fn6b5)(V6b5_006B55D0 *, V6b5_006B55D0 *);

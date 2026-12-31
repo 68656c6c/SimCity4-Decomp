@@ -1241,10 +1241,6 @@ void cSC4MySimDispatch::PushTripTable()
 	mLua->vfn_0x2C(1);
 }
 #pragma code_seg()
-// merge-into: src/game/cSC4MyStreetSim/SUB12132125_0043E0E0_MU.cpp
-// merge-vas: 00425B80 0043D6C0
-
-//@@block 0043E0E0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -1277,7 +1273,14 @@ struct Iface_0043D1F0 {
     V1 V1 virtual void Release(); V16 V4 V4 V1 V1 V1 virtual void f78(int, int);
     V64 V16 V16 V16 V4 V4 V1 V1 V1 virtual void f268(int);
 };
-struct Veh_0043D1F0 { V16 V4 V1 V1 virtual char IsType(int); };
+struct Veh_0043D1F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual char IsType(int); };
 struct Auto_0043D1F0 {
     virtual char QI(uint, Iface_0043D1F0**);
     virtual void AddRef(); virtual void Release(); V1 V1
@@ -1285,12 +1288,26 @@ struct Auto_0043D1F0 {
     V16 V16 V1 virtual void f9c(void*);
     V16 V1 V1 V1 virtual int fec();
 };
-struct AutoT_0043D1F0 { V4 V1 virtual int f14(int, int, int); };
+struct AutoT_0043D1F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int f14(int, int, int); };
 struct View_0043D1F0 { int Track(int); };
-struct ViewMgr_0043D1F0 { V16 V4 V1 V1 virtual View_0043D1F0* f58(); };
+struct ViewMgr_0043D1F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual View_0043D1F0* f58(); };
 extern ViewMgr_0043D1F0* DAT_00b43d04_0043D1F0;
 struct Rng_0043D1F0 { uint Uniform(); };
-struct RngMgr_0043D1F0 { V4 V4 V1 virtual Rng_0043D1F0* f24(); };
+struct RngMgr_0043D1F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Rng_0043D1F0* f24(); };
 extern RngMgr_0043D1F0* DAT_00b43d34_0043D1F0;
 struct Outer_0043D1F0 { void UpdateTrip(); };
 #define FLD_0043D1F0(T,off) (*(T*)((char*)this - (off)))
@@ -1298,7 +1315,7 @@ struct Outer_0043D1F0 { void UpdateTrip(); };
 #define LUA FLD_0043D1F0(Lua_0043D1F0*, 0xc8)
 #define STATE FLD_0043D1F0(int, 0x1f8)
 struct Sim_0043D1F0 {
-    V4 virtual void Detach_0043D1F0();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Detach_0043D1F0();
     int x4;
     bool AttachAutomaton(Auto_0043D1F0* a);
 };
@@ -1411,9 +1428,6 @@ bool Sim_0043D1F0::AttachAutomaton(Auto_0043D1F0* a)
     return true;
 }
 #pragma code_seg()
-// merge-into: src/game/cSC4MyStreetSim/SUB12132125_0043E0E0_MU.cpp
-// merge-vas: 0042AA40 00425B80
-
 template <class T> class cRZAutoRefCount_00427770
 {
 public:
@@ -1908,5 +1922,3 @@ void cSC4MySim_00427770::UpdateTripVariables(int newState, int oldState, uint32_
 		SC4PostMessage(0x4bc42c48, 0, 0, 0, 0, static_cast<cISC4MySim_00427770 *>(this));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora

@@ -198,6 +198,3 @@ void cSC4PowerLineTool::PlaceOutside(cCell minCell, uint32_t maxX, uint32_t maxZ
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4PowerLineTool/GM1756_00650140_MU.cpp
-// merge-vas: 006520C0

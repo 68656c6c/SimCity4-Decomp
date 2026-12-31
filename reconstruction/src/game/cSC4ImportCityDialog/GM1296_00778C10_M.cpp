@@ -1,4 +1,3 @@
-//@@block 00778C10
 #include <list>
 extern "C++" void *__cdecl FUN_0090cf54(unsigned);
 extern char DAT_00a80810[];

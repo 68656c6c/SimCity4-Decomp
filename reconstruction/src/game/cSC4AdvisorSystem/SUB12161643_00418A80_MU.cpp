@@ -163,13 +163,7 @@ bool cSC4AdvisorSystem::load_advisor(int index)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4AdvisorSystem/SUB12161643_00418A80_MU.cpp
-// merge-vas: 004199B0
-
-//@@block 00418A80
 #pragma code_seg()
-//@@block 004197E0
 struct G87_A_004197E0_00418A80 {
 	virtual void v0_00418A80(); virtual void AddRef_004197E0(); virtual void Release_004197E0(); virtual void v3(); virtual void v4();
 	virtual int GetId_004197E0();
@@ -197,12 +191,8 @@ bool G87_Mgr_004197E0_00418A80::AddAdvisor(G87_A_004197E0_00418A80 *a)
 	return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-//@@block 00418A80
 #pragma code_seg()
-//@@block 004197E0
 #pragma code_seg()
-//@@block 00419BC0
 #include <set>
 #include <vector>
 #include "gzcom.h"
@@ -262,4 +252,3 @@ bool cSC4AdvisorSystem_00419BC0::RemoveAdvisor(long id)
     return false;
 }
 #pragma code_seg()
-// merge-vas: 00419BC0

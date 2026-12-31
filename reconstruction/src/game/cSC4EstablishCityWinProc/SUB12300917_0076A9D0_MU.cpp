@@ -1,14 +1,11 @@
 #include "cIGZWin.h"
 #include "cIGZWinMgr.h"
 #include "cIGZWinTextEdit.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
 
 class cIGZWinDialog_0076A9D0
 {
 public:
-	V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cIGZWin *AsIGZWin();                                            // +0x0c
 };
 struct cGZWinMessage_0076A9D0
@@ -68,4 +65,3 @@ bool cSC4EstablishCityWinProc::DoWinProcMessage(cIGZWin *window, cGZWinMessage_0
 	return false;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

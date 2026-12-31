@@ -290,4 +290,3 @@ CachedBitmapDataDetail_008962D7 *cGZFont_008962D7::AddCharData(uint32_t ch, Cach
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

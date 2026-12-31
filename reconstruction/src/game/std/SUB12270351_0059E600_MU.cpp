@@ -1,4 +1,3 @@
-//@@block 0059E600
 // The root interface has no vtable stores in this object (see gzcom.h).
 #define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
@@ -87,4 +86,3 @@ void cSequenceCommand_0059E600::Execute(ArgumentList_0059E600 &args, cEffectScri
 	BeginBlock_0059E600(loader);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

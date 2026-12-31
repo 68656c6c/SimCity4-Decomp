@@ -15,4 +15,3 @@ void DestroyRange_00510650(sEntry_00510650 *first, sEntry_00510650 *last)
 		first->~sEntry_00510650();
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

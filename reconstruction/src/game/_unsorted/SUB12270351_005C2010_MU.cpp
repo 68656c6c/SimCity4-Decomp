@@ -35,4 +35,3 @@ bool cIGZInternet_005C2010::GetCookie(const cIGZString &url, cIGZString &cookie)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

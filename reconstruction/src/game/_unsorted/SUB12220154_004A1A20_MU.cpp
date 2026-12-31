@@ -100,5 +100,3 @@ bool cSC4OccupantManager_004A1A20::Read(cIGZSerial_004A1A20 *stream)
     return !stream->HasError();
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

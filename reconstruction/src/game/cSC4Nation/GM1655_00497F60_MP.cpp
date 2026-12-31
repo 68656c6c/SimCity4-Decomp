@@ -1,10 +1,5 @@
-//@@block 00497F60
 #include <string>
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 typedef unsigned int uint;
 extern char PTR_FUN_00a80810[];
 struct RZS2 {
@@ -16,8 +11,13 @@ struct RZS2 {
 };
 extern std::string DAT_00b2170c;
 bool __cdecl FUN_0091bf93(const RZS2 &, bool);
-struct IName { V1 V1 V1 V1 V1 virtual const char *Name(); };
-struct IRegion { virtual int QI(int, int); virtual int AddRef(); virtual int Release(); V1 V1 virtual IName *Info(); V4 virtual void Detach(); };
+struct IName {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual const char *Name(); };
+struct IRegion { virtual int QI(int, int); virtual int AddRef(); virtual int Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual IName *Info();
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void Detach(); };
 struct RefR {
     IRegion *p;
     RefR(const RefR &o) : p(o.p) { if (p) p->AddRef(); }
@@ -26,7 +26,10 @@ struct RefR {
     IRegion *operator->() const { return p; }
 };
 struct Nation {
-    V4 V4 V1 virtual void SetCurrent(uint);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void SetCurrent(uint);
     char pad_0x4[0x10];
     std::vector<RefR> regions;
     uint m20;

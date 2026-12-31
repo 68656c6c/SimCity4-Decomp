@@ -1,5 +1,5 @@
 struct G109R_0046BFA0 { int l, t, r, b; };
-struct G109N_0046BFA0 { char pad_0xad[0xec]; G109R_0046BFA0 rc; };
+struct G109N_0046BFA0 { char unknown_0x00[0xec]; G109R_0046BFA0 rc; };
 struct G109C_0046BFA0 {
     char pad_u1[0x48]; G109N_0046BFA0 *end;
     void Find(G109N_0046BFA0 **out, unsigned k);

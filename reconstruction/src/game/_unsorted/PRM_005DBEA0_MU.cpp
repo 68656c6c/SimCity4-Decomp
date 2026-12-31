@@ -1,4 +1,3 @@
-//@@block 005DBEA0
 struct G1519Str_005DBEA0_005DBEA0;
 struct G1519Key_005DBEA0_005DBEA0 {
     unsigned type, group, instance;

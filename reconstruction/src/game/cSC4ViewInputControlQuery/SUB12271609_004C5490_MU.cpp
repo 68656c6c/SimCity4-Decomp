@@ -45,4 +45,3 @@ float cSC4ViewInputControlQuery_004C5490::GetMayorRatingPercent(cISC4Occupant *o
 	return percent;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

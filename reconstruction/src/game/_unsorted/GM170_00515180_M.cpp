@@ -1,5 +1,5 @@
 struct G170M_Curve_00515180 { float Eval(float x); float EvalI(int i); };
-struct G170M_Cfg_00515180 { char pad_0xad[0x24]; G170M_Curve_00515180 c; char pad_u1[0x34 - 0x24 - 1]; unsigned flags; };
+struct G170M_Cfg_00515180 { char unknown_0x00[0x24]; G170M_Curve_00515180 c; char pad_u1[0x34 - 0x24 - 1]; unsigned flags; };
 struct G170M_Key_00515180 { int v; unsigned char bit; };
 struct G170M_A_00515180 {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();

@@ -637,4 +637,3 @@ void cSC4TrafficSimulator_0071A860::UpdateNetworkMap(int x1, int z1, int x2, int
 	field_0x888 = true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

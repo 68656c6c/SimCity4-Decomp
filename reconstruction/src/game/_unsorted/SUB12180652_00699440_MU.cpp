@@ -92,7 +92,6 @@ public:
 	int weightBias;                     // +0xcc
 };
 
-//@@block 00699440
 #pragma code_seg(".text$00699440")
 void cSC4BuildingDevelopmentSimulator_00699440::BuildQueue()
 {
@@ -178,5 +177,3 @@ void cSC4BuildingDevelopmentSimulator_00699440::BuildQueue()
 	retryDays = count;
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

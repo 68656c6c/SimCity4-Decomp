@@ -1,4 +1,3 @@
-//@@block 00506330
 struct G1281B_6330 {
     int a, b, c, d;
     char e;

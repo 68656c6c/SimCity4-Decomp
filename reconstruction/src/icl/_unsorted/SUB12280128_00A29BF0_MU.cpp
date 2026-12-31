@@ -65,4 +65,3 @@ unsigned char *lib_A29BF0_00A29BF0(unsigned char *src, int clearRowBytes, int co
 	return out;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

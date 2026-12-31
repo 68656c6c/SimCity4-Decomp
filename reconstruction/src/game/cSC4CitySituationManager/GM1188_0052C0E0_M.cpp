@@ -1,8 +1,7 @@
-//@@block 0052C0E0
 struct G224A_I { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual int Kind(); };
 struct G224A_J { virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual bool Has(int); };
 struct G224A_S {
-    char pad_0xad0[0x9f4]; G224A_I *a; char pad_0x9f8[0xa48-0x9f8]; int cur; char pad_0xad2[4]; G224A_J *b; char pad_0xa54[0xae4-0xa54]; int m;
+    char unknown_0x00[0x9f4]; G224A_I *a; char pad_0x9f8[0xa48-0x9f8]; int cur; char unknown_0xa4c[4]; G224A_J *b; char pad_0xa54[0xae4-0xa54]; int m;
     bool F_52bbc0();
     void F_524c40(int);
     int F_52ad00(int);

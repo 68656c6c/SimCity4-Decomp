@@ -211,4 +211,3 @@ void cSC4ModelMaker_00495430::UpdateResourcesForOccupant(cISC4Occupant *occupant
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

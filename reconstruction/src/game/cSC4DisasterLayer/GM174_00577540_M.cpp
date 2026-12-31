@@ -1,6 +1,5 @@
 struct G174_Occ_00577540 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
   virtual void GetPos(int* out); };
-#define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 struct G174_OM_00577540 {
   virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void o5(); virtual void o6(); virtual void o7(); virtual void o8(); virtual void o9(); virtual void o10(); virtual void o11(); virtual void o12(); virtual void o13(); virtual void o14(); virtual void o15(); virtual void o16(); virtual void o17(); virtual void o18(); virtual void o19(); virtual void o20(); virtual void o21(); virtual void o22(); virtual void o23(); virtual void o24(); virtual void o25(); virtual void o26();
   virtual bool Chk(G174_Occ_00577540* o, int a, int b, int c); };

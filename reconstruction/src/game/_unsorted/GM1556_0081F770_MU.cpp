@@ -1,4 +1,3 @@
-//@@block 0081F770
 extern "C" __declspec(dllimport) long __stdcall GetWindowLongA_0081F770(void *hwnd, int idx);
 extern "C" __declspec(dllimport) long __stdcall DefWindowProcA_0081F770(void *hwnd, unsigned msg, unsigned wp, long lp);
 struct W_0081F770_0081F770

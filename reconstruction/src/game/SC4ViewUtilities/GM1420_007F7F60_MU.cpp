@@ -1,7 +1,5 @@
-//@@block 007F7F60
 #include "cS3DVector3.h"
 
-typedef unsigned int undefined4;
 extern const float DAT_00b4e658_007F7F60;
 struct V4f_007F7F60 {
     float a, b, c, d;
@@ -12,11 +10,11 @@ char FUN_005d7360_007F7F60(const cS3DVector3*, const cS3DVector3*, const V4f_007
 void FUN_005d79d0_007F7F60(const P2f_007F7F60*, int, const P2f_007F7F60*, int, P2f_007F7F60*, int, int*);
 void FUN_005d6ba0_007F7F60(const P2f_007F7F60*, int, cS3DVector3*, cS3DVector3*);
 struct VU7F_007F7F60 {
-    char pad_0xad[0x20];
+    char unknown_0x00[0x20];
     float m20, m24;
     char pad_0x28[0xa8 - 0x28];
     cS3DVector3 near_[12];
-    char pad_0xad3[0x26c - 0xa8 - 12 * 12];
+    char unknown_0x138[0x26c - 0xa8 - 12 * 12];
     cS3DVector3 far_[12];
     void GetFrustumAABBCityClipped(bool, cS3DVector3&, cS3DVector3&);
 };

@@ -16,7 +16,7 @@ struct G229I_Vec_006124C0 {
 };
 bool G229I_Read_005D9730(G229I_S_006124C0* s, unsigned id, unsigned* out, int f);
 struct G229I_Net_006124C0 {
-    char pad_0xad[0x1c];
+    char unknown_0x00[0x1c];
     G229I_Vec_006124C0 v;
     bool Read_006124C0(G229I_S_006124C0* s);
 };

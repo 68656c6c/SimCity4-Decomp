@@ -51,4 +51,3 @@ bool cSC4Simulator_00702340::Read(cIGZIStream &stream)
 	return !stream.GetError();
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

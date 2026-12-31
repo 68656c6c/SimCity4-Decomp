@@ -27,4 +27,3 @@ unsigned FUN_00869380()
     return sum;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

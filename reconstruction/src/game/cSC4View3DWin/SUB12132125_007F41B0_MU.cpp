@@ -1,4 +1,3 @@
-//@@block 007F41B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,24 +6,27 @@
 typedef unsigned int uint;
 #define M(T, o) (*(T *)((char *)this + (o)))
 extern char DAT_00a80810[], DAT_00a88084[], DAT_00a8806c[], DAT_00a85b40[], DAT_00a85b41_007F41B0[];
-extern "C" void *FUN_0090cf54_007F41B0(uint);
-extern "C" int FUN_0090cf63_007F41B0(void *);
-extern "C" void *FUN_005e55e0_007F41B0(uint);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern "C" void FUN_00602590_007F41B0();
 template <class T> struct W_prmw_007F41B0 { T v; W_prmw_007F41B0() {} W_prmw_007F41B0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_007F41B0 &operator=(T x) { v = x; return *this; } };
 struct Obj_007F41B0 {
-    V1 virtual void AddRef(); virtual void Release(); virtual int f3(); V1 V1 virtual void f6(Obj_007F41B0 *); virtual void f7(int);
-    V4 virtual void f12(int, int); V1 V1 virtual void f15(Obj_007F41B0 *); V1 virtual void f17(Obj_007F41B0 *);
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual int f3(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void f6(Obj_007F41B0 *); virtual void f7(int);
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void f12(int, int); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void f15(Obj_007F41B0 *); virtual void vfn_0x40(); virtual void f17(Obj_007F41B0 *);
     Obj_007F41B0 *c7ff930_007F41B0(); Obj_007F41B0 *c7cc990_007F41B0(); Obj_007F41B0 *c7c9b10_007F41B0(); Obj_007F41B0 *c448e30_007F41B0(); Obj_007F41B0 *c491ad0_007F41B0();
     char FUN_00648f00(); void SetViewportSize(int, int); void Init(float *, Obj_007F41B0 *); void Init2();
 };
 struct Filter_007F41B0 : Obj_007F41B0 { long vt2; int p8; char c, d, e; void ctor(); };
-struct Gz_007F41B0 { V1 V1 V1 virtual char Get(uint, uint, void *); };
+struct Gz_007F41B0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Get(uint, uint, void *); };
 extern "C" Gz_007F41B0 *FUN_0090ddf1_007F41B0();
 struct Win { V16 V16 V4 V4 V1 virtual int W(); virtual int H(); };
 struct G0_007F41B0 { virtual char Get(uint, Obj_007F41B0 **); };
 struct RZStr_007F41B0;
-struct G1_007F41B0 { V4 V4 V4 virtual void f12(RZStr_007F41B0 *); };
+struct G1_007F41B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void f12(RZStr_007F41B0 *); };
 extern G0_007F41B0 *DAT_00b43c9c_007F41B0;
 extern G1_007F41B0 *DAT_00b43cec_007F41B0;
 struct Str_007F41B0 {
@@ -37,12 +39,12 @@ struct RZStr_007F41B0 { void *vt; Str_007F41B0 s; int n; };
 struct SL_007F41B0 { void *vt; Str_007F41B0 s; int n; int m; SL_007F41B0 *ctor(uint, uint, int); int _pad_prm[2]; };
 struct Prog_007F41B0 { void SetCaption(int, void *); };
 extern "C" void FUN_005f9a20_007F41B0(int, RZStr_007F41B0 *);
-#define NEWSTR_007F41B0(v) { v.s.b = 0; v.s.e = 0; v.s.c = 0; char *p = (char *)FUN_0090cf54_007F41B0(8); \
+#define NEWSTR_007F41B0(v) { v.s.b = 0; v.s.e = 0; v.s.c = 0; char *p = (char *)RZSTLAlloc(8); \
     v.s.b = p; v.s.e = p; v.s.c = p + 8; *p = 0; }
 #define ENSURE2_007F41B0(off, id1, id2, sz, CT) { \
     Obj_007F41B0 **slot = &off; \
     if ((!*slot ? (flag = 1, 1) : (flag = 1, 0)) && !FUN_0090ddf1_007F41B0()->Get(id1, id2, slot)) { \
-        void *m = FUN_005e55e0_007F41B0(sz); \
+        void *m = operator new(sz); \
         Obj_007F41B0 *o; \
         if (m) o = ((Obj_007F41B0 *)m)->CT(); else o = 0; \
         *slot = o; \
@@ -51,14 +53,14 @@ extern "C" void FUN_005f9a20_007F41B0(int, RZStr_007F41B0 *);
 #define ENSURE_007F41B0(off, id1, id2, sz, CT) { \
     Obj_007F41B0 **slot = &off; \
     if (!*slot && !FUN_0090ddf1_007F41B0()->Get(id1, id2, slot)) { \
-        void *m = FUN_005e55e0_007F41B0(sz); \
+        void *m = operator new(sz); \
         Obj_007F41B0 *o; \
         if (m) o = ((Obj_007F41B0 *)m)->CT(); else o = 0; \
         *slot = o; \
         o->AddRef(); \
     } }
 struct View3D_007F41B0 {
-    char pad_0xad0[0xe5]; bool flag; char pad_0xad1[2]; Obj_007F41B0 *m_e8, *m_ec, *m_f0, *m_f4, *m_f8;
+    char unknown_0x00[0xe5]; bool flag; char unknown_0xe6[2]; Obj_007F41B0 *m_e8, *m_ec, *m_f0, *m_f4, *m_f8;
     void AddBackground_007F41B0(); bool Progress_007F41B0(); void ReadTunables_007F41B0(); int AddGUI_007F41B0();
     void DoPreCityInit();
 };
@@ -116,7 +118,7 @@ void View3D_007F41B0::DoPreCityInit()
                                                         }
                                                         if (M(int, 0x320) == 0)
                                                         {
-                                                            Filter_007F41B0 *m = (Filter_007F41B0 *)FUN_005e55e0_007F41B0(0x10);
+                                                            Filter_007F41B0 *m = (Filter_007F41B0 *)operator new(0x10);
                                                             if (m)
                                                             {
                                                                 m->ctor();
@@ -198,7 +200,7 @@ void View3D_007F41B0::DoPreCityInit()
                                                                         sl.vt = DAT_00a80810;
                                                                         if (sl.s.b)
                                                                         {
-                                                                            FUN_0090cf63_007F41B0(sl.s.b);
+                                                                            RZSTLFree(sl.s.b);
                                                                         }
                                                                         Str_007F41B0 c_446 = tmp.s;
                                                                         tmp.s.app1(DAT_00a85b40, DAT_00a85b41_007F41B0, (&al));
@@ -224,13 +226,13 @@ void View3D_007F41B0::DoPreCityInit()
                                                                 }
                                                                 if (fr)
                                                                 {
-                                                                    FUN_0090cf63_007F41B0(fr);
+                                                                    RZSTLFree(fr);
                                                                 }
                                                             }
                                                             *(&s.vt) = DAT_00a80810;
                                                             if (0 != s.s.b)
                                                             {
-                                                                FUN_0090cf63_007F41B0(s.s.b);
+                                                                RZSTLFree(s.s.b);
                                                             }
                                                         }
                                                         Progress_007F41B0();
@@ -251,7 +253,7 @@ void View3D_007F41B0::DoPreCityInit()
                                                             s.vt = DAT_00a80810;
                                                             if (s.s.b)
                                                             {
-                                                                FUN_0090cf63_007F41B0(s.s.b);
+                                                                RZSTLFree(s.s.b);
                                                             }
                                                         }
                                                         AddGUI_007F41B0();
@@ -275,5 +277,3 @@ void View3D_007F41B0::DoPreCityInit()
     }
 }
 #pragma code_seg()
-// submitted: wave6-a; model claude-opus-5-5
-// submitted: noratheexplora

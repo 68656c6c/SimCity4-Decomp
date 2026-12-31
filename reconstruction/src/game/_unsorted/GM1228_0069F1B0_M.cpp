@@ -1,4 +1,3 @@
-//@@block 0069F1B0
 struct G160B1_0069F1B0 { virtual void v0(); virtual void AddRef(); };
 struct G160B2_0069F1B0 { virtual void w0(); };
 struct G160B3_0069F1B0 { virtual void x0(); };

@@ -85,5 +85,3 @@ void cSC4CitySituationManager_005291C0::HandleInsertAutomaton(cISC4Automaton *au
 	}
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

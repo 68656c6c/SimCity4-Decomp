@@ -30,4 +30,3 @@ SC4Percentage cSC4PowerSimulator_006EB5F0::GetCurrentPlantEfficiencyPercent(cISC
     return r;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -30,23 +30,8 @@
 #include "models/RZSysServPtr.h"
 #include "cStrList.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #pragma warning(disable: 4716)
 // ---- cGZWinCombo (Mac name; interface id 0x412CE496 at +0xD8): a combo box.
@@ -54,45 +39,8 @@ public:
 // (cIGZWinCombo, 42 slots). A text edit child (id 0x53430D98) shows the
 // selection; the arrow button is drawn by the combo itself.
 
-class cIGZStrX : public cIGZUnknown
-{
-public:
-	virtual void u03() = 0; virtual void u04() = 0; virtual void u05() = 0; virtual void u06() = 0;
-	virtual void u07() = 0; virtual void u08() = 0; virtual void u09() = 0;
-	virtual bool IsEqual(const void *other, bool caseSensitive) = 0;   // slot 10
-	virtual void u11() = 0; virtual void u12() = 0; virtual void u13() = 0;
-	virtual void CopyFrom(void *other) = 0;   // slot 14
-};
-
-class cIGZImgX : public cIGZUnknown
-{
-public:
-	virtual void u03() = 0; virtual void u04() = 0; virtual void u05() = 0; virtual void u06() = 0;
-	virtual void u07() = 0; virtual void u08() = 0;
-	virtual int32_t GetWidth() = 0;   // 9
-	virtual int32_t GetHeight() = 0;   // 10
-};
-
-class cIGZDrawSvcC : public cIGZUnknown
-{
-public:
-	virtual void u03() = 0; virtual void u04() = 0;
-	virtual cIGZUnknown *GetFont(uint32_t id) = 0;   // slot 5
-	virtual void u06() = 0;
-	virtual cIGZUnknown *GetImage(uint32_t id) = 0;   // slot 7
-	virtual void u08() = 0; virtual void u09() = 0; virtual void u10() = 0; virtual void u11() = 0;
-	virtual void u12() = 0; virtual void u13() = 0; virtual void u14() = 0; virtual void u15() = 0;
-	virtual void u16() = 0; virtual void u17() = 0; virtual void u18() = 0; virtual void u19() = 0;
-	virtual void u20() = 0; virtual void u21() = 0; virtual void u22() = 0; virtual void u23() = 0;
-	virtual void u24() = 0; virtual void u25() = 0; virtual void u26() = 0; virtual void u27() = 0;
-	virtual void u28() = 0; virtual void u29() = 0; virtual void u30() = 0; virtual void u31() = 0;
-	virtual uint32_t GetColorValue(uint32_t id) = 0;   // slot 32
-};
-cIGZDrawSvcC *RZGetDrawSvcC();   // 0x00913C72
-
 struct cStrNode;
 
-void __cdecl ComboDrawArrow(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, uint32_t a, uint32_t b);   // 0x008D9900
 class cBaseTEX
 {
 public:
@@ -189,13 +137,6 @@ public:
 	cTEObjX(uint32_t id);   // 0x009C01AF
 	uint8_t pad2[0x290 - 0xdc];
 };
-class cIGZCOMX
-{
-public:
-	virtual bool u0(); virtual bool u1(); virtual bool u2();
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr);
-};
-cIGZCOMX *GZCOMX();   // 0x0090DDF1
 
 class cIGZFontW
 {

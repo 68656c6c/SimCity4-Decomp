@@ -1,6 +1,5 @@
-//@@block 0057D8D0
 int * __stdcall FUN_0057d8d0(int *arg1, int arg2, int *arg3);
-int FUN_0090cf54(...);
+void *RZSTLAlloc(unsigned size);
 
 struct G1284R_0057D8D0 { virtual void vfn_0x0(); virtual void AddRef(); };
 #pragma code_seg(".text$0057D8D0")
@@ -8,7 +7,7 @@ int * __stdcall FUN_0057d8d0(int *arg1, int arg2, int *arg3)
 {
     int *pi1;
     int *pi2;
-    pi2 = (int *)FUN_0090cf54(0x1c);
+    pi2 = (int *)RZSTLAlloc(0x1c);
     int *v = pi2 + 2;
     if (v != (int *)0x0)
     {

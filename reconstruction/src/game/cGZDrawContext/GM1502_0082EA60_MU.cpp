@@ -1,4 +1,3 @@
-//@@block 0082EA60
 struct cFloatVector_0082EA60 {
     float *mStart; float *mFinish; float *mEnd;
     void resize(unsigned int n, const float &x);

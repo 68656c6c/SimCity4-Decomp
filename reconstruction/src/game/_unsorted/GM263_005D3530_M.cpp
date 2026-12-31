@@ -1,4 +1,4 @@
-struct N_005D3530 { char color; char pad_0xad[3]; N_005D3530 *parent, *left, *right; unsigned long key; };
+struct N_005D3530 { char color; char unknown_0x01[3]; N_005D3530 *parent, *left, *right; unsigned long key; };
 struct I_005D3530 {
     N_005D3530 *node;
     I_005D3530() {}

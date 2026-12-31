@@ -1,4 +1,3 @@
-//@@block 00699C50
 #include <hash_set>
 struct Filt_699_00699C50 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual bool Accept(unsigned long id); };
 extern std::hash_set<unsigned long> g_ids_B48548_00699C50;

@@ -64,4 +64,3 @@ void Ins_MD_008AD595(sExec_008AD595 *exec)
 	exec->stackTop = top;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

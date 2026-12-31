@@ -1,4 +1,3 @@
-//@@block 007BF530
 struct VV324 { virtual int s0(); virtual int s1(); virtual int s2(); };
 void __cdecl G324free(void *p);
 struct A324 { virtual void a0(); };

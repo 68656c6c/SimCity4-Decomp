@@ -1,4 +1,3 @@
-//@@block 0075E9B0
 #include <map>
 #include <vector>
 
@@ -8,10 +7,10 @@ typedef std::vector<unsigned long> V75_0075E9B0;
 struct B75a_0075E9B0 { int x; };
 struct B75b_0075E9B0 { int y; ~B75b_0075E9B0(); };
 struct D75_0075E9B0 : B75a_0075E9B0, B75b_0075E9B0 {
-  char pad_0xad[0x110];
+  char unknown_0x08[0x110];
   M75a_0075E9B0 m1;
   M75b_0075E9B0 m2;
-  char pad_0xad2[0x28];
+  char unknown_0x130[0x28];
   V75_0075E9B0 vec;
 };
 #pragma code_seg(".text$0075E9B0")

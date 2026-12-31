@@ -1,16 +1,15 @@
-//@@block 0079BFC0
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-void* __cdecl FUN_0090cf54_0079BFC0_0079BFC0(uint);
-void __cdecl FUN_0090cf63_0079BFC0_0079BFC0(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct SStr_0079BFC0_0079BFC0 {
   char* b; char* e; char* c;
-  __forceinline SStr_0079BFC0_0079BFC0() { b = 0; e = 0; c = 0; char* p = (char*)FUN_0090cf54_0079BFC0_0079BFC0(8); b = p; e = p; c = p + 8; *p = 0; }
-  __forceinline ~SStr_0079BFC0_0079BFC0() { if (b) FUN_0090cf63_0079BFC0_0079BFC0(b); }
+  __forceinline SStr_0079BFC0_0079BFC0() { b = 0; e = 0; c = 0; char* p = (char*)RZSTLAlloc(8); b = p; e = p; c = p + 8; *p = 0; }
+  __forceinline ~SStr_0079BFC0_0079BFC0() { if (b) RZSTLFree(b); }
 };
 struct cRZString : SStr_0079BFC0_0079BFC0 { int x; V1 __forceinline cRZString() { x = 0; } __forceinline ~cRZString() {} };
 struct HV_0079BFC0_0079BFC0 { cRZString* b; cRZString* e; void FUN_004522f0(const cRZString* s); };

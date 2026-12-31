@@ -56,4 +56,3 @@ bool cSC4CellGrid_0051C090::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

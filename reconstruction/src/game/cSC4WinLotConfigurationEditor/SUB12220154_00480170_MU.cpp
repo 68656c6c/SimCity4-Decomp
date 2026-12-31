@@ -134,4 +134,3 @@ void cSC4WinLotConfigurationEditor_0047F480::DeleteLotConfigurationObject(cSC4Lo
 	vfn_0x170_0047F480();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

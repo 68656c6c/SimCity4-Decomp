@@ -1,4 +1,3 @@
-//@@block 004A7C70
 #include <algorithm>
 struct E16_7C70 { int a, b, c, d; };
 typedef bool (*C_7C70)(const E16_7C70 &, const E16_7C70 &);

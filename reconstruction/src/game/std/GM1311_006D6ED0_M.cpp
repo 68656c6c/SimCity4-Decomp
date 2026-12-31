@@ -1,4 +1,3 @@
-//@@block 006D6ED0
 #include <vector>
 struct Q_006D6ED0 { short a, b; Q_006D6ED0() {} Q_006D6ED0(const Q_006D6ED0 &o) : a(o.a), b(o.b) {} };
 template class std::vector<Q_006D6ED0>;

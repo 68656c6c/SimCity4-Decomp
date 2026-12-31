@@ -1,4 +1,3 @@
-//@@block 0075BD10
 struct DC { void FUN_007d3ef0(int,int); void FUN_007d4010(int); void FUN_007d28f0(int,int); void FUN_007d40b0(int,int); void FUN_007d4280(int,int,int); void FUN_007d41e0(int,int,int); };
 struct Ext { void FUN_0075cab0(int,int); };
 struct Terr { char pad_u1[0x6c]; char* verts; };

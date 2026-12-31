@@ -1,4 +1,4 @@
-//@@block 0059E600
+// 0059E600
 // The root interface has no vtable stores in this object (see gzcom.h).
 #define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
@@ -219,4 +219,3 @@ void __stdcall StartTestEffect(ArgumentList &args, cEffectsTest *test)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 00778630
 #include <string>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -15,7 +14,10 @@ public:
     unsigned refCount;
 };
 struct App7786_00778630 { V16 V16 V1 V1 virtual void f88(); };
-struct IStr7786_00778630 { V4 V1 V1 virtual char *Data(); virtual int Len(); };
+struct IStr7786_00778630 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual char *Data(); virtual int Len(); };
 struct W7786_00778630 {
     virtual bool QI(unsigned, void **); virtual void AddRef(); virtual void Release();
     V16 V4 V4 V4 V1 V1
@@ -40,7 +42,7 @@ inline AR7786_00778630<W7786_00778630> GetW7786_00778630(W7786_00778630 *d)
 }
 extern App7786_00778630 *DAT_00b43c94_00778630;
 struct cSC4NewRegionDialog_00778630 {
-    char pad_0xad[0xc]; W7786_00778630 *c;
+    char unknown_0x00[0xc]; W7786_00778630 *c;
     bool FUN_00777e50_00778630(ZRS7786_00778630 *);
     void FUN_00778390_00778630();
     void GZOnAttach();
@@ -70,4 +72,3 @@ void cSC4NewRegionDialog_00778630::GZOnAttach()
     FUN_00778390_00778630();
 }
 #pragma code_seg()
-// submitted: wave26-a; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 0047E890
 #include <vector>
 #define V4_0047E890(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
@@ -49,4 +48,3 @@ void cSC4WinLotConfigurationEditor_0047E890::ToggleFence(const LotFence_0047E890
     InvalidateSelfAndParents_0047E890();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

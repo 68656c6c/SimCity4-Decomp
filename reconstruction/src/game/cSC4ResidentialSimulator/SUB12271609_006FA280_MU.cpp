@@ -96,4 +96,3 @@ bool cSC4ResidentialSimulator_006FA280::UpdateStrikingState(cISC4Occupant *build
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -15,4 +15,3 @@ void Blit_008266C0_008266C0(int w, int h, unsigned short *dst, int dpitch, int a
     } while (--h);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

@@ -1,19 +1,37 @@
-//@@block 00421030
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Ref1 { virtual void Get(int, Ref1**); V1 virtual void Release(); V4 virtual void Set(Ref1*); };
-struct GZ1 { V1 V1 V1 virtual void Create(unsigned, unsigned, Ref1**); };
+struct Ref1 { virtual void Get(int, Ref1**); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Set(Ref1*); };
+struct GZ1 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Create(unsigned, unsigned, Ref1**); };
 extern "C" GZ1* FUN_0090ddf1();
-struct Scr1 { V4 V4 V4 V1 virtual void SetD(const char*, double); virtual void SetT(const char*, double, Ref1*); };
+struct Scr1 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void SetD(const char*, double); virtual void SetT(const char*, double, Ref1*); };
 struct Pow1 {
-  V16 V4 V1 V1 V1 virtual int C1(int); virtual int C0(); V1 virtual int Poles(); V1 virtual int Aged(); V1
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+  virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+  virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+  virtual int C1(int); virtual int C0(); virtual void vfn_0x64(); virtual int Poles(); virtual void vfn_0x6c(); virtual int Aged(); virtual void vfn_0x74();
   virtual void Stats(Ref1**, float*, Ref1**, int*);
 };
 struct Wat1 {
-  V4 V4 V4 virtual int A(); virtual int G(); V4 virtual int H(); virtual int I(); virtual int J(); virtual int K(); virtual int L(); V4
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual int A(); virtual int G();
+      virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+      virtual int H(); virtual int I(); virtual int J(); virtual int K(); virtual int L();
+      virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
   virtual void Stats(Ref1**, float*, Ref1**, int*);
 };
 struct Was1 { V16 V16 V4 V4 V1 V1 virtual int A(); virtual int B(); virtual int C(); virtual int D(); };

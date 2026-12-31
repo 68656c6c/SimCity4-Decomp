@@ -1,4 +1,3 @@
-//@@block 006468B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -13,7 +12,10 @@ struct RZS854_006468B0 {
   __forceinline void init() { s.b = 0; s.e = 0; s.c = 0; char* p = (char*)alloc854_006468B0(8); s.b = p; s.e = p; s.c = p + 8; *p = 0; vt = (void*)0xa80810; f = 0; }
   __forceinline void fini() { vt = (void*)0xa80810; if (s.b) free854_006468B0(s.b); }
 };
-struct Item854_006468B0 { V1 V1 virtual void Release(); V4 V1 V1 virtual void SetOn(bool); };
+struct Item854_006468B0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void SetOn(bool); };
 struct Win854_006468B0 { V64 V4 V4 V1 V1 virtual void SetText(RZS854_006468B0*); };
 struct Tool854_006468B0 {
   V16 V16 V1 V1
@@ -21,13 +23,18 @@ struct Tool854_006468B0 {
   V1 V1
   virtual bool GetItem(unsigned id, unsigned flags, Item854_006468B0** out);
 };
-struct Holder854_006468B0 { V1 V1 virtual void Release(); virtual Tool854_006468B0* Get(); };
-struct Ctl2854_006468B0 { V16 virtual void Remove(Tool854_006468B0*); };
-struct Ctl854_006468B0 { V1 V1 V1 virtual Ctl2854_006468B0* Get(); };
+struct Holder854_006468B0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual Tool854_006468B0* Get(); };
+struct Ctl2854_006468B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void Remove(Tool854_006468B0*); };
+struct Ctl854_006468B0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Ctl2854_006468B0* Get(); };
 struct Src854_006468B0 { V16 V16 V1 V1 V1 virtual void GetName(RZS854_006468B0*, int); };
 struct Ent854_006468B0 { int id; float f; };
 struct NT854_006468B0 {
-  char pad_0xad[0x14];
+  char unknown_0x00[0x14];
   Src854_006468B0* x14;
   int x18;
   Ctl854_006468B0* x1c;

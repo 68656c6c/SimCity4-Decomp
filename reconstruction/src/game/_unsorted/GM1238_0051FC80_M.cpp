@@ -13,4 +13,3 @@ typedef std::pair<const int, tNames_0051FC80> tPair_0051FC80;
 typedef std::hashtable<tPair_0051FC80, int, std::hash<int>, std::_Select1st<tPair_0051FC80>, std::equal_to<int>, std::allocator<tPair_0051FC80> > tHashTable_0051FC80;
 
 template void tHashTable_0051FC80::clear();
-// submitted: 68656c6c; model claude-opus-5-6

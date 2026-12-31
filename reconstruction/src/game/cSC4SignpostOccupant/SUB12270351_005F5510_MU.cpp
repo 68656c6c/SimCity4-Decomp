@@ -1,4 +1,3 @@
-//@@block 005F5510
 // cSC4SignpostOccupant_005F5510: constructor
 // The root interface has no vtable stores in this object (see gzcom.h).
 #define GZ_UNKNOWN_NOVTABLE
@@ -189,4 +188,3 @@ cSC4SignpostOccupant_005F5510::cSC4SignpostOccupant_005F5510()
 	mTransform.Reset();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

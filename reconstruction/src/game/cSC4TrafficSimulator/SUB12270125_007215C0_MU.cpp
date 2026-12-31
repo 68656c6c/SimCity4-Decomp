@@ -1,4 +1,3 @@
-//@@block 007215C0
 #include <map>
 #include <algorithm>
 #include "cRZRandom.h"
@@ -157,4 +156,3 @@ bool cSC4TrafficSimulator_007215C0::DoDailySimulation()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

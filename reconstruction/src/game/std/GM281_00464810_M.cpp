@@ -1,5 +1,5 @@
 struct G281_E_00464810 { char d[12]; void Cc_00464760(const G281_E_00464810 *s); };
-void *__cdecl G281_Alloc_0090CF54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct G281_V_00464810 {
     G281_E_00464810 *start, *finish, *eos;
     static const unsigned &Max(const unsigned &a, const unsigned &b) { return a < b ? b : a; }
@@ -21,7 +21,7 @@ void G281_V_00464810::Ovf(G281_E_00464810 *pos, const G281_E_00464810 &x, int ta
 {
     unsigned sz = finish - start;
     unsigned len = sz + Max(sz, fill);
-    G281_E_00464810 *ns = len ? (G281_E_00464810 *)G281_Alloc_0090CF54(len * 12) : 0;
+    G281_E_00464810 *ns = len ? (G281_E_00464810 *)RZSTLAlloc(len * 12) : 0;
     G281_E_00464810 *nf = ns;
     for (G281_E_00464810 *p = start; p != pos; ++p, ++nf)
         if (nf) nf->Cc_00464760(p);

@@ -1,4 +1,3 @@
-//@@block 007B59B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,28 +6,54 @@
 #define V64 V16 V16 V16 V16
 #define F(T,o) (*(T*)((char*)this+(o)))
 struct Win {
-    V1 virtual void f1(); virtual void f2();
-    V16 V4 V4 V1 V1 V1 V1 V1 virtual void f32(unsigned, void*, int);
+    virtual void vfn_0x00(); virtual void f1(); virtual void f2();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual void vfn_0x7c();
+    virtual void f32(unsigned, void*, int);
 };
 struct Anim;
-struct Unk2 { V1 V1 virtual void f2(); V4 virtual void f7(Anim*); };
+struct Unk2 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void f2();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void f7(Anim*); };
 struct WinQ { virtual char f0(unsigned, Unk2**); };
 struct Sign { int pad[2]; int x; int y; int pad2[8]; Win* wnd; };
 struct Cell2 { V16 V16 V4 V4 V1 V1 V1 virtual char f43(); };
-struct Row { V4 V4 V1 V1 V1 virtual Cell2*** f11(int, int); };
-struct View { V4 V4 V1 V1 V1 virtual Row* f11(int); };
-struct Map { V4 V4 virtual int f8(); };
-struct Region { V4 V1 virtual void f5(int*, int*); };
+struct Row {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual Cell2*** f11(int, int); };
+struct View {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual Row* f11(int); };
+struct Map {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual int f8(); };
+struct Region {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f5(int*, int*); };
 struct Reg2 { int* FUN_004b6140(int); Region* FUN_004b5e50(int); };
 struct App { V16 V16 V1 V1 virtual Map* f34(); V4 V4 V4 V1 V1 virtual Reg2* f49(); };
 struct WinMgr { V16 V4 V4 virtual char f24(int); V4 V4 V1 V1 V1 virtual int f36(); virtual void f37(int); };
-struct Svc { V4 V1 virtual void f5(unsigned, unsigned, WinMgr**); };
+struct Svc {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f5(unsigned, unsigned, WinMgr**); };
 struct AutoM { WinMgr* p; void FUN_004177f0(); };
 struct AnimT { Anim* FUN_007b3560(); };
 extern App* DAT_00b43c94;
 Svc* __cdecl FUN_008793ec();
 Win* __cdecl FUN_005f9390(unsigned*, void*, int);
-void* __cdecl FUN_005e55e0(unsigned);
 extern char FUN_007b2340[];
 #pragma code_seg(".text$007B59B0")
 struct cSC4WinRegionView_007B59B0 {
@@ -91,7 +116,7 @@ void cSC4WinRegionView_007B59B0::UpdateSignpost(Sign* sp)
         w2->f32(0x22ba0121, FUN_007b2340, f87());
         Unk2* q = 0;
         if (((WinQ*)sp->wnd)->f0(0x5386d516, &q)) {
-            AnimT* m = (AnimT*)FUN_005e55e0(0x14);
+            AnimT* m = (AnimT*)operator new(0x14);
             Anim* an;
             if (m) an = m->FUN_007b3560();
             else an = 0;

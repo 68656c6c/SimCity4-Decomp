@@ -1,4 +1,3 @@
-//@@block 005A4820
 #include <vector>
 struct Obj5A4 { void AddRef(); void Release(); };   // 0x5AF940, 0x5B1C80
 struct RP5A4 {

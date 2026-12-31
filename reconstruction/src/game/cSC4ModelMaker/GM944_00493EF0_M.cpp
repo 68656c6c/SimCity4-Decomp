@@ -1,4 +1,3 @@
-//@@block 00493EF0
 typedef unsigned int uint;
 struct Res { void* a; void* b; int c; };
 struct HashSet {
@@ -26,7 +25,7 @@ struct Filter : Base0 {
 };
 struct Zoom { Zoom(); virtual void a0(); virtual void AddRef(); int p[3]; };
 struct Maker {
-    char pad_0xad[0x5c];
+    char unknown_0x00[0x5c];
     Filter* f5c; Filter* f60; Zoom* f64;
     void CreateOccupantFilters();
 };

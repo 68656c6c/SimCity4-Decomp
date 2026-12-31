@@ -1,14 +1,14 @@
-//@@block 0068C180
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct P16 { V1 V1 virtual void Release(); };
+struct P16 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct Src16 { virtual void QI(int, P16**); };
 struct Svc16 {
-	V4 V1 virtual int Do(P16*, P16*, int, int, int);
-	V1 V1 V1 virtual int Get24(P16*);
-	V4 V4 V1 V1 V1 virtual int Get54();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
+	virtual int Do(P16*, P16*, int, int, int);
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual int Get24(P16*);
+	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+	virtual int Get54();
 };
 #pragma code_seg(".text$0068C180")
 int FUN_0068c180(Src16* a1, int a2, Src16* a3, int a4, int a5, Svc16* s)

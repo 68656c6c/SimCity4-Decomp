@@ -21,7 +21,7 @@ struct G46R_004A2430_Obj {
 };
 void __cdecl G46R_005D99A0(G46R_004A2430_Obj *o, int x);
 struct G46R_004A2430 {
-  char pad_0xad[0xc];
+  char unknown_0x00[0xc];
   int f0c;
   char pad_0x10[0x18 - 0x10];
   int f18;

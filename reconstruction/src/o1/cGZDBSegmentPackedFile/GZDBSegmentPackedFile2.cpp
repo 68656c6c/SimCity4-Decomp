@@ -13,6 +13,7 @@
 #include "cIGZPersistResourceKeyFilter.h"
 #include "cIGZPersistResourceKeyList.h"
 #include "tHashIterator.h"
+#include "tMapIterator.h"
 
 typedef void *HANDLE;
 
@@ -66,11 +67,6 @@ class tRecordIndex
 public:
 	tRecordDataInfo *Find(const KeyTGI &key);   // 0x0096EEA9
 	tIndexIterator begin();                     // 0x0097C081
-};
-
-struct tMapIterator
-{
-	void *node;
 };
 
 inline bool operator!=(const tMapIterator &a, const tMapIterator &b)

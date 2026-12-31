@@ -82,4 +82,3 @@ bool cSC4TutorialUIWinProc_004439F0::ReStartCurrentTask()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

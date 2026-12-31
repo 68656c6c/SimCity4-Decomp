@@ -21,4 +21,3 @@ void G259B_00829490_00829490(int w, int h, unsigned *dst, int dpitch, int a5, in
     } while (--h);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

@@ -17,10 +17,6 @@ typedef struct GAINST_008729B0 { STAGE_008729B0 b; float gain; } GAINST_008729B0
 typedef struct PTRST_008729B0 { STAGE_008729B0 b; void *p1c; void *p20; short s24, s26; } PTRST_008729B0;
 typedef struct FLTST_008729B0 { STAGE_008729B0 b; float h[8]; float c[5]; } FLTST_008729B0;   // +0x1c
 
-extern void Mss_868b80_008729B0(void *p);
-extern void Mss_873860_008729B0(float *f);   // FIR clear (takes the filter at +0x1c)
-extern void Mss_873880_008729B0(void *f, int n, void *src, void *dst);
-extern void Mss_873910_008729B0(void *f, int mode);
 extern void Mss_8728F0_008729B0(STAGE_008729B0 *s, int n, void *src, void *dst);
 extern void (*gMssFn_B53C30)(void);
 extern void (*gMssFn_B53C28)(void);
@@ -41,4 +37,3 @@ int MssProc_8729B0_008729B0(STAGE_008729B0 *s, int n, float *src, float *dst)
     return r;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

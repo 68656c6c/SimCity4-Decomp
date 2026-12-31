@@ -53,4 +53,3 @@ bool cRZLanguageUtility::MakeNumberString(int64_t value, cIGZString &outString)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

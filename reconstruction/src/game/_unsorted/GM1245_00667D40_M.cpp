@@ -1,4 +1,3 @@
-//@@block 00667D40
 struct Pl369l { virtual void v0(); virtual void Free(void *p); };
 extern Pl369l *DAT_00b62674[];
 extern "C" void __cdecl free(void *);

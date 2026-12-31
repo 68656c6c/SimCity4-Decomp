@@ -645,4 +645,3 @@ bool cSC4TrafficSimulator_00712400::Write(cIGZOStream& stream) const
     return !stream.GetError();
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

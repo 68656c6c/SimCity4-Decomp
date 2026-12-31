@@ -1,4 +1,3 @@
-//@@block 005C85C0
 #include <vector>
 #include <string>
 struct __declspec(novtable) Zb267_005C85C0 { virtual void f(); };

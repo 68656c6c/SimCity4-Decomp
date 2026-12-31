@@ -1,14 +1,20 @@
-//@@block 0043F870
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct IStr { V4 V1 virtual char* ToChar(); };
+struct IStr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char* ToChar(); };
 struct Msg { int type; int sub; IStr* s; };
 struct CmdLine {
-    V16 virtual IStr* Arg(int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual IStr* Arg(int);
     void FUN_00914e14(char*);
     int FUN_00913e8a();
     void FUN_00419490();
@@ -20,10 +26,24 @@ struct RStr {
 };
 char __cdecl FUN_00418a40(void*, const char*);
 int __cdecl FUN_0090fe93(char*);
-void __cdecl FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 extern char DAT_00a80810;
-struct Base { V4 V1 virtual void s5(); virtual void s6(int); V4 V4 V1 V1 virtual void s17(int,int); };
-struct A8c { V16 V4 V1 V1 virtual void s22(int); };
+struct Base {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void s5(); virtual void s6(int);
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void s17(int,int); };
+struct A8c {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void s22(int); };
 struct A90 { V64 V1 V1 virtual void s66(int); };
 struct App { V4 V4 V1 virtual void s9(int,int); V16 V4 V4 V1 virtual A8c* s35(); virtual A90* s36(); };
 extern App* DAT_00b43c94;
@@ -89,7 +109,7 @@ char Tut::DoMessage(Msg* m)
                 }
             }
             s.vt = &DAT_00a80810;
-            if (s.start != 0) FUN_0090cf63(s.start);
+            if (s.start != 0) RZSTLFree(s.start);
         }
 done:
         CMD->FUN_00419490();

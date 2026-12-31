@@ -1,4 +1,3 @@
-//@@block 00484E10
 #include "cS3DVector3.h"
 #pragma code_seg(".text$00484E10")
 #define VP_(a,b) a##b
@@ -7,7 +6,6 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-#define M(T,o) (*(T*)((char*)this+(o)))
 
 struct V2_4E10_00484E10 {
     float x, z;
@@ -19,7 +17,7 @@ struct Rect_4E10_00484E10 {
 };
 struct LCO_4E10_00484E10 {
     unsigned char type;
-    char pad_0xad[3];
+    char unknown_0x01[3];
     cS3DVector3 pos;
     Rect_4E10_00484E10 r;
     int f20;
@@ -41,10 +39,13 @@ struct LCOVec_4E10_00484E10 {
     LCO_4E10_00484E10* insert(LCO_4E10_00484E10* where, const LCO_4E10_00484E10& v);
     __forceinline LCO_4E10_00484E10* begin() { return b; }
 };
-struct Doc_4E10_00484E10 { char pad_0xad[0x90]; LCOVec_4E10_00484E10 objs; };
-struct cIGZCOM_4E10_00484E10 { V4 V1 V1 V1 virtual bool vf7(unsigned*); };
+struct Doc_4E10_00484E10 { char unknown_0x00[0x90]; LCOVec_4E10_00484E10 objs; };
+struct cIGZCOM_4E10_00484E10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual bool vf7(unsigned*); };
 cIGZCOM_4E10_00484E10* GZCOM_4E10_00484E10();
-void FUN_0090cf63_00484E10(void*);
+void RZSTLFree(void *block);
 
 struct cSC4WinLotConfigurationEditor_4E10_00484E10 {
     V64 V16 V4 V4 V4
@@ -54,6 +55,7 @@ struct cSC4WinLotConfigurationEditor_4E10_00484E10 {
     void SetTitle_00484E10();
     void TriggerLotConfigurationRedraw_00484E10();
     void Add(const LCO_4E10_00484E10& src, int, int);
+    char unknown_0x04[0x128]; char field_0x12c; char unknown_0x12d[0x63]; Doc_4E10_00484E10 *field_0x190;
 };
 
 void cSC4WinLotConfigurationEditor_4E10_00484E10::Add(const LCO_4E10_00484E10& src, int, int)
@@ -70,17 +72,14 @@ void cSC4WinLotConfigurationEditor_4E10_00484E10::Add(const LCO_4E10_00484E10& s
             o.Offset(4.0f, 0.0f);
         if (!Test(&o))
             o.Offset(-8.0f, 8.0f);
-        M(Doc_4E10_00484E10*,0x190)->objs.insert(M(Doc_4E10_00484E10*,0x190)->objs.begin(), o);
-        SetSelectedLotConfigurationObject_00484E10(M(Doc_4E10_00484E10*,0x190)->objs.begin());
-        M(char,0x12c) = 1;
+        field_0x190->objs.insert(field_0x190->objs.begin(), o);
+        SetSelectedLotConfigurationObject_00484E10(field_0x190->objs.begin());
+        field_0x12c = 1;
         SetTitle_00484E10();
         TriggerLotConfigurationRedraw_00484E10();
         vf92_00484E10();
         if (o.buf)
-            FUN_0090cf63_00484E10(o.buf);
+            RZSTLFree(o.buf);
     }
 }
 #pragma code_seg()
-
-
-// submitted: wave18-a; model claude-opus-5-5

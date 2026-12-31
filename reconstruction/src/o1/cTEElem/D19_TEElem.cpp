@@ -29,23 +29,8 @@
 #include "cRZCallbackTimer.h"
 #include "cTEElem.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 class cIGZScheduler;
 typedef void (__cdecl *TimerFunc)(void *arg);
@@ -72,41 +57,17 @@ struct cTETmpStr
 	char *start, *finish, *endOfStorage;
 	uint32_t refCount;
 };
-class cIGZKbdX
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool IsKeyDown(uint32_t vk);   // 3
-};
-bool __cdecl RZIsLeadByte(uint8_t ch, int32_t mode);   // 0x009108B4
-uint32_t __cdecl RZFollowByteCount(char ch, int32_t mode);   // 0x009108ED
 
 struct cTETag {};
-cTEElem * __cdecl TECopyPtrs(cTEElem *first, cTEElem *last, cTEElem *result, const cTETag &tag, int *dist);   // 0x009C017D
-cTEElem * __cdecl TECopy(cTEElem *first, cTEElem *last, cTEElem *result, const cTETag &tag);   // 0x009C04AE
 cTEElem * __cdecl TEUCopy(cTEElem *first, cTEElem *last, cTEElem *dest, const cTETag &tag);   // 0x009BFA92
 cTEElem * __cdecl TEUFill(cTEElem *dest, uint32_t n, const cTEElem &value, const cTETag &tag);   // 0x009BFABB
 struct cTEAlloc { cTEElem *allocate(uint32_t n); };   // 0x009BDE3E
-uint32_t __cdecl NextCharLenB(const char *p, uint32_t remaining, int32_t mode);   // 0x009106A9
 struct cTEWork : cTEVBase, cTEStr { cTEWork();  ~cTEWork() { if (start) RZSTLFree(start); } uint32_t refCount; };   // ctor 0x00578390
 
-struct cTEU32Vec
-{
-	void Resize(uint32_t n, const uint32_t &v);   // 0x006BDF10
-	void Resize1(uint32_t n);   // 0x00423DB0
-	void EraseRange(uint32_t *first, uint32_t *last);   // 0x0040E490
-	uint32_t *start, *finish, *eos;
-};
 template<int N> struct Idx {};
-template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template<> struct Fill<0> {};
 template<int N> struct FillU : FillU<N - 1> { virtual void f(Idx<N>) = 0; };
 template<> struct FillU<3> : cIGZUnknown {};
 struct cTEFontW : FillU<41> { virtual uint32_t WrapLine(const char *p, uint32_t n, uint32_t width, uint32_t a, uint32_t b) = 0; };
-void * __cdecl RZSTLAlloc(uint32_t n);   // 0x0090CF54
-void __cdecl TEDestroyRange(cTEElem *first, cTEElem *last);   // 0x009BF518
 void __cdecl TEDestroy(cTEElem *first, cTEElem *last, const cTETag &tag);   // 0x009BEA0D
 
 struct cTEVec
@@ -354,5 +315,3 @@ void cTEVec::InsertOverflow(cTEElem *pos, const cTEElem &x, const cTETag &tag, u
 	endOfStorage = newStart + len;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cTEElem/D19_TEElem.cpp

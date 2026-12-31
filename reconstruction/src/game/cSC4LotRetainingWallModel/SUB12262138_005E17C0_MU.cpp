@@ -99,4 +99,3 @@ cSC4LotRetainingWallModel_005E17C0::cSC4LotRetainingWallModel_005E17C0()
 	memset(&mSpecification, 0, sizeof(mSpecification));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

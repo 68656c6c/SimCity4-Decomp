@@ -429,6 +429,3 @@ void cSC4TrafficSimulator::ApplyRoute(const void *route, uint32_t travellers, cS
 	totalJunctionCost += junctionCost;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/PRM_0070D780_M.cpp
-// merge-vas: 00719910

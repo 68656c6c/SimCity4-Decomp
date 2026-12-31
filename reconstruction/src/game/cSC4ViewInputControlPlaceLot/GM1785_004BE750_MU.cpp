@@ -18,20 +18,23 @@ struct tLotConstraint
 	tFloatRect area;                                           // +0x10
 	char pad_0x20[0x34 - 0x20];
 };
-#define SLOT(n) virtual void vfn_##n();
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 class cLotConfiguration
 {
 public:
-	SLOT4(0x0) SLOT(0x10) SLOT(0x14) SLOT(0x18)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void GetSize(int *width, int *depth);              // +0x1c
-	SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT(0x50) SLOT(0x54) SLOT(0x58)
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual std::vector<tLotConstraint> *GetConstraints();     // +0x5c
 };
 class cLotConfigurationManager
 {
 public:
-	SLOT4(0x0) SLOT4(0x1)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual cLotConfiguration *GetLotConfiguration(int id);    // +0x20
 };
 extern cISC4City *DAT_00b43cec;
@@ -41,7 +44,8 @@ void RotateLotRect(unsigned int orientation, int width, int depth, cCellRect *so
 class cISTETerrain
 {
 public:
-	SLOT4(0x0) SLOT(0x10) SLOT(0x14)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual float CellWidth();                               // +0x18
 	virtual int CellCountX();                               // +0x1c
 	virtual int CellCountZ();                               // +0x20
@@ -213,6 +217,3 @@ void cSC4ViewInputControlPlaceLot::UpdateBuildingEffects(const cS3DVector3 &posi
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4ViewInputControlPlaceLot/GM1785_004BE750_MU.cpp
-// merge-vas: 004C2090

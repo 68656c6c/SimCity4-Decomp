@@ -1,16 +1,14 @@
 #include <map>
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct Info14_006B0980 { char pad[0x30]; float f30; float f34; };
 struct Rng14_006B0980 { double Uniform(); };
 struct Flora14_006B0980 {
-    V4 V4 V4 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
     virtual bool CanPlace_006B0980(unsigned type, float x, float z, int f);
-    V1
+    virtual void vfn_0x40();
     virtual void Place_006B0980(unsigned type, cS3DVector3* p, unsigned char f);
     char pad[0x84];
     Rng14_006B0980 rng;
@@ -46,4 +44,3 @@ bool Flora14_006B0980::DropSeed(unsigned type, float x, float z)
     return r;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-fable-5-2

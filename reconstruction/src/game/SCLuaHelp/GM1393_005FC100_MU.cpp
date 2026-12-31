@@ -1,4 +1,3 @@
-//@@block 005FC100
 #include <vector>
 #define D1_005FC100(p) virtual void p();
 #define D2_005FC100(p) D1_005FC100(p##a) D1_005FC100(p##b)
@@ -44,30 +43,27 @@ inline void Erase_5FC100_005FC100(FV_005FC100_005FC100 *v, float *first, float *
 #pragma code_seg(".text$005FC100")
 unsigned char F_005FC100_005FC100(L_005FC100_005FC100 *L, FV_005FC100_005FC100 *v, int idx)
 {
-    L_005FC100_005FC100 * c_372 = L;
-    if (!c_372->v72(idx))
+    if (!L->v72(idx))
     {
         Erase_5FC100_005FC100(v, v->b, v->e);
-        float f = c_372->v23(idx);
+        float f = L->v23(idx);
         ((std::vector<float> *)v)->push_back(f);
         return true;
     }
-    int n = c_372->v64(idx);
+    int n = L->v64(idx);
     if (!(n <= 0))
     {
         float z = 0;
         v->resz(n, &z);
         for (int i = 1; i <= n; i++)
         {
-            long a_21 = -1;
-            c_372->v40(idx, i);
-            if (!c_372->v74(a_21))
+            L->v40(idx, i);
+            if (!L->v74(-1))
             {
                 float *p = v->b;
-                L_005FC100_005FC100 * c_252 = c_372;
-                p[i - 1] = c_252->v23(-1);
+                p[i - 1] = L->v23(-1);
             }
-            c_372->v11(1);
+            L->v11(1);
         }
         return true;
     }

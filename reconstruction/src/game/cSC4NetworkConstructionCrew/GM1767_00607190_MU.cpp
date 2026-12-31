@@ -1,16 +1,18 @@
-//@@block 00607190
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct I { V1 virtual void AddRef(); };
-struct NMg_00607190 { V16 virtual void S16(void*); };
-struct Disp_00607190 { V4 V1 virtual void Reg(void*, unsigned); };
+struct I { virtual void vfn_0x00(); virtual void AddRef(); };
+struct NMg_00607190 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void S16(void*); };
+struct Disp_00607190 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Reg(void*, unsigned); };
 struct LN_00607190 { LN_00607190* next; LN_00607190* prev; };
 struct P8_00607190 { int a, b; };
 extern "C" NMg_00607190* FUN_00602680_00607190();
-extern "C" void FUN_0090cf63_00607190(void*);
+void RZSTLFree(void *block);
 struct Tag607_00607190 { Tag607_00607190() {} };
 extern "C" int FUN_006143e0_00607190(int, int, int, const Tag607_00607190&, int*);
 extern "C" int FUN_00606a90_00607190(int, int, int, const Tag607_00607190&, int*);
@@ -23,7 +25,9 @@ extern char g_b43e60_00607190;
 extern I* g_b43cb8_00607190;
 extern Disp_00607190* g_b43ccc_00607190;
 struct CC {
-	V4 V1 V1 virtual void S6_00607190();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
+	virtual void S6_00607190();
 	int f04; float f08; int f0c; int f10; char f14; char pad_0x15[3]; I* f18; int f1c; int f20, f24, f28; LN_00607190* f2c; VA607_00607190 va; VB607_00607190 vb; VC607_00607190 vc;
 	bool Init(int a0, float a1, float a2, int a3, int a4, int a5);
 };
@@ -58,7 +62,7 @@ bool CC::Init(int a0, float a1, float a2, int a3, int a4, int a5)
             LN_00607190* q = p;
             c_14 = p->next;
             p = c_14;
-            FUN_0090cf63_00607190(q);
+            RZSTLFree(q);
         }
         f2c->next = f2c;
         f2c->prev = f2c;

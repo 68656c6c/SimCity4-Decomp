@@ -82,4 +82,3 @@ cSC4ViewInputControlPlayerDrive_00565480::cSC4ViewInputControlPlayerDrive_005654
 	mCursor = 0xc16c4e1b;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

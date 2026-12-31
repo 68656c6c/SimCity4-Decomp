@@ -1,86 +1,83 @@
 typedef unsigned int uint; typedef unsigned char byte;
-typedef unsigned char undefined1;
-typedef unsigned int undefined4;
-undefined4 __fastcall FUN_006013d0(undefined4 arg1, int _edx, byte arg2);
-void __fastcall FUN_006026d0(int arg1, int _edx, undefined4 *arg2);
-void __fastcall FUN_006026f0(int arg1, int _edx, undefined4 *arg2);
-void __fastcall FUN_00602710(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4);
-void __fastcall FUN_00602f70(int arg1, int _edx, undefined4 *arg2);
-void __fastcall FUN_00602f90(int arg1, int _edx, undefined4 *arg2);
-undefined4 __fastcall FUN_00603cd0(undefined4 arg1, int _edx, byte arg2);
+unsigned int __fastcall FUN_006013d0(unsigned int arg1, int _edx, byte arg2);
+void __fastcall FUN_006026d0(int arg1, int _edx, unsigned int *arg2);
+void __fastcall FUN_006026f0(int arg1, int _edx, unsigned int *arg2);
+void __fastcall FUN_00602710(int arg1, int _edx, unsigned int arg2, unsigned int arg3, unsigned int arg4);
+void __fastcall FUN_00602f70(int arg1, int _edx, unsigned int *arg2);
+void __fastcall FUN_00602f90(int arg1, int _edx, unsigned int *arg2);
+unsigned int __fastcall FUN_00603cd0(unsigned int arg1, int _edx, byte arg2);
 void  FUN_00603da0(int arg1, int arg2, int arg3, int arg4);
 void  FUN_006046b0(int arg1);
-undefined4  FUN_00604bb0();
+unsigned int  FUN_00604bb0();
 bool __fastcall FUN_00604d10(int arg1, int _edx, uint arg2);
 bool __fastcall FUN_00604d30(int arg1, int _edx, uint arg2);
-undefined1 __fastcall FUN_00604de0(int arg1);
-void __fastcall FUN_00604e20(int arg1, int _edx, undefined4 arg2, undefined4 arg3);
-undefined4  FUN_00604e50();
-int FUN_005e5620(...);
+unsigned char __fastcall FUN_00604de0(int arg1);
+void __fastcall FUN_00604e20(int arg1, int _edx, unsigned int arg2, unsigned int arg3);
+unsigned int  FUN_00604e50();
 int FUN_00600f30(...);
 int FUN_006039c0(...);
 
 #pragma code_seg(".text$006013D0")
-undefined4 __fastcall FUN_006013d0(undefined4 arg1, int _edx, byte arg2)
+unsigned int __fastcall FUN_006013d0(unsigned int arg1, int _edx, byte arg2)
 {
   FUN_00600f30();
   if ((arg2 & 1) != 0) {
-    FUN_005e5620(arg1);
+    operator delete((void *)arg1);
   }
   return arg1;
 }
 
 #pragma code_seg(".text$006026D0")
-void __fastcall FUN_006026d0(int arg1, int _edx, undefined4 *arg2)
+void __fastcall FUN_006026d0(int arg1, int _edx, unsigned int *arg2)
 {
-  *arg2 = *(undefined4 *)(arg1 + 8);
-  arg2[1] = *(undefined4 *)(arg1 + 0xc);
-  arg2[2] = *(undefined4 *)(arg1 + 0x10);
+  *arg2 = *(unsigned int *)(arg1 + 8);
+  arg2[1] = *(unsigned int *)(arg1 + 0xc);
+  arg2[2] = *(unsigned int *)(arg1 + 0x10);
   return;
 }
 
 #pragma code_seg(".text$006026F0")
-void __fastcall FUN_006026f0(int arg1, int _edx, undefined4 *arg2)
+void __fastcall FUN_006026f0(int arg1, int _edx, unsigned int *arg2)
 {
-  *(undefined4 *)(arg1 + 8) = *arg2;
-  *(undefined4 *)(arg1 + 0xc) = arg2[1];
-  *(undefined4 *)(arg1 + 0x10) = arg2[2];
+  *(unsigned int *)(arg1 + 8) = *arg2;
+  *(unsigned int *)(arg1 + 0xc) = arg2[1];
+  *(unsigned int *)(arg1 + 0x10) = arg2[2];
   return;
 }
 
 #pragma code_seg(".text$00602710")
-void __fastcall FUN_00602710(int arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4)
+void __fastcall FUN_00602710(int arg1, int _edx, unsigned int arg2, unsigned int arg3, unsigned int arg4)
 {
-  *(undefined4 *)(arg1 + 8) = arg2;
-  *(undefined4 *)(arg1 + 0xc) = arg3;
-  *(undefined4 *)(arg1 + 0x10) = arg4;
+  *(unsigned int *)(arg1 + 8) = arg2;
+  *(unsigned int *)(arg1 + 0xc) = arg3;
+  *(unsigned int *)(arg1 + 0x10) = arg4;
   return;
 }
 
 #pragma code_seg(".text$00602F70")
-void __fastcall FUN_00602f70(int arg1, int _edx, undefined4 *arg2)
+void __fastcall FUN_00602f70(int arg1, int _edx, unsigned int *arg2)
 {
-  *arg2 = *(undefined4 *)(arg1 + 0x14);
-  arg2[1] = *(undefined4 *)(arg1 + 0x18);
-  arg2[2] = *(undefined4 *)(arg1 + 0x1c);
+  *arg2 = *(unsigned int *)(arg1 + 0x14);
+  arg2[1] = *(unsigned int *)(arg1 + 0x18);
+  arg2[2] = *(unsigned int *)(arg1 + 0x1c);
   return;
 }
 
 #pragma code_seg(".text$00602F90")
-void __fastcall FUN_00602f90(int arg1, int _edx, undefined4 *arg2)
+void __fastcall FUN_00602f90(int arg1, int _edx, unsigned int *arg2)
 {
-  *(undefined4 *)(arg1 + 0x14) = *arg2;
-  *(undefined4 *)(arg1 + 0x18) = arg2[1];
-  *(undefined4 *)(arg1 + 0x1c) = arg2[2];
+  *(unsigned int *)(arg1 + 0x14) = *arg2;
+  *(unsigned int *)(arg1 + 0x18) = arg2[1];
+  *(unsigned int *)(arg1 + 0x1c) = arg2[2];
   return;
 }
 
 #pragma code_seg(".text$00603CD0")
-undefined4 __fastcall FUN_00603cd0(undefined4 arg1, int _edx, byte arg2)
+unsigned int __fastcall FUN_00603cd0(unsigned int arg1, int _edx, byte arg2)
 {
   FUN_006039c0();
   if ((arg2 & 1) != 0) {
-    FUN_005e5620(arg1);
+    operator delete((void *)arg1);
   }
   return arg1;
 }
@@ -110,7 +107,7 @@ void  FUN_006046b0(int arg1)
 }
 
 #pragma code_seg(".text$00604BB0")
-undefined4  FUN_00604bb0()
+unsigned int  FUN_00604bb0()
 {
   return 0x49cc1bcd;
 }
@@ -128,21 +125,21 @@ bool __fastcall FUN_00604d30(int arg1, int _edx, uint arg2)
 }
 
 #pragma code_seg(".text$00604DE0")
-undefined1 __fastcall FUN_00604de0(int arg1)
+unsigned char __fastcall FUN_00604de0(int arg1)
 {
-  return *(undefined1 *)(arg1 + 0x104);
+  return *(unsigned char *)(arg1 + 0x104);
 }
 
 #pragma code_seg(".text$00604E20")
-void __fastcall FUN_00604e20(int arg1, int _edx, undefined4 arg2, undefined4 arg3)
+void __fastcall FUN_00604e20(int arg1, int _edx, unsigned int arg2, unsigned int arg3)
 {
-  *(undefined4 *)(arg1 + 0x170) = arg2;
-  *(undefined4 *)(arg1 + 0x174) = arg3;
+  *(unsigned int *)(arg1 + 0x170) = arg2;
+  *(unsigned int *)(arg1 + 0x174) = arg3;
   return;
 }
 
 #pragma code_seg(".text$00604E50")
-undefined4  FUN_00604e50()
+unsigned int  FUN_00604e50()
 {
   return 0x49c1a034;
 }

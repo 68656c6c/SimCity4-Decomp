@@ -1,13 +1,12 @@
-//@@block 00640230
-void __cdecl FUN_0090cf63_00640230(void *p);
-struct P1316_00640230_00640230 { char *p; ~P1316_00640230_00640230() { if (p) FUN_0090cf63_00640230(p); } };
+void RZSTLFree(void *block);
+struct P1316_00640230_00640230 { char *p; ~P1316_00640230_00640230() { if (p) RZSTLFree(p); } };
 struct V1316_00640230_00640230 { P1316_00640230_00640230 s; int f, e; };
 struct S1316_00640230_00640230 { virtual ~S1316_00640230_00640230() {} P1316_00640230_00640230 s; int s8, sc, n; };
 struct N1316_00640230_00640230 { int c; N1316_00640230_00640230 *parent, *left, *right; };
 struct T1316_00640230_00640230 { N1316_00640230_00640230 *head; int count; int cmp;
     void Erase_0063d700_00640230(N1316_00640230_00640230 *n);
     ~T1316_00640230_00640230() { if (count != 0) { Erase_0063d700_00640230(head->parent); head->left = head; head->parent = 0; head->right = head; count = 0; }
-        if (head) FUN_0090cf63_00640230(head); } };
+        if (head) RZSTLFree(head); } };
 struct R1316_00640230_00640230 {
     int p0[5];
     V1316_00640230_00640230 v14;

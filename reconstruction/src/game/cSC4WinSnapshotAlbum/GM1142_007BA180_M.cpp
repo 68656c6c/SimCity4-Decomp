@@ -1,16 +1,15 @@
-//@@block 007BA180
-extern "C" void *FUN_0090cf54(unsigned);
-extern "C" void FUN_0090cf63(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern void *VT_00a80810[];
 struct RStr {
     void *vp; char *b, *e, *c; int rc;
     __forceinline RStr() {
         b = 0; e = 0; c = 0;
-        char *p = (char *)FUN_0090cf54(8);
+        char *p = (char *)RZSTLAlloc(8);
         b = p; e = p; c = p + 8; *p = 0;
         vp = VT_00a80810; rc = 0;
     }
-    __forceinline ~RStr() { vp = VT_00a80810; if (b) FUN_0090cf63(b); }
+    __forceinline ~RStr() { vp = VT_00a80810; if (b) RZSTLFree(b); }
 };
 struct Bs {
     char *b, *e, *c;

@@ -1,4 +1,3 @@
-//@@block 00553080
 #include "cS3DVector3.h"
 
 typedef unsigned int u32_00553080;
@@ -10,13 +9,21 @@ typedef unsigned int u32_00553080;
 #define V64 V16 V16 V16 V16
 template <class T> struct W_prmw_00553080 { T v; W_prmw_00553080() {} W_prmw_00553080(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00553080 &operator=(T x) { v = x; return *this; } };
 struct Rect833b_00553080 { int x0, z0, x1, z1; };
-struct IUnk833b_00553080 { V1 virtual void AddRef(); virtual void Release(); };
+struct IUnk833b_00553080 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct IOcc833b_00553080 : IUnk833b_00553080 {
     V16 V16 V16 V4 V1 virtual float GetHeight(float x, float z);   // slot 56
     V1 V1 virtual void GetCell(int *x, int *z);                     // slot 59
 };
-struct IRect833b_00553080 { V4 V4 V4 V1 V1 virtual void GetRect(Rect833b_00553080 *r); };   // slot 14
-struct INet833b_00553080 { V4 V1 V1 virtual IRect833b_00553080 *Get(unsigned char x, int z, int f); };   // slot 6
+struct IRect833b_00553080 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void GetRect(Rect833b_00553080 *r); };   // slot 14
+struct INet833b_00553080 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual IRect833b_00553080 *Get(unsigned char x, int z, int f); };   // slot 6
 struct IMgr833b_00553080 {
     V64 V16 V4 V4 V1 V1 V1 virtual float GetA();   // slot 91
     V1 virtual int GetB();                         // slot 93
@@ -24,7 +31,15 @@ struct IMgr833b_00553080 {
     V1 virtual void CellToPos(char cx, int cz, float *x, float *z);   // slot 97
 };
 struct PVec833b_00553080 { IOcc833b_00553080 **b, **e, **c; };
-struct IFind833b_00553080 { V16 V4 V4 V1 virtual bool Find(PVec833b_00553080 *v, Rect833b_00553080 *r, int a, int b, u32_00553080 f); };   // slot 25
+struct IFind833b_00553080 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60();
+    virtual bool Find(PVec833b_00553080 *v, Rect833b_00553080 *r, int a, int b, u32_00553080 f); };   // slot 25
 struct Rand833b_00553080 { W_prmw_00553080<int> pad; u32_00553080 Uniform(u32_00553080 n); };   // 0x00913A06
 void __cdecl Free833b_00553080(void *p);   // 0x0090CF63
 extern IMgr833b_00553080 *gMgr833b_00553080;   // 0x00B43CEC
@@ -33,8 +48,16 @@ struct Base833b_00553080 { bool GetRandomCreationPoint(u32_00553080 t, cS3DVecto
 inline bool Sp_00553080(u32_00553080 t) { return t == 0x4208 || t == 0x4217; }
 inline float Lim_00553080(IMgr833b_00553080 *gm) { return gm->GetA() * ((float)gm->GetB()); }
 struct Mgr833b_00553080 {
-    V16 V4 V4 V4 V1 V1 virtual bool CanCreate_00553080(u32_00553080 t);   // slot 30
-    char pad_0xad04[0x4c]; Rand833b_00553080 m50; char pad_0x54[0xa7c - 0x54]; IFind833b_00553080 *ma7c;
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual bool CanCreate_00553080(u32_00553080 t);   // slot 30
+    char unknown_0x04[0x4c]; Rand833b_00553080 m50; char pad_0x54[0xa7c - 0x54]; IFind833b_00553080 *ma7c;
     bool IsA_00553080(u32_00553080 t);   // 0x0054D210
     bool IsB_00553080(u32_00553080 t);   // 0x0054D230
     bool IsC_00553080(u32_00553080 t);   // 0x0054D1A0

@@ -1,21 +1,18 @@
-//@@block 006ADDA0
 #include "SC4Point.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4  V1 V1 V1
 typedef unsigned int uint;
 void rzfree_006ADDA0(void* p);
 struct PVec_006ADDA0 { SC4Point<float>* b; SC4Point<float>* e; SC4Point<float>* c; void Insert(SC4Point<float>* pos, const SC4Point<float>* v, char* tag, int a, int d); };
 struct Key3_006ADDA0 { uint a, b, c;  };
 struct Curve_006ADDA0 {
-    char pad_0xad[0x10];
+    char unknown_0x00[0x10];
     void Set(PVec_006ADDA0* v);
     char Load(Key3_006ADDA0* k, uint id);
 };
 struct Props_006ADDA0;
-struct Res_006ADDA0 { V1  V1 virtual void Release(); V4 V1 virtual Props_006ADDA0* Get(); };
-struct Mgr_006ADDA0 { V1 V1 V1 virtual bool Open(Key3_006ADDA0* k, uint id, Res_006ADDA0** out, bool a, int b); };
+struct Res_006ADDA0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Props_006ADDA0* Get(); };
+struct Mgr_006ADDA0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Open(Key3_006ADDA0* k, uint id, Res_006ADDA0** out, bool a, int b); };
 extern Mgr_006ADDA0* gMgr_006ADDA0;
 void PropF_006ADDA0(Props_006ADDA0* p, uint id, float* out);
 void PropF2_006ADDA0(Props_006ADDA0* p, uint id, float* out);

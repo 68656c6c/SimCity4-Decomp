@@ -68,4 +68,3 @@ bool cSC4AutomataManager_00506DC0::GetRandomCreationPoint(uint32_t group, const 
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

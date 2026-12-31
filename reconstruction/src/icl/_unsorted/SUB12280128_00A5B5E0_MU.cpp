@@ -102,4 +102,3 @@ int __stdcall lib_A5B5E0_00A5B5E0(unsigned char *dst, void *src, int srcBytes, i
 	return blocks * BLOCK_BYTES + HEADER_BYTES;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

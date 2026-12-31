@@ -25,4 +25,3 @@ bool cMovingValue_004F7C50_004F7C50::Advance(float time)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

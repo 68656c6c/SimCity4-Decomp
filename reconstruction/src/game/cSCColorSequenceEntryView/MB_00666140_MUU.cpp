@@ -1,4 +1,3 @@
-//@@block 00666140
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,14 +6,17 @@
 #define V64 V16 V16 V16 V16
 extern void* PTR_FUN_00a80810_00666140_00666140;
 extern char DAT_00a80bf0_00666140_00666140;
-void* FUN_0090cf54_00666140_00666140(unsigned n);
-void FUN_0090cf63_00666140_00666140(void* p);
-struct Txt666_00666140_00666140 { V4 V1 virtual char* CStr(); };
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
+struct Txt666_00666140_00666140 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char* CStr(); };
 struct Str666_00666140_00666140
 {
     void* vt; char* b; char* e; char* c; int r;
-    __forceinline Str666_00666140_00666140() { b = 0; e = 0; c = 0; char* p = (char*)FUN_0090cf54_00666140_00666140(8); b = p; e = p; c = p + 8; *p = 0; vt = &PTR_FUN_00a80810_00666140_00666140; r = 0; }
-    __forceinline ~Str666_00666140_00666140() { char* p = b; vt = &PTR_FUN_00a80810_00666140_00666140; if (p) FUN_0090cf63_00666140_00666140(p); }
+    __forceinline Str666_00666140_00666140() { b = 0; e = 0; c = 0; char* p = (char*)RZSTLAlloc(8); b = p; e = p; c = p + 8; *p = 0; vt = &PTR_FUN_00a80810_00666140_00666140; r = 0; }
+    __forceinline ~Str666_00666140_00666140() { char* p = b; vt = &PTR_FUN_00a80810_00666140_00666140; if (p) RZSTLFree(p); }
 };
 extern Txt666_00666140_00666140* (*DAT_00a8087c_00666140_00666140)(void* s, const char* f, ...);
 struct GS666_00666140_00666140 { V16 V16 V1 V1 virtual int Rgb(unsigned r, unsigned g, unsigned b); };
@@ -51,11 +53,9 @@ void T666_00666140_00666140::FUN_00666140(int row)
         Grid666_00666140_00666140* c_98 = grid;
         c_98->Txt(1, row, t->CStr(), 0, 1, 1);
     }
-    Grid666_00666140_00666140* c_164 = *(Grid666_00666140_00666140* volatile*)&grid;
-    c_164->Txt(2, row, &DAT_00a80bf0_00666140_00666140, 0, 1, 0);
+    (*(Grid666_00666140_00666140* volatile*)&grid)->Txt(2, row, &DAT_00a80bf0_00666140_00666140, 0, 1, 0);
     GS666_00666140_00666140* gs = FUN_00913c1a_00666140_00666140();
-    Grid666_00666140_00666140* c_59 = *(Grid666_00666140_00666140* volatile*)&grid;
-    c_59->Col(2, row, 1, gs->Rgb(col >> 16, col >> 8, col));
+    (*(Grid666_00666140_00666140* volatile*)&grid)->Col(2, row, 1, gs->Rgb(col >> 16, col >> 8, col));
     if (0 != grid)
     {
         grid->Release();

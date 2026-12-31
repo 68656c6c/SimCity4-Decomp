@@ -1,4 +1,3 @@
-//@@block 005BCDD0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,7 +5,10 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct B2Unk_005BCDD0 { virtual bool QI(unsigned long, void**); virtual unsigned long AddRef(); virtual unsigned long Release(); };
-struct B2Target_005BCDD0 : B2Unk_005BCDD0 { V4 V1 V1 virtual void Draw(int, void*, float, int); };
+struct B2Target_005BCDD0 : B2Unk_005BCDD0 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void Draw(int, void*, float, int); };
 struct B2Src_005BCDD0 { V64 V16 V4 V1 virtual B2Unk_005BCDD0* Get(); };
 extern B2Src_005BCDD0* DAT_00b43cec_005BCDD0;
 struct B2Cam_005BCDD0 { char p[0x38]; int m38; char pad_u1[0xc]; float m48; };
@@ -42,4 +44,3 @@ void B2Obj_005BCDD0::Update()
   t->Release();
 }
 #pragma code_seg()
-// submitted: wave5-b; model claude-opus-5-5

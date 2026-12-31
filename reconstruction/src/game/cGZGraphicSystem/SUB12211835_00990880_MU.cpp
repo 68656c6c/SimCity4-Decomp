@@ -391,4 +391,3 @@ bool cGfxDriverBase_00990880::Init()
 	return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

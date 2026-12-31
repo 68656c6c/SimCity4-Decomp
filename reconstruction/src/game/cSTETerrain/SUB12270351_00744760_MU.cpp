@@ -195,6 +195,3 @@ void cSTETerrain_00744760::DoFloodFlowStep()
 	RedisplayTerrain(0, 1, &region, 0);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSTETerrain_00744760/SUB12270351_00744760_MU.cpp
-// merge-vas: 007467F0

@@ -1,4 +1,3 @@
-//@@block 006CABB0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,11 +5,24 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct Var830_006CABB0 { V16 V4 V4 V1 V1 virtual void s26(int); V16 V16 V4 V4 V4 V1 V1 virtual int *s73(); };
-struct Prp830_006CABB0 { V4 V1 virtual Var830_006CABB0 *s5(); };
-struct PH830_006CABB0 { V4 V4 V1 virtual Prp830_006CABB0 *s9(unsigned); V1 V1 V1 virtual void s13(unsigned, int, int); };
+struct Prp830_006CABB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Var830_006CABB0 *s5(); };
+struct PH830_006CABB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Prp830_006CABB0 *s9(unsigned);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void s13(unsigned, int, int); };
 struct BBox830_006CABB0 { float mn[3]; float mx[3]; };
-struct BB830_006CABB0 { V4 V4 V1 V1 virtual void s10(float *, float *); };
-struct Bld830_006CABB0 { V1 V1 V1 virtual BB830_006CABB0 *s3(); };
+struct BB830_006CABB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void s10(float *, float *); };
+struct Bld830_006CABB0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual BB830_006CABB0 *s3(); };
 struct Lot830_006CABB0 {
     V1 V1 V1 virtual PH830_006CABB0 *s3();
     V4 V4 V1 V1 virtual void s14(int *);
@@ -23,7 +35,7 @@ struct Grid830_006CABB0 { V64 V16 V4 V4 V1 V1 V1 virtual float s91(); virtual fl
 struct F18_830_006CABB0 { V16 V16 V16 V4 V1 V1 V1 virtual bool s55(); };
 struct F34_830_006CABB0 { V16 V16 V4 V1 virtual bool s37(int, int); };
 struct LotDev830_006CABB0 {
-    char pad_0xad[0x18];
+    char unknown_0x00[0x18];
     F18_830_006CABB0 *f18;
     Grid830_006CABB0 *f1c;
     char pad_0x20[0x34 - 0x20];

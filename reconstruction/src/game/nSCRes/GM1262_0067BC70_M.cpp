@@ -31,4 +31,3 @@ unsigned long ParseUint_0067BC70(tToken_0067BC70 *token)
 	return value;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

@@ -32,4 +32,3 @@ C6_0060FA90::C6_0060FA90() : f10(0), f28(0), f30(4), f5c_0060FA90(0), f60_0060FA
     std::fill(f2c, f2c + 4, 0xf);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

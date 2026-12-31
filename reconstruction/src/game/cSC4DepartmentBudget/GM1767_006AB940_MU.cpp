@@ -1,12 +1,10 @@
-//@@block 006AB940
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct G998_H_006AB940 { virtual bool QI(unsigned, void**); };
-struct G998_Unk_006AB940 { V1 V1 virtual void Release(); };
+struct G998_Unk_006AB940 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct G998_Key2_006AB940 { G998_H_006AB940* h; unsigned id; G998_Key2_006AB940(G998_H_006AB940* a, unsigned b) : h(a), id(b) {} };
 struct G998_Set_006AB940 {
     void* head; unsigned size;
@@ -19,19 +17,29 @@ struct G998_Bud_006AB940 {
     V1 V1 virtual void Set(G998_H_006AB940*, int, float*);
 };
 struct G998_Msg_006AB940 {
-    V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetType(unsigned);
-    V16 V4 V4 V1 V1 V1 virtual void SetP(void*);
-    char pad_0xad[0x28];
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void SetType(unsigned);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
+    virtual void SetP(void*);
+    char unknown_0x04[0x28];
     G998_Msg_006AB940();
     static void* operator new(unsigned int);
 };
-struct G998_MS_006AB940 { V4 virtual bool Post(G998_Msg_006AB940*, int); };
+struct G998_MS_006AB940 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual bool Post(G998_Msg_006AB940*, int); };
 extern G998_Bud_006AB940* g998_b43d64_006AB940;
 extern G998_MS_006AB940* g998_b43ccc_006AB940;
 extern float g998_b49030_006AB940;
 int __cdecl G998_R_006AB940(float);
 struct G998_DB_006AB940 {
-    V4 V4 V1 V1 virtual float* GetP_006AB940(); V1 V1 V1 virtual __int64 GetTot_006AB940();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual float* GetP_006AB940(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual __int64 GetTot_006AB940();
     char pad_u1[0x30]; float m34; float m38; char pad_0x3c[0x58 - 0x3c]; G998_Set_006AB940 m58;
     void Recalc_006AB940(int);
     void SetFundingPercentage_006AB940(float*, int, int);

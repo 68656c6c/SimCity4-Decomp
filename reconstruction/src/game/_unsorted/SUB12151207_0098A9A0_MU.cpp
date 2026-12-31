@@ -17,4 +17,3 @@ int __cdecl Hue2RGB98A9A0_0098A9A0(float n1, float n2, float hue)
 	return (int)(v * 255.0);
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -1,4 +1,3 @@
-//@@block 007140E0
 #include <math.h>
 #pragma intrinsic(sqrt)
 #include "cS3DVector3.h"
@@ -10,8 +9,14 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 #endif
-struct F9Pos_007140E0 { V4 V4 virtual void GetPos(cS3DVector3 *v); };
-struct F9VehX_007140E0 { V4 V4 virtual void GetPos(cS3DVector3 *v); };
+struct F9Pos_007140E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3 *v); };
+struct F9VehX_007140E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3 *v); };
 struct F9VM_007140E0 {
     V1
     virtual void AddRef();               // 1
@@ -20,7 +25,12 @@ struct F9VM_007140E0 {
     virtual F9VehX_007140E0 *Get();               // 48
 };
 struct F9A_007140E0 {
-    V16 V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
     virtual bool Is(int t);              // 22
     F9Pos_007140E0 pos;                           // 4
     F9VM_007140E0 *GetVM();

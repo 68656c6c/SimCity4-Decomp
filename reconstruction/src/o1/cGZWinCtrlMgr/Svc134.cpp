@@ -35,7 +35,7 @@ public:
 	virtual void Slot6();
 	virtual void Slot7();
 };
-class GZWinPart134 { public: void Fwd991890(); void Fwd9918A0(); virtual void V0(); char pad_0xad[0x4c]; };
+class GZWinPart134 { public: void Fwd991890(); void Fwd9918A0(); virtual void V0(); char unknown_0x04[0x4c]; };
 #pragma code_seg(".text$00991890")
 void GZWinPart134::Fwd991890() { ((GZWinBase134 *)((char *)this - 0x4c))->Slot6(); }
 #pragma code_seg(".text$009918A0")

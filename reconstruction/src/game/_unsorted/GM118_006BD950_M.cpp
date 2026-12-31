@@ -10,7 +10,7 @@ struct G118S_006BD950 {
 };
 void __cdecl F5d9730_118(G118S_006BD950 *s, unsigned id, void *p, int z);
 struct G118C_006BD950 {
-    char pad_0xad[0x1c];
+    char unknown_0x00[0x1c];
     int f1c, f20; int pad24; int f28; char f2c;
     char pad_0x2d[0x6c - 0x2d];
     int f6c; int f70;

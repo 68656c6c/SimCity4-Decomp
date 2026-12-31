@@ -100,4 +100,3 @@ bool cSC4NetworkTool_00633C10::FixEdgeConditions(tNetworkCellInfo_00633C10 *cell
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -108,7 +108,3 @@ bool cClip78_00923AE5::SetClipboardData(cClipData89_00923AE5 *d, bool notify)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00923AE5
-// cleaner: real std::map and a real critical-section member instead of a hand-made map, pair and byte buffer
-// submitted: noratheexplora; model Claude Opus 5.6

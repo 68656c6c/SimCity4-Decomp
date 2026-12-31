@@ -1,4 +1,3 @@
-//@@block 00575890
 struct G1350_V2_00575890 { float x, z; };
 struct G1350_V3_00575890 { float x, y, z; };
 struct G1350_Xf_00575890 {
@@ -17,7 +16,7 @@ struct G1350_Alt_00575890 {
 };
 struct P3_00575890 { float x, y, z; __forceinline P3_00575890() {} };
 struct P3b_00575890 { float x, y, z; __forceinline P3b_00575890(const G1350_V2_00575890 *v) : x(v->x), z(v->z) {} };
-struct G1350_Quake_00575890 { char pad_0xad[0x1c]; G1350_Alt_00575890* m1c; G1350_Mgr_00575890* m20; void CreateParticleEffect(unsigned, const G1350_V2_00575890*, bool, G1350_Fx_00575890**); };
+struct G1350_Quake_00575890 { char unknown_0x00[0x1c]; G1350_Alt_00575890* m1c; G1350_Mgr_00575890* m20; void CreateParticleEffect(unsigned, const G1350_V2_00575890*, bool, G1350_Fx_00575890**); };
 #pragma code_seg(".text$00575890")
 void G1350_Quake_00575890::CreateParticleEffect(unsigned id, const G1350_V2_00575890* pt, bool keep, G1350_Fx_00575890** out)
 {

@@ -1,4 +1,3 @@
-//@@block 0066A940
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();

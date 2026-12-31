@@ -44,10 +44,10 @@ struct cSC4AutomataManager_0050BE30 {
     unsigned char fa78;     // +0xa78
     char pad_0xa79[0xa80 - 0xa79];
     void *svc80;            // +0xa80 object, vtable slot 6 = Look(id)
-    char pad_0xada84[4];
+    char unknown_0xa84[4];
     AmMapNode_0050BE30 *mapHead;     // +0xa88 std::map<IMsg*,AmAuto_0050BE30*> header
     int mapCount;           // +0xa8c
-    char pad_0xada90[4];
+    char unknown_0xa90[4];
     AmNode_0050BE30 *listA94;        // +0xa94 std::list sentinel
 
     // methods (non-virtual unless noted)

@@ -1,10 +1,8 @@
-//@@block 00526650
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Occ18 { V4 V4 virtual void GetPos(cS3DVector3* p); };
+struct Occ18 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3* p); };
 extern float DAT_00b227e0;
 float __cdecl FUN_005d6f90(cS3DVector3* a, cS3DVector3* b);
 struct Filt18 { int pad[6]; float radius; cS3DVector3 center; bool Base(Occ18* o); bool F(Occ18* o); };

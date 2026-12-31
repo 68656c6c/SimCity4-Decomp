@@ -2,13 +2,11 @@
 #include "cISC4City.h"
 // 00515E60: cSC4AutomataGenerator_00515E60::DoAnimationTick(float, unsigned long, const tControllerTime &) (class tables).
 // The copy of the current time is the same class as the elapsed time (inferred: same two fields, same copy).
-//@@block 00515E60
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 class tControllerTime
@@ -72,4 +70,3 @@ void cSC4AutomataGenerator_00515E60::DoAnimationTick(int a, int b, const tContro
 	accumulated.Clear();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

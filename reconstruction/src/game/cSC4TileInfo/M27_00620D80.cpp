@@ -1,16 +1,14 @@
 typedef unsigned int uint; typedef unsigned char byte;
-typedef unsigned char undefined; typedef unsigned char undefined1;
-typedef unsigned int undefined4;
-void  FUN_00620d80(byte arg1, undefined1 *arg2, undefined1 *arg3);
+void  FUN_00620d80(byte arg1, unsigned char *arg2, unsigned char *arg3);
 void __fastcall FUN_00620da0(int arg1, int _edx, int arg2, int arg3, int *arg4, int *arg5);
-void __fastcall FUN_00620df0(byte *arg1, int _edx, int arg2, undefined4 *arg3, int *arg4, int *arg5);
+void __fastcall FUN_00620df0(byte *arg1, int _edx, int arg2, unsigned int *arg3, int *arg4, int *arg5);
 int * __fastcall FUN_00622750(int *arg1);
-int FUN_0090cf54(...);
-extern undefined DAT_00b0b3d8;
-extern undefined DAT_00b0b3f4;
+void *RZSTLAlloc(unsigned size);
+extern unsigned char DAT_00b0b3d8;
+extern unsigned char DAT_00b0b3f4;
 
 #pragma code_seg(".text$00620D80")
-void  FUN_00620d80(byte arg1, undefined1 *arg2, undefined1 *arg3)
+void  FUN_00620d80(byte arg1, unsigned char *arg2, unsigned char *arg3)
 {
   *arg2 = (&DAT_00b0b3d8)[arg1];
   *arg3 = (&DAT_00b0b3f4)[arg1];
@@ -29,7 +27,7 @@ void __fastcall FUN_00620da0(int arg1, int _edx, int arg2, int arg3, int *arg4, 
 }
 
 #pragma code_seg(".text$00620DF0")
-void __fastcall FUN_00620df0(byte *arg1, int _edx, int arg2, undefined4 *arg3, int *arg4, int *arg5)
+void __fastcall FUN_00620df0(byte *arg1, int _edx, int arg2, unsigned int *arg3, int *arg4, int *arg5)
 {
   byte b1;
   
@@ -37,16 +35,16 @@ void __fastcall FUN_00620df0(byte *arg1, int _edx, int arg2, undefined4 *arg3, i
   *arg5 = 0;
   b1 = *arg1 & 7;
   if (b1 == 2) {
-    *(undefined4 *)(arg2 + *arg4 * 4) = 0;
+    *(unsigned int *)(arg2 + *arg4 * 4) = 0;
     *arg4 = *arg4 + 1;
   }
   else if ((b1 == 1) || (b1 == 3)) {
     *arg3 = 0;
     *arg5 = *arg5 + 1;
   }
-  b1 = (byte)((uint)*(undefined4 *)arg1 >> 8) & 7;
+  b1 = (byte)((uint)*(unsigned int *)arg1 >> 8) & 7;
   if (b1 == 2) {
-    *(undefined4 *)(arg2 + *arg4 * 4) = 1;
+    *(unsigned int *)(arg2 + *arg4 * 4) = 1;
     *arg4 = *arg4 + 1;
   }
   else if ((b1 == 1) || (b1 == 3)) {
@@ -55,7 +53,7 @@ void __fastcall FUN_00620df0(byte *arg1, int _edx, int arg2, undefined4 *arg3, i
   }
   b1 = arg1[2] & 7;
   if (b1 == 2) {
-    *(undefined4 *)(arg2 + *arg4 * 4) = 2;
+    *(unsigned int *)(arg2 + *arg4 * 4) = 2;
     *arg4 = *arg4 + 1;
   }
   else if ((b1 == 1) || (b1 == 3)) {
@@ -64,7 +62,7 @@ void __fastcall FUN_00620df0(byte *arg1, int _edx, int arg2, undefined4 *arg3, i
   }
   b1 = arg1[3] & 7;
   if (b1 == 2) {
-    *(undefined4 *)(arg2 + *arg4 * 4) = 3;
+    *(unsigned int *)(arg2 + *arg4 * 4) = 3;
     *arg4 = *arg4 + 1;
     return;
   }
@@ -78,14 +76,14 @@ void __fastcall FUN_00620df0(byte *arg1, int _edx, int arg2, undefined4 *arg3, i
 #pragma code_seg(".text$00622750")
 int * __fastcall FUN_00622750(int *arg1)
 {
-  undefined1 *pu1;
+  unsigned char *pu1;
   
   *arg1 = 0;
-  pu1 = (undefined1 *)FUN_0090cf54(0x34);
+  pu1 = (unsigned char *)RZSTLAlloc(0x34);
   *arg1 = (int)pu1;
   arg1[1] = 0;
   *pu1 = 0;
-  *(undefined4 *)(*arg1 + 4) = 0;
+  *(unsigned int *)(*arg1 + 4) = 0;
   *(int *)(*arg1 + 8) = *arg1;
   *(int *)(*arg1 + 0xc) = *arg1;
   return arg1;

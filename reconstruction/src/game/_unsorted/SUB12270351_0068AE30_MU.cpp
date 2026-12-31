@@ -76,4 +76,3 @@ bool cSCByteTypeEntryView_0068AE30::Init()
 	return InitBase_0068AE30();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

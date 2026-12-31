@@ -43,4 +43,3 @@ void lib_A3D140_00A3D140(HCode_00A3D140 *tab, int diff)
 		putbits_00A3D140(diff >= 0 ? diff : diff + (1 << size) - 1, size);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

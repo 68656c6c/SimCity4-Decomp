@@ -21,4 +21,3 @@ struct cSC4NameEntry { int id; int flags; };
 typedef std::map<cRZString, cSC4NameEntry, cRZStringLessNoCase> NameMap;
 template cSC4NameEntry& NameMap::operator[](const cRZString&);
 // @place 006019F0 ??A?$map@VcRZString@@UcSC4NameEntry@@UcRZStringLessNoCase@@V?$allocator@U?$pair@$$CBVcRZString@@UcSC4NameEntry@@@_STL@@@_STL@@@_STL@@QAEAAUcSC4NameEntry@@ABVcRZString@@@Z
-// submitted: noratheexplora; model Claude Opus 5.6

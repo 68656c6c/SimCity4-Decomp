@@ -1,4 +1,3 @@
-//@@block 005DADE0
 #include <vector>
 struct Fill_5DA_005DADE0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); };
 struct Strm_5DA_005DADE0 : Fill_5DA_005DADE0 {

@@ -1,16 +1,25 @@
-//@@block 007ACC90
 typedef unsigned unsigned uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct U { V1 virtual void AddRef(); virtual void Release(); virtual void Init(); };
-struct Dir { V1 V1 V1 virtual char Get(uint, uint, void*); };
+struct U { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void Init(); };
+struct Dir { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Get(uint, uint, void*); };
 struct Rc { int l, t, r, b; };
-struct O3 { V4 V4 V4 V4 V4 V4 virtual void s24(Rc*); };
-struct O2 { V4 V4 V1 V1 V1 virtual O3* s11(int); };
+struct O3 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void s24(Rc*); };
+struct O2 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual O3* s11(int); };
 struct O1 { V16 V16 V1 V1 virtual O2* s34(); };
 struct Qi { virtual void QI(uint, void*); };
 struct Terr : U { U* FUN_007aace0(int, int); };
@@ -23,12 +32,12 @@ struct Cc : U {
   void FUN_007cdb20(Vc*, Cam*);
   void FUN_007cd6e0(float);
 };
-struct Xo { V1 V1 virtual void Release(); virtual int s3(); };
+struct Xo { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual int s3(); };
 struct Rd { V1 virtual void AddRef(); virtual void Release(); virtual void Init(); V1 virtual void s5(int); virtual void s6(Xo*); virtual void s7(int); virtual int s8(); virtual int s9(); V1 V1 virtual void s12(int, int); V1 V1 virtual void s15(Cam*); V1 virtual void s17(Cc*); V4 V4 V4 V1 V1 virtual void s32(U*, int, int); V16 V4 V1 V1 virtual void s55(int);
   Rd* FUN_007c9b10(); };
 struct Vw : U { Vw* FUN_007ac7d0(); };
-struct Msg { V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void s5(uint); Msg* FUN_009134d6(); };
-struct Sink { V4 virtual void s4(Msg*, int); };
+struct Msg { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void s5(uint); Msg* FUN_009134d6(); };
+struct Sink { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void s4(Msg*, int); };
 extern O1* DAT_00b43c94;
 extern Qi* DAT_00b43c9c;
 extern U* DAT_00b43cf8;
@@ -37,7 +46,6 @@ extern Rd* DAT_00b43dd0;
 extern U* DAT_00b43d1c;
 extern Sink* DAT_00b43ccc;
 Dir* __cdecl FUN_0090ddf1();
-void* __cdecl FUN_005e55e0(uint);
 void* __cdecl FUN_009133da(uint);
 __forceinline const int& mn(const int& a, const int& b) { return b < a ? b : a; }
 __forceinline const int& mx(const int& a, const int& b) { return a < b ? b : a; }
@@ -65,7 +73,7 @@ void Scr::Init()
         int mh = mn(rc.b - rc.t + 1, 32) * 64 / 4;
         {
             U* n;
-            void* m = FUN_005e55e0(0x28);
+            void* m = operator new(0x28);
             if (m)
             {
                 n = ((Terr*)m)->FUN_007aace0(mw, mh);
@@ -98,7 +106,7 @@ void Scr::Init()
             if (!d->Get(0xe9c6262a, 0xe9c6262a, pc))
             {
                 Cam* n;
-                void* m = FUN_005e55e0(0x1a8);
+                void* m = operator new(0x1a8);
                 if (m)
                 {
                     n = ((Cam*)m)->FUN_007ff930();
@@ -131,7 +139,7 @@ void Scr::Init()
             if (!d->Get(0xc9c628ec, 0xc9c628ec, pk))
             {
                 Cc* n;
-                void* m = FUN_005e55e0(0x160);
+                void* m = operator new(0x160);
                 if (m)
                 {
                     n = ((Cc*)m)->FUN_007cc990();
@@ -167,11 +175,10 @@ void Scr::Init()
         (*pk)->FUN_007cdb20(&vc, *pc);
         {
             x = 0;
-            void* a_3 = &x;
-            DAT_00b43c9c->QI(0xc47b747c, a_3);
+            DAT_00b43c9c->QI(0xc47b747c, &x);
             {
                 Rd* n = 0;
-                void* m = FUN_005e55e0(0x2e8);
+                void* m = operator new(0x2e8);
                 if (m)
                 {
                     n = ((Rd*)m)->FUN_007c9b10();
@@ -209,7 +216,7 @@ void Scr::Init()
             m168->Init();
             {
                 Vw* n;
-                void* m = FUN_005e55e0(0x14);
+                void* m = operator new(0x14);
                 if (m)
                 {
                     n = ((Vw*)m)->FUN_007ac7d0();

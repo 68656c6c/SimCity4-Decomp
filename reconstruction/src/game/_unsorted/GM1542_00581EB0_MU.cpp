@@ -1,4 +1,3 @@
-//@@block 00581EB0
 struct IS_581EB0_00581EB0 {
     virtual void s0_581EB0_00581EB0(); virtual void s1_581EB0_00581EB0(); virtual void s2_581EB0_00581EB0(); virtual void s3_581EB0_00581EB0(); virtual void s4_581EB0_00581EB0();
     virtual bool GetUint8(unsigned char &v);

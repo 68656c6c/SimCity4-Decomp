@@ -1,4 +1,3 @@
-//@@block 0053EAA0
 #include <hash_set>
 union K53_0053EAA0 { unsigned long v; struct { unsigned lo : 16; unsigned mid : 8; unsigned hi : 8; } b; };
 struct cSC4PathInfo_0053EAA0 {

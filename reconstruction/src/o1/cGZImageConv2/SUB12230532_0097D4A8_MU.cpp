@@ -211,5 +211,3 @@ bool cGZImageConv2_0097D4A8_0097D4A8::SaveType2(cIGZPersistDBSerialRecord *rec)
 	return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: ploppable-llama; model claude-opus-5-5

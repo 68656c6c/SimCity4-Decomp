@@ -1,13 +1,13 @@
 #include <list>
-//@@block 006CFF30
-#define V1_006CFF30_006CFF30(a) virtual void a();
-#define V4_006CFF30_006CFF30(a) V1_006CFF30_006CFF30(a##0) V1_006CFF30_006CFF30(a##1) V1_006CFF30_006CFF30(a##2) V1_006CFF30_006CFF30(a##3)
-struct Sa_0760_006CFF30_006CFF30 { V4_006CFF30_006CFF30(s) V1_006CFF30_006CFF30(s4) virtual int Create(unsigned c, unsigned i, void *out); };
-struct Sb_0760_006CFF30_006CFF30 { V1_006CFF30_006CFF30(a0) V1_006CFF30_006CFF30(a1) V1_006CFF30_006CFF30(a2) virtual void *Alloc(int n); };
+struct Sa_0760_006CFF30_006CFF30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int Create(unsigned c, unsigned i, void *out); };
+struct Sb_0760_006CFF30_006CFF30 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *Alloc(int n); };
 struct Hold_0760_006CFF30_006CFF30 { Sb_0760_006CFF30_006CFF30 *p; ~Hold_0760_006CFF30_006CFF30(); };
 Sa_0760_006CFF30_006CFF30 *__cdecl GetSrv_0760_006CFF30_006CFF30();
 extern Sb_0760_006CFF30_006CFF30 *g_alloc_0760_006CFF30_006CFF30;
-struct U_0760_006CFF30_006CFF30 { V1_006CFF30_006CFF30(u0) virtual void AddRef(); virtual void Release(); V1_006CFF30_006CFF30(ua0) V1_006CFF30_006CFF30(ua1) virtual int Id(); };
+struct U_0760_006CFF30_006CFF30 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual int Id(); };
 struct AR_0760_006CFF30_006CFF30 { U_0760_006CFF30_006CFF30 *p; AR_0760_006CFF30_006CFF30(U_0760_006CFF30_006CFF30 *q) : p(q) { p->AddRef(); } AR_0760_006CFF30_006CFF30(const AR_0760_006CFF30_006CFF30 &o) : p(o.p) { p->AddRef(); } ~AR_0760_006CFF30_006CFF30() { p->Release(); } };
 template <class T> struct A_0760_006CFF30_006CFF30 {
     typedef T value_type; typedef T *pointer; typedef const T *const_pointer; typedef T &reference; typedef const T &const_reference;
@@ -36,7 +36,7 @@ template <class T, class U> inline bool operator!=(const A_0760_006CFF30_006CFF3
 typedef std::list<AR_0760_006CFF30_006CFF30, A_0760_006CFF30_006CFF30<AR_0760_006CFF30_006CFF30> > L_0760_006CFF30_006CFF30;
 struct Nd_0760_006CFF30_006CFF30 { Nd_0760_006CFF30_006CFF30 *next, *prev; U_0760_006CFF30_006CFF30 *val; };
 struct T_0760_006CFF30_006CFF30 {
-    char pad_0xad[0x1c];
+    char unknown_0x00[0x1c];
     Nd_0760_006CFF30_006CFF30 *list;
     void Collect(int id, L_0760_006CFF30_006CFF30 *out);
 };
@@ -52,8 +52,3 @@ void T_0760_006CFF30_006CFF30::Collect(int id, L_0760_006CFF30_006CFF30 *out)
     }
 }
 #pragma code_seg()
-
-
-
-
-// submitted: c1-a; model opus

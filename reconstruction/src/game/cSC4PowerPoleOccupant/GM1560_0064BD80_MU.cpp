@@ -1,4 +1,3 @@
-//@@block 0064BD80
 #include <hash_map>
 struct G223_V_0064BD80_0064BD80_0064BD80 { void D(); };
 typedef std::hash_map<unsigned long, G223_V_0064BD80_0064BD80_0064BD80 *> G223_Map_0064BD80_0064BD80_0064BD80;

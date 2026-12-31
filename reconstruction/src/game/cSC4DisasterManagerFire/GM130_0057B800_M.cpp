@@ -16,12 +16,11 @@ struct G130C_0057B800 {
     G130L_0057B800 lst;
     void *Get_0057B800();
 };
-void *__cdecl G130New_005E55E0(unsigned n);
 #pragma code_seg(".text$0057B800")
 void *G130C_0057B800::Get_0057B800()
 {
     if (head->next == head) {
-        G130I_0057B800 *p = (G130I_0057B800 *)G130New_005E55E0(0x100);
+        G130I_0057B800 *p = (G130I_0057B800 *)operator new(0x100);
         if (p) p = p->Ctor_0057AD90(); else p = 0;
         p->sub.V3();
         p->V1();

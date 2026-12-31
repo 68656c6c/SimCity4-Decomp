@@ -1,4 +1,3 @@
-//@@block 0040EBC0
 struct FwdTag_0040EBC0 {};
 void __cdecl ThrowLen_0040EBC0(const char* s);
 void* __cdecl New_0040EBC0(unsigned n);

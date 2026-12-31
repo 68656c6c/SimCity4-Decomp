@@ -1,4 +1,3 @@
-//@@block 00661010
 struct NT66_00661010 {
     virtual void a0_00661010(); virtual void a1_00661010(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5();
     char InsertIsolatedHighwayIntersection(int a, int b, int c, int d);

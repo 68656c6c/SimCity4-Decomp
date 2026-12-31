@@ -1,22 +1,33 @@
 #include "cS3DVector3.h"
-#define QP_(a,b) a##b
-#define QP(a,b) QP_(a,b)
-#define Q1 virtual void QP(qslot,__COUNTER__)();
-#define Q2 Q1 Q1
-#define Q4 Q2 Q2
-#define Q8 Q4 Q4
-#define Q16 Q8 Q8
-#define Q32 Q16 Q16
 extern float g_f_00b21974_004E8990;
-struct PH842_004E8990 { Q4 Q2 virtual void *Props(); };
+struct PH842_004E8990 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void *Props(); };
 struct Obj842_004E8990 { virtual bool QI(unsigned id, void *out); virtual void AddRef(); virtual void Release();
-    Q2 virtual PH842_004E8990 *Holder(); Q1 virtual void GetPos(cS3DVector3 *p); };
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual PH842_004E8990 *Holder(); virtual void vfn_0x18(); virtual void GetPos(cS3DVector3 *p); };
 struct Data842_004E8990 { virtual bool QI(unsigned id, void *out); virtual void AddRef(); virtual void Release(); };
-struct Msg842_004E8990 { Q4 virtual unsigned Type(); Q16 Q8 Q2 Q1 virtual Data842_004E8990 *Data(); };
-struct Sink842_004E8990 { Q8 Q2 Q1 virtual void Post(unsigned id, float a, Obj842_004E8990 *b, int c, int d); };
-struct Sink842b_004E8990 { Q8 Q2 Q1 virtual void Post(unsigned id, Obj842_004E8990 *a, int b, int c, int d); };
+struct Msg842_004E8990 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned Type();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual Data842_004E8990 *Data(); };
+struct Sink842_004E8990 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Post(unsigned id, float a, Obj842_004E8990 *b, int c, int d); };
+struct Sink842b_004E8990 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Post(unsigned id, Obj842_004E8990 *a, int b, int c, int d); };
 char __cdecl FUN_005fd480_004E8990(void *, unsigned, float *);
-struct cSC4AudioAmbienceManager_004E8990 { char pad_0xad[0x20]; Sink842_004E8990 *m20; char _HandleRailwayCrossingMessage(Msg842_004E8990 *msg); };
+struct cSC4AudioAmbienceManager_004E8990 { char unknown_0x00[0x20]; Sink842_004E8990 *m20; char _HandleRailwayCrossingMessage(Msg842_004E8990 *msg); };
 #pragma code_seg(".text$004E8990")
 char cSC4AudioAmbienceManager_004E8990::_HandleRailwayCrossingMessage(Msg842_004E8990 *msg)
 {

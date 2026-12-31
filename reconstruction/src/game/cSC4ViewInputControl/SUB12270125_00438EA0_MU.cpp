@@ -178,7 +178,7 @@ public:
 class cIGZWinOwner_00438EA0                                   // window implementation with an embedded cIGZWin
 {
 public:
-	SLOT_00438EA0(0) SLOT_00438EA0(4) SLOT_00438EA0(8)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cIGZWin *AsWin();                        // +0x0c
 };
 extern cIGZWin *gMainWindow_00438EA0;                      // 0xB43DC8
@@ -193,18 +193,18 @@ public:
 	virtual uint32_t Release();
 	virtual cIGZWin *AsWin();                                                   // +0x0c
 	virtual void SetIcon(void *image, int width, int height);                   // +0x10
-	SLOT_00438EA0(14)
+	virtual void vfn_0x14();
 	virtual void SetTitle(const cIGZString &title);                             // +0x18
-	SLOT_00438EA0(1c)
+	virtual void vfn_0x1c();
 	virtual void SetText(const cIGZString &text);                               // +0x20
-	SLOT_00438EA0(24)
+	virtual void vfn_0x24();
 	virtual void vfn_0x28(uint32_t id);
 	virtual void vfn_0x2c(uint32_t id);
 	virtual void vfn_0x30(int value);
-	SLOT_00438EA0(34)
+	virtual void vfn_0x34();
 	virtual void SetGauge_00438EA0(void *image, int count, float fraction);              // +0x38
 	virtual void PointAt(const cRZPoint &point);                                // +0x3c
-	SLOT_00438EA0(40)
+	virtual void vfn_0x40();
 	virtual void SetPointerArea(const cRZRect &area);                           // +0x44
 	char pad_0x04[0x1b0];
 };
@@ -212,24 +212,27 @@ public:
 class cISC4PickedOccupant_00438EA0 : public cIGZUnknown
 {
 public:
-	SLOT_00438EA0(c) SLOT_00438EA0(10) SLOT_00438EA0(14) SLOT_00438EA0(18)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual uint32_t GetType();                      // +0x1c
 	virtual void GetPosition(cS3DVector3 &position); // +0x20
 };
 class cISCPropertyHolder_00438EA0
 {
 public:
-	SLOT4_00438EA0(0) SLOT4_00438EA0(1) SLOT_00438EA0(20)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20();
 	virtual cIGZUnknown *GetProperty(uint32_t id);   // +0x24
 };
 class cOccupant_00438EA0 : public cIGZUnknown
 {
 public:
-	SLOT_00438EA0(c) SLOT_00438EA0(10) SLOT_00438EA0(14)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cISCPropertyHolder_00438EA0 *AsPropertyHolder();  // +0x18
-	SLOT_00438EA0(1c)
+	virtual void vfn_0x1c();
 	virtual void GetPosition(cS3DVector3 &position); // +0x20
-	SLOT_00438EA0(24) SLOT_00438EA0(28) SLOT_00438EA0(2c) SLOT4_00438EA0(3)
+	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual int GetHighlight();                      // +0x40
 	virtual void SetHighlight(int highlight, int arg2);   // +0x44
 };
@@ -242,11 +245,13 @@ class cISC4BuildingOccupant_00438EA0 : public cIGZUnknown     // iid 0x87DDA3A9
 {
 public:
 	virtual cOccupant_00438EA0 *AsOccupant();                 // +0x0c
-	SLOT4_00438EA0(1) SLOT_00438EA0(20)
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20();
 	virtual const cCondition_00438EA0 &vfn_0x24();
-	SLOT_00438EA0(28)
+	virtual void vfn_0x28();
 	virtual const int &vfn_0x2c();
-	SLOT4_00438EA0(3) SLOT_00438EA0(40) SLOT_00438EA0(44) SLOT_00438EA0(48)
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void GetName(cIGZString &name);          // +0x4c
 };
 class cISC4Lot : public cIGZUnknown
@@ -292,15 +297,22 @@ inline cImageHolder_00438EA0::cImageHolder_00438EA0(const cGZPersistResourceKey 
 class cIGZMouseFilter_00438EA0
 {
 public:
-	SLOT4_00438EA0(0) SLOT4_00438EA0(1) SLOT_00438EA0(20)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20();
 	virtual int vfn_0x24(cISC4BuildingOccupant_00438EA0 *building);
 };
 class cInfoSource_00438EA0
 {
 public:
-	SLOT4_00438EA0(0) SLOT4_00438EA0(1) SLOT4_00438EA0(2) SLOT4_00438EA0(3) SLOT_00438EA0(40) SLOT_00438EA0(44) SLOT_00438EA0(48)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual int GetKind();                                                     // +0x4c
-	SLOT4_00438EA0(5) SLOT_00438EA0(60) SLOT_00438EA0(64) SLOT_00438EA0(68)
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void GetText(cISC4BuildingOccupant_00438EA0 *building, cIGZString &text);   // +0x6c
 };
 class cQueryTarget_00438EA0
@@ -463,5 +475,3 @@ bool cSC4ViewInputControl_00438EA0::OnMouseMove(int x, int y, uint32_t modifiers
 	return true;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

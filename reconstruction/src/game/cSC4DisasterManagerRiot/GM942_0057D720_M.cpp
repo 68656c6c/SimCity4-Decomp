@@ -1,4 +1,3 @@
-//@@block 0057D720
 struct G230D_Sub { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void SetMode(int m); };
 struct G230D_Obj {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release();
@@ -6,13 +5,13 @@ struct G230D_Obj {
     virtual G230D_Sub* GetSub();
 };
 struct G230D_Node { int color; G230D_Node* parent; G230D_Node* left; G230D_Node* right; G230D_Obj* val; };
-void __cdecl FreeNode_0090CF63(void* p);
+void RZSTLFree(void *block);
 struct G230D_Tree {
     G230D_Node* header; unsigned count;
     void Erase_004AFAD0(G230D_Node* x);
 };
 struct G230D_Mgr {
-    char pad_0xad[0x24];
+    char unknown_0x00[0x24];
     G230D_Tree tree;
     void Clear_0057D720();
 };
@@ -46,7 +45,7 @@ void G230D_Mgr::Clear_0057D720()
         while (p != 0) {
             t->Erase_004AFAD0(p->right);
             G230D_Node* l = p->left;
-            FreeNode_0090CF63(p);
+            RZSTLFree(p);
             p = l;
         }
         t->header->left = t->header;

@@ -81,5 +81,3 @@ void cSC4TrafficAutomaton_00551480::FUN_00551480(uint32_t cell, int depth)
     }
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

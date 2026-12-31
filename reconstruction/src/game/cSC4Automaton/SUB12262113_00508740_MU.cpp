@@ -299,4 +299,3 @@ bool cSC4Automaton_00508740::DoAnimationTick(int time, float elapsed)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

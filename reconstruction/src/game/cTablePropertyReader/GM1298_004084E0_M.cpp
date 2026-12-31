@@ -60,7 +60,8 @@ cTablePropertyReader::cTablePropertyReader(cIGZPropTable_84E0 *state, const char
 class cSC4AdvisorSystem
 {
 public:
-    V4 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual cISC4Advisor *GetAdvisor(int id);   // 0x1c
     bool UpdateAdvisors();
     void CreateAdvisor(int row);                // 0x004199B0
@@ -108,7 +109,9 @@ bool cSC4AdvisorSystem::UpdateAdvisors()
 
 struct cIGZApp_004217C0
 {
-    V8 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
     virtual cIGZPropTable_84E0 *vfn_0x28();   // +0x28
 };
 extern cIGZApp_004217C0 *DAT_00b207c0;
@@ -144,6 +147,3 @@ bool cAdvice_004217C0::Read(uint32_t id)
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cTablePropertyReader/GM1298_004084E0_M.cpp
-// merge-vas: 004217C0

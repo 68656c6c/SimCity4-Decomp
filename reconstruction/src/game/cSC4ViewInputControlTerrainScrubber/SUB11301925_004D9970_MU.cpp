@@ -1,4 +1,3 @@
-//@@block 004D9970
 struct G171_K_004D9970_004D9970 { virtual void a0_004D9970(); virtual void a1_004D9970(); virtual void a2(); virtual void a3_004D9970(); virtual void a4_004D9970(); virtual void a5_004D9970(); virtual void a6_004D9970(); virtual void a7_004D9970(); virtual void a8(); virtual void a9_004D9970(); virtual void V28(unsigned char a); };
 struct G171_E_004D9970_004D9970 { virtual void a0_004D9970(); virtual void a1_004D9970(); virtual void a2(); virtual void a3_004D9970(); virtual void a4_004D9970(); virtual bool V14(); };
 struct G171_I_004D9970_004D9970 { virtual void a0_004D9970(); virtual void a1_004D9970(); virtual void a2(); virtual void a3_004D9970(); virtual void a4_004D9970(); virtual void a5_004D9970(); virtual void a6_004D9970(); virtual void a7_004D9970(); virtual void a8(); virtual void a9_004D9970(); virtual void a10_004D9970(); virtual void a11_004D9970(); virtual void a12_004D9970(); virtual void a13_004D9970(); virtual void a14_004D9970(); virtual void a15_004D9970(); virtual void a16_004D9970(); virtual void a17_004D9970(); virtual void a18_004D9970(); virtual void a19_004D9970(); virtual void a20_004D9970(); virtual void a21_004D9970(); virtual void a22_004D9970(); virtual void a23_004D9970(); virtual void a24_004D9970(); virtual void a25_004D9970(); virtual void a26_004D9970(); virtual void a27_004D9970(); virtual void a28_004D9970(); virtual void a29_004D9970(); virtual void a30_004D9970(); virtual void a31_004D9970(); virtual void a32_004D9970(); virtual void a33_004D9970(); virtual void a34_004D9970(); virtual void a35_004D9970(); virtual void a36_004D9970(); virtual void a37_004D9970(); virtual void a38_004D9970(); virtual void a39_004D9970(); virtual void a40_004D9970(); virtual void a41_004D9970(); virtual void a42_004D9970(); virtual void a43_004D9970(); virtual void Vb0(int a); };
@@ -9,7 +8,7 @@ struct G171_T_004D9970_004D9970 {
   char pad_u1[0x1c]; G171_I_004D9970_004D9970 *i1c; char pad_0x20[0x24 - 0x20]; unsigned char b24; char pad_u2[3];
   char dat28[4]; int i2c; char pad_0x30[0x5c - 0x30]; G171_H_004D9970_004D9970 *h5c; G171_K_004D9970_004D9970 *k60;
   char b64_004D9970; char b65_004D9970; char pad_0x66[0x94 - 0x66]; int i94; char pad_0x98[0xac - 0x98]; char bac;
-  char pad_0xad[0xe8 - 0xad]; G171_E_004D9970_004D9970 *e8; char pad_u3[4]; struct P4_004D9970 { int x; } dat_f0;
+  char unknown_0xad[0xe8 - 0xad]; G171_E_004D9970_004D9970 *e8; char pad_u3[4]; struct P4_004D9970 { int x; } dat_f0;
   void Proc_004D9970(int z);
   void Echo_004D9970(int z);
   void EchoPos_004D9970(const P4_004D9970 &p, bool v);
@@ -36,8 +35,3 @@ bool G171_T_004D9970_004D9970::OnMouseUpL(int a, int b, int c)
   return true;
 }
 #pragma code_seg()
-
-
-
-
-// submitted: wave3-d; model claude-opus-5-5

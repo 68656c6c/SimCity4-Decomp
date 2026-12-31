@@ -128,4 +128,3 @@ bool cGZFontFile_0089801E::GetFamilyName(cRZString &out, int style)
 	return !out.empty();
 }
 #pragma code_seg()
-// submitted: noratheexplora

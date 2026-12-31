@@ -1,4 +1,3 @@
-//@@block 00602AA0
 #include <string>
 extern char PTR_FUN_00a856cc, PTR_FUN_00a80810;
 struct RS_00602AA0 {

@@ -1,4 +1,3 @@
-//@@block 0064AD90
 #include <math.h>
 #pragma intrinsic(sin, cos)
 #include "cRZAutoRefCount.h"
@@ -172,4 +171,3 @@ bool cSC4PowerPoleOccupant_0064AD90::LoadModel()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,18 +1,15 @@
-//@@block 006EB6A0
 #include <vector>
 #include <list>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
 struct OStream_006EB6A0 {
-    V1 V1 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
     virtual bool WriteUint8(unsigned char v);
     virtual bool WriteUint16(unsigned short v);
     virtual bool WriteSint16(short v);
     virtual bool WriteUint32(unsigned v);
     virtual bool WriteSint32(int v);
     virtual bool WriteVoid2(unsigned a, unsigned b);
-    V1
+    virtual void vfn_0x2c();
     virtual bool WriteFloat32(unsigned v);
 };
 struct Ser_6EB6A0_006EB6A0;
@@ -99,4 +96,3 @@ bool Ser_6EB6A0_006EB6A0::Write(OStream_006EB6A0 *s)
     return true;
 }
 #pragma code_seg()
-// submitted: wave24-a; model claude-opus-5-5

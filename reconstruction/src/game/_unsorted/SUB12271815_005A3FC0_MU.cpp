@@ -10,6 +10,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZOStream.h"
+#include "cISC4ComponentDescription.h"
 
 inline cIGZOStream &operator<<(cIGZOStream &stream, uint8_t value) { stream.SetUint8(value); return stream; }
 inline cIGZOStream &operator<<(cIGZOStream &stream, uint16_t value) { stream.SetUint16(value); return stream; }
@@ -86,17 +87,6 @@ cIGZOStream &operator<<(cIGZOStream &stream, const cSC4CameraParams_005A3FC0 &pa
 struct cSC4MessageTriggerDescription_005A3FC0 { unsigned char data[0x10]; };
 cIGZOStream &operator<<(cIGZOStream &stream, const cSC4MessageTriggerDescription_005A3FC0 &description);  // 0x005AB390
 
-class cISC4ComponentDescription_005A3FC0
-{
-public:
-	virtual uint32_t GetVersion();
-	virtual void *Clone();
-	virtual void Read(class cIGZIStream_005A3FC0 &stream);               // +0x08
-	virtual void Write(cIGZOStream &stream);                    // +0x0c
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
-
 struct tIDPair_005A3FC0 { uint32_t first, second; };
 struct tEffectBinding_005A3FC0                                           // 0x14 bytes
 {
@@ -111,7 +101,7 @@ template <class T> struct tDescriptionTable_005A3FC0                     // 0x20
 	cGameVector_005A3FC0<T> descriptions;                                // +0x14
 };
 
-inline void WriteComponents_005A3FC0(cIGZOStream &stream, const cGameVector_005A3FC0<cRZAutoRefCount<cISC4ComponentDescription_005A3FC0> > &descriptions)
+inline void WriteComponents_005A3FC0(cIGZOStream &stream, const cGameVector_005A3FC0<cRZAutoRefCount<cISC4ComponentDescription> > &descriptions)
 {
 	stream << uint32_t(descriptions.size());
 	for (uint32_t i = 0; i < descriptions.size(); ++i)
@@ -119,7 +109,7 @@ inline void WriteComponents_005A3FC0(cIGZOStream &stream, const cGameVector_005A
 }
 
 class cISC4EffectsCollection_005A3FC0;
-class cIGZIStream_005A3FC0;
+class cIGZIStream;
 // Base at +0x04 of the resource: its constructor 0x005A4CC0 calls 0x0058C580 there, AddToCollection (0x005A3BC0) passes this + 4.
 class cSC4EffectsCollection_005A3FC0
 {
@@ -133,7 +123,7 @@ protected:
 	tDescriptionTable_005A3FC0<cSC4DecalDescription_005A3FC0> mDecals;                                            // +0x68
 	tDescriptionTable_005A3FC0<cSC4ShakeDescription_005A3FC0> mShakes;                                            // +0x88
 	tDescriptionTable_005A3FC0<cSC4LightDescription_005A3FC0> mLights;                                            // +0xa8
-	std::vector<tDescriptionTable_005A3FC0<cRZAutoRefCount<cISC4ComponentDescription_005A3FC0> > > mComponents;   // +0xc8
+	std::vector<tDescriptionTable_005A3FC0<cRZAutoRefCount<cISC4ComponentDescription> > > mComponents;   // +0xc8
 	uint8_t mHasCameraParams;                                                                   // +0xd4
 	cSC4CameraParams_005A3FC0 mCameraParams;                                                             // +0xd8
 	cGameVector_005A3FC0<tEffectBinding_005A3FC0> mEffectBindings;                                                // +0xf4
@@ -147,7 +137,7 @@ public:
 	virtual const char *Name() const;
 	virtual bool AddToCollection(cISC4EffectsCollection_005A3FC0 *collection);
 	virtual bool Write(cIGZOStream &stream);                    // +0x18
-	virtual bool Read(cIGZIStream_005A3FC0 &stream);                     // +0x1c, 0x005A51E0
+	virtual bool Read(cIGZIStream &stream);                     // +0x1c, 0x005A51E0
 };
 
 class cSC4EffectsResource_005A3FC0 : public cISC4EffectsResource_005A3FC0, public cSC4EffectsCollection_005A3FC0
@@ -227,4 +217,3 @@ bool cSC4EffectsResource_005A3FC0::Write(cIGZOStream &stream)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -51,23 +51,28 @@ bool RemoveOccupantCallback_00594120(cISC4Occupant_00594120 *occupant, void *con
 class cIGZMessage2 : public cIGZUnknown
 {
 public:
-	SLOT_00594120(0x0c)
+	virtual void vfn_0x0c();
 	virtual uint32_t GetType();                       // +0x10
-	SLOT_00594120(0x14) SLOT_00594120(0x18) SLOT_00594120(0x1c) SLOT_00594120(0x20)
+	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual uint32_t GetData1();                      // +0x24
 	virtual void *GetVoid1();                         // +0x28
-	SLOT_00594120(0x2c) SLOT_00594120(0x30) SLOT_00594120(0x34)
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual uint32_t GetData2();                      // +0x38
 	virtual void *GetVoid2();                         // +0x3c
 };
 class cSLString_00594120 { public: virtual ~cSLString_00594120(); std::string text; };
-class cRZCallbackTimer_00594120 { public: SLOT4_00594120(0x0) SLOT_00594120(0x10) virtual void StartPeriodic(uint32_t milliseconds, cIGZUnknown *target); };   // +0x14
+class cRZCallbackTimer_00594120 { public:
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void StartPeriodic(uint32_t milliseconds, cIGZUnknown *target); };   // +0x14
 class cEffectSelector_00594120                                 // the name is a guess
 {
 public:
-	SLOT4_00594120(0x0) SLOT_00594120(0x10)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual bool IsActive();                          // +0x14
-	SLOT_00594120(0x18) SLOT_00594120(0x1c) SLOT_00594120(0x20) SLOT_00594120(0x24) SLOT_00594120(0x28)
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28();
 	virtual void Pick(int flags, const cS3DVector3 *ray, int count);   // +0x2c
 };
 struct cViewState_00594120 { int zoom, rotation; };            // sent before and after the view changes, the type name is a guess
@@ -212,4 +217,3 @@ bool cSC4EffectsManager_00594120::DoMessage(cIGZMessage2 *message)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

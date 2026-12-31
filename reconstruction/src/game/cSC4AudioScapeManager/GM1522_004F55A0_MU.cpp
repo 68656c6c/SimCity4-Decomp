@@ -1,4 +1,3 @@
-//@@block 004F55A0
 #include "cS3DVector3.h"
 
 extern float G_b0989c_004F55A0;

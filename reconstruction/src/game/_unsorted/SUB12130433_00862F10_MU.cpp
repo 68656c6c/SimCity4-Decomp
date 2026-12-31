@@ -28,4 +28,3 @@ void FUN_00862F10_00862F10(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBuffe
     SC4_EMMS();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

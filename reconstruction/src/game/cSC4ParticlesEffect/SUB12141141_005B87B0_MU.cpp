@@ -1,10 +1,3 @@
-//@@block 005B87B0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #pragma pack(push, 4)
 struct Range5B_005B87B0 { float lo, hi; };
 struct Curve5B_005B87B0 { float *b, *e; int size() const { return e - b; } };
@@ -18,13 +11,24 @@ struct Desc5B_005B87B0 {
     bool B31() const { return (flags >> 31) & 1; }
 };
 struct Part5B_005B87B0 { char alive; };
-struct Pool5B_005B87B0 { V4 V4 V1 V1 V1 virtual void Commit(Part5B_005B87B0 *); V1 V1 V1 virtual Part5B_005B87B0 *Alloc(); virtual void Free(Part5B_005B87B0 *); };
+struct Pool5B_005B87B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Commit(Part5B_005B87B0 *);
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual Part5B_005B87B0 *Alloc(); virtual void Free(Part5B_005B87B0 *); };
 struct Rnd5B_005B87B0 { double RandomDoubleRangeUniform(double, double); };
 extern Rnd5B_005B87B0 DAT_00b22df8_005B87B0;
 extern const float DAT_00aa0cf4_005B87B0;
 struct Eff5B_005B87B0 {
-    V1 virtual void Kill_005B87B0(int);
-    V16 V1 V1 virtual char Launch_005B87B0(Part5B_005B87B0 *, float);
+    virtual void vfn_0x00(); virtual void Kill_005B87B0(int);
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual char Launch_005B87B0(Part5B_005B87B0 *, float);
     Pool5B_005B87B0 pool;
     char p8[0x1c]; Desc5B_005B87B0 *f24; char p28[0x98]; float fc0; char pc4[0x5c]; double f120; unsigned f128; char p12c[4]; double f130; float f138;
     char p13c[0x54]; float f190; char p194[0x30]; float f1c4; char p1c8[0x17]; float f1e0; char p1e4[4]; float *f1e8;
@@ -166,4 +170,3 @@ void Eff5B_005B87B0::Tick(float dt)
     while (dt > 0.0);
 }
 #pragma code_seg()
-// submitted: noratheexplora

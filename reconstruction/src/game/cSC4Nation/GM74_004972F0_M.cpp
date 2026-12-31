@@ -5,7 +5,7 @@ struct G74E_Item_004972F0 {
 	virtual void Leave();
 };
 struct G74E_Nation_004972F0 {
-	char pad_0xad[0x14];
+	char unknown_0x00[0x14];
 	G74E_Item_004972F0** items;
 	int pad2[2];
 	unsigned active;

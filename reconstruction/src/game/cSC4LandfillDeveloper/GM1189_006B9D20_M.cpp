@@ -1,10 +1,7 @@
-//@@block 006B9D20
-typedef unsigned char undefined;
 int __fastcall FUN_006b9d20(int *arg1);
-int FUN_005e5620(...);
-extern undefined PTR_FUN_00ab1554;
-extern undefined PTR_FUN_00ab156c;
-extern undefined PTR_FUN_00ab157c;
+extern unsigned char PTR_FUN_00ab1554;
+extern unsigned char PTR_FUN_00ab156c;
+extern unsigned char PTR_FUN_00ab157c;
 
 
 
@@ -110,7 +107,7 @@ int __fastcall FUN_006b9d20(int *arg1)
   arg1[1] = (int)&PTR_FUN_00ab156c;
   arg1[2] = (int)&PTR_FUN_00ab1554;
   ((L6b9d20 *)(arg1 + 0xc))->Dtor();
-  FUN_005e5620(arg1);
+  operator delete(arg1);
   return 0;
 }
 

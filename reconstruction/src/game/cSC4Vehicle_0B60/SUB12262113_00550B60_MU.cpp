@@ -1,4 +1,3 @@
-//@@block 00550B60
 // cSC4TrafficAutomaton_00550B60::SnapToPath: puts the automaton on the nearest path of the network tile below it.
 #include <math.h>
 #include <vector>
@@ -42,16 +41,22 @@ class cSC4TrafficAutomaton_00550B60;
 class cISC4PathInfo_00550B60
 {
 public:
-	V4 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual const cPathPoints_00550B60 *FindPath(int travelType, int fromEdge, unsigned char toEdge, const cS3DVector3_00550B60 &position,
 		unsigned int &pathKey, int arg);                                        // +0x14
-	V4 V4 V4 V1
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual void vfn_0x48();
 	virtual int SnapToPath(cS3DVector3_00550B60 &position, const cPathPoints_00550B60 *path);     // +0x4c
 };
 class cISC4AutomataManager
 {
 public:
-	V4 V4 V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual cISC4NetworkOccupant *GetNetworkOccupant(int cellX, int cellZ);     // +0x2c
 };
 extern cISC4City *DAT_00b43cec_00550B60;
@@ -147,4 +152,3 @@ bool cSC4TrafficAutomaton_00550B60::SnapToPath()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

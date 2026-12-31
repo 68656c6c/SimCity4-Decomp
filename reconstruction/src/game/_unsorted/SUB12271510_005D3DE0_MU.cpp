@@ -211,4 +211,3 @@ bool cGZDBSegmentPackedFile_005D3DE0_005D3DE0::SaveObjects()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

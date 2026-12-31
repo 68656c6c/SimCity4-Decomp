@@ -2,10 +2,6 @@
 // Enable/disable of a notification hook (names inferred; offsets only).
 #include "gzcom.h"
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 class cIHook : public cIGZUnknown
 {
 public:
@@ -25,7 +21,7 @@ struct SvcP
 
 struct HookUser
 {
-	char pad_0xad[0x29];
+	char unknown_0x00[0x29];
 	bool b29;
 	char pad_0x2a[0x90 - 0x2a];
 	char f90[8];

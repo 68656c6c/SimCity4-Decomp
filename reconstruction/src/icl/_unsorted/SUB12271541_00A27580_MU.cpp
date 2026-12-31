@@ -96,4 +96,3 @@ int lib_A27580_00A27580_00A27580(ShapeSet_00A27580_00A27580 *set, int platform, 
 	return 1;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

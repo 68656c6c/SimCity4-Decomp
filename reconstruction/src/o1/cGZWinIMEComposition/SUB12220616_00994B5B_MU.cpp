@@ -139,5 +139,3 @@ bool cGZWinIMEComposition_00994B5B::GZPaint()
 	return true;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

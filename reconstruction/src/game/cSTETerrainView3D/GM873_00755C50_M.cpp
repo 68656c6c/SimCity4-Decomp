@@ -1,4 +1,3 @@
-//@@block 00755C50
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,11 +6,20 @@
 #define V64 V16 V16 V16 V16
 typedef unsigned char u8;
 struct Val873 { V64 V16 V4 V4 V4 V1 V1 V1 virtual u8* Data(); };
-struct Prop873 { V4 V1 virtual Val873* Value(); };
-struct PH873 { V4 V4 V1 virtual Prop873* Get(unsigned int id); };
-struct Res873 { V1 V1 virtual void Release(); V4 virtual PH873* Props(); };
+struct Prop873 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Val873* Value(); };
+struct PH873 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Prop873* Get(unsigned int id); };
+struct Res873 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual PH873* Props(); };
 struct Key873 { unsigned int t, g, i; };
-struct RM873 { V1 V1 V1 virtual bool Get(Key873* k, unsigned int iid, Res873** r, int a, int b); };
+struct RM873 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Get(Key873* k, unsigned int iid, Res873** r, int a, int b); };
 extern RM873* g_rm873;
 bool __cdecl FUN_005fd390(PH873*, unsigned int, void*);
 struct C4_873 { u8 a, b, c, d; };

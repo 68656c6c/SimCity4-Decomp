@@ -141,4 +141,3 @@ bool cSC4ConfigRuleManager_007CFE10::ParseConfigFile()
 	return parsed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

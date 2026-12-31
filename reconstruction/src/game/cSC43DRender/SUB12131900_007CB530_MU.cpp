@@ -1,16 +1,19 @@
-//@@block 007CB530
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct Cam684_007CB530 { void SetTweak(float,float); };
-struct Ctx684_007CB530 { char pad_0xad[0x20]; int m20; char SetDefault(); void SetLighting(int); bool SetFog(int,float*,float,float); };
+struct Ctx684_007CB530 { char unknown_0x00[0x20]; int m20; char SetDefault(); void SetLighting(int); bool SetFog(int,float*,float,float); };
 struct Fr684_007CB530 { void Build(void*,void*); };
-struct Gfx684_007CB530 { V4 V4 V1 V1 V1 virtual void Clear(int); virtual void Color(float,float,float,float); virtual void Depth(double); };
+struct Gfx684_007CB530 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Clear(int); virtual void Color(float,float,float,float); virtual void Depth(double); };
 struct Opts684_007CB530 { char pad_u1[0x3c]; char m3c; char pad_0x3d[0x5c - 0x3d]; char m5c; char pad_0x5d[0x2dc - 0x5d]; char m2dc; char pad_0x2dd[0x49c - 0x2dd]; char m49c; };
 struct Misc684_007CB530 { char pad_u2[0x1c]; int m1c; char pad_0x20[0x44 - 0x20]; int m44; char pad_0x48[0x2ec - 0x48]; int m2ec; };
-struct Cfg684_007CB530 { char pad_0xadc[0xc]; Opts684_007CB530* opts; char pad_0xad10[8]; Misc684_007CB530* misc; };
+struct Cfg684_007CB530 { char unknown_0x00[0xc]; Opts684_007CB530* opts; char unknown_0x10[8]; Misc684_007CB530* misc; };
 struct Q684_007CB530 { int* b; int* e; int* c; bool empty() const { return b == e; } };
 struct RGBA684_007CB530 { float r, g, b, a; };
 __forceinline void SetClr_007CB530(Gfx684_007CB530* g, const RGBA684_007CB530& c) { g->Color(c.r, c.g, c.b, c.a); }
@@ -191,4 +194,3 @@ flush:
     return 1;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

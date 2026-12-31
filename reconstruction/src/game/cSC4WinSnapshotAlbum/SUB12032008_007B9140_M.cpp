@@ -10,7 +10,6 @@ public:
 };
 extern const char *DAT_00b0dbe4;
 struct X7B { void F(ZRS_007B9140 *a, ZRS_007B9140 *s); };
-//@@block 007B9140
 #pragma code_seg(".text$007B9140")
 void X7B::F(ZRS_007B9140 *a, ZRS_007B9140 *s)
 {
@@ -21,4 +20,3 @@ void X7B::F(ZRS_007B9140 *a, ZRS_007B9140 *s)
     *s += fname;
     *s += DAT_00b0dbe4;
 }
-// submitted: wave20-d; model claude-opus-5-5

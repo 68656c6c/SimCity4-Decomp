@@ -116,4 +116,3 @@ bool cSC4PowerSimulator_006EDB40::IsNeighborConnectedToCurrentGrid(int type, boo
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

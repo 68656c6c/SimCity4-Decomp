@@ -1,14 +1,15 @@
 #include <list>
-//@@block 006E9520
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Lot6E_006E9520 { V16 V4 V1 virtual void f21(int *, int *); };
-struct It6E_006E9520 { char pad_0xad[0x14]; float f14; Lot6E_006E9520 *GetLot(); };
+struct Lot6E_006E9520 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual void f21(int *, int *); };
+struct It6E_006E9520 { char unknown_0x00[0x14]; float f14; Lot6E_006E9520 *GetLot(); };
 struct cSC4PortDeveloper_006E9520 {
-    char pad_0xad[0x44];
+    char unknown_0x00[0x44];
     std::list<It6E_006E9520 *> l;
     bool GetLeastEfficientPort(float *out, int *p);
 };
@@ -35,4 +36,3 @@ bool cSC4PortDeveloper_006E9520::GetLeastEfficientPort(float *out, int *p)
     return r;
 }
 #pragma code_seg()
-// submitted: wave1-b; model claude-opus-5-5

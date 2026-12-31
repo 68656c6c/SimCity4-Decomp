@@ -131,4 +131,3 @@ bool nS3D::CreateTextureFromText(const char *text, uint32_t *texture, cIGZFont *
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 004A9150
 struct O_4A9_004A9150 { virtual void f0_004A9150(); virtual void AddRef(); virtual void Release(); };
 struct R_4A9_004A9150 { O_4A9_004A9150 *p;
     __forceinline R_4A9_004A9150 &operator=(const R_4A9_004A9150 &o) {
@@ -35,11 +34,9 @@ L_4A9_004A9150* L_4A9_004A9150::Assign(const L_4A9_004A9150* o)
             Erase(&r, It_4A9_004A9150(f1), It_4A9_004A9150(h1));
             return this;
         }
-        Nd_4A9_004A9150* c_6 = h1;
         {
-            It_4A9_004A9150 a_196 = It_4A9_004A9150(c_6);
             Nd_4A9_004A9150 *h1_s1;
-            Ins_004A9150(a_196, f2, h2, &h1_s1);
+            Ins_004A9150(It_4A9_004A9150(h1), f2, h2, &h1_s1);
         }
     }
     return this;

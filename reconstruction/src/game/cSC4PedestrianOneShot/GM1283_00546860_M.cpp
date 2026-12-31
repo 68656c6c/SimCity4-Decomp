@@ -1,4 +1,3 @@
-//@@block 00546860
 struct G1283V_00546860 { int a, b, c; };
 struct G1283P0_00546860 { virtual void p0(); };
 struct G1283P4_00546860 { virtual void p4(); };

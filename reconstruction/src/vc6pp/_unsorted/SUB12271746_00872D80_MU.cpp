@@ -92,4 +92,3 @@ int __cdecl MssCodecRead_00872D80(MssCodecStream_00872D80_00872D80 *s, int n, in
     return s->pending;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

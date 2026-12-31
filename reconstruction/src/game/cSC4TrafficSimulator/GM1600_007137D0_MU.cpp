@@ -1,8 +1,7 @@
-//@@block 007137D0
 #include <hash_map>
 struct J_Val_007137D0 { unsigned short d[16]; unsigned short total; unsigned short s[16]; };
 typedef std::hash_map<unsigned long, J_Val_007137D0> J_M_007137D0;
-struct J_This_007137D0 { char pad_0xad[0x178]; J_M_007137D0 tbl; bool Fn(int); };
+struct J_This_007137D0 { char unknown_0x00[0x178]; J_M_007137D0 tbl; bool Fn(int); };
 #pragma code_seg(".text$007137D0")
 bool J_This_007137D0::Fn(int)
 {

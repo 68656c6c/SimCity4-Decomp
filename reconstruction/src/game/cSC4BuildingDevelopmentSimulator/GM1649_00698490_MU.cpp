@@ -1,4 +1,3 @@
-//@@block 00698490
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,28 +8,38 @@ typedef unsigned int u32_00698490;
 struct IUnk_490_00698490 { virtual int QI(u32_00698490, void**); virtual int AddRef(); virtual int Release(); };
 struct ILoc_490_00698490 : IUnk_490_00698490 { virtual void Set(IUnk_490_00698490*); };
 struct IS_490_00698490 { V64 V16 V16 V4 V4 V4 V1 V1 V1 virtual u32_00698490 Get(); };
-struct IR_490_00698490 { V4 V1 virtual IS_490_00698490* Get(); };
-struct IQ_490_00698490 { V4 V4 V1 virtual IR_490_00698490* Find(u32_00698490); };
-struct IP_490_00698490 { virtual int QI(u32_00698490, void**); V4 V1 virtual IQ_490_00698490* Get6(); };
+struct IR_490_00698490 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual IS_490_00698490* Get(); };
+struct IQ_490_00698490 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual IR_490_00698490* Find(u32_00698490); };
+struct IP_490_00698490 { virtual int QI(u32_00698490, void**);
+    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14();
+    virtual IQ_490_00698490* Get6(); };
 struct Trio_490_00698490 { float a, b, c; };
-struct IA_490_00698490 { V1 V1 V1 virtual IP_490_00698490* Get3(); virtual u32_00698490 Get4(); V1 V1 V1 virtual void Put(Trio_490_00698490*, u32_00698490); };
-struct IDB_490_00698490 { V1 V1 V1 virtual bool Load(void*, u32_00698490, IUnk_490_00698490**, int, int); };
+struct IA_490_00698490 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual IP_490_00698490* Get3(); virtual u32_00698490 Get4();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void Put(Trio_490_00698490*, u32_00698490); };
+struct IDB_490_00698490 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Load(void*, u32_00698490, IUnk_490_00698490**, int, int); };
 struct HN_490_00698490 { HN_490_00698490* next; u32_00698490 key; char val[4]; };
 struct HT_490_00698490 { HN_490_00698490** b; HN_490_00698490** e; };
 extern HT_490_00698490 g_ht490_00698490;
-struct Sim_490_00698490 { char pad_0xad[0x24]; IDB_490_00698490* m24; char LoadBuildingProperties(IA_490_00698490* a, u32_00698490 id); };
+struct Sim_490_00698490 { char unknown_0x00[0x24]; IDB_490_00698490* m24; char LoadBuildingProperties(IA_490_00698490* a, u32_00698490 id); };
 template <class T> inline T *W_addr_00698490(T &r) { return &r; }
 #pragma code_seg(".text$00698490")
 char Sim_490_00698490::LoadBuildingProperties(IA_490_00698490* a, u32_00698490 id)
 {
     IP_490_00698490* p = a->Get3();
     IUnk_490_00698490 **a_1;
-    IP_490_00698490* c_44 = p;
     u32_00698490 a_61;
-    c_44->Get6();
+    p->Get6();
     ILoc_490_00698490* loc = 0;
-    IP_490_00698490* c_29 = p;
-    c_29->QI(0xac2b5f7, (void**)&loc);
+    p->QI(0xac2b5f7, (void**)&loc);
     u32_00698490 k;
     k = id;
     if (k == 0)
@@ -71,8 +80,7 @@ char Sim_490_00698490::LoadBuildingProperties(IA_490_00698490* a, u32_00698490 i
             obj->Release();
         }
     }
-    ILoc_490_00698490* c_448 = loc;
-    if (c_448)
+    if (loc)
     {
         loc->Release();
         return true;

@@ -1,4 +1,3 @@
-//@@block 00717C90
 struct G161S_00717C90 {
 	virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
 	virtual int Get();
@@ -6,7 +5,7 @@ struct G161S_00717C90 {
 extern G161S_00717C90 *DAT_00b43d5c;
 extern const double DAT_00a80990;
 struct G161_00717C90 {
-	char pad_0xad0[0x1c0];
+	char unknown_0x00[0x1c0];
 	int A1c0[3], B1cc[3], C1d8[3];
 	char pad_0x1e4[0x6ec - 0x1e4];
 	int f6ec, f6f0, f6f4, f6f8;

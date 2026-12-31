@@ -22,4 +22,3 @@ void sEdgeFlags_00620FF0::Rotate(int edge, uint8_t rotation)
 	Set(edge, (uint8_t)((GetHigh_00620FF0(edge) << 2) | turned[(rotation + edge * 2) & 7]));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

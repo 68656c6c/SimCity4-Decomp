@@ -107,6 +107,3 @@ void CellBounds_00515290::MoveController(BoundsProvider_00515290 *controller)
     *current = moved;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4ControllerGrid/SUB12192322_00515290_MU.cpp
-// merge-vas: 00517B70

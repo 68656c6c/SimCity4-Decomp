@@ -1,4 +1,3 @@
-//@@block 0051E6B0
 typedef unsigned int uint;
 void __cdecl Free90(void*);
 extern char gStrVt;
@@ -11,7 +10,7 @@ struct LuaRef {
 };
 char __cdecl ImportFloat(int, const char*, float*, int);
 struct Ast {
-    char pad_0xad[0x18];
+    char unknown_0x00[0x18];
     int L;
     char ImportWatercraftParams(const char* name, float* p);
 };

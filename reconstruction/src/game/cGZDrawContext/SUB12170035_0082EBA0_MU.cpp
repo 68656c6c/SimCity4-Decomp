@@ -30,4 +30,3 @@ void Drawer_0082EBA0_0082EBA0::DrawPointQuads(const cS3DVector2* pts, int count)
     DrawPrims_0082EBA0(7, verts.begin, verts.size() / 2);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

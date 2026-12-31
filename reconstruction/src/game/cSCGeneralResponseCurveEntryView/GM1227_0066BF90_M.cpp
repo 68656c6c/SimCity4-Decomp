@@ -1,4 +1,3 @@
-//@@block 0066BF90
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -14,7 +13,15 @@ struct Str66 {
     __forceinline ~Str66() { vt = &vt_00a80810; if (b) Free66(b); }
     void Sprintf(const char* fmt, ...);
 };
-struct IStr66 { V16 virtual void Append(Str66* s); V4 V1 virtual void Erase(int pos, int n); };
+struct IStr66 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void Append(Str66* s);
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54();
+    virtual void Erase(int pos, int n); };
 struct View66 { V4 virtual unsigned Count(); V64 V16 V16 V4 V4 V1 V1 virtual float* GetData(); };
 struct Prop66 { bool GetPropertyValueString(unsigned id, View66* v, IStr66* s); };
 #pragma code_seg(".text$0066BF90")

@@ -4,7 +4,7 @@ struct G179_H_0058F690 { void Clr(); };
 struct G179_V_0058F690 { G179_E_0058F690 *b; G179_E_0058F690 *e; unsigned size() const { return e - b; } G179_E_0058F690& operator[](unsigned n) { return b[n]; } };
 extern G179_Srv_0058F690* DAT_00b43ccc;
 struct G179_S_0058F690 {
-    char pad_0xad0[0xfc]; G179_V_0058F690 v; char pad_0x104[0xc6c - 0x104]; G179_H_0058F690 h1; char pad_0xad2[0xc80 - 0xc6c - 1]; G179_H_0058F690 h2;
+    char unknown_0x00[0xfc]; G179_V_0058F690 v; char pad_0x104[0xc6c - 0x104]; G179_H_0058F690 h1; char unknown_0xc6d[0xc80 - 0xc6c - 1]; G179_H_0058F690 h2;
     void Tail();
     void BeginCollection();
 };

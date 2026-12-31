@@ -258,4 +258,3 @@ bool DrawLineAntialiasedNoClip_00985690(cIGZBuffer *buffer, int32_t x0, int32_t 
 	return buffer->DrawLine(x0, y0, x1, y1, color, mode);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

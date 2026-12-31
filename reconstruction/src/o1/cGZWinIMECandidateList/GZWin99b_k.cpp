@@ -7,7 +7,10 @@ template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
-class cISvcA : public Fill<0x14 / 4> { public: virtual void m14(void *who, unsigned id) = 0; virtual void m18(void *who, unsigned id) = 0; };
+class cISvcA { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
+    virtual void m14(void *who, unsigned id) = 0; virtual void m18(void *who, unsigned id) = 0; };
 
 class cISvcAOwner : public Fill<0x94 / 4> { public: virtual void m94(void *p) = 0; };
 struct RefH { cIGZUnknown *p; RefH &Assign5447B0(cIGZUnknown *q); };
@@ -24,7 +27,7 @@ typedef cRZSysServPtrGame<cISvcA, 0xC1085722, 0x64063387> tSvcA;
 
 struct WinX
 {
-	char pad_0xad[0xc];
+	char unknown_0x00[0xc];
 	cISvcAOwner *owner;
 	char pad_0x10[0x2bc - 0x10];
 	RefH r2bc;
@@ -33,7 +36,7 @@ struct WinX
 };
 struct WinY
 {
-	char pad_0xad[8];
+	char unknown_0x00[8];
 	cISvcAOwner *owner;
 	char pad_0xc[0x148 - 0xc];
 	RefH r148;

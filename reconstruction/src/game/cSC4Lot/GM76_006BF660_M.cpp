@@ -11,7 +11,7 @@ struct G76S_006BF660 {
 	}
 };
 struct G76L_006BF660 {
-	char pad_0xad[0x50];
+	char unknown_0x00[0x50];
 	G76S_006BF660 sp;
 	void SetTravelDesignate(G76R_006BF660 *n);
 };

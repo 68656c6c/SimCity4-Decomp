@@ -80,7 +80,3 @@ bool RZGetTempPath(cRZString *out)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5
-// fixes-bug: returned true on failure
-// improves: 00918D35
-// submitted: ploppable-llama; model claude-opus-5-5

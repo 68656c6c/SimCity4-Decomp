@@ -1,6 +1,4 @@
-//@@block 00670630
 typedef unsigned int uint;
-typedef unsigned int undefined4;
 int * __fastcall FUN_00670630(int *arg1, int _edx, int *arg2, int arg3, int arg4, uint *arg5, int arg6);
 int FUN_0040d5e0(...);
 
@@ -39,8 +37,8 @@ int * __fastcall FUN_00670630(int *arg1, int _edx, int *arg2, int arg3, int arg4
         }
     }
     *(int *)(i2 + 4) = arg4;
-    *(undefined4 *)(i2 + 8) = 0;
-    *(undefined4 *)(i2 + 0xc) = 0;
+    *(unsigned int *)(i2 + 8) = 0;
+    *(unsigned int *)(i2 + 0xc) = 0;
     int a_11;
     a_11 = *arg1 + 4;
     FUN_0040d5e0(i2,a_11);

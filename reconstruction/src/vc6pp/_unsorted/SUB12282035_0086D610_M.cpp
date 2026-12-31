@@ -32,4 +32,3 @@ int __cdecl G226_DetectCpu_0086D610()
     return features;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

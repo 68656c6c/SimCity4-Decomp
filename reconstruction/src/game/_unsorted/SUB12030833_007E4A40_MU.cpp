@@ -1,4 +1,3 @@
-//@@block 007E4A40
 struct FalseT_7E4_007E4A40 {};
 struct G257E_007E49D0_007E4A40 {
     int d[9];
@@ -52,4 +51,3 @@ void G257V_007E49D0_007E4A40::insert(E257_007E4A40* pos, unsigned n, const E257_
             Ovf_007E4A40(pos, x, FalseT_7E4_007E4A40(), n, false);
     }
 }
-// submitted: wave17-c; model claude-opus-5-5

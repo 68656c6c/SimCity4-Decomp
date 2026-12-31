@@ -116,8 +116,6 @@ struct cISC4LandfillDeveloper_00528580 {
 	virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual GridCells_00528580 *vfn_0x30(int cellX, int cellZ);      // +0x30, name not known
 };
-#define VFN10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); \
-	virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 struct cISC4Lot_00528580 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
@@ -290,4 +288,3 @@ void cSC4CitySituationManager_00528580::SetTarget(cISC4Occupant_00528580 *newTar
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

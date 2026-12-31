@@ -46,4 +46,3 @@ void CloseParticleManager_00583860_00583860()
 	DAT_00b22c30_00583860->Close();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -14,4 +14,3 @@ unsigned short *CopyWideRange_009E89A0(const unsigned short *first, const unsign
 	return CopyChars_009E89A0(first, last - first, result);
 }
 #pragma code_seg()
-// submitted: noratheexplora

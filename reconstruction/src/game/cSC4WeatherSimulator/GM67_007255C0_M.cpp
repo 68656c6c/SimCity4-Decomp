@@ -1,5 +1,5 @@
 struct cSC4WeatherSimulator_007255C0 {
-	char pad_0xad[0x34]; float sx, sy;
+	char unknown_0x00[0x34]; float sx, sy;
 	void PositionToCell(float x, float y, int *cx, int *cy);
 };
 #pragma code_seg(".text$007255C0")

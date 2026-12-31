@@ -4,16 +4,6 @@
 
 struct sz;
 
-struct cGZWinS
-{
-	void SetFillColorRGBCall(unsigned char r, unsigned char g, unsigned char b);   // 0x0099BFAC
-	void SetArea(int a, int b, int c, int d);   // 0x0099C837 (cGZWin::SetArea)
-};
-struct B99b774
-{
-	bool QI(uint32_t iid, void **ppv);   // 0x0099B774
-};
-
 struct IfWinS
 {
 	virtual void g0();
@@ -176,8 +166,8 @@ struct SV
 	virtual void g27();
 	virtual void v70(int);
 };
-struct sDims { char pad_0xad[0x14]; int w14, h18; };
-struct sObjR { char pad_0xad[9]; bool b9; char pad_0xad2[2]; int l, t, r, b; };
+struct sDims { char unknown_0x00[0x14]; int w14, h18; };
+struct sObjR { char unknown_0x00[9]; bool b9; char unknown_0x0a[2]; int l, t, r, b; };
 struct IfM148
 {
 	virtual void g0();
@@ -197,16 +187,7 @@ struct IfM148
 	virtual bool b38();
 	virtual void v3c(int);
 };
-struct IfD
-{
-	virtual void g0();
-	virtual void g1();
-	virtual void g2();
-	virtual void v3(void*);
-	virtual void v4();
-};
 struct sPt { int a, b; };
-void F8FB654(void *, void *, void *);   // 0x008FB654 (cdecl)
 struct IfX48
 {
 	virtual void g0();
@@ -457,26 +438,6 @@ struct RectU { union { Rect rc; struct { int rl, rt, rr, rb; }; }; int w() const
 #include "cRZRect.h"
 
 struct sz { int w, h; bool Eq(const sz *o); };   // 0x00798070
-struct IfOutA
-{
-	virtual void g0();
-	virtual void g1();
-	virtual void v9(void*);
-};
-struct IfFw2
-{
-	virtual void g0();
-	virtual void g1();
-	virtual void g2();
-	virtual void g3();
-	virtual void g4();
-	virtual void g5();
-	virtual void g6();
-	virtual void g7();
-	virtual void v20(void*);
-};
-struct sOut { char pad_0xad[4]; int kind; };
-cIGZFramework *RZGetFramework();   // 0x008793EC
 struct cSysSrv
 {
 	void *p;
@@ -489,80 +450,40 @@ struct cSubA
 	void SetGutters(int a, int b, int c, int d);
 };
 struct cSubB { virtual void b0(); };
-struct IfOut
-{
-	virtual void g0(); virtual void g1(); virtual void g2(); virtual void g3();
-	virtual void g4(); virtual void g5(); virtual void g6(); virtual void g7();
-	virtual void v8(void *);
-	virtual void v9(void *);
-	int kind;
-	char pad_0xad[0x20];
-	int f28, f2c;
-};
-struct IfSub
-{
-	virtual void g0();
-	virtual void g1();
-	virtual void g2();
-	virtual void g3();
-	virtual void g4();
-	virtual void g5();
-	virtual void g6();
-	virtual void g7();
-	virtual void g8();
-	virtual void g9();
-	virtual void g10();
-	virtual void g11();
-	virtual void g12();
-	virtual void g13();
-	virtual void g14();
-	virtual void g15();
-	virtual void g16();
-	virtual void g17();
-	virtual void g18();
-	virtual void g19();
-	virtual void g20();
-	virtual void g21();
-	virtual void g22();
-	virtual void g23();
-	virtual void g24();
-	virtual void v64(int);
-};
-struct sMsg { uint32_t id; void *w; int x, y; };
 struct cHWlow
 {
-	char pad_0xad4[0x20];
+	char unknown_0x00[0x20];
 	cRZRect rc24;
-	char pad_0xad34[0x14];
+	char unknown_0x30[0x14];
 	IfX48* m48;
-	char pad_0xad4c[0x5C];
+	char unknown_0x48[0x5C];
 	int fa8;
 	int fac;
 	int fb0;
 	int fb4;
-	char pad_0xadb8[0x20];
+	char unknown_0xb4[0x20];
 };
 struct cHWm
 {
 	int fe0;
-	char pad_0xade4[0x8];
+	char unknown_0x04[0x8];
 	cRZRect rcEC;
 	RectU rc;
-	char pad_0xad10c[0x10];
+	char unknown_0x2c[0x10];
 	int i11c;
-	char pad_0xad120[0x28];
+	char unknown_0x40[0x28];
 	IfM148* m148;
 	char cs14c[8];
-	char pad_0xad154[0x10];
+	char unknown_0x74[0x10];
 	int m164;
 	int m168;
-	char pad_0xad16c[0x14];
+	char unknown_0x8c[0x14];
 	uint32_t flags;
 	int ins0;
 	int ins1;
 	int ins2;
 	int ins3;
-	char pad_0xad194[0x10];
+	char unknown_0xb4[0x10];
 	IfScroll* m1a4;
 	IfScroll* m1a8;
 	SP m1ac;
@@ -573,11 +494,11 @@ struct cHWm
 struct cPre : cPreV, cHWlow {};
 struct cSlow
 {
-	char pad_0xad4[0x20];
+	char unknown_0x00[0x20];
 	cRZRect rc24;
-	char pad_0xad34[0x3C];
+	char unknown_0x30[0x3C];
 	IfM148* m70;
-	char pad_0xad74[0x58];
+	char unknown_0x70[0x58];
 	IfScroll* mcc;
 	IfScroll* md0;
 	SP md4;

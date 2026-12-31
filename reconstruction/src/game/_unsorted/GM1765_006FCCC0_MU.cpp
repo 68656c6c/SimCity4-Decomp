@@ -1,4 +1,3 @@
-//@@block 006FCCC0
 struct Nd6F_006FCCC0 { Nd6F_006FCCC0* next; Nd6F_006FCCC0* prev; };
 struct It6F_006FCCC0 { Nd6F_006FCCC0* p; It6F_006FCCC0(Nd6F_006FCCC0* q) : p(q) {} It6F_006FCCC0(const It6F_006FCCC0 &o) : p(o.p) {} };
 struct Hold6F_006FCCC0 { void* p; void Rel(); };

@@ -82,4 +82,3 @@ SC4Percentage cSC4Lot_006C0CF0::GetOccupancy()
     return DAT_00b49114_006C0CF0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

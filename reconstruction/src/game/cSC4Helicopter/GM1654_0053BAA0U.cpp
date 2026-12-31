@@ -1,14 +1,18 @@
-//@@block 0053BAA0
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #pragma intrinsic(sqrt)
-struct Occ7_0053BAA0 { char pad_0xad[0x26c]; float a; float b; };
-struct Mgr7_0053BAA0 { V16 V1 virtual void f(float x, float z, float* a, float* b); };
+struct Occ7_0053BAA0 { char unknown_0x00[0x26c]; float a; float b; };
+struct Mgr7_0053BAA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
+    virtual void f(float x, float z, float* a, float* b); };
 extern Mgr7_0053BAA0* DAT_00b43d0c_0053BAA0;
 struct Heli7_0053BAA0 {
     V16 V16 V16 V4 V4
@@ -21,7 +25,7 @@ struct Heli7_0053BAA0 {
     virtual void m107_0053BAA0();
     V4 V4 V4 V1
     virtual void m121_0053BAA0(Occ7_0053BAA0* o, float dt);
-    char pad_0xad[0x3c];
+    char unknown_0x04[0x3c];
     cS3DVector3 pos;
     char pad_0x4c[0x94 - 0x4c];
     float speed;

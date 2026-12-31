@@ -177,4 +177,3 @@ void cSC4PropOccupant_005EE230::TickSimulatorDate(const cIGZDate_005EE230 &date)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

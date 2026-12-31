@@ -25,18 +25,19 @@ struct cTerrainBrush_0074A470                                    // 0x38 bytes
 class cIGZCommandParameters_0074A470
 {
 public:
-	SLOT_0074A470(00) SLOT_0074A470(04) SLOT_0074A470(08)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual unsigned int GetCount();                    // +0x0c
-	SLOT_0074A470(10)
+	virtual void vfn_0x10();
 	virtual cIGZVariant *GetParameter(int index);       // +0x14
 	virtual int HasParameter(int index);                // +0x18
 };
 class cIGZCommandResult_0074A470
 {
 public:
-	SLOT4_0074A470(0) SLOT_0074A470(10) SLOT_0074A470(14) SLOT_0074A470(18)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void SetValue(int index, const cRZVariant &value);   // +0x1c
-	SLOT_0074A470(20) SLOT_0074A470(24)
+	virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void SetStatus(int status);                 // +0x28
 };
 class cIGZService000005A4_0074A470
@@ -281,4 +282,3 @@ bool cSTETerrain_0074A470::DoMessage(cIGZMessage2Standard *message)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

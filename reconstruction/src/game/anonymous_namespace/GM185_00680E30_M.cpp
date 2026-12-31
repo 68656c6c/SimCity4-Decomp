@@ -280,6 +280,3 @@ int nSCRes::cFileParser::DoParseFile(const char *fileName, const char *directory
 	return includedLines + lineNumber;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/anonymous_namespace/GM185_00680E30_M.cpp
-// merge-vas: 00680EA0

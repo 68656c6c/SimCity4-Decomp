@@ -23,5 +23,3 @@ template <class T> struct Al_448_00448E30 : std::allocator<T> {
 typedef std::hashtable<V63E, cRZString_0063E7C0, H_0063E7C0, std::_Select1st<V63E>, std::equal_to<cRZString_0063E7C0>, Al_448_00448E30<V63E> > HT63E;
 template void HT63E::_M_copy_from(const HT63E &);
 // @place 0063E7C0 ?_M_copy_from@?$hashtable@U?$pair@$$CBUcRZString_0063E7C0@@UP_0063E7C0@@@_STL@@UcRZString_0063E7C0@@UH_0063E7C0@@U?$_Select1st@U?$pair@$$CBUcRZString_0063E7C0@@UP_0063E7C0@@@_STL@@@2@U?$equal_to@UcRZString_0063E7C0@@@2@U?$Al_448_00448E30@U?$pair@$$CBUcRZString_0063E7C0@@UP_0063E7C0@@@_STL@@@@@_STL@@AAEXABV12@@Z
-// submitted: ploppable-llama; model Sonnet 5.5
-// submitted: ploppable-llama; model claude-opus-5-5

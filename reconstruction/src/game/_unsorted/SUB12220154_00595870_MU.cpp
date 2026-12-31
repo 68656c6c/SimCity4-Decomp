@@ -1,4 +1,3 @@
-//@@block 00595870
 typedef unsigned int uint32_00595870;
 
 #include "gzcom.h"
@@ -51,4 +50,3 @@ bool cDerived00595870_00595870::QueryInterface(uint32_00595870 interfaceId, void
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

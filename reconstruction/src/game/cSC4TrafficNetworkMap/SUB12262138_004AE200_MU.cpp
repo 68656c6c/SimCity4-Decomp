@@ -64,4 +64,3 @@ uint8_t cSC4TrafficNetworkMap_004AE200::ChooseWeightedEdge(const float *edgeWeig
 	return weightedCount;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

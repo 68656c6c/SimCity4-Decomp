@@ -1,4 +1,3 @@
-//@@block 0075AF70
 #include <list>
 struct E_0075AF70_0075AF70 { int a, b; };
 #pragma code_seg(".text$0075AF70")

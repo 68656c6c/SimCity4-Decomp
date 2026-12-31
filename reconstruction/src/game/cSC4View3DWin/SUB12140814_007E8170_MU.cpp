@@ -3,25 +3,41 @@
 #define V16_007E8170(n) V4_007E8170(n##a) V4_007E8170(n##b) V4_007E8170(n##c) V4_007E8170(n##d)
 struct cIGZWinMouseHandler_007E8170 {
     virtual void v0_007E8170(); virtual unsigned AddRef(); virtual unsigned Release();
-    V4_007E8170(p) V4_007E8170(q) V4_007E8170(r) virtual void s0_007E8170(); virtual void s1(); virtual void s2();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void s0_007E8170(); virtual void s1(); virtual void s2();
     virtual bool OnMouseUpL(int x, int z, unsigned flags);   // +0x48
 };
 struct cParentWin_007E8170 {
-    V4_007E8170(a) V4_007E8170(b) virtual void d0_007E8170(); virtual void d1_007E8170(); virtual void d2_007E8170();
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void d0_007E8170(); virtual void d1_007E8170(); virtual void d2_007E8170();
     virtual bool IsMinimized();   // +0x2c
-    V4_007E8170(e) V4_007E8170(f) V4_007E8170(g) virtual void h0_007E8170(); virtual bool IsScrollable();   // +0x64
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void f1(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void h0_007E8170(); virtual bool IsScrollable();   // +0x64
 };
 struct cTool_007E8170 {
-    V4_007E8170(a) V4_007E8170(b) virtual bool IsActive();   // +0x20
-    V4_007E8170(c) virtual void d0_007E8170(); virtual void d1_007E8170(); virtual void d2_007E8170(); virtual bool OnMouseUpL(int* x, int* z, int flag);   // +0x40
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual bool IsActive();   // +0x20
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void d0_007E8170(); virtual void d1_007E8170(); virtual void d2_007E8170(); virtual bool OnMouseUpL(int* x, int* z, int flag);   // +0x40
 };
 struct cApp_007E8170 {
     V16_007E8170(a) V16_007E8170(b) V16_007E8170(c) V16_007E8170(d) V16_007E8170(e) virtual void f0_007E8170(); virtual void f1(); virtual cTool_007E8170* GetCurrentTool();   // +0x148
 };
 struct HandlerList_007E8170 { cIGZWinMouseHandler_007E8170** b; cIGZWinMouseHandler_007E8170** e; cIGZWinMouseHandler_007E8170** c; unsigned size() const { return e - b; } };
 struct cGZWinBase_007E8170 {
-    V16_007E8170(a) V4_007E8170(b) V4_007E8170(c) virtual cParentWin_007E8170* GetCurrentViewInputControl();   // +0x60
-    char pad_0xad[8];
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual cParentWin_007E8170* GetCurrentViewInputControl();   // +0x60
+    char unknown_0x04[8];
 };
 struct cGZMouseBase_007E8170 {
     virtual bool GZOnMouseUpL(int x, int z, unsigned flags);
@@ -63,4 +79,3 @@ HEAD
     }
     return true;
 }
-// submitted: noratheexplora

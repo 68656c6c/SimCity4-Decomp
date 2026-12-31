@@ -1,4 +1,3 @@
-//@@block 005E7750
 extern "C" int __cdecl _stricmp(const char *, const char *);
 struct G1314O_005E7750_005E7750 { virtual void a0_005E7750(); virtual void a1_005E7750(); virtual void a2(); virtual void a3_005E7750(); virtual void Do(int p); virtual unsigned char Chk(); };
 struct G1314S_005E7750_005E7750 { virtual void a0_005E7750(); virtual void a1_005E7750(); virtual void a2(); virtual void a3_005E7750(); virtual void a4_005E7750(); virtual const char *Name(); };

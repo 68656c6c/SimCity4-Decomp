@@ -208,4 +208,3 @@ void cSC4PathView_007DD0D0::DrawPath(SC4DrawContext *context, tPath_007DD0D0 *pa
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

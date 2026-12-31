@@ -22,4 +22,3 @@ int R3_007C6BC0::FUN_007c6bc0(float a1, float a2)
     return Shake_007C6BC0(&s, 0);
 }
 #pragma code_seg()
-// submitted: pilot1-c; model claude-opus-5-5

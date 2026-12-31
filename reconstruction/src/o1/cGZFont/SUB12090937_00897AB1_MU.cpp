@@ -5,8 +5,8 @@ typedef unsigned short uint16_t;
 typedef unsigned char uint8_t;
 
 struct cReset_00897AB1 { void Reset(); };   // 0x008982BA
-struct T2KObjM_00897AB1 { char pad_0xad[0x6c]; int f6c; char pad_0xad70[4]; int f74; char pad_0xad78[4]; int f7c; };
-struct T2KHolder_00897AB1 { char pad_0xad[8]; T2KObjM_00897AB1 *obj; char pad_0xc[0x24 - 0xc]; int kind; };
+struct T2KObjM_00897AB1 { char unknown_0x00[0x6c]; int f6c; char unknown_0x70[4]; int f74; char unknown_0x78[4]; int f7c; };
+struct T2KHolder_00897AB1 { char unknown_0x00[8]; T2KObjM_00897AB1 *obj; char pad_0xc[0x24 - 0xc]; int kind; };
 void T2K_SetSize_00897AB1(T2KObjM_00897AB1 *obj, int a, int b, int c, int *rect, int d, int *out);   // 0x0089DC9A
 
 class cFontX_00897AB1
@@ -14,7 +14,7 @@ class cFontX_00897AB1
 public:
 	void SetScale_00897AB1(float sx, float sy);   // 0x0089854E
 	bool SetSize(uint32_t sz);           // 0x00897AB1
-	char pad_0xad00[0x38];
+	char unknown_0x00[0x38];
 	uint32_t size;           // +0x38
 	uint32_t lineHeight;     // +0x3C
 	char pad_0x40[0x68 - 0x40];
@@ -72,4 +72,3 @@ bool cFontX_00897AB1::SetSize(uint32_t sz)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

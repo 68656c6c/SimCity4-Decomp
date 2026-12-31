@@ -148,4 +148,3 @@ void MpegDecoder_00A6832D::ReadScaleFactors(int ch, int gr)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

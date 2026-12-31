@@ -172,4 +172,3 @@ void cSC4Automaton_0050E620::ReplaceModelInstance(cAutomatonModel_0050E620 *oldM
     Refresh_0050E620();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

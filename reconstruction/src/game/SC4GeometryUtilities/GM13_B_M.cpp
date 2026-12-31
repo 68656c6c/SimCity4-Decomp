@@ -5,7 +5,7 @@ template <> struct Fill<0> {};
 
 struct G13F_b { void Notify(int, int); };
 extern char DAT_00b21d34;
-struct G13K { char pad_0xad[0xa2c]; G13F_b *f; void SetMaxCSI(unsigned char); };
+struct G13K { char unknown_0x00[0xa2c]; G13F_b *f; void SetMaxCSI(unsigned char); };
 #pragma code_seg(".text$00524BF0")
 void G13K::SetMaxCSI(unsigned char c) { DAT_00b21d34 = c; if (f) f->Notify(4, c); }
 
@@ -19,7 +19,7 @@ struct G13M { bool Base(int, int *); void Hdl(); bool DoWinProcMessage(int, int 
 bool G13M::DoWinProcMessage(int a, int *p) { if (*p == 0x9b1552d8) { Hdl(); return true; } return Base(a, p); }
 
 extern const double DAT_00aba6b8;
-struct G13N { char pad_0xad[0xf0]; float z; char pad_0xad2[0x14]; int v; int GetVirtualZoom(); };
+struct G13N { char unknown_0x00[0xf0]; float z; char unknown_0xf4[0x14]; int v; int GetVirtualZoom(); };
 #pragma code_seg(".text$007CBC40")
 int G13N::GetVirtualZoom() { if (z > DAT_00aba6b8) return v + 1; return v; }
 

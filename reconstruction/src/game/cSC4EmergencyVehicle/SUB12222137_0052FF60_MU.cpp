@@ -1,4 +1,3 @@
-//@@block 0052FF60
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -8,14 +7,21 @@
 class cIGZMessageServer_0052FF60
 {
 public:
-	V4 V4 V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void PostMessage(unsigned int type, unsigned int data1, void *data2, unsigned int data3, unsigned int data4);   // +0x2c
 };
 extern cIGZMessageServer_0052FF60 *DAT_00b43cb8_0052FF60;
 class cISC4Occupant_0052FF60
 {
 public:
-	V16 V4 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual bool IsOccupantGroup(unsigned int group);         // +0x58
 };
 class cSC4EmergencyVehicle_0052FF60
@@ -93,4 +99,3 @@ void cSC4EmergencyVehicle_0052FF60::SetDispatchState(int newState)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

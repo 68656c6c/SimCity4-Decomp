@@ -1,14 +1,9 @@
-//@@block 00489490
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 struct D4Msg { unsigned t, a, b; };
-struct D4Q { V1 V1 V1 virtual bool Has(int); };
+struct D4Q { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Has(int); };
 struct D4Ch {
     void* vt; int x4; D4Q* q;
     bool BaseDoMessage(D4Msg* m);

@@ -1,4 +1,3 @@
-//@@block 00733F30
 struct G110I_00733F30_00733F30 {
     virtual void v0_00733F30(); virtual void v1_00733F30(); virtual void v2_00733F30(); virtual void v3();
     virtual void v4(); virtual void v5_00733F30(); virtual void v6_00733F30(); virtual void v7_00733F30();
@@ -7,7 +6,7 @@ struct G110I_00733F30_00733F30 {
     virtual bool S34(int a);
 };
 struct G110_00733F30_00733F30 {
-    char pad_0xad[0x40];
+    char unknown_0x00[0x40];
     G110I_00733F30_00733F30 *f40;
     char pad_0x44[0x99 - 0x44];
     char f99;

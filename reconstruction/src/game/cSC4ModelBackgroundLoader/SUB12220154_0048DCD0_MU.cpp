@@ -242,6 +242,3 @@ int cSC4ModelBackgroundLoader::Run()
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4ModelBackgroundLoader/SUB12220154_0048DCD0_MU.cpp
-// merge-vas: 0048E460

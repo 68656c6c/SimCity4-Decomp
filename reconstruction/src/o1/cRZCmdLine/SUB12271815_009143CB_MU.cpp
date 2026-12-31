@@ -55,4 +55,3 @@ bool cRZCmdLine::IsSwitchPresent(const cIGZString &searchTerm, cIGZString &value
 }
 
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

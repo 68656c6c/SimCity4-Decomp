@@ -3,7 +3,7 @@
 typedef unsigned int uint32_t;
 
 #include <new>
-void* FUN_0090cf54_00818210(unsigned n);
+void *RZSTLAlloc(unsigned size);
 extern const char* DAT_00b0ee4c_00818210;
 extern char PTR_FUN_00abfca8_00818210;
 struct VB818_00818210 { void* vt; VB818_00818210() { vt = &PTR_FUN_00abfca8_00818210; } };
@@ -11,7 +11,7 @@ struct Thr818_00818210 { int a, b; Thr818_00818210(); };
 struct CS818_00818210 { int a, b; CS818_00818210(); };
 struct Addr818_00818210 { int a[4]; Addr818_00818210(int, int); };
 struct LN818_00818210 { LN818_00818210* next; LN818_00818210* prev; char v[0x20]; };
-struct L818_00818210 { LN818_00818210* h; L818_00818210() { h = 0; LN818_00818210* n = (LN818_00818210*)FUN_0090cf54_00818210(sizeof(LN818_00818210)); n->next = n; n->prev = n; h = n; } };
+struct L818_00818210 { LN818_00818210* h; L818_00818210() { h = 0; LN818_00818210* n = (LN818_00818210*)RZSTLAlloc(sizeof(LN818_00818210)); n->next = n; n->prev = n; h = n; } };
 struct X818_00818210 { char pad_u1[0x24]; X818_00818210(); };
 struct T818_00818210 : VB818_00818210 {
     unsigned char f4_00818210; int f8_00818210, fc_00818210, f10;

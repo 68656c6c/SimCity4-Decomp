@@ -1,4 +1,3 @@
-//@@block 005CB9F0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -8,16 +7,25 @@
 struct Vec3_005CB9F0 { float x, y, z; void Set(float a, float b, float c) { x = a; y = b; z = c; } };
 struct cBox_005CB9F0 { Vec3_005CB9F0 mn; Vec3_005CB9F0 mx; void Set(float x0, float z0, float x1, float z1) { mn.Set(x0, 0.0f, z0); mx.Set(x1, 1.0f, z1); } };
 struct cRectI_005CB9F0 { int x1, z1, x2, z2; };
-struct cLotObj_005CB9F0 { V4 V4 V4 V1 V1 virtual void GetRect(cRectI_005CB9F0* r); };
-struct cOccInfo_005CB9F0 { V4 V4 V1 V1 virtual void GetBounds(Vec3_005CB9F0* a, Vec3_005CB9F0* b); };
-struct cOccHolder_005CB9F0 { V1 V1 V1 virtual cOccInfo_005CB9F0* GetInfo(); };
+struct cLotObj_005CB9F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void GetRect(cRectI_005CB9F0* r); };
+struct cOccInfo_005CB9F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void GetBounds(Vec3_005CB9F0* a, Vec3_005CB9F0* b); };
+struct cOccHolder_005CB9F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual cOccInfo_005CB9F0* GetInfo(); };
 struct cGridConv_005CB9F0 { V64 V16 V16 virtual void CellToWorld(int x, int z, float* wx, float* wz); };
 extern cGridConv_005CB9F0* g_b43cec_005CB9F0;
 extern float g_b0a7d0_005CB9F0;
 __forceinline const float& FMax_005CB9F0(const float& a, const float& b) { return (a < b) ? b : a; }
 __forceinline const float& FMin_005CB9F0(const float& a, const float& b) { return (b < a) ? b : a; }
 struct cSC4ConstructionOccupant_005CB9F0 {
-    char pad_0xad0[0x68];
+    char unknown_0x00[0x68];
     cLotObj_005CB9F0* m_68;
     cOccHolder_005CB9F0* m_6c;
     void DivideLot(cBox_005CB9F0* out);
@@ -48,4 +56,3 @@ void cSC4ConstructionOccupant_005CB9F0::DivideLot(cBox_005CB9F0* out)
     out[7].Set(wa, m4, m1, d);
 }
 #pragma code_seg()
-// submitted: exp-f; model claude-opus-5-5

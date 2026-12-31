@@ -1,19 +1,25 @@
-//@@block 0057DC20
-#define D1(a) virtual void a();
-#define D4(a) D1(a##0) D1(a##1) D1(a##2) D1(a##3)
-#define D8(a) D4(a##P) D4(a##Q)
-#define D16(a) D4(a##A) D4(a##B) D4(a##C) D4(a##D)
-#define D32(a) D16(a##X) D16(a##Y)
-void *__cdecl Alloc_0090CF54(unsigned n);
-void __cdecl Free_0090CF63(void *p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct Str_0057DC20 { void *vt; char *b, *e, *c; int z; };
-#define SINIT(s) s.b = 0; s.e = 0; s.c = 0; s.b = (char *)Alloc_0090CF54(8); s.e = s.b; s.c = s.b + 8; *s.b = 0; s.vt = (void *)0xa80810; s.z = 0;
-#define SFREE(s) s.vt = (void *)0xa80810; if (s.b) Free_0090CF63(s.b);
+#define SINIT(s) s.b = 0; s.e = 0; s.c = 0; s.b = (char *)RZSTLAlloc(8); s.e = s.b; s.c = s.b + 8; *s.b = 0; s.vt = (void *)0xa80810; s.z = 0;
+#define SFREE(s) s.vt = (void *)0xa80810; if (s.b) RZSTLFree(s.b);
 extern char DAT_00a9e858[];
 int __cdecl FUN_0090f574(Str_0057DC20 *s, const char *fmt, ...);
-struct O_0057DC20 { D32(a) D8(b) D1(c0) virtual void V41(Str_0057DC20 *, Str_0057DC20 *); virtual void V42(); virtual void V43(Str_0057DC20 *); };
+struct O_0057DC20 {
+    virtual void aXA0(); virtual void aXA1(); virtual void aXA2(); virtual void aXA3();
+    virtual void aXB0(); virtual void aXB1(); virtual void aXB2(); virtual void aXB3();
+    virtual void aXC0(); virtual void aXC1(); virtual void aXC2(); virtual void aXC3();
+    virtual void aXD0(); virtual void aXD1(); virtual void aXD2(); virtual void aXD3();
+    virtual void aYA0(); virtual void aYA1(); virtual void aYA2(); virtual void aYA3();
+    virtual void aYB0(); virtual void aYB1(); virtual void aYB2(); virtual void aYB3();
+    virtual void aYC0(); virtual void aYC1(); virtual void aYC2(); virtual void aYC3();
+    virtual void aYD0(); virtual void aYD1(); virtual void aYD2(); virtual void aYD3();
+    virtual void bP0(); virtual void bP1(); virtual void bP2(); virtual void bP3();
+    virtual void bQ0(); virtual void bQ1(); virtual void bQ2(); virtual void bQ3();
+    virtual void vfn_0xa0();
+    virtual void V41(Str_0057DC20 *, Str_0057DC20 *); virtual void V42(); virtual void V43(Str_0057DC20 *); };
 struct cSC4DisasterInstanceRiot_0057DC20 {
-    char pad_0xad[0x4c];
+    char unknown_0x00[0x4c];
     unsigned cnt;
     void UpdateRiotEffects(O_0057DC20 *o, int idx);
 };

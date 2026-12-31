@@ -1,4 +1,3 @@
-//@@block 0058BAE0
 // @place 0058BAE0 ??$_M_range_insert@PAUE16@@@?$vector@UE16@@V?$allocator@UE16@@@_STL@@@_STL@@QAEXPAUE16@@00ABUforward_iterator_tag@1@@Z
 #include <vector>
 struct E16 { int a[4]; E16(const E16 &o); E16 &operator=(const E16 &o); ~E16(); };

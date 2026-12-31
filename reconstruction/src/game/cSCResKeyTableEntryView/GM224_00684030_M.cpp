@@ -110,7 +110,7 @@ struct G224C_L_00684030 {
 };
 struct G224C_V_00684030 { virtual void vfn_0x0();virtual void vfn_0x4();virtual void vfn_0x8();virtual void vfn_0xc();virtual void vfn_0x10();virtual void vfn_0x14();virtual void vfn_0x18();virtual void vfn_0x1c();virtual void vfn_0x20();virtual void vfn_0x24();virtual void vfn_0x28();virtual void vfn_0x2c();virtual void vfn_0x30();virtual void Do(int); };
 struct G224C_S_00684030 {
-    char pad_0xad[8]; char h8; char pad_0x9[0x104-9]; G224C_L_00684030 *lst;
+    char unknown_0x00[8]; char h8; char pad_0x9[0x104-9]; G224C_L_00684030 *lst;
     void deleteKey();
     void F_683de0(int);
 };

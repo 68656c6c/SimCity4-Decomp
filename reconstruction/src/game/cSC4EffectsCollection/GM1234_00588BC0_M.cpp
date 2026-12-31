@@ -1,4 +1,3 @@
-//@@block 00588BC0
 inline void *operator new(unsigned, void *p) { return p; }
 struct G184S_00588BC0 { int a, b, c; void F408420(int x, int y, void *z); };
 struct G184E_00588BC0 { int k; int a, b, c; G184E_00588BC0(int kk) : k(kk), a(0), b(0), c(0) {} };

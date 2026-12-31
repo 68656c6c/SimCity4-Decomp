@@ -1,17 +1,27 @@
-//@@block 00604920
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Fmt1_00604920 { int a, b; Fmt1_00604920(int x, int y) : a(x), b(y) {} Fmt1_00604920(const Fmt1_00604920& o) : a(o.a), b(o.b) {} };
-struct Buf1_00604920 { V1 V1 V1 virtual void Init(unsigned w, unsigned h, int f, int bits); V16 V1 V1 virtual void SetPixel(unsigned x, unsigned y, unsigned c); V4 V1 V1 V1 virtual unsigned Color(unsigned char a, unsigned char b, unsigned char c); };
-struct Buf2_00604920 { V1 V1 V1 virtual void Init(unsigned w, unsigned h, Fmt1_00604920 f); V1 V1 virtual bool Lock(int); virtual void Unlock(int); V16 V4 V4 V1 V1 virtual int s34(); virtual int s35(); };
+struct Buf1_00604920 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Init(unsigned w, unsigned h, int f, int bits);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void SetPixel(unsigned x, unsigned y, unsigned c);
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual unsigned Color(unsigned char a, unsigned char b, unsigned char c); };
+struct Buf2_00604920 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Init(unsigned w, unsigned h, Fmt1_00604920 f); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual bool Lock(int); virtual void Unlock(int);
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual void vfn_0x80(); virtual void vfn_0x84();
+    virtual int s34(); virtual int s35(); };
 struct Tex1_00604920 { char pad_u1[8]; unsigned w; unsigned h; char pad_0x10[4]; unsigned fmt; char pad_0x18[4]; unsigned char** data; };
-struct Res1_00604920 { V1 V1 virtual void Release(); virtual Tex1_00604920* Get(); };
-struct Mgr1_00604920 { V1 V1 V1 virtual bool GetRes(void* key, unsigned type, Res1_00604920** r, int, int); };
-struct Com1_00604920 { V1 V1 V1 virtual bool Create(unsigned clsid, unsigned iid, void** p); };
+struct Res1_00604920 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual Tex1_00604920* Get(); };
+struct Mgr1_00604920 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool GetRes(void* key, unsigned type, Res1_00604920** r, int, int); };
+struct Com1_00604920 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Create(unsigned clsid, unsigned iid, void** p); };
 extern Mgr1_00604920* g1_b43ca8_00604920;
 Com1_00604920* GZCOM1_00604920();
 extern "C" void __cdecl f1_8d1a30_00604920(int, int, unsigned char*, unsigned, unsigned, unsigned);
@@ -109,13 +119,3 @@ bool TextureResourceToGZBuffer1_00604920(void* key, void** out)
     return r_939;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-
-// submitted: wave19-a; model claude-opus-5-5

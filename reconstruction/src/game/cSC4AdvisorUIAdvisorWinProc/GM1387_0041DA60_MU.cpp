@@ -1,9 +1,8 @@
-//@@block 0041DA60
 struct IU_41_0041DA60 { virtual void a(); virtual void b(); virtual void Release(); };
 struct MNode_41_0041DA60 { int c; MNode_41_0041DA60* p; MNode_41_0041DA60* l; MNode_41_0041DA60* r; };
 struct Map_41_0041DA60 { MNode_41_0041DA60* h; int n; void FUN_0040e050(MNode_41_0041DA60*); };
 struct List_41_0041DA60 { void* h; void FUN_00473ec0(); };
-void FUN_0090cf63_0041DA60(void*);
+void RZSTLFree(void *block);
 extern char PTR_FUN_00a83548_0041DA60[];
 extern char PTR_FUN_00a83538_0041DA60[];
 struct C_41_0041DA60 {
@@ -32,11 +31,11 @@ void C_41_0041DA60::FUN_0041da60()
         m->n = 0;
     }
     if (m->h)
-        FUN_0090cf63_0041DA60(m->h);
+        RZSTLFree(m->h);
     List_41_0041DA60* l = &m60;
     l->FUN_00473ec0();
     if (l->h)
-        FUN_0090cf63_0041DA60(l->h);
+        RZSTLFree(l->h);
     if (m5c)
         m5c->Release();
     IU_41_0041DA60** p = &b[7];

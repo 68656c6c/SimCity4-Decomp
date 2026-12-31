@@ -1,4 +1,3 @@
-//@@block 00449500
 int __stdcall FUN_00449500_00449500(int arg1);
 
 

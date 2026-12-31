@@ -5,22 +5,27 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct LyItem_00430CE0 {
-    V1 virtual void AddRef(); virtual void Release(); V4 V1 V1 virtual int GetW(); virtual int GetH();
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+        virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+        virtual void vfn_0x1c(); virtual void vfn_0x20();
+        virtual int GetW(); virtual int GetH();
 };
 struct LySrc_00430CE0 {
-    V1 virtual void AddRef(); virtual void Release(); V4 virtual int Count(); virtual LyItem_00430CE0 *Get(int);
-    V4 virtual void SetState(int, int);
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+        virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+        virtual int Count(); virtual LyItem_00430CE0 *Get(int);
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void SetState(int, int);
 };
 struct LyProv_00430CE0 { V16 V16 V16 V4 V4 V4 virtual LySrc_00430CE0 *GetB(); virtual LySrc_00430CE0 *GetA(); };
 struct LyWin_00430CE0 { V16 V16 V4 V4 V1 virtual int MinW(); virtual int MinH(); V4 V4 V1 V1 virtual void SetMin(int, int); };
-struct LyHost_00430CE0 { V1 V1 V1 virtual LyWin_00430CE0 *GetWin(); };
+struct LyHost_00430CE0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual LyWin_00430CE0 *GetWin(); };
 struct LyVec_00430CE0 {
     LyItem_00430CE0 **b, **e, **c;
     LyItem_00430CE0 **Erase(LyItem_00430CE0 **f, LyItem_00430CE0 **l);
     void Resize(int n);
 };
 struct LyLayer_00430CE0 {
-    char pad_0xad[0x14];
+    char unknown_0x00[0x14];
     LySrc_00430CE0 *cur;
     LyProv_00430CE0 *prov;
     LyHost_00430CE0 *host;
@@ -123,4 +128,3 @@ bool LyLayer_00430CE0::Update()
         win->SetMin(mw, mh);
     return items.b != items.e;
 }
-// submitted: draft2-a; model claude-opus-5-5

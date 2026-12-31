@@ -41,4 +41,3 @@ unsigned int FUN_0086d4b0_0086D4B0(Dst86_0086D4B0 *d, Src86_0086D4B0 *s)
     return 1;
 }
 #pragma code_seg()
-// submitted: x3-a; model claude-opus-5-5

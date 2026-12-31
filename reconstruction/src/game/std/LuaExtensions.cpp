@@ -12,6 +12,8 @@
 #include "cRZString.h"
 #include "cS3DVector3.h"
 #include "cISCLua.h"
+#include "cLUAExtensionsCollector.h"
+#include "cLUAExtensionsCollectorUI.h"
 
 // ---- Lua extension stubs (cLUAExtensionsCollector, game.* Lua functions).
 // Names are from the Mac build (LUAExtension_*); stand-in interfaces use offsets only.
@@ -464,17 +466,6 @@ int __cdecl LUAExtension_combine_guids(lua_State *L);   // 0x0040AD10
 int __cdecl LUAExtension_dofile_from_resource(lua_State *L);   // 0x005FC020
 int __cdecl LUAExtension_print(lua_State *L);   // 0x005FB850
 int __cdecl LUAExtension_camera_jump(lua_State *L);   // 0x0040AF90 (near miss: dec/w23_lua_nm.cpp)
-
-class cLUAExtensionsCollector
-{
-public:
-	cLUAExtensionsCollector();   // 0x0040B8D0
-};
-class cLUAExtensionsCollectorUI
-{
-public:
-	cLUAExtensionsCollectorUI();   // 0x0040CAB0
-};
 
 #pragma code_seg(".text$0040B8D0")
 cLUAExtensionsCollector::cLUAExtensionsCollector()

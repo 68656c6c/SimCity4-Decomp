@@ -34,4 +34,3 @@ void lib1_A29FA0(int *src, int *dst, int sstride, int dstride, int w, int h)
 		src += sstride;
 	}
 }
-// submitted: m2-a; model opus

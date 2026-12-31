@@ -6,17 +6,16 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 void* GZNewArray_0069D240(unsigned n);
 extern char VT_00a80784[], VT_00a878c0[], VT_00a878a4_0069D240[];
 struct GridA_0069D240 { void* vt0; };
 struct GridB_0069D240 { void* vt1; __forceinline GridB_0069D240() { vt1 = VT_00a80784; } };
 struct cISC4SimGrid_0069D240 {
-    V1 virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
     virtual void Init();
-    V1 V1
+    virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual void SetInstanceID(unsigned long id);
-    V1 V1
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
     virtual void SetTractSize(int m);
 };
 struct BldGrid_0069D240 : GridA_0069D240, GridB_0069D240 {
@@ -42,22 +41,40 @@ struct BldGrid_0069D240 : GridA_0069D240, GridB_0069D240 {
 };
 struct cSC4Demand_0069D240 {
     cSC4Demand_0069D240();
-    char pad_0xad[0x54];
+    char unknown_0x00[0x54];
     void* operator new(unsigned n) { return GZNewArray_0069D240(n); }
 };
-struct IRef_0069D240 { V1 virtual void AddRef(); virtual void Release(); };
+struct IRef_0069D240 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct IResMgr_0069D240 {
-    V1 virtual void AddRef(); virtual void Release(); V4
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+        virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual int GetA();
     virtual int GetB();
 };
-struct IAudio_0069D240 { V16 V1 V1 V1 virtual void Register(void* t, int kind, cRZString& name, int f); };
-struct IMsgServer_0069D240 { V1 virtual void AddRef(); V1 V1 V1 virtual void AddNotification(void* t, unsigned long id); };
-struct ICheats_0069D240 { V4 V1 V1 virtual void Register(unsigned long id, const char* name, int f); };
-struct IStrings_0069D240 { V1 V1 V1 virtual void SetString(unsigned long id, cRZString& s); V1 V1 V1 virtual void Bind(void* t, unsigned long id); };
-struct IExemplarCB_0069D240 { V1 V1 virtual void Release(); V4 virtual void Add(void* fn, void* self); };
+struct IAudio_0069D240 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void Register(void* t, int kind, cRZString& name, int f); };
+struct IMsgServer_0069D240 { virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void AddNotification(void* t, unsigned long id); };
+struct ICheats_0069D240 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Register(unsigned long id, const char* name, int f); };
+struct IStrings_0069D240 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void SetString(unsigned long id, cRZString& s);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Bind(void* t, unsigned long id); };
+struct IExemplarCB_0069D240 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Add(void* fn, void* self); };
 struct cISC4City {
-    V1 virtual void AddRef(); V16
+    virtual void vfn_0x00(); virtual void AddRef();
+        virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+        virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+        virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+        virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
     virtual int Query(void** out, unsigned long id);
 };
 struct IZoneMgr_0069D240 { V1 virtual void AddRef(); V16 V16 virtual IRef_0069D240* Get88(); };
@@ -213,4 +230,3 @@ bool cSC4BuildingDevelopmentSimulator_0069D240::Init()
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

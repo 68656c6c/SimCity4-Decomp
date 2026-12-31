@@ -1,4 +1,3 @@
-//@@block 0062A1D0
 struct T4_286_0062A1D0 { int a[3]; T4_286_0062A1D0(const T4_286_0062A1D0& o); };
 struct T7_286_0062A1D0 { int a[3]; T7_286_0062A1D0(const T7_286_0062A1D0& o); };
 struct U_286_0062A1D0 { int a[3]; U_286_0062A1D0(const U_286_0062A1D0& o); };
@@ -30,4 +29,3 @@ S286_0062A1D0_0062A1D0::S286_0062A1D0_0062A1D0(const S286_0062A1D0_0062A1D0& o)
 {
 }
 #pragma code_seg()
-// submitted: wave22-b; model claude-opus-5-5

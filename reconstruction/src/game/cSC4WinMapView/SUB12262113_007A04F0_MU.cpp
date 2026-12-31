@@ -52,7 +52,8 @@ public:
 class cIGZFontManager_007A04F0_007A04F0
 {
 public:
-	V4 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual cIGZFont *GetFont(uint32_t id);   // +0x14
 };
 class cIGZService22C2EB1F;
@@ -71,7 +72,9 @@ bool __cdecl nsGZWinUtils_SetWindowVisible_007A04F0(cIGZWin *win, uint32_t id, b
 class cGZWinProcBase_007A04F0_007A04F0
 {
 public:
-	V8 V2 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual cIGZWin *GetMainWindow();   // +0x2c
 };
 
@@ -206,4 +209,3 @@ void cSC4WinMapView_007A04F0_007A04F0::DisplayLegend(uint32_t mode)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

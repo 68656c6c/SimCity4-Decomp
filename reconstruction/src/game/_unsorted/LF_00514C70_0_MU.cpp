@@ -1,4 +1,3 @@
-//@@block 00514C70
 extern const float K_00A81054_00514C70;
 extern const float K_00A8FAF0_00514C70;
 extern const float K_00A95D3C_00514C70;

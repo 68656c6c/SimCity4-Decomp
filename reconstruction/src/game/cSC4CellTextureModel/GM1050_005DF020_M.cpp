@@ -1,15 +1,13 @@
-//@@block 005DF020
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Key { unsigned type, group, inst; };
-struct Info { char pad_0xad[0x17]; unsigned char b17; char rest[4]; };
+struct Info { char unknown_0x00[0x17]; unsigned char b17; char rest[4]; };
 struct TexB { int Release(); };
-struct TexMgr { V4 V1 V1 virtual void Find(Key *k, TexB **t); V1 virtual void GetInfo(TexB *t, Info *i); };
+struct TexMgr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Find(Key *k, TexB **t); virtual void vfn_0x1c(); virtual void GetInfo(TexB *t, Info *i); };
 extern TexMgr *DAT_00b43cd4;
 struct cSC4CellTextureModel {
-    char pad_0xad[0x34]; int f34; char pad_0x38[0xc]; bool f44; char pad_0x45[3]; TexB *f48;
+    char unknown_0x00[0x34]; int f34; char pad_0x38[0xc]; bool f44; char pad_0x45[3]; TexB *f48;
     bool LoadTextures(int a);
 };
 #pragma code_seg(".text$005DF020")

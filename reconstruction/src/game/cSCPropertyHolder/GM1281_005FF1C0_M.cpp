@@ -1,4 +1,3 @@
-//@@block 005FF1C0
 struct __declspec(novtable) G1281A_F1C0 {
     int a, b, c, d;
     virtual void a0() = 0;

@@ -1,4 +1,3 @@
-#define D4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 struct G269_O_0050B540 {
     virtual void a0();
     virtual void AddRef();

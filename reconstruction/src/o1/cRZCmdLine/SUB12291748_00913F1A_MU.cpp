@@ -86,4 +86,3 @@ int cRZCmdLine_00913F1A::GetIndexOfSwitch(char option, int startIndex) const
 }
 
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

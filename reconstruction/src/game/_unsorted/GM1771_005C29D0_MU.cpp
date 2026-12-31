@@ -1,4 +1,3 @@
-//@@block 005C29D0
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 extern "C" void* __cdecl memmove(void*, const void*, unsigned int);
 #pragma intrinsic(memcpy)

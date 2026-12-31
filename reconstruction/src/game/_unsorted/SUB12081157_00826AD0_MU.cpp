@@ -18,4 +18,3 @@ bool TS_00826AD0::Blt(unsigned src, const Rect_00826AD0 *r1, const Rect_00826AD0
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

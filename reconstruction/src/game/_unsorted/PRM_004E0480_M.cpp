@@ -1,4 +1,3 @@
-//@@block 004E0480
 struct A12RS { void* vt; char* b; char* e; char* c; int x; void Trim(); };
 struct A12Vec { A12RS* first; A12RS* last; A12RS* end; void erase(A12RS* f, A12RS* l); void push_back(const A12RS* s); };
 struct A12File {

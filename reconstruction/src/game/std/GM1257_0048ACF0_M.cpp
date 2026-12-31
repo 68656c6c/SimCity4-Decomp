@@ -1,4 +1,3 @@
-//@@block 0048ACF0
 struct G1257Cmp_0048ACF0 { G1257Cmp_0048ACF0() {} };
 void G1257Intro_0048ACF0(unsigned *f, unsigned *l, unsigned *t, int depth, G1257Cmp_0048ACF0 c);
 void G1257Fin_0048ACF0(unsigned *f, unsigned *l, G1257Cmp_0048ACF0 c);

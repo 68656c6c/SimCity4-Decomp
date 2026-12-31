@@ -9,7 +9,6 @@ struct G127_O_00800B80 {
     bool flag;
     G127_O_00800B80 *Ctor_00800b20();
 };
-void *__cdecl GlobalHeapAlloc_005e55e0(int n);
 struct G127_F_00800B80 {
     bool CreateInstance(unsigned id, int a, void **out, int b, int c);
 };
@@ -17,7 +16,7 @@ struct G127_F_00800B80 {
 bool G127_F_00800B80::CreateInstance(unsigned id, int a, void **out, int b, int c)
 {
     if (id == 0x7ab50e44) {
-        void *m = GlobalHeapAlloc_005e55e0(0x54);
+        void *m = operator new(0x54);
         G127_O_00800B80 *o = m ? ((G127_O_00800B80 *)m)->Ctor_00800b20() : 0;
         o->flag = b != 0;
         if (o->Init(a, out)) return true;

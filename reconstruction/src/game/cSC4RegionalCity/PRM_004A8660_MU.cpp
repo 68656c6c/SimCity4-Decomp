@@ -1,4 +1,3 @@
-//@@block 004A8660
 struct G1519U_004A8660_004A8660 { virtual void v0_004A8660(); virtual void v1_004A8660(); virtual void Release(); };
 struct G1519A_004A8660_004A8660 { virtual void v0_004A8660(); virtual void v1_004A8660(); virtual void v2_004A8660(); virtual void v3(); virtual void Free(void *p); };
 struct G1519F_004A8660_004A8660 { virtual void v0_004A8660(); virtual void v1_004A8660(); virtual void v2_004A8660(); virtual void v3(); virtual void v4();

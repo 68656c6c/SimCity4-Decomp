@@ -4,7 +4,7 @@ struct Svc_006E9770 {
     virtual Lot_006E9770 *GetLot(int x, int y, int f);
 };
 extern Svc_006E9770 *DAT_00b43d08;
-struct Tbl_006E9770 { char pad_0xad[0x14]; char *ents; };
+struct Tbl_006E9770 { char unknown_0x00[0x14]; char *ents; };
 struct PL_006E9770 {
     int pad0; int idx; Tbl_006E9770 *t; char dirty; char pad1; short x; short y;
     char pad_0x12[0x20 - 0x12]; Lot_006E9770 *lot;

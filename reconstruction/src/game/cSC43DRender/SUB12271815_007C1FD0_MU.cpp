@@ -59,4 +59,3 @@ void cSC43DRender_007C1FD0::GetFrustumRect(cScreenRect_007C1FD0 &rect, int frust
 	rect = *computed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

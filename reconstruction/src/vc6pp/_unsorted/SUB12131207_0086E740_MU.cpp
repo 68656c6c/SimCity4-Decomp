@@ -3,7 +3,7 @@
 #pragma intrinsic(memcpy, memset)
 
 struct DecodeStream_0086E740_0086E740 {
-    char pad_0xad[0x1c];
+    char unknown_0x00[0x1c];
     unsigned limit;     // +0x1c
     unsigned pos;       // +0x20
     int avail;          // +0x24 samples left in the block buffer
@@ -42,4 +42,3 @@ int __cdecl ReadSamples_0086E740_0086E740(DecodeStream_0086E740_0086E740 *st, in
     return 1;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

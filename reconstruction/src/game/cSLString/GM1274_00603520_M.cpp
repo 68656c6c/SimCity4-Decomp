@@ -1,4 +1,3 @@
-//@@block 00603520
 #include <string>
 struct gm1274_K_603520 { int a, b, c; gm1274_K_603520(const gm1274_K_603520 &o) : a(o.a), b(o.b), c(o.c) {} };
 struct __declspec(novtable) gm1274_IS_603520 { virtual void f0() = 0; };

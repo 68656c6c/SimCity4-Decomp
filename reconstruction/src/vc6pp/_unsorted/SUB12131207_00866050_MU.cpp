@@ -12,4 +12,3 @@ void FUN_00866050_00866050(S_6050_00866050 *s)
     s->on = 0;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

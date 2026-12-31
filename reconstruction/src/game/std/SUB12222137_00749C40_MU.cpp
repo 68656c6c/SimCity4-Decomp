@@ -62,4 +62,3 @@ bool cSTETerrain_00749C40::PickBreakerPosition(const tCellQueue_00749C40::iterat
 	return IsGoodWaveProducerLocation_00749C40(*x, breakerZ, *orientation);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

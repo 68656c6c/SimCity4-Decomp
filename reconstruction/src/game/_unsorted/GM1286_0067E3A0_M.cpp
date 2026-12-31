@@ -1,4 +1,3 @@
-//@@block 0067E3A0
 #include <hash_map>
 #include <vector>
 struct G1286O_0067E3A0 { int a; };

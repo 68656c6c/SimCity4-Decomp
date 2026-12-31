@@ -9,5 +9,3 @@ void __stdcall FUN_0072a790_0072A790(const R72_0072A790* r, unsigned char dir, R
     else if (dir & 8) Set72_0072A790(out, r->x0, r->y0, r->x0, r->y1 + 1);
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: best draft returned early before writing all four fields and swapped two fields

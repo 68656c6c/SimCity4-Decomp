@@ -1,4 +1,3 @@
-//@@block 004B19F0
 // rewrite of cSC4TrafficNetworkMap occupant-add helper (004B19F0)
 #include <hash_map>
 #include <list>
@@ -16,14 +15,18 @@ struct Occ_4B19F0_004B19F0 {
 struct Lt_4B19F0_004B19F0 { int type; bool on; float a; float b; float cur; };
 struct Isect_4B19F0_004B19F0 {
     Lt_4B19F0_004B19F0 lt[4];
-    char pad_0xad[0x10];
+    char unknown_0x50[0x10];
     std::list<Occ_4B19F0_004B19F0 *> occ;
     bool dirty;
 };
 struct Cell_4B19F0_004B19F0 { unsigned id; char pad_u1[0x50]; Cell_4B19F0_004B19F0 *next; };
 typedef std::hash_map<unsigned, Isect_4B19F0_004B19F0> Map_4B19F0_004B19F0;
 struct Net_4B19F0_004B19F0 {
-    V4 V4 V4 V1 V1 virtual Cell_4B19F0_004B19F0 *f14(int, int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual Cell_4B19F0_004B19F0 *f14(int, int);
     char pad_u2[0x24];
     Map_4B19F0_004B19F0 map;
     void FUN_004ae850_004B19F0(unsigned, Isect_4B19F0_004B19F0 *, bool);

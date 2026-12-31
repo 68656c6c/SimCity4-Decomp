@@ -1,4 +1,3 @@
-//@@block 006CFAC0
 struct Obj6C_006CFAC0 { virtual void v0_006CFAC0(); virtual int AddRef(); virtual int Release(); virtual void v3(); virtual void v4(); virtual int GetId(); };
 struct Arc6C_006CFAC0 {
     Obj6C_006CFAC0 *p;

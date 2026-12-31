@@ -36,4 +36,3 @@ void __cdecl FUN_008571d0_008571D0(unsigned *r, int n, Surf_857_008571D0 dst,
     while (--n != 0);
 }
 #pragma code_seg()
-// submitted: l3-a; model claude-opus-5-5

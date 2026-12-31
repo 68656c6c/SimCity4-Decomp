@@ -1,13 +1,12 @@
-//@@block 006AB810
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #pragma pack(push, 4)
 struct G14l_Dept_006AB810 {
-    V4 virtual int GetType(); V4 V1 virtual __int64 GetCost(); V4 V4 virtual bool IsLocked();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual int GetType();
+        virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+        virtual void vfn_0x24();
+        virtual __int64 GetCost();
+        virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+        virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+        virtual bool IsLocked();
     char pad_u1[0x3c]; __int64 funding;
 };
 #pragma pack(pop)

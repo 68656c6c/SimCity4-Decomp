@@ -4,8 +4,7 @@ extern char g_fl6A_006A13E0;
 extern O6A_006A13E0** g_b6A_006A13E0;
 extern O6A_006A13E0** g_e6A_006A13E0;
 extern char D6A_006A13E0[];
-void f90cf63_6A_006A13E0(void*);
-void f5e5620_6A_006A13E0(void*);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$006A13E0")
 bool F6A13E0_006A13E0()
 {
@@ -23,9 +22,9 @@ bool F6A13E0_006A13E0()
                     *ps_vt = D6A_006A13E0;
                     if (o->p)
                     {
-                        f90cf63_6A_006A13E0(o->p);
+                        RZSTLFree(o->p);
                     }
-                    f5e5620_6A_006A13E0(o);
+                    operator delete(o);
                 }
             }
         }

@@ -8,7 +8,7 @@ struct IdSrc_0050C6A0 { virtual void vfn_0x0(); virtual void v04_0050C6A0(); vir
 struct I3i_0050C6A0 { virtual void vfn_0x0(); virtual void v04_0050C6A0(); virtual void v08_0050C6A0(); virtual IdSrc_0050C6A0* GetSrc(); };
 typedef std::hash_map<unsigned int, int> HM_0050C6A0;
 struct S842c_0050C6A0 {
-    char pad_0xad[0xa64];
+    char unknown_0x00[0xa64];
     HM_0050C6A0 counts;
     char HandleNewBuilding(I3i_0050C6A0* a);
 };
@@ -29,4 +29,3 @@ char S842c_0050C6A0::HandleNewBuilding(I3i_0050C6A0* a)
     return 1;
 }
 #pragma code_seg()
-// submitted: draft6-c; model claude-opus-5-5

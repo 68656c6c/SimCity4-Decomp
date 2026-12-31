@@ -1,24 +1,21 @@
-//@@block 007A54D0
 #include <vector>
 #include <algorithm>
 #include "cIGZMessageTarget2.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V1 V16 V16
 template <class T> struct W_prmw_007A54D0 { T v; W_prmw_007A54D0() {} W_prmw_007A54D0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_007A54D0 &operator=(T x) { v = x; return *this; } };
 struct MsgData_007A54D0 { W_prmw_007A54D0<int> m0; int m4; };
 struct cIGZMessage2 {
-    V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual unsigned GetType();
-    V4 V1
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24();
     virtual MsgData_007A54D0* Get10();
-    V4
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
     virtual MsgData_007A54D0* Get15();
 };
-struct ATMObj_007A54D0 { V4 V1 virtual void Add(cIGZMessageTarget2*, int); virtual void Remove(cIGZMessageTarget2*, int); };
+struct ATMObj_007A54D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Add(cIGZMessageTarget2*, int); virtual void Remove(cIGZMessageTarget2*, int); };
 ATMObj_007A54D0* ATM_007A54D0();
 int GetCurrentSystemMillisecondTime_007A54D0();
 struct WinBase_007A54D0 { virtual void w0_007A54D0(); };

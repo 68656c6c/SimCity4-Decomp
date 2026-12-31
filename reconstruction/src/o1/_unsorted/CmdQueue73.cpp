@@ -26,7 +26,7 @@ struct tDq
 
 struct tQ
 {
-	char pad_0xad[0xC];
+	char unknown_0x00[0xC];
 	tDq q;
 	bool PopIfMany();
 	uint32_t Peek();

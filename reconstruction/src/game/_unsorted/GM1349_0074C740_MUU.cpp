@@ -1,4 +1,3 @@
-//@@block 0074C740
 void __cdecl Free_74C740_0074C740_0074C740(void *p);
 struct B1_74C740_0074C740_0074C740 { virtual void a0_0074C740_0074C740(); };
 struct B2_74C740_0074C740_0074C740 { virtual void b0_0074C740_0074C740(); };

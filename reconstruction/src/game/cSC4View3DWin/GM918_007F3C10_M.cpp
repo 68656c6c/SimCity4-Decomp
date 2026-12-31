@@ -1,11 +1,10 @@
-//@@block 007F3C10
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-void * __cdecl FUN_0090cf54(unsigned);
-void __cdecl FUN_0090cf63(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern unsigned DAT_00abc054, DAT_00abc014, DAT_00abc044, DAT_00abc058;
 struct RbNode { char color; RbNode *parent, *left, *right; };
 struct RbRes { void *it; int ok; };
@@ -19,7 +18,7 @@ struct RbSet {
     __forceinline RbSet()
     {
         head = 0;
-        head = (RbNode *)FUN_0090cf54(0x14);
+        head = (RbNode *)RZSTLAlloc(0x14);
         size = 0;
         head->color = 0;
         head->parent = 0;
@@ -38,15 +37,15 @@ struct RbSet {
         }
         if (head != 0)
         {
-            FUN_0090cf63(head);
+            RZSTLFree(head);
         }
     }
 };
-struct Menu { V1 V1 virtual void Release(); };
+struct Menu { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct Msg712 { int f0, f4; unsigned f8; };
 struct View3D712 {
     V16 V16 V16 V4 V4 V4 virtual void CloseMenu();
-    char pad_0xad[0x200];
+    char unknown_0x04[0x200];
     unsigned f204;
     Menu *FUN_007f06b0(unsigned, RbSet *, RbSet *, int, int);
     void FUN_007eaeb0(unsigned, int, unsigned, Menu *, unsigned, void *);

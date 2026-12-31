@@ -50,4 +50,3 @@ void cSC4WatercraftManager_0056CFE0::Done(cIGZUnknown *key, cIGZUnknown *value)
 		it->second.Reset();
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

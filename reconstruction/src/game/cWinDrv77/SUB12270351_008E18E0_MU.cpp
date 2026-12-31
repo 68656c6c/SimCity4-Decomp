@@ -106,7 +106,3 @@ void cWinDrv77_008E18E0::Present(i32_008E18E0 x, i32_008E18E0 y, i32_008E18E0 w,
 	}
 }
 #pragma code_seg()
-
-// needs-merge-with: src/game/cWinDrv77_008E18E0/SWWinDrv77.cpp
-// needs-merge-with: src/game/cWinDrv77_008E18E0/SWWinDrv77.cpp
-// submitted: noratheexplora; model Claude Opus 5.6

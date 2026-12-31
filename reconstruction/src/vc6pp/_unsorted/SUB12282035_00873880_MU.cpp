@@ -22,4 +22,3 @@ void MssFirRun_00873880(MssFirFilter_00873880 *f, int n, float *src, float *dst)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

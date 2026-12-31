@@ -1,18 +1,24 @@
-//@@block 00554040
 #undef VP_
 #undef VP
 #undef V1
 #undef V4
 #undef V16
-#undef V64
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Occ55_00554040 { V1 virtual void AddRef(); virtual void Release(); V4 V1 virtual void GetPos(float *); V1 V1 virtual void GetRect(int *); };
-struct Chk55_00554040 { V4 V4 V1 V1 virtual bool F28(void *, Occ55_00554040 *, float *); };
+struct Occ55_00554040 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void GetPos(float *);
+    virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void GetRect(int *); };
+struct Chk55_00554040 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual bool F28(void *, Occ55_00554040 *, float *); };
 struct App55_00554040 { V16 V16 V4 V4 V4 V1 V1 V1 virtual Chk55_00554040 *Fbc(); };
 struct Acc55_00554040 {
     int x, z, f8, fc_00554040, f10, f14, f18_00554040, f1c_00554040, f20, f24, f28; Occ55_00554040 *occ_00554040; bool flag; int f34;
@@ -26,13 +32,13 @@ struct Nd55_00554040 { Nd55_00554040 *next; Nd55_00554040 *prev; Acc55_00554040 
 struct Mgr55_00554040 { Nd55_00554040 *head; void UpdateAreas(Acc55_00554040 *); };
 extern App55_00554040 *DAT_00b43cec_00554040;
 extern char DAT_00b22940_00554040[];
-void *__cdecl FUN_0090cf54_00554040(unsigned);
+void *RZSTLAlloc(unsigned size);
 #pragma code_seg(".text$00554040")
 Acc55_00554040 *__fastcall FUN_00554040_00554040(Mgr55_00554040 *s, int, Occ55_00554040 *occ_00554040, int a2, int a3)
 {
     Nd55_00554040 *h = s->head;
     Acc55_00554040 tmp;
-    Nd55_00554040 *n = (Nd55_00554040 *)FUN_0090cf54_00554040(0x40);
+    Nd55_00554040 *n = (Nd55_00554040 *)RZSTLAlloc(0x40);
     if (&n->v)
     {
         new (&n->v) Acc55_00554040(tmp);

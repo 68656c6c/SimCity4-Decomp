@@ -1,6 +1,6 @@
 struct O_004928C0 { virtual void v0(); virtual void AddRef(); };
 struct E_004928C0 { O_004928C0 *p; char a, b, c; void Cc(const E_004928C0 *s) { p = s->p; if (p) p->AddRef(); a = s->a; b = s->b; c = s->c; } };
-void *__cdecl Alloc_0090CF54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 E_004928C0 *__cdecl Copy_00490A60(E_004928C0 *f, E_004928C0 *l, E_004928C0 *d, const bool *tag);
 E_004928C0 *__cdecl Fill_00490AB0(E_004928C0 *d, unsigned n, const E_004928C0 *x, const bool *tag);
 struct V_004928C0 {
@@ -14,7 +14,7 @@ void V_004928C0::Ovf(E_004928C0 *pos, const E_004928C0 *x, int tag, unsigned fil
 {
     unsigned sz = finish - start;
     unsigned len = sz + Max(sz, fill);
-    E_004928C0 *ns = len ? (E_004928C0 *)Alloc_0090CF54(len * 8) : 0;
+    E_004928C0 *ns = len ? (E_004928C0 *)RZSTLAlloc(len * 8) : 0;
     E_004928C0 *nf = Copy_00490A60(start, pos, ns, &atend);
     if (fill == 1) {
         if (nf) nf->Cc(x);

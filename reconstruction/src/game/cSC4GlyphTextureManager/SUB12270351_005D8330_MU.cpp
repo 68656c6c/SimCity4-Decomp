@@ -135,4 +135,3 @@ bool cSC4GlyphTextureManager_005D8330::DoMessage(cIGZMessage_005D8330 *message)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

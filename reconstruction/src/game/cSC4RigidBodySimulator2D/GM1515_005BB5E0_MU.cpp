@@ -1,4 +1,3 @@
-//@@block 005BB5E0
 void __cdecl RZSTLFree_005BB5E0(void *);
 extern "C" void __cdecl free(void *);
 struct Pool_5BB_005BB5E0 { virtual void *Alloc(); virtual void Free(void *p); };

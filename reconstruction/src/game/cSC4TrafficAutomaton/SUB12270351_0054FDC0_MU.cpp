@@ -1,4 +1,3 @@
-//@@block 0054FDC0
 // cSC4TrafficAutomaton_0054FDC0::DoPathTick (slot +0x204): one step along the path. Returns false when the automaton gave up
 // (its removal state was set) because it could not move on.
 #include <math.h>
@@ -31,7 +30,10 @@ public:
 class cIPathObject_0054FDC0
 {
 public:
-	V16
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual bool vfn_0x40();                              // true: the path supplies the height
 };
 extern cISC4City *DAT_00b43cec_0054FDC0;
@@ -146,4 +148,3 @@ bool cSC4TrafficAutomaton_0054FDC0::DoPathTick(float distance)
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

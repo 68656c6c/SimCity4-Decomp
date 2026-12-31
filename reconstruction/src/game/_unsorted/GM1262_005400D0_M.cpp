@@ -1,4 +1,3 @@
-//@@block 005400D0
 #include <vector>
 #include <new>
 void *G1262Alloc_005400D0(unsigned);

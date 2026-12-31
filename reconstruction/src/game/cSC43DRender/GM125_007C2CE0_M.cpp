@@ -5,7 +5,7 @@ struct cSC43DRender_007C2CE0 {
     virtual void A();
     virtual void B();
     virtual void C();
-    char pad_0xad0[0x4c - 4 - 0];
+    char unknown_0x04[0x4c - 4 - 0];
     char f4c;
     char pad_0x4d[0x8c - 0x4d];
     G125H_007C2CE0 *h;

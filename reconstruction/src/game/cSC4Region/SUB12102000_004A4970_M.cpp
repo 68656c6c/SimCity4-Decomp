@@ -15,7 +15,7 @@ struct cISC4Occupant {
     virtual void GetSize(int* w, int* h);
 };
 struct cSC4CellTracker {
-    char pad_0xad[0x50];
+    char unknown_0x00[0x50];
     CellSet cells;
     bool Overlaps(cISC4Occupant* occ);
 };
@@ -31,4 +31,3 @@ bool cSC4CellTracker::Overlaps(cISC4Occupant* occ)
                 return true;
     return false;
 }
-// submitted: noratheexplora

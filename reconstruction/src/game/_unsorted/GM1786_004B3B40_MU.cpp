@@ -1,4 +1,3 @@
-//@@block 004B3B40
 #include <vector>
 #include <list>
 struct Pool4B3_004B3B40 { void FreePage(void *); void Other(void *); };   // 0x90D031, 0x90CFF9
@@ -26,7 +25,7 @@ struct Node4B3_004B3B40 {
 };
 void __cdecl Free4B3_004B3B40(void *);   // 0x5E5620
 struct Grid4B3_004B3B40 {
-    char pad_0xad[0x18];
+    char unknown_0x00[0x18];
     Node4B3_004B3B40 **cells;
     int w, h;
     void Remove(Node4B3_004B3B40 *);   // 0x4AFB10

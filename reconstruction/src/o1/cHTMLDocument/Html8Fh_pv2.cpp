@@ -15,7 +15,7 @@ class cHTMLDocument
 {
 public:
 	void InsertTextSegment(void *dst, cHTMLElement *sink);   // 0x008FE6E2
-	char pad_0xad0[0x130];
+	char unknown_0x00[0x130];
 	void *f130;
 	char pad_0x134[0x158 - 0x134];
 	void *f158;

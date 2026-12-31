@@ -73,5 +73,3 @@ void cMp3Decoder_00A68AFB::GetLsfScaleFactors(int ch, int gr)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// submitted: noratheexplora

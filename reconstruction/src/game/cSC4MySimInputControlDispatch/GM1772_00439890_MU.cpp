@@ -24,7 +24,9 @@ public:
 class cSC4Advisor
 {
 public:
-    V4(0) V4(1) virtual void vfn_0x20();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
     virtual cISC4PylonOccupant *CreateHeldSim();
     virtual void vfn_0x28();
     virtual void SetSelected(bool selected);
@@ -56,10 +58,14 @@ private:
 class cSC4MySimInputControlDispatch
 {
 public:
-    V4(0) V4(1)
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void SetCursor(uint32_t cursorID);
     virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    V4(3) V4(4) V4(5) V4(6)
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
     virtual void PlayResultSound(int sound);
     bool OnMouseDownL(int x, int y, uint32_t modifiers);
     bool PickOccupant(int x, int y, cISC4PylonOccupant **occupant);   // 0x00439890
@@ -198,24 +204,21 @@ bool cSC4MySimInputControlDispatch::OnMouseDownL(int x, int y, uint32_t modifier
 }
 #pragma code_seg()
 
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4MySimInputControlDispatch/GM1772_00439890_MU.cpp
-// merge-vas: 00439980
-
-//@@block 00439C90
 class cISC4ModelInstance_00439C90
 {
 public:
-    V4(0) V4(1) virtual void vfn_0x20();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
     virtual void SetPosition(const cS3DVector3 &position);
 };
 class cISC4HeldSim_00439C90 : public cIGZUnknown
 {
 public:
     virtual cISC4ModelInstance_00439C90 *GetModel();
-    V4(1) virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
     virtual void SetHighlight(int state);
-    V4(3)
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual bool IsHeld();
 };
 class cISC43DRender_00439C90
@@ -231,7 +234,10 @@ public:
 class cISC4MySimManager_00439C90
 {
 public:
-    V4(0) V4(1) V4(2) virtual void vfn_0x30();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
     virtual cISC4HeldSim_00439C90 *GetHeldSim();
     virtual void vfn_0x38();
     virtual bool CanDropAt(float x, float z);
@@ -248,7 +254,8 @@ private:
 class cSC4MySimInputControlDispatch_00439C90
 {
 public:
-    V4(0) V4(1)
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void SetCursor(uint32_t cursorID);
     bool OnMouseMove(int x, int y, uint32_t modifiers);
     bool PickOccupant(int x, int y, cISC4Occupant **occupant);   // 0x00439890
@@ -326,4 +333,3 @@ bool cSC4MySimInputControlDispatch_00439C90::OnMouseMove(int x, int y, uint32_t 
     return true;
 }
 #pragma code_seg()
-// merge-vas: 00439C90

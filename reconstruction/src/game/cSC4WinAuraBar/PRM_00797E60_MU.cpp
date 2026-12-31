@@ -4,8 +4,7 @@ void __fastcall FUN_0090d957_00797E60(int *p);
 int *__fastcall FUN_00797e60_00797E60(int *p)
 {
     int *c_416;
-    int * c_403 = p;
-    FUN_0099d938_00797E60(c_403);
+    FUN_0099d938_00797E60(p);
     {
         int *q;
         q = p + 0x36;

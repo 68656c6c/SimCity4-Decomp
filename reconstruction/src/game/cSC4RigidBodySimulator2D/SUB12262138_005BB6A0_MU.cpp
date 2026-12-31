@@ -1,4 +1,3 @@
-//@@block 005BB6A0
 #include <hash_map>
 #include <vector>
 #include <algorithm>
@@ -65,4 +64,3 @@ void cCollisionGrid_005BB6A0::Remove(cCollisionBody_005BB6A0 *body)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

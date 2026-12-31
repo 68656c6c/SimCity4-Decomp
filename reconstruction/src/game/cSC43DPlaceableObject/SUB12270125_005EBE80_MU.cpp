@@ -59,4 +59,3 @@ bool cSC43DPlaceableObject_5EBE80_005EBE80::RemoveModel(cIS3DModelInstance *m)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

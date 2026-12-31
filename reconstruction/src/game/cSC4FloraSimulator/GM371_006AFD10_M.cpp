@@ -1,13 +1,14 @@
-#define D1(x) virtual void x();
-#define D4(p) D1(p##0) D1(p##1) D1(p##2) D1(p##3)
 struct U6AFD10_006AFD10 {
     virtual void a0(); virtual void a1(); virtual void Release();
-    D4(u) D4(w) D1(x0)
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c();
     virtual unsigned Flags();
 };
 struct O6AFD10_006AFD10 {
     virtual void QI(unsigned id, U6AFD10_006AFD10 **out);
-    D4(a) D1(b0) D1(b1)
+    virtual void a0(); virtual void a1(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual unsigned Type();
 };
 struct F6AFD10_006AFD10 { bool F(O6AFD10_006AFD10 *o); };

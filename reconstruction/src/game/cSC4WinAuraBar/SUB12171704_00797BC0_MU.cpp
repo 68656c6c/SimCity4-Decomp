@@ -16,4 +16,3 @@ bool cSC4WinAuraBar_797_00797BC0::QueryInterface(unsigned id, void **out)
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

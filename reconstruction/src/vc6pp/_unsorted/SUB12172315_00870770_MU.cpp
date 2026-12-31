@@ -76,5 +76,3 @@ MssObject_00870770 *__cdecl MssCreateObject_00870770(int a, int type, int p3, in
     return obj;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// fixes-bug: old draft filled args[2]/[4]/[8] after the create call and never set the status field

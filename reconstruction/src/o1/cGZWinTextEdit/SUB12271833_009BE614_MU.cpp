@@ -41,5 +41,3 @@ uint32_t cGZWinTextEdit::FixBadCharacterComposition(cRZString &text, const cRZSt
 	return removed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5
-// improves: 009BE614

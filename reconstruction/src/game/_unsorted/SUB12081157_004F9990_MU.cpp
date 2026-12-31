@@ -26,4 +26,3 @@ char C323_004F9990::F(X323_004F9990 *x)
     return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

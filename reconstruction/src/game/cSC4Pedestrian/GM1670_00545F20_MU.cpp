@@ -1,4 +1,3 @@
-//@@block 00545F20
 struct V3_545_00545F20 { int a, b, c; };
 struct Base_545_00545F20 { void ctor(int, V3_545_00545F20); };
 struct Rand_545_00545F20 { int RandomSint32RangeUniform(int, int); };

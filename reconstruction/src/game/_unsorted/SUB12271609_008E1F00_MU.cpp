@@ -193,4 +193,3 @@ void cWinDrv77_008E1F00::Flush()
 	Present(0, 0, width, height, !redrawAll);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

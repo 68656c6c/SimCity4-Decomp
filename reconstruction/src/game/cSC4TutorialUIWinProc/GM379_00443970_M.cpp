@@ -1,5 +1,5 @@
 extern char PTR_FUN_00a80810[];
-void __cdecl FUN_0090cf63(void *);
+void RZSTLFree(void *block);
 struct Str3_00443970 { void *vt; void *p; int x[3]; void Ctor_0040ae00(unsigned id); };
 struct Y3_00443970 {
     virtual void v0(); virtual void AddRef(); virtual void Release();
@@ -29,7 +29,7 @@ bool T3_00443970::F(int a)
             s.Ctor_0040ae00(y->V9());
             H_00443930(&s);
             s.vt = PTR_FUN_00a80810;
-            if (s.p) FUN_0090cf63(s.p);
+            if (s.p) RZSTLFree(s.p);
         }
         y->Release();
     }

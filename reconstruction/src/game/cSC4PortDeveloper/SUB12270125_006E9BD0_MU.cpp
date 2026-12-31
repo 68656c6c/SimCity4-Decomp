@@ -1,6 +1,5 @@
 #include <list>
 #include "cISC4Lot.h"
-#define VFN4_006E9BD0(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 struct sPortStage_006E9BD0                                         // 32 bytes
 {
 	int field_0x00;
@@ -35,13 +34,16 @@ public:
 class cISC4DemandReceiver_006E9BD0
 {
 public:
-	VFN4_006E9BD0(0x0) VFN4_006E9BD0(0x1)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void AddDemand(int demandType, int amount);   // +0x20
 };
 class cSC4PortDeveloper_006E9BD0
 {
 public:
-	VFN4_006E9BD0(0x0) VFN4_006E9BD0(0x1) VFN4_006E9BD0(0x2)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual uint32_t GetTripsForPort_006E9BD0(cPortLot_006E9BD0 *port);      // +0x30
 	virtual void OnStageChange_006E9BD0(cPortLot_006E9BD0 *port);               // +0x34
 	virtual void vfn_0x38_006E9BD0(); virtual void vfn_0x3c_006E9BD0(); virtual void vfn_0x40_006E9BD0();
@@ -81,4 +83,3 @@ bool cSC4PortDeveloper_006E9BD0::GrowPorts()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

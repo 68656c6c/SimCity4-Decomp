@@ -1,7 +1,6 @@
 #include "cRZRect.h"
 #include "cIGZBuffer.h"
 
-//@@block 007C0220
 
 bool RZDrawBltStretch_007C0220(cIGZBuffer *buffer, cIGZBuffer *bitmap, const cRZRect *source, const cRZRect *target, const cRZRect *clip);	// 0x8D9020
 
@@ -156,4 +155,3 @@ uint8_t cWinBMPView_007C0220::GZPaint()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

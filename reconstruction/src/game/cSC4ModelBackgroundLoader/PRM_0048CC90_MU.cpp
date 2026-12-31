@@ -1,4 +1,3 @@
-//@@block 0048CC90
 template<class B, int N> struct G166W_Idx_0048CC90_0048CC90 {};
 template<class B, int N> struct G166W_Fill_0048CC90_0048CC90 : G166W_Fill_0048CC90_0048CC90<B, N-1> { virtual void f(G166W_Idx_0048CC90_0048CC90<B, N>) = 0; };
 template<class B> struct G166W_Fill_0048CC90_0048CC90<B, 0> : B {};

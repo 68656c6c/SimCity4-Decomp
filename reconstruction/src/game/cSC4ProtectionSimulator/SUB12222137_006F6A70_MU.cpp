@@ -247,4 +247,3 @@ void cSC4ProtectionSimulator_006F6A70::DoDailySimulation(uint32_t day)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 00772810
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,11 +6,19 @@
 #define V64 V16 V16 V16 V16
 struct G994_Ctl { V64 V4 virtual void Set(int, int); };
 struct G994_Root { V16 V16 V1 V1 V1 virtual G994_Ctl* Find(unsigned); };
-struct G994_WinB { V4 V4 V1 V1 V1 virtual G994_Root* Root(); };
-struct G994_Win40 { V1 V1 V1 virtual G994_WinB* Get3(); };
-struct G994_NTPrim { V4 V4 V1 virtual void V9(); V1 virtual void V11(); void RegisterMN(bool); };
+struct G994_WinB {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual G994_Root* Root(); };
+struct G994_Win40 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual G994_WinB* Get3(); };
+struct G994_NTPrim {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void V9(); virtual void vfn_0x28(); virtual void V11(); void RegisterMN(bool); };
 struct G994_NTS {
-    virtual void d0(); char pad_0xad[0x3c]; G994_Win40* m40; char m44; bool on;
+    virtual void d0(); char unknown_0x04[0x3c]; G994_Win40* m40; char m44; bool on;
     G994_NTPrim* P() { return (G994_NTPrim*)((char*)this - 4); }
     bool DoWinProcMessage(void* win, unsigned* msg);
 };

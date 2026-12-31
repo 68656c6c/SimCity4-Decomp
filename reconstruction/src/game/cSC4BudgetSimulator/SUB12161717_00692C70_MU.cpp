@@ -59,4 +59,3 @@ void cSC4BudgetSimulator_00692C70_00692C70::GetAllLoans(std::vector<LoanInfo_006
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora

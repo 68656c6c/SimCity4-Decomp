@@ -118,4 +118,3 @@ void cDecalCommand::Execute(ArgumentList &args, cEffectScriptLoader *loader)
 	BeginBlock(loader);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

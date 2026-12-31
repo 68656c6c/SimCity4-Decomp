@@ -1,19 +1,19 @@
-//@@block 00669CB0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct R836a { V16 V16 V4 V4 V1 virtual int MA4(); virtual int MA8(); };
 struct Q836a { V1 V1 V1 virtual R836a *M0C(); V16 V16 V4 V1 virtual int MA4(void *w); };
 struct W836a { V4 V1 virtual void M14(); V16 V16 V16 V1 virtual void MDC(int a, int b, int c, int d); virtual void ME0(int x, int y); };
-struct Cat836a { V1 virtual void M04(); virtual void M08(); V1 virtual void M10(int); virtual void M14(unsigned); virtual void M18(int); virtual bool M1C(void *k); Cat836a *Ctor_00686450(); };
-struct Svc836a { V1 V1 V1 virtual bool M0C(void *k, unsigned id, void **out, int a, int b); };
+struct Cat836a { virtual void vfn_0x00(); virtual void M04(); virtual void M08(); virtual void vfn_0x0c(); virtual void M10(int); virtual void M14(unsigned); virtual void M18(int); virtual bool M1C(void *k); Cat836a *Ctor_00686450(); };
+struct Svc836a { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool M0C(void *k, unsigned id, void **out, int a, int b); };
 extern Svc836a *DAT_00b43ca8;
-void *__cdecl New_005e55e0(unsigned n);
-struct Obj836a { V1 V1 virtual void Release(); };
-struct This836a { V4 V1 V1 virtual Q836a *M18(); char pad_0xad[0xe8]; int fec; void Sel(); void assignCohort_00669b90(void *o); };
+struct Obj836a { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
+struct This836a {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual Q836a *M18(); char unknown_0x04[0xe8]; int fec; void Sel(); void assignCohort_00669b90(void *o); };
 #pragma code_seg(".text$00669CB0")
 void This836a::Sel()
 {
@@ -22,7 +22,7 @@ void This836a::Sel()
 	key[0] = 0; key[1] = 0; key[2] = 0;
 	ok = 0;
 	Cat836a *v;
-	void *m = New_005e55e0(0x114);
+	void *m = operator new(0x114);
 	if (m) v = ((Cat836a *)m)->Ctor_00686450(); else v = 0;
 	v->M04();
 	v->M10(1);

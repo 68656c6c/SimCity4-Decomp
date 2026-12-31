@@ -1,4 +1,3 @@
-//@@block 0079ED90
 #include <vector>
 
 // The game's STLport takes the fill value of resize by reference (0x461120
@@ -110,4 +109,3 @@ void DrawGrid_0079ED90(cUint8Grid_0079ED90 *grid, int rowCount, int columnCount,
 }
 
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

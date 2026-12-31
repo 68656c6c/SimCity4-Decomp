@@ -14,7 +14,9 @@ struct cIListener_00875B2E : public cIGZUnknown
 	virtual void vfn_0x0C() = 0;
 };
 
-struct cIDriverService_00875B2E : public Fill<4> { virtual void *vfn_0x10() = 0; };
+struct cIDriverService_00875B2E {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void *vfn_0x10() = 0; };
 struct cISoundService_00875B2E : public Fill<21>
 {
 	virtual bool vfn_0x54() = 0;
@@ -108,4 +110,3 @@ bool cSndL91_00875B2E::Init()
 }
 
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

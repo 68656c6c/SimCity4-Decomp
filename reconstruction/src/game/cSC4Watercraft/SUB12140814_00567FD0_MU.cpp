@@ -1,4 +1,3 @@
-//@@block 00567FD0
 #include "cS3DVector3.h"
 
 extern "C" double acos(double);
@@ -82,6 +81,3 @@ int W_7fd0_00567FD0::F()
     return 1;
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora

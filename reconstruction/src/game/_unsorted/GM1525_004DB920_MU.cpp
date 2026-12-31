@@ -1,10 +1,10 @@
-//@@block 004DB920
-#define V1_004DB920(a) virtual void a();
-#define V4_004DB920(a) V1_004DB920(a##0) V1_004DB920(a##1) V1_004DB920(a##2) V1_004DB920(a##3)
-struct D { V4_004DB920(a) V1_004DB920(v4) V1_004DB920(v5) V1_004DB920(v6) virtual void S1C(unsigned char a, unsigned char b, unsigned char c); };
+struct D {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void S1C(unsigned char a, unsigned char b, unsigned char c); };
 extern D *DAT_00b43db0_004DB920;
 struct C {
-    char pad_0xad[0x40]; char f40;
+    char unknown_0x00[0x40]; char f40;
     bool Q_005fb190_004DB920();
     void R_004db240_004DB920();
     bool F(unsigned key, unsigned fl);

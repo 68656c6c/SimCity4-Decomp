@@ -1,4 +1,3 @@
-//@@block 00761630
 struct G1271_V761 { void Asg(const void*); };
 struct G1271_X761 { void Asg(const void*); };
 struct G1271_Q761 { int a, b, c, d; };

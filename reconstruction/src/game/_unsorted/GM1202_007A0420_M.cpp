@@ -1,5 +1,3 @@
-//@@block 007A0420
-extern "C" void *__cdecl FUN_005e55e0(unsigned n);
 struct B1_7A0420 { virtual void a0(); };
 struct B2_7A0420 { virtual void b0(); };
 struct Base7A0420 : B1_7A0420, B2_7A0420 {
@@ -25,7 +23,7 @@ struct M7A0420 {
 };
 struct S7A0420 : Base7A0420 {
     M7A0420 m;
-    static void *operator new(unsigned n) { return FUN_005e55e0(n); }
+    static void *operator new(unsigned n) { return ::operator new(n); }
     S7A0420() {}
     virtual void a0();
     virtual void b0();

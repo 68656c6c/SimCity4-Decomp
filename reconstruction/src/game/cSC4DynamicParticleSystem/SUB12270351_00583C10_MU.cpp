@@ -55,4 +55,3 @@ bool cSC4DynamicParticleSystem_00583C10::Update(SC4DrawContext *context)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

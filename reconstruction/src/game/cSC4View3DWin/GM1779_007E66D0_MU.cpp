@@ -1,4 +1,3 @@
-//@@block 007E66D0
 template <class T> struct W_prmw_007E66D0 { T v; W_prmw_007E66D0() {} W_prmw_007E66D0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_007E66D0 &operator=(T x) { v = x; return *this; } };
 struct Obj_007E66D0 {
     virtual void v0_007E66D0(); virtual void AddRef(); virtual void Release();

@@ -1,5 +1,4 @@
 // v
-//@@block 004A18E0
 #include <list>
 #include <vector>
 #define S1(p) virtual void p();
@@ -104,5 +103,3 @@ bool cSimGridHolder_004A18E0::Init()
     return true;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

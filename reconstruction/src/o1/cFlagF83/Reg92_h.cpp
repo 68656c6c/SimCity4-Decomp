@@ -2,17 +2,14 @@
 // Stream-related small members (0x92B33A-0x92B55A): names inferred.
 #include "gzcom.h"
 
-template<int N> struct IdxF83 {};
-template<int N> struct FillF83 : FillF83<N - 1> { virtual void f(IdxF83<N>) = 0; };
-template<> struct FillF83<0> {};
-
 struct cFlagF83 { bool Ret1(unsigned a, unsigned b); };   // 0x0092B33A
 #pragma code_seg(".text$0092B33A")
 bool cFlagF83::Ret1(unsigned a, unsigned b) { return true; }
 
 struct sBufF83 { unsigned char *cur; int n; };
-struct cSBF83 : FillF83<7>
-{
+struct cSBF83 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
 	virtual int Underflow() = 0;   // 7
 	virtual int Uflow() = 0;       // 8
 	sBufF83 *buf;

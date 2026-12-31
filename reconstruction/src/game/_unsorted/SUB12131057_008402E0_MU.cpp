@@ -55,4 +55,3 @@ extern "C" void __cdecl FUN_008402E0_008402E0(unsigned *spans, int count, cGZBuf
     SC4_EMMS();
 }
 #pragma code_seg()
-// submitted: noratheexplora

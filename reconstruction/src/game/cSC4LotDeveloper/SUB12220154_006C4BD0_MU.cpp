@@ -89,4 +89,3 @@ void __stdcall AddLotRubbleProps_006C4BD0(void *lot, const cS3DVector3 &low, con
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

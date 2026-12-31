@@ -1,10 +1,8 @@
-//@@block 007E6C60
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #define GV(T,a) (*(T*)(a))
 #define FLD(T,p,o) (*(T*)((char*)(p)+(o)))
 extern "C" double __cdecl pow(double, double);

@@ -22,5 +22,3 @@ void cSC4ViewInputControlTerrainScrubber_004D9A30::AddStrokeSegment(const cS3DVe
 	acts.push_back(act);
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

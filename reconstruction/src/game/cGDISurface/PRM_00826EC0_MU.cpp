@@ -1,4 +1,3 @@
-//@@block 00826EC0
 #include <string.h>
 #include "cRZRect.h"
 extern "C" void __cdecl RZMemSet16_00826EC0(unsigned short *, unsigned short, unsigned int);
@@ -35,8 +34,7 @@ char cGDISurface_00826EC0::Fill(unsigned int color, const cRZRect *rect, int fla
     {
         if (mBitDepth == 16)
         {
-            char * c_7 = mBits;
-            char *bits = c_7;
+            char *bits = mBits;
             unsigned int pitch = GetPitch_00826EC0() >> 1;
             unsigned int width = src.right - src.left;
             unsigned short *p = (unsigned short *)bits + (src.top * pitch + src.left);

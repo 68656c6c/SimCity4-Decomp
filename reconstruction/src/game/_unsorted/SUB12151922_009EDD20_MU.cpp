@@ -47,4 +47,3 @@ MoneyPunctNarrowIntl_009EDD20::MoneyPunctNarrowIntl_009EDD20(unsigned refs) : Lo
 	InitMoneyFormats_009EDD20(posFormat, negFormat);
 }
 #pragma code_seg()
-// submitted: noratheexplora

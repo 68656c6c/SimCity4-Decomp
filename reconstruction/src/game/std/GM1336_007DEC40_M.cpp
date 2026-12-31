@@ -1,16 +1,15 @@
-//@@block 007DEC40
 #include <vector>
-void __cdecl FUN_0090cf63(void *p);
+void RZSTLFree(void *block);
 struct W1336A_007DEC40 { int *b, *e, *c;
     W1336A_007DEC40();
     W1336A_007DEC40(const W1336A_007DEC40 &o);
     W1336A_007DEC40 &operator=(const W1336A_007DEC40 &o);
-    ~W1336A_007DEC40() { if (b) FUN_0090cf63(b); } };
+    ~W1336A_007DEC40() { if (b) RZSTLFree(b); } };
 struct W1336B_007DEC40 { int *b, *e, *c;
     W1336B_007DEC40();
     W1336B_007DEC40(const W1336B_007DEC40 &o);
     W1336B_007DEC40 &operator=(const W1336B_007DEC40 &o);
-    ~W1336B_007DEC40() { if (b) FUN_0090cf63(b); } };
+    ~W1336B_007DEC40() { if (b) RZSTLFree(b); } };
 struct W1336E_007DEC40 { int k; W1336A_007DEC40 a; W1336B_007DEC40 b; int z;
     W1336E_007DEC40();
     W1336E_007DEC40(const W1336E_007DEC40 &o);

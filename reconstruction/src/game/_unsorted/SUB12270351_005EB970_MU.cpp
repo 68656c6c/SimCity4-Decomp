@@ -56,4 +56,3 @@ cISC4OccupantFilter_005EB970 *CreateOccupantTypesFilterHashed_005EB970()
     return new cSC4OccupantTypesFilterHashed_005EB970;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

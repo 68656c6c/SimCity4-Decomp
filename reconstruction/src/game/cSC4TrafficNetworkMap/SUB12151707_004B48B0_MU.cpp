@@ -90,6 +90,3 @@ bool NetMap_004B48B0_004B48B0::Rebuild()
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// improves: 004B48B0
-// submitted: ploppable-llama; model claude-opus-5-5

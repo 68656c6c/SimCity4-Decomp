@@ -25,4 +25,3 @@ void FUN_0085ce20_0085CE20(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBuffe
     } while (--n);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

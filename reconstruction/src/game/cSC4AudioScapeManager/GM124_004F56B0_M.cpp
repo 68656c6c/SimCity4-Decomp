@@ -7,7 +7,7 @@ struct G124M_004F56B0 {
 extern G124M_004F56B0 *DAT_00b21aec;
 struct G124Node_004F56B0 { G124Node_004F56B0 *next; int pad; unsigned id; };
 struct G124G_004F56B0 {
-    char pad_0xad0[0x28];
+    char unknown_0x00[0x28];
     G124Node_004F56B0 *list;
     char pad_0x2c[0x38 - 0x2c];
     unsigned vol[4];

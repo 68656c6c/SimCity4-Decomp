@@ -13,4 +13,3 @@ struct tValue_004A3470
 typedef std::hash_map<unsigned long, tValue_004A3470> tValueMap_004A3470;
 
 template tValue_004A3470 &tValueMap_004A3470::operator[](const unsigned long &);
-// submitted: 68656c6c; model claude-opus-5-6

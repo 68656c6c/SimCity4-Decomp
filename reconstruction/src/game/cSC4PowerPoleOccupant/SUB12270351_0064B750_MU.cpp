@@ -125,4 +125,3 @@ void cSC4PowerPoleOccupant_0064B750::DrawPowerlines(SC4DrawContext *context)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

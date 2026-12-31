@@ -57,4 +57,3 @@ void FUN_0086d2b0_0086D2B0(MssHandle_0086D2B0 *handle, int cutoff)
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

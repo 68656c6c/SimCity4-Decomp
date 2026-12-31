@@ -39,4 +39,3 @@ bool cSequence_005CBD90::GetNext(int &value)
 	return false;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

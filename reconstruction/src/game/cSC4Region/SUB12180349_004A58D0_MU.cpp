@@ -38,7 +38,6 @@ template <> inline __declspec(noinline) std::_List_base<cRZAutoRefCount<cISC4Reg
 bool __cdecl ReadCityFile_004A58D0(const cRZString &path, cISC4RegionalCity **city);
 extern const char *gCityFileExtension_004A58D0;
 
-//@@block 004A58D0
 #pragma code_seg(".text$004A58D0")
 void __cdecl LoadCitiesFromDirectory_004A58D0(CityList_004A58D0 *list, cRZString *dir)
 {
@@ -70,7 +69,6 @@ void __cdecl LoadCitiesFromDirectory_004A58D0(CityList_004A58D0 *list, cRZString
 	}
 }
 #pragma code_seg()
-//@@block 004A6330
 struct cIGZApp
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
@@ -143,6 +141,3 @@ nextCity:;
 	misplacedCities.splice(misplacedCities.end(), cities);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4Region/SUB12180349_004A58D0_MU.cpp
-// merge-vas: 004A6330

@@ -2,7 +2,6 @@
 #include <string>
 #include "cRZString.h"
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
-//@@block 004DF0A0
 struct cRZDirectory_004DF0A0 {
     cRZDirectory_004DF0A0(const cRZString& path, bool readNow, bool dotDir, bool parentDir);
     ~cRZDirectory_004DF0A0();
@@ -45,4 +44,3 @@ bool G_004DF0A0::FUN_004df0a0(cRZString* base, cRZString* nameOut, cRZString* pa
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

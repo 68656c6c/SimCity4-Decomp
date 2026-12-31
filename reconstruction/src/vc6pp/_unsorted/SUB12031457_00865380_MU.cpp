@@ -1,14 +1,13 @@
 // flags: vc6pp
-//@@block 00865380
-struct SampA_00865380 { char pad0[8]; short key; char pad_0xada[6]; unsigned short v; char pad_0xad12[6]; };
-struct SampB_00865380 { short key; char pad_0xad2[6]; unsigned short v; char pad_0xada[6]; };
-struct SysGlob_00865380 { char pad0[8]; short nA; short nB; char pad_0xadc[4]; SampA_00865380 *a; SampB_00865380 *b; };
+struct SampA_00865380 { char pad0[8]; short key; char unknown_0x0a[6]; unsigned short v; char unknown_0x12[6]; };
+struct SampB_00865380 { short key; char unknown_0x02[6]; unsigned short v; char unknown_0x0a[6]; };
+struct SysGlob_00865380 { char pad0[8]; short nA; short nB; char unknown_0x0c[4]; SampA_00865380 *a; SampB_00865380 *b; };
 struct Voice_00865380 { void **slots; int pad4; void *p8; };
 struct Chan_00865380 { short pad0; short n; char pad4[0xc]; Voice_00865380 *v; };
-struct Chan14_00865380 { Chan_00865380 c; char pad_0xad[0x14 - sizeof(Chan_00865380)]; };
-struct Chan1C_00865380 { Chan_00865380 c; char pad_0xad[0x1c - sizeof(Chan_00865380)]; };
+struct Chan14_00865380 { Chan_00865380 c; char unknown_0x14[0x14 - sizeof(Chan_00865380)]; };
+struct Chan1C_00865380 { Chan_00865380 c; char unknown_0x14[0x1c - sizeof(Chan_00865380)]; };
 struct Handles_00865380 { int h0; int h1; void *p8; };
-struct Seq_00865380 { char pad0[2]; char ver; char pad_0xad3[9]; int count; void *chans; short id; char pad_0x16[0x30 - 0x16]; Handles_00865380 *h; };
+struct Seq_00865380 { char pad0[2]; char ver; char unknown_0x03[9]; int count; void *chans; short id; char pad_0x16[0x30 - 0x16]; Handles_00865380 *h; };
 extern char g_b50a78_00865380;
 extern Seq_00865380 **g_b508a4_00865380;
 extern SysGlob_00865380 *g_b508a0_00865380;
@@ -60,4 +59,3 @@ int __cdecl SeqClose_865380_00865380(int idx)
     return 0;
 }
 #pragma code_seg()
-// submitted: wave19-a; model claude-opus-5-5

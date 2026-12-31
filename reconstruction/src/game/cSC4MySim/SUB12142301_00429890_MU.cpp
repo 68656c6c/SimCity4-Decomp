@@ -8,7 +8,6 @@
 #include "cRZTimer.h"
 #include "cRZRandom.h"
 
-//@@block 00429890
 class cSC4MySim_00429890;
 class cSimHelper_00429890
 {
@@ -155,5 +154,3 @@ cSC4MySim_00429890::cSC4MySim_00429890()
 	m2a0_00429890.Start();
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

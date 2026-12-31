@@ -49,4 +49,3 @@ int cSC43DRender_007CACD0::StartScreenShake(const cSC4ShakeDescription_007CACD0 
 	return shake.id;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -79,4 +79,3 @@ void cSC4NetworkOccupant::GetModelInstances(int zoom, int rotation, cIS3DModelIn
 	AddRef();
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

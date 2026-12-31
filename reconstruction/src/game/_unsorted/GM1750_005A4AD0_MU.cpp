@@ -1,4 +1,3 @@
-//@@block 005A4AD0
 struct E5a4_005A4AD0 { float a, b, c; };
 extern float DAT_00b22d3c_005A4AD0;
 struct S5a4_005A4AD0 {

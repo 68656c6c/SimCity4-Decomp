@@ -2,10 +2,6 @@
 #include "cGZMessage.h"
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 class cIGZWinMgr; class cIGZKeyboard; class cIGZWin; class cIGZString; struct cRZRect; struct cRZPoint;
 class cIGZWinKeyAccelerator; class cIGZCursor; class cIGZWinDraw; class cIGZBuffer; class cIGZVariant;
 class cIGZWinMessageFilter;
@@ -233,10 +229,19 @@ struct cSvcP
 	~cSvcP();
 	operator T *() const { return p; }
 };
-struct cGenI : Fill<6> { virtual bool SetWinGenFlag(int, bool) = 0; };
-struct cWinMgrX : Fill<14> { virtual void s14(void *, uint32_t, uint32_t, uint32_t, uint32_t) = 0; };
-struct cIMsgReg : Fill<5>
-{
+struct cGenI {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0;
+    virtual bool SetWinGenFlag(int, bool) = 0; };
+struct cWinMgrX {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0;
+    virtual void s14(void *, uint32_t, uint32_t, uint32_t, uint32_t) = 0; };
+struct cIMsgReg {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
 	virtual void Add(void *client, uint32_t id) = 0;      // 5
 	virtual void Remove(void *client, uint32_t id) = 0;   // 6
 };

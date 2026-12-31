@@ -59,4 +59,3 @@ template <int N> struct cAnchor_008DEE80
 	}
 };
 template struct cAnchor_008DEE80<0>;
-// submitted: e8-a; model claude-fable-5-2

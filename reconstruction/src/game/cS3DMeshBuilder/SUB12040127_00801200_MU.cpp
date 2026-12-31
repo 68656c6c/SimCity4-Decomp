@@ -1,4 +1,3 @@
-//@@block 00801200
 #include <vector>
 void* __cdecl Alloc_00800e80_00801200(unsigned int n);
 struct Mesh_801200_00801200 { char pad_u1[6]; unsigned short count; char pad_u2[0x24]; unsigned short ref; Mesh_801200_00801200* Init(int a); void Release(); };
@@ -39,4 +38,3 @@ MB_801200_00801200* MB_801200_00801200::Add(int id)
     list->v.push_back(e);
     return this;
 }
-// submitted: wave23-a; model claude-opus-5-5

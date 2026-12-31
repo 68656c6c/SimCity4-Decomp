@@ -1,23 +1,28 @@
-//@@block 00509950
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct I509 { V1 V1 virtual void Release(); };
+struct I509 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct Msg509 {
     static void* operator new(unsigned n);
     Msg509();
-    V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetType(unsigned);
-    V4 V1 virtual void S2c(I509*); V4 virtual void S40(int); V16 virtual void S84(int);
-    char pad_0xad[0x28];
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void SetType(unsigned);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28();
+    virtual void S2c(I509*);
+        virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+        virtual void S40(int);
+        virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+        virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+        virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+        virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
+        virtual void S84(int);
+    char unknown_0x04[0x28];
 };
-struct D509 { V4 virtual void Send(Msg509*, int); };
+struct D509 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Send(Msg509*, int); };
 extern D509* DAT_00b43ccc;
 void* FUN_004ecd60();
 int FUN_004f7bb0();
-struct A509 { V4 V1 virtual int Id(); char pad_0xad[0x88]; int m8c; bool StartSFX(I509* s); };
+struct A509 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int Id(); char unknown_0x04[0x88]; int m8c; bool StartSFX(I509* s); };
 struct P509 { I509* p; P509() : p(0) {} ~P509() { if (p) p->Release(); } };
 #pragma code_seg(".text$00509950")
 bool A509::StartSFX(I509* s)

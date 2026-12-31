@@ -34,7 +34,10 @@ public:
 class cSC4App_00455AE0
 {
 public:
-	SLOT4_00455AE0(0x0) SLOT4_00455AE0(0x1) SLOT4_00455AE0(0x2) SLOT_00455AE0(0x30) SLOT_00455AE0(0x34) SLOT_00455AE0(0x38)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual bool SaveCity_00455AE0(const cRZString &path, bool param2);   // +0x3c
 	bool RequestSaveCity(bool showResult, bool param2);
 	char pad_0x04[0x4c];
@@ -86,4 +89,3 @@ bool cSC4App_00455AE0::RequestSaveCity(bool showResult, bool param2)
 	return saved;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

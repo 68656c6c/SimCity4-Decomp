@@ -358,4 +358,3 @@ void cSC4NeighborsSimulator_006D2A20::UpdateCommodityStats(cISC4City *city)
 	historyWarehouse->RecordHistoryData(0x4b54f333, (int)produced);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

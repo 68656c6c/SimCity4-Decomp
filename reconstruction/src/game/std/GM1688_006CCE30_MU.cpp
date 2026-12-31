@@ -1,4 +1,3 @@
-//@@block 006CCE30
 #include <deque>
 struct BOcc_6CCE30_006CCE30;
 typedef std::deque<BOcc_6CCE30_006CCE30 *> DQB_6CCE30_006CCE30;

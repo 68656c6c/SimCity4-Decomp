@@ -19,4 +19,3 @@ extern "C" void FUN_0086d7a0(int index)
         entry->callback(entry->argument);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,5 +1,5 @@
 struct RbNodeB { int color; RbNodeB *parent, *left, *right; };
-void __cdecl Free90cf63(void *p);
+void RZSTLFree(void *block);
 struct RbTreeB {
 	RbNodeB *header; int count;
 	void Erase40dab0(RbNodeB *n);
@@ -19,6 +19,6 @@ struct RbTreeB {
 RbTreeB::~RbTreeB()
 {
 	clear();
-	if (header) Free90cf63(header);
+	if (header) RZSTLFree(header);
 }
 #pragma code_seg()

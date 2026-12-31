@@ -1,4 +1,3 @@
-//@@block 0064ABF0
 #include "RZNodePool.h"
 extern cPoolPages DAT_00b0c258;
 extern char PTR_FUN_00aa9c80[], PTR_FUN_00aa9bf8[], PTR_FUN_00aa9bdc[], PTR_FUN_00aa9b78[], PTR_FUN_00aa9b60[];
@@ -23,8 +22,3 @@ void *gm1255_X_64ABF0::Del(unsigned f)
     return this;
 }
 #pragma code_seg()
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4PowerPoleOccupant/GM1255_0064ABF0_M.cpp

@@ -1,4 +1,3 @@
-//@@block 004A46A0
 #include <vector>
 struct Pt4A_004A46A0 { int x, y; };
 struct Nd4A_004A46A0 { Nd4A_004A46A0* next; Pt4A_004A46A0 k; };

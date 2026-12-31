@@ -4,7 +4,7 @@ struct G156S_007BFA30 {
     char f4, f5;
 };
 struct G156T_007BFA30 {
-    char pad_0xad[0xfc];
+    char unknown_0x00[0xfc];
     G156S_007BFA30 s;
     bool GZOnKeyDown(int key, int b);
 };

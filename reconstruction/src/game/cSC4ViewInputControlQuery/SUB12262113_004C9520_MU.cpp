@@ -595,4 +595,3 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 	DebugPrintf_004C9520("|   Desirability:      %d\n", model->desirabilityMap->GetValue(tractX, tractZ));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

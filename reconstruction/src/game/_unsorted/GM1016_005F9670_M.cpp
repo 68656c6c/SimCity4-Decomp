@@ -1,19 +1,18 @@
-//@@block 005F9670
 #undef VP_
 #undef VP
 #undef V1
 #undef V4
 #undef V16
-#undef V64
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct U5F { virtual bool QI(unsigned, void **); virtual void AddRef(); virtual void Release(); V1 V1 virtual void F14(); };
+struct U5F { virtual bool QI(unsigned, void **); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void F14(); };
 struct Fil5F { virtual bool QI(unsigned, void **); virtual void AddRef(); virtual void Release(); virtual void Set(U5F *); };
-struct Com5F { V1 V1 V1 virtual bool GetClass(unsigned, unsigned, void **); };
+struct Com5F { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool GetClass(unsigned, unsigned, void **); };
 struct RM5F { V16 V16 V4 V1 virtual bool F94(const void *, void **, unsigned); };
 extern RM5F *DAT_00b43ca8;
 Com5F *__cdecl FUN_0090ddf1();

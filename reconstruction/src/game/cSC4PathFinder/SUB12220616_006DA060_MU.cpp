@@ -195,4 +195,3 @@ void cSC4PathFinder_006DA060::ApplyTraffic(int style)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

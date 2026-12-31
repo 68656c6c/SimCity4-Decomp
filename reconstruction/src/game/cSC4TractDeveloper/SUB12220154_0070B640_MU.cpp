@@ -428,4 +428,3 @@ int cSC4TractDeveloper_0070B640::BuildFarm(cTract_0070B640 *tract)
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

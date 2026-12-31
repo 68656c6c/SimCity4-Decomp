@@ -1,4 +1,3 @@
-//@@block 007AF720
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,10 +6,19 @@
 struct S743_007AF720 { int a[5]; void Ctor(); unsigned char Dtor(); };
 struct Var743_007AF720 { int a[5]; Var743_007AF720* Ctor(S743_007AF720*); unsigned char Dtor(); };
 struct Inner743_007AF720 { V4 V4 V1 virtual char Bool(); V4 V4 V4 V1 V1 virtual int Int(); V16 V4 V4 V4 V1 V1 virtual void Str(S743_007AF720*); };
-struct Args743_007AF720 { V4 V1 virtual Inner743_007AF720* Get(int); virtual Inner743_007AF720* Get6(int); virtual void Set(int, Var743_007AF720*); V1 V1 virtual void SetRes(int); virtual bool Eq(int, const char*, int); };
+struct Args743_007AF720 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Inner743_007AF720* Get(int); virtual Inner743_007AF720* Get6(int); virtual void Set(int, Var743_007AF720*);
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void SetRes(int); virtual bool Eq(int, const char*, int); };
 struct View743_007AF720 { char pad_u1[0xfc]; float fc; float f100; float f104; };
 struct RView743_007AF720 { void ClearSelection(); };
-struct App743_007AF720 { V4 V4 V1 V1 V1 virtual void SetX(bool); };
+struct App743_007AF720 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void SetX(bool); };
 struct GZ743_007AF720 { char pad_u2[0xf0a]; unsigned char f; };
 extern "C" App743_007AF720* DAT_00b43c94_007AF720;
 extern "C" GZ743_007AF720* DAT_00b43cd8_007AF720;
@@ -145,8 +153,7 @@ char Screen743_007AF720::ProcessCommand(unsigned id, Args743_007AF720* a, Args74
             GZ743_007AF720* g = DAT_00b43cd8_007AF720;
             if (o != 0)
             {
-                Inner743_007AF720* c_37 = o;
-                g->f = c_37->Bool();
+                g->f = o->Bool();
                 return 0;
             }
             g->f = g->f == 0;
@@ -161,4 +168,3 @@ char Screen743_007AF720::ProcessCommand(unsigned id, Args743_007AF720* a, Args74
     return 0;
 }
 #pragma code_seg()
-// submitted: wave10-d; model claude-opus-5-5

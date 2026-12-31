@@ -1,10 +1,6 @@
-//@@block 0051AC10
 #include <hash_map>
 #include <list>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-struct E_51a_0051AC10 { V1 V1 virtual void Release(); V1 virtual void F4(); };
+struct E_51a_0051AC10 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void F4(); };
 typedef std::hash_map<unsigned long, std::list<E_51a_0051AC10*> > M_51a_0051AC10;
 void* __cdecl Copy_51a_0051AC10(void*, void*, void*, char*, int);
 void __cdecl Destroy_51a_0051AC10(void*, void*, char*);

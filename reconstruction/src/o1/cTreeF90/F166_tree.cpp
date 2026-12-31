@@ -18,7 +18,7 @@ class cTreeF90
 public:
 	H7Ht hasher;
 	EqH eq;
-	char pad_0xad2[2];
+	char unknown_0x02[2];
 	std::vector<sNodeF90 *> buckets;
 	void *Find(const cRZString &key);   // 0x008FEAD9
 };

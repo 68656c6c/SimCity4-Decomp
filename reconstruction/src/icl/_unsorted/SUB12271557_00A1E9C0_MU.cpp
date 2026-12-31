@@ -103,4 +103,3 @@ int lib_A1E9C0_00A1E9C0_00A1E9C0(ShapeSet_00A1E9C0_00A1E9C0 *set, int platform, 
 	return padding;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,4 +1,3 @@
-//@@block 0058B920
 #include <string>
 struct G320A_0058B920_0058B920 { int p[3]; G320A_0058B920_0058B920 &operator=(const G320A_0058B920_0058B920 &o); };
 struct G320B_0058B920_0058B920 { int p[3]; G320B_0058B920_0058B920 &operator=(const G320B_0058B920_0058B920 &o); };

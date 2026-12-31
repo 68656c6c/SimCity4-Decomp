@@ -16,5 +16,3 @@ void InitializeHideGameSegments_00A79384_00A79384()
     DAT_00b6338c_00A79384_00A79384.Construct("HideGameSegments");
     DAT_00b633a4_00A79384_00A79384 = &DAT_00b6338c_00A79384_00A79384;
 }
-// submitted: noratheexplora; model GPT-6.3 Astra
-// submitted: ploppable-llama; model claude-opus-5-5

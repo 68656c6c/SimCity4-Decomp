@@ -44,4 +44,3 @@ void View_007F6BA0_007F6BA0::GetCorner(int corner, cS3DVector3& p)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora

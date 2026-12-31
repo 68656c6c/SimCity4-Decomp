@@ -25,7 +25,7 @@ struct G127_T_0076FCE0 {
 };
 void __cdecl G127_Set_0076FCE0_9afcfe(void *o, unsigned id, int a, int b);
 struct G127_W_0076FCE0 {
-    char pad_0xad[0x10];
+    char unknown_0x00[0x10];
     G127_B_0076FCE0 *b;
     char pad_0x14[0x34 - 0x14];
     G127_T_0076FCE0 *t;

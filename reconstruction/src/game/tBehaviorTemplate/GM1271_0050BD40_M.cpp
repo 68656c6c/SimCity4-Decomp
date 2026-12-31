@@ -1,4 +1,3 @@
-//@@block 0050BD40
 struct G1271_F50B { float f; G1271_F50B() : f(1.0f) {} };
 struct G1271_Z50B { int a, b, c, d, e, g; G1271_Z50B() : a(0), b(0), c(0), d(0), e(0), g(0) {} };
 struct G1271_T50B {

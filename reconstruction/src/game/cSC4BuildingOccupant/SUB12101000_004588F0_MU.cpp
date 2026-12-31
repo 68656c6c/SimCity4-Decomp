@@ -17,4 +17,3 @@ bool G123_C_004588F0_004588F0::Name(unsigned id)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

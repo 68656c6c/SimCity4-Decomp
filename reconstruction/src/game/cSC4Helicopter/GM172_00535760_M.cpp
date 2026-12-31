@@ -27,7 +27,7 @@ struct G172C_00535760 {
     virtual void M2c(int x);
 };
 struct G172H_00535760 {
-    char pad_0xad[0x40]; int f40;
+    char unknown_0x00[0x40]; int f40;
     void F();
 };
 extern G172B_00535760* DAT_00b43d70;

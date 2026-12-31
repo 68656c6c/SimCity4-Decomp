@@ -1,4 +1,3 @@
-//@@block 005D3740
 #include <new>
 #include "cRZAutoRefCount.h"
 struct cIGZUnknown_3740 { virtual bool QueryInterface(unsigned, void **); virtual unsigned AddRef(); virtual unsigned Release(); };
@@ -19,7 +18,6 @@ public:
     cSC4COMSerializer_3740();
     char pad_0xc[0x44 - 0xc];
 };
-void *__cdecl FUN_005e55e0(unsigned n);
 extern cIGZUnknown_3740 *DAT_00b43ccc;
 class cSC4DBSegment_3740 : public I0_3740, public cGZDBSegmentPackedFile_3740
 {
@@ -36,7 +34,7 @@ public:
 #pragma code_seg(".text$005D3740")
 cSC4DBSegment_3740::cSC4DBSegment_3740() : m1d4(0), m1d8(0)
 {
-    void *m = FUN_005e55e0(0x44);
+    void *m = operator new(0x44);
     mSerializer = m ? new (m) cSC4COMSerializer_3740 : 0;
     mOther = DAT_00b43ccc;
 }

@@ -3,9 +3,9 @@ struct G229M_Sim_00460FC0 {
 };
 extern G229M_Sim_00460FC0* DAT_00b43cec;
 struct G229M_Col_00460FC0 { char d[12]; void Fill_004610A0(int n, const bool& v); };
-struct G229M_Grid_00460FC0 { G229M_Col_00460FC0* data; char pad_0xad[8]; void Resize_004610E0(int n); };
+struct G229M_Grid_00460FC0 { G229M_Col_00460FC0* data; char unknown_0x04[8]; void Resize_004610E0(int n); };
 struct G229M_Cfg_00460FC0 {
-    char pad_0xad[0x18];
+    char unknown_0x00[0x18];
     int sz, lg, w, h;
     float fx, fx2, ix, iy;
     G229M_Grid_00460FC0 grid;

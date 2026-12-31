@@ -124,4 +124,3 @@ bool cFreshCellPlayer_0094680F::StartCell(cClass7DD9C9F2_0094680F *cell)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

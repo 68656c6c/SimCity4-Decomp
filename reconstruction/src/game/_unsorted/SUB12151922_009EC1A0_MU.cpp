@@ -28,4 +28,3 @@ void WideString_009EC1A0::InitRange(const unsigned short *first, const unsigned 
 	*finish = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora

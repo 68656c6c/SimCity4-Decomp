@@ -1,18 +1,13 @@
 typedef unsigned int uint32_t;
 
-template <int N> struct Idx_008B4EC0 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008B4EC0<N>) = 0; };
-template <> struct Fill<0> {};
-
 struct lua_State_008B4EC0 { char pad0[0x10]; void *l_G; char pad1[0x2e - 0x14]; unsigned short nCcalls; };
 typedef int (*lua_CFunction)(lua_State_008B4EC0 *L);
 
 struct sDbgCtx_008B4EC0 { char pad[0x49]; char flag; char pad2[2]; int line; };
 
 // cSCLua_008B4EC0 slots (see LuaThreads.cpp)
-class cSCLua_008B4EC0 : public Fill<4>
-{
-public:
+class cSCLua_008B4EC0 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
 	virtual lua_State_008B4EC0 *GetContext_008B4EC0() = 0;      // 4
 	virtual sDbgCtx_008B4EC0 *GetUserContext_008B4EC0() = 0;          // 5
 	virtual void s6_008B4EC0() = 0; virtual void s7_008B4EC0() = 0; virtual void s8_008B4EC0() = 0; virtual void s9_008B4EC0() = 0;
@@ -107,4 +102,3 @@ bool Obj15_008B4EC0::fn8B4EC0(int key, uint32_t a, uint32_t b, bool v)
 }
 #pragma code_seg()
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

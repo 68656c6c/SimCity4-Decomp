@@ -1,7 +1,7 @@
 struct G87_Msg_00768620 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual unsigned Type_00768620(); };
 struct G87_Out_00768620 { void Upd_00767990(); };
 struct G87_C_00768620 {
-	char pad_0xad[0x192]; char flag;
+	char unknown_0x00[0x192]; char flag;
 	bool DoMessage(G87_Msg_00768620 *m);
 };
 #pragma code_seg(".text$00768620")

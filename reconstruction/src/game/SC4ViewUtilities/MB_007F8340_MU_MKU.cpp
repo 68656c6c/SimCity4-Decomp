@@ -1,5 +1,4 @@
 extern const float DAT_00abcfec_007F8340;
-//@@block 007F8340
 extern "C" double __cdecl tan(double);
 extern "C" double __cdecl cos(double);
 extern "C" double __cdecl atan(double);
@@ -19,8 +18,7 @@ void S7F_007F8340_007F8340_007F8340::Angles(float *o1, float *o2, float *o3)
     *o2 = v;
     {
         double t = tan(v);
-        double a_26 = DAT_00abcfc4_007F8340_007F8340_007F8340[i];
-        double c = (float)cos(a_26);
+        double c = (float)cos(DAT_00abcfc4_007F8340_007F8340_007F8340[i]);
         *o3 = (float)atan(t / c);
     }
 }

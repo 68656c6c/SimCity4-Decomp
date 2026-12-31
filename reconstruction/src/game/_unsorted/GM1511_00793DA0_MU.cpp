@@ -1,4 +1,3 @@
-//@@block 00793DA0
 #include <list>
 struct Ref79_00793DA0 { virtual void s0_00793DA0(); virtual void AddRef(); virtual void Release(); };
 struct Fld79_00793DA0 { virtual void s0_00793DA0(); virtual void s1(); virtual void s2(); virtual void s3_00793DA0(); virtual void s4_00793DA0(); virtual void s5_00793DA0(); virtual void s6_00793DA0();

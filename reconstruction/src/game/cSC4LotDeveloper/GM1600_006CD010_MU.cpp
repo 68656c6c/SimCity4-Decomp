@@ -1,6 +1,5 @@
-//@@block 006CD010
 typedef unsigned int u32_006CD010;
-void __cdecl FUN_0090cf63_006CD010(void *);
+void RZSTLFree(void *block);
 template <class T> struct W_prmw_006CD010 { T v; W_prmw_006CD010() {} W_prmw_006CD010(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_006CD010 &operator=(T x) { v = x; return *this; } };
 struct G207Rnd_006CD010 { u32_006CD010 R009136b1(u32_006CD010 n); };
 extern G207Rnd_006CD010 DAT_00b49af0_006CD010;
@@ -11,7 +10,7 @@ struct G207H_006CD010 {
     W_prmw_006CD010<int> f0; u32_006CD010 *buck; int f8, fc, size;
     void Init00829bc0_006CD010(unsigned n); void Clr008eba60_006CD010(); G207Nd_006CD010 *Begin004b0390(G207It_006CD010 *o);
     G207H_006CD010() { buck = 0; f8 = 0; fc = 0; size = 0; Init00829bc0_006CD010(100); }
-    ~G207H_006CD010() { Clr008eba60_006CD010(); if (buck) FUN_0090cf63_006CD010(buck); }
+    ~G207H_006CD010() { Clr008eba60_006CD010(); if (buck) RZSTLFree(buck); }
 };
 struct G207S_006CD010 { virtual void d0_006CD010(); virtual void d1_006CD010(); virtual void d2_006CD010(); virtual void d3_006CD010(); virtual void d4_006CD010(); virtual void d5_006CD010();
     virtual void d6_006CD010(); virtual void d7_006CD010(); virtual void d8_006CD010(); virtual void d9_006CD010(); virtual void d10_006CD010();
@@ -23,8 +22,7 @@ u32_006CD010 G207L_006CD010::Pick006CD010(G207Vec_006CD010 *v, float *unused)
 {
 
 
-    u32_006CD010 * c_946 = v->b;
-    if (c_946 != v->e)
+    if (v->b != v->e)
     {
         u32_006CD010 id = v->b[DAT_00b49af0_006CD010.R009136b1(v->e - v->b)];
         if (s->Has(id))

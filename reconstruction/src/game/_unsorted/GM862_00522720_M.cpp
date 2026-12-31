@@ -1,4 +1,3 @@
-//@@block 00522720
 struct E_522720 { int d[31]; E_522720(const E_522720 &o); };
 struct Cmp_522720 { int f; };
 const E_522720 &__cdecl Median_0051c8b0(const E_522720 &a, const E_522720 &b, const E_522720 &c, Cmp_522720 cmp);

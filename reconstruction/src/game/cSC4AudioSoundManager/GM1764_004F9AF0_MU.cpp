@@ -1,4 +1,3 @@
-//@@block 004F9AF0
 #include <hash_map>
 struct Sk369h_004F9AF0 { virtual void v0_004F9AF0(); virtual void v1_004F9AF0(); virtual void v2_004F9AF0(); virtual void v3(int a, int b, int c); };
 struct It369h_004F9AF0 {
@@ -8,7 +7,7 @@ struct It369h_004F9AF0 {
 };
 struct N369h_004F9AF0 { N369h_004F9AF0 *next; unsigned key; It369h_004F9AF0 *val; };
 typedef std::hash_map<unsigned, It369h_004F9AF0*> HM369_004F9AF0;
-struct O369h_004F9AF0 { char pad_0xad[0x34]; HM369_004F9AF0 m; bool F(unsigned key, int v); };
+struct O369h_004F9AF0 { char unknown_0x00[0x34]; HM369_004F9AF0 m; bool F(unsigned key, int v); };
 #pragma code_seg(".text$004F9AF0")
 bool O369h_004F9AF0::F(unsigned key, int v)
 {

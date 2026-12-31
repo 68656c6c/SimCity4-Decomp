@@ -1,16 +1,30 @@
-//@@block 0069DAA0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int uint;
-struct IBld_0069DAA0 { V1 V1 virtual void Release(); V1 V1 V1 virtual uint s6(); V4 V4 V4 V1 V1 V1 virtual char s22(uint); };
-struct IOcc_0069DAA0 { V1 V1 virtual void s2(); virtual IBld_0069DAA0 *s3(); virtual uint s4(); };
+struct IBld_0069DAA0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual uint s6();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual char s22(uint); };
+struct IOcc_0069DAA0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void s2(); virtual IBld_0069DAA0 *s3(); virtual uint s4(); };
 struct Rec_0069DAA0 { int a; int b, c, d; __int64 amt; int v18; int v1c; };
-struct IY_0069DAA0 { V4 V4 V4 V1 V1 virtual __int64 s14(); virtual void s15(__int64); };
-struct IX_0069DAA0 { V16 V1 V1 V1 virtual void s19(uint); virtual IY_0069DAA0 *s20(uint); };
+struct IY_0069DAA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual __int64 s14(); virtual void s15(__int64); };
+struct IX_0069DAA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void s19(uint); virtual IY_0069DAA0 *s20(uint); };
 struct IG_0069DAA0 {
     V16 V1 V1 V1 V1 V4 V4 virtual IX_0069DAA0 *s28(int);
     V16 V4 V1 V1 virtual char s51(uint, uint, Rec_0069DAA0 *);

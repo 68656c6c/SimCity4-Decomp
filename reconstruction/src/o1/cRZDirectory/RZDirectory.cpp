@@ -419,6 +419,3 @@ cRZDirectoryEntry::cRZDirectoryEntry(const cRZDirectoryEntry &o) : parent(o.pare
 // (the list node allocation of push_back, 0x0091B2D6, is a template member)
 template void std::list<cRZDirectoryEntry>::push_back(const cRZDirectoryEntry &);
 // @place 0091B2D6 ?_M_create_node@?$list@UcRZDirectoryEntry@@V?$allocator@UcRZDirectoryEntry@@@_STL@@@_STL@@IAEPAU?$_List_node@UcRZDirectoryEntry@@@2@ABUcRZDirectoryEntry@@@Z
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/cRZDirectory/RZDirectory.cpp
-// merge-vas: 0091B585

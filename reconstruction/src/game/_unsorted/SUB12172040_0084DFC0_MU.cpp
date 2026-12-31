@@ -31,5 +31,3 @@ void __cdecl FUN_0084DFC0_0084DFC0(unsigned* spans, int n, cGZBufferSurfaceDesc 
     } while (--n);
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

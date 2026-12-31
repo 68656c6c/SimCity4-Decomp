@@ -24,4 +24,3 @@ void C16_0065E410::F(bool flag)
         Upd_0065E410(1);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

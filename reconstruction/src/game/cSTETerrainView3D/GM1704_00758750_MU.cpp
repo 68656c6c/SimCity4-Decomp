@@ -1,13 +1,11 @@
-//@@block 00758750
-void __cdecl FUN_005e5620_00758750(void*);
-void __cdecl FUN_0090cf63_00758750(void*);
+void RZSTLFree(void *block);
 struct G6O_00758750 {
-    __forceinline static void operator delete(void* p) { FUN_005e5620_00758750(p); }
-    __forceinline static void operator delete[](void* p) { FUN_005e5620_00758750(p); }
+    __forceinline static void operator delete(void* p) { ::operator delete(p); }
+    __forceinline static void operator delete[](void* p) { ::operator delete(p); }
 };
 struct G6S_00758750 : G6O_00758750 {
     int* p; int a, b;
-    __forceinline ~G6S_00758750() { if (p) FUN_0090cf63_00758750(p); }
+    __forceinline ~G6S_00758750() { if (p) RZSTLFree(p); }
 };
 extern G6O_00758750* g00b4c758_00758750;
 extern G6O_00758750* g00b4c75c_00758750;

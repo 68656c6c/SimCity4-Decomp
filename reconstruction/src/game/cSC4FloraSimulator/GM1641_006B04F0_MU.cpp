@@ -1,15 +1,19 @@
-//@@block 006B04F0
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Obj9_006B04F0 { V4 V4 V1 V1 virtual void GetBBox(cS3DVector3* mn, cS3DVector3* mx); };
-struct Chk9_006B04F0 { V1 V1 V1 virtual bool Check(Obj9_006B04F0* p); };
+struct Obj9_006B04F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void GetBBox(cS3DVector3* mn, cS3DVector3* mx); };
+struct Chk9_006B04F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Check(Obj9_006B04F0* p); };
 struct Self9_006B04F0 {
-    V16 V4 V1 virtual void Query_006B04F0(cS3DVector3* mn, cS3DVector3* mx, int f);
-    char pad_0xad[0x24]; Chk9_006B04F0* chk;
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual void Query_006B04F0(cS3DVector3* mn, cS3DVector3* mx, int f);
+    char unknown_0x04[0x24]; Chk9_006B04F0* chk;
     void F(Obj9_006B04F0* p, unsigned msg);
 };
 #pragma code_seg(".text$006B04F0")

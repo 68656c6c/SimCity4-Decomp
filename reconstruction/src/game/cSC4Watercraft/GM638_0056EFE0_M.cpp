@@ -1,4 +1,3 @@
-//@@block 0056EFE0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,7 +6,7 @@
 struct SInner { char* b; char* e; char* c; void Ctor(const char*,const char*,char*); };
 struct RStr { void* vptr; SInner s; int x; };
 extern char PTR_FUN_00a80810[];
-extern "C" void FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 struct Craft {
   V16 V16 V4 V4 V4 V1 virtual void Stop(RStr*,int);
   void StopAll();
@@ -19,7 +18,7 @@ struct Craft {
   Stop(&t, 0); \
   p = t.s.b; \
   t.vptr = vt; \
-  if (p) FUN_0090cf63(p);
+  if (p) RZSTLFree(p);
 #pragma code_seg(".text$0056EFE0")
 void Craft::StopAll()
 {

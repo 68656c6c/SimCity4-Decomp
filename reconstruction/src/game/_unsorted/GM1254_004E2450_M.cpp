@@ -1,6 +1,4 @@
-//@@block 004E2450
 #include <vector>
-void __cdecl FUN_005e5620(void *p);
 struct gm1254_RC4E2 {
     virtual void v0();
     int cnt;
@@ -13,7 +11,7 @@ int gm1254_RC4E2::Release()
 {
     if (cnt > 1) return --cnt;
     this->gm1254_RC4E2::~gm1254_RC4E2();
-    FUN_005e5620(this);
+    operator delete(this);
     return 0;
 }
 #pragma code_seg()

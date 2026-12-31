@@ -48,5 +48,3 @@ bool ScanningIterator_0060CEE0::GetNext(int *cellX, int *cellZ)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the draft read an uninitialised width

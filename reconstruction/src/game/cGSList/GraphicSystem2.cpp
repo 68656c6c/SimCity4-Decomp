@@ -6,8 +6,13 @@ template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template<> struct Fill<0> {};
 
 struct cIItem : Fill<77> { virtual u32 GetValue() = 0; };   // slot 77 (+0x134)
-struct cIOut : Fill<4> { virtual void Set(u32 v) = 0; };    // slot 4 (+0x10)
-struct cIBase : Fill<5> { virtual cIItem *At(u32 i) = 0; }; // slot 5 (+0x14)
+struct cIOut {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void Set(u32 v) = 0; };    // slot 4 (+0x10)
+struct cIBase {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
+    virtual cIItem *At(u32 i) = 0; }; // slot 5 (+0x14)
 
 class cGSQ
 {

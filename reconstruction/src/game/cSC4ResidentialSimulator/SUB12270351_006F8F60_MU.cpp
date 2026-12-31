@@ -1,4 +1,3 @@
-//@@block 006F8F60
 #include <list>
 #include <math.h>
 #include "cS3DVector3.h"
@@ -87,4 +86,3 @@ int cSC4ResidentialSimulator_006F8F60::GetPopulationServed(cISC4Occupant *occupa
 	return RoundToInt_006F8F60(served);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

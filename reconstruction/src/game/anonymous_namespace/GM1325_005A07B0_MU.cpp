@@ -1,10 +1,9 @@
-//@@block 005A07B0
 struct G1325_S_005A07B0_005A07B0 { int d[3]; void Cc_00408a20(const G1325_S_005A07B0_005A07B0 *s); };
 struct G1325_E_005A07B0_005A07B0 {
     int a; G1325_S_005A07B0_005A07B0 s; int c; int d;
     void Cc(const G1325_E_005A07B0_005A07B0 *o) { a = o->a; s.Cc_00408a20(&o->s); c = o->c; d = o->d; }
 };
-void *__cdecl G1325_Alloc_0090CF54_005A07B0(unsigned n);
+void *RZSTLAlloc(unsigned size);
 void __cdecl G1325_Construct_00588D90_005A07B0(G1325_E_005A07B0_005A07B0 *d, const G1325_E_005A07B0_005A07B0 *s);
 struct G1325_V_005A07B0_005A07B0 {
     G1325_E_005A07B0_005A07B0 *start, *finish, *eos;
@@ -27,7 +26,7 @@ void G1325_V_005A07B0_005A07B0::Ovf(G1325_E_005A07B0_005A07B0 *pos, const G1325_
 {
     unsigned sz = finish - start;
     unsigned len = sz + Max(sz, fill);
-    G1325_E_005A07B0_005A07B0 *ns = len ? (G1325_E_005A07B0_005A07B0 *)G1325_Alloc_0090CF54_005A07B0(len * sizeof(G1325_E_005A07B0_005A07B0)) : 0;
+    G1325_E_005A07B0_005A07B0 *ns = len ? (G1325_E_005A07B0_005A07B0 *)RZSTLAlloc(len * sizeof(G1325_E_005A07B0_005A07B0)) : 0;
     G1325_E_005A07B0_005A07B0 *nf = ns;
     nf = Cp_005A07B0(start, pos, ns);
     if (fill == 1) {

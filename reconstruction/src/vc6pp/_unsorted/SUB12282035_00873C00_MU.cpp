@@ -8,4 +8,3 @@ unsigned int mssTableLookup_00873C00(int index)
     return DAT_00b11b68_00873C00[index];
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,10 +1,9 @@
-//@@block 0051CB40
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-extern "C" bool FUN_0090cf63(void*);
-struct Lua5 { V4 V4 V1 V1 V1 virtual void Pop(int n); };
+void RZSTLFree(void *block);
+struct Lua5 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Pop(int n); };
 struct VecI5 { int* b; int* e; int* c; };
 extern "C" char __cdecl GetField5(Lua5* L, const char* name, void* key);
 extern "C" char __cdecl ReadArr5(Lua5* L, VecI5* v, int idx);
@@ -21,10 +20,7 @@ char Sys5::ImportCalendarField(void* name, Res5* r)
         v.b = 0;
         v.e = 0;
         v.c = 0;
-        {
-            unsigned a_12 = -1;
-            ReadArr5(L, &v, a_12);
-        }
+        ReadArr5(L, &v, -1);
         for (int* p = v.b; p != v.e; ++p)
         {
             r->f34 |= 1 << *p;
@@ -32,7 +28,7 @@ char Sys5::ImportCalendarField(void* name, Res5* r)
         L->Pop(1);
         if (v.b != 0)
         {
-            FUN_0090cf63(v.b);
+            RZSTLFree(v.b);
         }
     }
     else

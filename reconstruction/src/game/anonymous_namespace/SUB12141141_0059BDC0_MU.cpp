@@ -60,4 +60,3 @@ void __stdcall Parse_0059BDC0(std::vector<cRZString> *a, G1713P_0059BDC0_0059BDC
         FUN_0059bff0_0059BDC0(0.003921569f, vp);
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -1,13 +1,12 @@
-//@@block 006773F0
-int FUN_0090cf63(...);
+void RZSTLFree(void *block);
 
 #pragma code_seg(".text$006773F0")
 struct M_006773F0 { void *p; int a, b; };
-struct Val_006773F0 { M_006773F0 x; M_006773F0 y; ~Val_006773F0() { if (y.p) FUN_0090cf63(y.p); if (x.p) FUN_0090cf63(x.p); } };
+struct Val_006773F0 { M_006773F0 x; M_006773F0 y; ~Val_006773F0() { if (y.p) RZSTLFree(y.p); if (x.p) RZSTLFree(x.p); } };
 struct N_006773F0 { int c; N_006773F0 *parent; N_006773F0 *left; N_006773F0 *right; Val_006773F0 v; };
 N_006773F0 *Reb_006773F0(N_006773F0 *z, N_006773F0 **p, N_006773F0 **l, N_006773F0 **r);
 inline void Destroy_006773F0(Val_006773F0 *p) { p->~Val_006773F0(); }
-inline void Put_006773F0(N_006773F0 *p) { if (p) FUN_0090cf63(p); }
+inline void Put_006773F0(N_006773F0 *p) { if (p) RZSTLFree(p); }
 struct T_006773F0 {
     N_006773F0 *head; int size;
     void Clear(N_006773F0 *n);

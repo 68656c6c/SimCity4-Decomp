@@ -73,4 +73,3 @@ bool nGZLog::cLogService_00933C77::AddOutputStream(const char *name, cIGZOStream
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

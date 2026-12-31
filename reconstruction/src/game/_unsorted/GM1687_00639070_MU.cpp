@@ -1,4 +1,3 @@
-//@@block 00639070
 struct E639070_00639070 { unsigned a, b, c; };
 struct C639070_00639070 { unsigned a, b, c; C639070_00639070(const E639070_00639070 &o) : a(o.a), b(o.b), c(o.c) {} };
 inline void *operator new(unsigned, void *p) { return p; }

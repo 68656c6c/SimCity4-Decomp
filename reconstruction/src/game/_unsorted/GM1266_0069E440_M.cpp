@@ -1,4 +1,3 @@
-//@@block 0069E440
 extern char DAT_00a80810;
 struct Al0069E440 { };
 struct SB0069E440 { char *b, *e, *c; void ctor(const SB0069E440 *s, unsigned pos, unsigned n, const Al0069E440 *al); };

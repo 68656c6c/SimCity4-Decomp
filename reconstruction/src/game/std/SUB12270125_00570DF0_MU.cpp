@@ -233,5 +233,3 @@ bool cSC4WatercraftManager_00570DF0::LaunchFerry(cFerryStationMap_00570DF0::iter
 	return false;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

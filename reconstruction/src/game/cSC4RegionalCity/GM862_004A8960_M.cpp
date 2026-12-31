@@ -1,15 +1,13 @@
-//@@block 004A8960
-void *__cdecl Alloc_0090CF54(unsigned n);
-void __cdecl Free_0090CF63(void *p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct Str { void *vt; char *b, *e, *c; long z; };
-#define SINIT(s) s.b = 0; s.e = 0; s.c = 0; s.b = (char *)Alloc_0090CF54(8); s.e = s.b; s.c = s.b + 8; *s.b = 0; s.vt = (void *)0xa80810; s.z = 0;
-#define SFREE(s) s.vt = (void *)0xa80810; if (s.b) Free_0090CF63(s.b);
+#define SINIT(s) s.b = 0; s.e = 0; s.c = 0; s.b = (char *)RZSTLAlloc(8); s.e = s.b; s.c = s.b + 8; *s.b = 0; s.vt = (void *)0xa80810; s.z = 0;
+#define SFREE(s) s.vt = (void *)0xa80810; if (s.b) RZSTLFree(s.b);
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 void __cdecl SC4CreateSavePathForCity_005dc790(void *a, int b, Str *s);
 struct Strm_4A8960 {
     V4 V4 V1 V1 V1 virtual void SetName(Str *s);

@@ -33,4 +33,3 @@ bool cSCExemplarCache_006677B0::DoMessage(cIGZMessage2* message)
     return handled;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

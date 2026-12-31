@@ -1,4 +1,4 @@
-//@@block 00459F30
+// 00459F30
 // near misses for cSC4City_00459E40 (see w26_city1.cpp for the class)
 #include <algorithm>
 #include <string>

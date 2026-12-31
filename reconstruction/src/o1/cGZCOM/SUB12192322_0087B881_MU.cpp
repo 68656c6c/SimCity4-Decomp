@@ -42,4 +42,3 @@ tGZCOMMemberD1_0087B881::~tGZCOMMemberD1_0087B881()
 	*(void **)((char *)this + 8) = (void *)0xAC331C;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

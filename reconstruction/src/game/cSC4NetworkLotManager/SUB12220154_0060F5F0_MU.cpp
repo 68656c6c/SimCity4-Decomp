@@ -1,4 +1,3 @@
-//@@block 0060F5F0
 #include <vector>
 struct LotObject_0060F5F0 {
     unsigned char type, flags, field_0x02, field_0x03;
@@ -126,4 +125,3 @@ bool cSC4NetworkLotManager_0060F5F0::ReadLotConfiguration(PropertyHolder_0060F5F
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

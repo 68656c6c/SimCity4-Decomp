@@ -1,4 +1,3 @@
-//@@block 00600450
 extern const char DAT_00a806f0_00600450[];
 void __cdecl FUN_009dd0a0_00600450(const char *);
 struct Tag_00600450_00600450 {};

@@ -1,33 +1,32 @@
-//@@block 004EBF40
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct IF_004EBF40 {
     virtual bool QI(unsigned id, void** out);
     virtual void AddRef();
     virtual void Release();
     virtual bool fc();
-    V4
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual bool f20();
     bool SoundInit();
     bool ListenerInit();
     bool SemInit();
 };
-struct Sys_004EBF40 { V1 V1 V1 virtual bool fc(IF_004EBF40* x); };
-struct COM { V1 V1 V1 virtual bool Get(unsigned a, unsigned b, void** out); };
-struct Prim_004EBF40 { V4 V4 V4 virtual COM* GetCOM(); };
+struct Sys_004EBF40 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool fc(IF_004EBF40* x); };
+struct COM { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Get(unsigned a, unsigned b, void** out); };
+struct Prim_004EBF40 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual COM* GetCOM(); };
 struct Key { unsigned a, b, c; };
 char GetRes_004EBF40(Key* k, IF_004EBF40** f, int z);
 Sys_004EBF40* GetSys_004EBF40();
 struct IniSub_004EBF40 { bool Enum(); };
-struct Ini_004EBF40 { Ini_004EBF40(IF_004EBF40* f); ~Ini_004EBF40(); char pad_0xad[0x3c]; IniSub_004EBF40 sub; char pad_0xad2[0x1f]; int pad3[3]; };
+struct Ini_004EBF40 { Ini_004EBF40(IF_004EBF40* f); ~Ini_004EBF40(); char unknown_0x00[0x3c]; IniSub_004EBF40 sub; char unknown_0x3d[0x1f]; int pad3[3]; };
 __forceinline void** PP_004EBF40(IF_004EBF40** r) {
     if (*r) { IF_004EBF40* t = *r; *r = 0; t->Release(); }
     return (void**)r;
 }
 struct Dir_004EBF40 {
-    char pad_0xad[0x48];
+    char unknown_0x00[0x48];
     IF_004EBF40* m48; IF_004EBF40* m4c; IF_004EBF40* m50; IF_004EBF40* m54; IF_004EBF40* m58; IF_004EBF40* m5c; IF_004EBF40* m60; IF_004EBF40* m64;
     bool PostAppInit();
 };
@@ -91,4 +90,3 @@ bool Dir_004EBF40::PostAppInit() {
     return result;
 }
 #pragma code_seg()
-// submitted: wave11-a; model claude-opus-5-5

@@ -148,6 +148,3 @@ bool cSC4DepartmentBudget_006AC1D0_006AC1D0::Read(cIGZIStream_006AC1D0_006AC1D0 
     return !stream->GetError();
 }
 #pragma code_seg()
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

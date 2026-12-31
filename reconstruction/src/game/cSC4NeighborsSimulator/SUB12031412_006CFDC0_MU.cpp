@@ -1,14 +1,12 @@
-//@@block 004681A0
+// 004681A0
 #include <list>
 #include <stddef.h>
 #include <new>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Alloc_6CFDC0_006CFDC0 { V1 V1 V1 virtual void *Alloc(unsigned); virtual void Free(void *); };
-struct Com_6CFDC0_006CFDC0 { V4 V1 virtual void Create(unsigned, unsigned, void *); };
+struct Alloc_6CFDC0_006CFDC0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *Alloc(unsigned); virtual void Free(void *); };
+struct Com_6CFDC0_006CFDC0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Create(unsigned, unsigned, void *); };
 Com_6CFDC0_006CFDC0 *__cdecl FUN_008793ec_006CFDC0();
 struct Hold_6CFDC0_006CFDC0 { Alloc_6CFDC0_006CFDC0 *p; ~Hold_6CFDC0_006CFDC0(); };
 extern Alloc_6CFDC0_006CFDC0 *DAT_00b207dc_006CFDC0;
@@ -45,7 +43,13 @@ public:
 template <class T, class U> inline bool operator==(const A_6CFDC0_006CFDC0<T> &, const A_6CFDC0_006CFDC0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const A_6CFDC0_006CFDC0<T> &, const A_6CFDC0_006CFDC0<U> &) { return false; }
 typedef unsigned int uint; typedef unsigned short ushort;
-struct IStream_6CFDC0_006CFDC0 { V4 V1 V1 V1 virtual void ReadU16(ushort*); V1 virtual void ReadU32(uint*); V4 V4 virtual bool IsErr(); };
+struct IStream_6CFDC0_006CFDC0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void ReadU16(ushort*); virtual void vfn_0x20(); virtual void ReadU32(uint*);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual bool IsErr(); };
 struct IGZ_6CFDC0_006CFDC0 { virtual int QI_006CFDC0(int, int); virtual int AddRef(); virtual int Release(); };
 struct AR_6CFDC0_006CFDC0 {
     IGZ_6CFDC0_006CFDC0* p;
@@ -78,4 +82,3 @@ bool Owner_6CFDC0_006CFDC0::Read(IStream_6CFDC0_006CFDC0* s)
     return !s->IsErr();
 }
 #pragma code_seg()
-// submitted: wave17-g; model claude-opus-5-5

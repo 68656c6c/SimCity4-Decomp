@@ -1,4 +1,3 @@
-//@@block 007E75B0
 void* G20NewArray_007E75B0_007E75B0(unsigned n);
 struct Msg_007E75B0_007E75B0 {
     static void* operator new(unsigned n);
@@ -7,13 +6,13 @@ struct Msg_007E75B0_007E75B0 {
     virtual void v0c_007E75B0(); virtual void v10_007E75B0(); virtual void SetType(unsigned t);
     virtual void v18_007E75B0(); virtual void v1c_007E75B0(); virtual void v20_007E75B0(); virtual void v24_007E75B0(); virtual void v28_007E75B0();
     virtual void SetFlag(int f);
-    char pad_0xad[0x28];
+    char unknown_0x04[0x28];
 };
 struct Cmd_007E75B0_007E75B0 {
     static void* operator new(unsigned n) { return G20NewArray_007E75B0_007E75B0(n); }
     Cmd_007E75B0_007E75B0();
     virtual void v0_007E75B0(); virtual void AddRef(); virtual void Release();
-    char pad_0xad[0x54];
+    char unknown_0x04[0x54];
 };
 struct Sound_007E75B0_007E75B0 { virtual void v0_007E75B0(); virtual void AddRef(); virtual void Release(); virtual void v0c_007E75B0(); virtual void v10_007E75B0(); virtual void v14_007E75B0(); virtual void v18_007E75B0(); virtual void Play(int a, int id, int b, int c, int d); };
 struct Cfg_007E75B0_007E75B0 { int a, b, c, mc; };
@@ -126,4 +125,3 @@ void View_007E75B0_007E75B0::OnCommand(unsigned id)
         s->Release();
 }
 #pragma code_seg()
-// submitted: wave24-b; model claude-opus-5-5

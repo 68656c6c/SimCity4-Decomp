@@ -1,16 +1,16 @@
 #include <vector>
-struct G37K1 { char pad_0xad[0xe0]; std::vector<int> v; int F(); };
+struct G37K1 { char unknown_0x00[0xe0]; std::vector<int> v; int F(); };
 struct G37Vt { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
   virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
   virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
   virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void V19(); };
 G37Vt *__cdecl G37Get_913C46();
-struct G37M { char pad_0xad[0x10c]; int n; void F(); };
+struct G37M { char unknown_0x00[0x10c]; int n; void F(); };
 void __stdcall G37Aux_7CD540(int);
 struct G37R { void Rec(int *); void F(); };
-struct G37Q { char pad_0xad[0x20]; int v; int P(); bool F(int *out); };
-struct G37F1 { char pad_0xad[0x38]; unsigned char f:1; unsigned char GetVisitedThisCycle(); };
-struct G37F2 { char pad_0xad[0x4c]; bool f; bool BorrowRenderSystem(); };
+struct G37Q { char unknown_0x00[0x20]; int v; int P(); bool F(int *out); };
+struct G37F1 { char unknown_0x00[0x38]; unsigned char f:1; unsigned char GetVisitedThisCycle(); };
+struct G37F2 { char unknown_0x00[0x4c]; bool f; bool BorrowRenderSystem(); };
 #pragma code_seg(".text$004405D0")
 int G37K1::F() { return v.empty() ? 0 : v[0]; }
 #pragma code_seg(".text$005F8610")
@@ -26,4 +26,3 @@ unsigned char G37F1::GetVisitedThisCycle() { return f; }
 #pragma code_seg(".text$007C2CD0")
 bool G37F2::BorrowRenderSystem() { return f = true; }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

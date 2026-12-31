@@ -1,5 +1,4 @@
 #include "cGZPersistResourceKey.h"
-//@@block 006C4A20
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,10 +6,19 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct PV_C4A_006C4A20 { V64 V16 V16 V4 V4 V4 V1 V1 V1 virtual float *Floats(); };
-struct PP_C4A_006C4A20 { V4 V1 virtual PV_C4A_006C4A20 *Val(); };
-struct PH_C4A_006C4A20 { V4 V4 V1 virtual PP_C4A_006C4A20 *Get(unsigned id); };
-struct Res_C4A_006C4A20 { V1 V1 virtual void Release(); V4 virtual PH_C4A_006C4A20 *Props(); };
-struct RM_C4A_006C4A20 { V1 V1 V1 virtual bool GetResource(const cGZPersistResourceKey &k, unsigned iid, Res_C4A_006C4A20 **out, int a, int b); };
+struct PP_C4A_006C4A20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual PV_C4A_006C4A20 *Val(); };
+struct PH_C4A_006C4A20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual PP_C4A_006C4A20 *Get(unsigned id); };
+struct Res_C4A_006C4A20 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual PH_C4A_006C4A20 *Props(); };
+struct RM_C4A_006C4A20 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool GetResource(const cGZPersistResourceKey &k, unsigned iid, Res_C4A_006C4A20 **out, int a, int b); };
 extern RM_C4A_006C4A20 *DAT_00b43ca8_006C4A20;
 void __cdecl FUN_005fd420_006C4A20(PH_C4A_006C4A20 *, unsigned, void *);
 void __cdecl FUN_005fd4f0_006C4A20(PH_C4A_006C4A20 *, unsigned, void *);

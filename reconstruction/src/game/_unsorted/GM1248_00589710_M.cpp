@@ -15,4 +15,3 @@ struct tElement_00589710   // 0x28 bytes
 #pragma code_seg(".text$00589710")
 template void std::vector<tElement_00589710>::_M_range_insert<tElement_00589710 *>(tElement_00589710 *, tElement_00589710 *, tElement_00589710 *, const std::forward_iterator_tag &);
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

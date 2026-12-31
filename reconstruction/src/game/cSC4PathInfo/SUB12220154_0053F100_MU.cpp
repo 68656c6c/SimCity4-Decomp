@@ -1,4 +1,3 @@
-//@@block 0053F100
 #include <hash_map>
 #include <vector>
 #include <list>
@@ -65,5 +64,3 @@ unsigned cSC4PathInfo_0053F100::GetCenterLane(int pathType, unsigned char entry,
     return result;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

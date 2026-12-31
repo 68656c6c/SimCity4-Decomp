@@ -1,4 +1,3 @@
-//@@block 008005F0
 struct C805 { virtual void a0(); virtual void AddRef(); int sub; bool M(unsigned id, void **out); };
 #pragma code_seg(".text$008005F0")
 bool C805::M(unsigned id, void **out)

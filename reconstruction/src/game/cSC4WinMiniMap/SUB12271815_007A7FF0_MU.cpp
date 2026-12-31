@@ -210,4 +210,3 @@ void cSC4WinMiniMap_007A7FF0::UpdateTerrainAndZoneMap()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

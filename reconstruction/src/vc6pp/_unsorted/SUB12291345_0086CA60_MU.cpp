@@ -72,4 +72,3 @@ extern "C" int __cdecl FUN_0086ca60_0086CA60(DSV1501_0086CA60 *v, int n, void *a
     return n;
 }
 #pragma code_seg()
-// submitted: l1-a; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 005E4130
 #include <math.h>
 struct Row_005E4130_005E4130 { signed char *data; int a, b; };
 struct Grid_005E4130_005E4130 { Row_005E4130_005E4130 *rows; };
@@ -71,7 +70,3 @@ void FUN_005e3d80_005E4130_005E4130(Grid_005E4130_005E4130 *g, int h, int w, int
     }
 }
 #pragma code_seg()
-
-
-
-// submitted: c3-a; model opus

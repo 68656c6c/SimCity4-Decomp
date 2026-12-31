@@ -1,4 +1,3 @@
-//@@block 00792F10
 void __cdecl G1326_Del_792F10_00792F10(void *p);
 struct G1326Q_792F10_00792F10 { virtual void v0_00792F10(); virtual void v1_00792F10(); virtual void Rel(); };
 struct G1326RP_792F10_00792F10 { G1326Q_792F10_00792F10 *p; __forceinline ~G1326RP_792F10_00792F10() { if (p) p->Rel(); } };

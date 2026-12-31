@@ -4,16 +4,6 @@
 
 struct sz;
 
-struct cGZWinS_008FA9F4
-{
-	void SetFillColorRGBCall(unsigned char r, unsigned char g, unsigned char b);   // 0x0099BFAC
-	void SetArea(int a, int b, int c, int d);   // 0x0099C837 (cGZWin::SetArea)
-};
-struct B99b774_008FA9F4
-{
-	bool QI_008FA9F4(uint32_t iid, void **ppv);   // 0x0099B774
-};
-
 struct IfWinS_008FA9F4
 {
 	virtual void g0_008FA9F4();
@@ -118,64 +108,9 @@ struct IfScroll_008FA9F4
 	virtual void g16_008FA9F4();
 	virtual void v44_008FA9F4(void*,IfObjP_008FA9F4*,int);
 };
-class cIGZLineInputService
-{
-public:
-	virtual void g0_008FA9F4();
-	virtual void g1_008FA9F4();
-	virtual void g2_008FA9F4();
-	virtual void g3_008FA9F4();
-	virtual void g4_008FA9F4();
-	virtual void g5_008FA9F4();
-	virtual void g6_008FA9F4();
-	virtual void g7_008FA9F4();
-	virtual void g8_008FA9F4();
-	virtual void g9_008FA9F4();
-	virtual void g10_008FA9F4();
-	virtual void g11_008FA9F4();
-	virtual void g12_008FA9F4();
-	virtual void g13_008FA9F4();
-	virtual void g14_008FA9F4();
-	virtual void g15_008FA9F4();
-	virtual void g16_008FA9F4();
-	virtual IfScroll_008FA9F4* create(int,int,int,int,int);
-};
-cIGZLineInputService *RZGetLineInputService();   // 0x00913C72
 struct SP_008FA9F4 { IfObjP_008FA9F4 *p; void Set(IfObjP_008FA9F4 *q) { if (q) q->AddRef(); if (p) p->Release(); p = q; } };
 template <class T> inline const T &mn_008FA9F4(const T &a, const T &b) { return a < b ? a : b; }
 template <class T> inline const T &mx_008FA9F4(const T &a, const T &b) { return a > b ? a : b; }
-struct SV_008FA9F4
-{
-	virtual void g0_008FA9F4();
-	virtual void g1_008FA9F4();
-	virtual void g2_008FA9F4();
-	virtual void g3_008FA9F4();
-	virtual void g4_008FA9F4();
-	virtual void g5_008FA9F4();
-	virtual void get24_008FA9F4(int*,int*);
-	virtual void setpos2_008FA9F4(int,int);
-	virtual void g8_008FA9F4();
-	virtual void g9_008FA9F4();
-	virtual void getsz_008FA9F4(sz*);
-	virtual void g11_008FA9F4();
-	virtual void g12_008FA9F4();
-	virtual void g13_008FA9F4();
-	virtual void g14_008FA9F4();
-	virtual void g15_008FA9F4();
-	virtual void g16_008FA9F4();
-	virtual void g17_008FA9F4();
-	virtual void g18_008FA9F4();
-	virtual void g19_008FA9F4();
-	virtual void g20_008FA9F4();
-	virtual void g21_008FA9F4();
-	virtual void g22_008FA9F4();
-	virtual void g23_008FA9F4();
-	virtual void g24_008FA9F4();
-	virtual void g25_008FA9F4();
-	virtual void g26_008FA9F4();
-	virtual void g27_008FA9F4();
-	virtual void v70_008FA9F4(int);
-};
 struct sDims_008FA9F4 { char pad[0x14]; int w14, h18; };
 struct sObjR_008FA9F4 { char pad[9]; bool b9; char pad2[2]; int l, t, r, b; };
 struct IfM148_008FA9F4
@@ -197,16 +132,6 @@ struct IfM148_008FA9F4
 	virtual bool b38_008FA9F4();
 	virtual void v3c_008FA9F4(int);
 };
-struct IfD_008FA9F4
-{
-	virtual void g0_008FA9F4();
-	virtual void g1_008FA9F4();
-	virtual void g2_008FA9F4();
-	virtual void v3(void*);
-	virtual void v4();
-};
-struct sPt_008FA9F4 { int a, b; };
-void F8FB654_008FA9F4(void *, void *, void *);   // 0x008FB654 (cdecl)
 struct IfX48_008FA9F4
 {
 	virtual void g0_008FA9F4();
@@ -457,26 +382,6 @@ struct RectU_008FA9F4 { union { Rect_008FA9F4 rc; struct { int rl, rt, rr, rb; }
 #include "cRZRect.h"
 
 struct sz { int w, h; bool Eq_008FA9F4(const sz *o); };   // 0x00798070
-struct IfOutA_008FA9F4
-{
-	virtual void g0_008FA9F4();
-	virtual void g1_008FA9F4();
-	virtual void v9_008FA9F4(void*);
-};
-struct IfFw2_008FA9F4
-{
-	virtual void g0_008FA9F4();
-	virtual void g1_008FA9F4();
-	virtual void g2_008FA9F4();
-	virtual void g3_008FA9F4();
-	virtual void g4_008FA9F4();
-	virtual void g5_008FA9F4();
-	virtual void g6_008FA9F4();
-	virtual void g7_008FA9F4();
-	virtual void v20_008FA9F4(void*);
-};
-struct sOut_008FA9F4 { char pad[4]; int kind; };
-cIGZFramework *RZGetFramework();   // 0x008793EC
 struct cSysSrv_008FA9F4
 {
 	void *p;
@@ -489,46 +394,6 @@ struct cSubA_008FA9F4
 	void F127_008FA9F4(int a, int b, int c, int d);
 };
 struct cSubB_008FA9F4 { virtual void b0_008FA9F4(); };
-struct IfOut_008FA9F4
-{
-	virtual void g0_008FA9F4(); virtual void g1_008FA9F4(); virtual void g2_008FA9F4(); virtual void g3_008FA9F4();
-	virtual void g4_008FA9F4(); virtual void g5_008FA9F4(); virtual void g6_008FA9F4(); virtual void g7_008FA9F4();
-	virtual void v8_008FA9F4(void *);
-	virtual void v9_008FA9F4(void *);
-	int kind;
-	char pad[0x20];
-	int f28, f2c;
-};
-struct IfSub_008FA9F4
-{
-	virtual void g0_008FA9F4();
-	virtual void g1_008FA9F4();
-	virtual void g2_008FA9F4();
-	virtual void g3_008FA9F4();
-	virtual void g4_008FA9F4();
-	virtual void g5_008FA9F4();
-	virtual void g6_008FA9F4();
-	virtual void g7_008FA9F4();
-	virtual void g8_008FA9F4();
-	virtual void g9_008FA9F4();
-	virtual void g10_008FA9F4();
-	virtual void g11_008FA9F4();
-	virtual void g12_008FA9F4();
-	virtual void g13_008FA9F4();
-	virtual void g14_008FA9F4();
-	virtual void g15_008FA9F4();
-	virtual void g16_008FA9F4();
-	virtual void g17_008FA9F4();
-	virtual void g18_008FA9F4();
-	virtual void g19_008FA9F4();
-	virtual void g20_008FA9F4();
-	virtual void g21_008FA9F4();
-	virtual void g22_008FA9F4();
-	virtual void g23_008FA9F4();
-	virtual void g24_008FA9F4();
-	virtual void v64_008FA9F4(int);
-};
-struct sMsg_008FA9F4 { uint32_t id; void *w; int x, y; };
 struct cHWlow_008FA9F4
 {
 	char pad4[0x20];
@@ -571,28 +436,6 @@ struct cHWm_008FA9F4
 	cRZRect rc1c4;
 };
 struct cPre_008FA9F4 : cPreV_008FA9F4, cHWlow_008FA9F4 {};
-struct cSlow_008FA9F4
-{
-	char pad4[0x20];
-	cRZRect rc24;
-	char pad34[0x3C];
-	IfM148_008FA9F4* m70;
-	char pad74[0x58];
-	IfScroll_008FA9F4* mcc;
-	IfScroll_008FA9F4* md0;
-	SP_008FA9F4 md4;
-	SP_008FA9F4 md8;
-	cRZRect rcDC;
-	cRZRect rcEC;
-};
-struct cSubS_008FA9F4 : SV_008FA9F4, cSlow_008FA9F4
-{
-	void FAD0E_008FA9F4(int w, int h);
-	bool FADE4_008FA9F4(int y);
-	void FB5E5_008FA9F4(sPt_008FA9F4 *out);
-	bool FAEA0_008FA9F4(IfObjP_008FA9F4 *obj, cRZRect *r);
-	bool FAF21_008FA9F4(IfObjP_008FA9F4 *obj, cRZRect *r);
-};
 struct cGZWinHTML_008FA9F4 : cPre_008FA9F4, cSubA_008FA9F4, cSubB_008FA9F4, cHWm_008FA9F4
 {
 	bool QI_008FA9F4(uint32_t iid, void **ppv);
@@ -632,4 +475,3 @@ bool cGZWinHTML_008FA9F4::GZOnCommand(uint32_t id, int arg)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

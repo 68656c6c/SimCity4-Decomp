@@ -1,6 +1,5 @@
-//@@block 007031C0
 struct B70c_007031C0 { unsigned char b0 : 1; unsigned char b1 : 1; };
-struct N70c_007031C0 { int c; N70c_007031C0 *parent, *left, *right; char pad[4]; unsigned char out; char pad_0xad2[0x17]; B70c_007031C0 in; };
+struct N70c_007031C0 { int c; N70c_007031C0 *parent, *left, *right; char pad[4]; unsigned char out; char unknown_0x15[0x17]; B70c_007031C0 in; };
 struct H70_007031C0 { N70c_007031C0 *head; int count; int pad; };
 struct G70_007031C0 {
     char pad[0x2e]; unsigned char est; char pad_0x2f[0x114 - 0x2f]; H70_007031C0 maps[11];

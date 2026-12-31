@@ -39,5 +39,3 @@ template <class T, class U> inline bool operator==(const PA5F_005F2E30<T> &, con
 template <class T, class U> inline bool operator!=(const PA5F_005F2E30<T> &, const PA5F_005F2E30<U> &) { return false; }
 typedef std::vector<int, PA5F_005F2E30<int> > V5F_005F2E30;
 template V5F_005F2E30 &V5F_005F2E30::operator=(const V5F_005F2E30 &);
-
-// submitted: noratheexplora; model claude-opus-5-5

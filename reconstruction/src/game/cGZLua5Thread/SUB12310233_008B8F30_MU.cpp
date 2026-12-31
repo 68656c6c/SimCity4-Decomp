@@ -74,4 +74,3 @@ int32_t cGZLua5Thread::CallProtected(int32_t argumentCount, int32_t resultCount,
 	return status;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

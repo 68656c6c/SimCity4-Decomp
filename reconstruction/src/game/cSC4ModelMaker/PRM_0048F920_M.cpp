@@ -1,18 +1,16 @@
-//@@block 0048F920
 #ifndef VP_
 #define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 struct A13Rect { int x0, y0, x1, y1; };
 struct A13Key { unsigned type, group, inst; };
 struct A13Inst;
-struct A13Res { V1 V1 virtual void Release(); V1 V1 virtual void Make(int a, A13Inst** out); };
-struct A13RM { V1 V1 V1 virtual bool GetRes(A13Key* k, unsigned iid, void** out, int a, int b); };
-struct A13Occ { V4 V4 V1 V1 V1 virtual void GetBounds(A13Rect* r); };
+struct A13Res { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void Make(int a, A13Inst** out); };
+struct A13RM { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool GetRes(A13Key* k, unsigned iid, void** out, int a, int b); };
+struct A13Occ {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void GetBounds(A13Rect* r); };
 unsigned __cdecl A13_GetProp1(unsigned id, int a, int m);
 __forceinline const int& A13_max(const int& x, const int& y) { return x < y ? y : x; }
 struct A13MM {
@@ -35,8 +33,7 @@ A13Inst* A13MM::CreatePlaceHolder(A13Occ* o, int a2, int rot, int a4, bool c)
     key.inst = 0;
     A13Inst* res = 0;
     A13Res* r = 0;
-    A13Rect* a_13 = &rc;
-    o->GetBounds(a_13);
+    o->GetBounds(&rc);
     int a = rc.y1 - rc.y0;
     int b = rc.x1 - rc.x0;
     int n = A13_max(b, a);

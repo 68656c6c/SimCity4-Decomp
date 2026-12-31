@@ -25,11 +25,11 @@ class cISC4Occupant_00572CF0;
 class cISC4AutoController_00572CF0
 {
 public:
-	V2 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual void Start(int);                      // +0x0c
 	virtual void Stop(int);                       // +0x10
 	virtual bool IsRunning();                     // +0x14
-	V2
+	virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void SetTransform(cS3DTransform_00572CF0* t);  // +0x20
 };
 
@@ -229,5 +229,3 @@ done:
 	return result;
 }
 #pragma code_seg()
-
-// submitted: wave17-f; model claude-opus-5-5

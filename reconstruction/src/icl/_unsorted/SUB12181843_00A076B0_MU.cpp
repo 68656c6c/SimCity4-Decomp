@@ -82,4 +82,3 @@ int gen2_A076B0_00A076B0(GifFile_00A076B0 *f, unsigned char *Line, int LineLen)
 	return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

@@ -6,10 +6,6 @@
 
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 class cIGZWinMgr; class cIGZKeyboard; class cIGZWin; class cIGZString; struct cRZRect; struct cRZPoint;
 class cIGZWinKeyAccelerator; class cIGZCursor; class cIGZWinDraw; class cIGZBuffer; class cIGZVariant;
 class cIGZWinMessageFilter;
@@ -285,9 +281,9 @@ struct cIKey { virtual void s0()=0; virtual void s1()=0; virtual void s2()=0; vi
 void __cdecl Fn8af010(int a);
 struct WinR : cWinV
 {
-	char pad_0xad4[4];
+	char unknown_0x04[4];
 	cIKey *f8;
-	char pad_0xad[0x124];
+	char unknown_0x0c[0x124];
 	cRZAutoRefCount<cIWC5> f130;
 	void B8b3550();
 	void Init8B43E0();
@@ -350,5 +346,3 @@ bool WinR::DoMsg8B44A0(cGZMessage *m)
 	return B99a276(m);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cGZWinLuaScriptConsole/LuaDbg86_q.cpp

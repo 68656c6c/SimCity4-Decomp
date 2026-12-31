@@ -1,12 +1,8 @@
-//@@block 00710540
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
 struct Vec71_00710540 { int* b; int* e; int* c; };
 struct PH71_00710540;
-struct O71_00710540 { V1 V1 V1 virtual PH71_00710540* GetProps(); };
+struct O71_00710540 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual PH71_00710540* GetProps(); };
 char FUN_005ff510_00710540(PH71_00710540*, unsigned, Vec71_00710540*);
-void FUN_0090cf63_00710540(void*);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$00710540")
 char __stdcall AreLotsConnected_00710540(O71_00710540* a, O71_00710540* b)
 {
@@ -17,16 +13,15 @@ char __stdcall AreLotsConnected_00710540(O71_00710540* a, O71_00710540* b)
     B.b = 0;
     B.e = 0;
     B.c = 0;
-    O71_00710540* c_158 = *(O71_00710540* *)&a;
-    if (!FUN_005ff510_00710540(c_158->GetProps(), 0x2a4f9c74, &A))
+    if (!FUN_005ff510_00710540((*(O71_00710540* *)&a)->GetProps(), 0x2a4f9c74, &A))
     {
         if (B.b)
         {
-            FUN_0090cf63_00710540(B.b);
+            RZSTLFree(B.b);
         }
         if (A.b)
         {
-            FUN_0090cf63_00710540(A.b);
+            RZSTLFree(A.b);
         }
         return 0;
     }
@@ -34,11 +29,11 @@ char __stdcall AreLotsConnected_00710540(O71_00710540* a, O71_00710540* b)
     {
         if (B.b)
         {
-            FUN_0090cf63_00710540(B.b);
+            RZSTLFree(B.b);
         }
         if (A.b)
         {
-            FUN_0090cf63_00710540(A.b);
+            RZSTLFree(A.b);
         }
         return 0;
     }
@@ -55,11 +50,11 @@ char __stdcall AreLotsConnected_00710540(O71_00710540* a, O71_00710540* b)
                 {
                     if (B.b)
                     {
-                        FUN_0090cf63_00710540(B.b);
+                        RZSTLFree(B.b);
                     }
                     if (A.b)
                     {
-                        FUN_0090cf63_00710540(A.b);
+                        RZSTLFree(A.b);
                     }
                     return 1;
                 }
@@ -68,28 +63,22 @@ char __stdcall AreLotsConnected_00710540(O71_00710540* a, O71_00710540* b)
         }
         if (B.b)
         {
-            FUN_0090cf63_00710540(B.b);
+            RZSTLFree(B.b);
         }
         if (A.b)
         {
-            FUN_0090cf63_00710540(A.b);
+            RZSTLFree(A.b);
         }
         return 0;
     }
     if (B.b)
     {
-        FUN_0090cf63_00710540(B.b);
+        RZSTLFree(B.b);
     }
     if (A.b)
     {
-        FUN_0090cf63_00710540(A.b);
+        RZSTLFree(A.b);
     }
     return 0;
 }
 #pragma code_seg()
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/_unsorted/GM1437_00710540_MU.cpp

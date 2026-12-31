@@ -128,5 +128,3 @@ bool cBridgeSpecializationParser_00643330_00643330::ParseBridge_00643330()
 	return true;
 }
 #pragma code_seg()
-
-// submitted: alfrothull; model claude-opus-5-6

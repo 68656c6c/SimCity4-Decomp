@@ -195,6 +195,3 @@ bool g868i_Curve_005F4480::SetResponseCurveData(cPropertyHolder_005F4620 *holder
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4ResponseCurve/GM1717_005F4480_MU.cpp
-// merge-vas: 005F4620

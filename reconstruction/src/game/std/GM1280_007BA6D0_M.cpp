@@ -1,4 +1,3 @@
-//@@block 007BA6D0
 // @place 007BA6D0 ??4?$list@UG200Crz_007BA6D0@@V?$allocator@UG200Crz_007BA6D0@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 #include <list>
 #include <string>

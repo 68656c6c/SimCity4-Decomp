@@ -11,16 +11,19 @@ class cIS3DModelInstanceAnimated_0050E4D0;
 
 class cIS3DModel_0050E4D0 {
 public:
-    S4(a)
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
     virtual void SetOwner(class cISC4Occupant *owner);   // +0x10
-    S4(b) S4(c) S1_0050E4D0(d0)
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void vfn_0x20();
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void vfn_0x30();
+    virtual void vfn_0x34();
     virtual void SetVisible(bool v);      // +0x38
 };
 
 class cIS3DModelInstanceAnimated_0050E4D0 : public virtual cIS3DModelInstance {
 public:
     virtual cIS3DModel_0050E4D0 *GetModel();       // +0x0
-    S4(a) S1_0050E4D0(b0) S1_0050E4D0(b1) S1_0050E4D0(b2)
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1(); virtual void b2();
     virtual void SetZoomAndRotation(unsigned char zoom, int rot); // +0x20
 };
 
@@ -99,4 +102,3 @@ cIS3DModelInstanceAnimated_0050E4D0 *cSC4Automaton_0050E4D0::AddModelInstance(co
     return model;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

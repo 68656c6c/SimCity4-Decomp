@@ -1,10 +1,8 @@
-//@@block 0047BBA0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern "C" double tan(double);
 #pragma intrinsic(tan)
 struct Rect7B_0047BBA0 { int x0, y0, x1, y1; };
@@ -13,10 +11,17 @@ struct Rg7B_0047BBA0 {
     Rect7B_0047BBA0 r; CellMap7B_0047BBA0 map;
     Rg7B_0047BBA0(const Rect7B_0047BBA0& rc, bool v) : r(rc) { map.Ctor(rc.x1 - rc.x0 + 1, rc.y1 - rc.y0 + 1, &v); }
 };
-struct Flt7B_0047BBA0 { V1 virtual void AddRef(); virtual void Release(); };
+struct Flt7B_0047BBA0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct FBase7B_0047BBA0 { void Ctor(); };
-struct Lot7B_0047BBA0 { V4 V1 V1 virtual void vf6(int, Rect7B_0047BBA0*, int, int, int, int, int, int, int, int, int); };
-struct Occ7B_0047BBA0 { V4 V4 V1 V1 V1 virtual void vf11(Rect7B_0047BBA0*, int, int, int, int, int, int, int, int, int); };
+struct Lot7B_0047BBA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void vf6(int, Rect7B_0047BBA0*, int, int, int, int, int, int, int, int, int); };
+struct Occ7B_0047BBA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vf11(Rect7B_0047BBA0*, int, int, int, int, int, int, int, int, int); };
 struct Ter7B_0047BBA0 {
     V4 V4 V4 V1 V1 virtual float Height(int, int);
     V4 V4 V4 V1 V1 virtual float Base();
@@ -95,8 +100,7 @@ void cSC4WinLotConfigurationEditor_0047BBA0::Prepare3DView()
     }
     else
     {
-        double a_6 = (float)m1e0 * 0.017453292f;
-        float tn = (float)tan(a_6) * 400.0f;
+        float tn = (float)tan((float)m1e0 * 0.017453292f) * 400.0f;
         float lim = mx - tn;
         if (lim < t->Base())
         {

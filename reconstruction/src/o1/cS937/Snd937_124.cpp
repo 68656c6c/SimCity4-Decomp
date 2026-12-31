@@ -9,8 +9,6 @@
 #include "cSndValue.h"
 
 template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
 
 
 struct LNode { LNode *next; LNode *prev; uint32_t value; };
@@ -26,17 +24,21 @@ struct cLB
 struct RbNode { uint32_t color; RbNode *parent; RbNode *left; RbNode *right; uint32_t key; int val; };
 void *__cdecl F99RbInc(void *);   // 0x0040D4C0
 
-class cIPropMap : public Fill<3>
-{
-public:
+class cIPropMap {  public:virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0;
 	virtual bool Insert(const uint32_t &key, const cSndValue &value) = 0;   // +0x0C
 	virtual void u4() = 0; virtual void u5() = 0; virtual void u6() = 0; virtual void u7() = 0;
 	virtual bool Find(const uint32_t &key, cSndValue &value) = 0;           // +0x20
 };
 
-class cIEnumHolder : public Fill<32>
-{
-public:
+class cIEnumHolder { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0;
+    virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0; virtual void vfn_0x6c() = 0;
+    virtual void vfn_0x70() = 0; virtual void vfn_0x74() = 0; virtual void vfn_0x78() = 0; virtual void vfn_0x7c() = 0;
 	virtual bool Enumerate(bool (__cdecl *cb)(cIGZUnknown *), void *, void *) = 0;   // +0x80
 };
 
@@ -63,9 +65,13 @@ struct cObj828c { void Fn(); };    // 0x0093828C
 struct cSegRef { cIGZUnknown *p; cSegRef &operator=(cIGZUnknown *q); };   // 0x0094909A
 struct SetIt121 { RbNode *n; SetIt121(RbNode *x) : n(x) {} SetIt121(const SetIt121 &o) : n(o.n) {} };
 struct cSet121 { RbNode *header; uint32_t cnt; void Erase(SetIt121 it); };   // 0x00927CF8
-class cIObj9 : public Fill<9> { public: virtual void Fn9() = 0; };
+class cIObj9 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0;
+    virtual void Fn9() = 0; };
 struct cMsg7B { uint32_t id; uint32_t item; uint32_t a; };
-class cIRes3 : public Fill<3> { public: virtual bool Post(const cMsg7B *m, uint32_t id, uint32_t c, uint32_t d, uint32_t e) = 0; };
+class cIRes3 {  public:virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual bool Post(const cMsg7B *m, uint32_t id, uint32_t c, uint32_t d, uint32_t e) = 0; };
 extern const uint32_t gKeyAD2518;   // 0x00AD2518
 struct cRefD { void Assign(cIGZUnknown *p); };   // 0x005447B0
 struct TreeD { cRefD &Index(const uint32_t &k); };   // 0x0096982E
@@ -87,15 +93,23 @@ class cIResBlock124 : public cIGZUnknown
 public:
 	virtual uint32_t GetBase() = 0;
 };
-class cIGZSvcBB1BD9A8 : public Fill<13>
-{
-public:
+class cIGZSvcBB1BD9A8 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0;
 	virtual bool GetResource(uint32_t id, cIResBlock124 **outObject, uint32_t *outOffset) = 0;   // +0x34
 };
 struct cResPtrU;
-class cIResMan124 : public Fill<32>
-{
-public:
+class cIResMan124 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0;
+    virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0; virtual void vfn_0x6c() = 0;
+    virtual void vfn_0x70() = 0; virtual void vfn_0x74() = 0; virtual void vfn_0x78() = 0; virtual void vfn_0x7c() = 0;
 	virtual bool Open(uint32_t id, void **out) = 0;   // +0x80
 };
 struct cResPtrU
@@ -119,9 +133,7 @@ public:
 	virtual void a4() = 0;
 	virtual struct cIIY *a5() = 0;
 };
-class cIGZCOM124 : public Fill<3>
-{
-public:
+class cIGZCOM124 {  public:virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0;
 	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **out) = 0;
 };
 cIGZCOM124 *GZCOM();   // 0x0090DDF1
@@ -131,7 +143,10 @@ struct RefPF83
 	~RefPF83() { if (p) p->Release(); }
 	cIGZUnknown *p;
 };
-struct cIObs124 : Fill<5> { virtual bool Q(uint32_t a, uint32_t *b) = 0; };
+struct cIObs124 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
+    virtual bool Q(uint32_t a, uint32_t *b) = 0; };
 struct cLst60 { LNode *head; bool Remove(RefPF83 *r); };   // 0x00937C54
 
 struct cS937

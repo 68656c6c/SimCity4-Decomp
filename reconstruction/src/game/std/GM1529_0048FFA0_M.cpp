@@ -1,4 +1,3 @@
-//@@block 0048FFA0
 #include <vector>
 #include <algorithm>
 #pragma code_seg(".text$0048FFA0")

@@ -8,7 +8,7 @@ struct G148_R_006E4530 {
 };
 bool __cdecl G148_Get64_005FD4B0(G148_H_006E4530*, unsigned, long long*);
 bool __cdecl G148_GetF_005FD4F0(G148_H_006E4530*, unsigned, float*);
-void __cdecl G148_Free_0090CF63(void*);
+void RZSTLFree(void *block);
 struct cSC4PollutionSimulator_006E4530 {
     bool CalcOccupantMaintenanceCost(G148_O_006E4530* o, long long* out) const;
 };
@@ -31,7 +31,7 @@ bool cSC4PollutionSimulator_006E4530::CalcOccupantMaintenanceCost(G148_O_006E453
             *out = (long long)((float)*out * r.Out_005F4250(f));
             if (r.begin)
             {
-                G148_Free_0090CF63(r.begin);
+                RZSTLFree(r.begin);
             }
             return true;
         }

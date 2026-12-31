@@ -34,4 +34,3 @@ void __cdecl MssInitDecoder_00871290(const unsigned char *hdr, MssBandDecoder_00
         d->state[i] = 0;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

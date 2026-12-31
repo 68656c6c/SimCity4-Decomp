@@ -1,8 +1,7 @@
 struct G137N_0048A080 { int c; G137N_0048A080* parent; G137N_0048A080* left; G137N_0048A080* right; int k; void** val; };
-void G137Free_0090CF63(void* p);
-void G137Del_005E5620(void* p);
+void RZSTLFree(void *block);
 struct G137M_0048A080 {
-	char pad_0xad[0x20];
+	char unknown_0x00[0x20];
 	G137N_0048A080* hdr;
 	void Flush();
 };
@@ -13,8 +12,8 @@ void G137M_0048A080::Flush()
 	for (G137N_0048A080* n = h->left; n != h; ) {
 		void** v = n->val;
 		if (v) {
-			if (*v) G137Free_0090CF63(*v);
-			G137Del_005E5620(v);
+			if (*v) RZSTLFree(*v);
+			operator delete(v);
 			n->val = 0;
 		}
 		G137N_0048A080* it = n;

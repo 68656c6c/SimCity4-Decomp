@@ -36,4 +36,3 @@ void FUN_0086c220_0086C220(int *src, int n)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

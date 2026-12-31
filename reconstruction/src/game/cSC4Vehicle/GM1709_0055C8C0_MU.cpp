@@ -1,5 +1,4 @@
 // 0055C8C0: FP1 V3 returned by value (hidden ptr) * 0.5f, pos += ..., Normalize(pos) (FP5, FP11)
-//@@block 0055C8C0
 #include "cS3DVector3.h"
 #pragma intrinsic(sqrt)
 extern const float DAT_00b0a0e8_0055C8C0;

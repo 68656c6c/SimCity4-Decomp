@@ -357,4 +357,3 @@ void cGZWinGrid_009AD1E8::SortRow(int32_t row, int32_t descending, bool allRows,
 	RequestRedraw_009AD1E8();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

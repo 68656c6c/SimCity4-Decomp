@@ -1,4 +1,3 @@
-//@@block 004AE6D0
 struct G230W_Q_004AE6D0 {
   virtual void G230W_Q_0_004AE6D0();
   virtual void G230W_Q_1_004AE6D0();

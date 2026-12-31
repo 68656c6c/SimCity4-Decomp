@@ -36,16 +36,13 @@ struct cF99BeRef
 	cF99Be *p;
 };
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
-struct cF99LogIfY : Fill<8>
-{
+struct cF99LogIfY {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
 	virtual bool FindBackend(const char *name, cF99Be **out) = 0;   // slot 8
 	void SetLevel(const char *backend, const char *group, int32_t level);   // 0x00935042 (slot 9)
 
-	unsigned char pad_0xad4[8];
+	unsigned char unknown_0x04[8];
 	unsigned *backends;        // +0x0C: list header
 	cAdTree tree;              // +0x10
 	int32_t defLevel;          // +0x1C

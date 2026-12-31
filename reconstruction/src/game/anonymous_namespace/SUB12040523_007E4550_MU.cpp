@@ -1,7 +1,6 @@
 #include <vector>
 #include <string>
 #include "cRZString.h"
-//@@block 007E4550
 struct Rule_7E4550_007E4550 {
     std::string name;
     int index;
@@ -58,4 +57,3 @@ void Parser_7E4550_007E4550::Parse(std::vector<cRZString> *args, Cfg_7E4550_007E
     cfg->count++;
 }
 #pragma code_seg()
-// submitted: wave25-c; model claude-opus-5-5

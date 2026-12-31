@@ -48,4 +48,3 @@ int getVariantType_0066EE80(const cRZString &name)
 	return 0;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

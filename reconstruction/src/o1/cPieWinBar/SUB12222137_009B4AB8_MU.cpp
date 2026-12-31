@@ -125,4 +125,3 @@ int32_t cGZBarGraph::C24(uint32_t group, uint32_t bar)
 	return (int32_t)f260;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

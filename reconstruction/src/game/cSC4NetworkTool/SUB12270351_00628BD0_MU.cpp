@@ -251,4 +251,3 @@ bool cSC4NetworkTool_00628BD0::AttemptNeighborConnections(int flags, int type)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,6 +1,4 @@
-//@@block 004731A0
 typedef unsigned char byte;
-int FUN_005e5620(...);
 
 
 
@@ -41,7 +39,7 @@ H_004731A0 *H_004731A0::Dtor(byte arg2)
     p->Release();
   }
   if ((arg2 & 1) != 0) {
-    FUN_005e5620(this);
+    operator delete(this);
   }
   return this;
 }

@@ -1,4 +1,3 @@
-//@@block 0061E300
 typedef unsigned int uint;
 struct G1190V_0061E300 { void Free_0090d031(uint p); void Grow_0090cff9(uint p); };
 #pragma code_seg(".text$0061E300")

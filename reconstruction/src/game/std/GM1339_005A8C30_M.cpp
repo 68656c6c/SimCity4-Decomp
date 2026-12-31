@@ -1,4 +1,3 @@
-//@@block 005A8C30
 #include <vector>
 struct G315_005A8C30 { virtual ~G315_005A8C30(); char d[0x3c];
  G315_005A8C30();

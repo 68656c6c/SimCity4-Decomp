@@ -4,12 +4,18 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct IU_52_00525BC0 { virtual bool QI(unsigned, void*); virtual void AddRef(); virtual void Release(); };
 struct ICond_52_00525BC0 : IU_52_00525BC0 { V16 V16 V16 V1 V1 virtual bool Check(IU_52_00525BC0*); };
 typedef std::set<IU_52_00525BC0*> USet_52_00525BC0;
-struct IMgr_52_00525BC0 { V4 V4 V1 V1 virtual USet_52_00525BC0* GetMap(); };
-struct IApp_52_00525BC0 { V4 V1 V1 V1 virtual IMgr_52_00525BC0* GetSub(int); };
+struct IMgr_52_00525BC0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual USet_52_00525BC0* GetMap(); };
+struct IApp_52_00525BC0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual IMgr_52_00525BC0* GetSub(int); };
 extern IApp_52_00525BC0* DAT_00b43d34_00525BC0;
 struct cSC4CitySituationManager_00525BC0 { bool IsSituationAvailable(IU_52_00525BC0* p); };
 #pragma code_seg(".text$00525BC0")
@@ -51,4 +57,3 @@ bool cSC4CitySituationManager_00525BC0::IsSituationAvailable(IU_52_00525BC0* p)
     return result;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

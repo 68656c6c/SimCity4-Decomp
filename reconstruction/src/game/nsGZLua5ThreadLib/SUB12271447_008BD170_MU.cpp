@@ -111,4 +111,3 @@ int LuaThreadResume_008BD170(lua_State_008BD170 *L)
 	return n;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

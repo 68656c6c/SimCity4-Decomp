@@ -290,6 +290,3 @@ int cSC4TrafficSimulator::PerformPathSearch(tTripSearch *search, tTrip *trip)
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4TrafficSimulator/GM1564_0070DD30_MU.cpp
-// merge-vas: 0071C6C0

@@ -36,4 +36,3 @@ char __stdcall FUN_00474de0_00474DE0(Nd_00474DE0 *root, char(__cdecl *pred)(Nd_0
     return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora

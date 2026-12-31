@@ -27,7 +27,7 @@
 typedef unsigned char uchar;
 typedef unsigned short ushort;
 struct tsiMemObject;
-struct GlyphClass { char pad_0xad[0x24]; long *f24; long f28; long f2c; char pad_0xad30[4]; short f34; short numPts; char pad_0xad3a[10]; short *y; short *x; };
+struct GlyphClass { char unknown_0x00[0x24]; long *f24; long f28; long f2c; char unknown_0x30[4]; short f34; short numPts; char unknown_0x38[10]; short *y; short *x; };
 struct T1Font {
 	tsiMemObject *mem;      // 0
 	long f4;
@@ -36,17 +36,17 @@ struct T1Font {
 	long off;               // +0x10
 	long end2;              // +0x14
 	long f18, f1c, f20;
-	char pad_0xad24[4];
+	char unknown_0x24[4];
 	short lenIV;            // +0x28
-	char pad_0xad2a[2];
+	char unknown_0x2a[2];
 	uchar *f2c;             // +0x2c
 	short numGlyphs;        // +0x30
-	char pad_0xad32[2];
+	char unknown_0x32[2];
 	ushort *codes;          // +0x34
 	ushort *codes2;         // +0x38
 	uchar **charStr;        // +0x3c
 	short numSubrs;         // +0x40
-	char pad_0xad42[2];
+	char unknown_0x42[2];
 	uchar **subrs;          // +0x44
 	short f48;              // +0x48
 	char pad_0x4a[0xcc - 0x4a];
@@ -59,12 +59,12 @@ struct T1Font {
 	long arr190[12];        // +0x190
 	long f1c0, f1c4, f1c8;
 	GlyphClass *glyph;      // +0x1cc
-	char pad_0xad1d0[8];
+	char unknown_0x1d0[8];
 	long f1d8, f1dc, f1e0, f1e4, f1e8, f1ec, f1f0, f1f4, f1f8, f1fc, f200;
 	long m204, m208, m20c, m210;
 	long f214;
 	short f218, f21a;
-	struct HashObj { char pad_0xad[0x24]; long *f24; long f28; long f2c; } *hash;   // +0x21c
+	struct HashObj { char unknown_0x00[0x24]; long *f24; long f28; long f2c; } *hash;   // +0x21c
 	long f220;
 };
 

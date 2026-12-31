@@ -50,6 +50,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import credits  # noqa: E402
 import layout  # noqa: E402
 from shell import SH  # noqa: E402
 
@@ -349,12 +350,44 @@ def codeseg_split(text):
     return '\n'.join(out), None
 
 
+def integrated(it):
+    """`it` is integrated for good: say so, and put its credits on record."""
+    log('OK    %s -> src/%s (%s)' % (it.stem, it.full, it.summary))
+    credit(it, it.full)
+
+
+def credit(it, dest, again=False):
+    """Put the credits of `it` on record. Never a reason to stop: only the draft still has the lines then, and the same queue line
+    given once more puts them on record (again: it is integrated already)."""
+    try:
+        n = credits.record(it.draft if os.path.isabs(it.draft) else os.path.join(D, it.draft), 'src/' + dest, again)
+        if n:
+            log('CREDIT %s: %d on record' % (it.stem, n))
+    except Exception as e:
+        log('CREDITFAIL %s: credits not recorded: %s' % (it.stem, e))
+        state.setdefault('uncredited', []).append(it.stem)
+
+
+def done():
+    """the last lines of a run (work/burn/job.sh puts the missing credits into its result line)"""
+    lost = state.get('uncredited')
+    if lost:
+        log('CREDITS MISSING for %d integrated: %s. Their drafts still name the contributors: queue the same lines once more '
+            '(fast mode), or run credits.record by hand' % (len(lost), ' '.join(lost)))
+    log('done')
+
+
 class Item:
     def __init__(self, spec):
         self.src, self.name = spec.split(':', 1)
         self.cs_error = None
+        self.draft = self.src      # as submitted, with its submission lines (credits)
         try:
-            new, self.cs_error = codeseg_split(open(self.src, encoding='latin-1').read())
+            text = open(self.src, encoding='latin-1').read()
+            new, self.cs_error = codeseg_split(text)
+            bare = credits.strip(new if new is not None else text)
+            if bare != text and not self.cs_error:   # (who did it goes to work/credits.tsv, not into the source)
+                new = bare
         except OSError:
             new = None
         if new is not None:
@@ -1236,7 +1269,7 @@ def process(batch):
     if ok:
         mark_clean()
         for it in live:
-            log('OK    %s -> src/%s (%s)' % (it.stem, it.full, it.summary))
+            integrated(it)
         state['ok_builds'] = state.get('ok_builds', 0) + 1
         if FULLCHECK_EVERY and state['ok_builds'] % FULLCHECK_EVERY == 0:
             full_check('after %d successful builds' % state['ok_builds'])
@@ -1500,7 +1533,7 @@ def confirm_upto(s, how):
     while CHAIN:
         st = CHAIN.pop(0)
         for it in st['items']:
-            log('OK    %s -> src/%s (%s)' % (it.stem, it.full, it.summary))
+            integrated(it)
         st['journal'].drop()
         st['status'] = 'ok'
         if st is not s and st.get('future') is None:
@@ -2100,6 +2133,7 @@ def fast_prechecks(items):
         seen[it.name.lower()] = it.stem
         if it.old and not it.replace and open(os.path.join(EP1, 'src', it.old), 'rb').read() == open(it.src, 'rb').read():
             log('SKIP  %s: already integrated as src/%s, same content' % (it.stem, it.old))
+            credit(it, it.old, again=True)
             continue
         todo.append(it)
     t0 = time.time()
@@ -2144,8 +2178,7 @@ def main():
             log('stopped by %s; the tree is consistent' % STOP)
             os.remove(STOP)
         log('TIMING run %.0f s' % (time.time() - t0))
-        log('done')
-        return
+        return done()
     ready = []
     # (a run with a `!` replacement may move functions between its files: the verdicts wait for plan_moves)
     pairs = ((it, precheck(it)) for it in items)
@@ -2178,7 +2211,7 @@ def main():
         full_check('end of run')
     if state['stopped'] and os.path.exists(STOP):
         os.remove(STOP)
-    log('done')
+    return done()
 
 
 if __name__ == '__main__':

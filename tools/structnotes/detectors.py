@@ -55,7 +55,7 @@ OFFSET_MACRO = re.compile(r'\(\s*(?:unsigned\s+)?(?:char|uint8_t|u8|byte)\s*\*\s
 
 # Run on a whole file; `raw` ones on the text with its comments.
 FILE = {
-    'false-pad': rx(r'\bpad_0xad\d*\b'),
+    'false-pad': rx(r'\bpad_0xad[0-9A-Fa-f]*(?:_[0-9A-Fa-f]{8})?\b'),
     'filler-struct': rx(r'struct\s+Fill\w*\s*:\s*Fill\w*\s*<\s*N\s*-\s*1\s*>|^struct\s+V[0-5]\s*\{|'
                         r'^[ \t]*#[ \t]*define[ \t]+\w+(?:\([^)]*\))?[ \t]+virtual\s+(?:void|int)\s'),
     'private-public': rx(r'^[ \t]*#[ \t]*define[ \t]+(?:private|protected)[ \t]+public'),

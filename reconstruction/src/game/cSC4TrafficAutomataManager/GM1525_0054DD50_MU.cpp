@@ -1,4 +1,3 @@
-//@@block 0054DD50
 #include "cS3DVector3.h"
 
 struct Key_54DD50_0054DD50 { int a, b; };

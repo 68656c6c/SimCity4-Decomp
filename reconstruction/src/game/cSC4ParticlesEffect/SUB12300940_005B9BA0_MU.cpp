@@ -71,4 +71,3 @@ bool cSC4ParticlesEffect_005B9BA0::UpdateParticlePhysics(cSC4EffectsParticle_005
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,4 +1,3 @@
-//@@block 0047D870
 #pragma code_seg(".text$0047D870")
 void __cdecl InsSort_D870(unsigned *first, unsigned *last)
 {

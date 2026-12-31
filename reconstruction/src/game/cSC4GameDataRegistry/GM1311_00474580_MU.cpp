@@ -1,4 +1,3 @@
-//@@block 00474580
 extern char PTR_FUN_00a8cbf8[], PTR_FUN_00a8cbc4[], PTR_FUN_00a8cbac_00474580[];
 void __cdecl Fr_00474580_00474580(void *p);
 void __cdecl Del_00474580_00474580(void *p);

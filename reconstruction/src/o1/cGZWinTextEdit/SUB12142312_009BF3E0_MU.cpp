@@ -67,4 +67,3 @@ void cGZWinTextEdit::CalculateAllLineLengths(uint32_t startLine)
 }
 
 #pragma code_seg()
-// submitted: noratheexplora

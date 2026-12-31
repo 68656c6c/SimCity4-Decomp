@@ -21,4 +21,3 @@ void __cdecl G7Line_00630F70(int p1, int p2, int p3, G7V_00630F70 *a0, G7V_00630
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora

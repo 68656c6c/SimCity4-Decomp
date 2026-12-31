@@ -9,8 +9,6 @@
 #include "cHTMLElement.h"
 #include "cHTMLContainerElement.h"
 
-void __stdcall UnionRect(cRZRect *dst, const cRZRect *src);   // 0x005DC980
-
 #pragma code_seg(".text$00908459")
 void cHTMLContainerElement::Slot10(int arg)
 {

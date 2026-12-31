@@ -26,4 +26,3 @@ cSC4MySimInputControlDispatch_00439E50::cSC4MySimInputControlDispatch_00439E50(c
 {
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

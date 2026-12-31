@@ -8,7 +8,7 @@ struct G129_O_00614890 {
     virtual char vfn_0x20(int a, void* p);
 };
 struct G129_C_00614890 {
-    char pad_0xad[4];
+    char unknown_0x00[4];
     char f4[0x24];
     G129_O_00614890* o;
     char pad_0x2c[0x94 - 0x2c];

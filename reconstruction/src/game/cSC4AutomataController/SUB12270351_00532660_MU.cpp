@@ -107,4 +107,3 @@ void cSC4AutomataController_00532660::AppendPathToCell(int cellX, int cellZ, con
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

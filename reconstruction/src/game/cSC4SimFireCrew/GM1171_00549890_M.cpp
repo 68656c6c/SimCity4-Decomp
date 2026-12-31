@@ -1,4 +1,3 @@
-//@@block 00549890
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,11 +8,25 @@ typedef unsigned char uchar;
 struct Key { unsigned a, b, c; };
 struct Rec { char pad_u1[0x30]; int v30; };
 struct Res { V16 V16 V4 V4 V4 virtual Rec* s44(Key*); };
-struct Base4 { V4 V1 virtual char s5(); };
-struct Sub20 { V1 V1 V1 virtual void s3(int); };
-struct Occ { V16 V4 V4 V1 V1 virtual int s26(); };
+struct Base4 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char s5(); };
+struct Sub20 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void s3(int); };
+struct Occ {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual int s26(); };
 struct Rnd { unsigned FUN_00913a06(unsigned); };
-struct Reg { V4 V1 virtual void s5(void*, unsigned); };
+struct Reg {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void s5(void*, unsigned); };
 extern float DAT_00b21cd0[];
 extern unsigned DAT_00a9b294[];
 extern unsigned DAT_00a9b2a0[];

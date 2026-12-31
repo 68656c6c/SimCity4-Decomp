@@ -1,4 +1,3 @@
-//@@block 00741680
 struct C_1680_00741680 { float h; int pad[8]; };
 struct DP_1680_00741680 { int a, b; };
 extern DP_1680_00741680 g_ab3b80_00741680[4];

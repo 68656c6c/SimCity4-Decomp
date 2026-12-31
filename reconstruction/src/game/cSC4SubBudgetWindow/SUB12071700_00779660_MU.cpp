@@ -1,4 +1,3 @@
-//@@block 00779660
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -14,11 +13,20 @@ struct IW_00779660 {
     V1 V1 V1 virtual void SetFlag(int,int);
 };
 struct Win {
-    V1 V1 virtual void Release(); virtual IW_00779660 *W(); V1 virtual void Pos(int,int);
-    V4 virtual void SetFont(int); V4 V1 V1 V1 virtual void SetColor(int);
-    V1 V1 virtual void SetAlign(int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual IW_00779660 *W(); virtual void vfn_0x10(); virtual void Pos(int,int);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void SetFont(int);
+        virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+        virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+        virtual void SetColor(int);
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void SetAlign(int);
 };
-struct WCM_00779660 { V4 V1 virtual int Str(int); V1 V1 V1 V4 virtual Win *Make(int,int); };
+struct WCM_00779660 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int Str(int);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual Win *Make(int,int); };
 struct GS_00779660 { V16 V16 V1 V1 virtual int Color(int,int,int); };
 WCM_00779660 *RZ_WCM_00779660();
 GS_00779660 *RZ_GS_00779660();
@@ -65,4 +73,3 @@ int SBW_00779660::add_text(IW_00779660 *par, int A1, int A2, int A3, int A4, int
     return A1;
 }
 #pragma code_seg()
-// submitted: ef-c; model claude-opus-5-5

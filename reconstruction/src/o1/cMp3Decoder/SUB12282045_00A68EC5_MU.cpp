@@ -81,4 +81,3 @@ void cMp3Decoder_00A68EC5::Reorder(float *xr, int ch, int gr, float *ro)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

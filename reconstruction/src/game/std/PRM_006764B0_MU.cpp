@@ -1,4 +1,3 @@
-//@@block 006764B0
 #include <vector>
 struct Less67_006764B0 {};
 extern const unsigned int g_primes_a829b0_006764B0[28];

@@ -67,6 +67,3 @@ cLuaRegVector &cLuaRegVector::operator=(const cLuaRegVector &other)
     return *this;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4NetworkOccupantModelInstance/GM159_006143E0_M.cpp
-// merge-vas: 00615970

@@ -96,4 +96,3 @@ float cSC4Airplane_004FFAE0::GetSteadyGlideSlope()
 	return (float)fabs(velocity.y / velocity.z);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

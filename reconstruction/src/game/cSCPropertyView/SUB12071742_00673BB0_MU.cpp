@@ -27,4 +27,3 @@ void FUN_00673bb0_00673BB0(I5g_00673BB0 *a1_00673BB0, RZ_00673BB0_00673BB0 *a2, 
     in[key] = s2;
 }
 #pragma code_seg()
-// submitted: f2-a; model claude-fable-5-2

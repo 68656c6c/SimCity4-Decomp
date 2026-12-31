@@ -1,4 +1,3 @@
-//@@block 00734FE0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,11 +5,18 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct IU734_00734FE0 { virtual bool QI(unsigned iid, void **out); virtual void AddRef(); virtual void Release(); };
-struct Y734_00734FE0 : IU734_00734FE0 { V4 virtual void s7(int); };
+struct Y734_00734FE0 : IU734_00734FE0 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void s7(int); };
 struct X734_00734FE0 : IU734_00734FE0 {};
 struct O734_00734FE0 : IU734_00734FE0 { V64 V16 V16 V16 V1 virtual void s116(void *); };
 struct A734_00734FE0 { V16 V4 V1 V1 V1 virtual void s23(O734_00734FE0 *); virtual bool s24(X734_00734FE0 *); V4 V4 V1 V1 V1 virtual X734_00734FE0 *s36(); virtual void s37(X734_00734FE0 *); V1 V1 V1 virtual void s41(O734_00734FE0 *); };
-struct M734_00734FE0 { V4 V1 V1 virtual void s6(O734_00734FE0 *); V1 V1 V1 virtual void s10(O734_00734FE0 *, int); };
+struct M734_00734FE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void s6(O734_00734FE0 *);
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void s10(O734_00734FE0 *, int); };
 struct K734_00734FE0 { unsigned a, b, c; };
 A734_00734FE0 *__cdecl FUN_00913c46_00734FE0();
 O734_00734FE0 *__cdecl FUN_005f9390_00734FE0(K734_00734FE0 *k, void *p, unsigned id);

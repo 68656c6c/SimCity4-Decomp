@@ -50,7 +50,7 @@ class cDib
 {
 public:
 	cDib();   // 0x008F4000
-	char pad_0xad[0x118];
+	char unknown_0x00[0x118];
 };
 
 template<int N> struct Idx {};
@@ -61,7 +61,7 @@ struct cModeSrc : Fill<63> { virtual void GetMode(sMode77 *out) = 0; };   // slo
 class cWinDrv77
 {
 public:
-	char pad_0xad0[0x354];
+	char unknown_0x00[0x354];
 	i32 maxW, maxH;         // +0x354
 	char pad_0x35c[0x384 - 0x35c];
 	cBackBufIf77 *device;   // +0x384

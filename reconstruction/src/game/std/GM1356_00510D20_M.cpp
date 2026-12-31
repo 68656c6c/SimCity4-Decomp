@@ -1,4 +1,3 @@
-//@@block 00510D20
 #include <hash_map>
 #include <vector>
 struct R_00510D20 { int x[4]; R_00510D20(const R_00510D20 &o); };

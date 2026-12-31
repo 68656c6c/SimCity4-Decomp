@@ -1,12 +1,12 @@
-//@@block 006BF6A0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 extern "C" int abs(int);
 #pragma intrinsic(abs)
-struct cJobMgr_006BF6A0 { V16 V1 V1 V1 virtual void SetJobs(int id, int idx, int n); virtual int GetJobs(int id, int a); };
+struct cJobMgr_006BF6A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void SetJobs(int id, int idx, int n); virtual int GetJobs(int id, int a); };
 extern cJobMgr_006BF6A0 *DAT_00b43da8_006BF6A0;
 template <class T> __forceinline const T &maxref_006BF6A0(const T &a, const T &b) { return a < b ? b : a; }
 __forceinline int FastRound_006BF6A0(float f) { f += 12582912.0f; return *(int *)&f - 0x4b400000; }

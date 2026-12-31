@@ -33,4 +33,3 @@ bool cGDriver::ResetDevice()
 
 }  // namespace nSGLDX7
 #pragma code_seg()
-// submitted: e1-b; model claude-fable-5-2

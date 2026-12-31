@@ -185,4 +185,3 @@ int64_t cSC4BudgetSimulator_00691E20::ComputeTax()
 	return result;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

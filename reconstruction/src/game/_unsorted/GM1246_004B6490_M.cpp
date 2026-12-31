@@ -1,4 +1,3 @@
-//@@block 004B6490
 struct G1246t_V { int key; };
 struct G1246t_N { int color; G1246t_N *parent; G1246t_N *left; G1246t_N *right; G1246t_V val; };
 void __cdecl G1246t_Rebal_0040D5E0(G1246t_N *z, G1246t_N **root);

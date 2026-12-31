@@ -1,14 +1,29 @@
 #include <map>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct IDate497_00497570 { unsigned Year() const; unsigned Month() const; };
 struct GZDate497_00497570 { void* vp; unsigned code; IDate497_00497570 i; int rc; GZDate497_00497570(); ~GZDate497_00497570(); };
-struct SimDate497_00497570 { V4 V4 V4 V1 virtual unsigned Year(); V4 V4 V1 virtual unsigned Month(); };
-struct Sim497_00497570 { V4 V1 virtual void GetDate(IDate497_00497570& d); V1 virtual SimDate497_00497570* Cur(); };
+struct SimDate497_00497570 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual unsigned Year();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58();
+    virtual unsigned Month(); };
+struct Sim497_00497570 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void GetDate(IDate497_00497570& d); virtual void vfn_0x18(); virtual SimDate497_00497570* Cur(); };
 struct Curve497_00497570 { float F(float x); };
-struct Idx497_00497570 { V4 V4 V4 V4 V4 V4 virtual int Index(); };
+struct Idx497_00497570 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual int Index(); };
 extern Sim497_00497570* DAT_00b43d5c_00497570;
 extern Idx497_00497570* DAT_00b43cec_00497570;
 typedef std::map<unsigned, Curve497_00497570*> CurveMap_00497570;
@@ -29,4 +44,3 @@ float Obj497_00497570::GetEconomyModifier(int key)
     return r;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

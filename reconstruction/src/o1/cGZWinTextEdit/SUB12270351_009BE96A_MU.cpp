@@ -9,9 +9,6 @@
 #include "cGZWin.h"
 #include "cIGZWinTextEdit.h"
 
-template <int N> struct Idx_009BE96A {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009BE96A<N>) = 0; };
-template <> struct Fill<1> { virtual void f(Idx_009BE96A<1>) = 0; };
 template <class B, int N> struct IdxOn_009BE96A {};
 template <class B, int N> struct FillOn_009BE96A : FillOn_009BE96A<B, N - 1> { virtual void f(IdxOn_009BE96A<B, N>) = 0; };
 template <class B> struct FillOn_009BE96A<B, 0> : B {};
@@ -63,4 +60,3 @@ uint32_t cGZWinTextEdit_009BE96A::FindText(const char *needle, uint32_t length, 
 	return found < text.size() ? found : (uint32_t)-1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

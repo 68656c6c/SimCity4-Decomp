@@ -1,4 +1,3 @@
-//@@block 006FD260
 #include <list>
 #include <vector>
 #include <math.h>
@@ -7,8 +6,6 @@
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
 typedef unsigned char uint8_t;
-#define SLOTS4_006FD260(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-#define SLOTS16_006FD260(a) SLOTS4_006FD260(a##0) SLOTS4_006FD260(a##1) SLOTS4_006FD260(a##2) SLOTS4_006FD260(a##3)
 
 struct cCell_006FD260 { uint32_t x, z; };
 struct cCurvePoint_006FD260 { float x, y; };
@@ -41,7 +38,7 @@ bool GetProperty_005FD480_006FD260(cISCPropertyHolder_006FD260 *holder, uint32_t
 class cISC4Occupant_006FD260
 {
 public:
-	SLOTS4_006FD260(vfn_a) virtual void vfn_0x10_006FD260(); virtual void vfn_0x14_006FD260();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10_006FD260(); virtual void vfn_0x14_006FD260();
 	virtual cISCPropertyHolder_006FD260 *AsPropertyHolder();   // +0x18
 	virtual void vfn_0x1C_006FD260();
 	virtual void GetPosition_006FD260(cS3DVector3 *position);  // +0x20
@@ -50,7 +47,9 @@ public:
 template <class T> class cSC4SimGrid_006FD260
 {
 public:
-	SLOTS4_006FD260(vfn_a) SLOTS4_006FD260(vfn_b) SLOTS4_006FD260(vfn_c)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual int GetTractCountX_006FD260();   // +0x30
 	virtual int GetTractCountZ_006FD260();   // +0x34
 	virtual float GetCellSize_006FD260();   // +0x38
@@ -261,4 +260,3 @@ bool cSC4ResidentialSimulator_006FD260::GetOccupantCoverage(cISC4Occupant_006FD2
 	return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -104,4 +104,3 @@ Efficiency_006E06E0 cSC4PoliceSimulator_006E06E0::CalculateJailEfficiency(void *
     return Efficiency_006E06E0(t * 0.01f);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model GPT-6

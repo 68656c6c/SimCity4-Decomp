@@ -1,4 +1,3 @@
-//@@block 005E77F0
 int __cdecl FUN_00a04487(const char *a, const char *b);
 struct Ob { virtual void a0(); virtual void a1(); virtual void a2(); virtual void S3(int); virtual void S4(int); virtual bool S5(); };
 struct Nm { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual const char *Str(); };

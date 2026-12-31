@@ -1,23 +1,35 @@
 #include <vector>
-//@@block 0041B570
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Ref_0041B570 { V1 virtual void f1(); virtual void f2(); };
+struct Ref_0041B570 { virtual void vfn_0x00(); virtual void f1(); virtual void f2(); };
 struct Lua_0041B570 : Ref_0041B570 {
     virtual void f3(int);
     V16 V4 V4 V4 V1 V1 virtual void f34(void*, int);
     V4 V4 V4 V1 V1 virtual void f49(unsigned, const char*);
     V4 V4 V1 virtual unsigned f59();
 };
-struct Sched_0041B570 : Ref_0041B570 { V4 virtual void f7(void*, void*, int); };
+struct Sched_0041B570 : Ref_0041B570 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void f7(void*, void*, int); };
 struct Str_0041B570 { void* vt; char* buf; int pad[3]; Str_0041B570* FUN_00408480(int); };
-struct Prefs_0041B570 { V1 V1 V1 virtual void f3(unsigned, Str_0041B570*); virtual void f4_0041B570(); V1 V1 virtual void f7(void*, int); };
-struct App_0041B570 { V16 V4 V1 virtual char f21(); };
-struct Msg_0041B570 { V4 V1 virtual void f5(void*, unsigned); };
+struct Prefs_0041B570 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void f3(unsigned, Str_0041B570*); virtual void f4_0041B570();
+    virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void f7(void*, int); };
+struct App_0041B570 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual char f21(); };
+struct Msg_0041B570 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f5(void*, unsigned); };
 extern Lua_0041B570* DAT_00b43ce8_0041B570;
 extern Sched_0041B570* DAT_00b43cdc_0041B570;
 extern Prefs_0041B570* DAT_00b43cac_0041B570;
@@ -28,11 +40,17 @@ extern int DAT_00b07d04_0041B570;
 extern void* VT_00a80810_0041B570[];
 extern char FUN_00418b50_0041B570[];
 extern char FUN_00417af0_0041B570[];
-void __cdecl FUN_0090cf63_0041B570(void*);
+void RZSTLFree(void *block);
 
 template<class T> struct ARC_0041B570 { T* p; T* operator->() const { return p; } ARC_0041B570& operator=(T* q) { T* o = p; if (q != o) { if (q) q->f1(); p = q; if (o) o->f2(); } return *this; } };
 struct cSC4AdvisorSystem_0041B570 {
-    V16 V4 V4 virtual void f24();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void f24();
     char listener[0x28 - 4]; bool b28; bool b29; char pad_0x2a[0x50 - 0x2a]; int n50; int p54;
     ARC_0041B570<Lua_0041B570> lua; Ref_0041B570* r5c; int p60; ARC_0041B570<Sched_0041B570> sched; char pad_0x68[0x80 - 0x68]; std::vector<unsigned long> handles;
     char FUN_00418940_0041B570(int);
@@ -69,12 +87,12 @@ char cSC4AdvisorSystem_0041B570::Init()
             pr->f3(0xaab7f42a, s.FUN_00408480(DAT_00b07d00_0041B570));
             char* b = s.buf;
             s.vt = VT_00a80810_0041B570;
-            if (b) FUN_0090cf63_0041B570(b);
+            if (b) RZSTLFree(b);
             if (DAT_00b43c94_0041B570->f21()) {
                 pr->f3(0xa919d25e, s.FUN_00408480(DAT_00b07d04_0041B570));
                 b = s.buf;
                 s.vt = VT_00a80810_0041B570;
-                if (b) FUN_0090cf63_0041B570(b);
+                if (b) RZSTLFree(b);
             }
         }
         if (!b28) FUN_00419b10_0041B570();
@@ -95,8 +113,3 @@ char cSC4AdvisorSystem_0041B570::Init()
     return 1;
 }
 #pragma code_seg()
-
-
-
-
-// submitted: exp-h; model claude-opus-5-5

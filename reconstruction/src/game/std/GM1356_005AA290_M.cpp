@@ -1,4 +1,3 @@
-//@@block 005AA290
 #include <vector>
 struct E_005AA290 { int d[16];
     E_005AA290();

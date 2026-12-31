@@ -127,4 +127,3 @@ int __cdecl FUN_0086cb80_0086CB80(Stream_0086CB80 *s, StreamOpen_0086CB80 *open)
     return 1;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

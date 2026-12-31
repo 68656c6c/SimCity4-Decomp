@@ -5,7 +5,7 @@ struct I586030_00586030 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtua
   virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
   virtual float H(int x, int z) = 0; };
 struct G586030_00586030 {
-  char pad_0xad[0xc]; I586030_00586030* src; float level; float** grid; char pad_0xad2[0x10]; int w;
+  char unknown_0x00[0xc]; I586030_00586030* src; float level; float** grid; char unknown_0x18[0x10]; int w;
   float F(float u, int x, int z);
 };
 #pragma code_seg(".text$00586030")

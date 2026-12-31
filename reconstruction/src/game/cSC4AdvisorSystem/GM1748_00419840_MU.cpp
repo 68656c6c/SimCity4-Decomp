@@ -7,7 +7,7 @@ struct G1748P_419840_00419840 {
     ~G1748P_419840_00419840() { if (p) p->Release(); }
 };
 struct G1748C_419840_00419840 {
-    char pad_0xad[0x74];
+    char unknown_0x00[0x74];
     std::vector<G1748P_419840_00419840> v;
     void PushContextAdvice(G1748R_419840_00419840 *s);
 };

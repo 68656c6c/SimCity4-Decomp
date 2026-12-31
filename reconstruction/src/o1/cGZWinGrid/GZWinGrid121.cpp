@@ -24,23 +24,8 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZFont.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #include <string>
 #include <algorithm>
@@ -66,12 +51,6 @@ struct cBitFlags
 	operator uint32_t() const { return value; }
 	cBitFlags &operator=(uint32_t v) { value = v; return *this; }
 	void Toggle(uint32_t bit) { value = (value & bit) ? (value & ~bit) : (value | bit); }
-};
-
-class cIGZCtlA : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
 };
 
 // (the nine-word cell format a grid keeps as its default: the font first)
@@ -479,14 +458,6 @@ struct cGridSelNode
 	int32_t column;
 	int32_t row;
 };
-struct cGridSelList
-{
-	cGridSelNode *head;
-	bool empty() const { return head->next == head; }
-	cGridSelNode &front() { return *head->next; }
-	void Unknown9A841F();   // 0x009A841F
-	void Unknown89408D(int32_t *cell);   // 0x0089408D
-};
 struct cF121Node
 {
 	int32_t color;
@@ -537,14 +508,6 @@ struct cF121Grid
 };
 struct cF121LNode { cF121LNode *next; cF121LNode *prev; int32_t col; int32_t row; };
 struct cF121LIt { cF121LNode *p; cF121LIt(cF121LNode *x) : p(x) {} cF121LIt(const cF121LIt &o) : p(o.p) {} };
-struct cF121List
-{
-	cF121LNode *head;
-	void PushBack(int32_t *cell);   // 0x0089408D
-	__forceinline int32_t Size() { int32_t n = 0; for (cF121LNode *p = head->next; p != head; p = p->next) ++n; return n; }
-	__forceinline cF121LIt Begin() { return cF121LIt(head->next); }
-	cF121LIt Erase(cF121LIt it);   // 0x00949259
-};
 template<int N> struct F121Idx {};
 template<int N> struct F121Fill : F121Fill<N - 1> { virtual void f(F121Idx<N>) = 0; };
 template<> struct F121Fill<0> {};
@@ -582,11 +545,6 @@ struct cF121Fmt
 			f20 = o->f20;
 	}
 };
-struct cF121FmtSrc
-{
-	cF121Fmt *Get(int32_t a, int32_t b);
-};
-struct cF121Dummy { bool GetFormat(int32_t a, int32_t b, cF121Fmt *out); };
 struct cF121GridV : F121Fill<87>
 {
 	virtual bool S87(int32_t a, cF121Fmt **out) = 0;
@@ -594,11 +552,6 @@ struct cF121GridV : F121Fill<87>
 };
 struct cF121Map { bool InsertCell(int32_t a, int32_t b, void *p, void *q); bool Lookup(int32_t a, int32_t b, void *out); bool RemoveCell(int32_t a, int32_t b, void *p); int32_t Count(int32_t a, int32_t b, int32_t c, int32_t d); int32_t GetCellRange(int32_t a, int32_t b, int32_t c, int32_t d, void *buf); void RemoveColumn(int32_t first, int32_t count); void RemoveRow(int32_t first, int32_t count); };
 struct cF121Ent3 { int32_t a, b; void *p; };
-struct cF121S45 : F121Fill<45> { virtual void S45(cIGZString *s) = 0; };
-struct cF121Cell { int32_t kind; uint8_t pad[8]; union { cIGZUnknown *obj; cF121StrObj *sobj; }; };
-struct cF121StrI : F121Fill<3> { virtual void FromCharLen(const char *s, uint32_t len) = 0; };
-struct cF121Cell2 { int32_t kind; uint8_t pad[8]; cIGZUnknown *obj; cIGZUnknown **slot10; };
-void F121Free9A5C20(void *p);   // 0x009A5C20
 struct cF121Pool { void *Allocate(); };   // 0x005A6290
 extern cF121Pool gF121FmtPool;   // 0x00B17BEC
 extern cF121Pool gF121EntryPool;   // 0x00B17C0C
@@ -620,7 +573,6 @@ struct cF121Entry
 	cIGZUnknown *extra;
 	int32_t w6;
 };
-struct cF121Cell3 { int32_t kind; uint8_t pad[8]; cIGZUnknown *obj; cF121Fmt0 *fmt; };
 #pragma code_seg(".text$009A9892")
 bool cGZWinGrid::Slot133(const char *s, int32_t len, int32_t a, int32_t b, int32_t c, int32_t d, int32_t *outA, int32_t *outB, bool exact)
 {

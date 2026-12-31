@@ -218,4 +218,3 @@ void cSC4WinRegionScreen_007B0470::LoadGUI()
     Restore();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

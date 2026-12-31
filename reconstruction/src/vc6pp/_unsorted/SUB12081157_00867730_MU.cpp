@@ -39,4 +39,3 @@ extern "C" int FUN_00867730_00867730()
     return r;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

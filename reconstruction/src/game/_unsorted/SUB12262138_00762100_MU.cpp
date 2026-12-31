@@ -46,4 +46,3 @@ void cSTEWaterWave_00762100::ComputeBounds(tWave_00762100 *wave)
 		wave->Include(corners[i]);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

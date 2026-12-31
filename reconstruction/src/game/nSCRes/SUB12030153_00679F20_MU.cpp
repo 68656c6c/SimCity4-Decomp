@@ -14,4 +14,3 @@ int FUN_00679f20_00679F20(std::vector<NamedEntry_00679F20> &v, const char *name)
     return -1;
 }
 #pragma code_seg()
-// submitted: wave13-a; model claude-opus-5-5

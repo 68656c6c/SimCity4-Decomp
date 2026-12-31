@@ -1,4 +1,3 @@
-//@@block 00633FA0
 struct Pos_00633FA0 { int x, z; };
 struct Rec_00633FA0 {
     int v; unsigned char b4; unsigned char b5; short s6;
@@ -8,7 +7,7 @@ struct RecVec_00633FA0 { Rec_00633FA0* b; Rec_00633FA0* e; };
 struct Tool_00633FA0;
 void __cdecl FreeMem_00633FA0(void*);
 struct Query_00633FA0 {
-    int a, b; void* buf; char pad_0xad[0x1c];
+    int a, b; void* buf; char unknown_0x0c[0x1c];
     Query_00633FA0(int x, int z, Tool_00633FA0* t, int dir, int f);
     ~Query_00633FA0() { if (buf) FreeMem_00633FA0(buf); }
 };
@@ -51,4 +50,3 @@ char Tool_00633FA0::FUN_00633fa0(Pos_00633FA0* pos, int dir, int* outV, unsigned
     return 0;
 }
 #pragma code_seg()
-// submitted: x4-a; model claude-opus-5-5

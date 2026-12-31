@@ -256,4 +256,3 @@ extern "C" int __cdecl SNDDRV_play(int index, int loopStart, int loopEnd, int un
     return r;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

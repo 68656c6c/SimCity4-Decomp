@@ -22,4 +22,3 @@ void cSC4CitySituationManager_00527800_00527800::ClearTrackedAutomata()
     tracked.clear();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

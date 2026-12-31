@@ -115,7 +115,3 @@ void cSC4LightingManager_007DB840::Update(int level, int rot)
     mColZn = GetColor(&cS3DVector3(0.0f, 0.0f, -1.0f));
 }
 #pragma code_seg()
-
-
-
-// submitted: noratheexplora

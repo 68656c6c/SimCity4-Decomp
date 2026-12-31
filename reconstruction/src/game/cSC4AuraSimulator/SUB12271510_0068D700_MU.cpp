@@ -118,4 +118,3 @@ void cSC4AuraSimulator_0068D700::ReadSimulatorTunableValues()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

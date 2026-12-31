@@ -1,4 +1,3 @@
-//@@block 00795E50
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -10,14 +9,22 @@ struct StrVec_00795E50 { char* b; char* e; char* c; int al; void FUN_004089b0(St
 struct SV3_00795E50 { char* b; char* e; char* c; };
 struct Str_00795E50 { void* vt; SV3_00795E50 v; int x; int al; };
 struct Bmp_00795E50;
-struct Img_00795E50 { V4 V4 virtual char Save(Str_00795E50*, Bmp_00795E50*, int); };
-struct Fmt_00795E50 { V4 V4 V4 V1 virtual int Get(); };
+struct Img_00795E50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual char Save(Str_00795E50*, Bmp_00795E50*, int); };
+struct Fmt_00795E50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual int Get(); };
 struct Mgr_00795E50 { V16 V16 V4 V4 V1 virtual Img_00795E50* Create(); };
 struct SVec_00795E50 { void FUN_004522f0(Str_00795E50*); };
 extern Mgr_00795E50* DAT_00b43c94_00795E50;
 extern char PTR_00a80810_00795E50;
-char* FUN_0090cf54_00795E50(uint);
-void FUN_0090cf63_00795E50(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 void FUN_0090f574_00795E50(Str_00795E50*, const char*, ...);
 char FUN_00919e96_00795E50(Str_00795E50*);
 char FUN_0091a1a6_00795E50(Str_00795E50*);
@@ -55,7 +62,7 @@ unsigned char cSC4WinAnimationRecorder_00795E50::WriteOutputBitmaps()
                         s.v.b = 0;
                         (s.v).e = 0;
                         s.v.c = 0;
-                        char* mem = FUN_0090cf54_00795E50(8);
+                        char* mem = (char*)RZSTLAlloc(8);
                         s.v.c = mem + 8;
                         (s.v).b = mem;
                         {
@@ -91,12 +98,9 @@ unsigned char cSC4WinAnimationRecorder_00795E50::WriteOutputBitmaps()
                             char* buf = s.v.b;
                             s.vt = &PTR_00a80810_00795E50;
                             {
-                                char* c_254 = buf;
-                                char* c_91 = c_254;
-                                char* c_176 = c_91;
-                                if (c_176 != 0)
+                                if (buf != 0)
                                 {
-                                    FUN_0090cf63_00795E50(c_254);
+                                    RZSTLFree(buf);
                                 }
                             }
                         }
@@ -109,7 +113,7 @@ unsigned char cSC4WinAnimationRecorder_00795E50::WriteOutputBitmaps()
                 base += count;
                 if (prefix.b)
                 {
-                    FUN_0090cf63_00795E50(prefix.b);
+                    RZSTLFree(prefix.b);
                 }
                 return ok;
             }

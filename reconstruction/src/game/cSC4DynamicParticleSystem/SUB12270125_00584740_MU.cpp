@@ -55,4 +55,3 @@ void cSC4DynamicParticleSystem_00584740::DeactivateCells(int cellX, int cellZ, i
 }
 #pragma code_seg()
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

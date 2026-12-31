@@ -174,4 +174,3 @@ void cHtmlTable_0090A448::Slot3(cHTMLDrawContext *ctx)
 	flag9 = true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 0073A070
 inline void *operator new(unsigned, void *p) { return p; }
 struct gm1254_E73A { char d[0xb4]; gm1254_E73A(const gm1254_E73A &o); };
 void *__cdecl gm1254_Alloc_73A(unsigned n);

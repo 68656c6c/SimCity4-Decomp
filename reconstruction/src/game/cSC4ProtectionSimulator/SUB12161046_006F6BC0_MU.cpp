@@ -1,4 +1,3 @@
-//@@block 006F6BC0
 #include <string>
 #include <vector>
 #include "gzcom.h"
@@ -99,6 +98,3 @@ bool cSC4ProtectionSimulator_006F6BC0::ProtectionInit()
     return true;
 }
 #pragma code_seg()
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

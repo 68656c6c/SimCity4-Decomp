@@ -1,4 +1,3 @@
-//@@block 00565A10
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
@@ -10,13 +9,18 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
 struct cIRef_00565A10 { virtual bool QueryInterface(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); };
 struct cITarget_00565A10 { int vp; int pad_0x4; };
-struct cIMsgServ_00565A10 { V4 V1 virtual bool AddNotification(cITarget_00565A10*, unsigned); };            // +0x14
-struct cIScaleSrc_00565A10 : cIRef_00565A10 { V1 V1 V1 virtual float GetScale(); };                          // +0x18
-struct cIStrList_00565A10 { V4 V1 V1 virtual void Add(cRZString*); };                              // +0x18
+struct cIMsgServ_00565A10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool AddNotification(cITarget_00565A10*, unsigned); };            // +0x14
+struct cIScaleSrc_00565A10 : cIRef_00565A10 { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual float GetScale(); };                          // +0x18
+struct cIStrList_00565A10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Add(cRZString*); };                              // +0x18
 struct cICity_00565A10 { V16 V16 V4 V4 V1 V1 V1
     virtual cIRef_00565A10* GetA();     // +0xac
     virtual cIRef_00565A10* GetB();     // +0xb0
@@ -25,14 +29,54 @@ struct cICity_00565A10 { V16 V16 V4 V4 V1 V1 V1
     V1 virtual cIRef_00565A10* GetE();  // +0xc0
 };
 struct cIView_00565A10;
-struct cIViewSvc_00565A10 { V16 V16 virtual void Register(cIView_00565A10*, int, int); };                    // +0x80
-struct cIWinSrc_00565A10 { V16 V4 V1 V1 virtual cIRef_00565A10* GetWin(); };                                // +0x58
+struct cIViewSvc_00565A10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual void Register(cIView_00565A10*, int, int); };                    // +0x80
+struct cIWinSrc_00565A10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual cIRef_00565A10* GetWin(); };                                // +0x58
 struct cIUnkAny_00565A10 : cIRef_00565A10 { virtual void Set(unsigned); };                                    // +0xc
-struct cIFinder_00565A10 { V1 V1 V1 virtual bool Find(unsigned*, unsigned, cIUnkAny_00565A10**, int, int); }; // +0xc
-struct cIMaker_00565A10 { V16 V4 V4 V4 V1 V1 V1 virtual cIRef_00565A10* Make(); };                          // +0x7c
-struct cIHost_00565A10 { V16 V16 virtual void Attach(cIRef_00565A10*); };                                    // +0x80
-struct cIFW_00565A10 { V4 V1 virtual bool GetSystemService(unsigned, unsigned, void*); };           // +0x14
-struct cICmdTable_00565A10 { V4 V1 V1 V1 virtual void AddCommands(void*, int); };                  // +0x1c
+struct cIFinder_00565A10 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Find(unsigned*, unsigned, cIUnkAny_00565A10**, int, int); }; // +0xc
+struct cIMaker_00565A10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual cIRef_00565A10* Make(); };                          // +0x7c
+struct cIHost_00565A10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual void Attach(cIRef_00565A10*); };                                    // +0x80
+struct cIFW_00565A10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool GetSystemService(unsigned, unsigned, void*); };           // +0x14
+struct cICmdTable_00565A10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void AddCommands(void*, int); };                  // +0x1c
 struct CmdEntry_00565A10 { unsigned id; int a, b; };
 
 struct cIView_00565A10 : cIRef_00565A10 { void Setup(); };   // 0x5633C0
@@ -43,7 +87,6 @@ extern char PTR_FUN_00a9d894[], PTR_FUN_00a9d87c[], PTR_FUN_00a8fe14[], PTR_FUN_
 
 struct cSvcPtr_00565A10 { cICmdTable_00565A10* p; void Release(); };   // 0x562DD0
 
-void* __cdecl FUN_005e55e0_00565A10(unsigned);
 cIMsgServ_00565A10* __cdecl FUN_00602600_00565A10();
 cIStrList_00565A10* __cdecl FUN_00913bee_00565A10();
 cIGZCOM* __cdecl FUN_0090ddf1_00565A10();
@@ -107,7 +150,7 @@ bool cSC4ViewInputControlPlayerDrive_00565A10::Init()
             invScale = 1.0f / s;
         }
         if (!pair84) {
-            cRefPair_00565A10* n = (cRefPair_00565A10*)FUN_005e55e0_00565A10(0xc);
+            cRefPair_00565A10* n = (cRefPair_00565A10*)operator new(0xc);
             cIRef_00565A10* p;
             if (n) { n->Construct(); n->vt0 = (int)PTR_FUN_00a9d894; n->vt1 = (int)PTR_FUN_00a9d87c; p = (cIRef_00565A10*)n; }
             else p = 0;
@@ -115,7 +158,7 @@ bool cSC4ViewInputControlPlayerDrive_00565A10::Init()
             p->AddRef();
         }
         if (!pair88) {
-            cRefPair_00565A10* n = (cRefPair_00565A10*)FUN_005e55e0_00565A10(0xc);
+            cRefPair_00565A10* n = (cRefPair_00565A10*)operator new(0xc);
             cIRef_00565A10* p;
             if (n) { n->Construct(); n->vt0 = (int)PTR_FUN_00a8fe14; n->vt1 = (int)PTR_FUN_00a8fdfc_00565A10; p = (cIRef_00565A10*)n; }
             else p = 0;
@@ -178,4 +221,3 @@ bool cSC4ViewInputControlPlayerDrive_00565A10::Init()
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

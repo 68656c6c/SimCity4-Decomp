@@ -1,4 +1,3 @@
-//@@block 008061B0
 struct IA_8061 { virtual void a0(); };
 struct cGZPersistResource_8061 {
     cGZPersistResource_8061();

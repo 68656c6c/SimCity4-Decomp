@@ -10,7 +10,7 @@ struct G136It_00477DA0 {
     bool test() const { return (*p & (1u << off)) != 0; }
 };
 struct cSC4LotConfiguration_00477DA0 {
-    char pad_0xad[0x6c];
+    char unknown_0x00[0x6c];
     unsigned* base;
     unsigned off;
     bool IsCompatibleWithPurposeType(int idx);

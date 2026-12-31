@@ -18,4 +18,3 @@ void FUN_00828970_00828970(int w, int h, u16_00828970 *dst, int dp, int a5, int 
   } while (--h);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

@@ -2,7 +2,6 @@
 #define SC4_CISC4APP_H
 // cISC4App (IID 0x26CE01C0): 71 slots, vtable 0x00A86AF0 (second base of cSC4App, +0xC). Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
 // The result of slots 4, 5 is not the one of gzcom-dll: the program returns something else, or nothing.
-// Open: the function in slot 18 may return nothing; the result here is the one of gzcom-dll.
 // cl puts all overloads of a name where the first one stands, the last one declared first: each group is written in reverse.
 #include "gzcom.h"
 
@@ -25,6 +24,8 @@ class SC4NewCitySpecification;
 class SC4Preferences;
 class SC4VideoPreferences;
 
+// Result or parameters of slots 18, 19, 20, 27, 28, 29, 30, 31, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 69, 70 as in src/game/cSC4App/SC4App1.cpp, which implements them.
+// Open: slot 18 only stores a value. That it returns nothing is a judgement, not proven (gzcom-dll: bool).
 class cISC4App : public cIGZUnknown
 {
 public:
@@ -45,20 +46,20 @@ public:
 	virtual bool SaveCity(bool bFastSave) = 0;   // slot 16
 	virtual bool SaveCity(const cIGZString &szSaveFilePath, bool bFastSave) = 0;   // slot 15
 	virtual void SavePreferences() = 0;
-	virtual bool EnableFullGamePauseOnAppFocusLoss(bool bEnable) = 0;
-	virtual bool ApplyVideoPreferences(const SC4VideoPreferences &sPreferences) = 0;
-	virtual bool GetAutoVideoPreferences(SC4VideoPreferences &pPreferencesOut) = 0;   // slot 20
+	virtual void EnableFullGamePauseOnAppFocusLoss(bool bEnable) = 0;
+	virtual void ApplyVideoPreferences(const SC4VideoPreferences &sPreferences) = 0;
+	virtual void GetAutoVideoPreferences(SC4VideoPreferences &pPreferencesOut) = 0;   // slot 20
 	virtual bool GetDebugFunctionalityEnabled() = 0;
 	virtual void SetDebugFunctionalityEnabled(bool bEnabled) = 0;
 	virtual bool GetPopupDialogsEnabled() = 0;
 	virtual void SetPopupDialogsEnabled(bool bEnabled) = 0;
 	virtual int32_t GetAppState() = 0;
 	virtual cIGZWin *GetMainWindow() = 0;
-	virtual bool GetAppName(cIGZString &szNameOut) = 0;
-	virtual bool GetAppIniFileName(cIGZString &szPathOut) = 0;
-	virtual bool GetAppIniFilePath(cIGZString &szPathOut) = 0;
-	virtual bool GetAppPreferencesFileName(cIGZString &szPathOut) = 0;   // slot 30
-	virtual bool GetAppPreferencesFilePath(cIGZString &szPathOut) = 0;
+	virtual void GetAppName(cIGZString &szNameOut) = 0;
+	virtual void GetAppIniFileName(cIGZString &szPathOut) = 0;
+	virtual void GetAppIniFilePath(cIGZString &szPathOut) = 0;
+	virtual void GetAppPreferencesFileName(cIGZString &szPathOut) = 0;   // slot 30
+	virtual void GetAppPreferencesFilePath(cIGZString &szPathOut) = 0;
 	virtual cISC4FeatureManager *GetFeatureManager() = 0;
 	virtual cIGZCheatCodeManager *GetCheatCodeManager() = 0;
 	virtual cISC4Nation *GetNation() = 0;
@@ -78,22 +79,22 @@ public:
 	virtual cRZString *GetExceptionReportsDirectory3() const = 0;
 	virtual void *GetTutorialRegistry() = 0;
 	virtual bool IsRunFirstTimeAfterInstall() = 0;   // slot 50
-	virtual bool GetAppDirectory(cIGZString &szPathOut) = 0;
-	virtual bool GetCDAppDirectory(cIGZString &szPathOut) = 0;
-	virtual bool GetDataDirectory(cIGZString &szPathOut, int32_t index) = 0;
-	virtual bool GetCDDataDirectory(cIGZString &szPathOut, int32_t index) = 0;
-	virtual bool GetPluginDirectory(cIGZString &szPathOut) = 0;
-	virtual bool GetCDPluginDirectory(cIGZString &szPathOut) = 0;
-	virtual bool GetSkuSpecificDirectory(cIGZString &szPathOut) = 0;
-	virtual bool GetUserDataDirectory(cIGZString &szPathOut) = 0;
-	virtual bool GetUserPluginDirectory(cIGZString &szPathOut) = 0;
-	virtual bool GetRegionsDirectory(cIGZString &szPathOut) = 0;   // slot 60
-	virtual bool GetMySimDirectory(cIGZString &szPathOut) = 0;
-	virtual bool GetAlbumDirectory(cIGZString &szPathOut) = 0;
-	virtual bool GetHTTPCacheDirectory(cIGZString &szPathOut) = 0;
-	virtual bool GetTempDirectory(cIGZString &szPathOut) = 0;
-	virtual bool GetExceptionReportsDirectory(cIGZString &szPathOut) = 0;
-	virtual bool GetTestScriptDirectory(cIGZString &szPathOut) = 0;
+	virtual void GetAppDirectory(cIGZString &szPathOut) = 0;
+	virtual void GetCDAppDirectory(cIGZString &szPathOut) = 0;
+	virtual void GetDataDirectory(cIGZString &szPathOut, int32_t index) = 0;
+	virtual void GetCDDataDirectory(cIGZString &szPathOut, int32_t index) = 0;
+	virtual void GetPluginDirectory(cIGZString &szPathOut) = 0;
+	virtual void GetCDPluginDirectory(cIGZString &szPathOut) = 0;
+	virtual void GetSkuSpecificDirectory(cIGZString &szPathOut) = 0;
+	virtual void GetUserDataDirectory(cIGZString &szPathOut) = 0;
+	virtual void GetUserPluginDirectory(cIGZString &szPathOut) = 0;
+	virtual void GetRegionsDirectory(cIGZString &szPathOut) = 0;   // slot 60
+	virtual void GetMySimDirectory(cIGZString &szPathOut) = 0;
+	virtual void GetAlbumDirectory(cIGZString &szPathOut) = 0;
+	virtual void GetHTTPCacheDirectory(cIGZString &szPathOut) = 0;
+	virtual void GetTempDirectory(cIGZString &szPathOut) = 0;
+	virtual void GetExceptionReportsDirectory(cIGZString &szPathOut) = 0;
+	virtual void GetTestScriptDirectory(cIGZString &szPathOut) = 0;
 	virtual bool AddDynamicLibraryByName(const cIGZString &sName, cIGZString *pBasePath, bool bIgnoreINI) = 0;
 	virtual bool AddDynamicLibraryByPath(const cIGZString &sPath, bool bIgnoreINI) = 0;
 	virtual bool RegisterShutdownCallbackFunction(ShutdownCallback pfCallback, void *pUnknown) = 0;

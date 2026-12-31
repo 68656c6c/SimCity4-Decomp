@@ -46,4 +46,3 @@ int HasSignatureTable_008A1986(InputStream_008A1986 *in)
 	return hasTable;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

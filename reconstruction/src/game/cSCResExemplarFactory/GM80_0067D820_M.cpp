@@ -6,13 +6,12 @@ struct G80Ex_0067D820 {
   char pad_0x8[0x40 - 8];
   G80Ex_0067D820 *Ctor_0067CC50();
 };
-void *__cdecl G80New_005E55E0(unsigned n);
 struct G80F_0067D820 { bool CreateInstance(unsigned cls, unsigned iid, void **out); };
 #pragma code_seg(".text$0067D820")
 bool G80F_0067D820::CreateInstance(unsigned cls, unsigned iid, void **out)
 {
     if (cls == 0x6534284a) {
-        G80Ex_0067D820 *m = (G80Ex_0067D820 *)G80New_005E55E0(0x40);
+        G80Ex_0067D820 *m = (G80Ex_0067D820 *)operator new(0x40);
         G80Ex_0067D820 *o = m ? m->Ctor_0067CC50() : 0;
         if (o->QI(iid, out))
             return true;

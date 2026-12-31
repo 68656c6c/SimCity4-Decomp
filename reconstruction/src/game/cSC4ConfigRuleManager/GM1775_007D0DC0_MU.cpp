@@ -1,7 +1,6 @@
-//@@block 007D0DC0
-extern "C" void FUN_0090cf63_007D0DC0(void *);
+void RZSTLFree(void *block);
 extern char PTR_FUN_00abb34c, PTR_FUN_00abb36c, PTR_FUN_00a80810_007D0DC0;
-struct E7C_007D0DC0 { char pad_0xad[0x7c]; ~E7C_007D0DC0(); };
+struct E7C_007D0DC0 { char unknown_0x00[0x7c]; ~E7C_007D0DC0(); };
 struct E18_007D0DC0 { int x; };
 struct Tag7_007D0DC0 { Tag7_007D0DC0() {} };
 void FUN_007d07a0_007D0DC0(E18_007D0DC0 *, E18_007D0DC0 *, const Tag7_007D0DC0 &);
@@ -16,12 +15,12 @@ inline void Dt7_007D0DC0(E7C_007D0DC0 *p) { p->~E7C_007D0DC0(); }
 inline void Dt7_007D0DC0(E14_007D0DC0 *p) { p->Destroy(0); }
 template <class T> inline void Destroy7_007D0DC0(T *f, T *l) { for (; f != l; ++f) Dt7_007D0DC0(f); }
 struct U7_007D0DC0 { virtual void s0_007D0DC0(); virtual void s1(); virtual void Release(); };
-struct VC_7_007D0DC0 { E7C_007D0DC0 *s, *f, *e; ~VC_7_007D0DC0() { Destroy7_007D0DC0(s, f); if (s) FUN_0090cf63_007D0DC0(s); } };
-struct V18_7_007D0DC0 { E18_007D0DC0 *s, *f, *e; ~V18_7_007D0DC0() { FUN_007d07a0_007D0DC0(s, f, Tag7_007D0DC0()); if (s) FUN_0090cf63_007D0DC0(s); } };
-struct V28_7_007D0DC0 { E14_007D0DC0 *s, *f, *e; ~V28_7_007D0DC0() { Destroy7_007D0DC0(s, f); if (s) FUN_0090cf63_007D0DC0(s); } };
-struct V34_7_007D0DC0 { int *s, *f, *e; ~V34_7_007D0DC0() { if (s) FUN_0090cf63_007D0DC0(s); } };
+struct VC_7_007D0DC0 { E7C_007D0DC0 *s, *f, *e; ~VC_7_007D0DC0() { Destroy7_007D0DC0(s, f); if (s) RZSTLFree(s); } };
+struct V18_7_007D0DC0 { E18_007D0DC0 *s, *f, *e; ~V18_7_007D0DC0() { FUN_007d07a0_007D0DC0(s, f, Tag7_007D0DC0()); if (s) RZSTLFree(s); } };
+struct V28_7_007D0DC0 { E14_007D0DC0 *s, *f, *e; ~V28_7_007D0DC0() { Destroy7_007D0DC0(s, f); if (s) RZSTLFree(s); } };
+struct V34_7_007D0DC0 { int *s, *f, *e; ~V34_7_007D0DC0() { if (s) RZSTLFree(s); } };
 struct R7_007D0DC0 { U7_007D0DC0 *p; ~R7_007D0DC0() { if (p) p->Release(); } };
-struct Str7_007D0DC0 { char *s, *f, *e; ~Str7_007D0DC0() { if (s) FUN_0090cf63_007D0DC0(s); } };
+struct Str7_007D0DC0 { char *s, *f, *e; ~Str7_007D0DC0() { if (s) RZSTLFree(s); } };
 struct S7_007D0DC0 { void *vt; Str7_007D0DC0 str; int rc; ~S7_007D0DC0() { vt = &PTR_FUN_00a80810_007D0DC0; } };
 struct M7_007D0DC0 { int x; ~M7_007D0DC0(); };
 struct A7_007D0DC0 { void *vt; };

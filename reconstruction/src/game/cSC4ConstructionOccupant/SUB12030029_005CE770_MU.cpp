@@ -1,22 +1,18 @@
 #include <list>
 #include <vector>
 #include "gzcom.h"
-//@@block 005CE770
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Stream_005CE770 {
-    V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual bool GetI8(char* p);
     virtual bool GetU8(void* p);
-    V1
+    virtual void vfn_0x18();
     virtual bool GetU16(unsigned short* p);
-    V1
+    virtual void vfn_0x20();
     virtual bool GetU32(void* p);
-    V1 V1
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual bool GetF32(void* p);
-    V4 V1
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44();
     virtual char Fail();
 };
 extern "C" bool SC4Read_005CE770(Stream_005CE770* s, unsigned iid, void* out, int z);
@@ -25,7 +21,7 @@ extern "C" void RdA_005CE770(Stream_005CE770* s, void* p);
 extern "C" void RdB_005CE770(Stream_005CE770* s, void* p);
 extern "C" bool RdC_005CE770(Stream_005CE770* s, void* p);
 extern "C" void RdD_005CE770(Stream_005CE770* s, void* p);
-struct KV_005CE770 { char a; char b; char pad_0xad[2]; unsigned p; };
+struct KV_005CE770 { char a; char b; char unknown_0x02[2]; unsigned p; };
 struct CO_005CE770 {
     bool Read(Stream_005CE770* s);
     bool BaseRead_005CE770(Stream_005CE770* s);
@@ -146,4 +142,3 @@ bool CO_005CE770::Read(Stream_005CE770* s)
     return !s->Fail();
 }
 #pragma code_seg()
-// submitted: wave10-a; model claude-opus-5-5

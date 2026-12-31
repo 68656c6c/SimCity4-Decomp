@@ -1,11 +1,9 @@
-//@@block 0056C430
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #pragma intrinsic(sqrt)
 __forceinline void Normalize(cS3DVector3& a) { float il = 1.0f / a.Length(); a.x *= il; a.y *= il; a.z *= il; }
 __forceinline float Clamp(float x, float lo, float hi) { if (x < lo) return lo; if (x > hi) return hi; return x; }

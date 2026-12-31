@@ -1,4 +1,3 @@
-//@@block 00475950
 struct In286_00475950 { int a, b; };
 struct K286_00475950 { int h0, h1; In286_00475950 in; void Init(int a, int b, int c); void Init2(int a); void Fin(); };
 struct P286_00475950 { virtual void d0_00475950(); virtual void d1_00475950(); virtual void d2_00475950(); virtual void d3_00475950(); virtual void d4_00475950(); virtual void d5_00475950(); virtual void d6_00475950(); virtual void d7_00475950(); virtual void d8_00475950(); virtual void vfn_0x24(); virtual void d10_00475950(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual int P34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual unsigned P5c(); };

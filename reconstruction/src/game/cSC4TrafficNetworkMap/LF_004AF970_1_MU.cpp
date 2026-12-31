@@ -1,10 +1,10 @@
-#define D2_004AF970(n) virtual void n##0(); virtual void n##1();
-#define D4(n) D2_004AF970(n##a) D2_004AF970(n##b)
-#define D8_004AF970(n) D4(n##a) D4(n##b)
 extern float DAT_00a8fdf0_004AF970;
 extern float DAT_00a8fdf4_004AF970;
 struct G363B_004AF970 {
-	D8_004AF970(a) D2_004AF970(b) virtual void c0_004AF970();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void c0_004AF970();
 	virtual int V_004AF970(int x, int z);
 	int F(const float *p);
 };

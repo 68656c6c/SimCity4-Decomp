@@ -1,22 +1,32 @@
-//@@block 004A2A70
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Mdl_004A2A70 { V1 V1 virtual void rel(); };
-struct Holder_004A2A70 { V1 V1 virtual void rel(); virtual void set(Mdl_004A2A70 *); };
+struct Mdl_004A2A70 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void rel(); };
+struct Holder_004A2A70 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void rel(); virtual void set(Mdl_004A2A70 *); };
 struct Vals_004A2A70 { V64 V16 V16 V4 V4 V4 V1 V1 V1 virtual float *s111(); };
-struct Prop_004A2A70 { V4 V1 virtual Vals_004A2A70 *s5(); };
-struct Props_004A2A70 { virtual void s0(unsigned, Holder_004A2A70 **); V4 V4 virtual Prop_004A2A70 *s9(unsigned); };
-struct Bld_004A2A70 { V4 V1 V1 virtual Props_004A2A70 *s6(); };
-struct Occ_004A2A70 { V1 V1 V1 virtual Bld_004A2A70 *s3(); virtual void s4(float *, float *); V1 V1 virtual unsigned s7(); };
+struct Prop_004A2A70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Vals_004A2A70 *s5(); };
+struct Props_004A2A70 { virtual void s0(unsigned, Holder_004A2A70 **);
+    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual Prop_004A2A70 *s9(unsigned); };
+struct Bld_004A2A70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual Props_004A2A70 *s6(); };
+struct Occ_004A2A70 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Bld_004A2A70 *s3(); virtual void s4(float *, float *);
+    virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual unsigned s7(); };
 struct Key { int a, b, c; };
 struct HNode_004A2A70 { HNode_004A2A70 *next; unsigned key; Key val; };
 extern HNode_004A2A70 **DAT_00b21764_004A2A70;
 extern HNode_004A2A70 **DAT_00b21768_004A2A70;
-struct RM_004A2A70 { V1 V1 V1 virtual char s3(Key *, unsigned, Mdl_004A2A70 **, int, int); };
+struct RM_004A2A70 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char s3(Key *, unsigned, Mdl_004A2A70 **, int, int); };
 struct PM_004A2A70 {
     char p[0x18]; RM_004A2A70 *m18;
     char F(Occ_004A2A70 *occ, unsigned arg2);

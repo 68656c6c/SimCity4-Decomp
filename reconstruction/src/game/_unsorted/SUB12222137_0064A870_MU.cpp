@@ -111,4 +111,3 @@ bool cSC4PowerLineOccupant_0064A870::Pick(cPickRay_0064A870 *ray)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

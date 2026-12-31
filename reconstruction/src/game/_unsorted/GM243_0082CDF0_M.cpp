@@ -283,6 +283,3 @@ void cSC4MeshNetworkOccupant::AddVertices(bool flipU, bool flipV, tMeshVertexLis
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/GM243_0082CDF0_M.cpp
-// merge-vas: 0065D160

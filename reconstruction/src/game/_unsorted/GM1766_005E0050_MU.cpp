@@ -1,12 +1,9 @@
-template<int N> struct Idx_005E0050 {};
-template<int N> struct Fill : Fill<N-1> { virtual void f(Idx_005E0050<N>); };
-template<> struct Fill<0> { virtual void f(Idx_005E0050<0>); };
 struct S16_5E_005E0050 { int a, b, c, d; S16_5E_005E0050 &operator=(const S16_5E_005E0050 &o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; } };
 struct VB5E_005E0050 { virtual void v0_005E0050(); };
 struct OB5E_005E0050 { virtual void q0_005E0050(); virtual void AddRef(); virtual void Release(); virtual void q3_005E0050();
     virtual void Set(int a, int b, int c, int d); int f4; };
 struct Occ5E_005E0050 : OB5E_005E0050, virtual VB5E_005E0050 {
-    char pad_0xc[0x18 - 0xc]; int f18; char pad_0x1c[0x30 - 0x1c]; unsigned char f30; char pad_0xad31[3]; S16_5E_005E0050 s34;
+    char pad_0xc[0x18 - 0xc]; int f18; char pad_0x1c[0x30 - 0x1c]; unsigned char f30; char unknown_0x31[3]; S16_5E_005E0050 s34;
 };
 struct Mem5E_005E0050 { Occ5E_005E0050 *Init(int k); }; // 0x5DF880
 struct Hd5E_005E0050 { int a, b; void *free; int cnt; };
@@ -14,11 +11,17 @@ struct Pool5E_005E0050 { int a; Hd5E_005E0050 *h; void *Grow(); }; // 0x90CF9A
 extern Pool5E_005E0050 DAT_00b0a884_005E0050;
 extern bool DAT_00b23058_005E0050;
 void __cdecl FUN_005df100_005E0050();
-struct Grp5E_005E0050 : Fill<0> {
+struct Grp5E_005E0050 { virtual void vfn_0x00();
     virtual void AddRef(); virtual void Release(); virtual int Busy(); virtual void g4_005E0050();
     virtual void Add(VB5E_005E0050 *o); virtual void g6_005E0050(); virtual void g7_005E0050(); virtual void SetFlag(bool b);
 };
-struct Src5E_005E0050 : Fill<19> { virtual Grp5E_005E0050 *Get(); };
+struct Src5E_005E0050 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual Grp5E_005E0050 *Get(); };
 struct Lot5E_005E0050 {
     int vt; Src5E_005E0050 src; char pad_0x8[0x33 - 8]; unsigned char f33; char pad_0x34[0x54 - 0x34];
     S16_5E_005E0050 *b, *e;

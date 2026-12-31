@@ -8,4 +8,3 @@ void * __stdcall ICLocate_00A640C0(unsigned long type, unsigned long handler, Bi
     return ICLocate(type, handler, input, output, flags);
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

@@ -7,14 +7,24 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct cIGZUnknown { V1 virtual void AddRef(); virtual void Release(); };
+struct cIGZUnknown { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct City_006D01E0 : cIGZUnknown { V16 V16 V4 V4 virtual bool IsEstablished(); };
-struct Grid_006D01E0 { V4 V4 V1 V1 V1 virtual City_006D01E0** At(int, int); };
-struct Info { V4 V1 virtual void GetPos(int*, int*); V1 virtual void GetSize(int*, int*); };
+struct Grid_006D01E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual City_006D01E0** At(int, int); };
+struct Info {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void GetPos(int*, int*); virtual void vfn_0x18(); virtual void GetSize(int*, int*); };
 struct Mgr_006D01E0 { V16 V16 V1 V1 V1 virtual Grid_006D01E0* GetGrid(); virtual Info* GetInfo(); };
 extern Mgr_006D01E0* DAT_00b43c94_006D01E0;
-struct Sa_006D01E0 { V4 V1 virtual int Create(unsigned clsid, unsigned iid, void *out); };
-struct Sb_006D01E0 { V1 V1 V1 virtual void *Alloc(int n); virtual void Free(void *p); };
+struct Sa_006D01E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int Create(unsigned clsid, unsigned iid, void *out); };
+struct Sb_006D01E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *Alloc(int n); virtual void Free(void *p); };
 struct Hold_006D01E0 { Sb_006D01E0 *p; ~Hold_006D01E0(); };
 Sa_006D01E0 *__cdecl RZGetFramework();
 extern Sb_006D01E0 *DAT_00b207e0_006D01E0;
@@ -92,4 +102,3 @@ void __stdcall GetNeighborCities_006D01E0(CList_006D01E0& out, bool all)
         out.push_back(Ref_006D01E0((City_006D01E0*)*it));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

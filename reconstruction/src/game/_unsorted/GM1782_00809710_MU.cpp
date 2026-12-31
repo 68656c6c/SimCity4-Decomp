@@ -1,4 +1,4 @@
-extern "C" void FUN_0090cf63_00809710(void*);
+void RZSTLFree(void *block);
 struct K809_00809710 { unsigned a, b; };
 struct N809_00809710 { N809_00809710* next; unsigned a, b; };
 inline bool Eq809_00809710(const N809_00809710* n, const K809_00809710& k) { return n->a == k.a && n->b == k.b; }
@@ -19,7 +19,7 @@ unsigned H809_00809710::erase(const K809_00809710& k)
             if (Eq809_00809710(next, k))
             {
                 cur->next = next->next;
-                FUN_0090cf63_00809710(next);
+                RZSTLFree(next);
                 next = cur->next;
                 ++erased;
                 --num;
@@ -33,7 +33,7 @@ unsigned H809_00809710::erase(const K809_00809710& k)
         if (Eq809_00809710(first, k))
         {
             bk[n] = first->next;
-            FUN_0090cf63_00809710(first);
+            RZSTLFree(first);
             ++erased;
             --num;
         }

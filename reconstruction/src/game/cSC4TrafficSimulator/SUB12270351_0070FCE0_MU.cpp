@@ -30,4 +30,3 @@ void cSC4TrafficSimulator_0070FCE0::ClearVolumes()
                     node->volumes[i] = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

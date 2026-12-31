@@ -1,4 +1,3 @@
-//@@block 007ABF10
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,11 +8,21 @@ struct B745_007ABF10 { unsigned char c; };
 struct Pair745_007ABF10 { B745_007ABF10 a; B745_007ABF10 b; };
 struct Clouds745_007ABF10 { void FUN_007a98c0(B745_007ABF10, B745_007ABF10); };
 struct Val2745_007ABF10 { V64 V16 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1    V1 V1 V1 virtual Pair745_007ABF10 *f95(); };
-struct Val745_007ABF10 { V4 V1 virtual Val2745_007ABF10 *f5(); };
-struct Props745_007ABF10 { V4 V4 V1 virtual Val745_007ABF10 *f9(unsigned); };
-struct Cfg745_007ABF10 { V4 V1 V1 V1 virtual Props745_007ABF10 *f7(); };
-struct Cfg2745_007ABF10 { V1 V1 virtual void Release(); };
-struct Res745_007ABF10 { V1 V1 V1 virtual char f3(unsigned *, unsigned, Cfg745_007ABF10 **, int, int); };
+struct Val745_007ABF10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Val2745_007ABF10 *f5(); };
+struct Props745_007ABF10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Val745_007ABF10 *f9(unsigned); };
+struct Cfg745_007ABF10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Props745_007ABF10 *f7(); };
+struct Cfg2745_007ABF10 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
+struct Res745_007ABF10 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char f3(unsigned *, unsigned, Cfg745_007ABF10 **, int, int); };
 extern Res745_007ABF10 *DAT_00b43ca8_007ABF10;
 extern int DAT_00b4e1c8, DAT_00b4e1c4, DAT_00b4e1c0, DAT_00b217b0, DAT_00b217b4_007ABF10;
 extern char DAT_00b4e1cc_007ABF10;
@@ -22,7 +31,7 @@ char FUN_005fd4f0_007ABF10(Props745_007ABF10 *, unsigned, void *);
 char FUN_005fd450_007ABF10(Props745_007ABF10 *, unsigned, void *);
 char FUN_005fd3c0_007ABF10(Props745_007ABF10 *, unsigned, void *);
 struct Region745_007ABF10 {
-    char pad_0xad[0xe0]; char *fe0; Clouds745_007ABF10 *fe4; char pad_0xe8[0x174 - 0xe8]; char *f174;
+    char unknown_0x00[0xe0]; char *fe0; Clouds745_007ABF10 *fe4; char pad_0xe8[0x174 - 0xe8]; char *f174;
     char pad_0x178[0x198 - 0x178]; int f198; int f19c; char pad4; unsigned char f1a1; unsigned char f1a2;
     char pad_0x1a3[0x1b0 - 0x1a3]; int f1b0; int f1b4; char pad_0x1b8[0x1ec - 0x1b8]; int f1ec; int f1f0;
     void ReadTunableValues();

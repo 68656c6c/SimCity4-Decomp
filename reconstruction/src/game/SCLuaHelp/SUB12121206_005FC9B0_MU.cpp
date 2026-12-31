@@ -1,4 +1,3 @@
-//@@block 005FC9B0
 void RZSTLFree(void *);
 extern char DAT_00a80810_005FC9B0[];
 struct Alloc { Alloc() {} };
@@ -115,4 +114,3 @@ bool __cdecl G195_005FC9B0_005FC9B0(G195L_005FC9B0_005FC9B0 *L, int a2, RZStr_00
     return r;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

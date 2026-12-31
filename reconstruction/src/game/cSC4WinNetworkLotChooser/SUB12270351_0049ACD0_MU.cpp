@@ -14,10 +14,10 @@ class cSC4WinNetworkLotChooser_0049ACD0;
 class cSC4WinLotConfigurationEditor_0049ACD0
 {
 public:
-	V1
+	virtual void vfn_0x00();
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	V1 V1
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual bool Shutdown();                                                // +0x14
 	bool LoadConfiguration(const cGZPersistResourceKey &key);               // 0x00486530
 
@@ -27,7 +27,10 @@ public:
 class cIGZWin
 {
 public:
-	V4 V4 V4 V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual bool ChildRemove(cSC4WinLotConfigurationEditor_0049ACD0 *child);         // +0x3c
 };
 class cIGZWinMgr
@@ -44,7 +47,7 @@ cSC4WinLotConfigurationEditor_0049ACD0 *CreateWindowFromScript_0049ACD0(const cG
 class cSC4WinNetworkLotChooser_0049ACD0
 {
 public:
-	V1
+	virtual void vfn_0x00();
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	uint32_t GetSelectedLot_0049ACD0();                                              // 0x0049A7F0
@@ -104,4 +107,3 @@ void cSC4WinNetworkLotChooser_0049ACD0::DoRequestEditLotConfiguration(bool creat
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

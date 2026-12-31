@@ -27,6 +27,3 @@ void FUN_007a6fb0_007A6FB0(unsigned short* dst, int dstPitch, const unsigned* sr
     while (--h);
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -29,4 +29,3 @@ C474350_00474350::~C474350_00474350()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

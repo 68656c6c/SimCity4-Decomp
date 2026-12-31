@@ -268,4 +268,3 @@ bool cGZWinFileBrowser_0099EF11::CreateDefaultIcon(uint32_t icon, cISurface_0099
 	return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

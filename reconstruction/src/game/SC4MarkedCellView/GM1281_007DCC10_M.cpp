@@ -1,4 +1,3 @@
-//@@block 007DCC10
 #include "cS3DVector2.h"
 
 struct G1281A_CC10 { virtual void a0(); G1281A_CC10() {} };

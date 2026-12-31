@@ -1,4 +1,3 @@
-//@@block 005F8D40
 extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void*, const char*, const char*, unsigned);
 extern const char DAT_00aa6428[], DAT_00aa63b0[], DAT_00aa62c8[], DAT_00aa6088[], DAT_00aa6000[], DAT_00aa5f88[], DAT_00aa5f30[], DAT_00aa5ef8[], DAT_00aa5ec0[], DAT_00aa5e70[], DAT_00aa5e18[];
 static __forceinline const char* Id(const char* s) { return s; }

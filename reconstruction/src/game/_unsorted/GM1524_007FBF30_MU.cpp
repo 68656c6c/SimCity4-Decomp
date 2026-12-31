@@ -1,4 +1,3 @@
-//@@block 007FBF30
 #include "cS3DVector3.h"
 
 struct Mx_007FBF30_007FBF30 {

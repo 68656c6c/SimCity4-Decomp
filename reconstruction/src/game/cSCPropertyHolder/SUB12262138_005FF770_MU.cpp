@@ -20,4 +20,3 @@ void cSCPropertyHolder::AddProperty(uint32_t propertyID, uint32_t value, bool)
 	properties.insert(it, entry);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

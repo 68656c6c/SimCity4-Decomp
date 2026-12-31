@@ -4,10 +4,17 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct E_Occ_004E2CC0 { V4 V4 V1 V1 V1 virtual void GetCell(int* xz); };
+struct E_Occ_004E2CC0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void GetCell(int* xz); };
 struct E_World_004E2CC0 { V64 V16 V4 V4 V4 V1 virtual int SizeX(); virtual int SizeZ(); };
 struct E_Obj_004E2CC0 { V16 V16 V1 V1 V1 virtual int Type(); };
-struct E_Grid_004E2CC0 { V4 V1 V1 virtual E_Obj_004E2CC0* Get(int x, int z, int f); };
+struct E_Grid_004E2CC0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual E_Obj_004E2CC0* Get(int x, int z, int f); };
 extern E_World_004E2CC0* DAT_00b43cec_004E2CC0;
 extern E_Grid_004E2CC0* DAT_00b43d08_004E2CC0;
 struct E_This_004E2CC0 { int pad; E_Occ_004E2CC0* last; bool cached; bool Check(E_Occ_004E2CC0* o); };
@@ -37,4 +44,3 @@ bool E_This_004E2CC0::Check(E_Occ_004E2CC0* o)
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

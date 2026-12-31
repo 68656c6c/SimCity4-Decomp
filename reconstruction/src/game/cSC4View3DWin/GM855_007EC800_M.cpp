@@ -1,19 +1,21 @@
-//@@block 007EC800
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Mon7EC { V4 V1 V1 virtual __int64 GetFunds(); };
+struct Mon7EC {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual __int64 GetFunds(); };
 struct Sim7EC { V16 V16 V16 V4 virtual Mon7EC *GetBudget(); };
-struct Ind7EC { V1 V1 virtual void Release(); virtual void SetColor(unsigned char, unsigned char, unsigned char, unsigned char); };
+struct Ind7EC { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void SetColor(unsigned char, unsigned char, unsigned char, unsigned char); };
 struct Fac7EC { virtual bool Get(unsigned, Ind7EC **); };
 struct W27EC { V64 V4 V1 virtual void Redraw(); };
-struct W17EC { V1 V1 V1 virtual W27EC *Win(); };
+struct W17EC { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual W27EC *Win(); };
 extern Sim7EC *DAT_00b43cec;
 struct View7EC {
-    char pad_0xad0[0x3b0]; int cost; int shown; int over; int x3bc; char pad_0xad3c0[0x10]; Fac7EC *fac; W17EC *w;
+    char unknown_0x00[0x3b0]; int cost; int shown; int over; int x3bc; char unknown_0x3c0[0x10]; Fac7EC *fac; W17EC *w;
     void RenderCostIndicator_007eac70();
     void SetCostIndicator(int c, unsigned need);
 };

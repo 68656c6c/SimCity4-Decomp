@@ -66,6 +66,3 @@ int cSC4WatercraftManager_0056FA70::Write(cIGZOStream* s)
     return !s->GetError();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// improves: 0056FA70
-// submitted: ploppable-llama; model claude-opus-5-5

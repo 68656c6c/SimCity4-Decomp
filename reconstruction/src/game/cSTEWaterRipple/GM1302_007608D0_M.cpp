@@ -1,4 +1,3 @@
-//@@block 007608D0
 
 struct TP_007608D0 { int a, b, c, d; };
 struct Tag_007608D0 { Tag_007608D0() {} };

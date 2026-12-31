@@ -1,20 +1,21 @@
-//@@block 004EDAA0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct SIO_004EDAA0 {
     virtual bool QI(unsigned, void**);
     virtual void AddRef();
     virtual void Release();
     virtual bool Init();
-    V4 V4 V4 V1 V1 V1
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
     virtual void Register(SIO_004EDAA0*);
     virtual void Unregister(unsigned);
-    V1
+    virtual void vfn_0x54();
     virtual SIO_004EDAA0* Get(unsigned);
 };
-struct SFw_004EDAA0 { V4 V1 virtual void Query(unsigned, unsigned, SIO_004EDAA0**); };
+struct SFw_004EDAA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Query(unsigned, unsigned, SIO_004EDAA0**); };
 SFw_004EDAA0* RZGetFramework_004EDAA0_004EDAA0();
 void* __cdecl Alloc_004EDAA0_004EDAA0(unsigned);
 struct SM1_004EDAA0 : SIO_004EDAA0 { SM1_004EDAA0(); void* operator new(unsigned n) { return Alloc_004EDAA0_004EDAA0(n); } char d[0x24]; };
@@ -47,7 +48,7 @@ __forceinline void SSet_004EDAA0(SIO_004EDAA0*& d, SIO_004EDAA0* p)
     }
 }
 struct SMgr_004EDAA0 {
-    char pad_0xad[8];
+    char unknown_0x00[8];
     SRef_004EDAA0 a8;      // 08
     SIO_004EDAA0* c;       // 0c
     SRef_004EDAA0 a10;     // 10
@@ -85,4 +86,3 @@ bool SMgr_004EDAA0::Init()
     Replace(0x7dcded3d, a10.p);
     return true;
 }
-// submitted: wave21-b; model claude-opus-5-5

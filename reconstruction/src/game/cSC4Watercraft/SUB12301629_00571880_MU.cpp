@@ -201,4 +201,3 @@ void cSC4Watercraft_00571880::Engine_AIBoatMotion(float dt)
 	turnRate = Clamp_00571880(turnRate, minTurnRate, maxTurnRate);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

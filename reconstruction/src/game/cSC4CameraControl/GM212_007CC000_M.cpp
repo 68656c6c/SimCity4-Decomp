@@ -15,7 +15,7 @@ void* __cdecl New_009133DA(unsigned n);
 struct G212Mgr_007CC000 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10();  virtual void Q14(unsigned, unsigned, G212Ref_007CC000*); };
 G212Mgr_007CC000* __cdecl Mgr_008793EC();
 struct cSC4CameraControl_007CC000 {
-    char pad_0xad[0x100];
+    char unknown_0x00[0x100];
     int a[4];
     int b[4];
     void SendPreViewChangeMessage(int mode);

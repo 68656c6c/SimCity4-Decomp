@@ -1,11 +1,10 @@
-//@@block 006CBD60
 struct DIt_6cbd {
     void** cur; void** first; void** last; void*** node;
     __forceinline bool operator==(const DIt_6cbd& o) const { return cur == o.cur; }
     __forceinline void operator++() { ++cur; if (cur == last) { ++node; first = *node; last = first + 32; cur = first; } }
 };
 struct LD_6cbd {
-    char pad_0xad[0x64]; DIt_6cbd start; DIt_6cbd finish; char pad_0x84[8]; DIt_6cbd it; int mode; unsigned int ma0; unsigned int ma4;
+    char unknown_0x00[0x64]; DIt_6cbd start; DIt_6cbd finish; char pad_0x84[8]; DIt_6cbd it; int mode; unsigned int ma0; unsigned int ma4;
     __forceinline DIt_6cbd end() { return finish; }
     void Light(void*, bool);
     void Tick(unsigned int dt);

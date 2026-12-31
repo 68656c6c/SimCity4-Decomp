@@ -1,4 +1,3 @@
-//@@block 007B7120
 #pragma intrinsic(memcmp)
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 struct G991_SS { char* b; char* e; char* c; };

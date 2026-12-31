@@ -1,6 +1,6 @@
 struct G74X_Sub_00431C70 { void F_00425F80(void* p); };
 struct G74X_Dsp_00431C70 {
-	char pad_0xad0[0x34];
+	char unknown_0x00[0x34];
 	int cnt;
 	char pad_0x38[0x40 - 0x38];
 	int st;
@@ -10,7 +10,7 @@ struct G74X_Dsp_00431C70 {
 	int code;
 	char pad_0x54[0x5c - 0x54];
 	G74X_Sub_00431C70 sub;
-	char pad_0xad3[0x7c - 0x5c - 1];
+	char unknown_0x5d[0x7c - 0x5c - 1];
 	int base;
 	int total;
 	void Notify_00431A30(int key, int from, int to, int z);

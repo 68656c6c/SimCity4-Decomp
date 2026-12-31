@@ -46,5 +46,3 @@ char cSTETerrain_00745800::SaveEdgeAltitudes(int mode, unsigned x)
     return 0;
 }
 #pragma code_seg()
-
-// submitted: 68656c6c; model claude-opus-5-6

@@ -1,11 +1,11 @@
-void __cdecl Del_0090CF63_005D0C60(void *p);
+void RZSTLFree(void *block);
 struct A_005D0C60_005D0C60 { int a; ~A_005D0C60_005D0C60(); };      // 0x5650A0
 struct B_005D0C60_005D0C60 { int a[4]; ~B_005D0C60_005D0C60(); };   // 0x4638B0
 struct C_005D0C60_005D0C60 { int a; ~C_005D0C60_005D0C60(); };      // 0x801810
 struct E_005D0C60_005D0C60 { int a[13]; ~E_005D0C60_005D0C60(); };  // 0x5E8C40
 struct I_005D0C60_005D0C60 { virtual void v0_005D0C60(); virtual void v1_005D0C60(); virtual void Rel(); };
 struct R_005D0C60_005D0C60 { I_005D0C60_005D0C60 *p; ~R_005D0C60_005D0C60() { if (p) p->Rel(); } };
-struct V_005D0C60_005D0C60 { void *b, *e, *c; ~V_005D0C60_005D0C60() { if (b) Del_0090CF63_005D0C60(b); } };
+struct V_005D0C60_005D0C60 { void *b, *e, *c; ~V_005D0C60_005D0C60() { if (b) RZSTLFree(b); } };
 struct X_005D0C60_005D0C60 { int a, b; };
 struct S_005D0C60_005D0C60 : X_005D0C60_005D0C60, E_005D0C60_005D0C60, C_005D0C60_005D0C60 {
     char pad_0x40[0x68 - 0x40];

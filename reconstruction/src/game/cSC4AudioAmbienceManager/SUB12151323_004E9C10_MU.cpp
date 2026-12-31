@@ -1,9 +1,5 @@
 #include "cRZString.h"
 #include "cISC4App.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 void* RZSTLAlloc_004E9C10(unsigned);
 void RZSTLFree_004E9C10(void*);
 struct cRZStringBase_004E9C10 {
@@ -18,7 +14,9 @@ struct cRZStringBase_004E9C10 {
 struct cSC4AudioAmbienceLayer_004E9C10 {
     virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); virtual void DoMessage();
     virtual bool Init();
-    V4 V4 V4
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
     virtual void SetScoreMasterVolume(int volume);
     cSC4AudioAmbienceLayer_004E9C10(unsigned id);
     char pad_0x4[0x258];
@@ -73,4 +71,3 @@ void cSC4AudioAmbienceManager_004E9C10::_CreateAmbienceLayersFromExemplarIds()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora

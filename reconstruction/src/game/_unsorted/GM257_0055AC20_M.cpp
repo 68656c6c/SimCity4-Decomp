@@ -1,6 +1,6 @@
 struct G257_R_0055AC20 { virtual void v0(); virtual void v1(); virtual void Release(); };
-struct G257_E_0055AC20 { G257_R_0055AC20 *p; char pad_0xad[4]; };
-void __cdecl FUN_0090cf63(void *p);
+struct G257_E_0055AC20 { G257_R_0055AC20 *p; char unknown_0x04[4]; };
+void RZSTLFree(void *block);
 struct G257_It_0055AC20 { G257_E_0055AC20 *cur, *first, *last; G257_E_0055AC20 **node; };
 struct G257_D_0055AC20 {
     G257_It_0055AC20 start, finish;
@@ -16,12 +16,12 @@ void G257_D_0055AC20::clear()
 {
     for (G257_E_0055AC20 **n = start.node + 1; n < finish.node; ++n) {
         Destroy(*n, *n + 16);
-        if (*n) FUN_0090cf63(*n);
+        if (*n) RZSTLFree(*n);
     }
     if (start.node != finish.node) {
         Destroy(start.cur, start.last);
         Destroy(finish.first, finish.cur);
-        if (finish.first) FUN_0090cf63(finish.first);
+        if (finish.first) RZSTLFree(finish.first);
     } else
         Destroy(start.cur, finish.cur);
     finish = start;

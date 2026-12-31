@@ -9,7 +9,7 @@ struct G103G_Str_004974C0 {
 	virtual void V70(int n);
 };
 struct G103G_Node_004974C0 { G103G_Node_004974C0 *next, *prev; G103G_Str_004974C0 val; };
-void __cdecl G103G_Free90cf63(void *p);
+void RZSTLFree(void *block);
 struct G103G_004974C0 {
 	G103G_Node_004974C0 *head;
 	void pop_front();
@@ -23,6 +23,6 @@ void G103G_004974C0::pop_front()
 	p->next = x;
 	x->prev = p;
 	n->val.V70(0);
-	G103G_Free90cf63(n);
+	RZSTLFree(n);
 }
 #pragma code_seg()

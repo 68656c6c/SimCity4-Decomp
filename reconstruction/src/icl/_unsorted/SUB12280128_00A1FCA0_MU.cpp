@@ -14,4 +14,3 @@ void lib_A1FCA0_00A1FCA0(const int *rgb, int *ycc)
 	ycc[2] = cr + 128;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

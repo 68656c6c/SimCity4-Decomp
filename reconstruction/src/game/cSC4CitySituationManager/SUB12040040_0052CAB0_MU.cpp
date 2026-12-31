@@ -1,10 +1,8 @@
-//@@block 0052CAB0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct g868k_G_0052CAB0 { V16 V16 V16 V4 V4 V1 virtual void Refresh(); };
 extern g868k_G_0052CAB0* g868k_g_0052CAB0;
 struct g868k_Link2_0052CAB0 { char b; g868k_Link2_0052CAB0() : b(0) {} bool DoURL(unsigned url, int z); };
@@ -68,5 +66,3 @@ bool g868k_Mgr_0052CAB0::DoWinProcMessage(void* win, unsigned* msg)
     }
     return false;
 }
-// submitted: wave22-b; model claude-opus-5-5
-// fixes-bug: best draft falls through case 7 into Cancel37_0052CAB0 and has dead EndDialog_0052CAB0 after return in case 6

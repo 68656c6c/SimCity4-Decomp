@@ -6,10 +6,10 @@
 typedef unsigned short u16;
 typedef std::basic_string<u16, std::char_traits<u16>, std::allocator<u16> > tWString;
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-class cIGZService0054B7D5 : public Fill<0x1c / 4> { public: virtual unsigned Get1C() = 0; };
+class cIGZService0054B7D5 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
+    virtual unsigned Get1C() = 0; };
 
 struct PtrVec : std::vector<unsigned> { void Resize9958F0(unsigned n); };   // vector<unsigned> at 0x1C, resize(n) = 0x009958F0
 
@@ -28,7 +28,7 @@ struct WStrTable
 
 struct SvcUser
 {
-	char pad_0xad[0xc];
+	char unknown_0x00[0xc];
 	unsigned fc;
 	unsigned f10;
 	tWString name;      // 0x14

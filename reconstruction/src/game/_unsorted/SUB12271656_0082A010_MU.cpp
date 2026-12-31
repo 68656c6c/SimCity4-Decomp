@@ -73,4 +73,3 @@ void cGlyphCache_0082A010_0082A010::Reset()
     mFonts.clear();
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

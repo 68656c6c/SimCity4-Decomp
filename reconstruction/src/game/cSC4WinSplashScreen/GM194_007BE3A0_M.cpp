@@ -131,7 +131,7 @@ struct cSC4WinSplashScreen {
     char pad[0xe8-4-0];
     G194M_007BE3A0 m;
     char pad_0xec[0x110 - 0xec];
-    char f110; char pad_0xad4[3]; int f114;
+    char f110; char unknown_0x111[3]; int f114;
     bool GZPaint();
 };
 #pragma code_seg(".text$007BE3A0")

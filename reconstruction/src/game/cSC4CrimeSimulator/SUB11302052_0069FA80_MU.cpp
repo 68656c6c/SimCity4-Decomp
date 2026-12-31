@@ -14,4 +14,3 @@ G120W_0069FA80_0069FA80 *__cdecl G120_Copy0073D010_0069FA80_0069FA80(G120W_0069F
     }
     return out;
 }
-// submitted: wave5-d; model claude-opus-5-5

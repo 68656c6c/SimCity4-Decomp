@@ -103,4 +103,3 @@ bool cClassA2FFB5D3_0090BD07::SaveWith(cClassCA316C55_0090BD07 *p, int kind, cIG
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

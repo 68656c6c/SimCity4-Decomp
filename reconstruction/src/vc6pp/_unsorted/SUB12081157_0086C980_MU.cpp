@@ -15,4 +15,3 @@ void FUN_0086c980_0086C980(Smp_0086C980 *s, int rate)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

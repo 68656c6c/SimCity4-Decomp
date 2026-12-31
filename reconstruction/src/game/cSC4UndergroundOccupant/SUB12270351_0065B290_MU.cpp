@@ -238,4 +238,3 @@ int cSC4UndergroundOccupant_0065B290::Draw(SC4DrawContext_0065B290 *context, boo
 	return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

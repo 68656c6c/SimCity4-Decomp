@@ -36,8 +36,3 @@ void __stdcall FUN_005984d0_005984D0(const TokVec_598_005984D0* args, char* o)
         *(float*)(o + 0x334) = ParseFloat_005984D0((*args)[DAT_00b22d2c_005984D0[0]]);
 }
 #pragma code_seg()
-
-
-
-
-// submitted: x3-a; model claude-opus-5-5

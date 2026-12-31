@@ -1,4 +1,3 @@
-//@@block 00580D20
 #include "cS3DVector3.h"
 
 template <class T> struct W_prmw_00580D20 { T v; W_prmw_00580D20() {} W_prmw_00580D20(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00580D20 &operator=(T x) { v = x; return *this; } };
@@ -151,4 +150,3 @@ void cEffect_00A9EC1C_00580D20::SetTransforms(const cS3DTransform_00580D20 &loca
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model permuter

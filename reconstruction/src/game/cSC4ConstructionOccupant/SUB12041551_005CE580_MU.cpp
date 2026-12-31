@@ -9,10 +9,29 @@ struct G1002e_Rng_005CE580 { double RandomDoubleRangeUniform(double, double); };
 extern G1002e_Rng_005CE580 g1002_b22fb0_005CE580;
 G1002e_V2_005CE580 __cdecl G1002e_RandDir2_005CE580(G1002e_Rng_005CE580*);
 struct G1002e_Key_005CE580 { unsigned type, group, inst; };
-struct G1002e_Auto_005CE580 { V1 virtual void AddRef(); V4 V4 V4 virtual void SetDir(cS3DVector3*); V4 V4 V4 V1 V1 V1 virtual void SetFlags(int, int); };
-struct G1002e_Mgr_005CE580 { V4 V4 V4 V1 V1 V1 virtual G1002e_Auto_005CE580* Create(int, cS3DVector3*, int, G1002e_Key_005CE580*, int, int, int); };
+struct G1002e_Auto_005CE580 { virtual void vfn_0x00(); virtual void AddRef();
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void SetDir(cS3DVector3*);
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual void SetFlags(int, int); };
+struct G1002e_Mgr_005CE580 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual G1002e_Auto_005CE580* Create(int, cS3DVector3*, int, G1002e_Key_005CE580*, int, int, int); };
 struct G1002e_Svc_005CE580 { V16 V16 V4 V4 V4 virtual G1002e_Mgr_005CE580* GetMgr(); };
-struct G1002e_Ter_005CE580 { V4 V4 V4 V1 virtual float GetH(float, float); };
+struct G1002e_Ter_005CE580 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual float GetH(float, float); };
 extern G1002e_Svc_005CE580* g1002_b43cec_005CE580;
 extern G1002e_Ter_005CE580* g1002_b43cf4_005CE580;
 struct G1002e_Item_005CE580 { unsigned char a, b; short pad; };
@@ -85,8 +104,3 @@ void G1002e_Occ_005CE580::CreateAutomata(float* r, unsigned char kind, unsigned 
     }
 }
 #pragma code_seg()
-
-
-
-
-// submitted: draft1-a; model claude-opus-5-5

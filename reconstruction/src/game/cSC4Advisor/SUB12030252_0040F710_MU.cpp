@@ -312,4 +312,3 @@ void cSC4Advisor_0040F710::simulate_day_events()
 	}
 }
 #pragma code_seg()
-// submitted: wave14-d; model claude-opus-5-5

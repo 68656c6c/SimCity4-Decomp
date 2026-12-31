@@ -1,13 +1,12 @@
-//@@block 006E9400
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 template <class T> struct W_prmw { T v; W_prmw() {} W_prmw(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw &operator=(T x) { v = x; return *this; } };
-struct Pt8 { V1 virtual void AddRef(); V16 V1 V1 V1 virtual void GetXZ(int*, int*); };
-struct G8 { V1 virtual void Lock(); virtual void Unlock(); V1 V1 V1 virtual Pt8* s6(int, int, int); };
+struct Pt8 { virtual void vfn_0x00(); virtual void AddRef();
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void GetXZ(int*, int*); };
+struct G8 { virtual void vfn_0x00(); virtual void Lock(); virtual void Unlock(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual Pt8* s6(int, int, int); };
 extern G8* g8_b43d08;
 struct Item8 { char pad_u1[0xc]; bool dirty; W_prmw<char> p1; short x; short z; char pad_0x12[0x20 - 0x12]; Pt8* obj; };
 struct LN8 { LN8* next; LN8* prev; Item8* val; };

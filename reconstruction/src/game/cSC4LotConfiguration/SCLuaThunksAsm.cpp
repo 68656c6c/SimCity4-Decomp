@@ -9,123 +9,10 @@
 #include "gzcom.h"
 #include "cRZRefCount.h"
 #include "cRZUnknown.h"
+#include "cISCLua.h"
+#include "cSCLua.h"
 
-struct lua_State;
-typedef int (*lua_CFunction)(lua_State *L);
-class cLuaHost;
 
-// +8: the Lua state wrapper (src/game/cGZLua5Thread/SCLuaWrapper.cpp)
-class cSCLua
-{
-public:
-	virtual ~cSCLua();
-	virtual unsigned V01();   // slot 1
-	virtual unsigned V02();   // slot 2
-	virtual cLuaHost * GetLua();   // slot 3
-	virtual void V04();   // slot 4
-	virtual void V05();   // slot 5
-	virtual void SetAux(int v);   // slot 6
-	virtual bool OnCreate(cLuaHost *host, lua_State *state, int t);   // slot 7
-	virtual bool OnDestroy();   // slot 8
-	virtual void Pause(int n);   // slot 9
-	virtual void V10();   // slot 10
-	virtual bool IsValid();   // slot 11
-	virtual bool V12();   // slot 12
-	virtual int V13();   // slot 13
-	virtual int GetTop();   // slot 14
-	virtual void SetTop(int idx);   // slot 15
-	virtual void PushValue(int idx);   // slot 16
-	virtual void Remove(int idx);   // slot 17
-	virtual void Insert(int idx);   // slot 18
-	virtual void Pop(int n);   // slot 19
-	virtual void Replace(int idx);   // slot 20
-	virtual void Move(lua_State *to, int n);   // slot 21
-	virtual bool GrowStack(int n);   // slot 22
-	virtual int Type(int idx);   // slot 23
-	virtual const char * TypeName(int tp);   // slot 24
-	virtual bool IsNumber(int idx);   // slot 25
-	virtual bool IsString(int idx);   // slot 26
-	virtual bool IsCFunction(int idx);   // slot 27
-	virtual bool IsFunction(int idx);   // slot 28
-	virtual bool IsTable(int idx);   // slot 29
-	virtual bool IsUserData(int idx);   // slot 30
-	virtual bool IsLightUserData(int idx);   // slot 31
-	virtual bool IsBoolean(int idx);   // slot 32
-	virtual bool IsNil(int idx);   // slot 33
-	virtual bool IsNone(int idx);   // slot 34
-	virtual bool IsNoneOrNil(int idx);   // slot 35
-	virtual bool Equal(int a, int b);   // slot 36
-	virtual bool RawEqual(int a, int b);   // slot 37
-	virtual bool LessThan(int a, int b);   // slot 38
-	virtual int ToUint32(int idx);   // slot 39
-	virtual int ToSint32(int idx);   // slot 40
-	virtual double ToNumber(int idx);   // slot 41
-	virtual bool ToBoolean(int idx);   // slot 42
-	virtual const char * ToString(int idx);   // slot 43
-	virtual size_t Strlen(int idx);   // slot 44
-	virtual lua_CFunction ToCFunction(int idx);   // slot 45
-	virtual void * ToUserData(int idx);   // slot 46
-	virtual lua_State * ToThread(int idx);   // slot 47
-	virtual void PushNil();   // slot 48
-	virtual void PushNumber(double n);   // slot 49
-	virtual void PushLString(const char *s, size_t len);   // slot 50
-	virtual void PushString(const char *s);   // slot 51
-	virtual void PushCClosure(lua_CFunction fn, int n);   // slot 52
-	virtual void PushBoolean(bool b);   // slot 53
-	virtual void PushLightUserData(void *p);   // slot 54
-	virtual void * NewUserData(size_t sz);   // slot 55
-	virtual void PushNewTable();   // slot 56
-	virtual void GetTable(int idx);   // slot 57
-	virtual void RawGet(int idx);   // slot 58
-	virtual void RawGetI(int idx, int n);   // slot 59
-	virtual void GetFunctionEnvironment(int idx);   // slot 60
-	virtual int GetMetaTable(int idx);   // slot 61
-	virtual void GetRegistryTable();   // slot 62
-	virtual void GetGlobalTable();   // slot 63
-	virtual void SetTable(int idx);   // slot 64
-	virtual void RawSet(int idx);   // slot 65
-	virtual void RawSetI(int idx, int n);   // slot 66
-	virtual void SetFunctionEnvironment(int idx);   // slot 67
-	virtual void SetMetaTable(int idx);   // slot 68
-	virtual void Call(int nargs, int nresults);   // slot 69
-	virtual int CallProtected(int nargs, int nresults, int errfunc, bool reset);   // slot 70
-	virtual int DoFile(const char *name);   // slot 71
-	virtual int DoString(const char *str);   // slot 72
-	virtual int DoBuffer(const char *buf, size_t sz, const char *name);   // slot 73
-	virtual int Load(void *reader, void *data, const char *name);   // slot 74
-	virtual int LoadFile(const char *name);   // slot 75
-	virtual int LoadString(const char *str);   // slot 76
-	virtual int LoadBuffer(const char *buf, size_t sz, const char *name);   // slot 77
-	virtual void Error(const char *msg);   // slot 78
-	virtual int Next(int idx);   // slot 79
-	virtual void Concat(int n);   // slot 80
-	virtual void Register(lua_CFunction fn, const char *name);   // slot 81
-	virtual int GetUpValueIndex(int n);   // slot 82
-	virtual int Ref();   // slot 83
-	virtual void GetRef(int ref);   // slot 84
-	virtual void Unref(int ref);   // slot 85
-	virtual void SetGlobal(const char *name);   // slot 86
-	virtual void GetGlobal(const char *name);   // slot 87
-	virtual int V88(int a);   // slot 88
-	virtual void V89(int a, const char *b);   // slot 89
-	virtual void V90(int a, const char *b);   // slot 90
-	virtual int V91();   // slot 91
-	virtual void V92(int a);   // slot 92
-	virtual int V93(int a, int b);   // slot 93
-	virtual int V94(int a);   // slot 94
-	virtual void V95(int a, int b);   // slot 95
-	virtual int V96(int a);   // slot 96
-	virtual bool V97(unsigned iid, void **ppv);   // slot 97
-	virtual void V98();   // slot 98
-	virtual void V99();   // slot 99
-	virtual void V100();   // slot 100
-	virtual void V101();   // slot 101
-	virtual void V102();   // slot 102
-	int tag;              // +4
-	lua_State *L;         // +8
-	cLuaHost *host;       // +0xC (reference counted)
-	int aux;              // +0x10
-};
 
 // +0x1C: the garbage collector interface (src/game/cLuaAux/SCLuaAux.cpp)
 class cLuaAux
@@ -137,86 +24,6 @@ public:
 	char pad_0x4[0x20];
 };
 
-// +0x40: the game's own Lua interface (vtable 0x00AC4148)
-class cISCLua : public cIGZUnknown
-{
-public:
-	virtual bool Open(int n) = 0;   // slot 3
-	virtual bool Close() = 0;   // slot 4
-	virtual void *AsIGZLua5() = 0;   // slot 5
-	virtual int GetTop() = 0;   // slot 6
-	virtual void SetTop(int idx) = 0;   // slot 7
-	virtual void PushValue(int idx) = 0;   // slot 8
-	virtual void Remove(int idx) = 0;   // slot 9
-	virtual void Insert(int idx) = 0;   // slot 10
-	virtual void Pop(int n) = 0;   // slot 11
-	virtual int Type(int idx) = 0;   // slot 12
-	virtual const char *TypeName(int tp) = 0;   // slot 13
-	virtual bool IsNumber(int idx) = 0;   // slot 14
-	virtual bool IsString(int idx) = 0;   // slot 15
-	virtual bool IsCFunction(int idx) = 0;   // slot 16
-	virtual int V88(int a) = 0;   // slot 17
-	virtual bool IsBoolean(int idx) = 0;   // slot 18
-	virtual bool Equal(int a, int b) = 0;   // slot 19
-	virtual bool LessThan(int a, int b) = 0;   // slot 20
-	virtual int ToUint32(int idx) = 0;   // slot 21
-	virtual int ToSint32(int idx) = 0;   // slot 22
-	virtual double ToNumber(int idx) = 0;   // slot 23
-	virtual const char *ToString(int idx) = 0;   // slot 24
-	virtual size_t Strlen(int idx) = 0;   // slot 25
-	virtual lua_CFunction ToCFunction(int idx) = 0;   // slot 26
-	virtual void *ToUserData(int idx) = 0;   // slot 27
-	virtual int V96(int a) = 0;   // slot 28
-	virtual bool ToBoolean(int idx) = 0;   // slot 29
-	virtual void PushNil() = 0;   // slot 30
-	virtual void PushNumber(double n) = 0;   // slot 31
-	virtual void PushLString(const char *s, size_t len) = 0;   // slot 32
-	virtual void PushString(const char *s) = 0;   // slot 33
-	virtual void PushCClosure(lua_CFunction fn, int n) = 0;   // slot 34
-	virtual void V95(int a, int b) = 0;   // slot 35
-	virtual void PushBoolean(bool b) = 0;   // slot 36
-	virtual void GetGlobal(const char *name) = 0;   // slot 37
-	virtual void GetTable(int idx) = 0;   // slot 38
-	virtual void RawGet(int idx) = 0;   // slot 39
-	virtual void RawGetI(int idx, int n) = 0;   // slot 40
-	virtual void GetGlobals() = 0;   // slot 41
-	virtual void V89(int a, const char *b) = 0;   // slot 42
-	virtual void GetRef(int ref) = 0;   // slot 43
-	virtual void NewTable() = 0;   // slot 44
-	virtual void SetGlobal(const char *name) = 0;   // slot 45
-	virtual void SetTable(int idx) = 0;   // slot 46
-	virtual void RawSet(int idx) = 0;   // slot 47
-	virtual void RawSetI(int idx, int n) = 0;   // slot 48
-	virtual void V90(int a, const char *b) = 0;   // slot 49
-	virtual void vfn_0xC8() = 0;   // slot 50
-	virtual void vfn_0xCC() = 0;   // slot 51
-	virtual void RawCall(int nargs, int nresults) = 0;   // slot 52
-	virtual int DoFile(const char *name) = 0;   // slot 53
-	virtual int DoString(const char *str) = 0;   // slot 54
-	virtual int DoBuffer(const char *buf, size_t sz, const char *name) = 0;   // slot 55
-	virtual int GetGCCount() = 0;   // slot 56
-	virtual int GetGCThreshold() = 0;   // slot 57
-	virtual void SetGCThreshold(int n) = 0;   // slot 58
-	virtual int V91() = 0;   // slot 59
-	virtual int V93(int a, int b) = 0;   // slot 60
-	virtual void V92(int a) = 0;   // slot 61
-	virtual void Unref(int ref) = 0;   // slot 62
-	virtual int Next(int idx) = 0;   // slot 63
-	virtual int GetN(int idx) = 0;   // slot 64
-	virtual void Error(const char *msg) = 0;   // slot 65
-	virtual void Concat(int n) = 0;   // slot 66
-	virtual void *PushNewUserData(size_t sz) = 0;   // slot 67
-	virtual void Register(lua_CFunction fn, const char *name) = 0;   // slot 68
-	virtual void V69(int a, int b) = 0;   // slot 69
-	virtual int V94(int a) = 0;   // slot 70
-	virtual bool IsFunction(int idx) = 0;   // slot 71
-	virtual bool IsTable(int idx) = 0;   // slot 72
-	virtual bool IsUserData(int idx) = 0;   // slot 73
-	virtual bool IsNil(int idx) = 0;   // slot 74
-	virtual void vfn_0x12C() = 0;   // slot 75
-	virtual void vfn_0x130() = 0;   // slot 76
-	virtual void vfn_0x134() = 0;   // slot 77
-};
 
 class cSC4LuaHost : public cRZUnknown, public cSCLua, public cLuaAux, public cISCLua
 {
@@ -233,36 +40,36 @@ public:
 	virtual bool IsBoolean(int idx);
 	virtual bool IsString(int idx);
 	virtual bool IsCFunction(int idx);
-	virtual int V88(int a);
+	virtual int Tag(int a);
 	virtual bool Equal(int a, int b);
 	virtual bool LessThan(int a, int b);
-	virtual int ToUint32(int idx);
+	virtual uint32_t ToUint32(int idx);
 	virtual double ToNumber(int idx);
 	virtual const char *ToString(int idx);
 	virtual size_t Strlen(int idx);
 	virtual lua_CFunction ToCFunction(int idx);
 	virtual void *ToUserData(int idx);
-	virtual int V96(int a);
+	virtual int ToUserTag(int a);
 	virtual bool ToBoolean(int idx);
 	virtual void PushNil();
 	virtual void PushLString(const char *s, size_t len);
 	virtual void PushString(const char *s);
 	virtual void PushCClosure(lua_CFunction fn, int n);
-	virtual void V95(int a, int b);
+	virtual void PushUserTag(void *p, int tag);
 	virtual void PushBoolean(bool b);
 	virtual void GetGlobal(const char *name);
 	virtual void GetTable(int idx);
 	virtual void RawGet(int idx);
 	virtual void RawGetI(int idx, int n);
 	virtual void GetGlobals();
-	virtual void V89(int a, const char *b);
+	virtual void GetTagMethod(int a, const char *b);
 	virtual void GetRef(int ref);
 	virtual void NewTable();
 	virtual void SetGlobal(const char *name);
 	virtual void SetTable(int idx);
 	virtual void RawSet(int idx);
 	virtual void RawSetI(int idx, int n);
-	virtual void V90(int a, const char *b);
+	virtual void SetTagMethod(int a, const char *b);
 	virtual void RawCall(int nargs, int nresults);
 	virtual int DoFile(const char *name);
 	virtual int DoString(const char *str);
@@ -270,17 +77,17 @@ public:
 	virtual int GetGCCount();
 	virtual int GetGCThreshold();
 	virtual void SetGCThreshold(int n);
-	virtual int V91();
-	virtual int V93(int a, int b);
-	virtual void V92(int a);
+	virtual int NewTag();
+	virtual int CopyTagMethods(int a, int b);
+	virtual void SetTag(int a);
 	virtual void Unref(int ref);
 	virtual int Next(int idx);
 	virtual void Error(const char *msg);
 	virtual void Concat(int n);
-	virtual void *PushNewUserData(size_t sz);
+	virtual void *NewUserData(size_t sz);
 	virtual void Register(lua_CFunction fn, const char *name);
-	virtual void V69(int a, int b);
-	virtual int V94(int a);
+	virtual void PushUserData(void *p, int tag);
+	virtual int CloneTag(int a);
 	virtual bool IsFunction(int idx);
 	virtual bool IsTable(int idx);
 	virtual bool IsUserData(int idx);
@@ -360,9 +167,9 @@ bool cSC4LuaHost::IsCFunction(int idx)
 }
 
 #pragma code_seg(".text$00880280")
-int cSC4LuaHost::V88(int a)
+int cSC4LuaHost::Tag(int a)
 {
-	return cSCLua::V88(a);
+	return cSCLua::Tag(a);
 }
 
 #pragma code_seg(".text$00880290")
@@ -378,7 +185,7 @@ bool cSC4LuaHost::LessThan(int a, int b)
 }
 
 #pragma code_seg(".text$008802B0")
-int cSC4LuaHost::ToUint32(int idx)
+uint32_t cSC4LuaHost::ToUint32(int idx)
 {
 	return cSCLua::ToUint32(idx);
 }
@@ -414,9 +221,9 @@ void *cSC4LuaHost::ToUserData(int idx)
 }
 
 #pragma code_seg(".text$00880310")
-int cSC4LuaHost::V96(int a)
+int cSC4LuaHost::ToUserTag(int a)
 {
-	return cSCLua::V96(a);
+	return cSCLua::ToUserTag(a);
 }
 
 #pragma code_seg(".text$00880320")
@@ -450,9 +257,9 @@ void cSC4LuaHost::PushCClosure(lua_CFunction fn, int n)
 }
 
 #pragma code_seg(".text$00880390")
-void cSC4LuaHost::V95(int a, int b)
+void cSC4LuaHost::PushUserTag(void *p, int tag)
 {
-	cSCLua::V95(a, b);
+	cSCLua::PushUserTag(p, tag);
 }
 
 #pragma code_seg(".text$008803A0")
@@ -492,9 +299,9 @@ void cSC4LuaHost::GetGlobals()
 }
 
 #pragma code_seg(".text$00880400")
-void cSC4LuaHost::V89(int a, const char *b)
+void cSC4LuaHost::GetTagMethod(int a, const char *b)
 {
-	cSCLua::V89(a, b);
+	cSCLua::GetTagMethod(a, b);
 }
 
 #pragma code_seg(".text$00880410")
@@ -534,9 +341,9 @@ void cSC4LuaHost::RawSetI(int idx, int n)
 }
 
 #pragma code_seg(".text$00880470")
-void cSC4LuaHost::V90(int a, const char *b)
+void cSC4LuaHost::SetTagMethod(int a, const char *b)
 {
-	cSCLua::V90(a, b);
+	cSCLua::SetTagMethod(a, b);
 }
 
 #pragma code_seg(".text$008804B0")
@@ -582,21 +389,21 @@ void cSC4LuaHost::SetGCThreshold(int n)
 }
 
 #pragma code_seg(".text$00880520")
-int cSC4LuaHost::V91()
+int cSC4LuaHost::NewTag()
 {
-	return cSCLua::V91();
+	return cSCLua::NewTag();
 }
 
 #pragma code_seg(".text$00880530")
-int cSC4LuaHost::V93(int a, int b)
+int cSC4LuaHost::CopyTagMethods(int a, int b)
 {
-	return cSCLua::V93(a, b);
+	return cSCLua::CopyTagMethods(a, b);
 }
 
 #pragma code_seg(".text$00880540")
-void cSC4LuaHost::V92(int a)
+void cSC4LuaHost::SetTag(int a)
 {
-	cSCLua::V92(a);
+	cSCLua::SetTag(a);
 }
 
 #pragma code_seg(".text$00880550")
@@ -624,9 +431,9 @@ void cSC4LuaHost::Concat(int n)
 }
 
 #pragma code_seg(".text$00880640")
-void *cSC4LuaHost::PushNewUserData(size_t sz)
+void *cSC4LuaHost::NewUserData(size_t sz)
 {
-	return cSCLua::NewUserData(sz);
+	return cSCLua::PushNewUserData(sz);
 }
 
 #pragma code_seg(".text$00880650")
@@ -636,15 +443,15 @@ void cSC4LuaHost::Register(lua_CFunction fn, const char *name)
 }
 
 #pragma code_seg(".text$00880660")
-void cSC4LuaHost::V69(int a, int b)
+void cSC4LuaHost::PushUserData(void *p, int tag)
 {
-	cSCLua::V95(a, b);
+	cSCLua::PushUserTag(p, tag);
 }
 
 #pragma code_seg(".text$00880670")
-int cSC4LuaHost::V94(int a)
+int cSC4LuaHost::CloneTag(int a)
 {
-	return cSCLua::V94(a);
+	return cSCLua::CloneTag(a);
 }
 
 #pragma code_seg(".text$00880680")

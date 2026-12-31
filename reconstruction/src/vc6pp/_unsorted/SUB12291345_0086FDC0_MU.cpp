@@ -63,4 +63,3 @@ int __cdecl FUN_0086fdc0_0086FDC0(SndConverter_0086FDC0 *conv, int n)
     return total - conv->pending;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -60,4 +60,3 @@ void MssSynthesize_00871630(MssDecoder_00871630 *self, int start, int blocks)
 	} while (--blocks);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

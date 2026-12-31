@@ -1,5 +1,5 @@
 struct G228_00831000 {
- char pad_0xad[0x43]; char ready;
+ char unknown_0x00[0x43]; char ready;
  void Prim(void* p, int n);
  int Draw(int mode, char* p, int n);
 };

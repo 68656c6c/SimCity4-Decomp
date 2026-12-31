@@ -1,5 +1,5 @@
 struct G96R_004350D0 { virtual void d0(); virtual void d1(); virtual void Release(); };
-struct G96L_004350D0 { G96R_004350D0 *ref; char pad_0xad[0x24]; G96L_004350D0(G96L_004350D0 *src); bool Valid(); };
+struct G96L_004350D0 { G96R_004350D0 *ref; char unknown_0x04[0x24]; G96L_004350D0(G96L_004350D0 *src); bool Valid(); };
 struct G96D_004350D0 {
     char pad_u1[0x40]; int mode; char pad_0x44[0xd4 - 0x44]; char cur[0x10];
     bool Chk(G96L_004350D0 *l);

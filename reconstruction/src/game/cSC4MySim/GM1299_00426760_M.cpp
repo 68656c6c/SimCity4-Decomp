@@ -1,4 +1,3 @@
-//@@block 00426760
 #include "cS3DVector3.h"
 
 struct V3 { unsigned x, y, z; V3() {} V3(const V3 &o) : x(o.x), y(o.y), z(o.z) {} };

@@ -96,4 +96,3 @@ bool cXADecoder_008117A0::DecodeStereo(const unsigned char *left, const unsigned
     return ok;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

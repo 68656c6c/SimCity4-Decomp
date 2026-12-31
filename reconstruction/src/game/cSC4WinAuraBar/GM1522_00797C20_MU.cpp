@@ -1,4 +1,3 @@
-//@@block 00797C20
 #define D4_00797C20(p) virtual void p##a(); virtual void p##b(); virtual void p##c(); virtual void p##d();
 #define D16_00797C20(p) D4_00797C20(p##1) D4_00797C20(p##2) D4_00797C20(p##3) D4_00797C20(p##4)
 #define D32_00797C20(p) D16_00797C20(p##1) D16_00797C20(p##2)

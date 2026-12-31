@@ -1,4 +1,3 @@
-//@@block 006530B0
 extern char vt_aaa588_6530b0[], vt_aa1f38_6530b0[], vt_aaa3c8_6530b0[], vt_aaa340_6530b0[], vt_aaa324_6530b0[], vt_aaa2c0_6530b0[], vt_aaa2a8_6530b0[], vt_aaa2a4_6530b0[], vt_aaa258_6530b0[];
 struct UOcc_6530b0 { UOcc_6530b0* Ctor(int md); };
 struct C_6530b0 : UOcc_6530b0 {

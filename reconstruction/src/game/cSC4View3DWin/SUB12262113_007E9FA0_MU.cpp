@@ -327,4 +327,3 @@ void cSC4View3DWin_007E9FA0_007E9FA0::InvokeCatalogItemCommand(uint32_t command,
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -21,7 +21,7 @@ struct G163_S_00645240 {
     G163_P_00645240 r;
     char pad_0x1c[0x24 - 0x1c];
     char f24;
-    char pad_0xad3[5];
+    char unknown_0x25[5];
     char f2a;
     char pad_0x2b[0x80 - 0x2b];
     int f80;

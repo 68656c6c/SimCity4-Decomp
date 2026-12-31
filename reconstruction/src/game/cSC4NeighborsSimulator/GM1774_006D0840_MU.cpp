@@ -1,4 +1,3 @@
-//@@block 006D0840
 #include <list>
 #include <stddef.h>
 #include <new>
@@ -55,7 +54,7 @@ typedef std::list<AR_6D08_006D0840, A6D08_006D0840<AR_6D08_006D0840> > OL0_6D08_
 struct OL_6D08_006D0840 : OL0_6D08_006D0840 { void Clear_00421660(); };
 typedef std::list<I_6D08_006D0840 *, A6D08_006D0840<I_6D08_006D0840 *> > SL_6D08_006D0840;
 struct X_6D08_006D0840 {
-    char pad_0xad[0x20];
+    char unknown_0x00[0x20];
     SL_6D08_006D0840 l;
     void F(unsigned a, unsigned b, OL_6D08_006D0840 *out);
 };

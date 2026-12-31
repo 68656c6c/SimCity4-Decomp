@@ -1,10 +1,24 @@
-#define D1_006CEBA0(a) virtual void a();
-#define D4_006CEBA0(a) D1_006CEBA0(a##0) D1_006CEBA0(a##1) D1_006CEBA0(a##2) D1_006CEBA0(a##3)
-#define D16_006CEBA0(a) D4_006CEBA0(a##A) D4_006CEBA0(a##B) D4_006CEBA0(a##C) D4_006CEBA0(a##D)
-struct City_EBA0_006CEBA0 { D4_006CEBA0(a) D1_006CEBA0(b0) virtual void GetLocation(int *x, int *z); D1_006CEBA0(b1) virtual void GetSize(int *x, int *z); };
+struct City_EBA0_006CEBA0 {
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0();
+    virtual void GetLocation(int *x, int *z); virtual void b1(); virtual void GetSize(int *x, int *z); };
 struct Cell_EBA0_006CEBA0 { City_EBA0_006CEBA0 *city; };
-struct Grid_EBA0_006CEBA0 { D4_006CEBA0(a) D4_006CEBA0(b) D1_006CEBA0(c0) D1_006CEBA0(c1) D1_006CEBA0(c2) virtual Cell_EBA0_006CEBA0 *GetCell(int x, int z); };
-struct Region_EBA0_006CEBA0 { D16_006CEBA0(a) D16_006CEBA0(b) D1_006CEBA0(c0) D1_006CEBA0(c1) D1_006CEBA0(c2) virtual Grid_EBA0_006CEBA0 *GetGrid(); virtual City_EBA0_006CEBA0 *GetCity(); };
+struct Grid_EBA0_006CEBA0 {
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void c0(); virtual void c1(); virtual void c2();
+    virtual Cell_EBA0_006CEBA0 *GetCell(int x, int z); };
+struct Region_EBA0_006CEBA0 {
+    virtual void aA0(); virtual void aA1(); virtual void aA2(); virtual void aA3();
+    virtual void aB0(); virtual void aB1(); virtual void aB2(); virtual void aB3();
+    virtual void aC0(); virtual void aC1(); virtual void aC2(); virtual void aC3();
+    virtual void aD0(); virtual void aD1(); virtual void aD2(); virtual void aD3();
+    virtual void bA0(); virtual void bA1(); virtual void bA2(); virtual void bA3();
+    virtual void bB0(); virtual void bB1(); virtual void bB2(); virtual void bB3();
+    virtual void bC0(); virtual void bC1(); virtual void bC2(); virtual void bC3();
+    virtual void bD0(); virtual void bD1(); virtual void bD2(); virtual void bD3();
+    virtual void c0(); virtual void c1(); virtual void c2();
+    virtual Grid_EBA0_006CEBA0 *GetGrid(); virtual City_EBA0_006CEBA0 *GetCity(); };
 extern Region_EBA0_006CEBA0 *g_b43c94_006CEBA0;
 #pragma code_seg(".text$006CEBA0")
 bool FUN_006ceba0_006CEBA0(City_EBA0_006CEBA0 *city, int x, int z, int *ox, int *oz)
@@ -52,6 +66,3 @@ bool FUN_006ceba0_006CEBA0(City_EBA0_006CEBA0 *city, int x, int z, int *ox, int 
     return true;
 }
 #pragma code_seg()
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

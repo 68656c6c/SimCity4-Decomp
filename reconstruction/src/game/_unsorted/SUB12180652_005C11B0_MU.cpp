@@ -16,7 +16,10 @@ unsigned long RZHexToULong_005C11B0(const char *s);   // 0x0090FCEF
 extern "C" int atoi(const char *s);
 double RZStringToDouble_005C11B0(const char *s);   // 0x00910991
 struct IGfx_005C11B0 { V16 V16 V1 V1 virtual int MakeColor(int r, char g, int b); };
-struct IFw_005C11B0 { V4 V1 virtual void GetService(unsigned int a, unsigned int b, void* out); };
+struct IFw_005C11B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void GetService(unsigned int a, unsigned int b, void* out); };
 IFw_005C11B0* RZGetFramework();
 struct GfxPtr_005C11B0 {
     IGfx_005C11B0* p;
@@ -35,22 +38,31 @@ struct GfxPtr2_005C11B0 {
     __forceinline IGfx_005C11B0* operator->() { return p; }
 };
 struct IStyle_005C11B0 {
-    V4 V4 V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
     virtual void SetColors(int c, int bg);
-    V1
+    virtual void vfn_0x3c();
     virtual void SetAA(int a);
-    V1
+    virtual void vfn_0x44();
     virtual void SetGamma(float f);
-    V1
+    virtual void vfn_0x4c();
     virtual void SetSharp(float f);
-    V4 V4 V1
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74();
     virtual void SetScale(float x, float y);
-    V1
+    virtual void vfn_0x7c();
     virtual void SetAdvance(float a, float b);
-    V1
+    virtual void vfn_0x84();
     virtual void SetSpacing(int c, int l);
 };
-struct IFontMgr_005C11B0 { V4 V4 V1 V1 V1 virtual IStyle_005C11B0* Create(cRZString& name, char a, unsigned int size, unsigned int flags, int b); };
+struct IFontMgr_005C11B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual IStyle_005C11B0* Create(cRZString& name, char a, unsigned int size, unsigned int flags, int b); };
 IFontMgr_005C11B0* RZ_FO_005C11B0();
 void* RZ_WCM_005C11B0();
 #pragma code_seg(".text$005C11B0")
@@ -300,8 +312,3 @@ IStyle_005C11B0* FUN_005c11b0_005C11B0(const cRZString* spec, unsigned int* outI
     }
 }
 #pragma code_seg()
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

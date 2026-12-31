@@ -149,4 +149,3 @@ void cSTETerrainView3D_0075B460::DrawTerrainSurfaceRows(SC4DrawContext *context,
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

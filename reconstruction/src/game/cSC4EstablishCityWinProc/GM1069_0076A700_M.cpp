@@ -1,10 +1,9 @@
-//@@block 0076A700
 struct Win_76A { int x; };
 struct IW_76A { virtual void vfn_0x0(); virtual void s4(); virtual void s8(); virtual Win_76A* s0c(); };
 void ExcludeButtonByRange(Win_76A*, unsigned, unsigned, unsigned);
 struct Msg_76A { int m0; unsigned m4; unsigned m8; };
 struct cSC4EstablishCityWinProc {
-    char pad_0xad[0x18]; int m18; IW_76A* m1c;
+    char unknown_0x00[0x18]; int m18; IW_76A* m1c;
     bool ValidateCityAndMayorNames();
     void EndDialog(bool);
     bool DoCommand(Msg_76A* m);

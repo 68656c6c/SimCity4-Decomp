@@ -48,7 +48,7 @@ class cNamedStore
 {
 public:
 	bool AddSubstitution(const cIGZString &key, const cIGZString &val);   // 0x0089595D
-	char pad_0xad[0x4c];
+	char unknown_0x00[0x4c];
 	TreeD tree;
 };
 

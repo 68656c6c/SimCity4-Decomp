@@ -1,4 +1,3 @@
-//@@block 0045E410
 struct __declspec(novtable) G1281I_E410 { virtual void i0() = 0; };
 struct G1281R_E410 { virtual void r0(); G1281R_E410() {} };
 struct G1281V_E410 { int a, b, c; G1281V_E410() : a(0), b(0), c(0) {} };

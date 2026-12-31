@@ -366,7 +366,3 @@ int cSC4UndergroundConnectionOccupant::Draw(SC4DrawContext *context, bool select
     return 1;
 }
 #pragma code_seg()
-// needs-merge-with: src/game/cSC4ModelMaker/GM129_0048FF50_M.cpp
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4ModelMaker/GM129_0048FF50_M.cpp
-// merge-vas: 00656E90

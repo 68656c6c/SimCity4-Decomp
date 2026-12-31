@@ -1,4 +1,3 @@
-//@@block 00800670
 struct A80_00800670_00800670 { int t; int pad[5]; unsigned short s; };
 struct B80_00800670_00800670 { int pad; int f4; int f8; };
 struct C80_00800670_00800670 { int pad[5]; int f14; int f18; };

@@ -159,5 +159,3 @@ bool cBd18_008F94F9::Parse(sEntry94_008F94F9 *e, cURLd18_008F94F9 *url)
 	return true;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

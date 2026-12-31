@@ -22,13 +22,6 @@
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 // (a drawing target at +0x64)
 
 class cIGZSliderImage;
@@ -58,14 +51,6 @@ public:
 
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 // ---- f31: the grid/list/tree window cGZWinF (name inferred), second pass.
 // cIGZWinF2 at +0 (vtable 0xAE3240, 60 slots), cGZWin at +4.
@@ -101,13 +86,6 @@ class cLIText : public cRZString
 public:
 	cLIText();             // 0x00578390
 	virtual ~cLIText();    // 0x00414250
-};
-
-class cIGZScrollF2 : public cIGZUnknown
-{
-public:
-	virtual void S3() = 0; virtual void S4() = 0;
-	virtual void SetPos(uint32_t pos) = 0;   // slot 5
 };
 
 struct cItemF2
@@ -411,19 +389,6 @@ protected:
 	std::vector<cRecF2> recs;       // +0x1B8
 };
 
-// (the service at 0x00913C72 under a name of its own: slot 17 creates a window by class id)
-class cIGZWinFactoryF_009D0CB1 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual cIGZWinScrollbarX *CreateWin_009D0CB1(uint32_t clsid, uint32_t flags, uint32_t a, uint32_t b, uint32_t c) = 0;   // slot 17
-};
-cIGZWinFactoryF_009D0CB1 *RZGetWinFactoryF_009D0CB1();   // 0x00913C72
-
 #pragma code_seg(".text$009D0CB1")
 void cGZWinF2::DrawItem(cIGZBuffer *surface, cItemF2 *item, int32_t x, int32_t y)
 {
@@ -500,4 +465,3 @@ void cGZWinF2::DrawItem(cIGZBuffer *surface, cItemF2 *item, int32_t x, int32_t y
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora

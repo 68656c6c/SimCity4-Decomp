@@ -1,4 +1,3 @@
-//@@block 0057B500
 #include <list>
 #include <stddef.h>
 #include <new>

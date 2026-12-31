@@ -1,7 +1,7 @@
-//@@block 00684720
-#define D4_00684720(p) virtual void p##a(); virtual void p##b(); virtual void p##c(); virtual void p##d();
 struct T684_00684720 {
-    D4_00684720(a) D4_00684720(b) virtual void c0_00684720(); virtual void c1_00684720(); virtual void c2_00684720();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void c0_00684720(); virtual void c1_00684720(); virtual void c2_00684720();
     virtual void s11_00684720();
     virtual void d12_00684720();
     virtual void s13_00684720(int);

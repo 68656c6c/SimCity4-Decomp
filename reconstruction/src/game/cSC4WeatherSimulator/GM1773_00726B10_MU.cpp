@@ -1,4 +1,3 @@
-//@@block 00726B10
 struct E_726B10_00726B10 { int a; float b, c; E_726B10_00726B10(const E_726B10_00726B10 &o) : a(o.a), b(o.b), c(o.c) {} };
 void __cdecl Push_7267f0_00726B10(E_726B10_00726B10 *a, int hole, int top, E_726B10_00726B10 v, int z);
 inline bool Less_726b10_00726B10(const E_726B10_00726B10 &x, const E_726B10_00726B10 &y)

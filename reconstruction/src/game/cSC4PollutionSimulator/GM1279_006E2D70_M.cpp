@@ -1,4 +1,3 @@
-//@@block 006E2D70
 extern int DAT_00b49bc4;
 struct H70_006E2D70 { };
 struct O70_006E2D70 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual H70_006E2D70 *Holder(); };

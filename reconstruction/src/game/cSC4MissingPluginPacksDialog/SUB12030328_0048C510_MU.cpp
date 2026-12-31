@@ -1,4 +1,3 @@
-//@@block 0048C510
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,19 +5,24 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 extern char PTR_FUN_00a80810_0048C510[];
-void __cdecl FUN_0090cf63_0048C510(void*);
+void RZSTLFree(void *block);
 struct Str_0048C510 { void* vt; char* data; int p[3];
   void FUN_00603580(int, int, int);
   void FUN_00578390();
-  __forceinline void Done() { vt = PTR_FUN_00a80810_0048C510; if (data) FUN_0090cf63_0048C510(data); }
+  __forceinline void Done() { vt = PTR_FUN_00a80810_0048C510; if (data) RZSTLFree(data); }
 };
 void __cdecl FUN_0090f574_0048C510(Str_0048C510*, const char*, ...);
 struct Str2_0048C510 { void* vt; char* data; int p[6];
   void FUN_00603580(int, int, int);
-  __forceinline void Done() { vt = PTR_FUN_00a80810_0048C510; if (data) FUN_0090cf63_0048C510(data); }
+  __forceinline void Done() { vt = PTR_FUN_00a80810_0048C510; if (data) RZSTLFree(data); }
 };
-struct List2_0048C510 { V4 V1 V1 V1 virtual void f1c(Str_0048C510*, int, int); };
-struct Lbl_0048C510 { V1 V1 virtual void Release(); V4 virtual void f1c(int); };
+struct List2_0048C510 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void f1c(Str_0048C510*, int, int); };
+struct Lbl_0048C510 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void f1c(int); };
 struct Win { virtual bool QI(unsigned, void*); V1 virtual void Release();
   V16 V16 V1 V1 virtual bool f94(int, int, void*);
   V64 V4 V4 V4 V1 V1 virtual void f1d0(void*); };
@@ -27,9 +31,23 @@ Win* __cdecl FUN_005f9390_0048C510(Key*, void*, int);
 struct HN_0048C510 { HN_0048C510* next; int v; };
 struct It { HN_0048C510* n; void* t; HN_0048C510* FUN_0053dcf0(); };
 struct Packs_0048C510 { void FUN_004b0390(It*); };
-struct WinMgr_0048C510 { V4 V4 V1 V1 virtual void f28(Win*, int); };
-struct WinMgrB_0048C510 { V4 V1 V1 virtual void f18(Win*); };
-struct WM_0048C510 { V16 V4 V1 V1 V1 virtual void f5c(Win*); };
+struct WinMgr_0048C510 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void f28(Win*, int); };
+struct WinMgrB_0048C510 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f18(Win*); };
+struct WM_0048C510 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void f5c(Win*); };
 struct WMa_0048C510 { V16 V16 V4 V4 V1 virtual int fa4(Win*); };
 WM_0048C510* FUN_00913c46_0048C510();
 extern void* DAT_00b43cc0_0048C510;
@@ -104,6 +122,3 @@ bool Dlg_0048C510::DoDialog(Packs_0048C510* packs)
     return res;
 }
 #pragma code_seg()
-
-
-// submitted: wave16-a; model claude-opus-5-5

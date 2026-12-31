@@ -1159,6 +1159,3 @@ void __stdcall DrawQuad(const cSourceVertex *a, const cSourceVertex *b, const cS
 }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora (008E0FE0, the exact text, 27 Dec 2026)
-// submitted: 68656c6c; model claude-opus-5-6 (008E0FE0, the recipe for this file)

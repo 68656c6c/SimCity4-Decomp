@@ -1,4 +1,3 @@
-//@@block 005796E0
 #include "cS3DVector3.h"
 #include "cISC4Demolition.h"
 #include "cISC4EffectsManager.h"
@@ -198,4 +197,3 @@ void cSC4DisasterInstanceFire_005796E0::ToastOccupant(cISC4Occupant *occupant)
     ++burnedCount;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model permuter

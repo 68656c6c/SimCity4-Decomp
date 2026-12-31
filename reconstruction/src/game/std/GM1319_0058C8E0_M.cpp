@@ -1,9 +1,8 @@
-//@@block 0058C8E0
 #include <vector>
 struct A1319e { int x[3]; ~A1319e(); };
 struct B1319e { int x[6]; ~B1319e(); };
-void __cdecl Del1319e_0090cf63(void*);
-struct C1319e { void *p; int a, b; ~C1319e() { if (p) Del1319e_0090cf63(p); } };
+void RZSTLFree(void *block);
+struct C1319e { void *p; int a, b; ~C1319e() { if (p) RZSTLFree(p); } };
 struct T1319e {
     int k0, k1; A1319e a; B1319e b; C1319e c;
     T1319e(const T1319e&);

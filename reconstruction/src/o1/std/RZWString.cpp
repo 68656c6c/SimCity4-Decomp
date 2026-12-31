@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include "cW16Alloc.h"
 typedef unsigned short u16;
 typedef std::basic_string<u16, std::char_traits<u16>, std::allocator<u16> > tWString;
 
@@ -12,7 +13,6 @@ public:
 	void *vptr;
 	std::string s;
 };
-struct cW16Alloc { u16 *Allocate(unsigned n); };  // 0x0049CAF0 (`this` unused)
 u16 *RZUninitializedCopyW(u16 *first, u16 *last, u16 *result);  // 0x0090E63C
 void RZSTLFree(void *p);                                      // 0x0090CF63
 

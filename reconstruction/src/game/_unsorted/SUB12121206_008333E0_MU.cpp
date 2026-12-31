@@ -24,4 +24,3 @@ void __cdecl FUN_008333E0_008333E0(unsigned* spans, int n, cGZBufferSurfaceDesc 
     } while (--n);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

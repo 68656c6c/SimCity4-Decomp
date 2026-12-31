@@ -60,4 +60,3 @@ void __cdecl FUN_00750600(bool opaque)
 	gSelectionStatesReady_00b4bd8c_00750600 = true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

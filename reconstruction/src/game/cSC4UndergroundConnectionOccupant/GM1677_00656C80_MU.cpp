@@ -1,4 +1,3 @@
-//@@block 00656C80
 #include "cS3DVector3.h"
 #include "gzcom.h"
 #define VP_(a,b) a##b
@@ -6,13 +5,24 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Occ_00656C80 : cIGZUnknown { V16 V16 V16 V4 V4 virtual void GetCell(int*, int*); V16 V4 V4 V4 V1 virtual void Highlight(int); };
-struct Msg_00656C80 { V4 virtual unsigned GetType(); V4 V1 virtual void* GetData1(); V4 virtual void* GetData2(); };
+struct Msg_00656C80 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned GetType();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24();
+    virtual void* GetData1();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void* GetData2(); };
 struct MD_00656C80 { int a; int b; };
-struct MS { V16 V4 V1 virtual void Unreg(void*, int, int); };
+struct MS {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual void Unreg(void*, int, int); };
 extern MS* g_ms_00656C80;
-struct OuterV_00656C80 { V4 virtual void Upd_00656C80(); V1 V1 V1 virtual void GetPos_00656C80(cS3DVector3*); V16 V16 V1 V1 virtual void Rebuild_00656C80(); virtual bool GetOcc_00656C80(void*, Occ_00656C80**); char pad_0xad[0x2e]; };
+struct OuterV_00656C80 { V4 virtual void Upd_00656C80(); V1 V1 V1 virtual void GetPos_00656C80(cS3DVector3*); V16 V16 V1 V1 virtual void Rebuild_00656C80(); virtual bool GetOcc_00656C80(void*, Occ_00656C80**); char unknown_0x04[0x2e]; };
 struct MsgBase_00656C80 { virtual bool DoMessage(Msg_00656C80*); };
 struct UCO_00656C80 : OuterV_00656C80, MsgBase_00656C80 {
   char pad_0x38[0xc8 - 0x38]; Occ_00656C80* f94; cIGZUnknown* f98;
@@ -85,10 +95,7 @@ bool UCO_00656C80::DoMessage(Msg_00656C80* m)
                     {
                         f98->Release();
                         f98 = 0;
-                        {
-                            MS* c_33 = g_ms_00656C80;
-                            c_33->Unreg(this, 0, 0);
-                        }
+                        g_ms_00656C80->Unreg(this, 0, 0);
                         Rebuild_00656C80();
                         Upd_00656C80();
                         return true;

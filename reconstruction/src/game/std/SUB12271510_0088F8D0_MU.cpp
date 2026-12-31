@@ -154,5 +154,3 @@ void FillFormats_0088F8D0(const std::vector<s28_0088F8D0> *list, s28_0088F8D0 *f
 #pragma code_seg()
 
 }  // namespace nSGLDX7
-
-// submitted: noratheexplora; model Claude Opus 5.6

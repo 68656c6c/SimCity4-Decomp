@@ -1,4 +1,3 @@
-//@@block 0050CB40
 #include <string>
 #include <vector>
 struct __declspec(novtable) gm1252_IS_50CB40 { virtual void f0() = 0; };

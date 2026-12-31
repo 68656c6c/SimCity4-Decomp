@@ -1,4 +1,3 @@
-//@@block 0079B850
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -19,11 +18,13 @@ struct Rc { int a, b, c, d; };
 struct Pt { int x, y; };
 struct Inner { V64 V4 V1 virtual void Show(); virtual void Hide(); };
 struct Tip {
-    V1 V1 V1 virtual Inner *W(); V1 V1 virtual void SetText(RZ*); V1 virtual void SetImg(int);
-    V4 V1 V1 virtual void SetPos(Pt*); V1 virtual void SetB(Rc*); V1 virtual void SetC(Rc*);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Inner *W(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void SetText(RZ*); virtual void vfn_0x1c(); virtual void SetImg(int);
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void SetPos(Pt*); virtual void vfn_0x40(); virtual void SetB(Rc*); virtual void vfn_0x48(); virtual void SetC(Rc*);
     virtual int *GetRc();
 };
-struct Item { V1 V1 V1 virtual const char *Name(); virtual int Img(); virtual int Cost(); };
+struct Item { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual const char *Name(); virtual int Img(); virtual int Cost(); };
 struct Base { V16 V16 V16 V4 V4 V1 V1 V1 V1 virtual void ToPt(Pt*,int*); V16 V4 V4 V4 V1 V1 V1 virtual void Inval(); };
 struct CV { char pad_0x0[0xdc]; Item** f_0xdc; char pad_0xe0[0xc]; int f_0xec; int f_0xf0; char pad_0xf4[0x4]; int f_0xf8; int f_0xfc; int f_0x100; int f_0x104; Tip* f_0x108;  void SetHighlightedItem(int idx); };
 #pragma code_seg(".text$0079B850")

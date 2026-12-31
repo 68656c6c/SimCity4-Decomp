@@ -1,19 +1,22 @@
-//@@block 0060F510
-#define WP_(a,b) a##b
-#define WP(a,b) WP_(a,b)
-#define W1 virtual void WP(wslot,__COUNTER__)();
-#define W4 W1 W1 W1 W1
-#define W16 W4 W4 W4 W4
 struct cISC4Lot_F510_0060F510 {
-    W4 W4 virtual bool HasFlag(unsigned int); virtual bool IsType(unsigned int); virtual void SetFlag(unsigned int);
-    W4 W4 virtual bool s19();
-    W4 W1 W1 W1 virtual void SetStyle(unsigned char);
-    W1 virtual void SetModel(unsigned int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual bool HasFlag(unsigned int); virtual bool IsType(unsigned int); virtual void SetFlag(unsigned int);
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual bool s19();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void SetStyle(unsigned char);
+    virtual void vfn_0x70(); virtual void SetModel(unsigned int);
 };
 extern const unsigned int g_RoadModels_aa7758_0060F510[];
 extern const unsigned char g_RoadStyles_aa7728_0060F510[];
 struct cSC4NetworkLotManager_F510_0060F510 {
-    W4 W4 W1 virtual int GetA_0060F510(int x, int z); virtual int GetB(int x, int z);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual int GetA_0060F510(int x, int z); virtual int GetB(int x, int z);
     void UpdateAvenueStyle_0060F510(int x, int z);
     void UpdateRoadStyle(int x, int z, cISC4Lot_F510_0060F510 *lot);
 };

@@ -1,4 +1,3 @@
-//@@block 00510FA0
 struct A510_00510FA0 { __forceinline A510_00510FA0() {} };
 struct S510_00510FA0 { int p0, p1, p2; S510_00510FA0(const S510_00510FA0 &, unsigned, unsigned, const A510_00510FA0 &); };
 struct R510_00510FA0 : S510_00510FA0 {

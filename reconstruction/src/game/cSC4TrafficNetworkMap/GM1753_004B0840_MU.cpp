@@ -1,21 +1,18 @@
-//@@block 004B0840
 #include <list>
 #include <hash_map>
 #include "gzcom.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 template <class T> struct W_prmw_004B0840 { T v; W_prmw_004B0840() {} W_prmw_004B0840(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004B0840 &operator=(T x) { v = x; return *this; } };
-struct E_4B_004B0840 { bool f; char pad_0xad[0x13]; };
-struct Val_4B_004B0840 { int a; E_4B_004B0840 e[4]; char pad_0xad[0xc]; std::list<cIGZUnknown*> l; W_prmw_004B0840<bool> dirty; };
-struct Obj_4B_004B0840 { unsigned id; char pad_0xad[0x50]; Obj_4B_004B0840* next; };
+struct E_4B_004B0840 { bool f; char unknown_0x01[0x13]; };
+struct Val_4B_004B0840 { int a; E_4B_004B0840 e[4]; char unknown_0x54[0xc]; std::list<cIGZUnknown*> l; W_prmw_004B0840<bool> dirty; };
+struct Obj_4B_004B0840 { unsigned id; char unknown_0x04[0x50]; Obj_4B_004B0840* next; };
 typedef std::hash_map<unsigned, Val_4B_004B0840> HM_4B_004B0840;
 struct Own_4B_004B0840 {
-    V4 V4 V4 V1 V1 virtual Obj_4B_004B0840* GetObjs_004B0840(int, int);
-    char pad_0xad[0x24];
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual Obj_4B_004B0840* GetObjs_004B0840(int, int);
+    char unknown_0x04[0x24];
     HM_4B_004B0840 m;
     void UnmarkTrainInCell(cIGZUnknown* p, int a, int b);
     void FUN_004ae850_004B0840(unsigned key, Val_4B_004B0840* v, int z);

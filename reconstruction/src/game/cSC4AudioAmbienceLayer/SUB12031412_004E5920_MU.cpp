@@ -1,14 +1,32 @@
-//@@block 004E5920
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Ch_004E5920 { V16 V16 virtual void f80(int,int,int); virtual void f84(int,int,int,int,int); };
-struct Inner_004E5920 { V4 V4 V1 V1 V1 virtual void f2c(int); V4 virtual void f40(int); V16 virtual void f84(Ch_004E5920*); };
-struct Obj_004E5920 { V1 V1 virtual void Release(); V1 V1 V1 virtual Inner_004E5920* Get(); };
-struct Mgr_004E5920 { V4 V4 V4 virtual void f30(Obj_004E5920*); virtual char f34(int,int,Obj_004E5920**,int,int,int,int); };
+struct Ch_004E5920 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual void f80(int,int,int); virtual void f84(int,int,int,int,int); };
+struct Inner_004E5920 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void f2c(int);
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void f40(int);
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
+    virtual void f84(Ch_004E5920*); };
+struct Obj_004E5920 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual Inner_004E5920* Get(); };
+struct Mgr_004E5920 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void f30(Obj_004E5920*); virtual char f34(int,int,Obj_004E5920**,int,int,int,int); };
 struct Node_004E5920 { Node_004E5920* next; Node_004E5920* prev; char b8; char b9; char pad_u1[2]; unsigned c; unsigned m10; char pad_0x14[0xc]; Ch_004E5920* ch; };
 struct Layer_004E5920 {
     char pad_u2[0xd]; char b_d; char pad_0xe[0x34-0xe]; int m34; char pad_u3[4]; cS3DVector3 pts[9]; int a8;
@@ -105,6 +123,3 @@ done:
     }
 }
 #pragma code_seg()
-
-
-// submitted: wave17-f; model claude-opus-5-5

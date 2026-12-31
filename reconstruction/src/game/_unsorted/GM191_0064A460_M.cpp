@@ -1,7 +1,7 @@
 #include "cS3DVector3.h"
 
 struct G191_0064A460 {
-    char pad_0xad[0x34];
+    char unknown_0x00[0x34];
     cS3DVector3 pos;
     int cx, cz;
     void SetPosition(const cS3DVector3 *p);

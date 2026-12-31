@@ -8,6 +8,7 @@
 #include <string.h>
 #include <stdarg.h>
 #include "cRZString.h"
+#include "cF99LockI.h"
 typedef unsigned int u32;
 struct cF99AllocI
 {
@@ -62,15 +63,6 @@ struct cStrB : public strB
 };
 typedef std::set<strB, std::less<strB>, A<strB, 0> > cNameSet;
 
-struct cF99LockI
-{
-	virtual void v0() = 0;
-	virtual u32 Lock() = 0;
-	virtual u32 Unlock() = 0;
-};
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
 struct cF99Guard
 {
 	const void *vtable;
@@ -101,7 +93,10 @@ struct cF99BeRef
 	~cF99BeRef() { if (p) p->Release(); }
 };
 struct cF99BeList { LNode *head; LIter Erase(LIter pos); void PushBack(const cF99BeRef &r); };   // 0x00968C53 / 0x0090DBCD
-struct cF99KeyI : Fill<5> { virtual const char *ToChar() = 0; };   // slot 5
+struct cF99KeyI {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
+    virtual const char *ToChar() = 0; };   // slot 5
 struct cF99TNode { unsigned color; cF99TNode *parent; cF99TNode *left; cF99TNode *right; unsigned char key[0x14]; int level; };
 void *__cdecl F99RbInc(void *);   // 0x0040D4C0
 struct cF99StrBuf { cF99StrBuf(); ~cF99StrBuf(); char d[0x14]; };   // 0x00578390 / 0x00414250
@@ -128,7 +123,7 @@ struct cF99LogPrim
 	void VLog(const char *group, int level, const char *fmt, char *ap);   // 0x00934F88
 	void Log3(const char *group, int level, const char *msg);   // 0x00934A6E
 	bool OnTick(u32);   // 0x00934F05
-	unsigned char pad_0xad[0x24];
+	unsigned char unknown_0x00[0x24];
 	cF99RecList q;   // +0x24
 	unsigned char pad_0x28[0x48 - 0x28];
 	cF99LockI *lockVp;   // +0x48 (object with vtable)
@@ -143,13 +138,13 @@ struct cF99LogIfZ
 	void Output(const char *group, const char *fmt, ...);               // 0x00935148
 	void OutputLevel(const char *group, int level, const char *fmt, ...);    // 0x009351B8
 
-	unsigned char pad_0xad4[8];
+	unsigned char unknown_0x04[8];
 	cF99BeList backends;       // +0x0C
 	cF99TNode *treeHeader;     // +0x10
-	unsigned char pad_0xad14[8];
+	unsigned char unknown_0x14[8];
 	int defLevel;              // +0x1C
 	bool inited;               // +0x20
-	unsigned char pad_0xad21[3];
+	unsigned char unknown_0x21[3];
 	cF99StrSet2 *set;          // +0x24
 	cNameSet *names;           // +0x28
 	cF99LockI *lockVp;         // +0x2C
@@ -248,4 +243,3 @@ void cF99LogIfZ::OutputLevel(const char *group, int level, const char *fmt, ...)
 	}
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

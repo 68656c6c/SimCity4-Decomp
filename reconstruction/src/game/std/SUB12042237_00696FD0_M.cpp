@@ -7,4 +7,3 @@ struct Key304 {
 };
 typedef std::_Rb_tree<Key304, Key304, std::_Identity<Key304>, std::less<Key304>, std::allocator<Key304> > T304;
 template T304::iterator T304::insert_unique(T304::iterator, const Key304&);
-// submitted: draft7-c; model claude-opus-5-5

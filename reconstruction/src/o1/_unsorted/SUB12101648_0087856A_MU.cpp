@@ -9,7 +9,6 @@ template <int N> struct SlotIdx_0087856A {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(SlotIdx_0087856A<N>) = 0; };
 template <> struct Fill<0> {};
 #define IFACE_0087856A(name, slot, ret, args) struct name : Fill<slot> { virtual ret m args = 0; }
-#define FLD_0087856A(T, off) (*(T *)((char *)this + (off)))
 
 struct IComBase_0087856A
 {
@@ -74,18 +73,21 @@ struct SV4_0087856A
 {
 	bool M856A(sDSDesc_0087856A *d);
 	bool M66D8_0087856A(sDSDesc_0087856A *d);   // 0x008766D8
+	char unknown_0x00[0x60]; int field_0x60; char unknown_0x64[0x1c]; void *field_0x80; char unknown_0x84[0x1c]; uint32_t field_0xa0;
+	char field_0xa4; char unknown_0xa5[0x1f]; uint32_t field_0xc4; char unknown_0xc8[0x8]; void *field_0xd0; char unknown_0xd4[0x8];
+	void *field_0xdc; char unknown_0xe0[0x1c]; uint8_t field_0xfc;
 };
 
 #pragma code_seg(".text$0087856A")
 bool SV4_0087856A::M856A(sDSDesc_0087856A *d)
 {
-    if (!((S18b *)FLD_0087856A(void *, 0xD0))->m())
+    if (!((S18b *)field_0xd0)->m())
     {
         return true;
     }
     if (d)
     {
-        if (FLD_0087856A(int, 0x60) < 0x40)
+        if (field_0x60 < 0x40)
         {
             d->flags = (d->flags & ~4) | 8;
         }
@@ -94,34 +96,34 @@ bool SV4_0087856A::M856A(sDSDesc_0087856A *d)
             d->flags &= ~8;
         }
         d->flags = (d->flags & ~0x40) | 0x20010;
-        long hr = ((DSCreate *)gSndDS_0087856A)->m(d, &FLD_0087856A(void *, 0x80), 0);
+        long hr = ((DSCreate *)gSndDS_0087856A)->m(d, &field_0x80, 0);
         SndCheck_0087856A(hr);
         if (hr)
         {
             d->flags &= ~0x20010;
             return M66D8_0087856A(d);
         }
-        hr = ((IComBase_0087856A *)FLD_0087856A(void *, 0x80))->QI(kIID_AED040_0087856A, &FLD_0087856A(void *, 0xDC));
+        hr = ((IComBase_0087856A *)field_0x80)->QI(kIID_AED040_0087856A, &field_0xdc);
         SndCheck_0087856A(hr);
         if (hr)
         {
             d->flags = (d->flags & ~0x20010) | 0x40;
             return M66D8_0087856A(d);
         }
-        if (FLD_0087856A(uint8_t, 0xFC))
+        if (field_0xfc)
         {
-            SndCheck_0087856A(((DS3DSetMode *)FLD_0087856A(void *, 0xDC))->m(1, 0));
+            SndCheck_0087856A(((DS3DSetMode *)field_0xdc)->m(1, 0));
         }
     }
     else
     {
         sDSDesc_0087856A l;
-        uint32_t f = FLD_0087856A(uint32_t, 0xC4) | 0x20090;
+        uint32_t f = field_0xc4 | 0x20090;
         l.size = 0x24;
         l.reserved = 0;
-        l.bytes = FLD_0087856A(uint32_t, 0xA0);
-        l.fmt = &FLD_0087856A(char, 0xA4);
-        if (FLD_0087856A(int, 0x60) < 0x40)
+        l.bytes = field_0xa0;
+        l.fmt = &field_0xa4;
+        if (field_0x60 < 0x40)
         {
             f = (f & ~4) | 8;
         }
@@ -130,26 +132,25 @@ bool SV4_0087856A::M856A(sDSDesc_0087856A *d)
             f &= ~8;
         }
         l.flags = f;
-        long hr = ((DSCreate *)gSndDS_0087856A)->m(&l, &FLD_0087856A(void *, 0x80), 0);
+        long hr = ((DSCreate *)gSndDS_0087856A)->m(&l, &field_0x80, 0);
         SndCheck_0087856A(hr);
         if (hr)
         {
             l.flags = (l.flags & ~0x20010) | 0x40;
             return M66D8_0087856A(&l);
         }
-        hr = ((IComBase_0087856A *)FLD_0087856A(void *, 0x80))->QI(kIID_AED040_0087856A, &FLD_0087856A(void *, 0xDC));
+        hr = ((IComBase_0087856A *)field_0x80)->QI(kIID_AED040_0087856A, &field_0xdc);
         SndCheck_0087856A(hr);
         if (hr)
         {
             l.flags = (l.flags & ~0x20010) | 0x40;
             return M66D8_0087856A(&l);
         }
-        if (FLD_0087856A(uint8_t, 0xFC))
+        if (field_0xfc)
         {
-            SndCheck_0087856A(((DS3DSetMode *)FLD_0087856A(void *, 0xDC))->m(1, 0));
+            SndCheck_0087856A(((DS3DSetMode *)field_0xdc)->m(1, 0));
         }
     }
     return true;
 }
 #pragma code_seg()
-// submitted: e5-a; model claude-fable-5-2

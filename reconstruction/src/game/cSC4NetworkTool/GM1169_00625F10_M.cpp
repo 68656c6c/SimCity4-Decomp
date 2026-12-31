@@ -1,11 +1,10 @@
-//@@block 00625F10
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct C8Obj { V16 V1 virtual void v17(int a, int b); };
+struct C8Obj {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
+    virtual void v17(int a, int b); };
 struct C8Node { int color; C8Node* parent; C8Node* left; C8Node* right; C8Obj* o; };
 struct C8Map { C8Node* head; unsigned size; void Erase_004676A0(C8Node* n);
     __forceinline void Clear() {
@@ -18,7 +17,6 @@ struct C8Map { C8Node* head; unsigned size; void Erase_004676A0(C8Node* n);
         }
     }
 };
-void FUN_005e5620(void* p);
 extern char DAT_00a86364[];
 struct C8Sub {
     void* vt;
@@ -29,12 +27,12 @@ struct C8Sub {
     {
         vt = DAT_00a86364;
         if (p) {
-            for (unsigned i = 0; i < n; i++) FUN_005e5620(p[i]);
-            FUN_005e5620(p);
+            for (unsigned i = 0; i < n; i++) ::operator delete(p[i]);
+            ::operator delete(p);
         }
     }
 };
-struct C8Arr { int pad[4]; C8Sub s; static void operator delete(void* p) { FUN_005e5620(p); } };
+struct C8Arr { int pad[4]; C8Sub s; static void operator delete(void* p) { ::operator delete(p); } };
 struct C8 {
     char pad[0x210];
     C8Arr* a;
@@ -61,7 +59,7 @@ void C8::F00625F10()
     C8Arr* a2 = a;
     if (a2) {
         a2->s.Destroy();
-        FUN_005e5620(a2);
+        ::operator delete(a2);
         a = 0;
     }
 }

@@ -1,10 +1,9 @@
-//@@block 0081FA60
 int __stdcall G235_select_00823F24_0081FA60(char n, void* r, void* w, void* x, void* tv);
 int __stdcall G235_WSAIsSet_00823F1E_0081FA60(unsigned s, void* set); // KEEP-WORSE: stdcall stack args, as the original
 struct G235TV_0081FA60_0081FA60 { int sec, usec; };
 struct G235FD_0081FA60_0081FA60 { unsigned count; unsigned fd[64]; };
 struct G235_0081FA60_0081FA60 {
-    char pad_0xad[8]; unsigned sock;
+    char unknown_0x00[8]; unsigned sock;
     int IsReadableAndOrWritable(unsigned flags, unsigned ms);
 };
 #pragma code_seg(".text$0081FA60")
@@ -38,8 +37,7 @@ int G235_0081FA60_0081FA60::IsReadableAndOrWritable(unsigned flags, unsigned ms)
     }
     {
         res = 0;
-        void* a_11 = &rd;
-        if (G235_WSAIsSet_00823F1E_0081FA60(sock, a_11))
+        if (G235_WSAIsSet_00823F1E_0081FA60(sock, &rd))
         {
             res = 1;
         }

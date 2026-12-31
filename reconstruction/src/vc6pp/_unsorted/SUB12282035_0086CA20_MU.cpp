@@ -28,4 +28,3 @@ int F111_0086CA20(MixBuffer_0086CA20* mix)
     return distance;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

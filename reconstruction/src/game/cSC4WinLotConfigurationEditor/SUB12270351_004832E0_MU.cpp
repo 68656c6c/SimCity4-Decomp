@@ -54,9 +54,10 @@ public:
 class cModalWindowHost_004832E0   // DAT_00b43ce0_004832E0
 {
 public:
-	SLOT4_004832E0(0) SLOT_004832E0(10) SLOT_004832E0(14)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void RemoveWindow(cIGZWin *window);                                        // +0x18
-	SLOT_004832E0(1c) SLOT_004832E0(20) SLOT_004832E0(24)
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void AddWindow(cIGZWin *window, int unknown);                              // +0x28
 };
 class cSC4WinLotConfigurationEditor_004832E0;
@@ -84,7 +85,7 @@ inline bool ContainsID_004832E0(const IDVector_004832E0 &ids, uint32_t id)
 class cSC4WinLotConfigurationEditorBase_004832E0
 {
 public:
-	SLOT_004832E0(00)
+	virtual void vfn_0x00();
 	cIGZWinMgr *windowManager;            // +0x04
 	char pad_0x08[0x120];
 };
@@ -217,4 +218,3 @@ bool cSC4WinLotConfigurationEditor_004832E0::ChooseProps(IDVector_004832E0 &chos
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

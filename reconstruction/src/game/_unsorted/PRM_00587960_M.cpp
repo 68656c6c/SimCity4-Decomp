@@ -25,4 +25,3 @@ sRecord_00587960 *FillRecords_00587960(sRecord_00587960 *first, unsigned int cou
 	return current;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

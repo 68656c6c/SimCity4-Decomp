@@ -1,4 +1,3 @@
-//@@block 0061E340
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,23 +5,50 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct KeyT_0061E340 { unsigned type, group, inst; };
-struct SubOcc_0061E340 { V16 V16 virtual char Flag(int); };
+struct SubOcc_0061E340 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual char Flag(int); };
 struct App61_0061E340 { char pad_u1[0x18]; struct Opt_0061E340 { char pad_u2[0x1fc]; int detail; }* opt; };
 struct Vec2_0061E340 { float x, z; };
 struct IShadow_0061E340 {
-    V4 V4 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
     virtual int Add(const KeyT_0061E340&, const Vec2_0061E340&, float, float, bool);
-    V4 V1
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38();
     virtual void Remove(int);
 };
-struct ILayers_0061E340 { V16 V1 V1 virtual IShadow_0061E340* Layer(int); };
+struct ILayers_0061E340 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual IShadow_0061E340* Layer(int); };
 struct IScene_0061E340 { V64 V1 V1 virtual ILayers_0061E340* Layers(); };
 struct IRenderer_0061E340 { V64 V16 V4 virtual IScene_0061E340* Scene(); };
-struct IView_0061E340 { V4 V4 V1 virtual char Paused(); V1 V1 V1 virtual void GetSun(float*); };
+struct IView_0061E340 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual char Paused(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void GetSun(float*); };
 struct ViewUtil_0061E340 { void GetZoomRot(int*, int*); };
 struct ITerrain_0061E340 { V4 V4 V4 V1 V1 virtual float Height(int, int); V16 V1 V1 V1 virtual char IsWater(int, int); };
 struct EdgeStore_0061E340 { long Cfg(); };
-struct INetMgr_0061E340 { V4 V4 V4 V1 V1 virtual int GetModel(unsigned, char*, int, int); };
+struct INetMgr_0061E340 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual int GetModel(unsigned, char*, int, int); };
 INetMgr_0061E340* NM0061E340_0061E340();
 extern App61_0061E340* g_app0061E340_0061E340;
 extern IRenderer_0061E340* g_rend0061E340_0061E340;
@@ -212,4 +238,3 @@ void NetOcc_0061E340::UpdateShadow(bool force)
     }
 }
 #pragma code_seg()
-// submitted: wave20-b; model claude-opus-5-5

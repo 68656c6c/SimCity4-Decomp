@@ -92,4 +92,3 @@ bool Obj::f99B5BF(uint32_t code, bool on)
 	return true;
 }
 #pragma code_seg()
-// submitted: e8-c; model claude-fable-5-2

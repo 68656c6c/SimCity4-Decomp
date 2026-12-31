@@ -1,13 +1,11 @@
-//@@block 006E9F00
 extern char PTR_FUN_00ab2790;
 extern char PTR_FUN_00ab2780;
 extern char PTR_FUN_00ab2768;
-int FUN_0090cf63(...);
-int FUN_005e5620(...);
+void RZSTLFree(void *block);
 struct L6E9 { void FUN_005650a0(); };
 struct B6E9 {
     int p;
-    void Free() { if (p != 0) { FUN_0090cf63(p); } }
+    void Free() { if (p != 0) { RZSTLFree((void *)p); } }
 };
 struct C6E9 {
     void *vt0, *vt4, *vt8;
@@ -29,7 +27,7 @@ C6E9 *C6E9::Dtor_006E9F00(unsigned char flags)
     list44.FUN_005650a0();
     if (flags & 1)
     {
-        FUN_005e5620(this);
+        operator delete(this);
     }
     return this;
 }

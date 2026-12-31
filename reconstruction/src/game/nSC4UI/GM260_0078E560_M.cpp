@@ -1,10 +1,10 @@
-void *__cdecl G260_Alloc_0090CF54_0078E560(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct N0078E560_0078E560 { char color; N0078E560_0078E560 *parent, *left, *right; int val[1]; };
 struct T0078E560_0078E560 { N0078E560_0078E560 *Copy(N0078E560_0078E560 *x, N0078E560_0078E560 *p); };
 #pragma code_seg(".text$0078E560")
 N0078E560_0078E560 *T0078E560_0078E560::Copy(N0078E560_0078E560 *x, N0078E560_0078E560 *p)
 {
-    char *raw = (char *)G260_Alloc_0090CF54_0078E560(20);
+    char *raw = (char *)RZSTLAlloc(20);
     int *pv = (int *)(raw + 0x10);
     if (pv) {
         pv[0] = x->val[0];
@@ -18,7 +18,7 @@ N0078E560_0078E560 *T0078E560_0078E560::Copy(N0078E560_0078E560 *x, N0078E560_00
     p = top;
     x = x->left;
     while (x) {
-        char *raw2 = (char *)G260_Alloc_0090CF54_0078E560(20);
+        char *raw2 = (char *)RZSTLAlloc(20);
         int *pv2 = (int *)(raw2 + 0x10);
         if (pv2) {
         pv2[0] = x->val[0];

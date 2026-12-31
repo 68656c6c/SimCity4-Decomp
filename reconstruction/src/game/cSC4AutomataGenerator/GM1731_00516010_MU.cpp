@@ -4,18 +4,18 @@ struct G134R_00516010_00516010 {
 };
 #include <vector>
 struct G134G_00516010_00516010 {
-    char pad_0xad0[0x78];
+    char unknown_0x00[0x78];
     std::vector<unsigned long> v;
-    char pad_0xad1[0xc];
+    char unknown_0x84[0xc];
     int f90;
     int f94;
 };
 struct G134C_00516010_00516010 {
-    char pad_0xad0[0x10];
+    char unknown_0x00[0x10];
     G134G_00516010_00516010 *g;
-    char pad_0xad1[0x4c];
+    char unknown_0x14[0x4c];
     G134R_00516010_00516010 rng;
-    char pad_0xad2[0x2f];
+    char unknown_0x61[0x2f];
     int f90;
     int f94;
     int f98;

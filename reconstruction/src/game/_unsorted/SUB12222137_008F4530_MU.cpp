@@ -238,4 +238,3 @@ long __stdcall DDEnumCb_008F4530(sDDSD_008F4530 *desc, cDDraw_008F4530 *self)
 	return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

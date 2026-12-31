@@ -74,4 +74,3 @@ bool cGZCheatCodeManager::EnableCheatCodes(bool enable, const cIGZString &key)
 
 
 #pragma code_seg()
-// submitted: e2-a; model claude-fable-5-2

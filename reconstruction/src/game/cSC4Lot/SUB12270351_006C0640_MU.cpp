@@ -98,4 +98,3 @@ unsigned short cSC4Lot_006C0640::GetAvailableCapacity(uint32_t type, bool includ
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

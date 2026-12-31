@@ -1,6 +1,6 @@
 struct Nd_006A3510 { int a; Nd_006A3510 *p; Nd_006A3510 *l; Nd_006A3510 *r; };
 struct M_006A3510 { Nd_006A3510 *h; int n; int pad; M_006A3510(const M_006A3510 &o); float *At_006a3170(int *k); void Erase_006a25c0(Nd_006A3510 *x); };
-void __cdecl FUN_0090cf63(void *p);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$006A3510")
 void __cdecl Push_006a3510(int *a, int hole, int top, int val, M_006A3510 m)
 {
@@ -25,7 +25,7 @@ void __cdecl Push_006a3510(int *a, int hole, int top, int val, M_006A3510 m)
         m.h->r = m.h;
         m.n = 0;
     }
-    if (m.h) FUN_0090cf63(m.h);
+    if (m.h) RZSTLFree(m.h);
 }
 #pragma code_seg()
 

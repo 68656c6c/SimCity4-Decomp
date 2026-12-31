@@ -50,4 +50,3 @@ void lib_A1C2C0(jcinfo *ci, int v)
 	s->f2 = (void *)lib_A1C280;
 	s->g = v;
 }
-// submitted: m4-a; model opus

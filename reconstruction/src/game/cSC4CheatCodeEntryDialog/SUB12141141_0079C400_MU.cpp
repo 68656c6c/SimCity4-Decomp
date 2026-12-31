@@ -1,10 +1,8 @@
-//@@block 0079C400
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V1 V16 V16 V16
 struct Str77_0079C400 { char* b; char* e; char* c; unsigned size() const { return e - b; } };
 struct HS77_0079C400 { void* vt; Str77_0079C400 s; int rc; };
 struct HVec77_0079C400 { HS77_0079C400* b; HS77_0079C400* e; HS77_0079C400* c; unsigned size() const { return e - b; } bool empty() const { return b == e; } HS77_0079C400& operator[](unsigned i) { return b[i]; } };
@@ -70,4 +68,3 @@ bool Dlg77_0079C400::GZOnKeyDown(unsigned key, unsigned mods)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

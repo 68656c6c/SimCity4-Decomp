@@ -312,4 +312,3 @@ void lib_A24C90_00A24C90(ImageInfo_00A24C90 *info, unsigned char *src, unsigned 
 	*dstPosPtr = dstPos;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

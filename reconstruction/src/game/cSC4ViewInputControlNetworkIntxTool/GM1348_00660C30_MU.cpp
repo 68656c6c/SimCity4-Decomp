@@ -1,4 +1,3 @@
-//@@block 00660C30
 struct G143U_00660C30_00660C30 {
     virtual void u0_00660C30(); virtual void u1_00660C30(); virtual void u2_00660C30(); virtual void Do(int a); virtual void u4_00660C30();
     virtual char Check();
@@ -11,7 +10,7 @@ struct G143V_00660C30_00660C30 {
 };
 extern G143V_00660C30_00660C30 *DAT_00b43cb8_00660C30;
 struct cSC4ViewInputControlNetworkIntxTool_00660C30 {
-    char pad_0xad[0x3c]; G143U_00660C30_00660C30 *p3c; char pad_0x40[0x88 - 0x40]; char f88;
+    char unknown_0x00[0x3c]; G143U_00660C30_00660C30 *p3c; char pad_0x40[0x88 - 0x40]; char f88;
     void Base_005FB150_00660C30();
     char OnMouseUpL(int a, int b, int c);
 };

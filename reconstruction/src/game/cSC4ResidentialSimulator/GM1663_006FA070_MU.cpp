@@ -1,11 +1,5 @@
-//@@block 006FA070
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-extern "C" void* FUN_0090cf54_006FA070(unsigned);
-extern "C" void FUN_0090cf63_006FA070(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern void* PTR_FUN_00a80810_006FA070[];
 extern int DAT_00b4af90_006FA070;
 template <class T> struct W_prmw_006FA070 { T v; W_prmw_006FA070() {} W_prmw_006FA070(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_006FA070 &operator=(T x) { v = x; return *this; } };
@@ -14,20 +8,34 @@ struct ZS_006FA070 {
     void* vt; char* b; char* e; char* c; int x;
     __forceinline ZS_006FA070() {
         b = 0; e = 0; c = 0;
-        char* p = (char*)FUN_0090cf54_006FA070(8);
+        char* p = (char*)RZSTLAlloc(8);
         b = p; e = p; c = p + 8; *p = 0;
         vt = PTR_FUN_00a80810_006FA070; x = 0;
     }
-    __forceinline ~ZS_006FA070() { vt = PTR_FUN_00a80810_006FA070; if (b) FUN_0090cf63_006FA070(b); }
+    __forceinline ~ZS_006FA070() { vt = PTR_FUN_00a80810_006FA070; if (b) RZSTLFree(b); }
 };
 struct Info : ZS_006FA070 { Stats_006FA070 st; int m2c, m30, m34; int pad[2]; };
-struct Item_006FA070 { V16 V4 V1 V1 virtual char f22(int); };
+struct Item_006FA070 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual char f22(int); };
 struct LNode_006FA070 { LNode_006FA070* next; LNode_006FA070* prev; Item_006FA070* val; };
 struct LVec_006FA070 { LNode_006FA070** b; LNode_006FA070** e; };
 struct IVec_006FA070 { int* b; int* e; };
 struct Res_006FA070 { char p[0x14]; Stats_006FA070 st; };
 struct Sim6_006FA070 {
-    V16 V4 V4 V1 V1 virtual void f26_006FA070(Item_006FA070*, Info*);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void f26_006FA070(Item_006FA070*, Info*);
     virtual void f27_006FA070(Item_006FA070*, Info*);
     int Collect(LVec_006FA070* lists, Res_006FA070* res, char flag, IVec_006FA070* types);
 };

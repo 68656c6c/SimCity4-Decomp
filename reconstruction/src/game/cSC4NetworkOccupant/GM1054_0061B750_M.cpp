@@ -1,11 +1,16 @@
-//@@block 0061B750
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Mat { unsigned char flags; char p[0xf]; float alpha; };
-struct VB { V4 V4 V4 V1 V1 V1 virtual void GetMat(Mat *m); virtual void SetMat(Mat *m); };
-struct Notif { V4 V4 V4 V1 V1 V1 virtual void Notify(unsigned id, int n); };
+struct VB {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void GetMat(Mat *m); virtual void SetMat(Mat *m); };
+struct Notif {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void Notify(unsigned id, int n); };
 struct cSC4NetworkOccupant { void SetTranslucency(bool on, unsigned char alpha); };
 #define VBASE ((VB *)((char *)this + 0x3c + (*(int **)((char *)this + 0x3c))[1]))
 #pragma code_seg(".text$0061B750")

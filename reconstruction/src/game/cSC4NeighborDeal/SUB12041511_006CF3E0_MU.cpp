@@ -1,6 +1,4 @@
-//@@block 006CF3E0
 // rewrite gm1496: cSC4NeighborDeal::Clone_006CF3E0 (Mac name hint)
-void *__cdecl FUN_005e55e0_006CF3E0(unsigned size);
 struct CityRec6CF_006CF3E0 { int id; };
 struct Region6CF_006CF3E0 {
   virtual void f0_006CF3E0(); virtual void f1(); virtual void f2(); virtual void f3_006CF3E0();
@@ -8,11 +6,16 @@ struct Region6CF_006CF3E0 {
   virtual void f8_006CF3E0(); virtual void f9_006CF3E0(); virtual void f10();
   virtual CityRec6CF_006CF3E0 *GetCity(int x, int y);   // 0x2c
 };
-#define P1_006CF3E0(a) virtual void a();
-#define P5_006CF3E0(a) P1_006CF3E0(a##0) P1_006CF3E0(a##1) P1_006CF3E0(a##2) P1_006CF3E0(a##3) P1_006CF3E0(a##4)
-#define P10_006CF3E0(a) P5_006CF3E0(a##a) P5_006CF3E0(a##b)
 struct Mgr6CF_006CF3E0 {
-  P10_006CF3E0(f0_006CF3E0) P10_006CF3E0(f1) P10_006CF3E0(f2) P5_006CF3E0(f3_006CF3E0)
+  virtual void f0_006CF3E0f0_006CF3E00(); virtual void f0_006CF3E0f0_006CF3E01(); virtual void f0_006CF3E0f0_006CF3E02(); virtual void f0_006CF3E0f0_006CF3E03();
+  virtual void f0_006CF3E0f0_006CF3E04(); virtual void f0_006CF3E0b0(); virtual void f0_006CF3E0b1(); virtual void f0_006CF3E0b2();
+  virtual void f0_006CF3E0b3(); virtual void f0_006CF3E0b4(); virtual void f1f10(); virtual void f1f11();
+  virtual void f1f12(); virtual void f1f13(); virtual void f1f14(); virtual void f1b0();
+  virtual void f1b1(); virtual void f1b2(); virtual void f1b3(); virtual void f1b4();
+  virtual void f2f20(); virtual void f2f21(); virtual void f2f22(); virtual void f2f23();
+  virtual void f2f24(); virtual void f2b0(); virtual void f2b1(); virtual void f2b2();
+  virtual void f2b3(); virtual void f2b4(); virtual void f3_006CF3E00(); virtual void f3_006CF3E01();
+  virtual void f3_006CF3E02(); virtual void f3_006CF3E03(); virtual void f3_006CF3E04();
   virtual Region6CF_006CF3E0 *GetRegion();   // 0x8c
   virtual int GetCityID();          // 0x90
 };
@@ -27,9 +30,15 @@ struct Deal6CF_006CF3E0 {
   virtual void f18_006CF3E0(); virtual void f1c_006CF3E0();
   virtual unsigned GetType();                // 0x20
   virtual void SetType(unsigned t);          // 0x24
-  P10_006CF3E0(g0) P5_006CF3E0(g1) P1_006CF3E0(g2) P1_006CF3E0(g3) P1_006CF3E0(g4) P1_006CF3E0(g5) P1_006CF3E0(g6) P1_006CF3E0(g7) P1_006CF3E0(g8)       // 0x28..0x7c
+  virtual void g0g00(); virtual void g0g01(); virtual void g0g02(); virtual void g0g03();
+  virtual void g0g04(); virtual void g0b0(); virtual void g0b1(); virtual void g0b2();
+  virtual void g0b3(); virtual void g0b4(); virtual void vfn_0x50(); virtual void vfn_0x54();
+  virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+  virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+  virtual void vfn_0x78(); virtual void vfn_0x7c();
+  // 0x28..0x7c
   virtual void CopyFrom(Deal6CF_006CF3E0 *src);       // 0x80
-  P1_006CF3E0(h0) P1_006CF3E0(h1) P1_006CF3E0(h2) P1_006CF3E0(h3)                 // 0x84..0x90
+  virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c(); virtual void vfn_0x90();                 // 0x84..0x90
   virtual void SetFlag(int f, int on);       // 0x94
   Deal6CF_006CF3E0 *FUN_006cf270();
   bool Clone(Deal6CF_006CF3E0 **out, int flag);
@@ -41,7 +50,7 @@ struct Deal6CF_006CF3E0 {
 #pragma code_seg(".text$006CF3E0")
 bool Deal6CF_006CF3E0::Clone(Deal6CF_006CF3E0 **out, int flag)
 {
-    void *mem = FUN_005e55e0_006CF3E0(0x80);
+    void *mem = operator new(0x80);
     Deal6CF_006CF3E0 *d = mem ? ((Deal6CF_006CF3E0 *)mem)->FUN_006cf270() : 0;
     if (d)
     {
@@ -79,6 +88,3 @@ bool Deal6CF_006CF3E0::Clone(Deal6CF_006CF3E0 **out, int flag)
     return true;
 }
 #pragma code_seg()
-
-
-// submitted: pilot1-b; model claude-opus-5-5

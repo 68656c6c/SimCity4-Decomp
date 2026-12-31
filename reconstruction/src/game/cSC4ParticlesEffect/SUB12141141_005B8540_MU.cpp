@@ -1,11 +1,6 @@
-//@@block 005B8540
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 #define G995M_005B8540(T,o) (*(T*)((char*)this+(o)))
 #define G995D_005B8540(T,o) (*(T*)((char*)d+(o)))
@@ -22,14 +17,31 @@ struct G995f_Desc_005B8540 {
 };
 struct G995f_DC_005B8540 { void SetSelfLitShade(const void*); void ResetModelViewTransform(); void SetRenderState(void*); void ResetShade(); };
 extern char g995f_shade_005B8540[];
-struct G995f_Src_005B8540 { V16 V4 V4 V4 V1 virtual float Get(); };
-struct G995f_Base_005B8540 { V16 virtual void Free(char*); bool CheckForStop(); char pad[0x10]; int size; };
+struct G995f_Src_005B8540 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70();
+    virtual float Get(); };
+struct G995f_Base_005B8540 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void Free(char*); bool CheckForStop(); char pad[0x10]; int size; };
 struct G995f_Node_005B8540 { G995f_Node_005B8540* next; G995f_Node_005B8540* prev; char* p; };
 struct G995f_Eff_005B8540 {
-    V4 V4 V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
     virtual void Pre_005B8540(G995f_DC_005B8540*);
     virtual void Post_005B8540();
-    V1
+    virtual void vfn_0x40();
     virtual void DrawA_005B8540(G995f_DC_005B8540*);
     virtual void DrawB_005B8540(G995f_DC_005B8540*);
     virtual void NoDraw_005B8540();
@@ -137,8 +149,3 @@ bool G995f_Eff_005B8540::Update(float dt, G995f_DC_005B8540* dc)
     return true;
 }
 #pragma code_seg()
-
-
-
-
-// submitted: noratheexplora

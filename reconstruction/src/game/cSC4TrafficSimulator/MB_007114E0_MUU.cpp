@@ -1,4 +1,3 @@
-//@@block 007114E0
 extern int DAT_00ab31a8_007114E0_007114E0[];
 extern unsigned DAT_00ab322c_007114E0_007114E0[];
 struct E711_007114E0_007114E0 { unsigned short flags, id; int p; };

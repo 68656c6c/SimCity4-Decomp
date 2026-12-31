@@ -1,4 +1,3 @@
-//@@block 005EA080
 struct gm1269_5ea080_A { virtual void a0(); };
 struct gm1269_5ea080_B { gm1269_5ea080_B() {} virtual void b0(); };
 struct gm1269_5ea080 : gm1269_5ea080_A, gm1269_5ea080_B {

@@ -7,7 +7,14 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct Type_0056F800_0056F800 { char pad_0x0[0x10]; int id; };
-struct Props_0056F800_0056F800 { V16 V4 V1 V1 virtual bool HasProperty(unsigned); };
+struct Props_0056F800_0056F800 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual bool HasProperty(unsigned); };
 struct cISC4Automaton_0056F800_0056F800 {
     V1
     virtual unsigned AddRef();
@@ -82,5 +89,3 @@ bool cSC4WatercraftManager_0056F800_0056F800::RemoveAutomaton(cISC4Automaton_005
     return cSC4AutomataManager_0056F800_0056F800::RemoveAutomaton(a, destroy);
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

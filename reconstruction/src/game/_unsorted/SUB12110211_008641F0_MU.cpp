@@ -22,4 +22,3 @@ void FUN_008641F0_008641F0_008641F0(unsigned *r, int n, cGZBufferSurfaceDesc ds,
     } while (--n);
 }
 #pragma code_seg()
-// submitted: c3-a; model opus

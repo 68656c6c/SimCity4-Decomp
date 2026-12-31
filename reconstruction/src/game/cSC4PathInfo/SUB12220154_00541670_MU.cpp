@@ -99,4 +99,3 @@ void cSC4PathInfo_00541670::RemoveWrongWayPaths(cISC4NetworkOccupant_00541670 *o
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

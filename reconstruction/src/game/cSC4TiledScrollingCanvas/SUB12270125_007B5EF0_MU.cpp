@@ -117,4 +117,3 @@ bool cSC4TiledScrollingCanvas_007B5EF0::Init(int width, int height, int tileWidt
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

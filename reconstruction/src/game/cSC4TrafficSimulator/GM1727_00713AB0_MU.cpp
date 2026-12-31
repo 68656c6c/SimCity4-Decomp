@@ -1,4 +1,3 @@
-//@@block 00713AB0
 struct G119_E_00713AB0_00713AB0 { unsigned short a, b; int c; };
 struct G119_R_00713AB0_00713AB0 { unsigned char *row; int a, b; };
 struct G119_T_00713AB0_00713AB0 {

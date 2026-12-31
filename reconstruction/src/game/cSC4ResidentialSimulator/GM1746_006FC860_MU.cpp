@@ -4,16 +4,16 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-extern "C" void FUN_0090cf63_006FC860(void *);
-struct Obj_6FC_006FC860 { V1 V1 virtual void rel(); };
-struct Mgr_6FC_006FC860 { V1 V1 V1 virtual char q(unsigned *, unsigned, Obj_6FC_006FC860 **, int, int); };
+void RZSTLFree(void *block);
+struct Obj_6FC_006FC860 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void rel(); };
+struct Mgr_6FC_006FC860 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char q(unsigned *, unsigned, Obj_6FC_006FC860 **, int, int); };
 extern Mgr_6FC_006FC860 *DAT_00b43ca8_006FC860;
 extern float DAT_00b4af90_006FC860;
 struct P2_6FC_006FC860 { float a, b; P2_6FC_006FC860() {} P2_6FC_006FC860(const P2_6FC_006FC860 &o) : a(o.a), b(o.b) {} };
 typedef std::vector<P2_6FC_006FC860> VP2_6FC_006FC860;
 struct Curve_6FC_006FC860 {
-    void *a; char pad_0xad[12];
-    ~Curve_6FC_006FC860() { if (a) FUN_0090cf63_006FC860(a); }
+    void *a; char unknown_0x04[12];
+    ~Curve_6FC_006FC860() { if (a) RZSTLFree(a); }
     void FUN_007d0410();
     void FUN_005f4480(VP2_6FC_006FC860 *);
     char FUN_005f4700(unsigned *, unsigned);

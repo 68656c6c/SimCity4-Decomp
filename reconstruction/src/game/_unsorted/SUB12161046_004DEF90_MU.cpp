@@ -75,4 +75,3 @@ bool C4DEF90_004DEF90::F()
     return ok;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -152,5 +152,3 @@ void cGZBarGraph::DrawTickText(cIGZBuffer *buffer, int32_t axes)
 	}
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

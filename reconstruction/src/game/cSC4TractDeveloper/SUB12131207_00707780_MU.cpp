@@ -1,9 +1,12 @@
 #include "gzcom.h"
-#define D1_00707780(a) virtual void a();
-#define D4(a) D1_00707780(a##0) D1_00707780(a##1) D1_00707780(a##2) D1_00707780(a##3)
-#define D16_00707780(a) D4(a##A) D4(a##B) D4(a##C) D4(a##D)
 struct cRZString_7780_00707780 { char d[0x14]; cRZString_7780_00707780(const char *s); ~cRZString_7780_00707780(); };
-struct cIGZMessageServer_7780_00707780 { D16_00707780(a) D1_00707780(b0) D1_00707780(b1) D1_00707780(b2) virtual bool AddNotification(void *target, int msg, cRZString_7780_00707780 &name, int pri); };
+struct cIGZMessageServer_7780_00707780 {
+    virtual void aA0(); virtual void aA1(); virtual void aA2(); virtual void aA3();
+    virtual void aB0(); virtual void aB1(); virtual void aB2(); virtual void aB3();
+    virtual void aC0(); virtual void aC1(); virtual void aC2(); virtual void aC3();
+    virtual void aD0(); virtual void aD1(); virtual void aD2(); virtual void aD3();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual bool AddNotification(void *target, int msg, cRZString_7780_00707780 &name, int pri); };
 extern cIGZUnknown *g_b43cec, *g_b43d68, *g_b43d88, *g_b43d20, *g_b43d18, *g_b43d08, *g_b43d94, *g_b43da0, *g_b43da8, *g_b43d14, *g_b43ccc_00707780;
 extern cIGZMessageServer_7780_00707780 *g_b43d5c_00707780;
 extern bool g_b4afc8_00707780;
@@ -47,4 +50,3 @@ bool cSC4TractDeveloper_7780_00707780::Init()
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

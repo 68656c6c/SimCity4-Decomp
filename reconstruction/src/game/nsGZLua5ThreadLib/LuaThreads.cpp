@@ -399,6 +399,3 @@ template class std::vector<lua_State *>;
 // @place 008BCA80 ?clear@?$hashtable@U?$pair@$$CBHUsLuaThread@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@@_STL@@QAEXXZ
 // @place 008BCAF0 ?_M_insert@?$hashtable@U?$pair@$$CBHUsLuaThread@@@_STL@@HU?$hash@H@2@U?$_Select1st@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@U?$equal_to@H@2@V?$allocator@U?$pair@$$CBHUsLuaThread@@@_STL@@@2@@_STL@@QAEAAU?$pair@$$CBHUsLuaThread@@@2@ABU32@@Z
 // @place 008BCB40 ??A?$hash_map@HUsLuaThread@@U?$hash@H@_STL@@U?$equal_to@H@3@V?$allocator@U?$pair@$$CBHUsLuaThread@@@_STL@@@3@@_STL@@QAEAAUsLuaThread@@ABH@Z
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/nsGZLua5ThreadLib/LuaThreads.cpp
-// merge-vas: 008BD040

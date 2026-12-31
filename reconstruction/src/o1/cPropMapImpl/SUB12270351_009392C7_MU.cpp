@@ -37,4 +37,3 @@ bool cPropMapImpl_009392C7::Next(uint32_t *key, uint32_t *value)
 	return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

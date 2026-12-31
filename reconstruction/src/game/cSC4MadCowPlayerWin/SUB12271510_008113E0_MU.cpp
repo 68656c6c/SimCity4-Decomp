@@ -74,6 +74,3 @@ bool cSC4MadCowPlayerWin_008113E0::GZPaint()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 008113E0
-// submitted: noratheexplora; model Claude Opus 5.6

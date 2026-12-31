@@ -10,7 +10,7 @@ extern int DAT_00b4e1ec;
 void __cdecl FUN_00604690(int a, int b);
 char __cdecl FUN_006046d0(G225O_007C2610* o, int a, int* out, int, int, int, int);
 struct G225_007C2610 {
-    char pad_0xad[0x50];
+    char unknown_0x00[0x50];
     G225O_007C2610* o50;
     int f54, f58, f5c;
     char f60;

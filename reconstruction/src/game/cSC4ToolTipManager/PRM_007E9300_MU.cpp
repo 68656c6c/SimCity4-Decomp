@@ -1,4 +1,3 @@
-//@@block 007E9300
 template <class T> struct W_prmw_007E9300 { T v; W_prmw_007E9300() {} W_prmw_007E9300(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_007E9300 &operator=(T x) { v = x; return *this; } };
 #include "cRZCallbackTimer.h"
 

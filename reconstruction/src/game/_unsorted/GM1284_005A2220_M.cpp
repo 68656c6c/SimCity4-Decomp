@@ -1,10 +1,9 @@
-//@@block 005A2220
 struct G1284_S_005A2220 { int d[3]; void Cc_00408a20(const G1284_S_005A2220 *s); };
 struct G1284_E_005A2220 {
     int a; int b; G1284_S_005A2220 s;
     void Cc(const G1284_E_005A2220 *o) { a = o->a; b = o->b; s.Cc_00408a20(&o->s); }
 };
-void *__cdecl G1284_Alloc_0090CF54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct G1284_V_005A2220 {
     G1284_E_005A2220 *start, *finish, *eos;
     static const unsigned &Max(const unsigned &a, const unsigned &b) { return a < b ? b : a; }
@@ -26,7 +25,7 @@ void G1284_V_005A2220::Ovf(G1284_E_005A2220 *pos, const G1284_E_005A2220 &x, int
 {
     unsigned sz = finish - start;
     unsigned len = sz + Max(sz, fill);
-    G1284_E_005A2220 *ns = len ? (G1284_E_005A2220 *)G1284_Alloc_0090CF54(len * sizeof(G1284_E_005A2220)) : 0;
+    G1284_E_005A2220 *ns = len ? (G1284_E_005A2220 *)RZSTLAlloc(len * sizeof(G1284_E_005A2220)) : 0;
     G1284_E_005A2220 *nf = ns;
     nf = Cp(start, pos, ns);
     if (fill == 1) {

@@ -1,5 +1,4 @@
 #include "gzcom.h"
-//@@block 00764990
 struct IWin9_00764990; struct IWinMgr9_00764990 { virtual void v00_00764990(); virtual void v04_00764990(); virtual void v08_00764990(); virtual void v0c_00764990(); virtual void v10_00764990(); virtual void v14_00764990(); virtual void v18_00764990(); virtual void v1c_00764990(); virtual void v20_00764990(); virtual void v24_00764990(); virtual void v28_00764990(); virtual void v2c_00764990(); virtual void v30_00764990(); virtual void v34_00764990(); virtual void v38_00764990(); virtual void v3c_00764990(); virtual void v40_00764990(); virtual void v44_00764990(); virtual void v48_00764990(); virtual void v4c_00764990(); virtual void v50_00764990(); virtual void v54_00764990(); virtual void v58_00764990(); virtual void v5c_00764990(); virtual void v60_00764990(); virtual void v64_00764990(); virtual void v68_00764990(); virtual void v6c_00764990(); virtual void v70_00764990(); virtual void v74_00764990(); virtual void v78_00764990(); virtual void v7c_00764990(); virtual void v80_00764990(); virtual void v84_00764990(); virtual void v88_00764990();  virtual IWin9_00764990 *GetChildWindowFromID(unsigned int); };
 struct IWin9_00764990 { virtual void v00_00764990(); virtual void v04_00764990(); virtual void v08_00764990(); virtual void v0c_00764990(); virtual void v10_00764990(); virtual void v14_00764990();  virtual IWin9_00764990 *GetParentWin(); virtual void v1c_00764990(); virtual void v20_00764990(); virtual void v24_00764990(); virtual void v28_00764990();  virtual IWinMgr9_00764990 *GetMgr(); virtual void v30_00764990(); virtual void v34_00764990(); virtual void v38_00764990(); virtual void v3c_00764990(); virtual void v40_00764990(); virtual void v44_00764990(); virtual void v48_00764990(); virtual void v4c_00764990(); virtual void v50_00764990(); virtual void v54_00764990(); virtual void v58_00764990();  virtual bool RemoveChild(IWin9_00764990 *); };
 struct IProc9_00764990 { virtual bool QueryInterface(unsigned int, void **); virtual int AddRef(); virtual int Release(); virtual IWin9_00764990 *GetWindow(); virtual void v10_00764990(); virtual void v14_00764990(); virtual void v18_00764990(); virtual void SetVisible(int); };
@@ -12,7 +11,7 @@ public:
     virtual int AddRef();
     virtual int Release();
     void Shutdown();
-    char pad_0xad4[8]; char client[4]; IProc9_00764990 *proc; cIGZUnknown *r14; cIGZUnknown *r18; char pad_0x1c[0x19c - 0x1c]; bool registered;
+    char unknown_0x04[8]; char client[4]; IProc9_00764990 *proc; cIGZUnknown *r14; cIGZUnknown *r18; char pad_0x1c[0x19c - 0x1c]; bool registered;
 };
 #pragma code_seg(".text$00764990")
 void C764_00764990::Shutdown()

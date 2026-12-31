@@ -1,6 +1,4 @@
-//@@block 00831100
 typedef unsigned int uint;
-typedef unsigned short undefined2;
 void __stdcall RenderGradient_00831100(uint *arg1, int arg2, int *arg3, int *arg4);
 
 #pragma code_seg(".text$00831100")
@@ -14,7 +12,7 @@ void __stdcall RenderGradient_00831100(uint *arg1, int arg2, int *arg3, int *arg
     uint u9;
     uint u6;
     uint u7;
-    undefined2 *pu8;
+    unsigned short *pu8;
     uint u10;
     int i11;
     i2 = arg4[4];
@@ -28,12 +26,11 @@ void __stdcall RenderGradient_00831100(uint *arg1, int arg2, int *arg3, int *arg
         u10 = u5 >> 0x10;
         u9 = u5 & 0xffff;
         uint c_132 = u10;
-        pu8 = (undefined2 *)(arg3[1] * c_132 + u9 * 2 + *arg3);
+        pu8 = (unsigned short *)(arg3[1] * c_132 + u9 * 2 + *arg3);
         u6 = arg4[8] * c_132 + arg4[4] * u9 + *arg4;
         u7 = arg4[5] * u9 + arg4[9] * c_132 + arg4[1];
         u9 = arg4[2] + -0x80000000 + arg4[10] * c_132 + arg4[6] * u9;
-        uint c_170 = u5;
-        for (i11 = uEnd - c_170; i11 != 0; i11 = i11 + -1)
+        for (i11 = uEnd - u5; i11 != 0; i11 = i11 + -1)
         {
             *pu8 = (short)((u9 & 0x7c000000) + (u7 & 0x3e00000) + (u6 & 0x1f0000) >> 0x10);
             pu8 = pu8 + 1;

@@ -43,12 +43,16 @@ extern cS3DVector3 DAT_00b0dce0_007D7460;                                   // a
 extern cS3DVector3 DAT_00b0dd04_007D7460;                                   // sun color
 extern cS3DVector3 DAT_00b0dd10_007D7460;                                   // sky color
 
-#define SLOT_007D7460(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
-#define SLOT4_007D7460(n) SLOT_007D7460(n##0) SLOT_007D7460(n##4) SLOT_007D7460(n##8) SLOT_007D7460(n##c)
+// slots are named after their vtable offset
 class cSC4LightingManager_007D7460
 {
 public:
-	SLOT4_007D7460(0) SLOT4_007D7460(1) SLOT4_007D7460(2) SLOT4_007D7460(3) SLOT4_007D7460(4) SLOT_007D7460(50) SLOT_007D7460(54) SLOT_007D7460(58)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual cS3DVector3 GetColor(const cS3DVector3 &surfaceNormal);   // +0x5c
 
 private:
@@ -103,4 +107,3 @@ cS3DVector3 cSC4LightingManager_007D7460::GetColor(const cS3DVector3 &surfaceNor
 	return color;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

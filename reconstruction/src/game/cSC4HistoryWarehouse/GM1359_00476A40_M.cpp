@@ -1,4 +1,3 @@
-//@@block 00476A40
 #include <map>
 extern char PTR_PTR_00a81174_00476A40[];
 extern char PTR_PTR_00a80784_00476A40[];

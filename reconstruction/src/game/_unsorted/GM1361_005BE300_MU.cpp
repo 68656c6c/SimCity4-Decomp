@@ -1,4 +1,3 @@
-//@@block 005BE300
 struct gm1261_C_RC_005BE300 { gm1261_C_RC_005BE300(); ~gm1261_C_RC_005BE300(); virtual unsigned AddRef(); virtual unsigned Release(); unsigned n; };
 struct gm1261_C_I_005BE300 { virtual bool QI_005BE300(unsigned, void **) = 0; };
 struct gm1261_C_X_005BE300 : gm1261_C_I_005BE300, gm1261_C_RC_005BE300 {

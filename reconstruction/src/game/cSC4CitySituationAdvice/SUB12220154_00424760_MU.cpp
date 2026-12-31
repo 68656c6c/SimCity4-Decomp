@@ -113,24 +113,26 @@ public:
 	__forceinline cSC4AdviceString_00424760 &operator=(const cRZString &src) { std::string::operator=(src); return *this; }
 };
 
-#define SLOT_00424760(n) virtual void vfn_##n();
-#define SLOT4_00424760(n) SLOT_00424760(n##0) SLOT_00424760(n##4) SLOT_00424760(n##8) SLOT_00424760(n##c)
 class cSC4AdviceTarget_00424760
 {
 public:
-	SLOT4_00424760(0x0) SLOT4_00424760(0x1)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual bool vfn_0x20();
 };
 class cSC4AdviceSource_00424760
 {
 public:
-	SLOT4_00424760(0x0) SLOT4_00424760(0x1) SLOT4_00424760(0x2)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual cSC4AdviceTarget_00424760 *FindTarget(uint32_t id);   // +0x30
 };
 class cSC4AdviceManager_00424760
 {
 public:
-	SLOT4_00424760(0x0) SLOT_00424760(0x10) SLOT_00424760(0x14) SLOT_00424760(0x18)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual cSC4AdviceSource_00424760 *FindSource(uint32_t id);   // +0x1c
 };
 extern cSC4AdviceManager_00424760 *gAdviceManager_00424760;   // 0x00B43D34
@@ -138,12 +140,14 @@ extern cSC4AdviceManager_00424760 *gAdviceManager_00424760;   // 0x00B43D34
 class cSC4AdviceBase0x00_00424760
 {
 public:
-	SLOT_00424760(0x00)
+	virtual void vfn_0x00();
 };
 class cSC4AdviceBase0x04_00424760
 {
 public:
-	SLOT4_00424760(0x0) SLOT4_00424760(0x1) SLOT_00424760(0x20) SLOT_00424760(0x24)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual cIGZString &GetTextMessage();   // TODO(layout): slot number not known
 	virtual uint32_t GetSourceId_00424760();         // +0x2c
 };
@@ -194,4 +198,3 @@ cIGZString &cSC4CitySituationAdvice_00424760::GetTextMessage()
 	return gMessageText_00424760;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

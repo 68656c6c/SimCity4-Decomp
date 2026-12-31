@@ -22,4 +22,3 @@ void F00848160_00848160(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBufferSu
     } while (--n);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

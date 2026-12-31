@@ -189,4 +189,3 @@ bool cSC4GamePreferencesWinProc_0076B110::HandleControlMessage(uint32_t control,
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

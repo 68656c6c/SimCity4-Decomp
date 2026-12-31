@@ -1,4 +1,3 @@
-//@@block 0046FBF0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -19,7 +18,7 @@ extern unsigned g879_mask;
 extern Set879 g879_set;
 extern void* g879_fnvt[];
 bool __cdecl FUN_005f9670(Key879*, File879**, int);
-void __cdecl FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 void __cdecl FUN_0046fa20();
 void __cdecl FUN_0046fb10();
 #pragma code_seg(".text$0046FBF0")
@@ -66,7 +65,7 @@ bool __cdecl FeatureStaticInit879()
                     (fn.vt) = g879_fnvt;
                     if (fn.s.b)
                     {
-                        FUN_0090cf63(fn.s.b);
+                        RZSTLFree(fn.s.b);
                     }
                     ini.Dtor();
                 }

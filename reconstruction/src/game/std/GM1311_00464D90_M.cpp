@@ -1,4 +1,3 @@
-//@@block 00464D90
 #include <vector>
 namespace std {
 template <> void vector<double, allocator<double> >::_M_clear();

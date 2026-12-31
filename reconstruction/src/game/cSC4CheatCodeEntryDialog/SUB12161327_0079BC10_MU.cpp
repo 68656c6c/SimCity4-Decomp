@@ -82,13 +82,6 @@ public:
 	uint8_t pad[0x13C - 0xDC];
 };
 
-class cIGZObjA_0079BC10 : public cIGZUnknown
-{
-public:
-	virtual void S3(); virtual void S4(); virtual void S5_0079BC10();
-	virtual uint32_t Get6_0079BC10(uint32_t a);
-	virtual uint32_t Get7_0079BC10(uint32_t a);
-};
 class cIGZWinIface09_0079BC10 : public cIGZUnk_0079BC10
 {
 public:
@@ -150,4 +143,3 @@ void cGZWinPanel::SetCallback(PanelCallback newCallback, void *newContext)
 }
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

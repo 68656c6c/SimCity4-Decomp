@@ -1,4 +1,3 @@
-//@@block 008302E0
 struct cPixelFormatOut_008302E0
 {
 	int format;
@@ -218,4 +217,4 @@ void T_008302E0_008302E0::DrawPreclippedSpanList(int x, int y)
         }
     }
 }
-#pragma code_seg()// submitted: ploppable-llama; model claude-opus-5-5
+#pragma code_seg()

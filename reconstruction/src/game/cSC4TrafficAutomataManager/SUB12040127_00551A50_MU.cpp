@@ -1,4 +1,3 @@
-//@@block 00551A50
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,9 +5,18 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct cNetOcc_00551A50 { V16 V16 V16 V4 V1 virtual char IsBlocked(int cnt, unsigned char i, unsigned char j); };
-struct cTrafficSim_00551A50 { V16 V4 V1 virtual float *GetVolume(cNetOcc_00551A50 *o, int c, int cnt, unsigned char i, unsigned char j); V1 V1 virtual unsigned short *GetRaw(cNetOcc_00551A50 *o, int c, int cnt, unsigned char i, unsigned char j); };
+struct cTrafficSim_00551A50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual float *GetVolume(cNetOcc_00551A50 *o, int c, int cnt, unsigned char i, unsigned char j);
+    virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual unsigned short *GetRaw(cNetOcc_00551A50 *o, int c, int cnt, unsigned char i, unsigned char j); };
 struct cEffectMgr_00551A50 { unsigned GetPopulateFlags(int a, int b); };
-struct cCfg_00551A50 { char pad_0xad[0xc]; float rate; };
+struct cCfg_00551A50 { char unknown_0x00[0xc]; float rate; };
 struct cSC4TrafficAutomataManager_00551A50 {
     V64 V4 V4 virtual void GetDensities_00551A50(cNetOcc_00551A50 *o, int b, int c, int f, float *out);   // 72
     virtual int GetCount(int c);                                                           // 73
@@ -67,4 +75,3 @@ void cSC4TrafficAutomataManager_00551A50::PopulateNetworkOccupant(cNetOcc_00551A
     }
 }
 #pragma code_seg()
-// submitted: wave23-c; model claude-opus-5-5

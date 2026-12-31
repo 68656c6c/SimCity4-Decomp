@@ -1,10 +1,9 @@
-//@@block 005C4DB0
 struct Sub0c { char b[0xc]; void Ctor_00913603(); void Add_0091360F(unsigned id); };
 struct Sub28 { char b[0x18]; void Ctor_0088FEDF(int n); };
 struct C {
     int v0;
     int f4;
-    char f8; char pad_0xad9[3];
+    char f8; char unknown_0x09[3];
     Sub0c s0c;
     struct T18 { int a, b, c; __forceinline void Z() { a = 0; b = 0; c = 0; } } f18;
     int f24;

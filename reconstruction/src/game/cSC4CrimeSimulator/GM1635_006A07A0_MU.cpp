@@ -1,14 +1,11 @@
-//@@block 006A07A0
 #include <vector>
 #include "SC4Point.h"
-#define PQ_(a,b) a##b
-#define PQ(a,b) PQ_(a,b)
-#define P1 virtual void PQ(pslot,__COUNTER__)();
-#define P4 P1 P1 P1 P1
 struct PKey_006A07A0 { unsigned t; unsigned g; unsigned i; };
 struct PHolder_006A07A0;
-struct PObj_006A07A0 { P1 P1 virtual void Release(); P4 virtual PHolder_006A07A0* Props(); };
-struct PRes_006A07A0 { P1 P1 P1 virtual char Find(PKey_006A07A0*, unsigned, PObj_006A07A0**, int, int); };
+struct PObj_006A07A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual PHolder_006A07A0* Props(); };
+struct PRes_006A07A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Find(PKey_006A07A0*, unsigned, PObj_006A07A0**, int, int); };
 struct PCurve_006A07A0 {
     char d[0x10];
     void SetData(const std::vector<SC4Point<float> >&);

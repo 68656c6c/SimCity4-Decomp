@@ -73,4 +73,3 @@ cObject_0042F5D0::cObject_0042F5D0() : f0c(false), f10(0), f20(0), position(gDef
 		items[i].Clear();
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

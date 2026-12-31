@@ -1,4 +1,3 @@
-//@@block 00755ED0
 #include <vector>
 extern std::vector<bool> DAT_00b4c7ec_00755ED0;
 struct G168_00755ED0_00755ED0 {

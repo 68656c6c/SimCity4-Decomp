@@ -119,4 +119,3 @@ bool cSC4AudioScapeManager_004F6E60::GetClusteredPositions(sEmitterGroup_004F6E6
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model permuter

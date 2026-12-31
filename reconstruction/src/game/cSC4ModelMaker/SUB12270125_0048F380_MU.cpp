@@ -38,9 +38,11 @@ struct ModelMaterial_0048F380 {
     char pad[0xb]; unsigned char effectLevel; char pad1[4]; uint32_t id; char pad2[0xc]; uint32_t inst; TexturePtr_0048F380 tex;
     unsigned char b28, b29, b2a, b2b, b2c, b2d, b2e, b2f; float f30;
 };
-struct cIS3DMeshAndMaterial_0048F380 { V1 V1 virtual void Release(); virtual uint32_t Count(); V1 V1 virtual ModelMaterial_0048F380 *Get(uint32_t); };
+struct cIS3DMeshAndMaterial_0048F380 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual uint32_t Count();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual ModelMaterial_0048F380 *Get(uint32_t); };
 struct cISC4ModelInstance_0048F380 { virtual bool QI(uint32_t, void **); };
-struct cISC4ModelInstanceSet_0048F380 { V1 virtual void AddRef(); virtual void Release(); virtual uint32_t Count(); virtual void GetModels(cISC4ModelInstance_0048F380 **out, uint32_t *n); };
+struct cISC4ModelInstanceSet_0048F380 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual uint32_t Count(); virtual void GetModels(cISC4ModelInstance_0048F380 **out, uint32_t *n); };
 struct ModelInstanceBuffer_0048F380 {
     uint32_t cap_0048F380; cISC4ModelInstance_0048F380 **heap; cISC4ModelInstance_0048F380 *buf[10];
     ModelInstanceBuffer_0048F380() : cap_0048F380((uint32_t)-1), heap(0) {}
@@ -57,7 +59,12 @@ struct ModelInstanceBuffer_0048F380 {
 };
 struct MaterialInfo_0048F380 { uint32_t group, inst; uint32_t extra[5]; };
 // interface 0xFAC0E219 of cS3DTextureBindingFactory
-struct cITextureBindingFactory_0048F380 { V4 V1 V1 virtual bool GetBinding(cGZPersistResourceKey *k, TexturePtr_0048F380 *t); V1 virtual void GetBindingInfo(uint32_t id, MaterialInfo_0048F380 *info); };
+struct cITextureBindingFactory_0048F380 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual bool GetBinding(cGZPersistResourceKey *k, TexturePtr_0048F380 *t);
+    virtual void vfn_0x1c();
+    virtual void GetBindingInfo(uint32_t id, MaterialInfo_0048F380 *info); };
 struct TextureBindingFactoryPtr_0048F380 { cITextureBindingFactory_0048F380 *p; TextureBindingFactoryPtr_0048F380() : p(0) {} ~TextureBindingFactoryPtr_0048F380(); };
 cIGZFramework *RZGetFramework();
 struct SimulationClock_0048F380 { char pad[0x44]; float v; };
@@ -185,10 +192,25 @@ static __declspec(noinline) bool ApplyModelEffect_0048F380(cISC4ModelInstanceSet
 #pragma code_seg()
 
 struct cISCPropertyValue_0048F380 { V16 V16 V16 V4 V4 V4 V1 V1 V1 virtual char *GetString(); };
-struct cISCProperty_0048F380 { V4 V1 virtual cISCPropertyValue_0048F380 *GetPropertyValue(); };
-struct cISCPropertyHolder_0048F380 { V4 V4 V1 virtual cISCProperty_0048F380 *GetProperty(uint32_t); };
-struct cISC4Occupant_0048F380 { virtual bool QI(uint32_t, void **); V4 V1 virtual cISCPropertyHolder_0048F380 *AsPropertyHolder(); V4 virtual void GetBoundingCityCells(int *cells); V4 V1 V1 V1 virtual cISC4ModelInstanceSet_0048F380 *GetPlaceableObject(); };
-struct cISC4PropOccupant_0048F380 { V1 V1 virtual void Release(); virtual cISC4Occupant_0048F380 *AsOccupant(); };
+struct cISCProperty_0048F380 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual cISCPropertyValue_0048F380 *GetPropertyValue(); };
+struct cISCPropertyHolder_0048F380 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual cISCProperty_0048F380 *GetProperty(uint32_t); };
+struct cISC4Occupant_0048F380 { virtual bool QI(uint32_t, void **);
+    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14();
+    virtual cISCPropertyHolder_0048F380 *AsPropertyHolder();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void GetBoundingCityCells(int *cells);
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual cISC4ModelInstanceSet_0048F380 *GetPlaceableObject(); };
+struct cISC4PropOccupant_0048F380 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual cISC4Occupant_0048F380 *AsOccupant(); };
 bool GetPropertyBool_0048F380(cISCPropertyHolder_0048F380 *, uint32_t, bool *);
 struct cSC4ModelMaker_0048F380 {
     char pad_0x00[0x68]; cISC4LotManager *lotManager; char pad_0x6c[0xd0 - 0x6c]; cGZTexture_0048F380 *effectTextures[5];
@@ -278,4 +300,3 @@ bool cSC4ModelMaker_0048F380::ApplyLotStateEffect(cISC4Occupant_0048F380 *occupa
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

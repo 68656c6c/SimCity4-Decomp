@@ -1,13 +1,14 @@
-//@@block 0046AF10
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Alloc990 { V1 V1 V1 virtual void* Alloc(unsigned); };
+struct Alloc990 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void* Alloc(unsigned); };
 extern Alloc990* g_alloc990;
-struct Svc990 { V4 V1 virtual void Get(unsigned, unsigned, void*); };
+struct Svc990 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(unsigned, unsigned, void*); };
 Svc990* GetSvc990();
 struct SvcPtr990 { Alloc990* p; void Release(); };
 struct LN990 { LN990* next; LN990* prev; unsigned v; };
@@ -25,11 +26,18 @@ __forceinline void InitList990(List990& l) {
   n->next = n; n->prev = n;
   l.head = n;
 }
-struct Obj990 { V4 V1 V1 virtual bool f6(List990*); virtual bool f7(unsigned, unsigned*, unsigned*, unsigned*); };
+struct Obj990 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual bool f6(List990*); virtual bool f7(unsigned, unsigned*, unsigned*, unsigned*); };
 struct Y990 { V16 V16 V16 virtual void f48(List990*); };
 struct Mgr990 { V16 V16 V1 V1 virtual Y990* f34(); };
 struct This990 {
-  V4 V4 V4 V1 V1 V1 virtual Obj990* f15(unsigned);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+  virtual Obj990* f15(unsigned);
   char pad_0x4[0x1c - 4]; Mgr990* m1c;
   int Count(unsigned id);
 };

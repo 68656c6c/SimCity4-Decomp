@@ -127,4 +127,3 @@ void cSC4EffectsCollection_0058CA50::AddWithRenumbering(cSC4EffectsCollection_00
     other->bindings.insert(other->bindings.end(), bindings.begin(), bindings.end());
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

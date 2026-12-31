@@ -1,4 +1,3 @@
-//@@block 005869C0
 struct G230N_M_005869C0 {
   virtual void G230N_M_0_005869C0();
   virtual void AddRef();
@@ -38,7 +37,7 @@ struct G230N_Vec_005869C0 { float *b, *e, *c; void Resize_00464130(unsigned n, c
 struct G230N_Arr_005869C0 { G230N_Vec_005869C0* b; G230N_Vec_005869C0* e; G230N_Vec_005869C0* c; void Resize_00464340(unsigned n, const G230N_Z_005869C0* v);
     bool empty() const { return b == e; } };
 struct G230N_X_005869C0 {
-    char pad_0xad[0xc]; G230N_M_005869C0* mgr; float f10; G230N_Arr_005869C0 arr;
+    char unknown_0x00[0xc]; G230N_M_005869C0* mgr; float f10; G230N_Arr_005869C0 arr;
     int f20, f24, f28, f2c; unsigned f30; float f34; int f38, f3c, f40, f44;
     bool Init_005869C0();
 };
@@ -50,12 +49,11 @@ bool G230N_X_005869C0::Init_005869C0()
         G230N_M_005869C0* old = mgr;
         union { G230N_M_005869C0* p; unsigned u; int i; } l;
         l.p = DAT_00b43cf8_005869C0;
-        G230N_M_005869C0* c_40 = DAT_00b43cf8_005869C0;
-        if (c_40 != old)
+        if (DAT_00b43cf8_005869C0 != old)
         {
-            if (c_40 != 0)
+            if (DAT_00b43cf8_005869C0 != 0)
             {
-                c_40->AddRef();
+                DAT_00b43cf8_005869C0->AddRef();
             }
             mgr = l.p;
             if (old != 0)

@@ -1,4 +1,3 @@
-//@@block 0057A200
 #include <list>
 #include <set>
 #include "gzcom.h"
@@ -15,9 +14,21 @@ template <class T> struct AutoRef_A200_0057A200 {
     ~AutoRef_A200_0057A200() { if (p) p->Release(); }
     operator T *() const { return p; }
 };
-struct OccMgr_A200_0057A200 { W16 W4 W1 virtual void Remove(IFire_A200_0057A200 *, int, int); };
+struct OccMgr_A200_0057A200 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual void Remove(IFire_A200_0057A200 *, int, int); };
 struct Listener_A200_0057A200 { int x; };
-struct SimMgr_A200_0057A200 { W4 W4 W4 W1 W1 virtual void RemoveListener(Listener_A200_0057A200 *); };
+struct SimMgr_A200_0057A200 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void RemoveListener(Listener_A200_0057A200 *); };
 struct cISC4City_A200_0057A200 { W16 W16 W1 W1 virtual OccMgr_A200_0057A200 *GetOccupantManager(); W16 W16 W4 W1 virtual SimMgr_A200_0057A200 *GetSimulator(); };
 extern cISC4City_A200_0057A200 *g_City_b43cec_0057A200;
 struct Base_A200_0057A200 { virtual void v0_0057A200(); int pad[2]; };

@@ -94,4 +94,3 @@ TexEntry_00809CD0 *cS3DTextureBindingFactory_00809CD0::FindFree(TexReq_00809CD0 
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

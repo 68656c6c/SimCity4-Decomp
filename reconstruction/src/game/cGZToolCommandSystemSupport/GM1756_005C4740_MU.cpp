@@ -1,14 +1,24 @@
-//@@block 005C4740
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Cmd_005C4740 { V16 V1 V1 V1 virtual int Exec(const char* s, int a, int b); V1 virtual int ExecF(const char* fmt, int f, ...); };
-struct Terrain_005C4740 { V4 V4 V4 V1 virtual float GetHeight(float x, float z); };
+struct Cmd_005C4740 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual int Exec(const char* s, int a, int b); virtual void vfn_0x50(); virtual int ExecF(const char* fmt, int f, ...); };
+struct Terrain_005C4740 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual float GetHeight(float x, float z); };
 struct Camera_005C4740 { bool SetViewTargetPosition(cS3DVector3* p); };
-struct ViewMgr_005C4740 { V16 virtual Camera_005C4740* GetCamera(); };
+struct ViewMgr_005C4740 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual Camera_005C4740* GetCamera(); };
 struct Proj_005C4740 { void ProjectPointToViewportCoordinates2D(cS3DVector3* p); };
 extern ViewMgr_005C4740* g_b43dd0_005C4740;
 extern Cmd_005C4740* g_b43cb0_005C4740;

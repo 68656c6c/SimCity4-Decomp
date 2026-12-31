@@ -1,12 +1,10 @@
-//@@block 007798C0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int uint;
-struct RefObj_007798C0 { V1 virtual void AddRef(); virtual void Release(); };
+struct RefObj_007798C0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct Inner_007798C0 {
   V16 V16 V1 V1 V1 virtual RefObj_007798C0* f8c(uint);
   V16 V1 V1 V1 virtual void fdc(int, int, int, int);
@@ -16,20 +14,34 @@ struct Inner_007798C0 {
   V1 virtual int f1b0(int, int, int);
 };
 struct Sb_007798C0 {
-  V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual Inner_007798C0* f14();
-   V4 V1 V1 virtual void f30(int, int);
-  V1 V1 V1 V1 V4 virtual void f54(int);
+  virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual Inner_007798C0* f14();
+   virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+   virtual void vfn_0x28(); virtual void vfn_0x2c();
+   virtual void f30(int, int);
+  virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+  virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+  virtual void f54(int);
 };
 struct Combo_007798C0 {
-  V1 virtual void AddRef(); virtual void Release(); virtual Inner_007798C0* fc(); V1 virtual Sb_007798C0* f14();
-  V4 V1 virtual void f2c(int); virtual void f30(int, int);
-  V1 V1 V1 virtual void f40(int);
-  V4 virtual void f54(int); virtual void f58(int);
+  virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual Inner_007798C0* fc(); virtual void vfn_0x10(); virtual Sb_007798C0* f14();
+  virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+  virtual void vfn_0x28();
+  virtual void f2c(int); virtual void f30(int, int);
+  virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void f40(int);
+  virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void f54(int); virtual void f58(int);
 };
 struct CRef_007798C0 { Combo_007798C0* p; Combo_007798C0* operator->() const { return p; } operator Combo_007798C0*() const { return p; } };
-struct Factory_007798C0 { V1 V1 V1 virtual char f0c(int, uint, Combo_007798C0**); };
-struct Wcm_007798C0 { V4 V1 virtual int f14(uint); };
-struct Parent_007798C0 { V4 V4 V4 V1 V1 virtual void f38(Inner_007798C0*); };
+struct Factory_007798C0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char f0c(int, uint, Combo_007798C0**); };
+struct Wcm_007798C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int f14(uint); };
+struct Parent_007798C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void f38(Inner_007798C0*); };
 Factory_007798C0* FUN_0090ddf1_007798C0();
 Wcm_007798C0* FUN_00913c72_007798C0();
 struct cSC4SubBudgetWindow_007798C0 { void add_comboBox(Parent_007798C0* parent, int id, int x, int y, int unused); };

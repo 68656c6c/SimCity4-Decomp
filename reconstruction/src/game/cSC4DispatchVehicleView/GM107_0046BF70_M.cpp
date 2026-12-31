@@ -1,6 +1,6 @@
-struct G107N_0046BF70 { char pad_0xad[0x1c]; void *val; };
+struct G107N_0046BF70 { char unknown_0x00[0x1c]; void *val; };
 struct G107_0046BF70 {
-    char pad_0xad[0x48];
+    char unknown_0x00[0x48];
     G107N_0046BF70 *end;
     char pad_0x4c[0x98 - 0x4c];
     int key;

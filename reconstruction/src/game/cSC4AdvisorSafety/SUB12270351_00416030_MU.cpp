@@ -195,4 +195,3 @@ void cSC4AdvisorSafety_00416030::update_occupant_variables()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

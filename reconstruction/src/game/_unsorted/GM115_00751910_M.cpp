@@ -1,7 +1,7 @@
 struct G115Pt_00751910 { int x, y; };
-struct G115Cont_00751910 { char pad_0xad[0x14]; void Clear_008EBA60(); void Ins_0045D460(int *k); int *Find_007515E0(int *k); };
-struct G115Obj_00751910 { char pad_0xad[0x43c]; char sel; };
-struct G115Ctx_00751910 { char pad_0xad[0xc]; G115Obj_00751910 *obj; };
+struct G115Cont_00751910 { char unknown_0x00[0x14]; void Clear_008EBA60(); void Ins_0045D460(int *k); int *Find_007515E0(int *k); };
+struct G115Obj_00751910 { char unknown_0x00[0x43c]; char sel; };
+struct G115Ctx_00751910 { char unknown_0x00[0xc]; G115Obj_00751910 *obj; };
 extern G115Ctx_00751910 *DAT_00b43cc4;
 extern char DAT_00b4bd8d;
 void __cdecl G115F_00750600(int v);

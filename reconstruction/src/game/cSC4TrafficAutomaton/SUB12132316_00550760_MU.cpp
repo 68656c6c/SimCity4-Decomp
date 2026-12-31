@@ -1,4 +1,3 @@
-//@@block 00550760
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,8 +8,12 @@
 extern "C" double sqrt(double);
 struct Vec684_00550760 { float x, y, z; __forceinline Vec684_00550760() {} __forceinline Vec684_00550760(float a, float b, float c) : x(a), y(b), z(c) {} __forceinline Vec684_00550760 Mul_00550760(const float& s) const { return Vec684_00550760(x * s, y * s, z * s); } __forceinline void Scale(const float& s) { x *= s; y *= s; z *= s; } __forceinline float Len() const { float a = x, b = y, c = z; return (float)sqrt(c * c + b * b + a * a); } };
 struct Seg684_00550760 { Vec684_00550760* pts; };
-struct Path684_00550760 { V1 virtual void AddRef(); virtual void Release(); virtual Seg684_00550760* GetSeg(int,int); V4 V4 V4 virtual char Flag(); };
-struct Foo684_00550760 { V1 V1 virtual void Release(); };
+struct Path684_00550760 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual Seg684_00550760* GetSeg(int,int);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual char Flag(); };
+struct Foo684_00550760 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct Net684_00550760 {
     virtual char QI(unsigned,void*); virtual void AddRef(); virtual void Release();
     V4 V1 virtual char Has(int);
@@ -31,7 +34,10 @@ struct AR684_00550760 {
         }
     }
 };
-struct Sl684_00550760 { V4 V1 virtual void Start(int); virtual void Stop(int); };
+struct Sl684_00550760 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Start(int); virtual void Stop(int); };
 struct G2684_00550760;
 struct Xb0684_00550760 { int F(int); };
 extern float DAT_00b2293c_00550760;
@@ -47,9 +53,9 @@ struct Auto684_00550760 {
     V1 virtual char HasB_00550760();
     V4 V1 V1 virtual void Project_00550760(Vec684_00550760*);
     V1 V1 virtual void Notify();
-    char pad_0xad4[0xac];
+    char unknown_0x04[0xac];
     Xb0684_00550760 xb0;
-    char pad_0xadb1[0x13b];
+    char unknown_0xb1[0x13b];
     Net684_00550760* net;
     AR684_00550760 path;
     int x1f4;
@@ -57,7 +63,16 @@ struct Auto684_00550760 {
     int x1fc;
     void SetPath(Net684_00550760*,int,Seg684_00550760*,char);
 };
-struct G2684_00550760 { V16 V4 V4 V4 V1 V1 virtual void Add(Auto684_00550760*,Net684_00550760*); virtual void Remove(Auto684_00550760*,Net684_00550760*,int); };
+struct G2684_00550760 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual void Add(Auto684_00550760*,Net684_00550760*); virtual void Remove(Auto684_00550760*,Net684_00550760*,int); };
 struct G1684_00550760 { V16 V16 V4 V4 virtual G2684_00550760* Get(); };
 extern G1684_00550760* DAT_00b43cec_00550760;
 #pragma code_seg(".text$00550760")
@@ -229,6 +244,3 @@ void Auto684_00550760::SetPath(Net684_00550760* a1, int a2, Seg684_00550760* s, 
     }
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora

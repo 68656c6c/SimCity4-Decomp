@@ -46,4 +46,3 @@ void FUN_00824f08_00824F08(int *in, int *out)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

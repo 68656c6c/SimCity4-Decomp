@@ -1,4 +1,3 @@
-//@@block 005998E0
 struct FV { float *b, *e, *c; void Erase(float *, float *); void Push(float *); };
 struct VU { unsigned *first, *last; };
 struct Src { char *base; };

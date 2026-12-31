@@ -1,4 +1,3 @@
-//@@block 00535180
 #include "cS3DVector3.h"
 
 extern const float g_one_b09b34_00535180;
@@ -39,4 +38,3 @@ void DHeli_00535180::AI_ControlMaintainPositionXZ(float dt)
     body->out104 = Clamp_00535180(roll * desc->k24 * 0.025f, -desc->maxRoll, desc->maxRoll);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

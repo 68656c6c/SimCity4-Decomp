@@ -1,4 +1,3 @@
-//@@block 00486770
 struct G223E_00486770 {
     virtual void v0();
     virtual void v1();
@@ -99,7 +98,7 @@ struct G223E_00486770 {
     int f1b0;
     char pad_0x1b4[0x1b8 - 0x1b4];
     char f1b8;
-    char pad_0xad4[3];
+    char unknown_0x1b9[3];
     float f1bc, f1c0;
     int HitTest_00483DC0(int a, int b, unsigned c, char **o);
     void Sel_0047B100(char *o);
@@ -119,8 +118,7 @@ bool G223E_00486770::F(int a, int b, unsigned c)
 {
     char *o;
     char *oo;
-    char ** a_19 = &o;
-    int hit = HitTest_00483DC0(a, b, c, a_19);
+    int hit = HitTest_00483DC0(a, b, c, &o);
     if (hit == 0)
     {
         if (f1b0)

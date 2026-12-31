@@ -9,4 +9,3 @@ void __cdecl FUN_00870730(MssObj_00870730 *o, int *p)
 	FUN_00873910_00870730(&o->filt, 3);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

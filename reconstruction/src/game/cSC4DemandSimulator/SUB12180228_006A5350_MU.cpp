@@ -121,8 +121,3 @@ void cSC4DemandSimulator_006A5350_006A5350::CreateDemandFromExemplar(uint32_006A
     }
 }
 #pragma code_seg()
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

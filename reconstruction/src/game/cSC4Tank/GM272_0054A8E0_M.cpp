@@ -2,7 +2,7 @@ struct G272S_0054A8E0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual 
   virtual void GetU16(unsigned short *p); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
   virtual bool Fail(); };
 struct G272X_0054A8E0 {
-  char pad_0xad[0x350]; unsigned char a; unsigned char b;
+  char unknown_0x00[0x350]; unsigned char a; unsigned char b;
   bool ReadBase_0055BCF0(G272S_0054A8E0 *s);
   bool Read(G272S_0054A8E0 *s);
 };

@@ -1,4 +1,3 @@
-//@@block 006E5F50
 #include <vector>
 #include <list>
 #include "cIGZMessageServer2.h"
@@ -11,7 +10,6 @@
 #define V1 virtual void VP(vfn_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
 class cISC4Occupant_006E5F50;
 typedef std::list<cISC4Occupant_006E5F50 *> OccupantList_006E5F50;
@@ -36,12 +34,17 @@ public:
 };
 class cISC4SimulatorList_006E5F50 {                             // returned by city slot 0x29 (+0xa4)
 public:
-    V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual void RemoveSimulator(cIGZSerializable *sim);    // +0x18
 };
 class cISC4AdvisorList_006E5F50 {                               // returned by city slot 0x32 (+0xc8)
 public:
-    V16 V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual void RemoveAdvisor(cIGZMessageTarget2 *target); // +0x50
 };
 class cISC4City_006E5F50 {
@@ -175,4 +178,3 @@ bool cSC4PollutionSimulator_006E5F50::Shutdown()
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

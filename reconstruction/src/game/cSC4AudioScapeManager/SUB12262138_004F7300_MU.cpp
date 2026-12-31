@@ -153,4 +153,3 @@ bool cSC4AudioScapeManager_004F7300::InsertInstance(uint32_t layerId, uint32_t r
 	return InsertInstance(layerId, instanceId, position, radius);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

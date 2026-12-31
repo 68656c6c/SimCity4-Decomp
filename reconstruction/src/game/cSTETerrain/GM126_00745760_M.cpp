@@ -4,7 +4,7 @@ struct G126L_00745760 { int v; int a; G126S_00745760 *b; unsigned short w;
   bool Ok_005D9670();
   void Dtor_005D9C30(); };
 struct G126T_00745760 {
-  char pad_0xad[0x5c];
+  char unknown_0x00[0x5c];
   unsigned count;
   char pad_0x60[0x6c - 0x60];
   char *data;

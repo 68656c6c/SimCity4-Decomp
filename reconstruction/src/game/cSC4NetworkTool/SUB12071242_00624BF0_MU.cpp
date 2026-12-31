@@ -1,4 +1,3 @@
-//@@block 00624BF0
 struct Pt62_00624BF0 { int x; int z; };
 struct Seg62_00624BF0 { unsigned first; unsigned last; int c; };
 struct Pr62_00624BF0 { void Erase(Pt62_00624BF0*); void Add(Pt62_00624BF0*, unsigned, int, float, int); };
@@ -34,4 +33,3 @@ void T62_00624BF0::SetTerrainHilight(int a)
     }
 }
 #pragma code_seg()
-// submitted: x4-a; model claude-opus-5-5

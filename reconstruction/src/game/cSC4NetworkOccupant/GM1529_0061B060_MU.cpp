@@ -1,4 +1,3 @@
-//@@block 0061B060
 #include <vector>
 struct A61B_0061B060 {
     virtual void a0_0061B060(); virtual void a1_0061B060(); virtual void a2(); virtual void a3_0061B060(); virtual void a4_0061B060(); virtual void a5_0061B060(); virtual void a6_0061B060(); virtual void a7_0061B060(); virtual void a8();

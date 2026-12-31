@@ -5,7 +5,7 @@ struct G150I_0082FA50 {
     virtual int Query(int k, int a, int b);
 };
 struct G150T_0082FA50 {
-    char pad_0xad[0x28];
+    char unknown_0x00[0x28];
     G150I_0082FA50* f28;
     void A(int a, int b);
     void B(int a, int b);

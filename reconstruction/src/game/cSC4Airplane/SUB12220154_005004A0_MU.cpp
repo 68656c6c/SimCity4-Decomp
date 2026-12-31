@@ -56,4 +56,3 @@ int cSC4Airplane_005004A0::AI_TurnToVector(const cS3DVector3 &direction, float d
     return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

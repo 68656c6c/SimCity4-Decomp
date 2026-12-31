@@ -9,4 +9,3 @@ cS3DVector2* __cdecl Copy_007CC200_007CC200(cS3DVector2* first, cS3DVector2* las
     return result;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

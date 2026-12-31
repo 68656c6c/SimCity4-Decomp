@@ -1,5 +1,5 @@
 struct cSTETerrain_00747800 {
-    char pad_0xad[0x68];
+    char unknown_0x00[0x68];
     char f68;
     bool A(int);
     bool B(int);

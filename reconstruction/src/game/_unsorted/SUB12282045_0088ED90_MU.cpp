@@ -38,4 +38,3 @@ void Convert888BGRTo888_0088ED90(uint8_t *dst, const uint8_t *src, int dstStride
 }
 #pragma code_seg()
 }
-// submitted: alfrothull; model claude-opus-5-6

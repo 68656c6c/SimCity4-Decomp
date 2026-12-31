@@ -1,12 +1,11 @@
-//@@block 00663570
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 #pragma intrinsic(memcmp)
-void __cdecl FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 struct SStr63 { char* b; char* e; char* c; };
 struct VB63 { void* vp; };
 struct RZ63 : VB63, SStr63 {
     int rc;
-    __forceinline ~RZ63() { if (b) FUN_0090cf63(b); }
+    __forceinline ~RZ63() { if (b) RZSTLFree(b); }
 };
 template<class T> __forceinline const T& Min63(const T& a, const T& b) { return b < a ? b : a; }
 __forceinline int Cmp63(const SStr63* x, const SStr63* y)

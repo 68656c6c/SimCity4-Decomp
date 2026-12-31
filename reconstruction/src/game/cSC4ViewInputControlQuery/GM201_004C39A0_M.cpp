@@ -65,4 +65,3 @@ bool __stdcall IsQueryable_004C39A0(cIOccupant_004C39A0 *occupant)
 	return false;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

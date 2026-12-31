@@ -12,7 +12,7 @@ struct G222O_00446070 {
     virtual void V8(cS3DVector3 *v);
 };
 struct G222_00446070 {
-    char pad_0xad[0x4c];
+    char unknown_0x00[0x4c];
     int n;
     void F(G222O_00446070 *o, int *px, int *pz);
 };

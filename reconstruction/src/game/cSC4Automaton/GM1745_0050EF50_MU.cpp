@@ -1,12 +1,10 @@
-//@@block 0050EF50
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #include <vector>
-struct Rf818_0050EF50 { V1 virtual void AddRef(); };
+struct Rf818_0050EF50 { virtual void vfn_0x00(); virtual void AddRef(); };
 struct N818_0050EF50 { int v; int a; Rf818_0050EF50* b; int idx; unsigned c; char d; char pad_0x15[3]; int f; int e; int p20; int g; };
 typedef std::vector<N818_0050EF50*> VEC_0050EF50;
 #define ELT_0050EF50(n) n

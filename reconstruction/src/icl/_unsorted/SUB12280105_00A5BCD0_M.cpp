@@ -30,4 +30,3 @@ extern "C" void FindLongestAxis(int count, double (*points)[3], double *axis)
     axis[2] = (points[first][2] - points[second][2]) * invLength;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -50,4 +50,3 @@ cSC4TutorialSystem_0043F5A0::cSC4TutorialSystem_0043F5A0()
 {
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

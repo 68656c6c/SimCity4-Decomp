@@ -53,4 +53,3 @@ void C_6C78_006C78D0::F(Occ_6C78_006C78D0* o)
     h.F();
 }
 #pragma code_seg()
-// submitted: m4-a; model claude-opus-5-5

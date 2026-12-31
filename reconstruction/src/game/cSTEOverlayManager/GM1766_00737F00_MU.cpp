@@ -1,17 +1,15 @@
-//@@block 00737F00
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
-struct STE30_00737F00 { char pad_0xad[0x2c]; int id; };
+struct STE30_00737F00 { char unknown_0x00[0x2c]; int id; };
 struct STE24_00737F00 { int a; int ids[8]; };
-struct STEB4_00737F00 { char pad_0xad[0x9c]; float alpha; char pad_0xa0[0xb4 - 0xa0]; };
+struct STEB4_00737F00 { char unknown_0x00[0x9c]; float alpha; char pad_0xa0[0xb4 - 0xa0]; };
 struct cSTEOverlayManager_00737F00 {
-    V16 V1 virtual void SetAlpha(int id, float a);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
+    virtual void SetAlpha(int id, float a);
     char pad_0x4[0x15 - 4]; bool f15; char pad_0x16[0x98 - 0x16]; STEB4_00737F00 *ov; char pad_0x9c[0xac - 0x9c]; STE30_00737F00 *grp; char pad_0xb0[0xc0 - 0xb0]; STE24_00737F00 *sets;
     void RedisplayStaticOverlay_00737F00(int id);
     void SetOverlayAlpha(int id, float alpha);

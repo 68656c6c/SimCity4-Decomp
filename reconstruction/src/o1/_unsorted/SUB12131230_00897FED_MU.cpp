@@ -11,4 +11,3 @@ struct h6Ctx_00897FED {
 #pragma code_seg(".text$00897FED")
 h6Ctx_00897FED::h6Ctx_00897FED() : f0_00897FED(0), f4_00897FED(0), f8_00897FED(0), fc_00897FED(0), f10(0), f14(0), f18_00897FED(0), f1c_00897FED(0) {}
 #pragma code_seg()
-// submitted: noratheexplora

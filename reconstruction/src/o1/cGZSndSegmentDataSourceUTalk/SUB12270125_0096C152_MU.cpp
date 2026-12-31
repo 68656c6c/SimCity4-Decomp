@@ -95,4 +95,3 @@ cStmUTM_0096C152::cStmUTM_0096C152(uint32_t a, uint32_t b, uint32_t c)
 	RZMemSet_0096C152(table, 0, sizeof(table));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

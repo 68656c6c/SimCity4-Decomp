@@ -99,4 +99,3 @@ void cSC4CrimeSimulator_0069FCF0::LoadCrimeTypeFromExemplar(const cGZPersistReso
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

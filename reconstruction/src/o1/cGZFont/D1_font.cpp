@@ -103,7 +103,7 @@ public:
 	int codepage;            // +0x7c
 	uint32_t offset;         // +0x80
 	char pad_0x84[0xec - 0x84];
-	struct T2KHolder { char pad_0xad[8]; void *obj; } *t2k;   // +0xEC
+	struct T2KHolder { char unknown_0x00[8]; void *obj; } *t2k;   // +0xEC
 	char pad_0xf0[0xfc - 0xf0];
 	uint32_t fc;             // +0xFC
 	LList list;              // +0x100

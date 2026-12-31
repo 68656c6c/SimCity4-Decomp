@@ -1,4 +1,3 @@
-//@@block 0045DDB0
 struct __declspec(novtable) G1281I_DDB0 { virtual void i0() = 0; };
 struct G1281R_DDB0 { virtual void r0(); G1281R_DDB0() {} };
 struct G1281D_DDB0 : G1281I_DDB0, G1281R_DDB0 {

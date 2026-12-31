@@ -1,4 +1,3 @@
-//@@block 007B6E80
 extern "C" unsigned strlen(const char *);
 extern "C" int memcmp(const void *, const void *, unsigned);
 template <class T> inline const T &min7B6_007B6E80(const T &a, const T &b) { return b < a ? b : a; }

@@ -15,4 +15,3 @@ struct Val_0066ECF0 {
 };
 template Val_0066ECF0 &std::map<Key_0066ECF0, Val_0066ECF0>::operator[](const Key_0066ECF0 &);
 // @place 0066ECF0 ??A?$map@UKey_0066ECF0@@UVal_0066ECF0@@U?$less@UKey_0066ECF0@@@_STL@@V?$allocator@U?$pair@$$CBUKey_0066ECF0@@UVal_0066ECF0@@@_STL@@@4@@_STL@@QAEAAUVal_0066ECF0@@ABUKey_0066ECF0@@@Z
-// submitted: ploppable-llama; model claude-opus-5-5

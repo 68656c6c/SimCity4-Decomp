@@ -59,5 +59,3 @@ extern "C" void __cdecl FUN_00850AA0_00850AA0(unsigned *spans, int count, cGZBuf
     SC4_EMMS();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// fixes-bug: previous best samples a scaled (16.16) source; the original steps a plain 32-bit source pointer

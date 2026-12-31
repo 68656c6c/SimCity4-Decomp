@@ -10,12 +10,12 @@ struct G180_Msg_00575500 {
 	virtual G180_Ob_00575500 *Obj();
 };
 struct G180_Pri_00575500 {
-	char pad_0xad[0xa7c + 0xc];
+	char unknown_0x00[0xa7c + 0xc];
 	void A(G180_Ob_00575500 *o);   // 0x00574520
 	void B(G180_Ob_00575500 *o);   // 0x00575170
 };
 struct G180_Sec_00575500 {
-	char pad_0xad[0xa7c];
+	char unknown_0x00[0xa7c];
 	char flag;
 	bool Base(G180_Msg_00575500 *m);   // 0x00506970
 	int DoMessage(G180_Msg_00575500 *m);

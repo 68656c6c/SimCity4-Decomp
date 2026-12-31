@@ -1,12 +1,14 @@
-#define V1(a) virtual void a();
-#define V4(a) V1(a##0) V1(a##1) V1(a##2) V1(a##3)
-struct R_0078D0C0 { V4(a) V4(b) V1(c) V1(d) virtual bool M(void *s, int z); };
+struct R_0078D0C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void c(); virtual void vfn_0x24();
+    virtual bool M(void *s, int z); };
 struct X_0078D0C0 { R_0078D0C0 *G_00823710(); };
 struct V3_0078D0C0 { char *a, *b, *c; void Range_00407fa0(const char *f, const char *l, void *al); };
 struct Str_0078D0C0 { unsigned vp; V3_0078D0C0 v; int rc; };
 extern char DAT_00ab55b4[];
 extern char DAT_00ab55b7[];
-void __cdecl FUN_0090cf63(void *p);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$0078D0C0")
 bool __stdcall TestURL_0078D0C0(X_0078D0C0 *x)
 {
@@ -18,7 +20,7 @@ bool __stdcall TestURL_0078D0C0(X_0078D0C0 *x)
     R_0078D0C0 *o = x->G_00823710();
     bool r = o->M(&s, 0);
     s.vp = 0xa80810;
-    if (s.v.a) FUN_0090cf63(s.v.a);
+    if (s.v.a) RZSTLFree(s.v.a);
     return r;
 }
 #pragma code_seg()

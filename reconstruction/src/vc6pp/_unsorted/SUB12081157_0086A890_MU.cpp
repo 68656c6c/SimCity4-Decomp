@@ -17,4 +17,3 @@ int G149Create_0086A890_0086A890(char a, short b, int c, int d, int e, int f)
     return r;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

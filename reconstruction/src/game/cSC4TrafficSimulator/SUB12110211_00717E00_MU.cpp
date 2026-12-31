@@ -26,4 +26,3 @@ void Q_00717E00_00717E00::FUN_00717d30(float *p)
     TAIL
 }
 #pragma code_seg()
-// submitted: c3-a; model opus

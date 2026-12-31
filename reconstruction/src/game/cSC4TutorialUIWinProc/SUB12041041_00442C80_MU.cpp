@@ -1,5 +1,4 @@
 #include "gzcom.h"
-//@@block 00442C80
 typedef unsigned int uint;
 template <class T> struct AutoRef442_00442C80 {
     T* p;
@@ -136,4 +135,3 @@ void Tutorial442_00442C80::Shutdown()
     if (app) app->Release();
 }
 #pragma code_seg()
-// submitted: wave28-c; model claude-opus-5-5

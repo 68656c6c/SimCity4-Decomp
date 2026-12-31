@@ -1,9 +1,5 @@
 #include "gzcom.h"
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> { virtual void f(Idx<0>) = 0; };
-
 struct cTarget_007C22D0
 {
     void FUN_007ce080(); // 0x7ce080

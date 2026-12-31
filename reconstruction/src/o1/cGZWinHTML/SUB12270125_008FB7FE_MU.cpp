@@ -367,8 +367,3 @@ bool cGZWinHTML_008FB7FE::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 	return true;
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora; model Claude Opus 5.5
-// improves: 008FB7FE
-// submitted: noratheexplora; model Claude Opus 5.6

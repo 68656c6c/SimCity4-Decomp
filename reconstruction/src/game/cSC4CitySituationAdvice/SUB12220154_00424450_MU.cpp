@@ -104,4 +104,3 @@ cSC4AdviceString_00424450 &cSC4CitySituationAdvice_00424450::GetProgressText(uns
 	return text;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

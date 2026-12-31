@@ -1,4 +1,3 @@
-//@@block 005A1E80
 #include <vector>
 #define ARG1E (*(std::vector<Tok>*)a)[(*(std::vector<int>*)&DAT_00b22d2c)[0]]
 struct IntVec { int* b; };
@@ -16,7 +15,7 @@ float ParseFloat_0067BBA0(Tok* t);
 Vec2* FUN_0067bf90(Vec2* out, Tok* t);
 int FUN_0067a660(IntVec* g, Args* a, int n);
 int FUN_009f0543(int c);
-void FUN_0090cf63(void* p);
+void RZSTLFree(void *block);
 void FUN_0067a250(char* err, const char* fmt, char* s);
 __declspec(noreturn) void __stdcall FUN_009ef84f(char* err, void* ti);
 __forceinline int FindArgs(Args* a, bool req) { return FUN_0067a660(&DAT_00b22d2c, a, req ? 1 : 0); }
@@ -60,7 +59,7 @@ void Cmd::FUN_005a1e80(Args* a, Decal* d)
         TexMap* m = &d->map;
         if (m->FUN_005a12e0(&s) != m->head) {
             d->tex = *m->FUN_0059f980(&s);
-            if (s.b != 0) FUN_0090cf63(s.b);
+            if (s.b != 0) RZSTLFree(s.b);
             return;
         }
     }

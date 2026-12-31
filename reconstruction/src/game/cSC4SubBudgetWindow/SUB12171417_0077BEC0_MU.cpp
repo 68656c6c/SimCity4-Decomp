@@ -115,4 +115,3 @@ void cSC4SubBudgetWindow_0077BEC0::SetEmptyWindow(cIGZWin* w, int a2, int a3)
 	}
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

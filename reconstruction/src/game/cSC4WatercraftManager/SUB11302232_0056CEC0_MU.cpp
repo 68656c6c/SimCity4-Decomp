@@ -1,4 +1,3 @@
-//@@block 0056CEC0
 struct WcObj_0056CEC0 { virtual void v0_0056CEC0(); virtual void AddRef(); virtual void Release(); };
 struct WcRef_0056CEC0 {
     WcObj_0056CEC0* p;
@@ -20,7 +19,7 @@ struct WcBuckets_0056CEC0 {
     WcNode_0056CEC0 *const &operator[](unsigned i) const { return *(begin() + i); }
 };
 struct WcMgr_0056CEC0 {
-    char pad_0xad[0xa90];
+    char unknown_0x00[0xa90];
     WcBuckets_0056CEC0 bk;
     __forceinline WcNode_0056CEC0 *Find(WcObj_0056CEC0 *k) const {
         WcNode_0056CEC0 *f;
@@ -38,4 +37,3 @@ bool WcMgr_0056CEC0::Assign(WcObj_0056CEC0* k, WcObj_0056CEC0* v)
     return true;
 }
 #pragma code_seg()
-// submitted: wave6-c; model claude-opus-5-5

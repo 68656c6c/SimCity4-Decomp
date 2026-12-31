@@ -1,16 +1,17 @@
-//@@block 00626D30
 #include <vector>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct P8_00626D30 { int a, b; };
 struct V8_00626D30 { P8_00626D30 *b, *e, *c; };
 struct VUL_00626D30 { unsigned *b, *e, *c; };
 struct IR_00626D30 { virtual void a0_00626D30(); virtual void AddRef(); virtual void Release(); };
-struct IMsg_00626D30 { V4 V1 V1 virtual void Unreg(void *, unsigned); };
+struct IMsg_00626D30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Unreg(void *, unsigned); };
 struct IVw_00626D30 { V16 V16 V1 virtual void Rem(void *); };
 struct Prev_00626D30 : IR_00626D30 { void Shutdown(); };
 extern IMsg_00626D30 *DAT_00b43ccc_00626D30;
@@ -38,7 +39,11 @@ __forceinline void EraseAll8_00626D30(V8_00626D30 *v) {
     v->e = d;
 }
 struct Tool_00626D30 {
-    V16 virtual void s16_00626D30(); virtual void s17_00626D30();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void s16_00626D30(); virtual void s17_00626D30();
     char p4[0x14];
     char b18; char pad_0x19[0x44 - 0x19];
     IR_00626D30 *p44; IR_00626D30 *p48; IR_00626D30 *p4c; char pad_0x50[0x60 - 0x50];
@@ -60,8 +65,7 @@ char Tool_00626D30::Shutdown()
         v1f4.clear();
         s17_00626D30();
         EraseAll8_00626D30(&v118);
-        V8_00626D30 * a_5 = &v60;
-        EraseAll8_00626D30(a_5);
+        EraseAll8_00626D30(&v60);
         s16_00626D30();
         if (p4c)
         {

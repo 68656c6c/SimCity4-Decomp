@@ -1,10 +1,9 @@
 struct G74R_Ref_00472C70 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
-void __cdecl G74R_Free_0090CF63(void* p);
-void __cdecl G74R_Dtor_005E5620(void* p);
+void RZSTLFree(void *block);
 struct G74R_Flora_00472C70 {
-	char pad_0xad[0x154];
+	char unknown_0x00[0x154];
 	void* buf;
-	char pad_0xad2[0x168 - 0x154 - 4];
+	char unknown_0x158[0x168 - 0x154 - 4];
 	G74R_Ref_00472C70* ref; int pad3;
 	int refs;
 	int Release();
@@ -19,8 +18,8 @@ int G74R_Flora_00472C70::Release()
 		r->Release();
 	}
 	if (ref) ref->Release();
-	if (buf) G74R_Free_0090CF63(buf);
-	G74R_Dtor_005E5620(this);
+	if (buf) RZSTLFree(buf);
+	operator delete(this);
 	return 0;
 }
 #pragma code_seg()

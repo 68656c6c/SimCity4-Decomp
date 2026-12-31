@@ -2,14 +2,12 @@
 #include "cISC4City.h"
 #include "cISC4Occupant.h"
 
-//@@block 0057D4C0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 class cISC4TrafficNetwork {
 public:
-    V4 V4 V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
     virtual cISC4Occupant **SafeGetTileInfoAtCell(int x, int z);        // +0x38
 };
 extern cISC4City *gCity_0057D4C0;
@@ -130,4 +128,3 @@ cISC4Occupant *cSC4DisasterInstanceRiot_0057D4C0::FindNearestRoadTile(int *px, i
 	return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

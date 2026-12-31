@@ -1,13 +1,18 @@
-//@@block 004D8D10
-#define D2(n) virtual void n##a(); virtual void n##b();
-#define D4(n) D2(n##0) D2(n##1)
-#define D16(n) D4(n##0) D4(n##1) D4(n##2) D4(n##3)
 struct G183_S_004D8D10 {
     virtual void v0();
     virtual bool Chk(int a, int b);
 };
 struct G183_R_004D8D10 {
-    D16(a) D16(b) D4(c) D2(d)
+    virtual void a00a(); virtual void a00b(); virtual void a01a(); virtual void a01b();
+    virtual void a10a(); virtual void a10b(); virtual void a11a(); virtual void a11b();
+    virtual void a20a(); virtual void a20b(); virtual void a21a(); virtual void a21b();
+    virtual void a30a(); virtual void a30b(); virtual void a31a(); virtual void a31b();
+    virtual void b00a(); virtual void b00b(); virtual void b01a(); virtual void b01b();
+    virtual void b10a(); virtual void b10b(); virtual void b11a(); virtual void b11b();
+    virtual void b20a(); virtual void b20b(); virtual void b21a(); virtual void b21b();
+    virtual void b30a(); virtual void b30b(); virtual void b31a(); virtual void b31b();
+    virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
+    virtual void vfn_0x90(); virtual void vfn_0x94();
     virtual G183_S_004D8D10 *S();
 };
 struct G183_Q_004D8D10 {
@@ -17,7 +22,14 @@ struct G183_Q_004D8D10 {
 struct G183_P_004D8D10 {
     virtual void v0(); virtual void v1(); virtual void v2();
     virtual G183_Q_004D8D10 *Q();
-    D16(a) D16(b)
+    virtual void a00a(); virtual void a00b(); virtual void a01a(); virtual void a01b();
+    virtual void a10a(); virtual void a10b(); virtual void a11a(); virtual void a11b();
+    virtual void a20a(); virtual void a20b(); virtual void a21a(); virtual void a21b();
+    virtual void a30a(); virtual void a30b(); virtual void a31a(); virtual void a31b();
+    virtual void b00a(); virtual void b00b(); virtual void b01a(); virtual void b01b();
+    virtual void b10a(); virtual void b10b(); virtual void b11a(); virtual void b11b();
+    virtual void b20a(); virtual void b20b(); virtual void b21a(); virtual void b21b();
+    virtual void b30a(); virtual void b30b(); virtual void b31a(); virtual void b31b();
     virtual bool Do(int a, int b, float *c, int d);
 };
 struct G183_T_004D8D10 {
@@ -27,7 +39,7 @@ struct G183_T_004D8D10 {
 extern G183_T_004D8D10 *DAT_00b43dd8;
 void __cdecl FUN_007f6ab0(float *a, float *b, float *c);
 struct G183_C_004D8D10 {
-    char pad_0xad0[0x1c];
+    char unknown_0x00[0x1c];
     G183_P_004D8D10 *p;
     char pad_0x20[0x64 - 0x20];
     bool flag;

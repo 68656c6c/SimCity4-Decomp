@@ -1,4 +1,3 @@
-//@@block 004D3880
 void __cdecl RZSTLFree_004D3880(void *);
 extern void *VT_a80810_004D3880[];
 struct SLStr_4D3_004D3880 {
@@ -46,8 +45,7 @@ bool SetOrGetResidentialBuildingCommute_004D3880(int win, unsigned int id, bool 
     }
     SLStr_4D3_004D3880 str;
     Bld_4D3_004D3880 *b = g_bmgr_B43D08_004D3880->GetBuilding(occ);
-    Bld_4D3_004D3880 * c_25 = b;
-    if (!c_25 || c_25->GetPurpose() != 4 || c_25->GetWealth() != 4)
+    if (!b || b->GetPurpose() != 4 || b->GetWealth() != 4)
     {
         GetSubjectiveOccupantRatingString_004D3880(occ, RatingFn_4C4A30_004D3880, &g_rating_A9096C_004D3880, &str);
     }

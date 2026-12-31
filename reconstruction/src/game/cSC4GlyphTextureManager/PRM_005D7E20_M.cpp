@@ -1,8 +1,7 @@
-//@@block 005D7E20
 struct Tex_5D7E { void Release(); };
 struct Obj_5D7E { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct N_5D7E { N_5D7E* next; N_5D7E* prev; Tex_5D7E* tex; Obj_5D7E* obj; int size; char flag; };
-void FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 struct C_5D7E { char pad_u1[0x34]; N_5D7E* head; int lim; int cur; unsigned last; int count; char OnTick(unsigned t); };
 #pragma code_seg(".text$005D7E20")
 char C_5D7E::OnTick(unsigned t)
@@ -36,7 +35,7 @@ char C_5D7E::OnTick(unsigned t)
                     N_5D7E* pv = n->prev;
                     pv->next = nx;
                     nx->prev = pv;
-                    FUN_0090cf63(n);
+                    RZSTLFree(n);
                     n = nx;
                     count--;
                 }

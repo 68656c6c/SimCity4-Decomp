@@ -3,22 +3,21 @@
 #include <vector>
 #include "cRZString.h"
 typedef unsigned int uint32_t;
-//@@block 0051CBF0
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 extern "C" unsigned long __cdecl strtoul(const char*, char**, int);
 void __cdecl operator delete(void*);
-struct A1Tgt_0051CBF0 { char pad_0xad[0x60]; std::vector<unsigned long> ids; };
-struct A1Lua_0051CBF0 { V4 V4 V1 V1 V1 virtual void Pop(int); };
+struct A1Tgt_0051CBF0 { char unknown_0x00[0x60]; std::vector<unsigned long> ids; };
+struct A1Lua_0051CBF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Pop(int); };
 bool __cdecl A1GetField_0051CBF0(A1Lua_0051CBF0*, const char*, int);
 bool __cdecl A1ReadTable_0051CBF0(A1Lua_0051CBF0*, std::vector<cRZString>*, int);
-struct A1Sys_0051CBF0 { char pad_0xad[0x18]; A1Lua_0051CBF0* L; bool ImportSFXList(int key, A1Tgt_0051CBF0* t); };
+struct A1Sys_0051CBF0 { char unknown_0x00[0x18]; A1Lua_0051CBF0* L; bool ImportSFXList(int key, A1Tgt_0051CBF0* t); };
 #pragma code_seg(".text$0051CBF0")
 bool A1Sys_0051CBF0::ImportSFXList(int key, A1Tgt_0051CBF0* t)
 {

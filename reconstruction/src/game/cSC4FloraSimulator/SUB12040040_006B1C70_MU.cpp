@@ -1,4 +1,3 @@
-//@@block 006B1C70
 #include <map>
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
@@ -11,11 +10,30 @@ struct FlInfo_006B1C70 { char pad_u1[0xc]; bool bc; char pad_0xd[0x2c - 0xd]; fl
 typedef std::map<unsigned int, int> FlMap_006B1C70;
 extern FlMap_006B1C70 g_floraInfo_b49050_006B1C70;
 extern float g_b49040_006B1C70;
-struct FlOcc_006B1C70 { V1 V1 virtual void Release(); V4 V1 V1 V1 virtual void GetBounds(cS3DVector3 *mn, cS3DVector3 *mx); };
+struct FlOcc_006B1C70 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void GetBounds(cS3DVector3 *mn, cS3DVector3 *mx); };
 struct FlLNode_006B1C70 { FlLNode_006B1C70 *next, *prev; FlOcc_006B1C70 *occ; };
 struct FlList_006B1C70 { FlLNode_006B1C70 *head; FlList_006B1C70(); ~FlList_006B1C70(); };
-struct FlTerrain_006B1C70 { V16 V1 V1 virtual float Height(float x, float z, bool *water); };
-struct FlWater_006B1C70 { V16 V4 V4 V1 V1 virtual void Color(float x, float z, cS3DVector3 *out); V1 V1 virtual float Level(); };
+struct FlTerrain_006B1C70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual float Height(float x, float z, bool *water); };
+struct FlWater_006B1C70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void Color(float x, float z, cS3DVector3 *out);
+    virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual float Level(); };
 struct FlOccMgr_006B1C70 { V16 V16 V4 virtual void Query(FlList_006B1C70 *l, cS3DVector3 *mn, cS3DVector3 *mx, int t, int f); };
 struct FlG_006B1C70 { V64 V16 V4 V4 V1 virtual float SizeX(); virtual float SizeZ(); };
 extern FlG_006B1C70 *g_city_b43cec_006B1C70;
@@ -101,4 +119,3 @@ bool cSC4FloraSimulator_006B1C70::LocationIsOKForNewFlora(unsigned type, float x
     return ok;
 }
 #pragma code_seg()
-// submitted: wave22-c; model claude-opus-5-5

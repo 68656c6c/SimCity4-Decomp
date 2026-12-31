@@ -1,4 +1,3 @@
-//@@block 00431900
 #include "cS3DVector2.h"
 
 struct G995d_Rect_00431900 { int x0, y0, x1, y1; };
@@ -29,4 +28,3 @@ int G995d_Disp_00431900::distance_between_locations(unsigned long a, unsigned lo
     return (int)G995d_min_00431900(G995d_min_00431900(d0, d1), G995d_min_00431900(d2, d3));
 }
 #pragma code_seg()
-// submitted: wave27-c; model claude-opus-5-5

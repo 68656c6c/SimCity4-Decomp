@@ -7,8 +7,8 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 typedef unsigned int uint;
-extern "C" void* FUN_0090cf54_0080C3A0(size_t);
-extern "C" void FUN_0090cf63_0080C3A0(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 template <class T> class GZAlloc_0080C3A0
 {
 public:
@@ -21,8 +21,8 @@ public:
 	template <class U> GZAlloc_0080C3A0(const GZAlloc_0080C3A0<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	T *allocate(size_type n, const void * = 0) { return (T *)FUN_0090cf54_0080C3A0(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { if (p) FUN_0090cf63_0080C3A0(p); }
+	T *allocate(size_type n, const void * = 0) { return (T *)RZSTLAlloc(n * sizeof(T)); }
+	void deallocate(T *p, size_type) { if (p) RZSTLFree(p); }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
 	void destroy(T *p) { p->~T(); }
@@ -41,13 +41,34 @@ typedef std::list<LotRef_0080C3A0, GZAlloc_0080C3A0<LotRef_0080C3A0> > LotList_0
 struct Node_0080C3A0 { Node_0080C3A0* next; Node_0080C3A0* prev; ILot_0080C3A0* val; };
 struct LotIter_0080C3A0 { Node_0080C3A0* cur; Node_0080C3A0** end; void Release();
     bool Next(ILot_0080C3A0*& o) { if (end && cur != *end) { Node_0080C3A0* c = cur; cur = c->next; o = c->val; return true; } return false; } };
-struct ILots_0080C3A0 { V4 V4 V4 V1 V1 V1 virtual LotIter_0080C3A0* iter(); };
-struct IBull_0080C3A0 { V4 V1 V1 V1 virtual void s7(int, LotList_0080C3A0*, int, int, int, int, int, int); };
-struct Str_0080C3A0 { virtual ~Str_0080C3A0() { if (p) FUN_0090cf63_0080C3A0(p); } char* p; int a, b, c; };
+struct ILots_0080C3A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual LotIter_0080C3A0* iter(); };
+struct IBull_0080C3A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void s7(int, LotList_0080C3A0*, int, int, int, int, int, int); };
+struct Str_0080C3A0 { virtual ~Str_0080C3A0() { if (p) RZSTLFree(p); } char* p; int a, b, c; };
 struct Status_0080C3A0 { char flag; short w; Str_0080C3A0 s; Status_0080C3A0(const Status_0080C3A0&); };
-struct ICivic_0080C3A0 { V4 V1 V1 virtual const Status_0080C3A0* s6(uint); virtual void s7(uint, Status_0080C3A0*); };
-struct IUIThing_0080C3A0 { V4 V1 virtual uint type(); };
-struct IUI_0080C3A0 { V16 V4 V4 virtual IUIThing_0080C3A0* cur(); V1 virtual void s26(int); };
+struct ICivic_0080C3A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual const Status_0080C3A0* s6(uint); virtual void s7(uint, Status_0080C3A0*); };
+struct IUIThing_0080C3A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual uint type(); };
+struct IUI_0080C3A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual IUIThing_0080C3A0* cur(); virtual void vfn_0x64(); virtual void s26(int); };
 extern "C" ILots_0080C3A0* DAT_00b43d08_0080C3A0;
 extern "C" IBull_0080C3A0* DAT_00b43d00_0080C3A0;
 extern "C" ICivic_0080C3A0* DAT_00b43db4_0080C3A0;
@@ -56,7 +77,6 @@ struct cOrdGamble_0080C3A0 {
     char FUN_0080ca50_0080C3A0(char);
     char SetOn(char b);
 };
-//@@block 0080C3A0
 #pragma code_seg(".text$0080C3A0")
 char cOrdGamble_0080C3A0::SetOn(char b)
 {
@@ -92,5 +112,3 @@ char cOrdGamble_0080C3A0::SetOn(char b)
     return r;
 }
 #pragma code_seg()
-// submitted: wave29-a; model claude-opus-5-5
-// fixes-bug: best draft passes a second, never-constructed Status_0080C3A0 object to ICivic_0080C3A0 slot 7 and constructs the copy separately; original copy-constructs one Status_0080C3A0 from the returned pointer, sets flag=1, passes it, destroys it

@@ -3,9 +3,9 @@ struct G179_M_00641310_00641310 {
     short F0030(int* out, unsigned* key);
     int* F0D40(unsigned* key);
 };
-struct G179_O_00641310_00641310 { char pad_0xad[4]; unsigned lo; unsigned hi; char pad_0xc[0x16c - 0xc]; G179_M_00641310_00641310 map; };
+struct G179_O_00641310_00641310 { char unknown_0x00[4]; unsigned lo; unsigned hi; char pad_0xc[0x16c - 0xc]; G179_M_00641310_00641310 map; };
 struct G179_C_00641310_00641310 {
-    char pad_0xad[0x20]; unsigned key;
+    char unknown_0x00[0x20]; unsigned key;
     int FDDF0_00641310();
     bool FEA50_00641310(G179_O_00641310_00641310* o, int* v);
     bool Run(G179_O_00641310_00641310* o);
@@ -31,15 +31,13 @@ bool G179_C_00641310_00641310::Run(G179_O_00641310_00641310* o)
         G179_M_00641310_00641310* m = &o->map;
         int it;
         unsigned kk = k;
-        unsigned* a_77 = &kk;
-        G179_M_00641310_00641310* c_78 = m;
-        c_78->F0030(&it, a_77);
-        if (it != c_78->end_)
+        m->F0030(&it, &kk);
+        if (it != m->end_)
         {
             return false;
         }
         kk = k;
-        r_36 = FEA50_00641310(o, c_78->F0D40(&kk)) != 0;
+        r_36 = FEA50_00641310(o, m->F0D40(&kk)) != 0;
         return r_36;
     }
     return false;

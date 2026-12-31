@@ -1,12 +1,16 @@
-//@@block 00645370
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Hl745_00645370 { V1 V1 virtual void f2(); virtual int f3(); };
-struct Lay745_00645370 { V16 virtual void f16(int); };
+struct Hl745_00645370 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void f2(); virtual int f3(); };
+struct Lay745_00645370 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void f16(int); };
 struct Occ745_00645370 {
     V1 V1 V1 virtual Lay745_00645370 *f3();
     V16 V16 V4 V1 virtual void f41(unsigned);
@@ -20,10 +24,24 @@ struct Net745_00645370 {
     V4 V1 V1 virtual char f41(int *);
     V4 V1 V1 V1 virtual void f49();
 };
-struct Snd745_00645370 { V4 V4 V1 V1 V1 virtual void f11(int, int, int, int, int); };
-struct Bud745_00645370 { V4 V4 virtual char f8(__int64); };
-struct Sim745_00645370 { V4 V1 virtual char f5(int, int, int, int); };
-struct Tv745_00645370 { V4 V4 V1 V1 virtual void f10(bool); };
+struct Snd745_00645370 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void f11(int, int, int, int, int); };
+struct Bud745_00645370 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual char f8(__int64); };
+struct Sim745_00645370 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char f5(int, int, int, int); };
+struct Tv745_00645370 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void f10(bool); };
 struct City745_00645370 { V64 V16 V16 V4 V4 V1 V1 V1 virtual void f107(); };
 extern Bud745_00645370 *DAT_00b43d64_00645370;
 extern Sim745_00645370 *DAT_00b43d8c_00645370;
@@ -31,8 +49,8 @@ extern City745_00645370 *DAT_00b43cec_00645370;
 extern int DAT_00aa9048_00645370[];
 Tv745_00645370 *FUN_00602160_00645370();
 struct Tool745_00645370 {
-    char pad_0xad[0x14]; Net745_00645370 *f14; Snd745_00645370 *f18; Occ745_00645370 *f1c; char pad_0xad20[5]; char f25; char pad_0xad26[3]; bool f29; char pad2a; bool f2b;
-    char pad_0x2c[0x44 - 0x2c]; char f44[0x20]; int f64; char pad_0xad68[8]; int f70; char pad_0xad74[0xc]; int f80; char pad_0x84[0x130 - 0x84]; Hl745_00645370 *f130;
+    char unknown_0x00[0x14]; Net745_00645370 *f14; Snd745_00645370 *f18; Occ745_00645370 *f1c; char unknown_0x20[5]; char f25; char unknown_0x26[3]; bool f29; char pad2a; bool f2b;
+    char pad_0x2c[0x44 - 0x2c]; char f44[0x20]; int f64; char unknown_0x68[8]; int f70; char unknown_0x74[0xc]; int f80; char pad_0x84[0x130 - 0x84]; Hl745_00645370 *f130;
     void F();
 };
 #pragma code_seg(".text$00645370")
@@ -101,4 +119,3 @@ void Tool745_00645370::F()
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

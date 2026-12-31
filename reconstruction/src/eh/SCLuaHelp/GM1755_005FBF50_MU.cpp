@@ -1,5 +1,5 @@
 // flags: eh
-void __cdecl FUN_0090cf63_005FBF50(void *p);
+void RZSTLFree(void *block);
 extern "C" unsigned strlen(const char *);
 #pragma intrinsic(strlen)
 struct A5f_005FBF50 { char c; };
@@ -29,7 +29,7 @@ int __cdecl FUN_005fbf50_005FBF50(int a1, int a2, const char *s)
     str.vt = (void *)0xa80810;
     if (!(!str.y.a))
     {
-        FUN_0090cf63_005FBF50(str.y.a);
+        RZSTLFree(str.y.a);
     }
     long r = q.GetI()->Get();
     Ob5f_005FBF50 o((const char *)a2, FUN_005f8bb0_005FBF50(r));

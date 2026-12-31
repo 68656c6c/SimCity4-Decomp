@@ -42,4 +42,3 @@ void cSC4PropOccupantVisualEffect_005ED9D0::SetAllFlags(uint32_t flags)
 	cSC4Occupant_005ED9D0::SetAllFlags(flags);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

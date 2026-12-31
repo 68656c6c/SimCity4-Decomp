@@ -229,4 +229,3 @@ HintCtx_008A6CF5 *NewHintCtx_008A6CF5(Memory *mem, InputStream_008A6CF5 *in, Fon
 	return hc;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

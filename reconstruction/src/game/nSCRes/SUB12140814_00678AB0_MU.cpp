@@ -23,4 +23,3 @@ void O678_00678AB0::F(unsigned x)
     q.M(r.a, r.b);
 }
 #pragma code_seg()
-// submitted: noratheexplora

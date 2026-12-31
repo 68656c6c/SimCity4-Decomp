@@ -1,4 +1,3 @@
-//@@block 00489A60
 struct G91K_00489A60_00489A60;
 struct G91L_00489A60_00489A60 { virtual void v0_00489A60(); virtual void AddRef(); virtual void Release(); };
 struct G91_00489A60_00489A60 {
@@ -15,9 +14,8 @@ bool G91_00489A60_00489A60::AddLotConfiguration(G91K_00489A60_00489A60 *k)
     G91L_00489A60_00489A60 *l;
     if (Read(k, &l))
     {
-        G91L_00489A60_00489A60 * c_118 = c;
-        r = Insert(c_118, 1);
-        c_118->Release();
+        r = Insert(c, 1);
+        c->Release();
         c = l;
     }
     return r;

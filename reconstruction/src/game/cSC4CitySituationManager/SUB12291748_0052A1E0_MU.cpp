@@ -5,9 +5,6 @@
 #include "cISC4Automaton.h"
 #include "cISC4CitySituationAdvice.h"
 
-#define SLOT(n) virtual void vfn_##n();
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-
 struct cPointerHash_0052A1E0
 {
 	size_t operator()(cISC4Automaton *automaton) const { return reinterpret_cast<size_t>(automaton); }
@@ -19,7 +16,13 @@ extern cISC4AutomataManager *gVehicleManager_0052A1E0;   // 0x00B43D44
 class cSC4CitySituationManager_0052A1E0
 {
 public:
-	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT(0x60) SLOT(0x64) SLOT(0x68) SLOT(0x6c)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	char pad_0x004[0xa04];
 	cAutomatonSet_0052A1E0 trackedAutomata;                      // +0xa08
 	bool GetInstancesOfGroup(const std::vector<unsigned> &groups, cAutomatonSet_0052A1E0 &automata);   // 0x00525640
@@ -57,4 +60,3 @@ cRZAutoRefCount<cISC4Automaton> cSC4CitySituationManager_0052A1E0::PickAutomaton
 	return result;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

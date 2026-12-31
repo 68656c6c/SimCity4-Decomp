@@ -49,15 +49,17 @@ class cSC4WinCalloutBox_007EAEB0
 public:
 	void *operator new(size_t size) { return AllocateItem_007EAEB0(size); }
 	cSC4WinCalloutBox_007EAEB0();                     // 0x00799DD0
-	SLOT_007EAEB0(0x00)
+	virtual void vfn_0x00();
 	virtual uint32_t AddRef();               // +0x04
 	virtual uint32_t Release();              // +0x08
 	virtual cIGZWin *AsIGZWin();             // +0x0c
 	virtual void vfn_0x10(int);              // +0x10
-	SLOT_007EAEB0(0x14) SLOT_007EAEB0(0x18) SLOT_007EAEB0(0x1c) SLOT_007EAEB0(0x20) SLOT_007EAEB0(0x24)
+	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+	virtual void vfn_0x24();
 	virtual void vfn_0x28(uint32_t id);      // +0x28
 	virtual void vfn_0x2c(uint32_t id);      // +0x2c
-	SLOT4_007EAEB0(0x3) SLOT_007EAEB0(0x40) SLOT_007EAEB0(0x44) SLOT_007EAEB0(0x48)
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void vfn_0x4c(int);              // +0x4c
 	char pad_0x04[0x1b4 - 4];
 };
@@ -66,7 +68,7 @@ class cSC4WinCatalogView_007EAEB0
 public:
 	void *operator new(size_t size) { return AllocateItem_007EAEB0(size); }
 	cSC4WinCatalogView_007EAEB0();                    // 0x0079AFF0
-	SLOT_007EAEB0(0x00)
+	virtual void vfn_0x00();
 	virtual uint32_t AddRef();               // +0x04
 	virtual uint32_t Release();              // +0x08
 	virtual cIGZWin *AsIGZWin();             // +0x0c
@@ -79,7 +81,8 @@ public:
 class cISC4ItemInfo_007EAEB0
 {
 public:
-	SLOT4_007EAEB0(0x0) SLOT_007EAEB0(0x10) SLOT_007EAEB0(0x14) SLOT_007EAEB0(0x18)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual uint32_t GetType();              // +0x1c
 	virtual uint32_t GetInstance();          // +0x20
 	virtual bool IsEnabled();                // +0x24
@@ -87,35 +90,42 @@ public:
 class cISC4Menu_007EAEB0
 {
 public:
-	SLOT_007EAEB0(0x00) SLOT_007EAEB0(0x04) SLOT_007EAEB0(0x08)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cIGZWin *AsIGZWin();             // +0x0c
-	SLOT4_007EAEB0(0x1)
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual cISC4ItemInfo_007EAEB0 *GetSelectedItem();   // +0x20
-	SLOT_007EAEB0(0x24)
+	virtual void vfn_0x24();
 	virtual void SelectItem(int index);      // +0x28
-	SLOT_007EAEB0(0x2c)
+	virtual void vfn_0x2c();
 	virtual void SetItemSize(int width, int height, int spacing);   // +0x30
 	virtual cRZPoint GetSizeForRows(uint32_t rows);                 // +0x34
 	virtual uint32_t GetRowCount();          // +0x38
-	SLOT_007EAEB0(0x3c)
+	virtual void vfn_0x3c();
 	virtual void ScrollTo(int position);     // +0x40
-	SLOT_007EAEB0(0x44) SLOT_007EAEB0(0x48) SLOT_007EAEB0(0x4c) SLOT_007EAEB0(0x50) SLOT_007EAEB0(0x54)
+	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+	virtual void vfn_0x54();
 	virtual void SetCalloutBox(cSC4WinCalloutBox_007EAEB0 *box);             // +0x58
 };
 class cISC4Renderer_007EAEB0
 {
 public:
-	SLOT4_007EAEB0(0x0) SLOT_007EAEB0(0x10)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual int vfn_0x14(int, int);          // +0x14
-	SLOT_007EAEB0(0x18) SLOT_007EAEB0(0x1c) SLOT4_007EAEB0(0x2) SLOT4_007EAEB0(0x3) SLOT4_007EAEB0(0x4)
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual int vfn_0x50();                  // +0x50
 };
 class cISC4MenuListener_007EAEB0
 {
 public:
-	SLOT4_007EAEB0(0x0) SLOT4_007EAEB0(0x1)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual bool IsActive();                 // +0x20
-	SLOT_007EAEB0(0x24) SLOT_007EAEB0(0x28) SLOT_007EAEB0(0x2c) SLOT_007EAEB0(0x30) SLOT_007EAEB0(0x34) SLOT_007EAEB0(0x38)
+	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+	virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void OnMenuOpened(cISC4Menu_007EAEB0 *menu);   // +0x3c
 };
 class cISC4App_007EAEB0
@@ -253,4 +263,3 @@ void cSC4View3DWin_007EAEB0::InvokeTertiaryMenu(uint32_t menuID, cIGZWin *parent
 	callout->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

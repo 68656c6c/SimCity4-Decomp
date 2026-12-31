@@ -79,7 +79,8 @@ struct cOrientedFootprint_005620E0
 class cISoundManager_005620E0
 {
 public:
-	V4 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual void vfn_0x14(int);                                              // +0x14
 	virtual void vfn_0x18(int);                                              // +0x18
 };
@@ -192,4 +193,3 @@ char cSC4Vehicle_005620E0::DoCollisionCheck(cS3DVector3_005620E0 &difference, fl
 	return count;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

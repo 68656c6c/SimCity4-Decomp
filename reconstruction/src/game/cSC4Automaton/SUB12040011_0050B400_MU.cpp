@@ -1,4 +1,3 @@
-//@@block 0050B400
 #include <vector>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -47,4 +46,3 @@ bool G232T_0050B400_0050B400::F(G232Obj_0050B400_0050B400 *arg)
     F1a8_0050B400();
     return false;
 }
-// submitted: wave22-a; model claude-opus-5-5

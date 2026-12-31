@@ -195,4 +195,3 @@ bool cSTETerrainView3D_00753E00::DrawSideCliffs(SC4DrawContext_00753E00 *drawCon
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

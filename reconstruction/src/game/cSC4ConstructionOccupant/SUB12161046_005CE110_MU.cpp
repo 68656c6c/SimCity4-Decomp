@@ -1,5 +1,4 @@
 // 005CE110: FP11 3.0f copy (DAT_00b0a7c8_005CE110), named (m154-1)*inv, redundant (float) cast on 1.0f/(float)m150 fixes the fdivr/mov schedule
-//@@block 005CE110
 struct cSC4ConstructionOccupant_005CE110 {
     char p0[0xac];
     float mac;
@@ -63,8 +62,3 @@ void cSC4ConstructionOccupant_005CE110::DoAnimationTick(unsigned dt)
     if (m104) AnimateCrane_005CE110(dt);
 }
 #pragma code_seg()
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

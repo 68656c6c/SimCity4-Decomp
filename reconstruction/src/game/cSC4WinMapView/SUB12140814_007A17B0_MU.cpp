@@ -1,4 +1,3 @@
-//@@block 007A17B0
 struct A1Atm_007A17B0 { virtual void s0_007A17B0(); virtual void s1(); virtual void s2(); virtual void s3_007A17B0(); virtual void s4_007A17B0(); virtual void s5_007A17B0(); virtual void s6_007A17B0(); virtual void s7_007A17B0(); virtual void f(void *, int); };
 struct A1Lis_007A17B0 { virtual void s0_007A17B0(); virtual void s1(); virtual void s2(); virtual void s3_007A17B0(); virtual void s4_007A17B0(); virtual void f(void *, unsigned long); };
 A1Atm_007A17B0 *FUN_00602600_007A17B0();
@@ -106,4 +105,3 @@ void A1View_007A17B0::FUN_007a17b0()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora

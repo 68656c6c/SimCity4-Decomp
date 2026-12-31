@@ -1,4 +1,3 @@
-//@@block 005D9820
 struct S_005D9820 { virtual bool QI(unsigned id, void **out); virtual int v1(); virtual int Rel(); };
 bool F_005d97a0(S_005D9820 *s, int a, void **out);
 #pragma code_seg(".text$005D9820")

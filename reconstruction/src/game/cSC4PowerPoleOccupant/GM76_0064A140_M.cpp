@@ -4,7 +4,7 @@ struct G76M_0064A140 {
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual int Data();
 };
-struct G76B_0064A140 { char pad_0xad[4]; };
+struct G76B_0064A140 { char unknown_0x00[4]; };
 struct G76W_0064A140 : G76B_0064A140 {
 	int x;
 	void Do_0064A0F0(int a);

@@ -1,13 +1,19 @@
-//@@block 00446EB0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 #define FLD(T,p,o) (*(T*)((char*)(p)+(o)))
 #define GV(T,a) (*(T*)(a))
 struct IQ0 { virtual char s0(unsigned, void **); };
-struct IU { V1 V1 virtual void s2(); };
-struct IM { V4 virtual unsigned s4(); V4 virtual int s9(); virtual int *s10(); V1 V1 V1 virtual int s14(); virtual int *s15(); V1 V1 V1 virtual int s19(); V4 virtual int s24(); V4 V1 V1 V1 virtual IQ0 *s32(); };
+struct IU { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void s2(); };
+struct IM { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned s4();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual int s9(); virtual int *s10();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual int s14(); virtual int *s15();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual int s19();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual int s24();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual IQ0 *s32(); };
 struct R4 { int a, b, c, d; };
 struct AC {
     char DoMessage(IM *m);

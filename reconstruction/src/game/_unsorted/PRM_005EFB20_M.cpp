@@ -1,12 +1,8 @@
-//@@block 005EFB20
-typedef unsigned int undefined4;
  typedef unsigned short wchar_t;
-#define true 1
-#define false 0
 struct B1 { void M_00801810(); };
 struct B2 { void M_005e8c40(); };
-extern undefined4 PTR_thunk_FUN_005ec960_00aa4b30[], PTR_FUN_00aa4b20[], PTR_FUN_00aa4a98[], PTR_FUN_00aa4a7c[], PTR_FUN_00aa4a18[], PTR_FUN_00aa4a00[], PTR_FUN_00aa49fc[], PTR_FUN_00aa49b0[];
-void FUN_0090cf63(int);
+extern unsigned int PTR_thunk_FUN_005ec960_00aa4b30[], PTR_FUN_00aa4b20[], PTR_FUN_00aa4a98[], PTR_FUN_00aa4a7c[], PTR_FUN_00aa4a18[], PTR_FUN_00aa4a00[], PTR_FUN_00aa49fc[], PTR_FUN_00aa49b0[];
+void RZSTLFree(void *block);
 #pragma code_seg(".text$005EFB20")
 void __fastcall FUN_005efb20(int *p)
 {
@@ -24,7 +20,7 @@ void __fastcall FUN_005efb20(int *p)
     *(int *)(*(int *)(c_21[0x1b] + 4) + 0x68 + (int)c_21) = *(int *)(c_21[0x1b] + 4) - 0x68;
     if (c_21[0x25] != 0)
     {
-        FUN_0090cf63(c_21[0x25]);
+        RZSTLFree((void *)c_21[0x25]);
     }
     ((B1 *)((int)c_21 + 0x68))->M_00801810();
     ((B2 *)((int)c_21 + 8))->M_005e8c40();

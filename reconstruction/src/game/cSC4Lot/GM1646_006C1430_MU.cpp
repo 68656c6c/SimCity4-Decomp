@@ -1,14 +1,11 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_006C1430 { T v; W_prmw_006C1430() {} W_prmw_006C1430(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_006C1430 &operator=(T x) { v = x; return *this; } };
-// ---- end generated types ----
-//@@block 006C1430
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-void* FUN_0090cf54_006C1430(unsigned n);
-long FUN_0090cf63_006C1430(void* p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct Pct6C1_006C1430 { float f; };
 extern Pct6C1_006C1430 DAT_00b49114_006C1430;
 struct Node6C1_006C1430 { char color; char p[3]; Node6C1_006C1430* parent; Node6C1_006C1430* left; Node6C1_006C1430* right; W_prmw_006C1430<int> k; int v; };
@@ -49,7 +46,7 @@ void Lot6C1_006C1430::FUN_006c1430()
                             Node6C1_006C1430* *ps_head = &map.head;
                             *ps_head = 0;
                             Node6C1_006C1430* c_285 = map.head;
-                            map.head = (Node6C1_006C1430*)FUN_0090cf54_006C1430(0x18);
+                            map.head = (Node6C1_006C1430*)RZSTLAlloc(0x18);
                             {
                                 int *ps_count = &map.count;
                                 *ps_count = 0;
@@ -60,9 +57,8 @@ void Lot6C1_006C1430::FUN_006c1430()
                                 map.head->parent = 0;
                             }
                             {
-                                Node6C1_006C1430* c_126 = map.head;
-                                Node6C1_006C1430* c_230 = c_126->left;
-                                c_126->left = c_126;
+                                Node6C1_006C1430* c_230 = map.head->left;
+                                map.head->left = map.head;
                             }
                             map.head->right = map.head;
                             Slot62(&map);
@@ -142,7 +138,7 @@ void Lot6C1_006C1430::FUN_006c1430()
                             }
                             if (0 != map.head)
                             {
-                                FUN_0090cf63_006C1430(map.head);
+                                RZSTLFree(map.head);
                             }
                         }
                     }

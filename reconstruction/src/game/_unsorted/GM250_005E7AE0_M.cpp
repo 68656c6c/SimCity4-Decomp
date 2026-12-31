@@ -1,5 +1,5 @@
 struct G176_E_005E7AE0 { char d[0x3c]; void Cc_005E5EA0(const G176_E_005E7AE0 *s); };
-void *__cdecl G176_Alloc_0090CF54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 G176_E_005E7AE0 *__cdecl G176_Copy_005E60E0(G176_E_005E7AE0 *f, G176_E_005E7AE0 *l, G176_E_005E7AE0 *d, const bool *tag);
 struct G176_V_005E7AE0 {
     G176_E_005E7AE0 *start, *finish, *eos;
@@ -12,7 +12,7 @@ void G176_V_005E7AE0::Ovf(G176_E_005E7AE0 *pos, const G176_E_005E7AE0 &x, int ta
 {
     unsigned sz = finish - start;
     unsigned len = sz + Max(sz, fill);
-    G176_E_005E7AE0 *ns = len ? (G176_E_005E7AE0 *)G176_Alloc_0090CF54(len * 0x3c) : 0;
+    G176_E_005E7AE0 *ns = len ? (G176_E_005E7AE0 *)RZSTLAlloc(len * 0x3c) : 0;
     G176_E_005E7AE0 *nf = ns;
     for (G176_E_005E7AE0 *p = start; p != pos; ++p, ++nf)
         if (nf) nf->Cc_005E5EA0(p);

@@ -41,4 +41,3 @@ CharString_009EC620::CharString_009EC620(const char *first, const char *last)
 	*finish = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -42,4 +42,3 @@ void cSTETerrainView3D_00756080::SetWaterGlareStatus(bool enabled)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

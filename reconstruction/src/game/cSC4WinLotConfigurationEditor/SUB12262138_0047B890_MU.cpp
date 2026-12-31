@@ -162,4 +162,3 @@ void cSC4WinLotConfigurationEditor_0047B890::PostInit()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

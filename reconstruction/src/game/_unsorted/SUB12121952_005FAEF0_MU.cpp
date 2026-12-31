@@ -42,4 +42,3 @@ bool __cdecl GetLanguage_5FAEF0_005FAEF0(long *lang, long *other)
     return r;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

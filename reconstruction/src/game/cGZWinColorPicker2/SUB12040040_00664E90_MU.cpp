@@ -1,9 +1,8 @@
-//@@block 00664E90
 extern "C" double floor(double);
 #pragma intrinsic(floor)
 struct R4_00664E90 { int t, l, r, b; int W() const { return b - l; } int H() const { return r - t; } };
 struct G174_CP_00664E90_00664E90 {
-    char pad_0xad0[0xa8];
+    char unknown_0x00[0xa8];
     R4_00664E90 rc;
     char pad_0xb8[0xf4 - 0xb8];
     float f4, f8, fc, f100;
@@ -31,4 +30,3 @@ void G174_CP_00664E90_00664E90::F()
     i10c = e + a;
     i110 = g + c;
 }
-// submitted: wave22-b; model claude-opus-5-5

@@ -1,42 +1,52 @@
-//@@block 005DF640
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V1 V1 V1 V4 V4
-extern "C" int FUN_005e5620_005DF640(void *);
 template <class T> struct W_prmw_005DF640 { T v; W_prmw_005DF640() {} W_prmw_005DF640(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005DF640 &operator=(T x) { v = x; return *this; } };
 struct T785_005DF640 {
-    V1 virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
     virtual void S3(int, int);
     virtual void S4(int, int, int, int);
 };
 struct Q785_005DF640 { virtual void QI(unsigned, T785_005DF640 **); };
 struct X785_005DF640 {
-    V1 virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
     virtual unsigned S3();
     virtual void S4(Q785_005DF640 **, unsigned *);
 };
 struct Inner785_005DF640 {
-    V4 V1 V1 virtual void S6();
-    V4 V4 V4 virtual X785_005DF640 *S19();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void S6();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual X785_005DF640 *S19();
 };
 struct Buf785_005DF640 {
     int cap; void *heap; char inl[0x78];
     __forceinline Buf785_005DF640() { cap = -1; heap = 0; }
     Q785_005DF640 **Get(unsigned);
-    __forceinline ~Buf785_005DF640() { if (cap != -1 && heap) FUN_005e5620_005DF640(heap); } int _pad_prm[2]; };
-struct Sv785_005DF640 { char pad_0xad[0x14]; int m14; };
+    __forceinline ~Buf785_005DF640() { if (cap != -1 && heap) operator delete(heap); } int _pad_prm[2]; };
+struct Sv785_005DF640 { char unknown_0x00[0x14]; int m14; };
 struct Mgr785_005DF640 {
-    V4 V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
     virtual Sv785_005DF640 *S10();
-    V16 V1 V1
-    V1 virtual void S29(Q785_005DF640 *);
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void S29(Q785_005DF640 *);
     virtual void S30(Q785_005DF640 *);
     virtual void S31(Q785_005DF640 *, int);
 };
-struct RC2785_005DF640 { V1 V1 virtual void Release(); virtual char S3(void *); };
-struct Sim785_005DF640 { V16 V1 V1 V1 virtual void S18(RC2785_005DF640 **); };
+struct RC2785_005DF640 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual char S3(void *); };
+struct Sim785_005DF640 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void S18(RC2785_005DF640 **); };
 extern Mgr785_005DF640 *DAT_00b43dd0_005DF640;
 extern Sim785_005DF640 *DAT_00b43dc4_005DF640;
 struct W785_005DF640 {
@@ -73,8 +83,7 @@ void W785_005DF640::F(char flag)
                         x->S4(list, &n);
                     }
                     Mgr785_005DF640 *m = DAT_00b43dd0_005DF640;
-                    Mgr785_005DF640 * c_1125 = m;
-                    val = c_1125->S10()->m14;
+                    val = m->S10()->m14;
                     {
                         char f = (char)((m33 >> 1) & 1);
                         {
@@ -116,22 +125,20 @@ void W785_005DF640::F(char flag)
                                                     {
                                                         if (flag != 0)
                                                         {
-                                                            c_1125->S31(o, 2);
+                                                            m->S31(o, 2);
                                                         }
                                                         else
                                                         {
-                                                            c_1125->S30(o);
+                                                            m->S30(o);
                                                         }
                                                     }
                                                     else
                                                     {
-                                                        c_1125->S29(o);
+                                                        m->S29(o);
                                                     }
-                                                    RC2785_005DF640 * c_1379 = rc;
-                                                    if (c_1379 != 0)
+                                                    if (rc != 0)
                                                     {
-                                                        RC2785_005DF640 * c_1240 = rc;
-                                                        c_1240->Release();
+                                                        rc->Release();
                                                     }
                                                 }
                                                 t->Release();

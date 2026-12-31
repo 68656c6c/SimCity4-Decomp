@@ -61,4 +61,3 @@ void cGZWinTextEdit::GetLineAndColumnFromPosition(uint32_t &line, uint32_t &colu
 	column = length;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

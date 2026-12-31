@@ -1,4 +1,3 @@
-//@@block 005223C0
 struct Obj4_005223C0 {
     int f0; float f4; int f8; unsigned fc; char rest[0x7c - 0x10];
     Obj4_005223C0(const Obj4_005223C0& o);

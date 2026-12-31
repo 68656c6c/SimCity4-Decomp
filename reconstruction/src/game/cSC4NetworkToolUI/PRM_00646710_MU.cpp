@@ -1,4 +1,3 @@
-//@@block 00646710
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,20 +6,32 @@
 #define V64 V16 V16 V16 V16
 typedef unsigned int uint;
 extern void* DAT_00a80810_00646710[];
-void* FUN_0090cf54_00646710(uint);
-void FUN_0090cf63_00646710(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct Str_00646710 {
     void** v; char* b; char* e; char* c; int f;
-    __forceinline Str_00646710() { b = 0; e = 0; c = 0; char* p = (char*)FUN_0090cf54_00646710(8); b = p; e = p; c = p + 8; *p = 0; v = DAT_00a80810_00646710; f = 0; }
-    __forceinline ~Str_00646710() { char* p = b; v = DAT_00a80810_00646710; if (p) FUN_0090cf63_00646710(p); }
+    __forceinline Str_00646710() { b = 0; e = 0; c = 0; char* p = (char*)RZSTLAlloc(8); b = p; e = p; c = p + 8; *p = 0; v = DAT_00a80810_00646710; f = 0; }
+    __forceinline ~Str_00646710() { char* p = b; v = DAT_00a80810_00646710; if (p) RZSTLFree(p); }
 };
 struct Sb_00646710 { void FUN_00408a70(char*, char*, char*); };
-struct W14_00646710 { V4 V4 V4 V1 V1 V1 virtual void f15(Str_00646710*); V4 virtual uint f20(); V1 V1 V1 virtual void f24(int); };
+struct W14_00646710 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void f15(Str_00646710*);
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual uint f20();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void f24(int); };
 struct W1C_00646710 { V16 V16 V4 V4 virtual void f40(uint, int, int, void*, int); V1 V1 virtual void f43(uint); virtual void f44(int); };
-struct G6_00646710 { V4 V1 V1 virtual __int64 f6(); };
+struct G6_00646710 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual __int64 f6(); };
 struct R74_00646710 { V64 V4 V4 V1 V1 virtual void f74(Str_00646710*); };
 struct Q34_00646710 { V16 V16 V1 V1 virtual R74_00646710* f34(int); };
-struct P3_00646710 { V1 V1 V1 virtual Q34_00646710* f3(); };
+struct P3_00646710 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Q34_00646710* f3(); };
 extern G6_00646710* DAT_00b43d64_00646710;
 char FUN_00454bb0_00646710(void*, Str_00646710*);
 void FUN_005f9ab0_00646710(unsigned __int64 v, Str_00646710*);
@@ -77,5 +88,3 @@ char UI_00646710::UpdatePreview()
     return ok;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4NetworkToolUI/PRM_00646710_MU.cpp

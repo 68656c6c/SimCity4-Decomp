@@ -234,4 +234,3 @@ bool cSTETerrainView3D_0075BA90::DrawTexturedTerrainSurface(SC4DrawContext_0075B
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

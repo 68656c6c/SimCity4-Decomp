@@ -371,4 +371,3 @@ void cSC4WinMapView_007A2E00_007A2E00::DisplayGrid(cFloatGrid_007A2E00_007A2E00 
 	DisplayGrid(&converted, view, cellSizeX, cellSizeZ);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 005A10B0
 struct SS_005A10B0 { char* b; char* e; char* c; void Assign(char*, char*, char*); };
 struct Sub_005A10B0 { char* b; char* e; };
 struct Arg { int h; Sub_005A10B0 s; int p[2]; };
@@ -11,7 +10,7 @@ extern int DAT_00b024f4_005A10B0;
 void FUN_005a1220_005A10B0(Args_005A10B0*, unsigned*);
 char FUN_0067a7d0_005A10B0(int**, Args_005A10B0*, const char*, int);
 int FUN_0067a660_005A10B0(int**, Args_005A10B0*, int);
-void FUN_0090cf63_005A10B0(void*);
+void RZSTLFree(void *block);
 void FUN_0067a250_005A10B0(Err_005A10B0*, const char*, ...);
 extern "C" int tolower(int);
 __declspec(noreturn) void __stdcall FUN_009ef84f_005A10B0(void*, void*);
@@ -50,7 +49,7 @@ void __stdcall FUN_005a10b0_005A10B0(Args_005A10B0* args, Draw_005A10B0* d)
             d->tex = *d->map.At(&s);
             if (s.b)
             {
-                FUN_0090cf63_005A10B0(s.b);
+                RZSTLFree(s.b);
             }
         }
         else

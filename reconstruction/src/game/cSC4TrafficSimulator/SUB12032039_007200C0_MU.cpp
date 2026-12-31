@@ -82,7 +82,6 @@ struct TrafficSim_007200C0 {
     PVec_007200C0<int> md40;
     ~TrafficSim_007200C0();
 };
-//@@block 007200C0
 #pragma code_seg(".text$007200C0")
 TrafficSim_007200C0::~TrafficSim_007200C0()
 {
@@ -90,4 +89,3 @@ TrafficSim_007200C0::~TrafficSim_007200C0()
     vt4 = VT_ab33bc;
     vt8 = VT_ab33a4_007200C0;
 }
-// submitted: wave20-d; model claude-opus-5-5

@@ -51,4 +51,3 @@ cSC4PoolList* UninitFillN(cSC4PoolList* first, unsigned int n, const cSC4PoolLis
         new (cur) cSC4PoolList(x);
     return cur;
 }
-// submitted: noratheexplora

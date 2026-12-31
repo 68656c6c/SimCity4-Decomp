@@ -1,4 +1,3 @@
-//@@block 007BE5D0
 struct G153Ref_007BE5D0_007BE5D0 {
     virtual int QI(unsigned id, void *out);
     virtual void AddRef();

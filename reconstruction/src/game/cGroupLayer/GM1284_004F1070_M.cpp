@@ -1,7 +1,5 @@
-//@@block 004F1070
 #include <vector>
 #include <list>
-void __cdecl FUN_005e5620(void *p);
 struct gm1284_X4F1 {
     int a;
     std::vector<int> v;
@@ -22,7 +20,7 @@ int gm1284_RC4F1::Release()
 {
     if (cnt > 1) return --cnt;
     this->gm1284_RC4F1::~gm1284_RC4F1();
-    FUN_005e5620(this);
+    operator delete(this);
     return 0;
 }
 #pragma code_seg()

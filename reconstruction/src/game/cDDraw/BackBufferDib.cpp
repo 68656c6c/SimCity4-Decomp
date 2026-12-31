@@ -3,10 +3,6 @@
 #include <string.h>
 #include "cRZRefCount.h"
 
-template<int N> struct Idx {};
-template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template<> struct Fill<0> {};
-
 extern "C"
 {
 	__declspec(dllimport) void *__stdcall GetDC(void *hwnd);
@@ -37,7 +33,7 @@ struct sDevMode
 	uint32_t dmFields;
 	char pad_0x2c[0x68 - 0x2c];
 	uint32_t bpp, pelsW, pelsH;
-	char pad_0xad2[0x28];
+	char unknown_0x74[0x28];
 };
 struct sSurf
 {
@@ -116,7 +112,7 @@ public:
 	int h;
 	bool modeChanged;
 	bool ddLoaded;
-	char pad_0xad2e[0x2];
+	char unknown_0x2e[0x2];
 	void* hmod;
 	void* hdd;
 	void* pOpen;

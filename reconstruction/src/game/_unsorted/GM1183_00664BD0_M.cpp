@@ -1,4 +1,3 @@
-//@@block 00664BD0
 struct G140K_Pk { int ComputeColor_00664BD0(const float *c, float t, float s); };
 #pragma code_seg(".text$00664BD0")
 int G140K_Pk::ComputeColor_00664BD0(const float *c, float t, float s)

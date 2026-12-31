@@ -8,9 +8,9 @@ struct G149Sec_005ED220 {
     virtual void SetPos(cS3DVector3* v);
 };
 struct G149Prop_005ED220 {
-    char pad_0xad[8];
+    char unknown_0x00[8];
     G149Sec_005ED220 sec;
-    char pad_0xad2[0x3c - 8 - sizeof(void*)];
+    char unknown_0x0c[0x3c - 8 - sizeof(void*)];
     float f3c, f40, f44, f48, f4c, f50;
     void SetSize(const float* p);
 };

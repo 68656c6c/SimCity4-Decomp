@@ -1,4 +1,3 @@
-//@@block 0063DAE0
 void* __cdecl operator new(unsigned int);
 extern "C++" void* __cdecl FUN_0090cf54(unsigned);
 struct G1120A { int a, b, c; G1120A(const G1120A&); };

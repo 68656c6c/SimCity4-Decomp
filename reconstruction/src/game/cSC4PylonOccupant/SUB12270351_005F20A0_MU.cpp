@@ -205,4 +205,3 @@ void cSC4PylonOccupant_005F20A0::RebuildModel()
 	needsRebuild = false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 007CEDE0
 #include <vector>
 struct E_CEDE0 { int a, b; };
 typedef std::vector<E_CEDE0> V_CEDE0;

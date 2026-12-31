@@ -1,4 +1,3 @@
-//@@block 00621970
 #include <vector>
 struct E_1970 { int a, b; };
 typedef std::vector<E_1970> V_1970;

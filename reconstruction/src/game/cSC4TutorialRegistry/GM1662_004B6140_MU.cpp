@@ -1,20 +1,21 @@
-//@@block 004B6140
 #include <list>
 #include <iterator>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-void __cdecl FUN_0090cf63_004B6140(void*);
-struct IStr82_004B6140 { V4 V1 V1 virtual const char* Data(); virtual unsigned Strlen(); };
-struct Arg82_004B6140 { V4 V1 virtual IStr82_004B6140* S5(); };
+void RZSTLFree(void *block);
+struct IStr82_004B6140 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual const char* Data(); virtual unsigned Strlen(); };
+struct Arg82_004B6140 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual IStr82_004B6140* S5(); };
 struct A82_004B6140 {};
 struct P82_004B6140 { char* p; P82_004B6140(const A82_004B6140&, char* q) : p(q) {} };
 struct B82_004B6140 {
     char *b, *e;
     P82_004B6140 c;
     B82_004B6140(const A82_004B6140& a) : b(0), e(0), c(a, (char*)0) {}
-    ~B82_004B6140() { if (b) FUN_0090cf63_004B6140(b); }
+    ~B82_004B6140() { if (b) RZSTLFree(b); }
     A82_004B6140 get_allocator() const { return A82_004B6140(); }
 };
 struct S82_004B6140 : B82_004B6140 {

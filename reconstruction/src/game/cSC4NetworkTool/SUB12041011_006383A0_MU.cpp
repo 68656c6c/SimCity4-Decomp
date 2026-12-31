@@ -1,4 +1,3 @@
-//@@block 006383A0
 struct Edge63_006383A0 { unsigned v; void Set(int dir, unsigned char val); unsigned Get(int d) const { return v >> (d * 8); } };
 struct NCI63_006383A0 { char pad_u1[0x17]; Edge63_006383A0 e[8]; void Recompute(); };
 struct Grp63_006383A0 { unsigned lo, hi; int x; };
@@ -59,5 +58,3 @@ void __fastcall FUN_006383a0_006383A0(Tool63_006383A0 *s, int, int type)
     }
 }
 #pragma code_seg()
-
-// submitted: wave27-a; model claude-opus-5-5

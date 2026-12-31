@@ -1,6 +1,6 @@
 // flags: vc6pp
 struct Flt_00870600 { int f0; int f4; char pad_0x8[0x18 - 8]; short f18; };
-struct Ent_00870600 { char pad_0xad[0x30]; char f30[0x1c]; Flt_00870600 *flt; };
+struct Ent_00870600 { char unknown_0x00[0x30]; char f30[0x1c]; Flt_00870600 *flt; };
 extern Ent_00870600 *g_b52a78_00870600;
 extern unsigned short g_b5093a_00870600;
 void *FUN_00868a60_00870600(int bytes);
@@ -32,4 +32,3 @@ void mssSetEffect_00870600(int idx, int val)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

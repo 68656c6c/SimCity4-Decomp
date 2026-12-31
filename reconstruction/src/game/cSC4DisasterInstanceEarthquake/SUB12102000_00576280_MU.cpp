@@ -5,7 +5,7 @@ struct cISC4Item_00576280 { virtual int QueryInterface(unsigned int, void**); vi
 struct cISCLua { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void Remove(cISC4Item_00576280* e); };
 extern cISC4App* gApp_00576280;
 struct cSC4ItemOwner_00576280 {
-    char pad_0xad[0x114];
+    char unknown_0x00[0x114];
     std::vector<cISC4Item_00576280*> items;
     void ReleaseAll();
 };
@@ -20,4 +20,3 @@ void cSC4ItemOwner_00576280::ReleaseAll()
     }
     items.clear();
 }
-// submitted: noratheexplora

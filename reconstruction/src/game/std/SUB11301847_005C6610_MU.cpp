@@ -23,4 +23,3 @@ int TS_005C6610_005C6610::FUN_005c6610(const char *s, uint pos)
     return -1;
 }
 #pragma code_seg()
-// submitted: wave2-a; model claude-opus-5-5

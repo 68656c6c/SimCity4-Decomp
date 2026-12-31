@@ -58,4 +58,3 @@ int __cdecl MssPcmRead_00873300(MssPcmStream_00873300 *s, int n, int unused, int
     return s->produced;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

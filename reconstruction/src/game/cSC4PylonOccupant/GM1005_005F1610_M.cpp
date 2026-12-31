@@ -1,14 +1,13 @@
-//@@block 005F1610
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Bind981m { int *p; int frames; void Release(); };
 struct TKey981m { int t, g, i; };
-struct Fac981m { V4 V1 V1 virtual void Find(TKey981m *k, Bind981m **out); };
-struct Fw981m { V4 V1 virtual char GetSysServ(unsigned a, unsigned b, void *out); };
+struct Fac981m {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Find(TKey981m *k, Bind981m **out); };
+struct Fw981m {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char GetSysServ(unsigned a, unsigned b, void *out); };
 Fw981m *RZGetFramework981m();
 struct SSP981m {
     Fac981m *p;

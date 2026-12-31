@@ -1,4 +1,3 @@
-//@@block 0054ED90
 #include "cS3DVector3.h"
 
 struct Rect4ED90_0054ED90 { int x0, z0, x1, z1; };
@@ -54,7 +53,7 @@ struct cSC4Automaton_4ED90_0054ED90 {
 struct ListNode_4ED90_0054ED90 { ListNode_4ED90_0054ED90 *next; ListNode_4ED90_0054ED90 *prev; cSC4Automaton_4ED90_0054ED90 *a; };
 struct A1_4ED90_0054ED90 { bool f(cISC4NetOcc_4ED90_0054ED90 *o); };
 struct cSC4TrafficAutomataManager_4ED90_0054ED90 : A1_4ED90_0054ED90 {
-    char pad_0xad[0x44];
+    char unknown_0x00[0x44];
     ListNode_4ED90_0054ED90 *list;
     bool HandleRemoveNetworkOccupant(cISC4NetOcc_4ED90_0054ED90 *occ);
 };
@@ -90,4 +89,3 @@ bool cSC4TrafficAutomataManager_4ED90_0054ED90::HandleRemoveNetworkOccupant(cISC
     return r;
 }
 #pragma code_seg()
-// submitted: noratheexplora

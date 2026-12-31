@@ -1,4 +1,3 @@
-//@@block 00590BC0
 #include <vector>
 #include <new>
 struct Sub_590BC0_00590BC0 { virtual void v0_00590BC0(); virtual void v1_00590BC0(); virtual void v2_00590BC0(); virtual void v3(); virtual void Init(); };
@@ -21,12 +20,11 @@ struct ObjRef_590BC0_00590BC0 {
     ~ObjRef_590BC0_00590BC0() { p->Release(); }
     ObjRef_590BC0_00590BC0 &operator=(const ObjRef_590BC0_00590BC0 &o);
 };
-struct Opts_590BC0_00590BC0 { char pad_0xad[0x33c]; bool flag; };
+struct Opts_590BC0_00590BC0 { char unknown_0x00[0x33c]; bool flag; };
 struct App_590BC0_00590BC0 { int a, b, c; Opts_590BC0_00590BC0 *opts; };
 extern App_590BC0_00590BC0 *g_App_590BC0_00590BC0;
-void *NewObj_5E55E0_00590BC0(unsigned n);
 struct Mgr_590BC0_00590BC0 {
-    char pad_0xad0[0xbe8];
+    char unknown_0x00[0xbe8];
     std::vector<ObjRef_590BC0_00590BC0> objects;      // 0xbe8
     std::vector<unsigned long> used;         // 0xbf4
     std::vector<unsigned long> freeSlots;    // 0xc00
@@ -45,7 +43,7 @@ Obj_590BC0_00590BC0 *Mgr_590BC0_00590BC0::Get()
         used.push_back(i);
         return objects[i].p;
     }
-    void *m = NewObj_5E55E0_00590BC0(0x220);
+    void *m = operator new(0x220);
     Obj_590BC0_00590BC0 *o = m ? new (m) Obj_590BC0_00590BC0 : 0;
     o->sub.Init();
     o->SetOwner(ownerData);
@@ -56,4 +54,3 @@ Obj_590BC0_00590BC0 *Mgr_590BC0_00590BC0::Get()
     return o;
 }
 #pragma code_seg()
-// submitted: wave28-a; model claude-opus-5-5

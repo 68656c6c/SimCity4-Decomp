@@ -1,4 +1,3 @@
-//@@block 0058AD50
 #include <string>
 #include <vector>
 struct E58a_0058AD50 { std::string s; int a; int b; };
@@ -17,5 +16,3 @@ void H58a_0058AD50::F(const E58a_0058AD50 &e)
     }
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

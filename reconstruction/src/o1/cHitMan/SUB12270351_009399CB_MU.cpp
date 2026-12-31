@@ -217,4 +217,3 @@ bool cHitMan_009399CB::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

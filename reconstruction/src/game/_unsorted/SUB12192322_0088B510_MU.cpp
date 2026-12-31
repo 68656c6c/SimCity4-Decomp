@@ -33,4 +33,3 @@ void TriangleStripToTriangles_0088B510(int count, uint16_t *out)
 }
 #pragma code_seg()
 }
-// submitted: noratheexplora; model Claude Opus 5.5

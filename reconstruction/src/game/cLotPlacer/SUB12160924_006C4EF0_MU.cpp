@@ -10,12 +10,32 @@
 struct Pt2_006C4EF0 { float x, z; };
 struct Rect_006C4EF0 { int x0, z0, x1, z1; };
 struct Desc_006C4EF0 { unsigned char type; unsigned char b1; unsigned char b2; unsigned char b3; cS3DVector3 size; float o[4]; };
-struct IObj_006C4EF0 { V4 V4 V4 virtual int Flags(); V1 virtual void GetRect(Rect_006C4EF0*); V1 virtual float GetY(); V4 V1 V1 virtual int Orient(); };
+struct IObj_006C4EF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual int Flags(); virtual void vfn_0x34(); virtual void GetRect(Rect_006C4EF0*); virtual void vfn_0x3c(); virtual float GetY();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual int Orient(); };
 struct IGrid_006C4EF0 { V64 V16 V16 virtual void CellToWorld(int, int, float*, float*); };
-struct IA1_006C4EF0 { V4 V4 V4 V1 V1 virtual bool Get(); };
-struct IHt_006C4EF0 { V4 V4 V4 V1 virtual float Height(float, float); };
-struct IQ_006C4EF0 { V4 V4 virtual void GetPos(cS3DVector3*); };
-struct IP_006C4EF0 { V1 V1 V1 virtual IQ_006C4EF0* Get(); };
+struct IA1_006C4EF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual bool Get(); };
+struct IHt_006C4EF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual float Height(float, float); };
+struct IQ_006C4EF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3*); };
+struct IP_006C4EF0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual IQ_006C4EF0* Get(); };
 struct cLotPlacer_006C4EF0 {
     V16 virtual float Calc_006C4EF0(float*, int, bool); V16 V16 V1 V1 virtual IP_006C4EF0* Find(IObj_006C4EF0*);
     char pad[0x18]; IGrid_006C4EF0* m1c; char pad2[0x1c]; IHt_006C4EF0* m3c;
@@ -120,4 +140,3 @@ void cLotPlacer_006C4EF0::Place(IObj_006C4EF0* o, IA1_006C4EF0* a1, Desc_006C4EF
     *orOut = (orient + s->b2) % 4;
 }
 #pragma code_seg()
-// submitted: noratheexplora

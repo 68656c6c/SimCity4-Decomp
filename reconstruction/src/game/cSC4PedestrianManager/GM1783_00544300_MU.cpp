@@ -8,15 +8,25 @@ struct W443_00544300 {
     V16 V16 V16 V16 V16 V4 V4 V1 V1 virtual unsigned char *f17c();
     V4 V1 V1 V1 virtual int *f19c();
 };
-struct Y443_00544300 { V4 V1 virtual W443_00544300 *f14(); };
-struct X443_00544300 { V4 V4 V1 virtual Y443_00544300 *f24(unsigned); };
-struct A443_00544300 { V4 V1 V1 virtual X443_00544300 *f18(); };
-struct P443_00544300 { V1 V1 V1 virtual A443_00544300 *f0c(); };
+struct Y443_00544300 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual W443_00544300 *f14(); };
+struct X443_00544300 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Y443_00544300 *f24(unsigned); };
+struct A443_00544300 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual X443_00544300 *f18(); };
+struct P443_00544300 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual A443_00544300 *f0c(); };
 struct cSC4PedestrianManager_00544300 {
     V16 V16 V16 V16 V4 V1 V1 virtual void f118_00544300(int, A443_00544300 *, int, int, int, int);
-    char pad_0xad[0x38];
+    char unknown_0x04[0x38];
     unsigned f3c;
-    char pad_0xad2[8];
+    char unknown_0x40[8];
     unsigned f48;
     bool HandleNewBuilding(P443_00544300 *p);
 };

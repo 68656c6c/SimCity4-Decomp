@@ -1,4 +1,3 @@
-//@@block 006E4680
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,10 +5,32 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct Var1_006E4680 { V64 V4 V4 V1 virtual int* S73(); V16 V4 V4 V4 V1 V1 V1 virtual int* S105(); V4 V1 virtual float* S111(); };
-struct Prop1_006E4680 { V4 V1 virtual Var1_006E4680* GetValue(); };
-struct Holder1_006E4680 { V4 V4 V1 virtual Prop1_006E4680* Get(unsigned); virtual void S10(unsigned, int, int, int); V1 V1 virtual void S13(unsigned, int, int); };
-struct Occ1_006E4680 { V4 V1 V1 virtual Holder1_006E4680* Ph(); V1 virtual void Pos(float*); V1 virtual void Bounds(float*, float*); };
-struct Map1_006E4680 { V4 V1 V1 V1 virtual short Get(int, int); V1 V1 virtual void C10(); virtual int Shift(); virtual int A(); virtual int B(); V4 V1 virtual void Conv(float, float, int*, int*); V4 virtual void* Ptr(); V1 virtual void Set(int, int, int); };
+struct Prop1_006E4680 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Var1_006E4680* GetValue(); };
+struct Holder1_006E4680 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Prop1_006E4680* Get(unsigned); virtual void S10(unsigned, int, int, int);
+    virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void S13(unsigned, int, int); };
+struct Occ1_006E4680 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual Holder1_006E4680* Ph(); virtual void vfn_0x1c(); virtual void Pos(float*); virtual void vfn_0x24(); virtual void Bounds(float*, float*); };
+struct Map1_006E4680 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual short Get(int, int); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void C10(); virtual int Shift(); virtual int A(); virtual int B();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48();
+    virtual void Conv(float, float, int*, int*);
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void* Ptr();
+    virtual void vfn_0x64();
+    virtual void Set(int, int, int); };
 struct Grid1_006E4680 { V64 V16 V4 V4 V4 V1 V1 V1 virtual void Cell(float, float, int*, int*); };
 struct City1_006E4680 { V64 V16 V4 V4 V4 V1 virtual int XSize(); virtual int ZSize(); };
 struct Info1_006E4680 { int a; int type; int c; int d; int e; int f; int g; int h; };
@@ -25,20 +46,20 @@ extern "C" void FUN_005fe330_006E4680(Holder1_006E4680*, unsigned, int);
 extern "C" void FUN_005fe3c0_006E4680(Holder1_006E4680*, unsigned, int);
 extern "C" void FUN_005fe450_006E4680(Holder1_006E4680*, unsigned, int, int);
 struct PollSim1_006E4680 {
-  char pad_0xad0[0x18];
+  char unknown_0x00[0x18];
   Grid1_006E4680* grid;
-  char pad_0xad1c[0x24];
+  char unknown_0x1c[0x24];
   Map1_006E4680* maps[4];
-  char pad_0xad50[0x18];
+  char unknown_0x50[0x18];
   void* l68;
   void* l6c;
   void* l70;
   LN1_006E4680* l74;
-  char pad_0xad78[0x84];
+  char unknown_0x78[0x84];
   int mfc;
-  char pad_0xad100[0x30];
+  char unknown_0x100[0x30];
   int m130;
-  char pad_0xad134[0xd7];
+  char unknown_0x134[0xd7];
   char m20b;
   char AddOr_006E4680(void*, Occ1_006E4680*, char);
   void DoOccupantChanged(Occ1_006E4680* occ, char added);
@@ -186,4 +207,3 @@ void PollSim1_006E4680::DoOccupantChanged(Occ1_006E4680* occ, char added)
     }
 }
 #pragma code_seg()
-// submitted: wave20-b; model claude-opus-5-5

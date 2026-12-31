@@ -381,4 +381,3 @@ int lib_A20B40_00A20B40(unsigned char *shape, GINFO_00A20B40 *info, int bits, un
 	return (bytes + SHAPE_HEADER_BYTES + 15) & ~15;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

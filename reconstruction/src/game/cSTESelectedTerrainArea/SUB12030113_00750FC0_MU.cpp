@@ -1,7 +1,6 @@
 #include <vector>
 #include "cS3DVector3.h"
 
-//@@block 00750FC0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -114,6 +113,3 @@ unsigned char cSTESelectedTerrainArea_00750FC0::FUN_00750fc0(DrawCtx_00750FC0* d
     return 1;
 }
 #pragma code_seg()
-
-
-// submitted: wave12-a; model claude-opus-5-5

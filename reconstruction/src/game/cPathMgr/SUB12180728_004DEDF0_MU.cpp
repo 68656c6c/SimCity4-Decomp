@@ -53,4 +53,3 @@ bool cPathMgr_004DEDF0::GetPath(cRZString &out)
 	return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

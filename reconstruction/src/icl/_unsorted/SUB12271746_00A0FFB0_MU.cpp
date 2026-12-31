@@ -68,4 +68,3 @@ int lib_A0FFB0_00A0FFB0(j_decompress_ptr_00A0FFB0 cinfo)
 	return 1;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -88,4 +88,3 @@ bool cSTETerrain_00749130::AddFloraModelToCell(uint32_t cellIndex, cFloraState_0
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

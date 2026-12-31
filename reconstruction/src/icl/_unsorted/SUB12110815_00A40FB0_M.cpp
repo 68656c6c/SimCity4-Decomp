@@ -37,4 +37,3 @@ int lib1_A427A0(unsigned char *h, int *w, int *ht, int *bpp, int *q, int *size)
 	}
 	return 0;
 }
-// submitted: m2-a; model opus

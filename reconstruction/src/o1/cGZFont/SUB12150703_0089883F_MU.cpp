@@ -44,4 +44,3 @@ uint32_t cGZFontFace_0089883F::GetStyleFlags()
 	return flags;
 }
 #pragma code_seg()
-// submitted: noratheexplora

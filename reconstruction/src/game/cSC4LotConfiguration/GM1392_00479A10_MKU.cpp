@@ -1,4 +1,3 @@
-//@@block 00479A10
 #include <string>
 #include <vector>
 typedef unsigned int uint;

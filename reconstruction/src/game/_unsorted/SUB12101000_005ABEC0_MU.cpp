@@ -27,5 +27,3 @@ S *F005ABEC0_005ABEC0(S *s, V_005ABEC0 *v)
     return s;
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: recorded draft passes s as the element count and never reads the count from the stream (missing first vcall +0x24), offset uninitialised, dead code after return

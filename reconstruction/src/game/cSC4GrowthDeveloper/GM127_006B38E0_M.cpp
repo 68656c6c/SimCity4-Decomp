@@ -1,6 +1,6 @@
 struct G127_Info_006B38E0 { int kind; int a; int b; int c; unsigned char d; unsigned char e; };
 struct G127_GD_006B38E0 {
-    char pad_0xad[0x38];
+    char unknown_0x00[0x38];
     int c38;
     int b3c;
     int a40;

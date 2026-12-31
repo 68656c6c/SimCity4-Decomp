@@ -132,4 +132,3 @@ void cMp3Decoder_00A688B3_00A688B3::GetLSFScaleData(int ch, int gr)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

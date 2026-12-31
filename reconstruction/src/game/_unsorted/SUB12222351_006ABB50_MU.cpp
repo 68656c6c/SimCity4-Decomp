@@ -1,4 +1,3 @@
-//@@block 006ABB50
 // cSC4DepartmentBudget::RecalculateAllLineItemCurrentExpenses(): sums the expenses of the locally
 // funded objects per line item, stores them, and moves the funding slider to the resulting percentage.
 #include <map>
@@ -117,4 +116,3 @@ void cSC4DepartmentBudget_006ABB50_006ABB50::RecalculateAllLineItemCurrentExpens
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

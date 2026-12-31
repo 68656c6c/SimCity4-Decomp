@@ -1,10 +1,3 @@
-//@@block 0047FA80
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern "C" void* __cdecl alloc854_0047FA80(unsigned);
 extern "C" void __cdecl free854_0047FA80(void*);
 struct Tag854_0047FA80 { Tag854_0047FA80() {} };
@@ -23,7 +16,11 @@ struct RZS854_0047FA80 {
 struct HNode854_0047FA80 { HNode854_0047FA80* next; unsigned key; RZS854_0047FA80 val; };
 extern HNode854_0047FA80** g_b21680_0047FA80;
 extern HNode854_0047FA80** g_b21684_0047FA80;
-struct PM854_0047FA80 { V4 V4 V1 virtual int GetFamilies(void* vec, unsigned id); };
+struct PM854_0047FA80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual int GetFamilies(void* vec, unsigned id); };
 struct UVec854_0047FA80 { unsigned* b; unsigned* e; unsigned* c; };
 struct Ed854_0047FA80 {
   void GetPropName_0047FA80(unsigned, RZS854_0047FA80*, PM854_0047FA80*);
@@ -48,14 +45,12 @@ void Ed854_0047FA80::GetPropFamilyName(unsigned id, RZS854_0047FA80* out, PM854_
         SS854_0047FA80* ss = src ? &src->s : 0;
         if (ss != &out->s)
         {
-            const Tag854_0047FA80 a_113 = Tag854_0047FA80();
-            out->s.Assign(ss->b, ss->e, a_113);
+            out->s.Assign(ss->b, ss->e, Tag854_0047FA80());
         }
     }
     else
     {
-        void* a_65 = &v;
-        if (pm->GetFamilies(a_65, id))
+        if (pm->GetFamilies(&v, id))
         {
             long i = 0;
             RZS854_0047FA80 name;
@@ -72,8 +67,7 @@ void Ed854_0047FA80::GetPropFamilyName(unsigned id, RZS854_0047FA80* out, PM854_
                 GetPropName_0047FA80(*it, &name, pm);
                 if (i > 0)
                 {
-                    const char* a_24 = ", " + 2;
-                    out->s.AppendL(", ", a_24, a_164);
+                    out->s.AppendL(", ", (", " + 2), a_164);
                 }
                 out->s.Append(name.s.b, name.s.e, a_164);
             }
@@ -86,8 +80,7 @@ void Ed854_0047FA80::GetPropFamilyName(unsigned id, RZS854_0047FA80* out, PM854_
             char* tb = tmp.s.b;
             if (!(&tmp.s == &out->s))
             {
-                const Tag854_0047FA80 a_48 = Tag854_0047FA80();
-                out->s.Assign(tb, tmp.s.e, a_48);
+                out->s.Assign(tb, tmp.s.e, Tag854_0047FA80());
             }
             if (tb)
             {

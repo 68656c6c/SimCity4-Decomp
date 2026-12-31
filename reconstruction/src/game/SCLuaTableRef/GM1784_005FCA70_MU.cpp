@@ -1,4 +1,3 @@
-//@@block 005FCA70
 #include <string>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -6,7 +5,10 @@
 #define VS4 VS1 VS1 VS1 VS1
 #define VS16 VS4 VS4 VS4 VS4
 extern char PTR_FUN_00a80810_005FCA70[];
-struct gm1533_RZSI_005FCA70 { VS4 VS1 virtual const char* CStr(); VS1 virtual unsigned Size(); };
+struct gm1533_RZSI_005FCA70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual const char* CStr(); virtual void vfn_0x18(); virtual unsigned Size(); };
 struct gm1533_RZS_005FCA70 {
     void *vt;
     std::string s;

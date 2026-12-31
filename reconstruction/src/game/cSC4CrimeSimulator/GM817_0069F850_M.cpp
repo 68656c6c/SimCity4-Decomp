@@ -1,12 +1,19 @@
-//@@block 0069F850
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Cfg { V4 V4 V1 V1 V1 virtual int* v2C(); };
+struct Cfg {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual int* v2C(); };
 struct Lot { V16 V4 V1 virtual void v54(int*,int*); V4 V4 V4 V1 virtual int v8C(); V4 V4 V4 virtual Cfg* vC0(); };
-struct Zones { V4 V4 V4 virtual int v30(int,int); };
+struct Zones {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual int v30(int,int); };
 extern Zones* DAT_00b43d14;
 #pragma code_seg(".text$0069F850")
 char __stdcall GetLotBits(Lot* lot, unsigned* a, unsigned* b, unsigned* c, unsigned* d)

@@ -1,4 +1,3 @@
-//@@block 006DB9A0
 void *__cdecl RZSTLAlloc_006DB9A0_006DB9A0(unsigned n);
 void __cdecl RZSTLFree_006DB9A0_006DB9A0(void *p);
 struct Rect_006DB9A0_006DB9A0 { int x1, z1, x2, z2; };

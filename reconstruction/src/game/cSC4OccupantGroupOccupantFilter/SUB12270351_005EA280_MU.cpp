@@ -58,4 +58,3 @@ cOccupantTypesFilter_005EA280::cOccupantTypesFilter_005EA280(uint32_t type)
         mTypes.push_back(type);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

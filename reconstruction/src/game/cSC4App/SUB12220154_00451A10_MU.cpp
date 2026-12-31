@@ -42,4 +42,3 @@ bool cSC4App_00451A10::AddDynamicLibraryByName(cIGZString *name, cRZString *dire
 	return AddDynamicLibraryByPath_00451A10(fullPath_00451A10, flags);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -22,4 +22,3 @@ bool C::Begin(unsigned flags)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

@@ -43,4 +43,3 @@ bool cSC4MySimDispatch_00433200::StartPathLeg()
 }
 #pragma code_seg()
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

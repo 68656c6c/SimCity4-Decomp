@@ -26,4 +26,3 @@ void FUN_00857100_00857100(unsigned* spans, int n, cGZBufferSurfaceDesc dst, cGZ
     } while (--n);
 }
 #pragma code_seg()
-// submitted: l4-a; model claude-opus-5-5

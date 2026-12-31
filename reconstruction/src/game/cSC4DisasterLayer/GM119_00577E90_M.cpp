@@ -2,7 +2,11 @@
 struct G119_A_00577E90 { D4(a) D4(b) D4(c) D4(d) D4(e) D4(f) D4(g) D4(h) D4(i) D4(j) D4(k) D4(l) D4(m) D4(n) D4(o) D4(p) D4(q) D4(r) D4(s) D4(t) D4(u) D4(v) D4(w) D4(x) D4(y)
    virtual void e1(); virtual void e2(); virtual void e3();
    virtual void M19C(); };
-struct G119_B_00577E90 { D4(a) D4(b) D4(c) virtual void e1(); virtual void e2(); virtual void M38(); };
+struct G119_B_00577E90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void e1(); virtual void e2(); virtual void M38(); };
 struct G119_P_00577E90 { int vp; void F_00577CA0(); void F_005774C0(unsigned a, int b, int c, int d); };
 extern G119_A_00577E90 *DAT_00b43cec;
 extern G119_B_00577E90 *DAT_00b43d5c;

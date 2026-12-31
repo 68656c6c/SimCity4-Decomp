@@ -6,9 +6,9 @@ struct G213H_007E8B90 { void Fn(); void Fm(); };
 struct G213V_007E8B90 { G213E_007E8B90 **s; G213E_007E8B90 **f; G213E_007E8B90 **e; };
 extern G213G_007E8B90 *DAT_00b43cec;
 struct G213_007E8B90 {
-	char pad_0xad0[0x1a4];
+	char unknown_0x00[0x1a4];
 	G213V_007E8B90 v[5];
-	char pad_0xad1[0x2d4 - 0x1a4 - 60];
+	char unknown_0x1e0[0x2d4 - 0x1a4 - 60];
 	bool f2d4, f2d5, f2d6;
 	char pad_0x2d7[0x2dc - 0x2d7];
 	G213F_007E8B90 *p2dc;

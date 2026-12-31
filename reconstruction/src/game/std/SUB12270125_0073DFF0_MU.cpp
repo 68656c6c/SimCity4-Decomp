@@ -174,7 +174,3 @@ void cSTESurfaceWater_0073E350::FillBasin(long start, tBrushContext_0073E350 *co
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: alfrothull; model claude-opus-5-6
-// merge-into: src/game/std/SUB12270125_0073DFF0_MU.cpp
-// merge-vas: 0073E350

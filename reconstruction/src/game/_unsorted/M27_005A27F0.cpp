@@ -11,7 +11,6 @@ typedef unsigned int u32;
 u32* __fastcall FUN_005a27a0(u32*, int, u32*);
 #define CALL27A0(p) FUN_005a27a0((u32*)(p), 0, 0)
 void FUN_0059f4e0();
-void FUN_005e5620(u32);
 extern u32 PTR_FUN_00aa0a14[];
 void FUN_00975428();
 
@@ -21,7 +20,7 @@ u32 * __fastcall FUN_005a27a0(u32 *a, int dummy, u32 *p2);
 u32 __fastcall FUN_005a27f0(u32 t, int dummy, unsigned char f)
 {
 	FUN_0059f4e0();
-	if (f & 1) FUN_005e5620(t);
+	if (f & 1) operator delete((void *)t);
 	return t;
 }
 
@@ -35,7 +34,7 @@ u32 * __fastcall FUN_005a3c00(u32 *a, int dummy, unsigned char f)
 {
 	*a = (u32)PTR_FUN_00aa0a14;
 	FUN_00975428();
-	if (f & 1) FUN_005e5620((u32)a);
+	if (f & 1) operator delete((void *)((u32)a));
 	return a;
 }
 

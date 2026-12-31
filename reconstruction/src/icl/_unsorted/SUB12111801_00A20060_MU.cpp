@@ -83,4 +83,3 @@ unsigned char *lib_A201F0_00A20060(unsigned char *dst, unsigned char *c1, unsign
 	return dst + 1;
 }
 #pragma code_seg()
-// submitted: n3-a; model opus

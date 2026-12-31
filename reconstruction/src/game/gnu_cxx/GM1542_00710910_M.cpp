@@ -1,4 +1,3 @@
-//@@block 00710910
 #include <hash_set>
 struct H710 { size_t operator()(unsigned short v) const { return v; } };
 template class std::hash_set<unsigned short, H710>;

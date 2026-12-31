@@ -1,4 +1,3 @@
-//@@block 0048AA80
 #include <hash_map>
 #include <hash_set>
 struct Auto_48A_0048AA80 {

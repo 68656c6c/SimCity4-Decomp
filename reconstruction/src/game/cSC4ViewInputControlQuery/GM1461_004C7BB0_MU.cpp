@@ -1,4 +1,3 @@
-//@@block 004C7BB0
 struct M304_004C7BB0 {
     virtual void v0_004C7BB0();
     virtual void v1_004C7BB0();
@@ -78,8 +77,7 @@ char __cdecl G304_004C7BB0_004C7BB0(int a, int b, char flag, int id)
                 Sub_004C3C50_004C7BB0(a, b, &t);
                 o.f34 = (float)t * 0.01f;
             }
-            void* a_96 = &o.f34;
-            DAT_00b43da4_004C7BB0->E19(id, &o.f2c, a_96, 1);
+            DAT_00b43da4_004C7BB0->E19(id, &o.f2c, &o.f34, 1);
         }
         return 1;
     }

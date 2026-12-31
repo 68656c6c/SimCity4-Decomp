@@ -1,23 +1,27 @@
-//@@block 005290F0
-#define D1_005290F0(a) virtual void a();
-#define D4_005290F0(a) D1_005290F0(a##0) D1_005290F0(a##1) D1_005290F0(a##2) D1_005290F0(a##3)
-void *__cdecl Alloc_0090CF54_005290F0(unsigned n);
-void __cdecl Free_0090CF63_005290F0(void *p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct Vec_5290F0_005290F0 { char *b, *e, *c; void Assign_4089b0(Vec_5290F0_005290F0 *src, int pos, int n, void *al); };
 struct Str_5290F0_005290F0 { void *vt; char *b, *e, *c; int z; };
 struct Out_5290F0_005290F0 { void *vt; Vec_5290F0_005290F0 v; int z; };
-#define SINIT_005290F0(s) s.b = 0; s.e = 0; s.c = 0; s.b = (char *)Alloc_0090CF54_005290F0(8); s.e = s.b; s.c = s.b + 8; *s.b = 0; s.vt = (void *)0xa80810; s.z = 0;
-#define SFREE_005290F0(s) s.vt = (void *)0xa80810; if (s.b) Free_0090CF63_005290F0(s.b);
-struct SV_5290F0_005290F0 { D4_005290F0(a) D4_005290F0(b) D4_005290F0(c) D1_005290F0(d0) virtual void V13(unsigned); };
-struct Q_5290F0_005290F0 { D1_005290F0(a0) D1_005290F0(a1) virtual void Release(); D4_005290F0(b) D4_005290F0(c) D1_005290F0(d) virtual unsigned V12(); };
+#define SINIT_005290F0(s) s.b = 0; s.e = 0; s.c = 0; s.b = (char *)RZSTLAlloc(8); s.e = s.b; s.c = s.b + 8; *s.b = 0; s.vt = (void *)0xa80810; s.z = 0;
+#define SFREE_005290F0(s) s.vt = (void *)0xa80810; if (s.b) RZSTLFree(s.b);
+struct SV_5290F0_005290F0 {
+    virtual void a0(); virtual void a1(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void vfn_0x30();
+    virtual void V13(unsigned); };
+struct Q_5290F0_005290F0 { virtual void a0(); virtual void a1(); virtual void Release();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void vfn_0x2c();
+    virtual unsigned V12(); };
 struct P_5290F0_005290F0 { virtual bool V0(unsigned, Q_5290F0_005290F0 **); };
-struct T_5290F0_005290F0 { char pad_0xad[0xa50]; P_5290F0_005290F0 *p; Out_5290F0_005290F0 *F(Out_5290F0_005290F0 *out); };
+struct T_5290F0_005290F0 { char unknown_0x00[0xa50]; P_5290F0_005290F0 *p; Out_5290F0_005290F0 *F(Out_5290F0_005290F0 *out); };
 #pragma code_seg(".text$005290F0")
 Out_5290F0_005290F0 *T_5290F0_005290F0::F(Out_5290F0_005290F0 *out)
 {
     Out_5290F0_005290F0 *o;
-    Out_5290F0_005290F0 * c_98 = out;
-    out = c_98;
     {
         Q_5290F0_005290F0 *q;
         Str_5290F0_005290F0 s;

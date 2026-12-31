@@ -7,9 +7,9 @@ struct ARC_005AAE80_005AAE80 {
     ARC_005AAE80_005AAE80 &operator=(const ARC_005AAE80_005AAE80 &o);
 };
 struct Part_005AAE80_005AAE80 {
-    char pad_0xad0[0xb];
+    char unknown_0x00[0xb];
     unsigned char enabled;       // +0xb
-    char pad_0xad0c[4];
+    char unknown_0x0c[4];
     ARC_005AAE80_005AAE80 geom;           // +0x10
 };
 struct ISrc_005AAE80_005AAE80 {
@@ -21,7 +21,7 @@ struct ISrc_005AAE80_005AAE80 {
     virtual Part_005AAE80_005AAE80 *GetAt(unsigned i);  // +0x18
 };
 struct cSC4GeometrySourcedParticlesEffect_005AAE80_005AAE80 {
-    char pad_0xad0[0x248];
+    char unknown_0x00[0x248];
     std::vector<ARC_005AAE80_005AAE80> parts;          // +0x248
     ISrc_005AAE80_005AAE80 *src;          // +0x254
     void Update_005AAE80();
@@ -51,4 +51,3 @@ void cSC4GeometrySourcedParticlesEffect_005AAE80_005AAE80::SetGeometrySource(ISr
     Update_005AAE80();
 }
 #pragma code_seg()
-// submitted: e1-a; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 00463350
 #include "gzcom.h"
 struct cT304_00463350_00463350 { };
 struct E8_00463350_00463350 { uint32_t a, b; };
@@ -55,4 +54,3 @@ void cV304_00463350_00463350::insert_n(E8_00463350_00463350 *pos, uint32_t n, co
         }
     }
 }
-// submitted: c3-a; model opus

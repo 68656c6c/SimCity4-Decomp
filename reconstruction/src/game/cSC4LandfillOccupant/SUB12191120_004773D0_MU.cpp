@@ -14,4 +14,3 @@ void Bounds_004773D0::Update()
     maximum.z = c.z + 8.0f;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model GPT-6

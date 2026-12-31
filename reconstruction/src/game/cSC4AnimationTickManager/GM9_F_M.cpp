@@ -1,6 +1,6 @@
 #include "cRZTimer.h"
 struct cSC4AnimationTickManager {
-	char pad_0xad[0x8d]; bool autoStep; char pad_0xad2[2]; int stepInterval; char pad_0xad3[4]; cRZTimer timer;
+	char unknown_0x00[0x8d]; bool autoStep; char unknown_0x8e[2]; int stepInterval; char unknown_0x94[4]; cRZTimer timer;
 	void EnableAutoStep(bool en, int interval);
 };
 

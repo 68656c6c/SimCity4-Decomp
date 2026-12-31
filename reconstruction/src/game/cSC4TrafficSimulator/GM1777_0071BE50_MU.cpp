@@ -1,14 +1,13 @@
 #include <list>
-//@@block 0071BE50
-extern "C" void *FUN_0090cf54_0071BE50(unsigned);
-extern "C" void FUN_0090cf63_0071BE50(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 template <class T> struct GAl838_0071BE50 {
   typedef T value_type; typedef T* pointer; typedef const T* const_pointer; typedef T& reference; typedef const T& const_reference;
   typedef size_t size_type; typedef ptrdiff_t difference_type;
   template <class U> struct rebind { typedef GAl838_0071BE50<U> other; };
   GAl838_0071BE50() {} GAl838_0071BE50(const GAl838_0071BE50 &) {} template <class U> GAl838_0071BE50(const GAl838_0071BE50<U> &) {}
-  T *allocate(size_t n, const void * = 0) { return (T *)FUN_0090cf54_0071BE50(n * sizeof(T)); }
-  void deallocate(T *p, size_t) { FUN_0090cf63_0071BE50(p); }
+  T *allocate(size_t n, const void * = 0) { return (T *)RZSTLAlloc(n * sizeof(T)); }
+  void deallocate(T *p, size_t) { RZSTLFree(p); }
   size_t max_size() const { return size_t(-1) / sizeof(T); }
   void construct(T *p, const T &v) { new (p) T(v); } void destroy(T *p) { p->~T(); }
 };
@@ -20,7 +19,7 @@ struct PV838_0071BE50 {
     PV838_0071BE50 &operator=(const PV838_0071BE50 &o); // 0x461210
 };
 struct VecU8_838_0071BE50 : PV838_0071BE50 {
-    ~VecU8_838_0071BE50() { if (b) FUN_0090cf63_0071BE50(b); }
+    ~VecU8_838_0071BE50() { if (b) RZSTLFree(b); }
 };
 struct Val8_838_0071BE50 {
     unsigned short key, f2, f4;
@@ -36,12 +35,12 @@ inline void Erase838_0071BE50(L838_0071BE50::iterator it) {
     std::_List_node_base *nx = n->_M_next, *pv = n->_M_prev;
     pv->_M_next = nx;
     nx->_M_prev = pv;
-    if (n->_M_data.v.b) FUN_0090cf63_0071BE50(n->_M_data.v.b);
-    FUN_0090cf63_0071BE50(n);
+    if (n->_M_data.v.b) RZSTLFree(n->_M_data.v.b);
+    RZSTLFree(n);
 }
-struct Pt8_838_0071BE50 { unsigned char f0, f1, f2, f3, f4, f5; char pad_0xad[10]; L838_0071BE50 links; };
+struct Pt8_838_0071BE50 { unsigned char f0, f1, f2, f3, f4, f5; char unknown_0x06[10]; L838_0071BE50 links; };
 struct PF8_838_0071BE50 { bool F(int, int, int, int, int *, VecU8_838_0071BE50 *, VecU8_838_0071BE50 *); }; // 0x725170
-struct W8_838_0071BE50 { char pad_0xad[0x108]; PF8_838_0071BE50 *f108; void Link(Pt8_838_0071BE50 *a, Pt8_838_0071BE50 *b); };
+struct W8_838_0071BE50 { char unknown_0x00[0x108]; PF8_838_0071BE50 *f108; void Link(Pt8_838_0071BE50 *a, Pt8_838_0071BE50 *b); };
 #pragma code_seg(".text$0071BE50")
 void W8_838_0071BE50::Link(Pt8_838_0071BE50 *a, Pt8_838_0071BE50 *b)
 {

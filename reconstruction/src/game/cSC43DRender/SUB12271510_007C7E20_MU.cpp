@@ -34,7 +34,8 @@ struct cPlane_007C7E20
 class cTerrain_007C7E20
 {
 public:
-	SLOT4_007C7E20(0x0) SLOT_007C7E20(0x10) SLOT_007C7E20(0x14) SLOT_007C7E20(0x18)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual int GetCellCountX();                               // +0x1c
 	virtual int GetCellCountZ();                               // +0x20
 };
@@ -141,4 +142,3 @@ bool cSC43DRender_007C7E20::PickTerrainAlways(const cS3DVector3 &origin, const c
 	return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 004B2510
 #include <hash_map>
 #include <vector>
 struct H1500_4B2510 { size_t operator()(unsigned long k) const { return k; } };

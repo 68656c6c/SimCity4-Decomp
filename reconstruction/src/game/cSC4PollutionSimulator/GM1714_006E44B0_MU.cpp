@@ -13,7 +13,7 @@ struct I6E_006E44B0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual vo
              virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
              virtual float* Get(); };
 struct P6E_006E44B0 {
-    char pad_0xad[0xd8]; I6E_006E44B0* sim;
+    char unknown_0x00[0xd8]; I6E_006E44B0* sim;
     char pad_0xdc[0x228 - 0xdc]; float f228;
     void SimulationBegin();
 };

@@ -1,17 +1,20 @@
-//@@block 00451ED0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct App_451 { V4 V4 V4 V1 V1 virtual void Slot14(); void DoPrefs(int); void Launch(); bool Oblit(); };
+struct App_451 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void Slot14(); void DoPrefs(int); void Launch(); bool Oblit(); };
 struct Tmr_451 { void Restart(); };
 struct G_451 { V16 V16 V4 V4 V1 V1 V1 virtual void Slot43(); };
 extern G_451* DAT_00b43ca8;
-struct Msg_451 { V4 virtual unsigned GetType(); };
+struct Msg_451 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned GetType(); };
 struct Sub_451 {
-    char pad_0xad[0x40]; int m40; char pad_0x44[0x374 - 0x44]; Tmr_451 tmr;
+    char unknown_0x00[0x40]; int m40; char pad_0x44[0x374 - 0x44]; Tmr_451 tmr;
     bool DoMessage(Msg_451* m);
 };
 #pragma code_seg(".text$00451ED0")

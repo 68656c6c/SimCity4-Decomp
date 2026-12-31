@@ -24,8 +24,17 @@ struct cS3DVector3 {
     __forceinline float Dot(const cS3DVector3 &o) const { return x * o.x + y * o.y + z * o.z; }
     __forceinline cS3DVector3 operator-() const { return cS3DVector3(-x, -y, -z); }
 };
-struct cISC4Occupant_00568570 { V4 V4 V1 V1 V1 virtual void GetBoundingCityCells(cCellRect *bounds); };                    // +0x2c
-struct cISC4WaterMap_00568570 { V4 V4 V4 V1 virtual bool IsWaterCell(long cellX, long cellZ); };                           // +0x34
+struct cISC4Occupant_00568570 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void GetBoundingCityCells(cCellRect *bounds); };                    // +0x2c
+struct cISC4WaterMap_00568570 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual bool IsWaterCell(long cellX, long cellZ); };                           // +0x34
 extern cISC4WaterMap_00568570 *g_b43cf0_00568570;
 extern cISTETerrain *g_b43cf4_00568570;
 struct cSC4Watercraft_00568570 {
@@ -92,4 +101,3 @@ void cSC4Watercraft_00568570::Crash_DetermineCase()
         StartCrash_00568570(0x47);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

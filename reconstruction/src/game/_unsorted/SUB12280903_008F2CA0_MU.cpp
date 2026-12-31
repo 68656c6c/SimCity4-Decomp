@@ -214,4 +214,3 @@ void RastCtx_008F2CA0::SetupLine(RastVtx_008F2CA0 *a, RastVtx_008F2CA0 *b, int u
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model Claude Opus 5.6

@@ -22,4 +22,3 @@ void *lib_A1E480_00A1E480(int w, int h, int bpp, int *out, int levels, int mask)
 	return Gimex_Alloc_00A1E480_00A1E480(*out);
 }
 #pragma code_seg()
-// submitted: noratheexplora

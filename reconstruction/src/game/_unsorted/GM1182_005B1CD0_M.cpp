@@ -1,8 +1,7 @@
-//@@block 005B1CD0
 struct El5 { int a, b, c, d; };
 struct VV5 { void *a, *b, *c; int d; };
-void *__cdecl FUN_0090cf54(int);
-void __cdecl FUN_0090cf63(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct T5b {
     El5 *first, *last;
     unsigned char Erase_005b1790(El5 *f, El5 *l);
@@ -12,7 +11,7 @@ struct T5b {
 #pragma code_seg(".text$005B1CD0")
 void T5b::F(unsigned n)
 {
-    unsigned char *p = (unsigned char *)FUN_0090cf54(8);
+    unsigned char *p = (unsigned char *)RZSTLAlloc(8);
     *p = 0;
     VV5 v;
     v.a = p;
@@ -27,7 +26,7 @@ void T5b::F(unsigned n)
     {
         Fill_005b1530(last, n - (last - first), &v);
     }
-    FUN_0090cf63(p);
+    RZSTLFree(p);
 }
 #pragma code_seg()
 

@@ -1,4 +1,3 @@
-//@@block 006FCC10
 void *__stdcall FUN_00413dd0_006FCC10(int a, int b);
 struct N317_006FCC10 { N317_006FCC10 *a, *b; };
 struct I317_006FCC10 { N317_006FCC10 *p; I317_006FCC10(N317_006FCC10 *q) : p(q) {} I317_006FCC10(const I317_006FCC10 &o) : p(o.p) {} };

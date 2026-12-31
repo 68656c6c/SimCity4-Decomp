@@ -137,4 +137,3 @@ void cSC4LightingManager_007DAE70_007DAE70::FindHillShadows()
 	changedCells = changed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

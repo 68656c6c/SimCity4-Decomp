@@ -1,4 +1,3 @@
-//@@block 005D3450
 #include <map>
 struct gm1222_T20 { int a[5]; };
 typedef std::map<int, gm1222_T20> gm1222_Map;

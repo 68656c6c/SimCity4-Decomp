@@ -1,4 +1,3 @@
-//@@block 004B6090
 #include <string>
 class __declspec(novtable) cIGZString_004B6090 {
 public:

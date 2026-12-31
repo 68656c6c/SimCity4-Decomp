@@ -2,7 +2,8 @@
 #define D4(n) D1(n##a) D1(n##b) D1(n##c) D1(n##d)
 #define D16(n) D4(n##a) D4(n##b) D4(n##c) D4(n##d)
 struct O2 {
-    D4(a) D4(b)
+    virtual void zaa(); virtual void zab(); virtual void zac(); virtual void zad();
+    virtual void zba(); virtual void zbb(); virtual void zbc(); virtual void zbd();
     virtual void slot8(float *);
 };
 struct O1 {
@@ -11,7 +12,10 @@ struct O1 {
 };
 struct It { O1 *o; char pad_0x4[0x54 - 4]; It *next; };
 struct Sp {
-    D4(a) D4(b) D4(c) D1(d) D1(e)
+    virtual void zaa(); virtual void zab(); virtual void zac(); virtual void zad();
+    virtual void zba(); virtual void zbb(); virtual void zbc(); virtual void zbd();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
     virtual It *slot14(float, float);
 };
 extern float g_b217f0;

@@ -3,7 +3,6 @@
 #include "gzcom.h"
 #include "cOverlayTexture.h"
 
-//@@block 0073B8A0 0073C9A0
 // cSTEOverlayManager_0073B8A0: AddStaticOverlay adds one overlay record; AddTerrainOverlay covers the whole terrain with one
 // overlay (flags 0x12) of the given texture. Class names from sibling functions, member names inferred.
 struct cS3DVector4_0073B8A0
@@ -112,4 +111,3 @@ int cSTEOverlayManager_0073B8A0::AddTerrainOverlay(int textureId)
 	return AddStaticOverlay(texture, cells, transform, flags);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -41,4 +41,3 @@ void ConvertObjectArrayToProperties_004783A0(cISCPropertyHolder_004783A0 *holder
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

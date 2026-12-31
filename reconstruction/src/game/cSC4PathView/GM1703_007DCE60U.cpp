@@ -3,7 +3,7 @@
 #pragma intrinsic(sqrt)
 inline void Normalize(cS3DVector3 &v) { float inv = 1.0f / v.Length(); v.x *= inv; v.y *= inv; v.z *= inv; }
 struct P7D_007DCE60 {
-    char pad_0xad[0x10];
+    char unknown_0x00[0x10];
     float w;
     void F(cS3DVector3 *a, cS3DVector3 *b, cS3DVector3 *o1, cS3DVector3 *o2);
 };

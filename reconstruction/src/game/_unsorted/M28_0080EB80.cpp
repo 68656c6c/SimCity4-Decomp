@@ -1,33 +1,32 @@
 typedef unsigned int uint;
-typedef unsigned int undefined4;
 typedef int code(...);
-undefined4  FUN_0080eb80();
-undefined4  FUN_0080eda0();
-undefined4  FUN_0080edf0();
-undefined4  FUN_0080ee40();
+unsigned int  FUN_0080eb80();
+unsigned int  FUN_0080eda0();
+unsigned int  FUN_0080edf0();
+unsigned int  FUN_0080ee40();
 int __fastcall FUN_00811b80(int arg1);
 int __fastcall FUN_00811c90(int *arg1);
 
 #pragma code_seg(".text$0080EB80")
-undefined4  FUN_0080eb80()
+unsigned int  FUN_0080eb80()
 {
   return 0x42bf1e18;
 }
 
 #pragma code_seg(".text$0080EDA0")
-undefined4  FUN_0080eda0()
+unsigned int  FUN_0080eda0()
 {
   return 0xc2bf1e04;
 }
 
 #pragma code_seg(".text$0080EDF0")
-undefined4  FUN_0080edf0()
+unsigned int  FUN_0080edf0()
 {
   return 0x2bf1dfa;
 }
 
 #pragma code_seg(".text$0080EE40")
-undefined4  FUN_0080ee40()
+unsigned int  FUN_0080ee40()
 {
   return 0xc2bf1dc5;
 }

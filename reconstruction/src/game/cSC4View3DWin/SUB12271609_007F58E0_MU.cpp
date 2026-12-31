@@ -163,4 +163,3 @@ bool cSC4View3DWin_007F58E0::DoMessage(cIGZWin *window, cGZMessage &message)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

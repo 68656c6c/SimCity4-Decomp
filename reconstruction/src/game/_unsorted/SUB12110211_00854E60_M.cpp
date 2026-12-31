@@ -24,4 +24,3 @@ void __stdcall Fill_00854E60(unsigned* spans, int n, cGZBufferSurfaceDesc* dst, 
         }
     } while (--n);
 }
-// submitted: g3-a; model opus

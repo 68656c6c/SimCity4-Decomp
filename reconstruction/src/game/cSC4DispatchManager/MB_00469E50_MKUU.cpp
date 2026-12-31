@@ -1,35 +1,38 @@
-//@@block 00469E50
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Trip854_00469E50_00469E50 { int a, b, c; };
-struct Sub854_00469E50_00469E50 { V4 V4 V1 virtual void Set(Trip854_00469E50_00469E50* p); };
-struct X854_00469E50_00469E50 { V1 virtual void AddRef(); };
+struct Sub854_00469E50_00469E50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void Set(Trip854_00469E50_00469E50* p); };
+struct X854_00469E50_00469E50 { virtual void vfn_0x00(); virtual void AddRef(); };
 struct Obj854_00469E50_00469E50 {
-  V1
+  virtual void vfn_0x00();
   virtual void AddRef();
   virtual void Release();
   virtual Sub854_00469E50_00469E50* GetSub();
   virtual void Init();
-  V4
+  virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
   virtual void SetId(unsigned);
-  V4
+  virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
   virtual unsigned short GetType();
-  V1 V1
+  virtual void vfn_0x3c(); virtual void vfn_0x40();
   virtual void SetX(X854_00469E50_00469E50*);
   virtual X854_00469E50_00469E50* GetX();
 };
-struct Disp854_00469E50_00469E50 { V4 V4 virtual X854_00469E50_00469E50* Create(int, int, unsigned*); virtual void Attach(X854_00469E50_00469E50*, unsigned*); };
+struct Disp854_00469E50_00469E50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual X854_00469E50_00469E50* Create(int, int, unsigned*); virtual void Attach(X854_00469E50_00469E50*, unsigned*); };
 struct Info854_00469E50_00469E50 { unsigned id; int x4; unsigned w8; int xc; int x10; int x14; int x18; int x1c; X854_00469E50_00469E50* x20; int x24; Obj854_00469E50_00469E50* x28; };
 struct DM854_00469E50_00469E50 {
-  V4 V4 V4 V1 V1 V1
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
   virtual Disp854_00469E50_00469E50* GetDisp_00469E50_00469E50(unsigned);
-  V1 V1
+  virtual void vfn_0x40(); virtual void vfn_0x44();
   virtual Obj854_00469E50_00469E50* GetFree_00469E50_00469E50();
-  char pad_0xad[0x2c];
+  char unknown_0x04[0x2c];
   Obj854_00469E50_00469E50** b;
   Obj854_00469E50_00469E50** e;
   int x38;
@@ -86,8 +89,7 @@ bool DM854_00469E50_00469E50::InitDispatch(Info854_00469E50_00469E50* p)
     else
     {
         X854_00469E50_00469E50* x = d->Create(p->x14, p->x1c, &p->w8);
-        X854_00469E50_00469E50* c_4 = x;
-        if (!c_4)
+        if (!x)
         {
             return false;
         }

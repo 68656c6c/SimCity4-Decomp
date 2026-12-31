@@ -10,9 +10,9 @@ struct G155P_00662010 {
 };
 struct G155_00662010 {
     virtual void s0();
-    char pad_0xad[0x20];
+    char unknown_0x04[0x20];
     G155Ob2_00662010 *o;
-    char pad_0xad2[4];
+    char unknown_0x28[4];
     bool f2c;
     bool DoMessage(G155Msg_00662010 *m);
 };

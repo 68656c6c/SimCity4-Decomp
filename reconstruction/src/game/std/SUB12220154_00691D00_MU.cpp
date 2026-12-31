@@ -38,4 +38,3 @@ void cSC4BudgetSimulator_00691D00::GetDepartmentBudgetsInGroup(unsigned group, s
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

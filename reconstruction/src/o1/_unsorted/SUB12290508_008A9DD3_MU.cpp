@@ -684,4 +684,3 @@ extern "C" ScanConverter *NewScanConverter(Memory *mem, short contourCount, shor
 	return sc;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

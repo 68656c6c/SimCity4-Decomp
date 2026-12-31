@@ -49,4 +49,3 @@ void cSC4AudioAEMSEventSystem_004E1E10::LoadSoundBank(int a, int b)
 	Load(sResourceKey_004E1E10(0, 0x8a5971c5, instance));
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

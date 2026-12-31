@@ -33,6 +33,3 @@ void cSC4AutomataController::DoAnimationTick(int, const G187T_00515080 &elapsed)
 	mTime += elapsed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/tControllerTime/GM187_00515080_M.cpp
-// merge-vas: 00515200

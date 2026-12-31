@@ -40,4 +40,3 @@ int __cdecl MssRingRead_00873440(MssRing_00873440 *ring, int count, int unused, 
     return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

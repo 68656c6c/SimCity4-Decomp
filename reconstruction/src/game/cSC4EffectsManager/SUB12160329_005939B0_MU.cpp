@@ -44,4 +44,3 @@ bool Mgr_005939B0::CreateVisualEffect(const char* s, Eff_005939B0** out)
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

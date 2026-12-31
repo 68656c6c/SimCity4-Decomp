@@ -36,4 +36,3 @@ void __cdecl RgbToHsvF_0098A070(u8_0098A070 r, u8_0098A070 g, u8_0098A070 b, flo
 		*h = *h + 360.0f;
 }
 #pragma code_seg()
-// submitted: noratheexplora

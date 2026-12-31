@@ -21,7 +21,7 @@ struct G269S_00458A90 {
 };
 void __cdecl FUN_005da580_269(G269S_00458A90* s, void* v);
 struct G269T_00458A90 {
-    char pad_0xad[0x30]; int f30; char f34[12]; char f40[12]; unsigned char f4c, f4d; int f50;
+    char unknown_0x00[0x30]; int f30; char f34[12]; char f40[12]; unsigned char f4c, f4d; int f50;
     bool Base(G269S_00458A90* s);
     bool Write(G269S_00458A90* s);
 };

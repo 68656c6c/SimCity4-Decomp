@@ -21,10 +21,6 @@ struct sStrCD5_008FC0F6 { virtual void V0_008FC0F6(); std::string s; uint32_t rc
 // ---- cHTMLDocument_008FC0F6 model (names inferred) ----
 #define FLD_008FC0F6(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx4_008FC0F6 {};
-template <int N> struct Fill4_008FC0F6 : Fill4_008FC0F6<N - 1> { virtual void f(Idx4_008FC0F6<N>) = 0; };
-template <> struct Fill4_008FC0F6<0> {};
-
 // ---- vcall_008FC0F6 helpers (work/d7/prelude.txt) ----
 template <int N> struct Idx_008FC0F6 {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008FC0F6<N>) = 0; };
@@ -115,7 +111,3 @@ bool cHWTop4_008FC0F6::Init()
 }
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// improves: 008FC0F6
-
-// submitted: noratheexplora; model Claude Opus 5.5

@@ -1,6 +1,6 @@
-#define D8(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d(); virtual void n##e(); virtual void n##f(); virtual void n##g(); virtual void n##h();
 struct G120_S005DA600_005DA600 {
-    D8(a)
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void z0(); virtual void z1(); virtual void z2(); virtual void z3();
     virtual void W(int v);
 };

@@ -1,4 +1,3 @@
-//@@block 0068ECF0
 // cSC4AuraSimulator_0068ECF0: adds (or takes back) the aura an occupant spreads over the simulator's grids.
 #include <map>
 #include <vector>
@@ -205,4 +204,3 @@ departmentDone:
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

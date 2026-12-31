@@ -69,7 +69,7 @@ struct cSTETerrain_00743550 {
  virtual void d66();
  virtual void d67();
  virtual void S110(int a, int b, void *c, int d);
-	char pad_0xad[0x20]; G175_Cx_00743550 *p24; char pad_0xad2[0x18]; char blk[0x3c]; float f7c;
+	char unknown_0x04[0x20]; G175_Cx_00743550 *p24; char unknown_0x28[0x18]; char blk[0x3c]; float f7c;
 	bool SetSeaLevel(float v);
 };
 void G175_Ev_00743550(unsigned id, int a, int b, int c, int d);

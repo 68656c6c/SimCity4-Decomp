@@ -1,4 +1,3 @@
-//@@block 0075DF70
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,11 +6,25 @@
 #define V64 V16 V16 V16 V16
 struct Key818 { unsigned a, b, c; };
 struct Sys818 { V64 V4 V1 virtual void Reg(void*, int); };
-struct Com818 { V1 V1 V1 virtual char Q(unsigned, unsigned, void*); };
-struct Res818 { V4 V4 V1 V1 virtual int N(); };
-struct Mg818 { V1 V1 virtual void Release(); V4 V4 V1 virtual char Get(Key818*, int, Res818**, int); };
-struct Tb818 { V4 V1 V1 virtual char Get(Key818*, int*); };
-struct Fc818 { V4 V1 virtual void Q(unsigned, unsigned, Tb818**); };
+struct Com818 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Q(unsigned, unsigned, void*); };
+struct Res818 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual int N(); };
+struct Mg818 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c();
+    virtual char Get(Key818*, int, Res818**, int); };
+struct Tb818 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual char Get(Key818*, int*); };
+struct Fc818 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Q(unsigned, unsigned, Tb818**); };
 Fc818* FUN_008793ec();
 Com818* FUN_0090ddf1();
 void ReadTuningParameters_0075DCE0();

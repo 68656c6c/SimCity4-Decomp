@@ -1,13 +1,12 @@
 #include <vector>
 #include <map>
 #include "cRZTimer.h"
-//@@block 00704120
 void *__cdecl RZAlloc_70_00704120(unsigned int);
 template <class T> struct W_prmw_00704120 { T v; W_prmw_00704120() {} W_prmw_00704120(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00704120 &operator=(T x) { v = x; return *this; } };
 template <class T> struct Z_prmz_00704120 { T v; Z_prmz_00704120() : v(0) {} Z_prmz_00704120(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } Z_prmz_00704120 &operator=(T x) { v = x; return *this; } };
 struct Calib_70_00704120 { float rate; int d[9]; Calib_70_00704120(); };
 struct Date_70_00704120 { int d[4]; Date_70_00704120(unsigned int, unsigned int, unsigned int); };
-struct TNode_70_00704120 { Z_prmz_00704120<char> color; char pad_0xad[3]; Z_prmz_00704120<TNode_70_00704120 *> parent; TNode_70_00704120 *left; TNode_70_00704120 *right; int kv[8]; };
+struct TNode_70_00704120 { Z_prmz_00704120<char> color; char unknown_0x01[3]; Z_prmz_00704120<TNode_70_00704120 *> parent; TNode_70_00704120 *left; TNode_70_00704120 *right; int kv[8]; };
 struct Map_70_00704120 {
     TNode_70_00704120 *h; W_prmw_00704120<int> n; int cmp;
     __forceinline Map_70_00704120()

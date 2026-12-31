@@ -1,4 +1,3 @@
-//@@block 006FACE0
 #include <list>
 #include <vector>
 #include <stddef.h>

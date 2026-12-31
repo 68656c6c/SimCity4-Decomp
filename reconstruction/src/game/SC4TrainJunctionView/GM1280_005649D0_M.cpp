@@ -1,4 +1,3 @@
-//@@block 005649D0
 struct G1280I_005649D0 { virtual void a0() = 0; };
 struct cRZUnknown_005649D0 { cRZUnknown_005649D0(); virtual void b0(); int rc; };
 struct G1280Z_005649D0 { int v; G1280Z_005649D0() : v(0) {} };

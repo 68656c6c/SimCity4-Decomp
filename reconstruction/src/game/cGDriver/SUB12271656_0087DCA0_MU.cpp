@@ -63,4 +63,3 @@ void cGDriver::SwapVertexColors(int32_t count, uint32_t gdType, const void *indi
 
 }  // namespace nSGLGL
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

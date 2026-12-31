@@ -1,10 +1,6 @@
-//@@block 005DC070
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-struct Ser { virtual char QI(unsigned, void *); virtual int AddRef(); virtual int Release(); V1 virtual char Read(void *); };
+struct Ser { virtual char QI(unsigned, void *); virtual int AddRef(); virtual int Release(); virtual void vfn_0x0c(); virtual char Read(void *); };
 struct City { virtual char QI(unsigned, void *); virtual int AddRef(); virtual int Release(); virtual void Init(); };
-struct COM { V1 V1 V1 virtual char GetClassObject(unsigned, unsigned, void *); };
+struct COM { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char GetClassObject(unsigned, unsigned, void *); };
 struct RCity { char pad_u1[0x1a0]; RCity(); };
 struct ALS {
     int m0, m4; void *rec; int mc;

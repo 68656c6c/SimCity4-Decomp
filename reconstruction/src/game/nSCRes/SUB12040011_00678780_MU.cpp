@@ -1,4 +1,3 @@
-//@@block 00678780
 #include <string>
 #include <vector>
 struct __declspec(novtable) G196IS_00678780_00678780 { virtual void f0_00678780() = 0; };
@@ -16,7 +15,7 @@ struct G196Def_00678780_00678780
     std::vector<int> v20;
     G196Def_00678780_00678780();
 };
-struct G196Obj_00678780_00678780 { char pad_0xad[0x68]; G196Def_00678780_00678780 *def; };
+struct G196Obj_00678780_00678780 { char unknown_0x00[0x68]; G196Def_00678780_00678780 *def; };
 struct G196E_00678780_00678780 { char buf[28]; };
 void __cdecl FUN_0067a250_00678780(G196E_00678780_00678780 *ex, const char *msg);
 __declspec(noreturn) void __stdcall FUN_009ef84f_00678780(void *obj, void *ti);
@@ -38,4 +37,3 @@ void __stdcall Parse_00678780(std::vector<G196Str_00678780_00678780> *a, G196Obj
     o->def->name = (*a)[v[0]];
     FUN_0067b3b0_00678780(&o->def->v14, &(*a)[v[1]]);
 }
-// submitted: wave22-a; model claude-opus-5-5

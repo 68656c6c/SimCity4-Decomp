@@ -1,6 +1,6 @@
 struct O271_00517010 { virtual void v0(); virtual void v1(); virtual void Rel(); };
 struct N271_00517010 { N271_00517010 *next; N271_00517010 *prev; O271_00517010 *obj; };
-void __cdecl F271_90CF63(void *p);
+void RZSTLFree(void *block);
 struct L271_00517010 {
     N271_00517010 *l;
     int size;
@@ -18,7 +18,7 @@ void L271_00517010::M()
     while (n != l) {
         N271_00517010 *c = n;
         n = n->next;
-        F271_90CF63(c);
+        RZSTLFree(c);
     }
     l->next = l;
     l->prev = l;

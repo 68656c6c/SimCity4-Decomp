@@ -134,4 +134,3 @@ void cSC4ModelBackgroundLoader_0048E170::ProcessBackgroundThreadToMainThreadComm
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

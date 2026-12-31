@@ -1,4 +1,3 @@
-//@@block 0078F3C0
 struct cIGZWin_0078F3C0_0078F3C0;
 void *__cdecl RZSTLAlloc_0078F3C0_0078F3C0(unsigned n);
 void __cdecl RZSTLFree_0078F3C0_0078F3C0(void *p);

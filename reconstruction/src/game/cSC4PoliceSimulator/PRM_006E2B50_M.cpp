@@ -5,7 +5,7 @@ struct G232V_006E2B50 {
 };
 bool __cdecl G232G_005FF510(void *o, unsigned id, G232V_006E2B50 *v);
 void __cdecl G232S_005FE6B0(void *o, unsigned id, G232V_006E2B50 *v);
-void __cdecl G232F_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct G232O_006E2B50 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
     virtual void *Get();
@@ -17,7 +17,7 @@ struct G232Sv_006E2B50 {
 };
 extern G232Sv_006E2B50 *DAT_00b43dc0;
 struct cSC4PoliceSimulator_006E2B50 {
-    char pad_0xad0[0x88];
+    char unknown_0x00[0x88];
     G232N_006E2B50 *head;
     char pad_0x8c[0xe0 - 0x8c];
     int e0, e4, e8, ec, f0;
@@ -72,7 +72,7 @@ void cSC4PoliceSimulator_006E2B50::ProcessMonthlyCrimeStats()
             G232S_005FE6B0(o->Get(), 0x8a70a0b9, &v);
             if (v.b)
             {
-                G232F_0090CF63(v.b);
+                RZSTLFree(v.b);
             }
         }
     }

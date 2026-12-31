@@ -1,8 +1,4 @@
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 #include <string.h>
 #include <string>
 #include <list>
@@ -15,18 +11,19 @@ typedef unsigned int uint32_t;
 #define VF(t, o) (*(t *)((char *)this + (o)))
 
 struct IS_006A05E0 {
-    V4 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual void R7(unsigned short&);
     virtual void R8(int&);
     virtual void R9(unsigned long&);
-    V1 V1
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void R12(float&);
-    V1 V1
+    virtual void vfn_0x34(); virtual void vfn_0x38();
     virtual void R15(cRZString&);
-    V1 V1
+    virtual void vfn_0x40(); virtual void vfn_0x44();
     virtual bool R18();
 };
-struct IUnk_006A05E0 { V1 V1 virtual void Release(); };
+struct IUnk_006A05E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct AR_006A05E0 { IUnk_006A05E0 *p; AR_006A05E0() : p(0) {} void Reset() { if (p) { IUnk_006A05E0 *t = p; p = 0; t->Release(); } } };
 bool __cdecl SC4ReadGZSerializable_006A05E0(IS_006A05E0*, unsigned long, void*, int);
 void __cdecl ReadStr_006A05E0(IS_006A05E0*, void*);
@@ -37,7 +34,7 @@ struct Entry_006A05E0 {
     AR_006A05E0 p; unsigned long f4; cRZString s; V3p_006A05E0 v; bool f28;
 };
 struct Crime_006A05E0 {
-    char pad_0xad0[5]; bool f5; char pad_0xad6[6];
+    char unknown_0x00[5]; bool f5; char unknown_0x06[6];
     char fc[0x44];
     int f50, f54; unsigned long f58, f5c; float f60; std::vector<unsigned> v64;
     unsigned long f70; int f74, f78, f7c; float f80;
@@ -78,5 +75,3 @@ bool Crime_006A05E0::Read(IS_006A05E0* s)
     return !s->R18();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4CrimeSimulator/GM1783_006A05E0_MU.cpp

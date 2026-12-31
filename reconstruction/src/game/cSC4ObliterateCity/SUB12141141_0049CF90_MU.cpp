@@ -1,4 +1,3 @@
-//@@block 0049CF90
 #include <vector>
 #include "gzcom.h"
 template <class T> struct W_prmw_0049CF90 { T v; W_prmw_0049CF90() {} W_prmw_0049CF90(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0049CF90 &operator=(T x) { v = x; return *this; } };
@@ -42,4 +41,3 @@ cSC4ObliterateCity_0049CF90::cSC4ObliterateCity_0049CF90()
     cursor = 0xf;
 }
 #pragma code_seg()
-// submitted: noratheexplora

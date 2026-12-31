@@ -1,14 +1,13 @@
-//@@block 006FC400
 #include <vector>
 #include "SC4Point.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 typedef unsigned int uint;
 typedef std::vector<SC4Point<float> > PV_006FC400;
 struct Curve_006FC400 { char FUN_005f4620(void *); void FUN_005f4480(PV_006FC400 *); };
-struct IRes_006FC400 { V4 V4 V1 virtual void *s9(uint); };
+struct IRes_006FC400 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void *s9(uint); };
 struct ResSim_006FC400 { void Get(IRes_006FC400 *r, Curve_006FC400 *c1, Curve_006FC400 *c2, Curve_006FC400 *c3, bool flag); };
 #pragma code_seg(".text$006FC400")
 void ResSim_006FC400::Get(IRes_006FC400 *r, Curve_006FC400 *c1, Curve_006FC400 *c2, Curve_006FC400 *c3, bool flag)

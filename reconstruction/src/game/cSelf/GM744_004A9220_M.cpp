@@ -1,16 +1,12 @@
-//@@block 004A9220
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int u32;
-void __cdecl FUN_0090cf63(void*);
-void* __cdecl FUN_0090cf54(unsigned);
+void RZSTLFree(void *block);
+void *RZSTLAlloc(unsigned size);
 struct Node { Node* next; Node* prev; void* val; };
-struct IAlloc { V1 V1 V1 virtual Node* Alloc(unsigned n); virtual void Free(void* p); };
-struct ISys { V4 V1 virtual void Get(u32, u32, IAlloc**); };
+struct IAlloc { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Node* Alloc(unsigned n); virtual void Free(void* p); };
+struct ISys {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(u32, u32, IAlloc**); };
 ISys* __cdecl FUN_008793ec();
 struct SP { IAlloc* p; void dtor(); };
 extern IAlloc* DAT_00b207e0;
@@ -38,15 +34,30 @@ __forceinline Node* mkList(IAlloc*& slot) {
     return n;
 }
 struct Conn {
-    V4 V1 virtual int Id();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int Id();
     virtual void Pos(int*, int*);
-    V1 V1 virtual void* Owner();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void* Owner();
 };
-struct City { V16 V4 V1 virtual void Conns(PList*); };
-struct Region { V16 V4 virtual void Cities(PList*, int); };
+struct City {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual void Conns(PList*); };
+struct Region {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void Cities(PList*, int); };
 extern Region* DAT_00b43d8c;
 char __cdecl FUN_006ceba0(City*, int, int, int*, int*);
-struct Entry { int id; int a; int b; char flag; char pad_0xad[3]; };
+struct Entry { int id; int a; int b; char flag; char unknown_0x0d[3]; };
 __forceinline const u32& max_(const u32& a, const u32& b) { return a < b ? b : a; }
 struct cSelf {
     char p[0x94];
@@ -90,7 +101,7 @@ void cSelf::Run() {
                             u32 old = cur - b;
                             u32 len = max_(old, one) + old;
                             Entry* nb;
-                            if (len) nb = (Entry*)FUN_0090cf54(len << 4);
+                            if (len) nb = (Entry*)RZSTLAlloc(len << 4);
                             else nb = 0;
                             Entry* src = b;
                             Entry* d = nb;
@@ -99,7 +110,7 @@ void cSelf::Run() {
                             }
                             if (d) *d = en;
                             Entry* ne = d + 1;
-                            if (b) FUN_0090cf63(b);
+                            if (b) RZSTLFree(b);
                             b = nb;
                             c = nb + len;
                             e = ne;

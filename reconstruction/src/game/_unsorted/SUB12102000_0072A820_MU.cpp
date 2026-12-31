@@ -12,4 +12,3 @@ bool C13_0072A820::F(R13_0072A820* r, unsigned char dir, R13_0072A820* o)
     return o->x1 >= o->x0;
 }
 #pragma code_seg()
-// submitted: noratheexplora

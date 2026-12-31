@@ -362,4 +362,3 @@ bool cSC4Helicopter_0053A410::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

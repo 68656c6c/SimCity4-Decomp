@@ -62,7 +62,8 @@ class cS3DTextureBinding_00655850 { public: int Release(); };   // 0x8090E0
 class cITextureBindingFactory_00655850
 {
 public:
-	V4 V2
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void GetBinding(const cGZPersistResourceKey &key, cS3DTextureBinding_00655850 **binding);   // +0x18
 };
 cIGZFramework *RZGetFramework();                       // 0x8793EC
@@ -83,17 +84,17 @@ class cSC4UndergroundConnectionOccupant_00655850;
 class cIModelInstance_00655850   // TODO(layout): slot names
 {
 public:
-	V2
+	virtual void vfn_0x00(); virtual void vfn_0x04();
 	virtual void Release();                            // +0x8
-	V1
+	virtual void vfn_0x0c();
 	virtual void SetOwner(cSC4UndergroundConnectionOccupant_00655850 *owner);   // +0x10
 };
 class cIModelResource_00655850
 {
 public:
-	V2
+	virtual void vfn_0x00(); virtual void vfn_0x04();
 	virtual void Release();                            // +0x8
-	V2
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void CreateInstance(int flags, cIModelInstance_00655850 **instance);   // +0x14
 };
 extern cIGZPersistResourceManager *gResourceManager_00655850;   // 0xB46830
@@ -293,4 +294,3 @@ void cSC4UndergroundConnectionOccupant_00655850::CreatePieceModel()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -17,8 +17,6 @@ struct NodeMutex181_009E0E10
 };
 extern NodeMutex181_009E0E10 NodeLock181_009E0E10;                                 // 0x00BAC190
 
-void __cdecl G84L_DelArr_005E5620_009E0E10(void *p) throw();                    // 0x005E5620, malloc_alloc free
-
 // a [start, finish, end_of_storage) block from the node allocator (string / vector storage)
 struct NodeBuf_009E0E10
 {
@@ -33,7 +31,7 @@ struct NodeBuf_009E0E10
 		if (p != 0)
 		{
 			if (n > 128)
-				G84L_DelArr_005E5620_009E0E10(p);
+				operator delete(p);
 			else
 			{
 				NodeObj181_009E0E10 **slot = &FreeList181_009E0E10[(n - 1) >> 3];

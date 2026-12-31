@@ -83,4 +83,3 @@ OStreambufIter_009E00C0 __cdecl PutPaddedString_009E00C0(const char *s, int len,
 	return CopyInline_009E00C0(s, s + len, out);
 }
 #pragma code_seg()
-// submitted: noratheexplora

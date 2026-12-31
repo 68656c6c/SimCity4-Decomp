@@ -7,7 +7,12 @@ struct Dir_0054EB90 { unsigned char v; };
 struct T4eb9_0054EB90 { V16 V16 V4 virtual char f36(int, int, Dir_0054EB90, int, int); };
 struct T2 { V16 V16 V4 virtual char f36(int, int, int, int, int); };
 struct O4eb9_0054EB90 { V16 V16 V16 V1 virtual T2* f49(); };
-struct G4eb9_0054EB90 { V4 V4 V4 V1 V1 V1 virtual O4eb9_0054EB90** f15(int, Dir_0054EB90, int, int); };
+struct G4eb9_0054EB90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual O4eb9_0054EB90** f15(int, Dir_0054EB90, int, int); };
 extern G4eb9_0054EB90* DAT_00b43d54_0054EB90;
 struct C4eb9_0054EB90 { char pad[0x1ec]; int m1ec; T4eb9_0054EB90* m1f0; Dir_0054EB90 d1f4, d1f5; unsigned char b1f6, b1f7; char Fn(int p); };
 #pragma code_seg(".text$0054EB90")
@@ -36,4 +41,3 @@ char C4eb9_0054EB90::Fn(int p)
     return r;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

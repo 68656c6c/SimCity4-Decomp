@@ -57,4 +57,3 @@ bool GrowRowsWithinMask_00603FD0(unsigned int *bits, unsigned int *mask, int wid
 	return changed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

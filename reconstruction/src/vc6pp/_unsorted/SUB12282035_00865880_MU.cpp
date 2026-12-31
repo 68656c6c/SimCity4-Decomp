@@ -71,4 +71,3 @@ int __cdecl FUN_00865880(int value, int event, int index, int handle)
     return result;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

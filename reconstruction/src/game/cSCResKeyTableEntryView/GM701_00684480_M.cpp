@@ -1,26 +1,35 @@
-//@@block 00684480
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-void* __cdecl FUN_005e55e0(int);
 struct Key { int a, b, c; char eq(Key*); };
 struct Var { int v; int* d; int p[3]; void ctor(); void dtor(); void Ref(int, int); };
 struct Rect { int a, b, c, d; };
 struct Tbl { V1 V1 virtual void s2(); V16 V16 V4 V1 V1 V1 virtual void s42(int*, int*); V4 V1 V1 V1 virtual char s50(Rect*); };
 struct Ctl { virtual char q(int, Tbl**); };
-struct Tab { V4 V1 V1 virtual void s6(int, Key*); virtual void s7(int, Key*); V4 V1 V1 virtual unsigned s14(); };
-struct S4 { V1 V1 V1 virtual void s3(int); virtual void s4(int); };
+struct Tab {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void s6(int, Key*); virtual void s7(int, Key*);
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual unsigned s14(); };
+struct S4 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void s3(int); virtual void s4(int); };
 struct W8 { V4 V1 virtual void s5(); V16 V16 V16 V1 virtual void s55(int, int, int, int); virtual void s56(int, int); };
-struct Pick { V1 virtual void s1(); V4 virtual void s6(Var*); virtual void s7(Var*); S4 s4; W8 w8; };
+struct Pick { virtual void vfn_0x00(); virtual void s1();
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void s6(Var*); virtual void s7(Var*); S4 s4; W8 w8; };
 struct PickM { Pick* ctor(); };
 struct Win { V16 V16 V4 V4 V1 virtual int w(); virtual int h(); };
 struct Par { V1 V1 V1 virtual Win* s3(); V16 V16 V4 V1 virtual int s41(W8*); };
 struct View { V4 V1 V1 virtual Par* s6(); V16 V4 V4 V1 V1 V1 virtual Ctl* s34(int); };
 struct Self {
-    V4 V4 V4 V1 virtual void s13(int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void s13(int);
     int p4; View v8; char pad_u1[0xf8]; Tab* tab;
     void save(int);
     void edit();
@@ -59,7 +68,7 @@ void Self::edit()
     tab->s6(row, &key);
     Var v1;
     v1.ctor();
-    void* m = FUN_005e55e0(0x12c);
+    void* m = operator new(0x12c);
     Pick* p;
     if (m)
         p = ((PickM*)m)->ctor();

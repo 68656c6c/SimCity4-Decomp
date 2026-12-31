@@ -1,4 +1,3 @@
-//@@block 005BAD50
 struct P5BA_005BAD50 { int x, y; P5BA_005BAD50 &operator=(const P5BA_005BAD50 &o) { x = o.x; y = o.y; return *this; } };
 struct G45T_005BAD50 { int a, b; P5BA_005BAD50 p[2]; int c, d; G45T_005BAD50 &Assign(const G45T_005BAD50 &o); };
 #pragma code_seg(".text$005BAD50")

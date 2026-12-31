@@ -1,4 +1,3 @@
-//@@block 00434470
 // --- STLport deque of 3-byte elements ---------------------------------------
 struct T3
 {

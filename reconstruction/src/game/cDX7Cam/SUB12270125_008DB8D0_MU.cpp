@@ -50,5 +50,3 @@ void cDX7Cam_008DB8D0::UpdateViewport()
 	MulVecMat_008DB8D0(mVecOut1, mVecIn1, mMatCC);
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,10 +1,14 @@
-//@@block 007C0390
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct IImg_007C0390 { V4 V4 V4 V1 V1 virtual unsigned W(); virtual unsigned H(); };
+struct IImg_007C0390 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual unsigned W(); virtual unsigned H(); };
 struct Rect_007C0390 { int l, t, r, b; __forceinline void Offset(int dx, int dy) { l += dx; r += dx; t += dy; b += dy; } };
 struct BMPView_007C0390 {
     V16 V16 V4 V4 V1 virtual unsigned VW_007C0390(); virtual unsigned VH_007C0390();
@@ -69,9 +73,3 @@ void BMPView_007C0390::CalculateAllMetrics()
     }
 }
 #pragma code_seg()
-
-
-
-
-
-// submitted: wave13-b; model claude-opus-5-5

@@ -1,7 +1,4 @@
 #include "gzcom.h"
-template <int N> struct Idx_007E8090 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_007E8090<N>) = 0; };
-template <> struct Fill<0> { virtual void f(Idx_007E8090<0>) = 0; };
 struct G1778Msg_007E8090_007E8090 : cIGZUnknown {
 	virtual void s3_007E8090(); virtual void s4_007E8090();
 	virtual void SetType(uint32_t t); // 0x14

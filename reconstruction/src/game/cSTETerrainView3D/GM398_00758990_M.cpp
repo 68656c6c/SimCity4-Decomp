@@ -1,8 +1,10 @@
-#define V1(a) virtual void a();
-#define V4(a) V1(a##0) V1(a##1) V1(a##2) V1(a##3)
-struct Cfg_00758990 { V4(ca) V4(cb) V1(cc) virtual unsigned Key(unsigned k); };
-struct Rec_00758990 { V1(r0) V1(r1) virtual void Release(); V4(r3) virtual Cfg_00758990 *Val(); };
-struct Svc_00758990 { V1(s0) V1(s1) V1(s2) virtual bool Get(void *id, unsigned k, Rec_00758990 **out, int x, int y); };
+struct Cfg_00758990 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual unsigned Key(unsigned k); };
+struct Rec_00758990 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual Cfg_00758990 *Val(); };
+struct Svc_00758990 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Get(void *id, unsigned k, Rec_00758990 **out, int x, int y); };
 extern Svc_00758990 *DAT_00b43ca8;
 struct FV_00758990 { float *b; float *e; float *c; };
 extern FV_00758990 DAT_00b4c808;
@@ -14,7 +16,7 @@ void __cdecl FUN_005fd3c0(Cfg_00758990 *c, unsigned k, int *out);
 void __cdecl FUN_005fd390(Cfg_00758990 *c, unsigned k, char *out);
 void __cdecl FUN_005ffcc0(Cfg_00758990 *c, unsigned k, void *out);
 void __cdecl FUN_00757300();
-void __cdecl FUN_0090cf63(void *p);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$00758990")
 void ReadTuningParameters_00758990()
 {
@@ -44,7 +46,7 @@ void ReadTuningParameters_00758990()
 		FUN_005fd4f0(c, 0x29ab15c7, &DAT_00b0d71c);
 		p->Release();
 		if (v.b)
-			FUN_0090cf63(v.b);
+			RZSTLFree(v.b);
 	}
 }
 #pragma code_seg()

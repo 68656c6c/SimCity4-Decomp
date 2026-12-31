@@ -211,4 +211,3 @@ void cSC4FoundationModel_005D55C0::SetupVertices(char updateGeometry, char updat
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

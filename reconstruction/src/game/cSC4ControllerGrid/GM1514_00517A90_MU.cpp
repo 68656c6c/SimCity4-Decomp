@@ -1,4 +1,3 @@
-//@@block 00517A90
 struct Bounds_517A90_00517A90 { unsigned char x0, y0, x1, y1; };
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

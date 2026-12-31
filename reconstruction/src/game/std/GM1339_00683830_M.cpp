@@ -1,4 +1,3 @@
-//@@block 00683830
 #include <vector>
 struct K_00683830 { int a, b, c; K_00683830() {} K_00683830(const K_00683830& o) : a(o.a), b(o.b), c(o.c) {} };
 struct AL_00683830 { void *Alloc_005b9fc0(unsigned n); };

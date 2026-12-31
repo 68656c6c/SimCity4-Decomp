@@ -77,13 +77,6 @@ private:
 	uint8_t data[0x14 - 4];
 };
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade_009C7D0A : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef bool (*EnumChildrenCallback)(cIGZWin_009C7D0A *parent, uint32_t id, void *object, void *context);
 typedef bool (*SortChildrenCallback)(cIGZWin_009C7D0A *a, cIGZWin_009C7D0A *b, void *context);
 typedef bool (*EnumParamsCallback)(cIGZWin_009C7D0A *win, uint32_t key, cIGZVariant_009C7D0A *value, void *context);
@@ -128,11 +121,7 @@ public:
 	virtual void ClearEffect() = 0;                // slot 27
 };
 
-cIGZWinMgr *RZGetWinMgr();   // 0x00913C46
-
 // (the graphics system and draw buffers make colours: slots 34 and 30)
-
-cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
 class cIGZWinSurfaceFactory_009C7D0A : public cIGZUnknown
 {
@@ -164,34 +153,6 @@ public:
 	virtual void Unused36() = 0; virtual void Unused37() = 0;
 	virtual void Blit(cIGZUnknown *bitmap, const cRZRect *src, const cRZRect *dst) = 0;   // slot 38
 };
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels_009C7D0A : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZWinDraw_009C7D0A *GetPixels() = 0;   // slot 4
-};
-
-// (an unidentified framework service: slot 32 looks up an effect by ID)
-class cIGZDrawService_009C7D0A : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual void Unused30() = 0;
-	virtual void GetColor(uint32_t id, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
-	virtual void *GetEffect(uint32_t id) = 0;   // slot 32
-};
-
-cIGZDrawService_009C7D0A *RZGetDrawService();   // 0x00913C72
 
 class __declspec(novtable) cIGZWin_009C7D0A : public cIGZUnknown
 {
@@ -586,17 +547,6 @@ struct cWords4_009C7D0A
 	uint16_t w[4];
 };
 
-class cIGZAsWinObj_009C7D0A : public cIGZUnknown
-{
-public:
-	virtual cIGZWin_009C7D0A *AsIGZWin();   // slot 3
-	virtual void U04(); virtual void U05(); virtual void U06(); virtual void U07();
-	virtual void U08(); virtual void U09(); virtual void U10(); virtual void U11();
-	virtual void U12(); virtual void U13(); virtual void U14(); virtual void U15();
-	virtual void U16(); virtual void U17(); virtual void U18();
-	virtual void Slot19(uint32_t arg);   // slot 19
-};
-
 class cIGZOptGrpFont_009C7D0A : public cIGZUnknown
 {
 public:
@@ -632,21 +582,6 @@ public:
 	virtual void SetFont(cIGZUnknown *font);   // slot 18
 };
 
-class cIGZOptGrpImage_009C7D0A : public cIGZUnknown
-{
-public:
-	virtual void U03(); virtual void U04(); virtual void Slot05(int32_t a, bool b); virtual void U06();
-	virtual void U07(); virtual void U08(); virtual void U09(); virtual void U10();
-	virtual void U11();
-	virtual int32_t Prepare(const cRZRect *rect, uint32_t a, uint32_t b);   // slot 12
-};
-
-class cIGZWinDraw2_009C7D0A : public cIGZWinDraw_009C7D0A
-{
-public:
-	virtual void DrawImage(cIGZUnknown *image, int32_t handle) = 0;   // slot 39
-};
-
 class cIGZWinOptGrp_009C7D0A : public cIGZUnknown
 {
 public:
@@ -678,8 +613,6 @@ public:
 	virtual void SetAutoFillType(int32_t a, int32_t b) = 0;                 // 28
 	virtual bool GetAutoFillType(int32_t *a, int32_t *b) = 0;
 };
-
-bool __cdecl OptGrpEnumCb7543(cIGZWin_009C7D0A *parent, uint32_t id, void *object, void *context);   // 0x009C7543
 
 class cGZWinOptGrp_009C7D0A : public cGZWin_009C7D0A, public cIGZWinOptGrp_009C7D0A
 {
@@ -749,19 +682,6 @@ protected:
 	cIGZUnknown *objectB;                      // +0x100
 	cIGZUnknown *objectC;                      // +0x104
 	int32_t stateColors[5];                    // +0x108
-};
-
-class cIGZOptGrpChild70_009C7D0A : public cIGZUnknown
-{
-public:
-	virtual void U03(); virtual void U04(); virtual void Slot05(int32_t a, bool b); virtual void U06();
-	virtual void U07(); virtual void U08(); virtual void U09(); virtual void U10();
-	virtual void U11(); virtual void U12(); virtual void U13(); virtual void U14();
-	virtual void U15(); virtual void U16(); virtual void U17(); virtual void U18();
-	virtual void U19(); virtual void U20(); virtual void U21(); virtual void U22();
-	virtual void SetStateColor(int32_t index, uint32_t color);   // slot 23
-	virtual void U24(); virtual void U25();
-	virtual void ClearStateColor(int32_t index);   // slot 26
 };
 
 #pragma code_seg(".text$009C7D0A")

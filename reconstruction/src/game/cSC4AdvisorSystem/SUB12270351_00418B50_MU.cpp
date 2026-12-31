@@ -56,4 +56,3 @@ int gc_tag_method_00418B50(lua_State_00418B50 *state)
     return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

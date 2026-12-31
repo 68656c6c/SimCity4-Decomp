@@ -30,4 +30,3 @@ void cS3DColorTable_007DCB30::SetColor(const cRZColor_007DCB30& c)
     cache.clear();
 }
 #pragma code_seg()
-// submitted: noratheexplora

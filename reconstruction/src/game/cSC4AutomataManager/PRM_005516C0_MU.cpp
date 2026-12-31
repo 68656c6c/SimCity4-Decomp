@@ -1,4 +1,3 @@
-//@@block 005516C0
 template <class T> struct W_prmw_005516C0 { T v; W_prmw_005516C0() {} W_prmw_005516C0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005516C0 &operator=(T x) { v = x; return *this; } };
 struct G149Ref_005516C0_005516C0 { virtual void v0_005516C0(); virtual void v1_005516C0(); virtual void Release(); };
 struct G149E_005516C0_005516C0 { W_prmw_005516C0<int> a; G149Ref_005516C0_005516C0* p; int pad[5]; };
@@ -23,12 +22,10 @@ void G149Mgr_005516C0_005516C0::Remove(G149Ref_005516C0_005516C0* q)
             {
                 do
                 {
-                    G149Ref_005516C0_005516C0* c_457 = it->p;
-                    if ((c_457) == q)
+                    if ((it->p) == q)
                     {
                         it->p->Release();
-                        G149E_005516C0_005516C0* c_438 = it;
-                        if (c_438 + 1 != end)
+                        if (it + 1 != end)
                         {
                             G149Mv_0054db50_005516C0(it + 1, end, it, &p, 0);
                         }

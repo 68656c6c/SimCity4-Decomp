@@ -10,8 +10,6 @@
 #include "cISC4Simulator.h"
 #include "cISTESurfaceWater.h"
 
-#define SLOT_0073FE70(n) virtual void vfn_0x##n();
-
 template <class T> struct SC4Rect_0073FE70
 {
 	SC4Rect_0073FE70() {}
@@ -73,13 +71,13 @@ class cSC4SimGridFloat_0073FE70                                         // the c
 {
 public:
 	cSC4SimGridFloat_0073FE70(uint32_t type);                           // 0x45F9B0
-	SLOT_0073FE70(00)
+	virtual void vfn_0x00();
 	virtual void vfn_0x04();
-	SLOT_0073FE70(08)
+	virtual void vfn_0x08();
 	virtual void vfn_0x0c();
-	SLOT_0073FE70(10) SLOT_0073FE70(14)
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void vfn_0x18(uint32_t id);
-	SLOT_0073FE70(1c) SLOT_0073FE70(20)
+	virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual void vfn_0x24(int value);
 	char pad_0x04[0x40];
 };
@@ -158,4 +156,3 @@ bool cSTESurfaceWater_0073FE70::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

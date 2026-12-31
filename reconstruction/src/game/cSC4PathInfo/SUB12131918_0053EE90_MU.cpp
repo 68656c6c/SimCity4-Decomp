@@ -1,4 +1,3 @@
-//@@block 0053EE90
 #pragma intrinsic(sqrt)
 #include <hash_map>
 #include <vector>
@@ -16,7 +15,7 @@ struct cSC4PathInfo_0053EE90 {
     virtual void v11_0053EE90(); virtual void v12_0053EE90(); virtual void v13_0053EE90(); virtual void v14_0053EE90();
     virtual bool GetDispatchDestination(unsigned long type, const cS3DVector3 &pt, cS3DVector3 &out, unsigned long *outKey);
     virtual bool GetPathMidpoint_0053EE90(PIPath_0053EE90 *path, cS3DVector3 *out);
-    char pad_0xad[0x18];
+    char unknown_0x04[0x18];
     PIMap_0053EE90 paths;
 };
 #pragma code_seg(".text$0053EE90")
@@ -52,4 +51,3 @@ bool cSC4PathInfo_0053EE90::GetDispatchDestination(unsigned long type, const cS3
     return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora

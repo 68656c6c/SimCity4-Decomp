@@ -1,9 +1,9 @@
 struct G128U_00577A70 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void Close(); };
 struct G128N_00577A70 { G128N_00577A70 *next; G128N_00577A70 *prev; G128U_00577A70 *val; };
 struct G128B_00577A70 { void Shut_005779C0(); };
-void __cdecl Del_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct G128D_00577A70 {
-  char pad_0xad0[8]; bool active; char pad_0xad[3]; G128N_00577A70 *head; char busy;
+  char unknown_0x00[8]; bool active; char unknown_0x09[3]; G128N_00577A70 *head; char busy;
   bool Shutdown();
 };
 #pragma code_seg(".text$00577A70")
@@ -21,7 +21,7 @@ bool G128D_00577A70::Shutdown()
         while (q != head) {
             G128N_00577A70 *d = q;
             q = q->next;
-            Del_0090CF63(d);
+            RZSTLFree(d);
         }
         head->next = head;
         head->prev = head;

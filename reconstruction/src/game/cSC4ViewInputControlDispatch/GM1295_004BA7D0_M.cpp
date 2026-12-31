@@ -1,4 +1,3 @@
-//@@block 004BA7D0
 #include <string>
 #include "cRZTimer.h"
 struct cRZStr_4BA7D0 : public std::string {
@@ -6,7 +5,7 @@ struct cRZStr_4BA7D0 : public std::string {
   unsigned rc;
   cRZStr_4BA7D0() : rc(0) {}
 };
-struct cSC4ViewInputControl { cSC4ViewInputControl(); virtual void v0(); char pad_0xad[0x24]; };
+struct cSC4ViewInputControl { cSC4ViewInputControl(); virtual void v0(); char unknown_0x04[0x24]; };
 struct VICD_B28 { virtual void b0(); };
 extern int DAT_00b21800;
 struct cSC4ViewInputControlDispatch : cSC4ViewInputControl, VICD_B28 {

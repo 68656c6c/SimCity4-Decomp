@@ -1,4 +1,3 @@
-//@@block 0078DFF0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -14,9 +13,15 @@ struct Root {
     V16 V4 V1 V1 V1 virtual void s23(Wnd_0078DFF0 *); virtual char s24(int);
     V4 V4 V1 V1 V1 virtual int s36(); virtual void s37(int); V1 V1 V1 virtual int s41(Wnd_0078DFF0 *);
 };
-struct Svc_0078DFF0 { V1 V1 V1 virtual Wnd_0078DFF0 *s3(); };
-struct G_0078DFF0 { V4 V1 V1 virtual void s6(Wnd_0078DFF0 *); V1 V1 V1 virtual void s10(Wnd_0078DFF0 *, int); };
-struct Fw_0078DFF0 { V4 V1 virtual void s5(unsigned, unsigned, void *); };
+struct Svc_0078DFF0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Wnd_0078DFF0 *s3(); };
+struct G_0078DFF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void s6(Wnd_0078DFF0 *); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void s10(Wnd_0078DFF0 *, int); };
+struct Fw_0078DFF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void s5(unsigned, unsigned, void *); };
 struct SP_0078DFF0 { Svc_0078DFF0 *p; void FUN_004177f0(); };
 struct Pause_0078DFF0 { int p; void FUN_005f9320(int, int, int, int); short FUN_005f9360(); };
 struct Lst_0078DFF0 { void *vt; long x; };
@@ -28,7 +33,6 @@ unsigned char FUN_005f9090_0078DFF0();
 Root *FUN_00913c46_0078DFF0();
 Fw_0078DFF0 *FUN_008793ec_0078DFF0();
 Wnd_0078DFF0 *FUN_005f9390_0078DFF0(Key *, Wnd_0078DFF0 *, unsigned);
-void *FUN_005e55e0_0078DFF0(unsigned);
 template <class T> inline T *W_addr_0078DFF0(T &r) { return &r; }
 #pragma code_seg(".text$0078DFF0")
 char GenericConfirmationDialog_0078DFF0(void *a, void *b, void *c, void *d)
@@ -47,8 +51,7 @@ char GenericConfirmationDialog_0078DFF0(void *a, void *b, void *c, void *d)
                 fw = FUN_008793ec_0078DFF0();
                 if (fw)
                 {
-                    void * a_431 = (&sp);
-                    fw->s5(0xa417445e, 0x5a4, a_431);
+                    fw->s5(0xa417445e, 0x5a4, (&sp));
                 }
                 Wnd_0078DFF0 *mw = sp.p->s3();
                 sp.FUN_004177f0();
@@ -79,7 +82,7 @@ char GenericConfirmationDialog_0078DFF0(void *a, void *b, void *c, void *d)
                             if (w->s0(0x5386d516, &ref))
                             {
                                 {
-                                    Lst_0078DFF0 *n = (Lst_0078DFF0 *)FUN_005e55e0_0078DFF0(8);
+                                    Lst_0078DFF0 *n = (Lst_0078DFF0 *)operator new(8);
                                     if (n)
                                     {
                                         n->vt = &PTR_FUN_00ab55c0_0078DFF0;
@@ -93,8 +96,7 @@ char GenericConfirmationDialog_0078DFF0(void *a, void *b, void *c, void *d)
                                 }
                                 {
                                     Ct_0078DFF0 *rr;
-                                    Ct_0078DFF0 * c_446 = *(Ct_0078DFF0 * volatile*)&ref;
-                                    rr = c_446;
+                                    rr = *(Ct_0078DFF0 * volatile*)&ref;
                                     lp = l.p;
                                     rr->s7(lp);
                                 }
@@ -108,9 +110,7 @@ char GenericConfirmationDialog_0078DFF0(void *a, void *b, void *c, void *d)
                                 {
                                     Wnd_0078DFF0 * c_32 = w;
                                     {
-                                        Wnd_0078DFF0 * c_99 = c_32;
-                                        void * a_332 = &t1;
-                                        if (c_99->s37(0x8a91e4fd, 0x212cdc1f, a_332))
+                                        if (c_32->s37(0x8a91e4fd, 0x212cdc1f, &t1))
                                         {
                                             t1->s4(a);
                                             t1->s2();
@@ -142,8 +142,7 @@ char GenericConfirmationDialog_0078DFF0(void *a, void *b, void *c, void *d)
                                     if (lp)
                                     {
                                         Ct_0078DFF0 *t;
-                                        Ct_0078DFF0 * c_314 = lp;
-                                        t = c_314;
+                                        t = lp;
                                         lp = 0;
                                         if (t)
                                         {
@@ -151,11 +150,10 @@ char GenericConfirmationDialog_0078DFF0(void *a, void *b, void *c, void *d)
                                         }
                                     }
                                     {
-                                        Root * c_107 = root;
-                                        c_107->s23(c_32);
-                                        if (c_107->s24(id))
+                                        root->s23(c_32);
+                                        if (root->s24(id))
                                         {
-                                            c_107->s37(id);
+                                            root->s37(id);
                                         }
                                     }
                                     c_32->s2();

@@ -1,4 +1,3 @@
-//@@block 005091C0
 #include <vector>
 struct Tween_509_005091C0 {
     float cur; float target; float duration; float elapsed;
@@ -23,7 +22,7 @@ struct Obj_509_005091C0 {
     virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void SetFade(bool on, float v);
 };
 struct Auto_509_005091C0 {
-    char pad_0xad[0x110];
+    char unknown_0x00[0x110];
     std::vector<Obj_509_005091C0 *> objs;
     char pad_0x11c[0x1b0 - 0x11c];
     Tween_509_005091C0 tween;

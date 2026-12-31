@@ -2,7 +2,7 @@
 #include "cS3DVector3.h"
 
 struct cObj_007FC480_007FC480 {
-    char pad_0xad[0x38];
+    char unknown_0x00[0x38];
     unsigned char changeCount;
     unsigned char flags;
     char pad_0x3a[0x60 - 0x3a];
@@ -18,4 +18,3 @@ int cObj_007FC480_007FC480::SetVector(const cS3DVector3& p)
     return 1;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

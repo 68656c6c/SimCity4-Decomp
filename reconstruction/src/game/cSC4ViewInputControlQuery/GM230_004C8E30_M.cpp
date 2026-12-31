@@ -14,8 +14,8 @@ struct G230Q_Mgr_004C8E30 {
 extern G230Q_Mgr_004C8E30* DAT_00b43d8c;
 struct G230Q_Str_004C8E30 { void* vt; char* b; char* e; char* c; int d; };
 bool __cdecl G230Q_F006CE7A0(int a, int b, int c);
-void* __cdecl G230Q_Alloc_0090CF54(unsigned n);
-void __cdecl G230Q_Free_0090CF63(void* p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 bool __cdecl G230Q_F004C3C00(int a, int b, void* s);
 #pragma code_seg(".text$004C8E30")
 bool __cdecl G230Q_Fn_004C8E30(int a1, int a2, char flag, int a4, int a5, int a6)
@@ -27,7 +27,7 @@ bool __cdecl G230Q_Fn_004C8E30(int a1, int a2, char flag, int a4, int a5, int a6
             if (o) {
                 G230Q_Str_004C8E30 s;
                 s.b = 0; s.e = 0; s.c = 0;
-                char* p = (char*)G230Q_Alloc_0090CF54(8);
+                char* p = (char*)RZSTLAlloc(8);
                 s.b = p; s.e = p; s.c = p + 8;
                 *p = 0;
                 s.vt = DAT_00a80810;
@@ -35,7 +35,7 @@ bool __cdecl G230Q_Fn_004C8E30(int a1, int a2, char flag, int a4, int a5, int a6
                 o->V8c(&s);
                 bool r = G230Q_F004C3C00(a1, a2, &s);
                 s.vt = DAT_00a80810;
-                if (s.b) G230Q_Free_0090CF63(s.b);
+                if (s.b) RZSTLFree(s.b);
                 return r;
             }
         }

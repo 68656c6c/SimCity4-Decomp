@@ -2,6 +2,7 @@
 #include <vector>
 #include "cS3DVector3.h"
 #include "SC4DrawContext.h"
+#include "SC4QuadGridQuadrant.h"
 
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
@@ -37,7 +38,7 @@ public:
 	virtual void GetSortValue(uint32_t *bias);                 // 0x44
 };
 
-struct SC4QuadGridElement_007C7370
+struct SC4QuadGridElement
 {
 	enum
 	{
@@ -56,18 +57,12 @@ struct SC4QuadGridElement_007C7370
 	cS3DVector3 mBoundsMax;            // +0x28
 };
 
-struct SC4QuadGridQuadrant_007C7370
-{
-	std::vector<SC4QuadGridElement_007C7370 *> mElements;
-	uint16_t mFlags;                   // +0x0C, 1: some element is drawable
-};
-
 // the same declaration as in the matched 0x005F2C70 of this grid
 struct SC4QuadGridColumn_007C7370
 {
-	SC4QuadGridQuadrant_007C7370 *mFirst;
-	SC4QuadGridQuadrant_007C7370 *mLast;
-	SC4QuadGridQuadrant_007C7370 *mEndOfStorage;
+	SC4QuadGridQuadrant *mFirst;
+	SC4QuadGridQuadrant *mLast;
+	SC4QuadGridQuadrant *mEndOfStorage;
 };
 
 class SC4QuadGrid_007C7370
@@ -81,7 +76,7 @@ public:
 
 struct cModelDrawKey_007C7370
 {
-	void Set(SC4QuadGridElement_007C7370 *element, const cDepthPlane_007C7370 &plane);   // 0x007C2EB0
+	void Set(SC4QuadGridElement *element, const cDepthPlane_007C7370 &plane);   // 0x007C2EB0
 
 	cIS3DModelInstance_007C7370 *mModel;
 	uint32_t mDepth;
@@ -89,7 +84,7 @@ struct cModelDrawKey_007C7370
 
 // 0x007C2EB0, integrated; visible: the original keeps mDepth in a register past a store through the
 // end pointer of the list, so cl knew that Set does not keep the address of the key (not byte-verified here)
-inline void cModelDrawKey_007C7370::Set(SC4QuadGridElement_007C7370 *element, const cDepthPlane_007C7370 &plane)
+inline void cModelDrawKey_007C7370::Set(SC4QuadGridElement *element, const cDepthPlane_007C7370 &plane)
 {
 	mModel = element->mModel;
 	cS3DVector3 sum = element->mBoundsMin + element->mBoundsMax;
@@ -119,7 +114,7 @@ private:
 	SC4DrawContext *mDrawContext;                     // +0x11C
 	SC4QuadGrid_007C7370 *mModelGrid;                          // +0x120
 	float mGridSize;
-	std::vector<SC4QuadGridElement_007C7370 *> mOverlayModels; // +0x128
+	std::vector<SC4QuadGridElement *> mOverlayModels; // +0x128
 	std::vector<cModelDrawKey_007C7370> mDrawLists[3];         // +0x134, drawn in this order; only the first is sorted front to back
 };
 
@@ -146,14 +141,14 @@ void cSC43DRender_007C7370::DrawModels()
 		{
 			for (int y = top; y <= bottom; ++y)
 			{
-				SC4QuadGridQuadrant_007C7370 &cell = grid->mColumns[x].mFirst[y];
-				std::vector<SC4QuadGridElement_007C7370 *>::iterator it = cell.mElements.begin();
-				std::vector<SC4QuadGridElement_007C7370 *>::iterator end = cell.mElements.end();
+				SC4QuadGridQuadrant &cell = grid->mColumns[x].mFirst[y];
+				std::vector<SC4QuadGridElement *>::iterator it = cell.mElements.begin();
+				std::vector<SC4QuadGridElement *>::iterator end = cell.mElements.end();
 				for (; it != end; ++it)
 				{
-					SC4QuadGridElement_007C7370 *element = *it;
+					SC4QuadGridElement *element = *it;
 					// an element that covers several cells is taken in the first one that is visited
-					if ((element->mFlags & SC4QuadGridElement_007C7370::kHidden)
+					if ((element->mFlags & SC4QuadGridElement::kHidden)
 						&& (((x - element->mColumn - 1) | (x - secondColumn)) & ((y - element->mRow - 1) | (y - secondRow))) < 0)
 					{
 						cModelDrawKey_007C7370 key;
@@ -191,4 +186,3 @@ void cSC43DRender_007C7370::DrawModels()
 	while (count != 0 && mDrawContext->pass < 12);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

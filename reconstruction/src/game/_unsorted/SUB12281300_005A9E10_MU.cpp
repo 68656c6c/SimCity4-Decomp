@@ -129,4 +129,3 @@ void cSC4TriangleParticlesEffect_005A9E10::BuildQuads()
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

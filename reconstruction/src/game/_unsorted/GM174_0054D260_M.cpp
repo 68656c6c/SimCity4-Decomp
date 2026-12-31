@@ -10,7 +10,7 @@ struct G174_Gr_0054D260 {
     virtual G174_R_0054D260* Bounds();
 };
 struct G174_TA_0054D260 {
-    char pad_0xad[0xa7c];
+    char unknown_0x00[0xa7c];
     G174_Gr_0054D260* gr;
     bool F(int u, int x, int y, unsigned char dir);
 };

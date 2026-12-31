@@ -14,4 +14,3 @@ G1281D_5280_00802B90_00802B90::G1281D_5280_00802B90_00802B90() : a(2), b(0x14), 
     g = 0;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

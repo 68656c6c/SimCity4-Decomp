@@ -1,20 +1,22 @@
-//@@block 006BC930
 #define V1(a) virtual void a();
 #define V4(a) V1(a##0) V1(a##1) V1(a##2) V1(a##3)
 #define V16(a) V4(a##0) V4(a##1) V4(a##2) V4(a##3)
-struct Sa { V4(s) V1(s4) virtual int Create(unsigned c, unsigned i, void *out); };
-struct Sb { V1(a0) V1(a1) V1(a2) virtual void *Alloc(int n); virtual void Free(void *p); };
+struct Sa {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int Create(unsigned c, unsigned i, void *out); };
+struct Sb { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *Alloc(int n); virtual void Free(void *p); };
 struct Hold { Sb *p; void F_00411870(); };
 Sa *__cdecl GetSrv_8793EC();
 extern Sb *g_B207E4;
 #define GETA(G) if (!G) { Hold hd; hd.p = 0; Sa *s = GetSrv_8793EC(); if (s) s->Create(0x3ae4bea3, 0x3ae4beab, &hd.p); G = hd.p; hd.F_00411870(); }
-struct B { V1(b0) V1(b1) virtual void Release(); virtual int Mk(int a, int b); virtual int Cnt(); };
-struct U { virtual bool Qi(unsigned id, B **out); V1(u1) virtual void Release(); };
+struct B { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual int Mk(int a, int b); virtual int Cnt(); };
+struct U { virtual bool Qi(unsigned id, B **out); virtual void vfn_0x04(); virtual void Release(); };
 struct Nd { Nd *next, *prev; U *val; };
 struct L { Nd *h; void Dtor_00413e60(); };
 struct Q { V16(qa) V4(qb) V1(qc) virtual void Take(int x); V16(qd) V1(qe0) V1(qe1) V1(qe2) virtual bool Find(L *l, int *a, int *b, unsigned id, int n); };
 struct S_006BC930 {
-	char pad_0xad[0x68];
+	char unknown_0x00[0x68];
 	Q *q;
 	void F(int a, int b);
 };

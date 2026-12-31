@@ -89,4 +89,3 @@ void cSC4Airplane_004FD420::SetOrientation(const cS3DVector3_004FD420 &newDirect
 	heading = angle;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

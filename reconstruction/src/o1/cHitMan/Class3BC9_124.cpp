@@ -10,17 +10,14 @@
 #include "gzcom.h"
 #include "cRZString.h"
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 struct LNode { LNode *next; LNode *prev; void *value; };
 struct cSegCtor { cSegCtor(cIGZString *name, uint32_t a, uint32_t b); char d[0x20]; };   // 0x0093A42E
 struct cLB { LNode *head; void Remove(cSegCtor *const &v); };   // 0x009D74D9
 
-class cIEntry : public Fill<10>
-{
-public:
+class cIEntry { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0;
 	virtual bool Match(cIEntry *self, bool flag) = 0;   // +0x28
 };
 struct cEntryObj { void *Find(uint32_t id); };   // 0x0093A1A1

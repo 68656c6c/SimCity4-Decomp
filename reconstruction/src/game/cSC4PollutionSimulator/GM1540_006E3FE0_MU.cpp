@@ -1,4 +1,3 @@
-//@@block 006E3FE0
 #include <list>
 #include <algorithm>
 #define VP_(a,b) a##b
@@ -12,9 +11,19 @@ struct Cap3FE0_006E3FE0 {
     V16 V16 V4 V1 V1 V1 V1 V1 V1 V1 V1 V1
     virtual unsigned int *GetUsed();                 // +0x12c
 };
-struct Sub3FE0_006E3FE0 { V4 V1 virtual Cap3FE0_006E3FE0 *Get(); };   // +0x14
-struct Occ3FE0info_006E3FE0 { V4 V4 V1 virtual Sub3FE0_006E3FE0 *Find(unsigned int); };  // +0x24
-struct Occ3FE0_006E3FE0 { V4 V1 V1 virtual Occ3FE0info_006E3FE0 *Info(); };  // +0x18
+struct Sub3FE0_006E3FE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Cap3FE0_006E3FE0 *Get(); };   // +0x14
+struct Occ3FE0info_006E3FE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Sub3FE0_006E3FE0 *Find(unsigned int); };  // +0x24
+struct Occ3FE0_006E3FE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual Occ3FE0info_006E3FE0 *Info(); };  // +0x18
 struct cSC4PollutionSimulator_006E3FE0 {
     V16 V16 V16 V4 V1
     virtual bool GetCurrentCapacity_006E3FE0(unsigned int, Occ3FE0_006E3FE0 *, unsigned int *);   // +0xd4

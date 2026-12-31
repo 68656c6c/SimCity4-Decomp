@@ -378,4 +378,3 @@ bool SC4PathInfoView::Update(SC4DrawContext_00542FC0 *context)
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

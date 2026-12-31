@@ -1,6 +1,6 @@
-struct G135X_005354F0 { char pad_0xad[0x5c]; int f5c; };
+struct G135X_005354F0 { char unknown_0x00[0x5c]; int f5c; };
 struct G135S_005354F0 { G135X_005354F0 *x; char pad_0x4[0xc8-4]; int fc8; char pad_0xcc[0xdc-0xcc]; int fdc; };
-struct G135M_005354F0 { char pad_0xad[4]; int id; };
+struct G135M_005354F0 { char unknown_0x00[4]; int id; };
 struct cSC4Helicopter_005354F0 {
 	virtual void d0();
 	virtual void d1();

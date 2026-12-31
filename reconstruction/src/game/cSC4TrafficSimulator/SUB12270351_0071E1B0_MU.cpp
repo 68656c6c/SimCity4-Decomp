@@ -84,15 +84,14 @@ private:
 	T *mpObject_0071E1B0;
 };
 // The two lists that the queue walks hold different object types; only the used slots are known.
-#define SLOT_0071E1B0(n) virtual void vfn_0x##n();
 class cISC4TransitObject_0071E1B0
 {
 public:
-	SLOT_0071E1B0(00)
+	virtual void vfn_0x00();
 	virtual uint32_t AddRef();
-	SLOT_0071E1B0(08) SLOT_0071E1B0(0c)
+	virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual cISC4TrafficSource *vfn_0x10();                // +0x10
-	SLOT_0071E1B0(14)
+	virtual void vfn_0x14();
 	virtual void GetCell(int &x, int &z);               // +0x18
 };
 struct cLotRange_0071E1B0 { std::list<cISC4Lot *>::iterator current; std::list<cISC4Lot *> *lots; };
@@ -173,4 +172,3 @@ bool cSC4TrafficSimulator_0071E1B0::WorkOnConfirmTrips(const cSC4LimitTimer_0071
 }
 
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

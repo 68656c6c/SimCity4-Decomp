@@ -75,4 +75,3 @@ bool cSC4ResidentialSimulator_006F7E80::GetHospitalQueryData(cISC4Occupant *hosp
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -125,4 +125,3 @@ bool cSC4MySimWinProc_007721A0::DoMessage(cIGZMessage2 *message)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

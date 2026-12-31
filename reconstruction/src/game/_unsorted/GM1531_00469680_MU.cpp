@@ -1,4 +1,3 @@
-//@@block 00469680
 struct J469_00469680 { virtual void v0_00469680(); virtual void v1_00469680(); virtual void v2_00469680(); virtual void v3(); virtual bool H(int b, int c, bool *t); };
 struct C469_00469680 {
     virtual void v0_00469680(); virtual void v1_00469680(); virtual void v2_00469680(); virtual void v3(); virtual void v4(); virtual void v5_00469680(); virtual void v6_00469680(); virtual void v7_00469680();

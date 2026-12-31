@@ -156,4 +156,3 @@ bool cSC4TransitSwitch_006C91F0::UpdateLotOccupants(cISC4Lot *lot)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -17,5 +17,3 @@ extern "C" void FUN_00a7a610_00A7A610_00A7A610()
 {
     DAT_00b20ff4_00A7A610_00A7A610.~RZStringStorage_00A7A610_00A7A610();
 }
-// submitted: noratheexplora; model GPT-6.3 Astra
-// submitted: ploppable-llama; model claude-opus-5-5

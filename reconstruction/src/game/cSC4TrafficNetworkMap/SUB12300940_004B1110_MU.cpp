@@ -5,8 +5,6 @@
 #include "cISC4NetworkOccupant.h"
 #include "cISC4TrafficSimulator.h"
 
-#define SLOTS4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-
 typedef std::set<cISC4NetworkOccupant *> tNetworkOccupantSet_004B1110;
 
 extern cISC4TrafficSimulator *gpTrafficSimulator_004B1110;   // 0x00B43DA8
@@ -38,7 +36,10 @@ static float sMinRatio = 0.5f;         // 0x00B09584
 class cSC4TrafficNetworkMap_004B1110
 {
 public:
-	SLOTS4(slotA) SLOTS4(slotB) SLOTS4(slotC) virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, unsigned char edge, bool, int pathType);   // +0x3C
 
 	void SynchronizeSignals(cISC4NetworkOccupant *occupant, tIntersectionInfo_004B1110 *info);
@@ -197,4 +198,3 @@ void cSC4TrafficNetworkMap_004B1110::SynchronizeSignals(cISC4NetworkOccupant *oc
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

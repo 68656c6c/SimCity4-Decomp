@@ -203,4 +203,3 @@ void cParticleSourceCommand_00597140::Parse(const ArgumentList_00597140 *argumen
 		description->moreFlags |= 0x200;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

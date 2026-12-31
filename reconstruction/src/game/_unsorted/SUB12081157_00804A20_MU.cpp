@@ -19,4 +19,3 @@ void G103U_00804A20_00804A20(G103U_List_00804A20_00804A20 *first, G103U_List_008
     for (; first != last; ++first) *first = v;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

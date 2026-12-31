@@ -130,4 +130,3 @@ void cSC4View3DWin_007EF820::ReadTunableValues()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

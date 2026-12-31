@@ -1,4 +1,3 @@
-//@@block 00673940
 #include <map>
 #include <set>
 struct S24x { char c[0x18]; };

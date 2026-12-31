@@ -59,4 +59,3 @@ extern "C" void __cdecl FUN_00854750_00854750(unsigned* spans, int n, cGZBufferS
     SC4_EMMS();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

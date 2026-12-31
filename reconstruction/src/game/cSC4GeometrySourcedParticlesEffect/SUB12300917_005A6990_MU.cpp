@@ -13,7 +13,6 @@
 
 extern float DAT_00b22d40_005A6990;                                     // fill value of an unset vector component (see 0x5A6340)
 
-#define SLOT(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
 struct cS3DVector3_005A6990
 {
 	float x, y, z;
@@ -265,7 +264,7 @@ public:
 	virtual uint32_t Release();
 	virtual uint32_t GetItemCount();                            // +0x0c
 	virtual tEffectsMesh_005A6990 *GetMesh(uint32_t index);              // +0x10
-	SLOT(14)
+	virtual void vfn_0x14();
 	virtual SC4Material_005A6990 *GetMaterial(uint32_t index);      // +0x18
 };
 
@@ -386,4 +385,3 @@ void cSC4GeometrySourcedParticlesEffect::RenderActiveParticles(SC4DrawContext_00
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

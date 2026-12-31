@@ -94,4 +94,3 @@ bool cSLString_00603300_00603300::Load(bool convert, char encoding)
     return loaded;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

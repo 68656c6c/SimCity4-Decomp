@@ -1,4 +1,3 @@
-//@@block 006704D0
 struct G99t_V { unsigned char key; };
 struct G99t_N { int color; G99t_N *parent; G99t_N *left; G99t_N *right; G99t_V val; };
 void __cdecl G99t_Rebal_0040D5E0(G99t_N *z, G99t_N **root);

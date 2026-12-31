@@ -3,7 +3,7 @@
 struct G221Sub_004BC7D0 { void F_004bbe90(); };
 struct G221Obj_004BC7D0 { void F_007dcd00(); };
 struct G221_004BC7D0 {
-    char pad_0xad0[0x40]; G221Sub_004BC7D0 sub; char pad_0xad1[0x48 - 0x40 - 1];
+    char unknown_0x00[0x40]; G221Sub_004BC7D0 sub; char unknown_0x41[0x48 - 0x40 - 1];
     int w, h; char *a, *b; char pad_0x58[0x64 - 0x58]; G221Obj_004BC7D0 *obj;
     void F_004bc4d0();
     bool F_00505be0(int k, int m);

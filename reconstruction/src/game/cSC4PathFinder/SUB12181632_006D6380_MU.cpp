@@ -33,4 +33,3 @@ N_6D63_006D6380* Q_6D63_006D6380::Pop()
     return top;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-fable-5-2

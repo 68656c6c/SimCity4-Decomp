@@ -5,9 +5,6 @@
 #include "cIGZMessageServer.h"
 #include "cGZWin.h"
 #include "cIGZMessageTarget.h"
-#define SLOT_(n) virtual void vfn_##n();
-#define SLOT_0080F760(n) SLOT_(n)
-#define SLOT4_0080F760(n) SLOT_0080F760(n##0) SLOT_0080F760(n##4) SLOT_0080F760(n##8) SLOT_0080F760(n##c)
 struct cGZSize_0080F760                                                                   // returned by value
 {
 	cGZSize_0080F760();
@@ -16,7 +13,8 @@ struct cGZSize_0080F760                                                         
 class cIGZGraphicSystem : public cIGZUnknown
 {
 public:
-	SLOT_0080F760(0x0c) SLOT4_0080F760(0x1) SLOT_0080F760(0x20)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual cGZSize_0080F760 GetResolution();                                             // +0x24, the name is a guess
 };
 cIGZGraphicSystem *RZGetGraphicSystem();                                         // 0x00913C1A
@@ -111,4 +109,3 @@ bool cVideoWin_0080F760::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

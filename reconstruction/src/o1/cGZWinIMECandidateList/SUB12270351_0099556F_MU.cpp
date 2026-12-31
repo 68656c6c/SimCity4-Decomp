@@ -434,4 +434,3 @@ void cGZWinIMECandidateList_0099556F::SetupWindow(cGZIMECandidateListData_009955
 	Redraw_0099556F();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

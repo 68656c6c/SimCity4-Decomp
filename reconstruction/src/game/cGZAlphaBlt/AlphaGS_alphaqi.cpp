@@ -3,7 +3,6 @@
 #include "cIGZSystemService.h"
 #include "cRZSystemService.h"
 
-#define SLOT(n) virtual void S##n() = 0;
 class cIGZAlphaBlt
 {
 public:

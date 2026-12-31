@@ -334,4 +334,3 @@ bool cGZDBSegmentDirectoryFiles_0097A926::DoFileChangeCheck()
 	return changed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

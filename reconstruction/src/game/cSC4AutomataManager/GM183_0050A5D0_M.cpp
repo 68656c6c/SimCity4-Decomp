@@ -12,9 +12,9 @@ struct G183_N_0050A5D0 { G183_N_0050A5D0 *next; int pad; G183_D_0050A5D0 *d; };
 struct G183_S_0050A5D0 { void Query_007F66A0(int *a, int *b); };
 extern G183_S_0050A5D0 *DAT_00b43dd8;
 struct G183_C_0050A5D0 {
-    char pad_0xad0[0x44];
+    char unknown_0x00[0x44];
     G183_N_0050A5D0 *head;
-    char pad_0xad1[4];
+    char unknown_0x48[4];
     bool flag;
     char pad_0x4d[0xa3c - 0x4d];
     unsigned char lim;

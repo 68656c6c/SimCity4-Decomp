@@ -1,4 +1,3 @@
-//@@block 00856630
 struct Surf_856_00856630 { char *base; int stride; };
 struct R4_856_00856630 { int a5, a6, a7, a8; };
 struct S6_856_00856630 { int a9, a10; unsigned a11, a12; int a13, a14; };
@@ -40,4 +39,3 @@ void __cdecl FUN_00856630_00856630(unsigned *r, int n, Surf_856_00856630 dst,
     }
     while (--n != 0);
 }
-// submitted: wave11-c; model claude-opus-5-5

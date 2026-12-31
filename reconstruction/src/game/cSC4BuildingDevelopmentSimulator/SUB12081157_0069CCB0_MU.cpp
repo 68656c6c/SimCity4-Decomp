@@ -11,4 +11,3 @@ char __stdcall F405n_0069CCB0(int k)
     return ++r;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

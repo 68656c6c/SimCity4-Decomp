@@ -186,4 +186,3 @@ bool cSC4MySim_00427120::SetViewEnabled(bool enable)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

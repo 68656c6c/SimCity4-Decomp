@@ -1,4 +1,3 @@
-//@@block 0069FF90
 #include <vector>
 extern char PTR_FUN_00ab0dc8[], PTR_FUN_00ab0db8[], PTR_FUN_00ab0d9c[], PTR_FUN_00ab0d84[];
 struct gm1222_E16 { std::vector<int> v; int x; };

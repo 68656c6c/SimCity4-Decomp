@@ -361,4 +361,3 @@ cISC4PathInfo_00540AC0 *cSC4PathInfo_00540AC0::CreateTransformedCopy(cISC4Networ
 	return copy;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

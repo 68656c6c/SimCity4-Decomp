@@ -1,4 +1,3 @@
-//@@block 00652C30
 extern char vt_aaa23c_652c30[], vt_aa1f38_652c30[], vt_aaa188_652c30[], vt_aaa16c_652c30[], vt_aaa108_652c30[], vt_aaa0f0_652c30[], vt_aaa0e0_652c30[], vt_aaa0dc_652c30[], vt_aaa090_652c30[];
 struct UOcc_652c30 { UOcc_652c30* Ctor(int md); };
 struct C_652c30 : UOcc_652c30 {

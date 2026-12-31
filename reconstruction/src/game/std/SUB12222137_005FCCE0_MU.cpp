@@ -1,4 +1,3 @@
-//@@block 005FCCE0
 #include <string>
 #include <hash_map>
 // codegen-only: bodiless trait, plain form tested (0.518). The game's string copy constructor (0x00408A20, range body 0x00408420) copies char by char,
@@ -50,4 +49,3 @@ bool ReadNameValueTable_005FCCE0(cIScriptStack_005FCCE0 *stack, NameValueMap_005
 	return !values.empty();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

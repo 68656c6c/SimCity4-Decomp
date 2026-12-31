@@ -91,4 +91,3 @@ cSC4ViewInputControlEffect_004BAF60::cSC4ViewInputControlEffect_004BAF60()
 {
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

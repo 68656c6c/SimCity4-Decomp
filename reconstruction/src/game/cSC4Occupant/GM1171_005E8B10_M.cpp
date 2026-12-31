@@ -1,9 +1,10 @@
-//@@block 005E8B10
-#define D4(p) virtual void p##a(); virtual void p##b(); virtual void p##c(); virtual void p##d();
 struct cSC4Occupant_005E8B10 {
-  D4(a) D4(b) D4(c) virtual void d1(); virtual void d2(); virtual void d3();
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void d1(); virtual void d2(); virtual void d3();
   virtual void V15(unsigned a, int b);
-  char pad_0xad[0x2b];
+  char unknown_0x04[0x2b];
   unsigned char flags;
   void SetVisibility(char vis, char notify);
 };

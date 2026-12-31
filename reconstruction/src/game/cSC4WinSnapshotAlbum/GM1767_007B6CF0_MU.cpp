@@ -64,6 +64,3 @@ bool cSC4WinSnapshotAlbum::GoToAlbum(const char *name, uint32_t cityID, bool cre
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4WinSnapshotAlbum/GM1767_007B6CF0_MU.cpp
-// merge-vas: 007BD200

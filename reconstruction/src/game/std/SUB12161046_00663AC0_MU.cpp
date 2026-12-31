@@ -13,4 +13,3 @@ void __cdecl FUN_00663ac0_00663AC0(cRZString *first, cRZString *last, Cmp_663a_0
 }
 #pragma code_seg()
 //>>
-// submitted: ploppable-llama; model claude-opus-5-5

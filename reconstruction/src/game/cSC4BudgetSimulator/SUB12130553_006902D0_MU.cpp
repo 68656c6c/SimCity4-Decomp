@@ -22,4 +22,3 @@ __int64 cSC4BudgetSimulator_006902D0::GetEstExpenses()
     return GetTotalMonthlyExpense_006902D0() * (13 - month) + GetYTDExpenses_006902D0();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

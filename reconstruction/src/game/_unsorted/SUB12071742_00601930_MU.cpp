@@ -1,10 +1,10 @@
 #include <map>
-extern void FUN_0090cf63_00601930(void *p);
+void RZSTLFree(void *block);
 struct cRZString {
     int vt; char *p; char *e; char *c; int x;
     cRZString();
     cRZString(const cRZString &);
-    ~cRZString() { vt = 0xa80810; if (p) FUN_0090cf63_00601930(p); }
+    ~cRZString() { vt = 0xa80810; if (p) RZSTLFree(p); }
 };
 struct Less_00601930 { bool operator()(const cRZString &a, const cRZString &b) const; };
 namespace std {
@@ -28,4 +28,3 @@ cRZString &Map_00601930::Get(const cRZString &k)
     return (*i).second;
 }
 #pragma code_seg()
-// submitted: l2-a; model claude-fable-5-2

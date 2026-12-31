@@ -1,32 +1,75 @@
-//@@block 004220A0
 typedef unsigned long uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Hist_004220A0 { V1 V1 virtual void Release(); virtual void SetRange(float,float); };
+struct Hist_004220A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void SetRange(float,float); };
 struct HistPtr_004220A0 {
   Hist_004220A0* p;
   __forceinline HistPtr_004220A0() { p = 0; }
   __forceinline ~HistPtr_004220A0() { if (p) p->Release(); }
   __forceinline void** AsPP() { if (p) { Hist_004220A0* t = p; p = 0; t->Release(); } return (void**)&p; }
 };
-struct Com_004220A0 { V1 V1 V1 virtual bool Get(uint,uint,void**); };
-struct Script_004220A0 { V4 V4 V4 V1 virtual void Set(const char*,double); virtual void SetH(const char*,double,Hist_004220A0*); };
+struct Com_004220A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Get(uint,uint,void**); };
+struct Script_004220A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void Set(const char*,double); virtual void SetH(const char*,double,Hist_004220A0*); };
 struct Neighbor_004220A0 { V16 V16 V16 V4 V1 V1 virtual float vD8(int); V1 virtual float vE0(int); };
 struct Power_004220A0 { V4 V4 V4 virtual int v30(); V4 virtual int v44(); V1 V1 V1 virtual int v54(); V4 V1 virtual int v6C();
   V4 V4 V1 V1 V1 virtual char v9C(); virtual float* vA0(float*); V4 V1 V1 V1 virtual float* vC0(); };
-struct Water_004220A0 { V4 V4 V4 V1 V1 virtual int v38(); virtual int v3C(); };
-struct Poll_004220A0 { V4 V4 V1 V1 virtual int v28(); virtual int v2C(); virtual int v30(); V4
-  virtual void v44(int*,int*,int*); virtual void v48(int*,int*,int*); virtual void v4C(int*,int*,int*); V4
-  virtual int v60(); V4 V1 V1 virtual uint v7C(); virtual uint v80(); virtual float* v84(); V1
-  virtual __int64 v8C(); V1 V1 virtual __int64 v98(); V1 virtual __int64 vA0(); virtual __int64 vA4(); };
-struct Dept_004220A0 { V4 V4 V1 V1 virtual float* v28(); };
-struct Budget_004220A0 { V16 V4 V4 V4 virtual Dept_004220A0* v70(uint); };
-struct Sim80_004220A0 { V16 V16 virtual void v80(); };
+struct Water_004220A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual int v38(); virtual int v3C(); };
+struct Poll_004220A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual int v28(); virtual int v2C(); virtual int v30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+  virtual void v44(int*,int*,int*); virtual void v48(int*,int*,int*); virtual void v4C(int*,int*,int*);
+      virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+  virtual int v60();
+      virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+      virtual void vfn_0x74(); virtual void vfn_0x78();
+      virtual uint v7C(); virtual uint v80(); virtual float* v84(); virtual void vfn_0x88();
+  virtual __int64 v8C(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual __int64 v98(); virtual void vfn_0x9c(); virtual __int64 vA0(); virtual __int64 vA4(); };
+struct Dept_004220A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual float* v28(); };
+struct Budget_004220A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual Dept_004220A0* v70(uint); };
+struct Sim80_004220A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual void v80(); };
 struct Sim90_004220A0 { V16 V16 V4 virtual Neighbor_004220A0* v90(); };
-struct Landfill_004220A0 { V4 V4 V1 V1 virtual void v28(uint*,uint*); };
+struct Landfill_004220A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void v28(uint*,uint*); };
 extern Water_004220A0* DAT_00b43d94_004220A0; extern Poll_004220A0* DAT_00b43d9c_004220A0; extern Script_004220A0* DAT_00b207c0_004220A0;
 extern Sim80_004220A0* DAT_00b43cec_004220A0; extern Sim90_004220A0* DAT_00b43c94_004220A0; extern Power_004220A0* DAT_00b43da0_004220A0;
 extern Budget_004220A0* DAT_00b43d64_004220A0; extern Landfill_004220A0* DAT_00b43d28_004220A0;
@@ -113,4 +156,3 @@ void cSC4AdvisorUtility_004220A0::update_variables()
     FUN_00421ab0_004220A0();
 }
 #pragma code_seg()
-// submitted: wave13-b; model claude-opus-5-5

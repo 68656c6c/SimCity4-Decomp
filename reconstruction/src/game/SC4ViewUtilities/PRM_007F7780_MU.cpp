@@ -1,4 +1,3 @@
-//@@block 007F7780
 extern "C" double __cdecl tan(double);
 extern "C" double __cdecl cos(double);
 extern "C" double __cdecl atan(double);
@@ -16,8 +15,7 @@ void __stdcall G166Q_T_007F7780_007F7780::Angles(int a, int i, float *o1, float 
     *o2 = v;
     {
         double t = tan(v);
-        double a_26 = DAT_00abcfc4_007F7780[i];
-        double c = (float)cos(a_26);
+        double c = (float)cos(DAT_00abcfc4_007F7780[i]);
         *o3 = (float)atan(t / c);
     }
 }

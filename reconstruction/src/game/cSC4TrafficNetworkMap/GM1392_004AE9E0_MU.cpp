@@ -1,4 +1,3 @@
-//@@block 004AE9E0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -25,9 +24,8 @@ void Map_004AE9E0::FUN_004AE9E0(Occ_004AE9E0* a1, Occ_004AE9E0* a2, Ctx_004AE9E0
 {
     char has = 1;
     uchar c_10 = a5;
-    Occ_004AE9E0* c_23 = a1;
-    if (!c_23->s47(c_10, 0) && !c_23->s47(c_10, 3) && !c_23->s47(c_10, 1) &&
-      !c_23->s47(c_10, 7) && !c_23->s47(c_10, 8) && !c_23->s47(c_10, 6))
+    if (!a1->s47(c_10, 0) && !a1->s47(c_10, 3) && !a1->s47(c_10, 1) &&
+      !a1->s47(c_10, 7) && !a1->s47(c_10, 8) && !a1->s47(c_10, 6))
     {
         has = 0;
     }
@@ -36,8 +34,7 @@ void Map_004AE9E0::FUN_004AE9E0(Occ_004AE9E0* a1, Occ_004AE9E0* a2, Ctx_004AE9E0
     o->b4 = 1;
     if (a1->s49()->s34(0, c_10, 0xff, 0xff) > 0 && has)
     {
-        Occ_004AE9E0* c_84 = a1;
-        if (c_84->s22(1) || a1->s22(8))
+        if (a1->s22(1) || a1->s22(8))
         {
             o->kind = 3;
             o->fc = 0;
@@ -116,8 +113,7 @@ void Map_004AE9E0::FUN_004AE9E0(Occ_004AE9E0* a1, Occ_004AE9E0* a2, Ctx_004AE9E0
             int r;
             if (ff)
             {
-                unsigned char c_108 = a64;
-                r = c_108;
+                r = a64;
             }
             else
             {

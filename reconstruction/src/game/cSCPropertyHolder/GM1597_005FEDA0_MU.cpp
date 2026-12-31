@@ -81,4 +81,3 @@ int cSCPropertyHolder_005FEDA0::GetProperty(unsigned int key)
 	return value;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

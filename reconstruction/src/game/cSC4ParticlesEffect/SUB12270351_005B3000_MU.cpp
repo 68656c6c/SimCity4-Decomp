@@ -214,4 +214,3 @@ void cSC4ParticlesEffect_005B3000::Start(int newTransition)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

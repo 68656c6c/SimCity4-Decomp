@@ -84,4 +84,3 @@ float cSC4TrafficSimulator_007103B0::GetTravelTimeRatio(int x, int z, int travel
 	return ratio;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

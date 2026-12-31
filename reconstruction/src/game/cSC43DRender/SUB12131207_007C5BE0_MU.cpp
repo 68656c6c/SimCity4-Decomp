@@ -40,4 +40,3 @@ Vec7C5BE0_007C5BE0::Vec7C5BE0_007C5BE0(unsigned n) : s(0), f(0), e(0)
     f = p;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

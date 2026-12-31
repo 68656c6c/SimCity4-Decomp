@@ -188,4 +188,3 @@ void cSC4AutomataManager_00507470::UpdateCameraFollow(float milliseconds)
 	gFollowUpdateRunning_00507470 = false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

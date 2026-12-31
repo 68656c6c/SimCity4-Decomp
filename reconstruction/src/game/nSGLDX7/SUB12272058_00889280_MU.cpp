@@ -52,4 +52,3 @@ bool cPrimitiveManager_00889280::ConvertVertices(int format, int strideBytes, ui
 
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

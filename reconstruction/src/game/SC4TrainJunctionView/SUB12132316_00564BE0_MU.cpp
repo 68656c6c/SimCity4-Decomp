@@ -44,10 +44,25 @@ struct G457Rnd_00564BE0 {
     void DrawPrims(int, int, int, void*);
 };
 struct G457Occ_00564BE0;
-struct G457OccMgr_00564BE0 { V1 V1 V1 virtual int GetOccupant(uint, int); V16 V1 V1 virtual void GetPosition(int, G457Vec_00564BE0*); };
+struct G457OccMgr_00564BE0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int GetOccupant(uint, int);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void GetPosition(int, G457Vec_00564BE0*); };
 struct G457Owner_00564BE0 { V16 V16 V16 V1 virtual G457OccMgr_00564BE0* GetOccMgr(); };
-struct G457VB_00564BE0 { V1 virtual void Begin(); virtual void End(); V4 V1 V1 V1 virtual void SetTransform(void*); V1 virtual void Draw(void*, int); };
-struct G457T_00564BE0 { V16 V1 V1 virtual void SetAlpha(int, float); };
+struct G457VB_00564BE0 { virtual void vfn_0x00(); virtual void Begin(); virtual void End();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void SetTransform(void*); virtual void vfn_0x2c(); virtual void Draw(void*, int); };
+struct G457T_00564BE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void SetAlpha(int, float); };
 struct G457X_00564BE0 : G457T_00564BE0, virtual G457VB_00564BE0 { };
 struct G457A_00564BE0 {
     char pad_u1[0x10]; char x10[8]; float x18; int x1c, x20, x24, x28; char pad_0x2c[0x18]; G457X_00564BE0* x44; G457X_00564BE0* x48;
@@ -160,4 +175,3 @@ void G457A_00564BE0::FUN_00564be0(G457Rnd_00564BE0* r, int a, int b, G457Owner_0
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -140,4 +140,3 @@ void DescribeLot_004CF2B0(int x, int z, cRZString &description)
 #pragma code_seg()
 
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

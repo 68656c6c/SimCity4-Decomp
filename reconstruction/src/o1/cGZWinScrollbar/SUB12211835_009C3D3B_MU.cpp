@@ -65,4 +65,3 @@ bool cGZWinScrollbar::DoCursorPositionHitTest(int32_t *part, int32_t x, int32_t 
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

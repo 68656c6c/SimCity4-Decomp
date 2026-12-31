@@ -116,4 +116,3 @@ bool cSndConfig::LoadSndCreators()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

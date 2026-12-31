@@ -3,13 +3,11 @@
 // count while it is above 1, else calls slot 11 (delete) with 1 and returns 0.
 // Method 0x00939279 (no vtable of its own was placed; slot 11 from the call).
 typedef unsigned int uint32_t;
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> { };
 
-class cAdRel11 : public Fill<11>
-{
-public:
+class cAdRel11 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0;
 	virtual void Slot11(int) = 0;
 	uint32_t Release();   // 0x00939279
 	uint32_t refCount;    // +4

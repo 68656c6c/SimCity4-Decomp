@@ -1,5 +1,3 @@
-//@@block 0068FFB0
-#define V(n) virtual void v##n();
 struct O328f_0068FFB0 { virtual void v0_0068FFB0(); virtual void v1_0068FFB0(); virtual void v2_0068FFB0(); virtual void v3(); virtual void v4(); virtual void v5_0068FFB0(); virtual void v6_0068FFB0(); virtual void v7_0068FFB0();
   virtual int A(int a); virtual void v9_0068FFB0(); virtual void v10_0068FFB0(); virtual void v11_0068FFB0(); virtual void v12_0068FFB0(); virtual void v13_0068FFB0(); virtual void v14_0068FFB0(); virtual void v15_0068FFB0(); virtual void v16_0068FFB0(); virtual void v17_0068FFB0(); virtual struct P328f_0068FFB0 *B(int a); };
 struct P328f_0068FFB0 { virtual void v0_0068FFB0(); virtual void v1_0068FFB0(); virtual void v2_0068FFB0(); virtual void v3(); virtual void v4(); virtual void Put(long long a); virtual long long Get(); };

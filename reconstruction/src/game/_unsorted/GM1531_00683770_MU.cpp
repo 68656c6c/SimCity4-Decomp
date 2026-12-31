@@ -1,4 +1,3 @@
-//@@block 00683770
 #include <vector>
 #include <algorithm>
 struct E683_00683770 { int a, b, c; E683_00683770& operator=(const E683_00683770& o) { a = o.a; b = o.b; c = o.c; return *this; } };

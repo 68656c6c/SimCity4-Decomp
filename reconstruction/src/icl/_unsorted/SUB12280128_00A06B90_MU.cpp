@@ -113,4 +113,3 @@ int __stdcall GIF_write_A06B90_00A06B90(GINSTANCE *gx, const GINFO *info, void *
 	return ok;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

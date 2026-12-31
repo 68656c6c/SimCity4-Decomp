@@ -5,7 +5,6 @@
 #include "gzcom.h"
 #include "cRZString.h"
 
-#define PV_00415480(n) virtual void pv##n();
 struct ICurve_00415480 {
     virtual int QueryInterface(unsigned long, void**);
     virtual unsigned long AddRef();
@@ -13,32 +12,49 @@ struct ICurve_00415480 {
     virtual void SetRange(float, float);
 };
 struct ICOMDir_00415480 {
-    PV_00415480(0) PV_00415480(1) PV_00415480(2)
+    virtual void pv0(); virtual void pv1(); virtual void pv2();
     virtual bool GetClassObject(unsigned long, unsigned long, void*);
 };
 struct IFund_00415480 {
-    PV_00415480(0) PV_00415480(1) PV_00415480(2) PV_00415480(3) PV_00415480(4) PV_00415480(5) PV_00415480(6) PV_00415480(7) PV_00415480(8) PV_00415480(9)
+    virtual void pv0(); virtual void pv1(); virtual void pv2(); virtual void pv3();
+    virtual void pv4(); virtual void pv5(); virtual void pv6(); virtual void pv7();
+    virtual void pv8(); virtual void pv9();
     virtual float* GetFunding();
 };
 struct IBudget_00415480 {
-    PV_00415480(0) PV_00415480(1) PV_00415480(2) PV_00415480(3) PV_00415480(4) PV_00415480(5) PV_00415480(6) PV_00415480(7) PV_00415480(8) PV_00415480(9)
-    PV_00415480(10) PV_00415480(11) PV_00415480(12) PV_00415480(13) PV_00415480(14) PV_00415480(15) PV_00415480(16) PV_00415480(17) PV_00415480(18) PV_00415480(19)
-    PV_00415480(20) PV_00415480(21) PV_00415480(22) PV_00415480(23) PV_00415480(24) PV_00415480(25) PV_00415480(26) PV_00415480(27)
+    virtual void pv0(); virtual void pv1(); virtual void pv2(); virtual void pv3();
+    virtual void pv4(); virtual void pv5(); virtual void pv6(); virtual void pv7();
+    virtual void pv8(); virtual void pv9();
+    virtual void pv10(); virtual void pv11(); virtual void pv12(); virtual void pv13();
+    virtual void pv14(); virtual void pv15(); virtual void pv16(); virtual void pv17();
+    virtual void pv18(); virtual void pv19();
+    virtual void pv20(); virtual void pv21(); virtual void pv22(); virtual void pv23();
+    virtual void pv24(); virtual void pv25(); virtual void pv26(); virtual void pv27();
     virtual IFund_00415480* GetDepartment(unsigned long);
 };
 struct IScript_00415480 {
-    PV_00415480(0) PV_00415480(1) PV_00415480(2) PV_00415480(3) PV_00415480(4) PV_00415480(5) PV_00415480(6) PV_00415480(7) PV_00415480(8) PV_00415480(9) PV_00415480(10) PV_00415480(11) PV_00415480(12)
+    virtual void pv0(); virtual void pv1(); virtual void pv2(); virtual void pv3();
+    virtual void pv4(); virtual void pv5(); virtual void pv6(); virtual void pv7();
+    virtual void pv8(); virtual void pv9(); virtual void pv10(); virtual void pv11();
+    virtual void pv12();
     virtual void SetVar(const char*, double);
     virtual void SetCurve(const char*, double, ICurve_00415480*);
 };
 struct IHealth_00415480 {
-    PV_00415480(0) PV_00415480(1) PV_00415480(2) PV_00415480(3) PV_00415480(4) PV_00415480(5) PV_00415480(6) PV_00415480(7) PV_00415480(8) PV_00415480(9)
-    PV_00415480(10) PV_00415480(11) PV_00415480(12) PV_00415480(13) PV_00415480(14) PV_00415480(15) PV_00415480(16) PV_00415480(17) PV_00415480(18) PV_00415480(19)
-    PV_00415480(20) PV_00415480(21) PV_00415480(22) PV_00415480(23) PV_00415480(24) PV_00415480(25) PV_00415480(26) PV_00415480(27) PV_00415480(28) PV_00415480(29) PV_00415480(30) PV_00415480(31)
+    virtual void pv0(); virtual void pv1(); virtual void pv2(); virtual void pv3();
+    virtual void pv4(); virtual void pv5(); virtual void pv6(); virtual void pv7();
+    virtual void pv8(); virtual void pv9();
+    virtual void pv10(); virtual void pv11(); virtual void pv12(); virtual void pv13();
+    virtual void pv14(); virtual void pv15(); virtual void pv16(); virtual void pv17();
+    virtual void pv18(); virtual void pv19();
+    virtual void pv20(); virtual void pv21(); virtual void pv22(); virtual void pv23();
+    virtual void pv24(); virtual void pv25(); virtual void pv26(); virtual void pv27();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
     virtual double GetEducation();
     virtual double GetHealth();
     virtual unsigned char GetLifeExpectancy();
-    PV_00415480(35) PV_00415480(36) PV_00415480(37) PV_00415480(38) PV_00415480(39) PV_00415480(40) PV_00415480(41) PV_00415480(42)
+    virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
+    virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8();
     virtual void GetEducationTracts(unsigned*, unsigned*, unsigned*, unsigned*, float*, float*);
     virtual void GetHealthTracts(unsigned*, unsigned*, unsigned*, unsigned*, float*, float*);
 };
@@ -92,4 +108,3 @@ void AdvisorHQ_00415480::update_variables()
         cur->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

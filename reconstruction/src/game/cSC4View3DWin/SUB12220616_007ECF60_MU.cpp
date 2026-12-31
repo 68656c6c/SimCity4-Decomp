@@ -20,7 +20,7 @@ public:
 	virtual void vfn_0xe8_007ECF60() = 0;
 	int field_0x04;
 };
-class cSC4WinBase0xc_007ECF60 { public: SLOT_007ECF60(0x00) };
+class cSC4WinBase0xc_007ECF60 { public: virtual void vfn_0x00() = 0; };
 class cSC4View3DWin_007ECF60 : public cSC4WinBase0x0_007ECF60, public cIGZWinMessageFilter, public cSC4WinBase0xc_007ECF60
 {
 public:
@@ -59,4 +59,3 @@ void cSC4View3DWin_007ECF60::ShowMissionStatusPanel(uint32_t panelID)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

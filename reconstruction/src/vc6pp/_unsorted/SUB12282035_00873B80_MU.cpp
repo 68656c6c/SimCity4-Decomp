@@ -24,4 +24,3 @@ int FUN_00873b80_00873B80(Stream_00873B80* stream, char* base, int voice, int un
     return FUN_00867ee0_00873B80(voice, stream->field_0x5c, stream->field_0x60, 0, 0, e, f, planes, stream->field_0x78, stream->field_0x7c, stream->field_0x9c);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -169,7 +169,3 @@ void cGZWinLuaScriptView_008B37C0::RefreshBreakpointView()
 		breakpointView->vfn_0x26c();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cGZWinLuaScriptView/SUB12220154_008B3890_MU.cpp
-// merge-vas: 008B39D0

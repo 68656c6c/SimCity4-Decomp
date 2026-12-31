@@ -1,11 +1,10 @@
-//@@block 00744030
-struct G158C_00744030_00744030 { float f; char pad_0xad[32]; };
-struct G158G_00744030_00744030 { char pad_0xad[0x18]; G158C_00744030_00744030 *cells; };
+struct G158C_00744030_00744030 { float f; char unknown_0x04[32]; };
+struct G158G_00744030_00744030 { char unknown_0x00[0x18]; G158C_00744030_00744030 *cells; };
 struct G158_00744030_00744030 {
-    char pad_0xad[0x24];
+    char unknown_0x00[0x24];
     G158G_00744030_00744030 *g;
     unsigned w, h;
-    char pad_0xad2[8];
+    char unknown_0x30[8];
     unsigned stride;
     __forceinline bool In(unsigned x, unsigned y) { return x < w && y < h; }
     bool CellHasLand(unsigned x, unsigned y);

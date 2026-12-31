@@ -1,4 +1,3 @@
-//@@block 0044B690
 #include <string>
 struct __declspec(novtable) ZIS_0044B690_0044B690 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
 class ZRS_0044B690_0044B690 : public ZIS_0044B690_0044B690, public std::string {
@@ -9,13 +8,13 @@ public:
 extern char g_a86c2c_0044B690[]; extern char g_a86c1c_0044B690[]; extern char g_a86c0c_0044B690[]; extern char g_a86af0_0044B690[];
 extern char g_a86abc_0044B690[]; extern char g_a86aa4_0044B690[]; extern char g_a86a68_0044B690[];
 struct Rel_0044B690_0044B690 { virtual void s0_0044B690(); virtual void s1(); virtual void Release(); };
-struct M648_0044B690_0044B690 { void *vt; char pad_0xad[0x18]; ~M648_0044B690_0044B690(); };
-struct M5C0_0044B690_0044B690 { char pad_0xad[0x2c]; ~M5C0_0044B690_0044B690(); };
-struct M565_0044B690_0044B690 { char pad_0xad[8]; ~M565_0044B690_0044B690(); };
-struct MA6D_0044B690_0044B690 { char pad_0xad[0x18]; ~MA6D_0044B690_0044B690(); };
-struct M91E_0044B690_0044B690 { char pad_0xad[0x1c]; ~M91E_0044B690_0044B690(); };
-struct M4B7_0044B690_0044B690 { char pad_0xad[0x1c]; ~M4B7_0044B690_0044B690(); };
-struct Base10_0044B690_0044B690 { void *vt; void *vt14; char pad_0xad[0x14]; void *vt2c; char pad_0xad2[0x34]; ~Base10_0044B690_0044B690(); };
+struct M648_0044B690_0044B690 { void *vt; char unknown_0x04[0x18]; ~M648_0044B690_0044B690(); };
+struct M5C0_0044B690_0044B690 { char unknown_0x00[0x2c]; ~M5C0_0044B690_0044B690(); };
+struct M565_0044B690_0044B690 { char unknown_0x00[8]; ~M565_0044B690_0044B690(); };
+struct MA6D_0044B690_0044B690 { char unknown_0x00[0x18]; ~MA6D_0044B690_0044B690(); };
+struct M91E_0044B690_0044B690 { char unknown_0x00[0x1c]; ~M91E_0044B690_0044B690(); };
+struct M4B7_0044B690_0044B690 { char unknown_0x00[0x1c]; ~M4B7_0044B690_0044B690(); };
+struct Base10_0044B690_0044B690 { void *vt; void *vt14; char unknown_0x08[0x14]; void *vt2c; char unknown_0x20[0x34]; ~Base10_0044B690_0044B690(); };
 #define AR_0044B690(T) struct T { Rel_0044B690_0044B690 *p; ~T() { if (p) p->Release(); } }
 AR_0044B690(ARef_0044B690);
 struct C0044B690_0044B690 {
@@ -49,4 +48,3 @@ C0044B690_0044B690::~C0044B690_0044B690()
     ((Rel_0044B690_0044B690 *)&m648)->Release();
 }
 #pragma code_seg()
-// submitted: wave25-a; model claude-opus-5-5

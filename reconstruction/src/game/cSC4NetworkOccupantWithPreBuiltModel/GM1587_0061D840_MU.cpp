@@ -1,4 +1,3 @@
-//@@block 0061D840
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -10,7 +9,7 @@ extern const float DAT_00a81054_0061D840;
 struct C61_0061D840 {
     V4 V4 virtual bool Test(int f);
     V64 V1 V1 virtual void GetPos_0061D840(Vec3_61_0061D840& v);
-    char pad_0xad[0x180];
+    char unknown_0x04[0x180];
     float m184, m188, m18c, m190, m194;
     Vec3_61_0061D840 FUN_0061d840(float x, float z);
 };

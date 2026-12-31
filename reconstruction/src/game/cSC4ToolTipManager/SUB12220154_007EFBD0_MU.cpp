@@ -33,30 +33,48 @@ struct cGZMessage
 class cISC4ToolTip_007EFBD0
 {
 public:
-	SLOT4_007EFBD0(0)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void SetBackground(int image, int a, int b);     // +0x10
-	SLOT_007EFBD0(14)
+	virtual void vfn_0x14();
 	virtual void SetTitle(const cRZString &title_007EFBD0);           // +0x18
-	SLOT_007EFBD0(1c)
+	virtual void vfn_0x1c();
 	virtual void SetText(const cRZString &text);             // +0x20
-	SLOT_007EFBD0(24) SLOT_007EFBD0(28) SLOT_007EFBD0(2c) SLOT_007EFBD0(30) SLOT_007EFBD0(34) SLOT_007EFBD0(38)
+	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+	virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void MoveTo(const cToolTipPoint_007EFBD0 &position);      // +0x3c
-	SLOT_007EFBD0(40)
+	virtual void vfn_0x40();
 	virtual void SetMargins(const cToolTipRect_007EFBD0 &margins);    // +0x44
 };
 class cIGZWinBase_007EFBD0
 {
 public:
-#define WSLOT_007EFBD0(n) virtual void win_0x##n();
-#define WSLOT4_007EFBD0(n) WSLOT_007EFBD0(n##0) WSLOT_007EFBD0(n##4) WSLOT_007EFBD0(n##8) WSLOT_007EFBD0(n##c)
-	WSLOT4_007EFBD0(0) WSLOT4_007EFBD0(1) WSLOT4_007EFBD0(2) WSLOT4_007EFBD0(3) WSLOT4_007EFBD0(4) WSLOT_007EFBD0(50) WSLOT_007EFBD0(54) WSLOT_007EFBD0(58)
+	virtual void win_0x00(); virtual void win_0x04(); virtual void win_0x08(); virtual void win_0x0c();
+	virtual void win_0x10(); virtual void win_0x14(); virtual void win_0x18(); virtual void win_0x1c();
+	virtual void win_0x20(); virtual void win_0x24(); virtual void win_0x28(); virtual void win_0x2c();
+	virtual void win_0x30(); virtual void win_0x34(); virtual void win_0x38(); virtual void win_0x3c();
+	virtual void win_0x40(); virtual void win_0x44(); virtual void win_0x48(); virtual void win_0x4c();
+	virtual void win_0x50(); virtual void win_0x54(); virtual void win_0x58();
 	virtual void win_0x5c();
-	WSLOT4_007EFBD0(6) WSLOT4_007EFBD0(7) WSLOT4_007EFBD0(8) WSLOT4_007EFBD0(9) WSLOT4_007EFBD0(a) WSLOT4_007EFBD0(b) WSLOT4_007EFBD0(c) WSLOT4_007EFBD0(d) WSLOT4_007EFBD0(e) WSLOT4_007EFBD0(f) WSLOT4_007EFBD0(10)
-	WSLOT_007EFBD0(110)
+	virtual void win_0x60(); virtual void win_0x64(); virtual void win_0x68(); virtual void win_0x6c();
+	virtual void win_0x70(); virtual void win_0x74(); virtual void win_0x78(); virtual void win_0x7c();
+	virtual void win_0x80(); virtual void win_0x84(); virtual void win_0x88(); virtual void win_0x8c();
+	virtual void win_0x90(); virtual void win_0x94(); virtual void win_0x98(); virtual void win_0x9c();
+	virtual void win_0xa0(); virtual void win_0xa4(); virtual void win_0xa8(); virtual void win_0xac();
+	virtual void win_0xb0(); virtual void win_0xb4(); virtual void win_0xb8(); virtual void win_0xbc();
+	virtual void win_0xc0(); virtual void win_0xc4(); virtual void win_0xc8(); virtual void win_0xcc();
+	virtual void win_0xd0(); virtual void win_0xd4(); virtual void win_0xd8(); virtual void win_0xdc();
+	virtual void win_0xe0(); virtual void win_0xe4(); virtual void win_0xe8(); virtual void win_0xec();
+	virtual void win_0xf0(); virtual void win_0xf4(); virtual void win_0xf8(); virtual void win_0xfc();
+	virtual void win_0x100(); virtual void win_0x104(); virtual void win_0x108(); virtual void win_0x10c();
+	virtual void win_0x110();
 	virtual void Show();                                     // +0x114
 	virtual void Hide();                                     // +0x118
 	virtual bool IsVisible();                                // +0x11c
-	WSLOT4_007EFBD0(12) WSLOT4_007EFBD0(13) WSLOT4_007EFBD0(14) WSLOT4_007EFBD0(15) WSLOT4_007EFBD0(16)
+	virtual void win_0x120(); virtual void win_0x124(); virtual void win_0x128(); virtual void win_0x12c();
+	virtual void win_0x130(); virtual void win_0x134(); virtual void win_0x138(); virtual void win_0x13c();
+	virtual void win_0x140(); virtual void win_0x144(); virtual void win_0x148(); virtual void win_0x14c();
+	virtual void win_0x150(); virtual void win_0x154(); virtual void win_0x158(); virtual void win_0x15c();
+	virtual void win_0x160(); virtual void win_0x164(); virtual void win_0x168(); virtual void win_0x16c();
 	virtual void win_0x170();
 };
 class cSC4ToolTip_007EFBD0 : public cISC4ToolTip_007EFBD0, public cIGZWinBase_007EFBD0 {};
@@ -64,9 +82,10 @@ class cSC4ToolTip_007EFBD0 : public cISC4ToolTip_007EFBD0, public cIGZWinBase_00
 class cToolTipTimer_007EFBD0   // TODO(layout): member object of the manager
 {
 public:
-	SLOT4_007EFBD0(0) SLOT_007EFBD0(10)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual void Start(int a, int b);                        // +0x14
-	SLOT_007EFBD0(18)
+	virtual void vfn_0x18();
 	virtual void Stop();                                     // +0x1c
 };
 class cIGZService000005A4_007EFBD0
@@ -158,4 +177,3 @@ bool cSC4ToolTipManager_007EFBD0::DoMessage(cGZMessage &message)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

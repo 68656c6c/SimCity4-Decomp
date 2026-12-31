@@ -1,4 +1,3 @@
-//@@block 004DC110
 struct G156M_004DC110_004DC110 {
     virtual void d0_004DC110();
     virtual void d1_004DC110();
@@ -47,7 +46,7 @@ struct G156S_004DC110_004DC110 {
 struct G156B_004DC110_004DC110 { void Set(bool b); };
 struct G156X_004DC110_004DC110 { void Upd(); };
 struct G156T2_004DC110_004DC110 {
-    char pad_0xad0[4];
+    char unknown_0x00[4];
     G156S_004DC110_004DC110 *s;
     char pad_0x8[0x18 - 8];
     char f18;

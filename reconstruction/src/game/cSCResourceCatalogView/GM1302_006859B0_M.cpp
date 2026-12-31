@@ -1,10 +1,8 @@
-//@@block 006859B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
 void* __cdecl RZAlloc78(unsigned);
 void __cdecl RZFree78(void*);
@@ -25,26 +23,42 @@ struct RZString78 : BStr78 {
     __forceinline RZString78() { x = 0; }
     __forceinline ~RZString78() {}
 };
-struct Par78 { V4 V4 V4 virtual int S12(); };
+struct Par78 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual int S12(); };
 struct SLBuf78 {
     int f0;
     Par78* f4;
-    char pad_0xad[0x28];
+    char unknown_0x08[0x28];
     SLBuf78(int, int, int, int, int);
     ~SLBuf78();
 };
 struct Inner78 { V16 V16 V16 V4 V1 virtual void S53(int, int); };
 struct Win78 {
-    V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
     virtual Inner78* S3();
-    V1
+    virtual void vfn_0x10();
     virtual void S5(int, int);
-    V16 V4 V4 V1 V1 V1
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
     virtual void S33();
-    V1
+    virtual void vfn_0x88();
     virtual void S35(int);
 };
-struct WCM78 { V16 V4 virtual Win78* S20(int, RZString78*, Par78*, int, int); };
+struct WCM78 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual Win78* S20(int, RZString78*, Par78*, int, int); };
 WCM78* __cdecl RZWCM78();
 
 #pragma code_seg(".text$006859B0")
@@ -67,13 +81,3 @@ void __stdcall CreateButton78(Win78** out, int a2, int a3, int a4, int a5)
     (*out)->S35(a5);
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSCResourceCatalogView/GM1302_006859B0_M.cpp

@@ -1,4 +1,3 @@
-//@@block 0080CD50
 void __cdecl gm1303_Free_80CD50(void *p);
 struct __declspec(novtable) gm1303_I_80CD50 { virtual void s0(); };
 struct gm1303_SB_80CD50 { void *p, *f, *e; ~gm1303_SB_80CD50() { if (p) gm1303_Free_80CD50(p); } };
@@ -8,7 +7,7 @@ struct __declspec(novtable) gm1303_J1_80CD50 { virtual void j1(); };
 struct gm1303_C_80CD50 { ~gm1303_C_80CD50(); virtual void c0(); char p[0x10]; };
 struct __declspec(novtable) gm1303_J3_80CD50 { virtual void j3(); };
 struct gm1303_X_80CD50 : gm1303_J0_80CD50, gm1303_J1_80CD50, gm1303_C_80CD50, gm1303_J3_80CD50 {
-  char pad_0xad20[8];
+  char unknown_0x20[8];
   char b28;
   char pad_0x29[0x3c - 0x29];
   gm1303_S_80CD50 v3c, v50;

@@ -1,4 +1,3 @@
-//@@block 0065FA10
 #include <list>
 struct HeightRange_0065FA10 { float low, high; };
 struct VertexPair_0065FA10 {
@@ -47,4 +46,3 @@ bool cSC4VertexHtConstraintSatisfier_0065FA10::ApplyRangeToTriples(int vertex, c
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

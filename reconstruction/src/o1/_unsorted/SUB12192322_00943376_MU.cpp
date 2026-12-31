@@ -53,4 +53,3 @@ SndRefVector_00943376 &SndRefVector_00943376::operator=(const SndRefVector_00943
 	return *this;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

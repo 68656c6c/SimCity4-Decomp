@@ -138,4 +138,3 @@ bool cGZImageConv2_0097CA19::Fill32(const tBih_0097CA19 *h, const uint8_t *src)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

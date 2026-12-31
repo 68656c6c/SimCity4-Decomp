@@ -1,4 +1,3 @@
-//@@block 00728970
 struct E { int a; float b, c; E() {} E(const E& o) : a(o.a), b(o.b), c(o.c) {} };
 void __cdecl Mk_00728970(E *, E *, int, int, int);
 void __cdecl Adj_00728970(E *, int, int, E, int);

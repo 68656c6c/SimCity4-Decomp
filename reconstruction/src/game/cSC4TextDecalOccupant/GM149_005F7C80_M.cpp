@@ -50,7 +50,7 @@ struct G149Ref_005F7C80 {
     }
 };
 struct G149Decal_005F7C80 {
-    char pad_0xad0[0x84];
+    char unknown_0x00[0x84];
     int id1, id2;
     char flag;
     char pad_0x8d[0xb4 - 0x8d];

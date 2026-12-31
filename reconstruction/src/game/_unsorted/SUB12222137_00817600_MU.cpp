@@ -72,4 +72,3 @@ uint32_t cFileQueue_00817600::Add(const cRZString *name, const cRZString *direct
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

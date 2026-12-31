@@ -58,4 +58,3 @@ void cAsm_008EE0A0::JccRel32To(int cc, u8_008EE0A0 *target)
         *reinterpret_cast<int *>(displacement) = target - displacement - 4;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

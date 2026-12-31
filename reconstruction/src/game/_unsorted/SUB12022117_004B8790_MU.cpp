@@ -29,7 +29,7 @@ struct G199X_004B8790_004B8790 {
 };
 extern G199E_004B8790_004B8790 *DAT_00b43dc4_004B8790;
 struct G199T_004B8790_004B8790 {
-  char pad_0xad[0x2c]; G199X_004B8790_004B8790 *f2c; G199W_004B8790_004B8790 *f30; void *f34; void *f38;
+  char unknown_0x00[0x2c]; G199X_004B8790_004B8790 *f2c; G199W_004B8790_004B8790 *f30; void *f34; void *f38;
   bool OnMouseUpL(int a, int b, int c);
 };
 #pragma code_seg(".text$004B8790")
@@ -62,4 +62,3 @@ bool G199T_004B8790_004B8790::OnMouseUpL(int a, int b, int c)
     return false;
 }
 #pragma code_seg()
-// submitted: exp-d; model claude-opus-5-5

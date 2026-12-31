@@ -1,12 +1,11 @@
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct A1_Util_00425030 { void Project(cS3DVector3*); };
-struct A1_Obj_00425030 { V4 V4 V1 V1 virtual void GetBounds(cS3DVector3*, cS3DVector3*); };
-struct A1_Sim_00425030 { V1 V1 V1 virtual A1_Obj_00425030* GetObj(); };
+struct A1_Obj_00425030 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void GetBounds(cS3DVector3*, cS3DVector3*); };
+struct A1_Sim_00425030 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual A1_Obj_00425030* GetObj(); };
 extern A1_Util_00425030* DAT_00b43dd8_00425030;
 #pragma code_seg(".text$00425030")
 static void UpdateResidence_00425030(A1_Sim_00425030* sim, int* x, int* y)
@@ -24,7 +23,12 @@ static void UpdateResidence_00425030(A1_Sim_00425030* sim, int* x, int* y)
 }
 #pragma code_seg()
 struct A1_Pt_00425030 { int x, y; A1_Pt_00425030() {} A1_Pt_00425030(int a, int b) : x(a), y(b) {} A1_Pt_00425030(int b, int a, int) { y = b; x = a; } };
-struct A1_Disp_00425030 { V4 V4 V4 V1 V1 V1 virtual void SetPos(void*); };
+struct A1_Disp_00425030 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void SetPos(void*); };
 struct A1_Ctl_00425030 {
     void* vt;
     int m4;
@@ -50,4 +54,3 @@ void A1_Ctl_00425030::Update()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

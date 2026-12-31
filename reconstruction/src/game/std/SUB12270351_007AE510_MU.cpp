@@ -3,8 +3,7 @@
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
 
-#define SLOT_007AD400(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
-#define SLOT4_007AD400(n) SLOT_007AD400(n##0) SLOT_007AD400(n##4) SLOT_007AD400(n##8) SLOT_007AD400(n##c)
+// slots are named after their vtable offset
 struct cGZBufferFormat_007AD400
 {
 	int type;
@@ -15,26 +14,29 @@ struct cGZBufferFormat_007AD400
 class cIGZBuffer
 {
 public:
-	SLOT_007AD400(0)
+	virtual void vfn_0x00();
 	virtual unsigned int AddRef();
 	virtual unsigned int Release();
 	virtual bool Init(int width, int height, cGZBufferFormat_007AD400 format);   // +0x0c
-	SLOT_007AD400(10) SLOT_007AD400(14)
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual bool Lock(unsigned int flags);                 // +0x18
 	virtual void Unlock(unsigned int flags);               // +0x1c
-	SLOT4_007AD400(2)
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual const cRZRect *GetBufferArea();                      // +0x30
-	SLOT_007AD400(34) SLOT_007AD400(38) SLOT_007AD400(3c) SLOT4_007AD400(4) SLOT_007AD400(50)
+	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
 	virtual unsigned int GetPixel(int x, int y);           // +0x54
 	virtual void SetPixel(int x, int y, unsigned int color);   // +0x58
-	SLOT_007AD400(5c) SLOT4_007AD400(6) SLOT4_007AD400(7) SLOT_007AD400(80) SLOT_007AD400(84)
+	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+	virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+	virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
 	virtual void *GetColorSurfaceBits();                               // +0x88
 	virtual int GetColorSurfaceStride();                               // +0x8c
 };
 class cIGZGraphicSystem
 {
 public:
-	SLOT_007AD400(0) SLOT_007AD400(4) SLOT_007AD400(8)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual bool CreateBuffer(cIGZBuffer **buffer);        // +0x0c
 };
 struct cSpriteImage_007AD400
@@ -225,7 +227,3 @@ void cSpriteImageBuilder_007AD400::Build(cSpriteImage_007AD400 *sprite)
 	GetOpaqueCenter_007AD400(sprite->mMask, &sprite->mCenterX, &sprite->mCenterY);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: alfrothull; model claude-opus-5-6
-// merge-into: src/game/std/SUB12270351_007AE510_MU.cpp
-// merge-vas: 007ABCD0

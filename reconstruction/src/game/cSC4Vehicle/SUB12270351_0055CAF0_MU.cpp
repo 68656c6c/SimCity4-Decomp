@@ -1,4 +1,3 @@
-//@@block 0055CAF0
 // cSC4Vehicle_0055CAF0::DoPathTick: moves a vehicle along its path and turns it smoothly into the direction of the path.
 #include <math.h>
 #include <vector>
@@ -37,7 +36,6 @@ typedef std::vector<cS3DVector3_0055CAF0> cPathPoints_0055CAF0;
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
 class cISC4TrafficNetwork;
 extern cISC4City *DAT_00b43cec_0055CAF0;
@@ -170,4 +168,3 @@ bool cSC4Vehicle_0055CAF0::DoPathTick(float elapsed)
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

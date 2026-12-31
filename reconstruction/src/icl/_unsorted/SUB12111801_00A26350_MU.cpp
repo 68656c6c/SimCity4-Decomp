@@ -17,4 +17,3 @@ int lib_A26350_00A26350(unsigned char *p, int x)
 	return b;
 }
 #pragma code_seg()
-// submitted: n3-a; model opus

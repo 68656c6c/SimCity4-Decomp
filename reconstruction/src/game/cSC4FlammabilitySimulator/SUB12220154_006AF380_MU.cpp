@@ -1,4 +1,3 @@
-//@@block 006AF380
 #include <vector>
 #include "cRZRect.h"
 #include "cISC4Occupant.h"
@@ -92,4 +91,3 @@ void cSC4FlammabilitySimulator_006AF380::DoOccupantUpdate(cISC4Occupant *occupan
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

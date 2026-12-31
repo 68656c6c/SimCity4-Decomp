@@ -1,4 +1,3 @@
-//@@block 006B5650
 struct C_E { int a, b, c; };
 void FUN_006b4a90(C_E* first, int hole, int len, C_E v, int comp);
 #pragma code_seg(".text$006B5650")

@@ -1,4 +1,3 @@
-//@@block 006921B0
 extern int PTR_00A80810_006921B0;
 void __cdecl Free_006921B0(int p);
 struct T_006921B0 { void L(int a); };

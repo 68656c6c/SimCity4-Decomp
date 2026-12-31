@@ -36,7 +36,6 @@ inline float G1700Ranged_0059B680_0059B680(G1700A_0059B680_0059B680 *a, float lo
 	return v;
 }
 struct G1700Cmd_0059B680_0059B680 { void Parse(G1700Args_0059B680_0059B680 *args, G1700Blk_0059B680_0059B680 *blk); };
-//@@block 0059B680
 #pragma code_seg(".text$0059B680")
 void G1700Cmd_0059B680_0059B680::Parse(G1700Args_0059B680_0059B680 *args, G1700Blk_0059B680_0059B680 *blk)
 {
@@ -90,4 +89,3 @@ void G1700Cmd_0059B680_0059B680::Parse(G1700Args_0059B680_0059B680 *args, G1700B
 	}
 }
 #pragma code_seg()
-// submitted: wave18-d; model claude-opus-5-5

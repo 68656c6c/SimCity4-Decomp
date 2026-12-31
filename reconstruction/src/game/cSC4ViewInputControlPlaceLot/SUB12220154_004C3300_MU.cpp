@@ -25,7 +25,14 @@ struct CellRect_004C3300 { int left, top, right, bottom; };
 struct cLotCosts_004C3300 { V16 V16 virtual __int64 vfn_0x80(CellRect_004C3300 *rect); };
 struct cCityLots_004C3300 { V16 V16 V4 virtual cLotCosts_004C3300 *vfn_0x90(); };
 extern cCityLots_004C3300 *DAT_00b43d68_004C3300;
-struct cPlacementRules_004C3300 { V16 V4 V1 virtual int vfn_0x54(CellRect_004C3300 rect, int orientation, void *lot); };
+struct cPlacementRules_004C3300 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual int vfn_0x54(CellRect_004C3300 rect, int orientation, void *lot); };
 extern cPlacementRules_004C3300 *DAT_00b43d08_004C3300;
 struct cView3D_004C3300 {
     V16 V16 V4
@@ -36,8 +43,17 @@ struct cView3D_004C3300 {
     virtual void vfn_0xac(int amount);
     virtual void vfn_0xb0(int amount);
 };
-struct cPreview_004C3300 { V16 V1 V1 V1 virtual void vfn_0x4c(); };
-struct cLotDeveloper_004C3300 { V4 V4 virtual void *vfn_0x20(int id); };
+struct cPreview_004C3300 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); };
+struct cLotDeveloper_004C3300 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void *vfn_0x20(int id); };
 class cSC4ViewInputControlPlaceLot_004C3300 {
 public:
     char pad_0x0[0x1c];
@@ -233,4 +249,3 @@ bool cSC4ViewInputControlPlaceLot_004C3300::UpdatePlacement(int x, int y, uint32
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

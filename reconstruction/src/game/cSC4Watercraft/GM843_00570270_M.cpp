@@ -1,13 +1,11 @@
-//@@block 00570270
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #define F(T,o) (*(T*)((char*)this+(o)))
-struct WcMat { char a, b; char pad_0xad[2]; float m[9]; float t[3]; float s; };
-struct WcEffect { V1 V1 V1 virtual void Stop(int); V1 virtual char IsDone(); V1 V1 virtual void Update(WcMat*); };
+struct WcMat { char a, b; char unknown_0x02[2]; float m[9]; float t[3]; float s; };
+struct WcEffect { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Stop(int); virtual void vfn_0x10(); virtual char IsDone(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void Update(WcMat*); };
 struct WcTween { float cur; float rate; float a; float b; float GetCurrent(); };
 struct Watercraft {
   V4 V4 V4 virtual void GetTransform(WcMat*);
@@ -17,6 +15,7 @@ struct Watercraft {
   virtual int GetState();
   char OutOfBounds(); void StopRegularEffects(); char Fn56a440(); char Fn56af90(float);
   void DoCrashSequenceTick(float dt);
+  char unknown_0x04[0x2ae]; char field_0x2b2; char unknown_0x2b3[0xd]; float field_0x2c0;
 };
 #define EF(o) F(WcEffect*,o)
 #pragma code_seg(".text$00570270")
@@ -28,11 +27,11 @@ void Watercraft::DoCrashSequenceTick(float dt) {
   m.b = 0; m.a = 0;
   switch (GetState()) {
   case 0x47: {
-    F(float,0x2c0) = dt + F(float,0x2c0);
+    field_0x2c0 = dt + field_0x2c0;
     StopRegularEffects();
     WcTween* tw = (WcTween*)((char*)this + 0x1a0);
     if (0.0f != tw->rate) { tw->cur = tw->GetCurrent(); tw->rate = 0; tw->a = 0; tw->b = 0; }
-    if (F(char,0x2b2)) {
+    if (field_0x2b2) {
       GetTransform(&m);
       if (EF(0xdb0) && !EF(0xdb0)->IsDone()) { EF(0xdb0)->Update(&m); EF(0xdb0)->Stop(0); }
       else EF(0xdb0)->Update(&m);
@@ -43,7 +42,7 @@ void Watercraft::DoCrashSequenceTick(float dt) {
     return;
   }
   case 0x46: {
-    F(float,0x2c0) = dt + F(float,0x2c0);
+    field_0x2c0 = dt + field_0x2c0;
     StopRegularEffects();
     WcTween* tw = (WcTween*)((char*)this + 0x1a0);
     if (0.0f != tw->rate) { tw->cur = tw->GetCurrent(); tw->rate = 0; tw->a = 0; tw->b = 0; }

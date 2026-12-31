@@ -150,4 +150,3 @@ void cSCExemplarResourceView_0066AE50::saveResource()
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

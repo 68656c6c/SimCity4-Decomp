@@ -1,11 +1,17 @@
-template<int N> struct Idx_72AAC0_0072AAC0 {};
-template<int N> struct Fill_72AAC0_0072AAC0 : Fill_72AAC0_0072AAC0<N-1> { virtual void f(Idx_72AAC0_0072AAC0<N>) = 0; };
-template<> struct Fill_72AAC0_0072AAC0<0> { virtual void f(Idx_72AAC0_0072AAC0<0>) = 0; };
-struct Cell_72AAC0_0072AAC0 : Fill_72AAC0_0072AAC0<11> { virtual unsigned Flags() = 0; virtual void g0_0072AAC0() = 0; virtual void g1_0072AAC0() = 0; virtual void g2_0072AAC0() = 0; virtual void Act() = 0; };
-struct View_72AAC0_0072AAC0 : Fill_72AAC0_0072AAC0<12> { virtual void At(float x, float z) = 0; };
+struct Cell_72AAC0_0072AAC0 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual unsigned Flags() = 0; virtual void g0_0072AAC0() = 0; virtual void g1_0072AAC0() = 0; virtual void g2_0072AAC0() = 0; virtual void Act() = 0; };
+struct View_72AAC0_0072AAC0 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0;
+    virtual void At(float x, float z) = 0; };
 struct Row_72AAC0_0072AAC0 { Cell_72AAC0_0072AAC0 **cells; int a, b; };
 struct Grid_72AAC0_0072AAC0 {
-    char pad_0xad[0x30];
+    char unknown_0x00[0x30];
     View_72AAC0_0072AAC0 *view;
     char pad_0x34[0x50 - 0x34];
     Row_72AAC0_0072AAC0 *rows;

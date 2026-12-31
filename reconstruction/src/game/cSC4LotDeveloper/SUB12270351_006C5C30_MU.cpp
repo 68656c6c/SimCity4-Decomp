@@ -29,4 +29,3 @@ bool cSC4LotDeveloper_006C5C30::IsAreaFlat(const cSC4Rect_006C5C30 &area, bool f
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -86,4 +86,3 @@ void cSC4LotConfigurationManager_0048BA10::GetObjectIDArray(cSC4LotConfiguration
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

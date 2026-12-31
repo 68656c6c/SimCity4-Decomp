@@ -1,4 +1,3 @@
-//@@block 00742590
 struct K11A { virtual void a(); };
 struct K11B { virtual void b(); };
 struct K11Rect { int a, b, c, d; };

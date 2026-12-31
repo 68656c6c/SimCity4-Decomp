@@ -1,5 +1,5 @@
 struct G234Lk_004F5700 { virtual void v0(); virtual void Enter(); virtual void Leave(); };
-struct G234It_004F5700 { char pad_0xad[0x18]; unsigned id; };
+struct G234It_004F5700 { char unknown_0x00[0x18]; unsigned id; };
 struct G234Nd_004F5700 { void* a; void* b; G234It_004F5700* it; };
 struct G234Ls_004F5700 { G234Nd_004F5700* first; };
 struct G234R_004F5700 { virtual void v0(); virtual void v1(); virtual void Release(); };

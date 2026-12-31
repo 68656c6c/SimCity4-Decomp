@@ -1,5 +1,3 @@
-//@@block 00595DF0
-extern "C" void* __cdecl FUN_005e55e0(unsigned);
 extern const char* DAT_00b0a398; extern const char* DAT_00b0a39c; extern const char* DAT_00b0a3a0;
 extern const char* DAT_00b0a3a4; extern const char* DAT_00b0a3a8; extern const char* DAT_00b0a3ac;
 extern const char* DAT_00b0a3b0; extern const char* DAT_00b0a3b4; extern const char* DAT_00b0a3b8;
@@ -11,7 +9,7 @@ struct BC {
 	void FUN_00676b80(const char*, void*);
 	void FUN_00595df0();
 };
-#define REG(g, vt) { void* p = FUN_005e55e0(4); void* c; if (p != 0) { *(void**)p = vt; c = p; } else c = 0; FUN_00676b80(g, c); }
+#define REG(g, vt) { void* p = operator new(4); void* c; if (p != 0) { *(void**)p = vt; c = p; } else c = 0; FUN_00676b80(g, c); }
 #pragma code_seg(".text$00595DF0")
 void BC::FUN_00595df0()
 {

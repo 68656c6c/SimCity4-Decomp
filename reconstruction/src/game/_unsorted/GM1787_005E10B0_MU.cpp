@@ -1,24 +1,18 @@
-//@@block 005E10B0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V2 V1 V1
-#define V4 V2 V2
-#define V8 V4 V4
-#define V16 V8 V8
 struct St5e_005E10B0 {
-    V4 virtual bool ReadF(float* p);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual bool ReadF(float* p);
     virtual bool ReadU8(unsigned char* p);
-    V1 virtual bool ReadU16(unsigned short* p);
-    V1 virtual bool ReadU32(unsigned* p);
-    V8 virtual bool Fail();
+    virtual void vfn_0x18(); virtual bool ReadU16(unsigned short* p);
+    virtual void vfn_0x20(); virtual bool ReadU32(unsigned* p);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual bool Fail();
 };
-struct E5e_005E10B0 { unsigned a; unsigned char b[10]; char pad_0xad[2]; };
+struct E5e_005E10B0 { unsigned a; unsigned char b[10]; char unknown_0x0e[2]; };
 struct V5e_005E10B0 { E5e_005E10B0* b; E5e_005E10B0* e; E5e_005E10B0* c; void Resize(unsigned n); };   // 0x5E1020
 struct R5e_005E10B0 { int a, b, c; };
 void ReadRect_5da550_005E10B0(St5e_005E10B0* s, R5e_005E10B0* r);   // 0x5DA550 cdecl
 struct C5e_005E10B0 {
-    char pad_0xad[0x30]; R5e_005E10B0 f30; R5e_005E10B0 f3c; float f48; V5e_005E10B0 v4c;
+    char unknown_0x00[0x30]; R5e_005E10B0 f30; R5e_005E10B0 f3c; float f48; V5e_005E10B0 v4c;
     bool ReadBase_005E10B0(St5e_005E10B0* s);   // 0x5E8D60
     bool Read(St5e_005E10B0* s);
 };

@@ -1,4 +1,3 @@
-//@@block 0081D8D0
 #include <set>
 struct gm1250_E_C
 {

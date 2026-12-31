@@ -10,7 +10,7 @@ struct G175_M_0069EEB0 {
 };
 struct G175_P_0069EEB0 { void H(int v); };
 struct G175_T_0069EEB0 {
-	int pad[6]; char pad_0xad2[4]; char flag;
+	int pad[6]; char unknown_0x18[4]; char flag;
 	bool DoMessage(G175_M_0069EEB0 *m);
 };
 #pragma code_seg(".text$0069EEB0")

@@ -1,4 +1,3 @@
-//@@block 0048A100
 #include <algorithm>
 struct Cmp_48A100
 {

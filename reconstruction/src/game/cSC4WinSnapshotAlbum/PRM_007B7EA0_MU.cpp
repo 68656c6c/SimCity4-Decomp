@@ -1,4 +1,3 @@
-//@@block 007B7EA0
 #include <string>
 struct cIGZS7B_007B7EA0 { virtual void v0_007B7EA0(); };
 class cRZString7B_007B7EA0 : public cIGZS7B_007B7EA0, public std::string {};

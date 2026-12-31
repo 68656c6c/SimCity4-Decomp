@@ -107,4 +107,3 @@ void FUN_008247e8_008247E8(int *src, int *dst, int stride)
     FUN_00825888_008247E8(g_b50140_008247E8 + 240, g_b50540_008247E8 + 56, dst);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

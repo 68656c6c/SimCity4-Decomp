@@ -1,4 +1,3 @@
-//@@block 004BFF30
 #include <vector>
 struct R1547_5A46_s004BFF30 { virtual void s0(); virtual void AddRef(); virtual void Release(); };
 struct E1547_5A46_s004BFF30 {

@@ -26,4 +26,3 @@ D12Str_009E87A0 &D12Str_009E87A0::AssignRange(u16_009E87A0 *first, u16_009E87A0 
 	return *this;
 }
 #pragma code_seg()
-// submitted: noratheexplora

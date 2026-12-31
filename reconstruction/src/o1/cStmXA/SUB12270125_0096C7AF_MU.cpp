@@ -128,5 +128,3 @@ bool cStmXA_0096C7AF::DecodeBlock()
 }
 
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

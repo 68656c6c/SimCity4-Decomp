@@ -73,4 +73,3 @@ void cSCResKeyTableEntryView_00684C90::addPropertyToListBox(cIGZWinColumnList_00
 		delete columns[j];
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

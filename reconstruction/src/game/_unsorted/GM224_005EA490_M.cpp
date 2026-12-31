@@ -21,7 +21,7 @@ struct G224L_St_005EA490 {
 };
 struct G224L_V_005EA490 { unsigned *b; unsigned *e; unsigned *c; void F_6bdf10(unsigned n, unsigned *v); };
 struct G224L_S_005EA490 {
-    char pad_0xad[8]; G224L_V_005EA490 v;
+    char unknown_0x00[8]; G224L_V_005EA490 v;
     bool Read(G224L_St_005EA490 *s);
 };
 #pragma code_seg(".text$005EA490")

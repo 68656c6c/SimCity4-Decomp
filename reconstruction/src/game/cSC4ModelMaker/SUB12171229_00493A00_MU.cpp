@@ -1,14 +1,19 @@
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 typedef unsigned char uchar; typedef unsigned int uint;
 struct St_00493A00 { uchar f0; uchar f1; char p[0x12]; };
-struct Inst_00493A00 { V4 V4 V4 V1 V1 V1 virtual void s15(St_00493A00*); virtual void s16(St_00493A00*); };
-struct Mdl_00493A00 { V1 virtual void AddRef(); virtual void Release(); virtual uint s3(); virtual void s4(Inst_00493A00**, uint*); };
-struct Occ_00493A00 { V1 virtual void AddRef(); virtual void Release(); V16 virtual Mdl_00493A00* s19(); };
+struct Inst_00493A00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void s15(St_00493A00*); virtual void s16(St_00493A00*); };
+struct Mdl_00493A00 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual uint s3(); virtual void s4(Inst_00493A00**, uint*); };
+struct Occ_00493A00 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual Mdl_00493A00* s19(); };
 struct Cmd_00493A00 {
     Occ_00493A00* p; char a, b, c;
     Cmd_00493A00() : p(0) {}
@@ -17,13 +22,22 @@ struct Cmd_00493A00 {
     Cmd_00493A00& operator=(const Cmd_00493A00& o) { if (o.p) o.p->AddRef(); if (p) p->Release(); p = o.p; a = o.a; b = o.b; c = o.c; return *this; }
     void Set(Occ_00493A00* o) { if (p != o) { if (o) o->AddRef(); if (p) p->Release(); p = o; } }
 };
-struct Rend_00493A00 { V16 V4 V4 V1 V1 V1 virtual char s27(Inst_00493A00*); V1 V1 V1 virtual void s31(Inst_00493A00*, int); };
+struct Rend_00493A00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual char s27(Inst_00493A00*);
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual void s31(Inst_00493A00*, int); };
 struct Alloc { int cap; void* heap; char buf[0x28]; Inst_00493A00** FUN_0048ee50(uint n); };
 struct MM_00493A00 {
   char p0[0x14]; Rend_00493A00* f14; char p1[0xe4 - 0x18]; std::vector<Cmd_00493A00> defer; int ff0;
   void FUN_00493a00(Occ_00493A00* o, uint oldv, uint newv);
 };
-void FUN_005e5620_00493A00(void* p);
 #pragma code_seg(".text$00493A00")
 void MM_00493A00::FUN_00493a00(Occ_00493A00* o, uint oldv, uint newv)
 {
@@ -68,7 +82,7 @@ void MM_00493A00::FUN_00493a00(Occ_00493A00* o, uint oldv, uint newv)
             f14->s31(in, 1);
         }
         if (al.cap != -1 && al.heap)
-          FUN_005e5620_00493A00(al.heap);
+          operator delete(al.heap);
       }
       m->Release();
     }
@@ -76,7 +90,4 @@ void MM_00493A00::FUN_00493a00(Occ_00493A00* o, uint oldv, uint newv)
 }
 
 
-// submitted: wave16-b; model claude-opus-5-5
-// improves: 00493A00
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

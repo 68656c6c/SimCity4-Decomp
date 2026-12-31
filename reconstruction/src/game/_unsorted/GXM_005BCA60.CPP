@@ -1,5 +1,4 @@
-typedef unsigned int undefined4;
-void __fastcall FUN_005bca60(int param_1, int _edx, int *param_2);
+void __fastcall FUN_005bca60(int self, int _edx, int *param_2);
 int FUN_005da520(...);
 
 
@@ -17,26 +16,26 @@ struct V5_005BCA60 { virtual int s0(int,int,int,int,int); virtual int s1(int,int
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_005BCA60*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 #pragma code_seg(".text$005BCA60")
-void __fastcall FUN_005bca60(int param_1, int _edx, int *param_2)
+void __fastcall FUN_005bca60(int self, int _edx, int *param_2)
 {
 
   VC1(param_2,7,1);
-  VC1(param_2,9,*(undefined4 *)(param_1 + 0xc));
-  VC1(param_2,9,*(undefined4 *)(param_1 + 0x10));
-  VC1(param_2,9,*(undefined4 *)(param_1 + 0x14));
-  VC1(param_2,9,*(undefined4 *)(param_1 + 0x18));
-  VC1(param_2,12,*(undefined4 *)(param_1 + 0x1c));
-  VC1(param_2,12,*(undefined4 *)(param_1 + 0x20));
-  VC1(param_2,9,*(undefined4 *)(param_1 + 0x24));
-  VC1(param_2,9,*(undefined4 *)(param_1 + 0x30));
-  VC1(param_2,9,*(undefined4 *)(param_1 + 0x34));
-  VC1(param_2,9,*(undefined4 *)(param_1 + 0x38));
-  VC1(param_2,12,*(undefined4 *)(param_1 + 0x3c));
-  FUN_005da520(param_2,param_1 + 0x40);
-  VC1(param_2,12,*(undefined4 *)(param_1 + 0x48));
-  VC1(param_2,12,*(undefined4 *)(param_1 + 0x4c));
-  VC1(param_2,9,*(undefined4 *)(param_1 + 0x28));
-  VC1(param_2,9,*(undefined4 *)(param_1 + 0x2c));
+  VC1(param_2,9,*(unsigned int *)(self + 0xc));
+  VC1(param_2,9,*(unsigned int *)(self + 0x10));
+  VC1(param_2,9,*(unsigned int *)(self + 0x14));
+  VC1(param_2,9,*(unsigned int *)(self + 0x18));
+  VC1(param_2,12,*(unsigned int *)(self + 0x1c));
+  VC1(param_2,12,*(unsigned int *)(self + 0x20));
+  VC1(param_2,9,*(unsigned int *)(self + 0x24));
+  VC1(param_2,9,*(unsigned int *)(self + 0x30));
+  VC1(param_2,9,*(unsigned int *)(self + 0x34));
+  VC1(param_2,9,*(unsigned int *)(self + 0x38));
+  VC1(param_2,12,*(unsigned int *)(self + 0x3c));
+  FUN_005da520(param_2,self + 0x40);
+  VC1(param_2,12,*(unsigned int *)(self + 0x48));
+  VC1(param_2,12,*(unsigned int *)(self + 0x4c));
+  VC1(param_2,9,*(unsigned int *)(self + 0x28));
+  VC1(param_2,9,*(unsigned int *)(self + 0x2c));
   return;
 }
 #pragma code_seg()

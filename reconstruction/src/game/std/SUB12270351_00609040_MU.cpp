@@ -79,4 +79,3 @@ void RotateCellGrid_00609040(std::vector<uint8_t> &cells, int32_t &width, cCellP
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -113,6 +113,3 @@ void nGZLog::cService::OutputLowLevel(const char *group, uint32_t level, const c
 // @place 0093460F ?_M_create_node@?$list@UsLogMsg@@V?$allocator@UsLogMsg@@@_STL@@@_STL@@IAEPAU?$_List_node@UsLogMsg@@@2@ABUsLogMsg@@@Z
 // @place 00934177 ?erase@?$list@UsLogMsg@@V?$allocator@UsLogMsg@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UsLogMsg@@U?$_Nonconst_traits@UsLogMsg@@@_STL@@@2@U32@@Z
 // @place 009341D6 ?clear@?$_List_base@UsLogMsg@@V?$allocator@UsLogMsg@@@_STL@@@_STL@@QAEXXZ
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/std/F146_loglist.cpp
-// merge-vas: 00934A6E

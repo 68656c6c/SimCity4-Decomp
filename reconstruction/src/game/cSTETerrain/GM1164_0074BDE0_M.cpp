@@ -1,4 +1,3 @@
-//@@block 0074BDE0
 
 struct G144I_0074BDE0 {
   virtual void s0();
@@ -31,8 +30,7 @@ unsigned char __stdcall G144_0074BDE0(unsigned base, int s, G144V_0074BDE0 *v)
     {
         if (o.ver == 1)
         {
-            unsigned * a_128 = &base;
-            o.i->GetN(a_128);
+            o.i->GetN(&base);
             *(float *)&s = 0.0f;
             v->Resize(base, &s);
             for (unsigned k = 0; k < base; k++)

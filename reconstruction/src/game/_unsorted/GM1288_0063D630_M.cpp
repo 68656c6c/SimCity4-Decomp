@@ -1,4 +1,3 @@
-//@@block 0063D630
 #include <string>
 struct g88RZS : public std::string {
     g88RZS(const char *s) : std::string(s), rc(0) {}

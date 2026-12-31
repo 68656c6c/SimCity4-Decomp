@@ -1,4 +1,3 @@
-//@@block 00530AF0
 #include <string>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
@@ -95,4 +94,3 @@ void cSC4EmergencyVehicle_00530AF0::ShowEmergencyLights(bool on)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

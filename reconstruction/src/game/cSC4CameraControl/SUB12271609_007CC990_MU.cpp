@@ -82,5 +82,3 @@ cSC4CameraControl_007CC990::cSC4CameraControl_007CC990() : field_0x04_007CC990(f
 		moveSpeeds[i] = 100.0f / (1 << i);
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

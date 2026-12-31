@@ -1,4 +1,3 @@
-//@@block 00693FB0
 extern "C++" void* __cdecl FUN_0090cf54(unsigned);
 struct G1246A { double d; int a[8]; G1246A(const G1246A&); };
 struct G1246B { int a[4]; G1246B(const G1246B&); };

@@ -16,7 +16,6 @@
 #include "cHtmlSink.h"
 
 // ---- cHTMLDocument model (names inferred) ----
-#define FLD(t, o) (*(t *)((char *)this + (o)))
 
 class cHTMLElement
 {
@@ -30,9 +29,11 @@ template <int N> struct Fill4 : Fill4<N - 1> { virtual void f(Idx4<N>) = 0; };
 template <> struct Fill4<0> {};
 struct cColorSvc : Fill4<0x88 / 4> { virtual unsigned MakeColor(long r, long g, long b) = 0; };
 cColorSvc *GetColorSvc();   // 0x913C1A
-class cHTMLDocument : public Fill4<0x40 / 4>
-{
-public:
+class cHTMLDocument { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
 	virtual void M40(cHTMLElement *q, cRZString *bg);
 	bool BodyTag();   // 0x907E42
 	bool F906ACD();
@@ -75,10 +76,10 @@ public:
 	void Update();    // 0x900E5F
 	void F9056DA();
 	bool FindAttribute(const void *name, cRZString *out, int flag);   // 0x90072C
+    char unknown_0x04[0x144]; int field_0x148; int field_0x14c;
 };
 
 // ---- vcall helpers (work/d7/prelude.txt) ----
-#define VF(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -116,16 +117,16 @@ struct sTagVec { sTag16 *b; sTag16 *e; sTag16 *eos; void PushBack(const sTag16 *
 extern sTagVec gTags;   // 0xB62524
 struct sStrB4 { void *vt; std::string s; unsigned rc; sStrB4(); };   // ctor 0x578390, dtor inline (vptr store 0xA80810)
 struct cFmt { cFmt(int k); cFmt(const cFmt &o) { *(double *)b = *(const double *)o.b; } char b[8]; };   // 0x44A490
-struct cHtmlImageItem : public cHTMLElement { cHtmlImageItem(); char pad_0xad[0x14]; };   // 0x90850E, size 0x3c
+struct cHtmlImageItem : public cHTMLElement { cHtmlImageItem(); char unknown_0x28[0x14]; };   // 0x90850E, size 0x3c
 void ColorBox8D6CF0(void *surf, int a, int b, int c, int d, int col, int e);   // cdecl 0x8D6CF0
 
 #pragma code_seg(".text$008FF8AB")
 cHTMLElement *cHTMLDocument::Lookup(int key)
 {
 	void *surf = 0;
-	int col = FLD(int, 0x14c);
+	int col = field_0x14c;
 	cHTMLDocument *self = this;
-	int w = (unsigned)FLD(int, 0x148) >> 1;
+	int w = (unsigned)field_0x148 >> 1;
 	if (w <= 0) w = 1;
 	sTag16 *p, *e;
 	for (p = gTags.b, e = gTags.e; p != e; p++) {
@@ -172,5 +173,3 @@ cHTMLElement *cHTMLDocument::Lookup(int key)
 }
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cHTMLDocument/D49_HtmlLookup.cpp

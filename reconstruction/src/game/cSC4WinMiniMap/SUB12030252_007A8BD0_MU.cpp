@@ -1,18 +1,18 @@
 #include "gzcom.h"
-//@@block 007A8BD0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct IFw_007A8BD0 : cIGZUnknown { V1 V1 virtual char GetSystemService(unsigned, unsigned, void*); };
+struct IFw_007A8BD0 : cIGZUnknown { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual char GetSystemService(unsigned, unsigned, void*); };
 struct Fmt_007A8BD0 { int a, b; Fmt_007A8BD0(int x, int y) : a(x), b(y) {} Fmt_007A8BD0(const Fmt_007A8BD0& o) : a(o.a), b(o.b) {} };
 struct ITex_007A8BD0 : cIGZUnknown {
     virtual char Create(int, int, Fmt_007A8BD0);
-    V1 V1 virtual char Lock(int);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual char Lock(int);
     virtual void Unlock(int);
-    V4 V4 V1 V1 virtual void SetColor(unsigned);
-    V4 V4 V1 V1 V1 virtual unsigned MakeColor(int, int, int, int);
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void SetColor(unsigned);
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual unsigned MakeColor(int, int, int, int);
 };
 struct TexRef_007A8BD0 {
     ITex_007A8BD0* p;
@@ -21,14 +21,22 @@ struct TexRef_007A8BD0 {
     ITex_007A8BD0** AsPP() { Reset(); return &p; }
 };
 struct IFactory_007A8BD0 : cIGZUnknown { virtual char CreateTex(ITex_007A8BD0**); };
-struct IMsgSrv_007A8BD0 { V4 V1 virtual void Sub(void*, unsigned); };
-struct IPal_007A8BD0 { V4 V1 virtual void SetBg(unsigned); V1 virtual void SetEntry(int, unsigned); };
+struct IMsgSrv_007A8BD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Sub(void*, unsigned); };
+struct IPal_007A8BD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void SetBg(unsigned); virtual void vfn_0x18(); virtual void SetEntry(int, unsigned); };
 IFw_007A8BD0* FUN_008793ec_007A8BD0();
 extern IMsgSrv_007A8BD0* DAT_00b43ccc_007A8BD0;
 void* FUN_0090ffb1_007A8BD0(void*, int, unsigned);
 struct SPFactory_007A8BD0 { IFactory_007A8BD0* p; void FUN_004495c0(); };
 struct cSC4WinMiniMap_007A8BD0 {
-    V4 V1 virtual void Shutdown();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Shutdown();
     char pad_0x4[0xd8 - 4];
     char mD8[4];
     char mDC[8];
@@ -95,4 +103,3 @@ bool cSC4WinMiniMap_007A8BD0::Init() {
     return true;
 }
 #pragma code_seg()
-// submitted: wave14-c; model claude-opus-5-5

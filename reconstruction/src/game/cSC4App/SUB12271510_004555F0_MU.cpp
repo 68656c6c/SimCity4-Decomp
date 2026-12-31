@@ -15,9 +15,9 @@ class cSC4DBSegment_004555F0   // TODO(layout): only the size and the slots used
 {
 public:
 	cSC4DBSegment_004555F0();                                  // 0x005D3740
-	SLOT_004555F0(00) SLOT_004555F0(04) SLOT_004555F0(08)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cIGZPersistDBSegment *AsIGZPersistDBSegment();     // +0x0c
-	SLOT_004555F0(10) SLOT_004555F0(14) SLOT_004555F0(18)
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual bool LoadClassObjects();                  // +0x1c
 	char pad_0x04[0x1d8];
 };
@@ -30,11 +30,12 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	SLOT_004555F0(0c) SLOT_004555F0(10)
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void SetType(uint32_t type);              // +0x14
-	SLOT_004555F0(18) SLOT_004555F0(1c) SLOT4_004555F0(2)
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void SetVoid1(void *value);               // +0x30
-	SLOT_004555F0(34) SLOT_004555F0(38) SLOT_004555F0(3c) SLOT_004555F0(40)
+	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
 	virtual void SetVoid2(void *value);               // +0x44
 	char pad_0x04[0x28];
 };
@@ -55,11 +56,11 @@ class cSC4City_004555F0 : public cIGZUnknown
 {
 public:
 	virtual bool Init();                              // +0x0c
-	SLOT_004555F0(10) SLOT_004555F0(14)
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void SetCitySerialNumber(uint32_t serialNumber);      // +0x18
-	SLOT_004555F0(1c) SLOT_004555F0(20) SLOT_004555F0(24) SLOT_004555F0(28)
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void SetCitySaveFilePath(const cRZString &path);      // +0x2c
-	SLOT_004555F0(30) SLOT_004555F0(34) SLOT_004555F0(38)
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void SetCityNameChanged(bool changed);                // +0x3c
 };
 
@@ -103,20 +104,21 @@ uint32_t SC4ReadAppLoadSaveVersion_004555F0(cIGZPersistDBSegment *segment);   //
 class cISC4App_004555F0 : public cIGZUnknown   // vtable 0x00A86AF0
 {
 public:
-	SLOT_004555F0(0c)
+	virtual void vfn_0x0c();
 	virtual void RunMessageServerPump(uint32_t minMessages, uint32_t maxMessages, uint32_t maxTime);    // +0x10
 	virtual void RunMessageServer2Pump(uint32_t minMessages, uint32_t maxMessages, uint32_t maxTime);   // +0x14
-	SLOT_004555F0(18) SLOT_004555F0(1c) SLOT4_004555F0(2) SLOT_004555F0(30)
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
 	virtual bool LoadCity(const cRZString &path, cRZAutoRefCount<cISC4RegionalCity> *regionalCity);   // +0x34
 	virtual bool CloseCity_004555F0();                         // +0x38
 };
 extern cISC4App_004555F0 *gApp_004555F0;                        // 0x00B43C94
 // The six interfaces at the start of cSC4App_004555F0 (vtables set at 0x0044B6A6); only cISC4App_004555F0 at +0x0c is used here.
-class cSC4AppBase0_004555F0 { public: SLOT_004555F0(00) };
-class cSC4AppBase1_004555F0 { public: SLOT_004555F0(00) };
-class cSC4AppBase2_004555F0 { public: SLOT_004555F0(00) };
-class cSC4AppBase4_004555F0 { public: SLOT_004555F0(00) };
-class cSC4AppBase5_004555F0 { public: SLOT_004555F0(00) };
+class cSC4AppBase0_004555F0 { public: virtual void vfn_0x00(); };
+class cSC4AppBase1_004555F0 { public: virtual void vfn_0x00(); };
+class cSC4AppBase2_004555F0 { public: virtual void vfn_0x00(); };
+class cSC4AppBase4_004555F0 { public: virtual void vfn_0x00(); };
+class cSC4AppBase5_004555F0 { public: virtual void vfn_0x00(); };
 
 class cSC4App_004555F0 : public cSC4AppBase0_004555F0, public cSC4AppBase1_004555F0, public cSC4AppBase2_004555F0, public cISC4App_004555F0, public cSC4AppBase4_004555F0, public cSC4AppBase5_004555F0
 {
@@ -219,4 +221,3 @@ bool cSC4App_004555F0::LoadCity(const cRZString &path, cRZAutoRefCount<cISC4Regi
 	return loaded;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

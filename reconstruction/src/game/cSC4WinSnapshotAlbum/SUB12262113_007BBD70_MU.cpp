@@ -151,4 +151,3 @@ bool cSC4WinSnapshotAlbum_007BBD70_007BBD70::RefreshGraphicList(bool *changed)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

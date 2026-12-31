@@ -1,7 +1,7 @@
 // flags: vc6pp
-struct MidiChannel_008687D0 { char pad_0xad[0x20]; unsigned short flags; char pad_0x22[0x80 - 0x22]; };
+struct MidiChannel_008687D0 { char unknown_0x00[0x20]; unsigned short flags; char pad_0x22[0x80 - 0x22]; };
 struct MidiDriver_008687D0 {
-    char pad_0xad[0x1c];
+    char unknown_0x00[0x1c];
     char state[0x64 - 0x1c];
     char seq[0xd8 - 0x64];
     void (__cdecl *reset)(void *state);
@@ -27,4 +27,3 @@ unsigned __cdecl ResetChannel_008687D0_008687D0(int ch)
     return 0;
 }
 #pragma code_seg()
-// submitted: wave5-b; model claude-opus-5-5

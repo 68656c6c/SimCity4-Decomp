@@ -138,4 +138,3 @@ void cSC4WaterPathFinder_00724840::RebuildDirtyCells()
 	dirty = false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,10 +1,10 @@
 #include <new>
-void __cdecl FUN_0090cf63_004645A0_004645A0(void *p);
+void RZSTLFree(void *block);
 struct P004645A0_004645A0_004645A0 { int a, b; };
 struct E004645A0_004645A0 { P004645A0_004645A0_004645A0 *b, *e, *c;
     E004645A0_004645A0(const E004645A0_004645A0 &o);
     E004645A0_004645A0 &operator=(const E004645A0_004645A0 &o);
-    ~E004645A0_004645A0() { if (b) FUN_0090cf63_004645A0_004645A0(b); } };
+    ~E004645A0_004645A0() { if (b) RZSTLFree(b); } };
 struct Tag004645A0_004645A0_004645A0 {};
 void __cdecl FUN_00465330_004645A0_004645A0(E004645A0_004645A0*, unsigned, const E004645A0_004645A0&);
 struct VecE_004645A0_004645A0 { E004645A0_004645A0* first; E004645A0_004645A0* last; E004645A0_004645A0* eos;
@@ -48,4 +48,3 @@ void VecE_004645A0_004645A0::Insert(E004645A0_004645A0* pos, unsigned n, const E
     }
 }
 #pragma code_seg()
-// submitted: c1-a; model opus

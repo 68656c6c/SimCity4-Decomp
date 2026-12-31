@@ -1,4 +1,3 @@
-//@@block 007E3DF0
 struct Cmd_7E3DF0_007E3DF0 { Cmd_7E3DF0_007E3DF0(); virtual void f0_007E3DF0(); int d[5]; };
 struct CmdA_7E3DF0_007E3DF0 : Cmd_7E3DF0_007E3DF0 { CmdA_7E3DF0_007E3DF0() {} virtual void f0_007E3DF0(); };
 struct CmdB_7E3DF0_007E3DF0 : Cmd_7E3DF0_007E3DF0 { CmdB_7E3DF0_007E3DF0() {} virtual void f0_007E3DF0(); };

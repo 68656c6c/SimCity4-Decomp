@@ -208,4 +208,3 @@ void SNDAEMSI_resolvemodulebank_00864F60(ModuleBank_00864F60 *bank, const char *
     SNDSYS_leavecritical_00864F60();
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

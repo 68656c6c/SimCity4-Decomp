@@ -221,4 +221,3 @@ int __cdecl SNDBANKI_playtimbre_00870930(short p1, short p2, int data, NoteParam
     return handle;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

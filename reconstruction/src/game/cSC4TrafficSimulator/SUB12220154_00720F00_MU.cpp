@@ -1,4 +1,3 @@
-//@@block 00720F00
 // cSC4TrafficSimulator_00720F00, 0x720F00: runs one step of the current simulation state and, when it is finished,
 // moves on to the next state and prepares it.
 #include <list>
@@ -49,12 +48,6 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_00720F00<T> &, const ListAlloc_00720F00<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_00720F00<T> &, const ListAlloc_00720F00<U> &) { return false; }
 
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot_,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-
 struct CellPosition_00720F00 {
 	int x, z;
 	CellPosition_00720F00(int cellX, int cellZ) : x(cellX), z(cellZ) {}
@@ -79,14 +72,37 @@ struct CellIterator_00720F00 {
 	}
 };
 
-struct cISC4Occupant { V4 V1 V1 virtual void GetCell(int *cellX, int *cellZ); };   // +0x18
+struct cISC4Occupant {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void GetCell(int *cellX, int *cellZ); };   // +0x18
 typedef std::list<cISC4Occupant *, ListAlloc_00720F00<cISC4Occupant *> > OccupantList_00720F00;
-struct cISC4TransitManager_00720F00 { V16 V1 virtual void GetOccupants(int kind, OccupantList_00720F00 &occupants); };   // +0x44
+struct cISC4TransitManager_00720F00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
+    virtual void GetOccupants(int kind, OccupantList_00720F00 &occupants); };   // +0x44
 extern cISC4TransitManager_00720F00 *gB43D8C_00720F00;
 
-struct cISC4Demand { V16 V4 V4 virtual uint32_t vfn_0x60(); V1 V1 virtual void vfn_0x6c(int); };
+struct cISC4Demand {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual uint32_t vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(int); };
 struct TripTable_00720F00 { void Reset(); };                                                 // 0x5117D0
-struct cISC4Residential_00720F00 { V16 V4 V4 virtual TripTable_00720F00 *vfn_0x60(uint32_t); };
+struct cISC4Residential_00720F00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual TripTable_00720F00 *vfn_0x60(uint32_t); };
 
 struct PathFinder_00720F00 { void Reset(); };                                                // 0x7107A0
 void ClearBytes_00720F00(void *block, int value, uint32_t size);                             // 0x910003
@@ -362,4 +378,3 @@ bool cSC4TrafficSimulator_00720F00::DoStep(uint32_t timeLimit)
 	return finished;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

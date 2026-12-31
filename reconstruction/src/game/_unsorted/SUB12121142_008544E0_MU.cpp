@@ -38,4 +38,3 @@ void FUN_008544E0_008544E0(unsigned* p, int n, G241BS_008544E0_008544E0 bs, G241
     while (0 != n);
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -32,5 +32,3 @@ void cView_008DBED0::TexFilter(u32_008DBED0 which, i32_008DBED0 mode) {
 	}
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

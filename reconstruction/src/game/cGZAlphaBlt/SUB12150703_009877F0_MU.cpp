@@ -122,6 +122,3 @@ bool Blit9877F0_009877F0(cSurfB_009877F0 *dst, cSurfB_009877F0 *mask, const sRec
 	return true;
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora

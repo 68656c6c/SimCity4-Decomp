@@ -1,28 +1,34 @@
-//@@block 005F12D0
 typedef unsigned int uint;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define F_005F12D0(T,o) (*(T*)((char*)this+(o)))
 struct Rect_005F12D0 { int x0, y0, x1, y1; void OffsetX(int d) { x0 += d; x1 += d; } };
-struct ITex_005F12D0 { V1 virtual void AddRef(); virtual void Release(); V1 V1 V1 virtual void f18(int a); virtual void f1c(int a); V1
-    virtual int f24(); virtual int f28(); V1 virtual Rect_005F12D0 *f30(); V4 virtual int f44(); V16 virtual char *f88(); virtual int f8c(); };
-struct IFac_005F12D0 { V1 V1 virtual void Release(); V1 virtual void f10(void *a, ITex_005F12D0 **o, int n); };
-struct IGZ_005F12D0 { V1 V1 V1 virtual void fc(uint a, uint b, IFac_005F12D0 **o); };
+struct ITex_005F12D0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f18(int a); virtual void f1c(int a);
+    virtual void vfn_0x20();
+    virtual int f24(); virtual int f28(); virtual void vfn_0x2c(); virtual Rect_005F12D0 *f30();
+        virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+        virtual int f44();
+        virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+        virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+        virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+        virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
+        virtual char *f88(); virtual int f8c(); };
+struct IFac_005F12D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void f10(void *a, ITex_005F12D0 **o, int n); };
+struct IGZ_005F12D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void fc(uint a, uint b, IFac_005F12D0 **o); };
 IGZ_005F12D0 * __stdcall FUN_0090ddf1_005F12D0();
 char __cdecl Setup_006046d0_005F12D0(ITex_005F12D0 *t, void *g, void *s, int a, int b, int c, int d);
 struct Buf_005F12D0 { int v; ITex_005F12D0 *tex; char pad[0x28]; void Ctor_602b70(uint g, uint t, int i, int n, int f); void Dtor_602be0(); char Load_6027c0(); };
 extern int DAT_00aa4f58_005F12D0[];
 extern void *DAT_00b43ca4_005F12D0;
-struct Pyl_005F12D0 { char Build(); };
+struct Pyl_005F12D0 { char Build(); 
+    char unknown_0x00[0x70]; int field_0x70; char unknown_0x74[0xd4]; int field_0x148; char unknown_0x14c[0x5c]; int field_0x1a8;
+    int field_0x1ac;
+};
 #pragma code_seg(".text$005F12D0")
 char Pyl_005F12D0::Build()
 {
     int dp = 0;
     Buf_005F12D0 b1;
-    b1.Ctor_602b70(0x856ddbac, 0xab7e5421, DAT_00aa4f58_005F12D0[F_005F12D0(int,0x70)], 9, 1);
+    b1.Ctor_602b70(0x856ddbac, 0xab7e5421, DAT_00aa4f58_005F12D0[field_0x70], 9, 1);
     if (b1.tex == 0)
     {
         b1.Dtor_602be0();
@@ -32,11 +38,10 @@ char Pyl_005F12D0::Build()
     tex = b1.tex;
     tex->AddRef();
     ITex_005F12D0 *other = 0;
-    if (F_005F12D0(int,0x1a8) != 0)
+    if (field_0x1a8 != 0)
     {
         Buf_005F12D0 b2;
-        int a_164 = F_005F12D0(int,0x1a8);
-        b2.Ctor_602b70(0x856ddbac, 0x46a006b0, a_164, 9, 0);
+        b2.Ctor_602b70(0x856ddbac, 0x46a006b0, field_0x1a8, 9, 0);
         b2.Load_6027c0();
         ITex_005F12D0 *nt = b2.tex;
         if (nt != other)
@@ -82,7 +87,7 @@ char Pyl_005F12D0::Build()
             other = 0;
             t->Release();
         }
-        f->f10(&F_005F12D0(int,0x1ac), &other, 8);
+        f->f10(&field_0x1ac, &other, 8);
         if (x != 0)
         {
             x->Release();
@@ -133,8 +138,7 @@ char Pyl_005F12D0::Build()
         }
         while (cnt < 0xd0);
     }
-    void * a_78 = &F_005F12D0(int,0x148);
-    char r = Setup_006046d0_005F12D0(tex, DAT_00b43ca4_005F12D0, a_78, 1, 0, 0, 0);
+    char r = Setup_006046d0_005F12D0(tex, DAT_00b43ca4_005F12D0, &field_0x148, 1, 0, 0, 0);
     if (other != 0)
     {
         other->Release();
@@ -144,4 +148,3 @@ char Pyl_005F12D0::Build()
     return r;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

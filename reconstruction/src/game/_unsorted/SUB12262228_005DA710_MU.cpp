@@ -69,4 +69,3 @@ cIGZIStream *__cdecl FUN_005da710_005DA710(cIGZIStream *stream, cS3DTransform_00
     return stream;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

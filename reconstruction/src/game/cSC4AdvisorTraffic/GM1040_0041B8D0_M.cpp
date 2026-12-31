@@ -1,4 +1,3 @@
-//@@block 0041B8D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,11 +5,24 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 typedef unsigned short ushort;
-struct TrafficStats { char pad_0xad[0x118]; ushort road, rail, highway, street; char pad_u1[4]; ushort avenue, subway, elrail, monorail; char pad_u2[2]; ushort dirtroad, groundhwy; char pad_u3[2]; ushort pothole; char pad_u4[2]; ushort bus; char pad_u5[0x12]; ushort train; char pad_u6[0x12]; ushort subwaySt; char pad_u7[0x12]; ushort elevated; char pad_u8[0x12]; ushort monorailSt; char pad_u9[0x12]; ushort freight; char pad_u10[0x12]; ushort rapid; };
-struct cISC4Sim { V4 V4 V4 V1 virtual void SetVar(const char *name, double v); };
+struct TrafficStats { char unknown_0x00[0x118]; ushort road, rail, highway, street; char pad_u1[4]; ushort avenue, subway, elrail, monorail; char pad_u2[2]; ushort dirtroad, groundhwy; char pad_u3[2]; ushort pothole; char pad_u4[2]; ushort bus; char pad_u5[0x12]; ushort train; char pad_u6[0x12]; ushort subwaySt; char pad_u7[0x12]; ushort elevated; char pad_u8[0x12]; ushort monorailSt; char pad_u9[0x12]; ushort freight; char pad_u10[0x12]; ushort rapid; };
+struct cISC4Sim {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void SetVar(const char *name, double v); };
 struct cNetMgr { V16 V16 V1 V1 virtual TrafficStats *GetStats(); };
-struct cCounter { V4 V4 V1 virtual int Count(int type, int stage); };
-struct cPortMgr { V4 V4 V1 V1 virtual cCounter *GetCounter(); V1 V1 virtual unsigned GetVolume(); };
+struct cCounter {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual int Count(int type, int stage); };
+struct cPortMgr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual cCounter *GetCounter(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual unsigned GetVolume(); };
 struct cISC4App { V64 V4 V4 V4 virtual cPortMgr *GetSeaports(); virtual cPortMgr *GetAirports(); };
 extern cNetMgr *DAT_00b43da8;
 extern cISC4App *DAT_00b43cec;

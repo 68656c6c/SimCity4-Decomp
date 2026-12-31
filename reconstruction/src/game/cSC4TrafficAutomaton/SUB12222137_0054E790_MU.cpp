@@ -1,4 +1,3 @@
-//@@block 0054E790
 #include <math.h>
 #include "cS3DVector3.h"
 #include "cISC4NetworkOccupant.h"
@@ -79,4 +78,3 @@ bool cSC4TrafficAutomaton_0054E790::ApplyAttractionWeight(cISC4NetworkOccupant *
 	return applied;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

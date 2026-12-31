@@ -61,7 +61,3 @@ bool cGZWinScrollbar::PaintFlatSB()
 }
 
 #pragma code_seg()
-// submitted: noratheexplora
-// improves: 009C4342
-// needs-merge-with: src/o1/cGZWinScrollbar/GZWinScrollbar.cpp
-// submitted: noratheexplora

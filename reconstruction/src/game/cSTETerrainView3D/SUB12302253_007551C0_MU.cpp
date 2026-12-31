@@ -171,5 +171,3 @@ bool cSTETerrainView3D::DrawWaterBox(SC4DrawContext *context)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: 68656c6c; model claude-opus-5-6

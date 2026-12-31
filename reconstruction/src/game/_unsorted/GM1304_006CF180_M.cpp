@@ -1,4 +1,3 @@
-//@@block 006CF180
 
 
 
@@ -136,7 +135,7 @@ struct gm1304_I_6CF180 {
   virtual gm1304_J_6CF180 *Get();
 };
 extern gm1304_I_6CF180 *gm1304_g_b43c94;
-struct gm1304_T_6CF180 { char pad_0xad[0x30]; int a, b; int GetCityOnOtherSideOfConnection(); };
+struct gm1304_T_6CF180 { char unknown_0x00[0x30]; int a, b; int GetCityOnOtherSideOfConnection(); };
 #pragma code_seg(".text$006CF180")
 int gm1304_T_6CF180::GetCityOnOtherSideOfConnection()
 {

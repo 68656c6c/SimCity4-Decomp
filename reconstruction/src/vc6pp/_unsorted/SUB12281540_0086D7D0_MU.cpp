@@ -8,5 +8,3 @@ void F0086D7D0_0086D7D0(int i)
     if (e->cb) e->cb(e->ctx);
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude

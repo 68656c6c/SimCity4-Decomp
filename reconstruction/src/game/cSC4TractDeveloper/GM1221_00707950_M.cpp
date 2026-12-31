@@ -1,10 +1,9 @@
-//@@block 00707950
 struct St338 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
  virtual void V7(unsigned short *v); virtual void V8(void *p); virtual void V9(void *p); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
  virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual bool V18(); };
 void FUN_005d9fa0(St338 *s, void *p);
 struct Vec338 { unsigned *d, *e, *f; void M6bdf10(unsigned n, unsigned *fill); };
-struct W338 { char pad_0xad[0x74]; char a74[0x9c]; Vec338 v; int s11c, s120; char f124; bool Read(St338 *s); };
+struct W338 { char unknown_0x00[0x74]; char a74[0x9c]; Vec338 v; int s11c, s120; char f124; bool Read(St338 *s); };
 #pragma code_seg(".text$00707950")
 bool W338::Read(St338 *s)
 {
@@ -20,8 +19,7 @@ bool W338::Read(St338 *s)
     {
         unsigned n;
         FUN_005d9fa0(s, &f124);
-        void * a_13 = &n;
-        s->V9(a_13);
+        s->V9(&n);
         unsigned fill = 0;
         v.M6bdf10(n, &fill);
         for (unsigned i = 0; i < n; ++i)

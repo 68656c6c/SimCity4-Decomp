@@ -249,4 +249,3 @@ void cGZWinGrid_009ACED6::SortColumn(int32_t column, int32_t ascending, bool all
 	Redraw_009ACED6();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -58,4 +58,3 @@ extern "C" void FUN_00869730(void)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

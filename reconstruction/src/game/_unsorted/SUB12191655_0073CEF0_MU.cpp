@@ -121,4 +121,3 @@ bool cSTESurfaceWater_0073CEF0::IsNavigable(cS3DVector3 p, int flags, void* lot)
     return v20_0073CEF0(column, row, flags, lot);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model GPT-6

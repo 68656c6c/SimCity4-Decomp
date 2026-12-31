@@ -1,12 +1,10 @@
-//@@block 00486F20
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-void* FUN_0090cf54(unsigned n);
-void FUN_0090cf63(void* p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern char VT_00a80810[];
 template<class T> __forceinline const T& smax(const T& a, const T& b) { return a < b ? b : a; }
 struct StdStr {
@@ -28,12 +26,12 @@ struct RZStr {
   void* vptr; StdStr s; int x;
   __forceinline void Init() {
     s.b = 0; s.e = 0; s.c = 0;
-    char* p = (char*)FUN_0090cf54(8);
+    char* p = (char*)RZSTLAlloc(8);
     s.c = p + 8; s.b = p; s.e = p; *p = 0;
     vptr = VT_00a80810; x = 0;
   }
   RZStr* Ctor(const char* t);
-  __forceinline void Dtor() { vptr = VT_00a80810; if (s.b) FUN_0090cf63(s.b); }
+  __forceinline void Dtor() { vptr = VT_00a80810; if (s.b) RZSTLFree(s.b); }
 };
 struct IniFile {
   char _d[0x3c];
@@ -57,7 +55,7 @@ void FUN_00486f20()
     path.Init();
     IniFile ini;
     ini.Ctor();
-    char* tmp = (char*)FUN_0090cf54(8);
+    char* tmp = (char*)RZSTLAlloc(8);
     *tmp = 0;
     g_b43c94->GetDir(&path, -1);
     char junk;
@@ -83,7 +81,7 @@ void FUN_00486f20()
       ini.EnumEntries(&k, (void*)FUN_004864e0, 0);
       k.Dtor();
     }
-    FUN_0090cf63(tmp);
+    RZSTLFree(tmp);
     ini.Dtor();
     path.Dtor();
   }

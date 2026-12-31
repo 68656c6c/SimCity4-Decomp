@@ -34,14 +34,15 @@ __forceinline void SetTextureCoords_00889450(D3DDRAWPRIMITIVESTRIDEDDATA_0088945
 
 enum { D3DFVF_DIFFUSE = 0x40 };
 
-template <int N> struct Idx_00889450 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_00889450<N>) = 0; };
-template <> struct Fill<0> {};
-
 // IDirect3DDevice7, slots 25 to 30
-class ID3DDev7_00889450 : public Fill<25>
-{
-public:
+class ID3DDev7_00889450 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0;
+    virtual void vfn_0x60() = 0;
 	virtual long __stdcall DrawPrimitive(uint32_t type, uint32_t fvf, const void *vertices, uint32_t count, uint32_t flags) = 0;
 	virtual long __stdcall DrawIndexedPrimitive(uint32_t type, uint32_t fvf, const void *vertices, uint32_t count, uint16_t *indices, uint32_t indexCount, uint32_t flags) = 0;
 	virtual long __stdcall SetClipStatus(void *) = 0;
@@ -86,4 +87,3 @@ long cPrimitiveManager_00889450::DrawUserPrimitive(uint32_t fvf, uint32_t format
 }
 #pragma code_seg()
 }  // namespace nSGLDX7
-// submitted: alfrothull; model claude-opus-5-6

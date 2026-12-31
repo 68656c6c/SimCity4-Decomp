@@ -25,4 +25,3 @@ void FUN_00865f90_00865F90(S_5F90_00865F90 *s)
     else if (s->val >= 0x4000) g_b508b8_00865F90(s);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

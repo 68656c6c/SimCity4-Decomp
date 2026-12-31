@@ -1,11 +1,10 @@
-//@@block 007F9A40
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct K_Xf { unsigned char f0, f1; float m[9]; float t[3]; float s; };
-struct K_Src { V4 V4 V1 virtual void GetXf(K_Xf*); };
-struct K_List { V1 V1 V1 virtual unsigned Count(); V1 virtual int Get(unsigned); };
+struct K_Src {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void GetXf(K_Xf*); };
+struct K_List { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual unsigned Count(); virtual void vfn_0x10(); virtual int Get(unsigned); };
 bool __cdecl FUN_007f91c0(int a, int mesh, K_Xf* x);
 #pragma code_seg(".text$007F9A40")
 bool MeshPickAll(int a, K_Src* src, K_List* l)

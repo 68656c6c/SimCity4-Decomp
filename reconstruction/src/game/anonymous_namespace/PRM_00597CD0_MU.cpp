@@ -1,4 +1,3 @@
-//@@block 00597CD0
 #include <vector>
 struct Arg_7CD0_00597CD0 { int d[5]; };
 typedef std::vector<Arg_7CD0_00597CD0> Args_7CD0_00597CD0;

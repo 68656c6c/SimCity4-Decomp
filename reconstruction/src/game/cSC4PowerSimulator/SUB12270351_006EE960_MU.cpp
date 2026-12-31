@@ -557,4 +557,3 @@ void cSC4PowerSimulator_006EE960::DoIdle(uint32_t)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 00574860
 #include <hash_map>
 #include <vector>
 struct I0_00574860 { virtual void a0(); };

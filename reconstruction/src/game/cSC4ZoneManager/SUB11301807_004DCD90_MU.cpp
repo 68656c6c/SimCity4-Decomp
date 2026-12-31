@@ -1,4 +1,3 @@
-//@@block 004DCD90
 struct KT373b_004DCD90 { char a; char b; };
 struct N373b_004DCD90 { int color; N373b_004DCD90 *parent, *left, *right; KT373b_004DCD90 key; };
 struct I373b_004DCD90 {
@@ -68,7 +67,3 @@ P373b_004DCD90 T373d_004DCD90::insert_unique(const KT373b_004DCD90 *v)
     return P373b_004DCD90(j, false);
 }
 #pragma code_seg()
-
-
-
-// submitted: wave1-d; model claude-opus-5-5

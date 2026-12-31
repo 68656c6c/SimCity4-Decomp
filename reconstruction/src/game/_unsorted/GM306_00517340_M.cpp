@@ -1,4 +1,4 @@
-void *__cdecl F90CF54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct G306E_00517340 { G306E_00517340 *next, *prev; int x; };
 extern int DAT_00b227cc;
 struct G306C_00517340 {
@@ -9,7 +9,7 @@ struct G306C_00517340 {
 G306C_00517340 *G306C_00517340::Ctor_00517340()
 {
     head = 0;
-    G306E_00517340 *n = (G306E_00517340 *)F90CF54(0xc);
+    G306E_00517340 *n = (G306E_00517340 *)RZSTLAlloc(0xc);
     n->next = n;
     n->prev = n;
     head = n;

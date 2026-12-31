@@ -6,7 +6,7 @@ extern const float DAT_00b0a18c_00567ED0;
 inline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DVector3& o) { return cS3DVector3(v.x * o.x, v.y * o.y, v.z * o.z); }
 inline void Normalize(cS3DVector3 &v) { float inv = DAT_00b0a18c_00567ED0 / v.Length(); v.x *= inv; v.y *= inv; v.z *= inv; }
 struct V567_00567ED0 {
-    char pad_0xad[0x58];
+    char unknown_0x00[0x58];
     cS3DVector3 v;
     int F(cS3DVector3 a);
     int G_00567ED0(float ax, float ay, float az);

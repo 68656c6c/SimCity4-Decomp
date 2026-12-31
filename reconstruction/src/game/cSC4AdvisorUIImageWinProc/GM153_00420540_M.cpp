@@ -4,13 +4,13 @@ struct G153Rel_00420540 { virtual void a(); virtual void b(); virtual void Relea
 struct G153_00420540 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc(); virtual void v10(); virtual void v14();
     virtual void Slot18(int a);
-    char pad_0xad4[8];
+    char unknown_0x04[8];
     char f0c;
-    char pad_0xad5[3];
+    char unknown_0x0d[3];
     G153D_00420540 *f10pad;
     G153D_00420540 *f14;
     G153D_00420540 *f18;
-    char pad_0xad6[4];
+    char unknown_0x1c[4];
     G153D_00420540 *f20;
     G153D_00420540 *f24;
     G153Rel_00420540 *f28;

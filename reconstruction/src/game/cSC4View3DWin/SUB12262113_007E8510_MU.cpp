@@ -257,4 +257,3 @@ void cSC4View3DWin_007E8510_007E8510::UpdateMayorRatingBar()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

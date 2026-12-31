@@ -1,4 +1,3 @@
-//@@block 005DDEC0
 // SC4WriteCityRegionViewThumbnail_005DCAD0 and its file-static helpers 0x005DCAD0 and 0x005DCC00 (register arguments)
 #include "gzcom.h"
 #include "cRZTimer.h"
@@ -647,4 +646,3 @@ bool SC4WriteCityRegionViewThumbnail_005DCAD0(void *destination)
 	return succeeded;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

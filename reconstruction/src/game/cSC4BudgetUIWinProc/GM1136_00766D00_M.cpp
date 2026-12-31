@@ -1,13 +1,12 @@
-//@@block 00766D00
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct cIBud { V16 V1 V1 virtual int GetTaxRate(int i); };
+struct cIBud {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual int GetTaxRate(int i); };
 struct cSC4BudgetUIWinProc {
-    char pad_0xad[0x14]; cIBud *f14; char pad_0x18[0x198 - 0x18]; int f198;
+    char unknown_0x00[0x14]; cIBud *f14; char pad_0x18[0x198 - 0x18]; int f198;
     void SetAmt_00765800(int id, int v, int f);
     void SetTaxes();
 };

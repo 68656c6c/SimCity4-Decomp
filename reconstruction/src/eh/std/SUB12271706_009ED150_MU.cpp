@@ -38,4 +38,3 @@ void _STLP_CALL _Init_timeinfo(_Time_Info& table)
 #pragma code_seg()
 
 _STLP_END_NAMESPACE
-// submitted: alfrothull; model claude-opus-5-6

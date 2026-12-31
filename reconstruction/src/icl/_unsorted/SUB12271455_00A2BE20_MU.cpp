@@ -76,4 +76,3 @@ int lib_A2BE20_00A2BE20_00A2BE20(int width, int height, unsigned char *src, unsi
 	return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

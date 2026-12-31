@@ -20,4 +20,3 @@ void __cdecl OpTab_00866610(OpNodeT_00866610 *n)
         n->result = ((signed char *)d->table)[n->result];
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

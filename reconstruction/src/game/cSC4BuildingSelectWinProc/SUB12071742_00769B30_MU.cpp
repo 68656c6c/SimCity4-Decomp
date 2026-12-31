@@ -19,13 +19,17 @@ struct Win { V64 V4 V1 virtual void Redraw(); };
 extern "C" char FUN_009afe69_00769B30(Win *, unsigned, bool);
 extern "C" char FUN_009afd9d_00769B30(Win *, unsigned, ZRS_00769B30_00769B30 *);
 extern "C" char FUN_009aff88_00769B30(Win *, unsigned, int);
-extern "C" void FUN_0090cf63_00769B30(void *);
+void RZSTLFree(void *block);
 struct VecU_00769B30_00769B30 {
     unsigned *b, *e, *c;
     VecU_00769B30_00769B30(const VecU_00769B30_00769B30 &);
-    ~VecU_00769B30_00769B30() { if (b) FUN_0090cf63_00769B30(b); }
+    ~VecU_00769B30_00769B30() { if (b) RZSTLFree(b); }
 };
-struct Mgr_00769B30 { V4 V4 V1 virtual const VecU_00769B30_00769B30 &Styles(); V1 virtual bool On(); V1 virtual int Cnt(); };
+struct Mgr_00769B30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual const VecU_00769B30_00769B30 &Styles(); virtual void vfn_0x28(); virtual bool On(); virtual void vfn_0x30(); virtual int Cnt(); };
 extern Mgr_00769B30 *DAT_00b43d24_00769B30;
 inline bool HasStyle_00769B30_00769B30(unsigned id)
 {
@@ -55,4 +59,3 @@ void Proc_00769B30::Show()
     win->Redraw();
 }
 #pragma code_seg()
-// submitted: l2-a; model claude-fable-5-2

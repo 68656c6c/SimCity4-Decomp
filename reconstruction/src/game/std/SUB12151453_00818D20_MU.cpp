@@ -5,5 +5,3 @@ namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_ty
 #include <utility>
 typedef std::pair<std::string, std::string> P818_00818D20;
 template P818_00818D20 *std::uninitialized_fill_n<P818_00818D20 *, unsigned int, P818_00818D20>(P818_00818D20 *, unsigned int, const P818_00818D20 &);
-
-// submitted: ploppable-llama; model claude-opus-5-5

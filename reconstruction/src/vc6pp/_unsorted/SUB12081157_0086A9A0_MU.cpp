@@ -1,5 +1,5 @@
 // flags: vc6pp
-struct E86_0086A9A0 { char pad_0xad[0x1c]; char st[0x100 - 0x1c]; int (*poll)(void *); };
+struct E86_0086A9A0 { char unknown_0x00[0x1c]; char st[0x100 - 0x1c]; int (*poll)(void *); };
 extern E86_0086A9A0 *g_tbl_00b50900_0086A9A0;
 extern int g_tick_00b52878_0086A9A0;
 extern short g_cnt_00b50a80_0086A9A0;
@@ -15,4 +15,3 @@ void FUN_0086a9a0_0086A9A0()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

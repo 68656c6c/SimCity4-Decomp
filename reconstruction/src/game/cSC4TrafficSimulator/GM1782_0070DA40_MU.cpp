@@ -1,11 +1,16 @@
-//@@block 0070DA40
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct AProp_0070DA40 { V4 V1 V1 V1 virtual void Init(int a, int b); V4 virtual void Set(__int64 v); };
-struct AMgr_0070DA40 { V16 V1 virtual AProp_0070DA40 *Create(int t, int f); V1 V1 virtual AProp_0070DA40 *Get(int t); };
+struct AProp_0070DA40 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Init(int a, int b);
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void Set(__int64 v); };
+struct AMgr_0070DA40 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
+    virtual AProp_0070DA40 *Create(int t, int f); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual AProp_0070DA40 *Get(int t); };
 __forceinline unsigned FRound_0070DA40(float f) { float t = f + 12582912.0f; return *(int *)&t - 0x4b400000; }
 struct AObj_0070DA40 {
     char pad_u1[0x728]; AMgr_0070DA40 *mgr; char pad_0x72c[0x744 - 0x72c]; unsigned u744; char pad_0x748[0x75c - 0x748];

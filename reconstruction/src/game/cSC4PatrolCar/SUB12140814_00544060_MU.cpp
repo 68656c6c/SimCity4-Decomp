@@ -1,29 +1,46 @@
-//@@block 00544060
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Model544_00544060 { V4 V4 V1 V1 V1 virtual int Frame(); virtual int Count(); V1 V1 V1 virtual void F16(int); };
+struct Model544_00544060 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual int Frame(); virtual int Count();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void F16(int); };
 struct Thing544_00544060 { V4 V4 V1 V1 V1 virtual void A(int); V16 V4 V1 virtual void B(int, float); V16 V1 V1 virtual void C(int, int, float, int, int, int, int); };
-struct Mgr544_00544060 { V4 V4 V1 virtual Thing544_00544060* Find(void* pos, float r); virtual Thing544_00544060* Next(void* pos, float r); };
-struct Mgr2_544_00544060 { virtual void s0_00544060(); virtual void AddRef(); virtual void Release(); V16 V1 V1 V1 virtual char Has(int); V1 V1 virtual float* Get(float* out, int id); };
+struct Mgr544_00544060 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Thing544_00544060* Find(void* pos, float r); virtual Thing544_00544060* Next(void* pos, float r); };
+struct Mgr2_544_00544060 { virtual void s0_00544060(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual char Has(int);
+    virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual float* Get(float* out, int id); };
 extern Mgr544_00544060* DAT_00b43d70_00544060;
 extern Mgr2_544_00544060* DAT_00b43d98_00544060;
 extern int DAT_00a99f78_00544060[];
 struct Key544_00544060 { int a, b, c; };
-struct Timer544_00544060 { char pad_0xad[0x10]; float t; };
+struct Timer544_00544060 { char unknown_0x00[0x10]; float t; };
 struct Self544_00544060 {
   V16 V16 V16 V4 V1 virtual void Finish();
   V64 V64 V4 V4 V4 virtual void SetX_00544060(int);
-  char pad_0xad4[0x3c];
+  char unknown_0x04[0x3c];
   char pos40[0x74];
   Timer544_00544060** vb4; Timer544_00544060** vb8;
-  char pad_0xadbc[0x54];
+  char unknown_0xbc[0x54];
   Model544_00544060** m110; Model544_00544060** m114; int pad118;
   Key544_00544060 k11c;
-  char pad_0xad128[0x19c];
+  char unknown_0x128[0x19c];
   int m2c4;
   void FUN_0050e620_00544060(Model544_00544060* m, Key544_00544060* k);
   char DoArrestTick(float dt);
@@ -104,5 +121,3 @@ char Self544_00544060::DoArrestTick(float dt)
     return 1;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora

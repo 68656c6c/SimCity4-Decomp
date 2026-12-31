@@ -1,4 +1,3 @@
-//@@block 007FEFE0
 struct Pool_007FEFE0_007FEFE0 { void Free_007FEE50(void *p); };
 extern Pool_007FEFE0_007FEFE0 DAT_00b0e348_007FEFE0;
 struct Spr_007FEFE0_007FEFE0 {

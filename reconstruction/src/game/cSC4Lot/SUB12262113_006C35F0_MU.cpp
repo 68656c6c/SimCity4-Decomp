@@ -228,5 +228,3 @@ char cSC4Lot_006C35F0::Read(cIGZIStream *stream)
 	return !stream->GetError();
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

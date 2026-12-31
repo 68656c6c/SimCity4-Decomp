@@ -1,27 +1,39 @@
-//@@block 0074FEA0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int uint; typedef unsigned char uchar;
 extern "C" void* __cdecl memmove(void*, const void*, unsigned int);
-struct IBase_0074FEA0 { V1 virtual void AddRef(); };
+struct IBase_0074FEA0 { virtual void vfn_0x00(); virtual void AddRef(); };
 struct ICity_0074FEA0 { V1 virtual void AddRef(); V16 V16 V16 V4 V4 V1
     virtual IBase_0074FEA0* g59(); V4 V4 V1 V1 virtual IBase_0074FEA0* g70(); V4 V4 V4 V1 V1 virtual IBase_0074FEA0* g85(); V1 virtual int g87(); V4 V1
     virtual uint g93(); virtual uint g94(); };
-struct I20_0074FEA0 { V1 virtual void AddRef(); V16 V1 virtual void reg(void*, int, void*, int); };
-struct I24_0074FEA0 { V1 virtual void AddRef(); V1 virtual void f3(); };
-struct IMsg_0074FEA0 { V4 V1 virtual void add(void*, uint); };
-struct ICmd_0074FEA0 { V4 V1 V1 virtual void add(uint, const char*, int); };
+struct I20_0074FEA0 { virtual void vfn_0x00(); virtual void AddRef();
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48();
+    virtual void reg(void*, int, void*, int); };
+struct I24_0074FEA0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual void f3(); };
+struct IMsg_0074FEA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void add(void*, uint); };
+struct ICmd_0074FEA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void add(uint, const char*, int); };
 struct Srv_0074FEA0 { ICmd_0074FEA0* p; void FUN_00562dd0(); };
-struct IFw_0074FEA0 { V4 V1 virtual void get(uint, uint, void*); };
+struct IFw_0074FEA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void get(uint, uint, void*); };
 extern float DAT_00b4bc60_0074FEA0;
 struct V3c_0074FEA0 { float x, y, z; V3c_0074FEA0() : x(DAT_00b4bc60_0074FEA0), y(DAT_00b4bc60_0074FEA0), z(DAT_00b4bc60_0074FEA0) {} };
-void* FUN_005e55e0_0074FEA0(int);
 struct Cell_0074FEA0 { int a; V3c_0074FEA0 p; char pad_0x10[0x22 - 0x10]; short s22;
-    static void *operator new[](unsigned n) { return FUN_005e55e0_0074FEA0(n); } };
+    static void *operator new[](unsigned n) { return ::operator new(n); } };
 __forceinline void* copy_trivial_0074FEA0(const void* first, const void* last, void* result) {
     return last == first ? result : (char*)memmove(result, first, (const char*)last - (const char*)first) + ((const char*)last - (const char*)first);
 }
@@ -54,7 +66,7 @@ struct VecV_0074FEA0 { V3c_0074FEA0* b; V3c_0074FEA0* e; V3c_0074FEA0* c;
         if (n < sz) erase(b + n, e);
         else FUN_004fbd30_0074FEA0(e, n - sz, v);
     } };
-struct GridIter_0074FEA0 { char pad_0xad[0x60]; char FUN_0075c9e0(int); };
+struct GridIter_0074FEA0 { char unknown_0x00[0x60]; char FUN_0075c9e0(int); };
 struct RStr_0074FEA0 { void** vt; char* b; char* e; char* c; int x; };
 extern char DAT_00b4bc3c_0074FEA0;
 extern ICity_0074FEA0* DAT_00b43cec_0074FEA0;
@@ -67,12 +79,12 @@ extern I20_0074FEA0* DAT_00b43d5c_0074FEA0;
 extern void* PTR_FUN_00a80810_0074FEA0;
 void FUN_0074fe40_0074FEA0();
 void* FUN_0090ffb1_0074FEA0(void*, int, int);
-void* FUN_0090cf54_0074FEA0(int);
-void FUN_0090cf63_0074FEA0(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 IFw_0074FEA0* FUN_008793ec_0074FEA0();
 IMsg_0074FEA0* FUN_00602600_0074FEA0();
 struct cSTETerrain_0074FEA0 {
-    V4 virtual void Shutdown();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Shutdown();
     char msg[8]; char inited; char d0[3]; int p10[3];
     ICity_0074FEA0* city; I20_0074FEA0* p20; I24_0074FEA0* p24;
     uint w, h; int wm1, hm1; uint w1, h1; int x40, x44; uint w2, h2; float f50, f54; int x58;
@@ -192,7 +204,7 @@ unsigned char cSTETerrain_0074FEA0::Init()
     if (x6c == 0)
     {
         uint n = x5c;
-        Cell_0074FEA0* mem = (Cell_0074FEA0*)FUN_005e55e0_0074FEA0(n * 0x24);
+        Cell_0074FEA0* mem = (Cell_0074FEA0*)::operator new(n * 0x24);
         Cell_0074FEA0* r;
         if (mem)
         {
@@ -226,7 +238,7 @@ unsigned char cSTETerrain_0074FEA0::Init()
     FUN_00741970_0074FEA0();
     if (xe0 == 0)
     {
-        xe0 = FUN_005e55e0_0074FEA0(x5c * 4);
+        xe0 = ::operator new(x5c * 4);
     }
     IMsg_0074FEA0* m = DAT_00b43ccc_0074FEA0;
     if (m)
@@ -255,8 +267,7 @@ unsigned char cSTETerrain_0074FEA0::Init()
         srv.p->add(0xc4a6af1, "SetAltitude", 0);
         srv.p->add(0xc4a6af2, "GetCellAltitude", 0);
         srv.p->add(0xc4a6af3, "SetCellAltitude", 0);
-        ICmd_0074FEA0* c_85 = srv.p;
-        c_85->add(0xc4a6af4, "GetSeaLevel", 0);
+        srv.p->add(0xc4a6af4, "GetSeaLevel", 0);
         srv.p->add(0xc4a6af5, "SetSeaLevel", 0);
         srv.p->add(0xc4a6af6, "ApplyTerrainBrush", 0);
     }
@@ -268,7 +279,7 @@ unsigned char cSTETerrain_0074FEA0::Init()
         s.b = 0;
         s.e = 0;
         s.c = 0;
-        char* b = (char*)FUN_0090cf54_0074FEA0(0xc);
+        char* b = (char*)RZSTLAlloc(0xc);
         s.b = b;
         s.e = b;
         s.c = b + 0xc;
@@ -281,7 +292,7 @@ unsigned char cSTETerrain_0074FEA0::Init()
         s.vt = &PTR_FUN_00a80810_0074FEA0;
         if (s.b)
         {
-            FUN_0090cf63_0074FEA0(s.b);
+            RZSTLFree(s.b);
         }
     }
     IMsg_0074FEA0* m2 = FUN_00602600_0074FEA0();
@@ -291,15 +302,10 @@ unsigned char cSTETerrain_0074FEA0::Init()
     }
     if (!x68)
     {
-        I24_0074FEA0* c_91 = p24;
-        c_91->f3();
+        p24->f3();
         FUN_00748130_0074FEA0();
     }
     srv.FUN_00562dd0();
     return true;
 }
 #pragma code_seg()
-// submitted: wave15-b; model claude-opus-5-5
-// fixes-bug: cell array init stored y into the next element (c++ before c->y) and left z of each cell unset
-// improves: 0074FEA0
-// submitted: ploppable-llama; model claude-opus-5-5

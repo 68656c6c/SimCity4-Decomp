@@ -1,4 +1,3 @@
-//@@block 0060DF50
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -14,25 +13,52 @@ struct Map_0060DF50 {
   void** FUN_0060da50(int*);
 };
 struct Unk_0060DF50 { virtual char QI(unsigned, void*); virtual void AddRef(); virtual void Release(); };
-struct Com_0060DF50 { V1 V1 V1 virtual char Get(unsigned, unsigned, void*); };
+struct Com_0060DF50 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Get(unsigned, unsigned, void*); };
 Com_0060DF50* FUN_0090ddf1_0060DF50();
 struct City_0060DF50 { V64 V16 V16 V1 virtual void CellToWorld(int, int, float*, float*); };
-struct Terr_0060DF50 { V4 V4 V4 V1 virtual float Alt(float, float); };
+struct Terr_0060DF50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual float Alt(float, float); };
 extern City_0060DF50* DAT_00b43cec_0060DF50;
 struct Terr_0060DF50; extern Terr_0060DF50* DAT_00b43cf4_0060DF50;
-void* FUN_005e55e0_0060DF50(unsigned);
 struct Filter_0060DF50 : Unk_0060DF50 {
   int pad[3];
-  static __forceinline void* operator new(unsigned n) { return FUN_005e55e0_0060DF50(n); }
+  static __forceinline void* operator new(unsigned n) { return ::operator new(n); }
   Filter_0060DF50(int);
 };
 struct Net_0060DF50 : Unk_0060DF50 { V16 V16 V4 V1 virtual char Dir(); V4 V4 V4 V1 V1 V1 virtual float H(float, float); };
-struct NetSlope_0060DF50 : Unk_0060DF50 { V4 V4 V1 virtual unsigned Flags(); };
+struct NetSlope_0060DF50 : Unk_0060DF50 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c();
+    virtual unsigned Flags(); };
 struct Occ_0060DF50 : Unk_0060DF50 {};
-struct Xf_0060DF50 { V4 V4 V1 virtual void SetPos(cS3DVector3*); };
-struct Fx_0060DF50 : Unk_0060DF50 { virtual Xf_0060DF50* Get(); V1 V1 virtual void SetName(const char*); virtual void On(int); virtual void Off(int); };
-struct Dr_0060DF50 { V16 V4 virtual void Add(Xf_0060DF50*, int); virtual void Rem(Xf_0060DF50*, int, int); };
-struct NM_0060DF50 { V16 V16 virtual char Find(Occ_0060DF50**, int, int, Filter_0060DF50*); };
+struct Xf_0060DF50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void SetPos(cS3DVector3*); };
+struct Fx_0060DF50 : Unk_0060DF50 { virtual Xf_0060DF50* Get(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void SetName(const char*); virtual void On(int); virtual void Off(int); };
+struct Dr_0060DF50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void Add(Xf_0060DF50*, int); virtual void Rem(Xf_0060DF50*, int, int); };
+struct NM_0060DF50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual char Find(Occ_0060DF50**, int, int, Filter_0060DF50*); };
 extern NM_0060DF50* DAT_00b43d0c_0060DF50;
 extern signed char DAT_00aa7910[][2];
 extern float DAT_00aa790c_0060DF50;
@@ -112,4 +138,3 @@ void LM_0060DF50::DoRoad(int x, int z, char on)
     }
 }
 #pragma code_seg()
-// submitted: pilot2-d; model claude-opus-5-5

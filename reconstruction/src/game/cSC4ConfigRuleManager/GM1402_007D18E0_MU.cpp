@@ -1,13 +1,7 @@
-//@@block 007D18E0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 extern "C" int memcmp(const void*, const void*, unsigned);
 #pragma intrinsic(memcmp)
-extern "C" void* FUN_0090cf54_007D18E0(unsigned);
-extern "C" void FUN_0090cf63_007D18E0(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern "C" char FUN_00418a40_007D18E0(void*, const char*);
 extern "C" void FUN_00602210_007D18E0(void*);
 extern void* PTR_FUN_00a80810_007D18E0[];
@@ -16,11 +10,11 @@ struct ZS_007D18E0 {
     void* vt; ZStr_007D18E0 s; int x;
     __forceinline ZS_007D18E0() {
         s.b = 0; s.e = 0; s.c = 0;
-        char* p = (char*)FUN_0090cf54_007D18E0(8);
+        char* p = (char*)RZSTLAlloc(8);
         s.b = p; s.e = p; s.c = p + 8; *p = 0;
         vt = PTR_FUN_00a80810_007D18E0; x = 0;
     }
-    __forceinline ~ZS_007D18E0() { vt = PTR_FUN_00a80810_007D18E0; if (s.b) FUN_0090cf63_007D18E0(s.b); }
+    __forceinline ~ZS_007D18E0() { vt = PTR_FUN_00a80810_007D18E0; if (s.b) RZSTLFree(s.b); }
     void FUN_0090eac5();
 };
 struct Al_7D18E0_007D18E0 { Al_7D18E0_007D18E0() {} };
@@ -32,11 +26,21 @@ struct KS_007D18E0 {
         ((KS_007D18E0*)((char*)this + 4))->FUN_00407fa0(a, z, al);
         vt = PTR_FUN_00a80810_007D18E0; x = 0;
     }
-    __forceinline ~KS_007D18E0() { vt = PTR_FUN_00a80810_007D18E0; if (b) FUN_0090cf63_007D18E0(b); }
+    __forceinline ~KS_007D18E0() { vt = PTR_FUN_00a80810_007D18E0; if (b) RZSTLFree(b); }
 };
-struct CLI_007D18E0 { V4 V4 virtual char f8(const KS_007D18E0&, ZS_007D18E0*, int); };
+struct CLI_007D18E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual char f8(const KS_007D18E0&, ZS_007D18E0*, int); };
 struct CL_007D18E0 { void* vt; int d[14]; void FUN_00914a30(void*); void FUN_00419490(); };
-struct App_007D18E0 { V16 V4 V1 virtual void* f21(); };
+struct App_007D18E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual void* f21(); };
 extern "C" App_007D18E0* FUN_008793ec_007D18E0();
 struct StdS_007D18E0 {
     char* b; char* e; char* c;
@@ -44,7 +48,14 @@ struct StdS_007D18E0 {
     void FUN_0040ebc0(const char*, const char*, const Al_7D18E0_007D18E0&);
 };
 struct Pr_007D18E0 { char* b; char* e; };
-struct Log_007D18E0 { V1 V1 V1 virtual void f3(int, int, int); virtual char f4(); virtual void f5(); V16 V4 V1 V1 virtual void f28(void*); };
+struct Log_007D18E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void f3(int, int, int); virtual char f4(); virtual void f5();
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void f28(void*); };
 struct Cfg_007D18E0 {
     char pad_u1[0x28];
     char* m28;

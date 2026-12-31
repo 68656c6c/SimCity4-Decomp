@@ -1,15 +1,13 @@
-//@@block 007C5260
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Box { cS3DVector3 lo; cS3DVector3 hi; };
-struct cBoxSrc { V4 V4 virtual void GetBox(Box *b); };
-struct cInst { char pad_0xad[0x18]; cBoxSrc *f18; };
+struct cBoxSrc {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetBox(Box *b); };
+struct cInst { char unknown_0x00[0x18]; cBoxSrc *f18; };
 struct cView { bool IsBoundingBoxInViewFrustum(const cS3DVector3 &a, const cS3DVector3 &b); bool IsBoundingBoxInDrawFrustum(const cS3DVector3 &a, const cS3DVector3 &b); };
 struct cRenderer {
-    char pad_0xad[0x114]; cView *f114;
+    char unknown_0x00[0x114]; cView *f114;
     bool IsVisible(cInst *a, int mode);
 };
 #pragma code_seg(".text$007C5260")

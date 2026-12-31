@@ -11,4 +11,3 @@ void G131_ins_0086D140_0086D140(N131_0086D140_0086D140 **head, N131_0086D140_008
     else { prev->next = n; n->prev = prev; }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

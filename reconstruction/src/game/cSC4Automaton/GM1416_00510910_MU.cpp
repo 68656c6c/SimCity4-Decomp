@@ -1,14 +1,15 @@
-//@@block 00510910
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 #include <math.h>
 #pragma intrinsic(sqrt)
 #include "cS3DVector3.h"
 
-struct Chk_00510910 { V16 V4 V1 V1 virtual char Test(unsigned); };
+struct Chk_00510910 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual char Test(unsigned); };
 extern float DAT_00b21ba4_00510910;
 struct M3_00510910 {
     cS3DVector3 r0, r1, r2;
@@ -27,14 +28,17 @@ struct T3 {
     __forceinline void SetRot(const M3_00510910 &m) { r0 = m.r0; r1 = m.r1; r2 = m.r2; b1 |= 4; b0++; }
 };
 struct E {
-    V1 V1 V1 virtual void Start(int);
-    V4 virtual void SetT(T3*);
-    V1 V1 V1 virtual void SetV(int, void*, int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Start(int);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void SetT(T3*);
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void SetV(int, void*, int);
     virtual void SetU(int, void*, int);
 };
-struct Fx_00510910 { V4 V1 V1 V1 virtual void Make(const char*, E**); };
+struct Fx_00510910 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Make(const char*, E**); };
 struct G_00510910 { virtual int Get(); };
-struct I3_00510910 { V1 V1 V1 virtual void Start(int); };
+struct I3_00510910 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Start(int); };
 struct Ent_00510910 { I3_00510910* a; char pad[0x38]; };
 struct EV_00510910 {
     Ent_00510910* start; Ent_00510910* finish; Ent_00510910* eos;
@@ -42,7 +46,7 @@ struct EV_00510910 {
     void FUN_00510410_00510910();
     __forceinline ~EV_00510910() { FUN_00510410_00510910(); }
 };
-struct C18_00510910 { V1 virtual void Go(); char FUN_005e7cd0(EV_00510910*); };
+struct C18_00510910 { virtual void vfn_0x00(); virtual void Go(); char FUN_005e7cd0(EV_00510910*); };
 void __cdecl FUN_0080bad0_00510910(cS3DVector3*, M3_00510910*);
 extern const char* DAT_00b09958_00510910;
 extern const char* DAT_00b0995c_00510910;
@@ -50,7 +54,15 @@ extern const char* DAT_00b09960_00510910;
 extern Fx_00510910* DAT_00b43d1c_00510910;
 struct Par_00510910 { char p[0x28]; E* e; };
 struct Auto_00510910 {
-    V16 V4 V4 V4 V1 V1 virtual void SetFlag(int,int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual void SetFlag(int,int);
     bool Add(Par_00510910* p);
     char pad_0x4[0x40 - 4]; cS3DVector3 pos40; char pad_0x4c[0x58 - 0x4c]; cS3DVector3 dir58;
     char pad_0x64[0x94 - 0x64]; float f94; char pad_0x98[0x110 - 0x98]; G_00510910** g110; G_00510910** g114;

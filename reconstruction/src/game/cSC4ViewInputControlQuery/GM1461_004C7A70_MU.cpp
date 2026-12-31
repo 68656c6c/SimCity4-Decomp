@@ -1,4 +1,3 @@
-//@@block 004C7A70
 struct M304_004C7A70 {
     virtual void v0_004C7A70();
     virtual void v1_004C7A70();

@@ -21,7 +21,7 @@ struct G146S_005E98E0 {
     virtual unsigned char Eof();
 };
 struct G146F_005E98E0 {
-    char pad_0xad[8]; int data;
+    char unknown_0x00[8]; int data;
     bool Read(G146S_005E98E0 *s);
 };
 #pragma code_seg(".text$005E98E0")

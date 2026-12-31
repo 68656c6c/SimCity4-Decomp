@@ -1,5 +1,4 @@
 #include "cISC4CitySituationAdvice.h"
-//@@block 00524660
 struct cSC4AdviceView_0052BC50 { void FlashIndicator(int indicator, int on, float period); };
 struct G84F_00524660_00524660 {
 	char pad_0x000[0x9f4];
@@ -52,6 +51,3 @@ int G84F_00524660_00524660::CheckDistanceSuccess(float elapsed)
 	return newStatus;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4CitySituationManager/GM1584_00524660_MU.cpp
-// merge-vas: 0052BC50

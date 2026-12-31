@@ -1,6 +1,5 @@
 #include <hash_map>
 #include <hash_set>
-//@@block 0048A8B0
 struct Auto_48A_0048A8B0_0048A8B0 {
     virtual void a0_0048A8B0(); virtual void AddRef(); virtual void a2(); virtual unsigned long GetId_0048A8B0();
     virtual void a4_0048A8B0(); virtual void a5_0048A8B0(); virtual void a6_0048A8B0(); virtual void GetPos(int *x, int *z);

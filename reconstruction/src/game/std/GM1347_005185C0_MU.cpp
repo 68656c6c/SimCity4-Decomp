@@ -1,4 +1,3 @@
-//@@block 005185C0
 #include <list>
 struct E_005185C0_005185C0 { int a; };
 #pragma code_seg(".text$005185C0")

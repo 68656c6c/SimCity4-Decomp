@@ -1,6 +1,5 @@
-//@@block 00505540
 
-struct C_505540_00505540 { char pad_0xad[0x58]; int v[3];
+struct C_505540_00505540 { char unknown_0x00[0x58]; int v[3];
   bool Get(int *out); };
 #pragma code_seg(".text$00505540")
 bool C_505540_00505540::Get(int *out)

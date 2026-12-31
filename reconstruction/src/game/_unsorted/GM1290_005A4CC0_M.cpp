@@ -1,4 +1,3 @@
-//@@block 005A4CC0
 #include <string>
 #include <vector>
 struct gm1290_I44_5A4 { virtual void i0() = 0; };

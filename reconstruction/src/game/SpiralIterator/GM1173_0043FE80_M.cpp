@@ -1,13 +1,12 @@
-//@@block 0043FE80
 struct G89T_D {
     int a, b, c, d;
-    char pad_0xad[0x10];
+    char unknown_0x10[0x10];
     unsigned char dir;
-    char pad_0xad2[3];
+    char unknown_0x21[3];
     int len;
     char pad3;
     bool flag;
-    char pad_0xad4[2];
+    char unknown_0x2a[2];
     int count;
     void Next();
 };

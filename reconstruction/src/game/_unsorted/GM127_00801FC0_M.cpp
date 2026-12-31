@@ -11,7 +11,7 @@ struct G127_Obj_00801FC0 {
     G127_Bnd_00801FC0 b;
     char pad_0x54[0x72 - 0x54];
     char dirty;
-    char pad_0xad3[5];
+    char unknown_0x73[5];
 };
 struct G127_Sub_00801FC0 {
     void GetBounds(G127_Bnd_00801FC0 *out);

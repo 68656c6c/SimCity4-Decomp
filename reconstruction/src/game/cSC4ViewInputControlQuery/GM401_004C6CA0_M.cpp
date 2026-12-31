@@ -1,15 +1,21 @@
-#define D1(a) virtual void a();
-#define D4(a) D1(a##0) D1(a##1) D1(a##2) D1(a##3)
-#define D8(a) D4(a##P) D4(a##Q)
-#define D16(a) D4(a##A) D4(a##B) D4(a##C) D4(a##D)
-#define D32(a) D16(a##X) D16(a##Y)
-void *__cdecl Alloc_0090CF54(unsigned n);
-void __cdecl Free_0090CF63(void *p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct Str_004C6CA0 { void *vt; char *b, *e, *c; int z; };
-#define SINIT(s) s.b = 0; s.e = 0; s.c = 0; s.b = (char *)Alloc_0090CF54(8); s.e = s.b; s.c = s.b + 8; *s.b = 0; s.vt = (void *)0xa80810; s.z = 0;
-#define SFREE(s) s.vt = (void *)0xa80810; if (s.b) Free_0090CF63(s.b);
-struct Out_004C6CA0 { D1(a0) D1(a1) virtual void V2(); D1(a3) virtual void V4(Str_004C6CA0 *); };
-struct Q_004C6CA0 { D32(a) D4(b) D1(c0) virtual bool V37(int, unsigned, Out_004C6CA0 **); };
+#define SINIT(s) s.b = 0; s.e = 0; s.c = 0; s.b = (char *)RZSTLAlloc(8); s.e = s.b; s.c = s.b + 8; *s.b = 0; s.vt = (void *)0xa80810; s.z = 0;
+#define SFREE(s) s.vt = (void *)0xa80810; if (s.b) RZSTLFree(s.b);
+struct Out_004C6CA0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void V2(); virtual void vfn_0x0c(); virtual void V4(Str_004C6CA0 *); };
+struct Q_004C6CA0 {
+    virtual void aXA0(); virtual void aXA1(); virtual void aXA2(); virtual void aXA3();
+    virtual void aXB0(); virtual void aXB1(); virtual void aXB2(); virtual void aXB3();
+    virtual void aXC0(); virtual void aXC1(); virtual void aXC2(); virtual void aXC3();
+    virtual void aXD0(); virtual void aXD1(); virtual void aXD2(); virtual void aXD3();
+    virtual void aYA0(); virtual void aYA1(); virtual void aYA2(); virtual void aYA3();
+    virtual void aYB0(); virtual void aYB1(); virtual void aYB2(); virtual void aYB3();
+    virtual void aYC0(); virtual void aYC1(); virtual void aYC2(); virtual void aYC3();
+    virtual void aYD0(); virtual void aYD1(); virtual void aYD2(); virtual void aYD3();
+    virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
+    virtual void vfn_0x90();
+    virtual bool V37(int, unsigned, Out_004C6CA0 **); };
 void __cdecl Fn_0090F574(Str_004C6CA0 *s, const char *fmt, unsigned v);
 #pragma code_seg(".text$004C6CA0")
 bool __cdecl F_004C6CA0(Q_004C6CA0 *q, int a2, unsigned v)

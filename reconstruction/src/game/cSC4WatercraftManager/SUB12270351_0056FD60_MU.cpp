@@ -341,4 +341,3 @@ void cSC4WatercraftManager_0056FD60::CreateFerryCourses(cFerryStationMap_0056FD6
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

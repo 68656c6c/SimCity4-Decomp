@@ -133,4 +133,3 @@ bool cLuaThreads_008BCEE0::Kill(lua_State_008BCEE0 *killer, int id)
 #pragma code_seg()
 
 #pragma code_seg()
-// submitted: noratheexplora

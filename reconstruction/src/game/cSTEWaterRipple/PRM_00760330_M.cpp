@@ -1,14 +1,25 @@
-//@@block 00760330
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Terrain { V1 virtual void AddRef(); V4 V1 virtual int v1C(); virtual int v20(); V16 V4 virtual float v74(); };
+struct Terrain { virtual void vfn_0x00(); virtual void AddRef();
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void vfn_0x18();
+    virtual int v1C(); virtual int v20();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual float v74(); };
 struct Sim { V64 V16 V4 virtual Terrain* v150(); V4 virtual float v164(); virtual float v168(); };
 struct Reg { V64 V4 V1 virtual void v114(void*, int); };
-struct Msg { V4 V1 virtual void v14(void*, unsigned); };
+struct Msg {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void v14(void*, unsigned); };
 struct Clock { int a, b, c, d; };
 extern char DAT_00b4d524;
 extern Reg* DAT_00b43c94;

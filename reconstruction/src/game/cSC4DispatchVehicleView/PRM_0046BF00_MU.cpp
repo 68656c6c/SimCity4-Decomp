@@ -1,4 +1,3 @@
-//@@block 0046BF00
 struct g1344_Ind_46B_0046BF00 { char p[0x110]; unsigned flags; int p114; float f118; float f11c; };
 struct g1344_DV_46B_0046BF00 {
     char p[0x48]; g1344_Ind_46B_0046BF00 *sel;
@@ -9,8 +8,7 @@ struct g1344_DV_46B_0046BF00 {
 void g1344_DV_46B_0046BF00::FlashIndicator(g1344_Ind_46B_0046BF00 *a, bool b, float f)
 {
     Look_0046BF00(&a, a);
-    g1344_Ind_46B_0046BF00 * c_131 = *(g1344_Ind_46B_0046BF00 * volatile*)&a;
-    g1344_Ind_46B_0046BF00 *p = c_131;
+    g1344_Ind_46B_0046BF00 *p = *(g1344_Ind_46B_0046BF00 * volatile*)&a;
     g1344_Ind_46B_0046BF00 *s = sel;
     if (p != s)
     {

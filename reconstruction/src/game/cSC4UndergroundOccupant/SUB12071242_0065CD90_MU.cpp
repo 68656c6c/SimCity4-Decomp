@@ -43,4 +43,3 @@ void Occ65_0065CD90::ReleaseRes() // KEEP-WORSE rewritten from raw Ghidra
     F00619100_0065CD90();
 }
 #pragma code_seg()
-// submitted: x2-a; model claude-opus-5-5

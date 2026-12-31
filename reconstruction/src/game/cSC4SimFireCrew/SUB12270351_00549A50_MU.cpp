@@ -363,4 +363,3 @@ bool cSC4SimFireCrew_00549A50::DoAnimationTick(unsigned int time, float elapsed)
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

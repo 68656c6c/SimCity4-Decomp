@@ -1,4 +1,3 @@
-//@@block 005F8AE0
 struct O388h_005F8AE0_005F8AE0 {
     virtual void v00_005F8AE0(); virtual void v04_005F8AE0(); virtual void v08_005F8AE0(); virtual void v0c_005F8AE0();
     virtual void v10_005F8AE0(); virtual void v14_005F8AE0(); virtual void v18_005F8AE0(); virtual void v1c_005F8AE0(); virtual void v20_005F8AE0();
@@ -18,4 +17,3 @@ bool T388h_005F8AE0_005F8AE0::GZOnKeyDown(int id, int x)
     return true;
 }
 #pragma code_seg()
-// submitted: wave7-c; model claude-opus-5-5

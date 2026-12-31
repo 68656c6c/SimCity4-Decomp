@@ -12,5 +12,3 @@ void InitializeCriticalSectionLoader_00A792FC_00A792FC()
     new (&DAT_00b62a90_00A792FC_00A792FC) cTryEnterCriticalSectionLoader_00A792FC_00A792FC();
     atexit(ReleaseCriticalSectionLoader_00A792FC_00A792FC);
 }
-// submitted: noratheexplora; model GPT-6.3 Astra
-// submitted: ploppable-llama; model claude-opus-5-5

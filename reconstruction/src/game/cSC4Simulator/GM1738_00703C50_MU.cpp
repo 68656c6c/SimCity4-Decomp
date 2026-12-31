@@ -1,12 +1,11 @@
-//@@block 00703C50
-void __cdecl Free_0090CF63_00703C50(void *p);
+void RZSTLFree(void *block);
 struct Node_703C50_00703C50 { int c; Node_703C50_00703C50 *parent, *left, *right; };
 struct Tree_703C50_00703C50 { Node_703C50_00703C50 *head; int count; int cmp; void Erase_00703850_00703C50(Node_703C50_00703C50 *n);
     void Clear() { if (count != 0) { Erase_00703850_00703C50(head->parent); head->left = head; head->parent = 0; head->right = head; count = 0; } }
-    ~Tree_703C50_00703C50() { Clear(); if (head) Free_0090CF63_00703C50(head); } };
+    ~Tree_703C50_00703C50() { Clear(); if (head) RZSTLFree(head); } };
 struct Str_703C50_00703C50 { char b[0x18]; ~Str_703C50_00703C50(); };
 struct Date_703C50_00703C50 { char b[0x20]; ~Date_703C50_00703C50(); };
-struct Vec_703C50_00703C50 { void *b, *e, *c; ~Vec_703C50_00703C50() { if (b) Free_0090CF63_00703C50(b); } };
+struct Vec_703C50_00703C50 { void *b, *e, *c; ~Vec_703C50_00703C50() { if (b) RZSTLFree(b); } };
 struct P0_703C50_00703C50 { virtual void p0_00703C50(); };
 struct P4_703C50_00703C50 { virtual void p4_00703C50(); };
 struct B8a_703C50_00703C50 { virtual void b8_00703C50(); };

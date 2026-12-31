@@ -1,4 +1,3 @@
-//@@block 004AFB10
 #include <list>
 void  FUN_004afb10(int *arg1);
 

@@ -70,4 +70,3 @@ bool cSTETerrain_00749660::MarkLevelRegion(unsigned int start, float tolerance, 
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

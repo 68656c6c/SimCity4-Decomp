@@ -1,4 +1,3 @@
-//@@block 00726360
 #include <vector>
 struct G726_00726360 {
     char pad_u1[0x2c];

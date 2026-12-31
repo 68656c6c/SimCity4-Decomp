@@ -1,8 +1,7 @@
-//@@block 0060D820
 #include <hash_map>
 typedef char (*CbD820)(int, int, int, int);
 typedef std::hash_map<unsigned short, int> MD820_0060D820;
-struct GD820_0060D820 { char pad_0xad[0xc]; MD820_0060D820 t; char Iter(CbD820 cb_0060D820, int arg); };
+struct GD820_0060D820 { char unknown_0x00[0xc]; MD820_0060D820 t; char Iter(CbD820 cb_0060D820, int arg); };
 #pragma code_seg(".text$0060D820")
 char GD820_0060D820::Iter(CbD820 cb_0060D820, int arg)
 {
@@ -17,5 +16,3 @@ char GD820_0060D820::Iter(CbD820 cb_0060D820, int arg)
     return r;
 }
 #pragma code_seg()
-
-// submitted: r1-a; model claude-fable-5-2

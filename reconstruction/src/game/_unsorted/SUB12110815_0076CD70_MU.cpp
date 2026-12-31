@@ -7,4 +7,3 @@ struct RS__0076CD70 : IS__0076CD70, std::string { int rc; virtual void f0_0076CD
 struct E__0076CD70 { int a, b, c, d; char e, f, g; int h; RS__0076CD70 s; char z; };
 
 template void std::fill<E__0076CD70 *, E__0076CD70>(E__0076CD70 *, E__0076CD70 *, const E__0076CD70 &);
-// submitted: t1-a; model opus

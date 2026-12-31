@@ -1,4 +1,3 @@
-//@@block 00703080
 template <class T> struct W_prmw_00703080 { T v; W_prmw_00703080() {} W_prmw_00703080(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00703080 &operator=(T x) { v = x; return *this; } };
 struct G165_Obj_00703080_00703080 {
     virtual void v0_00703080(); virtual void v1_00703080(); virtual void v2_00703080(); virtual void v3(); virtual void v4();
@@ -7,12 +6,12 @@ struct G165_Obj_00703080_00703080 {
 };
 struct G165_Nd_00703080_00703080 {
     W_prmw_00703080<int> color; G165_Nd_00703080_00703080 *parent, *left, *right;
-    int k; W_prmw_00703080<unsigned char> flag; char pad_0xad[3];
+    int k; W_prmw_00703080<unsigned char> flag; char unknown_0x15[3];
     G165_Obj_00703080_00703080 obj;
 };
 struct G165_Tr_00703080_00703080 { G165_Nd_00703080_00703080 *head; int a, b; };
 struct G165_S_00703080_00703080 {
-    char pad_0xad[0x114];
+    char unknown_0x00[0x114];
     G165_Tr_00703080_00703080 t[11];
     bool GetEnabled(unsigned a);
 };

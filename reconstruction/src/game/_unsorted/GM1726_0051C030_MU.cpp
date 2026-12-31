@@ -1,7 +1,6 @@
-//@@block 0051C030
 struct G110O_0051C030_0051C030 { virtual void v0_0051C030(); virtual void v1_0051C030(); virtual void Rel(); };
 struct G110N_0051C030_0051C030 { G110N_0051C030_0051C030 *next; G110N_0051C030_0051C030 *prev; G110O_0051C030_0051C030 *obj; };
-void __cdecl G110_free_90CF63_0051C030(void *p);
+void RZSTLFree(void *block);
 #include <algorithm>
 #include <iterator>
 struct G110I_0051C030_0051C030 {
@@ -31,12 +30,12 @@ struct G110L_0051C030_0051C030 {
         G110N_0051C030_0051C030 *nx = n->next; G110N_0051C030_0051C030 *pv = n->prev;
         pv->next = nx;
         nx->prev = pv;
-        G110_free_90CF63_0051C030(n);
+        RZSTLFree(n);
         count--;
     }
 };
 struct G110_0051C030_0051C030 {
-    char pad_0xad[0x44];
+    char unknown_0x00[0x44];
     G110L_0051C030_0051C030 l;
     void HandleExitState(G110O_0051C030_0051C030 *o, int b);
     void H_0051BCE0_0051C030(G110O_0051C030_0051C030 *o, int b);

@@ -56,4 +56,3 @@ bool cSC4TutorialRegistry::SetActive(int id, bool isActive)
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

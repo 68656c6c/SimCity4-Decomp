@@ -1,4 +1,3 @@
-//@@block 007E7C80
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -20,11 +19,12 @@ struct O774 {
     virtual void s70();
 };
 struct T774 {
-    V1
+    virtual void vfn_0x00();
     virtual void f1(int);
-    V1
+    virtual void vfn_0x08();
     virtual void f3(int);
-    V4 V1
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
     virtual void f9(void *, int);
 };
 struct K774 {
@@ -41,7 +41,6 @@ struct B774 {
 struct W774 { O774 *FUN_00799dd0(); };
 O774 *FUN_00913c46();
 O774 *FUN_00913b97();
-void *FUN_005e55e0(unsigned);
 void FUN_007e6060();
 __forceinline void SetRef774(O774 **m, O774 *p)
 {
@@ -78,7 +77,7 @@ char M774::Init(int, int, int)
                 srv->s5(this, 0x22c010d5);
                 srv->s5(this, 0x22c010d6);
             }
-            void *mem = FUN_005e55e0(0x1b4);
+            void *mem = operator new(0x1b4);
             O774 *box = mem ? ((W774 *)mem)->FUN_00799dd0() : 0;
             SetRef774(&m0c, box);
             m0c->s11(0xa85f1a83);

@@ -1,4 +1,3 @@
-//@@block 004559E0
 #include <string.h>
 #include <string>
 #include <list>
@@ -14,7 +13,11 @@ typedef unsigned int uint32_t;
 #define V16 V4 V4 V4 V4
 struct Win4559_004559E0 { V16 V16 V16 V4 V4 V4 V1 V1 V1 virtual unsigned GetID(); };
 struct Msg4559_004559E0 { int type; unsigned id; unsigned sub; };
-struct Disp4559_004559E0 { V4 V4 V1 virtual void Post(int, Win4559_004559E0 *, int); };
+struct Disp4559_004559E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void Post(int, Win4559_004559E0 *, int); };
 struct App4559_004559E0 { V16 V16 V4 V1 V1 V1 virtual char *GetBuf(); };
 extern App4559_004559E0 *DAT_00b43c94_004559E0;
 Disp4559_004559E0 *FUN_00913c46_004559E0();
@@ -49,4 +52,3 @@ bool H4559_004559E0::DoMessage(Win4559_004559E0 *w, Msg4559_004559E0 *m)
     }
     return false;
 }
-// submitted: wave17-d; model claude-opus-5-5

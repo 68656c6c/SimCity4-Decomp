@@ -1,20 +1,26 @@
-//@@block 0070EC40
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int uint;
 struct Rect_0070EC40 { int a, b, c, d; };
 struct IPath_0070EC40 {
-    V4 V1 virtual void s5(int); V1 virtual void s7(); V1 virtual void s9(int); virtual void s10(int);
-    V1 virtual void s12(); virtual void s13(int, int); V1 virtual void s15(); virtual void s16(void *);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void s5(int); virtual void vfn_0x18(); virtual void s7(); virtual void vfn_0x20(); virtual void s9(int); virtual void s10(int);
+    virtual void vfn_0x2c(); virtual void s12(); virtual void s13(int, int); virtual void vfn_0x38(); virtual void s15(); virtual void s16(void *);
     virtual void s17(int); virtual void s18(int); virtual void s19(Rect_0070EC40); virtual void s20(Rect_0070EC40); virtual void s21(int);
 };
-struct IRS_0070EC40 { V4 V1 virtual Rect_0070EC40 *s5(Rect_0070EC40 *); };
-struct IOcc_0070EC40 { V4 V4 V4 V1 V1 virtual void s14(Rect_0070EC40 *); };
-struct IGrid_0070EC40 { V4 V1 V1 virtual IOcc_0070EC40 *s6(int, int, int); };
+struct IRS_0070EC40 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Rect_0070EC40 *s5(Rect_0070EC40 *); };
+struct IOcc_0070EC40 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void s14(Rect_0070EC40 *); };
+struct IGrid_0070EC40 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual IOcc_0070EC40 *s6(int, int, int); };
 extern IGrid_0070EC40 *DAT_00b43d08_0070EC40;
 struct Trip_0070EC40 {
     char pad_u1[8]; IPath_0070EC40 *m8; IPath_0070EC40 *mc; IRS_0070EC40 *m10; char pad_0x14[0x45 - 0x14]; char m45; char pad_0x46[7]; char m4d;
@@ -38,8 +44,7 @@ void Sim_0070EC40::SetupTrip(Trip_0070EC40 *t, TInfo_0070EC40 *in)
         IOcc_0070EC40 *o;
         if (!(x < m18c || z < m190 || x > m194 || z > m198 || (o = DAT_00b43d08_0070EC40->s6(x, z, 0)) == 0))
         {
-            Rect_0070EC40 * a_21 = &r;
-            o->s14(a_21);
+            o->s14(&r);
         }
         else
         {
@@ -64,9 +69,7 @@ void Sim_0070EC40::SetupTrip(Trip_0070EC40 *t, TInfo_0070EC40 *in)
         }
     }
     t->m8->s21(t->m50);
-    IPath_0070EC40 * c_80 = t->mc;
-    int a_161 = t->m50;
-    c_80->s21(a_161);
+    t->mc->s21(t->m50);
     {
         Rect_0070EC40 tmp;
         t->m8->s19(*t->m10->s5(&tmp));

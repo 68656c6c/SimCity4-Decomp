@@ -1,10 +1,10 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct CfgRec_00808660 { int a, b; unsigned m8; };
-struct CfgInner_00808660 { V1 V1 V1 virtual CfgRec_00808660* Info(CfgRec_00808660*); };
-struct CfgStream_00808660 { V1 V1 V1 virtual CfgInner_00808660* Get(); V4 V4 V1 virtual bool Read(void*); };
+struct CfgInner_00808660 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual CfgRec_00808660* Info(CfgRec_00808660*); };
+struct CfgStream_00808660 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual CfgInner_00808660* Get();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual bool Read(void*); };
 struct SpriteAnimHdr_00808660 {
     unsigned m0, m4, m8, mc, m10;
     unsigned id[5];
@@ -63,4 +63,3 @@ bool __stdcall FUN_00808660_00808660(char* obj, CfgStream_00808660* s)
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -25,23 +25,8 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZFont.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #include <string>
 #include <algorithm>
@@ -76,12 +61,6 @@ struct cMember170_009AEE63 { cMember170_009AEE63(uint32_t n); /* 0x0088FEDF */ ~
 struct cAllocTemp_009AEE63 { cAllocTemp_009AEE63() {} };
 
 struct cLastCell_009AEE63 { int32_t kind, a, b; cLastCell_009AEE63() : kind(0), a(-1), b(-1) {} };
-
-class cIGZCtlA_009AEE63 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
-};
 
 // (the nine-word cell format a grid keeps as its default: the font first)
 struct cCellFormat_009AEE63
@@ -563,4 +542,3 @@ bool cGZWinGrid_009AEE63::UpdateVisibleExtents()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

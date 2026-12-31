@@ -47,4 +47,3 @@ void FUN_00825888_00825888(int *p, int *q, int *out)
     out[7] = px.v;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

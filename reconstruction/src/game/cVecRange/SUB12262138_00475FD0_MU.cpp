@@ -97,4 +97,3 @@ bool cSC4HistoryRange_00475FD0::Coalesce(uint32_t id, const cRZDate &from, const
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

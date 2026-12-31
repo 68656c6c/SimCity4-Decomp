@@ -1,4 +1,3 @@
-//@@block 004DCE50
 #include <map>
 struct __declspec(novtable) gm1254_I0_4DC { virtual void x0(); };
 struct gm1254_I1_4DC { virtual void x1(); };

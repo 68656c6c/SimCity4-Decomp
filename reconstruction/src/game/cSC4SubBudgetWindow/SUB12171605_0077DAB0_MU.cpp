@@ -1239,6 +1239,3 @@ void cSC4SubBudgetWindow::initNeighborBudget(cIGZWin* w)
 		w->GetChildWindowFromIDRecursive(0x454)->SetFlag(1, false);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
-// merge-vas: 0077E600

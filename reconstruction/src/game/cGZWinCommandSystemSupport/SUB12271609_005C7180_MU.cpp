@@ -414,4 +414,3 @@ bool cGZWinCommandSystemSupport_005C7180::DoMessage(cIGZMessage2 *message)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

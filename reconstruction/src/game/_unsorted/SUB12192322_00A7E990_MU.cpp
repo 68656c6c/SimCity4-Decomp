@@ -25,4 +25,3 @@ void __cdecl FUN_00a7e990_00A7E990()
 	DAT_00b0dc30_00A7E990.~cRingListOwner_00A7E990();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

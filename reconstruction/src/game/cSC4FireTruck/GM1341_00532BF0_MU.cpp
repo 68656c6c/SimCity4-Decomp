@@ -113,4 +113,3 @@ float cSC4FireTruck_00532BF0::GetSpeed()
 	return speed;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

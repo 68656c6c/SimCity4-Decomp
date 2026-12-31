@@ -1,4 +1,4 @@
-bool FUN_0090cf63(void *);
+void RZSTLFree(void *block);
 struct G319R_00667FC0 { virtual void s0(); virtual void s1(); virtual void R(); };
 struct G319N_00667FC0 { int a, b; G319N_00667FC0 *next; G319N_00667FC0 *left; int e; G319R_00667FC0 *x; G319R_00667FC0 *y; };
 struct G319T_00667FC0 { void F(G319N_00667FC0 *n); };
@@ -7,8 +7,7 @@ void G319T_00667FC0::F(G319N_00667FC0 *n)
 {
     while (n)
     {
-        G319N_00667FC0 * a_23 = n->left;
-        F(a_23);
+        F(n->left);
         G319N_00667FC0 *nx = n->next;
         G319R_00667FC0 * c_15;
         c_15 = n->y;
@@ -21,7 +20,7 @@ void G319T_00667FC0::F(G319N_00667FC0 *n)
         {
             c_118->R();
         }
-        FUN_0090cf63(n);
+        RZSTLFree(n);
         n = nx;
     }
 }

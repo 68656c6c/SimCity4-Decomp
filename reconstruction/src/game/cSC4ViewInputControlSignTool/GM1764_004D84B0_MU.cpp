@@ -1,17 +1,17 @@
-//@@block 004D84B0
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Ref_004D84B0 {
     virtual char QI(unsigned, Ref_004D84B0**);
     virtual void AddRef();
     virtual void Release();
     virtual Ref_004D84B0* f3();
-    V4 V1 virtual void f9(cS3DVector3*);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void f9(cS3DVector3*);
 };
 struct AR_004D84B0 { Ref_004D84B0 *p; AR_004D84B0() : p(0) {} ~AR_004D84B0() { if (p) p->Release(); } Ref_004D84B0 **PP() { if (p) { Ref_004D84B0 *t = p; p = 0; t->Release(); } return &p; } };
 struct Filt_004D84B0 { void* v0; void* v1; int x; void FUN_005ea080(); };
@@ -23,7 +23,6 @@ extern View_004D84B0* DAT_00b43dd0_004D84B0;
 extern float DAT_00b21920_004D84B0;
 extern void* DAT_00a9293c_004D84B0;
 extern void* DAT_00a92924_004D84B0;
-void* __cdecl FUN_005e55e0_004D84B0(unsigned);
 struct Tool_004D84B0 {
     char pad_u1[0x2c];
     int state;
@@ -53,7 +52,7 @@ char Tool_004D84B0::OnMouseMove(int a1, int a2, int a3)
     if (state == 0)
     {
         View_004D84B0* v = DAT_00b43dd0_004D84B0;
-        Filt_004D84B0* f = (Filt_004D84B0*)FUN_005e55e0_004D84B0(0xc);
+        Filt_004D84B0* f = (Filt_004D84B0*)operator new(0xc);
         Ref_004D84B0* flt;
         if (f != 0)
         {

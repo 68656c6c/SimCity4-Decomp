@@ -1,8 +1,3 @@
-//@@block 00579C10
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 extern "C" void* FUN_009eeb70(void* d, const void* s, unsigned n);
 struct TT579 {};
 struct Vec579 {
@@ -27,10 +22,12 @@ struct Vec579 {
     }
   }
 };
-struct Ex579 { V1 V1 virtual void Release(); V4 virtual void* Props(); };
+struct Ex579 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void* Props(); };
 struct Key579 { unsigned t, g, i; };
 struct Rm579 {
-  V1
+  virtual void vfn_0x00();
   virtual void AddRef();
   virtual void Release();
   virtual char Find(Key579* k, unsigned iid, Ex579** out, int a, int b);

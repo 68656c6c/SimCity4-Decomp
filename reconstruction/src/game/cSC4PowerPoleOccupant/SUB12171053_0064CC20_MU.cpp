@@ -1,5 +1,4 @@
 // @place 0064CC20 ?StaticInit_0064CC20@@YADXZ
-//@@block 0064CC20
 #include <hash_map>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,11 +6,16 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Res_0064CC20 { V1 virtual void AddRef(); virtual void Release(); V4 virtual void* GetProps(); };
-struct Rm_0064CC20 { V1 virtual void AddRef(); V1 virtual char Find(unsigned*, unsigned, Res_0064CC20**, int, int); };
+struct Res_0064CC20 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void* GetProps(); };
+struct Rm_0064CC20 { virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual char Find(unsigned*, unsigned, Res_0064CC20**, int, int); };
 struct Disp_0064CC20 { V64 V4 V1 virtual void Reg(void*, int); };
-struct Svc_0064CC20 { V1 virtual void AddRef(); };
-struct Fw_0064CC20 { V4 V1 virtual void Get(unsigned, unsigned, Svc_0064CC20**); };
+struct Svc_0064CC20 { virtual void vfn_0x00(); virtual void AddRef(); };
+struct Fw_0064CC20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(unsigned, unsigned, Svc_0064CC20**); };
 struct SvcPtr_0064CC20 { Svc_0064CC20* p; char FUN_004495c0(); };
 typedef std::hash_map<unsigned long, unsigned long> Map_0064CC20;
 struct FVec_0064CC20 {
@@ -88,5 +92,3 @@ char StaticInit_0064CC20()
     sp.FUN_004495c0();
     return 1;
 }
-
-// submitted: ploppable-llama; model claude-opus-5-5

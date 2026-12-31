@@ -1,10 +1,8 @@
-//@@block 0054A2A0
 extern char v_a9b488[], v_a9b400[], v_a9b3e4[], v_a9b380[], v_a9b368[], v_a9b358_0054A2A0[];
 extern char v_a949b8[], v_a949a0[], v_a985b0[], v_a98598_0054A2A0[];
 extern int g_b228ec, g_b228f0_0054A2A0;
 struct R_0054A2A0 { virtual void vfn_0x0(); virtual void AddRef(); virtual void Rel(); };
 struct S3 { int a, b, c; S3() {} S3(const S3& o) : a(o.a), b(o.b), c(o.c) {} };
-void* __cdecl FUN_005e55e0_0054A2A0(unsigned n);
 struct X;
 void __fastcall FUN_005ea080_0054A2A0(void* p);
 struct Ped_54A2A0_0054A2A0 { void FUN_00545f20(int z, S3 s); };
@@ -33,7 +31,7 @@ X* X::Init(R_0054A2A0* r)
 	c2a4 = 0;
 	f2a8 = 0; f2ac = 0; f2b0 = 0;
 	f2b8 = g_b228f0_0054A2A0; f2bc = g_b228f0_0054A2A0; f2c0 = g_b228f0_0054A2A0;
-	O* o = (O*)FUN_005e55e0_0054A2A0(12);
+	O* o = (O*)operator new(12);
 	o = o ? CtorA_54A2A0_0054A2A0(o) : 0;
 	R_0054A2A0* old = r298;
 	if ((R_0054A2A0*)o != old) {
@@ -41,7 +39,7 @@ X* X::Init(R_0054A2A0* r)
 		r298 = (R_0054A2A0*)o;
 		if (old) old->Rel();
 	}
-	o = (O*)FUN_005e55e0_0054A2A0(12);
+	o = (O*)operator new(12);
 	o = o ? CtorB_54A2A0_0054A2A0(o) : 0;
 	old = r29c;
 	if ((R_0054A2A0*)o != old) {

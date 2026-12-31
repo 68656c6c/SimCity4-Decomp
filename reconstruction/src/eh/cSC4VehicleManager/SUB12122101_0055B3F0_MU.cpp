@@ -12,4 +12,3 @@ bool cSC4VehicleManager_0055B3F0::DoMessage(cIGZMessage2_0055B3F0* m)
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

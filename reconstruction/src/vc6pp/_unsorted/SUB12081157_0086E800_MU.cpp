@@ -11,4 +11,3 @@ void __cdecl F86E800_0086E800(A8E_0086E800 *a, B8E_0086E800 *b)
     F871290_0086E800(b->h, a->x28); a->x24 = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

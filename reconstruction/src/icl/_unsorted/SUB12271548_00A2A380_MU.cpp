@@ -118,4 +118,3 @@ int lib_A2A380_00A2A380_00A2A380(char *shape, unsigned char *dst, int dstRowByte
 	return 1;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -120,7 +120,7 @@ public:
 	virtual void SetGarbageCollectionActive(bool active);
 	virtual bool ForceGarbageCollection();
 	virtual void FlushCache();
-	char pad_0xad[0x34];
+	char unknown_0x04[0x34];
 };
 
 class cGZPersistResourceManager : public cIGZPersistResourceManager, public cRZSystemService

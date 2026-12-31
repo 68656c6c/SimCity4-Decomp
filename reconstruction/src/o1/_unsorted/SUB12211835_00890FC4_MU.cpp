@@ -100,4 +100,3 @@ bool cGZFileSystem::ValidateCDPath()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

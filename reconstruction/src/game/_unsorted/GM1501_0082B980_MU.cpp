@@ -1,5 +1,3 @@
-//@@block 0082B980
-void *__cdecl operator_new_5e55e0_0082B980(unsigned int);
 struct Key1501_0082B980 {
     int a;
     int b;
@@ -29,14 +27,14 @@ struct Obj2_1501_0082B980 : IUnk1501_0082B980 {
     virtual void v10_0082B980(); virtual void v11_0082B980(); virtual void v12_0082B980(); virtual void v13_0082B980(); virtual void v14_0082B980(); virtual void v15_0082B980(); virtual void v16_0082B980();
     virtual void SetRes(IRes1501_0082B980 *);
     char pad_0x4[200 - 4];
-    void *operator new(unsigned int n) { return operator_new_5e55e0_0082B980(n); }
+    void *operator new(unsigned int n) { return ::operator new(n); }
 };
 struct Obj1_1501_0082B980 : IUnk1501_0082B980 {
     Obj1_1501_0082B980();
     int p4, p8;
     ISink1501_0082B980 sink;
     char pad_0x10[0x4c - 0x10];
-    void *operator new(unsigned int n) { return operator_new_5e55e0_0082B980(n); }
+    void *operator new(unsigned int n) { return ::operator new(n); }
 };
 IFw1501_0082B980 *__cdecl FUN_00913c1a_0082B980();
 template <class T> struct ARC1501_0082B980 {

@@ -1,16 +1,12 @@
-//@@block 0075EA60
 #include <map>
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-struct K10Dec_0075EA60 { V1 V1 virtual void Release(); V1 V1 virtual void Set(int, int, float, int); };
+struct K10Dec_0075EA60 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void Set(int, int, float, int); };
 struct K10E_0075EA60 { K10Dec_0075EA60 *dec; unsigned int time; };
 typedef std::map<int, K10E_0075EA60> K10Map_0075EA60;
 extern unsigned int DAT_00b0d78c_0075EA60;
 extern int DAT_00b0d794_0075EA60;
 struct K10Tree_0075EA60 { void Erase(K10Map_0075EA60::iterator first, K10Map_0075EA60::iterator last); };
-struct K10T_0075EA60 { char pad_0xad[0x124]; K10Map_0075EA60 m; void f(unsigned int); };
+struct K10T_0075EA60 { char unknown_0x00[0x124]; K10Map_0075EA60 m; void f(unsigned int); };
 typedef _STL::_Rb_tree_node_base K10B_0075EA60;
 inline void K10Inc_0075EA60(K10B_0075EA60 *&n)
 {

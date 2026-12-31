@@ -29,7 +29,7 @@ struct G127_Sub_004F9C10 {
 };
 extern G127_G_004F9C10 *DAT_00b43d5c;
 struct G127_T_004F9C10 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     G127_Sub_004F9C10 *sub;
     char pad_0x10[0x2c - 0x10];
     unsigned flags;

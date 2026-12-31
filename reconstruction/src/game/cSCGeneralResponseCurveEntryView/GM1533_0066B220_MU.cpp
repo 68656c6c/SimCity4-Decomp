@@ -1,4 +1,3 @@
-//@@block 0066B220
 #include <vector>
 #include "SC4Point.h"
 #define VP_(a,b) a##b
@@ -6,11 +5,9 @@
 #define VS1 virtual void VP(vslot,__COUNTER__)();
 #define VS4 VS1 VS1 VS1 VS1
 #define VS16 VS4 VS4 VS4 VS4
-void *__cdecl FUN_005e55e0_0066B220(unsigned);
-void __cdecl FUN_005e5620_0066B220(void *);
 struct cIGZVariantR_0066B220 { VS16 VS16 VS16 VS16 VS16 VS16 VS4 VS4 VS4 VS1 VS1 virtual void SetValFloat32(const float *, unsigned); };
 struct cSCGeneralResponseCurveEntryView_0066B220 {
-    char pad_0xad[0x2c];
+    char unknown_0x00[0x2c];
     std::vector<SC4Point<float> > points;
     void GetValue(cIGZVariantR_0066B220 *v);
 };
@@ -18,14 +15,14 @@ struct cSCGeneralResponseCurveEntryView_0066B220 {
 void cSCGeneralResponseCurveEntryView_0066B220::GetValue(cIGZVariantR_0066B220 *v)
 {
     int n = points.size();
-    SC4Point<float> *buf = (SC4Point<float> *)FUN_005e55e0_0066B220(n * sizeof(SC4Point<float>));
+    SC4Point<float> *buf = (SC4Point<float> *)operator new(n * sizeof(SC4Point<float>));
     for (int i = 0; i < n; i++)
     {
         buf[i].x = points[i].x;
         buf[i].y = points[i].y;
     }
     v->SetValFloat32((const float *)buf, n * 2);
-    FUN_005e5620_0066B220(buf);
+    operator delete(buf);
 }
 #pragma code_seg()
 

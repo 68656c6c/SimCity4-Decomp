@@ -1,4 +1,3 @@
-//@@block 0056E340
 #define PV_0056E340(n) virtual void pv##n();
 struct Msg56_0056E340 {
     void* vtbl;
@@ -135,4 +134,3 @@ bool Ctl56_0056E340::HandleEnterState(Msg56_0056E340* msg)
     return result;
 }
 #pragma code_seg()
-// submitted: wave20-a; model claude-opus-5-5

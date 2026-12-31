@@ -61,4 +61,3 @@ bool cSC4Airplane_00503B50::VisitFirstOccupant(const cS3DVector3 *position, int 
 	return count > 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

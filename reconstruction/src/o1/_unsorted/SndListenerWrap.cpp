@@ -14,7 +14,6 @@ template <int N> struct Fill : Fill<N - 1> { virtual void f(SlotIdx<N>) = 0; };
 template <> struct Fill<0> {};
 
 #define IFACE(name, slot, ret, args) struct name : Fill<slot> { virtual ret m args = 0; }
-#define FLD(T, off) (*(T *)((char *)this + (off)))
 
 
 IFACE(SlotQI, 0, bool, (uint32_t, void **));
@@ -49,12 +48,13 @@ struct LV
 	bool M5E93(float a);
 	void M5EE1(int a);
 	bool M5F18(float a);
+	char unknown_0x00[0x1c]; void *field_0x1c;
 };
 #pragma code_seg(".text$00875C47")
 void LV::M5C47(int a, int b, int c)
 {
 	S3_iii *p = 0;
-	bool ok = ((SlotQI *)FLD(void *, 0x1C))->m(0x5B30E7B3, (void **)&p);
+	bool ok = ((SlotQI *)field_0x1c)->m(0x5B30E7B3, (void **)&p);
 	if (!ok)
 	{
 		if (p)
@@ -70,7 +70,7 @@ void LV::M5C47(int a, int b, int c)
 bool LV::M5C84(float a, float b, float c)
 {
 	S4_fff *p = 0;
-	if (!((SlotQI *)FLD(void *, 0x1C))->m(0x5B30E7B3, (void **)&p))
+	if (!((SlotQI *)field_0x1c)->m(0x5B30E7B3, (void **)&p))
 	{
 		if (p)
 			p->Release();
@@ -86,7 +86,7 @@ bool LV::M5C84(float a, float b, float c)
 void LV::M5CE2(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
 {
 	S5_12i *p = 0;
-	bool ok = ((SlotQI *)FLD(void *, 0x1C))->m(0x5B30E7B3, (void **)&p);
+	bool ok = ((SlotQI *)field_0x1c)->m(0x5B30E7B3, (void **)&p);
 	if (!ok)
 	{
 		if (p)
@@ -102,7 +102,7 @@ void LV::M5CE2(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, i
 bool LV::M5D3A(float a1, float a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12)
 {
 	S6_12f *p = 0;
-	if (!((SlotQI *)FLD(void *, 0x1C))->m(0x5B30E7B3, (void **)&p))
+	if (!((SlotQI *)field_0x1c)->m(0x5B30E7B3, (void **)&p))
 	{
 		if (p)
 			p->Release();
@@ -118,7 +118,7 @@ bool LV::M5D3A(float a1, float a2, float a3, float a4, float a5, float a6, float
 void LV::M5DD7(int a)
 {
 	S7_i *p = 0;
-	bool ok = ((SlotQI *)FLD(void *, 0x1C))->m(0x5B30E7B3, (void **)&p);
+	bool ok = ((SlotQI *)field_0x1c)->m(0x5B30E7B3, (void **)&p);
 	if (!ok)
 	{
 		if (p)
@@ -134,7 +134,7 @@ void LV::M5DD7(int a)
 bool LV::M5E0E(float a)
 {
 	S8_f *p = 0;
-	if (!((SlotQI *)FLD(void *, 0x1C))->m(0x5B30E7B3, (void **)&p))
+	if (!((SlotQI *)field_0x1c)->m(0x5B30E7B3, (void **)&p))
 	{
 		if (p)
 			p->Release();
@@ -150,7 +150,7 @@ bool LV::M5E0E(float a)
 void LV::M5E5C(int a)
 {
 	S9_i *p = 0;
-	bool ok = ((SlotQI *)FLD(void *, 0x1C))->m(0x5B30E7B3, (void **)&p);
+	bool ok = ((SlotQI *)field_0x1c)->m(0x5B30E7B3, (void **)&p);
 	if (!ok)
 	{
 		if (p)
@@ -166,7 +166,7 @@ void LV::M5E5C(int a)
 bool LV::M5E93(float a)
 {
 	S10_f *p = 0;
-	if (!((SlotQI *)FLD(void *, 0x1C))->m(0x5B30E7B3, (void **)&p))
+	if (!((SlotQI *)field_0x1c)->m(0x5B30E7B3, (void **)&p))
 	{
 		if (p)
 			p->Release();
@@ -182,7 +182,7 @@ bool LV::M5E93(float a)
 void LV::M5EE1(int a)
 {
 	S11_i *p = 0;
-	bool ok = ((SlotQI *)FLD(void *, 0x1C))->m(0x5B30E7B3, (void **)&p);
+	bool ok = ((SlotQI *)field_0x1c)->m(0x5B30E7B3, (void **)&p);
 	if (!ok)
 	{
 		if (p)
@@ -198,7 +198,7 @@ void LV::M5EE1(int a)
 bool LV::M5F18(float a)
 {
 	S12_f *p = 0;
-	if (!((SlotQI *)FLD(void *, 0x1C))->m(0x5B30E7B3, (void **)&p))
+	if (!((SlotQI *)field_0x1c)->m(0x5B30E7B3, (void **)&p))
 	{
 		if (p)
 			p->Release();

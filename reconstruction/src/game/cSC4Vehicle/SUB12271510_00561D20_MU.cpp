@@ -91,4 +91,3 @@ bool cSC4Vehicle_00561D20::GetPlayerDriveLotIntersection(const cS3DVector3* from
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

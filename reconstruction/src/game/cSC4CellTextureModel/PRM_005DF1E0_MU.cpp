@@ -1,10 +1,13 @@
-#define V1_005DF1E0(a) virtual void a();
-#define V4_005DF1E0(a) V1_005DF1E0(a##0) V1_005DF1E0(a##1) V1_005DF1E0(a##2) V1_005DF1E0(a##3)
 template <class T> struct W_prmw_005DF1E0 { T v; W_prmw_005DF1E0() {} W_prmw_005DF1E0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005DF1E0 &operator=(T x) { v = x; return *this; } };
-struct S { V4_005DF1E0(a) virtual void M10(unsigned char v); virtual void M14(unsigned char v); V1_005DF1E0(v6) virtual void M1c(int v); V1_005DF1E0(v8) virtual void M24(int v); V4_005DF1E0(b) V4_005DF1E0(c) virtual unsigned char M48(); };
-struct El_005DF1E0 { W_prmw_005DF1E0<int> a; unsigned char b4, b5, b6, b7, b8, b9, ba, bb, bc, bd; char pad_0xad[2]; };
+struct S { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void M10(unsigned char v); virtual void M14(unsigned char v); virtual void vfn_0x18(); virtual void M1c(int v);
+    virtual void vfn_0x20();
+    virtual void M24(int v);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual unsigned char M48(); };
+struct El_005DF1E0 { W_prmw_005DF1E0<int> a; unsigned char b4, b5, b6, b7, b8, b9, ba, bb, bc, bd; char unknown_0x0e[2]; };
 struct T {
-    char pad_0xad[0x30]; char s30[12]; char s3c[12]; unsigned char f48; char pad_0x49[3]; El_005DF1E0 *f4c; El_005DF1E0 *f50;
+    char unknown_0x00[0x30]; char s30[12]; char s3c[12]; unsigned char f48; char pad_0x49[3]; El_005DF1E0 *f4c; El_005DF1E0 *f50;
     char Q_005e8cd0_005DF1E0(S *s);
     bool Write(S *s);
 };
@@ -19,15 +22,11 @@ bool T::Write(S *s)
         {
             FUN_005da580_005DF1E0(s, s30);
             {
-                S * c_9 = s;
-                FUN_005da580_005DF1E0(c_9, s3c);
-                c_9->M10(f48);
+                FUN_005da580_005DF1E0(s, s3c);
+                s->M10(f48);
                 {
-                    c_9->M24(f50 - f4c);
-                    {
-                        El_005DF1E0 * c_920 = *(El_005DF1E0 * *)&f50;
-                        n = c_920 - f4c;
-                    }
+                    s->M24(f50 - f4c);
+                    n = (*(El_005DF1E0 * *)&f50) - f4c;
                     if (0 < n)
                     {
                         int off = 0;
@@ -37,11 +36,11 @@ bool T::Write(S *s)
                             {
                                 {
                                     El_005DF1E0 *e = (El_005DF1E0 *)((char *)f4c + off);
-                                    c_9->M24(e->a);
-                                    c_9->M14(e->b4);
+                                    s->M24(e->a);
+                                    s->M14(e->b4);
                                     {
                                         S * c_827;
-                                        c_827 = c_9;
+                                        c_827 = s;
                                         c_827->M14(e->b5);
                                         c_827->M14(e->b6);
                                         c_827->M14(e->b7);
@@ -65,5 +64,3 @@ bool T::Write(S *s)
     return !s->M48();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4CellTextureModel/PRM_005DF1E0_MU.cpp

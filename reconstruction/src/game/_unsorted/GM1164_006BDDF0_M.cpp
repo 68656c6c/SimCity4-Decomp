@@ -1,9 +1,8 @@
-//@@block 006BDDF0
-void* __cdecl FUN_0090cf54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct N6BD { char c; int a; N6BD* b; N6BD* d; int e[2]; };
 struct L6BD {
     N6BD* h; int n;
-    L6BD() { h = 0; h = (N6BD*)FUN_0090cf54(0x18); n = 0; h->c = 0; h->a = 0; h->b = h; h->d = h; }
+    L6BD() { h = 0; h = (N6BD*)RZSTLAlloc(0x18); n = 0; h->c = 0; h->a = 0; h->b = h; h->d = h; }
 };
 struct __declspec(novtable) I6BD0 { virtual void a0(); };
 struct I6BD1 { virtual void b1(); };

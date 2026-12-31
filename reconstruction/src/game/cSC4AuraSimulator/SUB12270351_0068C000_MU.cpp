@@ -42,4 +42,3 @@ void cSC4AuraSimulator_0068C000::ComputeTaxRateChangeEffect()
 }
 #pragma code_seg()
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

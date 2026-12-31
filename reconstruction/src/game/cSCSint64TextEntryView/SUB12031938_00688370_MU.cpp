@@ -1,4 +1,3 @@
-//@@block 00688370
 #include <list>
 #include <string>
 #define GZ_UNKNOWN_NOVTABLE
@@ -107,7 +106,8 @@ public:
 class cISC4ValueSink_00688370
 {
 public:
-	V4 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void Done(cISC4Value_00688370 *v);
 };
 class cSC4WinBase_00688370
@@ -168,4 +168,3 @@ void cSC4ValueDialog_00688370::GetValue(cISC4ValueSink_00688370 *sink)
 	sink->Done(value);
 }
 #pragma code_seg()
-// submitted: wave19-c; model claude-opus-5-5

@@ -416,4 +416,3 @@ bool cSC4WinLotConfigurationEditor_0047CC30::DoSelectTexturesUI(std::vector<unsi
 	return accepted;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -110,4 +110,3 @@ void cGZDrawContext_0082DB00::OutlineEllipses(const float* rects, int count)
     DrawNoTransform(7, verts.begin(), verts.size() / 2);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

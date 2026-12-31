@@ -207,4 +207,3 @@ bool cSC4CitySituationManager_0052C4E0::RebuildTargetCoverage()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

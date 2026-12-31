@@ -1,4 +1,3 @@
-//@@block 0065B6B0
 struct R65_0065B6B0 { int a, b, c, d; R65_0065B6B0 &operator=(const R65_0065B6B0 &o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; } };
 #define V8_0065B6B0(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7();
 struct C65_0065B6B0 {

@@ -1,4 +1,3 @@
-//@@block 008040E0
  typedef unsigned short wchar_t;
 #define true 1
 #define false 0
@@ -6,7 +5,7 @@ void *FUN_00801b00(unsigned n);
 struct Q { int *p; int v; };
 struct L84 {
   virtual void s0(); virtual void AddRef(); virtual void Release();
-  char pad_0xad[0x1c]; Q *f20;
+  char unknown_0x04[0x1c]; Q *f20;
   L84 *Ctor_00802950(int k);
   void SetModel(struct C84 *m);
 };
@@ -29,8 +28,7 @@ bool C84::Run(int a, int *out)
         l = 0;
     }
     l->AddRef();
-    void * a_13 = (char *)l + 4;
-    if (Do(a, a_13))
+    if (Do(a, (char *)l + 4))
     {
         l->SetModel(this);
         *out = (int)l + 0x20 + *(int *)((char *)l->f20 + 4);

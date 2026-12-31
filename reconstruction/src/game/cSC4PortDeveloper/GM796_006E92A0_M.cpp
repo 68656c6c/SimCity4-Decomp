@@ -1,21 +1,42 @@
-//@@block 006E92A0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct O {
-    V1 virtual void add(); virtual void rel(); V4 V1 V1 V1 virtual void set(int); V1 V1 V1 virtual void rect(int *);
-    V4 V4 virtual int type(); V4 V4 virtual void last();
+    virtual void vfn_0x00(); virtual void add(); virtual void rel();
+        virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+        virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+        virtual void set(int);
+        virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+        virtual void rect(int *);
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual int type();
+        virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+        virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+        virtual void last();
 };
 struct G {
-    V1 virtual void lock(); virtual void unlock(); V4 virtual char put(O *, int, int, int);
-    V4 virtual void add(O *); virtual void rem(O *);
+    virtual void vfn_0x00(); virtual void lock(); virtual void unlock();
+        virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+        virtual char put(O *, int, int, int);
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void add(O *); virtual void rem(O *);
 };
-struct L { V1 virtual void lock(); virtual void unlock(); V1 V1 V1 virtual O *get(int, int, int); };
-struct K { V4 V4 virtual int conv(int); };
+struct L { virtual void vfn_0x00(); virtual void lock(); virtual void unlock(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual O *get(int, int, int); };
+struct K {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual int conv(int); };
 struct W { V16 V16 V4 virtual G *group(); };
-struct C { V16 V4 V1 V1 V1 virtual char make(int, int, int, int, int, O **); };
+struct C {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual char make(int, int, int, int, int, O **); };
 struct Rec { char pad_u1[0xc]; char dirty; char q; short x; short z; char r[6]; char busy; char s[7]; O *o; };
 extern L *DAT_00b43d08;
 extern K *DAT_00b43d18;

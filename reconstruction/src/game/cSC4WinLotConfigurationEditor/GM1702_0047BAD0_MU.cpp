@@ -1,9 +1,9 @@
 struct Msg47BAD0_0047BAD0 { unsigned a, b, c; };
-template<int N> struct Idx47_0047BAD0 {};
-template<int N> struct Fill47_0047BAD0 : Fill47_0047BAD0<N-1> { virtual void f(Idx47_0047BAD0<N>) = 0; };
-template<> struct Fill47_0047BAD0<0> { };
-struct Obj47BAD0_0047BAD0 : Fill47_0047BAD0<3> { virtual unsigned v0c() = 0; };
-struct Svc47BAD0_0047BAD0 : Fill47_0047BAD0<8> { virtual Obj47BAD0_0047BAD0 *v20(unsigned) = 0; };
+struct Obj47BAD0_0047BAD0 { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual unsigned v0c() = 0; };
+struct Svc47BAD0_0047BAD0 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual Obj47BAD0_0047BAD0 *v20(unsigned) = 0; };
 extern Svc47BAD0_0047BAD0 *g_b43d18_0047BAD0; // 0xb43d18
 char __cdecl F47b1f0_0047BAD0(Msg47BAD0_0047BAD0 *, unsigned); // 0x47b1f0
 #pragma code_seg(".text$0047BAD0")

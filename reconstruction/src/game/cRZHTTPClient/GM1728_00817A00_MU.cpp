@@ -7,7 +7,7 @@ struct G81L_00817A00_00817A00 {
 	virtual void Write(const char *s, int n);
 };
 struct G81_00817A00_00817A00 {
-	char pad_0xad[0x68]; bool on; char pad_0xad2[0x2b]; G81L_00817A00_00817A00 *log;
+	char unknown_0x00[0x68]; bool on; char unknown_0x69[0x2b]; G81L_00817A00_00817A00 *log;
 	void ReadLog(const char *s, int n);
 };
 #pragma code_seg(".text$00817A00")

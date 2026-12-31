@@ -1,5 +1,4 @@
 #include "gzcom.h"
-//@@block 007560F0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -12,7 +11,10 @@ struct WaterRipple : cIGZUnknown { char FUN_0075fbb0(); };
 struct SelArea : cIGZUnknown { char FUN_007505c0(); };
 struct Tail88 { void FUN_008090e0(); };
 struct IView { V16 V16 V1 virtual void Remove(void*); };
-struct IMsgSrv { V4 V1 V1 virtual void Unsub(void*, unsigned); };
+struct IMsgSrv {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Unsub(void*, unsigned); };
 struct Flags { char b0; char b1; };
 extern IView* DAT_00b43dd0;
 extern IMsgSrv* DAT_00b43ccc;

@@ -1,4 +1,3 @@
-//@@block 0065A980
 struct G230J_O {
   virtual void G230J_O_0();
   virtual void AddRef();

@@ -9,19 +9,15 @@
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 struct F6Msg_004ABD40 {
-    V4 virtual unsigned long f4();
-    V4 virtual void f9();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned long f4();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void f9();
     virtual void *f10();
-    V1 V1 V1 virtual void f14();
-    V4 virtual int f19();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void f14();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual int f19();
 };
-struct F6Ref_004ABD40 { V1 virtual void AddRef(); virtual void Release(); };
+struct F6Ref_004ABD40 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 template <class T> class AutoRef_004ABD40_004ABD40
 {
 public:
@@ -36,10 +32,16 @@ extern cISC4City *DAT_00b43cec_004ABD40;
 extern cISC4App *DAT_00b43c94_004ABD40;
 struct F6Sub_004ABD40 { void FUN_004a8570(); };
 struct F6City0_004ABD40 {
-    V16 V4 V4 virtual void f24(cISC4City *);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void f24(cISC4City *);
 };
 struct F6Target_004ABD40 {
-    V1 V1 V1 virtual char DoMessage(F6Msg_004ABD40 *message);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char DoMessage(F6Msg_004ABD40 *message);
 };
 struct F6City_004ABD40 : F6City0_004ABD40, F6Target_004ABD40 {
     char p8[0x8c];
@@ -113,4 +115,3 @@ char F6City_004ABD40::DoMessage(F6Msg_004ABD40 *message)
     }
     return 1;
 }
-// submitted: noratheexplora; model Claude Opus 5.6

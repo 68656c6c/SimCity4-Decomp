@@ -1,4 +1,3 @@
-//@@block 00582F00
 struct V2_10_00582F00 {
     float x, y;
     V2_10_00582F00() {}
@@ -44,6 +43,3 @@ char C10_00582F00::SetFloatParams(int msg, float* d, int)
     return 0;
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora

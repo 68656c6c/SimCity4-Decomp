@@ -98,4 +98,3 @@ bool cSC4Automaton_00508D70::DoCollideTick(float dt)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

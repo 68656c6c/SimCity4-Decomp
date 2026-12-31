@@ -1,4 +1,3 @@
-//@@block 005D79D0
 #include "cS3DVector2.h"
 
 void __cdecl ClipPolygonToEdge2D(const cS3DVector2*, const cS3DVector2*, const cS3DVector2*, int, cS3DVector2*, int, int*);

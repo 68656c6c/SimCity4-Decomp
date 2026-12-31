@@ -1,4 +1,3 @@
-//@@block 005657A0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define VS1 virtual void VP(vslot,__COUNTER__)();
@@ -11,7 +10,7 @@ struct Rect4_005657A0 { int x0, y0, x1, y1; };
 struct Grid_005657A0 { VS4 VS4 VS4 VS1 virtual Node_005657A0* GetAt(int, int); VS1 VS1 VS1 virtual Rect4_005657A0* GetRect(); VS16 VS4 VS1 VS1 VS1 virtual int Query(int, unsigned char, SStr_005657A0*, int*); };
 struct Mgr2_005657A0 { VS16 VS16 VS4 VS4 virtual Grid_005657A0* GetGrid(); };
 extern Mgr2_005657A0* DAT_00b43cec_005657A0;
-void __cdecl FUN_0090cf63_005657A0(void*);
+void RZSTLFree(void *block);
 struct TJV_005657A0 { char pad_u2[0x18]; float m18; unsigned char FUN_00564be0_005657A0(void*, int, int, int, int, SStr_005657A0*, int); bool Update(void*); };
 #pragma code_seg(".text$005657A0")
 bool TJV_005657A0::Update(void* ctx)
@@ -53,7 +52,7 @@ bool TJV_005657A0::Update(void* ctx)
                         n = n->next;
                         if (s.b)
                         {
-                            FUN_0090cf63_005657A0(s.b);
+                            RZSTLFree(s.b);
                         }
                     }
                 }

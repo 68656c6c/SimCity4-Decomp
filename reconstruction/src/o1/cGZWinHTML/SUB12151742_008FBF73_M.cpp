@@ -58,4 +58,3 @@ bool cGZWinHTML::SetDocument(const std::string &text, const cRZString &baseURL)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

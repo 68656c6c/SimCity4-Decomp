@@ -38,4 +38,3 @@ int Bit1_SelectionGrow_00604570(unsigned int *bits, unsigned int *mask, int size
 	return step;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -12,4 +12,3 @@ int __cdecl SNDPKTPLAYI_voicetopackethandle_00873520(int voice)
     return -1;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

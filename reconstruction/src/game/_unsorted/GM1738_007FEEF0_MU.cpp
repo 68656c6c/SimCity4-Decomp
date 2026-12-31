@@ -4,7 +4,6 @@ struct Page7F_007FEEF0 { int a, b; void* freeList; int count; };
 struct Obj7F_007FEEF0 { virtual void v0_007FEEF0(); virtual void v1_007FEEF0(); virtual void Destroy(); };
 struct Node7F_007FEEF0 { Obj7F_007FEEF0* o; int x; };
 struct Tex7F_007FEEF0 { void Release(); };
-extern "C" void __cdecl FUN_005e5620_007FEEF0(void* p);
 struct VB7F_007FEEF0 { virtual void vb0_007FEEF0(); };
 struct A7F_007FEEF0 : virtual VB7F_007FEEF0 { virtual void a0_007FEEF0(); };
 struct B87F_007FEEF0 { virtual void b0_007FEEF0(); ~B87F_007FEEF0(); char pad_0xc[0x94 - 0xc]; };
@@ -43,7 +42,7 @@ D7F_007FEEF0::~D7F_007FEEF0()
         }
         ++pp;
     } while (--n);
-    FUN_005e5620_007FEEF0(p94);
+    operator delete(p94);
     if (tex) {
         tex->Release();
         tex = 0;

@@ -1,4 +1,3 @@
-//@@block 0079FE60
 #include <vector>
 struct gm1250_H_I0 { virtual void a0(); };
 struct gm1250_H_I1 { virtual void a1(); };

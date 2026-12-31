@@ -124,4 +124,3 @@ void cOccupant_006542F0::CreateModel()
 	}
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

@@ -53,4 +53,3 @@ int __stdcall gimex_png_A0E4F0_00A0E4F0(GINSTANCE_00A0E4F0 **out, void *stream, 
 	return ret;
 }
 #pragma code_seg()
-// submitted: n1-a; model opus

@@ -96,4 +96,3 @@ void cSC4NetworkTool_00639170::CheckForReservedTiles(int &stepIndex, int network
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

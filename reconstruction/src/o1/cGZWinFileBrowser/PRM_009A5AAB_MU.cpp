@@ -28,24 +28,8 @@
 #include "cIGZCOM.h"
 #include "cIGZFont.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #include <string>
 #include <algorithm>
@@ -58,14 +42,6 @@ public:
 // interface side is named after the Mac symbols where the code agrees with
 // them (inferred), else numbered by vtable slot.
 
-// (a cRZString seen from outside: vptr, then the std::string's start/finish)
-struct cRZStringView_009A5AAB
-{
-	void *vptr;
-	const char *start;
-	const char *finish;
-};
-
 // (the interface's selection record, filled by slot 90)
 struct cGZFileBrowserSelection_009A5AAB
 {
@@ -76,29 +52,12 @@ struct cGZFileBrowserSelection_009A5AAB
 	cIGZString *e;
 };
 
-// (a vector of 12-byte entries, seen by its start and finish)
-struct cFilterSetVector_009A5AAB
-{
-	uint32_t start, finish, end;
-	int32_t Count() const { return ((int32_t)(finish - start)) / 12; }
-};
-
 // (one column of the file list: 12 bytes)
 struct cFileListColumn_009A5AAB
 {
 	uint8_t visible;
 	int32_t order;
 	int32_t width;
-};
-
-// (the text settings of one field: 0x24 bytes; constructor 0x009A5BF2)
-struct cFileBrowserField_009A5AAB
-{
-	cIGZFont *font;
-	uint32_t colors[6];
-	uint8_t flag;
-	uint8_t alignment;
-	uint8_t pad[6];
 };
 
 class __declspec(novtable) cIGZWinFileBrowser_009A5AAB : public cIGZUnknown
@@ -446,59 +405,6 @@ protected:
 	uint8_t pad31D[3];
 	cBrowserEntryB_009A5AAB selected;               // +0x320
 };
-
-// (the window manager's slot 9: posts a message by type; used by EndDialog_009A5AAB)
-class cIGZWinMgrPost_009A5AAB : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void PostTyped_009A5AAB(uint32_t type, cIGZWin *win, uint32_t data) = 0;   // slot 9
-};
-
-// (controls: AsIGZWin sits at slot 3 for most, at slot 5 for the list controls)
-class cIGZCtlA_009A5AAB : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
-};
-class cIGZCtlB_009A5AAB : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 5
-};
-class cIGZCtlBtn_009A5AAB : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual bool SetBuffer_009A5AAB(cIGZBuffer *image) = 0;   // slot 17
-};
-class cIGZStringN_009A5AAB : public cIGZUnknown
-{
-public:
-	virtual void FromCharN_009A5AAB(const char *text, uint32_t length) = 0;   // slot 3
-};
-
-template <int N> struct Idx_009A5AAB {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009A5AAB<N>) = 0; };
-template <> struct Fill<0> {};
-struct cIGZProbe46_009A5AAB : Fill<0xb8 / 4> { virtual void m46_009A5AAB() = 0; };
-struct cIGZProbe30_009A5AAB : Fill<0x78 / 4> { virtual uint32_t m30_009A5AAB() = 0; };
-struct cIGZProbe5Win_009A5AAB : Fill<0x14 / 4> { virtual cIGZUnknown *m5_009A5AAB() = 0; };
-struct cIGZProbeA8_009A5AAB : Fill<0xa8 / 4> { virtual void ma8_009A5AAB(uint32_t *a, uint32_t *b) = 0; };
-struct cIGZProbe27_009A5AAB : Fill<0x6c / 4> { virtual void m27_009A5AAB(cIGZString *s, uint32_t i) = 0; };
-cIGZCOM *GZCOM();   // 0x0090DDF1
-struct cIGZNameLookup_009A5AAB : Fill<0x1c / 4> { virtual void *Find(uint32_t id) = 0; };   // slot 7
-struct cIGZSurfBlit_009A5AAB : Fill<0x74 / 4> { virtual void BlitFrom_009A5AAB(void *src, cRZRect *srcRect, cRZRect *dstRect, uint32_t z) = 0; };   // slot 29
-cIGZNameLookup_009A5AAB *GetNameTable_009A5AAB();   // 0x00913C72
-
-struct cIGZSurfFill_009A5AAB : Fill<0x48 / 4> { virtual void FillRect2_009A5AAB(uint32_t color, cRZRect *rect) = 0; };   // slot 18
-struct cIGZSurfLine_009A5AAB : Fill<0x70 / 4> { virtual void Line2_009A5AAB(int32_t x1, int32_t y1, int32_t x2, int32_t y2, uint32_t color, uint32_t z) = 0; };   // slot 28
 
 #pragma code_seg(".text$009A5AAB")
 bool cGZWinFileBrowser_009A5AAB::Slot21(cIGZString *name, cIGZUnknown *object, uint32_t value, uint32_t filterIndex)

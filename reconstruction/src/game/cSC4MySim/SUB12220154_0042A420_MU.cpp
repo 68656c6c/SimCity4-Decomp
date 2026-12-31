@@ -1,4 +1,3 @@
-//@@block 0042A420
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -8,22 +7,31 @@
 #pragma intrinsic(sqrt)
 struct Nd42A_0042A420 { Nd42A_0042A420 *next, *prev; struct Oc42A_0042A420 *val; };
 struct Ls42A_0042A420 { Nd42A_0042A420 *head; void Clear(); void Dtor(); };
-struct Al42A_0042A420 { V1 V1 V1 virtual Nd42A_0042A420 *Alloc(unsigned n); };
-struct Sv42A_0042A420 { V4 V1 virtual void Get(unsigned a, unsigned b, Al42A_0042A420 **o); };
+struct Al42A_0042A420 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Nd42A_0042A420 *Alloc(unsigned n); };
+struct Sv42A_0042A420 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(unsigned a, unsigned b, Al42A_0042A420 **o); };
 struct Hd42A_0042A420 { Al42A_0042A420 *p; void Reset(); };
 struct Ky42A_0042A420 { int a, b, c; Ky42A_0042A420() : a(0), b(0), c(0) {} };
-struct Rf42A_0042A420 { V1 V1 virtual void Release(); V1 virtual unsigned GetID(); };   // slot 4
+struct Rf42A_0042A420 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual unsigned GetID(); };   // slot 4
 struct Oc42A_0042A420 {
     virtual bool QI(unsigned id, Rf42A_0042A420 **o);
-    V1
+    virtual void vfn_0x04();
     virtual void Release();
-    V4 V1
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
     virtual void GetPos(float *o);
 };
-struct Gg42A_0042A420 { V4 V4 V4 V1 V1 virtual void GetValues(unsigned id, Ky42A_0042A420 *out); };   // slot 14
+struct Gg42A_0042A420 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void GetValues(unsigned id, Ky42A_0042A420 *out); };   // slot 14
 extern "C" int DAT_00a84b44_0042A420;
 extern "C" int DAT_00a84b2c_0042A420;
-struct Fl42A_0042A420 { V1 virtual void AddRef(); virtual void Release(); void Ctor(); };
+struct Fl42A_0042A420 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); void Ctor(); };
 __forceinline Fl42A_0042A420 *NewFilter42A_0042A420()
 {
     Fl42A_0042A420 *mf = (Fl42A_0042A420 *)operator new(0x10);
@@ -136,4 +144,3 @@ void Ow42A_0042A420::Rebuild()
     lst.Dtor();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

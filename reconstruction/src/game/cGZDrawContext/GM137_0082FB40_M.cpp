@@ -2,7 +2,7 @@ struct G137D_0082FB40 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual 
 	virtual int Query(int k, unsigned a, unsigned b);
 };
 struct G137C_0082FB40 {
-	char pad_0xad[0x28];
+	char unknown_0x00[0x28];
 	G137D_0082FB40* dev;
 	void A_0082E5C0(unsigned a, unsigned b);
 	void B_0082F5D0(unsigned a, unsigned b);

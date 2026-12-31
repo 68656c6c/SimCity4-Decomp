@@ -19,8 +19,8 @@ class cISC4PropManager : public cIGZUnknown
 public:
 	virtual bool Init() = 0;   // slot 3
 	virtual bool Shutdown() = 0;
-	virtual void GetAllPropTypes(std::vector<uint32_t> &param_1) = 0;
-	virtual void GetAllPropFamilyTypes(std::vector<uint32_t> &param_1) = 0;
+	virtual void GetAllPropTypes(std::vector<uint32_t> &types) = 0;
+	virtual void GetAllPropFamilyTypes(std::vector<uint32_t> &types) = 0;
 	virtual bool GetPropKeyFromType(uint32_t propID, cGZPersistResourceKey &key) = 0;
 	virtual bool IsPropTypeValid(uint32_t propID) = 0;
 	virtual uint32_t GetPropTypesByFamily(std::vector<uint32_t> &vector, uint32_t propFamily) = 0;
@@ -29,7 +29,7 @@ public:
 	virtual cIGZString *GetPropName(uint32_t propID) const = 0;
 	virtual cISC4PropOccupant::PropProfile &GetPropProfile(uint32_t propID) const = 0;
 	virtual cISC4PropOccupant::PropProfile *GetPropProfilePtr(uint32_t propID) const = 0;
-	virtual bool CreateProp(uint32_t param_1, cISC4PropOccupant *&prop) = 0;
+	virtual bool CreateProp(uint32_t propType, cISC4PropOccupant *&prop) = 0;
 	virtual bool CreateGenericProp(const cGZPersistResourceKey &key, cISC4PropOccupant *&prop) = 0;
 	virtual bool GetCityProps(std::list<cISC4Occupant *> &list, const SC4Rect<int32_t> &rect) = 0;   // slot 18
 	virtual bool GetCityProps(std::list<cISC4Occupant *> &list, const SC4Rect<float> &rect) = 0;   // slot 17

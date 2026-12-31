@@ -1,4 +1,3 @@
-//@@block 00581CA0
 extern int G_B22C00;
 struct gm1290_Ref { virtual void a(); virtual void b(); virtual void c(); virtual void d(); virtual void AddRef(); };
 struct gm1290_I0_581 { virtual void i0() = 0; };

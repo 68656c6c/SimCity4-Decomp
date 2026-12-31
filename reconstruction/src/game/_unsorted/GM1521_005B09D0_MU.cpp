@@ -1,4 +1,3 @@
-//@@block 005B09D0
 #include "cS3DVector3.h"
 
 struct St5B_005B09D0 {

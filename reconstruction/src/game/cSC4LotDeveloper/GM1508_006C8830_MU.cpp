@@ -1,4 +1,3 @@
-//@@block 006C8830
 // rewrite of cSC4LotDeveloper::DoOccupantRemoved (006C8830)
 #include <deque>
 #include <algorithm>

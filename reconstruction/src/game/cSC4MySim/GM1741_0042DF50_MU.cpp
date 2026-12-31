@@ -1,4 +1,3 @@
-//@@block 0042DF50
 // cSC4MySim::DeleteFromGame
 // cSC4MySim (Mac name; clsid 0x4A1DBBBF) methods, first batch.  Layout (from the
 // constructor at 0x00429890): cSC4Advisor base (size 0xB8: vtables at +0, +8 cISC4Advisor,
@@ -86,7 +85,7 @@ struct SB_0042DF50
 	virtual void v44_0042DF50() = 0;
 };
 
-struct Rec3c_0042DF50 { char pad_0xad[0x3c]; int m3c; void Fn434670(); };
+struct Rec3c_0042DF50 { char unknown_0x00[0x3c]; int m3c; void Fn434670(); };
 
 // command tools created by the MySim (ChangeHouse, ChangeJob_0042DF50, Dispatch)
 struct M;

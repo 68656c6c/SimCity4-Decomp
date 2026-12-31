@@ -13,4 +13,3 @@ typedef std::pair<const K_004DD140, int> V_004DD140;
 typedef std::_Rb_tree<K_004DD140, V_004DD140, std::_Select1st<V_004DD140>, std::less<K_004DD140>, std::allocator<V_004DD140> > T_004DD140;
 template T_004DD140::iterator T_004DD140::insert_unique(T_004DD140::iterator, const V_004DD140&);
 #pragma code_seg()
-// submitted: x6-a; model claude-opus-5-5

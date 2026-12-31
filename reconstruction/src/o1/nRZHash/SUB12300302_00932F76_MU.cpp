@@ -4,6 +4,7 @@
 // cRZHashStringCRCInitializer.cpp; names and structure from there, the two loops as in the binary.
 // The tables are built on first use.
 #include <ctype.h>
+#include "cRZHashStringCRCInitializer.h"
 
 typedef unsigned int uint32_t;
 
@@ -13,12 +14,6 @@ namespace nRZHash
 	extern uint32_t gCRC24Table[256];    // 0x00B62F00
 	extern uint32_t gCRC32Table[256];    // 0x00B62B00
 }
-
-class cRZHashStringCRCInitializer
-{
-public:
-	cRZHashStringCRCInitializer();
-};
 
 // 0x00932F06, supplied by the Scion object in the build. Its body must be visible here: only then does the
 // temporary share the stack slot of a parameter.

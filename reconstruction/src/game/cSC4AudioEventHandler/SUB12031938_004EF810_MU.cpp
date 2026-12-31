@@ -1,34 +1,50 @@
-//@@block 004EF810
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int uint;
-struct Win { V4 V4 V1 virtual int f9(); };
+struct Win {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual int f9(); };
 struct WinRef_004EF810 { Win* p; void** FUN_004f20a0(); };
 struct Msg_004EF810 {
-    virtual char qi(uint, void**); virtual void add(); virtual void rel(); V1
-    virtual uint type(); virtual void setType(uint); V1 V1
-    virtual char f8(); virtual int f9(); virtual Msg_004EF810* f10(); virtual void f11(int); V1
-    virtual char f13(); virtual int f14(); virtual int f15(); V1 V1
+    virtual char qi(uint, void**); virtual void add(); virtual void rel(); virtual void vfn_0x0c();
+    virtual uint type(); virtual void setType(uint); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual char f8(); virtual int f9(); virtual Msg_004EF810* f10(); virtual void f11(int); virtual void vfn_0x30();
+    virtual char f13(); virtual int f14(); virtual int f15(); virtual void vfn_0x40(); virtual void vfn_0x44();
     virtual char f18(); virtual int f19();
 };
 struct MsgStd_004EF810 { Msg_004EF810* FUN_009134d6(); };
 void* FUN_009133da_004EF810(uint);
-struct Snd_004EF810 { V4 V4 V4 virtual void f12(int); V1 virtual void f14(int); };
+struct Snd_004EF810 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void f12(int); virtual void vfn_0x34(); virtual void f14(int); };
 struct Audio_004EF810 {
-    V4 V1 V1 V1 virtual void f7(Msg_004EF810*); virtual void f8(int); V1 V1 virtual Snd_004EF810* f11(int);
-    V4 virtual void f16(int); V4 V1 V1 virtual void f23(bool); virtual char f24();
-    V4 V1 virtual void f30(char); virtual void f31();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void f7(Msg_004EF810*); virtual void f8(int); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual Snd_004EF810* f11(int);
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void f16(int);
+        virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+        virtual void vfn_0x54(); virtual void vfn_0x58();
+        virtual void f23(bool); virtual char f24();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74();
+    virtual void f30(char); virtual void f31();
 };
-struct MsgSrv_004EF810 { V4 virtual void f4(Msg_004EF810*, int); };
+struct MsgSrv_004EF810 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void f4(Msg_004EF810*, int); };
 extern MsgSrv_004EF810* DAT_00b43ccc_004EF810;
 struct Res_004EF810 { char _0[0x10]; int m10; };
 struct App_004EF810 { V16 V16 V4 V1 V1 virtual Res_004EF810* f38(); };
 extern App_004EF810* DAT_00b43c94_004EF810;
-struct Sub_004EF810 { V4 V1 V1 V1 virtual void f7(uint, int, int, int, int); };
+struct Sub_004EF810 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void f7(uint, int, int, int, int); };
 Sub_004EF810* FUN_00913c9e_004EF810();
 extern int DAT_00b0984c_004EF810;
 extern int DAT_00b09850_004EF810;
@@ -178,7 +194,3 @@ char H::DoMessage(Msg_004EF810* msg)
     }
     return 1;
 }
-
-
-
-// submitted: wave19-b; model claude-opus-5-5

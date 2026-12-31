@@ -23,13 +23,13 @@ public:
 	uint32_t Pass15(uint32_t a, uint32_t b);   // 0x009795CC
 	uint32_t Pass17(uint32_t a, uint32_t b);   // 0x009795FE
 private:
-	char pad_0xad00[0x44];
+	char unknown_0x00[0x44];
 	unsigned char flag44;      // +0x44
-	char pad_0xad45[3];
+	char unknown_0x45[3];
 	h13RdIfaceA_009795CC obj48;         // +0x48
-	char pad_0xad4c[0x7C];
-	char pad_0xadc8[4];
-	char pad_0xadcc[0x7C];
+	char unknown_0x4c[0x7C];
+	char unknown_0xc8[4];
+	char unknown_0xcc[0x7C];
 	uint32_t state148;         // +0x148
 };
 

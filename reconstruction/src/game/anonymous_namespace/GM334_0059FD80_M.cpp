@@ -1,11 +1,11 @@
-void *__cdecl FUN_0090cf54(unsigned n);
-struct G334Src_0059FD80 { char pad_0xad[0xc]; unsigned f0c; };
-struct G334E_0059FD80 { char pad_0xad[0xc]; unsigned f0c; void Ctor_00408a20(G334Src_0059FD80 *s); };
-struct G334N_0059FD80 { char pad_0xad[0x10]; G334E_0059FD80 e; };
+void *RZSTLAlloc(unsigned size);
+struct G334Src_0059FD80 { char unknown_0x00[0xc]; unsigned f0c; };
+struct G334E_0059FD80 { char unknown_0x00[0xc]; unsigned f0c; void Ctor_00408a20(G334Src_0059FD80 *s); };
+struct G334N_0059FD80 { char unknown_0x00[0x10]; G334E_0059FD80 e; };
 #pragma code_seg(".text$0059FD80")
 G334N_0059FD80 * __stdcall FUN_0059FD80(G334Src_0059FD80 *p)
 {
-    G334N_0059FD80 *n = (G334N_0059FD80 *)FUN_0090cf54(0x20);
+    G334N_0059FD80 *n = (G334N_0059FD80 *)RZSTLAlloc(0x20);
     G334E_0059FD80 *e = &n->e;
     if (e) {
         e->Ctor_00408a20(p);

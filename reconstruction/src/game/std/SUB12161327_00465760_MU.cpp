@@ -1,4 +1,3 @@
-//@@block 00465760
 // vector<unsigned short>::_M_fill_insert(pos, n, x) (STLport shape)
 // codegen-only: empty tag struct {} -> one char member, because the original zeroes the
 // value-initialised tag byte (xor cl,cl / mov [tag],cl) and an empty struct is never stored
@@ -51,4 +50,3 @@ void cV00465760_00465760_00465760::FillInsert(unsigned short *pos, unsigned n, c
 	}
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

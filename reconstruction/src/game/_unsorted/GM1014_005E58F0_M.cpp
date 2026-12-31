@@ -1,4 +1,3 @@
-//@@block 005E58F0
 struct G14h_Base { void* vt; void* a; void* b; void Free(void*); };
 #define G14H_M(n, v) extern void* v; struct G14h_M##n : G14h_Base { __forceinline ~G14h_M##n() { vt = &v; Free(a); Free(b); } };
 G14H_M(0, g14h_vt0)

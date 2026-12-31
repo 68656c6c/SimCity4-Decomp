@@ -7,44 +7,87 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-struct IRef_006FEAD0 { V1 virtual void AddRef(); };
+struct IRef_006FEAD0 { virtual void vfn_0x00(); virtual void AddRef(); };
 
 // cISC4SimGrid_006FEAD0: +0xc Init, +0x18 SetInstanceID, +0x24 SetTractSize(size), +0x28 size, +0x30/+0x34 extents
 struct cISC4SimGrid_006FEAD0
 {
-	V1 virtual void AddRef(); V1
+	virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08();
 	virtual void Init();
-	V1 V1
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void SetInstanceID(unsigned long id);
-	V1 V1
+	virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual void SetTractSize(int size);
 	virtual int GetTractSize();
-	V1
+	virtual void vfn_0x2c();
 	virtual int GetTractCountX();
 	virtual int GetTractCountZ();
 };
 
-struct IGridSource_006FEAD0 { V4 V4 V4 V1 V1 V1 virtual cISC4SimGrid_006FEAD0 *GetGrid(); };   // +0x3c
-struct IObjRegistry_006FEAD0 { V16 V16 virtual IRef_006FEAD0 *Get(unsigned long id); };       // +0x80
-struct IDemandSim_006FEAD0 { V4 V1 V1 virtual IRef_006FEAD0 *Get(unsigned long id, unsigned long arg); };   // +0x18
-struct IMsgServer_006FEAD0 { V1 virtual void AddRef(); V1 V1 V1 virtual bool AddNotification(void *target, unsigned long id); };
-struct ISimulator_006FEAD0 { V16 V1 V1 V1 virtual bool AddAgent(void *target, int interval, cRZString *name, int flags); };   // +0x4c
-struct IStatistics_006FEAD0 { V4 V4 V4 V1 virtual bool Register(unsigned long id, int kind); };   // +0x34
-struct IBudgetLine_006FEAD0 { V16 V1 V1 virtual void Set(int a, int b); };   // +0x48
+struct IGridSource_006FEAD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual cISC4SimGrid_006FEAD0 *GetGrid(); };   // +0x3c
+struct IObjRegistry_006FEAD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual IRef_006FEAD0 *Get(unsigned long id); };       // +0x80
+struct IDemandSim_006FEAD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual IRef_006FEAD0 *Get(unsigned long id, unsigned long arg); };   // +0x18
+struct IMsgServer_006FEAD0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual bool AddNotification(void *target, unsigned long id); };
+struct ISimulator_006FEAD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual bool AddAgent(void *target, int interval, cRZString *name, int flags); };   // +0x4c
+struct IStatistics_006FEAD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual bool Register(unsigned long id, int kind); };   // +0x34
+struct IBudgetLine_006FEAD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void Set(int a, int b); };   // +0x48
 struct IDepartment_006FEAD0
 {
-	V1 virtual void AddRef(); V1 V1 V1
+	virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void SetName(unsigned long group, unsigned long id);   // +0x14
-	V4 V1
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28();
 	virtual void SetPercentage(void *p, int b);                     // +0x2c
-	V1
+	virtual void vfn_0x30();
 	virtual void SetThreshold(void *p);                             // +0x34
-	V1 V1 V1
+	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
 	virtual void SetFlags(int a, int b);                            // +0x44
-	V1 V1
+	virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual IBudgetLine_006FEAD0 *GetLine(int i);                            // +0x50
 };
-struct IBudgetSim_006FEAD0 { V16 V4 V4 V1 virtual IDepartment_006FEAD0 *GetDepartment(unsigned long id, unsigned long kind); };   // +0x64
+struct IBudgetSim_006FEAD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60();
+    virtual IDepartment_006FEAD0 *GetDepartment(unsigned long id, unsigned long kind); };   // +0x64
 struct ICity_006FEAD0 { V16 V16 V16 V4 virtual IRef_006FEAD0 *GetBudgetSimulator(); };   // +0xd0
 
 void *G20NewArray_006FEAD0(unsigned n);
@@ -422,4 +465,3 @@ bool cSC4ResidentialSimulator_006FEAD0::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

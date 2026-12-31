@@ -38,4 +38,3 @@ bool cSLWinLocationSaver_00603710_00603710::RestoreWindowLocation(cIGZWin* win, 
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

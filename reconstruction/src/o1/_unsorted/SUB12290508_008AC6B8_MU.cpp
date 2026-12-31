@@ -238,4 +238,3 @@ void Ins_IUP_008AC6B8(Exec_008AC6B8 *exc)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

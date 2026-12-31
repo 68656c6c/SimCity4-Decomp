@@ -174,6 +174,3 @@ void cSC4UndergroundNetworkTool::InsertOccupantsForSolvedCells(std::vector<tSolv
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4UndergroundNetworkTool/PRM_006596C0_MU.cpp
-// merge-vas: 006599D0

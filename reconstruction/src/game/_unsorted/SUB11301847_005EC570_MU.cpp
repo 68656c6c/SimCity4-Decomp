@@ -13,5 +13,3 @@ void F5EC570_005EC570(E5EC570_005EC570 *base, int a, int b)
     }
 }
 #pragma code_seg()
-
-// submitted: wave2-d; model claude-opus-5-5

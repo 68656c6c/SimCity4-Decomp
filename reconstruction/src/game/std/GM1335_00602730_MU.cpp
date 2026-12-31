@@ -1,4 +1,3 @@
-//@@block 00602730
 struct I_602730_00602730 { virtual int q0_00602730(); virtual void AddRef(); virtual void Release(); };
 struct R_602730_00602730 {
     I_602730_00602730 *p;

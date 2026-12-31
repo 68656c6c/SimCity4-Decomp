@@ -6,7 +6,7 @@ struct G95W_007AC110 {
     void E();
 };
 struct G95_007AC110 {
-    char pad_0xad[0xe0]; G95W_007AC110 *w; char pad_0xe4[0x1a0 - 0xe4]; char flag; char pad_0xad2[7]; int mode;
+    char unknown_0x00[0xe0]; G95W_007AC110 *w; char pad_0xe4[0x1a0 - 0xe4]; char flag; char unknown_0x1a1[7]; int mode;
     void Restore();
 };
 #pragma code_seg(".text$007AC110")

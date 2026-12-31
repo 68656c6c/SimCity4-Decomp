@@ -2,7 +2,7 @@
 #include "gzcom.h"
 struct E_577920_00577920 { cIGZUnknown *p; int a; int b; int c; int d; };
 struct C_577920_00577920 {
-    char pad_0xad[0xc4];
+    char unknown_0x00[0xc4];
     std::vector<E_577920_00577920> v;
     bool Get(int i, cIGZUnknown **out, int *a, int *b);
 };

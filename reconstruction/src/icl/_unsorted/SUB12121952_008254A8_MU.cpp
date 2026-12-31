@@ -24,4 +24,3 @@ void FUN_008254a8_008254A8(int *out, int stride)
     FUN_00825228_008254A8(&g_b50740_008254A8[56], out + 7 * stride);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 005EBB10
 #include <string>
 #include <vector>
 struct Str5EB : std::string {

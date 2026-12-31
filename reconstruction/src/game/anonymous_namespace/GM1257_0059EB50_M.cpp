@@ -31,4 +31,3 @@ void __stdcall ResetText_0059EB50(sOwner_0059EB50 *owner)
 	owner->text = cRZString("");
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

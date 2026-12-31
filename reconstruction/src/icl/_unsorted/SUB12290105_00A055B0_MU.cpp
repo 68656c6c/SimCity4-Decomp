@@ -58,4 +58,3 @@ int __stdcall lib1_A055B0_00A055B0(const unsigned char *name, int *extindex)
 	return best;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

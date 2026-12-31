@@ -82,4 +82,3 @@ void cSTETerrain::ComputeWaterProximityValues(const cRZRect &changedArea)
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

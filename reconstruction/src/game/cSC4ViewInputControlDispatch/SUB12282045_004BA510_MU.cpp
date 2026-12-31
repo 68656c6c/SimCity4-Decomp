@@ -224,4 +224,3 @@ bool cSC4ViewInputControlDispatch_004BA510::OnMouseDownL(int x, int y, uint32_t 
 	return result;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

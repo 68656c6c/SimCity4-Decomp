@@ -1,10 +1,10 @@
-extern "C" void FUN_0090cf63_005F5D80(void *);
+void RZSTLFree(void *block);
 extern char PTR_FUN_00a80810_005F5D80_005F5D80;
 struct Obj_5F5_005F5D80 { void Release(); };
 struct Ref_5F5_005F5D80 { Obj_5F5_005F5D80 *p; __forceinline ~Ref_5F5_005F5D80() { if (p) p->Release(); } };
-struct Buf_5F5_005F5D80 { void *p; __forceinline ~Buf_5F5_005F5D80() { if (p) FUN_0090cf63_005F5D80(p); } };
+struct Buf_5F5_005F5D80 { void *p; __forceinline ~Buf_5F5_005F5D80() { if (p) RZSTLFree(p); } };
 struct Str_5F5_005F5D80 { void *vt; Buf_5F5_005F5D80 b; __forceinline ~Str_5F5_005F5D80() { vt = &PTR_FUN_00a80810_005F5D80_005F5D80; } };
-struct Vec_5F5_005F5D80 { void *b, *e, *c; __forceinline ~Vec_5F5_005F5D80() { if (b) FUN_0090cf63_005F5D80(b); } };
+struct Vec_5F5_005F5D80 { void *b, *e, *c; __forceinline ~Vec_5F5_005F5D80() { if (b) RZSTLFree(b); } };
 struct M574_5F5_005F5D80 { int z; void Dtor(); };
 struct B6C_5F5_005F5D80 { int z; void Dtor(); };
 struct X_5F5_005F5D80 { int z; void Dtor(); };
@@ -37,4 +37,3 @@ void D_5F5_005F5D80::Dtor()
     (pe ? &pe->x : 0)->Dtor();
 }
 #pragma code_seg()
-// submitted: noratheexplora

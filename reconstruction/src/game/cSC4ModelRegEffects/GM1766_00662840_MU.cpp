@@ -1,4 +1,3 @@
-//@@block 00662840
 extern "C" int __stdcall memcmp(const void*, const void*, unsigned int);
 #pragma intrinsic(memcmp)
 template <class T> struct W_prmw_00662840 { T v; W_prmw_00662840() {} W_prmw_00662840(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00662840 &operator=(T x) { v = x; return *this; } };

@@ -1,23 +1,40 @@
-//@@block 004FF3F0
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern "C" double fabs(double);
 #pragma intrinsic(sqrt, fabs)
-struct EffXf_004FF3F0 { unsigned char a, b; char pad_0xad[2]; float m[9]; cS3DVector3 pos; float scale; };
+struct EffXf_004FF3F0 { unsigned char a, b; char unknown_0x02[2]; float m[9]; cS3DVector3 pos; float scale; };
 struct IEffect_004FF3F0 {
-    V1 V1 V1 virtual void Start(int a); virtual void Stop(int a); virtual bool IsRunning();
-    V1 virtual void SetXf(EffXf_004FF3F0 *x); virtual void SetXf2(EffXf_004FF3F0 *x);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Start(int a); virtual void Stop(int a); virtual bool IsRunning();
+    virtual void vfn_0x18(); virtual void SetXf(EffXf_004FF3F0 *x); virtual void SetXf2(EffXf_004FF3F0 *x);
 };
-struct IClock_004FF3F0 { V16 V4 V1 V1 virtual int Speed(); };
-struct ISimState_004FF3F0 { V4 V4 V4 V1 V1 V1 virtual bool A(); V1 virtual bool B(); };
+struct IClock_004FF3F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual int Speed(); };
+struct ISimState_004FF3F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual bool A(); virtual void vfn_0x40(); virtual bool B(); };
 extern IClock_004FF3F0 *DAT_00b43dc4_004FF3F0;
 extern ISimState_004FF3F0 *DAT_00b43d5c_004FF3F0;
-struct IFlags_004FF3F0 { V16 V4 V1 V1 virtual bool Has(int f); };
+struct IFlags_004FF3F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual bool Has(int f); };
 struct Airplane_004FF3F0 {
     V16 V16 V16 V4 V4 V1 virtual int HasFlag_004FF3F0(int f);
     IFlags_004FF3F0 flags; char pad_0x8[0x40 - 8]; cS3DVector3 pos; char pad_0x4c[0x1ec - 0x4c]; int i1ec;
@@ -133,4 +150,3 @@ x.pos = pos;
     AutoUpdateEffects_004FF3F0();
 }
 #pragma code_seg()
-// submitted: noratheexplora

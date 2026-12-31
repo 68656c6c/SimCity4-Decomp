@@ -224,4 +224,3 @@ bool cGZWinGrid_009ACE2F::SetCellExtraData(int32_t column, int32_t row_009ACE2F,
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -66,4 +66,3 @@ bool cSC4App_0044EAF0::AddDynamicLibraryByPath(const cIGZString &path, bool igno
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

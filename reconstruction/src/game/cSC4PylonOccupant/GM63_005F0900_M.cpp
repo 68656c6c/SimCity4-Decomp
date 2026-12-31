@@ -5,7 +5,7 @@ struct G63I_005F0900 {
 	virtual void M(int x);
 };
 struct G63O_005F0900 {
-	char pad_0xad[0x68]; char flag; char pad_0x69[0x1a8-0x69]; int a; G63I_005F0900 sub;
+	char unknown_0x00[0x68]; char flag; char pad_0x69[0x1a8-0x69]; int a; G63I_005F0900 sub;
 	void SetBitmapInfo(int x, int y);
 };
 #pragma code_seg(".text$005F0900")

@@ -58,4 +58,3 @@ CharFilebuf_0092C218::int_type CharFilebuf_0092C218::overflow(int_type c)
 #pragma code_seg()
 
 _STLP_END_NAMESPACE
-// submitted: alfrothull; model claude-opus-5-6

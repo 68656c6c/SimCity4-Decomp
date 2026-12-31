@@ -1,4 +1,3 @@
-//@@block 0073CB60
 #include "cS3DVector3.h"
 
 template <class T> struct W_prmw_0073CB60 { T v; W_prmw_0073CB60() {} W_prmw_0073CB60(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0073CB60 &operator=(T x) { v = x; return *this; } };
@@ -28,8 +27,8 @@ struct TBHolder_0073CB60 { cS3DTextureBinding_0073CB60 *p; cS3DTextureBinding_00
 struct ITexFac_0073CB60 : IGZUnk_0073CB60 { virtual void s0c_0073CB60(); virtual void s10_0073CB60(); virtual bool GetBinding(unsigned int, cS3DTextureBinding_0073CB60 **); };
 struct IView_0073CB60 : IGZUnk_0073CB60 { virtual void s0c_0073CB60(); virtual void s10_0073CB60(); virtual void s14_0073CB60(); virtual float GetScale(); virtual int GetWidth(); virtual int GetHeight(); };
 struct IMsgSrv_0073CB60 : IGZUnk_0073CB60 { virtual void s0c_0073CB60(); virtual void s10_0073CB60(); virtual bool AddNotification(void *, unsigned int); };
-struct SimInner_0073CB60 { char pad_0xad[0xbc]; int bc; char pad_0xc0[0x1fc - 0xc0]; int i1fc; };
-struct SimHolder_0073CB60 { char pad_0xad[0x18]; SimInner_0073CB60 *inner; };
+struct SimInner_0073CB60 { char unknown_0x00[0xbc]; int bc; char pad_0xc0[0x1fc - 0xc0]; int i1fc; };
+struct SimHolder_0073CB60 { char unknown_0x00[0x18]; SimInner_0073CB60 *inner; };
 extern IView_0073CB60 *g_view_b43cf4_0073CB60;
 extern IMsgSrv_0073CB60 *g_msg_b43ccc_0073CB60;
 extern SimHolder_0073CB60 *g_sim_b43cc4_0073CB60;
@@ -49,7 +48,7 @@ public:
     void Init(IGZUnk_0073CB60 *p, bool b1, bool b2);
     void InitDrawStates_0073CB60();
     void InitVec_0073CB60();
-    char pad_0xad0[0x10]; char client[4]; bool b14; bool b15; bool b16; char pad17;
+    char unknown_0x00[0x10]; char client[4]; bool b14; bool b15; bool b16; char pad17;
     int i18; int i1c; char pad_0x20[0x5c - 0x20];
     int w; int h; float scale; float inv; cS3DVector3 ext; IRect_0073CB60 rect;
     ARef_0073CB60<IView_0073CB60> view; ARef_0073CB60<IGZUnk_0073CB60> obj; ARef_0073CB60<ITexFac_0073CB60> fac; int i94;
@@ -101,4 +100,3 @@ void cSTEOverlayManager_0073CB60::Init(IGZUnk_0073CB60 *p, bool b1, bool b2)
     }
 }
 #pragma code_seg()
-// submitted: draft6-c; model claude-opus-5-5

@@ -330,4 +330,3 @@ bool cSCResourceCatalogView_006858E0::DoMessage(tMessage_006858E0 *message)
 	return true;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

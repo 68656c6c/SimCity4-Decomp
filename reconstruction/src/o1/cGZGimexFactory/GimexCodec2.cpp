@@ -95,7 +95,7 @@ public:
 	virtual unsigned GetType();             // slot 5
 	char pad_0x4[0x18 - 4];
 	cSurfSrc src;                           // +0x18 (embedded, has its own vtable)
-	char pad_0xad2[0x24 - 0x18 - 4];
+	char unknown_0x1c[0x24 - 0x18 - 4];
 	unsigned f24, f28;
 };
 // the shared base at +4

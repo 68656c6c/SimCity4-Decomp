@@ -1,4 +1,3 @@
-//@@block 008201E0
 #include <vector>
 struct cRZSocketAddress_8201E0 { cRZSocketAddress_8201E0(); short s[8]; };
 int __cdecl F_0081FED0(int);

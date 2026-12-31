@@ -9,4 +9,3 @@ struct cRankLess
     bool operator()(unsigned long left, unsigned long right) const;
 };
 template void std::sort<unsigned long *, cRankLess>(unsigned long *, unsigned long *, cRankLess);
-// submitted: noratheexplora; model Claude Opus 5.6

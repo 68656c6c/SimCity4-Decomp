@@ -1,4 +1,3 @@
-//@@block 006091F0
 #include <algorithm>
 #include <hash_map>
 #include <vector>
@@ -103,4 +102,3 @@ void cPieceLayout_006091F0::Transpose()
 	rotation = (0xfe - rotation) & 7;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

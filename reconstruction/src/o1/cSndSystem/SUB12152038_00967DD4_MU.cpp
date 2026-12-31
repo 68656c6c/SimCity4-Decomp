@@ -405,4 +405,3 @@ bool cSndSystem_00967DD4::AddTarget(cIGZUnknown *target, uint32_t priority)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

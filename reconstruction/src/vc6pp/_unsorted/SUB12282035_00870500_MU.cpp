@@ -16,4 +16,3 @@ extern "C" void MssVoiceSetRate(int index, int rate)
         MssSetRate(channel->sample, rate);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

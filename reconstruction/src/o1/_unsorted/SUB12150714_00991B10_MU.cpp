@@ -3,14 +3,13 @@
 #include "gzcom.h"
 #pragma optimize("ty", on)
 
-template <int N> struct Idx_00991B10 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_00991B10<N>) = 0; };
-template <> struct Fill<0> {};
-
 struct RectL_00991B10 { int l, t, r, b; };
 
-struct Painter_00991B10 : Fill<0x34 / 4>
-{
+struct Painter_00991B10 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0;
 	virtual void m34_00991B10(void *a, void *b, void *c);
 	virtual void s38_00991B10(); virtual void s3c_00991B10();
 	virtual void m40_00991B10();
@@ -75,4 +74,3 @@ bool FullW_00991B10::f991B10(const RectL_00991B10 *r)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

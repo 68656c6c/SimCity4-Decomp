@@ -11,4 +11,3 @@ struct RecLess_00806480 {
 };
 template void std::sort_heap<Rec_00806480 *, RecLess_00806480>(Rec_00806480 *, Rec_00806480 *, RecLess_00806480);
 // @place 00806480 ??$sort_heap@PAURec_00806480@@URecLess_00806480@@@_STL@@YAXPAURec_00806480@@0URecLess_00806480@@@Z
-// submitted: ploppable-llama; model claude-opus-5-5

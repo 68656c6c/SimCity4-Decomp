@@ -1,4 +1,3 @@
-//@@block 0051D860
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -17,8 +16,8 @@ struct VX_0051D860 {
     V7 virtual void sdc(Str_0051D860 *);                 // 0xdc
     V4 virtual void sf0(int, VX_0051D860 **);            // 0xf0
 };
-void *__cdecl FUN_0090cf54_0051D860(unsigned);
-void __cdecl FUN_0090cf63_0051D860(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$0051D860")
 bool FUN_0051d860_0051D860(int a1, VX_0051D860 *oo, int a3, VX_0051D860 *o)
 {
@@ -32,7 +31,7 @@ bool FUN_0051d860_0051D860(int a1, VX_0051D860 *oo, int a3, VX_0051D860 *o)
     s.b = 0;
     s.e = 0;
     s.c = 0;
-    char *a = (char*)FUN_0090cf54_0051D860(8);
+    char *a = (char*)RZSTLAlloc(8);
     s.c = a + 8;
     s.b = a;
     s.e = a;
@@ -60,7 +59,7 @@ bool FUN_0051d860_0051D860(int a1, VX_0051D860 *oo, int a3, VX_0051D860 *o)
     s.vt = (void*)0xa80810;
     if (s.b)
     {
-        FUN_0090cf63_0051D860(s.b);
+        RZSTLFree(s.b);
     }
     return 1;
 }

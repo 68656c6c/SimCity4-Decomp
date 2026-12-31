@@ -94,4 +94,3 @@ bool cSC4NetworkTool_0063AF40::DrawNetworkLine(SC4Point_0063AF40<uint32_t> &from
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -13,4 +13,3 @@ struct V64_005AAD00 {
 #pragma code_seg(".text$005AAD00")
 void V64_005AAD00::resize_005aad00(unsigned n) { resize(n, T64_005AAD00()); }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

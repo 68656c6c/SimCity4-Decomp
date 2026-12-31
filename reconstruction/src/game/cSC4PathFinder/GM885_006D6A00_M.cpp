@@ -1,7 +1,6 @@
-//@@block 006D6A00
 typedef unsigned char uchar;
-void* FUN_0090cf54(unsigned n);
-void FUN_0090cf63(void* p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 void* FUN_009eeb70(void* d, const void* s, unsigned n);
 uchar* FUN_006d6880(const uchar* f, const uchar* l, uchar* d);
 template<class T> __forceinline const T& smax(const T& a, const T& b) { return a < b ? b : a; }
@@ -40,11 +39,11 @@ void VecU8::Insert(uchar* pos, const uchar* first, const uchar* last, fwd_tag)
     } else {
       unsigned osz = e - b;
       unsigned len = osz + smax(osz, n);
-      uchar* nb = len ? (uchar*)FUN_0090cf54(len) : 0;
+      uchar* nb = len ? (uchar*)RZSTLAlloc(len) : 0;
       uchar* nf = ucopy(b, pos, nb);
       nf = ucopy(first, last, nf);
       nf = ucopy(pos, e, nf);
-      if (b) FUN_0090cf63(b);
+      if (b) RZSTLFree(b);
       b = nb;
       e = nf;
       c = nb + len;

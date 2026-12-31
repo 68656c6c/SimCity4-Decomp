@@ -1,4 +1,3 @@
-//@@block 00462F00
 struct Tag462F_00462F00 {};
 struct E462F_00462F00 { int a; };
 struct V462F_00462F00 {

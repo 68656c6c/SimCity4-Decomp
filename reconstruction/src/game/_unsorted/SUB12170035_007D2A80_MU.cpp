@@ -10,4 +10,3 @@ E* __cdecl Copy_007D2A80_007D2A80(E* first, E* last, E* result)
     return result;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

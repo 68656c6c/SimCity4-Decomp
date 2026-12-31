@@ -8,4 +8,3 @@ template <int N> struct IdSetAnchor_72BA50
     bool Add(unsigned long k) { return s.insert_noresize(k).second; }
 };
 template struct IdSetAnchor_72BA50<0>;
-// submitted: noratheexplora; model claude-opus-5-5

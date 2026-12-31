@@ -1,11 +1,9 @@
 #include <map>
-//@@block 0070CFA0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
 struct Key2_74_0070CFA0 { int a, b; __forceinline Key2_74_0070CFA0(int x, int y) { a = x; b = y; } };
 struct Sub74_0070CFA0 { char d[0x40]; void Apply(void*); };
@@ -20,7 +18,10 @@ struct IMap74_0070CFA0 {
     Val74_0070CFA0& operator[](const Key2_74_0070CFA0&);
 };
 typedef std::map<int, IMap74_0070CFA0> OMap74_0070CFA0;
-struct Src74_0070CFA0 { V4 V1 V1 virtual long S6(); };
+struct Src74_0070CFA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual long S6(); };
 struct Chk74_0070CFA0 { V16 V16 V16 V4 V4 V1 virtual bool S57(); };
 struct Mgr74_0070CFA0 {
     char pad0[0x1c];
@@ -72,4 +73,3 @@ void Mgr74_0070CFA0::Update()
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

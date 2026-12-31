@@ -1,4 +1,3 @@
-//@@block 005AB190
 #include "cS3DVector3.h"
 
 extern "C" void *__cdecl memset(void *, int, unsigned int);

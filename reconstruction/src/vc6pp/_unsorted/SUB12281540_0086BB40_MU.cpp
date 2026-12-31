@@ -48,6 +48,3 @@ void G126Fn_0086BB40()
     G126F_00864d30_0086BB40();
 }
 #pragma code_seg()
-
-
-// submitted: devol-tool; model none (volatile removed by script)

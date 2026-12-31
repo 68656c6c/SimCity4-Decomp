@@ -28,5 +28,3 @@ bool cSC4WinNetworkLotEditor_0049C5E0::WriteLotData()
 	return mLotManager->WriteLotConfiguration(mConfiguration, mSegment);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// fixes-bug: The recorded draft calls the virtual function at slot 0x38 as cdecl without passing the object; it is a thiscall member (WriteLotConfiguration of the network lot manager) that takes the lot configuration and the database segment, and its bool result is returned (the function overrides WriteLotData of the lot configuration editor).

@@ -1,6 +1,6 @@
 // flags: vc6pp
 struct G77_Nd_0086D5A0_0086D5A0 { int x; void (__cdecl *fn)(G77_Nd_0086D5A0_0086D5A0 *); G77_Nd_0086D5A0_0086D5A0 *next; };
-struct G77_Ch_0086D5A0_0086D5A0 { char pad_0xad[0x1c]; char a[0x48]; char b[0x70]; G77_Nd_0086D5A0_0086D5A0 *head; char pad_0xd8[0x104 - 0xd8]; };
+struct G77_Ch_0086D5A0_0086D5A0 { char unknown_0x00[0x1c]; char a[0x48]; char b[0x70]; G77_Nd_0086D5A0_0086D5A0 *head; char pad_0xd8[0x104 - 0xd8]; };
 struct G77_P_0086D5A0_0086D5A0 { short x; short id; };
 extern G77_Ch_0086D5A0_0086D5A0 *DAT_00b50900_0086D5A0;
 void __cdecl G77_Free_00868B80_0086D5A0(void *p);
@@ -27,4 +27,3 @@ void G77_Stop_0086D5A0_0086D5A0(G77_P_0086D5A0_0086D5A0 *p)
     }
 }
 #pragma code_seg()
-// submitted: wave1-b; model claude-opus-5-5

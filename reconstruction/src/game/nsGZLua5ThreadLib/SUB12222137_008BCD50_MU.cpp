@@ -113,4 +113,3 @@ int cScriptThreads_008BCD50::CreateThread(sScriptState_008BCD50 *owner, uint32_t
 	return id;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

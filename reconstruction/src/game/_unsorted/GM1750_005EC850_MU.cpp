@@ -1,11 +1,10 @@
-//@@block 005EC850
 typedef void (__cdecl *CB5ec)(unsigned short *, unsigned, unsigned);
 struct V5ec_005EC850 {
     unsigned short *b, *e, *c;
     unsigned size() const { return e - b; }
     void FUN_00465710(unsigned n, const unsigned short *v);
 };
-struct C5ec_005EC850 { char pad_0xad[0xc]; int f0c; char pad_0xad2[0x1c]; V5ec_005EC850 v; unsigned f38; CB5ec cb_005EC850; unsigned short *F(int n); };
+struct C5ec_005EC850 { char unknown_0x00[0xc]; int f0c; char unknown_0x10[0x1c]; V5ec_005EC850 v; unsigned f38; CB5ec cb_005EC850; unsigned short *F(int n); };
 #pragma code_seg(".text$005EC850")
 unsigned short *C5ec_005EC850::F(int n)
 {

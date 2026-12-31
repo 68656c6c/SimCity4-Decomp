@@ -2722,3 +2722,26 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	008239B0	G310_008239B0	cRZURL::GetQuery	cRZURL::GetQuery	plain function, call order, class does not fit neighbours	doubtful		3.cf51.3
 2026-12-31	00823A20	G310_00823A20	cRZURL::GetFragment	cRZURL::GetFragment	plain function, call order, class does not fit neighbours	doubtful		3.cf51.3
 2026-12-31	00823ED0	G20Url::Change	cRZURL::ChangeURL	cRZURL::ChangeURL	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	0044B490	cGZApp_0044B490::AsIGZSystemService	cGZApp::AsIGZSystemService	cGZApp::AsIGZSystemService	archive pair	likely	0.927	3.cf51.3
+2026-12-31	00680320	cSCResExemplarCohortFactory_00680320::GetPropertyReadableName	cSCResExemplarCohortFactory::GetPropertyReadableName	cSCResExemplarCohortFactory::GetPropertyReadableName	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	00880280	cSC4LuaHost::V88	cSC4LuaHost::Tag	cSCLua::Tag	archive pair	likely	0.927	3.cf51.3
+2026-12-31	00880310	cSC4LuaHost::V96	cSC4LuaHost::ToUserTag	cSCLua::ToUserTag	archive pair	likely	0.927	3.cf51.3
+2026-12-31	00880390	cSC4LuaHost::V95	cSC4LuaHost::PushUserTag	cSCLua::PushUserTag	archive pair	likely	0.927	3.cf51.3
+2026-12-31	00880400	cSC4LuaHost::V89	cSC4LuaHost::GetTagMethod	cSCLua::GetTagMethod	archive pair	likely	0.927	3.cf51.3
+2026-12-31	00880470	cSC4LuaHost::V90	cSC4LuaHost::SetTagMethod	cSCLua::SetTagMethod	archive pair	likely	0.927	3.cf51.3
+2026-12-31	00880520	cSC4LuaHost::V91	cSC4LuaHost::NewTag	cSCLua::NewTag	archive pair	likely	0.927	3.cf51.3
+2026-12-31	00880530	cSC4LuaHost::V93	cSC4LuaHost::CopyTagMethods	cSCLua::CopyTagMethods	archive pair	likely	0.927	3.cf51.3
+2026-12-31	00880540	cSC4LuaHost::V92	cSC4LuaHost::SetTag	cSCLua::SetTag	archive pair	likely	0.927	3.cf51.3
+2026-12-31	00880640	cSC4LuaHost::PushNewUserData	cSC4LuaHost::NewUserData	cSCLua::NewUserData	archive, by position only	open		3.cf51.3
+2026-12-31	00880660	cSC4LuaHost::V69	cSC4LuaHost::PushUserData	cSCLua::PushUserData	archive, by position only	open		3.cf51.3
+2026-12-31	00880670	cSC4LuaHost::V94	cSC4LuaHost::CloneTag	cSCLua::CloneTag	archive pair	likely	0.927	3.cf51.3
+2026-12-31	008B7AF0	cSCLua::NewUserData	cSCLua::PushNewUserData	cGZLua5Thread::PushNewUserData	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008B8400	cSCLua::V88	cSCLua::Tag	cGZLua5Thread::Tag	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	008B84B0	cSCLua::V89	cSCLua::GetTagMethod	cGZLua5Thread::GetTagMethod	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	008B8540	cSCLua::V90	cSCLua::SetTagMethod	cGZLua5Thread::SetTagMethod	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	008B85E0	cSCLua::V91	cSCLua::NewTag	cGZLua5Thread::NewTag	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	008B8670	cSCLua::V92	cSCLua::SetTag	cGZLua5Thread::SetTag	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	008B86C0	cSCLua::V93	cSCLua::CopyTagMethods	cGZLua5Thread::CopyTagMethods	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	008B87A0	cSCLua::V95	cSCLua::PushUserTag	cGZLua5Thread::PushUserTag	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	008B87F0	cSCLua::V96	cSCLua::ToUserTag	cGZLua5Thread::ToUserTag	archive pair	likely	0.927	3.cf51.3
+2026-12-31	00930833	cRZTextFile_00930833::ReadLine	cRZTextFile::ReadLine	cRZTextFile::ReadLine	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3

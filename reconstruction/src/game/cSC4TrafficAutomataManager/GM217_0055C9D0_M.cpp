@@ -1,6 +1,6 @@
-struct G217Cfg_0055C9D0 { char pad_0xad[0x1fc]; float scale; char pad_0x200[0x224-0x200]; unsigned char cnt; };
-struct G217Inner_0055C9D0 { char pad_0xad[0x224]; unsigned char cnt; };
-struct G217Obj_0055C9D0 { char pad_0xad[0x18]; G217Inner_0055C9D0 *in; char pad_0xad2[8]; G217Cfg_0055C9D0 *cfg; };
+struct G217Cfg_0055C9D0 { char unknown_0x00[0x1fc]; float scale; char pad_0x200[0x224-0x200]; unsigned char cnt; };
+struct G217Inner_0055C9D0 { char unknown_0x00[0x224]; unsigned char cnt; };
+struct G217Obj_0055C9D0 { char unknown_0x00[0x18]; G217Inner_0055C9D0 *in; char unknown_0x1c[8]; G217Cfg_0055C9D0 *cfg; };
 struct G217Mgr_0055C9D0 { void Q_007F66A0(int *out, int *in); };
 extern G217Obj_0055C9D0 *DAT_00b43cc4;
 extern unsigned DAT_00b21bc8;

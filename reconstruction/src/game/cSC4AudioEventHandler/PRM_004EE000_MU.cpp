@@ -1,23 +1,36 @@
 // frm1 NM 004EE000: frame before/after/orig 0xc/0x8/0x8; diff 12 -> 22; rules junk_all
-//@@block 004EE000
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int uint;
 template <class T> struct W_prmw_004EE000 { T v; W_prmw_004EE000() {} W_prmw_004EE000(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004EE000 &operator=(T x) { v = x; return *this; } };
-struct ISS_004EE000 { V4 V1 virtual void Get(uint, uint, void *); };
+struct ISS_004EE000 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(uint, uint, void *); };
 ISS_004EE000 *__stdcall FUN_008793ec_004EE000();
-struct IA { V16 virtual void s16(void *); };
+struct IA {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void s16(void *); };
 struct SP1_004EE000 { IA *p; void FUN_00430310(); };
-struct IB_004EE000 { V4 V1 V1 virtual void Reg(void *, uint); };
+struct IB_004EE000 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Reg(void *, uint); };
 struct SP2_004EE000 { IB_004EE000 *p; void FUN_004495c0(); };
-struct IG_004EE000 { V1 virtual void AddRef(); virtual void Release(); V1 V1 V1 virtual void Reg(void *, uint); };
+struct IG_004EE000 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Reg(void *, uint); };
 extern IG_004EE000 *DAT_00b43cc8_004EE000;
-struct IRel_004EE000 { V1 V1 virtual void Release(); };
-struct IRadio_004EE000 { V16 V4 V1 V1 V1 virtual void s23(int); };
+struct IRel_004EE000 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
+struct IRadio_004EE000 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void s23(int); };
 struct RPtr_004EE000 { IRadio_004EE000 *p; void FUN_004edf50(int); };
 struct B0_004EE000 { W_prmw_004EE000<int> a; };
 struct B4_004EE000 { int b; };

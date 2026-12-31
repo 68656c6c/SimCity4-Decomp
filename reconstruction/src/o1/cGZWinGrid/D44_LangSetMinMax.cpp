@@ -23,7 +23,7 @@ template <int O, class R, class A, class B, class C> __forceinline R vcall(void 
 template <int O, class R, class A, class B, class C, class D> __forceinline R vcall(void *o, A a, B b, C c, D d) { return ((VT4<O, R, A, B, C, D> *)o)->s(a, b, c, d); }
 template <int O, class R, class A, class B, class C, class D, class E> __forceinline R vcall(void *o, A a, B b, C c, D d, E e) { return ((VT5<O, R, A, B, C, D, E> *)o)->s(a, b, c, d, e); }
 template <int O, class R, class A, class B, class C, class D, class E, class F> __forceinline R vcall(void *o, A a, B b, C c, D d, E e, F f) { return ((VT6<O, R, A, B, C, D, E, F> *)o)->s(a, b, c, d, e, f); }
-struct RbNode { char pad_0xad[8]; RbNode *left; char pad_0xad2[0xc]; int key; };
+struct RbNode { char unknown_0x00[8]; RbNode *left; char unknown_0x0c[0xc]; int key; };
 
 struct LangSet
 {
@@ -75,5 +75,3 @@ bool LangSet::f9A9ADA(unsigned key, int *outMin, int *outMax)
 	return r;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cGZWinGrid/D44_LangSetMinMax.cpp

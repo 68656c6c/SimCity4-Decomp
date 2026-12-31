@@ -1,4 +1,3 @@
-//@@block 006B0F10
 #include <vector>
 struct G236N_006B0F10 { int pad0; G236N_006B0F10 *parent; G236N_006B0F10 *left; G236N_006B0F10 *right; unsigned val; };
 extern G236N_006B0F10 *DAT_00b4905c;

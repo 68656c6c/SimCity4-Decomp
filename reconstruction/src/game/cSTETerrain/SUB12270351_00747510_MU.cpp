@@ -76,4 +76,3 @@ bool cSTETerrain_00747510::StartFlood(float x, float y, float angle)
 	return CountSpans_00747510(quad, &cSTETerrain_00747510::TestVertex_00745920, 0.1f);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

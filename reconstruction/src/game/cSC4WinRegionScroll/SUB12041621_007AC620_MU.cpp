@@ -6,11 +6,21 @@
 #define V16 V4 V4 V4 V4
 struct RsRect_007AC620 { int l, t, r, b; };
 struct RsImg_007AC620 {
-    V1 virtual void AddRef(); V4 V4 V1 V1 virtual RsRect_007AC620 *GetRect(); V4 V4 V1 V1 virtual void SetColor(int);
-    V4 V1 V1 virtual int MakeColor(int, int, int);
+    virtual void vfn_0x00(); virtual void AddRef();
+        virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+        virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+        virtual void vfn_0x28(); virtual void vfn_0x2c();
+        virtual RsRect_007AC620 *GetRect();
+        virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+        virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+        virtual void vfn_0x54(); virtual void vfn_0x58();
+        virtual void SetColor(int);
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual int MakeColor(int, int, int);
 };
 struct RsImgLoader_007AC620 {
-    int a; RsImg_007AC620 *img; char pad_0xad[0x28];
+    int a; RsImg_007AC620 *img; char unknown_0x08[0x28];
     RsImgLoader_007AC620(unsigned, unsigned, unsigned, int, int);
     ~RsImgLoader_007AC620();
 };
@@ -18,19 +28,39 @@ struct RsWin_007AC620 {
     V16 V16 V16 V4 V1 V1 V1 virtual void SetArea(int, int, int, int);
     V4 V4 V4 virtual void SetFlag(unsigned, int); virtual void Done();
 };
-struct RsObj_007AC620 { V1 V1 virtual void Release(); virtual RsWin_007AC620 *GetWin(); };
-struct RsWM_007AC620 { V4 V4 V4 V1 V1 V1 virtual RsObj_007AC620 *Create(unsigned, RsImg_007AC620 *, int); };
+struct RsObj_007AC620 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual RsWin_007AC620 *GetWin(); };
+struct RsWM_007AC620 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual RsObj_007AC620 *Create(unsigned, RsImg_007AC620 *, int); };
 RsWM_007AC620 *GetRsWM_007AC620();
-struct RsParent_007AC620 { V4 V4 V4 V4 V4 V1 V1 V1 virtual void Add(RsWin_007AC620 *); };
+struct RsParent_007AC620 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void Add(RsWin_007AC620 *); };
 struct cSC4WinRegionScroll_007AC620 {
-    V4 V1 V1 virtual RsParent_007AC620 *GetWindowManager_007AC620(); V4 V1 V1 V1 virtual bool ChildAdd_007AC620(RsWin_007AC620 *);
-    V4 V4 V1 V1 V1 virtual void ChildToFront(RsWin_007AC620 *);
-    char pad_0xad[0xd8];
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual RsParent_007AC620 *GetWindowManager_007AC620();
+        virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+        virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+        virtual bool ChildAdd_007AC620(RsWin_007AC620 *);
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void ChildToFront(RsWin_007AC620 *);
+    char unknown_0x04[0xd8];
     int mx;
     int my;
-    char pad_0xad2[0x25];
+    char unknown_0xe4[0x25];
     char active;
-    char pad_0xad3[2];
+    char unknown_0x10a[2];
     RsImg_007AC620 *img;
     void SetMouseScroll(int x, int y);
 };
@@ -73,4 +103,3 @@ void cSC4WinRegionScroll_007AC620::SetMouseScroll(int x, int y)
         }
     }
 }
-// submitted: draft2-a; model claude-opus-5-5

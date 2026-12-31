@@ -36,4 +36,3 @@ void Grid_007138B0::Sweep()
     }
 }
 #pragma code_seg()
-// submitted: m5-a; model claude-opus-5-5

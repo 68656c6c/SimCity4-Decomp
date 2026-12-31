@@ -11,17 +11,17 @@ struct Metrics {
 	long vc, v10;           // +0xC, +0x10
 	short v14, v16;         // +0x14
 };
-struct T1Font { char pad_0xad[0x1e8]; short a1e8; short p1ea; short a1ec; short p1ee; short a1f0; short p1f2; short a1f4; short p1f6; long a1f8; short a1fc; short p1fe; short a200; };
+struct T1Font { char unknown_0x00[0x1e8]; short a1e8; short p1ea; short a1ec; short p1ee; short a1f0; short p1f2; short a1f4; short p1f6; long a1f8; short a1fc; short p1fe; short a200; };
 struct MetTab { tsiMemObject *mem; long x; short a8, aa, ac, ae; long p10; short p14, a16, a18; };
 struct sfntClass {
 	void *dir;                      // +0
 	unsigned short (*fn)(void *, unsigned short); // +4 (see below)
-	char pad_0xad08[4];
+	char unknown_0x08[4];
 	unsigned short (*fnc)(void *, unsigned short); // +0xc
 	void *arg10;                    // +0x10
 	unsigned short *keys;           // +0x14
 	unsigned short *vals;           // +0x18
-	char pad_0xad1c[4];
+	char unknown_0x1c[4];
 	T1Font *t1;                     // +0x20
 	char pad_0x24[0x4c - 0x24];
 	MetTab *t4c;                    // +0x4c

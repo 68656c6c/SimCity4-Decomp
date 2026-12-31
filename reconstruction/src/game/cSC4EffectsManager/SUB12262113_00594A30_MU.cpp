@@ -293,4 +293,3 @@ bool cSC4EffectsManager_00594A30::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

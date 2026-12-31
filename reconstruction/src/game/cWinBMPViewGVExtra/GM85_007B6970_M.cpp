@@ -1,6 +1,6 @@
 #include "cRZTimer.h"
 struct cWinBMPViewGVExtra_007B6970 {
-	char pad_0xad[0x141]; char f141; char pad_0xad2[0x26]; cRZTimer s;
+	char unknown_0x00[0x141]; char f141; char unknown_0x142[0x26]; cRZTimer s;
 	void T_007B63D0(bool b);
 	bool Base_007BFB30(int a, int b, int c);
 	bool GZOnMouseDownL(int a, int b, int c);

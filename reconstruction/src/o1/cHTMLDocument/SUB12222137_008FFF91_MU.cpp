@@ -121,4 +121,3 @@ bool cHTMLDocument_008FFF91::ParseDocumentType()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,25 +1,39 @@
-//@@block 0080D690
-#define D1_0080D690(n) virtual void n();
-#define D4_0080D690(n) D1_0080D690(n##a) D1_0080D690(n##b) D1_0080D690(n##c) D1_0080D690(n##d)
-#define D16_0080D690(n) D4_0080D690(n##a) D4_0080D690(n##b) D4_0080D690(n##c) D4_0080D690(n##d)
 struct M_0080D690_0080D690 {
-    virtual void v0_0080D690(); virtual void AddRef(); virtual void Release(); D1_0080D690(a3) D1_0080D690(a4)
-    virtual void V5(unsigned a); D4_0080D690(b) D1_0080D690(c) D1_0080D690(d)
-    virtual void V12(void *a); D1_0080D690(e) D1_0080D690(f) D1_0080D690(g)
-    virtual void V16(unsigned a); D4_0080D690(h)
-    virtual void V21(int a); D4_0080D690(i) D4_0080D690(j) D1_0080D690(k) D1_0080D690(l) D1_0080D690(m) virtual void V33(void *a);
+    virtual void v0_0080D690(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void V5(unsigned a);
+        virtual void ba(); virtual void bb(); virtual void bc(); virtual void bd();
+        virtual void c(); virtual void d();
+    virtual void V12(void *a); virtual void vfn_0x34(); virtual void f(); virtual void g();
+    virtual void V16(unsigned a); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void V21(int a);
+        virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void id();
+        virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+        virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void m();
+        virtual void V33(void *a);
     M_0080D690_0080D690 *Ctor_009134d6();
 };
 struct P_0080D690_0080D690 {
-    D4_0080D690(a) D1_0080D690(b) D1_0080D690(c) virtual unsigned V6(); D4_0080D690(d)
-    virtual __int64 V11(); virtual __int64 V12(); D4_0080D690(e) D1_0080D690(f)
-    virtual bool V18(); D4_0080D690(g) D1_0080D690(h) D1_0080D690(i) virtual void V25(bool a);
+    virtual void aa(); virtual void ab(); virtual void ac(); virtual void ad();
+    virtual void b(); virtual void c();
+    virtual unsigned V6(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual __int64 V11(); virtual __int64 V12();
+        virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+        virtual void f();
+    virtual bool V18();
+        virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+        virtual void vfn_0x5c(); virtual void vfn_0x60();
+        virtual void V25(bool a);
 };
-struct Svc_0080D690_0080D690 { D4_0080D690(a) virtual void Post(M_0080D690_0080D690 *m, int a); };
+struct Svc_0080D690_0080D690 { virtual void aa(); virtual void ab(); virtual void ac(); virtual void ad(); virtual void Post(M_0080D690_0080D690 *m, int a); };
 extern Svc_0080D690_0080D690 *DAT_00b43ccc_0080D690;
 void *__cdecl Alloc_009133DA_0080D690(unsigned n);
 struct cSC4OrdinanceSimulator_0080D690 {
-    D16_0080D690(a) D4_0080D690(b) virtual P_0080D690_0080D690 *Get(int id);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void add();
+    virtual void ba(); virtual void bb(); virtual void bc(); virtual void bd();
+    virtual P_0080D690_0080D690 *Get(int id);
     char pad_0x8[0x28 - 8];
     __int64 tot;
     bool SetOrdinanceOn(int id, bool on);

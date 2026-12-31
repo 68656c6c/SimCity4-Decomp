@@ -1,4 +1,3 @@
-//@@block 007E6A00
 struct IVIC_007E6A00_007E6A00 {
     virtual void slot0_007E6A00();
     virtual int AddRef();
@@ -8,11 +7,10 @@ struct IVIC_007E6A00_007E6A00 {
     virtual void s13_007E6A00(); virtual void s14_007E6A00(); virtual void s15_007E6A00(); virtual void s16_007E6A00();
     virtual bool OnMouseDownR(int x, int z, unsigned flags);   // +0x44
 };
-void* __cdecl New5E55E0_007E6A00(unsigned);
 struct cSC4ViewInputControlCityScroll_007E6A00 : IVIC_007E6A00_007E6A00 {
     char body[0x44];
     cSC4ViewInputControlCityScroll_007E6A00();
-    void* operator new(unsigned n) { return New5E55E0_007E6A00(n); }
+    void* operator new(unsigned n) { return ::operator new(n); }
     void SetMouseScroll(int x, int z);
 };
 struct AR6A_007E6A00 { IVIC_007E6A00_007E6A00* p; AR6A_007E6A00(IVIC_007E6A00_007E6A00* q) : p(q) { if (p) p->AddRef(); } ~AR6A_007E6A00() { if (p) p->Release(); } IVIC_007E6A00_007E6A00* operator->() const { return p; } };
@@ -29,7 +27,7 @@ struct Outer_007E6A00_007E6A00 {
     virtual bool SetCurrentViewInputControl(IVIC_007E6A00_007E6A00 *c, int mode);   // +0x64
 };
 struct cSC4View3DWin_007E6A00_007E6A00 {
-    char pad_0xad0[0x110];
+    char unknown_0x00[0x110];
     unsigned flags110;           // +0x110
     char pad_0x114[0x128 - 0x114];
     VIVec_007E6A00_007E6A00 ctl128;       // +0x128

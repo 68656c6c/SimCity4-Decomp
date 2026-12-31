@@ -105,4 +105,3 @@ int lib_A25BA0_00A25BA0_00A25BA0(unsigned char *shape, int platform)
 	return kind;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

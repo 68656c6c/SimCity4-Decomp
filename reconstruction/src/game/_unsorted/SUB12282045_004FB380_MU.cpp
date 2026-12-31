@@ -125,4 +125,3 @@ bool cDrivenVehicle_004FB380::Tick(float dt)
 	return moved;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

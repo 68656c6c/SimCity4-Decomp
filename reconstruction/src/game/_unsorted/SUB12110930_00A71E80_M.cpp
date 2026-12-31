@@ -5,4 +5,3 @@ struct G_00A71E80 { void *p; G_00A71E80(); ~G_00A71E80() { if (p) Dealloc_00A71E
 #pragma code_seg(".text$00A71E80")
 __declspec(selectany) G_00A71E80 g_00A71E80;
 #pragma code_seg()
-// submitted: s1-a; model opus

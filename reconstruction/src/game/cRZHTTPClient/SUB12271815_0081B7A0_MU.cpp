@@ -94,7 +94,10 @@ struct HTTPWorker_0081B7A0
 class cIGZOutputStream_0081B7A0
 {
 public:
-	V4(0) V4(1) V4(2) V4(3)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void Write(const char *data, uint32_t size);  // +0x40
 };
 
@@ -187,6 +190,3 @@ int cRZHTTPClient_0081B7A0::ReadMessageHeader(HTTPWorker_0081B7A0 *worker, HTTPM
 	return 0;
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora; model Claude Opus 5.6

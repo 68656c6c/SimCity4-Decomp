@@ -1021,6 +1021,3 @@ uint32_t RZClusterCharLength(const char *text, uint32_t length, int encoding)
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/std/RZUnicode.cpp
-// merge-vas: 00912588

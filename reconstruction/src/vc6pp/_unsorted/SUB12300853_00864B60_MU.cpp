@@ -128,5 +128,3 @@ void __cdecl FUN_00864b60()
     DAT_00b50a7a--;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00864B60

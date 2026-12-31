@@ -1,4 +1,3 @@
-//@@block 00817DF0
 extern "C" int __cdecl _stricmp(const char *, const char *);
 extern char DAT_00abf810_00817DF0[];
 extern char DAT_00abf858[][4];
@@ -17,15 +16,10 @@ long G168_00817DF0_00817DF0::F(const char *s, bool full)
             {
                 const char * c_26;
                 {
-                    const char * c_150 = s;
-                    {
-                        const char * c_103 = c_150;
-                        c_26 = c_103;
-                    }
+                    c_26 = s;
                 }
                 {
-                    const char * a_85 = DAT_00abf810_00817DF0 + i * 10;
-                    if (_stricmp(c_26, a_85) == 0)
+                    if (_stricmp(c_26, DAT_00abf810_00817DF0 + i * 10) == 0)
                     {
                         return i + 1;
                     }
@@ -43,14 +37,9 @@ long G168_00817DF0_00817DF0::F(const char *s, bool full)
             {
                 do
                 {
-                    const char * c_298 = s;
                     {
-                        const char * c_287 = c_298;
-                        const char * c_86 = c_287;
                         {
-                            const char * c_19 = c_86;
-                            const char * a_206 = DAT_00abf858[i];
-                            if (0 == _stricmp(c_19, a_206))
+                            if (0 == _stricmp(s, DAT_00abf858[i]))
                             {
                                 return i + 1;
                             }

@@ -1,50 +1,57 @@
-//@@block 00494390
 typedef unsigned int uint;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 template <class T> struct W_prmw_00494390 { T v; W_prmw_00494390() {} W_prmw_00494390(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00494390 &operator=(T x) { v = x; return *this; } };
 struct Bounds_00494390 { int x0, y0, x1, y1; };
 struct cISC4Occupant_00494390 {
     virtual bool QueryInterface(uint id, void* out);
-    V1
+    virtual void vfn_0x04();
     virtual void Release();
-    V4 V4
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
     virtual void GetBoundingCityCells(Bounds_00494390* b);
-    V4
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void* GetHilight();
-    V1 V1 V1
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual struct cModel_00494390* GetOrCreatePlaceableObject();
-    V1
+    virtual void vfn_0x54();
     virtual char GetKind();
-    V4 V4 V1
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual void vfn_0x7c();
     virtual bool IsFlagSet(int f);
 };
 struct cModel_00494390 {
-    V1
+    virtual void vfn_0x00();
     virtual void AddRef();
     virtual void Release();
-    V4 V1
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
     virtual void SetVisible(int v);
-    V1 V1 V1 V1 virtual void SetMaskA(int m);
-    V1 virtual void SetMaskB(int m);
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void SetMaskA(int m);
+    virtual void vfn_0x38(); virtual void SetMaskB(int m);
 };
-struct cVisTest_00494390 { V1 V1 V1 virtual bool Test(cISC4Occupant_00494390* o); };
-struct cTypeTest_00494390 { V4 virtual bool Test(uint type); };
+struct cVisTest_00494390 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Test(cISC4Occupant_00494390* o); };
+struct cTypeTest_00494390 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual bool Test(uint type); };
 struct cAnimCoord_00494390 { void SetOccupantAnimation(cISC4Occupant_00494390* o, int v); };
-struct cISC4Location_00494390 { V1 V1 virtual void Release(); V16 V4 V4 V4 V1 virtual bool IsFlagged(); };
+struct cISC4Location_00494390 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual void vfn_0x7c();
+    virtual bool IsFlagged(); };
 struct ARef_00494390 { cISC4Location_00494390* p; ARef_00494390() : p(0) {} void** AsPP(); };
 bool RetainingWallModels_00494390(cISC4Occupant_00494390* o, int a, int b);
 bool FoundationUsesBuildingStyle_00494390(cISC4Occupant_00494390* o);
 bool OccupantUsesBuildingStyle_00494390(cISC4Occupant_00494390* o);
 struct cSC4ModelMaker_00494390 {
-    char pad_0xad0[0x50];
+    char unknown_0x00[0x50];
     bool mDisableHiding;
     char pad_0x51[0x58 - 0x51];
     cVisTest_00494390* m58;
-    char pad_0xad5c[4];
+    char unknown_0x5c[4];
     cTypeTest_00494390* m60;
     char pad_0x64[0x74 - 0x64];
     cAnimCoord_00494390* m74;
@@ -191,4 +198,3 @@ bool cSC4ModelMaker_00494390::AddModels(cISC4Occupant_00494390* o, int a, int b,
     return result;
 }
 #pragma code_seg()
-// submitted: wave17-e; model Claude Opus 5.5

@@ -177,4 +177,3 @@ bool cSC4LotConfiguration_00478AC0::SaveToPropertyHolder(cISCPropertyHolder *hol
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

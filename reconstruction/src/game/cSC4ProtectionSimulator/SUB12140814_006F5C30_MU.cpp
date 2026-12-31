@@ -1,23 +1,25 @@
-//@@block 006F5C30
 #include <list>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V8 V4 V4
-#define V16 V8 V8
 struct Grid_6F5C30_006F5C30;
 void FUN_005e4500_6F5C30_006F5C30(Grid_6F5C30_006F5C30 *g, int w, int h, int cx, int cz, float rad, float peak, float edge);
 void *G20NewArray_6F5C30_006F5C30(unsigned n);
 void G84L_DelArr_6F5C30_006F5C30(void *p);
 struct SimGrid_6F5C30_006F5C30 {
-    V8 V4 virtual int GetWidth(); virtual int GetHeight(); V1 V1
-    virtual float GetCellSize(); V4 V1 V1 V1 virtual Grid_6F5C30_006F5C30 *GetData(); V1 V1 virtual void Fill(int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual int GetWidth(); virtual int GetHeight(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual float GetCellSize();
+        virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+        virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+        virtual Grid_6F5C30_006F5C30 *GetData(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void Fill(int);
 };
 struct ProtInfo_6F5C30_006F5C30 { float x; float z; float radius; int peak; int edge; int pad; };
-struct LotRec_6F5C30_006F5C30 { char pad_0xad0[0x10]; bool valid; float x; float y; float z; unsigned type; char pad_0xad24[8]; };
+struct LotRec_6F5C30_006F5C30 { char unknown_0x00[0x10]; bool valid; float x; float y; float z; unsigned type; char unknown_0x24[8]; };
 struct LotMgr_6F5C30_006F5C30 {
-    V8 V1 V1 virtual bool GetLot(unsigned id, LotRec_6F5C30_006F5C30 *rec);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual bool GetLot(unsigned id, LotRec_6F5C30_006F5C30 *rec);
     virtual unsigned GetCount(unsigned kind);
     virtual void GetLots(unsigned kind, unsigned *out, unsigned *count);
 };
@@ -44,10 +46,13 @@ template <class T> struct TmpArray_6F5C30_006F5C30 {
 };
 class cSC4ProtectionSimulator_6F5C30_006F5C30 {
 public:
-    V8 V4 virtual void GetInfoForType_006F5C30(unsigned type, ProtInfo_6F5C30_006F5C30 *info);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void GetInfoForType_006F5C30(unsigned type, ProtInfo_6F5C30_006F5C30 *info);
     virtual unsigned GetLotKind_006F5C30();
     virtual void GetInfoForBuilding_006F5C30(void *b, ProtInfo_6F5C30_006F5C30 *info);
-    char pad_0xad4[0x78];
+    char unknown_0x04[0x78];
     SimGrid_6F5C30_006F5C30 *grid;
     std::list<void *> buildings;
     void UpdateUnadjustedProtectionGrid();
@@ -84,4 +89,3 @@ void cSC4ProtectionSimulator_6F5C30_006F5C30::UpdateUnadjustedProtectionGrid()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora

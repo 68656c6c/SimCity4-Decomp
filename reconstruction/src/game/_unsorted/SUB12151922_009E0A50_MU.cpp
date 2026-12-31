@@ -83,4 +83,3 @@ WOStreambufIter_009E0A50 __cdecl PutPaddedWString_009E0A50(const unsigned short 
 	return CopyInline_009E0A50(s, s + len, out);
 }
 #pragma code_seg()
-// submitted: noratheexplora

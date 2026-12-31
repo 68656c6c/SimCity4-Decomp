@@ -1,14 +1,12 @@
-//@@block 00779E50
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Wn { V1 virtual void add(); virtual void rel(); V16 V16 V16 V4 V4 V4 V1 virtual void f100(unsigned); V1 V1 V1 virtual void f110(unsigned, int); };
 struct SB;
-struct Fac { V1 V1 virtual void rel(); virtual Wn* mk(); V1 V1 virtual void set(unsigned, int); virtual void setl(SB*); };
-struct Cm { V1 V1 V1 virtual char get(unsigned, unsigned, Fac**); };
+struct Fac { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void rel(); virtual Wn* mk(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void set(unsigned, int); virtual void setl(SB*); };
+struct Cm { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char get(unsigned, unsigned, Fac**); };
 Cm* FUN_0090ddf1();
 struct SB {
   char pad_u1[0xc]; Wn* m_c; char pad_u2[0x10]; int m_20; int m_24; int m_28;

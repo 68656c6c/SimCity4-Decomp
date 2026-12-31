@@ -1,13 +1,17 @@
 #include <vector>
 typedef unsigned int uint;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Stream_007A2150 { V4 V1 virtual void U8(char* v); V1 virtual void U16(short* v); virtual void U32(uint* v); virtual void I32(int* v); };
-struct RObj_007A2150 { V1 virtual void AddRef(); virtual void Release(); };
-struct Net_007A2150 { V16 V1 V1 virtual RObj_007A2150* A(); virtual RObj_007A2150* B(); };
+struct Stream_007A2150 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void U8(char* v); virtual void vfn_0x18(); virtual void U16(short* v); virtual void U32(uint* v); virtual void I32(int* v); };
+struct RObj_007A2150 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
+struct Net_007A2150 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual RObj_007A2150* A(); virtual RObj_007A2150* B(); };
 Net_007A2150* FUN_00602680_007A2150();
 struct IW_007A2150 { int v; IW_007A2150() {} IW_007A2150(int x) : v(x) {} };
 struct IVec8_007A2150 : std::vector<int> { void resize(size_type n, const int& x); };
@@ -16,7 +20,7 @@ template <class T> __forceinline void Assign(T*& dst, T* src)
     if (dst != src) { if (src) src->AddRef(); T* old = dst; dst = src; if (old) old->Release(); }
 }
 struct Filter_007A2150 {
-    char pad_0xad0[8];
+    char unknown_0x00[8];
     IVec8_007A2150 m8;
     std::vector<IW_007A2150> m14;
     RObj_007A2150* m20;
@@ -89,4 +93,3 @@ bool Filter_007A2150::Read(Stream_007A2150* s)
     return FUN_005e97e0_007A2150(s);
 }
 #pragma code_seg()
-// submitted: pilot1-c; model claude-opus-5-5

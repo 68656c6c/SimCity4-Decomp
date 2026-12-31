@@ -421,4 +421,3 @@ GINFO_00A10BC0 *__stdcall SHAPE_info_A10BC0_00A10BC0(ShapeInstance_00A10BC0 *ins
 	return info;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,13 +1,15 @@
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct I524b_00524AB0 { V1 V1 virtual void Release(); V4 V1 V1 virtual bool Test(int); };
-struct I524a_00524AB0 { virtual bool QI(unsigned, I524b_00524AB0**); V4 V1 V1 V1 virtual void GetPos(cS3DVector3*); };
+struct I524b_00524AB0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual bool Test(int); };
+struct I524a_00524AB0 { virtual bool QI(unsigned, I524b_00524AB0**);
+    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3*); };
 extern float DAT_00b227e0_00524AB0;
 float FUN_005d6f90_00524AB0(cS3DVector3*, float*);
-struct T524_00524AB0 { void* vt; char pad_0xad[8]; int m0c; float m10; float m14; float m18; bool F(I524a_00524AB0* p); };
+struct T524_00524AB0 { void* vt; char unknown_0x04[8]; int m0c; float m10; float m14; float m18; bool F(I524a_00524AB0* p); };
 #pragma code_seg(".text$00524AB0")
 bool T524_00524AB0::F(I524a_00524AB0* p)
 {

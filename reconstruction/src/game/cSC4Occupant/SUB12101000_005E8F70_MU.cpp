@@ -172,5 +172,3 @@ bool __cdecl F_005E8F70_005E8F70(unsigned g, unsigned id)
     return r;
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: recorded draft never sets r (r = true after break is dead) so it always returns false, and it compares the array against the first argument; the original takes a second argument (the id searched for)

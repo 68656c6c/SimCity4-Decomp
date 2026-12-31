@@ -1,4 +1,3 @@
-//@@block 005A9D80
 struct VA_9D80_005A9D80 { int a, b, c; VA_9D80_005A9D80 &operator=(const VA_9D80_005A9D80 &); };
 struct VB_9D80_005A9D80 { int a, b, c; VB_9D80_005A9D80 &operator=(const VB_9D80_005A9D80 &); };
 struct E_9D80_005A9D80

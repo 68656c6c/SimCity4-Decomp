@@ -151,4 +151,3 @@ bool cSCResourceCatalogView_00685D70::addResource()
     return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -294,4 +294,3 @@ void FUN_0045d690_0045D690()
 	DAT_00b43d58_0045D690->AddCallback(FUN_0045d310_0045D690, DAT_00b43d58_0045D690);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

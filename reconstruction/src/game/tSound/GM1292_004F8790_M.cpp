@@ -1,7 +1,6 @@
-//@@block 004F8790
-int FUN_0090cf54(unsigned);
+void *RZSTLAlloc(unsigned size);
 
-__forceinline int Buy_004f8790() { int n = FUN_0090cf54(0xc); *(int *)n = n; *(int *)(n + 4) = n; return n; }
+__forceinline int Buy_004f8790() { int n = (int)RZSTLAlloc(0xc); *(int *)n = n; *(int *)(n + 4) = n; return n; }
 #include <list>
 extern float g_b21af0;
 struct tSound {

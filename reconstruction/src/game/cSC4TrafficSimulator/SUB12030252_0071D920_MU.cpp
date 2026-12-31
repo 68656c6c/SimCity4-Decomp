@@ -1,9 +1,5 @@
-//@@block 0071D920
 typedef unsigned char uchar;
 typedef unsigned short ushort;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
 void RZFree__0071D920(void* p);
 struct S16__0071D920 { int a, b, c, d; };
 struct Trip__0071D920 {
@@ -12,7 +8,7 @@ struct Trip__0071D920 {
 };
 struct Node__0071D920 { Node__0071D920* next; Node__0071D920* prev; Trip__0071D920 t; };
 struct List__0071D920 { Node__0071D920* head; };
-struct Src__0071D920 { V1 V1 V1 virtual List__0071D920* v3(); V1 virtual S16__0071D920* v5(S16__0071D920* r); };
+struct Src__0071D920 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual List__0071D920* v3(); virtual void vfn_0x10(); virtual S16__0071D920* v5(S16__0071D920* r); };
 struct TS__0071D920 {
   char pad_u1[0x914]; int f914; char pad_0x918[0x26];
   int f940, f944, f948, p94c, f950, f954, f958, f95c, f960, f964, f968;
@@ -123,8 +119,7 @@ void TS__0071D920::ConfirmTrips(Src__0071D920* src)
                                         {
                                             S16__0071D920 s1;
                                             S16__0071D920* r1 = src->v5(&s1);
-                                            S16__0071D920 a_201 = *r1;
-                                            Apply(t, t->f18, a_201, t->f20, t->f22, 0, t->k0);
+                                            Apply(t, t->f18, *r1, t->f20, t->f22, 0, t->k0);
                                             S16__0071D920 s2;
                                             S16__0071D920* r2 = src->v5(&s2);
                                             Apply(r, t->f18, *r2, t->f20, t->f22, 1, t->k0);
@@ -184,4 +179,3 @@ void TS__0071D920::ConfirmTrips(Src__0071D920* src)
     }
 }
 #pragma code_seg()
-// submitted: wave13-d; model claude-opus-5-5

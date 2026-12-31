@@ -1,13 +1,14 @@
-//@@block 00433EB0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Ref_00433EB0 { V1 virtual void AddRef(); virtual void Release(); };
+struct Ref_00433EB0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct ARef_00433EB0 { Ref_00433EB0* p; __forceinline ARef_00433EB0& operator=(Ref_00433EB0* o) { Ref_00433EB0* old = p; if (o != old) { if (o) o->AddRef(); p = o; if (old) old->Release(); } return *this; } };
-struct MsgS_00433EB0 { V4 V1 virtual void Add(void*, unsigned); };
+struct MsgS_00433EB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Add(void*, unsigned); };
 extern MsgS_00433EB0* DAT_00b43ccc_00433EB0;
-struct Fac_00433EB0 { V4 V1 V1 virtual void Create(Ref_00433EB0**); };
+struct Fac_00433EB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Create(Ref_00433EB0**); };
 extern Fac_00433EB0* DAT_00b43da8_00433EB0;
 extern Ref_00433EB0* DAT_00b43dbc_00433EB0;
 extern "C" MsgS_00433EB0* FUN_00602600_00433EB0();

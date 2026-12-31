@@ -1,17 +1,20 @@
-//@@block 00493B90
 #include <vector>
-#define WP_(a,b) a##b
-#define WP(a,b) WP_(a,b)
-#define W1 virtual void WP(wslot,__COUNTER__)();
-#define W4 W1 W1 W1 W1
-struct Q93R_00493B90 { virtual int q0_00493B90(); virtual void AddRef(); virtual void Release(); W4 W1 virtual void SetShown(bool); };
+struct Q93R_00493B90 { virtual int q0_00493B90(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void SetShown(bool); };
 struct cISC4Occupant_3B90_00493B90 {
     virtual int q0_00493B90(); virtual void AddRef(); virtual void Release();
-    W4 W4 W4 W4
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
     virtual Q93R_00493B90 *f19();
-    W4 W4 W1
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70();
     virtual void f29(int);
-    W1
+    virtual void vfn_0x78();
     virtual void f31(int);
 };
 template <class T> struct cRZAutoRefCount_3B90_00493B90 {
@@ -22,8 +25,8 @@ template <class T> struct cRZAutoRefCount_3B90_00493B90 {
     T *operator->() const { return p; }
     operator T *() const { return p; }
 };
-struct Q93A_00493B90 { W4 virtual bool f4(unsigned int); };
-struct Q93B_00493B90 { W1 W1 W1 virtual bool f3(cISC4Occupant_3B90_00493B90 *); };
+struct Q93A_00493B90 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual bool f4(unsigned int); };
+struct Q93B_00493B90 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool f3(cISC4Occupant_3B90_00493B90 *); };
 struct cSC4AnimationCoordinator_3B90_00493B90 { void SetOccupantAnimation(cISC4Occupant_3B90_00493B90 *, bool); };
 struct DeferredOccupantOperation_3B90_00493B90 {
     cRZAutoRefCount_3B90_00493B90<cISC4Occupant_3B90_00493B90> occ_00493B90;

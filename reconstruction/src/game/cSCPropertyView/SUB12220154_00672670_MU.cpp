@@ -174,4 +174,3 @@ cont:
   g_propertyInfos_00672670.At(&info.id)->Set(&info);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

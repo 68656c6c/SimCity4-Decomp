@@ -66,4 +66,3 @@ bool cSC4PylonOccupant_005F0F40::Pick(Pk5_005F0F40 *p)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

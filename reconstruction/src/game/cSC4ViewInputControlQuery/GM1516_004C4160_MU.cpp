@@ -1,4 +1,3 @@
-//@@block 004C4160
 #include "cS3DVector3.h"
 #include "cISC4City.h"
 #include "cISC4LotManager.h"
@@ -73,6 +72,3 @@ int __cdecl F_004C53A0(P_4C41_004C4160 *occupant)
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4ViewInputControlQuery/GM1516_004C4160_MU.cpp
-// merge-vas: 004C53A0

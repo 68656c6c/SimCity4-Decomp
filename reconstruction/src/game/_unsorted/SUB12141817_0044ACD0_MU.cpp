@@ -1,4 +1,3 @@
-//@@block 0044ACD0
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
@@ -99,4 +98,3 @@ App44_0044ACD0::App44_0044ACD0(int name)
     OnAppCreate601C00_0044ACD0(&vtc);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

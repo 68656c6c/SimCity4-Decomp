@@ -1,4 +1,3 @@
-//@@block 005080C0
 extern "C" double sqrt(double);
 extern "C" double fabs(double);
 #pragma intrinsic(sqrt, fabs)
@@ -218,4 +217,3 @@ void cSC4Automaton_005080C0::MoveTo(const cS3DVector3_005080C0 *position, const 
     FinishMove_005080C0(moved, turned);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

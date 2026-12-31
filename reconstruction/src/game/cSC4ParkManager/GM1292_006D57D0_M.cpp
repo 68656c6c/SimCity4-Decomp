@@ -1,4 +1,3 @@
-//@@block 006D57D0
 struct B0_6D { virtual void a0(); };
 struct B1_6D { virtual void b0(); };
 struct B2_6D { virtual void c0(); };

@@ -31,4 +31,3 @@ void cMpegBitReader_00A67541::Rewind(unsigned bytes)
         cache = buf[(pos - 1) & 0xfff] << (32 - bitsLeft);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

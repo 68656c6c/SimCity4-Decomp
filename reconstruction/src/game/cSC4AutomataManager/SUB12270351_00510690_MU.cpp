@@ -3,7 +3,6 @@
 #include "cISC4City.h"
 #include "cISC4CitySituationManager.h"
 #include "cISCPropertyHolder.h"
-//@@block 00510690
 #define V4_00510690(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
 struct ResourceKey_00510690 { uint32_t type, group, instance; };
@@ -18,7 +17,7 @@ public:
 class cSC4OccupantGroupManager_00510690
 {
 public:
-    V4_00510690(0) virtual void vfn_0x10_00510690(); virtual void vfn_0x14_00510690();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10_00510690(); virtual void vfn_0x14_00510690();
     virtual cSC4OccupantGroupTemplate_00510690 *GetGroupTemplate(uint32_t id);
 };
 
@@ -56,7 +55,7 @@ public:
 class cISC4Occupant_00510690
 {
 public:
-    V4_00510690(0) virtual void vfn_0x10_00510690(); virtual void vfn_0x14_00510690();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10_00510690(); virtual void vfn_0x14_00510690();
     virtual cISCPropertyHolder *AsPropertyHolder();
 private:
     char pad_0x04[0x20 - 8];
@@ -169,4 +168,3 @@ cSC4Automaton_00510690 *cSC4AutomataManager_00510690::CreateAutomatonInternal(ui
     return newAutomaton;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

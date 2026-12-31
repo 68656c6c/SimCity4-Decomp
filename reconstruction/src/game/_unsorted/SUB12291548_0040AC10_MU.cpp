@@ -48,44 +48,9 @@ public:
 };
 
 struct sPct_0040AC10 { sPct_0040AC10() {} float v; };   // SC4Percentage (0..1)
-class cISC4MySimI_0040AC10 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0;
-	virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0;
-	virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0;
-	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0; virtual void S26() = 0;
-	virtual void S27() = 0; virtual void S28() = 0; virtual void S29() = 0; virtual void S30() = 0;
-	virtual void S31() = 0; virtual void S32() = 0; virtual void S33() = 0; virtual void S34() = 0;
-	virtual void S35() = 0; virtual void S36() = 0; virtual void S37() = 0; virtual void S38() = 0;
-	virtual void S39() = 0; virtual void S40() = 0; virtual void S41() = 0; virtual void S42() = 0;
-	virtual void S43() = 0; virtual void S44() = 0; virtual void S45() = 0; virtual void S46() = 0;
-	virtual void S47() = 0; virtual void S48() = 0; virtual void S49() = 0;
-	virtual int DistanceToClosest(uint32_t type) = 0;          // +0xC8
-	virtual int DistanceToClosestSpecial(uint32_t type) = 0;   // +0xCC
-	virtual sPct_0040AC10 LocalSchoolGrade(uint32_t type) = 0;          // +0xD0
-	virtual sPct_0040AC10 LocalHospitalGrade(uint32_t type) = 0;        // +0xD4
-	virtual void S54() = 0; virtual void S55() = 0; virtual void S56() = 0; virtual void S57() = 0;
-	virtual void S58() = 0; virtual void S59() = 0; virtual void S60() = 0; virtual void S61() = 0;
-	virtual void S62() = 0; virtual void S63() = 0; virtual void S64() = 0; virtual void S65() = 0;
-	virtual void S66() = 0;
-	virtual bool CreateDispatchTool() = 0;                     // +0x10C
-};
 
 class cISC4AdviceI_0040AC10;
 
-class cISC4GroupObjectI_0040AC10 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0;
-	virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0;
-	virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0;
-	virtual bool IsInGroup(int group) = 0;                 // +0x58
-};
 class cINdCancelI_0040AC10 : public cIGZUnknown
 {
 public:
@@ -161,15 +126,6 @@ public:
 	virtual uint32_t DayNumber() const = 0;
 };
 
-class cSC4RewardAdvisorI_0040AC10 : public cIGZUnknown
-{
-public:
-	bool Fn411F50(int id);     // 0x00411F50
-	int Fn411F10(int id);      // 0x00411F10
-};
-unsigned long __cdecl RZHexToULong_0040AC10(const char *text);      // 0x0090FCEF
-int __cdecl CombineGuids_0040AC10(int a, int b);                    // 0x004177B0
-
 struct sCondStatus_0040AC10
 {
 	uint8_t status;
@@ -212,28 +168,6 @@ public:
 	virtual cIGZUnknown *GetTutorialData() = 0;            // +0x90
 };
 extern cITutorialI_0040AC10 *gGame_0040AC10;     // 0x00B43C94 (inferred: the object whose +0x90 slot returns the tutorial data)
-
-class cITutorialDataI_0040AC10 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0; virtual void S04() = 0; virtual void S05() = 0; virtual void S06() = 0;
-	virtual void S07() = 0; virtual void S08() = 0; virtual void S09() = 0; virtual void S10() = 0;
-	virtual void S11() = 0; virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0;
-	virtual void S15() = 0; virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0;
-	virtual void S19() = 0; virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0;
-	virtual void S23() = 0; virtual void S24() = 0; virtual void S25() = 0; virtual void S26() = 0;
-	virtual void S27() = 0; virtual void S28() = 0; virtual void S29() = 0; virtual void S30() = 0;
-	virtual void S31() = 0; virtual void S32() = 0; virtual void S33() = 0; virtual void S34() = 0;
-	virtual void S35() = 0; virtual void S36() = 0; virtual void S37() = 0; virtual void S38() = 0;
-	virtual void S39() = 0; virtual void S40() = 0; virtual void S41() = 0; virtual void S42() = 0;
-	virtual void S43() = 0; virtual void S44() = 0; virtual void S45() = 0; virtual void S46() = 0;
-	virtual void S47() = 0; virtual void S48() = 0; virtual void S49() = 0; virtual void S50() = 0;
-	virtual void S51() = 0; virtual void S52() = 0; virtual void S53() = 0; virtual void S54() = 0;
-	virtual void S55() = 0; virtual void S56() = 0; virtual void S57() = 0; virtual void S58() = 0;
-	virtual void S59() = 0; virtual void S60() = 0; virtual void S61() = 0; virtual void S62() = 0;
-	virtual void S63() = 0; virtual void S64() = 0;
-	virtual int GetLesson() = 0;                           // +0x104
-};
 
 extern cIGZMessageServer2 *gMessageServer_0040AC10;   // 0x00B43CCC
 
@@ -292,5 +226,3 @@ int __cdecl LUAExtension_nd_cancel_0040AC10(lua_State_0040AC10 *L)
     return 0;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

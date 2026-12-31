@@ -1,4 +1,3 @@
-//@@block 005D88A0
 struct Str_5D88A0 { int p, a, b; void Init_004089B0(int s, int off, int n, char *al); };
 struct Obj_5D88A0 { void *vt; Str_5D88A0 s; int z; int f14; int f18; };
 struct Node_5D88A0 { int c; void *pa, *l, *r; Obj_5D88A0 v; };

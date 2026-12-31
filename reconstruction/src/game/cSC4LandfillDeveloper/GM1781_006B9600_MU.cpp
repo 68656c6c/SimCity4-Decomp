@@ -1,9 +1,5 @@
-//@@block 006B9600
 #include <list>
 #include <algorithm>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
 struct Grid6_006B9600 {
     int x0, y0, x1, y1; int p10; unsigned w, h; int p1c; unsigned** rows;
     bool Test(int x, int y) {
@@ -14,8 +10,8 @@ struct Grid6_006B9600 {
         return false;
     }
 };
-struct Zone6_006B9600 { V1 V1 virtual void Destroy(); char pad_0xad[8]; Grid6_006B9600* grid; void DezoneCell(int, int, int, int); bool Shutdown(); };
-struct Dev6_006B9600 { char pad_0xad[0x30]; std::list<Zone6_006B9600*> zones; void RemoveZone(Zone6_006B9600*, bool); };
+struct Zone6_006B9600 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Destroy(); char unknown_0x04[8]; Grid6_006B9600* grid; void DezoneCell(int, int, int, int); bool Shutdown(); };
+struct Dev6_006B9600 { char unknown_0x00[0x30]; std::list<Zone6_006B9600*> zones; void RemoveZone(Zone6_006B9600*, bool); };
 #pragma code_seg(".text$006B9600")
 void Dev6_006B9600::RemoveZone(Zone6_006B9600* z, bool dezone)
 {

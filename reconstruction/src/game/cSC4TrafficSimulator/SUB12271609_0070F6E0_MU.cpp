@@ -1,14 +1,8 @@
-//@@block 0070F6E0
 // cSC4TrafficSimulator_0070F6E0: marks for every cell of the map which trip purposes the lot on it has capacity for, and counts the
 // lots for each purpose. Works in time slices. Class, member and method names are inferred.
 #include <vector>
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
-#define VP_(a, b) a##b
-#define VP(a, b) VP_(a, b)
-#define V1 virtual void VP(vslot_, __COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 
 __int64 ReadTimeStamp_0070F6E0();                                // rdtsc, expanded in the binary
 // work done per time slice, remembered between calls
@@ -109,7 +103,11 @@ extern cISC4LotManager *DAT_00b43d08_0070F6E0;
 class cSC4TrafficSimulator_0070F6E0
 {
 public:
-	V16 V4
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual int GetMaxTripCapacity_0070F6E0(cISCPropertyHolder *lot, uint32_t purpose);   // +0x50
 	bool UpdateTripSources(const __int64 &deadline_0070F6E0);
 private:
@@ -165,4 +163,3 @@ bool cSC4TrafficSimulator_0070F6E0::UpdateTripSources(const __int64 &deadline_00
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

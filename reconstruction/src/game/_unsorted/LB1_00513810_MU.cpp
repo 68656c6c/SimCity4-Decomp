@@ -1,4 +1,3 @@
-//@@block 00513810
 struct G204V_00513810_00513810 {
 	void **s, **f, **e;
 	void **AllocCopy_0050BC60_00513810(unsigned n, void **a, void **b);
@@ -7,7 +6,7 @@ struct G204V_00513810_00513810 {
 void **__cdecl G204_Copy_005105C0_00513810(void **a, void **b, void **d, char *t, int z);
 void __cdecl G204_Destroy_00511040_00513810(void **a, void **b, char *t);
 void **__cdecl G204_UCopy_0050BA20_00513810(void **a, void **b, void **d, char *t);
-void __cdecl G204_Free_0090CF63_00513810(void *p);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$00513810")
 G204V_00513810_00513810 &G204V_00513810_00513810::operator=(G204V_00513810_00513810 &x)
 {
@@ -16,7 +15,7 @@ G204V_00513810_00513810 &G204V_00513810_00513810::operator=(G204V_00513810_00513
         if (n > (unsigned)(e - s)) {
             void **tmp = AllocCopy_0050BC60_00513810(n, x.s, x.f);
             { char tg; G204_Destroy_00511040_00513810(s, f, &tg); }
-            if (s) G204_Free_0090CF63_00513810(s);
+            if (s) RZSTLFree(s);
             s = tmp;
             e = tmp + n;
         } else if ((unsigned)(f - s) >= n) {

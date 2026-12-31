@@ -1,4 +1,3 @@
-//@@block 00567310
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -106,8 +105,3 @@ void cSC4Watercraft_00567310::LoadDriveParameters()
     d[39] = 1.0f;
 }
 #pragma code_seg()
-
-
-
-
-// submitted: wave17-f; model claude-opus-5-5

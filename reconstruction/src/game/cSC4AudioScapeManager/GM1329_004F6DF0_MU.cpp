@@ -1,4 +1,3 @@
-//@@block 004F6DF0
 
 extern float G1329g_00b21ae8_004F6DF0;
 struct G1329P_004F6DF0_004F6DF0 { float u_004F6DF0, v; G1329P_004F6DF0_004F6DF0(float a, float b) : u_004F6DF0(a), v(b) {} };

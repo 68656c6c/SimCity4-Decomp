@@ -234,4 +234,3 @@ void SC4MarkedCellView_007DC3A0::DrawCells(SC4DrawContext_007DC3A0 *context, con
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

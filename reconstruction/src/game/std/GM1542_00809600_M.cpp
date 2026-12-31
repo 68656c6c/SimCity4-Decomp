@@ -1,4 +1,3 @@
-//@@block 00809600
 #include <hash_set>
 struct H809 { size_t operator()(unsigned long v) const { return v >> 2; } };
 template class std::hash_set<unsigned long, H809>;

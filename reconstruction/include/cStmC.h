@@ -21,7 +21,7 @@ struct cStmC
 	char pad_0x30[0x38 - 0x30];
 	char name[0x14];
 	bool flag4C;
-	char pad_0xad4d[3];
+	char unknown_0x4d[3];
 	uint32_t value50;
 	char *buffer54;
 	uint32_t lockCount;

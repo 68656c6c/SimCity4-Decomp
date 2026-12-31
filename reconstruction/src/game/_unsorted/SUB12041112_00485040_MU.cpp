@@ -21,10 +21,9 @@ public:
     void Rebuild_00485040();
     void Refresh_00485040();
     void Nudge(Obj_485040_00485040* o, int key, unsigned int mods);
-    char pad_0xad[0x128];
+    char unknown_0x04[0x128];
     bool dirty;
 };
-//@@block 00485040
 #pragma code_seg(".text$00485040")
 void View_485040_00485040::Nudge(Obj_485040_00485040* o, int key, unsigned int mods)
 {
@@ -72,5 +71,3 @@ void View_485040_00485040::Nudge(Obj_485040_00485040* o, int key, unsigned int m
     Redraw_00485040();
 }
 #pragma code_seg()
-// submitted: wave29-b; model claude-opus-5-5
-// fixes-bug: draft reads the int modifier mask as a float, drops the 4.0 multiply for bit 0 and calls the vtable slot 0x170 after return

@@ -72,7 +72,7 @@ struct G194L_0076EE90_0076EE90 {
     ~G194L_0076EE90_0076EE90();
 };
 struct G194_0076EE90_0076EE90 {
-    char pad_0xad[0x10];
+    char unknown_0x00[0x10];
     G194A_0076EE90_0076EE90 *w;
     void M(unsigned id, char flag);
 };

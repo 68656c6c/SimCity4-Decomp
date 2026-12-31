@@ -1,9 +1,11 @@
 #include "cISC4LineItem.h"
 #include "cISC4Occupant.h"
 #include "SC4Percentage.h"
-#define V1_6D52_006D5200(a) virtual void a();
-struct Sa_6D52_006D5200 { V1_6D52_006D5200(s0) V1_6D52_006D5200(s1) V1_6D52_006D5200(s2) V1_6D52_006D5200(s3) V1_6D52_006D5200(s4) virtual int Create(unsigned c, unsigned i, void *out); };
-struct Sb_6D52_006D5200 { V1_6D52_006D5200(a0) V1_6D52_006D5200(a1) V1_6D52_006D5200(a2) virtual void *Alloc(int n); virtual void Free(void *p); };
+struct Sa_6D52_006D5200 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int Create(unsigned c, unsigned i, void *out); };
+struct Sb_6D52_006D5200 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *Alloc(int n); virtual void Free(void *p); };
 struct Hold_6D52_006D5200 { Sb_6D52_006D5200 *p; void F_00411870_006D5200(); };
 Sa_6D52_006D5200 *__cdecl GetSrv_8793EC_6D52_006D5200();
 extern Sb_6D52_006D5200 *g_B207E4_6D52_006D5200;
@@ -98,6 +100,3 @@ void cSC4ParkManager::RemoveOccupant(cISC4Occupant *occupant)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/GM1736_006D5200_MU.cpp
-// merge-vas: 006D5280

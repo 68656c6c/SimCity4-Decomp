@@ -51,4 +51,3 @@ void cSC4AudioAmbienceLayer_004E6070::_GetEquallyDistributedPositions(PositionLi
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

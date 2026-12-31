@@ -90,4 +90,3 @@ void MpegDecoder_00A69936::Hybrid(int ch, int gr, float *xr)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

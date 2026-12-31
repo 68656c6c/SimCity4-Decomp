@@ -324,4 +324,3 @@ bool cSC4SubBudgetWindow_0078B120::on_button_activated(cIGZWin* w, uint32_t id)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

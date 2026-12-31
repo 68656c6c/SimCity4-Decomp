@@ -2,8 +2,6 @@
 #include <vector>
 #include "cS3DVector3.h"
 #include "cISC4Occupant.h"
-#define SLOT_006F9BF0(n) virtual void vfn_0x##n();
-#define SLOT4_006F9BF0(n) SLOT_006F9BF0(n##0) SLOT_006F9BF0(n##4) SLOT_006F9BF0(n##8) SLOT_006F9BF0(n##c)
 
 class cISCPropertyHolder;
 bool GetPropertyValue_006F9BF0(cISCPropertyHolder *holder, unsigned int id, float &value);          // 0x5FD4F0
@@ -16,21 +14,29 @@ typedef std::list<cCell_006F9BF0> tCellList_006F9BF0;
 class cCoverageMap_006F9BF0
 {
 public:
-	SLOT4_006F9BF0(0) SLOT4_006F9BF0(1) SLOT4_006F9BF0(2)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual int GetCellCountX();                       // +0x30
 	virtual int GetCellCountZ();                       // +0x34
 	virtual float GetCellSize();                       // +0x38
-	SLOT_006F9BF0(3c)
+	virtual void vfn_0x3c();
 	virtual float vfn_0x40();
-	SLOT_006F9BF0(44) SLOT_006F9BF0(48) SLOT_006F9BF0(4c) SLOT_006F9BF0(50) SLOT_006F9BF0(54)
+	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+	virtual void vfn_0x54();
 	virtual unsigned char GetCellValue(int x, int z);   // +0x58
-	SLOT_006F9BF0(5c) SLOT_006F9BF0(60) SLOT_006F9BF0(64)
+	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
 	virtual void SetCellValue(int x, int z, unsigned char value);   // +0x68
 };
 class cPopulationMap_006F9BF0
 {
 public:
-	SLOT4_006F9BF0(0) SLOT4_006F9BF0(1) SLOT4_006F9BF0(2) SLOT4_006F9BF0(3) SLOT4_006F9BF0(4) SLOT_006F9BF0(50) SLOT_006F9BF0(54)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual unsigned short GetCellValue(int x, int z);  // +0x58
 };
 class cSC4ResidentialSimulator_006F9BF0
@@ -90,4 +96,3 @@ void cSC4ResidentialSimulator_006F9BF0::AddCoverage(std::vector<cCoverageMap_006
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

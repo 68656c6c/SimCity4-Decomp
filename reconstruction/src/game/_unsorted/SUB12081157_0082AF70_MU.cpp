@@ -48,4 +48,3 @@ void C82_0082AF70::Attach(IA *pa, IB_0082AF70 *pb)
     a->Set(0);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

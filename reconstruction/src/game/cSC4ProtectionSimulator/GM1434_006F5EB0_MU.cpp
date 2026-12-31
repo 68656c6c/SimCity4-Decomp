@@ -1,9 +1,8 @@
-//@@block 006F5EB0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct G705_006F5EB0 { V4 V4 V4 virtual int W(); virtual int H(); };
+struct G705_006F5EB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual int W(); virtual int H(); };
 struct P705_006F5EB0 { char pad_u1[0x78]; G705_006F5EB0* grid; char pad_0x7c[0x98 - 0x7c]; float scale; void Calc(int, int, int, char**, char**); };
 #define CELL705(i) \
     { \

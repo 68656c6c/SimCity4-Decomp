@@ -1,4 +1,3 @@
-//@@block 006335E0
 typedef unsigned char u8_006335E0;
 struct Cell_006335E0 { int x, y; int p[4]; unsigned net[1]; };
 extern int DAT_00aa89f8_006335E0[];
@@ -67,4 +66,3 @@ void NetTool_006335E0::MarkExtendingDiagonalEdges(Cell_006335E0 *cell, bool *out
     }
 }
 #pragma code_seg()
-// submitted: wave13-b; model claude-opus-5-5

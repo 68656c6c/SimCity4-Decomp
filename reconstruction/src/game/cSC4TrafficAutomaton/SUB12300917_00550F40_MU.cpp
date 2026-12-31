@@ -37,7 +37,9 @@ class cRZRandom_00550F40;   // the generator at 0x00B21D78
 class cISC4PathInfo_00550F40
 {
 public:
-	V4 V4 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20();
 	// Picks one of the paths from an edge; 0xff as the other edge stands for any.
 	virtual void *GetRandomPathWildcard(int travelType, uint8_t fromEdge, uint8_t toEdge, cRZRandom_00550F40 *random, uint32_t *pathId, float *length);   // +0x24
 };
@@ -50,7 +52,10 @@ struct tTileInfo_00550F40
 class cISC4TrafficNetwork
 {
 public:
-	V4 V4 V4 V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual tTileInfo_00550F40 *GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, uint8_t edge, bool create, int travelType);   // +0x3c
 };
 
@@ -132,4 +137,3 @@ bool cSC4TrafficAutomaton::ChooseLookaheadTileByDensity(const tLookaheadNode_005
 	return false;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

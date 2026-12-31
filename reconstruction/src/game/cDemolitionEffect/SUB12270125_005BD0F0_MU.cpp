@@ -1,8 +1,4 @@
 // The cell region under a demolition effect is demolished; the callback carries the effect flags of the description.
-#define SLOT_(a, b) a##b
-#define SLOT(a, b) SLOT_(a, b)
-#define S1 virtual void SLOT(slot_, __COUNTER__)();
-#define S4 S1 S1 S1 S1
 
 #include "cRZRect.h"
 #include "cISC4City.h"
@@ -85,7 +81,8 @@ public:
 class cISC4Demolition_005BD0F0
 {
 public:
-	S4 S1 S1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void DemolishRegion(bool demolish, cCellRegion_005BD0F0 &region, int privilege, unsigned int flags, bool showEffects,
 		cDemolitionCallback_005BD0F0 *callback, void *position, int a, int b, int c, int d);   // +0x18
 };
@@ -133,6 +130,3 @@ void cDemolitionEffect_005BD0F0::Demolish()
 	callback->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005BD0F0
-// submitted: noratheexplora; model Claude Opus 5.6

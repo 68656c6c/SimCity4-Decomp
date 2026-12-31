@@ -1,10 +1,3 @@
-//@@block 004B4AF0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Item4BF0_s004B4AF0_004B4AF0 { unsigned key; float a; float b; short c; };
 struct Less4BF0_s004B4AF0_004B4AF0 {};
 struct IVec4BF0_s004B4AF0_004B4AF0 { Item4BF0_s004B4AF0_004B4AF0* b; Item4BF0_s004B4AF0_004B4AF0* e; Item4BF0_s004B4AF0_004B4AF0* c; void push_back(const Item4BF0_s004B4AF0_004B4AF0&); };
@@ -12,7 +5,12 @@ struct VV4BF0_s004B4AF0_004B4AF0 { IVec4BF0_s004B4AF0_004B4AF0* b; IVec4BF0_s004
 struct R4BF0_s004B4AF0_004B4AF0 { void* vt; VV4BF0_s004B4AF0_004B4AF0 v; };
 Item4BF0_s004B4AF0_004B4AF0* FUN_004ae460_004B4AF0(Item4BF0_s004B4AF0_004B4AF0*, Item4BF0_s004B4AF0_004B4AF0*, const Item4BF0_s004B4AF0_004B4AF0&, const Less4BF0_s004B4AF0_004B4AF0&);
 extern float DAT_00b217e4_004B4AF0;
-struct Obj4BF0_s004B4AF0_004B4AF0 { V16 virtual R4BF0_s004B4AF0_004B4AF0* Get(int);
+struct Obj4BF0_s004B4AF0_004B4AF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual R4BF0_s004B4AF0_004B4AF0* Get(int);
     int* Lookup(int, int, int, unsigned char, unsigned char); };
 #pragma code_seg(".text$004B4AF0")
 int* Obj4BF0_s004B4AF0_004B4AF0::Lookup(int p1, int p2, int p3, unsigned char p4, unsigned char p5)
@@ -39,8 +37,7 @@ int* Obj4BF0_s004B4AF0_004B4AF0::Lookup(int p1, int p2, int p3, unsigned char p4
             Item4BF0_s004B4AF0_004B4AF0* e = s->e;
             {
                 Item4BF0_s004B4AF0_004B4AF0 k;
-                unsigned char c_10 = p4;
-                k.key = (((unsigned)p3 << 16) | c_10) << 8 | p5;
+                k.key = (((unsigned)p3 << 16) | p4) << 8 | p5;
                 k.a = 0.0f;
                 k.b = 0.0f;
                 k.c = 0;

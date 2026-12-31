@@ -1,4 +1,3 @@
-//@@block 00615BB0
 struct Lk_00615BB0 { virtual void vfn_0x0(); virtual void Lock(); virtual void Unlock(); };
 struct Al_00615BB0 { void *m5b9fc0(unsigned); };
 struct LkObj_00615BB0_00615BB0 { int vt; };

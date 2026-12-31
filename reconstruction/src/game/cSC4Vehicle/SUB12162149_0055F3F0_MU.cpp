@@ -1,19 +1,21 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 #include "cS3DVector3.h"
 
 template <class T> struct W_prmw_0055F3F0 { T v; W_prmw_0055F3F0() {} W_prmw_0055F3F0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0055F3F0 &operator=(T x) { v = x; return *this; } };
-// ---- end generated types ----
-//@@block 0055F3F0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Sound_0055F3F0 { V1 virtual void AddRef(); virtual void Release(); virtual void Start(int); virtual void Stop(int); V1 V1 V1 virtual void SetXf(void*); };
+struct Sound_0055F3F0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void Start(int); virtual void Stop(int);
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void SetXf(void*); };
 struct Stats_0055F3F0 { char p[0x60]; unsigned x60; W_prmw_0055F3F0<int> p64; int x68; char p6c[8]; Sound_0055F3F0* x74; };
 struct Data { char p[0x5c]; float x5c; };
-struct Audio_0055F3F0 { V4 V1 V1 V1 virtual void Get(const char*, Sound_0055F3F0**); };
+struct Audio_0055F3F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Get(const char*, Sound_0055F3F0**); };
 struct CityMgr_0055F3F0 { V64 V16 V4 V4 V4 V1 V1 V1 virtual void Cell(float, float, int*, int*); };
 struct TM_0055F3F0 { int CreateAccident(void* who, int kind, int ms); };
 struct Xf_0055F3F0 { char a, b; short s; float m[9]; float pos[3]; float scale; };
@@ -100,8 +102,3 @@ Mat3_0055F3F0 mat_0055F3F0(DAT_00b22978_0055F3F0);
     }
 }
 #pragma code_seg()
-
-// submitted: noratheexplora
-// fixes-bug: best draft reads an uninitialised second sound pointer (snd_s1) instead of the one it zeroes, drops the three CreateAccident args (this+4, 2, 30000) and passes uninitialised Mat/Xf_0055F3F0 copies to AlignZ_0055F3F0/SetXf; rewrite with float Xf_0055F3F0 fields and float position
-// improves: 0055F3F0
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -2,7 +2,7 @@ struct G162V_006C03E0 { int key; unsigned char val; };
 struct G162N_006C03E0;
 struct G162It_006C03E0 { G162N_006C03E0 *p; };
 struct G162N_006C03E0 { int color; G162N_006C03E0 *parent; G162N_006C03E0 *left; G162N_006C03E0 *right; G162V_006C03E0 val; };
-void *__cdecl G162_Alloc_0090CF54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 void __cdecl G162_Rebal_0040D5E0(G162N_006C03E0 *z, G162N_006C03E0 **root);
 struct G162_006C03E0 {
 	G162N_006C03E0 *head; int count;
@@ -13,7 +13,7 @@ G162It_006C03E0 G162_006C03E0::Ins(G162N_006C03E0 *x, G162N_006C03E0 *y, const G
 {
 	G162N_006C03E0 *z;
 	if (y == head || (w == 0 && (x != 0 || v->key < y->val.key))) {
-		G162N_006C03E0 *m = (G162N_006C03E0 *)G162_Alloc_0090CF54(0x18);
+		G162N_006C03E0 *m = (G162N_006C03E0 *)RZSTLAlloc(0x18);
 		G162V_006C03E0 *p = &m->val;
 		if (p) { p->key = v->key; p->val = v->val; }
 		z = m;
@@ -24,7 +24,7 @@ G162It_006C03E0 G162_006C03E0::Ins(G162N_006C03E0 *x, G162N_006C03E0 *y, const G
 		} else if (y == head->left)
 			head->left = z;
 	} else {
-		G162N_006C03E0 *m = (G162N_006C03E0 *)G162_Alloc_0090CF54(0x18);
+		G162N_006C03E0 *m = (G162N_006C03E0 *)RZSTLAlloc(0x18);
 		G162V_006C03E0 *p = &m->val;
 		if (p) { p->key = v->key; p->val = v->val; }
 		z = m;

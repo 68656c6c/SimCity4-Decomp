@@ -16,4 +16,3 @@ void Sim70_006EB070::IsPowered(int a, int b)
     FUN_00603dd0_006EB070(sink, src->Get(), a, b);
 }
 #pragma code_seg()
-// submitted: wave4-b; model claude-opus-5-5

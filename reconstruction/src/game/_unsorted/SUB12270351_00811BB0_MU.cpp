@@ -40,4 +40,3 @@ cClass00ABF478_00811BB0::cClass00ABF478_00811BB0() : mFirst_00811BB0(mItems.begi
 	memset(&mBlock, 0, sizeof(mBlock));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

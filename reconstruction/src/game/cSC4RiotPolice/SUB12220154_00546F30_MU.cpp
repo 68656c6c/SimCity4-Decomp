@@ -72,7 +72,11 @@ struct cS3DTransform_00546F30
 	}
 	__forceinline cS3DVector3_00546F30 TransformDirection(const cS3DVector3_00546F30 &v) const { return rotation * v * scale; }
 };
-struct cISC4Occupant_00546F30 { V4 V4 V1 V1 V1 virtual void GetBoundingCityCells(cRZRect *cells); };                     // +0x2c
+struct cISC4Occupant_00546F30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void GetBoundingCityCells(cRZRect *cells); };                     // +0x2c
 struct cISC4Lot_00546F30 { V16 V16 V16 virtual cISC4Occupant_00546F30 *GetBuilding(); };                                          // +0xc0
 struct cISC4Automaton_00546F30
 {
@@ -89,7 +93,12 @@ struct cISC4Automaton_00546F30
 	V4 V1
 	virtual const cS3DVector3_00546F30 *GetTarget();               // +0x23c
 };
-struct cISTETerrain_00546F30 { V1 virtual void AddRef(); virtual void Release(); V4 V4 V4 V1 V1 V1 virtual float GetAltitude(float x, float z); };   // +0x48
+struct cISTETerrain_00546F30 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual float GetAltitude(float x, float z); };   // +0x48
 struct cISC4City_00546F30
 {
 	V16 V16 V4 V4
@@ -103,11 +112,17 @@ extern cViewer_00546F30 *g_b43dd8_00546F30;
 extern unsigned int g_a9ae80_00546F30[];
 struct cSC4RiotPolice_00546F30
 {
-	V4 V4 V4 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30();
 	virtual void Remove_00546F30(int arg);                                                      // +0x34
-	V1 V1
+	virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void MoveTo_00546F30(const cS3DVector3_00546F30 *position, const cS3DVector3_00546F30 *direction);  // +0x40
-	V16
+	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
 	virtual void SetOpacity_00546F30(float speed, float animSpeed);                             // +0x84
 	char pad_0x4[0x270 - 4];
 	cISC4Automaton_00546F30 *leader;     // +0x270
@@ -180,4 +195,3 @@ void cSC4RiotPolice_00546F30::SetupRiotPolice()
 		terrain->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

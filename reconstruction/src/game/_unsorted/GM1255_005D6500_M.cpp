@@ -1,4 +1,3 @@
-//@@block 005D6500
 #include "RZNodePool.h"
 extern cPoolPages DAT_00b0a830;
 extern char PTR_FUN_00aa29a0[], PTR_FUN_00aa2918[], PTR_FUN_00aa28fc[], PTR_FUN_00aa2898[], PTR_FUN_00aa2880[];
@@ -23,8 +22,3 @@ void *gm1255_X_5D6500::Del(unsigned f)
     return this;
 }
 #pragma code_seg()
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/_unsorted/GM1255_005D6500_M.cpp

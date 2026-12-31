@@ -1,6 +1,6 @@
 extern const float DAT_00b0d5e0;
 struct G159_T_007429A0 {
-    char pad_0xad[0x5c]; unsigned n; char pad_0x60[0x6c - 0x60]; char* cells; float f70;
+    char unknown_0x00[0x5c]; unsigned n; char pad_0x60[0x6c - 0x60]; char* cells; float f70;
     void F();
 };
 #pragma code_seg(".text$007429A0")

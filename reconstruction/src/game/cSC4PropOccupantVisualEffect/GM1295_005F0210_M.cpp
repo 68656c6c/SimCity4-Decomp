@@ -1,4 +1,3 @@
-//@@block 005F0210
 #include <string>
 #include <vector>
 struct cRZStr_5F0210 : public std::string {

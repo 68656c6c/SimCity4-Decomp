@@ -117,4 +117,3 @@ bool BuildBlendTables_00985D40(const sPixFmt_00985D40 *pf)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

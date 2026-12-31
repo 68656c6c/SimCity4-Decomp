@@ -31,4 +31,3 @@ void cSC4View3DWin_007E5BB0::CreateProgressScreen(bool flag)
     progressScreen->Init();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

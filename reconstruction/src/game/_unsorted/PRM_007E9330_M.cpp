@@ -32,4 +32,3 @@ tReferenceList_007E9330::iterator cOwner_007E9330::Erase(tReferenceList_007E9330
 	return references.erase(position);
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

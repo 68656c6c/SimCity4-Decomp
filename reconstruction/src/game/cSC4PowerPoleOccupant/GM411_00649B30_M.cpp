@@ -1,10 +1,11 @@
-#define D4(p) virtual void p##a(); virtual void p##b(); virtual void p##c(); virtual void p##d();
 struct Q649_00649B30 {
-    D4(a) D4(b) virtual void c0(); virtual void c1(); virtual void c2();
+    virtual void aa(); virtual void ab(); virtual void ac(); virtual void ad();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void c0(); virtual void c1(); virtual void c2();
     virtual void g(int*);
 };
 struct P649_00649B30 {
-    D4(a)
+    virtual void aa(); virtual void ab(); virtual void ac(); virtual void ad();
     virtual Q649_00649B30* get();
 };
 extern char D649a[];

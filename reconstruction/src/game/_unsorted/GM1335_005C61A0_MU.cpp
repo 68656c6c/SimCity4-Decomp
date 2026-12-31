@@ -1,4 +1,3 @@
-//@@block 005C61A0
 struct B_5C61A0_005C61A0 { int a, b, c; B_5C61A0_005C61A0(int x, int z, int *px); };
 struct C_5C61A0_005C61A0 : B_5C61A0_005C61A0 {
     int m10;

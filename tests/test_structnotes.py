@@ -191,6 +191,14 @@ class Scanner(unittest.TestCase):
             self.assertIn('brace', cxx.Source(text).unread)
         self.assertEqual(cxx.Source('#define B do {\n#define E } while (0)\nint f() { B; g(); E; }').unread, '')
 
+    def test_false_pad(self):
+        """the offset was glued to pad_0xad: digits and letters both"""
+        hits = lambda t: len(list(detectors.FILE['false-pad'](t)))
+        for name in ('pad_0xad', 'pad_0xad4', 'pad_0xad4c', 'pad_0xad1c3', 'pad_0xad_00401000'):
+            self.assertEqual(hits('struct A { char %s[4]; };' % name), 1, name)
+        for name in ('unknown_0xad4', 'pad_0xac', 'pad_0xadjust', 'my_pad_0xad'):
+            self.assertEqual(hits('struct A { char %s[4]; };' % name), 0, name)
+
     def test_unused_declarations(self):
         def dead(text):
             return sorted(detectors.unused_declarations(cxx.Source(text)))

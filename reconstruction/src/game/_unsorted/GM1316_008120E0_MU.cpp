@@ -1,4 +1,3 @@
-//@@block 008120E0
 struct O1316_008120E0_008120E0 {
     virtual void a0_008120E0(); virtual void AddRef(); virtual void Release(); virtual void a3_008120E0(); virtual void a4_008120E0();
     virtual void M14(int v);
@@ -16,7 +15,7 @@ struct B1316_008120E0_008120E0 { virtual void a0_008120E0(); virtual void a1_008
 struct M1316_008120E0_008120E0 { O1316_008120E0_008120E0 *Ctor_009134D6(); };
 void *__cdecl New1316_009133DA_008120E0(unsigned n);
 struct D1316_008120E0_008120E0 {
-    char pad_0xad[0x28];
+    char unknown_0x00[0x28];
     B1316_008120E0_008120E0 *t;
     void Notify(int a, int b, int c, int d, int e, int f, int g);
 };

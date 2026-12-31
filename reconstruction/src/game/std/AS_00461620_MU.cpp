@@ -1,12 +1,9 @@
-//@@block 00461620
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 typedef unsigned int uint;
-void FUN_0090cf63_00461620(void*);
+void RZSTLFree(void *block);
 template <class T> struct W_prmw_00461620 { T v; W_prmw_00461620() {} W_prmw_00461620(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00461620 &operator=(T x) { v = x; return *this; } };
-struct Stream_00461620 { V4 virtual void f4_00461620(char*); virtual void f5(char*); V1 virtual void f7(unsigned short*); virtual void f8(void*); virtual void f9(void*); V1 V1 virtual void f12(void*); };
+struct Stream_00461620 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void f4_00461620(char*); virtual void f5(char*); virtual void vfn_0x18(); virtual void f7(unsigned short*); virtual void f8(void*); virtual void f9(void*);
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void f12(void*); };
 struct Row_00461620 { char* b; char* e; char* c; void FUN_004618e0(char*, uint, char*); };
 struct Tmp_00461620 { char* b; char* e; char* c; void FUN_0045bb10(char*); };
 struct Rows_00461620 { Row_00461620* b; Row_00461620* e; Row_00461620* c; void FUN_00461120(int, Tmp_00461620*); };
@@ -60,13 +57,10 @@ bool Grid_00461620::Read(Stream_00461620* s)
         }
         t.FUN_0045bb10(a_65);
         Rows_00461620* rows = &m34;
-        {
-            Rows_00461620* c_193 = rows;
-            c_193->FUN_00461120(i, &t);
-        }
+        rows->FUN_00461120(i, &t);
         if (t.b != 0)
         {
-            FUN_0090cf63_00461620(t.b);
+            RZSTLFree(t.b);
         }
         int i_s1 = 0;
         if (*pc > 0)
@@ -90,15 +84,14 @@ bool Grid_00461620::Read(Stream_00461620* s)
                     }
                 }
                 int j = 0;
-                int* c_1997 = pw;
-                if (j < *c_1997)
+                if (j < *pw)
                 {
                     do
                     {
                         c_251->f5(((Row_00461620*)((char*)rows->b + off))->b + j);
                         j++;
                     }
-                    while (j < *c_1997);
+                    while (j < *pw);
                 }
                 i_s1++;
                 off += 0xc;

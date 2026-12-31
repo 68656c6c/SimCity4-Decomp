@@ -120,6 +120,3 @@ done:
 	return added;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/GM113_004A1F00_M.cpp
-// merge-vas: 004A3B90

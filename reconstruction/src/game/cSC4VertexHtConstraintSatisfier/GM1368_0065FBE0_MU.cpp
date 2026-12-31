@@ -1,5 +1,3 @@
-//@@block 0065FBE0
-typedef unsigned int undefined4;
 void  FUN_0065e740(int arg1);
 /* WARNING: Removing unreachable block (ram,0x0065fd90) */ void __fastcall FUN_0065fbe0_0065FBE0(int arg1);
 int FUN_008eba60(...);
@@ -19,8 +17,7 @@ struct V5_0065FBE0 { virtual int s0_0065FBE0(int,int,int,int,int); virtual int s
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_0065FBE0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
 struct TC_0065e740_1_0065FBE0 { void FUN_0065e740(int); };
-__int64 __cdecl ABI_0090cf63_0065FBE0(int);
-int __cdecl ABI_005e5620_0065FBE0(int);
+void RZSTLFree(void *block);
 struct TC_008eba60_0_0065FBE0 { void FUN_008eba60(); };
 struct P8_65F_0065FBE0 { int a, b; };
 __forceinline P8_65F_0065FBE0* copyP8_0065FBE0(P8_65F_0065FBE0* f, P8_65F_0065FBE0* l, P8_65F_0065FBE0* d) {
@@ -30,32 +27,30 @@ __forceinline P8_65F_0065FBE0* copyP8_0065FBE0(P8_65F_0065FBE0* f, P8_65F_0065FB
 #pragma code_seg(".text$0065FBE0")
   void __fastcall FUN_0065fbe0_0065FBE0(int arg1)
 {
-    undefined4 *pu1;
-    undefined4 *pu2;
+    unsigned int *pu1;
+    unsigned int *pu2;
     long i3;
     int *pi4;
     int i5;
     int *pi6;
     // KEEP-WORSE
     ((TC_008eba60_0_0065FBE0*)(arg1 + 0x28))->FUN_008eba60();
-    pu1 = *(undefined4 **)(arg1 + 0x3c);
-    undefined4 * c_33 = pu1;
-    for (pu2 = (undefined4 *)*c_33; pu2 != c_33; pu2 = (undefined4 *)*pu2)
+    pu1 = *(unsigned int **)(arg1 + 0x3c);
+    for (pu2 = (unsigned int *)*pu1; pu2 != pu1; pu2 = (unsigned int *)*pu2)
     {
         pi6 = (int *)pu2[2];
-        int * c_86 = pi6;
-        if (c_86[1] != 0)
+        if (pi6[1] != 0)
         {
             i5 = *(int *)(*pi6 + 4);
             while (i5 != 0)
             {
                 ((TC_0065e740_1_0065FBE0*)pi6)->FUN_0065e740(*(int *)(i5 + 0xc));
                 i3 = *(int *)(i5 + 8);
-                ABI_0090cf63_0065FBE0((int)(i5));
+                RZSTLFree((void *)((int)(i5)));
                 i5 = i3;
             }
             *(int *)(*pi6 + 8) = *pi6;
-            *(undefined4 *)(*pi6 + 4) = 0;
+            *(unsigned int *)(*pi6 + 4) = 0;
             *(int *)(*pi6 + 0xc) = *pi6;
             pi6[1] = 0;
         }
@@ -65,17 +60,16 @@ __forceinline P8_65F_0065FBE0* copyP8_0065FBE0(P8_65F_0065FBE0* f, P8_65F_0065FB
             if (pi6[1] != 0)
             {
                 ((TC_0065e740_1_0065FBE0*)pi6)->FUN_0065e740(*(int *)(*pi6 + 4));
-                int * c_119 = pi6;
-                *(int *)(*c_119 + 8) = *c_119;
-                *(undefined4 *)(*c_119 + 4) = 0;
-                *(int *)(*c_119 + 0xc) = *c_119;
-                c_119[1] = 0;
+                *(int *)(*pi6 + 8) = *pi6;
+                *(unsigned int *)(*pi6 + 4) = 0;
+                *(int *)(*pi6 + 0xc) = *pi6;
+                pi6[1] = 0;
             }
             if (*pi6 != 0)
             {
-                ABI_0090cf63_0065FBE0((int)(*pi6));
+                RZSTLFree((void *)((int)(*pi6)));
             }
-            ABI_005e5620_0065FBE0((int)(pi6));
+            operator delete((void *)((int)(pi6)));
         }
     }
     pi6 = (int *)**(int **)(arg1 + 0x3c);
@@ -85,11 +79,11 @@ __forceinline P8_65F_0065FBE0* copyP8_0065FBE0(P8_65F_0065FBE0* f, P8_65F_0065FB
         {
             pi4 = pi6;
             pi6 = (int *)*pi6;
-            ABI_0090cf63_0065FBE0((int)(pi4));
+            RZSTLFree((void *)((int)(pi4)));
         }
         while (pi6 !=(int *)*(int *)(arg1 + 0x3c));
     }
-    *(undefined4 *)*(undefined4 *)(arg1 + 0x3c) = *(undefined4 *)(arg1 + 0x3c);
+    *(unsigned int *)*(unsigned int *)(arg1 + 0x3c) = *(unsigned int *)(arg1 + 0x3c);
     *(int *)(*(int *)(arg1 + 0x3c) + 4) = *(int *)(arg1 + 0x3c);
     pi6 = (int *)**(int **)(arg1 + 0x40);
     if (pi6 != *(int **)(arg1 + 0x40))
@@ -98,11 +92,11 @@ __forceinline P8_65F_0065FBE0* copyP8_0065FBE0(P8_65F_0065FBE0* f, P8_65F_0065FB
         {
             pi4 = pi6;
             pi6 = (int *)*pi6;
-            ABI_0090cf63_0065FBE0((int)(pi4));
+            RZSTLFree((void *)((int)(pi4)));
         }
         while (pi6 !=(int *)*(int *)(arg1 + 0x40));
     }
-    *(undefined4 *)*(undefined4 *)(arg1 + 0x40) = *(undefined4 *)(arg1 + 0x40);
+    *(unsigned int *)*(unsigned int *)(arg1 + 0x40) = *(unsigned int *)(arg1 + 0x40);
     *(int *)(*(int *)(arg1 + 0x40) + 4) = *(int *)(arg1 + 0x40);
     pi6 = (int *)**(int **)(arg1 + 0x44);
     if (pi6 != *(int **)(arg1 + 0x44))
@@ -111,11 +105,11 @@ __forceinline P8_65F_0065FBE0* copyP8_0065FBE0(P8_65F_0065FBE0* f, P8_65F_0065FB
         {
             pi4 = pi6;
             pi6 = (int *)*pi6;
-            ABI_0090cf63_0065FBE0((int)(pi4));
+            RZSTLFree((void *)((int)(pi4)));
         }
         while (pi6 !=(int *)*(int *)(arg1 + 0x44));
     }
-    *(undefined4 *)*(undefined4 *)(arg1 + 0x44) = *(undefined4 *)(arg1 + 0x44);
+    *(unsigned int *)*(unsigned int *)(arg1 + 0x44) = *(unsigned int *)(arg1 + 0x44);
     *(int *)(*(int *)(arg1 + 0x44) + 4) = *(int *)(arg1 + 0x44);
     pi6 = (int *)**(int **)(arg1 + 0x48);
     if (pi6 != *(int **)(arg1 + 0x48))
@@ -124,11 +118,11 @@ __forceinline P8_65F_0065FBE0* copyP8_0065FBE0(P8_65F_0065FBE0* f, P8_65F_0065FB
         {
             pi4 = pi6;
             pi6 = (int *)*pi6;
-            ABI_0090cf63_0065FBE0((int)(pi4));
+            RZSTLFree((void *)((int)(pi4)));
         }
         while (pi6 !=(int *)*(int *)(arg1 + 0x48));
     }
-    *(undefined4 *)*(undefined4 *)(arg1 + 0x48) = *(undefined4 *)(arg1 + 0x48);
+    *(unsigned int *)*(unsigned int *)(arg1 + 0x48) = *(unsigned int *)(arg1 + 0x48);
     *(int *)(*(int *)(arg1 + 0x48) + 4) = *(int *)(arg1 + 0x48);
     pi6 = (int *)**(int **)(arg1 + 0x4c);
     if (pi6 != *(int **)(arg1 + 0x4c))
@@ -137,11 +131,11 @@ __forceinline P8_65F_0065FBE0* copyP8_0065FBE0(P8_65F_0065FBE0* f, P8_65F_0065FB
         {
             pi4 = pi6;
             pi6 = (int *)*pi6;
-            ABI_0090cf63_0065FBE0((int)(pi4));
+            RZSTLFree((void *)((int)(pi4)));
         }
         while (pi6 !=(int *)*(int *)(arg1 + 0x4c));
     }
-    *(undefined4 *)*(undefined4 *)(arg1 + 0x4c) = *(undefined4 *)(arg1 + 0x4c);
+    *(unsigned int *)*(unsigned int *)(arg1 + 0x4c) = *(unsigned int *)(arg1 + 0x4c);
     *(int *)(*(int *)(arg1 + 0x4c) + 4) = *(int *)(arg1 + 0x4c);
     *(P8_65F_0065FBE0 **)(arg1 + 0x54) = copyP8_0065FBE0(*(P8_65F_0065FBE0 **)(arg1 + 0x54), *(P8_65F_0065FBE0 **)(arg1 + 0x54), *(P8_65F_0065FBE0 **)(arg1 + 0x50));
     return;

@@ -16,10 +16,6 @@
 
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx4 {};
-template <int N> struct Fill4 : Fill4<N - 1> { virtual void f(Idx4<N>) = 0; };
-template <> struct Fill4<0> {};
-
 // ---- vcall helpers (work/d7/prelude.txt) ----
 #define VF(t, o) (*(t *)((char *)this + (o)))
 
@@ -66,7 +62,7 @@ bool F90C1D4(void *self, void *img, void *data, void *surf);
 struct cGimexLoadD4
 {
 	bool LoadWith(void *ld, int idx, void *surf, unsigned fmt);
-	char pad_0xad[0x20];
+	char unknown_0x00[0x20];
 	sWBuf buf;
 	void *data;
 	bool F90C1D4(void *img, void *dat, void *surf);
@@ -115,5 +111,3 @@ bool cGimexLoadD4::LoadWith(void *ld, int idx, void *surf, unsigned fmt)
 #pragma code_seg()
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cGimexLoadD4/D56_GimexLoad.cpp

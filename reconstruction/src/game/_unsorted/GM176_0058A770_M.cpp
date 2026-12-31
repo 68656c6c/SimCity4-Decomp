@@ -7,7 +7,7 @@ struct G176_E_0058A770 {
         d = x->d; e = x->e;
     }
 };
-void *__cdecl G176_Alloc_0090CF54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 G176_E_0058A770 *__cdecl G176_Copy_00588B10(G176_E_0058A770 *f, G176_E_0058A770 *l, G176_E_0058A770 *d, const bool *tag);
 G176_E_0058A770 *__cdecl G176_Fill_00588B70(G176_E_0058A770 *d, unsigned n, const G176_E_0058A770 *x, const bool *tag);
 struct G176_V_0058A770 {
@@ -21,7 +21,7 @@ void G176_V_0058A770::Ovf(G176_E_0058A770 *pos, const G176_E_0058A770 *x, int ta
 {
     unsigned sz = finish - start;
     unsigned len = sz + Max(sz, fill);
-    G176_E_0058A770 *ns = len ? (G176_E_0058A770 *)G176_Alloc_0090CF54(len * 20) : 0;
+    G176_E_0058A770 *ns = len ? (G176_E_0058A770 *)RZSTLAlloc(len * 20) : 0;
     G176_E_0058A770 *nf = G176_Copy_00588B10(start, pos, ns, &atend);
     if (fill == 1) {
         if (nf) nf->Cc(x, &atend);

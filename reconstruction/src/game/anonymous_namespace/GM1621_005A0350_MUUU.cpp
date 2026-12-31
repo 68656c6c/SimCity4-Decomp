@@ -1,4 +1,3 @@
-//@@block 005A0350
 extern "C" unsigned int __cdecl strlen(const char*);
 #pragma intrinsic(strlen)
 struct F6Str_005A0350_005A0350_005A0350 { int vt; char* b; char* e; char* cap; int m10; };

@@ -97,4 +97,3 @@ void cSTEVertBufExtn_0075CB50::DrawSpan(int row, int first, int last)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

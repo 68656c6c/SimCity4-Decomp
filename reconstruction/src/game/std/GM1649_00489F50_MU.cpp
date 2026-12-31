@@ -1,4 +1,3 @@
-//@@block 00489F50
 // mac: cSC4WinLotConfigurationEditor::DoSetLotSizeUI helper (00489F50)
 #include <vector>
 struct Bounds_489F50_00489F50 { int pad; float w; int pad2; float h; };

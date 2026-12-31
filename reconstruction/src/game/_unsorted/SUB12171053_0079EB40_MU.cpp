@@ -1,4 +1,3 @@
-//@@block 0079EB40
 struct Row_0079EB40 { unsigned char* b; unsigned char* e; unsigned char* c; };
 struct Rows_0079EB40 { Row_0079EB40* b; Row_0079EB40* e; Row_0079EB40* c; };
 #pragma code_seg(".text$0079EB40")
@@ -89,4 +88,3 @@ void FUN_0079eb40_0079EB40(Rows_0079EB40* dst, Rows_0079EB40* src)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

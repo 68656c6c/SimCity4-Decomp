@@ -92,4 +92,3 @@ extern "C" void __cdecl FUN_00867200(Graph *g, GraphInst *inst)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 0070AF60
 void RZFree887(void*);
 struct RBN { int color; RBN* parent; RBN* left; RBN* right; };
 __forceinline RBN* RBNext887(RBN* n)
@@ -26,7 +25,7 @@ struct INode : RBN { int key; char pad_0x14[0x48 - 0x14]; LNode* l1; SVec12 v1; 
 struct IMap { RBN* hdr; };
 struct ONode : RBN { int key; IMap m; };
 struct Mgr887 {
-  char pad_0xad[0x17c];
+  char unknown_0x00[0x17c];
   RBN* hdr;
   void Fn(int*);
   void ClearAll();

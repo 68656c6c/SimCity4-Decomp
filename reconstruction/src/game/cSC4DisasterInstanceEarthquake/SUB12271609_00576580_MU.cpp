@@ -115,4 +115,3 @@ void cSC4DisasterInstanceEarthquake_00576580::PlaceAutomataRepulsors()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

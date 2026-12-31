@@ -180,4 +180,3 @@ void __stdcall ExpandTileRules_00622B50(TileRuleMap_00622B50 *expanded, const Ti
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

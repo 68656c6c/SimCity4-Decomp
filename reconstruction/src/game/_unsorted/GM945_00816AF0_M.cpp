@@ -1,29 +1,23 @@
-//@@block 00816AF0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Sock {
-    V1
+    virtual void vfn_0x00();
     virtual char IsOpen();
-    V1
+    virtual void vfn_0x08();
     virtual void Close();
 };
 struct Msg {
-    V1
+    virtual void vfn_0x00();
     virtual void AddRef();
     virtual void Release();
     virtual void Send(Msg* m);
-    V1
+    virtual void vfn_0x10();
     virtual void SetType(int v);
-    V4 V1
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28();
     virtual void SetA(int v);
     virtual void SetObj(void* o);
-    V1 V1 V1
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void SetB(int v);
-    V4
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
     virtual void SetC(int v);
     Msg* FUN_009134d6();
 };
@@ -34,7 +28,7 @@ extern char DAT_00abf740[];
 extern char DAT_00abf746[];
 extern char PTR_00a80810[];
 void* FUN_009133da(int n);
-void FUN_0090cf63(int p);
+void RZSTLFree(void *block);
 struct Net {
     char pad_u1[0x28];
     Msg* m28;
@@ -78,7 +72,7 @@ char Net::FUN_00816af0(char arg)
             s.z = 0;
             ok = FUN_00812290(&s);
             if (s.v.b != 0)
-                FUN_0090cf63(s.v.b);
+                RZSTLFree((void *)s.v.b);
             if (ok)
                 FUN_00813d30(&a, &b);
             k = (Sock*)((char*)this + 0x150);

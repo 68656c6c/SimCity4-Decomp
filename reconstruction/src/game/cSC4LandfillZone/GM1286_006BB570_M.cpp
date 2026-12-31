@@ -1,4 +1,3 @@
-//@@block 006BB570
 struct SC4Rect_006BB570 { long l, t, r, b; };
 class cRZCellMap_006BB570 {
 public:

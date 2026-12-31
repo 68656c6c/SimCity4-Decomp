@@ -1,4 +1,3 @@
-//@@block 005AB510
 struct E24_005AB510_005AB510 { int a, b, c, g, d, e; };
 struct V24_005AB510_005AB510 { E24_005AB510_005AB510 *b, *e; };
 struct S_005AB510_005AB510 { virtual void v0_005AB510(); virtual void v1_005AB510(); virtual void v2_005AB510(); virtual void v3(); virtual void v4(); virtual void v5_005AB510(); virtual void v6_005AB510(); virtual void v7_005AB510(); virtual void v8_005AB510();

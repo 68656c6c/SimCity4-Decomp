@@ -157,4 +157,3 @@ bool cSC4WinLotConfigurationEditor_00485710::GZOnKeyDown(unsigned int key, unsig
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

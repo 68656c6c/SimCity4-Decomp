@@ -22,7 +22,7 @@ template <int O, class R_009A9A89, class A, class B, class C> __forceinline R_00
 template <int O, class R_009A9A89, class A, class B, class C, class D> __forceinline R_009A9A89 vcall_009A9A89(void *o, A a, B b, C c, D d) { return ((VT4_009A9A89<O, R_009A9A89, A, B, C, D> *)o)->s(a, b, c, d); }
 template <int O, class R_009A9A89, class A, class B, class C, class D, class E> __forceinline R_009A9A89 vcall_009A9A89(void *o, A a, B b, C c, D d, E e) { return ((VT5_009A9A89<O, R_009A9A89, A, B, C, D, E> *)o)->s(a, b, c, d, e); }
 template <int O, class R_009A9A89, class A, class B, class C, class D, class E, class F_009A9A89> __forceinline R_009A9A89 vcall_009A9A89(void *o, A a, B b, C c, D d, E e, F_009A9A89 f) { return ((VT6_009A9A89<O, R_009A9A89, A, B, C, D, E, F_009A9A89> *)o)->s(a, b, c, d, e, f); }
-struct RbNode_009A9A89 { char pad_0xad[8]; RbNode_009A9A89 *left; char pad_0xad2[0xc]; int key; };
+struct RbNode_009A9A89 { char unknown_0x00[8]; RbNode_009A9A89 *left; char unknown_0x0c[0xc]; int key; };
 
 struct LangSet_009A9A89
 {
@@ -52,4 +52,3 @@ bool LangSet_009A9A89::f9A9A89(unsigned key, int *outMin, int *outMax)
     return r;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

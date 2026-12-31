@@ -107,4 +107,3 @@ bool cSC4ViewInputControlNetworkIntxTool_00660E60::OnKeyDown(uint32_t key, uint3
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

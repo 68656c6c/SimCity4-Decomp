@@ -28,4 +28,3 @@ int cMpegBase::Command(int cmd, int a, int b)
     }
     return 1;
 }
-// submitted: m1-a; model opus

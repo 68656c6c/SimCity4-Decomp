@@ -97,4 +97,3 @@ extern "C" double FitSolidColour(int *levels, int count, double (*points)[3], do
     return error[k];
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

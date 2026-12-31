@@ -80,13 +80,6 @@ public:
 	uint8_t pad[0x13C - 0xDC];
 };
 
-class cIGZObjA : public cIGZUnknown
-{
-public:
-	virtual void S3(); virtual void S4(); virtual void S5();
-	virtual uint32_t Get6(uint32_t a);
-	virtual uint32_t Get7(uint32_t a);
-};
 class cIGZWinIface09 : public cIGZUnk
 {
 public:

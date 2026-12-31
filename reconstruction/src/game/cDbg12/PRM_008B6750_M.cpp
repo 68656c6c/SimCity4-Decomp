@@ -6,18 +6,15 @@
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx_008B6750 {};
-template <int N> struct Fill_008B6750 : Fill_008B6750<N - 1> { virtual void f(Idx_008B6750<N>) = 0; };
-template <> struct Fill_008B6750<0> {};
 
-struct lua_State_008B6750 { char pad_0xad0[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
+struct lua_State_008B6750 { char unknown_0x00[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
 typedef int (*lua_CFunction)(lua_State_008B6750 *L);
 
-struct sDbgCtx_008B6750 { char pad_0xad[0x49]; char flag; char pad_0xad2[2]; int line; };
+struct sDbgCtx_008B6750 { char unknown_0x00[0x49]; char flag; char unknown_0x4a[2]; int line; };
 
 // cSCLua_008B6750 slots (see LuaThreads.cpp)
-class cSCLua_008B6750 : public Fill_008B6750<4>
-{
-public:
+class cSCLua_008B6750 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
 	virtual lua_State_008B6750 *GetContext() = 0;      // 4
 	virtual sDbgCtx_008B6750 *GetUserContext() = 0;          // 5
 	virtual void s6() = 0; virtual void s7() = 0; virtual void s8() = 0; virtual void s9() = 0;
@@ -55,7 +52,7 @@ public:
 
 inline cSCLua_008B6750 *LuaHostOf(lua_State_008B6750 *L) { return ((cSCLua_008B6750 **)L)[-1]; }
 
-struct cLuaHolder_008B6750 : Fill_008B6750<3> { virtual cSCLua_008B6750 *GetLua() = 0; };
+struct cLuaHolder_008B6750 { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual cSCLua_008B6750 *GetLua() = 0; };
 
 cIGZFramework *RZGetFramework();
 
@@ -104,18 +101,31 @@ __forceinline void FreeNode1(void *p)
 }
 
 struct RefAF83_008B6750 { void *p; void Assign(void *q); };   // 0x005447B0
-struct cNode2F83_008B6750 { cNode2F83_008B6750(); char pad_0xad[0x28]; };   // ctor 0x0092A5B0
+struct cNode2F83_008B6750 { cNode2F83_008B6750(); char unknown_0x00[0x28]; };   // ctor 0x0092A5B0
 struct cLBc_008B6750 { void *p; void Clear(); };   // 0x0050A2A0
 struct sVecC_008B6750 { int a, b, c; void Clear(); };   // 0x008B66A0
 struct MapRc_008B6750 { int a; void *hd; void Clear8EBA60(); };
-struct cIArg1_008B6750 : Fill_008B6750<15> { virtual bool v15(void *p) = 0; virtual void v16(void *p) = 0; };
-struct cIArg3_008B6750 : Fill_008B6750<5> { virtual const char *v5() = 0; virtual void v6() = 0; virtual int v7() = 0; };
-struct cSub38_008B6750 : Fill_008B6750<13> { virtual void v13(cIArg3_008B6750 *a) = 0; };
-struct cPartA_008B6750 { char pad_0xad[8]; };
-struct cPartB_008B6750 { char pad_0xad[4]; };
+struct cIArg1_008B6750 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0;
+    virtual bool v15(void *p) = 0; virtual void v16(void *p) = 0; };
+struct cIArg3_008B6750 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
+    virtual const char *v5() = 0; virtual void v6() = 0; virtual int v7() = 0; };
+struct cSub38_008B6750 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0;
+    virtual void v13(cIArg3_008B6750 *a) = 0; };
+struct cPartA_008B6750 { char unknown_0x00[8]; };
+struct cPartB_008B6750 { char unknown_0x00[4]; };
 struct cDbg12_008B6750
 {
-	char pad_0xad0[4];
+	char unknown_0x00[4];
 	RefAF83_008B6750 r4;
 	sVecC_008B6750 v8;
 	cLBc_008B6750 l14;
@@ -170,5 +180,3 @@ bool cDbg12_008B6750::Init(cIArg1_008B6750 *a1, cLuaHolder_008B6750 *a2, cIArg3_
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cDbg12/PRM_008B6750_M.cpp

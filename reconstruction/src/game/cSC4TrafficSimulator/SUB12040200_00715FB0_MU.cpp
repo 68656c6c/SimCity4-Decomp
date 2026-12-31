@@ -1,4 +1,3 @@
-//@@block 00715FB0
 #include <hash_set>
 #include <vector>
 struct H_00715FB0_00715FB0 { char a[6]; unsigned char type; char b; int m8; char c[8]; H_00715FB0_00715FB0* next; };
@@ -14,7 +13,7 @@ struct Msg_00715FB0_00715FB0 {
     virtual void SetZ(unsigned z);
     virtual void v44_00715FB0(); virtual void v48_00715FB0(); virtual void v4c_00715FB0(); virtual void v50_00715FB0();
     virtual void SetFlag(unsigned f);
-    char pad_0xad[0x28];
+    char unknown_0x04[0x28];
 };
 struct Sink_00715FB0_00715FB0 { virtual void v0_00715FB0(); virtual void v4(); virtual void v8_00715FB0(); virtual void vc_00715FB0(); virtual void Post(Msg_00715FB0_00715FB0* m, int a); };
 typedef std::hash_set<unsigned short> Set_00715FB0_00715FB0;
@@ -73,4 +72,3 @@ void Ts_00715FB0_00715FB0::Move(Set_00715FB0_00715FB0* a1, Set_00715FB0_00715FB0
     }
 }
 #pragma code_seg()
-// submitted: wave24-b; model claude-opus-5-5

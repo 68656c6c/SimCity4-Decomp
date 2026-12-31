@@ -1,15 +1,23 @@
-//@@block 005339B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-#define F(T,o) (*(T*)((char*)this+(o)))
-struct Cell { V4 V4 V1 virtual int v24(); };
+struct Cell {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual int v24(); };
 struct Sim { V16 V16 V16 V1 virtual Cell* vC4(); V16 V16 V16 V1 virtual char v18C(int,int); };
-struct Grid { V4 V1 virtual struct Map* v14(); };
-struct Map { V4 V1 V1 V1 virtual unsigned char v1C(int,int); };
+struct Grid {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual struct Map* v14(); };
+struct Map {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual unsigned char v1C(int,int); };
 struct Rand { unsigned FUN_009139b9(); };
 extern Sim* DAT_00b43cec;
 extern Grid* DAT_00b43d98;
@@ -21,6 +29,7 @@ struct cSC4GetawayVan {
   V64 V64 V16 V16 V1 virtual void v2E0();
   char FUN_0050ce60();
   char PostInit();
+  char unknown_0x04[0x3c]; float field_0x40; char unknown_0x44[0x4]; float field_0x48;
 };
 #pragma code_seg(".text$005339B0")
 char cSC4GetawayVan::PostInit()
@@ -36,8 +45,8 @@ char cSC4GetawayVan::PostInit()
       if (ga != 0 && gb != 0) {
         Map* a = ga->v14();
         Map* b = gb->v14();
-        int x = (int)(F(float,0x40) * 0.0625f);
-        int z = (int)(F(float,0x48) * 0.0625f);
+        int x = (int)(field_0x40 * 0.0625f);
+        int z = (int)(field_0x48 * 0.0625f);
         if (a != 0 && b != 0 && DAT_00b43cec->v18C(x, z)) {
           unsigned char ca = a->v1C(x, z);
           unsigned char cb = b->v1C(x, z);

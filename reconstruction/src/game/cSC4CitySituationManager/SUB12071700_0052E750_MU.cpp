@@ -5,11 +5,18 @@
 #define V16 V4 V4 V4 V4
 struct Vec_0052E750 { int* b; int* e; };
 struct Obj_0052E750 {
-    V1 virtual void AddRef(); virtual void Release(); V1
-    virtual int GetType(); V4 V4 V1
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c();
+    virtual int GetType();
+        virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+        virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+        virtual void vfn_0x34();
     virtual unsigned Flags(); virtual bool Has(int); virtual Vec_0052E750* GetVec(); virtual bool HasVec();
 };
-struct Q_0052E750 { V4 V4 V4 virtual int Get(void*); };
+struct Q_0052E750 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual int Get(void*); };
 struct X { void Set(int); };
 struct Sim_0052E750 {
     V16 V16 V4 V1 V1 virtual void v38_0052E750();
@@ -103,4 +110,3 @@ char Sim_0052E750::SetObj(Obj_0052E750* p, int arg, char notify)
     return r;
 }
 #pragma code_seg()
-// submitted: ef-b; model claude-opus-5-5

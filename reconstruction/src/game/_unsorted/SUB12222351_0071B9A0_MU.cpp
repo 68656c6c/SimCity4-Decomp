@@ -4,21 +4,10 @@
 #include <deque>
 #include <hash_map>
 #include <vector>
+#include "cSC4SimGridUint32.h"
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
 typedef unsigned char uint8_t;
-
-class cSC4SimGridUint32_0071B9A0
-{
-public:
-	virtual void vfn_0x00_0071B9A0(); virtual void vfn_0x04_0071B9A0(); virtual void vfn_0x08_0071B9A0(); virtual void vfn_0x0c_0071B9A0();
-	virtual void vfn_0x10_0071B9A0(); virtual void vfn_0x14_0071B9A0(); virtual void vfn_0x18_0071B9A0(); virtual void vfn_0x1c_0071B9A0();
-	virtual void vfn_0x20_0071B9A0(); virtual void vfn_0x24_0071B9A0(); virtual void vfn_0x28_0071B9A0(); virtual void vfn_0x2c_0071B9A0();
-	virtual void vfn_0x30_0071B9A0(); virtual void vfn_0x34_0071B9A0(); virtual void vfn_0x38_0071B9A0(); virtual void vfn_0x3c_0071B9A0();
-	virtual void vfn_0x40_0071B9A0(); virtual void vfn_0x44_0071B9A0(); virtual void vfn_0x48_0071B9A0(); virtual void vfn_0x4c_0071B9A0();
-	virtual void vfn_0x50_0071B9A0(); virtual void vfn_0x54_0071B9A0(); virtual void vfn_0x58_0071B9A0(); virtual void vfn_0x5c_0071B9A0();
-	virtual std::vector<std::vector<unsigned long> > &GetData();   // +0x60
-};
 
 #pragma pack(push, 2)
 struct tCellLinks_0071B9A0                                   // 0x2e bytes
@@ -90,7 +79,7 @@ private:
 	char pad_0x05c[0x7c - 0x5c];
 	std::vector<std::vector<tCellConnection_0071B9A0 *> > connections;   // +0x07c
 	char pad_0x088[0x704 - 0x88];
-	cSC4SimGridUint32_0071B9A0 *junctionGrid;                // +0x704
+	cSC4SimGridUint32 *junctionGrid;                // +0x704
 	char pad_0x708[4];
 	tJunctionMap_0071B9A0 junctions;                         // +0x70c
 	char pad_0x720[0xc00 - 0x720];
@@ -193,4 +182,3 @@ void cSC4TrafficSimulator_0071B9A0::UpdateCarSpeeds(int x1, int z1, int x2, int 
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

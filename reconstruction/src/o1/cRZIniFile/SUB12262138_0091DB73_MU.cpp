@@ -99,4 +99,3 @@ bool cRZIniFile_0091DB73::LoadSectionNames(bool create)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

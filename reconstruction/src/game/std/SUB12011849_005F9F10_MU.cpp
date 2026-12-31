@@ -161,4 +161,3 @@ int FUN_005f9f10_005F9F10(Win733_005F9F10* parent, int x, int y, const std::vect
     return r;
 }
 #pragma code_seg()
-// submitted: wave7-a; model claude-opus-5-5

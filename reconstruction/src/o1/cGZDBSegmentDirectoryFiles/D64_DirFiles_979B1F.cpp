@@ -306,7 +306,3 @@ uint32_t cDirFiles::EnumerateRecordFiles(cIGZString **outFileNames, uint32_t max
 	return result;
 }
 #pragma code_seg()
-
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cGZDBSegmentDirectoryFiles/D64_DirFiles_979B1F.cpp

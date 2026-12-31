@@ -54,4 +54,3 @@ void __cdecl SetViewport(float x, float y, float w, float h, float n, float f)
 		gSlots_008E3040[i].used = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -76,4 +76,3 @@ bool cRZLanguageUtility::MakeTimeString(int32_t hour, int32_t minute, int32_t se
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

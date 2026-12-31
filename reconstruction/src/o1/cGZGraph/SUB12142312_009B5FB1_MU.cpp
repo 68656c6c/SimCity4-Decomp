@@ -178,4 +178,3 @@ void cGZLineGraph::DrawGraphData(cIGZBuffer *buffer)
 		symbolFont->UnlockSurfaceForFontUse(buffer);
 	}
 }
-// submitted: noratheexplora

@@ -1,4 +1,3 @@
-//@@block 004190B0
 #include <map>
 #include <set>
 struct L1319k_004190B0 { virtual void v0_004190B0(); virtual void v1_004190B0(); virtual void v2_004190B0(); virtual void v3(); virtual void v4(); virtual void v5_004190B0(); virtual void v6_004190B0(); virtual void v7_004190B0(); virtual void v8_004190B0(); virtual void v9_004190B0(); virtual void v10_004190B0(); virtual void v11_004190B0(); virtual void v12_004190B0(); virtual void v13_004190B0(); virtual void v14_004190B0(); virtual void v15_004190B0(); virtual void v16_004190B0(); virtual void v17_004190B0(); virtual void On(long a, long b); };
@@ -20,7 +19,7 @@ struct N1319k_004190B0 {
 struct In1319k_004190B0 { N1319k_004190B0 *head; };
 typedef std::map<long, In1319k_004190B0> M1319k_004190B0;
 struct O1319k_004190B0 {
-    char pad_0xad[0x68];
+    char unknown_0x00[0x68];
     M1319k_004190B0 map;
     bool PushEvent(long a, long b);
 };

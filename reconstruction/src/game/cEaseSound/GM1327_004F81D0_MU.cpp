@@ -1,4 +1,3 @@
-//@@block 004F81D0
 extern int DAT_00b21af0_004F81D0;
 struct G153_004F81D0_004F81D0 {
     struct Z4_004F81D0 { int a, b, c, d; Z4_004F81D0() : a(0), b(0), c(0), d(0) {} };

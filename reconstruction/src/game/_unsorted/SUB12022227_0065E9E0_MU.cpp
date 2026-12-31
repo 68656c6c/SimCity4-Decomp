@@ -18,4 +18,3 @@ bool C19_0065E9E0::F(const Sg19_0065E9E0* s)
     return true;
 }
 #pragma code_seg()
-// submitted: exp-h; model claude-opus-5-5

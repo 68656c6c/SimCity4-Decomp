@@ -176,7 +176,7 @@ struct G146P_00544580_00544580 {
     virtual void s174_00544580();
     virtual void s175_00544580();
     virtual void V2c0_00544580();
-    char pad_0xad[0x20];
+    char unknown_0x04[0x20];
     unsigned char H(int a, int b);
     unsigned char DoAnimationTick(int a, int b);
 };

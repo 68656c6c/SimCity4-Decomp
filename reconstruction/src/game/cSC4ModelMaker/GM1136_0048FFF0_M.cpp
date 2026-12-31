@@ -1,31 +1,35 @@
-//@@block 0048FFF0
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Holder;
 struct Inst {
-    V4 V4 virtual void s8(void*); virtual void s9(void*); virtual void s10(void*);
-    V1 V1 virtual unsigned s13(); virtual void s14(unsigned);
-    V4 virtual Holder* s19();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void s8(void*); virtual void s9(void*); virtual void s10(void*);
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual unsigned s13(); virtual void s14(unsigned);
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual Holder* s19();
 };
 struct Holder {
-    V1 virtual void s1(); virtual void s2(); virtual unsigned s3(); virtual void s4(Inst**, unsigned*);
-    V4 virtual void s9(bool);
+    virtual void vfn_0x00(); virtual void s1(); virtual void s2(); virtual unsigned s3(); virtual void s4(Inst**, unsigned*);
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void s9(bool);
 };
-struct Msg { V1 V1 V1 virtual Inst* s3(); V4 V1 virtual float* s9(); };
+struct Msg { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Inst* s3();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual float* s9(); };
 struct Mgr {
-    V16 V4 V4 V1 V1 V1 virtual char s27(Inst*); V1 V1 virtual void s30(Inst*); virtual void s31(Inst*, int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual char s27(Inst*); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void s30(Inst*); virtual void s31(Inst*, int);
 };
 struct Alloc { int tag; void* p; char buf[0x28]; Inst** FUN_0048ee50(unsigned); };
 struct Box { float a; float b; float c; float d; float e; float f; };
 struct Xf { char ver; char flags; short pad; float m[9]; cS3DVector3 pos; float s; };
 extern const float DAT_00a81228;
 extern const float DAT_00a8eda0;
-void __cdecl FUN_005e5620(void*);
 struct MM { char p[0x14]; Mgr* mgr; void Do(Msg*); };
 #pragma code_seg(".text$0048FFF0")
 void MM::Do(Msg* msg)
@@ -82,7 +86,7 @@ void MM::Do(Msg* msg)
                 }
                 if (mgr->s27(o)) mgr->s30(o);
             }
-            if (al.tag != -1 && al.p != 0) FUN_005e5620(al.p);
+            if (al.tag != -1 && al.p != 0) operator delete(al.p);
         }
         h->s2();
     }

@@ -1,4 +1,3 @@
-//@@block 006CE920
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,9 +5,19 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct IMapSz_006CE920 { V64 V16 V4 V4 V4 V1 virtual int W(); virtual int H(); };
-struct ICity_006CE920 { V4 V1 virtual void GetPos(int*, int*); V1 virtual void GetSize(int*, int*); };
-struct IGrid_006CE920 { V4 V1 virtual void F5(int*, int*); V1 virtual void GetSize(int*, int*); };
-struct IRegion_006CE920 { V4 V4 V1 V1 V1 virtual ICity_006CE920** At(int, int); };
+struct ICity_006CE920 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void GetPos(int*, int*); virtual void vfn_0x18(); virtual void GetSize(int*, int*); };
+struct IGrid_006CE920 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void F5(int*, int*); virtual void vfn_0x18(); virtual void GetSize(int*, int*); };
+struct IRegion_006CE920 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual ICity_006CE920** At(int, int); };
 struct IRegSys_006CE920 { V16 V16 V1 V1 V1 virtual IRegion_006CE920* Region(); virtual IGrid_006CE920* Grid(); };
 extern IMapSz_006CE920* g_map_b43cec_006CE920;
 extern IRegSys_006CE920* g_reg_b43c94_006CE920;
@@ -115,5 +124,3 @@ bool GetNeighborCityTile_006CE920(int x, int y, int* cx, int* cy, ICity_006CE920
     return 0;
 }
 #pragma code_seg()
-// submitted: wave29-b; model claude-opus-5-5
-// fixes-bug: draft calls map width at vtable 0x170 instead of 0x174 (and height lazily), and case 3 of the first switch falls through into case 0; the original breaks

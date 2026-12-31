@@ -262,4 +262,3 @@ void cSC4SubBudgetWindow_0077ADA0::updateOrdinanceBudget(cIGZWin* buttons)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

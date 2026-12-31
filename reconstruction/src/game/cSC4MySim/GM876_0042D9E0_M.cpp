@@ -1,4 +1,3 @@
-//@@block 0042D9E0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,14 +5,23 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct R876 { int a, b, c, d; };
-struct Occ876 { V4 V4 V1 V1 V1 virtual void GetRect(R876*); };
-struct Hold876 { V1 V1 V1 virtual Occ876* GetOcc(); };
+struct Occ876 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void GetRect(R876*); };
+struct Hold876 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Occ876* GetOcc(); };
 struct PF876 {
-    V1 V1 virtual void Release(); V1 V1 virtual void f14(int); V1 V1 V1 virtual void f24(int);
-    V4 V4 virtual void f48(int); virtual void SetStart(R876); virtual void SetDest(R876);
-    V1 V1 virtual int Run(); V1 V1 virtual float Cost();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void f14(int); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void f24(int);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void f48(int); virtual void SetStart(R876); virtual void SetDest(R876);
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual int Run(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual float Cost();
 };
-struct PFF876 { V4 V1 V1 virtual void Create(PF876**); };
+struct PFF876 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Create(PF876**); };
 struct Sim876 { V64 V4 V1 virtual PFF876* GetPFF(); };
 extern Sim876* g_b43cec;
 struct MySim876 {

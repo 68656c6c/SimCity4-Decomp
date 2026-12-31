@@ -1,4 +1,3 @@
-//@@block 00442920
 struct gm1290_Unk_442 { gm1290_Unk_442(); virtual ~gm1290_Unk_442(); int rc; };
 struct gm1290_I2_442 { virtual void i2() = 0; };
 struct gm1290_I3_442 { virtual void i3() = 0; };

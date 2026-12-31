@@ -120,4 +120,3 @@ void __stdcall RemovePowerPolesInArea_006EDDA0(const int *cellMin, const int *ce
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

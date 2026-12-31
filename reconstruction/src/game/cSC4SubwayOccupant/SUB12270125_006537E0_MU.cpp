@@ -97,4 +97,3 @@ cISC4PathInfo_006537E0 *cSC4SubwayOccupant_006537E0::GetPathInfo()
 	return pathInfo;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

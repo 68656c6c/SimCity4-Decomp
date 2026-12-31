@@ -1,4 +1,3 @@
-//@@block 00756CA0
 struct G125N_00756CA0_00756CA0 { G125N_00756CA0_00756CA0 *next; int pad; int idx; };
 struct G125Tex_00756CA0_00756CA0 { char Release(); };
 extern char DAT_00b4c668_00756CA0[];

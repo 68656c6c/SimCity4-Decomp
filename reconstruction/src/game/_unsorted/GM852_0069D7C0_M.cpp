@@ -1,24 +1,34 @@
-//@@block 0069D7C0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct cIU { V1 V1 virtual void Release(); };
+struct cIU { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct LNode { LNode *next; LNode *prev; cIU *val; };
 struct List { LNode *head; void Clear_00413e60(); };
 struct ARC { cIU *p; void Dtor_00424e70(); };
-struct cIReg { V4 V1 virtual void Get(unsigned a, unsigned b, ARC *out); };
+struct cIReg {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(unsigned a, unsigned b, ARC *out); };
 cIReg * __cdecl FUN_008793ec();
 char __cdecl FUN_0058df10(void *self, cIU *p);
-struct cIX2 { V16 V4 virtual void Remove(void *k); };
+struct cIX2 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void Remove(void *k); };
 struct cIX1 { V16 V16 V16 V1 V1 virtual cIX2 *Get(); };
 extern cIX1 *DAT_00b43cec;
-struct cIMsg { V4 V1 V1 virtual void Unsub(void *k, unsigned id); };
+struct cIMsg {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Unsub(void *k, unsigned id); };
 extern cIMsg *DAT_00b43ccc;
 struct Obj69 {
-    int vptr; char f4[0xc]; bool f10; char pad_0xad11[3]; cIU *f14; char pad_0xad18[0x28]; List a; List b;
+    int vptr; char f4[0xc]; bool f10; char unknown_0x11[3]; cIU *f14; char unknown_0x18[0x28]; List a; List b;
     bool Shutdown();
 };
 #pragma code_seg(".text$0069D7C0")

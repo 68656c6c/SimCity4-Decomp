@@ -1,4 +1,3 @@
-//@@block 00497420
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 #pragma intrinsic(memcmp)
 void __cdecl FUN_009dd0a0(const char*);

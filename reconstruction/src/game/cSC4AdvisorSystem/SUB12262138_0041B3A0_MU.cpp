@@ -12,7 +12,7 @@ void RZFillDwords_0041B3A0(void *dst, uint32_t value, uint32_t count);   // 0x00
 class cIGZScriptThread_0041B3A0
 {
 public:
-    V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
     virtual cIGZLua5Thread *GetStack();        // 0x0c
 };
 class cISC4LuaInterpreter_0041B3A0
@@ -115,4 +115,3 @@ void cSC4AdvisorSystem_0041B3A0::init_advice_popup_priority_thresholds()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

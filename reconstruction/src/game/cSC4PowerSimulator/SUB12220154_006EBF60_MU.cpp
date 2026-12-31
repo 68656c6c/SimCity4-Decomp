@@ -205,4 +205,3 @@ void cSC4PowerSimulator_006EBF60::RemoveOccupant(cISC4Occupant *occupant)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

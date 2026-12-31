@@ -1,4 +1,3 @@
-//@@block 004F9CA0
 struct C_004F9690_004F9CA0 { void F(unsigned int dt); };
 struct LN4F9_004F9CA0 { LN4F9_004F9CA0 *next; LN4F9_004F9CA0 *prev; C_004F9690_004F9CA0 *o; };
 struct Sched4F9_004F9CA0 {

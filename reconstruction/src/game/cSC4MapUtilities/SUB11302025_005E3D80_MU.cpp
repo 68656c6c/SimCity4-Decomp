@@ -1,4 +1,3 @@
-//@@block 005E3D80
 #include <math.h>
 struct Row_005E3D80 { unsigned char *data; int a, b; };
 struct Grid_005E3D80 { Row_005E3D80 *rows; };
@@ -71,6 +70,3 @@ void FUN_005e3d80_005E3D80(Grid_005E3D80 *g, int h, int w, int cx, int cy, float
     }
 }
 #pragma code_seg()
-
-
-// submitted: wave4-d; model claude-opus-5-5

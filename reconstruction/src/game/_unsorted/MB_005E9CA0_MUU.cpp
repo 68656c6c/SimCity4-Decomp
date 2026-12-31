@@ -1,11 +1,14 @@
-//@@block 005E9CA0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define VS1 virtual void VP(vslot,__COUNTER__)();
-#define VS4 VS1 VS1 VS1 VS1
-struct IU_005E9CA0_005E9CA0 { VS1 VS1 virtual void Release(); };
-struct PH_005E9CA0_005E9CA0 { VS1 VS1 VS1 virtual bool Has(unsigned); };
-struct Occ_005E9CA0_005E9CA0 { virtual bool QI(unsigned, void*); VS4 VS1 virtual PH_005E9CA0_005E9CA0* Props(); VS4 VS4 VS4 VS1 VS1 VS1 virtual bool IsType(unsigned); };
+struct IU_005E9CA0_005E9CA0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
+struct PH_005E9CA0_005E9CA0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Has(unsigned); };
+struct Occ_005E9CA0_005E9CA0 { virtual bool QI(unsigned, void*);
+    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14();
+    virtual PH_005E9CA0_005E9CA0* Props();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual bool IsType(unsigned); };
 char __cdecl FUN_005fd390_005E9CA0_005E9CA0(PH_005E9CA0_005E9CA0*, unsigned, bool*);
 #pragma code_seg(".text$005E9CA0")
 static __declspec(noinline) int FUN_005e9ca0_005E9CA0_005E9CA0(Occ_005E9CA0_005E9CA0* o)
@@ -53,8 +56,7 @@ static __declspec(noinline) int FUN_005e9ca0_005E9CA0_005E9CA0(Occ_005E9CA0_005E
             bool p2 = false;
             FUN_005fd390_005E9CA0_005E9CA0(ph, 0xcaa45671, &p2);
             bool p3 = false;
-            PH_005E9CA0_005E9CA0* c_332 = ph;
-            FUN_005fd390_005E9CA0_005E9CA0(c_332, 0xcaa45670, &p3);
+            FUN_005fd390_005E9CA0_005E9CA0(ph, 0xcaa45670, &p3);
             if (p1)
             {
                 lvl = 3;
@@ -88,7 +90,6 @@ static __declspec(noinline) int FUN_005e9ca0_005E9CA0_005E9CA0(Occ_005E9CA0_005E
     return lvl;
 }
 #pragma code_seg()
-struct Lvl_005E9E40_005E9CA0_005E9CA0 { char pad_0xad[0xc]; int m0c; bool Is(Occ_005E9CA0_005E9CA0* o); };
 #pragma code_seg()
 
 

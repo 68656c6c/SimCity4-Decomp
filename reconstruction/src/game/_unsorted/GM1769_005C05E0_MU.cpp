@@ -1,13 +1,11 @@
-//@@block 005C05E0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 template <class T> struct W_prmw_005C05E0 { T v; W_prmw_005C05E0() {} W_prmw_005C05E0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005C05E0 &operator=(T x) { v = x; return *this; } };
 struct UPair_005C05E0 { unsigned short start, count; };
 struct PairVec_005C05E0 { UPair_005C05E0 *b, *e, *c; unsigned Resize(unsigned, const UPair_005C05E0 &); bool empty() const { return b == e; } };
 struct FloatVec_005C05E0 { float *b, *e, *c; unsigned Resize(unsigned, const float &); };
-struct IHandler_005C05E0 { V4 V1 virtual bool Handle(unsigned, int, int); };
+struct IHandler_005C05E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool Handle(unsigned, int, int); };
 struct HElem_005C05E0 { char pad_u1[0x38]; IHandler_005C05E0 *h; char q[8]; };
 struct L8_005C05E0 { int a, b; };
 void __cdecl Fill5bff50_005C05E0(L8_005C05E0 *, int, int, float *);

@@ -343,7 +343,3 @@ bool cSC4Vehicle_0055ED10::DoPlayerDriveOffRoadTick(float arg, tAutomataStatePla
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: alfrothull; model claude-opus-5-6
-// merge-into: src/game/cSC4Vehicle/SUB12271609_0055C030_MU.cpp
-// merge-vas: 0055ED10

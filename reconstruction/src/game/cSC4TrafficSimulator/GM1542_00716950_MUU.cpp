@@ -1,8 +1,7 @@
-//@@block 00716950
 #include <vector>
 struct P_716950_00716950_00716950 { int a, b; float c; P_716950_00716950_00716950(int x, int y, float z) : a(x), b(y), c(z) {} };
 struct S_716950_00716950_00716950 {
-    char pad_0xad[0x130];
+    char unknown_0x00[0x130];
     std::vector<P_716950_00716950_00716950> v;
     void Add(int a, int b, float c);
 };

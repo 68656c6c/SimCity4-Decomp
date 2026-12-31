@@ -17,4 +17,3 @@ void cMpegBitReader_00A67541_00A67579::RewindBits(unsigned bits)
     if (bitsLeft)
         cache = static_cast<unsigned>(buf[(pos - 1) & 0xfff]) << (32 - bitsLeft);
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

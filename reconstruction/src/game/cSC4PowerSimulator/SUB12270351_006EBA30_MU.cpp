@@ -70,4 +70,3 @@ void cSC4PowerSimulator_006EBA30::FindPowerPlants(cISC4Occupant **weakest, SC4Pe
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

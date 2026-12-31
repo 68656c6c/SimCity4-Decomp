@@ -142,4 +142,3 @@ bool WinA_0099A3A7::GZOnMouseMove(int x, int y, uint32_t flags)
 	return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

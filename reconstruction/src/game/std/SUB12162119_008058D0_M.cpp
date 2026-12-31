@@ -11,4 +11,3 @@ struct RecLess_008058D0 {
 };
 template void std::__adjust_heap<Rec_008058D0 *, int, Rec_008058D0, RecLess_008058D0>(Rec_008058D0 *, int, int, Rec_008058D0, RecLess_008058D0);
 // @place 008058D0 ??$__adjust_heap@PAURec_008058D0@@HU1@URecLess_008058D0@@@_STL@@YAXPAURec_008058D0@@HHU1@URecLess_008058D0@@@Z
-// submitted: ploppable-llama; model claude-opus-5-5

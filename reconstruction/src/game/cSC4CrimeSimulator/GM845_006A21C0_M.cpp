@@ -1,14 +1,24 @@
-//@@block 006A21C0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Prop845b { V1 V1 V1 virtual bool Has(unsigned); };
-struct Occ845b { V4 V1 V1 virtual Prop845b *GetProps(); };
-struct Msg845b { V4 virtual unsigned GetType(); V4 virtual unsigned F24(); virtual Occ845b *F28(); V1 V1 V1 virtual unsigned F38(); V4 virtual int F4c(); };
-struct Tun845b { V16 V4 V4 V1 virtual float Get(unsigned, int); };
+struct Prop845b { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Has(unsigned); };
+struct Occ845b {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual Prop845b *GetProps(); };
+struct Msg845b { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned GetType();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual unsigned F24(); virtual Occ845b *F28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual unsigned F38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual int F4c(); };
+struct Tun845b {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60();
+    virtual float Get(unsigned, int); };
 struct Crime845b {
     void DoIdle_006a1fd0(int);
     void DoOccupantChanged_0069f260(Occ845b *, bool);
@@ -16,7 +26,7 @@ struct Crime845b {
     static void StaticInit_006a1450();
 };
 struct Msgt845b {
-    char pad_0xad[0x50];
+    char unknown_0x00[0x50];
     Tun845b *tun;
     char pad_0x54[0x88 - 0x54];
     float f88;

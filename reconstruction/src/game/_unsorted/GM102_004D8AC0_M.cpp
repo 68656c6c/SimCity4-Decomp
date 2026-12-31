@@ -1,7 +1,7 @@
 struct G102W_P_004D8AC0 { int x, y; };
 extern G102W_P_004D8AC0 DAT_00b097ac, DAT_00b097b4;
 struct G102W_004D8AC0 {
-    char pad_0xad[0x8c]; G102W_P_004D8AC0 pos; char pad_0x94[0xe0 - 0x94]; G102W_P_004D8AC0 def;
+    char unknown_0x00[0x8c]; G102W_P_004D8AC0 pos; char pad_0x94[0xe0 - 0x94]; G102W_P_004D8AC0 def;
     void Apply(unsigned flags);
     bool Bit(unsigned f, int n) { return ((f >> n) & 1) != 0; }
 };
@@ -17,7 +17,6 @@ void G102W_004D8AC0::Apply(unsigned flags) {
 #pragma code_seg()
 
 #pragma code_seg()
-//@@block 004D95D0
 struct G179_C_004D95D0 : G102W_004D8AC0 {
     int fe8; char pad2[4]; char ff0[4];
     static float &X(G102W_P_004D8AC0 &p) { return *reinterpret_cast<float *>(&p.x); }
@@ -50,6 +49,3 @@ bool G179_C_004D95D0::OnKeyUp(unsigned key, unsigned flags)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/GM102_004D8AC0_M.cpp
-// merge-vas: 004D96E0

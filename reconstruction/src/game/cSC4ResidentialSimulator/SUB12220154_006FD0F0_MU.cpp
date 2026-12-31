@@ -152,4 +152,3 @@ void cSC4ResidentialSimulator_006FD0F0::UpdateCoverageGrid(GridVector_006FD0F0 &
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

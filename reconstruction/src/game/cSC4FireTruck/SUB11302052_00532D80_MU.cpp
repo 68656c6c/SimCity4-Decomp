@@ -1,4 +1,3 @@
-//@@block 00532D80
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -11,7 +10,7 @@ struct T17_00532D80 {
     V16 V4 V4 V1 V1 virtual int GetY_00532D80();
     V4 V4 V1 V1 V1 virtual float GetSpeed_00532D80();
     V16 V16 V16 V4 V4 V4 V1 V1 V1 virtual void SetX_00532D80(int a, int b);
-    char pad_0xad[0x19c]; Tw17_00532D80 tw; char pad_0xad2[0x128]; int state; char pad_0xad3[0x10]; void* crew;
+    char unknown_0x04[0x19c]; Tw17_00532D80 tw; char unknown_0x1a4[0x128]; int state; char unknown_0x2d0[0x10]; void* crew;
     void Release(); void Create(); bool Base(int cmd, bool b); bool HandlePlayerDriveCommand(int cmd, bool b);
 };
 #pragma code_seg(".text$00532D80")
@@ -54,11 +53,3 @@ bool T17_00532D80::HandlePlayerDriveCommand(int cmd, bool b)
     return Base(cmd, b);
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-// submitted: wave5-a; model claude-opus-5-5

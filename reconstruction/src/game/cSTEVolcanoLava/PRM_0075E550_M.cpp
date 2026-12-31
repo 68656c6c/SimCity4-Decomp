@@ -19,4 +19,3 @@ void cSTEVolcanoLava_0075E550::MarkSteamEnded(unsigned int id)
 		activeSteam.erase(it);
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

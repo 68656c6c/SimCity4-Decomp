@@ -50,4 +50,3 @@ uint32_t cGZFont_00896A2D::FormatForEllipsis(cIGZString &text, cIGZString &ellip
 	return len;
 }
 #pragma code_seg()
-// submitted: noratheexplora

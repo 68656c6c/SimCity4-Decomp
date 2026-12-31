@@ -44,4 +44,3 @@ cSC4DisasterInstanceFire_0057AD90::cSC4DisasterInstanceFire_0057AD90()
 {
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

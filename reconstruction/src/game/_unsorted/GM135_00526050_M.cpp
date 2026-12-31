@@ -1,6 +1,6 @@
 struct G135R_00526050 { virtual void d0(); virtual void d1(); virtual void Release(); };
 struct G135N_00526050 { G135N_00526050 *next; G135R_00526050 *p; };
-void __cdecl G135G_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct G135C_00526050 {
 	int pad;
 	G135N_00526050 **b; G135N_00526050 **e;
@@ -17,7 +17,7 @@ void G135C_00526050::F()
 			G135N_00526050 *nx = n->next;
 			G135R_00526050 *p = n->p;
 			if (p) p->Release();
-			G135G_0090CF63(n);
+			RZSTLFree(n);
 			n = nx;
 		}
 		b[i] = 0;

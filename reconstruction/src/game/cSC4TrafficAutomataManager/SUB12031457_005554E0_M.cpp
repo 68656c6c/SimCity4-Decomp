@@ -1,10 +1,8 @@
-//@@block 005554E0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Occ5 { V16 V16 V16 V4 V1 virtual char IsSlot(int, int, int); };
 struct Tune {
     float f0, f4, f8, fc;
@@ -15,20 +13,33 @@ extern TuneMap g_tune005554E0;
 extern int g_netTypes005554E0[];
 extern float g_mul005554E0;
 extern float g_debugMax005554E0;
-struct ICap { V16 V4 V1 V1 V1 virtual float Cap(int, int, int); };
+struct ICap {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual float Cap(int, int, int); };
 extern ICap* g_cap005554E0;
 struct IMgr {
-    V16 V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual float* Avg(Occ5*, int);
-    V1
+    virtual void vfn_0x54();
     virtual unsigned short* Count(Occ5*, int);
-    V4 V4 V1 V1 V1
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
     virtual char Busy(Occ5*);
 };
 struct Rng {
     double Uni();
     double Range(double, double);
-    char pad_0xad[0xa2c];
+    char unknown_0x00[0xa2c];
 };
 struct Fx { int Flags(int, int); };
 struct LNode { LNode* next; LNode* prev; int val; };
@@ -259,10 +270,3 @@ void AutoMgr::PopulateNetworkOccupant(Occ5* occ, int a2, int a3, int a4, float d
     while (!(++i >= 3));
 }
 #pragma code_seg()
-
-
-
-
-
-
-// submitted: wave18-c; model claude-opus-5-5

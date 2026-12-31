@@ -71,5 +71,3 @@ bool cSC4Automaton_0050E3F0::HandleExitState(cSC4AutomatonState_0050E3F0 *state)
 	return false;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -41,6 +41,3 @@ int RefPackCompress(const uint8_t *src, int length, uint8_t *dst, const int *fla
 	return RefPackCompressCore(src, length, dst + 5, fast) + 5;
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/_unsorted/D40_QfsWrap.cpp

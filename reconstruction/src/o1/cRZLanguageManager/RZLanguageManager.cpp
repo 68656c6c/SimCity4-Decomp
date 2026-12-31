@@ -13,6 +13,7 @@
 #include "cRZString.h"
 #include "cIGZSystemService.h"
 #include "cRZSystemService.h"
+#include "cIGZLanguageManager.h"
 
 class cIGZLanguageUtility;
 int32_t RZGetEncoding();   // 0x00940DA8
@@ -81,64 +82,6 @@ public:
 	virtual bool AreFirstAndLastNamesReversed() = 0;
 	virtual uint32_t DoesLanguageUseInputMethodEditing() = 0;
 	virtual uint32_t DoesLanguageUseMultiByteCharacters() = 0;
-};
-
-class cIGZLanguageManager : public cIGZUnknown
-{
-public:
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-
-	virtual void AddAvailableLanguage(uint32_t languageID) = 0;
-	virtual uint32_t RemoveAvailableLanguage(uint32_t languageID) = 0;
-
-	virtual uint32_t GetCurrentLanguage() = 0;
-	virtual bool SetCurrentLanguage(uint32_t languageID) = 0;
-	virtual bool CanSwitchToLanguage(uint32_t languageID) = 0;
-
-	virtual uint32_t GetCurrentSystemLanguage() = 0;
-	virtual uint32_t GetSystemLanguageFromLanguage(uint32_t languageID) = 0;
-	virtual uint32_t GetLanguageFromSystemLanguage(uint32_t systemLanguage) = 0;
-	virtual bool GetLanguageRuntimeLibraryName(cIGZString& name, uint32_t languageID) = 0;
-	virtual bool GetNextAvailableLanguage(uint32_t& languageID) = 0;
-
-	virtual bool GetLanguageDirectoryName(cIGZString& name, uint32_t languageID) = 0;
-	virtual bool GetLanguageEnglishName(cIGZString& name, uint32_t languageID) = 0;
-	virtual bool GetLanguageLocalName(cIGZString& name, uint32_t languageID) = 0;
-	virtual bool GetLanguageIDFromLanguageEnglishName(cIGZString& name, uint32_t& languageID) = 0;
-	virtual bool GetLanguageIDFromLanguageLocalName(cIGZString& name, uint32_t& languageID) = 0;
-	virtual bool GetLanguageIDFromEitherEnglishOrLocalName(cIGZString& name, uint32_t& languageID) = 0;
-	virtual bool GetLanguageEnglishNameFromLanguageID(cIGZString& name, uint32_t languageID) = 0;
-	virtual bool GetLanguageLocalNameFromLanguageID(cIGZString& name, uint32_t languageID) = 0;
-	virtual uint32_t GetLanguageIDAlias(uint32_t languageID) = 0;
-
-	virtual bool GetISO639LanguageCodeFromLanguageID(cIGZString& name, uint32_t languageCode) = 0;
-	virtual bool GetISO639LanguageIDFromLanguageCode(cIGZString& name, uint32_t& languageID) = 0;
-	virtual bool GetISO3166CountryCodeFromCountryID(cIGZString& name, uint32_t countryID) = 0;
-	virtual bool GetISO3166CountryIDFromCountryCode(cIGZString& name, uint32_t& countryCode) = 0;
-
-	virtual uint32_t GetCurrentCountry() = 0;
-	virtual bool SetCurrentCountry(uint32_t countryID) = 0;
-	virtual uint32_t GetPrimaryLanguageForCountry(uint32_t countryID) = 0;
-	virtual uint32_t GetDefaultCountryForLanguage(uint32_t countryID) = 0;
-	virtual uint32_t GetCurrentSystemCountry() = 0;
-
-	virtual bool CanSwitchToCountry(uint32_t countryID) = 0;
-
-	virtual bool GetCountryEnglishName(cIGZString& name, uint32_t countryID) = 0;
-	virtual bool GetCountryLocalName(cIGZString& name, uint32_t countryID) = 0;
-	virtual bool GetCountryIDFromCountryEnglishName(cIGZString& name, uint32_t& countryID) = 0;
-	virtual bool GetCountryIDFromCountryLocalName(cIGZString& name, uint32_t& countryID) = 0;
-
-	virtual cIGZLanguageUtility* GetLanguageUtility(uint32_t languageID) = 0;
-	virtual cIGZLanguageUtility* GetNewLanguageUtility(uint32_t languageID) = 0;
-
-	virtual float GetExchangeRateForLocale(uint32_t locale) = 0;
-	virtual bool SetExchangeRateForLocale(float exchangeRate, uint32_t locale) = 0;
-	virtual bool ConvertMoneyFromBaseToLocale(int32_t unknown1, int32_t* unknown2, uint32_t unknown3) = 0;
-	virtual bool ConvertMoneyFromBaseToLocale(int64_t unknown1, int64_t* unknown2, uint32_t unknown3) = 0;
-	virtual bool ConvertMoneyFromLocaleToLocale(int32_t value, uint32_t from, int32_t* out, uint32_t to) = 0;
-	virtual bool ConvertMoneyFromLocaleToLocale(int64_t value, uint32_t from, int64_t* out, uint32_t to) = 0;
 };
 
 class cRZLanguageUtility : public cIGZLanguageUtility
@@ -247,10 +190,10 @@ public:
 	virtual cIGZLanguageUtility* GetNewLanguageUtility(uint32_t languageID);
 
 	virtual float GetExchangeRateForLocale(uint32_t locale);
-	virtual bool SetExchangeRateForLocale(float exchangeRate, uint32_t locale);
+	virtual void SetExchangeRateForLocale(float exchangeRate, uint32_t locale);
 	virtual bool ConvertMoneyFromBaseToLocale(int32_t unknown1, int32_t* unknown2, uint32_t unknown3);
 	virtual bool ConvertMoneyFromBaseToLocale(int64_t unknown1, int64_t* unknown2, uint32_t unknown3);
-	virtual bool ConvertMoneyFromLocaleToLocale(int32_t value, uint32_t from, int32_t* out, uint32_t to);
+	virtual bool ConvertMoneyFromLocaleToLocale(int32_t value, uint32_t from, int32_t &out, uint32_t to);
 	virtual bool ConvertMoneyFromLocaleToLocale(int64_t value, uint32_t from, int64_t* out, uint32_t to);
 
 protected:
@@ -592,9 +535,9 @@ bool cRZLanguageManager::ConvertMoneyFromBaseToLocale(int64_t value, int64_t *ou
 }
 
 #pragma code_seg(".text$00924B98")
-bool cRZLanguageManager::ConvertMoneyFromLocaleToLocale(int32_t value, uint32_t from, int32_t *out, uint32_t to)
+bool cRZLanguageManager::ConvertMoneyFromLocaleToLocale(int32_t value, uint32_t from, int32_t &out, uint32_t to)
 {
-	*out = value;
+	out = value;
 	return true;
 }
 
@@ -1246,10 +1189,13 @@ struct sKeyStr191 {
 	const char *CStr();                // 0x009D7E63
 	~sKeyStr191() { vt = (void *)0xA80810; if (buf) RZSTLFree(buf); }
 };
-template<int N> struct Idx191 {};
-template<int N> struct Fill191 : Fill191<N - 1> { virtual void f(Idx191<N>) = 0; };
-template<> struct Fill191<0> { };
-struct sLM191 : Fill191<20> { virtual bool V20(sKeyStr191 *key, uint32_t *id) = 0; };
+struct sLM191 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual bool V20(sKeyStr191 *key, uint32_t *id) = 0; };
 
 #pragma code_seg(".text$009281C4")
 bool cRZLanguageManager::GetLanguageIDFromEitherEnglishOrLocalName(cIGZString &name, uint32_t &languageID)

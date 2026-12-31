@@ -75,7 +75,7 @@ public:
 	bool FindEntry_008F9A92(cURL_008F9A92 *u, sEntry94_008F9A92 **pp, sEntry94_008F9A92 *p);   // 0x008F6E9A
 
 	bool inited;
-	char pad_0xad5[3];
+	char unknown_0x05[3];
 	uint32_t refCount;        // +8
 	bool flagC;
 	char pad_0xd[0x10 - 0x0d];
@@ -142,4 +142,3 @@ uint32_t cB_008F9A92::NextExpiry(uint32_t limit, const std::string *filter)
 	return removed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

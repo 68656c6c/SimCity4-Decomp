@@ -1,4 +1,3 @@
-//@@block 00809B90
 #include <hash_map>
 
 typedef unsigned int uint32_t;
@@ -131,4 +130,3 @@ void cS3DTextureBindingFactory_00809B90::SetBindingImageData(cS3DTextureBinding_
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

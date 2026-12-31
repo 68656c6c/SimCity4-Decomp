@@ -143,4 +143,3 @@ bool __stdcall SaveSurface_00977E93(cSurface_00977E93 *surf, cStreamW_00977E93 *
     return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

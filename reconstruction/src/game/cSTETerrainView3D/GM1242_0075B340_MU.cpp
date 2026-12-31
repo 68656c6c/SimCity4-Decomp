@@ -1,8 +1,7 @@
-//@@block 0075B340
 struct G315_N_0075B340 { G315_N_0075B340 *a, *b; };
 typedef G315_N_0075B340 *G315_E_0075B340;
-void *__cdecl G315_Alloc_0090CF54_0075B340(unsigned n);
-void __cdecl G315_Free_0090CF63_0075B340(void *p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 G315_E_0075B340 *__cdecl G315_Copy_75b170_0075B340(G315_E_0075B340 *f, G315_E_0075B340 *l, G315_E_0075B340 *d, const bool *tag);
 G315_E_0075B340 *__cdecl G315_Fill_75af70_0075B340(G315_E_0075B340 *d, unsigned n, const G315_E_0075B340 *x, const bool *tag);
 void __cdecl G315_Dtor_75ae90_0075B340(G315_E_0075B340 *f, G315_E_0075B340 *l, const bool *tag);
@@ -19,12 +18,12 @@ void G315_V_0075B340::Ovf(G315_E_0075B340 *pos, const G315_E_0075B340 &x, int ta
 {
     unsigned sz = finish - start;
     unsigned len = sz + Max(sz, fill);
-    G315_E_0075B340 *ns = len ? (G315_E_0075B340 *)G315_Alloc_0090CF54_0075B340(len * 4) : 0;
+    G315_E_0075B340 *ns = len ? (G315_E_0075B340 *)RZSTLAlloc(len * 4) : 0;
     G315_E_0075B340 *nf = G315_Copy_75b170_0075B340(start, pos, ns, &atend);
     if (fill == 1) {
         if (nf) {
             *nf = 0;
-            G315_N_0075B340 *n = (G315_N_0075B340 *)G315_Alloc_0090CF54_0075B340(16);
+            G315_N_0075B340 *n = (G315_N_0075B340 *)RZSTLAlloc(16);
             n->a = n; n->b = n;
             *nf = n;
 
@@ -39,7 +38,7 @@ void G315_V_0075B340::Ovf(G315_E_0075B340 *pos, const G315_E_0075B340 &x, int ta
     if (!atend)
         nf = G315_Copy_75b170_0075B340(pos, finish, nf, &atend);
     G315_Dtor_75ae90_0075B340(start, finish, &atend);
-    if (start) G315_Free_0090CF63_0075B340(start);
+    if (start) RZSTLFree(start);
     start = ns;
     finish = nf;
     eos = ns + len;

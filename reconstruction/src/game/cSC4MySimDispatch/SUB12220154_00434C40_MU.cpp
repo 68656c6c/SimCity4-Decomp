@@ -55,4 +55,3 @@ char cSC4MySimDispatch_00434C40::updateNeighborLocation(int n, NeighborLocation_
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

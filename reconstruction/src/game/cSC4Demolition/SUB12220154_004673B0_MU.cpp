@@ -1,4 +1,3 @@
-//@@block 004673B0
 #include <algorithm>
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
@@ -179,4 +178,3 @@ void __stdcall DoDemolishOccupantEffect_004672E0(cISC4Occupant_004672E0 *occupan
 	while (effectId-- & 0xf);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

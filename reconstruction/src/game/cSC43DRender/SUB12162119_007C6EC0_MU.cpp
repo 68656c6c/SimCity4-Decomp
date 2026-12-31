@@ -12,8 +12,7 @@ struct Vec_7C6E_007C6EC0
 #pragma code_seg(".text$007C6EC0")
 E16_7C6E_007C6EC0 *Vec_7C6E_007C6EC0::insert(E16_7C6E_007C6EC0 *pos, const E16_7C6E_007C6EC0 &x)
 {
-    E16_7C6E_007C6EC0 * c_5 = start;
-    unsigned n = pos - c_5;
+    unsigned n = pos - start;
     if (finish != eos)
     {
         if (pos == finish)
@@ -37,4 +36,3 @@ E16_7C6E_007C6EC0 *Vec_7C6E_007C6EC0::insert(E16_7C6E_007C6EC0 *pos, const E16_7
     return start + n;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

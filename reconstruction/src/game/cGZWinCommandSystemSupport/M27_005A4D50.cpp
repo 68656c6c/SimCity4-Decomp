@@ -9,7 +9,6 @@ typedef unsigned int u32;
 #define V5(o,off,a,b,c,d,e) ((int(__fastcall*)(void*,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e))
 #define V6(o,off,a,b,c,d,e,f) ((int(__fastcall*)(void*,int,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e),(int)(f))
 void FUN_005a4e20();
-void FUN_005e5620(u32);
 void FUN_005a61b0();
 extern "C" { void free(void*); void* malloc(unsigned); }
 
@@ -27,7 +26,7 @@ u32 __fastcall FUN_005a4de0(int t) { return P(t,0x134); }
 u32 __fastcall FUN_005a5130(u32 t, int dummy, unsigned char f)
 {
 	FUN_005a4e20();
-	if (f & 1) FUN_005e5620(t);
+	if (f & 1) operator delete((void *)t);
 	return t;
 }
 

@@ -16,5 +16,3 @@ void InitializeAllowTextAsKey_00A7935E_00A7935E()
     DAT_00b63378_00A7935E_00A7935E.Construct("AllowTextAsKey");
     DAT_00b633a0_00A7935E_00A7935E = &DAT_00b63378_00A7935E_00A7935E;
 }
-// submitted: noratheexplora; model GPT-6.3 Astra
-// submitted: ploppable-llama; model claude-opus-5-5

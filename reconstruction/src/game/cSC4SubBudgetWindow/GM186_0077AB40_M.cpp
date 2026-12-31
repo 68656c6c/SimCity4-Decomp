@@ -4,7 +4,7 @@ struct G186W_0077AB40 {
 struct G186E_0077AB40 { int k; G186W_0077AB40* w; };
 struct G186Vec_0077AB40 { G186E_0077AB40 *b, *e; unsigned size() { return e - b; } G186E_0077AB40& operator[](unsigned i) { return b[i]; } };
 struct G186D_0077AB40 {
-    char pad_0xad[0x68]; G186Vec_0077AB40 v;
+    char unknown_0x00[0x68]; G186Vec_0077AB40 v;
     void RestoreDeals();
 };
 #pragma code_seg(".text$0077AB40")

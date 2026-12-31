@@ -234,9 +234,10 @@ typedef BOOL (__stdcall *PFN_SymGetSymFromAddr)(HANDLE, DWORD, DWORD *, void *);
 typedef BOOL (__stdcall *PFN_SymGetLineFromAddr)(HANDLE, DWORD, DWORD *, void *);
 
 template<int N> struct Idx {};
-template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template<> struct Fill<0> {};
-struct cVSub : Fill<7> { virtual uint32_t GetSize() = 0; };
+struct cVSub {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
+    virtual uint32_t GetSize() = 0; };
 
 bool __cdecl RZReadFileLine(const char *path, int line, cRZString &out);   // 0x0091E7D3
 
@@ -472,7 +473,7 @@ bool cRZCrashReporterZ::WriteModuleList()
 // (the text file's virtual functions, as far as used)
 template<class B, int N> struct Pad : Pad<B, N - 1> { virtual void p(Idx<N>) = 0; };
 template<class B> struct Pad<B, 0> : B {};
-struct sV0 : Fill<3> { virtual bool Open(uint32_t, uint32_t, uint32_t) = 0; };
+struct sV0 { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual bool Open(uint32_t, uint32_t, uint32_t) = 0; };
 struct sV1 : sV0 { virtual void f4() = 0; virtual void Close() = 0; virtual void f6() = 0; virtual uint32_t GetSize() = 0; };
 struct sV2 : Pad<sV1, 20> {};
 struct sV3 : sV2 { virtual void SetPath(const cRZString &path) = 0; };

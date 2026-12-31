@@ -1,20 +1,17 @@
-//@@block 0051FA60
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #define GV(T,a) (*(T*)(a))
 #define FLD(T,p,o) (*(T*)((char*)(p)+(o)))
 struct Key845k { unsigned t, g, i; };
-struct Res845k { V1 V1 virtual void Release(); virtual void Load(void *); };
-struct Ini845k { V1 V1 virtual void Release(); V4 V4 V1 V1 virtual void GetKeys(unsigned, unsigned *, unsigned *); };
-struct Com845k { V1 V1 V1 virtual bool Create(unsigned, unsigned, Ini845k **); };
-struct Rm845k { V4 virtual bool GetResource(Key845k *, unsigned, Res845k **, int, int); };
+struct Res845k { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void Load(void *); };
+struct Ini845k { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void GetKeys(unsigned, unsigned *, unsigned *); };
+struct Com845k { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Create(unsigned, unsigned, Ini845k **); };
+struct Rm845k { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual bool GetResource(Key845k *, unsigned, Res845k **, int, int); };
 Com845k *FUN_0090ddf1();
 struct __declspec(align(8)) Pair845k { unsigned k; unsigned v; };
-struct HM845k { char pad_0xad[0x10]; int count; void Clear_008eba60(); void Resize_004f0940(int); void Insert_005e04a0(void *, Pair845k *); };
+struct HM845k { char unknown_0x00[0x10]; int count; void Clear_008eba60(); void Resize_004f0940(int); void Insert_005e04a0(void *, Pair845k *); };
 struct Asys845k { bool ImportDriveCommandKeyMap(); };
 #pragma code_seg(".text$0051FA60")
 bool Asys845k::ImportDriveCommandKeyMap()

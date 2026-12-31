@@ -1,31 +1,43 @@
-//@@block 00745A40
-#undef VP_
-#undef VP
-#undef V1
-#undef V4
-#undef V16
-#undef V64
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #undef M
 #define M(T,o) (*(T*)((char*)s + (o)))
 struct Rn74 { unsigned Uint(unsigned); double Range(double, double); };
 extern Rn74 DAT_00b4bc78;
 struct Cell74 { float h; int p[8]; };
 struct Grid74 { char p[0x18]; Cell74 *cells; };
-struct Msg74 { V4 V4 V1 V1 V1 virtual void Send(int, unsigned, int, int, int); };
+struct Msg74 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Send(int, unsigned, int, int, int); };
 extern Msg74 *DAT_00b43cb8;
-struct Ob74 { V16 V1 virtual void Add(int, float *, int); };
-struct On74 { V16 V4 V1 V1 virtual char IsOn(); };
+struct Ob74 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
+    virtual void Add(int, float *, int); };
+struct On74 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual char IsOn(); };
 extern On74 *DAT_00b43cec;
-struct Pl74 { V4 V1 V1 virtual void Plant(float, float, int); };
+struct Pl74 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Plant(float, float, int); };
 extern Pl74 *DAT_00b43d60;
 struct Br74 { char p[0x14]; unsigned char str; };
-struct Sf74 { V4 V4 V4 V1 virtual float Height(float, float); };
+struct Sf74 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual float Height(float, float); };
 #pragma code_seg(".text$00745A40")
 char __fastcall FUN_00745a40(Sf74 *s, int, unsigned cell, Br74 *b)
 {

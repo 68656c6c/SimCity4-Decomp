@@ -2,7 +2,8 @@
 #define D4(a) D1(a##0) D1(a##1) D1(a##2) D1(a##3)
 #define D16(a) D4(a##0) D4(a##1) D4(a##2) D4(a##3)
 struct Q509600_00509600 {
-    D4(a) D1(b) D1(c) D1(d)
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void b(); virtual void c(); virtual void d();
     virtual void g(float *);
 };
 struct O509600_00509600 { int pad[10]; Q509600_00509600 *q; };

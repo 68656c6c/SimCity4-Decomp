@@ -1,4 +1,3 @@
-//@@block 00647E60
 #include <vector>
 #include <hash_map>
 struct Rel_647E60_00647E60 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
@@ -23,4 +22,3 @@ void H_647E60_00647E60::F(std::vector<Elem_647E60_00647E60> *v)
         v->push_back((*it).second);
 }
 #pragma code_seg()
-// submitted: wave26-b; model claude-opus-5-5

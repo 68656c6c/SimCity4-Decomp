@@ -1,4 +1,3 @@
-//@@block 007DE5C0
 #include <algorithm>
 #include <string>
 struct S1325_007DE5C0 { int a; std::string s1; std::string s2; char c0, c1, c2; };

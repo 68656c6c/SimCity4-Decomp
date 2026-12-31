@@ -1,5 +1,5 @@
 struct G164Ds_00584170 { void Link(unsigned a, unsigned b); };
-struct G164Pe_00584170 { char pad_0xad[0x14]; unsigned f14; };
+struct G164Pe_00584170 { char unknown_0x00[0x14]; unsigned f14; };
 
 extern G164Ds_00584170 *DAT_00b22c30;
 struct G164E_00584170 {

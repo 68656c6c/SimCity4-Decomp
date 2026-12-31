@@ -223,4 +223,3 @@ void cModelCommand::Execute(ArgumentList &args, cEffectScriptLoader *loader)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

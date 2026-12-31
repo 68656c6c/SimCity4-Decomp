@@ -1,4 +1,3 @@
-//@@block 006ACE00
 #include <list>
 #include <stddef.h>
 struct cISC4Occupant;

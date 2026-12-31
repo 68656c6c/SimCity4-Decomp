@@ -1,20 +1,37 @@
-//@@block 00763D50
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int uint;
-struct IDept_00763D50 { V4 V4 V1 V1 virtual float* rate(); V1 V1 V1 virtual long long amount(); };
+struct IDept_00763D50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual float* rate(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual long long amount(); };
 struct IBudget_00763D50 {
-    V1 virtual void AddRef(); virtual void Release(); V1 V1 V1 virtual long long s6(); V4 V4 V1 virtual long long s16(); virtual long long s17(); V4 V4 V1 V1 virtual IDept_00763D50* dept(int);
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual long long s6();
+        virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+        virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+        virtual void vfn_0x3c();
+        virtual long long s16(); virtual long long s17();
+        virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+        virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+        virtual void vfn_0x68(); virtual void vfn_0x6c();
+        virtual IDept_00763D50* dept(int);
 };
-struct ISim_00763D50 { V16 V4 V1 V1 virtual long long s22(); };
+struct ISim_00763D50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual long long s22(); };
 struct IBudSim_00763D50 { V16 V16 V16 V4 virtual IBudget_00763D50* s52(); };
 struct IC88_00763D50 { V16 V16 V16 V4 V4 V4 V4 V4 virtual void s68(int, int); };
 struct IC0c_00763D50 { V16 V16 V1 V1 virtual IC88_00763D50* s34(int); };
-struct IC10_00763D50 { V1 V1 V1 virtual IC0c_00763D50* s3(); };
+struct IC10_00763D50 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual IC0c_00763D50* s3(); };
 extern "C" IBudSim_00763D50* DAT_00b43cec_00763D50;
 extern "C" ISim_00763D50* DAT_00b43d90_00763D50;
 struct Ent_00763D50 { int id; int p4[3]; int pct; int p14; long long amt; char flag; char pad_0x21[7]; };

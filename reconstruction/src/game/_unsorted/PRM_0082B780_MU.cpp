@@ -37,8 +37,7 @@ G315_O_0082B780 * __fastcall G315_Ctor_0082b780_0082B780(G315_O_0082B780 *o)
         }
     }
     void * c_174;
-    void * c_210 = o->fc;
-    c_174 = c_210;
+    c_174 = o->fc;
     void * c_125 = c_174;
     void * c_162 = c_174;
     void * *ps_fc = &o->fc;
@@ -49,10 +48,6 @@ G315_O_0082B780 * __fastcall G315_Ctor_0082b780_0082B780(G315_O_0082B780 *o)
     o->f48 = 0;
     o->f30 = 0;
     o->f40 = 1;
-    G315_O_0082B780 * c_258 = o;
-    {
-        G315_O_0082B780 * c_236 = c_258;
-        return c_236;
-    }
+    return o;
 }
 #pragma code_seg()

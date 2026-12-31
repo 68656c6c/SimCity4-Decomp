@@ -1,4 +1,3 @@
-//@@block 0055F640
 #include <deque>
 #include "cIGZOStream.h"
 class cObj55F640_0055F640 {
@@ -69,7 +68,7 @@ void __cdecl WriteStr_5da580_0055F640(cIGZOStream &s, const void *str);
 extern char g_b09a04_0055F640[];
 class cSC4Vehicle55F640_0055F640 {
 public:
-    char pad_0xad0[0x258];
+    char unknown_0x00[0x258];
     float f258;
     char str25c[0x274 - 0x25c];
     std::deque<Ent55F640_0055F640> path;
@@ -99,4 +98,3 @@ bool cSC4Vehicle55F640_0055F640::Write(cIGZOStream &s)
     return ok;
 }
 #pragma code_seg()
-// submitted: wave19-a; model claude-opus-5-5

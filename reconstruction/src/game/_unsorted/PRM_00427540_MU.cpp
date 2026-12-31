@@ -118,7 +118,6 @@ struct MB_00427540 : M
 	BObj_00427540 *Fn427540(int which);
 };
 
-//@@block 00427540
 #pragma code_seg(".text$00427540")
 BObj_00427540 *MB_00427540::Fn427540(int which)
 {

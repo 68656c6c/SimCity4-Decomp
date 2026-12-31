@@ -1,13 +1,23 @@
-//@@block 00442EF0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct R1_00442EF0 { V1 V1 virtual void Release(); };
-struct R2_00442EF0 { V1 V1 virtual void Release(); V4 V4 V4 V1 V1 V1 virtual void Set(int v); };
+struct R1_00442EF0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
+struct R2_00442EF0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void Set(int v); };
 struct A3_00442EF0 { virtual char QI(unsigned id, void *out); virtual void AddRef(); virtual void Release(); V16 V4 V4 V4 V1 virtual void Reg(unsigned id, void *fn, void *o); V16 V4 V4 V4 V1 V1 virtual unsigned Id(); V4 virtual void SetF(int a, bool b); };
-struct A4_00442EF0 { V1 virtual void AddRef(); virtual void Release(); V4 virtual bool Attach(unsigned id); V4 V4 V1 V1 V1 virtual int Get(int a); };
+struct A4_00442EF0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual bool Attach(unsigned id);
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual int Get(int a); };
 struct MapIt_00442EF0 { int p; };
 struct DMap_00442EF0 { int head; short Find(MapIt_00442EF0 *it, unsigned *key); unsigned *At(unsigned *key); };
 extern DMap_00442EF0 DAT_00b2140c_00442EF0;

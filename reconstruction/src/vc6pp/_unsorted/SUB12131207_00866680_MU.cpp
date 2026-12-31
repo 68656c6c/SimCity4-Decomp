@@ -18,4 +18,3 @@ void FUN_00866680_00866680(S_6680_00866680 *s)
     if (s->cnt >= 0) s->cnt += g_b5089c_00866680;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

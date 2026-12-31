@@ -1,4 +1,4 @@
-void __cdecl Del_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct M_00657D00 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
     virtual void V6(void *t, unsigned key);
@@ -11,7 +11,7 @@ struct W_00657D00 {
 };
 struct N_00657D00 { N_00657D00 *next; N_00657D00 *prev; W_00657D00 *val; };
 struct S_00657D00 {
-    char pad_0xad[8]; N_00657D00 *head;
+    char unknown_0x00[8]; N_00657D00 *head;
     bool F();
 };
 #pragma code_seg(".text$00657D00")
@@ -40,7 +40,7 @@ bool S_00657D00::F()
         {
             N_00657D00 *q = p;
             p = p->next;
-            Del_0090CF63(q);
+            RZSTLFree(q);
         }
         while (p != head);
     }

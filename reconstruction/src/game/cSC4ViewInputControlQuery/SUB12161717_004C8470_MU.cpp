@@ -41,4 +41,3 @@ bool __cdecl G202_004C8470_004C8470(int a1, int a2, bool flag, int which)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

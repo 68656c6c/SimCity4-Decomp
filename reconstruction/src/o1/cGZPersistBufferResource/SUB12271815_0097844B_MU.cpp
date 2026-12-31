@@ -88,4 +88,3 @@ bool cGZPersistBufferResource_0097844B::translate_ARGB8_to_ARGB4_dither(int32_t 
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -134,4 +134,3 @@ void cSC4ResidentialSimulator_006FC0C0::ReadTunablePopulationValues(sTunablePopu
 	tunablesRead = true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

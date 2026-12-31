@@ -1,4 +1,3 @@
-//@@block 00596090
 struct CmdA_596 { virtual void f(); };
 struct CmdB_596 { virtual void f(); };
 struct CmdC_596 { virtual void f(); };

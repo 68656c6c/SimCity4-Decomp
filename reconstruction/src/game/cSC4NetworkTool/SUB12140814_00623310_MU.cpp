@@ -1,4 +1,3 @@
-//@@block 00623310
 struct cIGZPersistResourceManager_00623310;
 struct cSC4BridgeKey_00623310 { unsigned a, b, c; };
 
@@ -254,4 +253,3 @@ void __cdecl ReloadNetworkTypeInfo_00623310(cIGZPersistResourceManager_00623310 
     LoadTileVerifiers_00623310(rm, "TileVerifiers");
 }
 #pragma code_seg()
-// submitted: noratheexplora

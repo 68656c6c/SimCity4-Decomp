@@ -44,4 +44,3 @@ cSC4Automaton_00568C10 *cSC4WatercraftManager_00568C10::FindOverlapping(cS3DVect
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

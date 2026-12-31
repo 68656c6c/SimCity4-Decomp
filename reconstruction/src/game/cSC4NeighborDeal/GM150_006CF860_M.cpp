@@ -42,7 +42,7 @@ struct G150D_006CF860 {
 };
 struct G150N_006CF860 { G150N_006CF860* next; G150N_006CF860* prev; G150D_006CF860* d; };
 struct G150T_006CF860 {
-    char pad_0xad[0x20]; G150N_006CF860* head;
+    char unknown_0x00[0x20]; G150N_006CF860* head;
     __int64 Total();
 };
 #pragma code_seg(".text$006CF860")

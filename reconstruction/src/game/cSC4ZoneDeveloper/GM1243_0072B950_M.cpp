@@ -1,4 +1,3 @@
-//@@block 0072B950
 struct G331_N_0072B950 { int pad[2]; G331_N_0072B950* l; G331_N_0072B950* r; int k1; int k2; };
 struct G331_H_0072B950 { G331_N_0072B950* root; };
 struct G331_K_0072B950 { int a; int b; };

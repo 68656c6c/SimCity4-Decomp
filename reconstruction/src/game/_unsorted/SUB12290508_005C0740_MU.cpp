@@ -116,12 +116,13 @@ struct tEffectChild_005C0740                                             // 0x44
 	int field_0x40;
 };
 
-#define SLOT(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 class cIEffectGroup_005C0740
 {
 public:
-	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual bool AddChild(cISC4VisualEffect_005C0740 *effect, const cS3DTransform_005C0740 &transform);      // +0x40
 };
 
@@ -150,4 +151,3 @@ bool cEffectGroup_005C0740::AddChild(cISC4VisualEffect_005C0740 *effect, const c
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

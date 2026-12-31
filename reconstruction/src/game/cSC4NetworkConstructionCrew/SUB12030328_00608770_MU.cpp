@@ -1,4 +1,3 @@
-//@@block 00608770
 #include <vector>
 #include <list>
 #include <algorithm>
@@ -139,4 +138,3 @@ void G2Crew_00608770::Begin()
         crews[i].timer.Restart();
 }
 #pragma code_seg()
-// submitted: wave15-c; model claude-opus-5-5

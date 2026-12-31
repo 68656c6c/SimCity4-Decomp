@@ -253,4 +253,3 @@ bool cGfxScreenBuffer_00991EC0::Init(int32_t width, int32_t height, bool unused,
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

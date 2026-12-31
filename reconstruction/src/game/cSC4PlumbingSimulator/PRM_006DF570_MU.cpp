@@ -1,14 +1,23 @@
-//@@block 006DF570
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct IKind_006DF570 { V1 V1 V1 virtual char Is(unsigned id); };
-struct IOcc_006DF570 { V4 V1 V1 virtual IKind_006DF570* Kind(); };
-struct IUnk_006DF570 { virtual char QI(unsigned id, void* out); V1 virtual void Release(); V4 V1 virtual unsigned GetId(); };
-struct IMsg_006DF570 { V4 virtual unsigned Type(); V4 virtual int X(); virtual IOcc_006DF570* Occ(); V1 V1 V1 virtual int Z(); V4 virtual int Data(); V4 V4 V4 virtual IUnk_006DF570* Obj(); };
+struct IKind_006DF570 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Is(unsigned id); };
+struct IOcc_006DF570 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual IKind_006DF570* Kind(); };
+struct IUnk_006DF570 { virtual char QI(unsigned id, void* out); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual unsigned GetId(); };
+struct IMsg_006DF570 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned Type();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual int X(); virtual IOcc_006DF570* Occ();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual int Z();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual int Data();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual IUnk_006DF570* Obj(); };
 struct Sim_006DF570 { void DoMonthlySimulation(); char DoIdle(int n); void DoOccupantInserted(IOcc_006DF570* o); void DoOccupantRemoved(IOcc_006DF570* o); void ReadSimulatorTunableValues(); };
 struct PlumbMsg_006DF570 {
   char _p0[0x10];

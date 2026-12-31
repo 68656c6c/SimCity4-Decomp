@@ -1,9 +1,8 @@
-//@@block 004BF9E0
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
 #include <vector>
-void __cdecl FUN_0090cf63_004BF9E0(void *p);
+void RZSTLFree(void *block);
 struct Ref4_004BF9E0 { virtual void v0_004BF9E0(); virtual void v1_004BF9E0(); virtual void Release(); };
 struct RP4_004BF9E0 { Ref4_004BF9E0 *p; ~RP4_004BF9E0() { if (p) p->Release(); } };
 struct Tex4_004BF9E0 { void Release(); };
@@ -15,10 +14,10 @@ struct H4_004BF9E0 {
     char *b, *e, *c;
     int n, x;
     void Clear();
-    ~H4_004BF9E0() { Clear(); if (b) FUN_0090cf63_004BF9E0(b); }
+    ~H4_004BF9E0() { Clear(); if (b) RZSTLFree(b); }
 };
-struct P0_4_004BF9E0 { virtual void a0_004BF9E0(); char pad_0xad[0x24]; };
-struct P1_4_004BF9E0 { virtual void a1_004BF9E0(); char pad_0xad[0x28]; };
+struct P0_4_004BF9E0 { virtual void a0_004BF9E0(); char unknown_0x04[0x24]; };
+struct P1_4_004BF9E0 { virtual void a1_004BF9E0(); char unknown_0x04[0x28]; };
 struct B4_004BF9E0 : P0_4_004BF9E0, P1_4_004BF9E0 { ~B4_004BF9E0(); };
 struct C4_004BF9E0 : B4_004BF9E0 {
     H4_004BF9E0 h54;

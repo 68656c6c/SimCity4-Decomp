@@ -31,4 +31,3 @@ int FUN_0086fe70_0086FE70(int length, float ratio, unsigned char **stream, float
     return shift;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

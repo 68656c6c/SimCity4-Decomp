@@ -1,4 +1,3 @@
-//@@block 00534460
 #define V4_00534460(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 #define V16_00534460(p) V4_00534460(p##a) V4_00534460(p##b) V4_00534460(p##c) V4_00534460(p##d)
 struct G390V3_00534460_00534460 { float x, y, z; };

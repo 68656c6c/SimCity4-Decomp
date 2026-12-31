@@ -1,4 +1,3 @@
-//@@block 004D76F0
 struct cViewBase { cViewBase(); virtual ~cViewBase(); virtual void v1(); int pad[9]; };
 struct cSC4ViewInputControlSignLabelDemolish : cViewBase {
   cSC4ViewInputControlSignLabelDemolish();

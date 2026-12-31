@@ -165,4 +165,3 @@ cSC4View3DWin_7F0A70_007F0A70::cSC4View3DWin_7F0A70_007F0A70()
     SetViewWindow_00602120_007F0A70(this);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

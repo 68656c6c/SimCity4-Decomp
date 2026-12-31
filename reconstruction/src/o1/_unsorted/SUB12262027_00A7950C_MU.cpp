@@ -14,4 +14,3 @@ extern "C" void FUN_00a7950c_00A7950C()
     DAT_00b17bec_00A7950C.Initialize(36);
     atexit(FUN_00a7f7c4_00A7950C);
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

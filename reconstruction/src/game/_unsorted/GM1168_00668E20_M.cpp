@@ -1,16 +1,21 @@
-//@@block 00668E20
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Key { int a, b, c; };
-struct IObj { V4 V1 V1 virtual int GetId(); V4 virtual bool GetKey(Key*); };
-struct IL { V1 V1 virtual void Release(); V1 V1 V1 virtual IObj* Owner(); virtual void Notify(int, int); V1 virtual IObj* Owner9(); virtual void Notify10(int, int); };
+struct IObj {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual int GetId();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual bool GetKey(Key*); };
+struct IL { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual IObj* Owner(); virtual void Notify(int, int); virtual void vfn_0x20(); virtual IObj* Owner9(); virtual void Notify10(int, int); };
 struct Node { Node* next; Node* prev; IL* val; };
 struct KMap { int hdr; int x[2]; int find(Key*); int erase(Key*); };
-struct Outer { V4 V4 V4 V1 virtual void f13(); };
+struct Outer {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void f13(); };
 extern "C" void FUN_006678c0(int);
-extern "C" void FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 struct Self { char pad_u1[0x10]; Node* m10; KMap m14; Node* m20; bool Remove(IObj* p, bool flag); };
 #pragma code_seg(".text$00668E20")
 bool Self::Remove(IObj* p, bool flag)
@@ -19,15 +24,13 @@ bool Self::Remove(IObj* p, bool flag)
     k.a = 0;
     k.b = 0;
     k.c = 0;
-    Key* a_367 = &k;
-    if (p->GetKey(a_367))
+    if (p->GetKey(&k))
     {
         if (m14.find(&k) == m14.hdr)
         {
             return false;
         }
-        Key* a_368 = &k;
-        m14.erase(a_368);
+        m14.erase(&k);
         int id = p->GetId();
         Node* head = m20;
         Node* found;
@@ -57,7 +60,7 @@ bool Self::Remove(IObj* p, bool flag)
         {
             c_324->Release();
         }
-        FUN_0090cf63(found);
+        RZSTLFree(found);
         Node* h2 = m10;
         for (Node* n2 = h2->next; n2 != h2; n2 = n2->next)
         {

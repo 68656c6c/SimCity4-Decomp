@@ -1,20 +1,28 @@
-//@@block 004CAF80
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct IAlloc_004CAF80 { V1 V1 V1 virtual void *alloc(int n); };
-struct IFac_004CAF80 { V4 V1 virtual void get(unsigned a, unsigned b, void *out); };
+struct IAlloc_004CAF80 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *alloc(int n); };
+struct IFac_004CAF80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void get(unsigned a, unsigned b, void *out); };
 struct AutoRef_004CAF80 { IAlloc_004CAF80 *p; void rel(); };
 struct IDeal_004CAF80 { V16 V16 V4 V1 V1 virtual char has(char k); };
 struct DNode_004CAF80 { DNode_004CAF80 *next; DNode_004CAF80 *prev; IDeal_004CAF80 *obj; };
 struct DList_004CAF80 { DNode_004CAF80 *head; void destroy(); };
 struct ISim_004CAF80 {
-    V4 V4 V1 V1 V1 virtual int chk(int id, int x, int z);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual int chk(int id, int x, int z);
     virtual int conn(int x, unsigned char z);
-    V16 virtual void deals(int a, int conn, DList_004CAF80 *out);
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void deals(int a, int conn, DList_004CAF80 *out);
 };
 struct SLStr_004CAF80 { void *vt; void *p; int pad[6]; void init(unsigned a, unsigned b, int c); };
 extern ISim_004CAF80 *g_b43d8c_004CAF80;
@@ -25,7 +33,7 @@ int F4c40b0_004CAF80(int id);
 char F4c4100_004CAF80(int v, int *a, int *b);
 IFac_004CAF80 *F8793ec_004CAF80();
 char F4c3c00_004CAF80(int a1, int a2, SLStr_004CAF80 *s);
-void F90cf63_004CAF80(void *p);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$004CAF80")
 char F004caf80_004CAF80(int a1, int a2, char enable, int x, int z, int id)
 {
@@ -44,8 +52,7 @@ char F004caf80_004CAF80(int a1, int a2, char enable, int x, int z, int id)
                         if (x)
                         {
                             ISim_004CAF80 * c_97 = sim;
-                            ISim_004CAF80 * c_271 = g_b43d8c_004CAF80;
-                            sim = c_271;
+                            sim = g_b43d8c_004CAF80;
                             char found = 0;
                             int a, b;
                             if (F4c4100_004CAF80(F4c40b0_004CAF80(id), &a, &b))
@@ -69,9 +76,8 @@ char F004caf80_004CAF80(int a1, int a2, char enable, int x, int z, int id)
                                                 c_96->get(0x3ae4bea3, 0x3ae4beab, &tmp);
                                             }
                                         }
-                                        IAlloc_004CAF80 * c_354 = tmp.p;
                                         IAlloc_004CAF80 * c_377 = g_b20d58_004CAF80;
-                                        g_b20d58_004CAF80 = c_354;
+                                        g_b20d58_004CAF80 = tmp.p;
                                         tmp.rel();
                                         al = g_b20d58_004CAF80;
                                     }
@@ -103,8 +109,7 @@ char F004caf80_004CAF80(int a1, int a2, char enable, int x, int z, int id)
                                                 break;
                                             }
                                             {
-                                                IDeal_004CAF80 * c_43 = n->obj;
-                                                if (c_43->has(2))
+                                                if (n->obj->has(2))
                                                 {
                                                     found = 1;
                                                 }
@@ -122,7 +127,7 @@ char F004caf80_004CAF80(int a1, int a2, char enable, int x, int z, int id)
                                 char r = F4c3c00_004CAF80(a1, a2, &s);
                                 s.vt = VT_a80810_004CAF80;
                                 if (s.p != 0)
-                                    F90cf63_004CAF80(s.p);
+                                    RZSTLFree(s.p);
                                 return r;
                             }
                         }
@@ -135,6 +140,3 @@ char F004caf80_004CAF80(int a1, int a2, char enable, int x, int z, int id)
     return 1;
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora

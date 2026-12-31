@@ -5,8 +5,6 @@
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 template<int N> struct Idx_00991C00 {};
-template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx_00991C00<N>) = 0; };
-template<> struct Fill<0> {};
 template<int N, class B> struct FillOn_00991C00 : FillOn_00991C00<N - 1, B> { virtual void g(Idx_00991C00<N>) = 0; };
 template<class B> struct FillOn_00991C00<0, B> : B {};
 
@@ -14,8 +12,10 @@ struct sRectF_00991C00 { int l, t, r, b; };
 struct cUnkF_00991C00 { virtual bool QI(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
 
 // the renderer object (slots by offset)
-struct cRendF_00991C00 : Fill<0x2c / 4>
-{
+struct cRendF_00991C00 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0;
 	virtual void Clear(uint32_t mask) = 0;                         // +0x2C
 	virtual void SetClearColor(float r, float g, float b, float a) = 0;   // +0x30
 	virtual void s34_00991C00() = 0; virtual void s38_00991C00() = 0; virtual void s3c_00991C00() = 0; virtual void s40_00991C00() = 0;
@@ -31,16 +31,26 @@ struct cCoreF_00991C00 { virtual bool QI(uint32_t iid, void **out) = 0; };
 cCoreF_00991C00 *GetCoreF_00991C00();   // 0x00913C1A
 extern const float kInv255F_00991C00;   // 0x00A90BBC
 
-struct cTargetF_00991C00 : Fill<0x34 / 4>
-{
+struct cTargetF_00991C00 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0;
 	virtual void Draw_00991C00(int a, const sRectF_00991C00 *r, int c) = 0;   // +0x34
 	virtual void s38_00991C00() = 0; virtual void s3c_00991C00() = 0;
 	virtual void Flush() = 0;                               // +0x40
 };
 
 // vtable 0x00ADB418 (slots by offset)
-struct cGfxWinVT_00991C00 : Fill<0x7c / 4>
-{
+struct cGfxWinVT_00991C00 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0;
+    virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0; virtual void vfn_0x6c() = 0;
+    virtual void vfn_0x70() = 0; virtual void vfn_0x74() = 0; virtual void vfn_0x78() = 0;
 	virtual void UnpackColor_00991C00(uint32_t color, uint8_t *r, uint8_t *g, uint8_t *b) = 0;   // +0x7C
 	virtual void s80_00991C00() = 0; virtual void s84_00991C00() = 0; virtual void s88_00991C00() = 0; virtual void s8c_00991C00() = 0;
 	virtual void s90_00991C00() = 0; virtual void s94_00991C00() = 0; virtual void s98_00991C00() = 0; virtual void s9c_00991C00() = 0;
@@ -91,4 +101,3 @@ bool cGfxWin_00991C00::FillRect(uint32_t color, const sRectF_00991C00 *r, uint32
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

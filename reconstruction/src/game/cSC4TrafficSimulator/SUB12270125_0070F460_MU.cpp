@@ -1,14 +1,17 @@
 #include <vector>
 #include "cIGZMessageServer2.h"
 #include "cSC4ResponseCurve.h"
-#define SLOT_0070F460(n) virtual void vfn_0x##n();
-#define SLOT4_0070F460(n) SLOT_0070F460(n##0) SLOT_0070F460(n##4) SLOT_0070F460(n##8) SLOT_0070F460(n##c)
 
 // one map layer with a value per cell, indexed [x][z]
 template <class T> class cSimGrid_0070F460
 {
 public:
-	SLOT4_0070F460(0) SLOT4_0070F460(1) SLOT4_0070F460(2) SLOT4_0070F460(3) SLOT4_0070F460(4) SLOT4_0070F460(5)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual std::vector<std::vector<T> > *GetData();    // +0x60
 };
 extern cSC4ResponseCurve gCongestionCurve_0070F460;              // 0xB4B2F0
@@ -18,14 +21,19 @@ class cIGZMessage2
 public:
 	static void *operator new(unsigned int size);       // 0x9133DA
 	cIGZMessage2();                              // 0x9134D6
-	SLOT_0070F460(00)
+	virtual void vfn_0x00();
 	virtual unsigned int AddRef();                      // +0x04
 	virtual unsigned int Release();                     // +0x08
-	SLOT_0070F460(0c) SLOT_0070F460(10)
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void SetType(unsigned int type);            // +0x14
-	SLOT_0070F460(18) SLOT_0070F460(1c) SLOT4_0070F460(2)
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void SetVoid1(void *data);                  // +0x30
-	SLOT_0070F460(34) SLOT_0070F460(38) SLOT_0070F460(3c) SLOT4_0070F460(4) SLOT4_0070F460(5) SLOT4_0070F460(6) SLOT4_0070F460(7) SLOT_0070F460(80)
+	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
 	virtual void SetIGZUnknown(void *object);           // +0x84
 	char pad_0x04[0x28];
 };
@@ -198,4 +206,3 @@ bool cSC4TrafficSimulator_0070F460::UpdateCongestionMaps(const __int64 &deadline
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

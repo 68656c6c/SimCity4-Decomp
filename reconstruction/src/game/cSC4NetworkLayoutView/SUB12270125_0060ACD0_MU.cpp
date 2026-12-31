@@ -496,4 +496,3 @@ void cSC4NetworkQuadBuilder_0060ACD0::Build()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

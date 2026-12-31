@@ -1,15 +1,14 @@
-//@@block 00473D40
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct M473 {
-    V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetType(unsigned);
-    V4 V1 V1 virtual void SetSender(void *); V1 V1 V1 virtual void SetA(int); V4 virtual void SetB(int);
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void SetType(unsigned);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void SetSender(void *); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void SetA(int);
+        virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+        virtual void SetB(int);
     M473 *Ctor();
 };
-struct L1_473 { V1 V1 V1 virtual void Notify(void *, int, int); };
-struct L2_473 { V1 V1 V1 virtual void Recv(M473 *); };
+struct L1_473 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Notify(void *, int, int); };
+struct L2_473 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Recv(M473 *); };
 struct N473 { N473 *next, *prev; void *val; };
 void *__cdecl MsgNew473(unsigned n);
 struct C473 {

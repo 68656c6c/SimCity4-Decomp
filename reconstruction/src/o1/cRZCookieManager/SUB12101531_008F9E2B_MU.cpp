@@ -91,5 +91,3 @@ bool cJar_008F9E2B::Load()
     return true;
 }
 #pragma code_seg()
-// submitted: e3-b; model claude-fable-5-2
-// fixes-bug: draft re-read the Admin/Binary ini_008F9E2B flag every iteration; the original reads it once before the loop

@@ -1,13 +1,16 @@
 #include <list>
-//@@block 006D0760
-#define V1_006D0760(a) virtual void a();
-#define V4_006D0760(a) V1_006D0760(a##0) V1_006D0760(a##1) V1_006D0760(a##2) V1_006D0760(a##3)
-struct Sa_0760_006D0760 { V4_006D0760(s) V1_006D0760(s4) virtual int Create(unsigned c, unsigned i, void *out); };
-struct Sb_0760_006D0760 { V1_006D0760(a0) V1_006D0760(a1) V1_006D0760(a2) virtual void *Alloc(int n); };
+struct Sa_0760_006D0760 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int Create(unsigned c, unsigned i, void *out); };
+struct Sb_0760_006D0760 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *Alloc(int n); };
 struct Hold_0760_006D0760 { Sb_0760_006D0760 *p; ~Hold_0760_006D0760(); };
 Sa_0760_006D0760 *__cdecl GetSrv_0760_006D0760();
 extern Sb_0760_006D0760 *g_alloc_0760_006D0760;
-struct U_0760_006D0760 { V1_006D0760(u0) virtual void AddRef(); virtual void Release(); V4_006D0760(ua) V1_006D0760(u7) virtual int Id(); };
+struct U_0760_006D0760 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual int Id(); };
 struct AR_0760_006D0760 { U_0760_006D0760 *p; AR_0760_006D0760(U_0760_006D0760 *q) : p(q) { p->AddRef(); } AR_0760_006D0760(const AR_0760_006D0760 &o) : p(o.p) { p->AddRef(); } ~AR_0760_006D0760() { p->Release(); } };
 template <class T> struct A_0760_006D0760 {
     typedef T value_type; typedef T *pointer; typedef const T *const_pointer; typedef T &reference; typedef const T &const_reference;
@@ -36,7 +39,7 @@ template <class T, class U> inline bool operator!=(const A_0760_006D0760<T> &, c
 typedef std::list<AR_0760_006D0760, A_0760_006D0760<AR_0760_006D0760> > L_0760_006D0760;
 struct Nd_0760_006D0760 { Nd_0760_006D0760 *next, *prev; U_0760_006D0760 *val; };
 struct T_0760_006D0760 {
-    char pad_0xad[0x20];
+    char unknown_0x00[0x20];
     Nd_0760_006D0760 *list;
     void Collect(int id, L_0760_006D0760 *out);
 };

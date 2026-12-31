@@ -1,5 +1,5 @@
 struct G1728T2_801F80_00801F80 { int c; }; struct G1728T1_801F80_00801F80 { G1728T2_801F80_00801F80 *a; };
-struct G1728AR_801F80_00801F80 { char pad_0xad[0x10]; G1728T1_801F80_00801F80 *p; operator G1728T1_801F80_00801F80*() const { return p; } };
+struct G1728AR_801F80_00801F80 { char unknown_0x00[0x10]; G1728T1_801F80_00801F80 *p; operator G1728T1_801F80_00801F80*() const { return p; } };
 struct G1728V_801F80_00801F80 { G1728AR_801F80_00801F80 *b, *e; G1728AR_801F80_00801F80* begin() const { return b; } bool empty() const { return b == e; } G1728AR_801F80_00801F80& front() { return *begin(); } };
 struct G1728B1_801F80_00801F80 { virtual void F(int *out); };
 struct G1728B0_801F80_00801F80 { virtual void h(); G1728V_801F80_00801F80 v; char pad_0xc[0x94 - 0xc]; };

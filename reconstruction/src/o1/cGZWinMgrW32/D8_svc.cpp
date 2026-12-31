@@ -1,6 +1,5 @@
 // flags: o1
 #define FLD(t, o) (*(t *)((char *)this + (o)))
-#define VF(t, o) (*(t *)((char *)this + (o)))
 #define AT(t, p, o) (*(t *)((char *)(p) + (o)))
 
 template <int N> struct Idx {};
@@ -53,15 +52,16 @@ struct SvcBase
 	void Init4F5A00(void *a);   // 0x004F5A00
 	void Fn92E6C9();   // 0x0092E6C9
 	void Fn93F7EB(void *a);   // 0x0093F7EB
+	unsigned field_0x00; unsigned field_0x04; unsigned field_0x08;
 };
 #define REL(o) do { void *q_ = FLD(void *, o); if (q_) vcall<8, void>(q_); } while (0)
 
 #pragma code_seg(".text$009DC172")
 void SvcBase::Dtor9DC172()
 {
-	FLD(unsigned, 0) = 0xae4910;
-	FLD(unsigned, 4) = 0xae48d8;
-	FLD(unsigned, 8) = 0xae48c0;
+	field_0x00 = 0xae4910;
+	field_0x04 = 0xae48d8;
+	field_0x08 = 0xae48c0;
 	((SubF *)((char *)this + 0x1a4))->F93BAEF();
 	((SubF *)((char *)this + 0x198))->F9DBC16();
 	((SubF *)((char *)this + 0x190))->F5650A0();
@@ -118,13 +118,14 @@ struct StrmX
 	void F9DADEE();   // 0x009DADEE
 	void F9DC172();   // 0x009DC172
 	void F9DC5E8();   // 0x009DC5E8
+	unsigned field_0x00; unsigned field_0x04; unsigned field_0x08;
 };
 #pragma code_seg(".text$009DAE38")
 void StrmX::Dtor9DAE38()
 {
-	FLD(unsigned, 0) = 0xae46e8;
-	FLD(unsigned, 4) = 0xae46b4;
-	FLD(unsigned, 8) = 0xae469c;
+	field_0x00 = 0xae46e8;
+	field_0x04 = 0xae46b4;
+	field_0x08 = 0xae469c;
 	((StrmX *)((char *)this + 4))->F9DA7A1();
 	((StrmX *)((char *)this + 0x1b0))->F9DADEE();
 	F9DC172();
@@ -132,5 +133,3 @@ void StrmX::Dtor9DAE38()
 
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cGZWinMgrW32/D8_svc.cpp

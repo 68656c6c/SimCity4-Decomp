@@ -1,4 +1,3 @@
-//@@block 0076E500
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -8,7 +7,7 @@
 struct Wnd14 { V64 V4 V1 V1 V1 virtual bool IsVisible(); };
 struct Btn { V64 V4 V1 virtual void Hide(); virtual void Show(); };
 struct UIMsg { int type; unsigned m4; unsigned m8; };
-struct Obj { virtual void QI(); virtual void AddRef(); virtual void Release(); V1 virtual int GetValue(); };
+struct Obj { virtual void QI(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual int GetValue(); };
 struct W { V16 V16 V4 V1 virtual bool Get(unsigned, unsigned, void**); };
 bool FilterUICommandMessage(UIMsg*);
 struct GV {

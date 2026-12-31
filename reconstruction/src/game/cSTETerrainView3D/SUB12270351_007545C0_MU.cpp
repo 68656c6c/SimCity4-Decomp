@@ -168,4 +168,3 @@ void cSTETerrainView3D_007545C0::DrawTerrainMeshSubsetWithVertBufExtensionInDraw
 	extension->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

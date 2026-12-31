@@ -1,15 +1,15 @@
-//@@block 0060DAC0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 typedef unsigned short ushort;
-struct IStream { V4 V1 V1 V1 virtual bool GetU16(ushort*); V1 virtual bool GetU32(unsigned*); V4 V4 virtual bool IsErr(); };
-extern "C" void* FUN_005e55e0(unsigned);
+struct IStream {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual bool GetU16(ushort*); virtual void vfn_0x20(); virtual bool GetU32(unsigned*);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual bool IsErr(); };
 struct Ent {
     virtual void v0(); virtual void AddRef();
     int m4; int m8; int mC; int m10; char m14;
-    void* operator new(unsigned n) { return FUN_005e55e0(n); }
+    void* operator new(unsigned n) { return ::operator new(n); }
     Ent() { m4 = 0; m8 = 0; m10 = 0; m14 = 0; }
 };
 bool FUN_005d9730(IStream*, unsigned, void*, int);

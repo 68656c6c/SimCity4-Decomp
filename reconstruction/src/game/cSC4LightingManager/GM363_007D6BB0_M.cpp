@@ -2,7 +2,7 @@ extern const float DAT_00abb4f8;
 extern const float DAT_00b0dc94;
 extern const float DAT_00b0dc98;
 struct G363C_007D6BB0 {
-	char pad_0xad0[0xc0];
+	char unknown_0x00[0xc0];
 	float f0c0;
 	char pad_0xc4[0x148 - 0xc4];
 	float scale;

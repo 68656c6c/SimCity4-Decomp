@@ -43,4 +43,3 @@ short Char_ToGlyph_008A0A72(Font_008A0A72 *font, short code)
 }
 #pragma code_seg()
 }
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,14 +1,15 @@
-//@@block 006ED6E0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int u32_006ED6E0;
 struct Node_s006ED6E0_006ED6E0 { Node_s006ED6E0_006ED6E0* next; Node_s006ED6E0_006ED6E0* prev; void* val; };
-struct IAlloc_s006ED6E0_006ED6E0 { V1 V1 V1 virtual Node_s006ED6E0_006ED6E0* Alloc(unsigned n); virtual void Free(void* p); };
-struct ISys_s006ED6E0_006ED6E0 { V4 V1 virtual void Get(u32_006ED6E0, u32_006ED6E0, IAlloc_s006ED6E0_006ED6E0**); };
+struct IAlloc_s006ED6E0_006ED6E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Node_s006ED6E0_006ED6E0* Alloc(unsigned n); virtual void Free(void* p); };
+struct ISys_s006ED6E0_006ED6E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(u32_006ED6E0, u32_006ED6E0, IAlloc_s006ED6E0_006ED6E0**); };
 ISys_s006ED6E0_006ED6E0* __cdecl FUN_008793ec_006ED6E0();
 struct SP_s006ED6E0_006ED6E0 { IAlloc_s006ED6E0_006ED6E0* p; void dtor(); };
 extern IAlloc_s006ED6E0_006ED6E0* DAT_00b207e4_006ED6E0;
@@ -36,16 +37,35 @@ __forceinline Node_s006ED6E0_006ED6E0* mkList_006ED6E0(IAlloc_s006ED6E0_006ED6E0
 }
 struct URect_006ED6E0 { u32_006ED6E0 x0, y0, x1, y1; };
 struct UPt_006ED6E0 { u32_006ED6E0 x, y; };
-struct IUnk_006ED6E0 { virtual bool QI(u32_006ED6E0 iid, void** out); V1 virtual void Release(); };
-struct IOcc_006ED6E0 : IUnk_006ED6E0 { V4 virtual u32_006ED6E0 Type(); V1 V1 V1 virtual void Bounds(URect_006ED6E0* r); };
-struct IA : IUnk_006ED6E0 { V1 V1 virtual void Pos(u32_006ED6E0* x, u32_006ED6E0* y); };
-struct IB_006ED6E0 : IUnk_006ED6E0 { V4 V1 virtual void Pos(u32_006ED6E0* x, u32_006ED6E0* y); };
+struct IUnk_006ED6E0 { virtual bool QI(u32_006ED6E0 iid, void** out); virtual void vfn_0x04(); virtual void Release(); };
+struct IOcc_006ED6E0 : IUnk_006ED6E0 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual u32_006ED6E0 Type();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Bounds(URect_006ED6E0* r); };
+struct IA : IUnk_006ED6E0 { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void Pos(u32_006ED6E0* x, u32_006ED6E0* y); };
+struct IB_006ED6E0 : IUnk_006ED6E0 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void Pos(u32_006ED6E0* x, u32_006ED6E0* y); };
 struct IC_006ED6E0 : IUnk_006ED6E0 { V4 V4 V1 virtual u32_006ED6E0 Flags(); V16 V16 V4 V4 V4 V1 V1 virtual void Pos(u32_006ED6E0* x, u32_006ED6E0* y); };
 struct IOccMgr_006ED6E0 { V16 V16 V4 V4 virtual bool Query(PList_s006ED6E0_006ED6E0* l, UPt_006ED6E0* lo, UPt_006ED6E0* hi, int f, int g); };
 extern IOccMgr_006ED6E0* DAT_00b43d0c_006ED6E0;
 struct IGrid_006ED6E0 { V16 V16 V16 V16 V16 V4 V4 V4 V1 virtual void* Get(); };
-struct ICell_006ED6E0 { V4 V4 V4 virtual bool Has(u32_006ED6E0 x, u32_006ED6E0 y); };
-struct IOut_006ED6E0 { V16 V4 V4 V1 V1 virtual void Set(u32_006ED6E0 x, u32_006ED6E0 y, char v); };
+struct ICell_006ED6E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual bool Has(u32_006ED6E0 x, u32_006ED6E0 y); };
+struct IOut_006ED6E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void Set(u32_006ED6E0 x, u32_006ED6E0 y, char v); };
 void __cdecl FUN_00604180_006ED6E0(void*, void*, URect_006ED6E0*);
 char __cdecl FUN_00603dd0_006ED6E0(void*, void*, u32_006ED6E0, u32_006ED6E0);
 struct cSelf_s006ED6E0_006ED6E0 {
@@ -157,4 +177,3 @@ void cSelf_s006ED6E0_006ED6E0::Update(URect_006ED6E0* r, IOcc_006ED6E0* skip)
     getAlloc_006ED6E0(DAT_00b207e4_006ED6E0)->Free(h);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

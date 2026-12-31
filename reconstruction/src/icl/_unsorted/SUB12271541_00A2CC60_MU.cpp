@@ -32,4 +32,3 @@ int UnpagePixels16_00A2CC60_00A2CC60(unsigned char *src, unsigned char *dst, int
 	}
 	return 1;
 }
-// submitted: alfrothull; model claude-opus-5-6

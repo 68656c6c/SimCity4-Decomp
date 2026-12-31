@@ -1,4 +1,3 @@
-//@@block 006CD770
 #include <list>
 #include "cISC4LotManager.h"
 #include "cISC4Simulator.h"
@@ -184,4 +183,3 @@ bool cSC4LotDeveloper_006CD770::DoDailySimulation()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

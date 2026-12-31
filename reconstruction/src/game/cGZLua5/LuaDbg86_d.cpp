@@ -7,8 +7,8 @@
 #include "cFPUGuard.h"
 
 struct sLuaGlobal;
-struct lua_State { char pad_0xad0[0x10]; sLuaGlobal *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
-struct sLuaGlobal { char pad_0xad[0x50]; lua_State *mainthread; };
+struct lua_State { char unknown_0x00[0x10]; sLuaGlobal *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
+struct sLuaGlobal { char unknown_0x00[0x50]; lua_State *mainthread; };
 
 // scoped switch of the x87 precision control (name inferred)
 

@@ -1,4 +1,3 @@
-//@@block 005ED0C0
 extern int DAT_00b231a0_005ED0C0;
 class cGZPersistResource_005ED0C0
 {

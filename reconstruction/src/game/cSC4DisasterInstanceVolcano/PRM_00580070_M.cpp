@@ -1,15 +1,16 @@
-//@@block 00580070
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct IRef { V1 virtual void addref(); };
+struct IRef { virtual void vfn_0x00(); virtual void addref(); };
 struct IDis {
-    V4 V1 V1 V1 virtual IRef **get(unsigned id);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual IRef **get(unsigned id);
     virtual void reg(void *o);
-    V4 virtual void place(void *o, int a, int b, int c, int d, int e);
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void place(void *o, int a, int b, int c, int d, int e);
 };
 struct ICity {
     V64 V4 V4 virtual IDis *f72();
@@ -19,8 +20,14 @@ struct ICity {
     virtual float zs();
     V4 virtual void cell(float x, float z, int *a, int *b);
 };
-struct ICcc { V4 V1 virtual void reg(void *o, unsigned id); };
-struct ISub { V4 V4 virtual void set(int v); };
+struct ICcc {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void reg(void *o, unsigned id); };
+struct ISub {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void set(int v); };
 extern ICity *g_b43cec;
 extern ICcc *g_b43ccc;
 char F57ffe0(void *o);

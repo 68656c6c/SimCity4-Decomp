@@ -286,4 +286,3 @@ bool cGZDBSegmentPackedFile::GetRecordCompressed(const cGZPersistResourceKey &ke
 	return compressedRecords.find(key) != compressedRecords.end();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 007FD3D0
 extern "C" double __fastcall fabs(double);
 extern "C" int __fastcall abs(int);
 #pragma intrinsic(fabs, abs)
@@ -90,4 +89,3 @@ void Spr_D_007FD3D0::GetTextureData(int idx, int frame, int, Info_D_007FD3D0* in
     }
 }
 #pragma code_seg()
-// submitted: wave6-c; model claude-opus-5-5

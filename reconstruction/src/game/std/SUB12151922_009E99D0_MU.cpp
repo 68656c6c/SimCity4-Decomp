@@ -60,4 +60,3 @@ int WideStreamBuf_009E99D0::PutChars(const unsigned short *s, int n)
 	return written;
 }
 #pragma code_seg()
-// submitted: noratheexplora

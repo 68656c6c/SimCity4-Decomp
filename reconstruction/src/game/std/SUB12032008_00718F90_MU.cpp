@@ -54,7 +54,6 @@ struct SM_00718F90 {
     int minX, minZ, maxX, maxZ;
     void Collect(Rg_00718F90* r, std::vector<unsigned>* out);
 };
-//@@block 00718F90
 #pragma code_seg(".text$00718F90")
 void SM_00718F90::Collect(Rg_00718F90* r, std::vector<unsigned>* out)
 {
@@ -79,4 +78,3 @@ void SM_00718F90::Collect(Rg_00718F90* r, std::vector<unsigned>* out)
     for (UHashIt_00718F90 it = HBegin_00718F90(&hs); it != UHashIt_00718F90(0, &hs); ++it)
         out->push_back(*it);
 }
-// submitted: wave20-d; model claude-opus-5-5

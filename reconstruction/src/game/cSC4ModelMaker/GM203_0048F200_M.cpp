@@ -4,7 +4,7 @@ struct G203E_0048F200 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual 
 struct G203M_0048F200 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14();  virtual G203E_0048F200* At(int a, int b, int c); };
 extern G203T_0048F200* DAT_00b43cec;
 struct G203C_0048F200 {
-    char pad_0xad0[0x30];
+    char unknown_0x00[0x30];
     int x0, z0, x1, z1;
     char pad_0x40[0x68 - 0x40];
     G203M_0048F200* map;

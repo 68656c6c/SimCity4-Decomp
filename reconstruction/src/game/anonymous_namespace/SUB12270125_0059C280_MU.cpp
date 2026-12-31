@@ -218,4 +218,3 @@ void cParticleEmitCommand_0059C280::Parse(ArgumentList_0059C280 &arguments, cPar
 		particle.flags |= 0x20;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

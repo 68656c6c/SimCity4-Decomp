@@ -10,9 +10,9 @@ struct Col_0072AE20 { Obj_0072AE20** b; Obj_0072AE20** e; Obj_0072AE20** c; Obj_
 struct Grid_0072AE20 { Col_0072AE20* b; Col_0072AE20* e; Col_0072AE20* c; Col_0072AE20& operator[](int i) { return b[i]; } };
 struct Rect_0072AE20 { int x0, y0, x1, y1; };
 struct Map_0072AE20 {
-    char pad_0xad[0x24];
+    char unknown_0x00[0x24];
     int w, h;
-    char pad_0xad2[0x24];
+    char unknown_0x2c[0x24];
     Grid_0072AE20 g;
     void F(int x, int y, float* a, float* b);
 };
@@ -50,4 +50,3 @@ void Map_0072AE20::F(int x, int y, float* a, float* b)
     }
 }
 #pragma code_seg()
-// submitted: f3-a; model claude-fable-5-2

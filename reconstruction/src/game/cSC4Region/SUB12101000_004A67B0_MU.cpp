@@ -1,11 +1,9 @@
-//@@block 004A67B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-void __cdecl FUN_0090cf63_004A67B0(void *p);
-void *__cdecl FUN_005e55e0_004A67B0(int n);
-char *__cdecl FUN_0090cf54_004A67B0(int n);
+void RZSTLFree(void *block);
+void *RZSTLAlloc(unsigned size);
 extern bool PTR_FUN_00a80810_004A67B0;
 extern char *DAT_00b09564_004A67B0;
 struct SS_004A67B0 {
@@ -22,7 +20,7 @@ struct RStr_004A67B0 {
     s.b = 0;
     s.e = 0;
     s.c = 0;
-    char *p = FUN_0090cf54_004A67B0(8);
+    char *p = (char *)RZSTLAlloc(8);
     s.b = p;
     s.e = p;
     s.c = p + 8;
@@ -30,11 +28,16 @@ struct RStr_004A67B0 {
   }
   __forceinline void done() {
     vptr = &PTR_FUN_00a80810_004A67B0;
-    if (s.b) FUN_0090cf63_004A67B0(s.b);
+    if (s.b) RZSTLFree(s.b);
   }
   int FUN_00408b90(SS_004A67B0 *o);
 };
-struct VS_004A67B0 { V4 V4 V4 V1 virtual void Set(const char *p); };
+struct VS_004A67B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void Set(const char *p); };
 void __cdecl FUN_005f9bf0_004A67B0(void *name, RStr_004A67B0 *out);
 char __cdecl FUN_0091b6ca_004A67B0(RStr_004A67B0 *s);
 char __cdecl FUN_0091b738_004A67B0(RStr_004A67B0 *s);
@@ -43,15 +46,23 @@ SS_004A67B0 *__cdecl FUN_0044d440_004A67B0(SS_004A67B0 *ret, SS_004A67B0 *s, cha
 SS_004A67B0 *__cdecl FUN_0041e270_004A67B0(SS_004A67B0 *ret, SS_004A67B0 *s, char *e);
 int __cdecl FUN_005dbdc0_004A67B0(unsigned *key, RStr_004A67B0 *s);
 struct Region_004A67B0 {
-  V4 virtual void SetName(void *n);
-  V1 virtual void SetDir(RStr_004A67B0 *s);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void SetName(void *n);
+  virtual void vfn_0x14(); virtual void SetDir(RStr_004A67B0 *s);
   Region_004A67B0 *FUN_004a5b30();
 };
-struct Dirs_004A67B0 { V4 V1 virtual const char *Path(); };
+struct Dirs_004A67B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual const char *Path(); };
 #define V16 V4 V4 V4 V4
 struct Fw_004A67B0 { V16 V16 V1 V1 virtual Dirs_004A67B0 *Get(); };
 extern Fw_004A67B0 *DAT_00b43c94_004A67B0;
-struct RM_004A67B0 { V4 V4 V4 V1 V1 virtual bool Exists(unsigned *key); };
+struct RM_004A67B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual bool Exists(unsigned *key); };
 extern RM_004A67B0 *DAT_00b43ca8_004A67B0;
 struct Rnd_004A67B0 { int FUN_009136b1(unsigned n); };
 extern Rnd_004A67B0 DAT_00b217c0_004A67B0;
@@ -71,7 +82,7 @@ Region_004A67B0 *CreateRegion_004A67B0(void *name)
                     {
                         SS_004A67B0 t1;
                         {
-                            void *m = FUN_005e55e0_004A67B0(100);
+                            void *m = operator new(100);
                             Region_004A67B0 * c_285 = r;
                             r = m ? ((Region_004A67B0 *)m)->FUN_004a5b30() : 0;
                         }
@@ -140,11 +151,11 @@ Region_004A67B0 *CreateRegion_004A67B0(void *name)
                                                             s4.FUN_00408b90(FUN_0041e270_004A67B0(&t2, FUN_0044d440_004A67B0(&t1, &s2.s, '\\'), DAT_00b09564_004A67B0));
                                                             if (t2.b)
                                                             {
-                                                                FUN_0090cf63_004A67B0(t2.b);
+                                                                RZSTLFree(t2.b);
                                                             }
                                                             if (t1.b)
                                                             {
-                                                                FUN_0090cf63_004A67B0(t1.b);
+                                                                RZSTLFree(t1.b);
                                                             }
                                                             FUN_005dbdc0_004A67B0(key, &s4);
                                                             s4.done();
@@ -168,5 +179,3 @@ Region_004A67B0 *CreateRegion_004A67B0(void *name)
     }
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model claude-opus-5-5

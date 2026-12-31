@@ -234,4 +234,3 @@ void cSC4AutomataManager_0050F9C0::InitExemplarData(tExemplarData_0050F9C0 &data
     GetPropertyValue(properties, 0x2a62d9f3, data.unknown_0x38);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

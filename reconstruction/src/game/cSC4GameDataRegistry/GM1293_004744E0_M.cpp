@@ -1,9 +1,7 @@
-//@@block 004744E0
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
 #include <list>
-void *FUN_005e55e0(unsigned);
 struct cSC4GameDataRegistry_474 {
     struct cEntry {
         std::list<void *> *list;
@@ -24,7 +22,7 @@ cSC4GameDataRegistry_474::cEntry::cEntry(cIGZUnknownNV *o, const cIGZString &nm,
     name.Copy(nm);
     obj = o;
     o->AddRef();
-    void *m = FUN_005e55e0(sizeof(std::list<void *>));
+    void *m = operator new(sizeof(std::list<void *>));
     list = m ? new (m) std::list<void *> : 0;
 }
 #pragma code_seg()

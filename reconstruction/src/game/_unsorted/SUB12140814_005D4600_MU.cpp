@@ -1,4 +1,3 @@
-//@@block 005D4600
 #include <algorithm>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -14,11 +13,21 @@ struct RawStream_5D4600_005D4600 {
     V32 V16 V4 virtual unsigned GetAvailable(); V1 virtual unsigned Tell(); virtual void Seek(unsigned pos);
 };
 struct Stream_5D4600_005D4600 {
-    V1 V1 virtual void Release(); V4 V1 V1 virtual void GetUint32(unsigned &v);
-    V4 V4 V4 V1 V1 virtual RawStream_5D4600_005D4600 *GetRaw();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+        virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+        virtual void vfn_0x1c(); virtual void vfn_0x20();
+        virtual void GetUint32(unsigned &v);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual RawStream_5D4600_005D4600 *GetRaw();
 };
-struct Db_5D4600_005D4600 { V4 V1 virtual bool OpenStream(const Key_5D4600_005D4600 &k, Stream_5D4600_005D4600 **out); virtual bool CloseStream(Stream_5D4600_005D4600 *s); };
-struct Readable_5D4600_005D4600 { V4 virtual bool Read(Stream_5D4600_005D4600 *s); };
+struct Db_5D4600_005D4600 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool OpenStream(const Key_5D4600_005D4600 &k, Stream_5D4600_005D4600 **out); virtual bool CloseStream(Stream_5D4600_005D4600 *s); };
+struct Readable_5D4600_005D4600 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual bool Read(Stream_5D4600_005D4600 *s); };
 struct Entry_5D4600_005D4600 { unsigned count; unsigned check; };
 struct EntryMap_5D4600_005D4600 { int d[3]; Entry_5D4600_005D4600 &operator[](const unsigned &k); };
 struct StreamRef_5D4600_005D4600 {
@@ -38,7 +47,7 @@ struct StreamRef_5D4600_005D4600 {
 static const unsigned kMaxRecord_5D4600 = 250000;
 class cDbSaver_5D4600_005D4600 {
 public:
-    char pad_0xad0[0x1c];
+    char unknown_0x00[0x1c];
     EntryMap_5D4600_005D4600 entries;
     char pad_0x28[0x34 - 0x28];
     Db_5D4600_005D4600 *db;
@@ -104,4 +113,3 @@ bool cDbSaver_5D4600_005D4600::LoadRecord(Readable_5D4600_005D4600 *obj, unsigne
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -1,8 +1,5 @@
 #include "cRZTimer.h"
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_00607AD0 { T v; W_prmw_00607AD0() {} W_prmw_00607AD0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00607AD0 &operator=(T x) { v = x; return *this; } };
-// ---- end generated types ----
-//@@block 00607AD0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();

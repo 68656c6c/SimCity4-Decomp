@@ -140,4 +140,3 @@ bool cSC4OccupantManager_0049F3C0::MoveOccupant(cISC4Occupant *occupant_0049F3C0
 	return updated;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

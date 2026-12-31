@@ -1,19 +1,25 @@
-//@@block 004209D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V8 V4 V4
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #define FLD_004209D0(T,p,o) (*(T*)((char*)(p)+(o)))
 #define GV_004209D0(T,a) (*(T*)(a))
-struct DC_004209D0 { char pad_0xad[0x3c]; void *cam; void FUN_007d5230(); void FUN_007d3d80(void *); void FUN_007d4480(int); };
+struct DC_004209D0 { char unknown_0x00[0x3c]; void *cam; void FUN_007d5230(); void FUN_007d3d80(void *); void FUN_007d4480(int); };
 struct Cam_004209D0 { void FUN_007ff150(float, float); };
 struct IG_004209D0 { V8 V1 V1 virtual DC_004209D0 *s10(); V16 V16 V8 V4 V1 V1 V1 virtual void s58(); virtual void s59(); };
 struct IR_004209D0 { V8 V1 V1 V1 virtual void s11(int); V1 virtual void s13(double); V1 V1 V1 virtual void s17(int); V16 V16 V16 V8 virtual void s74(int, int, int, int); virtual void s75(); };
-struct IVB_004209D0 { V8 V4 virtual void s12(DC_004209D0 *, int); };
-struct W { V8 V1 V1 virtual void s10(float, float, int, float); void DoPaint();
+struct IVB_004209D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void s12(DC_004209D0 *, int); };
+struct W {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void s10(float, float, int, float); void DoPaint();
     int Wd_004209D0() { return FLD_004209D0(int, this, 0x34) - FLD_004209D0(int, this, 0x2c); } };
 #pragma code_seg(".text$004209D0")
 void W::DoPaint()

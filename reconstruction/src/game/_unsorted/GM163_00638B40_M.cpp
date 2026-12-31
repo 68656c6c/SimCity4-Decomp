@@ -1,8 +1,8 @@
 struct G163_I_00638B40 { int p0; int f4; int f8; char pad_0xc[0x50 - 12]; };
-struct G163_G_00638B40 { char pad_0xad[8]; int f8; char pad_0xc[0x1c - 12]; G163_I_00638B40 *b; G163_I_00638B40 *e; char pad_0x24[0x28 - 0x24]; };
+struct G163_G_00638B40 { char unknown_0x00[8]; int f8; char pad_0xc[0x1c - 12]; G163_I_00638B40 *b; G163_I_00638B40 *e; char pad_0x24[0x28 - 0x24]; };
 struct G163_Set_00638B40 { void Ins_0045D460(int *k); };
 struct G163_S_00638B40 {
-    char pad_0xad[0x78];
+    char unknown_0x00[0x78];
     int lim;
     char pad_0x7c[0xd8 - 0x7c];
     G163_G_00638B40 *gb;

@@ -1,4 +1,3 @@
-//@@block 00613450
 #include <vector>
 #include <list>
 #include <stddef.h>
@@ -83,4 +82,3 @@ void cSC4NetworkManager_00613450::QueueRemovals(bool b)
     }
 }
 #pragma code_seg()
-// submitted: wave19-a; model claude-opus-5-5

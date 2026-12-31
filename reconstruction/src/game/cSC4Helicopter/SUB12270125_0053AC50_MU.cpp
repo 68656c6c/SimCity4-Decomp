@@ -312,4 +312,3 @@ void cSC4Helicopter_0053AC50::DetectCollisions()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

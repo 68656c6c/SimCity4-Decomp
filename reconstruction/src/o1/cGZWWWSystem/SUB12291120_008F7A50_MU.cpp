@@ -152,4 +152,3 @@ bool cGZWWWSystem_008F7A50::AddHTTPJobToCache(void *request, cHTTPJob_008F7A50 *
 	return false;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

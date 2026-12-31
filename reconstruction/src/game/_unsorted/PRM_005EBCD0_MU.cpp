@@ -49,5 +49,3 @@ void G108C_005EBCD0_005EBCD0::FinalRelease()
     Done_005EBCD0(1);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/_unsorted/PRM_005EBCD0_MU.cpp

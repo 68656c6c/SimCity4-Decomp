@@ -1,4 +1,3 @@
-//@@block 0050D870
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,7 +8,12 @@ struct T50_0050D870;
 struct It50_0050D870 { HN50_0050D870* n; T50_0050D870* t; HN50_0050D870* Bump(); };
 struct HT50_0050D870 { int a, b, c, d; int cnt; void Begin(It50_0050D870*); };
 struct M50_0050D870 { char pad_u2[0x70]; HT50_0050D870 h; };
-struct K50_0050D870 { V4 V4 V4 V1 virtual void Stop(void*, int); };
+struct K50_0050D870 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void Stop(void*, int); };
 struct C50_0050D870 {
     V16 V16 V16 V4 V4 V1 virtual char* S57_0050D870(int); V4 V4 V1 virtual M50_0050D870* S67_0050D870();
     char pad_0x4[0x18c - 4]; K50_0050D870 k;

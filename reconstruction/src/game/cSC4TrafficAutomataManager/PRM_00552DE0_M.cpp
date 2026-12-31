@@ -1,10 +1,8 @@
-//@@block 00552DE0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #pragma intrinsic(memcpy)
 void RzFree(void* p);
 extern "C" void* memmove(void* d, const void* s, unsigned n);
@@ -22,22 +20,30 @@ struct Entry {
     unsigned cnt;
     char f0c;
     unsigned char f0d;
-    char pad_0xad0e[2];
+    char unknown_0x0e[2];
     int f10;
     float t;
     unsigned tries;
 };
-struct Finder { V16 V4 V4 V1 V1 virtual char Get(IVec* v, Item* who, int a, int b, int c); };
+struct Finder {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual char Get(IVec* v, Item* who, int a, int b, int c); };
 struct Spawner {
     V16 V1 V1
     virtual int Spawn(int a, int* p, int* q, int b, int c, Tri* t, int d);
     V16 V16 V16 V4
     virtual int Attach(Item* it, int a, int b, int c, int d, int e);
-    char pad_0xad4[0x4c];
+    char unknown_0x04[0x4c];
     Rng rng;
-    char pad_0xad54[0xa28];
+    char unknown_0x54[0xa28];
     Finder* finder;
-    char pad_0xada80[0x28];
+    char unknown_0xa80[0x28];
     Entry* begin;
     Entry* end;
     char Tick(float dt);

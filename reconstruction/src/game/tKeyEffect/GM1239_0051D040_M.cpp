@@ -1,4 +1,3 @@
-//@@block 0051D040
 #include <string>
 extern void *PTR_00a80810[];
 struct Vc { void *vp; std::string s; int d;

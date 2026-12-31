@@ -15,89 +15,11 @@
 #include "cIGZPersistDBRecord.h"
 #include "cIGZIStream.h"
 #include "cIGZOStream.h"
-
-class cIGZSerializable : public cIGZUnknown
-{
-public:
-	virtual bool Write(cIGZOStream &stream) = 0;
-	virtual bool Read(cIGZIStream &stream) = 0;
-};
+#include "cIGZSerializable.h"
+#include "cRZIStream.h"
+#include "cRZOStream.h"
 
 uint64_t __stdcall RZSwap64(uint64_t value);
-
-class cRZOStream : public cIGZOStream
-{
-public:
-	cRZOStream(bool useLittleEndian);
-	virtual ~cRZOStream();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool SetSint8(int8_t value);
-	virtual bool SetUint8(uint8_t value);
-	virtual bool SetSint16(int16_t value);
-	virtual bool SetUint16(uint16_t value);
-	virtual bool SetSint32(int32_t value);
-	virtual bool SetUint32(uint32_t value);
-	virtual bool SetSint64(int64_t value);
-	virtual bool SetUint64(uint64_t value);
-	virtual bool SetFloat32(float value);
-	virtual bool SetFloat64(double value);
-	virtual bool SetRZCharStr(const char *str);
-	virtual bool SetGZStr(const cIGZString &str);
-	virtual bool SetGZSerializable(const cIGZSerializable &data);
-	virtual void SetUserData(cIGZVariant *data);
-	virtual cIGZVariant *GetUserData();
-
-	virtual bool Init(bool useLittleEndian);
-	virtual bool Shutdown();
-
-protected:
-	void EncodeStringLength(uint32_t length);
-
-	uint32_t refCount;
-	bool useLittleEndian;
-	cRZAutoRefCount<cIGZVariant> userData;
-};
-
-class cRZIStream : public cIGZIStream
-{
-public:
-	cRZIStream(bool useLittleEndian);
-	virtual ~cRZIStream();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool GetSint8(int8_t &out);
-	virtual bool GetUint8(uint8_t &out);
-	virtual bool GetSint16(int16_t &out);
-	virtual bool GetUint16(uint16_t &out);
-	virtual bool GetSint32(int32_t &out);
-	virtual bool GetUint32(uint32_t &out);
-	virtual bool GetSint64(int64_t &out);
-	virtual bool GetUint64(uint64_t &out);
-	virtual bool GetFloat32(float &out);
-	virtual bool GetFloat64(double &out);
-	virtual bool GetRZCharStr(char *buffer, uint32_t size);
-	virtual bool GetGZStr(cIGZString &out);
-	virtual bool GetGZSerializable(cIGZSerializable &out);
-	virtual void SetUserData(cIGZVariant *data);
-	virtual cIGZVariant *GetUserData();
-
-	virtual bool Init(bool useLittleEndian);
-	virtual bool Shutdown();
-
-protected:
-	void DecodeStringLength(uint32_t &length);
-
-	uint32_t refCount;
-	bool useLittleEndian;
-	cRZAutoRefCount<cIGZVariant> userData;
-};
 
 class cIGZPersistDBSegment;
 

@@ -1,6 +1,6 @@
 // flags: vc6pp
 struct Cb_00870300 { int (*fn)(Cb_00870300 *c, int n, int *out, int a, int f); };
-struct S { char pad_0xad[8]; Cb_00870300 *cb; char pad_0xc[0x1a - 0xc]; unsigned char f1a; char pad_0x1b[0x20 - 0x1b]; int f20; char pad_0x24[0x30 - 0x24]; int f30; };
+struct S { char unknown_0x00[8]; Cb_00870300 *cb; char pad_0xc[0x1a - 0xc]; unsigned char f1a; char pad_0x1b[0x20 - 0x1b]; int f20; char pad_0x24[0x30 - 0x24]; int f30; };
 int FUN_0086fdc0_00870300(S *s, int n);
 int FUN_0086e390_00870300(int h);
 int FUN_0086ff80_00870300(S *s, int n, int a, int *out);
@@ -20,4 +20,3 @@ int FUN_00870300_00870300(S *s, int n, int a, int *out)
     return n;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

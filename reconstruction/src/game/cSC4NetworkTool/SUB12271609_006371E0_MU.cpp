@@ -119,4 +119,3 @@ void cSC4NetworkTool_006371E0::PlacePieces()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

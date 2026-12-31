@@ -1,4 +1,3 @@
-//@@block 006FD070
 #include <list>
 struct tOrdEffD07_006FD070 { int d[13]; tOrdEffD07_006FD070(const tOrdEffD07_006FD070 &o); ~tOrdEffD07_006FD070(); };
 struct Occ6FD_006FD070;

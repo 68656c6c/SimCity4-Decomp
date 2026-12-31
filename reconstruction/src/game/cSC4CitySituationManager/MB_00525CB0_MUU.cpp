@@ -1,19 +1,25 @@
-//@@block 00525CB0
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 struct L12Vec_00525CB0_00525CB0 { unsigned* b; unsigned* e; };
-struct L12Sit_00525CB0_00525CB0 { V1 V1 virtual void Release(); V4 V4 V1 virtual L12Vec_00525CB0_00525CB0* GetIds(); };
+struct L12Sit_00525CB0_00525CB0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c();
+    virtual L12Vec_00525CB0_00525CB0* GetIds(); };
 struct L12Unk_00525CB0_00525CB0 { virtual bool QI(unsigned, void*); };
 struct L12Node_00525CB0_00525CB0 { int col; L12Node_00525CB0_00525CB0* parent; L12Node_00525CB0_00525CB0* left; L12Node_00525CB0_00525CB0* right; L12Unk_00525CB0_00525CB0* val; };
 struct L12Map_00525CB0_00525CB0 { L12Node_00525CB0_00525CB0* hdr; };
-struct L12Sim_00525CB0_00525CB0 { V4 V4 V1 V1 virtual L12Map_00525CB0_00525CB0* GetMap(); };
-struct L12Fw_00525CB0_00525CB0 { V4 V1 V1 V1 virtual L12Sim_00525CB0_00525CB0* Get(int); };
+struct L12Sim_00525CB0_00525CB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual L12Map_00525CB0_00525CB0* GetMap(); };
+struct L12Fw_00525CB0_00525CB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual L12Sim_00525CB0_00525CB0* Get(int); };
 extern L12Fw_00525CB0_00525CB0* g_b43d34_00525CB0_00525CB0;
 __forceinline L12Node_00525CB0_00525CB0* L12Inc_00525CB0_00525CB0(L12Node_00525CB0_00525CB0* x)
 {

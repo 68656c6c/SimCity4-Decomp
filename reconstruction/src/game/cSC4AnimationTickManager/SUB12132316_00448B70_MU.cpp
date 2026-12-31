@@ -52,4 +52,3 @@ bool ATM_448B70_00448B70::AddTickableObject(Tgt_448B70_00448B70 *t, unsigned rat
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

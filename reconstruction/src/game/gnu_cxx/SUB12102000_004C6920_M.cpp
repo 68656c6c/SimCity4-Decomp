@@ -20,4 +20,3 @@ struct cTileKeyEq {
 inline bool operator==(const cTileKey& a, const cTileKey& b) { return cTileKeyEq()(a, b); }
 template class std::hash_set<cTileKey, cTileKeyHash, cTileKeyEq>;
 // @place 004C6920 ?_M_find@?$hashtable@UcTileKey@@U1@UcTileKeyHash@@U?$_Identity@UcTileKey@@@_STL@@UcTileKeyEq@@V?$allocator@UcTileKey@@@4@@_STL@@ABEPAU?$_Hashtable_node@UcTileKey@@@2@ABUcTileKey@@@Z
-// submitted: noratheexplora

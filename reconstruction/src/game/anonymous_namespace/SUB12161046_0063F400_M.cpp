@@ -24,18 +24,14 @@ struct T63 {
 };
 typedef std::hash_map<unsigned, T63> HM63;
 
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct __declspec(align(8)) Pt63F { float x, y; };
 struct Hd63F {
-    V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04();
     virtual void Release();
-    V4
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual void *Props();
 };
-struct Rs63F { V1 V1 V1 virtual bool Get(unsigned key, unsigned id, Hd63F **h, char a, unsigned char b); };
+struct Rs63F { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Get(unsigned key, unsigned id, Hd63F **h, char a, unsigned char b); };
 extern "C" Rs63F *DAT_00b43ca8;
 extern "C" void FUN_005fd480(void *props, unsigned id, unsigned *out);
 extern "C" char FUN_005ff510(void *props, unsigned id, IntVec *out);
@@ -78,4 +74,3 @@ void ReadSupportStructureInfo_0063F400(unsigned key, HM63 *map)
     h->Release();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

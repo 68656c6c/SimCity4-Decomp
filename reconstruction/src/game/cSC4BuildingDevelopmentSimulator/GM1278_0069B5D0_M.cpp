@@ -1,4 +1,3 @@
-//@@block 0069B5D0
 
 #pragma code_seg(".text$0069B5D0")
 void G1278Destroy_0069B5D0(void *f, void *l, char *tag);

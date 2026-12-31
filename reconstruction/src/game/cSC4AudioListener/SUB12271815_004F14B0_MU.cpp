@@ -7,12 +7,6 @@
 #include "cISTETerrain.h"
 #pragma intrinsic(sqrt)
 
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot_,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-
 extern const float DAT_00b0986c_004F14B0;    // 1.0f
 extern float DAT_00b21a34_004F14B0;          // read by the default constructor, as in the constructor 0x004F1930 (integrated)
 
@@ -59,15 +53,16 @@ extern float DAT_00b21a20_004F14B0[5];  // height of the listener above the grou
 class cIGZSoundListener_004F14B0
 {
 public:
-	V1 virtual unsigned long AddRef(); virtual unsigned long Release(); V4
+	virtual void vfn_0x00(); virtual unsigned long AddRef(); virtual unsigned long Release();
+	    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void SetPosition(float x, float y, float z);                                                    // +0x1c
-	V1
+	virtual void vfn_0x20();
 	virtual void SetOrientation(float frontX, float frontY, float frontZ, float topX, float topY, float topZ);    // +0x24
 };
 class cIGZSoundSystem_004F14B0
 {
 public:
-	V1 virtual unsigned long AddRef(); virtual unsigned long Release();
+	virtual void vfn_0x00(); virtual unsigned long AddRef(); virtual unsigned long Release();
 	virtual cIGZSoundListener_004F14B0 *GetListener();       // +0x0c
 };
 
@@ -76,14 +71,20 @@ class cIGZMessage2
 public:
 	static void *operator new(unsigned int size);   // 0x009133DA
 	cIGZMessage2();                          // 009134D6
-	V1
+	virtual void vfn_0x00();
 	virtual unsigned long AddRef();
 	virtual unsigned long Release();
-	V1 V1
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void SetType(unsigned long type);       // +0x14
-	V4 V1
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28();
 	virtual void SetData1(void *data);              // +0x2c
-	V16 V4 V1
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+	virtual void vfn_0x80();
 	virtual void SetIGZUnknown(void *sender);           // +0x84
 	char pad_0x4[0x28];
 };
@@ -168,4 +169,3 @@ bool cSC4AudioListener_004F14B0::UpdateListener()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

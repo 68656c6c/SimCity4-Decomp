@@ -1,6 +1,6 @@
 #include <math.h>
 extern const float DAT_00a98e94;
-void __cdecl F_0090cf63(void *);
+void RZSTLFree(void *block);
 struct N_5395F0_005395F0 { N_5395F0_005395F0 *next; N_5395F0_005395F0 *prev; float x, y, z; };
 struct L_5395F0_005395F0 {
     N_5395F0_005395F0 *head;
@@ -17,7 +17,7 @@ void L_5395F0_005395F0::Remove(const float *v)
             N_5395F0_005395F0 *p = c->prev;
             p->next = n;
             n->prev = p;
-            F_0090cf63(c);
+            RZSTLFree(c);
         }
         c = n;
     }

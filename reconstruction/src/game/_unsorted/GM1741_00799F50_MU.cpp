@@ -1,4 +1,4 @@
-void __cdecl Free_0090CF63_00799F50(void *p); // 0x90cf63
+void RZSTLFree(void *block); // 0x90cf63
 struct I0_799F50_00799F50 { virtual void i0_00799F50(); };
 struct B_799F50_00799F50 {
     virtual void b0_00799F50();
@@ -8,7 +8,7 @@ struct B_799F50_00799F50 {
 };
 struct SI_799F50_00799F50 {
     char *b, *e, *c;
-    ~SI_799F50_00799F50() { if (b) Free_0090CF63_00799F50(b); }
+    ~SI_799F50_00799F50() { if (b) RZSTLFree(b); }
 };
 struct S_799F50_00799F50 {
     virtual void s0_00799F50();

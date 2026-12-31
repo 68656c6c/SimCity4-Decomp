@@ -206,7 +206,7 @@ struct G232C_007E6F60 { void A_0076E420(); bool B_0076B6A0(); void C_0076E470();
 struct G232D_007E6F60 { void A_00769B30(); bool B_007696C0(); void C_007696B0(); };
 extern G232S_007E6F60 *DAT_00b43cec;
 struct G232X_007E6F60 {
-    char pad_0xad0[0x2d4];
+    char unknown_0x00[0x2d4];
     char f2d4;
     char pad_0x2d5[0x2e8-0x2d5];
     G232A_007E6F60 *m1;

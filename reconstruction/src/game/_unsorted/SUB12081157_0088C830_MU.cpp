@@ -11,4 +11,3 @@ void CopyRowsBytes439_0088C830(uint8_t *dst, const uint8_t *src, int dstStride, 
 	CopyRows1_0088C830(dst, src, rows, dstStride, srcStride, width);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

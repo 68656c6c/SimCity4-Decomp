@@ -54,4 +54,3 @@ int GetDateTypeFromString_00818490(const cRZString785_00818490 &s)
     }
     return 0;
 }
-// submitted: wave11-b; model claude-opus-5-5

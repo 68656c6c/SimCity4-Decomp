@@ -1,4 +1,3 @@
-//@@block 0048B1A0
 #include <hash_map>
 #include <hash_set>
 #include <map>
@@ -59,4 +58,3 @@ int Mgr_0048B1A0_0048B1A0::Collect(ObSet_0048B1A0_0048B1A0 *out, Filter_0048B1A0
     return count;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -10,5 +10,3 @@ extern "C" void FUN_00a7f7ce_00A7F7CE_00A7F7CE()
 {
     DAT_00b17bfc_00A7F7CE_00A7F7CE.Clear();
 }
-// submitted: noratheexplora; model GPT-6.3 Astra
-// submitted: ploppable-llama; model claude-opus-5-5

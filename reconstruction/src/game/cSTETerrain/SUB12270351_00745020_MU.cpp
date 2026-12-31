@@ -141,4 +141,3 @@ void cSTETerrain_00745020::SmoothenMarkedRegion(const cRZRect *area, int passes,
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

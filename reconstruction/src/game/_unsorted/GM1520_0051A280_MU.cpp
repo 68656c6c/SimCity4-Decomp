@@ -1,5 +1,4 @@
-//@@block 0051A280
-extern "C" void __cdecl Free_0090cf63_0051A280(void *);
+void RZSTLFree(void *block);
 struct Tag_A280_0051A280 { Tag_A280_0051A280() {} };
 struct L_A280_0051A280 { int a, b; };
 void __cdecl Destroy_006f1ea0_0051A280(L_A280_0051A280 *, L_A280_0051A280 *, const Tag_A280_0051A280 &);
@@ -13,7 +12,7 @@ struct HT_A280_0051A280
     {
         clear();
         if (b_start)
-            Free_0090cf63_0051A280(b_start);
+            RZSTLFree(b_start);
     }
 };
 struct Vec_A280_0051A280
@@ -23,7 +22,7 @@ struct Vec_A280_0051A280
     {
         Destroy_006f1ea0_0051A280(start, finish, Tag_A280_0051A280());
         if (start)
-            Free_0090cf63_0051A280(start);
+            RZSTLFree(start);
     }
 };
 struct I0_A280_0051A280 { virtual void f0_0051A280(); };

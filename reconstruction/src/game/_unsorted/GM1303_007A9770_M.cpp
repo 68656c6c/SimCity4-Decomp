@@ -1,4 +1,3 @@
-//@@block 007A9770
 struct G1303_I1 { virtual void i1(); };
 struct G1303_W { G1303_W(); virtual void w(); char pad_u1[0xd4]; };
 struct G1303_I2 { virtual void i2(); };

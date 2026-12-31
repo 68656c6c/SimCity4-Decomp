@@ -38,5 +38,3 @@ void cGZWinTextEdit::SetFlags(int32_t flags)
 }
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cGZWinTextEdit/F173_te_if77.cpp

@@ -724,4 +724,3 @@ bool cSC4ViewInputControlPlaceLot_004C1740::PlaceLot(const cS3DVector3_004C1740 
 	return placed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

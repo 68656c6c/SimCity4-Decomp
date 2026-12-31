@@ -47,4 +47,3 @@ MoneyPunctNarrow_009EDD80::MoneyPunctNarrow_009EDD80(unsigned refs) : LocaleFace
 	InitMoneyFormats_009EDD80(posFormat, negFormat);
 }
 #pragma code_seg()
-// submitted: noratheexplora

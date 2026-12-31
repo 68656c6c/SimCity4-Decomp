@@ -10,7 +10,7 @@ struct Obj642_00642150 {
     void Clear();                // 0x63DA30
 };
 struct Parser_00642150 {
-    char pad_0xad[0x2c];
+    char unknown_0x00[0x2c];
     std::list<Obj642_00642150> l;
     void FUN_00642150();
 };

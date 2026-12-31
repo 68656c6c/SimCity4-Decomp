@@ -96,4 +96,3 @@ void cSC4BudgetSimulator_00690E80::DoBudgetGroupChanged(uint32_t groupId)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model Claude Opus 5.6

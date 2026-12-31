@@ -177,4 +177,3 @@ bool cGZWinTextEdit_009C04FE::SetText(const char *source, uint32_t length, bool 
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,5 +1,4 @@
 #include "gzcom.h"
-#define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 template <class T> struct Ref_005D2410 {
     T *p;
     Ref_005D2410() : p(0) {}
@@ -11,7 +10,11 @@ template <class T> struct Ref_005D2410 {
 };
 struct Obj_005D2410 : cIGZUnknown {};
 struct DB_005D2410 : cIGZUnknown {
-    V4(a) V4(b) V4(c) V4(d) virtual void e0(); virtual void e1();
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void e0(); virtual void e1();
     virtual bool Find(unsigned id, void **pp, int kind);      // 0x54
     virtual bool Create(unsigned id, void **pp);              // 0x58
     virtual void e2();
@@ -19,13 +22,30 @@ struct DB_005D2410 : cIGZUnknown {
 };
 struct Src_005D2410 : cIGZUnknown { virtual DB_005D2410 *GetDB(); };
 struct Tgt_005D2410 : cIGZUnknown {
-    V4(a) V4(b) V4(c) V4(d) V4(e) V4(f) V4(g) V4(h) V4(i) V4(j) V4(k) V4(l) virtual void m0();
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3();
+    virtual void f0(); virtual void f1(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
+    virtual void vfn_0x8c(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
+    virtual void vfn_0x9c(); virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8();
+    virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8();
+    virtual void vfn_0xbc(); virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8();
+    virtual void m0();
     virtual int Get();          // 0xd0
     virtual void m1(); virtual void m2();
     virtual void Set(int v);    // 0xdc
 };
 struct C_005D2410 {
-    V4(a) V4(b) V4(c) V4(d) V4(e) virtual void f0(); virtual void f1();
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3();
+    virtual void f0(); virtual void f1();
     virtual bool IsReady();     // 0x58
     bool m04;
     Ref_005D2410<Tgt_005D2410> m08;
@@ -58,4 +78,3 @@ bool C_005D2410::Init(Src_005D2410 *src, unsigned id, bool flag)
         m0c = 0;
     return m04;
 }
-// submitted: p1-a; model opus

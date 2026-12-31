@@ -83,4 +83,3 @@ cISC4Occupant *cSC4CitySituationManager_00528360::FindOccupantByGroup(uint32_t g
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

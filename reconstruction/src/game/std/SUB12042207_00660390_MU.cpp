@@ -51,4 +51,3 @@ char Dep__00660390::Resolve(ISet_00660390* p)
     return 1;
 }
 #pragma code_seg()
-// submitted: draft6-c; model claude-opus-5-5

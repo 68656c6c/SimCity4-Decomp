@@ -542,4 +542,3 @@ void cSC4AuraSimulator_0068F190::DoIdle(uint32_t microseconds)
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

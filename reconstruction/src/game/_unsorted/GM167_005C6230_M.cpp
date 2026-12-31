@@ -1,5 +1,5 @@
 struct G167N_5C6230_005C6230 { int color; G167N_5C6230_005C6230 *parent, *left, *right; };
-void __cdecl G167Fr_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct G167T_5C6230_005C6230 {
     G167N_5C6230_005C6230 *head; int count;
     void Erase_004DE6E0(G167N_5C6230_005C6230 *n);
@@ -21,8 +21,8 @@ struct G167C_5C6230_005C6230 {
 void G167C_5C6230_005C6230::Dtor()
 {
     b.Clear();
-    if (b.head) G167Fr_0090CF63(b.head);
+    if (b.head) RZSTLFree(b.head);
     a.Clear();
-    if (a.head) G167Fr_0090CF63(a.head);
+    if (a.head) RZSTLFree(a.head);
 }
 #pragma code_seg()

@@ -1,25 +1,35 @@
-//@@block 004E0A70
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct MsgPt_004E0A70 { int pad; int x; int y; };
 struct Msg_004E0A70 { unsigned type; unsigned d4; int d8; MsgPt_004E0A70* dc; };
-struct IShow_004E0A70 { V4 V4 V4 virtual void Show(bool b); };
-struct IMsg2_004E0A70 { V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetType(unsigned t); V4 V1 virtual void SetData1(unsigned d); };
+struct IShow_004E0A70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void Show(bool b); };
+struct IMsg2_004E0A70 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void SetType(unsigned t);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28();
+    virtual void SetData1(unsigned d); };
 struct cRZMessage2Standard_004E0A70 : IMsg2_004E0A70 { cRZMessage2Standard_004E0A70* Ctor(); };
 void* __cdecl Msg2New_9133da_004E0A70(unsigned n);
-struct IMsgServ_004E0A70 { V1 V1 V1 virtual void Post(IMsg2_004E0A70* m); };
+struct IMsgServ_004E0A70 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Post(IMsg2_004E0A70* m); };
 extern IMsgServ_004E0A70* g_msgServ_b43ccc_004E0A70;
-struct ICityPick_004E0A70 { V4 V4 V1 V1 virtual bool Pick(int x, int y, bool f, void** out); };
-struct IView_004E0A70 { V16 V4 virtual void f50(void* o, int a, int b); };
+struct ICityPick_004E0A70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual bool Pick(int x, int y, bool f, void** out); };
+struct IView_004E0A70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void f50(void* o, int a, int b); };
 extern IView_004E0A70* g_view_b43cb0_004E0A70;
 bool __cdecl DoModelessWin_78c590_004E0A70();
 struct cGZWin { char DoMessage(Msg_004E0A70* m); };
 struct cWinSC4App_004E0A70 : cGZWin {
-    char pad_0xad0[0xdc]; IShow_004E0A70* mdc; char pad_0xade0[0x18]; ICityPick_004E0A70* mf8;
+    char unknown_0x00[0xdc]; IShow_004E0A70* mdc; char unknown_0xe0[0x18]; ICityPick_004E0A70* mf8;
     char DoMessage(Msg_004E0A70* m);
 };
 #pragma code_seg(".text$004E0A70")
@@ -63,9 +73,8 @@ char cWinSC4App_004E0A70::DoMessage(Msg_004E0A70* m)
                 MsgPt_004E0A70* p = m->dc;
                 int a_458 = p->x;
                 int a_457 = p->y;
-                ICityPick_004E0A70* c_517 = mf8;
                 void* out = 0;
-                if (c_517->Pick(a_458, a_457, k == 5, &out))
+                if (mf8->Pick(a_458, a_457, k == 5, &out))
                 {
                     g_view_b43cb0_004E0A70->f50(out, 0, 0);
                     return true;

@@ -79,4 +79,3 @@ int __cdecl SNDI_validrendermode_00870EB0(int *iter, MssPatch_00870EB0 *patch)
     return matched;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -24,4 +24,3 @@ bool G136C_00437C90_00437C90::F(int a, int b, int c)
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

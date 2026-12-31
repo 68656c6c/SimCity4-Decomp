@@ -119,4 +119,3 @@ void cObstacleGrid_00584BB0::AddCells(int centerX, int centerZ, int radius)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

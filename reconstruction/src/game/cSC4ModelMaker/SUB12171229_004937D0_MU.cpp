@@ -1,15 +1,28 @@
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Xf_004937D0 { char b0; char b1; char pad[2]; float m[9]; float t[3]; float s; };
-struct IInst_004937D0 { V4 V4 V1 virtual void GetXf(Xf_004937D0* x); virtual void SetXf(const Xf_004937D0* x); };
-struct IModel_004937D0 { V1 virtual void AddRef(); virtual void Release(); virtual unsigned Count(); virtual void GetInsts(IInst_004937D0** arr, unsigned* n); };
-struct IOccM_004937D0 { V1 virtual void AddRef(); virtual void Release(); V4 V1 virtual void GetPos(float* p); V4 V4 V1 V1 virtual IModel_004937D0* GetModel(); };
-struct IRend_004937D0 { V16 V4 V4 V1 V1 V1 virtual bool Has(IInst_004937D0* i); V1 V1 virtual void Update(IInst_004937D0* i); };
+struct IInst_004937D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void GetXf(Xf_004937D0* x); virtual void SetXf(const Xf_004937D0* x); };
+struct IModel_004937D0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual unsigned Count(); virtual void GetInsts(IInst_004937D0** arr, unsigned* n); };
+struct IOccM_004937D0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void GetPos(float* p);
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual IModel_004937D0* GetModel(); };
+struct IRend_004937D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual bool Has(IInst_004937D0* i); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void Update(IInst_004937D0* i); };
 struct SAlloc_004937D0 { int state; IInst_004937D0** ptr; int buf[10]; IInst_004937D0** New(unsigned n); };
 struct Cmd_004937D0 {
     IOccM_004937D0* p; char a, b, c;
@@ -19,7 +32,6 @@ struct Cmd_004937D0 {
     Cmd_004937D0& operator=(const Cmd_004937D0& o) { if (o.p) o.p->AddRef(); if (p) p->Release(); p = o.p; a = o.a; b = o.b; c = o.c; return *this; }
     void Set(IOccM_004937D0* o) { if (p != o) { if (o) o->AddRef(); if (p) p->Release(); p = o; } }
 };
-void __cdecl OpDel5e5620_004937D0(void* p);
 struct ModelMaker_004937D0 { char pad_0x0[0x14]; IRend_004937D0* rend; char pad_0x18[0xcc]; std::vector<Cmd_004937D0> defer; int deferring;
   void DoOccupantMoved(IOccM_004937D0* occ, int unused, unsigned type); };
 #pragma code_seg(".text$004937D0")
@@ -68,8 +80,7 @@ void ModelMaker_004937D0::DoOccupantMoved(IOccM_004937D0* occ, int unused, unsig
                     x.t[2] = 0;
                     x.b1 = 0;
                     x.b0 = 0;
-                    Xf_004937D0* a_20 = &x;
-                    in->GetXf(a_20);
+                    in->GetXf(&x);
                     x.t[0] = pos[0];
                     x.t[1] = pos[1];
                     x.t[2] = pos[2];
@@ -78,13 +89,12 @@ void ModelMaker_004937D0::DoOccupantMoved(IOccM_004937D0* occ, int unused, unsig
                     in->SetXf(&x);
                     if (rend->Has(in))
                     {
-                        IInst_004937D0* c_21 = in;
-                        rend->Update(c_21);
+                        rend->Update(in);
                     }
                 }
                 if (sa.state != -1 && sa.ptr)
                 {
-                    OpDel5e5620_004937D0(sa.ptr);
+                    operator delete(sa.ptr);
                 }
             }
             m->Release();
@@ -92,9 +102,3 @@ void ModelMaker_004937D0::DoOccupantMoved(IOccM_004937D0* occ, int unused, unsig
     }
 }
 #pragma code_seg()
-
-
-
-// submitted: wave14-a; model claude-opus-5-5
-// improves: 004937D0
-// submitted: ploppable-llama; model claude-opus-5-5

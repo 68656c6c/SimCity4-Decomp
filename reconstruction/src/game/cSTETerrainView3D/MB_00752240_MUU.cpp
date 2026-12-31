@@ -1,4 +1,3 @@
-//@@block 00752240
 struct Vtx_00752240_00752240 { float f[8]; };
 struct DC_00752240_00752240 {
     void EnableBlendStateFlag(int); void SetBlendFunc(int, int); void SetTexEnvMode(int, int);
@@ -20,7 +19,7 @@ extern int g_b4c74c_00752240_00752240;
 extern Vtx_00752240_00752240* g_b4c75c_00752240_00752240;
 extern Vtx_00752240_00752240* g_b4c8b4_00752240_00752240;
 struct cSTETerrainView3D_00752240_00752240 {
-    char pad_0xad[0xa4]; int a4; int a8; int ac;
+    char unknown_0x00[0xa4]; int a4; int a8; int ac;
     bool DrawWaterSurface(DC_00752240_00752240*, VB_00752240_00752240*);
 };
 #pragma code_seg(".text$00752240")

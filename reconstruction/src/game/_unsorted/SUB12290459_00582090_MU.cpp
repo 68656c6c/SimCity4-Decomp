@@ -234,4 +234,3 @@ void cSC4DecalEffect_00582090::Start(int transition)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

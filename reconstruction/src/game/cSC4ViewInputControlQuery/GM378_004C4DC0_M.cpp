@@ -7,7 +7,6 @@ struct Y_004C4DC0 { virtual char QI(unsigned id, unsigned *out) = 0; };
 struct L_004C4DC0 : FB_004C4DC0<2,E_004C4DC0> { virtual void Rel() = 0; virtual Y_004C4DC0 *g() = 0; };
 struct D_004C4DC0 : FB_004C4DC0<65,E_004C4DC0> { virtual char s65(int a, int b, Ob_004C4DC0 *o, L_004C4DC0 **l) = 0; };
 extern D_004C4DC0 *DAT_00b43dd0;
-void *FUN_005e55e0(unsigned n);
 #pragma code_seg(".text$004C4DC0")
 char FUN_004c4dc0(int a, int b, unsigned *out) {
   char r = 0;
@@ -15,7 +14,7 @@ char FUN_004c4dc0(int a, int b, unsigned *out) {
   D_004C4DC0 *d = DAT_00b43dd0;
   if (d) {
     L_004C4DC0 *l = 0;
-    Ob_004C4DC0 *o = (Ob_004C4DC0 *)FUN_005e55e0(0xc);
+    Ob_004C4DC0 *o = (Ob_004C4DC0 *)operator new(0xc);
     if (o) {
       o->FUN_005ea080();
       *(unsigned *)o = 0xa90a4c;

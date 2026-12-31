@@ -100,4 +100,3 @@ void __cdecl TintTexture_DXT1_008D0C60(TintTarget_008D0C60 target, TintSource_00
 	} while (--last.height);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

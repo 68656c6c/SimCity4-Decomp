@@ -203,6 +203,3 @@ int cSC4NetworkConstructionCrew::CreateCrewsForSegment(int first, int last, tOcc
     return last + 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4NetworkConstructionCrew/SUB12081157_00605AC0_MU.cpp
-// merge-vas: 00607F30

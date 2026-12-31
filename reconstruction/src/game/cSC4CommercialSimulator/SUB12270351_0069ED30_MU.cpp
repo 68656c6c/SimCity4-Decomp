@@ -66,4 +66,3 @@ void cSC4SimStepper_0069ED30::Step(int ticks)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

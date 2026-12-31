@@ -164,4 +164,3 @@ bool cSC4ChainOccupant_0054E410::HasRoom()
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

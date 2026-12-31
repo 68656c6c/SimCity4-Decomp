@@ -1,4 +1,3 @@
-//@@block 006220D0
 struct K622_006220D0 { int a; unsigned id; };
 struct V622_006220D0 { bool Match(const K622_006220D0 &k, int *out); };
 struct N622_006220D0 { int color; N622_006220D0 *parent; N622_006220D0 *left; N622_006220D0 *right; unsigned key; V622_006220D0 val; };

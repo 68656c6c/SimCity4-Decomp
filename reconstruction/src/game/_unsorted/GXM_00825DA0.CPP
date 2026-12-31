@@ -1,13 +1,12 @@
 typedef unsigned int uint; typedef unsigned char byte;
-typedef unsigned int undefined4;
-int __fastcall FUN_00825da0(int param_1, int _edx, byte param_2, byte param_3, byte param_4);
+int __fastcall FUN_00825da0(int self, int _edx, byte param_2, byte param_3, byte param_4);
 
 #pragma code_seg(".text$00825DA0")
-int __fastcall FUN_00825da0(int param_1, int _edx, byte param_2, byte param_3, byte param_4)
+int __fastcall FUN_00825da0(int self, int _edx, byte param_2, byte param_3, byte param_4)
 {
     unsigned iVar1;
     iVar1 = 0;
-    switch (*(undefined4 *)(param_1 + 0xc))
+    switch (*(unsigned int *)(self + 0xc))
     {
         case 4:
         case 6:

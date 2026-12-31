@@ -1,9 +1,9 @@
 extern float DAT_00aa7d78;
 extern float DAT_00aa7d7c;
 struct G125N_0061B010 {
-    char pad_0xad[0x9c];
+    char unknown_0x00[0x9c];
     float x;
-    char pad_0xad2[4];
+    char unknown_0xa0[4];
     float z;
     void F(int *px, int *pz);
 };

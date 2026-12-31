@@ -63,4 +63,3 @@ bool ZoneMgr_004DC7A0::Write(cIGZOStream* s)
     WriteSerializable_004DC7A0(s, obj24);
     return s->GetError() == 0;
 }
-// submitted: wave17-b; model claude-opus-5-5

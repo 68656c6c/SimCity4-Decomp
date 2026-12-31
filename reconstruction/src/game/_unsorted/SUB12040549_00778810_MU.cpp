@@ -1,4 +1,3 @@
-//@@block 00778810
 #include <string>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -16,10 +15,24 @@ public:
     virtual ~ZRS778_00778810() {}
     unsigned refCount;
 };
-struct Txt778_00778810 { V4 V1 V1 virtual char* Data(); virtual int Len(); };
-struct Itm778_00778810 { V1 V1 V1 virtual Txt778_00778810* Get(); };
-struct Lst778_00778810 { V4 V1 V1 virtual unsigned Count(); virtual int Sel(int a); V1 V1 V1 virtual Itm778_00778810* At(unsigned i); };
-struct P778_00778810 { virtual void QI(unsigned id, void** out); virtual void AddRef(); virtual void Release(); V4 virtual void Put(ZRS778_00778810* s, int a, unsigned i); V1 V1 V1 virtual void Set(int a); V4 virtual void Done(); };
+struct Txt778_00778810 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual char* Data(); virtual int Len(); };
+struct Itm778_00778810 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Txt778_00778810* Get(); };
+struct Lst778_00778810 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual unsigned Count(); virtual int Sel(int a);
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual Itm778_00778810* At(unsigned i); };
+struct P778_00778810 { virtual void QI(unsigned id, void** out); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Put(ZRS778_00778810* s, int a, unsigned i);
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Set(int a);
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void Done(); };
 template<class T> struct AR778_00778810 {
     T* p;
     AR778_00778810() : p(0) {}
@@ -57,4 +70,3 @@ void T778_00778810::FUN_00778810()
     p->Set(list->Sel(1));
     p->Done();
 }
-// submitted: wave26-a; model claude-opus-5-5

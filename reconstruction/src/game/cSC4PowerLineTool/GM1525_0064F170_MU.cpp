@@ -1,4 +1,3 @@
-//@@block 0064F170
 struct K_64F170_0064F170 {
     int a, b; unsigned char c, d;
     bool operator==(const K_64F170_0064F170 &o) const { return a == o.a && b == o.b && c == o.c && d == o.d; }

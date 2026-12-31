@@ -1,4 +1,3 @@
-//@@block 0046D810
 void __cdecl ReleaseCurrentTexture_00604690_0046D810(void *, int);
 void __cdecl operator delete(void *);
 struct IRel_0046D810_0046D810 { virtual void a(); virtual void b(); virtual int Release(); };
@@ -50,7 +49,7 @@ struct Map_0046D810_0046D810 {
     }
 };
 struct View_0046D810_0046D810 {
-    char pad_0xad0[0xc];
+    char unknown_0x00[0xc];
     char reg[4];             // +0xc
     bool init;               // +0x10
     char pad_0x11[0x2c - 0x11];

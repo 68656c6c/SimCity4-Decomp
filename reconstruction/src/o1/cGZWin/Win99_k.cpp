@@ -80,4 +80,3 @@ int cGZWin_0099B774::FitRectToWindow(R4 *p, int m)
 	return 0;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

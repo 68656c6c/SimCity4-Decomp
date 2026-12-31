@@ -1,8 +1,7 @@
-//@@block 00622870
 extern "C" int __cdecl strcmp(const char*, const char*);
 #pragma intrinsic(strcmp)
 #include <vector>
-struct Tok_00622870 { char pad_0xad[0x35]; char err; const char* GetToken(); };
+struct Tok_00622870 { char unknown_0x00[0x35]; char err; const char* GetToken(); };
 struct TInfo_00622870 { int a; char b; char c; bool Read(Tok_00622870* t); };
 struct NE_00622870 { unsigned char rot; unsigned val; unsigned mask; NE_00622870() {} NE_00622870(const NE_00622870 &o) : rot(o.rot), val(o.val), mask(o.mask) {} };
 struct TIVec_00622870 : std::vector<TInfo_00622870> { void Push_00621CF0(const TInfo_00622870 *t); };
@@ -26,8 +25,7 @@ bool TileRule_00622870::Read(Tok_00622870* tok)
         }
         else
         {
-            const char* c_141 = s;
-            if (strcmp(c_141, "notrans") != 0)
+            if (strcmp(s, "notrans") != 0)
             {
                 goto have;
             }

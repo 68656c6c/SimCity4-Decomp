@@ -1,16 +1,18 @@
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 typedef unsigned int uint;
 struct Pt_0048CF10 { float x, y; Pt_0048CF10(float a, float b) : x(a), y(b) {} Pt_0048CF10(const Pt_0048CF10 &o) : x(o.x), y(o.y) {} };
 typedef std::vector<Pt_0048CF10> PtVec_0048CF10;
 struct Prop_0048CF10;
 struct Curve_0048CF10 { int d[4]; void Set(const PtVec_0048CF10 &v); void SetProp(Prop_0048CF10 *p); };
-struct Props_0048CF10 { V4 V4 V1 virtual Prop_0048CF10 *Get(uint id); };
-struct Rec_0048CF10 { V1 V1 virtual void Release(); V4 virtual Props_0048CF10 *GetProps(); };
-struct Res_0048CF10 { V1 V1 V1 virtual bool Find(uint *key, uint type, Rec_0048CF10 **out, int a, int b); };
+struct Props_0048CF10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Prop_0048CF10 *Get(uint id); };
+struct Rec_0048CF10 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Props_0048CF10 *GetProps(); };
+struct Res_0048CF10 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Find(uint *key, uint type, Rec_0048CF10 **out, int a, int b); };
 extern Res_0048CF10 *g_b43ca8_0048CF10;
 bool __cdecl GetPropBool_0048CF10(Props_0048CF10 *p, uint id, bool *out);
 bool __cdecl GetPropIntVec_0048CF10(Props_0048CF10 *p, uint id, std::vector<int> *out);
@@ -104,4 +106,3 @@ void BgLoader_0048CF10::ReadTunableValues()
         rec->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora

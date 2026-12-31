@@ -39,4 +39,3 @@ int __stdcall gx_A10840_00A10840(GINSTANCE_00A10840 **out, void *stream, int, in
 	return ok;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

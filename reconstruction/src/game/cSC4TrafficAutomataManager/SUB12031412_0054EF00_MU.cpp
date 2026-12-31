@@ -1,4 +1,3 @@
-//@@block 0054EF00
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -11,10 +10,16 @@ struct TVec_0054EF00 { unsigned a; long b; int c; };
 struct TLink_0054EF00 { TLink_0054EF00* next; int pad; struct TOcc_0054EF00* data; };
 struct TOcc_0054EF00 { V64 V64 V4 V4 V4 V1 virtual char Blocks(); };
 struct TCell_0054EF00 { char pad[0x1c]; TLink_0054EF00* head; char pad_0x20[0x54 - 0x20]; TCell_0054EF00* next; };
-struct TBounds_0054EF00 { V4 V4 V1 V1 V1 virtual void GetRect(TRect_0054EF00* r); };
+struct TBounds_0054EF00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void GetRect(TRect_0054EF00* r); };
 struct TPaths_0054EF00 {
-  V1 V1 V1 virtual void** Lookup(int key, unsigned char zero);
-  V4 V4 virtual unsigned char Count(int a, unsigned char b, unsigned char c);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void** Lookup(int key, unsigned char zero);
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual unsigned char Count(int a, unsigned char b, unsigned char c);
 };
 struct TLayerOwner_0054EF00;
 struct TAuto_0054EF00 {
@@ -34,12 +39,21 @@ struct TLayerOwner_0054EF00 {
 struct TNet_0054EF00 { char pad[0x10]; TVec_0054EF00 v; };
 struct TRnd_0054EF00 { unsigned Uniform(unsigned n); unsigned Range(int a, int b); };
 struct TStore_0054EF00 {
-  V16 V1 V1 V1
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+  virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
   virtual float* Weight(TLayerOwner_0054EF00* o, int a, int b, unsigned char c, unsigned char d);
-  V1 V1 V1
+  virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
   virtual short* Occupied(TLayerOwner_0054EF00* o, int a, int key);
 };
-struct TStoreX_0054EF00 { V4 V4 V4 V1 V1 virtual TCell_0054EF00* CellAt(int x, int z); };
+struct TStoreX_0054EF00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual TCell_0054EF00* CellAt(int x, int z); };
 extern float DAT_00b21c84_0054EF00;
 extern int DAT_00b21bd8_0054EF00;
 extern int DAT_00b21bd4_0054EF00;
@@ -57,7 +71,7 @@ struct TMgr_0054EF00 {
   V16 V16 V4 V4 V4 V1 V1 V1
   virtual int TypeA_0054EF00(int a);
   virtual int TypeB_0054EF00(int a);
-  char pad_0xad4[0x4c];
+  char unknown_0x04[0x4c];
   TRnd_0054EF00 rnd;
   char pad_0x51[0xa7c - 0x51];
   void* store;
@@ -203,4 +217,3 @@ char TMgr_0054EF00::Spawn(TLayerOwner_0054EF00* o, int a2, int a3, float a4, uns
     return result;
 }
 #pragma code_seg()
-// submitted: wave17-e; model Claude Opus 5.5

@@ -30,4 +30,3 @@ bool FUN_00778220_00778220(unsigned a)
     return b;
 }
 #pragma code_seg()
-// submitted: exp-e; model claude-opus-5-5

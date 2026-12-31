@@ -1,4 +1,3 @@
-//@@block 0063B830
 #include <vector>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -11,12 +10,12 @@ extern Entry_0063B830 g_b452c8_0063B830[];
 struct Sub1c_0063B830 { char p[0x34]; void FUN_00647e40(); void FUN_00647b40(); void FUN_00647e20(); };
 struct Sub84_0063B830 { char p[0x14]; void FUN_008eba60(); };
 struct Sub98_0063B830 { char p[0x34]; void FUN_00626130(); };
-void __cdecl FUN_0090cf63_0063B830(void*);
+void RZSTLFree(void *block);
 struct SX006240D0_006240D0_0063B830 { char d[24]; };
 struct E16_0063B830_0063B830 { int a, b, c, d; };
-struct X80_0063B830_0063B830 { char p[0x44]; void* q; char p48[8]; X80_0063B830_0063B830(const X80_0063B830_0063B830&); X80_0063B830_0063B830& operator=(const X80_0063B830_0063B830&); ~X80_0063B830_0063B830() { if (q) FUN_0090cf63_0063B830(q); } };
+struct X80_0063B830_0063B830 { char p[0x44]; void* q; char p48[8]; X80_0063B830_0063B830(const X80_0063B830_0063B830&); X80_0063B830_0063B830& operator=(const X80_0063B830_0063B830&); ~X80_0063B830_0063B830() { if (q) RZSTLFree(q); } };
 struct E40_0063B830_0063B830 { int a[6]; char c; std::vector<X80_0063B830_0063B830> s; E40_0063B830_0063B830(const E40_0063B830_0063B830&); E40_0063B830_0063B830& operator=(const E40_0063B830_0063B830&); };
-struct S252_0062BE80_0063B830 { char pad_0xad[28]; void* p; char pad_0xad2[8]; S252_0062BE80_0063B830() : p(0) {} S252_0062BE80_0063B830(const S252_0062BE80_0063B830&); S252_0062BE80_0063B830& operator=(const S252_0062BE80_0063B830&); ~S252_0062BE80_0063B830() { if (p) FUN_0090cf63_0063B830(p); } };
+struct S252_0062BE80_0063B830 { char unknown_0x00[28]; void* p; char unknown_0x20[8]; S252_0062BE80_0063B830() : p(0) {} S252_0062BE80_0063B830(const S252_0062BE80_0063B830&); S252_0062BE80_0063B830& operator=(const S252_0062BE80_0063B830&); ~S252_0062BE80_0063B830() { if (p) RZSTLFree(p); } };
 struct Node_0063B830 { Node_0063B830* next; Node_0063B830* prev; struct Occ_0063B830* val; };
 struct Occ_0063B830 { V16 V16 V16 virtual int vC0(); };
 struct LotList_0063B830 { Node_0063B830* head; void FUN_004f5a00(void*); void FUN_0050a2a0(); void FUN_005650a0(); };
@@ -120,8 +119,7 @@ char Tool_0063B830::PlaceNetwork(char a1, Crew_0063B830* crew, int a3, int a4, i
             me4.clear();
             mcc.clear();
             n = m78 = m70;
-            int* a_123 = &n;
-            v108_0063B830(a_123);
+            v108_0063B830(&n);
             if (n < m78)
             {
                 m20c = 0xf0000001;
@@ -274,7 +272,7 @@ char Tool_0063B830::PlaceNetwork(char a1, Crew_0063B830* crew, int a3, int a4, i
             FUN_00629eb0_0063B830(&v);
             if (v.b)
             {
-                FUN_0090cf63_0063B830((void*)v.b);
+                RZSTLFree((void*)v.b);
             }
         }
         else
@@ -334,4 +332,3 @@ char Tool_0063B830::PlaceNetwork(char a1, Crew_0063B830* crew, int a3, int a4, i
     return 1;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

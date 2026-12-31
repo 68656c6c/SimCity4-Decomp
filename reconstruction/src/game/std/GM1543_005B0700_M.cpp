@@ -1,4 +1,3 @@
-//@@block 005B0700
 #include <vector>
 struct Wg299_005B0700 { int a,b,c,d,e,f,g,h;
   Wg299_005B0700() {}

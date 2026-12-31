@@ -222,6 +222,3 @@ cIGZWin *cGZWinPanel_009C2900::AddCaptioned(const cRZRect *area, const cIGZStrin
 
 
 #pragma code_seg()
-// submitted: e4-a; model claude-fable-5-2
-// improves: 009C2900
-// submitted: noratheexplora

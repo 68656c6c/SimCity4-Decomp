@@ -1,4 +1,4 @@
-struct G42B { char pad_0xad[0x28]; unsigned char b[4]; bool GetOccupantManagerBBox(unsigned char *o); };
+struct G42B { char unknown_0x00[0x28]; unsigned char b[4]; bool GetOccupantManagerBBox(unsigned char *o); };
 #pragma code_seg(".text$005E8BF0")
 bool G42B::GetOccupantManagerBBox(unsigned char *o)
 {

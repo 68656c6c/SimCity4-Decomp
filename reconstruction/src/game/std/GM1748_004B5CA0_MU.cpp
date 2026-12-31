@@ -30,26 +30,18 @@ struct K_6632B0_006632B0 : std::string { virtual void d0(); unsigned rc; };
 struct L_6632B0_006632B0 { bool operator()(const K_6632B0_006632B0 &a, const K_6632B0_006632B0 &b) const { return G1748Less_4B5CA0_004B5CA0(&a, &b); } };
 template std::_Rb_tree<K_6632B0_006632B0, K_6632B0_006632B0, std::_Identity<K_6632B0_006632B0>, L_6632B0_006632B0, std::allocator<K_6632B0_006632B0> >::iterator
 std::_Rb_tree<K_6632B0_006632B0, K_6632B0_006632B0, std::_Identity<K_6632B0_006632B0>, L_6632B0_006632B0, std::allocator<K_6632B0_006632B0> >::insert_unique(iterator, const K_6632B0_006632B0 &);
-// submitted: c1-a; model opus
-// merge-into: src/game/std/GM1748_004B5CA0_MU.cpp
-// merge-vas: 006632B0
-
 // @place 006819E0 ?insert_unique@?$_Rb_tree@UK_6819E0_006819E0@@U1@U?$_Identity@UK_6819E0_006819E0@@@_STL@@UL_6819E0_006819E0@@V?$allocator@UK_6819E0_006819E0@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@UK_6819E0_006819E0@@U?$_Nonconst_traits@UK_6819E0_006819E0@@@_STL@@@2@U32@ABUK_6819E0_006819E0@@@Z
 #pragma code_seg()
 struct K_6819E0_006819E0 : std::string { virtual void d0(); unsigned rc; };
 struct L_6819E0_006819E0 { bool operator()(const K_6819E0_006819E0 &a, const K_6819E0_006819E0 &b) const { return G1748Less_4B5CA0_004B5CA0(&a, &b); } };
 template std::_Rb_tree<K_6819E0_006819E0, K_6819E0_006819E0, std::_Identity<K_6819E0_006819E0>, L_6819E0_006819E0, std::allocator<K_6819E0_006819E0> >::iterator
 std::_Rb_tree<K_6819E0_006819E0, K_6819E0_006819E0, std::_Identity<K_6819E0_006819E0>, L_6819E0_006819E0, std::allocator<K_6819E0_006819E0> >::insert_unique(iterator, const K_6819E0_006819E0 &);
-// merge-vas: 006819E0
-
 #pragma code_seg()
 // @place 00678D80 ?insert_unique@?$_Rb_tree@UK_678D80_00678D80@@U1@U?$_Identity@UK_678D80_00678D80@@@_STL@@UL_678D80_00678D80@@V?$allocator@UK_678D80_00678D80@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@UK_678D80_00678D80@@U?$_Nonconst_traits@UK_678D80_00678D80@@@_STL@@@2@U32@ABUK_678D80_00678D80@@@Z
 struct K_678D80_00678D80 : std::string { };
 struct L_678D80_00678D80 { bool operator()(const K_678D80_00678D80 &a, const K_678D80_00678D80 &b) const { return G1748Less_4B5CA0_004B5CA0(&a, &b); } };
 template std::_Rb_tree<K_678D80_00678D80, K_678D80_00678D80, std::_Identity<K_678D80_00678D80>, L_678D80_00678D80, std::allocator<K_678D80_00678D80> >::iterator
 std::_Rb_tree<K_678D80_00678D80, K_678D80_00678D80, std::_Identity<K_678D80_00678D80>, L_678D80_00678D80, std::allocator<K_678D80_00678D80> >::insert_unique(iterator, const K_678D80_00678D80 &);
-// submitted: ploppable-llama; model claude-opus-5-5
-// merge-vas: 00678D80
 struct cRZString_0081D050 : public std::string {
   virtual void vfn_0x0();
   unsigned refCount;
@@ -64,10 +56,6 @@ typedef std::map<cRZString_0081D050, unsigned long> StrULMap;
 namespace _STL { template <> StrULMap::_Rep_type::_Link_type StrULMap::_Rep_type::_M_lower_bound(const cRZString_0081D050&) const; }
 template unsigned long& std::map<cRZString_0081D050, unsigned long>::operator[](const cRZString_0081D050&);
 // @place 006638F0 ??A?$map@UcRZString_0081D050@@KU?$less@UcRZString_0081D050@@@_STL@@V?$allocator@U?$pair@$$CBUcRZString_0081D050@@K@_STL@@@3@@_STL@@QAEAAKABUcRZString_0081D050@@@Z
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/std/GM1748_004B5CA0_MU.cpp
-// merge-vas: 006638F0
-
 #include <string.h>
 typedef unsigned int uint32_t;
 class cIGZThing_00681CE0 { public: virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release(); };
@@ -87,8 +75,6 @@ struct cRZStringLess_00681CE0
 };
 // @place 00681CE0 ??A?$map@VcRZString@@VcAutoRef_00681CE0@@UcRZStringLess_00681CE0@@V?$allocator@U?$pair@$$CBVcRZString@@VcAutoRef_00681CE0@@@_STL@@@_STL@@@_STL@@QAEAAVcAutoRef_00681CE0@@ABVcRZString@@@Z
 template cAutoRef_00681CE0 &std::map<cRZString, cAutoRef_00681CE0, cRZStringLess_00681CE0>::operator[](const cRZString &);
-// merge-vas: 00681CE0
-
 #pragma code_seg()
 // The two bodies are the insert_unique of STLport 4.5.3 (stl/_tree.c, STLport licence); the 4.6 header used here inserts with
 // __y, __y when the new node goes to the front, the original with __x, __y.
@@ -147,4 +133,3 @@ template <> std::pair<T_005A2620::iterator, bool> T_005A2620::insert_unique(cons
   return std::pair<iterator,bool>(__j, false);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

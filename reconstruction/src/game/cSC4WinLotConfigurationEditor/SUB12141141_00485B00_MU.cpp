@@ -77,10 +77,18 @@ protected:
 #define V64 V16 V16 V16 V16
 void __cdecl op_del2_00485B00(void*);
 // cRZString without a user dtor here: the temporaries' destruction must not re-store the vptr (orig)
-struct E2_00485B00 { V16 V4 V4 V4 virtual void Dtor(int); char pad[0x10]; };
+struct E2_00485B00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void Dtor(int); char pad[0x10]; };
 struct Vec2_00485B00 { E2_00485B00* b; E2_00485B00* e; E2_00485B00* c; void push_back(const cRZString& x); };
 struct W2_00485B00 { V16 V16 V16 V4 V4 V4 V1 virtual void Conv(void*, int*, int*); };
-struct P2_00485B00 { V1 V1 V1 virtual W2_00485B00* Get(); };
+struct P2_00485B00 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual W2_00485B00* Get(); };
 struct M2_00485B00 { V16 V16 V4 V1 virtual void Rel(void*); };
 struct Ed2_00485B00 {
     V64 V64 V16 V4 V4 virtual void SaveAs_00485B00(int, int, int);
@@ -150,4 +158,3 @@ void Ed2_00485B00::F(int x, int y)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora

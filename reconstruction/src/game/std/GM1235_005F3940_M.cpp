@@ -1,4 +1,3 @@
-//@@block 005F3940
 #include <vector>
 struct A_005F3940 { virtual void v0(); virtual void Free(void *p); };
 extern A_005F3940 *g_alloc_005F3940[];

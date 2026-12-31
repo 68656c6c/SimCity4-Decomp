@@ -110,4 +110,3 @@ void cGZGraph_009B7B57::GetAutomaticAxisLabelRect(Axis_009B7B57 axis, cRZRect &r
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 004FBB40
 void *gm1253_F_Alloc(unsigned n);
 struct gm1253_F_TN { char color; gm1253_F_TN *parent, *left, *right; int k, v; };
 struct gm1253_F_LN { gm1253_F_LN *next, *prev; int d[4]; };

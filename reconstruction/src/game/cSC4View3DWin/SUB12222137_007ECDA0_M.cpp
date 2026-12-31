@@ -2,9 +2,6 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZMessageServer2.h"
-#define SLOT_(n) virtual void vfn_##n();
-#define SLOT(n) SLOT_(n)
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 
 namespace nSCRes
 {
@@ -28,9 +25,10 @@ float ParseFloat(const cRZString &text);                                        
 class cIGZProperties                       // the render properties, names of the methods are guesses
 {
 public:
-	SLOT4(0x0) SLOT(0x10) SLOT(0x14)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual bool GetBool(int index);                                             // +0x18
-	SLOT(0x1c) SLOT(0x20)
+	virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual void SetBool(int index, bool value);                                 // +0x24
 	virtual void SetInt(int index, int value);                                   // +0x28
 	virtual void SetFloat(int index, float value);                               // +0x2c
@@ -43,10 +41,10 @@ class cIGZMessage2                  // 0x2c bytes
 public:
 	cIGZMessage2();                                                       // 0x009134D6
 	static void *operator new(uint32_t size);                                    // 0x009133DA
-	SLOT(0x00)
+	virtual void vfn_0x00();
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	SLOT(0x0c) SLOT(0x10)
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void SetType(uint32_t type);                                         // +0x14
 	char pad_0x04[0x28];
 };
@@ -106,4 +104,3 @@ done:
 	return changed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

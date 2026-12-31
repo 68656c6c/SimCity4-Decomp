@@ -1,6 +1,6 @@
 #include "cS3DVector3.h"
 
-struct G171_C_007AC1A0 { char pad_0xad[0x60]; float x60, x64, x68, x6c, x70, x74; char pad_0x78[0x150 - 0x78]; float s150; };
+struct G171_C_007AC1A0 { char unknown_0x00[0x60]; float x60, x64, x68, x6c, x70, x74; char pad_0x78[0x150 - 0x78]; float s150; };
 struct G171_A_007AC1A0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual G171_C_007AC1A0 *V20(); };
 struct G171_B_007AC1A0 { void Apply(cS3DVector3 *v); };
 extern const float DAT_00a84d2c;

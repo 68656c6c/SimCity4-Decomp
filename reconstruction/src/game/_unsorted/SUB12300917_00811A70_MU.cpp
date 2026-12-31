@@ -58,4 +58,3 @@ int cClass00ABF478::Read(void *target, int size)
 	return size;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

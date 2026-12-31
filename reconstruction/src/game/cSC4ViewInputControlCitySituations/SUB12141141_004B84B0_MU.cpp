@@ -1,4 +1,3 @@
-//@@block 004B84B0
 struct G167RC_4B84B0_004B84B0 { virtual void a0_004B84B0(); virtual void AddRef(); virtual void Release(); };
 struct G167Sim_4B84B0_004B84B0 { virtual void x0();virtual void x1();virtual void x2();virtual void x3_004B84B0();virtual void x4_004B84B0();virtual void x5_004B84B0();virtual void x6_004B84B0();virtual void x7();virtual void x8_004B84B0();virtual void x9_004B84B0();virtual void x10();virtual void x11_004B84B0();virtual void x12();virtual void x13_004B84B0();virtual void x14();virtual void x15_004B84B0();virtual void x16_004B84B0();virtual void x17_004B84B0();virtual void x18();virtual void x19_004B84B0();virtual void x20();virtual void x21();virtual void x22();virtual void x23_004B84B0();virtual void x24();virtual void x25_004B84B0();virtual void x26_004B84B0();virtual void x27();virtual void x28();virtual void x29();virtual void x30();virtual void x31_004B84B0();virtual void x32_004B84B0();virtual void x33_004B84B0();virtual void x34();virtual void x35_004B84B0();virtual void x36_004B84B0();virtual void x37_004B84B0();virtual void x38(); virtual G167RC_4B84B0_004B84B0 *B(); virtual void y0_004B84B0();virtual void y1();virtual void y2();virtual void y3_004B84B0();virtual void y4_004B84B0();virtual void y5_004B84B0();virtual void y6_004B84B0();virtual void y7_004B84B0();virtual void y8_004B84B0(); virtual G167RC_4B84B0_004B84B0 *A(); };
 struct G167Ms_4B84B0_004B84B0 { virtual void z0();virtual void z1_004B84B0();virtual void z2_004B84B0();virtual void z3_004B84B0();virtual void z4_004B84B0(); virtual void Reg(void *p, unsigned id); };
@@ -30,7 +29,3 @@ unsigned char G167In_4B84B0_004B84B0::Init()
     return true;
 }
 #pragma code_seg()
-
-
-
-// submitted: noratheexplora

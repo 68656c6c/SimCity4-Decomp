@@ -341,7 +341,3 @@ done:
 	return ret;
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// improves: 0097A7DB
-// cleaner: no volatile (RZAtomicAdd_0097A7DB prototype), real member/base conversions instead of offset casts
-// submitted: noratheexplora

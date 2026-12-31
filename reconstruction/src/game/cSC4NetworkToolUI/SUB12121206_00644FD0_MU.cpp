@@ -10,7 +10,10 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct g868e_Camera_00644FD0 { void GetDirection(cS3DVector3*); bool Ground(int x, int y, cS3DVector3* out); };
-struct g868e_ViewPort_00644FD0 { V4 V4 virtual g868e_Camera_00644FD0* GetCamera(); };
+struct g868e_ViewPort_00644FD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual g868e_Camera_00644FD0* GetCamera(); };
 extern float g868e_init_00644FD0;
 struct sGridCell_00645F50 {
     unsigned int x, y;
@@ -33,9 +36,17 @@ struct g868e_Src_00644FD0 {
     V16 V4 V1
     virtual int Get46();                                  // +0xb8
 };
-struct cSoundPlayer_00645F50 { V4 V4 V1 V1 V1 virtual void PlaySound(int category, int sound, int a, int b, int c); };   // +0x2c
+struct cSoundPlayer_00645F50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void PlaySound(int category, int sound, int a, int b, int c); };   // +0x2c
 cIGZWinMgr *__cdecl RZGetWinMgr_00646AC0();    // 0x913C46
-struct cTerrainView_00645F50 { V4 V4 V1 V1 virtual bool ShowGrid(bool show); };                                       // +0x28
+struct cTerrainView_00645F50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual bool ShowGrid(bool show); };                                       // +0x28
 cTerrainView_00645F50 *__cdecl GetTerrainView_00645F50();    // 0x602160
 unsigned int __cdecl GetTickTime_00645F50();                 // 0x932A45
 bool __cdecl IsKeyDownNow_00645F50(int key);                 // 0x891AE4
@@ -43,10 +54,15 @@ extern cISC4City *DAT_00b43cec;
 extern int DAT_00aa9014[];
 extern int DAT_00aa907c[];
 struct g868e_View_00644FD0 { V4 virtual g868e_ViewPort_00644FD0* GetViewPort(); V16 V4 V4 V4 V1 V1 V1 virtual bool Pick(int x, int y, cS3DVector3* out, int z); };
-struct g868e_Grid_00644FD0 { V4 V1 V1 virtual float CellSize(); virtual int Width(); virtual int Height(); };
+struct g868e_Grid_00644FD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual float CellSize(); virtual int Width(); virtual int Height(); };
 extern g868e_Grid_00644FD0* g868e_grid_00644FD0;
 struct g868e_Tool_00644FD0 {
-  V4 V4 V1 V1 V1
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
   virtual bool OnMouseMove(int x, int y, unsigned int modifiers);   // +0x2c
   char pad_0x04[0x10]; g868e_Src_00644FD0* src; cSoundPlayer_00645F50 *soundPlayer; g868e_View_00644FD0* view;
   unsigned int lastTime;                     // +0x20
@@ -289,6 +305,3 @@ bool g868e_Tool_00644FD0::OnMouseMove(int x, int y, unsigned int modifiers)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4NetworkToolUI/SUB12121206_00644FD0_MU.cpp
-// merge-vas: 00646AC0

@@ -1,4 +1,3 @@
-//@@block 00602BE0
 #include <string>
 struct gm1308_S602 : public std::string { virtual ~gm1308_S602() {} unsigned refCount; };
 struct gm1308_I602 { virtual void a0(); virtual void AddRef(); virtual void Release(); };

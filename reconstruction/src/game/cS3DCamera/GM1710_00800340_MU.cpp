@@ -1,4 +1,3 @@
-//@@block 00800340
 #include "cS3DVector3.h"
 #pragma intrinsic(sqrt)
 template <class T> struct W_prmw_00800340 { T v; W_prmw_00800340() {} W_prmw_00800340(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00800340 &operator=(T x) { v = x; return *this; } };

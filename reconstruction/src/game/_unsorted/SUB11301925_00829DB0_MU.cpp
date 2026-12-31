@@ -1,7 +1,7 @@
 struct IRef_00829DB0 { virtual void f0_00829DB0(); virtual void f1(); virtual void Release(); };
-void __cdecl FUN_0090cf63_00829DB0(void *p);
+void RZSTLFree(void *block);
 struct AutoRef_00829DB0 { IRef_00829DB0 *p; ~AutoRef_00829DB0() { if (p) p->Release(); } };
-struct Inner_00829DB0 { int a; void *buf; void Clear(); ~Inner_00829DB0() { Clear(); if (buf) FUN_0090cf63_00829DB0(buf); } };
+struct Inner_00829DB0 { int a; void *buf; void Clear(); ~Inner_00829DB0() { Clear(); if (buf) RZSTLFree(buf); } };
 struct Obj_00829DB0 {
     virtual ~Obj_00829DB0();
     int pad4[3];
@@ -14,4 +14,3 @@ struct Obj_00829DB0 {
 };
 #pragma code_seg(".text$00829DB0")
 Obj_00829DB0::~Obj_00829DB0() {}
-// submitted: wave3-a; model claude-opus-5-5

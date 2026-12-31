@@ -1,4 +1,3 @@
-//@@block 00521BB0
 struct T521 {
     int a; float f; int b; unsigned u; char rest[0x7c - 0x10];
     T521(const T521& o);

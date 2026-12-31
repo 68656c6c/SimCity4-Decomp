@@ -132,4 +132,3 @@ int __cdecl SNDVOICEI_alloc_0086C3C0(int count, int priority, int *handle, int f
     return result;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,7 +1,5 @@
-//@@block 005385C0
-extern "C" void* FUN_005e55e0(unsigned);
-struct DyInst { char pad_0xad[0xc]; unsigned short c, e; DyInst* ctor(); };
-struct HeliType { char pad_0xad[0x7c]; HeliType* ctor(HeliType* src); };
+struct DyInst { char unknown_0x00[0xc]; unsigned short c, e; DyInst* ctor(); };
+struct HeliType { char unknown_0x00[0x7c]; HeliType* ctor(HeliType* src); };
 struct HeliData {
     HeliType* type; int m4; int m8; char pad_0xc[0x90 - 0xc];
     DyInst* a90; DyInst* a94; DyInst* a98; DyInst* a9c; DyInst* aa0; DyInst* aa4;
@@ -11,22 +9,22 @@ struct HeliData {
 };
 extern HeliType DAT_00b09b70[];
 struct Heli {
-    char pad_0xad[0x254]; HeliData* data;
+    char unknown_0x00[0x254]; HeliData* data;
     void LoadPlayerDriveParameters(HeliType*);
     void LoadDriveParameters(HeliType*);
     void InitInstance(int type);
 };
-#define NEWI(fld) m = FUN_005e55e0(0x94); if (m) t = ((DyInst*)m)->ctor(); else t = 0; d->fld = t;
+#define NEWI(fld) m = operator new(0x94); if (m) t = ((DyInst*)m)->ctor(); else t = 0; d->fld = t;
 #pragma code_seg(".text$005385C0")
 void Heli::InitInstance(int type)
 {
     if (!data)
     {
-        void* m = FUN_005e55e0(0x1d0);
+        void* m = operator new(0x1d0);
         HeliData* d;
         if (m) d = ((HeliData*)m)->ctor(); else d = 0;
         data = d;
-        m = FUN_005e55e0(0x7c);
+        m = operator new(0x7c);
         HeliType* ty;
         if (m) ty = ((HeliType*)m)->ctor(&DAT_00b09b70[type]); else ty = 0;
         d->type = ty;

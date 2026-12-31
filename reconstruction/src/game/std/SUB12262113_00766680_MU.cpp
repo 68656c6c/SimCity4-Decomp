@@ -140,4 +140,3 @@ void cSC4BudgetUIWinProc_00766680::UpdateLoans()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

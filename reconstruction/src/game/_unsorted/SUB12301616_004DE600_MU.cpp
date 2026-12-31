@@ -29,4 +29,3 @@ void cClass_00A92EC0_004DE600::vfn_0x24(bool on)
 	gApp_004DE600->SavePreferences();
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

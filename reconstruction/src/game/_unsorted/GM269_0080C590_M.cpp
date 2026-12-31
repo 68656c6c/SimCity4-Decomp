@@ -21,7 +21,7 @@ struct G269R_0080C590 {
     }
 };
 struct G269C_0080C590 {
-    char pad_0xad[0xa0];
+    char unknown_0x00[0xa0];
     G269R_0080C590 svc;
     bool Pre();
     int Check();

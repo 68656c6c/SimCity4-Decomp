@@ -104,4 +104,3 @@ cSC4PowerPoleOccupant_0064DFC0::~cSC4PowerPoleOccupant_0064DFC0()
     field_0xbc.AsPPVoid();             // releases and clears the pointer
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

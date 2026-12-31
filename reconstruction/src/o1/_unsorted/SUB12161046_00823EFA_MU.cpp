@@ -15,4 +15,3 @@ int __stdcall SKT_WSACleanup_00823F0C_00823EFA()
     return WSACleanup_00823EFA();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

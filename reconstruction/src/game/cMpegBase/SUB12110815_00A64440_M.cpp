@@ -27,4 +27,3 @@ void cMpegBase::SetFormat(const Fmt& f)
     m14.Convert(f, cur);
     m3e = true;
 }
-// submitted: m1-a; model opus

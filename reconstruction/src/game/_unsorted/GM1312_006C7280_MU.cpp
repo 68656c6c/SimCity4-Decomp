@@ -1,5 +1,4 @@
-//@@block 006C7280
-void __cdecl RZFree_90CF63_006C7280(void *p);
+void RZSTLFree(void *block);
 struct N_6C7280_006C7280 { int c; N_6C7280_006C7280 *parent, *left, *right; };
 struct M_6C7280_006C7280 {
     N_6C7280_006C7280 *head; unsigned count;
@@ -14,7 +13,7 @@ struct M_6C7280_006C7280 {
             count = 0;
         }
         N_6C7280_006C7280 *h = head;
-        if (h) RZFree_90CF63_006C7280(h);
+        if (h) RZSTLFree(h);
     }
 };
 struct Dq_6C7280_006C7280 {
@@ -25,18 +24,18 @@ struct Dq_6C7280_006C7280 {
         if (map) {
             Destroy_6DA8D0_006C7280(snode, fnode + 1);
             void *m = map;
-            if (m) RZFree_90CF63_006C7280(m);
+            if (m) RZSTLFree(m);
         }
     }
 };
-struct V_6C7280_006C7280 { void *p; int e, c; ~V_6C7280_006C7280() { if (p) RZFree_90CF63_006C7280(p); } };
+struct V_6C7280_006C7280 { void *p; int e, c; ~V_6C7280_006C7280() { if (p) RZSTLFree(p); } };
 struct B1_6C7280_006C7280 { virtual void a1_006C7280(); };
 struct B2_6C7280_006C7280 { virtual void a2(); };
 struct B3_6C7280_006C7280 { virtual void a3_006C7280(); };
 struct O_6C7280_006C7280 : B1_6C7280_006C7280, B2_6C7280_006C7280, B3_6C7280_006C7280 {
-    char pad_0xad[0x58];
+    char unknown_0x0c[0x58];
     Dq_6C7280_006C7280 s;
-    char pad_0xad3[0x60];
+    char unknown_0x8c[0x60];
     V_6C7280_006C7280 v;
     int fF8;
     M_6C7280_006C7280 m;

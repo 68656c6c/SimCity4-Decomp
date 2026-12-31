@@ -1,4 +1,3 @@
-//@@block 006D19F0
 #include <list>
 #include <algorithm>
 #include "cRZAutoRefCount.h"
@@ -35,4 +34,3 @@ void cSC4NeighborsSimulator_006D19F0::DeleteAllConnectionsOfType(int type)
 	mConnections.erase(std::remove_if(mConnections.begin(), mConnections.end(), ConnectionTypeIs_006D19F0(type)), mConnections.end());
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

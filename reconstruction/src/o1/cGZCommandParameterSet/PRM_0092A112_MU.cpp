@@ -39,4 +39,3 @@ void cGZCommandParameterSet_0092A112::SetParameterCount(unsigned count)
 		parameters.erase(--parameters.end());
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

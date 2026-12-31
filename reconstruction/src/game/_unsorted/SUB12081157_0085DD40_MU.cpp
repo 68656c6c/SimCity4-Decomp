@@ -20,4 +20,3 @@ void G356_0085DD40_0085DD40(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBuff
     } while (--n);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

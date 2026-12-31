@@ -20,4 +20,3 @@ unsigned short lib_A2B410_00A2B410(const ARGB *pixel)
 	return (unsigned short)(Round_00A2B410(luma) | (pixel->a << 8));
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

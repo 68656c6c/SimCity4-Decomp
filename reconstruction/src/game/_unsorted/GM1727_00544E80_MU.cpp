@@ -1,11 +1,14 @@
-//@@block 00544E80
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct X54_00544E80 { V4 V4 V1 V1 V1 virtual int s11(); virtual int s12(); V1 V1 virtual void s15(int); };
+struct X54_00544E80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual int s11(); virtual int s12(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void s15(int); };
 struct S54_00544E80 {
     V4 V4 V4 V1 virtual void s13_00544E80(int); V64 V4 V1 virtual void s83_00544E80(int);
     char pad_0x4[0x110 - 4]; X54_00544E80** vb; X54_00544E80** ve; char pad_0x118[0x270 - 0x118]; unsigned char c270;

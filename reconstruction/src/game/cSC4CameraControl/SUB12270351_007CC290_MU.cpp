@@ -140,5 +140,3 @@ void cSC4CameraControl_007CC290::UpdateCameraPositionParams()
 	}
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

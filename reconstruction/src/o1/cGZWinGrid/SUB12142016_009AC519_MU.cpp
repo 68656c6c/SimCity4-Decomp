@@ -217,4 +217,3 @@ bool cGZWinGrid_009AC519::SetCellFormat(int32_t row, int32_t col, const cGridFor
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -98,4 +98,3 @@ void cPVQ_008FFBFC::PageLoaded(cPageRequest_008FFBFC *request)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora

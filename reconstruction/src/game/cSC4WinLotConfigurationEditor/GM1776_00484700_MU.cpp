@@ -1,4 +1,3 @@
-//@@block 00484700
 #undef M
 #define M(T,o) (*(T*)((char*)s + (o)))
 struct Lt48_00484700 { char p[0x20]; unsigned char w, d; };

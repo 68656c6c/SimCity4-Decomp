@@ -31,4 +31,3 @@ void Convert1555To4444_0088D8F0(uint8_t *dst, const uint8_t *src, int dstStride,
 }
 #pragma code_seg()
 }
-// submitted: noratheexplora; model Claude Opus 5.6

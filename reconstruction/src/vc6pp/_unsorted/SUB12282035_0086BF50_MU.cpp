@@ -20,4 +20,3 @@ void FUN_0086bf50_0086BF50(int channel, int effect, float level)
     DAT_00b52a78_0086BF50[channel].changed = 1;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

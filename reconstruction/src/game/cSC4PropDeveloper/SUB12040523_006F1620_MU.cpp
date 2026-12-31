@@ -1,5 +1,4 @@
 #include <vector>
-//@@block 006F1620
 void SetProp_5FE3C0_006F1620(void *props, unsigned id, int v);
 typedef std::vector<unsigned long> IdVec_6F1620_006F1620;
 struct Elem_6F1620_006F1620 { char pad_u1[0x28]; IdVec_6F1620_006F1620 ids; };
@@ -120,4 +119,3 @@ bool Dev_6F1620_006F1620::Develop(Loc_6F1620_006F1620 *a, int zi)
     return false;
 }
 #pragma code_seg()
-// submitted: wave25-c; model claude-opus-5-5

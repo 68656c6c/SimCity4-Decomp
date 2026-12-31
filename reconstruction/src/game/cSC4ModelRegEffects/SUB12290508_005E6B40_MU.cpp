@@ -245,4 +245,3 @@ bool cSC4ModelRegEffects_005E6B40::UpdateEffects(const cS3DVector3 *position, co
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

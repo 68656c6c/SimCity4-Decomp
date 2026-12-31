@@ -76,4 +76,3 @@ SC4Percentage cSC4ResidentialSimulator_006F9DD0::GetHealthSystemRating()
 	return rating;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

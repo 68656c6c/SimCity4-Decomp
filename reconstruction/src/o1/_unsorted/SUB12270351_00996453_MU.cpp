@@ -107,4 +107,3 @@ void cGZWinIMEServer_00996453::OnComposition(void *hwnd, uint32_t msg, uint32_t 
 	ImmReleaseContext_00996453(hwnd, himc);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,8 +1,8 @@
-void *__cdecl G196_New_0090CF54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct G196Rc_00738230 { int l, t, r, b; };
 struct G196N_00738230 { G196N_00738230 *next; unsigned val; };
 struct G196M_00738230 {
-    char pad_0xad[0xe4]; int shift; int w; char pad_u1[4]; G196N_00738230 **cells;
+    char unknown_0x00[0xe4]; int shift; int w; char pad_u1[4]; G196N_00738230 **cells;
     void SDSAdd(unsigned v, const G196Rc_00738230 *rc);
 };
 #pragma code_seg(".text$00738230")
@@ -17,7 +17,7 @@ void G196M_00738230::SDSAdd(unsigned v, const G196Rc_00738230 *rc)
     for (int x = x0; x < x1; x++) {
         for (int y = y0; y < y1; y++) {
             G196N_00738230 **slot = &cells[w * y + x];
-            G196N_00738230 *n = (G196N_00738230 *)G196_New_0090CF54(8);
+            G196N_00738230 *n = (G196N_00738230 *)RZSTLAlloc(8);
             if (&n->val)
                 n->val = v;
             n->next = 0;

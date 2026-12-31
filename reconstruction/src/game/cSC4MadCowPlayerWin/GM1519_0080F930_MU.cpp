@@ -1,4 +1,3 @@
-//@@block 0080F930
 void __cdecl FUN_0080f1e0_0080F930(int, int, int);
 void __cdecl FUN_0080f340_0080F930(int, int, int);
 void __cdecl FUN_0080f4a0_0080F930(int, int, int);

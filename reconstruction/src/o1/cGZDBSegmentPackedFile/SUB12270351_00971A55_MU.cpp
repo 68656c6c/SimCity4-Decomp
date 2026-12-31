@@ -326,4 +326,3 @@ bool cGZDBSegmentPackedFile::DoDeleteRecord(cGZPersistResourceKey const &key)
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

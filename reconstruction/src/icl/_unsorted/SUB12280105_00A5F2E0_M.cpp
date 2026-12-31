@@ -56,4 +56,3 @@ extern "C" double EncodeEndPoints(int *levels, int maxLevels, int count, double 
     return g_endPointError_BB3B10[best];
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

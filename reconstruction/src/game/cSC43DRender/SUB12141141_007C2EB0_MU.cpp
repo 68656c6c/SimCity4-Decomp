@@ -2,6 +2,7 @@
 #include <vector>
 #include "cS3DVector3.h"
 #include "SC4DrawContext.h"
+#include "SC4QuadGridQuadrant.h"
 
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
@@ -58,12 +59,6 @@ struct SC4QuadGridElement
 	cIS3DModelInstance *mModel;        // +0x18
 	cS3DVector3 mBoundsMin;            // +0x1C
 	cS3DVector3 mBoundsMax;            // +0x28
-};
-
-struct SC4QuadGridQuadrant
-{
-	std::vector<SC4QuadGridElement *> mElements;
-	uint16_t mFlags;                   // +0x0C, 1: some element is drawable
 };
 
 struct SC4QuadGridColumn
@@ -250,6 +245,3 @@ drawOverlays:
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC43DRender/SUB12141141_007C2EB0_MU.cpp
-// merge-vas: 007C7830

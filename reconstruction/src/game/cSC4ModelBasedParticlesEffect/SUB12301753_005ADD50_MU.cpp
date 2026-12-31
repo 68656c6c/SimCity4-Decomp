@@ -702,4 +702,3 @@ void cSC4ModelBasedParticlesEffect_005ADD50::RenderActiveParticles(SC4DrawContex
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

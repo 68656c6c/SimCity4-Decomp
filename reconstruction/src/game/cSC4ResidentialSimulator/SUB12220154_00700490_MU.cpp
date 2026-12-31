@@ -30,4 +30,3 @@ void OccupantListTable_00700490::SetCount(uint32_t count)
 	lists.resize(count, OccupantList_00700490());
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

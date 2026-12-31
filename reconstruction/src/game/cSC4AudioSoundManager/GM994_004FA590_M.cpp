@@ -1,10 +1,9 @@
-//@@block 004FA590
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct G994_Data { V4 V4 V1 virtual int Get9(); };
-struct G994_Msg2 { V4 virtual unsigned Type(); V1 virtual G994_Data* Data(); };
+struct G994_Data {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual int Get9(); };
+struct G994_Msg2 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned Type(); virtual void vfn_0x14(); virtual G994_Data* Data(); };
 struct G994_ASM {
     bool SetVol(G994_Msg2*); bool H9d20(G994_Msg2*); bool Enum(G994_Msg2*); bool Reset(G994_Msg2*);
     bool UpdateAll(); bool Focus(G994_Msg2*); bool H9990(G994_Msg2*); bool Ha4c0(G994_Msg2*);

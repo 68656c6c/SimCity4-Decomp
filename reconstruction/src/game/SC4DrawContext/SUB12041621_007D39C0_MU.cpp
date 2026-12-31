@@ -18,4 +18,3 @@ S_39C0_007D39C0::S_39C0_007D39C0(const S_39C0_007D39C0 &o)
     r0 = o.r0; m.r[0] = o.m.r[0]; m.r[1] = o.m.r[1]; m.r[2] = o.m.r[2];
 }
 #pragma code_seg()
-// submitted: draft2-c; model claude-opus-5-5

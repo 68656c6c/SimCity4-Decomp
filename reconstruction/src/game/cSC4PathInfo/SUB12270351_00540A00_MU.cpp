@@ -64,4 +64,3 @@ bool cSC4PathInfo_00540A00::AddPathPoint(const cS3DVector3_00540A00 &point, unsi
 	return result.second;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

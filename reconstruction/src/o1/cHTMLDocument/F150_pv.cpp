@@ -41,7 +41,7 @@ class cHtmlItem02 : public cHTMLContainerElement
 {
 public:
 	cHtmlItem02();   // 0x008FED70
-	char pad_0xad[4];
+	char unknown_0x28[4];
 };
 
 #pragma code_seg(".text$00906754")

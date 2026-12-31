@@ -46,11 +46,11 @@ struct G230R_D_0057BF10 {
     void Fn_0057BEA0();
 };
 struct G230R_S_0057BF10 {
-    char pad_0xad[0x28]; cRZTimer t; char pad_0x29[0x78 - 0x29 - 0x17];
+    char unknown_0x00[0x28]; cRZTimer t; char pad_0x29[0x78 - 0x29 - 0x17];
     int f78;
     char pad_0x7c[0xc0 - 0x7c];
     unsigned fc0;
-    char pad_0xad3[4];
+    char unknown_0xc4[4];
     int fc8, fcc;
     char pad_0xd0[0xd8 - 0xd0];
     int* fd8;

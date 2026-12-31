@@ -1,4 +1,3 @@
-//@@block 004A99F0
 #include <list>
 struct Occ_4A99F0_004A99F0 {
     virtual void s0_004A99F0(); virtual void s1(); virtual void s2();
@@ -10,7 +9,7 @@ struct Occ_4A99F0_004A99F0 {
 struct S_004A9720_004A99F0 {
     void F_004A99F0(void);
     void SetLocation(int x, int y, bool update);
-    char pad_0xad0[0x14];
+    char unknown_0x00[0x14];
     int x;
     int y;
     char pad_0x1c[0xa0 - 0x1c];

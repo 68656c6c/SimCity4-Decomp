@@ -17,4 +17,3 @@ cThreeStrings_0051D0D0::~cThreeStrings_0051D0D0()
 {
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

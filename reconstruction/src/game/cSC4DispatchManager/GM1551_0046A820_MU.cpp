@@ -1,10 +1,8 @@
-//@@block 0046A820
 #include <list>
 #include <vector>
-template <int N> struct Idx46A_0046A820 {};
-template <int N> struct Fill46A_0046A820 : Fill46A_0046A820<N - 1> { virtual void f(Idx46A_0046A820<N>) = 0; };
-template <> struct Fill46A_0046A820<0> {};
-struct IStr_46A820_0046A820 : Fill46A_0046A820<7> {
+struct IStr_46A820_0046A820 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
     virtual bool GetUint16(unsigned short &v);      // +0x1c
     virtual bool GetSint16_0046A820(short &v);               // +0x20
     virtual bool GetUint32(unsigned long &v);       // +0x24
@@ -16,7 +14,7 @@ struct E_46A820_0046A820 { unsigned long d[11]; };
 IStr_46A820_0046A820 *__cdecl Op_00469790_0046A820(IStr_46A820_0046A820 *s, E_46A820_0046A820 *e);
 bool __cdecl ReadGZ_005d9730_0046A820(IStr_46A820_0046A820 *s, unsigned id, void *p, int a);
 struct Disp_46A820_0046A820 {
-    char pad_0xad0[0xc];
+    char unknown_0x00[0xc];
     bool m0c;
     char pad_0xd[0x18 - 0xd];
     std::list<E_46A820_0046A820> l18;

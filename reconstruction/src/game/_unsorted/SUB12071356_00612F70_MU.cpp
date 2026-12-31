@@ -32,4 +32,3 @@ void __cdecl FUN_00612f70_00612F70(int a1, Ar9_00612F70* a2, char* a3)
     }
 }
 #pragma code_seg()
-// submitted: f1-a; model claude-fable-5-2

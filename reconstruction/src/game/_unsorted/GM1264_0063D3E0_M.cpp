@@ -1,14 +1,13 @@
-//@@block 0063D3E0
 #include <string.h>
 #pragma intrinsic(strlen)
-void __cdecl FUN_0090cf63(void *);
+void RZSTLFree(void *block);
 struct G217A_0063D3E0 { char c; };
 struct __declspec(novtable) G217X_0063D3E0 { virtual void f0(); };
 struct G217Y_0063D3E0 {
     char *a, *b, *c;
     void Range_00407FA0(const char *f, const char *l, const G217A_0063D3E0 &al);
     G217Y_0063D3E0(const char *s) { a = 0; b = 0; c = 0; G217A_0063D3E0 al; Range_00407FA0(s, s + strlen(s), al); }
-    ~G217Y_0063D3E0() { if (a) FUN_0090cf63(a); }
+    ~G217Y_0063D3E0() { if (a) RZSTLFree(a); }
 };
 struct cRZString_0063D3E0 : G217X_0063D3E0, G217Y_0063D3E0 {
     int rc;

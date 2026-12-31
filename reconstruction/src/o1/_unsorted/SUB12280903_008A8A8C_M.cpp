@@ -744,5 +744,3 @@ void LoadSbit(BFont *ctx, TabRec *tab, SbitOut *out, InputStream *in, long base,
 		ScaleGlyph(out, ctx->mem, byteMode);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6 (008A96BC 008A8CDC 008A922C 008A935E 008A93FC 008A94F5)
-// submitted: alfrothull; model Claude Opus 5.6 (008A8A8C)

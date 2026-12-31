@@ -1,4 +1,3 @@
-//@@block 0053EB30
 #include <hash_set>
 union K53_0053EB30 { unsigned long v; struct { unsigned lo : 16; unsigned mid : 8; unsigned hi : 8; } b; };
 struct C53_0053EB30 {

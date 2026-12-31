@@ -32,4 +32,3 @@ bool cLuaScriptLineReader_008AEB10::Next(const cRZString *text, uint32_t *start,
 	return *length > 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

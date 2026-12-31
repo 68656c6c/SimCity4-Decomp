@@ -1,4 +1,3 @@
-//@@block 00752940
 #define FLD(T,p,o) (*(T*)((char*)(p)+(o)))
 #define GV(T,a) (*(T*)(a))
 struct Vtx { int d[8]; };

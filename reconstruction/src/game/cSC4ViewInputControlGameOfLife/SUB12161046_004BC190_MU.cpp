@@ -5,7 +5,6 @@ struct G160W_004BC190_004BC190 { virtual void v0_004BC190(); virtual void v1_004
 struct G160X_004BC190_004BC190 { void Fin_007DC2C0(); };
 extern G160M_004BC190_004BC190 *DAT_00b43dd0_004BC190;
 G160W_004BC190_004BC190 *__cdecl G160_Get_00602600_004BC190();
-void __cdecl G160_Free_005E5620_004BC190(void *);
 struct G160_004BC190_004BC190 {
 	char pad0[4];
 	bool f4;
@@ -36,9 +35,9 @@ bool G160_004BC190_004BC190::Shutdown()
             f64 = 0;
         }
         f58.Reset();
-        G160_Free_005E5620_004BC190(f50);
+        operator delete(f50);
         f50 = 0;
-        G160_Free_005E5620_004BC190(f54);
+        operator delete(f54);
         f54 = 0;
         f2c.Reset();
         G160_Get_00602600_004BC190()->Set(f28, 0xff);
@@ -47,4 +46,3 @@ bool G160_004BC190_004BC190::Shutdown()
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

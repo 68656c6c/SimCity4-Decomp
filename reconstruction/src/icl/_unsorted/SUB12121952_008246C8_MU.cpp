@@ -24,4 +24,3 @@ void FUN_008246c8_008246C8(unsigned short *src, int p2, int q)
         g_bb89e0_008246C8[i] = (int)((double)(q * g_b104a0_008246C8[i] << 12) * (double)g_bbd080_008246C8[i] * g_bbd000_008246C8);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

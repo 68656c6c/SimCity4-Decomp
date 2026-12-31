@@ -1,11 +1,8 @@
-//@@block 006EAA60
 #include <list>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Strm_006EAA60 { V4 V1 V1 virtual bool RdS16(short*); virtual bool RdU16(unsigned short*); V1 virtual bool RdStr(void*); };
-extern "C" void* FUN_005e55e0_006EAA60(unsigned);
+struct Strm_006EAA60 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual bool RdS16(short*); virtual bool RdU16(unsigned short*); virtual void vfn_0x20(); virtual bool RdStr(void*); };
 extern int g_b0d418_006EAA60;
 extern void *const VT_Item_00ab2760_006EAA60[];
 struct Item_006EAA60 { int vt; int f4; int f8; char fc; char pd; short fe; short f10; short p12; int f14; char f18; char f19; short p1a; int f1c, f20, f24; };
@@ -30,7 +27,7 @@ bool PD_006EAA60::Read(Strm_006EAA60* s)
     {
         n--;
         Item_006EAA60* it;
-        Item_006EAA60* m = (Item_006EAA60*)FUN_005e55e0_006EAA60(0x28);
+        Item_006EAA60* m = (Item_006EAA60*)operator new(0x28);
         if (m != 0)
         {
             m->vt = (int)VT_Item_00ab2760_006EAA60;

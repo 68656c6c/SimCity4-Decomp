@@ -1,6 +1,5 @@
-//@@block 0040E4D0
 struct K_0040E4D0_0040E4D0 { virtual void v0_0040E4D0(); virtual void v1_0040E4D0(); virtual void v2_0040E4D0(); virtual void v3(); virtual void v4(); virtual void v5_0040E4D0(); virtual void v6_0040E4D0(); virtual int Type(); };
-struct N_0040E4D0_0040E4D0 { unsigned char color; char pad_0xad[3]; N_0040E4D0_0040E4D0 *parent, *left, *right; K_0040E4D0_0040E4D0 *key; };
+struct N_0040E4D0_0040E4D0 { unsigned char color; char unknown_0x01[3]; N_0040E4D0_0040E4D0 *parent, *left, *right; K_0040E4D0_0040E4D0 *key; };
 struct I_0040E4D0_0040E4D0 {
     N_0040E4D0_0040E4D0 *node;
     I_0040E4D0_0040E4D0() {}
@@ -104,8 +103,7 @@ I_0040E4D0_0040E4D0 T_0040E4D0_0040E4D0::insert_unique(I_0040E4D0_0040E4D0 pos, 
             if (comp.Comp_0040D990(v, &after.node->key))
             {
                 {
-                    N_0040E4D0_0040E4D0 * c_358 = pos.node;
-                    if (c_358->right == 0)
+                    if (pos.node->right == 0)
                     {
                         return Ins_0040E090_0040E4D0(0, pos.node, v, (int)pos.node);
                     }
@@ -162,4 +160,3 @@ I_0040E4D0_0040E4D0 T_0040E4D0_0040E4D0::insert_unique(I_0040E4D0_0040E4D0 pos, 
     }
 }
 #pragma code_seg()
-// submitted: wave12-c; model claude-opus-5-5

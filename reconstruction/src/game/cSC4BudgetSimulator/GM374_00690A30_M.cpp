@@ -1,13 +1,35 @@
-#define V4(p) virtual void p##a(); virtual void p##b(); virtual void p##c(); virtual void p##d();
-#define V16(p) V4(p##a) V4(p##b) V4(p##c) V4(p##d)
-struct VB00690A30_00690A30 { V16(a) V4(b) virtual void p0(); virtual void p1(); virtual void p2(); virtual long long Get(); };
-struct VC00690A30_00690A30 { V16(a) V16(b) virtual long long Get(); };
-struct VD00690A30_00690A30 { V16(a) virtual long long Get(); };
+struct VB00690A30_00690A30 {
+    virtual void aaa(); virtual void aab(); virtual void aac(); virtual void aad();
+    virtual void aba(); virtual void abb(); virtual void abc(); virtual void abd();
+    virtual void aca(); virtual void acb(); virtual void acc(); virtual void acd();
+    virtual void ada(); virtual void adb(); virtual void adc(); virtual void add();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void p0(); virtual void p1(); virtual void p2(); virtual long long Get(); };
+struct VC00690A30_00690A30 {
+    virtual void aaa(); virtual void aab(); virtual void aac(); virtual void aad();
+    virtual void aba(); virtual void abb(); virtual void abc(); virtual void abd();
+    virtual void aca(); virtual void acb(); virtual void acc(); virtual void acd();
+    virtual void ada(); virtual void adb(); virtual void adc(); virtual void add();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual long long Get(); };
+struct VD00690A30_00690A30 {
+    virtual void aaa(); virtual void aab(); virtual void aac(); virtual void aad();
+    virtual void aba(); virtual void abb(); virtual void abc(); virtual void abd();
+    virtual void aca(); virtual void acb(); virtual void acc(); virtual void acd();
+    virtual void ada(); virtual void adb(); virtual void adc(); virtual void add();
+    virtual long long Get(); };
 struct N00690A30_00690A30 { int c; N00690A30_00690A30 *parent; N00690A30_00690A30 *left; N00690A30_00690A30 *right; int key; VD00690A30_00690A30 *val; };
 extern VC00690A30_00690A30 *DAT_00b43d8c;
 struct W00690A30_00690A30 {
-    V16(a) virtual void p0(); virtual void p1(); virtual long long Get(int i);
-    char pad_0xad1[0x20]; VB00690A30_00690A30 *b; char pad_0xad2[0x2c]; N00690A30_00690A30 *hdr;
+    virtual void aaa(); virtual void aab(); virtual void aac(); virtual void aad();
+    virtual void aba(); virtual void abb(); virtual void abc(); virtual void abd();
+    virtual void aca(); virtual void acb(); virtual void acc(); virtual void acd();
+    virtual void ada(); virtual void adb(); virtual void adc(); virtual void add();
+    virtual void p0(); virtual void p1(); virtual long long Get(int i);
+    char unknown_0x04[0x20]; VB00690A30_00690A30 *b; char unknown_0x28[0x2c]; N00690A30_00690A30 *hdr;
     long long Total();
 };
 #pragma code_seg(".text$00690A30")

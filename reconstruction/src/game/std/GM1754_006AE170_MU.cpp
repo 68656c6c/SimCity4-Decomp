@@ -39,13 +39,15 @@ public:
 };
 template <class T, class U> inline bool operator==(const A6DC_006AE170<T> &, const A6DC_006AE170<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const A6DC_006AE170<T> &, const A6DC_006AE170<U> &) { return false; }
-#define V1_006AE170(a) virtual void a();
-#define V4(a) V1_006AE170(a##0) V1_006AE170(a##1) V1_006AE170(a##2) V1_006AE170(a##3)
-#define V16_006AE170(a) V4(a##0) V4(a##1) V4(a##2) V4(a##3)
 typedef std::list<G6DCO_6DC_006AE170 *, A6DC_006AE170<G6DCO_6DC_006AE170 *> > OL6DC_006AE170;
 struct C6AE_006AE170 {
-    V16_006AE170(a) V1_006AE170(b0) V1_006AE170(b1) virtual bool Accept(G6DCO_6DC_006AE170 *o);
-    char pad_0xad[0x84]; OL6DC_006AE170 items;
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual bool Accept(G6DCO_6DC_006AE170 *o);
+    char unknown_0x04[0x84]; OL6DC_006AE170 items;
     int Collect(OL6DC_006AE170 *out);
 };
 #pragma code_seg(".text$006AE170")

@@ -1,8 +1,5 @@
-//@@block 004859E0
 #include <string>
 #include "cS3DVector2.h"
-#define D1(a) virtual void a();
-#define D4_004859E0(a) D1(a##0) D1(a##1) D1(a##2) D1(a##3)
 extern char PTR_FUN_00a80810_004859E0[];
 struct Str_004859E0_004859E0 {
     void *vt;
@@ -13,17 +10,17 @@ struct Str_004859E0_004859E0 {
 };
 extern char DAT_00a8e224_004859E0[];
 int __cdecl FUN_0090f574_004859E0(Str_004859E0_004859E0 *s, const char *fmt, ...);
-struct L_004859E0_004859E0 { D4_004859E0(a) virtual void V4(Str_004859E0_004859E0 *); };
-struct P_004859E0_004859E0 { char pad_0xad[4]; float f4; char pad_0xad2[4]; float fc; char pad_0x10[0x24 - 0x10]; unsigned id; };
+struct L_004859E0_004859E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void V4(Str_004859E0_004859E0 *); };
+struct P_004859E0_004859E0 { char unknown_0x00[4]; float f4; char unknown_0x08[4]; float fc; char pad_0x10[0x24 - 0x10]; unsigned id; };
 struct W_004859E0_004859E0 {
-    char pad_0xad[0x13c];
+    char unknown_0x00[0x13c];
     L_004859E0_004859E0 *l;
     char pad_0x140[0x1ac - 0x140];
     float sc;
     P_004859E0_004859E0 *p;
-    char pad_0xad3[4];
+    char unknown_0x1b4[4];
     char flag;
-    char pad_0xad4[3];
+    char unknown_0x1b9[3];
     float o1bc, o1c0;
     bool GZAmCapturing_004859E0();
     void MoveObject_004859E0(P_004859E0_004859E0 *, float, float);

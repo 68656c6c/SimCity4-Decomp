@@ -34,4 +34,3 @@ bool cSC4TutorialUIWinProc_004C44E0::QueryInterface(unsigned int interfaceId, vo
 	return cRZUnknown::QueryInterface(interfaceId, object);
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

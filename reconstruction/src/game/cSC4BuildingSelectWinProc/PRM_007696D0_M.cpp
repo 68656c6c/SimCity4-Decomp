@@ -2,7 +2,7 @@ struct G153W_007696D0;
 bool __cdecl F009afebc_153(G153W_007696D0 *w, unsigned id);
 void __cdecl F009afd73_153(G153W_007696D0 *w, unsigned id, int v);
 struct G153_007696D0 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     G153W_007696D0 *f0c;
     void EnableStyleButtons();
 };
@@ -44,5 +44,3 @@ void G153_007696D0::EnableStyleButtons()
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4BuildingSelectWinProc/PRM_007696D0_M.cpp

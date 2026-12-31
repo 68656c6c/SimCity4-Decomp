@@ -1,24 +1,32 @@
-//@@block 005CBC10
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct cPosObj_005CBC10 { V4 V4 virtual void GetPos(cS3DVector3 *); virtual void SetPos(cS3DVector3 *); };
-struct cOccPart_005CBC10 { V1 V1 V1 virtual void Init(); V4 V1 virtual void SetPos(cS3DVector3 *); };
-struct cOwner_005CBC10 { V1 V1 V1 virtual cPosObj_005CBC10 *GetPos(); };
+struct cPosObj_005CBC10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3 *); virtual void SetPos(cS3DVector3 *); };
+struct cOccPart_005CBC10 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Init();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void SetPos(cS3DVector3 *); };
+struct cOwner_005CBC10 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual cPosObj_005CBC10 *GetPos(); };
 struct cSC4PropOccupantVisualEffect_005CBC10 {
-    V1 virtual void AddRef(); V1 virtual int GetOcc(); V1 V1 virtual void SetName(const char *); virtual void Start(int);
-    char pad_0xad[8]; cOccPart_005CBC10 occ; char pad_0x10[0x94 - 0x10];
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual int GetOcc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void SetName(const char *); virtual void Start(int);
+    char unknown_0x04[8]; cOccPart_005CBC10 occ; char pad_0x10[0x94 - 0x10];
     static void *operator new(unsigned sz);
     cSC4PropOccupantVisualEffect_005CBC10();
 };
-struct cOccMgr_005CBC10 { V16 V4 V4 V1 virtual void Add(int a, int b); };
+struct cOccMgr_005CBC10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60();
+    virtual void Add(int a, int b); };
 extern cOccMgr_005CBC10 *DAT_00b43d10_005CBC10;
 template <class T> __forceinline const T &maxref_005CBC10(const T &a, const T &b) { return a < b ? b : a; }
 struct cSC4ConstructionOccupant_005CBC10 {
-    char pad_0xad[0x68]; int x68; cOwner_005CBC10 *owner; char pad_0x70[0xc0 - 0x70]; float minx, miny, minz, maxx, maxy, maxz;
+    char unknown_0x00[0x68]; int x68; cOwner_005CBC10 *owner; char pad_0x70[0xc0 - 0x70]; float minx, miny, minz, maxx, maxy, maxz;
     char pad_0xd8[0x13c - 0xd8]; cSC4PropOccupantVisualEffect_005CBC10 *dust;
     void CreateDustClouds();
 };

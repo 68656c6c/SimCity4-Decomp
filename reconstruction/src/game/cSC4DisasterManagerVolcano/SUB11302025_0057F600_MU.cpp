@@ -31,4 +31,3 @@ Obj412f_0057F600 *M412f_0057F600::F(int x, int y)
     return 0;
 }
 #pragma code_seg()
-// submitted: wave4-c; model claude-opus-5-5

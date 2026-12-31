@@ -50,4 +50,3 @@ int __stdcall gimex_png_A0E940_00A0E940(GSTREAMHDR_00A0E940 *g, void *a, void *b
 	return ret;
 }
 #pragma code_seg()
-// submitted: n1-a; model opus

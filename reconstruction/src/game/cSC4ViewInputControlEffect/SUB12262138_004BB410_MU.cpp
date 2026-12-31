@@ -90,4 +90,3 @@ bool cSC4ViewInputControlEffect_004BB410::OnMouseDownL(int x, int y, uint32_t mo
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

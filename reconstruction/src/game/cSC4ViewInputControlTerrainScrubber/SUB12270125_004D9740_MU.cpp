@@ -106,4 +106,3 @@ void cSC4ViewInputControlTerrainScrubber_004D9740::ProcessDelayedActions(bool fl
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

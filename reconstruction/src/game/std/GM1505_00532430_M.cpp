@@ -1,4 +1,3 @@
-//@@block 00532430
 #include <deque>
 struct RD532 { char c[3]; };
 template class std::deque<RD532>;

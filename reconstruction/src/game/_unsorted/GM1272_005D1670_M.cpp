@@ -1,4 +1,3 @@
-//@@block 005D1670
 struct S_005D1670;
 struct O_005D1670 { virtual void a0(); virtual void a1(); virtual void a2(); virtual bool Fn(S_005D1670 *s); };
 struct P_005D1670 { virtual void p0(); int x; };

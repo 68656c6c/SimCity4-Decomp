@@ -48,4 +48,3 @@ void cSC4Vehicle_0055C480::RestrictPlayerDrivePosition(const cS3DVector3 &from, 
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

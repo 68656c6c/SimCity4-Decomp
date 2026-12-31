@@ -17,14 +17,21 @@ struct cSC4LotTextureCell_005CF380 {
 };
 struct cSC4CellRect_005CF380 { int minX, minZ, maxX, maxZ; };
 struct cISC4TextureImage_005CF380 {
-    V16 V16
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
     virtual bool Test(int flags);             // +0x80
 };
 struct cISC4LotTexture_005CF380 {
-    V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04();
     virtual void Release();                   // +0x8
     virtual cISC4TextureImage_005CF380 *GetImage();    // +0xc
-    V4
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void SetCells(cSC4LotTextureCell_005CF380 *cells, int count, int flags); // +0x20
 };
 struct cISC4LotTextureManager_005CF380 {
@@ -36,9 +43,13 @@ struct cISC4LotManager_005CF380 {
     virtual cISC4LotTextureManager_005CF380 *GetTextureManager(); // +0x90
 };
 struct cISC4Renderer_005CF380 {
-    V16 V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual void AddB(cISC4TextureImage_005CF380 *image, int flags); // +0x50
-    V1 V1 V1
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
     virtual void AddA(cISC4TextureImage_005CF380 *image, int flags); // +0x60
 };
 extern cISTETerrain *g_terrain_005CF380;
@@ -99,4 +110,3 @@ void cSC4ConstructionOccupant_005CF380::CreateLotTexture()
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

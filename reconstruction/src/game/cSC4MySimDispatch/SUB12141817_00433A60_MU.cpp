@@ -1,4 +1,3 @@
-//@@block 00433A60
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
@@ -85,4 +84,3 @@ Dispatch_00433A60::Dispatch_00433A60(cIGZUnknown* r)
 {
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

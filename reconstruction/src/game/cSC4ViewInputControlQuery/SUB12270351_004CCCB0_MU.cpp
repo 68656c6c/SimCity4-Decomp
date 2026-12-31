@@ -4,32 +4,33 @@
 // Opens the query dialog of a zone type, runs it as a modal dialog and reports whether it was confirmed.
 // Class, member and function names are inferred.
 
-#define SC4_SLOT_(line, n) virtual void vfn_##line##_##n();
-#define SC4_SLOT(line, n) SC4_SLOT_(line, n)
-#define SC4_SLOTS4_004CCCB0(n) SC4_SLOT(__LINE__, n##0) SC4_SLOT(__LINE__, n##1) SC4_SLOT(__LINE__, n##2) SC4_SLOT(__LINE__, n##3)
-#define SC4_SLOTS16_004CCCB0(n) SC4_SLOTS4_004CCCB0(n##0) SC4_SLOTS4_004CCCB0(n##1) SC4_SLOTS4_004CCCB0(n##2) SC4_SLOTS4_004CCCB0(n##3)
-
 class cAdvisorSystem_004CCCB0
 {
 public:
 	virtual void vfn_0x00_004CCCB0(); virtual void AddRef(); virtual void Release();
-	SC4_SLOTS4_004CCCB0(a) SC4_SLOTS4_004CCCB0(b)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void vfn_0x2c(int, uint32_t id, int, int, int);
 };
 class cIGZWin
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **out); virtual void AddRef(); virtual void Release();
-	SC4_SLOTS16_004CCCB0(a) SC4_SLOTS4_004CCCB0(b)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void vfn_0x5c();
-	SC4_SLOTS4_004CCCB0(c) SC4_SLOTS4_004CCCB0(d)
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void SetCallback(uint32_t id, void *callback, void *data);   // +0x80
 };
 class cWinProcHost_004CCCB0
 {
 public:
 	virtual void vfn_0x00_004CCCB0(); virtual void vfn_0x04_004CCCB0(); virtual void Release();
-	SC4_SLOTS4_004CCCB0(a)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void AddWinProc(void *winProc);                              // +0x1c
 };
 class cRefCounted_004CCCB0
@@ -58,7 +59,7 @@ class cIGZWin;
 class cModalWindowHost_004CCCB0
 {
 public:
-	SC4_SLOTS4_004CCCB0(a)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10_004CCCB0(); virtual void vfn_0x14_004CCCB0();
 	virtual void Pop(cIGZWin *dialog);                             // +0x18
 	virtual void vfn_0x1c_004CCCB0(); virtual void vfn_0x20_004CCCB0(); virtual void vfn_0x24_004CCCB0();
@@ -182,4 +183,3 @@ bool DoZoneBasedQueryDialog_004CCCB0(int type, int x, int z)
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

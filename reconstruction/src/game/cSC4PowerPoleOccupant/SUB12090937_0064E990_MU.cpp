@@ -1,11 +1,11 @@
-extern void *op_new_90cf54_0064E990(unsigned);
+void *RZSTLAlloc(unsigned size);
 struct LNode64_0064E990 { LNode64_0064E990 *next, *prev; int v; };
 struct List64_0064E990
 {
     LNode64_0064E990 *node;
     List64_0064E990()
     {
-        LNode64_0064E990 *n = (LNode64_0064E990 *)op_new_90cf54_0064E990(12);
+        LNode64_0064E990 *n = (LNode64_0064E990 *)RZSTLAlloc(12);
         n->next = n;
         n->prev = n;
         node = n;
@@ -34,4 +34,3 @@ void S0064E990_0064E990::F(int a)
     G_0064E990(a, &ctx);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

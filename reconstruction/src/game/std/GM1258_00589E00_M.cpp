@@ -1,4 +1,3 @@
-//@@block 00589E00
 #include <string>
 
 

@@ -27,4 +27,3 @@ void WideString_009E1660::RangeInitialize(const u16_009E1660 *first, const u16_0
 	*finish = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora

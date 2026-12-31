@@ -1,13 +1,18 @@
-//@@block 006D1E00
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct O1 { V1 virtual void AddRef(); virtual void Release(); V16 V16 V4 V4 virtual char Flag(); };
-struct It1 { V4 V1 virtual int Type(); V1 V1 V1 virtual O1* Get(); };
-struct Alloc1 { V1 V1 V1 virtual void* Alloc(int); virtual void Free(void*); };
-struct Svc1 { V4 V1 virtual char Get(unsigned, unsigned, void*); };
+struct It1 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int Type(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual O1* Get(); };
+struct Alloc1 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void* Alloc(int); virtual void Free(void*); };
+struct Svc1 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char Get(unsigned, unsigned, void*); };
 struct Node1 { Node1* next; Node1* prev; void* val; };
 struct List1 { Node1* head; void FUN_00411df0(); void FUN_00411d70(); Node1* FUN_00411b60(int, int); };
 struct AR1 { void* p; void FUN_00411870(); };
@@ -25,7 +30,12 @@ __forceinline Alloc1* GetAlloc1()
     }
     return DAT_00b207dc;
 }
-struct TS_006D1E00 { V16 virtual void GetAll(List1*); void GetConnectedCities(List1* out, char all); };
+struct TS_006D1E00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void GetAll(List1*); void GetConnectedCities(List1* out, char all); };
 #pragma code_seg(".text$006D1E00")
 void TS_006D1E00::GetConnectedCities(List1* out, char all)
 {

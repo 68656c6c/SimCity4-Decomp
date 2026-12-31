@@ -1,4 +1,3 @@
-//@@block 004BBAF0
 #include "cISC4Occupant.h"
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
@@ -22,13 +21,13 @@ public:
     virtual uint32_t AddRef();
     virtual uint32_t Release();
     virtual void vfn_0x0c_004BBAF0();
-    V4_004BBAF0(1) virtual void vfn_0x20_004BBAF0(); virtual void vfn_0x24_004BBAF0(); virtual void vfn_0x28_004BBAF0();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20_004BBAF0(); virtual void vfn_0x24_004BBAF0(); virtual void vfn_0x28_004BBAF0();
     virtual void SendAudioMessage(uint32_t message, uint32_t arg1, int arg2, int arg3, int arg4);
 };
 class cISC4EffectsManager_004BBAF0
 {
 public:
-    V4_004BBAF0(0) virtual void vfn_0x10_004BBAF0(); virtual void vfn_0x14_004BBAF0();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10_004BBAF0(); virtual void vfn_0x14_004BBAF0();
     virtual void AddDirt(float x, float z, int amount);
 };
 extern cISC4BudgetSimulator *gBudgetSim_004BBAF0;      // 0x00B43D64
@@ -41,7 +40,13 @@ bool IsWaterTerrain_004BBAF0(float x, float z);        // 0x004BBAA0
 class cSC4ViewInputControlFlora_004BBAF0
 {
 public:
-    V4_004BBAF0(0) V4_004BBAF0(1) V4_004BBAF0(2) V4_004BBAF0(3) V4_004BBAF0(4) V4_004BBAF0(5) V4_004BBAF0(6)
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
     virtual void PlayResultSound_004BBAF0(uint32_t sound);
     bool OnMouseDownL(int x, int y, uint32_t modifiers);
 private:
@@ -98,4 +103,3 @@ bool cSC4ViewInputControlFlora_004BBAF0::OnMouseDownL(int x, int y, uint32_t mod
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

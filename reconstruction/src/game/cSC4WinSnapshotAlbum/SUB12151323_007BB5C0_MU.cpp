@@ -7,7 +7,6 @@
 // at 0x408420) with a __copy byte loop, not memmove: char -> char is not
 // treated as OK-to-memcpy there. const char* ranges keep the memmove overload.
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
-//@@block 007BB5C0
 
 struct cRZDirectory_007BB5C0 {
     cRZDirectory_007BB5C0(const cRZString& path, bool a, bool b, bool c);
@@ -95,4 +94,3 @@ bool cSC4WinSnapshotAlbum_007BB5C0::DeleteAlbum(unsigned index)
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

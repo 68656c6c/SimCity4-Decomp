@@ -1,4 +1,3 @@
-//@@block 00776600
 #include <vector>
 #include <string>
 struct gm1308_S776 : public std::string { virtual ~gm1308_S776() {} unsigned refCount; };

@@ -1,4 +1,4 @@
-struct N_0078E750_0078E9E0 { char color; char pad_0xad[3]; N_0078E750_0078E9E0 *parent, *left, *right; unsigned long key; };
+struct N_0078E750_0078E9E0 { char color; char unknown_0x01[3]; N_0078E750_0078E9E0 *parent, *left, *right; unsigned long key; };
 struct T_0078E750_0078E9E0;
 struct I_0078E750_0078E9E0 {
     N_0078E750_0078E9E0 *node;
@@ -29,4 +29,3 @@ struct It { Set *s; I_0078E750_0078E9E0 it; It *f(const unsigned long &v); };
 #pragma code_seg(".text$0078E9E0")
 It *It::f(const unsigned long &v) { it.node = s->insert(it, v).node; ++it; return this; }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

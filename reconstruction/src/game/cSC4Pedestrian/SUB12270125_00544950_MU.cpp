@@ -9,7 +9,6 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct cCellRect_00544950
 {
 	int left, top, right, bottom;
@@ -18,18 +17,22 @@ struct cCellRect_00544950
 class cISC4Lot
 {
 public:
-	V4 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cISC4Lot *GetLot();                                  // +0x18
-	V4
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void GetPositionOrArea(void *out);                        // +0x2c
-	V1 V1
+	virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual void GetArea(cCellRect_00544950 *area);                            // +0x38
 };
 struct cSourceBuilding_00544950 { int field_0x00, field_0x04; cISC4Lot *building; };
 class cISC4TrafficNetwork
 {
 public:
-	V4 V4 V4 V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, unsigned char edge, int kind, int side);   // +0x3c
 	virtual int GetTileInfoByNetwork(cISC4NetworkOccupant *occupant);                         // +0x40
 };
@@ -139,4 +142,3 @@ done:
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

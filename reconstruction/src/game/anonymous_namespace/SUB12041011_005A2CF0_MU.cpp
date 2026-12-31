@@ -35,9 +35,9 @@ void *__cdecl GZNew_005A2CF0(unsigned n);
 inline void *cSC4BrushDescription_005A2CF0::operator new(unsigned n) { return GZNew_005A2CF0(n); }
 typedef std::map<std::string, int> BrushMap_005A2CF0;
 struct cSC4EffectsParser_005A2CF0 {
-    char pad_0xad0[0xd0];
+    char unknown_0x00[0xd0];
     BrushMap_005A2CF0 brushes;
-    char pad_0xadd4[0x430 - 0xd0 - sizeof(BrushMap_005A2CF0)];
+    char unknown_0xdc[0x430 - 0xd0 - sizeof(BrushMap_005A2CF0)];
     cRZString block;
     short AddAnonDescription(std::vector<cRZString> *args, cSC4BrushDescription_005A2CF0 *d, int x);
 };
@@ -51,7 +51,6 @@ template <class I, class O, class F_005A2CF0> __forceinline O Transform(I first,
         *result = op(*first);
     return result;
 }
-//@@block 005A2CF0
 #pragma code_seg(".text$005A2CF0")
 void cSC4BrushEffectCmd_005A2CF0::Parse(std::vector<cRZString> *args, cSC4EffectsParser_005A2CF0 *p)
 {
@@ -121,5 +120,3 @@ void cSC4BrushEffectCmd_005A2CF0::Parse(std::vector<cRZString> *args, cSC4Effect
     ThrowObject_005A2CF0(&err, &g_parseErrorTI_005A2CF0);
 }
 #pragma code_seg()
-// submitted: wave26-c; model claude-opus-5-5
-// fixes-bug: best draft calls the throw (0x9EF84F) before building the 'Not in effects block' error object

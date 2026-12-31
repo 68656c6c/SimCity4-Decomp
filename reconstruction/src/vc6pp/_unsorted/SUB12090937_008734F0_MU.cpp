@@ -7,4 +7,3 @@ void MssInitTab_008734F0()
 		g_tab_008734F0[i & 0xff] = i * 256.0f;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

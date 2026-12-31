@@ -1,10 +1,8 @@
-//@@block 00573340
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct g868h_W_00573340 {
   V4 V4 V4 V1 virtual void SetX_00573340(int b);
   V16 V16 V4 V1 V1 virtual void Go_00573340(unsigned __int64 a, float c, int d, int e, int f, int g);
@@ -60,4 +58,3 @@ bool g868h_W_00573340::DoStateTick(float dt)
     return BaseTick_00573340(dt);
 }
 #pragma code_seg()
-// submitted: noratheexplora

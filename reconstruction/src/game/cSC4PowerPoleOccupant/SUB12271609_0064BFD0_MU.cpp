@@ -1,4 +1,3 @@
-//@@block 0064BFD0
 // cSC4PowerPoleOccupant_0064BFD0::CreateFloor: the four corners of the floor under the pole, turned by 45 degrees for the diagonal models.
 #include <vector>
 #include <math.h>
@@ -79,5 +78,3 @@ void cSC4PowerPoleOccupant_0064BFD0::CreateFloor()
 	}
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 006436D0
 #include <string>
 void __cdecl RZSTLFree_006436D0(void *);
 #include <vector>

@@ -1,4 +1,3 @@
-//@@block 00666D00
 typedef unsigned int uint; typedef unsigned short ushort;
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 #pragma intrinsic(memcpy)
@@ -7,9 +6,7 @@ extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
-void* __cdecl ABI_005e55e0_00666D00(int);
 char __cdecl ABI_00672d60_00666D00(int, int, int, int);
 
 struct Variant_00666D00 {
@@ -30,8 +27,12 @@ struct Variant_00666D00 {
 };
 
 struct Win;
-struct IParent_00666D00 { V4 V4 V1 virtual char Notify(int, void*, int); };
-struct IEdit_00666D00 { V1 V1 virtual void Release(); virtual Win* GetWin(); V1 virtual void* Value(); V1 virtual void GetValue(Variant_00666D00*); };
+struct IParent_00666D00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual char Notify(int, void*, int); };
+struct IEdit_00666D00 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual Win* GetWin(); virtual void vfn_0x10(); virtual void* Value(); virtual void vfn_0x18(); virtual void GetValue(Variant_00666D00*); };
 
 struct Win {
     V4 V1 V1
@@ -67,21 +68,21 @@ struct cSCEditValueDlg_00666D00 : Win {
 
 #define DUP_BYTE_00666D00(ref) { \
     n = c + 1; \
-    p = (char*)ABI_005e55e0_00666D00(n); \
+    p = (char*)operator new(n); \
     memcpy(p, a.data, c); \
     p[c] = 0; \
     b.ref(p, n); \
     break; }
 #define DUP_WORD_00666D00(ref) { \
     n = c * 2; \
-    p = (char*)ABI_005e55e0_00666D00(n + 2); \
+    p = (char*)operator new(n + 2); \
     memcpy(p, a.data, n); \
     ((short*)p)[c] = 0; \
     b.ref(p, c + 1); \
     break; }
 #define DUP_LONG_00666D00(ref) { \
     n = c * 4; \
-    p = (char*)ABI_005e55e0_00666D00(n + 4); \
+    p = (char*)operator new(n + 4); \
     memcpy(p, a.data, n); \
     ((int*)p)[c] = 0; \
     b.ref(p, c + 1); \
@@ -167,4 +168,3 @@ char cSCEditValueDlg_00666D00::doButtonPress(uint id)
 }
 
 #pragma code_seg()
-// submitted: wave18-d; model claude-opus-5-5

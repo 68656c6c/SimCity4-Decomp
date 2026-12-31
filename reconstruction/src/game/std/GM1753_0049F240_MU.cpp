@@ -1,17 +1,19 @@
-//@@block 0049F240
 #include <list>
 #include <algorithm>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Ob_0049F240 { V1 virtual void AddRef(); virtual void Release(); V1 virtual void f4(); V1 virtual int f6(); V4 V4 virtual void f15(unsigned, unsigned); V4 V4 V1 virtual char f25(unsigned char*); V4 V1 virtual void f31(int); virtual char f32(int); };
-struct Lk_0049F240 { V1 virtual void Lock(); virtual void Unlock(); };
+struct Ob_0049F240 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void f4(); virtual void vfn_0x14(); virtual int f6();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void f15(unsigned, unsigned);
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60();
+    virtual char f25(unsigned char*);
+    virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual void vfn_0x78();
+    virtual void f31(int); virtual char f32(int); };
+struct Lk_0049F240 { virtual void vfn_0x00(); virtual void Lock(); virtual void Unlock(); };
 struct Cell_0049F240 : std::list<unsigned> { void Destroy(); };
 struct Row_0049F240 { Cell_0049F240** b; Cell_0049F240** e; Cell_0049F240** c; };
-void FUN_005e5620_0049F240(void*);
 struct Pred_0049F240 { unsigned o; Pred_0049F240(unsigned x) : o(x) {} bool operator()(unsigned v) const { return o == (v & ~1u); } };
 struct C49_0049F240 { char pad_0x0[0x38]; Row_0049F240* f_0x38;  char Remove(Ob_0049F240* o, char flag, unsigned a); };
 #pragma code_seg(".text$0049F240")
@@ -44,7 +46,7 @@ char C49_0049F240::Remove(Ob_0049F240* o, char flag, unsigned a)
                                     if (c->empty())
                                     {
                                         c->Destroy();
-                                        FUN_005e5620_0049F240(c);
+                                        operator delete(c);
                                         f_0x38[x].b[y] = 0;
                                     }
                                 }

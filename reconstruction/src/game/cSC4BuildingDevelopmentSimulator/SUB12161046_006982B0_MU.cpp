@@ -1,10 +1,3 @@
-//@@block 006982B0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Key3_006982B0 { unsigned t, g, i; };
 struct HNode_006982B0 { HNode_006982B0 *next; unsigned key; Key3_006982B0 val; };
 struct HVec_006982B0 { HNode_006982B0 **b; HNode_006982B0 **e; };
@@ -21,11 +14,16 @@ __forceinline HIt_006982B0_006982B0 Find_006982B0_006982B0(unsigned key)
     return HIt_006982B0_006982B0(n, &DAT_00b485bc_006982B0);
 }
 struct cIPH_006982B0;
-struct cIX_006982B0 { V1 V1 virtual void Release(); virtual void SetFrom(void *res); };
-struct cIRes_006982B0 { V1 V1 virtual void Release(); };
-struct cIOcc2_006982B0 { virtual bool QueryInterface(unsigned iid, void **out); V4 V1 virtual cIPH_006982B0 *GetPH(); };
-struct cIBld_006982B0 { V1 V1 V1 virtual cIOcc2_006982B0 *GetOcc(); virtual unsigned GetKey(); V1 V1 virtual void SetVal(unsigned v); };
-struct cIRM_006982B0 { V1 V1 V1 virtual bool GetResource(const Key3_006982B0 *k, unsigned iid, void **out, int a, int b); };
+struct cIX_006982B0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void SetFrom(void *res); };
+struct cIRes_006982B0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
+struct cIOcc2_006982B0 { virtual bool QueryInterface(unsigned iid, void **out);
+    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14();
+    virtual cIPH_006982B0 *GetPH(); };
+struct cIBld_006982B0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual cIOcc2_006982B0 *GetOcc(); virtual unsigned GetKey();
+    virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void SetVal(unsigned v); };
+struct cIRM_006982B0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool GetResource(const Key3_006982B0 *k, unsigned iid, void **out, int a, int b); };
 char __cdecl FUN_005fd4f0_006982B0(cIPH_006982B0 *ph, unsigned id, unsigned *out);
 struct cSC4BuildingDevelopmentSimulator_006982B0 {
     char pad[0x24];
@@ -57,14 +55,3 @@ bool cSC4BuildingDevelopmentSimulator_006982B0::LoadFoundationProperties(cIBld_0
     return ok;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -121,6 +121,3 @@ void cGZWinIMEComposition_0099412D::SetWindowPosition()
 		SetH(GetH() + 2);
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora; model Claude Opus 5.6

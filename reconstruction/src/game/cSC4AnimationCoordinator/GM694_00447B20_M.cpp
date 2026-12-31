@@ -1,5 +1,4 @@
 #include "gzcom.h"
-//@@block 00447B20
 typedef unsigned int uint;
 typedef unsigned char uchar;
 #define VP_(a,b) a##b
@@ -17,13 +16,16 @@ extern cIGZUnknown* DAT_00b43d0c;
 extern cIGZUnknown* DAT_00b43da0;
 extern cIGZUnknown* DAT_00b43d64;
 extern cIGZUnknown* DAT_00b43d08;
-struct Disp { V4 V1 virtual void Sub(void*, uint); };
+struct Disp {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Sub(void*, uint); };
 extern Disp* DAT_00b43ccc;
-struct App { char pad_0xad[0xc]; int f0c; };
+struct App { char unknown_0x00[0xc]; int f0c; };
 extern App* DAT_00b43dd8;
 struct Sim { V64 V16 V4 V4 V4 V1 virtual int Get(); virtual void Done(); };
 extern Sim* DAT_00b43cec;
-struct Diff { char pad_0xad[0xf16]; uchar level; };
+struct Diff { char unknown_0x00[0xf16]; uchar level; };
 extern Diff* DAT_00b43cd8;
 struct HT { char a; void** b; void** e; void** c; int n; void Resize(int); void Clear(); };
 struct RowTmp { void* b; void* e; void* c; };
@@ -31,7 +33,7 @@ struct Row { void* b; void* e; void* c; void Assign(int, HT*); };
 struct RowVec { Row* b; Row* e; Row* c; void Resize(int, RowTmp*); };
 struct Rc { int a, b, c, d; };
 void FUN_00446ce0(void*, void*, char*);
-void FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 __forceinline void AutoSet(cIGZUnknown*& dst, cIGZUnknown* src)
 {
     cIGZUnknown* old = dst;
@@ -101,7 +103,7 @@ char cSC4AnimationCoordinator::Init()
             ht.Resize(100);
             rows[i].Assign(cnt, &ht);
             ht.Clear();
-            if (ht.b) FUN_0090cf63(ht.b);
+            if (ht.b) RZSTLFree(ht.b);
         }
         Load((char*)a + 0x3ec, f30);
         if (f50)

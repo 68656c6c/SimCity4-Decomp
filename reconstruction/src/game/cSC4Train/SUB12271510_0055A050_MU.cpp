@@ -275,4 +275,3 @@ void cSC4Train_0055A050::MoveCars(float elapsed)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

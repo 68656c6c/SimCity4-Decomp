@@ -461,4 +461,3 @@ void cSC4UndergroundNetworkTool::StartPlacing()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

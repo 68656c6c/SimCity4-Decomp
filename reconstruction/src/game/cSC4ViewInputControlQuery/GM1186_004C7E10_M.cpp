@@ -1,15 +1,17 @@
-//@@block 004C7E10
-#define V1(n) virtual void n();
-#define V4(p) V1(p##0) V1(p##1) V1(p##2) V1(p##3)
-#define V16(p) V4(p##a) V4(p##b) V4(p##c) V4(p##d)
 struct Mgr {
-  V16(a) V4(b) V4(c) V1(d) V1(e) V1(f)
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+  virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+  virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+  virtual void d(); virtual void e(); virtual void vfn_0x68();
   virtual char f27(int, void *);
 };
 extern Mgr *DAT_00b43da4;
 extern void *PTR_FUN_00a80810;
-extern void *FUN_0090cf54(int);
-extern void FUN_0090cf63(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern char FUN_004c3ca0(int, int, int);
 struct O {
   void *vt;
@@ -28,7 +30,7 @@ char FUN_004c7e10(int p1, int p2, char p3, int p4)
         o.b = 0;
         o.e = 0;
         o.c = 0;
-        unsigned char *nb = (unsigned char *)FUN_0090cf54(8);
+        unsigned char *nb = (unsigned char *)RZSTLAlloc(8);
         o.b = nb;
         o.e = nb;
         o.c = nb + 8;
@@ -38,27 +40,26 @@ char FUN_004c7e10(int p1, int p2, char p3, int p4)
         o.f28 = 0;
         o.f2c = 0;
         o.f34 = 0;
-        unsigned char *q = (unsigned char *)FUN_0090cf54(8);
+        unsigned char *q = (unsigned char *)RZSTLAlloc(8);
         *q = 0;
-        void * a_10 = &o;
-        if (DAT_00b43da4->f27(p4, a_10))
+        if (DAT_00b43da4->f27(p4, &o))
         {
             char r = FUN_004c3ca0(p1, p2, o.f28);
-            FUN_0090cf63(q);
+            RZSTLFree(q);
             unsigned char *t = o.b;
             o.vt = &PTR_FUN_00a80810;
             if (t)
             {
-                FUN_0090cf63(t);
+                RZSTLFree(t);
             }
             return r;
         }
-        FUN_0090cf63(q);
+        RZSTLFree(q);
         unsigned char *t = o.b;
         o.vt = &PTR_FUN_00a80810;
         if (t != 0)
         {
-            FUN_0090cf63(t);
+            RZSTLFree(t);
         }
         return 0;
     }

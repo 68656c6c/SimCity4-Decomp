@@ -1,19 +1,17 @@
-//@@block 006B8C70
-typedef unsigned char undefined;
 void  ReadTuningParams_006B8C70();
 int FUN_005fd390(...);
 int FUN_005fd480(...);
 int FUN_005fd4b0(...);
 int FUN_005fd4f0(...);
-extern undefined DAT_00b0d2a4;
-extern undefined DAT_00b0d2a8;
-extern undefined DAT_00b0d2ac;
-extern undefined DAT_00b0d2b0;
-extern undefined DAT_00b0d2b4;
-extern undefined DAT_00b0d2b8;
-extern undefined DAT_00b0d2bc;
-extern undefined DAT_00b43ca8;
-extern undefined DAT_00b490a8;
+extern unsigned char DAT_00b0d2a4;
+extern unsigned char DAT_00b0d2a8;
+extern unsigned char DAT_00b0d2ac;
+extern unsigned char DAT_00b0d2b0;
+extern unsigned char DAT_00b0d2b4;
+extern unsigned char DAT_00b0d2b8;
+extern unsigned char DAT_00b0d2bc;
+extern unsigned char DAT_00b43ca8;
+extern unsigned char DAT_00b490a8;
 
 
 

@@ -1,4 +1,3 @@
-//@@block 005096B0
 template <class T> class cRZAutoRefCount
 {
 public:
@@ -130,4 +129,3 @@ void Walker_005096B0::UpdateAttraction()
     }
 }
 #pragma code_seg()
-// submitted: wave15-c; model claude-opus-5-5

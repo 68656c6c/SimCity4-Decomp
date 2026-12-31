@@ -69,14 +69,16 @@ struct cTrafficCellInfo_004D5E30
 class cISCPropertyHolder_004D5E30
 {
 public:
-	V8 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20();
 	virtual cIGZUnknown *GetProperty(uint32_t id) = 0;   // +0x24
 };
 
 class cISC4Occupant_004D5E30 : public cIGZUnknown
 {
 public:
-	V2 V1
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cISCPropertyHolder_004D5E30 *AsPropertyHolder() = 0;   // +0x18
 	virtual uint32_t GetType() = 0;                       // +0x1c
 	virtual void GetPosition(float *position) = 0;        // +0x20
@@ -97,28 +99,38 @@ public:
 class cIOccupantNamed_004D5E30 : public cIGZUnknown
 {
 public:
-	V16
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void GetName(cRZString *name) = 0;   // +0x4c
 };
 
 class cISC4LotManager_004D5E30
 {
 public:
-	V8 V4 V2
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual cISC4Lot_004D5E30 *GetOccupantLot(cISC4Occupant_004D5E30 *occupant) = 0;   // +0x38
 };
 
 class cISC4SeaportDeveloper_004D5E30
 {
 public:
-	V8 V4
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual bool vfn_0x30(cISC4Lot_004D5E30 *lot, uint32_t *first, uint32_t *second) = 0;   // +0x30
 };
 
 class cISC4AirportDeveloper_004D5E30
 {
 public:
-	V8 V4
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual bool vfn_0x30(cISC4Lot_004D5E30 *lot, uint32_t *first, uint32_t *second) = 0;   // +0x30
 };
 
@@ -158,7 +170,12 @@ public:
 class cISC4PlumbingSimulator_004D5E30
 {
 public:
-	V16 V8
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void GetWaterInfo(cISC4Occupant_004D5E30 *occupant, int a, int b, float *fill, bool *flag, int c) = 0;   // +0x60
 };
 
@@ -184,14 +201,22 @@ public:
 class cISC4FireProtectionSimulator_004D5E30
 {
 public:
-	V8 V2
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual cSC4Ratio_004D5E30 GetStationEfficiency(cISC4Occupant_004D5E30 *occupant) = 0;   // +0x28
 };
 
 class cISC4ResidentialSimulator_004D5E30
 {
 public:
-	V16 V8 V2
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64();
 	virtual bool GetSchoolQueryData(cISC4Occupant_004D5E30 *occupant, cSC4ResidentialInfo_004D5E30 *info) = 0;   // +0x68
 	virtual bool GetHospitalQueryData(cISC4Occupant_004D5E30 *occupant, cSC4ResidentialInfo_004D5E30 *info) = 0;   // +0x6c
 };
@@ -244,10 +269,12 @@ public:
 class cQueryTip   // TODO(layout): slot names
 {
 public:
-	V2 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cIGZWin *GetWindow();                  // +0xc
 	virtual void SetIcon(cISC4Buffer *icon, int x, int y);   // +0x10
-	V8 V1
+	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+	virtual void vfn_0x34();
 	virtual void SetMeter(cISC4Buffer *image, int segments, float fill);   // +0x38
 };
 struct cISC4CoverageHelper { void Finish(); };         // 0x7D20E0
@@ -265,13 +292,26 @@ class cSC4PathView { public: void ClearPaths(); };   // 0x7DDC30
 class cIGZDate
 {
 public:
-	V16 V8 V2
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64();
 	virtual uint32_t DayNumber();               // +0x68
 };
 class cIGZMessageServer
 {
 public:
-	V32
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void Remove(uint32_t type, void *target, void *source);   // +0x80, TODO(layout): name
 };
 cIGZWinMgr *RZGetWinMgr();                             // 0x913C46
@@ -284,7 +324,11 @@ extern void *gSecondSource;                        // 0xB21844
 class cSC4ViewInputControl
 {
 public:
-	V16 V4
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void OnMouseMove(int x, int y, uint32_t modifiers);   // +0x50
 	char pad_0x04[0x18];
 	cISC4View3DWin *view;                          // +0x1c
@@ -293,7 +337,7 @@ public:
 class cIGZMessageTarget
 {
 public:
-	V2 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual bool DoMessage(cIGZMessage2 *message);   // +0xc
 };
 class cSC4ViewInputControlQuery_004D5E30 : public cSC4ViewInputControl, public cIGZMessageTarget
@@ -825,6 +869,3 @@ bool cSC4ViewInputControlQuery_004D5E30::DoMessage(cIGZMessage2 *message)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4ViewInputControlQuery/SUB12142016_004D5E30_MU.cpp
-// merge-vas: 004D7160

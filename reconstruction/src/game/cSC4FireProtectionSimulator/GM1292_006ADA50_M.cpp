@@ -1,4 +1,3 @@
-//@@block 006ADA50
 struct G310_I0 { virtual void i0(); int x; };
 struct G310_P0 { virtual void p0(); };
 struct G310_P1 { virtual void p1(); };

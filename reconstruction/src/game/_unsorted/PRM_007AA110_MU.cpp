@@ -1,4 +1,3 @@
-//@@block 007AA110
 typedef unsigned char uchar; typedef unsigned int uint;
 #pragma code_seg(".text$007AA110")
 void FUN_007aa110_007AA110(uint* dst, uint* src, int n, int w, int* flt, int pos)

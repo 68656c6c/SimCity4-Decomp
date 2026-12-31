@@ -1,4 +1,3 @@
-//@@block 007B23A0
 struct G108C_007B23A0_007B23A0 {
     virtual void v0_007B23A0(); virtual void AddRef();
     bool QueryInterface(unsigned id, void **ppv);

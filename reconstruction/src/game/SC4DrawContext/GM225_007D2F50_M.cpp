@@ -24,7 +24,7 @@ struct G225I_007D2F50 {
     virtual void SetAlpha(int a, float b);
 };
 struct G225_007D2F50 {
-    char pad_0xad0[0x30];
+    char unknown_0x00[0x30];
     G225I_007D2F50* p30;
     char pad_0x34[0x80-0x34];
     unsigned b0:10; unsigned fnv:3; unsigned b13:8; unsigned av:4; unsigned b25:7;

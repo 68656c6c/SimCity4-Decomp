@@ -28,4 +28,3 @@ void G203O_0076A430::EndDialog(bool accepted)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

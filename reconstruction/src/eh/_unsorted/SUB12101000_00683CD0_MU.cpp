@@ -1,7 +1,12 @@
 // flags: eh
-#define D1_00683CD0(x) virtual void x();
-#define D4_00683CD0(x) D1_00683CD0(x##a) D1_00683CD0(x##b) D1_00683CD0(x##c) D1_00683CD0(x##d)
-struct SS_00683CD0_00683CD0 { D4_00683CD0(a) D4_00683CD0(b) D1_00683CD0(c) virtual void Rd(void *); D4_00683CD0(d) D4_00683CD0(e) virtual bool Fail(); };
+struct SS_00683CD0_00683CD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void c();
+    virtual void Rd(void *);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual bool Fail(); };
 struct E3_00683CD0_00683CD0 { int a, b, c; };
 struct VEC_00683CD0_00683CD0 { E3_00683CD0_00683CD0 *begin; void Resize_00683c40(unsigned n, E3_00683CD0_00683CD0 *z); };
 struct C_00683CD0_00683CD0 {
@@ -28,5 +33,3 @@ bool C_00683CD0_00683CD0::F(SS_00683CD0_00683CD0 *s)
     return !s->Fail();
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: recorded draft casts the count argument to the stream and never reads the count (missing first Rd call), dead code after return

@@ -82,5 +82,3 @@ bool cSC4PoliceSimulator_006E1830::UpdateStrike(cISC4Occupant *station)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 005D8030
 #include <string>
 #include <vector>
 struct __declspec(novtable) gm1256_IS_5D8030 { virtual void f0() = 0; };

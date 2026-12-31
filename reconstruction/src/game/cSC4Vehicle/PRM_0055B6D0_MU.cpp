@@ -1,4 +1,3 @@
-//@@block 0055B6D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,8 +6,8 @@
 #define V64 V16 V16 V16 V16
 struct Sub55_0055B6D0 { float *FUN_0046b4a0(); };
 struct Prm55_0055B6D0 { int pad[2]; float f8; };
-struct Obj55_0055B6D0 { char pad[0xc]; Sub55_0055B6D0 *s; char pad_0xad2[0x54]; Prm55_0055B6D0 *p; };
-struct Msg55_0055B6D0 { int pad[1]; int type; char pad_0xad2[0x28]; int f30; float f34; };
+struct Obj55_0055B6D0 { char pad[0xc]; Sub55_0055B6D0 *s; char unknown_0x10[0x54]; Prm55_0055B6D0 *p; };
+struct Msg55_0055B6D0 { int pad[1]; int type; char unknown_0x08[0x28]; int f30; float f34; };
 struct Veh55_0055B6D0 { V64 V1 V1 V1 virtual Obj55_0055B6D0 *Get(); bool H(Msg55_0055B6D0 *); bool HandleEnterState(Msg55_0055B6D0 *); };
 #pragma code_seg(".text$0055B6D0")
 bool Veh55_0055B6D0::HandleEnterState(Msg55_0055B6D0 *m)

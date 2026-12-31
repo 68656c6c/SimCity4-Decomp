@@ -1,4 +1,3 @@
-//@@block 0049DFB0
 struct Lk49_0049DFB0 { virtual void v0_0049DFB0(); virtual void Lock(); virtual void Unlock(); };
 #define V8_0049DFB0(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7();
 struct C49_0049DFB0 {

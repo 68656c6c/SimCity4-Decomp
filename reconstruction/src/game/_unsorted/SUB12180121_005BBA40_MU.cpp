@@ -43,4 +43,3 @@ void Grid5b_005BBA40::FUN_005bba40(cSC4Occupant_005BBA40* p)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

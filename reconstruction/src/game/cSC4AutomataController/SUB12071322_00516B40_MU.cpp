@@ -5,10 +5,16 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct Svc6b40_00516B40 { V1 V1 virtual void Release(); V16 V16 V4 V4 V1 V1 V1 virtual bool Has(int); };
-struct Fw6b40_00516B40 { virtual bool QI(unsigned, void**); V1 virtual void Release(); };
+struct Fw6b40_00516B40 { virtual bool QI(unsigned, void**); virtual void vfn_0x04(); virtual void Release(); };
 extern Fw6b40_00516B40* DAT_00b43dc8_00516B40;
-struct X6b40_00516B40 { char pad_0xad[0x44]; std::list<int> l44; std::list<int> l48; };
-struct C6b40_00516B40 { V16 V1 V1 virtual void f18_00516B40(bool); int p4[3]; X6b40_00516B40* m10; void CheckEffectTriggers(); };
+struct X6b40_00516B40 { char unknown_0x00[0x44]; std::list<int> l44; std::list<int> l48; };
+struct C6b40_00516B40 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void f18_00516B40(bool); int p4[3]; X6b40_00516B40* m10; void CheckEffectTriggers(); };
 #pragma code_seg(".text$00516B40")
 void C6b40_00516B40::CheckEffectTriggers()
 {
@@ -49,4 +55,3 @@ void C6b40_00516B40::CheckEffectTriggers()
     }
 }
 #pragma code_seg()
-// submitted: x6-a; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 005655D0
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
 #include "cISC4Automaton.h"
@@ -25,7 +24,8 @@ public:
 class cISC4ViewControls_005655D0
 {
 public:
-	S4 S1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual void SetMode(int mode);                           // +0x14
 };
 class cSoundManager_005655D0
@@ -174,4 +174,3 @@ bool cSC4ViewInputControlPlayerDrive_005655D0::OnMouseDownL(int x, int y, unsign
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

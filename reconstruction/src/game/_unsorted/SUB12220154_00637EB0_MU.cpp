@@ -127,5 +127,3 @@ void cSC4NetworkTool_00637EB0::ConstrainLine(const cRZPoint &from, cRZPoint &to,
         *shortLength = 0;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

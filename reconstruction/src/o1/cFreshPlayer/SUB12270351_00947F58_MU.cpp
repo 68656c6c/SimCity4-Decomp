@@ -466,4 +466,3 @@ void cClass3C1CF59E_00947F58::OnTick(uint32_t)
 }
 
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

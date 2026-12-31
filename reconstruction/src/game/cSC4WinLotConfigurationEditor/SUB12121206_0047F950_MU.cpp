@@ -35,4 +35,3 @@ void __stdcall GetMappedString_0047F950(unsigned key, cRZString* out)
         RZSTLFree_0047F950(p);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

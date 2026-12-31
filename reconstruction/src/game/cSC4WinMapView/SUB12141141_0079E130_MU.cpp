@@ -1,13 +1,13 @@
-//@@block 0079E130
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 extern "C" double __cdecl sqrt(double);
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(sqrt, fabs)
 struct Rc79_0079E130 { int x0, z0, x1, z1; };
-struct Ob79_0079E130 { V4 V1 V1 virtual char Lock(int); virtual void Unlock(int); V4 virtual Rc79_0079E130 *Rect(); };
+struct Ob79_0079E130 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual char Lock(int); virtual void Unlock(int);
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual Rc79_0079E130 *Rect(); };
 void __cdecl FUN_0079dc00_0079E130(Ob79_0079E130 *, int, int, int, int);
 __forceinline int Flr79_0079E130(float f)
 {
@@ -61,4 +61,3 @@ void __cdecl FUN_0079e130_0079E130(Ob79_0079E130 *o, float cx, float cz, float r
     o->Unlock(0x8040);
 }
 #pragma code_seg()
-// submitted: noratheexplora

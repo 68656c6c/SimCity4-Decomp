@@ -83,7 +83,7 @@ public:
 	bool FindEntry(cURL *u, sEntry94 **pp, sEntry94 *p);   // 0x008F6E9A
 
 	bool inited;
-	char pad_0xad5[3];
+	char unknown_0x05[3];
 	uint32_t refCount;        // +8
 	bool flagC;
 	char pad_0xd[0x10 - 0x0d];

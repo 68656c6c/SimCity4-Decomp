@@ -87,7 +87,6 @@ void cAttractor_004F8920::Update(Vec3_004F8920 *dir, Vec3_004F8920 *from)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-fable-5-2
 struct cISC4View_004F8F00
 {
 	virtual void vfn_0x00_004F8F00(); virtual void AddRef(); virtual void Release();
@@ -120,7 +119,3 @@ void cAttractor_004F8920::UpdateFromView()
 	Update(&direction, &target);
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/SUB12181310_004F8920_MU.cpp
-// merge-vas: 004F8F00

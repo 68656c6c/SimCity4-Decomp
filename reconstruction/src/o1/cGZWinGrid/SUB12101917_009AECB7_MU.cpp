@@ -124,4 +124,3 @@ bool Grid_009AECB7::SetCellWindow(int row, int col, void *obj, bool fa, bool fb,
 	return false;
 }
 #pragma code_seg()
-// submitted: f1-d; model claude-fable-5-2

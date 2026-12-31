@@ -1,7 +1,7 @@
 struct G105_R_005B2440 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct G105_O_005B2440 { void Clear_005b1c80(); };
 struct G105_P_005B2440 {
-	char pad_0xad[0x20];
+	char unknown_0x00[0x20];
 	G105_O_005B2440* o;
 	char pad_0x24[0x1e8 - 0x24];
 	G105_R_005B2440* r1;

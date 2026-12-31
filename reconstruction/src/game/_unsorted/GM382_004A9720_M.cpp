@@ -1,15 +1,25 @@
-#define D1(n) virtual void n();
-#define D4(n) D1(n##a) D1(n##b) D1(n##c) D1(n##d)
-#define D16(n) D4(n##a) D4(n##b) D4(n##c) D4(n##d)
-struct Sb_004A9720 { D1(a) D1(b) D1(c) virtual void *Alloc(int n); virtual void Free(void *p); };
-struct Sa_004A9720 { D4(a) D1(b) virtual int Create(unsigned c, unsigned i, void *out); };
+struct Sb_004A9720 { virtual void a(); virtual void b(); virtual void c(); virtual void *Alloc(int n); virtual void Free(void *p); };
+struct Sa_004A9720 {
+    virtual void aa(); virtual void ab(); virtual void ac(); virtual void ad();
+    virtual void b();
+    virtual int Create(unsigned c, unsigned i, void *out); };
 struct Hold_004A9720 { Sb_004A9720 *p; void Rel_00411870(); };
 struct S_004A9720;
-struct It_004A9720 { D4(a) D4(b) D1(c) D1(d) virtual void Do(S_004A9720 *s); };
+struct It_004A9720 {
+    virtual void aa(); virtual void ab(); virtual void ac(); virtual void ad();
+    virtual void ba(); virtual void bb(); virtual void bc(); virtual void bd();
+    virtual void c(); virtual void d();
+    virtual void Do(S_004A9720 *s); };
 struct Nd_004A9720 { Nd_004A9720 *next, *prev; It_004A9720 *val; };
 struct Ls_004A9720 { Nd_004A9720 *h; void Clr_00411d70(); };
 struct S_004A9720 {
-    D16(a) D4(b) D1(c) virtual void GetList(Ls_004A9720 *l);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void add();
+    virtual void ba(); virtual void bb(); virtual void bc(); virtual void bd();
+    virtual void c();
+    virtual void GetList(Ls_004A9720 *l);
     void F();
 };
 extern Sb_004A9720 *DAT_00b207dc;

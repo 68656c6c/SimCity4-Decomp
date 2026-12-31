@@ -14,7 +14,6 @@ VS(D111, 111, float *, ())
 struct N { int c; N *parent, *left, *right; void *pad; void *obj; };
 #define NEXT(n) { N *r_ = (n)->right; if (r_ == 0) { r_ = (n)->parent; if ((n) == r_->right) { do { (n) = r_; r_ = (n)->parent; } while ((n) == r_->right); } if ((n)->right != r_) (n) = r_; } else { N *l_ = r_->left; for (; l_ != 0; l_ = l_->left) r_ = l_; (n) = r_; } }
 struct H { char pad_0x0[0x30]; N * f_0x30;  float GetCumulativeFactor(unsigned a, unsigned idx); };
-//@@block 0080DEB0
 __forceinline N* Next_80d(N* x)
 {
     if (x->right) {

@@ -507,5 +507,3 @@ void cSC4PollutionSimulator_006E7FD0::DoDailySimulation()
 	CalcMaintenanceCosts(&mRecyclingCenters);
 }
 #pragma code_seg()
-
-// submitted: alfrothull; model claude-opus-5-6

@@ -6,7 +6,7 @@ struct Dev_0082F9C0 {
   virtual void Draw_0082F9C0(int prim, int *idx, unsigned n);
 };
 struct C : Dev_0082F9C0 {
-    char pad_0xad[0x9c];
+    char unknown_0x04[0x9c];
     std::vector<int> idx;
     void Add(Item_0082F9C0 *it);
     void Build(Item_0082F9C0 *items, int cnt);
@@ -22,4 +22,3 @@ void C::Build(Item_0082F9C0 *items, int cnt)
     Draw_0082F9C0(7, idx.begin(), idx.size() / 2);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

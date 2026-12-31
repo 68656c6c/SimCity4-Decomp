@@ -793,4 +793,3 @@ void cSC4GraphsViewWinProc_0076D3D0::ShowGraph(uint32_t graphID)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

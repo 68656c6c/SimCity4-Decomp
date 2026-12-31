@@ -16,4 +16,3 @@ int lib_A1D560_00A1D560(int w, int bpp, int fmt)
 	return r;
 }
 #pragma code_seg()
-// submitted: n1-a; model opus

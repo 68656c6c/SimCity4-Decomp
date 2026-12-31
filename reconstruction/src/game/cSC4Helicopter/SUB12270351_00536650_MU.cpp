@@ -56,4 +56,3 @@ void __stdcall CalcFlightForces_00536650(FlightBody_00536650 *body, float *force
 	forces[2] = -(side * (speed * (speed * 0.009f))) - forces[0] * 0.5f;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

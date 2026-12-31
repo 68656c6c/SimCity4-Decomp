@@ -1,4 +1,3 @@
-//@@block 00739FC0
 struct E739_00739FC0 { int next; int d[8]; };
 struct TT739_00739FC0 {};
 struct T739_00739FC0 {

@@ -10,7 +10,7 @@ struct G192S_00704B60 {
 };
 void __cdecl Wr192_005D9FD0(G192S_00704B60 *s, unsigned char v);
 struct G192T_00704B60 {
-    char pad_0xad0[0x74]; int f74;
+    char unknown_0x00[0x74]; int f74;
     char pad_0x78[0x110-0x78]; int *b; int *e;
     int f118; int f11c; int f120; unsigned char f124;
     bool Write(G192S_00704B60 *s);

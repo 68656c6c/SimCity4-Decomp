@@ -4,9 +4,9 @@ struct G73D_006CE160_006CE1E0 { virtual void vfn_0x0(); virtual void vfn_0x4(); 
  virtual unsigned Get(); };
 struct G73R_006CE160_006CE1E0 { void Set_009B2C1C(unsigned v); };
 struct G73N_006CE160_006CE1E0 {
-  char pad_0xad[0x60];
+  char unknown_0x00[0x60];
   G73R_006CE160_006CE1E0 e;
-  char pad_0xad2[0x10-sizeof(G73R_006CE160_006CE1E0)];
+  char unknown_0x61[0x10-sizeof(G73R_006CE160_006CE1E0)];
   G73R_006CE160_006CE1E0 s;
   void SetE(G73D_006CE160_006CE1E0 *d);
   void SetSuspensionDate(G73D_006CE160_006CE1E0 *d);

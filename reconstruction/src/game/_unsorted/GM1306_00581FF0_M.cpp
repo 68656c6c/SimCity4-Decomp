@@ -64,4 +64,3 @@ void cSC4DecalEffect_00581FF0::Stop(int)
 	}
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

@@ -37,4 +37,3 @@ void EscapeXml_600640_00600640(IStr_600640_00600640 *s)
     s->Copy(out);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

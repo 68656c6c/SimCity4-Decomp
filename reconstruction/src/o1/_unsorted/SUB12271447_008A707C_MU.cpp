@@ -189,4 +189,3 @@ void T2K_ApplyRes_008A707C(HintCtx_008A707C *hc, long xppem, long yppem)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

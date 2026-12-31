@@ -19,4 +19,3 @@ int cSC4TractDeveloper_0070C8D0::GetCurrentStyle()
 	return styles[currentIndex];
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

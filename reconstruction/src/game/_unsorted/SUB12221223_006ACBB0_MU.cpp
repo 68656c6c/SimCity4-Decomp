@@ -76,4 +76,3 @@ void cSC4FirePlaneDispatchSource_006ACBB0::DoOccupantInserted(Obj_006ACBB0* o)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model permuter

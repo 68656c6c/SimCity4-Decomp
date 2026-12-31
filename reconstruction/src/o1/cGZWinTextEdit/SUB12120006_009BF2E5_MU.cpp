@@ -20,4 +20,3 @@ void cGZWinTextEdit::SetLineLength(uint32_t length, uint32_t line)
 		lineStarts[0] = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

@@ -72,5 +72,3 @@ char *d14NodeAlloc::ChunkAlloc(unsigned _p_size, int &__nobjs)
 	}
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/od/_unsorted/OD1_ChunkAlloc.cpp

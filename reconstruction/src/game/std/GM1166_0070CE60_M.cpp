@@ -1,4 +1,3 @@
-//@@block 0070CE60
 #include <map>
 #include <set>
 struct G1166V_0070CE60 { char b[0x88]; bool operator<(const G1166V_0070CE60 &o) const; };

@@ -1,4 +1,3 @@
-//@@block 005BDB60
 struct SeqStr_005BDB60 { char *b; char *e; int c; };
 struct SeqE_005BDB60 { float lo; float hi; SeqStr_005BDB60 s; };
 struct SeqD_005BDB60 { int p0, p4, p8; SeqE_005BDB60 *b; SeqE_005BDB60 *e; int p14; unsigned char flags;

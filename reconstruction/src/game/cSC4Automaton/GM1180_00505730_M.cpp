@@ -1,4 +1,3 @@
-//@@block 00505730
 #pragma code_seg(".text$00505730")
 void __stdcall F505(char *p)
 {
@@ -8,8 +7,7 @@ void __stdcall F505(char *p)
     int n = 13;
     do
     {
-        float * c_19 = f;
-        float d = c_19[13] - *c_19;
+        float d = f[13] - *f;
         if (0.0f < d && d < 250.0f)
         {
             *o = 1;

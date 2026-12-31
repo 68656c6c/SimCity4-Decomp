@@ -1,4 +1,3 @@
-//@@block 006A7A40
 void __cdecl Free6A_006A7A40(void *);
 struct H6A_006A7A40 { int c; H6A_006A7A40 *par, *l, *r; };
 struct S6A_006A7A40 {

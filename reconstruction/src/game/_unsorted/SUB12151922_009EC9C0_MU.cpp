@@ -48,4 +48,3 @@ int __cdecl InsertGrouping_009EC9C0(WChar_009EC9C0 *first, WChar_009EC9C0 *last,
 	return (last - first) + sign + basePos;
 }
 #pragma code_seg()
-// submitted: noratheexplora

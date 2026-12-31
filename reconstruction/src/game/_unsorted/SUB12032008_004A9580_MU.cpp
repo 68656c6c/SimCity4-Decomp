@@ -1,4 +1,3 @@
-//@@block 004A9580
 #include <list>
 #include <vector>
 #include <stddef.h>
@@ -99,4 +98,3 @@ void S_004A9580_004A9580::F()
 	}
 }
 #pragma code_seg()
-// submitted: wave20-c; model claude-opus-5-5

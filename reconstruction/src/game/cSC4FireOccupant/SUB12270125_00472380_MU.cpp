@@ -91,7 +91,6 @@ struct tMeshGroup_00472380
 	const tPrimitiveData_00472380 *primitiveData;
 };
 
-#define SLOT_00472380(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
 class cIS3DMeshAndMaterial_00472380 : public cIGZUnknown                            // GZIID 0x26A68448
 {
 public:
@@ -101,7 +100,8 @@ public:
 class cISC4ModelPart_00472380 : public cIGZUnknown
 {
 public:
-	SLOT_00472380(0c) SLOT_00472380(10) SLOT_00472380(14) SLOT_00472380(18) SLOT_00472380(1c) SLOT_00472380(20)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual void GetTransform(cS3DTransform_00472380 *transform);        // +0x24
 };
 class cISC43DPlaceableObject : public cIGZUnknown
@@ -334,4 +334,3 @@ void cSC4FireOccupant_00472380::CreateFlames()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

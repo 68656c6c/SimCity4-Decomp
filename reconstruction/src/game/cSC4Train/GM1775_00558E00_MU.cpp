@@ -1,9 +1,6 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 #include "cS3DVector3.h"
 
 template <class T> struct W_prmw_00558E00 { T v; W_prmw_00558E00() {} W_prmw_00558E00(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00558E00 &operator=(T x) { v = x; return *this; } };
-// ---- end generated types ----
-//@@block 00558E00
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -18,7 +15,7 @@ struct Car_P_00558E00 {
     V16 V16 V4 virtual void Slot36_00558E00(int a, int b);
     V4 V4 V4 V1 V1 V1 virtual char TryState(int s, int a, float b, int c, int d, int e, int f);
     V4 V1 V1 virtual int GetState();
-    char pad_0xad[0x54]; W_prmw_00558E00<float> dirx, diry, dirz; char pad_0xad2[0x30]; W_prmw_00558E00<int> m94; char pad_0xad3[0x238]; Car_P_00558E00** cb; Car_P_00558E00** ce;
+    char unknown_0x04[0x54]; W_prmw_00558E00<float> dirx, diry, dirz; char unknown_0x64[0x30]; W_prmw_00558E00<int> m94; char unknown_0x98[0x238]; Car_P_00558E00** cb; Car_P_00558E00** ce;
     char HandleCollision(int a, int b);
 };
 #pragma code_seg(".text$00558E00")

@@ -3,7 +3,7 @@
 #include "cRZString.h"
 #pragma intrinsic(strlen)
 unsigned long __cdecl strtoul(const char *, char **, int);
-void __cdecl FUN_0090cf63_0051EEE0(void *);
+void RZSTLFree(void *block);
 struct Sub51_0051EEE0 { char *s, *f, *e; void Range_00407FA0(const char *a, const char *b, const char &t); };
 struct Str51_0051EEE0 { unsigned vptr; Sub51_0051EEE0 st; unsigned ref; char *Cs_009D7E63(); };
 struct P51_0051EEE0 {
@@ -13,7 +13,7 @@ struct P51_0051EEE0 {
   virtual void v16_0051EEE0(); virtual void v17_0051EEE0(); virtual void v18_0051EEE0(); virtual void v19_0051EEE0(); virtual void v20_0051EEE0();
   virtual unsigned G21(int); virtual void v22_0051EEE0(); virtual void v23_0051EEE0(); virtual const char *G24(int);
 };
-struct It51_0051EEE0 { int f0; cRZString s; int pad18; char done; char pad_0xad1d[3]; It51_0051EEE0(P51_0051EEE0 *o, const char *name); void First(); void Next(); };
+struct It51_0051EEE0 { int f0; cRZString s; int pad18; char done; char unknown_0x1d[3]; It51_0051EEE0(P51_0051EEE0 *o, const char *name); void First(); void Next(); };
 extern const char *gTrack51_0051EEE0;
 struct S51 {
   char pad_u1[0x18]; P51_0051EEE0 *f18; char pad_0x1c[0xa0 - 0x1c]; std::list<unsigned long> fa0;
@@ -47,7 +47,7 @@ bool S51::F()
                 v = strtoul(tmp.Cs_009D7E63(), 0, 16);
                 tmp.vptr = 0xa80810;
                 if (tmp.st.s)
-                    FUN_0090cf63_0051EEE0(tmp.st.s);
+                    RZSTLFree(tmp.st.s);
             }
             else
             {

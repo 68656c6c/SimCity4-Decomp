@@ -14,4 +14,3 @@ template void std::__insertion_sort<Rec_008054A0 *, std::less<Rec_008054A0> >(Re
 // @place 00805590 ??$__copy_backward@PAURec_008054A0@@PAU1@H@_STL@@YAPAURec_008054A0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 // @place 00806B40 ??$__introsort_loop@PAURec_008054A0@@U1@HU?$less@URec_008054A0@@@_STL@@@_STL@@YAXPAURec_008054A0@@00HU?$less@URec_008054A0@@@0@@Z
 // @place 00806940 ??$__insertion_sort@PAURec_008054A0@@U?$less@URec_008054A0@@@_STL@@@_STL@@YAXPAURec_008054A0@@0U?$less@URec_008054A0@@@0@@Z
-// submitted: noratheexplora

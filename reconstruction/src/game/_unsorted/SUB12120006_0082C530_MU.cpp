@@ -1,15 +1,16 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct Rc_82C_0082C530 { int l, t, r, b; };
 struct Vw_82C_0082C530 {
-    V16 V4 V4 V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
     virtual void Apply();
     virtual void SetXform_0082C530(int a, float x, float y, float sx, float sy);
     virtual void Begin_0082C530();
-    V4
+    virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
     virtual void SetClip_0082C530(Rc_82C_0082C530* r);
     void Map(int a, Rc_82C_0082C530* s, Rc_82C_0082C530* d);
 };
@@ -25,4 +26,3 @@ void Vw_82C_0082C530::Map(int a, Rc_82C_0082C530* s, Rc_82C_0082C530* d)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora

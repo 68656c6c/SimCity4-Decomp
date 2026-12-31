@@ -1,15 +1,16 @@
-//@@block 004C9310
 #ifndef VP_
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 struct A14Vec_004C9310 { unsigned* first; unsigned* last; unsigned* end; };
 struct A14Cost_004C9310 { int pad[4]; __int64 v; int pad2; float z; };
-struct A14Occ_004C9310 { V4 V1 V1 virtual void* AsPH(); };
+struct A14Occ_004C9310 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void* AsPH(); };
 struct A14Costs_004C9310 { V16 V16 V16 V1 V1 V1 virtual bool GetCost(void* ph, unsigned id, A14Cost_004C9310* out); };
 extern A14Costs_004C9310* A14_g_b43d64_004C9310;
 bool __cdecl A14_GetPropertyValue_004C9310(void* ph, unsigned id, A14Vec_004C9310* v);

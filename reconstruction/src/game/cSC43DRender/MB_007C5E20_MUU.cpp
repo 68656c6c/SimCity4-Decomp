@@ -1,4 +1,3 @@
-//@@block 007C5E20
 struct UV14_007C5E20_007C5E20 { float* b; float* e; float* c; };
 extern unsigned unsigned DAT_00b4e264_007C5E20_007C5E20;
 extern UV14_007C5E20_007C5E20 DAT_00b4e258_007C5E20_007C5E20;

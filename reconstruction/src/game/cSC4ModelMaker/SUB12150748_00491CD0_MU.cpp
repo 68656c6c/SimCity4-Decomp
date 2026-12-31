@@ -1,5 +1,4 @@
 #include <vector>
-//@@block 00491CD0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -12,7 +11,7 @@ struct G603Pt_00491CD0 { int x, y; };
 
 struct G603Base_00491CD0 {
     virtual bool QI(unsigned, void *);
-    V1
+    virtual void vfn_0x04();
     virtual void Release();
 };
 struct G603Grid_00491CD0 {
@@ -21,13 +20,14 @@ struct G603Grid_00491CD0 {
     virtual unsigned Get(int, int);
 };
 struct G603Occ_00491CD0 : G603Base_00491CD0 {
-    V4
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual unsigned GetType();
-    V1 V1 V1
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
     virtual void GetRect(G603Rc_00491CD0 *);
 };
 struct G603Bld_00491CD0 : G603Base_00491CD0 {
-    V4 V1
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
     virtual bool Has(unsigned);
 };
 struct G603Fl_00491CD0 : G603Base_00491CD0 {
@@ -35,19 +35,23 @@ struct G603Fl_00491CD0 : G603Base_00491CD0 {
     virtual void Flags(bool *, bool *, bool *);
 };
 struct G603Lot_00491CD0 : G603Base_00491CD0 {
-    V4 V1 V1
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
     virtual int Kind();
 };
 struct G603Zn_00491CD0 : G603Base_00491CD0 {
-    V4
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual bool Cell(int, int, bool *);
 };
 struct G603Thing_00491CD0 {
-    V4 V4 V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual unsigned Bits();
 };
 struct G603Lk_00491CD0 {
-    V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual G603Thing_00491CD0 *At(int, int, int);
 };
 struct G603Node_00491CD0 { G603Node_00491CD0 *next, *prev; G603Occ_00491CD0 *val; };
@@ -59,12 +63,13 @@ struct G603Mgr_00491CD0 {
     virtual void Find(G603List_00491CD0 *, G603Pt_00491CD0 *, G603Pt_00491CD0 *, int, int);
 };
 struct G603Alloc_00491CD0 {
-    V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
     virtual void *Alloc(unsigned);
     virtual void Free(void *);
 };
 struct G603Sys_00491CD0 {
-    V4 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
     virtual void Get(unsigned, unsigned, void *);
 };
 struct G603Tmp_00491CD0 {
@@ -319,11 +324,3 @@ bool G603T_00491CD0::FUN_00491cd0(G603Rc_00491CD0 *r, bool flag)
     return flag;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -98,4 +98,3 @@ bool cSC4WinLotConfigurationEditor_0047C510::Shutdown()
 	return cGZWinGen_0047C510::Shutdown();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

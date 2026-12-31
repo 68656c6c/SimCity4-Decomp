@@ -132,4 +132,3 @@ bool cSC4MadCowPlayerWin_00810C00::ReadAudioHeader()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

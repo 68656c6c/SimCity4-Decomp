@@ -37,4 +37,3 @@ void MakeFixRec_0089AF4E(int a, int b, FixRec_0089AF4E *rec)
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

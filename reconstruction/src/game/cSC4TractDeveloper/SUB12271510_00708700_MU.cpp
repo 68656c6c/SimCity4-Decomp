@@ -332,4 +332,3 @@ bool cSC4TractDeveloper_00708700::IsAggregationLegal(cTract_00708700 *tract)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

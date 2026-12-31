@@ -1,4 +1,3 @@
-//@@block 00706340
 extern void __cdecl FUN_00704af0_00706340(int *first, int z, int n, int v, int x);
 inline void pop_heap706_00706340(int *first, int *last, int comp)
 {

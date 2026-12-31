@@ -10,7 +10,7 @@ struct G118V_004E2490_004E2490 {
     unsigned char &operator[](unsigned i) { return b[i]; }
 };
 struct G118C_004E2490_004E2490 {
-    char pad_0xad[8];
+    char unknown_0x00[8];
     G118V_004E2490_004E2490 v;
     bool Load(G118F_004E2490_004E2490 *f);
 };

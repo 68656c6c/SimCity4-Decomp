@@ -1,9 +1,8 @@
-//@@block 0053E740
 #include <hash_map>
 #include "cS3DVector3.h"
 
 struct PathInfo_53E_0053E740 {
-    char pad_0xad0[0x1c];
+    char unknown_0x00[0x1c];
     std::hash_map<unsigned long, cS3DVector3*> stops;
     bool GetStopPoint(cS3DVector3* out, unsigned long key);
 };
@@ -51,6 +50,3 @@ bool PathInfo_53E_0053E740::GetStopPoint(cS3DVector3* out, unsigned long key)
     return false;
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora; model claude-opus-5-5

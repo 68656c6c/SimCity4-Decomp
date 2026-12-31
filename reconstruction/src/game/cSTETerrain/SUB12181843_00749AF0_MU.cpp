@@ -1,4 +1,3 @@
-//@@block 00749AF0
 #include <list>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -59,4 +58,3 @@ void Terrain990_00749AF0::TickVolcanicAshRegions(int dt)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

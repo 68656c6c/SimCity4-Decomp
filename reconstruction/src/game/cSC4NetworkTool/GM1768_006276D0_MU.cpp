@@ -1,13 +1,14 @@
 #include <list>
-//@@block 006276D0
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Occ2_006276D0 { V1 virtual void f1(); V4 V1 V1 virtual void f8(void*); };
+struct Occ2_006276D0 { virtual void vfn_0x00(); virtual void f1();
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void f8(void*); };
 struct Occ_006276D0 {
   V1 V1 virtual void f2();
   V4 V1 V1 V1 virtual void f10(int);
@@ -18,7 +19,13 @@ struct Occ_006276D0 {
   V16 V4 virtual void f72(int,int);
   void FUN_0061d230();
 };
-struct M48_006276D0 { V16 V4 virtual char f20(Occ2_006276D0*,int); };
+struct M48_006276D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual char f20(Occ2_006276D0*,int); };
 struct Cell_006276D0 { int a; int b; char pad_u1[0x4c]; char m54; char pad_u2[3]; float m58; float m5c; float m60; float m64; };
 typedef std::list<Occ_006276D0*> List_006276D0;
 struct Tool_006276D0 {

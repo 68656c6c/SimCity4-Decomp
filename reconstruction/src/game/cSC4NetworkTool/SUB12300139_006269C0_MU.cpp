@@ -183,7 +183,7 @@ public:
 class cISTETerrain : public cIGZUnknown
 {
 public:
-	SLOT(0x0c) SLOT(0x10) SLOT(0x14)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual float CellSize();                    // +0x18
 };
 extern cIGZApp *gApp_006269C0;                            // 0x00B43C94

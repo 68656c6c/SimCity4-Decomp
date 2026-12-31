@@ -58,4 +58,3 @@ int FUN_00869e00_00869E00(int id, int a, int b)
     return 0;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-sonnet-5-5

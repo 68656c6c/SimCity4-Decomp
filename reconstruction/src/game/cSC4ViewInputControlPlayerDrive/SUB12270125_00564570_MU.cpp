@@ -1,4 +1,3 @@
-//@@block 00564570
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include <string>
@@ -13,14 +12,16 @@
 class cISCProperty_00564570
 {
 public:
-	V4_00564570(0) virtual void vfn_0x10_00564570();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10_00564570();
 	virtual cIGZVariant *GetPropertyValue();        // +0x14
 };
 
 class cISCPropertyHolder_00564570
 {
 public:
-	V4_00564570(0) V4_00564570(1) virtual void vfn_0x20();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20();
 	virtual cISCProperty_00564570 *GetProperty(uint32_t id); // +0x24
 };
 
@@ -48,7 +49,7 @@ public:
 class cViewColorSink_00564570 : public cIGZUnknown
 {
 public:
-	virtual void vfn_0x0c_00564570(); V4_00564570(1)
+	virtual void vfn_0x0c_00564570(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(int, int);                // +0x20
 };
 
@@ -186,4 +187,3 @@ void cSC4ViewInputControlPlayerDrive_00564570::ShowUI(uint32_t instance)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

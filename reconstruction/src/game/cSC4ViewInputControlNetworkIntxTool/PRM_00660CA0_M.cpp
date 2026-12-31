@@ -1,12 +1,14 @@
-//@@block 00660CA0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct R_0CA0 { V1 virtual void AddRef(); virtual void Release(); };
+struct R_0CA0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct X_0CA0 { V4 V1 V1 virtual float GetF(); V16 V16 V16 V4 V4 V1 V1 V1 virtual R_0CA0 *Get66(); };
-struct Y_0CA0 { V4 V1 V1 V1 virtual void F7(const char *, R_0CA0 **); };
+struct Y_0CA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void F7(const char *, R_0CA0 **); };
 extern X_0CA0 *g_b43cf4;
 extern Y_0CA0 *g_b43d1c;
 struct G_0CA0 { void Init(); };

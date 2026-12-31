@@ -50,5 +50,3 @@ void cSC4Airplane::AI_Taxi(const cS3DVector3 &point, float dt)
 	Approach(altitudeRate, 0.0f, dt * stallAcceleration);
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

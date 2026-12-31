@@ -22,4 +22,3 @@ int __stdcall PNG_is_A0E490_00A0E490(void *stream)
 	return match;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

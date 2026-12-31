@@ -1,4 +1,3 @@
-//@@block 005BD670
  typedef unsigned short wchar_t;
 #define true 1
 #define false 0

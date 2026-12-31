@@ -1,4 +1,3 @@
-//@@block 004C0430
 #include <string>
 #include <vector>
 #include <hash_set>
@@ -101,4 +100,3 @@ private:
 cSC4ViewInputControlPlaceLot_004C0430::cSC4ViewInputControlPlaceLot_004C0430(uint32_t mode, uint32_t lotID, uint32_t buildingID, bool flag) : mMode(mode), mLotID(lotID), mBuildingID(buildingID), mOrientation(0), mPlacedOrientation(0), mShownOrientation(-1), mCursorX(0), mCursorY(0), mpLotConfigurations(0), mFlag50(flag), mpBuildings(0), mHoverCells(0, 0, -1, -1), mShownPosition(0.0f, -3.4028235e38f, 0.0f), mShownPlaceable(false), mShownState(false), mFootprintSize(0.0f), mBuildingOrientation(0), mBuildingPosition(gZero_004C1740), mEffectShown(false), mStrength(0.0f), mRadius(0.0f), mCoverageCategories(0), mLotCost(-100000), mCost(-100000), mPushedView(0), mIsNetworkLot(false), mMaxCount(1000) {
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

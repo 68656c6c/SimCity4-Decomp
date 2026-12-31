@@ -1,4 +1,3 @@
-//@@block 00446C40
 // @place 00446C40 ??$__uninitialized_fill_n@PAUS1280_00446C40@@IU1@@_STL@@YAPAUS1280_00446C40@@PAU1@IABU1@ABU__false_type@0@@Z
 #include <vector>
 struct S1280_00446C40 {

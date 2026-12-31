@@ -1,4 +1,3 @@
-//@@block 006B7220
 #include <vector>
 struct gm1249_E_006B7220 {
     std::vector<int> v;

@@ -1,4 +1,3 @@
-//@@block 006F3330
 #include <vector>
 #include <list>
 #include <algorithm>

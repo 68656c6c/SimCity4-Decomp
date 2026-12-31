@@ -21,36 +21,36 @@ Strm_006F8C40* WriteU8_006F8C40(Strm_006F8C40* s, unsigned char v);
 struct B0_006F8C40 { virtual void a0_006F8C40(); int x; };
 struct ISer_006F8C40 { virtual void QI_006F8C40(); virtual void AddRef(); virtual void Release(); virtual bool Write(Strm_006F8C40* s); };
 struct Sim_006F8C40 : B0_006F8C40, ISer_006F8C40 {
-    char pad_0xad0c[0x28];
-    unsigned long f2c;
-    Obj_006F8C40* f30; Obj_006F8C40* f34; Obj_006F8C40* f38;
-    unsigned long f3c;
-    Obj_006F8C40* f40[3];
-    Obj_006F8C40* f4c;
-    std::vector<Obj_006F8C40*> v50;
-    std::vector<Obj_006F8C40*> v5c;
-    Obj_006F8C40* f68; Obj_006F8C40* f6c;
-    unsigned long f70;
-    Obj_006F8C40* f74[3];
-    Obj_006F8C40* f80[3];
-    unsigned long f8c;
-    float f90, f94;
-    bool f98;
-    unsigned long f9c;
-    unsigned long fa0;
-    char pad_0xada4[0x28];
+    char unknown_0x0c[0x28];
+    unsigned long f34;
+    Obj_006F8C40* f38; Obj_006F8C40* f3c; Obj_006F8C40* f40;
+    unsigned long f44;
+    Obj_006F8C40* f48[3];
+    Obj_006F8C40* f54;
+    std::vector<Obj_006F8C40*> v58;
+    std::vector<Obj_006F8C40*> v64;
+    Obj_006F8C40* f70; Obj_006F8C40* f74;
+    unsigned long f78;
+    Obj_006F8C40* f7c[3];
+    Obj_006F8C40* f88[3];
+    unsigned long f94;
+    float f98, f9c;
+    bool fa0;
+    unsigned long fa4;
+    unsigned long fa8;
+    char unknown_0xac[0x28];
     D60_006F8C40 dcc;
-    D60_006F8C40 d12c;
-    char pad_0xad18c[8];
-    DX_006F8C40 x194, x198, x19c;
-    std::vector<DX_006F8C40> v1a0;
-    std::vector<DX_006F8C40> v1ac;
-    DX_006F8C40 x1b8;
-    char pad_0xad1bc[0x164];
-    D2_006F8C40 d320;
-    unsigned long f340, f344;
-    char pad_0xad348[0x78];
-    unsigned char f3c0, f3c1;
+    D60_006F8C40 d134;
+    char unknown_0x194[8];
+    DX_006F8C40 x19c, x1a0, x1a4;
+    std::vector<DX_006F8C40> v1a8;
+    std::vector<DX_006F8C40> v1b4;
+    DX_006F8C40 x1c0;
+    char unknown_0x1c4[0x164];
+    D2_006F8C40 d328;
+    unsigned long f348, f34c;
+    char unknown_0x350[0x78];
+    unsigned char f3c8, f3c9;
     bool WriteX_006F8C40(Strm_006F8C40* s, D60_006F8C40* d);
     bool Write(Strm_006F8C40* s);
 };
@@ -58,53 +58,52 @@ struct Sim_006F8C40 : B0_006F8C40, ISer_006F8C40 {
 bool Sim_006F8C40::Write(Strm_006F8C40* s)
 {
     s->SetUint16(7);
-    s->SetUint32(f2c);
-    G172W_006F8C40(s, f30);
-    G172W_006F8C40(s, f34);
+    s->SetUint32(f34);
     G172W_006F8C40(s, f38);
-    s->SetUint32(f3c);
+    G172W_006F8C40(s, f3c);
+    G172W_006F8C40(s, f40);
+    s->SetUint32(f44);
     int i;
     for (i = 0; i < 3; i++)
-        G172W_006F8C40(s, f40[i]);
-    G172W_006F8C40(s, f4c);
+        G172W_006F8C40(s, f48[i]);
+    G172W_006F8C40(s, f54);
     unsigned j;
-    s->SetSize(v50.size());
-    for (j = 0; j < v50.size(); j++)
-        G172W_006F8C40(s, v50[j]);
-    s->SetSize(v5c.size());
-    for (j = 0; j < v5c.size(); j++)
-        G172W_006F8C40(s, v5c[j]);
-    G172W_006F8C40(s, f68);
-    G172W_006F8C40(s, f6c);
-    s->SetUint32(f70);
+    s->SetSize(v58.size());
+    for (j = 0; j < v58.size(); j++)
+        G172W_006F8C40(s, v58[j]);
+    s->SetSize(v64.size());
+    for (j = 0; j < v64.size(); j++)
+        G172W_006F8C40(s, v64[j]);
+    G172W_006F8C40(s, f70);
+    G172W_006F8C40(s, f74);
+    s->SetUint32(f78);
     for (i = 0; i < 3; i++)
-        G172W_006F8C40(s, f74[i]);
+        G172W_006F8C40(s, f7c[i]);
     for (i = 0; i < 3; i++)
-        G172W_006F8C40(s, f80[i]);
-    s->SetFloat32(f90);
-    s->SetFloat32(f94);
-    s->SetSize(f8c);
-    bool b = f98 || f8c != 10;
+        G172W_006F8C40(s, f88[i]);
+    s->SetFloat32(f98);
+    s->SetFloat32(f9c);
+    s->SetSize(f94);
+    bool b = fa0 || f94 != 10;
     s->SetBool(b);
-    s->SetUint32(f9c);
+    s->SetUint32(fa4);
     WriteX_006F8C40(s, &dcc);
-    WriteX_006F8C40(s, &d12c);
-    WriteRef_006F8C40(s, &x194);
-    WriteRef_006F8C40(s, &x198);
+    WriteX_006F8C40(s, &d134);
     WriteRef_006F8C40(s, &x19c);
-    s->SetSize(v1a0.size());
-    for (j = 0; j < v1a0.size(); j++)
-        WriteRef_006F8C40(s, &v1a0[j]);
-    s->SetSize(v1ac.size());
-    for (j = 0; j < v1ac.size(); j++)
-        WriteRef_006F8C40(s, &v1ac[j]);
-    WriteRef_006F8C40(s, &x1b8);
-    WriteD2_006F8C40(*s, d320);
-    s->SetPair(f340, f344);
-    s->SetUint32(fa0);
-    WriteU8_006F8C40(s, f3c0);
-    WriteU8_006F8C40(s, f3c1);
+    WriteRef_006F8C40(s, &x1a0);
+    WriteRef_006F8C40(s, &x1a4);
+    s->SetSize(v1a8.size());
+    for (j = 0; j < v1a8.size(); j++)
+        WriteRef_006F8C40(s, &v1a8[j]);
+    s->SetSize(v1b4.size());
+    for (j = 0; j < v1b4.size(); j++)
+        WriteRef_006F8C40(s, &v1b4[j]);
+    WriteRef_006F8C40(s, &x1c0);
+    WriteD2_006F8C40(*s, d328);
+    s->SetPair(f348, f34c);
+    s->SetUint32(fa8);
+    WriteU8_006F8C40(s, f3c8);
+    WriteU8_006F8C40(s, f3c9);
     return true;
 }
 #pragma code_seg()
-// submitted: draft8-c; model claude-opus-5-5

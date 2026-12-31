@@ -94,4 +94,3 @@ bool cBitmapConverter_0097822A::ConvertRows24To16Dithered(const cBitmapInfoHeade
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

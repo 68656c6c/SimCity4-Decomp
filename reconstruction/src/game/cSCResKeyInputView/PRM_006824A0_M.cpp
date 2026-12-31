@@ -247,7 +247,3 @@ bool cSCResKeyInputView::Init()
 	return cGZWin::Init();
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSCResKeyInputView/PRM_006824A0_M.cpp
-// merge-vas: 00682730

@@ -1,4 +1,3 @@
-//@@block 00448170
 #include <hash_set>
 struct G120H_00448170_00448170 { size_t operator()(unsigned k) const { return k >> 2; } };
 typedef std::hash_set<unsigned, G120H_00448170_00448170> G120S_00448170_00448170;
@@ -10,7 +9,7 @@ struct G120T_00448170_00448170 {
     void Find_00448130(G120I_00448170_00448170 *out, const unsigned *key);
 };
 struct G120_00448170_00448170 {
-    char pad_0xad[0xc8];
+    char unknown_0x00[0xc8];
     G120S_00448170_00448170 t[4];
     char FindTickableObject(unsigned key, unsigned type);
 };

@@ -1,19 +1,33 @@
-//@@block 006F2330
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct E981f_006F2330 { char f0; unsigned char f1; char pad_0xad[0x22]; int id; char rest[0xc]; };
+struct E981f_006F2330 { char f0; unsigned char f1; char unknown_0x02[0x22]; int id; char rest[0xc]; };
 struct Arr981f_006F2330 { E981f_006F2330 *b, *e; };
-struct B981f_006F2330 { V16 V4 V1 V1 V1 virtual Arr981f_006F2330 *Get(); };
-struct O981f_006F2330 { V4 V4 V1 virtual B981f_006F2330 *Get(); };
-struct Occ981f_006F2330 { V1 V1 virtual int Release(); V16 V4 V4 virtual char GetId(int *out); };
+struct B981f_006F2330 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual Arr981f_006F2330 *Get(); };
+struct O981f_006F2330 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual B981f_006F2330 *Get(); };
+struct Occ981f_006F2330 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual int Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual char GetId(int *out); };
 struct LN981f_006F2330 { LN981f_006F2330 *next, *prev; Occ981f_006F2330 *val; };
-struct Alloc981f_006F2330 { V1 V1 V1 virtual void *Alloc(int n); };
+struct Alloc981f_006F2330 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *Alloc(int n); };
 extern Alloc981f_006F2330 *DAT_00b207e4_006F2330;
-struct Fw981f_006F2330 { V4 V1 virtual char GetSysServ(unsigned a, unsigned b, void *out); };
+struct Fw981f_006F2330 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char GetSysServ(unsigned a, unsigned b, void *out); };
 Fw981f_006F2330 *RZGetFramework981f_006F2330();
 struct AH981f_006F2330 { Alloc981f_006F2330 *p; ~AH981f_006F2330(); };
 struct List981f_006F2330 {
@@ -34,7 +48,16 @@ struct List981f_006F2330 {
     }
     ~List981f_006F2330();
 };
-struct Mgr981f_006F2330 { V16 V4 V4 virtual void Collect(List981f_006F2330 *l, O981f_006F2330 *o); V4 virtual void Add(Occ981f_006F2330 *o); };
+struct Mgr981f_006F2330 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void Collect(List981f_006F2330 *l, O981f_006F2330 *o);
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void Add(Occ981f_006F2330 *o); };
 struct Net981f_006F2330 { char pad_u1[0xa14]; Mgr981f_006F2330 *mgr; void Do(O981f_006F2330 *o); };
 #pragma code_seg(".text$006F2330")
 void Net981f_006F2330::Do(O981f_006F2330 *o)
@@ -80,5 +103,3 @@ void Net981f_006F2330::Do(O981f_006F2330 *o)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4PropDeveloper/PRM_006F2330_MU.cpp

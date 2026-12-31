@@ -63,6 +63,3 @@ void cSC4NetworkTool_006274B0::FlattenSpans(std::vector<BridgeEnd_006274B0>* out
     }
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the loop ends at the first span whose endSegment is not below segmentCount; the draft went on with the next span

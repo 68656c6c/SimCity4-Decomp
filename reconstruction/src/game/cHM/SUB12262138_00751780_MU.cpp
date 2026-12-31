@@ -1,4 +1,3 @@
-//@@block 00751780
 #include <hash_map>
 #include <hash_set>
 
@@ -66,4 +65,3 @@ bool cSTECellHighlighter_00751780::SetCellColors(const tRect_00751780 *cells, tC
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

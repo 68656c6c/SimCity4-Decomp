@@ -1,10 +1,8 @@
-//@@block 007C0960
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct View981a {
     V16 V16 V4 V4 V1
     virtual unsigned W();
@@ -14,7 +12,10 @@ struct View981a {
     void CalculateAllMetrics();
 };
 struct Img981a {
-    V4 V4 V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
     virtual unsigned W();
     virtual unsigned H();
     int m4[4]; int m14; float m18; int m1c[4]; int m2c; int m30;

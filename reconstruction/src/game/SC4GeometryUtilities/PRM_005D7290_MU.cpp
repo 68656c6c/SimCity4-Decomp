@@ -1,4 +1,3 @@
-//@@block 005D7290
 #include "cS3DVector2.h"
 
 extern "C" double __cdecl sqrt(double);

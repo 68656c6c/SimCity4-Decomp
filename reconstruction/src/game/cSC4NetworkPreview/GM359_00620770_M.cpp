@@ -1,5 +1,5 @@
 struct Node_00620770 { int c; Node_00620770 *parent, *left, *right; };
-void __cdecl Free_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct Ref_00620770 { virtual void v0(); virtual void v1(); virtual void Release(); };
 struct Tree10_00620770 { Node_00620770 *head; int count; int pad; void Erase_0061FCD0(Node_00620770 *n);
     void Clear() { if (count != 0) { Erase_0061FCD0(head->parent); head->left = head; head->parent = 0; head->right = head; count = 0; } } };
@@ -22,9 +22,9 @@ void S_00620770::Dtor()
     v0 = (int)&VT_00aa8314;
     b4.vp = (int)&VT_00aa82fc;
     t1c.Clear();
-    if (t1c.head) Free_0090CF63(t1c.head);
+    if (t1c.head) RZSTLFree(t1c.head);
     t10.Clear();
-    if (t10.head) Free_0090CF63(t10.head);
+    if (t10.head) RZSTLFree(t10.head);
     if (obj) obj->Release();
     b4.D_0090D990();
 }

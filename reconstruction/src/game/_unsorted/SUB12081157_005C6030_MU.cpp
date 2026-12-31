@@ -8,4 +8,3 @@ bool TS_005C6030_005C6030::FUN_005c6030(unsigned char *p)
     return FUN_0044a4b0_005C6030(b, last, c, &c) == last;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

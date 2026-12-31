@@ -19,4 +19,3 @@ void __fastcall FUN_005d5300_005D5300(unsigned *p)
     FUN_00801810_005D5300(p);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

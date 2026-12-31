@@ -135,4 +135,3 @@ int cSC4LotManager_0072E080::GetLotsInCellRect(tLotList_0072E080 &lots, int minX
 	return count;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

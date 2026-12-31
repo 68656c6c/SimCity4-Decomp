@@ -3,7 +3,6 @@
 #include <vector>
 #include "SC4Point.h"
 
-//@@block 00694650
 struct Entry3C_00694650 { char data[0x3c]; };
 struct Item38_00694650 { char data[0x38]; };
 struct Curve_00694650
@@ -178,6 +177,3 @@ cSC4BudgetSimulator_00694650::cSC4BudgetSimulator_00694650()
     m804.Set(points);
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// submitted: ploppable-llama; model claude-opus-5-5

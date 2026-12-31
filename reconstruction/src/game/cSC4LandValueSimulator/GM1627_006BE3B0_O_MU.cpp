@@ -1,24 +1,40 @@
-//@@block 006BE3B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #define P(a,b) bool VP(pad,__COUNTER__)[(b)-(a)];
-void* FUN_005e55e0_006BE3B0(unsigned);
-void FUN_0090cf63_006BE3B0(void*);
+void RZSTLFree(void *block);
 extern char DAT_00a80784, DAT_00a878c0, DAT_00a878a4, DAT_00a87c20, DAT_00a87c04, DAT_00a80810_006BE3B0;
 struct MapF_006BE3B0 { void* volatile vt; void* volatile vt2; unsigned char m8; P(9,0xc) int mc; unsigned m10; P(0x14,0x18) int m18; P(0x1c,0x38) int m38; int m3c; int m40; };
-struct Map_006BE3B0 { V1 virtual void AddRef(); V1 virtual void f3(); V1 V1 virtual void f6(unsigned); V1 V1 virtual void f9(int); V1 V1 virtual int f12(); virtual int f13(); };
+struct Map_006BE3B0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual void f3(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void f6(unsigned);
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void f9(int);
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual int f12(); virtual int f13(); };
 struct Rc4_006BE3B0 { int a; int b; int c; int d; }; inline Rc4_006BE3B0 MkRc4_006BE3B0(int x, int y, int z, int w) { Rc4_006BE3B0 t; t.a = x; t.b = y; t.c = z; t.d = w; return t; }
 struct It { P(0,0x10) union { struct { int x0; int y0; int x1; int y1; }; Rc4_006BE3B0 r; }; It* FUN_0060ce90(); Rc4_006BE3B0* R() { return &r; } };
-struct AR_006BE3B0 { V1 virtual void AddRef(); V16 V4 V1 V1 virtual float f24(); };
+struct AR_006BE3B0 { virtual void vfn_0x00(); virtual void AddRef();
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual float f24(); };
 struct Vec_006BE3B0 { int d[3]; void FUN_006bdf10(int, int*); };
 struct Str_006BE3B0 { void* vt; char* p; int a; int b; int c; Str_006BE3B0* FUN_00408480(const char*); };
-struct SimReg_006BE3B0 { V16 V1 V1 V1 virtual void f19(void*, int, Str_006BE3B0*, int); };
-struct Msgr_006BE3B0 { V4 V4 V4 V1 virtual void f13(unsigned, int); };
-struct Notif_006BE3B0 { V1 virtual void AddRef(); V1 V1 V1 virtual void f5(void*, unsigned); };
+struct SimReg_006BE3B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void f19(void*, int, Str_006BE3B0*, int); };
+struct Msgr_006BE3B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void f13(unsigned, int); };
+struct Notif_006BE3B0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void f5(void*, unsigned); };
 extern char DAT_00b490e0_006BE3B0;
 extern AR_006BE3B0* DAT_00b43cec_006BE3B0;
 extern AR_006BE3B0* DAT_00b43d14_006BE3B0;
@@ -34,7 +50,7 @@ struct cSC4LandValueSimulator_006BE3B0 {
 };
 #define NEWMAP_006BE3B0(VT, VT2, K) \
     { \
-        MapF_006BE3B0* f = (MapF_006BE3B0*)FUN_005e55e0_006BE3B0(0x44); \
+        MapF_006BE3B0* f = (MapF_006BE3B0*)operator new(0x44); \
         if (f) { \
             f->vt2 = &DAT_00a80784; \
             f->vt = VT; \
@@ -117,7 +133,7 @@ char cSC4LandValueSimulator_006BE3B0::Init()
         m38 = 0;
         if (!m3c)
         {
-            It* q = (It*)FUN_005e55e0_006BE3B0(0x20);
+            It* q = (It*)operator new(0x20);
             if (q)
             {
                 q = q->FUN_0060ce90();
@@ -144,7 +160,7 @@ char cSC4LandValueSimulator_006BE3B0::Init()
         }
         if (!m40)
         {
-            It* q = (It*)FUN_005e55e0_006BE3B0(0x20);
+            It* q = (It*)operator new(0x20);
             if (q)
             {
                 q = q->FUN_0060ce90();
@@ -191,7 +207,7 @@ char cSC4LandValueSimulator_006BE3B0::Init()
                 s.vt = &DAT_00a80810_006BE3B0;
                 if (sp)
                 {
-                    FUN_0090cf63_006BE3B0(sp);
+                    RZSTLFree(sp);
                 }
             }
         }

@@ -1,4 +1,3 @@
-//@@block 00719290
 // cSC4TrafficSimulator_00719290::Shutdown, 0x719290: releases everything the simulator holds.
 #include <list>
 #include <vector>
@@ -55,12 +54,8 @@ public:
 template <class T, class U> inline bool operator==(const ListAlloc_00719290<T> &, const ListAlloc_00719290<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const ListAlloc_00719290<T> &, const ListAlloc_00719290<U> &) { return false; }
 
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot_,__COUNTER__)();
-
 // the simulators and managers of the city, as far as they share their first two methods (Init, Shutdown)
-struct cISC4CitySubsystem_00719290 : cIGZUnknown { V1 virtual bool Shutdown(); };   // +0x10
+struct cISC4CitySubsystem_00719290 : cIGZUnknown { virtual void vfn_0x0c(); virtual bool Shutdown(); };   // +0x10
 extern cISC4City *gB43CEC_00719290;
 
 // fixed-size block allocator: 2 KB pages, the page header holds a free list and a use count
@@ -331,4 +326,3 @@ bool cSC4TrafficSimulator_00719290::Shutdown()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

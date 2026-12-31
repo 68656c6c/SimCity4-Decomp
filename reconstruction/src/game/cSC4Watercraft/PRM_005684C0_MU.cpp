@@ -1,6 +1,5 @@
-//@@block 005684C0
 struct P5_005684C0 { int x, y, a, b; };
-struct C5_005684C0 { char pad_0xad[0x2a4]; P5_005684C0* b; P5_005684C0* e; int F(unsigned i); };
+struct C5_005684C0 { char unknown_0x00[0x2a4]; P5_005684C0* b; P5_005684C0* e; int F(unsigned i); };
 #pragma code_seg(".text$005684C0")
 int C5_005684C0::F(unsigned i)
 {
@@ -49,5 +48,3 @@ int C5_005684C0::F(unsigned i)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4Watercraft/PRM_005684C0_MU.cpp

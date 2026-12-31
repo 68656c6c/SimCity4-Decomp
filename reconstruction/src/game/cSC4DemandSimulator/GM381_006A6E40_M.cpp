@@ -6,7 +6,7 @@ struct M_006A6E40 {
     void Erase_006a25c0(Nd_006A6E40 *x);
 };
 void __cdecl Push_006a3510(int *a, int hole, int top, int val, M_006A6E40 m);
-void __cdecl FUN_0090cf63(void *p);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$006A6E40")
 void __cdecl Adj_006a6e40(int *a, int hole, int len, int val, M_006A6E40 m)
 {
@@ -33,7 +33,7 @@ void __cdecl Adj_006a6e40(int *a, int hole, int len, int val, M_006A6E40 m)
         m.h->r = m.h;
         m.n = 0;
     }
-    if (m.h) FUN_0090cf63(m.h);
+    if (m.h) RZSTLFree(m.h);
 }
 #pragma code_seg()
 

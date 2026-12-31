@@ -380,4 +380,3 @@ bool cSC4MySim_0042D150::DoMessage(cIGZMessage2_0042D150 *message)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 00726510
 #include <vector>
 
 struct Rect7_00726510 { int x0, y0, x1, y1; };
@@ -52,4 +51,3 @@ void G7_00726510::MarkRects(const std::vector<Rect7_00726510>& rects, BitGrid7_0
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

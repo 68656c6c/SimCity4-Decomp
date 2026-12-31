@@ -6,7 +6,7 @@ struct G137L_005EBE20 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual 
  virtual void Notify(G137M_005EBE20* m); };
 extern G137L_005EBE20* DAT_00b43dd0;
 struct G137P_005EBE20 {
-	char pad_0xad[6];
+	char unknown_0x00[6];
 	short count;
 	G137M_005EBE20* first;
 	G137M_005EBE20** arr;

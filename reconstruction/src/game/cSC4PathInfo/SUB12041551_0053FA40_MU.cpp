@@ -1,10 +1,9 @@
-//@@block 0053FA40
 #include <hash_map>
 #include <vector>
 #include "cRZRandom.h"
-struct PathRec_0053FA40 { char pad_0xad[0xc]; unsigned mC; };
+struct PathRec_0053FA40 { char unknown_0x00[0xc]; unsigned mC; };
 struct cSC4PathInfo_0053FA40 {
-    char pad_0xad[0x1b];
+    char unknown_0x00[0x1b];
     std::hash_map<unsigned long, PathRec_0053FA40> paths;
     PathRec_0053FA40* GetRandomPath(int a, unsigned char b, unsigned char c, cRZRandomSuper* rng, unsigned* out);
 };
@@ -35,4 +34,3 @@ PathRec_0053FA40* cSC4PathInfo_0053FA40::GetRandomPath(int a, unsigned char b, u
     return result;
 }
 #pragma code_seg()
-// submitted: pilot2-d; model claude-opus-5-5

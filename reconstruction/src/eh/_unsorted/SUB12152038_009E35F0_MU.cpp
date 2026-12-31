@@ -59,4 +59,3 @@ bool __cdecl GetDecimalInteger_009E35F0_009E35F0(InIt_009E35F0_009E35F0 &first, 
     return GetInteger_009E36C0_009E35F0(first, last, 10, val, 0, false, ' ', grouping, isSigned);
 }
 #pragma code_seg()
-// submitted: noratheexplora

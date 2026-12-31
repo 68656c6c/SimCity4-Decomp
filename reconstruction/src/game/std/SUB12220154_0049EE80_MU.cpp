@@ -22,4 +22,3 @@ Cell49_0049EE80 *OccupantGrid49_0049EE80::GetCell(int x, int y, bool create)
     return cell;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

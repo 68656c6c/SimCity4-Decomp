@@ -1,5 +1,4 @@
 #include <string>
-//@@block 007BA420
 struct __declspec(novtable) ZIS_7BA420_007BA420 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
 class RZS_7BA420_007BA420 : public ZIS_7BA420_007BA420, public std::string {
 public:
@@ -28,4 +27,3 @@ bool Snap_7BA420_007BA420::F(RZS_7BA420_007BA420 *out)
     return false;
 }
 #pragma code_seg()
-// submitted: wave25-c; model claude-opus-5-5

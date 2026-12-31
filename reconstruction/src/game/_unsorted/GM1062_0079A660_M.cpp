@@ -1,11 +1,12 @@
-//@@block 0079A660
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct W6 { V1 V1 virtual void Release(); V4 virtual void Set(bool, bool); };
+struct W6 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Set(bool, bool); };
 struct Q6 { virtual bool QI(unsigned, void**); };
 struct Sub6 { V4 V4 V1 V1 V1 virtual Q6* GetQ(); V64 V16 virtual void Refresh(); };
 struct C6 {

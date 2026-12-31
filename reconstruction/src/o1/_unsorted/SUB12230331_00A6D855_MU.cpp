@@ -11,4 +11,3 @@ WordStorage_00A6D855::~WordStorage_00A6D855()
     if (first)
         DeallocateRecords_00A6D855(first, limit - first);
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

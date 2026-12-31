@@ -418,4 +418,3 @@ void cSC4CitySituationManager_0052CC50::SetupDialog(cIGZWin *dialog, cISC4CitySi
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

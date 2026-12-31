@@ -8,14 +8,13 @@ struct G112_Pri_0057FE50 {
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void Add(G112_Vol_0057FE50 *p);
 };
-void *__cdecl GlobalHeapAlloc_005e55e0(int n);
 struct G112_0057FE50 {
     bool Create(void **out);
 };
 #pragma code_seg(".text$0057FE50")
 bool G112_0057FE50::Create(void **out)
 {
-    void *m = GlobalHeapAlloc_005e55e0(0x54);
+    void *m = operator new(0x54);
     if (m) {
         G112_Vol_0057FE50 *v = ((G112_Vol_0057FE50 *)m)->Ctor_0057faf0();
         if (v) {

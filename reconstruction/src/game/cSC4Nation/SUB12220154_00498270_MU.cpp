@@ -1,7 +1,6 @@
 #include <list>
 #include <string>
 #include "cRZString.h"
-//@@block 00498270
 // The game's STLport copies char* ranges with a __copy byte loop, not memmove.
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 
@@ -40,4 +39,3 @@ void __cdecl CopyRegionFiles_00498270(cRZString& dst, cRZString& src)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

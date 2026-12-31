@@ -1,4 +1,3 @@
-//@@block 004F9250
 #include "cS3DVector2.h"
 #include "gzcom.h"
 
@@ -7,8 +6,8 @@ struct Res_004F9250 : cIGZUnknown { virtual void s3_004F9250(); virtual void s4_
 struct Mgr_004F9250 : cIGZUnknown { virtual char Get(Key*, unsigned, void*, int, int); };
 extern Mgr_004F9250* DAT_00b43ca8_004F9250;
 extern int PTR_FUN_00a80810_004F9250;
-char* FUN_0090cf54_004F9250(unsigned);
-void FUN_0090cf63_004F9250(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 void FUN_0090f574_004F9250(void*, const char*);
 void FUN_005fd480_004F9250(cIGZUnknown*, unsigned, void*);
 struct Str_004F9250 { void* vt; char* b; char* e; char* c; long r; };
@@ -52,7 +51,7 @@ bool cSC4AudioSoundManager_004F9250::_ReadTuningValues()
         s.b = 0;
         s.e = 0;
         s.c = 0;
-        char* m = FUN_0090cf54_004F9250(8);
+        char* m = (char*)RZSTLAlloc(8);
         s.b = m;
         s.e = m;
         s.c = m + 8;
@@ -63,7 +62,7 @@ bool cSC4AudioSoundManager_004F9250::_ReadTuningValues()
         s.vt = &PTR_FUN_00a80810_004F9250;
         if (s.b)
         {
-            FUN_0090cf63_004F9250(s.b);
+            RZSTLFree(s.b);
         }
         if (res)
         {
@@ -72,7 +71,7 @@ bool cSC4AudioSoundManager_004F9250::_ReadTuningValues()
         mgr->Release();
         if (pts.b)
         {
-            FUN_0090cf63_004F9250(pts.b);
+            RZSTLFree(pts.b);
         }
         return false;
     }
@@ -96,7 +95,7 @@ bool cSC4AudioSoundManager_004F9250::_ReadTuningValues()
     mgr->Release();
     if (pts.b)
     {
-        FUN_0090cf63_004F9250(pts.b);
+        RZSTLFree(pts.b);
     }
     return true;
 }

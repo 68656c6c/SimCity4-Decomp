@@ -13,26 +13,48 @@ extern const int kEndCornersB_00AA8AA0[8][2];
 
 void TriangleToPlaneEquation_00637780(const cS3DVector3* p0, const cS3DVector3* p1, const cS3DVector3* p2, cS3DPlane* plane);
 
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int uint;
-struct Alloc { V1 V1 V1 virtual void* Allocate(uint); virtual void Free(void*); };
-struct Fw_00637780 { V4 V1 virtual void Get(uint, uint, void*); };
+struct Alloc { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void* Allocate(uint); virtual void Free(void*); };
+struct Fw_00637780 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(uint, uint, void*); };
 extern Alloc* DAT_00b207e4_00637780;
 Fw_00637780* FUN_008793ec_00637780();
 struct SP_00637780 { void* p; void FUN_00411870(); };
 struct LNode__00637780 { LNode__00637780* next; LNode__00637780* prev; };
 struct List_00637780 { LNode__00637780* head; void FUN_00413e60(); void FUN_00413fe0(); };
-struct Q_00637780 { V4 V4 V1 virtual char s9(int); };
-struct Rc_00637780 { V1 V1 virtual void Release(); };
-struct Occ_00637780 { virtual void QI(uint, Q_00637780**); V1 virtual void Release(); };
-struct Grid44_00637780 { V4 V4 V4 virtual float s12(uint); };
-struct Map4c_00637780 { V16 V4 V4 V1 V1 virtual void s26(uint, uint, void*, float*); };
-struct Map48_00637780 { V16 V16 virtual char s32(Occ_00637780**, uint, uint, int); };
+struct Q_00637780 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual char s9(int); };
+struct Rc_00637780 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
+struct Occ_00637780 { virtual void QI(uint, Q_00637780**); virtual void vfn_0x04(); virtual void Release(); };
+struct Grid44_00637780 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual float s12(uint); };
+struct Map4c_00637780 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void s26(uint, uint, void*, float*); };
+struct Map48_00637780 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual char s32(Occ_00637780**, uint, uint, int); };
 struct HNode_00637780 { HNode_00637780* next; uint key; };
 extern int DAT_00aa8a7c_00637780[4];
 extern int DAT_00aa8a8c_00637780[4];
@@ -253,4 +275,3 @@ void cSC4NetworkTool::ComputeReferencePlaneForVertexMovement(cS3DPlane* plane, i
     TriangleToPlaneEquation_00637780(&points[0], &points[1], &points[2], plane);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

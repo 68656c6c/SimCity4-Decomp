@@ -1,27 +1,24 @@
-//@@block 00688CE0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-void *FUN_0090cf54(unsigned);
-void FUN_0090cf63(void *);
-void *FUN_005e55e0(unsigned);
-void FUN_005e5620(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern void *const vtbl_00a80810[];
 struct Str {
     void *const *vt; char *b, *e, *c; int n;
     __forceinline Str() {
         b = 0; e = 0; c = 0;
-        char *p = (char *)FUN_0090cf54(8);
+        char *p = (char *)RZSTLAlloc(8);
         c = p + 8; b = p; e = p; *p = 0;
         vt = vtbl_00a80810;
         n = 0;
     }
     __forceinline ~Str() {
         vt = vtbl_00a80810;
-        if (b) FUN_0090cf63(b);
+        if (b) RZSTLFree(b);
     }
 };
 struct O { V1 V1 virtual void Release(); V16 V16 V4 V4 V1 V1 virtual void GetStr(Str *); };
@@ -32,7 +29,10 @@ struct Sub {
     V4 V1 V1 virtual void Set(char);
     V64 V16 virtual void SetArr(char *, unsigned);
 };
-struct Ctx { V4 V1 V1 virtual void Done(Sub *); };
+struct Ctx {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Done(Sub *); };
 struct T { void GetValue_00688CE0(Ctx *c); };
 #pragma code_seg(".text$00688CE0")
 void T::GetValue_00688CE0(Ctx *c)
@@ -49,7 +49,7 @@ void T::GetValue_00688CE0(Ctx *c)
             s->Set(lk->ToBool(&str));
         }
     } else {
-        char *arr = (char *)FUN_005e55e0(s->Count());
+        char *arr = (char *)operator new(s->Count());
         for (unsigned i = 0; i < s->Count(); i++) {
             Lookup *lk = (Lookup *)((char *)this - 0xd8);
             Base *b = lk->Find(i + 0x67c35a67);
@@ -60,7 +60,7 @@ void T::GetValue_00688CE0(Ctx *c)
             }
         }
         s->SetArr(arr, s->Count());
-        FUN_005e5620(arr);
+        operator delete(arr);
     }
     c->Done(s);
 }

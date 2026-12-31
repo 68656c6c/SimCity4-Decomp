@@ -1,8 +1,13 @@
-//@@block 0045D5E0
-#define V1_0045D5E0(a) virtual void a();
-#define V4_0045D5E0(a) V1_0045D5E0(a##0) V1_0045D5E0(a##1) V1_0045D5E0(a##2) V1_0045D5E0(a##3)
-#define V16_0045D5E0(a) V4_0045D5E0(a##0) V4_0045D5E0(a##1) V4_0045D5E0(a##2) V4_0045D5E0(a##3)
-struct O { V4_0045D5E0(a) V1_0045D5E0(v4) V1_0045D5E0(v5) V1_0045D5E0(v6) virtual unsigned GetType(); V16_0045D5E0(b) V1_0045D5E0(c0) V1_0045D5E0(c1) V1_0045D5E0(c2) virtual bool Get(O **out); };
+struct O {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual unsigned GetType();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual bool Get(O **out); };
 struct N { N *a; N *b; };
 struct P { N *a; N *b; };
 struct M {
@@ -12,8 +17,7 @@ struct M {
 #pragma code_seg(".text$0045D5E0")
 bool __cdecl F_0045d5e0_0045D5E0(O *o, M *s)
 {
-    O * c_253 = *(O * volatile*)&o;
-    O *obj = c_253;
+    O *obj = *(O * volatile*)&o;
     unsigned t = obj->GetType();
     if (t == 0x74758926 || t == 0xa823821e)
     {

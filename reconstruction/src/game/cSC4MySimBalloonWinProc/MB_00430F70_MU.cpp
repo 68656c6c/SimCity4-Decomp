@@ -1,4 +1,3 @@
-//@@block 00430F70
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,9 +5,9 @@
 #define V16 V4 V4 V4 V4
 struct M430_00430F70 {
     virtual void QueryInterface(unsigned, void **);
-    V1
+    virtual void vfn_0x04();
     virtual void Release();
-    V1
+    virtual void vfn_0x0c();
     virtual unsigned s4();
 };
 struct W430_00430F70 {
@@ -24,8 +23,8 @@ struct W430_00430F70 {
     V16 V4 V1
     virtual void s92();
 };
-struct R430_00430F70 { V1 V1 V1 virtual W430_00430F70 *s3(); };
-struct T430_00430F70 { unsigned FUN_00890198(); void FUN_0089058f(); char pad_0xad[0x18]; };
+struct R430_00430F70 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual W430_00430F70 *s3(); };
+struct T430_00430F70 { unsigned FUN_00890198(); void FUN_0089058f(); char unknown_0x00[0x18]; };
 struct O430_00430F70 {
     void FUN_00430590(M430_00430F70 *);
     char FUN_004305f0();
@@ -34,8 +33,8 @@ struct O430_00430F70 {
     char FUN_00430ce0();
 };
 struct P430_00430F70 {
-    void *vt; char pad_0xad4[8]; long state; char pad_0xad10[4]; W430_00430F70 *m14; R430_00430F70 *m18; char pad_0xad1c[0xc];
-    unsigned char m28; char pad_0xad29[3]; T430_00430F70 timer; unsigned m44, m48, m4c;
+    void *vt; char unknown_0x04[8]; long state; char unknown_0x10[4]; W430_00430F70 *m14; R430_00430F70 *m18; char unknown_0x1c[0xc];
+    unsigned char m28; char unknown_0x29[3]; T430_00430F70 timer; unsigned m44, m48, m4c;
     bool DoMessage(M430_00430F70 *msg);
 };
 #pragma code_seg(".text$00430F70")
@@ -56,14 +55,11 @@ bool P430_00430F70::DoMessage(M430_00430F70 *msg)
         o->FUN_00430590(msg);
         if ((o->FUN_004305f0()))
         {
-            R430_00430F70 * c_498 = m18;
-            w = c_498->s3();
+            w = m18->s3();
             int x = -w->s41();
-            W430_00430F70 * c_519 = w;
-            int y = -c_519->s42();
+            int y = -w->s42();
             {
-                int * a_447 = &y;
-                if (m14->s55(&x, a_447))
+                if (m14->s55(&x, &y))
                 {
                     x += -(w->s41() / 2);
                     y += -8 - w->s42();

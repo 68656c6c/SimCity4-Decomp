@@ -1,4 +1,3 @@
-void *__cdecl G224Q_New_005E55E0(unsigned);
 struct G224Q_W_0079E400 {
     virtual void s0();
     virtual void s1();
@@ -46,7 +45,7 @@ bool G224Q_S_0079E400::Init()
             f130->Sub(G224Q_BASE, 0xa6b79602);
         }
         if (!f134) {
-            void *m = G224Q_New_005E55E0(0x50);
+            void *m = operator new(0x50);
             G224Q_M_0079E400 *mm = m ? ((G224Q_M_0079E400 *)m)->Ctor_7dcc10() : 0;
             f134 = mm;
             mm->AddRef();

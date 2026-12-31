@@ -5,10 +5,6 @@
 
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"
@@ -86,5 +82,3 @@ void W61::Body8B61C0()
 	Base90D990();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/_unsorted/LuaDbg86_k.cpp

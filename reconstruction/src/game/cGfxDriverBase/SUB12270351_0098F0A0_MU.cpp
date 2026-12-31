@@ -26,4 +26,3 @@ cGfxModeList_0098F0A0 *cGfxDriverBase_0098F0A0::GetModeList(uint32_t index)
 	return it != modes.end() ? it->second : NULL;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

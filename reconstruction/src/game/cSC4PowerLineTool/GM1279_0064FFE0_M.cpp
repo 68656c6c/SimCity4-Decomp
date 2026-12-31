@@ -1,7 +1,3 @@
-//@@block 0064FFE0
-#define D4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-#define D16(a) D4(a##A) D4(a##B) D4(a##C) D4(a##D)
-#define D32(a) D16(a##X) D16(a##Y)
 struct Sa { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual int Create(unsigned clsid, unsigned iid, void *out); };
 struct Sb { virtual void b0(); virtual void b1(); virtual void b2(); virtual void *Alloc(int n); virtual void Free(void *p); };
 struct Hold { Sb *p; void F00411870(); };
@@ -13,8 +9,21 @@ struct LList { Node *h; void F00413e60(); void F00413fe0(); };
 struct Pt17 { int a, b; };
 struct V17 { int x, y, z; };
 struct Ob17b { virtual void a0(); virtual void a1(); virtual void Release(); };
-struct Ob17 { virtual bool QI(unsigned id, Ob17b **out); virtual void a1(); virtual void Release(); D4(b) virtual void b4(); virtual void V8(V17 *v); };
-struct G17 { D16(a) virtual void c0(); virtual void c1(); virtual void c2(); virtual void V19(int x, int z, int *p, int *q); D16(d) D4(e) virtual void V40(LList *l, Pt17 *a, Pt17 *b, int c, int d); };
+struct Ob17 { virtual bool QI(unsigned id, Ob17b **out); virtual void a1(); virtual void Release();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void vfn_0x18();
+    virtual void b4(); virtual void V8(V17 *v); };
+struct G17 {
+    virtual void aA0(); virtual void aA1(); virtual void aA2(); virtual void aA3();
+    virtual void aB0(); virtual void aB1(); virtual void aB2(); virtual void aB3();
+    virtual void aC0(); virtual void aC1(); virtual void aC2(); virtual void aC3();
+    virtual void aD0(); virtual void aD1(); virtual void aD2(); virtual void aD3();
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void V19(int x, int z, int *p, int *q);
+    virtual void dA0(); virtual void dA1(); virtual void dA2(); virtual void dA3();
+    virtual void dB0(); virtual void dB1(); virtual void dB2(); virtual void dB3();
+    virtual void dC0(); virtual void dC1(); virtual void dC2(); virtual void dC3();
+    virtual void dD0(); virtual void dD1(); virtual void dD2(); virtual void dD3();
+    virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
+    virtual void V40(LList *l, Pt17 *a, Pt17 *b, int c, int d); };
 extern G17 *DAT_00b43d0c;
 #pragma code_seg(".text$0064FFE0")
 bool __cdecl FUN_0064ffe0(int a1, int a2, Ob17b **out)

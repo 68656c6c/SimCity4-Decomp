@@ -2,7 +2,7 @@ struct G193I_00552D00 { virtual void v0(); virtual void v1(); virtual void Relea
 struct G193E_00552D00 { int a; G193I_00552D00 *p; int c, d, e, f, g; };
 struct G193Sub_00552D00 { int x; void FUN_00552a20(); };
 struct G193_00552D00 {
-	char pad_0xad[0x34];
+	char unknown_0x00[0x34];
 	bool on;
 	char pad_0x35[0xa88 - 0x35];
 	G193I_00552D00 *m88;
@@ -10,7 +10,7 @@ struct G193_00552D00 {
 	G193E_00552D00 *vb;
 	G193E_00552D00 *ve;
 	G193E_00552D00 *vc;
-	char pad_0xad4[4];
+	char unknown_0xab4[4];
 	G193Sub_00552D00 sub;
 	void Shutdown_005110A0();
 	void Shutdown();

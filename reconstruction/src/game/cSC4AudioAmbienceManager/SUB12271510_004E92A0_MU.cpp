@@ -55,14 +55,14 @@ public:
 };
 cSC4AudioCOMDirector_004E92A0 *GetSC4AudioCOMDirector_004E92A0();
 
-#define VFN_004E92A0(n) virtual void vfn_##n();
-#define VFN4_004E92A0(n) VFN_004E92A0(n##0) VFN_004E92A0(n##4) VFN_004E92A0(n##8) VFN_004E92A0(n##C)
-#define VFN16(n) VFN4_004E92A0(n##0) VFN4_004E92A0(n##1) VFN4_004E92A0(n##2) VFN4_004E92A0(n##3)
-
 class cCellGrid_004E92A0   // class not identified
 {
 public:
-	VFN4_004E92A0(0x0) VFN4_004E92A0(0x1) VFN4_004E92A0(0x2) VFN4_004E92A0(0x3) VFN_004E92A0(0x40) VFN_004E92A0(0x44) VFN_004E92A0(0x48)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void PositionToCell(float x, float z, int *cellX, int *cellZ);  // +0x4C
 };
 
@@ -139,4 +139,3 @@ void cSC4AudioAmbienceManager_004E92A0::_UpdateAttentionRect()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

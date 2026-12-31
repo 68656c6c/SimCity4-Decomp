@@ -1,4 +1,3 @@
-//@@block 005F9560
 struct R5F9560_005F9560 { virtual void a0_005F9560(); virtual void a1_005F9560(); virtual void Release(); };
 struct P5F9560_005F9560 { virtual void a0_005F9560(); virtual void a1_005F9560(); virtual void Release(); virtual R5F9560_005F9560 *Snap(int a, int b, int c, int d, int e); };
 struct Q5F9560_005F9560 { virtual bool QI(unsigned id, P5F9560_005F9560 **out); };

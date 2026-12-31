@@ -1,4 +1,3 @@
-//@@block 00813C50
 #include <string>
 struct __declspec(novtable) Iv373f_00813C50 { virtual void f0_00813C50() = 0; };
 struct RZ373f_00813C50 : public Iv373f_00813C50, public std::string { void f0_00813C50(); unsigned rc; };
@@ -12,7 +11,7 @@ inline void Slash373f_00813C50(RZ373f_00813C50 &r)
     }
 }
 struct T373f_00813C50 {
-    char pad_0xad[0x1c];
+    char unknown_0x00[0x1c];
     RZ373f_00813C50 s;
     void F(RZ373f_00813C50 *o);
 };

@@ -42,4 +42,3 @@ void cSC4EffectsCollection_58A_0058A980::AddParticleDescription(const char *name
     *particles[index] = desc;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

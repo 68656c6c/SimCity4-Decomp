@@ -1,4 +1,3 @@
-//@@block 00615040
 struct Lk615040_00615040 { virtual void v0_00615040(); virtual void Lock(); virtual void Unlock(); };
 struct Pl615040_00615040 { virtual void p0_00615040(); virtual void Free(void *p); };
 extern char gLk615040raw_00615040[];
@@ -38,4 +37,3 @@ void H615040_00615040::Clear()
     count = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora

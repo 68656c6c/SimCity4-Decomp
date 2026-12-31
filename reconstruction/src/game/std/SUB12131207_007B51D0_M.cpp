@@ -13,4 +13,3 @@ struct E51
 };
 template void std::vector<E51>::_M_fill_insert(E51 *, size_t, const E51 &);
 // @place 007B51D0 ?_M_fill_insert@?$vector@UE51@@V?$allocator@UE51@@@_STL@@@_STL@@QAEXPAUE51@@IABU3@@Z
-// submitted: ploppable-llama; model claude-opus-5-5

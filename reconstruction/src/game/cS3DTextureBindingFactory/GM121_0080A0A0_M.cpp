@@ -1,9 +1,9 @@
 struct N121_0080A0A0 { N121_0080A0A0 *next, *prev; void *val; };
-struct R121_0080A0A0 { char pad_0xad[0x24]; unsigned size; };
-void __cdecl Free_0090CF63(void *p);
+struct R121_0080A0A0 { char unknown_0x00[0x24]; unsigned size; };
+void RZSTLFree(void *block);
 struct L121_0080A0A0 { N121_0080A0A0 *head; N121_0080A0A0 *Last() { return head->prev; } bool Empty() { return head->next == head; } };
 struct C121_0080A0A0 {
-    char pad_0xad[0x50];
+    char unknown_0x00[0x50];
     L121_0080A0A0 lst;
     unsigned used;
     int pad2[2];
@@ -24,7 +24,7 @@ void C121_0080A0A0::Adjust()
         R121_0080A0A0 *r = (R121_0080A0A0 *)n->val;
         pv->next = nx;
         nx->prev = pv;
-        Free_0090CF63(n);
+        RZSTLFree(n);
         count--;
         if (used > r->size)
             used -= r->size;

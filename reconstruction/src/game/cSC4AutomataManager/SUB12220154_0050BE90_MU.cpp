@@ -108,4 +108,3 @@ cAutomataExemplar_0050BE90 *cSC4AutomataManager_0050BE90::ChooseRandomExemplar(u
 }
 #pragma code_seg()
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

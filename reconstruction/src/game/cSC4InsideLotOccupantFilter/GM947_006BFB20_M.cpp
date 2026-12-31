@@ -1,4 +1,3 @@
-//@@block 006BFB20
 struct Z { unsigned a, b; void I_005ea080(); };
 struct Z2 : Z { int p3; char c0, c1, c2; };
 struct C {

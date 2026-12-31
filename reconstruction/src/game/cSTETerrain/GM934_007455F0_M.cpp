@@ -1,4 +1,3 @@
-//@@block 007455F0
 struct IO286 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void Do(void* p); };
 struct Ar286 {
     int a, b; IO286* io; short kind; short pad;
@@ -6,12 +5,11 @@ struct Ar286 {
     bool Open();
     ~Ar286();
 };
-void* __cdecl Alloc286_5e55e0(unsigned n);
 void __stdcall Arr286_41d490(void* p, unsigned sz, unsigned n, void (__cdecl* d)(void*));
 void* __cdecl Fill286_90ffb1(void* p, int v, unsigned n);
 void __cdecl Dtor286_741950(void*);
 struct S286_007455F0 {
-    char pad[0x5c]; unsigned cnt; char pad_0xad2[0xc]; char* arr;
+    char pad[0x5c]; unsigned cnt; char unknown_0x60[0xc]; char* arr;
     bool Load(void* src);
 };
 #pragma code_seg(".text$007455F0")
@@ -25,7 +23,7 @@ bool S286_007455F0::Load(void* src)
             if (arr == 0)
             {
                 unsigned n = cnt;
-                char* m = (char*)Alloc286_5e55e0(n * 0x24);
+                char* m = (char*)operator new(n * 0x24);
                 char* p;
                 if (m)
                 {
@@ -46,8 +44,7 @@ bool S286_007455F0::Load(void* src)
                 off = 0;
                 do
                 {
-                    IO286* c_100 = *(IO286* *)&a.io;
-                    c_100->Do(arr + off);
+                    (*(IO286* *)&a.io)->Do(arr + off);
                     i++;
                     off += 0x24;
                 }
@@ -59,9 +56,3 @@ bool S286_007455F0::Load(void* src)
     return false;
 }
 #pragma code_seg()
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSTETerrain/GM934_007455F0_M.cpp

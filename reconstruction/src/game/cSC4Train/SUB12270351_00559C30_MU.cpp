@@ -18,9 +18,9 @@ class cSC4Train_00559C30;
 class cSC4PathInfo_00559C30
 {
 public:
-	V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual const cPathPoints_00559C30 *GetPath(uint32_t key, int arg);                                  // +0x0c
-	V1
+	virtual void vfn_0x10();
 	virtual const cPathPoints_00559C30 *GetBestPath(int side, uint8_t direction, int kind, const cS3DVector3 &position,
 		uint32_t *key, int arg);                                                              // +0x14
 	virtual std::vector<uint32_t> GetPathsNearStartPoint(int side, const cS3DVector3 &position, uint8_t from, uint8_t to, float tolerance);   // +0x18
@@ -108,4 +108,3 @@ bool cSC4Train_00559C30::EnterNextTile(int arg)
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

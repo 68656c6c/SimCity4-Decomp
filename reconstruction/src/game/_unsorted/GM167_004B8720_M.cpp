@@ -5,7 +5,7 @@ struct G167E_4B8720_004B8720 { virtual void v0();virtual void v1();virtual void 
   virtual int Mode(); };
 extern G167E_4B8720_004B8720 *DAT_00b43dc4;
 struct G167V_4B8720_004B8720 {
-    char pad_0xad[0x30]; G167P_4B8720_004B8720 *m30; int pad2; int m38;
+    char unknown_0x00[0x30]; G167P_4B8720_004B8720 *m30; int pad2; int m38;
     bool OnMouseDownL(int a, int b, int c);
 };
 #pragma code_seg(".text$004B8720")

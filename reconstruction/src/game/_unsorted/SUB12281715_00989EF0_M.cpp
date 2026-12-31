@@ -40,4 +40,3 @@ void __cdecl RgbToHsvImpl(u8 r, u8 g, u8 b, u8 *h, u8 *s, u8 *v)
 	*h = (u8)RoundToInt(hue * 0.7083333f);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

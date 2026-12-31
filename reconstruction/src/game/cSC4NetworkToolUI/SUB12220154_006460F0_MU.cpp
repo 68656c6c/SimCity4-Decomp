@@ -71,4 +71,3 @@ void NetworkToolUI_006460F0::AddPoint(const GridPoint_006460F0 &point)
     view->SetPoints(&points);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

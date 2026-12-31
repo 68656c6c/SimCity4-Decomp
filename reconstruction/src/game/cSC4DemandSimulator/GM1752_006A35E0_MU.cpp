@@ -1,14 +1,13 @@
-//@@block 006A35E0
 #include <vector>
-extern "C" void *__cdecl F90CF54_006A35E0(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct Nd_006A35E0 { char c; char pad_u1[3]; Nd_006A35E0 *parent, *left, *right; };
 struct Nd2_006A35E0 { char c; char pad_u2[3]; Nd2_006A35E0 *parent, *left, *right; char pad_0x10[0x28 - 0x10]; };
 void __stdcall F464130(int a, int *b);
 struct Z6A_006A35E0 { virtual void z0(); };
 struct B1_006A35E0 { virtual void b0_006A35E0(); };
 struct B2_006A35E0 { virtual void c0_006A35E0(); };
-struct M_006A35E0_006A35E0 { Nd_006A35E0 *h; int n; M_006A35E0_006A35E0() : h(0) { h = (Nd_006A35E0 *)F90CF54_006A35E0(0x18); n = 0; h->c = 0; h->parent = 0; h->left = h; h->right = h; } };
-struct M2_006A35E0_006A35E0 { Nd2_006A35E0 *h; int n; M2_006A35E0_006A35E0() : h(0) { h = (Nd2_006A35E0 *)F90CF54_006A35E0(0x28); n = 0; h->c = 0; h->parent = 0; h->left = h; h->right = h; } };
+struct M_006A35E0_006A35E0 { Nd_006A35E0 *h; int n; M_006A35E0_006A35E0() : h(0) { h = (Nd_006A35E0 *)RZSTLAlloc(0x18); n = 0; h->c = 0; h->parent = 0; h->left = h; h->right = h; } };
+struct M2_006A35E0_006A35E0 { Nd2_006A35E0 *h; int n; M2_006A35E0_006A35E0() : h(0) { h = (Nd2_006A35E0 *)RZSTLAlloc(0x28); n = 0; h->c = 0; h->parent = 0; h->left = h; h->right = h; } };
 struct LN_006A35E0_006A35E0 { LN_006A35E0_006A35E0 *next, *prev; };
 struct L3_006A35E0_006A35E0 { LN_006A35E0_006A35E0 *head_006A35E0; LN_006A35E0_006A35E0 *Alloc_411B60_006A35E0(int a, int b); L3_006A35E0_006A35E0() { head_006A35E0 = 0; LN_006A35E0_006A35E0 *n = Alloc_411B60_006A35E0(1, 0); n->next = n; n->prev = n; head_006A35E0 = n; } };
 struct FV_006A35E0_006A35E0 : std::vector<float> { void F464130(unsigned n, const float &v); };

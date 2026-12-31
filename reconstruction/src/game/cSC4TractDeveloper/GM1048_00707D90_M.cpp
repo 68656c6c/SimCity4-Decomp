@@ -1,7 +1,5 @@
-//@@block 00707D90
-void* FUN_005e55e0(unsigned);
 struct CL707 {
-    static void* operator new(unsigned n) { return FUN_005e55e0(n); }
+    static void* operator new(unsigned n) { return ::operator new(n); }
     CL707();
     ~CL707();
     CL707& operator=(const CL707&);

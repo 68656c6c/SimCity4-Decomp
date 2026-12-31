@@ -13,4 +13,3 @@ typedef std::hash_map<unsigned short, std::list<tItem_00713DF0>::iterator> tIter
 #pragma code_seg(".text$00713DF0")
 template std::list<tItem_00713DF0>::iterator &tIteratorMap_00713DF0::operator[](const unsigned short &);
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

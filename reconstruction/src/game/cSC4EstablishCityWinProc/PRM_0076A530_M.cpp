@@ -1,4 +1,3 @@
-//@@block 0076A530
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,23 +5,23 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 extern char PTR_FUN_00a80810;
-void* FUN_0090cf54(unsigned);
-void FUN_0090cf63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct RZ76 {
   void* vt; char* b; char* e; char* cap; int x;
   void FUN_00578390();
-  __forceinline void Init() { b = 0; e = 0; cap = 0; char* p = (char*)FUN_0090cf54(8); b = p; e = p; cap = p + 8; *p = 0; vt = &PTR_FUN_00a80810; x = 0; }
-  __forceinline void Free() { vt = &PTR_FUN_00a80810; if (b) FUN_0090cf63(b); }
+  __forceinline void Init() { b = 0; e = 0; cap = 0; char* p = (char*)RZSTLAlloc(8); b = p; e = p; cap = p + 8; *p = 0; vt = &PTR_FUN_00a80810; x = 0; }
+  __forceinline void Free() { vt = &PTR_FUN_00a80810; if (b) RZSTLFree(b); }
 };
 struct Edit76 { virtual void s0(); virtual void AddRef(); virtual void Release(); V16 V16 V4 V4 V1 V1 virtual void GetText(RZ76* s); };
 struct Btn76 { V64 V4 virtual void Set(int a, int b); };
 struct Root76 { V16 V16 V1 V1 V1 virtual Btn76* GetChild(unsigned id); V1 virtual char Find(unsigned a, unsigned b, Edit76** out); };
-struct Own76 { V1 V1 V1 virtual Root76* GetRoot(); };
+struct Own76 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Root76* GetRoot(); };
 struct P76 {
   Edit76* p;
   __forceinline Edit76** PP() { if (p) { Edit76* q = p; p = 0; q->Release(); } return &p; }
 };
-struct Self76 { char pad_0xad[0x1c]; Own76* m1c; char FUN_0076a530(); };
+struct Self76 { char unknown_0x00[0x1c]; Own76* m1c; char FUN_0076a530(); };
 #pragma code_seg(".text$0076A530")
 char Self76::FUN_0076a530()
 {
@@ -73,8 +72,7 @@ char Self76::FUN_0076a530()
                     {
                         do
                         {
-                            char* c_22 = s2.b;
-                            if ((unsigned char)c_22[i] > 0x20)
+                            if ((unsigned char)s2.b[i] > 0x20)
                             {
                                 result = 1;
                                 break;

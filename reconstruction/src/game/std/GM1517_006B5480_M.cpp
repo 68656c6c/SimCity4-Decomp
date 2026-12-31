@@ -1,4 +1,3 @@
-//@@block 006B5480
 #include <algorithm>
 struct E_5480 { int a, b, c; };
 typedef bool (*C_5480)(const E_5480 &, const E_5480 &);

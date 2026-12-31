@@ -15,7 +15,7 @@ inline void G117E_Vec_0082CFF0::PushBack(const G117E_S_0082CFF0 &x)
     }
 }
 struct G117E_Ctx_0082CFF0 {
-    char pad_0xad0[0x44];
+    char unknown_0x00[0x44];
     G117E_S_0082CFF0 cur;
     char pad_0x54[0x88 - 0x54];
     G117E_Vec_0082CFF0 vec;
@@ -27,5 +27,3 @@ void G117E_Ctx_0082CFF0::Push()
     vec.PushBack(cur);
 }
 #pragma code_seg()
-
-// submitted: wave1-d; model claude-opus-5-5

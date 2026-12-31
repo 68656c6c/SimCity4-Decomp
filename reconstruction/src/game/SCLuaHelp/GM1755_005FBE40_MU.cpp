@@ -1,12 +1,10 @@
 #include <vector>
 typedef std::vector<unsigned long> G994_VecUL_005FBE40;
-//@@block 005FBE40
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct G994_Lua_005FBE40 {
     V4 V4 V1 V1 V1 virtual void Pop(int);
     V4 V4 V1 V1 V1 virtual double ToNumber(int);
@@ -31,18 +29,13 @@ bool __cdecl G994_ReadTableAsArray_005FBE40(G994_Lua_005FBE40* L, G994_VecUL_005
         int z = 0; ((G213V_006BDF10_005FBE40*)&v)->resize(n, z);
         for (int i = 1; i <= n; i++)
         {
+            L->RawGetI(idx, i);
             {
-                G994_Lua_005FBE40* c_25 = L;
-                c_25->RawGetI(idx, i);
-            }
-            G994_Lua_005FBE40* c_65 = L;
-            {
-                G994_Lua_005FBE40* c_37 = c_65;
-                if (!(c_37->IsNil(-1) != 0))
+                if (!(L->IsNil(-1) != 0))
                 {
-                    v[i - 1] = (long)c_37->ToNumber(-1);
+                    v[i - 1] = (long)L->ToNumber(-1);
                 }
-                c_37->Pop(1);
+                L->Pop(1);
             }
         }
         return true;

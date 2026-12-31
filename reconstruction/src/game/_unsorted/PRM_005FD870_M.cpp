@@ -1,4 +1,3 @@
-typedef unsigned int undefined4;
 bool __fastcall FUN_005fd870(int arg1, int _edx, int *arg2);
 int FUN_005da120(...);
 
@@ -29,7 +28,7 @@ bool __fastcall FUN_005fd870(int arg1, int _edx, int *arg2)
     {
         i2 = 0;
     }
-    VC1(arg2,9,*(undefined4 *)(arg1 + 0x18));
+    VC1(arg2,9,*(unsigned int *)(arg1 + 0x18));
     FUN_005da120(arg2,i2);
     c1 = VC0(arg2,18);
     return c1 == '\0';

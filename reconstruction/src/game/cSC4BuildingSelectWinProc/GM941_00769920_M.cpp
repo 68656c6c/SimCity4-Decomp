@@ -1,4 +1,3 @@
-//@@block 00769920
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,13 +6,17 @@ typedef unsigned int uint;
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct Str { void* vt; char* b; char* e; char* c; int x; Str* FUN_00578390(); };
-void FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 int FUN_0090f574(Str*, const char*, ...);
 struct Msg { uint type; uint a; uint b; uint c; };
 char FUN_0043f530(Msg*);
 char FUN_009afe69(void*, uint, int);
 char FUN_009afd9d(void*, uint, Str*);
-struct D { V4 V4 V4 virtual void s12(int); virtual int s13(); virtual void s14(uint); };
+struct D {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void s12(int); virtual int s13(); virtual void s14(uint); };
 extern D* DAT_00b43d24;
 struct W { V64 V4 V1 virtual void s69(); virtual void s70(); };
 struct cSC4BuildingSelectWinProc_00769920 {
@@ -79,7 +82,7 @@ char cSC4BuildingSelectWinProc_00769920::DoWinProcMessage(void* a1, Msg* m)
         FUN_0090f574(&s, "%d", d->s13());
         FUN_009afd9d(fc, 0xabc61589, &s);
         s.vt = (void*)0xa80810;
-        if (s.b) FUN_0090cf63(s.b);
+        if (s.b) RZSTLFree(s.b);
     }
     return 0;
 }

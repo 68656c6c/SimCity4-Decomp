@@ -1,4 +1,3 @@
-//@@block 006BF0D0
 struct G177_Msg_006BF0D0_006BF0D0 {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
     virtual unsigned GetType();
@@ -11,7 +10,7 @@ struct G177_P_006BF0D0_006BF0D0 { int vp; void Fn_006BE7B0(int a); };
 struct G177_S_006BF0D0_006BF0D0 {
     char pad_0x0[0x30 - 0];
     unsigned char f30;
-    char pad_0xad2[3];
+    char unknown_0x31[3];
     int f34;
     bool DoMessage(G177_Msg_006BF0D0_006BF0D0 *m);
 };
@@ -53,8 +52,3 @@ bool G177_S_006BF0D0_006BF0D0::DoMessage(G177_Msg_006BF0D0_006BF0D0 *m)
     return true;
 }
 #pragma code_seg()
-
-
-
-
-// submitted: wave6-a; model claude-opus-5-5

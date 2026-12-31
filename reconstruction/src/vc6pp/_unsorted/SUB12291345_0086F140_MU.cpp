@@ -82,4 +82,3 @@ void __cdecl MIX_initreverb(unsigned int rate, ReverbConfig_0086F140 *cfg)
     DAT_00b5288f_0086F140 = 2;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

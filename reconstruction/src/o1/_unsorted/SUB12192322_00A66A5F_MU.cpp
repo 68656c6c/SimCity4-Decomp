@@ -60,4 +60,3 @@ int cMpegX_00A66A5F::InitFrame()
     return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

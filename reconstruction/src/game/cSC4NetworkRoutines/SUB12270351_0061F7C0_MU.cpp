@@ -4,7 +4,6 @@
 #include "gzcom.h"
 #include "tCellRect.h"
 #include "cISC4ZoneManager.h"
-void *OperatorNew_005E55E0_0061F7C0(unsigned int size);   // 0x005E55E0
 struct cCell_0061F7C0 { int x, z; };
 class cRZCellMapBool_0061F7C0
 {
@@ -35,7 +34,7 @@ public:
 		mCells_0061F7C0.SetValue(column, row, value);
 	}
 
-	static void *operator new(unsigned int size) { return OperatorNew_005E55E0_0061F7C0(size); }
+	static void *operator new(unsigned int size) { return ::operator new(size); }
 
 	tCellRect mBounds_0061F7C0;
 	cRZCellMapBool_0061F7C0 mCells_0061F7C0;   // +0x10
@@ -65,7 +64,7 @@ class cDemolitionFilter_0061F7C0 : public cSC4OccupantFilter_0061F7C0   // vtabl
 public:
     virtual void AddRef();
     virtual void Release();
-    static void *operator new(unsigned int size) { return OperatorNew_005E55E0_0061F7C0(size); }
+    static void *operator new(unsigned int size) { return ::operator new(size); }
 };
 class cISC4Demolition_0061F7C0 { public: virtual void vfn_0x0_0061F7C0(); virtual void vfn_0x4_0061F7C0(); virtual void vfn_0x8_0061F7C0(); virtual void vfn_0xc_0061F7C0();
     virtual void vfn_0x10_0061F7C0(); virtual void vfn_0x14_0061F7C0();
@@ -155,4 +154,3 @@ bool ComputeDemolition_0061F7C0(const std::vector<cCell_0061F7C0> &cells, cSC4Ce
 	return tool->DemolishRegion(0, *region, 1, 0x2001, filter, result, arg4, 0, 0, 0);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

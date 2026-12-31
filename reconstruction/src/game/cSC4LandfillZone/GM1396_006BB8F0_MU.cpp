@@ -1,11 +1,9 @@
-//@@block 006BB8F0
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 extern "C" void __cdecl rz_free859_006BB8F0(void*);
 extern "C" void __cdecl del_arr859_006BB8F0(void*);

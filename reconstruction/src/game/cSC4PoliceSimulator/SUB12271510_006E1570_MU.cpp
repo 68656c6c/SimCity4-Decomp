@@ -141,4 +141,3 @@ void cSC4PoliceSimulator_006E1570_006E1570::DoOccupantRemoved(cISC4Occupant *occ
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

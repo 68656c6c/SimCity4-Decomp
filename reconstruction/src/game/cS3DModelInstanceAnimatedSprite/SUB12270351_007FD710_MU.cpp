@@ -53,4 +53,3 @@ bool cQuadShape_007FD710::Pick(int ray)
 	return FUN_007f6af0_007FD710(ray, &corners[2], &corners[3], &corners[0]);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

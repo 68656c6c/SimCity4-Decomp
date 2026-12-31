@@ -188,4 +188,3 @@ bool cSC4AudioScapeManager_004F7510::UpdateInstance(uint32_t layerId, uint32_t i
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

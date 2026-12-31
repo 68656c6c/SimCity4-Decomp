@@ -1,4 +1,3 @@
-//@@block 00509C40
 struct IZ9C40_00509C40 {
     virtual bool QueryInterface(unsigned iid, void **out);
     virtual int AddRef();
@@ -62,4 +61,3 @@ bool FUN_00509c40_00509C40(int key, List9C40_00509C40 *list, int unused, Src9C40
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

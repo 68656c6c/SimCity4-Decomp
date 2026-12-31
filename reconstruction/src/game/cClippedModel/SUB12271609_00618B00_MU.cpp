@@ -290,4 +290,3 @@ void cClippedModel_00618B00::Clip(const cS3DVector3 *low, const cS3DVector3 *hig
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

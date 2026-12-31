@@ -72,4 +72,3 @@ bool CreateScaledBuffer_007AE3D0(cIGZImageBuffer_007AE3D0 *source, cIGZImageBuff
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -25,5 +25,3 @@ void __cdecl F00827F30_00827F30(SA_827F30_00827F30 dst, SB_827F30_00827F30 src)
     while (--dst.h);
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: recorded draft never advances the source row (src + sp is computed into an unused local), so every row converts the first source row

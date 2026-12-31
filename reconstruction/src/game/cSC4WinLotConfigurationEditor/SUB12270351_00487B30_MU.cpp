@@ -29,7 +29,11 @@ public:
 class cNetworkManager_00487B30
 {
 public:
-	V4_00487B30(0) V4_00487B30(1) V4_00487B30(2) V4_00487B30(3) V4_00487B30(4)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50_00487B30(); virtual void vfn_0x54_00487B30();
 	virtual const char *GetNetworkName(int network);   // 0x58
 };
@@ -48,7 +52,12 @@ typedef std::vector<uint32_t> tIDList_00487B30;
 class cFamilyManager_00487B30
 {
 public:
-	V4_00487B30(0) V4_00487B30(1) V4_00487B30(2) V4_00487B30(3) V4_00487B30(4) V4_00487B30(5)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void GetBuildingExtents(const tIDList_00487B30 &families, cBounds2D_00487B30 &extents_00487B30);   // 0x60
 	virtual void GetFloraExtents(const tIDList_00487B30 &families, cBounds2D_00487B30 &extents_00487B30);      // 0x64
 	virtual void GetPropExtents(const tIDList_00487B30 &families, cBounds2D_00487B30 &extents_00487B30);       // 0x68
@@ -508,4 +517,3 @@ void cSC4WinLotConfigurationEditor_00487B30::DoLotConfigurationObjectMenu(int x,
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

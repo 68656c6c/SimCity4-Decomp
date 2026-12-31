@@ -4,10 +4,11 @@
 typedef unsigned int u32;
 extern "C" int __cdecl _vsnprintf(char *buf, unsigned size, const char *fmt, char *ap);
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-struct cF99FwI : Fill<10> { virtual void RemoveService(void *svc) = 0; };   // slot 10 (0x28)
+struct cF99FwI {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0;
+    virtual void RemoveService(void *svc) = 0; };   // slot 10 (0x28)
 cF99FwI *F99GetFw();   // 0x008793EC
 
 #include "cF99LockI.h"
@@ -28,11 +29,11 @@ struct cF99LogP
 	void Log3(u32 a, u32 b, const char *msg);             // 0x00934A6E (bound by address)
 	bool Shutdown();                                      // 0x00935228 (slot 9)
 
-	unsigned char pad_0xad[0x28];
+	unsigned char unknown_0x00[0x28];
 	cF99ListB list28;
 	unsigned char pad_0x2c[0x3C - 0x2C];
 	bool inited;                                          // +0x3C
-	unsigned char pad_0xad3d[3];
+	unsigned char unknown_0x3d[3];
 	cF99StrSet *set40;
 	cF99StrSet *set44;
 	unsigned char lockObj[8];                             // +0x48

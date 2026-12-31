@@ -74,4 +74,3 @@ void cShakeCommand::Parse(const ArgumentList *arguments, EffectsParser *parser)
         parser->components.back().flags |= 2;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

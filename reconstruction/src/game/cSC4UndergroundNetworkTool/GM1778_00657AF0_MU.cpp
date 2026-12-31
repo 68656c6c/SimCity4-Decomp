@@ -2,7 +2,7 @@
 #include "gzcom.h"
 struct G1778B_00657AF0_00657AF0 { bool FUN_00626d30_00657AF0(); };
 struct G1778_00657AF0_00657AF0 : G1778B_00657AF0_00657AF0 {
-    char pad_0xad[0x368];
+    char unknown_0x00[0x368];
     bool dirty;          // 0x368
     char pad_0x369[0x384 - 0x369];
     std::list<cIGZUnknown *> a;  // 0x384

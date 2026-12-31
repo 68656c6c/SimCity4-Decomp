@@ -1,19 +1,26 @@
-//@@block 004EF170
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 struct G995p_Unk_004EF170 { virtual void v0_004EF170(); virtual void AddRef(); virtual void Release(); };
 G995p_Unk_004EF170* __cdecl G995p_SS_004EF170();
-struct G995p_Data_004EF170 { V4 V4 V1 virtual int GetA(); V4 virtual int GetB(); V4 virtual unsigned GetTime(); };
-struct G995p_Msg_004EF170 { V4 virtual unsigned long GetType(); V1 virtual G995p_Data_004EF170* GetData(); };
-struct G995p_Snd_004EF170 { V4 V4 V1 V1 V1 virtual void Play(unsigned long, int, int, int, int); };
+struct G995p_Data_004EF170 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual int GetA();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual int GetB();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual unsigned GetTime(); };
+struct G995p_Msg_004EF170 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned long GetType(); virtual void vfn_0x14(); virtual G995p_Data_004EF170* GetData(); };
+struct G995p_Snd_004EF170 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Play(unsigned long, int, int, int, int); };
 __forceinline const float& G995p_min_004EF170(const float& a, const float& b) { return b < a ? b : a; }
 struct G995p_H_004EF170 {
     char pad_0x0[0x14];      // TODO(layout)
@@ -114,4 +121,3 @@ bool G995p_H_004EF170::HandleTorchControlMessages(G995p_Msg_004EF170* msg)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

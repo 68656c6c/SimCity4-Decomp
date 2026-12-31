@@ -1,21 +1,28 @@
-//@@block 0075E270
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct ILavaObj { V1 virtual void AddRef(); V4 virtual float GetF(); char pad_0xad[0x68]; int f6c; };
-struct IRefL { V1 virtual void AddRef(); };
+struct ILavaObj { virtual void vfn_0x00(); virtual void AddRef();
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual float GetF(); char unknown_0x04[0x68]; int f6c; };
+struct IRefL { virtual void vfn_0x00(); virtual void AddRef(); };
 struct IGetL { virtual bool Get(unsigned, void *); };
-struct IFindL { V4 V1 V1 V1 virtual IGetL *Find(unsigned); };
+struct IFindL {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual IGetL *Find(unsigned); };
 struct ITerrL { V64 V4 V4 virtual IFindL *f72(); V4 V4 V1 V1 V1 virtual ILavaObj *f84(); virtual IRefL *f85(); V4 V1 V1 V1 virtual int f93(); virtual int f94(); };
-struct IMsgL { V4 V1 virtual bool Add(void *, unsigned); };
+struct IMsgL {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool Add(void *, unsigned); };
 extern char g_b4d4e8;
 extern int g_b4d4ec;
 extern ITerrL *g_b43cec;
 extern IMsgL *g_b43ccc;
-struct LavaCell { unsigned char a, b, c, d; char pad_0xad[0x14]; };
+struct LavaCell { unsigned char a, b, c, d; char unknown_0x04[0x14]; };
 struct cSTEVolcanoLava {
     char pad_u1[0xc]; char sub[4]; bool inited; char pad_0x11[3];
     ILavaObj *f14; IRefL *f18; float f1c;

@@ -31,7 +31,7 @@ public:
 class cIGZWinImage_00438390 : public cIGZUnknown      // iid 0xC12CEA13
 {
 public:
-	SLOT_00438390(c)
+	virtual void vfn_0x0c();
 	virtual void SetImage(cIGZBuffer *image);        // +0x10
 };
 class cIGZWinButton_00438390 : public cIGZUnknown     // iid 0x22BA0121
@@ -58,9 +58,13 @@ bool CreateWindowFromKey_00438390(const cGZPersistResourceKey &key, cIGZWin *par
 class cSC4MySim_00438390
 {
 public:
-	SLOT4_00438390(0) SLOT4_00438390(1) SLOT4_00438390(2) SLOT4_00438390(3) SLOT_00438390(40) SLOT_00438390(44) SLOT_00438390(48)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual int vfn_0x4c();                                                   // +0x4c
-	SLOT_00438390(50) SLOT_00438390(54)
+	virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual uint32_t GetBitmapID();                                             // +0x58
 	virtual const cRZString &GetBitmapFile();                                   // +0x5c
 };
@@ -77,7 +81,7 @@ extern cISC4App *gSC4App_00438390;                                              
 class cSC4MySimInputControlChangeHouse_00438390
 {
 public:
-	SLOT_00438390(0) SLOT_00438390(4) SLOT_00438390(8)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual bool Init();                                                       // +0x0c
 	bool Init(cSC4MySimOccupant_00438390 *occupant);
 	char pad_0x04[0x18];
@@ -150,4 +154,3 @@ bool cSC4MySimInputControlChangeHouse_00438390::Init(cSC4MySimOccupant_00438390 
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

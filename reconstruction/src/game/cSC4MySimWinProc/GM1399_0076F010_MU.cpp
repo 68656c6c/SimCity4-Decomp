@@ -1,5 +1,4 @@
-//@@block 0076F010
-void __cdecl FUN_0090cf63_0076F010(void *p);
+void RZSTLFree(void *block);
 struct Ref7_0076F010 { virtual void v0_0076F010(); virtual void v1_0076F010(); virtual void Release(); };
 struct RP7_0076F010 { Ref7_0076F010 *p; void D() { if (p) p->Release(); } };
 struct Nd7_0076F010 { int a; Nd7_0076F010 *parent; Nd7_0076F010 *left; Nd7_0076F010 *right; };
@@ -7,7 +6,7 @@ struct Tree7_0076F010 { Nd7_0076F010 *head; unsigned count; void Erase(Nd7_0076F
 struct Vec7_0076F010 { int *b; void Clr(); };
 struct Base7_0076F010 { void D(); };
 struct C7_0076F010 {
-    char pad_0xad0[0x10];
+    char unknown_0x00[0x10];
     Ref7_0076F010 *r10, *r14, *r18;
     RP7_0076F010 arr[5];
     int pad1[2];
@@ -34,10 +33,10 @@ void C7_0076F010::F()
         tt->head->right = tt->head;
         tt->count = 0;
     }
-    if (tt->head) FUN_0090cf63_0076F010(tt->head);
+    if (tt->head) RZSTLFree(tt->head);
     Vec7_0076F010 *v = &v38;
     v->Clr();
-    if (v->b) FUN_0090cf63_0076F010(v->b);
+    if (v->b) RZSTLFree(v->b);
     RP7_0076F010 *q = &arr[5];
     int n = 5;
     do {

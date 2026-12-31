@@ -90,7 +90,11 @@ struct cEffectTint_004C2660                       // names follow the use in thi
 class cNetworkInfo_004C2660
 {
 public:
-	SLOT4_004C2660(0x0) SLOT4_004C2660(0x1) SLOT4_004C2660(0x2) SLOT4_004C2660(0x3) SLOT4_004C2660(0x4)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual bool vfn_0x50();                                   // +0x50
 };
 class cCity_004C2660
@@ -106,13 +110,15 @@ public:
 class cLotConfiguration_004C2660
 {
 public:
-	SLOT4_004C2660(0x0) SLOT_004C2660(0x10) SLOT_004C2660(0x14) SLOT_004C2660(0x18)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void GetSize(uint32_t *width, uint32_t *depth);    // +0x1c
 };
 class cLotConfigurationManager_004C2660
 {
 public:
-	SLOT4_004C2660(0x0) SLOT4_004C2660(0x1)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual cLotConfiguration_004C2660 *GetLotConfiguration(int id);    // +0x20
 };
 class cSC4LocalGridHelper_004C2660
@@ -130,7 +136,8 @@ typedef std::vector<cRZAutoRefCount<cISC4VisualEffect> > EffectVector_004C2660;
 class cSC4ViewInputControlPlaceLot_004C2660
 {
 public:
-	SLOT4_004C2660(0x0) SLOT4_004C2660(0x1)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void SetCursor(uint32_t id);                       // +0x20
 	char pad_0x04[0x30 - 0x4];
 	int lotType;                                               // +0x30
@@ -293,6 +300,3 @@ void cSC4ViewInputControlPlaceLot_004C2660::SetVisualUserFeedback(bool placeable
 		SetCursor(placeable ? 0x417ee36b : 0x88e70b76);
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: rotation constant was pi/2 instead of the binary's 1.570795

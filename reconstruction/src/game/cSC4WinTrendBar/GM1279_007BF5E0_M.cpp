@@ -1,4 +1,3 @@
-//@@block 007BF5E0
 #include <vector>
 struct G315_I1 { virtual void i1(); };
 struct G315_W { G315_W(); virtual void w(); char pad_u1[0xd4]; };

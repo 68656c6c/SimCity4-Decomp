@@ -1,4 +1,3 @@
-//@@block 00742660
 struct Rect2660_00742660 { int a, b; unsigned c, d; };
 struct View2660_00742660 { void GetVisibleEdges(int* first, int* second); };   // 0x7F7750
 extern View2660_00742660* g_b43dd8_00742660;
@@ -81,4 +80,3 @@ void cSTETerrain_00742660::ComputeMinAndMaxAltitudeForTerrainRedisplay(const Rec
         *mx = m7c;
 }
 #pragma code_seg()
-// submitted: noratheexplora

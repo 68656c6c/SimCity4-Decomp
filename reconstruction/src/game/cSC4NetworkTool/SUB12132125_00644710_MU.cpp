@@ -1,4 +1,3 @@
-//@@block 00644710
 #include <hash_map>
 struct Sat_00644710 {
     void FUN_0065fb60(int, int);
@@ -9,7 +8,7 @@ struct Sat_00644710 {
 struct Tun_00644710 { char p[0x100]; float s100; float s104; };
 struct Cell_00644710 { char p[0x56]; int a58[4]; char pad_0x68[0xa8 - 0x68]; int a8[4]; };
 struct Off_00644710 { int x; int y; };
-struct BVec_00644710 { unsigned char* b; unsigned char* e; char pad_0xad[4]; unsigned size() const { return e - b; } unsigned char operator[](unsigned i) const { return b[i]; } };
+struct BVec_00644710 { unsigned char* b; unsigned char* e; char unknown_0x08[4]; unsigned size() const { return e - b; } unsigned char operator[](unsigned i) const { return b[i]; } };
 struct HVal_00644710 {
     char pad_u1[0x4c]; Off_00644710* b4c; Off_00644710* b50; char pad_0x54[0x9c - 0x54];
     BVec_00644710 d; int a8; int ac; int b0;
@@ -128,8 +127,3 @@ void NTool_00644710::FUN_00644710(Sat_00644710* sat)
     }
 }
 #pragma code_seg()
-// submitted: devol-tool; model none (volatile removed by script)
-// improves: 00644710
-// cleaner: volatile removed (automatic)
-// submitted: noratheexplora
-// fixes-bug: HVal_00644710 field offsets were wrong (b4c at 0x40 instead of 0x4c, a8/ac/b0 shifted by padding) and At() took a char

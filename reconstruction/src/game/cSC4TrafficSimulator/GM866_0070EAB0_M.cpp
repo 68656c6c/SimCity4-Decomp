@@ -2,14 +2,13 @@ extern int DAT_00ab31a8[];
 extern int DAT_00ab325c[];
 extern int DAT_00ab326c[];
 extern unsigned short DAT_00b0d470[];
-//@@block 0070EAB0
 extern int DAT_00ab31a8[];
 extern int DAT_00ab325c[];
 extern int DAT_00ab326c[];
 extern unsigned short DAT_00b0d470[];
 struct Cell70E { unsigned short w[18]; unsigned short d[4]; unsigned short pad; };
 struct T70E {
-    char pad_0xad0[0x58]; Cell70E *cells;
+    char unknown_0x00[0x58]; Cell70E *cells;
     char pad_0x5c[0x18c - 0x5c]; int x0, y0, x1, y1;
     void Set(int x, int y, int a, int b, int c);
 };

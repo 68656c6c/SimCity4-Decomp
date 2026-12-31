@@ -2,7 +2,7 @@
 struct tObj;
 typedef void (__stdcall *tFn)(tObj *);
 struct tObj { tFn *vt; };
-struct tFilter { char pad_0xad[0x3c]; tObj *a; tObj *b; tObj *c; };
+struct tFilter { char unknown_0x00[0x3c]; tObj *a; tObj *b; tObj *c; };
 
 #pragma code_seg(".text$0086CD90")
 void SFILTER_dsrvstop(tFilter *f)

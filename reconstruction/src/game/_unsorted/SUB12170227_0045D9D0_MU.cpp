@@ -259,8 +259,3 @@ void FUN_0045d9d0_0045D9D0()
     DAT_00b43d58_0045D9D0->AddCallback(FUN_0045d310_0045D9D0, DAT_00b43d58_0045D9D0);
 }
 #pragma code_seg()
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -29,4 +29,3 @@ int lib_A263C0(char *p, int *first, int bits, int fmt)
 	return cnt;
 }
 #pragma code_seg()
-// submitted: m3-a; model opus

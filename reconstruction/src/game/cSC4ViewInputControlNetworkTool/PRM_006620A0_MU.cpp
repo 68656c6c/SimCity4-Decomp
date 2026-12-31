@@ -1,8 +1,5 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_006620A0 { T v; W_prmw_006620A0() {} W_prmw_006620A0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_006620A0 &operator=(T x) { v = x; return *this; } };
-// ---- end generated types ----
-//@@block 006620A0
-struct cSC4ViewInputControl_6620A0_006620A0 { cSC4ViewInputControl_6620A0_006620A0(); virtual void c0_006620A0(); char pad_0xad[0x24]; };
+struct cSC4ViewInputControl_6620A0_006620A0 { cSC4ViewInputControl_6620A0_006620A0(); virtual void c0_006620A0(); char unknown_0x04[0x24]; };
 struct I28_6620A0_006620A0 { virtual void i0_006620A0(); };
 struct cSC4LocalGridHelper_6620A0_006620A0 { cSC4LocalGridHelper_6620A0_006620A0() { Init(); } void Init(); int x; };
 struct G1_6620A0_006620A0 {

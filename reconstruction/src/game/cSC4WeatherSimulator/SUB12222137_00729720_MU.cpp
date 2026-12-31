@@ -3,17 +3,17 @@
 #include "cS3DVector2.h"
 #include "cIGZSerializable.h"
 #include "cISC4WeatherSimulator.h"
-#define SLOT_00729720(n) virtual void vfn_0x##n();
-#define SLOT4_00729720(n) SLOT_00729720(n##0) SLOT_00729720(n##4) SLOT_00729720(n##8) SLOT_00729720(n##c)
 
 class cIGZMessage2Standard_00729720
 {
 public:
-	SLOT4_00729720(0)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual unsigned int GetType();                     // +0x10
-	SLOT_00729720(14) SLOT_00729720(18) SLOT_00729720(1c) SLOT_00729720(20)
+	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual unsigned int GetData1();                    // +0x24
-	SLOT_00729720(28) SLOT_00729720(2c) SLOT4_00729720(3) SLOT_00729720(40) SLOT_00729720(44) SLOT_00729720(48)
+	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual void vfn_0x48();
 	virtual int GetData3();                             // +0x4c
 };
 class cRZDate_00729720
@@ -42,7 +42,7 @@ struct cWind_00729720
 		}
 	}
 };
-class cIGZMessageTarget2_00729720 { public: SLOT_00729720(00) SLOT_00729720(04) SLOT_00729720(08) virtual bool DoMessage(cIGZMessage2Standard_00729720 *message); };
+class cIGZMessageTarget2_00729720 { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool DoMessage(cIGZMessage2Standard_00729720 *message); };
 class cSC4WeatherSimulator_00729720 : public cISC4WeatherSimulator, public cIGZSerializable, public cIGZMessageTarget2_00729720
 {
 public:
@@ -94,4 +94,3 @@ bool cSC4WeatherSimulator_00729720::DoMessage(cIGZMessage2Standard_00729720 *mes
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

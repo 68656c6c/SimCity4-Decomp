@@ -1,4 +1,3 @@
-//@@block 006DF820
 struct G1519P_006DF820_006DF820;
 struct G1519O_006DF820_006DF820 {
     virtual void v0_006DF820(); virtual void v1_006DF820(); virtual void v2_006DF820(); virtual void v3(); virtual void v4(); virtual void v5_006DF820();

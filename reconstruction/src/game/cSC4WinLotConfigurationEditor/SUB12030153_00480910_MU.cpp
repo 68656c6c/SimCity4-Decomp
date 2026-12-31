@@ -9,12 +9,12 @@
 #define V64 V16 V16 V16 V16
 typedef std::vector<unsigned long> ULVec_00480910;
 extern void* const vt_a80810_00480910[];
-extern "C" void* FUN_0090cf54_00480910(unsigned);
-extern "C" void FUN_0090cf63_00480910(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct RZStrBuf_00480910 {
     char* b; char* e; char* c;
-    __forceinline RZStrBuf_00480910() { b = 0; e = 0; c = 0; char* p = (char*)FUN_0090cf54_00480910(8); b = p; e = p; c = p + 8; *p = 0; }
-    __forceinline ~RZStrBuf_00480910() { if (b) FUN_0090cf63_00480910(b); }
+    __forceinline RZStrBuf_00480910() { b = 0; e = 0; c = 0; char* p = (char*)RZSTLAlloc(8); b = p; e = p; c = p + 8; *p = 0; }
+    __forceinline ~RZStrBuf_00480910() { if (b) RZSTLFree(b); }
     __forceinline const char* data() const { return b; }
     __forceinline int size() const { return e - b; }
 };
@@ -40,15 +40,25 @@ struct LV646_00480910 {
     virtual void SetText(int, long, const char*, int, int, int);
 };
 struct G2646_00480910 {
-    V4 V1 V1 virtual void Pop(Dlg646_00480910*);
-    V1 V1 V1 virtual void Push(Dlg646_00480910*, int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Pop(Dlg646_00480910*);
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void Push(Dlg646_00480910*, int);
 };
-struct Mgr646_00480910 { V16 V4 V4 V1 V1 V1 virtual void GetIDs(ULVec_00480910*); };
+struct Mgr646_00480910 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void GetIDs(ULVec_00480910*); };
 struct Win646_00480910 {
     V16 V16 V4 V1 virtual void Focus(void*);
     V1 V1 V1 virtual unsigned DoModal(Dlg646_00480910*);
 };
-struct Cfg646_00480910 { char pad_0xad[0x9c]; ULVec_00480910 walls; };
+struct Cfg646_00480910 { char unknown_0x00[0x9c]; ULVec_00480910 walls; };
 extern void* g_parent646_00480910;
 extern Mgr646_00480910* g_mgr646_00480910;
 extern G2646_00480910* g_g2646_00480910;
@@ -138,4 +148,3 @@ bool Ed646_00480910::DoSet()
     }
     return result;
 }
-// submitted: wave13-c; model claude-opus-5-5

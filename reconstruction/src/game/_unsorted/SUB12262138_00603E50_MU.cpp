@@ -59,4 +59,3 @@ bool GrowBitGridRows_00603E50(unsigned int *bits, const unsigned int *mask, int 
 	return changed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

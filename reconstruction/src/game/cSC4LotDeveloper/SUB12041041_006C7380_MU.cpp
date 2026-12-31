@@ -1,4 +1,3 @@
-//@@block 006C7380
 #include <deque>
 typedef unsigned int uint32_6C7380_006C7380;
 struct cIGZUnknown_6C7380_006C7380 { virtual bool QueryInterface(uint32_6C7380_006C7380, void **); virtual uint32_6C7380_006C7380 AddRef(); virtual uint32_6C7380_006C7380 Release(); };
@@ -148,4 +147,3 @@ bool cSC4Simulator_6C7380_006C7380::Shutdown()
     return true;
 }
 #pragma code_seg()
-// submitted: wave28-a; model claude-opus-5-5

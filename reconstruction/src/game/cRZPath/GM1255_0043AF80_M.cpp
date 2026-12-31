@@ -1,8 +1,7 @@
-//@@block 0043AF80
-void __cdecl FUN_0090cf63(void *);
+void RZSTLFree(void *block);
 struct gm1255_Buf_43AF80 {
     void *b; int e, c;
-    __forceinline ~gm1255_Buf_43AF80() { if (b) FUN_0090cf63(b); }
+    __forceinline ~gm1255_Buf_43AF80() { if (b) RZSTLFree(b); }
 };
 struct gm1255_Str_43AF80 {
     virtual void v0();

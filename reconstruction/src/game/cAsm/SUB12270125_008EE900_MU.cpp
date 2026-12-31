@@ -54,4 +54,3 @@ void cAsm_008EE900::Mmx0FEF_8EE900(int a, int b)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

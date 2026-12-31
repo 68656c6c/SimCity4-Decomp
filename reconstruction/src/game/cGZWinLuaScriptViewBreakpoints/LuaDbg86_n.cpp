@@ -6,10 +6,6 @@
 
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 class cIGZWinMgr; class cIGZKeyboard; class cIGZWin; class cIGZString; struct cRZRect; struct cRZPoint;
 class cIGZWinKeyAccelerator; class cIGZCursor; class cIGZWinDraw; class cIGZBuffer; class cIGZVariant;
 class cIGZWinMessageFilter;
@@ -268,7 +264,11 @@ virtual void s13()=0;
 virtual void s14()=0;
 virtual void s15()=0;
 virtual void v16(int a)=0; };
-struct cIWSvc : Fill<11> { virtual cIWO *v11(const cIGZString &s, int a, int b, int c, int d) = 0; };
+struct cIWSvc {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0;
+    virtual cIWO *v11(const cIGZString &s, int a, int b, int c, int d) = 0; };
 struct cIWC3 { virtual void s0()=0; virtual void s1()=0; virtual uint32_t Release()=0;
 virtual void s3()=0;
 virtual void s4()=0;
@@ -351,7 +351,7 @@ virtual void v79(int a, const cIGZString &s)=0;
 cIWSvc *GetSvc913d22();
 struct WinZ : cWinV
 {
-	char pad_0xad[0x130];
+	char unknown_0x04[0x130];
 	cRZAutoRefCount<cIWC3> f134;
 	void Create8B0D30();
 	void Create8B0E00();

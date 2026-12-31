@@ -25,7 +25,7 @@ struct G137P_00529AF0 {
 	virtual bool Multi();
 };
 struct G137M_00529AF0 {
-	char pad_0xad[0x9f4];
+	char unknown_0x00[0x9f4];
 	G137P_00529AF0* src;
 	char pad_0x9f8[0xa60 - 0x9f8];
 	unsigned idx;

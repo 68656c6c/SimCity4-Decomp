@@ -1,11 +1,4 @@
-//@@block 0068E6B0
 typedef unsigned int uint;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 void __cdecl Free_(void*);
 struct RZStrI {
 	int vt; char* b; char* e; char* c; int rc;
@@ -13,15 +6,19 @@ struct RZStrI {
 	__forceinline ~RZStrI() { vt = 0xa80810; if (b) Free_(b); }
 };
 struct Eff {
-	V1
+	virtual void vfn_0x00();
 	virtual void AddRef();
-	V1
+	virtual void vfn_0x08();
 	virtual void Init();
-	V1 V1
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void SetId(uint);
-	V1 V1
+	virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual void Set24(int);
-	V16 V1
+	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+	virtual void vfn_0x68();
 	virtual void Set6c(int);
 };
 struct RawA {
@@ -40,10 +37,19 @@ struct RawB {
 		b8 = 0; c = 0; id = 0x49b9e605; x18 = 0; x38 = 0; x3c = 0; x40 = 0;
 	}
 };
-struct Ref { V1 virtual void AddRef(); };
-struct MsgServ { V1 virtual void AddRef(); V1 V1 V1 virtual void Sub(void*, uint); };
-struct Sys { V16 V1 V1 V1 virtual void Reg(void*, int, RZStrI&, int); };
-struct COM { V4 V1 virtual void Get(uint, uint, void**); };
+struct Ref { virtual void vfn_0x00(); virtual void AddRef(); };
+struct MsgServ { virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void Sub(void*, uint); };
+struct Sys {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void Reg(void*, int, RZStrI&, int); };
+struct COM {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(uint, uint, void**); };
 struct AutoRef { void* p; __forceinline AutoRef() { p = 0; } ~AutoRef(); };
 struct IntVec { void resize(uint, const int&); };
 extern char g_b47b5d;

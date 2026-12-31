@@ -30,4 +30,3 @@ void AddMultiTypeIntersectionSolution_0063D080(int, ZRS_0063D080_0063D080* line,
     *map->Get(&key) = v;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

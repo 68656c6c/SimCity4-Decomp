@@ -11,7 +11,10 @@
 #define SLOT_0060FC30(n) virtual void vfn_0x##n();
 #define SLOT4_0060FC30(n) SLOT_0060FC30(n##0) SLOT_0060FC30(n##4) SLOT_0060FC30(n##8) SLOT_0060FC30(n##c)
 
-class cS3DOccupantModel_0060FC30 { public: SLOT4_0060FC30(0) SLOT4_0060FC30(1) virtual void GetPosition(cS3DVector3 &position); };   // +0x20
+class cS3DOccupantModel_0060FC30 { public:
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPosition(cS3DVector3 &position); };   // +0x20
 class cISC4Occupant_0060FC30 : public cIGZUnknown             // iid 0xA821EF94
 {
 public:
@@ -205,4 +208,3 @@ bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard *message)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

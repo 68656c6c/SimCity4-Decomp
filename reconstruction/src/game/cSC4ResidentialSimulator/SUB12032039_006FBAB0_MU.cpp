@@ -4,7 +4,6 @@
 #include "cIGZPersistResource.h"
 #include "cIGZPersistResourceManager.h"
 
-//@@block 006FBAB0
 typedef unsigned int uint;
 typedef std::vector<SC4Point<float> > PtVec_006FBAB0;
 struct cISCPropertyHolder_006FBAB0;
@@ -137,4 +136,3 @@ void cSC4ResSim_006FBAB0::ReadTunables()
     }
 }
 #pragma code_seg()
-// submitted: wave20-b; model claude-opus-5-5

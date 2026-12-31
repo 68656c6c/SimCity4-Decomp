@@ -14,4 +14,3 @@ int __cdecl SNDPLATFORM_removetimbre(Sn79_0086DC00 *s)
     return C79_0086A900_0086DC00(t->f4);
 }
 #pragma code_seg()
-// submitted: trial-user

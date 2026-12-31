@@ -28,4 +28,3 @@ struct E683_00683640 { int a, b, c; E683_00683640(const E683_00683640 &o) : a(o.
 typedef std::vector<E683_00683640, A683_00683640<E683_00683640> > V683_00683640;
 
 template V683_00683640::vector(const V683_00683640 &);
-// submitted: t1-a; model opus

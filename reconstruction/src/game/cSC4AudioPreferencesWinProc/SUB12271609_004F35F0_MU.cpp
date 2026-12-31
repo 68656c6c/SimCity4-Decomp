@@ -61,7 +61,8 @@ public:
 class cSoundPlayer_004F2140 : public cIGZUnknown
 {
 public:
-	SLOT_004F2140(0x0c) SLOT4_004F2140(0x1) SLOT_004F2140(0x20) SLOT_004F2140(0x24) SLOT_004F2140(0x28)
+	virtual void vfn_0x0c() = 0; virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
+	virtual void vfn_0x1c() = 0; virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0;
 	virtual void Play(int count, uint32_t soundID, int arg3, int arg4, int arg5) = 0;   // +0x2c
 };
 extern cSoundPlayer_004F2140 *gSoundPlayer_004F2140;   // 0x00B43CB8
@@ -71,7 +72,7 @@ extern cISC4App *gApp_004F2140;   // 0x00B43C94
 class cIGZFrameWork_004F2140 : public cIGZUnknown
 {
 public:
-	SLOT_004F2140(0x0c) SLOT_004F2140(0x10)
+	virtual void vfn_0x0c() = 0; virtual void vfn_0x10() = 0;
 	virtual bool GetSystemService(uint32_t serviceID, uint32_t iid, void **outPtr) = 0;   // +0x14
 };
 cIGZFrameWork_004F2140 *RZGetFrameWork_004F2140();   // 0x008793EC
@@ -454,4 +455,3 @@ bool cSC4AudioPreferencesWinProc_004F2140::HandleControlMessage(uint32_t control
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

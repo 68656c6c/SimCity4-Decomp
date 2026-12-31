@@ -7,4 +7,3 @@ int G20GetCurFrame_0086D970(int i)
     return g_b50900_0086D970[i].getpos(g_b50900_0086D970[i].h);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

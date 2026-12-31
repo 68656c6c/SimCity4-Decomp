@@ -1,10 +1,8 @@
-//@@block 00633030
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Occ_00633030 { V1 virtual void AddRef(); virtual void Release(); V4 V1 virtual char f8(unsigned); V1 V1 V1 virtual int f12(); V4 virtual char f17(); V4 virtual char f22(int); V4 V4 V1 V1 V1 virtual void f34(void*); V1 V1 V1 virtual int f38(int); V16 V4 V4 V4 V1 V1 virtual char f69(); };
 struct Info {
   int x,z,v8; Occ_00633030* occ; char b10; int i14; int arr[13]; int i4c; char b50,b51,b52,b53,b54,b55,b56,b57; int q58[4]; int r[8]; int s[8]; int c0,c1,c2,c3; int e;
@@ -73,8 +71,7 @@ Info* Tool_00633030::FUN_00633030(unsigned cell)
     info.b56=o->f8(0x200000);
     info.b57=0;
     info.e=-1;
-    Occ_00633030* c_37 = o;
-    c_37->f34(info.q58);
+    o->f34(info.q58);
     i=0;
     {
         do
@@ -103,4 +100,3 @@ Info* Tool_00633030::FUN_00633030(unsigned cell)
     }
 }
 #pragma code_seg()
-// submitted: x4-a; model claude-opus-5-5

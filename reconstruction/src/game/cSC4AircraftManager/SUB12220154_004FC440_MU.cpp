@@ -58,8 +58,18 @@ __forceinline IdList_004FC440::iterator FindId_004FC440(IdList_004FC440::iterato
 }
 struct OccupantKey_004FC440 { int a; int id; };
 struct R830_004FC440 { int v; R830_004FC440(); R830_004FC440(const R830_004FC440 &); };
-struct D98_830_004FC440 { V16 V4 V1 V1 virtual bool s22(int); V1 V1 virtual R830_004FC440 s25(int); };
-struct D78_830_004FC440 { V4 V1 V1 V1 virtual bool s7(int); V1 V1 virtual R830_004FC440 s10(int); };
+struct D98_830_004FC440 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual bool s22(int); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual R830_004FC440 s25(int); };
+struct D78_830_004FC440 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual bool s7(int); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual R830_004FC440 s10(int); };
 struct cSC4Aircraft_004FC440 {
     V4 V4 V1 V1 virtual void s10(cS3DVector3 *);
     V16 V16 V4 V4 V1 virtual void s52(int, int, float, int, int, int, int);
@@ -67,9 +77,23 @@ struct cSC4Aircraft_004FC440 {
     int f1e4;
 };
 struct Obj830_004FC440 { V16 V16 V16 V1 virtual void s49(IdList_004FC440 *); };
-struct D08_830_004FC440 { V4 V4 V4 V1 V1 virtual Obj830_004FC440 *s14(int); };
+struct D08_830_004FC440 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual Obj830_004FC440 *s14(int); };
 struct LS830_004FC440 { V16 V16 V16 virtual void s48(IdList_004FC440 *); };
-struct CF4_830_004FC440 { V4 V4 V1 V1 V1 virtual bool s11(float, float); V1 virtual float s13(float, float); V4 V4 V4 V1 V1 V1 virtual float s29(); };
+struct CF4_830_004FC440 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual bool s11(float, float); virtual void vfn_0x30(); virtual float s13(float, float);
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual float s29(); };
 extern D98_830_004FC440 *DAT_00b43d98_004FC440;
 extern D78_830_004FC440 *DAT_00b43d78_004FC440;
 extern D08_830_004FC440 *DAT_00b43d08_004FC440;
@@ -80,7 +104,12 @@ extern int DAT_00b098dc_004FC440;
 struct TN2_830_004FC440 { int c; TN2_830_004FC440 *p, *l, *r; int key; cSC4Aircraft_004FC440 *val; };
 struct MapIt830_004FC440 { TN2_830_004FC440 *n; int FUN_005d17c0(); };
 struct cSC4AircraftManager_004FC440 {
-    V16 V1 V1 V1 virtual bool s19_004FC440(int, cS3DVector3 *);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual bool s19_004FC440(int, cS3DVector3 *);
     char pad[0xa88 - 4];
     TN2_830_004FC440 *fa88;
     cSC4Aircraft_004FC440 *CreateAircraft(int, OccupantKey_004FC440 *k, int a3, int, int, int, int);
@@ -168,4 +197,3 @@ cSC4Aircraft_004FC440 *cSC4AircraftManager_004FC440::CreateAircraft(int, Occupan
     return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

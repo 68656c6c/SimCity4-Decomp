@@ -38,4 +38,3 @@ void __cdecl FUN_00838A60(Span_00838A60 *spans, int count, cGZBufferSurfaceDesc 
     } while (--count);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

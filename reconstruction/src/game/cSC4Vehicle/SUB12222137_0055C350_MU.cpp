@@ -40,4 +40,3 @@ void cSC4Vehicle_0055C350::Check2DIntersection(float x1, float z1, float x2, flo
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

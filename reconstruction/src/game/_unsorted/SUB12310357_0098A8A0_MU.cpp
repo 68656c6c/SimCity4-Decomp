@@ -29,4 +29,3 @@ void __cdecl HlsToRgb98A8A0(uint8_t h, uint8_t l, uint8_t s, uint8_t *r, uint8_t
 	*b = (uint8_t)Hue2RGB98A9A0(m1, m2, hue - 120.0);
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

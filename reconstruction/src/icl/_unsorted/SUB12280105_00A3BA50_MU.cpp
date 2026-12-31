@@ -82,4 +82,3 @@ void lib_A3BA50_00A3BA50(float *in, int *out)
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

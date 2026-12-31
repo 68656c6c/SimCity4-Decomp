@@ -725,4 +725,3 @@ void cSC4View3DWin_007F4690_007F4690::HandleButtonActivated(cIGZWin_007F4690_007
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

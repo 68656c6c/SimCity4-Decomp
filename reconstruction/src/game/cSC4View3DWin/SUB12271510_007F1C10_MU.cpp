@@ -1076,4 +1076,3 @@ bool cSC4View3DWin_007F1C10::ProcessCommand(uint32_t command, cIGZCommandParamet
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

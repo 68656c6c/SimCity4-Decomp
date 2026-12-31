@@ -154,4 +154,3 @@ void SC4RenderRegionBorderMasks_005DCCF0()
 	DAT_00b43dd0_005DCCF0->SetUICameraView();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

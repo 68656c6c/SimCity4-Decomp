@@ -1,10 +1,8 @@
-//@@block 00779CA0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Rect724_00779CA0 { int x0, y0, x1, y1; };
 struct Sub724_00779CA0 {
     V16 V16 V16 V4 V1 V1 virtual void f54(Rect724_00779CA0*);
@@ -14,17 +12,44 @@ struct Sub724_00779CA0 {
 };
 struct Font724_00779CA0 { V16 V16 V1 V1 V1 virtual int f35(); };
 struct Win724_00779CA0 {
-    V1 V1 virtual void release(); virtual Sub724_00779CA0* sub(); V1 virtual void f5(int, int);
-    V4 V1 V1 virtual void f12(int, int, int);
-    V4 V1 V1 virtual void f19(Font724_00779CA0*);
-    V1 V1 V1 virtual void f23(int, int);
-    V1 V1 V1 virtual void f27(int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void release(); virtual Sub724_00779CA0* sub(); virtual void vfn_0x10(); virtual void f5(int, int);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void f12(int, int, int);
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void f19(Font724_00779CA0*);
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void f23(int, int);
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void f27(int);
 };
-struct WCM724_00779CA0 { V4 V1 virtual Font724_00779CA0* f5(int); V1 V1 V1 virtual Win724_00779CA0* f9(int, int, int, int, int); };
+struct WCM724_00779CA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Font724_00779CA0* f5(int);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual Win724_00779CA0* f9(int, int, int, int, int); };
 struct GS724_00779CA0 { V16 V16 V1 V1 virtual int f34(int, int, int); };
-struct Pal724_00779CA0 { V4 V4 V1 virtual int f9(int); };
-struct Pm724_00779CA0 { V16 V16 virtual Pal724_00779CA0* f32(); };
-struct Par724_00779CA0 { V4 V4 V4 V1 V1 virtual void f14(Sub724_00779CA0*); };
+struct Pal724_00779CA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual int f9(int); };
+struct Pm724_00779CA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual Pal724_00779CA0* f32(); };
+struct Par724_00779CA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void f14(Sub724_00779CA0*); };
 extern "C" WCM724_00779CA0* FUN_00913c72_00779CA0();
 extern "C" GS724_00779CA0* FUN_00913c1a_00779CA0();
 extern "C" Pm724_00779CA0* FUN_00913c46_00779CA0();
@@ -63,8 +88,3 @@ int __stdcall FUN_00779ca0_00779CA0(Par724_00779CA0* parent, int id, int x, int 
     return width;
 }
 #pragma code_seg()
-
-
-
-
-// submitted: noratheexplora

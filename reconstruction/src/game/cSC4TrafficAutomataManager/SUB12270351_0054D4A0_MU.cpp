@@ -27,4 +27,3 @@ void cSC4TrafficAutomataManager_0054D4A0::GetOccupantTripEdgeDensity(cISC4Networ
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

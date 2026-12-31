@@ -1,4 +1,3 @@
-//@@block 00462620
 struct Tag462_00462620 {};
 struct E462_00462620 { short a; };
 struct V462_00462620 {

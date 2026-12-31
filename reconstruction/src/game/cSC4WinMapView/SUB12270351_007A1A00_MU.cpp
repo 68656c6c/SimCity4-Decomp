@@ -1,4 +1,3 @@
-//@@block 007A1A00
 // cSC4WinMapView_007A1A00::UpdateHighlights, 0x7A1A00: rebuilds the highlight list for the current map view mode.
 #include <list>
 #include <set>
@@ -73,11 +72,11 @@ struct cS3DTransform_007A1A00 {
 	}
 };
 
-struct cISC4Occupant_007A1A00 { V1 virtual uint32_t AddRef(); virtual uint32_t Release(); };
+struct cISC4Occupant_007A1A00 { virtual void vfn_0x00(); virtual uint32_t AddRef(); virtual uint32_t Release(); };
 struct cISC4Effect_007A1A00 {
-	V1 virtual uint32_t AddRef(); virtual uint32_t Release();
+	virtual void vfn_0x00(); virtual uint32_t AddRef(); virtual uint32_t Release();
 	virtual void Start(int transition);
-	V4 virtual void SetTransform(const cS3DTransform_007A1A00 &transform);
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void SetTransform(const cS3DTransform_007A1A00 &transform);
 };
 
 typedef std::list<cISC4Occupant_007A1A00 *, cGZAllocatorServiceSTLAllocator<cISC4Occupant_007A1A00 *> > OccupantList_007A1A00;
@@ -93,18 +92,50 @@ struct Highlight_007A1A00 {
 typedef std::multiset<Highlight_007A1A00> HighlightSet_007A1A00;   // insert: 0x7A0AE0
 
 // simulators, named after the global they are read from
-struct cISC4FireProtectionSimulator_007A1A00 { V16 V4 V1 virtual void GetOccupantCoverage(cISC4Occupant_007A1A00 *, const float &scale, float *value, int *level); virtual void GetFireStations(OccupantList_007A1A00 &); };
-struct cSim_B43D98_007A1A00 { V16 V4 virtual void GetValue(cISC4Occupant_007A1A00 *, const float &scale, float *value, int *level); virtual void GetOccupants(OccupantList_007A1A00 &); };
+struct cISC4FireProtectionSimulator_007A1A00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual void GetOccupantCoverage(cISC4Occupant_007A1A00 *, const float &scale, float *value, int *level); virtual void GetFireStations(OccupantList_007A1A00 &); };
+struct cSim_B43D98_007A1A00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void GetValue(cISC4Occupant_007A1A00 *, const float &scale, float *value, int *level); virtual void GetOccupants(OccupantList_007A1A00 &); };
 struct cSim_B43DA4_007A1A00 {
 	V16 V16 V4 V4 V4 V1
 	virtual void GetValue(cISC4Occupant_007A1A00 *, const float &scale, float *value, int *level);
 	V1 virtual void vfn_0xbc(OccupantList_007A1A00 &, int);
 	V1 virtual void vfn_0xc4(OccupantList_007A1A00 &, int);
 };
-struct cSim_B43D70_007A1A00 { V4 V4 virtual bool vfn_0x20(char *found, int *cellX, int *cellZ); };
+struct cSim_B43D70_007A1A00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual bool vfn_0x20(char *found, int *cellX, int *cellZ); };
 struct cISC4PollutionSimulator_007A1A00 { V16 V16 V4 V4 V4 V1 V1 virtual void GetGarbageBuildings(OccupantList_007A1A00 &); };
-struct cSim_B43DA0_007A1A00 { V16 V4 V4 V1 virtual void GetOccupants(OccupantList_007A1A00 &); };
-struct cSim_B43D94_007A1A00 { V16 V4 V4 V4 virtual void GetOccupants(OccupantList_007A1A00 &); };
+struct cSim_B43DA0_007A1A00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60();
+    virtual void GetOccupants(OccupantList_007A1A00 &); };
+struct cSim_B43D94_007A1A00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void GetOccupants(OccupantList_007A1A00 &); };
 
 struct cISC4OccupantFilter_007A1A00 : cIGZUnknown
 {
@@ -143,8 +174,19 @@ struct cISC4OccupantManager_007A1A00 {
 };
 struct ZoneColumn_007A1A00 { char *begin; char *end; char *capacity; };
 struct ZoneGrid_007A1A00 { ZoneColumn_007A1A00 *columns; };
-struct cISC4SimGrid_007A1A00 { V4 V4 V4 virtual int GetWidth(); virtual int GetHeight(); V4 V4 V1 V1 V1 virtual ZoneGrid_007A1A00 *GetColumns(); };
-struct cISC4ZoneManager_007A1A00 { V4 V1 virtual cISC4SimGrid_007A1A00 *GetZoneGrid(); };
+struct cISC4SimGrid_007A1A00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual int GetWidth(); virtual int GetHeight();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual ZoneGrid_007A1A00 *GetColumns(); };
+struct cISC4ZoneManager_007A1A00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual cISC4SimGrid_007A1A00 *GetZoneGrid(); };
 
 extern cISC4FireProtectionSimulator_007A1A00 *gB43D78_007A1A00; extern cSim_B43D98_007A1A00 *gB43D98_007A1A00; extern cSim_B43DA4_007A1A00 *gB43DA4_007A1A00; extern cSim_B43D70_007A1A00 *gB43D70_007A1A00;
 extern cISC4PollutionSimulator_007A1A00 *gB43D9C_007A1A00; extern cSim_B43DA0_007A1A00 *gB43DA0_007A1A00; extern cSim_B43D94_007A1A00 *gB43D94_007A1A00; extern cSim_B43D94_007A1A00 *gB43DA8_007A1A00;
@@ -319,4 +361,3 @@ bool cSC4WinMapView_007A1A00::UpdateHighlights()
 	return RefreshHighlights_007A1A00();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

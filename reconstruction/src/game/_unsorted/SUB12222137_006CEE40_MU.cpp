@@ -82,4 +82,3 @@ void cSC4NeighborsSimulator_006CEE40::DeleteOccupantConnection(cISC4Occupant *oc
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

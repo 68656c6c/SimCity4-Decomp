@@ -18,4 +18,3 @@ extern "C" int FUN_0086e3c0_0086E3C0(int idx)
     return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

@@ -994,4 +994,3 @@ int ClipTwoColors_008E3F30(const sPrimitive_008E3F30 *primitive, u8 *vertexCodes
 	return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

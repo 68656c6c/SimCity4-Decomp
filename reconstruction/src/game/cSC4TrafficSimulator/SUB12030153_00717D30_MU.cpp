@@ -26,4 +26,3 @@ void Q_00717D30::FUN_00717d30(float *p)
     TAIL
 }
 #pragma code_seg()
-// submitted: wave13-a; model claude-opus-5-5

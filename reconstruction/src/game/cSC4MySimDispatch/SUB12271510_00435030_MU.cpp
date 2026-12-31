@@ -68,4 +68,3 @@ bool cSC4MySim_00435030::SetLocation(cMySimLocation_00435030 *location)
 	return usable;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

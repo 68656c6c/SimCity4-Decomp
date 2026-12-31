@@ -9,19 +9,31 @@
 typedef unsigned int uint32_t;
 
 struct PropertyHolder_004A24D0;
-struct Exemplar_004A24D0 { V1 V1 virtual void Release(); V4 virtual PropertyHolder_004A24D0 *AsPropertyHolder(); };
-struct ResourceManager_004A24D0 { V1 V1 V1 virtual bool GetResource(uint32_t id, uint32_t iid, Exemplar_004A24D0 **out, int, int); };
+struct Exemplar_004A24D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual PropertyHolder_004A24D0 *AsPropertyHolder(); };
+struct ResourceManager_004A24D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool GetResource(uint32_t id, uint32_t iid, Exemplar_004A24D0 **out, int, int); };
 extern ResourceManager_004A24D0 *g_pResMan83_004A24D0;
 bool __cdecl GetPropertyValue83_004A24D0(PropertyHolder_004A24D0 *, uint32_t id, uint32_t *value);
-struct ClassFactory_004A24D0 { V1 V1 V1 virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **out); };
+struct ClassFactory_004A24D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **out); };
 ClassFactory_004A24D0 *__cdecl GZCOM83_004A24D0();
 struct ModelInfo_004A24D0 { V64 V16 V16 V4 V4 V4 V1 V1 V1 virtual cS3DVector3 *vfn_0x1bc(); };
-struct Model_004A24D0 { V4 V1 virtual ModelInfo_004A24D0 *vfn_0x14(); };
-struct ModelSet_004A24D0 { V4 V4 V1 virtual Model_004A24D0 *vfn_0x24(uint32_t id); };
-struct PropType_004A24D0 { V4 V1 V1 virtual ModelSet_004A24D0 *vfn_0x18(); };
-struct ExemplarHolder_004A24D0 { V1 V1 V1 virtual void SetExemplar(Exemplar_004A24D0 *); };
+struct Model_004A24D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual ModelInfo_004A24D0 *vfn_0x14(); };
+struct ModelSet_004A24D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Model_004A24D0 *vfn_0x24(uint32_t id); };
+struct PropType_004A24D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual ModelSet_004A24D0 *vfn_0x18(); };
+struct ExemplarHolder_004A24D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void SetExemplar(Exemplar_004A24D0 *); };
 struct cISC4PropOccupant_004A24D0 {
-    V1 virtual void AddRef(); V1
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08();
     virtual PropType_004A24D0 *vfn_0x0c();
     virtual void vfn_0x10(cS3DVector3 *position, cS3DVector3 *scale_004A24D0);
     char pad_0x4[0x20];
@@ -82,5 +94,3 @@ bool cSC4PropManager_004A24D0::CreateGenericProp(uint32_t id, cISC4PropOccupant_
     return ok;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

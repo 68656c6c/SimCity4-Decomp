@@ -52,4 +52,3 @@ void G235_0086AFE0()
         DAT_00b51024_0086AFE0 = 0;
     }
 }
-// submitted: alfrothull; model claude-opus-5-6

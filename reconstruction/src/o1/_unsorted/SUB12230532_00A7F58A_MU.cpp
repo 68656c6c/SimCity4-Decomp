@@ -18,5 +18,3 @@ void ReleaseAllowTextAsKey_00A7F58A_00A7F58A()
 {
     DAT_00b63378_00A7F58A_00A7F58A.~RZStringStorage_00A7F58A_00A7F58A();
 }
-// submitted: noratheexplora; model GPT-6.3 Astra
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 0061C950
 #include <hash_map>
 #include "cGZPersistResourceKey.h"
 struct cResourceSource_0061C950_0061C950
@@ -57,4 +56,3 @@ void *__stdcall GetCachedResource_0061C950_0061C950(unsigned long id, unsigned l
 	return (*it).second;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

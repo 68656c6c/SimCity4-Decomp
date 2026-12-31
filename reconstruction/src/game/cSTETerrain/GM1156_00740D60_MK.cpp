@@ -1,11 +1,12 @@
 extern const float DAT_00ab3bdc;
-//@@block 00740D60
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct G30g_Img { V1 V1 virtual void Release(); V4 V1 V1 virtual unsigned Width(); virtual unsigned Height(); V4 V4 V1 V1 virtual unsigned char Pixel(int x, int y); };
+struct G30g_Img { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual unsigned Width(); virtual unsigned Height();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual unsigned char Pixel(int x, int y); };
 struct G30g_Cell { float h; char pad_u1[0x20]; };
 extern float g30g_k15;
 __forceinline int G30g_Rnd(float f) { float t = (f - 0.5f) + DAT_00ab3bdc; int r = *(int*)&t - 0x4b400000; if (f == (float)(r + 1)) r = r + 1; return r; }

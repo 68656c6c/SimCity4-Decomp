@@ -114,4 +114,3 @@ bool cOccupantGrid_0049EF60::AddOccupant(cISC4Occupant *occupant_0049EF60, unsig
 	return added;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

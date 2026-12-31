@@ -24,4 +24,3 @@ sRecord_00813CB0 &sRecord_00813CB0::Assign(const sRecord_00813CB0 &other)
 	return *this;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

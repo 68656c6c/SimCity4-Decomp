@@ -33,4 +33,3 @@ void cOwner_00678FF0::Clear()
 	entries.clear();
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

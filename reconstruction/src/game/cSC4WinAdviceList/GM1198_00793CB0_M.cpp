@@ -1,11 +1,10 @@
-//@@block 00793CB0
-extern "C" void* FUN_0090cf54(unsigned n);
-struct cGZWin_793 { cGZWin_793(); virtual void w0(); char pad_0xad[0xd4]; };
+void *RZSTLAlloc(unsigned size);
+struct cGZWin_793 { cGZWin_793(); virtual void w0(); char unknown_0x04[0xd4]; };
 struct I_793 { virtual void i0(); };
 struct N_793 { N_793* next; N_793* prev; };
 struct L_793 {
     N_793* head; int size;
-    __forceinline static N_793* Buy() { N_793* n = (N_793*)FUN_0090cf54(0x78); n->next = n; n->prev = n; return n; }
+    __forceinline static N_793* Buy() { N_793* n = (N_793*)RZSTLAlloc(0x78); n->next = n; n->prev = n; return n; }
     __forceinline L_793() : head(0) { head = Buy(); size = 0; }
 };
 struct W_793 : cGZWin_793, I_793 {

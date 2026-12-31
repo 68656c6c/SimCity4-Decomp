@@ -181,4 +181,3 @@ bool cSC4Demolition_004691F0::DemolishOccupant(bool demolish, cISC4Occupant *occ
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

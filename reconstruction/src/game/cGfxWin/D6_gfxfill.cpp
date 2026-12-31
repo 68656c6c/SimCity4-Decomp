@@ -3,16 +3,17 @@
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 template<int N> struct Idx {};
-template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template<> struct Fill<0> {};
 template<int N, class B> struct FillOn : FillOn<N - 1, B> { virtual void f(Idx<N>) = 0; };
 template<class B> struct FillOn<0, B> : B {};
 
 struct sRectF { int l, t, r, b; };
 struct sSize2 { int w, h; };
 
-struct cTargetF : Fill<0x34 / 4>
-{
+struct cTargetF {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0;
 	virtual void Draw(int a, const sRectF *r, int c) = 0;   // +0x34
 	virtual void s38() = 0; virtual void s3c() = 0;
 	virtual void Flush() = 0;                               // +0x40

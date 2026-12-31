@@ -25,4 +25,3 @@ void G144_00868C20(TickCallback callback)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,17 +1,15 @@
-//@@block 005E9350
 #include <vector>
 #include <algorithm>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct IProps_5E_005E9350;
 bool FUN_005ff510_005E9350(IProps_5E_005E9350*, unsigned, std::vector<unsigned long>&);
 void FUN_005fe6b0_005E9350(IProps_5E_005E9350*, unsigned, const std::vector<unsigned long>&);
 struct Occ_5E_005E9350 {
-    V4 V1 V1 virtual IProps_5E_005E9350* f18_005E9350(); V4 V4 virtual void f3c_005E9350(unsigned, unsigned long);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual IProps_5E_005E9350* f18_005E9350();
+        virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+        virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+        virtual void f3c_005E9350(unsigned, unsigned long);
     void AddOccupantGroup(unsigned long g);
 };
 #pragma code_seg(".text$005E9350")

@@ -1,4 +1,3 @@
-//@@block 007BEFF0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -18,8 +17,7 @@ void TB_7be_007BEFF0::Interp(float dt)
     float old = me4;
     float step;
     step = dt * mec;
-    double a_13 = me4 - me8;
-    if (fabs(a_13) <= (float)fabs(step))
+    if (fabs(me4 - me8) <= (float)fabs(step))
     {
         *(int*)&me4 = *(int*)&me8;
     }

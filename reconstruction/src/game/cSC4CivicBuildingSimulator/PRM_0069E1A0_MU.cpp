@@ -1,4 +1,3 @@
-//@@block 0069E1A0
 struct Rel745_0069E1A0 { virtual char f0(unsigned, void *); virtual void v1_0069E1A0(); virtual void f2(); };
 struct Q745_0069E1A0 { virtual void v0_0069E1A0(); virtual void v1_0069E1A0(); virtual void f2(); virtual void v3(); virtual void *f4(); };
 struct Ev745_0069E1A0 {

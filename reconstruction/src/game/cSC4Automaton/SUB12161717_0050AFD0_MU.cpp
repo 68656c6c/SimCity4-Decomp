@@ -1,4 +1,3 @@
-//@@block 0050AFD0
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -8,19 +7,52 @@
 #define V64 V16 V16 V16 V16
 struct Xform_0050AFD0 { unsigned char cnt, fl; char pad[2]; float m[9]; cS3DVector3 t; float s; };
 struct Box_0050AFD0 { float v[6]; Box_0050AFD0(); };
-struct Model_0050AFD0 { V4 V1 V1 V1 virtual void getBox(Box_0050AFD0*); };
-struct VB_0050AFD0 { V4 V4 V1 virtual void getT(Xform_0050AFD0*); virtual void setT(Xform_0050AFD0*); };
+struct Model_0050AFD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void getBox(Box_0050AFD0*); };
+struct VB_0050AFD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void getT(Xform_0050AFD0*); virtual void setT(Xform_0050AFD0*); };
 struct Ob_0050AFD0 : virtual VB_0050AFD0 { virtual Model_0050AFD0* model(); };
-struct Q_0050AFD0 { V1 V1 virtual void release(); V4 V4 V1 V1 virtual bool on(); };
-struct Cfg_0050AFD0 { virtual void get(unsigned, Q_0050AFD0**); V4 V4 V4 virtual bool on(); };
+struct Q_0050AFD0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual bool on(); };
+struct Cfg_0050AFD0 { virtual void get(unsigned, Q_0050AFD0**);
+    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual bool on(); };
 struct R_0050AFD0 { char p[0x26c]; int a; int b; };
 struct O { V16 V16 V16 V4 V4 V1 virtual R_0050AFD0* fe4(int); };
 struct Sim_0050AFD0 { char p[0x30]; O* m30; };
-struct Grid_0050AFD0 { V16 V1 virtual void f44(int, int, int*, int*); };
+struct Grid_0050AFD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
+    virtual void f44(int, int, int*, int*); };
 struct Lit_0050AFD0 { char p[0x54]; cS3DVector3 dir; };
-struct Sys_0050AFD0 { V16 V4 V4 V4 V1 V1 virtual void f78(Model_0050AFD0*); };
+struct Sys_0050AFD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual void f78(Model_0050AFD0*); };
 struct Proc_0050AFD0 { int m0; bool Light(int, int); };
-struct Sub_0050AFD0 { V4 V1 V1 V1 virtual unsigned kind(); };
+struct Sub_0050AFD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual unsigned kind(); };
 extern bool g_b09968_0050AFD0;
 extern Cfg_0050AFD0 *g_b43d44_0050AFD0;
 extern Sim_0050AFD0 *g_b21d74_0050AFD0;
@@ -108,4 +140,3 @@ void Sel0050AFD0_0050AFD0::UpdateGhostModel()
                 md0.Light(g_b43ddc_0050AFD0, 0);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

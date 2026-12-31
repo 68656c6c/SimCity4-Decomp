@@ -1,4 +1,3 @@
-//@@block 00668FF0
 #include <map>
 struct I668_00668FF0;
 struct Obj_8FF0_00668FF0 {
@@ -70,7 +69,3 @@ bool Whole_8FF0_00668FF0::F(Obj_8FF0_00668FF0 *p, List_8FF0_00668FF0 **out)
     return false;
 }
 #pragma code_seg()
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

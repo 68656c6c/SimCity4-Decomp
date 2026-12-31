@@ -13,7 +13,7 @@ struct G199C_006C4590 {
   virtual void Slot(float a, float b, float *c, float *d);
 };
 struct G199L_006C4590 {
-  char pad_0xad[0x1c]; G199C_006C4590 *f1c;
+  char unknown_0x00[0x1c]; G199C_006C4590 *f1c;
   void GetOccupantCellCoverage(G199A_006C4590 *a, float *r);
 };
 #pragma code_seg(".text$006C4590")

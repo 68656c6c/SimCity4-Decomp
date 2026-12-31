@@ -204,4 +204,3 @@ cSC4ParticlesDescriptionBase_005B0FE0::cSC4ParticlesDescriptionBase_005B0FE0()
     values_0x1f4.push_back(400.0f);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

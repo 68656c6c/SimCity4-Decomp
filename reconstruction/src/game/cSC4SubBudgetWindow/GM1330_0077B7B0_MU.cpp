@@ -1,10 +1,8 @@
-//@@block 0077B7B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int u32_0077B7B0;
 void* RZAlloc_7B0_0077B7B0(u32_0077B7B0);
 void RZFree_7B0_0077B7B0(void*);
@@ -16,7 +14,11 @@ struct IWin_7B0_0077B7B0 {
   V1 V1 virtual int Release(); virtual IWX_7B0_0077B7B0* GetX(); V1 virtual void F5(u32_0077B7B0, int); V1 V1 V1 virtual void F9(u32_0077B7B0);
   V1 V1 virtual u32_0077B7B0 F12(); V1 virtual void F14(IWX_7B0_0077B7B0*); V16 V4 V4 V4 V1 V1 virtual void F45(int, u32_0077B7B0);
 };
-struct IWCM_7B0_0077B7B0 { V4 V4 V1 V1 virtual IWin_7B0_0077B7B0* Create(int, u32_0077B7B0, Str_7B0_0077B7B0*, IWin_7B0_0077B7B0*, u32_0077B7B0, int); };
+struct IWCM_7B0_0077B7B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual IWin_7B0_0077B7B0* Create(int, u32_0077B7B0, Str_7B0_0077B7B0*, IWin_7B0_0077B7B0*, u32_0077B7B0, int); };
 IWCM_7B0_0077B7B0* WCM_7B0_0077B7B0();
 struct Buf_7B0_0077B7B0 { u32_0077B7B0 m0; IWin_7B0_0077B7B0* win; char p[0x28]; Buf_7B0_0077B7B0(int, u32_0077B7B0, u32_0077B7B0, int, int); ~Buf_7B0_0077B7B0(); };
 #pragma code_seg(".text$0077B7B0")

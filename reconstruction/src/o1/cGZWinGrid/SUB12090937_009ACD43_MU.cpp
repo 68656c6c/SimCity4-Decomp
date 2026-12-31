@@ -71,4 +71,3 @@ void cGZWinGrid::SetSizeCachedActualForColumn(int32_t first, int32_t count, int3
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

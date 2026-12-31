@@ -1,11 +1,4 @@
-//@@block 005D4DC0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct I5D4 { V1 virtual void AddRef(); };
+struct I5D4 { virtual void vfn_0x00(); virtual void AddRef(); };
 extern char DAT_00b23028;
 extern I5D4* DAT_00b43cec;
 extern I5D4* DAT_00b43ccc;

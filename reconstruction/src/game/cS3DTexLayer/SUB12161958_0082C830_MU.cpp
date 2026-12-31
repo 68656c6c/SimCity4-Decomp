@@ -1,17 +1,13 @@
 #include "cIS3DTextureBindingFactory.h"
-//@@block 0082C830
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct S3DRect16_0082C830 { int a, b, c, d; };
 struct cS3DTextureBufferInfo
 {
     virtual void v0_0082C830();
     virtual void AddRef();
     virtual void Release();
-    V4 V4 V1
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c();
     virtual S3DRect16_0082C830 *GetRect();
 };
 struct cIS3DTextureBinding_0082C830
@@ -33,7 +29,8 @@ struct cIS3DTextureBinding_0082C830
 };
 struct cIGZFrameWork_0082C830
 {
-    V4 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
     virtual bool GetSystemService(unsigned clsid, unsigned iid, void **out);
 };
 cIGZFrameWork_0082C830 *RZGetFramework();
@@ -124,7 +121,3 @@ void cS3DTexLayer_0082C830::SetTexture(cS3DTextureBufferInfo *t)
     }
 }
 #pragma code_seg()
-// submitted: draft4-a; model claude-opus-5-5
-// fixes-bug: draft compared t against and released uninitialised locals (c_37/old) instead of the old mTexture; m54/p76 padding wrong (m74 at 0x74, m78 at 0x78)
-// improves: 0082C830
-// submitted: ploppable-llama; model claude-opus-5-5

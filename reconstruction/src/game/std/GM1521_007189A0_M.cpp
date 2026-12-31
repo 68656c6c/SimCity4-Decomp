@@ -1,4 +1,3 @@
-//@@block 007189A0
 #include <list>
 struct X718 { int w[3]; X718(const X718& o); };
 struct T718 { short s0, s1, s2; int i; X718 x; short t0, t1, t2, t3; };

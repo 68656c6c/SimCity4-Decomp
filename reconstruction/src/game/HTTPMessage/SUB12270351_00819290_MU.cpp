@@ -69,4 +69,3 @@ unsigned __cdecl SplitString_00819290(const std::string &source, std::string *pa
 	return count;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

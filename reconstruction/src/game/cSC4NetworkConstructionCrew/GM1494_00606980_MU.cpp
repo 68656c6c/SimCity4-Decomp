@@ -1,4 +1,3 @@
-//@@block 00606980
 #include <list>
 struct G243_00606980 { G243_00606980(const G243_00606980 &); int a, b, c; };
 struct Blk6_00606980 { int v[6]; };

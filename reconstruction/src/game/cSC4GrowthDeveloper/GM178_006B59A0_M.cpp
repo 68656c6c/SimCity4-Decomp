@@ -78,14 +78,13 @@ struct G178_M_006B59A0 {
 	virtual G178_X_006B59A0 *MC8();
 };
 struct G178_B_006B59A0 { void *buf; };
-void __cdecl G178_Del_005E5620(void *p);
-void __cdecl G178_Free_0090CF63(void *p);
+void RZSTLFree(void *block);
 extern G178_M_006B59A0 *DAT_00b43cec;
 struct G178_C_006B59A0 {
 	int vptr_;
 	char f4[8];
 	char fC;
-	char pad_0xadd[7];
+	char unknown_0x0d[7];
 	G178_R_006B59A0 *m14;
 	G178_L_006B59A0 *m18;
 	G178_R_006B59A0 *m1C;
@@ -95,11 +94,11 @@ struct G178_C_006B59A0 {
 	G178_R_006B59A0 *m2C;
 	G178_R_006B59A0 *m30;
 	G178_R_006B59A0 *m34;
-	char pad_0xad38[16];
+	char unknown_0x38[16];
 	G178_B_006B59A0 *m48;
 	G178_B_006B59A0 *m4C;
 	G178_B_006B59A0 **m50;
-	char pad_0xad54[8];
+	char unknown_0x54[8];
 	G178_B_006B59A0 *m5C;
 	G178_B_006B59A0 *m60;
 	G178_B_006B59A0 *m64;
@@ -113,9 +112,9 @@ struct G178_C_006B59A0 {
 	G178_B_006B59A0 *m84;
 	G178_B_006B59A0 *m88;
 	G178_B_006B59A0 *m8C;
-	char pad_0xad90[76];
+	char unknown_0x90[76];
 	void *mDC;
-	char pad_0xade0[44];
+	char unknown_0xe0[44];
 	G178_T_006B59A0 *m10C;
 	G178_T_006B59A0 *m110;
 	G178_T_006B59A0 *m114;
@@ -139,7 +138,7 @@ char G178_C_006B59A0::Shutdown()
 			m18->Release();
 			m18 = 0;
 		}
-		if (mDC) { G178_Del_005E5620(mDC); mDC = 0; }
+		if (mDC) { operator delete(mDC); mDC = 0; }
 	if (m10C) { m10C->M10(); m10C->Release(); m10C = 0; }
 	if (m110) { m110->M10(); m110->Release(); m110 = 0; }
 	if (m114) { m114->M10(); m114->Release(); m114 = 0; }
@@ -156,78 +155,78 @@ char G178_C_006B59A0::Shutdown()
 	if (m14) { m14->Release(); m14 = 0; }
 		b = m48;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 		}
 		b = m4C;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 		}
 		b = m60;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 		}
 		b = m64;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 		}
 		b = m68;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 		}
 		b = m6C;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 		}
 		b = m70;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 		}
 		b = m5C;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 		}
 		b = m74;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 		}
 		b = m78;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 		}
 		b = m7C;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 		}
 		b = m80;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 		}
 		b = m84;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 		}
 		b = m88;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 		}
 		b = m8C;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 		}
 		m48 = 0;
 		m60 = 0;
@@ -246,8 +245,8 @@ char G178_C_006B59A0::Shutdown()
 		for (int i = 0; i < 4; i++) {
 			b = m50[i];
 			if (b) {
-				if (b->buf) G178_Free_0090CF63(b->buf);
-				G178_Del_005E5620(b);
+				if (b->buf) RZSTLFree(b->buf);
+				operator delete(b);
 			}
 			m50[i] = 0;
 		}

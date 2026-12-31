@@ -1,4 +1,3 @@
-//@@block 006E56E0
 #include <string.h>
 #pragma intrinsic(memset)
 #include "SC4Point.h"
@@ -96,6 +95,3 @@ PolSim56_006E56E0::PolSim56_006E56E0()
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// improves: 006E56E0
-// submitted: noratheexplora; model Claude Opus 5.6

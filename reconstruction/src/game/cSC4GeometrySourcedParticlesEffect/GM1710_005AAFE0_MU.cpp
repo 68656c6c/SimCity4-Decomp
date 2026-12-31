@@ -1,17 +1,15 @@
-//@@block 005AAFE0
 #include "cS3DVector3.h"
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 #define G995M_005AAFE0(T,o) (*(T*)((char*)this+(o)))
 struct G995h_Box_005AAFE0 { cS3DVector3 mn, mx; };
 struct G995h_Geo_005AAFE0 { virtual void v0_005AAFE0(); virtual void AddRef(); virtual void Release(); };
-struct G995h_Src_005AAFE0 { virtual bool QueryInterface(unsigned long, void**); V4 V1 V1 V1 virtual void GetBoundingBox(G995h_Box_005AAFE0*); };
+struct G995h_Src_005AAFE0 { virtual bool QueryInterface(unsigned long, void**);
+    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetBoundingBox(G995h_Box_005AAFE0*); };
 struct G995h_Eff_005AAFE0 { void SetGeometrySource_005AAFE0(G995h_Geo_005AAFE0*); void SetSource(G995h_Src_005AAFE0* src); };
 #pragma code_seg(".text$005AAFE0")
 void G995h_Eff_005AAFE0::SetSource(G995h_Src_005AAFE0* src)

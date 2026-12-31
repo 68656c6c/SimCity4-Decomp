@@ -1,4 +1,3 @@
-//@@block 00414210
 #include <string>
 extern char PTR_FUN_00a80810_00414210[];
 struct Str_00414210 {

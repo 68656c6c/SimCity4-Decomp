@@ -1,4 +1,3 @@
-//@@block 0053E350
 #pragma intrinsic(sqrt)
 #include <hash_map>
 #include <vector>
@@ -59,4 +58,3 @@ cPathKeyList_0053E350 cSC4PathInfo_0053E350::GetPathsNearEndPoint(uint32_t type,
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

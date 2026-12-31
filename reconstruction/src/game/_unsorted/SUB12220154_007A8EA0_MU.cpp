@@ -188,4 +188,3 @@ bool cSC4WinMiniMap_007A8EA0::DoMessage(cIGZMessage2 *message)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -20,4 +20,3 @@ unsigned int lib_A2DEA0_00A2DEA0(unsigned char *p, int n, int fmt)
 	return v;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

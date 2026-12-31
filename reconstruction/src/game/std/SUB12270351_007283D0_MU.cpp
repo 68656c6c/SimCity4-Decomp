@@ -101,5 +101,3 @@ bool FindRectangles_007283D0(cISC4WeatherField_007283D0 *field, std::vector<cCel
 	return rects.begin() != rects.end();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the clearing loop of the recorded draft starts at x1 instead of x0

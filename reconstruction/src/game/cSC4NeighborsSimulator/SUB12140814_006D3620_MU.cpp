@@ -1,13 +1,19 @@
-//@@block 006D3620
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct G1002f_Deal_006D3620 { V4 V4 V1 V1 virtual int GetAmount(); };
+struct G1002f_Deal_006D3620 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual int GetAmount(); };
 struct G1002f_Node_006D3620 { G1002f_Node_006D3620* next; G1002f_Node_006D3620* prev; G1002f_Deal_006D3620* val; };
-struct G1002f_Alloc_006D3620 { V1 V1 V1 virtual void* Alloc(unsigned); };
-struct G1002f_Svc_006D3620 { V4 V1 virtual void Get(unsigned, unsigned, void*); };
+struct G1002f_Alloc_006D3620 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void* Alloc(unsigned); };
+struct G1002f_Svc_006D3620 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(unsigned, unsigned, void*); };
 G1002f_Svc_006D3620* __cdecl G1002f_GetSvc_006D3620();
 extern G1002f_Alloc_006D3620* g1002_b20d58_006D3620;
 struct G1002f_Ref_006D3620 { void* p; void Done(); };
@@ -29,7 +35,10 @@ struct G1002f_List_006D3620 {
 };
 bool __cdecl G1002f_GetPropF_006D3620(void*, unsigned, float*);
 struct G1002f_City_006D3620 { V16 V16 V16 V4 V1 V1 virtual double S54(int); V1 virtual double S56(int); V1 virtual double S58(int); V1 virtual double S60(int); };
-struct G1002f_PH_006D3620 { V4 V1 V1 virtual void* GetProps(); };
+struct G1002f_PH_006D3620 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void* GetProps(); };
 struct G1002f_CitySvc_006D3620 { V16 V16 V4 virtual G1002f_City_006D3620* GetCity(); };
 extern G1002f_CitySvc_006D3620* g1002_b43c94_006D3620;
 inline const double& G1002f_Min_006D3620(const double& a, const double& b) { return b < a ? b : a; }
@@ -108,4 +117,3 @@ double G1002f_Sim_006D3620::GetDealMaxAmount(unsigned type, G1002f_City_006D3620
 
 
 #pragma code_seg()
-// submitted: noratheexplora

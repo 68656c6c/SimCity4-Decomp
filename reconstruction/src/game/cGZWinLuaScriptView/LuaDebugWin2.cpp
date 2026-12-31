@@ -4,13 +4,6 @@ typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
-
-
-
 class cIGZWinMgr; class cIGZKeyboard; class cIGZWin; class cIGZString; struct cRZRect; struct cRZPoint;
 class cIGZWinKeyAccelerator; class cIGZCursor; class cIGZWinDraw; class cIGZBuffer; class cIGZVariant;
 class cIGZWinMessageFilter;
@@ -19,7 +12,10 @@ typedef int int32_t;
 
 #include "cRZAutoRefCount.h"
 
-struct cI8 : Fill<8> { virtual int s8(uint32_t) = 0; };
+struct cI8 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual int s8(uint32_t) = 0; };
 struct cSubA { void fn8AF280(bool); void fn8AF3C0(bool); void fn8AF500(bool); };
 
 struct Obj5 : cWinV

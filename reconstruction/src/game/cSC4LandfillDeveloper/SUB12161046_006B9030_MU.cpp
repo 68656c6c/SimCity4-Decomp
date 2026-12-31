@@ -1,5 +1,4 @@
 #include <list>
-//@@block 006B9030
 #ifndef VP_
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -21,7 +20,12 @@ struct A6Area_006B9030 { int x0, y0, x1, y1; int f10; unsigned w, h; int f1c; un
 struct A6Zone_006B9030 { char p0[0xc]; int* rect; char p10[0x38 - 0x10]; float h; };
 struct A6Node_006B9030 { A6Node_006B9030* next; A6Node_006B9030* prev; A6Zone_006B9030* zone; };
 struct A6Terr_006B9030 { V64 V16 V16 V1 virtual void GetCell(int x, int z, int* a, int* b); };
-struct A6Alt_006B9030 { V4 V4 V4 V1 virtual float Height(int a, int b); };
+struct A6Alt_006B9030 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual float Height(int a, int b); };
 extern float A6_g_b0d2a8_006B9030;
 extern float A6_g_b0d2bc_006B9030;
 struct A6Dev_006B9030 {
@@ -61,4 +65,3 @@ unsigned __int64 A6Dev_006B9030::GetZoningCost(A6Area_006B9030* r)
     return (unsigned)(*(int*)&t - 0x4B400000);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

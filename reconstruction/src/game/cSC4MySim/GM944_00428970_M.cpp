@@ -1,18 +1,18 @@
-//@@block 00428970
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Holder { V4 V1 V1 V1 virtual void f1c(void*); };
+struct Holder {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void f1c(void*); };
 struct Reader {
-  void* m0; void* m4; Holder* m8; char mc; char pad_0xadd[3]; int m10; char* m14; char pad_0xad2[0xc];
+  void* m0; void* m4; Holder* m8; char mc; char unknown_0x0d[3]; int m10; char* m14; char unknown_0x18[0xc];
   void FUN_004084e0(void*, const char*, int);
   char FUN_00424a40(const char*);
   int FUN_004079a0(const char*);
 };
-struct Balloon { V4 V1 virtual void f14(int); virtual void f18(int); virtual void f1c(int); };
-struct Trip { char pad_0xad[0x14]; int m14; int m18; int m1c; int m20; int m24; };
+struct Balloon {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f14(int); virtual void f18(int); virtual void f1c(int); };
+struct Trip { char unknown_0x00[0x14]; int m14; int m18; int m1c; int m20; int m24; };
 extern const char* DAT_00b07d58;
 extern const char* DAT_00b07d5c;
 extern const char* DAT_00b07d60;
@@ -23,9 +23,9 @@ extern const char* DAT_00b07d70;
 extern const char* DAT_00b07d74;
 extern const char* DAT_00b07d78;
 extern const char* DAT_00b07d7c;
-void FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 struct cSC4MySim {
-  char pad_0xad[0x1f0]; void* m1f0; char pad_0xad1f4[0x18]; Trip* m20c; char pad_0xad210[0x28]; Balloon* m238; int m23c; int m240;
+  char unknown_0x00[0x1f0]; void* m1f0; char unknown_0x1f4[0x18]; Trip* m20c; char unknown_0x210[0x28]; Balloon* m238; int m23c; int m240;
   char InitFromTuning();
 };
 #pragma code_seg(".text$00428970")
@@ -56,7 +56,7 @@ char cSC4MySim::InitFromTuning()
   if (r.FUN_00424a40(DAT_00b07d7c)) m23c = r.FUN_004079a0(DAT_00b07d7c);
   else m23c = 0;
   if (r.mc) r.m8->f1c(r.m0);
-  if (r.m14) FUN_0090cf63(r.m14);
+  if (r.m14) RZSTLFree(r.m14);
   return 1;
 }
 #pragma code_seg()

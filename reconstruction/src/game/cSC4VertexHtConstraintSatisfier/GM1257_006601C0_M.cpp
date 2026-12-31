@@ -1,4 +1,3 @@
-//@@block 006601C0
 struct C1257_006601C0 {
     char A(int a, int b, int c);
     char B(int a, int b, int c);

@@ -17,4 +17,3 @@ struct E_00A72520 { int a, b; P_00A72520 v; int x; L_00A72520 l; S_00A72520 s; E
 #pragma code_seg(".text$00A72520")
 __declspec(selectany) E_00A72520 g_00A72520[2];
 #pragma code_seg()
-// submitted: s2-a; model opus

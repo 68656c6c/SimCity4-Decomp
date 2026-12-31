@@ -1,14 +1,19 @@
-//@@block 006AC5C0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct X881 { V1 V1 V1 virtual bool Is(unsigned); };
-struct O881 { V4 V1 V1 virtual X881* Get(); };
-struct Msg881 { V4 virtual unsigned Type(); V4 virtual int Data(); virtual O881* Obj(); V1 V1 V1 virtual int Val(); };
-struct B1_881 { V4 V4 V4 V1 virtual void s13(O881*); virtual void s14(O881*); virtual void s15(int); virtual void s16(int, bool); virtual void s17(int); };
+struct X881 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Is(unsigned); };
+struct O881 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual X881* Get(); };
+struct Msg881 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned Type();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual int Data(); virtual O881* Obj();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual int Val(); };
+struct B1_881 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void s13(O881*); virtual void s14(O881*); virtual void s15(int); virtual void s16(int, bool); virtual void s17(int); };
 struct B2_881 { virtual bool DoDispatchBegin(Msg881* m); };
 struct D881 : B1_881, B2_881 { int pad[3]; int m14; virtual bool DoDispatchBegin(Msg881* m); };
 #pragma code_seg(".text$006AC5C0")

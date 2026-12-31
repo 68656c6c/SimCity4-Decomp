@@ -54,4 +54,3 @@ bool __stdcall RegisterAgent_006B3570(Agent_006B3570* a)
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

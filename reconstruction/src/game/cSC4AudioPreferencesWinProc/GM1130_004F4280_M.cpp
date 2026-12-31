@@ -1,15 +1,19 @@
-//@@block 004F4280
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct AP3Win { V16 V16 V4 V1 virtual bool f37(unsigned int, unsigned int, void**); V16 V16 V1 virtual bool f71(); };
-struct AP3Ctl { V1 V1 virtual void Release(); V4 V1 V1 V1 virtual bool f10(); };
+struct AP3Ctl { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual bool f10(); };
 struct AP3Ref { AP3Ctl* p; void** FUN_004f20a0(); };
-struct AP3Src { V1 V1 V1 virtual AP3Win* f3(); };
-struct AP3Src8 { V4 V1 virtual AP3Win* f5(); };
+struct AP3Src { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual AP3Win* f3(); };
+struct AP3Src8 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual AP3Win* f5(); };
 struct AP3Msg { unsigned int type; unsigned int a; unsigned int id; int val; };
 struct AP3Proc { void* vt; AP3Src* m4; AP3Src8* m8;
     bool FUN_004f35f0(unsigned int, AP3Win*, int);

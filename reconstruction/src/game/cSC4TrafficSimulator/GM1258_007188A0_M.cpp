@@ -13,4 +13,3 @@ typedef std::pair<const unsigned int, tValue_007188A0> tPair_007188A0;
 typedef std::hashtable<tPair_007188A0, unsigned int, std::hash<unsigned int>, std::_Select1st<tPair_007188A0>, std::equal_to<unsigned int>, std::allocator<tPair_007188A0> > tHashTable_007188A0;
 
 template void tHashTable_007188A0::erase(const tHashTable_007188A0::const_iterator &);
-// submitted: 68656c6c; model claude-opus-5-6

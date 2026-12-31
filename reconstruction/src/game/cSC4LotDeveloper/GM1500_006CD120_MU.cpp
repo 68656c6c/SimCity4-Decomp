@@ -1,4 +1,3 @@
-//@@block 006CD120
 #include <deque>
 #include "cIGZIStream.h"
 struct Occ_6CD120_006CD120;
@@ -6,7 +5,7 @@ bool __cdecl SC4ReadGZSerializable_6CD120_006CD120(cIGZIStream *s, unsigned long
 cIGZIStream *__cdecl ReadBool_6CD120_006CD120(cIGZIStream *s, bool *b);
 struct Sim_6CD120_006CD120 {
     bool Read(cIGZIStream *s);
-    char pad_0xad0[0x38];
+    char unknown_0x00[0x38];
     int a;
     float b;
     float c;
@@ -14,7 +13,7 @@ struct Sim_6CD120_006CD120 {
     std::deque<Occ_6CD120_006CD120 *> occ;
     std::deque<Occ_6CD120_006CD120 *>::iterator cursor;
     unsigned int flag;
-    char pad_0xad98[4];
+    char unknown_0x98[4];
     int count;
     bool active;
 };

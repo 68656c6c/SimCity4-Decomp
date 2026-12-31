@@ -20,7 +20,6 @@ extern cISC4OccupantManager_005B8020 *DAT_00b43d0c_005B8020;
 
 extern char PTR_FUN_00a86364, PTR_PTR_00a93628, PTR_FUN_00aa0e28, PTR_FUN_00aa0e40_005B8020;
 void *G20NewArray_005B8020(unsigned);
-void G84L_DelArr_005E5620_005B8020(void *);
 struct cRZUnknownPart_005B8020 { void *vtable; int refCount; void Construct(); };   // 0x90DA1E
 struct cOccupantFilter_005B8020
 {
@@ -69,8 +68,8 @@ struct cBitGrid_005B8020
 		if (rows)
 		{
 			for (uint32_t i = 0; i < width; i++)
-				G84L_DelArr_005E5620_005B8020(rows[i]);
-			G84L_DelArr_005E5620_005B8020(rows);
+				operator delete(rows[i]);
+			operator delete(rows);
 		}
 	}
 };
@@ -109,4 +108,3 @@ void __stdcall FUN_005b8020_005B8020(cEffectSite_005B8020 *site)
 	DAT_00b43d0c_005B8020->ReleaseOccupantList(&occupants);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

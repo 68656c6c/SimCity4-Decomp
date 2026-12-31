@@ -54,4 +54,3 @@ short *cEntryTable_004B28C0_004B28C0::GetEntryCount(int id, int key)
 	return &holder->entries.back().count;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -57,4 +57,3 @@ void cSC4EffectMaps_005863D0::AddRect(unsigned int map, const cCellRect &rect, f
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

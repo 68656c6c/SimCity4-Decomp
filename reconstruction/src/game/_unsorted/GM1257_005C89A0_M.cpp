@@ -1,4 +1,3 @@
-//@@block 005C89A0
 extern "C++" void* __cdecl FUN_0090cf54(unsigned);
 struct G1257T_005C89A0 { int a[3]; G1257T_005C89A0(const G1257T_005C89A0&); };
 struct G1257Inner_005C89A0 { G1257T_005C89A0 a; G1257T_005C89A0 b; };

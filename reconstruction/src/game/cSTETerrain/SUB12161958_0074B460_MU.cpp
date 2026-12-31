@@ -44,4 +44,3 @@ void __cdecl G1017n_DetermineTextureFamilyMembers_0074B460()
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

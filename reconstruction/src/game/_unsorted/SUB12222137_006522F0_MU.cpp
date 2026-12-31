@@ -233,4 +233,3 @@ void cSC4PowerLineTool_006522F0::UpdateOnZoneChange(SC4Rect_006522F0 area, uint3
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

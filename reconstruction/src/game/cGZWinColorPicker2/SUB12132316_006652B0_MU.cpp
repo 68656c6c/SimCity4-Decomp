@@ -85,4 +85,3 @@ void Pick_52B0_006652B0::SetColor(unsigned c)
     Update_006652B0();
 }
 #pragma code_seg()
-// submitted: noratheexplora

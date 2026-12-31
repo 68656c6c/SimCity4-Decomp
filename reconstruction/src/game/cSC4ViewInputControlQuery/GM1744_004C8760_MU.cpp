@@ -1,10 +1,9 @@
-//@@block 004C8760
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct G1002l_Obj_004C8760 { V1 V1 virtual void Release(); V1 virtual int Get(); };
+struct G1002l_Obj_004C8760 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual int Get(); };
 struct G1002l_Win_004C8760 { V16 V16 V4 V1 virtual bool Find(unsigned, unsigned, G1002l_Obj_004C8760**); };
 struct G1002l_Svc_004C8760 { V16 V16 V16 V1 virtual bool GetRange(unsigned, int*); virtual bool GetVal(unsigned, float*); virtual void SetVal(unsigned, float*); };
 extern G1002l_Svc_004C8760* g1002_b43da0_004C8760;

@@ -4,7 +4,7 @@
 struct cSC4Automaton_00605CC0;
 extern int DAT_00b43e64_00605CC0;
 struct G78_00605CC0_00605CC0 {
-	char pad_0xad[0x10];
+	char unknown_0x00[0x10];
 	std::vector<cSC4Automaton_00605CC0 *> v;
 	std::list<int> l;
 	cRZTimer sub_00605CC0; char pad_after_sub_00605CC0[0x28 - 0x18];

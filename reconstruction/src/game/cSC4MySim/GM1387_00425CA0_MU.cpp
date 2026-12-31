@@ -1,22 +1,30 @@
-//@@block 00425CA0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct IObj_42_00425CA0 { V1 V1 V1 virtual unsigned GetID(); };
-struct IMgr_42_00425CA0 { V4 V4 V1 virtual int f24(IObj_42_00425CA0*); };
+struct IObj_42_00425CA0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual unsigned GetID(); };
+struct IMgr_42_00425CA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual int f24(IObj_42_00425CA0*); };
 struct IGetter_42_00425CA0 { V64 V4 V1 V1 V1 virtual IMgr_42_00425CA0* f11c(); };
 struct IThing_42_00425CA0 { V16 V16 V4 V4 V1 virtual int fa4(); };
-struct ILookup_42_00425CA0 { V4 V4 V4 V1 V1 virtual IThing_42_00425CA0* f38(unsigned); };
-struct X_42_00425CA0 { V1 virtual void AddRef(); virtual void Release(); virtual bool f0c(unsigned); X_42_00425CA0* FUN_00424ab0(int); };
+struct ILookup_42_00425CA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual IThing_42_00425CA0* f38(unsigned); };
+struct X_42_00425CA0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual bool f0c(unsigned); X_42_00425CA0* FUN_00424ab0(int); };
 extern IGetter_42_00425CA0* DAT_00b43cec_00425CA0;
 extern ILookup_42_00425CA0* DAT_00b43d08_00425CA0;
 struct C_42_00425CA0 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     IObj_42_00425CA0* m0c;
-    char pad_0xad2[0x44];
+    char unknown_0x10[0x44];
     int m54;
     bool FUN_00425ca0(IObj_42_00425CA0* o, bool create, bool check);
 };

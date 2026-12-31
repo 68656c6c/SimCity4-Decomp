@@ -1,11 +1,8 @@
-//@@block 00690170
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct K6Bud {
-    V4 V4 virtual bool Spend(__int64 amt);
-    char pad_0xad[0x20]; __int64 funds; __int64 shown;
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual bool Spend(__int64 amt);
+    char unknown_0x08[0x20]; __int64 funds; __int64 shown;
     void Reset();
     bool AddFunds(__int64 amt);
 };

@@ -1,4 +1,3 @@
-//@@block 005F8B10
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,7 +5,11 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct Pt8b10_005F8B10 { int a, b; };
-struct O8b10_005F8B10 { V4 V4 V1 virtual void f9(int, void*, int); };
+struct O8b10_005F8B10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void f9(int, void*, int); };
 struct A8b10_005F8B10 { V16 V16 V4 V4 V4 virtual void f44_005F8B10(int, int, int); V64 V1 virtual void f110_005F8B10(int, int, int*, Pt8b10_005F8B10*); };
 struct B8b10_005F8B10 { V64 V16 V16 V16 V4 V4 V1 virtual bool f121_005F8B10(int, int); virtual bool Fn(int p1, int p2, int p3); };
 struct D8b10_005F8B10 : A8b10_005F8B10, B8b10_005F8B10 { O8b10_005F8B10* m4; bool Fn(int p1, int p2, int p3); };

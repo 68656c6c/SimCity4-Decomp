@@ -119,4 +119,3 @@ bool cSC4TrafficNetworkMap_004AF260::ConstrainVectorToNetworkTile(const cS3DVect
 	return result;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

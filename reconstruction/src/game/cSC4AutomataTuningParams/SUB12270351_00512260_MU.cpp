@@ -128,4 +128,3 @@ cSC4AutomataTuningParams_00512260::cSC4AutomataTuningParams_00512260()
     field_0x174 = 100;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -88,4 +88,3 @@ bool cSC4Pedestrian_00546A10::HandleEnterState(tAutomataState_00546A10 *state)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

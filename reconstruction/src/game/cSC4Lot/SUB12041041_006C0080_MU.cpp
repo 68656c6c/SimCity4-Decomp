@@ -1,4 +1,3 @@
-//@@block 006C0080
 #include <map>
 #include <vector>
 #include <list>
@@ -12,7 +11,7 @@ struct G696St_006C0080 {
 char __cdecl FUN_005d99a0_006C0080(G696St_006C0080 *, int);
 struct G696C_006C0080 { virtual void v0_006C0080(); virtual void v1_006C0080(); virtual void v2_006C0080(); virtual int fc(); };
 typedef std::map<int, unsigned short> G696M_006C0080;
-struct G696Trip_006C0080 { char FUN_0070e0b0(G696St_006C0080 *); char pad_0xad[0x10]; };
+struct G696Trip_006C0080 { char FUN_0070e0b0(G696St_006C0080 *); char unknown_0x00[0x10]; };
 struct G696PH_006C0080 { char Write_005FD990(G696St_006C0080 *); char a[0x18]; };
 struct G696Lot_006C0080 {
     char pad_u1[4]; G696PH_006C0080 m4;
@@ -85,4 +84,3 @@ char G696Lot_006C0080::Write(G696St_006C0080 *s)
     return s->f48() == 0;
 }
 #pragma code_seg()
-// submitted: wave27-c; model claude-opus-5-5

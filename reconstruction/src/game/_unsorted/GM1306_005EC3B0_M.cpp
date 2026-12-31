@@ -1,6 +1,5 @@
-//@@block 005EC3B0
 #include "RZNodePool.h"
-void __cdecl FUN_0090cf63(void *);
+void RZSTLFree(void *block);
 extern cPoolPages DAT_00b0a8c8;
 extern char PTR_FUN_00aa4468[];
 struct G1306H_5EC3B0 { void F_005EC330(); };
@@ -20,7 +19,7 @@ void *G1306X_5EC3B0::Del(unsigned f)
     if (q)
         q->Rel();
     if (p[4])
-        FUN_0090cf63(p[4]);
+        RZSTLFree(p[4]);
     if (f & 1) {
         FreePoolBlock<0x1000, 0x4000003f>(DAT_00b0a8c8, this);
     }

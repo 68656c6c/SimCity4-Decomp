@@ -26,4 +26,3 @@ void cTransformUser_00581F80::Reset()
     field_0x70 = -1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

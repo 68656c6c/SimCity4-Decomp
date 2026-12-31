@@ -124,4 +124,3 @@ void cSC4TrafficSimulator_00715940::MarkStationLanes(int x, int z, cPathSource_0
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

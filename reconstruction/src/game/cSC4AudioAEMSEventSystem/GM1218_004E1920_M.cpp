@@ -1,4 +1,3 @@
-//@@block 004E1920
 #include <vector>
 #include <list>
 struct B0_4E19 { virtual void f0(); };

@@ -5,7 +5,7 @@ struct G123_O_005EEB70 {
     virtual void Bounds(G123_V3_005EEB70 *lo, G123_V3_005EEB70 *hi);
 };
 struct G123_B_005EEB70 {
-    char pad_0xad[0x3c];
+    char unknown_0x00[0x3c];
     G123_V3_005EEB70 lo, hi;
     char pad_0x54[0xa0 - 0x54];
     int a0, a4, a8, ac, b0, b4;

@@ -7,7 +7,7 @@ struct G163_Svc_00624610 {
 };
 extern G163_Svc_00624610 *DAT_00b43d8c;
 struct G163_S_00624610 {
-    char pad_0xad[0x10c];
+    char unknown_0x00[0x10c];
     char *b;
     char *e;
     char pad_0x114[0x35c - 0x114];

@@ -218,4 +218,3 @@ bool cGZWinGrid_009AC960::SetCellWrapping(int32_t column, int32_t row_009AC960, 
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

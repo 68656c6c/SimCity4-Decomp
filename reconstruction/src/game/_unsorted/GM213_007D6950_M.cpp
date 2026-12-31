@@ -1,5 +1,5 @@
 struct G213_007D6950 {
-	char pad_0xad0[0x148];
+	char unknown_0x00[0x148];
 	float scale;
 	char pad_0x14c[0x198 - 0x14c];
 	float *data;

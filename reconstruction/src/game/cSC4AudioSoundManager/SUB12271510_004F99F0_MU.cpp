@@ -76,4 +76,3 @@ bool cSC4AudioSoundManager_004F99F0::_HandleFocusChangeEvent(cIGZMessage2 *msg)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

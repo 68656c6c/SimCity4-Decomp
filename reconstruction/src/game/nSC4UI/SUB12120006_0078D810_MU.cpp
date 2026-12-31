@@ -7,11 +7,11 @@ struct RZStr_0078D810 {
     ~RZStr_0078D810();
 };
 extern void *PTR_00a80810_0078D810[];
-extern "C" void FUN_0090cf63_0078D810(void *);
+void RZSTLFree(void *block);
 struct RZStrC_0078D810 {
     void *vt; char *b; char *e; char *c; int x;
     RZStrC_0078D810(const char *s);
-    ~RZStrC_0078D810() { vt = PTR_00a80810_0078D810; if (b) FUN_0090cf63_0078D810(b); }
+    ~RZStrC_0078D810() { vt = PTR_00a80810_0078D810; if (b) RZSTLFree(b); }
 };
 extern "C" int FUN_0090f574_0078D810(RZStr_0078D810 *, const char *, ...);
 extern "C" unsigned FUN_0090fcef_0078D810(const char *);
@@ -215,5 +215,3 @@ bool PropertyTokenReplacementFunction_0078D810(Tok_0078D810 *tok, Out_0078D810 *
     return false;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora

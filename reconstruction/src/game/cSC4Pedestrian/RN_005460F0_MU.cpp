@@ -1,4 +1,3 @@
-//@@block 005460F0
 struct IR_005460F0_005460F0 { virtual void v0_005460F0_005460F0(); virtual void v1_005460F0_005460F0(); virtual void v2(); };
 struct IRP_005460F0_005460F0 { IR_005460F0_005460F0 *p; void Rel() { if (p) p->v2(); } };
 struct SubA_005460F0_005460F0 { void Fa_004334b0(); };

@@ -69,8 +69,7 @@ int G224I_S_004C5C90::F(G224I_O_004C5C90 *o, int a, int b, int *out)
             if (i != 2)
             {
                 G224I_X_004C5C90 ** c_4 = *(G224I_X_004C5C90 ** *)&o->arr;
-                unsigned short c_121 = u;
-                sum = (int)(c_4[i]->F_5f4250((float)c_121) + sum);
+                sum = (int)(c_4[i]->F_5f4250((float)u) + sum);
             }
         }
     }
@@ -88,5 +87,3 @@ int G224I_S_004C5C90::F(G224I_O_004C5C90 *o, int a, int b, int *out)
     return 1;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4ViewInputControlQuery/PRM_004C5C90_M.cpp

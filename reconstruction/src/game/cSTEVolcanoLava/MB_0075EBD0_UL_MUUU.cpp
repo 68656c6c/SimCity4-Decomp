@@ -1,10 +1,6 @@
-//@@block 0075EBD0
 #include <map>
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-struct M13Eff_0075EBD0_0075EBD0_0075EBD0 { V1 V1 virtual void Release(); V1 virtual void Stop(int); };
+struct M13Eff_0075EBD0_0075EBD0_0075EBD0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void Stop(int); };
 struct M13E_0075EBD0_0075EBD0_0075EBD0 { unsigned vtx; M13Eff_0075EBD0_0075EBD0_0075EBD0* eff; };
 typedef std::map<int, M13E_0075EBD0_0075EBD0_0075EBD0> M13Map_0075EBD0_0075EBD0_0075EBD0;
 typedef _STL::_Rb_tree_node_base M13B_0075EBD0_0075EBD0_0075EBD0;

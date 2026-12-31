@@ -77,6 +77,3 @@ void cSTETerrainView3D_00754F10::DrawCells(const cCellRect &cells, SC4DrawContex
 	}
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,12 +1,14 @@
-template<int N> struct Idx_0043FD70 {};
-template<int N> struct Fill : Fill<N-1> { virtual void f(Idx_0043FD70<N>); };
-template<> struct Fill<0> { virtual void f(Idx_0043FD70<0>); };
-struct C43_0043FD70 : Fill<16> {
+struct C43_0043FD70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
     virtual void Draw_0043FD70(int, int, int, int);
     void F();
-    char pad_0xad[0x9c];
+    char unknown_0x04[0x9c];
     int mode;      // a0
-    char pad_0xad2[0x10];
+    char unknown_0xa4[0x10];
     int a, b, c, d; // b4..c0
 };
 #pragma code_seg(".text$0043FD70")

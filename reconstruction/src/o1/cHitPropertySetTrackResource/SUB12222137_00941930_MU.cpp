@@ -274,4 +274,3 @@ bool cSndPropLoaderD21_00941930::Load(cIGZUnknown *resource, uint32_t, uint32_t)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 004BA1B0
 #include "cS3DVector3.h"
 #include "cISC4City.h"
 #include "cISC4DispatchManager.h"
@@ -64,4 +63,3 @@ release:
     return dispatched;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

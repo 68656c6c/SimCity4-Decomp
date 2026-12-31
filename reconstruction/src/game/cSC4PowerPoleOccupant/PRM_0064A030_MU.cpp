@@ -1,4 +1,3 @@
-//@@block 0064A030
 struct G306B1_0064A030_0064A030 { bool QI(unsigned id, void** out); };
 struct G306B2_0064A030_0064A030 { bool QI(unsigned id, void** out); };
 struct G306X_0064A030_0064A030 { virtual bool QI(unsigned id, void **out); };
@@ -55,10 +54,7 @@ bool cSC4PowerPoleOccupant_0064A030::QueryInterface(unsigned id, void** out)
         {
             return true;
         }
-        void** c_214 = out;
-        return ((G306B2_0064A030_0064A030*)((char*)this + 0x6c))->QI(id, c_214);
+        return ((G306B2_0064A030_0064A030*)((char*)this + 0x6c))->QI(id, out);
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4PowerPoleOccupant/PRM_0064A030_MU.cpp

@@ -1,15 +1,28 @@
-//@@block 006E2920
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct PlMsg_006E2920 { V4 virtual unsigned GetType(); V4 virtual unsigned GetA(); V4 virtual unsigned GetB(); V16 V1 virtual struct PlUnk_006E2920 *GetObj(); };
+struct PlMsg_006E2920 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned GetType();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual unsigned GetA();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual unsigned GetB();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual void vfn_0x7c();
+    virtual struct PlUnk_006E2920 *GetObj(); };
 struct PlUnk_006E2920 { virtual bool QueryInterface(unsigned iid, void **out); };
-struct PlOcc_006E2920 { V1 V1 virtual void Release(); V16 V1 V1 virtual void GetCell(int *x, int *z); };
-struct PlGrid_006E2920 { V4 V1 V1 V1 virtual unsigned char Get(int x, int z); };
-struct PlD0_006E2920 { V1 V1 V1 virtual unsigned GetId(); };
-struct PlA_006E2920 { V1 int a4; };
+struct PlOcc_006E2920 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void GetCell(int *x, int *z); };
+struct PlGrid_006E2920 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual unsigned char Get(int x, int z); };
+struct PlD0_006E2920 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual unsigned GetId(); };
+struct PlA_006E2920 { virtual void vfn_0x00(); int a4; };
 struct PlTarget_006E2920 { virtual bool DoMessage(PlMsg_006E2920 *msg); };
 struct PlProt_006E2920 : PlA_006E2920, PlTarget_006E2920
 {

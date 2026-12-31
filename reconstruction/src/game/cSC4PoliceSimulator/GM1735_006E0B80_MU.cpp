@@ -11,7 +11,7 @@ struct cRZMessage2Standard_006E0B80 {
     virtual void v26_006E0B80(); virtual void v27_006E0B80(); virtual void v28_006E0B80(); virtual void v29_006E0B80(); virtual void v30_006E0B80();
     virtual void v31_006E0B80(); virtual void v32_006E0B80();
     virtual void SetIGZUnknown(void* p);
-    char pad_0xad[0x28];
+    char unknown_0x04[0x28];
     cRZMessage2Standard_006E0B80();
 };
 struct IMsgSrv1735_0B80_006E0B80 { virtual void v0_006E0B80(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void v3(); virtual bool MessageSend(cRZMessage2Standard_006E0B80* m, int x); };
@@ -24,7 +24,7 @@ struct cSC4Police1735_0B80_006E0B80 {
     virtual bool IsCovered(void* occ);
 };
 struct cSC4PoliceSub1735_0B80_006E0B80 : public cSC4ProtSim1735_0B80_006E0B80 {
-    char pad_0xad[0x68];
+    char unknown_0x00[0x68];
     IMsgSrv1735_0B80_006E0B80* msg;
     void DoOccupantChanged(void* occ);
 };

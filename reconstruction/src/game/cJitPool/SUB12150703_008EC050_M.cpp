@@ -42,4 +42,3 @@ cJitPool::cJitPool(int w, int h) : map(100)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora

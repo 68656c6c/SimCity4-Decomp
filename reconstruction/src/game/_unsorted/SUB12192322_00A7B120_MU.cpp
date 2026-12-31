@@ -14,4 +14,3 @@ void __cdecl FUN_00a7b120_00A7B120()
 	} while (--n);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

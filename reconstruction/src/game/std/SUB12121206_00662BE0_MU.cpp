@@ -7,4 +7,3 @@ void __cdecl SwapStrings_00662BE0(cRZString* a, cRZString* b)
     *b = tmp;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

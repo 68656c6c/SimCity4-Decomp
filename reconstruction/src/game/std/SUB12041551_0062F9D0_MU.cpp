@@ -19,4 +19,3 @@ void CollectFlags_0062F9D0(std::vector<Elem_0062F9D0> *list, std::vector<unsigne
     }
 }
 #pragma code_seg()
-// submitted: draft1-a; model claude-opus-5-5

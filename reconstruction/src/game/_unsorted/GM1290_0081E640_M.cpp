@@ -1,6 +1,5 @@
 extern "C" unsigned strlen(const char *);
 #pragma intrinsic(strlen)
-//@@block 0081E640
 #include <string>
 extern char PTR_FUN_00a80810[];
 struct gm1290_S_81E {

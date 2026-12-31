@@ -1,4 +1,3 @@
-//@@block 00805B30
 #include <vector>
 struct V58_00805B30 { short *end; void Free(short *p, int n); };
 struct N58_00805B30 { short *a; int pad; V58_00805B30 v; unsigned short ref; short pad2; };
@@ -27,4 +26,3 @@ struct L67_00805B30 {
 };
 template class std::vector<L67_00805B30>;
 // @place 00805B30 ?_M_fill_insert@?$vector@UL67_00805B30@@V?$allocator@UL67_00805B30@@@_STL@@@_STL@@QAEXPAUL67_00805B30@@IABU3@@Z
-// submitted: m2-a; model claude-opus-5-5

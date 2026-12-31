@@ -1,12 +1,8 @@
 #include "gzcom.h"
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> { virtual void f(Idx<0>) = 0; };
-
-class cSC4EffectsMgr_00602180 : Fill<5>
-{
-public:
+class cSC4EffectsMgr_00602180 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0;
     virtual void Update() = 0; // slot 6, offset 0x18
 };
 

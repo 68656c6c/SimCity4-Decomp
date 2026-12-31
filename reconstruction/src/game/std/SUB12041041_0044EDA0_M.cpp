@@ -1,4 +1,3 @@
-//@@block 0044EDA0
 #include <string>
 #include <vector>
 struct __declspec(novtable) ZIS_0044EDA0 {
@@ -19,4 +18,3 @@ public:
 // @place 0044EDA0 ?_M_insert_overflow@?$vector@VZRS_0044EDA0@@V?$allocator@VZRS_0044EDA0@@@_STL@@@_STL@@IAEXPAVZRS_0044EDA0@@ABV3@ABU__false_type@2@I_N@Z
 template void std::vector<ZRS_0044EDA0>::_M_insert_overflow(ZRS_0044EDA0 *, const ZRS_0044EDA0 &, const std::__false_type &, size_t, bool);
 #pragma code_seg()
-// submitted: wave28-b; model Claude Opus 5.5

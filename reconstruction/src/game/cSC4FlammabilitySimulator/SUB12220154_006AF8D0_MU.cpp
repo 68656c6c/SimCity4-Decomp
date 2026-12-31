@@ -136,4 +136,3 @@ void cSC4FlammabilitySimulator_006AF8D0::DoDaily(int day)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

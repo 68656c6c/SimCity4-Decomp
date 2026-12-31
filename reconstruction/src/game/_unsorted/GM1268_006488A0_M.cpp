@@ -1,9 +1,8 @@
-//@@block 006488A0
 struct G210V_006488A0 { int a, b, c;
     G210V_006488A0(const G210V_006488A0 &o) : a(o.a), b(o.b), c(o.c) {} };
 extern G210V_006488A0 DAT_00b0be88[];
 struct G210_006488A0 {
-	char pad_0xad[0x270];
+	char unknown_0x00[0x270];
 	int idx;
 	G210V_006488A0 GetTint();
 };

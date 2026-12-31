@@ -1,4 +1,3 @@
-//@@block 005D8A00
 struct Rel5_005D8A00 { virtual void a0_005D8A00(); virtual void a1_005D8A00(); virtual void Release(); };
 struct Ob5b_005D8A00 { virtual void a0_005D8A00(); virtual void a1_005D8A00(); virtual void Release(); char pad_0x4[0x38 - 4]; Rel5_005D8A00 *f38; };
 struct N5_005D8A00 { int c; N5_005D8A00 *parent, *left, *right; int key[6]; Ob5b_005D8A00 *o; };
@@ -29,7 +28,7 @@ struct Gs_005D8A00 { virtual void a0_005D8A00(); virtual void a1_005D8A00(); vir
 Gs_005D8A00 *__cdecl FUN_00913bc3_005D8A00();
 struct P5_005D8A00 { virtual void p0_005D8A00(); };
 struct A5_005D8A00 { virtual bool F(); };
-struct X5_005D8A00 { virtual void x0(); char pad_0xad[0x14]; };
+struct X5_005D8A00 { virtual void x0(); char unknown_0x04[0x14]; };
 struct B5_005D8A00 { virtual void b0_005D8A00(); };
 struct Mgr5_005D8A00 : P5_005D8A00, A5_005D8A00, X5_005D8A00, B5_005D8A00 {
     int f24;
@@ -56,10 +55,7 @@ bool Mgr5_005D8A00::F()
             o->Release();
         }
         t.clear();
-        {
-            void * a_6 = static_cast<B5_005D8A00 *>(this);
-            FUN_00913bc3_005D8A00()->S6(a_6, 0x8acaa95f);
-        }
+        FUN_00913bc3_005D8A00()->S6(static_cast<B5_005D8A00 *>(this), 0x8acaa95f);
         on = false;
     }
     return true;

@@ -45,4 +45,3 @@ bool cSC4OccupantManager::AddToCell(cISC4Occupant* occ)
     }
     return true;
 }
-// submitted: ploppable-llama; model claude-opus-5-5

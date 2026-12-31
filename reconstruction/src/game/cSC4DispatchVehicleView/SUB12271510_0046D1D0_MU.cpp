@@ -66,4 +66,3 @@ void cSC4DispatchVehicleView_0046D1D0::BuildWindowClipList()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

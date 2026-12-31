@@ -1,4 +1,3 @@
-//@@block 00671EA0
 #include <string>
 #include <map>
 class __declspec(novtable) cIGZString_671EA0 { public: virtual void s0() {} virtual void s1() {} };

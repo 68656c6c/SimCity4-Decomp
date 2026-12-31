@@ -24,10 +24,6 @@ struct sStr78   // a string temporary whose destructor is the plain one
 	sStr78(const std::string &src);   // 0x00408B90
 };
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> { };
-
 // a radio station (cRZDiskRadioStation): slots 0-2 cIGZUnknown, then
 class cIGZRadio;
 
@@ -144,9 +140,11 @@ public:
 };
 
 // the language manager (+0x64): slot 15
-class cLangMgr : public Fill<15>
-{
-public:
+class cLangMgr { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0;
 	virtual bool GetLanguageDirectoryName(cRZString *out, uint32_t lang) = 0;
 };
 

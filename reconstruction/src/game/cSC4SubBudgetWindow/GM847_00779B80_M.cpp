@@ -1,4 +1,3 @@
-//@@block 00779B80
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,10 +6,29 @@
 struct Rc_779 { int x0, y0, x1, y1; };
 struct Font_779 { V16 V16 V1 V1 V1 virtual int Height(); };
 struct WG_779 { V16 V16 V16 V4 V1 V1 virtual void SetArea(const Rc_779*); V4 V4 V1 virtual void SetID(int); V1 V1 V1 virtual void SetFlag(int, int); };
-struct Win_779 { V1 V1 virtual void Release(); virtual WG_779* Gen(); V4 V1 V1 virtual void SetText(void*); V4 V1 V1 V1 virtual void SetFont(Font_779*); V1 V1 virtual void Set21(int); };
-struct WCM_779 { V4 V1 virtual Font_779* GetFont(int); V4 V1 V1 V1 virtual Win_779* Create(int, int); };
+struct Win_779 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual WG_779* Gen();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void SetText(void*);
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void SetFont(Font_779*);
+    virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void Set21(int); };
+struct WCM_779 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Font_779* GetFont(int);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual Win_779* Create(int, int); };
 struct GS_779 { V16 V16 V1 V1 virtual void* Get(int, int, int); };
-struct Par_779 { V4 V4 V4 V1 V1 virtual void Add(WG_779*); };
+struct Par_779 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void Add(WG_779*); };
 WCM_779* WCM_779f();
 GS_779* GS_779f();
 #pragma code_seg(".text$00779B80")

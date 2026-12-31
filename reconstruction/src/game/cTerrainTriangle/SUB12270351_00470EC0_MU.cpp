@@ -44,4 +44,3 @@ tMeshTriangle_00470EC0::tMeshTriangle_00470EC0(float areaBefore, const cS3DTrans
 	side += normal[0] < normal[2] ? 2 : 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

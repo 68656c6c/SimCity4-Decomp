@@ -1,21 +1,19 @@
-//@@block 004E5670
 #include <vector>
 #include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
 #include "cISC4Occupant.h"
 #include "gzcom.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct cAmbienceOccupantFilter_004E5670 : cIGZUnknown { V1 V1 virtual bool IsMatch(cISC4Occupant *occupant); };   // +0x14
+struct cAmbienceOccupantFilter_004E5670 : cIGZUnknown { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual bool IsMatch(cISC4Occupant *occupant); };   // +0x14
 struct cFilterList_004E5670 { cIGZUnknown **items; char pad_0x4[8]; int count; };
 struct cGroupLayer_004E5670 { bool AddInstance(const cS3DVector3 &position, int flags); };   // 0x4F0E80
 class cSC4AudioAmbienceLayer_004E5670
 {
 public:
-    V16 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
     virtual bool IsActive_004E5670();                 // +0x4c
     char pad_0x4[0x24];
     cGroupLayer_004E5670 *occupantGroup;              // +0x28
@@ -102,4 +100,3 @@ bool cSC4AudioAmbienceLayer_004E5670::HandleOccupant(cISC4Occupant *occupant)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

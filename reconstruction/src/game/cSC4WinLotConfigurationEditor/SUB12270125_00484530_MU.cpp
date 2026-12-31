@@ -88,4 +88,3 @@ void cSC4WinLotConfigurationEditor_00484530::SetSpecialObject(int objectID, bool
         mLot->mObjects.push_back(LotConfigObject_00484530(objectID));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

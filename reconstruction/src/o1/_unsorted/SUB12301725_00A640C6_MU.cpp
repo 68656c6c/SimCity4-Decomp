@@ -8,4 +8,3 @@ long __stdcall ICSendMessage_00A640C6(void *codec, unsigned int message, unsigne
     return ICSendMessage(codec, message, first, second);
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

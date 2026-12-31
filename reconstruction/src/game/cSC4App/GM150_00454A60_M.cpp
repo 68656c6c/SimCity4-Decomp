@@ -8,9 +8,9 @@ struct G150G_00454A60 { virtual void v0(); virtual void v1(); virtual void v2();
 extern G150G_00454A60* DAT_00b43ca8;
 void __cdecl FUN_005f91c0(int a, int b, int c, int d, int e);
 struct G150T_00454A60 {
-    char pad_0xad0[0xc];
+    char unknown_0x00[0xc];
     G150X_00454A60 f0c;
-    char pad_0xad10[0x4c];
+    char unknown_0x10[0x4c];
     G150W_00454A60* f5c;
     void Fn449af0(G150W_00454A60* o, unsigned id, int a, int b, int c);
     void Fn454a10();

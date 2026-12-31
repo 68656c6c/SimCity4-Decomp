@@ -1,19 +1,12 @@
-//@@block 00471A70
 #include <vector>
 #include "cIGZIStream.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define VS1 virtual void VP(vslot,__COUNTER__)();
-#define VS4 VS1 VS1 VS1 VS1
-#define VS16 VS4 VS4 VS4 VS4
-void *__cdecl FUN_005e55e0_00471A70(unsigned);
 struct cIGZUnknownF_00471A70 { virtual void v0_00471A70(); virtual void AddRef(); virtual void Release(); };
 bool __cdecl SC4ReadGZSerializable_00471A70(cIGZIStream &, unsigned long, cIGZUnknownF_00471A70 **, int);
 struct cSC4Flame_00471A70 {
     char d[0x50];
     cSC4Flame_00471A70();
     bool Read(cIGZIStream &);
-    void *operator new(unsigned n) { return FUN_005e55e0_00471A70(n); }
+    void *operator new(unsigned n) { return ::operator new(n); }
 };
 struct cSC4Occupant_00471A70 {
     char d[0x38];

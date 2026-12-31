@@ -60,10 +60,13 @@ struct Obj23 { int a; int b; cRZString s; cVarMem v; Obj23(const Obj23 &o); };
 struct N23 { N23 *next, *prev; Obj23 d; };
 struct L23 { N23 *head; __declspec(noinline) void clear(); };
 struct cIObjB : Fill<69> { virtual void v69() = 0; };
-struct cIObjA : Fill<5> { virtual cIObjB *v5() = 0; };
+struct cIObjA {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
+    virtual cIObjB *v5() = 0; };
 struct WinX
 {
-	char pad_0xad[0x150];
+	char unknown_0x00[0x150];
 	L22h list;
 	int f154;
 	bool B8aff60();
@@ -107,5 +110,3 @@ void L23::clear()
 #pragma code_seg(".text$008B1970")
 Obj23::Obj23(const Obj23 &o) : a(o.a), b(o.b), s(o.s), v(o.v) {}
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cGZWinLuaScriptView/LuaDbg86_h.cpp

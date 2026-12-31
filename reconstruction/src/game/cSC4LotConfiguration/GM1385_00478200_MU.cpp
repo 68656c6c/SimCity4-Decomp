@@ -1,4 +1,3 @@
-//@@block 00478200
 struct BRef876_00478200 { unsigned* p; unsigned m; BRef876_00478200(unsigned* a, unsigned b) : p(a), m(b) {}
     BRef876_00478200& operator=(bool x) { if (x) *p |= m; else *p &= ~m; return *this; } };
 struct BIt876_00478200 { unsigned* p; unsigned off; BIt876_00478200(unsigned* a, unsigned b) : p(a), off(b) {}

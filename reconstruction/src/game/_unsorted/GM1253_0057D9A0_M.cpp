@@ -1,4 +1,3 @@
-//@@block 0057D9A0
 void *gm1253_H_Alloc(unsigned n);
 struct gm1253_H_TN { char color; gm1253_H_TN *parent, *left, *right; int k; };
 struct gm1253_H_Tree {

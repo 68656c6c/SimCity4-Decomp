@@ -1,4 +1,3 @@
-//@@block 00817BD0
 extern "C" int __cdecl strncmp(const char *, const char *, unsigned);
 extern const char G_s_GET_00817BD0[];
 #pragma code_seg(".text$00817BD0")

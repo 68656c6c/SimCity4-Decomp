@@ -1,4 +1,3 @@
-//@@block 00761710
 void __cdecl G1262Free_00761710(void *p);
 struct G1262L_00761710 { void *p; void F_007606F0(); };
 struct G1262E_00761710 { void *a; int pad[2]; G1262L_00761710 l; int pad2[10]; };

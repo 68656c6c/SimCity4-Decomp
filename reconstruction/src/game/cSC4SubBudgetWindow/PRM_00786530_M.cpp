@@ -1,12 +1,10 @@
-//@@block 00786530
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-void* FUN_005e55e0(int);
 struct BCtl {
-    V1 V1 virtual void Release(); V1 V1 V1 virtual void Flag(int, int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void Flag(int, int);
 };
 struct BWin {
     virtual char Query(unsigned int, BCtl**); V1 virtual void Release();
@@ -16,13 +14,13 @@ struct BWin {
 struct BApp { V16 V16 V4 V4 V1 virtual void Add(BWin*); };
 BApp* FUN_00913c46();
 struct BSub {
-    V1 virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
     BSub* FUN_007862b0();
     char FUN_00779e50(BWin**, int, int, int);
     char FUN_0077a1a0();
 };
 struct BBudget {
-    char pad_0xad[0x1c]; BSub* sub; char pad_0xad2[8]; int f28;
+    char unknown_0x00[0x1c]; BSub* sub; char unknown_0x20[8]; int f28;
     void DoIndividualBudgetWindow(int);
 };
 #pragma code_seg(".text$00786530")
@@ -31,7 +29,7 @@ void BBudget::DoIndividualBudgetWindow(int arg)
     BWin* win = 0;
     if (!sub)
     {
-        void* m = FUN_005e55e0(0x140);
+        void* m = operator new(0x140);
         BSub* s;
         if (m)
         {
@@ -57,8 +55,7 @@ void BBudget::DoIndividualBudgetWindow(int arg)
         BSub* c_191 = sub;
         if (c_191->FUN_00779e50(&win, 0, f28, arg))
         {
-            BWin* c_257 = *(BWin* volatile*)&win;
-            BWin* w = c_257;
+            BWin* w = *(BWin* volatile*)&win;
             BCtl* ctl;
             w->Center();
             w->Flag(0x800, 1);

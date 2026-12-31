@@ -598,6 +598,3 @@ bool cGZWinTextEdit::SelectCurrentWord()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/cGZWinTextEdit/GZWinTextEdit.cpp
-// merge-vas: 009BD89D 009BE6CE

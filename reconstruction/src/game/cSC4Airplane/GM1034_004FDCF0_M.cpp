@@ -1,4 +1,3 @@
-//@@block 004FDCF0
 struct GPlane {
     char pad_u1[0x58]; float fx, fy, fz; char pad_0x64[0x1f0 - 0x64];
     float c1f0, c1f4, c1f8, c1fc, c200, c204; char pad_0x208[0x234 - 0x208];

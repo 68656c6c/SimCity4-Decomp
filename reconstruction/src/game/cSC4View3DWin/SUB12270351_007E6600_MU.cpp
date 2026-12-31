@@ -51,4 +51,3 @@ bool cKeyHandlerList_007E6600::GZOnCharacter(int character)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

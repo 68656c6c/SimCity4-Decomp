@@ -1,4 +1,3 @@
-//@@block 00677290
 #include <hash_map>
 #include <vector>
 struct G1280E_00677290 { int a; };

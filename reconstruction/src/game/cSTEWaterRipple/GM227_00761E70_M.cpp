@@ -21,11 +21,11 @@ struct Svc227_00761E70 {
     virtual unsigned Get();
 };
 struct Rp227_00761E70 { Rp227_00761E70* next; Rp227_00761E70* prev; int f8, fc, f10; unsigned idx; unsigned acc; unsigned lim; };
-struct Sh227_00761E70 { char pad_0xad[0xc]; Rp227_00761E70* head; char pad_0x10[0x38 - 0x10]; };
-struct Sup227_00761E70 { char pad_0xad[4]; unsigned cnt; };
+struct Sh227_00761E70 { char unknown_0x00[0xc]; Rp227_00761E70* head; char pad_0x10[0x38 - 0x10]; };
+struct Sup227_00761E70 { char unknown_0x00[4]; unsigned cnt; };
 struct Vec227_00761E70 { Sh227_00761E70* beg; Sh227_00761E70* end; void Clear(); };
 struct Rw227_00761E70 {
-    char pad_0xad0[0x14]; Svc227_00761E70* svc; bool on;
+    char unknown_0x00[0x14]; Svc227_00761E70* svc; bool on;
     char pad_0x19[0x34 - 0x19]; Vec227_00761E70 vec;
     char pad_0x3c[0x78 - 0x3c]; bool st; int acc;
     char pad_0x80[0xa0 - 0x80]; unsigned thr;

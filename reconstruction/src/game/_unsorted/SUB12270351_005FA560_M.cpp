@@ -44,4 +44,3 @@ bool SetRegistryString(const cRZString &path, const cRZString &value)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

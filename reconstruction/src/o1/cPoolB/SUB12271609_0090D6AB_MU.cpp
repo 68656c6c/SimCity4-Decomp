@@ -78,4 +78,3 @@ u32_0090D6AB cPoolB_0090D6AB::Alloc(u32_0090D6AB n)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

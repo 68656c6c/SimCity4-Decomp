@@ -96,4 +96,3 @@ void cGZDrawContext_0082E130_0082E130::RasterizeFillEllipse(const float *rects, 
 		sink->DrawSpans(&spanBuffer[0], spanBuffer.size() / 2);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -1,11 +1,11 @@
 #include <vector>
 #include <hash_map>
 #include <algorithm>
-struct V879_00714940 { char pad_0xad[0x20]; unsigned short val; };
+struct V879_00714940 { char unknown_0x00[0x20]; unsigned short val; };
 typedef std::hash_map<unsigned, V879_00714940> H879_00714940;
 extern int g879_types_00714940[9];
 struct TS879_00714940 {
-    char pad_0xad[0x178]; H879_00714940 traffic;
+    char unknown_0x00[0x178]; H879_00714940 traffic;
     unsigned short GetBackgroundTraffic(unsigned char a, unsigned char b, unsigned char c);
 };
 #pragma code_seg(".text$00714940")
@@ -29,4 +29,3 @@ unsigned short TS879_00714940::GetBackgroundTraffic(unsigned char a, unsigned ch
         m = std::max(m, v[j]);
     return m;
 }
-// submitted: wave17-b; model claude-opus-5-5

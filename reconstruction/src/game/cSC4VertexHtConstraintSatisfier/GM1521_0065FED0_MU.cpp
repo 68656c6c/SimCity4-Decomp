@@ -1,4 +1,3 @@
-//@@block 0065FED0
 #include <hash_map>
 struct V_FED0_0065FED0 {
     int a, b; int pad[4]; int f;

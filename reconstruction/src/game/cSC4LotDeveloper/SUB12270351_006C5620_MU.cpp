@@ -42,4 +42,3 @@ float cSC4LotDeveloper_006C5620_006C5620::GetLowestOrHighestAreaAltitude(const c
     return best;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

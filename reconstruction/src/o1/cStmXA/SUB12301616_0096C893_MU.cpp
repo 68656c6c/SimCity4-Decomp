@@ -116,4 +116,3 @@ bool cStmXA_0096C893::DecodeStereo()
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

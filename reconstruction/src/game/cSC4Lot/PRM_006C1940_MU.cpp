@@ -1,9 +1,7 @@
-//@@block 006C1940
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 #include <vector>
 #include <map>
 typedef std::map<unsigned long, unsigned short> G229S_PopMap_006C1940;
-struct G229S_Vec_006C1940 { char pad_0xad[0xc]; std::vector<G229S_PopMap_006C1940> maps; };
+struct G229S_Vec_006C1940 { char unknown_0x00[0xc]; std::vector<G229S_PopMap_006C1940> maps; };
 struct G229S_Sim_006C1940 { virtual void v0_006C1940(); virtual void v1_006C1940(); virtual void v2_006C1940(); virtual void v3(); virtual void v4(); virtual void v5_006C1940(); virtual void v6_006C1940(); virtual void v7_006C1940(); virtual void v8_006C1940(); virtual void v9_006C1940(); virtual void v10_006C1940(); virtual void v11_006C1940(); virtual void v12_006C1940(); virtual void v13_006C1940(); virtual void v14_006C1940(); virtual void v15_006C1940(); virtual void v16_006C1940(); virtual void v17_006C1940(); virtual void v18_006C1940(); virtual void v19_006C1940(); virtual void v20_006C1940(); virtual void v21_006C1940(); virtual void v22_006C1940(); virtual void v23_006C1940(); virtual void v24_006C1940(); virtual void v25_006C1940(); virtual void v26_006C1940(); virtual void v27_006C1940(); virtual void v28_006C1940(); virtual void v29_006C1940(); virtual void v30_006C1940(); virtual void v31_006C1940(); virtual void v32_006C1940(); virtual void v33_006C1940(); virtual void v34_006C1940(); virtual void v35_006C1940(); virtual void v36_006C1940(); virtual void v37_006C1940(); virtual void v38_006C1940();  virtual G229S_Vec_006C1940* V9C(int x); };
 extern G229S_Sim_006C1940* DAT_00b43d68_006C1940;
 struct G229S_Lot_006C1940 {

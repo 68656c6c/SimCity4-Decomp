@@ -1,7 +1,6 @@
-//@@block 00420B70
 struct __declspec(novtable) IA_00420B70 { virtual void a0(); };
 struct IB_00420B70 { virtual void b0(); };
-struct R913_00420B70 { R913_00420B70(int seed); char pad_0xad[0x18]; };
+struct R913_00420B70 { R913_00420B70(int seed); char unknown_0x00[0x18]; };
 struct S8_00420B70 {
     int f8; char fc; char fd; int f10; int f14; int f18; int f1c; int f20; int f24; int f28; int f2c;
     int f30; int f34; int f38; short f3c; short f3e; int f40;

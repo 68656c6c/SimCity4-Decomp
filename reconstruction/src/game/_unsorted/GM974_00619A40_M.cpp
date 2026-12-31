@@ -1,4 +1,3 @@
-//@@block 00619A40
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 #pragma intrinsic(memcpy)
 void* __cdecl k619_new(int); void __cdecl k619_free(void*);

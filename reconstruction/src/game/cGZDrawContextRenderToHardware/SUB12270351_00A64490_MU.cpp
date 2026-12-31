@@ -101,6 +101,3 @@ bool cGZDrawContextRenderToHardware_00A64490::SetBltSource(cIGZUnknown *source, 
 	return false;
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora; model Claude Opus 5.6

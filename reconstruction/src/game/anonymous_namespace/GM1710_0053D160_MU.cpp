@@ -1,4 +1,3 @@
-//@@block 00541AE0
 // cSC4PathInfo::OffsetAndScissor (vtable slot 29): a copy of the path set, moved by an offset and cut off
 // at a rectangle. Path keys: variant (4 bits), type (4), lane (8), from edge (8), to edge (8).
 #include <math.h>
@@ -301,6 +300,3 @@ cISC4PathInfo *cSC4PathInfo::OffsetAndScissor(float offsetX, float offsetY, floa
 	return copy;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/anonymous_namespace/GM1710_0053D160_MU.cpp
-// merge-vas: 00541AE0

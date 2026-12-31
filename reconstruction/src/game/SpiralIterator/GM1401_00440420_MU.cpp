@@ -1,4 +1,3 @@
-//@@block 00440420
 struct Spiral10_00440420 {
     int x, z, nx, nz, minX, minZ, maxX, maxZ, f20, dir;
     char f28; char xAxis; unsigned char mask;

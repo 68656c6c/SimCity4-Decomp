@@ -1,8 +1,7 @@
-//@@block 00707370
 struct VecU_707 { unsigned int* b; unsigned int* e; unsigned int* c; };
 extern VecU_707 DAT_00b4afcc;
-void* FUN_0090cf54(unsigned int);
-void FUN_0090cf63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 void* FUN_009eeb70(void*, const void*, unsigned int);
 __forceinline const unsigned int& Max_707(const unsigned int& a, const unsigned int& b) { return a < b ? b : a; }
 __forceinline unsigned int* Copy_707(unsigned int* f, unsigned int* l, unsigned int* d)
@@ -35,13 +34,13 @@ void FUN_00707370(VecU_707* s)
             old = g.e - g.b;
             {
                 unsigned int len = old + Max_707(old, one);
-                unsigned int* ns = len ? (unsigned int*)FUN_0090cf54(len * 4) : 0;
+                unsigned int* ns = len ? (unsigned int*)RZSTLAlloc(len * 4) : 0;
                 unsigned int* nf = Copy_707(g.b, pos, ns);
                 *nf = x;
                 unsigned int* ne = nf + 1;
                 if (g.b)
                 {
-                    FUN_0090cf63(g.b);
+                    RZSTLFree(g.b);
                 }
                 g.b = ns;
                 g.e = ne;

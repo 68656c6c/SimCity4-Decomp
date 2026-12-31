@@ -1,4 +1,3 @@
-//@@block 006132E0
 void  FUN_006132e0(int arg1, int arg2);
 
 struct Less_006132E0 { Less_006132E0() {} };

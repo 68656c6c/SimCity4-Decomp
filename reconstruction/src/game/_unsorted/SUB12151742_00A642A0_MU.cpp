@@ -16,4 +16,3 @@ int FloatRect_00A642A0::SetIntersect(const FloatRect_00A642A0 &src, const IntRec
     return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora

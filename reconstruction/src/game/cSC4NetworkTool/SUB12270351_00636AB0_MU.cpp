@@ -229,6 +229,3 @@ void cSC4NetworkTool_00636AB0::CollectAffectedArea(int radius)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00636AB0
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -56,4 +56,3 @@ void cSC4PathInfo_0053FD70::MakeTunnelPaths(cISC4NetworkOccupant *from, cISC4Net
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

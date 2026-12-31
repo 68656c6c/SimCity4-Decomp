@@ -17,10 +17,6 @@
 typedef unsigned short uint16_t;
 extern "C" void *__cdecl memset(void *, int, unsigned int);   // 0x009F1870
 
-template<int N> struct Idx_00977487_00977487 {};
-template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx_00977487_00977487<N>) = 0; };
-template<> struct Fill<0> {};
-
 struct sPixFmt0_00977487_00977487 { uint32_t code; };
 struct cDstSurf_00977487_00977487 : cIGZUnknown
 {
@@ -71,7 +67,7 @@ struct sBmpInfo_00977487_00977487
 	uint32_t unk0;
 	int width;
 	int height;
-	char pad_0xad0[2];
+	char unknown_0x0c[2];
 	uint16_t bitCount;   // +0xE
 	char pad[0x28 - 0x10];
 	uint8_t palette[256][4];   // +0x28 (b,g,r,x)
@@ -139,4 +135,3 @@ bool cBmpConv_00977487_00977487::Pal8To16(const sBmpInfo_00977487_00977487 *info
 
 
 #pragma code_seg()
-// submitted: c1-a; model opus

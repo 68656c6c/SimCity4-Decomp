@@ -1,5 +1,4 @@
 // basic_string<char>::insert(iterator, size_t n, char c), STLport 4.6 shape (fill_n loop, __copy loop)
-//@@block 00821A40
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 extern "C" char* __cdecl ucopy859_00821A40(const char*, const char*, char*);
@@ -52,4 +51,3 @@ void Str821_859_00821A40::insert(char* pos, unsigned n, char c)
     }
 }
 #pragma code_seg()
-// submitted: wave11-a; model claude-opus-5-5

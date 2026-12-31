@@ -44,4 +44,3 @@ void Ter_2B10_00742B10::GetNormal(float x, float y, V3_2B10_00742B10* out)
     }
 }
 #pragma code_seg()
-// submitted: draft2-c; model claude-opus-5-5

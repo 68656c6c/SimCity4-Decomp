@@ -1,4 +1,3 @@
-//@@block 00431F10
 #include <new>
 #pragma pack(push,1)
 struct E_00431F10_00431F10 { short a; char b; };

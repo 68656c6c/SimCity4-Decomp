@@ -80,4 +80,3 @@ void cSC4SubBudgetWindow_0077A6F0::SetupWindowBig(cIGZWin* w, uint32_t a, uint32
     if (view) view->Release();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

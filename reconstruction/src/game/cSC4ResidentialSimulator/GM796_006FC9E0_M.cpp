@@ -1,22 +1,25 @@
-//@@block 006FC9E0
-#define D1(n) virtual void n();
-#define D2(n) D1(n##0) D1(n##1)
-#define D4(n) D2(n##0) D2(n##1)
-#define D8(n) D4(n##0) D4(n##1)
-#define D16(n) D8(n##0) D8(n##1)
-#define D32(n) D16(n##0) D16(n##1)
 struct Pair { float a, b; };
 struct VP { Pair *b; Pair *e; Pair *c; void FUN_007c61a0(Pair *, Pair *, char *, int, int); };
-struct Obj { D2(r) virtual void rel(); };
-struct Svc { D2(a) D1(b) virtual char q(const unsigned *, unsigned, Obj **, int, int); };
+struct Obj { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void rel(); };
+struct Svc { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void b(); virtual char q(const unsigned *, unsigned, Obj **, int, int); };
 struct M {
     int a; int b; int c; int d;
     void FUN_007d0410(); void FUN_005f4480(VP *); char FUN_005f4700(unsigned *, unsigned); float FUN_005f4250(float);
 };
 extern Svc *DAT_00b43ca8;
-void __cdecl FUN_0090cf63(void *);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$006FC9E0")
-struct cSC4ResidentialSimulator_006FC9E0 { D32(a) D1(b) virtual float f(); char GetGlobalLE(); };
+struct cSC4ResidentialSimulator_006FC9E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual void b();
+    virtual float f(); char GetGlobalLE(); };
 char cSC4ResidentialSimulator_006FC9E0::GetGlobalLE() {
     Obj *o;
     unsigned g[3];
@@ -46,8 +49,8 @@ char cSC4ResidentialSimulator_006FC9E0::GetGlobalLE() {
         m.FUN_005f4700(g, 0x6941a67f);
         o->rel();
         char res = (char)m.FUN_005f4250(f());
-        if (vp.b) FUN_0090cf63(vp.b);
-        if (m.a) FUN_0090cf63((void *)m.a);
+        if (vp.b) RZSTLFree(vp.b);
+        if (m.a) RZSTLFree((void *)m.a);
         return res;
     }
     return 0;

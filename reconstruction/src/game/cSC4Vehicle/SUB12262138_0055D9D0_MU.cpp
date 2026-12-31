@@ -1,4 +1,3 @@
-//@@block 0055D9D0
 #include <math.h>
 #include <vector>
 #include "cS3DVector3.h"
@@ -70,4 +69,3 @@ float cSC4Vehicle_0055D9D0::GetSafeDistance()
 	return pathDistance < leaderDistance ? pathDistance : leaderDistance;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

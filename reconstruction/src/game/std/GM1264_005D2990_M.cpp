@@ -1,4 +1,3 @@
-//@@block 005D2990
 #include <map>
 struct G1264I_005D2990 { virtual void v0(); virtual void AddRef(); virtual void Release(); };
 struct G1264AR_005D2990 {

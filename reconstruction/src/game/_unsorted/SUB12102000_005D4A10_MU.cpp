@@ -4,4 +4,3 @@ void FactSecond_005D4A10()
 {
     throw;
 }
-// submitted: noratheexplora

@@ -1,18 +1,21 @@
-//@@block 006E7930
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct F6Srv { V4 V4 V4 virtual void Set(unsigned, unsigned); };
-struct F6Air { V4 V4 V1 V1 virtual float* Value(); };
-struct F6Curve { float* data; char pad_0xad[12]; F6Curve(); __forceinline ~F6Curve(); char Setup(unsigned*, unsigned); float Get(float); };
-extern "C" void FUN_0090cf63(void*);
-__forceinline F6Curve::~F6Curve() { if (data) FUN_0090cf63(data); }
+struct F6Srv {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void Set(unsigned, unsigned); };
+struct F6Air {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual float* Value(); };
+struct F6Curve { float* data; char unknown_0x04[12]; F6Curve(); __forceinline ~F6Curve(); char Setup(unsigned*, unsigned); float Get(float); };
+void RZSTLFree(void *block);
+__forceinline F6Curve::~F6Curve() { if (data) RZSTLFree(data); }
 extern F6Srv* DAT_00b43dc0;
 extern "C" char FUN_005f98c0(unsigned, int, int, int, int, int);
 struct F6Sim {
-    char pad_0xad0[0xd8]; F6Air* m_d8; char pad_0xdc[0x100 - 0xdc];
-    unsigned m_100, m_104, m_108, m_10c, m_110, m_114, m_118, m_11c, m_120, m_124; unsigned short m_128; char pad_0x12a[0x138 - 0x12a]; char m_138; char pad_0xad3[3]; unsigned m_13c;
+    char unknown_0x00[0xd8]; F6Air* m_d8; char pad_0xdc[0x100 - 0xdc];
+    unsigned m_100, m_104, m_108, m_10c, m_110, m_114, m_118, m_11c, m_120, m_124; unsigned short m_128; char pad_0x12a[0x138 - 0x12a]; char m_138; char unknown_0x139[3]; unsigned m_13c;
     char pad_0x140[0x208 - 0x140]; char m_208, m_209, m_20a, m_20b; char pad_0x20c[0x228 - 0x20c]; float m_228;
     void CalcRecycling();
     void EndOfCycle();

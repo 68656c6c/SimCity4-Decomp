@@ -22,13 +22,24 @@ struct cTract_007068E0
 	char pad_0x28[0x38 - 0x28];
 	cRZRect area;                                // +0x38
 };
-struct cISC4Demand { V4 V1 V1 V1 virtual int GetKind(); };                                      // +0x1c
-struct cSC4MessageSender_007068E0 { V4 V1 V1 V1 virtual void Post(int, LotRefList_007068E0 *lots, int, int, int, int, int, int); };   // +0x1c
+struct cISC4Demand {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int GetKind(); };                                      // +0x1c
+struct cSC4MessageSender_007068E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Post(int, LotRefList_007068E0 *lots, int, int, int, int, int, int); };   // +0x1c
 struct cISC4LotManager
 {
-	V16 V4 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void CreateLot(cRZPoint position, int width, int depth, int facing, cISC4Lot **lot, int, int, int);   // +0x58
-	V1
+	virtual void vfn_0x5c();
 	virtual void DeleteLot(cISC4Lot *lot);                                                      // +0x60
 };
 struct cISC4View_007068E0 { V64 V4 virtual void Invalidate(int, int, const cRZRect *area, int); };              // +0x110
@@ -90,4 +101,3 @@ bool cSC4TractDeveloper_007068E0::PerformAggregation(cTract_007068E0 *tract, cIS
 	return *newLot != 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -152,4 +152,3 @@ bool cSC4WinRegionScreen_007B0F60::Shutdown()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

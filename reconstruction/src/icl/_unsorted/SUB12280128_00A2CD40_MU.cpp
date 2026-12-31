@@ -25,4 +25,3 @@ int lib_A2CD40_00A2CD40(int x, int y, int w, int h)
 	return column + row * w;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

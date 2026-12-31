@@ -1,12 +1,20 @@
-//@@block 005089F0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct I5089G { V4 V4 V4 V1 V1 V1 virtual char B15(); V1 virtual char A17(); };
-struct I5089It { V4 V4 V1 V1 V1 virtual int B11(); virtual int A12(); V1 V1 virtual void Upd(float); };
+struct I5089G {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual char B15(); virtual void vfn_0x40(); virtual char A17(); };
+struct I5089It {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual int B11(); virtual int A12(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void Upd(float); };
 extern I5089G *DAT_00b43d5c;
 struct C5089 {
     V64 V16 V16 V4 V1 V1 virtual void F102(int, int);

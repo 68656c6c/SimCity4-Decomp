@@ -49,4 +49,3 @@ void lib_A593F0_00A593F0(unsigned char *dst, int stride, unsigned char *src)
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

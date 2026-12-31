@@ -285,6 +285,3 @@ void __cdecl DecodeFrame(sUTM *s)
 }
 
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/_unsorted/UTMBits149.cpp
-// merge-vas: 0096CD17 0096D51B

@@ -1,20 +1,17 @@
-//@@block 006553A0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-
 struct cS3DTextureBinding_006553A0 { void Release(); };
-struct IRefObj_006553A0 { V1 V1 virtual void Release(); };
-struct IMsgServ_006553A0 { V4 V1 V1 virtual void Unsubscribe(void* who, unsigned long id); };
+struct IRefObj_006553A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
+struct IMsgServ_006553A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Unsubscribe(void* who, unsigned long id); };
 extern IMsgServ_006553A0* g_pMsgServ_b43ccc_006553A0;
 char* __cdecl VecErase_6240d0_006553A0(char* a, char* b, char* c, char* al, int z);
 struct VecU_006553A0 { char* first; char* last; char* end; void clear() { char *f = first; char t; last = VecErase_6240d0_006553A0(last, last, f, &t, 0); } };
 struct cSC4Occupant__006553A0 { bool Shutdown(); };
 struct cSC4UndergroundConnectionOccupant_006553A0 {
-    V4 V1 virtual bool IsInWorld_006553A0();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool IsInWorld_006553A0();
     char pad_0x4[0x30];
     char m34[0x30];
     cS3DTextureBinding_006553A0* m64;

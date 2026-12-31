@@ -51,15 +51,17 @@ struct cS3DTransform_0054B030
 		changeCount = 0;
 	}
 };
-#define VP_(a, b) a##b
-#define VP(a, b) VP_(a, b)
-#define V1 virtual void VP(vslot_, __COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct cModelBase_0054B030 { V4 V4 V1 virtual void vfn_0x24(cS3DTransform_0054B030* x); };
+struct cModelBase_0054B030 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void vfn_0x24(cS3DTransform_0054B030* x); };
 struct cGunModel_0054B030 : virtual cModelBase_0054B030 { virtual void d0_0054B030(); };
-struct cSoundEffect_0054B030 { V1 V1 V1 virtual void vfn_0x0c(int); V4 V1 V1 V1 virtual void vfn_0x2c(int id, cS3DVector3_0054B030* v, int f); virtual void vfn_0x30(int id, float* v, int f); };
-struct cGunEffect_0054B030 { V4 virtual void Set(cS3DVector3_0054B030* p, cS3DVector3_0054B030* v, int f); };
+struct cSoundEffect_0054B030 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(int);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(int id, cS3DVector3_0054B030* v, int f); virtual void vfn_0x30(int id, float* v, int f); };
+struct cGunEffect_0054B030 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Set(cS3DVector3_0054B030* p, cS3DVector3_0054B030* v, int f); };
 struct cTimedState_0054B030 { float a, b, c, d; float GetCurrent(); };
 cISC4AEMSEvents* GetAEMSEvents_00602640_0054B030();   // 0x00602640: system service 0xAC1FAE31, interface 0x8C1FAEB7
 extern cISC4View3DWin* DAT_00b43dc4_0054B030;
@@ -78,7 +80,12 @@ struct tAutomataStatePlayerDrive_0054B030 {
 	char p21c[0x250 - 0x21c]; float gunElevation; int p254, p258; float turretAngle; int p260, p264; float gunPower;
 };
 struct cSC4Vehicle_0054B030 {
-	V16 V1 V1 virtual bool GetDisabled_0054B030() const;
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual bool GetDisabled_0054B030() const;
 	bool TranslatePlayerDriveCommands(tAutomataStatePlayerDrive_0054B030* c, float dt);   // 0x0055C600, slot 121
 	char p4[0x40 - 4]; cS3DVector3_0054B030 position; char p4c[0x58 - 0x4c]; cS3DVector3_0054B030 direction; char p64[0x94 - 0x64]; int field_0x94;
 	char p98[0x1a0 - 0x98]; cTimedState_0054B030 animation; char p1b0[0x340 - 0x1b0];
@@ -231,4 +238,3 @@ bool cSC4Tank_0054B030::TranslatePlayerDriveCommands(tAutomataStatePlayerDrive_0
 	return cSC4Vehicle_0054B030::TranslatePlayerDriveCommands(c, dt);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

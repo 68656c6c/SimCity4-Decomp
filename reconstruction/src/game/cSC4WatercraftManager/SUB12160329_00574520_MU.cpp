@@ -68,4 +68,3 @@ void cSC4WatercraftManager_00574520::HandleOccupantRemoved(cISC4Occupant *occ)
         }
     }
 }
-// submitted: ploppable-llama; model claude-opus-5-5

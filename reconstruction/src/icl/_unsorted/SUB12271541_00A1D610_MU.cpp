@@ -93,4 +93,3 @@ int lib_A1D610_00A1D610_00A1D610(unsigned char *shape, int platform)
 	return bpp;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -46,4 +46,3 @@ void gimex_A41CA0_00A41CA0_00A41CA0(Pixel32_00A41CA0_00A41CA0 *dst, int pitch, i
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

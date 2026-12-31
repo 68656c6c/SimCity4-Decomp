@@ -6,7 +6,7 @@ struct tFerryList {
 };
 struct cSC4UndergroundConnectionOccupant { void GetHiddenTriangles(bool *a, bool *b, bool *c); };
 struct cSC4WinMiniMap {
-	char pad_0xad[0x100]; bool m100;
+	char unknown_0x00[0x100]; bool m100;
 	void ReleaseCapture();      // 0x0099BE1E
 	bool GZOnMouseUpL(int a, int b, unsigned c);
 };

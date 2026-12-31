@@ -1,4 +1,3 @@
-//@@block 004D4FD0
 // cSC4ViewInputControlQuery::GetLotHeadlines_004D4FD0
 // The root interface has no vtable stores in this object (see gzcom.h).
 #define GZ_UNKNOWN_NOVTABLE
@@ -210,4 +209,3 @@ void GetLotHeadlines_004D4FD0(cISC4Lot_004D4FD0 *lot, tHeadlines_004D4FD0 &headl
 		headlines.insert(tHeadlines_004D4FD0::value_type(1, cSLString(kHeadlineGroup, 0x6a5fbed8, 1)));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

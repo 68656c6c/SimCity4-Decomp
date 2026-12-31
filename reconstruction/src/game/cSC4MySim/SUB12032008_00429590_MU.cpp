@@ -4,8 +4,6 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-extern "C" void* FUN_005e55e0_00429590(unsigned);
 extern "C" int FUN_0090f574_00429590(void*, const char*, ...);
 #include <string>
 struct __declspec(novtable) ZIS_00429590_00429590 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
@@ -28,17 +26,28 @@ struct SLBuf_00429590 {
 };
 struct Win { V16 V4 V4 virtual void f24(); V16 V16 V4 V4 V4 virtual void f69(); };
 struct Box_00429590 {
-    V1 V1 V1 virtual Win* f3();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Win* f3();
     virtual void f4(void*, int, int);
-    V1 V1 V1 virtual void f8(void*);
-    V1 V1 virtual void f11(unsigned);
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void f8(void*);
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void f11(unsigned);
     virtual void f12(int);
 };
-struct Mgr_00429590 { V4 V4 V4 V1 V1 virtual void f14(Win*); };
+struct Mgr_00429590 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void f14(Win*); };
 extern Mgr_00429590* DAT_00b43dc8_00429590;
 struct BoxP_00429590 { Box_00429590* p; void FUN_005447b0(void*); };
-struct NamedI_00429590 { V4 V1 virtual const char* f5(); };
-struct Owner_00429590 { V4 V4 virtual NamedI_00429590* f8(); };
+struct NamedI_00429590 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual const char* f5(); };
+struct Owner_00429590 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual NamedI_00429590* f8(); };
 struct NewBox_00429590 { void* FUN_00799dd0(); };
 struct MySim_00429590 {
     V16 V16 V4 V1 virtual void f37_00429590();
@@ -48,7 +57,6 @@ struct MySim_00429590 {
     char shown;
     void ShowResidence();
 };
-//@@block 00429590
 #pragma code_seg(".text$00429590")
 void MySim_00429590::ShowResidence()
 {
@@ -59,7 +67,7 @@ void MySim_00429590::ShowResidence()
         BoxP_00429590* pb = &box;
         if (pb->p == 0)
         {
-            NewBox_00429590* nb = (NewBox_00429590*)FUN_005e55e0_00429590(0x1b4);
+            NewBox_00429590* nb = (NewBox_00429590*)operator new(0x1b4);
             void* created;
             if (nb != 0)
             {
@@ -97,4 +105,3 @@ void MySim_00429590::ShowResidence()
         shown = 1;
     }
 }
-// submitted: wave20-d; model claude-opus-5-5

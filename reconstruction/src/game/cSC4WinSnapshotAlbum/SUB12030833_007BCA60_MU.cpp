@@ -55,4 +55,3 @@ char Alb881_007BCA60::GoToPreviousGraphic()
     }
     return 0;
 }
-// submitted: wave17-b; model claude-opus-5-5

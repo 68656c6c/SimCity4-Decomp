@@ -1,19 +1,53 @@
-//@@block 004396E0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Wn876_004396E0 { V4 V1 virtual unsigned Kind(); };
-struct Msg876_004396E0 { V4 virtual unsigned Type(); V4 V1 virtual Wn876_004396E0* Src(); V4 virtual Wn876_004396E0* Dst(); };
+struct Wn876_004396E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual unsigned Kind(); };
+struct Msg876_004396E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned Type();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24();
+    virtual Wn876_004396E0* Src();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual Wn876_004396E0* Dst(); };
 struct Tgt876_004396E0 { V16 V16 V4 V4 V1 virtual void Send(unsigned); };
-struct Lst876_004396E0 { V4 V4 V1 virtual void Put(void*); };
-struct Inf876_004396E0 { V1 V1 V1 virtual Lst876_004396E0* Get(); V4 V1 V1 V1 virtual void SetVal(int); V4 virtual bool Ok(); };
-struct Hov876_004396E0 { V16 V4 virtual bool Busy(); };
-struct Own876_004396E0 { V4 V4 V4 V1 virtual Inf876_004396E0* Cur(); char p[0xb8 - 4]; Hov876_004396E0 h; };
-struct Tool876_004396E0 { V1 V1 virtual void Release(); virtual Wn876_004396E0* Win(); };
-struct Snd876_004396E0 { V16 V4 V4 V1 V1 V1 virtual void Play(int); };
+struct Lst876_004396E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void Put(void*); };
+struct Inf876_004396E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Lst876_004396E0* Get();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void SetVal(int);
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual bool Ok(); };
+struct Hov876_004396E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual bool Busy(); };
+struct Own876_004396E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual Inf876_004396E0* Cur(); char p[0xb8 - 4]; Hov876_004396E0 h; };
+struct Tool876_004396E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual Wn876_004396E0* Win(); };
+struct Snd876_004396E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void Play(int); };
 extern Snd876_004396E0* g_b43dc4_004396E0;
 struct Win876_004396E0 : Wn876_004396E0 { char p0[0x1c - 4]; Tgt876_004396E0* tgt; char p1[0x28 - 0x20]; };
 struct Hnd876_004396E0 { virtual bool DoMessage(Msg876_004396E0* m); };
@@ -79,4 +113,3 @@ bool Dsp876_004396E0::DoMessage(Msg876_004396E0* m)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

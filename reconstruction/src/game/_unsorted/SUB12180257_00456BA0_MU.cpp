@@ -158,5 +158,3 @@ void LoadPluginSegment_00456BA0(cIGZString *segmentId, cIGZString *spec, cSC4App
 	}
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

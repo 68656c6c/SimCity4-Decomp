@@ -6,13 +6,13 @@
 typedef unsigned int u32_00670940;
 struct StdStr_00670940;
 extern void* const vt_a80810_00670940[];
-extern "C" void FUN_0090cf63_00670940(void*);
+void RZSTLFree(void *block);
 struct Alloc { };
 struct In { char* ptr; char* e; char* c; In* ctor(const StdStr_00670940* s, u32_00670940 a, int n, const Alloc* al); };
 struct LS_00670940 {
     const void* vt; In in; int z;
     __forceinline LS_00670940(const StdStr_00670940* src, const Alloc* al) { in.ctor(src, 0, (u32_00670940)-1, al); vt = vt_a80810_00670940; z = 0; }
-    __forceinline ~LS_00670940() { vt = vt_a80810_00670940; if (in.ptr) FUN_0090cf63_00670940(in.ptr); }
+    __forceinline ~LS_00670940() { vt = vt_a80810_00670940; if (in.ptr) RZSTLFree(in.ptr); }
     void ltrim(); u32_00670940 len(); const char* c_str(); void upper();
 };
 struct RZSrc_00670940 { void* vt; };
@@ -153,4 +153,3 @@ bool getDefaultValue_00670940(Obj_00670940* obj, int type, int count, RZSrcStr_0
     return true;
 }
 #pragma code_seg()
-// submitted: wave13-c; model claude-opus-5-5

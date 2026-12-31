@@ -103,5 +103,3 @@ void G127_F_0086E5D0(int playerIndex, int channel, int amount)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 0086E390, 0086E430, 0086E5D0

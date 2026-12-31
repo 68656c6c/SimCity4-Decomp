@@ -48,4 +48,3 @@ bool cGZWinLuaScriptView_008B5880::SetViewByCallLevel(int level)
 	return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

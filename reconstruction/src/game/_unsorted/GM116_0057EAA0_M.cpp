@@ -3,7 +3,7 @@ struct G116_Base_0057EAA0 {
     bool QueryInterface_00577470(unsigned id, void **out);
 };
 struct G116_0057EAA0 : G116_Base_0057EAA0 {
-    char pad_0xad[0x20];
+    char unknown_0x04[0x20];
     int sub;
     bool QueryInterface(unsigned id, void **out);
 };

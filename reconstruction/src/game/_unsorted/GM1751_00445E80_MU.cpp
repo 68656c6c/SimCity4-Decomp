@@ -1,5 +1,5 @@
 struct Cv_00445E80 {
-    char pad_0xad[0x4c];
+    char unknown_0x00[0x4c];
     int lim;
     void F(const float *in, int *out);
 };

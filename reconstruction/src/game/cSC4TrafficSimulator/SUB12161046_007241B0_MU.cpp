@@ -1,4 +1,3 @@
-//@@block 007241B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,23 +5,40 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct IUnk_007241B0 { virtual bool QI(unsigned iid, void* out); virtual unsigned long AddRef(); virtual unsigned long Release(); };
-struct Occ_007241B0 : IUnk_007241B0 { V4 V1 virtual void GetPos(float* p); };
-struct INet_007241B0 : IUnk_007241B0 { V4 V1 virtual bool Slot8(unsigned v); V4 V4 V4 V1 virtual bool Has(int t); };
+struct Occ_007241B0 : IUnk_007241B0 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void GetPos(float* p); };
+struct INet_007241B0 : IUnk_007241B0 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual bool Slot8(unsigned v);
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54();
+    virtual bool Has(int t); };
 struct Msg_007241B0 {
-    V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual unsigned Type();
-    V4
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
     virtual unsigned s9();
     virtual Occ_007241B0* s10();
-    V1 V1 V1
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
     virtual unsigned s14();
-    V4
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
     virtual unsigned s19();
-    V4 V4 V4
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
     virtual IUnk_007241B0* s32();
 };
 struct M10_007241B0 { V64 V16 V4 V4 V4 V1 V1 V1 virtual void ToCell(float x, float z, int* cx, int* cz); };
-struct M724_007241B0 { V4 V4 V1 V1 virtual float* s10(); };
+struct M724_007241B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual float* s10(); };
 struct Hash { int insert(const unsigned& k); int x; };
 struct Curve_007241B0 { float Get(float v); int x; };
 struct Sim_007241B0 {
@@ -163,8 +179,7 @@ bool MT_007241B0::DoMessage(Msg_007241B0* msg)
                     float pos[3];
                     o->GetPos(pos);
                     int cx, cz;
-                    float a_2 = pos[0];
-                    m10->ToCell(a_2, pos[2], &cx, &cz);
+                    m10->ToCell(pos[0], pos[2], &cx, &cz);
                     if (type == 0x99ef1143)
                     {
                         for (int j = 0; j < 9; j++)
@@ -197,11 +212,9 @@ bool MT_007241B0::DoMessage(Msg_007241B0* msg)
         return true;
         case 0xea0d163e:
         {
-            Msg_007241B0* c_13 = msg;
-            unsigned a = c_13->s9();
-            unsigned b = c_13->s14();
-            unsigned a_57 = c_13->s19();
-            S->RemoveNeighbor(a, b, a_57);
+            unsigned a = msg->s9();
+            unsigned b = msg->s14();
+            S->RemoveNeighbor(a, b, msg->s19());
         }
         return true;
         case 0xe8bda2e7:
@@ -227,10 +240,3 @@ bool MT_007241B0::DoMessage(Msg_007241B0* msg)
     return true;
 }
 #pragma code_seg()
-
-
-
-// submitted: wave10-a; model claude-opus-5-5
-// fixes-bug: prmb best drops the p->Release() after Act/Deact; gm1572 inserted an uninitialised key
-// improves: 007241B0
-// submitted: ploppable-llama; model claude-opus-5-5

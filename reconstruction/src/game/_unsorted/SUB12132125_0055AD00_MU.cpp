@@ -1,4 +1,3 @@
-//@@block 0055AD00
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -12,7 +11,8 @@ extern float DAT_00b22964_0055AD00;
 __forceinline cS3DVector3& Normalize_0055AD00(cS3DVector3& a) { float il = 1.0f / a.Length(); a.x *= il; a.y *= il; a.z *= il; return a; }
 __forceinline cS3DVector3& NormalizeC_0055AD00(cS3DVector3& a) { float z = a.z, y = a.y, x = a.x; float il = 1.0f / (float)sqrt(x * x + y * y + z * z); a.x *= il; a.y *= il; a.z *= il; return a; }
 struct IRes55_0055AD00 {
-    V4 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
     virtual void *Make(int type, int ff, unsigned char c, cS3DVector3 *pos, int *out, int z);
 };
 struct ICell55_0055AD00 {
@@ -20,7 +20,9 @@ struct ICell55_0055AD00 {
     virtual IRes55_0055AD00 *GetRes();
 };
 struct IObjMgr55_0055AD00 {
-    V4 V4 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
     virtual ICell55_0055AD00 *GetAt(int, int);
 };
 struct IMgr55_0055AD00 {
@@ -31,7 +33,12 @@ struct IMgr55_0055AD00 {
 };
 extern IMgr55_0055AD00 *DAT_00b43cec_0055AD00;
 struct ISub55_0055AD00 {
-    V16 V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
     virtual char Has(unsigned int id);
 };
 struct VecV3_0055AD00 { cS3DVector3 *begin; cS3DVector3 *end; };
@@ -109,4 +116,3 @@ bool O_0055AD00_0055AD00::F()
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

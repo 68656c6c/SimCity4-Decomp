@@ -1,6 +1,6 @@
 #include "cS3DVector3.h"
 
-struct G174_Mv_005055F0 { char pad_0xad[0x28]; float lim; float vel; };
+struct G174_Mv_005055F0 { char unknown_0x00[0x28]; float lim; float vel; };
 struct G174_K_005055F0 { float v; G174_K_005055F0(float x) { v = x; } };
 struct cSC4Automaton_005055F0 {
     virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15();

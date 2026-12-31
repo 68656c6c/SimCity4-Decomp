@@ -1,13 +1,8 @@
-//@@block 004F5120
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct cIGZWin_5120
 {
-    V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04();
     virtual unsigned Release();
-    V4
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual void SetWinProc(void *p);
 };
 struct Key_5120 { unsigned type, group, instance; };

@@ -1,4 +1,3 @@
-//@@block 00566A70
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cISC4City.h"
@@ -61,15 +60,23 @@ public:
 class cISC4VisualEffect_00566A70
 {
 public:
-	S16 S1 S1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual void SetActive(bool active);                                      // +0x48
 };
 class cISC4AutomataControllerManager
 {
 public:
-	S4 S1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual cISC4VisualEffect_00566A70 *CreateEffect(cISC4Occupant_00566A70 *owner, const cIGZString &name, int a);   // +0x14
-	S4 S4 S4 S1
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual void vfn_0x48();
 	virtual cISC4VisualEffect_00566A70 *FindEffect(cISC4Occupant_00566A70 *owner, const cIGZString &name);            // +0x4c
 };
 extern cISC4City *gCity_00B43CEC_00566A70;
@@ -144,4 +151,3 @@ bool cSC4ViewInputControlPlayerDrive_00566A70::DoKeyEffect(int key, bool keyDown
 	return handled;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

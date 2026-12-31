@@ -14,4 +14,3 @@ void S::GetFmt(Fmt_0082B200 *o)
     *o = t;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

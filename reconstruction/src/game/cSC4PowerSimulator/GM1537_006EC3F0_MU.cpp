@@ -1,15 +1,13 @@
-//@@block 006EC3F0
 #include <vector>
 #include <algorithm>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct PwPole_006EC3F0 { V4 V4 virtual void GetCell(int *x, int *z); V1 V1 virtual bool IsOn(); virtual void SetOn(bool on); };
+struct PwPole_006EC3F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetCell(int *x, int *z); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual bool IsOn(); virtual void SetOn(bool on); };
 struct PwCurve_006EC3F0 { float FUN_005f4250(float x); };
 struct cSC4PowerSimulator_006EC3F0
 {
-    char pad_0xad[0x29c];
+    char unknown_0x00[0x29c];
     std::vector<PwPole_006EC3F0 *> poles;
     char pad_0x2a8[0x2b8 - 0x2a8];
     unsigned poleCount;

@@ -7,7 +7,7 @@ struct OS_509F20_00509F20 {
     virtual void p14_00509F20(); virtual void p15_00509F20(); virtual void p16_00509F20(); virtual void p17_00509F20(); virtual bool GetError();
 };
 void __cdecl WriteVec_5DA580_00509F20(OS_509F20_00509F20 *s, cS3DVector3 *v);
-struct Base_509F20_00509F20 { char pad_0xad[0x28]; bool BaseWrite_00509F20(OS_509F20_00509F20 *s); };
+struct Base_509F20_00509F20 { char unknown_0x00[0x28]; bool BaseWrite_00509F20(OS_509F20_00509F20 *s); };
 struct W509F20_00509F20 : Base_509F20_00509F20 { cS3DVector3 a, b, c, d; bool Write(OS_509F20_00509F20 *s); };
 #pragma code_seg(".text$00509F20")
 bool W509F20_00509F20::Write(OS_509F20_00509F20 *s)
@@ -22,4 +22,3 @@ bool W509F20_00509F20::Write(OS_509F20_00509F20 *s)
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

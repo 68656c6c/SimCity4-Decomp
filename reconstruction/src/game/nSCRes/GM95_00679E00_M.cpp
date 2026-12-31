@@ -53,4 +53,3 @@ void PrintDouble_00679E00(double value, cTextTarget_00679E00 &target)
 	}
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

@@ -1,17 +1,18 @@
-//@@block 0051F010
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct AsPt_0051F010 { float x, y; AsPt_0051F010() {} AsPt_0051F010(float a, float b) : x(a), y(b) {} AsPt_0051F010(const AsPt_0051F010& o) : x(o.x), y(o.y) {} };
 typedef std::vector<AsPt_0051F010> AsVec_0051F010;
 struct AsLua_0051F010 {
-  V4 V4 V1 V1 V1 virtual void f11(int);
-  V4 V4 V1 V1 V1 virtual float f23(int);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+  virtual void f11(int);
+  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+  virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+  virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+  virtual float f23(int);
 };
 extern char g_a80810_0051F010;
-void FUN_0090cf63_0051F010(void*);
+void RZSTLFree(void *block);
 struct AsRef_0051F010 {
   AsLua_0051F010* l; void* vt; char* d; char pad_u1[0x10]; char done; char pad_0x1d[3];
   AsRef_0051F010(AsLua_0051F010*, int);
@@ -51,7 +52,7 @@ char AsSys_0051F010::ImportTimeOfDayCurve(int key, AsCurve_0051F010* curve)
         m18->f11(1);
         r.vt = &g_a80810_0051F010;
         if (r.d)
-            FUN_0090cf63_0051F010(r.d);
+            RZSTLFree(r.d);
     }
     else
     {
@@ -65,4 +66,3 @@ char AsSys_0051F010::ImportTimeOfDayCurve(int key, AsCurve_0051F010* curve)
     return 1;
 }
 #pragma code_seg()
-// submitted: wave10-d; model claude-opus-5-5

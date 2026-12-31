@@ -2,7 +2,7 @@
 #include "gzcom.h"
 struct E12_00624D60_007AE7B0 { int a,b,c; };
 namespace _STL { _STLP_TEMPLATE_NULL struct __type_traits<E12_00624D60_007AE7B0> { typedef __false_type has_trivial_default_constructor; typedef __false_type has_trivial_copy_constructor; typedef __false_type has_trivial_assignment_operator; typedef __false_type has_trivial_destructor; typedef __false_type is_POD_type; }; }
-void* __cdecl FUN_0090cf54_007AE7B0(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct Ref7_007AE7B0 { cIGZUnknown* p; Ref7_007AE7B0(const Ref7_007AE7B0& o) : p(o.p) { if (p) p->AddRef(); } };
 struct E462F_00462F00_007AE7B0 { int a; };
 struct V462F_00462F00_007AE7B0 { E462F_00462F00_007AE7B0* b; E462F_00462F00_007AE7B0* e; E462F_00462F00_007AE7B0* c; V462F_00462F00_007AE7B0(const V462F_00462F00_007AE7B0& o); };
@@ -12,7 +12,7 @@ struct FT7_007AE7B0 { FT7_007AE7B0() {} };
 struct List7_007AE7B0 {
     Node7_007AE7B0* hdr; LIt7_007AE7B0 begin() { return LIt7_007AE7B0(hdr->next); } Node7_007AE7B0* begin2() const { return hdr->next; } Node7_007AE7B0* end2() const { return hdr; } void insert(LIt7_007AE7B0 p, Node7_007AE7B0* f, Node7_007AE7B0* l) { Ins_007AE7B0(p, f, l, FT7_007AE7B0()); }
     void Ins_007AE7B0(LIt7_007AE7B0 pos, Node7_007AE7B0* f, Node7_007AE7B0* l, const FT7_007AE7B0& t);
-    List7_007AE7B0(const List7_007AE7B0& o) { hdr = 0; Node7_007AE7B0* h = (Node7_007AE7B0*)FUN_0090cf54_007AE7B0(0xc); h->next = h; h->prev = h; hdr = h; insert(begin(), o.begin2(), o.end2()); }
+    List7_007AE7B0(const List7_007AE7B0& o) { hdr = 0; Node7_007AE7B0* h = (Node7_007AE7B0*)RZSTLAlloc(0xc); h->next = h; h->prev = h; hdr = h; insert(begin(), o.begin2(), o.end2()); }
 };
 struct S7AE_007AE7B0 {
     int a0, a1, a2, a3, a4, a5; char b18;

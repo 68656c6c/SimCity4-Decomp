@@ -1,4 +1,3 @@
-//@@block 006B2960
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,17 +6,30 @@ typedef unsigned int uint;
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 #define F_006B2960(T,o) (*(T*)((char*)this+(o)))
-void * __cdecl FUN_005e55e0_006B2960(int n);
-void __cdecl FUN_0090cf63_006B2960(void *p);
-struct IRef_006B2960 { V1 virtual void AddRef(); };
+void RZSTLFree(void *block);
+struct IRef_006B2960 { virtual void vfn_0x00(); virtual void AddRef(); };
 struct IApp_006B2960 { V16 V16 V4 V1 V1 V1 virtual char *f9c(); V16 V4 V4 V4 V1 virtual void f114(void *fn, int a); };
-struct ITgt_006B2960 { V4 V1 virtual void f14(void *t, uint id); };
-struct IScr_006B2960 { V4 V1 V1 virtual void f18(uint id, const char *s, int a); };
-struct IMsg_006B2960 { V1 virtual void AddRef(); V16 V1 virtual void f4c(void *t, int a, void *s, int b); };
+struct ITgt_006B2960 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f14(void *t, uint id); };
+struct IScr_006B2960 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f18(uint id, const char *s, int a); };
+struct IMsg_006B2960 { virtual void vfn_0x00(); virtual void AddRef();
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48();
+    virtual void f4c(void *t, int a, void *s, int b); };
 struct ICfg_006B2960 { V16 V4 V1 V1 virtual char f58(); V64 V1 V1 virtual float f164(); virtual float f168(); V1 V1 virtual int f174(); virtual int f178(); };
-struct IReg_006B2960 { V1 V1 V1 virtual void fc(uint id, void *s); V1 V1 V1 virtual void f1c(void *t, uint id); };
+struct IReg_006B2960 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void fc(uint id, void *s);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void f1c(void *t, uint id); };
 struct RStr_006B2960 { int vt; char *p; int e; int c; int rc; RStr_006B2960 *Ctor_408480(const char *s);
-    __forceinline void Dtor() { vt = 0xa80810; if (p) FUN_0090cf63_006B2960(p); } };
+    __forceinline void Dtor() { vt = 0xa80810; if (p) RZSTLFree(p); } };
 struct Filter_006B2960 { int vt; int vt2; int r; void Ctor_5ea080(); };
 struct Rect_006B2960 { int x0, y0, x1, y1; };
 struct RandIt_006B2960 { char b0, b1, b2, b3; void Ctor_49c820(Rect_006B2960 *r); void Reset_49d1c0(int a); };
@@ -99,7 +111,7 @@ char Sim_006B2960::Init()
         }
         if (F_006B2960(IRef_006B2960*,0x28) == 0)
         {
-            Filter_006B2960 *f = (Filter_006B2960 *)FUN_005e55e0_006B2960(0xc);
+            Filter_006B2960 *f = (Filter_006B2960 *)operator new(0xc);
             IRef_006B2960 *r;
             if (f != 0)
             {
@@ -140,7 +152,7 @@ char Sim_006B2960::Init()
             }
             ri->Reset_49d1c0(1);
         }
-        Flora_006B2960 *p = (Flora_006B2960 *)FUN_005e55e0_006B2960(0x178);
+        Flora_006B2960 *p = (Flora_006B2960 *)operator new(0x178);
         Flora_006B2960 *d;
         if (p != 0)
         {
@@ -183,5 +195,3 @@ char Sim_006B2960::Init()
     return 1;
 }
 #pragma code_seg()
-
-// submitted: wave14-b; model claude-opus-5-5

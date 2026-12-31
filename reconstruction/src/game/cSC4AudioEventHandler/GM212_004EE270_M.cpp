@@ -10,7 +10,7 @@ struct G212_P_004EE270 {
     virtual void Z78(int z);
 };
 struct G212_C_004EE270 {
-    char pad_0xad[0x10];
+    char unknown_0x00[0x10];
     G212_P_004EE270* p;
     void F(int id, int val, bool flag);
 };

@@ -1,10 +1,14 @@
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Occ_00494B30 { V1 virtual void AddRef(); virtual void Release(); V4 virtual int s7(); V16 V4 V4 virtual char s32(int); };
+struct Occ_00494B30 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int s7();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual char s32(int); };
 struct Cmd_00494B30 {
     Occ_00494B30* p; char a, b, c;
     Cmd_00494B30() : p(0) {}
@@ -96,4 +100,3 @@ void cSC4ModelMaker_00494B30::EnableDeferredOccupantOperations()
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

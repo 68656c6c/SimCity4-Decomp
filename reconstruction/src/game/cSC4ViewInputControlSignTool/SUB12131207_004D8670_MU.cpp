@@ -32,4 +32,3 @@ void C4D8_004D8670::AppendText(IStr4D8_004D8670 *src)
     f30->SetText(&str);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

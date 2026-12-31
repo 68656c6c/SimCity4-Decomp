@@ -122,4 +122,3 @@ void cS3DModelInstanceAnimatedSprite_007FE400::UpdateCorners(SC4DrawContext_007F
 	bounds.Add(cS3DVector3(-bounds.max.x, bounds.max.y, -bounds.max.z));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 0063D940
 #include <string>
 struct cRZString_0063D940 : public std::string {
   virtual ~cRZString_0063D940() {}

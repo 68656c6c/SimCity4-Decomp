@@ -1,4 +1,3 @@
-//@@block 005F48B0
 #include <string>
 extern char PTR_FUN_00a80810[];
 struct gm1290_IS_5F4 { virtual void vfn_0x0(); virtual void AddRef(); virtual void Release(); };

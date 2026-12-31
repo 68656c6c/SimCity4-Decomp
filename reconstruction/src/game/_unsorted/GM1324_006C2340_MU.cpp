@@ -1,4 +1,3 @@
-//@@block 006C2340
 #include <map>
 #include <vector>
 #include <list>
@@ -6,7 +5,7 @@
 #include "gzcom.h"
 struct cISC4Lot6C_006C2340 { virtual void l0_006C2340(); };
 struct cIGZSerializable6C_006C2340 { virtual void l4_006C2340(); };
-struct cSCPropertyHolder6C_006C2340 { cSCPropertyHolder6C_006C2340(); virtual void ph_006C2340(); char pad_0xad[0x10]; };
+struct cSCPropertyHolder6C_006C2340 { cSCPropertyHolder6C_006C2340(); virtual void ph_006C2340(); char unknown_0x04[0x10]; };
 struct cISC4LotX6C_006C2340 { virtual void l1c_006C2340(); int m20; };
 struct Z6C_006C2340 { int v; Z6C_006C2340() : v(0) {} };
 struct Elem6C_006C2340 { int d[11]; };

@@ -17,4 +17,3 @@ void EM59_005921B0::Activate()
     }
 }
 #pragma code_seg()
-// submitted: x3-a; model claude-opus-5-5

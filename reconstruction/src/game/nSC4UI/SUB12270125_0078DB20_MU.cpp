@@ -42,7 +42,4 @@ bool __cdecl AlignWindowToWindow_0078DB20(unsigned long id1, unsigned long id2, 
 
 
 
-// submitted: draft1-c; model claude-opus-5-5
-// improves: 0078DB20
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

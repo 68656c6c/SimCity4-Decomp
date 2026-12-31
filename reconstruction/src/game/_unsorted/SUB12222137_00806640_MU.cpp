@@ -185,4 +185,3 @@ cS3DResModel_00806640::~cS3DResModel_00806640()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,15 +1,25 @@
-//@@block 0043DFD0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Msg43_0043DFD0 { V4 virtual unsigned ty(); V4 V4 V1 virtual unsigned s14(); V16 V1 virtual void *s32(); };
-struct Sb43_0043DFD0 { V4 virtual void s4_0043DFD0(); };
-struct G43_0043DFD0 { V16 V1 V1 virtual char s18(); };
+struct Msg43_0043DFD0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned ty();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34();
+    virtual unsigned s14();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual void vfn_0x7c();
+    virtual void *s32(); };
+struct Sb43_0043DFD0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void s4_0043DFD0(); };
+struct G43_0043DFD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual char s18(); };
 struct Tm43_0043DFD0 { char c; unsigned el(); void rs(); };
 extern G43_0043DFD0 *DAT_00b43d5c_0043DFD0;
-struct A043_0043DFD0 { virtual void a0_0043DFD0(); char pad_0xad[0xc]; void upd_0043DFD0(); void bal_0043DFD0(int); };
+struct A043_0043DFD0 { virtual void a0_0043DFD0(); char unknown_0x04[0xc]; void upd_0043DFD0(); void bal_0043DFD0(int); };
 struct S43b_0043DFD0 {
     virtual bool F(Msg43_0043DFD0 *m);
     char pad_0x4[0xb0 - 4]; int fb0; char pad_0xb4[0x270 - 0xb4]; Tm43_0043DFD0 t; char pad_0x271[0x2a8 - 0x271];

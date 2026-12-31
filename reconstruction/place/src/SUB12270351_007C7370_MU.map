@@ -1,5 +1,5 @@
 # COMDATs of src/game/cSC43DRender/SUB12270351_007C7370_MU.cpp placed at their original addresses (tools/check.py)
-R ?Set@cModelDrawKey_007C7370@@QAEXPAUSC4QuadGridElement_007C7370@@ABUcDepthPlane_007C7370@@@Z
+R ?Set@cModelDrawKey_007C7370@@QAEXPAUSC4QuadGridElement@@ABUcDepthPlane_007C7370@@@Z
 R __real@4b400000
 R __real@477fff00
 R __real@3f000000

@@ -226,4 +226,3 @@ bool cSCPropertyView_006751F0::Init()
 	return cGZWin::Init();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

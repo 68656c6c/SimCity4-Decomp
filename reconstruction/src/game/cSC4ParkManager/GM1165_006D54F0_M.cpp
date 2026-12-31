@@ -1,25 +1,36 @@
-//@@block 006D54F0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #include <string.h>
 #pragma intrinsic(strlen)
 typedef unsigned int u32;
 struct LN_4F0 { LN_4F0* next; LN_4F0* prev; u32 val; };
 struct Rand_4F0 { u32 Uniform(u32); };
-struct IMsg_4F0 { V1 virtual int AddRef(); virtual int Release(); V1 V1 virtual void SetType(u32); V4 V1 V1 virtual void Set12(void*); V16 V4 virtual void Set33(u32); };
+struct IMsg_4F0 { virtual void vfn_0x00(); virtual int AddRef(); virtual int Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void SetType(u32);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void Set12(void*);
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
+    virtual void Set33(u32); };
 struct Msg_4F0 : IMsg_4F0 { char pad_[0x28]; static void* operator new(unsigned int); Msg_4F0(); };
-struct IDisp_4F0 { V4 virtual void Send(IMsg_4F0*, int); };
+struct IDisp_4F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Send(IMsg_4F0*, int); };
 struct Al_4F0 {};
 struct BS_4F0 { char* b; char* e; char* c; void Init(const char*, const char*, const Al_4F0&); };
 void RZFree_4F0(void*);
 struct Str_4F0 { u32 vt; BS_4F0 s; u32 m10;
   __forceinline Str_4F0(const char* p) { s.b = 0; s.e = 0; s.c = 0; Al_4F0 a; s.Init(p, p + strlen(p), a); vt = 0xa80810; m10 = 0; }
   __forceinline ~Str_4F0() { vt = 0xa80810; if (s.b) RZFree_4F0(s.b); } };
-struct ISink_4F0 { V4 V4 V1 V1 virtual void Put(Str_4F0*, u32, int); };
+struct ISink_4F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void Put(Str_4F0*, u32, int); };
 struct IApp_4F0 { V16 V16 V4 V4 V4 V1 V1 V1 virtual ISink_4F0* Get47(); };
 extern IApp_4F0* g_app4F0;
 extern char* g_name4F0;

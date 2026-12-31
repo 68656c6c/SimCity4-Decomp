@@ -20,7 +20,8 @@ public:
 class cISC4OccupantGrid_004BCB00
 {
 public:
-	V8
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual cISC4Occupant_004BCB00 *GetOccupant(int cellX, int cellZ, unsigned type, int which) = 0;   // +0x20
 };
 
@@ -100,7 +101,3 @@ void __stdcall FUN_004bcb00_004BCB00(cS3DVector3 *pos, int *orientation)
 	*pos += offset;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5
-// fixes-bug: best draft adds the x offset before CellCenterToPosition overwrites pos->x (orig adds offset.x after it) and reads is[3] before assigning it
-// improves: 004BCB00
-// submitted: noratheexplora; model Claude Opus 5.6

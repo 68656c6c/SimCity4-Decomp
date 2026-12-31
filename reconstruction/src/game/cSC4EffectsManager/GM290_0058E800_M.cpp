@@ -4,22 +4,22 @@ struct G290X_0058E800 { virtual void v0(); virtual void v1(); virtual void v2();
 G290X_0058E800 *FUN_00602160();
 struct G290S_0058E800;
 void __fastcall FUN_0058dd30(G290S_0058E800 *);
-struct G290S_0058E800 { char pad_0xad[0xdbc]; int f_dbc; int f_dc0; };
+struct G290S_0058E800 { char unknown_0x00[0xdbc]; int f_dbc; int f_dc0; void FUN_0058e800(char flag); };
 #pragma code_seg(".text$0058E800")
-void __fastcall FUN_0058e800(G290S_0058E800 *self, int _edx, char flag)
+void G290S_0058E800::FUN_0058e800(char flag)
 {
     G290X_0058E800 *o = FUN_00602160();
     if (o) {
         G290X_0058E800 *p = o->v12(0);
         if (flag) {
-            if (self->f_dbc == -1) self->f_dbc = p->v8(0x7f94207);
-            self->f_dc0 = 0;
-            FUN_0058dd30(self);
+            if (f_dbc == -1) f_dbc = p->v8(0x7f94207);
+            f_dc0 = 0;
+            FUN_0058dd30(this);
             return;
         }
-        if (self->f_dbc != -1) {
-            p->vf(self->f_dbc);
-            self->f_dbc = -1;
+        if (f_dbc != -1) {
+            p->vf(f_dbc);
+            f_dbc = -1;
         }
     }
 }

@@ -1,4 +1,3 @@
-//@@block 00757300
 struct O94_00757300 {
     virtual void v0_00757300(); virtual void v1_00757300(); virtual void rel(); virtual void v3();
     virtual void v4(); virtual void v5_00757300(); virtual void v6_00757300(); virtual void v7_00757300();

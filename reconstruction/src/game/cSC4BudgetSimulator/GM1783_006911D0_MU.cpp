@@ -1,11 +1,12 @@
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Prop11_006911D0 { Prop11_006911D0 *Ctor_005fde50(unsigned id); };
 void *__cdecl FUN_005fd840_006911D0(unsigned n);
-struct Props11_006911D0 { V4 V4 V4 V1 V1 V1 virtual void Add(Prop11_006911D0 *, int); };
+struct Props11_006911D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void Add(Prop11_006911D0 *, int); };
 typedef std::vector<unsigned> VU11_006911D0;
 typedef std::vector<float> VF11_006911D0;
 typedef std::vector<int> VI11_006911D0;

@@ -7,7 +7,7 @@ struct G106S_00648840 {
 	virtual bool Err();
 };
 struct G106P_00648840 {
-	char pad_0xad[0x258];
+	char unknown_0x00[0x258];
 	char flag;
 	char pad_0x259[0x268 - 0x259];
 	int val;

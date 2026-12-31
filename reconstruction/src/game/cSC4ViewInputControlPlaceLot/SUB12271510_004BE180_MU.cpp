@@ -36,12 +36,12 @@ private:
 	T mInline[N];
 };
 
-#define VFN4_004BE180(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
-
 class cISC4ModelInstance_004BE180
 {
 public:
-	VFN4_004BE180(0x00) VFN4_004BE180(0x01) VFN4_004BE180(0x02)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30_004BE180(); virtual void vfn_0x34_004BE180();
 	virtual void SetHighlight(int highlight);             // +0x38
 	virtual void vfn_0x3c_004BE180();
@@ -64,7 +64,7 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual cISC4Occupant *AsOccupant();                  // +0x0c
-	VFN4_004BE180(0x01)
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20_004BE180();
 	virtual int GetOrientation();                         // +0x24
 	virtual void SetOrientation(int orientation);         // +0x28
@@ -238,4 +238,3 @@ void cSC4ViewInputControlPlaceObject_004BE180::ShowPreview(const cS3DVector3 *po
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

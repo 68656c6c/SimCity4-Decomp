@@ -1,4 +1,3 @@
-//@@block 0082B560
 #include <stdlib.h>
 struct IGLDev_0082B560 {
     virtual void v00_0082B560(); virtual void v01_0082B560(); virtual void v02_0082B560();

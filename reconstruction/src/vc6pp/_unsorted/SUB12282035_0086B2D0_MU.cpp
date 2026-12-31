@@ -33,4 +33,3 @@ void F_0086B2D0(Timbre_0086B2D0* timbre, int source)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

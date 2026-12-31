@@ -16,4 +16,3 @@ bool __cdecl N14F_0067A040(std::vector<unsigned> &out, const std::vector<Tok_006
     return !out.empty();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -3,7 +3,7 @@
 #include "cRZString.h"
 #include "cISC4App.h"
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
-//@@block 004DF0A0
+// 004DF0A0
 extern cISC4App* DAT_00b43c94_004F2B70;
 struct tSoundEntry_004F2B70 {
     int enabled;          // +0x00
@@ -34,4 +34,3 @@ void StaticInit887_004F2B70()
     DAT_00b21a88_004F2B70.path = dir + DAT_00b21a48_004F2B70 + DAT_00b21a5c_004F2B70;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

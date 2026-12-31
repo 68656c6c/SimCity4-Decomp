@@ -208,4 +208,3 @@ bool cSC4AdvisorPopupTracker_00763450::DoMessage(cIGZMessage2_00763450 *message)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

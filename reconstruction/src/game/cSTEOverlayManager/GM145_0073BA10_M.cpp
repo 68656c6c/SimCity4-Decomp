@@ -7,7 +7,7 @@ struct G145A_0073BA10 {
     void Init(int n);
 };
 struct G145_0073BA10 {
-    char pad_0xad[0x24];
+    char unknown_0x00[0x24];
     G145A_0073BA10 arr;
     char pad_0x28[0x38 - 0x28];
     unsigned char b38, b39, b3a, b3b, b3c, b3d, b3e, b3f;

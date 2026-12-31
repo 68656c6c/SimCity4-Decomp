@@ -92,4 +92,3 @@ void *__stdcall F908B04_00908B04(cHTMLFontOwner_00908B04 *owner, const sFontSpec
 	return fonts->GetFont(cRZString(), spec->style, spec->size, spec->weight, 1);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

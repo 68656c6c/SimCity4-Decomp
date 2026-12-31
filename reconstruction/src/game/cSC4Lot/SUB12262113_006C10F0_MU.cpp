@@ -87,4 +87,3 @@ void cSC4Lot_006C10F0::GetOccupancyByType(tPercentMap_006C10F0 *out)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

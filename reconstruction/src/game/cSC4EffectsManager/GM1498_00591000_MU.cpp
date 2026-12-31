@@ -1,15 +1,11 @@
-//@@block 00591000
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Obj_591_00591000 {
-    V4 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual void AddRef();
     virtual void Release();
     virtual void Init();
-    V4
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
     virtual void SetOwner(void* o);
     Obj_591_00591000();
     char data[0x9c];
@@ -21,7 +17,7 @@ struct Ref_591_00591000 {
     ~Ref_591_00591000() { p->Release(); }
 };
 struct Pool_591_00591000 {
-    char pad_0xad0[0xc0c];
+    char unknown_0x00[0xc0c];
     std::vector<Ref_591_00591000> objs;
     std::vector<unsigned long> used;
     std::vector<unsigned long> freeList;

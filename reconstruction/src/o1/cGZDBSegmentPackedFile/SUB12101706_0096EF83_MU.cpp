@@ -401,4 +401,3 @@ bool cGZDBSegmentPackedFile::WriteHoleRecord()
 
 
 #pragma code_seg()
-// submitted: e7-a; model claude-fable-5-2

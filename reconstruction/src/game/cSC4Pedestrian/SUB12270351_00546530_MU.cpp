@@ -1,4 +1,3 @@
-//@@block 00546530
 #include <math.h>
 #include <vector>
 #include "cRZAutoRefCount.h"
@@ -56,7 +55,10 @@ struct cGroupMember_00546530
 class cISC4TrafficNetwork
 {
 public:
-	V4 V4 V4 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual int *SafeGetTileInfoAtCell_00546530(int cellX, int cellZ);        // +0x38
 
 	// An expanded test: in the binary the failure block follows it directly. With the condition written out in the
@@ -180,4 +182,3 @@ bool cSC4Pedestrian_00546530::DoRiotFollowerTick(float dt)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

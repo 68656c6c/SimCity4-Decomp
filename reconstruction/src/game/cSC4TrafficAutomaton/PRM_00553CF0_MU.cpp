@@ -1,4 +1,3 @@
-//@@block 00553CF0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,17 +5,20 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 extern void* PTR_FUN_00a80810_00553CF0;
-void* FUN_0090cf54_00553CF0(unsigned n);
-void FUN_0090cf63_00553CF0(void* p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 void FUN_0090f574_00553CF0(void* s, const char* f, ...);
 struct Str553_00553CF0
 {
     void* vt; char* b; char* e; char* c; int r;
-    __forceinline Str553_00553CF0() { b = 0; e = 0; c = 0; char* p = (char*)FUN_0090cf54_00553CF0(8); b = p; e = p; c = p + 8; *p = 0; vt = &PTR_FUN_00a80810_00553CF0; r = 0; }
-    __forceinline ~Str553_00553CF0() { char* p = b; vt = &PTR_FUN_00a80810_00553CF0; if (p) FUN_0090cf63_00553CF0(p); }
+    __forceinline Str553_00553CF0() { b = 0; e = 0; c = 0; char* p = (char*)RZSTLAlloc(8); b = p; e = p; c = p + 8; *p = 0; vt = &PTR_FUN_00a80810_00553CF0; r = 0; }
+    __forceinline ~Str553_00553CF0() { char* p = b; vt = &PTR_FUN_00a80810_00553CF0; if (p) RZSTLFree(p); }
     const char* FUN_009d7e63();
 };
-struct Nm553_00553CF0 { V4 V1 virtual const char* Name(); };
+struct Nm553_00553CF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual const char* Name(); };
 struct Auto553_00553CF0
 {
     V64 V64 V16 V4 V4 V1 virtual unsigned char Layer_00553CF0();

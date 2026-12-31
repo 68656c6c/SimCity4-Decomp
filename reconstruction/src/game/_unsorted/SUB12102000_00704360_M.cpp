@@ -81,7 +81,7 @@ struct EntrySet_704 {
     std::pair<void*, bool> insert(const Entry_704& e);
 };
 struct Mgr_704 {
-    char pad_0xad[0x2e];
+    char unknown_0x00[0x2e];
     bool useHigh;
     char pad_0x2f[0x114 - 0x2f];
     EntrySet_704 sets[11];
@@ -100,4 +100,3 @@ bool Mgr_704::Add(Ref_704* r, int slot, const cIGZString& name, Flags_704 flags)
     }
     return true;
 }
-// submitted: noratheexplora

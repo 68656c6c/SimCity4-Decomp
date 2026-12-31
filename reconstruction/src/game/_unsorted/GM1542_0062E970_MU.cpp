@@ -1,4 +1,3 @@
-//@@block 0062E970
 inline void *operator new(unsigned, void *p) { return p; }
 struct S_E970_0062E970 { int d, e, f, g, h; S_E970_0062E970(const S_E970_0062E970 &o) : d(o.d), e(o.e), f(o.f), g(o.g), h(o.h) {} };
 struct E_E970_0062E970 { int a, b, c; S_E970_0062E970 s; E_E970_0062E970(const E_E970_0062E970 &o) : a(o.a), b(o.b), c(o.c), s(o.s) {} };

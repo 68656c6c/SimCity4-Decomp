@@ -1,4 +1,3 @@
-//@@block 004A6CD0
 #include <string.h>
 #include <string>
 #include "cISC4App.h"
@@ -108,7 +107,3 @@ void cSC4Region_004A6CD0::LoadConfig()
 		m3c = v;
 }
 #pragma code_seg()
-// submitted: wave21-a; model claude-opus-5-5
-// fixes-bug: best draft default-constructs an extra string at function scope and calls the localized-string ctor 0x603580 on it as a method (orig constructs a fresh temporary), calls the ini_004A6CD0 dtor before storing m3c, and builds the ini_004A6CD0 via a method call; this rewrite uses real cRZString/std::string and has identical code shape (shape 0.003), only stack slots differ
-// improves: 004A6CD0
-// submitted: noratheexplora

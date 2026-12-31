@@ -1,6 +1,6 @@
 struct G105_R_00762630 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct G105_K_00762630 {
-	char pad_0xad[0xd8];
+	char unknown_0x00[0xd8];
 	G105_R_00762630* r1;
 	G105_R_00762630* r2;
 	bool F0099bc31_00762630();

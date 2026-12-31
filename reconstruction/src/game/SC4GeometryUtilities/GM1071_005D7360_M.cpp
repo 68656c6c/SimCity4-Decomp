@@ -1,4 +1,3 @@
-//@@block 005D7360
 #include "cS3DVector3.h"
 
 extern "C" double __cdecl fabs(double);

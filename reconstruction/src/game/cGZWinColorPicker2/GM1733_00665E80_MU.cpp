@@ -1,10 +1,8 @@
-//@@block 00665E80
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 void rzfree_00665E80(void*);
 void* rznew_00665E80(unsigned);
 struct Rect_00665E80 { int l, t, r, b; };
@@ -15,14 +13,17 @@ struct Str_00665E80 { void* vt; SS_00665E80 q; int x;
 struct Win { V4 V1 V1 virtual Win* GetMgr(); V1 V1 V1 virtual Win* Parent(); V1 V1 V1 virtual void Add(void*); V1 virtual void Remove(void*);
   V16 V4 V4 virtual int Run(Win*); V4 V1 V1 virtual Rect_00665E80* GetRect(); V4 V1 V1 virtual void SetArea(int, int, int, int);
   V4 V4 V4 virtual void Style(int, int); V4 V1 virtual void SetCaption(Str_00665E80*); };
-struct SMgr_00665E80 { V1 V1 virtual void Release(); virtual Win* Main(); V4 V1 V1 virtual void Area(Rect_00665E80*); };
-struct Com_00665E80 { V1 V1 V1 virtual char Get(unsigned, unsigned, void**); };
+struct SMgr_00665E80 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual Win* Main();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void Area(Rect_00665E80*); };
+struct Com_00665E80 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Get(unsigned, unsigned, void**); };
 Com_00665E80* GZCOM();
 struct AR_00665E80 { SMgr_00665E80* p; __forceinline AR_00665E80() { p = 0; }
   __forceinline void** pp() { if (p) { SMgr_00665E80* t = p; p = 0; t->Release(); } return (void**)&p; }
   __forceinline ~AR_00665E80() { if (p) p->Release(); } };
 struct Picker_00665E80 { V1 virtual void AddRef(); virtual void Release(); V16 V16 V16 V1 V1 V1 virtual void Init(Rect_00665E80*);
-  char pad_0xad4[0xd4]; char d8; char d9; char pad_0xada[0x3a]; int m114;
+  char unknown_0x04[0xd4]; char d8; char d9; char unknown_0xda[0x3a]; int m114;
   void Base(); void SetColor(int); };
 #pragma code_seg(".text$00665E80")
 int PickColor_00665E80(int color)

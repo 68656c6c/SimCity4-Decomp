@@ -1,7 +1,6 @@
-//@@block 007FB070
 
 #pragma code_seg(".text$007FB070")
-struct G1264C_007FB070 { char pad_0xad[0x84]; unsigned char flags; unsigned char val; int F(unsigned v); };
+struct G1264C_007FB070 { char unknown_0x00[0x84]; unsigned char flags; unsigned char val; int F(unsigned v); };
 int G1264C_007FB070::F(unsigned v)
 {
     bool b = v != 0;

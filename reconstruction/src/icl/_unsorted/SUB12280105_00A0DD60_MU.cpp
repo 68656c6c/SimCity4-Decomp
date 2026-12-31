@@ -161,4 +161,3 @@ int __stdcall PNG_write_00A0DD60(GINSTANCE_00A0DD60 *instance, GINFO_00A0DD60 *g
 	return ret;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

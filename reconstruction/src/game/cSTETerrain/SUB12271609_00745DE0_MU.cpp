@@ -124,4 +124,3 @@ bool cSTETerrain_00745DE0::BrushFnSmoothen(int index, const tBrushContext_00745D
     return changed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

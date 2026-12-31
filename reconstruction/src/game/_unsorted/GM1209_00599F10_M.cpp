@@ -1,4 +1,3 @@
-//@@block 00599F10
 #include <vector>
 struct FV { float *b, *e, *c; void Erase(float *, float *); void Ins(float *, float *, float *, unsigned, unsigned); };
 struct VU { unsigned *first, *last; };

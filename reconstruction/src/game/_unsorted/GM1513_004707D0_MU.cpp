@@ -1,4 +1,3 @@
-//@@block 004707D0
 #include <new>
 extern float g_b21640_004707D0;
 struct V3_07D0_004707D0 {

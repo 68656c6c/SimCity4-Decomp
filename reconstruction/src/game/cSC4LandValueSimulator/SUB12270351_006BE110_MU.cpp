@@ -7,20 +7,19 @@
 #include "cIGZPersistResourceManager.h"
 #include "cISC4BuildingDevelopmentSimulator.h"
 #include "cISCPropertyHolder.h"
-#define SLOT_006BE110(n) virtual void vfn_##n();
-#define SLOT4_006BE110(n) SLOT_006BE110(n##0) SLOT_006BE110(n##4) SLOT_006BE110(n##8) SLOT_006BE110(n##c)
 class cISCProperty
 {
 public:
-	SLOT4_006BE110(0x0) SLOT_006BE110(0x10)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual cIGZVariant *GetPropertyValue();                      // +0x14
 };
 class cIPropertyResource_006BE110
 {
 public:
-	SLOT_006BE110(0x00) SLOT_006BE110(0x04)
+	virtual void vfn_0x00(); virtual void vfn_0x04();
 	virtual uint32_t Release();                           // +0x08
-	SLOT_006BE110(0x0c) SLOT_006BE110(0x10) SLOT_006BE110(0x14) SLOT_006BE110(0x18)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual cISCPropertyHolder *AsPropertyHolder();       // +0x1c
 };
 class cISC4GrowthDeveloper;
@@ -112,4 +111,3 @@ void cSC4LandValueSimulator_006BE110::ReadSimulatorTunableValues()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

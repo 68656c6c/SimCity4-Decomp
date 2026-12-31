@@ -1,26 +1,57 @@
-//@@block 004B82F0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned long uint;
 struct Rc_004B82F0 {
     void Offset(int dx, int dy) { l += dx; r += dx; t += dy; b += dy; } int l, t, r, b; };
-struct IImg_004B82F0 { V1 virtual void AddRef(); V4 V4 V1 V1 virtual Rc_004B82F0* area(); V4 V4 V1 V1 virtual void s23(int); V4 V1 V1 virtual int color(int, int, int); };
+struct IImg_004B82F0 { virtual void vfn_0x00(); virtual void AddRef();
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual Rc_004B82F0* area();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void s23(int);
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual int color(int, int, int); };
 struct IWin_004B82F0 {
     V1 V1 V1 virtual void* s3(); V16 V16 V16 V1 V1 V1 virtual void s55(int, int, int, int); V4 V4 V4 virtual void s68(int, int); virtual void s69();
 };
-struct IWinRef_004B82F0 { V1 V1 virtual void Release(); virtual IWin_004B82F0* s3(); };
-struct IWCM_004B82F0 { V4 V4 V4 V1 V1 V1 virtual IWinRef_004B82F0* s15(uint, IImg_004B82F0*, int); };
-struct IHolder6_004B82F0 { V4 V4 V4 V4 V4 V1 V1 V1 virtual void s23(IWin_004B82F0*); };
-struct IHolder_004B82F0 { V4 V1 V1 virtual IHolder6_004B82F0* s6(); V4 V1 V1 V1 virtual char s14(IWin_004B82F0*); V4 V4 V1 V1 V1 virtual void s26(IWin_004B82F0*); };
-struct IParent_004B82F0 { V1 V1 V1 virtual IHolder_004B82F0* s3(); };
+struct IWinRef_004B82F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual IWin_004B82F0* s3(); };
+struct IWCM_004B82F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual IWinRef_004B82F0* s15(uint, IImg_004B82F0*, int); };
+struct IHolder6_004B82F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void s23(IWin_004B82F0*); };
+struct IHolder_004B82F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual IHolder6_004B82F0* s6();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual char s14(IWin_004B82F0*);
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void s26(IWin_004B82F0*); };
+struct IParent_004B82F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual IHolder_004B82F0* s3(); };
 struct Buf_004B82F0 {
     unsigned a;
     IImg_004B82F0* img;
-    char pad_0xad[0x28];
+    char unknown_0x08[0x28];
     void FUN_00602b70(uint, uint, uint, int, int);
     char FUN_006027c0();
     void FUN_00602be0();
@@ -66,10 +97,7 @@ void cScroll_004B82F0::F(int x, int y)
                                         buf.FUN_00602b70(0x856ddbac, 0x46a006b0, 0x94ac89a, 1, 0);
                                         if (buf.FUN_006027c0())
                                         {
-                                            {
-                                                IImg_004B82F0* c_291 = buf.img;
-                                                m3c = c_291;
-                                            }
+                                            m3c = buf.img;
                                             if (0 != m3c)
                                             {
                                                 m3c->AddRef();
@@ -90,22 +118,18 @@ void cScroll_004B82F0::F(int x, int y)
                                                                 win = w->s3();
                                                                 win->s55(rc.l, rc.t, rc.r, rc.b);
                                                                 win->s68(2, 0);
-                                                                IWin_004B82F0 * c_426 = win;
-                                                                c_426->s68(4, 1);
+                                                                win->s68(4, 1);
                                                                 {
-                                                                    {
-                                                                        c_12 = c_426;
-                                                                    }
+                                                                    c_12 = win;
                                                                     c_12->s69();
                                                                     {
-                                                                        IWin_004B82F0 * c_166 = c_12;
-                                                                        if (!(m1c->s3()->s14(c_166)))
+                                                                        if (!(m1c->s3()->s14(c_12)))
                                                                         {
-                                                                            m1c->s3()->s6()->s23(c_166);
+                                                                            m1c->s3()->s6()->s23(c_12);
                                                                         }
                                                                         else
                                                                         {
-                                                                            m1c->s3()->s26(c_166);
+                                                                            m1c->s3()->s26(c_12);
                                                                         }
                                                                     }
                                                                 }

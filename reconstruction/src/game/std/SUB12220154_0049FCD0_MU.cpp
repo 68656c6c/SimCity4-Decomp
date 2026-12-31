@@ -131,5 +131,3 @@ bool cSC4OccupantManager_0049FCD0_0049FCD0::RemoveAllOccupants(cISC4OccupantFilt
     return true;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

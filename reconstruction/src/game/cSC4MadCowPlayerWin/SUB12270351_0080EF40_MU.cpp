@@ -66,4 +66,3 @@ void __stdcall BuildColorTables_0080EF40(int bitsPerPixel)
 	gTablesReady_0080EF40 = true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

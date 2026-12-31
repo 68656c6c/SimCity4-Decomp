@@ -1,4 +1,3 @@
-//@@block 004A8830
 struct E_8830_004A8830 { int a, b, c, d; };
 struct Tag_8830_004A8830 { Tag_8830_004A8830() {} };
 typedef bool (__cdecl *Cmp_8830)(const E_8830_004A8830 &, const E_8830_004A8830 &);

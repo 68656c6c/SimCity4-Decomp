@@ -24,4 +24,3 @@ int F0086AB30_0086AB30(int key)
     return index;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

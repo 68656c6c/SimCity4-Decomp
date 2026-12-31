@@ -23,8 +23,8 @@ struct G192Sb_005F11A0 {
 };
 struct G192M_005F11A0 { void F8090e0(); };
 struct G192T_005F11A0 {
-  char pad_0xad0[4]; char f4[4]; G192Sb_005F11A0 sub;
-  char pad_0xad1[0x37-0x8-4]; unsigned char f37;
+  char unknown_0x00[4]; char f4[4]; G192Sb_005F11A0 sub;
+  char unknown_0x0c[0x37-0x8-4]; unsigned char f37;
   char pad_0x38[0x78-0x38]; G192Rf_005F11A0 *f78;
   char pad_0x7c[0x144-0x7c]; G192M_005F11A0 *f144; int f148; int f14c; int f150;
   char pad_0x154[0x1c0-0x154]; G192Rf_005F11A0 *f1c0;

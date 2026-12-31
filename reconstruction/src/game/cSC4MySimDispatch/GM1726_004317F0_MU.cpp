@@ -1,7 +1,7 @@
 #include "gzcom.h"
 struct cB_004317F0
 {
-	char pad_0xad[0x118];
+	char unknown_0x00[0x118];
 	cIGZUnknown *m118;
 	bool V1(void **out);
 };

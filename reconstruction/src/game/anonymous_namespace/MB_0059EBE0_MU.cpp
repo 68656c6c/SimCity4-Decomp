@@ -1,4 +1,3 @@
-//@@block 0059EBE0
 struct RC_59E_0059EBE0 { virtual void q(); virtual void AddRef(); virtual void Release(); virtual void v3(); virtual void s4(int); };
 struct Hdr_59E_0059EBE0 { int c; Hdr_59E_0059EBE0 *par; Hdr_59E_0059EBE0 *l; Hdr_59E_0059EBE0 *r; };
 struct Map_59E_0059EBE0 { Hdr_59E_0059EBE0 *h; int size; void erase_0059bd10(Hdr_59E_0059EBE0 *n); };

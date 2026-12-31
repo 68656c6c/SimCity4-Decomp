@@ -287,6 +287,3 @@ bool Blit988270(cSurfB *src, cSurfB *dst, const sRectB *r, const sPointB *pt)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/_unsorted/BlendHelpers.cpp
-// merge-vas: 00986A50 00988270

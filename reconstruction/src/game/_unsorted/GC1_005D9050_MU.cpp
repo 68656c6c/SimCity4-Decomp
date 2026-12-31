@@ -1,17 +1,15 @@
-//@@block 005D9050
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-extern "C" void FUN_0090cf63_005D9050(void*);
+void RZSTLFree(void *block);
 extern void* const vt_a80810_005D9050[];
 struct Str2_005D9050 { char* b; char* e; char* c; void Ctor(const Str2_005D9050* src, unsigned pos, unsigned n, const struct Alloc2_005D9050& a); };
-struct Key2_005D9050 { V4 V4 V4 virtual int Compare(const Key2_005D9050* o, int f); Str2_005D9050 s; int f10; unsigned f14; };
+struct Key2_005D9050 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual int Compare(const Key2_005D9050* o, int f); Str2_005D9050 s; int f10; unsigned f14; };
 struct Alloc2_005D9050;
 struct Pair2_005D9050 { const void* vt; Str2_005D9050 s; int f10; unsigned f14; int val;
   __forceinline Pair2_005D9050(Key2_005D9050* k);
-  __forceinline ~Pair2_005D9050() { vt = vt_a80810_005D9050; if (s.b != 0) FUN_0090cf63_005D9050(s.b); } };
+  __forceinline ~Pair2_005D9050() { vt = vt_a80810_005D9050; if (s.b != 0) RZSTLFree(s.b); } };
 struct Node2_005D9050 { char h[0x10]; Key2_005D9050 key; int val; };
 struct It2_005D9050 { Node2_005D9050* n; It2_005D9050() {} It2_005D9050(Node2_005D9050* x) : n(x) {} It2_005D9050(const It2_005D9050& o) : n(o.n) {} };
 struct Alloc2_005D9050 { Alloc2_005D9050() {} };

@@ -5,7 +5,7 @@ struct G132AB_L_004339E0 {
  G132AB_L_004339E0(const G132AB_L_004339E0 &o);
  ~G132AB_L_004339E0() { if (r) r->Rel(); }
 };
-void *__cdecl G132AB_Alloc_90CF54(unsigned);
+void *RZSTLAlloc(unsigned size);
 struct G132AB_004339E0 {
  G132AB_L_004339E0 *cur, *first, *last; G132AB_L_004339E0 **node;
  char fin[16];
@@ -18,7 +18,7 @@ void G132AB_004339E0::PushFront(const G132AB_L_004339E0 &v)
 {
  G132AB_L_004339E0 t(v);
  if ((unsigned)(node - map) < 1) Reserve008EC5B0(1, 1);
- node[-1] = (G132AB_L_004339E0*)G132AB_Alloc_90CF54(0x78);
+ node[-1] = (G132AB_L_004339E0*)RZSTLAlloc(0x78);
  G132AB_L_004339E0 **nn = node - 1;
  node = nn;
  first = *nn;

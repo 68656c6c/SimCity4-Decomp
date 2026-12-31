@@ -7,9 +7,14 @@ struct G200S_00524880 { virtual void v0(); virtual void v1(); virtual void v2();
     virtual G200V_00524880 *At(int i); };
 struct G200T_00524880 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
     virtual void Set(int i, G200X_00524880 *x); };
-#define D8(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7();
 struct G200O_00524880 {
-    D8(a) D8(b) D8(c) virtual void h0(); virtual void h1(); virtual void h2(); virtual void h3(); virtual void h4();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void h0(); virtual void h1(); virtual void h2(); virtual void h3(); virtual void h4();
     virtual void v29(int v);
     virtual unsigned char v30();
 };

@@ -1,4 +1,3 @@
-//@@block 006B9780
 #include <list>
 struct __declspec(novtable) I_6B9780 { virtual void a0() = 0; };
 struct B4_6B9780 { virtual void b0(); };

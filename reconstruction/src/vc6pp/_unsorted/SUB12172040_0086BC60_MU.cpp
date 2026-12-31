@@ -111,4 +111,3 @@ extern "C" void __cdecl FUN_0086bc60_0086BC60(int index, int format, int channel
     ch->active = 1;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

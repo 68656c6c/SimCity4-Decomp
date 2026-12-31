@@ -1,4 +1,3 @@
-//@@block 004402B0
 #include "cS3DVector3.h"
 
 extern float DAT_00b21044_f_004402B0;
@@ -165,8 +164,7 @@ void __stdcall G224F_S_004402B0::F(long a, long b)
                 c_517 = r;
                 G224F_Cam_004402B0 * c_773 = c;
                 c = c_517->Cam();
-                G224F_Cam_004402B0 * c_723 = c;
-                if (c_723)
+                if (c)
                 {
                     cS3DVector3 v(DAT_00b21044_f_004402B0);
                     {
@@ -176,11 +174,7 @@ void __stdcall G224F_S_004402B0::F(long a, long b)
                         *W_addr_004402B0(v.z) = (float)b * t->Scale();
                         *W_addr_004402B0(v.y) = t->Height(v.x, v.z);
                     }
-                    {
-                        cS3DVector3 * a_464 = &v;
-                        G224F_Cam_004402B0 * c_489 = c;
-                        c_489->Set(a_464);
-                    }
+                    c->Set(&v);
                     c_517->Done(c);
                 }
             }

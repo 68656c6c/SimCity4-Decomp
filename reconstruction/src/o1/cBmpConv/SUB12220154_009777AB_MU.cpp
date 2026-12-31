@@ -91,4 +91,3 @@ bool cBmpConv_009777AB::Rgb24SwapRB(const sBmpInfo_009777AB *info, const uint8_t
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

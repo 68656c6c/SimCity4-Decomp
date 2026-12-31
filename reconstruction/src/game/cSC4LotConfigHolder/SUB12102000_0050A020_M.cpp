@@ -13,7 +13,7 @@ bool GetOccupantInterface(cISC4Occupant* occ, unsigned int iid, cISC4LotConfig**
 cISC4Occupant* ReadOccupantFlag(cISC4Occupant* occ, bool* out); // 0x5d9fa0
 
 struct cSC4LotConfigHolder {
-    char pad_0xad[0x28];
+    char unknown_0x00[0x28];
     cISC4LotConfig* m28;
     bool m2c;
     int m30;
@@ -39,4 +39,3 @@ bool cSC4LotConfigHolder::SetOccupant(cISC4Occupant* occ)
     }
     return false;
 }
-// submitted: noratheexplora

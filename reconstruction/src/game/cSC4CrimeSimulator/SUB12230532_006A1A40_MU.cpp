@@ -7,7 +7,6 @@ namespace std
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include "cRZString.h"
 #include "cRZRandom.h"
-//@@block 006A1A40
 // The root interface has no vtable stores in this object (see gzcom.h).
 #define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
@@ -286,5 +285,3 @@ char cSC4CrimeSimulator_006A1A40_006A1A40::AddCrimeEvent(cISC4Lot_006A1A40_006A1
     return type->result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: ploppable-llama; model claude-opus-5-5

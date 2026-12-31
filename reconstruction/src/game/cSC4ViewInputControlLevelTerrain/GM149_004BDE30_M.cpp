@@ -39,7 +39,7 @@ struct G149Cam_004BDE30 {
 };
 extern float DAT_00b21834;
 struct G149Ctl_004BDE30 {
-    char pad_0xad0[0x1c];
+    char unknown_0x00[0x1c];
     G149Cam_004BDE30* cam;
     char pad_0x20[0x30 - 0x20];
     char on;

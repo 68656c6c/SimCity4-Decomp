@@ -35,7 +35,6 @@ virtual void G132U_G_d16();
 virtual int Look(G132U_L_0074F410 **out, void *k);
 };
 struct G132U_Svc_0074F410 { G132U_S_0074F410 *F00682020(unsigned a, unsigned b); };
-G132U_Svc_0074F410 *__cdecl G132U_Get005E55E0(int n);
 extern G132U_G_0074F410 *DAT_00b4bc40;
 extern int DAT_00b4bc44;
 #pragma code_seg(".text$0074F410")
@@ -45,7 +44,7 @@ void __cdecl G132U_Run()
  if (DAT_00b4bc40) {
   DAT_00b4bc44 = 0;
   loc = 0;
-  G132U_Svc_0074F410 *sv = G132U_Get005E55E0(0x14);
+  G132U_Svc_0074F410 *sv = (G132U_Svc_0074F410 *)operator new(0x14);
   G132U_S_0074F410 *s;
   if (sv) s = sv->F00682020(0x6534284a, 0x89c2a517);
   else s = 0;

@@ -213,4 +213,3 @@ int cSTEOverlayManager_0073C0D0::AddShadow(cOverlayTexture *texture, int vertexC
 	return index;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,4 +1,3 @@
-//@@block 005EC4B0
 extern int G5EC4D4_005EC4B0;
 struct E5EC4B0_005EC4B0 { int p[3]; int c; float u; float v; };
 #pragma code_seg(".text$005EC4B0")

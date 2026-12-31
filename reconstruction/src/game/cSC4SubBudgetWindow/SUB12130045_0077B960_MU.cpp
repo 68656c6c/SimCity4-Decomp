@@ -1,11 +1,10 @@
-//@@block 0077B960
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-extern "C" void* FUN_0090cf54_0077B960(unsigned);
-extern "C" void FUN_0090cf63_0077B960(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern void* vt_a80810_0077B960;
 struct Win {
     V4 V4 V4 V1 V1 virtual void f14(void*);
@@ -26,17 +25,25 @@ struct Btn_0077B960 {
     V16 V4 V1 virtual void f45(int, int);
 };
 struct Tmp_0077B960 {
-    V1 V1 virtual void f2();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void f2();
     virtual Win* f3();
-    V1 virtual void f5(int, int, int);
-    V4 V1 V1 virtual void f12(int);
+    virtual void vfn_0x10(); virtual void f5(int, int, int);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void f12(int);
 };
 struct WCM_0077B960 {
-    V4 V1 virtual int f5(int);
-    V4 virtual Btn_0077B960* f10(int, int, void*, void*, int, int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int f5(int);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual Btn_0077B960* f10(int, int, void*, void*, int, int);
 };
-struct Pic_0077B960 { V4 V4 V4 virtual int f12(); };
-struct COM { V1 V1 V1 virtual char f3(unsigned, unsigned, void*); };
+struct Pic_0077B960 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual int f12(); };
+struct COM { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char f3(unsigned, unsigned, void*); };
 extern "C" WCM_0077B960* FUN_00913c72_0077B960();
 extern "C" COM* FUN_0090ddf1_0077B960();
 struct SLBuf_0077B960 {
@@ -54,7 +61,7 @@ void __stdcall add_image_button2_0077B960(Win* a1, int a2, int a3, int a4, int a
         str.b = 0;
         str.e = 0;
         str.c = 0;
-        char* m = (char*)FUN_0090cf54_0077B960(8);
+        char* m = (char*)RZSTLAlloc(8);
         str.b = m;
         str.e = m;
         str.c = m + 8;
@@ -113,10 +120,9 @@ void __stdcall add_image_button2_0077B960(Win* a1, int a2, int a3, int a4, int a
         str.vt = &vt_a80810_0077B960;
         if (str.b != 0)
         {
-            FUN_0090cf63_0077B960(str.b);
+            RZSTLFree(str.b);
         }
     }
     buf.dtor();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

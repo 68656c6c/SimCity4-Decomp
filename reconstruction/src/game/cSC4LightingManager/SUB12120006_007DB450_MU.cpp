@@ -26,12 +26,11 @@ struct PixVec_7DB6A0_007DB450 {
     PixVec_7DB6A0_007DB450() : b(0), e(0), c(0) {}
     void resize(unsigned n, const RGBA_7DB6A0_007DB450 &x);
 };
-void *FUN_005e55e0_007DB450(unsigned n);
 struct ColorMap_7DB6A0_007DB450 {
     PixVec_7DB6A0_007DB450 data;
     unsigned w, h, pitch;
     ColorMap_7DB6A0_007DB450() {}
-    static void *operator new(unsigned n) { return FUN_005e55e0_007DB450(n); }
+    static void *operator new(unsigned n) { return ::operator new(n); }
     float Min();
 };
 struct cIGZImage_7DB6A0_007DB450 : cIGZUnknown {
@@ -173,5 +172,3 @@ bool cSC4LightingManager_7DB6A0_007DB450::Init()
     return true;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora

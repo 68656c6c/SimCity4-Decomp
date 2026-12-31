@@ -1,16 +1,31 @@
-//@@block 00491040
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct VB_00491040 { V1 virtual void f4(); virtual void f8(); V1 virtual void f10(void *); };
-struct Sink_00491040 { V4 V1 virtual void f14(VB_00491040 *); };
+struct VB_00491040 { virtual void vfn_0x00(); virtual void f4(); virtual void f8(); virtual void vfn_0x0c(); virtual void f10(void *); };
+struct Sink_00491040 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f14(VB_00491040 *); };
 struct Rs_00491040 { V64 V16 V16 V4 V1 V1 V1 virtual int f19c(); };
-struct Pr_00491040 { V4 V1 virtual Rs_00491040 *f14(); };
-struct Ps_00491040 { V4 V4 V1 virtual Pr_00491040 *f24(unsigned); };
-struct Occ_00491040 { V4 V1 V1 virtual Ps_00491040 *f18(); V1 V1  virtual void vpadn1_0_00491040(); virtual void f28(float *, float *); V1 V1 V1 V4 V1 virtual Sink_00491040 *f4c(); };
+struct Pr_00491040 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Rs_00491040 *f14(); };
+struct Ps_00491040 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Pr_00491040 *f24(unsigned); };
+struct Occ_00491040 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual Ps_00491040 *f18(); virtual void vfn_0x1c(); virtual void vfn_0x20();  virtual void vpadn1_0_00491040(); virtual void f28(float *, float *);
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual Sink_00491040 *f4c(); };
 struct Model_00491040 {
     int x0; int *vbp;
     __forceinline VB_00491040 *vb() { return (VB_00491040 *)((char *)this + 4 + vbp[1]); }

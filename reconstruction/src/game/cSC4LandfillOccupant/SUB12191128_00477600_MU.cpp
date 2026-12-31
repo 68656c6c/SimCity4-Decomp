@@ -19,4 +19,3 @@ void cSC4LandfillOccupant_00477600::SetPosition(const cS3DVector3 &p)
     maximum.z = c.z + 8.0f;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model GPT-6

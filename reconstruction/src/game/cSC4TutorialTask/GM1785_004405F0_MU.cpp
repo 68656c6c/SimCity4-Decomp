@@ -1,23 +1,47 @@
-#define D(n) virtual void d##n();
-struct G5C_004405F0 { D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9) virtual void M28(); };
+struct G5C_004405F0 {
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void d8(); virtual void d9();
+    virtual void M28(); };
 struct YV_004405F0 {
-    D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13) D(14) D(15) D(16) D(17) D(18) D(19)
-    D(20) D(21) D(22) D(23) D(24) D(25) D(26) D(27) D(28)
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+    virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+    virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+    virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
+    virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27();
+    virtual void d28();
     virtual void M74(unsigned char v);   // +0x74
     virtual bool M78();             // +0x78
 };
 struct GEC_004405F0 {
-    D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13) D(14) D(15) D(16) D(17) D(18) D(19)
-    D(20) D(21) D(22) D(23) D(24) D(25) D(26) D(27) D(28) D(29) D(30) D(31) D(32) D(33) D(34) D(35) D(36) D(37) D(38) D(39)
-    D(40) D(41) D(42) D(43) D(44) D(45) D(46) D(47) D(48)
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+    virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+    virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+    virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
+    virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27();
+    virtual void d28(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
+    virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
+    virtual void vfn_0xa0(); virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac();
+    virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();
+    virtual void vfn_0xc0();
     virtual YV_004405F0 *MC4();              // +0xc4
 };
 extern G5C_004405F0 *DAT_00b43d5c_004405F0;
 extern GEC_004405F0 *DAT_00b43cec_004405F0;
 struct TT895_004405F0 {
-    D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13) D(14) D(15) D(16)
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+    virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+    virtual void d16();
     virtual void M44_004405F0(int a, int b, int c, int d);   // +0x44
-    D(18) D(19) D(20) D(21) D(22) D(23) D(24) D(25)
+    virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21();
+    virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25();
     virtual void M68_004405F0(void *p);                      // +0x68
     char pad_0x4[0x9c - 4];
     bool f9c;

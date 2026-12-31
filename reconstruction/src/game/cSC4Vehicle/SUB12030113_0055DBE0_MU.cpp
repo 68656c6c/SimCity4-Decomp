@@ -46,4 +46,3 @@ void Veh_0055DBE0::ShowHeadlights(bool on, bool fade)
     Clr2_0055DBE0(m258);
     Clr_0055DBE0(m25c);
 }
-// submitted: wave11-a; model claude-opus-5-5

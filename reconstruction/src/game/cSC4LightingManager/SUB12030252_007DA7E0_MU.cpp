@@ -146,4 +146,3 @@ void LightingMgr_007DA7E0::ReadProperties()
     vd8 = -dir;
 }
 #pragma code_seg()
-// submitted: wave13-c; model claude-opus-5-5

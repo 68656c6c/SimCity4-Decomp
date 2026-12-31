@@ -1,4 +1,3 @@
-//@@block 007AA9C0
 #include <algorithm>
 struct E7AA { int a, b, c; };
 struct Cmp7AA {

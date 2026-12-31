@@ -24,4 +24,3 @@ void cSC4WinMapView_007A6220::RemoveValue(int value)
 	}
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

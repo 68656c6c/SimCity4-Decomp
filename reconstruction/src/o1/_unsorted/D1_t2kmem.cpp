@@ -11,7 +11,7 @@ struct InputStream {
 	void *nonRamID;                 // +8
 	unsigned char byteBuf;          // +0xC
 	unsigned char cache[512];       // +0xD
-	unsigned char pad_0xad20d[3];
+	unsigned char unknown_0x20d[3];
 	unsigned long cacheRemaining;   // +0x210
 	unsigned long cacheCount;       // +0x214
 	unsigned long cachePos;         // +0x218

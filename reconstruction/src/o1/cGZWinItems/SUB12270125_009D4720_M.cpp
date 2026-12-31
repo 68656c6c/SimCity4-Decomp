@@ -46,4 +46,3 @@ void cGZWinItems::DrawLabelFrame(uint32_t color, int32_t x, int32_t y, int32_t w
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

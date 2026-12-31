@@ -9,7 +9,10 @@
 class cIGZIStream_00810690
 {
 public:
-	SLOT4_00810690(0x0) SLOT4_00810690(0x1) SLOT4_00810690(0x2) SLOT_00810690(0x30) SLOT_00810690(0x34)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual bool Read(void *dst, uint32_t size);          // +0x38
 };
 class cIGZWin
@@ -27,12 +30,18 @@ public:
 class cIGZBuffer
 {
 public:
-	SLOT4_00810690(0x0) SLOT_00810690(0x10) SLOT_00810690(0x14)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void Lock(uint32_t flags);                    // +0x18
 	virtual void Unlock(uint32_t flags);                  // +0x1c
-	SLOT4_00810690(0x2) SLOT4_00810690(0x3)
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual int GetBitsPerPixel();                        // +0x40
-	SLOT_00810690(0x44) SLOT_00810690(0x48) SLOT_00810690(0x4c) SLOT4_00810690(0x5) SLOT4_00810690(0x6) SLOT4_00810690(0x7) SLOT_00810690(0x80) SLOT_00810690(0x84)
+	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
+	virtual void vfn_0x84();
 	virtual unsigned char *GetColorSurfaceBits();                   // +0x88
 	virtual int GetColorSurfaceStride();                               // +0x8c
 };
@@ -224,4 +233,3 @@ bool cSC4MadCowPlayerWin_00810690::DecodeFrame(uint32_t type, bool skipDraw)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

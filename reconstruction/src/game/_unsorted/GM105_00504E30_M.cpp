@@ -2,7 +2,7 @@ struct G105_R_00504E30 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual
 struct G105_A_00504E30 { void Dtor_004334b0(); };
 struct G105_B_00504E30 { void Dtor_00504d90(); };
 struct G105_Ped_00504E30 {
-	char pad_0xad[0x1ec];
+	char unknown_0x00[0x1ec];
 	G105_R_00504E30* r1;
 	G105_R_00504E30* r2;
 	char pad_0x1f4[0x204 - 0x1f4];

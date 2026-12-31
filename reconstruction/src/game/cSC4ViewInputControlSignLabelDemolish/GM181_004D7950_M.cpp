@@ -7,7 +7,7 @@ struct SP181_004D7950 {
 };
 struct O181_004D7950 { virtual bool QI(unsigned id, void** pp); virtual void AddRef(); virtual void Release(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual unsigned Type(); };
 struct G181_004D7950 {
-  char pad_0xad[0x2c];
+  char unknown_0x00[0x2c];
   O181_004D7950* f2c;
   void M(O181_004D7950* n);
 };

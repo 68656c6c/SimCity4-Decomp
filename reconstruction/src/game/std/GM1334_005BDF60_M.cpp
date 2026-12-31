@@ -1,4 +1,3 @@
-//@@block 005BDF60
 #include <vector>
 #include <map>
 #include <set>

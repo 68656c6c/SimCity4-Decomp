@@ -80,4 +80,3 @@ void cSC4PowerPoleOccupant::GetModelInstances(int zoom, int rotation, cIS3DModel
 	AddRef();
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

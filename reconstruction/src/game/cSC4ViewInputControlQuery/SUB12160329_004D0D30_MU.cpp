@@ -2,7 +2,7 @@
 #include <string>
 #include "cRZString.h"
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
-//@@block 004DF0A0
+// 004DF0A0
 struct cIGZWin {
     virtual void vfn_0x0_004D0D30(); virtual void vfn_0x4_004D0D30(); virtual void Release(); virtual void vfn_0xc_004D0D30();
     virtual void SetCaption(const cIGZString& text);   // +0x10
@@ -68,4 +68,3 @@ bool SetStaticControlSimoleonsFloat_004D0D30(cIGZWin* win, unsigned id, double v
     return ok;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

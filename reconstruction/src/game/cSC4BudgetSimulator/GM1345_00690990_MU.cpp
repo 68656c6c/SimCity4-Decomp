@@ -1,14 +1,30 @@
-//@@block 00690990
-#define D4_690990_00690990(p) virtual void p##a(); virtual void p##b(); virtual void p##c(); virtual void p##d();
-#define D16_690990_00690990(p) D4_690990_00690990(p##a) D4_690990_00690990(p##b) D4_690990_00690990(p##c) D4_690990_00690990(p##d)
-struct VA690990_00690990 { D16_690990_00690990(x) D4_690990_00690990(y) virtual void z0(); virtual void z1_00690990(); virtual long long G(); };
-struct VG690990_00690990 { D16_690990_00690990(x) D16_690990_00690990(y) virtual void z0(); virtual long long G(); };
-struct VV690990_00690990 { D4_690990_00690990(x) D4_690990_00690990(y) D4_690990_00690990(z) virtual void w0_00690990(); virtual void w1_00690990(); virtual void w2_00690990(); virtual long long G(); };
+struct VA690990_00690990 {
+    virtual void xaa(); virtual void xab(); virtual void xac(); virtual void xad();
+    virtual void xba(); virtual void xbb(); virtual void xbc(); virtual void xbd();
+    virtual void xca(); virtual void xcb(); virtual void xcc(); virtual void xcd();
+    virtual void xda(); virtual void xdb(); virtual void xdc(); virtual void xdd();
+    virtual void ya(); virtual void yb(); virtual void yc(); virtual void yd();
+    virtual void z0(); virtual void z1_00690990(); virtual long long G(); };
+struct VG690990_00690990 {
+    virtual void xaa(); virtual void xab(); virtual void xac(); virtual void xad();
+    virtual void xba(); virtual void xbb(); virtual void xbc(); virtual void xbd();
+    virtual void xca(); virtual void xcb(); virtual void xcc(); virtual void xcd();
+    virtual void xda(); virtual void xdb(); virtual void xdc(); virtual void xdd();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual void z0(); virtual long long G(); };
+struct VV690990_00690990 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void ya(); virtual void yb(); virtual void yc(); virtual void yd();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void w0_00690990(); virtual void w1_00690990(); virtual void w2_00690990(); virtual long long G(); };
 struct TN690990_00690990 { int c; TN690990_00690990 *par, *left, *right; int key; VV690990_00690990 *x; };
 struct LN690990_00690990 { LN690990_00690990 *next; int pad[11]; long long v; };
 extern VG690990_00690990 *DAT_00b43d8c_00690990;
 struct K690990_00690990 {
-	char pad_0xad0[0x24]; VA690990_00690990 *a; char pad_0xad1[0x2c]; TN690990_00690990 *tree; char pad_0xad2[0x728]; LN690990_00690990 *lst;
+	char unknown_0x00[0x24]; VA690990_00690990 *a; char unknown_0x28[0x2c]; TN690990_00690990 *tree; char unknown_0x58[0x728]; LN690990_00690990 *lst;
 	long long GetTotalMonthlyExpense();
 };
 #pragma code_seg(".text$00690990")
@@ -38,8 +54,7 @@ long long K690990_00690990::GetTotalMonthlyExpense()
             {
                 do
                 {
-                    TN690990_00690990 * c_1 = p;
-                    x = c_1;
+                    x = p;
                     p = p->par;
                 }
                 while (x == p->right);

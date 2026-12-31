@@ -1,4 +1,3 @@
-//@@block 00734E10
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,8 +6,8 @@
 #define V64 V16 V16 V16 V16
 struct Btn_00734E10 {
   virtual void v0_00734E10(); virtual void AddRef(); virtual void Release();
-  V4 virtual void Set(int);
-  V1 V1 virtual char Get();
+  virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void Set(int);
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual char Get();
 };
 struct DWin_00734E10 {
   virtual char QI(unsigned, void *); virtual void AddRef(); virtual void Release();
@@ -20,9 +19,20 @@ struct DApp_00734E10 {
   V4 V4 V1 V1 V1 virtual DWin_00734E10 *Main(); virtual void Show(DWin_00734E10 *);
   V1 V1 V1 virtual int Modal(DWin_00734E10 *);
 };
-struct DWm_00734E10 { V4 V1 V1 virtual void Pop(DWin_00734E10 *); V1 V1 V1 virtual void Push(DWin_00734E10 *, int); };
-struct DG94_00734E10 { V16 V1 virtual void Refresh(); };
-struct DGs_00734E10 { char pad_0xad[0x4ec]; char b; };
+struct DWm_00734E10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Pop(DWin_00734E10 *);
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void Push(DWin_00734E10 *, int); };
+struct DG94_00734E10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
+    virtual void Refresh(); };
+struct DGs_00734E10 { char unknown_0x00[0x4ec]; char b; };
 extern void *DAT_00b43cc0_00734E10;
 extern DWm_00734E10 *DAT_00b43ce0_00734E10;
 extern DGs_00734E10 *DAT_00b43cd8_00734E10;
@@ -59,8 +69,7 @@ unsigned char cDlg_00734E10::DoDialog()
     {
         w->SetProc(this);
         Btn_00734E10 *q;
-        void * a_48 = &q;
-        if (w->QI(0x5386d516, a_48))
+        if (w->QI(0x5386d516, &q))
         {
             q->Set(0);
             q->Release();

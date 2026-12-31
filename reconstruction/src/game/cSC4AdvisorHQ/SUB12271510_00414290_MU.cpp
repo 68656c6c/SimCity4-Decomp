@@ -275,4 +275,3 @@ void cSC4AdvisorHQ_00414290::UpdateOccupantVariables()
 	occupantManager->ReleaseOccupantList(buildings);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

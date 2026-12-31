@@ -19,7 +19,7 @@ public:
 	uint32_t Fwd9975EB();
 	uint32_t Fwd9975FA(uint32_t a);
 	void Fwd99760B(uint32_t a, uint32_t b);
-	char pad_0xad[8];
+	char unknown_0x04[8];
 	Wrapped *inner;   // +0xc
 };
 

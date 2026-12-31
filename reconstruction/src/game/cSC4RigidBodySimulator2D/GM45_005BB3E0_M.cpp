@@ -1,11 +1,11 @@
-void *__cdecl G45_90cf54(unsigned);
+void *RZSTLAlloc(unsigned size);
 struct G45T { char d[0x20]; void Ctor_5BAD50(int a); };
 struct G45N { G45N *next, *prev; G45T val; };
-struct G45L { char pad_0xad[0xc]; G45N *head; void F(int a); };
+struct G45L { char unknown_0x00[0xc]; G45N *head; void F(int a); };
 #pragma code_seg(".text$005BB3E0")
 void G45L::F(int a) {
     G45N *pos = head;
-    G45N *n = (G45N *)G45_90cf54(0x28);
+    G45N *n = (G45N *)RZSTLAlloc(0x28);
     G45T *t = &n->val;
     if (t) t->Ctor_5BAD50(a);
     G45N *pr = pos->prev;

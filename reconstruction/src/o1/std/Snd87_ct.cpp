@@ -183,4 +183,3 @@ SVct::~SVct()
 #pragma code_seg()
 
 template class std::set<uint32_t, LessU91>;
-// submitted: 68656c6c; model claude-opus-5-6

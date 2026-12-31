@@ -1,4 +1,3 @@
-//@@block 00430C60
 struct G321I { virtual void d0(); virtual void d1(); virtual void Release(); };
 struct G321T3 { void Dtor(); };
 struct G321T2 { void Dtor(); };

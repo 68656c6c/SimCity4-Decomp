@@ -1,10 +1,3 @@
-//@@block 00483C80
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 void Free981_00483C80(void *p);
 struct IGZStr981o_00483C80 { virtual void v0_00483C80(); };
 struct StdStr981o_00483C80 { char *b, *e, *c; ~StdStr981o_00483C80() { if (b) Free981_00483C80(b); } StdStr981o_00483C80 &append(const char *s); };
@@ -14,8 +7,15 @@ struct RZStr981o_00483C80 : IGZStr981o_00483C80, StdStr981o_00483C80 {
     virtual ~RZStr981o_00483C80() {}
     RZStr981o_00483C80 &operator+=(const char *s);
 };
-struct Cfg981o_00483C80 { V1 virtual int AddRef(); virtual int Release(); };
-struct LCM981o_00483C80 { V16 V4 V1 V1 V1 virtual int Check(Cfg981o_00483C80 *c); char ReadLotConfiguration(int id, Cfg981o_00483C80 **out); };
+struct Cfg981o_00483C80 { virtual void vfn_0x00(); virtual int AddRef(); virtual int Release(); };
+struct LCM981o_00483C80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual int Check(Cfg981o_00483C80 *c); char ReadLotConfiguration(int id, Cfg981o_00483C80 **out); };
 extern LCM981o_00483C80 *DAT_00b43d18_00483C80;
 struct Ed981o_00483C80 {
     char pad_u1[0x12c]; char m12c; char pad_0x12d[0x190 - 0x12d]; Cfg981o_00483C80 *m190;
@@ -58,4 +58,3 @@ char Ed981o_00483C80::ReadLotConfigurationExemplar(int id)
     return r;
 }
 #pragma code_seg()
-// submitted: x8-a; model claude-opus-5-5

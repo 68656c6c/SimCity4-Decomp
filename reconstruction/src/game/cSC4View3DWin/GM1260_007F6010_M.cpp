@@ -1,4 +1,3 @@
-//@@block 007F6010
 struct E_007F6010 { int a[10]; };
 struct V_007F6010 {
     E_007F6010 *start, *finish, *eos;
@@ -8,7 +7,7 @@ struct V_007F6010 {
 E_007F6010 *__cdecl Copy_007DE8B0(E_007F6010 *f, E_007F6010 *l, E_007F6010 *d, void *tag, int z);
 void __cdecl Destroy_007DE1B0(E_007F6010 *f, E_007F6010 *l, void *tag);
 void __cdecl UCopy_007EFF10(E_007F6010 *f, E_007F6010 *l, E_007F6010 *d, void *tag);
-void __cdecl Free_0090CF63(void *p);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$007F6010")
 V_007F6010 &V_007F6010::operator=(const V_007F6010 &x)
 {
@@ -18,7 +17,7 @@ V_007F6010 &V_007F6010::operator=(const V_007F6010 &x)
             E_007F6010 *tmp = Alloc_007F0A10(xlen, x.start, x.finish);
             int tag;
             Destroy_007DE1B0(start, finish, &tag);
-            if (start) Free_0090CF63(start);
+            if (start) RZSTLFree(start);
             start = tmp;
             eos = start + xlen;
         } else if ((unsigned)(finish - start) >= xlen) {

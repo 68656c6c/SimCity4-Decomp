@@ -1,7 +1,3 @@
-//@@block 00684DC0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
 struct V684 {
     unsigned a; unsigned *d; unsigned c[3];
     V684();
@@ -9,7 +5,7 @@ struct V684 {
     void RefUint32(unsigned *p, int n);
 };
 struct P684 {
-    V1 virtual void AddRef(); virtual void Release(); V1 virtual void SetId(int); V1 V1 virtual void SetVal(V684 *);
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void SetId(int); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void SetVal(V684 *);
     P684 *Ctor(int);
 };
 struct View684 { void AddProp(int list, P684 *p, int a, int b); };

@@ -284,4 +284,3 @@ bool FloodFill_008D9990(cIGZBuffer *buffer, i32 x, i32 y, u32 color)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

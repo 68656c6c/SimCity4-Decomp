@@ -1,4 +1,3 @@
-//@@block 0051C8B0
 struct E_51c { int a; float f; int b; unsigned int k; };
 __forceinline bool Lt_51c(const E_51c& x, const E_51c& y) { return x.f < y.f || x.k > y.k; }
 #pragma code_seg(".text$0051C8B0")

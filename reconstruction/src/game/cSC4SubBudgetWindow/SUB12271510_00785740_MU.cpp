@@ -414,4 +414,3 @@ void cSC4SubBudgetWindow_00785740::updateIndividualBudget(cIGZWin* w, char rebui
 	nsGZWinUtils_SetWindowCaption_00785740(w, id++, &moneyText);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

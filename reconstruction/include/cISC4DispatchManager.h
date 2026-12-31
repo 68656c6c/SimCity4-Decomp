@@ -20,7 +20,7 @@ public:
 	virtual bool RevokeDispatchByID(uint32_t id) = 0;
 	virtual bool RevokeDispatchByPylon(cISC4PylonOccupant *pPylon) = 0;
 	virtual bool RevokeAllDispatches(int32_t type) = 0;
-	virtual bool GetDispatchInfo(int32_t type, DispatchInfo &param_2) = 0;   // slot 10
+	virtual bool GetDispatchInfo(int32_t type, DispatchInfo &info) = 0;   // slot 10
 	virtual uint32_t GetDispatchCount(int32_t type) = 0;
 	virtual uint32_t GetDispatchIDArray(int32_t type, uint32_t *buffer, uint32_t &bufferSize) = 0;
 	virtual void RegisterDispatchSource(cISC4DispatchSource *pSource) = 0;

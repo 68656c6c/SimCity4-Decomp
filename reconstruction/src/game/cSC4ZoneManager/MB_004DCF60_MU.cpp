@@ -1,4 +1,3 @@
-//@@block 004DCF60
 struct G225U_004DCF60_004DCF60 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct G225I_004DCF60_004DCF60 {
     virtual void V10_004DCF60(){}
@@ -233,10 +232,10 @@ struct G225C_004DCF60_004DCF60 {
 extern G225X_004DCF60_004DCF60* DAT_00b43d68_004DCF60;
 extern G225S_004DCF60_004DCF60* DAT_00b43d08_004DCF60;
 extern G225C_004DCF60_004DCF60* DAT_00b43cec_004DCF60;
-void* __cdecl FUN_0090cf54_004DCF60(unsigned n);
-void __cdecl FUN_0090cf63_004DCF60(void* p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct G225_004DCF60_004DCF60 {
-    char pad_0xad[0x360];
+    char unknown_0x00[0x360];
     char f360;
     void Set(int v);
 };
@@ -253,7 +252,7 @@ void G225_004DCF60_004DCF60::Set(int v)
     G225S_004DCF60_004DCF60* s = DAT_00b43d08_004DCF60;
     G225N_004DCF60_004DCF60** ph = (G225N_004DCF60_004DCF60**)&v;
     *ph = 0;
-    G225N_004DCF60_004DCF60* h = (G225N_004DCF60_004DCF60*)FUN_0090cf54_004DCF60(0xc);
+    G225N_004DCF60_004DCF60* h = (G225N_004DCF60_004DCF60*)RZSTLAlloc(0xc);
     h->next = h;
     h->prev = h;
     *ph = h;
@@ -277,11 +276,11 @@ void G225_004DCF60_004DCF60::Set(int v)
         G225N_004DCF60_004DCF60* cur = n;
         n = n->next;
         cur->v.Rel();
-        FUN_0090cf63_004DCF60(cur);
+        RZSTLFree(cur);
     }
     (*ph)->next = *ph;
     (*ph)->prev = *ph;
-    FUN_0090cf63_004DCF60(*ph);
+    RZSTLFree(*ph);
 }
 #pragma code_seg()
 

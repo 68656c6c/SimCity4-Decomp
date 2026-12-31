@@ -39,4 +39,3 @@ void TransposeCells_00608F20(std::vector<char> &cells, uint32_t &width, int *siz
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

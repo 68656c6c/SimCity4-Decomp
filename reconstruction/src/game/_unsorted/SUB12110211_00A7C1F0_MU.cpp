@@ -11,6 +11,3 @@ struct T_00A73D80 { N_00A73D80 *h; int n;
 #pragma code_seg(".text$00A73D80")
 __declspec(selectany) T_00A73D80 g_00A73D80;
 #pragma code_seg()
-// submitted: dt-a; model opus
-// merge-into: src/game/_unsorted/SUB12110211_00A7C1F0_MU.cpp
-// merge-vas: 00A73D80

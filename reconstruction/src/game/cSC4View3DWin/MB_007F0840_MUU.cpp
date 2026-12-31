@@ -1,10 +1,8 @@
-//@@block 007F0840
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Tag876_007F0840_007F0840 {};
 struct SStr876_007F0840_007F0840 {
     char* b; char* e; char* cap;
@@ -13,10 +11,9 @@ struct SStr876_007F0840_007F0840 {
 };
 struct RZS876_007F0840_007F0840 { void* vt; SStr876_007F0840_007F0840 s; int x; };
 extern char vt_a80810_007F0840_007F0840[];
-void* Alloc90cf54_007F0840_007F0840(unsigned n);
-void Free90cf63_007F0840_007F0840(void* p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 void UserDataDir602270_007F0840_007F0840(RZS876_007F0840_007F0840* s);
-void* New5e55e0_007F0840_007F0840(unsigned n);
 struct Rec876_007F0840_007F0840 {
     V1 virtual void AddRef(); virtual void Release();
     V16 V16 V16 V4 V4 V4 V1 virtual void SetID(unsigned);
@@ -24,8 +21,17 @@ struct Rec876_007F0840_007F0840 {
     void SetDir795100(RZS876_007F0840_007F0840* d, bool b);
 };
 struct Win876_007F0840_007F0840 {
-    V4 V4 V4 V1 V1 virtual void AddChild(Rec876_007F0840_007F0840*); virtual void RemoveChild(Rec876_007F0840_007F0840*);
-    V16 V1 V1 virtual Rec876_007F0840_007F0840* GetChild(unsigned);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void AddChild(Rec876_007F0840_007F0840*); virtual void RemoveChild(Rec876_007F0840_007F0840*);
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual void vfn_0x80(); virtual void vfn_0x84();
+    virtual Rec876_007F0840_007F0840* GetChild(unsigned);
 };
 __forceinline const unsigned& Max876_007F0840_007F0840(const unsigned& a, const unsigned& b) { return a < b ? b : a; }
 struct View876_007F0840_007F0840 { char p[0xc]; Win876_007F0840_007F0840 w; char AddRec(bool on); };
@@ -38,14 +44,14 @@ char View876_007F0840_007F0840::AddRec(bool on)
     {
         if (r == 0)
         {
-            void* m = New5e55e0_007F0840_007F0840(0x218);
+            void* m = operator new(0x218);
             Rec876_007F0840_007F0840* n = m ? ((Rec876_007F0840_007F0840*)m)->Ctor796380() : 0;
             n->AddRef();
             RZS876_007F0840_007F0840 dir;
             dir.s.b = 0;
             dir.s.e = 0;
             (dir.s).cap = 0;
-            char* p = (char*)Alloc90cf54_007F0840_007F0840(8);
+            char* p = (char*)RZSTLAlloc(8);
             dir.s.b = p;
             (dir.s).e = p;
             (dir.s).cap = p + 8;
@@ -78,7 +84,7 @@ char View876_007F0840_007F0840::AddRec(bool on)
             {
                 return true;
             }
-            Free90cf63_007F0840_007F0840((dir.s).b);
+            RZSTLFree((dir.s).b);
             return true;
         }
     }

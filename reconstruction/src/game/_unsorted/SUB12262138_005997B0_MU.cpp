@@ -85,4 +85,3 @@ cModelPlacement_005997B0::cModelPlacement_005997B0()
 	field_0x68 = -1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

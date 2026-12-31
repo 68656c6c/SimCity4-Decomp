@@ -61,8 +61,7 @@ void TextHost_009959CD::SetCompositionString(SrcPair_009959CD *t)
                         s.Construct();
                         {
                             const u16_009959CD * c_17 = v.data();
-                            unsigned a_356 = (v.end() - c_17);
-                            RZWideToRZString_009959CD(c_17, a_356, 0x10, (cRZString *)&s);
+                            RZWideToRZString_009959CD(c_17, (v.end() - c_17), 0x10, (cRZString *)&s);
                         }
                         {
                             ObjC0_009959CD * c_232;
@@ -94,8 +93,7 @@ void TextHost_009959CD::SetCompositionString(SrcPair_009959CD *t)
                             }
                         }
                     }
-                    SrcPair_009959CD * c_305 = t;
-                    m84_009959CD(c_305);
+                    m84_009959CD(t);
                 }
             }
         }

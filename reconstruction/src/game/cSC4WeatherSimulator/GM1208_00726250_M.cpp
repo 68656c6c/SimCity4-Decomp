@@ -1,4 +1,3 @@
-//@@block 00726250
 extern float DAT_00ab3518;
 struct Row_6250 { unsigned char* b; unsigned char* e; unsigned char* c; };
 struct Wx_6250 {

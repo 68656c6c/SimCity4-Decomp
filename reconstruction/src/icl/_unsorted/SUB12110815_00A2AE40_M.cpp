@@ -79,4 +79,3 @@ unsigned short lib1_A2B910(unsigned char *p)
 	}
 	return (unsigned short)v;
 }
-// submitted: m2-a; model opus

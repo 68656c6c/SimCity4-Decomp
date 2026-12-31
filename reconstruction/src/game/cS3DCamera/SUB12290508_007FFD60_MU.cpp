@@ -78,4 +78,3 @@ void cS3DCamera_007FFD60::LookAt(const cS3DVector3_007FFD60 &target, const cS3DV
 	lookAtChange = transform.changeCount;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

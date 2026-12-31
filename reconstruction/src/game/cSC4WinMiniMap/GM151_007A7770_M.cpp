@@ -2,7 +2,7 @@ struct G151_G_007A7770 { virtual void d0(); virtual void d1(); virtual void d2()
 extern G151_G_007A7770 *DAT_00b43ccc;
 void *__cdecl G151_Memset_00910003(void *p, int c, unsigned n);
 struct G151_B_007A7770 {
-    char pad_0xad0[4]; char f4[4]; unsigned flags; char pad_0xc[0x25-0xc]; char f25; char f26; char pad_0xad2[2]; char f29; char pad_0x2a[0x48-0x2a]; char arr[16];
+    char unknown_0x00[4]; char f4[4]; unsigned flags; char pad_0xc[0x25-0xc]; char f25; char f26; char unknown_0x27[2]; char f29; char pad_0x2a[0x48-0x2a]; char arr[16];
     unsigned SetFlags(unsigned clr, unsigned set);
 };
 #pragma code_seg(".text$007A7770")

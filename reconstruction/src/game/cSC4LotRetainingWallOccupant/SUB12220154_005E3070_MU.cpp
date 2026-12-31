@@ -1,35 +1,52 @@
-//@@block 005E3070
 #include "cS3DVector3.h"
 
 typedef unsigned long u32_005E3070;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct Rect833f_005E3070 { int x0, z0, x1, z1; };
 struct ILot833f_005E3070 {
-    V4 V4 V4 virtual u32_005E3070 GetFlags();     // slot 12
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual u32_005E3070 GetFlags();     // slot 12
     virtual void SetFlags(u32_005E3070 f);        // slot 13
     virtual void GetRect(Rect833f_005E3070 *r);   // slot 14
-    V1 virtual float GetH();             // slot 16
-    V4 virtual void GetCell(int *x, int *z);   // slot 21
+    virtual void vfn_0x3c(); virtual float GetH();             // slot 16
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void GetCell(int *x, int *z);   // slot 21
 };
-struct IUnk833f_005E3070 { V1 virtual void AddRef(); virtual void Release(); };
-struct IBox833f_005E3070 { V1 V1 V1 virtual void Commit(); V4 V1 virtual void SetPos(cS3DVector3 *p); };
+struct IUnk833f_005E3070 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
+struct IBox833f_005E3070 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Commit();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void SetPos(cS3DVector3 *p); };
 struct Occ833f_005E3070 {
-    V1 virtual void AddRef(); virtual void Release(); virtual void *Get(int i);
-    virtual void SetSize(cS3DVector3 *s); V1 virtual void SetLot(ILot833f_005E3070 *l);
-    V1 virtual void SetEdges(u32_005E3070 m); V1 virtual void SetEdgeArr(int *e); V1 virtual void SetType(u32_005E3070 t);
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void *Get(int i);
+    virtual void SetSize(cS3DVector3 *s); virtual void vfn_0x14(); virtual void SetLot(ILot833f_005E3070 *l);
+    virtual void vfn_0x1c(); virtual void SetEdges(u32_005E3070 m); virtual void vfn_0x24(); virtual void SetEdgeArr(int *e); virtual void vfn_0x2c(); virtual void SetType(u32_005E3070 t);
     IBox833f_005E3070 box;
     Occ833f_005E3070 *Init();   // 0x005E2F40
 };
 struct ILM833f_005E3070 {
-    V16 V4 virtual void Add(void *o);                       // slot 20
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void Add(void *o);                       // slot 20
     virtual void Remove(IUnk833f_005E3070 *o, int a, int b);         // slot 21
-    V4 V4 V1 V1 V1 virtual bool Find(IUnk833f_005E3070 **o, int x, int z, u32_005E3070 id);   // slot 33
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
+    virtual bool Find(IUnk833f_005E3070 **o, int x, int z, u32_005E3070 id);   // slot 33
 };
-struct IWT833f_005E3070 { V16 V4 V4 V4 V1 virtual bool Check(Occ833f_005E3070 *o, u32_005E3070 t); };   // slot 29
+struct IWT833f_005E3070 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70();
+    virtual bool Check(Occ833f_005E3070 *o, u32_005E3070 t); };   // slot 29
 extern ILM833f_005E3070 *gLM833f_005E3070;   // 0x00B43D0C
 extern IWT833f_005E3070 *gWT833f_005E3070;   // 0x00B43D68
 bool __cdecl GetLotWallEdgeFlags833f_005E3070(ILot833f_005E3070 *l, float h, Rect833f_005E3070 *r, int *e, float *top);   // 0x005E2CE0
@@ -100,4 +117,3 @@ bool __cdecl AddRetainingWallOccupant833f_005E3070(ILot833f_005E3070 *lot, bool 
     return removed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

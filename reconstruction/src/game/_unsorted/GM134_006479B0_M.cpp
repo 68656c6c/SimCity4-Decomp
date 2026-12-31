@@ -1,11 +1,11 @@
 struct G134R_006479B0 { virtual void v0(); virtual void v1(); virtual void Release(); };
-struct G134N_006479B0 { G134N_006479B0 *next; char pad_0xad[0x10]; G134R_006479B0 *p; };
-void __cdecl G134_Free_0090CF63(void *p);
+struct G134N_006479B0 { G134N_006479B0 *next; char unknown_0x04[0x10]; G134R_006479B0 *p; };
+void RZSTLFree(void *block);
 struct G134C_006479B0 {
-    char pad_0xad[4];
+    char unknown_0x00[4];
     G134N_006479B0 **begin;
     G134N_006479B0 **end;
-    char pad_0xad2[4];
+    char unknown_0x0c[4];
     int count;
     void F();
 };
@@ -19,7 +19,7 @@ void G134C_006479B0::F()
                 G134N_006479B0 *nx = c->next;
                 G134R_006479B0 *r = c->p;
                 if (r) r->Release();
-                G134_Free_0090CF63(c);
+                RZSTLFree(c);
                 c = nx;
             } while (c);
         }

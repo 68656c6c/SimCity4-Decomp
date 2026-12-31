@@ -94,4 +94,3 @@ bool ConvertSurfaceFormat_00931CF0(cISurfaceCvt_00931CF0 *surface, int format)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

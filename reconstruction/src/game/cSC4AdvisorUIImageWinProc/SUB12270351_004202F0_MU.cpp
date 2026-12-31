@@ -33,7 +33,7 @@ struct cS3DTransform_004202F0
 class cS3DCamera_004202F0
 {
 public:
-	SLOT_004202F0(0)
+	virtual void vfn_0x00();
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	cS3DCamera_004202F0();                                       // 0x7FF930
@@ -98,4 +98,3 @@ bool cSC4AdvisorUIImageWinProc_004202F0::Init(cIGZWin *imageWindow)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

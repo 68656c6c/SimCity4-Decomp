@@ -1,10 +1,8 @@
-//@@block 006272F0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Pos_006272F0 { int x, z; };
 struct LNode_006272F0 { LNode_006272F0* next; LNode_006272F0* prev; struct Occ_006272F0* occ; };
 struct OList_006272F0 { LNode_006272F0* head; int FUN_00413fe0(); };
@@ -12,19 +10,38 @@ struct Ref_006272F0 {
 	struct Loc_006272F0* p;
 	void** FUN_004f20a0();
 };
-struct Loc_006272F0 { V4 V4 virtual void s8(int*, int*); };
-struct Occ_006272F0 { virtual char s0(unsigned, void**); V4 V1 V1 virtual int s7(); V16 V4 V4 virtual char s32(int); };
-struct Unk_006272F0 { V1 V1 virtual void s2(); };
-struct Filter_006272F0 { V1 V1 V1 virtual char s3(Occ_006272F0*); };
+struct Loc_006272F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void s8(int*, int*); };
+struct Occ_006272F0 { virtual char s0(unsigned, void**);
+    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int s7();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual char s32(int); };
+struct Unk_006272F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void s2(); };
+struct Filter_006272F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char s3(Occ_006272F0*); };
 struct OccMgr_006272F0 {
 	V16 V4 V1 virtual void s21(Occ_006272F0*, int, int);
 	V16 V1 V1 virtual char s40(OList_006272F0*, Pos_006272F0*, Pos_006272F0*, int, int);
 	V4 V1 V1 V1 virtual void s48(OList_006272F0*);
 };
-struct Alloc { V1 V1 V1 virtual LNode_006272F0* s3(unsigned); };
+struct Alloc { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual LNode_006272F0* s3(unsigned); };
 struct Tmp_006272F0 { Alloc* p; void FUN_00411870(); };
-struct Dir_006272F0 { V4 V1 virtual void s5(unsigned, unsigned, Alloc**); };
-struct Bulldoze_006272F0 { V4 V4 virtual void s8(int, Occ_006272F0*, int, int, int, int, int); };
+struct Dir_006272F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void s5(unsigned, unsigned, Alloc**); };
+struct Bulldoze_006272F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void s8(int, Occ_006272F0*, int, int, int, int, int); };
 extern "C" Dir_006272F0* __cdecl FUN_008793ec_006272F0();
 extern Alloc* DAT_00b207e4_006272F0;
 extern Bulldoze_006272F0* DAT_00b43d00_006272F0;
@@ -63,21 +80,18 @@ void NTool_006272F0::ClearNetworkOccsFromCell(int x, int z, Filter_006272F0* fil
                 t.FUN_00411870();
             }
             h = DAT_00b207e4_006272F0->s3(0xc);
-            LNode_006272F0* c_165 = h;
-            c_165->next = c_165;
-            c_165->prev = c_165;
+            h->next = h;
+            h->prev = h;
             Pos_006272F0 p;
             *W_addr_006272F0(p.x) = x;
-            list.head = c_165;
+            list.head = h;
             p.z = z;
             {
-                Pos_006272F0* a_175 = &p;
                 {
                     int a_239;
                     a_239 = -1;
                     {
-                        Pos_006272F0* a_260 = &p;
-                        if (mgr->s40(&list, a_175, a_260, 0, a_239))
+                        if (mgr->s40(&list, &p, &p, 0, a_239))
                         {
                             for (LNode_006272F0* n = list.head->next; n != list.head; n = n->next)
                             {
@@ -96,14 +110,12 @@ void NTool_006272F0::ClearNetworkOccsFromCell(int x, int z, Filter_006272F0* fil
                                         if (o->s0(0xa8c86142, r.FUN_004f20a0()))
                                         {
                                             int a, b;
-                                            int* a_52 = (&b);
-                                            r.p->s8((&a), a_52);
+                                            r.p->s8((&a), (&b));
                                             if (a == x)
                                             {
                                                 if (b == z)
                                                 {
-                                                    Bulldoze_006272F0* c_2 = DAT_00b43d00_006272F0;
-                                                    c_2->s8(1, o, 1, 0x2001, 0, 0, 0);
+                                                    DAT_00b43d00_006272F0->s8(1, o, 1, 0x2001, 0, 0, 0);
                                                 }
                                             }
                                         }
@@ -124,6 +136,3 @@ void NTool_006272F0::ClearNetworkOccsFromCell(int x, int z, Filter_006272F0* fil
     }
 }
 #pragma code_seg()
-
-
-// submitted: x4-a; model claude-opus-5-5

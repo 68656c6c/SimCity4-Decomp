@@ -1,4 +1,3 @@
-//@@block 007D1BB0
 #include <hash_map>
 struct G1519R_007D1BB0 { virtual void v0(); virtual int AddRef(); virtual int Release(); };
 struct G1519V_007D1BB0 {

@@ -1,15 +1,17 @@
-//@@block 00607920
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Disp990_00607920 { V4 V1 V1 virtual void f6(void*, unsigned); };
+struct Disp990_00607920 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f6(void*, unsigned); };
 extern Disp990_00607920* g_disp990_00607920;
 Disp990_00607920* SL_ATM990_00607920();
-struct NM990_00607920 { V16 V1 virtual void f17(void*); };
+struct NM990_00607920 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
+    virtual void f17(void*); };
 NM990_00607920* SL_NetworkManager990_00607920();
 struct E12_00607920 { int a, b, c; };
 struct E8_00607920 { int a, b; };
@@ -18,7 +20,7 @@ void MarkOccupantsUsable990_00607920(void* list, int);
 void DestroyCrews990_00607920(Crew990_00607920*, Crew990_00607920*, char*);
 void delete990_00607920(void*);
 struct LN2_00607920 { LN2_00607920* next; LN2_00607920* prev; };
-struct Rel990_00607920 { V1 V1 virtual void Release(); };
+struct Rel990_00607920 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 template<class T> __forceinline T* Copy990_00607920(T* f, T* l, T* r) {
   for (int n = l - f; n > 0; --n) { *r = *f; ++r; ++f; }
   return r;
@@ -28,7 +30,7 @@ __forceinline Crew990_00607920* CopyCrew990_00607920(Crew990_00607920* f, Crew99
   return r;
 }
 struct NCC990_00607920 {
-  char pad_0xad0[0x14]; bool m14; bool m15; char pad_0xad16[2]; Rel990_00607920* m18;
+  char unknown_0x00[0x14]; bool m14; bool m15; char unknown_0x16[2]; Rel990_00607920* m18;
   char pad_0x1c[0x2c - 0x1c]; LN2_00607920* list2c;
   std::vector<E12_00607920> v12;
   std::vector<E8_00607920> v8;

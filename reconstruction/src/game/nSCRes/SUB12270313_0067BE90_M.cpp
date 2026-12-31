@@ -108,4 +108,3 @@ cRZColorF ArgumentToColor(const cRZString &argument)
 	return cRZColorF(channels[0], channels[1], channels[2], channels[3]);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

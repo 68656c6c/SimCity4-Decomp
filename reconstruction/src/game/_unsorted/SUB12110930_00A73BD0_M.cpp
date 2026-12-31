@@ -5,4 +5,3 @@ struct G_00A73BD0 { int v; G_00A73BD0(unsigned); };
 #pragma code_seg(".text$00A73BD0")
 __declspec(selectany) G_00A73BD0 g_00A73BD0(*T_00A73BD0().Get() ^ 0x6c09c07b);
 #pragma code_seg()
-// submitted: s1-a; model opus

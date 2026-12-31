@@ -15,7 +15,7 @@ int lib_A2BB20(int a, int b, int c, int d)
 	return r;
 }
 #pragma code_seg()
-struct Img { char pad_0xad[0x10]; int w; int h; int bpp; int pad1c; int first; int last; unsigned char pal[256][4]; };
+struct Img { char unknown_0x00[0x10]; int w; int h; int bpp; int pad1c; int first; int last; unsigned char pal[256][4]; };
 #pragma code_seg(".text$00A2DD10")
 int lib_A2DD10(unsigned char *pix, Img *im)
 {
@@ -38,4 +38,3 @@ int lib_A2DD10(unsigned char *pix, Img *im)
 	return gray;
 }
 #pragma code_seg()
-// submitted: m3-a; model opus

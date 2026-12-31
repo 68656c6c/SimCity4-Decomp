@@ -60,4 +60,3 @@ void *cJitCache_008EBE30::Insert(u64_008EBE30 key, u32_008EBE30 tag)
     return slot.p;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

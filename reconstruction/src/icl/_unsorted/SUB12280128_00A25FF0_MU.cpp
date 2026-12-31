@@ -241,4 +241,3 @@ int lib_A26540_00A26540_00A25FF0(unsigned char *shape, int platform)
 	return bytes;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

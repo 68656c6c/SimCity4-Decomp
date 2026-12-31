@@ -1,7 +1,6 @@
-//@@block 00769890
 #include <algorithm>
-void __cdecl Del769_0090cf63_00769890(void *);
-struct VL769_00769890 { unsigned long *b, *e, *c; VL769_00769890(const VL769_00769890 &); ~VL769_00769890() { if (b) Del769_0090cf63_00769890(b); } };
+void RZSTLFree(void *block);
+struct VL769_00769890 { unsigned long *b, *e, *c; VL769_00769890(const VL769_00769890 &); ~VL769_00769890() { if (b) RZSTLFree(b); } };
 void *__cdecl memmove769_009eeb70_00769890(void *, const void *, unsigned);
 struct G769_00769890 { virtual void a0_00769890(); virtual void a1_00769890(); virtual void a2(); virtual void a3_00769890(); virtual void a4_00769890(); virtual void a5_00769890();
   virtual void a6_00769890(); virtual void a7_00769890(); virtual void a8(); virtual const VL769_00769890 &Get(); virtual void Set(const VL769_00769890 &); };

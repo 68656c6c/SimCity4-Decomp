@@ -46,21 +46,32 @@ template <class T, class U> inline bool operator!=(const cGZAllocator_006D4860<T
 
 struct cISC4Occupant_006D4860;
 struct cISC4EdgeEffect_006D4860 {
-    V1 V1 virtual uint32_t Release();                                                                     // +0x8
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual uint32_t Release();                                                                     // +0x8
     virtual cISC4Occupant *GetNode();                                                                   // +0xc
-    V4 V1 V1 virtual void SetDirection(long dir);                                                         // +0x28
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void SetDirection(long dir);                                                         // +0x28
 };
 struct cISC4CityGrid_006D4860 {
     V64 V16 V4 V4 V4 V1 virtual long GetCellCountX();                                                     // +0x174
     V1 V1 V1 virtual void CellCenter(long x, long z, float *outX, float *outZ);                          // +0x184
 };
-struct cISC4ConnectionOwner_006D4860 { V16 V4 V1 V1 virtual void AddConnection(struct cSC4NeighborConnection_006D4860 *c, bool add); };  // +0x58
+struct cISC4ConnectionOwner_006D4860 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void AddConnection(struct cSC4NeighborConnection_006D4860 *c, bool add); };  // +0x58
 
 // TODO(layout): MI class (four vtables); only the members written here are named
 struct cSC4NeighborConnection_006D4860 {
-    V1 virtual uint32_t AddRef();                                                                         // +0x4
+    virtual void vfn_0x00(); virtual uint32_t AddRef();                                                                         // +0x4
     virtual uint32_t Release();                                                                           // +0x8
-    V4 V1 V1 virtual cISC4ConnectionOwner_006D4860 *GetCityOnOtherSideOfConnection();                                                    // +0x24
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual cISC4ConnectionOwner_006D4860 *GetCityOnOtherSideOfConnection();                                                    // +0x24
     char pad_0x4[0x20];
     long type;          // 0x24
     long x;             // 0x28
@@ -110,7 +121,10 @@ void __cdecl FUN_006ce820_006D4860(long x, long z, long *cityX, long *cityZ, lon
 typedef std::list<cRZAutoRefCount<cSC4NeighborConnection_006D4860>, cGZAllocator_006D4860<cRZAutoRefCount<cSC4NeighborConnection_006D4860> > > ConnectionList_006D4860;
 
 struct cSC4NeighborsSimulator_006D4860 {
-    V4 V4 V1 V1 virtual bool HasConnection(long type, long x, long z);                                     // +0x28
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual bool HasConnection(long type, long x, long z);                                     // +0x28
     char pad_0x4[0x10];
     cISC4CityGrid_006D4860 *grid;            // 0x14
     char pad_0x18[4];
@@ -214,4 +228,3 @@ void cSC4NeighborsSimulator_006D4860::CreateConnection(long type, long x, long z
     msg->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

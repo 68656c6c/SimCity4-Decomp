@@ -1,4 +1,3 @@
-//@@block 00813D70
 #include <string>
 #include <list>
 struct cRZStr_00813D70 : public std::string {

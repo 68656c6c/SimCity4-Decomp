@@ -1,17 +1,25 @@
 #include <vector>
 #include <list>
 #include <hash_map>
-//@@block 006F2C60
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Obj_006F2C60 { V1 V1 virtual void Release(); };
+struct Obj_006F2C60 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 typedef std::list<Obj_006F2C60*> OList_006F2C60;
 typedef std::hash_map<unsigned long, OList_006F2C60> OMap_006F2C60;
-struct ISys_006F2C60 { V1 V1 V1 V1 V1 V1 virtual void Unreg(void*, unsigned); };
-struct IMsg_006F2C60 { V16 V4 virtual void Unreg(void*); };
+struct ISys_006F2C60 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Unreg(void*, unsigned); };
+struct IMsg_006F2C60 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void Unreg(void*); };
 struct GApp_006F2C60 { V16 V16 V16 V1 V1 virtual IMsg_006F2C60* Msg(); };
 extern GApp_006F2C60* DAT_00b43cec_006F2C60;
 extern ISys_006F2C60* DAT_00b43ccc_006F2C60;
@@ -116,13 +124,3 @@ char PD_006F2C60::Shutdown()
     return 1;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-// submitted: wave10-a; model claude-opus-5-5
-// improves: 006F2C60
-// submitted: ploppable-llama; model claude-opus-5-5

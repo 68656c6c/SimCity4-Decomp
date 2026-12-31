@@ -48,4 +48,3 @@ void cSTEVolcanoLava_0075F3D0::CreateBurnAroundRegion(int x, int z)
     burnCells.SetArea(burn_0075F3D0.left, burn_0075F3D0.top, burn_0075F3D0.right, burn_0075F3D0.bottom);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

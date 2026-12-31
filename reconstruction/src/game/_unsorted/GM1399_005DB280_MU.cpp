@@ -1,4 +1,3 @@
-//@@block 005DB280
 struct VU5DB280_005DB280 { unsigned short *b, *e, *c; unsigned char Resize(unsigned n, unsigned *z); };
 struct St5DB280_005DB280;
 struct Q5DB280_005DB280 { int x0, y0, x1, y1; inline void Read(St5DB280_005DB280 *s); };

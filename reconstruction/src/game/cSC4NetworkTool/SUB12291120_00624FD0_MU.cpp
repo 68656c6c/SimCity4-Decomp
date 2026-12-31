@@ -120,4 +120,3 @@ void cSC4NetworkTool_00624FD0::PlaceNetworkOccupantById(int cellX, int cellZ, ui
 	placing = wasPlacing;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

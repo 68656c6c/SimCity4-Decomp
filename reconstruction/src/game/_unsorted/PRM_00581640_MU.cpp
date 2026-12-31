@@ -1,4 +1,3 @@
-//@@block 00581640
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -31,8 +30,7 @@ void C19_00581640::F(unsigned n)
         s.k = 3;
         s.h = c->f30;
         {
-            Map19_00581640* c_206 = DAT_00b43cec_00581640;
-            m = c_206;
+            m = DAT_00b43cec_00581640;
             {
                 c_101 = m;
                 if (c_101->Valid(x0, y0) && c_101->Valid(x1, y1))
@@ -45,17 +43,9 @@ void C19_00581640::F(unsigned n)
                         s.y0 = y0;
                         s.last = (i == n - 1);
                         {
-                            {
-                                S19 c_186 = s;
-                                S19 c_102 = c_186;
-                            }
-                            int a_232 = (c->fc);
+                            S19 c_102 = s;
                             S19 c_249 = s;
-                            {
-                                S19* a_233 = &s;
-                                Obj19_00581640* c_248 = o;
-                                c_248->Do(a_232, a_233);
-                            }
+                            o->Do((c->fc), &s);
                         }
                     }
                     x0 = x1;

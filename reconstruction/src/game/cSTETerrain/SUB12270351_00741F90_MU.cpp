@@ -29,4 +29,3 @@ void cCellGrid_00741F90::SetLocked(cCellRect *area, bool locked)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -87,4 +87,3 @@ void Macro::Expand(cRZString &text, const std::vector<cRZString> &arguments)
 	text = result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

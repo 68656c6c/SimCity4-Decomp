@@ -52,4 +52,3 @@ char __cdecl FUN_004cb740_004CB740(unsigned a, unsigned b, char flag, Src_004CB7
     return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora

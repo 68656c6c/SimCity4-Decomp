@@ -552,4 +552,3 @@ void cSC4WatercraftManager_005736A0::DoAnimationTick(uint32_t tick, float elapse
 	cSC4AutomataManager_005736A0::DoAnimationTick(tick, elapsed);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

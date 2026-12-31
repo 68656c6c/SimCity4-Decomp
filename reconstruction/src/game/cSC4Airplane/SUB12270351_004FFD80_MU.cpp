@@ -108,4 +108,3 @@ float cSC4Airplane_004FFD80::GetSteadyTurnRate()
 	return turnRate;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

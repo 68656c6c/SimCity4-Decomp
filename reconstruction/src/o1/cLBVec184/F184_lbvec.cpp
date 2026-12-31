@@ -12,40 +12,6 @@
 
 #pragma warning(disable: 4716)
 
-class cIObjCmp70
-{
-public:
-	virtual void S0() = 0; virtual void S1() = 0; virtual void S2() = 0; virtual void S3() = 0;
-	virtual void S4() = 0; virtual void S5() = 0; virtual void S6() = 0; virtual void S7() = 0;
-	virtual void S8() = 0; virtual void S9() = 0; virtual void S10() = 0; virtual void S11() = 0;
-	virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0; virtual void S15() = 0;
-	virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0; virtual void S19() = 0;
-	virtual void S20() = 0; virtual void S21() = 0;
-	virtual int32_t Compare(const cLBItem &a, const cLBItem &b, bool cs) = 0;   // slot 22
-};
-class cISvc70
-{
-public:
-	virtual void S0() = 0; virtual void S1() = 0; virtual void S2() = 0; virtual void S3() = 0;
-	virtual void S4() = 0; virtual void S5() = 0; virtual void S6() = 0; virtual void S7() = 0;
-	virtual void S8() = 0; virtual void S9() = 0; virtual void S10() = 0; virtual void S11() = 0;
-	virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0; virtual void S15() = 0;
-	virtual void S16() = 0; virtual void S17() = 0; virtual void S18() = 0; virtual void S19() = 0;
-	virtual void S20() = 0; virtual void S21() = 0; virtual void S22() = 0; virtual void S23() = 0;
-	virtual void S24() = 0; virtual void S25() = 0; virtual void S26() = 0; virtual void S27() = 0;
-	virtual void S28() = 0; virtual void S29() = 0; virtual void S30() = 0; virtual void S31() = 0;
-	virtual void S32() = 0; virtual void S33() = 0; virtual void S34() = 0; virtual void S35() = 0;
-	virtual void S36() = 0; virtual void S37() = 0;
-	virtual cIObjCmp70 *GetObj(int32_t n) = 0;   // slot 38
-};
-cISvc70 *RZGetService913D7A70();   // 0x00913D7A
-
-struct cLBCmp70
-{
-	cIObjCmp70 *p;
-	bool operator()(const cLBItem &a, const cLBItem &b) const { return p->Compare(a, b, true) < 0; }
-};
-
 // ---- f184: the vector<cLBItem>(n) constructor at 0x009CAAB7 written out through a
 // derived struct (the default-constructed fill element is a plain layout copy
 // of cLBItem: its constructor is the string constructor 0x00578390 and the

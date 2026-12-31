@@ -1,5 +1,4 @@
-//@@block 0050F0A0
-void* __cdecl FUN_0090cf54_0050F0A0(unsigned n);
+void *RZSTLAlloc(unsigned size);
 void __cdecl FUN_0090f574_0050F0A0(void* s, const char* fmt, ...);
 void __cdecl FUN_009ef059_0050F0A0(void (__cdecl* f)(void));
 void __cdecl FUN_00a7b400_0050F0A0(void);
@@ -9,7 +8,7 @@ struct cRZStr50_0050F0A0 {
     void Init()
     {
         b = 0; e = 0; c = 0;
-        char* p = (char*)FUN_0090cf54_0050F0A0(8);
+        char* p = (char*)RZSTLAlloc(8);
         b = p; e = p; c = p + 8;
         *p = 0;
         vt = &PTR_FUN_00a80810_0050F0A0;

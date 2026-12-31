@@ -9,7 +9,7 @@ struct G156P_0052E670 {
     virtual G156Q_0052E670 *Get();
 };
 struct G156T_0052E670 {
-    char pad_0xad0[0x9f4];
+    char unknown_0x00[0x9f4];
     int f9f4;
     char pad_0x9f8[0xa48 - 0x9f8];
     int fa48;

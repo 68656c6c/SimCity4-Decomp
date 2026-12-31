@@ -68,4 +68,3 @@ bool cRunB_0090962B::Layout(cHTMLDrawContext *ctx)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

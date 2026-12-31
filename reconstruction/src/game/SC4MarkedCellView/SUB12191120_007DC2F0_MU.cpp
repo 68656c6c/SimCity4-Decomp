@@ -27,4 +27,3 @@ void Outline_007DC2F0::SetOutlineColor(Color_007DC2F0 *c)
     color = pixel.word;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model GPT-6

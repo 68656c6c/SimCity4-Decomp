@@ -1,7 +1,7 @@
 struct G181_00762360_R_00762360 { float a, b, c, d; bool Inter(const G181_00762360_R_00762360* x, const G181_00762360_R_00762360* y); };
-struct G181_00762360_N_00762360 { G181_00762360_N_00762360* next; char pad_0xad[0x1c]; G181_00762360_R_00762360 r; };
+struct G181_00762360_N_00762360 { G181_00762360_N_00762360* next; char unknown_0x04[0x1c]; G181_00762360_R_00762360 r; };
 struct G181_00762360 {
-  char pad_0xad[0x4c];
+  char unknown_0x00[0x4c];
   G181_00762360_N_00762360* list;
   bool M(const G181_00762360_R_00762360* q);
 };

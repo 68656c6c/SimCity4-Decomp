@@ -1,4 +1,3 @@
-//@@block 0079FEF0
 #include <algorithm>
 #include <list>
 #include <numeric>
@@ -170,4 +169,3 @@ void QuantizeGrid_0079FEF0(cUint8Grid_0079FEF0 *target, cUint8Grid_0079FEF0 *sou
 	GZDelete_0079FEF0(iterator);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

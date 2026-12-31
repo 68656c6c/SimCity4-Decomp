@@ -1,6 +1,6 @@
 #include <vector>
 struct G191_00556380_00556380_00556380 {
-	char pad_0xad[0x2b8];
+	char unknown_0x00[0x2b8];
 	std::vector<unsigned long> v;
 	void AddTrailer(unsigned long t);
 };

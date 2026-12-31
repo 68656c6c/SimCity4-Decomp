@@ -1,4 +1,3 @@
-//@@block 00440F30
 typedef unsigned int uint;
 extern char PTR_PTR_00a8623c, PTR_FUN_00a86344, PTR_FUN_00a862d8, PTR_FUN_00a86258, PTR_FUN_00a80810_00440F30;
 #define A(x) ((uint)&x)

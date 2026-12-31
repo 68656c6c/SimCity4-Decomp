@@ -1,17 +1,11 @@
-//@@block 005A2960
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct Tag_5a2 { Tag_5a2() {} };
 inline void* operator new(unsigned int, void* p) { return p; }
-void FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 struct Rec_5a2 {
-    char* b; char* e; char* c; int m0c; unsigned int flags; char pad_0xad[0x50]; short m64; short pad66; int m68;
+    char* b; char* e; char* c; int m0c; unsigned int flags; char unknown_0x14[0x50]; short m64; short pad66; int m68;
     Rec_5a2();
     Rec_5a2(const Rec_5a2&);
-    __forceinline ~Rec_5a2() { if (b) FUN_0090cf63(b); }
+    __forceinline ~Rec_5a2() { if (b) RZSTLFree(b); }
 };
 struct Vec_5a2 {
     Rec_5a2* b; Rec_5a2* e; Rec_5a2* c;
@@ -22,9 +16,15 @@ struct Vec_5a2 {
     }
 };
 struct P2_5a2 { virtual int Get(); };
-struct M90_5a2 { V16 V1 virtual int Make(int, P2_5a2*); };
+struct M90_5a2 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
+    virtual int Make(int, P2_5a2*); };
 struct Parser_5a2 {
-    char pad_0xad[0x90]; M90_5a2* m90; char pad_0x94[0x44c - 0x94]; Vec_5a2 descs; char pad_0x458[0x4a0 - 0x458]; short m4a0;
+    char unknown_0x00[0x90]; M90_5a2* m90; char pad_0x94[0x44c - 0x94]; Vec_5a2 descs; char pad_0x458[0x4a0 - 0x458]; short m4a0;
     void Parse(int, Rec_5a2*);
     void Add(int a, P2_5a2* p, bool f);
 };
@@ -51,8 +51,7 @@ void Parser_5a2::Add(int a, P2_5a2* p, bool f)
         {
             r.flags &= ~1u;
         }
-        Rec_5a2* a_38 = &r;
-        Parse(a, a_38);
+        Parse(a, &r);
         Vec_5a2 c_188 = descs;
         descs.push_back(r);
     }

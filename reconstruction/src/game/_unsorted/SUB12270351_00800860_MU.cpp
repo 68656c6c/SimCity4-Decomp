@@ -154,4 +154,3 @@ bool cS3DFSHTextureFactory_00800860::SerialRead(cIGZPersistResource &resource, c
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

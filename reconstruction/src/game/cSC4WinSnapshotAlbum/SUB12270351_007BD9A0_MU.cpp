@@ -678,4 +678,3 @@ bool __stdcall AddSnapshot_007BD9A0(cSC4WinSnapshotAlbum_007BD9A0 *album, const 
 	return album->AddGraphic(source, title, description, cityName, cityID, deleteSource);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

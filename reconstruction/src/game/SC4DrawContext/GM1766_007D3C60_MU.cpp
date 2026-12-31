@@ -1,4 +1,3 @@
-//@@block 007D3C60
 extern float g_b4e324_007D3C60;
 template <class T> struct W_prmw_007D3C60 { T v; W_prmw_007D3C60() {} W_prmw_007D3C60(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_007D3C60 &operator=(T x) { v = x; return *this; } };
 struct V4_7D3C60_007D3C60 { W_prmw_007D3C60<float> x; float y, z, w; V4_7D3C60_007D3C60() { x = g_b4e324_007D3C60; y = g_b4e324_007D3C60; z = g_b4e324_007D3C60; w = g_b4e324_007D3C60; } };

@@ -1,15 +1,13 @@
-//@@block 00554D20
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Str55_00554D20 { V4 V1 virtual void ReadU8(void*); V1 virtual void ReadU16(short*); V1 virtual void ReadU32(void*); };
-struct R55_00554D20 { V1 V1 virtual void Release(); };
+struct Str55_00554D20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void ReadU8(void*); virtual void vfn_0x18(); virtual void ReadU16(short*); virtual void vfn_0x20(); virtual void ReadU32(void*); };
+struct R55_00554D20 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct E55_00554D20 { char a, b, c; };
-struct Dq55_00554D20 { char pad_0xad[0x10]; E55_00554D20* cur; int pad14; E55_00554D20* last; void FUN_006db440(); void FUN_004335f0(E55_00554D20*); };
+struct Dq55_00554D20 { char unknown_0x00[0x10]; E55_00554D20* cur; int pad14; E55_00554D20* last; void FUN_006db440(); void FUN_004335f0(E55_00554D20*); };
 char FUN_005d9730_00554D20(Str55_00554D20*, unsigned, R55_00554D20**, int);
 struct Self55_00554D20 {
-  char pad_0xad[0xa8]; R55_00554D20* fa8; char pad_0xad2[0x130]; int f1dc; char f1e0; char pad_0xad3[3]; R55_00554D20* f1e4; int pad4; int f1ec; int pad5; int f1f4; char pad_0xad6[0x2c]; Dq55_00554D20 dq;
+  char unknown_0x00[0xa8]; R55_00554D20* fa8; char unknown_0xac[0x130]; int f1dc; char f1e0; char unknown_0x1e1[3]; R55_00554D20* f1e4; int pad4; int f1ec; int pad5; int f1f4; char unknown_0x1f8[0x2c]; Dq55_00554D20 dq;
   char FUN_0050dfd0_00554D20(Str55_00554D20*);
   char Read(Str55_00554D20*);
 };

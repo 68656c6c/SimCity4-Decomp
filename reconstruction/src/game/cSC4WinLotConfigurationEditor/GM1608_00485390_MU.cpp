@@ -1,4 +1,3 @@
-//@@block 00485390
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,18 +8,17 @@ typedef unsigned long uint;
 extern void* vt_a80810_00485390[];
 extern void* vt_a8d260_00485390[];
 extern void* vt_a8d000_00485390[];
-extern "C" void* __cdecl FUN_0090cf54_00485390(uint);
-extern "C" void __cdecl FUN_0090cf63_00485390(void*);
-extern "C" void* __cdecl FUN_005e55e0_00485390(uint);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 template <class T> struct W_prmw_00485390 { T v; W_prmw_00485390() {} W_prmw_00485390(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00485390 &operator=(T x) { v = x; return *this; } };
 struct Str_00485390 {
   void* vt; char* b; char* e; char* c; int x;
-  __forceinline void init() { b = 0; e = 0; c = 0; char* p = (char*)FUN_0090cf54_00485390(8); b = p; e = p; c = p + 8; *p = 0; vt = vt_a80810_00485390; x = 0; }
-  __forceinline void fini() { char* p = b; vt = vt_a80810_00485390; if (p) FUN_0090cf63_00485390(p); }
+  __forceinline void init() { b = 0; e = 0; c = 0; char* p = (char*)RZSTLAlloc(8); b = p; e = p; c = p + 8; *p = 0; vt = vt_a80810_00485390; x = 0; }
+  __forceinline void fini() { char* p = b; vt = vt_a80810_00485390; if (p) RZSTLFree(p); }
   Str_00485390* FUN_0040ae00(char*);
   Str_00485390* FUN_00408480(const char*);
 };
-struct Rc_00485390 { V1 V1 virtual void Release(); };
+struct Rc_00485390 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct Ident_00485390 {
   int a0, a4, a8, ac; Str_00485390 s; Rc_00485390* p24; Rc_00485390* p28;
   __forceinline void init() { a0 = 0; a4 = 0; a8 = 0; ac = 0; s.init(); p24 = 0; p28 = 0; }
@@ -33,18 +31,29 @@ struct WinC_00485390 {
   V4 V4 V1 V1 V1 virtual void s68(int,int);
 };
 struct Dlg_00485390 {
-  V1 virtual void s1(); virtual void s2(); virtual WinC_00485390* s3(); V1 virtual void s5(int);
-  V4 V4 V1 V1 V1 virtual void s17(Str_00485390*); virtual char s18(Sel_00485390*);
+  virtual void vfn_0x00(); virtual void s1(); virtual void s2(); virtual WinC_00485390* s3(); virtual void vfn_0x10(); virtual void s5(int);
+  virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+  virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+  virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+  virtual void s17(Str_00485390*); virtual char s18(Sel_00485390*);
   int FUN_009a57c4();
 };
-struct Mgr_00485390 { V4 V1 V1 virtual void s6(WinC_00485390*); V1 V1 V1 virtual void s10(WinC_00485390*,int); };
+struct Mgr_00485390 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void s6(WinC_00485390*);
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void s10(WinC_00485390*,int); };
 struct Host {
   V16 V4 V1 V1 V1 virtual void s23(WinC_00485390*);
   V4 V4 V4 V1 virtual void s37(void*);
   V1 V1 V1 virtual int s41(WinC_00485390*);
 };
-struct Cfg_00485390 { V1 V1 V1 virtual int s3(); W_prmw_00485390<int> _4_; W_prmw_00485390<long> f8; };
-struct RegA_00485390 { V4 V1 V1 virtual void s6(Cfg_00485390*,int); V1 virtual int s8(int); };
+struct Cfg_00485390 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int s3(); W_prmw_00485390<int> _4_; W_prmw_00485390<long> f8; };
+struct RegA_00485390 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void s6(Cfg_00485390*,int); virtual void vfn_0x1c(); virtual int s8(int); };
 struct Chooser_00485390 { void FUN_0047ebb0(); };
 extern Mgr_00485390* g_b43ce0_00485390;
 extern RegA_00485390* g_b43d18_00485390;
@@ -87,7 +96,7 @@ char Ed_00485390::FUN_00485390(char a1, int a2, int a3)
                                             char r;
                                             Dlg_00485390* dlg;
                                             {
-                                                mem = (Dlg_00485390*)FUN_005e55e0_00485390(0x364);
+                                                mem = (Dlg_00485390*)operator new(0x364);
                                                 {
                                                     c_670 = mem;
                                                     if (c_670 != 0)
@@ -115,9 +124,8 @@ char Ed_00485390::FUN_00485390(char a1, int a2, int a3)
                                                     dlg->s1();
                                                 }
                                                 {
-                                                    WinC_00485390* c_495 = w;
-                                                    c_495->s56(200, 200);
-                                                    c_495->s68(0x100, 1);
+                                                    w->s56(200, 200);
+                                                    w->s68(0x100, 1);
                                                     dlg->s5(2);
                                                     {
                                                         Str_00485390 path;
@@ -131,14 +139,13 @@ char Ed_00485390::FUN_00485390(char a1, int a2, int a3)
                                                             s157_00485390(&path);
                                                         }
                                                         {
-                                                            Dlg_00485390* c_1099 = dlg;
-                                                            c_1099->s17(&path);
-                                                            g_b43ce0_00485390->s10(c_495, 1);
-                                                            if (h->s41(c_495))
+                                                            dlg->s17(&path);
+                                                            g_b43ce0_00485390->s10(w, 1);
+                                                            if (h->s41(w))
                                                             {
                                                                 Sel_00485390 sel;
                                                                 {
-                                                                    if (c_1099->s18(&sel))
+                                                                    if (dlg->s18(&sel))
                                                                     {
                                                                         if (2 == sel.kind)
                                                                         {
@@ -185,19 +192,14 @@ char Ed_00485390::FUN_00485390(char a1, int a2, int a3)
                                                                     }
                                                                 }
                                                             }
-                                                            {
-                                                                g_b43ce0_00485390->s6(c_495);
-                                                            }
+                                                            g_b43ce0_00485390->s6(w);
                                                             {
                                                                 c_447 = h;
-                                                                c_447->s23(c_495);
+                                                                c_447->s23(w);
                                                             }
-                                                            c_1099->s2();
+                                                            dlg->s2();
                                                         }
-                                                        {
-                                                            Host* c_598 = h;
-                                                            c_598->s37(this);
-                                                        }
+                                                        h->s37(this);
                                                         if (ok)
                                                         {
                                                             Ident_00485390 bak;
@@ -217,8 +219,7 @@ char Ed_00485390::FUN_00485390(char a1, int a2, int a3)
                                                                     reg = g_b43d18_00485390;
                                                                     if (!reg->s8(cfg->s3()))
                                                                     {
-                                                                        RegA_00485390* c_1537 = reg;
-                                                                        c_1537->s6(cfg, 1);
+                                                                        reg->s6(cfg, 1);
                                                                     }
                                                                 }
                                                                 if (ch != 0)
@@ -234,8 +235,7 @@ char Ed_00485390::FUN_00485390(char a1, int a2, int a3)
                                                                         bak.p24->Release();
                                                                     }
                                                                     {
-                                                                        Rc_00485390* c_1438 = bak.p28;
-                                                                        c_221 = c_1438;
+                                                                        c_221 = bak.p28;
                                                                         if (!c_221)
                                                                         {
                                                                             goto done;
@@ -266,7 +266,7 @@ char Ed_00485390::FUN_00485390(char a1, int a2, int a3)
                                                             {
                                                                 if (bak.s.b != 0)
                                                                 {
-                                                                    FUN_0090cf63_00485390(bak.s.b);
+                                                                    RZSTLFree(bak.s.b);
                                                                 }
                                                             }
                                                         }

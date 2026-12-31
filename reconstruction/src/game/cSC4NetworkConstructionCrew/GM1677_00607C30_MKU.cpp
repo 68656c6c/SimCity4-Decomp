@@ -1,5 +1,4 @@
 #include "cRZTimer.h"
-//@@block 00607C30
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -8,7 +7,10 @@
 
 struct cISCPropertyHolder_00607C30;
 bool __cdecl GetPropertyValue_00607C30(cISCPropertyHolder_00607C30*, unsigned long, int&);
-struct IObj18_00607C30 { V4 V1 V1 virtual cISCPropertyHolder_00607C30* GetPropertyHolder(); };
+struct IObj18_00607C30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual cISCPropertyHolder_00607C30* GetPropertyHolder(); };
 struct INetOcc_00607C30 { V16 V16 V16 virtual IObj18_00607C30* fc0(); };
 __forceinline int GP607_00607C30(IObj18_00607C30* o, unsigned long id, int def) { cISCPropertyHolder_00607C30* ph = o->GetPropertyHolder(); if (ph) GetPropertyValue_00607C30(ph, id, def); return def; }
 struct Crew_00607C30 {
@@ -18,7 +20,9 @@ struct Crew_00607C30 {
     char a5c[8]; int f64; char pad_0x68[0xc]; bool f74; char pad_0x75[0xb];
 };
 struct cSC4NetworkConstructionCrew_00607C30 {
-    V4 V1 virtual void Finish();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Finish();
     char pad_u1[0x44];
     Crew_00607C30* begin;
     Crew_00607C30* end;

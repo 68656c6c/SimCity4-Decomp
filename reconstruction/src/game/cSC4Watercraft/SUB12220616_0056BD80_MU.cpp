@@ -27,10 +27,19 @@ struct cS3DVector3_0056BD80
 	__forceinline cS3DVector3_0056BD80 operator*(float s) const { return cS3DVector3_0056BD80(x * s, y * s, z * s); }
 };
 template <class T> __forceinline T Clamp_0056BD80(T value, T low, T high) { return value < low ? low : (value > high ? high : value); }
-struct cDockOccupant_0056BD80 { V4 V4 virtual void GetPosition(cS3DVector3_0056BD80 *position); };              // +0x20
-struct cWaterRouter_0056BD80 { V4 V1 virtual int GetRegion(cS3DVector3_0056BD80 *position); };                  // +0x14
+struct cDockOccupant_0056BD80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPosition(cS3DVector3_0056BD80 *position); };              // +0x20
+struct cWaterRouter_0056BD80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int GetRegion(cS3DVector3_0056BD80 *position); };                  // +0x14
 struct cCityServices_0056BD80 { V16 V16 V1 virtual cWaterRouter_0056BD80 *GetWaterRouter(); };                  // +0x84
-struct cISC4WaterMap_0056BD80 { V4 V1 V1 V1 virtual bool CanMoveTo(cS3DVector3_0056BD80 position, int mode, int region); };   // +0x1c
+struct cISC4WaterMap_0056BD80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual bool CanMoveTo(cS3DVector3_0056BD80 position, int mode, int region); };   // +0x1c
 extern cCityServices_0056BD80 *g_b43cec_0056BD80;
 extern cISC4WaterMap_0056BD80 *g_b43cf0_0056BD80;
 extern cISTETerrain *g_b43cf4_0056BD80;
@@ -116,4 +125,3 @@ bool cSC4Watercraft_0056BD80::Undock(float dt)
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model permuter

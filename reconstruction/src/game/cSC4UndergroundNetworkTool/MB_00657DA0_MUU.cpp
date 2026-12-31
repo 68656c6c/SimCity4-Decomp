@@ -1,11 +1,4 @@
-//@@block 00657DA0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct UN7Ref_00657DA0_00657DA0 { V1 V1 virtual void Release(); };
+struct UN7Ref_00657DA0_00657DA0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct UN7P_00657DA0_00657DA0 { float lo, hi; };
 struct UN7Q_00657DA0_00657DA0 { float a, b; };
 struct UN7Cell_00657DA0_00657DA0 { int x; int z; unsigned int flags; UN7Ref_00657DA0_00657DA0* ref; unsigned char m10; char pad_0x11[3]; int m14;
@@ -14,7 +7,11 @@ struct UN7Cell_00657DA0_00657DA0 { int x; int z; unsigned int flags; UN7Ref_0065
     void FUN_00647850();
     UN7Cell_00657DA0_00657DA0* FUN_00632d50(const UN7Cell_00657DA0_00657DA0&); };
 struct UN7Cache_00657DA0_00657DA0 { int d; UN7Cell_00657DA0_00657DA0* FUN_00647e10(unsigned int); };
-struct UN7Terr_00657DA0_00657DA0 { V4 V4 V4 virtual float H(int); };
+struct UN7Terr_00657DA0_00657DA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual float H(int); };
 struct UN7Rng_00657DA0_00657DA0 { unsigned int lo, hi; int type; };
 struct UN7Pt_00657DA0_00657DA0 { int x, z; };
 extern unsigned int DAT_00aaa8fc_00657DA0_00657DA0[];
@@ -82,8 +79,7 @@ void UN7Tool_00657DA0_00657DA0::CreateCellInfosForCurrentPlacementTiles(int)
                 ci.idx[3] = i0 + 1;
                 for (int k = 0; k < 4; ++k)
                 {
-                    UN7Terr_00657DA0_00657DA0* c_9 = terr;
-                    float h = c_9->H(ci.idx[k]) - f36c;
+                    float h = terr->H(ci.idx[k]) - f36c;
                     ci.a[k] = h;
                     ci.p[k].lo = h - f2c4;
                     ci.p[k].hi = h;

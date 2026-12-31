@@ -1,4 +1,3 @@
-//@@block 00863BC0
 #pragma code_seg(".text$00863BC0")
 void __cdecl FUN_00863bc0(unsigned *r, int n, int base, int stride,
   int a5, int a6, int a7, int a8, int a9, int a10, unsigned a11, unsigned a12, int a13, int a14,

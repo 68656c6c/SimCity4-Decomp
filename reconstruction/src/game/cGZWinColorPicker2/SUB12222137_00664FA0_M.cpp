@@ -67,4 +67,3 @@ bool cGZWinColorPicker2::GetHueSaturation(int x, int y, float *color, bool clamp
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

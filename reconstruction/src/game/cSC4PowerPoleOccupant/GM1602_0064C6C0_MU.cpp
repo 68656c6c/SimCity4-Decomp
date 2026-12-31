@@ -1,16 +1,14 @@
 #undef _STLP_NO_FORCE_INSTANTIATE  // main 26 Nov: this source matches only with forced instantiation (ix1)
-//@@block 0064C6C0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Bnd_0064C6C0 { void Release(); };
 #include <hash_map>
 typedef std::hash_map<unsigned long, Bnd_0064C6C0*> HMap_0064C6C0;
 extern HMap_0064C6C0 DAT_00b46784_0064C6C0;
 extern unsigned DAT_00b0c0a8_0064C6C0;
 struct RKey_0064C6C0 { unsigned type, group, inst; };
-struct RM_0064C6C0 { V4 V1 V1 virtual char Get(RKey_0064C6C0 *k, Bnd_0064C6C0 **out); };
+struct RM_0064C6C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual char Get(RKey_0064C6C0 *k, Bnd_0064C6C0 **out); };
 extern RM_0064C6C0 *DAT_00b46758_0064C6C0;
 struct View_0064C6C0 { char pad_u1[0x14]; unsigned m14; unsigned m18; };
 struct PPO_0064C6C0 { char pad_u2[0xc0]; unsigned mc0, mc4; char LoadModel_0064C6C0(); void CreateFloor_0064C6C0(); void CreateWalls_0064C6C0(); void ChangeZoomLevel(View_0064C6C0 *v); };

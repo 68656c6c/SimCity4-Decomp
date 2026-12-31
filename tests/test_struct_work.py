@@ -862,6 +862,15 @@ class Slots(unittest.TestCase):
         found, d = self.scan(FACE, '')
         self.assertEqual((found, d['slots'], d['compared']), ([], 6, 6))
 
+    def test_define_inside_a_class(self):
+        """a macro defined in the body declares nothing where it is defined; its calls do"""
+        src = cxx.Source('struct A {\n#define V4(n) virtual void n##0(); virtual void n##1(); \\\n    virtual void n##2(); virtual void n##3();\n'
+                         '    V4(a) V4(b)\n    virtual int Get(int);\n#undef V4\n    virtual void Last() { if (x) { y(); } }\n    int m;\n};\n')
+        got = [v and v.name for v in vslots.virtuals(src, 'A')]
+        self.assertEqual((len(got), got[-2:], got.index('Get')), (10, ['Get', 'Last'], 8))
+        one = cxx.Source('struct A {\n#define V virtual void a(); virtual void b();\n    virtual int Get(int);\n};\n')
+        self.assertEqual([v.name for v in vslots.virtuals(one, 'A')], ['Get'])
+
     def test_nested_enum_is_no_structure(self):
         prog = vslots.Program('no such folder')
         nested = 'struct tagKind { enum Type { A = 0, B = 1 }; };\nclass cThing : public cUnknown   // vtable 0x00A90000\n{\npublic:\n\tvirtual tagKind::Type Get() const = 0;   // slot 3\n\tvirtual void Set(tagKind::Type kind) = 0;   // slot 4\n};\n'

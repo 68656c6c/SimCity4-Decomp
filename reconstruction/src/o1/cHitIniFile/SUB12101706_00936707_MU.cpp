@@ -140,4 +140,3 @@ bool cSndConfig::AddGroupEntry(uint32_t id, cRZString &text)
 #pragma code_seg()
 #pragma code_seg()
 #pragma code_seg()
-// submitted: e7-a; model claude-fable-5-2

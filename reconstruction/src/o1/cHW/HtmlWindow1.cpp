@@ -61,7 +61,7 @@ struct sObj13
 	virtual int v7(int a, int x, int y);
 	char pad_0x4[9 - 4];
 	bool b9;
-	char pad_0xada[2];
+	char unknown_0x0a[2];
 	cRZRect4 rect;   // +0xC
 };
 struct cIfM148

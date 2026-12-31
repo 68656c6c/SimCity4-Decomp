@@ -2,9 +2,8 @@
 #include <list>
 #include <string>
 #include "cRZString.h"
-//@@block 0051ECA0
-extern "C" void *FUN_0090cf54_0051ECA0(unsigned);
-extern "C" void FUN_0090cf63_0051ECA0(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern "C" unsigned long FUN_009f038b_0051ECA0(const char *, char **, int);
 extern "C" char FUN_005fce90_0051ECA0(void *, std::vector<cRZString> *, int);
 //<<
@@ -20,8 +19,8 @@ template <class T> struct GAl_0051ECA0 {
   typedef size_t size_type; typedef ptrdiff_t difference_type;
   template <class U> struct rebind { typedef GAl_0051ECA0<U> other; };
   GAl_0051ECA0() {} GAl_0051ECA0(const GAl_0051ECA0 &) {} template <class U> GAl_0051ECA0(const GAl_0051ECA0<U> &) {}
-  T *allocate(size_t n, const void * = 0) { return (T *)FUN_0090cf54_0051ECA0(n * sizeof(T)); }
-  void deallocate(T *p, size_t) { FUN_0090cf63_0051ECA0(p); }
+  T *allocate(size_t n, const void * = 0) { return (T *)RZSTLAlloc(n * sizeof(T)); }
+  void deallocate(T *p, size_t) { RZSTLFree(p); }
   size_t max_size() const { return size_t(-1) / sizeof(T); }
   void construct(T *p, const T &v) { new (p) T(v); } void destroy(T *p) { p->~T(); }
 };

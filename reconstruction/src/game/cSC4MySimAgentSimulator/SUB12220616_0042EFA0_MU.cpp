@@ -14,19 +14,20 @@ public:
 class cIGZMessage2 : public cIGZUnknown
 {
 public:
-	SLOT_0042EFA0(0x0c)
+	virtual void vfn_0x0c() = 0;
 	virtual uint32_t GetType() = 0;                   // +0x10
-	SLOT_0042EFA0(0x14) SLOT_0042EFA0(0x18) SLOT_0042EFA0(0x1c) SLOT_0042EFA0(0x20)
+	virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0; virtual void vfn_0x20() = 0;
 	virtual uint32_t GetData1() = 0;                  // +0x24
 	virtual uint32_t GetData2() = 0;                  // +0x28
-	SLOT_0042EFA0(0x2c) SLOT_0042EFA0(0x30) SLOT_0042EFA0(0x34)
+	virtual void vfn_0x2c() = 0; virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0;
 	virtual uint32_t GetData3() = 0;                  // +0x38
 	virtual cIGZString *GetString() = 0;              // +0x3c
-	SLOT_0042EFA0(0x40) SLOT_0042EFA0(0x44) SLOT_0042EFA0(0x48)
+	virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0;
 	virtual uint32_t GetData4() = 0;                  // +0x4c
-	SLOT4_0042EFA0(0x5)
+	virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0;
 	virtual uint32_t GetData5() = 0;                  // +0x60
-	SLOT_0042EFA0(0x64) SLOT_0042EFA0(0x68) SLOT_0042EFA0(0x6c) SLOT4_0042EFA0(0x7)
+	virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0; virtual void vfn_0x6c() = 0; virtual void vfn_0x70() = 0;
+	virtual void vfn_0x74() = 0; virtual void vfn_0x78() = 0; virtual void vfn_0x7c() = 0;
 	virtual cIGZUnknown *GetObject() = 0;             // +0x80
 };
 class cIGZMessage2Standard_0042EFA0 : public cIGZUnknown
@@ -51,7 +52,7 @@ typedef cRZAutoRefCount<cRZMessage2Standard_0042EFA0> cMessageHolder_0042EFA0;  
 class cIGZMessageServer2_0042EFA0 : public cIGZUnknown
 {
 public:
-	SLOT_0042EFA0(0x0c)
+	virtual void vfn_0x0c() = 0;
 	virtual void MessagePost(cIGZMessage2Standard_0042EFA0 *message, int) = 0;   // +0x10
 };
 extern cIGZMessageServer2_0042EFA0 *DAT_00b43ccc_0042EFA0;
@@ -169,4 +170,3 @@ bool cSC4MySimAgentSimulator_0042EFA0::DoMessage(cIGZMessage2 *message)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

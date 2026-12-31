@@ -37,4 +37,3 @@ void Prepare8DE2E0_008DE2E0()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

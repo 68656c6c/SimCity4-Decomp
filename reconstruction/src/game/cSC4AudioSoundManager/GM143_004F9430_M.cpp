@@ -9,7 +9,7 @@ struct G143P_004F9430 {
     bool D_004F9250();
 };
 struct G143_004F9430 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     bool DoMessage(G143Msg_004F9430 *m);
 };
 #pragma code_seg(".text$004F9430")

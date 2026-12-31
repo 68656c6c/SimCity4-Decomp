@@ -13,4 +13,3 @@ CharString_009EC620_009EC720 Collate_009EC720::do_transform(const char* first, c
 {
     return CharString_009EC620_009EC720(first, last);
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

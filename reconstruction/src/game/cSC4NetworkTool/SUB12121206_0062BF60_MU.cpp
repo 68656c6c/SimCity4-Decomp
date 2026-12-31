@@ -32,4 +32,3 @@ void __stdcall GetFailureReasonString_0062BF60(unsigned id, cRZString* out)
         RZSTLFree_0062BF60(p);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

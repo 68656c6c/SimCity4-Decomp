@@ -1,15 +1,12 @@
-//@@block 004D7D70
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Msg_4d7_004D7D70 { unsigned id; int handled; int x; int y; };
 struct Box_4d7_004D7D70 { cS3DVector3 mn, mx; };
-struct Mdl_4d7_004D7D70 { V4 V4 V1 V1 virtual void GetBounds(cS3DVector3*, cS3DVector3*); };
-struct Obj_4d7_004D7D70 { V1 V1 V1 virtual Mdl_4d7_004D7D70* GetModel(); };
+struct Mdl_4d7_004D7D70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void GetBounds(cS3DVector3*, cS3DVector3*); };
+struct Obj_4d7_004D7D70 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Mdl_4d7_004D7D70* GetModel(); };
 struct VU_4d7_004D7D70 { void Project(cS3DVector3*); };
 extern VU_4d7_004D7D70* DAT_00b43dd8_004D7D70;
 struct C_4d7_004D7D70 { int pad0; int m4; Obj_4d7_004D7D70* m8; bool Handle(Msg_4d7_004D7D70* m); };
@@ -34,5 +31,3 @@ bool C_4d7_004D7D70::Handle(Msg_4d7_004D7D70* m)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: recorded draft initialises min/max to 1/0 but passes two other uninitialised vectors to GetBounds and reads the result from those; the original passes the initialised pair

@@ -21,4 +21,3 @@ int cSC4ProtectionSimulator_006F5E40::CalculateAndWriteAdjustedGridDataByCell(in
 	return value;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

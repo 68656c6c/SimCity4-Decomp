@@ -1,26 +1,20 @@
-//@@block 0080D0B0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int uint; typedef unsigned unsigned short ushort; typedef unsigned char uchar;
 struct I64_0080D0B0 { int lo, hi; };
 struct RZStr_0080D0B0;
 struct IStream_0080D0B0 {
-  V4 V1
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10();
   virtual bool GetUint8(uchar&);   // 5
-  V1
+  virtual void vfn_0x18();
   virtual bool GetUint16(ushort&); // 7
-  V1
+  virtual void vfn_0x20();
   virtual bool GetUint32(uint&);   // 9
   virtual bool GetSint64(I64_0080D0B0&);    // 10
-  V1
+  virtual void vfn_0x2c();
   virtual bool GetFloat32(float&); // 12
-  V1 V1
+  virtual void vfn_0x34(); virtual void vfn_0x38();
   virtual bool GetString(RZStr_0080D0B0*);  // 15
-  V1 V1
+  virtual void vfn_0x40(); virtual void vfn_0x44();
   virtual bool GetError();         // 18
 };
 struct StdStr_0080D0B0 { char* b; char* e; char* c; void assign(const char*, const char*, void*); __forceinline void Set(const StdStr_0080D0B0& r, void* pc) { if (&r != this) assign(r.b, r.e, pc); } };
@@ -29,9 +23,22 @@ struct Key3_0080D0B0 { int a, b, c; };
 void Free(void*);
 extern char vt_a80810_0080D0B0;
 struct SLStr_0080D0B0 { void* vt; StdStr_0080D0B0 s; int pad; void Ctor(Key3_0080D0B0*, int); __forceinline ~SLStr_0080D0B0() { vt = &vt_a80810_0080D0B0; if (s.b) Free(s.b); } int _pad_prm[3]; };
-struct Tgt_0080D0B0 { V4 V4 V1 V1 V1 virtual void Set(void*); };
-struct Emb18_0080D0B0 { V4 virtual Tgt_0080D0B0* Get(); };
-struct Full_0080D0B0 { V16 V4 V4 V4 V1 V1 V1 virtual void Notify(void*); };
+struct Tgt_0080D0B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Set(void*); };
+struct Emb18_0080D0B0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual Tgt_0080D0B0* Get(); };
+struct Full_0080D0B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual void Notify(void*); };
 struct Holder_0080D0B0 { char x[0x14]; int Read(IStream_0080D0B0*); };
 bool ReadBool_0080D0B0(IStream_0080D0B0*, bool*);
 bool GetPropertyValue_0080D0B0(Holder_0080D0B0*, uint, Key3_0080D0B0*);

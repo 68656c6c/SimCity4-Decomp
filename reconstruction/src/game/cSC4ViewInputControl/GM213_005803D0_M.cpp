@@ -4,7 +4,7 @@ struct G213R_005803D0 { virtual void a0(); virtual void a1(); virtual void Rel()
 struct G213Q_005803D0 { virtual bool QI(unsigned id, G213R_005803D0 **out); };
 struct G213H_005803D0 { G213X_005803D0 *p; void Set(G213X_005803D0 *x); };
 struct G213_005803D0 {
-	char pad_0xad0[0x2c];
+	char unknown_0x00[0x2c];
 	char f2c[12];
 	char f38[0x94 - 0x38];
 	G213B_005803D0 *m94;

@@ -351,4 +351,3 @@ void cColorMeshClipper_006187D0::AddTriangles(const unsigned short *indices, int
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

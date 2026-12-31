@@ -83,4 +83,3 @@ bool cInternetService_005C3CB0::LaunchBrowser(cIGZString &url)
 	return ok;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

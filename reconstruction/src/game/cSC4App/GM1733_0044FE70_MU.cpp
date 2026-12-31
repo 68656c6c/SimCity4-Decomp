@@ -1,13 +1,6 @@
-//@@block 0044FE70
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern char DAT_00a80810_0044FE70[];
-extern "C" void* FUN_0090cf54_0044FE70(unsigned);
-extern "C" void FUN_0090cf63_0044FE70(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 enum ATag_0044FE70 { ATAG };
 struct AStr2_0044FE70 {
     void* vt; char* b; char* e; char* c; int x;
@@ -20,7 +13,7 @@ struct AStr_0044FE70 {
     AStr_0044FE70(const char*);
     __forceinline AStr_0044FE70(ATag_0044FE70) {
         s.b = 0; s.e = 0; s.c = 0;
-        char* p = (char*)FUN_0090cf54_0044FE70(8);
+        char* p = (char*)RZSTLAlloc(8);
         s.b = p; s.e = p; s.c = p + 8;
         *p = 0;
         vt = DAT_00a80810_0044FE70;
@@ -28,34 +21,40 @@ struct AStr_0044FE70 {
     }
     __forceinline ~AStr_0044FE70() {
         vt = DAT_00a80810_0044FE70;
-        if (s.b) FUN_0090cf63_0044FE70(s.b);
+        if (s.b) RZSTLFree(s.b);
     }
     void assign(const AStr2_0044FE70&);
 };
 struct AIni_0044FE70 {
-    char pad_0xad[0x3c];
+    char unknown_0x00[0x3c];
     AIni_0044FE70(const AStr_0044FE70&);
     ~AIni_0044FE70();
     char ReadEntry(const AStr_0044FE70&, const AStr_0044FE70&, AStr_0044FE70&);
 };
 struct AFS_0044FE70 {
-    V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual const char* GetBase();
-    V1 V1
+    virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual const char* GetDefA();
     virtual const char* GetDefB();
 };
 struct ASub_0044FE70 {
-    V16 V4 V4 V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
     virtual void GetIniPath(AStr_0044FE70*);
 };
 extern "C" AFS_0044FE70* FUN_00913d4e_0044FE70();
 extern "C" char FUN_00919e96_0044FE70(const AStr_0044FE70*);
 extern "C" char FUN_0091b6ca_0044FE70(const AStr_0044FE70*);
 struct AApp_0044FE70 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     ASub_0044FE70 sub;
-    char pad_0xad10[0x50];
+    char unknown_0x10[0x50];
     char done; // 60
     void FindAndPossiblyFixIniFiles();
 };
@@ -108,7 +107,7 @@ void AApp_0044FE70::FindAndPossiblyFixIniFiles()
                     s.assign(t);
                     if (t.b)
                     {
-                        FUN_0090cf63_0044FE70(t.b);
+                        RZSTLFree(t.b);
                     }
                     FUN_0091b6ca_0044FE70(&s);
                 }

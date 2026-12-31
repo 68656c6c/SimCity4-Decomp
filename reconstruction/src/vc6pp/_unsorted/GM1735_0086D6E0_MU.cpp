@@ -1,5 +1,5 @@
 // flags: vc6pp
-struct Ch1735_D6E0_0086D6E0 { char pad_0xad[0x53]; char f53; char pad_0x54[0x80 - 0x54]; };
+struct Ch1735_D6E0_0086D6E0 { char unknown_0x00[0x53]; char f53; char pad_0x54[0x80 - 0x54]; };
 extern char DAT_00b50a78_0086D6E0;
 extern Ch1735_D6E0_0086D6E0 *DAT_00b50ae4_0086D6E0;
 int Mss_86c810_1735_0086D6E0(int h); // 0x86C810

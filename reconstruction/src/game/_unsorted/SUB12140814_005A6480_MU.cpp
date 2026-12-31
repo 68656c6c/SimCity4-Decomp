@@ -11,4 +11,3 @@ E15_005A6480_005A6480 * __cdecl F_005A6480_005A6480(E15_005A6480_005A6480 *p, E1
     return d;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -1,14 +1,15 @@
-//@@block 007644B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Q981l_007644B0 { virtual char QI(unsigned iid, void *out); virtual int AddRef(); virtual int Release(); V4 V1 V1 virtual void Set(int v); };
+struct Q981l_007644B0 { virtual char QI(unsigned iid, void *out); virtual int AddRef(); virtual int Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void Set(int v); };
 struct X981l_007644B0 { virtual char QI(unsigned iid, void *out); };
 struct Y981l_007644B0 { V16 V16 V1 V1 virtual X981l_007644B0 *Find(int id); };
-struct S14_981l_007644B0 { V1 V1 V1 virtual Y981l_007644B0 *Get(); };
+struct S14_981l_007644B0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Y981l_007644B0 *Get(); };
 struct S18_981l_007644B0 { V16 V16 V4 virtual float Rate(int t); V1 virtual __int64 Amount(int t); };
 struct W981l_007644B0 {
     char pad_u1[0x14]; S14_981l_007644B0 *m14; S18_981l_007644B0 *m18;

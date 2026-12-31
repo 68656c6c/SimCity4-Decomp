@@ -196,4 +196,3 @@ bool cGZWinHTML::LoadDocument(const std::string &text, const cRZString &baseURLT
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

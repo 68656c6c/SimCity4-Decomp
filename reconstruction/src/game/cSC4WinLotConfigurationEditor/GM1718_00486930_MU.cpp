@@ -1,4 +1,3 @@
-//@@block 00486930
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,7 +8,7 @@ extern "C" unsigned int __cdecl strlen(const char*);
 #pragma intrinsic(strlen)
 #include "cRZString.h"
 #include <vector>
-extern "C" void __cdecl free7_90cf63_00486930(void*);
+void RZSTLFree(void *block);
 extern "C" unsigned int __cdecl strlen(const char*);
 #pragma intrinsic(strlen)
 extern char VT7_a80810_00486930[];
@@ -18,13 +17,13 @@ struct SD7_00486930 {
     char *b, *e, *c;
     void range_init_00486930(const char *f, const char *l, const Al7_00486930 &a);
     SD7_00486930(const char *p, const Al7_00486930 &a) { b = 0; e = 0; c = 0; range_init_00486930(p, p + strlen(p), a); }
-    ~SD7_00486930() { if (b) free7_90cf63_00486930(b); }
+    ~SD7_00486930() { if (b) RZSTLFree(b); }
 };
 struct Tmp7_00486930 { void *vt; SD7_00486930 s; int rc; Tmp7_00486930(const char *p, const Al7_00486930 &a) : s(p, a) { vt = VT7_a80810_00486930; rc = 0; } };
 struct Tmp7N_00486930 { void *vt; SD7_00486930 s; int rc; Tmp7N_00486930(const char *p); ~Tmp7N_00486930() { vt = VT7_a80810_00486930; } };
 struct VS7_00486930 : std::vector<cRZString> { void Push_004522F0(const Tmp7_00486930 &s); };
 struct Y7_00486930 { V16 V16 V16 V4 V4 V4 V1 virtual void s61(void*, int*, int*); };
-struct X138_00486930 { V1 V1 V1 virtual Y7_00486930* s3(); };
+struct X138_00486930 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Y7_00486930* s3(); };
 struct X47_00486930 { V16 V16 V4 V1 virtual void s37(void*); };
 struct cSC4WinLotConfigurationEditor_00486930;
 extern "C" int __cdecl popup7_5f9f10_00486930(cSC4WinLotConfigurationEditor_00486930*, int, int, VS7_00486930*, int, int);

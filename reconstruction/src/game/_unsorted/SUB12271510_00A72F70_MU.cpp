@@ -33,4 +33,3 @@ void InitBasis_00A72F70_00A72F70()
 	g_basis_00B22DB8_00A72F70.SetTransposed(g_coefficients_00B0A620_00A72F70);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,20 +1,28 @@
-//@@block 0052E300
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int u32_0052E300;
-struct Item_0052E300 { V4 V4 V1 virtual void Show(); virtual void Hide(); };
+struct Item_0052E300 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void Show(); virtual void Hide(); };
 struct Anim_0052E300 {
-    V1 V1 virtual void Release(); virtual void Play(int); virtual void Stop(int);
-    virtual bool IsRunning(); V1 virtual void SetTransform(void*);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void Play(int); virtual void Stop(int);
+    virtual bool IsRunning(); virtual void vfn_0x18(); virtual void SetTransform(void*);
 };
-struct Cam_0052E300 { V4 V1 V1 V1 virtual void GetPos(cS3DVector3*); };
-struct Holder_0052E300 { char pad_0xad[0x30]; Cam_0052E300* cam; };
-struct AnimMgr_0052E300 { V4 V1 V1 V1 virtual bool Create(const char* name, Anim_0052E300** out); };
+struct Cam_0052E300 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void GetPos(cS3DVector3*); };
+struct Holder_0052E300 { char unknown_0x00[0x30]; Cam_0052E300* cam; };
+struct AnimMgr_0052E300 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual bool Create(const char* name, Anim_0052E300** out); };
 extern AnimMgr_0052E300* DAT_00b43d1c_0052E300;
 extern Holder_0052E300* DAT_00b21d74_0052E300;
 extern const char* DAT_00b09af4_0052E300;
@@ -37,7 +45,11 @@ struct Xf_0052E300 {
 struct Snd_0052E300 { V16 V16 V16 V4 V4 V4 V1 virtual void Play(u32_0052E300 id); };
 __forceinline void relAnim_0052E300(Anim_0052E300** p) { Anim_0052E300* x = *p; if (x) { *p = 0; x->Release(); } }
 struct cSC4CitySituationManager_0052E300 {
-    V4 V4 V4 V1 virtual float GetCurrentTimeLimitSeconds_0052E300();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual float GetCurrentTimeLimitSeconds_0052E300();
     char pad_0x4[0x9f4 - 4];
     void* m9f4;
     Item_0052E300** m9f8;
@@ -140,8 +152,7 @@ cS3DVector3 v(DAT_00b227e0_0052E300, DAT_00b227e0_0052E300, DAT_00b227e0_0052E30
     }
     if (ma9c && !ma9c->IsRunning())
     {
-        Anim_0052E300** a_127 = &ma9c;
-        relAnim_0052E300(a_127);
+        relAnim_0052E300(&ma9c);
     }
     if (m9f4 && !busy)
     {
@@ -159,4 +170,3 @@ cS3DVector3 v(DAT_00b227e0_0052E300, DAT_00b227e0_0052E300, DAT_00b227e0_0052E30
     return 1;
 }
 #pragma code_seg()
-// submitted: wave12-c; model claude-opus-5-5

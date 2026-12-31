@@ -87,4 +87,3 @@ bool cBridgeSpecializationParser_00643580::Parse(const char *text, int length)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

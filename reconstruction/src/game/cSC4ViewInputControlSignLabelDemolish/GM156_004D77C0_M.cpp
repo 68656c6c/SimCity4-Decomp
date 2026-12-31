@@ -51,7 +51,7 @@ struct G156B_004D77C0 {
     virtual void Post(unsigned a, unsigned b, int c, int d, int e);
 };
 struct cSC4ViewInputControlSignLabelDemolish_004D77C0 {
-    char pad_0xad[0x2c];
+    char unknown_0x00[0x2c];
     G156O_004D77C0 *o;
     bool OnMouseUpL(int a, int b, int c);
 };

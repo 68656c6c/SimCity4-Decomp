@@ -1,4 +1,3 @@
-//@@block 00599E50
 #include <vector>
 typedef unsigned int u32;
 extern "C" { void FUN_0067a660(void*, int*, int); }

@@ -1,4 +1,3 @@
-//@@block 00776560
 #include <string>
 extern char PTR_FUN_00a80810_00776560;
 template <class T> struct W_prmw_00776560 { T v; W_prmw_00776560() {} W_prmw_00776560(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00776560 &operator=(T x) { v = x; return *this; } };

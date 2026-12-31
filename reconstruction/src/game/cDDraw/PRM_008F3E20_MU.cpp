@@ -3,10 +3,6 @@
 #include <string.h>
 #include "cRZRefCount.h"
 
-template<int N> struct Idx_008F3E20 {};
-template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008F3E20<N>) = 0; };
-template<> struct Fill<0> {};
-
 extern "C"
 {
 	__declspec(dllimport) void *__stdcall GetDC_008F3E20(void *hwnd);
@@ -223,8 +219,7 @@ bool cDDraw_008F3E20::Draw(int x, int y, int cw, int ch)
             src.t = y;
             src.r = x + cw;
             src.b = y + ch;
-            void* a_26 = &src;
-            long hr = primary->Blt(&rc, back, a_26, 0x1000000, 0);
+            long hr = primary->Blt(&rc, back, &src, 0x1000000, 0);
             if (hr == (long)0x887601c2)
             {
                 do
@@ -235,8 +230,7 @@ bool cDDraw_008F3E20::Draw(int x, int y, int cw, int ch)
                         {
                             return false;
                         }
-                        void* a_1 = &src;
-                        hr = primary->Blt(&rc, back, a_1, 0x1000000, 0);
+                        hr = primary->Blt(&rc, back, &src, 0x1000000, 0);
                     }
                     else
                     {

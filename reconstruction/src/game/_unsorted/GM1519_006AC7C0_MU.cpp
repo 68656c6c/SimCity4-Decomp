@@ -1,4 +1,3 @@
-//@@block 006AC7C0
 struct G1519P_006AC7C0_006AC7C0;
 struct G1519O_006AC7C0_006AC7C0 {
     virtual void v0_006AC7C0(); virtual void v1_006AC7C0(); virtual void v2_006AC7C0(); virtual void v3(); virtual void v4(); virtual void v5_006AC7C0();

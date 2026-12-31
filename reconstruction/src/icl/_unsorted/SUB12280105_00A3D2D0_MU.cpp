@@ -95,4 +95,3 @@ void lib_A3D2D0_00A3D2D0(int *blk, int comp)
 	putbits_00A3D2D0(2, 2);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

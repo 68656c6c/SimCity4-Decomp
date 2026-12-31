@@ -1,4 +1,3 @@
-//@@block 005C7D30
 #include <set>
 #include <string>
 struct __declspec(novtable) IStr1287_005C7D30 { virtual void f0() = 0; };

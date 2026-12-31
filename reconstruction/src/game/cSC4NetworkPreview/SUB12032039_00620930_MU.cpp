@@ -1,5 +1,4 @@
 #include <map>
-//@@block 00620930
 #pragma code_seg(".text$00620930")
 struct CellXY_00620930 { int x, y; };
 struct NPrev_00620930 {
@@ -19,4 +18,3 @@ void NPrev_00620930::AdjustCellHeights(CellXY_00620930 *c, int a2, int a3)
     for (std::multimap<unsigned, int>::iterator it = r2.first; it != r2.second; ++it)
         SetVH_00620930(&(*it).second, c, a2, a3);
 }
-// submitted: wave21-c; model claude-opus-5-5

@@ -245,4 +245,3 @@ void cTextTicker_007778D0::Init()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

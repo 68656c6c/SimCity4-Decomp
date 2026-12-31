@@ -298,4 +298,3 @@ void MpegDecoder::Stereo(int gr, float (*out)[32][18], float (*in)[32][18], floa
         }
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

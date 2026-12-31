@@ -24,4 +24,3 @@ char cOwner_006241B0::GetLastValue()
 	return entries.back().value;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

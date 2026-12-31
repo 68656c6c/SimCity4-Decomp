@@ -1,4 +1,3 @@
-//@@block 00576490
 #include <vector>
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
@@ -6,12 +5,20 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-void FUN_0090cf63(void *p);
-struct cRZString6490 { int vt; char *p; int pad[3]; cRZString6490(const char *s); __forceinline ~cRZString6490() { vt = 0xa80810; if (p) FUN_0090cf63(p); } };
+void RZSTLFree(void *block);
+struct cRZString6490 { int vt; char *p; int pad[3]; cRZString6490(const char *s); __forceinline ~cRZString6490() { vt = 0xa80810; if (p) RZSTLFree(p); } };
 struct Pt { float x; float z; };
-struct Terrain { V4 V4 V4 V1 virtual float Height(float x, float z); };
-struct Rep { V1 virtual void AddRef(); };
-struct RepMgr { V4 V1 virtual Rep *Create(int n, cRZString6490 *name, cS3DVector3 *pos); };
+struct Terrain {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual float Height(float x, float z); };
+struct Rep { virtual void vfn_0x00(); virtual void AddRef(); };
+struct RepMgr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Rep *Create(int n, cRZString6490 *name, cS3DVector3 *pos); };
 struct World { V16 V16 V4 V4 V4 V1 V1 V1 virtual RepMgr *Repulsors(); };
 extern World *DAT_00b43cec;
 extern float DAT_00b22ae0;

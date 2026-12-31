@@ -1,9 +1,7 @@
-//@@block 007C5370
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Own { V4 V1 V1 virtual void f18(void *); };
+struct Own {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f18(void *); };
 struct El {
     virtual void destroy(int);
     short ref; unsigned short fl;
@@ -22,10 +20,8 @@ struct Grid {
 struct Pool { int a, b; El *fr; int used; };
 struct PH { int a; Pool *p; El *FUN_0090cf9a(); };
 extern PH DAT_00b0dc30;
-void *__cdecl FUN_005e55e0(unsigned);
-void __cdecl FUN_005e5620(void *);
 struct S7C5 {
-    char pad_0xad[0x120]; Grid *g;
+    char unknown_0x00[0x120]; Grid *g;
     Grid *FUN_007c2390();
     void FUN_007c3f10(Own *, void *, int);
     void F(int a0, int a1, int a2, int a3);
@@ -42,7 +38,7 @@ void S7C5::F(int a0, int a1, int a2, int a3)
     {
         return;
     }
-    El **els = (El **)FUN_005e55e0(a0 << 2);
+    El **els = (El **)operator new(a0 << 2);
     g->FUN_005f34b0(els, &a0);
     Grid *ng = FUN_007c2390();
     int i = 0;
@@ -85,8 +81,7 @@ void S7C5::F(int a0, int a1, int a2, int a3)
                 e->x10 = 1;
                 e->x14 = 1;
                 e->xc = 0;
-                El * c_10 = e;
-                if (!ng->FUN_005f3270(c_10, f))
+                if (!ng->FUN_005f3270(e, f))
                 {
                     w->f18(0);
                 }
@@ -104,9 +99,9 @@ void S7C5::F(int a0, int a1, int a2, int a3)
     if (og)
     {
         og->FUN_005f3eb0();
-        FUN_005e5620(og);
+        operator delete(og);
     }
     g = ng;
-    FUN_005e5620(els);
+    operator delete(els);
 }
 #pragma code_seg()

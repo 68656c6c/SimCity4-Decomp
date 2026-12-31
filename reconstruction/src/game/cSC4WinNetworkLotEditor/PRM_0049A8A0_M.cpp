@@ -1,12 +1,11 @@
-//@@block 0049A8A0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-extern "C" void* __cdecl FUN_0090cf54(unsigned);
-extern "C" void __cdecl FUN_0090cf63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern "C" int __cdecl FUN_0090f574(void*, const char*, unsigned);
 extern "C" unsigned __cdecl FUN_0090fcef(const char*);
 extern char PTR_FUN_00a80810[];
@@ -15,18 +14,21 @@ struct Str {
 	void* vt; char* b; char* e; char* c; int r;
 	__forceinline void init() {
 		b = 0; e = 0; c = 0;
-		char* m = (char*)FUN_0090cf54(8);
+		char* m = (char*)RZSTLAlloc(8);
 		c = m + 8; b = m; e = m;
 		*m = 0;
 		vt = PTR_FUN_00a80810;
 		r = 0;
 	}
-	__forceinline void fini() { vt = PTR_FUN_00a80810; if (b) FUN_0090cf63(b); }
+	__forceinline void fini() { vt = PTR_FUN_00a80810; if (b) RZSTLFree(b); }
 	void FUN_00578390();
 };
 struct Text { V1 V1 virtual void s2(); V16 V16 V4 V4 V1 V1 virtual void s45(Str*); V1 V1 virtual void s48(Str*, int); };
 struct Win { V1 V1 virtual void s2(); V1 V1 virtual void s5(); V16 V4 V4 V4 V1 V1 virtual char s36(unsigned, unsigned, Text**); };
-struct Mgr { V4 V1 V1 virtual void s6(Win*); V1 V1 V1 virtual void s10(Win*, int); };
+struct Mgr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void s6(Win*); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void s10(Win*, int); };
 struct Host { V16 V16 V4 V1 virtual void s37(void*); V1 V1 V1 virtual int s41(Win*); };
 struct Data { char pad_u1[0x28]; unsigned v28; };
 struct Key { unsigned a, b, c; };
@@ -88,5 +90,3 @@ char Editor::DoSetNetworkTileUI()
     return ok;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4WinNetworkLotEditor/PRM_0049A8A0_M.cpp

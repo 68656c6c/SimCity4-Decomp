@@ -84,4 +84,3 @@ void cModelPlacer_0079F620::PlaceModel(cPlacedModel_0079F620 *placed)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -16,10 +16,6 @@
 
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx4 {};
-template <int N> struct Fill4 : Fill4<N - 1> { virtual void f(Idx4<N>) = 0; };
-template <> struct Fill4<0> {};
-
 // ---- vcall helpers (work/d7/prelude.txt) ----
 #define VF(t, o) (*(volatile t *)((char *)this + (o)))
 
@@ -59,7 +55,7 @@ struct cHtmlItem58
 	cHtmlItem58(void *view, cRZString *text, void *style, unsigned arg);
 	void CtorBase(int k);   // 0x90847A (cHTMLElement::cHTMLElement(int))
 	void *F908B04(void *owner, sFontSpec *spec);
-	char pad_0xad[0x58];
+	char unknown_0x00[0x58];
 };
 #pragma code_seg()
 

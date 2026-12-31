@@ -3,6 +3,7 @@
 // vtable 0x00AD4718). Names inferred.
 #include <vector>
 #include "gzcom.h"
+#include "cPairVector.h"
 
 class cIGZString;
 class cIScope_00945404 : public cIGZUnknown
@@ -29,12 +30,6 @@ public:
 	virtual bool vfn_0x1C_00945404();
 	uint8_t pad_0x04[0x10];
 };
-class tPairList_00945404
-{
-public:
-	tPairList_00945404();   // 0x00944A77
-	uint8_t pad_0x00[0x18];
-};
 
 class cScriptInterpreter_00945404
 {
@@ -58,7 +53,7 @@ public:
 	bool pending;                     // +0x38
 	uint32_t number;                  // +0x3C
 	cIGZUnknown *variable;            // +0x40
-	tPairList_00945404 pairs;                  // +0x44
+	cPairVector pairs;                  // +0x44
 };
 
 #pragma code_seg(".text$00945404")
@@ -79,4 +74,3 @@ cScriptInterpreter_00945404::cScriptInterpreter_00945404()
 	scopes.push_back(scope);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

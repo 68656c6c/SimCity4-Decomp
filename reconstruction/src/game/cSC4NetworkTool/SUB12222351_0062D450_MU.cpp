@@ -262,4 +262,3 @@ void cSC4NetworkTool_0062D450::QueryUserForPotentialIntersections()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

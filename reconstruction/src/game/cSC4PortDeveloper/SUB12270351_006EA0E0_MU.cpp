@@ -56,4 +56,3 @@ void cSC4PortDeveloper_006EA0E0::AddPort(cISC4Lot *lot)
 }
 #pragma code_seg()
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

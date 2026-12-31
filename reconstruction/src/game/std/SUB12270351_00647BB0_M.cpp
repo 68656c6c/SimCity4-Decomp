@@ -30,4 +30,3 @@ struct cSC4NetworkCellInfo                       // 0xbc bytes, members as in 0x
 };
 typedef std::hash_map<uint32_t, cSC4NetworkCellInfo> tCellInfoMap;
 template cSC4NetworkCellInfo &tCellInfoMap::operator[](const uint32_t &);
-// submitted: noratheexplora; model Claude Opus 5.6

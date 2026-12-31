@@ -5,4 +5,3 @@ struct NamedMarker_00A6D832 {
 };
 #pragma code_seg(".text$00A6D832")
 NamedMarker_00A6D832::NamedMarker_00A6D832(const char*) {}
-// submitted: noratheexplora; model GPT-6.3 Astra

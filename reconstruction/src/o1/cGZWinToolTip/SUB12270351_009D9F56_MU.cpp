@@ -77,6 +77,3 @@ bool __cdecl NtfFit_009D9F56(cRZString *text, int32_t width, cIGZFont *font)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 009D9F56
-// submitted: noratheexplora; model Claude Opus 5.6

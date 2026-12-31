@@ -5,7 +5,7 @@ struct Svc4BC980_004BC980 {
 };
 extern Svc4BC980_004BC980 *DAT_00b43db8;
 struct C4BC980_004BC980 {
-    char pad_0xad[4]; char f; char pad_0xad2[7]; unsigned a, b;
+    char unknown_0x00[4]; char f; char unknown_0x05[7]; unsigned a, b;
     void Base();
     bool Init();
 };

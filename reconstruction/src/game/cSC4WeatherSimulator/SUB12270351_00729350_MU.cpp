@@ -136,4 +136,3 @@ void cSC4WeatherSimulator_00729350::GetNewCurrentAmbientValues(int month)
 	mWindMonth = month + 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

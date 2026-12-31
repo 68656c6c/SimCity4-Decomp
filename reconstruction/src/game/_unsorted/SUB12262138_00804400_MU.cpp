@@ -82,4 +82,3 @@ void cS3DResModel_00804400::GetModelBounds(cS3DBoundingBox_00804400 &bounds) con
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

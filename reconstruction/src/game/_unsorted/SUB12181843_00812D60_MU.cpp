@@ -64,6 +64,3 @@ bool cTokenParser::TokenizeText(const cRZString &text, TokenList &tokens)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/SUB12181843_00812D60_MU.cpp
-// merge-vas: 00816230

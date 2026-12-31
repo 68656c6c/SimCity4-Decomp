@@ -179,4 +179,3 @@ void cSC4ConfigRuleManager_007D10B0::ApplyRules()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

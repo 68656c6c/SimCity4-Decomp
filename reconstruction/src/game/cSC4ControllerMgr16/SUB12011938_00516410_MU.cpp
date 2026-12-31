@@ -1,11 +1,4 @@
-//@@block 00516410
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern "C" int memcmp(const void*, const void*, unsigned int);
 #pragma intrinsic(sqrt, memcmp)
 #include <string>
@@ -15,7 +8,12 @@ typedef std::string SB16_00516410;
 inline bool KeyEquals_00516410(const SB16_00516410& x, const SB16_00516410& y) { const char* yb = y.begin(); const char* xb = x.begin(); return (unsigned)(x.end()-xb) == (unsigned)(y.end()-yb) && std::char_traits<char>::compare(xb, yb, x.end()-xb) == 0; }
 struct IB16_00516410 { virtual void f0_00516410(); };
 struct Key16_00516410 : IB16_00516410, SB16_00516410 { };
-struct Obj16_00516410 { V4 V1 V1 V1 virtual Key16_00516410* GetKey(); V1 V1 V1 virtual void GetPos(float*); };
+struct Obj16_00516410 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Key16_00516410* GetKey();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void GetPos(float*); };
 typedef std::list<Obj16_00516410*> List16_00516410;
 struct Grid16_00516410 { List16_00516410* GetTractByWorldPos(float, float); };
 extern float g_b227cc_00516410;
@@ -51,4 +49,3 @@ Obj16_00516410* cSC4ControllerMgr16_00516410::FindNear(float x, float y, float z
     return res;
 }
 #pragma code_seg()
-// submitted: wave8-c; model claude-opus-5-5

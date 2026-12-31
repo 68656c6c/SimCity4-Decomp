@@ -90,4 +90,3 @@ int __stdcall TGA_read_00A0A4A0(GINSTANCE_00A0A4A0 *instance, const GINFO_00A0A4
 	return ok;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,18 +1,31 @@
-//@@block 004C3120
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct IView_004C3120 { V16 V16 V4 virtual bool Pick(int, int, float*, int); V4 V1 V1 V1 virtual void SetMode(int); };
-struct IScale_004C3120 { V4 V1 V1 virtual float Scale(); };
-struct IMsgSvc_004C3120 { V4 V4 V1 V1 V1 virtual void Post(unsigned, unsigned, int, int, int); };
-struct IDlg_004C3120 { V1 V1 virtual void Release(); V1 virtual void Close(int); virtual bool IsOpen(); };
+struct IScale_004C3120 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual float Scale(); };
+struct IMsgSvc_004C3120 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Post(unsigned, unsigned, int, int, int); };
+struct IDlg_004C3120 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void Close(int); virtual bool IsOpen(); };
 extern float g_b2183c_004C3120;
 extern IScale_004C3120* g_b43cf4_004C3120;
 extern IMsgSvc_004C3120* g_b43cb8_004C3120;
 struct PlaceLotCtl_004C3120 {
-  V16 V4 V4 V1 V1 V1 virtual void Refresh_004C3120();
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+  virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+  virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+  virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+  virtual void Refresh_004C3120();
   char _p4[0x18];
   IView_004C3120* m1c;
   char _p20[0x1c];
@@ -79,4 +92,3 @@ bool PlaceLotCtl_004C3120::OnMouseDownL(int x, int z, unsigned flags)
     }
     return placed;
 }
-// submitted: noratheexplora; model GPT-6

@@ -3,12 +3,11 @@
 // family (secondary vtable 0xAD285C): the interface's selector at +4 picks
 // which method of the outer object receives the three arguments.
 typedef unsigned int u32;
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
 
-struct cOuterF146 : Fill<12>
-{
+struct cOuterF146 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
 	virtual bool M30(u32 a, u32 b, u32 c) = 0;
 	virtual bool M34(u32 a, u32 b, u32 c) = 0;
 	virtual bool M38(u32 a, u32 b, u32 c) = 0;

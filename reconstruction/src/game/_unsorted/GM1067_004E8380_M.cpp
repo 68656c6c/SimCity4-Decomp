@@ -1,4 +1,3 @@
-//@@block 004E8380
 struct FRect { float x0, y0, x1, y1; bool Intersect(const FRect& a, const FRect& b); };
 #pragma code_seg(".text$004E8380")
 bool FRect::Intersect(const FRect& a, const FRect& b)

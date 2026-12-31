@@ -46,11 +46,11 @@ public:
 class cCursorEcho_004D9160
 {
 public:
-	SLOT_004D9160(00) SLOT_004D9160(04) SLOT_004D9160(08)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual void Show(int);                                   // +0x0c
 	virtual void Hide(int);                                   // +0x10
 	virtual bool IsVisible();                                 // +0x14
-	SLOT_004D9160(18)
+	virtual void vfn_0x18();
 	virtual void SetTransform(const cSTETransform_004D9160 &transform);        // +0x1c
 	virtual void SetCursorTransform(const cSTETransform_004D9160 &transform);  // +0x20
 };
@@ -71,7 +71,8 @@ extern cSC4CameraControl_004D9160 *gCameraControl_004D9160;                     
 class cSC4ViewInputControlTerrainScrubber_004D9160   // TODO(layout)
 {
 public:
-	SLOT4_004D9160(0) SLOT4_004D9160(1)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void SetCursor(int cursor);                       // +0x20
 	void SetCursorEchoPos(const cS3DVector3 &position, bool show);
 
@@ -126,4 +127,3 @@ void cSC4ViewInputControlTerrainScrubber_004D9160::SetCursorEchoPos(const cS3DVe
 	SetCursor(show ? activeCursor : inactiveCursor);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

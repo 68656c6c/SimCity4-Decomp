@@ -59,7 +59,7 @@ struct cSC4WinRegionScroll_007AAEC0 {
     virtual void a66();
     virtual void a67();
     virtual void V68(int, int);
-    O83_007AAEC0 *o; char pad_0xad[0xec]; tPoint_007AAEC0 f4; char pad_0xad2[0x0d]; char f109;
+    O83_007AAEC0 *o; char unknown_0x08[0xec]; tPoint_007AAEC0 f4; char unknown_0xfc[0x0d]; char f109;
     bool GZOnMouseUpR(int x, int y, int z);
 };
 
@@ -76,4 +76,3 @@ bool cSC4WinRegionScroll_007AAEC0::GZOnMouseUpR(int x, int y, int z)
 }
 
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

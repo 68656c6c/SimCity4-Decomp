@@ -10,7 +10,6 @@ struct G163_N_0057EA10 {
     void Init_0057E770();
     void Set_0057DD00(int a, int b, int c);
 };
-void *__cdecl G163_New_005E55E0(unsigned n);
 struct G163_S_0057EA10 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); 
     virtual void Add(G163_Sub_0057EA10 *s);
@@ -22,7 +21,7 @@ struct G163_S_0057EA10 {
 int G163_S_0057EA10::F(int a, int b)
 {
     if (Count() < DAT_00b0a1e8) {
-        void *m = G163_New_005E55E0(0x78);
+        void *m = operator new(0x78);
         G163_N_0057EA10 *n = m ? ((G163_N_0057EA10 *)m)->Ctor_0057DAC0() : 0;
         if (n) n->AddRef();
         G163_Sub_0057EA10 *s = n ? &n->sub : 0;

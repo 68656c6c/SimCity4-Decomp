@@ -1,4 +1,3 @@
-//@@block 007D0EB0
 #include <vector>
 struct G315R {
 	char d[0x7c];

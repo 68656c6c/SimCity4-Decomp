@@ -1,49 +1,97 @@
 #define D(n) virtual void d##n();
 struct P66_00669640 {
-    D(0) virtual void AddRef(); virtual void Release();
+    virtual void d0(); virtual void AddRef(); virtual void Release();
     static void *operator new(unsigned n);    // 0x5FD840
     P66_00669640(int a);                               // 0x5FDE50
     char body[0x18];
 };
-struct R66b_00669640 { D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13) D(14) D(15) D(16) D(17) D(18) D(19)
-    D(20) D(21) D(22) D(23) D(24) D(25) D(26) D(27) D(28) D(29) D(30) D(31) D(32) D(33) D(34) D(35) D(36) D(37) D(38) D(39)
-    D(40) D(41) D(42) D(43) D(44) D(45) D(46) D(47) D(48) D(49) D(50) D(51) D(52) D(53) D(54) D(55) D(56) D(57) D(58) D(59)
-    D(60) D(61) D(62) D(63) D(64) D(65) D(66) D(67) D(68) D(69) D(70) D(71) D(72)
+struct R66b_00669640 {
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+    virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+    virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+    virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
+    virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27();
+    virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31();
+    virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35();
+    virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39();
+    virtual void d40(); virtual void d41(); virtual void d42(); virtual void d43();
+    virtual void d44(); virtual void d45(); virtual void d46(); virtual void d47();
+    virtual void d48(); virtual void d49(); virtual void d50(); virtual void d51();
+    virtual void d52(); virtual void d53(); virtual void d54(); virtual void vfn_0xdc();
+    virtual void vfn_0xe0(); virtual void vfn_0xe4(); virtual void vfn_0xe8(); virtual void vfn_0xec();
+    virtual void vfn_0xf0(); virtual void vfn_0xf4(); virtual void vfn_0xf8(); virtual void vfn_0xfc();
+    virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108(); virtual void vfn_0x10c();
+    virtual void vfn_0x110(); virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c();
+    virtual void vfn_0x120();
     virtual int *M124();                      // +0x124
 };
-struct R66a_00669640 { D(0) D(1) D(2) D(3) D(4) virtual R66b_00669640 *M14(); };
+struct R66a_00669640 {
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void d4();
+    virtual R66b_00669640 *M14(); };
 struct Rec66_00669640 {
-    D(0) D(1) virtual void Release();
-    D(3) D(4) D(5) D(6) D(7) D(8)
+    virtual void d0(); virtual void d1(); virtual void Release();
+    virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6();
+    virtual void d7(); virtual void d8();
     virtual R66a_00669640 *M24(int id);                // +0x24
-    D(10) D(11) D(12) D(13) D(14)
+    virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13();
+    virtual void d14();
     virtual void M3C(P66_00669640 *p, int f);          // +0x3c
 };
-struct DB66_00669640 { D(0) D(1) D(2)
+struct DB66_00669640 { virtual void d0(); virtual void d1(); virtual void d2();
     virtual bool Get(void *key, unsigned type, Rec66_00669640 **out, int a, int b);   // +0x0c
 };
 extern DB66_00669640 *DAT_00b43ca8_00669640;
 struct V66_00669640 {
-    D(0) virtual void AddRef(); virtual void Release(); D(3) D(4)
+    virtual void d0(); virtual void AddRef(); virtual void Release(); virtual void d3(); virtual void d4();
     virtual void M14();                       // +0x14
-    D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13) D(14) D(15) D(16) D(17) D(18) D(19)
-    D(20) D(21) D(22) D(23) D(24) D(25) D(26) D(27) D(28) D(29) D(30) D(31) D(32) D(33) D(34) D(35) D(36) D(37) D(38) D(39)
-    D(40) D(41) D(42) D(43) D(44) D(45) D(46) D(47) D(48) D(49) D(50) D(51) D(52) D(53) D(54)
+    virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9();
+    virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13();
+    virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17();
+    virtual void d18(); virtual void d19();
+    virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
+    virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27();
+    virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31();
+    virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35();
+    virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39();
+    virtual void d40(); virtual void d41(); virtual void d42(); virtual void d43();
+    virtual void d44(); virtual void d45(); virtual void d46(); virtual void d47();
+    virtual void d48(); virtual void d49(); virtual void d50(); virtual void d51();
+    virtual void d52(); virtual void d53(); virtual void d54();
     virtual void SetArea(int x, int y, int w, int h);   // +0xdc
     virtual void MoveTo(int x, int y);                  // +0xe0
     static void *operator new(unsigned n);    // 0x5E55E0
     V66_00669640(P66_00669640 *p, int id);                      // 0x66EB30
     char body[0x114];
 };
-struct W66b_00669640 { D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13) D(14) D(15) D(16) D(17) D(18) D(19)
-    D(20) D(21) D(22) D(23) D(24) D(25) D(26) D(27) D(28) D(29) D(30) D(31) D(32) D(33) D(34) D(35) D(36) D(37) D(38) D(39)
-    D(40)
+struct W66b_00669640 {
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+    virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+    virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+    virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
+    virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27();
+    virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31();
+    virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35();
+    virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39();
+    virtual void d40();
     virtual int Width();                      // +0xa4
     virtual int Height();                     // +0xa8
 };
-struct W66_00669640 { D(0) D(1) D(2) virtual W66b_00669640 *M0C(); D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13) D(14) D(15) D(16) D(17) D(18) D(19)
-    D(20) D(21) D(22) D(23) D(24) D(25) D(26) D(27) D(28) D(29) D(30) D(31) D(32) D(33) D(34) D(35) D(36) D(37) D(38) D(39)
-    D(40)
+struct W66_00669640 { virtual void d0(); virtual void d1(); virtual void d2(); virtual W66b_00669640 *M0C();
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+    virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+    virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+    virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
+    virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27();
+    virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31();
+    virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35();
+    virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39();
+    virtual void d40();
     virtual int Add(V66_00669640 *v);                  // +0xa4
 };
 struct T66_00669640 {

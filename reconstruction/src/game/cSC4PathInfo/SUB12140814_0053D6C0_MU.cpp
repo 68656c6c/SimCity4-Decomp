@@ -1,14 +1,13 @@
-//@@block 0053D6C0
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 #pragma intrinsic(sqrt)
 extern const float DAT_00b09fe8_0053D6C0;
 struct VecV3_N_0053D6C0 { cS3DVector3* b; cS3DVector3* e; unsigned size() const { return e - b; } cS3DVector3& front() { return *b; } cS3DVector3& back() { return e[-1]; } };
-struct PI_N_0053D6C0 { V16 virtual char Is3D_0053D6C0(); char GetDestinationPoint(VecV3_N_0053D6C0* path, cS3DVector3* from, cS3DVector3* out, int* idx); };
+struct PI_N_0053D6C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual char Is3D_0053D6C0(); char GetDestinationPoint(VecV3_N_0053D6C0* path, cS3DVector3* from, cS3DVector3* out, int* idx); };
 #pragma code_seg(".text$0053D6C0")
 char PI_N_0053D6C0::GetDestinationPoint(VecV3_N_0053D6C0* path, cS3DVector3* from, cS3DVector3* out, int* idx)
 {
@@ -49,4 +48,3 @@ char PI_N_0053D6C0::GetDestinationPoint(VecV3_N_0053D6C0* path, cS3DVector3* fro
     return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -2,7 +2,7 @@
 #include "cS3DVector3.h"
 
 struct cObj_007FB680_007FB680 {
-    char pad_0xad[0x34];
+    char unknown_0x00[0x34];
     unsigned char changeCount;
     unsigned char flags;
     char pad_0x36[0x5c - 0x36];
@@ -18,4 +18,3 @@ int cObj_007FB680_007FB680::SetPosition(const cS3DVector3& p)
     return 1;
 }
 #pragma code_seg()
-// submitted: wave9-b; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 00692210
 typedef unsigned unsigned uint;
 struct VecF_692_00692210 { void resize(uint n, const float &v); };
 struct Key_692_00692210 { uint type; uint group; uint inst; };
@@ -103,10 +102,7 @@ void cSC4BudgetSimulator_00692210::ReadSimulatorTunableValues()
             FUN_005fd4f0_00692210(ph,0x9170c74,&DAT_00b0d1b8_00692210);
             FUN_005fd4f0_00692210(ph,0xc9170c78,&DAT_00b0d1bc_00692210);
             FUN_005fd3c0_00692210(ph,0x49170c7c,&DAT_00b0d1c0_00692210);
-            {
-                void * a_64 = &unknown_0x7c8;
-                FUN_005fd4f0_00692210(ph,0xa9188ef5,a_64);
-            }
+            FUN_005fd4f0_00692210(ph,0xa9188ef5,&unknown_0x7c8);
             FUN_005fd4f0_00692210(ph,0xe918c920,&unknown_0x7cc);
             FUN_005fd4f0_00692210(ph,0x4918c925,&unknown_0x7d0);
             FUN_005fd4f0_00692210(ph,0xa918c929,&unknown_0x7d4);

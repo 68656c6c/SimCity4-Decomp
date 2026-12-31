@@ -1,4 +1,3 @@
-//@@block 004B3EB0
 typedef unsigned int uint;
 struct M { int pad; int a, b, c, d; void F(int); };
 #define A(x) ((uint)&x)

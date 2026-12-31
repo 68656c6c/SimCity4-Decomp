@@ -15,10 +15,17 @@ struct CsOcc_0052BD30 {
 struct CsPtrHash_0052BD30 { size_t operator()(CsOcc_0052BD30 *p) const { return (size_t)p; } };
 typedef std::hash_set<CsOcc_0052BD30 *, CsPtrHash_0052BD30> CsSet_0052BD30;
 struct CsAuto_0052BD30 {
-    V4 V1 V1 V1 virtual void GetPos(cS3DVector3 *);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void GetPos(cS3DVector3 *);
 };
 struct CsSrc_0052BD30 {
-    V16 V1 V1 virtual int Kind(); V1 virtual float Radius(); virtual float Limit();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual int Kind(); virtual void vfn_0x4c(); virtual float Radius(); virtual float Limit();
 };
 struct CsMgr_0052BD30 { V16 V16 V1 virtual void Done(CsSet_0052BD30 *); };
 extern CsMgr_0052BD30 *g_csMgr_0052BD30;
@@ -67,4 +74,3 @@ done:
     Finish(st);
     return st;
 }
-// submitted: ploppable-llama; model claude-opus-5-5

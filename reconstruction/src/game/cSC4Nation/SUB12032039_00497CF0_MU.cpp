@@ -1,10 +1,5 @@
 #include <string>
 #include <vector>
-//@@block 00497CF0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct __declspec(novtable) ZIS_00497CF0_00497CF0 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
 class ZRS_00497CF0_00497CF0 : public ZIS_00497CF0_00497CF0, public std::string {
 public:
@@ -12,10 +7,14 @@ public:
     virtual ~ZRS_00497CF0_00497CF0() {}
     unsigned refCount;
 };
-struct Name_00497CF0_00497CF0 { V4 V4 V1 V1 virtual bool IsEqual(ZRS_00497CF0_00497CF0*, bool); };
+struct Name_00497CF0_00497CF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual bool IsEqual(ZRS_00497CF0_00497CF0*, bool); };
 struct Region_00497CF0_00497CF0 {
-    V1 virtual void AddRef(); virtual void Release(); V1
-    virtual void Init(Name_00497CF0_00497CF0*); V1 virtual void Load(Name_00497CF0_00497CF0*); virtual void Load2();
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c();
+    virtual void Init(Name_00497CF0_00497CF0*); virtual void vfn_0x14(); virtual void Load(Name_00497CF0_00497CF0*); virtual void Load2();
 };
 void* __cdecl Alloc_00497CF0_00497CF0(unsigned);
 struct RegionImpl_00497CF0_00497CF0 : Region_00497CF0_00497CF0 { RegionImpl_00497CF0_00497CF0(); void* operator new(unsigned n) { return Alloc_00497CF0_00497CF0(n); } char d[96]; };
@@ -63,4 +62,3 @@ bool cSC4Nation_00497CF0::LoadRegions()
     }
     return loaded > 0;
 }
-// submitted: wave21-b; model claude-opus-5-5

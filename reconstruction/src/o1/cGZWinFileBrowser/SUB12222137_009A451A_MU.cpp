@@ -30,23 +30,8 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZFont.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #include <string>
 #include <algorithm>
@@ -63,14 +48,6 @@ public:
 // interface side is named after the Mac symbols where the code agrees with
 // them (inferred), else numbered by vtable slot.
 
-// (a cRZString seen from outside: vptr, then the std::string's start/finish)
-struct cRZStringView_009A451A
-{
-	void *vptr;
-	const char *start;
-	const char *finish;
-};
-
 // (the interface's selection record, filled by slot 90)
 struct cGZFileBrowserSelection_009A451A
 {
@@ -79,13 +56,6 @@ struct cGZFileBrowserSelection_009A451A
 	cIGZString *c;
 	cIGZString *d;
 	cIGZString *e;
-};
-
-// (a vector of 12-byte entries, seen by its start and finish)
-struct cFilterSetVector_009A451A
-{
-	uint32_t start, finish, end;
-	int32_t Count_009A451A() const { return ((int32_t)(finish - start)) / 12; }
 };
 
 class cIGZWinFileBrowser_009A451A : public cIGZUnknown
@@ -380,43 +350,6 @@ protected:
 	cBrowserEntryB selected;               // +0x320
 };
 
-// (the window manager's slot 9: posts a message by type; used by EndDialog_009A451A)
-class cIGZWinMgrPost_009A451A : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void PostTyped_009A451A(uint32_t type, cIGZWin *win, uint32_t data) = 0;   // slot 9
-};
-
-// (controls: AsIGZWin sits at slot 3 for most, at slot 5 for the list controls)
-class cIGZCtlA_009A451A : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
-};
-class cIGZCtlB_009A451A : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 5
-};
-class cIGZCtlBtn_009A451A : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual bool SetBuffer_009A451A(cIGZBuffer *image) = 0;   // slot 17
-};
-class cIGZStringN_009A451A : public cIGZUnknown
-{
-public:
-	virtual void FromCharN_009A451A(const char *text, uint32_t length) = 0;   // slot 3
-};
-
 bool __cdecl RZDoesDirectoryExist_009A451A(const cRZString &path);   // 0x0091B6CA
 bool __cdecl RZCreateDirectory_009A451A(const cRZString &path);   // 0x0091B738
 
@@ -508,6 +441,3 @@ bool cGZWinFileBrowser_009A451A::CreateNewDirectory()
 	return false;
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora; model Claude Opus 5.6

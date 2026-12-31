@@ -392,5 +392,3 @@ bool cDirFiles_0097B813::BuildKeyList()
 
 // 0x97B9DF: a file appeared (added) or disappeared (!added): update the open-record map
 #pragma code_seg()
-
-// submitted: noratheexplora

@@ -1,10 +1,5 @@
 #include "cIGZFramework.h"
 #include "gzcom.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct cISC4Effect_00593E10 : cIGZUnknown
 {
 	virtual void Start(int transition);          // +0x0c
@@ -45,18 +40,39 @@ struct cViewSettings_00593E10 { char pad_0x0[0x150]; float field_0x150; };
 extern cPropertySets_00593E10 *gProperties_00593E10;               // 0x00B43CC4
 extern cViewSettings_00593E10 *gViewSettings_00593E10;             // 0x00B43DD8
 extern int gEffectsEnabled_00593E10;                      // 0x00B43D5C
-struct cISC4WeatherSink_00593E10 { V16 V1 virtual void SetLevel(int level); };   // +0x44
+struct cISC4WeatherSink_00593E10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
+    virtual void SetLevel(int level); };   // +0x44
 extern cISC4WeatherSink_00593E10 *gWeatherSink_00593E10;           // 0x00B43CA0
 struct cISC4RendererState_00593E10 { char pad_0x0[0x30]; cIGZUnknown *camera; };
-struct cISC4Renderer_00593E10 { V4 V4 V1 V1 virtual cISC4RendererState_00593E10 *GetState(); V4 V4 V1 virtual void Invalidate(); };   // +0x28, +0x50
-struct cIGZTimer_00593E10 { V4 V4 V1 virtual void SetMode(int mode); virtual void SetCount(int count); V1 V1 V1 virtual void SetInterval(int milliseconds); };   // +0x24, +0x28, +0x38
+struct cISC4Renderer_00593E10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual cISC4RendererState_00593E10 *GetState();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c();
+    virtual void Invalidate(); };   // +0x28, +0x50
+struct cIGZTimer_00593E10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void SetMode(int mode); virtual void SetCount(int count);
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void SetInterval(int milliseconds); };   // +0x24, +0x28, +0x38
 struct cTimerPtr_00593E10 { cIGZTimer_00593E10 *pointer; cTimerPtr_00593E10() : pointer(0) {} ~cTimerPtr_00593E10(); };   // dtor 0x004495C0
 cIGZFramework *RZGetFramework();                 // 0x008793EC
 struct cEffectLayer_00593E10 { void SetCamera(cIGZUnknown *camera); };   // 0x005B26B0
 struct cLayerVector_00593E10 { cEffectLayer_00593E10 **first, **last, **end; unsigned size() const { return last - first; } cEffectLayer_00593E10 *operator[](unsigned i) const { return first[i]; } };
 struct cSC4EffectsManager_00593E10
 {
-	V4 V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual bool CreateVisualEffect_00593E10(const char *name, void **effect);   // +0x1c
 	void UpdateDetail_00593E10();                         // 0x00593B90
 	char pad_0x4[0xb8c - 4];
@@ -143,6 +159,3 @@ void cSC4EffectsManager_00593E10::DoRenderPropertiesChanged()
 	renderer->Invalidate();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00593E10
-// submitted: noratheexplora; model Claude Opus 5.6

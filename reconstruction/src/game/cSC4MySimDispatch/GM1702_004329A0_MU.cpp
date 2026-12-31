@@ -1,10 +1,13 @@
-template<int N> struct Idx4329A0_004329A0 {};
-template<int N> struct Fill4329A0_004329A0 : Fill4329A0_004329A0<N-1> { virtual void f(Idx4329A0_004329A0<N>) = 0; };
-template<> struct Fill4329A0_004329A0<0> { };
-struct Sub4329A0_004329A0 : Fill4329A0_004329A0<18> { virtual char v48() = 0; };
-struct Obj4329A0_004329A0 { char pad_0xad[0xb8]; };
+struct Sub4329A0_004329A0 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0;
+    virtual char v48() = 0; };
+struct Obj4329A0_004329A0 { char unknown_0x00[0xb8]; };
 struct C4329A0_004329A0 {
-  char pad_0xad[0x48]; unsigned char fl48; char pad_0x49[0x11c - 0x49]; Obj4329A0_004329A0 *o11c;
+  char unknown_0x00[0x48]; unsigned char fl48; char pad_0x49[0x11c - 0x49]; Obj4329A0_004329A0 *o11c;
   void F432900_004329A0(int *out, int mode); // 0x432900
   void F(int op, int *pcode, int *pval);
 };

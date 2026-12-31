@@ -107,37 +107,44 @@ public:
 class cISC43DPlaceableObject_00491230
 {
 public:
-	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void AddOverlay(int id);                              // +0x1c
 };
 class cISC4Occupant_00491230 : public cIGZUnknown
 {
 public:
-	SLOT(0x0c) SLOT(0x10) SLOT(0x14)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cISCPropertyHolder_00491230 *AsPropertyHolder();              // +0x18
 	virtual uint32_t GetType();                                  // +0x1c
 	virtual void GetPosition(cS3DVector3_00491230 *position);             // +0x20
-	SLOT(0x24)
+	virtual void vfn_0x24();
 	virtual void GetBoundingBox(cS3DVector3_00491230 *minimum, cS3DVector3_00491230 *maximum);   // +0x28
-	SLOT(0x2c) SLOT(0x30) SLOT(0x34) SLOT(0x38) SLOT(0x3c) SLOT(0x40) SLOT(0x44) SLOT(0x48)
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual cISC43DPlaceableObject_00491230 *GetPlaceableObject();                       // +0x4c
 };
 class cISC4BuildingOccupant_00491230 : public cIGZUnknown
 {
 public:
-	SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c) SLOT(0x20) SLOT(0x24) SLOT(0x28) SLOT(0x2c) SLOT(0x30) SLOT(0x34)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual int GetOrientation();                          // +0x38
 };
 class cISC4PropOccupant_00491230 : public cIGZUnknown
 {
 public:
-	SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c) SLOT(0x20)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual int GetOrientation();                              // +0x24
 };
 class cISC4FloraOccupant_00491230 : public cIGZUnknown
 {
 public:
-	SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c) SLOT(0x20) SLOT(0x24) SLOT(0x28) SLOT(0x2c)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c();
 	virtual int GetOrientation();                             // +0x30
 };
 
@@ -167,13 +174,13 @@ class cS3DMesh_00491230 : public cIGZUnknown
 public:
 	virtual uint32_t GetPartCount();                             // +0x0c
 	virtual cS3DMeshGeometry_00491230 *GetGeometry(uint32_t part);        // +0x10
-	SLOT(0x14)
+	virtual void vfn_0x14();
 	virtual cS3DMaterial_00491230 *GetMaterial(uint32_t part);            // +0x18
 };
 class cS3DModel_00491230 : public cIGZUnknown
 {
 public:
-	SLOT(0x0c) SLOT(0x10) SLOT(0x14)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void GetMesh(int index, void **mesh);                // +0x18
 	virtual void GetBoundingBox(cS3DBox_00491230 *bounds);                     // +0x1c
 };
@@ -181,14 +188,19 @@ public:
 class cISTEOverlayManager_00491230
 {
 public:
-	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c) SLOT(0x20) SLOT(0x24) SLOT(0x28)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual int AddShadow(cS3DTextureBinding_00491230 *texture, uint32_t vertexCount, const cS3DVector3_00491230 *positions, const cS3DVector2_00491230 *uvs, const cS3DBox_00491230 *bounds, const cS3DTransform_00491230 *transform);   // +0x2c
 };
 class cISTETerrainView_00491230
 {
 public:
-	SLOT(0x00) SLOT(0x04) SLOT(0x08) SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) SLOT(0x1c) SLOT(0x20) SLOT(0x24) SLOT(0x28)
-	SLOT(0x2c) SLOT(0x30) SLOT(0x34) SLOT(0x38) SLOT(0x3c) SLOT(0x40) SLOT(0x44)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual cISTEOverlayManager_00491230 *GetOverlayManager(int index);   // +0x48
 };
 #define SLOT4(a) SLOT(a##0) SLOT(a##4) SLOT(a##8) SLOT(a##c)
@@ -374,4 +386,3 @@ bool cSC4ModelMaker::CreateOccupantShadow(cISC4Occupant_00491230 *occupant, int 
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

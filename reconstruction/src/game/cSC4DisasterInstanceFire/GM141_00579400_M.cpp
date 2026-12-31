@@ -46,7 +46,7 @@ struct G141Srv_00579400 {
 void* G141Alloc_00579400(unsigned n);
 extern G141Srv_00579400* DAT_00b43ccc;
 struct G141F_00579400 {
-    char pad_0xad[0xcc];
+    char unknown_0x00[0xcc];
     int phase;
     void SetPhase(int v);
 };

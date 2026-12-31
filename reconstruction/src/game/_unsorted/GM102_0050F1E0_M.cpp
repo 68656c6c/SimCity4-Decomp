@@ -1,4 +1,4 @@
-void __cdecl G102G_Free90cf63(void* p);
+void RZSTLFree(void *block);
 struct G102G_0050F1E0 {
     int pad0; int pad1;
     G102G_0050F1E0* left;
@@ -12,8 +12,8 @@ void G102G_0050F1E0::Erase(G102G_0050F1E0* x) {
     while (x != 0) {
         Erase(x->right);
         G102G_0050F1E0* y = x->left;
-        if (x->vec) G102G_Free90cf63(x->vec);
-        G102G_Free90cf63(x);
+        if (x->vec) RZSTLFree(x->vec);
+        RZSTLFree(x);
         x = y;
     }
 }

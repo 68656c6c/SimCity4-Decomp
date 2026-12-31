@@ -143,4 +143,3 @@ void cSC4RigidBodySimulator2D_005BAF30::Collide()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

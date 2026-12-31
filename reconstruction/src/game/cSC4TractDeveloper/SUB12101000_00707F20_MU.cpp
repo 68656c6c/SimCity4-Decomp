@@ -18,4 +18,3 @@ void __cdecl F_00707F20_00707F20(int *first, int *last, int *tag, int depth, voi
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

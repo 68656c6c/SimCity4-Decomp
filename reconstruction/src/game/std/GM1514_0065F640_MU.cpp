@@ -1,4 +1,3 @@
-//@@block 0065F640
 #include <hash_map>
 #include <list>
 #include <set>

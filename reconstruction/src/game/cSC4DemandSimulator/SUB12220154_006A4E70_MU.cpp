@@ -132,4 +132,3 @@ void cSC4DemandSimulator_006A4E70::DoDemandIndexLinks()
 	while (!done);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 00558FA0
 #include <deque>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -12,7 +11,7 @@ extern Gl_558_00558FA0* DAT_00b43d54_00558FA0;
 struct Look_558_00558FA0 { Obj_558_00558FA0* o; int a; int b; };
 struct Path_558_00558FA0 { Obj_558_00558FA0* o; int a; };
 struct Tr_53c_00558FA0 {
-    char pad_0xad0[0x204];
+    char unknown_0x00[0x204];
     std::deque<Look_558_00558FA0> q1;
     char pad_0x22c[0x27c - 0x22c];
     std::deque<Path_558_00558FA0> q2;

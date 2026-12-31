@@ -16,4 +16,3 @@ void __cdecl SNDSYS_leavecritical_00864D30(void)
     FUN_008688a0_00864D10();
 }
 #pragma code_seg()
-// submitted: wave7-c; model claude-opus-5-5

@@ -1,11 +1,8 @@
-//@@block 0073D2B0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Vtx_73D_0073D2B0 { float h; int pad[8]; };
 struct G22T_0073D2B0 {
-    V4 V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
     virtual void GetXZ(int idx, int* x, int* z);
     char pad_0x4[0x6c - 4];
     Vtx_73D_0073D2B0* verts;
@@ -14,7 +11,7 @@ struct G22T_0073D2B0 {
     unsigned char Nb(int x, int z);
 };
 struct Flow_73D_0073D2B0 {
-    char pad_0xad0[0x14];
+    char unknown_0x00[0x14];
     G22T_0073D2B0* terrain;
     Vtx_73D_0073D2B0* water;
     int FindLowest(int idx);
@@ -27,8 +24,7 @@ struct Flow_73D_0073D2B0 {
 #pragma code_seg(".text$0073D2B0")
 int Flow_73D_0073D2B0::FindLowest(int idx)
 {
-    Vtx_73D_0073D2B0* c_310 = water;
-    if (c_310[idx].h <= 0.0f)
+    if (water[idx].h <= 0.0f)
     {
         {
             int best;
@@ -36,8 +32,7 @@ int Flow_73D_0073D2B0::FindLowest(int idx)
             {
                 int x, z;
                 best = idx;
-                int* a_117 = &x;
-                terrain->GetXZ(idx, a_117, &z);
+                terrain->GetXZ(idx, &x, &z);
                 G22T_0073D2B0* c_20 = terrain;
                 unsigned char nb = c_20->Nb(x, z);
                 CHECK_73D_0073D2B0(1, 0)

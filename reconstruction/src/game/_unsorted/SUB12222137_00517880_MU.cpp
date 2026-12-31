@@ -79,4 +79,3 @@ bool cSC4AutomataControllerManager_00517880::RemoveController(cISC4AutomataContr
 	return removed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

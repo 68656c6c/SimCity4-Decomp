@@ -5,16 +5,25 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct G696Lk_006A8420 { V1 V1 V1 virtual bool fc(void*, unsigned, void *, int, int); };
+struct G696Lk_006A8420 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool fc(void*, unsigned, void *, int, int); };
 extern G696Lk_006A8420 *DAT_00b43ca8_006A8420;
 struct G696Ar_006A8420 {
     V1 V1 V1 V1 virtual unsigned f10();
     V1 V16 V16 V16 V16 V16 V16 V1 virtual unsigned *f19c();
     V4 V1 V1 V1 virtual float *f1bc();
 };
-struct G696Pv_006A8420 { V4 V1 virtual G696Ar_006A8420 *f14(); };
-struct G696Ph_006A8420 { V4 V4 V1 virtual G696Pv_006A8420 *f24(unsigned); };
-struct G696Oj_006A8420 { V1 V1 virtual void Release(); V4 virtual G696Ph_006A8420 *f1c(); };
+struct G696Pv_006A8420 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual G696Ar_006A8420 *f14(); };
+struct G696Ph_006A8420 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual G696Pv_006A8420 *f24(unsigned); };
+struct G696Oj_006A8420 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual G696Ph_006A8420 *f1c(); };
 struct G696V_006A8420 { unsigned id; float x; float y; };
 typedef std::list<G696V_006A8420> G696List_006A8420;
 extern std::map<unsigned, G696List_006A8420> DAT_00b49008_006A8420;
@@ -78,4 +87,3 @@ void cSC4DemandSimulator_006A8420::AddToAgentEffectMap(unsigned key, G696Oj_006A
         obj->Release();
     }
 }
-// submitted: wave13-c; model claude-opus-5-5

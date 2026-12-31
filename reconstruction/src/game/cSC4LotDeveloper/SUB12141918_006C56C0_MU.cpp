@@ -94,5 +94,3 @@ float cSC4LotDeveloper_006C56C0::GetLowestOrHighestAreaAltitude(const SC4MetreRe
     return best;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// fixes-bug: old best walked the four edges in the wrong order with wrong loop bounds and reused one loop variable (x = x0; x = z0; ...)

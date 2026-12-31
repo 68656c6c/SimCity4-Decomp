@@ -115,4 +115,3 @@ void cGZFont_00899665::MakeSubstitutedString(const uint16_t *text, uint32_t coun
 	MakeSubstitutedString(out.begin(), out.size(), outText, outCount, false);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

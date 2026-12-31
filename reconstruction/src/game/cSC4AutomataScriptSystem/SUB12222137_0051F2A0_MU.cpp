@@ -1,4 +1,3 @@
-//@@block 0051F2A0
 #include <list>
 #include <vector>
 // The root interface has no vtable stores in this object (see gzcom.h).
@@ -57,4 +56,3 @@ bool cSC4AutomataScriptSystem_0051F2A0::ImportEffectTriggerList(int tableIndex, 
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

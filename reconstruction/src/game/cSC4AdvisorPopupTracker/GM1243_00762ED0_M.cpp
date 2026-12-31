@@ -1,8 +1,6 @@
-//@@block 00762ED0
-void __cdecl FUN_0090cf63(void *);
-void __cdecl FUN_005e5620(void *);
+void RZSTLFree(void *block);
 struct I762ED0 { virtual void v0(); virtual void v1(); virtual void Rel(); };
-struct V762ED0 { int *p; void Dtor(); __forceinline ~V762ED0() { Dtor(); if (p) FUN_0090cf63(p); } };
+struct V762ED0 { int *p; void Dtor(); __forceinline ~V762ED0() { Dtor(); if (p) RZSTLFree(p); } };
 struct R762ED0 { I762ED0 *i; __forceinline ~R762ED0() { if (i) i->Rel(); } };
 struct C762ED0 {
     unsigned vp0, vp4; int p8, pc; V762ED0 v; R762ED0 r;
@@ -13,7 +11,7 @@ struct C762ED0 {
 C762ED0 *C762ED0::D(unsigned flags)
 {
     this->C762ED0::~C762ED0();
-    if (flags & 1) FUN_005e5620(this);
+    if (flags & 1) operator delete(this);
     return this;
 }
 #pragma code_seg()

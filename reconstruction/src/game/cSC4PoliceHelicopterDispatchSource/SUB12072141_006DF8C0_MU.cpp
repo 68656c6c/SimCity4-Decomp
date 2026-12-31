@@ -18,7 +18,7 @@ struct Thing_006DF8C0 {
     int vt;
     char sub[8];
     char inited;
-    char pad_0xad[11];
+    char unknown_0x0d[11];
     IObj_006DF8C0* a;
     int x1c;
     IObj_006DF8C0* b;
@@ -47,4 +47,3 @@ char __fastcall FUN_006df8c0_006DF8C0(Thing_006DF8C0* t)
     }
     return 1;
 }
-// submitted: dv1-a; model claude-opus-5-5

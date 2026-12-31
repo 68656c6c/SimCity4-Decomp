@@ -53,4 +53,3 @@ bool cRZNetCommandGenerator_0081EF00::ReadCommandInput(cIGZIStream_0081EF00 *in,
     return ok;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

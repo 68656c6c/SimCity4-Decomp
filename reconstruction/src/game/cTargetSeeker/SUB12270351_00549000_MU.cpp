@@ -1,4 +1,3 @@
-//@@block 00549000
 #include <math.h>
 #include <list>
 #include <new>
@@ -98,7 +97,8 @@ public:
 class cTargetSeeker_00549000
 {
 public:
-	V4 V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void GetPosition(cS3DVector3 &position);      // +0x1c
 
 	// 0x00547AD0 and 0x00547B50, same logic as their integrated sources
@@ -264,4 +264,3 @@ bool cTargetSeeker_00549000::FindTarget(const cS3DVector3 *position)
 	return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

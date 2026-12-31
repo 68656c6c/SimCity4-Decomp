@@ -23,7 +23,7 @@ uint32_t cFontLike::GetSizeBelowBaseline()
 
 struct cSizeTiers
 {
-	char pad_0xad[0x38];
+	char unknown_0x00[0x38];
 	uint32_t size;
 	int Tier16();
 	int Tier24();
@@ -51,7 +51,7 @@ int cSizeTiers::Tier24()
 
 struct cModeBuf
 {
-	char pad_0xad[0x4c];
+	char unknown_0x00[0x4c];
 	int mode;
 	char pad_0x50[0x104 - 0x50];
 	char a[0x2c];

@@ -23,4 +23,3 @@ void lib1_A29910(unsigned char *src, int unused, unsigned char *dst, int w, int 
 	}
 }
 #pragma code_seg()
-// submitted: m2-a; model opus

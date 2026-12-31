@@ -8,7 +8,7 @@ template <int N, class B> struct Pad : Pad<N - 1, B> { virtual void f(Idx<N>, B 
 template <class B> struct Pad<0, B> : B {};
 struct cIObj16 : Pad<13, cIGZUnknown> { virtual bool v16(void *a) = 0; };
 
-struct Obj2cR { char pad_0xad[0x2c]; };
+struct Obj2cR { char unknown_0x00[0x2c]; };
 Obj2cR *__cdecl Copy8B63D0(Obj2cR *first, Obj2cR *last, Obj2cR *dest, char *, int);       // 0x008B63D0
 void __cdecl Destroy8B5ED0(Obj2cR *first, Obj2cR *last, char *);                           // 0x008B5ED0
 struct sVec2cR
@@ -30,7 +30,7 @@ struct sRing { sRing *next, *prev; };
 struct cDbgHost;
 struct cDbgBase8
 {
-	char pad_0xad0[8];
+	char unknown_0x00[8];
 	cRZAutoRefCount<cIGZUnknown> a8;
 	sVec2cR vec;
 	sRing *ring;
@@ -41,7 +41,7 @@ struct cDbgBase8
 	cRZAutoRefCount<cIObj16> a38;
 	bool fn8B68D0();
 };
-struct cHostA { char pad_0xad[8]; };
+struct cHostA { char unknown_0x00[8]; };
 struct cDbgHost : cHostA, cDbgBase8 {};
 
 #pragma code_seg(".text$008B68D0")

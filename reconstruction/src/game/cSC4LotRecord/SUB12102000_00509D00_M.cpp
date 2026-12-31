@@ -35,4 +35,3 @@ bool cSC4LotRecord::Write(cIGZOStream* s)
     s->SetUint32(m20);
     return !s->GetError();
 }
-// submitted: noratheexplora

@@ -146,6 +146,3 @@ void G21Pj::ProjectBoundingBoxToViewportRectangle(const cS3DVector3 &boxMin, con
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/SC4ViewUtilities/GM21_007F77D0_M.cpp
-// merge-vas: 007F7A40

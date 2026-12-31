@@ -36,16 +36,16 @@ public:
 protected:
     void StopDriving_00564450();
 
-    char pad_0xad00[0x1c];
+    char unknown_0x00[0x1c];
     cIGZMessageServer2_00564450* mpMS2;
-    char pad_0xad20[0x40];
+    char unknown_0x20[0x40];
     cRZAutoRefCount<cIGZUnknown> mpDriveTarget;
-    char pad_0xad64[0x28];
+    char unknown_0x64[0x28];
     cRZAutoRefCount<cISC4SoundLoop_00564450> mpEngineSound;
     cRZAutoRefCount<cISC4SoundLoop_00564450> mpIdleSound;
     cRZAutoRefCount<cISC4SoundLoop_00564450> mpSkidSound;
     cRZAutoRefCount<cISC4SoundLoop_00564450> mpHornSound;
-    char pad_0xad9c[4];
+    char unknown_0x9c[4];
     cRZAutoRefCount<cISC4SoundLoop_00564450> mpStartSound;
 };
 
@@ -73,4 +73,3 @@ void cSC4ViewInputControlPlayerDrive_00564450::EndInput()
         mpHornSound->Stop();
 }
 #pragma code_seg()
-// submitted: wave9-a; model claude-opus-5-5

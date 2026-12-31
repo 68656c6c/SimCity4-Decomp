@@ -1,4 +1,4 @@
-struct cSC4WinMiniMap_007A6650 { virtual void a0(); virtual void AddRef(); char pad_0xad[0xd4]; int sub; bool QueryInterface(unsigned id, void **out); bool Base(unsigned id, void **out); };
+struct cSC4WinMiniMap_007A6650 { virtual void a0(); virtual void AddRef(); char unknown_0x04[0xd4]; int sub; bool QueryInterface(unsigned id, void **out); bool Base(unsigned id, void **out); };
 #pragma code_seg(".text$007A6650")
 bool cSC4WinMiniMap_007A6650::QueryInterface(unsigned id, void **out)
 {

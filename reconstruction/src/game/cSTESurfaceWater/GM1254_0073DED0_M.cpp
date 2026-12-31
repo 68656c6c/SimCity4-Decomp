@@ -1,4 +1,3 @@
-//@@block 0073DED0
 #include <list>
 #include <vector>
 struct __declspec(novtable) gm1254_I0_73D { virtual void x0(); };

@@ -2,7 +2,7 @@
 #include <string>
 #include "cRZString.h"
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
-//@@block 004DF0A0
+// 004DF0A0
 #include <vector>
 bool RZCreateDirectory_007BB320(const cRZString& path);
 bool RZFileCreate_007BB320(const cRZString& path, int flags);
@@ -40,4 +40,3 @@ bool cSC4WinSnapshotAlbum_007BB320::CreateAlbum(cRZString* city, unsigned n)
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

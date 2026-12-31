@@ -4,10 +4,10 @@ struct G149Tree_004B91E0 {
     G149Node_004B91E0* head; unsigned count;
     void Erase_004676a0(G149Node_004B91E0* n);
 };
-void __cdecl G149Free_0090cf63(void* p);
+void RZSTLFree(void *block);
 struct G149Base_004B91E0 { void Body_005fafc0(); };
 struct G149Demo_004B91E0 : G149Base_004B91E0 {
-    char pad_0xad[0x70 - sizeof(G149Base_004B91E0)];
+    char unknown_0x00[0x70 - sizeof(G149Base_004B91E0)];
     G149Ref_004B91E0* r70;
     G149Ref_004B91E0* r74;
     int f78;
@@ -26,7 +26,7 @@ void G149Demo_004B91E0::Body()
         t->count = 0;
     }
     G149Node_004B91E0* h = t->head;
-    if (h) G149Free_0090cf63(h);
+    if (h) RZSTLFree(h);
     G149Ref_004B91E0* p = r74; if (p) p->Release();
     p = r70; if (p) p->Release();
     Body_005fafc0();

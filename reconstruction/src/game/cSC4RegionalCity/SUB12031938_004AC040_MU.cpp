@@ -1,5 +1,4 @@
 #include "cRZString.h"
-//@@block 004AC040
 void* __cdecl RZAlloc_004AC040(unsigned int n);          // 0x90cf54
 
 struct RbNode_004AC040 { char color; RbNode_004AC040* parent; RbNode_004AC040* left; RbNode_004AC040* right; };
@@ -129,4 +128,3 @@ cSC4RegionalCity_004AC040::cSC4RegionalCity_004AC040()
     difficulty = *(int*)(gAppData_004AC040 + 0x46c);
 }
 #pragma code_seg()
-// submitted: wave19-c; model claude-opus-5-5

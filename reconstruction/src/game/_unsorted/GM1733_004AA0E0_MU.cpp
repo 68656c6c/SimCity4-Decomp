@@ -1,16 +1,15 @@
-//@@block 004AA0E0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct G991_Stats_004AA0E0 { char pad_0xad[0x10]; double m10; double m18; };
+struct G991_Stats_004AA0E0 { char unknown_0x00[0x10]; double m10; double m18; };
 struct G991_Map_004AA0E0 { G991_Stats_004AA0E0& operator[](const long&); };
 struct G991_Msg_004AA0E0 {
     V4 V1 V1 V1 virtual void* GetCity(); virtual unsigned GetType(); V1 virtual int GetAmount();
     V16 V4 V4 V1 V1 V1 V1 virtual bool Has(int);
 };
-struct G991_RC_004AA0E0 { char pad_0xad[0x180]; G991_Map_004AA0E0 map; void Handle(G991_Msg_004AA0E0*); };
+struct G991_RC_004AA0E0 { char unknown_0x00[0x180]; G991_Map_004AA0E0 map; void Handle(G991_Msg_004AA0E0*); };
 #pragma code_seg(".text$004AA0E0")
 void G991_RC_004AA0E0::Handle(G991_Msg_004AA0E0* m)
 {

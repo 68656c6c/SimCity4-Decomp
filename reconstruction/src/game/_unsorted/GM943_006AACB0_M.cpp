@@ -1,4 +1,3 @@
-//@@block 006AACB0
 struct G320N_006AACB0 { int color; G320N_006AACB0 *parent, *left, *right; };
 void __cdecl G320Fr_006AACB0(void *p);
 struct G320Ta_006AACB0 {

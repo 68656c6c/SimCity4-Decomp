@@ -17,12 +17,14 @@ struct sScriptSource_008B4720
 	cRZAutoRefCount<cIGZLuaSourceText_008B4720> text;       // +0x3c
 	int field_0x40;
 };
-#define V4_008B4720(n) virtual void vfn_0x##n##0() = 0; virtual void vfn_0x##n##4() = 0; virtual void vfn_0x##n##8() = 0; virtual void vfn_0x##n##c() = 0;
 class cIGZLuaDebugger_008B4720 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_008B4720() = 0;
-	V4_008B4720(1) V4_008B4720(2) V4_008B4720(3) V4_008B4720(4)
+	virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+	virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+	virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+	virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
 	virtual bool GetSourceInfo(int level, void **object, cRZString *path, cRZString *name, int *line, int *, int *) = 0;   // +0x50
 };
 #undef V4
@@ -67,4 +69,3 @@ void cGZWinLuaScriptView_008B4720::SelectCurrentSource()
 	UpdateButtons_008B4720();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

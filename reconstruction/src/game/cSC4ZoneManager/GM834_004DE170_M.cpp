@@ -1,4 +1,3 @@
-//@@block 004DE170
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -8,7 +7,16 @@
 typedef unsigned int uint;
 inline void *operator new(uint, void *p) { return p; }
 struct IG { V1 virtual void AddRef(); V1 V1 V1 virtual void s5(void *, uint); V64 V16 V4 V1 V1 V1 virtual int s93(); virtual int s94(); };
-struct IZ { V1 virtual void AddRef(); V1 virtual void s3(); V4 V1 virtual void s9(int); V16 V1 virtual void s27(int); };
+struct IZ { virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual void s3();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void s9(int);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68();
+    virtual void s27(int); };
 struct __declspec(novtable) ZA { virtual void a0(); };
 struct ZB { virtual void b0(); };
 struct ZC : ZA, ZB {
@@ -23,7 +31,6 @@ extern IG *DAT_00b43d9c;
 extern IG *DAT_00b43d64;
 extern IG *DAT_00b43ccc;
 extern char DAT_00b21934;
-void *__cdecl FUN_005e55e0(uint);
 struct ZoneMgr {
     int m0; int m4; int m8; char m0c; char pad_0xd[3]; int m10; char m14; char pad_0x15[3];
     IG *m18; IG *m1c; IG *m20; IG *m24; IG *m28; IG *m2c; char pad_0x30[0x18]; IZ *m48;
@@ -59,7 +66,7 @@ char ZoneMgr::Init() {
             m10c = n;
         }
         if (!m48) {
-            IZ *z = (IZ *)new (FUN_005e55e0(0x44)) ZC;
+            IZ *z = (IZ *)new (::operator new(0x44)) ZC;
             m48 = z;
             z->AddRef();
             m48->s3();

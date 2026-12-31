@@ -338,4 +338,3 @@ int *__cdecl InitConsts(Ctx *c)
     return a;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -7,8 +7,6 @@
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
 
 cIGZFramework *RZGetFramework();
 
@@ -66,14 +64,21 @@ struct sInfo
 struct tRbNode { int color; tRbNode *parent, *left, *right; };
 struct Obj12;
 struct sMap { tRbNode *header; uint32_t count; };
-struct cMapNode { char pad_0xad[0x14]; sInfo *value; };
+struct cMapNode { char unknown_0x00[0x14]; sInfo *value; };
 struct cMapIt { cMapNode *node; };
 struct cDbgMap { cDbgMap *header; cMapIt find(const int &k); };
 template <int N, class B> struct Pad : Pad<N - 1, B> { virtual void f(Idx<N>, B *) = 0; };
 template <class B> struct Pad<0, B> : B {};
 struct sIntVec { int *b, *e, *cap; };
-struct cIObj7 : Fill<7> { virtual void v7(int a) = 0; };
-struct cIObj10 : Fill<10> { virtual int v10() = 0; };
+struct cIObj7 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
+    virtual void v7(int a) = 0; };
+struct cIObj10 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0;
+    virtual int v10() = 0; };
 tRbNode *__cdecl RbRebalanceForErase(tRbNode *node, tRbNode **root, tRbNode **leftmost, tRbNode **rightmost);   // 0x0040DAF0
 void __cdecl RZFreeF83(void *p);   // 0x005E5620 (operator delete)
 extern cIMemSvc *gMemSvc8B;   // 0x00B5C430 (name inferred)
@@ -185,5 +190,3 @@ bool Obj12::fn8B22B0(int key)
 	return r;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cGZLuaScriptServer/LuaDbg92b.cpp

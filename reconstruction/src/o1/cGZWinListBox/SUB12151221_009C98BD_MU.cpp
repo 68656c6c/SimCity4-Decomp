@@ -38,4 +38,3 @@ bool cGZWinListBox::Slot62(cIGZBuffer *img, const cRZRect *rect)
 
 
 #pragma code_seg()
-// submitted: noratheexplora

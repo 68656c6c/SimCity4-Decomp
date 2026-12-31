@@ -21,4 +21,3 @@ int lib_A2BB90(int a, int b, int c, int d)
 	return r;
 }
 #pragma code_seg()
-// submitted: m3-a; model opus

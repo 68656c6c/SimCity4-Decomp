@@ -1,4 +1,3 @@
-//@@block 005F2B30
 // rewrite: SC4QuadGrid-like RemoveElement (swap-with-last removal from every covered cell)
 #include <vector>
 #include <algorithm>

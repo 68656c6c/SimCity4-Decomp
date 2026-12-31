@@ -1,9 +1,7 @@
-//@@block 007CA200
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define VS1 virtual void VP(vslot,__COUNTER__)();
 struct GE_007CA200;
-struct Model_007CA200 { VS1 virtual void AddRef(); virtual void Release(); VS1 VS1 virtual GE_007CA200* GetGE(); virtual void SetGE(GE_007CA200*); VS1 virtual void GetBBox(void*); };
+struct Model_007CA200 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual GE_007CA200* GetGE(); virtual void SetGE(GE_007CA200*);
+    virtual void vfn_0x1c();
+    virtual void GetBBox(void*); };
 struct GE_007CA200 { virtual void Del(int); unsigned short refs; unsigned short flags; char pad_u1[0x10]; Model_007CA200* model; char bbox[0xc]; char m28[0x10]; GE_007CA200* FUN_007c3d50(); };
 struct Item_007CA200 { Model_007CA200* model; char pad_u2[0x2c]; Item_007CA200* FUN_007c2e50(Model_007CA200*, int, int, void*, void*); };
 struct IVec_007CA200 { Item_007CA200* b; Item_007CA200* e; Item_007CA200* c; void FUN_007c6fe0(Item_007CA200*); int size() const { return e - b; } };
@@ -80,4 +78,3 @@ bool R3_007CA200::InsertModel(Model_007CA200* m)
     return res;
 }
 #pragma code_seg()
-// submitted: wave22-c; model claude-opus-5-5

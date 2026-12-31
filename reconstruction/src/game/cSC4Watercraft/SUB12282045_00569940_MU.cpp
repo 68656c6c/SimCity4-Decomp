@@ -141,4 +141,3 @@ void cSC4Watercraft_00569940::Steer(float dt, cS3DTransform_00569940 *transform,
 	transform->SetPosition(step + position);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

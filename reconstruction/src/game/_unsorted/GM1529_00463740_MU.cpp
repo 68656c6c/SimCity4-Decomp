@@ -1,4 +1,3 @@
-//@@block 00463740
 struct Tag46_00463740 {};
 struct E46_00463740 { int a, b; };
 struct V46_00463740 {

@@ -1,4 +1,3 @@
-//@@block 00558510
 // cSC4Train_00558510::DoPathTick: moves the engine of a train along its path, the rear end follows the front.
 #include <math.h>
 #include <vector>
@@ -34,7 +33,6 @@ typedef std::vector<cS3DVector3_00558510> cPathPoints_00558510;
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
 class cISC4TrafficNetwork;
 extern cISC4City *DAT_00b43cec_00558510;
@@ -169,4 +167,3 @@ bool cSC4Train_00558510::DoPathTick(float elapsed)
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

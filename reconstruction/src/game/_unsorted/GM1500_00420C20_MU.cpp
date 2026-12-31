@@ -1,4 +1,3 @@
-//@@block 00420C20
 #include "cS3DVector3.h"
 
 struct Xf_420C20_00420C20 {
@@ -28,7 +27,7 @@ struct D_420C20_00420C20 : virtual B_420C20_00420C20 {
 };
 struct Own_420C20_00420C20 {
     void Place(float x, float y, float z, float alpha);
-    char pad_0xad[0x24];
+    char unknown_0x00[0x24];
     D_420C20_00420C20 *obj;
 };
 #pragma code_seg(".text$00420C20")

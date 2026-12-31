@@ -1,4 +1,3 @@
-//@@block 005EEF90
 struct G291P { void Rel_0090D031(unsigned pg); void Warn_0090CFF9(unsigned pg); };
 extern G291P PoolObj_00b0a8e4;
 struct G291A { int a0, a1; };

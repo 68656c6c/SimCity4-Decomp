@@ -1,4 +1,3 @@
-//@@block 004C3B10
 #pragma code_seg(".text$004C3B10")
 float F412i_004C3B10(unsigned a, unsigned b)
 {

@@ -14,7 +14,7 @@ struct G1232Msg_006CF5C0 {
     virtual void n20_006CF5C0(); virtual void n21_006CF5C0(); virtual void n22_006CF5C0(); virtual void n23_006CF5C0(); virtual void n24_006CF5C0(); virtual void n25_006CF5C0(); virtual void n26_006CF5C0(); virtual void n27_006CF5C0();
     virtual void n28_006CF5C0(); virtual void n29_006CF5C0(); virtual void n30_006CF5C0(); virtual void n31_006CF5C0(); virtual void n32_006CF5C0();
     virtual void SetIGZUnknown(G1232U_006CF5C0 *);
-    char pad_0xad[0x28];
+    char unknown_0x04[0x28];
     G1232Msg_006CF5C0();
     static void *operator new(unsigned n);
 };
@@ -67,7 +67,6 @@ void G91_006CF9C0_006CF5C0::UpdateCost()
 
 #pragma code_seg()
 #pragma code_seg()
-//@@block 006CF960
 // cSC4NeighborDeal setters that report through the file-static helper 006CF5C0
 struct cSC4NeighborDeal_006CF960 : G1232U_006CF5C0 {
     virtual void vfn_0xc_006CF960(); virtual void vfn_0x10_006CF960(); virtual void vfn_0x14_006CF960(); virtual void vfn_0x18_006CF960(); virtual void vfn_0x1c_006CF960(); virtual void vfn_0x20_006CF960();
@@ -94,7 +93,6 @@ void cSC4NeighborDeal_006CF960::SetAmount(int amt)
     }
 }
 #pragma code_seg()
-//@@block 006CFA50
 #pragma code_seg(".text$006CFA50")
 bool cSC4NeighborDeal_006CF960::SetFlags(uint32_t mask, bool on)
 {
@@ -111,10 +109,6 @@ bool cSC4NeighborDeal_006CF960::SetFlags(uint32_t mask, bool on)
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// merge-into: src/game/cSC4NeighborDeal/GM1740_006CF9C0_MU.cpp
-// merge-vas: 006CF960 006CFA50
-
 #include <stddef.h>
 #include <list>
 #include "cRZAutoRefCount.h"
@@ -122,7 +116,6 @@ bool cSC4NeighborDeal_006CF960::SetFlags(uint32_t mask, bool on)
 #pragma code_seg()
 // cSC4NeighborsSimulator_006D0E50::SimulateDeals: once a simulated day, moves every neighbor deal on through its states (proposed,
 // accepted, delayed, renewed, cancelled), reports each change and removes the deals that ended.
-//@@block 006D0E50
 typedef int int32_t;
 typedef G1232U_006CF5C0 cIGZUnknown;
 class cRZString;
@@ -692,5 +685,3 @@ void cSC4NeighborsSimulator_006D0E50::SimulateDeals()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-vas: 006D0E50

@@ -79,4 +79,3 @@ void cSC4Watercraft_005682F0::ApplyLean(cS3DTransform_005682F0 *transform)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

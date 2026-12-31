@@ -1,4 +1,3 @@
-//@@block 007D20E0
 #include <hash_map>
 #include <list>
 #include <stddef.h>
@@ -8,10 +7,13 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct IOcc_007D20E0 { V1 V1 virtual void Release(); };
-struct IOccAlloc_007D20E0 { V1 V1 V1 virtual void* Alloc(int); virtual void Free(void*); };
+struct IOcc_007D20E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
+struct IOccAlloc_007D20E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void* Alloc(int); virtual void Free(void*); };
 struct SvcP_007D20E0 { IOccAlloc_007D20E0* p; void Dtor(); };
-struct IFw_007D20E0 { V4 V1 virtual void QI(unsigned, unsigned, SvcP_007D20E0*); };
+struct IFw_007D20E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void QI(unsigned, unsigned, SvcP_007D20E0*); };
 IFw_007D20E0* GetFw_007D20E0();
 extern IOccAlloc_007D20E0* gAlloc_007D20E0;
 __forceinline IOccAlloc_007D20E0* GetAlloc_007D20E0() {
@@ -48,13 +50,26 @@ public:
     void destroy(pointer p) { p->~T(); }
 };
 typedef std::list<IOcc_007D20E0*, cGZAllocator_007D20E0_007D20E0<IOcc_007D20E0*> > OL_007D20E0;
-struct IPol_007D20E0 { V16 V4 virtual char Cov_007D20E0(IOcc_007D20E0*, float*, float*, float*); virtual int List(OL_007D20E0*); };
-struct IFire_007D20E0 { V16 V4 V1 virtual char Cov_007D20E0(IOcc_007D20E0*, float*, float*, float*); virtual int List(OL_007D20E0*); };
+struct IPol_007D20E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual char Cov_007D20E0(IOcc_007D20E0*, float*, float*, float*); virtual int List(OL_007D20E0*); };
+struct IFire_007D20E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual char Cov_007D20E0(IOcc_007D20E0*, float*, float*, float*); virtual int List(OL_007D20E0*); };
 struct IHE_007D20E0 { V16 V16 V4 V4 V4 V1 virtual char Cov_007D20E0(IOcc_007D20E0*, float*, float*, float*); V1 virtual void ListE(OL_007D20E0*, int); V1 virtual void ListH(OL_007D20E0*, int); };
 extern IPol_007D20E0* gPolice_007D20E0;
 extern IFire_007D20E0* gFire_007D20E0;
 extern IHE_007D20E0* gHealth_007D20E0;
-struct IEff_007D20E0 { V1 V1 virtual void Release(); V1 virtual void Stop(int); virtual char Running(); };
+struct IEff_007D20E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void Stop(int); virtual char Running(); };
 template <class T> __forceinline void SafeRelease_007D20E0(T*& p) { if (p) { T* t = p; p = 0; t->Release(); } }
 struct Entry_007D20E0 { IEff_007D20E0* val; int pad; bool flag; };
 typedef std::hash_map<unsigned, Entry_007D20E0> EffMap_007D20E0;
@@ -119,4 +134,3 @@ void cHelper_007D20E0::Finished()
     }
 }
 #pragma code_seg()
-// submitted: wave19-d; model claude-opus-5-5

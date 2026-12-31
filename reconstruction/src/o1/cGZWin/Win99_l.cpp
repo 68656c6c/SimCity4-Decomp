@@ -2,7 +2,6 @@
 // f36: cGZWin family helpers (0x99B9AC, 0x99BA3E).
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
-#define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -42,19 +41,20 @@ bool __cdecl cb99B9AC(int, int, W *w, void *p)
 struct Obj
 {
 	bool f99BA3E();
+	char unknown_0x00[0x24]; char field_0x24; char unknown_0x25[0x3f]; void *field_0x64;
 };
 #pragma code_seg(".text$0099BA3E")
 bool Obj::f99BA3E()
 {
-	if (!FLD(void *, 0x64))
+	if (!field_0x64)
 		return false;
-	bool r = ((VS6 *)FLD(void *, 0x64))->s6(0x8001);
+	bool r = ((VS6 *)field_0x64)->s6(0x8001);
 	if (r)
 	{
 		int x;
-		if (((VS26 *)FLD(void *, 0x64))->s26(&x))
-			((VS20 *)FLD(void *, 0x64))->s20(x, &FLD(char, 0x24), 0);
-		((VS7 *)FLD(void *, 0x64))->s7(0x8001);
+		if (((VS26 *)field_0x64)->s26(&x))
+			((VS20 *)field_0x64)->s20(x, &field_0x24, 0);
+		((VS7 *)field_0x64)->s7(0x8001);
 		r = true;
 	}
 	return r;

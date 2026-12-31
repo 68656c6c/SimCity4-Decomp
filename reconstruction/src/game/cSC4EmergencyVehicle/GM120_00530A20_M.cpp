@@ -1,6 +1,6 @@
-void *__cdecl G120_Alloc_0090CF54(unsigned);
+void *RZSTLAlloc(unsigned size);
 struct G120_00530A20 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     void **node;
     char pad_0x10[0x20 - 0x10];
     void **map;
@@ -14,6 +14,6 @@ void G120_00530A20::M(unsigned n)
     if (nn > (unsigned)(node - map))
         Reserve_004321B0(nn, true);
     for (unsigned i = 1; i <= nn; ++i)
-        *(node - i) = G120_Alloc_0090CF54(0x7e);
+        *(node - i) = RZSTLAlloc(0x7e);
 }
 #pragma code_seg()

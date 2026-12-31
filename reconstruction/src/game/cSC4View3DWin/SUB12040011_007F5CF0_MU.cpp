@@ -1,24 +1,23 @@
 #include <list>
 #include "cRZString.h"
-//@@block 007F5CF0
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V1 V4 V1 V4
-void* __cdecl FUN_0090cf54_007F5CF0(uint);
-void __cdecl FUN_0090cf63_007F5CF0(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct SStr_007F5CF0 {
   char* b; char* e; char* c;
-  __forceinline SStr_007F5CF0() { b = 0; e = 0; c = 0; char* p = (char*)FUN_0090cf54_007F5CF0(8); b = p; e = p; c = p + 8; *p = 0; }
-  __forceinline ~SStr_007F5CF0() { if (b) FUN_0090cf63_007F5CF0(b); }
+  __forceinline SStr_007F5CF0() { b = 0; e = 0; c = 0; char* p = (char*)RZSTLAlloc(8); b = p; e = p; c = p + 8; *p = 0; }
+  __forceinline ~SStr_007F5CF0() { if (b) RZSTLFree(b); }
 };
 struct Entry_007F5CF0 { uint id; uint prio; cRZString s1; cRZString s2; uint x; Entry_007F5CF0() {} Entry_007F5CF0(const Entry_007F5CF0& o); };
 typedef std::list<Entry_007F5CF0> EList_007F5CF0;
 struct cSC4View3DWin_007F5CF0 {
   V4 V4 V1 V4 V16 V1  V1 V1 V4 V1 V1 V1 virtual void ClearCursorText_007F5CF0(uint);
-  char pad_0xad[0x3d8];
+  char unknown_0x04[0x3d8];
   EList_007F5CF0 texts;
   void FUN_007e8e40_007F5CF0();
   void SetCursorText(uint id, uint prio, cIGZString* s1, cIGZString* s2, uint x);
@@ -70,4 +69,3 @@ void cSC4View3DWin_007F5CF0::SetCursorText(uint id, uint prio, cIGZString* s1, c
     }
     FUN_007e8e40_007F5CF0();
 }
-// submitted: wave21-c; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 0074F180
 #include <hash_map>
 #include <vector>
 #include "cS3DVector2.h"
@@ -15,10 +14,19 @@ struct TexVal_0074F180 { uint m0; Curve_0074F180 c[5]; uint a1[5]; uint a2[5]; }
 typedef std::hash_map<unsigned, TexVal_0074F180> TexMap_0074F180;
 struct TKey_0074F180 { int a, b; uint inst; };
 struct IVar_0074F180 { V4 virtual int Count(); V64 V16 V16 V4 V4 V1 V1    virtual float* Data(); };
-struct IProp_0074F180 { V4 V1 virtual IVar_0074F180* Var(); };
-struct IHold_0074F180 { V4 V4 V1 virtual IProp_0074F180* GetProp(uint); };
-struct IRes_0074F180 { V1 V1 virtual void Release(); V4 virtual IHold_0074F180* Holder(); };
-struct IRM_0074F180 { V1 V1 V1 virtual bool Get(TKey_0074F180*, uint, IRes_0074F180**, int, int); };
+struct IProp_0074F180 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual IVar_0074F180* Var(); };
+struct IHold_0074F180 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual IProp_0074F180* GetProp(uint); };
+struct IRes_0074F180 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual IHold_0074F180* Holder(); };
+struct IRM_0074F180 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Get(TKey_0074F180*, uint, IRes_0074F180**, int, int); };
 typedef std::vector<cS3DVector2> PtVec_0074F180;
 extern uint g_max_b4bc44_0074F180;
 extern uint g_hi_b4bc48_0074F180[5];
@@ -80,4 +88,3 @@ void ReadTextureInfo_0074F180(TKey_0074F180* key)
     res->Release();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

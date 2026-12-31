@@ -36,4 +36,3 @@ void Fill630_0073E630::Flood(int x, int z, int v)
     }
 }
 #pragma code_seg()
-// submitted: m3-a; model claude-opus-5-5

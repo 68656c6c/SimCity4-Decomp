@@ -1,9 +1,8 @@
-//@@block 007E4910
 #include <vector>
 struct G155T_007E4910_007E4910 { int a[9]; G155T_007E4910_007E4910(); ~G155T_007E4910_007E4910(); };
 struct G155V_007E4910_007E4910 { G155T_007E4910_007E4910 *b, *e; unsigned size() const { return e - b; } void R49d0_007E4910(unsigned n, const G155T_007E4910_007E4910 &t); void resize(unsigned n) { R49d0_007E4910(n, G155T_007E4910_007E4910()); } };
-void __cdecl G155Free_0090CF63_007E4910(void *p);
-struct G155L_007E4910_007E4910 { unsigned long *p, *e, *c; G155L_007E4910_007E4910() : p(0), e(0), c(0) {} ~G155L_007E4910_007E4910() { if (p) G155Free_0090CF63_007E4910(p); } };
+void RZSTLFree(void *block);
+struct G155L_007E4910_007E4910 { unsigned long *p, *e, *c; G155L_007E4910_007E4910() : p(0), e(0), c(0) {} ~G155L_007E4910_007E4910() { if (p) RZSTLFree(p); } };
 struct G155G_007E4910_007E4910 { int x[5]; };
 typedef std::vector<G155G_007E4910_007E4910> G155A_007E4910_007E4910;
 struct G155E_007E4910_007E4910 { int pad; G155V_007E4910_007E4910 v; int pad2; };

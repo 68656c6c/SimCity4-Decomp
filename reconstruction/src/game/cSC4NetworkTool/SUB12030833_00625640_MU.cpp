@@ -111,4 +111,3 @@ int Tool_00625640::GetCostOfSolution()
     return self->x220 + *(int*)&t + total - 0x4b400000;
 }
 #pragma code_seg()
-// submitted: wave17-c; model claude-opus-5-5

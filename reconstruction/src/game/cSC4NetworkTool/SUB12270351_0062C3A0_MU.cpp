@@ -71,4 +71,3 @@ void cSC4NetworkTool_0062C3A0::PlaceIntersection(int x, int z, unsigned long rul
 	isPreview = wasPreview;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

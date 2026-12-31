@@ -22,6 +22,7 @@ template <> struct _OKToMemCpy<float, float> { typedef __false_type _Type; stati
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #include "models/RZString.h"
 #include <hash_map>
+#include "cISC4ComponentDescription.h"
 
 // Smart pointer of the game with the copy constructor and the copy assignment that vector::erase and vector::insert expand
 // (0x00586B00, 0x005A46E0).
@@ -117,26 +118,14 @@ struct cSC4LightDescription_005A51E0                                        // 0
 };
 cIGZIStream &operator>>(cIGZIStream &stream, cSC4LightDescription_005A51E0 &description);       // 0x005AB860
 
-// Common base of the component descriptions. Its functions are declared without `= 0` so that the classes below, of which
-// only the constructor is used here, do not have to repeat them.
-class cISC4ComponentDescription_005A51E0
-{
-public:
-	virtual uint32_t GetVersion_005A51E0();
-	virtual void *Clone_005A51E0();
-	virtual void Read(cIGZIStream &stream);                     // +0x08
-	virtual void Write(void *stream);
-	virtual uint32_t AddRef();                                  // +0x10
-	virtual uint32_t Release();                                 // +0x14
-};
-class cSC4BrushDescription_005A51E0 : public cISC4ComponentDescription_005A51E0
+class cSC4BrushDescription_005A51E0 : public cISC4ComponentDescription
 {
 public:
 	cSC4BrushDescription_005A51E0();                                     // 0x005812F0
 private:
 	unsigned char pad_0x04[0x34 - 4];
 };
-class cSC4AttractorDescription_005A51E0 : public cISC4ComponentDescription_005A51E0
+class cSC4AttractorDescription_005A51E0 : public cISC4ComponentDescription
 {
 public:
 	cSC4AttractorDescription_005A51E0();                                 // 0x00580F10
@@ -144,28 +133,28 @@ private:
 	unsigned char pad_0x04[0x1c - 4];
 };
 // the other four are named after their constructors
-class cDescription_005BC9D0_005A51E0 : public cISC4ComponentDescription_005A51E0
+class cDescription_005BC9D0_005A51E0 : public cISC4ComponentDescription
 {
 public:
 	cDescription_005BC9D0_005A51E0();
 private:
 	unsigned char pad_0x04[0x50 - 4];
 };
-class cDescription_005BDF10_005A51E0 : public cISC4ComponentDescription_005A51E0
+class cDescription_005BDF10_005A51E0 : public cISC4ComponentDescription
 {
 public:
 	cDescription_005BDF10_005A51E0();
 private:
 	unsigned char pad_0x04[0x1c - 4];
 };
-class cDescription_005BE300_005A51E0 : public cISC4ComponentDescription_005A51E0
+class cDescription_005BE300_005A51E0 : public cISC4ComponentDescription
 {
 public:
 	cDescription_005BE300_005A51E0();
 private:
 	unsigned char pad_0x04[0x1c - 4];
 };
-class cDescription_00581C10_005A51E0 : public cISC4ComponentDescription_005A51E0
+class cDescription_00581C10_005A51E0 : public cISC4ComponentDescription
 {
 public:
 	cDescription_00581C10_005A51E0();
@@ -246,7 +235,7 @@ template <class T> struct tDescriptionTable_005A51E0                     // 0x20
 };
 
 // codegen-only: __forceinline; as a plain inline function cl calls it, the original has the code in place six times
-template <class T> __forceinline void ReadComponents_005A51E0(cIGZIStream &stream, cGameVector_005A51E0<cRZAutoRefCount<cISC4ComponentDescription_005A51E0> > &descriptions)
+template <class T> __forceinline void ReadComponents_005A51E0(cIGZIStream &stream, cGameVector_005A51E0<cRZAutoRefCount<cISC4ComponentDescription> > &descriptions)
 {
 	uint32_t count;
 	stream.GetUint32(count);
@@ -278,7 +267,7 @@ private:
 	tDescriptionTable_005A51E0<cSC4DecalDescription_005A51E0> mDecals;                              // +0x68
 	tDescriptionTable_005A51E0<cSC4ShakeDescription_005A51E0> mShakes;                             // +0x88
 	tDescriptionTable_005A51E0<cSC4LightDescription_005A51E0> mLights;                             // +0xa8
-	std::vector<tDescriptionTable_005A51E0<cRZAutoRefCount<cISC4ComponentDescription_005A51E0> > > mComponents;   // +0xc8
+	std::vector<tDescriptionTable_005A51E0<cRZAutoRefCount<cISC4ComponentDescription> > > mComponents;   // +0xc8
 	uint8_t mHasCameraParams;                                                   // +0xd4
 	cSC4CameraParams_005A51E0 mCameraParams;                                          // +0xd8
 	cGameVector_005A51E0<tEffectBinding_005A51E0> mEffectBindings;                                          // +0xf4
@@ -389,6 +378,3 @@ bool cSC4EffectsResource_005A51E0::Read(cIGZIStream &stream)
 	return true;
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora; model Claude Opus 5.6

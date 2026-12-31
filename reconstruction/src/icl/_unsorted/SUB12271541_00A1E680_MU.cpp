@@ -87,4 +87,3 @@ void lib_A1E680_00A1E680_00A1E680(ShapeSet_00A1E680_00A1E680 *set, int platform,
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

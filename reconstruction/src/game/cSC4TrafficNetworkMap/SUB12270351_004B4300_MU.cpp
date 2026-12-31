@@ -5,12 +5,12 @@
 #include "cISC4Occupant.h"
 #include "cCellRect.h"
 
-#define VFN4_004B4300(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
-
 class cISC4PathInfo_004B4300
 {
 public:
-	VFN4_004B4300(0x0) VFN4_004B4300(0x1) VFN4_004B4300(0x2)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30_004B4300();
 	virtual bool IsIntersection(uint32_t pathType);       // +0x34
 };
@@ -49,7 +49,9 @@ extern const tCellOffset_004B4300 DAT_00a8fdc4_004B4300[4];                 // t
 class cSC4TrafficNetworkMap_004B4300
 {
 public:
-	VFN4_004B4300(0x0) VFN4_004B4300(0x1) VFN4_004B4300(0x2)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30_004B4300(); virtual void vfn_0x34_004B4300();
 	virtual tNetworkTile_004B4300 *SafeGetTileInfoAtCell_004B4300(int x, int z);          // +0x38
 	void UpdateEdges_004B4300(cISC4NetworkOccupant *occupant, OccupantTrafficMap_004B4300::iterator entry);   // 0x004AFC20
@@ -91,4 +93,3 @@ void cSC4TrafficNetworkMap_004B4300::AddOccupant(cISC4NetworkOccupant *occupant)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

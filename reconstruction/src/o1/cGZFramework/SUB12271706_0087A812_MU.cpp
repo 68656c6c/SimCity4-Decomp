@@ -201,4 +201,3 @@ void cGZFramework_0087A812::OnIdle()
 	--pendingIdleFrames;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,4 +1,3 @@
-//@@block 004E5370
 #include <vector>
 #include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
@@ -9,11 +8,16 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct cAmbienceCellFilter_004E5370 : cIGZUnknown { V1 V1 virtual bool IsMatch(int x, int z); };                 // +0x14
+struct cAmbienceCellFilter_004E5370 : cIGZUnknown { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual bool IsMatch(int x, int z); };                 // +0x14
 struct cFilterList_004E5370 { cIGZUnknown **items; char pad_0x4[8]; int count; };
 struct cGroupLayer_004E5370 { bool AddInstance(const cS3DVector3 &position, int flags); };   // 0x4F0E80
 struct cCoordinateConverter_004E5370 { V16 V16 V16 V16 V16 V16 V1 virtual void CellCornerToPosition(int x, int z, float *px, float *pz); };   // +0x184
-struct cTerrain_004E5370 { V4 V4 V4 V1 virtual float GetAltitude(float x, float z); };   // +0x34
+struct cTerrain_004E5370 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual float GetAltitude(float x, float z); };   // +0x34
 extern cCoordinateConverter_004E5370 *gCoordinates_004E5370;   // 0x00B43CEC
 extern cTerrain_004E5370 *gTerrain_004E5370;                   // 0x00B43CF4
 extern int gLastCellX_004E5370;                       // 0x00B09810
@@ -24,7 +28,11 @@ extern float gCellPositionZ_004E5370;                 // 0x00B21970
 class cSC4AudioAmbienceLayer_004E5370
 {
 public:
-    V16 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
     virtual bool IsActive_004E5370();                 // +0x4c
     char pad_0x4[0x24];
     cGroupLayer_004E5370 *occupantGroup;              // +0x28
@@ -114,4 +122,3 @@ bool cSC4AudioAmbienceLayer_004E5370::HandleCell(int x, int z)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

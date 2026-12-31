@@ -32,8 +32,3 @@ cS3DFloat_006F9670 cSC4ResidentialSimulator_006F9670::ChanceOfSchoolStrike()
     return acc;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// improves: 006F9670
-// submitted: ploppable-llama; model claude-opus-5-5
-// improves: 006F9670
-// submitted: alfrothull; model claude-opus-5-6

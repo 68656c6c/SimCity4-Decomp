@@ -25,11 +25,10 @@ struct cRZRandom_0042A700 { int seed; uint32_t RandomUint32Uniform(uint32_t limi
 extern cISC4City_0042A700 *DAT_00b43cec_0042A700;
 extern cISC4PropManager_0042A700 *DAT_00b43d10_0042A700;
 extern char PTR_FUN_00a84b44, PTR_FUN_00a84b2c_0042A700;
-void *FUN_005e55e0_0042A700(unsigned);
 struct cFilterBase_0042A700 { void Construct(); };   // 0x5EA080
 inline cIGZUnknown *NewResidenceFilter_0042A700()
 {
-	char *filter = static_cast<char *>(FUN_005e55e0_0042A700(0x10));
+	char *filter = static_cast<char *>(operator new(0x10));
 	if (filter)
 	{
 		// TODO(layout): the filter's two vtable pointers and its flag at +0xc
@@ -144,4 +143,3 @@ bool cSC4MySim_0042A700::FindNewResidence()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

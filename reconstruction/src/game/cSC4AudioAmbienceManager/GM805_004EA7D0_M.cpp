@@ -1,21 +1,26 @@
-//@@block 004EA7D0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct Hold;
-struct Occ { V4 V1 V1 virtual Hold *Props(); };
-struct Sim { V4 V1 virtual char Has(Occ *o); };
+struct Occ {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual Hold *Props(); };
+struct Sim {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char Has(Occ *o); };
 struct Vec3 { int b; int e; int c; };
-struct LotMgr { V4 V4 V4 V1 V1 virtual int GetLot(Occ *o); };
+struct LotMgr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual int GetLot(Occ *o); };
 extern LotMgr *DAT_00b43d08;
 char __cdecl GetB_5FD390(Hold *h, unsigned id, char *out);
 char __cdecl GetU_5FD480(Hold *h, unsigned id, unsigned *out);
 char __cdecl GetV_5FFCC0(Hold *h, unsigned id, Vec3 *out);
-void __cdecl Del_90CF63(void *p);
+void RZSTLFree(void *block);
 struct cSC4AudioAmbienceManager_004EA7D0 {
-	char pad_0xad[0x118];
+	char unknown_0x00[0x118];
 	Sim *sim;
 	int cnt;
 	char AddSnd(Occ *o, unsigned v, int f);
@@ -42,7 +47,7 @@ void cSC4AudioAmbienceManager_004EA7D0::HandleInsertOccupant(Occ *o)
 		if (GetU_5FD480(h, 0xc9b93a56, &v)) AddSnd(o, v, 0);
 		if (GetU_5FD480(h, 0xca19d7ca, &v) || GetU_5FD480(h, 0xa4c13cb, &v) || GetU_5FD480(h, 0x4a4c132e, &v))
 			Update(DAT_00b43d08->GetLot(o), -1, -1);
-		if (vec.b) Del_90CF63((void *)vec.b);
+		if (vec.b) RZSTLFree((void *)vec.b);
 	}
 }
 #pragma code_seg()

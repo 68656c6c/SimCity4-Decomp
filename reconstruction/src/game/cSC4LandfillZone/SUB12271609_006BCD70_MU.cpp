@@ -5,8 +5,6 @@
 #include "cISC4OccupantManager.h"
 #include "cISC4ZoneManager.h"
 
-#define SLOT_006BCD70(n) virtual void vfn_0x##n();
-#define SLOT4_006BCD70(n) SLOT_006BCD70(n##0) SLOT_006BCD70(n##4) SLOT_006BCD70(n##8) SLOT_006BCD70(n##c)
 // one bit for each cell
 class cRZCellMapBool_006BCD70
 {
@@ -48,7 +46,8 @@ class cISC4NetworkOccupant_006BCD70;
 class cISC4TrafficNetwork
 {
 public:
-	SLOT4_006BCD70(0) SLOT4_006BCD70(1)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual cISC4NetworkOccupant_006BCD70 *FindNetworkTile(int x, int z, uint32_t networkFlags, bool flag);   // +0x20
 };
 extern cISC4City *DAT_00b43cec_006BCD70;
@@ -108,4 +107,3 @@ void cSC4LandfillZone_006BCD70::PopulateZone()
 		}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

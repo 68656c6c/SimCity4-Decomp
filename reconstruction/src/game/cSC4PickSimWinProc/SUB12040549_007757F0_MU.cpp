@@ -1,5 +1,4 @@
 #include <string>
-//@@block 007757F0
 struct __declspec(novtable) ZIS_7757F0_007757F0 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
 class RZS_7757F0_007757F0 : public ZIS_7757F0_007757F0, public std::string {
 public:
@@ -86,7 +85,7 @@ struct App_7757F0_007757F0 {
     virtual void GetDataPath(RZS_7757F0_007757F0 *out);
 };
 extern App_7757F0_007757F0 *g_app_7757F0_007757F0;
-struct Sim_7757F0_007757F0 { unsigned long id; RZS_7757F0_007757F0 file; char desc[0x14]; bool female; unsigned char age; char pad_0xad[2]; };
+struct Sim_7757F0_007757F0 { unsigned long id; RZS_7757F0_007757F0 file; char desc[0x14]; bool female; unsigned char age; char unknown_0x2e[2]; };
 struct PickSim_7757F0_007757F0 {
     char pad_u1[0x10];
     Owner_7757F0_007757F0 *owner;
@@ -149,4 +148,3 @@ void PickSim_7757F0_007757F0::PickHead(int n)
     current = idx;
 }
 #pragma code_seg()
-// submitted: wave25-c; model claude-opus-5-5

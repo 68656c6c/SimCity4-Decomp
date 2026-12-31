@@ -101,4 +101,3 @@ bool cSC4NeighborsSimulator_006D0520::CreateDealProposition(uint32_t dealType, u
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

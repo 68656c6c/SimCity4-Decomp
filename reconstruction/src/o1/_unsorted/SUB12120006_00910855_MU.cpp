@@ -21,4 +21,3 @@ uint32_t __cdecl RZCharsToBytes_00910855(const char *text, uint32_t count, int e
 	return total;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

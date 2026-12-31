@@ -139,4 +139,3 @@ bool cClassA2FFB5D3_0090B732::M05(const cIGZString &name, cIGimexSurface *surf, 
 	return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

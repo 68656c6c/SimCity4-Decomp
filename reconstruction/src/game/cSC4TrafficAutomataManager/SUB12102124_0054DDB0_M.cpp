@@ -3,14 +3,19 @@
 #define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
 struct cCell { int x; int z; int x1; int z1; };
 struct cIOccInfo {
-    V4(a) V4(b) virtual void c0(); virtual void c1(); virtual void c2();
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void c0(); virtual void c1(); virtual void c2();
     virtual void GetCell(cCell* out);   // +0x2c
 };
 struct cIOcc {
     V16(a) V16(b) V16(c) virtual cIOccInfo* GetInfo();   // +0xc0
 };
 struct cHeightSource {
-    V4(a) V4(b) V4(c) virtual unsigned short* GetHeights(int x, int z, int kind, bool flip);   // +0x30
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void vfn_0x2c();
+    virtual unsigned short* GetHeights(int x, int z, int kind, bool flip);   // +0x30
 };
 struct TS_0054DDB0 {
     V16(a) V16(b) V16(c) V16(d) V16(e) V4(f) virtual void g0(); virtual void g1(); virtual void g2();
@@ -57,4 +62,3 @@ void TS_0054DDB0::BuildMatrix(cIOcc* occ, unsigned a, unsigned type, float b, fl
             out++;
         }
 }
-// submitted: noratheexplora; model claude-opus-5-5

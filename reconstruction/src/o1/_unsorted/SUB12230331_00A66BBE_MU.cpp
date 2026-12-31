@@ -14,4 +14,3 @@ MpegDecoder_00A66BBE::~MpegDecoder_00A66BBE()
     if (open)
         Close();
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

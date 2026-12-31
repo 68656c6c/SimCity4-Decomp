@@ -200,4 +200,3 @@ bool cGZWinGrid_009AC741::SetCellFont(int32_t column, int32_t row, cIGZUnknown *
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

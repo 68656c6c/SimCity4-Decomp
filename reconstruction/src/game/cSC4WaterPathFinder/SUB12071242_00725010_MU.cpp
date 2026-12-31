@@ -1,5 +1,4 @@
-void *__cdecl Alloc_005E55E0_00725010(unsigned);
-struct Nd_725010_00725010 { unsigned short key; char pad_0xad[0xe]; char b10; char b11; char pad_0xad2[6]; Nd_725010_00725010 *next; };
+struct Nd_725010_00725010 { unsigned short key; char unknown_0x02[0xe]; char b10; char b11; char unknown_0x12[6]; Nd_725010_00725010 *next; };
 struct V_725010_00725010 { char **b, **e, **c; void PB_007EBD30(char **v); unsigned size() const { return e - b; } char *&operator[](unsigned i) { return b[i]; } };
 struct H_725010_00725010 {
     Nd_725010_00725010 *buckets[0xc07];
@@ -14,7 +13,7 @@ struct H_725010_00725010 {
         {
             if (++idx == pages.size())
             {
-                char *p = (char *)Alloc_005E55E0_00725010(0x1c000);
+                char *p = (char *)operator new(0x1c000);
                 pages.PB_007EBD30(&p);
             }
             cur = pages[idx];
@@ -41,4 +40,3 @@ Nd_725010_00725010 *H_725010_00725010::Get(unsigned short key)
     return n;
 }
 #pragma code_seg()
-// submitted: x1-a; model claude-opus-5-5

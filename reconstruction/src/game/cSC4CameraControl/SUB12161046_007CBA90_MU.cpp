@@ -290,6 +290,3 @@ bool CamCtl_7CD_007CBA90::Move_007CBA90(float angle, float dist)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4CameraControl/SUB12161046_007CBA90_MU.cpp
-// merge-vas: 007CD330

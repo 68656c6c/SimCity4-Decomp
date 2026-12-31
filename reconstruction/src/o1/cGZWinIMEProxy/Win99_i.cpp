@@ -1,8 +1,6 @@
 // flags: o1
 // f36: IME text edit window class family 0x995043-0x9960ED (raw vptr stores, stand-in structs).
 typedef unsigned int uint32_t;
-#define FLD(t, o) (*(t *)((char *)this + (o)))
-#define VF(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -47,6 +45,8 @@ struct Obj
 	void c99526f();
 	void c995c3c();
 	void f995B24(const void *, uint32_t);
+	uint32_t field_0x00; uint32_t field_0x04; uint32_t field_0x08; char unknown_0x0c[0x4]; char field_0x10; char unknown_0x11[0xb];
+	void *field_0x1c; char unknown_0x20[0x70]; uint32_t field_0x90; char unknown_0x94[0x4]; void *field_0x98;
 };
 
 #pragma code_seg(".text$009952EF")
@@ -86,8 +86,8 @@ void Obj::f9958F0(uint32_t n)
 #pragma code_seg(".text$00995B8F")
 void Obj::f995B8F()
 {
-	if (FLD(void *, 0x1c)) RZSTLFree(FLD(void *, 0x1c));
-	((Obj *)&FLD(char, 0x10))->d9965ee();
+	if (field_0x1c) RZSTLFree(field_0x1c);
+	((Obj *)&field_0x10)->d9965ee();
 }
 #pragma code_seg(".text$00995D21")
 Obj *Obj::f995D21(uint32_t flags)
@@ -100,10 +100,10 @@ Obj *Obj::f995D21(uint32_t flags)
 #pragma code_seg(".text$00995DFC")
 void Obj::f995DFC()
 {
-	FLD(uint32_t, 0) = 0xadc018;
-	FLD(uint32_t, 4) = 0xadbfe0;
-	FLD(uint32_t, 8) = 0xadbfc8;
-	FLD(uint32_t, 0x90) = 0xadbfb8;
+	field_0x00 = 0xadc018;
+	field_0x04 = 0xadbfe0;
+	field_0x08 = 0xadbfc8;
+	field_0x90 = 0xadbfb8;
 	*(Obj **)0xbac004 = 0;
 	f995BA9();
 }
@@ -112,11 +112,11 @@ bool Obj::f995EEE(bool a)
 {
 	if (a != ((VS10 *)this)->s10() && !a)
 	{
-		void *c = ImmGetContext(FLD(void *, 0x98));
+		void *c = ImmGetContext(field_0x98);
 		if (c)
 		{
 			int r = ImmNotifyIME(c, 0x15, 4, 0);
-			ImmReleaseContext(FLD(void *, 0x98), c);
+			ImmReleaseContext(field_0x98, c);
 			return r != 0;
 		}
 	}
@@ -125,9 +125,9 @@ bool Obj::f995EEE(bool a)
 #pragma code_seg(".text$00995F41")
 bool Obj::f995F41(const void *s, uint32_t n)
 {
-	if (FLD(void *, 0x98))
+	if (field_0x98)
 	{
-		void *c = ImmGetContext(FLD(void *, 0x98));
+		void *c = ImmGetContext(field_0x98);
 		if (ImmSetCompositionStringW(c, 9, s, n * 2, 0, 0))
 		{
 			f995B24(s, n);
@@ -139,11 +139,9 @@ bool Obj::f995F41(const void *s, uint32_t n)
 #pragma code_seg(".text$009960ED")
 Obj *Obj::f9960ED(uint32_t flags)
 {
-	FLD(uint32_t, 0) = 0xadbf80;
+	field_0x00 = 0xadbf80;
 	if (flags & 1)
 		operator delete[](this);
 	return this;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cGZWinIMEProxy/Win99_i.cpp

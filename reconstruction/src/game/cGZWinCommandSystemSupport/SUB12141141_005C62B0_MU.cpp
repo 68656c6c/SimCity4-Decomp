@@ -1,12 +1,8 @@
 #include "cRZString.h"
-//@@block 005C62B0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct cIGZMessage_005C62B0 {
-    V1 virtual void AddRef(); virtual void Release(); V4 V1
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+        virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+        virtual void vfn_0x1c();
     virtual void Set(int code, int data, int mods, int extra);   // +0x20
 };
 struct cKeyMessage_005C62B0 : cIGZMessage_005C62B0 { cKeyMessage_005C62B0(); };     // 0x989c10
@@ -21,8 +17,13 @@ struct MsgPool_005C62B0 {
     void Grow_005C62B0();              // 0x5a61b0
     __forceinline void *Alloc() { if (!head) Grow_005C62B0(); void *p = head; head = *(void **)p; return p; }
 };
-struct cIGZMouse_005C62B0 { V16 virtual int GetX(); virtual int GetY(); };
-struct cIGZMsgTarget_005C62B0 { V1 V1 V1 virtual void Post(cIGZMessage_005C62B0 *m); };
+struct cIGZMouse_005C62B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual int GetX(); virtual int GetY(); };
+struct cIGZMsgTarget_005C62B0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Post(cIGZMessage_005C62B0 *m); };
 extern "C" char DAT_00a80810_005C62B0;
 extern MsgPool_005C62B0 DAT_00b17acc_005C62B0;
 extern MsgPool_005C62B0 DAT_00b17abc_005C62B0;
@@ -134,6 +135,3 @@ void Sup_005C62B0::FUN_005c62b0(int kind, int sub, int a3, int a4, int a5)
     }
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora

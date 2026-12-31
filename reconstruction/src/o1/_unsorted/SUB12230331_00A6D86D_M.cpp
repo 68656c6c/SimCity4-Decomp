@@ -18,4 +18,3 @@ WordContainer* WordContainer::Destroy(unsigned flags)
         ::operator delete(this);
     return this;
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

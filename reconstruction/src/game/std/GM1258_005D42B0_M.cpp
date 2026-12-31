@@ -1,4 +1,3 @@
-//@@block 005D42B0
 #include <map>
 #include <set>
 struct E5D42 { int x, y; bool operator<(const E5D42 &o) const { return x < o.x; } };

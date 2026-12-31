@@ -23,7 +23,7 @@ struct G147I_006A9FD0 {
 	}
 };
 struct G147T_006A9FD0 {
-	char pad_0xad[0x4c];
+	char unknown_0x00[0x4c];
 	G147N_006A9FD0 *hdr;
 	long long Total();
 };

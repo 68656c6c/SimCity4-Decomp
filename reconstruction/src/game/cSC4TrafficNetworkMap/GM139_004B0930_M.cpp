@@ -1,7 +1,7 @@
 struct G139R_004B0930 { int *b; int *e; int p8; unsigned short idx; };
 struct G139N_004B0930 { G139N_004B0930 *next; unsigned key; G139R_004B0930 r[1]; };
 struct G139Vc_004B0930 { G139N_004B0930 **b; G139N_004B0930 **e; unsigned size() { return e - b; } G139N_004B0930 *&at(unsigned i) { return b[i]; } };
-struct cSC4TrafficNetworkMap_004B0930 { char pad_0xad[0x44]; G139Vc_004B0930 tv;
+struct cSC4TrafficNetworkMap_004B0930 { char unknown_0x00[0x44]; G139Vc_004B0930 tv;
     G139N_004B0930 *Find(unsigned key) {
         G139N_004B0930 *n = tv.at(key % tv.size());
         while (n) {

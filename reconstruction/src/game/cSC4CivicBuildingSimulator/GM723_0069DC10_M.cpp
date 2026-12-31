@@ -1,15 +1,25 @@
-//@@block 0069DC10
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct ICivicObj { V1 virtual void Add(); virtual void Rel(); V1 V1 virtual void Init5(unsigned, unsigned); V4 V1 V1 V1 virtual void Init13(void*); };
-struct ICivicReg { V16 V4 V4 V1 virtual ICivicObj* Create(unsigned, unsigned); V1 V1 virtual unsigned Get(unsigned); };
-struct IMsgServ { V4 V1 virtual void Add(void*, unsigned); };
+struct ICivicObj { virtual void vfn_0x00(); virtual void Add(); virtual void Rel(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void Init5(unsigned, unsigned);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void Init13(void*); };
+struct ICivicReg {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60();
+    virtual ICivicObj* Create(unsigned, unsigned); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual unsigned Get(unsigned); };
+struct IMsgServ {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Add(void*, unsigned); };
 struct ICivicPtr { void FUN_00424e70(); };
-struct IQuery { V4 V1 virtual void Query(unsigned, unsigned, void**); };
+struct IQuery {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Query(unsigned, unsigned, void**); };
 struct cRZStringL {
     void* vt; char* p; int a, b, c;
     int FUN_00408480(const char*);
@@ -17,9 +27,15 @@ struct cRZStringL {
 };
 extern char PTR_FUN_00a80810;
 extern char DAT_00b0d1ec;
-void FUN_0090cf63(void*);
-__forceinline cRZStringL::~cRZStringL() { vt = &PTR_FUN_00a80810; if (p) FUN_0090cf63(p); }
-struct ICivicLua { V16 V1 V1 V1 virtual void Bind(void*, int, int, int); };
+void RZSTLFree(void *block);
+__forceinline cRZStringL::~cRZStringL() { vt = &PTR_FUN_00a80810; if (p) RZSTLFree(p); }
+struct ICivicLua {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void Bind(void*, int, int, int); };
 extern ICivicReg* DAT_00b43d64;
 extern IMsgServ* DAT_00b43ccc;
 extern ICivicLua* DAT_00b43d5c;
@@ -28,7 +44,7 @@ int FUN_0068c180(void*, const char*, int, int, int, void*);
 int FUN_0058de80(void*, const char*, void*, void*, int, void*, void*);
 int FUN_0069d740(...);
 struct cCivicSim {
-    char pad_0xad0[4]; char m4[0xc]; char m10; char pad_0xad11[3]; ICivicObj* m14;
+    char unknown_0x00[4]; char m4[0xc]; char m10; char unknown_0x11[3]; ICivicObj* m14;
     bool Init();
 };
 #pragma code_seg(".text$0069DC10")

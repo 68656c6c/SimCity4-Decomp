@@ -287,4 +287,3 @@ void cSC4SubBudgetWindow_0077C660::initOrdinanceBudget(cIGZWin* w)
 		w->GetChildWindowFromIDRecursive(0x454)->SetFlag(1, false);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 00614200
 struct L1V { float x, y, z; unsigned char c0, c1, c2, c3; float u, v; };
 #pragma code_seg(".text$00614200")
 L1V __cdecl L1Lerp(const L1V &a, const L1V &b, float t)

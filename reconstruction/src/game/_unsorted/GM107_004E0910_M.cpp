@@ -1,7 +1,7 @@
 #include "cRZTimer.h"
 extern const float DAT_00a867ac;
 struct G107_004E0910 {
-    char pad_0xad[0x100];
+    char unknown_0x00[0x100];
     cRZTimer timer;
     float fps;
     char pad_0x11c[0x150 - 0x11c];

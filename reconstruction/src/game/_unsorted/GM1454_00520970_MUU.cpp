@@ -1,6 +1,5 @@
-//@@block 00520970
 struct S52 { void *vt; char *b, *e, *c; int rc; };
-void * __cdecl FUN_0090cf54_00520970_00520970(unsigned);
+void *RZSTLAlloc(unsigned size);
 S52 * __cdecl FUN_0044d6e0_00520970_00520970(const S52 *, const S52 *, S52 *, char *);
 S52 * __cdecl FUN_0051ff00_00520970_00520970(const S52 *, const S52 *, S52 *, char *, int);
 void __cdecl FUN_00418eb0_00520970_00520970(S52 *, S52 *);
@@ -19,7 +18,7 @@ V52_00520970_00520970 *V52_00520970_00520970::Assign(const V52_00520970_00520970
         unsigned xlen = xe - xb;
         if (xlen > (unsigned)(c - b))
         {
-            S52 *tmp = xlen != 0 ? (S52 *)FUN_0090cf54_00520970_00520970(xlen * sizeof(S52)) : 0;
+            S52 *tmp = xlen != 0 ? (S52 *)RZSTLAlloc(xlen * sizeof(S52)) : 0;
             FUN_0044d6e0_00520970_00520970(xb, xe, tmp, (char *)&xe);
             Dtor_00520970_00520970();
             b = tmp;

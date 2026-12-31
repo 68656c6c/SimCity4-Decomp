@@ -119,4 +119,3 @@ cSC4AdvisorSystem_0041A990::cSC4AdvisorSystem_0041A990()
 	mReloadTimer_0041A990.Start();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -24,13 +24,17 @@ public:
 class cIIDReceiver_005276A0
 {
 public:
-	SLOT4_005276A0(0) SLOT4_005276A0(1) SLOT4_005276A0(2) SLOT4_005276A0(3)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void SetIDs(const tIDVector_005276A0 &ids);                   // +0x40
 };
 class cIIDReceiverSource_005276A0
 {
 public:
-	SLOT4_005276A0(0) SLOT_005276A0(10)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual cIIDReceiver_005276A0 *GetReceiver(void *key);                // +0x14
 };
 class cISC4City_005276A0
@@ -44,14 +48,22 @@ extern cISC4City_005276A0 *gCity_005276A0;                                      
 class cISC4OccupantManager_005276A0
 {
 public:
-	SLOT4_005276A0(0) SLOT4_005276A0(1) SLOT4_005276A0(2) SLOT4_005276A0(3) SLOT4_005276A0(4) SLOT4_005276A0(5) SLOT4_005276A0(6) SLOT_005276A0(70) SLOT_005276A0(74)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual bool vfn_0x78(uint32_t id);
 };
 extern cISC4OccupantManager_005276A0 *gOccupantManager_005276A0;                   // 0x00B43D44
 class cISC4Occupant_005276A0
 {
 public:
-	SLOT4_005276A0(0) SLOT_005276A0(10)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual void *vfn_0x14(const void *key, int flags);
 };
 extern const char kReceiverKey_005276A0[];                                // 0x00B227E8, TODO(layout): type unknown
@@ -121,4 +133,3 @@ void cSC4CitySituationManager_005276A0::ActivateSituation()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

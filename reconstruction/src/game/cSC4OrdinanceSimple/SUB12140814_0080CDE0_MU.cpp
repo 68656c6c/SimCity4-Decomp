@@ -1,17 +1,11 @@
-//@@block 0080CDE0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-void* FUN_0090cf54_0080CDE0(int);
-void FUN_0090cf63_0080CDE0(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern void* PTR_FUN_00a80810_0080CDE0;
-struct Iface_0080CDE0 { V1 V1 virtual void a2(); };
-struct Svc_0080CDE0 { V1 V1 V1 virtual char a3(void*, unsigned int, Iface_0080CDE0**, int, int); };
+struct Iface_0080CDE0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void a2(); };
+struct Svc_0080CDE0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char a3(void*, unsigned int, Iface_0080CDE0**, int, int); };
 extern Svc_0080CDE0* DAT_00b43ca8_0080CDE0;
-struct Emb_0080CDE0 { V1 V1 V1 virtual void a3(void*); };
-struct Emb2_0080CDE0 { V1 V1 V1 virtual void a3(const char*, int); void FUN_00424380(void*); };
+struct Emb_0080CDE0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void a3(void*); };
+struct Emb2_0080CDE0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void a3(const char*, int); void FUN_00424380(void*); };
 struct S1_0080CDE0 {
   void* vt; char* b; char* e; char* c; int rc;
   int FUN_0090e4b6();
@@ -29,7 +23,15 @@ char FUN_005fd4f0_0080CDE0(void*, unsigned int, void*);
 char FUN_005fd390_0080CDE0(void*, unsigned int, void*);
 int FUN_0090f574_0080CDE0(void*, const char*, ...);
 struct cSC4OrdinanceSimple_0080CDE0 {
-  V16 V4 V4 V4 V1 V1 virtual void a30_0080CDE0(void*);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+  virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+  virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+  virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+  virtual void vfn_0x70(); virtual void vfn_0x74();
+  virtual void a30_0080CDE0(void*);
   int p4; char props[0x14]; int f1c; char pad_0x20[0x18]; int f38;
   int v3c; char* f40; char* f44; char pad_0x48[8];
   int v50; char* f54; char* f58; char pad_0x5c[8];
@@ -55,7 +57,7 @@ char cSC4OrdinanceSimple_0080CDE0::FromData(void* stream)
         s1.e = 0;
         s1.c = 0;
         {
-            char* p = (char*)FUN_0090cf54_0080CDE0(8);
+            char* p = (char*)RZSTLAlloc(8);
             s1.b = p;
             s1.e = p;
             s1.c = p + 8;
@@ -77,7 +79,7 @@ char cSC4OrdinanceSimple_0080CDE0::FromData(void* stream)
             tmp.vt = &PTR_FUN_00a80810_0080CDE0;
             if (tmp.b != 0)
             {
-                FUN_0090cf63_0080CDE0(tmp.b);
+                RZSTLFree(tmp.b);
             }
         }
         if (f40 == f44)
@@ -99,7 +101,7 @@ char cSC4OrdinanceSimple_0080CDE0::FromData(void* stream)
             tmp.vt = &PTR_FUN_00a80810_0080CDE0;
             if (tmp.b != 0)
             {
-                FUN_0090cf63_0080CDE0(tmp.b);
+                RZSTLFree(tmp.b);
             }
         }
         if (f54 == f58)
@@ -117,13 +119,12 @@ char cSC4OrdinanceSimple_0080CDE0::FromData(void* stream)
         FUN_005fd4b0_0080CDE0(pr, 0x28ebbc39, f80);
         FUN_005fd4f0_0080CDE0(pr, 0x28ebbc3a, &f88);
         FUN_005fd480_0080CDE0(pr, 0x28ebbc3b, &f8c);
-        void* a_14 = &f90;
-        FUN_005fd390_0080CDE0(pr, 0x28ebbc3c, a_14);
+        FUN_005fd390_0080CDE0(pr, 0x28ebbc3c, &f90);
         r = 1;
         s1.vt = &PTR_FUN_00a80810_0080CDE0;
         if (s1.b != 0)
         {
-            FUN_0090cf63_0080CDE0(s1.b);
+            RZSTLFree(s1.b);
         }
     }
     if (out != 0)
@@ -133,4 +134,3 @@ char cSC4OrdinanceSimple_0080CDE0::FromData(void* stream)
     return r;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -82,4 +82,3 @@ bool cSC4ModelBackgroundLoader_0048D800::ProcessLoadedCells()
 	return loadedCells.empty();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

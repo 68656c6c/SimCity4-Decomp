@@ -139,6 +139,3 @@ void cSC4DemandSimulator_006A8FF0::ExportDemand()
 	city->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 006A8FF0
-// submitted: noratheexplora; model Claude Opus 5.6

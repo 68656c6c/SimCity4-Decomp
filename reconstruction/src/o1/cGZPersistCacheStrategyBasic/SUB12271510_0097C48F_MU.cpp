@@ -119,4 +119,3 @@ bool cGZPersistCacheStrategyBasic_0097C48F::GarbageCollect()
 	return releasedCount != 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

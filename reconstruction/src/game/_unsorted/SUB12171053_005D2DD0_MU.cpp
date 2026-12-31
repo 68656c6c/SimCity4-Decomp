@@ -1,7 +1,6 @@
 #include <map>
 #include "cIGZCOM.h"
 #include "gzcom.h"
-//@@block 005D2DD0
 cIGZCOM *__fastcall GZCOM_005D2DD0_005D2DD0();
 struct RefC_005D2DD0_005D2DD0 {
     cIGZUnknown *p;
@@ -48,4 +47,3 @@ bool C8_005D2DD0::F(cIGZUnknown **out, unsigned id, unsigned clsid)
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

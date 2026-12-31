@@ -78,4 +78,3 @@ bool cSC4WinLotConfigurationEditor_00483B20::CreateNewLotConfiguration()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

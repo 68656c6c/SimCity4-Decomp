@@ -1,17 +1,15 @@
-//@@block 0076A880
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct W818 { V1 V1 virtual void Release(); V1 V1 virtual int Id(); V16 V16 V4 V4 V1 virtual int X(); V16 V4 V4 V1 V1 V1 virtual void Set(int, int); };
 struct Fac818 { V16 V16 V4 V1 virtual char Q(unsigned, unsigned, void*); };
-struct Dlg818 { V1 V1 V1 virtual Fac818* Get(); };
+struct Dlg818 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Fac818* Get(); };
 struct Main818 { V16 V16 V4 virtual int Cur(); virtual void SetCur(int); };
 Main818* FUN_00913c46();
 struct Est818 {
-    char pad_0xad[0x1c];
+    char unknown_0x00[0x1c];
     Dlg818* d;
     char FUN_0076a530();
     void FUN_0076a430(int);

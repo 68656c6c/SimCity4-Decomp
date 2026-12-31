@@ -105,4 +105,3 @@ cSC4FloraSimulator_006B1880::cSC4FloraSimulator_006B1880()
 {
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

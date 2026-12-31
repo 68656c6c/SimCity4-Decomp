@@ -1,4 +1,3 @@
-//@@block 0064CFA0
 #include <list>
 struct G1283V_0064CFA0 { int d[3]; G1283V_0064CFA0(const G1283V_0064CFA0 &o); };
 struct G1283X_0064CFA0 {

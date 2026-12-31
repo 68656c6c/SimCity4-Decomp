@@ -1,31 +1,54 @@
-//@@block 006AF150
 #include <vector>
 #define V1_006AF150(n) virtual void v##n();
-struct ISim_006AF150 { V1_006AF150(00) V1_006AF150(04) V1_006AF150(08) V1_006AF150(0c) V1_006AF150(10) V1_006AF150(14) V1_006AF150(18) V1_006AF150(1c) virtual bool IsPaused(); };
+struct ISim_006AF150 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual bool IsPaused(); };
 struct IMsg_006AF150
 {
     virtual bool QueryInterface(unsigned long, void **);
     virtual unsigned long AddRef();
     virtual unsigned long Release();
-    V1_006AF150(0c) V1_006AF150(10)
+    virtual void v0c(); virtual void v10();
     virtual void Set(int x, int z, bool flag, int a, int b);
-    V1_006AF150(18) V1_006AF150(1c) V1_006AF150(20)
+    virtual void v18(); virtual void v1c(); virtual void v20();
     virtual void SetKind(int k);
 };
-struct IObj_006AF150 { V1_006AF150(00) V1_006AF150(04) V1_006AF150(08) V1_006AF150(0c) V1_006AF150(10) V1_006AF150(14) V1_006AF150(18) virtual unsigned long GetID(unsigned long id); };
+struct IObj_006AF150 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18();
+    virtual unsigned long GetID(unsigned long id); };
 struct ICity_006AF150
 {
-    V1_006AF150(000) V1_006AF150(004) V1_006AF150(008) V1_006AF150(00c) V1_006AF150(010) V1_006AF150(014) V1_006AF150(018) V1_006AF150(01c) V1_006AF150(020) V1_006AF150(024) V1_006AF150(028) V1_006AF150(02c) V1_006AF150(030) V1_006AF150(034) V1_006AF150(038) V1_006AF150(03c)
-    V1_006AF150(040) V1_006AF150(044) V1_006AF150(048) V1_006AF150(04c) V1_006AF150(050) V1_006AF150(054) V1_006AF150(058) V1_006AF150(05c) V1_006AF150(060) V1_006AF150(064) V1_006AF150(068) V1_006AF150(06c) V1_006AF150(070) V1_006AF150(074) V1_006AF150(078) V1_006AF150(07c)
-    V1_006AF150(080) V1_006AF150(084) V1_006AF150(088) V1_006AF150(08c) V1_006AF150(090) V1_006AF150(094) V1_006AF150(098) V1_006AF150(09c) V1_006AF150(0a0) V1_006AF150(0a4) V1_006AF150(0a8) V1_006AF150(0ac) V1_006AF150(0b0) V1_006AF150(0b4) V1_006AF150(0b8) V1_006AF150(0bc)
-    V1_006AF150(0c0) V1_006AF150(0c4) V1_006AF150(0c8) V1_006AF150(0cc) V1_006AF150(0d0) V1_006AF150(0d4) V1_006AF150(0d8) V1_006AF150(0dc) V1_006AF150(0e0) V1_006AF150(0e4) V1_006AF150(0e8) V1_006AF150(0ec) V1_006AF150(0f0) V1_006AF150(0f4) V1_006AF150(0f8) V1_006AF150(0fc)
-    V1_006AF150(100) V1_006AF150(104) V1_006AF150(108) V1_006AF150(10c) V1_006AF150(110) V1_006AF150(114) V1_006AF150(118) V1_006AF150(11c)
+    virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c();
+    virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c();
+    virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c();
+    virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c();
+    virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c();
+    virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c();
+    virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c();
+    virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c();
+    virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c();
+    virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c();
+    virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac();
+    virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc();
+    virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc();
+    virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc();
+    virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec();
+    virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc();
+    virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c();
+    virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c();
     virtual IObj_006AF150 *GetA();
-    V1_006AF150(124) V1_006AF150(128) V1_006AF150(12c) V1_006AF150(130) V1_006AF150(134) V1_006AF150(138) V1_006AF150(13c) V1_006AF150(140) V1_006AF150(144)
+    virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130();
+    virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140();
+    virtual void v144();
     virtual ISim_006AF150 *GetSim();
 };
-struct IVec_006AF150 { V1_006AF150(00) V1_006AF150(04) V1_006AF150(08) V1_006AF150(0c) V1_006AF150(10) V1_006AF150(14) V1_006AF150(18) V1_006AF150(1c) virtual void GetPosition(float *v); };
-struct IB_006AF150 { V1_006AF150(00) V1_006AF150(04) V1_006AF150(08) virtual IVec_006AF150 *Get(); };
+struct IVec_006AF150 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void GetPosition(float *v); };
+struct IB_006AF150 { virtual void v00(); virtual void v04(); virtual void v08(); virtual IVec_006AF150 *Get(); };
 struct IC_006AF150
 {
     V1_006AF150(00) V1_006AF150(04) V1_006AF150(08) V1_006AF150(0c) V1_006AF150(10) V1_006AF150(14) V1_006AF150(18) V1_006AF150(1c) V1_006AF150(20) V1_006AF150(24) V1_006AF150(28) V1_006AF150(2c) V1_006AF150(30) V1_006AF150(34) V1_006AF150(38) V1_006AF150(3c)
@@ -33,18 +56,45 @@ struct IC_006AF150
     V1_006AF150(80) V1_006AF150(84) V1_006AF150(88) V1_006AF150(8c) V1_006AF150(90) V1_006AF150(94) V1_006AF150(98) V1_006AF150(9c) V1_006AF150(a0) V1_006AF150(a4) V1_006AF150(a8) V1_006AF150(ac) V1_006AF150(b0) V1_006AF150(b4) V1_006AF150(b8) V1_006AF150(bc)
     virtual IB_006AF150 *Get();
 };
-struct IApp_006AF150 { V1_006AF150(00) V1_006AF150(04) V1_006AF150(08) V1_006AF150(0c) V1_006AF150(10) V1_006AF150(14) V1_006AF150(18) V1_006AF150(1c) V1_006AF150(20) V1_006AF150(24) V1_006AF150(28) V1_006AF150(2c) V1_006AF150(30) virtual IC_006AF150 *Get(); };
+struct IApp_006AF150 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual IC_006AF150 *Get(); };
 struct ITerr_006AF150
 {
-    V1_006AF150(000) V1_006AF150(004) V1_006AF150(008) V1_006AF150(00c) V1_006AF150(010) V1_006AF150(014) V1_006AF150(018) V1_006AF150(01c) V1_006AF150(020) V1_006AF150(024) V1_006AF150(028) V1_006AF150(02c) V1_006AF150(030) V1_006AF150(034) V1_006AF150(038) V1_006AF150(03c)
-    V1_006AF150(040) V1_006AF150(044) V1_006AF150(048) V1_006AF150(04c) V1_006AF150(050) V1_006AF150(054) V1_006AF150(058) V1_006AF150(05c) V1_006AF150(060) V1_006AF150(064) V1_006AF150(068) V1_006AF150(06c) V1_006AF150(070) V1_006AF150(074) V1_006AF150(078) V1_006AF150(07c)
-    V1_006AF150(080) V1_006AF150(084) V1_006AF150(088) V1_006AF150(08c) V1_006AF150(090) V1_006AF150(094) V1_006AF150(098) V1_006AF150(09c) V1_006AF150(0a0) V1_006AF150(0a4) V1_006AF150(0a8) V1_006AF150(0ac) V1_006AF150(0b0) V1_006AF150(0b4) V1_006AF150(0b8) V1_006AF150(0bc)
-    V1_006AF150(0c0) V1_006AF150(0c4) V1_006AF150(0c8) V1_006AF150(0cc) V1_006AF150(0d0) V1_006AF150(0d4) V1_006AF150(0d8) V1_006AF150(0dc) V1_006AF150(0e0) V1_006AF150(0e4) V1_006AF150(0e8) V1_006AF150(0ec) V1_006AF150(0f0) V1_006AF150(0f4) V1_006AF150(0f8) V1_006AF150(0fc)
-    V1_006AF150(100) V1_006AF150(104) V1_006AF150(108) V1_006AF150(10c) V1_006AF150(110) V1_006AF150(114) V1_006AF150(118) V1_006AF150(11c) V1_006AF150(120) V1_006AF150(124) V1_006AF150(128) V1_006AF150(12c) V1_006AF150(130) V1_006AF150(134) V1_006AF150(138) V1_006AF150(13c)
-    V1_006AF150(140) V1_006AF150(144) V1_006AF150(148) V1_006AF150(14c) V1_006AF150(150) V1_006AF150(154) V1_006AF150(158) V1_006AF150(15c) V1_006AF150(160) V1_006AF150(164) V1_006AF150(168) V1_006AF150(16c) V1_006AF150(170) V1_006AF150(174) V1_006AF150(178)
+    virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c();
+    virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c();
+    virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c();
+    virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c();
+    virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c();
+    virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c();
+    virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c();
+    virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c();
+    virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c();
+    virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c();
+    virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac();
+    virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc();
+    virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc();
+    virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc();
+    virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec();
+    virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc();
+    virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c();
+    virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c();
+    virtual void vfn_0x120(); virtual void v124(); virtual void v128(); virtual void v12c();
+    virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c();
+    virtual void v140(); virtual void v144(); virtual void vfn_0x148(); virtual void vfn_0x14c();
+    virtual void vfn_0x150(); virtual void vfn_0x154(); virtual void vfn_0x158(); virtual void vfn_0x15c();
+    virtual void vfn_0x160(); virtual void vfn_0x164(); virtual void vfn_0x168(); virtual void vfn_0x16c();
+    virtual void vfn_0x170(); virtual void vfn_0x174(); virtual void vfn_0x178();
     virtual void PositionToCell(float x, float z, int *cx, int *cz);
 };
-struct IGrid_006AF150 { V1_006AF150(00) V1_006AF150(04) V1_006AF150(08) V1_006AF150(0c) V1_006AF150(10) V1_006AF150(14) V1_006AF150(18) V1_006AF150(1c) V1_006AF150(20) V1_006AF150(24) virtual int CellSize(); };
+struct IGrid_006AF150 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24();
+    virtual int CellSize(); };
 class cRZRandom_006AF150 { public: double RandomDoubleRangeUniform(double lo, double hi); char pad; };
 struct Curve_006AF150 { float Eval(float x); };
 struct Node_006AF150 { Node_006AF150 *next; Node_006AF150 *prev; int x; int z; int val; };
@@ -160,4 +210,3 @@ send:
     }
 }
 #pragma code_seg()
-// submitted: wave15-c; model claude-opus-5-5

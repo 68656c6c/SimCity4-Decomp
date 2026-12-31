@@ -9,7 +9,7 @@ struct G173_I_0073D7F0 {
     float lim;
 };
 struct G173_0073D7F0 {
-    char pad_0xad[0x14];
+    char unknown_0x00[0x14];
     G173_I_0073D7F0 *o;
     char *tab;
     int Get(int a, int b);

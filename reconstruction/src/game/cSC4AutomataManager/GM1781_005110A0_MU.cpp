@@ -1,11 +1,13 @@
-//@@block 005110A0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct R51_005110A0 { virtual void a0_005110A0(); virtual void a1_005110A0(); virtual void Release(); };
-struct N51_005110A0 { V4 V1 V1 virtual void Reg(void *p, unsigned id); };
+struct N51_005110A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Reg(void *p, unsigned id); };
 struct MN51_005110A0 { int c; MN51_005110A0 *p; MN51_005110A0 *l; MN51_005110A0 *r; };
 struct M51_005110A0 {
     MN51_005110A0 *hdr; unsigned cnt;

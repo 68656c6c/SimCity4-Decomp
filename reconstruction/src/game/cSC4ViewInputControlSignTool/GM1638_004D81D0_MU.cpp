@@ -1,4 +1,3 @@
-//@@block 004D81D0
 #include "cS3DVector3.h"
 #include "gzcom.h"
 #define P4_004D81D0(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
@@ -30,22 +29,27 @@ struct Rend81_004D81D0 {
     virtual bool Pick(int, int, cIGZUnknown*, Holder81_004D81D0**);
 };
 struct PM81_004D81D0 {
-    P16_004D81D0(a) virtual void b0_004D81D0(); virtual void b1_004D81D0(); virtual void b2_004D81D0();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void b0_004D81D0(); virtual void b1_004D81D0(); virtual void b2_004D81D0();
     virtual void Add(Prop81_004D81D0*);
 };
 struct SS81_004D81D0 {
-    P4_004D81D0(a) P4_004D81D0(b) virtual void c0_004D81D0(); virtual void c1_004D81D0(); virtual void c2_004D81D0();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void c0_004D81D0(); virtual void c1_004D81D0(); virtual void c2_004D81D0();
     virtual void Post(unsigned int, unsigned int, int, int, int);
 };
 struct VU81_004D81D0 { void Project(cS3DVector3*); };
 struct Sp81_004D81D0 { cIGZUnknown* p; void** AsPP(); };
-void* FUN_005e55e0_004D81D0(unsigned int);
 void* FUN_005f5050_004D81D0(unsigned int);
 extern void* PTR_FUN_00a9293c_004D81D0[];
 extern void* PTR_FUN_00a92924_004D81D0[];
 struct FiltBase81_004D81D0 { FiltBase81_004D81D0(); int a, b, c; };
 struct SignFilter81_004D81D0 : FiltBase81_004D81D0 {
-    static void* operator new(unsigned int n) { return FUN_005e55e0_004D81D0(n); }
+    static void* operator new(unsigned int n) { return ::operator new(n); }
     inline SignFilter81_004D81D0() { *(void**)this = PTR_FUN_00a9293c_004D81D0; ((void**)this)[1] = PTR_FUN_00a92924_004D81D0; }
 };
 struct SignOcc81_004D81D0 {

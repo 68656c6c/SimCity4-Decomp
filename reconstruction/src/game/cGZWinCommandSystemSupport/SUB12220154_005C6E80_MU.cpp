@@ -116,4 +116,3 @@ bool SC4CreateGZLog_005C6E80(const cRZString &path, const cRZString &categories,
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

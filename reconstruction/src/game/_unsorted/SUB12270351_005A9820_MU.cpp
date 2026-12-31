@@ -77,12 +77,12 @@ struct tTriangle_005A9820                                                // 0x3c
 	cS3DVector2 texCoords[3];                                   // +0x24
 };
 
-#define SLOT_005A9820(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
-#define SLOT4_005A9820(n) SLOT_005A9820(n##0) SLOT_005A9820(n##4) SLOT_005A9820(n##8) SLOT_005A9820(n##c)
 class cIParticleHandler_005A9820
 {
 public:
-	SLOT4_005A9820(0) SLOT4_005A9820(1) SLOT_005A9820(20) SLOT_005A9820(24) SLOT_005A9820(28)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void InitParticle_005A9820(cSC4EffectsParticle_005A9820 *particle);   // +0x2c
 };
 
@@ -141,4 +141,3 @@ void cSC4TriangleParticlesEffect_005A9820::AddTriangle(const cS3DVector3_005A982
 	InitParticle_005A9820(particle);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

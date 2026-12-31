@@ -47,4 +47,3 @@ bool __stdcall GetPointOnSegment_005560D0(const cS3DVector3 &position, const cS3
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -228,4 +228,3 @@ void cGDriver::StencilOp(uint32_t fail, uint32_t zfail, uint32_t zpass)
 }
 #pragma code_seg()
 }  // namespace nSGLDX7
-// submitted: alfrothull; model claude-opus-5-6

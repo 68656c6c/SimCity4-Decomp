@@ -71,7 +71,7 @@ struct G146V_004C3060 {
     G146H_004C3060 *h;
     char pad_0x20[0x38 - 0x20];
     int f38, f3c;
-    char pad_0xad2[4];
+    char unknown_0x40[4];
     int f44, f48;
     char pad_0x4c[0x88 - 0x4c];
     int sub;

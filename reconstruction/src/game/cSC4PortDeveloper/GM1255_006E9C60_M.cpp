@@ -1,4 +1,3 @@
-//@@block 006E9C60
 #include <list>
 #include <vector>
 struct __declspec(novtable) gm1255_B0_6E9C60 { virtual void x0(); };

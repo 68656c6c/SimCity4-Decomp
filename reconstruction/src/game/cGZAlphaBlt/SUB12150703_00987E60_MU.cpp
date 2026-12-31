@@ -130,5 +130,3 @@ bool Fade16Stipple_00987E60(cSurfB_00987E60 *dst, cSurfB_00987E60 *mask, float f
 	return true;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora

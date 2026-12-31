@@ -139,4 +139,3 @@ void cSC4ZoneDeveloper_0072A2A0::DrawStreet(int x, int z, int endX, int endZ, bo
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -21,4 +21,3 @@ float *CopyPointers_00464530(const float *first, const float *last, float *resul
 	return CopyElements_00464530(first, last, result);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

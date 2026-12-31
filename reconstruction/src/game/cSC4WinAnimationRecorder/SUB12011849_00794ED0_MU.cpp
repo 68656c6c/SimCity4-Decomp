@@ -32,4 +32,3 @@ char Rec881_00794ED0::CreateInternalBitmaps() {
   return ok;
 }
 #pragma code_seg()
-// submitted: wave7-a; model claude-opus-5-5

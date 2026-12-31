@@ -21,4 +21,3 @@ void __stdcall G144_00598320_00598320(std::vector<cRZString> *a, O144_00598320 *
         b->f[4] = G144_f_00598320_00598320(&(*a)[g_args_00598320_00598320[0]]);
 }
 #pragma code_seg()
-// submitted: draft1-a; model claude-opus-5-5

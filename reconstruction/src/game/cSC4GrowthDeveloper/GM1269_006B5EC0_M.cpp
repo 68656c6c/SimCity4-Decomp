@@ -1,4 +1,3 @@
-//@@block 006B5EC0
 void FUN_006b5da0_1269(int, int, int, int, unsigned int);
 void FUN_006b5940_1269(int, int, unsigned int);
 #pragma code_seg(".text$006B5EC0")

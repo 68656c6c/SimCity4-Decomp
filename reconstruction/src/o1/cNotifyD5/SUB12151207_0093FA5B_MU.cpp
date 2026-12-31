@@ -496,4 +496,3 @@ bool cHitChannel_0093FA5B::NotifyChanged(uint32_t id)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

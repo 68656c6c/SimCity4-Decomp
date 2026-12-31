@@ -1,6 +1,6 @@
 struct G173_B30_004F2520 { char c[30]; };
 struct G173_S_004F2520 {
-    char b0; char pad_0xad0[3];
+    char b0; char unknown_0x01[3];
     int i4, i8, ic;
     char pad_0x10[0x28 - 0x10];
     G173_B30_004F2520 a28;
@@ -8,7 +8,7 @@ struct G173_S_004F2520 {
     char b64;
 };
 struct G173_D_004F2520 {
-    char b0; char pad_0xad0[3];
+    char b0; char unknown_0x01[3];
     int i4, i8, ic;
     char pad_0x10[0x28 - 0x10];
     G173_B30_004F2520 a28;
@@ -16,7 +16,7 @@ struct G173_D_004F2520 {
     char b64;
 };
 struct G173_004F2520 {
-    char pad_0xad[0x10];
+    char unknown_0x00[0x10];
     char *p;
     void Update004f2230();
     void Set(G173_S_004F2520 *s);

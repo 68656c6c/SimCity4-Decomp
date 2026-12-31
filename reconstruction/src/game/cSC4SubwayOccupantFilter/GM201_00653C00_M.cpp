@@ -88,4 +88,3 @@ bool cSC4SubwayOccupantFilter_00653C00::IsOccupantIncluded(cIOccupant_00653C00 *
 	return IsGroupIncluded(occupant->GetGroup());
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

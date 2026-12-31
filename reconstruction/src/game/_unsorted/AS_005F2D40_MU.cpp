@@ -1,6 +1,4 @@
-//@@block 005F2D40
 typedef unsigned int uint; typedef unsigned short ushort;
-typedef unsigned int undefined4;
 void __fastcall FUN_005f2d40_005F2D40(int arg1, int _edx, int arg2, uint arg3);
 
 #pragma code_seg(".text$005F2D40")
@@ -11,7 +9,7 @@ void __fastcall FUN_005f2d40_005F2D40(int arg1, int _edx, int arg2, uint arg3)
     long i3;
     int i4;
     int i5;
-    undefined4 loc_4;
+    unsigned int loc_4;
     int cp1 = arg1;
     i2 = *(int *)(arg2 + 0x10);
     i3 = *(int *)(arg2 + 0xc);

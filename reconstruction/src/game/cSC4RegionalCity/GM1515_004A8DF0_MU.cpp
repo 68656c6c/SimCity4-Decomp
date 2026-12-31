@@ -1,4 +1,3 @@
-//@@block 004A8DF0
 #include <vector>
 struct NCell_4A8_004A8DF0;
 char __cdecl ConvertConnectionCellToNeighborCell_004A8DF0(int x, int z, int *a, int *b, NCell_4A8_004A8DF0 **cell, int *nx, int *nz);
@@ -8,7 +7,7 @@ struct Occ_4A8_004A8DF0 {
 };
 struct Ent_4A8_004A8DF0 { int id; int x; int z; char flag; };
 struct Sim_4A8_004A8DF0 {
-    char pad_0xad[0x94];
+    char unknown_0x00[0x94];
     std::vector<Ent_4A8_004A8DF0> ents;
     void Add(Occ_4A8_004A8DF0 *occ, char flag);
 };

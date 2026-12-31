@@ -133,4 +133,3 @@ void cSC4PlumbingSimulator_006DD110::ApplyPipeFunding(const float *funding)
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

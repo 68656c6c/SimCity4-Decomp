@@ -1,4 +1,3 @@
-//@@block 00440760
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,9 +6,12 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 #endif
-struct DC_4407 { V1 V1 virtual void Release(); virtual void F3(int); virtual void F4(int); };
-struct Emb_4407 { V4 V1 virtual int Get(); };
-struct O_4407 { V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual char F5(int); V1 virtual char F7(int, DC_4407**); };
+struct DC_4407 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void F3(int); virtual void F4(int); };
+struct Emb_4407 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int Get(); };
+struct O_4407 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual char F5(int); virtual void vfn_0x18(); virtual char F7(int, DC_4407**); };
 struct G_4407 { V64 V16 V4 V1 virtual O_4407* Get85(); };
 extern G_4407* DAT_00b43cec;
 struct Rc_4407 { int a, b, c, d; };

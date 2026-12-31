@@ -1,5 +1,7 @@
-#define V1(a) virtual void a();
-struct S_00764B70 { V1(a0) V1(a1) V1(a2) V1(a3) V1(a4) V1(a5) virtual void Un(void *o, unsigned id); };
+struct S_00764B70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Un(void *o, unsigned id); };
 extern S_00764B70 *DAT_00b43ccc;
 S_00764B70 *__cdecl FUN_00602600();
 struct T_00764B70 {

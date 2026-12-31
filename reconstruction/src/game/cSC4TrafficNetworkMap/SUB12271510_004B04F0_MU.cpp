@@ -100,4 +100,3 @@ bool cSC4TrafficNetworkMap_004B04F0::HandleViewChanged()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

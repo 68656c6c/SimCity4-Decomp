@@ -1,5 +1,4 @@
-//@@block 00588190
-extern "C" void *FUN_0090cf54_00588190(unsigned int n);
+void *RZSTLAlloc(unsigned size);
 struct PD_8190_00588190 { void AddRef(); };
 struct RC_8190_00588190 {
     PD_8190_00588190 *p;
@@ -19,7 +18,7 @@ void Vec_8190_00588190::Grow(RC_8190_00588190 *where, const RC_8190_00588190 *va
 {
     unsigned int size = e - b;
     unsigned int cap = size + Max_8190_00588190(size, n);
-    RC_8190_00588190 *nb = cap != 0 ? (RC_8190_00588190 *)FUN_0090cf54_00588190(cap * sizeof(RC_8190_00588190)) : 0;
+    RC_8190_00588190 *nb = cap != 0 ? (RC_8190_00588190 *)RZSTLAlloc(cap * sizeof(RC_8190_00588190)) : 0;
     RC_8190_00588190 *p = UCopy_8190_00588190(b, where, nb, &al);
     if (n == 1) {
         new (p) RC_8190_00588190(*val);

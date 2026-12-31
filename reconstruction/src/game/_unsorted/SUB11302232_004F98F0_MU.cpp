@@ -1,4 +1,3 @@
-//@@block 004F98F0
 #include <hash_map>
 struct A1Unk_004F98F0 { virtual bool QI(unsigned long, void**); virtual unsigned long AddRef(); virtual unsigned long Release(); };
 struct A1Msg_004F98F0 : A1Unk_004F98F0 { virtual void s3_004F98F0(); virtual unsigned long GetData(int); };
@@ -27,4 +26,3 @@ void A1Obj_004F98F0::DoMessage(A1Unk_004F98F0* msg)
   }
 }
 #pragma code_seg()
-// submitted: wave6-c; model claude-opus-5-5

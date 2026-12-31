@@ -1,5 +1,8 @@
 #define D4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
-struct G119_G_007C3BE0 { D4(a) D4(b) virtual void z0(); virtual bool M24(); };
+struct G119_G_007C3BE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void z0(); virtual bool M24(); };
 struct G119_R_007C3BE0 { D4(a) D4(b) D4(c) D4(d) D4(e) D4(f) D4(g) D4(h) D4(i) D4(j) D4(k) D4(l) D4(m) D4(n) D4(o) D4(p)
   virtual void M100(void *buf); };
 struct G119_X_007C3BE0 { char p[0xc]; G119_X_007C3BE0 *q; char pad_0x10[0x3dc - 0x10]; bool f3dc; };

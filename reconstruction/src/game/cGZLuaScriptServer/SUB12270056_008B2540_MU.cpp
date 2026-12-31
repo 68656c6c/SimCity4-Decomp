@@ -128,4 +128,3 @@ bool cGZLuaScriptServer_008B2540::ScriptArgSetupThreadArguments(LuaThreadData_00
     return true;
 }
 #pragma code_seg()
-// submitted: alfrothull

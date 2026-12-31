@@ -54,4 +54,3 @@ bool FUN_00648a90_00648A90()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

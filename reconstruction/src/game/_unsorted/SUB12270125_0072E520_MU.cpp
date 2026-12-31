@@ -167,4 +167,3 @@ bool cSC4LotManager_0072E520::CreateLot(int cellX, int cellZ, int width, int dep
 	return *lot != 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

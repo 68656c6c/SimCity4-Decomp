@@ -1,4 +1,3 @@
-#define D4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 struct G183_A_00817ED0 { virtual void v0(); virtual void AddRef(); virtual void Release(); };
 struct G183_O_00817ED0 {
     virtual void v0();
@@ -17,7 +16,7 @@ struct G183_L_00817ED0 { virtual void v0(); virtual void v1(); virtual void v2()
 struct G183_M_00817ED0 { G183_O_00817ED0 *Ctor_009134D6(); };
 void *__cdecl G183_New_009133DA(unsigned n);
 struct G183_C_00817ED0 {
-    char pad_0xad[0x10]; G183_L_00817ED0 *l;
+    char unknown_0x00[0x10]; G183_L_00817ED0 *l;
     void F(unsigned a, G183_A_00817ED0 *b, void *c, void *d);
 };
 #pragma code_seg(".text$00817ED0")

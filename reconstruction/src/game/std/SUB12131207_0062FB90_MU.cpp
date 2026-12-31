@@ -42,4 +42,3 @@ void NetTool_0062FB90::Collect(std::vector<Spec_0062FB90>* out)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

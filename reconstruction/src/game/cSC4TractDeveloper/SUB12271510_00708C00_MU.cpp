@@ -337,4 +337,3 @@ int cSC4TractDeveloper_00708C00::ProposeForSubdividedLots()
 	return best;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -56,4 +56,3 @@ void cSC4WinRegionScreen_007ABDF0::ShowTab(int tab)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

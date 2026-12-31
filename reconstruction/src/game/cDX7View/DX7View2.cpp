@@ -3,9 +3,6 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int i32;
 
-#define B(o) (*(u8 *)((char *)this + (o)))
-#define W(o) (*(u32 *)((char *)this + (o)))
-
 u32 GDVertexFormatStride(i32 format);    // 0x008D0370
 namespace nSGLDX7 { u32 GDVertexFormatNumElements(u32 format, u32 elementType); }   // 0x008D04F0
 namespace nSGLGL { u32 GDVertexFormatElementOffset(u32 format, u32 elementType, u32 index); }   // 0x008D04A0
@@ -25,6 +22,9 @@ struct cDX7View
 	void SetVertexFormat(u32 format, u32 stride, u32 extra);
 	void SetFilterA(u32 which, u32 value);
 	void SetFilterB(u32 which, u32 value);
+	char unknown_0x00[0x1ce]; u8 field_0x1ce; char unknown_0x1cf[0x45]; u32 field_0x214; u32 field_0x218; u32 field_0x21c;
+	u32 field_0x220; u32 field_0x224; u32 field_0x228; u8 field_0x22c; char unknown_0x22d[0x2]; u8 field_0x22f;
+	char unknown_0x230[0x14]; u32 field_0x244; u32 field_0x248;
 };
 
 #pragma code_seg(".text$008DA8C0")
@@ -32,19 +32,19 @@ void cDX7View::SetVertexFormat(u32 format, u32 stride, u32 extra)
 {
 	if (stride == 0)
 		stride = GDVertexFormatStride(format);
-	B(0x22c) = nSGLDX7::GDVertexFormatNumElements(format, 5) > 0;
+	field_0x22c = nSGLDX7::GDVertexFormatNumElements(format, 5) > 0;
 	u32 n = nSGLDX7::GDVertexFormatNumElements(format, 7);
-	W(0x21c) = n;
-	B(0x22f) = n > 0;
-	W(0x224) = nSGLGL::GDVertexFormatElementOffset(format, 7, 0);
-	W(0x228) = nSGLGL::GDVertexFormatElementOffset(format, 5, 0);
-	W(0x214) = format;
-	W(0x218) = stride;
-	W(0x220) = extra;
-	if (B(0x22f))
-		W(0x248) = W(0x244) + W(0x224);
+	field_0x21c = n;
+	field_0x22f = n > 0;
+	field_0x224 = nSGLGL::GDVertexFormatElementOffset(format, 7, 0);
+	field_0x228 = nSGLGL::GDVertexFormatElementOffset(format, 5, 0);
+	field_0x214 = format;
+	field_0x218 = stride;
+	field_0x220 = extra;
+	if (field_0x22f)
+		field_0x248 = field_0x244 + field_0x224;
 	else
-		W(0x248) = 0;
+		field_0x248 = 0;
 }
 
 struct sBits94
@@ -64,7 +64,7 @@ void cDX7View::SetFilterB(u32 which, u32 value)
 	case 1: v = 1; break;
 	case 2: v = 2; break;
 	}
-	B(0x1ce) = 1;
+	field_0x1ce = 1;
 	switch (which)
 	{
 	case 0: ((sBits94 *)((char *)this + 0x94))->a = v; break;

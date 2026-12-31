@@ -1,11 +1,7 @@
 #include <string>
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Rec_005A0120 {
-    std::string name; int x0c; unsigned flags; char pad_0xad14[0x3a]; short w4e; short w50; char pad_0xad52[0x12]; short w64; char pad_0xad66[6];
+    std::string name; int x0c; unsigned flags; char unknown_0x14[0x3a]; short w4e; short w50; char unknown_0x52[0x12]; short w64; char unknown_0x66[6];
     Rec_005A0120();
     Rec_005A0120(const Rec_005A0120&);
 };
@@ -14,11 +10,14 @@ typedef std::vector<Item_005A0120> Args_005A0120;
 typedef std::vector<unsigned long> IdxVec_005A0120;
 extern IdxVec_005A0120 g_b22d2c_005A0120;
 extern char g_b024f4_005A0120[];
-struct IDefs_005A0120 { V4 V4 virtual bool Has(const char* name, int f); };
+struct IDefs_005A0120 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual bool Has(const char* name, int f); };
 struct Ctx430_005A0120 { virtual void f0_005A0120(); };
 struct Block430_005A0120 : Ctx430_005A0120, std::string {};
-struct PParser_005A0120 { char pad[0x90]; IDefs_005A0120* defs; char pad_0xad94[0x39c]; Block430_005A0120 block; char pad_0xad440[0xc];
-  std::vector<Rec_005A0120> recs; char pad_0xad458[0x48]; short w4a0; char pad_0xad4a2[0xa]; char flag4ac;
+struct PParser_005A0120 { char pad[0x90]; IDefs_005A0120* defs; char unknown_0x94[0x39c]; Block430_005A0120 block; char unknown_0x440[0xc];
+  std::vector<Rec_005A0120> recs; char unknown_0x458[0x48]; short w4a0; char unknown_0x4a2[0xa]; char flag4ac;
   void ParseDescRecOptions(Args_005A0120* a, Rec_005A0120* r); };
 struct ParseError_005A0120 { char d[0x1c]; };
 void __cdecl MakeParseError_005A0120(ParseError_005A0120* self, const char* fmt, ...);
@@ -36,7 +35,6 @@ inline int RoundF_005A0120(float x, float f)
         i = j;
     return i;
 }
-//@@block 005A0120
 #pragma code_seg(".text$005A0120")
 void __stdcall GroupParticlesParse_005A0120(Args_005A0120* args, PParser_005A0120* parser)
 {
@@ -82,5 +80,3 @@ void __stdcall GroupParticlesParse_005A0120(Args_005A0120* args, PParser_005A012
     parser->recs.push_back(rec);
 }
 #pragma code_seg()
-// submitted: wave29-a; model claude-opus-5-5
-// fixes-bug: best draft stores the 'shells' ParseUint_005A0120 result at Rec_005A0120+0x52; the original stores it at +0x4e (word ptr [esp+0x82] with one argument still pushed), the rounded float goes to +0x50

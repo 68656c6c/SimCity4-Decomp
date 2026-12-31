@@ -4,7 +4,7 @@ namespace nSGLDX7 {
 class cGDriver {
 public:
 	void MoveWindowRect(int x, int y);
-	char pad_0xad[0x1a4];
+	char unknown_0x00[0x1a4];
 	int width, height;
 	tagRECT_00886E90 rc;
 	char pad_0x1bc[0x25e - 0x1bc];
@@ -23,4 +23,3 @@ void cGDriver::MoveWindowRect(int x, int y)
 }
 #pragma code_seg()
 }
-// submitted: noratheexplora; model claude-opus-5-5

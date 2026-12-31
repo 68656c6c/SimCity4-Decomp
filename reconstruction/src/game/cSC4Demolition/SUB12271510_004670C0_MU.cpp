@@ -90,4 +90,3 @@ bool cSC4Demolition_004670C0::DemolishLots(bool apply, cLotList_004670C0 *lots, 
 	return DemolishRegion_004670C0(apply, &region, mode, flags, forceCells, extraFilter, cost, occupants, 0, 0, 0);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

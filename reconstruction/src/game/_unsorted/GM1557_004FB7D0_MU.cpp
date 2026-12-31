@@ -1,4 +1,3 @@
-//@@block 004FB7D0
 #include <list>
 extern int DAT_00b21af4_004FB7D0;
 struct Rel4FB_004FB7D0 { virtual void a0_004FB7D0(); virtual void a1_004FB7D0(); virtual void Release(); };
@@ -41,7 +40,7 @@ __forceinline N4_004FB7D0 *Next4FB_004FB7D0(N4_004FB7D0 *x)
     return x;
 }
 struct A4FB_004FB7D0 {
-    char pad_0xad[0x34]; bool f34;
+    char unknown_0x00[0x34]; bool f34;
     char pad_0x35[0xa88 - 0x35];
     Tree4_004FB7D0 t;
     std::list<LE4FB_004FB7D0> l;

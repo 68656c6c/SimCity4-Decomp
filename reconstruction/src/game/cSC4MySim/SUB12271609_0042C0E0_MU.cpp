@@ -336,4 +336,3 @@ void cSC4MySim_0042C0E0::init_balloons()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

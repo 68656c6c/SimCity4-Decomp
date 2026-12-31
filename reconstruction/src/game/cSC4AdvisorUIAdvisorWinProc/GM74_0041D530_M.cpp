@@ -6,7 +6,7 @@ struct G74M_Win_0041D530 {
 	virtual void Detach(int a);
 };
 struct G74M_Mgr_0041D530 {
-	char pad_0xad[0x1c];
+	char unknown_0x00[0x1c];
 	G74M_Win_0041D530* owners[7];
 	G74M_Win_0041D530* wins[7];
 	void RemoveAll();

@@ -1,4 +1,3 @@
-//@@block 005FDE80
 struct A_5FDE_005FDE80_005FDE80 { virtual void a0_005FDE80_005FDE80(); };
 struct Q_5FDE_005FDE80_005FDE80 { virtual void q0_005FDE80_005FDE80(); };
 struct R_5FDE_005FDE80_005FDE80 { R_5FDE_005FDE80_005FDE80(); virtual void r0_005FDE80_005FDE80(); void Ref_005FDE80_005FDE80(int z); int d[4]; };

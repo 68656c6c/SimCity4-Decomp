@@ -1,6 +1,5 @@
 #include "cRZTimer.h"
 // 0048E2B0 Loader_0048E2B0 ctor
-//@@block 0048E2B0
 void* __cdecl RZAlloc_0048E2B0(unsigned);
 extern void* g_vt_a8ed5c_0048E2B0[];
 template <class T> struct W_prmw_0048E2B0 { T v; W_prmw_0048E2B0() {} W_prmw_0048E2B0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0048E2B0 &operator=(T x) { v = x; return *this; } };
@@ -44,4 +43,3 @@ Loader_0048E2B0::Loader_0048E2B0()
     v170.resize(5, 0.0f);
 }
 #pragma code_seg()
-// submitted: wave27-a; model claude-opus-5-5

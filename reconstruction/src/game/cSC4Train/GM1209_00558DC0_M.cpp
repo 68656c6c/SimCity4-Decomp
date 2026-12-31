@@ -1,4 +1,3 @@
-//@@block 00558DC0
 #include <algorithm>
 struct C_00558DC0 {
 	char pad_u1[0x2d0]; void *first; void *last;

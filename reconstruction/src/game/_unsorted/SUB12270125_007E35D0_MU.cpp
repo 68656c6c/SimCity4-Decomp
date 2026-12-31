@@ -34,4 +34,3 @@ void cNamedEntryList_007E35D0::SetCount(unsigned int count)
 	mEntries.resize(count, sNamedEntry_007E35D0());
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

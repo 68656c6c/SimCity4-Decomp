@@ -9,11 +9,9 @@ struct G202St_00619C90 {
     virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
     virtual bool R48();
 };
-void __cdecl G202D_005E5620(void *p);
-void *__cdecl G202N_005E55E0(unsigned);
 struct G202E_00619C90 {
     unsigned char n;
-    char pad_0xad[3];
+    char unknown_0x01[3];
     int a, b;
     char *arr;
     bool Read(G202St_00619C90 *s);
@@ -25,14 +23,14 @@ bool G202E_00619C90::Read(G202St_00619C90 *s)
     s->R1C(&ver);
     if (ver != 2) return false;
     if (arr) {
-        G202D_005E5620(arr);
+        operator delete(arr);
         arr = 0;
     }
     s->R14(this);
     s->R14(&a);
     s->R24(&b);
     if (n != 0) {
-        arr = (char *)G202N_005E55E0(n << 3);
+        arr = (char *)operator new(n << 3);
         unsigned char i = 0;
         while (i < n) {
             s->R14(arr + i * 8);

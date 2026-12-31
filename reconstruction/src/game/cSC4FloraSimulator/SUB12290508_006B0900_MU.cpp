@@ -52,4 +52,3 @@ float cSC4FloraSimulator_006B0900::GetSuitability(uint32_t type, float x, float 
 	return DAT_00a81054_006B0900;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

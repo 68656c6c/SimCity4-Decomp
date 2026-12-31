@@ -39,4 +39,3 @@ float cSC4NetworkOccupant_006197F0::GetAltitude(float x, float z)
 	return height;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

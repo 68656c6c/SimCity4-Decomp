@@ -44,7 +44,8 @@ struct sPathStep_0056DE40 { int field_0x00, field_0x04, field_0x08, field_0x0c; 
 class cSC4Occupant_0056DE40
 {
 public:
-	SLOT4_0056DE40(0x0) SLOT_0056DE40(0x10)
+	virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+	virtual void vfn_0x10() = 0;
 	virtual bool IsInitialized() = 0;                                            // +0x14
 
 	char pad_0x08[0x38 - 0x08];
@@ -166,4 +167,3 @@ bool cSC4Watercraft_0056DE40::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

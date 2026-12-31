@@ -1,4 +1,3 @@
-//@@block 0049D1C0
 template <class T> struct W_prmw_0049D1C0 { T v; W_prmw_0049D1C0() {} W_prmw_0049D1C0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0049D1C0 &operator=(T x) { v = x; return *this; } };
 struct VecS_0049D1C0 {
     unsigned short* b;
@@ -36,9 +35,8 @@ void RI_0049D1C0::FUN_0049d1c0(char shuffle)
     if (m1 == 0)
     {
         unsigned short *a_100;
-        unsigned short* c_215 = m18.b;
         {
-            unsigned short* c_38 = c_215;
+            unsigned short* c_38 = m18.b;
             {
                 int n = m14;
                 v = &m18;

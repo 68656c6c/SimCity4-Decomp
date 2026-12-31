@@ -115,4 +115,3 @@ void cSC4DynamicParticleEffect_00584890::ApplyEffect(float deltaTime)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,14 +1,17 @@
-//@@block 00761010
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct Rect_00761010 { int x0, y0, x1, y1; };
 struct Ripple_00761010 { char pad_u1[0x18]; Rect_00761010 r; };
 struct Node_00761010 { Node_00761010* next; Node_00761010* prev; Ripple_00761010 val; };
 struct Group_00761010 { char pad_u2[0xc]; Node_00761010* head; Rect_00761010 b; float minx, miny, minz, maxx, maxy, maxz; };
-struct Terr_00761010 { V16 V4 V4 V4 V1 virtual float GetSeaLevel(); };
+struct Terr_00761010 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70();
+    virtual float GetSeaLevel(); };
 extern Rect_00761010 g_b0d7dc, g_b0d7ec_00761010;
 struct WaterRipple_00761010 {
     char pad_u3[0x12]; Terr_00761010* terrain; char pad_0x18[0x34 - 0x18]; Group_00761010* gb; Group_00761010* ge;

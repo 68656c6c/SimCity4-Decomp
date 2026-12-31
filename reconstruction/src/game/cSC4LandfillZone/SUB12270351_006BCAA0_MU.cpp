@@ -4,7 +4,6 @@
 #include "cISC4City.h"
 #include "cISC4PropManager.h"
 #include "cISC4Occupant.h"
-#define SLOTS4_006BCAA0(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 
 void *GameNew_006BCAA0(uint32_t size);   // 0x005E55E0
 void GameDelete_006BCAA0(void *p);       // 0x005E5620
@@ -72,7 +71,9 @@ public:
 class cISC4ZoneManager
 {
 public:
-	SLOTS4_006BCAA0(vfn_a) SLOTS4_006BCAA0(vfn_b) virtual void vfn_0x20_006BCAA0(); virtual void vfn_0x24_006BCAA0(); virtual void vfn_0x28_006BCAA0();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20_006BCAA0(); virtual void vfn_0x24_006BCAA0(); virtual void vfn_0x28_006BCAA0();
 	virtual bool PlaceZone(const cSC4CellRegion_006BCAA0 &region, int a, int b, int c, int d, int e, int f, int g, int h, int i);   // +0x2c
 };
 
@@ -127,5 +128,3 @@ void cSC4LandfillZone_006BCAA0::RemoveCell(int x, int z, bool demolish, bool rem
 	mChanged = true;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

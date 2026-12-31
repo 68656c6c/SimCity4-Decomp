@@ -1,10 +1,9 @@
-//@@block 005B3CF0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Q15_005B3CF0 { V4 V4 V1 V1 V1 virtual void A(char*); V1 V1 V1 virtual char* Next(); virtual void B(char*); };
-struct Src15_005B3CF0 { char pad_0xad[0x88]; float* val; };
+struct Q15_005B3CF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void A(char*); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual char* Next(); virtual void B(char*); };
+struct Src15_005B3CF0 { char unknown_0x00[0x88]; float* val; };
 struct T15_005B3CF0 {
     int x0; Q15_005B3CF0 q; char pad_u1[0x10]; int last; char pad_0x1c[8]; Src15_005B3CF0* src; char pad_0x28[0x120 - 0x28];
     double acc; unsigned cnt; int p12c; double rate;

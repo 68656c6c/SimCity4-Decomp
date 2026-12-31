@@ -1,4 +1,3 @@
-//@@block 0058C580
 #include <hash_set>
 #include <string>
 struct V58_0058C580_0058C580 { char s[0x10]; V58_0058C580_0058C580(int n); };
@@ -24,4 +23,3 @@ Eff_0058C580_0058C580::Eff_0058C580_0058C580() : h0_0058C580(100), z0(0), h1_005
 {
 }
 #pragma code_seg()
-// submitted: wave24-b; model claude-opus-5-5

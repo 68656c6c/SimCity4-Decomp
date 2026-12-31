@@ -39,4 +39,3 @@ void cS3DCamera_007FF150::SetViewport(float width, float height)
 	SetViewportRect_007FF150(0.0f, 0.0f, width, height);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

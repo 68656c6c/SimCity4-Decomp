@@ -27,7 +27,7 @@ struct TB_47C1F0_0047C1F0 {
 	}
 };
 struct Rel_47C1F0_0047C1F0 { virtual void v0(); virtual void v1(); virtual void Release(); };
-struct B1_47C1F0_0047C1F0 { virtual void a(); char pad_0xad[0xd4]; ~B1_47C1F0_0047C1F0(); };
+struct B1_47C1F0_0047C1F0 { virtual void a(); char unknown_0x04[0xd4]; ~B1_47C1F0_0047C1F0(); };
 struct B2_47C1F0_0047C1F0 { virtual void b(); };
 struct Z_47C1F0_0047C1F0 : B1_47C1F0_0047C1F0, B2_47C1F0_0047C1F0 {
 	char pad_0xdc[0x128 - 0xdc];

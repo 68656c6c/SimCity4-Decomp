@@ -19,10 +19,6 @@
 
 #define SLOT(n) virtual void vfn_##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-#define UNKNOWN_IMPL \
-	virtual bool QueryInterface(uint32_t riid, void **object); \
-	virtual uint32_t AddRef(); \
-	virtual uint32_t Release();
 class cIGZWin;
 
 class cRZCmdLine_0044C320
@@ -96,19 +92,22 @@ public:
 	virtual cIGZGDriver *GetGDriver() = 0;        // +0x0c
 	virtual int GetGDriverCount() = 0;            // +0x10
 	virtual cIGZGDriver *GetGDriverAt(int index) = 0;   // +0x14
-	SLOT(0x18)
+	virtual void vfn_0x18();
 	virtual void SetGDriver(cIGZGDriver *driver) = 0; // +0x1c
-	SLOT4(0x2) SLOT4(0x3) SLOT(0x40) SLOT(0x44)
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual void SetDisplayAdjustment(bool enable, float amount) = 0;   // the name is a guess, +0x48
 };
 struct cGZDisplayMode_0044C320 { int width, height, depth; char pad_0x0c[0x10]; };
 class cIGZGraphicSystem : public cIGZUnknown
 {
 public:
-	SLOT(0x0c) SLOT4(0x1) SLOT(0x20) SLOT(0x24)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void GetDesktopMode(cGZDisplayMode_0044C320 &mode) = 0;            // +0x28
 	virtual void GetWindowMode(cGZDisplayMode_0044C320 &mode) = 0;             // +0x2c
-	SLOT(0x30) SLOT(0x34)
+	virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual cIGZCanvas *GetCanvas() = 0;          // +0x38
 };
 cIGZGraphicSystem *RZGetGraphicSystem();          // 0x00913C1A
@@ -126,7 +125,7 @@ class cIGZFont;
 class cIGZFontSystem_0044C320 : public cIGZUnknown
 {
 public:
-	SLOT(0x0c) SLOT(0x10)
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual cIGZFont *GetFont(uint32_t id) = 0;   // +0x14
 	virtual bool SetFont(uint32_t id, cIGZFont *font) = 0;            // +0x18
 };
@@ -135,11 +134,13 @@ cIGZFontSystem_0044C320 *RZGetFontSystem_0044C320();                // 0x00913C7
 class cIGZServiceC1085722_0044C320 : public cIGZUnknown
 {
 public:
-	SLOT(0x0c) SLOT(0x10)
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual bool AddNotification(cIGZMessageTarget *target, uint32_t type) = 0;   // +0x14
 };
 cIGZServiceC1085722_0044C320 *RZGetServiceC1085722_0044C320();      // 0x00913B97
-class cIGZErrorService_0044C320 : public cIGZUnknown { public: SLOT(0x0c) SLOT(0x10) SLOT(0x14) SLOT(0x18) virtual int GetLastError() = 0; };
+class cIGZErrorService_0044C320 : public cIGZUnknown { public:
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int GetLastError() = 0; };
 cIGZErrorService_0044C320 *RZGetService0054B7D5_0044C320();         // 0x00913D7A
 
 class cRZMessage2Standard_0044C320 : public cIGZUnknown
@@ -147,13 +148,18 @@ class cRZMessage2Standard_0044C320 : public cIGZUnknown
 public:
 	cRZMessage2Standard_0044C320();                        // 0x009134D6
 	static void *operator new(unsigned int size); // 0x009133DA
-	UNKNOWN_IMPL
+	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release();
 	char data[0x2c - 4];
-	SLOT(0x0c) SLOT(0x10)
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void SetType(uint32_t type);       // +0x14
-	SLOT(0x18) SLOT(0x1c) SLOT4(0x2)
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void SetVoid1(void *data);         // +0x30
-	SLOT(0x34) SLOT(0x38) SLOT(0x3c) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7) SLOT(0x80)
+	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
 	virtual void SetIGZUnknown(cIGZUnknown *unknown);              // +0x84
 };
 class cIGZMessageServer2_0044C320 : public cIGZUnknown
@@ -173,13 +179,18 @@ struct SurfaceFormat_0044C320
 class cIGZTextureFont_0044C320 : public cIGZUnknown        // interface 0x656ddc26, the name is a guess
 {
 public:
-	SLOT(0x0c) SLOT4(0x1)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c();
 	virtual void SetFormat(SurfaceFormat_0044C320 format) = 0;                 // +0x20
 };
 class cIGZFontService : public cIGZUnknown        // service 0x056b906e, the name is a guess
 {
 public:
-	SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT(0x50)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+	virtual void vfn_0x4c(); virtual void vfn_0x50();
 	virtual bool GetClass(uint32_t clsid, void **outPtr) = 0;         // +0x54
 };
 
@@ -218,7 +229,7 @@ class cIGZPropertySystem_0044C320 : public cIGZUnknown     // class 0x0a1d8285, 
 public:
 	virtual void SetRenderProperties(cISC4RenderProperties_0044C320 *properties) = 0;   // +0x0c
 	virtual void Init() = 0;                      // +0x10
-	SLOT(0x14) SLOT(0x18)
+	virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual int GetValue(int id) = 0;             // +0x1c
 };
 class cInitializable_0044C320 : public cIGZUnknown { public: virtual bool Init() = 0; };   // +0x0c
@@ -232,7 +243,7 @@ class cIGZCheatCodeManager_0044C320 : public cIGZUnknown
 {
 public:
 	virtual bool RegisterCheatCode(uint32_t id, const cIGZString &code) = 0;     // +0x0c
-	SLOT(0x10)
+	virtual void vfn_0x10();
 	virtual bool AddNotification(cIGZMessageTarget *target, uint32_t id) = 0;    // +0x14
 };
 // the classes created here (each constructor is out of line)
@@ -253,7 +264,7 @@ class cSC4GlyphTextureManager_0044C320 : public cISC4GlyphTextureManager_0044C32
 {
 public:
 	cSC4GlyphTextureManager_0044C320();                    // 0x005D8CA0
-	UNKNOWN_IMPL
+	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release();
 	virtual uint32_t GetServiceID();
 	virtual void SetServiceID(uint32_t id);
 	virtual int32_t GetServicePriority();
@@ -270,7 +281,7 @@ class cSCStringDetokenizerDefault_0044C320 : public cISCStringDetokenizer_0044C3
 {
 public:
 	cSCStringDetokenizerDefault_0044C320();                // 0x0044B990
-	UNKNOWN_IMPL
+	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release();
 	virtual bool Init();
 	char data[0x94 - 4];
 };
@@ -278,7 +289,7 @@ class cSLWinLocationSaver_0044C320 : public cISLWinLocationSaver_0044C320
 {
 public:
 	cSLWinLocationSaver_0044C320();                        // 0x00603C80
-	UNKNOWN_IMPL
+	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release();
 	virtual bool Init();
 	char data[0x1c - 4];
 };
@@ -286,7 +297,7 @@ class cSC4AnimationCoordinator_0044C320 : public cISC4AnimationCoordinator_0044C
 {
 public:
 	cSC4AnimationCoordinator_0044C320();                   // 0x0046F8B0
-	UNKNOWN_IMPL
+	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release();
 	virtual bool Init();
 	char data[0xc - 4];
 };
@@ -294,7 +305,7 @@ class cSC4ToolTipManager_0044C320 : public cIGZUnknown
 {
 public:
 	cSC4ToolTipManager_0044C320();                         // 0x007E9300
-	UNKNOWN_IMPL
+	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release();
 	virtual void vfn_0x0c();
 	virtual void Init(cIGZFont *font, int a, int b);                  // +0x10
 	char data[0x40 - 4];
@@ -303,7 +314,7 @@ class cClass48C1E0_0044C320 : public cIGZUnknown
 {
 public:
 	cClass48C1E0_0044C320();                               // 0x0048C1E0
-	UNKNOWN_IMPL
+	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release();
 	void Load();                                  // 0x0048C100
 	char data[0x14 - 4];
 };
@@ -311,7 +322,7 @@ class cSC4Nation_0044C320 : public cISC4Nation_0044C320
 {
 public:
 	cSC4Nation_0044C320();                                 // 0x00497670
-	UNKNOWN_IMPL
+	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release();
 	virtual bool Init();
 	char data[0x3c - 4];
 };
@@ -321,7 +332,10 @@ class cSC4TutorialRegistry_0044C320 { public: void Init(); };                   
 class cISC4App_0044C320 : public cIGZUnknown
 {
 public:
-	SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT(0x40)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40();
 	virtual bool SavePreferences() = 0;                                       // +0x44
 	virtual void EnableFullGamePauseOnAppFocusLoss(bool enable) = 0;
 	virtual void ApplyVideoPreferences(const SC4VideoPreferences_0044C320 &preferences) = 0;   // +0x4c

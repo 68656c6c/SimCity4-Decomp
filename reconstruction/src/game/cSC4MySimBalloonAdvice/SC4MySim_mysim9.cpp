@@ -73,7 +73,7 @@ struct AgentSimF : AB0, AB1, AB2
 struct Rec48 { int a; int b; int c[10]; };
 struct VecH
 {
-	char pad_0xad[4];
+	char unknown_0x00[4];
 	std::vector<Rec48> v;
 	int Fn42F880();
 	int Fn42F8A0(int idx);

@@ -287,4 +287,3 @@ bool cPieBarWindow_009B4BFE::GetBarRect(uint32_t column, uint32_t row, cRZRect *
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

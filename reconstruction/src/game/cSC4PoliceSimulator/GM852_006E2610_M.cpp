@@ -1,16 +1,12 @@
-//@@block 006E2610
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct cIPH;
-struct cIOcc { V4 V1 V1 virtual cIPH *GetPH(); };
+struct cIOcc {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual cIPH *GetPH(); };
 struct UVec { unsigned *b, *e, *cap; void FillIns_00423320(unsigned *pos, unsigned n, const unsigned &x); };
 char __cdecl FUN_005ff510(cIPH *ph, unsigned id, UVec *v);
 void __cdecl FUN_005fe6b0(cIPH *ph, unsigned id, UVec *v);
-void __cdecl FUN_0090cf63(void *p);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$006E2610")
 void __stdcall UpdatePoliceStationCrimeStats(cIOcc *occ, int kind)
 {
@@ -40,6 +36,6 @@ void __stdcall UpdatePoliceStationCrimeStats(cIOcc *occ, int kind)
         v.b[2]++;
     }
     FUN_005fe6b0(occ->GetPH(), 0x8a70a0b9, &v);
-    if (v.b) FUN_0090cf63(v.b);
+    if (v.b) RZSTLFree(v.b);
 }
 #pragma code_seg()

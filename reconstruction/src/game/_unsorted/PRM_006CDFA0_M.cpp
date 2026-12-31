@@ -41,4 +41,3 @@ void cFinder_006CDFA0::Find(cIOccupant_006CDFA0 *occupant)
 	Find(type, x, z);
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

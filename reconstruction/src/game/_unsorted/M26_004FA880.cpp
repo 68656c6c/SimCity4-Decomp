@@ -1,8 +1,7 @@
-typedef unsigned int undefined4;
-void  FUN_004fa880(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3);
+void  FUN_004fa880(unsigned int *arg1, unsigned int *arg2, unsigned int *arg3);
 
 #pragma code_seg(".text$004FA880")
-void  FUN_004fa880(undefined4 *arg1, undefined4 *arg2, undefined4 *arg3)
+void  FUN_004fa880(unsigned int *arg1, unsigned int *arg2, unsigned int *arg3)
 {
   for (; arg1 != arg2; arg1 = arg1 + 3) {
     *arg1 = *arg3;

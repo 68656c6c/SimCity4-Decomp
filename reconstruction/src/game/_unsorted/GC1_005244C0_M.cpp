@@ -1,4 +1,3 @@
-//@@block 005244C0
 #include <vector>
 typedef unsigned int uint;
 extern char P0_5244C0,P1_5244C0,P2_5244C0,P3_5244C0,P4_5244C0,P5_5244C0;

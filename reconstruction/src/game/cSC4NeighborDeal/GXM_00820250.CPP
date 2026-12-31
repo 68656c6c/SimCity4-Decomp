@@ -1,5 +1,4 @@
-typedef unsigned int undefined4;
-undefined4 __fastcall FUN_00820250(int param_1);
+unsigned int __fastcall FUN_00820250(int param_1);
 
 
 
@@ -107,9 +106,9 @@ undefined4 __fastcall FUN_00820250(int param_1);
 
 
 #pragma code_seg(".text$00820250")
-undefined4 __fastcall FUN_00820250(int param_1)
+unsigned int __fastcall FUN_00820250(int param_1)
 {
-  return *(undefined4 *)(param_1 + 0x44);
+  return *(unsigned int *)(param_1 + 0x44);
 }
 
 

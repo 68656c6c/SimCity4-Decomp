@@ -34,4 +34,3 @@ bool __stdcall IsUnused_004F5860(sScape_004F5860 *scape, int id)
 	return true;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

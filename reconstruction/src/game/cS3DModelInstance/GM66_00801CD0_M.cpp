@@ -4,7 +4,7 @@ struct G66C_I_00801CD0 {
     virtual void Fn(void* a);
 };
 struct G66C_00801CD0 {
-    char pad_0xad[0x28];
+    char unknown_0x00[0x28];
     G66C_I_00801CD0* o;
     char pad_0x2c[0x64 - 0x2c];
     char b64[0x9a - 0x64];

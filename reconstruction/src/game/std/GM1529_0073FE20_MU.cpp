@@ -1,4 +1,3 @@
-//@@block 0073FE20
 extern float DAT_00b4b3ec_0073FE20;
 struct TW73_0073FE20 {
     float a; float b; int c, d; float e, f, g; float h; bool i;

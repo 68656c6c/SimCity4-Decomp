@@ -14,4 +14,3 @@ void __stdcall SetIntensityStereo_00A69004(unsigned position, unsigned scale, un
         gains[1][index] = DAT_00afd4c8[scale][position >> 1];
     }
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

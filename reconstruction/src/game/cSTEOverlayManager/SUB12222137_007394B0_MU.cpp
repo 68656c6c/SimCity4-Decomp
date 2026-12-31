@@ -149,4 +149,3 @@ void cSTEOverlayManager_007394B0::UpdateRingOverlay(const RingOverlay_007394B0 &
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

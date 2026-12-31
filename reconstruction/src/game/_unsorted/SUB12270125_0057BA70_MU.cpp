@@ -2,6 +2,7 @@
 #include "cRZUnknown.h"
 #include "cIGZMessageTarget2.h"
 #include "cISC4DisasterManager.h"
+#include "cSC4DisasterManager.h"
 
 void *__cdecl operator new(unsigned int size);   // 0x005E55E0
 
@@ -43,32 +44,6 @@ private:
 	unsigned char pad_0x0c[0x100 - 0x0c];
 };
 
-class cSC4DisasterManager_0057BA70 : public cRZUnknown, public cISC4DisasterManager, public cIGZMessageTarget2
-{
-public:
-	cSC4DisasterManager_0057BA70();   // 0x00578160
-	virtual ~cSC4DisasterManager_0057BA70();
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x18_0057BA70();
-	virtual void vfn_0x1C_0057BA70();
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool AddInstanceToList(cISC4DisasterInstance *pInstance);
-	virtual bool RemoveInstanceFromList(cISC4DisasterInstance *pInstance);
-	virtual int32_t GetActiveInstanceCount();
-	virtual const std::list<cISC4DisasterInstance *> *GetInstances();
-	virtual bool DoMessage(cIGZMessage2 *message);
-
-protected:
-	bool field_0x10;
-	std::list<cIGZUnknown *> mInstances;   // +0x14
-	bool field_0x18;
-	void *list_0x1c;
-	void *list_0x20;
-};
-
 class cISC4DisasterManagerFire_0057BA70 : public cIGZUnknown
 {
 public:
@@ -83,15 +58,15 @@ public:
 	virtual cISC4DisasterInstanceFire_0057BA70 *GetFireInstance_0057BA70() = 0;
 };
 
-class cSC4DisasterManagerFire_0057BA70 : public cSC4DisasterManager_0057BA70, public cISC4DisasterManagerFire_0057BA70
+class cSC4DisasterManagerFire_0057BA70 : public cSC4DisasterManager, public cISC4DisasterManagerFire_0057BA70
 {
 public:
 	virtual ~cSC4DisasterManagerFire_0057BA70();   // 0x00579B40
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual void vfn_0x18_0057BA70();
-	virtual void vfn_0x1C_0057BA70();
+	virtual void vfn_0x18();
+	virtual void vfn_0x1C();
 	virtual bool Init();
 	virtual bool Shutdown();
 	virtual uint32_t GetID();
@@ -135,5 +110,3 @@ bool cSC4DisasterManagerFire_0057BA70::IgniteCellRadius(unsigned long x, unsigne
 	return false;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

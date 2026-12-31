@@ -110,4 +110,3 @@ bool cSndConfig::EnumDefaultEntries()
 	return LoadResourceFactories();
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -159,8 +159,7 @@ bool G225_0080FC30::Handle(G225Q_0080FC30* m)
                 break;
             }
             case 3:
-            char* c_6 = t;
-            if (*(char*)(c_6 - 0xb0) == 1)
+            if (*(char*)(t - 0xb0) == 1)
             {
                 break;
             }

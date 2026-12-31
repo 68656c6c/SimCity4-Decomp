@@ -1,7 +1,6 @@
 #include <set>
-#define V1__0041E320(n) virtual void v##n();
 struct IW41_0041E320 {
-    V1__0041E320(0) V1__0041E320(1) virtual void Release(); virtual void *Get3(); V1__0041E320(4) V1__0041E320(5) V1__0041E320(6) virtual void Attach(void *);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void *Get3(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void Attach(void *);
 };
 struct IWin41_0041E320 {
     virtual void s0_0041E320(); virtual void s1(); virtual void s2(); virtual void s3_0041E320(); virtual void s4_0041E320(); virtual void s5_0041E320(); virtual void s6_0041E320(); virtual void s7_0041E320();
@@ -23,7 +22,7 @@ char __cdecl k41e_align_0041E320(WSet41_0041E320 *, int);
 void __cdecl k41e_clear_0041E320(void *);
 extern IWin41_0041E320 *k41e_gdc8_0041E320;
 struct K41E_Key_0041E320 { unsigned a, b, c; };
-struct K41E_T_0041E320 { char pad_0xad[0x18]; IW41_0041E320 *f18; void Setup_0041E320(); void Init(); };
+struct K41E_T_0041E320 { char unknown_0x00[0x18]; IW41_0041E320 *f18; void Setup_0041E320(); void Init(); };
 #pragma code_seg(".text$0041E320")
 void K41E_T_0041E320::Init()
 {

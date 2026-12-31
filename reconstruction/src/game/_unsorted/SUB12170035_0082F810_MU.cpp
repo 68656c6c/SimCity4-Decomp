@@ -38,4 +38,3 @@ void Fan_82F810_0082F810::DrawFan(const cS3DVector2 *pts, int n)
     draw->DrawPrims(6, verts.s, verts.size() / 2);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

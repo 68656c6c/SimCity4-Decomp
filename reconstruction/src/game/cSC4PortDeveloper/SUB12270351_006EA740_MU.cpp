@@ -65,4 +65,3 @@ bool cSC4PortDeveloper_006EA740::LoadPort(int index)
 	return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

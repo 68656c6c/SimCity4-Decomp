@@ -1,14 +1,21 @@
-//@@block 007B2770
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct G14m_Rect_007B2770 { int x1, y1, x2, y2; };
-struct G14m_Surf_007B2770 { V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1    virtual int Blit(); };
-struct G14m_Gfx_007B2770 { V4 V1 V1 virtual bool Begin(int); virtual void End(int); V16 V4 V1 virtual void Draw(G14m_Surf_007B2770*, int, G14m_Rect_007B2770*, G14m_Rect_007B2770*); };
-struct G14m_Painter_007B2770 { V1 V1 V1 virtual void Paint(G14m_Surf_007B2770*, int, int); };
+struct G14m_Surf_007B2770 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual int Blit(); };
+struct G14m_Gfx_007B2770 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual bool Begin(int); virtual void End(int);
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70();
+    virtual void Draw(G14m_Surf_007B2770*, int, G14m_Rect_007B2770*, G14m_Rect_007B2770*); };
+struct G14m_Painter_007B2770 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Paint(G14m_Surf_007B2770*, int, int); };
 struct G14m_Tile_007B2770 { G14m_Surf_007B2770* s; bool dirty; };
 struct G14m_Canvas_007B2770 {
     char pad_u1[0xc]; G14m_Tile_007B2770* tiles; char pad_0x10[8]; int ox, oy, sx, sy, cw, ch, cols, rows, w, h; G14m_Painter_007B2770* painter;

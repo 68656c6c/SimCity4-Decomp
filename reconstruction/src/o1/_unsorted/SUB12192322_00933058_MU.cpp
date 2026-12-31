@@ -27,4 +27,3 @@ uint32_t RefPackUncompressedSize_00933058(const uint8_t *src)
 	return size;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

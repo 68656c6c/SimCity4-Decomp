@@ -1,4 +1,3 @@
-//@@block 0069FD70
 template <class T> struct W_prmw_0069FD70 { T v; W_prmw_0069FD70() {} W_prmw_0069FD70(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0069FD70 &operator=(T x) { v = x; return *this; } };
 struct G991_VB8_0069FD70 { unsigned char* b; unsigned char* e; unsigned char* c; };
 struct G991_VV_0069FD70 { G991_VB8_0069FD70* b; G991_VB8_0069FD70* e; G991_VB8_0069FD70* c; };
@@ -16,7 +15,7 @@ struct G991_Occ_0069FD70 {
     virtual int Test(int, int);
 };
 extern G991_Occ_0069FD70* g991_occ_0069FD70;
-struct G991_Crime_0069FD70 { char pad_0xad[0x5c]; G991_Grid_0069FD70* grid; char pad_0xad60[0xc]; W_prmw_0069FD70<float> avg; void ComputeAverageCrime(); };
+struct G991_Crime_0069FD70 { char unknown_0x00[0x5c]; G991_Grid_0069FD70* grid; char unknown_0x60[0xc]; W_prmw_0069FD70<float> avg; void ComputeAverageCrime(); };
 #pragma code_seg(".text$0069FD70")
 void G991_Crime_0069FD70::ComputeAverageCrime()
 {

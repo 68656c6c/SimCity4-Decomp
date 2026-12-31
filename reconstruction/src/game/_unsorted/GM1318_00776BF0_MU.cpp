@@ -1,4 +1,3 @@
-//@@block 00776BF0
 struct G108C_00776BF0_00776BF0 {
     virtual void v0_00776BF0(); virtual unsigned AddRef();
     bool QueryInterface(unsigned id, void **ppv);

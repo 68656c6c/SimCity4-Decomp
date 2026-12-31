@@ -103,4 +103,3 @@ void cSC4CitySituationManager_00527D30::CollectNetworkCells(tNetworkCell_00527D3
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

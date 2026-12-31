@@ -1,8 +1,7 @@
-//@@block 007DCF20
 #include "cS3DVector3.h"
 #pragma intrinsic(sqrt)
 struct cSC4PathView_007DCF20 {
-    char pad_0xad[0x10];
+    char unknown_0x00[0x10];
     float m10;
     void CalcMiterJoint(const cS3DVector3 &a, const cS3DVector3 &b, const cS3DVector3 &c, cS3DVector3 &o1, cS3DVector3 &o2);
 };
@@ -38,4 +37,3 @@ void cSC4PathView_007DCF20::CalcMiterJoint(const cS3DVector3 &a, const cS3DVecto
     o2 = b - m;
 }
 #pragma code_seg()
-// submitted: draft3-b; model claude-opus-5-5

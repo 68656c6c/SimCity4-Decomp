@@ -10,8 +10,6 @@
 #include "cISTETerrain.h"
 #include "gzcom.h"
 
-#define V4_0046AA20(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
-
 extern float kUnsetCoordinate_0046AA20;                     // 0x00B215F8
 struct SC4CellRect_0046AA20 { int left, top, right, bottom; };
 
@@ -19,7 +17,7 @@ struct SC4CellRect_0046AA20 { int left, top, right, bottom; };
 class cISC4DispatchStation_0046AA20
 {
 public:
-    V4_0046AA20(0) virtual void vfn_0x10_0046AA20(); virtual void vfn_0x14_0046AA20(); virtual void vfn_0x18_0046AA20();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10_0046AA20(); virtual void vfn_0x14_0046AA20(); virtual void vfn_0x18_0046AA20();
     virtual bool GetVehicleInfo(cISC4Occupant *source, uint32_t *availableMask, int *firstNumber, uint32_t *count);
 };
 
@@ -89,6 +87,3 @@ void cSC4DispatchManager_0046AA20::ReturnPylonToStation(cISC4DispatchStation_004
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0046AA20
-// submitted: alfrothull; model claude-opus-5-6

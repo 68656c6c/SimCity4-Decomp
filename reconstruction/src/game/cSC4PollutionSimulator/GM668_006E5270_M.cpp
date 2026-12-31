@@ -1,25 +1,21 @@
 #include "gzcom.h"
-//@@block 006E5270
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Str { void* vt; char* b; char* e; char* c; int rc; };
 extern char gStrVt[];
 void* __cdecl rz_alloc(unsigned);
 void __cdecl rz_free(void*);
 struct Stream {
-    V4 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
     virtual void s5(void*);
-    V1
+    virtual void vfn_0x18();
     virtual void s7(void*);
     virtual void s8(void*);
     virtual void s9(void*);
     virtual void s10(void*);
-    V1
+    virtual void vfn_0x2c();
     virtual void s12(void*);
     virtual void s13(void*);
-    V1
+    virtual void vfn_0x38();
     virtual void s15(Str*);
 };
 char __cdecl ReadGZ(Stream*, unsigned, void*, int);

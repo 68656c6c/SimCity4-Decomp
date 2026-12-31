@@ -42,7 +42,7 @@ struct G149Deal_006CF8D0 {
 };
 struct G149Node_006CF8D0 { G149Node_006CF8D0* next; G149Node_006CF8D0* prev; G149Deal_006CF8D0* d; };
 struct G149Nb_006CF8D0 {
-    char pad_0xad[0x20];
+    char unknown_0x00[0x20];
     G149Node_006CF8D0* head;
     long long Total();
 };

@@ -61,4 +61,3 @@ void js_stdio_src_00A1D140(jsCinfo_00A1D140 *c, void *file)
 	src->bytes_in_buffer = 0;
 	src->next_input_byte = 0;
 }
-// submitted: l1-a; model opus

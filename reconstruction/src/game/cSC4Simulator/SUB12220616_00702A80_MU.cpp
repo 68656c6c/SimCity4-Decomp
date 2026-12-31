@@ -1,25 +1,19 @@
 #include "gzcom.h"
 #include <map>
 #include "cRZDate.h"
+#include "cRZTime.h"
 class cRZString;
 class cIGZString;
 // cRZDate, cIGZDate_00702A80 and cGZDate_00702A80 as in the integrated GZDate.cpp
 class cGZDate_00702A80;
 class cIGZDate_00702A80;
 
-class cRZTime_00702A80
-{
-public:
-	uint32_t Seconds_00702A80() const;
-	uint32_t mTime;
-};
-
 class cIGZDate_00702A80 : public cIGZUnknown
 {
 public:
 	virtual void Set(uint32_t day, uint32_t year) = 0;
 	virtual void Set(uint32_t month, uint32_t day, uint32_t year) = 0;
-	virtual void Set(const cRZTime_00702A80 &time) = 0;
+	virtual void Set(const cRZTime &time) = 0;
 	virtual void Set(uint32_t dateCode) = 0;
 	virtual void Set(const char *monthAbbr, uint32_t day, uint32_t year) = 0;
 	virtual void Copy(const cIGZDate_00702A80 &src) = 0;
@@ -79,7 +73,7 @@ public:
 
 	virtual void Set(uint32_t day, uint32_t year);
 	virtual void Set(uint32_t month, uint32_t day, uint32_t year);
-	virtual void Set(const cRZTime_00702A80 &time);
+	virtual void Set(const cRZTime &time);
 	virtual void Set(uint32_t dateCode);
 	virtual void Set(const char *monthAbbr, uint32_t day, uint32_t year);
 	virtual void Copy(const cIGZDate_00702A80 &src);
@@ -249,4 +243,3 @@ void cSC4Simulator_00702A80::SimulateTimePassage()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

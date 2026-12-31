@@ -1,4 +1,3 @@
-//@@block 0056C850
 #include <hash_map>
 struct O_0056C850 { virtual void v0(); virtual int AddRef(); virtual int Release(); };
 struct R_0056C850 {

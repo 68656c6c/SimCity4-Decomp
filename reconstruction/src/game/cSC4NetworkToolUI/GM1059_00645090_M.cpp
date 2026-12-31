@@ -1,4 +1,3 @@
-//@@block 00645090
 extern "C" int __cdecl abs(int);
 #pragma intrinsic(abs)
 #pragma code_seg(".text$00645090")

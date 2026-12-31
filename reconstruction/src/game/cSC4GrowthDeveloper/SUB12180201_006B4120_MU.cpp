@@ -1,4 +1,3 @@
-//@@block 006B4120
 #include <vector>
 
 typedef std::vector<std::vector<short> > ShortGrid_006B4120;
@@ -70,4 +69,3 @@ void Resample_006B4120(cSC4HeightTile_006B4120 *dstTile, cSC4HeightTile_006B4120
 	}
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

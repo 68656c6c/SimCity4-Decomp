@@ -73,4 +73,3 @@ int __stdcall lib_A598B0_00A598B0(unsigned char *dst, unsigned char *src, int *b
 	return size;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

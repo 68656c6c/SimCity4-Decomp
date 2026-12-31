@@ -54,4 +54,3 @@ void cSC4Simulator_00702DF0::SimulateIdleTime()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora

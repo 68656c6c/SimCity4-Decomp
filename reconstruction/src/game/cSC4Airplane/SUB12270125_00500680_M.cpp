@@ -88,4 +88,3 @@ int cSC4Airplane::AI_FollowRay(const cS3DVector3 &origin, const cS3DVector3 &dir
     return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

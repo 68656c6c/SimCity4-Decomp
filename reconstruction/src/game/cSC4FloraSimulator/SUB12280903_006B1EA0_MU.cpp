@@ -287,4 +287,3 @@ done:
 	return result;
 }
 #pragma code_seg()
-// submitted: alfrothull; model Claude Opus 5.6

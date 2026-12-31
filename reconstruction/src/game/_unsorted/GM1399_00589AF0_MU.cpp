@@ -1,14 +1,11 @@
-//@@block 00589AF0
-typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined4;
-undefined4 * __fastcall FUN_00589af0_00589AF0(undefined4 *arg1, int _edx, undefined4 *arg2);
+unsigned int * __fastcall FUN_00589af0_00589AF0(unsigned int *arg1, int _edx, unsigned int *arg2);
 
-struct S408a70_589_00589AF0 { void assign(undefined4, undefined4, void *); };
+struct S408a70_589_00589AF0 { void assign(unsigned int, unsigned int, void *); };
 struct Blk_589AF0_00589AF0
 {
     unsigned char serial;
     unsigned char b1;
-    unsigned char pad_0xad[2];
+    unsigned char unknown_0x02[2];
     int d[13];
     __forceinline Blk_589AF0_00589AF0 &operator=(const Blk_589AF0_00589AF0 &o)
     {
@@ -21,9 +18,9 @@ struct Blk_589AF0_00589AF0
     }
 };
 #pragma code_seg(".text$00589AF0")
-undefined4 * __fastcall FUN_00589af0_00589AF0(undefined4 *arg1, int _edx, undefined4 *arg2)
+unsigned int * __fastcall FUN_00589af0_00589AF0(unsigned int *arg1, int _edx, unsigned int *arg2)
 {
-    undefined4 *pu1;
+    unsigned int *pu1;
     pu1 = arg2;
     if (arg2 != arg1)
     {
@@ -32,16 +29,16 @@ undefined4 * __fastcall FUN_00589af0_00589AF0(undefined4 *arg1, int _edx, undefi
     arg1[3] = pu1[3];
     arg1[4] = pu1[4];
     *(Blk_589AF0_00589AF0 *)(arg1 + 5) = *(Blk_589AF0_00589AF0 *)(pu1 + 5);
-    *(undefined1 *)(arg1 + 0x13) = *(undefined1 *)(pu1 + 0x13);
-    *(undefined1 *)((int)arg1 + 0x4d) = *(undefined1 *)((int)pu1 + 0x4d);
-    *(undefined2 *)((int)arg1 + 0x4e) = *(undefined2 *)((int)pu1 + 0x4e);
-    *(undefined2 *)(arg1 + 0x14) = *(undefined2 *)(pu1 + 0x14);
+    *(unsigned char *)(arg1 + 0x13) = *(unsigned char *)(pu1 + 0x13);
+    *(unsigned char *)((int)arg1 + 0x4d) = *(unsigned char *)((int)pu1 + 0x4d);
+    *(unsigned short *)((int)arg1 + 0x4e) = *(unsigned short *)((int)pu1 + 0x4e);
+    *(unsigned short *)(arg1 + 0x14) = *(unsigned short *)(pu1 + 0x14);
     arg1[0x15] = pu1[0x15];
     arg1[0x16] = pu1[0x16];
     arg1[0x17] = pu1[0x17];
     arg1[0x18] = pu1[0x18];
-    *(undefined2 *)(arg1 + 0x19) = *(undefined2 *)(pu1 + 0x19);
-    *(undefined2 *)((int)arg1 + 0x66) = *(undefined2 *)((int)pu1 + 0x66);
+    *(unsigned short *)(arg1 + 0x19) = *(unsigned short *)(pu1 + 0x19);
+    *(unsigned short *)((int)arg1 + 0x66) = *(unsigned short *)((int)pu1 + 0x66);
     arg1[0x1a] = pu1[0x1a];
     return arg1;
 }

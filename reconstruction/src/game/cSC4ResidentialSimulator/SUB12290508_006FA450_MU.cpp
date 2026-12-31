@@ -47,8 +47,6 @@ struct cS3DTransform
 		serial = 1;
 	}
 };
-#define SLOT(n) virtual void vfn_##n();
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 struct cSC4ResponseCurve_006FA450
 {
 	char data[0x10];
@@ -74,20 +72,26 @@ struct sResidentTuning_006FA450
 template <class T> class cSC4SimGrid_006FA450
 {
 public:
-	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release(); SLOT(0x0c) SLOT4(0x1) SLOT(0x20) SLOT(0x24)
+	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release();
+	    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual int GetCellsPerTract();                            // +0x28: city cells per tract and side
-	SLOT(0x2c) SLOT(0x30) SLOT(0x34)
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual float GetTractSizeX();                             // +0x38
 	virtual float GetTractSizeZ();                             // +0x3c
-	SLOT4(0x4) SLOT(0x50) SLOT(0x54)
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual T GetTractValue(int x, int z);                     // +0x58
-	SLOT(0x5c) SLOT(0x60) SLOT(0x64)
+	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
 	virtual void SetTractValue(int x, int z, T value);         // +0x68
 };
 class cPopulationSource_006FA450
 {
 public:
-	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release(); SLOT(0x0c) SLOT4(0x1) SLOT4(0x2) SLOT(0x30) SLOT(0x34) SLOT(0x38)
+	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release();
+	    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual cSC4SimGrid_006FA450<unsigned short> *GetGrid();                              // +0x3c
 };
 extern cISC4EffectsManager *gEffectsManager_006FA450;                   // 0xB43D1C
@@ -259,4 +263,3 @@ void cSC4ResidentialSimulator_006FA450::UpdateCell(const sResidentTuning_006FA45
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

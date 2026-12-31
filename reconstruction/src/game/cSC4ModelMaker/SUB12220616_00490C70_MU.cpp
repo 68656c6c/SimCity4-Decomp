@@ -1,4 +1,3 @@
-//@@block 00490C70
 #include <vector>
 #include "cS3DVector3.h"
 #include "cISCPropertyHolder.h"
@@ -130,4 +129,3 @@ bool cSC4ModelMaker_00490C70::LoadModelsCommon(cISC4Occupant_00490C70 *occupant,
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

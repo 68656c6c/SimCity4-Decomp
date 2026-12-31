@@ -1,4 +1,3 @@
-//@@block 004B2F70
 #include <vector>
 #include <list>
 #include <hash_map>
@@ -133,4 +132,3 @@ void cSC4TrafficNetworkMap_004B2F70::TickIntersections(float elapsed)
 	}
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

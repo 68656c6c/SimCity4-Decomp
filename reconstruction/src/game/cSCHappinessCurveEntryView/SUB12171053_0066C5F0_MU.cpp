@@ -1,14 +1,12 @@
-//@@block 0066C5F0
 #include <map>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-extern "C" void* __cdecl FUN_0090cf54_0066C5F0(unsigned n);
-extern "C" void __cdecl FUN_0090cf63_0066C5F0(void* p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern "C" void* __cdecl FUN_009eeb70_0066C5F0(void* d, const void* s, unsigned n);
-extern "C" void* __cdecl FUN_005e55e0_0066C5F0(unsigned n);
 #include <string.h>
 #include <string>
 #pragma intrinsic(strlen)
@@ -22,7 +20,7 @@ struct Str593_0066C5F0 {
     __forceinline Str593_0066C5F0(const char* s) {
         unsigned n = strlen(s);
         b = 0; e = 0; c = 0;
-        char* p = (char*)FUN_0090cf54_0066C5F0(n + 1);
+        char* p = (char*)RZSTLAlloc(n + 1);
         b = p; e = p; c = p + n + 1;
         p = (char*)FUN_009eeb70_0066C5F0(p, s, n) + n;
         e = p;
@@ -32,7 +30,7 @@ struct Str593_0066C5F0 {
     }
     __forceinline Str593_0066C5F0() {
         b = 0; e = 0; c = 0;
-        char* p = (char*)FUN_0090cf54_0066C5F0(8);
+        char* p = (char*)RZSTLAlloc(8);
         b = p; e = p; c = p + 8;
         *p = 0;
         vt = VT_00a80810_0066C5F0;
@@ -40,7 +38,7 @@ struct Str593_0066C5F0 {
     }
     __forceinline ~Str593_0066C5F0() {
         vt = VT_00a80810_0066C5F0;
-        if (b) FUN_0090cf63_0066C5F0(b);
+        if (b) RZSTLFree(b);
     }
 };
 struct W593_0066C5F0 {
@@ -79,8 +77,11 @@ struct W593_0066C5F0 {
     V16 V16 V16
     virtual void f152_0066C5F0();
 };
-struct G593_0066C5F0 { V4 virtual void set(void* p); };
-struct WCM593_0066C5F0 { V4 V1 virtual void* get(unsigned a, unsigned b); };
+struct G593_0066C5F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void set(void* p); };
+struct WCM593_0066C5F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void* get(unsigned a, unsigned b); };
 extern "C" WCM593_0066C5F0* __cdecl FUN_00913c72_0066C5F0();
 typedef std::map<short, float> M593_0066C5F0;
 struct Graph593_0066C5F0;
@@ -163,7 +164,7 @@ char V593_0066C5F0::Init()
     addChild_0066C5F0(lbl->win());
     lbl->release();
     lbl = 0;
-    void* mem = FUN_005e55e0_0066C5F0(0x260);
+    void* mem = operator new(0x260);
     Graph593_0066C5F0* g;
     if (mem)
     {
@@ -192,4 +193,3 @@ char V593_0066C5F0::Init()
     return baseInit_0066C5F0();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

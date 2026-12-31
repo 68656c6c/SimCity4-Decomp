@@ -28,4 +28,3 @@ void C_4B3_004B3620::Remove(R_4B3_004B3620 *key)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

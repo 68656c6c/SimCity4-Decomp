@@ -120,4 +120,3 @@ void cOccupantEffects_007D1E40::ShowEffect(uint32_t occupantId, float scale, con
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

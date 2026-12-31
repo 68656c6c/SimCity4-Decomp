@@ -19,9 +19,10 @@ cIGZCOM *GZCOM();   // 0x0090DDF1
 class cIGZWin : public cIGZUnknown
 {
 };
-class cIGZWinBMPImage_00997DD1 : public Fill<0x2C / 4>
-{
-public:
+class cIGZWinBMPImage_00997DD1 { public:
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void GetRect(int32_t *rect);   // +0x2C
 };
 class cIGZWinFrame_00997DD1 : public Fill<0x1AC / 4>
@@ -461,4 +462,3 @@ bool cGZWinCtrlMgr_00997DD1::CreateDefaultCtrl(uint32_t id, uint32_t riid, void 
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

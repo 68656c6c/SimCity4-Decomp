@@ -1,17 +1,20 @@
-//@@block 004AF7C0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Unk_004AF7C0 { virtual char QI(unsigned iid, void *out); virtual int AddRef(); virtual int Release(); };
 struct O4a_004AF7C0 : Unk_004AF7C0 { V16 virtual char f4c(); V16 V16 V1 virtual char fd4(int a, unsigned char b, unsigned char c); V4 V1 virtual void GetXZ(unsigned *x, unsigned *z); };
 struct P4a_004AF7C0 : Unk_004AF7C0 { O4a_004AF7C0 *GetVM(); };
-struct Nd4a_004AF7C0 { O4a_004AF7C0 *o; char pad_0xad[0x4f]; Nd4a_004AF7C0 *next; };
+struct Nd4a_004AF7C0 { O4a_004AF7C0 *o; char unknown_0x04[0x4f]; Nd4a_004AF7C0 *next; };
 struct DXZ_004AF7C0 { short dx, dz; };
 extern DXZ_004AF7C0 DAT_00a8fdc4_004AF7C0[];
-struct T4a_004AF7C0 { V4 V4 V4 V1 V1 virtual Nd4a_004AF7C0 *Get(unsigned x, unsigned z); Nd4a_004AF7C0 *Find(O4a_004AF7C0 *obj, unsigned char dir, char a3, int a4); };
+struct T4a_004AF7C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual Nd4a_004AF7C0 *Get(unsigned x, unsigned z); Nd4a_004AF7C0 *Find(O4a_004AF7C0 *obj, unsigned char dir, char a3, int a4); };
 #pragma code_seg(".text$004AF7C0")
 Nd4a_004AF7C0 *T4a_004AF7C0::Find(O4a_004AF7C0 *obj, unsigned char dir, char a3, int a4)
 {

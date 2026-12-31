@@ -91,9 +91,8 @@ public:
 	void Thunk8EA3B0(i32 a0, i32 a1, i32 a2, i32 a3, i32 a4, i32 a5, i32 a6, i32 a7, i32 a8, i32 a9);         // 0x008EA3B0
 	void Thunk8EADF0(i32 a0, i32 a1, i32 a2, i32 a3, i32 a4, i32 a5, i32 a6, i32 a7, i32 a8, i32 a9, i32 a10); // 0x008EADF0
 	void Thunk8EAE40(i32 a0, i32 a1, i32 a2, i32 a3, i32 a4, i32 a5, i32 a6, i32 a7, i32 a8, i32 a9, i32 a10, i32 a11); // 0x008EAE40
+	char unknown_0x04[0x1cd]; u8 field_0x1d1;
 };
-
-#define B(o) (*(u8 *)((char *)this + (o)))
 
 #pragma code_seg(".text$008EA320")
 void cView::Thunk8EA320(i32 a0, i32 a1, i32 a2, i32 a3, i32 a4, i32 a5, i32 a6, i32 a7, i32 a8)
@@ -117,7 +116,7 @@ void cView::Thunk8EA3B0(i32 a0, i32 a1, i32 a2, i32 a3, i32 a4, i32 a5, i32 a6, 
 void cView::Thunk8EADF0(i32 a0, i32 a1, i32 a2, i32 a3, i32 a4, i32 a5, i32 a6, i32 a7, i32 a8, i32 a9, i32 a10)
 {
 	cFullObj *o = (cFullObj *)((char *)this - 8);
-	o->Fn8EA950(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, -1, 0, B(0x1d1));
+	o->Fn8EA950(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, -1, 0, field_0x1d1);
 }
 
 #pragma code_seg(".text$008EAE40")

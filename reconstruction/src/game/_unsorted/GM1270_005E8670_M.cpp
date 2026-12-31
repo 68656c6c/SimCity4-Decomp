@@ -1,4 +1,3 @@
-//@@block 005E8670
 #include <map>
 struct gm1270_V5E8 { int x[11]; };
 struct gm1270_C5E8670

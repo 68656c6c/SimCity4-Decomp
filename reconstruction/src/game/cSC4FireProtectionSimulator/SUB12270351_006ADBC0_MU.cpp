@@ -83,4 +83,3 @@ bool cSC4FireProtectionSimulator_006ADBC0::UpdateStrike(cISC4Occupant *station)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

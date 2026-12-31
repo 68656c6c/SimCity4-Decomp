@@ -1,4 +1,3 @@
-//@@block 004F9830
 #include <vector>
 #include <list>
 struct HM_4F9r {

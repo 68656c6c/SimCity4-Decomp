@@ -47,5 +47,3 @@ uint16_t *cPrimitiveManager::IndexSpace(uint32_t count)
 	return space;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// submitted: 68656c6c; model claude-opus-5-6

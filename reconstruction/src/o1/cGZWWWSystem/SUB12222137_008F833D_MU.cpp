@@ -171,4 +171,3 @@ int cGZWWWSystem_008F833D::LoadDocument(cRZURL *url, cIGZMessageTarget2 *target,
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

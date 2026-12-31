@@ -1,6 +1,6 @@
 struct G124I_004F9B90_004F9B90 { virtual void a0_004F9B90(); virtual void a1_004F9B90(); virtual void a2(); virtual void a3_004F9B90(); virtual int Get(int k); };
 struct G124_004F9B90_004F9B90 {
-    char pad_0xad0[0x10];
+    char unknown_0x00[0x10];
     G124I_004F9B90_004F9B90 *i;
     char pad_0x14[0x2c - 0x14];
     unsigned b0 : 1, b1 : 1, b2 : 1, b3 : 1;

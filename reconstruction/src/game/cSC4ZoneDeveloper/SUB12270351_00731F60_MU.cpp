@@ -210,4 +210,3 @@ void cSC4ZoneDeveloper_00729F90::ConnectStreets(cISC4Occupant *occupant)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

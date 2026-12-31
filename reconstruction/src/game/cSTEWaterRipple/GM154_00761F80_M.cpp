@@ -6,14 +6,14 @@ struct G154_Msg_00761F80 {
 };
 struct G154_Sub_00761F80 { void F00761870(); };
 struct G154_Pri_00761F80 {
-    char pad_0xad[0x28 + 0xc];
+    char unknown_0x00[0x28 + 0xc];
     void F00760E10(G154_Msg_00761F80 *m);
     void F00761B70();
     void F00761CF0();
     void F00761E70(unsigned d);
 };
 struct G154_Sec_00761F80 {
-    char pad_0xad[0x28];
+    char unknown_0x00[0x28];
     G154_Sub_00761F80 sub;
     G154_Pri_00761F80 *P() { return (G154_Pri_00761F80 *)((char *)this - 0xc); }
     bool DoMessage(G154_Msg_00761F80 *m);

@@ -120,4 +120,3 @@ int __stdcall IJL_Read_00A0F410_00A0F410(GINSTANCE_00A0F410 *instance, const GIN
 	return ok;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

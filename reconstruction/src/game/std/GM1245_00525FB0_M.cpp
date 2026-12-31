@@ -1,4 +1,3 @@
-//@@block 00525FB0
 #include <hash_set>
 struct O_00525FB0 { virtual void a0(); virtual void AddRef(); virtual void Release(); };
 struct AP_00525FB0 {

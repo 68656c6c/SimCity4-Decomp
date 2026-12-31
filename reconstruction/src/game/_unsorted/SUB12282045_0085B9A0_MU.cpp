@@ -32,4 +32,3 @@ extern "C" void __cdecl FUN_0085B9A0(const unsigned *spans, int count, cGZBuffer
     SC4_EMMS();
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

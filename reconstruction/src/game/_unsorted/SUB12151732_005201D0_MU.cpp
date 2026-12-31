@@ -36,4 +36,3 @@ void Mgr2_005201D0_005201D0::Shutdown()
     others.clear();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

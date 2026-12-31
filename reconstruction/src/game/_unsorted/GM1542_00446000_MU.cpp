@@ -1,4 +1,3 @@
-//@@block 00446000
 struct Occ_445FA0_00446000_00446000;
 bool __cdecl HasOccupantModelClass_496ac0_00446000_00446000(Occ_445FA0_00446000_00446000 *, const unsigned *, int);
 struct Sub_445FA0_00446000_00446000 { virtual void a0_00446000_00446000(); virtual void a1_00446000_00446000(); virtual void a2(); virtual bool Has(unsigned); };

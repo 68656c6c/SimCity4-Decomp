@@ -28,13 +28,13 @@ struct cSC4Advisor4286_004286C0
 };
 struct cSC4MySim4286_004286C0 : cSC4Advisor4286_004286C0
 {
-	char pad_0xad0[0xb0];
+	char unknown_0x00[0xb0];
 	std::list<sMySimEvent_004286C0> events;          // +0xb0
 	char pad_0xb4[0x200 - 0xb4];
 	int today;                              // +0x200
 	char pad_0x204[0x210 - 0x204];
 	bool enabled;                           // +0x210
-	char pad_0xad211[3];
+	char unknown_0x211[3];
 	std::vector<sMySimSlot_004286C0> slots;          // +0x214
 	std::multimap<int, int> slotByKey;      // +0x220
 	int pad22c;
@@ -80,4 +80,3 @@ void cSC4MySim4286_004286C0::simulate_day_events()
 	cSC4Advisor4286_004286C0::simulate_day_events();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

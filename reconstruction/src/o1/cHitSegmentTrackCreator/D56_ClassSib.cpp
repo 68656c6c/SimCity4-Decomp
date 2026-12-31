@@ -29,13 +29,15 @@ struct cAlloc48 { cAlloc48() {} };
 struct cLB { cLB(const cAlloc48 &); ~cLB(); void Clear(); void PushBack(const unsigned &); void *head; };
 template <class T> struct cSP { T *p; cSP() : p(0) {} ~cSP() { if (p) p->Release(); } void Assign(T *); };
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
 struct cMsgB { uint32_t id; uint32_t value; uint32_t a; void *p; cMsgB(uint32_t i, uint32_t v, uint32_t x, void *q) : id(i), value(v), a(x), p(q) {} };
 struct cIFindA : cIGZUnknown { virtual bool Find(cMsgB *m, uint32_t iid, void **out, uint32_t, uint32_t) = 0; };
 struct cIFinal : cIGZUnknown { virtual void S3() = 0; virtual void S4() = 0; virtual void S5() = 0; virtual void S6() = 0; virtual void S7(cIGZUnknown *) = 0; virtual void S8() = 0; virtual void S9() = 0; virtual void S10() = 0; virtual void S11() = 0; virtual void S12() = 0; };
-struct cISvcGet : Fill<15> { virtual bool Get(uint32_t id, cIGZUnknown **out) = 0; };
+struct cISvcGet {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0;
+    virtual bool Get(uint32_t id, cIGZUnknown **out) = 0; };
 
 // the sibling class: shares QueryInterface/Release/slot 3 of the second interface
 // with the class above (identical code folded by the linker; declared only)

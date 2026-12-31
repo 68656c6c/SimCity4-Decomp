@@ -86,4 +86,3 @@ bool cSC4ViewInputControlSignTool_004D89D0::OnKeyDown(unsigned key, MK_004D89D0 
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model permuter

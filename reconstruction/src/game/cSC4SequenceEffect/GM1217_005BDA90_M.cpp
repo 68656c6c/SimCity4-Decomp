@@ -1,16 +1,14 @@
-//@@block 005BDA90
 typedef unsigned int uint;
-typedef unsigned int undefined4;
-undefined4 *  FUN_005bda90(undefined4 *arg1, int arg2, undefined4 *arg3);
+unsigned int *  FUN_005bda90(unsigned int *arg1, int arg2, unsigned int *arg3);
 
-struct SLS5BD { undefined4 b, e, c; void Assign(undefined4 a, undefined4 e, undefined4 **c); };
+struct SLS5BD { unsigned int b, e, c; void Assign(unsigned int a, unsigned int e, unsigned int **c); };
 #pragma code_seg(".text$005BDA90")
-undefined4 *  FUN_005bda90(undefined4 *arg1, uint arg2, undefined4 *arg3)
+unsigned int *  FUN_005bda90(unsigned int *arg1, uint arg2, unsigned int *arg3)
 {
-    undefined4 *pu1;
-    undefined4 *pu2;
+    unsigned int *pu1;
+    unsigned int *pu2;
     int i3;
-    undefined4 *pu4;
+    unsigned int *pu4;
     pu1 = arg3;
     pu2 = arg1;
     if (arg2 > 0)
@@ -19,7 +17,7 @@ undefined4 *  FUN_005bda90(undefined4 *arg1, uint arg2, undefined4 *arg3)
         i3 = arg2;
         do
         {
-            if (pu2 != (undefined4 *)0x0)
+            if (pu2 != (unsigned int *)0x0)
             {
                 *pu2 = *pu1;
                 pu4[-3] = pu1[1];

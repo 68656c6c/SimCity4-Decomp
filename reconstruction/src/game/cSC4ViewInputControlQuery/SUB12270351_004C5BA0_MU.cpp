@@ -3,15 +3,12 @@
 #include "cISC4View3DWin.h"
 // cSC4ViewInputControlQuery_004C5BA0: hands the two queried objects to the query tip and shows it at the mouse, or hides it when
 // neither has anything to show. Class and member names after submissions/match/004D4D70.cpp; the others are inferred.
-#define VP_(a, b) a##b
-#define VP(a, b) VP_(a, b)
-#define V1 virtual void VP(vslot_, __COUNTER__)();
-#define V4 V1 V1 V1 V1
 cIGZWinMgr *RZGetWinMgr();                              // 0x00913C46
 class cQueryObject_004C5BA0   // TODO(layout): names of the class and the slot
 {
 public:
-	V4 V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual int GetTextCount();                     // +0x1c
 };
 struct cGZPoint_004C5BA0
@@ -22,13 +19,14 @@ struct cGZPoint_004C5BA0
 class cQueryTip_004C5BA0   // TODO(layout): slot names
 {
 public:
-	V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cIGZWin *GetWindow();                   // +0x0c
-	V1 V1
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void SetFirstObject(cQueryObject_004C5BA0 *object);    // +0x18
-	V1
+	virtual void vfn_0x1c();
 	virtual void SetSecondObject(cQueryObject_004C5BA0 *object);   // +0x20
-	V4 V1 V1
+	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+	virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void SetPosition(const cGZPoint_004C5BA0 &position);   // +0x3c
 	// (inferred: the original reads y, then x, then the tip, and only then builds the point)
 	void SetPosition(int x, int y) { SetPosition(cGZPoint_004C5BA0(x, y)); }
@@ -65,5 +63,3 @@ void cSC4ViewInputControlQuery_004C5BA0::UpdateTip(cQueryObject_004C5BA0 *first,
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the two out pointers belong to the mouse's slot 0x88, not to the window's slot 0x0c

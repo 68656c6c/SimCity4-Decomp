@@ -1,4 +1,3 @@
-//@@block 00645E90
 #include <vector>
 struct I_645E90_00645E90 { virtual void a0_00645E90(); virtual void a1_00645E90(); virtual void Release(); };
 struct SP_645E90_00645E90 { I_645E90_00645E90 *p; ~SP_645E90_00645E90() { if (p) p->Release(); } };

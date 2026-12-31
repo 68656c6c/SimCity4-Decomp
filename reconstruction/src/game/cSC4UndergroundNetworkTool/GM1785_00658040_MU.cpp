@@ -1,7 +1,6 @@
 #include <hash_set>
 #include <algorithm>
-#define V1_ virtual void d##__LINE__();
-struct Cell658_00658040 { char pad_0xad[0x51]; bool b51; char p52; bool b53; char pad_0x54[2]; bool b56; char p57; unsigned x58[4]; float r68; float r6c[15]; unsigned a8[4]; };
+struct Cell658_00658040 { char unknown_0x00[0x51]; bool b51; char p52; bool b53; char pad_0x54[2]; bool b56; char p57; unsigned x58[4]; float r68; float r6c[15]; unsigned a8[4]; };
 struct Ter658_00658040 {
     virtual void d0_00658040(); virtual void d1_00658040(); virtual void d2_00658040(); virtual void d3_00658040(); virtual void d4_00658040(); virtual void d5_00658040();
     virtual void d6_00658040(); virtual void d7_00658040(); virtual void d8_00658040(); virtual void d9_00658040(); virtual void d10_00658040(); virtual void d11_00658040();

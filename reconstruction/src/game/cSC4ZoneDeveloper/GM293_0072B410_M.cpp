@@ -22,12 +22,12 @@ virtual void d19(){}
 virtual void d20(){}
 virtual void s21(int *, int *);
 };
-struct G_0072B410{ char pad_u1[0x24]; int w, h; char q[0x24]; int **rows; };
+struct G_0072B410{ char pad_u1[0x24]; int w, h; char q[0x24]; int **rows; It_0072B410 *FUN_0072b410(int x, int y, char chk); };
 #pragma code_seg(".text$0072B410")
-It_0072B410 * __fastcall FUN_0072b410(G_0072B410 *self, int _edx, int x, int y, char chk)
+It_0072B410 *G_0072B410::FUN_0072b410(int x, int y, char chk)
 {
-  if (x >= 0 && x < self->w && y >= 0 && y < self->h) {
-    It_0072B410 *it = ((It_0072B410 ***)self->rows)[x * 3][y];
+  if (x >= 0 && x < w && y >= 0 && y < h) {
+    It_0072B410 *it = ((It_0072B410 ***)rows)[x * 3][y];
     if (!chk) return it;
     if (it) {
       int a, b;

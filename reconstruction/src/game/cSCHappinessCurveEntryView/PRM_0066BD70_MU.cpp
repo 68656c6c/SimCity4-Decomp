@@ -1,6 +1,5 @@
-//@@block 0066BD70
 struct N66BD70_0066BD70 { int color; N66BD70_0066BD70 *parent, *left, *right; short key; float val; };
-void *__cdecl G284Alloc_0090CF54_006D8940_0066BD70(unsigned int);
+void *RZSTLAlloc(unsigned size);
 void __cdecl RZSTLFree_0066BD70(void *);
 struct V66BD70_0066BD70 {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
@@ -16,7 +15,7 @@ struct V66BD70_0066BD70 {
     virtual void vfn_0x190(); virtual void vfn_0x194(); virtual void SetPoints(int *pts, int n);
 };
 struct HCV66BD70_0066BD70 {
-    char pad_0xad[0x2c];
+    char unknown_0x00[0x2c];
     N66BD70_0066BD70 *hdr;
     unsigned int count;
     void GetValue(V66BD70_0066BD70 *dst);
@@ -24,7 +23,7 @@ struct HCV66BD70_0066BD70 {
 #pragma code_seg(".text$0066BD70")
 void HCV66BD70_0066BD70::GetValue(V66BD70_0066BD70 *dst)
 {
-    char *buf = (char *)G284Alloc_0090CF54_006D8940_0066BD70(8);
+    char *buf = (char *)RZSTLAlloc(8);
     *buf = 0;
     unsigned int c_409 = count;
     int *pts = new int[c_409];

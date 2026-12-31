@@ -341,4 +341,3 @@ void cSC4ZoneDeveloper_0072FE80::LayInJogStreets(cSC4CellRegion_0072FE80 *region
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

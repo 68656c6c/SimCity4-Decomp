@@ -14,7 +14,7 @@ class H7Lay
 public:
 	int Pull(int *src, int n);       // 0x008FEE66: copies this->arr[0..k) out, zeroes src[k..n)
 	void Push(int *src, int n);      // 0x008FEEB8: copies src[0..k) into this->arr
-	char pad_0xad00[0x54];
+	char unknown_0x00[0x54];
 	int f54;
 	char pad_0x58[0x6C - 0x58];
 	int f6C;

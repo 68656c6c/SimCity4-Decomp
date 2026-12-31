@@ -293,4 +293,3 @@ bool cSC4WatercraftManager_0056C990::GetRandomCreationPoint(unsigned long type, 
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

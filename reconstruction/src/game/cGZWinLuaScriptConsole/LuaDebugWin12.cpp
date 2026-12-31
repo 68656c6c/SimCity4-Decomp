@@ -1,20 +1,16 @@
 typedef unsigned int uint32_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
-
-
-
 #include "cRZAutoRefCount.h"
 
 void __cdecl Show8AF6C0(uint32_t id, bool show);
 
-struct cI12cB : Fill<8> { virtual void s8(int) = 0; };
-struct cNew4c { cNew4c(); char pad_0xad[0x4c]; };
-struct cNew168 { cNew168(); char pad_0xad[0x168]; };
+struct cI12cB {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void s8(int) = 0; };
+struct cNew4c { cNew4c(); char unknown_0x00[0x4c]; };
+struct cNew168 { cNew168(); char unknown_0x00[0x168]; };
 
 struct Obj13
 {

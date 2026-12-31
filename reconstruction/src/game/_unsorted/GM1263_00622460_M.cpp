@@ -1,4 +1,3 @@
-//@@block 00622460
 extern "C++" void* __cdecl FUN_0090cf54(unsigned);
 struct A_00622460 { int a[3]; A_00622460(const A_00622460&); };
 struct B_00622460 { int a[3]; B_00622460(const B_00622460&); };

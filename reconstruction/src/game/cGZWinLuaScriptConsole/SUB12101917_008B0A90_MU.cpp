@@ -21,10 +21,8 @@
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx_008B0A90 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008B0A90<N>) = 0; };
-template <> struct Fill<0> {};
 
-struct lua_State_008B0A90 { char pad_0xad0[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
+struct lua_State_008B0A90 { char unknown_0x00[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
 
 cIGZFramework *RZGetFramework();
 
@@ -45,6 +43,7 @@ struct cSvcP_008B0A90
 };
 #include <new>
 #include "cIMemSvc.h"
+#include "cDbgMgr.h"
 void RZSTLFree_008B0A90(void *);
 void *RZSTLAlloc_008B0A90(uint32_t);
 
@@ -130,7 +129,6 @@ struct cFrameD3_008B0A90   // sub-object at +0x138 of the debugger window
 	void Fn8B2090_008B0A90(int type, cRZString *out);
 	void Fn8B0690_008B0A90(void *lua, cVar_008B0A90 *v);
 };
-struct cSub14c_008B0A90 { int Fn8AE780_008B0A90(cIObj13c_008B0A90 *a); bool Fn8B1D60_008B0A90(cIObj13c_008B0A90 *a, int idx, cRZString *name, int *row); };
 
 struct W1_008B0A90 : Pad_008B0A90<33, W0_008B0A90> { virtual bool GetChildAs(uint32_t id, uint32_t iid, void **out) = 0; };   // 0x90
 struct W2_008B0A90 : Pad_008B0A90<71, W1_008B0A90> { virtual uint32_t MakeColor(uint8_t r, uint8_t g, uint8_t b) = 0; };       // 0x1b0
@@ -149,10 +147,10 @@ struct cDbgWinD3_008B0A90 : W3_008B0A90
 	int level;                // 138
 	cRZAutoRefCount<cIObj13c_008B0A90> f13c;  // 13c
 	W3_008B0A90 *f140; W3_008B0A90 *f144; W3_008B0A90 *f148;
-	cSub14c_008B0A90 s14c;             // 14c
+	cDbgMgr s14c;             // 14c
 	L22_008B0A90 bps;                  // 150
 	int f154, f158, f15c;
-	bool b160, b161; char pad_0xad162[2];
+	bool b160, b161; char unknown_0x162[2];
 	int f164;
 
 	cFrameD3_008B0A90 *fr() { return (cFrameD3_008B0A90 *)&level; }
@@ -202,7 +200,10 @@ __forceinline void Transfer_008B0A90(N20_008B0A90 *pos, N20_008B0A90 *first, N20
 // ---- d2: remaining functions of the debugger window class (rough drafts) ----
 #include <set>
 #define SL_008B0A90(NAME, K, RET, ARGS) struct NAME : Pad_008B0A90<(K) / 4 - 3, W0_008B0A90> { virtual RET m ARGS = 0; };
-struct cIFw0_008B0A90 : Fill<5> { virtual void GetSystemService(uint32_t srv, uint32_t iid, void **out) = 0; };
+struct cIFw0_008B0A90 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
+    virtual void GetSystemService(uint32_t srv, uint32_t iid, void **out) = 0; };
 SL_008B0A90(cISel, 0xac, void, (int a, int row))
 SL_008B0A90(cIMgrGetBp, 0x4c, void, (void *vec))
 SL_008B0A90(cIMgrLine, 0x50, void, (int line, int a, int b, void *s1, void *s2, int c, int d))
@@ -214,7 +215,7 @@ SL_008B0A90(cIUnkWin, 0x2c, void, (void *p))
 SL_008B0A90(cIMgrFind, 0x1c, int, (void *a, void *b))
 SL_008B0A90(cIMgrSel, 0x24, void, (int idx))
 
-struct sInfoX_008B0A90 { cIKey_008B0A90 *f0; char pad_0x4[0x40 - 4]; int f40; char pad_0xad44[4]; char f48; char pad_0xad49[3]; int f4c; L20_008B0A90 l50; };
+struct sInfoX_008B0A90 { cIKey_008B0A90 *f0; char pad_0x4[0x40 - 4]; int f40; char unknown_0x44[4]; char f48; char unknown_0x49[3]; int f4c; L20_008B0A90 l50; };
 
 struct cDbgWinX_008B0A90 : cDbgWinD3_008B0A90
 {
@@ -334,4 +335,3 @@ bool cDbgWinX_008B0A90::Fn8B0A90(cRZString *a0, cRZString *a1)
     return ok;
 }
 #pragma code_seg()
-// submitted: f1-c; model claude-fable-5-2

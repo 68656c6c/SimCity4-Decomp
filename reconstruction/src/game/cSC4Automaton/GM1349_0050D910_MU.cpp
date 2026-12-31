@@ -1,4 +1,3 @@
-//@@block 0050D910
 struct S337_0050D910 { void *vt; char *p; int b; int c; int d; void Ctor(); };
 extern void *gVt337_0050D910[];
 void __cdecl Free337_0050D910(void *p);

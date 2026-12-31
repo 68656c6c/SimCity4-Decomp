@@ -5,11 +5,11 @@ struct Node_00865C70 { Hdr_00865C70 *h; short f4; unsigned short n; Link_00865C7
 struct Ent_00865C70;
 struct TypeInfo_00865C70 { void (*fn)(Node_00865C70 *n, Ent_00865C70 *e); short f4; short kind; };
 extern TypeInfo_00865C70 g_types_00865C70[256];
-struct Cnt { char pad_0xad[0xc]; int *count; };
+struct Cnt { char unknown_0x00[0xc]; int *count; };
 struct Blk_00865C70 { int f0; unsigned char on; char pad_0x5[0xc - 5]; int n; Node_00865C70 **nodes; char pad_0x14[4]; Cnt *cnt; };
 struct BlkArr_00865C70 { Blk_00865C70 **items; };
 struct Ent_00865C70 { short f0; short n; char pad_u1[2]; short id; char pad_u2[8]; BlkArr_00865C70 *blks; };
-struct Obj_00865C70 { char pad_0xad[2]; signed char ver; char pad_0x3[0x10 - 3]; char *ents; };
+struct Obj_00865C70 { char unknown_0x00[2]; signed char ver; char pad_0x3[0x10 - 3]; char *ents; };
 extern Obj_00865C70 **g_b508a4_00865C70;
 void FUN_00866cf0_00865C70(Ent_00865C70 *e, int a);
 #pragma code_seg(".text$00865C70")
@@ -38,4 +38,3 @@ void FUN_00865c70_00865C70(int i, int j, int id)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

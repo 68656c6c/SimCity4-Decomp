@@ -11,7 +11,7 @@ struct G148_N_0080DAE0 {
     G148_I_0080DAE0* val;
 };
 struct G148_C_0080DAE0 {
-    char pad_0xad[0x30];
+    char unknown_0x00[0x30];
     G148_N_0080DAE0* hdr;
     int GetOrdinanceAvailableCount();
 };

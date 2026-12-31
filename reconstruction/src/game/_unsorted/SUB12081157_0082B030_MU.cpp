@@ -11,4 +11,3 @@ void __fastcall FUN_0082b030_0082B030(S82_0082B030 *s)
     s->a->Update();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

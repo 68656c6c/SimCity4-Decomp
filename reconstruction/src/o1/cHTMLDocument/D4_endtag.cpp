@@ -13,10 +13,6 @@
 // ---- cHTMLDocument model (names inferred) ----
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx4 {};
-template <int N> struct Fill4 : Fill4<N - 1> { virtual void f(Idx4<N>) = 0; };
-template <> struct Fill4<0> {};
-
 // ---- vcall helpers (work/d7/prelude.txt) ----
 #define VF(t, o) (*(t *)((char *)this + (o)))
 
@@ -62,5 +58,3 @@ void cHTMLDocument::EndTagX(const char *a, const char *b)
 	}
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cHTMLDocument/D4_endtag.cpp

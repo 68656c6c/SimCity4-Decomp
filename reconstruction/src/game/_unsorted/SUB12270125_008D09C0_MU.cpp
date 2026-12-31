@@ -46,5 +46,3 @@ void __cdecl Tint888_008D09C0(TintTarget_008D09C0 target, TintSource_008D09C0 so
 	} while (--last.height);
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

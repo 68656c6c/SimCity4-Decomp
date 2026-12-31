@@ -82,4 +82,3 @@ int Obj::f999C15(int x, int y)
 	return r;
 }
 #pragma code_seg()
-// submitted: noratheexplora

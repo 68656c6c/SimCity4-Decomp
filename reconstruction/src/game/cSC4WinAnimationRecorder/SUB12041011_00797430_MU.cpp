@@ -1,11 +1,10 @@
-//@@block 00797430
 struct G235R_00797430_00797430 { int x0, y0, x1, y1; int W() const { return x1 - x0; } int H() const { return y1 - y0; } };
 #pragma code_seg(".text$00797430")
 struct G235S_00797430_00797430 { virtual void v0_00797430(); virtual void v1_00797430(); virtual void v2_00797430();
     virtual int W(int a, int b, int c, int d, void *e); };
 struct PV_00797430_00797430 { void **b; void **e; unsigned size() const { return e - b; } void*& operator[](unsigned i) { return b[i]; } };
 struct G235_00797430_00797430 {
-    char pad_0xad[0x14c]; G235S_00797430_00797430 *sink; char pad_0x150[0x1bc - 0x150];
+    char unknown_0x00[0x14c]; G235S_00797430_00797430 *sink; char pad_0x150[0x1bc - 0x150];
     bool flag; char pad_0x1bd[0x1c4 - 0x1bd]; unsigned idx; char pad_0x1c8[0x1d4 - 0x1c8];
     G235R_00797430_00797430 rc;
     PV_00797430_00797430 v;
@@ -52,4 +51,3 @@ bool G235_00797430_00797430::F()
     return false;
 }
 #pragma code_seg()
-// submitted: wave27-a; model claude-opus-5-5

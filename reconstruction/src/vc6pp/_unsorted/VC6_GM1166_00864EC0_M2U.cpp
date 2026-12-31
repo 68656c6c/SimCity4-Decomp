@@ -1,6 +1,4 @@
 // flags: vc6pp
-//@@block 00864EC0
-struct G138S_00864EC0_00864EC0 { char p[0xe]; short n; };
 extern char DAT_00b50a78_00864EC0;
 extern char DAT_00b508c3_00864EC0;
 extern int DAT_00b508a0_00864EC0;

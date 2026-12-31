@@ -204,4 +204,3 @@ void cSC4WinRegionScreen_007B13C0::PutCitiesInView()
 	UpdateView_007B13C0();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -15,20 +15,20 @@ extern "C" int memcmp(const void*, const void*, unsigned int);
 #pragma intrinsic(memcmp)
 extern "C" uint strlen(const char*);
 #pragma intrinsic(strlen)
-struct R_00494DA0 { V1 virtual void AddRef(); virtual void Release(); };
+struct R_00494DA0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct FwdTag_00494DA0 { FwdTag_00494DA0() {} };
 struct StdStr_00494DA0 {
     char* b; char* e; char* c;
     void RangeInit(const char*, const char*, const FwdTag_00494DA0&);
 };
 extern void* vt_a80810_00494DA0[];
-extern "C" void* FUN_0090cf54_00494DA0(uint);
-extern "C" void FUN_0090cf63_00494DA0(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct RZStr_00494DA0 {
     void* vt; StdStr_00494DA0 s; int rc;
     __forceinline RZStr_00494DA0() {
         s.b = 0; s.e = 0; s.c = 0;
-        char* p = (char*)FUN_0090cf54_00494DA0(8);
+        char* p = (char*)RZSTLAlloc(8);
         s.b = p; s.e = p; s.c = p + 8; *p = 0;
         vt = vt_a80810_00494DA0; rc = 0;
     }
@@ -37,20 +37,39 @@ struct RZStr_00494DA0 {
         s.RangeInit(str, str + strlen(str), FwdTag_00494DA0());
         vt = vt_a80810_00494DA0; rc = 0;
     }
-    __forceinline ~RZStr_00494DA0() { vt = vt_a80810_00494DA0; if (s.b) FUN_0090cf63_00494DA0(s.b); }
+    __forceinline ~RZStr_00494DA0() { vt = vt_a80810_00494DA0; if (s.b) RZSTLFree(s.b); }
     void MakeLower();
 };
 bool StrEq_00494DA0(const StdStr_00494DA0*, const char*);
 __forceinline bool IsOff_00494DA0(const RZStr_00494DA0& v) { return v.s.e - v.s.b == 3 && memcmp(v.s.b, "off", v.s.e - v.s.b) == 0; }
-struct Cfg_00494DA0 { V4 V4 virtual bool GetString(const RZStr_00494DA0&, RZStr_00494DA0&, bool); };
-struct Fw_00494DA0 { V4 V1 virtual bool GetService_00494DA0(uint, uint, void*); V4 V4 V4 V1 V1 V1 virtual Cfg_00494DA0* GetCfg(); };
+struct Cfg_00494DA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual bool GetString(const RZStr_00494DA0&, RZStr_00494DA0&, bool); };
+struct Fw_00494DA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool GetService_00494DA0(uint, uint, void*);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual Cfg_00494DA0* GetCfg(); };
 typedef std::list<cISC4Occupant*, cGZAllocatorServiceSTLAllocator<cISC4Occupant*> > List_00494DA0;
 struct OccMgr_00494DA0 { V1 virtual void AddRef(); virtual void Release(); V16 V16 V1 V1 V1 virtual void Fill(List_00494DA0*, int, int, int, int); };
 struct Prov_00494DA0 { V16 V16 V4 virtual R_00494DA0* Get(); };
-struct City_00494DA0 { V1 virtual void AddRef(); virtual void Release(); V4 virtual int SizeX(); virtual int SizeZ(); };
-struct Disp_00494DA0 { V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void Sub(void*, uint); };
+struct City_00494DA0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int SizeX(); virtual int SizeZ(); };
+struct Disp_00494DA0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void Sub(void*, uint); };
 struct Dd8_00494DA0 { char p[0xc]; int c; int d; };
-struct Dc4_00494DA0 { V16 V1 V1 virtual void Get(R_00494DA0**); };
+struct Dc4_00494DA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void Get(R_00494DA0**); };
 struct BgLoader_00494DA0 : R_00494DA0 { char pad[0x184]; BgLoader_00494DA0(); void Init(void*); };
 struct AnimC_00494DA0 : R_00494DA0 { char pad[0x58]; AnimC_00494DA0(); bool Init(); };
 extern OccMgr_00494DA0* g_b43d0c_00494DA0;
@@ -183,4 +202,3 @@ void cSC4ModelMaker_00494DA0::DoPostCityInit()
     ready = true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

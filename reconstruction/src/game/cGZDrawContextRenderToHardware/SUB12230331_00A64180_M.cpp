@@ -13,4 +13,3 @@ void cGZDrawContextRenderToHardware::SetBltTiling(const cRZRect& rect)
     tiling = true;
     tile = rect;
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

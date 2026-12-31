@@ -1,4 +1,3 @@
-//@@block 004E03F0
 struct cRZThread4E_004E03F0 { static unsigned __cdecl SetCurrentThreadPriority(int p); };
 struct Lock4E_004E03F0 { virtual void v0_004E03F0(); virtual void Lock(); virtual void Unlock(); };
 struct Node4E_004E03F0 { Node4E_004E03F0 *next, *prev; };
@@ -9,7 +8,7 @@ struct Owner4E_004E03F0 {
     int f4;
     int f8;
     Lock4E_004E03F0 lock;
-    char pad_0xad[0x30];
+    char unknown_0x10[0x30];
     Node4E_004E03F0 *list;
     bool idle;
     void FUN_004dfbe0();
@@ -25,9 +24,9 @@ struct Run4E_004E03F0 {
     int vt;
     int f4;
     Lock4E_004E03F0 lock;
-    char pad_0xad[0x30];
+    char unknown_0x0c[0x30];
     Node4E_004E03F0 *list;
-    char pad_0xad2[0x40];
+    char unknown_0x40[0x40];
     bool running;
     bool active;
     int Run(void *arg);

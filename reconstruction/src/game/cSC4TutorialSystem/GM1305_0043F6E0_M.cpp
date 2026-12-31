@@ -1,9 +1,8 @@
-//@@block 0043F6E0
-void operator_delete_0090cf63(void *p);
+void RZSTLFree(void *block);
 struct IR { virtual void v0(); virtual void v1(); virtual void Rel(); };
 extern int DAT_00b20e88;
 struct G1305RP_43F6E0 { IR *p; __forceinline ~G1305RP_43F6E0() { if (p) p->Rel(); } };
-struct G1305BF_43F6E0 { void *p; __forceinline ~G1305BF_43F6E0() { if (p) operator_delete_0090cf63(p); } };
+struct G1305BF_43F6E0 { void *p; __forceinline ~G1305BF_43F6E0() { if (p) RZSTLFree(p); } };
 struct G1305B0_43F6E0 { virtual void b0(); };
 struct G1305B4_43F6E0 { virtual void b4(); };
 struct G1305B8_43F6E0 { virtual void b8(); };

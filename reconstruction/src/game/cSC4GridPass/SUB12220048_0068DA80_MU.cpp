@@ -217,4 +217,3 @@ void cSC4GridPass_0068DA80::Update()
     DAT_00b43dc0_0068DA80->SetValue(0x0A5CBF37, average);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model permuter

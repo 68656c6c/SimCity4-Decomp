@@ -3,10 +3,6 @@
 #include <string.h>
 #include "cRZRefCount.h"
 
-template<int N> struct Idx_008F3A90 {};
-template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008F3A90<N>) = 0; };
-template<> struct Fill<0> {};
-
 extern "C"
 {
 	__declspec(dllimport) void *__stdcall GetDC_008F3A90(void *hwnd);
@@ -267,4 +263,3 @@ int cDDraw_008F3A90::Open(void *window, int width, int height, int bitsPerPixel,
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

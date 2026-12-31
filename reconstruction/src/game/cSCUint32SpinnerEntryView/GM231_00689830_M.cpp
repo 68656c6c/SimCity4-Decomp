@@ -7,14 +7,14 @@ struct G231_00689830 {
   bool Init();
 };
 void FUN_0066dd00(int a, int b, void *c, int d, int e, int f, int g);
-void *FUN_0090cf54(unsigned n);
-void FUN_0090cf63(void *p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$00689830")
 bool G231_00689830::Init()
 {
-  char *pp[5]; char *&s = pp[1]; s = (char*)FUN_0090cf54(8);
+  char *pp[5]; char *&s = pp[1]; s = (char*)RZSTLAlloc(8);
   *s = 0;
-  if (C_0099BC31()) { FUN_0090cf63(s); return true; }
+  if (C_0099BC31()) { RZSTLFree(s); return true; }
   Set110(0x800, 0);
   Set110(0x10000, 1);
   F_00687960();
@@ -28,7 +28,7 @@ bool G231_00689830::Init()
     }
   }
   bool r = C_0099C2C3();
-  FUN_0090cf63(s);
+  RZSTLFree(s);
   return r;
 }
 #pragma code_seg()

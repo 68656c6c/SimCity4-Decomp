@@ -96,8 +96,8 @@ struct G164S_005BCBF0_005BCBF0 {
     virtual G164O_005BCBF0_005BCBF0 *M120();
 };
 extern char DAT_00b43cec_005BCBF0[];
-struct G164D_005BCBF0_005BCBF0 { char pad_0xad[0xc]; struct G164E_005BCBF0_005BCBF0 *e; char pad_0xad2[0xc]; unsigned f1c; unsigned f20; void Burn(); };
-struct G164E_005BCBF0_005BCBF0 { char pad_0xad[0x24]; unsigned f24; };
+struct G164D_005BCBF0_005BCBF0 { char unknown_0x00[0xc]; struct G164E_005BCBF0_005BCBF0 *e; char unknown_0x10[0xc]; unsigned f1c; unsigned f20; void Burn(); };
+struct G164E_005BCBF0_005BCBF0 { char unknown_0x00[0x24]; unsigned f24; };
 struct SP_005BCBF0 { G164P_005BCBF0_005BCBF0 *p; SP_005BCBF0() : p(0) {} ~SP_005BCBF0() { if (p) p->Release(); } void Rel_005BCBF0() { if (p) p->Release(); } };
 inline void *Out_005BCBF0(G164P_005BCBF0_005BCBF0 **pp) { *pp = 0; return pp; }
 #pragma code_seg(".text$005BCBF0")

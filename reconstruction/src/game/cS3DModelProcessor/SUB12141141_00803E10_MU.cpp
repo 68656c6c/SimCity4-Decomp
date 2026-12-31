@@ -1,15 +1,4 @@
-//@@block 00803E10
 #include "cS3DVector3.h"
-#undef VP_
-#undef VP
-#undef V1
-#undef V4
-#undef V16
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct M380_00803E10 {
     cS3DVector3 r[3];
     M380_00803E10() {}
@@ -24,11 +13,23 @@ struct Xf80_00803E10 {
     cS3DVector3 t;
     float sc;
 };
-struct Ob80_00803E10 { V4 V4 V1 virtual void GetXf(Xf80_00803E10 *); };
+struct Ob80_00803E10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void GetXf(Xf80_00803E10 *); };
 struct VB80_00803E10 { char p[8]; char *data; };
 struct MeshState80_00803E10 { char pad_0x0[4]; unsigned short flags; };
-struct Ms80_00803E10 { V4 virtual VB80_00803E10 **Mesh(unsigned); V1 virtual MeshState80_00803E10 *Get(int); };
-struct Ld80_00803E10 { V16 V4 V4 V1 V1 V1 virtual void Light(int, void *, int, char *, int, M380_00803E10 *); };
+struct Ms80_00803E10 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual VB80_00803E10 **Mesh(unsigned); virtual void vfn_0x14(); virtual MeshState80_00803E10 *Get(int); };
+struct Ld80_00803E10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void Light(int, void *, int, char *, int, M380_00803E10 *); };
 struct FV80_00803E10 { unsigned **b, **e, **c; unsigned size() const { return e - b; } unsigned *operator[](unsigned i) const { return b[i]; } };
 struct Rng80_00803E10 { cS3DVector3 *b, *e, *c; int size() const { return e - b; } };
 unsigned __cdecl GDExpandVertexFormat80_00803E10(int);
@@ -69,5 +70,3 @@ void Proc80_00803E10::LightModel(Ld80_00803E10 *l, bool flip)
     }
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

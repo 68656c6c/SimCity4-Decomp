@@ -149,4 +149,3 @@ void cSC4ViewInputControlQuery_004D07C0::GetNetworkOccupantTrafficInfo(cRZString
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

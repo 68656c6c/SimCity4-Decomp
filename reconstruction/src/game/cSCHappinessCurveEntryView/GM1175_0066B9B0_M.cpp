@@ -1,18 +1,17 @@
-//@@block 0066B9B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-void __cdecl FUN_0090cf63(void *p);
-void *__cdecl FUN_0090cf54(unsigned n);
+void RZSTLFree(void *block);
+void *RZSTLAlloc(unsigned size);
 extern "C" int __cdecl atoi(const char *);
 float __cdecl RZAtofEnglishA(const char *);
 struct RZStr {
     void *vt; char *b; char *e; char *c; int m10;
-    __forceinline RZStr() { b = 0; e = 0; c = 0; char *p = (char *)FUN_0090cf54(8); b = p; e = p; c = p + 8; *p = 0; vt = (void *)0xa80810; m10 = 0; }
-    __forceinline ~RZStr() { vt = (void *)0xa80810; if (b) FUN_0090cf63(b); }
+    __forceinline RZStr() { b = 0; e = 0; c = 0; char *p = (char *)RZSTLAlloc(8); b = p; e = p; c = p + 8; *p = 0; vt = (void *)0xa80810; m10 = 0; }
+    __forceinline ~RZStr() { vt = (void *)0xa80810; if (b) RZSTLFree(b); }
 };
 struct Txt { virtual char QI(unsigned, void *); virtual int AddRef(); virtual int Release(); V16 V16 V4 V4 V1 V1 virtual void GetText(RZStr *); };
 struct CWin { virtual char QI(unsigned, void *); };

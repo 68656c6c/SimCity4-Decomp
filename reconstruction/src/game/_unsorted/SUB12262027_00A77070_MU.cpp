@@ -18,4 +18,3 @@ void InitializeRingList_00A77070()
     list.head->next = list.head->prev = list.head;
     atexit(FUN_00a7e990_00A7E990_00A77070);
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

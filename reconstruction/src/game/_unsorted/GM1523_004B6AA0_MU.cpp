@@ -1,4 +1,3 @@
-//@@block 004B6AA0
 #include <string>
 #include <list>
 struct E6AA_004B6AA0 { int d[10]; };

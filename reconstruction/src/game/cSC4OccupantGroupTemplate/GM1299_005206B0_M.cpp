@@ -1,4 +1,3 @@
-//@@block 005206B0
 #include <list>
 #include <hash_map>
 struct __declspec(novtable) G315_IA { virtual void a0() = 0; };

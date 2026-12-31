@@ -12,14 +12,14 @@ public:
 	cS3DVector3 min, max;
 };
 
-#define SLOT_005B2490(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
-#define SLOT4_005B2490(n) SLOT_005B2490(n##0) SLOT_005B2490(n##4) SLOT_005B2490(n##8) SLOT_005B2490(n##c)
 class cISC4VisualEffect_005B2490
 {
 public:
-	SLOT4_005B2490(0) SLOT_005B2490(10)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual bool SetFloatParams(int type, const float *values, int count);   // +0x14
-	SLOT_005B2490(18) SLOT_005B2490(1c) SLOT4_005B2490(2)
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void SetColor(const float *color);                  // +0x30, slot of parameter type 5
 };
 class cSC4ParticlesEffect_005B2490 : public cISC4VisualEffect_005B2490
@@ -95,4 +95,3 @@ bool cSC4ParticlesEffect_005B2490::SetFloatParams(int type, const float *values,
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

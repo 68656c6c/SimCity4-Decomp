@@ -1,4 +1,3 @@
-//@@block 00562A90
 typedef unsigned char byte;
 int __fastcall FUN_00562a90_00562A90(int arg1, int _edx, byte arg2);
 int FUN_00504e70_00562A90(...);

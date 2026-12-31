@@ -241,6 +241,3 @@ void cDirFiles_0097AD40::CreateDBSegmentDirectoryFilesCallback(const cIGZString 
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// improves: 0097AD40
-// submitted: noratheexplora; model Claude Opus 5.6

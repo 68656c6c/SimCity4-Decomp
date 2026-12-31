@@ -1,4 +1,3 @@
-//@@block 0045C5B0
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -11,7 +10,11 @@ struct IOut_0045C5B0 {
     V16 V1 V1 virtual void w94(uint);
     V4 V4 V4 V1 virtual void wcc(char*, uint);
 };
-struct IMgr_0045C5B0 { V4 V4 V1 V1 virtual void begin(); virtual void get(char*, uint*); };
+struct IMgr_0045C5B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void begin(); virtual void get(char*, uint*); };
 struct AutoRec_0045C5B0 { int a; int b; IOut_0045C5B0* s; int d; void init(IOut_0045C5B0*, uint, uint, int, int); unsigned char fini(); };
 struct VecC_0045C5B0 { char* b; char* e; char* c; void fill(char*, uint, const char&); };
 struct CityBase_0045C5B0 { char retained(void*); };
@@ -20,9 +23,14 @@ extern "C" char SC4WriteGZSerializable_0045C5B0(IOut_0045C5B0*, uint);
 extern "C" void* SC4GetIGZDBSegment_0045C5B0(IOut_0045C5B0*);
 extern "C" void rz_free_0045C5B0(char*);
 extern IMgr_0045C5B0* g_city_mgr_0045C5B0;
-struct CityS_0045C5B0 { char Write(IOut_0045C5B0* s); };
+struct CityS_0045C5B0 { char Write(IOut_0045C5B0* s); 
+    char unknown_0x00[0x1d]; unsigned char field_0x1d; char unknown_0x1e[0x2]; unsigned char field_0x20; char unknown_0x21[0x7]; uint field_0x28;
+    uint field_0x2c; uint field_0x30; uint field_0x34; uint field_0x38; uint field_0x3c; uint field_0x40;
+    char unknown_0x44[0xa0]; uint field_0xe4; uint field_0xe8; uint field_0xec; uint field_0xf0; char unknown_0xf4[0x4];
+    uint field_0xf8; uint field_0xfc; uint field_0x100; uint field_0x104; uint field_0x108; uint field_0x10c;
+    uint field_0x110; uint field_0x114; char unknown_0x118[0xe4]; unsigned char field_0x1fc;
+};
 #define I__0045C5B0(o) (*(uint*)((char*)this+(o)))
-#define B__0045C5B0(o) (*(unsigned char*)((char*)this+(o)))
 #define W__0045C5B0(o) SC4WriteGZSerializable_0045C5B0(s, I__0045C5B0(o))
 #pragma code_seg(".text$0045C5B0")
 char CityS_0045C5B0::Write(IOut_0045C5B0* s)
@@ -32,33 +40,33 @@ char CityS_0045C5B0::Write(IOut_0045C5B0* s)
     {
         s->w16(0xc);
         ((PropH_0045C5B0*)((char*)this + 4))->write(s);
-        s->wS32(I__0045C5B0(0x28));
-        s->wS32(I__0045C5B0(0x2c));
-        s->w32(I__0045C5B0(0x30));
-        s->w32(I__0045C5B0(0x34));
-        s->w32(I__0045C5B0(0x38));
-        s->w32(I__0045C5B0(0x3c));
-        s->wS32(I__0045C5B0(0x40));
-        s->w8(B__0045C5B0(0x1d));
-        s->w8(B__0045C5B0(0x20));
+        s->wS32(field_0x28);
+        s->wS32(field_0x2c);
+        s->w32(field_0x30);
+        s->w32(field_0x34);
+        s->w32(field_0x38);
+        s->w32(field_0x3c);
+        s->wS32(field_0x40);
+        s->w8(field_0x1d);
+        s->w8(field_0x20);
         s->wstr((char*)this + 0x6c);
         s->wstr((char*)this + 0x80);
         s->wstr((char*)this + 0x94);
         s->wstr((char*)this + 0xa8);
         s->wstr((char*)this + 0xbc);
         s->wstr((char*)this + 0xd0);
-        s->wf(I__0045C5B0(0xe4));
-        s->wf(I__0045C5B0(0xe8));
-        s->wf(I__0045C5B0(0xec));
-        s->wS32(I__0045C5B0(0xf0));
-        s->wf(I__0045C5B0(0xf8));
-        s->wf(I__0045C5B0(0xfc));
-        s->wf(I__0045C5B0(0x100));
-        s->wf(I__0045C5B0(0x104));
-        s->wf(I__0045C5B0(0x108));
-        s->wf(I__0045C5B0(0x10c));
-        s->w32(I__0045C5B0(0x110));
-        s->w32(I__0045C5B0(0x114));
+        s->wf(field_0xe4);
+        s->wf(field_0xe8);
+        s->wf(field_0xec);
+        s->wS32(field_0xf0);
+        s->wf(field_0xf8);
+        s->wf(field_0xfc);
+        s->wf(field_0x100);
+        s->wf(field_0x104);
+        s->wf(field_0x108);
+        s->wf(field_0x10c);
+        s->w32(field_0x110);
+        s->w32(field_0x114);
         W__0045C5B0(0x120);
         W__0045C5B0(0x118);
         W__0045C5B0(0x11c);
@@ -112,7 +120,7 @@ char CityS_0045C5B0::Write(IOut_0045C5B0* s)
         W__0045C5B0(0x14c);
         W__0045C5B0(0x1e4);
         W__0045C5B0(0x1f8);
-        s->w8(B__0045C5B0(0x1fc));
+        s->w8(field_0x1fc);
         {
             IMgr_0045C5B0* p = g_city_mgr_0045C5B0;
             if (p)
@@ -147,5 +155,3 @@ char CityS_0045C5B0::Write(IOut_0045C5B0* s)
     return r_286;
 }
 #pragma code_seg()
-
-// submitted: wave10-b; model claude-opus-5-5

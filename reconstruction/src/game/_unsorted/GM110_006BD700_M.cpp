@@ -4,7 +4,7 @@ struct G110I_006BD700 {
     virtual unsigned char S1C(int a, int b);
 };
 struct G110_006BD700 {
-    char pad_0xad[0x28];
+    char unknown_0x00[0x28];
     G110I_006BD700 *p;
     char pad_0x2c[0x7f - 0x2c];
     unsigned char lo;

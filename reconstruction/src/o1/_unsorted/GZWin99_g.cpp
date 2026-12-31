@@ -40,11 +40,7 @@ public:
 	T *p;
 };
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
-struct ColInfo { char pad_0xad[0x2e]; char b2e; char pad_0xad2[5]; };
+struct ColInfo { char unknown_0x00[0x2e]; char b2e; char unknown_0x2f[5]; };
 
 // the colour interface (slots by offset)
 class cIColor : public cIGZUnknown
@@ -111,7 +107,7 @@ struct RefC
 };
 struct T920E0
 {
-	char pad_0xad[0xc4];
+	char unknown_0x00[0xc4];
 	RefC c4;
 	char pad_0xc8[0xd4 - 0xc8];
 	char d4, d5, d6, d7, d8;

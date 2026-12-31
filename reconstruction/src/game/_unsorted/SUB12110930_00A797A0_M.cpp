@@ -5,4 +5,3 @@ struct G_00A797A0 { int v[4]; G_00A797A0(const char *, const A_00A797A0 & = A_00
 #pragma code_seg(".text$00A797A0")
 __declspec(selectany) G_00A797A0 g_00A797A0("false");
 #pragma code_seg()
-// submitted: s1-a; model opus

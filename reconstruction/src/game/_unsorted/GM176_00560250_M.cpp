@@ -1,6 +1,6 @@
 struct G176_O_00560250 { virtual void v0(); virtual void AddRef(); virtual void Rel(); };
 struct G176_P_00560250 { G176_O_00560250 *p; int n; };
-void *FUN_0090cf54(unsigned);
+void *RZSTLAlloc(unsigned size);
 struct G176_D_00560250 {
     int pad0[4];
     G176_P_00560250 *cur;     // 0x10
@@ -19,7 +19,7 @@ void G176_D_00560250::F(G176_P_00560250 *a)
     if (o) o->AddRef();
     int n = a->n;
     if (cap - (node - (G176_P_00560250 **)*(int*)&pad20) < 2) Reserve(1, 0);
-    node[1] = (G176_P_00560250 *)FUN_0090cf54(0x80);
+    node[1] = (G176_P_00560250 *)RZSTLAlloc(0x80);
     G176_P_00560250 *c = cur;
     if (c) {
         c->p = o;

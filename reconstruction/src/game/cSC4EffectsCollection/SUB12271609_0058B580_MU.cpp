@@ -29,4 +29,3 @@ void cSC4EffectsCollection_0058B580::AddEffectBinding(const char *name, unsigned
     effectBindings.push_back(tEffectBinding_0058B580(std::string(name), tIDPair_0058B580(first, second)));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

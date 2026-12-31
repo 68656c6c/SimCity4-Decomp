@@ -229,5 +229,3 @@ int cGZCursorConv_0097DDAB::Load(cIGZPersistDBSerialRecord *rec)
     return surf != 0;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

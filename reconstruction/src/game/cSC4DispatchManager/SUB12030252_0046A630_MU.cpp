@@ -1,5 +1,4 @@
 // NM 0046A630 DM981j_0046A630::Dispatch: orig 375 B, ours 342 B; draft wrote d->a2 before d was set (uninit) - fixed; real std::list push_back/back; remains: orig reloads a2/a3 from param slots for the record stores and keeps Cancel_0046A630 tail out of line
-//@@block 0046A630
 #include <list>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -8,15 +7,22 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct Rec981j_0046A630 { int a1; int id; int z8; int zc; char b10; float a2; float f; float a3; int z20; int z24; int key; };
-struct H981j_0046A630 { V4 virtual char Check(float a2, float a3, char *abort); };
-struct Ev981j_0046A630 { V4 V4 V4 V1 virtual float Cost(float a2, float a3); };
+struct H981j_0046A630 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual char Check(float a2, float a3, char *abort); };
+struct Ev981j_0046A630 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual float Cost(float a2, float a3); };
 struct Sim981j_0046A630 { V64 V16 V4 virtual Ev981j_0046A630 *Get(); };
 struct DM981j_0046A630 {
-    V4 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual void Cancel_0046A630(int id);
-    V4 V1 V1 V1
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
     virtual H981j_0046A630 *GetHandler_0046A630(int a1);
-    V1 V1
+    virtual void vfn_0x40(); virtual void vfn_0x44();
     virtual int GetCurrent_0046A630();
     int m4[6]; Sim981j_0046A630 *m1c; std::list<Rec981j_0046A630> lst; int m24;
     char InitDispatch_0046A630(Rec981j_0046A630 *r);
@@ -76,4 +82,3 @@ begin:
     return 0;
 }
 #pragma code_seg()
-// submitted: wave14-b; model claude-opus-5-5

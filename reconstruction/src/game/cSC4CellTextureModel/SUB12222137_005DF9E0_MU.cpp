@@ -1,4 +1,3 @@
-//@@block 005DF9E0
 #include <float.h>
 #include "cS3DVector3.h"
 #include "cISC4Lot.h"
@@ -25,7 +24,11 @@ public:
 class cISC4Lighting_005DF9E0
 {
 public:
-	S16 S1 S1 S1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void GetVertexLight(const cS3DVector3 &position, const cS3DVector3 &normal, int &red, int &green, int &blue);   // +0x4c
 };
 extern cISTETerrain *gTerrain_00B43CF4_005DF9E0;
@@ -155,4 +158,3 @@ bool cSC4CellTextureModel_005DF9E0::SetupVertices(bool updateGeometry, bool upda
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

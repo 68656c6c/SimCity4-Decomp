@@ -1,19 +1,28 @@
 #include <list>
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct IAlarmOcc_004EA690 { V1 virtual void AddRef(); virtual void Release(); V16 V4 V4 V4 V1 virtual bool HasFlag(int f); };
-struct IAudioClock_004EA690 { V1 virtual void AddRef(); virtual void Release(); V1 V1 V1 V1 V1 V1 V1 virtual unsigned f28(); V1  V1 virtual unsigned f34(); };
+struct IAlarmOcc_004EA690 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual void vfn_0x7c();
+    virtual bool HasFlag(int f); };
+struct IAudioClock_004EA690 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual unsigned f28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual unsigned f34(); };
 extern IAudioClock_004EA690 *g_clock_b43dbc_004EA690;
 struct sAlarmInfo_004EA690 {
     IAlarmOcc_004EA690 *occ; unsigned id; float time; unsigned count; std::vector<float> vals; bool b0_004EA690; bool b1;
     sAlarmInfo_004EA690() : time(0.0f), count(0), b0_004EA690(false), b1(false) {}
 };
 struct cSC4AudioAmbienceManager_004EA690 {
-    char pad_0xad0[0x4c]; std::list<sAlarmInfo_004EA690> alarms;
+    char unknown_0x00[0x4c]; std::list<sAlarmInfo_004EA690> alarms;
     bool AddAlarmOccupant(IAlarmOcc_004EA690 *occ, unsigned id, const std::vector<float> &vals, bool flag);
 };
 #pragma code_seg(".text$004EA690")

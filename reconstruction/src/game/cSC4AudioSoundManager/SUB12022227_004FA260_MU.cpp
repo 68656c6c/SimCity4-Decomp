@@ -1,10 +1,10 @@
 #include <hash_map>
 struct S4F_004FA260 {
-    int ref; char pad_0xad[0x1c]; int x, y, z; unsigned flags; char pad_0xad2[0x20]; S4F_004FA260 *f50;
+    int ref; char unknown_0x04[0x1c]; int x, y, z; unsigned flags; char unknown_0x30[0x20]; S4F_004FA260 *f50;
     short A(); void B(); void C();
 };
 struct M4F_004FA260 {
-    char pad_0xad[0x34]; std::hash_map<unsigned long, S4F_004FA260 *> m;
+    char unknown_0x00[0x34]; std::hash_map<unsigned long, S4F_004FA260 *> m;
     bool F(unsigned long id, int x, int y, int z);
 };
 #pragma code_seg(".text$004FA260")
@@ -28,4 +28,3 @@ bool M4F_004FA260::F(unsigned long id, int x, int y, int z)
     return true;
 }
 #pragma code_seg()
-// submitted: exp-h; model claude-opus-5-5

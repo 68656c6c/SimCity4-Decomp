@@ -1,12 +1,4 @@
 // 006C26D0 LotSC_006C26D0::SetCondition: compare written as c != f80 (operand order), old read inside the branch; SetOld takes unsigned
-//@@block 006C26D0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V2 V1 V1
-#define V4 V2 V2
-#define V8 V4 V4
-#define V16 V8 V8
 struct RC_006C26D0 { virtual void Q_006C26D0(); virtual void AddRef(); virtual void Release(); };
 struct Mk_006C26D0 : RC_006C26D0 { Mk_006C26D0* Make(void* lot); };   // 0x6C2450 (ctor into pool memory)
 struct PoolB_006C26D0 { int a, b; void* freel; int cnt; };
@@ -15,19 +7,35 @@ struct Pool_006C26D0 { int pad; PoolB_006C26D0* b; void* Grow_006C26D0();   // 0
 extern Pool_006C26D0 G_pool_006C26D0;   // 0xB0D3AC
 void* __cdecl New_009133da_006C26D0(unsigned);
 struct Ev_006C26D0 : RC_006C26D0 {
-    V2 virtual void SetType(unsigned t);
-    V4 V1 virtual void SetOld(unsigned v);
-    V4 virtual void SetNew(unsigned v);
-    V4 virtual void SetId(int v);
-    V8 V2 V1 virtual void SetObj(Mk_006C26D0* m);
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void SetType(unsigned t);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28();
+    virtual void SetOld(unsigned v);
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void SetNew(unsigned v);
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void SetId(int v);
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
+    virtual void SetObj(Mk_006C26D0* m);
     char evpad[0x28];
     Ev_006C26D0();   // 0x9134D6
     void* operator new(unsigned n) { return New_009133da_006C26D0(n); }
 };
-struct Disp_006C26D0 { V4 virtual void Post(Ev_006C26D0* e, int z); };
+struct Disp_006C26D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Post(Ev_006C26D0* e, int z); };
 extern Disp_006C26D0* g_disp_006C26D0;   // 0xB43CCC
-struct Q68_006C26D0 { V16 V8 V2 virtual int Get68(); };
-struct Sim_006C26D0 { V4 V2 V1 virtual Q68_006C26D0* GetQ(); };
+struct Q68_006C26D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual int Get68(); };
+struct Sim_006C26D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Q68_006C26D0* GetQ(); };
 extern Sim_006C26D0* g_sim_006C26D0;     // 0xB43D5C
 struct LotSC_006C26D0 {
     char pad[0x38]; int f38; int f3c; char pad_0x40[0x7f - 0x40]; unsigned char f7f; unsigned char f80;
@@ -57,4 +65,3 @@ void LotSC_006C26D0::SetCondition(unsigned c)
     }
 }
 #pragma code_seg()
-// submitted: wave9-b; model claude-opus-5-5

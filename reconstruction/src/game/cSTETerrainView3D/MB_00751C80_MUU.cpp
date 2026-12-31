@@ -1,4 +1,3 @@
-//@@block 00751C80
 template <class T> struct W_prmw_00751C80_00751C80 { T v; W_prmw_00751C80_00751C80() {} W_prmw_00751C80_00751C80(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00751C80_00751C80 &operator=(T x) { v = x; return *this; } };
 struct F7P_00751C80_00751C80 { char p0[0x14]; W_prmw_00751C80_00751C80<int> a; int b; };
 struct F7Vtx_00751C80_00751C80 { float x, y, z, w, u, v, p0, p1; };

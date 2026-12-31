@@ -1,4 +1,3 @@
-//@@block 0057C320
 struct g88U2 { virtual void QI(); virtual void AddRef(); virtual void Release(); };
 struct g88J1 { virtual void QI() = 0; virtual void AddRef() = 0; virtual void Release() = 0; };
 struct g88J2 { virtual void j0() = 0; };
@@ -17,7 +16,7 @@ struct g88Mgr : g88V64 { virtual void w0(); virtual void w1(); virtual void w2()
     virtual g88U2 *Get(); };
 extern g88Mgr *g88_b43cec;
 struct g88DM {
-    char pad_0xad[0x1c]; g88Filt *m1c;
+    char unknown_0x00[0x1c]; g88Filt *m1c;
     bool BaseInit();
     bool Init();
 };

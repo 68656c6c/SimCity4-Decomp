@@ -1,11 +1,10 @@
 #include <vector>
 #include "gzcom.h"
 #include "cISC4LotConfiguration.h"
-#define SLOT_00704C00(n) virtual void vfn_##n();
-#define SLOT4_00704C00(n) SLOT_00704C00(n##0) SLOT_00704C00(n##4) SLOT_00704C00(n##8) SLOT_00704C00(n##c)
 struct cISC4ZoneDeveloper
 {
-	SLOT4_00704C00(0x0) SLOT_00704C00(0x10) SLOT_00704C00(0x14) SLOT_00704C00(0x18)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual int GetZoneType();                        // +0x1c, the name is a guess
 	virtual int GetWealthType();                      // +0x20, the name is a guess
 };
@@ -90,4 +89,3 @@ int cSC4TractDeveloper_00704C00::CheckConfiguration(cISC4LotConfiguration *confi
 	return Count_00704C00(0);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

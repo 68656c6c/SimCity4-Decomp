@@ -1,4 +1,3 @@
-//@@block 0046C5A0
 #include <string>
 struct __declspec(novtable) gm1277_IS_46C { virtual void f0() = 0; };
 struct gm1277_RZS_46C : gm1277_IS_46C, std::string
@@ -11,7 +10,7 @@ struct gm1277_RZS_46C : gm1277_IS_46C, std::string
 extern unsigned gm1277_g_B21600;
 struct gm1277_G_46C { unsigned v; gm1277_G_46C() : v(gm1277_g_B21600) {} };
 struct gm1277_TI_46C {
-    char pad_0xad[0x18]; gm1277_RZS_46C s; char pad_0x2c[0xe8 - 0x2c]; gm1277_G_46C e8, ec, f0; char pad_0xf4[0x100 - 0xf4]; int i100;
+    char unknown_0x00[0x18]; gm1277_RZS_46C s; char pad_0x2c[0xe8 - 0x2c]; gm1277_G_46C e8, ec, f0; char pad_0xf4[0x100 - 0xf4]; int i100;
     gm1277_TI_46C();
 };
 #pragma code_seg(".text$0046C5A0")
@@ -19,9 +18,3 @@ gm1277_TI_46C::gm1277_TI_46C() : i100(0)
 {
 }
 #pragma code_seg()
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4DispatchVehicleView/GM1277_0046C5A0_M.cpp

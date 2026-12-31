@@ -196,4 +196,3 @@ void cGDriver::DrawElements(uint32_t gdPrimType, int32_t count, uint32_t gdType,
 }
 }  // namespace nSGLDX7
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

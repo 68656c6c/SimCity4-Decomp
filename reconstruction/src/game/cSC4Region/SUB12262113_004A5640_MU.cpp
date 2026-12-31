@@ -94,4 +94,3 @@ void cSC4Region_004A5640::ParseCityLocations(cIGZBuffer *image)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

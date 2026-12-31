@@ -1,4 +1,3 @@
-//@@block 00448E30
 #include <hash_map>
 #include <list>
 #include "cRZTimer.h"
@@ -43,4 +42,3 @@ cSC4AnimationTickManager_00448E30::cSC4AnimationTickManager_00448E30()
     a118 = 0; a11c = 0; a120 = 0; a124 = 0;
 }
 #pragma code_seg()
-// submitted: wave15-b; model claude-opus-5-5

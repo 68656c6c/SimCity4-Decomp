@@ -31,4 +31,3 @@ void nSCRes::cEndDefCommand::Parse(std::vector<cRZString> &, cCommandParser *par
     parser->current = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,9 +1,8 @@
-//@@block 00510F10
 struct Sy_00510F10_00510F10 { int x; void *p; void F008EBA60(); };
 struct N_00510F10_00510F10 { N_00510F10_00510F10 *next; unsigned key; Sy_00510F10_00510F10 s; };
-void FUN_0090cf63_00510F10_00510F10(void *p);
+void RZSTLFree(void *block);
 struct V_00510F10_00510F10 { N_00510F10_00510F10 **b, **e; unsigned size() const { return (unsigned)(e - b); } N_00510F10_00510F10 *&operator[](unsigned i) { return b[i]; } };
-struct H_00510F10_00510F10 { char pad_0xad[4]; V_00510F10_00510F10 bk; char pad_0xad2[4]; int count; void F00510450_00510F10_00510F10(N_00510F10_00510F10 *n); void Erase(N_00510F10_00510F10 **pn); };
+struct H_00510F10_00510F10 { char unknown_0x00[4]; V_00510F10_00510F10 bk; char unknown_0x0c[4]; int count; void F00510450_00510F10_00510F10(N_00510F10_00510F10 *n); void Erase(N_00510F10_00510F10 **pn); };
 #pragma code_seg(".text$00510F10")
 void H_00510F10_00510F10::Erase(N_00510F10_00510F10 **pn)
 {
@@ -16,8 +15,8 @@ void H_00510F10_00510F10::Erase(N_00510F10_00510F10 **pn)
       bk[k] = cur->next;
       Sy_00510F10_00510F10 *s = &cur->s;
       s->F008EBA60();
-      if (s->p) FUN_0090cf63_00510F10_00510F10(s->p);
-      FUN_0090cf63_00510F10_00510F10(cur);
+      if (s->p) RZSTLFree(s->p);
+      RZSTLFree(cur);
       --count;
     } else {
       N_00510F10_00510F10 *next = cur->next;

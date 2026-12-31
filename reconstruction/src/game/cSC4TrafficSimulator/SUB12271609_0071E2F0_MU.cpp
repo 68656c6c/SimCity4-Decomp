@@ -251,4 +251,3 @@ void cSC4TrafficSimulator_0071E2F0::DoLotDeactivated(cISC4Lot *lot)
 			connectionMap[x + 1][z + 1] = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

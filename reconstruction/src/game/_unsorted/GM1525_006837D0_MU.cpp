@@ -1,4 +1,3 @@
-//@@block 006837D0
 typedef unsigned int size_t;
 void *operator new(size_t);
 struct I0_6837D0_006837D0 { virtual bool QueryInterface(unsigned, void **) = 0; virtual unsigned AddRef() = 0; virtual unsigned Release() = 0; };

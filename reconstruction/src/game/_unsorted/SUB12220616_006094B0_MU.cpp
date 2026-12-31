@@ -160,4 +160,3 @@ void cNetworkPiece_006094B0::Rotate(uint32_t turns)
 	orientation = (turns * 2 + orientation) & 7;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -330,18 +330,13 @@ bool cSTETerrain::CreateShoreCliffs(bool redisplay)
 	return changed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/std/GM1522_007409B0_MU.cpp
-// merge-vas: 0074C0F0
-
-//@@block 007409B0
 struct G151_R_007409B0_007409B0 { int x0, y0, x1, y1; };
-struct G151_C_007409B0_007409B0 { char pad_0xad[0x22]; unsigned short flags; };
+struct G151_C_007409B0_007409B0 { char unknown_0x00[0x22]; unsigned short flags; };
 struct G151_I1_007409B0_007409B0 { virtual ~G151_I1_007409B0_007409B0(); };
 struct G151_I2_007409B0_007409B0 { virtual ~G151_I2_007409B0_007409B0(); };
 struct G151_B_007409B0_007409B0 : public G151_I1_007409B0_007409B0, public G151_I2_007409B0_007409B0 {
     typedef char (G151_B_007409B0_007409B0::*CellPredicate)(unsigned);
-    char pad_0x8[0x28 - 8]; int width; int height; char pad_0xad30[8]; int w; char pad_0x3c[0x6c-0x3c]; G151_C_007409B0_007409B0 *cells;
+    char pad_0x8[0x28 - 8]; int width; int height; char unknown_0x30[8]; int w; char pad_0x3c[0x6c-0x3c]; G151_C_007409B0_007409B0 *cells;
     G151_C_007409B0_007409B0 &At(int x, int y) { return cells[y * w + x]; }
     void Clear(const G151_R_007409B0_007409B0 &r, int m);
     char Test(unsigned i);
@@ -361,7 +356,6 @@ void G151_B_007409B0_007409B0::Run()
     SetFlagsWhere(&G151_B_007409B0_007409B0::Test, 0x10);
 }
 #pragma code_seg()
-//@@block 007409B0
 #pragma code_seg()
 #pragma code_seg()
 struct G151_V_00742150 {
@@ -386,14 +380,5 @@ void G151_D_00742150::SaveObliterated()
     ((G151_V_00742150 *)this)->ResetObliterated();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// merge-vas: 00742150
-//@@block 007409B0
 #pragma code_seg()
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 #pragma code_seg()
-// submitted: noratheexplora

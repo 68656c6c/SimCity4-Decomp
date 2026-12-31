@@ -1,4 +1,3 @@
-//@@block 007C50F0
 #include "cS3DVector3.h"
 #pragma intrinsic(sqrt)
 extern float DAT_00b4e1f8_007C50F0;
@@ -70,7 +69,7 @@ struct G225_007C50F0_007C50F0 {
     virtual void V61_007C50F0(){}
     virtual void V62_007C50F0(){}
     virtual bool Cb_007C50F0(cS3DVector3*, cS3DVector3*, int, int);
-    char pad_0xad[0x82];
+    char unknown_0x04[0x82];
     Cam_007C50F0_007C50F0* f88;
     char pad_0x8c[0x198 - 0x8c];
     int f198;

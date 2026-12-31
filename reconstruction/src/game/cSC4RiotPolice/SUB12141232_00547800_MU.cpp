@@ -34,4 +34,3 @@ cSC4RiotPolice_00547800::cSC4RiotPolice_00547800(cIGZUnknown_547_00547800 *r)
 {
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

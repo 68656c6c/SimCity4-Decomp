@@ -21,4 +21,3 @@ It_00497360_00497360 Find(It_00497360_00497360 first, It_00497360_00497360 last,
     return first;
 }
 #pragma code_seg()
-// submitted: noratheexplora

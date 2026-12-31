@@ -1,11 +1,7 @@
 #include "gzcom.h"
 
-template <int N> struct Idx_005C3E70 {};
-template <int N> struct Fill_005C3E70 : Fill_005C3E70<N - 1> { virtual void f(Idx_005C3E70<N>) = 0; };
-template <> struct Fill_005C3E70<0> { virtual void f(Idx_005C3E70<0>) = 0; };
-
-struct cThing_005C3E70 : Fill_005C3E70<3>
-{
+struct cThing_005C3E70 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
     virtual uint32_t Method(uint32_t) = 0; // slot 4 (0x10)
     void Func();
 };

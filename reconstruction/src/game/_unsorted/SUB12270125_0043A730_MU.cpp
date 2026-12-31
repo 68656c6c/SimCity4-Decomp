@@ -222,4 +222,3 @@ bool cSC4MySimInputControl_0043A730::Init(cSC4MySim_0043A730 *sim)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

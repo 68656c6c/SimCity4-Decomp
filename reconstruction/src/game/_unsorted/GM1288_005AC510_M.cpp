@@ -1,4 +1,3 @@
-//@@block 005AC510
 #include <vector>
 struct g88I1 { virtual void i1(); };
 struct g88I2 { virtual void i2(); };

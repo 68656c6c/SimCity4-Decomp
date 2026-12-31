@@ -1,11 +1,13 @@
-//@@block 0053CA20
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct LM_53c { V4 V1 V1 virtual void* Get(int, int, int); };
+struct LM_53c {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void* Get(int, int, int); };
 struct Ter_53c { V64 V16 V4 V4 V4 V1 V1 V1 virtual void ToCell(float, float, int*, int*); };
 struct Tr_53c {
     V16 V4 V4 V4 V1 V1 V1 virtual bool F31(int); V16 V4 virtual void F52(int, int, float, int, int, unsigned, int); V4 V1 V1 virtual int F59();

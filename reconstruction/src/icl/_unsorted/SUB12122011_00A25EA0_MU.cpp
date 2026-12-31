@@ -19,4 +19,3 @@ int GimexRowBytes_00A25EA0(int width, int bpp, int format)
 	return bits;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

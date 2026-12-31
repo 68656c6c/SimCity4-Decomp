@@ -44,4 +44,3 @@ void cSC4App_00451FD0::FindAndRegisterAllAvailableLanguages()
 	}
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

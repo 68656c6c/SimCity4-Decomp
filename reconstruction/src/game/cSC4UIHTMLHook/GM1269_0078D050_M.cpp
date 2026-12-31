@@ -1,4 +1,3 @@
-//@@block 0078D050
 struct gm1269_78d050_R { gm1269_78d050_R(); virtual void r0(); int rc; };
 struct gm1269_78d050_B { gm1269_78d050_B() {} virtual void b0(); };
 struct gm1269_78d050 : gm1269_78d050_R, gm1269_78d050_B {

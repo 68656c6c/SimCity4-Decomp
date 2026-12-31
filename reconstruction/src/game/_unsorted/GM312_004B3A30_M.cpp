@@ -1,10 +1,9 @@
-typedef unsigned char undefined;
-extern undefined PTR_FUN_00a8fed8, PTR_FUN_00a8fec8, PTR_FUN_00a8feb8, PTR_FUN_00a8fea0;
-void __cdecl FUN_0090cf63(void*);
+extern unsigned char PTR_FUN_00a8fed8, PTR_FUN_00a8fec8, PTR_FUN_00a8feb8, PTR_FUN_00a8fea0;
+void RZSTLFree(void *block);
 void __fastcall FUN_00584660(void*);
 void __fastcall FUN_004b32e0(void*);
 void __fastcall FUN_004b2e70(void*);
-#define CC(off, fn) { unsigned* c = arg1 + off; fn(c); if (c[1] != 0) FUN_0090cf63((void*)c[1]); }
+#define CC(off, fn) { unsigned* c = arg1 + off; fn(c); if (c[1] != 0) RZSTLFree((void*)c[1]); }
 #pragma code_seg(".text$004B3A30")
 void __fastcall FUN_004b3a30(unsigned* arg1)
 {

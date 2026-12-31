@@ -30,4 +30,3 @@ template <int N> struct cAnchor_007565F0
 };
 template struct cAnchor_007565F0<0>;
 // @place 007565F0 ??0cLevelCellVertices_007565F0@@QAE@ABU0@@Z
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,8 +1,5 @@
 #include <hash_map>
 #include "gzcom.h"
-template <int N> struct Idx_007EB8A0 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_007EB8A0<N>) = 0; };
-template <> struct Fill<0> { virtual void f(Idx_007EB8A0<0>) = 0; };
 typedef std::hash_map<unsigned long, unsigned long> G1724HT_007EB8A0_007EB8A0;
 struct G1724H_007EB8A0_007EB8A0 : G1724HT_007EB8A0_007EB8A0 {
 	void Erase(const const_iterator &it); // 0x00489CF0
@@ -29,7 +26,7 @@ struct G1724MsgImpl_007EB8A0_007EB8A0 : G1724Msg_007EB8A0_007EB8A0 {
 struct G1724MS_007EB8A0_007EB8A0 : cIGZUnknown { virtual bool Post(G1724Msg_007EB8A0_007EB8A0 *m) = 0; };
 extern G1724MS_007EB8A0_007EB8A0 *gG1724MS_007EB8A0_007EB8A0; // 0x00B43CCC
 struct G1724_007EB8A0_007EB8A0 {
-	char pad_0xad[0x428];
+	char unknown_0x00[0x428];
 	G1724H_007EB8A0_007EB8A0 triggers;
 	void RetractGlobalEffectTrigger(unsigned long id);
 };

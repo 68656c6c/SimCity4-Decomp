@@ -37,4 +37,3 @@ void mssInitFilter_008727D0(DLYST_008727D0 *s, const int *p)
 	s->pos = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

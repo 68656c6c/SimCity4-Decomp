@@ -34,4 +34,3 @@ float G153_006C5CF0_006C5CF0::GetAltitudeRange(const Rect_006C5CF0_006C5CF0 &r, 
     return mx - mn;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -29,4 +29,3 @@ tRef_00943489 *CopyRefs_00943489(tRef_00943489 *first, tRef_00943489 *last, tRef
 	return current;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

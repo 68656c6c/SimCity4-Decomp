@@ -1,4 +1,3 @@
-//@@block 005FDD40
 struct I5FD { virtual void a0(); virtual void AddRef(); virtual void Release(); };
 struct E5FD { int a; I5FD *p; };
 #pragma code_seg(".text$005FDD40")

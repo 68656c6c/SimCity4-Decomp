@@ -1,4 +1,3 @@
-//@@block 00430250
 struct C430 { virtual void a0(); virtual void AddRef(); int sub; int sub2; bool M(unsigned id, void **out); };
 struct S9457 { bool F9457c6(unsigned id, void **out); };
 #pragma code_seg(".text$00430250")

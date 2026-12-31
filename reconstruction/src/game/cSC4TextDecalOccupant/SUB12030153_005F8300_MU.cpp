@@ -1,4 +1,3 @@
-//@@block 005F8300
 #include <string>
 struct G1283B0_005F8300_005F8300 { virtual void b0_005F8300(); };
 struct G1283P0_005F8300_005F8300 { virtual void p0_005F8300(); };
@@ -41,4 +40,3 @@ G1283D_005F8300_005F8300::G1283D_005F8300_005F8300()
     sc[2] = 0.1f;
 }
 #pragma code_seg()
-// submitted: wave13-a; model claude-opus-5-5

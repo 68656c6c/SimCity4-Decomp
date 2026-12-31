@@ -156,4 +156,3 @@ void cSC4ParticlesEffect_005B6600::MoveAlongPath(cSC4EffectsParticle_005B6600 *p
 	particle->velocity = velocity;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

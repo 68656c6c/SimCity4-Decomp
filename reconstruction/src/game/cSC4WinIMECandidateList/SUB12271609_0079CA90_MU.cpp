@@ -176,5 +176,3 @@ void cSC4WinIMECandidateList_0079CA90::SetupWindow(cGZIMECandidateListData_0079C
 	InvalidateSelfAndParents();
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

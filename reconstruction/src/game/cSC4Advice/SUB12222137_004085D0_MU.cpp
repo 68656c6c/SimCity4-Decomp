@@ -207,4 +207,3 @@ cSC4Advice_004085D0::cSC4Advice_004085D0()
 
 #pragma code_seg()
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

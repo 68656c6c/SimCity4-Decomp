@@ -1,4 +1,3 @@
-//@@block 0068CC50
 #include <map>
 #include <list>
 struct U_0068CC50_0068CC50 { virtual bool QI_0068CC50(unsigned id, void** pp); virtual void AddRef(); virtual void Release(); };
@@ -17,7 +16,7 @@ struct Tri_0068CC50_0068CC50 { long a, b, c; };
 class Obj_0068CC50_0068CC50 {
 public:
     bool Write(St_0068CC50_0068CC50* s);
-    char pad_0xad[0x38];
+    char unknown_0x00[0x38];
     U_0068CC50_0068CC50* m38;
     int pad3c;
     U_0068CC50_0068CC50* m40;
@@ -27,7 +26,7 @@ public:
     U_0068CC50_0068CC50* m50;
     std::map<unsigned long, U_0068CC50_0068CC50*> m54;
     U_0068CC50_0068CC50* m60;
-    char pad_0xad64[0x14];
+    char unknown_0x64[0x14];
     long m78;
     long m7c;
     char pad_0x80[0xc8 - 0x80];
@@ -75,4 +74,3 @@ bool Obj_0068CC50_0068CC50::Write(St_0068CC50_0068CC50* s)
     return !s->GetError();
 }
 #pragma code_seg()
-// submitted: wave24-b; model claude-opus-5-5

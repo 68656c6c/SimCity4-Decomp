@@ -1,4 +1,3 @@
-//@@block 00616360
 #include <hash_set>
 struct H616 { size_t operator()(unsigned long k) const { return k; } };
 template class std::hashtable<unsigned long, unsigned long, H616, std::_Identity<unsigned long>, std::equal_to<unsigned long>, std::allocator<unsigned long> >;

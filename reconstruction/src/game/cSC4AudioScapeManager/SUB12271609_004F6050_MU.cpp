@@ -49,4 +49,3 @@ bool tGroup_004F6050::AddInstance(const tAudioInstance_004F6050 *instance)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

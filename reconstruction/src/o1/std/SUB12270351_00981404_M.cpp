@@ -80,4 +80,3 @@ template <> tTree::iterator tTree::insert_unique(iterator position, const tValue
 		}
 	}
 }
-// submitted: noratheexplora; model Claude Opus 5.6

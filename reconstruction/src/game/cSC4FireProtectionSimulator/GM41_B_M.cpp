@@ -1,8 +1,8 @@
 struct G41Q { virtual void f0(); virtual void AddRef(); bool QI(unsigned iid, void **out); };
-struct G41C { char pad_0xad[0x20]; bool flag; int val; bool M(); };
+struct G41C { char unknown_0x00[0x20]; bool flag; int val; bool M(); };
 int __cdecl G41_823f0c();
 int __cdecl G41_823efa();
-struct G41Item { char pad_0xad[0x50]; void *obj; };
+struct G41Item { char unknown_0x00[0x50]; void *obj; };
 struct G41Vec { G41Item *b, *e; void Destroy(); };
 void __fastcall G41_8090e0(void *);
 void __cdecl RZSTLFree(void*);

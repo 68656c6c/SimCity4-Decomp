@@ -1,41 +1,70 @@
 #include <vector>
-#define D(n) virtual void d##n();
 struct K78_Rect_0078CDB0 { int a, b, c, d; };
 struct K78_Wc_0078CDB0 {
-    D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13) D(14) D(15) D(16) D(17) D(18) D(19)
-    D(20) D(21) D(22) D(23) D(24) D(25) D(26) D(27) D(28) D(29) D(30) D(31) D(32) D(33) D(34) D(35) D(36) D(37) D(38) D(39)
-    D(40) D(41) D(42) D(43) D(44) D(45) D(46) D(47)
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+    virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+    virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+    virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
+    virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27();
+    virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31();
+    virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35();
+    virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39();
+    virtual void d40(); virtual void d41(); virtual void d42(); virtual void d43();
+    virtual void d44(); virtual void d45(); virtual void d46(); virtual void d47();
     virtual K78_Rect_0078CDB0 *MC0();                   // +0xc0
 };
-struct K78_Win_0078CDB0 { D(0) D(1) D(2)
+struct K78_Win_0078CDB0 { virtual void d0(); virtual void d1(); virtual void d2();
     virtual K78_Win_0078CDB0 *M0C();                    // +0x0c
-    D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13)
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+    virtual void d12(); virtual void d13();
     virtual void M38(void *p);                 // +0x38
-    D(15) D(16) D(17) D(18) D(19)
-    D(20) D(21) D(22) D(23) D(24) D(25) D(26) D(27) D(28) D(29) D(30) D(31) D(32) D(33)
+    virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18();
+    virtual void d19();
+    virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
+    virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27();
+    virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31();
+    virtual void d32(); virtual void d33();
     virtual K78_Wc_0078CDB0 *M88(unsigned id);          // +0x88
 };
 struct K78_Wd_0078CDB0 {
-    D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13) D(14) D(15) D(16) D(17) D(18) D(19)
-    D(20) D(21) D(22) D(23) D(24) D(25) D(26) D(27) D(28) D(29) D(30) D(31) D(32) D(33) D(34) D(35) D(36) D(37) D(38) D(39)
-    D(40) D(41) D(42) D(43) D(44) D(45) D(46) D(47) D(48) D(49) D(50) D(51) D(52) D(53)
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+    virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+    virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+    virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
+    virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27();
+    virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31();
+    virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35();
+    virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39();
+    virtual void d40(); virtual void d41(); virtual void d42(); virtual void d43();
+    virtual void d44(); virtual void d45(); virtual void d46(); virtual void d47();
+    virtual void vfn_0xc0(); virtual void vfn_0xc4(); virtual void vfn_0xc8(); virtual void vfn_0xcc();
+    virtual void vfn_0xd0(); virtual void vfn_0xd4();
     virtual void MD8(K78_Rect_0078CDB0 *r);             // +0xd8
 };
 struct K78_Ctl_0078CDB0 {
-    D(0) D(1)
+    virtual void d0(); virtual void d1();
     virtual void Release();                    // +0x08
     virtual K78_Wd_0078CDB0 *M0C();                     // +0x0c
-    D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13)
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+    virtual void d12(); virtual void d13();
     virtual void M38(void *p);                 // +0x38
-    D(15) D(16) D(17) D(18) D(19)
-    D(20) D(21) D(22) D(23) D(24) D(25) D(26) D(27)
+    virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18();
+    virtual void d19();
+    virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
+    virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27();
     virtual void M70(unsigned f);              // +0x70
 };
-struct K78_Com_0078CDB0 { D(0) D(1) D(2)
+struct K78_Com_0078CDB0 { virtual void d0(); virtual void d1(); virtual void d2();
     virtual bool GetClassObject(unsigned clsid, unsigned iid, void **out);   // +0x0c
 };
 K78_Com_0078CDB0 *k78_gzcom_0078CDB0();                          // 0x90DDF1
-struct K78_G_0078CDB0 { char pad_0xad[0x4a0]; unsigned key; };
+struct K78_G_0078CDB0 { char unknown_0x00[0x4a0]; unsigned key; };
 extern K78_G_0078CDB0 *g78_3cd8_0078CDB0;                        // 0xB43CD8
 extern bool g78_dfd0_0078CDB0;                          // 0xB4DFD0
 struct K78_Tip_0078CDB0 { int a, b; unsigned c; };

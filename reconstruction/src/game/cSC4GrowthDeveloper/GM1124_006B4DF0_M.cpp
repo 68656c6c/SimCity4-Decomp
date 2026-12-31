@@ -1,21 +1,49 @@
-//@@block 006B4DF0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct GridB { V4 V1 V1 V1 virtual unsigned char get(int,int); };
-struct GridF { V4 V1 V1 V1 virtual float get(int,int); };
-struct GridW { V4 V1 V1 V1 virtual unsigned short get(int,int); };
+struct GridB {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual unsigned char get(int,int); };
+struct GridF {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual float get(int,int); };
+struct GridW {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual unsigned short get(int,int); };
 struct Curve { float FUN_005f4250(float); };
-struct G88 { V4 V1 V1 V1 virtual GridB* s7(); virtual GridB* s8(); virtual GridF* s9(); };
+struct G88 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual GridB* s7(); virtual GridB* s8(); virtual GridF* s9(); };
 struct Gda4 { V4 V1 virtual GridB* s5(int); V16 V16 V1 virtual GridF* s39(); virtual GridF* s40(); };
-struct Gd6c { V4 V1 virtual GridB* s5(int); };
-struct Gd60 { V4 V4 V4 V1 virtual GridB* s13(); virtual GridB* s14(); virtual GridB* s15(); };
-struct Gd9c { V4 V1 virtual GridW* s5(int); };
-struct Gd70 { V4 V1 virtual GridB* s5(); };
-struct Gda8 { V4 V4 V1 virtual GridB* s9(); };
+struct Gd6c {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual GridB* s5(int); };
+struct Gd60 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual GridB* s13(); virtual GridB* s14(); virtual GridB* s15(); };
+struct Gd9c {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual GridW* s5(int); };
+struct Gd70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual GridB* s5(); };
+struct Gda8 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual GridB* s9(); };
 extern G88* DAT_00b43d88;
 extern Gda4* DAT_00b43da4;
 extern Gd6c* DAT_00b43d6c;
@@ -23,7 +51,11 @@ extern Gd60* DAT_00b43d60;
 extern Gd9c* DAT_00b43d9c;
 extern Gd70* DAT_00b43d70;
 extern Gda8* DAT_00b43da8;
-struct Lock { V4 V4 V1 V1 V1 virtual void s11(); };
+struct Lock {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void s11(); };
 struct Dev {
     char pad_u1[0x47];
     char m47;

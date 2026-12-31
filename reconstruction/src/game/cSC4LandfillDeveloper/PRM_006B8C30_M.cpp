@@ -17,4 +17,3 @@ tIntListIterator RemoveCopy_006B8C30(tIntListIterator first, tIntListIterator la
 	return result;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

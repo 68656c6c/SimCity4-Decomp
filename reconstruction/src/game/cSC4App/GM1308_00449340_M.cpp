@@ -1,4 +1,4 @@
-//@@block 00449C70
+// 00449C70
 // near misses for cSC4App (see w26_app1.cpp for the class)
 #include <algorithm>
 #include <string>
@@ -47,23 +47,23 @@ class cSC4App : public cIGZMessageTarget, public cIGZMessageTarget2, public cIGZ
 {
 public:
 	char data[0x700];
-	virtual bool GetAppName(cIGZString &szNameOut);
-	virtual bool GetAppDirectory(cIGZString &szPathOut);
-	virtual bool GetCDAppDirectory(cIGZString &szPathOut);
-	virtual bool GetPluginDirectory(cIGZString &szPathOut);
-	virtual bool GetCDPluginDirectory(cIGZString &szPathOut);
-	virtual bool GetSkuSpecificDirectory(cIGZString &szPathOut);
-	virtual bool GetUserDataDirectory(cIGZString &szPathOut);
-	virtual bool GetUserPluginDirectory(cIGZString &szPathOut);
-	virtual bool GetRegionsDirectory(cIGZString &szPathOut);
-	virtual bool GetMySimDirectory(cIGZString &szPathOut);
-	virtual bool GetAlbumDirectory(cIGZString &szPathOut);
-	virtual bool GetHTTPCacheDirectory(cIGZString &szPathOut);
-	virtual bool GetTempDirectory(cIGZString &szPathOut);
-	virtual bool GetExceptionReportsDirectory(cIGZString &szPathOut);
-	virtual bool GetTestScriptDirectory(cIGZString &szPathOut);
-	virtual bool GetAppIniFileName(cIGZString &szPathOut);
-	virtual bool GetAppPreferencesFileName(cIGZString &szPathOut);
+	virtual void GetAppName(cIGZString &szNameOut);
+	virtual void GetAppDirectory(cIGZString &szPathOut);
+	virtual void GetCDAppDirectory(cIGZString &szPathOut);
+	virtual void GetPluginDirectory(cIGZString &szPathOut);
+	virtual void GetCDPluginDirectory(cIGZString &szPathOut);
+	virtual void GetSkuSpecificDirectory(cIGZString &szPathOut);
+	virtual void GetUserDataDirectory(cIGZString &szPathOut);
+	virtual void GetUserPluginDirectory(cIGZString &szPathOut);
+	virtual void GetRegionsDirectory(cIGZString &szPathOut);
+	virtual void GetMySimDirectory(cIGZString &szPathOut);
+	virtual void GetAlbumDirectory(cIGZString &szPathOut);
+	virtual void GetHTTPCacheDirectory(cIGZString &szPathOut);
+	virtual void GetTempDirectory(cIGZString &szPathOut);
+	virtual void GetExceptionReportsDirectory(cIGZString &szPathOut);
+	virtual void GetTestScriptDirectory(cIGZString &szPathOut);
+	virtual void GetAppIniFileName(cIGZString &szPathOut);
+	virtual void GetAppPreferencesFileName(cIGZString &szPathOut);
 	virtual bool GetDebugFunctionalityEnabled(void);
 	virtual void SetDebugFunctionalityEnabled(bool b);
 	virtual bool GetPopupDialogsEnabled(void);
@@ -82,17 +82,17 @@ public:
 	virtual cISC4RenderProperties *GetRenderProperties(void);
 	virtual cISCLua *GetLuaInterpreter(void);
 	virtual cISC4Region *GetRegion(void);
-	virtual bool EnableFullGamePauseOnAppFocusLoss(bool bEnable);
+	virtual void EnableFullGamePauseOnAppFocusLoss(bool bEnable);
 	void PostCityMessage(cISC4City *city, uint32_t type, uint32_t d1, uint32_t d2, bool post);
 	void PostSC4AppMessage(uint32_t type, bool post);
 	virtual void RunMessageServerPump(uint32_t dwMinMessages, uint32_t dwMaxMessages, uint32_t dwMaxTime);
 	virtual void RunMessageServer2Pump(uint32_t dwMinMessages, uint32_t dwMaxMessages, uint32_t dwMaxTime);
 	virtual bool OnIdle(uint32_t unknown1);
-	virtual bool ApplyVideoPreferences(const SC4VideoPreferences &sPreferences);
-	virtual bool GetAutoVideoPreferences(SC4VideoPreferences &pPreferencesOut);
-	virtual bool GetDataDirectory(cIGZString &szPathOut, int32_t index);
-	virtual bool GetCDDataDirectory(cIGZString &szPathOut, int32_t index);
-	virtual bool GetAppPreferencesFilePath(cIGZString &szPathOut);
+	virtual void ApplyVideoPreferences(const SC4VideoPreferences &sPreferences);
+	virtual void GetAutoVideoPreferences(SC4VideoPreferences &pPreferencesOut);
+	virtual void GetDataDirectory(cIGZString &szPathOut, int32_t index);
+	virtual void GetCDDataDirectory(cIGZString &szPathOut, int32_t index);
+	virtual void GetAppPreferencesFilePath(cIGZString &szPathOut);
 	virtual bool RegisterShutdownCallbackFunction(bool (*pfCallback)(void *), void *pUnknown);
 	virtual bool UnregisterShutdownCallbackFunction(bool (*pfCallback)(void *), void *pUnknown);
 	virtual bool DoMessage(cGZMessage &msg);

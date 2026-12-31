@@ -1,7 +1,6 @@
-//@@block 00662B80
-void *__cdecl FUN_0090cf54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 extern int PTR_FUN_00a80810;
-struct Str317 { char pad_0xad[12]; void Ctor_004089B0(const void *s, unsigned pos, unsigned cnt, void *alloc); };
+struct Str317 { char unknown_0x00[12]; void Ctor_004089B0(const void *s, unsigned pos, unsigned cnt, void *alloc); };
 struct Rz317 {
     int vt;
     Str317 s;
@@ -24,7 +23,7 @@ struct Tree_662B80 { Nd317 *CreateNode(const Rz317 &x); };
 #pragma code_seg(".text$00662B80")
 Nd317 *Tree_662B80::CreateNode(const Rz317 &x)
 {
-    Nd317 *n = (Nd317 *)FUN_0090cf54(0x28);
+    Nd317 *n = (Nd317 *)RZSTLAlloc(0x28);
     Construct_662B80(&n->v, &x);
     return n;
 }

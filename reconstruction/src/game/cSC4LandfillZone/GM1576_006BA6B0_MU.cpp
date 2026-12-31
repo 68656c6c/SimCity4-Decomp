@@ -1,4 +1,3 @@
-//@@block 006BA6B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,7 +6,13 @@
 #define V64 V16 V16 V16 V16
 struct G16_006BA6B0 { V64 V16 V4 V4 V4 V1 virtual int W(); virtual int H(); };
 struct O16_006BA6B0 { V16 V16 V16 V1 virtual void F(int* r, float p, int a, int b); };
-struct T16_006BA6B0 { V1 virtual void AddRef(); virtual void Release(); V16 V1 V1 virtual void Level(int* r, int a, int b, int c, float m, int d); };
+struct T16_006BA6B0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void Level(int* r, int a, int b, int c, float m, int d); };
 struct GG16_006BA6B0 { V1 virtual void AddRef(); virtual void Release(); V16 V16 V1 virtual T16_006BA6B0* Get(); };
 extern GG16_006BA6B0* DAT_00b43d68_006BA6B0;
 struct Z16_006BA6B0 { char p[0x38]; float f38; char pad_0x3c[0x20]; G16_006BA6B0* g; O16_006BA6B0* o; void LevelRect(int* r, float p, bool f); };
@@ -18,38 +23,25 @@ void Z16_006BA6B0::LevelRect(int* r, float p, bool f)
     f38 = p;
     int L[4];
     {
-        int* c_196 = r;
-        L[0] = c_196[0] < 0 ? 0 : c_196[0];
-        if (c_196[1] < 0)
+        L[0] = r[0] < 0 ? 0 : r[0];
+        if (r[1] < 0)
         {
             L[1] = 0;
         }
         else
         {
-            L[1] = c_196[1];
+            L[1] = r[1];
         }
-        G16_006BA6B0* c_62 = g;
-        G16_006BA6B0* c_25 = c_62;
-        L[2] = c_196[2] >= c_25->W() ? g->W() : c_196[2];
+        L[2] = r[2] >= g->W() ? g->W() : r[2];
         {
-            g = g;
-            G16_006BA6B0* c_244 = *(G16_006BA6B0* *)&g;
-            int* c_431 = c_196;
-            if (c_431[3] >= c_244->H())
+            if (r[3] >= (*(G16_006BA6B0* *)&g)->H())
             {
-                G16_006BA6B0* c_90 = g;
-                {
-                    G16_006BA6B0* c_46 = c_90;
-                    c_208 = c_46;
-                }
-                {
-                    G16_006BA6B0* c_37 = c_208;
-                    L[3] = c_37->H();
-                }
+                c_208 = g;
+                L[3] = c_208->H();
             }
             else
             {
-                L[3] = c_431[3];
+                L[3] = r[3];
             }
         }
         if (f)
@@ -63,7 +55,7 @@ void Z16_006BA6B0::LevelRect(int* r, float p, bool f)
             {
                 T16_006BA6B0* t = c_91->Get();
                 t->AddRef();
-                t->Level(c_196, 0, 1, 1, 3.4028235e38f, 0);
+                t->Level(r, 0, 1, 1, 3.4028235e38f, 0);
                 t->Release();
             }
             c_91->Release();
@@ -71,7 +63,3 @@ void Z16_006BA6B0::LevelRect(int* r, float p, bool f)
     }
 }
 #pragma code_seg()
-
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4LandfillZone/GM1576_006BA6B0_MU.cpp

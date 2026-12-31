@@ -35,4 +35,3 @@ void MssResonate_008728F0(Reso_008728F0 *f, int n, float *in, float *out)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

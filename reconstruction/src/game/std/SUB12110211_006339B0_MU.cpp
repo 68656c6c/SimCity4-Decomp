@@ -3,5 +3,3 @@
 typedef std::pair<const unsigned long, int> V_39B0_006339B0;
 typedef std::hashtable<V_39B0_006339B0, unsigned long, std::hash<unsigned long>, std::_Select1st<V_39B0_006339B0>, std::equal_to<unsigned long>, std::allocator<V_39B0_006339B0> > HT_39B0_006339B0;
 template std::pair<HT_39B0_006339B0::const_iterator, HT_39B0_006339B0::const_iterator> HT_39B0_006339B0::equal_range(const unsigned long &) const;
-
-// submitted: c3-a; model opus

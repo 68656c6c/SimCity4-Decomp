@@ -1,7 +1,7 @@
 struct G174_Ctx_0075D9C0 { void SetTex(int t, int u); };
 extern int** DAT_00b4d4d0;
 struct G174_Lava_0075D9C0 {
-    char pad_0xad0[0x20];
+    char unknown_0x00[0x20];
     int w, h;
     char pad_0x28[0x7c - 0x28];
     int a, b, c, d;

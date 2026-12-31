@@ -246,4 +246,3 @@ int __cdecl ParseArticulation_0086DC50(const char **data, MssPatch_0086DC50 *out
 	return result;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

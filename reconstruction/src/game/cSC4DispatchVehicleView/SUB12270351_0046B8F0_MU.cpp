@@ -1,4 +1,3 @@
-//@@block 0046B8F0
 // cSC4DispatchVehicleView_0046B8F0::Update3DModelIndicator: colours the 3D arrow above a dispatched vehicle by the time that is left,
 // places it above the vehicle and turns it a little.
 #include <math.h>
@@ -225,4 +224,3 @@ void cSC4DispatchVehicleView_0046B8F0::Update3DModelIndicator(int visible, cDisp
 		automaton->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

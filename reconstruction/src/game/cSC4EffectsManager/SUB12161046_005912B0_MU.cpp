@@ -1,7 +1,6 @@
 #include <vector>
 #include "cRZRandom.h"
 
-//@@block 005912B0
 struct sFloatValue_005912B0;
 extern sFloatValue_005912B0 DAT_00b22c5c_005912B0;
 
@@ -185,9 +184,3 @@ cSC4EffectsManager_005912B0::cSC4EffectsManager_005912B0()
 {
 }
 #pragma code_seg()
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// submitted: ploppable-llama; model claude-opus-5-5

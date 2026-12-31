@@ -18,5 +18,3 @@ void ReleaseHideGameSegments_00A7F5A5_00A7F5A5()
 {
     DAT_00b6338c_00A7F5A5_00A7F5A5.~RZStringStorage_00A7F5A5_00A7F5A5();
 }
-// submitted: noratheexplora; model GPT-6.3 Astra
-// submitted: ploppable-llama; model claude-opus-5-5

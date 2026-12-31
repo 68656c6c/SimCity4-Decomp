@@ -1,5 +1,4 @@
 #include "cIGZString.h"
-//@@block 005C7E50
 // @place 005C7E50 ??$__copy_backward@PAVcRZString_c7e@@PAV1@H@_STL@@YAPAVcRZString_c7e@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 typedef unsigned int uint32_t;
 #include <string>

@@ -1,4 +1,3 @@
-//@@block 006761D0
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned);
 #pragma intrinsic(memcmp)
 extern "C" void __cdecl Throw14(const char*);

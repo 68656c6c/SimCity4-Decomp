@@ -79,4 +79,3 @@ bool cSC4Vehicle_0055BCF0::Read(cIGZIStream_0055BCF0 &stream)
 	return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

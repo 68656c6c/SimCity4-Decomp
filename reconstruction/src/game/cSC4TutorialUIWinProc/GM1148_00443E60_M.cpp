@@ -1,4 +1,3 @@
-//@@block 00443E60
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -11,13 +10,19 @@ struct W {
     V4 V1 V1 V1 V1 V1 V1 virtual void s55(int, int, int, int);
     V16 V4 V4 V4 V1 V1 virtual void s86(W *);
 };
-struct RegO { V4 V1 V1 V1 virtual W *s7(); V1 V1 V1 virtual int s11(); virtual int s12(); };
+struct RegO {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual W *s7(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual int s11(); virtual int s12(); };
 struct Itm { int a, b, m8; };
 struct Tbl { Itm *FUN_004b5d10(int); };
 struct Svc { V16 V16 V16 V1 virtual Tbl *s49(); };
-struct Root { V1 V1 V1 virtual void *s3(); };
-struct Com { V1 V1 V1 virtual char s3(unsigned, unsigned, W **); };
-struct Msg { V4 V1 virtual void s5(void *, unsigned); };
+struct Root { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *s3(); };
+struct Com { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char s3(unsigned, unsigned, W **); };
+struct Msg {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void s5(void *, unsigned); };
 struct Key { unsigned a, b, c; };
 extern RegO *DAT_00b20e88;
 extern Svc *DAT_00b43c94;

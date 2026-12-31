@@ -275,4 +275,3 @@ void cSC4Airplane_00501C30::DetectCollisions()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

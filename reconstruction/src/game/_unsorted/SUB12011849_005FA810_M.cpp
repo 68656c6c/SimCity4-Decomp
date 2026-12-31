@@ -33,4 +33,3 @@ bool OpenURL_005FA810(const cRZString *url, bool notify)
 	return ok;
 }
 #pragma code_seg()
-// submitted: wave7-d; model claude-opus-5-5

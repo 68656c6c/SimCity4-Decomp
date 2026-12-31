@@ -1,4 +1,3 @@
-//@@block 004C70C0
 #include <string>
 struct __declspec(novtable) ZIS_004C70C0_004C70C0 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
 class ZRS_004C70C0_004C70C0 : public ZIS_004C70C0_004C70C0, public std::string {
@@ -8,13 +7,13 @@ public:
     virtual ~ZRS_004C70C0_004C70C0() {}
     unsigned refCount;
 };
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V4 V1 V1 V1 V1
 struct G1017g_I_004C70C0 {
-    virtual bool QI(unsigned long id, void* out); V1 virtual void Release();
-    V4 V4 V4 V1 V1 V1 virtual void Set(ZRS_004C70C0_004C70C0* v); virtual void Get(ZRS_004C70C0_004C70C0* v);
+    virtual bool QI(unsigned long id, void* out); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void Set(ZRS_004C70C0_004C70C0* v); virtual void Get(ZRS_004C70C0_004C70C0* v);
 };
 bool __cdecl G1017g_SetEdit_004C70C0(int, int, ZRS_004C70C0_004C70C0*);
 bool __cdecl G1017g_GetEdit_004C70C0(int, int, ZRS_004C70C0_004C70C0*, bool*);
@@ -52,4 +51,3 @@ bool __cdecl G1017g_Sync_004C70C0(int a1, int a2, bool toCtl, G1017g_I_004C70C0*
     }
     return r;
 }
-// submitted: wave23-a; model claude-opus-5-5

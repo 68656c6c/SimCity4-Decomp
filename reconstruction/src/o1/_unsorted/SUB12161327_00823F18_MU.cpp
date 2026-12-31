@@ -92,4 +92,3 @@ unsigned int __stdcall SKT_accept_00823F72_00823EF4(unsigned int s, void *addr, 
     return accept(s, addr, len);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

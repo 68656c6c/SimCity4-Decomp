@@ -185,4 +185,3 @@ bool cSC4AutomataScriptSystem_00522860::ImportBehaviorTable(int index, BehaviorT
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

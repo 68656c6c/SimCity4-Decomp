@@ -1,5 +1,4 @@
-//@@block 00463E30
-int A_0090CF54(...);
+void *RZSTLAlloc(unsigned size);
 #pragma code_seg(".text$00463E30")
 int * __fastcall FUN_00463e30(int *arg1, int _edx, int arg2, int arg3)
 {
@@ -12,7 +11,7 @@ int * __fastcall FUN_00463e30(int *arg1, int _edx, int arg2, int arg3)
     c_16[2] = 0;
     if (arg2 != 0)
     {
-        i1 = A_0090CF54(arg2 * 8);
+        i1 = (int)RZSTLAlloc(arg2 * 8);
     }
     int * c_10 = c_16;
     c_10[2] = i1 + arg2 * 8;

@@ -79,4 +79,3 @@ void ReadBrushDescription_0074FC70(const cGZPersistResourceKey &key)
 	resource->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -76,4 +76,3 @@ bool cSC4AudioSemManager_004ED750::Shutdown()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 007ADD80
 struct O_7ADD_007ADD80 { virtual void f0_007ADD80(); virtual void AddRef(); virtual void Release(); };
 struct R_7ADD_007ADD80 { O_7ADD_007ADD80 *p;
     __forceinline R_7ADD_007ADD80 &operator=(const R_7ADD_007ADD80 &o) {
@@ -35,11 +34,9 @@ L_7ADD_007ADD80* L_7ADD_007ADD80::Assign(const L_7ADD_007ADD80* o)
             Erase(&r, It_7ADD_007ADD80(f1), It_7ADD_007ADD80(h1));
             return this;
         }
-        Nd_7ADD_007ADD80* c_6 = h1;
         {
-            It_7ADD_007ADD80 a_196 = It_7ADD_007ADD80(c_6);
             Nd_7ADD_007ADD80 *h1_s1;
-            Ins_007ADD80(a_196, f2, h2, &h1_s1);
+            Ins_007ADD80(It_7ADD_007ADD80(h1), f2, h2, &h1_s1);
         }
     }
     return this;

@@ -1,18 +1,24 @@
-//@@block 006A7020
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 typedef unsigned int uint;
 typedef unsigned __int64 u64_006A7020;
 struct IDemand_006A7020 {
-    V4 V4 virtual float F20();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual float F20();
     virtual float F24();
-    V4 V1 V1 virtual void F40(float);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void F40(float);
     virtual void F44(float);
-    V4 V4 V1 V1 virtual int F70();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual int F70();
 };
-struct IStat_006A7020 { V4 V4 V4 virtual void F30(uint, int); };
+struct IStat_006A7020 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void F30(uint, int); };
 extern IStat_006A7020* gStat_006A7020;
 extern uint gLimGuard_006A7020;
 extern uint gLimA_006A7020;
@@ -85,11 +91,10 @@ void DS_006A7020::DoIdle(float dt)
             uint c = F24(0x3131);
             svc->F30(0x8a5e954a, c);
             uint d = F24(0x3321);
-            uint c_30 = d;
-            svc->F30(0x8a5e9552, c_30);
+            svc->F30(0x8a5e9552, d);
             uint e = F24(0x3331);
             svc->F30(0xea5e9557, e);
-            uint sum = c_30 + e + b + a + c;
+            uint sum = d + e + b + a + c;
             svc->F30(0x0a4e2056, sum);
             uint a2 = F24(0x4101);
             svc->F30(0x2a5e95a1, a2);
@@ -216,18 +221,16 @@ void DS_006A7020::DoIdle(float dt)
                             if (found != dm.hdr)
                             {
                                 IDemand_006A7020* dd = found->val;
-                                IDemand_006A7020* c_22 = dd;
-                                switch (c_22->F70())
+                                switch (dd->F70())
                                 {
                                     case 2:
-                                    c_22->F44(delta);
+                                    dd->F44(delta);
                                     break;
                                     case 1:
-                                    c_22->F40(delta);
+                                    dd->F40(delta);
                                     break;
                                 }
-                                uint* a_303 = &key;
-                                *t2.At(a_303) = val;
+                                *t2.At(&key) = val;
                             }
                         }
                     }
@@ -243,4 +246,3 @@ void DS_006A7020::DoIdle(float dt)
     tm.Dtor();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

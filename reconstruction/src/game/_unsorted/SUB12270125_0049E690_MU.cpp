@@ -101,4 +101,3 @@ bool cOccupantGrid_0049E690::FindOccupantInCell(cISC4Occupant **result, int x, i
 	return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

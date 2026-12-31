@@ -13,7 +13,7 @@ h1ColorTable *GetColorTable();
 class h1WinCenter
 {
 public:
-	char pad_0xad0[0x48];
+	char unknown_0x00[0x48];
 	HWND hwnd;
 	void CenterInWorkArea(int);
 };

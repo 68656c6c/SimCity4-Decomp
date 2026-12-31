@@ -1,6 +1,5 @@
-//@@block 006BCFC0
 struct LfItem_006BCFC0 { int pad0; int x; int y; char pad0c; char flag; };
-struct LfTile_006BCFC0 { char pad_0xad[0xd]; char used; char pad_0xad2[0x12]; };
+struct LfTile_006BCFC0 { char unknown_0x00[0xd]; char used; char unknown_0x0e[0x12]; };
 struct LfRule_006BCFC0 { int a; int b; int c; };
 extern LfRule_006BCFC0 DAT_00b0d2d0_006BCFC0[];
 int FUN_009efb9f_006BCFC0();
@@ -119,4 +118,3 @@ void LandfillZone_006BCFC0::Match(LfItem_006BCFC0* p)
     }
 }
 #pragma code_seg()
-// submitted: wave12-c; model claude-opus-5-5

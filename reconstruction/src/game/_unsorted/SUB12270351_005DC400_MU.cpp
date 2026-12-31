@@ -269,4 +269,3 @@ void SC4CreateSavePathForCity_005DC400(const cIGZString &directory, const cIGZSt
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

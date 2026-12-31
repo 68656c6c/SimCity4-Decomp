@@ -300,4 +300,3 @@ void cGZPieGraph_009B6AE5::DrawGraphData(cIGZBuffer *canvas)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

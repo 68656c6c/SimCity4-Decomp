@@ -1,4 +1,3 @@
-//@@block 0047C2D0
 #include <set>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -11,10 +10,10 @@ struct IObj7C_0047C2D0 {
     V64 V64 V16 V4 V1 V1
     virtual void Detach(int a, int b);
 };
-struct IOther7C_0047C2D0 { V1 V1 virtual int Release(); };
+struct IOther7C_0047C2D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual int Release(); };
 struct Base7C_0047C2D0 { void Shutdown(); };
 struct C7C_0047C2D0 : Base7C_0047C2D0 {
-    char pad_0xad[0x128];
+    char unknown_0x00[0x128];
     IObj7C_0047C2D0* p128;
     IObj7C_0047C2D0* p12c;
     IObj7C_0047C2D0* p130;
@@ -48,4 +47,3 @@ void C7C_0047C2D0::Shutdown()
     Base7C_0047C2D0::Shutdown();
 }
 #pragma code_seg()
-// submitted: wave17-g; model claude-opus-5-5

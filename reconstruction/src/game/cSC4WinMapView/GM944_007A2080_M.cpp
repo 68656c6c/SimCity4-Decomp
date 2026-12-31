@@ -91,4 +91,3 @@ void cSC4WinMapView_007A2080::UpdateOccupancyMap(cIOccupancySimulator_007A2080 *
 	FillGrid2_007A2080(grid, second, GetSecondColor_007A2080, 0);
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

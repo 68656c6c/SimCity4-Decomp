@@ -57,4 +57,3 @@ int __cdecl SNDAEMSI_setglobal_00865740(int index, int value)
     return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,10 +1,9 @@
-//@@block 0042DBF0
 struct G42_Str { char* b; char* e; char* c; void Ctor(const G42_Str* src, unsigned pos, unsigned n, char* al); };
 struct G42_SL { void* vt; char* b; char* e; char* c; int f10; int f14; int f18; int f1c; G42_SL& operator=(const G42_SL&); };
-struct G42_Adv { char pad_0xad[0xc]; char Shutdown(); char Init(int); };
+struct G42_Adv { char unknown_0x00[0xc]; char Shutdown(); char Init(int); };
 extern void* DAT_00a812f8;
 extern void* DAT_00a80810;
-void FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 struct G42_Sim {
     char pad_u1[8]; G42_Adv m8; int m14; char pad_0x18[0x38 - 0x18]; G42_SL m38;
     void init_balloons();
@@ -28,7 +27,7 @@ void G42_Sim::Reset()
     init_balloons();
     *src = t;
     t.vt = &DAT_00a80810;
-    if (t.b) FUN_0090cf63(t.b);
+    if (t.b) RZSTLFree(t.b);
 }
 #pragma code_seg()
 

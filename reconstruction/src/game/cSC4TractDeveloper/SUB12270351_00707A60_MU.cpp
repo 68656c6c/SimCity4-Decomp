@@ -1,4 +1,3 @@
-//@@block 00707A60
 #include <vector>
 #include <map>
 #include "cISC4Lot.h"
@@ -224,4 +223,3 @@ int cSC4TractDeveloper_00707A60::IsLotSuitable(cISC4Lot *lot, bool useCache)
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -325,4 +325,3 @@ int cSC4TractDeveloper_00709BA0::ChooseLotAndBuilding(DevelopRequest_00709BA0 *r
     return 0x1b;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

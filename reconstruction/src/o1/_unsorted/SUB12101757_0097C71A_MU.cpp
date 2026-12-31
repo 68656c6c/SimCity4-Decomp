@@ -76,8 +76,6 @@ bool tConv16_0097C646::Conv4(const tDib_0097C646 *dib, const uint8_t *src)
 	return true;
 }
 #pragma code_seg()
-// submitted: e9-b; model claude-fable-5-2
-
 struct tConv16_0097C646_0097C7CE
 {
 	char pad[0x1C];
@@ -104,6 +102,3 @@ bool tConv16_0097C646_0097C7CE::Conv8(const tDib_0097C646 *dib, const uint8_t *s
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// merge-into: src/o1/_unsorted/SUB12101757_0097C71A_MU.cpp
-// merge-vas: 0097C7CE

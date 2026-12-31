@@ -1,7 +1,6 @@
-//@@block 00691880
 struct G170L_E_00691880 { int a, b, id, d, e, f, g, h; };
 struct G170L_V_00691880 { G170L_E_00691880 *b, *e, *c; };
-void __cdecl G170L_Free90cf63_00691880(void *p);
+void RZSTLFree(void *block);
 struct G170L_B_00691880 {
   virtual void v0_00691880(); virtual void v1_00691880(); virtual void v2_00691880(); virtual void v3(); virtual void v4(); virtual void v5_00691880(); virtual void v6_00691880(); virtual void v7_00691880();
   virtual void v8_00691880(); virtual void v9_00691880(); virtual void v10_00691880(); virtual void v11_00691880(); virtual void v12_00691880(); virtual void v13_00691880(); virtual void v14_00691880(); virtual void v15_00691880();
@@ -22,12 +21,12 @@ bool G170L_B_00691880::GetBudgetItemForPurpose(int key, int id, G170L_E_00691880
     for (G170L_E_00691880 *p = v.b; p != v.e; p++) {
       if (p->id == id) {
         *out = *p;
-        if (v.b) G170L_Free90cf63_00691880(v.b);
+        if (v.b) RZSTLFree(v.b);
         return true;
       }
     }
   }
-  if (v.b) G170L_Free90cf63_00691880(v.b);
+  if (v.b) RZSTLFree(v.b);
   return false;
 }
 #pragma code_seg()

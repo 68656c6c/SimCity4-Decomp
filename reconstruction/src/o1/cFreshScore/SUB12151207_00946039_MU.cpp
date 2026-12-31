@@ -163,4 +163,3 @@ bool cSkinSheet_00946039::Parse(cRZString *textIn)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

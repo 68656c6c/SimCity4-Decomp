@@ -105,4 +105,3 @@ bool cGZLuaScriptServer_008B4210::GetBreakpointEntryList(uint32_t scriptID, cons
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

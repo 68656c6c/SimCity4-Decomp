@@ -1,4 +1,3 @@
-//@@block 0056F700
 struct g1344_Info_56F_0056F700 { int d[13]; g1344_Info_56F_0056F700(); g1344_Info_56F_0056F700(const g1344_Info_56F_0056F700 &); };
 struct g1344_W_56F_0056F700 {
     virtual void v0_0056F700(); virtual void v1_0056F700(); virtual void v2_0056F700(); virtual void v3(); virtual void v4(); virtual void v5_0056F700(); virtual void v6_0056F700();

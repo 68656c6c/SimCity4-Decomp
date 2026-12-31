@@ -21,7 +21,7 @@ struct G150S_005D6250 {
 };
 void __cdecl FUN_005da580(G150S_005D6250* s, void* v);
 struct G150T_005D6250 {
-    char pad_0xad[0x30]; int f30, f34; char f38[12]; char f44[12]; unsigned char f50, f51;
+    char unknown_0x00[0x30]; int f30, f34; char f38[12]; char f44[12]; unsigned char f50, f51;
     bool Base(G150S_005D6250* s);
     bool Write(G150S_005D6250* s);
 };

@@ -3,7 +3,7 @@ struct G80Rn_00542EE0 { virtual void r0(); virtual void r1(); virtual void r2();
 extern G80Rn_00542EE0 *DAT_00b43dd0;
 struct G80Pk_00542EE0 { void Pack_007D2B50(bool a, bool b, bool c, bool d, bool e, int f, bool g, int h, int i, int j, int k, int l, int m, int n); };
 struct G80X_00542EE0 {
-  char pad_0xad[0xc]; bool inited; bool flag; char pad_0xad2[2]; G80Pk_00542EE0 st;
+  char unknown_0x00[0xc]; bool inited; bool flag; char unknown_0x0e[2]; G80Pk_00542EE0 st;
   bool Init();
 };
 #pragma code_seg(".text$00542EE0")

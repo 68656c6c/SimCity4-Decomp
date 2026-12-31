@@ -198,4 +198,3 @@ bool cBmpConv_00978A69::LoadTga(cStreamR_00978A69 *s, uint32_t unused)
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model Claude Opus 5.6

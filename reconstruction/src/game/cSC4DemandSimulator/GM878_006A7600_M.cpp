@@ -1,18 +1,20 @@
-//@@block 006A7600
 #ifndef VP_
 #define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
-struct Dem878 { V4 V4 V4 virtual float s12(); };
+struct Dem878 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual float s12(); };
 struct DMap878 { Dem878 **FUN_00497a00(const unsigned *key); };
-struct Sim878 { V4 V4 V4 virtual void s12(unsigned id, int v); };
+struct Sim878 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void s12(unsigned id, int v); };
 extern Sim878 *DAT_00b43dc0;
 struct DS878 {
-    char pad_0xad[0x50];
+    char unknown_0x00[0x50];
     DMap878 map;
     void FUN_006a4e70();
     void DoDailySimulation();

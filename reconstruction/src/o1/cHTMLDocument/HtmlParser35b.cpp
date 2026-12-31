@@ -33,7 +33,7 @@ public:
 };
 struct cDocLike
 {
-	char pad_0xad[0xd8];
+	char unknown_0x00[0xd8];
 	cIfaceD8 sub;
 };
 class cHtmlAreaItem : public cHTMLElement
@@ -46,7 +46,7 @@ class cHtmlImgItem : public cHTMLElement
 {
 public:
 	cHtmlImgItem();    // 0x008FE60D
-	char pad_0xad[4];
+	char unknown_0x28[4];
 	int &align() { return *(int *)((char *)this + 0x1c); }
 	int &size() { return *(int *)((char *)this + 0x20); }
 	int &value() { return *(int *)((char *)this + 0x24); }
@@ -67,7 +67,7 @@ public:
 	void Resolve(cRZString *rel, cBrowserString *base);   // 0x00823A90
 	cRZString *Get();   // 0x008216C0
 	~cURL();   // 0x008128A0
-	char pad_0xad[0xc0];
+	char unknown_0x00[0xc0];
 };
 class cViewVt
 {
@@ -89,7 +89,7 @@ class cHtmlLinkItem : public cHTMLElement
 {
 public:
 	cHtmlLinkItem();   // 0x0090856D
-	char pad_0xad[4];
+	char unknown_0x28[4];
 };
 class cHtmlMetaItem : public cHTMLElement
 {
@@ -108,7 +108,7 @@ extern int gHtml62490, gHtml62494, gHtml62498, gHtml6249c;
 class cHTMLDocument
 {
 public:
-	char pad_0xad0[0x28];
+	char unknown_0x00[0x28];
 	bool dirty;           // +0x28
 	char pad_0x29[0xe8 - 0x29];
 	int state;            // +0xE8

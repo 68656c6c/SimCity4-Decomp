@@ -430,4 +430,3 @@ GlyphClass_0089B853 *sfnt_ReadGlyph_0089B853(sfntClass_0089B853 *t, long glyphIn
 	return g;
 }
 #pragma code_seg()
-// submitted: alfrothull; model Claude Opus 5.6

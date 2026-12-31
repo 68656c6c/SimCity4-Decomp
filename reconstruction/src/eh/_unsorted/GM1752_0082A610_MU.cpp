@@ -1,13 +1,12 @@
 // flags: eh
 #include "gzcom.h"
-//@@block 0082A610
 typedef unsigned long uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-void FUN_0090cf63_0082A610(void* p);
+void RZSTLFree(void *block);
 struct IObj82_0082A610 : cIGZUnknown {
     V4 V4 V1 V1 V1
     virtual int* GetPair(int* out);
@@ -15,8 +14,11 @@ struct IObj82_0082A610 : cIGZUnknown {
     virtual bool Test(int* out, int f);
     virtual void Use();
 };
-struct IP82_0082A610 : cIGZUnknown { V1 V1 virtual IObj82_0082A610* GetObj(); virtual void Done(); };
-struct IH82_0082A610 { V4 V1 virtual bool Handle(uint a0, cIGZUnknown* a1, uint a2); };
+struct IP82_0082A610 : cIGZUnknown { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual IObj82_0082A610* GetObj(); virtual void Done(); };
+struct IH82_0082A610 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool Handle(uint a0, cIGZUnknown* a1, uint a2); };
 struct HM82_0082A610 {
     int h; void* b; void* e; void* cap; uint n;
     char Init(uint sz);
@@ -33,9 +35,9 @@ struct HT82_0082A610 {
     void InsU2(Res82_0082A610 *r, Pair82_0082A610 *v) { Resize(n + 1); Insert(r, v); }
 };
 struct C82_0082A610 {
-    char pad_0xad0[0x10];
+    char unknown_0x00[0x10];
     int m10;
-    char pad_0xad14[0xc];
+    char unknown_0x14[0xc];
     HT82_0082A610 ht;
     int m34;
     int m38;
@@ -43,7 +45,7 @@ struct C82_0082A610 {
     IH82_0082A610* m43c;
     IObj82_0082A610* m440;
     char m444;
-    char pad_0xad445[3];
+    char unknown_0x445[3];
     int m448;
     int m44c;
     void Setup_0082A610();
@@ -121,13 +123,13 @@ bool C82_0082A610::F(uint a0, cIGZUnknown* a1, uint a2)
         pr.v.Clear();
         if (pr.v.b != 0)
         {
-            FUN_0090cf63_0082A610(pr.v.b);
+            RZSTLFree(pr.v.b);
         }
     }
     t.Clear();
     if (t.b != 0)
     {
-        FUN_0090cf63_0082A610(t.b);
+        RZSTLFree(t.b);
     }
     if (p != 0)
     {

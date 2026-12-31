@@ -3,14 +3,11 @@
 #include "gzcom.h"
 #include "sNodeF83.h"
 
-template<int N> struct IdxF83 {};
-template<int N> struct FillF83 : FillF83<N - 1> { virtual void f(IdxF83<N>) = 0; };
-template<> struct FillF83<0> {};
-
 sNodeF83 *__cdecl TreeNextF83(sNodeF83 *n);   // 0x0040D4C0
 
-struct IObsF83 : FillF83<5>
-{
+struct IObsF83 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
 	virtual void On1(unsigned a, void *b, void *c) = 0;   // 5
 	virtual void On2(unsigned a, void *b, void *c) = 0;   // 6
 };
@@ -35,7 +32,7 @@ struct sEntF83 { unsigned id; char b[0x14]; char c[1]; };
 
 struct cNotifyF83
 {
-	char pad_0xad[0x24];
+	char unknown_0x00[0x24];
 	sNodeF83 *h24;           // +0x24
 	unsigned n24;            // +0x28
 	char pad_0x2c[0x3c - 0x2c];

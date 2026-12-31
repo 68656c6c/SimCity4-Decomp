@@ -1,14 +1,12 @@
 #include "cRZTimer.h"
-//@@block 007977D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern void* DAT_00a80810;
-void* __cdecl FUN_0090cf54(unsigned);
-void __cdecl FUN_0090cf63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 char __cdecl FUN_0091b6ca(void*);
 char __cdecl FUN_0091b738(void*);
 void __cdecl FUN_00602210(void*);
@@ -19,14 +17,14 @@ struct RStr {
     __forceinline void init() {
         char* p;
         start = 0; finish = 0; eos = 0;
-        p = (char*)FUN_0090cf54(8);
+        p = (char*)RZSTLAlloc(8);
         eos = p + 8; start = p; finish = p;
         *p = 0;
         vt = &DAT_00a80810; x = 0;
     }
     __forceinline void kill() {
         vt = &DAT_00a80810;
-        if (start != 0) FUN_0090cf63(start);
+        if (start != 0) RZSTLFree(start);
     }
 };
 struct Win {
@@ -35,13 +33,20 @@ struct Win {
     V4 V1 virtual void SetCaption(void*);
     void FUN_00794260(int,int);
 };
-struct Holder { V1 V1 V1 virtual Win* Get(); };
+struct Holder { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Win* Get(); };
 struct App {
     V4 V4 V4 V1 V1 virtual void Notify(void*,unsigned,int,int,int);
     V16 V4 V4 V4 V1 virtual void Msg(void*,void*,int,int,int);
 };
-struct Tick { V4 V4 V4 virtual void A(int); V1 V1 virtual void B(int); };
-struct Factory { V4 V1 virtual void Q(unsigned,unsigned,Tick**); };
+struct Tick {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void A(int); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void B(int); };
+struct Factory {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Q(unsigned,unsigned,Tick**); };
 Factory* __cdecl FUN_008793ec();
 struct TickPtr { void FUN_005f8f20(); };
 struct SV { void* start; void* finish; void FUN_004863f0(void*,void*); };
@@ -124,7 +129,7 @@ char Rec::Start()
     s.vt = &DAT_00a80810;
     }
     if (s.start != 0)
-        FUN_0090cf63(s.start);
+        RZSTLFree(s.start);
 out:
     return 0;
 }

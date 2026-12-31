@@ -381,4 +381,3 @@ bool cGZWinGrid_009AE8CB::SetCellTextValue(int32_t col, int32_t row, const char 
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

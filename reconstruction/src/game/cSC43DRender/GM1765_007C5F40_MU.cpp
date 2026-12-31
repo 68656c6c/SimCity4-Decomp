@@ -1,18 +1,15 @@
-//@@block 007C5F40
 typedef unsigned int uint;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Col4_007C5F40 { int a, b, c, d; };
 struct Col4f_007C5F40 { float a, b, c, d; Col4f_007C5F40(float x, float y, float z, float w) : a(x), b(y), c(z), d(w) {} };
-struct S3DRes_007C5F40 { V1 V1 virtual void Release(); V4 virtual void* Model(); };
-struct ResMgr_007C5F40 { V1 V1 V1 virtual char Find(int* key, uint type, S3DRes_007C5F40** res, int a, int b); };
+struct S3DRes_007C5F40 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void* Model(); };
+struct ResMgr_007C5F40 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Find(int* key, uint type, S3DRes_007C5F40** res, int a, int b); };
 extern ResMgr_007C5F40* DAT_00b43ca8_007C5F40;
 extern float DAT_00b4e1f8_007C5F40;
 char FUN_007c5e20_007C5F40(void* m, uint id, int n, void* v);
 struct DrawCtx_007C5F40 { void FUN_007d4f80(int i, Col4_007C5F40* c); };
-struct Render3D_007C5F40 { char pad_0xad[0x11c]; DrawCtx_007C5F40* m11c; void ReadProperties(); };
+struct Render3D_007C5F40 { char unknown_0x00[0x11c]; DrawCtx_007C5F40* m11c; void ReadProperties(); };
 #pragma code_seg(".text$007C5F40")
 void Render3D_007C5F40::ReadProperties()
 {

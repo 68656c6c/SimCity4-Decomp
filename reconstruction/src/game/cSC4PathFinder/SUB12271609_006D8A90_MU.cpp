@@ -331,4 +331,3 @@ bool cSC4PathFinder_006D8A90::CreateStartNodes()
 	return hasStart;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

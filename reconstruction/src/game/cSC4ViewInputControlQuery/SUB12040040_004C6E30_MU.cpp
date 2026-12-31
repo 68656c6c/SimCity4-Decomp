@@ -1,4 +1,3 @@
-//@@block 004C6E30
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -26,13 +25,13 @@ struct IPropsObj_004C6E30 {
   virtual void Set(uint, IVariant_004C6E30*);  // 114
 };
 struct ICtl_004C6E30 {
-  V1 V1
+  virtual void vfn_0x00(); virtual void vfn_0x04();
   virtual void Release();      // 2
   virtual IPropsObj_004C6E30* Props();  // 3
-  V1
+  virtual void vfn_0x10();
   virtual void F5(int);        // 5
   virtual void F6(int);        // 6
-  V1
+  virtual void vfn_0x1c();
   virtual void F8(int);        // 8
 };
 struct IWin_004C6E30 { V16 V16 V4 V1 virtual bool Find(uint, uint, ICtl_004C6E30**); };
@@ -101,4 +100,3 @@ bool SetupControl_004C6E30(IWin_004C6E30* p, uint id, int a3, int a4, int a5, __
     }
     return r;
 }
-// submitted: wave22-b; model claude-opus-5-5

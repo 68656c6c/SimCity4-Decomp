@@ -1,10 +1,6 @@
 #include <map>
 typedef unsigned int uint32_t;
-template <int N> struct Idx_008B2380 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008B2380<N>) = 0; };
-template <> struct Fill<0> {};
-struct cIWinX_008B2380 : Fill<2>
-{
+struct cIWinX_008B2380 { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0;
 	virtual uint32_t Release() = 0;       // 8
 	virtual void w0c_008B2380() = 0; virtual void w10_008B2380() = 0; virtual void w14_008B2380() = 0; virtual void w18_008B2380() = 0;
 	virtual void w1c_008B2380() = 0; virtual void w20_008B2380() = 0; virtual void w24_008B2380() = 0;
@@ -12,15 +8,16 @@ struct cIWinX_008B2380 : Fill<2>
 	virtual void w2c_008B2380() = 0; virtual void w30_008B2380() = 0;
 	virtual int GetState() = 0;           // 0x34
 };
-struct cIMgrX_008B2380 : Fill<7>
-{
+struct cIMgrX_008B2380 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
 	virtual void Closed(uint32_t id) = 0;                 // 0x1c
 	virtual void Ask(uint32_t id, int a, int b) = 0;      // 0x20
 };
 struct sInfoX_008B2380
 {
 	cIWinX_008B2380 *win;
-	char pad_0xad[0x3c];
+	char unknown_0x04[0x3c];
 	int busy;      // 0x40
 	int f44;
 	bool done;     // 0x48
@@ -88,4 +85,3 @@ bool cDbgWinX_008B2380::Fn8B2380(bool x)
 	--depth;
 	return true;
 }
-// submitted: f1-e; model claude-fable-5-2

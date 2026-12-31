@@ -1,4 +1,3 @@
-//@@block 0070BDA0
 #include <list>
 struct B_BDA0_0070BDA0 { int a, b; B_BDA0_0070BDA0(const B_BDA0_0070BDA0 &o); };
 struct E_BDA0_0070BDA0 { int d[13]; };

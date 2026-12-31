@@ -12,4 +12,3 @@ struct cPolyVertex
 
 template std::vector<cPolyVertex>::vector(std::vector<cPolyVertex>::size_type count);
 // @place 00932070 ??0?$vector@UcPolyVertex@@V?$allocator@UcPolyVertex@@@_STL@@@_STL@@QAE@I@Z
-// submitted: noratheexplora; model Claude Opus 5.6

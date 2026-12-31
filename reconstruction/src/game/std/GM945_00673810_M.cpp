@@ -1,4 +1,3 @@
-//@@block 00673810
 #include <map>
 #include <set>
 struct S24 { int a[6]; };

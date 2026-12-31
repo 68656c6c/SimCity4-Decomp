@@ -1,4 +1,3 @@
-//@@block 0063C890
 struct G336V_0063C890 { int a, b, c, d, e, f; };
 struct G336P_0063C890 { unsigned char key; G336V_0063C890 v;
     __forceinline G336P_0063C890(const unsigned char& k, const G336V_0063C890& vv) : key(k), v(vv) {} };

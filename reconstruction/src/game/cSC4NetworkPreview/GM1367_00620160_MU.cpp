@@ -1,4 +1,3 @@
-//@@block 00620160
 struct DC873_00620160 {
     bool SetTransparency(float f); void ResetTransparency(); void SetRenderState(void* s);
     bool SetVB(int a, int b, void* p); void Draw(int a, int b, void* p);
@@ -27,7 +26,7 @@ struct It873_00620160 {
     TN873_00620160* operator->() const { return _M_node; }
 };
 struct NP873_00620160 {
-    char pad_0xad[0x10]; TN873_00620160* m10; char pad_0xad2[8]; TN873_00620160* m1c; char pad_0xad3[8];
+    char unknown_0x00[0x10]; TN873_00620160* m10; char unknown_0x14[8]; TN873_00620160* m1c; char unknown_0x20[8];
     char rs1[2][8]; char rs2[2][8]; char comb[8];
     void DrawCells(DC873_00620160* dc);
 };
@@ -49,8 +48,7 @@ void NP873_00620160::DrawCells(DC873_00620160* dc)
         It873_00620160 end1_00620160(m10);
         for (It873_00620160 n1(end1_00620160->left); n1 != end1_00620160; ++n1)
         {
-            void* a_17 = n1->val;
-            dc->SetVB(10, 4, a_17);
+            dc->SetVB(10, 4, n1->val);
             dc->Draw(0, 6, g_idx873_00620160);
         }
         dc->SetRenderState(rs2[i]);

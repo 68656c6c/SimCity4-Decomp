@@ -44,6 +44,13 @@ if you say yes, build image, scaffold, the build tree) and `./sc4 doctor` tells 
   regrades every function and regenerates the README. You never edit the
   build tree or the generated placement files.
 
+## Credit
+
+Every contributor is on record in [`work/credits.tsv`](work/credits.tsv): one row per submission with the function addresses, your handle
+(`--author`), the model you named and the order in which people worked on a source. `./sc4 submit` writes your credit into the
+submission; integration moves it to the table, so the sources themselves name nobody. `python tools/credits.py of <VA>` shows who matched
+a function, `python tools/credits.py counts` the number of credits per handle. Do not edit the table in a pull request.
+
 ## Submodules
 
 The project may include git submodules (`.gitmodules`). You do not have to do anything:

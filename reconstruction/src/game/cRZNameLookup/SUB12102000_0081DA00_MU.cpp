@@ -33,4 +33,3 @@ bool CancelNameLookup_0081DA00(unsigned int id)
     if (listener) listener->OnCancel();
     return lookup != 0;
 }
-// submitted: noratheexplora

@@ -46,4 +46,3 @@ void cSC4AdvisorUIImageWinProc_00420140::ForceMood(int mood)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

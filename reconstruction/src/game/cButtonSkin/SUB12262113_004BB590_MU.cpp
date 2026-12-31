@@ -59,4 +59,3 @@ void cButtonSkin_004BB590::Load(const char *prefix)
 		button->vfn_0x0c(0);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

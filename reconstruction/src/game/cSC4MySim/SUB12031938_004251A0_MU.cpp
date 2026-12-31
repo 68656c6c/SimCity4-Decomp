@@ -1,5 +1,4 @@
 #include "cRZString.h"
-//@@block 004251A0
 #include "cS3DVector3.h"
 
 typedef unsigned char uint8_t;
@@ -157,4 +156,3 @@ bool cSC4MySim_004251A0::Write(cIGZOStream_004251A0 &out)
 	}
 	return cSC4Advisor_004251A0::Write(out);
 }
-// submitted: wave19-c; model claude-opus-5-5

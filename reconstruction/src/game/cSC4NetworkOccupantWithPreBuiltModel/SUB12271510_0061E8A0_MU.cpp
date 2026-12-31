@@ -91,7 +91,7 @@ public:
 class cISCResExemplar_0061E8A0 : public cIGZUnknown
 {
 public:
-	SLOT_0061E8A0(0x0c) SLOT_0061E8A0(0x10) SLOT_0061E8A0(0x14) SLOT_0061E8A0(0x18)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual cISCPropertyHolder_0061E8A0 *AsISCPropertyHolder();           // +0x1c
 };
 class cIGZPersistResourceManager_0061E8A0 : public cIGZUnknown
@@ -104,13 +104,14 @@ extern cIGZPersistResourceManager_0061E8A0 *DAT_00b45254_0061E8A0;
 class cISC4Occupant_0061E8A0
 {
 public:
-	SLOT_0061E8A0(occ_0x00) SLOT_0061E8A0(occ_0x04) SLOT_0061E8A0(occ_0x08) SLOT_0061E8A0(occ_0x0c) SLOT_0061E8A0(occ_0x10) SLOT_0061E8A0(occ_0x14) SLOT_0061E8A0(occ_0x18) SLOT_0061E8A0(occ_0x1c)
+	virtual void vfn_occ_0x00(); virtual void vfn_occ_0x04(); virtual void vfn_occ_0x08(); virtual void vfn_occ_0x0c();
+	virtual void vfn_occ_0x10(); virtual void vfn_occ_0x14(); virtual void vfn_occ_0x18(); virtual void vfn_occ_0x1c();
 	virtual void GetPosition_0061E8A0(cS3DVector3 *position);             // +0x20
 };
 class cISCResourceHolder_0061E8A0                                         // second base at +0x20 of the network occupant
 {
 public:
-	SLOT_0061E8A0(res_0x00) SLOT_0061E8A0(res_0x04) SLOT_0061E8A0(res_0x08) SLOT_0061E8A0(res_0x0c)
+	virtual void vfn_res_0x00(); virtual void vfn_res_0x04(); virtual void vfn_res_0x08(); virtual void vfn_res_0x0c();
 	virtual cISCResExemplar_0061E8A0 *GetExemplar_0061E8A0();                      // +0x10
 };
 class cISTETerrain_0061E8A0
@@ -146,12 +147,12 @@ struct cModelMaterial_0061E8A0
 class cIS3DModelInstance_0061E8A0 : public cIGZUnknown
 {
 public:
-	SLOT_0061E8A0(0x0c)
+	virtual void vfn_0x0c();
 	virtual void SetOwner(cISC4Occupant_0061E8A0 *occupant);           // +0x10
-	SLOT_0061E8A0(0x14) SLOT_0061E8A0(0x18) SLOT_0061E8A0(0x1c) SLOT_0061E8A0(0x20)
+	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual void GetTransform(cS3DTransform_0061E8A0 &transform);         // +0x24
 	virtual void SetTransform(const cS3DTransform_0061E8A0 &transform);   // +0x28
-	SLOT_0061E8A0(0x2c) SLOT_0061E8A0(0x30) SLOT_0061E8A0(0x34) SLOT_0061E8A0(0x38)
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void GetMaterial(cModelMaterial_0061E8A0 &material);          // +0x3c
 	virtual void SetDrawAttributes(const cModelMaterial_0061E8A0 &material);    // +0x40
 };
@@ -159,7 +160,7 @@ class cS3DModel_0061E8A0;
 class cS3DModelInstanceRoot_0061E8A0
 {
 public:
-	SLOT_0061E8A0(0x00)
+	virtual void vfn_0x00();
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	char pad_0x04[0x20 - 4];
@@ -396,4 +397,3 @@ void cSC4NetworkOccupantWithPreBuiltModel_0061E8A0::GetModelInstances(int zoom, 
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

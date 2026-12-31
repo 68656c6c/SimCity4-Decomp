@@ -54,4 +54,3 @@ void lib_A22210_00A22210(GINFO_00A22210 *info, unsigned char **out, int *size, i
 	*out = data;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

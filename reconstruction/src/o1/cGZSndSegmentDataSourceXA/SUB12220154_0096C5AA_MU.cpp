@@ -123,4 +123,3 @@ cStmXA_0096C5AA::cStmXA_0096C5AA(uint32_t type, uint32_t group, uint32_t instanc
 	RZMemSet_0096C5AA(magic, 0, 8);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

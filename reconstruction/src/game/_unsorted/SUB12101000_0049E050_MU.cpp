@@ -1,10 +1,10 @@
 struct Lock_49E050_0049E050 { virtual void v0_0049E050(); virtual void Lock(); virtual void Unlock(); };
 struct C_49E050_0049E050 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     bool busy;
-    char pad_0xad2[7];
+    char unknown_0x0d[7];
     Lock_49E050_0049E050 lock;
-    char pad_0xad3[4];
+    char unknown_0x18[4];
     float x, y;
     int cx64, cy64, cx16, cy16;
     bool SetPos(float px, float py);
@@ -28,5 +28,3 @@ bool C_49E050_0049E050::SetPos(float px, float py)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: recorded Ghidra draft falls off the end without a return value on the busy path and drops the x/64, y/64, x/16, y/16 scaling (stores raw call results)

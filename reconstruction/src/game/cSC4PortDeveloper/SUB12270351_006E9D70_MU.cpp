@@ -126,4 +126,3 @@ void cSC4PortDeveloper_006E9D70::removeLot(cPortLot_006E9D70 *port)
 	UpdateBudget_006E9D70();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

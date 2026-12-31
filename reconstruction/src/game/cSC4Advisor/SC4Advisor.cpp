@@ -1173,12 +1173,3 @@ bool cSC4AdvisorCitySituations_00413730::RetireAdvice(cISC4Advice *advice)
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// merge-into: src/game/cSC4Advisor/SC4Advisor.cpp
-// merge-vas: 00413730
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4Advisor/SC4Advisor.cpp
-// merge-vas: 0040F460 00410F30 0040ED30
-// submitted: alfrothull; model claude-opus-5-6
-// merge-into: src/game/cSC4Advisor/SC4Advisor.cpp
-// merge-vas: 00410100

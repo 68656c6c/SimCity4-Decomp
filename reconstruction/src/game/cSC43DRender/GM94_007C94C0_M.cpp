@@ -9,7 +9,7 @@ struct G94V_007C94C0 {
   virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39();
   virtual void d40(); virtual void d41(); virtual void d42(); virtual void d43(); virtual void d44(); virtual void d45(); virtual void d46();
   virtual void m47(int);
-  char pad_0x4[0x114 - 4]; G94Q_007C94C0 *q; char pad_0x118[0x160 - 0x118]; char f160; char pad_0xad3[0x13]; char f174;
+  char pad_0x4[0x114 - 4]; G94Q_007C94C0 *q; char pad_0x118[0x160 - 0x118]; char f160; char unknown_0x161[0x13]; char f174;
   void F7C3C60(G94R_007C94C0 *r); void F7C3E90(); void F7C7370(); void F7C3ED0();
   void UpdateViewportRect(G94R_007C94C0 *r);
 };

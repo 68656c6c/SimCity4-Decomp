@@ -1,16 +1,23 @@
-//@@block 005E37F0
 #ifndef VP_
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 struct A1Lot_005E37F0 { virtual bool QI(unsigned iid, void** out); virtual void AddRef(); virtual void Release(); };
-struct A1Wall_005E37F0 { virtual bool QI(unsigned iid, void** out); virtual void AddRef(); virtual void Release(); V4 V1 V1 virtual void Get(int* f); virtual void Set(int* f); };
+struct A1Wall_005E37F0 { virtual bool QI(unsigned iid, void** out); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void Get(int* f); virtual void Set(int* f); };
 struct A1Rect_005E37F0 { int a, b, c, d; };
-struct A1Occ_005E37F0 { V4 V4 V4 virtual unsigned Flags(); V1 virtual void GetRect(A1Rect_005E37F0* r); V1 virtual float H(); V4 virtual void GetXZ(int* x, int* z); };
+struct A1Occ_005E37F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual unsigned Flags(); virtual void vfn_0x34(); virtual void GetRect(A1Rect_005E37F0* r); virtual void vfn_0x3c(); virtual float H();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void GetXZ(int* x, int* z); };
 struct A1Mgr_005E37F0 { V16 V16 V1 virtual bool GetLot(A1Lot_005E37F0** out, int x, int z, unsigned iid); };
 extern A1Mgr_005E37F0* g_b43d0c_005E37F0;
 bool A1_Edge_005E37F0(A1Occ_005E37F0* o, float h, A1Rect_005E37F0* r, int* f, int* fl);

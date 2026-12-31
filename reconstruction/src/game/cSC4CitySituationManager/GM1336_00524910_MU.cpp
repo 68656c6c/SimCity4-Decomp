@@ -1,6 +1,5 @@
-//@@block 00524910
 struct P524910_00524910 { virtual void s0_00524910(); virtual void s1(); virtual void s2(); virtual void s3_00524910(); virtual void s4_00524910(); virtual void s5_00524910(); virtual void s6_00524910(); virtual void s7_00524910(); virtual void s8_00524910(); virtual void s9_00524910(); virtual void s10_00524910(); virtual void s11_00524910(); virtual int V12(); };
-struct X524910_00524910 { char pad_0xad[0x14]; };
+struct X524910_00524910 { char unknown_0x00[0x14]; };
 struct M524910_00524910 { char b[0x14]; X524910_00524910 *Ctor_915D6D(int p); void Dtor_915EB5(); };
 struct T524910_00524910 { virtual void v0_00524910(); virtual void v1_00524910(); virtual void v2_00524910(); virtual void v3(); virtual void v4(); virtual void v5_00524910(); virtual void v6_00524910();
     virtual void Set(int i, X524910_00524910 *x); };

@@ -77,4 +77,3 @@ void __cdecl MssDecodeFrame_00871350(VoiceDecoder_008710D0_00871350 *decoder)
 	MssSynthesize_00871630_00871350(decoder, 36, 33);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

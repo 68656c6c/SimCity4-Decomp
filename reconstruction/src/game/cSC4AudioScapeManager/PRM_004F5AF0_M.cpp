@@ -1,13 +1,14 @@
-#define D1(n) virtual void n();
-#define D4(n) D1(n##a) D1(n##b) D1(n##c) D1(n##d)
 struct E_004F5AF0 { int a, b, c, id; };
-struct G_004F5AF0 { D4(a) D4(b) D1(c) D1(d) D1(e) virtual void Notify(unsigned k, E_004F5AF0 *e, int x, int y, int z); };
+struct G_004F5AF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void c(); virtual void d(); virtual void e();
+    virtual void Notify(unsigned k, E_004F5AF0 *e, int x, int y, int z); };
 struct N_004F5AF0 { N_004F5AF0 *next, *prev; E_004F5AF0 *val; };
 extern G_004F5AF0 *DAT_00b21aec;
-void __cdecl Free_0090CF63(void *p);
-void __cdecl Rel_005E5620(E_004F5AF0 *e);
+void RZSTLFree(void *block);
 struct S_004F5AF0 {
-    char pad_0xad[0x28];
+    char unknown_0x00[0x28];
     N_004F5AF0 *head;
     char pad_0x2c[0x34 - 0x2c];
     int count;
@@ -38,8 +39,7 @@ bool S_004F5AF0::F(E_004F5AF0 *x)
             {
                 return true;
             }
-            E_004F5AF0 * c_3 = n->val;
-            e = c_3;
+            e = n->val;
             if (e->id == id)
             {
                 break;
@@ -54,9 +54,9 @@ bool S_004F5AF0::F(E_004F5AF0 *x)
         N_004F5AF0 *pv = n->prev;
         pv->next = nx;
         nx->prev = pv;
-        Free_0090CF63(n);
+        RZSTLFree(n);
         count--;
-        Rel_005E5620(e);
+        operator delete(e);
     }
     return true;
 }

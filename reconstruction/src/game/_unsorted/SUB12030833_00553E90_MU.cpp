@@ -63,4 +63,3 @@ bool Own_00553E90::Read(Strm_00553E90* s)
     return !s->GetError();
 }
 #pragma code_seg()
-// submitted: wave17-c; model claude-opus-5-5

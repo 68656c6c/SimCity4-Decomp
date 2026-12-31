@@ -135,4 +135,3 @@ bool cSC4TrafficSimulator_00711610::SetupPathFinderForLot(cISC4PathFinder_007116
 
 	return true;
 }
-// submitted: noratheexplora; model Claude Opus 5.6

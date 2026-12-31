@@ -1,4 +1,3 @@
-//@@block 0058F0F0
 struct P58_0058F0F0 { int a, b; P58_0058F0F0(const P58_0058F0F0& o) : a(o.a), b(o.b) {} };
 struct C58_0058F0F0 { int c; };
 extern void __cdecl FUN_0058e1d0_0058F0F0(P58_0058F0F0* first, int hole, int len, P58_0058F0F0 v, C58_0058F0F0 comp);

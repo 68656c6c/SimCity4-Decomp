@@ -3,15 +3,19 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 struct S16 { u32 d[4]; };
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 struct cIUn { virtual bool QI(u32 iid, void **out); virtual u32 AddRef(); virtual u32 Release(); };
-struct cIQ8 : Fill<8> { virtual void M8(int x) = 0; };
+struct cIQ8 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void M8(int x) = 0; };
 struct cIPut { virtual void a0(); virtual void a1(); virtual void a2(); virtual void Put(void *p); };
 struct cIQI { virtual void a0(); virtual void a1(); virtual void a2(); virtual bool QI(u32 iid, void **out); };
-struct cIRect : Fill<16> { virtual void GetRect(int *r) = 0; };
+struct cIRect {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void GetRect(int *r) = 0; };
 
 class cDD
 {

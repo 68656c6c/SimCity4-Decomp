@@ -52,4 +52,3 @@ void AddBox_008014D0(cMeshBuilder_008014D0 &builder, const cS3DVector3 *corners)
 		builder.indices->primitives.back().count = builder.vertices->count - builder.indices->primitives.back().start;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

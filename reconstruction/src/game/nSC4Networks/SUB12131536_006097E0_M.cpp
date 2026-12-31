@@ -26,7 +26,7 @@ struct RuleCell { int x; int z; unsigned char key; };
 extern unsigned char g_rotMask[];
 
 struct Rule {
-    char pad_0xad0[0x58];
+    char unknown_0x00[0x58];
     std::vector<RuleCell> cells;
     std::hash_map<unsigned char, RuleEntry> entries;
     char pad_0x78[0xe8 - 0x78];
@@ -70,8 +70,3 @@ bool Rule::DoAutoComplete(int x, int z, Tool *tool)
     }
     return true;
 }
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -19,4 +19,3 @@ void __stdcall SanitizeName(cRZStr* name)
     }
     name->s = tmp.s;
 }
-// submitted: noratheexplora

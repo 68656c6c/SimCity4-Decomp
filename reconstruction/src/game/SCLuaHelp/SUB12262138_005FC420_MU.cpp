@@ -123,4 +123,3 @@ bool __cdecl ReadTableRange_005FC420(cISC4Lua_005FC420 *lua, const char *table, 
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

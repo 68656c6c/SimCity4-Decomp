@@ -13,12 +13,15 @@ struct cSC4CellRect_00441C50 { int x0, z0, x1, z1; bool Contains(int x, int z); 
 // integrated in std/GM20_0043FDE0_M.cpp
 inline bool cSC4CellRect_00441C50::Contains(int x, int z) { return x >= x0 && z >= z0 && x <= x1 && z <= z1; }
 struct cSC4TutorialTask_00441C50 {
-    V1
+    virtual void vfn_0x00();
     virtual void AddRef();
     virtual void Release();
-    V1 V1
+    virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual cSC4CellRect_00441C50 *GetCells();          // +0x14
-    V4 V4 V4 V1 V1
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual int GetZoneType();                 // +0x50
 };
 struct cISC4View3D_00441C50 {
@@ -33,7 +36,9 @@ extern cISC4View3D_00441C50 *g_view3D_00441C50;
 extern cISC4City *g_city_00441C50;
 extern float g_invalidCoordinate_00441C50;
 struct cSC4TutorialUIWinProc_00441C50 {
-    V4 V4 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
     virtual cSC4TutorialTask_00441C50 *GetCurrentTask_00441C50();          // +0x24
     char pad_0x4[0x39 - 4];
     bool armed;
@@ -89,4 +94,3 @@ bool cSC4TutorialUIWinProc_00441C50::FilterLeftMouseClick(long &x, long &y, long
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -37,13 +37,6 @@ struct cRZColor32_009B1541
 class cIGZKeyboard_009B1541;
 class cIGZWin_009B1541;
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade_009B1541 : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef bool (*EnumChildrenCallback)(cIGZWin_009B1541 *parent, uint32_t id, void *object, void *context);
 typedef bool (*SortChildrenCallback)(cIGZWin_009B1541 *a, cIGZWin_009B1541 *b, void *context);
 typedef bool (*EnumParamsCallback)(cIGZWin_009B1541 *win, uint32_t key, cIGZVariant *value, void *context);
@@ -88,11 +81,7 @@ public:
 	virtual void ClearEffect() = 0;                // slot 27
 };
 
-cIGZWinMgr *RZGetWinMgr();   // 0x00913C46
-
 // (the graphics system and draw buffers make colours: slots 34 and 30)
-
-cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 
 class cIGZWinSurfaceFactory_009B1541 : public cIGZUnknown
 {
@@ -124,34 +113,6 @@ public:
 	virtual void Unused36() = 0; virtual void Unused37() = 0;
 	virtual void Blit(cIGZUnknown *bitmap, const cRZRect *src, const cRZRect *dst) = 0;   // slot 38
 };
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels_009B1541 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZWinDraw_009B1541 *GetPixels() = 0;   // slot 4
-};
-
-// (an unidentified framework service: slot 32 looks up an effect by ID)
-class cIGZDrawService_009B1541 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0; virtual void Unused17() = 0;
-	virtual void Unused18() = 0; virtual void Unused19() = 0; virtual void Unused20() = 0;
-	virtual void Unused21() = 0; virtual void Unused22() = 0; virtual void Unused23() = 0;
-	virtual void Unused24() = 0; virtual void Unused25() = 0; virtual void Unused26() = 0;
-	virtual void Unused27() = 0; virtual void Unused28() = 0; virtual void Unused29() = 0;
-	virtual void Unused30() = 0;
-	virtual void GetColor(uint32_t id, uint8_t &red, uint8_t &green, uint8_t &blue) = 0;   // slot 31
-	virtual void *GetEffect(uint32_t id) = 0;   // slot 32
-};
-
-cIGZDrawService_009B1541 *RZGetDrawService();   // 0x00913C72
 
 class __declspec(novtable) cIGZWin_009B1541 : public cIGZUnknown
 {
@@ -545,42 +506,6 @@ protected:
 
 class cIGZBtnImage_009B1541;
 
-// (the draw service at 0x00913C72: slot 5 looks up a font, slot 7 a buffer, slot 29 a sound)
-class cIGZBtnService_009B1541 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZFont *GetFont(uint32_t id) = 0;   // slot 5
-	virtual void Unused06() = 0;
-	virtual cIGZBtnImage_009B1541 *GetImage(uint32_t id) = 0;   // slot 7
-	virtual void Unused08() = 0; virtual void Unused09() = 0; virtual void Unused10() = 0;
-	virtual void Unused11() = 0; virtual void Unused12() = 0; virtual void Unused13() = 0;
-	virtual void Unused14() = 0; virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual void Unused17() = 0; virtual void Unused18() = 0; virtual void Unused19() = 0;
-	virtual void Unused20() = 0; virtual void Unused21() = 0; virtual void Unused22() = 0;
-	virtual void Unused23() = 0; virtual void Unused24() = 0; virtual void Unused25() = 0;
-	virtual void Unused26() = 0; virtual void Unused27() = 0; virtual void Unused28() = 0;
-	virtual uint32_t GetSound(int32_t type) = 0;   // slot 29
-};
-
-// (the sound service at 0x00913C9E)
-class cIGZBtnSound_009B1541 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0;
-	virtual void Play(cIGZUnknown *sound) = 0;   // slot 8
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual bool Create(int32_t a, uint32_t iid, cIGZUnknown **outPtr, uint32_t id, uint32_t b, uint32_t c, uint32_t d) = 0;   // slot 13
-};
-cIGZBtnSound_009B1541 *RZGetBtnSound();   // 0x00913C9E
-
-void RZDrawNineSlice(cIGZWinDraw_009B1541 *draw, cIGZBuffer *image, const cRZRect *corner, const cRZRect *dest, int32_t flag);   // 0x008D8800
-void RZDrawBevelRect(cIGZWinDraw_009B1541 *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
-void RZDrawRectangleOutline(cIGZWinDraw_009B1541 *draw, const cRZRect *rect, uint32_t color, int32_t width);        // 0x008D9360
-cIGZBtnService_009B1541 *RZGetBtnService();   // 0x00913C72
-
 // (an image buffer: slot 12 gives its area)
 class cIGZBtnImage_009B1541 : public cIGZUnknown
 {
@@ -599,26 +524,6 @@ class cRZAutoRefCountA_009B1541 : public cRZAutoRefCount<T_009B1541>
 public:
 	cRZAutoRefCountA_009B1541 &Assign(T_009B1541 *obj);   // 0x005447B0 (shared by all instances)
 };
-
-// (the window manager at 0x00913C46: slot 14 sends a message to a window)
-class cIGZBtnWinMgr_009B1541 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0;
-	virtual bool PostMsgData(cIGZWin_009B1541 *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3) = 0;   // slot 14
-};
-cIGZBtnWinMgr_009B1541 *RZGetBtnWinMgr();   // 0x00913C46
-
-// (the tip service at 0x00913B97: slot 3 takes a message)
-class cIGZTipService_009B1541 : public cIGZUnknown
-{
-public:
-	virtual bool SendTipMessage(cGZMessage *msg) = 0;   // slot 3
-};
-cIGZTipService_009B1541 *RZGetTipService();   // 0x00913B97
 
 // (the tip request a message points to)
 struct cTipRequest_009B1541
@@ -864,4 +769,3 @@ void cGZWinBtn_009B1541::btn_paint_label()
 }
 
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

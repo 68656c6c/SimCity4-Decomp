@@ -1,7 +1,6 @@
-//@@block 0045ED00
 struct G281R_0045ED00_0045ED00 { __int64 *row; int a, b; };
 struct G281_0045ED00_0045ED00 {
-    char pad_0xad[0x1c];
+    char unknown_0x00[0x1c];
     int shift;
     char pad_0x20[0x38 - 0x20];
     G281R_0045ED00_0045ED00 *rows;

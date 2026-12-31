@@ -4,24 +4,32 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct Hist_006EC570 { int f[10]; };
-struct Bud_006EC570 { V16 V4 V4 V1 virtual float Get(unsigned, int); };
+struct Bud_006EC570 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60();
+    virtual float Get(unsigned, int); };
 extern Bud_006EC570 *DAT_00b43d90_006EC570;
 extern float DAT_00b4a5b0_006EC570;
 class Pow_006EC570 {
 public:
     V16 V16 V16 virtual int GetX_006EC570();
-    char pad_0xad4[0x34];
+    char unknown_0x04[0x34];
     int month;
     int cap;
     int used;
-    char pad_0xad44[0x20];
+    char unknown_0x44[0x20];
     float ratio;
-    char pad_0xad68[0x28];
+    char unknown_0x68[0x28];
     Hist_006EC570 h[12];
     int tot[10];
-    char pad_0xad298[0x14];
+    char unknown_0x298[0x14];
     float f2ac;
-    char pad_0xad2b0[0x88];
+    char unknown_0x2b0[0x88];
     bool a338;
     bool a339;
     int *T() { return tot; }
@@ -49,4 +57,3 @@ void Pow_006EC570::Advance()
     Update_006EC570(GetX_006EC570());
 }
 #pragma code_seg()
-// submitted: draft7-a; model claude-opus-5-5

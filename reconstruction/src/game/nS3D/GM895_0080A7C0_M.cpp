@@ -1,15 +1,24 @@
-//@@block 0080A7C0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct PC { int a, b; };
-struct Buf { V4 V1 V1 virtual bool Lock(int); virtual void Unlock(int); V1 virtual int W(); virtual int H(); V4 virtual PC* GetPC(void*); V1 virtual int Bpp(); V16 virtual int Data(); virtual int Pitch(); };
+struct Buf {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual bool Lock(int); virtual void Unlock(int); virtual void vfn_0x20(); virtual int W(); virtual int H();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual PC* GetPC(void*);
+    virtual void vfn_0x40();
+    virtual int Bpp();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
+    virtual int Data(); virtual int Pitch(); };
 struct Src { int data; int pc[2]; };
 struct TD { int a, b, w, h, stride; int f1, f2; Src* src; };
-struct Fac { V4 virtual bool Create(TD*, void*); };
-struct Com { V4 V1 virtual bool GetSvc(unsigned, unsigned, Fac**); };
+struct Fac { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual bool Create(TD*, void*); };
+struct Com {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool GetSvc(unsigned, unsigned, Fac**); };
 struct SSP { Fac* p; void Dtor(); };
 extern "C" Com* FUN_008793ec();
 extern "C" char FUN_0080a720(int, int, int*, int*);

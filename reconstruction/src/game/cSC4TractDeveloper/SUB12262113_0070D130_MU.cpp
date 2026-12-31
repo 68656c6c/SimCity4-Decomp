@@ -412,4 +412,3 @@ uint32_t cSC4TractDeveloper_0070D130::Grow(const cGrowthProfile_0070D130 &profil
 	return mCapacityBuilt;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -48,4 +48,3 @@ int __stdcall SKT_listen_00823F66_00823F00(unsigned int s, int backlog)
     return listen_00823F00(s, backlog);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

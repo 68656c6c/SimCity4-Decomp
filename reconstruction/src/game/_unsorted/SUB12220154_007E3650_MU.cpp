@@ -6,10 +6,6 @@
 #include "cRZUnknown.h"
 #include "SC4RenderPropertyDescriptions.h"
 
-#define SLOT(n) virtual void vfn_0x##n();
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-#define RENDER_PROPERTY_SLOTS SLOT(0c) SLOT4(1) SLOT4(2) SLOT4(3) SLOT(40) SLOT(44)
-
 // vtable 0x00ABB660, 18 slots that are all 0x005D4A10. Declared without "= 0": the pure-call
 // handler of the build is a different function.
 class cISC4RenderProperties_007E3650
@@ -18,7 +14,10 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	RENDER_PROPERTY_SLOTS
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 };
 
 class cRenderPropertyDescriptions_007E3650   // one byte per property description
@@ -38,7 +37,10 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	RENDER_PROPERTY_SLOTS
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 
 	std::vector<tBoolProperty> boolProperties;           // +0x0c
 	std::vector<tNumberProperty> intProperties;          // +0x18
@@ -83,4 +85,3 @@ cSC4RenderProperties_007E3650::cSC4RenderProperties_007E3650()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

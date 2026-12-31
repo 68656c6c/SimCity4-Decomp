@@ -1,4 +1,3 @@
-//@@block 0080E6E0
 #include <map>
 struct __declspec(novtable) gm1250_D_I0 { virtual void x0(); };
 struct gm1250_D_I1 { virtual void x1(); };

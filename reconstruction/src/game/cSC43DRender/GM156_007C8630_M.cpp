@@ -1,8 +1,8 @@
 #include "cRZTimer.h"
 struct G156N_007C8630 { G156N_007C8630 *next; G156N_007C8630 *prev; float f8; char pad_0xc[0x1c - 0xc]; float f1c; float f20; void *f24; char pad_0x28[0x30 - 0x28]; void *f30; char pad_0x34[0x44 - 0x34]; int key; };
-void __cdecl G156Del_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct cSC43DRender_007C8630 {
-    char pad_0xad[0x234];
+    char unknown_0x00[0x234];
     G156N_007C8630 *head;
     char pad_0x238[0x240 - 0x238];
     cRZTimer l;
@@ -19,9 +19,9 @@ void cSC43DRender_007C8630::StopScreenShake(int k)
                 G156N_007C8630 *nx = n->next, *pv = n->prev;
                 pv->next = nx;
                 nx->prev = pv;
-                if (n->f30) G156Del_0090CF63(n->f30);
-                if (n->f24) G156Del_0090CF63(n->f24);
-                G156Del_0090CF63(n);
+                if (n->f30) RZSTLFree(n->f30);
+                if (n->f24) RZSTLFree(n->f24);
+                RZSTLFree(n);
                 return;
             }
             float f;

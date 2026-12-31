@@ -1,4 +1,3 @@
-//@@block 0046D3A0
 struct G213I_0046D3A0_0046D3A0 { int n; int _pad_prm[1]; };
 struct G213S_0046D3A0_0046D3A0 {
 	int *head;
@@ -7,7 +6,7 @@ struct G213S_0046D3A0_0046D3A0 {
 	void Del(const int *key);
 };
 struct G213_0046D3A0_0046D3A0 {
-	char pad_0xad[0x54];
+	char unknown_0x00[0x54];
 	G213S_0046D3A0_0046D3A0 s;
 	void Tail_0046D3A0(int);
 	void F(int key, bool flag);

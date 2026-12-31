@@ -82,4 +82,3 @@ bool cSndTrackManager_0093880A::FindOrLoadTrack(const cIGZString &name)
 	return loaded;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

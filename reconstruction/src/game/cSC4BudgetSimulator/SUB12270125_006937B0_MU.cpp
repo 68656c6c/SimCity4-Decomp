@@ -74,4 +74,3 @@ bool cSC4BudgetSimulator_006937B0::GetBudgetItemInfo(cISCPropertyHolder_006937B0
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

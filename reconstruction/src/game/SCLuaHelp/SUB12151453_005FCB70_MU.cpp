@@ -14,7 +14,6 @@ struct cIGZLua5Thread_005FCB70 {
     S4 S1 virtual void PushNil();
     S16 S16 virtual int Next(int idx);
 };
-//@@block 005FCB70
 #pragma code_seg(".text$005FCB70")
 bool GetStringList_005FCB70(cIGZLua5Thread_005FCB70 *L, std::list<cRZString> &out, int idx)
 {
@@ -30,4 +29,3 @@ bool GetStringList_005FCB70(cIGZLua5Thread_005FCB70 *L, std::list<cRZString> &ou
     return !out.empty();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -69,4 +69,3 @@ cGZBufferSimGLCache_009916E0::cGZBufferSimGLCache_009916E0()
 	mField60 = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

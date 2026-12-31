@@ -1,4 +1,3 @@
-//@@block 004A0290
 struct Node4A0_004A0290 { Node4A0_004A0290* next; unsigned key; };
 template <class T> inline void Swp_004A0290(T &a, T &b) { T t = a; a = b; b = t; }
 struct Vec4A0_004A0290 {

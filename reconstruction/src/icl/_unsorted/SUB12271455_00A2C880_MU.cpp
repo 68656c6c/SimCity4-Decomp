@@ -71,4 +71,3 @@ int lib_A2C880_00A2C880_00A2C880(unsigned char *src, unsigned char *dst, int wid
 	return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

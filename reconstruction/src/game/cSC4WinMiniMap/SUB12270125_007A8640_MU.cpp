@@ -12,22 +12,42 @@
 #define V64 V16 V16 V16 V16
 
 struct cS3DCamera_007A8640 { char pad_0x0[0x10c]; int m10c; };
-struct cISC43DRender_007A8640 { V16 virtual cS3DCamera_007A8640 *GetCameraControl(); };                        // +0x40
+struct cISC43DRender_007A8640 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual cS3DCamera_007A8640 *GetCameraControl(); };                        // +0x40
 struct cSC4MiniMapFilter_007A8640 {
     int fa, fb;
-    V1 virtual void AddRef();
+    virtual void vfn_0x00(); virtual void AddRef();
     virtual void Release();
     cSC4MiniMapFilter_007A8640();                                                               // 007A7900
     void *operator new(unsigned size);                                                 // 005E55E0
 };
 struct cISC4OccupantManager_007A8640 {
-    V16 V16 virtual bool GetFirstOccupantByStandardCityCell(cISC4Occupant **out, long x, long z, cSC4MiniMapFilter_007A8640 *filter);  // +0x80
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual bool GetFirstOccupantByStandardCityCell(cISC4Occupant **out, long x, long z, cSC4MiniMapFilter_007A8640 *filter);  // +0x80
 };
 struct cIGZTexture_007A8640 {
-    V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual bool Lock(int mode);                                                       // +0x18
     virtual void Unlock(int mode);                                                     // +0x1c
-    V16 V4 V4 V1 V1
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual void vfn_0x80(); virtual void vfn_0x84();
     virtual void *GetPixels();                                                         // +0x88
     virtual unsigned long GetStride();                                                 // +0x8c
 };
@@ -45,7 +65,9 @@ struct cSC4WinMiniMapBase_007A8640 {
     char pad_0x4[0xd4];
 };
 struct cISC4WinMiniMap_007A8640 {
-    V4 V4 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
     virtual void Update();                                                             // +0x24
 };
 
@@ -155,4 +177,3 @@ void cSC4WinMiniMap_007A8640::Update()
 }
 #pragma code_seg()
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

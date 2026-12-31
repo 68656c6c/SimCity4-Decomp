@@ -11,4 +11,3 @@ String_009EC200 NumPunct_009EC200::do_truename() const
 {
     return DAT_00bacfc8_009EC200;
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

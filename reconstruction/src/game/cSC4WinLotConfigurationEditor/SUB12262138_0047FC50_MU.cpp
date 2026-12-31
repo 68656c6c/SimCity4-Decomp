@@ -163,4 +163,3 @@ void cSC4WinLotConfigurationEditor_0047FC50::GetAllLotBaseTextureTypes(std::vect
 	textureTypes = mTextureTypes;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

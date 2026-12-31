@@ -1,4 +1,3 @@
-//@@block 00535BF0
 // default fill value of an unset vector component
 extern float DAT_00b22898_00535BF0;
 
@@ -53,4 +52,3 @@ DYOBJ_INST_00535BF0::DYOBJ_INST_00535BF0()
 {
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

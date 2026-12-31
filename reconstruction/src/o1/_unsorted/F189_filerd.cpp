@@ -32,7 +32,7 @@ struct tFileI
 // only when the body sits in an endless loop: for (;;) { ...; return x; }
 struct tRec48
 {
-	char pad_0xad[0x44];
+	char unknown_0x00[0x44];
 	bool open44;
 	tFileI &F() { return *(tFileI *)((char *)this + 0x48); }
 	char pad_0x45[0x148 - 0x45];
@@ -43,7 +43,7 @@ struct tRec48
 
 struct tRec44
 {
-	char pad_0xad[0x40];
+	char unknown_0x00[0x40];
 	bool open40;
 	tFileI &F() { return *(tFileI *)((char *)this + 0x44); }
 	char pad_0x41[0x144 - 0x41];

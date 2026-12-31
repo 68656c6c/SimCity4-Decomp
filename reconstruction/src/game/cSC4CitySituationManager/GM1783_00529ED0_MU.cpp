@@ -4,7 +4,7 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct O29_00529ED0 { V1 virtual void AddRef(); virtual void Release(); V1 virtual void f10(int); };
+struct O29_00529ED0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void f10(int); };
 struct R29_00529ED0 {
     O29_00529ED0 *p;
     ~R29_00529ED0() { if (p) p->Release(); }

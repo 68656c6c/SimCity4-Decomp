@@ -1,7 +1,7 @@
-struct G36A2 { char pad_0xad[0x24]; bool f24; bool F(); };
-struct G36A3 { char pad_0xad[0x38]; int f38; bool F(int *out); };
-struct G36A4 { char pad_0xad[0x50]; int f50; bool F(int *out); };
-struct G36A5 { char pad_0xad[0x10c]; int f10c; void G(int n); void F(); };
+struct G36A2 { char unknown_0x00[0x24]; bool f24; bool F(); };
+struct G36A3 { char unknown_0x00[0x38]; int f38; bool F(int *out); };
+struct G36A4 { char unknown_0x00[0x50]; int f50; bool F(int *out); };
+struct G36A5 { char unknown_0x00[0x10c]; int f10c; void G(int n); void F(); };
 struct G36B { virtual void v0(); virtual void v1(); virtual void Rel(); };
 struct G36VA : virtual G36B { virtual void a(); };
 struct G36H { G36VA *p; void F(); };

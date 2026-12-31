@@ -1,4 +1,4 @@
-//@@block 00615BB0
+// 00615BB0
 struct A614_00615C40_00615C40 { unsigned *cap; unsigned *m614970(unsigned n); void m614380(unsigned *p, unsigned n); };
 struct V615C40_00615C40_00615C40 { unsigned *first; unsigned *last; A614_00615C40_00615C40 a; unsigned *m615300_00615C40_00615C40(unsigned n, unsigned *f, unsigned *l); void Reserve(unsigned n); };
 #pragma code_seg(".text$00615C40")

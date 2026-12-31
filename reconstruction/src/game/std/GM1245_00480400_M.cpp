@@ -1,4 +1,3 @@
-//@@block 00480400
 #include <hash_map>
 #include <string>
 struct cRZString_00480400 : public std::string {

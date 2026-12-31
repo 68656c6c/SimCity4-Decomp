@@ -1,8 +1,8 @@
 struct G202C_0065FF60 { int a, b; float f; };
 struct G202N_0065FF60 { G202N_0065FF60 *next, *prev; G202C_0065FF60 v; };
-void *__cdecl G202A_0090CF54(unsigned);
+void *RZSTLAlloc(unsigned size);
 struct G202S_0065FF60 {
-    char pad_0xad[0x40];
+    char unknown_0x00[0x40];
     G202N_0065FF60 *head;
     bool Mark_0065ECA0(int v, int k);
     void Ins(int a, int b, float f);
@@ -20,7 +20,7 @@ void G202S_0065FF60::Ins(int a, int b, float f)
         }
         G202C_0065FF60 t;
         t.a = a; t.b = b; t.f = f;
-        G202N_0065FF60 *nn = (G202N_0065FF60 *)G202A_0090CF54(0x14);
+        G202N_0065FF60 *nn = (G202N_0065FF60 *)RZSTLAlloc(0x14);
         if (&nn->v) nn->v = t;
         G202N_0065FF60 *pp = h->prev;
         nn->next = h;

@@ -1,4 +1,3 @@
-//@@block 006B5DA0
 struct E_6B5DA0 { int a, b, c; };
 typedef char (*P_6B5DA0)(E_6B5DA0 *, E_6B5DA0 *);
 E_6B5DA0 *FUN_006b5480(E_6B5DA0 *, E_6B5DA0 *, E_6B5DA0, P_6B5DA0);

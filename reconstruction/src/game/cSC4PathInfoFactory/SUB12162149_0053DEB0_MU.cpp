@@ -32,4 +32,3 @@ bool Fac_53DE_0053DEB0::ReadString(In_53DE_0053DEB0 *in, Str_53DE_0053DEB0 *s, i
     return !s->Empty();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

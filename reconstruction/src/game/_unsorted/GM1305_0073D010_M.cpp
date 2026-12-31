@@ -1,4 +1,3 @@
-//@@block 0073D010
 struct T { int q; char r; T &operator=(const T &o) { q=o.q; r=o.r; return *this; } };
 struct S { int p; T t; S &operator=(const S &o) { p=o.p; t=o.t; return *this; } };
 struct G120W { int a, b, c, d, e, f; S s;

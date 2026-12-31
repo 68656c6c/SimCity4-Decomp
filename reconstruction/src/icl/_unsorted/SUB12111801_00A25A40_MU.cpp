@@ -62,4 +62,3 @@ int decomp_A25A40_00A25A40(void *dst, unsigned long *data)
     return ok;
 }
 #pragma code_seg()
-// submitted: n2-a; model opus

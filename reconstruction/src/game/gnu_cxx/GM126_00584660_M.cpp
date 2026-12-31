@@ -1,5 +1,5 @@
 struct G126N_00584660 { G126N_00584660 *next; unsigned key; void *vec; };
-void G126F_0090cf63(void *p);
+void RZSTLFree(void *block);
 struct G126T_00584660 {
   int pad;
   G126N_00584660 **b0;
@@ -15,8 +15,8 @@ void G126T_00584660::Fn_00584660()
         G126N_00584660 *cur = b0[i];
         while (cur) {
             G126N_00584660 *next = cur->next;
-            if (cur->vec) G126F_0090cf63(cur->vec);
-            G126F_0090cf63(cur);
+            if (cur->vec) RZSTLFree(cur->vec);
+            RZSTLFree(cur);
             cur = next;
         }
         b0[i] = 0;

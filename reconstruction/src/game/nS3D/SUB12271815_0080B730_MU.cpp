@@ -25,4 +25,3 @@ cS3DVector3 RandomUnitVector_0080B730(cRZRandom &random)
 	return v;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

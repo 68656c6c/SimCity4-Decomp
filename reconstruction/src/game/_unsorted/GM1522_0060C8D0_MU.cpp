@@ -1,4 +1,3 @@
-//@@block 0060C8D0
 struct S60C8D0_0060C8D0 {
   char state;
   int x, y, step, xreset, pad14, xmax, ymax;

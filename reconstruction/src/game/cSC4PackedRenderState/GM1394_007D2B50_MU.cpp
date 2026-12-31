@@ -1,4 +1,3 @@
-//@@block 007D2B50
 struct RSBits_007D2B50 {
   union { unsigned raw; struct {
     unsigned b0 : 1;

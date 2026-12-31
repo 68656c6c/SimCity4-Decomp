@@ -29,10 +29,6 @@ struct sStr78   // a string temporary whose destructor is the plain one
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> { };
-
 // a radio station (cRZDiskRadioStation): slots 0-2 cIGZUnknown, then
 class cIGZRadio;
 
@@ -170,9 +166,11 @@ public:
 };
 
 // the language manager (+0x64): slot 15
-class cLangMgr : public Fill<15>
-{
-public:
+class cLangMgr { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0;
 	virtual bool GetLanguageDirectoryName(cRZString *out, u32 lang) = 0;
 };
 
@@ -183,9 +181,9 @@ bool RZDirectoryExists(const cRZString &path);   // 0x0091B312 (cdecl)
 class cIGZService0054B7D5;
 
 // the radio as the station sees it (slots 6, 7, 15, 26, 34 used)
-class cRadA : public Fill<6>
-{
-public:
+class cRadA { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0;
 	virtual void *GetRadioSound() = 0;
 	virtual bool PlaySong(const cIGZString &song) = 0;
 };
@@ -304,9 +302,9 @@ struct cDirIt
 };
 struct sStrQ : public cRZString { sStrQ(); using cRZString::operator=; };   // 0x00578390
 struct sStrAB : public cRZString { sStrAB(); sStrAB &operator=(const sStr78 &src); };   // 0x00578390, 0x00424380
-class cLangMgrQ : public Fill<7>
-{
-public:
+class cLangMgrQ { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
 	virtual int GetLanguage() = 0;
 };
 struct cSNode { cSNode *next; cSNode *prev; cRZString val; };

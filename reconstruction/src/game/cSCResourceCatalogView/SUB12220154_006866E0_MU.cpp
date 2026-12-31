@@ -1,4 +1,3 @@
-//@@block 006866E0
 #include <string.h>
 #include <string>
 #include <vector>
@@ -164,4 +163,3 @@ void RegisterTypesFromIni_006866E0(const cRZString &key, const cRZString &value,
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

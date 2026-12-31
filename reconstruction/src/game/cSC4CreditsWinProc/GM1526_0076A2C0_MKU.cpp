@@ -1,13 +1,8 @@
-//@@block 0076A2C0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct E2c0_0076A2C0 { int id; int a; int b; };
 extern E2c0_0076A2C0 DAT_00ab4aec_0076A2C0[1];
-struct W2c0_0076A2C0 { V1 V1 virtual void Release(); V4 virtual void f7(void*); };
+struct W2c0_0076A2C0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void f7(void*); };
 struct K2c0_0076A2C0 { int a, b, c; };
 char __cdecl FUN_005f9480_0076A2C0(K2c0_0076A2C0*, int, int, unsigned, W2c0_0076A2C0**);
 struct C2c0_0076A2C0 { int a, b; W2c0_0076A2C0* m8; bool ShowDialog(int id); void InitDialog_0076A2C0(); };

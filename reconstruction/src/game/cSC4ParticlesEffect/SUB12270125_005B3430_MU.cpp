@@ -111,4 +111,3 @@ void cSC4ParticlesEffect_005B3430::SetTransforms(const cS3DTransform_005B3430 &l
 	worldBounds.Move(worldPosition - oldPosition);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

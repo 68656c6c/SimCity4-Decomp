@@ -1,4 +1,3 @@
-//@@block 007E9900
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -8,18 +7,28 @@ extern char g3_vt_007E9900[];
 void F663_del3_007E9900(void* p);
 struct G3Str_007E9900 { void* vt; char* buf; char p[0xc]; G3Str_007E9900(const char* s);
   __forceinline ~G3Str_007E9900() { vt = g3_vt_007E9900; if (buf) F663_del3_007E9900(buf); } };
-struct G3Zs_007E9900 { V1 V1 V1 virtual void Set(unsigned id, const G3Str_007E9900& s); V1 virtual void Reg(void* o, int k); };
-struct G3Srv_007E9900 { V4 V1 V1 V1 virtual void Bind(void* a, int n); };
+struct G3Zs_007E9900 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Set(unsigned id, const G3Str_007E9900& s); virtual void vfn_0x10(); virtual void Reg(void* o, int k); };
+struct G3Srv_007E9900 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Bind(void* a, int n); };
 struct G3SP_007E9900 { G3Srv_007E9900* m; void Dtor(); };
-struct G3Fac_007E9900 { V4 V1 virtual void Get(unsigned a, unsigned b, G3SP_007E9900* out); };
+struct G3Fac_007E9900 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(unsigned a, unsigned b, G3SP_007E9900* out); };
 struct G3B1_007E9900 { char v; };
 struct G3R_007E9900 { char p[0x204]; int m204; };
 struct G3App_007E9900 { V16 V4 V1 virtual char Flag(); V16 V1 virtual G3R_007E9900* R(); };
-struct G3If_007E9900 { V1 V1 virtual void Release(); virtual void Set(int v); };
+struct G3If_007E9900 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void Set(int v); };
 struct G3Key_007E9900 { unsigned a, b, c; };
-struct G3Mgr_007E9900 { V1 V1 V1 virtual char Get(G3Key_007E9900* k, unsigned id, G3If_007E9900** o, int a, int b); };
-struct G3Com_007E9900 { V1 V1 V1 virtual char Get(unsigned a, unsigned b, int* o); };
-struct G3Cur_007E9900 { V4 V4 V1 virtual int Get(unsigned a, int b); };
+struct G3Mgr_007E9900 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Get(G3Key_007E9900* k, unsigned id, G3If_007E9900** o, int a, int b); };
+struct G3Com_007E9900 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Get(unsigned a, unsigned b, int* o); };
+struct G3Cur_007E9900 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual int Get(unsigned a, int b); };
 struct G3Par_007E9900 { V16 V16 V4 V4 V1 virtual int H(); virtual int W(); };
 struct G3Help_007E9900 { void Init(); };
 struct G3Tmr_007E9900 { void Start(); };

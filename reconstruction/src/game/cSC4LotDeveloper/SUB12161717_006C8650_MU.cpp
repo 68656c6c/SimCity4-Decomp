@@ -67,4 +67,3 @@ cSC4LotDeveloper_006C8650::cSC4LotDeveloper_006C8650()
     range.e = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora

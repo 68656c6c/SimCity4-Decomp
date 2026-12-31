@@ -1,4 +1,3 @@
-//@@block 00561A30
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -13,8 +12,11 @@ struct Occ_561A30_00561A30;
 struct Node_561A30_00561A30 { Node_561A30_00561A30* next; Node_561A30_00561A30* prev; Occ_561A30_00561A30* item; };
 struct OList_561A30_00561A30 { Node_561A30_00561A30* head; OList_561A30_00561A30(); ~OList_561A30_00561A30(); };
 struct Pt_561A30_00561A30 { int x, y; };
-struct Lot_561A30_00561A30 { V1 virtual void AddRef(); virtual void Release(); V4 V1 virtual void GetXZ(int*, int*); };
-struct Occ_561A30_00561A30 { virtual bool QI(unsigned, void**); V1 virtual void Release(); };
+struct Lot_561A30_00561A30 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void GetXZ(int*, int*); };
+struct Occ_561A30_00561A30 { virtual bool QI(unsigned, void**); virtual void vfn_0x04(); virtual void Release(); };
 template <class T> struct ARef_561A30_00561A30 {
     ARef_561A30_00561A30() : p(0) {}
     ~ARef_561A30_00561A30() { if (p) p->Release(); }
@@ -27,8 +29,12 @@ struct OccMgr_561A30_00561A30 {
     virtual bool Query(OList_561A30_00561A30*, Pt_561A30_00561A30*, Pt_561A30_00561A30*, unsigned, int);
 };
 struct Terr_561A30_00561A30 { V8 V4 V1 virtual float Alt(int, int); V16 V4 virtual bool Blocked(int, int); };
-struct Ent_561A30_00561A30 { V8 V2 virtual void Bounds(cS3DVector3*, cS3DVector3*); };
-struct Ent2_561A30_00561A30 { V2 V1 virtual Ent_561A30_00561A30* F3(); };
+struct Ent_561A30_00561A30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void Bounds(cS3DVector3*, cS3DVector3*); };
+struct Ent2_561A30_00561A30 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Ent_561A30_00561A30* F3(); };
 struct Net3_00561A30 {
     V4 V2 virtual Net3_00561A30* Get(int, int, int);
     V16 V8 virtual int Kind();
@@ -40,7 +46,12 @@ struct Bld_561A30_00561A30 {
     V16 V16 V8 V4 V2 virtual float Top(int, int);
     V16 virtual bool F73();
 };
-struct Map_561A30_00561A30 { V8 V4 V2 virtual Bld_561A30_00561A30** At(int, int); };
+struct Map_561A30_00561A30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual Bld_561A30_00561A30** At(int, int); };
 extern Terr_561A30_00561A30* g_terrain_561A30_00561A30;
 extern OccMgr_561A30_00561A30* g_occMgr_561A30_00561A30;
 extern Map_561A30_00561A30* g_map_561A30_00561A30;
@@ -105,4 +116,3 @@ bool FUN_00561a30_00561A30(int x, int y, Net3_00561A30* net, unsigned width, uns
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

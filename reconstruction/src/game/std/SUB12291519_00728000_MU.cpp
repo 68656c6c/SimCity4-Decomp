@@ -9,4 +9,3 @@ struct VectorPair_00728000
 };
 template class std::vector<VectorPair_00728000>;
 // @place 00728000 ?_M_fill_insert@?$vector@UVectorPair_00728000@@V?$allocator@UVectorPair_00728000@@@_STL@@@_STL@@QAEXPAUVectorPair_00728000@@IABU3@@Z
-// submitted: alfrothull; model claude-opus-5-6

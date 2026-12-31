@@ -279,4 +279,3 @@ void cSC4PickSimWinProc_00775CC0::Init()
 		windowManager->GZSetFocus(previousModal_00775CC0);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

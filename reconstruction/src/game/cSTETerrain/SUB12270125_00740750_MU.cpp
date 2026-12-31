@@ -38,4 +38,3 @@ bool cSTETerrain_00740750::AreSeaVertices(const SC4RectInt_00740750 &area)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

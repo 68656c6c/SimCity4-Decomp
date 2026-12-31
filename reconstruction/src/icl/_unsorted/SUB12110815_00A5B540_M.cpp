@@ -19,4 +19,3 @@ void lib1_A5B540(unsigned int *src, unsigned char *dst, unsigned int w, unsigned
 	}
 }
 #pragma code_seg()
-// submitted: m2-a; model opus

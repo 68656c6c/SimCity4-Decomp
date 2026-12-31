@@ -11,4 +11,3 @@ namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_ty
 namespace _STL { template <> void __adjust_heap<cRZString *, int, cRZString, less<cRZString> >(cRZString *, int, int, cRZString, less<cRZString>); }
 template void std::make_heap<cRZString *, std::less<cRZString> >(cRZString *, cRZString *, std::less<cRZString>);
 // @place 00663710 ??$__make_heap@PAVcRZString@@U?$less@VcRZString@@@_STL@@V1@H@_STL@@YAXPAVcRZString@@0U?$less@VcRZString@@@0@0PAH@Z
-// submitted: ploppable-llama; model claude-opus-5-5

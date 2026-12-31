@@ -1,4 +1,3 @@
-//@@block 00697EF0
 #include <vector>
 typedef std::vector<unsigned long> UV697_00697EF0;
 struct N697_00697EF0 { N697_00697EF0* next; unsigned long key; UV697_00697EF0 v; };

@@ -1,9 +1,7 @@
-//@@block 007F6D10
 #include "cS3DVector3.h"
 
 typedef unsigned int uint;
-typedef unsigned int undefined4;
-void  FUN_007f6d10_007F6D10(undefined4 *arg1, uint arg2);
+void  FUN_007f6d10_007F6D10(unsigned int *arg1, uint arg2);
 
 #pragma code_seg(".text$007F6D10")
 void FUN_007f6d10_007F6D10(cS3DVector3 *v, int edge)

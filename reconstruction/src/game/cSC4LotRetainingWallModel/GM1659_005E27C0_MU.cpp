@@ -1,10 +1,9 @@
-//@@block 005E27C0
 #include <vector>
 struct Tex5E_005E27C0;
 struct V5E_005E27C0 { float x, y, z; unsigned int c; float u, v; };
 extern char DAT_00b230b4_005E27C0[];
 struct DC5E_005E27C0 {
-    char pad_0xad[0x14];
+    char unknown_0x00[0x14];
     int zoom;
     int rot;
     char pad_0x1c[0x44 - 0x1c];

@@ -1,22 +1,24 @@
-//@@block 005A0480
-#define D4_005A0480(p) virtual void p##a(); virtual void p##b(); virtual void p##c(); virtual void p##d();
-struct Q12_005A0480 { D4_005A0480(a) D4_005A0480(b) D4_005A0480(c) virtual char v12(char*, int); };
-struct Rec_005A0480 { char* p; int a; int b; int tag; char pad[0x54]; short w; char pad_0xad2[6]; };
+struct Q12_005A0480 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual char v12(char*, int); };
+struct Rec_005A0480 { char* p; int a; int b; int tag; char pad[0x54]; short w; char unknown_0x66[6]; };
 struct TC_005997b0_1_005A0480 { void FUN_005997b0(); };
 struct TC_0044d3a0_1_005A0480 { void FUN_0044d3a0(char*, char*); };
 struct TC_005888a0_1_005A0480 { void FUN_005888a0(Rec_005A0480*); };
 struct TC_005989d0_1_005A0480 { void FUN_005989d0(int*, Rec_005A0480*); };
 struct TC_0059edc0_1_005A0480 { int pad; Rec_005A0480* fin; Rec_005A0480* cap; void FUN_0059edc0(Rec_005A0480*, Rec_005A0480*, char*, int, int); };
 struct Obj0_005A0480 {
-    char pad_0xad0[0x90]; Q12_005A0480* q; char pad_0x94[0x434 - 0x94]; char* b; char* e; char pad_0x43c[0x44c - 0x43c];
+    char unknown_0x00[0x90]; Q12_005A0480* q; char pad_0x94[0x434 - 0x94]; char* b; char* e; char pad_0x43c[0x44c - 0x43c];
     TC_0059edc0_1_005A0480 vec; char pad_0x458[0x4a0 - 0x458]; short w;
 };
 extern int* DAT_00b22d2c_005A0480;
 extern char DAT_00b024f4_005A0480;
 void __cdecl FUN_0067a250_005A0480(void*, const char*, ...);
 void __cdecl FUN_0067a660_005A0480(int**, int*, int);
-void __cdecl FUN_0090cf63_005A0480(void*);
-inline void FreeRec_005A0480(Rec_005A0480* r) { if (r->p) FUN_0090cf63_005A0480(r->p); }
+void RZSTLFree(void *block);
+inline void FreeRec_005A0480(Rec_005A0480* r) { if (r->p) RZSTLFree(r->p); }
 void __stdcall __CxxThrowException_8(void*, void*);
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 extern "C" unsigned int __cdecl strlen(const char*);

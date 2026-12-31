@@ -22,6 +22,7 @@
 #include "cIGZMessageTarget.h"
 #include "cIGZMessageTarget2.h"
 #include "cIGZMouseMessage.h"
+#include "cIGZWinProcFilterW32.h"
 
 // Basic GZCOM types. Interface layouts follow the public gzcom-dll headers.
 
@@ -115,11 +116,6 @@ protected:
 
 // ---- services the canvas talks to (slot numbers only) ----
 struct F118Rect_0098C6F0 { int l, t, r, b; };
-class cIGZWinProcFilterW32 : public cIGZUnknown
-{
-public:
-	virtual LRESULT FilterMessage(HWND h, UINT msg, WPARAM wp, LPARAM lp, bool *handled) = 0;
-};
 class cIGZVariant;
 
 struct F118Gfx_0098C6F0 : cIGZUnknown   // returned by 0x00913C1A
@@ -131,48 +127,12 @@ struct F118Gfx_0098C6F0 : cIGZUnknown   // returned by 0x00913C1A
 	virtual F118Rect_0098C6F0 *GetRect_0098C6F0(F118Rect_0098C6F0 *out) = 0;   // slot 16
 };
 struct F118SvcA_0098C6F0 : cIGZUnknown {};
-struct F118Mode_0098C6F0 { uint32_t d0, width, height, d3; uint8_t pad_0098C6F0[0x10]; uint8_t b20; uint8_t pad2[3]; };
-struct F118Desc_0098C6F0 { uint32_t flags; uint32_t d1, d2, d3, d4; };
 template <int N> struct F118Pad_0098C6F0 : F118Pad_0098C6F0<N - 1> { virtual void pad_0098C6F0(F118Idx_0098C6F0<N>) = 0; };
 template <> struct F118Pad_0098C6F0<0> : cIGZUnknown {};
-struct F118Disp_0098C6F0 : F118Pad_0098C6F0<47>   // slots 3..49
-{
-	virtual int Slot50() = 0;
-	virtual void p51_0098C6F0() = 0; virtual void p52_0098C6F0() = 0; virtual void p53_0098C6F0() = 0; virtual void p54_0098C6F0() = 0; virtual void p55_0098C6F0() = 0;
-	virtual void p56_0098C6F0() = 0; virtual void p57_0098C6F0() = 0; virtual void p58_0098C6F0() = 0; virtual void p59_0098C6F0() = 0; virtual void p60_0098C6F0() = 0;
-	virtual void p61_0098C6F0() = 0; virtual void p62_0098C6F0() = 0;
-	virtual int Count_0098C6F0() = 0;   // 63
-	virtual void p64_0098C6F0() = 0;
-	virtual void GetMode_0098C6F0(int i, F118Mode_0098C6F0 *out) = 0;   // 65
-	virtual void SetMode_0098C6F0(int i, WNDPROC proc, int zero, int value) = 0;   // 66
-	virtual void p67_0098C6F0() = 0;
-};
-struct F118WinMgr_0098C6F0 : cIGZUnknown
-{
-	virtual F118Disp_0098C6F0 *GetDisplay_0098C6F0() = 0;   // 3
-	virtual void s4_0098C6F0() = 0; virtual void s5_0098C6F0() = 0; virtual void s6_0098C6F0() = 0; virtual void s7_0098C6F0() = 0; virtual void s8_0098C6F0() = 0;
-	virtual void s9_0098C6F0() = 0; virtual void s10_0098C6F0() = 0; virtual void s11_0098C6F0() = 0; virtual void s12_0098C6F0() = 0; virtual void s13_0098C6F0() = 0;
-	virtual void s14_0098C6F0() = 0;
-	virtual void Slot15(F118Desc_0098C6F0 *d) = 0;
-	virtual void s16_0098C6F0() = 0; virtual void s17_0098C6F0() = 0; virtual void s18_0098C6F0() = 0; virtual void s19_0098C6F0() = 0; virtual void s20_0098C6F0() = 0;
-	virtual void s21_0098C6F0() = 0; virtual void s22_0098C6F0() = 0;
-	virtual int Slot23() = 0;
-};
 struct F118SvcB_0098C6F0 : cIGZUnknown   // message queue (slot 3 posts a message)
 {
 	virtual void Post_0098C6F0(cIGZUnknown *msg) = 0;
 };
-struct F118Framework_0098C6F0 : cIGZUnknown
-{
-	virtual void s3_0098C6F0() = 0; virtual void s4_0098C6F0() = 0;
-	virtual bool GetSystemService_0098C6F0(uint32_t srvid, uint32_t iid, void **out) = 0;   // slot 5
-};
-uint32_t __cdecl ModifiersFromKeyState_0098C6F0(uint32_t flags);   // 0x0098B6E0
-int F118GetCodePage_0098C6F0();                                   // 0x00940DA8
-int F118CharLen_0098C6F0(int ch, int codePage);                   // 0x009108ED
-void F118Convert_0098C6F0(cRZString *src, int codePage, cRZString *dst);   // 0x00911466
-F118Framework_0098C6F0 *F118GetFramework_0098C6F0();   // 0x008793EC
-F118Gfx_0098C6F0 *F118GetGfx_0098C6F0();               // 0x00913C1A
 struct F118TmpA_0098C6F0 { F118SvcA_0098C6F0 *p; ~F118TmpA_0098C6F0(); };   // dtor 0x004D7B60
 struct F118TmpB_0098C6F0 { F118SvcB_0098C6F0 *p; ~F118TmpB_0098C6F0(); };   // dtor 0x004495C0
 
@@ -304,4 +264,3 @@ bool cGZCanvasW32_0098C6F0::AddWinProcFilter(cIGZWinProcFilterW32 *filter, bool 
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

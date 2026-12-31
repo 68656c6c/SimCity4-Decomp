@@ -83,4 +83,3 @@ bool Disp434_00434080::Reset()
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -9,8 +9,6 @@ template <class T> struct SC4Rect_00701370
 	T Width() const { return right - left; }
 	T Height() const { return bottom - top; }
 };
-#define SLOT_00701370(n) virtual void vfn_0x##n();
-#define SLOT4_00701370(n) SLOT_00701370(n##0) SLOT_00701370(n##4) SLOT_00701370(n##8) SLOT_00701370(n##c)
 
 extern cISTETerrain *gTerrain_00701370;              // 0xB43CF4
 typedef std::vector<std::vector<float> > tCellAltitudes_00701370;
@@ -27,11 +25,14 @@ public:
 	int growthStage;
 	cPortLotLayout_00701370 *layout;                             // +0x08
 };
-class cSC4PortDeveloperBase_00701370 { public: SLOT4_00701370(0) void UpdateLotCapacity_00701370(cPortLot_00701370 &portLot); };   // 0x7012A0
+class cSC4PortDeveloperBase_00701370 { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); void UpdateLotCapacity_00701370(cPortLot_00701370 &portLot); };   // 0x7012A0
 class cISC4PortDeveloper_00701370
 {
 public:
-	SLOT4_00701370(0) SLOT4_00701370(1) SLOT4_00701370(2) SLOT_00701370(30) SLOT_00701370(34)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual void OnNewLotCreated(cPortLot_00701370 &portLot);    // +0x38
 };
 class cSC4SeaportDeveloper_00701370 : public cSC4PortDeveloperBase_00701370, public cISC4PortDeveloper_00701370
@@ -108,5 +109,3 @@ void cSC4SeaportDeveloper_00701370::OnNewLotCreated(cPortLot_00701370 &portLot)
 	terrain->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the recorded draft (dec/sub12040127_00701370_nm.cpp) has orientation 1 and 2 swapped: the jump table at 0x7016F8 sends 1 to 0x701591 (values[bottom - z - 1][right - x - 1]) and 2 to 0x7014E7 (values[right - x - 1][bottom - z - 1])

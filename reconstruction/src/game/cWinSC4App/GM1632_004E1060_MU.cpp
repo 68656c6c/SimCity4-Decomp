@@ -1,34 +1,43 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_004E1060 { T v; W_prmw_004E1060() {} W_prmw_004E1060(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004E1060 &operator=(T x) { v = x; return *this; } };
-// ---- end generated types ----
-//@@block 004E1060
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern void* g_vt_a80810_004E1060;
-void* __cdecl FUN_0090cf54_004E1060(int);
-void __cdecl FUN_0090cf63_004E1060(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 char __cdecl FUN_00418a40_004E1060(void*, const char*);
 struct Str_004E1060 {
     void* vt; char* b; char* e; char* c; W_prmw_004E1060<int> rc;
     Str_004E1060* ctor(const char*);
     void MakeLower();
-    __forceinline void init() { b = 0; e = 0; c = 0; char* p = (char*)FUN_0090cf54_004E1060(8); c = p + 8; b = p; e = p; *p = 0; vt = &g_vt_a80810_004E1060; rc = 0; }
-    __forceinline void dtor() { vt = &g_vt_a80810_004E1060; if (b) FUN_0090cf63_004E1060(b); }
+    __forceinline void init() { b = 0; e = 0; c = 0; char* p = (char*)RZSTLAlloc(8); c = p + 8; b = p; e = p; *p = 0; vt = &g_vt_a80810_004E1060; rc = 0; }
+    __forceinline void dtor() { vt = &g_vt_a80810_004E1060; if (b) RZSTLFree(b); }
 };
 struct Win { V16 V16 V4 V4 V1 virtual int w(); virtual int h(); };
 struct Key { int a, b, c; };
-struct Ptr_004E1060 { V1 V1 virtual void rel(); virtual void s3(int); };
-struct Reg_004E1060 { V1 V1 V1 virtual char s3(Key*, int, Ptr_004E1060**, int, int); };
-struct Com_004E1060 { V1 V1 V1 virtual char s3(int, int, void*); };
-struct Ini_004E1060 { V4 V4 virtual char s8(Str_004E1060*, Str_004E1060*, int); };
-struct IniSvc_004E1060 { V16 V4 V1 virtual Ini_004E1060* s21(); };
+struct Ptr_004E1060 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void rel(); virtual void s3(int); };
+struct Reg_004E1060 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char s3(Key*, int, Ptr_004E1060**, int, int); };
+struct Com_004E1060 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char s3(int, int, void*); };
+struct Ini_004E1060 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual char s8(Str_004E1060*, Str_004E1060*, int); };
+struct IniSvc_004E1060 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual Ini_004E1060* s21(); };
 struct Bus_004E1060 { virtual void s0(int, void*); virtual void s1(); };
-struct S5_004E1060 { V4 V1 virtual void s5(void*, int); };
-struct Msg_004E1060 { V1 V1 V1 virtual void s3(int, Str_004E1060*); V1 virtual void s5(void*, int); };
+struct S5_004E1060 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void s5(void*, int); };
+struct Msg_004E1060 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void s3(int, Str_004E1060*); virtual void vfn_0x10(); virtual void s5(void*, int); };
 struct Cfg_004E1060 { char p[0x4ee]; char f; };
 struct Tmr_004E1060 { void Start(); };
 extern Reg_004E1060* g_b43ca8_004E1060;

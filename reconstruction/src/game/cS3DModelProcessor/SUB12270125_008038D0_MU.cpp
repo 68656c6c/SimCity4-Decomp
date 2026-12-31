@@ -259,4 +259,3 @@ bool cS3DVertexColorizer_008038D0::SetModel(cIGZUnknown *newModel)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

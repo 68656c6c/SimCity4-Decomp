@@ -1,4 +1,3 @@
-//@@block 00581120
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -11,15 +10,27 @@ struct Str581 {
     Str581(void* s);
     __forceinline ~Str581() { vt = &vt_00a80810; if (b) Free581(b); }
 };
-struct Rel581 { V1 V1 virtual void Release(); V1 virtual void Shutdown(); };
-struct Mgr581 { V4 V1 V1 V1 virtual void Remove(Rel581* x); V4 virtual void Add(Str581* s, Rel581* x); };
+struct Rel581 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void Shutdown(); };
+struct Mgr581 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Remove(Rel581* x);
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void Add(Str581* s, Rel581* x); };
 struct Sys581 { V16 V16 V4 V4 V4 V1 V1 V1 virtual Mgr581* GetMgr(); };
 extern Sys581* g_b43cec;
-struct Snd581 { V16 V4 V1 virtual void Stop(Rel581* x, int a, int b); };
+struct Snd581 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual void Stop(Rel581* x, int a, int b); };
 extern Snd581* g_b43d0c;
-struct Info581 { char pad_0xad[0xc]; void* name; char pad_0xad2[8]; char active; };
+struct Info581 { char unknown_0x00[0xc]; void* name; char unknown_0x10[8]; char active; };
 struct Obj581 {
-    char pad_0xad[0xc]; Info581* info; char pad_0xad2[0xc]; char on; char pad_0xad3[7]; Rel581* f24; Rel581* f28;
+    char unknown_0x00[0xc]; Info581* info; char unknown_0x10[0xc]; char on; char unknown_0x1d[7]; Rel581* f24; Rel581* f28;
     void Stop(int a);
 };
 #pragma code_seg(".text$00581120")

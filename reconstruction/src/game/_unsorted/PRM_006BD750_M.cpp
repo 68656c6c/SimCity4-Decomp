@@ -2,7 +2,7 @@ struct G130G_006BD750 { virtual void a0(); virtual void a1(); virtual void a2();
 extern const float DAT_00a81228;
 extern float DAT_00a80aa0;
 struct G130S_006BD750 {
-    char pad_0xad0[0x1c];
+    char unknown_0x00[0x1c];
     G130G_006BD750 *g;
     char pad_0x20[0x60 - 0x20];
     float f60, f64, f68;

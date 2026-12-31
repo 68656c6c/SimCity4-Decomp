@@ -1,7 +1,7 @@
 #include "cRZTimer.h"
 struct G175_R_007CAFB0 { int a, b, c, d; };
 struct G175_T_007CAFB0 {
-	char pad_0xad[0x1fc]; char f1fc; char f1fd; char pad_0xad2[2];
+	char unknown_0x00[0x1fc]; char f1fc; char f1fd; char unknown_0x1fe[2];
 	G175_R_007CAFB0 r; int w; int pad3; cRZTimer tm; unsigned f230;
 	void Part(G175_R_007CAFB0 *p, int m);
 	void F();

@@ -1,18 +1,14 @@
-//@@block 00763EE0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V2 V1 V1
-#define V4 V1 V1 V1 V1
-struct Obj76 { V2 V1 virtual int Id(); };
+struct Obj76 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int Id(); };
 struct Msg76 {
-    V1 virtual void AddRef(); virtual void Release();
-    V2 virtual void S5(unsigned v);
-    V4 V1 virtual void S11(unsigned v);
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void S5(unsigned v);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28();
+    virtual void S11(unsigned v);
     Msg76* FUN_009134d6();
 };
 void* __cdecl FUN_009133da(unsigned n);
-struct Svc76 { V2 V1 virtual void Post(Msg76* m); };
+struct Svc76 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Post(Msg76* m); };
 extern Svc76* DAT_00b43ccc;
 struct B0_76 { virtual void b0(); int x; };
 struct Tgt76 { virtual bool DoMessage(int id, unsigned* m); };

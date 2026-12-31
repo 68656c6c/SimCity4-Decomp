@@ -17,17 +17,15 @@
 #include "cHtmlSink.h"
 
 // ---- cHTMLDocument_00907CCA model (names inferred) ----
-#define FLD_00907CCA(t, o) (*(t *)((char *)this + (o)))
-struct sTagSetD4_00907CCA { char pad_0xad[13]; };
+struct sTagSetD4_00907CCA { char unknown_0x00[13]; };
 extern sTagSetD4_00907CCA gTS_B624A4, gTS_B624B8, gTS_B624C4, gTS_B624D0, gTS_B624DC, gTS_B624E8, gTS_B624F4, gTS_B62500, gTS_B6250C, gTS_B62518_00907CCA;
 bool IsInTagSet_00907CCA(int tag, const sTagSetD4_00907CCA &set);   // 0x008FEE4A (cdecl)
 
-template <int N> struct Idx4_00907CCA {};
-template <int N> struct Fill4_00907CCA : Fill4_00907CCA<N - 1> { virtual void f(Idx4_00907CCA<N>) = 0; };
-template <> struct Fill4_00907CCA<0> {};
-class cHTMLDocument_00907CCA : public Fill4_00907CCA<0x40 / 4>
-{
-public:
+class cHTMLDocument_00907CCA { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
 	virtual void M40_00907CCA(cHTMLElement *q, cRZString *bg);
 	bool BodyTag_00907CCA();   // 0x907E42
 	bool F906ACD_00907CCA();
@@ -70,6 +68,7 @@ public:
 	void Update_00907CCA();    // 0x900E5F
 	void F9056DA_00907CCA();
 	bool FindAttribute_00907CCA(const void *name, cRZString *out, int flag);   // 0x90072C
+    char unknown_0x04[0xe4]; int field_0xe8; char unknown_0xec[0x14]; int field_0x100;
 };
 void __stdcall HtmlAssign_00907CCA(void *dst, cHTMLElement *item);   // 0x8FE6E2
 
@@ -110,12 +109,12 @@ template <int O, class R_00907CCA, class A, class B, class C, class D, class E, 
 #pragma code_seg(".text$00907CCA")
 bool cHTMLDocument_00907CCA::ParseINLINE(cHTMLElement *item)
 {
-    int t = FLD_00907CCA(int, 0xe8);
+    int t = field_0xe8;
     bool r;
     if (t == 3)
     {
         {
-            void * a_56 = (&FLD_00907CCA(int, 0x100));
+            void * a_56 = (&field_0x100);
             HtmlAssign_00907CCA(a_56, (*(cHTMLElement * volatile*)&item));
         }
         r = true;

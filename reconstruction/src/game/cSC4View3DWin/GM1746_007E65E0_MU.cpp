@@ -1,6 +1,6 @@
 #include <vector>
 
-struct E7E_007E65E0_007E65E0 { char pad_0xad[0x134]; std::vector<void*> v; void *GetCurrentViewInputControl(); };
+struct E7E_007E65E0_007E65E0 { char unknown_0x00[0x134]; std::vector<void*> v; void *GetCurrentViewInputControl(); };
 
 #pragma code_seg(".text$007E65E0")
 void *E7E_007E65E0_007E65E0::GetCurrentViewInputControl()

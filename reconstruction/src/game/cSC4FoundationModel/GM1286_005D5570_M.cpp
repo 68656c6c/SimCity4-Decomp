@@ -1,4 +1,3 @@
-//@@block 005D5570
 struct Rec_005D5570 { unsigned long id; };
 struct Ref_005D5570 { Rec_005D5570 *p; unsigned long Id() const { return p->id; } };
 class Base1_005D5570 {

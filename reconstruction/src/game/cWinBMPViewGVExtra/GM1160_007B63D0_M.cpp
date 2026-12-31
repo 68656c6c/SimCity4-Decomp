@@ -1,4 +1,3 @@
-//@@block 007B63D0
 #ifndef VP_
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)

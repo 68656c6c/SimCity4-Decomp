@@ -1,10 +1,8 @@
-//@@block 0061FBF0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 struct Tr61 { V4 V4 V4 V1 V1 virtual float H38(int, int); V16 V1 V1 virtual float H84(int, int); V16 V16 V16 V1 virtual bool On(); };

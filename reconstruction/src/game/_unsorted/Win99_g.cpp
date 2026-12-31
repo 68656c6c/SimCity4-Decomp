@@ -63,5 +63,3 @@ Obj *Obj::f9932E0(uint32_t flags)
 	return this;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/_unsorted/Win99_g.cpp

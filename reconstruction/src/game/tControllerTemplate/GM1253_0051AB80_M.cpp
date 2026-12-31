@@ -1,4 +1,3 @@
-//@@block 0051AB80
 #include <string>
 #include <list>
 #include <vector>

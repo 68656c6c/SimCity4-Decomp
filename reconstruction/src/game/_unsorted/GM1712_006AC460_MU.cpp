@@ -1,17 +1,28 @@
 #include <string>
 #include "cRZString.h"
-#define D1_006AC460(a) virtual void a();
-#define D4_006AC460(a) D1_006AC460(a##0) D1_006AC460(a##1) D1_006AC460(a##2) D1_006AC460(a##3)
-#define D8_006AC460(a) D4_006AC460(a##P) D4_006AC460(a##Q)
-#define D16(a) D4_006AC460(a##A) D4_006AC460(a##B) D4_006AC460(a##C) D4_006AC460(a##D)
-#define D32_006AC460(a) D16(a##X) D16(a##Y)
 struct X_006AC460_006AC460 { int v; };
-struct G_006AC460_006AC460 { D32_006AC460(a) D4_006AC460(b) D1_006AC460(c0) D1_006AC460(c1) virtual X_006AC460_006AC460 *V38(int); };
+struct G_006AC460_006AC460 {
+    virtual void aXA0(); virtual void aXA1(); virtual void aXA2(); virtual void aXA3();
+    virtual void aXB0(); virtual void aXB1(); virtual void aXB2(); virtual void aXB3();
+    virtual void aXC0(); virtual void aXC1(); virtual void aXC2(); virtual void aXC3();
+    virtual void aXD0(); virtual void aXD1(); virtual void aXD2(); virtual void aXD3();
+    virtual void aYA0(); virtual void aYA1(); virtual void aYA2(); virtual void aYA3();
+    virtual void aYB0(); virtual void aYB1(); virtual void aYB2(); virtual void aYB3();
+    virtual void aYC0(); virtual void aYC1(); virtual void aYC2(); virtual void aYC3();
+    virtual void aYD0(); virtual void aYD1(); virtual void aYD2(); virtual void aYD3();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void vfn_0x90(); virtual void vfn_0x94();
+    virtual X_006AC460_006AC460 *V38(int); };
 extern G_006AC460_006AC460 *DAT_00b43d68_006AC460;
 struct T_006AC460_006AC460 { char buf[sizeof(cRZString)]; char buf0[12]; cRZString *Make(int, int, int); };
-struct Sub_006AC460_006AC460 { D8_006AC460(a) D4_006AC460(b) D1_006AC460(c) virtual void V13(X_006AC460_006AC460 *); };
+struct Sub_006AC460_006AC460 {
+    virtual void aP0(); virtual void aP1(); virtual void aP2(); virtual void aP3();
+    virtual void aQ0(); virtual void aQ1(); virtual void aQ2(); virtual void aQ3();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void vfn_0x30();
+    virtual void V13(X_006AC460_006AC460 *); };
 struct W_006AC460_006AC460 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     Sub_006AC460_006AC460 sub;
     std::string f10;
     int rc;

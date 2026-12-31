@@ -66,4 +66,3 @@ void cSC4RigidBodySimulator2D_005BAB40::CollideWithObstacles(unsigned int cell, 
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

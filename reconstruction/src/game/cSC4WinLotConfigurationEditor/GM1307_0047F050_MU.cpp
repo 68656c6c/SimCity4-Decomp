@@ -1,4 +1,3 @@
-//@@block 0047F050
 #include <string>
 struct G1307B1_0047F050_0047F050 { int a, b, c, d; };
 struct G1307B2_0047F050_0047F050 { int d2; std::string s; int x; };

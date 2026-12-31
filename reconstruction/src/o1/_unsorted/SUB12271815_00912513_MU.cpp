@@ -22,4 +22,3 @@ uint32_t RZGetCurrentAppPath_00912513(char *buffer, uint32_t size)
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

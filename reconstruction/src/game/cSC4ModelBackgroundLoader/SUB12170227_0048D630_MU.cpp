@@ -77,5 +77,3 @@ void cSC4ModelBackgroundLoader_0048D630::LoadResourcesForOccupant(cISC4Occupant_
     }
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -49,4 +49,3 @@ void ReadSegment_0089AA77(InputStream_0089AA77 *in, unsigned char *dest, long nu
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

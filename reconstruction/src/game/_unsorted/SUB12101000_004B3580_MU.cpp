@@ -1,9 +1,6 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
 #include <hash_map>
 #include <vector>
-struct Occ_004B3580_004B3580 { V1 V1 virtual void Release(); };
+struct Occ_004B3580_004B3580 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 typedef std::hash_map<unsigned long, std::vector<Occ_004B3580_004B3580 *> > Map_004B3580_004B3580;
 struct Mgr_004B3580_004B3580 {
     char pad_u1[0xa70];
@@ -23,4 +20,3 @@ void Mgr_004B3580_004B3580::ReleaseAll()
     map.clear();
 }
 #pragma code_seg()
-// submitted: noratheexplora

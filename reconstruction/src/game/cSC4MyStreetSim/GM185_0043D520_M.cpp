@@ -1,4 +1,3 @@
-void *__cdecl G185_New_005E55E0(unsigned);
 struct G185T_0043D520 {
     virtual void v0(); virtual void AddRef(); virtual void Rel();
     G185T_0043D520 *Ctor_0043E760();
@@ -25,7 +24,7 @@ public:
 #pragma code_seg(".text$0043D520")
 bool cSC4MyStreetSim_0043D520::CreateMyStreetSimTool()
 {
-    void *m = G185_New_005E55E0(0x30);
+    void *m = operator new(0x30);
     G185T_0043D520 *p = (G185T_0043D520 *)m;
     p = p ? p->Ctor_0043E760() : 0;
     if (p) p->AddRef();

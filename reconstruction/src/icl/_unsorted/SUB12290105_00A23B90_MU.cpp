@@ -368,4 +368,3 @@ int lib_A23B90_00A23B90(void *stream, ShapeGroup_00A23B90 *group, int platform, 
 	return ok;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -26,4 +26,3 @@ void C_656BF0_00656BF0::Update(int a, int b)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

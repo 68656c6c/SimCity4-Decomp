@@ -65,4 +65,3 @@ void cGZDrawContext_0082EFE0::DrawCubicBeziers(const cS3DVector2* pts, int count
     DrawNoTransform(7, verts.begin(), verts.size() / 2);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,17 +1,15 @@
 #include <map>
 #include "cS3DVector3.h"
 
-//@@block 006B0A80
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Prop0A80_006AFBE0 { V4 V4 virtual void GetPos(cS3DVector3*); V1 virtual void vf10(cS3DVector3*, cS3DVector3*); V4 virtual void vf15(unsigned, int); };
+struct Prop0A80_006AFBE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3*); virtual void vfn_0x24(); virtual void vf10(cS3DVector3*, cS3DVector3*);
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vf15(unsigned, int); };
 struct Occ0A80_006AFBE0 {
-    V1 virtual void AddRef(); virtual void Release(); virtual Prop0A80_006AFBE0* GetProp(); virtual unsigned long GetType();
-    V1 virtual int GetBirth(); virtual void SetBirth(int); virtual unsigned GetLastSeed(); virtual void SetLastSeed(unsigned);
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual Prop0A80_006AFBE0* GetProp(); virtual unsigned long GetType();
+    virtual void vfn_0x14(); virtual int GetBirth(); virtual void SetBirth(int); virtual unsigned GetLastSeed(); virtual void SetLastSeed(unsigned);
     virtual int GetStage(); virtual void SetStage(int);
 };
 struct Info0A80_006AFBE0 {
@@ -19,8 +17,18 @@ struct Info0A80_006AFBE0 {
 };
 typedef std::map<unsigned, Info0A80_006AFBE0*> Map0A80_006AFBE0;
 extern Map0A80_006AFBE0 g_b49050_006AFBE0;
-struct Mgr0A80_006AFBE0 { V16 V4 V1 virtual void vf21(Prop0A80_006AFBE0*, int, int); };
-struct Clk0A80_006AFBE0 { V4 V4 virtual unsigned Now(); };
+struct Mgr0A80_006AFBE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual void vf21(Prop0A80_006AFBE0*, int, int); };
+struct Clk0A80_006AFBE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual unsigned Now(); };
 struct Rnd0A80_006AFBE0 { double RandomDoubleRangeUniform(double, double); };
 __forceinline int FRound0A80_006AFBE0(float f) { float t = f + 12582912.0f; return *(int*)&t - 0x4B400000; }
 struct cSC4FloraSimulator_006AFBE0 {
@@ -118,6 +126,3 @@ reset:
     occ->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// improves: 006B0A80 006AFBE0
-// submitted: ploppable-llama; model claude-opus-5-5

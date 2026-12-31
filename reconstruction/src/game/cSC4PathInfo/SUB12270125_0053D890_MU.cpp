@@ -56,4 +56,3 @@ bool cSC4PathInfo_0053D890::GetPathMidpoint(const std::vector<cS3DVector3> *poin
 	return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

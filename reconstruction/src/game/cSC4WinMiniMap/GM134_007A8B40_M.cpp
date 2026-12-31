@@ -4,13 +4,13 @@ extern G134Sim_007A8B40 *DAT_00b43cec;
 G134Sv_007A8B40 *__cdecl G134Get_00602600();
 struct G134Vec_007A8B40 { void Init_006BDF10(int n, int *p); };
 struct G134C_007A8B40 {
-    char pad_0xad0[0xdc];
+    char unknown_0x00[0xdc];
     char fdc[0xc];
     int fe8;
     int fec;
-    char pad_0xad1[0x0c];
+    char unknown_0xf0[0x0c];
     char ffc;
-    char pad_0xad2[0x95f - 0xfc - 1 + 1];
+    char unknown_0xfd[0x95f - 0xfc - 1 + 1];
     G134Vec_007A8B40 v960;
     void A_007A7840();
     void B_007A7140();

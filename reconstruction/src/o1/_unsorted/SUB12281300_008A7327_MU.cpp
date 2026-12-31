@@ -144,4 +144,3 @@ void HintGlyph_008A7327(HintCtx_008A7327 *hc, Glyph_008A7327 *glyph)
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

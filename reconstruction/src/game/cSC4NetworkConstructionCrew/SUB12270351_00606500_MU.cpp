@@ -221,4 +221,3 @@ void cSC4NetworkConstructionCrew_00606500::AnimateVehicle(unsigned int milliseco
 		vehicle->isDone = true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 0050D580
 #ifndef VP_
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,13 +6,20 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 #endif
-struct A15Named_0050D580 { V4 V1 virtual const char* Name(); };
+struct A15Named_0050D580 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual const char* Name(); };
 #include <hash_map>
 #include <vector>
 struct A15Val_0050D580 { A15Named_0050D580 a; char pad_0x4[0x14 - 4]; A15Named_0050D580 b; std::vector<char> v; };
 typedef std::hash_map<unsigned long, A15Val_0050D580> A15M_0050D580;
 struct A15Grp_0050D580 { char pad_u1[0x10]; int id; char pad_0x14[0x70 - 0x14]; A15M_0050D580 ht; };
-struct A15EM_0050D580 { V4 V4 V1 virtual int Find(A15Named_0050D580* b, A15Named_0050D580* a); };
+struct A15EM_0050D580 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual int Find(A15Named_0050D580* b, A15Named_0050D580* a); };
 struct A15RS_0050D580 { void* vt; char* b; char* e; char* c; int x; };
 void* __cdecl A15_alloc_0050D580(unsigned n);
 void __cdecl A15_free_0050D580(void* p);
@@ -41,9 +47,8 @@ void A15Auto_0050D580::SetAutomataGroup()
             if (val.v.size())
             {
                 {
-                    A15Named_0050D580* a_61 = &val.a;
                     A15Named_0050D580* b_61 = &val.b;
-                    if (em.Find(b_61, a_61) == 0)
+                    if (em.Find(b_61, &val.a) == 0)
                     {
                         A15RS_0050D580 s;
                         s.b = 0;
@@ -58,7 +63,7 @@ void A15Auto_0050D580::SetAutomataGroup()
                         s.x = 0;
                         int a_9 = g->id;
                         A15_Sprintf_0050D580(&s, "Warning: Could not create effect named '%s' attached to reg. point named '%s' for automata group '%d'.\n",
-                                a_61->Name(), b_61->Name(), a_9);
+                                val.a.Name(), b_61->Name(), a_9);
                         s.vt = A15_vt_a80810_0050D580;
                         if (s.b)
                         {

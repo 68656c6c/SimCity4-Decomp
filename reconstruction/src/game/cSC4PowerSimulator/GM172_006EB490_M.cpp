@@ -3,7 +3,7 @@ struct G172R_006EB490 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual 
 struct G172Q_006EB490 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual G172R_006EB490* M0c(); };
 void FUN_005fd4b0(void* a, unsigned b, long long* c);
 struct G172S_006EB490 {
-    char pad_0xad[0x78]; unsigned long long tot;
+    char unknown_0x00[0x78]; unsigned long long tot;
     char pad_0x80[0x29c-0x80]; G172Q_006EB490** b; G172Q_006EB490** e;
     bool F();
 };

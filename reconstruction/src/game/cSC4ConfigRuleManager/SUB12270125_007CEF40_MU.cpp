@@ -1,4 +1,3 @@
-//@@block 007CEF40
 #include <string>
 #include <bitset>
 #include <vector>
@@ -118,4 +117,3 @@ void cSC4ConfigRuleManager_007CEF40::LogConfigInfo()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 007C4910
 // cSC43DRender_007C4910::UpdateVisibleTerrainMetrics: finds the centre_007C4910 and the radius of the terrain that the window shows, from five
 // samples around the middle of the window or, when none of them hits land, from the border cell nearest to the middle.
 #include <algorithm>
@@ -9,7 +8,6 @@
 #define V1 virtual void VP(vfn_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
 extern float DAT_00b4e1f8_007C4910_007C4910;   // value of an unset vector
 extern float DAT_00b0dc20_007C4910;            // 1.0
@@ -93,12 +91,15 @@ public:
 
 class cISTETerrain_007C4910 {
 public:
-    V4 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual int CellCountX();    // 0x1c
     virtual int CellCountZ();    // 0x20
-    V4 V1
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34();
     virtual float GetAltitudeAtVertex(int x, int z);    // 0x38
-    V4 V1 V1
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50();
     virtual float MinHeight();    // 0x54
 };
 
@@ -216,4 +217,3 @@ void cSC43DRender_007C4910::UpdateVisibleTerrainMetrics()
         viewUtilities_->maxZ = cityDepth_;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

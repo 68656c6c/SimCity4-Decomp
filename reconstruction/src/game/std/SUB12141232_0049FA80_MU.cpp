@@ -12,4 +12,3 @@ C49_0049FA80::C49_0049FA80() : v0_0049FA80(0),v1_0049FA80(0),v2_0049FA80(0),v3(0
 {
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

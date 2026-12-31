@@ -197,4 +197,3 @@ void SC4DrawContext_007D5310::SetRenderState(SC4Material_007D5310 *material, sDr
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

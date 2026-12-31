@@ -1,6 +1,6 @@
 struct G153V_005F2670_005F2670 { float x, y; int z; };
 struct G153P_005F2670_005F2670 {
-    char pad_0xad[0xa4];
+    char unknown_0x00[0xa4];
     float px, py;
     int pz;
     void F005f1010(int a);
@@ -8,7 +8,7 @@ struct G153P_005F2670_005F2670 {
     void F005f20a0();
 };
 struct G153S_005F2670_005F2670 {
-    char pad_0xad[0x74];
+    char unknown_0x00[0x74];
     unsigned char c74;
     unsigned char c75;
     char pad_0x76[0x9c - 0x76];
@@ -37,4 +37,3 @@ void G153S_005F2670_005F2670::SetPosition(const G153V_005F2670_005F2670 *p)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

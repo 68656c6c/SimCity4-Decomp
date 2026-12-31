@@ -1,4 +1,3 @@
-//@@block 0050CF90
 // cSC4Automaton_0050CF90::DoRandomWalkTick (slot +0x1c4): an automaton without a goal walks for a while, turns by a random angle
 // now and then, and stands idle between two walks.
 #include <math.h>
@@ -213,4 +212,3 @@ bool cSC4Automaton_0050CF90::DoRandomWalkTick(float elapsed)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

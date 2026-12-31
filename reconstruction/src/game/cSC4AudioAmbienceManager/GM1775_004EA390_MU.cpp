@@ -1,6 +1,5 @@
 #include <list>
 #include "cRZTimer.h"
-//@@block 004EA390
 struct __declspec(novtable) G14j_I0_004EA390 { virtual void a0_004EA390(); };
 struct G14j_I1_004EA390 { virtual void a1_004EA390(); };
 struct G14j_I2_004EA390 { virtual void a2(); };

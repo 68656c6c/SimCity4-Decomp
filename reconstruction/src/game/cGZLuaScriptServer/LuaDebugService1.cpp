@@ -3,11 +3,7 @@
 #include "cIGZFramework.h"
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
-struct lua_State { char pad_0xad0[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
+struct lua_State { char unknown_0x00[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
 struct lua_Debug { int event; const char *name; const char *namewhat; const char *what; const char *source; int currentline; char rest[0x60 - 0x18]; };
 extern "C" {
 int lua_getstack(lua_State *L, int level, lua_Debug *ar);
@@ -15,7 +11,7 @@ int lua_getinfo(lua_State *L, const char *what, lua_Debug *ar);
 int lua_yield(lua_State *L, int nresults);
 }
 
-struct sDbgCtx { char pad_0xad[0x49]; char flag; char pad_0xad2[2]; int line; };
+struct sDbgCtx { char unknown_0x00[0x49]; char flag; char unknown_0x4a[2]; int line; };
 
 inline cIGZLua5Thread *LuaHostOf(lua_State *L) { return ((cIGZLua5Thread **)L)[-1]; }
 
@@ -260,16 +256,19 @@ struct cRZMessage2Standard
 };
 typedef cRZMessage2Standard cMsgStd;
 
-struct cIGZMessageService : public Fill<4> { virtual void Post(cMsgStd *m, bool b) = 0; };
+struct cIGZMessageService {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void Post(cMsgStd *m, bool b) = 0; };
 
 typedef cSvcP<cIGZMessageService, 0x652294c7, 0x4fa845b> cMsgSvcP;
 
-struct cHolder3 : Fill<3> { virtual cIGZLua5Thread *GetLua() = 0; };
+struct cHolder3 { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual cIGZLua5Thread *GetLua() = 0; };
 
 struct Obj
 {
 	int GetCurrentRunningScriptID();
 	bool fn8AED10();
+	char unknown_0x00[0x34]; cHolder3 *field_0x34; char unknown_0x38[0x10]; cIGZLua5Thread **field_0x48;
 };
 
 struct Obj2
@@ -298,7 +297,7 @@ struct Obj3 : cWinV
 	void fn8AE980();
 };
 
-struct SubB : Fill<3> { virtual void s3(int) = 0; };
+struct SubB { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void s3(int) = 0; };
 struct cSvcBase { bool QueryInterface(uint32_t, void **); };
 
 struct Obj4
@@ -315,6 +314,7 @@ struct Obj4
 	uint32_t AddRef_008AE800();
 	uint32_t Release_008AE810();
 	void fn8AE830();
+	char unknown_0x04[0x1c]; uint32_t field_0x20;
 };
 
 #pragma code_seg(".text$008AE780")
@@ -390,14 +390,14 @@ bool Obj4::QueryInterface_008AE7D0(uint32_t iid, void **out)
 #pragma code_seg(".text$008AE800")
 uint32_t Obj4::AddRef_008AE800()
 {
-	return ++FLD(uint32_t, 0x20);
+	return ++field_0x20;
 }
 
 #pragma code_seg(".text$008AE810")
 uint32_t Obj4::Release_008AE810()
 {
-	if (FLD(uint32_t, 0x20) > 1)
-		return --FLD(uint32_t, 0x20);
+	if (field_0x20 > 1)
+		return --field_0x20;
 	v25();
 	return 0;
 }
@@ -538,7 +538,7 @@ void __stdcall PostMsg8AEC60(uint32_t d1)
 #pragma code_seg(".text$008AECF0")
 int Obj::GetCurrentRunningScriptID()
 {
-	cIGZLua5Thread **h = FLD(cIGZLua5Thread **, 0x48);
+	cIGZLua5Thread **h = field_0x48;
 	if (h && *h)
 		return (*h)->GetID();
 	return -1;
@@ -547,7 +547,7 @@ int Obj::GetCurrentRunningScriptID()
 #pragma code_seg(".text$008AED10")
 bool Obj::fn8AED10()
 {
-	cHolder3 *h = FLD(cHolder3 *, 0x34);
+	cHolder3 *h = field_0x34;
 	if (h)
 	{
 		cIGZLua5Thread *s = h->GetLua();

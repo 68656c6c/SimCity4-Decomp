@@ -25,4 +25,3 @@ extern "C" void __cdecl FUN_0085C2F0(SPAN_ARGS)
 }
 
 #define SPAN_ARGS2 SPAN_ARGS, int enable
-// submitted: mmx-b; model opus

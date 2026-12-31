@@ -21,6 +21,7 @@
 #include "cIGZKeyMessage.h"
 #include "cIGZMessageTarget2.h"
 #include "cIGZMouseMessage.h"
+#include "cIGZWinProcFilterW32.h"
 
 // Basic GZCOM types. Interface layouts follow the public gzcom-dll headers.
 
@@ -114,11 +115,6 @@ protected:
 
 // ---- services the canvas talks to (slot numbers only) ----
 struct F118Rect { int l, t, r, b; };
-class cIGZWinProcFilterW32 : public cIGZUnknown
-{
-public:
-	virtual LRESULT FilterMessage(HWND h, UINT msg, WPARAM wp, LPARAM lp, bool *handled) = 0;
-};
 class cIGZVariant;
 
 struct F118Gfx : cIGZUnknown   // returned by 0x00913C1A
@@ -166,12 +162,7 @@ struct F118Framework : cIGZUnknown
 	virtual void s3() = 0; virtual void s4() = 0;
 	virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **out) = 0;   // slot 5
 };
-uint32_t __cdecl ModifiersFromKeyState(uint32_t flags);   // 0x0098B6E0
-int F118GetCodePage();                                   // 0x00940DA8
-int F118CharLen(int ch, int codePage);                   // 0x009108ED
-void F118Convert(cRZString *src, int codePage, cRZString *dst);   // 0x00911466
 F118Framework *F118GetFramework();   // 0x008793EC
-F118Gfx *F118GetGfx();               // 0x00913C1A
 struct F118TmpA { F118SvcA *p; ~F118TmpA(); };   // dtor 0x004D7B60
 struct F118TmpB { F118SvcB *p; ~F118TmpB(); };   // dtor 0x004495C0
 
@@ -299,8 +290,6 @@ public:
 };
 
 struct F118Node { F118Node *next; F118Node *prev; cIGZUnknown *data; };
-void *F118Alloc(unsigned n);    // 0x0090CF54
-void F118Free(void *p);         // 0x0090CF63
 
 #pragma code_seg(".text$0098D9C0")
 bool cGZCanvasW32::InitWindow(bool create)
@@ -380,4 +369,3 @@ bool cGZCanvasW32::InitWindow(bool create)
 	return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

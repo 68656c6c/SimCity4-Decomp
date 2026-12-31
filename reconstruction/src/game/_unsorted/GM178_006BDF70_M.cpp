@@ -78,14 +78,13 @@ struct G178_M_006BDF70 {
 	virtual G178_X_006BDF70 *MC8();
 };
 struct G178_B_006BDF70 { void *buf; };
-void __cdecl G178_Del_005E5620(void *p);
-void __cdecl G178_Free_0090CF63(void *p);
+void RZSTLFree(void *block);
 extern G178_M_006BDF70 *DAT_00b43cec;
 struct G178_C_006BDF70 {
-	char pad_0xad0[4];
+	char unknown_0x00[4];
 	char f4[8];
 	char fC;
-	char pad_0xadd[7];
+	char unknown_0x0d[7];
 	G178_L_006BDF70 *m14;
 	G178_R_006BDF70 *m18;
 	G178_R_006BDF70 *m1C;
@@ -94,7 +93,7 @@ struct G178_C_006BDF70 {
 	G178_T_006BDF70 *m28;
 	G178_T_006BDF70 *m2C;
 	G178_T_006BDF70 *m30;
-	char pad_0xad34[8];
+	char unknown_0x34[8];
 	void *m3C;
 	void *m40;
 	char pad_0x44[0x84 - 0x44];
@@ -126,18 +125,18 @@ char G178_C_006BDF70::Shutdown()
 		if (m28) { m28->M10(); m28->Release(); m28 = 0; }
 		if (m2C) { m2C->M10(); m2C->Release(); m2C = 0; }
 		if (m30) { m30->M10(); m30->Release(); m30 = 0; }
-		if (m3C) { G178_Del_005E5620(m3C); m3C = 0; }
-		if (m40) { G178_Del_005E5620(m40); m40 = 0; }
+		if (m3C) { operator delete(m3C); m3C = 0; }
+		if (m40) { operator delete(m40); m40 = 0; }
 		G178_B_006BDF70 *b = m84;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 			m84 = 0;
 		}
 		b = m88;
 		if (b) {
-			if (b->buf) G178_Free_0090CF63(b->buf);
-			G178_Del_005E5620(b);
+			if (b->buf) RZSTLFree(b->buf);
+			operator delete(b);
 			m88 = 0;
 		}
 	}

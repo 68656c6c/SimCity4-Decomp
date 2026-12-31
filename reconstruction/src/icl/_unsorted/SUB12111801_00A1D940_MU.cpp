@@ -20,4 +20,3 @@ void lib_A1D940_00A1D940(unsigned char *p, unsigned char *q, int flag, int *bits
 	}
 }
 #pragma code_seg()
-// submitted: n1-a; model opus

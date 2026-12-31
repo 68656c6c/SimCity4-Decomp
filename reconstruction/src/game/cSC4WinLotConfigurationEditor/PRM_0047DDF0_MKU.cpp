@@ -1,4 +1,3 @@
-//@@block 0047DDF0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,8 +6,8 @@
 #define V64 V16 V16 V16 V16
 typedef unsigned int uint;
 extern void* PTR_FUN_00a80810_0047DDF0[];
-void* FUN_0090cf54_0047DDF0(uint);
-void FUN_0090cf63_0047DDF0(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 int FUN_0090f574_0047DDF0(struct Str_0047DDF0*, const char*, ...);
 uint FUN_0090fe93_0047DDF0(const char*);
 template <class T> struct W_prmw_0047DDF0 { T v; W_prmw_0047DDF0() {} W_prmw_0047DDF0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0047DDF0 &operator=(T x) { v = x; return *this; } };
@@ -20,11 +19,14 @@ struct Str_0047DDF0 {
 };
 __forceinline void StrDtor_0047DDF0(Str_0047DDF0& s) {
     s.vt = PTR_FUN_00a80810_0047DDF0;
-    if (s.b) FUN_0090cf63_0047DDF0(s.b);
+    if (s.b) RZSTLFree(s.b);
 }
 struct Child_0047DDF0 { V1 V1 virtual void Release(); V16 V16 V4 V4 V1 V1 virtual void GetText(Str_0047DDF0*); V1 V1 virtual void SetText(Str_0047DDF0*, int); };
 struct Win { V1 V1 virtual void Release(); V1 V1 virtual void s5(); V16 V4 V4 V4 V1 V1 virtual char GetChild(uint, uint, Child_0047DDF0**); V16 V16 V4 V1 virtual void SetCaption(Str_0047DDF0*); };
-struct WM_0047DDF0 { V4 V1 V1 virtual void s6(Win*); V1 V1 V1 virtual void s10(Win*, int); };
+struct WM_0047DDF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void s6(Win*); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void s10(Win*, int); };
 extern WM_0047DDF0* DAT_00b43ce0_0047DDF0;
 extern void* DAT_00b43dc8_0047DDF0;
 struct Key { uint a; uint b; uint c; };
@@ -57,7 +59,7 @@ void Ed_0047DDF0::FUN_0047ddf0()
             s.b = 0;
             s.e = 0;
             s.c = 0;
-            char* p = (char*)FUN_0090cf54_0047DDF0(8);
+            char* p = (char*)RZSTLAlloc(8);
             s.b = p;
             s.e = p;
             s.c = p + 8;

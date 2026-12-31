@@ -1,15 +1,14 @@
-//@@block 004A5400
 #include <string>
 #include "cRZString.h"
 typedef unsigned int uint32_t_4A5400_004A5400;
-void *__cdecl Alloc_0090CF54_004A5400(unsigned n);
-void __cdecl Free_0090CF63_004A5400(void *p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct Buf_4A5400_004A5400 {
     int len;
     char *data;
     int more[3];
-    Buf_4A5400_004A5400() { char *p = (char *)Alloc_0090CF54_004A5400(8); *p = 0; data = p; }
-    ~Buf_4A5400_004A5400() { Free_0090CF63_004A5400(data); }
+    Buf_4A5400_004A5400() { char *p = (char *)RZSTLAlloc(8); *p = 0; data = p; }
+    ~Buf_4A5400_004A5400() { RZSTLFree(data); }
 };
 struct CityInfo_4A5400_004A5400 {
     cRZString name;
@@ -141,4 +140,3 @@ bool Region_4A5400_004A5400::ResetTutorialCity(uint32_t_4A5400_004A5400 id)
     return res == -1;
 }
 #pragma code_seg()
-// submitted: wave28-a; model claude-opus-5-5

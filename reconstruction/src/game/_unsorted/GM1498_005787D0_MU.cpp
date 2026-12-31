@@ -1,4 +1,3 @@
-//@@block 005787D0
 #include <map>
 #include <vector>
 struct SpA_578_005787D0; struct SpB_578_005787D0;

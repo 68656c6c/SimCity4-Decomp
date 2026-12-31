@@ -1,5 +1,4 @@
-//@@block 00654DB0
-void FUN_0090cf63_00654DB0(void*);
+void RZSTLFree(void *block);
 extern char PTR_FUN_00aaa840_00654DB0[];
 extern char PTR_FUN_00aaa824_00654DB0[];
 extern char PTR_FUN_00aaa7c0_00654DB0[];
@@ -26,17 +25,17 @@ void D_65_00654DB0::FUN_00654db0()
     int d = *(int*)(p[0xf] + 4);
     *(int*)((char*)p + d + 0x38) = d - 0x210;
     if (p[0x2f])
-        FUN_0090cf63_00654DB0((void*)p[0x2f]);
+        RZSTLFree((void*)p[0x2f]);
     if (p[0x2b])
-        FUN_0090cf63_00654DB0((void*)p[0x2b]);
+        RZSTLFree((void*)p[0x2b]);
     if (p[0x28])
-        FUN_0090cf63_00654DB0((void*)p[0x28]);
+        RZSTLFree((void*)p[0x28]);
     int* q = p + 0x27;
     int n = 4;
     do {
         q -= 3;
         if (*q)
-            FUN_0090cf63_00654DB0((void*)*q);
+            RZSTLFree((void*)*q);
     } while (--n);
     ((S_65_00654DB0*)(p + 0xe))->FUN_00801810();
     FUN_005e8c40_00654DB0();

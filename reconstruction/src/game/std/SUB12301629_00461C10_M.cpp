@@ -47,4 +47,3 @@ template <> template <> inline Byte_00461C10* ByteVec::_M_allocate_and_copy<cons
 }
 template ByteVec& ByteVec::operator=(const ByteVec&);
 // @place 00461C10 ??4?$vector@UByte_00461C10@@U?$RZSTLAllocator@UByte_00461C10@@@@@_STL@@QAEAAV01@ABV01@@Z
-// submitted: noratheexplora; model Claude Opus 5.6

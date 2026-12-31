@@ -1,4 +1,3 @@
-//@@block 00640030
 #include <string>
 #include <map>
 extern unsigned g_b466cc_00640030; // 0xB466CC

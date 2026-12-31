@@ -1,10 +1,12 @@
 #include <list>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Ser_6c0_006C09E0 { V1 virtual void AddRef(); virtual void Release(); };
-struct Strm_6c0_006C09E0 { V4 V1 V1 V1 virtual bool ReadU16(unsigned short&); V1 virtual bool ReadU32(unsigned int&); V1 V1 V1 V1 V4 virtual bool GetError(); };
+struct Ser_6c0_006C09E0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
+struct Strm_6c0_006C09E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual bool ReadU16(unsigned short&); virtual void vfn_0x20(); virtual bool ReadU32(unsigned int&);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual bool GetError(); };
 
 struct Ref_6c0_006C09E0 {
     Ser_6c0_006C09E0* p;
@@ -33,4 +35,3 @@ bool Lot_6c0_006C09E0::Read(Strm_6c0_006C09E0* s)
     return s->GetError() ? false : true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

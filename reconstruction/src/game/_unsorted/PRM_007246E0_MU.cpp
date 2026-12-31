@@ -33,4 +33,3 @@ void cList_007246E0::Remove(sNode_007246E0 *node)
 	Free(node);
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

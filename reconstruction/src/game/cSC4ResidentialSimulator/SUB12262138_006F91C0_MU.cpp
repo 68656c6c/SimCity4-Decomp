@@ -93,4 +93,3 @@ bool cSC4ResidentialSimulator_006F91C0::GetSchoolQueryData(cISC4Occupant *occupa
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

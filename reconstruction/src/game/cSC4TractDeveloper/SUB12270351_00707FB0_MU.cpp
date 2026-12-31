@@ -102,4 +102,3 @@ void cLotCollector_00707FB0::CollectLots()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -123,4 +123,3 @@ int cGZLuaScriptServer_008B32B0::RunScriptString(const cIGZString &text, const c
 	return id;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

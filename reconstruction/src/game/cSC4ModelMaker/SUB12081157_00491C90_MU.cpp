@@ -10,5 +10,3 @@ struct C491C90_00491C90 : B0_491_00491C90, B1_491_00491C90 {
 #pragma code_seg(".text$00491C90")
 C491C90_00491C90::~C491C90_00491C90() { }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude

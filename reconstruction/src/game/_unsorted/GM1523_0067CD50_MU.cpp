@@ -14,7 +14,6 @@ struct V5_0067CD50 { virtual int s0_0067CD50(int,int,int,int,int); virtual int s
 #define VC4(o,n,a0,a1,a2,a3) ((V4_0067CD50*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_0067CD50*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
-//@@block 0067CD50
 struct PD67_0067CD50 { int a, b; };
 template <class T> inline void sw67_0067CD50(T &a, T &b) { T t = a; a = b; b = t; }
 struct PV67_0067CD50 {
@@ -36,7 +35,7 @@ struct O67_0067CD50 {
     virtual void v5_0067CD50(); virtual void v6_0067CD50(); virtual void v7_0067CD50(); virtual void v8_0067CD50(); virtual void v9_0067CD50();
     virtual void v10_0067CD50(); virtual void v11_0067CD50(); virtual void v12_0067CD50(); virtual void Notify();
 };
-struct X67_0067CD50 { char pad_0xad[0x1c]; PH67_0067CD50 ph; char pad_0xad2[0x13]; O67_0067CD50 *o; PV67_0067CD50 v; void CompactProperties(); };
+struct X67_0067CD50 { char unknown_0x00[0x1c]; PH67_0067CD50 ph; char unknown_0x1d[0x13]; O67_0067CD50 *o; PV67_0067CD50 v; void CompactProperties(); };
 #pragma code_seg(".text$0067CD50")
 void X67_0067CD50::CompactProperties()
 {

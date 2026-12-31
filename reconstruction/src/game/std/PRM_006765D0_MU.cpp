@@ -1,4 +1,3 @@
-//@@block 006765D0
 extern "C" int memcmp(const void*, const void*, unsigned int);
 #pragma intrinsic(memcmp)
 struct Str_676_006765D0 { char* b; char* e; char* c; };

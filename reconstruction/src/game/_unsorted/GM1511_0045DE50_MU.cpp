@@ -1,7 +1,6 @@
-//@@block 0045DE50
 struct G222R_0045DE50_0045DE50 { unsigned char *row; int a, b; };
 struct G222_0045DE50_0045DE50 {
-    char pad_0xad[0x1c];
+    char unknown_0x00[0x1c];
     int shift;
     char pad_0x20[0x38 - 0x20];
     G222R_0045DE50_0045DE50 *rows;

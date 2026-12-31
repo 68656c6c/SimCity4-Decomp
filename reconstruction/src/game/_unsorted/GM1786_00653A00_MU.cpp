@@ -3,7 +3,6 @@
 #define D4_00653A00(n) D2_00653A00(n##0) D2_00653A00(n##1)
 #define D8_00653A00(n) D4_00653A00(n##0) D4_00653A00(n##1)
 #define D16_00653A00(n) D8_00653A00(n##0) D8_00653A00(n##1)
-#define D32(n) D16_00653A00(n##0) D16_00653A00(n##1)
 struct Obj_00653A00 {
     D1_00653A00(a) virtual void v1(); virtual void v2(); virtual void v3(void *);
     D4_00653A00(b) D2_00653A00(c)
@@ -17,7 +16,13 @@ struct Obj_00653A00 {
     D1_00653A00(n)
     virtual void v97(int, unsigned char, int);
 };
-struct Svc_00653A00 { D4_00653A00(a) D2_00653A00(b) virtual float v6(); D4_00653A00(c) D1_00653A00(d) virtual float v12(int); };
+struct Svc_00653A00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual float v6();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void d();
+    virtual float v12(int); };
 struct P { unsigned a, b; int f8; Obj_00653A00 *c; int pad0[0x58 / 4 - 4]; int i58, i5c, i60, i64; int pad1[(0xa8 - 0x68) / 4]; int a8[4]; };
 struct R_00653A00 { float f[12]; };
 void *__cdecl FUN_00652fe0_00653A00(unsigned);

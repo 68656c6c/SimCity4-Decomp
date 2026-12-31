@@ -1,10 +1,9 @@
-//@@block 007EBFA0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 typedef unsigned int uint; typedef unsigned short ushort;
-struct IStream { V4 V4 V1 virtual void ReadU32(uint*); };
+struct IStream {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void ReadU32(uint*); };
 struct ALS {
     int a, b; IStream* s; ushort ver; short pad;
     ALS(void*, uint, uint, int);

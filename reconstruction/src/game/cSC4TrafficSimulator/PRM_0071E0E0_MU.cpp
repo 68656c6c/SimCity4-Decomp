@@ -1,10 +1,9 @@
-//@@block 0071E0E0
 struct N_71E_0071E0E0 { N_71E_0071E0E0* next; N_71E_0071E0E0* prev; };
 struct It_71E_0071E0E0 { N_71E_0071E0E0* n; It_71E_0071E0E0(N_71E_0071E0E0* p) : n(p) {} It_71E_0071E0E0(const It_71E_0071E0E0& o) : n(o.n) {} };
 struct Tag_71E_0071E0E0 { char c; };
 struct LA_71E_0071E0E0 { N_71E_0071E0E0* head; char Ins(It_71E_0071E0E0 pos, N_71E_0071E0E0* f, N_71E_0071E0E0* l, const Tag_71E_0071E0E0* tag);  LA_71E_0071E0E0() { head = 0; } };
 struct LB_71E_0071E0E0 { N_71E_0071E0E0* head; char Ins(It_71E_0071E0E0 pos, N_71E_0071E0E0* f, N_71E_0071E0E0* l, const Tag_71E_0071E0E0* tag); };
-void* Alloc_0090CF54_0071E0E0(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct S_71E_0071E0E0 {
     unsigned char b0, b1, b2, b3, b4, b5;
     int d8;
@@ -27,7 +26,7 @@ S_71E_0071E0E0* S_71E_0071E0E0::Copy(const S_71E_0071E0E0* s)
     d8 = s->d8;
     wc = s->wc;
     la.LA_71E_0071E0E0::LA_71E_0071E0E0();
-    N_71E_0071E0E0* n = (N_71E_0071E0E0*)Alloc_0090CF54_0071E0E0(0x28);
+    N_71E_0071E0E0* n = (N_71E_0071E0E0*)RZSTLAlloc(0x28);
     n->next = n;
     N_71E_0071E0E0* c_136 = n;
     *(&c_136->prev) = c_136;
@@ -36,12 +35,11 @@ S_71E_0071E0E0* S_71E_0071E0E0::Copy(const S_71E_0071E0E0* s)
         Tag_71E_0071E0E0 tag;
         {
             N_71E_0071E0E0* a_122 = s->la.head->next;
-            N_71E_0071E0E0* c_169 = n->next;
-            la.Ins(It_71E_0071E0E0(c_169), a_122, s->la.head, &tag);
+            la.Ins(It_71E_0071E0E0(n->next), a_122, s->la.head, &tag);
         }
     }
     lb.head = 0;
-    n = (N_71E_0071E0E0*)Alloc_0090CF54_0071E0E0(0x34);
+    n = (N_71E_0071E0E0*)RZSTLAlloc(0x34);
     n->next = n;
     n->prev = n;
     N_71E_0071E0E0* *ps_head = &lb.head;
@@ -60,8 +58,7 @@ S_71E_0071E0E0* S_71E_0071E0E0::Copy(const S_71E_0071E0E0* s)
     }
     w18 = s->w18;
     w1a = s->w1a;
-    unsigned char c_147 = c1c;
-    unsigned char c_47 = c_147;
+    unsigned char c_47 = c1c;
     c1c = s->c1c;
     c1d = s->c1d;
     c1e = s->c1e;

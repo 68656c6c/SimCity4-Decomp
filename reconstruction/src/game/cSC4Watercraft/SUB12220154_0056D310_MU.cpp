@@ -82,4 +82,3 @@ bool cSC4Watercraft_0056D310::DoPlayerDriveTick(float dt)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

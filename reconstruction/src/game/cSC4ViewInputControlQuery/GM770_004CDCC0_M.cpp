@@ -1,4 +1,3 @@
-//@@block 004CDCC0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,7 +6,7 @@
 #define V64 V16 V16 V16 V16
 struct F2Str { char* b; char* e; char* cap; void append(F2Str*); };
 struct F2Rz { void* vt; F2Str s; int x; F2Rz(); F2Rz(F2Str*, int, int); ~F2Rz(); };
-struct F2Buf { int a; int key; char pad_0xad[0x28]; F2Buf(int, int, int, int, int); F2Buf(F2Rz*, int, int); ~F2Buf(); };
+struct F2Buf { int a; int key; char unknown_0x08[0x28]; F2Buf(int, int, int, int, int); F2Buf(F2Rz*, int, int); ~F2Buf(); };
 struct F2Inner { V16 V4 V1 V1 V1 virtual void Show(); V16 V16 V4 V4 V4 V1 virtual void Hide(); };
 struct F2Win;
 struct F2Ar { F2Win* p; void** PP(); };
@@ -15,11 +14,22 @@ struct F2Win {
     V1 V1 virtual void Release(); virtual void* Inner(); virtual void SetImage(int); V4 V1 V1 virtual F2Win* Root();
     V16 V4 V4 V1 virtual char GetChild(char*, unsigned, void**);
 };
-struct F2Lot { V4 V4 V1 V4 V4 V4 V1 virtual int Icon(); virtual F2Str* Name(); };
-struct F2Mgr { V4 V4 V1 virtual F2Lot* Find(void*); };
+struct F2Lot {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual int Icon(); virtual F2Str* Name(); };
+struct F2Mgr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual F2Lot* Find(void*); };
 struct F2View { V64 V4 V1 V1 V1 virtual F2Mgr* Mgr(); };
 struct F2Res { V16 V16 V16 V4 V4 V4 V1 virtual void Path(F2Rz*); };
-struct F2Occ { virtual char QI(unsigned, void**); V1 virtual void Release(); };
+struct F2Occ { virtual char QI(unsigned, void**); virtual void vfn_0x04(); virtual void Release(); };
 extern F2View* DAT_00b43cec;
 extern F2Res* DAT_00b43c94;
 extern "C" char FUN_009afcfe(F2Win*, char*, int, int);

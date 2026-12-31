@@ -70,4 +70,3 @@ cWinGen_0099B6A5::cWinGen_0099B6A5()
 	SetFlag(1, true);
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

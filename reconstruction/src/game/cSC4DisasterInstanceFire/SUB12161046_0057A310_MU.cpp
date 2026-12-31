@@ -1,4 +1,3 @@
-//@@block 0057A310
 #include <vector>
 #include "cRZTimer.h"
 #define VP_(a,b) a##b
@@ -7,11 +6,20 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct IRefF_0057A310 { V1 virtual void AddRef(); virtual void Release(); };
-struct IReg2_0057A310 { V4 V4 virtual void Add(void* p); };
-struct IReg_0057A310 { V4 V1 V1 V1 virtual IReg2_0057A310* Find(unsigned id); };
+struct IRefF_0057A310 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
+struct IReg2_0057A310 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void Add(void* p); };
+struct IReg_0057A310 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual IReg2_0057A310* Find(unsigned id); };
 struct IAppF_0057A310 { V64 V4 V4 virtual IReg_0057A310* GetReg(); V16 V4 virtual int GetA(); virtual int GetB(); };
-struct IMsgF_0057A310 { V4 V1 virtual void Sub(void* who, unsigned id); };
+struct IMsgF_0057A310 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Sub(void* who, unsigned id); };
 extern IAppF_0057A310* g_b43cec_0057A310;
 extern IRefF_0057A310* g_b43d00_0057A310;
 extern IMsgF_0057A310* g_b43ccc_0057A310;
@@ -22,7 +30,7 @@ struct OFBase2_0057A310 { virtual void g0_0057A310(); };
 struct OccFilter_0057A310 : OFBase1_0057A310, OFBase2_0057A310 { int x8; OccFilter_0057A310(); };
 struct IdFilter_0057A310 : OccFilter_0057A310 { std::vector<unsigned long> ids; virtual void f0_0057A310(); virtual void g0_0057A310(); };
 struct FireBase0_0057A310 { virtual void b0_0057A310(); int b4; };
-struct ISimSub_0057A310 { V4 virtual void Run(); virtual bool Init(); };
+struct ISimSub_0057A310 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Run(); virtual bool Init(); };
 struct IFireB_0057A310 { virtual void c0_0057A310(); };
 struct IFireMsg_0057A310 { virtual void d0_0057A310(); };
 struct FireFull_0057A310 : FireBase0_0057A310, ISimSub_0057A310, IFireB_0057A310, IFireMsg_0057A310 {
@@ -80,5 +88,3 @@ bool FireFull_0057A310::Init()
     return true;
 }
 #pragma code_seg()
-// submitted: wave16-b; model claude-opus-5-5
-// submitted: ploppable-llama; model claude-opus-5-5

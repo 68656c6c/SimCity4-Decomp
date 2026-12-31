@@ -58,10 +58,10 @@ protected:
 	uint32_t refCount;
 };
 extern "C" unsigned FUN_0090fe93_00673A70(const char *);
-template<int N> struct Idx_00673A70 {};
-template<int N> struct Fill : Fill<N-1> { virtual void f(Idx_00673A70<N>); };
-template<> struct Fill<0> { virtual void f(Idx_00673A70<0>); };
-struct A818_00673A70 : Fill<4> { virtual const char *Get(); };
+struct A818_00673A70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual const char *Get(); };
 struct M2818_00673A70 { cRZString_818_00673A70 &Item(const unsigned char &id); };   // 0x671ea0
 struct M1818_00673A70 { M2818_00673A70 &Get(const unsigned &key); };   // 0x673810
 extern M1818_00673A70 DAT_00b468f4_00673A70;

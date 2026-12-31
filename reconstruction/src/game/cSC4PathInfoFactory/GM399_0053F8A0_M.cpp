@@ -259,6 +259,3 @@ bool cSC4PathInfoFactory::SerialRead(cIGZPersistResource &resource, cIGZPersistD
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4PathInfoFactory/GM399_0053F8A0_M.cpp
-// merge-vas: 00542900

@@ -1,4 +1,3 @@
-//@@block 00477270
 extern void* const vt_a8ce60_00477270[];
 extern void* const vt_a8ce28_00477270[];
 extern void* const vt_a8cda0_00477270[];

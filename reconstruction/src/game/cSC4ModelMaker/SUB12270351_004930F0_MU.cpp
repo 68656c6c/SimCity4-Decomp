@@ -16,7 +16,8 @@ extern float DAT_00b216f8_004930F0;   // 0xB216F8, unset component, not in the i
 class cISC4Camera_004930F0
 {
 public:
-	VFN4_004930F0(0x0) VFN4_004930F0(0x1)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20_004930F0(); virtual void vfn_0x24_004930F0();
 	virtual void GetPosition(cS3DVector3 &position);      // +0x28
 };
@@ -26,7 +27,9 @@ class cISC4Occupant_004930F0 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_004930F0();
-	VFN4_004930F0(0x1) VFN4_004930F0(0x2) VFN4_004930F0(0x3)
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void vfn_0x40_004930F0(); virtual void vfn_0x44_004930F0(); virtual void vfn_0x48_004930F0();
 	virtual cIGZUnknown *GetPlaceableObject();                      // +0x4c
 };
@@ -117,4 +120,3 @@ void cSC4ModelMaker_004930F0::CameraMoved()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

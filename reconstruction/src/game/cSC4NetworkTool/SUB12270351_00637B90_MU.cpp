@@ -1,4 +1,3 @@
-//@@block 00637B90
 #include <vector>
 struct HeightRange_00637B90 {
     float low, high;
@@ -120,4 +119,3 @@ void cSC4NetworkTool_00637B90::ApplyPlaneConstraintToRegularCells(std::vector<tI
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

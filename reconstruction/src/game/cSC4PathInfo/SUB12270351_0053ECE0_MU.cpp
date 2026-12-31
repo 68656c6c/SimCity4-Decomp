@@ -1,4 +1,3 @@
-//@@block 0053ECE0
 #pragma intrinsic(sqrt)
 #include <hash_map>
 #include <vector>
@@ -56,4 +55,3 @@ int cSC4PathInfo_0053ECE0::SnapPointToAnyPath(cS3DVector3 &point, unsigned long 
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

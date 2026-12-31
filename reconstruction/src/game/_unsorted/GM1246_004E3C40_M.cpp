@@ -1,4 +1,3 @@
-//@@block 004E3C40
 struct I2_4e3c40 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual unsigned char Get(int, int); };
 struct I1_4e3c40 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void vfn_0x1c(); virtual I2_4e3c40* Sub(); };
 extern I1_4e3c40* g_b43d88_4e3c40;

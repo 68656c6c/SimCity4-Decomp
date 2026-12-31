@@ -1,14 +1,14 @@
 struct G148_Pair_0048CD60 { int a, b; };
 struct G148_O_0048CD60 { virtual void o0(); virtual void Slot1(); virtual void Slot2(); };
 struct G148_L_0048CD60 { G148_L_0048CD60 *next, *prev; };
-void __cdecl G148_Free_0090CF63(void*);
+void RZSTLFree(void *block);
 inline G148_Pair_0048CD60* G148_Copy_0048CD60(G148_Pair_0048CD60* b, G148_Pair_0048CD60* e, G148_Pair_0048CD60* d)
 {
     for (int n = e - b; n > 0; --n) { *d = *b; ++b; ++d; }
     return d;
 }
 struct G148_C_0048CD60 {
-    char pad_0xad[0x6c];
+    char unknown_0x00[0x6c];
     G148_O_0048CD60 o;
     int padx;
     G148_L_0048CD60* lst;
@@ -25,7 +25,7 @@ void G148_C_0048CD60::F()
     while (n != lst) {
         G148_L_0048CD60* c = n;
         n = n->next;
-        G148_Free_0090CF63(c);
+        RZSTLFree(c);
     }
     lst->next = lst;
     lst->prev = lst;

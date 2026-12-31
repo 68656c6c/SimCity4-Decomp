@@ -11,4 +11,3 @@ void cSCPropertyHolder::CopyAddProperty(cISCProperty *property, bool unused)
 	copy->Release();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

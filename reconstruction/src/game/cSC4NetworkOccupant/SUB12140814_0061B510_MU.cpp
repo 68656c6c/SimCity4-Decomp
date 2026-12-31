@@ -1,10 +1,8 @@
-//@@block 0061B510
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #define F724_0061B510(p,T,o) (*(T*)((char*)(p)+(o)))
 struct Key724_0061B510 { unsigned a, b, c; };
 struct Rect724_0061B510 { int a, b, c, d; };
@@ -16,21 +14,41 @@ struct Path724_0061B510 {
     V4 V4 V1 V1 virtual void f40(void*);
 };
 struct Res724_0061B510 {
-    V1 V1 virtual void release();
-    V4 V4 V4 V1 virtual char f16();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c();
+    virtual char f16();
     virtual void f17(int);
-    V4 V1 V1 virtual Res724_0061B510* f24();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual Res724_0061B510* f24();
     virtual Path724_0061B510* f25(void*);
 };
-struct ResMgr724_0061B510 { V1 V1 V1 virtual void f3(Key724_0061B510*, unsigned, Res724_0061B510**, int, int); };
+struct ResMgr724_0061B510 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void f3(Key724_0061B510*, unsigned, Res724_0061B510**, int, int); };
 extern ResMgr724_0061B510* DAT_00b45254_0061B510;
-struct NM724_0061B510 { V4 V4 V4 V1 V1 V1 virtual unsigned f15(unsigned); };
+struct NM724_0061B510 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual unsigned f15(unsigned); };
 extern "C" NM724_0061B510* FUN_00602680_0061B510();
 extern "C" void* __cdecl memset(void*, int, unsigned);
 #pragma intrinsic(memset)
-struct Itf724_0061B510 { V4 V4 virtual void f8(void*); };
+struct Itf724_0061B510 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void f8(void*); };
 struct NetOcc724_0061B510 {
-    V16 V4 V1 V1 V1 virtual unsigned f23_0061B510();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual unsigned f23_0061B510();
     Path724_0061B510* GetPathInfo();
 };
 #pragma code_seg(".text$0061B510")
@@ -95,5 +113,3 @@ Path724_0061B510* NetOcc724_0061B510::GetPathInfo()
     return F724_0061B510(this, Path724_0061B510*, 0x140);
 }
 #pragma code_seg()
-
-// submitted: noratheexplora

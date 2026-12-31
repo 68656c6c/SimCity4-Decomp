@@ -1,13 +1,16 @@
-//@@block 0075DE60
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct cMap_0075DE60 { V4 V1 V1 virtual char IsValid(int x, int z); };
-struct cFireMgr_0075DE60 { V4 V1 virtual void Ignite(int x, int z, int a, int b, int c); V1 virtual void Extinguish(int x, int z); V1 virtual void Update(int n); };
+struct cMap_0075DE60 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual char IsValid(int x, int z); };
+struct cFireMgr_0075DE60 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Ignite(int x, int z, int a, int b, int c); virtual void vfn_0x18(); virtual void Extinguish(int x, int z);
+    virtual void vfn_0x20();
+    virtual void Update(int n); };
 extern cMap_0075DE60 *DAT_00b43d7c_0075DE60;
 struct cSTEVolcanoLava_0075DE60 {
-    char pad_0xad[0x38]; int width; char pad_0x3c[0x13c - 0x3c]; cFireMgr_0075DE60 *fire;
+    char unknown_0x00[0x38]; int width; char pad_0x3c[0x13c - 0x3c]; cFireMgr_0075DE60 *fire;
     void SetThingsOnFire(int cell, float t, float dt);
 };
 #pragma code_seg(".text$0075DE60")

@@ -123,4 +123,3 @@ bool cRZLanguageUtility_0092901A::MakeMoneyString(int64_t value, cIGZString &out
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -45,4 +45,3 @@ void FUN_0086BE90(int channelIndex)
     channel->state = 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

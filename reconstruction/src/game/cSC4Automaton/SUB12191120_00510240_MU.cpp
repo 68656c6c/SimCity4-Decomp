@@ -23,4 +23,3 @@ bool cSC4Automaton_00510240::PlayAnim(unsigned offset)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model GPT-6

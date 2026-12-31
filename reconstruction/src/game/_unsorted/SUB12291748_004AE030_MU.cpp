@@ -50,4 +50,3 @@ bool cSC4TrafficNetworkMap_004AE030::ConnectionExists(int x, int z, uint8_t edge
 	return found;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

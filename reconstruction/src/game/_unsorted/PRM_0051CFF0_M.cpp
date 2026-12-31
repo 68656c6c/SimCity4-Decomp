@@ -35,4 +35,3 @@ int cOwner_0051CFF0::GetValue(unsigned int key)
 	return value;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

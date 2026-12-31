@@ -105,4 +105,3 @@ bool cSC4WaterPathFinder_007249D0::DoMessage(cIGZMessage2Standard_007249D0 *mess
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

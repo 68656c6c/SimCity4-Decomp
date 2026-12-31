@@ -245,4 +245,3 @@ bool cSC4ModelRegEffects_005E6160::UpdateTransforms()
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -16,4 +16,3 @@ void K4B_Map_4B66C0_004B66C0::GetNames(std::list<cRZString> *out)
         out->push_back(*it++);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

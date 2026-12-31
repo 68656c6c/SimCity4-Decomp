@@ -78,4 +78,3 @@ int cSC4EffectsCollection_58AC_0058AC10::AddComponentDescription(const char *nam
     return index;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

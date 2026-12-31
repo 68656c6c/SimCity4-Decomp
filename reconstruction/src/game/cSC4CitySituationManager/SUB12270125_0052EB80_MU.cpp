@@ -321,4 +321,3 @@ bool cSC4CitySituationManager_0052EB80::DoMessage(cIGZMessage2Standard_0052EB80 
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

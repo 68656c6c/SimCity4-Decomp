@@ -98,4 +98,3 @@ int gimex_A42260_00A42260(Pixel32_00A42260 *dst, int pitch, MacroblockHeader_00A
 	return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

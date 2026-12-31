@@ -1,4 +1,3 @@
-//@@block 00514FC0
 extern const float DAT_00a81054_00514FC0;
 extern const float DAT_00a93624_00514FC0;
 struct FS5_00514FC0 { float f; short s; };

@@ -88,4 +88,3 @@ bool cGZStringCommandGenerator_0092B139::ConvertStringToCommand(const char *text
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

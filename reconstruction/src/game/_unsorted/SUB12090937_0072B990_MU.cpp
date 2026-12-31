@@ -57,21 +57,23 @@ struct cCell_0072F8E0
 class cGridObject_0072F8E0
 {
 public:
-	SLOT(00) SLOT(04)
+	virtual void vfn_0x00(); virtual void vfn_0x04();
 	virtual unsigned int Release();                             // +0x08
-	SLOT(0c) SLOT(10) SLOT(14) SLOT(18)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void Remove();                                      // +0x1c
-	SLOT4(2) SLOT(30) SLOT(34)
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual void GetBounds(cCellRect *bounds);         // +0x38
-	SLOT(3c) SLOT4(4) SLOT(50) SLOT(54) SLOT(58)
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual int GetType();                                      // +0x5c
-	SLOT(60)
+	virtual void vfn_0x60();
 	virtual int IsRegistered();                                 // +0x64
 };
 class cObjectInfo_0072F8E0
 {
 public:
-	SLOT(00) SLOT(04)
+	virtual void vfn_0x00(); virtual void vfn_0x04();
 	virtual unsigned int Release();                             // +0x08
 	virtual int GetValue(int kind, int index);                  // +0x0c
 };
@@ -92,13 +94,20 @@ public:
 class cObjectListener_0072F8E0
 {
 public:
-	SLOT4(0) SLOT4(1) SLOT(20) SLOT(24) SLOT(28)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void ObjectChanged(cGridObject_0072F8E0 *object);   // +0x2c
 };
 class cValueSink_0072F8E0
 {
 public:
-	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT(50)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50();
 	virtual void SetValue(int value);                           // +0x54
 };
 struct cCellEntry_0072F8E0
@@ -204,6 +213,3 @@ void cCellGrid_0072F8E0::RemoveObject(cGridObject_0072F8E0 *object)
 	object->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/SUB12090937_0072B990_MU.cpp
-// merge-vas: 0072F8E0

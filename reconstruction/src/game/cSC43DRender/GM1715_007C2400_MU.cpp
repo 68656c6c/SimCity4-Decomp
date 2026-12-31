@@ -1,10 +1,4 @@
 // 007C2400: repeated (float)rc[i] and -z expressions (cl CSE spills to dead param slots) + thiscall
-//@@block 007C2400
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct DCq_007C2400 {
     void FUN_007d3ef0(int, int);
     void FUN_007d2760(int);
@@ -16,8 +10,15 @@ struct DCq_007C2400 {
 };
 struct Vtxq_007C2400 { float x, y, z, u, v; };
 struct Objq_007C2400 {
-    V16 V4 V4 V1 virtual void f25_007C2400();
-    char pad_0xad[0x118 - 4 * 0 - 0];
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60();
+    virtual void f25_007C2400();
+    char unknown_0x04[0x118 - 4 * 0 - 0];
     DCq_007C2400* dc;
     void DrawTexturedViewportRectangle(int *rc, int tex, float z, int mask, int tflag);
 };

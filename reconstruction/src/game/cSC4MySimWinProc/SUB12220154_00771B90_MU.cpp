@@ -10,7 +10,7 @@
 class cIMainWindowOwner_00771B90   // TODO(layout): only the slot used here
 {
 public:
-	SLOT_00771B90(00) SLOT_00771B90(04) SLOT_00771B90(08)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cIGZWin *GetMainWindow();                  // +0x0c
 };
 class cIGZService000005A4_00771B90
@@ -26,26 +26,29 @@ cIGZService000005A4_00771B90 *RZGetService000005A4_00771B90();           // 0x00
 class cIMessageTarget_00771B90
 {
 public:
-	SLOT_00771B90(00) SLOT_00771B90(04) SLOT_00771B90(08)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual void DoMessage(cGZMessage &message);       // +0x0c
 };
 class cIMessageTargetOwner_00771B90
 {
 public:
-	SLOT_00771B90(00) SLOT_00771B90(04) SLOT_00771B90(08)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cIMessageTarget_00771B90 *GetTarget();              // +0x0c
 };
 class cIPeriodicObject_00771B90   // called for every button message
 {
 public:
-	SLOT4_00771B90(0) SLOT4_00771B90(1) SLOT_00771B90(20) SLOT_00771B90(24)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28();
 };
 
 class cISC4Advisor
 {
 public:
-	SLOT4_00771B90(0) SLOT4_00771B90(1)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual const cIGZString *GetName();               // +0x20
 };
 class cSC4MySimBase_00771B90
@@ -268,4 +271,3 @@ bool cSC4MySimWinProc_00771B90::DoWinProcMessage(cIGZWin *win, cGZMessage &messa
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

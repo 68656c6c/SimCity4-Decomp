@@ -1,6 +1,6 @@
 struct G143R_00727F90 { int x, y, w, h; };
 struct cSC4WeatherSimulator_00727F90 {
-    char pad_0xad[0x28]; void *sub;
+    char unknown_0x00[0x28]; void *sub;
     void Call_00726BF0(G143R_00727F90 *r);
     void UpdateMoisture(const G143R_00727F90 *r);
 };

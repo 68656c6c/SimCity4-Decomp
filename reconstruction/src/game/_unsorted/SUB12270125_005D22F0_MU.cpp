@@ -57,4 +57,3 @@ bool cSC4DBSegmentIStream_005D22F0::Open(cISC4DBSegment *segment, const cGZPersi
 	return mIsOpen;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

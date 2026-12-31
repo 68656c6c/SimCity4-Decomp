@@ -4,16 +4,32 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct Info745_004AEC70 { int type; unsigned kind; };
-struct Sub745_004AEC70 { V4 V4 V1 V1 V1 virtual Info745_004AEC70 *f11(); };
+struct Sub745_004AEC70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual Info745_004AEC70 *f11(); };
 struct Occ745_004AEC70 {
     V16 V16 V4 V1 virtual char f37();
     V1 V1 V1 virtual int f41();
     V4 V1 V1 virtual Sub745_004AEC70 *f48();
     V4 V1 V1 V1 virtual unsigned short f56(int);
 };
-struct Map745_004AEC70 { V4 V1 V1 virtual Occ745_004AEC70 *f6(int, int, int); };
+struct Map745_004AEC70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual Occ745_004AEC70 *f6(int, int, int); };
 struct App745_004AEC70 { V16 V16 V1 virtual Map745_004AEC70 *f33(); };
-struct Mgr745_004AEC70 { V16 V4 V4 V4 V1 V1 virtual int f30(int, int); };
+struct Mgr745_004AEC70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual int f30(int, int); };
 struct Out745_004AEC70 { int pad[8]; unsigned f20; unsigned f24; unsigned f28; unsigned short f2c[8]; };
 extern App745_004AEC70 *DAT_00b43cec_004AEC70;
 extern Mgr745_004AEC70 *DAT_00b43d68_004AEC70;
@@ -142,4 +158,3 @@ char Grid745_004AEC70::F(int x, int y, unsigned char idx, Out745_004AEC70 *out)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora

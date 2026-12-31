@@ -3,10 +3,13 @@
 class cISC4SimGridUint16_006E31C0
 {
 public:
-	VFN4_006E31C0(0x0)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10_006E31C0(); virtual void vfn_0x14_006E31C0(); virtual void vfn_0x18_006E31C0();
 	virtual uint16_t GetCellValue(int cellX, int cellZ);  // +0x1c
-	VFN4_006E31C0(0x2) VFN4_006E31C0(0x3) VFN4_006E31C0(0x4) VFN4_006E31C0(0x5)
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60_006E31C0(); virtual void vfn_0x64_006E31C0();
 	virtual bool SetCellValue(int cellX, int cellZ, uint16_t value);   // +0x68
 };
@@ -55,4 +58,3 @@ void cSC4PollutionSimulator_006E31C0::SetIsActiveLandfill(int cellX, int cellZ, 
 		}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

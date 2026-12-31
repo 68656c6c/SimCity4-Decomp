@@ -1,4 +1,3 @@
-//@@block 0057CA60
 #include <vector>
 #include <utility>
 struct IOcc_0057CA60_0057CA60 { virtual bool QueryInterface(unsigned id, void **out); virtual int AddRef(); virtual int Release(); };
@@ -13,7 +12,7 @@ struct IOccMgr_0057CA60_0057CA60 {
 extern IOccMgr_0057CA60_0057CA60 *DAT_00b43d0c_0057CA60;
 typedef std::vector<std::pair<int, int> > CellVec_0057CA60_0057CA60;
 struct cSC4DisasterInstancePipeBurst_0057CA60_0057CA60 {
-    char pad_0xad[0x20];
+    char unknown_0x00[0x20];
     unsigned type;
     bool StartLeakAtPipe_0057CA60(IPipe_0057CA60_0057CA60 *p);
     IPipe_0057CA60_0057CA60 *GetPipeAtLocation_0057CA60(int x, int z)

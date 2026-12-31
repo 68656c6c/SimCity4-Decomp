@@ -6,12 +6,11 @@ struct S28 { int v[7]; };
 struct TagH {};
 struct TagRA {};
 void Construct24(S24 *p, const S24 *src);   // 0x9090FC
-template<int N> struct Idx {};
-template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template<> struct Fill<0> {};
 struct cInfoH { char pad[0x34]; int f34; int f38; };
-struct cWinH : Fill<12>
-{
+struct cWinH {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
 	virtual cInfoH *S12() = 0;
 	virtual void S13() = 0; virtual void S14() = 0; virtual void S15() = 0; virtual void S16() = 0;
 	virtual void S17() = 0;

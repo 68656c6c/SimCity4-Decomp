@@ -1,4 +1,3 @@
-//@@block 004DFBE0
 #include <list>
 struct Rec4DF_004DFBE0 { int d[0x58 / 4]; Rec4DF_004DFBE0(const Rec4DF_004DFBE0 &o); ~Rec4DF_004DFBE0(); };
 struct Lock4DF_004DFBE0 { virtual void v0_004DFBE0(); virtual void Lock(); virtual void Unlock(); };

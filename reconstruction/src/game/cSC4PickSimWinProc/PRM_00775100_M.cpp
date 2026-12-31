@@ -1,4 +1,3 @@
-//@@block 00775100
 struct Tag5 {};
 extern "C" void* __cdecl memmove(void* d, const void* s, unsigned int n);
 struct Str5 {

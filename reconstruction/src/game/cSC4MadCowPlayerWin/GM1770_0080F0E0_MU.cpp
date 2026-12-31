@@ -1,4 +1,3 @@
-//@@block 0080F0E0
 extern int t608_3[], t808_3[], ta08_3[], tcf8_3[], t130_3[], t750_3_0080F0E0[];
 #pragma code_seg(".text$0080F0E0")
 void __stdcall FUN_0080f0e0_0080F0E0(const signed char* src, int* dst, int n)

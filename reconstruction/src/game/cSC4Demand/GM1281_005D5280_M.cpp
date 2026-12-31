@@ -1,4 +1,3 @@
-//@@block 005D5280
 struct __declspec(novtable) G1281I_5280 { virtual void i0() = 0; };
 struct G1281R_5280 { virtual void r0(); G1281R_5280() {} };
 struct G1281D_5280 : G1281I_5280, G1281R_5280 {

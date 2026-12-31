@@ -117,6 +117,3 @@ cS3DCamera::cS3DCamera()
     farPlane = 2.0f;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC43DRender/SUB12262228_007FF190_MU.cpp
-// merge-vas: 007FF930

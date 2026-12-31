@@ -1,6 +1,5 @@
 #include <vector>
 #include <stddef.h>
-#define V1(n) virtual void n();
 struct cSC4TripNodeHashMap { cSC4TripNodeHashMap(); };
 struct cSC4PathIdVector : std::vector<int> {
     void resize(unsigned n, const int &value);
@@ -53,4 +52,3 @@ cSC4PathFinder::cSC4PathFinder()
 {
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

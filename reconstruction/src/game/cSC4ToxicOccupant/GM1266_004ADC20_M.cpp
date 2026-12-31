@@ -1,4 +1,3 @@
-//@@block 004ADC20
 typedef unsigned int uint;
 extern uint DAT_00b217e0;
 struct G1266I_004ADC20 { virtual void a0() = 0; };

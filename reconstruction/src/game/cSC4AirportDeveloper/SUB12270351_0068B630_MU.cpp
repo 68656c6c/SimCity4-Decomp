@@ -89,4 +89,3 @@ void cSC4AirportDeveloper_0068B630::DoMonthlyTick()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

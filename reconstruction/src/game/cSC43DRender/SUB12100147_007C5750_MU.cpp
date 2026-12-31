@@ -14,4 +14,3 @@ E_7C5750_007C5750 *UCopy_007C5750_007C5750(E_7C5750_007C5750 *first, E_7C5750_00
     return cur;
 }
 #pragma code_seg()
-// submitted: d1-b; model claude-fable-5-2

@@ -41,4 +41,3 @@ int32_t cPieLineWindow_009B43C6::GetPosition(uint32_t index)
 	return mPlotArea.bottom - (int32_t)((float)mPlotArea.Height() * index / (count - 1));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

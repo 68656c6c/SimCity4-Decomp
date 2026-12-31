@@ -1,7 +1,4 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_0077E440 { T v; W_prmw_0077E440() {} W_prmw_0077E440(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0077E440 &operator=(T x) { v = x; return *this; } };
-// ---- end generated types ----
-//@@block 0077E440
 #include <vector>
 void __cdecl operator delete[](void*);
 struct G991_IUnk_0077E440 { virtual void v0_0077E440(); virtual void v1_0077E440(); virtual void Release(); };
@@ -11,9 +8,9 @@ struct G991_VecR_0077E440 { int* f; int* l; int* e; int* erase(int* a, int* b); 
 struct G991_VecQ_0077E440 { short* f; short* l; short* e; short* erase(short* a, short* b); __forceinline void clear() { erase(f, l); } };
 struct G991_Win_0077E440 {
     virtual void v0_0077E440(); virtual void v1_0077E440(); virtual void v2_0077E440();
-    int m4; W_prmw_0077E440<bool> m8; G991_IUnk_0077E440* m0c; G991_IUnk_0077E440* m10; char pad_0xad14[0x18];
+    int m4; W_prmw_0077E440<bool> m8; G991_IUnk_0077E440* m0c; G991_IUnk_0077E440* m10; char unknown_0x14[0x18];
     G991_VecS_0077E440 v2c; G991_VecS_0077E440 v38; G991_VecR_0077E440 v44; G991_VecQ_0077E440 v50; std::vector<std::pair<int,int> > v5c; G991_VecS_0077E440 v68; std::vector<unsigned> v74;
-    char pad_0xad80[0x24]; void* pa4; void* pa8;
+    char unknown_0x80[0x24]; void* pa4; void* pa8;
     unsigned char on_shutdown(int);
 };
 #pragma code_seg(".text$0077E440")
@@ -49,8 +46,7 @@ unsigned char G991_Win_0077E440::on_shutdown(int)
         {
             G991_IUnk_0077E440* p = m10;
             m10 = 0;
-            G991_IUnk_0077E440* c_3 = p;
-            c_3->Release();
+            p->Release();
         }
         v2_0077E440();
     }

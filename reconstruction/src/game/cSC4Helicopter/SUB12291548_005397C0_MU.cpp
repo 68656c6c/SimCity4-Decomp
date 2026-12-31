@@ -121,4 +121,3 @@ void cSC4Helicopter_005397C0::NextFrame(HELI_DATA_005397C0 *data, float seconds)
 		data->elapsed = seconds + data->elapsed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

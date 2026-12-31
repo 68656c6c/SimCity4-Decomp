@@ -41,7 +41,6 @@ __forceinline const float &Max(const float &a, const float &b) { return (a < b) 
 typedef std::vector<cS3DVector3> tWirePoints_0064D510;
 typedef std::vector<tWirePoints_0064D510> tWireList_0064D510;
 
-#define VFN4(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 extern cISTETerrain *DAT_00b43cf4_0064D510;
 
 class cISC4PowerPoleOccupant
@@ -57,7 +56,9 @@ public:
 class cISC4Occupant
 {
 public:
-	VFN4(0x00) VFN4(0x01) VFN4(0x02)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual void PostOccupantMessage(uint32_t change, int data);          // +0x3c
 };
@@ -302,8 +303,3 @@ void cSC4PowerPoleOccupant::ConnectTo(cSC4PowerPoleOccupant *other, const tWireM
 	mConnections.push_back(connection);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// submitted: draft8-a; model claude-opus-5-5
-// fixes-bug: old draft used z2 before computing it, double 0.01/0.5 literals and wrong store order; params are two JVec_0064A6C0 by value
-// submitted: wave3-b; model claude-opus-5-5
-// submitted: noratheexplora; model Claude Opus 5.6

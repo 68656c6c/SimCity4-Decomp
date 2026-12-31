@@ -109,6 +109,3 @@ void cSC4CameraControl_007CCC60::UpdateScrollBounds()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/std/PRM_007CBCE0_M.cpp
-// merge-vas: 007CCC60

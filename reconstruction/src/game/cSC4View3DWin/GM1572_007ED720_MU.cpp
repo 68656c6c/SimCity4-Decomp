@@ -1,17 +1,21 @@
-//@@block 007ED720
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Obj650_007ED720 { V1 virtual void AddRef(); virtual void Release(); };
-struct Snd650_007ED720 : Obj650_007ED720 { V4 virtual void v1c(int, unsigned, int); };
+struct Obj650_007ED720 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
+struct Snd650_007ED720 : Obj650_007ED720 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void v1c(int, unsigned, int); };
 struct Msg650_007ED720 {
-  V1 virtual void AddRef(); virtual void Release(); V1 V1
-  virtual void v14(unsigned); V4 V1 virtual void v2c(int);
+  virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+  virtual void v14(unsigned);
+      virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+      virtual void vfn_0x28();
+      virtual void v2c(int);
   Msg650_007ED720* ctor();
 };
-struct Poster_007ED720 { V4 virtual void v10(Msg650_007ED720*, int); };
+struct Poster_007ED720 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void v10(Msg650_007ED720*, int); };
 struct Ctx650_007ED720 { char pad_u1[0xc]; int mc; };
 struct Zoom650_007ED720 {
   V16 V16 V4 V4 V4 V1 V1 V1 virtual float vbc(); virtual void vc0(int, unsigned);

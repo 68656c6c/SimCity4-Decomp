@@ -236,4 +236,3 @@ void cSC4App_0044CE40::DoPreferencesChanged(bool applySystemSettings)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

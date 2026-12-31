@@ -97,4 +97,3 @@ int __stdcall JP2_write_A05810_00A05810(GINSTANCE *instance, const GINFO *info, 
 	return ok;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

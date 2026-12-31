@@ -1,29 +1,53 @@
-//@@block 00693450
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct StrB_00693450 { char* p; char* e; char* c; const char* c_str() const { return p; } };
 struct __declspec(novtable) StrI_00693450 { virtual void q(); };
 struct Str_00693450 : StrI_00693450, StrB_00693450 { };
 __forceinline const char* CStr_00693450(const StrB_00693450& b) { return b.p; }
-struct Cz_00693450 { V4 V1 virtual char* Text(); };
-struct Msg_00693450 { V4 virtual unsigned type(); V4 virtual unsigned d9(); V4 V1 virtual Cz_00693450* d15(); };
+struct Cz_00693450 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char* Text(); };
+struct Msg_00693450 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned type();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual unsigned d9();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38();
+    virtual Cz_00693450* d15(); };
 struct Sim_00693450 {
-  V4 V1 virtual void Set(__int64); virtual __int64 Get(); virtual void f1c(int, int); V16 virtual void f60();
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10();
+  virtual void Set(__int64); virtual __int64 Get(); virtual void f1c(int, int);
+      virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+      virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+      virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+      virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+      virtual void f60();
   void FUN_00690450(); void FUN_00690490(); void FUN_0068fe10(); void FUN_00692510(); void FUN_006900f0();
 };
-struct CmdV_00693450 { V16 virtual Str_00693450& arg(int); };
-struct Cmd_00693450 { void* vt; char pad_0xad[0x38]; Cmd_00693450(char*); int FUN_00913e8a(); ~Cmd_00693450(); };
+struct CmdV_00693450 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual Str_00693450& arg(int); };
+struct Cmd_00693450 { void* vt; char unknown_0x04[0x38]; Cmd_00693450(char*); int FUN_00913e8a(); ~Cmd_00693450(); };
 __int64 FUN_0090fc6f_00693450(const char*);
 struct City_00693450 { V16 V4 V1 V1 virtual char f58(); V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V16 V4 V4 virtual float f164(); virtual float f168(); };
 extern City_00693450* DAT_00b43cec_00693450;
 struct Rand_00693450 { double U(); };
 extern Rand_00693450 DAT_00b47b78_00693450;
-struct Dis_00693450 { V4 V1 V1 virtual int f18(int, int); };
-struct Dm_00693450 { V4 V1 V1 V1 virtual Dis_00693450* f1c(unsigned); };
+struct Dis_00693450 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual int f18(int, int); };
+struct Dm_00693450 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Dis_00693450* f1c(unsigned); };
 extern Dm_00693450* DAT_00b43d3c_00693450;
 extern float DAT_00a94d54_00693450;
 struct BS_00693450 { char pad_0x0[0x4c]; int f_0x4c; char pad_0x50[0x7fc]; char f_0x84c;  char DoMessage(Msg_00693450* m); };
@@ -48,9 +72,8 @@ char BS_00693450::DoMessage(Msg_00693450* m)
         case 0x26d31ec4:
         {
             Sim_00693450* s = (Sim_00693450*)((char*)this - 4);
-            Sim_00693450* c_17 = s;
-            c_17->FUN_00690450();
-            c_17->FUN_00690490();
+            s->FUN_00690450();
+            s->FUN_00690490();
         }
         return 1;
         case 0x230e27ac:
@@ -87,12 +110,10 @@ char BS_00693450::DoMessage(Msg_00693450* m)
                 return 1;
                 case 0x493f4fe6:
                 {
-                    char* a_16 = m->d15()->Text();
-                    Cmd_00693450 c(a_16);
+                    Cmd_00693450 c(m->d15()->Text());
                     if (c.FUN_00913e8a() >= 2)
                     {
-                        const char* a_106 = ((CmdV_00693450*)&c)->arg(1).c_str();
-                        __int64 a_87 = FUN_0090fc6f_00693450(a_106);
+                        __int64 a_87 = FUN_0090fc6f_00693450(((CmdV_00693450*)&c)->arg(1).c_str());
                         ((Sim_00693450*)((char*)this - 4))->Set(a_87);
                         return 1;
                     }
@@ -113,5 +134,3 @@ char BS_00693450::DoMessage(Msg_00693450* m)
     }
     return 1;
 }
-
-// submitted: wave21-b; model claude-opus-5-5

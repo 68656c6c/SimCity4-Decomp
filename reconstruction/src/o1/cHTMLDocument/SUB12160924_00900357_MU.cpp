@@ -133,4 +133,3 @@ bool cHtmlViewR_00900357::Release()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

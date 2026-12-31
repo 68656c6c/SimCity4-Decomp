@@ -28,5 +28,3 @@ bool cSC4AudioAEMSEventSystem_004E16F0_004E16F0::StartSound(int eventType)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the recorded draft clamps an unsigned value with v != 0 (a no-op) and stores a negative handle; the original clamps the signed handle to 0

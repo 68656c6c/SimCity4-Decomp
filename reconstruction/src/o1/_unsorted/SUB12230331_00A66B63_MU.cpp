@@ -12,4 +12,3 @@ MpegSetup_00A66B63::MpegSetup_00A66B63()
     if (DAT_00bb46c4_00A66B63)
         InitAcceleratedTables_00A66B63();
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

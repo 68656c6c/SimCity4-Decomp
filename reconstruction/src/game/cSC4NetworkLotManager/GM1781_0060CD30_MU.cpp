@@ -1,4 +1,3 @@
-//@@block 0060CD30
 #include <vector>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -8,7 +7,16 @@
 struct G1002k_BitRef_0060CD30 { unsigned* p; unsigned m; G1002k_BitRef_0060CD30(); operator bool() const { return (*p & m) != 0; } };
 struct G1002k_BV_0060CD30 { G1002k_BitRef_0060CD30 At(int); };
 struct G1002k_Rect_0060CD30 { int x0, z0, x1, z1; };
-struct G1002k_Ter_0060CD30 { V16 V4 V4 V4 V1 virtual float Height(G1002k_Rect_0060CD30*, int); };
+struct G1002k_Ter_0060CD30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70();
+    virtual float Height(G1002k_Rect_0060CD30*, int); };
 struct G1002k_City_0060CD30 { V16 V16 V4 virtual G1002k_Ter_0060CD30* GetTer(); };
 extern G1002k_City_0060CD30* g1002_b43d68_0060CD30;
 struct G1002k_Cfg_0060CD30 {

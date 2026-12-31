@@ -1,19 +1,6 @@
-//@@block 00496670
-#undef VP_
-#undef VP
-#undef V1
-#undef V4
-#undef V16
-#undef V64
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct U49 {
     virtual bool QI(unsigned, void **); virtual void AddRef(); virtual void Release();
-    V4 virtual int F1c(); V1 virtual int F24(); virtual int F28(); virtual int F2c(); virtual int F30(); V1 virtual int F38();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual int F1c(); virtual void vfn_0x20(); virtual int F24(); virtual int F28(); virtual int F2c(); virtual int F30(); virtual void vfn_0x34(); virtual int F38();
 };
 #pragma code_seg(".text$00496670")
 void __cdecl FUN_00496670(U49 *o, int *state, int *orient)

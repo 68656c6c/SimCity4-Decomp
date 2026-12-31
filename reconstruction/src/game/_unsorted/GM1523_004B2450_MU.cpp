@@ -1,4 +1,3 @@
-//@@block 004B2450
 #include <list>
 struct Q4B2_004B2450 { int d[3]; Q4B2_004B2450(const Q4B2_004B2450 &o); };
 struct W4B2_004B2450 { int w[20]; };

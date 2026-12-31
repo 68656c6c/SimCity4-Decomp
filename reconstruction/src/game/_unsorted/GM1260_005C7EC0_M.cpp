@@ -1,4 +1,3 @@
-//@@block 005C7EC0
 struct N_005C7EC0 { int a; N_005C7EC0 *parent; N_005C7EC0 *left; N_005C7EC0 *right; };
 void __cdecl Free_005C7EC0(void *p);
 struct T_005C7EC0 {

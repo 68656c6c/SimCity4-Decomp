@@ -137,4 +137,3 @@ bool cGZWinPieMenu_009D436D::GZOnMouseMove(int32_t x, int32_t z, uint32_t modifi
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

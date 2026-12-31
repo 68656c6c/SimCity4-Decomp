@@ -2,8 +2,6 @@
 // f36: cGZWinGen family (0x99B485-0x99B6A5), stand-in structs.
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
-#define FLD(t, o) (*(t *)((char *)this + (o)))
-#define VF(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -35,6 +33,7 @@ struct Obj
 	void f999D43();
 	void ctorWin();
 	void ctorCur();
+	char unknown_0x00[0xf4]; uint32_t field_0xf4; char unknown_0xf8[0x18]; void *field_0x110; void *field_0x114; void *field_0x118;
 };
 
 #pragma code_seg(".text$0099B485")
@@ -63,45 +62,43 @@ bool Obj::f99B50F(uint32_t code, bool on)
 	switch (code)
 	{
 	case 1:
-		if (FLD(void *, 0x110))
+		if (field_0x110)
 		{
-			((VS68 *)((VS3 *)FLD(void *, 0x110))->s3())->s68(1, on);
+			((VS68 *)((VS3 *)field_0x110)->s3())->s68(1, on);
 			f99B285();
 		}
 		break;
 	case 2:
-		if (FLD(void *, 0x114))
+		if (field_0x114)
 		{
-			((VS68 *)((VS3 *)FLD(void *, 0x114))->s3())->s68(1, on);
+			((VS68 *)((VS3 *)field_0x114)->s3())->s68(1, on);
 			f99B285();
 		}
 		break;
 	case 4:
-		if (FLD(void *, 0x118))
+		if (field_0x118)
 		{
-			((VS68 *)((VS3 *)FLD(void *, 0x118))->s3())->s68(1, on);
+			((VS68 *)((VS3 *)field_0x118)->s3())->s68(1, on);
 			f99B285();
 		}
 		break;
 	case 0x100:
-		if (FLD(void *, 0x110))
-			((VS68 *)((VS3 *)FLD(void *, 0x110))->s3())->s68(2, !on);
+		if (field_0x110)
+			((VS68 *)((VS3 *)field_0x110)->s3())->s68(2, !on);
 		break;
 	case 0x200:
-		if (FLD(void *, 0x114))
-			((VS68 *)((VS3 *)FLD(void *, 0x114))->s3())->s68(2, !on);
+		if (field_0x114)
+			((VS68 *)((VS3 *)field_0x114)->s3())->s68(2, !on);
 		break;
 	case 0x400:
-		if (FLD(void *, 0x118))
-			((VS68 *)((VS3 *)FLD(void *, 0x118))->s3())->s68(2, !on);
+		if (field_0x118)
+			((VS68 *)((VS3 *)field_0x118)->s3())->s68(2, !on);
 		break;
 	}
 	if (on)
-		FLD(uint32_t, 0xf4) |= code;
+		field_0xf4 |= code;
 	else
-		FLD(uint32_t, 0xf4) &= ~code;
+		field_0xf4 &= ~code;
 	return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cGZWinGenTitleBar/Win99_m.cpp

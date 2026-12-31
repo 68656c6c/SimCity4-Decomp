@@ -1,7 +1,6 @@
-//@@block 00621B40
 #include <vector>
-void *__cdecl FUN_0090cf54(unsigned n);
-void __cdecl FUN_0090cf63(void *p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 template <class T> struct A1316_00621B40 {
     typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
     typedef T &reference; typedef const T &const_reference;
@@ -9,8 +8,8 @@ template <class T> struct A1316_00621B40 {
     template <class U> struct rebind { typedef A1316_00621B40<U> other; };
     A1316_00621B40() {}
     template <class U> A1316_00621B40(const A1316_00621B40<U> &) {}
-    T *allocate(size_type n, const void * = 0) { return n ? (T *)FUN_0090cf54(n * sizeof(T)) : 0; }
-    void deallocate(T *p, size_type) { if (p) FUN_0090cf63(p); }
+    T *allocate(size_type n, const void * = 0) { return n ? (T *)RZSTLAlloc(n * sizeof(T)) : 0; }
+    void deallocate(T *p, size_type) { if (p) RZSTLFree(p); }
     size_type max_size() const { return size_type(-1) / sizeof(T); }
     void construct(T *p, const T &v) { new (p) T(v); }
     void destroy(T *p) { p->~T(); }

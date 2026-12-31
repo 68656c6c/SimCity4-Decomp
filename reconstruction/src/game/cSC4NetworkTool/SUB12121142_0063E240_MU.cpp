@@ -2,8 +2,8 @@
 // network types and hands it to o->s13; 0063E240 is the file-static
 // custom-convention helper that appends one network type name (string in
 // eax, type in ecx), which only compiles that way next to its caller.
-void *__cdecl Alloc_0090CF54_0063E240(unsigned n);
-void __cdecl Free_0090CF63_0063E240(void *p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct Fwd_0063E240 {};
 struct StrPart_0063E240 {
     char *b, *e, *c;
@@ -12,8 +12,8 @@ struct StrPart_0063E240 {
     __forceinline StrPart_0063E240 &AppendSpan(const char *f, const char *l) { Fwd_0063E240 tag; return AppendRange_0063E240(f, l, tag); }
 };
 struct Str_0063E340_0063E240 { void *vt; StrPart_0063E240 s; int z; };
-#define SINIT_0063E240(x) x.s.b = 0; x.s.e = 0; x.s.c = 0; x.s.b = (char *)Alloc_0090CF54_0063E240(8); x.s.e = x.s.b; x.s.c = x.s.b + 8; *x.s.b = 0; x.vt = (void *)0xa80810; x.z = 0;
-#define SFREE_0063E240(x) x.vt = (void *)0xa80810; if (x.s.b) Free_0090CF63_0063E240(x.s.b);
+#define SINIT_0063E240(x) x.s.b = 0; x.s.e = 0; x.s.c = 0; x.s.b = (char *)RZSTLAlloc(8); x.s.e = x.s.b; x.s.c = x.s.b + 8; *x.s.b = 0; x.vt = (void *)0xa80810; x.z = 0;
+#define SFREE_0063E240(x) x.vt = (void *)0xa80810; if (x.s.b) RZSTLFree(x.s.b);
 struct Obj_0063E340_0063E240 {
     virtual void v0_0063E240(); virtual void v1_0063E240(); virtual void v2_0063E240(); virtual void v3(); virtual void v4(); virtual void v5_0063E240(); virtual void v6_0063E240();
     virtual void v7_0063E240(); virtual void v8_0063E240(); virtual void v9_0063E240(); virtual void v10_0063E240(); virtual void v11_0063E240(); virtual void v12_0063E240();
@@ -55,4 +55,3 @@ void __cdecl FUN_0063e340_0063E240(Obj_0063E340_0063E240 *o, int a, int b, int e
     SFREE_0063E240(key);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

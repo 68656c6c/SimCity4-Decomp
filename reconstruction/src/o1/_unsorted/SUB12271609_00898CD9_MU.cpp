@@ -132,4 +132,3 @@ bool cGZFontFace_00898CD9::Open(const cRZString *path)
 	return t2k != 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,9 +1,3 @@
-//@@block 005FC510
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 extern int PTR_FUN_00a80810_005FC510;
 extern "C" unsigned strlen(const char*);
 #pragma intrinsic(strlen)
@@ -14,11 +8,14 @@ struct StrB_005FC510 {
 struct Str_005FC510 { int* vt; StrB_005FC510 s; int x; };
 struct Nd_005FC510 { Nd_005FC510* next; Nd_005FC510* prev; Str_005FC510 val; };
 struct List_005FC510 { Nd_005FC510* head; void FUN_0043aba0(); };
-struct M { V4 V1 virtual void f14(int, int, void*); };
+struct M {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f14(int, int, void*); };
 struct SP_005FC510 { void* p; void FUN_004495c0(); };
-struct Res_005FC510 { V1 V1 virtual void Release(); virtual char f0c(void*, int); };
+struct Res_005FC510 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual char f0c(void*, int); };
 struct Key { unsigned t; int g; int i; Key(unsigned a, int b, int c) : t(a), g(b), i(c) {} };
-struct RM_005FC510 { V1 V1 V1 virtual char f0c(Key*, unsigned, Res_005FC510**, int, int); };
+struct RM_005FC510 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char f0c(Key*, unsigned, Res_005FC510**, int, int); };
 struct Dir_005FC510 {
     int a0; int a4; Str_005FC510 path; char pad[0x34 - 0x1c];
     void FUN_0091bd31(Str_005FC510*, int, int, int);
@@ -26,7 +23,10 @@ struct Dir_005FC510 {
     char FUN_0091b9c7(List_005FC510*);
     void FUN_0091b2f7();
 };
-struct FN_005FC510 { V4 V1 virtual char* f14(); };
+struct FN_005FC510 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char* f14(); };
 struct Path {
     Str_005FC510 s[5];
     void FUN_0091c2c5(Str_005FC510*);
@@ -42,19 +42,17 @@ struct File {
     void FUN_00918c70();
 };
 M* FUN_008793ec_005FC510();
-void* FUN_0090cf54_005FC510(unsigned);
-void FUN_0090cf63_005FC510(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 void FUN_009dd1d0_005FC510(const char*);
 StrB_005FC510* FUN_00408ae0_005FC510(StrB_005FC510*, StrB_005FC510*, StrB_005FC510*);
 int FUN_005f8bb0_005FC510(char*);
-void* FUN_005e55e0_005FC510(int);
-void FUN_005e5620_005FC510(void*);
 extern RM_005FC510* DAT_00b43ca8_005FC510;
 __forceinline void killStr_005FC510(Str_005FC510& t, int* vt)
 {
     char* p = t.s.b;
     t.vt = vt;
-    if (p) FUN_0090cf63_005FC510(p);
+    if (p) RZSTLFree(p);
 }
 __forceinline const unsigned& Min_005FC510(const unsigned& a, const unsigned& b) { return b < a ? b : a; }
 __forceinline char* CopyN_005FC510(const char* f, const char* l, char* d) { for (int n = l - f; n > 0; --n) { *d = *f; ++f; ++d; } return d; }
@@ -65,7 +63,7 @@ __forceinline void RangeInit_005FC510(StrB_005FC510& s, const char* f, const cha
     char* d;
     if (need <= (unsigned)-1 && need > 0)
     {
-        d = (char*)FUN_0090cf54_005FC510(need);
+        d = (char*)RZSTLAlloc(need);
         s.b = d;
         s.e = d;
         s.c = d + need;
@@ -94,7 +92,7 @@ int FUN_005fc510_005FC510(int group, char* path)
     }
     List_005FC510 l;
     l.head = 0;
-    Nd_005FC510* h = (Nd_005FC510*)FUN_0090cf54_005FC510(0x1c);
+    Nd_005FC510* h = (Nd_005FC510*)RZSTLAlloc(0x1c);
     h->next = h;
     h->prev = h;
     l.head = h;
@@ -108,8 +106,7 @@ int FUN_005fc510_005FC510(int group, char* path)
     t.vt = vt;
     t.x = 0;
     Dir_005FC510 dir;
-    Str_005FC510* a_349 = &t;
-    dir.FUN_0091bd31(a_349, 0, 0, 0);
+    dir.FUN_0091bd31(&t, 0, 0, 0);
     killStr_005FC510(t, vt);
     t.s.b = 0;
     t.s.e = 0;
@@ -168,7 +165,7 @@ int FUN_005fc510_005FC510(int group, char* path)
                 }
                 else
                 {
-                    d = (char*)FUN_0090cf54_005FC510(need);
+                    d = (char*)RZSTLAlloc(need);
                     t.s.b = d;
                     t.s.c = d + need;
                 }
@@ -190,11 +187,11 @@ int FUN_005fc510_005FC510(int group, char* path)
                 killStr_005FC510(tmp, vt2);
                 if (ret.b)
                 {
-                    FUN_0090cf63_005FC510(ret.b);
+                    RZSTLFree(ret.b);
                 }
                 if (t.s.b)
                 {
-                    FUN_0090cf63_005FC510(t.s.b);
+                    RZSTLFree(t.s.b);
                 }
                 Key k(0xca63e2a3, group, FUN_005f8bb0_005FC510(pth.FUN_0091c264()->f14()));
                 Res_005FC510* res = 0;
@@ -209,12 +206,12 @@ int FUN_005fc510_005FC510(int group, char* path)
                         int sz = f.FUN_009186f5();
                         if (sz > 0)
                         {
-                            void* buf = FUN_005e55e0_005FC510(sz);
+                            void* buf = operator new(sz);
                             if (f.FUN_00918382(buf, sz) && res->f0c(buf, sz))
                             {
                                 ok++;
                             }
-                            FUN_005e5620_005FC510(buf);
+                            operator delete(buf);
                         }
                         else
                         {
@@ -243,11 +240,8 @@ int FUN_005fc510_005FC510(int group, char* path)
     l.FUN_0043aba0();
     if (l.head)
     {
-        FUN_0090cf63_005FC510(l.head);
+        RZSTLFree(l.head);
     }
     return cnt;
 }
 #pragma code_seg()
-// submitted: wave17-a; model claude-opus-5-5
-// improves: 005FC510
-// submitted: ploppable-llama; model claude-opus-5-5

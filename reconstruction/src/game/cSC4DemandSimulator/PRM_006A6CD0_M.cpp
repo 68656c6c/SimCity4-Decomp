@@ -1,6 +1,6 @@
 struct Nd { int a; Nd *p; Nd *l; Nd *r; };
 struct M { Nd *h; int n; int pad; M(const M &o); float *At_006a3170(int *k); void Erase_006a25c0(Nd *x); };
-void __cdecl FUN_0090cf63(void *p);
+void RZSTLFree(void *block);
 void __cdecl Link_006a3470(int *pos, int val, M m);
 extern "C" void *__cdecl memmove(void *, const void *, unsigned);
 #pragma code_seg(".text$006A6CD0")
@@ -12,10 +12,7 @@ void __cdecl Ins_006a6cd0(int *pos, int *last, int val, M m)
         {
             int k2;
             k2 = val;
-            {
-                int * a_47 = &k2;
-                f = *m.At_006a3170(a_47);
-            }
+            f = *m.At_006a3170(&k2);
         }
         if (f < *m.At_006a3170(&k1))
         {
@@ -41,7 +38,7 @@ void __cdecl Ins_006a6cd0(int *pos, int *last, int val, M m)
     }
     if (m.h)
     {
-        FUN_0090cf63(m.h);
+        RZSTLFree(m.h);
     }
 }
 #pragma code_seg()

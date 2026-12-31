@@ -11,7 +11,7 @@ struct G287_Strm_00812BA0 { virtual void v0_00812BA0(); virtual void v1_00812BA0
  virtual void v60_00812BA0(); virtual void v61_00812BA0(); virtual void v62_00812BA0(); virtual void v63_00812BA0(); virtual void v64_00812BA0();
  virtual bool Read(char* buf, unsigned* n); };
 struct G287_A_00812BA0 {
-    char pad_0xad0[0x20]; int h20; char pad_0x24[0x90-0x24]; G287_Strm_00812BA0 s90;
+    char unknown_0x00[0x20]; int h20; char pad_0x24[0x90-0x24]; G287_Strm_00812BA0 s90;
     char pad_0x94[0x1f8-0x94]; G287_Str_00812BA0 str; char pad_0x1fc[0x204-0x1fc]; char buf[0x800]; unsigned len;
     bool Parse(int* a, int* b, char* c);
 };
@@ -75,4 +75,3 @@ bool G287_A_00812BA0::Parse(int* a, int* b, char* c)
     }
 }
 #pragma code_seg()
-// submitted: wave13-c; model claude-opus-5-5

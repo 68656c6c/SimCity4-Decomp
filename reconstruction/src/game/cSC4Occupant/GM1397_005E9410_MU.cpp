@@ -1,4 +1,3 @@
-//@@block 005E9410
 struct G234Nd_005E9410_005E9410 { int color; G234Nd_005E9410_005E9410* parent; G234Nd_005E9410_005E9410* left; G234Nd_005E9410_005E9410* right; unsigned key; };
 struct G234Set_005E9410_005E9410 {
 	G234Nd_005E9410_005E9410* hdr; unsigned count;
@@ -8,7 +7,7 @@ struct G234Set_005E9410_005E9410 {
 struct G234Vec_005E9410_005E9410 { unsigned* s; unsigned* e; unsigned* c; };
 void __cdecl G234_Fill_005FF510_005E9410(void* a, unsigned id, G234Vec_005E9410_005E9410* v);
 struct cSC4Occupant_005E9410 { virtual void v0_005E9410(); virtual void v1_005E9410(); virtual void v2_005E9410(); virtual void v3(); virtual void v4(); virtual void v5_005E9410(); virtual void* Get(); bool GetOccupantGroups(G234Set_005E9410_005E9410* st); };
-void __cdecl G234_Free_0090CF63_005E9410(void*);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$005E9410")
 bool cSC4Occupant_005E9410::GetOccupantGroups(G234Set_005E9410_005E9410* st)
 {
@@ -41,7 +40,7 @@ bool cSC4Occupant_005E9410::GetOccupantGroups(G234Set_005E9410_005E9410* st)
 		}
 	}
 	bool r = st->count != 0;
-	if (vec.s) G234_Free_0090CF63_005E9410(vec.s);
+	if (vec.s) RZSTLFree(vec.s);
 	return r;
 }
 #pragma code_seg()

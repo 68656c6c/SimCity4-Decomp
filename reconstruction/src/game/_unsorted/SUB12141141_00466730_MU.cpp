@@ -1,24 +1,34 @@
 // NM 00466730: 18->16; cS3DVector3(g,g,g) ctor form for position init; left: default-case return 0 tail merged with QI-case return
-//@@block 00466730
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern float DAT_00b215e8_00466730;
 struct Occ_00466730 {
     virtual char QI(unsigned, void*);
-    V4 V1 V1 virtual unsigned Id();
+    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual unsigned Id();
     virtual void Pos(cS3DVector3*);
-    V4 V1 virtual char Has(int);
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34();
+    virtual char Has(int);
 };
-struct Filt_00466730 { V1 V1 V1 virtual char Ok(Occ_00466730*); };
-struct Q1_00466730 { V1 V1 virtual void Release(); V4 V1 V1 virtual int Get(); };
-struct Q2_00466730 { V1 V1 virtual void Release(); V4 V1 V1 virtual char Has(int); };
+struct Filt_00466730 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Ok(Occ_00466730*); };
+struct Q1_00466730 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual int Get(); };
+struct Q2_00466730 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual char Has(int); };
 struct AR_00466730 { Q2_00466730* p; void* FUN_004f20a0(); };
-struct G22_00466730 { V16 V4 V1 V1 virtual int Mode(); };
+struct G22_00466730 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual int Mode(); };
 extern G22_00466730* DAT_00b43dc4_00466730;
 struct OF {
     char p0[0x10];
@@ -116,4 +126,3 @@ char OF::IsOccupantIncluded(Occ_00466730* o)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora

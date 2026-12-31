@@ -1,6 +1,5 @@
 #include <hash_set>
 #include <vector>
-//@@block 00529FD0
 typedef std::hash_set<unsigned long> HM_00529FD0;
 struct Date_00529FD0 { int a[2]; void Ctor_00529FD0(); __forceinline Date_00529FD0() { Ctor_00529FD0(); } };
 struct Rnd_00529FD0 { char pad_u1[0x9c8]; void Ctor_00529FD0(int); __forceinline Rnd_00529FD0(int s) { Ctor_00529FD0(s); } };
@@ -31,4 +30,3 @@ T529_00529FD0::T529_00529FD0() : b14_00529FD0(0), x18(0), x24(0), x28(-1), b9f0_
 {
 }
 #pragma code_seg()
-// submitted: wave10-a; model claude-opus-5-5

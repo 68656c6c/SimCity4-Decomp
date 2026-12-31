@@ -6,7 +6,7 @@
 #define VS64 VS16 VS16 VS16 VS16
 struct R7_007C27A0 { int l, t, r, b; };
 struct Drv7_007C27A0 {
-    VS4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual int Create(int);
     virtual void Destroy(int);
     virtual char Lock(int, int, int, int, int, int, int);
@@ -45,4 +45,3 @@ bool FUN_007c27a0_007C27A0()
     }
     return g_s0_007C27A0 != 0;
 }
-// submitted: noratheexplora

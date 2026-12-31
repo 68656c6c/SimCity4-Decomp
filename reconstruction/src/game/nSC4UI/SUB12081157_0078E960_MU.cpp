@@ -9,4 +9,3 @@ bool FUN_0078e960_0078E960(unsigned a, unsigned b, unsigned k, M78_0078E960 *m)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

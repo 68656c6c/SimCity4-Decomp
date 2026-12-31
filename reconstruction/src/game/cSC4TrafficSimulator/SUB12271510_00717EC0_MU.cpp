@@ -176,4 +176,3 @@ void cSC4TrafficSimulator_00717EC0::WalkNetwork(int x, int z, int type, int dir)
   if (changed) walkId++;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

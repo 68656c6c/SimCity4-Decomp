@@ -8,13 +8,15 @@
 class cIGZLanguageUtility;
 class cIGZString;
 
+// Result or parameters of slots 5, 6 as in src/o1/cRZLanguageManager/RZLanguageManager.cpp, which implements them.
+// Open: slot 6 does not return a bool (gzcom-dll); whether it returns uint32_t or nothing is not proven.
 class cIGZLanguageManager : public cIGZUnknown
 {
 public:
 	virtual bool Init() = 0;   // slot 3
 	virtual bool Shutdown() = 0;
-	virtual bool AddAvailableLanguage(uint32_t languageID) = 0;
-	virtual bool RemoveAvailableLanguage(uint32_t languageID) = 0;
+	virtual void AddAvailableLanguage(uint32_t languageID) = 0;
+	virtual uint32_t RemoveAvailableLanguage(uint32_t languageID) = 0;
 	virtual uint32_t GetCurrentLanguage() = 0;
 	virtual bool SetCurrentLanguage(uint32_t languageID) = 0;
 	virtual bool CanSwitchToLanguage(uint32_t languageID) = 0;

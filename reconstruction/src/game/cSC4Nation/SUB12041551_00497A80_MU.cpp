@@ -1,11 +1,13 @@
-//@@block 00497A80
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 template <class T> struct W_prmw_00497A80 { T v; W_prmw_00497A80() {} W_prmw_00497A80(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00497A80 &operator=(T x) { v = x; return *this; } };
-struct MS_497_00497A80 { V4 V1 V1 virtual void Unreg(void*, unsigned); };
-struct G_497_00497A80 { V4 V4 V1 virtual void F9(); };
+struct MS_497_00497A80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Unreg(void*, unsigned); };
+struct G_497_00497A80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void F9(); };
 struct GV_497_00497A80 { G_497_00497A80** b; G_497_00497A80** e; G_497_00497A80** c; int Erase(G_497_00497A80**, G_497_00497A80**); void clear() { Erase(b, e); } };
 struct P_497_00497A80 { void* s; };
 void __cdecl Free_497_00497A80(void*);
@@ -60,4 +62,3 @@ bool Nat_497_00497A80::Shutdown()
     return true;
 }
 #pragma code_seg()
-// submitted: pilot2-d; model claude-opus-5-5

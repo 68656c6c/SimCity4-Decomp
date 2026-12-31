@@ -10,4 +10,3 @@ struct G91I_00A6CD10_00A6CD10 {
 G91R_00A6CD10_00A6CD10 &G91I_00A6CD10_00A6CD10::Idx(int n) const
 { return *(*this + n); }
 #pragma code_seg()
-// submitted: c1-a; model opus

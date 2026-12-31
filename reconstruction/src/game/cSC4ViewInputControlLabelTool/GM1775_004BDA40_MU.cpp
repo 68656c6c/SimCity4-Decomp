@@ -1,4 +1,3 @@
-//@@block 004BDA40
 struct O4B_004BDA40 {
     virtual void s0_004BDA40(); virtual void AddRef(); virtual void Release(); virtual unsigned GetId();
     virtual void s4_004BDA40(); virtual void s5_004BDA40(); virtual void s6_004BDA40(); virtual void s7(int);

@@ -48,4 +48,3 @@ int __stdcall gimex_tga_A09BE0_00A09BE0(void *stream)
 	return r;
 }
 #pragma code_seg()
-// submitted: n1-a; model opus

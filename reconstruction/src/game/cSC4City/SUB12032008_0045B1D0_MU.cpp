@@ -2,7 +2,6 @@
 #include "cIGZMessageTarget2.h"
 #include "gzcom.h"
 #include "cISC4Simulator.h"
-//@@block 0045B1D0
 struct cIGZProgress_0045B1D0 : cIGZUnknown {
     virtual void S3();
     virtual void S4();
@@ -32,7 +31,7 @@ extern cIGZCheatCodeManager_0045B1D0* g_cheatMgr0045B1D0_0045B1D0;
 void ClearSimGlobals0045B1D0_0045B1D0();
 struct cSC4CityBase0045B1D0_0045B1D0 { virtual void V0_0045B1D0(); };
 struct cSC4City0045B1D0_0045B1D0 : cSC4CityBase0045B1D0_0045B1D0, cIGZMessageTarget2 {
-    char pad_0xad8[0x1c];
+    char unknown_0x08[0x1c];
     bool mbInitialized;
     char pad_0x25[0x120 - 0x25];
     cISC4Simulator* m_120;
@@ -210,4 +209,3 @@ bool cSC4City0045B1D0_0045B1D0::Shutdown()
     return true;
 }
 #pragma code_seg()
-// submitted: wave20-b; model claude-opus-5-5

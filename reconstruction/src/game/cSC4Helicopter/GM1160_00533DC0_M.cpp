@@ -1,4 +1,3 @@
-//@@block 00533DC0
 #define VQ_(a,b) a##b
 #define VQ(a,b) VQ_(a,b)
 #define W1_ virtual void VQ(vs1015_,__COUNTER__)();
@@ -8,9 +7,15 @@
 extern float DAT_00a81054;
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
-struct Aems_3dc0 { W4_ W1_ virtual void Start(int); virtual void Stop(int); };
+struct Aems_3dc0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Start(int); virtual void Stop(int); };
 Aems_3dc0* __cdecl Aems_602640();
-struct Ctl_3dc0 { W4_ W1_ W1_ virtual void Off(int); virtual void On(int); };
+struct Ctl_3dc0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Off(int); virtual void On(int); };
 struct HV_3dc0 {
     float x, y, z;
     __forceinline void Norm()

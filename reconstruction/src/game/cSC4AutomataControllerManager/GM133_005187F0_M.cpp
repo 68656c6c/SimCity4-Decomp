@@ -20,7 +20,7 @@ struct G133_005187F0VB_005187F0 {
   virtual void vfn_0x3c();
   virtual void *F40(int a);
 };
-struct G133_005187F0Str_005187F0 { void *vp; char pad_0xad[0x38];
+struct G133_005187F0Str_005187F0 { void *vp; char unknown_0x04[0x38];
   void Init_00914e14(const char *s);
   int Len_00913e8a();
   void Dtor_00419490();
@@ -28,7 +28,7 @@ struct G133_005187F0Str_005187F0 { void *vp; char pad_0xad[0x38];
 extern const char DAT_00a82b94[];
 extern const char DAT_00a82b98[];
 bool __cdecl G133_005187F0Cmp_00418a40(const void *p, const char *s);
-struct G133_005187F0Self_005187F0 { char pad_0xad[0x51]; bool f51; bool DoMessage(G133_005187F0Msg_005187F0 *m); };
+struct G133_005187F0Self_005187F0 { char unknown_0x00[0x51]; bool f51; bool DoMessage(G133_005187F0Msg_005187F0 *m); };
 #pragma code_seg(".text$005187F0")
 bool G133_005187F0Self_005187F0::DoMessage(G133_005187F0Msg_005187F0 *m)
 {

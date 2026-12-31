@@ -1,16 +1,31 @@
-//@@block 0041D830
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct P836j_0041D830 { V16 V16 V1 V1 V1 virtual int M8C(unsigned id); };
-struct W836j_0041D830 { V16 V4 V1 V1 V1 virtual void M5C(int v); };
-struct X836j_0041D830 { V4 V1 V1 virtual W836j_0041D830 *M18(); V4 virtual P836j_0041D830 *M2C(); };
-struct Y836j_0041D830 { V1 V1 virtual void Release(); virtual X836j_0041D830 *M0C(); };
-struct R836j_0041D830 { V1 V1 virtual void Release(); V4 virtual void M1C(); };
-struct S836j_0041D830 { V4 V1 V1 virtual void M18(void *p, unsigned id); };
+struct W836j_0041D830 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void M5C(int v); };
+struct X836j_0041D830 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual W836j_0041D830 *M18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual P836j_0041D830 *M2C(); };
+struct Y836j_0041D830 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual X836j_0041D830 *M0C(); };
+struct R836j_0041D830 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void M1C(); };
+struct S836j_0041D830 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void M18(void *p, unsigned id); };
 extern S836j_0041D830 *DAT_00b43ccc_0041D830;
 struct This836j_0041D830 {
 	virtual void v0_0041D830(); virtual void M04_0041D830(); virtual void M08_0041D830();
@@ -55,5 +70,3 @@ void This836j_0041D830::Hide()
 	M08_0041D830();
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

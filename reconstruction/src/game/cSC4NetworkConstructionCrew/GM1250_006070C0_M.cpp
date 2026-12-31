@@ -1,4 +1,3 @@
-//@@block 006070C0
 #include <list>
 #include <vector>
 struct gm1250_C_X

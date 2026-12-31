@@ -1,4 +1,3 @@
-//@@block 0074C050
 #include <vector>
 #include <hash_map>
 struct E_C050 { std::vector<int> v; int n; };

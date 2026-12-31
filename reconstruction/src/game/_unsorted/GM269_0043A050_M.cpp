@@ -18,7 +18,7 @@ struct G269_0043A050 {
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v1a();
     virtual void After();
-    char pad_0xad[0x18]; G269P_0043A050 *p; int pad2[2]; G269Q_0043A050 *q; int val;
+    char unknown_0x04[0x18]; G269P_0043A050 *p; int pad2[2]; G269Q_0043A050 *q; int val;
     bool Run(int, int, int);
 };
 #pragma code_seg(".text$0043A050")

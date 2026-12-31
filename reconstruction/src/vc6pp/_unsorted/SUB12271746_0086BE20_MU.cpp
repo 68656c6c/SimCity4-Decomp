@@ -28,4 +28,3 @@ void G127_Reset_0086BE20_0086BE20(int i)
 	e->on = 2;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

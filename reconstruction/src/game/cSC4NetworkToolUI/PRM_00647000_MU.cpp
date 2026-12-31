@@ -1,10 +1,8 @@
-//@@block 00647000
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct I8Win_00647000 {
     V1 V1 virtual void Release(); V1 virtual int Get4();
     V16 V4 V4 V4 V1 virtual I8Win_00647000 *Child(int);
@@ -13,11 +11,11 @@ struct I8Win_00647000 {
     V16 V16 V1 V1 V1 virtual void Redo();
 };
 struct I8Ref_00647000 { I8Win_00647000 *p; void **FUN_004f20a0(); };
-struct I8Host_00647000 { V1 V1 V1 virtual I8Win_00647000 *Win(); };
+struct I8Host_00647000 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual I8Win_00647000 *Win(); };
 struct I8Msg_00647000 { int type; unsigned int id; int p2; };
 struct I8Base_00647000 { void FUN_006468b0(int); };
 struct I8UI_00647000 {
-    char pad_0xad0[0x23];
+    char unknown_0x00[0x23];
     char m23;
     char pad_0x24[0x64 - 0x24];
     float m64, m68, m6c;
@@ -86,8 +84,7 @@ char I8UI_00647000::DoWinProcMessage(int a1, I8Msg_00647000 *m)
             }
             return 1;
             case 0x287259f6:
-            int a_1 = m->p2;
-            ((I8Base_00647000 *)((char *)this - 4))->FUN_006468b0(a_1);
+            ((I8Base_00647000 *)((char *)this - 4))->FUN_006468b0(m->p2);
             return 1;
         }
     }

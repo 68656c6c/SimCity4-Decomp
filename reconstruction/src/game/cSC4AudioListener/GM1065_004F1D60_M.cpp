@@ -1,18 +1,14 @@
 #include "gzcom.h"
-//@@block 004F1D60
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct IMsg_4f1 : cIGZUnknown { virtual void v3(); virtual unsigned GetType(); };
-struct INotif_4f1 { V4 V1 virtual bool Add(void*, unsigned); virtual bool Remove(void*, unsigned); };
+struct INotif_4f1 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool Add(void*, unsigned); virtual bool Remove(void*, unsigned); };
 struct ARC_4f1 { cIGZUnknown* p; ARC_4f1& operator=(cIGZUnknown*); };
 extern cIGZUnknown* DAT_00b43cb8;
 char FUN_004f14b0();
 struct L_4f1 {
-    char pad_0xad[0x74]; ARC_4f1 m74; INotif_4f1* m78;
+    char unknown_0x00[0x74]; ARC_4f1 m74; INotif_4f1* m78;
     void ReadTuning(); void CalcZoom();
     bool Handle(IMsg_4f1* msg);
 };

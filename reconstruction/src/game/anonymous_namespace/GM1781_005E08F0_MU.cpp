@@ -1,10 +1,3 @@
-//@@block 005E08F0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 template <class T> struct W_prmw_005E08F0 { T v; W_prmw_005E08F0() {} W_prmw_005E08F0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005E08F0 &operator=(T x) { v = x; return *this; } };
 struct TB981e_005E08F0;
 struct Ent981e_005E08F0 { union { unsigned key; TB981e_005E08F0 *tb; }; int cnt; W_prmw_005E08F0<int> def; };
@@ -18,8 +11,14 @@ struct HT981e_005E08F0 {
 extern HT981e_005E08F0 DAT_00b23060_005E08F0;
 struct TB981e_005E08F0 { int p0; int frames; void Release(); };
 struct TKey981e_005E08F0 { int t, g, i; };
-struct Fac981e_005E08F0 { V4 V1 V1 virtual void Find(TKey981e_005E08F0 *k, TB981e_005E08F0 **out); };
-struct Fw981e_005E08F0 { V4 V1 virtual char GetSysServ(unsigned a, unsigned b, void *out); };
+struct Fac981e_005E08F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Find(TKey981e_005E08F0 *k, TB981e_005E08F0 **out); };
+struct Fw981e_005E08F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char GetSysServ(unsigned a, unsigned b, void *out); };
 Fw981e_005E08F0 *RZGetFramework981e_005E08F0();
 struct SSP981e_005E08F0 {
     Fac981e_005E08F0 *p;

@@ -7,8 +7,11 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 typedef unsigned int u32_00492530;
-struct GzSa_00492530 { V4 V1 virtual int Create(u32_00492530 clsid, u32_00492530 iid, void *out); };
-struct GzSb_00492530 { V1 V1 V1 virtual void *Alloc(int n); virtual void Free(void *p); };
+struct GzSa_00492530 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int Create(u32_00492530 clsid, u32_00492530 iid, void *out); };
+struct GzSb_00492530 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *Alloc(int n); virtual void Free(void *p); };
 struct GzHold_00492530 { GzSb_00492530 *p; ~GzHold_00492530(); };
 GzSa_00492530 *__cdecl RZGetFramework();
 extern GzSb_00492530 *g_b207e4_00492530;
@@ -46,16 +49,24 @@ public:
 template <class T, class U> inline bool operator==(const GzAlloc_00492530<T> &, const GzAlloc_00492530<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const GzAlloc_00492530<T> &, const GzAlloc_00492530<U> &) { return false; }
 
-struct Model7b_00492530 { V1 V1 V1 virtual int Loaded(); V4 V1 V1 V1 virtual void Unload(); virtual int Zoom(); V1 virtual int Rot(); };
-struct Occ7b_00492530 { V1 V1 virtual void Release(); V16 virtual Model7b_00492530* GetModel(); };
+struct Model7b_00492530 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int Loaded();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Unload(); virtual int Zoom(); virtual void vfn_0x34(); virtual int Rot(); };
+struct Occ7b_00492530 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual Model7b_00492530* GetModel(); };
 typedef std::list<Occ7b_00492530 *, GzAlloc_00492530<Occ7b_00492530 *> > OccList_00492530;
 struct Pt7b_00492530 { int x, y; };
 struct Rect7b_00492530 { Pt7b_00492530 a, b; };
-class cFileVersionInfo_00492530 { public: cFileVersionInfo_00492530(); virtual ~cFileVersionInfo_00492530(); bool GetPhysicalMemoryMB(u32_00492530 *total, u32_00492530 *avail); char pad_0xad[0x1c]; };
+class cFileVersionInfo_00492530 { public: cFileVersionInfo_00492530(); virtual ~cFileVersionInfo_00492530(); bool GetPhysicalMemoryMB(u32_00492530 *total, u32_00492530 *avail); char unknown_0x04[0x1c]; };
 struct Grid7b_00492530 { V16 V16 V4 V4 virtual void Query(OccList_00492530*, Pt7b_00492530*, Pt7b_00492530*, int, int); };
 struct Sub7b_00492530 { V16 V16 V4 V4 V1 V1 V1 virtual void Update(); };
 struct Maker7b_00492530 {
-    char pad_0xad0[0x10];
+    char unknown_0x00[0x10];
     Sub7b_00492530* m10;
     char pad_0x14[0x54 - 0x14];
     Grid7b_00492530* m54;
@@ -117,4 +128,3 @@ void Maker7b_00492530::Unload()
         m10->Update();
 }
 #pragma code_seg()
-// submitted: draft8-a; model claude-opus-5-5

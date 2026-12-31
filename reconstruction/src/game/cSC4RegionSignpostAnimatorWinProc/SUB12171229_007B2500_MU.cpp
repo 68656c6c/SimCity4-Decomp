@@ -1,4 +1,3 @@
-//@@block 007B2500
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -65,4 +64,3 @@ bool G994_SAW_007B2500::DoWinProcMessage(G994_W2_007B2500* win, unsigned* msg)
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

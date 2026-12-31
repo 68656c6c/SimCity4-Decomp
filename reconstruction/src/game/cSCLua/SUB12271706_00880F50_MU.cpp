@@ -204,4 +204,3 @@ int __cdecl LuaExchangeProperty_00880F50(lua_State *L)
 	return 1;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

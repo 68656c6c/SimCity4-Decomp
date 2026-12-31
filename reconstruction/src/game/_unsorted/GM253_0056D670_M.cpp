@@ -1,4 +1,4 @@
-void __cdecl G253_Del_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct G253O_0056D670 { virtual void a(); virtual void b(); virtual void Rel(); };
 struct G253R_0056D670 { G253O_0056D670 *p; ~G253R_0056D670() { if (p) p->Rel(); } };
 struct G253N_0056D670 { G253N_0056D670 *next; G253R_0056D670 r1; G253R_0056D670 r2; };
@@ -15,7 +15,7 @@ void G253H_0056D670::Clear()
             G253N_0056D670 *nx = cur->next;
             cur->r2.~G253R_0056D670();
             cur->r1.~G253R_0056D670();
-            G253_Del_0090CF63(cur);
+            RZSTLFree(cur);
             cur = nx;
         }
         start[i] = 0;

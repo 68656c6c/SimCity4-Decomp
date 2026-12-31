@@ -4,8 +4,6 @@
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
-#define OFS(T, off) (*(T *)((char *)this + (off)))
-
 class SubIf3
 {
 public:
@@ -46,10 +44,16 @@ public:
 	int Count994FF2();
 	uint8_t Get995E67();
 	void Set996D48(uint32_t v);
+	char unknown_0x04[0x4]; int field_0x08; int field_0x0c; char unknown_0x10[0x10]; uint32_t field_0x20; uint32_t field_0x24;
+	char unknown_0x28[0x1]; uint8_t field_0x29; char unknown_0x2a[0x6]; int field_0x30; int field_0x34; char unknown_0x38[0x18];
+	uint8_t field_0x50; char unknown_0x51[0xb]; uint8_t field_0x5c; char unknown_0x5d[0x1b]; uint32_t field_0x78; char unknown_0x7c[0x18];
+	uint32_t field_0x94; char unknown_0x98[0x14]; uint32_t field_0xac; char unknown_0xb0[0x38]; uint32_t field_0xe8; char unknown_0xec[0x8];
+	uint32_t field_0xf4; uint32_t field_0xf8; char unknown_0xfc[0x30]; uint32_t field_0x12c; char unknown_0x130[0x20]; uint32_t field_0x150;
+	char unknown_0x154[0xc]; uint32_t field_0x160; uint32_t field_0x164; char unknown_0x168[0x130]; uint32_t field_0x298;
 };
 
 #pragma code_seg(".text$00993645")
-uint32_t Tiny::AddRef993645() { return ++OFS(uint32_t, 0x24); }
+uint32_t Tiny::AddRef993645() { return ++field_0x24; }
 #pragma code_seg(".text$0099364C")
 void Tiny::Refresh99364C()
 {
@@ -57,73 +61,73 @@ void Tiny::Refresh99364C()
 	((SubIf3 *)((char *)this + 0xc))->Slot3(true);
 }
 #pragma code_seg(".text$00993660")
-uint8_t Tiny::Get993660() { return OFS(uint8_t, 0x50); }
+uint8_t Tiny::Get993660() { return field_0x50; }
 #pragma code_seg(".text$00993664")
 void Tiny::Set993664(uint8_t v)
 {
-	if (OFS(uint8_t, 0x50) != v)
-		OFS(uint8_t, 0x50) = v;
+	if (field_0x50 != v)
+		field_0x50 = v;
 }
 #pragma code_seg(".text$00993673")
-uint8_t Tiny::Get993673() { return OFS(uint8_t, 0x5c); }
+uint8_t Tiny::Get993673() { return field_0x5c; }
 #pragma code_seg(".text$00993677")
 void Tiny::Set993677(uint8_t v)
 {
-	if (OFS(uint8_t, 0x5c) != v)
-		OFS(uint8_t, 0x5c) = v;
+	if (field_0x5c != v)
+		field_0x5c = v;
 }
 #pragma code_seg(".text$00993785")
-uint32_t Tiny::Get993785() { return OFS(uint32_t, 0x160); }
+uint32_t Tiny::Get993785() { return field_0x160; }
 #pragma code_seg(".text$00993797")
-uint32_t Tiny::Get993797() { return OFS(uint32_t, 0x164); }
+uint32_t Tiny::Get993797() { return field_0x164; }
 #pragma code_seg(".text$00993858")
-bool Tiny::Test993858(uint32_t mask) { return (OFS(uint32_t, 0x298) & mask) != 0; }
+bool Tiny::Test993858(uint32_t mask) { return (field_0x298 & mask) != 0; }
 #pragma code_seg(".text$0099386B")
-uint32_t Tiny::Get99386B() { return OFS(uint32_t, 0x298); }
+uint32_t Tiny::Get99386B() { return field_0x298; }
 #pragma code_seg(".text$00993933")
-bool Tiny::Test993933(uint32_t mask) { return (OFS(uint32_t, 0x12c) & mask) != 0; }
+bool Tiny::Test993933(uint32_t mask) { return (field_0x12c & mask) != 0; }
 #pragma code_seg(".text$00993946")
-uint32_t Tiny::Get993946() { return OFS(uint32_t, 0x12c); }
+uint32_t Tiny::Get993946() { return field_0x12c; }
 #pragma code_seg(".text$009939AC")
 uint32_t Tiny::Release9939AC()
 {
-	if (OFS(uint32_t, 0x20) > 1)
-		return --OFS(uint32_t, 0x20);
+	if (field_0x20 > 1)
+		return --field_0x20;
 	Refresh9935B6();
 	return 0;
 }
 #pragma code_seg(".text$00993B0C")
 uint32_t Tiny::Release993B0C()
 {
-	if (OFS(uint32_t, 0x24) > 1)
-		return --OFS(uint32_t, 0x24);
+	if (field_0x24 > 1)
+		return --field_0x24;
 	Refresh99364C();
 	return 0;
 }
 #pragma code_seg(".text$009944F2")
-uint32_t Tiny::Get9944F2() { return OFS(uint32_t, 0xe8); }
+uint32_t Tiny::Get9944F2() { return field_0xe8; }
 #pragma code_seg(".text$009949E4")
-uint32_t Tiny::Get9949E4() { return OFS(uint32_t, 0x150); }
+uint32_t Tiny::Get9949E4() { return field_0x150; }
 #pragma code_seg(".text$00994A39")
-int Tiny::Width994A39() { return OFS(int, 0xc) - OFS(int, 8); }
+int Tiny::Width994A39() { return field_0x0c - field_0x08; }
 #pragma code_seg(".text$00994E6A")
-uint32_t Tiny::Get994E6A() { return OFS(uint32_t, 0xf8); }
+uint32_t Tiny::Get994E6A() { return field_0xf8; }
 #pragma code_seg(".text$00994E71")
-void Tiny::Set994E71(uint32_t v) { OFS(uint32_t, 0xf8) = v; }
+void Tiny::Set994E71(uint32_t v) { field_0xf8 = v; }
 #pragma code_seg(".text$00994E7E")
-uint32_t Tiny::Get994E7E() { return OFS(uint32_t, 0x94); }
+uint32_t Tiny::Get994E7E() { return field_0x94; }
 #pragma code_seg(".text$00994E85")
-uint32_t Tiny::Get994E85() { return OFS(uint32_t, 0xf4); }
+uint32_t Tiny::Get994E85() { return field_0xf4; }
 #pragma code_seg(".text$00994EB9")
 void *Tiny::Addr994EB9() { return (char *)this + 0xdc; }
 #pragma code_seg(".text$00994ED7")
-void Tiny::Set994ED7(uint32_t v) { OFS(uint32_t, 0xac) = v; }
+void Tiny::Set994ED7(uint32_t v) { field_0xac = v; }
 #pragma code_seg(".text$00994EE4")
-uint32_t Tiny::Get994EE4() { return OFS(uint32_t, 0xac); }
+uint32_t Tiny::Get994EE4() { return field_0xac; }
 #pragma code_seg(".text$00994FF2")
-int Tiny::Count994FF2() { return (OFS(int, 0x34) - OFS(int, 0x30)) >> 2; }
+int Tiny::Count994FF2() { return (field_0x34 - field_0x30) >> 2; }
 #pragma code_seg(".text$00995E67")
-uint8_t Tiny::Get995E67() { return OFS(uint8_t, 0x29); }
+uint8_t Tiny::Get995E67() { return field_0x29; }
 #pragma code_seg(".text$00996D48")
-void Tiny::Set996D48(uint32_t v) { OFS(uint32_t, 0x78) = v; }
+void Tiny::Set996D48(uint32_t v) { field_0x78 = v; }
 #pragma code_seg()

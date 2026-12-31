@@ -3,14 +3,20 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Obj845d_00480460 { V1 virtual void AddRef(); virtual void Release(); };
-struct Win845d_00480460 { V1 virtual void AddRef(); virtual void Release(); V16 V4 V4 V1 V1 V1 virtual void f78(int, int, int); };
+struct Obj845d_00480460 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
+struct Win845d_00480460 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual void f78(int, int, int); };
 struct QI845d_00480460 { virtual bool QI(unsigned, void *); virtual void AddRef(); virtual void Release(); };
 struct Mgr845d_00480460 { V16 V16 V4 virtual unsigned GetAll(QI845d_00480460 **, unsigned *); };
 struct RetPair845d_00480460 { void *it; bool b; };
 struct Set845d_00480460 { void Insert_0049a050(RetPair845d_00480460 *, unsigned *); };
-void *FUN_005e55e0_00480460(unsigned);
 struct Chooser845d_00480460 {
     V16 V16 V4 virtual bool GetChildAs(unsigned, unsigned, void *);
     void SetupLotConfigurationList_0047ebb0_00480460();
@@ -44,7 +50,7 @@ void CH845_00480460::PostInit()
         if (m) {
             unsigned n = 0;
             n = m->GetAll(0, &n);
-            QI845d_00480460 **a = (QI845d_00480460 **)FUN_005e55e0_00480460(n * 4);
+            QI845d_00480460 **a = (QI845d_00480460 **)operator new(n * 4);
             m->GetAll(a, &n);
             for (unsigned i = 0; i < n; i++) {
                 QI845d_00480460 *o = a[i];
@@ -60,4 +66,3 @@ void CH845_00480460::PostInit()
     SetupLotConfigurationList_0047ebb0_00480460();
 }
 #pragma code_seg()
-// submitted: wave13-c; model claude-opus-5-5

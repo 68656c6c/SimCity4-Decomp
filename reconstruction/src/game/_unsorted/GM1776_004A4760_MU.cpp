@@ -1,4 +1,3 @@
-//@@block 004A4760
 void __cdecl op_delete18_004A4760(void*);
 struct K18_004A4760 { unsigned a, b; };
 struct N18_004A4760 { N18_004A4760* next; unsigned a, b; };

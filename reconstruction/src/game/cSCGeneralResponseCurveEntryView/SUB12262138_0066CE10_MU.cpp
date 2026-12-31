@@ -172,4 +172,3 @@ bool cSCGeneralResponseCurveEntryView_0066CE10::DoButtonPress(int id)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

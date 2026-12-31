@@ -71,4 +71,3 @@ bool cGZWinFileBrowser_009A43A5::GetSelection(cGZFileBrowserSelection_009A43A5 *
 	return true;
 }
 #pragma code_seg()
-// submitted: e9-a; model claude-fable-5-2

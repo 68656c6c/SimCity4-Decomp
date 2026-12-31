@@ -74,20 +74,27 @@ struct tBuildingInfo   // 0x40 bytes
 class cISC4Occupant : public cIGZUnknown
 {
 public:
-	SLOTS4(slotA)
+	virtual void slotA0(); virtual void slotA1(); virtual void slotA2(); virtual void slotA3();
 	virtual uint32_t GetType();                    // +0x1C
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void GetBoundingCityCells(tCellRect *cells);       // +0x2C
-	SLOTS4(slotB) SLOTS4(slotC) virtual void vfn_0x50(); virtual void vfn_0x54();
+	virtual void slotB0(); virtual void slotB1(); virtual void slotB2(); virtual void slotB3();
+	virtual void slotC0(); virtual void slotC1(); virtual void slotC2(); virtual void slotC3();
+	virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual bool IsOccupantGroup(uint32_t group);  // +0x58
 };
 
 class cISC4ResidentialSimulator
 {
 public:
-	SLOTS16(slotA)
+	virtual void slotA00(); virtual void slotA01(); virtual void slotA02(); virtual void slotA03();
+	virtual void slotA10(); virtual void slotA11(); virtual void slotA12(); virtual void slotA13();
+	virtual void slotA20(); virtual void slotA21(); virtual void slotA22(); virtual void slotA23();
+	virtual void slotA30(); virtual void slotA31(); virtual void slotA32(); virtual void slotA33();
 	virtual int GetPopulation();                                             // +0x40
-	SLOTS4(slotB) SLOTS4(slotC) virtual void vfn_0x64();
+	virtual void slotB0(); virtual void slotB1(); virtual void slotB2(); virtual void slotB3();
+	virtual void slotC0(); virtual void slotC1(); virtual void slotC2(); virtual void slotC3();
+	virtual void vfn_0x64();
 	virtual void vfn_0x68(cISC4Occupant *building, tBuildingInfo *info);
 	virtual void vfn_0x6C(cISC4Occupant *building, tBuildingInfo *info);
 };
@@ -104,9 +111,9 @@ public:
 class cISC4LotManager
 {
 public:
-	SLOTS4(slotA) virtual void vfn_0x10(); virtual void vfn_0x14();
+	virtual void slotA0(); virtual void slotA1(); virtual void slotA2(); virtual void slotA3(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cISC4Lot *GetLot(int x, int z, int flags);   // +0x18
-	virtual void vfn_0x1C(); SLOTS4(slotB) virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void vfn_0x1C(); virtual void slotB0(); virtual void slotB1(); virtual void slotB2(); virtual void slotB3(); virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual cISC4Lot *GetOccupantLot(cISC4Occupant *occupant);   // +0x38
 };
 extern cISC4LotManager *gpLotManager;   // 0x00B43D08
@@ -114,18 +121,28 @@ extern cISC4LotManager *gpLotManager;   // 0x00B43D08
 class cISC4NetworkOccupant
 {
 public:
-	SLOTS4(slotA) SLOTS4(slotB) virtual void vfn_0x20();
+	virtual void slotA0(); virtual void slotA1(); virtual void slotA2(); virtual void slotA3();
+	virtual void slotB0(); virtual void slotB1(); virtual void slotB2(); virtual void slotB3();
+	virtual void vfn_0x20();
 	virtual bool HasAnyNetworkFlag(int networkFlags);   // +0x24
 };
 
 class cISC4TrafficNetwork
 {
 public:
-	SLOTS4(slotA) SLOTS4(slotX) SLOTS4(slotY) virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void slotA0(); virtual void slotA1(); virtual void slotA2(); virtual void slotA3();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual cISC4NetworkOccupant **SafeGetTileInfoAtCell(int x, int z);         // +0x38
 	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual float GetRoadAltitude(float x, float z);                                // +0x48
-	SLOTS16(slotB) SLOTS4(slotC) SLOTS4(slotD)
+	virtual void slotB00(); virtual void slotB01(); virtual void slotB02(); virtual void slotB03();
+	virtual void slotB10(); virtual void slotB11(); virtual void slotB12(); virtual void slotB13();
+	virtual void slotB20(); virtual void slotB21(); virtual void slotB22(); virtual void slotB23();
+	virtual void slotB30(); virtual void slotB31(); virtual void slotB32(); virtual void slotB33();
+	virtual void slotC0(); virtual void slotC1(); virtual void slotC2(); virtual void slotC3();
+	virtual void slotD0(); virtual void slotD1(); virtual void slotD2(); virtual void slotD3();
 	virtual bool ConstrainPointToNetworkTile(const cS3DVector3 &position, int networkFlags);  // +0xAC
 };
 
@@ -150,7 +167,10 @@ extern cISC4City *gpCity;   // 0x00B43CEC
 class cISTETerrain
 {
 public:
-	SLOTS4(slotA) SLOTS4(slotB) SLOTS4(slotC) virtual void vfn_0x30();
+	virtual void slotA0(); virtual void slotA1(); virtual void slotA2(); virtual void slotA3();
+	virtual void slotB0(); virtual void slotB1(); virtual void slotB2(); virtual void slotB3();
+	virtual void slotC0(); virtual void slotC1(); virtual void slotC2(); virtual void slotC3();
+	virtual void vfn_0x30();
 	virtual float GetAltitude(float x, float z);   // +0x34
 };
 extern cISTETerrain *gpTerrain;   // 0x00B43CF4
@@ -168,9 +188,20 @@ class cISC4Automaton
 public:
 	virtual void vfn_0x00();
 	virtual void AddRef();   // +0x04
-	SLOTS16(slotA) SLOTS16(slotB) SLOTS4(slotC) virtual void vfn_0x98();
+	virtual void slotA00(); virtual void slotA01(); virtual void slotA02(); virtual void slotA03();
+	virtual void slotA10(); virtual void slotA11(); virtual void slotA12(); virtual void slotA13();
+	virtual void slotA20(); virtual void slotA21(); virtual void slotA22(); virtual void slotA23();
+	virtual void slotA30(); virtual void slotA31(); virtual void slotA32(); virtual void slotA33();
+	virtual void slotB00(); virtual void slotB01(); virtual void slotB02(); virtual void slotB03();
+	virtual void slotB10(); virtual void slotB11(); virtual void slotB12(); virtual void slotB13();
+	virtual void slotB20(); virtual void slotB21(); virtual void slotB22(); virtual void slotB23();
+	virtual void slotB30(); virtual void slotB31(); virtual void slotB32(); virtual void slotB33();
+	virtual void slotC0(); virtual void slotC1(); virtual void slotC2(); virtual void slotC3();
+	virtual void vfn_0x98();
 	virtual void AddCallback(int *owner);   // +0x9C
-	SLOTS4(slotD) SLOTS4(slotE) SLOTS4(slotF)
+	virtual void slotD0(); virtual void slotD1(); virtual void slotD2(); virtual void slotD3();
+	virtual void slotE0(); virtual void slotE1(); virtual void slotE2(); virtual void slotE3();
+	virtual void slotF0(); virtual void slotF1(); virtual void slotF2(); virtual void slotF3();
 	virtual void PushState(int a, cSC4AutomataGenerator *generator, float time, int b, int c, int d, int e);   // +0xD0
 	virtual void vfn_0xD4(); virtual void vfn_0xD8();
 	virtual void PushBehavior(void *path, cSC4AutomataGenerator *generator);                                // +0xDC
@@ -178,7 +209,10 @@ public:
 class cSC4AutomataManager
 {
 public:
-	SLOTS4(slotA) SLOTS4(slotB) SLOTS4(slotC) virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void slotA0(); virtual void slotA1(); virtual void slotA2(); virtual void slotA3();
+	virtual void slotB0(); virtual void slotB1(); virtual void slotB2(); virtual void slotB3();
+	virtual void slotC0(); virtual void slotC1(); virtual void slotC2(); virtual void slotC3();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual cISC4Automaton *CreateAutomaton(uint32_t group, const cS3DVector3 &position, uint32_t flags, const cGZPersistResourceKey &key, cIGZMessageTarget2 *target, unsigned char kind, const cS3DVector3 *destination);   // +0x3C
 	static cSC4AutomataManager *GetAutomataManagerForGroup(uint32_t group);   // 0x0050CCA0
 };
@@ -209,14 +243,18 @@ struct tGeneratorTemplate
 class cSC4AutomataGenerator
 {
 public:
-	SLOTS4(slotA) SLOTS4(slotB) virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void slotA0(); virtual void slotA1(); virtual void slotA2(); virtual void slotA3();
+	virtual void slotB0(); virtual void slotB1(); virtual void slotB2(); virtual void slotB3();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void GetPosition(cS3DVector3 *center);           // +0x2C
 	virtual bool CheckFlag(int flag);                        // +0x30
-	SLOTS4(slotC) virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
+	virtual void slotC0(); virtual void slotC1(); virtual void slotC2(); virtual void slotC3(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
 	virtual void GetOccupantBoundingBox(tBoxCorner *low, tBoxCorner *high);   // +0x50
 	virtual void vfn_0x54();
 	virtual void GetLotFacingPoint(cS3DVector3 *center);       // +0x58
-	SLOTS4(slotE) SLOTS4(slotF) virtual void vfn_0x7C();
+	virtual void slotE0(); virtual void slotE1(); virtual void slotE2(); virtual void slotE3();
+	virtual void slotF0(); virtual void slotF1(); virtual void slotF2(); virtual void slotF3();
+	virtual void vfn_0x7C();
 	virtual void *GetBehaviorTemplate(float radius, const cS3DVector3 *position);   // +0x80
 
 	void TriggerGenerator(int unused, float elapsed);
@@ -486,8 +524,3 @@ void cSC4AutomataGenerator::TriggerGenerator(int, float elapsed)
 	}
 }
 #pragma code_seg()
-// needs-merge-with: src/game/std/SUB12181828_00518DC0_MU.cpp
-// submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the random angle's upper bound is the float constant 6.2831855f (0x401921FB60000000 as a double), not the double 2*pi of the earlier draft
-// merge-into: src/game/std/SUB12181828_00518DC0_MU.cpp
-// merge-vas: 005198A0

@@ -1,5 +1,4 @@
-//@@block 006251F0
-void * __cdecl Alloc_0090CF54_006251F0(unsigned int n);
+void *RZSTLAlloc(unsigned size);
 struct X62C_006251F0_006251F0 {
     unsigned long *start;
     unsigned long *finish;
@@ -15,7 +14,7 @@ X62C_006251F0_006251F0::X62C_006251F0_006251F0(const X62C_006251F0_006251F0 &x)
     eos = 0;
     unsigned long *p;
     if (n != 0) {
-        p = (unsigned long *)Alloc_0090CF54_006251F0(n * 4);
+        p = (unsigned long *)RZSTLAlloc(n * 4);
     } else {
         p = 0;
     }

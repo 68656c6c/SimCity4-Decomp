@@ -1,6 +1,6 @@
 struct G243_R_77D9B0_0077D9B0 { virtual void v0(); virtual void AddRef(); };
 struct G243_E_0077D9B0 { int a, pad4, b, c; G243_R_77D9B0_0077D9B0 *p; int pad14;  };
-void *__cdecl G243_Alloc_0090CF54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 G243_E_0077D9B0 *__cdecl G243_Copy_779fe0(G243_E_0077D9B0 *f, G243_E_0077D9B0 *l, G243_E_0077D9B0 *d, const bool *tag);
 G243_E_0077D9B0 *__cdecl G243_Fill_77a030(G243_E_0077D9B0 *d, unsigned n, const G243_E_0077D9B0 *x, const bool *tag);
 struct G243_V_0077D9B0 {
@@ -14,7 +14,7 @@ void G243_V_0077D9B0::Ovf(G243_E_0077D9B0 *pos, const G243_E_0077D9B0 &x, int ta
 {
     unsigned sz = finish - start;
     unsigned len = sz + Max(sz, fill);
-    G243_E_0077D9B0 *ns = len ? (G243_E_0077D9B0 *)G243_Alloc_0090CF54(len * 24) : 0;
+    G243_E_0077D9B0 *ns = len ? (G243_E_0077D9B0 *)RZSTLAlloc(len * 24) : 0;
     G243_E_0077D9B0 *nf = G243_Copy_779fe0(start, pos, ns, &atend);
     if (fill == 1) {
         if (nf) { nf->a = x.a; nf->b = x.b; nf->c = x.c; G243_R_77D9B0_0077D9B0 *q = x.p; nf->p = q; if (q) q->AddRef(); }

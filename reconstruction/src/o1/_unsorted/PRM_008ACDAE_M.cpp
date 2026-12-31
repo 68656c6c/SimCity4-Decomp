@@ -36,7 +36,7 @@ struct Exec_008ACDAE {
 	short roundState;     // +0x3c
 	short loop;           // +0x3e
 	short fdotp;          // +0x40
-	char pad_0xad42[2];
+	char unknown_0x42[2];
 	MoveFn move;          // +0x44
 	ProjFn project;       // +0x48
 	ProjFn dualProject;   // +0x4c
@@ -87,4 +87,3 @@ void Ins_MSIRP(Exec_008ACDAE *exc)
 #pragma code_seg()
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

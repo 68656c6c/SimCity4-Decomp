@@ -1,4 +1,3 @@
-//@@block 00778CD0
 #include "cRZAutoRefCount.h"
 struct G174_TV_00778CD0_00778CD0 {
     virtual void vfn_0x0(); virtual void AddRef(); virtual void Release();
@@ -30,7 +29,7 @@ struct G174_Rf_00778CD0_00778CD0 {
 struct G174_Str_00778CD0_00778CD0 { void Assign(int* p); };
 inline cRZAutoRefCount<G174_TV_00778CD0_00778CD0> G174_Get_00778CD0_00778CD0(G174_W_00778CD0_00778CD0* w) { cRZAutoRefCount<G174_TV_00778CD0_00778CD0> t; w->QI(0x3ae8bad2, (G174_TV_00778CD0_00778CD0**)t.AsPPVoid()); return cRZAutoRefCount<G174_TV_00778CD0_00778CD0>(t.p); }
 struct G174_OK_00778CD0_00778CD0 {
-    char pad_0xad0[0xc];
+    char unknown_0x00[0xc];
     G174_Dlg_00778CD0_00778CD0* dlg;
     char pad_0x10[0x28 - 0x10];
     G174_Str_00778CD0_00778CD0 s;

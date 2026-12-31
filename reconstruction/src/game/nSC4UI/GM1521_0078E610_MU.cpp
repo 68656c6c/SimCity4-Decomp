@@ -1,8 +1,6 @@
-//@@block 0078E610
  typedef unsigned short wchar_t;
 #define true 1
 #define false 0
-#define S4(n) virtual int s##n();
 struct Obj_0078E610 {
   virtual int s0_0078E610(); virtual int s1(); virtual int s2(); virtual int s3_0078E610(); virtual int s4_0078E610(); virtual int s5_0078E610(); virtual int s6_0078E610(); virtual int s7_0078E610(); virtual int s8_0078E610(); virtual int s9_0078E610();
   virtual int s10_0078E610(); virtual int s11_0078E610(); virtual int s12_0078E610(); virtual int s13_0078E610(); virtual int s14_0078E610(); virtual int s15_0078E610(); virtual int s16_0078E610(); virtual int s17_0078E610(); virtual int s18_0078E610(); virtual int s19_0078E610();

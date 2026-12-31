@@ -9,10 +9,6 @@
 
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx4 {};
-template <int N> struct Fill4 : Fill4<N - 1> { virtual void f(Idx4<N>) = 0; };
-template <> struct Fill4<0> {};
-
 // ---- vcall helpers (work/d7/prelude.txt) ----
 #define VF(t, o) (*(t *)((char *)this + (o)))
 
@@ -49,7 +45,7 @@ void RZStringToStd(cRZString *in, std::string *out);   // 0x90F31B (cdecl)
 
 #pragma code_seg()
 
-struct cRZFileD4 { cRZFileD4(); ~cRZFileD4(); void SetPath(const cRZString &p); bool Open(unsigned a, unsigned b, unsigned c); int Length(); bool Read(void *p, unsigned n); bool Close(); char pad_0xad[0x80]; };   // 0x918B96 / 0x918C70 / 0x919474
+struct cRZFileD4 { cRZFileD4(); ~cRZFileD4(); void SetPath(const cRZString &p); bool Open(unsigned a, unsigned b, unsigned c); int Length(); bool Read(void *p, unsigned n); bool Close(); char unknown_0x00[0x80]; };   // 0x918B96 / 0x918C70 / 0x919474
 struct cURL2c { cRZString *Get(); cRZString &F8238D0(); };   // 0x8216C0 / 0x8238D0
 void NormPath823310(cRZString *a, cRZString *b);   // cdecl
 int F91A93D(cRZString *a, cRZString *b, bool c);   // cdecl (f104PathA)
@@ -60,7 +56,7 @@ struct sElemC2 { char b[0x50]; sElemC2(); ~sElemC2(); };
 struct cBackend2
 {
 	int Request(cURL2c *url, void *req, int mode, int extra);
-	char pad_0xad[0x80];
+	char unknown_0x00[0x80];
 };
 
 #pragma code_seg(".text$008F84EA")
@@ -132,5 +128,3 @@ int cBackend2::Request(cURL2c *url, void *req, int mode, int extra)
 	return result;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cGZWWWSystem/D4_req.cpp

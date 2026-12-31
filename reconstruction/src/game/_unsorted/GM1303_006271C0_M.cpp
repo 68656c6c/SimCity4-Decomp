@@ -1,4 +1,3 @@
-//@@block 006271C0
 typedef unsigned int size_t;
 inline void *operator new(size_t, void *p) { return p; }
 struct Sub323 { int a, b, c; Sub323(const Sub323 &o); };

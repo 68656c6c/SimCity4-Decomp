@@ -1,13 +1,12 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 #include <hash_map>
 #include <list>
-struct I71_00714460 { V1 virtual void AddRef(); };
+struct I71_00714460 { virtual void vfn_0x00(); virtual void AddRef(); };
 typedef std::hash_map<unsigned long, I71_00714460*> HM71_00714460;
-struct Alloc71_00714460 { V1 V1 V1 virtual void *Alloc(unsigned n); };
-struct Fw71_00714460 { V4 V1 virtual bool GetSvc(unsigned a, unsigned b, Alloc71_00714460** out); };
+struct Alloc71_00714460 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *Alloc(unsigned n); };
+struct Fw71_00714460 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool GetSvc(unsigned a, unsigned b, Alloc71_00714460** out); };
 Fw71_00714460* __cdecl RZGetFramework_8793ec_00714460();
 struct SP71_00714460 { Alloc71_00714460* p; void Reset_411870(); };
 extern Alloc71_00714460* g_b207e4_00714460;

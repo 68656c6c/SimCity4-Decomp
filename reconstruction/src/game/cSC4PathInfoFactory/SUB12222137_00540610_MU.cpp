@@ -1,4 +1,3 @@
-//@@block 00540610
 // The root interface has no vtable stores in this object (see gzcom.h).
 #define GZ_UNKNOWN_NOVTABLE
 #include <string.h>
@@ -35,4 +34,3 @@ bool cSC4PathInfoFactory_00540610::ReadVector3(cIGZIStream_00540610 *stream, cS3
 	return read;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 007E82E0
 #include <vector>
 #include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
@@ -114,4 +113,3 @@ bool View3DWin_007E82E0::GZOnMouseUpR(int32_t x, int32_t z, uint32_t flags)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

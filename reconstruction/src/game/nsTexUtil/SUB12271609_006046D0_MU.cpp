@@ -22,21 +22,23 @@ class cIGZBuffer : public cIGZUnknown
 {
 public:
 	virtual bool Init(uint32_t width, uint32_t height, cGZBufferFormat_006046D0 format);   // +0x0c
-	SLOT_006046D0(10) SLOT_006046D0(14)
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual bool Lock(uint32_t flags);                           // +0x18
 	virtual bool Unlock(uint32_t flags);                         // +0x1c
-	SLOT_006046D0(20)
+	virtual void vfn_0x20();
 	virtual int Width();                                      // +0x24
 	virtual int Height();                                     // +0x28
-	SLOT_006046D0(2c)
+	virtual void vfn_0x2c();
 	virtual const cRZRect &GetBufferArea();                            // +0x30
-	SLOT_006046D0(34) SLOT_006046D0(38) SLOT_006046D0(3c)
+	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual int GetBitsPerPixel();                               // +0x40
-	SLOT_006046D0(44)
+	virtual void vfn_0x44();
 	virtual void Clear(uint32_t color, int);                     // +0x48
-	SLOT_006046D0(4c) SLOT4_006046D0(5) SLOT4_006046D0(6) SLOT_006046D0(70)
+	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+	virtual void vfn_0x6c(); virtual void vfn_0x70();
 	virtual bool Blt(cIGZBuffer *source, const cRZRect &sourceArea, const cRZRect &targetArea, int);   // +0x74
-	SLOT_006046D0(78) SLOT_006046D0(7c) SLOT_006046D0(80) SLOT_006046D0(84)
+	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
 	virtual uint8_t *GetColorSurfaceBits();                                // +0x88
 	virtual int GetColorSurfaceStride();                                      // +0x8c
 };
@@ -122,4 +124,3 @@ bool __cdecl FUN_006046d0_006046D0(cIGZBuffer *image, cIGZGDriver *driver, uint3
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 0064FED0
 typedef unsigned u32_0064FED0;
 struct Seg_ED0_0064FED0 { u32_0064FED0 start; u32_0064FED0 end; u32_0064FED0 x; };
 struct Cell_ED0_0064FED0 { u32_0064FED0 a, b; };
@@ -50,9 +49,8 @@ void Tool_ED0_0064FED0::CheckForReservedTiles(int* n)
                                                                     }
                                                                     {
                                                                         {
-                                                                            u32_0064FED0 c_254 = j;
                                                                             Cell_ED0_0064FED0* cc = cells;
-                                                                            r = CellIsOK_0064FED0(cc[c_254].a, cc[c_254].b);
+                                                                            r = CellIsOK_0064FED0(cc[j].a, cc[j].b);
                                                                         }
                                                                         switch (r)
                                                                         {

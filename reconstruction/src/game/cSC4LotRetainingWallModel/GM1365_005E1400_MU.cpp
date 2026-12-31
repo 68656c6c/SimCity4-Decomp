@@ -1,4 +1,3 @@
-//@@block 005E1400
 #include <math.h>
 #pragma intrinsic(fabs)
 extern const float DAT_00aa2e6c_005E1400;

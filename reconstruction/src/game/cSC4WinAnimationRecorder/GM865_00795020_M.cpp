@@ -1,11 +1,4 @@
 #include "cRZTimer.h"
-//@@block 00795020
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 void* __cdecl Alloc4(unsigned n);
 void __cdecl Free4(void* p);
 struct S4 {
@@ -15,7 +8,7 @@ struct S4 {
     __forceinline ~S4() { vt = (void*)0xa80810; if (b) Free4(b); }
     void __cdecl Sprintf(const char* fmt, ...);
 };
-struct D4 { V4 virtual void Set(S4*); };
+struct D4 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Set(S4*); };
 struct cSC4WinAnimationRecorder_00795020 { char pad_u1[0xdc]; D4* d; char pad_0xe0[0x1c4 - 0xe0]; int cnt; char pad_0x1c8[0x1f0 - 0x1c8]; cRZTimer t; void UpdateStatusText(); };
 #pragma code_seg(".text$00795020")
 void cSC4WinAnimationRecorder_00795020::UpdateStatusText()

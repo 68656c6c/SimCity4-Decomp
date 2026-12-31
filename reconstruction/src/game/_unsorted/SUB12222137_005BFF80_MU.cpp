@@ -1,4 +1,3 @@
-//@@block 005BFF80
 #include <string>
 #include <vector>
 #include "cRZAutoRefCount.h"
@@ -86,4 +85,3 @@ void cTransformedEffect_005BFF80::Start(const cEffectStart_005BFF80 *start)
 	vector_0x12c.clear();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

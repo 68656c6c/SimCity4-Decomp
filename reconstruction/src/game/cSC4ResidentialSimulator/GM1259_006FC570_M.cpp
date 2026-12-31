@@ -1,4 +1,3 @@
-//@@block 006FC570
 #define D1(n) virtual void n();
 #define D2(n) D1(n##0) D1(n##1)
 #define D4(n) D2(n##0) D2(n##1)
@@ -8,13 +7,13 @@
 #include <vector>
 struct Pair { float a, b; Pair(float x, float y) { a = x; b = y; } Pair(const Pair &o) : a(o.a), b(o.b) {} };
 typedef std::vector<Pair> VP;
-struct Obj { D2(r) virtual void rel(); };
-struct Svc { D2(a) D1(b) virtual char q(const unsigned *, unsigned, Obj **, int, int); };
-void __cdecl FUN_0090cf63(void *);
+struct Obj { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void rel(); };
+struct Svc { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void b(); virtual char q(const unsigned *, unsigned, Obj **, int, int); };
+void RZSTLFree(void *block);
 struct M {
     int a; int b; int c; int d;
     void FUN_007d0410(); void FUN_005f4480(VP *); char FUN_005f4700(unsigned *, unsigned); float FUN_005f4250(float);
-    ~M() { if (a) FUN_0090cf63((void *)a); }
+    ~M() { if (a) RZSTLFree((void *)a); }
 };
 extern Svc *DAT_00b43ca8;
 #pragma code_seg(".text$006FC570")

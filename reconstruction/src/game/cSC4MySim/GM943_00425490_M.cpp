@@ -1,27 +1,23 @@
-//@@block 00425490
 typedef unsigned int uint;
 typedef unsigned char uchar;
 typedef unsigned short ushort;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 #define M(T,o) ((T *)((char *)this + (o)))
-struct Rel { V1 V1 virtual void Release(); };
+struct Rel { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct St {
-    V4 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
     virtual void U8(void *p);
-    V1
+    virtual void vfn_0x18();
     virtual void U16(void *p);
     virtual void U32(void *p);
     virtual void F32(void *p);
-    V1 V1
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void S12(void *p);
-    V1 V1
+    virtual void vfn_0x34(); virtual void vfn_0x38();
     virtual void S15(void *p);
 };
-struct Sec { V4 virtual void Read(St *s); };
-struct Disp { char pad_0xad[0xc]; Sec sec; void Shutdown_00434670(); };
+struct Sec { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Read(St *s); };
+struct Disp { char unknown_0x00[0xc]; Sec sec; void Shutdown_00434670(); };
 char ReadGZ_005d9730(St *s, uint id, void *slot, int x);
 void Rd_005da070(St *s, void *p);
 void Rd_005d9fa0(St *s, void *p);

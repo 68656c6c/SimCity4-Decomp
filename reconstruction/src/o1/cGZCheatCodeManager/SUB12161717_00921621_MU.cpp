@@ -48,4 +48,3 @@ bool cGZCheatCodeManager::DoDefaultCheatCodeProcessing(const cIGZString &str, ui
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

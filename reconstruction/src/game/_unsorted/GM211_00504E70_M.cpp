@@ -7,7 +7,7 @@ struct G211_S2_00504E70 { void Dtor_004334B0(); };
 struct G211_S3_00504E70 { void Dtor_00504D90(); };
 struct G211_Base_00504E70 { void Dtor_00513E60(); };
 struct G211_Veh_00504E70 {
-	char pad_0xad0[0x1ec]; G211_RH_00504E70 r1ec; G211_RH_00504E70 r1f0;
+	char unknown_0x00[0x1ec]; G211_RH_00504E70 r1ec; G211_RH_00504E70 r1f0;
 	char pad_0x1f4[0x204 - 0x1f4]; G211_S3_00504E70 s204;
 	char pad_0x205[0x22c - 0x205]; G211_S2_00504E70 s22c;
 	char pad_0x22d[0x258 - 0x22d]; G211_M_00504E70* m258; G211_M_00504E70* m25c;

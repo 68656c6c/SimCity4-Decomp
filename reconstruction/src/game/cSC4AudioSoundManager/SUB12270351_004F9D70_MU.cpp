@@ -1,8 +1,5 @@
 #include <new>
 #include <hash_map>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
 struct IA {
     virtual bool QI(unsigned id, void **o);
     virtual void AddRef();
@@ -60,11 +57,15 @@ struct Pool_004F9D70 {
 extern Pool_004F9D70 g_sndPool_b098d0_004F9D70;
 extern unsigned g_nextSoundId_b098c0_004F9D70;
 struct IFac_004F9D70 {
-    V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
     virtual bool Get(unsigned key, int a, int b, unsigned c, void **o);
 };
 struct Mgr_004F9D70 {
-    V1
+    virtual void vfn_0x00();
     virtual void AddRef();
     virtual void Release();
     char p4[0x10]; int a14; int a18; char p1c[0x18];
@@ -199,4 +200,3 @@ bool Mgr_004F9D70::Start(unsigned key, unsigned id, unsigned flags)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

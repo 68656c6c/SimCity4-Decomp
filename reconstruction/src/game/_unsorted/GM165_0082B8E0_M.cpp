@@ -3,7 +3,7 @@ struct G165_P_0082B8E0 {
     virtual void Every(int n);
 };
 struct G165_T_0082B8E0 {
-    char pad_0xad[0x24];
+    char unknown_0x00[0x24];
     unsigned cnt;
     bool OnTick(unsigned a);
 };

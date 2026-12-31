@@ -136,4 +136,3 @@ bool cSC4AutomataControllerManager_0051A530::RemoveController(cISC4Occupant *occ
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -143,6 +143,3 @@ bool cGZFTPClient::GetCurrentDirectory(cRZString *directory)
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/GM1523_00812290_MU.cpp
-// merge-vas: 00814CC0

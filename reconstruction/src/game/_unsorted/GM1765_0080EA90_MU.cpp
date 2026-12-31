@@ -9,7 +9,7 @@ struct RP_0080EA90 { G168_R_0080EA90_0080EA90 *mp;
   RP_0080EA90 &operator=(G168_R_0080EA90_0080EA90 *p) { G168_R_0080EA90_0080EA90 *old = mp; if (p != old) { if (p) p->AddRef(); mp = p; if (old) old->Release(); } return *this; }
   operator G168_R_0080EA90_0080EA90 *() const { return mp; } };
 struct G168_S_0080EA90_0080EA90 {
-    char pad_0xad[0x7f];
+    char unknown_0x00[0x7f];
     long long base;
     W_prmw_0080EA90<float> rate;
     char pad_0x8c[0xa0 - 0x8c];

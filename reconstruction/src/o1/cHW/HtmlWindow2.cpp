@@ -2,7 +2,6 @@
 // More cHW (HTML window) methods; this-relative offsets are those of the original object (names inferred).
 typedef unsigned int uint32_t;
 
-#define FLD(T, o) (*(T *)((char *)this + (o)))
 #define VT(p) (*(void ***)(p))
 template<int N> struct Idx {};
 template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -38,6 +37,9 @@ public:
 	virtual void s0();
 	bool Shutdown();
 	bool GZOnMouseWheel(int a, int b, int c, int delta);
+	char unknown_0x04[0x144]; void *field_0x148; char unknown_0x14c[0x18]; void *field_0x164; void *field_0x168; char unknown_0x16c[0x14];
+	uint32_t field_0x180; char unknown_0x184[0x20]; void *field_0x1a4; void *field_0x1a8; void *field_0x1ac; void *field_0x1b0;
+	char unknown_0x1b4[0x24]; void *field_0x1d8; char unknown_0x1dc[0x284]; void *field_0x460;
 };
 
 #pragma code_seg(".text$008FA329")
@@ -49,15 +51,15 @@ bool cHW::Shutdown()
 	((V0<0x60 / 4, void> *)p)->m();
 	p = (char *)this + 0x1dc;
 	((V0<0x1c / 4, void> *)p)->m();
-	RelPtr(FLD(void *, 0x1d8));
-	RelPtr(FLD(void *, 0x460));
-	RelPtr(FLD(void *, 0x164));
-	RelPtr(FLD(void *, 0x168));
-	RelPtr(FLD(void *, 0x148));
-	RelPtr(FLD(void *, 0x1a4));
-	RelPtr(FLD(void *, 0x1a8));
-	RelPtr(FLD(void *, 0x1ac));
-	RelPtr(FLD(void *, 0x1b0));
+	RelPtr(field_0x1d8);
+	RelPtr(field_0x460);
+	RelPtr(field_0x164);
+	RelPtr(field_0x168);
+	RelPtr(field_0x148);
+	RelPtr(field_0x1a4);
+	RelPtr(field_0x1a8);
+	RelPtr(field_0x1ac);
+	RelPtr(field_0x1b0);
 	return ((cGZWinB *)this)->Shutdown();
 	}
 	return true;
@@ -68,7 +70,7 @@ bool cHW::GZOnMouseWheel(int a, int b, int c, int delta)
 {
 	if (!((cGZWinLineInput *)this)->IsMouseCaptured())
 	{
-		uint32_t f = FLD(uint32_t, 0x180) | 0x10;
+		uint32_t f = field_0x180 | 0x10;
 		if (delta > 0)
 		{
 			for (int n = delta / 100; n > 0; n--)
@@ -79,7 +81,7 @@ bool cHW::GZOnMouseWheel(int a, int b, int c, int delta)
 			for (int n = delta / -100; n > 0; n--)
 				((V2<0x208 / 4, void, int, int> *)this)->m(0x28, 0);
 		}
-		FLD(uint32_t, 0x180) = f;
+		field_0x180 = f;
 	}
 	return true;
 }

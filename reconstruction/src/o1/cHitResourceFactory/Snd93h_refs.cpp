@@ -5,12 +5,9 @@
 // 0x0093FF38 and 0x0093FFD4: decrement the count at +4 and call slot 7 or
 // slot 5 with 1 when it reaches zero.
 typedef int int32_t;
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> { };
 
-struct cAdRefA : Fill<4>
-{
+struct cAdRefA {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
 	virtual unsigned int Slot4(int a, int b, int c, int d, int e) = 0;
 };
 struct cAdRefB : cAdRefA

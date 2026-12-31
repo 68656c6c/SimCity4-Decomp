@@ -1,19 +1,24 @@
-//@@block 0076E9F0
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Buf { V1 V1 virtual void Rel(); V1 virtual void f(int); };
+struct Buf { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Rel(); virtual void vfn_0x0c(); virtual void f(int); };
 struct AR { Buf* p; void FUN_00424e70(); };
 struct Win {
     V4 V4 V1 V1 V1 virtual Win* g();
     V16 V4 V4 V1 virtual bool h(uint, uint, Buf**);
 };
-struct App { V1 V1 V1 virtual Win* f(); };
-struct Reg { V4 V1 virtual void f(void*, uint); };
-struct Fac { V4 V1 virtual void f(uint, uint, AR*); };
+struct App { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Win* f(); };
+struct Reg {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f(void*, uint); };
+struct Fac {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f(uint, uint, AR*); };
 Fac* FUN_008793ec();
 char FUN_009afcfe(Win*, uint, int, int);
 char FUN_009afe37(Win*, uint, Win*);

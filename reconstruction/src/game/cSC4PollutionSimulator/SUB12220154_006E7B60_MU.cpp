@@ -131,4 +131,3 @@ void cSC4PollutionSimulator_006E7B60::DoMonthlySimulation()
     g_view_006E7B60->Refresh();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,5 +1,4 @@
 // NM 004599E0 (and 004593B0 in the same file): code bytes identical with gCellsPerUnit as a TU-static float (static float gCellsPerUnit = 0.0625f; header static, one copy per TU; no-alias lets the next fld hoist above the int store). check.py says UNPLACED: non-COMDAT .data static (tool limitation). Before: 4-6 diff lines; after: 0 (UNPLACED).
-//@@block 00459F30
 // near misses for cSC4City_00459F30 (see w26_city1.cpp for the class)
 #include <algorithm>
 #include <string>
@@ -415,9 +414,3 @@ inline int CellFloor_00459F30(float v)
 class cISegWrite_00459F30 : public cIGZUnknown { public: virtual void S3(); virtual void S4(); virtual void S5_00459F30(); virtual void S6_00459F30(); virtual void S7_00459F30(); virtual void S8(); virtual void S9_00459F30(); virtual void S10_00459F30(); virtual void S11_00459F30(); virtual void S12(); virtual void S13_00459F30(); virtual void S14_00459F30(); virtual void S15_00459F30(); virtual void S16(); virtual void S17_00459F30(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28();  virtual void Slot29_00459F30(const void *key, const void *data, uint32_t size); };
 
 #pragma code_seg()
-
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

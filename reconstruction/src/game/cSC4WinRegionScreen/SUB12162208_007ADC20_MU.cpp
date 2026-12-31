@@ -74,4 +74,3 @@ bool cSC4WinRegionScreen_007ADC20::LaunchRegionalCity(cRegionalCityRef_007ADC20 
     return result;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

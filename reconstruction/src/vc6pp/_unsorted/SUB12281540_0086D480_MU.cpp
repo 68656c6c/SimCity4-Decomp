@@ -12,4 +12,3 @@ extern "C" int FUN_0086d480(Obj *o)
 	return -1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

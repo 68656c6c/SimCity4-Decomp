@@ -1,7 +1,7 @@
 struct G198Msg_0049D820 { virtual void d0(); virtual void d1(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual unsigned GetType(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual int M38(); };
 struct G198Obj_0049D820 { virtual void d0(); virtual void d1(); virtual void Release(); };
 struct G198Pri_0049D820 {
-	char pad_0xad[0x78]; int m78;
+	char unknown_0x00[0x78]; int m78;
 	void FUN_0049cc30();
 	void FUN_0049ce20(int a);
 	void FUN_0049d070(int a);

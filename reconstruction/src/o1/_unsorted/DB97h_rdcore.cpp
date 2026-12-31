@@ -23,13 +23,13 @@ public:
 	bool CloseInternal();   // 0x009794BC
 	bool AbortInternal();   // 0x009794FD
 private:
-	char pad_0xad00[0x44];
+	char unknown_0x00[0x44];
 	unsigned char flag44;     // +0x44
-	char pad_0xad45[3];
+	char unknown_0x45[3];
 	h13RdIface obj48;         // +0x48
-	char pad_0xad4c[0x7C];
+	char unknown_0x4c[0x7C];
 	h13RdIface obj0C8;        // +0xC8
-	char pad_0xadcc[0x7C];
+	char unknown_0xcc[0x7C];
 	uint32_t state148;        // +0x148
 };
 

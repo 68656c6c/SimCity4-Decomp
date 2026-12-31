@@ -1,18 +1,16 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-extern "C" void FUN_0090cf63_00496AC0(void *);
-struct Props_00496AC0 { V1 V1 V1 virtual char Has(unsigned); };
-struct UObj_00496AC0 { V1 V1 virtual void Release(); };
+void RZSTLFree(void *block);
+struct Props_00496AC0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Has(unsigned); };
+struct UObj_00496AC0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct Occ_00496AC0 {
-    virtual char QI(unsigned, UObj_00496AC0 **); V4 V1 virtual Props_00496AC0 *GetProps(); virtual unsigned Kind();
+    virtual char QI(unsigned, UObj_00496AC0 **);
+        virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+        virtual void vfn_0x14();
+        virtual Props_00496AC0 *GetProps(); virtual unsigned Kind();
 };
 struct VecU_00496AC0 {
     unsigned *b, *e, *c;
     __forceinline VecU_00496AC0() { b = 0; e = 0; c = 0; }
-    __forceinline ~VecU_00496AC0() { if (b) FUN_0090cf63_00496AC0(b); }
+    __forceinline ~VecU_00496AC0() { if (b) RZSTLFree(b); }
 };
 struct Ref_00496AC0 {
     UObj_00496AC0 *p;
@@ -48,4 +46,3 @@ extern "C" bool FUN_00496ac0_00496AC0(Occ_00496AC0 *o, unsigned *arr, unsigned n
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -1,6 +1,6 @@
 typedef unsigned int u32;
 struct G114N_007E5960 {
-	char pad_0xad[0x324]; int level;
+	char unknown_0x00[0x324]; int level;
 	bool M(u32 a, u32 b);
 };
 #pragma code_seg(".text$007E5960")

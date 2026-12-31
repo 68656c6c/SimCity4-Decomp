@@ -188,4 +188,3 @@ uint32_t cGZWinTextEdit_009BF5B7::InsertText(const char *source, uint32_t length
 	return newLength;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

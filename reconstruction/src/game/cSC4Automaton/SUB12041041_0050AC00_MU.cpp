@@ -1,35 +1,35 @@
-//@@block 0050AC00
 #pragma code_seg(".text$0050AC00")
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct S { V4 V1 virtual void s5(bool); V1 virtual void s7(int); V1 virtual void s9(int); V1 V1 virtual void s12(int); };
-struct G_0050AC00 { V4 V4 V4 virtual char s12(int); };
-struct Item_0050AC00 { V1 virtual void s1(S*); int x4; };
-struct Q_0050AC00 { V1 V1 virtual void Release(); };
+struct S {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void s5(bool); virtual void vfn_0x18(); virtual void s7(int); virtual void vfn_0x20(); virtual void s9(int); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void s12(int); };
+struct G_0050AC00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual char s12(int); };
+struct Item_0050AC00 { virtual void vfn_0x00(); virtual void s1(S*); int x4; };
+struct Q_0050AC00 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct Obj_0050AC00 { virtual char QI(unsigned, void*); virtual void AddRef(); virtual void Release(); };
 struct T3 { int a, b, c; };
 struct Node_0050AC00 { Node_0050AC00* next; Node_0050AC00* prev; Obj_0050AC00* val; };
 struct Auto_0050AC00 {
-    char pad_0xad0[0x38];
+    char unknown_0x00[0x38];
     char x38[0xc]; char x44[0xc]; char x50[0x24];
-    int x74, x78, x7c, x80; char pad_0xad1[4];
-    bool x88; char pad_0xad2[7];
+    int x74, x78, x7c, x80; char unknown_0x84[4];
+    bool x88; char unknown_0x89[7];
     G_0050AC00* x90; int x94, x98;
     char x9c[0xc];
     Q_0050AC00* xa8;
-    Item_0050AC00** xac; Item_0050AC00** xb0; char pad_0xad3[4];
+    Item_0050AC00** xac; Item_0050AC00** xb0; char unknown_0xb4[4];
     T3* xb8; T3* xbc;
-    char pad_0xad4[0x54];
+    char unknown_0xc0[0x54];
     char x114[0xc];
     int x120;
-    char pad_0xad5[0x5c];
+    char unknown_0x124[0x5c];
     Node_0050AC00* x180;
-    char pad_0xad6[0x14];
-    int x198, x19c, x1a0, x1a4, x1a8, x1ac, x1b0, x1b4; char pad_0xad7[4];
+    char unknown_0x184[0x14];
+    int x198, x19c, x1a0, x1a4, x1a8, x1ac, x1b0, x1b4; char unknown_0x1b8[4];
     int x1bc;
     char FUN_005e8cd0_0050AC00(S*);
     char Write(S*);
@@ -124,4 +124,3 @@ char Auto_0050AC00::Write(S* s)
     }
     return r;
 }
-// submitted: wave27-b; model claude-opus-5-5

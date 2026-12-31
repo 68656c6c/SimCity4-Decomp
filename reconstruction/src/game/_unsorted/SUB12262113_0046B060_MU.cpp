@@ -11,8 +11,6 @@
 #include "gzcom.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
 
-#define V4_0046B060(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
-
 extern float kUnsetCoordinate_0046B060;                     // 0x00B215F8
 struct SC4CellRect_0046B060 { int left, top, right, bottom; };
 
@@ -20,7 +18,7 @@ typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant
 class cISC4DispatchStation_0046B060
 {
 public:
-    V4_0046B060(0) virtual void vfn_0x10_0046B060(); virtual void vfn_0x14_0046B060();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10_0046B060(); virtual void vfn_0x14_0046B060();
     virtual bool GetSourceOccupants(OccupantList_0046B060 *occupants);
     virtual bool GetVehicleInfo(cISC4Occupant *source, uint32_t *availableMask, int *firstNumber, uint32_t *count);
 };
@@ -57,7 +55,9 @@ private:
 class cSC4DispatchManager_0046B060
 {
 public:
-    V4_0046B060(0) V4_0046B060(1) V4_0046B060(2)
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30_0046B060(); virtual void vfn_0x34_0046B060(); virtual void vfn_0x38_0046B060();
     virtual cISC4DispatchStation_0046B060 *GetDispatchSource_0046B060(int dispatchType);
     bool BeginDispatchTool(int dispatchType);
@@ -142,4 +142,3 @@ bool cSC4DispatchManager_0046B060::BeginDispatchTool(int dispatchType)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

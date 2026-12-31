@@ -1,4 +1,3 @@
-//@@block 00532AE0
 #ifndef VP_
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -8,9 +7,12 @@
 #define V64 V16 V16 V16 V16
 #endif
 template <class T> struct W_prmw_00532AE0 { T v; W_prmw_00532AE0() {} W_prmw_00532AE0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00532AE0 &operator=(T x) { v = x; return *this; } };
-struct E5Obj_00532AE0 { virtual bool QI(unsigned iid, void** out); virtual void AddRef(); virtual void Release(); V1 virtual int Count(int* rect); virtual int Total(); };
+struct E5Obj_00532AE0 { virtual bool QI(unsigned iid, void** out); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual int Count(int* rect); virtual int Total(); };
 struct E5Src_00532AE0 { virtual bool QI(unsigned iid, void** out); };
-struct E5Mgr_00532AE0 { V4 V1 V1 V1 virtual E5Src_00532AE0* Find(unsigned iid); };
+struct E5Mgr_00532AE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual E5Src_00532AE0* Find(unsigned iid); };
 struct E5App_00532AE0 { V64 V4 V4 virtual E5Mgr_00532AE0* GetMgr(); V16 V4 V1 V1 virtual void ToCell(float x, float z, int* cx, int* cz); };
 extern E5App_00532AE0* g_b43cec_00532AE0;
 struct E5Truck_00532AE0 {
@@ -44,21 +46,16 @@ void E5Truck_00532AE0::Get(int* a, int* b)
                 {
                     *a = p->Total();
                     int cx, cz;
-                    {
-                        int* a_109 = &cz;
-                        int* a_222 = (&cx);
-                        g_b43cec_00532AE0->ToCell(x40, x48, a_222, a_109);
-                    }
+                    g_b43cec_00532AE0->ToCell(x40, x48, (&cx), &cz);
                     fs_50 = Radius_00532AE0() * 3.0f;
                     r = (int)(fs_50 * 0.0625f);
                     {
                         int rect[4];
-                        int* c_209 = rect;
-                        c_209[0] = cx - r;
-                        c_209[1] = cz - r;
-                        c_209[2] = r + cx;
-                        c_209[3] = cz + r;
-                        *b = p->Count(c_209);
+                        rect[0] = cx - r;
+                        rect[1] = cz - r;
+                        rect[2] = r + cx;
+                        rect[3] = cz + r;
+                        *b = p->Count(rect);
                     }
                 }
             }

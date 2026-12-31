@@ -27,4 +27,3 @@ struct E683 { int a, b, c; E683(const E683 &o) : a(o.a), b(o.b), c(o.c) {} };
 typedef std::vector<E683, A683<E683> > V683;
 // @place 00683640 ??0?$vector@UE683@@V?$A683@UE683@@@@@_STL@@QAE@ABV01@@Z
 template V683::vector(const V683 &);
-// submitted: t1-a; model opus

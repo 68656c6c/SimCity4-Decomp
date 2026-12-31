@@ -81,4 +81,3 @@ cCommandParser_00679AB0_00679AB0::~cCommandParser_00679AB0_00679AB0()
 	Clear();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

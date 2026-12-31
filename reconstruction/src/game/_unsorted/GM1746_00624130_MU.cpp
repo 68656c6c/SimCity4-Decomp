@@ -1,7 +1,7 @@
 #include <vector>
 
 struct R624_00624130_00624130 { int a, b, c, d, e, f, g, h; };
-struct E62_00624130_00624130 { char pad_0xad[0xd8]; std::vector<R624_00624130_00624130> v; int Last(); };
+struct E62_00624130_00624130 { char unknown_0x00[0xd8]; std::vector<R624_00624130_00624130> v; int Last(); };
 
 #pragma code_seg()
 #pragma code_seg()

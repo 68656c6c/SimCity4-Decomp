@@ -1,4 +1,3 @@
-//@@block 004D32D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,11 +5,29 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct Lot_004D32D0 { V4 V4 V4 V1 V1 V1 virtual void f15(int*); V16 V4 V4 V4 V1 V1 virtual int f46(int); };
-struct Prop_004D32D0 { V4 V4 V4 virtual float f12(); };
-struct Dv_004D32D0 { V16 V1 V1 virtual Prop_004D32D0* f18(); V4 V4 V1 V1 virtual short f29(int,int); };
+struct Prop_004D32D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual float f12(); };
+struct Dv_004D32D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual Prop_004D32D0* f18();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual short f29(int,int); };
 struct Mgr_004D32D0 { V16 V4 V4 V4 V1 V1 virtual int f30(int,int); V1 virtual Dv_004D32D0* f32(int); V4 V1 V1 virtual int* f39(int); };
 struct City_004D32D0 { V64 V16 V4 V4 V4 V1 V1 V1 virtual void f95(int,int,int*,int*); };
-struct Zone_004D32D0 { V4 V4 V4 virtual int f12(int,int); };
+struct Zone_004D32D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual int f12(int,int); };
 extern City_004D32D0* DAT_00b43cec_004D32D0;
 extern Zone_004D32D0* DAT_00b43d14_004D32D0;
 extern Mgr_004D32D0* DAT_00b43d68_004D32D0;
@@ -29,8 +46,7 @@ Dv_004D32D0* __cdecl FUN_004d32d0_004D32D0(Lot_004D32D0* lot)
     Mgr_004D32D0* m;
     lot->f15(r);
     DAT_00b43cec_004D32D0->f95(r[0], r[2], &x, &z);
-    Zone_004D32D0* c_896 = DAT_00b43d14_004D32D0;
-    zone = c_896->f12(x, z);
+    zone = DAT_00b43d14_004D32D0->f12(x, z);
     id = lot->f46(0);
     m = DAT_00b43d68_004D32D0;
     if (id != 0)
@@ -41,10 +57,8 @@ Dv_004D32D0* __cdecl FUN_004d32d0_004D32D0(Lot_004D32D0* lot)
         {
             return 0;
         }
-        Mgr_004D32D0* c_78 = m;
-        int* c_151 = p;
-        int a_7 = c_78->f30(*c_151, w);
-        return c_78->f32(a_7);
+        int a_7 = m->f30(*p, w);
+        return m->f32(a_7);
     }
     switch (zone)
     {
@@ -83,12 +97,10 @@ Dv_004D32D0* __cdecl FUN_004d32d0_004D32D0(Lot_004D32D0* lot)
             {
                 bs = s;
                 bv = v;
-                Dv_004D32D0* c_19 = d;
-                bp = c_19;
+                bp = d;
             }
         }
         return bp;
     }
 }
 #pragma code_seg()
-// submitted: ef-c; model claude-opus-5-5

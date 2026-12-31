@@ -28,7 +28,7 @@ class cLangFonts
 public:
 	bool SetName(uint32_t id, const cIGZString *name);   // 0x00895DCF
 	bool Init();                                          // 0x00895E68
-	char pad_0xad[8];
+	char unknown_0x00[8];
 	uint8_t flag8;
 	char pad_0x9[0x34 - 9];
 	M34x m34;

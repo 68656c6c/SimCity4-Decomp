@@ -19,4 +19,3 @@ void G67_0051B350_008068E0_008068E0::Resize(unsigned n, G67L_0051B350_008068E0_0
 	} else
 		Insert_0051A7D0_008068E0_008068E0(ee, n - sz, v);
 }
-// submitted: ploppable-llama; model claude-opus-5-5

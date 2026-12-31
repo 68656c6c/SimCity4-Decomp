@@ -239,4 +239,3 @@ bool cSC4Automaton_00508AA0::DoStateTick(float elapsed)
 	return handled;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

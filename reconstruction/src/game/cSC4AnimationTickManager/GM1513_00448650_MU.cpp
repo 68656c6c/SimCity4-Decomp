@@ -1,18 +1,18 @@
-//@@block 00448650
 #include <hash_set>
-#define WP_(a,b) a##b
-#define WP(a,b) WP_(a,b)
-#define W1 virtual void WP(wslot,__COUNTER__)();
-#define W4 W1 W1 W1 W1
-#define W16 W4 W4 W4 W4
 struct cIGZSerializable_8650_00448650;
-struct cIGZOStream_8650_00448650 { W4 W1 W1 W1 virtual void SetVersion(int); W1 virtual void SetUint32(unsigned int); W4 W4 virtual bool GetError(); };
+struct cIGZOStream_8650_00448650 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void SetVersion(int); virtual void vfn_0x20(); virtual void SetUint32(unsigned int);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual bool GetError(); };
 struct PtrHash_8650_00448650 { size_t operator()(cIGZSerializable_8650_00448650 *p) const { return (size_t)p >> 2; } };
 typedef std::hash_set<cIGZSerializable_8650_00448650 *, PtrHash_8650_00448650> Set_8650_00448650;
 bool __cdecl IsValid_5d9690_00448650(cIGZSerializable_8650_00448650 *);
 bool __cdecl SC4WriteGZSerializable_00448650(cIGZOStream_8650_00448650 &, cIGZSerializable_8650_00448650 *);
 struct Owner_8650_00448650 {
-    char pad_0xad[0xc0];
+    char unknown_0x00[0xc0];
     Set_8650_00448650 sets[4];
     bool Write(cIGZOStream_8650_00448650 &s);
 };

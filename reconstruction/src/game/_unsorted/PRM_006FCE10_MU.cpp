@@ -1,10 +1,9 @@
-//@@block 006FCE10
 typedef unsigned long u32_006FCE10;
-template <int N> struct Idx_006FCE10 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_006FCE10<N>) = 0; };
-template <> struct Fill<0> {};
-struct Sa_006FCE10 : Fill<5> { virtual int Create(u32_006FCE10 clsid, u32_006FCE10 iid, void *out) = 0; };
-struct Sb_006FCE10 : Fill<3> { virtual void *Alloc(int n) = 0; virtual void Free(void *p) = 0; };
+struct Sa_006FCE10 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
+    virtual int Create(u32_006FCE10 clsid, u32_006FCE10 iid, void *out) = 0; };
+struct Sb_006FCE10 { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void *Alloc(int n) = 0; virtual void Free(void *p) = 0; };
 struct Hold_006FCE10 { Sb_006FCE10 *p; long F411870(); };
 Sa_006FCE10 *__cdecl GetSrv_8793EC_006FCE10();
 extern Sb_006FCE10 *g_B207E4_006FCE10;
@@ -38,9 +37,8 @@ Lst_006FCE10 * __cdecl F6FCE10_006FCE10(Lst_006FCE10 **first, Lst_006FCE10 **las
             n->prev = n;
             cur->head = n;
             Node_006FCE10 * a_9 = (*first)->head;
-            Lst_006FCE10 * a_238 = *first;
             It a_39 = mk_006FCE10(n);
-            cur->Cp(a_39, a_9, a_238, &loc);
+            cur->Cp(a_39, a_9, *first, &loc);
         }
     }
     return cur;

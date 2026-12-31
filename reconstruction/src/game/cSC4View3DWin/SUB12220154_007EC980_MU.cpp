@@ -17,9 +17,10 @@
 class cISC4AutomataModel_007EC980
 {
 public:
-	SLOT4_007EC980(0x0) SLOT_007EC980(0x10) SLOT_007EC980(0x14) SLOT_007EC980(0x18)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual cISCPropertyHolder *AsPropertyHolder();        // +0x1c
-	SLOT_007EC980(0x20) SLOT_007EC980(0x24) SLOT_007EC980(0x28)
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void GetKey(cGZPersistResourceKey &key);       // +0x2c
 };
 // TODO(layout): 0x6c bytes, only two fields are used here.
@@ -41,7 +42,11 @@ public:
 class cISC4AutomataManager
 {
 public:
-	SLOT4_007EC980(0x0) SLOT4_007EC980(0x1) SLOT4_007EC980(0x2) SLOT4_007EC980(0x3) SLOT_007EC980(0x40) SLOT_007EC980(0x44) SLOT_007EC980(0x48)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual bool vfn_0x4c(uint32_t id);
 };
 extern cISC4App *gApp_007EC980;   // 0x00B43CEC
@@ -65,9 +70,10 @@ class cSC4ListItem_007EC980
 public:
 	void *operator new(size_t size) { return AllocateItem_007EC980(size); }
 	cSC4ListItem_007EC980();                          // 0x0079B6B0
-	SLOT_007EC980(0x00)
+	virtual void vfn_0x00();
 	virtual void AddRef();                   // +0x04
-	SLOT_007EC980(0x08) SLOT_007EC980(0x0c) SLOT4_007EC980(0x1) SLOT_007EC980(0x20) SLOT_007EC980(0x24)
+	virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void SetEnabled(bool enabled);   // +0x28
 	void SetImage(cIGZBuffer *image);        // 0x0078DAF0
 	void SetName(const cIGZString &text) { static_cast<cIGZString &>(name) = text; }
@@ -89,7 +95,7 @@ bool GetPropertyValue_007EC980(cISCPropertyHolder *holder, uint32_t id, uint32_t
 class cGZWinBase0x00_007EC980
 {
 public:
-	SLOT_007EC980(0x00)
+	virtual void vfn_0x00();
 	int field_0x04;
 	int field_0x08;
 };
@@ -159,5 +165,3 @@ void cSC4View3DWin_007EC980::AddAutomataToItemList(cISC4AutomataCollection_007EC
 	}
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

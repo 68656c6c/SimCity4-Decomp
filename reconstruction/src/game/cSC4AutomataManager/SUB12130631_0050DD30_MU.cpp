@@ -1,36 +1,56 @@
-//@@block 0050DD30
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-void* FUN_005e55e0_0050DD30(unsigned n);
-struct StrArg_0050DD30 { V4 V1 virtual char* c_str(); };
+struct StrArg_0050DD30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char* c_str(); };
 struct CmdLine_0050DD30 {
-    V16 virtual StrArg_0050DD30* Arg(int i);
-    char pad_0xad[0x38];
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual StrArg_0050DD30* Arg(int i);
+    char unknown_0x04[0x38];
     CmdLine_0050DD30(char* s);
     ~CmdLine_0050DD30();
     int argc();
 };
 struct Cmd_0050DD30 { int group; int id; StrArg_0050DD30* text; };
 struct PathView_0050DD30 {
-    V1 virtual void AddRef();
+    virtual void vfn_0x00(); virtual void AddRef();
     virtual void Release();
-    char pad_0xad[0x14];
+    char unknown_0x04[0x14];
     int mode;
     PathView_0050DD30();
-    static void* operator new(unsigned n) { return FUN_005e55e0_0050DD30(n); }
+    static void* operator new(unsigned n) { return ::operator new(n); }
     char Init();
     void SetFlag(int v);
     void Shutdown();
 };
-struct Sched_0050DD30 { V16 V16 virtual void Add(PathView_0050DD30* v, int a, int b); virtual void Remove(PathView_0050DD30* v); };
+struct Sched_0050DD30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual void Add(PathView_0050DD30* v, int a, int b); virtual void Remove(PathView_0050DD30* v); };
 struct Drive_0050DD30 { V16 V16 V1 virtual void Reset(); };
 struct CityA_0050DD30 { V16 V16 V16 V1 virtual Drive_0050DD30* GetDrive(); };
 struct DispView_0050DD30 { void ShowAll(int a, int b); };
-struct CityB_0050DD30 { V16 V4 V1 V1 virtual DispView_0050DD30* GetView(); };
+struct CityB_0050DD30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual DispView_0050DD30* GetView(); };
 char FUN_00418a40_0050DD30(char* a, const char* b);
 void FUN_00506850_0050DD30(int a, int b);
 extern "C" int atoi(const char* s);
@@ -110,15 +130,3 @@ char AutoMgr_0050DD30::DoMessage(Cmd_0050DD30* m)
     return 0;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-// submitted: wave10-d; model claude-opus-5-5
-// improves: 0050DD30
-// cleaner: real new-expression with class operator new and declared ctor instead of manual alloc + Ctor() + null select
-// submitted: ploppable-llama; model claude-opus-5-5

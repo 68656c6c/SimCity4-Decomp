@@ -1,12 +1,14 @@
 #include "cRZTimer.h"
-//@@block 004EA150
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct Filt { int x; void Set(int*); void Reset(int); };
-struct Snd { V16 V4 V4 V1 virtual void Play25(void*); V1 virtual void Stop27(); };
+struct Snd {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60();
+    virtual void Play25(void*); virtual void vfn_0x68(); virtual void Stop27(); };
 struct Node { Node* next; Node* prev; Snd* v; };
 struct AM {
     char pad_u1[0x2c]; Node* m2c; char pad_0x30[0x20]; char m50; char pad_0x51[0x1b]; int m6c, m70, m74, m78;

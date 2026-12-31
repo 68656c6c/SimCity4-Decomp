@@ -1,12 +1,17 @@
-//@@block 005E3750
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct G5E_Wall { V1 V1 virtual void Release(); V4 virtual unsigned Mask(); };
-struct G5E_Obj { V1 virtual void AddRef(); virtual void Release(); V4 V4 virtual void F2c(); };
-struct G5E_Occ { virtual bool QI(unsigned, void**); V16 V1 V1 virtual G5E_Obj* F4c(); };
+struct G5E_Wall { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual unsigned Mask(); };
+struct G5E_Obj { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void F2c(); };
+struct G5E_Occ { virtual bool QI(unsigned, void**);
+    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual G5E_Obj* F4c(); };
 bool FUN_005e3400(G5E_Occ*, G5E_Wall*, int, bool, int);
 #pragma code_seg(".text$005E3750")
 bool G5E_Update(G5E_Occ* o, bool add, int p3)

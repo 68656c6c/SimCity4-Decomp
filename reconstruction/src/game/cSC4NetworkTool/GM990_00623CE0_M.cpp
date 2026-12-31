@@ -1,11 +1,7 @@
-//@@block 00623CE0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Q990 { V4 V4 virtual bool Has(unsigned); V1 virtual void Set(unsigned); virtual void Clear(unsigned); };
+struct Q990 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual bool Has(unsigned); virtual void vfn_0x24(); virtual void Set(unsigned); virtual void Clear(unsigned); };
 #pragma code_seg(".text$00623CE0")
 void __stdcall SetQuadTrianglesToDraw_00623CE0(Q990* q, unsigned* t) {
   if (!q->Has(0x40000000)) { q->Set(0x2000000); q->Set(0x4000000); return; }

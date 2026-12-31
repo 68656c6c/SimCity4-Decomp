@@ -149,4 +149,3 @@ bool cSC4WinLotConfigurationEditor_00482DC0::SelectFlora(std::vector<uint32_t> &
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -7,4 +7,3 @@ struct T_00A792F0 { void **vt; ~T_00A792F0() { vt = vt_00A792F0; } };
 #pragma code_seg(".text$00A792F0")
 __declspec(selectany) T_00A792F0 g_00A792F0 = { vt_00A792F0 };
 #pragma code_seg()
-// submitted: dt-a; model opus

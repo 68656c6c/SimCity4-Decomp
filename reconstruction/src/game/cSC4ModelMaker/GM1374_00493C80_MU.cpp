@@ -1,4 +1,3 @@
-//@@block 00493C80
 struct G194R_00493C80_00493C80 {
     virtual void r0_00493C80();
     virtual void r1_00493C80();

@@ -1,10 +1,15 @@
 template <int N> struct Idx_00562FD0 {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_00562FD0<N>); };
 template <> struct Fill<0> { virtual void f(Idx_00562FD0<0>); };
-struct I5_562_00562FD0 : Fill<5> { virtual int S18(int); virtual void g7_00562FD0(); virtual void g8_00562FD0(); virtual void g9_00562FD0(); virtual void g10_00562FD0(); virtual void g11_00562FD0();
+struct I5_562_00562FD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual int S18(int); virtual void g7_00562FD0(); virtual void g8_00562FD0(); virtual void g9_00562FD0(); virtual void g10_00562FD0(); virtual void g11_00562FD0();
     virtual void g12_00562FD0(); virtual void g13_00562FD0(); virtual void g14_00562FD0(); virtual void g15_00562FD0(); virtual void g16_00562FD0(); virtual void g17_00562FD0(); virtual void g18_00562FD0(); virtual void g19_00562FD0();
     virtual void g20_00562FD0(); virtual void g21_00562FD0(); virtual bool S58(int); };
-struct IG_562_00562FD0 : Fill<3> { virtual void S10(int); virtual void g5_00562FD0(); virtual void S18(int); };
+struct IG_562_00562FD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void S10(int); virtual void g5_00562FD0(); virtual void S18(int); };
 struct I30_562_00562FD0 { virtual void h0_00562FD0(); virtual void h1_00562FD0(); virtual void Release(); virtual void h3_00562FD0(); virtual void h4_00562FD0(); virtual I5_562_00562FD0 *Get5();
     virtual void h6_00562FD0(); virtual void h7_00562FD0(); virtual void h8_00562FD0(); virtual void h9_00562FD0(); virtual void h10_00562FD0(); virtual void h11_00562FD0(); virtual void h12_00562FD0(); virtual void S34(int);
     virtual void h14_00562FD0(); virtual void h15_00562FD0(); virtual void h16_00562FD0(); virtual void h17_00562FD0(); virtual void h18_00562FD0(); virtual void h19_00562FD0(); virtual void h20_00562FD0(); virtual void h21_00562FD0();
@@ -14,7 +19,11 @@ struct I30_562_00562FD0 { virtual void h0_00562FD0(); virtual void h1_00562FD0()
     virtual void h46_00562FD0(); virtual void h47_00562FD0(); virtual void h48_00562FD0(); virtual void h49_00562FD0(); virtual void h50_00562FD0(); virtual void h51_00562FD0(); virtual void h52_00562FD0(); virtual void SD4();
     virtual void h54_00562FD0(); virtual void h55_00562FD0(); virtual void h56_00562FD0(); virtual void h57_00562FD0(); virtual void h58_00562FD0(); virtual int SEC(); };
 struct I8c_562_00562FD0 : Fill<33> { virtual void S88(int); };
-struct I1c_562_00562FD0 : Fill<10> { virtual void S2c(int, int); };
+struct I1c_562_00562FD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void S2c(int, int); };
 struct X34_562_00562FD0 { void F_0046efb0(int, int); };
 IG_562_00562FD0 *FUN_00602640_00562FD0();
 struct T_562_00562FD0 {

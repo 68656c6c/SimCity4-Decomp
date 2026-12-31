@@ -6,7 +6,7 @@ struct ISub_0087C1B0 {
 };
 class cT_0087C1B0 {
 public:
-	char pad_0xad[0xc];
+	char unknown_0x00[0xc];
 	ISub_0087C1B0 sub;
 	char pad_0x10[0x90 - 0x10];
 	int f90;
@@ -28,4 +28,3 @@ void cT_0087C1B0::Swap(int row, int n)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

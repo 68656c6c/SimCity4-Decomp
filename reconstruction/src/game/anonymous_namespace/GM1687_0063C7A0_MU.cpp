@@ -1,4 +1,3 @@
-//@@block 0063C7A0
 #define class class __declspec(novtable)
 #include "cIGZString.h"
 #undef class

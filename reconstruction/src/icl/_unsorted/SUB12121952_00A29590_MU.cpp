@@ -11,4 +11,3 @@ void lib_A29590_00A29590(float *r, float *g, float *b, float y, float cb, float 
 	*b = lib_k_BBE058 * y + lib_k_BBE048 * cb;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

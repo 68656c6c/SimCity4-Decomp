@@ -18,4 +18,3 @@ extern "C" void __cdecl FUN_00864480_00864480(unsigned *spans, int count, cGZBuf
     } while (--count);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

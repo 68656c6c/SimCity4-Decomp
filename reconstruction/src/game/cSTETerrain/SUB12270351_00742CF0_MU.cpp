@@ -76,4 +76,3 @@ void cSTETerrain_00742CF0::GetLerpedNormal(float x, float z, cS3DVector3 &normal
 	normal = result * scale;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -2,7 +2,7 @@ struct G101B_007DDBE0 { void Rel8090e0(); };
 struct G101M_007DDBE0 { void Dtor8ebcd0(); };
 struct G101N_007DDBE0 {
     G101N_007DDBE0 *next, *prev;
-    char pad_0xad[0x0c];
+    char unknown_0x08[0x0c];
     G101M_007DDBE0 m;
     char pad_0x1[0x28 - 1];
     G101B_007DDBE0 *p;

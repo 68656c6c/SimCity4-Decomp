@@ -1,4 +1,3 @@
-//@@block 005785B0
 struct Str_5785 { int p, a, b; void Init_004089B0(int s, int off, int n, char *al); };
 struct Obj_5785 { void *vt; Str_5785 s; int z; int f14; int f18; int f1c; };
 extern char PTR_00A80810[];

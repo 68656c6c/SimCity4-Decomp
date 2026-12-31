@@ -102,4 +102,3 @@ bool cSC4SubBudgetWindow_0077BC90::SetOccupantFundingLevel(cIGZUnknown *occupant
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

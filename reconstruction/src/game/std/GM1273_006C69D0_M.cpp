@@ -1,4 +1,3 @@
-//@@block 006C69D0
 #include <deque>
 #include <algorithm>
 struct gm1273_Occ_6C69D0;

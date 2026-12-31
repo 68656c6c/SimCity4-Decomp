@@ -20,7 +20,6 @@ import subprocess
 
 ACTIVE_DAYS = 4
 IGNORE = {'anonymous', '?', ''}
-_SUB = re.compile(r'^\+?// submitted: ([^;\n]+)', re.M)
 
 
 def norm(h):

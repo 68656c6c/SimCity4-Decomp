@@ -336,8 +336,3 @@ bool cBridgeSpecializationParser::ParseBridgeSpecialization(cBridgeSpecSet *set,
     return true;
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/GM190_0063EA00_M.cpp
-// merge-vas: 0063EA50

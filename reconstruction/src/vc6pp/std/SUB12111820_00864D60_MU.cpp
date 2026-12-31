@@ -64,4 +64,3 @@ extern "C" int __cdecl FUN_00864d60_00864D60(SndBank_00864D60 *b)
     return 0;
 }
 #pragma code_seg()
-// submitted: p1-a; model opus

@@ -1,4 +1,3 @@
-//@@block 00622040
 #include <vector>
 struct B1_00622040_00622040 { unsigned char v; };
 struct Ctx_00622040_00622040 {

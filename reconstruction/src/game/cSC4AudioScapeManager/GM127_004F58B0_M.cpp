@@ -36,7 +36,6 @@ struct RZS_004F7850 : IS_004F7850, std::string
     unsigned rc;
 };
 void *G20NewArray(unsigned n);
-void G84L_DelArr_005E5620(void *p);
 // sound of a layer, 0x18 bytes
 struct tLayerSound_004F5E30
 {
@@ -62,7 +61,7 @@ struct G127_Layer_004F58B0
     ~G127_Layer_004F58B0() { Clear(); }
     void Clear();
     void *operator new(size_t n) { return G20NewArray(n); }
-    void operator delete(void *p) { G84L_DelArr_005E5620(p); }
+    void operator delete(void *p) { ::operator delete(p); }
 };
 struct Lock_004F7850 { virtual void s0(); virtual void Lock(); virtual void Unlock(); };
 // scoped lock; the first word is never touched in this function
@@ -194,6 +193,3 @@ bool G127_ASM_004F58B0::RegisterLayerSound(int layerID, int soundID, bool a3, in
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4AudioScapeManager/GM127_004F58B0_M.cpp
-// merge-vas: 004F5E30

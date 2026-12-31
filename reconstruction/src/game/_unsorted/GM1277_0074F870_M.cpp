@@ -1,5 +1,4 @@
-//@@block 0074F870
-int FUN_0090cf63(...);
+void RZSTLFree(void *block);
 
 #pragma code_seg(".text$0074F870")
 struct gm1277_Tag_74F870 {};
@@ -10,14 +9,14 @@ struct gm1277_Val_74F870 {
     ~gm1277_Val_74F870() {
         gm1277_Tag_74F870 t;
         gm1277_Destr_74F870(v.p, (void *)v.a, &t);
-        if (v.p) FUN_0090cf63(v.p);
-        if (x.p) FUN_0090cf63(x.p);
+        if (v.p) RZSTLFree(v.p);
+        if (x.p) RZSTLFree(x.p);
     }
 };
 struct gm1277_N_74F870 { int c; gm1277_N_74F870 *parent; gm1277_N_74F870 *left; gm1277_N_74F870 *right; gm1277_Val_74F870 v; };
 gm1277_N_74F870 *gm1277_Reb_74F870(gm1277_N_74F870 *z, gm1277_N_74F870 **p, gm1277_N_74F870 **l, gm1277_N_74F870 **r);
 inline void gm1277_Destroy_74F870(gm1277_Val_74F870 *p) { p->~gm1277_Val_74F870(); }
-inline void gm1277_Put_74F870(gm1277_N_74F870 *p) { if (p) FUN_0090cf63(p); }
+inline void gm1277_Put_74F870(gm1277_N_74F870 *p) { if (p) RZSTLFree(p); }
 struct gm1277_T_74F870 {
     gm1277_N_74F870 *head; int size;
     void Clear(gm1277_N_74F870 *n);

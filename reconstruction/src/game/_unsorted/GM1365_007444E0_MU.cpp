@@ -1,15 +1,13 @@
-//@@block 007444E0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct G26a_Cell_007444E0 { float h; float r[8]; };
 struct G26a_Grid_007444E0 { char pad_u1[0x18]; G26a_Cell_007444E0* cells; };
 extern float g26a_k0625_007444E0;
 extern const float DAT_00ab3bdc_007444E0;
 __forceinline int G26a_Rnd_007444E0(float f) { float t = (f - 0.5f) + DAT_00ab3bdc_007444E0; int r = *(int*)&t - 0x4b400000; if (f == (float)(r + 1)) r = r + 1; return r; }
 struct G26a_T_007444E0 {
-    V4 V4 V1 V1 V1 virtual bool Contains(float, float);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual bool Contains(float, float);
     char pad_u2[0x20]; G26a_Grid_007444E0* grid; char pad_0x28[0x10]; int w; char pad_0x3c[0x30]; G26a_Cell_007444E0* cells;
     float Height(float x, float z);
 };

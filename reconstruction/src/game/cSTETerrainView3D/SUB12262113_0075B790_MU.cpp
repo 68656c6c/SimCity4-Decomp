@@ -157,4 +157,3 @@ void cSTETerrainView3D_0075B790::DrawTerrainSurfaceRowsWithVertBufExtension(SC4D
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

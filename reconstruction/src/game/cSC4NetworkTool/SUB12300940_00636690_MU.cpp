@@ -212,4 +212,3 @@ void cSC4NetworkTool_00636690::InsertSlopeAndSmoothnessConstraintsForCell(int ce
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

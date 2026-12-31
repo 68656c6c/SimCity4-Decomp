@@ -1,9 +1,9 @@
-void __cdecl FUN_0090cf63(void *p);
+void RZSTLFree(void *block);
 struct G197E_006919B0 { unsigned a; unsigned b; unsigned pad[2]; long long amt; long long pad2; };
 struct G197Vec_006919B0 {
     G197E_006919B0 *b, *e, *c;
     G197Vec_006919B0() { b = 0; e = 0; c = 0; }
-    ~G197Vec_006919B0() { if (b) FUN_0090cf63(b); }
+    ~G197Vec_006919B0() { if (b) RZSTLFree(b); }
     unsigned size() const { return e - b; }
 };
 struct G197Y_006919B0 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void M34(long long v); };

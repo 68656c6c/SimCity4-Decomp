@@ -32,4 +32,3 @@ void __cdecl MssCubicResample_00873DB0(int count, const float *src, float *dst, 
     pos->value <<= 16;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

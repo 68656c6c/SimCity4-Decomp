@@ -1,14 +1,14 @@
-void __cdecl G162Del_0090cf63(void *p);
+void RZSTLFree(void *block);
 struct G162Rc_0056F670 { virtual void a0(); virtual void a1(); virtual void Release(); };
 struct G162F_0056F670 {
     G162Rc_0056F670 *rc; void *buf; char rest[0x2c];
     G162F_0056F670(const G162F_0056F670 &o);
     G162F_0056F670 &Assign_0056d920(const G162F_0056F670 &o);
-    ~G162F_0056F670() { if (buf) G162Del_0090cf63(buf); if (rc) rc->Release(); }
+    ~G162F_0056F670() { if (buf) RZSTLFree(buf); if (rc) rc->Release(); }
 };
 struct G162W_0056F670 {
-    char pad_0xad[0x1e4]; G162F_0056F670 a; G162F_0056F670 b;
-    char pad_0xad1[0x2b0 - 0x1e4 - 0x68]; bool f2b0;
+    char unknown_0x00[0x1e4]; G162F_0056F670 a; G162F_0056F670 b;
+    char unknown_0x24c[0x2b0 - 0x1e4 - 0x68]; bool f2b0;
     void Init_0056f3f0(G162F_0056F670 r);
     void F(G162F_0056F670 x, G162F_0056F670 y, bool go);
 };

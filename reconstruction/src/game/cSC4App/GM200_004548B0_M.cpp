@@ -91,11 +91,10 @@ struct G200Cu_004548B0 { char b[4]; void Ctor_00891D9A(int c); void Dtor_00891DC
 struct G200Q_004548B0 { char b[0x20]; void Ctor_005F8630(int n); void Dtor_005F90D0(); };
 struct G200Ch_004548B0 { G200Ct_004548B0 *Ctor_00459F30(); };
 struct G200Ap_004548B0 { void Destroy_004E0E70(); void Create_004E0DD0(); };
-void *__cdecl G200New_005E55E0(unsigned n);
 extern G200Sv_004548B0 *DAT_00b43c94;
 extern G200Rm_004548B0 *DAT_00b43ca8;
 struct G200_004548B0 {
-    char pad_0xad[0x50]; G200Ap_004548B0 *app; int pad1; G200Ob_004548B0 **ob; G200Ct_004548B0 *city;
+    char unknown_0x00[0x50]; G200Ap_004548B0 *app; int pad1; G200Ob_004548B0 **ob; G200Ct_004548B0 *city;
     void Post_00449AF0(G200Ct_004548B0 *c, unsigned id, int a, int b, int d);
     bool NewCity();
 };
@@ -108,7 +107,7 @@ bool G200_004548B0::NewCity()
     G200Q_004548B0 q; q.Ctor_005F8630(1000);
     app->Destroy_004E0E70();
     app->Create_004E0DD0();
-    void *m = G200New_005E55E0(0x20c);
+    void *m = operator new(0x20c);
     G200Ct_004548B0 *c = m ? ((G200Ch_004548B0 *)m)->Ctor_00459F30() : 0;
     city = c;
     c->AddRef();

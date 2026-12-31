@@ -28,23 +28,8 @@
 #include "cWinHashW.h"
 #include "cWinListW.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 // ---- f45: cGZWinMgrBase_009DB3CE (Mac symbol name): the window manager base class, cIGZWinMgr at +0 (vtable 0xAE4910).
 // auto-reference with out-of-line members (copy 0x4E4BB0, from-pointer 0x4F20C0, assign 0x5447B0)
@@ -153,7 +138,6 @@ public:
 	virtual void Register_009DB3CE(cRZSysBaseW *svc);
 	virtual void Unregister_009DB3CE(cRZSysBaseW *svc);
 };
-cIGZTickSvcW_009DB3CE *GetTickSvcW_009DB3CE();   // 0x008793EC
 
 // (the main window and the cursor manager object, built here)
 class cGZMainWinW_009DB3CE
@@ -335,4 +319,3 @@ bool cGZWinMgrBase_009DB3CE::ProcessMouseMessage(cGZMessage &msg)
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

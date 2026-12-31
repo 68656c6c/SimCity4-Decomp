@@ -1,4 +1,3 @@
-//@@block 00660240
 struct C660 {
     char A(int a, int b, int c);
     char B(int a, int b, int c);

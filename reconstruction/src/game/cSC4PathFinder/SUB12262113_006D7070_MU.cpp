@@ -173,4 +173,3 @@ void cPathFinder_006D7070::GetCompressedRoute(cPathData_006D7070 &data, uint32_t
 		AppendSteps_006D7070(data, type, stepCount, steps);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

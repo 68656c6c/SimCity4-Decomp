@@ -1,13 +1,11 @@
-//@@block 0065E260
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 int FUN_006240d0_0065E260(int, int, int, void *, int);
 struct WallVec800_0065E260 { int b, e, c; void Er_0065E260(int f, int l, char *q) { e = FUN_006240d0_0065E260(l, e, f, q, 0); } void Clr(char *q) { Er_0065E260(b, e, q); } };
-struct Rel800_0065E260 { V1 V1 virtual void s2(); };
+struct Rel800_0065E260 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void s2(); };
 int FUN_006240d0_0065E260(int, int, int, void *, int);
 char FUN_006585e0_0065E260(int, int, int, Rel800_0065E260 **);
 struct cSC4UndergroundOccupant_0065E260 {
@@ -16,13 +14,13 @@ struct cSC4UndergroundOccupant_0065E260 {
     V4 V1 virtual void s88_0065E260();
     V4 V4 V1 V1 V1 virtual void s100_0065E260(int);
     V1 virtual int s102_0065E260();
-    char pad_0xad0[0x178];
+    char unknown_0x04[0x178];
     int n;
     WallVec800_0065E260 v[4];
-    char pad_0xad1[0x8c];
+    char unknown_0x1b0[0x8c];
     int a23c;
     int a240;
-    char pad_0xad2[4];
+    char unknown_0x244[4];
     char f248, f249, f24a;
     void AddWallQuad_0065E260(int, int, WallVec800_0065E260 *);
     char IsImaginaryConnection_0065E260(int);

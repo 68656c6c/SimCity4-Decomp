@@ -140,4 +140,3 @@ void AddLineToPieces_006307A0(tBridgePiece_006307A0 *pieces, int rows, int width
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

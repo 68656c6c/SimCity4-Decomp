@@ -1,10 +1,8 @@
-//@@block 007D03A0
-typedef unsigned int undefined4;
-undefined4 *  FUN_007d03a0(undefined4 *arg1, int arg2, undefined4 *arg3);
+unsigned int *  FUN_007d03a0(unsigned int *arg1, int arg2, unsigned int *arg3);
 
 #pragma code_seg(".text$007D03A0")
 struct Sub_007D03A0 { void Asg(unsigned a, unsigned b, void *c); };
-undefined4 *  FUN_007d03a0(undefined4 *arg1, int arg2, undefined4 *arg3)
+unsigned int *  FUN_007d03a0(unsigned int *arg1, int arg2, unsigned int *arg3)
 {
   char *p1 = (char *)arg1;
   int i1 = ((char *)arg2 - p1) / 0x18;
@@ -19,7 +17,7 @@ undefined4 *  FUN_007d03a0(undefined4 *arg1, int arg2, undefined4 *arg3)
         ((Sub_007D03A0 *)q4)->Asg(src[0], src[1], &arg3);
       p1 += 0x18; dst += 0x18; q4 += 0x18;
     } while (--n != 0);
-    return (undefined4 *)dst;
+    return (unsigned int *)dst;
   }
   return arg3;
 }

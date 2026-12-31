@@ -1,4 +1,3 @@
-//@@block 005628F0
 #include <string.h>
 #include <deque>
 #pragma intrinsic(memset)
@@ -78,4 +77,3 @@ cSC4Vehicle_005628F0::cSC4Vehicle_005628F0(int automatonType, cS3DVector3 positi
 	currentSpeed.SetTarget(hoursPerStep);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

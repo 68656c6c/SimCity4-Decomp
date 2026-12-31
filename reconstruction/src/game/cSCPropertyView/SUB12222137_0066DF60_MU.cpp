@@ -63,4 +63,3 @@ void CreateLineInput_0066DF60(int x, int y, cIGZWin *parent, uint32_t id, const 
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

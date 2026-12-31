@@ -1,4 +1,3 @@
-//@@block 00515660
 extern float DAT_00b09a20_00515660;
 __forceinline int FloorI_O_00515660(float v)
 {
@@ -9,7 +8,7 @@ __forceinline int FloorI_O_00515660(float v)
     return i;
 }
 template<class T> __forceinline const T& MinT_00515660(const T& a, const T& b) { return b < a ? b : a; }
-struct Grid_O_00515660 { int* data; char pad_0xad[8]; unsigned char w, h, shift; int* F(float x, float y); };
+struct Grid_O_00515660 { int* data; char unknown_0x04[8]; unsigned char w, h, shift; int* F(float x, float y); };
 #pragma code_seg(".text$00515660")
 int* Grid_O_00515660::F(float x, float y)
 {
@@ -21,8 +20,7 @@ int* Grid_O_00515660::F(float x, float y)
     float yy = y < 0.0f ? 0.0f : y;
     unsigned ix = FloorI_O_00515660(DAT_00b09a20_00515660 * xx);
     unsigned iy = FloorI_O_00515660(yy * DAT_00b09a20_00515660);
-    unsigned char c_9 = w;
-    unsigned wm = c_9 - 1;
+    unsigned wm = w - 1;
     unsigned cx = MinT_00515660(ix, wm);
     unsigned hm = h - 1;
     const unsigned& cy = MinT_00515660(iy, hm);

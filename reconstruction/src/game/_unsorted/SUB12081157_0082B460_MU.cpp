@@ -17,4 +17,3 @@ void __fastcall FUN_0082b460_0082B460(S *s, int x, int a, int b, unsigned c)
     s->d->Va0();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

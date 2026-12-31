@@ -30,7 +30,7 @@ struct cSC4TrainBase_00559E70
 };
 struct cSC4Train_00559E70 : cSC4TrainBase_00559E70
 {
-	char pad_0xad0[0x204];
+	char unknown_0x00[0x204];
 	std::deque<sTrainSeg12_00559E70> segs;          // +0x204
 	char pad_0x22c[0x27c - 0x22c];
 	std::deque<sTrainSeg8_00559E70> segs2;          // +0x27c
@@ -89,4 +89,3 @@ bool cSC4Train_00559E70::Shutdown()
 	return result;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

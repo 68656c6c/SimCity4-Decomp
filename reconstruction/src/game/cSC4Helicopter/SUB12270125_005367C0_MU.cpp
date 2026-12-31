@@ -228,4 +228,3 @@ void cSC4Helicopter_005367C0::MoveXZReal(FlightBody_005367C0 *body, float dt)
 	body->pose->position[0] += body->stepX;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

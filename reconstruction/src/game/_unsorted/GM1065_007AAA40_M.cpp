@@ -1,4 +1,3 @@
-//@@block 007AAA40
 struct E_7aa { int a, b, c; };
 __forceinline bool Less_7aa(const E_7aa& p, const E_7aa& v)
 {

@@ -11,16 +11,30 @@ typedef unsigned char uint8_t;
 uint32_t GDVertexFormatStride_00889E00(int format);         // 0x008D0370
 namespace nSGLDX7
 {
-template <int N> struct Idx_00889E00 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_00889E00<N>) = 0; };
-template <> struct Fill<0> {};
 
-class IDDraw7_00889E00 : public Fill<26> { public: virtual long __stdcall TestCooperativeLevel_00889E00() = 0; };
-class ID3D7_00889E00 : public Fill<5> { public: virtual long __stdcall CreateVertexBuffer_00889E00(void *desc, cIGZUnknown **vb, uint32_t flags) = 0; };
-class ID3DDev7a_00889E00 : public Fill<3> { public: virtual long __stdcall GetCaps_00889E00(void *caps_00889E00) = 0; };
-class ID3DDev7_00889E00 : public Fill<31>
-{
-public:
+class IDDraw7_00889E00 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0;
+    virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0;
+    virtual long __stdcall TestCooperativeLevel_00889E00() = 0; };
+class ID3D7_00889E00 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
+    virtual long __stdcall CreateVertexBuffer_00889E00(void *desc, cIGZUnknown **vb, uint32_t flags) = 0; };
+class ID3DDev7a_00889E00 {  public:virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual long __stdcall GetCaps_00889E00(void *caps_00889E00) = 0; };
+class ID3DDev7_00889E00 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0;
+    virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0; virtual void vfn_0x6c() = 0;
+    virtual void vfn_0x70() = 0; virtual void vfn_0x74() = 0; virtual void vfn_0x78() = 0;
 	virtual long __stdcall DrawPrimitiveVB_00889E00(uint32_t type, void *vb, uint32_t start, uint32_t count, uint32_t flags) = 0;
 	virtual long __stdcall DrawIndexedPrimitiveVB_00889E00(uint32_t type, void *vb, uint32_t start, uint32_t count, uint16_t *idx, uint32_t idxCount, uint32_t flags) = 0;
 };
@@ -239,4 +253,3 @@ long cPrimitiveManager_00889E00::Queue(uint32_t format, uint32_t prim, int srcSt
 }
 #pragma code_seg()
 } // namespace nSGLDX7
-// submitted: noratheexplora; model Claude Opus 5.5

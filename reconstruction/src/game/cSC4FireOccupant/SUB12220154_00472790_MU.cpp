@@ -2,15 +2,10 @@
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
 #include "cISC4Occupant.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 extern float DAT_00b21640_00472790;   // default coordinate
 struct FlamePlacement_00472790 {
 	FlamePlacement_00472790() : position(DAT_00b21640_00472790) { } cS3DVector3 position; bool flag; int extra; };
-struct cFlameEffect_00472790 { V4 virtual void vfn_0x10(int); };
+struct cFlameEffect_00472790 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(int); };
 struct cFlame_00472790 {
 	cFlame_00472790() : position(DAT_00b21640_00472790) { }
     char pad_0x0;
@@ -23,7 +18,14 @@ struct cFlame_00472790 {
     cFlameEffect_00472790 *effect;    // 0x4c
     void FUN_00470ca0();
 };
-struct cSimulatorClock_00472790 { V16 V4 V1 V1 virtual int vfn_0x58(); };
+struct cSimulatorClock_00472790 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual int vfn_0x58(); };
 extern cSimulatorClock_00472790 *DAT_00b43dc4_00472790;
 struct PartTransform_00472790 {
 	PartTransform_00472790() : translation(DAT_00b21640_00472790) { }
@@ -48,7 +50,10 @@ struct IndexRange_00472790 { int pad_0x0[2]; unsigned int count; };
 struct IndexInfo_00472790 { int pad_0x0; IndexRange_00472790 *range; };
 struct MeshSection_00472790 { VertexBuffer_00472790 *vertices; const unsigned short **indices; IndexInfo_00472790 *info; };
 struct cIMesh_00472790 { virtual void vfn_0x00_00472790(); virtual void AddRef(); virtual void Release(); virtual unsigned int GetSectionCount(); virtual MeshSection_00472790 *GetSection(unsigned int index); };
-struct cIModelPart_00472790 { virtual bool QueryInterface(unsigned int iid, void **out); V4 V4 virtual void GetTransform(PartTransform_00472790 *transform); };
+struct cIModelPart_00472790 { virtual bool QueryInterface(unsigned int iid, void **out);
+    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void GetTransform(PartTransform_00472790 *transform); };
 struct cISC43DPlaceableObject { virtual void vfn_0x00_00472790(); virtual void AddRef(); virtual void Release(); virtual unsigned int GetCount(); virtual void GetParts(cIModelPart_00472790 **parts, unsigned int *count); };
 class cRZRandom_00472790 {
 public:
@@ -175,4 +180,3 @@ void cSC4FireOccupant_00472790::ViewUpdate()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

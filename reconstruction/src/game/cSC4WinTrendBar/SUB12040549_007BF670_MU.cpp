@@ -31,7 +31,6 @@ struct TB843_007BF670 {
     void Update_007BF670(float v);
     void SetDataSource(unsigned id, float a2, float a3_007BF670);
 };
-//@@block 007BF670
 #pragma code_seg(".text$007BF670")
 void TB843_007BF670::SetDataSource(unsigned id_, float a2, float a3_007BF670)
 {
@@ -48,4 +47,3 @@ void TB843_007BF670::SetDataSource(unsigned id_, float a2, float a3_007BF670)
         Update_007BF670(val);
     view.Invalidate();
 }
-// submitted: wave26-c; model claude-opus-5-5

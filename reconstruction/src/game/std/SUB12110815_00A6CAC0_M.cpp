@@ -8,4 +8,3 @@ template void std::deque<T20_A6CD60>::_M_push_back_aux_v(const T20_A6CD60&);
 // @place 00A6CD60 ?_M_push_back_aux_v@?$deque@UT20_A6CD60@@V?$allocator@UT20_A6CD60@@@_STL@@@_STL@@IAEXABUT20_A6CD60@@@Z
 template void std::deque<T20_A6CD60>::clear();
 // @place 00A6CE10 ?clear@?$deque@UT20_A6CD60@@V?$allocator@UT20_A6CD60@@@_STL@@@_STL@@QAEXXZ
-// submitted: c4-a; model opus

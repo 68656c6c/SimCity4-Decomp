@@ -1,4 +1,3 @@
-//@@block 005743D0
 #include <vector>
 void __cdecl RZSTLFree_005743D0(void *);
 void __cdecl Destroy_56F740_005743D0(char *first, char *last, char *tag);

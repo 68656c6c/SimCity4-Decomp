@@ -110,4 +110,3 @@ void cObject_0047C8D0::Reset()
 	}
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

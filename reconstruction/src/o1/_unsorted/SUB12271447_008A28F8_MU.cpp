@@ -154,4 +154,3 @@ void MergeGlyphs_008A28F8(GlyphM_008A28F8 **gp, GlyphM_008A28F8 *comp, unsigned 
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

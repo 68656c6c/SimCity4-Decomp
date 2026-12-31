@@ -1,4 +1,3 @@
-//@@block 00646260
 #include <vector>
 #include <string>
 #include "cRZRect.h"
@@ -207,4 +206,3 @@ void cSC4NetworkToolUI_00646260::AddBridgeEntry(int unused, __int64 cost, int br
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -50,5 +50,3 @@ bool XAStream81_008115F0::Decode(const unsigned char *p, unsigned int len)
     return true;
 }
 #pragma code_seg()
-
-// submitted: draft6-c; model claude-opus-5-5

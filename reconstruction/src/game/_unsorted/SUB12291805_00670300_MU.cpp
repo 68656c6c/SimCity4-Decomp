@@ -115,4 +115,3 @@ template <class T> void convertStringToFloatValue_00670300(cRZString text, T *va
 template void convertStringToFloatValue_00670300<float>(cRZString text, float *values, unsigned int count);
 #pragma code_seg()
 // @place 00670300 ??$convertStringToFloatValue_00670300@M@@YAXVcRZString@@PAMI@Z
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 00528140
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -148,9 +147,8 @@ void Sit_00528140::AddCellsToCoverage(Rect_00528140* r, uint n, uint max)
             do
             {
                 pt.y = (short)y;
-                Set* c_125 = s;
-                c_125->FUN_00526510(c_125->count + 1);
-                c_125->FUN_005260c0(out, &pt);
+                s->FUN_00526510(s->count + 1);
+                s->FUN_005260c0(out, &pt);
                 n++;
                 y++;
             }

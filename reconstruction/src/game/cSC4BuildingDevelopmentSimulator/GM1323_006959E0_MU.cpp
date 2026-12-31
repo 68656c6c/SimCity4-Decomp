@@ -1,4 +1,3 @@
-//@@block 006959E0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,16 +6,25 @@
 #define V64 V16 V16 V16 V16
 struct Key3_006959E0 { unsigned t, g, i; };
 struct cIP2_006959E0 { V64 V16 V16 V4 V1 V1 V1 virtual int *GetPair(); };
-struct cIP1_006959E0 { V4 V1 virtual cIP2_006959E0 *GetVal(); };
-struct cIPH_006959E0 { V4 V4 V1 virtual cIP1_006959E0 *GetProperty(unsigned id); };
-struct cIRes_006959E0 { V1 V1 virtual void Release(); V4 virtual cIPH_006959E0 *GetPH(); };
-struct cIRM_006959E0 { V1 V1 V1 virtual bool GetResource(const Key3_006959E0 *k, unsigned iid, void **out, int a, int b); };
+struct cIP1_006959E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual cIP2_006959E0 *GetVal(); };
+struct cIPH_006959E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual cIP1_006959E0 *GetProperty(unsigned id); };
+struct cIRes_006959E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual cIPH_006959E0 *GetPH(); };
+struct cIRM_006959E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool GetResource(const Key3_006959E0 *k, unsigned iid, void **out, int a, int b); };
 extern cIRM_006959E0 *DAT_00b43ca8_006959E0;
 char __cdecl FUN_005fd4f0_006959E0(cIPH_006959E0 *ph, unsigned id, float *out);
 __int64 __cdecl FUN_005fd480_006959E0(cIPH_006959E0 *ph, unsigned id, int *out);
 char __cdecl FUN_005ffcc0_006959E0(cIPH_006959E0 *ph, unsigned id, void *out);
 struct cSC4BuildingDevelopmentSimulator_006959E0 {
-    char pad_0xad[0xc0];
+    char unknown_0x00[0xc0];
     int fc0; int fc4; float fc8; int fcc; char fd0[4];
     void ReadSimulatorTunableValues();
 };

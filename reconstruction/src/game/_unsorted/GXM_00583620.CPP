@@ -1,4 +1,3 @@
-typedef unsigned int undefined4;
 void  FUN_00583620(int *param_1, int param_2);
 int FUN_005daea0(...);
 
@@ -20,16 +19,16 @@ struct V5_00583620 { virtual int s0(int,int,int,int,int); virtual int s1(int,int
 void  FUN_00583620(int *param_1, int param_2)
 {
 
-  VC1(param_1,9,*(undefined4 *)(param_2 + 8));
-  VC1(param_1,14,*(undefined4 *)(param_2 + 0xc));
-  VC1(param_1,9,*(undefined4 *)(param_2 + 0x30));
+  VC1(param_1,9,*(unsigned int *)(param_2 + 8));
+  VC1(param_1,14,*(unsigned int *)(param_2 + 0xc));
+  VC1(param_1,9,*(unsigned int *)(param_2 + 0x30));
   FUN_005daea0(param_1,param_2 + 0x34);
-  VC1(param_1,12,*(undefined4 *)(param_2 + 0x18));
-  VC1(param_1,12,*(undefined4 *)(param_2 + 0x1c));
-  VC1(param_1,12,*(undefined4 *)(param_2 + 0x20));
-  VC1(param_1,12,*(undefined4 *)(param_2 + 0x24));
-  VC1(param_1,12,*(undefined4 *)(param_2 + 0x28));
-  VC1(param_1,12,*(undefined4 *)(param_2 + 0x2c));
+  VC1(param_1,12,*(unsigned int *)(param_2 + 0x18));
+  VC1(param_1,12,*(unsigned int *)(param_2 + 0x1c));
+  VC1(param_1,12,*(unsigned int *)(param_2 + 0x20));
+  VC1(param_1,12,*(unsigned int *)(param_2 + 0x24));
+  VC1(param_1,12,*(unsigned int *)(param_2 + 0x28));
+  VC1(param_1,12,*(unsigned int *)(param_2 + 0x2c));
   return;
 }
 #pragma code_seg()

@@ -10,4 +10,3 @@ unsigned short *CopyWideForward_009E84D0(const unsigned short *first, const unsi
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora

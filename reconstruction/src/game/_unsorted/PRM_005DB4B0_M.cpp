@@ -44,4 +44,3 @@ cStream_005DB4B0 &LoadFloats_005DB4B0(cStream_005DB4B0 &stream, cFloatVector_005
 	return stream;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

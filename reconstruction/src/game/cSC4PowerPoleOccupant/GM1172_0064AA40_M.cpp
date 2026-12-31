@@ -1,21 +1,19 @@
-//@@block 0064AA40
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Xf2 { bool f0; bool f1; char pad_0xad[2]; float m[3][3]; float t[3]; float w; };
-struct IEff { V1 V1 virtual void Release(); virtual void Start(int a); virtual void Stop(int a); virtual bool IsRunning(); V1 V1 virtual void SetXform(const Xf2* x); };
-struct IEffMgr { V4 V1 V1 V1 virtual bool Create(const char* name, IEff** out); };
+struct Xf2 { bool f0; bool f1; char unknown_0x02[2]; float m[3][3]; float t[3]; float w; };
+struct IEff { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void Start(int a); virtual void Stop(int a); virtual bool IsRunning();
+    virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void SetXform(const Xf2* x); };
+struct IEffMgr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual bool Create(const char* name, IEff** out); };
 extern IEffMgr* g_eff_b43d1c;
 struct EffRef {
     IEff* p;
     __forceinline IEff** AsPP() { if (p) { IEff* o = p; p = 0; o->Release(); } return &p; }
 };
 struct cSC4PowerPoleOccupant {
-    char pad_0xad0[0xa0]; cS3DVector3 pos; char pad_0xac[0x112 - 0xac]; bool m112; char pad113; EffRef m114;
+    char unknown_0x00[0xa0]; cS3DVector3 pos; char pad_0xac[0x112 - 0xac]; bool m112; char pad113; EffRef m114;
     void SetDistressed(bool d);
 };
 #pragma code_seg(".text$0064AA40")

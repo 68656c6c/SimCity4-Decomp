@@ -14,7 +14,7 @@ struct G229K_Grid_0049D0E0 {
     virtual void vfn_0xa4(); virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4(); virtual void vfn_0xb8(); virtual void vfn_0xbc();  virtual void vfn_0xc0(G229K_List_0049D0E0* l);
 };
 struct G229K_Obl_0049D0E0 {
-    char pad_0xad[0x2c]; int f2c; G229K_Grid_0049D0E0* grid;
+    char unknown_0x00[0x2c]; int f2c; G229K_Grid_0049D0E0* grid;
     char Occ_0049D0E0(const G229K_Rect_0049D0E0* r);
 };
 #pragma code_seg(".text$0049D0E0")

@@ -1,4 +1,3 @@
-//@@block 00638160
 struct TNC878 {
     int v;
     void FUN_00620ff0(int dir, unsigned char t);
@@ -8,7 +7,7 @@ struct TNC878 {
 struct CI878 {
     char pad[0x10];
     char b10;
-    char pad_0xad2[7];
+    char unknown_0x11[7];
     TNC878 nb[14];
     unsigned char b50;
     void FUN_00647830();

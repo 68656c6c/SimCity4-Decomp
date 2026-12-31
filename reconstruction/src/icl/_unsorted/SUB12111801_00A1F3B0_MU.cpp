@@ -39,4 +39,3 @@ void lib_A1F3B0_00A1F3B0(int w, int h, int pitch, unsigned char *src, unsigned c
 	}
 }
 #pragma code_seg()
-// submitted: n1-a; model opus

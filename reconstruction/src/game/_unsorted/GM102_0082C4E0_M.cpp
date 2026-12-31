@@ -3,7 +3,7 @@ struct G102J_D_0082C4E0 {
     virtual void A(); virtual void B();
 };
 struct G102J_0082C4E0 {
-    char pad_0xad[0x28]; G102J_D_0082C4E0* dev; char pad_0x2c[0x78-0x2c]; int cnt;
+    char unknown_0x00[0x28]; G102J_D_0082C4E0* dev; char pad_0x2c[0x78-0x2c]; int cnt;
     void Suspend();
 };
 #pragma code_seg(".text$0082C4E0")

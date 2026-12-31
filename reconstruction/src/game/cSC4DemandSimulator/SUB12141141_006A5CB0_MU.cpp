@@ -1,13 +1,15 @@
-//@@block 006A5CB0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct LN_006A5CB0 { LN_006A5CB0 *next; LN_006A5CB0 *prev; struct City_006A5CB0 *c; };
-struct Alloc { V1 V1 V1 virtual LN_006A5CB0* alloc(int); virtual void free(LN_006A5CB0*); };
+struct Alloc { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual LN_006A5CB0* alloc(int); virtual void free(LN_006A5CB0*); };
 struct SP6A5_006A5CB0 { Alloc *p; SP6A5_006A5CB0() : p(0) {} ~SP6A5_006A5CB0(); };
-struct Fw_006A5CB0 { V4 V1 virtual void get(int, int, SP6A5_006A5CB0*); };
+struct Fw_006A5CB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void get(int, int, SP6A5_006A5CB0*); };
 Fw_006A5CB0 *__cdecl RZFw_006A5CB0();
 extern Alloc *g_alloc_b207e0_006A5CB0;
 #define GAL g_alloc_b207e0_006A5CB0
@@ -21,16 +23,34 @@ __forceinline Alloc *GetAlloc_006A5CB0()
     }
     return GAL;
 }
-struct City_006A5CB0 { V16 V1 virtual int f44(int); };
+struct City_006A5CB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
+    virtual int f44(int); };
 struct Dem_006A5CB0 {
-    V4 V1 V1 virtual int f18(); V1 virtual float f20(); virtual float f24(); virtual float f28(); virtual float f2c();
-    V4 virtual void f40(float); virtual void f44(float); V4 V4 V1 V1 virtual int f70();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual int f18(); virtual void vfn_0x1c(); virtual float f20(); virtual float f24(); virtual float f28(); virtual float f2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void f40(float); virtual void f44(float);
+        virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+        virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+        virtual void vfn_0x68(); virtual void vfn_0x6c();
+        virtual int f70();
 };
 struct Node_006A5CB0 { int color; Node_006A5CB0 *parent; Node_006A5CB0 *left; Node_006A5CB0 *right; int key; Dem_006A5CB0 *val; };
 struct It { Node_006A5CB0 *n; };
 struct Map_006A5CB0 { Node_006A5CB0 *hdr; It find(const int &key); __forceinline It Find(int k) { return find(k); } };
 struct LL { LN_006A5CB0 *head; void clear(); };
-struct Reg_006A5CB0 { V16 V4 virtual void pad90a_006A5CB0(); virtual void f54(void*, int); virtual void f58(LL*, int); };
+struct Reg_006A5CB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void pad90a_006A5CB0(); virtual void f54(void*, int); virtual void f58(LL*, int); };
 struct Sim_006A5CB0 { V16 V16 V4 virtual City_006A5CB0* f90(); };
 extern Sim_006A5CB0 *g_sim_b43c94_006A5CB0;
 struct S {
@@ -137,4 +157,3 @@ void S::Run(char full)
     GetAlloc_006A5CB0()->free(h2);
 }
 #pragma code_seg()
-// submitted: noratheexplora

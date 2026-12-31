@@ -61,7 +61,7 @@ struct G190_P_006C62F0 {
 struct G190_N_006C62F0 { G190_N_006C62F0* next; G190_N_006C62F0* prev; G190_O_006C62F0* obj; };
 struct G190_H_006C62F0 { G190_N_006C62F0* head; };
 struct G190_S_006C62F0 {
-    char pad_0xad[0x28];
+    char unknown_0x00[0x28];
     G190_P_006C62F0* p28;
     void F(G190_H_006C62F0* h);
 };

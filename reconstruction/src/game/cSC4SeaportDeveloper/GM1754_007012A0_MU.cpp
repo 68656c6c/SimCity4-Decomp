@@ -1,13 +1,23 @@
-//@@block 007012A0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct G70_Res_007012A0 { V4 V4 V1 V1 virtual __int64 F28(); virtual __int64 F2c(); };
-struct G70_Mgr_007012A0 { V16 V4 virtual G70_Res_007012A0* F50(int); };
-struct G70_Lot_007012A0 { V1 V1 V1 virtual int F0c(int); };
-struct G70_G_007012A0 { V16 V1 V1 V1 virtual void F4c(int, int); };
+struct G70_Res_007012A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual __int64 F28(); virtual __int64 F2c(); };
+struct G70_Mgr_007012A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual G70_Res_007012A0* F50(int); };
+struct G70_Lot_007012A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int F0c(int); };
+struct G70_G_007012A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void F4c(int, int); };
 struct G70_El_007012A0 { char p[0x10]; unsigned f10; char q[0xc]; };
 struct G70_In_007012A0 { char p[0x14]; G70_El_007012A0* f14; };
 struct G70_Port_007012A0 { int p0; int f4; G70_In_007012A0* f8; G70_Lot_007012A0* GetLot(); };
@@ -25,8 +35,7 @@ void G70_Dev_007012A0::Update(G70_Port_007012A0* p)
     if (r)
     {
         cap = (float)r->F2c();
-        G70_Res_007012A0* c_30 = r;
-        float use = (float)c_30->F28();
+        float use = (float)r->F28();
         if (use > 0.0f)
         {
             ratio = cap / use;

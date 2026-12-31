@@ -9,7 +9,6 @@ typedef unsigned int u32;
 #define V5(o,off,a,b,c,d,e) ((int(__fastcall*)(void*,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e))
 #define V6(o,off,a,b,c,d,e,f) ((int(__fastcall*)(void*,int,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e),(int)(f))
 extern u32 DAT_00b22d4c;
-void FUN_005e5620(u32);
 void FUN_005ac5b0();
 void FUN_005b9df0();
 
@@ -19,7 +18,7 @@ void __fastcall FUN_005ac5b0(int t);
 u32 __fastcall FUN_005ac590(u32 t, int dummy, unsigned char f)
 {
 	FUN_005ac5b0();
-	if (f & 1) FUN_005e5620(t);
+	if (f & 1) operator delete((void *)t);
 	return t;
 }
 

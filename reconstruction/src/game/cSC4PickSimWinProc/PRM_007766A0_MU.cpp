@@ -1,4 +1,3 @@
-//@@block 007766A0
 struct G175_C_007766A0_007766A0 { virtual void d(); };
 struct G175_B_007766A0_007766A0 {
 	virtual void d0_007766A0(); virtual void d1_007766A0(); virtual void d2_007766A0(); virtual void d3_007766A0(); virtual void d4_007766A0(); virtual void d5_007766A0();
@@ -65,5 +64,3 @@ void G175_T_007766A0_007766A0::F()
     Release();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4PickSimWinProc/PRM_007766A0_MU.cpp

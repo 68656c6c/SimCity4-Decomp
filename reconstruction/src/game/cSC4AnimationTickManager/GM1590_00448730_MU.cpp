@@ -1,9 +1,8 @@
-//@@block 00448730
 #include <list>
 struct U328i_00448730 { virtual void v0_00448730(); virtual void v1_00448730(); virtual void Rel(); };
 struct E328i_00448730 { char fl; U328i_00448730 *val; int arg; };
 struct M328i_00448730 { void Fin(); };
-void __cdecl Del_0090CF63_00448730(void *p);
+void RZSTLFree(void *block);
 void *__cdecl New_328i_00448730(unsigned n);
 template <class T> struct A328i_00448730 {
     typedef T value_type;
@@ -19,7 +18,7 @@ template <class T> struct A328i_00448730 {
     template <class U> A328i_00448730(const A328i_00448730<U> &) {}
     ~A328i_00448730() {}
     T *allocate(size_type n, const void * = 0) { return (T *)New_328i_00448730(n * sizeof(T)); }
-    void deallocate(T *p, size_type) { Del_0090CF63_00448730(p); }
+    void deallocate(T *p, size_type) { RZSTLFree(p); }
     size_type max_size() const { return size_t(-1) / sizeof(T); }
     void construct(T *p, const T &v) { new (p) T(v); }
     void destroy(T *p) { p->~T(); }
@@ -36,7 +35,7 @@ template <class T> inline bool operator!=(const A328i_00448730<T> &, const A328i
 typedef std::list<E328i_00448730, A328i_00448730<E328i_00448730> > L328i_00448730;
 struct C328i_00448730 {
   virtual void v0_00448730(); virtual void v1_00448730(); virtual void v2_00448730(); virtual void v3(); virtual void v4(); virtual void A(U328i_00448730 *u, int a); virtual void B(U328i_00448730 *u, int a);
-  char pad_0xad[0xaa]; L328i_00448730 lst; M328i_00448730 m;
+  char unknown_0x04[0xaa]; L328i_00448730 lst; M328i_00448730 m;
   void F();
 };
 #pragma code_seg(".text$00448730")

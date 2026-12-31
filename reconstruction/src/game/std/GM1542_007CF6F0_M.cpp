@@ -1,4 +1,3 @@
-//@@block 007CF6F0
 #include <string>
 #include <memory>
 struct Tr1333_007CF6F0 : std::char_traits<char> {};

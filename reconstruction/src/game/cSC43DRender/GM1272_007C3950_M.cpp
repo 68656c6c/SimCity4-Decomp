@@ -1,4 +1,3 @@
-//@@block 007C3950
 struct P8_7C39 { unsigned a, b; };
 __forceinline void Swap_7C39(P8_7C39 &x, P8_7C39 &y) { P8_7C39 t = x; x = y; y = t; }
 #pragma code_seg(".text$007C3950")

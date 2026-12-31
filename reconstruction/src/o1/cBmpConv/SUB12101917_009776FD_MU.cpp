@@ -16,10 +16,6 @@
 #include "gzcom.h"
 typedef unsigned short uint16_t;
 
-template<int N> struct Idx_009776FD {};
-template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009776FD<N>) = 0; };
-template<> struct Fill<0> {};
-
 struct sPixFmt0_009776FD { uint32_t code; };
 struct cDstSurf_009776FD : cIGZUnknown
 {
@@ -70,7 +66,7 @@ struct sBmpInfo_009776FD
 	uint32_t unk0;
 	int width;
 	int height;
-	char pad_0xad0[2];
+	char unknown_0x0c[2];
 	uint16_t bitCount;   // +0xE
 	char pad[0x28 - 0x10];
 	uint8_t palette[256][4];   // +0x28 (b,g,r,x)
@@ -137,4 +133,3 @@ bool cBmpConv_009776FD::Rgb24To16(const sBmpInfo_009776FD *info, const uint8_t *
 
 
 #pragma code_seg()
-// submitted: f1-d; model claude-fable-5-2

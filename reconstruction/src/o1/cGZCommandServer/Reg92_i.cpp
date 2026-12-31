@@ -3,10 +3,6 @@
 #include "gzcom.h"
 #include "sNodeF83.h"
 
-template<int N> struct IdxF83 {};
-template<int N> struct FillF83 : FillF83<N - 1> { virtual void f(IdxF83<N>) = 0; };
-template<> struct FillF83<0> {};
-
 struct RefAF83 { void *p; void Assign(void *q); };   // 0x005447B0
 struct RefBF83 { void *p; void Assign(void *q); };   // 0x0094909A
 struct Holder2F83 { Holder2F83(); ~Holder2F83(); void *val; };   // 0x00449690, 0x004495C0
@@ -15,7 +11,7 @@ struct cPairF83 { cPairF83 *Ctor(); };                // 0x00929C2B
 struct cNode2F83 { cNode2F83 *Ctor(); };              // 0x0092A5B0
 struct cHolderF83 { cHolderF83 *Ctor(); };
 struct cSixF83 { cSixF83 *Ctor(); };                  // 0x00929C74            // 0x0092A6C4
-struct IAddRefF83 : FillF83<3> { virtual void AddRef3() = 0; };   // slot 3
+struct IAddRefF83 { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void AddRef3() = 0; };   // slot 3
 
 struct cLazyF83
 {
@@ -59,8 +55,11 @@ bool cLazyF83::Create()
 	return true;
 }
 
-struct cLazy2F83 : FillF83<15>
-{
+struct cLazy2F83 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0;
 	virtual void Set38(void *p) = 0;     // 15
 	virtual void v16() = 0;
 	virtual int Has34() = 0;             // 17
@@ -89,13 +88,19 @@ bool cLazy2F83::Init()
 sNodeF83 *__cdecl TreeNextF83(sNodeF83 *n);   // 0x0040D4C0
 struct TreeCF83 { void Clear(); };            // 0x0092ACE7
 struct TreeDF83 { sNodeF83 *header; unsigned count; void Clear(); };   // 0x00929F3E
-struct IRel4F83 : FillF83<4> { virtual void Rel4() = 0; };
-struct cShutF83 : FillF83<18>
-{
+struct IRel4F83 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void Rel4() = 0; };
+struct cShutF83 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0;
 	virtual void Set34(void *p) = 0;     // 18
 	char pad_0x4[0x24 - 4];
 	TreeCF83 t24;
-	char pad_0xad2[0x34 - 0x24 - 1];
+	char unknown_0x25[0x34 - 0x24 - 1];
 	RefBF83 r34, r38;
 	TreeDF83 t3c;
 	bool Shutdown();   // 0x0092AE88

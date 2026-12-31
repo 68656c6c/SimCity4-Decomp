@@ -1,4 +1,3 @@
-//@@block 004344A0
 struct Q434_004344A0 { int a, b, c, d; };
 struct C434_004344A0 {
     int v[10];

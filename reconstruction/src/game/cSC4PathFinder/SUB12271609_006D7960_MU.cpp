@@ -212,4 +212,3 @@ bool cSC4PathFinder_006D7960::AtGoal(int32_t x, int32_t z, int32_t travelType, b
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

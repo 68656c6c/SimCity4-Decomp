@@ -19,4 +19,3 @@ int cMpegX_00A66B32::Decode(int arg)
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

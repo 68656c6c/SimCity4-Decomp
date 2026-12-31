@@ -31,5 +31,3 @@ void __cdecl FUN_0084a170_0084C130(unsigned* spans, int n, Surf_0084C130_0084C13
     } while (--n);
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

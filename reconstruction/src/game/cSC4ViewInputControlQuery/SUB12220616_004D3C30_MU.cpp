@@ -12,9 +12,14 @@ typedef bool (*tWinProcCallback)(uint32_t message, uint32_t data, void *window, 
 class cIGZWin : public cIGZUnknown
 {
 public:
-	SLOT_004D3C30(0x0c) SLOT4_004D3C30(0x1) SLOT4_004D3C30(0x2) SLOT4_004D3C30(0x3) SLOT4_004D3C30(0x4) SLOT_004D3C30(0x50) SLOT_004D3C30(0x54) SLOT_004D3C30(0x58)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void PullToFront();                        // +0x5c
-	SLOT4_004D3C30(0x6) SLOT4_004D3C30(0x7)
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void EnumChildren(uint32_t id, tWinProcCallback callback, void *owner);   // +0x80, the name is a guess
 };
 class cCoverageRadiusHelper_004D3C30                          // cSC4CoverageRadiusEffectHelper
@@ -39,15 +44,18 @@ cIGZWinMgr *RZGetWindowManager_004D3C30();                     // 0x00913C46
 class cISC4WindowStack_004D3C30                               // 0xB43CE0, the names are guesses
 {
 public:
-	SLOT4_004D3C30(0x0) SLOT_004D3C30(0x10) SLOT_004D3C30(0x14)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void Remove(cIGZWin *window);             // +0x18
-	SLOT_004D3C30(0x1c) SLOT_004D3C30(0x20) SLOT_004D3C30(0x24)
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void Add(cIGZWin *window, int mode);      // +0x28
 };
 extern cISC4WindowStack_004D3C30 *g_b43ce0_004D3C30;
 void *AllocateObject_004D3C30(size_t size);                    // 0x005E55E0
-class cQueryWinProcBase0_004D3C30 { public: SLOT_004D3C30(0x00) virtual uint32_t AddRef(); virtual uint32_t Release(); SLOT_004D3C30(0x0c) SLOT_004D3C30(0x10) SLOT_004D3C30(0x14) virtual void SetOccupant(cISC4Occupant *occupant); int field_0x04; };
-class cIGZWinProc { public: SLOT_004D3C30(0x00) };
+class cQueryWinProcBase0_004D3C30 { public: virtual void vfn_0x00(); virtual uint32_t AddRef(); virtual uint32_t Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void SetOccupant(cISC4Occupant *occupant); int field_0x04; };
+class cIGZWinProc { public: virtual void vfn_0x00(); };
 class cQueryDialogWinProc_004D3C30 : public cQueryWinProcBase0_004D3C30, public cIGZWinProc
 {
 public:
@@ -64,7 +72,7 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	SLOT_004D3C30(0x0c)
+	virtual void vfn_0x0c();
 };
 struct sQueryDialogState_004D3C30                             // 0x00B21840
 {
@@ -151,4 +159,3 @@ bool DoQueryDialog_004D3C30(cISC4Occupant *occupant)
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

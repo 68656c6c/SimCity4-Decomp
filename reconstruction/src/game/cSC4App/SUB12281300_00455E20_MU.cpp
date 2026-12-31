@@ -375,5 +375,3 @@ bool cSC4App_00455E20::SaveCity(const cRZString &path, bool fastSave)
 	return saved;
 }
 #pragma code_seg()
-
-// submitted: alfrothull; model claude-opus-5-6

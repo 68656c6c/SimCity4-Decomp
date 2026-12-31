@@ -1,15 +1,17 @@
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Rc_004E8EA0_004E8EA0 { virtual void QI_004E8EA0(); virtual void AddRef(); virtual void Release(); };
-struct Clock_004E8EA0_004E8EA0 : Rc_004E8EA0_004E8EA0 { V4 V1 V1 V1 virtual unsigned Hour(); V1 V1 virtual unsigned Minute(); };  // +0x28, +0x34
+struct Clock_004E8EA0_004E8EA0 : Rc_004E8EA0_004E8EA0 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual unsigned Hour(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual unsigned Minute(); };  // +0x28, +0x34
 struct PH_004E8EA0_004E8EA0;
-struct Occ_004E8EA0_004E8EA0 : Rc_004E8EA0_004E8EA0 { V1 V1 V1 virtual PH_004E8EA0_004E8EA0 *GetPropertyHolder(); V1 virtual void GetPosition(cS3DVector3 *p); };  // +0x18, +0x20
+struct Occ_004E8EA0_004E8EA0 : Rc_004E8EA0_004E8EA0 { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual PH_004E8EA0_004E8EA0 *GetPropertyHolder(); virtual void vfn_0x1c(); virtual void GetPosition(cS3DVector3 *p); };  // +0x18, +0x20
 struct Msg_004E8EA0_004E8EA0 : Rc_004E8EA0_004E8EA0 {};
 struct MsgSrv_004E8EA0_004E8EA0 {
-  V4 V4 V4 virtual void Post(Msg_004E8EA0_004E8EA0 *m);   // +0x30
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void Post(Msg_004E8EA0_004E8EA0 *m);   // +0x30
   virtual bool Create(unsigned clsid, unsigned iid, Msg_004E8EA0_004E8EA0 **out, unsigned a, unsigned b, int c, int d);  // +0x34
 };
 struct Dir_004E8EA0_004E8EA0;
@@ -110,9 +112,3 @@ void Amb_004E8EA0_004E8EA0::UpdateAlarms()
   clock->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: best draft calls GetPosition(+0x20) without its out pointer, passes 4 of the 7 args to the first message Create(+0x34), Posts(+0x30) the constant 1 instead of the created message, and builds the second message from uninitialised ftol results instead of the occupant position
-// improves: 004E8EA0
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

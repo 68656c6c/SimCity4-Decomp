@@ -1,4 +1,3 @@
-//@@block 006CF270
 struct P0_1116 { virtual void a0() = 0; };
 struct P1_1116 { virtual void b0() = 0; };
 struct C8_1116 { C8_1116(); virtual void c0(); int d[4]; };

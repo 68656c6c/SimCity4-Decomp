@@ -13,7 +13,7 @@ struct cIGZUnknown {
     virtual void Detach();
 };
 struct cS3DList_007E7FB0 {
-    char pad_0xad[0x140];
+    char unknown_0x00[0x140];
     std::vector<cIGZUnknown*> items;
     bool RemovePersistentViewInputControl(cIGZUnknown* p);
 };
@@ -34,4 +34,3 @@ bool cS3DList_007E7FB0::RemovePersistentViewInputControl(cIGZUnknown* p)
     }
     return removed;
 }
-// submitted: noratheexplora

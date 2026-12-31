@@ -1,7 +1,5 @@
-//@@block 0074F800
-typedef unsigned int undefined4;
 int FUN_00749f50(...);
-int FUN_0090cf63(...);
+void RZSTLFree(void *block);
 
 
 
@@ -83,14 +81,14 @@ void T0074F800::Erase(int arg1)
   while (i2 != 0) {
     Erase(*(int *)(i2 + 0xc));
     i1 = *(int *)(i2 + 8);
-    FUN_00749f50(*(undefined4 *)(i2 + 0x2c),*(undefined4 *)(i2 + 0x30),&arg1);
+    FUN_00749f50(*(unsigned int *)(i2 + 0x2c),*(unsigned int *)(i2 + 0x30),&arg1);
     if (*(int *)(i2 + 0x2c) != 0) {
-      FUN_0090cf63(*(int *)(i2 + 0x2c));
+      RZSTLFree((void *)*(int *)(i2 + 0x2c));
     }
     if (*(int *)(i2 + 0x20) != 0) {
-      FUN_0090cf63(*(int *)(i2 + 0x20));
+      RZSTLFree((void *)*(int *)(i2 + 0x20));
     }
-    FUN_0090cf63(i2);
+    RZSTLFree((void *)i2);
     i2 = i1;
   }
   return;

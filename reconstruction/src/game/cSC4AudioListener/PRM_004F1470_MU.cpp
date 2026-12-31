@@ -1,4 +1,3 @@
-//@@block 004F1470
 struct IU4F1_004F1470 { virtual bool QueryInterface(unsigned id, void **o); virtual int AddRef(); virtual int Release(); };
 struct C4F1_004F1470 { bool Handle(IU4F1_004F1470 *p); };
 #pragma code_seg(".text$004F1470")

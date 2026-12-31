@@ -41,7 +41,7 @@ struct cISC4OccupantGrid_0058E260 { virtual void vfn_0x0(); virtual void v04_005
     virtual void Mark(int a, int* rect, float h, int b); };
 struct BBox_0058E260 { cS3DVector3 mn, mx; BBox_0058E260() : mn(1.0f, 1.0f, 1.0f), mx(0.0f, 0.0f, 0.0f) {} };
 struct cSC4View_0058E260 {
-    char pad_0xad0[0x1ae];
+    char unknown_0x00[0x1ae];
     bool m1ae;
     char pad_0x1af[0xd98 - 0x1af];
     cISC4OccupantGrid_0058E260* md98;
@@ -68,8 +68,6 @@ void cSC4View_0058E260::AddOccupant(cISC4Occupant* occ)
         mda0 = b.mx.y;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude
-
 #pragma code_seg()
 #pragma code_seg()
 cIGZFramework* __cdecl RZGetFramework();
@@ -149,6 +147,3 @@ void cSC4View_00590380::DoOccupantInserted(cISC4Occupant* occ)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// merge-into: src/game/cSC4EffectsManager/SUB12121206_0058E260_MU.cpp
-// merge-vas: 00590380

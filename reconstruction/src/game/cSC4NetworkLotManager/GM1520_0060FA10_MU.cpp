@@ -1,4 +1,3 @@
-//@@block 0060FA10
 #include <vector>
 struct N_FA10_0060FA10 { N_FA10_0060FA10 *next; unsigned short val; };
 struct HS_FA10_0060FA10
@@ -18,7 +17,7 @@ struct HS_FA10_0060FA10
 };
 struct cSC4NetworkLotManager_FA10_0060FA10
 {
-    char pad_0xad[0x74];
+    char unknown_0x00[0x74];
     HS_FA10_0060FA10 updates;
     void UpdateRoadsInCell_0060FA10(int x, int z);
     void ProcessUpdateList();

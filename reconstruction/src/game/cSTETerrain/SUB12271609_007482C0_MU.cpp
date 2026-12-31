@@ -212,4 +212,3 @@ void cSTETerrain_00742F60::DecideSurfaceCover(const cSC4CellRect_00742F60 &cells
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

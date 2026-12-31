@@ -1,6 +1,5 @@
-//@@block 005FA8E0
-void* __cdecl FUN_0090cf54_005FA8E0(unsigned int);
-void __cdecl FUN_0090cf63_005FA8E0(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct FS6Str_005FA8E0 { char* start; char* finish; char* eos;
     void FUN_00410f00(const char*);
     void FUN_0040f1b0(unsigned int);
@@ -29,7 +28,7 @@ bool __cdecl FUN_005fa8e0_005FA8E0(FS6Out_005FA8E0* out)
     *ps_finish = 0;
     s.s.eos = 0;
     {
-        char* p = (char*)FUN_0090cf54_005FA8E0(8);
+        char* p = (char*)RZSTLAlloc(8);
         s.s.start = p;
         s.s.finish = p;
         s.s.eos = p + 8;
@@ -41,8 +40,7 @@ bool __cdecl FUN_005fa8e0_005FA8E0(FS6Out_005FA8E0* out)
     void* pidl = 0;
     char path[260];
     {
-        void** a_90 = &pidl;
-        if (SHGetSpecialFolderLocation_005FA8E0(0, 0x14, a_90) == 0)
+        if (SHGetSpecialFolderLocation_005FA8E0(0, 0x14, &pidl) == 0)
         {
             if (SHGetPathFromIDListA_005FA8E0(pidl, path) && path[0])
             {
@@ -67,11 +65,10 @@ bool __cdecl FUN_005fa8e0_005FA8E0(FS6Out_005FA8E0* out)
         {
             FS6Tmp_005FA8E0 t;
             t.FUN_00408480(win);
-            void* a_45 = &t;
-            s.FUN_00424380(a_45);
+            s.FUN_00424380(&t);
             if (t.start)
             {
-                FUN_0090cf63_005FA8E0(t.start);
+                RZSTLFree(t.start);
             }
             char c = s.s.finish[-1];
             if (c != '\\' && '/' != c)
@@ -94,8 +91,7 @@ bool __cdecl FUN_005fa8e0_005FA8E0(FS6Out_005FA8E0* out)
                 unsigned int one = 1;
                 unsigned int sz;
                 sz = s.s.finish - s.s.start;
-                unsigned a_27 = sz + FS6max_005FA8E0(sz, one);
-                s.s.FUN_0040f1b0(a_27);
+                s.s.FUN_0040f1b0((sz + FS6max_005FA8E0(sz, one)));
             }
             s.s.finish[1] = 0;
             *s.s.finish = '\\';
@@ -111,9 +107,8 @@ bool __cdecl FUN_005fa8e0_005FA8E0(FS6Out_005FA8E0* out)
     char* c_53 = s.s.start;
     if (c_53)
     {
-        FUN_0090cf63_005FA8E0(c_53);
+        RZSTLFree(c_53);
     }
     return r;
 }
 #pragma code_seg()
-// submitted: ef-a; model claude-opus-5-5

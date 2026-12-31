@@ -27,23 +27,8 @@
 #include "cIGZWinLineInput.h"
 #include "cGZWinF2.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #pragma warning(disable: 4716)
 
@@ -84,13 +69,6 @@ public:
 };
 cIGZLineSvc *RZGetLineSvc();   // 0x00913C9E
 
-// (the string at +0xF4: an STLport string)
-struct cLIStr
-{
-	void erase(uint32_t pos, uint32_t n);        // 0x004425C0
-	void resize(uint32_t n, char c);             // 0x00442E90
-};
-
 struct cTmpStr
 {
 	cTmpStr(const char *s);   // 0x00408480
@@ -99,8 +77,6 @@ struct cTmpStr
 	uint32_t refCount;
 	~cTmpStr() { vp = (void *)0xA80810; }
 };
-
-int __cdecl Fn009106A9(const char *text, uint32_t length, int encoding);   // 0x009106A9
 
 void RZDrawRectangleOutline(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, int32_t width);   // 0x008D9360
 void RZDrawBevel(cIGZDrawContext *draw, const cRZRect *rect, uint32_t colorA, uint32_t colorB);   // 0x008D9470
@@ -112,10 +88,6 @@ struct cTmpStr2
 	std::string str;
 	uint32_t refCount;
 };
-
-int __cdecl Fn0091073C(const char *text, uint32_t length, int encoding);   // 0x0091073C
-
-struct cLineTextView { void *vp; char *begin; char *end; };
 
 class cGZWinLineInput : public cGZWin, public cIGZWinLineInput
 {
@@ -963,6 +935,3 @@ scrollAndInvalidate:
 	return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// fixes-bug: best draft sets selStart from an uninitialised local in the Delete (0x2E) collapse path; clean rewrite in GZWinLineInput.cpp context
-// improves: 009C64B7

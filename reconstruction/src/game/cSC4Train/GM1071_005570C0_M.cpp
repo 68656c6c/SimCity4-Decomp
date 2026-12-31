@@ -1,14 +1,13 @@
-//@@block 005570C0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct KHParams { char pad_0xad[0x10]; float fwd; float back; };
+struct KHParams { char unknown_0x00[0x10]; float fwd; float back; };
 struct KHTmpl { KHParams *GetParams(); };
-struct KHGroup { char pad_0xad[0xc]; KHTmpl *tmpl; char pad_0x10[0x64 - 0x10]; KHParams *params; };
-struct KHCmd { char pad_0xad[0x28]; float speed; char pad_0x2c[0x7c - 0x2c]; float accel; float brake; };
+struct KHGroup { char unknown_0x00[0xc]; KHTmpl *tmpl; char pad_0x10[0x64 - 0x10]; KHParams *params; };
+struct KHCmd { char unknown_0x00[0x28]; float speed; char pad_0x2c[0x7c - 0x2c]; float accel; float brake; };
 struct KHAuto { V64 V1 V1 V1 virtual KHGroup *Group(); bool TranslatePlayerDriveCommands(KHCmd *c, float dt); };
 struct KHTrain : KHAuto { bool TranslatePlayerDriveCommands(KHCmd *c, float dt); };
 #pragma code_seg(".text$005570C0")

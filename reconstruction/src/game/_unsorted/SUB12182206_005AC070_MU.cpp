@@ -243,19 +243,18 @@ struct tParticleVertex_005B4B90                                         // 32 by
 	cS3DVector2 texCoord1;                                      // +0x18, not written here
 };
 
-#define SLOT(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
 class cIEffectVertexBuffer_005B4B90                                      // object at +0x1ec, slots named after their use here
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	SLOT(0c) SLOT(10)
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual uint32_t GetVertexCapacity(int stream);             // +0x14
 	virtual tParticleVertex_005B4B90 *Lock(int stream, int vertexCount); // +0x18
-	SLOT(1c)
+	virtual void vfn_0x1c();
 	virtual void Unlock(int stream);                            // +0x20
-	SLOT(24)
+	virtual void vfn_0x24();
 	virtual void Draw(int stream, int firstVertex, int indexCount, const uint16_t *indices);   // +0x28
 	virtual void Reset();                                       // +0x2c, after a failure
 };
@@ -418,8 +417,6 @@ void cSC4ParticlesEffect_005B3DA0::RenderActiveParticles(SC4DrawContext_005B3DA0
 		mBounds.Inflate(mDescription->sizeCurve[0]);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-
 // cSC4ParticlesEffect::RenderActiveParticlesVB (slot 18 of the same vtable): the same into the vertex buffer at +0x1ec, in batches of
 // its size, without the primitive pool's vertices. Because of the __try block cl keeps a stack copy of every value an inline function
 // returns or takes: the reads through the const operator[] are the ones that have such a copy in the binary.
@@ -565,9 +562,6 @@ void cSC4ParticlesEffect_005B3DA0::RenderActiveParticlesVB(SC4DrawContext_005B3D
 		mBounds.Inflate(mDescription->sizeCurve[0]);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// submitted: ploppable-llama; model claude-opus-5-5
-
 // Fake perspective: scales and shifts an object by its depth, and lets it bounce off the camera (class and field names are inferred from use).
 #include "cRZAutoRefCount.h"
 extern "C" double __cdecl fabs(double);
@@ -653,6 +647,3 @@ bool cSC4FakePerspective_005AD890::ApplyFakePerspective(float bias, cCameraView_
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/SUB12182206_005AC070_MU.cpp
-// merge-vas: 005AD890

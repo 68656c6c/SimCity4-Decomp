@@ -206,11 +206,6 @@ void cSim::UpdateRegion(const cRZRect &region)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4LotDeveloper/SUB12141141_006C3B10_MU.cpp
-// merge-vas: 006CBF40
-
-//@@block 006CD3A0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -236,7 +231,10 @@ struct Lot_006C3B10 {
   virtual int GetParcel();
 };
 struct UnitEntry_006C3B10 { int pad0; int pad4; Lot_006C3B10* first; };
-struct LotOwner_006C3B10 { V4 V1 virtual UnitEntry_006C3B10*** GetLotsInCellRect(); };
+struct LotOwner_006C3B10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual UnitEntry_006C3B10*** GetLotsInCellRect(); };
 struct BldgDb_006C3B10 { V16 V16 V4 V1 V1 V1 virtual int* GetInfo(int); V16 V1 V1 virtual char IsActive(); };
 struct Profile_006C3B10 { int a; char pad[0x3c]; void Init(); void Done_006C3B10(); __forceinline Profile_006C3B10() { Init(); } __forceinline ~Profile_006C3B10() { Done_006C3B10(); } };
 extern char DAT_00b49ae9_006C3B10;
@@ -417,4 +415,3 @@ char LotDeveloper_006C3B10::UpdateLot(Lot_006C3B10* lot)
     return res;
 }
 #pragma code_seg()
-// submitted: noratheexplora

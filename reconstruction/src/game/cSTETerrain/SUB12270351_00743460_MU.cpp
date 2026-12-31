@@ -47,4 +47,3 @@ void cSTETerrain_00743460::vfn_0x114(int first, int second, const SC4Point_00743
     vfn_0x110_00743460(first, second, &area, fourth);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

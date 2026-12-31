@@ -1,4 +1,3 @@
-//@@block 00641F00
 #include <string>
 #include <list>
 struct gm1256_E_641F00 { int a[5]; };

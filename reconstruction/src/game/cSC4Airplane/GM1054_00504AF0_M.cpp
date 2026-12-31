@@ -1,4 +1,3 @@
-//@@block 00504AF0
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -6,14 +5,20 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #pragma intrinsic(sqrt)
-struct Ctl { V16 V1 virtual void Update(float x, float z, void *a, void *b); };
+struct Ctl {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
+    virtual void Update(float x, float z, void *a, void *b); };
 extern Ctl *DAT_00b43d0c;
 struct cSC4Airplane {
     V16 V16 V16 V4 V4 virtual char *GetState();
     V16 V16 V4 V4 V1 V1 V1 virtual void Set100(int a, int b);
     V1 V1 V1 virtual void F104();
     V1 V1 virtual void F107();
-    char pad_0xad[0x3c]; cS3DVector3 pos; char pad_0x4c[0x94 - 0x4c]; float speed;
+    char unknown_0x04[0x3c]; cS3DVector3 pos; char pad_0x4c[0x94 - 0x4c]; float speed;
     char BaseTick(float dt);
     void UpdatePhysics(float s);
     char DoPlayerDriveTick(float dt);

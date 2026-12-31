@@ -1,4 +1,3 @@
-//@@block 00619F70
 struct G137E_00619F70 {
 	virtual void s0();
 	virtual void AddRef();

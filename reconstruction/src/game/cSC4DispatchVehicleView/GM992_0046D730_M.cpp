@@ -1,6 +1,5 @@
-//@@block 0046D730
 struct N286_0046D730 { int a; N286_0046D730* root; N286_0046D730* l; N286_0046D730* r; };
-void __cdecl Free286_90cf63(void* p);
+void RZSTLFree(void *block);
 struct TA286 { N286_0046D730* head; unsigned size; void Erase(N286_0046D730* n); };
 struct TB286 { N286_0046D730* head; unsigned size; void Erase(N286_0046D730* n); };
 struct Base286_0046D730 { char Dtor(); };
@@ -27,7 +26,7 @@ void __fastcall Dtor286(S286_0046D730* t)
     }
     if (a->head)
     {
-        Free286_90cf63(a->head);
+        RZSTLFree(a->head);
     }
     TB286 *b = &t->t48;
     if (b->size != 0)
@@ -40,7 +39,7 @@ void __fastcall Dtor286(S286_0046D730* t)
     }
     if (b->head != 0)
     {
-        Free286_90cf63(b->head);
+        RZSTLFree(b->head);
     }
     t->b4.Dtor();
 }

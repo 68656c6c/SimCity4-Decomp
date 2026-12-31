@@ -1,4 +1,3 @@
-//@@block 007C0E70
 #include <vector>
 struct E388m {
     int a, b, c;

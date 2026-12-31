@@ -1,4 +1,3 @@
-//@@block 00668010
 #include <new>
 void *__cdecl Alloc668_00668010(unsigned n);
 struct IRef668_00668010 { virtual void v0_00668010(); virtual void AddRef(); };

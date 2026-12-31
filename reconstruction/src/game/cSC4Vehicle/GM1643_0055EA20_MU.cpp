@@ -1,18 +1,19 @@
-//@@block 0055EA20
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 extern float g4b_m1_0055EA20;
 struct G4b_P_0055EA20 { char pad_u1[8]; float f8; float fc; char pad_0x10[0x18 - 0x10]; float f18; float f1c; };
 struct G4b_O_0055EA20 { char pad_u2[0x28]; float f28; float f2c; char pad_0x30[0x7c - 0x30]; float f7c; float f80; char pad_0x84[0x228 - 0x84]; char b228; };
 struct G4b_Tw_0055EA20 { float start, target, t, dur; float GetCurrent(); };
-struct G4b_Sub_0055EA20 { V16 V4 V1 V1 virtual bool Has(int); };
+struct G4b_Sub_0055EA20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual bool Has(int); };
 struct G4b_This_0055EA20 {
-    V1
+    virtual void vfn_0x00();
     G4b_Sub_0055EA20 sub; char pad_0x8[0x5c - 8]; float f5c; char pad_0x60[0x1a0 - 0x60]; G4b_Tw_0055EA20 tw;
     float Update(G4b_O_0055EA20* o, G4b_P_0055EA20* p, char a, char b, float dt);
 };

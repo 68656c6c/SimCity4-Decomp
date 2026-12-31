@@ -4,12 +4,12 @@ struct G65N_004F5C70 { G65N_004F5C70 *next, *prev; struct G65E_004F5C70 *data; }
 struct G65E_004F5C70 { int id; cS3DVector3 v; };
 struct G65O_004F5C70 { void Free(G65E_004F5C70 *e); };
 struct G65C_004F5C70 {
-    char pad_0xad[0x24]; G65N_004F5C70 *head; char pad_0xad2[8]; int count;
+    char unknown_0x00[0x24]; G65N_004F5C70 *head; char unknown_0x28[8]; int count;
     void Sub(cS3DVector3 *v);
     bool Remove(int id);
 };
 extern G65O_004F5C70 DAT_00b098a8;
-void __cdecl G65D_0090CF63(void *p);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$004F5C70")
 bool G65C_004F5C70::Remove(int id)
 {
@@ -24,7 +24,7 @@ bool G65C_004F5C70::Remove(int id)
             G65N_004F5C70 *pv = n->prev;
             pv->next = nx;
             nx->prev = pv;
-            G65D_0090CF63(n);
+            RZSTLFree(n);
             count--;
             return true;
         }

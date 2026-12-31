@@ -5,19 +5,14 @@
 
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
-struct lua_State { char pad_0xad0[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
+struct lua_State { char unknown_0x00[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
 typedef int (*lua_CFunction)(lua_State *L);
 
-struct sDbgCtx { char pad_0xad[0x49]; char flag; char pad_0xad2[2]; int line; };
+struct sDbgCtx { char unknown_0x00[0x49]; char flag; char unknown_0x4a[2]; int line; };
 
 // cSCLua slots (see LuaThreads.cpp)
-class cSCLua : public Fill<4>
-{
-public:
+class cSCLua { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
 	virtual lua_State *GetContext() = 0;      // 4
 	virtual sDbgCtx *GetUserContext() = 0;          // 5
 	virtual void s6() = 0; virtual void s7() = 0; virtual void s8() = 0; virtual void s9() = 0;
@@ -185,5 +180,3 @@ bool __stdcall F8B0690(cSCLua *a, cVarMemV *b)
 	}
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cGZLua5DebugInfo/D55_LuaVar.cpp

@@ -160,7 +160,7 @@ struct G153Sub_00684E70 {
 struct G153Cb_00684E70 { void *self; G153I_00684E70 *iface; int val; };
 void __cdecl F00684dc0_153(void *);
 struct G153_00684E70 {
-    char pad_0xad[8];
+    char unknown_0x00[8];
     char h8;
     char pad_0x9[0xf4 - 9];
     int fF4;

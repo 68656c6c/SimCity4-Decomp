@@ -66,4 +66,3 @@ void cSC4ConstructionOccupant_005CAA20::GetBoundingBox(cS3DBox3 *box)
 	TransformBox_005CAA20(&toLocal_005CAA20, box);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

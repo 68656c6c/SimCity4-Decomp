@@ -1,4 +1,3 @@
-//@@block 0049A530
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,14 +5,14 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 extern char DAT_00a80810[];
-void* FUN_0090cf54(unsigned);
-void FUN_0090cf63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct Str {
     void* vp; char* b; char* e; char* c; int rc;
     char* FUN_009d7e63();
     __forceinline void init() {
         b = 0; e = 0; c = 0;
-        b = (char*)FUN_0090cf54(8);
+        b = (char*)RZSTLAlloc(8);
         e = b;
         c = b + 8;
         *b = 0;
@@ -22,13 +21,13 @@ struct Str {
     }
     __forceinline void done() {
         vp = DAT_00a80810;
-        if (b) FUN_0090cf63(b);
+        if (b) RZSTLFree(b);
     }
 };
 void FUN_0090f574(Str*, const char*, ...);
 struct Conf {
-    V1 V1 virtual void Release();
-    V1 virtual unsigned GetId();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual unsigned GetId();
     virtual void GetName(Str*);
     virtual unsigned GetType();
 };
@@ -37,17 +36,20 @@ struct Set {
     Node* head; unsigned size; char cmp;
     void FUN_00499f50(Node*);
 };
-struct Prov { V4 V1 V1 virtual void GetAll(Set*); };
+struct Prov {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void GetAll(Set*); };
 struct ListCtl {
     V64 V16 V16 V1 V1 virtual void Clear();
     V4 V4 V1 V1 V1 V1 V1 virtual void SetText(int, int, char*, int, int, int);
     V16 V1 V1 virtual void Sort(int, int, int, int);
 };
 struct Chooser {
-    char pad_0xad[0x128];
+    char unknown_0x00[0x128];
     Prov* prov;
     ListCtl* list;
-    char pad_0xad130[0x10];
+    char unknown_0x130[0x10];
     int a140; int a144;
     void SetupLotConfigurationList();
 };
@@ -74,7 +76,7 @@ void Chooser::SetupLotConfigurationList()
     }
     Set s;
     s.head = 0;
-    s.head = (Node*)FUN_0090cf54(0x14);
+    s.head = (Node*)RZSTLAlloc(0x14);
     s.size = 0;
     s.head->color = 0;
     s.head->parent = 0;
@@ -101,15 +103,13 @@ void Chooser::SetupLotConfigurationList()
             c->GetName(&s2);
             FUN_0090f574(&s3, "0x%08x - %s", t, s2.FUN_009d7e63());
             self->list->SetText(0, row, s1.b, s1.e - s1.b, 1, 0);
-            int a_86 = s3.e - s3.b;
-            self->list->SetText(1, row, s3.b, a_86, 1, 0);
+            self->list->SetText(1, row, s3.b, s3.e - s3.b, 1, 0);
             ++row;
             c->Release();
             s3.done();
             s2.done();
             s1.done();
-            Node* c_114 = *(Node* volatile*)&it;
-            it = NextNode(c_114);
+            it = NextNode(*(Node* volatile*)&it);
         }
         ListCtl* c_136 = self->list;
         if (c_136)
@@ -119,8 +119,7 @@ void Chooser::SetupLotConfigurationList()
     }
     if (s.size != 0)
     {
-        Node* a_144 = s.head->parent;
-        s.FUN_00499f50(a_144);
+        s.FUN_00499f50(s.head->parent);
         s.head->left = s.head;
         s.head->parent = 0;
         s.head->right = s.head;
@@ -128,7 +127,7 @@ void Chooser::SetupLotConfigurationList()
     }
     if (s.head)
     {
-        FUN_0090cf63(s.head);
+        RZSTLFree(s.head);
     }
 }
 #pragma code_seg()

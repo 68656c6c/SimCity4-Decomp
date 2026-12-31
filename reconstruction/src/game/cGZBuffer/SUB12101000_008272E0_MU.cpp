@@ -20,4 +20,3 @@ cGZBuffer_008272E0_008272E0::cGZBuffer_008272E0_008272E0()
     m34 = -1; m38 = 0; m3A = 0; m3C = 0; m40 = 0; m44 = 0; m48.p = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -50,5 +50,3 @@ std::pair<Tree40E_0040E180::iterator, bool> Tree40E_0040E180::insert_unique(cons
   return std::pair<iterator,bool>(__j, false);
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

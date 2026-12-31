@@ -30,4 +30,3 @@ bool cAudio::Open(cIGZUnknown* src)
     if (mpStream) { cIStream* p = mpStream; mpStream = 0; p->Release(); }
     return false;
 }
-// submitted: m1-a; model opus

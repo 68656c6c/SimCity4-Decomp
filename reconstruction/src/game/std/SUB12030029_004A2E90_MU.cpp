@@ -26,4 +26,3 @@ int __stdcall GetPropTypesByFamily_004A2E90(UV697_004A2E90* out, unsigned long k
     return r;
 }
 #pragma code_seg()
-// submitted: wave10-a; model claude-opus-5-5

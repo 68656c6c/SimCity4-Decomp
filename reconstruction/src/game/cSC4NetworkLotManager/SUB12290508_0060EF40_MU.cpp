@@ -139,4 +139,3 @@ void cSC4NetworkLotManager_0060EF40::UpdateGroup(int x, int z)
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

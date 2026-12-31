@@ -89,4 +89,3 @@ void cFire_0057AB20::AddOccupant(cOccupant_0057AB20 *occupant)
 	occupants.insert(position, occupant);
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

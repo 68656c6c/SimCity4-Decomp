@@ -1,4 +1,3 @@
-#define D4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 struct G152_O_005E90E0 {
     virtual void a0();
     virtual void AddRef();
@@ -12,7 +11,9 @@ struct G152_O_005E90E0 {
     virtual void M40(int v);
     virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4();
     virtual void M54(unsigned v);
-    D4(c) D4(d) virtual void e1(); virtual void e2(); virtual void e3();
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual void e1(); virtual void e2(); virtual void e3();
     virtual void M84(void *o);
 };
 struct G152_L_005E90E0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();

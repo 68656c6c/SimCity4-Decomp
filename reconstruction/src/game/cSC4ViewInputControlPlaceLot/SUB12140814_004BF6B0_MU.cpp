@@ -64,4 +64,3 @@ bool __stdcall FUN_004bf6b0_004BF6B0(int *rect, int maxDepth, unsigned int dir)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

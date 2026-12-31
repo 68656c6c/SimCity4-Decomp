@@ -47,4 +47,3 @@ int FUN_00867a00_00867A00(int selector, int level, int type, int paramA, int par
     return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

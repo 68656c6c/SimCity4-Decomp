@@ -38,4 +38,3 @@ void FUN_0086efb0_0086EFB0(unsigned x, unsigned *p)
 	FUN_0086ebc0_0086EFB0(x);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

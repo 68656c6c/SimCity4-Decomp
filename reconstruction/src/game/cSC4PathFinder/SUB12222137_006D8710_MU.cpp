@@ -90,4 +90,3 @@ void cPathFinder_006D8710::StorePath()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

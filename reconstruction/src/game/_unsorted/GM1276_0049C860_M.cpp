@@ -1,4 +1,3 @@
-//@@block 0049C860
 struct gm1276_R_49C860 {
     int l, t, r, b;
     gm1276_R_49C860() {}

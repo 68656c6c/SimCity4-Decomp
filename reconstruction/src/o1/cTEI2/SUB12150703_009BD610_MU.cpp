@@ -24,5 +24,3 @@ bool cGZWinTextEdit::GetIndexFromLineAndColumn(uint32_t line, uint32_t column, u
 #pragma optimize("", on)
 
 #pragma code_seg()
-
-// submitted: noratheexplora

@@ -76,4 +76,3 @@ bool cSC4FireTruck_00533090::TranslatePlayerDriveCommands(tAutomataStatePlayerDr
 	return BaseTranslatePlayerDriveCommands(state, elapsed);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

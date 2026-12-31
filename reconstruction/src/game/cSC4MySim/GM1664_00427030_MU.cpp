@@ -1,4 +1,3 @@
-//@@block 00427030
 // cSC4MySim: Lua-driven helpers (PickIdleOffset_00427030, StartGhostEffect, Die_00427030, ...)
 // cSC4MySim (Mac name; clsid 0x4A1DBBBF) methods, first batch.  Layout (from the
 // constructor at 0x00429890): cSC4Advisor base (size 0xB8: vtables at +0, +8 cISC4Advisor,

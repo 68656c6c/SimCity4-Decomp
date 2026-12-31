@@ -1,17 +1,21 @@
-//@@block 0054C880
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Unk_0054C880 { V1 virtual void AddRef(); virtual void Release(); };
-struct Sub4_0054C880 { V4 V1 virtual char V5(); };
+struct Unk_0054C880 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
+struct Sub4_0054C880 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char V5(); };
 struct RZStr_0054C880 { void* vt; char* b; char* e; char* c; int rc; void* FUN_00408480(const char*); };
-struct Eff_0054C880 { V1 virtual void AddRef(); virtual void Release(); };
-struct Sys368_0054C880 { V1 V1 virtual void Init(void*); V1 V1 virtual void Shut(); V1 V1 V1 virtual Eff_0054C880* Make(RZStr_0054C880*, RZStr_0054C880*); };
+struct Eff_0054C880 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
+struct Sys368_0054C880 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Init(void*); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void Shut();
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual Eff_0054C880* Make(RZStr_0054C880*, RZStr_0054C880*); };
 struct Ref_0054C880 { void* FUN_004201d0(void*); };
-void __cdecl FUN_0090cf63_0054C880(void*);
+void RZSTLFree(void *block);
 extern void* PTR_FUN_00a80810_0054C880;
 __forceinline void RelInst_0054C880(void* p)
 {
@@ -92,10 +96,10 @@ char Tank_0054C880::Init()
         }
         s2.vt = &PTR_FUN_00a80810_0054C880;
         if (s2.b)
-            FUN_0090cf63_0054C880(s2.b);
+            RZSTLFree(s2.b);
         s1.vt = &PTR_FUN_00a80810_0054C880;
         if (s1.b)
-            FUN_0090cf63_0054C880(s1.b);
+            RZSTLFree(s1.b);
         sys->Shut();
         tv->V192();
         tv->V195();

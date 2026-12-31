@@ -164,4 +164,3 @@ void cSC4ResidentialSimulator_006FD510::EstimateCurrentOccupantCapacity(cISC4Occ
 	units = (peoplePerUnit + capacity - 1) / peoplePerUnit;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

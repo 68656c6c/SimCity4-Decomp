@@ -32,4 +32,3 @@ char cSC4EffectsManager_005916C0::HasVisualEffect(const char *s)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

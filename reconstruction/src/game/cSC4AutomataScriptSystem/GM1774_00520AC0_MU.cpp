@@ -1,4 +1,3 @@
-//@@block 00520AC0
 #include <string>
 struct __declspec(novtable) cIGZString_520_00520AC0 { virtual void s0_00520AC0(); virtual void s1(); virtual void s2(); virtual void s3_00520AC0(); virtual void s4_00520AC0(); virtual const char *ToChar() const; };
 struct cRZString_520_00520AC0 : cIGZString_520_00520AC0, std::string {
@@ -17,7 +16,7 @@ struct HT_520_00520AC0 {
     Res_520_00520AC0 insert(const Pair_520_00520AC0 &p) { resize(count + 1); return insert_noresize(p); }
 };
 T_520_00520AC0 *__cdecl G520_CreateInst_00520AC0(cRZString_520_00520AC0 *, int);
-struct Sys_520_00520AC0 { char pad_0xad[0x8c]; HT_520_00520AC0 ht; T_520_00520AC0 *CreateControllerTemplate(cRZString_520_00520AC0 *name, int p); };
+struct Sys_520_00520AC0 { char unknown_0x00[0x8c]; HT_520_00520AC0 ht; T_520_00520AC0 *CreateControllerTemplate(cRZString_520_00520AC0 *name, int p); };
 #pragma code_seg(".text$00520AC0")
 T_520_00520AC0 *Sys_520_00520AC0::CreateControllerTemplate(cRZString_520_00520AC0 *name, int p)
 {

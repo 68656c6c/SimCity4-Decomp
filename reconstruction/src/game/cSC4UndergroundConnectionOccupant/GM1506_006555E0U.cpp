@@ -1,9 +1,8 @@
-//@@block 006555E0
 struct Vtx_6555_006555E0 { float x, y, z; unsigned char r, g, b, a; float u, v; };
 struct VVec_6555_006555E0 { Vtx_6555_006555E0 *s, *f, *e; void push_back(const Vtx_6555_006555E0 &x); };   // 00627100
 struct Occ_6555_006555E0
 {
-    char pad_0xad[0x160];
+    char unknown_0x00[0x160];
     float h[(0x1d0 - 0x160) / 4];
     Vtx_6555_006555E0 verts[8];
     void AddWallQuad(int i, int j, VVec_6555_006555E0 *out);

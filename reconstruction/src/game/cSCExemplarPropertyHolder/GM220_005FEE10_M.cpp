@@ -5,8 +5,8 @@ struct G220_Cn_005FEE10 { virtual void d0(); virtual void d1(); virtual void d2(
 struct G220_Ow_005FEE10 { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void o5(); virtual void o6();  virtual G220_Cn_005FEE10 *Cn(); };
 struct G220_Ent_005FEE10 { unsigned key; void *val; };
 struct cSCExemplarPropertyHolder_005FEE10 {
-    char pad_0xad[8];
-    G220_Ent_005FEE10 *b, *e; char pad_0xad2[8];
+    char unknown_0x00[8];
+    G220_Ent_005FEE10 *b, *e; char unknown_0x10[8];
     G220_Ow_005FEE10 *ow;
     void EnumProperties(G220_Cb_005FEE10 cb, void *ctx);
 };

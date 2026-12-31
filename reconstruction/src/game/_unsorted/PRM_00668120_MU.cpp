@@ -85,4 +85,3 @@ bool cOwner_00668120::DoCommand(int key)
 	return false;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

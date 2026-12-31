@@ -57,13 +57,6 @@ public:
 	virtual ~cLIText();    // 0x00414250
 };
 
-class cIGZScrollF2 : public cIGZUnknown
-{
-public:
-	virtual void S3() = 0; virtual void S4() = 0;
-	virtual void SetPos(uint32_t pos) = 0;   // slot 5
-};
-
 struct GZWinTreeView_TreeNode_009D354F
 {
 	GZWinTreeView_TreeNode_009D354F();    // 0x009D2B42
@@ -360,19 +353,6 @@ protected:
 	std::vector<cRecF2> recs;       // +0x1B8
 };
 
-// (the service at 0x00913C72 under a name of its own: slot 17 creates a window by class id)
-class cIGZWinFactoryF_009D354F : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual cIGZWinScrollbar *CreateWin_009D354F(uint32_t clsid, uint32_t flags, uint32_t a, uint32_t b, uint32_t c) = 0;   // slot 17
-};
-cIGZWinFactoryF_009D354F *RZGetWinFactoryF_009D354F();   // 0x00913C72
-
 #pragma code_seg(".text$009D354F")
 void cGZWinTreeView_009D354F::RecalculateAll()
 {
@@ -433,5 +413,3 @@ void cGZWinTreeView_009D354F::RecalculateAll()
 
 
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

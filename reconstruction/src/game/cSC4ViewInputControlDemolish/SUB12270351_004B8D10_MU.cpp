@@ -9,19 +9,23 @@
 struct Rect_004B8D10 { int x0, y0, x1, y1; };
 struct Occ_004B8D10 {
     virtual bool QueryInterface(unsigned riid, void **ppv);
-    V1
+    virtual void vfn_0x04();
     virtual void Release();
-    V4 V1
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
     virtual void GetPosition(cS3DVector3 *position);
-    V1 V1
+    virtual void vfn_0x24(); virtual void vfn_0x28();
     virtual void Set(Rect_004B8D10*);
 };
-struct IFoo_004B8D10 { V1 V1 virtual void Release(); V4 V1 virtual void Get(int*, int*); };
+struct IFoo_004B8D10 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void Get(int*, int*); };
 struct Picker_004B8D10 { V16 V16 V4 virtual bool PickTerrain(int x, int y, cS3DVector3 &position, bool); };   // slot 0x90
 struct G43cf4_004B8D10 { V64 V16 V1 V1 V1 virtual bool vfn_0x14c(); };
 struct View_004B8D10 { V64 V16 V4 V4 V4 V1 V1 V1 virtual void PositionToCell(float x, float z, int &cellX, int &cellZ); };   // slot 0x17c
-struct XX_004B8D10 { V1 V1 V1 virtual int V3(); };
-struct Zone_004B8D10 { V1 V1 virtual void Release(); virtual bool V3(int); };
+struct XX_004B8D10 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int V3(); };
+struct Zone_004B8D10 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual bool V3(int); };
 struct LotO_004B8D10 {
     V4 V4 V4 V1 V1
     virtual void V14(Rect_004B8D10*);
@@ -30,7 +34,10 @@ struct LotO_004B8D10 {
     V4 V4
     virtual XX_004B8D10* V48();
 };
-struct Grid_004B8D10 { V4 V1 V1 virtual LotO_004B8D10* V6(int, int, int); };
+struct Grid_004B8D10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual LotO_004B8D10* V6(int, int, int); };
 extern G43cf4_004B8D10* g_b43cf4_004B8D10;
 extern cISC4View3DWin* g_b43dc4_004B8D10;
 struct Ctl_004B8D10 {
@@ -96,4 +103,3 @@ done:
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

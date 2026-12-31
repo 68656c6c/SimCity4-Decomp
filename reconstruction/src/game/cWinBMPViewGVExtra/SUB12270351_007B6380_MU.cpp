@@ -21,4 +21,3 @@ void cWinBMPViewGVExtra_007B6380::SetShouldFitImageAtSizeIn(bool fit)
         vfn_0x260_007B6380(shouldFit);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

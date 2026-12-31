@@ -90,4 +90,3 @@ void idctcol_A40D90_00A40BE0(short *blk)
 	blk[8 * 7] = iclp[(x7 - x1) >> 14];
 }
 #pragma code_seg()
-// submitted: n3-a; model opus

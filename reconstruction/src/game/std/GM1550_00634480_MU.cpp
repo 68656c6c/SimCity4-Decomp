@@ -1,4 +1,3 @@
-//@@block 00634480
 #include <hash_set>
 struct Rect_00634480_00634480 { unsigned x0, y0, x1, y1; };
 struct CellInfo_00634480_00634480 { char pad[0x53]; bool b53; };

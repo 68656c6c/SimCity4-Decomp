@@ -107,4 +107,3 @@ int __cdecl MssRateRead_00873580(MssRateReader_00873580 *rd, int n, float *buf, 
 	return n;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

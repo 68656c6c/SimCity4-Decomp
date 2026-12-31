@@ -1,6 +1,6 @@
 #include <string.h>
-void *__cdecl FUN_0090cf54_005C2470(unsigned);
-void __cdecl FUN_0090cf63_005C2470(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 char *__cdecl FUN_009eeb70_005C2470(char *d, const char *s, unsigned n);     // memmove copy
 void __cdecl G105_Copy_006D6880_005C2470(const char *f, const char *l, char *d);
 __forceinline char *ucp2470_005C2470(const char *f, const char *l, char *d)
@@ -44,14 +44,14 @@ void Str2470_005C2470::insert(char *pos, const char *f, const char *l, int)
         } else {
             const unsigned osz = e - b;
             const unsigned len = osz + Max2470_005C2470(osz, (unsigned)n) + 1;
-            char *ns = len ? (char *)FUN_0090cf54_005C2470(len) : 0;
+            char *ns = len ? (char *)RZSTLAlloc(len) : 0;
             char *nf = ucp2470_005C2470(b, pos, ns);
             nf = FUN_009eeb70_005C2470(nf, f, n);
             nf += n;
             nf = ucp2470_005C2470(pos, e, nf);
             *nf = 0;
             if (b)
-                FUN_0090cf63_005C2470(b);
+                RZSTLFree(b);
             b = ns;
             e = nf;
             eos = ns + len;
@@ -59,4 +59,3 @@ void Str2470_005C2470::insert(char *pos, const char *f, const char *l, int)
     }
 }
 #pragma code_seg()
-// submitted: exp-f; model claude-opus-5-5

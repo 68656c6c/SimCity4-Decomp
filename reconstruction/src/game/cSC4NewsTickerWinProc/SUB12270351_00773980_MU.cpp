@@ -105,4 +105,3 @@ void cSC4NewsTickerWinProc_00773980::DisplayNewsFlipperLine(cISC4NewsItem_007739
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

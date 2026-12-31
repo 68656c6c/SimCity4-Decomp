@@ -1413,5 +1413,3 @@ T1Font *New_T1Font(tsiMemObject *mem, InputStream *in, long size)
 }
 
 #pragma code_seg()
-// submitted: f1-a; model claude-fable-5-2
-// submitted: alfrothull; model Claude Opus 5.6

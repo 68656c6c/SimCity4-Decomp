@@ -102,4 +102,3 @@ void cSC4View3DWin_007E59B0::UpdateSpeedButtons()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

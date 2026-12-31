@@ -123,4 +123,3 @@ bool IntersectRayMesh_007F91C0(cPickRay_007F91C0 *ray, cMesh_007F91C0 *mesh, con
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

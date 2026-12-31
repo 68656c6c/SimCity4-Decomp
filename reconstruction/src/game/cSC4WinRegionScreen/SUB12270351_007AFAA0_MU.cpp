@@ -54,7 +54,7 @@ class cSC4VideoPreferencesWinProc_007AFAA0 : public cGZObject_007AFAA0
 public:
 	cSC4VideoPreferencesWinProc_007AFAA0();                      // 0x00791360
 	void *operator new(size_t size);                    // 0x005E55E0
-	SLOT_007AFAA0(0c) SLOT_007AFAA0(10)
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void ShowDialog(void *owner);                 // +0x14
 	bool Run();                                         // 0x007913A0
 	char pad_0x04[0x1c];
@@ -64,7 +64,7 @@ class cSC4GamePreferencesWinProc_007AFAA0 : public cGZObject_007AFAA0
 public:
 	cSC4GamePreferencesWinProc_007AFAA0();                       // 0x0076AB30
 	void *operator new(size_t size);
-	SLOT_007AFAA0(0c) SLOT_007AFAA0(10)
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void ShowDialog(void *owner);                 // +0x14
 	bool Run();                                         // 0x0076AB50
 	char pad_0x04[0xc];
@@ -74,7 +74,7 @@ class cSC4AudioPreferencesWinProc_007AFAA0 : public cGZObject_007AFAA0
 public:
 	cSC4AudioPreferencesWinProc_007AFAA0();                      // 0x004F2450
 	void *operator new(size_t size);
-	SLOT_007AFAA0(0c) SLOT_007AFAA0(10)
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void ShowDialog();                                // +0x14
 	bool Run();                                         // 0x004F25F0
 	char pad_0x04[0x7c];
@@ -373,4 +373,3 @@ bool cSC4WinRegionScreen_007AFAA0::GZOnCommand(uint32_t command, uint32_t data)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

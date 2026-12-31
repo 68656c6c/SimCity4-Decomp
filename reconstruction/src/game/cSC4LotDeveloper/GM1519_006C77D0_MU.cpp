@@ -1,4 +1,3 @@
-//@@block 006C77D0
 void __cdecl operator delete(void *);
 struct G1519It_006C77D0_006C77D0;
 struct G1519IL_006C77D0_006C77D0 { void *head; void remove(G1519It_006C77D0_006C77D0 *const &v); };

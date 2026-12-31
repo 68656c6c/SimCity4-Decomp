@@ -254,6 +254,3 @@ void cSC4DisasterInstanceFire::UpdateFire(cSC4FireOccupant *fire)
 	occupant->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/GM1035_005792B0_M.cpp
-// merge-vas: 0057BB90

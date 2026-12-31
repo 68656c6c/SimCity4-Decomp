@@ -1,4 +1,3 @@
-//@@block 00641B60
 #include <list>
 #include <hash_map>
 struct R1291_00641B60 { int a, b, c, d, e; };

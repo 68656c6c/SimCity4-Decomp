@@ -33,4 +33,3 @@ int FixMul14_008A1D20(int a, int b)
 }
 #pragma code_seg()
 }
-// submitted: alfrothull; model claude-opus-5-6

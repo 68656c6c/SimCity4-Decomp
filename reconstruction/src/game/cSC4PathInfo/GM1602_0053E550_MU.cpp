@@ -1,6 +1,5 @@
-//@@block 0053E550
 #include <hash_set>
-struct cSC4PathInfo_0053E550 { char pad_0xad[0x1c]; std::hash_set<unsigned long> set; int GetStopPointCount(unsigned a, unsigned char b, unsigned char c, unsigned char d); };
+struct cSC4PathInfo_0053E550 { char unknown_0x00[0x1c]; std::hash_set<unsigned long> set; int GetStopPointCount(unsigned a, unsigned char b, unsigned char c, unsigned char d); };
 #pragma code_seg(".text$0053E550")
 int cSC4PathInfo_0053E550::GetStopPointCount(unsigned a, unsigned char b, unsigned char c, unsigned char d)
 {

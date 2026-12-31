@@ -1,13 +1,22 @@
-//@@block 00486BA0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Ctl_00486BA0 { V1 V1 virtual void Rel(); V16 V4 V4 V1 virtual void SetV(int, int); V1 virtual int GetV(); };
+struct Ctl_00486BA0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Rel();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c();
+    virtual void SetV(int, int); virtual void vfn_0x74(); virtual int GetV(); };
 struct Wd_00486BA0 { V1 V1 virtual void Rel(); V1 V1 virtual void v14(); V16 V4 V4 V4 V1 V1 virtual char Get(unsigned, unsigned, Ctl_00486BA0**); };
-struct Mgr_00486BA0 { V4 V1 V1 virtual void v18(Wd_00486BA0*); V1 V1 V1 virtual void v28(Wd_00486BA0*, int); };
+struct Mgr_00486BA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void v18(Wd_00486BA0*); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void v28(Wd_00486BA0*, int); };
 struct LotCfg_00486BA0;
 struct Host { V16 V16 V4 V1 virtual void v94(LotCfg_00486BA0*); V1 V1 V1 virtual int va4(Wd_00486BA0*); };
 struct LotInfo_00486BA0 { char pad_u1[0x20]; unsigned char b20; unsigned char b21; };

@@ -12,7 +12,6 @@ extern u32 DAT_00b22d70;
 extern u32 PTR_FUN_00aa0da0[], PTR_FUN_00aa0d84[], PTR_FUN_00aa0d20[], PTR_FUN_00aa0d08[];
 void FUN_005b0fe0();
 void FUN_0059ecb0();
-void FUN_005e5620(u32);
 int __fastcall FUN_005b1c80(int);
 void FUN_005e9220();
 void FUN_005e8c40();
@@ -34,7 +33,7 @@ int __fastcall FUN_005b1c80(int t)
 	P(t,0x204) = i1;
 	if (i1 == 0) {
 		FUN_0059ecb0();
-		FUN_005e5620(t);
+		operator delete((void *)t);
 		i1 = 0;
 	}
 	return i1;
@@ -70,7 +69,7 @@ bool __fastcall FUN_005b2a90(int t, int dummy, int p2) { return p2 == (int)P(t,0
 u32 __fastcall FUN_005b2ac0(u32 t, int dummy, unsigned char f)
 {
 	FUN_005e8c40();
-	if (f & 1) FUN_005e5620(t);
+	if (f & 1) operator delete((void *)t);
 	return t;
 }
 
@@ -101,7 +100,7 @@ void __fastcall FUN_005b2b20(int t, int dummy, u32 *p2, u32 *p3)
 u32 __fastcall FUN_005b2fe0(u32 t, int dummy, unsigned char f)
 {
 	FUN_005a62b0();
-	if (f & 1) FUN_005e5620(t);
+	if (f & 1) operator delete((void *)t);
 	return t;
 }
 

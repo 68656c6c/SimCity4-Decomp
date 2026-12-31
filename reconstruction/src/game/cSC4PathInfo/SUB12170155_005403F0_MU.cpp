@@ -53,4 +53,3 @@ void cSC4PathInfo_005403F0::RemoveDuplicatePaths()
 }
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

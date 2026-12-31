@@ -43,4 +43,3 @@ cSC4DecalDescription_00582FE0::cSC4DecalDescription_00582FE0()
 {
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -22,7 +22,10 @@ public:
     char pad_0x14[0xc];
 };
 struct Info { unsigned char flags; char pad_0x1; short s; cRZString text; };
-struct Repo_0043EC30 { V4 V1 V1 virtual Info *Find(uint32_t id); virtual void Store(uint32_t id, Info *i); };
+struct Repo_0043EC30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual Info *Find(uint32_t id); virtual void Store(uint32_t id, Info *i); };
 struct Lua_0043EC30 {
   V4 V1 V1
   virtual int GetTop();
@@ -48,19 +51,35 @@ struct Lua_0043EC30 {
   V4 V1 V1 V1
   virtual char IsFn(int i);
 };
-struct Scr_0043EC30 { V4 V4 V1 V1 virtual Lua_0043EC30 *GetLua(); V4 V1 V1 V1 virtual void Lock(void *o); virtual void Unlock(); };
+struct Scr_0043EC30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual Lua_0043EC30 *GetLua();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void Lock(void *o); virtual void Unlock(); };
 struct Rec_0043EC30 { char pad_0x0[0x30]; __int64 a; __int64 b; };
-class cI206077D2_0043EC30 { public: V1 V1 virtual void Release(); V1 V1 V1 V1 V1 V1 V1 virtual void SetA(int v); V1 virtual void SetB(int v); };
+class cI206077D2_0043EC30 { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void SetA(int v); virtual void vfn_0x2c(); virtual void SetB(int v); };
 struct Cat_0043EC30 { V16 V16 V4 V4 virtual Rec_0043EC30 *Get(uint32_t id); };
-struct cICOMLib_0043EC30 { V1 V1 V1 virtual void Make(uint32_t a, uint32_t b, void **out); };
+struct cICOMLib_0043EC30 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Make(uint32_t a, uint32_t b, void **out); };
 cICOMLib_0043EC30 *GZCOM();
 extern Scr_0043EC30 *DAT_00b207c0_0043EC30;
 extern Repo_0043EC30 *DAT_00b43db4_0043EC30;
 extern Cat_0043EC30 *DAT_00b43d68_0043EC30;
 extern const char *PTR_s_advices_00b07e5c_0043EC30;
 struct Advice_0043EC30 {
-  V4 V4 V4 V1 V1 V1 virtual char Has_0043EC30(int f);
-  V4 V4 virtual void Show(cI206077D2_0043EC30 *d);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+  virtual char Has_0043EC30(int f);
+  virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+  virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+  virtual void Show(cI206077D2_0043EC30 *d);
   char pad_0x4[0x84]; int m88; uint32_t m8c;
   char GetTrigger();
 };
@@ -162,4 +181,3 @@ char Advice_0043EC30::GetTrigger()
     return result;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

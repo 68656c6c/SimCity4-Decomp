@@ -1,4 +1,3 @@
-//@@block 004F0AC0
 #include <hash_map>
 
 
@@ -19,7 +18,7 @@ struct Inst4F0_004F0AC0;
 struct Grp4F0_004F0AC0 { void Rm(Inst4F0_004F0AC0 *); };
 struct Inst4F0_004F0AC0 { int a; Grp4F0_004F0AC0 *g; };
 struct Lay4F0_004F0AC0 {
-    char pad_0xad[8];
+    char unknown_0x00[8];
     std::hash_map<unsigned long, Inst4F0_004F0AC0 *> m;
     bool Remove(unsigned long key);
 };

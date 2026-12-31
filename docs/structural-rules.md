@@ -37,7 +37,7 @@ New rules are added as cases turn up, so a function in which nothing was found i
 | `obj-this-adjust` | 1 | 11 | script | S1 | yes | 19/20 |
 | `obj-vtable-store` | 1 | 13, 35 | script | S1 | yes | 19/20 |
 | `opt-written-out` | 2 | 27 | reviewer (body) | S1 | yes | see audits |
-| `pad-false-offset` | 1 | 52 | script | S2 | yes | ~100% |
+| `pad-false-offset` | 2 | 52 | script | S2 | yes | ~100% |
 | `port-open-language` | 2 | 59, 60 | reviewer (use) | P | yes | see audits |
 | `port-win32-include` | 1 | 54 | script | - | reported only | not measured |
 | `ptr-as-int` | 1 | 58 | script | - | candidate for `type-wrong-basic` | 16/20 |

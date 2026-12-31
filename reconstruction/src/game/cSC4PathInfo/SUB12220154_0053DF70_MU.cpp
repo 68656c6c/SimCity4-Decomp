@@ -1,4 +1,3 @@
-//@@block 0053DF70
 #include "cS3DVector3.h"
 #include "cRZRandom.h"
 
@@ -67,5 +66,3 @@ PathEntry_0053DF70 *cSC4PathInfo_0053DF70::GetBestPath(unsigned long type, unsig
     return result;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

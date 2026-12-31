@@ -24,23 +24,8 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZFont.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #include <string>
 #include <algorithm>
@@ -484,23 +469,6 @@ struct cGridCellMap
 	int32_t GetMaxUsedCol(int32_t *p);   // 0x009A9225
 	int32_t Method9A91A6(int32_t *p);   // 0x009A91A6
 };
-struct cGridHeadingMap
-{
-	cIGZString *Lookup(int32_t *key);   // 0x00671F80
-	void Clear();                             // 0x0066F8A0
-};
-struct cGridIndexMap
-{
-	int32_t &Lookup(int32_t *key);   // 0x0096A7B0
-};
-struct cGridCellEntry
-{
-	int32_t type;
-	int32_t pad4[2];
-	uint32_t value;
-	uint32_t pad10;
-	cIGZUnknown *extra;
-};
 struct cGridListNode
 {
 	cGridListNode *next;
@@ -512,26 +480,6 @@ struct cGridListNode
 // (the format of one grid row/column/cell: 0x28 bytes, constructor 0x009A5BF2
 
 
-class cIGZScrollImage : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void *GetRect() = 0;   // slot 12
-};
-class cIGZScrollBarB : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual void SetImage(void *area, cIGZUnknown *image, int32_t flag) = 0;   // slot 17
-};
-
-
 // (the selection: a list of (column, row) pairs at +0x194)
 struct cGridSelNode
 {
@@ -540,26 +488,6 @@ struct cGridSelNode
 	int32_t column;
 	int32_t row;
 };
-struct cGridSelList
-{
-	cGridSelNode *head;
-	bool empty() const { return head->next == head; }
-	cGridSelNode &front() { return *head->next; }
-	void Unknown9A841F();   // 0x009A841F
-	void Unknown89408D(int32_t *cell);   // 0x0089408D
-};
-
-class cIGZGridSound : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0;
-	virtual bool Play(cIGZUnknown *sound) = 0;   // slot 8
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual bool Create(int32_t a, uint32_t iid, cIGZUnknown **outPtr, uint32_t id, uint32_t b, uint32_t c, uint32_t d) = 0;   // slot 13
-};
-cIGZGridSound *RZGetBtnSound();   // 0x00913C9E
 
 struct cColorSlot
 {
@@ -574,7 +502,6 @@ public:
 	virtual void Unused03() = 0; virtual void Unused04() = 0;
 	virtual cIGZFont *GetFont(uint32_t id) = 0;   // slot 5
 };
-cIGZFontSvc *RZGetFontSvc();   // 0x00913C72
 
 class cIGZScrollBarC : public cIGZUnknown
 {

@@ -15,15 +15,27 @@ struct RawStream_005D38D0 {
     V32 V16 V4 virtual unsigned GetAvailable(); V1 virtual unsigned Tell(); virtual void Seek(unsigned pos);
 };
 struct Stream_005D38D0 {
-    V1 V1 virtual void Release(); V4 V1 V1 virtual void GetUint32(unsigned &v);
-    V4 V4 virtual bool HasError(); V4 V1 virtual RawStream_005D38D0 *GetRaw();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+        virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+        virtual void vfn_0x1c(); virtual void vfn_0x20();
+        virtual void GetUint32(unsigned &v);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual bool HasError();
+        virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+        virtual void vfn_0x5c();
+        virtual RawStream_005D38D0 *GetRaw();
 };
 struct Db_005D38D0 {
-    V4 V1 virtual bool OpenStream(const cGZPersistResourceKey &k, Stream_005D38D0 **out);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool OpenStream(const cGZPersistResourceKey &k, Stream_005D38D0 **out);
     virtual bool CloseStream(Stream_005D38D0 *s);
-    V4 V1 V1 virtual void SetProgress(float percent);
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void SetProgress(float percent);
 };
-struct Record_005D38D0 { V1 V1 virtual void Release(); V1 virtual void Read(Stream_005D38D0 *s); };
+struct Record_005D38D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void Read(Stream_005D38D0 *s); };
 struct RecordRef_005D38D0 {
     Record_005D38D0 *p;
     RecordRef_005D38D0() : p(0) {}
@@ -195,4 +207,3 @@ bool cGZDBSegmentPackedFile::LoadIndex()
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

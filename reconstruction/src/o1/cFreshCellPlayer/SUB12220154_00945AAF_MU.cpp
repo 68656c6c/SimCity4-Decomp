@@ -197,4 +197,3 @@ void cFreshCellPlayer_00945AAF::AutoPan()
 	position->SetPosition((float)fx, 0, (float)fy);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

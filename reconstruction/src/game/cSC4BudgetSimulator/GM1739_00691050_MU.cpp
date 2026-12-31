@@ -1,4 +1,3 @@
-//@@block 00691050
 void __cdecl G133_00691050Free_0090cf63_00691050(void *p);
 struct G133_AP_00691050 { unsigned *c; G133_AP_00691050(unsigned *x) : c(x) {} };
 struct G133_00691050VecB_00691050 { unsigned *b, *e; G133_AP_00691050 c; G133_00691050VecB_00691050() : b(0), e(0), c(0) {} ~G133_00691050VecB_00691050() { if (b) G133_00691050Free_0090cf63_00691050(b); } };

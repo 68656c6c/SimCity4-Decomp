@@ -1,4 +1,3 @@
-//@@block 00626860
 struct VA_6268_00626860 { int a, b, c; VA_6268_00626860 &operator=(const VA_6268_00626860 &o); };   // 00462C10
 struct VB_6268_00626860 { int a, b, c; VB_6268_00626860 &operator=(const VB_6268_00626860 &o); };   // 00464430
 struct Pl_6268_00626860 {

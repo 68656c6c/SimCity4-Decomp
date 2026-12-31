@@ -71,4 +71,3 @@ void cSC4TrafficNetworkMap_004AFCE0::UpdateRoadNeighborInfo(cISC4Occupant_004AFC
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

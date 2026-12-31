@@ -90,4 +90,3 @@ bool cRZURL_00822DF0::ParseURLFTP(cRZString &url)
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

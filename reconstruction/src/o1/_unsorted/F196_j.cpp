@@ -61,4 +61,3 @@ void Obj::f9962D9(int, uint32_t ch, uint32_t arg3, uint32_t n)
 	}
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

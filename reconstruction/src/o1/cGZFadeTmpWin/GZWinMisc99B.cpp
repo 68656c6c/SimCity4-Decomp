@@ -19,7 +19,6 @@ public:
 	virtual uint32_t AddRef() = 0;
 	virtual uint32_t Release() = 0;
 };
-class IQ75 : public IQI { public: virtual void p3() = 0; virtual void p4() = 0; };
 
 struct Obj
 {
@@ -36,14 +35,14 @@ struct Obj
 };
 struct V92 : Fill<92> { virtual void s92() = 0; };
 struct V113 : Fill<113> { virtual bool s113(uint32_t, void **) = 0; };
-struct W23 : Fill<23> { virtual void s23(void *) = 0; };
-struct SB { bool QI(uint32_t, void **); };
-struct S20 : Fill<12> { virtual int s12(int) = 0; virtual void g13() = 0; virtual void g14() = 0; virtual void g15() = 0; virtual void g16() = 0; virtual void g17() = 0; virtual void g18() = 0; virtual void g19() = 0; virtual uint32_t s20(int, int) = 0; };
-struct V4 : Fill<1> { virtual uint32_t ar() = 0; };
-struct VwinBase { virtual void a(); virtual void b(); };
-struct IR2 : Fill<2> { virtual void rel() = 0; virtual void v3() = 0; virtual void v4() = 0; };
-struct Hold75 : IQI { virtual void s3() = 0; };
-struct R75 { virtual bool QI(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
+struct W23 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0;
+    virtual void s23(void *) = 0; };
 
 #pragma code_seg(".text$0099C20D")
 bool Obj::fn99C20D()

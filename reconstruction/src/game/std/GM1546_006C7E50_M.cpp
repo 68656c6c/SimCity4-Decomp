@@ -1,4 +1,3 @@
-//@@block 006C7E50
 #include <deque>
 struct QP7E50;
 template class std::deque<QP7E50*>;

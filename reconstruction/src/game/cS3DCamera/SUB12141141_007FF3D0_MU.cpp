@@ -279,6 +279,3 @@ bool cS3DCamera::Unproject(const Vec3 &screenPoint, Vec3 *worldPoint)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: alfrothull; model claude-opus-5-6
-// submitted: alfrothull; model claude-opus-5-6

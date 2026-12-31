@@ -13,10 +13,6 @@
 #include "cISC4View3DWin.h"
 #include "cISC4VisualEffect.h"
 #include "cGZPersistResourceKey.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct cS3DVector2_00592A10
 {
     float x, y;
@@ -66,15 +62,20 @@ class cRZCmdLine : public cIGZUnknown
 public:
     virtual int argc() const;                       // +0x0c
     virtual const char *argv(int index) const;      // +0x10
-    V4 V4 V1
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34();
     virtual bool EraseArgument(int index);          // +0x38
-    V1
+    virtual void vfn_0x3c();
     virtual const cRZString &operator[](int index) const; // +0x40, cRZCmdLine
 };
-struct cLockable_00592A10 { V1 V1 V1 virtual void Lock(); virtual void Unlock(); };   // +0x0c, +0x10
-struct cEffectResource_00592A10 : cIGZUnknown { V1 V1 virtual void Apply(cLockable_00592A10 *target); };   // +0x14
-struct cEffectReplay_00592A10 { V1 virtual void Toggle(); };   // +0x04
-struct cEffectFile_00592A10 { V4 V4 virtual bool IsRecording(); V1 virtual const char *GetFileName(); };   // +0x20, +0x28
+struct cLockable_00592A10 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Lock(); virtual void Unlock(); };   // +0x0c, +0x10
+struct cEffectResource_00592A10 : cIGZUnknown { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void Apply(cLockable_00592A10 *target); };   // +0x14
+struct cEffectReplay_00592A10 { virtual void vfn_0x00(); virtual void Toggle(); };   // +0x04
+struct cEffectFile_00592A10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual bool IsRecording(); virtual void vfn_0x24(); virtual const char *GetFileName(); };   // +0x20, +0x28
 class cSC4EffectMaps { public: void ClearMaps(); };   // 0x586700
 typedef cRZAutoRefCount<cISC4VisualEffect> cEffectPtr_00592A10;
 struct cEffectPtrVector_00592A10
@@ -106,9 +107,10 @@ inline void ShowMessage_00592A10(const char *text) { if (gView3DWin_00592A10) gV
 class cSC4EffectsManager
 {
 public:
-    V1 V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
     virtual bool HasVisualEffect(const char *name);  // +0x14
-    V1
+    virtual void vfn_0x18();
     virtual bool CreateVisualEffect(const char *name, cISC4VisualEffect **effect);   // +0x1c
     char pad_0x4[0x90];
     cLockable_00592A10 lock;                          // +0x94

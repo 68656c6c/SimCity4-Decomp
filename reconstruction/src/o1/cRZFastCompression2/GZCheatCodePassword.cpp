@@ -241,10 +241,6 @@ bool cGZImageFactory1::LoadFromSerialRecord(cIGZBufferX **out, cIGZPersistDBSeri
 	return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/cRZFastCompression2/GZCheatCodePassword.cpp
-// merge-vas: 00977ADC
-
 // cGZCheatCodeManager (vtable 0x00ACFCD0): the exception-guarded refpack
 // helpers behind the cheat-code password handling (names inferred).
 unsigned int __cdecl RefpackSize_00920BAB(const unsigned char *src);                                         // 0x00933058

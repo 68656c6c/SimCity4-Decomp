@@ -1,6 +1,7 @@
 // flags: o1
 // MATCH 008993BB cLayout1AA4::Update: orig 344 B (builds a 256-entry gamma/contrast byte table; layout inferred)
 #include <math.h>
+#include "cGlyphCache.h"
 typedef unsigned char uint8_t;
 typedef unsigned int uint32_t;
 
@@ -11,19 +12,18 @@ struct ByteTable
 	void ResizeFill(uint32_t n, const uint8_t &v);     // 0x004610A0
 	void EraseAll() { EraseRange(first, last); }
 };
-struct cResetable { void Reset(); };                   // 0x008982BA
 float FloatPow(float a, float b);                      // 0x004C37A0
 
 class cLayout1AA4
 {
 public:
 	void Update();
-	char pad_0xad00[0x54];
+	char unknown_0x00[0x54];
 	float gamma;        // +0x54
 	float contrast;     // +0x58
 	ByteTable table;    // +0x5C
 	char pad_0x64[0x130 - 0x64];
-	cResetable other;   // +0x130
+	cGlyphCache other;   // +0x130
 };
 
 #pragma code_seg(".text$008993BB")

@@ -32,4 +32,3 @@ cS3DFloat_006F9730 cSC4ResidentialSimulator_006F9730::ChanceOfHealthStrike()
     return acc;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

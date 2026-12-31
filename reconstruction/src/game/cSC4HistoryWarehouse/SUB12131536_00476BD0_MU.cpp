@@ -71,4 +71,3 @@ bool cSC4HistoryWarehouseSer_00476BD0::Read(cIGZIStream &s)
 }
 #pragma code_seg()
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

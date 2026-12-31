@@ -1,4 +1,3 @@
-//@@block 0054FC30
 #include <list>
 #include <algorithm>
 #include <float.h>
@@ -9,7 +8,6 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 class cSC4TrafficAutomaton_0054FC30
 {
 public:
@@ -37,7 +35,10 @@ struct cSC4TrafficTile_0054FC30
 };
 struct cISC4TrafficTileMap_0054FC30
 {
-	V16
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual cSC4TrafficTile_0054FC30 *GetTile(unsigned int tileKey);      // +0x40
 };
 extern cISC4TrafficTileMap_0054FC30 *DAT_00b43d54_0054FC30;
@@ -85,4 +86,3 @@ cSC4TrafficAutomaton_0054FC30 *cSC4TrafficAutomaton_0054FC30::FindLeaderInTile(u
 	return leader;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

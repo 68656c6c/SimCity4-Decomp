@@ -1,4 +1,3 @@
-//@@block 0045D460
 #include <hash_set>
 struct H45D { size_t operator()(unsigned long v) const { return v; } };
 template class std::hash_set<unsigned long, H45D>;

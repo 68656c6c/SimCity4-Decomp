@@ -33,5 +33,3 @@ uint32_t cGZWinTextEdit::RemoveBadCharacters(char *text, uint32_t &length)
 }
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cGZWinTextEdit/D49_StripNewlines.cpp

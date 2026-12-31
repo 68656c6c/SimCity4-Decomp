@@ -39,11 +39,10 @@ struct tVertexBuffer_005AC200
 	void *vertices;                                             // +0x08
 };
 
-#define SLOT_005AC200(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
 class cIEffectsModel_005AC200
 {
 public:
-	SLOT_005AC200(00) SLOT_005AC200(04) SLOT_005AC200(08) SLOT_005AC200(0c)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual tVertexBuffer_005AC200 **GetVertexBuffer(unsigned int index);   // +0x10
 };
 
@@ -145,4 +144,3 @@ void cSC4EffectsModelProcessor_005AC200::DeformModel(float time)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

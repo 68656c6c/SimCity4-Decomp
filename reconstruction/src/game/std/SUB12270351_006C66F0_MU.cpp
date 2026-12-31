@@ -53,4 +53,3 @@ bool cSC4LotDeveloper_006C66F0::Write(cIGZOStream &stream) const
 	return !stream.GetError();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

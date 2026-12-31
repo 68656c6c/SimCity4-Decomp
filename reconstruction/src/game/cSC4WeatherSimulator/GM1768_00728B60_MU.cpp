@@ -1,4 +1,3 @@
-//@@block 00728B60
 struct E_728B60_00728B60 { int a, b, c; E_728B60_00728B60() {} E_728B60_00728B60(const E_728B60_00728B60 &o) { a = o.a; b = o.b; c = o.c; } };
 struct E2_728B60_00728B60 { int a, b, c; E2_728B60_00728B60(const E2_728B60_00728B60 &o) : a(o.a), b(o.b), c(o.c) {} };
 struct Cmp_728B60_00728B60 { int f; };

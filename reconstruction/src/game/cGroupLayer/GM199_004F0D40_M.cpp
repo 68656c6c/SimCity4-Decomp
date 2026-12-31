@@ -17,8 +17,7 @@ struct G199H_004F0D40 {
   }
 };
 struct G199O_004F0D40 { unsigned key; char pad[0x14]; G199H_004F0D40 *f18; };
-void __cdecl G199Del_005E5620(G199O_004F0D40 *o);
-void __cdecl G199Free_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct G199L_004F0D40 { G199L_004F0D40 *next, *prev; G199O_004F0D40 *val; };
 struct G199C_004F0D40 {
   G199L_004F0D40 *head; int f4, f8;
@@ -34,12 +33,12 @@ void G199C_004F0D40::Clear()
     G199H_004F0D40 *t = o->f18;
     G199I_004F0D40 r = t->Find(o->key);
     t->Erase_00489CF0(r);
-    G199Del_005E5620(o);
+    operator delete(o);
     G199L_004F0D40 *n = it->next;
     G199L_004F0D40 *p = it->prev;
     p->next = n;
     n->prev = p;
-    G199Free_0090CF63(it);
+    RZSTLFree(it);
     it = n;
   }
   f8 = f4;

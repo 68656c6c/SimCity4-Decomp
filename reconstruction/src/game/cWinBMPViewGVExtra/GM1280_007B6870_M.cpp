@@ -1,5 +1,4 @@
 #include "cRZTimer.h"
-//@@block 007B6870
 struct G1280B0_007B6870 { virtual void b0(); char pad[0xd4]; };
 struct G1280B1_007B6870 { virtual void b1(); char pad[0x20]; };
 struct G1280B2_007B6870 { virtual void b2(); char pad[0x40]; };

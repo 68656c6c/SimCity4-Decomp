@@ -5,12 +5,33 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 extern void* const vt_a80810_0045BD20[];
-struct IMsgServ_0045BD20 { V4 V1 virtual void AddNotification(void* t, unsigned id); };
-struct IScriptReg_0045BD20 { V4 V1 V1 virtual void Register(unsigned id, const char* name, int f); };
-struct ISim_0045BD20 { V1 V1 V1 virtual void SetString(unsigned id, const cIGZString& s); V1 V1 V1 virtual void Attach(void* t, int f); V1 V1 virtual void Start(); };
-struct IInit_0045BD20 { V1 V1 V1 virtual void Init(); };
-struct IInfo_0045BD20 { V4 V4 V4 V4 V4 V4 V1 V1 virtual int Get(); };
-struct IDoc_0045BD20 { V4 V1 V1 V1 virtual IInfo_0045BD20* Info(); };
+struct IMsgServ_0045BD20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void AddNotification(void* t, unsigned id); };
+struct IScriptReg_0045BD20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Register(unsigned id, const char* name, int f); };
+struct ISim_0045BD20 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void SetString(unsigned id, const cIGZString& s);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Attach(void* t, int f);
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void Start(); };
+struct IInit_0045BD20 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Init(); };
+struct IInfo_0045BD20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual int Get(); };
+struct IDoc_0045BD20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual IInfo_0045BD20* Info(); };
 struct ICity_0045BD20 { char pad_u1[0x204]; int m204; };
 struct IApp_0045BD20 { V16 V16 V4 V1 V1 V1 virtual ICity_0045BD20* City(); };
 extern IMsgServ_0045BD20* DAT_00b43ccc_0045BD20;
@@ -197,4 +218,3 @@ bool cSC4Game_45BD20_0045BD20::Init()
     return true;
 }
 #pragma code_seg()
-// submitted: wave14-c; model claude-opus-5-5

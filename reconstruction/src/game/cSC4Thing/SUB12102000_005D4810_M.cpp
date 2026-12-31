@@ -43,4 +43,3 @@ int cSC4Thing::Apply(cIGZStream* s, cIGZVariant* v)
     }
     return 0;
 }
-// submitted: noratheexplora

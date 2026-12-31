@@ -1,16 +1,14 @@
-//@@block 00626F90
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 #include <vector>
 struct P8_626 { int a, b; };
 struct RCD_626 { int d[4]; RCD_626& operator=(const RCD_626&); };
 struct Cache_626 { void Clear(); int d[4]; };
 struct cSC4NetworkTool {
-    V4 V4 V4 V1 virtual void s34(); V1 V1 virtual void s40(); virtual void s44();
-    char pad_0xad[0x18]; Cache_626 cache;
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void s34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void s40(); virtual void s44();
+    char unknown_0x04[0x18]; Cache_626 cache;
     char pad_0x2c[0x60 - 0x2c]; std::vector<P8_626> v60;
     char pad_0x6c[0xf0 - 0x6c]; std::vector<RCD_626> vf0;
     char pad_0xfc[0x118 - 0xfc]; std::vector<P8_626> v118;

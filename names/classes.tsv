@@ -530,3 +530,6 @@ date	functions	old	new	original	grade	version
 2026-12-31	008231B0	G230V_U_008231B0	cRZURL	cRZURL	certain	3.cf51.3
 2026-12-31	00823ED0	G20Url	cRZURL	cRZURL	certain	3.cf51.3
 2026-12-31	00927C2A	cRZLanguageManager_00927C2A_00927C2A	cRZLanguageUtility	cRZLanguageUtility	certain	3.cf51.3
+2026-12-31	0044B490	cGZApp_0044B490	cGZApp	cGZApp	likely	3.cf51.3
+2026-12-31	00680320	cSCResExemplarCohortFactory_00680320	cSCResExemplarCohortFactory	cSCResExemplarCohortFactory	certain	3.cf51.3
+2026-12-31	00930833	cRZTextFile_00930833	cRZTextFile	cRZTextFile	certain	3.cf51.3

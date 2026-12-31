@@ -3,7 +3,7 @@
 #include "cIGZOStream.h"
 struct cIGZUnknownS_006DB090 { virtual bool QI_006DB090(unsigned id, void** pp); virtual void AddRef(); virtual void Release(); };
 bool G172W_005D99A0_006DB090(cIGZOStream* s, cIGZUnknownS_006DB090* u);
-struct G143D_006DB090 { unsigned char b; unsigned char pad_0xad[3]; unsigned a, c, d, e, f, g, h; };
+struct G143D_006DB090 { unsigned char b; unsigned char unknown_0x01[3]; unsigned a, c, d, e, f, g, h; };
 cIGZOStream& G143Out_006DB090(cIGZOStream& s, const G143D_006DB090& v);
 struct PlumbD_006DB090 { int f[12]; };
 struct PipeObj_006DB090 { int a, b; cIGZUnknownS_006DB090 u; };
@@ -64,4 +64,3 @@ bool cSC4PlumbingSimulator_006DB090::Write(cIGZOStream* s)
     return true;
 }
 #pragma code_seg()
-// submitted: m1-a; model claude-opus-5-5

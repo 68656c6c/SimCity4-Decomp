@@ -1,4 +1,3 @@
-//@@block 006E1AF0
 #include <list>
 #include <algorithm>
 #include <stddef.h>
@@ -27,20 +26,42 @@ template <class T, class U> inline bool operator==(const g868g_A_006E1AF0<T> &, 
 template <class T, class U> inline bool operator!=(const g868g_A_006E1AF0<T> &, const g868g_A_006E1AF0<U> &) { return false; }
 struct g868g_Occ_006E1AF0 { virtual void a0_006E1AF0(); virtual void AddRef(); };
 struct g868g_Rng_006E1AF0 { double Uniform(double lo, double hi); };
-struct g868g_Msg_006E1AF0 { virtual void a0_006E1AF0(); virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetType(unsigned t); V4 V1 V1 virtual void SetSrc(void* p); V16 V4 virtual void SetOcc(g868g_Occ_006E1AF0* o);
-    g868g_Msg_006E1AF0(); void *operator new(size_t n); char pad_0xad[0x28]; };
-struct g868g_Disp_006E1AF0 { V4 virtual void Post(g868g_Msg_006E1AF0* m, int z); };
+struct g868g_Msg_006E1AF0 { virtual void a0_006E1AF0(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void SetType(unsigned t);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void SetSrc(void* p);
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
+    virtual void SetOcc(g868g_Occ_006E1AF0* o);
+    g868g_Msg_006E1AF0(); void *operator new(size_t n); char unknown_0x04[0x28]; };
+struct g868g_Disp_006E1AF0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Post(g868g_Msg_006E1AF0* m, int z); };
 void __cdecl g868g_free_006E1AF0(void* p);
 struct g868g_Str_006E1AF0 { void* vt; char* s; char* f; char* e; int x10; g868g_Str_006E1AF0(const char* p); __forceinline ~g868g_Str_006E1AF0() { vt = (void*)0xa80810; if (s) g868g_free_006E1AF0(s); } };
-struct g868g_Rep_006E1AF0 { V4 V4 V1 V1 virtual void Report(g868g_Str_006E1AF0* s, g868g_Occ_006E1AF0* o, int z); };
+struct g868g_Rep_006E1AF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void Report(g868g_Str_006E1AF0* s, g868g_Occ_006E1AF0* o, int z); };
 struct g868g_App_006E1AF0 { V16 V16 V4 V4 V4 V1 V1 V1 virtual g868g_Rep_006E1AF0* Get47(); };
 extern g868g_App_006E1AF0* g868g_app_006E1AF0;
 extern const char* g868g_name_006E1AF0;
 inline int g868g_Round_006E1AF0(float f) { float t = f + 12582912.0f; return *(int*)&t - 0x4b400000; }
 typedef std::list<g868g_Occ_006E1AF0 *, g868g_A_006E1AF0<g868g_Occ_006E1AF0 *> > g868g_List_006E1AF0;
 struct g868g_Pol_006E1AF0 {
-  V16 V4 V4 V4 virtual int Pop_006E1AF0(g868g_Occ_006E1AF0* o);
-  V4 virtual bool Valid(g868g_Occ_006E1AF0* o);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+  virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+  virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+  virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+  virtual int Pop_006E1AF0(g868g_Occ_006E1AF0* o);
+  virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual bool Valid(g868g_Occ_006E1AF0* o);
   char pad_0x4[0x18 - 4]; g868g_Rng_006E1AF0 rng; char pad_0x19[0x70 - 0x19]; g868g_Disp_006E1AF0* disp; char pad_0x74[0xe0 - 0x74]; int crim;
   char pad_0xe4[0x158 - 0xe4]; float lo; float hi; int x160; g868g_List_006E1AF0 jail;
   void Recalc_006E1AF0();
@@ -87,4 +108,3 @@ bool g868g_Pol_006E1AF0::BeginJailbreak(g868g_Occ_006E1AF0* o)
     }
     return false;
 }
-// submitted: wave22-a; model claude-opus-5-5

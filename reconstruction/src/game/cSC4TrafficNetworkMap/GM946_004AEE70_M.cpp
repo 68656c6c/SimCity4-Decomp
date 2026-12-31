@@ -1,4 +1,3 @@
-//@@block 004AEE70
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,11 +6,19 @@
 typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 struct Dir { uchar v; };
 struct Pt { int x, z; int pad[2]; };
-struct Inner { V4 V4 V1 V1 V1 virtual void s11(Pt*); };
+struct Inner {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void s11(Pt*); };
 struct Tract { V16 V16 V16 virtual Inner* s48(); V4 virtual char s53(int, Dir, Dir); };
 struct Map {
-  V4 V4 V4 V1 virtual char* s13(int, int);
-  V1 virtual int* s15(Tract*, Dir, int, int);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30();
+  virtual char* s13(int, int);
+  virtual void vfn_0x38(); virtual int* s15(Tract*, Dir, int, int);
   void FUN_004aee70(Tract* t, Dir dir, uchar depth, ushort* out);
 };
 extern uchar DAT_00b21c98;
@@ -25,8 +32,7 @@ void Map::FUN_004aee70(Tract* t, Dir dir, uchar depth, ushort* out)
         Dir opp;
         opp.v = (uchar)(((int)dir.v + 2) % 4);
         Pt pt;
-        Pt* a_13 = &pt;
-        t->s48()->s11(a_13);
+        t->s48()->s11(&pt);
         char* cell = s13(pt.x, pt.z);
         if (cell)
         {

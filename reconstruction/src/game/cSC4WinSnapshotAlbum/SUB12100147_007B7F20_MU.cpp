@@ -1,7 +1,6 @@
 #include <string>
 #include "cRZFile.h"
 
-//@@block 007B7F20
 #pragma code_seg(".text$007B7F20")
 // Scrambles the text of source into dest.
 bool FUN_007b7f20(cRZString *source, cRZString *dest)
@@ -21,7 +20,6 @@ public:
 	bool Save(cRZString *name, cRZString *text);
 };
 
-//@@block 007BA030
 #pragma code_seg(".text$007BA030")
 bool cSC4WinSnapshotAlbum::Save(cRZString *name, cRZString *text)
 {
@@ -42,6 +40,3 @@ bool cSC4WinSnapshotAlbum::Save(cRZString *name, cRZString *text)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4WinSnapshotAlbum/SUB12100147_007B7F20_MU.cpp
-// merge-vas: 007BA030

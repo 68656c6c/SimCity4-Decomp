@@ -58,4 +58,3 @@ bool cSC4TrafficAutomaton_00551DE0::Write(cIGZOStream *stream)
 	return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

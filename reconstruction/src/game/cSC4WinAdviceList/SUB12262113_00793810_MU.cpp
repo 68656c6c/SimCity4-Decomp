@@ -107,4 +107,3 @@ void cSC4WinAdviceList_00793810_00793810::RebuildHTML(bool keepScrollPosition)
 		htmlWindow->SetScrollPosition(scrollX, scrollY);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

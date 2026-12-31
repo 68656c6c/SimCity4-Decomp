@@ -39,4 +39,3 @@ cSC4CatalogItem_0079B6B0::cSC4CatalogItem_0079B6B0()
 {
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

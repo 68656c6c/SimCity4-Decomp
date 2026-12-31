@@ -26,4 +26,3 @@ void Fn_0086e8e0_0086E8E0(Obj86E_0086E8E0* o, Src86E_0086E8E0* s)
     o->buf->Init(o->data, o->count * 4, o->count);
 }
 #pragma code_seg()
-// submitted: v1-a; model opus

@@ -131,4 +131,3 @@ void cSCResExemplar_0067DDC0::MergeProperties(cPropertyList_0067DDC0 *merged)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -30,4 +30,3 @@ void d14Str_009DCFF0::RangeInit(const char *first, const char *last)
 	*finish = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora

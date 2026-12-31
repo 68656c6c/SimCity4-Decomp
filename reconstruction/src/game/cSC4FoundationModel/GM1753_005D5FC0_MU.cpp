@@ -1,4 +1,3 @@
-//@@block 005D5FC0
 struct VU5_005D5FC0 { void FUN_007f7750(int *, int *); };
 struct DC5_005D5FC0 {
     char pad_u1[0x14]; int f14; int f18; char pad_0x1c[8]; VU5_005D5FC0 *f24; char pad_0x28[0x1c]; int *f44;
@@ -16,7 +15,7 @@ struct B1_5D_005D5FC0 { virtual void a0_005D5FC0(); char p[0x44]; char m48; char
 };
 struct B2_5D_005D5FC0 { virtual void v0_005D5FC0(); virtual int Draw(DC5_005D5FC0 *dc, bool b); };
 struct FM5_005D5FC0 : B1_5D_005D5FC0, B2_5D_005D5FC0 {
-    char pad_0xad[0x300];
+    char unknown_0x278[0x300];
     void FUN_005d5e90_005D5FC0(int, int, DC5_005D5FC0 *);
     int Draw(DC5_005D5FC0 *dc, bool b);
 };

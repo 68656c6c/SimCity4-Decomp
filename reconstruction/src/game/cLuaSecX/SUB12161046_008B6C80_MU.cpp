@@ -50,4 +50,3 @@ bool cGZLua5Thread_008B6C80::IsValid()
     return r;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

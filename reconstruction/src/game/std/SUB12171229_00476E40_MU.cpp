@@ -23,4 +23,3 @@ HMap_00476E40::iterator Hist_00476E40::GetKeyVector(unsigned long key)
     return it;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

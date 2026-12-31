@@ -1,4 +1,3 @@
-//@@block 00567AB0
 #include "cS3DVector3.h"
 
 struct S_00567AB0_00567AB0 {

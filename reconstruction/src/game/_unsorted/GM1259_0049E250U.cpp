@@ -1,6 +1,3 @@
-//@@block 0049E250
-#define D1(n) virtual void n();
-#define D4(n) D1(n##a) D1(n##b) D1(n##c) D1(n##d)
 struct X397a_0049E250 {
     virtual void v0_0049E250(); virtual void v1_0049E250(); virtual void v2_0049E250(); virtual void v3(); virtual void v4();
     virtual void v5_0049E250(); virtual void v6_0049E250(); virtual void v7_0049E250(); virtual void v8_0049E250(); virtual void v9_0049E250();
@@ -14,7 +11,7 @@ struct X397a_0049E250 {
     virtual bool r36_0049E250(int, float *, float *, int, int);
 };
 struct Y397a_0049E250 : X397a_0049E250 {
-    char pad_0xad[8]; char ok; char pad_0xad1[0x1f]; int w; int h;
+    char unknown_0x04[8]; char ok; char unknown_0x0d[0x1f]; int w; int h;
     bool F(int a1, int *p, int *qq, int a4, int a5);
 };
 #pragma code_seg(".text$0049E250")

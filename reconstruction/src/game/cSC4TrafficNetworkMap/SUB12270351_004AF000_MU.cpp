@@ -1,17 +1,20 @@
-//@@block 004AF000
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 #pragma intrinsic(sqrt)
 struct CellPos_004AF000 { int x, z; };
-struct GCell_004AF000 { V4 V4 V1 virtual bool Accepts(int); };
+struct GCell_004AF000 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual bool Accepts(int); };
 extern float gGInit_004AF000;
 inline float GClamp_004AF000(float v, float lo, float hi) { return v < lo ? lo : (v > hi ? hi : v); }
 struct GGrid_004AF000 {
-    V4 V4 V4 V1 V1 virtual GCell_004AF000** At(int x, int z);
-    V1 V1 V1 virtual float Height(float x, float z);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual GCell_004AF000** At(int x, int z);
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual float Height(float x, float z);
     bool FindNearest(cS3DVector3* pos, int arg);
 };
 #pragma code_seg(".text$004AF000")
@@ -58,4 +61,3 @@ bool GGrid_004AF000::FindNearest(cS3DVector3* pos, int arg)
     return found != 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

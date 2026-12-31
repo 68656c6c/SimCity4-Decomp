@@ -11,12 +11,8 @@ typedef unsigned int uint32_t;
 struct lua_State_008B6A00;
 struct sDbgCtx_008B6A00;
 typedef int (*lua_CFunction)(lua_State_008B6A00 *L);
-template <int N> struct Idx_008B6A00 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008B6A00<N>) = 0; };
-template <> struct Fill<0> {};
-class cSCLua_008B6A00 : public Fill<4>
-{
-public:
+class cSCLua_008B6A00 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
 	virtual lua_State_008B6A00 *GetContext_008B6A00() = 0;      // 4
 	virtual sDbgCtx_008B6A00 *GetUserContext_008B6A00() = 0;          // 5
 	virtual void s6_008B6A00() = 0; virtual void s7_008B6A00() = 0; virtual void s8_008B6A00() = 0; virtual void s9_008B6A00() = 0;
@@ -132,4 +128,3 @@ bool cGZLua5CommandGenerator_008B6A00::RegisterCommand(int key, cIGZString *a, c
 	return r;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

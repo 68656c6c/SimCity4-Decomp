@@ -379,4 +379,3 @@ bool __stdcall cGZDBSegmentPackedFile::CompressData(uint8_t *data, uint32_t size
 
 
 #pragma code_seg()
-// submitted: noratheexplora

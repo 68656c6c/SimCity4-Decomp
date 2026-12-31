@@ -4,9 +4,6 @@
 // 0x009385F3: count at +4 released; when it is 1 the object is deleted through slot 7.
 // 0x009377AF: copies three dwords of a 12-byte record into +4, +8 and +0xC.
 typedef unsigned int uint32_t;
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> { };
 
 class cAdQ2
 {
@@ -18,9 +15,9 @@ public:
 
 struct cAdRec12 { uint32_t a, b, c; };
 
-class cAdRel7 : public Fill<7>
-{
-public:
+class cAdRel7 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
 	virtual void Slot7(int) = 0;
 	uint32_t Release();          // 0x009385F3
 	uint32_t refCount;           // +4

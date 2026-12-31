@@ -68,4 +68,3 @@ void __cdecl FUN_008498D0(const unsigned *spans, int count, cGZBufferSurfaceDesc
     SC4_EMMS();
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

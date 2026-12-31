@@ -1,22 +1,19 @@
 extern "C++" void* __cdecl FUN_0090cf54(unsigned);
 extern "C++" void __cdecl FUN_0090cf63(void*);
-//@@block 00692510
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
 typedef unsigned int uint634;
 
 struct Item634 {
-    V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void Save(void* s);
-    V4 V4 V1 V1
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38();
     virtual __int64 A();
     virtual __int64 B();
-    V4 V4 V4
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
     virtual void C();
     virtual __int64 D();
     virtual void E(__int64 v);
@@ -42,39 +39,59 @@ struct Loan634 {
     __int64 balance;
 };
 struct Dept634 {
-    V16 V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
     virtual __int64 Get58();
     virtual __int64 Get5c();
 };
 struct Px634 {
-    V16 V16
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
     virtual __int64 Get80();
     virtual __int64 Get84();
 };
 struct Date634 {
-    V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual void GetDate(int* y, int* m, int* d, int* a, int* b);
 };
 struct Stat634 {
-    V4 V4 V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void Set(uint634 id, uint634 v);
 };
 struct Msg634 {
-    V1
+    virtual void vfn_0x00();
     virtual void AddRef();
     virtual void Release();
-    V1 V1
+    virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void SetType(uint634 t);
-    V4 V1 V1
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void SetA(void* p);
-    V16 V4
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
     virtual void SetB(void* p);
-    char pad_0xad[0x28];
+    char unknown_0x04[0x28];
     Msg634();
     static void* operator new(unsigned int n);
 };
 struct Srv634 {
-    V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void Post(Msg634* m, int x);
 };
 struct Stream634 {
@@ -103,7 +120,8 @@ __forceinline RbNode634* RbNext634(RbNode634* x) {
 }
 
 struct cSC4BudgetSimulator634 {
-    V4 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
     virtual void SetFunds(__int64 v);
     virtual __int64 GetFunds();
     char pad_u1[0x14];
@@ -153,9 +171,7 @@ void cSC4BudgetSimulator634::DoMonthlySimulation()
         m28 = m30;
     }
     int y, m, d, z;
-    int* a_158 = &d;
-    int* a_21 = &z;
-    DAT_00b43d5c->GetDate(&y, &m, a_158, a_21, &z);
+    DAT_00b43d5c->GetDate(&y, &m, &d, &z, &z);
     int curMonth = m;
     int curYear = y;
     int t = m - 1;
@@ -211,8 +227,7 @@ void cSC4BudgetSimulator634::DoMonthlySimulation()
             FUN_0090cf63(s.begin);
         }
     }
-    Loan634* c_173 = m780->next;
-    Loan634* n = c_173;
+    Loan634* n = m780->next;
     while (n != m780)
     {
         int yd = n->year - curYear;

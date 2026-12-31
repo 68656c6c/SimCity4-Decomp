@@ -21,4 +21,3 @@ A_4FAC60_004FAC60::A_4FAC60_004FAC60() : B_4FAC60_004FAC60(0, V3_004FAC60(0.0f, 
   p[10] = 0x480e6151;
 }
 #pragma code_seg()
-// submitted: noratheexplora

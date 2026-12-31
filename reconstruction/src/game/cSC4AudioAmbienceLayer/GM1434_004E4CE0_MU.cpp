@@ -1,4 +1,3 @@
-//@@block 004E4CE0
 struct K11Rect_004E4CE0 { int a, b, c, d; };
 struct K11Grp_004E4CE0 { void Clear(int); };
 struct K11Layer_004E4CE0 {

@@ -1,4 +1,3 @@
-//@@block 00614170
 struct G61_V5 { float a, b, c, d, e; };
 #pragma code_seg(".text$00614170")
 G61_V5 G61_Lerp(const G61_V5& p, const G61_V5& q, float t)

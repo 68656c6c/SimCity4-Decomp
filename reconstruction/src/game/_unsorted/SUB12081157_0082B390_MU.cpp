@@ -24,4 +24,3 @@ unsigned C::GetPixel(int x, int y)
     return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

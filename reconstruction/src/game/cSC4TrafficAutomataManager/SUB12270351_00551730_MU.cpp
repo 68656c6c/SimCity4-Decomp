@@ -1,5 +1,4 @@
 #include "cISC4City.h"
-//@@block 00551730
 typedef unsigned int uint; typedef unsigned char uchar;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -25,20 +24,23 @@ struct Auto_00551730 {
   Clk_00551730 clk;
 };
 struct Path {
-  V1 V1 virtual void Release();
-  V1 V1 virtual void Add(int);
-  V1 V1 virtual void SetClock(Clk_00551730*);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+  virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void Add(int);
+  virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void SetClock(Clk_00551730*);
   virtual void SetMode(int);
-  V1 V1 V1
+  virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
   virtual void SetMask(int, int);
-  V4
+  virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
   virtual void SetFlag(int);
   virtual void SetStart(Rect_00551730);
   virtual void SetEnd(Rect_00551730);
-  V1 V1
+  virtual void vfn_0x54(); virtual void vfn_0x58();
   virtual int Find();
 };
-struct PathSys_00551730 { V4 V1 V1 virtual void Get(Path**); };
+struct PathSys_00551730 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Get(Path**); };
 extern cISC4City* DAT_00b43cec_00551730;
 extern float DAT_00b2293c_00551730;
 __forceinline int CellOf_00551730(float v) {
@@ -51,7 +53,11 @@ __forceinline int CellOf_00551730(float v) {
   return i;
 }
 struct Mgr_00551730 {
-  V16 V1 V1 V1
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+  virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
   virtual char ToWorld_00551730(Ident_00551730*, Vec3_00551730*);
   virtual char ToRect_00551730(Ident_00551730*, Rect_00551730*);
   char pad[0xa84];
@@ -100,4 +106,3 @@ Auto_00551730* Mgr_00551730::Dispatch(Auto_00551730* a, Ident_00551730* from, Id
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

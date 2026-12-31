@@ -1,4 +1,3 @@
-//@@block 00599CE0
 #include <vector>
 struct FV { float *b, *e, *c; void Erase(float *, float *); void Ins(float *, const float *, const float *, unsigned, unsigned);
   void push_back(const float &x) { if (e != c) { if (e) { *e = x; } e++; } else { Ins(e, &x, &x, 1, 1); } } };

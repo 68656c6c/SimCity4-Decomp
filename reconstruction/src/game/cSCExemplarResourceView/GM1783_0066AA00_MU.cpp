@@ -1,4 +1,3 @@
-//@@block 0066AA00
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -18,7 +17,7 @@ typedef unsigned int uint32_t;
 struct SAp_0066AA00 : std::string { void FUN_0040ebc0(const char*, const char*, void*); };
 void FUN_0066e3e0_0066AA00(int, cRZString*);
 void FUN_00674140_0066AA00(int, int, cRZString*);
-struct Prop_0066AA00 { V1 V1 V1 virtual int vC(); V1 virtual int v14(); };
+struct Prop_0066AA00 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int vC(); virtual void vfn_0x10(); virtual int v14(); };
 struct List_0066AA00 { V16 V16 V16 V4 V1 V1 V1 virtual void vDC(int*, int*);
   V16 V16 V16 V4 V4 virtual void v1C0(int, int, char*, int, int, int);
   V4 V1 V1 virtual void v1DC(int, int, int); };

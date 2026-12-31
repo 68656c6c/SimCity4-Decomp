@@ -199,4 +199,3 @@ void cSC4ZoneDeveloper_0072B180::UpdateRegion(const cSC4CellRegion_0072B180 &reg
 		field_0x40->ShowRegion(&emptyCells_0072B180, 0, 1, 1, 0, 1, 0, 0, 0, 0);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -118,6 +118,3 @@ void cSC4TrafficSimulator::UpdateNeighborConnection(tNetworkNode *node, int x, i
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4TrafficSimulator/GM22_0070DDD0_M.cpp
-// merge-vas: 0071C0C0

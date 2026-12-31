@@ -1,4 +1,3 @@
-//@@block 004B6E70
 #include <string>
 #include <list>
 struct cRZString_gm1289a : public std::string {

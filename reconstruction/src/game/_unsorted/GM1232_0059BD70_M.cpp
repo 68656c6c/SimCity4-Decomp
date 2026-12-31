@@ -1,4 +1,3 @@
-//@@block 0059BD70
 typedef unsigned int u32;
 #define P(p,o) (*(u32*)((char*)(p)+(o)))
 #define VT(o,off) ((*(void***)(o))[(off)/4])
@@ -12,7 +11,7 @@ typedef unsigned int u32;
 extern u32 PTR_FUN_00aa0328[];
 extern u32 PTR_FUN_00a80810[];
 
-struct G1232B_0059BD70 { char pad_0xad[12]; void Init_004089B0(G1232B_0059BD70 *p, unsigned a, unsigned b, void *r); };
+struct G1232B_0059BD70 { char unknown_0x00[12]; void Init_004089B0(G1232B_0059BD70 *p, unsigned a, unsigned b, void *r); };
 struct G1232W_0059BD70 { void *vt; };
 struct G1232I_0059BD70 : G1232W_0059BD70, G1232B_0059BD70 { int f10; };
 struct G1232O_0059BD70 { void *vt; int a; G1232I_0059BD70 in;

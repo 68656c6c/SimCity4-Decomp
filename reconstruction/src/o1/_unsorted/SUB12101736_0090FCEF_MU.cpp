@@ -44,4 +44,3 @@ unsigned long RZHexToULong_0090FCEF(const char *s)
     return result;
 }
 #pragma code_seg()
-// submitted: e8-a; model claude-fable-5-2

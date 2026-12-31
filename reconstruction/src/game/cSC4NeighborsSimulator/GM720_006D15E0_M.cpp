@@ -1,34 +1,36 @@
-//@@block 006D15E0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-extern "C" void* FUN_0090cf54(unsigned);
-extern "C" void FUN_0090cf63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern void* PTR_FUN_00a80810[];
 struct ZS {
     void* vt; char* b; char* e; char* c; int x;
     __forceinline ZS() {
         b = 0; e = 0; c = 0;
-        char* p = (char*)FUN_0090cf54(8);
+        char* p = (char*)RZSTLAlloc(8);
         b = p; e = p; c = p + 8; *p = 0;
         vt = PTR_FUN_00a80810; x = 0;
     }
-    __forceinline ~ZS() { vt = PTR_FUN_00a80810; if (b) FUN_0090cf63(b); }
+    __forceinline ~ZS() { vt = PTR_FUN_00a80810; if (b) RZSTLFree(b); }
 };
 struct SLStr {
     void* vt; char* b; char* e; char* c; int pad[4];
     void FUN_00603580(unsigned, unsigned, int);
     const char* FUN_009d7e63();
-    __forceinline ~SLStr() { vt = PTR_FUN_00a80810; if (b) FUN_0090cf63(b); }
+    __forceinline ~SLStr() { vt = PTR_FUN_00a80810; if (b) RZSTLFree(b); }
 };
 extern "C" int FUN_0090f574(void*, const char*, ...);
 extern "C" char GenericConfirmationDialog_0078DFF0(SLStr*, ZS*, int, int);
 struct Neigh { V16 V16 V1 virtual void f33(SLStr*); V4 V4 V1 virtual char f43(); };
 struct NSim {
-    V4 V4 V1 V1 virtual char f10(int, int, int);
-    V1 virtual Neigh* f12(int, int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual char f10(int, int, int);
+    virtual void vfn_0x2c(); virtual Neigh* f12(int, int);
     char RequestCreateConnection(int a, int b, int c, int d);
 };
 #pragma code_seg(".text$006D15E0")

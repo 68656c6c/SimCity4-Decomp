@@ -5,11 +5,11 @@ struct G74O_Dec_005F7A50 {
 	virtual void Move(int id, void* pos);
 };
 struct G74O_Occ_005F7A50 {
-	char pad_0xad[0x84];
+	char unknown_0x00[0x84];
 	int idA;
 	int idB;
 	unsigned char active;
-	char pad_0xad2[3]; int pad3;
+	char unknown_0x8d[3]; int pad3;
 	char pos[0x20];
 	G74O_Dec_005F7A50* decA;
 	G74O_Dec_005F7A50* decB;

@@ -19,4 +19,3 @@ typedef std::pair<const cRZString, tValue_0063DA30> tPair_0063DA30;
 typedef std::hashtable<tPair_0063DA30, cRZString, tNameHash_0063DA30, std::_Select1st<tPair_0063DA30>, std::equal_to<cRZString>, std::allocator<tPair_0063DA30> > tHashTable_0063DA30;
 
 template void tHashTable_0063DA30::clear();
-// submitted: 68656c6c; model claude-opus-5-6

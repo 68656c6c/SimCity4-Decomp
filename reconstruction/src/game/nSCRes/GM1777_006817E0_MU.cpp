@@ -1,20 +1,20 @@
-extern "C" void FUN_0090cf63_006817E0(void *);
+void RZSTLFree(void *block);
 extern char PTR_FUN_00aaf474, PTR_FUN_00aaf464, PTR_FUN_00aaf4b0, PTR_FUN_00a80810_006817E0;
 struct U681_006817E0 { virtual void s0_006817E0(); virtual void s1(); virtual void Release(); };
 struct X681_006817E0 : virtual U681_006817E0 { virtual void x0(); virtual void Shut(); };
 struct R681_006817E0 { X681_006817E0 *p; ~R681_006817E0() { if (p) p->Release(); } };
 struct Tag681_006817E0 { Tag681_006817E0() {} };
-struct E681_006817E0 { char pad_0xad[0x2c]; };
+struct E681_006817E0 { char unknown_0x00[0x2c]; };
 void FUN_00680d90_006817E0(E681_006817E0 *, E681_006817E0 *, const Tag681_006817E0 &);
-struct V681_006817E0 { E681_006817E0 *s, *f, *e; ~V681_006817E0() { FUN_00680d90_006817E0(s, f, Tag681_006817E0()); if (s) FUN_0090cf63_006817E0(s); } };
-struct Str681_006817E0 { char *s, *f, *e; ~Str681_006817E0() { if (s) FUN_0090cf63_006817E0(s); } };
+struct V681_006817E0 { E681_006817E0 *s, *f, *e; ~V681_006817E0() { FUN_00680d90_006817E0(s, f, Tag681_006817E0()); if (s) RZSTLFree(s); } };
+struct Str681_006817E0 { char *s, *f, *e; ~Str681_006817E0() { if (s) RZSTLFree(s); } };
 struct S681_006817E0 { void *vt; Str681_006817E0 str; int rc; ~S681_006817E0() { vt = &PTR_FUN_00a80810_006817E0; } };
 struct N681_006817E0 { int color; N681_006817E0 *parent, *left, *right; };
 struct T681_006817E0 {
     N681_006817E0 *hdr; int count; int cmp;
     void _M_erase(N681_006817E0 *); // 0x680cc0
     void clear() { if (count != 0) { _M_erase(hdr->parent); hdr->left = hdr; hdr->parent = 0; hdr->right = hdr; count = 0; } }
-    ~T681_006817E0() { clear(); if (hdr) FUN_0090cf63_006817E0(hdr); }
+    ~T681_006817E0() { clear(); if (hdr) RZSTLFree(hdr); }
 };
 struct M681_006817E0 { int x; ~M681_006817E0(); }; // 0xa6d837
 struct A681_006817E0 { void *vt; };

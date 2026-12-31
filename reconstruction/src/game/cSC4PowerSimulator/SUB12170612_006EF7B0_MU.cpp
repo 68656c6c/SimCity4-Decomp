@@ -1,4 +1,3 @@
-//@@block 006EF7B0
 #include "gzcom.h"
 #include <string>
 #include <list>
@@ -83,8 +82,3 @@ G5_006EF7B0::G5_006EF7B0()
     gr.m2e0[9] = 0;
 }
 #pragma code_seg()
-// submitted: wave16-a; model claude-opus-5-5
-// improves: 006EF7B0
-// cleaner: real members and init list: std::list<pair<int,int>>, in-file cRZString (novtable base + std::string), cRZRandom, sub-structs with inline ctors instead of W(offset) stores
-
-// submitted: ploppable-llama; model claude-opus-5-5

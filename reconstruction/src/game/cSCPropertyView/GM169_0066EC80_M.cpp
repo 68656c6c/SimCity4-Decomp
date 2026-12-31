@@ -11,9 +11,9 @@ struct G169T_0066EC80 {
 };
 struct G169M_0066EC80 { G169O_0066EC80 **operator[](const unsigned &k); };
 struct G169_0066EC80 {
-    char pad_0xad[0xe8];
+    char unknown_0x00[0xe8];
     G169M_0066EC80 m;
-    char pad_0xad2[0x114 - 0xe8 - 1];
+    char unknown_0xe9[0x114 - 0xe8 - 1];
     G169T_0066EC80 *t;
     void F(unsigned id);
 };

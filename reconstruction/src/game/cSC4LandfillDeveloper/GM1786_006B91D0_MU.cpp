@@ -1,16 +1,21 @@
-//@@block 006B91D0
 #include <list>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Sub873_006B91D0 { V16 V4 virtual int f50(); V1 V1 V1 virtual int f60(); V4 V1 virtual void f78(int); };
-struct Zone873_006B91D0 { char pad_0xad[0x29]; char active; void UpdateSurrounding(int* c); int GetCap(); };
+struct Sub873_006B91D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual int f50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual int f60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74();
+    virtual void f78(int); };
+struct Zone873_006B91D0 { char unknown_0x00[0x29]; char active; void UpdateSurrounding(int* c); int GetCap(); };
 #pragma pack(push, 4)
 struct LD873_006B91D0 {
-    V4 V4 virtual __int64 f20();
-    char pad_0xad[0x1c]; Sub873_006B91D0* sub; char pad_0xad2[0xc]; std::list<Zone873_006B91D0*> zones; char pad_0xad3[4]; __int64 target; int m40; int m44;
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual __int64 f20();
+    char unknown_0x04[0x1c]; Sub873_006B91D0* sub; char unknown_0x24[0xc]; std::list<Zone873_006B91D0*> zones; char unknown_0x34[4]; __int64 target; int m40; int m44;
     void Record_006B91D0(unsigned int id, int v); void UpdateBudget_006B91D0(); void UpdateCapacity_006B91D0(); void Monthly();
 };
 #pragma pack(pop)

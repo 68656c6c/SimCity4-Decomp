@@ -1,4 +1,3 @@
-//@@block 00504590
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,7 +6,10 @@
 #define V16 V4 V4 V4 V4
 extern "C" double fabs(double);
 #pragma intrinsic(sqrt, fabs)
-struct IOcc_00504590 { V4 V1 virtual int Cell(cS3DVector3*); };
+struct IOcc_00504590 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int Cell(cS3DVector3*); };
 extern IOcc_00504590* g_b43d08_00504590;
 extern int g_b21c84_00504590;
 extern cS3DVector3 g_b09a04_00504590;
@@ -16,7 +18,7 @@ struct cSC4Airplane_00504590 {
     V4 V1 V1 virtual float GetOpacity_00504590(); virtual void S33(float, int);
     V16 V1 V1 virtual void Set(int, int, float, int, int, int, int); virtual void PopState_00504590();
     V4 V1 virtual int State();
-    char pad_0xad[0x3c]; cS3DVector3 m40; cS3DVector3 m4c; char pad_u1[0x194]; int m1ec; char pad_u2[0x38]; bool m228; char pad_u3[3]; float m22c; int m230;
+    char unknown_0x04[0x3c]; cS3DVector3 m40; cS3DVector3 m4c; char pad_u1[0x194]; int m1ec; char pad_u2[0x38]; bool m228; char pad_u3[3]; float m22c; int m230;
     cS3DVector3 m234; char pad_u4[0xf4]; int m334; cS3DVector3 m338; char pad_u5[8]; cS3DVector3 m34c;
     bool FindFireNearLocation_00504590(cS3DVector3*, cS3DVector3*);
     void ClipToWorld_00504590(cS3DVector3*);
@@ -136,4 +138,3 @@ void cSC4Airplane_00504590::AI_PursueGoal(float dt)
     }
 }
 #pragma code_seg()
-// submitted: exp-c; model claude-opus-5-5

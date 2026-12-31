@@ -111,7 +111,3 @@ bool ScrollX::PaintImageSB()
 }
 
 #pragma code_seg()
-
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cGZWinScrollbar/D82_ScrollX_PaintImageSB.cpp

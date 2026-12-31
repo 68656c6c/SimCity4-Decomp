@@ -4,9 +4,9 @@ struct G124I_007D3030 {
  virtual void M(const struct G124V_007D3030 *p, int k);
 };
 struct G124V_007D3030 { int a, b, c; };
-struct G124E_007D3030 { char pad_0xad[0x18]; G124V_007D3030 v; char pad_0x24[0x68-0x24]; };
+struct G124E_007D3030 { char unknown_0x00[0x18]; G124V_007D3030 v; char pad_0x24[0x68-0x24]; };
 struct G124_007D3030 {
-    char pad_0xad0[0x30]; G124I_007D3030 *i;
+    char unknown_0x00[0x30]; G124I_007D3030 *i;
     char pad_0x34[0x80 - 0x34]; unsigned flags;
     char pad_0x84[0xe0 - 0x84]; G124E_007D3030 *ent;
     void Set(const G124V_007D3030 *p, int k);

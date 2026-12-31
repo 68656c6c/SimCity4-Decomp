@@ -1,4 +1,3 @@
-//@@block 00602EB0
 #include <string>
 struct __declspec(novtable) G14IStr { virtual void f0() = 0; };
 struct G14Str : G14IStr, std::string { int rc; G14Str() : rc(0) {} virtual void f0(); };

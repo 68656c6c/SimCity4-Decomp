@@ -49,7 +49,8 @@ struct cAdviceVec_00775BE0
 class cISC4AdvisorSystem_00775BE0
 {
 public:
-	V4 V2
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void GetMessages(cAdviceVec_00775BE0* v);      // +0x18
 	virtual bool Dismiss(int* id);                // +0x1c
 };
@@ -57,16 +58,19 @@ public:
 class cIGZWinMgr
 {
 public:
-	V4 V2
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void SetModal(cIGZWin* w);            // +0x18
-	V2 V1
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void BringToFront(cIGZWin* w, int a); // +0x28
 };
 
 class cIGZSound_00775BE0
 {
 public:
-	V8 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20();
 	virtual void Play(int id, cIGZWin* w, int a); // +0x24
 };
 
@@ -88,7 +92,13 @@ struct Str_775BE0_00775BE0 {
     Str_775BE0_00775BE0 &Replace_775B50(unsigned pos, unsigned n, const Str_775BE0_00775BE0 &s);
 };
 struct RZStr_775BE0_00775BE0 { void *vp; Str_775BE0_00775BE0 s; int x; };
-class cIGZNumFmt_775BE0_00775BE0 { public: V16 V2 virtual void Format(int n, int flags, RZStr_775BE0_00775BE0 *out); }; // +0x48
+class cIGZNumFmt_775BE0_00775BE0 { public:
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void Format(int n, int flags, RZStr_775BE0_00775BE0 *out); }; // +0x48
 class cIGZSvc_775BE0_00775BE0 { public: V32 V4 V2 virtual cIGZNumFmt_775BE0_00775BE0 *GetFmt(int i); };              // +0x98
 cIGZSvc_775BE0_00775BE0 *RZGetService_913D7A_00775BE0();
 
@@ -155,7 +165,7 @@ public:
 		Owner_00775BE0()->ShowFrom(off);
 	}
 
-	char pad_0xad0[8];
+	char unknown_0x00[8];
 	cIGZWin* mWin;                // +0x08
 	int* mIndex;                  // +0x0c
 	char pad_0x10[0x34 - 0x10];
@@ -289,7 +299,3 @@ bool cSC4AdviceWinProc_00775BE0::DoWinProcMessage(int win, cGZMessage* msg)
 	return false;
 }
 #pragma code_seg()
-
-// submitted: wave17-f; model claude-opus-5-5
-// improves: 00776760
-// submitted: noratheexplora

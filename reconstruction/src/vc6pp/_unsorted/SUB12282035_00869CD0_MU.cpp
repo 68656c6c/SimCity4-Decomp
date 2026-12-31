@@ -76,4 +76,3 @@ int ProbeDirectSound_00869CD0(int* max3DBuffers, int* eaxSupported)
     return result;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

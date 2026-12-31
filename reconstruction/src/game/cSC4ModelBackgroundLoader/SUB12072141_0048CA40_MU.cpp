@@ -4,7 +4,7 @@ struct G145O_0048CA40_0048CA40 {
     ~G145O_0048CA40_0048CA40();
     bool Query(int *a, int *b); int _pad_prm[3]; };
 struct G145_0048CA40_0048CA40 {
-    char pad_0xad[0x161];
+    char unknown_0x00[0x161];
     unsigned *mins;
     char pad_0x168[0x170 - 0x168];
     float *scale;
@@ -32,4 +32,3 @@ void G145_0048CA40_0048CA40::Expand(int *r, int idx)
     r[3] += v;
 }
 #pragma code_seg()
-// submitted: dv3-a; model claude-fable-5-2

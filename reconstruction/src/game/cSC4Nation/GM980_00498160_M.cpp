@@ -1,10 +1,8 @@
-//@@block 00498160
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int u32;
 struct SStr_498 { char* b; char* e; char* c; void assign(const char*, const char*, void*); void append(const char*, const char*, void*); void grow(u32); };
 struct RZ_498 { u32 vt; SStr_498 s; };

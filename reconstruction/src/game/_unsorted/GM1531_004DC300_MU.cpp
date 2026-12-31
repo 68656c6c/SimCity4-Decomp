@@ -1,4 +1,3 @@
-//@@block 004DC300
 struct C4DC_004DC300 { bool IsKind(unsigned id); };
 #pragma code_seg(".text$004DC300")
 bool C4DC_004DC300::IsKind(unsigned id)

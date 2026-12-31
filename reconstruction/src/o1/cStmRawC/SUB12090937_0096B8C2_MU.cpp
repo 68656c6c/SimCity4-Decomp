@@ -132,4 +132,3 @@ bool cStmRawC_0096B8C2::GetName(cIGZString *out)
 }
 
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

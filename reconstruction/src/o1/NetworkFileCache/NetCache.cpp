@@ -6,19 +6,12 @@
 #include "gzcom.h"
 #include "cRZFile.h"
 #include "NetworkFileCache.h"
+#include "sCacheBuf.h"
 bool RZIsPathSeparator(char c);                     // 0x005F8FE0
 bool RZIsValidDirectory(const cRZString &dir);      // 0x0091B6CA
 bool MakeDirectory91B738(const cRZString &dir);     // 0x0091B738
 
 extern "C" long __cdecl time(long *t);
-
-struct sCacheBuf
-{
-	char *data;
-	unsigned size;
-	unsigned short refs;
-	unsigned Release();   // 0x008FC3C3
-};
 
 #include <hash_map>
 typedef std::hash_map<cRZString, sCacheEntry, sCacheHash, sCacheEq> tCacheMap;

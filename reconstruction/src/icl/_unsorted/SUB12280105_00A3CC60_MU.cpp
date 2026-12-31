@@ -42,4 +42,3 @@ void lib_A3CC60_00A3CC60(const unsigned *src, int pitch, int block, int chromaRo
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

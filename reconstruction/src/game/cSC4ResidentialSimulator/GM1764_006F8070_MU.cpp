@@ -1,19 +1,16 @@
-//@@block 006F8070
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 void * __cdecl FUN_009133da_006F8070(unsigned);
 struct Msg712_006F8070 {
-    V1 virtual void AddRef();
+    virtual void vfn_0x00(); virtual void AddRef();
     virtual void Release();
-    V1 V1 virtual void SetType(unsigned);
-    V4 V1 virtual void SetA(int);
-    V4 virtual void SetB(int);
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void SetType(unsigned);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28();
+    virtual void SetA(int);
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void SetB(int);
     Msg712_006F8070 *FUN_009134d6();
 };
-struct Srv712_006F8070 { V1 V1 V1 virtual void Send(Msg712_006F8070 *); };
-struct Curve712_006F8070 { float FUN_005f4250(float); char pad_0xad[0x10]; };
+struct Srv712_006F8070 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Send(Msg712_006F8070 *); };
+struct Curve712_006F8070 { float FUN_005f4250(float); char unknown_0x00[0x10]; };
 extern const float DAT_00a823a4_006F8070;
 struct Sim712_006F8070 {
     char pad_u1[0x14];
@@ -68,10 +65,8 @@ void Sim712_006F8070::Post()
                     {
                         if (A[i] > 0)
                         {
-                            Curve712_006F8070 * c_412 = c;
-                            Curve712_006F8070 * c_227 = c_412;
                             {
-                                int m = (int)(c_227->FUN_005f4250((float)(int)(i * 3 + 21)) * (float)A[i] * DAT_00a823a4_006F8070);
+                                int m = (int)(c->FUN_005f4250((float)(int)(i * 3 + 21)) * (float)A[i] * DAT_00a823a4_006F8070);
                                 sum += m;
                                 w = (int)((float)m * r[i] + w);
                             }
@@ -80,31 +75,26 @@ void Sim712_006F8070::Post()
                     if (srv != 0)
                     {
                         void *mem = FUN_009133da_006F8070(0x2c);
-                        void * c_395 = mem;
-                        Msg712_006F8070 *p = c_395 != 0 ? ((Msg712_006F8070 *)c_395)->FUN_009134d6() : 0;
+                        Msg712_006F8070 *p = mem != 0 ? ((Msg712_006F8070 *)mem)->FUN_009134d6() : 0;
                         p->AddRef();
-                        Msg712_006F8070 * c_378 = p;
-                        c_378->SetType(0x89efa536);
-                        c_378->SetA(id - 0x1f);
-                        c_378->SetB(sum);
-                        srv->Send(c_378);
-                        c_378->Release();
+                        p->SetType(0x89efa536);
+                        p->SetA(id - 0x1f);
+                        p->SetB(sum);
+                        srv->Send(p);
+                        p->Release();
                     }
                     avg = sum > 0 ? w / sum : 0;
                     if (srv != 0)
                     {
                         void *mem = FUN_009133da_006F8070(0x2c);
                         Msg712_006F8070 *p = mem != 0 ? ((Msg712_006F8070 *)mem)->FUN_009134d6() : 0;
-                        Msg712_006F8070 * c_457 = p;
-                        c_457->AddRef();
-                        c_457->SetType(0x89efa536);
-                        Msg712_006F8070 * c_325 = c_457;
-                        c_325->SetA(id);
-                        c_457->SetB(avg);
+                        p->AddRef();
+                        p->SetType(0x89efa536);
+                        p->SetA(id);
+                        p->SetB(avg);
                         Srv712_006F8070 * c_437 = srv;
-                        Srv712_006F8070 * c_294 = *(Srv712_006F8070 * *)&srv;
-                        c_294->Send(c_457);
-                        c_457->Release();
+                        (*(Srv712_006F8070 * *)&srv)->Send(p);
+                        p->Release();
                     }
                     c++;
                     id++;

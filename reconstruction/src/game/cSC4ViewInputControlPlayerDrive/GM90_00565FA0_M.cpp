@@ -32,4 +32,3 @@ void cSC4ViewInputControlPlayerDrive_00565FA0::Add(cIReference_00565FA0 *object)
 	}
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

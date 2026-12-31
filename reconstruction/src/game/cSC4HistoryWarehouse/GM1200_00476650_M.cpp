@@ -23,4 +23,3 @@ bool cSC4HistoryWarehouse_00476650::ClearHistory(unsigned int key)
 	return true;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

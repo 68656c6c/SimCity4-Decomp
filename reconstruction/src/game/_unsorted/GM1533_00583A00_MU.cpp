@@ -1,4 +1,3 @@
-//@@block 00583A00
 // 00583A00: copy constructor (member-wise copy, matrix default then assigned)
 extern float g_b22c34_00583A00;
 struct R_00583A00 { virtual void v0_00583A00(); virtual void AddRef(); };

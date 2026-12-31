@@ -1,15 +1,17 @@
 #include <vector>
 #include "cS3DVector3.h"
 
-//@@block 004B2A20
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct Node_004B2A20 { Node_004B2A20* next; Node_004B2A20* prev; struct Item_004B2A20* item; };
-struct Alloc { V1 V1 V1 virtual Node_004B2A20* New(int); virtual void Del(Node_004B2A20*); };
-struct Fw_004B2A20 { V4 V1 virtual void Get(unsigned, unsigned, Alloc**); };
+struct Alloc { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Node_004B2A20* New(int); virtual void Del(Node_004B2A20*); };
+struct Fw_004B2A20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(unsigned, unsigned, Alloc**); };
 struct SPtr_004B2A20 { Alloc* p; void FUN_00411870(); };
 Fw_004B2A20* FUN_008793ec_004B2A20();
 extern Alloc* DAT_00b207e4_004B2A20;
@@ -35,7 +37,9 @@ struct OList_004B2A20 {
 };
 struct RectI_004B2A20 { int l, t, r, b; };
 struct Ptr_004B2A20 {
-    V1 virtual void AddRef(); virtual void Release(); V1 V1 V1 V1 V1
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+        virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+        virtual void vfn_0x1c();
     virtual bool F8(unsigned); virtual bool F9(int);
 };
 template <class T> struct ARef_004B2A20 {
@@ -46,7 +50,11 @@ template <class T> struct ARef_004B2A20 {
     operator T*() const { return p; }
     T** AsPP() { return &p; }
 };
-struct Item_004B2A20 { virtual bool QI(unsigned, Ptr_004B2A20**); V4 V4 V1 V1 virtual void GetRect(RectI_004B2A20*); };
+struct Item_004B2A20 { virtual bool QI(unsigned, Ptr_004B2A20**);
+    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void GetRect(RectI_004B2A20*); };
 struct Mgr_004B2A20 { V16 V16 V4 virtual bool Query(OList_004B2A20*, cS3DVector3*, cS3DVector3*, int, int); V4 V4 V1 V1 V1 virtual void Done(OList_004B2A20*); };
 struct Cls_004B2A20 {
     char pad_u1[0xa48]; Mgr_004B2A20* a48; int a4c;
@@ -94,5 +102,3 @@ bool Cls_004B2A20::FUN_004b2a20(std::vector<Ptr_004B2A20*>* v, RectI_004B2A20* r
     return false;
 }
 #pragma code_seg()
-
-// submitted: wave12-a; model claude-opus-5-5

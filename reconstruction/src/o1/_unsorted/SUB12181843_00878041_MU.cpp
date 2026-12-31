@@ -72,4 +72,3 @@ bool d17Snd_00878041::Lookup()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

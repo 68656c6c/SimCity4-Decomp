@@ -1,4 +1,3 @@
-//@@block 00529010
 struct G220_S_00529010_00529010 { virtual void a0_00529010(); virtual void a1_00529010(); virtual void a2(); virtual void a3_00529010(); virtual void a4_00529010(); virtual void a5_00529010(); virtual void a6_00529010();  virtual void Rd16(unsigned short *o); virtual void b8_00529010();  virtual void Rd32(unsigned *o); virtual void c10_00529010(); virtual void c11_00529010(); virtual void c12_00529010(); virtual void c13_00529010(); virtual void c14_00529010(); virtual void c15_00529010(); virtual void c16_00529010(); virtual void c17_00529010();  virtual bool Fl(); };
 struct G220_E_00529010_00529010 { unsigned k; unsigned short v; };
 struct G220_V_00529010_00529010 { int pad[4]; unsigned cnt; void Clr(); int Rsv_00529010(unsigned n); void Grow() { Rsv_00529010(cnt + 1); } void Ins(void *a, G220_E_00529010_00529010 *e); };

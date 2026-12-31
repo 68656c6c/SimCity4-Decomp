@@ -8,7 +8,7 @@
 // cGZPersistDBSerialRecord_0097A435: a database record read and written as a typed
 // stream (primary vtable 0x00AD7CF0 in its subclasses). Multi-byte integers
 // are stored little-endian unless the record was opened big-endian; floats
-// are never swapped. The record is also a cRZOStream_0097A435 (+0x1C) and a cRZIStream_0097A435
+// are never swapped. The record is also a cRZOStream (+0x1C) and a cRZIStream
 // (+0x2C) and shares cGZPersistDBRecord's reference count. Layout and method
 // set follow Scion; methods Scion's sources reproduce exactly are linked from
 // Scion and only declared here.
@@ -24,86 +24,14 @@
 #include "cIGZPersistDBSegment.h"
 #include "cIGZPersistDBSerialRecord.h"
 #include "cIGZSerializable.h"
-
-class cRZOStream_0097A435 : public cIGZOStream
-{
-public:
-	cRZOStream_0097A435(bool useLittleEndian);
-	virtual ~cRZOStream_0097A435();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool SetSint8(int8_t value);
-	virtual bool SetUint8(uint8_t value);
-	virtual bool SetSint16(int16_t value);
-	virtual bool SetUint16(uint16_t value);
-	virtual bool SetSint32(int32_t value);
-	virtual bool SetUint32(uint32_t value);
-	virtual bool SetSint64(int64_t value);
-	virtual bool SetUint64(uint64_t value);
-	virtual bool SetFloat32(float value);
-	virtual bool SetFloat64(double value);
-	virtual bool SetRZCharStr(const char *str);
-	virtual bool SetGZStr(const cIGZString &str);
-	virtual bool SetGZSerializable(const cIGZSerializable &data);
-	virtual void SetUserData(cIGZVariant *data);
-	virtual cIGZVariant *GetUserData();
-
-	virtual bool Init(bool useLittleEndian);
-	virtual bool Shutdown();
-
-protected:
-	void EncodeStringLength_0097A435(uint32_t length);
-
-	uint32_t refCount;
-	bool useLittleEndian;
-	cRZAutoRefCount<cIGZVariant> userData;
-};
-
-class cRZIStream_0097A435 : public cIGZIStream
-{
-public:
-	cRZIStream_0097A435(bool useLittleEndian);
-	virtual ~cRZIStream_0097A435();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool GetSint8(int8_t &out);
-	virtual bool GetUint8(uint8_t &out);
-	virtual bool GetSint16(int16_t &out);
-	virtual bool GetUint16(uint16_t &out);
-	virtual bool GetSint32(int32_t &out);
-	virtual bool GetUint32(uint32_t &out);
-	virtual bool GetSint64(int64_t &out);
-	virtual bool GetUint64(uint64_t &out);
-	virtual bool GetFloat32(float &out);
-	virtual bool GetFloat64(double &out);
-	virtual bool GetRZCharStr(char *buffer, uint32_t size);
-	virtual bool GetGZStr(cIGZString &out);
-	virtual bool GetGZSerializable(cIGZSerializable &out);
-	virtual void SetUserData(cIGZVariant *data);
-	virtual cIGZVariant *GetUserData();
-
-	virtual bool Init(bool useLittleEndian);
-	virtual bool Shutdown();
-
-protected:
-	void DecodeStringLength_0097A435(uint32_t &length);
-
-	uint32_t refCount;
-	bool useLittleEndian;
-	cRZAutoRefCount<cIGZVariant> userData;
-};
+#include "cRZIStream.h"
+#include "cRZOStream.h"
 
 class cGZPersistDBSerialRecord_0097A435 :
 	public cIGZPersistDBSerialRecord,
 	public cGZPersistDBRecord,
-	public cRZOStream_0097A435,
-	public cRZIStream_0097A435
+	public cRZOStream,
+	public cRZIStream
 {
 public:
 	cGZPersistDBSerialRecord_0097A435(cGZPersistResourceKey const &key, cIGZPersistDBSegment *segment, bool useLittleEndian);   // 0x00975CB5
@@ -113,7 +41,7 @@ public:
 	virtual uint32_t Release();
 
 	virtual cIGZPersistDBRecord *AsIGZPersistDBRecord();
-	virtual bool SetRZCharStr(const char *str);   // 0x00976A6E (cRZOStream_0097A435 slot)
+	virtual bool SetRZCharStr(const char *str);   // 0x00976A6E (cRZOStream slot)
 	virtual bool SetGZStr(const cIGZString &str);     // 0x00975B6B
 	virtual bool SetVoid(const void *buffer, uint32_t size);   // 0x00975C10
 	virtual bool GetGZStr(cIGZString &out);           // 0x00975B9A
@@ -337,4 +265,3 @@ bool f104FileRd_0097A435::V14(const cGZPersistResourceKey *loc, const cIGZString
 
 
 #pragma code_seg()
-// submitted: e2-a; model claude-fable-5-2

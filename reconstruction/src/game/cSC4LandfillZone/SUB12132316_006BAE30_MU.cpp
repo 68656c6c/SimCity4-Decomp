@@ -7,7 +7,7 @@ struct G234B_006BAE30_006BAE30 {
 	}
 };
 struct G234_006BAE30_006BAE30 {
-	char pad_0xad[0xc]; G234B_006BAE30_006BAE30* bm; char pad_0x10[0x28 - 0x10]; bool flag;
+	char unknown_0x00[0xc]; G234B_006BAE30_006BAE30* bm; char pad_0x10[0x28 - 0x10]; bool flag;
 	bool Do();
 };
 #pragma code_seg(".text$006BAE30")
@@ -23,4 +23,3 @@ bool G234_006BAE30_006BAE30::Do()
     return flag;
 }
 #pragma code_seg()
-// submitted: noratheexplora

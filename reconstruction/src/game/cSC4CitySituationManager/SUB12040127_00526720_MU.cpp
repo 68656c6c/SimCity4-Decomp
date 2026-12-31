@@ -1,4 +1,3 @@
-//@@block 00526720
 #include <string>
 #ifndef VP_
 #define VP_(a,b) a##b
@@ -6,7 +5,6 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 extern float DAT_00b227e0_00526720;
 struct V3_878_00526720 {
@@ -14,7 +12,7 @@ struct V3_878_00526720 {
     __forceinline V3_878_00526720() { x = DAT_00b227e0_00526720; y = DAT_00b227e0_00526720; z = DAT_00b227e0_00526720; }
 };
 struct Xf878_00526720 {
-    char a, b; char pad_0xad[2];
+    char a, b; char unknown_0x02[2];
     V3_878_00526720 m[3];
     V3_878_00526720 pos;
     float scale;
@@ -28,7 +26,9 @@ public:
     virtual const char *ToChar() const;
     unsigned refCount;
 };
-struct W526_00526720 { V1 V1 virtual void Release(); virtual void s3(int); V4 virtual void s8(Xf878_00526720 *); };
+struct W526_00526720 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void s3(int);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void s8(Xf878_00526720 *); };
 template <class T> struct ARef526_00526720 {
     T *p;
     ARef526_00526720() : p(0) {}
@@ -36,11 +36,20 @@ template <class T> struct ARef526_00526720 {
     void **AsPPVoid();
     T *operator->() const { return p; }
 };
-struct WM526_00526720 { V4 V1 V1 V1 virtual bool s7(const char *, void **); };
+struct WM526_00526720 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual bool s7(const char *, void **); };
 extern WM526_00526720 *DAT_00b43d1c_00526720;
 struct P2_526_00526720 { int a, b; };
-struct N60_00526720 { V4 V1 V1 V1 virtual void s7(float, float, int, int); };
-struct N64 { V4 V1 V1 V1 virtual void s7(int, int); };
+struct N60_00526720 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void s7(float, float, int, int); };
+struct N64 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void s7(int, int); };
 extern N60_00526720 *DAT_00b43d60_00526720;
 extern N64 *DAT_00b43d64_00526720;
 struct Sit526b_00526720 {
@@ -49,10 +58,16 @@ struct Sit526b_00526720 {
     virtual bool s50(Str526_00526720 *);
     virtual bool s51(P2_526_00526720 *);
 };
-struct Src526a_00526720 { V4 V1 V1 V1 virtual void s7(V3_878_00526720 *); };
-struct Src526b_00526720 { V4 V4 virtual void s8(V3_878_00526720 *); };
+struct Src526a_00526720 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void s7(V3_878_00526720 *); };
+struct Src526b_00526720 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void s8(V3_878_00526720 *); };
 struct CSM526_00526720 {
-    char pad_0xad[0x9f4];
+    char unknown_0x00[0x9f4];
     Sit526b_00526720 *sit;
     char pad_0x9f8[0xa4c - 0x9f8];
     Src526a_00526720 *a4c;
@@ -116,4 +131,3 @@ void CSM526_00526720::Handle(Sit526b_00526720 *p)
 tail:
     FUN_00525430_00526720(sit->s30(), ae0);
 }
-// submitted: wave23-a; model claude-opus-5-5

@@ -70,7 +70,7 @@ struct G150A_00525070 {
     virtual void vfn_0x110();
 };
 struct G150T_00525070 {
-    char pad_0xad0[4]; char f4[0xa48]; G150A_00525070* fa4c;
+    char unknown_0x00[4]; char f4[0xa48]; G150A_00525070* fa4c;
     void Set(G150A_00525070* a);
 };
 #pragma code_seg(".text$00525070")

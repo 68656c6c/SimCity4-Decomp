@@ -61,4 +61,3 @@ void cSC4NetworkPreview_0061FE60::SetVertexPositions(sTileQuad_0061FE60 *quad, c
 	SetVertexHeights_0061FE60(quad, cell, minHeights, ignoreTerrain);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

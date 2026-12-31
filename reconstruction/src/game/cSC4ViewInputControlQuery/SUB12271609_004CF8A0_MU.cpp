@@ -63,4 +63,3 @@ void cSC4ViewInputControlQuery_004CF8A0::GetNetworkOccupantSummaryInfo(cRZString
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

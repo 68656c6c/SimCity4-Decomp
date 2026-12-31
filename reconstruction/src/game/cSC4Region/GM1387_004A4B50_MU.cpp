@@ -1,15 +1,10 @@
-//@@block 004A4B50
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Pt_4A_004A4B50 { long x, y; };
-struct City_4A_004A4B50 { V1 virtual void AddRef(); virtual void Release(); V1 virtual void Done(); virtual void GetPos(long*, long*); V1 virtual void GetSize(long*, long*); };
+struct City_4A_004A4B50 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void Done(); virtual void GetPos(long*, long*);
+    virtual void vfn_0x18();
+    virtual void GetSize(long*, long*); };
 struct Holder_4A_004A4B50 { City_4A_004A4B50* c; ~Holder_4A_004A4B50() { if (c) c->Release(); } };
 struct Hash_4A_004A4B50 { int FUN_004a4760(const Pt_4A_004A4B50*); };
-struct Region_4A_004A4B50 { char pad_0xad[0x50]; Hash_4A_004A4B50 h; void RemoveCity(Holder_4A_004A4B50** pp); };
+struct Region_4A_004A4B50 { char unknown_0x00[0x50]; Hash_4A_004A4B50 h; void RemoveCity(Holder_4A_004A4B50** pp); };
 #pragma code_seg(".text$004A4B50")
 void Region_4A_004A4B50::RemoveCity(Holder_4A_004A4B50** pp)
 {

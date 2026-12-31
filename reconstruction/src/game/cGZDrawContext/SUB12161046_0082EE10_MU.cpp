@@ -80,4 +80,3 @@ void DrawContext_0082EE10::TesselateLineAdd(const float* p)
 }
 #pragma code_seg()
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

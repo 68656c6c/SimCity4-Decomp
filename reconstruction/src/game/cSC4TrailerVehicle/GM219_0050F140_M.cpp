@@ -1,7 +1,7 @@
 struct G219R_0050F140 { float Q_00913a46(double a, double b); };
 extern char DAT_00b21d78[];
 struct G219T_0050F140 {
-    char pad_0xad0[0xc]; G219T_0050F140* next; int id; char pad_0xad1[0x44]; float lo, hi;
+    char unknown_0x00[0xc]; G219T_0050F140* next; int id; char unknown_0x14[0x44]; float lo, hi;
     float Hi_00505300();
 };
 struct cSC4Automaton_0050F140 {

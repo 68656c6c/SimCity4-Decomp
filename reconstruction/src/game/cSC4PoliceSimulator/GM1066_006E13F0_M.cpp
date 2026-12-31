@@ -1,4 +1,3 @@
-//@@block 006E13F0
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,7 +6,10 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct P20 { float x, z; };
-struct S20 { V4 V4 virtual void GetPos(cS3DVector3*); };
+struct S20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3*); };
 struct N20 { N20* next; N20* prev; S20* s; };
 struct G20 { V64 V16 V16 V1 virtual void CellCenter(int, int, float*, float*); };
 extern G20* DAT_00b43cec;

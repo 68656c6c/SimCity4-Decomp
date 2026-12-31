@@ -167,4 +167,3 @@ cSC4NetworkBridgeTypeInfo_0063FCD0_0063FCD0 &cSC4NetworkBridgeTypeInfo_0063FCD0_
     return *this;
 }
 #pragma code_seg()
-// submitted: noratheexplora

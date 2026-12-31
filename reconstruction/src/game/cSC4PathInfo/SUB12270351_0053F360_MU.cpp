@@ -81,4 +81,3 @@ bool cSC4PathInfo_0053F360::GetPathIntersection(unsigned long id, const cS3DVect
 	return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

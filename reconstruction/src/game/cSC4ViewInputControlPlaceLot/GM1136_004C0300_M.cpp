@@ -1,4 +1,3 @@
-//@@block 004C0300
 struct G306Q_004C0300 { void A_007D20E0(); void B_007D1D10(); };
 struct G306P0_004C0300 { virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();
  virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();
@@ -19,8 +18,8 @@ struct G306U_004C0300 { void F_005FB2A0(); };
 G306Y_004C0300 *F602180();
 extern G306N_004C0300 *DAT_00b43ccc;
 struct G306S_004C0300 {
-    char pad_0xad0[4]; char flag; char pad_0xad5[0x17]; G306P0_004C0300 *p1c; char pad_0xad20[8]; char sub28[0x24]; G306R_004C0300 *r4c; char pad_0xad50[0x18]; G306R_004C0300 *r68;
-    char pad_0xad6c[0x40]; G306U_004C0300 u_ac; char pad_b0[0x6b]; char f118; char pad_0xad119[0x27]; int f140;
+    char unknown_0x00[4]; char flag; char unknown_0x05[0x17]; G306P0_004C0300 *p1c; char unknown_0x20[8]; char sub28[0x24]; G306R_004C0300 *r4c; char unknown_0x50[0x18]; G306R_004C0300 *r68;
+    char unknown_0x6c[0x40]; G306U_004C0300 u_ac; char pad_b0[0x6b]; char f118; char unknown_0x119[0x27]; int f140;
     void F_004C0090(); void G_005FAFD0();
     bool F();
 };

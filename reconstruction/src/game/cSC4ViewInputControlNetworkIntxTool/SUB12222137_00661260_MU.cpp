@@ -506,4 +506,3 @@ bool cSC4ViewInputControlNetworkIntxTool_00661260::OnMouseMove(int x, int y, uin
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

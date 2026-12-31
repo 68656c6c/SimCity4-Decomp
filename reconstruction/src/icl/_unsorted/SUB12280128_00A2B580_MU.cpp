@@ -20,4 +20,3 @@ unsigned char lib_A2B580_00A2B580(const ARGB *pixel)
 	return (unsigned char)Round_00A2B580(luma);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

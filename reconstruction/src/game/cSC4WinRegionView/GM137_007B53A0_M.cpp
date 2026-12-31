@@ -5,7 +5,7 @@ extern G137G_007B53A0* DAT_00b43dd0;
 struct G137R_007B53A0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); void Fn_007B5350(); };
 struct G137V_007B53A0 { void Fn_00527180(void* a, void* b); };
 struct G137W_007B53A0 {
-	char pad_0xad[0xe0];
+	char unknown_0x00[0xe0];
 	G137R_007B53A0* r0;
 	char pad_0xe4[0x10c - 0xe4];
 	G137R_007B53A0* r1;

@@ -1,4 +1,3 @@
-//@@block 006A8030
 void __cdecl Free_cf63_8030(void *);
 struct H_8030 { int c; H_8030 *parent, *left, *right; };
 struct Cmp_8030 {

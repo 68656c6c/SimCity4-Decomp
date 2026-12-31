@@ -45,7 +45,7 @@ struct cPropMapImplD5
 	virtual void p1();
 	virtual void p2();
 	virtual void p3();
-	char pad_0xad[0x14];
+	char unknown_0x04[0x14];
 };
 struct cIKeyed2D5
 {
@@ -89,7 +89,7 @@ struct cPropDescBaseD5
 	virtual void d0();
 	virtual void d1();
 	virtual void d2();
-	char pad_0xad0[4];
+	char unknown_0x04[4];
 	cRZString name;   // +8
 	uint32_t id;   // +0x1c
 };

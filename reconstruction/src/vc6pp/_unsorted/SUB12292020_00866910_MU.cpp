@@ -42,4 +42,3 @@ void __cdecl OpRamp_00866910(RampNode_00866910 *n)
     *n->step /= n->duration;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

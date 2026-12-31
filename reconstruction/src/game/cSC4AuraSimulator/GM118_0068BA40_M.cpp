@@ -1,4 +1,3 @@
-#define D4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 struct G118_O_0068BA40 {
     virtual void a0();
     virtual void AddRef();
@@ -8,7 +7,11 @@ struct G118_O_0068BA40 {
     virtual void M14(unsigned v);
     virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11();
     virtual void M30(void *o);
-    D4(a) D4(b) D4(c) D4(d) D4(e)
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
     virtual void M84(void *o);
 };
 struct G118_L_0068BA40 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
@@ -17,7 +20,7 @@ struct G118_O_0068BA40;
 struct G118_M_0068BA40 { G118_O_0068BA40 *Ctor_009134D6(); };
 void *__cdecl G118_New_009133DA(unsigned n);
 struct G118_B_0068BA40 {
-    char pad_0xad[0x34]; G118_L_0068BA40 *l; char pad_0x38[0x80-0x38]; int f80;
+    char unknown_0x00[0x34]; G118_L_0068BA40 *l; char pad_0x38[0x80-0x38]; int f80;
     void End();
 };
 #pragma code_seg(".text$0068BA40")

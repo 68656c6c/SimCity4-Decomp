@@ -1,4 +1,3 @@
-//@@block 007CAE00
 #include <list>
 #include <vector>
 struct Rect73_007CAE00 { int x1, y1, x2, y2; };
@@ -9,16 +8,16 @@ namespace _STL {
 template <> TP73_007CAE00* __copy<TP73_007CAE00*, TP73_007CAE00*, int>(TP73_007CAE00*, TP73_007CAE00*, TP73_007CAE00*, const random_access_iterator_tag &, int*);
 }
 struct R73_007CAE00 {
-    char pad_0xad0[0x65];
+    char unknown_0x00[0x65];
     bool mSaved;
-    char pad_0xad1[2];
+    char unknown_0x66[2];
     int mW;
     int mH;
     char pad_0x70[0x1d4 - 0x70];
     std::list<E73_007CAE00> mQ;
     int m1d8;
     bool mBusy;
-    char pad_0xad3[3];
+    char unknown_0x1dd[3];
     int m1e0;
     int m1e4;
     std::vector<TP73_007CAE00> mV;

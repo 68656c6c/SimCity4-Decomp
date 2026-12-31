@@ -1,4 +1,3 @@
-//@@block 004E3BD0
 struct I2_4e3bd0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual unsigned char Get(int, int); };
 struct I1_4e3bd0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual I2_4e3bd0* Sub(); };
 extern I1_4e3bd0* g_b43d70_4e3bd0;

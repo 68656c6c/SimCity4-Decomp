@@ -20,7 +20,7 @@ bool InIntSet(int key, const std::set<int> &s);   // 0x008FEE4A (defined below)
 
 struct cHTMLDocument
 {
-	char pad_0xad[0xe8];
+	char unknown_0x00[0xe8];
 	int tag;                   // +0xE8
 	bool F907CCA(int arg);     // 0x00907CCA
 	bool F907135(int arg);     // 0x00907135

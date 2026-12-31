@@ -1,4 +1,3 @@
-//@@block 00658290
 #include <list>
 struct cRZRefCount_658290 { cRZRefCount_658290(); virtual unsigned AddRef(); virtual unsigned Release(); unsigned mnRefCount; };
 struct I8_658290 { virtual bool QueryInterface(unsigned, void **) = 0; virtual unsigned AddRef() = 0; virtual unsigned Release() = 0; virtual bool A() = 0; };

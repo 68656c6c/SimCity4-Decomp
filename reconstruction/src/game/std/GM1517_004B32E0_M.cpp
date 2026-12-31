@@ -1,4 +1,3 @@
-//@@block 004B32E0
 #include <vector>
 #include <hash_map>
 struct E_32E0 { std::vector<int> v; int n; };

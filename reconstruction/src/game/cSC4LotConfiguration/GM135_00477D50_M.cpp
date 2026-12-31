@@ -10,7 +10,7 @@ struct G135I_00477D50 {
 	}
 };
 struct G135C_00477D50 {
-	char pad_0xad[0x58];
+	char unknown_0x00[0x58];
 	unsigned *base; int boff;
 	bool IsCompatibleWithWealthType(int n);
 };

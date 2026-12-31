@@ -1,9 +1,8 @@
-//@@block 007C0CB0
 struct E7_007C0CB0 *__cdecl FUN_007c0cb0_007C0CB0(struct E7_007C0CB0 *first, struct E7_007C0CB0 *middle, struct E7_007C0CB0 *last);
 int FUN_00462c10(...);
 int FUN_00462f00(...);
 struct E7_007C0CB0 *__cdecl FUN_007c0c40_007C0CB0(struct E7_007C0CB0 *, struct E7_007C0CB0 *, struct E7_007C0CB0 *);
-int FUN_0090cf63_007C0CB0(...);
+void RZSTLFree(void *block);
 
 struct E7_007C0CB0 {
     void *a; void *b; void *c;
@@ -70,7 +69,7 @@ E7_007C0CB0 *__cdecl FUN_007c0cb0_007C0CB0(E7_007C0CB0 *first, E7_007C0CB0 *midd
         ++first;
         if (tmp.a)
         {
-            FUN_0090cf63_007C0CB0(tmp.a);
+            RZSTLFree(tmp.a);
         }
     }
     return result;

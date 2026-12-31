@@ -24,4 +24,3 @@ void Terrain_744_007443C0::GetWaterDepths(const Rect_744_007443C0& r, float* out
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

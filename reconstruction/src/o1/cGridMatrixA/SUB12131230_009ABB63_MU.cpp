@@ -6,4 +6,3 @@ cGridMatrixA::cGridMatrixA() : cellCount(0), rowMin(-0x7FFFFFFF), rowMax(0x7FFFF
 {
 }
 #pragma code_seg()
-// submitted: noratheexplora

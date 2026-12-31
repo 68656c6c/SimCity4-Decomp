@@ -25,17 +25,18 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	V2
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void SetType(uint32_t type);            // +0x14
-	V4 V1
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28();
 	virtual void SetData1(uint32_t data);           // +0x2c
-	V4
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void SetData2(uint32_t data);           // +0x40
 };
 class cQueryTip_004D4D70   // TODO(layout): slot names
 {
 public:
-	V2 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cIGZWin *GetWindow();                   // +0x0c
 };
 class cISC4View3DWin_004D4D70   // TODO(layout): slot names
@@ -196,7 +197,8 @@ inline bool PickProp_004D4D70(int x, int y, cISC4PropOccupant **prop)
 class cQueryPart_004D4D70   // the object at +0x50, TODO(layout): name
 {
 public:
-	V4 V2 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void Hide();                            // +0x1c
 };
 class cSC4ViewInputControlQuery_004D4D70
@@ -206,7 +208,13 @@ public:
 	bool ShowTraffic_004D4D70();                             // 0x004CAC50
 	bool OnMouseDownL(int x, int y, uint32_t modifiers);
 
-	V16 V8 V4
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void PlayResultSound_004D4D70(bool cancelled);          // +0x70, TODO(layout): name
 	char pad_0x04[0x18];
 	cISC4View3DWin_004D4D70 *view;                           // +0x1c
@@ -288,4 +296,3 @@ bool cSC4ViewInputControlQuery_004D4D70::OnMouseDownL(int x, int y, uint32_t mod
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

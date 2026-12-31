@@ -9,7 +9,10 @@ struct cPathOwner_005527E0 { V16 V16 V16 V4 V1 virtual bool HasPath(unsigned typ
 struct cNetworkTile_005527E0 { cPathOwner_005527E0 *owner; char pad_0x4[0x54 - 4]; cNetworkTile_005527E0 *next; };   // TODO(layout): next at +0x54
 struct cNetworkManager_005527E0
 {
-	V4 V4 V4 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual cNetworkTile_005527E0 *GetTiles(int x, int z);                                          // +0x38
 	virtual cPathOwner_005527E0 **FindTile(int tile, unsigned key, int flag, unsigned type);        // +0x3c
 };
@@ -100,4 +103,3 @@ bool cPathFollower_005527E0::GetNextPath(cPathPosition_005527E0 *position, cPath
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model permuter

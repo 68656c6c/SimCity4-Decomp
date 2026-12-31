@@ -217,4 +217,3 @@ bool cSC4TutorialUIWinProc_00444160::DoWinProcMessage(cIGZWin *window, cGZWinMes
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

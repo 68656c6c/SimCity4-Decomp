@@ -31,4 +31,3 @@ void ConvertX4R4G4B4ToA8R8G8B8_008291B0(int width, int height, BlitSurface_00829
     } while (--height);
 }
 #pragma code_seg()
-// submitted: wave6-d; model claude-opus-5-5

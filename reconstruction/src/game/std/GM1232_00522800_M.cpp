@@ -1,4 +1,3 @@
-//@@block 00522800
 struct G119_T_00522800 { int a[31]; };
 inline int lg119(int n){ int k=0; for(;n!=1;n>>=1)++k; return k; }
 struct G1232Less_00522800 { G1232Less_00522800() {} };

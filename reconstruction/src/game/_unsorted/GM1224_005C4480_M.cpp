@@ -1,4 +1,3 @@
-//@@block 005C4480
 struct G234Pt_005C4480 { int x, y; G234Pt_005C4480() {} G234Pt_005C4480(int ax, int ay) : x(ax), y(ay) {} };
 struct G234O_005C4480 { virtual void vfn_0x0(); virtual void AddRef(); virtual void Release(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void Send(int a, void* b, int c, int d); };
 struct G234L_005C4480 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void Post(G234O_005C4480* o); };
@@ -14,7 +13,7 @@ G234S_005C4480* __cdecl G234_Svc_008793EC();
 extern int (__stdcall *DAT_00a80518)(void*, void*);
 extern int (__stdcall *DAT_00a8051c)(int, int);
 struct G234_005C4480 {
-	char pad_0xad0[0x24]; G234L_005C4480* f24; char pad_0xad1[0x15]; void* f40;
+	char unknown_0x00[0x24]; G234L_005C4480* f24; char unknown_0x28[0x15]; void* f40;
 	void Do(int px, int py);
 };
 #pragma code_seg(".text$005C4480")

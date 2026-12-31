@@ -2,10 +2,6 @@
 // cGZWin-derived message pre-handler (BaseDoMessage of a window class; names inferred).
 #include "gzcom.h"
 
-template <int N> struct Idx_0099A276 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_0099A276<N>) = 0; };
-template <> struct Fill<0> {};
-
 struct MsgP_0099A276 { uint32_t type, a4, a8, ac; };
 struct RefW_0099A276
 {
@@ -13,9 +9,7 @@ struct RefW_0099A276
 	RefW_0099A276(cIGZUnknown *q);   // 0x0096E773
 	~RefW_0099A276() { if (p) p->Release(); }
 };
-class cIMsgSink_0099A276 : public Fill<0xc / 4>
-{
-public:
+class cIMsgSink_0099A276 {  public:virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0;
 	virtual bool m0c(void *who, MsgP_0099A276 *m) = 0;
 	virtual bool m10(void *who, uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;
 };
@@ -69,4 +63,3 @@ bool WinM_0099A276::BaseDoMessage99A276(MsgP_0099A276 *m)
 	return DoMessage99CCF0_0099A276(m);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

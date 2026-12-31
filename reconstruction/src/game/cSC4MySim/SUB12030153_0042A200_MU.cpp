@@ -3,11 +3,14 @@
 #define D16_0042A200(n) D4_0042A200(n##a) D4_0042A200(n##b) D4_0042A200(n##c) D4_0042A200(n##d)
 typedef unsigned U;
 struct Out_0042A200 { void *vt; char *b; char *e; char *c; int z; int pad[5]; union { int val; float ff[4]; }; int pad2[2]; };
-struct Item_0042A200 { D1_0042A200(i0) D1_0042A200(i1) virtual void Release(); D4_0042A200(ia) D1_0042A200(ib) virtual void GetPos(float *);
+struct Item_0042A200 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void GetPos(float *);
   virtual void vkeepc_6_0_0042A200(); virtual void vkeepc_6_1_0042A200(); virtual void vkeepc_6_2_0042A200(); virtual void vkeepc_6_3_0042A200(); virtual void vkeepc_6_4_0042A200(); virtual void vkeepc_6_5_0042A200(); virtual void vkeepc_6_6_0042A200(); virtual void vkeepc_6_7_0042A200(); virtual void vkeepc_6_8_0042A200(); virtual void vkeepc_6_9_0042A200(); virtual void vkeepc_6_10_0042A200(); virtual void vkeepc_6_11_0042A200(); virtual void vkeepc_6_12_0042A200();       
   virtual char Test(int); };
 struct Mgr_0042A200 { D16_0042A200(a) D4_0042A200(b) D4_0042A200(c) D1_0042A200(d0) D1_0042A200(d1) D1_0042A200(d2) virtual void v27(Item_0042A200 *, Out_0042A200 *); D16_0042A200(e) D4_0042A200(f) D1_0042A200(g0) virtual void v49(void *, int); };
-struct Al_0042A200 { D1_0042A200(a0) D1_0042A200(a1) D1_0042A200(a2) virtual void *Alloc(int); virtual void Free(void *); virtual void v5(int, int, void *); };
+struct Al_0042A200 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *Alloc(int); virtual void Free(void *); virtual void v5(int, int, void *); };
 struct SP_0042A200 { Al_0042A200 *p; void Rel(); };
 struct Cn_0042A200 { char pad[0x18]; float x; float pad2; float z; };
 struct LN_0042A200 { LN_0042A200 *next; LN_0042A200 *prev; Item_0042A200 *it; };
@@ -16,8 +19,8 @@ extern Al_0042A200 *g_alloc_0042A200;
 extern Mgr_0042A200 *g_mgr_0042A200;
 extern unsigned g_b20e04_0042A200;
 extern "C" void *__stdcall F8793ec_0042A200();
-extern "C" void *__cdecl F90cf54_0042A200(unsigned);
-extern "C" void __cdecl F90cf63_0042A200(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 #include <math.h>
 struct Z_42A200_0042A200 { unsigned *F(unsigned *res, int arg); };
 #pragma code_seg(".text$0042A200")
@@ -62,7 +65,7 @@ unsigned *Z_42A200_0042A200::F(unsigned *res, int arg)
                 o.b = 0;
                 o.e = 0;
                 o.c = 0;
-                char *p = (char *)F90cf54_0042A200(8);
+                char *p = (char *)RZSTLAlloc(8);
                 o.b = p;
                 o.e = p;
                 o.c = p + 8;
@@ -78,7 +81,7 @@ unsigned *Z_42A200_0042A200::F(unsigned *res, int arg)
                 o.vt = (void *)0xa80810;
                 if (o.b)
                 {
-                    F90cf63_0042A200(o.b);
+                    RZSTLFree(o.b);
                 }
             }
         }
@@ -104,4 +107,3 @@ unsigned *Z_42A200_0042A200::F(unsigned *res, int arg)
     return res;
 }
 #pragma code_seg()
-// submitted: wave13-b; model claude-opus-5-5

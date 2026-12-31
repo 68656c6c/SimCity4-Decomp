@@ -21,4 +21,3 @@ int lib_A262B0(char *p, int set, int x)
 	return n;
 }
 #pragma code_seg()
-// submitted: m3-a; model opus

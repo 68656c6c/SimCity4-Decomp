@@ -1,5 +1,4 @@
 #include "cRZTimer.h"
-//@@block 00797290
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,17 +6,24 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 extern char DAT_00a80810[];
-void FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 struct RZ { void* vt; char* b; char* e; char* c; int x;
   RZ* FUN_00408480(const char*);
-  __forceinline ~RZ() { vt = DAT_00a80810; if (b) FUN_0090cf63(b); } };
+  __forceinline ~RZ() { vt = DAT_00a80810; if (b) RZSTLFree(b); } };
 struct Win { V16 V16 V4 V4 V4 virtual int f_b0(RZ*, RZ*, int, int, int); };
 struct X { V64 V4 virtual void f110(int, int); V4 V1 virtual void f128(RZ*); };
-struct Svc { V1 V1 V1 virtual X* get(); };
+struct Svc { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual X* get(); };
 struct Outl { V64 V4 virtual void f110(int, int); void FUN_00794260(int, int); };
-struct Tick { V4 V4 V4 virtual void f30(int); };
+struct Tick {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void f30(int); };
 struct P { Tick* p; void FUN_005f8f20(); };
-struct Com { V4 V1 virtual void get(unsigned, unsigned, P*); };
+struct Com {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void get(unsigned, unsigned, P*); };
 Com* FUN_008793ec();
 struct Rec {
   void* vt; Win* m_4; char pad_u1[0xd0]; Outl* m_d8; char pad_u2[0x4c]; Svc* m_128; char pad_u3[4]; Svc* m_130;

@@ -40,4 +40,3 @@ tDealIterator_006CF660 FindDeal_006CF660(tDealIterator_006CF660 first, tDealIter
 	return first;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

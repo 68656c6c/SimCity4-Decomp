@@ -1,4 +1,3 @@
-//@@block 005EC430
 typedef unsigned int uint;
 #pragma code_seg(".text$005EC430")
 void FUN_005ec430_005EC430(short *base, int a, int b)

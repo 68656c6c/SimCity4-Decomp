@@ -28,11 +28,6 @@ long CurrentTime()
 	return time(0);
 }
 
-struct sCharSum
-{
-	int operator()(const cRZString &s) const;   // 0x008FE87E
-};
-
 #pragma code_seg(".text$008FE5B5")
 bool IsAlphaChar(char c)
 {
@@ -123,6 +118,3 @@ typedef std::hash_map<cRZString, cRZString, sCharSum_008FE87E> StringMap_008FE87
 template <int N> struct cUse_008FE87E { void Run(StringMap_008FE87E *map, const StringMap_008FE87E::value_type &v) { map->insert(v); } };
 template struct cUse_008FE87E<0>;
 // @place 008FF066 ?resize@?$hashtable@U?$pair@$$CBVcRZString@@V1@@_STL@@VcRZString@@UsCharSum_008FE87E@@U?$_Select1st@U?$pair@$$CBVcRZString@@V1@@_STL@@@2@U?$equal_to@VcRZString@@@2@V?$allocator@U?$pair@$$CBVcRZString@@V1@@_STL@@@2@@_STL@@QAEXI@Z
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/cHTMLDocument/HtmlMisc.cpp
-// merge-vas: 008FF066

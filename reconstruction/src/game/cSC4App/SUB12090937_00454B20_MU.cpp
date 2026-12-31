@@ -20,7 +20,7 @@ struct G129_R_00454B20_00454B20 {
 };
 extern G129_R_00454B20_00454B20* DAT_00b43ca8_00454B20;
 struct G129_C_00454B20_00454B20 {
-    char pad_0xad[0x654];
+    char unknown_0x00[0x654];
     G129_X_00454B20_00454B20* seg;
     void F(int a1);
 };
@@ -44,4 +44,3 @@ void G129_C_00454B20_00454B20::F(int a1)
     x->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

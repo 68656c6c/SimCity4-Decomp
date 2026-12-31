@@ -1,4 +1,3 @@
-//@@block 00753210
 #include "cS3DVector2.h"
 
 static float DAT_00b0d72c = 0.0625f; extern float DAT_00a84d2c, DAT_00ab4370, DAT_00ab4324_00753210;
@@ -19,7 +18,7 @@ __forceinline int RB_00753210(float f) {
     if (f == (float)(r - 1)) r = r - 1;
     return r;
 }
-struct Arg1 { char pad_0xad[0x24]; char* cam; };
+struct Arg1 { char unknown_0x00[0x24]; char* cam; };
 struct S8 {
     char pad_u1[0xbc]; int lo; unsigned hi; int hm; char pad_0xc8[0xe0 - 0xc8]; unsigned mn; int mx;
     void F(Arg1* a);
@@ -114,6 +113,3 @@ void S8::F(Arg1* a)
             DAT_00b4c6c4_00753210[j] = DAT_00b4c6c4_00753210[i];
     }
 }
-// submitted: wave11-a; model claude-opus-5-5
-// improves: 00753210
-// submitted: ploppable-llama; model claude-opus-5-5

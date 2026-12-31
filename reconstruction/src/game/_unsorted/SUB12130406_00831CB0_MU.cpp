@@ -48,4 +48,3 @@ extern "C" void __cdecl FUN_00831CB0_00831CB0(unsigned *r, int n, cGZBufferSurfa
     SC4_EMMS();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

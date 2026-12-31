@@ -1,4 +1,3 @@
-//@@block 00735480
 struct P { virtual int d0_00735480(); virtual int d1_00735480(); virtual int d2_00735480(); virtual int d3_00735480(); virtual int d4_00735480(); virtual int d5_00735480(); virtual int d6_00735480(); virtual int d7_00735480(); virtual int d8_00735480(); virtual int d9_00735480(); virtual int d10_00735480();  virtual int s11(); };
 struct T { int a, c, b; };
 struct O {

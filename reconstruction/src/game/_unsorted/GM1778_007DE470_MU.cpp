@@ -1,4 +1,3 @@
-//@@block 007DE470
 #include <string>
 #include <vector>
 #include <algorithm>

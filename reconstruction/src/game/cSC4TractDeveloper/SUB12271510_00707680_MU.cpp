@@ -59,4 +59,3 @@ cCandidateLot_00707680::cCandidateLot_00707680()
 	field_0x94.resize(4);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

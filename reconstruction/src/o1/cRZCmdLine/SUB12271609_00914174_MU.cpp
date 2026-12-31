@@ -41,4 +41,3 @@ void cRZCmdLine::ConvertStringArrayToString(const std::vector<cRZString> &array,
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

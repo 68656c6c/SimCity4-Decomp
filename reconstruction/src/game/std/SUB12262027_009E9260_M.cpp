@@ -25,4 +25,3 @@ bool FileState::Attach(int descriptor, int requestedMode)
     disk = IsDiskFile(native);
     return true;
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

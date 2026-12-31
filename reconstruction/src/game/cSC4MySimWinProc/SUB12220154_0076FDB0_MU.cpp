@@ -252,4 +252,3 @@ void cSC4MySimWinProc_0076FDB0::DisplayVehicleIcons(cIGZWin *window)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,5 +1,4 @@
-//@@block 00737E50
-struct G163_G_00737E50 { char pad_0xad[0x2c]; int link; };
+struct G163_G_00737E50 { char unknown_0x00[0x2c]; int link; };
 struct G163_K_00737E50 { int u; int ids[8]; };
 struct G163_E_00737E50 { int a; unsigned flags; char pad_0x8[0xb4 - 8]; };
 struct G163_S_00737E50 {

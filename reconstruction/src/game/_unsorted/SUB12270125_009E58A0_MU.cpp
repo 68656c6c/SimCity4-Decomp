@@ -58,4 +58,3 @@ OStreambufIter_009E58A0 __cdecl PutFloat_009E58A0(OStreambufIter_009E58A0 out, I
 	return PutFloatDigits_009E58A0(buf, last, out, str, fill, point, np->thousands_sep(), str.grouping);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

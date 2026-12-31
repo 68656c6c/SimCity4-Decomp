@@ -22,4 +22,3 @@ void gimex_A09960_00A09960(unsigned char *row, int n, int bpp)
 	}
 }
 #pragma code_seg()
-// submitted: n1-a; model opus

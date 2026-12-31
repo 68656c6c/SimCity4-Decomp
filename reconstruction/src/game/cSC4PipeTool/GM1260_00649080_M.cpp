@@ -1,4 +1,3 @@
-//@@block 00649080
 struct W361 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void *Alloc(int n); };
 struct Sa361 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual int Create(unsigned clsid, unsigned iid, void *out); };
 struct Hold361 { W361 *p; void F00411870(); };

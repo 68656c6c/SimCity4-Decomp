@@ -1,4 +1,4 @@
-struct G187Grid_007017A0 { char pad_0xad[0x68]; unsigned char* base; char pad_0xad2[8]; int stride; };
+struct G187Grid_007017A0 { char unknown_0x00[0x68]; unsigned char* base; char unknown_0x6c[8]; int stride; };
 struct G187Mask_007017A0 { G187Grid_007017A0* g; unsigned char m; };
 #pragma code_seg(".text$007017A0")
 void G187Or_007017A0(int x, int y, int unused, G187Mask_007017A0* mk)

@@ -98,4 +98,3 @@ void cSC4Helicopter_00535560::SetOrientation(const cS3DVector3_00535560 &newDire
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

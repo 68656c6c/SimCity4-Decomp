@@ -35,4 +35,3 @@ bool __stdcall G200_00489AA0_00489AA0::Has(G200C_00489AA0_00489AA0 *cfg, unsigne
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

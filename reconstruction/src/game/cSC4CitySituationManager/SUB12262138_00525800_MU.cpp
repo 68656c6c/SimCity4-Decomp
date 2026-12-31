@@ -1,4 +1,3 @@
-//@@block 00525800
 // cSC4CitySituationManager_00525800::InitScriptRefs: looks up the script functions of the city situations in the table of
 // `scriptObject`, or releases them when there is no script object.
 #include "cRZAutoRefCount.h"
@@ -33,7 +32,14 @@ public:
 class cIScriptObject_00525800
 {
 public:
-	V16 V4 V4 V4 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74();
 	virtual int GetReference();                // +0x78
 };
 bool GetGlobal_00525800(cISC4Lua_00525800 *lua, const char *name);                      // 0x005FB6F0
@@ -116,4 +122,3 @@ void cSC4CitySituationManager_00525800::InitScriptRefs(cIScriptObject_00525800 *
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -144,4 +144,3 @@ int TGA_packline_A08C50_00A08C50(const unsigned char *src, unsigned char *line, 
 	return dst - line;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

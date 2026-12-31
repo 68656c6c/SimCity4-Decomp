@@ -68,4 +68,3 @@ bool cClassA2FFB5D3_0090B49C::ExpandPal16(const GImage_0090B49C *image, const un
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

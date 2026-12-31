@@ -69,5 +69,3 @@ bool cGZDrawContextRenderToSimGL_00992F80::HWSetImage(cIGZBuffer *buffer)
 	return false;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

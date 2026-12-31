@@ -1,13 +1,15 @@
-//@@block 004852A0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-extern void FUN_0090cf63_004852A0(void *p);
-struct cRZString { int vt; char *p; int a, b, c; cRZString(const char *s); __forceinline ~cRZString() { vt = 0xa80810; if (p) FUN_0090cf63_004852A0(p); } };
-struct cLotCfgMgr_004852A0 { V4 V1 virtual void Save(void *key); };
+void RZSTLFree(void *block);
+struct cRZString { int vt; char *p; int a, b, c; cRZString(const char *s); __forceinline ~cRZString() { vt = 0xa80810; if (p) RZSTLFree(p); } };
+struct cLotCfgMgr_004852A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Save(void *key); };
 struct cISC4App_004852A0 { V16 V16 V4 V1 virtual cLotCfgMgr_004852A0 *GetCity(); };
 extern cISC4App_004852A0 *DAT_00b43cec_004852A0;
 extern int DAT_00b43d18_004852A0;
@@ -55,5 +57,3 @@ bool cSC4WinLotConfigurationEditor_004852A0::Save(bool showOk, bool showErr)
     return ok;
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

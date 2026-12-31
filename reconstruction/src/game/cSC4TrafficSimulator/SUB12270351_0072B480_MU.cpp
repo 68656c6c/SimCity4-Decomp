@@ -1,4 +1,3 @@
-//@@block 0072B480
 #include <vector>
 #include "cISC4City.h"
 
@@ -192,4 +191,3 @@ int cSC4ZoneDeveloper_0072B480::CheckPlacement(sCellRect_0072B480 lotCells, int 
 	return 8;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

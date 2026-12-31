@@ -10,35 +10,9 @@
 #include "cIGZCOM.h"
 #include "cIGZSystemService.h"
 #include "cRZSystemService.h"
+#include "cGZApp.h"
 
 class cIGZFramework;
-
-class cGZApp : public cRZSystemService, public cIGZApp
-{
-public:
-	cGZApp(const char *moduleName);
-	virtual ~cGZApp();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual cIGZSystemService *AsIGZSystemService();
-	virtual bool AddApplicationService(cIGZSystemService *service);
-	virtual const char *ModuleName();
-	virtual bool PreFrameWorkInit();
-	virtual bool PostFrameWorkInit();
-	virtual bool GZRun();
-	virtual bool PreFrameWorkShutdown();
-	virtual cIGZFrameWork *FrameWork();
-	virtual void AddDynamicLibrariesHere();
-	virtual void AddCOMDirectorsHere();
-	virtual void AddApplicationServicesHere();
-	virtual bool LoadRegistry();
-
-protected:
-	cRZString moduleName;   // +0x20
-};
 
 // layout: cIGZCOM +0x00, cRZSystemService +0x04
 class cGZCOM : public cIGZCOM, public cRZSystemService

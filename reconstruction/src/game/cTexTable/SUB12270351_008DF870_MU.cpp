@@ -84,4 +84,3 @@ bool cTexTable_008DF870::SubUpload(u32_008DF870 tex, i32_008DF870 level, i32_008
 	return Upload_008DF870(tex, level, x, y, w, h, fmt, flag, data, pitch);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

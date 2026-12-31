@@ -3,7 +3,7 @@ struct G113E_004E14B0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual 
 struct G113F_004E14B0 { float Set(float f); };
 void __cdecl G113G_004E14B0(int v);
 extern const float DAT_00a931c0;
-struct G113S_004E14B0 { char pad_0xad[0x110]; float f110; char pad_0x114[0x11c-0x114]; G113F_004E14B0 f11c; char pad_0x11d[0x13c-0x11d]; float f13c; float f140;
+struct G113S_004E14B0 { char unknown_0x00[0x110]; float f110; char pad_0x114[0x11c-0x114]; G113F_004E14B0 f11c; char pad_0x11d[0x13c-0x11d]; float f13c; float f140;
   bool DoEvent(G113E_004E14B0 *e); };
 #pragma code_seg(".text$004E14B0")
 bool G113S_004E14B0::DoEvent(G113E_004E14B0 *e)

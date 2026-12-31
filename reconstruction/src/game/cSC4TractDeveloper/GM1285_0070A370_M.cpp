@@ -1,11 +1,10 @@
-//@@block 0070A370
 #include <list>
 #include <vector>
 struct T34_70A370 { int x[13]; };
 struct S_70A370 {
     virtual void v0();
     int f4;
-    char pad_0xad8[0x28];
+    char unknown_0x08[0x28];
     std::list<T34_70A370> l;
     std::vector<int> v;
     S_70A370() : f4(0) {}

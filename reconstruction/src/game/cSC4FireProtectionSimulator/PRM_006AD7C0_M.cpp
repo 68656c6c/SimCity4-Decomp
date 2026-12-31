@@ -1,16 +1,19 @@
-//@@block 006AD7C0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Unk { virtual char QI(unsigned, void *); virtual int AddRef(); virtual int Release(); };
-struct Occ : Unk { V1 V1 V1 virtual void *Props(); V1 virtual void GetPos(float *p); };
+struct Occ : Unk { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void *Props(); virtual void vfn_0x1c(); virtual void GetPos(float *p); };
 struct Eff { float x, z; float m8; unsigned m0c, m10, m14; };
 bool FUN_005fd450(void *p, unsigned id, unsigned *out);
 bool FUN_005fd4f0(void *p, unsigned id, float *out);
-struct O74 { V4 V4 V1 V1 virtual float *Get(); };
+struct O74 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual float *Get(); };
 struct Curve { float Out(float x); };
-struct Prim { V4 V4 V1 V1 virtual float *Effect(float *tmp, Occ *o); };
+struct Prim {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual float *Effect(float *tmp, Occ *o); };
 struct FPS { char pad_u1[0x74]; O74 *m74; char pad_0x78[0xcc - 0x78]; Curve curve; bool ProtectionGetStationEffect(Occ *o, Eff *e); void Adjust(Eff *e, float v); };
 #pragma code_seg(".text$006AD7C0")
 bool FPS::ProtectionGetStationEffect(Occ *o, Eff *e)

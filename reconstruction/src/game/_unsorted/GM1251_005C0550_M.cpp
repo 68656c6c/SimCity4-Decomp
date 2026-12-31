@@ -1,10 +1,9 @@
-//@@block 005C0550
 extern char PTR_FUN_00aa1170, PTR_FUN_00aa1148;
-void __cdecl FUN_0090cf63(void *p);
+void RZSTLFree(void *block);
 struct R_005C0550 { virtual void d0(); virtual void d1(); virtual void Release(); };
 struct L_005C0550 { int a, b, c; ~L_005C0550(); };
 struct AR_005C0550 { R_005C0550 *p; ~AR_005C0550() { if (p) p->Release(); } };
-struct V_005C0550 { void *b, *e, *c; ~V_005C0550() { if (b) FUN_0090cf63(b); } };
+struct V_005C0550 { void *b, *e, *c; ~V_005C0550() { if (b) RZSTLFree(b); } };
 struct I0_005C0550 { virtual void q0(); };
 struct I4_005C0550 { virtual void q4(); };
 struct C_005C0550 : I0_005C0550, I4_005C0550 {

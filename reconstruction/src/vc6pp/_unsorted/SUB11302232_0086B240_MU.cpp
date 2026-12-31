@@ -20,4 +20,3 @@ int CopyHandleData_0086B240(void *dst, int idx)
     return rc;
 }
 #pragma code_seg()
-// submitted: wave6-d; model claude-opus-5-5

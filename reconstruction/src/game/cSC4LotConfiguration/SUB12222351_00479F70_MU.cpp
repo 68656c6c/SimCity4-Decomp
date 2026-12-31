@@ -1,4 +1,3 @@
-//@@block 00479F70
 // codegen-only: the original stores one vtable pointer in the message string (see gzcom.h). With this
 // macro alone, or with novtable on cIGZString alone, there is a second store before it (both tested).
 #define GZ_UNKNOWN_NOVTABLE
@@ -239,4 +238,3 @@ bool cSC4LotConfiguration_00479F70::Load(const cGZPersistResourceKey &key, bool 
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

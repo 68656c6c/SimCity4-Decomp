@@ -1,4 +1,3 @@
-//@@block 0054E690
 struct G311R;
 struct G311R {
     virtual void v0();

@@ -85,10 +85,10 @@ struct G192Sb_0064A560 {
 struct G192E_0064A560 { virtual void v0(); virtual void v1(); virtual void Rel(); G192R_0064A560 sub; };
 struct G192N_0064A560 { G192N_0064A560 *next, *prev; G192E_0064A560 *e; };
 struct G192L_0064A560 { G192R_0064A560 *ref; G192N_0064A560 *head; char b8, b9; };
-void __cdecl G192Fr_0090CF63(void *p);
+void RZSTLFree(void *block);
 extern G192G_0064A560 *DAT_00b43cec;
 struct G192T_0064A560 {
-  char pad_0xad0[8]; G192Sb_0064A560 sub;
+  char unknown_0x00[8]; G192Sb_0064A560 sub;
   char pad_0xc[0xd0-0xc]; char fd0;
   void Remove(G192L_0064A560 *l, bool f);
 };
@@ -108,7 +108,7 @@ void G192T_0064A560::Remove(G192L_0064A560 *l, bool f)
   while (p != l->head) {
     G192N_0064A560 *t = p;
     p = p->next;
-    G192Fr_0090CF63(t);
+    RZSTLFree(t);
   }
   l->head->next = l->head;
   l->head->prev = l->head;

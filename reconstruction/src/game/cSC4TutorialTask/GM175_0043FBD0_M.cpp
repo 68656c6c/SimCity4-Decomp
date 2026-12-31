@@ -2,7 +2,7 @@ struct G175_W_0043FBD0 { virtual void d0(); virtual void d1(); virtual void d2()
 struct G175_X_0043FBD0 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void S10(int); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void vfn_0x2c(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void vfn_0x3c(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void S58(int,int); };
 struct G175_Y_0043FBD0 { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual int S14(); };
 struct G175_T_0043FBD0 {
-	char pad_0xad[0x80]; char flag; char pad_0xad2[3]; G175_W_0043FBD0 *w;
+	char unknown_0x00[0x80]; char flag; char unknown_0x81[3]; G175_W_0043FBD0 *w;
 	bool F(G175_Y_0043FBD0 *a, G175_X_0043FBD0 *b);
 };
 #pragma code_seg(".text$0043FBD0")

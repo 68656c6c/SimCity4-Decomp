@@ -1,4 +1,3 @@
-//@@block 007359F0
 extern float DAT_00b4b3c8_007359F0;
 struct B1_Qi_007359F0 { int a, b, c, d; };
 struct B1_Q_007359F0 : B1_Qi_007359F0 {

@@ -1,4 +1,3 @@
-//@@block 005C1F20
 extern char PTR_00aa1344_1257;
 struct S1257_005C1F20 {
     void *vt; int a; int b; bool c;

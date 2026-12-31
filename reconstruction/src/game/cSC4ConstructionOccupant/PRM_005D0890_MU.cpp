@@ -1,22 +1,24 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_005D0890 { T v; W_prmw_005D0890() {} W_prmw_005D0890(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005D0890 &operator=(T x) { v = x; return *this; } };
-// ---- end generated types ----
-//@@block 005D0890
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V1 V1 V1 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Clock_005D0890 { V4 V4 virtual int Now(); };
+struct Clock_005D0890 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual int Now(); };
 extern "C" Clock_005D0890 *DAT_00b43d5c_005D0890;
 extern "C" float DAT_00b0a7c8_005D0890;
 extern "C" float DAT_00b0a7d8_005D0890;
 extern "C" float DAT_00b0a7dc_005D0890;
 extern "C" float DAT_00b22f94_005D0890;
-struct TimerB_005D0890 { V1 V1 V1 virtual void Start(); V1 virtual char IsRunning(); };
+struct TimerB_005D0890 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Start(); virtual void vfn_0x10(); virtual char IsRunning(); };
 struct BldInfo_005D0890 { char pad_u1[0xa]; unsigned char stages; };
-struct Bld_005D0890 { V1 virtual void AddRef(); virtual void Release(); V4 V4 virtual BldInfo_005D0890 *Info(); };
+struct Bld_005D0890 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual BldInfo_005D0890 *Info(); };
 struct Lot_005D0890 { V1 virtual void AddRef(); virtual void Release(); V16 V16 V4 V4 V4 V1 V1 V1 virtual Bld_005D0890 *Building(); };
 struct Rect6_005D0890 { int a, b, c, d, e, f; };
 struct Cell24_005D0890 { char pad_u2[0x18]; };
@@ -70,14 +72,12 @@ void ConstructionOccupant_005D0890::SetLot(Lot_005D0890 *l)
     if (t)
     {
         bld = 0;
-        Bld_005D0890 * c_123 = t;
-        c_123->Release();
+        t->Release();
     }
     if (lot)
     {
         Bld_005D0890 *nb = lot->Building();
-        Bld_005D0890 * c_140 = nb;
-        if (!c_140)
+        if (!nb)
         {
             Lot_005D0890 *q = lot;
             if (q)
@@ -110,8 +110,7 @@ void ConstructionOccupant_005D0890::SetLot(Lot_005D0890 *l)
         r.d = rect.d;
         r.e = rect.e;
         r.f = rect.f;
-        Rect6_005D0890 * a_89 = &r;
-        FUN_005cfa60_005D0890(cells, a_89);
+        FUN_005cfa60_005D0890(cells, &r);
         FUN_005cfc40_005D0890(&r);
         FUN_005cbc10_005D0890();
         FUN_005cec20_005D0890();
@@ -149,12 +148,8 @@ void ConstructionOccupant_005D0890::SetLot(Lot_005D0890 *l)
         m170 = 0;
         s16c = (unsigned)rem / (unsigned)len;
         m14c = startT + s0;
-        {
-            const float * a_16 = &DAT_00b22f94_005D0890;
-            FUN_005ca8d0_005D0890(a_16);
-        }
-        float a_2 = (float)(baseH + 0.001);
-        FUN_005cc020_005D0890(a_2);
+        FUN_005ca8d0_005D0890(&DAT_00b22f94_005D0890);
+        FUN_005cc020_005D0890((float)(baseH + 0.001));
         if (hasCrane)
         {
             float y = m178;
@@ -163,8 +158,7 @@ void ConstructionOccupant_005D0890::SetLot(Lot_005D0890 *l)
             m184 = 1;
             m188 = 0;
             m174 = 2;
-            int a_104 = *(int *)&y;
-            FUN_005cbe10_005D0890(a_104);
+            FUN_005cbe10_005D0890(*(int *)&y);
         }
         FUN_005cbd20_005D0890(0x49e7b1e2, 1);
         FUN_005cbd20_005D0890(0xc9e7b1e8, 1);

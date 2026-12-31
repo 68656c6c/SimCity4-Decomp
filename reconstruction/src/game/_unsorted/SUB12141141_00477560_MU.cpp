@@ -1,13 +1,13 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct IStream_00477560 {
-    V4 V1 virtual bool ReadUint8(unsigned char&);
-    V1 virtual bool ReadUint16(unsigned short&);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool ReadUint8(unsigned char&);
+    virtual void vfn_0x18(); virtual bool ReadUint16(unsigned short&);
     virtual bool ReadInt32(int&);
     virtual bool ReadUint32(unsigned&);
-    V4 V4 virtual bool GetError();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual bool GetError();
 };
 struct Str_00477560 { int d[4]; };
 void FUN_005da550_00477560(IStream_00477560*, Str_00477560*);
@@ -40,4 +40,3 @@ bool C477_00477560::Read(IStream_00477560* s)
     return ok && !s->GetError();
 }
 #pragma code_seg()
-// submitted: noratheexplora

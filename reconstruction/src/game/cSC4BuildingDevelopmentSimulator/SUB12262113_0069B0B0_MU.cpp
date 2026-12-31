@@ -220,6 +220,3 @@ void cSC4BuildingDevelopmentSimulator_0069B0B0::Develop()
 	}
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora; model Claude Opus 5.6

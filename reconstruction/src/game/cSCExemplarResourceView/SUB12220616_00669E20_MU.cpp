@@ -103,4 +103,3 @@ bool cPropertyListView_00669E20::Init()
 	return FinishInit_00669E20();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

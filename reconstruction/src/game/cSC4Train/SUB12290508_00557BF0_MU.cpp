@@ -267,4 +267,3 @@ bool cSC4Train_00557BF0::DoAnimationTick(int tick, float elapsed)
 	return result;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

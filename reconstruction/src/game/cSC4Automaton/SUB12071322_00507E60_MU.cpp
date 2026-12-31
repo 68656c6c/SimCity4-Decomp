@@ -24,7 +24,7 @@ extern Mgr7E_00507E60* g_mgr7E_00507E60;   // 0xB43DD0
 struct Obj7E_00507E60 {
     virtual void o0_00507E60();
     Sub7E_00507E60 sub;
-    char pad_0xad8[0x2b];
+    char unknown_0x08[0x2b];
     unsigned char flags;
     char pad_0x34[0x110 - 0x34];
     std::vector<Elem7E_00507E60*> elems;
@@ -68,4 +68,3 @@ bool Obj7E_00507E60::SetShown(unsigned char show)
     return rv;
 }
 #pragma code_seg()
-// submitted: m3-a; model claude-opus-5-5

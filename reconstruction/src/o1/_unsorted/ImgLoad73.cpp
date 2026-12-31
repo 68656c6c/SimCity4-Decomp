@@ -23,7 +23,7 @@ struct tIf18
 
 struct tConv2     // 0x20 bytes (vtables 0x00AD94A8 / 0x00AD9484)
 {
-	char pad_0xad[0x18];
+	char unknown_0x00[0x18];
 	tIf18 i18;
 	tConv2();                  // 0x0097D636
 	void Init();               // 0x009753B7
@@ -34,7 +34,7 @@ struct tMemFile;     // the BMP resource holder, see f73_bmp.cpp (0x6C bytes: ct
 
 struct tBmpRes
 {
-	char pad_0xad[0x4C];
+	char unknown_0x00[0x4C];
 	tBmpRes();                                      // 0x0097CCFF
 	bool LoadRes(void *module, uint16_t id);        // 0x0097CD7C
 	~tBmpRes();                                     // 0x0097CD49
@@ -73,7 +73,7 @@ struct tLoader
 	virtual uint32_t v10();
 	virtual uint32_t v11();
 	virtual uint32_t SizeHint();      // +0x30
-	char pad_0xad[0xC];
+	char unknown_0x04[0xC];
 	uint32_t flags4;
 	bool LoadFileA(uint32_t path, void **out, uint32_t c, uint32_t flags, uint32_t e);
 	bool SaveFile(uint32_t path, void *src);

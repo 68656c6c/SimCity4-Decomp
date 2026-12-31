@@ -1,4 +1,3 @@
-//@@block 0047D940
 struct G180_Nd_0047D940
 {
 	int color;
@@ -9,7 +8,7 @@ struct G180_Nd_0047D940
 };
 struct G180_O_0047D940
 {
-	char pad_0xad[0x140];
+	char unknown_0x00[0x140];
 	G180_Nd_0047D940 *head;
 	void *sel;
 	bool F();
@@ -24,8 +23,7 @@ bool G180_O_0047D940::F()
         int key = G180_Key_0047D940();
         G180_Nd_0047D940 *h = head;
         G180_Nd_0047D940 *n = h->left;
-        G180_Nd_0047D940 * c_93 = h;
-        while (n != c_93)
+        while (n != h)
         {
             if (*(int *)(n->val + 0x164) == key)
             {

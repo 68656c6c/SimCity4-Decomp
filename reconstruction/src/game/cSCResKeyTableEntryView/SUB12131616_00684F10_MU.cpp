@@ -1,12 +1,10 @@
-//@@block 00684F10
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
-void __cdecl FUN_0090cf63_00684F10(void *);
+void RZSTLFree(void *block);
 
 struct RangeV_00684F10 {
     char *a, *b, *c;
@@ -20,7 +18,7 @@ struct Str_00684F10 {
     Str_00684F10 *Ctor_00408480(const char *s);
     __forceinline void Dtor() {
         vt = (void *)0xa80810;
-        if (v.a) FUN_0090cf63_00684F10(v.a);
+        if (v.a) RZSTLFree(v.a);
     }  };
 
 struct Win {
@@ -71,26 +69,28 @@ struct Wcm_00684F10 {
 Wcm_00684F10 *__stdcall FUN_00913c72_00684F10();
 
 struct Gz_00684F10 {
-    V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
     virtual char S3(unsigned a, unsigned b, Win **out); // 3
 };
 Gz_00684F10 *__cdecl FUN_0090ddf1_00684F10();
 
 struct CbList_00684F10 {
-    V4 V4 V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void S12(void *fn, void *cb);       // 12
 };
 
 struct Cb625_00684F10 { void *owner; Win *list; int e; int _pad_prm[2]; };
 
 struct View625_00684F10 : Win {
-    char pad_0xad4[0xd4];
+    char unknown_0x04[0xd4];
     int colorD8;
-    char pad_0xaddc[0x10];
+    char unknown_0xdc[0x10];
     int fieldEC;
-    char pad_0xadf0[0xc];
+    char unknown_0xf0[0xc];
     CbList_00684F10 *listFC;
-    char pad_0xad100[0x14];
+    char unknown_0x100[0x14];
     char b114;
     char b115;
 
@@ -238,4 +238,3 @@ char View625_00684F10::Init_00684F10()
     return r;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

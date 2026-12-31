@@ -1,12 +1,11 @@
-//@@block 00693E80
-void *__cdecl FUN_0090cf54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct G363E1 { int a[10]; void Ctor_00692e20(const G363E1 *s); };
 struct G363E2 { int a[6]; void Ctor_00691450(const G363E2 *s); };
-struct G363Nd { char pad_0xad[0x10]; unsigned key; char body[60]; };
+struct G363Nd { char unknown_0x00[0x10]; unsigned key; char body[60]; };
 #pragma code_seg(".text$00693E80")
 G363Nd *__stdcall FUN_00693E80(unsigned *p)
 {
-	G363Nd *n = (G363Nd *)FUN_0090cf54(80);
+	G363Nd *n = (G363Nd *)RZSTLAlloc(80);
 	unsigned *d = &n->key;
 	if (d) {
 		*d = *p;

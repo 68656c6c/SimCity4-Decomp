@@ -131,6 +131,3 @@ bool FUN_004cb140(cIGZWin *window, unsigned int id, bool update, int x, int z, i
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4ViewInputControlQuery/GM408_004C4100_M.cpp
-// merge-vas: 004CB140

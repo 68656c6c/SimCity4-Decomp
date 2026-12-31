@@ -43,4 +43,3 @@ void ParseRule_0063F7A0(const cRZString *key, const cRZString *value, tRuleMap_0
 	} while (more);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

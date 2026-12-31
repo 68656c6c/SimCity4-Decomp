@@ -10,7 +10,7 @@ extern P181_006F56F0_C_006F56F0* DAT_00b43cec;
 struct G181_006F56F0 {
   virtual void v0();
   P181_006F56F0_B_006F56F0 b4;
-  char pad_0xad[0x54];
+  char unknown_0x08[0x54];
   P181_006F56F0_RO_006F56F0* f5c;
   P181_006F56F0_RO_006F56F0* f60;
   P181_006F56F0_RO_006F56F0* f64;

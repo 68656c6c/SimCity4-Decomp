@@ -31,4 +31,3 @@ int lib_A29080(char *p, int fmt, int w, int h, int bpp)
 	return ok;
 }
 #pragma code_seg()
-// submitted: m3-a; model opus

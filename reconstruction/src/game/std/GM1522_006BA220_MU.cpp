@@ -1,4 +1,3 @@
-//@@block 006BA220
 struct P82_6BA220_006BA220 { int a, b; };
 struct G82E_006BA220_006BA220 { virtual void v0_006BA220(); P82_6BA220_006BA220 p; char c, d; int e, f, g, h; };
 #pragma code_seg(".text$006BA220")

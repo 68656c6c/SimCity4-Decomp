@@ -85,4 +85,3 @@ int __cdecl SNDAEMSI_addmodulebank(ModuleBank_00867800 *source, const char *name
     return slot;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

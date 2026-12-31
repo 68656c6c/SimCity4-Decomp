@@ -188,4 +188,3 @@ void cSC4TrafficSimulator_0070F0A0::AddFinishedTrips(cTripSource_0070F0A0 *sourc
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

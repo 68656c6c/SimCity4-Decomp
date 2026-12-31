@@ -50,7 +50,3 @@ bool cGZWinTextEdit::Init()
 }
 
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5
-// improves: 009BFB9C
-// cleaner: volatile and generator scaffolding replaced by plain C++ with real types
-// submitted: ploppable-llama; model claude-opus-5-5

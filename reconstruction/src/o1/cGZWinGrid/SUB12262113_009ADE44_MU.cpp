@@ -298,4 +298,3 @@ bool cGZWinGrid_009ADE44::MakeRoom(int32_t col, int32_t row, int32_t count, int3
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

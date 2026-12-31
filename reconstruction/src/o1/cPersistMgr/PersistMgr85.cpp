@@ -29,7 +29,7 @@ struct tStrBody
 {
 	char *start;
 	char *finish;
-	char pad_0xad[8];
+	char unknown_0x08[8];
 	bool empty() const { return start == finish; }
 };
 struct tStr : tStrVp, tStrBody

@@ -9,10 +9,6 @@
 #include "cISC4ZoneManager.h"
 #include "cISTETerrain.h"
 
-#define VSLOT_(a, b) a##b
-#define VSLOT(a, b) VSLOT_(a, b)
-#define V1 virtual void VSLOT(vfn_pad_, __COUNTER__)();
-
 // a localised string (group, instance), loaded on construction
 class cSC4LocaleString_004D6C70_004D6C70 : public cRZString
 {
@@ -86,4 +82,3 @@ void cSC4ViewInputControlQuery_004D6C70_004D6C70::GetTerrainSummaryInfo(cRZStrin
 	}
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

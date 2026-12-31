@@ -1,19 +1,33 @@
-//@@block 00538330
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Xf_00538330 { char f0; unsigned char f1; short pad; float m[9]; cS3DVector3 t; float w; };
 struct Fx_00538330 {
-    V1 V1 V1 virtual void s3(int); virtual void s4(int); virtual char s5(); V1 virtual void s7(Xf_00538330*); virtual void s8(Xf_00538330*);
-    V4 V1 V1 virtual void s15(Xf_00538330*);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void s3(int); virtual void s4(int); virtual char s5(); virtual void vfn_0x18(); virtual void s7(Xf_00538330*); virtual void s8(Xf_00538330*);
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void s15(Xf_00538330*);
 };
-struct Obj_00538330 { V4 V1 virtual void s5(); };
-struct A1_00538330 { V16 V4 V1 V1 virtual int s22(); };
-struct A2_00538330 { V4 V4 V1 V1 V1 virtual char s11(float, float); };
+struct Obj_00538330 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void s5(); };
+struct A1_00538330 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual int s22(); };
+struct A2_00538330 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual char s11(float, float); };
 struct Bx_00538330 { int p0; int f4; };
 extern A1_00538330* g_b43dc4_00538330;
 extern A2_00538330* g_b43cf4_00538330;

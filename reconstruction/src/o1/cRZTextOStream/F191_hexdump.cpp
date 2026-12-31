@@ -2,12 +2,11 @@
 // f191: hex dump writer of a text stream object (virtual slot 14 writes a string).
 #include <stdio.h>
 
-template<int N> struct Idx191 {};
-template<int N> struct Fill191 : Fill191<N - 1> { virtual void f(Idx191<N>) = 0; };
-template<> struct Fill191<0> { };
-
-struct sTextOut191 : Fill191<14>
-{
+struct sTextOut191 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0;
 	virtual bool Write(const char *text) = 0;   // slot 14
 	unsigned SetVoid(const char *data, unsigned count);
 };

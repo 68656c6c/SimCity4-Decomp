@@ -1,4 +1,3 @@
-//@@block 007E4C40
 #include <vector>
 struct E7E4_007E4C40 { char d[0x24]; E7E4_007E4C40(); E7E4_007E4C40(const E7E4_007E4C40 &o); ~E7E4_007E4C40(); };
 namespace _STL { template <> void _Construct<E7E4_007E4C40, E7E4_007E4C40>(E7E4_007E4C40 *p, const E7E4_007E4C40 &v); } // 0x7CF4C0

@@ -14,7 +14,7 @@ struct G137S2_005EE410 {
 	float n0, n1, n2, p0, p1, p2;
 	char pad_0x4c[0x88 - 0x4c];
 	int z;
-	char pad_0xad4[2];
+	char unknown_0x8c[2];
 	char flag;
 	void Fn_005E8C90();
 	bool Init();

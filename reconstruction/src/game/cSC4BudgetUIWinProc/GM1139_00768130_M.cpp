@@ -1,12 +1,11 @@
-//@@block 00768130
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 extern void* DAT_00a80810;
-void* __cdecl FUN_0090cf54(unsigned);
-void __cdecl FUN_0090cf63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct RStr { void* vt; char* start; char* finish; char* eos; int x; };
 struct W {
     V1 virtual void AddRef(); virtual void Release(); virtual W* Up();
@@ -31,9 +30,16 @@ struct GM {
     V1 V1 V1 virtual void B(W*);
 };
 GM* __cdecl FUN_00913c46();
-struct S5C { V4 V4 V1 V1 virtual void A(); V1 V1 virtual void B(); };
-struct SE0 { V4 V1 V1 virtual void Rm(W*); V1 V1 V1 virtual void Add(W*, int); };
-struct SC4 { V1 V1 V1 virtual int Get(); };
+struct S5C {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void A(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void B(); };
+struct SE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Rm(W*); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void Add(W*, int); };
+struct SC4 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int Get(); };
 extern TS* DAT_00b43cec;
 extern S5C* DAT_00b43d5c;
 extern SE0* DAT_00b43ce0;
@@ -66,7 +72,7 @@ void Bud::DisplayTaxes()
     A = 0;
     B = 0;
     s.start = 0; s.finish = 0; s.eos = 0;
-    p = (char*)FUN_0090cf54(8);
+    p = (char*)RZSTLAlloc(8);
     s.eos = p + 8; s.start = p; s.finish = p;
     *p = 0;
     s.vt = &DAT_00a80810;
@@ -135,7 +141,7 @@ void Bud::DisplayTaxes()
     DAT_00b43ce0->Rm(win);
     s.vt = &DAT_00a80810;
     if (s.start != 0)
-        FUN_0090cf63(s.start);
+        RZSTLFree(s.start);
     if (B != 0)
         B->Release();
     if (A != 0)

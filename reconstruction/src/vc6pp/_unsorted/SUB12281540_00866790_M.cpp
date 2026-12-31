@@ -11,4 +11,3 @@ extern "C" void FUN_00866790(S *s)
     s->m = m;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

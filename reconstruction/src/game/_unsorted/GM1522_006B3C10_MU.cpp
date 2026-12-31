@@ -1,7 +1,5 @@
-//@@block 006B3C10
-typedef unsigned int undefined4;
 typedef int code(...);
-void  FUN_006b3c10_006B3C10(undefined4 *arg1, undefined4 arg2, undefined4 arg3, undefined4 arg4, code *arg5);
+void  FUN_006b3c10_006B3C10(unsigned int *arg1, unsigned int arg2, unsigned int arg3, unsigned int arg4, code *arg5);
 
 struct V6b5_006B55D0_006B3C10 { int a, b, c; };
 #pragma code_seg(".text$006B3C10")

@@ -24,23 +24,8 @@
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #pragma warning(disable: 4716)
 
@@ -74,28 +59,6 @@ public:
 };
 typedef cRZSysServPtrGame<cIGZOptGrpService_009C7A8A, 0x22C2EB1F, 0xC2C2EB0F> cOptGrpSvcPtr_009C7A8A;   // ctor 0x007B2480, dtor 0x007B24B0
 
-class cIGZChildText_009C7A8A : public cIGZUnknown
-{
-public:
-	virtual void U03();
-	virtual void SetText_009C7A8A(cIGZString *text);   // slot 4
-	virtual void Slot5_009C7A8A(uint32_t a, uint32_t b);
-	virtual void U06(); virtual void U07(); virtual void U08(); virtual void U09();
-	virtual void SetColor(uint32_t color);   // slot 10
-	virtual void U11(); virtual void U12(); virtual void U13(); virtual void U14();
-	virtual void U15(); virtual void U16(); virtual void U17();
-	virtual void SetFont_009C7A8A(cIGZUnknown *font);   // slot 18
-};
-
-class cIGZOptGrpImage_009C7A8A : public cIGZUnknown
-{
-public:
-	virtual void U03(); virtual void U04(); virtual void U05(); virtual void U06();
-	virtual void U07(); virtual void U08(); virtual void U09(); virtual void U10();
-	virtual void U11();
-	virtual int32_t Prepare_009C7A8A(const cRZRect *rect, uint32_t a, uint32_t b);   // slot 12
-};
-
 class cIGZWinOptGrp_009C7A8A : public cIGZUnknown
 {
 public:
@@ -127,8 +90,6 @@ public:
 	virtual void SetAutoFillType_009C7A8A(int32_t a, int32_t b) = 0;                 // 28
 	virtual bool GetAutoFillType_009C7A8A(int32_t *a, int32_t *b) = 0;
 };
-
-bool __cdecl OptGrpEnumCb7543_009C7A8A(cIGZWin *parent, uint32_t id, void *object, void *context);   // 0x009C7543
 
 class cGZWinOptGrp_009C7A8A : public cGZWin, public cIGZWinOptGrp_009C7A8A
 {
@@ -227,4 +188,3 @@ bool cGZWinOptGrp_009C7A8A::Helper7A8A()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

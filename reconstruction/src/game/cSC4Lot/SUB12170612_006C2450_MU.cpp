@@ -63,8 +63,3 @@ cSC4Lot_006C2450_006C2450::cSC4Lot_006C2450_006C2450(const cSC4Lot_006C2450_006C
 {
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: best draft is a different function (a service default ctor); rewrite as cSC4Lot copy ctor (bases A,B,Holder(&o),I1c; AddRef ref, fresh tree/list, vector/set copies)
-// improves: 006C2450
-
-// submitted: ploppable-llama; model claude-opus-5-5

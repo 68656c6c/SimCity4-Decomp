@@ -1,19 +1,22 @@
-//@@block 007CD200
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Base { virtual void v0(); virtual void AddRef(); virtual void Release(); };
 struct Cam : Base { void SetViewport(float, float); };
-struct Fw { V4 V1 virtual bool GetSS(unsigned, unsigned, void**); };
+struct Fw {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool GetSS(unsigned, unsigned, void**); };
 Fw* FUN_008793ec();
 struct Msg : Base {
-    V1 V1 virtual void SetType(unsigned); V4 V1 V1 virtual void Set12(void*); V4 virtual void Set17(void*);
-    char pad_0xad[0x28];
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void SetType(unsigned);
+        virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+        virtual void vfn_0x28(); virtual void vfn_0x2c();
+        virtual void Set12(void*);
+        virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+        virtual void Set17(void*);
+    char unknown_0x04[0x28];
     Msg();
     static void* operator new(unsigned);
 };
-struct IMsgServ { V1 V1 V1 virtual void Post(Msg*); };
+struct IMsgServ { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Post(Msg*); };
 struct SP7CD {
     IMsgServ* p;
     __forceinline SP7CD() { p = 0; Fw* f = FUN_008793ec(); if (f) f->GetSS(0x4fa845b, 0x652294c7, (void**)&p); }

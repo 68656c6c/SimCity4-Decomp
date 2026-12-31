@@ -21,23 +21,8 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZFont.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #include <string>
 #include <algorithm>
@@ -70,22 +55,6 @@ public:
 	virtual uint32_t GetSound_009B09B7(int32_t type) = 0;   // slot 29
 };
 
-// (the sound service at 0x00913C9E)
-class cIGZBtnSound_009B09B7 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0;
-	virtual void Play_009B09B7(cIGZUnknown *sound) = 0;   // slot 8
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0;
-	virtual bool Create(int32_t a, uint32_t iid, cIGZUnknown **outPtr, uint32_t id, uint32_t b, uint32_t c, uint32_t d) = 0;   // slot 13
-};
-cIGZBtnSound_009B09B7 *RZGetBtnSound_009B09B7();   // 0x00913C9E
-
-void RZDrawNineSlice_009B09B7(cIGZDrawContext *draw, cIGZBuffer *image, const cRZRect *corner, const cRZRect *dest, int32_t flag);   // 0x008D8800
-void RZDrawBevelRect(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
-void RZDrawRectangleOutline(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, int32_t width);        // 0x008D9360
 cIGZBtnService_009B09B7 *RZGetBtnService_009B09B7();   // 0x00913C72
 
 // (an image buffer: slot 12 gives its area)
@@ -106,26 +75,6 @@ class cRZAutoRefCountA_009B09B7 : public cRZAutoRefCount<T>
 public:
 	cRZAutoRefCountA_009B09B7 &Assign(T *obj);   // 0x005447B0 (shared by all instances)
 };
-
-// (the window manager at 0x00913C46: slot 14 sends a message to a window)
-class cIGZBtnWinMgr_009B09B7 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0;
-	virtual bool PostMsgData(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3) = 0;   // slot 14
-};
-cIGZBtnWinMgr_009B09B7 *RZGetBtnWinMgr_009B09B7();   // 0x00913C46
-
-// (the tip service at 0x00913B97: slot 3 takes a message)
-class cIGZTipService_009B09B7 : public cIGZUnknown
-{
-public:
-	virtual bool SendTipMessage_009B09B7(cGZMessage *msg) = 0;   // slot 3
-};
-cIGZTipService_009B09B7 *RZGetTipService_009B09B7();   // 0x00913B97
 
 // (the tip request a message points to)
 struct cTipRequest_009B09B7
@@ -371,4 +320,3 @@ void cGZWinBtn_009B09B7::update_text_size()
 }
 
 #pragma code_seg()
-// submitted: e8-a; model claude-fable-5-2

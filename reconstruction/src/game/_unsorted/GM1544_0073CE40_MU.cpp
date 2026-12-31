@@ -1,4 +1,3 @@
-//@@block 0073CE40
 struct S73C_0073CE40 { int e, f, g, h; char i;
   S73C_0073CE40 &operator=(const S73C_0073CE40 &o) { e = o.e; f = o.f; g = o.g; h = o.h; i = o.i; return *this; } };
 struct E73C_0073CE40 { int a, b, c, d; S73C_0073CE40 s; };

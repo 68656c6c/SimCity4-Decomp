@@ -1,4 +1,3 @@
-//@@block 00612690
 struct G1314Sa_00612690_00612690 { virtual void s0_00612690(); virtual void s1(); virtual void s2(); virtual void s3_00612690(); virtual void s4_00612690();
     virtual int Create(unsigned clsid, unsigned iid, void *out); };
 struct G1314Sb_00612690_00612690 { virtual void s0_00612690(); virtual void s1(); virtual void s2(); virtual void *Alloc(int n); virtual void Free(void *p); };

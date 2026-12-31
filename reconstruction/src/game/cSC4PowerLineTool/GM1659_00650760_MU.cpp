@@ -1,4 +1,3 @@
-//@@block 00650760
 #include <vector>
 struct E_0760_00650760 {
     int cnt; int a; int b; int idx; int z10; char f14; char f15; short f16;
@@ -9,7 +8,7 @@ struct E_0760_00650760 {
 struct P_0760_00650760 { int a; int b; };
 struct V3_0760_00650760 { int x, y, z; };
 struct C_0760_00650760 {
-    char pad_0xad[0x60]; P_0760_00650760 *tab; char pad_0x64[0x36c - 0x64]; std::vector<E_0760_00650760> vec;
+    char unknown_0x00[0x60]; P_0760_00650760 *tab; char pad_0x64[0x36c - 0x64]; std::vector<E_0760_00650760> vec;
     void M64fb40_00650760(E_0760_00650760 *prev, E_0760_00650760 *cur, int c);
     void F(int idx, bool b, int c, const int *d);
 };

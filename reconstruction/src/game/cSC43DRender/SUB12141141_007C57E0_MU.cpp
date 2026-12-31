@@ -13,4 +13,3 @@ E_7C57E0_007C57E0 *UFill_007C57E0_007C57E0(E_7C57E0_007C57E0 *first, unsigned n,
     return cur;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

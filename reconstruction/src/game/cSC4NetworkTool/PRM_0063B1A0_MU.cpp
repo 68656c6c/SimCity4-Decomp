@@ -1,4 +1,3 @@
-//@@block 0063B1A0
 // rewrite of cSC4NetworkTool::RemoveHighwayIntersectionPiecesFromSetOfCellsToBeSolved
 #include <vector>
 #include <hash_map>

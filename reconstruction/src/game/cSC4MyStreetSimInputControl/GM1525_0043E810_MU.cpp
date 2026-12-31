@@ -1,4 +1,3 @@
-//@@block 0043E810
 bool __cdecl GetPropVal_004E2A40_0043E810(void *, unsigned int, bool *);
 struct Props_43E810_0043E810 { virtual void a0_0043E810(); virtual void a1_0043E810(); virtual void a2(); virtual void a3_0043E810(); virtual void a4_0043E810(); virtual void a5_0043E810(); virtual void *GetProps(); };
 struct Occ_43E810_0043E810 { virtual void a0_0043E810(); virtual void a1_0043E810(); virtual void a2(); virtual void a3_0043E810(); virtual void a4_0043E810(); virtual Props_43E810_0043E810 *GetPropHolder(); };

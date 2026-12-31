@@ -1,4 +1,3 @@
-//@@block 0058E020
 extern float g_b22c5c_0058E020;
 struct R58_0058E020 { virtual void v0_0058E020(); virtual void v1_0058E020(); virtual void v2_0058E020(); virtual void v3(); virtual void v4(); virtual void v5_0058E020(); virtual void v6_0058E020(); virtual void AddRef(); };
 struct V58_0058E020 { float x, y, z; V58_0058E020() : x(g_b22c5c_0058E020), y(g_b22c5c_0058E020), z(g_b22c5c_0058E020) {} };

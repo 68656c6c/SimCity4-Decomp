@@ -1,5 +1,5 @@
 // flags: vc6pp
-struct G71_C_0086BF20_0086BF20 { char a0; char dirty; char pad_0xad[0x12]; float g[15]; };
+struct G71_C_0086BF20_0086BF20 { char a0; char dirty; char unknown_0x02[0x12]; float g[15]; };
 extern G71_C_0086BF20_0086BF20 *DAT_00b52a78_0086BF20;
 #pragma code_seg(".text$0086BF20")
 void __cdecl G71_0086BF20_0086BF20(int a, int b, float v)

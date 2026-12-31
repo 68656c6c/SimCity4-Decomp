@@ -30,4 +30,3 @@ bool cSvc990_00990D30::QueryInterface(uint32_t iid, void **out)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

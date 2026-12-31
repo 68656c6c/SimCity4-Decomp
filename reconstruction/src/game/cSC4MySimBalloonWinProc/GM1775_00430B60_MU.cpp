@@ -1,4 +1,3 @@
-//@@block 00430B60
 extern char PTR_PTR_00a83524, PTR_PTR_00a81174, PTR_FUN_00a8576c, PTR_FUN_00a8575c, PTR_FUN_00a85744_00430B60;
 struct U43_00430B60 { virtual void s0_00430B60(); virtual void AddRef(); virtual void Release(); };
 struct S43_00430B60 {

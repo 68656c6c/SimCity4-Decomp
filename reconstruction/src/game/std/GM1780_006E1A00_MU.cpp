@@ -2,10 +2,6 @@
 #include <stddef.h>
 #include <new>
 typedef unsigned int u32_006E1A00;
-#define WP_(a,b) a##b
-#define WP(a,b) WP_(a,b)
-#define W1 virtual void WP(wslot,__COUNTER__)();
-#define W4 W1 W1 W1 W1
 struct G6E4Sa_6E4_006E1A00 { virtual void s0_006E1A00(); virtual void s1(); virtual void s2(); virtual void s3_006E1A00(); virtual void s4_006E1A00();
     virtual int Create(u32_006E1A00 clsid, u32_006E1A00 iid, void *out); };
 struct G6E4Sb_6E4_006E1A00 { virtual void s0_006E1A00(); virtual void s1(); virtual void s2(); virtual void *Alloc(int n); virtual void Free(void *p); };
@@ -45,9 +41,12 @@ template <class T, class U> inline bool operator!=(const A6E4_006E1A00<T> &, con
 struct Q6E_O_006E1A00 { virtual int q0_006E1A00(); virtual void AddRef(); };
 typedef std::list<Q6E_O_006E1A00 *, A6E4_006E1A00<Q6E_O_006E1A00 *> > LO_006E1A00;
 struct Q6E_T_006E1A00 {
-    W4 W4 W1 W1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
     virtual bool f10();
-    W4 W1 W1
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40();
     virtual bool f17_006E1A00(Q6E_O_006E1A00 *);
     char pad_0x4[0x88 - 4];
     LO_006E1A00 lst;

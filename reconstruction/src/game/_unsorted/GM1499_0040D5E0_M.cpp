@@ -1,4 +1,3 @@
-//@@block 0040D5E0
 struct _Rb_tree_node_base {
     bool _M_color;
     _Rb_tree_node_base *_M_parent;

@@ -1,24 +1,24 @@
 extern char DAT_00a80810[];
-void *__cdecl G279Alloc_0090cf54(unsigned n);
-void __cdecl G279Free_0090cf63(void *p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct G279SB_0066FBC0 { char *s; char *f; char *e; void Assign(const char *a, const char *b, void *d); };
 struct G279RZ_0066FBC0 {
   void *vt; G279SB_0066FBC0 b; unsigned rc;
   G279RZ_0066FBC0(char c, unsigned n) {
     b.s = 0; b.f = 0; b.e = 0;
     unsigned m = n + 1;
-    char *p = (char *)G279Alloc_0090cf54(m);
+    char *p = (char *)RZSTLAlloc(m);
     b.s = p; b.e = p + m; *p = c; p++; b.f = p; *p = 0;
     vt = DAT_00a80810; rc = 0;
   }
   G279RZ_0066FBC0() {
     b.s = 0; b.f = 0; b.e = 0;
-    char *p = (char *)G279Alloc_0090cf54(8);
+    char *p = (char *)RZSTLAlloc(8);
     b.s = p; b.f = p; b.e = p + 8; *p = 0;
     vt = DAT_00a80810; rc = 0;
   }
   G279RZ_0066FBC0(int) {}
-  ~G279RZ_0066FBC0() { vt = DAT_00a80810; if (b.s) G279Free_0090cf63(b.s); }
+  ~G279RZ_0066FBC0() { vt = DAT_00a80810; if (b.s) RZSTLFree(b.s); }
 
   const char *ToChar();
   void LTrim();

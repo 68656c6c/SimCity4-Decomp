@@ -14,5 +14,3 @@ uint32_t cThing_006A9830_006A9830::Inc()
     return ++count;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/_unsorted/L_006A9830.cpp

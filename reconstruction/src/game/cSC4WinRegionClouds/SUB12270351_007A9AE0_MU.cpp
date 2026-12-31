@@ -59,4 +59,3 @@ cSC4WinRegionClouds_007A9AE0::cSC4WinRegionClouds_007A9AE0()
     SetFlag(0x200000, true);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

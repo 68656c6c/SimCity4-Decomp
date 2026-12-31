@@ -1,4 +1,4 @@
-struct G164El_00649DD0 { unsigned key; char pad_0xad[0x28]; };
+struct G164El_00649DD0 { unsigned key; char unknown_0x04[0x28]; };
 struct G164V_00649DD0 { G164El_00649DD0 *b; G164El_00649DD0 *e;
     unsigned size() const { return e - b; }
     G164El_00649DD0 &operator[](unsigned i) { return b[i]; } };

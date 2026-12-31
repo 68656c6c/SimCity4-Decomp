@@ -16,7 +16,7 @@ public:
 	cSC4TextDecalOccupant_004BD890();                                                // 0x005F8300
 	void *operator new(unsigned int size);                                  // 0x005F7D80
 
-	V1
+	virtual void vfn_0x00();
 	virtual unsigned int AddRef();                                          // +0x04
 	virtual unsigned int Release();                                         // +0x08
 	virtual cISC4Occupant *AsOccupant();                                    // +0x0c
@@ -36,7 +36,9 @@ public:
 class cIGZAudioSystem_004BD890
 {
 public:
-	V4 V4 V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void SendAudioMessage(unsigned int message, unsigned int sound, int, int, int);   // +0x2c
 };
 extern cISC43DRender_004BD890 *DAT_00b43dd0_004BD890;
@@ -110,4 +112,3 @@ bool cSC4ViewInputControlLabelTool::OnMouseDownL(int x, int y, int keys)
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

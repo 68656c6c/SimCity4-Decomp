@@ -167,5 +167,3 @@ void cSC4ConstructionOccupant_005CC020::SetScaffoldHeight(float height)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6

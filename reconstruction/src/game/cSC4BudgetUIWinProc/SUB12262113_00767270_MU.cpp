@@ -238,4 +238,3 @@ void cSC4BudgetUIWinProc_00767270::CalculateValues()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

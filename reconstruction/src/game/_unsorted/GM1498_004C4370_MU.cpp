@@ -1,10 +1,9 @@
-//@@block 004C4370
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct RC_4C4_004C4370 { V1 V1 virtual int Release(); };
+struct RC_4C4_004C4370 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual int Release(); };
 struct Win_4C4_004C4370 {
     V16 V16
     virtual bool AddHandler(unsigned id, bool (*fn)(int, int, Win_4C4_004C4370*, void*), void* data);

@@ -4,7 +4,7 @@ struct G137Svc_007A71A0 {
 };
 extern G137Svc_007A71A0* DAT_00b43ccc;
 struct G137Mini_007A71A0 {
-    char pad_0xad[0xdc];
+    char unknown_0x00[0xdc];
     char sink[4];
     unsigned flags;
     char pad_0xe4[0x101 - 0xe4];

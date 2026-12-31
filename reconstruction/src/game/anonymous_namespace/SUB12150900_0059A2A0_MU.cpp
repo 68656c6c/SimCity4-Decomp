@@ -1,15 +1,9 @@
-//@@block 0059A2A0
 typedef unsigned int uint;
 template<class T> __forceinline const T& gm1435_max_0059A2A0(const T& a, const T& b) { return a < b ? b : a; }
 extern "C" void* memmove(void* d, const void* s, uint n);
 __forceinline void* copy_trivial_0059A2A0(const void* f, const void* l, void* r) {
     return (l == f) ? r : (char*)memmove(r, f, (const char*)l - (const char*)f) + ((const char*)l - (const char*)f);
 }
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4      V1   V1
-#define V16 V4 V1 V1  V4 V1  V1 V1 V4 V1 V4 V1 V1 V1 V1 V1 V1 V4
 template <class T> struct W_prmw_0059A2A0 { T v; W_prmw_0059A2A0() {} W_prmw_0059A2A0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0059A2A0 &operator=(T x) { v = x; return *this; } };
 struct Arg { char pad[0x14]; };
 struct Args_0059A2A0 { Arg* b; };
@@ -51,7 +45,13 @@ struct Params_0059A2A0 {
     Params_0059A2A0(); ~Params_0059A2A0();
     void assign(FV_0059A2A0* o);
 };
-struct Sink_0059A2A0 { V4 V1 V1 V4 V1 V1  V1  V1 V4   V1 V4      V1 V1 V1 V1  virtual void Set(Params_0059A2A0* p); };
+struct Sink_0059A2A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void Set(Params_0059A2A0* p); };
 struct Ctx_0059A2A0 { char pad[0x8e]; Sink_0059A2A0* s; };
 #pragma code_seg(".text$0059A2A0")
 void __stdcall CameraParse_0059A2A0(Args_0059A2A0* args, Ctx_0059A2A0* ctx)
@@ -115,6 +115,3 @@ void __stdcall CameraParse_0059A2A0(Args_0059A2A0* args, Ctx_0059A2A0* ctx)
     }
 }
 #pragma code_seg()
-// submitted: wave25-c; model claude-opus-5-5
-// improves: 0059A2A0
-// submitted: ploppable-llama; model claude-opus-5-5

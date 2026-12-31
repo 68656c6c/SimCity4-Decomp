@@ -85,4 +85,3 @@ bool cSndIniD5_0093657D::LoadResourceSpec(int id, const cRZString *spec)
 
 
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

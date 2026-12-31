@@ -190,4 +190,3 @@ bool cFreshCellPlayer_00945D1A::Stop()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

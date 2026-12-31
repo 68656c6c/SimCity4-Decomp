@@ -123,4 +123,3 @@ void cLotSizer_0048AD40::Fill(cLotInfo_0048AD40 *info)
     info->anyUnflagged = anyUnflagged;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

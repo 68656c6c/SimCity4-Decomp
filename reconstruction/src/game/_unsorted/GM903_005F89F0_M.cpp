@@ -1,4 +1,3 @@
-//@@block 005F89F0
 extern "C" __declspec(dllimport) long __stdcall SHGetSpecialFolderLocation(void *, int, void **);
 extern "C" __declspec(dllimport) int __stdcall SHGetPathFromIDListA(void *, char *);
 struct IM5F { virtual long __stdcall q(); virtual unsigned long __stdcall AddRef(); virtual unsigned long __stdcall Release(); virtual void *__stdcall Alloc(unsigned); virtual void *__stdcall Realloc(void *, unsigned); virtual void __stdcall Free(void *); };

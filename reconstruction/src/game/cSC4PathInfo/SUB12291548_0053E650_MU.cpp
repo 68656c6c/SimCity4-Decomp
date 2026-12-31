@@ -35,4 +35,3 @@ int cSC4PathInfo_0053E650::GetStopPointCount(unsigned long key)
     return count;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

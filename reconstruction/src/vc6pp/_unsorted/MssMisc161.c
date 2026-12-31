@@ -3,7 +3,7 @@
 // flags.rsp (/O2-like) reproduces these functions byte for byte; the original has 0x90
 // padding up to the next 16-byte boundary after each one.  Names inferred.
 typedef struct MSSVOICE {                  // 0x50 bytes
-	char pad_0xad0[0x34];
+	char unknown_0x00[0x34];
 	int (*fn34)(int a, int b);
 	int arg38;
 	void *rd3c;

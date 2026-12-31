@@ -1,4 +1,3 @@
-//@@block 007D07E0
 #include <string>
 #include <vector>
 struct Tr383 : std::char_traits<char> {};
@@ -16,4 +15,3 @@ typedef std::vector<E383> V383;
 template V383 &V383::operator=(const V383 &);
 // @place 007D07E0 ??4?$vector@UE383@@V?$allocator@UE383@@@_STL@@@_STL@@QAEAAV01@ABV01@@Z
 #pragma code_seg()
-// submitted: wave19-a; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 005D6580
 #pragma code_seg(".text$005D6580")
 char FUN_005d6580_005D6580(float *origin, float *dir, float *minB, float *maxB, float *coord)
 {
@@ -69,4 +68,3 @@ char FUN_005d6580_005D6580(float *origin, float *dir, float *minB, float *maxB, 
     return 1;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

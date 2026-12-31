@@ -40,4 +40,3 @@ template <> template <> __forceinline SX* UCVec::_M_allocate_and_copy<const SX*>
 }
 template UCVec& UCVec::operator=(const UCVec&);
 // @place 00461210 ??4?$vector@USX006D6880_006D6880@@U?$RZSTLAllocator@USX006D6880_006D6880@@@@@_STL@@QAEAAV01@ABV01@@Z
-// submitted: ploppable-llama; model claude-opus-5-5

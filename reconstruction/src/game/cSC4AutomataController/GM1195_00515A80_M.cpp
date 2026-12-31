@@ -1,26 +1,29 @@
-//@@block 00515A80
 #include "cS3DVector3.h"
 #include "cS3DVector2.h"
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
-struct G995e_Terrain { V4 V4 V4 V1 virtual float GetAltitude(float x, float z); };
+struct G995e_Terrain {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual float GetAltitude(float x, float z); };
 extern G995e_Terrain* g995e_terrain;
 float __cdecl G995e_LengthOfLine2D(const cS3DVector2& a, const cS3DVector2& b);
 struct G995e_Ctl {
-    V4 V4 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
     virtual float GetRadius();
-    V1
+    virtual void vfn_0x28();
     virtual void GetPosB(cS3DVector3&);
     virtual bool TestFlag(unsigned long);
-    V4 V1 V1 V1
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual void GetBBox(cS3DVector3&, cS3DVector3&);
-    V1
+    virtual void vfn_0x54();
     virtual void GetPosA(cS3DVector3&);
     bool GetBoundingBoxIntersection(const cS3DVector2& a, const cS3DVector2& b, cS3DVector2& out);
     bool IsPointWithinRadius(const cS3DVector3& p, float* dist);

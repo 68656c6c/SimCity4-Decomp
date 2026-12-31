@@ -1,8 +1,7 @@
-//@@block 00728ED0
-void __cdecl FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 struct A_00728ED0 { ~A_00728ED0(); int x[3]; };
 struct B_00728ED0 { ~B_00728ED0(); int x[3]; };
-struct V_00728ED0 { void* p; ~V_00728ED0() { if (p) FUN_0090cf63(p); } };
+struct V_00728ED0 { void* p; ~V_00728ED0() { if (p) RZSTLFree(p); } };
 struct I0_00728ED0 { virtual void a0(); };
 struct I1_00728ED0 { virtual void a1(); };
 struct I2_00728ED0 { virtual void a2(); };

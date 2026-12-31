@@ -1,4 +1,3 @@
-//@@block 00607890
 #include <list>
 struct G1519Ob_00607890_00607890 {
     virtual void v00_00607890(); virtual void AddRef(); virtual void v08_00607890(); virtual void v0c_00607890(); virtual void v10_00607890(); virtual void v14_00607890(); virtual void v18_00607890(); virtual void v1c_00607890();
@@ -11,18 +10,18 @@ struct G1519Ob_00607890_00607890 {
 };
 struct G1519Eff_00607890_00607890;
 struct G1519Cr_00607890_00607890 {
-    char pad_0xad[8];
+    char unknown_0x00[8];
     G1519Ob_00607890_00607890 *lead;
     G1519Eff_00607890_00607890 *effect;
     char pad_0x10[0x1c - 0x10];
     std::list<G1519Ob_00607890_00607890 *> vehicles;
     char pad_0x20[0x38 - 0x20];
     bool b38;
-    char pad_0xad39[3];
+    char unknown_0x39[3];
     int m3c;
 };
 struct G1519NCC_00607890_00607890 {
-    char pad_0xad[0x18];
+    char unknown_0x00[0x18];
     int m18;
     G1519Eff_00607890_00607890 *CreateParticles_00607890(G1519Ob_00607890_00607890 *o);
     void CreateAutomata_00607890(G1519Cr_00607890_00607890 *c);

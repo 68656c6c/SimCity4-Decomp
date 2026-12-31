@@ -1,4 +1,3 @@
-//@@block 00598430
 void __cdecl G390_Exc_0067A250_00598430(void *ex, const char *msg);
 extern "C" __declspec(noreturn) void __stdcall G390_Throw_009EF84F_00598430(void *ex, void *ti);
 void __cdecl G390_Fmt_0067A660_00598430(int **t, char **p, int n);

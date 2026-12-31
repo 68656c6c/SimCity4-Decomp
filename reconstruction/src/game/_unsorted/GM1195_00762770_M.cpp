@@ -1,4 +1,3 @@
-//@@block 00762770
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,7 +6,7 @@
 #define V64 V16 V16 V16 V16
 struct W76 { V64 V4 V4 virtual bool Ok(); V16 V1 V1 V1 virtual void Upd(); };
 struct T76 {
-    void* vt; W76 w; char pad_0x8[0xdc - 8]; int mdc; char pad_0xad2[0xc]; unsigned mec;
+    void* vt; W76 w; char pad_0x8[0xdc - 8]; int mdc; char unknown_0xe0[0xc]; unsigned mec;
     float mf0; float mf4; float mf8; unsigned mfc;
     void F();
 };

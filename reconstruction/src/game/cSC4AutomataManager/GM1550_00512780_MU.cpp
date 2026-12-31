@@ -1,5 +1,4 @@
-//@@block 00512780
-extern "C" void __cdecl Free_0090cf63_00512780_00512780(void *);
+void RZSTLFree(void *block);
 struct Tag_00512780_00512780 { Tag_00512780_00512780() {} };
 struct L_00512780_00512780 { int a, b; };
 void __cdecl Destroy_00510650_00512780_00512780(L_00512780_00512780 *, L_00512780_00512780 *, const Tag_00512780_00512780 &);
@@ -13,7 +12,7 @@ struct HTA_00512780_00512780
     {
         clear();
         if (b_start)
-            Free_0090cf63_00512780_00512780(b_start);
+            RZSTLFree(b_start);
     }
 };
 struct HTB_00512780_00512780
@@ -26,7 +25,7 @@ struct HTB_00512780_00512780
     {
         clear();
         if (b_start)
-            Free_0090cf63_00512780_00512780(b_start);
+            RZSTLFree(b_start);
     }
 };
 struct Vec_00512780_00512780
@@ -36,7 +35,7 @@ struct Vec_00512780_00512780
     {
         Destroy_00510650_00512780_00512780(start, finish, Tag_00512780_00512780());
         if (start)
-            Free_0090cf63_00512780_00512780(start);
+            RZSTLFree(start);
     }
 };
 struct NodeB_00512780_00512780 { int color; NodeB_00512780_00512780 *parent; NodeB_00512780_00512780 *left; NodeB_00512780_00512780 *right; };
@@ -54,7 +53,7 @@ struct Map_00512780_00512780
             count = 0;
         }
         if (header)
-            Free_0090cf63_00512780_00512780(header);
+            RZSTLFree(header);
     }
 };
 struct Lst_00512780_00512780 { void *node; ~Lst_00512780_00512780(); };

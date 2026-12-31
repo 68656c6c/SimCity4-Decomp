@@ -1,10 +1,9 @@
-//@@block 006950B0
 struct It695 { char* n; };
 struct Str695 { char* b; char* e; void Assign(char*, char*, void*); };
 struct SL695 { void* vt; char* buf; int pad[6]; char* Init(unsigned, unsigned, int); };
 struct BG695 { unsigned key; int r1; Str695 s; int r4, r5; int a, b, c, d; };
 struct Map695 { char* head; void Find(It695*, unsigned*); BG695* Ins(unsigned*); };
-extern "C" void Free_90cf63(void*);
+void RZSTLFree(void *block);
 extern int g_a80810;
 struct Sim695 { char pad[0x60]; Map695 m; BG695* Get(unsigned key); };
 #pragma code_seg(".text$006950B0")
@@ -22,7 +21,7 @@ BG695* Sim695::Get(unsigned key)
         Str695* s = r ? (Str695*)(r + 4) : 0;
         if (s != &g->s) g->s.Assign(s->b, s->e, &key);
         t.vt = &g_a80810;
-        if (t.buf) Free_90cf63(t.buf);
+        if (t.buf) RZSTLFree(t.buf);
         return g;
     }
     return (BG695*)(it.n + 0x18);

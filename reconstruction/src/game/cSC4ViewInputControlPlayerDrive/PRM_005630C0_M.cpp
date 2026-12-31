@@ -77,7 +77,7 @@ struct G141R_005630C0 {
 };
 extern G141R_005630C0* DAT_00b43dd0;
 struct G141V_005630C0 {
-    char pad_0xad[0x88]; int f88;
+    char unknown_0x00[0x88]; int f88;
     bool Pick(int a, int b, void** out);
 };
 #pragma code_seg(".text$005630C0")

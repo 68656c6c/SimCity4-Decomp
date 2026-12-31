@@ -1,11 +1,9 @@
-//@@block 006683B0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 #include <list>
 struct Key3_006683B0 { int a; int b; int c; Key3_006683B0() : a(0), b(0), c(0) {} };
-struct Obj_006683B0 { V1 virtual void AddRef(); virtual void Release(); V4 V4 virtual bool GetKey(Key3_006683B0 *k); };
+struct Obj_006683B0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual bool GetKey(Key3_006683B0 *k); };
 template <class T> class ARC668_006683B0 {
 public:
 	ARC668_006683B0(T *q) : p(q) { if (p) p->AddRef(); }
@@ -17,8 +15,13 @@ public:
 void FUN_006678c0_006683B0(unsigned id);
 struct SetRes_006683B0 { void *n; char ok; };
 struct KSet_006683B0 { void *hdr; void *Find(Key3_006683B0 *k); void Insert(SetRes_006683B0 *r, Key3_006683B0 *k); };
-struct Outer_006683B0 { V4 V4 V4 V1 virtual void Changed(); };
-struct Mgr_006683B0 { char pad_0xad[0x10]; std::list<ARC668_006683B0<Obj_006683B0> > list; KSet_006683B0 set; bool Add(Obj_006683B0 *o, bool notify); };
+struct Outer_006683B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void Changed(); };
+struct Mgr_006683B0 { char unknown_0x00[0x10]; std::list<ARC668_006683B0<Obj_006683B0> > list; KSet_006683B0 set; bool Add(Obj_006683B0 *o, bool notify); };
 #pragma code_seg(".text$006683B0")
 bool Mgr_006683B0::Add(Obj_006683B0 *o, bool notify)
 {

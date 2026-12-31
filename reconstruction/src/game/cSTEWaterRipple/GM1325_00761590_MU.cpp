@@ -1,4 +1,3 @@
-//@@block 00761590
 #include <list>
 struct B_00761590_00761590 { char d[0xc]; B_00761590_00761590(const B_00761590_00761590 &o); };
 struct T_00761590_00761590 { char d[0x4c]; };

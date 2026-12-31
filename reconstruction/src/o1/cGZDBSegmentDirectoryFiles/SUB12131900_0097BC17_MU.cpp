@@ -259,7 +259,7 @@ struct tExtNode_0097BC17
 {
 	char hdr[8];
 	tExtNode_0097BC17 *left;
-	char pad_0xad0c[4];
+	char unknown_0x0c[4];
 	uint32_t key;      // +0x10
 	cRZString name;    // +0x14
 };
@@ -434,4 +434,3 @@ bool cDirFiles_0097BC17::OpenRecordInternal(cGZPersistResourceKey const &key, cI
 	return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

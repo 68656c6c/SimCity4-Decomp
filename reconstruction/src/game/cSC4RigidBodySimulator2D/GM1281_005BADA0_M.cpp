@@ -1,4 +1,3 @@
-//@@block 005BADA0
 
 struct G1281_H_005BADA0 {
 	int f00, f04, f08, f0C, f10, f14, f18, f1C, f20, f24, f28, f2C, f30, f34, f38;

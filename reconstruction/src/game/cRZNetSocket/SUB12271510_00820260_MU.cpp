@@ -82,4 +82,3 @@ bool cRZNetSocket_00820260::Notification(uint32_t socket, long event, long error
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

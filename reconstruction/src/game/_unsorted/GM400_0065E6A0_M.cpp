@@ -58,6 +58,3 @@ bool cSC4VertexHtConstraintSatisfier_0065F2C0::ApplyHeightToEqualitySet(long ver
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/GM400_0065E6A0_M.cpp
-// merge-vas: 0065F2C0

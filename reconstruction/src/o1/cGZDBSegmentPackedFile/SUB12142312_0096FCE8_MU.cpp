@@ -349,4 +349,3 @@ bool cGZDBSegmentPackedFile::ReadHoleRecord()
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora

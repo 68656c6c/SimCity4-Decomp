@@ -1,11 +1,11 @@
-//@@block 0046ACE0
-template <int N> struct Idx_46A_0046ACE0 {};
-template <int N> struct Fill_46A_0046ACE0 : Fill_46A_0046ACE0<N - 1> { virtual void f(Idx_46A_0046ACE0<N>); };
-template <> struct Fill_46A_0046ACE0<0> {};
 struct Ref_46A_0046ACE0 { virtual void r0_0046ACE0(); virtual void AddRef(); virtual void Release(); virtual void r3_0046ACE0(); virtual void r4_0046ACE0(); virtual void Stop(); };
-struct X_46A_0046ACE0 : Fill_46A_0046ACE0<10> { virtual void Set(Ref_46A_0046ACE0 *a, int b); };
+struct X_46A_0046ACE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void Set(Ref_46A_0046ACE0 *a, int b); };
 struct C_46A_0046ACE0;
-struct W_46A_0046ACE0 : Fill_46A_0046ACE0<1> {
+struct W_46A_0046ACE0 { virtual void vfn_0x00();
     virtual void AddRef(); virtual void Release(); virtual void w3_0046ACE0(); virtual void w4_0046ACE0(); virtual void SetType(unsigned t);
     virtual void w6_0046ACE0(); virtual void w7_0046ACE0(); virtual void w8_0046ACE0(); virtual void w9_0046ACE0(); virtual void w10_0046ACE0(); virtual void SetId(int id);
     virtual void w12_0046ACE0(); virtual void w13_0046ACE0(); virtual void w14_0046ACE0(); virtual void w15_0046ACE0(); virtual void SetB(int b);
@@ -16,10 +16,16 @@ struct W_46A_0046ACE0 : Fill_46A_0046ACE0<1> {
     W_46A_0046ACE0();
     static void *operator new(unsigned n);
 };
-struct Q_46A_0046ACE0 : Fill_46A_0046ACE0<4> { virtual void Post(W_46A_0046ACE0 *w, int z); };
+struct Q_46A_0046ACE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void Post(W_46A_0046ACE0 *w, int z); };
 struct M28_46A_0046ACE0 { void F_0046efb0(int a, int b); };
 struct E_46A_0046ACE0 { int id; int f4; int f8; int fc; bool b10; char pad_0x11[0x20 - 0x11]; Ref_46A_0046ACE0 *f20; Ref_46A_0046ACE0 *f24; Ref_46A_0046ACE0 *f28; };
-struct C_46A_0046ACE0 : Fill_46A_0046ACE0<15> {
+struct C_46A_0046ACE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
     virtual X_46A_0046ACE0 *Find(int id); virtual void c16_0046ACE0(); virtual void c17_0046ACE0(); virtual Ref_46A_0046ACE0 *GetCur_0046ACE0(); virtual void SetCur_0046ACE0(Ref_46A_0046ACE0 *r);
     char pad_0x4[0x18 - 4]; Q_46A_0046ACE0 *m18; char pad_0x1c[0x28 - 0x1c]; M28_46A_0046ACE0 *m28; char pad_0x2c[0x3c - 0x2c]; int f3c;
     void F_0046aa20_0046ACE0(X_46A_0046ACE0 *x, Ref_46A_0046ACE0 *r);

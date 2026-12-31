@@ -1,4 +1,3 @@
-//@@block 005544D0
 struct F6B0 { virtual void f0(); };
 struct F6B1 { virtual void f1(); };
 struct F6B2 { virtual void f2(); };

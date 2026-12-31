@@ -20,7 +20,7 @@ struct G108O_00648800 {
     virtual bool C();
 };
 struct G108C_00648800 {
-    char pad_0xad[0x268];
+    char unknown_0x00[0x268];
     int val;
     bool Chk(G108O_00648800 *o);
     bool Write(G108O_00648800 *o);

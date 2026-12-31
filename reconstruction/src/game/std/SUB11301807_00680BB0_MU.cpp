@@ -3,4 +3,3 @@
 #include <string>
 template <int N> struct Anchor_680BB0_00680BB0 { static unsigned F_00680BB0(const std::string &s, const char *p, unsigned pos) { return s.find_last_of(p, pos); } };
 template struct Anchor_680BB0_00680BB0<0>;
-// submitted: wave1-a; model claude-opus-5-5

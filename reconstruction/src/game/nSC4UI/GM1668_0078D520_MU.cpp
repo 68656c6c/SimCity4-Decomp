@@ -1,6 +1,5 @@
 typedef unsigned int uint;
 
-//@@block 0078D520
 typedef unsigned int uint;
 #pragma code_seg(".text$0078D520")
 void InterpolateRampToPalette_0078D520(uint* out, int n, uint* ramp, int cnt)
@@ -34,8 +33,7 @@ void InterpolateRampToPalette_0078D520(uint* out, int n, uint* ramp, int cnt)
     }
     while ((int)i < n)
     {
-        uint* c_98 = *(uint* *)&out;
-        c_98[i] = ramp[cnt - 1];
+        (*(uint* *)&out)[i] = ramp[cnt - 1];
         i++;
     }
 }

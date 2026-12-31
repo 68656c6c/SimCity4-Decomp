@@ -22,4 +22,3 @@ int FUN_00870f90_00870F90(P *s)
     return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

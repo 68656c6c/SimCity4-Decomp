@@ -198,19 +198,18 @@ public:
 	uint32_t pad_0x0c[13];
 };
 
-#define SLOT_005A77F0(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
 class cIEffectVertexBuffer_005A77F0                                      // object at +0x1ec, slots named after their use here
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	SLOT_005A77F0(0c) SLOT_005A77F0(10)
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual uint32_t GetVertexCapacity(int stream);             // +0x14
 	virtual tParticleVertex_005A77F0 *Lock(int stream, int vertexCount); // +0x18
-	SLOT_005A77F0(1c)
+	virtual void vfn_0x1c();
 	virtual void Unlock(int stream);                            // +0x20
-	SLOT_005A77F0(24)
+	virtual void vfn_0x24();
 	virtual void Draw(int stream, int firstVertex, int indexCount, const uint16_t *indices);   // +0x28
 	virtual void Reset();                                       // +0x2c, after a failure
 };
@@ -340,4 +339,3 @@ void cSC4GeometrySourcedParticlesEffect_005A77F0::RenderActiveParticlesVB(SC4Dra
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

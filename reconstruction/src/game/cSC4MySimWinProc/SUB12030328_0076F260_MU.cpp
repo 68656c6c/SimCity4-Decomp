@@ -1,4 +1,3 @@
-//@@block 0076F260
 void *Alloc_76_0076F260(unsigned);   // 0x90CF54
 void Free_76_0076F260(void *);       // 0x90CF63
 struct Adv76_0076F260 {
@@ -101,4 +100,3 @@ void Obj76_0076F260::GetMsgs(Adv76_0076F260 *src)
     src->Release();
 }
 #pragma code_seg()
-// submitted: wave15-b; model claude-opus-5-5

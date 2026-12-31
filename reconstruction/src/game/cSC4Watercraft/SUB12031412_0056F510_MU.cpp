@@ -1,86 +1,6 @@
 // NM 0056F510 watercraft SetPath: draft bugs fixed (GetPos wrote a temp instead of a; dx/dy/dz order; sqrt compare form) -> size 344=orig; only stack layout differs (orig cell c lowest at esp+0xc, ours highest); declaration order/scope/element-type variants no change
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 #include "cS3DVector3.h"
 
-struct cSC4Watercraft_00a9da8c_VT_0056F510 {        // vtable 00a9da8c, 4 slots (OpenSC4 ABI tables)
-    virtual int slot0_0056F510(int, int);   // +0x0
-    virtual int slot1_0056F510();   // +0x4
-    virtual int slot2_0056F510();   // +0x8
-    virtual int DoMessage(int);   // +0xc
-};
-struct cSC4Watercraft_00a9dab0_VT_0056F510 {        // vtable 00a9dab0, 25 slots (OpenSC4 ABI tables)
-    virtual int slot0_0056F510(int, int);   // +0x0
-    virtual int slot1_0056F510();   // +0x4
-    virtual int slot2_0056F510();   // +0x8
-    virtual int HasProperty_0056F510(int);   // +0xc
-    virtual int GetPropertyList_0056F510(int);   // +0x10
-    virtual int GetProperty_0056F510(int, int, int);   // +0x14
-    virtual int GetProperty_6_0056F510(int, int, int);   // +0x18
-    virtual int GetProperty_7_0056F510(int, int);   // +0x1c
-    virtual int GetProperty_8_0056F510(int, int);   // +0x20
-    virtual int GetProperty_9_0056F510(int);   // +0x24
-    virtual int AddProperty_0056F510(int, int, int, int);   // +0x28
-    virtual int AddProperty_11_0056F510(int, int, int);   // +0x2c
-    virtual int AddProperty_12_0056F510(int, int, int);   // +0x30
-    virtual int AddProperty_13_0056F510(int, int, int);   // +0x34
-    virtual int AddProperty_14_0056F510(int, int, int);   // +0x38
-    virtual int AddProperty_15_0056F510(int, int);   // +0x3c
-    virtual int CopyAddProperty_0056F510(int, int);   // +0x40
-    virtual int RemoveProperty_0056F510(int, int);   // +0x44
-    virtual int RemoveAllProperties_0056F510(int);   // +0x48
-    virtual int EnumProperties_0056F510(int, int, int);   // +0x4c
-    virtual int EnumProperties_20_0056F510(int, int);   // +0x50
-    virtual int CompactProperties_0056F510();   // +0x54
-    virtual int slot22_0056F510(int);   // +0x58
-    virtual int slot23_0056F510(int);   // +0x5c
-    virtual int slot24_0056F510(int);   // +0x60
-};
-struct cSC4Watercraft_00a9db14_VT_0056F510 {        // vtable 00a9db14, 6 slots (OpenSC4 ABI tables)
-    virtual int slot0_0056F510(int, int);   // +0x0
-    virtual int slot1_0056F510();   // +0x4
-    virtual int slot2_0056F510();   // +0x8
-    virtual int Write(int);   // +0xc
-    virtual int Read(int);   // +0x10
-    virtual int GetGZCLSID();   // +0x14
-};
-struct cSC4Watercraft_00a9db30_VT_0056F510 {        // vtable 00a9db30, 34 slots (OpenSC4 ABI tables)
-    virtual int slot0_0056F510(int, int);   // +0x0
-    virtual int slot1_0056F510();   // +0x4
-    virtual int slot2_0056F510();   // +0x8
-    virtual int slot3_0056F510();   // +0xc
-    virtual int slot4_0056F510();   // +0x10
-    virtual int IsInitialized();   // +0x14
-    virtual int AsIGZPersistDBSegment_0056F510();   // +0x18
-    virtual int GetTractCountZ_0056F510();   // +0x1c
-    virtual int slot8_0056F510(int);   // +0x20
-    virtual int slot9_0056F510(int);   // +0x24
-    virtual int GetBoundingBox_0056F510(int, int);   // +0x28
-    virtual int GetBoundingCityCells_0056F510(int);   // +0x2c
-    virtual int SetRemovalFlags_0056F510(int);   // +0x30
-    virtual int UnsetRemovalFlags_0056F510(int);   // +0x34
-    virtual int CanRemove_0056F510(int);   // +0x38
-    virtual int slot15_0056F510(int, int);   // +0x3c
-    virtual int GetHighlight_0056F510();   // +0x40
-    virtual int SetHighlight_0056F510(int, int);   // +0x44
-    virtual int SetVisibility_0056F510(int, int);   // +0x48
-    virtual int GetAirPollutingTrafficMap__shared_folded_getter__mov_eax__ecx_30h___0056F510();   // +0x4c
-    virtual int GetOrCreatePlaceableObject_0056F510();   // +0x50
-    virtual int SetPlaceableObject_0056F510(int);   // +0x54
-    virtual int IsOccupantGroup_0056F510(int);   // +0x58
-    virtual int AddOccupantGroup_0056F510(int);   // +0x5c
-    virtual int GetOccupantGroups_0056F510(int);   // +0x60
-    virtual int GetOccupantManagerBBox_0056F510(int);   // +0x64
-    virtual int SetOccupantManagerBBox_0056F510(int);   // +0x68
-    virtual int CanHandleOccupant_0056F510(int);   // +0x6c
-    virtual int DebugDumpEdgeTypes_0056F510(int);   // +0x70
-    virtual int SetFlag(int);   // +0x74
-    virtual int SetAllFlags_0056F510(int);   // +0x78
-    virtual int ClearFlag_0056F510(int);   // +0x7c
-    virtual int IsFlagSet_0056F510(int);   // +0x80
-    virtual int GetFlags_0056F510();   // +0x84
-};
-// ---- end generated types ----
-//@@block 0056F510
 #undef VP_
 #undef VP
 #undef V1
@@ -94,21 +14,39 @@ struct cSC4Watercraft_00a9db30_VT_0056F510 {        // vtable 00a9db30, 34 slots
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 #pragma intrinsic(sqrt)
-void __cdecl FUN_0090cf63_0056F510(void *);
+void RZSTLFree(void *block);
 struct VU56_0056F510 {
     unsigned char *b, *e, *c;
     VU56_0056F510 &operator=(const VU56_0056F510 &);
-    __forceinline ~VU56_0056F510() { if (b) FUN_0090cf63_0056F510(b); }
+    __forceinline ~VU56_0056F510() { if (b) RZSTLFree(b); }
 };
 struct Ce56_0056F510 { short x, z; int _pad_prm[2]; };
 struct Rd56_0056F510 { char pad_u1[0x18]; int SetData(VU56_0056F510 *); char GetNext(Ce56_0056F510 *); };
-struct Ob56_0056F510 { V1 virtual void AddRef(); virtual void Release(); V4 V1 virtual void GetPos(cS3DVector3 *); };
-struct Ter56_0056F510 { V16 V4 V4 V4 V1 virtual float H(); };
+struct Ob56_0056F510 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3 *); };
+struct Ter56_0056F510 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70();
+    virtual float H(); };
 struct App56_0056F510 { V64 V16 V16 V1 virtual void CellToWorld(int, int, float *, float *); };
 extern Ter56_0056F510 *DAT_00b43cf4_0056F510;
 extern App56_0056F510 *DAT_00b43cec_0056F510;
 extern float DAT_00b22a80_0056F510;
-struct Wc56_0056F510 { V16 V1 virtual float Range(); char pad_u2[0x314]; Ob56_0056F510 *obj; VU56_0056F510 data; Rd56_0056F510 rd; char flag; };
+struct Wc56_0056F510 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
+    virtual float Range(); char pad_u2[0x314]; Ob56_0056F510 *obj; VU56_0056F510 data; Rd56_0056F510 rd; char flag; };
 #pragma code_seg(".text$0056F510")
 #define HEAD void __fastcall FUN_0056f510(Wc56_0056F510 *s, int, VU56_0056F510 v, Ob56_0056F510 *obj) \
 { \
@@ -134,4 +72,3 @@ HEAD
         LOOPBODY
     }
 }
-// submitted: wave17-g; model claude-opus-5-5

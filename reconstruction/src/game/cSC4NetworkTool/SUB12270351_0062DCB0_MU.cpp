@@ -266,4 +266,3 @@ void cSC4NetworkTool_0062DCB0::AddSuspendedBridgeStructures(cISC4BridgeOccupant_
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

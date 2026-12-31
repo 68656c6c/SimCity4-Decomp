@@ -1,8 +1,7 @@
-//@@block 00432900
 struct T323_00432900 { unsigned a, b, c; };
 struct N323_00432900 { int p[5]; T323_00432900 v; };
 struct M323_00432900 { N323_00432900 *head; unsigned char Find_006C0030(N323_00432900 **out, const int *key); };
-struct O323_00432900 { char pad_0xad[0x14e]; M323_00432900 map; T323_00432900 *G(T323_00432900 *r, int k); };
+struct O323_00432900 { char unknown_0x00[0x14e]; M323_00432900 map; T323_00432900 *G(T323_00432900 *r, int k); };
 #pragma code_seg(".text$00432900")
 T323_00432900 *O323_00432900::G(T323_00432900 *r, int k)
 {

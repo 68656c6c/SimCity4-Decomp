@@ -44,4 +44,3 @@ void FUN_00856540_00856540(unsigned* spans, int rows, Surf_00856540_00856540 dst
     } while (--rows != 0);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

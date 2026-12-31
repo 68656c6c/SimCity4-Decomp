@@ -8,7 +8,7 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct IRef_006E7130 { V1 virtual void AddRef(); virtual void Release(); };
+struct IRef_006E7130 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 void* GZNewArray_006E7130(unsigned n);
 extern char VT_00a80784[], VT_00a879e0[], VT_00a879c4_006E7130[];
 // cSC4SimGrid-style map object (0x44 bytes), as in cSC4PowerSimulator::Init
@@ -36,13 +36,13 @@ struct PollGrid_006E7130 : GridA_006E7130, GridB_006E7130 {
     void* operator new(unsigned n) { return GZNewArray_006E7130(n); }
 };
 struct cISC4SimGrid_006E7130 {
-    V1 virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
     virtual void Init();
-    V1 V1
+    virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual void SetInstanceID(unsigned long id);
-    V1 V1
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
     virtual void SetTractSize(int m);
-    V1 V1
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual int GetTractCountX();
     virtual int GetTractCountZ();
 };
@@ -65,29 +65,53 @@ struct RandomIterator_006E7130 {
         if (mbShuffle != b) { mbShuffle = b; mbDirty = true; }
     }
 };
-struct IAudio_006E7130 { V4 V4 V4 V4 V1 V1 V1 virtual void Register(void* t, int kind, cRZString& name, int f); };
-struct IMsgServer_006E7130 { V1 virtual void AddRef(); V1 V1 V1 virtual void AddNotification(void* t, unsigned long id); };
-struct ISimList_006E7130 { V4 V1 virtual void Add(void* p); };
+struct IAudio_006E7130 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void Register(void* t, int kind, cRZString& name, int f); };
+struct IMsgServer_006E7130 { virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void AddNotification(void* t, unsigned long id); };
+struct ISimList_006E7130 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Add(void* p); };
 struct ICity2_006E7130 { V64 V16 V4 V4 V4 V1 virtual int GetCellsX(); virtual int GetCellsZ(); };
-struct IRes_006E7130 { V4 V4 V4 V1 virtual void Preload(unsigned long id, int f); };
+struct IRes_006E7130 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void Preload(unsigned long id, int f); };
 struct IEntry_006E7130 {
-    V1 V1 V1 V1 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual void Set(unsigned long a, unsigned long b);
 };
 struct IAuraTable_006E7130 {
-    V1
+    virtual void vfn_0x00();
     virtual void AddRef();
     virtual void Release();
-    V1 V1
+    virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void SetName(unsigned long a, unsigned long b);
-    V1 V1 V1 V1 V1 V1 V1
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
     virtual void SetData(float* p);
-    V1 V1 V1
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
     virtual void AddLevel(int level, int f);
-    V1 V1
+    virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual IEntry_006E7130* GetLevel(int level);
 };
-struct ITableFactory_006E7130 { V16 V4 V4 V1 virtual IAuraTable_006E7130* Create(unsigned long a, unsigned long b); };
+struct ITableFactory_006E7130 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60();
+    virtual IAuraTable_006E7130* Create(unsigned long a, unsigned long b); };
 struct cISC4City_006E7130 {
     V1
     virtual void AddRef();
@@ -308,4 +332,3 @@ bool cSC4PollutionSimulator_006E7130::Init()
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

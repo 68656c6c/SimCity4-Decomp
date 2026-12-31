@@ -2,26 +2,26 @@ void  FUN_00588760(int arg1, int arg2);
 void  FUN_005887d0(int *arg1, int *arg2);
 void  FUN_0058a2d0(int *arg1, int *arg2);
 void  FUN_0058a300(int arg1, int arg2);
-int FUN_0090cf63(...);
+void RZSTLFree(void *block);
 
 #pragma code_seg(".text$00588760")
 void  FUN_00588760(int arg1, int arg2)
 {
   for (; arg1 != arg2; arg1 = arg1 + 100) {
     if (*(int *)(arg1 + 0x40) != 0) {
-      FUN_0090cf63(*(int *)(arg1 + 0x40));
+      RZSTLFree((void *)*(int *)(arg1 + 0x40));
     }
     if (*(int *)(arg1 + 0x34) != 0) {
-      FUN_0090cf63(*(int *)(arg1 + 0x34));
+      RZSTLFree((void *)*(int *)(arg1 + 0x34));
     }
     if (*(int *)(arg1 + 0x28) != 0) {
-      FUN_0090cf63(*(int *)(arg1 + 0x28));
+      RZSTLFree((void *)*(int *)(arg1 + 0x28));
     }
     if (*(int *)(arg1 + 0x1c) != 0) {
-      FUN_0090cf63(*(int *)(arg1 + 0x1c));
+      RZSTLFree((void *)*(int *)(arg1 + 0x1c));
     }
     if (*(int *)(arg1 + 0x10) != 0) {
-      FUN_0090cf63(*(int *)(arg1 + 0x10));
+      RZSTLFree((void *)*(int *)(arg1 + 0x10));
     }
   }
   return;
@@ -32,10 +32,10 @@ void  FUN_005887d0(int *arg1, int *arg2)
 {
   for (; arg1 != arg2; arg1 = arg1 + 7) {
     if (arg1[3] != 0) {
-      FUN_0090cf63(arg1[3]);
+      RZSTLFree((void *)arg1[3]);
     }
     if (*arg1 != 0) {
-      FUN_0090cf63(*arg1);
+      RZSTLFree((void *)*arg1);
     }
   }
   return;
@@ -46,7 +46,7 @@ void  FUN_0058a2d0(int *arg1, int *arg2)
 {
   for (; arg1 != arg2; arg1 = arg1 + 0x1b) {
     if (*arg1 != 0) {
-      FUN_0090cf63(*arg1);
+      RZSTLFree((void *)*arg1);
     }
   }
   return;
@@ -57,7 +57,7 @@ void  FUN_0058a300(int arg1, int arg2)
 {
   for (; arg1 != arg2; arg1 = arg1 + 0x18) {
     if (*(int *)(arg1 + 4) != 0) {
-      FUN_0090cf63(*(int *)(arg1 + 4));
+      RZSTLFree((void *)*(int *)(arg1 + 4));
     }
   }
   return;

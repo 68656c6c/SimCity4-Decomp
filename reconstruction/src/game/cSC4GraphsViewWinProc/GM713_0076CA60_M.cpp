@@ -1,11 +1,12 @@
-//@@block 0076CA60
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Q { V1 V1 virtual void Release(); V4 virtual void s7(void*); };
+struct Q { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void s7(void*); };
 struct W {
     virtual char QI(uint, Q**); virtual void AddRef(); virtual void Release();
     V4 V4 virtual W* s11();
@@ -13,7 +14,10 @@ struct W {
     V16 V16 virtual void s68(int, int); V1 virtual void s70();
     V4 V4 V4 V1 V1 V1 virtual void s86(W*);
 };
-struct M { V4 V1 virtual void s5(void*, uint); };
+struct M {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void s5(void*, uint); };
 extern M* DAT_00b43ccc;
 void FUN_0076b5d0();
 struct View {

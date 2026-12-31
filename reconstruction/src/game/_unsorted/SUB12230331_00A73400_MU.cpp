@@ -11,4 +11,3 @@ void InitializePsapi_00A73400()
     DAT_00b23024_00A73400.F();
     atexit(ReleasePsapi_00A73400);
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

@@ -39,7 +39,7 @@ struct G141M_00624B70 {
     virtual bool Find(G141O_00624B70** out, unsigned x, unsigned y, int f);
 };
 struct G141T_00624B70 {
-    char pad_0xad0[0x48]; G141M_00624B70* mgr;
+    char unknown_0x00[0x48]; G141M_00624B70* mgr;
     char pad_0x4c[0x240 - 0x4c]; unsigned w; unsigned h;
     bool Get(unsigned x, unsigned y, int f, void** out);
 };

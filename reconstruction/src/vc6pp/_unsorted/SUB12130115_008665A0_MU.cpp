@@ -79,4 +79,3 @@ void __cdecl OpSum_00866480_008665A0(OpNode_008665A0 *n)
     if (s > n->def->maxv) n->result = n->def->maxv; else n->result = s;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

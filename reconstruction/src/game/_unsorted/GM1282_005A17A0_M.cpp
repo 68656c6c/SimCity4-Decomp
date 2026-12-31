@@ -1,4 +1,3 @@
-//@@block 005A17A0
 struct E5A17A0 { int a, b, c, d; void Copy_408A20(const E5A17A0 *x); };
 struct V5A17A0 {
     int pad; E5A17A0 *fin; E5A17A0 *cap;

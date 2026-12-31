@@ -1,4 +1,3 @@
-//@@block 0060D030
 typedef unsigned bool undefined;
 int __stdcall GetZoneTypeForNetwork_0060D030(int arg1, int arg2);
 extern undefined DAT_00aa76e8;

@@ -798,10 +798,6 @@ bool cRZDirectory::RemoveDirectoryTree(const cRZString &path, bool recursive)
 	return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/cRZFile/RZFindFileFirst.cpp
-// merge-vas: 0091BF93
-
 #pragma code_seg(".text$0091AF61")
 static std::wstring ConvertToWide(const cIGZString &src)
 {
@@ -861,8 +857,6 @@ bool RZResolveShortcutName_0091AA3B(const cIGZString &src, cRZString *dest)
     return false;
 }
 #pragma code_seg()
-// merge-vas: 0091AA3B
-
 #include <direct.h>
 // codegen-only: the body of 0x00408BE0 has to be visible (it is still called): the path string of MakeDirectoryTree is then
 // destroyed without the vptr store and keeps its buffer pointer in a register. Only declared: rel 0.42.
@@ -931,5 +925,3 @@ bool cRZDirectory::MakeDirectoryTree(const cRZString &path)
 	return false;
 }
 #pragma code_seg()
-// merge-vas: 0091B738
-// merge-vas: 0091B738

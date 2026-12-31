@@ -117,6 +117,3 @@ bool cSC4FireTruck::ChooseNewDestination()
 	return cSC4EmergencyVehicle::ChooseNewDestination();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4TrafficAutomaton/GM21_00533030_M.cpp
-// merge-vas: 005332C0

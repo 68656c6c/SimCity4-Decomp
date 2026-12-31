@@ -97,4 +97,3 @@ bool cSC4TileEvaluator_00623020::AddRulesFromResource(void *resource, int option
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

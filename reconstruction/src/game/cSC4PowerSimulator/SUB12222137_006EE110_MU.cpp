@@ -302,4 +302,3 @@ void cSC4PowerSimulator_006EE110::UpdatePowerGrid(uint32_t x, int z)
 	SetPlantUsage_006EE110(used, std::max<int>(produced, used));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

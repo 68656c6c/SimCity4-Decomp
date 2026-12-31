@@ -38,4 +38,3 @@ void cSTETerrain_00744F90_00744F90::SetAltitude(int x, int z, float altitude)
         LowerAltitude_00744F90(index, vertices[index].altitude - altitude);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

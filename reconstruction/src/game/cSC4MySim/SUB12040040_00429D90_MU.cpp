@@ -1,4 +1,3 @@
-//@@block 00429D90
 #include <map>
 #include "gzcom.h"
 extern char vt_a85218_429D90[], vt_a851c0_429D90[], vt_a851a4_429D90[], vt_a85194_429D90[], vt_a85080_429D90[], vt_a80810_429D90_00429D90[];
@@ -60,4 +59,3 @@ X_429D90_00429D90::~X_429D90_00429D90()
     vtb8 = vt_a85080_429D90;
 }
 #pragma code_seg()
-// submitted: wave22-a; model claude-opus-5-5

@@ -2,7 +2,7 @@
 #include <list>
 #include "cISC4City.h"
 #include "cISC4OccupantManager.h"
-void *__cdecl FUN_005e55e0_0057F090(unsigned int size);                 // operator new of the reference counted classes
+// operator new of the reference counted classes
 class cISC4Occupant { public: virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); virtual void Init(); };
 class cRZOccupant_0057F090 { public: virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
 class cToxicOccupant_0057F090 : public cRZOccupant_0057F090, public cISC4Occupant
@@ -10,7 +10,7 @@ class cToxicOccupant_0057F090 : public cRZOccupant_0057F090, public cISC4Occupan
 public:
 	cToxicOccupant_0057F090();                                          // 0x4ADC20
 	void SetCell(int x, int z);                                // 0x4ADE10
-	void *operator new(size_t size) { return FUN_005e55e0_0057F090(size); }
+	void *operator new(size_t size) { return ::operator new(size); }
 	int pad_0x08[12];
 	int mAmount;                                               // +0x38
 	int field_0x3c;
@@ -58,4 +58,3 @@ bool cSC4DisasterInstanceToxic_0057F090::AddToxic(int x, int z, int amount)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -138,6 +138,3 @@ void FUN_00749f50(sBrushComponent *first, sBrushComponent *last)
 		first->~sBrushComponent();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSTETerrain/M28_00744DE0.cpp
-// merge-vas: 00747720

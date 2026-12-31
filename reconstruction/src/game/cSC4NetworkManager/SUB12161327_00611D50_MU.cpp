@@ -58,4 +58,3 @@ unsigned long B2Mgr_00611D50::MapShadowTexture(unsigned long id, unsigned char& 
     return id;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

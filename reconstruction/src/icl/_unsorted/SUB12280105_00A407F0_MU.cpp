@@ -46,4 +46,3 @@ void lib_A407F0_00A407F0(float *in, float *out)
 	FDCT8(in, out, 8)
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

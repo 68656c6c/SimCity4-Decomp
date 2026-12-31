@@ -1,4 +1,3 @@
-//@@block 006A1FD0
 typedef unsigned int uint; typedef unsigned char uchar;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,10 +6,19 @@ typedef unsigned int uint; typedef unsigned char uchar;
 #define V16 V4 V4 V4 V4
 struct SimDate_006A1FD0 { V16 V4 V4 V1 V1 V1 virtual int s27(); V1 V1 virtual uint s30(); V4 V1 V1 V1 virtual void s38(); };
 struct Curve_006A1FD0 { float FUN_005f4250(float); };
-struct Msg_006A1FD0 { V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void s5(uint); V4 V1 V1 virtual void s12(void*); V16 V4 virtual void s33(void*);
+struct Msg_006A1FD0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void s5(uint);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void s12(void*);
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
+    virtual void s33(void*);
     Msg_006A1FD0* FUN_009134d6();
 };
-struct Disp_006A1FD0 { V4 virtual void s4(Msg_006A1FD0*, int); };
+struct Disp_006A1FD0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void s4(Msg_006A1FD0*, int); };
 extern SimDate_006A1FD0* DAT_00b43d98_006A1FD0;
 void* FUN_009133da_006A1FD0(uint);
 struct TS_006A1FD0_006A1FD0 {

@@ -1,10 +1,9 @@
-//@@block 00663850
 struct Alloc_6638_00663850 { __forceinline Alloc_6638_00663850() {} };
-void FUN_0090cf63_00663850(void*);
+void RZSTLFree(void *block);
 struct Str_6638_00663850 {
     char* b; char* e; char* c;
     Str_6638_00663850(const Str_6638_00663850& s, unsigned pos, unsigned n, const Alloc_6638_00663850& a);
-    __forceinline ~Str_6638_00663850() { if (b) FUN_0090cf63_00663850(b); }
+    __forceinline ~Str_6638_00663850() { if (b) RZSTLFree(b); }
 };
 struct P0_6638_00663850 { virtual void f0_00663850(); virtual void f0b(); virtual void f0c(); __forceinline P0_6638_00663850() {} };
 struct P1_6638_00663850 : P0_6638_00663850 {

@@ -1,4 +1,3 @@
-//@@block 005FF5D0
 #include <vector>
 struct Ref361e { virtual void v0(); virtual void AddRef(); virtual void Release(); };
 struct E361e {

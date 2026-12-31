@@ -11,7 +11,6 @@ struct V5_004F26D0 { virtual int s0_004F26D0(int,int,int,int,int); virtual int s
 #define VC4(o,n,a0,a1,a2,a3) ((V4_004F26D0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
 #define VC5(o,n,a0,a1,a2,a3,a4) ((V5_004F26D0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
 
-//@@block 004F26D0
 void __cdecl G1326_Del_4F26D0_004F26D0(void *p);
 struct G1326Q_4F26D0_004F26D0 { virtual void v0_004F26D0(); virtual void v1_004F26D0(); virtual void Rel(); };
 struct G1326RP_4F26D0_004F26D0 { G1326Q_4F26D0_004F26D0 *p; __forceinline ~G1326RP_4F26D0_004F26D0() { if (p) p->Rel(); } };

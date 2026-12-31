@@ -1,13 +1,12 @@
 #include <math.h>
-#define D1_007FC1C0(p) virtual void p();
-#define D2(p) D1_007FC1C0(p##a) D1_007FC1C0(p##b)
-#define D4_007FC1C0(p) D2(p##a) D2(p##b)
-#define D8_007FC1C0(p) D4_007FC1C0(p##a) D4_007FC1C0(p##b)
 struct S_007FC1C0_007FC1C0 {
-    D8_007FC1C0(a) D4_007FC1C0(b) D1_007FC1C0(c)
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
     virtual void v13_007FC1C0();
     virtual void v14_007FC1C0(float);
-    char pad_0xad[0xb8];
+    char unknown_0x04[0xb8];
     float speed; float pos; bool p4; signed char dir; bool loop;
     long F(float dt);
 };

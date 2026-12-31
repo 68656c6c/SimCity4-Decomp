@@ -82,4 +82,3 @@ bool cSC4LotManager_00734380::Read(cIGZIStream *stream)
 	return stream->GetError() == 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

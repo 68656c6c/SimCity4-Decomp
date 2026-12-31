@@ -34,4 +34,3 @@ bool cSC4Occupant_005E92D0::IsOccupantGroup(uint32_t group)
 	return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

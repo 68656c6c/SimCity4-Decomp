@@ -1,7 +1,6 @@
 int __fastcall FUN_004ec5b0(int arg1);
 int __fastcall FUN_004ec630(int arg1);
 int __fastcall FUN_004ec6a0(int arg1);
-int FUN_005e5620(...);
 
 #pragma code_seg(".text$004EC5B0")
 int __fastcall FUN_004ec5b0(int arg1)
@@ -13,7 +12,7 @@ int __fastcall FUN_004ec5b0(int arg1)
     *(int *)(arg1 + 0xc) = i1;
     return i1;
   }
-  FUN_005e5620(arg1);
+  operator delete((void *)arg1);
   return 0;
 }
 
@@ -27,7 +26,7 @@ int __fastcall FUN_004ec630(int arg1)
     *(int *)(arg1 + 0x10) = i1;
     return i1;
   }
-  FUN_005e5620(arg1);
+  operator delete((void *)arg1);
   return 0;
 }
 
@@ -41,7 +40,7 @@ int __fastcall FUN_004ec6a0(int arg1)
     *(int *)(arg1 + 4) = i1;
     return i1;
   }
-  FUN_005e5620(arg1);
+  operator delete((void *)arg1);
   return 0;
 }
 #pragma code_seg()

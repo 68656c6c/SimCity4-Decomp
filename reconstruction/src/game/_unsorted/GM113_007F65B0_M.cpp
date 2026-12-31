@@ -98,6 +98,3 @@ void G995n_VU_007F6550::GetGroundPlaneVisibleAreaRectangle(cS3DVector3* o0, cS3D
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: best draft reads the Isect results from uninitialised temporaries (x1/z1 taken from v_s1 before its Isect call, second Isect result discarded); standalone rewrite (a full MATCH needs the callee bodies 007F6550 and 007F65B0 in the same file, which are integrated in two different sources)
-// improves: 007F9B40

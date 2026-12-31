@@ -1,10 +1,9 @@
-//@@block 00768460
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Pn { V1 V1 virtual void Release(); V1 V1 V1 virtual void Set(int, int); };
+struct Pn { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void Set(int, int); };
 struct Win {
     virtual char QI(unsigned, void*);
     V1 virtual void Release();
@@ -13,18 +12,20 @@ struct Win {
     virtual void S69();
 };
 struct Sub {
-    V1 virtual void AddRef();
+    virtual void vfn_0x00(); virtual void AddRef();
     virtual void Release();
     Sub* FUN_007862b0();
     char FUN_00779e50(Win**, int, int, int);
     char FUN_0077a1a0();
 };
 struct Mgr { V16 V16 V4 V1 virtual void S37(int); V1 V1 V1 virtual void S41(Win*); };
-struct G3 { V1 V1 V1 virtual int S3(); };
-struct G4 { V4 V1 V1 virtual void S6(Win*); V1 V1 V1 virtual void S10(Win*, int); };
+struct G3 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int S3(); };
+struct G4 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void S6(Win*); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void S10(Win*, int); };
 extern G4* DAT_00b43ce0;
 extern G3* DAT_00b43dc4;
-void* FUN_005e55e0(unsigned);
 Mgr* FUN_00913c46();
 struct cSC4BudgetUIWinProc {
     char pad_u1[0x18];
@@ -40,7 +41,7 @@ void cSC4BudgetUIWinProc::FUN_00768460(int arg)
     Win* win = 0;
     if (sub == 0)
     {
-        void* m = FUN_005e55e0(0x140);
+        void* m = operator new(0x140);
         Sub* s;
         if (m != 0)
         {

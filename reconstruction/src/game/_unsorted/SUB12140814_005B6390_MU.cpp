@@ -1,4 +1,3 @@
-//@@block 005B6390
 #include "cS3DVector3.h"
 #pragma code_seg(".text$005B6390")
 __forceinline float B1Max_005B6390(float a, float b) { return (a > b) ? a : b; }
@@ -68,4 +67,3 @@ void B1Fx_005B6390::Calc()
 #undef mn
 #undef mx
 #pragma code_seg()
-// submitted: noratheexplora

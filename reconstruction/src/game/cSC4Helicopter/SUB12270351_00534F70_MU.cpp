@@ -54,4 +54,3 @@ void cSC4Helicopter_00534F70::AI_ControlReset(float dt)
 	body->roll = Clamp_00534F70(roll * description->rollGain * 0.025f, -description->maxRoll, description->maxRoll);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

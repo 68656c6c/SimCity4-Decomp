@@ -1,4 +1,3 @@
-//@@block 0040EA20
 #include <map>
 struct gm1308_A40E { virtual void d0(); virtual void AddRef(); virtual void Release(); };
 struct gm1308_K40E {

@@ -20,4 +20,3 @@ int lc3way_009EC580(_InputIter1 __first1, _InputIter1 __last1,
 }
 
 template int lc3way_009EC580<const unsigned short*, const unsigned short*>(const unsigned short*, const unsigned short*, const unsigned short*, const unsigned short*);
-// submitted: l1-a; model opus

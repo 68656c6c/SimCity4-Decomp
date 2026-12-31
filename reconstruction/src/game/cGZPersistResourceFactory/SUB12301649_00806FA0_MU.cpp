@@ -693,4 +693,3 @@ bool cS3DResModelFactory_00806FA0::SerialRead(cIGZPersistResource_00806FA0 *reso
 	return false;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

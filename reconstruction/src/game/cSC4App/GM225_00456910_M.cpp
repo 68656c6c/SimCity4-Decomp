@@ -1,8 +1,8 @@
 extern char DAT_00a80810[];
 struct G225S_00456910 { void* vp; char* s; char* f; char* e; int z; };
 struct G225T_00456910 { void* vp; char* b; int c[6]; void Ctor_00603580(unsigned a, unsigned b2, int one); };
-void* __cdecl FUN_0090cf54(unsigned n);
-void __cdecl FUN_0090cf63(void* p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 void __cdecl FUN_0078dd80(G225T_00456910* a, G225T_00456910* b);
 struct G225_00456910 {
     virtual void V0(); virtual void V1(); virtual void V2(); virtual void V3(); virtual void V4();
@@ -25,7 +25,7 @@ char G225_00456910::RequestLoadCity()
     }
     G225S_00456910 s;
     s.s = 0; s.f = 0; s.e = 0;
-    char* p = (char*)FUN_0090cf54(8);
+    char* p = (char*)RZSTLAlloc(8);
     s.e = p + 8;
     s.s = p;
     s.f = p;
@@ -39,13 +39,13 @@ char G225_00456910::RequestLoadCity()
             t2.Ctor_00603580(0x6a231eaa, 0x4a56cea6, 1);
             FUN_0078dd80(&t1, &t2);
             t2.vp = DAT_00a80810;
-            if (t2.b) FUN_0090cf63(t2.b);
+            if (t2.b) RZSTLFree(t2.b);
             t1.vp = DAT_00a80810;
-            if (t1.b) FUN_0090cf63(t1.b);
+            if (t1.b) RZSTLFree(t1.b);
         }
     }
     s.vp = DAT_00a80810;
-    if (s.s) FUN_0090cf63(s.s);
+    if (s.s) RZSTLFree(s.s);
 done:
     return r;
 }

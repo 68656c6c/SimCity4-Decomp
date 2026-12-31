@@ -1,4 +1,3 @@
-//@@block 00600C20
 struct A10Tag_00600C20 { };
 struct A10S_00600C20 {
     char* b; char* e; char* c;

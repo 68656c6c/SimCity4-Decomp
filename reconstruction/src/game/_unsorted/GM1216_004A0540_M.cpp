@@ -1,4 +1,3 @@
-//@@block 004A0540
 struct __declspec(novtable) I0_4A0540 { virtual void a0(); };
 struct I1_4A0540 { virtual void a1(); };
 struct I2_4A0540 { virtual void a2(); };

@@ -6,7 +6,7 @@ struct G154_L_00701E60 { virtual void l0(); virtual void l1(); virtual void l2()
 extern char DAT_00b0d454[];
 struct G154_Sub_00701E60 { bool F006EA950(); };
 struct G154_Cls_00701E60 {
-    char pad_0xad[4];
+    char unknown_0x00[4];
     G154_Sub_00701E60 sub;
     int f8;
     char pad_0xc[0x11 - 0xc];

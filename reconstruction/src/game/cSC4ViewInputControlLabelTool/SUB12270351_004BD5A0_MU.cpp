@@ -65,4 +65,3 @@ bool cSC4ViewInputControlLabelTool_004BD5A0::OnMouseMove(int x, int z, uint32_t 
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

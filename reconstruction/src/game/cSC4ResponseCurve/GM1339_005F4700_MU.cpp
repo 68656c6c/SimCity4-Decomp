@@ -1,4 +1,3 @@
-//@@block 005F4700
 struct G129_X_005F4700_005F4700 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct G129_Y_005F4700_005F4700 {
     virtual void vfn_0x0();

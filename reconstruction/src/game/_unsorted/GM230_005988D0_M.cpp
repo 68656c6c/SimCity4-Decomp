@@ -15,7 +15,7 @@ struct G230O_005988D0 {
     G230R_005988D0 b;
     char pad_0x8[0x18 - 8];
     char flag;
-    char pad_0xad2[0x460 - 0x18 - 1];
+    char unknown_0x19[0x460 - 0x18 - 1];
     char sub;
 };
 struct G230S_005988D0 {

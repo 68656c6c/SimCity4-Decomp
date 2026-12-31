@@ -126,6 +126,3 @@ void GDGatherElements_008D0520(u32 count, const char *src, char *dst, i32 format
 		GDGather_008D0520(dst, src + offset, count, size, stride);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5
-// merge-into: src/game/nRZSimGL/GDVertexFormat.cpp
-// merge-vas: 008D0520

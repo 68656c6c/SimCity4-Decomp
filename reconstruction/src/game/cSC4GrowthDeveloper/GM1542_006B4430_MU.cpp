@@ -1,13 +1,15 @@
-//@@block 006B4430
 typedef short TD_006B4430; typedef char TS_006B4430;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct Row6B_006B4430_006B4430 { char* p; int a; int b; };
 struct Grid6B_006B4430_006B4430 { Row6B_006B4430_006B4430* rows; };
-struct Img6B_006B4430_006B4430 { V4 V4 V1 V1 V1 virtual int s11(); virtual int s12(); virtual int s13(); V4 V4 V1 V1 virtual Grid6B_006B4430_006B4430* s24(); virtual Grid6B_006B4430_006B4430* s25(); };
+struct Img6B_006B4430_006B4430 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual int s11(); virtual int s12(); virtual int s13();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual Grid6B_006B4430_006B4430* s24(); virtual Grid6B_006B4430_006B4430* s25(); };
 typedef void (*CB6B_006B4430)(TD_006B4430*, TS_006B4430, int);
 #pragma code_seg(".text$006B4430")
 void Proc_006B4430_006B4430(Img6B_006B4430_006B4430* a, Img6B_006B4430_006B4430* b, CB6B_006B4430 cb_006B4430_006B4430, int ctx)
@@ -50,8 +52,7 @@ void Proc_006B4430_006B4430(Img6B_006B4430_006B4430* a, Img6B_006B4430_006B4430*
                 {
                     for (int xx = x0; xx < x1; xx++)
                     {
-                        Row6B_006B4430_006B4430* c_293 = src->rows;
-                        sum += ((TS_006B4430*)c_293[yy].p)[xx];
+                        sum += ((TS_006B4430*)src->rows[yy].p)[xx];
                     }
                 }
                 sum >>= s;

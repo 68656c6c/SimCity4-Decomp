@@ -1,9 +1,3 @@
-//@@block 00532290
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 extern void* g1017l_a80810[];
 extern "C" void* __cdecl G1017l_alloc(unsigned);
 extern "C" void __cdecl G1017l_free(void*);
@@ -26,7 +20,15 @@ struct G1017l_RS : G1017l_VT, G1017l_S {
 };
 extern "C" void __cdecl G1017l_Sprintf(G1017l_RS*, const char*, ...);
 struct G1017l_Veh {
-    V16 V4 V4 V4 V1 V1 V1 virtual bool HasFlag(int f);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual bool HasFlag(int f);
     char pad_0x4[0x2c8 - 4]; unsigned char f2c8; char pad_u1[3]; int f2cc;
     G1017l_RS* BaseText();
     G1017l_RS* GetDebugExtraText();

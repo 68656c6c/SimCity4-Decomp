@@ -111,4 +111,3 @@ void cSC4CellRegion_005C5140::AddRect(const cCellRect &cells, bool value)
 			mCells.Set(x, z, value);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

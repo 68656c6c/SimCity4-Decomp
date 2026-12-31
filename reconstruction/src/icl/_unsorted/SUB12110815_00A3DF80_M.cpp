@@ -25,4 +25,3 @@ void lib_A3DF80(int a, int b)
 		}
 	}
 }
-// submitted: m4-a; model opus

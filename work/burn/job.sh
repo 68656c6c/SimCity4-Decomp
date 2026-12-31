@@ -7,6 +7,8 @@ q=$1
 venv/Scripts/python.exe tools/intq2.py -f work/gx/q_$q.txt > work/gx/intq2_$q.log 2>&1
 rc=$?
 r="== $q: $(grep -c '^OK' work/gx/intq2_$q.log) OK, $(grep -c '^FAIL' work/gx/intq2_$q.log) FAIL, $(grep -c '^SKIP' work/gx/intq2_$q.log) SKIP"
+c=$(grep -c '^CREDITFAIL' work/gx/intq2_$q.log)
+[ "$c" -gt 0 ] && r="$r, $c CREDITS MISSING (queue the same lines once more)"
 if [ $rc -ne 0 ] || grep -q '^Traceback' work/gx/intq2_$q.log; then
   echo "$r CRASHED (intq2 exit $rc; see work/gx/intq2_$q.log) $(date +%H:%M)" >> work/burn/jobs.log
   exit 1

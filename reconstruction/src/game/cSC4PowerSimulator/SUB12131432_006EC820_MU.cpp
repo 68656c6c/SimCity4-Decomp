@@ -1,9 +1,12 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct PH6EC_006EC820 { V4 V4 V1 virtual void* GetProperty(unsigned id); };
-struct Occ6EC_006EC820 { V4 V1 V1 virtual PH6EC_006EC820* GetPropertyHolder(); };
+struct PH6EC_006EC820 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void* GetProperty(unsigned id); };
+struct Occ6EC_006EC820 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual PH6EC_006EC820* GetPropertyHolder(); };
 extern "C" void __cdecl Free6EC_006EC820(void* p);
 struct RC6EC_006EC820 {
     void* data; int b, c, d;
@@ -35,4 +38,3 @@ Pct_006EC820 PS6EC_006EC820::GetCurrentPlantConditionPercent(Occ6EC_006EC820* o)
     return d;
 }
 #pragma code_seg()
-// submitted: noratheexplora

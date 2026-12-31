@@ -55,4 +55,3 @@ int32_t cGZWinItems::HitTest(int32_t x, int32_t z)
 }
 
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

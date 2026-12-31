@@ -134,4 +134,3 @@ bool cSC4Airplane_00502BC0::AI_GotoDestination(const cS3DVector3_00502BC0 &desti
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

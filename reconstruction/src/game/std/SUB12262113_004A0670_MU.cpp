@@ -180,7 +180,6 @@ done:
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
 #pragma code_seg(".text$004A0D70")
 // Calls the callback for every occupant that the filter (if there is one) accepts and whose bounds overlap the box, until it
 // returns false. Always returns true.
@@ -281,4 +280,3 @@ bool cSC4OccupantManager_0049D8B0::ForEachOccupantInBox(OccupantCallback callbac
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

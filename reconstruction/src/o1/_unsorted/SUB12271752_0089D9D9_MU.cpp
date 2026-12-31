@@ -1051,4 +1051,3 @@ long T2K_GetT1Value(T2K *t, unsigned short x, int *errCode)
 	return r;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

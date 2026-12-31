@@ -1,14 +1,18 @@
-//@@block 004DA6C0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct RC_4DA_004DA6C0 { virtual void q(); virtual void AddRef(); virtual void Release(); };
 struct V3D_4DA_004DA6C0 { V4 V1 V1 virtual float s6(); V16 V16 V16 V4 V4 V1 V1 V1 virtual RC_4DA_004DA6C0 *s66(); };
-struct Svc_4DA_004DA6C0 { V4 V1 virtual void s5(void *, unsigned); };
-struct Tex_4DA_004DA6C0 { V4 V1 V1 V1 virtual void s7(const char *, void *); };
+struct Svc_4DA_004DA6C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void s5(void *, unsigned); };
+struct Tex_4DA_004DA6C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void s7(const char *, void *); };
 struct SP_4DA_004DA6C0 { RC_4DA_004DA6C0 *p; operator RC_4DA_004DA6C0*() const { return p; } void Reset() { if (p) { RC_4DA_004DA6C0 *t = p; p = 0; t->Release(); } } };
 struct Grid_4DA_004DA6C0 { int x; void Init_005fb340(); };
 struct Zone_4DA_004DA6C0 {

@@ -1,5 +1,5 @@
-extern "C" void *FUN_0090cf54_0063D1E0(unsigned);
-extern "C" void FUN_0090cf63_0063D1E0(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern "C" int sscanf(const char *, const char *, ...);
 struct A1Str_0063D1E0 { void *vt; const char *p; const char *c_str() const { return p; } };
 struct A1Item_0063D1E0 { int id; unsigned char v; };
@@ -8,7 +8,7 @@ struct A1Pair_0063D1E0 { int key; A1Rule_0063D1E0 r; A1Pair_0063D1E0(int k, cons
 #include <utility>
 struct A1Res_0063D1E0 { void *it; A1Res_0063D1E0() {} };
 struct A1Map_0063D1E0 { A1Res_0063D1E0 Insert(const A1Pair_0063D1E0 &p); };   // 0x63c920
-struct A1Buf_0063D1E0 { char *p; A1Buf_0063D1E0() { p = (char *)FUN_0090cf54_0063D1E0(8); *p = 0; } ~A1Buf_0063D1E0() { FUN_0090cf63_0063D1E0(p); } };
+struct A1Buf_0063D1E0 { char *p; A1Buf_0063D1E0() { p = (char *)RZSTLAlloc(8); *p = 0; } ~A1Buf_0063D1E0() { RZSTLFree(p); } };
 #pragma code_seg(".text$0063D1E0")
 void AddRuleOverrides_0063D1E0(A1Str_0063D1E0 *s1, A1Str_0063D1E0 *s2, A1Map_0063D1E0 *m)
 {

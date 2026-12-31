@@ -1,4 +1,3 @@
-//@@block 005E9220
 struct gm1261_K_Ba_005E9220 { virtual void c0_005E9220(); int d[4]; };
 struct gm1261_K_Bb_005E9220 { virtual void e0_005E9220(); };
 struct gm1261_K_B8_005E9220 : gm1261_K_Ba_005E9220, gm1261_K_Bb_005E9220 { gm1261_K_B8_005E9220(); virtual ~gm1261_K_B8_005E9220(); int m20; unsigned m24; unsigned char m28; };

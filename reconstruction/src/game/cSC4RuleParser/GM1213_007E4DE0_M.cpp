@@ -55,4 +55,3 @@ cRuleResource_007E4DE0::cRuleResource_007E4DE0()
 {
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

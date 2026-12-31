@@ -1,4 +1,3 @@
-//@@block 006F1E10
 #include <list>
 struct W373_006F1E10 {
     int a, b, c, d;

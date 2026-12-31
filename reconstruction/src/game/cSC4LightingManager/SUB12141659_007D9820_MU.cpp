@@ -1,4 +1,3 @@
-//@@block 007D9820
 #include "cS3DVector3.h"
 
 struct F5VecV_007D9820 { cS3DVector3 *b; cS3DVector3 *e; __forceinline unsigned size() const { return e - b; } };
@@ -114,4 +113,3 @@ void F5Obj_007D9820::Update()
     scaled = cS3DVector3(DAT_00b0dc50_007D9820 * out.x, DAT_00b0dc50_007D9820 * out.y, DAT_00b0dc50_007D9820 * out.z);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

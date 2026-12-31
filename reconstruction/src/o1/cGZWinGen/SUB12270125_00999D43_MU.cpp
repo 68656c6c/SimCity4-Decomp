@@ -130,6 +130,3 @@ bool cGZWinGen_00999D43::on_layout()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00999D43
-// submitted: noratheexplora; model Claude Opus 5.6

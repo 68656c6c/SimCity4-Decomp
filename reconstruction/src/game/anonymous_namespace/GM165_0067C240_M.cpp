@@ -1,6 +1,6 @@
 extern "C++" char *G165_memchr_0067C240(char *p, int c, unsigned n);
 struct G165_R_0067C240 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     char *cur, *end;
     bool GetNextRecord(char **s, char **e);
 };

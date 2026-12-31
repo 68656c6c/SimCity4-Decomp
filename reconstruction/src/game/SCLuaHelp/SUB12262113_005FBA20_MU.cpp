@@ -153,5 +153,3 @@ int LoadPackageScripts_005FBA20(cIGZLua_005FBA20 *lua, uint32_t group, int first
 	return total - failed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6

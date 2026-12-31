@@ -1,11 +1,23 @@
 #include "cS3DVector3.h"
-#define D1_0061D660(a) virtual void a();
-#define D4_0061D660(a) D1_0061D660(a##0) D1_0061D660(a##1) D1_0061D660(a##2) D1_0061D660(a##3)
-#define D16_0061D660(a) D4_0061D660(a##A) D4_0061D660(a##B) D4_0061D660(a##C) D4_0061D660(a##D)
 struct cSC4NetworkOccupantWithPreBuiltModel_D660_0061D660 {
-    D4_0061D660(a) D4_0061D660(b) virtual bool HasFlag_0061D660(unsigned f); D1_0061D660(c0) D1_0061D660(c1) D1_0061D660(c2) D4_0061D660(d) D4_0061D660(e) D1_0061D660(f0) D1_0061D660(f1) D1_0061D660(f2) D1_0061D660(f3)
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual bool HasFlag_0061D660(unsigned f);
+        virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+        virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+        virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+        virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
     virtual unsigned char GetRotation_0061D660(); virtual bool GetFlipped_0061D660();
-    D16_0061D660(g) D16_0061D660(h) D4_0061D660(i) D1_0061D660(j0) D1_0061D660(j1) D1_0061D660(j2)
+    virtual void gA0(); virtual void gA1(); virtual void gA2(); virtual void gA3();
+    virtual void gB0(); virtual void gB1(); virtual void gB2(); virtual void gB3();
+    virtual void gC0(); virtual void gC1(); virtual void gC2(); virtual void gC3();
+    virtual void gD0(); virtual void gD1(); virtual void gD2(); virtual void gD3();
+    virtual void hA0(); virtual void hA1(); virtual void hA2(); virtual void hA3();
+    virtual void hB0(); virtual void hB1(); virtual void hB2(); virtual void hB3();
+    virtual void hC0(); virtual void hC1(); virtual void hC2(); virtual void hC3();
+    virtual void hD0(); virtual void hD1(); virtual void hD2(); virtual void hD3();
+    virtual void vfn_0xe8(); virtual void vfn_0xec(); virtual void vfn_0xf0(); virtual void vfn_0xf4();
+    virtual void vfn_0xf8(); virtual void vfn_0xfc(); virtual void vfn_0x100();
     virtual void TransformNode(cS3DVector3 &v);
     char pad_0x4[0x164 - 4];
     int hasOffset;
@@ -34,4 +46,3 @@ void cSC4NetworkOccupantWithPreBuiltModel_D660_0061D660::TransformNode(cS3DVecto
     else v.y += x * kb0 + z * kb1 + kb2;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

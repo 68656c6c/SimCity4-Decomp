@@ -1,20 +1,34 @@
-//@@block 006DAE30
 #include "cS3DVector3.h"
 #ifndef VP_
 #define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 extern float g_f_b49b48_006DAE30;
 struct P16Row_006DAE30 { unsigned char* b; unsigned char* e; unsigned char* cap; };
 struct P16Arr_006DAE30 { P16Row_006DAE30* b; };
-struct P16Grid_006DAE30 { V16 V1 V1 V1 virtual void ToCell(float x, float z, int* cx, int* cz); V4 virtual P16Arr_006DAE30* Cells(); };
-struct P16Occ_006DAE30 { V4 V4 V1 V1 virtual void GetBox(cS3DVector3* a, cS3DVector3* b); };
-struct P16Lot_006DAE30 { V4 V4 V4 V1 V1 virtual void GetRect(int* r); };
-struct P16LotMgr_006DAE30 { V4 V1 V1 virtual P16Lot_006DAE30* GetLot(int x, int z, int f); };
+struct P16Grid_006DAE30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void ToCell(float x, float z, int* cx, int* cz);
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual P16Arr_006DAE30* Cells(); };
+struct P16Occ_006DAE30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void GetBox(cS3DVector3* a, cS3DVector3* b); };
+struct P16Lot_006DAE30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void GetRect(int* r); };
+struct P16LotMgr_006DAE30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual P16Lot_006DAE30* GetLot(int x, int z, int f); };
 extern long g_b49b48_006DAE30;
 extern P16LotMgr_006DAE30* g_b43d08_006DAE30;
 #pragma code_seg(".text$006DAE30")

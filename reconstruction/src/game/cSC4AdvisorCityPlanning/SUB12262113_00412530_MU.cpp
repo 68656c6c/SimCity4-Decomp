@@ -327,4 +327,3 @@ void cSC4AdvisorCityPlanning_00412530::update_variables()
 	update_occupant_variables_00412530();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

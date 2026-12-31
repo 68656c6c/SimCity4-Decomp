@@ -1,4 +1,3 @@
-//@@block 005BD710
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "gzcom.h"
@@ -99,4 +98,3 @@ cSequenceEffect_005BD710::cSequenceEffect_005BD710(cEffectSequence_005BD710 *new
 	noOverlap = (description->flags >> 1) & 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

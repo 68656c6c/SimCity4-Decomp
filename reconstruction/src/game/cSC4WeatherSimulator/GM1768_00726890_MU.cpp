@@ -1,15 +1,19 @@
 #include <vector>
-//@@block 00726890
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct G68b_Map_00726890 { V4 V4 V4 V1 V1 virtual float F38(int, int); };
+struct G68b_Map_00726890 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual float F38(int, int); };
 int FUN_007259b0_00726890(float);
 struct G68b_Sim_00726890 {
-    V16 V4 V1 V1 V1 virtual float F5c_00726890(int, int, int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual float F5c_00726890(int, int, int);
     char pad_0x4[0x28 - 4]; G68b_Map_00726890* m28; char pad_0x2c[0x64 - 0x2c]; float m64; char pad_0x68[0x70 - 0x68]; float m70;
     char pad_0x74[0x80 - 0x74]; std::vector<std::vector<bool> > m80; char pad_0x8c[0xd0 - 0x8c]; float md0, md4, md8;
     unsigned Write(int, int, int);

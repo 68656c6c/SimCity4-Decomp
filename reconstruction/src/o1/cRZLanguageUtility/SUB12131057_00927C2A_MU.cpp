@@ -19,4 +19,3 @@ bool cRZLanguageUtility::QueryInterface(uint32_t riid, void **ppvObj)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

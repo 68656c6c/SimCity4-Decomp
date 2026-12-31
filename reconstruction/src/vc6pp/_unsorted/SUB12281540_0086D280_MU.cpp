@@ -11,4 +11,3 @@ void FUN_0086d280_0086D280(Obj86_0086D280 *o)
         FUN_008702c0_0086D280(s->res);
 }
 #pragma code_seg()
-// submitted: wave4-b; model claude-opus-5-5

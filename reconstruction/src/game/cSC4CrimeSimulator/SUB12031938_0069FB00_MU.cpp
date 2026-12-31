@@ -1,30 +1,36 @@
 #include <string.h>
-//@@block 0069FB00
-#define P69_0069FB00(n) virtual void p##n();
 struct VecU69_0069FB00 { unsigned short* b; unsigned short* e; unsigned short* c; };
 struct VecF69_0069FB00 { float* b; float* e; float* c; };
 struct VVU69_0069FB00 { VecU69_0069FB00* b; VecU69_0069FB00* e; VecU69_0069FB00* c; };
 struct VVF69_0069FB00 { VecF69_0069FB00* b; VecF69_0069FB00* e; VecF69_0069FB00* c; };
 struct Grid69_0069FB00 {
-    P69_0069FB00(0) P69_0069FB00(1)
+    virtual void p0(); virtual void p1();
     virtual void Release();
-    P69_0069FB00(3) P69_0069FB00(4) P69_0069FB00(5) P69_0069FB00(6) P69_0069FB00(7) P69_0069FB00(8) P69_0069FB00(9) P69_0069FB00(10) P69_0069FB00(11)
+    virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6();
+    virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10();
+    virtual void p11();
     virtual int Rows();
     virtual int Cols();
-    P69_0069FB00(14) P69_0069FB00(15) P69_0069FB00(16) P69_0069FB00(17) P69_0069FB00(18) P69_0069FB00(19) P69_0069FB00(20) P69_0069FB00(21) P69_0069FB00(22) P69_0069FB00(23)
+    virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17();
+    virtual void p18(); virtual void p19(); virtual void p20(); virtual void p21();
+    virtual void p22(); virtual void vfn_0x5c();
     virtual void* Data();
 };
 struct Src69_0069FB00 {
-    P69_0069FB00(0) P69_0069FB00(1) P69_0069FB00(2) P69_0069FB00(3) P69_0069FB00(4) P69_0069FB00(5) P69_0069FB00(6) P69_0069FB00(7) P69_0069FB00(8) P69_0069FB00(9)
-    P69_0069FB00(10) P69_0069FB00(11) P69_0069FB00(12) P69_0069FB00(13) P69_0069FB00(14) P69_0069FB00(15) P69_0069FB00(16) P69_0069FB00(17) P69_0069FB00(18) P69_0069FB00(19)
-    P69_0069FB00(20) P69_0069FB00(21) P69_0069FB00(22)
+    virtual void p0(); virtual void p1(); virtual void vfn_0x08(); virtual void p3();
+    virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7();
+    virtual void p8(); virtual void p9();
+    virtual void p10(); virtual void p11(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void p14(); virtual void p15(); virtual void p16(); virtual void p17();
+    virtual void p18(); virtual void p19();
+    virtual void p20(); virtual void p21(); virtual void p22();
     virtual void GetB(Grid69_0069FB00** a, Grid69_0069FB00** b, Grid69_0069FB00** c);
-    P69_0069FB00(24)
+    virtual void vfn_0x60();
     virtual void GetA(Grid69_0069FB00** a, Grid69_0069FB00** b, Grid69_0069FB00** c);
 };
 extern Src69_0069FB00* g_pSim69_0069FB00;
 struct Crime69_0069FB00 {
-    unsigned char pad_0xad[0x9c];
+    unsigned char unknown_0x00[0x9c];
     int hist[3][4];
     void DoCensus();
 };
@@ -58,6 +64,3 @@ void Crime69_0069FB00::DoCensus()
     }
 }
 #pragma code_seg()
-
-
-// submitted: wave20-a; model claude-opus-5-5

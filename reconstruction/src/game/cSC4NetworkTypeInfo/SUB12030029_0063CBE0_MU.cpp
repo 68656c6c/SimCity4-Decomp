@@ -100,7 +100,7 @@ static __declspec(noinline) bool LoadInfo_0063CBE0(Info* info, uint instance)
 extern "C" double tan(double);
 #pragma intrinsic(tan)
 extern float K_a8d45c, K_aa8c50_0063CBE0;
-struct S0063D460_0063CBE0 { char pad_0xad[0x50]; Info info; char pad_0xad2[0x100 - 0x50 - sizeof(Info)]; float f100, f104, f108, f10c, f110; void F(int x); };
+struct S0063D460_0063CBE0 { char unknown_0x00[0x50]; Info info; char unknown_0xfc[0x100 - 0x50 - sizeof(Info)]; float f100, f104, f108, f10c, f110; void F(int x); };
 #pragma code_seg(".text$0063D460")
 void S0063D460_0063CBE0::F(int x)
 {
@@ -112,4 +112,3 @@ void S0063D460_0063CBE0::F(int x)
     f110 = (float)tan(info.a[1]) * K_a8d45c;
 }
 #pragma code_seg()
-// submitted: wave10-a; model claude-opus-5-5

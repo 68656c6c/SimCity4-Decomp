@@ -1,4 +1,3 @@
-//@@block 00710AD0
 #include <vector>
 struct P286_00710AD0 { unsigned a, b; };
 template <int N> struct A286_00710AD0 { std::vector<P286_00710AD0> *Make(void *m, unsigned n, const P286_00710AD0 &v) { return new (m) std::vector<P286_00710AD0>(n, v); } };

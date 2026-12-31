@@ -1,4 +1,3 @@
-//@@block 0073D180
 
 struct Rect_D180_0073D180 { int x1, y1, x2, y2; };
 struct TCell_D180_0073D180 { float h; int pad[8]; };

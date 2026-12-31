@@ -1,10 +1,6 @@
 #include "gzcom.h"
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> { virtual void f(Idx<0>) = 0; };
-
-struct cIObject_007FC2D0 : Fill<2> { virtual uint32_t Get() = 0; };
+struct cIObject_007FC2D0 { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual uint32_t Get() = 0; };
 
 struct cOwner_007FC2D0
 {

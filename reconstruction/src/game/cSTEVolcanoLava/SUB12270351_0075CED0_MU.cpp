@@ -85,4 +85,3 @@ void LavaGrid_0075CED0::Draw(SC4DrawContext *context)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

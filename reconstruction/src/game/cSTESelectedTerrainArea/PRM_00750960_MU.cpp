@@ -1,6 +1,5 @@
-//@@block 00750960
 template <class T> struct W_prmw_00750960_00750960 { T v; W_prmw_00750960_00750960() {} W_prmw_00750960_00750960(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00750960_00750960 &operator=(T x) { v = x; return *this; } };
-struct Cell75_00750960_00750960 { float a; W_prmw_00750960_00750960<float> h; char pad_0xad[24]; };
+struct Cell75_00750960_00750960 { float a; W_prmw_00750960_00750960<float> h; char unknown_0x08[24]; };
 extern Cell75_00750960_00750960 *DAT_00b4c758_00750960_00750960;
 extern Cell75_00750960_00750960 *DAT_00b4c75c_00750960_00750960;
 __forceinline const float &Max75_00750960_00750960(const float &a, const float &b) { return a < b ? b : a; }

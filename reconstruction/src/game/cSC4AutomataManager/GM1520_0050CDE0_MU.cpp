@@ -1,4 +1,3 @@
-//@@block 0050CDE0
 #include <vector>
 struct O_CDE0_0050CDE0 { virtual void v0_0050CDE0(); virtual void v1_0050CDE0(); virtual void v2(); };
 struct N_CDE0_0050CDE0 { N_CDE0_0050CDE0 *next; O_CDE0_0050CDE0 *val; };

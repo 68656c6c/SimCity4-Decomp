@@ -13,4 +13,3 @@ void Fn8B28B0_008B28B0(cRZString *s)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

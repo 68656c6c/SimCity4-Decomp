@@ -661,4 +661,3 @@ void cGfxDriverDD_0098B2A0::a66()
 	m34 = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

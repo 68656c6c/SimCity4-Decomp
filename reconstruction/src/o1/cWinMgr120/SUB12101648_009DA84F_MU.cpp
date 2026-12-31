@@ -49,7 +49,7 @@ public:
 	void Init9DB1BC_009DA84F();   // 0x009DB1BC
 	void Shut9DB279_009DA84F();   // 0x009DB279
 protected:
-	char pad_0xad0[0x24];
+	char unknown_0x04[0x24];
 	bool inited;   // +0x28
 	char pad_0x29[0x168 - 0x29];
 	int32_t curX, curY;   // +0x168
@@ -88,8 +88,7 @@ uint32_t cWinMgr120_009DA84F::Pump(uint32_t a1, cWmRun120_009DA84F *a2, uint32_t
                     flag = false;
                     break;
                 }
-                uint32_t c_13 = msg.wParam;
-                Dispatch62_009DA84F(c_13, msg.lParam);
+                Dispatch62_009DA84F(msg.wParam, msg.lParam);
             }
             else
             {
@@ -110,4 +109,3 @@ uint32_t cWinMgr120_009DA84F::Pump(uint32_t a1, cWmRun120_009DA84F *a2, uint32_t
     return result;
 }
 #pragma code_seg()
-// submitted: e5-a; model claude-fable-5-2

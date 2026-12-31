@@ -93,4 +93,3 @@ void cGZDrawContextRenderToHardware_00A64A80::DrawTriangleBlt(float x, float y, 
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

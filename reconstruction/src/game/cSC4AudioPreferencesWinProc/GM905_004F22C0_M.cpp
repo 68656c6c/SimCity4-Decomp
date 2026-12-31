@@ -1,13 +1,11 @@
-//@@block 004F22C0
-typedef unsigned char undefined;
 void  ReadTunerVariables_004F22C0();
 int FUN_005fd480(...);
-extern undefined DAT_00b09884;
-extern undefined DAT_00b09888;
-extern undefined DAT_00b0988c;
-extern undefined DAT_00b21a3c;
-extern undefined DAT_00b21a40;
-extern undefined DAT_00b43ca8;
+extern unsigned char DAT_00b09884;
+extern unsigned char DAT_00b09888;
+extern unsigned char DAT_00b0988c;
+extern unsigned char DAT_00b21a3c;
+extern unsigned char DAT_00b21a40;
+extern unsigned char DAT_00b43ca8;
 
 
 

@@ -1,4 +1,3 @@
-//@@block 00682590
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,15 +5,18 @@
 #define V16 V4 V4 V4 V4
 typedef unsigned int uint;
 extern char PTR_FUN_00a80810[];
-void __cdecl FUN_0090cf63(void*);
-void* __cdecl FUN_0090cf54(uint);
+void RZSTLFree(void *block);
+void *RZSTLAlloc(unsigned size);
 struct RZS {
     void* vt; char *b, *e, *c; int x;
-    __forceinline RZS() { b = 0; e = 0; c = 0; b = (char*)FUN_0090cf54(8); e = b; c = b + 8; *b = 0; vt = PTR_FUN_00a80810; x = 0; }
-    __forceinline ~RZS() { vt = PTR_FUN_00a80810; if (b) FUN_0090cf63(b); }
+    __forceinline RZS() { b = 0; e = 0; c = 0; b = (char*)RZSTLAlloc(8); e = b; c = b + 8; *b = 0; vt = PTR_FUN_00a80810; x = 0; }
+    __forceinline ~RZS() { vt = PTR_FUN_00a80810; if (b) RZSTLFree(b); }
 };
 void __cdecl FUN_0090f574(RZS*, const char*, ...);
-struct ISpin { virtual bool QI(uint, void**); virtual int AddRef(); virtual int Release(); V4 V1 V1 virtual void SetValue(int); };
+struct ISpin { virtual bool QI(uint, void**); virtual int AddRef(); virtual int Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void SetValue(int); };
 struct IWinBase { virtual bool QI(uint, void**); };
 struct IText {
     V4 V1 virtual int f14();

@@ -1,15 +1,23 @@
 #include <vector>
-//@@block 005EC190
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct L { V1 virtual void AddRef(); virtual void Rel(); V1 V4 V4 V4 virtual void Set(unsigned p, bool b); };
-struct F_005EC190 { V16 V1 V1 virtual L *S18(unsigned char a); };
+struct L { virtual void vfn_0x00(); virtual void AddRef(); virtual void Rel();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c();
+    virtual void Set(unsigned p, bool b); };
+struct F_005EC190 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual L *S18(unsigned char a); };
 F_005EC190 *__fastcall Fn_00602160_005EC190();
 struct cSC43DPlaceableObject_005EC190 {
-    V4 V4 V1 V1 virtual bool Q_005EC190();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual bool Q_005EC190();
     char pad_0x4[0x10-4]; std::vector<unsigned> v; L *l;
     char pad_0x20[0x2c-0x20]; unsigned char flags;
     bool AddOverlay(unsigned p);

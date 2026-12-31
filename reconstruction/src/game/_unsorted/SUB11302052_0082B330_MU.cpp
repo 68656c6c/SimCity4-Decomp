@@ -1,4 +1,3 @@
-//@@block 0082B330
 struct IRenderer_0082B330 {
     virtual void v0_0082B330(); virtual void v1_0082B330(); virtual void v2_0082B330();
     virtual void Begin();                               // +0x0c
@@ -19,7 +18,7 @@ struct IRenderer_0082B330 {
     virtual void End();                                 // +0xa0
 };
 struct C82B330_0082B330 {
-    char pad_0xad[0x10]; IRenderer_0082B330 *mRenderer;
+    char unknown_0x00[0x10]; IRenderer_0082B330 *mRenderer;
     int Prepare_0082B330(unsigned a);
     bool Render(unsigned a, int target);
 };
@@ -37,4 +36,3 @@ bool C82B330_0082B330::Render(unsigned a, int target)
     return true;
 }
 #pragma code_seg()
-// submitted: wave5-c; model claude-opus-5-5

@@ -35,4 +35,3 @@ void __cdecl BlitScale8888To565b_0083E360(unsigned* spans, int n, cGZBufferSurfa
         }
     } while (--n);
 }
-// submitted: g2-a; model opus

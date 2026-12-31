@@ -1,4 +1,3 @@
-//@@block 007106C0
 #include <vector>
 char FUN_005ff510_007106C0(void*, unsigned, void*);
 struct PP_7106_007106C0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void* vfn_0xc(); };

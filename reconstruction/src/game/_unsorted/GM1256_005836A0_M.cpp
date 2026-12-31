@@ -1,4 +1,3 @@
-//@@block 005836A0
 #include <string>
 #include <vector>
 struct gm1256_RC_5836A0 { virtual void r0(); int rc; gm1256_RC_5836A0(); };

@@ -1,4 +1,3 @@
-//@@block 00556460
 // cSC4TrailerVehicle_00556460::TickFollowingCars: moves the cars behind the engine. Each car's front end is put on the path at the
 // rear end of the vehicle before it, going back through the path and the tiles already passed.
 #include <math.h>
@@ -24,7 +23,7 @@ typedef std::vector<cS3DVector3> cPathPoints_00556460;
 class cISC4PathInfo_00556460
 {
 public:
-	V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cPathPoints_00556460 *GetPath(int pathId, int);                              // +0x0c
 };
 class cISC4TrafficNetwork;
@@ -165,4 +164,3 @@ void cSC4TrailerVehicle_00556460::TickFollowingCars(float elapsed)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

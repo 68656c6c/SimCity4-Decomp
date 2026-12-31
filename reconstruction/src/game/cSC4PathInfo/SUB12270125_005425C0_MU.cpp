@@ -68,4 +68,3 @@ int cSC4PathInfo_005425C0::CopyPaths(unsigned char entry, int edge, int newEdge,
 	return count;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

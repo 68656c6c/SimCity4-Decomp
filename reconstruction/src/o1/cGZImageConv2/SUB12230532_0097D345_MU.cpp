@@ -210,5 +210,3 @@ done:
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: ploppable-llama; model claude-opus-5-5

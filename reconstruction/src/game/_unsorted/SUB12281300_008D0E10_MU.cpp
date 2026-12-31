@@ -106,4 +106,3 @@ void __cdecl TintTexture_DXT3_008D0E10(TintTarget_008D0E10 target, TintSource_00
 	} while (--last.height);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

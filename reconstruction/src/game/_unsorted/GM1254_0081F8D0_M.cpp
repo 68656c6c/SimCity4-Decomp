@@ -1,8 +1,6 @@
-//@@block 0081F8D0
 extern "C" __declspec(dllimport) int __stdcall DestroyWindow(void *h);
-void __cdecl FUN_005e5620(void *p);
 struct gm1254_W81F {
-    char pad_0xad[0x58];
+    char unknown_0x00[0x58];
     void **p58;
     bool WindowShutdown();
 };
@@ -11,7 +9,7 @@ bool gm1254_W81F::WindowShutdown()
 {
     if (p58) {
         DestroyWindow(*p58);
-        FUN_005e5620(p58);
+        operator delete(p58);
         p58 = 0;
     }
     return true;

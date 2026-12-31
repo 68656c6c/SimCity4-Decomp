@@ -1,7 +1,6 @@
 #include <string>
 #include <vector>
 #include "cRZString.h"
-//@@block 004239D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -23,7 +22,11 @@ struct Lua_004239D0 {
 struct IVec_004239D0 : std::vector<int> { void FUN_007ebd30(int*); };
 struct Outer0_004239D0 { V16 V16 V16 V4 V1 V1 V1 virtual void s55_004239D0(); };
 struct Inner_004239D0 {
-  V4 V4 V4 V1 V1 virtual void s14(int,int);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30(); virtual void vfn_0x34();
+  virtual void s14(int,int);
   virtual char Init(int);
   char pad_0x4[0x88-4];
   int f88;
@@ -34,7 +37,13 @@ struct Inner_004239D0 {
   int f194;
 };
 struct Outer_004239D0 : Outer0_004239D0, Inner_004239D0 { char Init(int); };
-struct Lock { V16 V1 V1 virtual void s18(Inner_004239D0*); virtual void s19(); };
+struct Lock {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void s18(Inner_004239D0*); virtual void s19(); };
 extern Lua_004239D0* DAT_00b43ce8_004239D0;
 extern Lock* DAT_00b207c0_004239D0;
 extern const char* DAT_00b07d48_004239D0;
@@ -148,4 +157,3 @@ char Outer_004239D0::Init(int arg)
     return ok;
 }
 #pragma code_seg()
-// submitted: wave14-d; model claude-opus-5-5

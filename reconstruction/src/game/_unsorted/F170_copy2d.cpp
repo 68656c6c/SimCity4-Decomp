@@ -309,6 +309,3 @@ template<int N> struct cF170CopyAnchor
 	}
 };
 template struct cF170CopyAnchor<0>;
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/F170_copy2d.cpp
-// merge-vas: 008EB180

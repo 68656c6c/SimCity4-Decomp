@@ -59,6 +59,3 @@ OStreambufIter_009E5940 __cdecl PutFloatDigits_009E5940(char *first, char *last,
 	return PutPadded_009E5940(first, last, out, str.flags, str.ResetWidth(), fill, '+', '-');
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora

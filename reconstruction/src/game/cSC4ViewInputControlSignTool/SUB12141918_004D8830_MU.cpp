@@ -120,5 +120,3 @@ char S_004D8830_004D8830::OnCharacter(unsigned char c)
     return 1;
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

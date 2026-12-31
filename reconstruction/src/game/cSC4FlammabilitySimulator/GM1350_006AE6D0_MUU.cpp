@@ -1,4 +1,3 @@
-//@@block 006AE6D0
 #include <list>
 struct Elem_1350_006AE6D0_006AE6D0 { int a, b, c; };
 struct Rand_1350_006AE6D0_006AE6D0 { Rand_1350_006AE6D0_006AE6D0(int seed); int d[6]; };

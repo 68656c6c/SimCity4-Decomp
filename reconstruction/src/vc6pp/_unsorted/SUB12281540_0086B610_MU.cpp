@@ -22,4 +22,3 @@ void FUN_0086b610_0086B610(float from, float to, float *in, float *out)
 	out[15] += (16.0f * step + from) * in[15];
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

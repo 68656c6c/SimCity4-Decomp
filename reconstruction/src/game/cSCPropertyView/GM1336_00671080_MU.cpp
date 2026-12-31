@@ -38,4 +38,3 @@ sPropertyInfo_00671080 &sPropertyInfo_00671080::Assign(const sPropertyInfo_00671
 	return *this;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

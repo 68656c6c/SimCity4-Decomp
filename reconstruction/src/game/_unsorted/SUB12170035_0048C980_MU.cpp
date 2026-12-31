@@ -55,4 +55,3 @@ void cFloatVector_0082CF40::reserve(unsigned count)
 	}
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

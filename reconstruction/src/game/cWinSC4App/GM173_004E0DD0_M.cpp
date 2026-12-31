@@ -69,7 +69,7 @@ struct G173_S_004E0DD0 {
     virtual void Fn();
 };
 struct G173_C_004E0DD0 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     G173_S_004E0DD0 sub;
     G173_C_004E0DD0 *Ctor_007f0a70();
 };
@@ -86,12 +86,11 @@ struct G173_T_004E0DD0 {
     bool Do();
     void Fn0099c9df(G173_S_004E0DD0 *s);
 };
-void *__cdecl GlobalHeapAlloc_005e55e0(int n);
 #pragma code_seg(".text$004E0DD0")
 bool G173_T_004E0DD0::Do()
 {
     if (ref == 0) {
-    void *m = GlobalHeapAlloc_005e55e0(0x448);
+    void *m = operator new(0x448);
     G173_C_004E0DD0 *c = m ? ((G173_C_004E0DD0 *)m)->Ctor_007f0a70() : 0;
     obj = c;
     G173_S_004E0DD0 *n = c ? &c->sub : 0;

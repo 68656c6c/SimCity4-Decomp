@@ -1,5 +1,5 @@
 struct G68N_00714660 { G68N_00714660 *next; G68N_00714660 *prev; int pad[3]; void *p14; int pad2[2]; void *p20; };
-void __cdecl G68Free_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct G68_00714660 {
 	G68N_00714660 *head;
 	void Clear();
@@ -11,9 +11,9 @@ void G68_00714660::Clear()
 	while (n != head) {
 		G68N_00714660 *cur = n;
 		n = n->next;
-		if (cur->p20) G68Free_0090CF63(cur->p20);
-		if (cur->p14) G68Free_0090CF63(cur->p14);
-		G68Free_0090CF63(cur);
+		if (cur->p20) RZSTLFree(cur->p20);
+		if (cur->p14) RZSTLFree(cur->p14);
+		RZSTLFree(cur);
 	}
 	head->next = head;
 	head->prev = head;

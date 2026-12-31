@@ -1,7 +1,7 @@
-struct G130I_0046D310 { char pad_0xad[0xf4]; int st; };
-struct G130N_0046D310 { char pad_0xad[0x14]; G130I_0046D310 it; };
+struct G130I_0046D310 { char unknown_0x00[0xf4]; int st; };
+struct G130N_0046D310 { char unknown_0x00[0x14]; G130I_0046D310 it; };
 struct G130V_0046D310 {
-    char pad_0xad[0x48];
+    char unknown_0x00[0x48];
     G130N_0046D310 *end;
     char pad_0x4c[0x98 - 0x4c];
     int cur;

@@ -1,5 +1,4 @@
 #include "cRZString.h"
-//@@block 007862B0
 extern void* PTR_FUN_00ab5494_007862B0[];
 template <class T> struct W_prmw_007862B0 { T v; W_prmw_007862B0() {} W_prmw_007862B0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_007862B0 &operator=(T x) { v = x; return *this; } };
 #include <string.h>
@@ -58,5 +57,3 @@ SubBudget_007862B0::SubBudget_007862B0() : m11c_007862B0(0), m120_007862B0(0), m
     v5 = cSLString(0x6a3ff01c, 0x8a5796d1, 1);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4SubBudgetWindow/GM1783_007862B0_MU.cpp

@@ -1,10 +1,9 @@
-//@@block 0075BEE0
 #define WP_(a,b) a##b
 #define WP(a,b) WP_(a,b)
 #define W1 virtual void WP(wslot,__COUNTER__)();
 #define W4 W1 W1 W1 W1
 #define W16 W4 W4 W4 W4
-struct cS3DCamera_BEE0_0075BEE0 { char pad_0xad[0x14]; int zoom; int rotation; void Pop(void *); };
+struct cS3DCamera_BEE0_0075BEE0 { char unknown_0x00[0x14]; int zoom; int rotation; void Pop(void *); };
 struct Rend_BEE0_0075BEE0 { W16 W16 W4 W4 W1 W1 virtual int GetTerrainType(); W16 W4 W4 virtual void SetRect(void *); };
 extern int g_b0d6fc_0075BEE0;
 extern int g_b4c70c_0075BEE0;
@@ -13,7 +12,7 @@ extern bool g_b0d719_0075BEE0;
 extern bool g_b4c741_0075BEE0;
 extern char g_b4c800_0075BEE0[];
 struct cSTETerrainView3D_0075BEE0 {
-    char pad_0xad[0x20];
+    char unknown_0x00[0x20];
     Rend_BEE0_0075BEE0 *rend;
     char pad_0x24[0x31 - 0x24];
     bool inited;

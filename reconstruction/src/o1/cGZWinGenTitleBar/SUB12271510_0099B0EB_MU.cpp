@@ -13,9 +13,9 @@ template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_0099B0EB<N>) = 0
 template <> struct Fill<0> {};
 
 // (the service 0x22C2EB1F: slot 0x8C looks up a localised string by id)
-class cISvcB_0099B0EB : public Fill<0x1c / 4>
-{
-public:
+class cISvcB_0099B0EB { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
 	virtual void *m1c_0099B0EB(unsigned id) = 0;
 	virtual void s20_0099B0EB(); virtual void s24_0099B0EB(); virtual void s28_0099B0EB(); virtual void s2c_0099B0EB(); virtual void s30_0099B0EB(); virtual void s34_0099B0EB();
 	virtual void s38_0099B0EB(); virtual void s3c_0099B0EB(); virtual void s40_0099B0EB(); virtual void s44_0099B0EB(); virtual void s48_0099B0EB(); virtual void s4c_0099B0EB();
@@ -85,4 +85,3 @@ bool cGZWinGenTitleBar_0099B0EB::calc_display_caption()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

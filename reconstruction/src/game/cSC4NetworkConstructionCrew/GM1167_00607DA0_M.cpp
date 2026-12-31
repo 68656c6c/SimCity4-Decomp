@@ -1,11 +1,9 @@
-//@@block 00607DA0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-void FUN_0090cf63(void *);
+void RZSTLFree(void *block);
 struct V845n { V1 V1 virtual void Release(); V16 V16 V4 V4 V4 V1 virtual int GetId(); };
 struct LN845n { LN845n *next; LN845n *prev; V845n *val; };
 struct It845n {
@@ -57,7 +55,7 @@ void Crew845n::DoOccupantRemoved(int id)
                         LN845n *pv = q->prev;
                         pv->next = nx;
                         nx->prev = pv;
-                        FUN_0090cf63(q);
+                        RZSTLFree(q);
                     }
                     break;
                 }
@@ -74,7 +72,7 @@ void Crew845n::DoOccupantRemoved(int id)
             LN845n *pv = q->prev;
             pv->next = nx;
             nx->prev = pv;
-            FUN_0090cf63(q);
+            RZSTLFree(q);
             return;
         }
     }

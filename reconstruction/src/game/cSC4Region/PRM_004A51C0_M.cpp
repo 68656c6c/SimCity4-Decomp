@@ -207,4 +207,3 @@ void cCityList_004A51C0::MoveCityFiles()
 	}
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

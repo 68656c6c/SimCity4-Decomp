@@ -1,4 +1,3 @@
-//@@block 00610120
 // cSC4NetworkLotManager_00610120::Init (vtable slot 3)
 // codegen-only: the original stores one vtable pointer in the message string (see gzcom.h). With the
 // plain headers there is a second store before it (tested in this file, 0.044 instead of 0.041).
@@ -135,4 +134,3 @@ bool cSC4NetworkLotManager_00610120::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

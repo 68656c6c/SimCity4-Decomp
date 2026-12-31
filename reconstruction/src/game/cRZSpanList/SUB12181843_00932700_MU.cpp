@@ -60,4 +60,3 @@ void cSpanList_00932700::FillPolygon(const float *points, int32_t count)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -21,7 +21,7 @@ struct G46Y_006D5170_Obj {
 };
 void __cdecl G46Y_005DAFF0(G46Y_006D5170_Obj *o, int *x);
 struct G46Y_006D5170 {
-  char pad_0xad[0x10];
+  char unknown_0x00[0x10];
   int f10;
   int f14;
   bool Write(G46Y_006D5170_Obj *o);

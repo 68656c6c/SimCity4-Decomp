@@ -1,4 +1,3 @@
-//@@block 00695E50
 struct E5E50 { int a, b, c; };
 typedef bool (*Pred5E50)(const E5E50&);
 #pragma code_seg(".text$00695E50")

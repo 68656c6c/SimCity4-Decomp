@@ -2,20 +2,26 @@
 #define V1(a) virtual void a();
 #define V4(a) V1(a##0) V1(a##1) V1(a##2) V1(a##3)
 #define V16(a) V4(a##0) V4(a##1) V4(a##2) V4(a##3)
-struct Sa_006C95E0 { V4(s) V1(s4) virtual int Create(unsigned c, unsigned i, void *out); };
-struct Sb_006C95E0 { V1(a0) V1(a1) V1(a2) virtual void *Alloc(int n); virtual void Free(void *p); };
+struct Sa_006C95E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int Create(unsigned c, unsigned i, void *out); };
+struct Sb_006C95E0 { virtual void a0(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *Alloc(int n); virtual void Free(void *p); };
 struct Hold_006C95E0 { Sb_006C95E0 *p; void F_00411870(); };
 Sa_006C95E0 *__cdecl GetSrv_8793EC();
 extern Sb_006C95E0 *g_B207E4;
 #define GETA(G) if (!G) { Hold_006C95E0 hd; hd.p = 0; Sa_006C95E0 *s = GetSrv_8793EC(); if (s) s->Create(0x3ae4bea3, 0x3ae4beab, &hd.p); G = hd.p; hd.F_00411870(); }
-struct B_006C95E0 { V1(b0) V1(b1) virtual void Release(); V4(bx) V1(by) V1(bz) virtual unsigned Val(); };
-struct U_006C95E0 { virtual bool Qi(unsigned id, B_006C95E0 **out); V1(u1) virtual void Release(); };
+struct B_006C95E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual unsigned Val(); };
+struct U_006C95E0 { virtual bool Qi(unsigned id, B_006C95E0 **out); virtual void vfn_0x04(); virtual void Release(); };
 struct Nd_006C95E0 { Nd_006C95E0 *next, *prev; U_006C95E0 *val; };
 struct L_006C95E0 { Nd_006C95E0 *h; void Dtor_00413e60(); };
 struct Q_006C95E0 { V1(a0) virtual void AddRef(); V16(b) V16(c) V1(d0) V1(d1) V1(d2) virtual bool Find(L_006C95E0 *l, cS3DVector3 *a, cS3DVector3 *b, unsigned id, int n); };
 extern Q_006C95E0 *g_B43D0C;
 struct S_006C95E0 {
-	char pad_0xad[0x28];
+	char unknown_0x00[0x28];
 	Q_006C95E0 *q;
 	B_006C95E0 *GetFoundationByPosition(unsigned k, float x, float z);
 };

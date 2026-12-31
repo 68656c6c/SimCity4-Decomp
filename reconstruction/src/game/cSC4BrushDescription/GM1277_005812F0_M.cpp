@@ -1,4 +1,3 @@
-//@@block 005812F0
 typedef unsigned int uint;
 #define A(x) ((uint)&x)
 struct gm1277_I581 { virtual void x0() = 0; };

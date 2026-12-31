@@ -1,21 +1,38 @@
-//@@block 004BEDD0
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 struct Vec_4BEDD0_004BEDD0 { unsigned *b; unsigned *e; unsigned *c; };
 struct K_4BEDD0_004BEDD0 { int a, b, c; };
-struct Ob_4BEDD0_004BEDD0 { V1 V1 virtual void Release(); V4 virtual void *props(); };
-struct Cfg_4BEDD0_004BEDD0 { V16 V4 V4 virtual int f24(); };
-struct M10_4BEDD0_004BEDD0 { V16 V4 V4 V1 V1 V1 virtual void f27(int, Vec_4BEDD0_004BEDD0 *); };
-struct M14_4BEDD0_004BEDD0 { V1 V1 V1 virtual bool f3(K_4BEDD0_004BEDD0 *, unsigned, Ob_4BEDD0_004BEDD0 **, int, int); };
-struct M18_4BEDD0_004BEDD0 { V4 V4 V4 V1 V1 virtual bool f14(unsigned, K_4BEDD0_004BEDD0 *); };
+struct Ob_4BEDD0_004BEDD0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void *props(); };
+struct Cfg_4BEDD0_004BEDD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual int f24(); };
+struct M10_4BEDD0_004BEDD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void f27(int, Vec_4BEDD0_004BEDD0 *); };
+struct M14_4BEDD0_004BEDD0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool f3(K_4BEDD0_004BEDD0 *, unsigned, Ob_4BEDD0_004BEDD0 **, int, int); };
+struct M18_4BEDD0_004BEDD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual bool f14(unsigned, K_4BEDD0_004BEDD0 *); };
 char FUN_005fd390_004BEDD0(void *, unsigned, bool *);
-void FUN_0090cf63_004BEDD0(void *);
+void RZSTLFree(void *block);
 struct cSC4LotConfigurationFilterMonopoly {
     char pad_u1[0xc];
     char off;
@@ -49,14 +66,11 @@ bool cSC4LotConfigurationFilterMonopoly::IsLotConfigurationIncluded(Cfg_4BEDD0_0
                     unsigned a_7 = v.b[i];
                     k.a = 0;
                     k.b = 0;
-                    K_4BEDD0_004BEDD0 * a_24 = &k;
                     k.c = 0;
-                    K_4BEDD0_004BEDD0 * a_455 = &k;
                     bool found = false;
-                    if (m18->f14(a_7, a_24) && m14->f3(a_455, 0xa52160f5, &ob, 0, 0))
+                    if (m18->f14(a_7, &k) && m14->f3(&k, 0xa52160f5, &ob, 0, 0))
                     {
-                        bool * a_46 = &found;
-                        FUN_005fd390_004BEDD0(ob->props(), 0x2781283f, a_46);
+                        FUN_005fd390_004BEDD0(ob->props(), 0x2781283f, &found);
                         ob->Release();
                     }
                     if (found)
@@ -65,13 +79,13 @@ bool cSC4LotConfigurationFilterMonopoly::IsLotConfigurationIncluded(Cfg_4BEDD0_0
                         {
                             return false;
                         }
-                        FUN_0090cf63_004BEDD0(v.b);
+                        RZSTLFree(v.b);
                         return false;
                     }
                 }
                 if (v.b)
                 {
-                    FUN_0090cf63_004BEDD0(v.b);
+                    RZSTLFree(v.b);
                 }
             }
         }

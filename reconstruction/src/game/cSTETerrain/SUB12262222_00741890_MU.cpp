@@ -16,4 +16,3 @@ void cSTETerrain_00741890::HideOddTriangle(unsigned x, unsigned z, bool hide)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

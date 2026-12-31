@@ -90,4 +90,3 @@ void cOwner_005BD910::Stop(int immediate)
 	running = false;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

@@ -25,4 +25,3 @@ void cSC4LotSafeIterator_0072C810::InsertLotAtSafeIterator(cISC4Lot_0072C810* co
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

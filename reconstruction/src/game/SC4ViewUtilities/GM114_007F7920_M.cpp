@@ -26,6 +26,3 @@ void G272Cam::M(cS3DVector3 *v) {
   Other_007F6710(v);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// merge-into: src/game/SC4ViewUtilities/GM114_007F7920_M.cpp
-// merge-vas: 007F8390

@@ -1,19 +1,21 @@
-//@@block 0057C460
 #include <list>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct PbEff_0057C460 { V1 V1 virtual void Release(); V1 virtual void Stop(int); };
+struct PbEff_0057C460 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void Stop(int); };
 struct PbItem_0057C460 { char pad[0x1c]; PbEff_0057C460 *eff; };
-struct PbRef_0057C460 { V1 V1 virtual void Release(); };
-struct PbObj_0057C460 { V1 V1 virtual void Release(); int pad[2]; PbRef_0057C460 *r0c; };
-struct PbA_0057C460 { V1 int a4; };
-struct PbC_0057C460 { V1 };
-struct PbB_0057C460 { V1 virtual bool Shutdown(); };
-struct PbHost_0057C460 { V4 V1 V1 virtual void Unreg(PbC_0057C460 *who, unsigned id); };
-struct PbQ0_0057C460 { V1 V1 virtual void Release(); int pad; };
-struct PbQ1_0057C460 { V4 V4 V1 virtual void Remove(PbB_0057C460 *who); };
+struct PbRef_0057C460 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
+struct PbObj_0057C460 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); int pad[2]; PbRef_0057C460 *r0c; };
+struct PbA_0057C460 { virtual void vfn_0x00(); int a4; };
+struct PbC_0057C460 { virtual void vfn_0x00(); };
+struct PbB_0057C460 { virtual void vfn_0x00(); virtual bool Shutdown(); };
+struct PbHost_0057C460 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Unreg(PbC_0057C460 *who, unsigned id); };
+struct PbQ0_0057C460 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); int pad; };
+struct PbQ1_0057C460 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void Remove(PbB_0057C460 *who); };
 struct PbQ_0057C460 : PbQ0_0057C460, PbQ1_0057C460 { };
 extern PbHost_0057C460 *DAT_00b43ccc_0057C460;
 PbHost_0057C460 *__cdecl FUN_00602600_0057C460();

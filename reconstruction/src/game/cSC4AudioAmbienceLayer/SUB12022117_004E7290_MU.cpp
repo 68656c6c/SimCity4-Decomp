@@ -1,4 +1,3 @@
-//@@block 004E7290
 #include <list>
 #include <string>
 #include "cRZString.h"
@@ -66,4 +65,3 @@ cSC4AudioAmbienceLayer_004E7290::cSC4AudioAmbienceLayer_004E7290(int layerId)
 {
 }
 #pragma code_seg()
-// submitted: exp-a; model claude-opus-5-5

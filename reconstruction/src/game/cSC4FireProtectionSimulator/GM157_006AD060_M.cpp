@@ -1,4 +1,3 @@
-#define D4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 struct G157O_006AD060 {
     virtual void a0();
     virtual void AddRef();
@@ -8,7 +7,11 @@ struct G157O_006AD060 {
     virtual void M14(unsigned v);
     virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11();
     virtual void M30(int o);
-    D4(a) D4(b) D4(c) D4(d) D4(e)
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
     virtual void M84(int o);
 };
 struct G157L_006AD060 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
@@ -28,7 +31,7 @@ struct G157R_006AD060 {
     virtual void r40(); virtual void r41(); virtual void r42(); virtual void r43(); virtual void r44(); virtual void r45(); virtual void r46(); virtual void r47(); virtual void r48(); virtual void r49();
     virtual G157P_006AD060 *R50(); };
 struct G157B_006AD060 {
-    char pad_0xad[0x6c]; G157R_006AD060 *r; G157L_006AD060 *l; char pad_0x74[0xa4-0x74]; bool f_a4; char pad_0xad3[3]; unsigned fa8;
+    char unknown_0x00[0x6c]; G157R_006AD060 *r; G157L_006AD060 *l; char pad_0x74[0xa4-0x74]; bool f_a4; char unknown_0xa5[3]; unsigned fa8;
     bool BeginStrike(int a);
 };
 #pragma code_seg(".text$006AD060")

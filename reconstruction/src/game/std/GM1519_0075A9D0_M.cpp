@@ -1,4 +1,3 @@
-//@@block 0075A9D0
 #include <list>
 struct G1519X_0075A9D0 { int a, b; bool operator==(const G1519X_0075A9D0 &) const; bool operator<(const G1519X_0075A9D0 &) const; };
 struct G1519E_0075A9D0 { unsigned long k; std::list<G1519X_0075A9D0> l; bool operator==(const G1519E_0075A9D0 &) const; bool operator<(const G1519E_0075A9D0 &) const; };

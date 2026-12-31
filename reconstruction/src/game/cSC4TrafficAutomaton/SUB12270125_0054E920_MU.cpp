@@ -100,4 +100,3 @@ bool cSC4PathAutomaton_0054E920::StartTrip(cNetworkOccupant_0054E920 *occupant, 
 	return started;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

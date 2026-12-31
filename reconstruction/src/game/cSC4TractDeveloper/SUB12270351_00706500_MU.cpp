@@ -1,4 +1,3 @@
-//@@block 00706500
 #include <vector>
 #include "cISC4Lot.h"
 #include "cISC4ZoneManager.h"
@@ -290,4 +289,3 @@ int cSC4TractDeveloper_00706500::IsLotConfigurationCompatible(cSC4LotConfigurati
     return 0x1b;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

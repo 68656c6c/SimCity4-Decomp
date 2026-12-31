@@ -1,16 +1,15 @@
-//@@block 007C55C0
 #include <vector>
 void *operator new(unsigned int);
 void operator delete(void *);
-struct El_007C55C0 { char pad_0xad[6]; unsigned short flags; };
-struct Cell_007C55C0 { char pad_0xad[0xc]; unsigned short flags; short pad2; };
+struct El_007C55C0 { char unknown_0x00[6]; unsigned short flags; };
+struct Cell_007C55C0 { char unknown_0x00[0xc]; unsigned short flags; short pad2; };
 struct Grid_007C55C0 {
-    int count; char pad_0xad[0x10];
+    int count; char unknown_0x04[0x10];
     std::vector<std::vector<Cell_007C55C0> > rows;
     void GetAllElements(El_007C55C0 **out, int *n);
 };
 struct Render3D_007C55C0 {
-    char pad_0xad[0x120]; Grid_007C55C0 *grid;
+    char unknown_0x00[0x120]; Grid_007C55C0 *grid;
     bool ShouldGo_007C55C0(El_007C55C0 *e);
     void Refresh();
 };

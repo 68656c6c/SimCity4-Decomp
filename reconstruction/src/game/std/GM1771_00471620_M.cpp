@@ -1,4 +1,3 @@
-//@@block 00471620
 #include <vector>
 struct T { char a; char b; int c[13];
   __forceinline T(const T& o) {

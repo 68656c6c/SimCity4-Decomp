@@ -1,4 +1,3 @@
-//@@block 00599B60
 #include <vector>
 typedef unsigned int uint;
 struct FV { float *b, *e, *c; char Erase(float *, float *); void Ins(float *, float *, float *, unsigned, unsigned); };
@@ -16,8 +15,7 @@ __declspec(noreturn) void __stdcall THROW_8(char *, void *);
 void __stdcall FUN_00599b60(Src *s, Obj *o)
 {
     char l[28];
-    Src * c_71 = s;
-    FUN_0067a660(&DAT_00b22d2c, c_71, 1);
+    FUN_0067a660(&DAT_00b22d2c, s, 1);
     FV *v = &o->v;
     v->Erase(v->b, v->e);
     FV c_27 = o->v;
@@ -27,8 +25,7 @@ void __stdcall FUN_00599b60(Src *s, Obj *o)
         do
         {
             char * c_49 = *(char * *)&s->base;
-            char * c_17 = c_49;
-            float x = ParseFloat_0067BBA0(c_17 + DAT_00b22d2c.first[i] * 20);
+            float x = ParseFloat_0067BBA0(c_49 + DAT_00b22d2c.first[i] * 20);
             ((std::vector<float>*)v)->push_back(x);
             i++;
         }
@@ -36,8 +33,7 @@ void __stdcall FUN_00599b60(Src *s, Obj *o)
     }
     if (FUN_0067a7d0(&DAT_00b22d2c, s, DAT_00aa0228, 1))
     {
-        char * c_4 = s->base;
-        char * a_224 = c_4 + DAT_00b22d2c.first[0] * 20;
+        char * a_224 = s->base + DAT_00b22d2c.first[0] * 20;
         float f = ParseFloat_0067BBA0(a_224);
         if (f < 0.0f || f > 1.0f)
         {
@@ -53,12 +49,3 @@ void __stdcall FUN_00599b60(Src *s, Obj *o)
     }
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/_unsorted/GM1213_00599B60_M.cpp

@@ -1,4 +1,3 @@
-//@@block 00545B10
 // cSC4Pedestrian_00545B10::DoCrowdTick: moves a member of a crowd towards the target of the crowd and picks a new destination
 // when its path is used up.
 #include <math.h>
@@ -36,12 +35,13 @@ struct cS3DVector3_00545B10
 #define V1 virtual void VP(vslot_, __COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
 class cISC4Path_00545B10
 {
 public:
-	V4 V4 V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual int GetSegment();                                   // +0x2c
 	virtual int GetSegmentCount();                              // +0x30
 };
@@ -135,4 +135,3 @@ bool cSC4Pedestrian_00545B10::DoCrowdTick(float elapsed)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

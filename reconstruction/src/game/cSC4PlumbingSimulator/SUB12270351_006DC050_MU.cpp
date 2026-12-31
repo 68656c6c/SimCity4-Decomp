@@ -1,4 +1,3 @@
-//@@block 006DC050
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,26 +6,47 @@
 #define V64 V16 V16 V16 V16
 typedef unsigned int uint;
 struct P2_006DC050 { V64 virtual char s64(); };
-struct Prop_006DC050 { V4 V1 virtual P2_006DC050* s5(); };
-struct PH_006DC050 { V4 V4 V1 virtual Prop_006DC050* s9(uint); };
+struct Prop_006DC050 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual P2_006DC050* s5(); };
+struct PH_006DC050 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Prop_006DC050* s9(uint); };
 struct Occup_006DC050 { V64 V1 virtual char s65(); virtual char s66(); };
 struct cISC4LotManager_006DC050;
-struct Build { V4 V1 V1 virtual PH_006DC050* s6(); };
-struct cISC4LotManager_006DC050 { V4 V4 V4 V1 V1 virtual Occup_006DC050* s14(Build*); };
-struct Grid_006DC050 { V4 V4 virtual void s8(int, int, uint*); };
-struct Clock_006DC050 { V4 V4 V1 V1 virtual float* s10(); };
+struct Build {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual PH_006DC050* s6(); };
+struct cISC4LotManager_006DC050 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual Occup_006DC050* s14(Build*); };
+struct Grid_006DC050 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void s8(int, int, uint*); };
+struct Clock_006DC050 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual float* s10(); };
 extern cISC4LotManager_006DC050* DAT_00b43d08_006DC050;
 extern float DAT_00b49b44_006DC050;
-void FUN_0090cf63_006DC050(void*);
+void RZSTLFree(void *block);
 struct Curve_006DC050 {
     float* b; int p[3];
     Curve_006DC050* FUN_007d0410();
     char FUN_005f4620(Prop_006DC050*);
     float FUN_005f4250(float);
-    ~Curve_006DC050() { if (b) FUN_0090cf63_006DC050(b); }
+    ~Curve_006DC050() { if (b) RZSTLFree(b); }
 };
 char FUN_005fd4f0_006DC050(PH_006DC050*, uint, int*);
-void FUN_0090cf63_006DC050(void*);
 struct LNode_006DC050 { LNode_006DC050* next; int p; int x; int z; char p1[0x14]; int cap; int out; float factor; char bad; char p2[3]; Build* b; };
 struct Sim_006DC050 {
     char p0[0x24]; Grid_006DC050* grid; char p1[0xa0 - 0x28]; uint total; Clock_006DC050* clock; int p2; int r0; int r1; uint pct; uint lim; LNode_006DC050* list;
@@ -119,6 +139,3 @@ void Sim_006DC050::UpdateWaterProduction()
     }
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 00726780
 struct E726 { int k; float a; float b; };
 __forceinline bool Less726(const E726& x, const E726& y)
 {

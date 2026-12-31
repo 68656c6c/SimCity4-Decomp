@@ -1,4 +1,3 @@
-//@@block 007A0D50
 #include <map>
 #include <list>
 #include <string>
@@ -45,7 +44,7 @@ struct gm1213_Obj7A : gm1213_Pre7A {
     int f998, f99c;
     int f9a0, f9a4, f9a8;
     char f9ac;
-    char pad_0xad9ad[8];
+    char unknown_0x9ad[8];
     char f9b5, f9b6;
     int f9b8, f9bc, f9c0, f9c4;
     gm1213_LS l;            // 0x9c8

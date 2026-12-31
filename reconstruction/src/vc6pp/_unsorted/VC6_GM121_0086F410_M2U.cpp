@@ -1,5 +1,5 @@
 // flags: vc6pp
-struct A121_0086F410_0086F410 { char pad_0xad[2]; char kind; };
+struct A121_0086F410_0086F410 { char unknown_0x00[2]; char kind; };
 extern int DAT_00b53c20_0086F410;
 extern char DAT_00b53020_0086F410[];
 extern char *DAT_00b53008_0086F410;

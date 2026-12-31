@@ -111,4 +111,3 @@ cWindow_0099AF6E::~cWindow_0099AF6E()
 	Shutdown();
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

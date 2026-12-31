@@ -1,4 +1,3 @@
-//@@block 00657860
 struct G223O_00657860_00657860 {
   virtual void v0_00657860();
   virtual void v1_00657860();

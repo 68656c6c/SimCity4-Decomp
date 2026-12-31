@@ -74,4 +74,3 @@ void __cdecl FUN_005ba890_005BA890(Body_005BA890 *a, Body_005BA890 *b, V2_005BA8
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

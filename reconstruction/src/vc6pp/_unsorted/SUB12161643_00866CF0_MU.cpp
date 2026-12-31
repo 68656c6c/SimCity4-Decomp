@@ -56,7 +56,3 @@ int FUN_00866cf0_00866CF0(Ent_00866CF0 *e, int key)
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5
-// improves: 00866CF0
-
-// submitted: ploppable-llama; model claude-opus-5-5

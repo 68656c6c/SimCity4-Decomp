@@ -1,4 +1,3 @@
-//@@block 0072FF80
 #include <map>
 struct cSC4ZoneDeveloper_0072FF80 {
     struct BoundaryLotTextureRule_0072FF80 { int texture; char rotation_0072FF80, flip; BoundaryLotTextureRule_0072FF80() : texture(0), rotation_0072FF80(0), flip(0) {} };
@@ -61,4 +60,3 @@ void cSC4ZoneDeveloper_0072FF80::InitBoundaryRules()
     BR_0072FF80(0x1121, 0x2300, 2, 0)
 }
 #undef BR
-// submitted: wave19-b; model claude-opus-5-5

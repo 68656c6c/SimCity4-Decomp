@@ -5,7 +5,7 @@ struct G142L_006F9600 {
 };
 struct G142V_006F9600 { G142L_006F9600* b; G142L_006F9600* e; unsigned size() const { return e - b; } G142L_006F9600& operator[](unsigned i) { return b[i]; } };
 struct G142_006F9600 {
-  char pad_0xad[0x1a0]; G142L_006F9600 l0; char pad_0xad2[0x10]; G142V_006F9600 v;
+  char unknown_0x00[0x1a0]; G142L_006F9600 l0; char unknown_0x1a4[0x10]; G142V_006F9600 v;
   unsigned GetHospitalBuildingCount();
 };
 #pragma code_seg(".text$006F9600")

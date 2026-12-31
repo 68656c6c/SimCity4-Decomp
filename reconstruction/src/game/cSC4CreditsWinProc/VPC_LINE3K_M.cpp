@@ -129,7 +129,6 @@ extern char VT_00ac1668;
 extern char VT_00ac1694;
 extern char VT_00ac16c8;
 extern int G4_00b4e1dc;
-int __cdecl F_005e55e0(int);
 int __cdecl F_005e5620(int);
 int __cdecl F_0090cf63(int);
 struct R_0_1 {  virtual int f(int); };
@@ -365,7 +364,7 @@ struct V_007BE740 { int m(); };
 #pragma code_seg(".text$007BE740")
 int V_007BE740::m()
 {
-    int r1 = F_005e55e0(0x114);
+    int r1 = (int)operator new(0x114);
     if (r1) {
         int r2 = ((T_009c19c8*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00aba190;
@@ -415,7 +414,7 @@ struct V_008005B0 { int m(); };
 #pragma code_seg(".text$008005B0")
 int V_008005B0::m()
 {
-    int r1 = F_005e55e0(0x10);
+    int r1 = (int)operator new(0x10);
     if (r1) {
         int r2 = ((T_0097564d*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abd324;
@@ -447,7 +446,7 @@ struct V_00800E30 { int m(); };
 #pragma code_seg(".text$00800E30")
 int V_00800E30::m()
 {
-    int r1 = F_005e55e0(0x20);
+    int r1 = (int)operator new(0x20);
     if (r1) {
         *(int*)r1 = (int)&VT_00abd428;
         int r2 = ((T_0091de0f*)(void*)(int)((char*)r1 + 4))->m(0x1AC0E11B, 0x130EE8);
@@ -491,7 +490,7 @@ struct V_00804050 { int m(); };
 #pragma code_seg(".text$00804050")
 int V_00804050::m()
 {
-    int r1 = F_005e55e0(0x10);
+    int r1 = (int)operator new(0x10);
     if (r1) {
         int r2 = ((T_0097564d*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abd594;
@@ -535,7 +534,7 @@ struct V_0080BD70 { int m(); };
 #pragma code_seg(".text$0080BD70")
 int V_0080BD70::m()
 {
-    int r1 = F_005e55e0(0xA0);
+    int r1 = (int)operator new(0xA0);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abd9d8;
@@ -551,7 +550,7 @@ struct V_0080BDC0 { int m(); };
 #pragma code_seg(".text$0080BDC0")
 int V_0080BDC0::m()
 {
-    int r1 = F_005e55e0(0xA0);
+    int r1 = (int)operator new(0xA0);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abdaf8;
@@ -567,7 +566,7 @@ struct V_0080BE10 { int m(); };
 #pragma code_seg(".text$0080BE10")
 int V_0080BE10::m()
 {
-    int r1 = F_005e55e0(0xA0);
+    int r1 = (int)operator new(0xA0);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abdc18;
@@ -583,7 +582,7 @@ struct V_0080BF30 { int m(); };
 #pragma code_seg(".text$0080BF30")
 int V_0080BF30::m()
 {
-    int r1 = F_005e55e0(0xA8);
+    int r1 = (int)operator new(0xA8);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abdd38;
@@ -600,7 +599,7 @@ struct V_0080C0A0 { int m(); };
 #pragma code_seg(".text$0080C0A0")
 int V_0080C0A0::m()
 {
-    int r1 = F_005e55e0(0xA8);
+    int r1 = (int)operator new(0xA8);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abde58;
@@ -617,7 +616,7 @@ struct V_0080C2C0 { int m(); };
 #pragma code_seg(".text$0080C2C0")
 int V_0080C2C0::m()
 {
-    int r1 = F_005e55e0(0xA8);
+    int r1 = (int)operator new(0xA8);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abdf78;
@@ -635,7 +634,7 @@ struct V_0080C360 { int m(); };
 #pragma code_seg(".text$0080C360")
 int V_0080C360::m()
 {
-    int r1 = F_005e55e0(0xA0);
+    int r1 = (int)operator new(0xA0);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abe098;
@@ -651,7 +650,7 @@ struct V_0080C540 { int m(); };
 #pragma code_seg(".text$0080C540")
 int V_0080C540::m()
 {
-    int r1 = F_005e55e0(0xA0);
+    int r1 = (int)operator new(0xA0);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abe1b8;
@@ -667,7 +666,7 @@ struct V_0080C600 { int m(); };
 #pragma code_seg(".text$0080C600")
 int V_0080C600::m()
 {
-    int r1 = F_005e55e0(0xA8);
+    int r1 = (int)operator new(0xA8);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abe2d8;
@@ -684,7 +683,7 @@ struct V_0080C660 { int m(); };
 #pragma code_seg(".text$0080C660")
 int V_0080C660::m()
 {
-    int r1 = F_005e55e0(0xA0);
+    int r1 = (int)operator new(0xA0);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abe3f8;
@@ -700,7 +699,7 @@ struct V_0080C6B0 { int m(); };
 #pragma code_seg(".text$0080C6B0")
 int V_0080C6B0::m()
 {
-    int r1 = F_005e55e0(0xA0);
+    int r1 = (int)operator new(0xA0);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abe518;
@@ -716,7 +715,7 @@ struct V_0080C700 { int m(); };
 #pragma code_seg(".text$0080C700")
 int V_0080C700::m()
 {
-    int r1 = F_005e55e0(0xA0);
+    int r1 = (int)operator new(0xA0);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abe638;
@@ -732,7 +731,7 @@ struct V_0080C850 { int m(); };
 #pragma code_seg(".text$0080C850")
 int V_0080C850::m()
 {
-    int r1 = F_005e55e0(0xA8);
+    int r1 = (int)operator new(0xA8);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abe758;
@@ -749,7 +748,7 @@ struct V_0080C8E0 { int m(); };
 #pragma code_seg(".text$0080C8E0")
 int V_0080C8E0::m()
 {
-    int r1 = F_005e55e0(0xA0);
+    int r1 = (int)operator new(0xA0);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abe878;
@@ -765,7 +764,7 @@ struct V_0080EA30 { int m(); };
 #pragma code_seg(".text$0080EA30")
 int V_0080EA30::m()
 {
-    int r1 = F_005e55e0(0xA0);
+    int r1 = (int)operator new(0xA0);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abebc8;
@@ -781,7 +780,7 @@ struct V_0080EB30 { int m(); };
 #pragma code_seg(".text$0080EB30")
 int V_0080EB30::m()
 {
-    int r1 = F_005e55e0(0xA8);
+    int r1 = (int)operator new(0xA8);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abece8;
@@ -798,7 +797,7 @@ struct V_0080ED10 { int m(); };
 #pragma code_seg(".text$0080ED10")
 int V_0080ED10::m()
 {
-    int r1 = F_005e55e0(0xA8);
+    int r1 = (int)operator new(0xA8);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abee08;
@@ -816,7 +815,7 @@ struct V_0080EDB0 { int m(); };
 #pragma code_seg(".text$0080EDB0")
 int V_0080EDB0::m()
 {
-    int r1 = F_005e55e0(0xA0);
+    int r1 = (int)operator new(0xA0);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abef28;
@@ -832,7 +831,7 @@ struct V_0080EE00 { int m(); };
 #pragma code_seg(".text$0080EE00")
 int V_0080EE00::m()
 {
-    int r1 = F_005e55e0(0xA0);
+    int r1 = (int)operator new(0xA0);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abf048;
@@ -848,7 +847,7 @@ struct V_0080EE60 { int m(); };
 #pragma code_seg(".text$0080EE60")
 int V_0080EE60::m()
 {
-    int r1 = F_005e55e0(0xA0);
+    int r1 = (int)operator new(0xA0);
     if (r1) {
         int r2 = ((T_0080cc50*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00abf168;

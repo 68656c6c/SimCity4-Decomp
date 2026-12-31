@@ -127,5 +127,3 @@ int ReadDeltaXY_008A2180(InputStream_008A2180 *in, short *dx, short *dy)
 }
 #pragma code_seg()
 #pragma code_seg()
-
-// submitted: noratheexplora

@@ -203,4 +203,3 @@ bool cGZWinGrid_009AB8FE::ClearCellFormat(int32_t column, int32_t row)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

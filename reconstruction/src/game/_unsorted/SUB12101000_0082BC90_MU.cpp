@@ -18,7 +18,7 @@ struct Fw_0082BC90_0082BC90 { virtual void s0_0082BC90(); virtual void s1(); vir
 Fw_0082BC90_0082BC90 *RZGetFramework();
 struct Base1_0082BC90_0082BC90 { virtual void a0_0082BC90(); };
 struct D_0082BC90_0082BC90 : Base1_0082BC90_0082BC90, Hook_0082BC90_0082BC90 {
-    char pad_0xad[0x18];
+    char unknown_0x08[0x18];
     std::list<ARC_0082BC90_0082BC90<IUnk_0082BC90_0082BC90> > l;
     virtual bool F();
 };
@@ -33,4 +33,3 @@ bool D_0082BC90_0082BC90::F()
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

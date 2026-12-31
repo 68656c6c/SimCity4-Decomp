@@ -1,7 +1,7 @@
 #include "cS3DVector3.h"
 #pragma intrinsic(sqrt)
 extern const float DAT_00b0a00c_00545360;
-struct N545_00545360 { char pad_0xad[0x40]; cS3DVector3 pos; void F(const cS3DVector3 &in, cS3DVector3 &out); };
+struct N545_00545360 { char unknown_0x00[0x40]; cS3DVector3 pos; void F(const cS3DVector3 &in, cS3DVector3 &out); };
 #pragma code_seg(".text$00545360")
 void N545_00545360::F(const cS3DVector3 &in, cS3DVector3 &out)
 {

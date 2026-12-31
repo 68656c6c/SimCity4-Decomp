@@ -1,6 +1,5 @@
 #include <string>
 #include <map>
-//@@block 0080E4F0
 struct IS_80E4F0_0080E4F0 {
     virtual bool QueryInterface(unsigned id, void **pp);
     virtual unsigned AddRef();
@@ -46,4 +45,3 @@ Obj_80E4F0_0080E4F0 *M_80E4F0_0080E4F0::Find(IS_80E4F0_0080E4F0 *name)
     return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora

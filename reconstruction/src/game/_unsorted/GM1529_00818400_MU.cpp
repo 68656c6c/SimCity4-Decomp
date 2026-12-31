@@ -1,4 +1,3 @@
-//@@block 00818400
 struct Tag84_00818400 {};
 struct SL84_00818400 {
     char* b; char* e; char* c;

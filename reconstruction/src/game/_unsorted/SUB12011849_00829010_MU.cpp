@@ -23,4 +23,3 @@ void Blit1555To8888_00829010_00829010(int w, int h, Surf_00829010_00829010 dst, 
 	} while (--h);
 }
 #pragma code_seg()
-// submitted: wave7-d; model claude-opus-5-5

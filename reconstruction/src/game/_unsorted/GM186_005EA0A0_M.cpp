@@ -3,7 +3,7 @@ struct G186St_005EA0A0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual
   virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
   virtual bool Err(); };
 struct G186W_005EA0A0 {
-    char pad_0xad[8]; unsigned* b; unsigned* e;
+    char unknown_0x00[8]; unsigned* b; unsigned* e;
     bool Write(G186St_005EA0A0* s);
 };
 #pragma code_seg(".text$005EA0A0")

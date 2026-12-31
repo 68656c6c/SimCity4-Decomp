@@ -1,4 +1,3 @@
-//@@block 006EC530
 #include <list>
 struct GM23V { int a, b; };
 template <int N> struct GM23A { std::list<GM23V> l; void Add(const GM23V &v) { l.push_back(v); } };

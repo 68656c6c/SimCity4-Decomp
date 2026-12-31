@@ -48,4 +48,3 @@ void lib_A3E120_00A3E120(int first, int scale)
 		lib_A3D2D0_00A3E120(g_blkout[i], i);
 	}
 }
-// submitted: alfrothull; model claude-opus-5-6

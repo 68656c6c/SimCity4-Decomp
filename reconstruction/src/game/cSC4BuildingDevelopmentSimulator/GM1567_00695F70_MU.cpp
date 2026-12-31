@@ -1,4 +1,3 @@
-//@@block 00695F70
 
 struct K695_00695F70 { int a; int b; };
 struct N695_00695F70 { N695_00695F70 *p0; N695_00695F70 *parent; N695_00695F70 *left; N695_00695F70 *right; K695_00695F70 key; };

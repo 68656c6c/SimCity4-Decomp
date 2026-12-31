@@ -1,6 +1,5 @@
-//@@block 006BA330
 struct S6B_006BA330 {
-    char pad_0xad[0x17]; unsigned cnt;
+    char unknown_0x00[0x17]; unsigned cnt;
     unsigned F();
 };
 extern unsigned DAT_00b0d2b4_006BA330;

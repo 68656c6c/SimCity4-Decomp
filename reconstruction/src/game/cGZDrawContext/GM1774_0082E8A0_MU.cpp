@@ -1,18 +1,18 @@
-//@@block 0082E8A0
 extern "C" void* __cdecl memmove(void*, const void*, unsigned int);
 extern "C" double __cdecl floor(double);
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 __forceinline void* CopyTriv_82E8A0_0082E8A0(const void* first, const void* last, void* result)
 {
     return (last == first) ? result
         : (char*)memmove(result, first, (const char*)last - (const char*)first) + ((const char*)last - (const char*)first);
 }
-struct R28_82E8A0_0082E8A0 { V16 V4 V1 V1 virtual void Draw(unsigned int* p, unsigned int n); };
+struct R28_82E8A0_0082E8A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void Draw(unsigned int* p, unsigned int n); };
 struct UVec_82E8A0_0082E8A0 {
     unsigned int* b; unsigned int* e; unsigned int* c;
     __forceinline void erase(unsigned int* first, unsigned int* last) { e = (unsigned int*)CopyTriv_82E8A0_0082E8A0(last, e, first); }
@@ -22,7 +22,7 @@ struct UVec_82E8A0_0082E8A0 {
     unsigned int *begin() { return b; }
 };
 struct TS_0082E8A0_0082E8A0 {
-    char pad_0xad0[0x28];
+    char unknown_0x00[0x28];
     R28_82E8A0_0082E8A0* r;
     char pad_0x2c[0xb8 - 0x2c];
     UVec_82E8A0_0082E8A0 v;
@@ -37,8 +37,7 @@ void TS_0082E8A0_0082E8A0::RasterizeLine(float* p, int count)
     for (int i = 0; i < n; i++)
     {
         int x0 = (int)floor(p[0] * 256.0 + 0.5);
-        double a_28 = p[1] * 256.0 + 0.5;
-        int y0 = (int)floor(a_28);
+        int y0 = (int)floor(p[1] * 256.0 + 0.5);
         int x1 = (int)floor(p[2] * 256.0 + 0.5);
         int y1 = (int)floor(p[3] * 256.0 + 0.5);
         p += 4;

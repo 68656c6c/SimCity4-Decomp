@@ -1,10 +1,10 @@
-void __cdecl FUN_0090cf63(void *p);
+void RZSTLFree(void *block);
 struct G193N_0080A010 { G193N_0080A010 *next; G193N_0080A010 *prev; };
 struct G193E_0080A010 { int a, b; int f8; };
 struct G193M_0080A010 { int x; void FUN_008eba60(); };
 struct G193V_0080A010 { G193E_0080A010 **b; G193E_0080A010 **e; unsigned size() const { return e - b; } G193E_0080A010 *&operator[](unsigned i) { return b[i]; } };
 struct G193_0080A010 {
-	char pad_0xad[0x2c];
+	char unknown_0x00[0x2c];
 	G193V_0080A010 v;
 	int x34; int cnt;
 	G193M_0080A010 m3c;
@@ -21,7 +21,7 @@ void G193_0080A010::FlushAll()
 	while (n != head) {
 		G193N_0080A010 *c = n;
 		n = n->next;
-		FUN_0090cf63(c);
+		RZSTLFree(c);
 	}
 	head->next = head;
 	head->prev = head;

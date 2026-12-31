@@ -1,4 +1,3 @@
-//@@block 00626000
 #include <hash_set>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -14,7 +13,7 @@ struct Cell81_00626000 {
     bool b56;
     char pad1;
     float h[4];
-    char pad_0xad2[0x40];
+    char unknown_0x68[0x40];
     int ids[4];
     int m_b8;
 };

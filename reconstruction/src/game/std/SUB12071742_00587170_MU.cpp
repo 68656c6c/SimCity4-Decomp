@@ -185,9 +185,3 @@ void cSC4EffectsCollection_58B6::AddEffectDescription(const char *name, const cS
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// 00587170 first integrated from: l2-a; model claude-fable-5-2
-// replaces: src/game/std/SUB12071742_00587170_MU.cpp
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/std/SUB12071742_00587170_MU.cpp
-// merge-vas: 0058D560

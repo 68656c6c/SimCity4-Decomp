@@ -34,4 +34,3 @@ cS3DMaterialState& cS3DMaterialState::operator=(const cS3DMaterialState& o)
     value = o.value;
     return *this;
 }
-// submitted: noratheexplora

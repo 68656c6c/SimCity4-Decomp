@@ -44,4 +44,3 @@ float cSC4LotDeveloper_006C5DC0::GetAreaSlope(const cSC4Rect_006C5DC0 &area, boo
     return (highest - lowest) / distance;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

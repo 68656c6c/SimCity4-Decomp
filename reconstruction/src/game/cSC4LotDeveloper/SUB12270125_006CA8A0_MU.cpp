@@ -154,4 +154,3 @@ void cSC4LotDeveloper_006CA8A0::SetNormalLotBaseTexture(cISC4Lot *lot, cISC4LotC
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

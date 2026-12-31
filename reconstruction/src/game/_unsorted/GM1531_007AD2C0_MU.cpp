@@ -1,4 +1,3 @@
-//@@block 007AD2C0
 void __cdecl RZSTLFree7AD_007AD2C0(void *p);
 struct IRef7AD_007AD2C0 { virtual void v0_007AD2C0(); virtual void v1_007AD2C0(); virtual void Release(); };
 struct Data7AD_007AD2C0 { IRef7AD_007AD2C0 *r; ~Data7AD_007AD2C0() { if (r) r->Release(); } };

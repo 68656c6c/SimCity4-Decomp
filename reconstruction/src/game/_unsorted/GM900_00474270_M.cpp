@@ -1,4 +1,3 @@
-//@@block 00474270
 struct U47 { virtual char QI(int, U47**); virtual void vfn_0x4(); virtual void Release(); };
 struct N47 { char p[0x14]; int val; };
 struct It47 { N47* n; };

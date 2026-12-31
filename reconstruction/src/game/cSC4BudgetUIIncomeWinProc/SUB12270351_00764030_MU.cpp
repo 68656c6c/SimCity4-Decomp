@@ -60,4 +60,3 @@ cScriptWindowProc_00764030::cScriptWindowProc_00764030()
 		mWindow->SetWindowManager(this);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -84,12 +84,12 @@ struct cS3DTransform_005CBE10
 	void SetRotationChanged() { flags |= kHasRotation; ++changeCount; }
 };
 
-#define SLOT_005CBE10(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
-#define SLOT4_005CBE10(n) SLOT_005CBE10(n##0) SLOT_005CBE10(n##4) SLOT_005CBE10(n##8) SLOT_005CBE10(n##c)
 class cS3DModelInstance_005CBE10
 {
 public:
-	SLOT4_005CBE10(0) SLOT4_005CBE10(1) SLOT_005CBE10(20)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20();
 	virtual void GetTransform(cS3DTransform_005CBE10 *transform);        // +0x24
 	virtual void SetTransform(const cS3DTransform_005CBE10 *transform);  // +0x28
 };
@@ -116,4 +116,3 @@ void cSC4ConstructionOccupant_005CBE10::SetCraneYaw(float yaw)
 	mCraneTop->SetTransform(&transform);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

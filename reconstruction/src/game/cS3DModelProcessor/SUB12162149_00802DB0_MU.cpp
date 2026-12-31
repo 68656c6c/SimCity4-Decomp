@@ -33,4 +33,3 @@ void SM_Proc_00802DB0::SortMeshes(const cS3DVector3& dir)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

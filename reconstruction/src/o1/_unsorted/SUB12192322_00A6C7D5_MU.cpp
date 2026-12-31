@@ -11,4 +11,3 @@ extern "C" void __cdecl FUN_00a6c7d5_00A6C7D5(short *out, float value)
         *out = (short)v;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

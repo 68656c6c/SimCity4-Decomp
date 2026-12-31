@@ -211,4 +211,3 @@ void cSC4OccupantGrid_0072E6A0::ClearRegion(cSC4CellRegion_0072E6A0 *region, boo
 	message->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

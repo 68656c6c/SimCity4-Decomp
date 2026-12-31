@@ -1,4 +1,3 @@
-//@@block 004A4A50
 typedef unsigned int u32;
 struct G151_Rel_004A4A50 { virtual void s0(); virtual void s1(); virtual void Release(); };
 struct G151_Sa_004A4A50 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();

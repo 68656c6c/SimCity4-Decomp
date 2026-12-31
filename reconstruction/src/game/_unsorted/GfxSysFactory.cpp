@@ -2,7 +2,6 @@
 namespace std { template <class T> inline const T &min(const T &a, const T &b) { return b < a ? b : a; } }
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
-#define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -13,7 +12,7 @@ template <> struct Fill<0> {};
 struct E18 { char b[0x18]; };
 struct O74 : Fill<74> { virtual void s74(int, int, int, int) = 0; };
 struct O40 : Fill<40> { virtual void s40(int) = 0; virtual bool s41() = 0; };
-struct O3 : Fill<3> { virtual void s3(int, int, int) = 0; virtual void g4() = 0; virtual void s5(int, int, E18 *) = 0; };
+struct O3 { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void s3(int, int, int) = 0; virtual void g4() = 0; virtual void s5(int, int, E18 *) = 0; };
 
 class IQI
 {
@@ -30,22 +29,24 @@ struct Obj
 	bool fn992F50();
 	void fn993170(E18 *data, int n);
 	void fn9931F0(E18 *data, int n);
+	char unknown_0x00[0x10]; int field_0x10; char unknown_0x14[0xb0]; void *field_0xc4; char unknown_0xc8[0xd]; uint8_t field_0xd5;
+	char unknown_0xd6[0x1]; uint8_t field_0xd7;
 };
 struct Fac { bool fn993270(IQI *host, void **out); };
 
 #pragma code_seg(".text$00992F10")
 void Obj::fn992F10(const cRZRect *r)
 {
-	FLD(uint8_t, 0xd5) = 1;
-	((O74 *)FLD(void *, 0xc4))->s74(r->left, FLD(int, 0x10) - r->bottom, r->right - r->left, r->bottom - r->top);
+	field_0xd5 = 1;
+	((O74 *)field_0xc4)->s74(r->left, field_0x10 - r->bottom, r->right - r->left, r->bottom - r->top);
 }
 
 #pragma code_seg(".text$00992F50")
 bool Obj::fn992F50()
 {
-	FLD(uint8_t, 0xd5) = 1;
-	((O40 *)FLD(void *, 0xc4))->s40(1);
-	return ((O40 *)FLD(void *, 0xc4))->s41();
+	field_0xd5 = 1;
+	((O40 *)field_0xc4)->s40(1);
+	return ((O40 *)field_0xc4)->s41();
 }
 
 #pragma code_seg(".text$00993170")
@@ -57,13 +58,13 @@ void Obj::fn993170(E18 *data, int n)
 		do
 		{
 			int k = std::min(n, c);
-			((O3 *)FLD(void *, 0xc4))->s5(0xa, 0x18, data);
-			((O3 *)FLD(void *, 0xc4))->s3(0, 0, k);
+			((O3 *)field_0xc4)->s5(0xa, 0x18, data);
+			((O3 *)field_0xc4)->s3(0, 0, k);
 			data += k;
 			n -= k;
 		} while (n > 0);
 	}
-	FLD(uint8_t, 0xd7) = 1;
+	field_0xd7 = 1;
 }
 
 #pragma code_seg(".text$009931F0")
@@ -75,13 +76,13 @@ void Obj::fn9931F0(E18 *data, int n)
 		do
 		{
 			int k = std::min(n, c);
-			((O3 *)FLD(void *, 0xc4))->s5(0xa, 0x18, data);
-			((O3 *)FLD(void *, 0xc4))->s3(6, 0, k);
+			((O3 *)field_0xc4)->s5(0xa, 0x18, data);
+			((O3 *)field_0xc4)->s3(6, 0, k);
 			data += k;
 			n -= k;
 		} while (n > 0);
 	}
-	FLD(uint8_t, 0xd7) = 1;
+	field_0xd7 = 1;
 }
 
 #pragma code_seg(".text$00993270")

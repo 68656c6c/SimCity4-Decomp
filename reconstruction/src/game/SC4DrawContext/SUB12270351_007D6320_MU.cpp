@@ -134,4 +134,3 @@ void SC4DrawContext_007D6320::Init()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

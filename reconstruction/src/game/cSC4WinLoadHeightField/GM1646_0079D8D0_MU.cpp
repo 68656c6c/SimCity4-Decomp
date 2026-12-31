@@ -1,21 +1,19 @@
-//@@block 0079D8D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern void* g_a80810_0079D8D0;
-extern void FUN_0090cf63_0079D8D0(void*);
+void RZSTLFree(void *block);
 struct HfStr_0079D8D0 {
   void* vt; char* d; char pad_u1[0xc];
   HfStr_0079D8D0(const char*);
-  __forceinline ~HfStr_0079D8D0() { vt = &g_a80810_0079D8D0; if (d) FUN_0090cf63_0079D8D0(d); }
+  __forceinline ~HfStr_0079D8D0() { vt = &g_a80810_0079D8D0; if (d) RZSTLFree(d); }
 };
 struct HfSl_0079D8D0 {
   void* vt; char* d; char pad_u2[0x18];
   HfSl_0079D8D0(unsigned, unsigned, int);
-  __forceinline ~HfSl_0079D8D0() { vt = &g_a80810_0079D8D0; if (d) FUN_0090cf63_0079D8D0(d); } };
+  __forceinline ~HfSl_0079D8D0() { vt = &g_a80810_0079D8D0; if (d) RZSTLFree(d); } };
 struct HfChild_0079D8D0 {
   virtual int q(); virtual void AddRef(); virtual void Release();
   V16 V16 V16 V1  V1 V1 V1 virtual void f55(int, int, int, int);
@@ -29,7 +27,7 @@ struct HfList_0079D8D0 {
   V1 V1 V1 virtual void f26(int);
   V16 V16 V4 V4 V4 V1 V1 virtual void f73(int, int, int);
 };
-struct HfGz_0079D8D0 { V1 V1 V1 virtual char f3(unsigned, unsigned, void*); };
+struct HfGz_0079D8D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char f3(unsigned, unsigned, void*); };
 extern HfGz_0079D8D0* FUN_0090ddf1_0079D8D0();
 struct HfWin_0079D8D0 {
   V4 V4 V4 V1 V1 virtual void f14(void*);

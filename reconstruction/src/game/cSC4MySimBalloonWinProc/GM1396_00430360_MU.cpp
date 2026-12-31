@@ -1,25 +1,39 @@
-//@@block 00430360
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Snd879_00430360 { V4 V4 V1 V1 V1 virtual void Cmd(unsigned, int, int, int, int); };
-struct FW879_00430360 { V4 V1 virtual bool GetSS(unsigned, unsigned, void**); };
-struct W879_00430360 { V4 V4 V1 V1 virtual int f10(unsigned char); virtual int f11(); };
+struct Snd879_00430360 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Cmd(unsigned, int, int, int, int); };
+struct FW879_00430360 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool GetSS(unsigned, unsigned, void**); };
+struct W879_00430360 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual int f10(unsigned char); virtual int f11(); };
 struct X879_00430360 {
     V4 V4 V4 V1 V1 virtual bool GetPos(float*);
     V1 V1 V1 virtual unsigned char f18();
     V16 V16 V4 V1 virtual bool f56();
 };
 struct R2_879_00430360 { double Uniform(double, double); };
-struct Rng879_00430360 { V4 V4 V1 virtual R2_879_00430360* f9(); };
+struct Rng879_00430360 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual R2_879_00430360* f9(); };
 struct City879_00430360 { V64 V16 V1 virtual Rng879_00430360* f81(); };
 struct Ptr879_00430360 { Snd879_00430360* p; unsigned char Dtor(); };
 FW879_00430360* __stdcall FUN_008793ec_00430360();
 extern City879_00430360* g879_city_00430360;
-struct Balloon879_00430360 { char pad_0xad[0x14]; W879_00430360* x14; X879_00430360* x18; char pad_0x1c[0x55 - 0x1c]; char x55; void Start(); };
+struct Balloon879_00430360 { char unknown_0x00[0x14]; W879_00430360* x14; X879_00430360* x18; char pad_0x1c[0x55 - 0x1c]; char x55; void Start(); };
 #pragma code_seg(".text$00430360")
 void Balloon879_00430360::Start()
 {

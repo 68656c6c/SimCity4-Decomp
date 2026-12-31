@@ -1,4 +1,3 @@
-//@@block 00535820
 // cSC4Helicopter_00535820::GetNewDirection: picks a random point of the city, at least 100 above the ground there, and gives the
 // direction from `position` to it.
 #include <algorithm>
@@ -62,4 +61,3 @@ void cSC4Helicopter_00535820::GetNewDirection(const cS3DVector3_00535820 &positi
 	direction.Normalize();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

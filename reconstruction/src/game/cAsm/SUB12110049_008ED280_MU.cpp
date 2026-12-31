@@ -78,4 +78,3 @@ void cAsm_008ED280_008ED280::Op33RR_8ED480(int a, int b)
     q.push_back(cur);
 }
 #pragma code_seg()
-// submitted: c1-a; model opus

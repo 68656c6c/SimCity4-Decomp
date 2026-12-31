@@ -240,4 +240,3 @@ void __stdcall ParseMotionOptions_0059A820(const tArgumentList_0059A820 &argumen
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

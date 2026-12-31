@@ -95,4 +95,3 @@ cCellNode_0070FB70 *cCellNodeGrid_0070FB70::GetOrCreate(uint32_t type, int x, in
 	return node;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

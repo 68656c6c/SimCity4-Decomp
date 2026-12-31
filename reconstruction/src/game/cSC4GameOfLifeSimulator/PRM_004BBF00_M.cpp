@@ -1,4 +1,4 @@
-struct G291G_004BBF00 { char pad_0xad[4]; int mode; int w; char pad_0xad2[4]; char *a; char *b;
+struct G291G_004BBF00 { char unknown_0x00[4]; int mode; int w; char unknown_0x0c[4]; char *a; char *b;
   char Set_004BBF00(int x, int y); };
 #pragma code_seg(".text$004BBF00")
 char G291G_004BBF00::Set_004BBF00(int x, int y)

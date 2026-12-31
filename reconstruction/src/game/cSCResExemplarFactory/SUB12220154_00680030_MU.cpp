@@ -105,6 +105,7 @@ protected:
 #include <vector>
 #include <stdio.h>
 #include "cGZPersistResourceKey.h"
+#include "cSCResExemplarCohortFactory.h"
 #pragma function(sprintf)
 
 class cIGZVariant
@@ -193,16 +194,6 @@ class cSCResExemplarCohort : public cISCResExemplarCohort, public cIGZPersistRes
 public:
 	char pad_0x08[0x1c];                                        // TODO(layout)
 	std::vector<sPropertyEntry> properties;                     // +0x24
-};
-class cSCResExemplarCohortFactory
-{
-public:
-	void *vtable;
-	char pad_0x04[0xc];                                         // TODO(layout)
-	bool textMode;                                              // +0x10
-	bool namesLoaded;                                           // +0x11
-	bool GetPropertyReadableName(uint32_t id, cRZString *name); // 0x00680320
-	bool SerialWrite(cIGZPersistResource &resource, cIGZPersistDBSerialRecord &record);
 };
 bool RZSplitString(const char *text, uint32_t length, char separator, cRZString *fields, uint32_t *count);   // 0x00910BD3
 class cRZIniFile
@@ -692,7 +683,3 @@ bool cSCResExemplarCohortFactory::SerialWrite(cIGZPersistResource &resource, cIG
 	return ok;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSCResExemplarFactory/SUB12220154_00680030_MU.cpp
-// merge-vas: 006804D0

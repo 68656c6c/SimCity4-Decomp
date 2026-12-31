@@ -1,12 +1,9 @@
-//@@block 004293B0
 #include <string>
 #include "cRZString.h"
 #include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
 #include "cISC4MySim.h"
 #include "cSLString.h"
-
-#define V4_004293B0(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
 extern float gZero_004293B0;                                // 0x00B20E08
 
@@ -19,7 +16,7 @@ public:
     virtual uint32_t AddRef();
     virtual uint32_t Release();
     virtual void vfn_0x0c_004293B0();
-    V4_004293B0(1)
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void GetPosition(cS3DVector3 *position);
 };
 class cISC4Occupant_004293B0
@@ -39,7 +36,10 @@ public:
 class cISC4View3DWin_004293B0
 {
 public:
-    V4_004293B0(0) V4_004293B0(1) V4_004293B0(2) V4_004293B0(3)
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual cSC4CameraControl_004293B0 *GetCameraControl();
 };
 extern cISC4View3DWin_004293B0 *gView3DWin_004293B0;                 // 0x00B43DD0
@@ -76,7 +76,8 @@ class cMySimUnknownBase_004293B0 { public: virtual void vfn_0x00_004293B0(); int
 class cMySimNamedBase_004293B0
 {
 public:
-    V4_004293B0(0) V4_004293B0(1)
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual const cIGZString &GetName_004293B0();
     char pad_0x04[0xb0 - 4];
 };
@@ -146,4 +147,3 @@ done:
     mFinder->mUpdated = true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

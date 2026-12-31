@@ -58,8 +58,7 @@ bool G179_C_00792F50::DoWinProcMessage(G179_Wn_00792F50* w, G179_Ms_00792F50* m)
                     case 0xab81ded7:
                     case 0xea57da6f:
                     case 0xea5e99d9:
-                    unsigned a_4 = m->id;
-                    F1D70(a_4, w);
+                    F1D70(m->id, w);
                 }
             }
             r = true;

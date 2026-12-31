@@ -25,4 +25,3 @@ bool ShowThingText(int a, int b, bool enabled, cISC4Thing* thing)
     }
     return true;
 }
-// submitted: noratheexplora

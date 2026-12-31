@@ -1,10 +1,10 @@
-void *__cdecl FUN_0090cf54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct E5A2770_005A2770 { void Ctor(void *p); };
-struct N5A2770_005A2770 { char pad_0xad[0x10]; E5A2770_005A2770 e; };
+struct N5A2770_005A2770 { char unknown_0x00[0x10]; E5A2770_005A2770 e; };
 #pragma code_seg(".text$005A2770")
 N5A2770_005A2770 *__stdcall F5A2770(void *p)
 {
-    N5A2770_005A2770 *n = (N5A2770_005A2770 *)FUN_0090cf54(0x30);
+    N5A2770_005A2770 *n = (N5A2770_005A2770 *)RZSTLAlloc(0x30);
     E5A2770_005A2770 *e = &n->e;
     if (e) e->Ctor(p);
     return n;

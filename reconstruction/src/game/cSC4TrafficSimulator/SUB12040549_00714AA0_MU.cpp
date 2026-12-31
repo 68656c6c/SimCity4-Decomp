@@ -1,9 +1,8 @@
 // NM 00714AA0 GetBackgroundTraffic: decl order (zs, ze, int m0, ushort m1) fixes slot packing; 4 sbs lines left (was 28): orig zero-extends m0 with 'xor ebp,ebp; mov bp,[ecx]' + later store, ours movzx
-//@@block 00714AA0
 template<class T> __forceinline const T& tmax_00714AA0(const T& a, const T& b) { return a < b ? b : a; }
 template<class T> __forceinline const T& tmin_00714AA0(const T& a, const T& b) { return b < a ? b : a; }
 struct cSC4TrafficSimulator_00714AA0 {
-    char pad_0xad[0x24];
+    char unknown_0x00[0x24];
     int m24;
     unsigned short GetCell_00714AA0(int x, int z, int layer);
     short GetBackgroundTraffic(int x, int z);
@@ -40,4 +39,3 @@ short cSC4TrafficSimulator_00714AA0::GetBackgroundTraffic(int x, int z)
     }
     return m1 + m0;
 }
-// submitted: wave26-a; model claude-opus-5-5

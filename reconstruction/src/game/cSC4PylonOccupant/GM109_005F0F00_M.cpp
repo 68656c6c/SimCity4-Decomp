@@ -1,6 +1,6 @@
 #include "cS3DVector3.h"
 
-struct G109C_005F0F00 { char pad_0xad[0x9c]; cS3DVector3 pos; void GetPosition(cS3DVector3 *out); };
+struct G109C_005F0F00 { char unknown_0x00[0x9c]; cS3DVector3 pos; void GetPosition(cS3DVector3 *out); };
 #pragma code_seg(".text$005F0F00")
 void G109C_005F0F00::GetPosition(cS3DVector3 *out)
 {

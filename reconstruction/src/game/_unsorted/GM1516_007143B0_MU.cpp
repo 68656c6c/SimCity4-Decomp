@@ -1,4 +1,3 @@
-//@@block 007143B0
 
 struct N_714_007143B0 { int color; N_714_007143B0 *parent; N_714_007143B0 *left; N_714_007143B0 *right; unsigned int key; unsigned int val; };
 struct M_714_007143B0 {
@@ -16,7 +15,7 @@ struct M_714_007143B0 {
 struct El_714_007143B0 { M_714_007143B0 m; char pad_0xc[0x1c - 12]; };
 struct Out_714_007143B0 { unsigned int *b; unsigned int *e; unsigned int *cap; void assign(unsigned int n, const unsigned int &v); };
 struct C_714_007143B0 {
-    char pad_0xad[0x70]; El_714_007143B0 *eb; El_714_007143B0 *ee; El_714_007143B0 *ec;
+    char unknown_0x00[0x70]; El_714_007143B0 *eb; El_714_007143B0 *ee; El_714_007143B0 *ec;
     void GetOccupantCountForAllSubnetworks(unsigned int key, Out_714_007143B0 *out);
 };
 #pragma code_seg(".text$007143B0")

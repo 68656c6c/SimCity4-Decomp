@@ -158,4 +158,3 @@ void cGZWinGen_0099A0AF::SetArea(int32_t left, int32_t top, int32_t right, int32
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

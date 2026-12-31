@@ -1,4 +1,3 @@
-//@@block 005F40B0
 #include <vector>
 
 // Allocator of the integrated vector<tGridCell_005F40B0>::_M_fill_insert (005F3C30).
@@ -88,4 +87,3 @@ bool cCellGrid_005F40B0::Init(float width, float cellSize)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

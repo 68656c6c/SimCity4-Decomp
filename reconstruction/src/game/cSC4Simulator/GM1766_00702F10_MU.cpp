@@ -1,19 +1,28 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct Msg702_00702F10 {
-    V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetType(unsigned t);
-    V4 V1 virtual void Set2c(int t); V4 virtual void Set40(int z); V4 virtual void Set54(int v);
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void SetType(unsigned t);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28();
+    virtual void Set2c(int t);
+        virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+        virtual void Set40(int z);
+        virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+        virtual void Set54(int v);
     Msg702_00702F10(); // 0x9134D6
     static void *operator new(unsigned n); // 0x9133DA
-    char pad_0xad[0x28];
+    char unknown_0x04[0x28];
 };
-struct Tgt702_00702F10 { V1 V1 V1 virtual bool Send(Msg702_00702F10 *m); };
+struct Tgt702_00702F10 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Send(Msg702_00702F10 *m); };
 struct Node702_00702F10 { int color; Node702_00702F10 *parent; Node702_00702F10 *left; Node702_00702F10 *right; Tgt702_00702F10 *key; bool on; };
 struct Map702_00702F10 { Node702_00702F10 *head; int count; int cmp; int size() const { return count; } Node702_00702F10 *end() const { return head; } Node702_00702F10 *begin() const { return head->left; } };
-struct Clk702_00702F10 { V16 V4 V4 V1 V1 virtual int Now(); };
+struct Clk702_00702F10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual int Now(); };
 __forceinline Node702_00702F10 *nx702_00702F10(Node702_00702F10 *n) {
     if (n->right != 0) {
         n = n->right;
@@ -52,7 +61,7 @@ __forceinline void inc702_00702F10(Node702_00702F10 *&p) {
     p = n;
 }
 struct Sim702_00702F10 {
-    char pad_0xad0[0xb0]; int vals[(0xf0 - 0xb0) / 4]; Clk702_00702F10 clk; char pad_0xf4[0x114 - 0xf4];
+    char unknown_0x00[0xb0]; int vals[(0xf0 - 0xb0) / 4]; Clk702_00702F10 clk; char pad_0xf4[0x114 - 0xf4];
     Map702_00702F10 maps[(0x1b0 - 0x114) / 12];
     Node702_00702F10 *its[8];
     void F(int k);

@@ -1,4 +1,3 @@
-//@@block 006CAAF0
 typedef unsigned int u32;
 struct G155Sa_006CAAF0 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
     virtual int Create(u32 clsid, u32 iid, void *out); };

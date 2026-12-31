@@ -69,4 +69,3 @@ int __cdecl MssStreamRead_00872F30(MssStreamReader_00872F30 *reader, int count, 
 	return total;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

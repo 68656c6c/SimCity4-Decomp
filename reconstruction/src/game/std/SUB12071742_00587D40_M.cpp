@@ -23,4 +23,3 @@ typedef std::vector<R587D40> V587D40;
 template void V587D40::_M_range_insert<R587D40*>(R587D40*, R587D40*, R587D40*, const std::forward_iterator_tag&);
 // @place 00587D40 ??$_M_range_insert@PAUR587D40@@@?$vector@UR587D40@@V?$allocator@UR587D40@@@_STL@@@_STL@@QAEXPAUR587D40@@00ABUforward_iterator_tag@1@@Z
 #pragma code_seg()
-// submitted: f2-a; model claude-fable-5-2

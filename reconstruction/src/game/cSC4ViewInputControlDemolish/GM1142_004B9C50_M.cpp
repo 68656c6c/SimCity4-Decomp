@@ -1,16 +1,27 @@
-//@@block 004B9C50
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct T28 { V4 V1 virtual void Set(__int64); virtual __int64 Get(); };
-struct T30 { V4 V1 V1 virtual void f18(int, int, int, int, int, int, void *, int, int, int, int); V1 virtual void f20(int, int, int, int, void *, int, int); };
+struct T28 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Set(__int64); virtual __int64 Get(); };
+struct T30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f18(int, int, int, int, int, int, void *, int, int, int, int); virtual void vfn_0x1c(); virtual void f20(int, int, int, int, void *, int, int); };
 struct T1c { V16 V16 V4 V4 V4 virtual void fb0(int); };
 #pragma pack(push, 4)
 struct Demo {
-    V16 V4 V4 V4 virtual void Post(unsigned);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void Post(unsigned);
     char pad_0x4[0x18]; T1c *m1c; char pad_0x20[8]; T28 *m28; char pad_0x2c[4]; T30 *m30; char pad_0x34[0x10];
     char m44; char pad_0x45[0x13]; int m58, m5c; int m60[2]; int m68; char m6c; char pad_0x6d[3]; int m70;
     char pad_0x74[0x14]; __int64 m88; char pad_0x90[4]; char m94;

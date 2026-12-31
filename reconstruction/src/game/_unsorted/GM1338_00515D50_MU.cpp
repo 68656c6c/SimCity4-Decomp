@@ -1,4 +1,3 @@
-//@@block 00515D50
 struct V_515D50_00515D50 {
     float f; short s;
     V_515D50_00515D50() {}

@@ -336,4 +336,3 @@ bool cSC4TrafficSimulator_0071D440::WorkOnFullTrips(const __int64 &deadline)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

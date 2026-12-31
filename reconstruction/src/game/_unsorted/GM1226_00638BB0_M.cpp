@@ -1,4 +1,3 @@
-//@@block 00638BB0
 typedef unsigned int uint;
 
 struct HT_00638BB0 { int Ins(int *k); };

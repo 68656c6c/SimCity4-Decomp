@@ -45,4 +45,3 @@ void G146D_0082C7D0_0082C7D0::Pop()
     }
 }
 #pragma code_seg()
-// submitted: wave2-b; model claude-opus-5-5

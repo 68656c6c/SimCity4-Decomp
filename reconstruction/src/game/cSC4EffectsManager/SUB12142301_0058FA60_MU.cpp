@@ -1,5 +1,4 @@
-//@@block 0058FA60
-extern "C" void FUN_0090cf63_0058FA60(void* p);
+void RZSTLFree(void *block);
 
 struct RefObj_0058FA60 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
 struct RefPtr_0058FA60 {
@@ -14,7 +13,7 @@ struct VRefPtr_0058FA60 {
 };
 struct PodVec_0058FA60 {
     void* first; void* last; void* end;
-    ~PodVec_0058FA60() { if (first) FUN_0090cf63_0058FA60(first); }
+    ~PodVec_0058FA60() { if (first) RZSTLFree(first); }
 };
 struct ObjVec_0058FA60 { void* first; void* last; void* end; ~ObjVec_0058FA60(); };      // 0x58F940
 struct SortedSet_0058FA60 { char pad_0x0[0xc]; ~SortedSet_0058FA60(); };                 // 0x6C6E90
@@ -22,7 +21,7 @@ struct Grid932_0058FA60 { char pad_0x0[0x28]; ~Grid932_0058FA60(); };           
 struct HashTab_0058FA60 {
     int pad_0x0; void* buckets; char pad_0x8[0xc];
     void Clear();                                                      // 0x8EBA60
-    ~HashTab_0058FA60() { Clear(); if (buckets) FUN_0090cf63_0058FA60(buckets); }
+    ~HashTab_0058FA60() { Clear(); if (buckets) RZSTLFree(buckets); }
 };
 
 struct IEffectsManager_0058FA60 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
@@ -78,4 +77,3 @@ cSC4EffectsManager_0058FA60::~cSC4EffectsManager_0058FA60()
 {
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -97,7 +97,7 @@ struct G222D_00492440 {
     virtual void V68(int a, int b, G222R_00492440 *r, int c);
 };
 struct G222_00492440 {
-    char pad_0xad[0x30];
+    char unknown_0x00[0x30];
     char f30[0x40];
     G222D_00492440 *f70;
     bool F491cd0(G222R_00492440 *r, bool b);

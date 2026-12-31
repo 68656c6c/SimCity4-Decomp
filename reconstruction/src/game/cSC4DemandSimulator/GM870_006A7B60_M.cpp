@@ -1,4 +1,3 @@
-//@@block 006A7B60
 void __cdecl Free_cf63(void *);
 struct H_7B60 { int c; H_7B60 *parent, *left, *right; };
 struct Cmp_7B60 {

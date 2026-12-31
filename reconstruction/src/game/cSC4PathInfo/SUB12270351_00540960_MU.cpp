@@ -40,4 +40,3 @@ cSC4Path_00540960 *cSC4PathInfo_00540960::AddPath(unsigned long key)
 	return path;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

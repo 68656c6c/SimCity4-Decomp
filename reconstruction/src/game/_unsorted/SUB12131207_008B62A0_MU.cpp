@@ -5,10 +5,6 @@
 
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx_008B62A0 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008B62A0<N>) = 0; };
-template <> struct Fill<0> {};
-
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"
@@ -78,6 +74,3 @@ sVec2cN_008B62A0::sVec2cN_008B62A0(uint32_t n) : b(0), e(0), cap_008B62A0(0)
 	e = FillN2c_008B62A0(b, n, Obj2c_008B62A0());
 }
 #pragma code_seg()
-// submitted: f1-c; model claude-fable-5-2
-// improves: 008B62A0
-// submitted: ploppable-llama; model claude-opus-5-5

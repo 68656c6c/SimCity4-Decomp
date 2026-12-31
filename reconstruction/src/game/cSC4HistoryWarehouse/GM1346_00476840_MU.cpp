@@ -1,4 +1,3 @@
-//@@block 00476840
 #include <list>
 struct E1346_00476840_00476840 { int a, b, c; };
 struct In1346_00476840_00476840 {

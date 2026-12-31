@@ -3,7 +3,7 @@
 #define SLOT_007153C0(n) virtual void vfn_0x##n();
 #define SLOT4_007153C0(n) SLOT_007153C0(n##0) SLOT_007153C0(n##4) SLOT_007153C0(n##8) SLOT_007153C0(n##c)
 
-class cISCPropertyHolder_007153C0 { public: SLOT_007153C0(00) virtual unsigned int AddRef(); };
+class cISCPropertyHolder_007153C0 { public: virtual void vfn_0x00(); virtual unsigned int AddRef(); };
 bool GetPropertyValue_007153C0(cISCPropertyHolder_007153C0 *holder, unsigned long id, float &value);           // 0x5FD4F0
 bool GetPropertyValue_007153C0(cISCPropertyHolder_007153C0 *holder, unsigned long id, unsigned long &value);   // 0x5FD450
 void SetPropertyValue_007153C0(cISCPropertyHolder_007153C0 *holder, unsigned long id, unsigned long value);    // 0x5FE330
@@ -15,7 +15,7 @@ public:
 	static void *operator new(unsigned int size) { return AllocateObject_007153C0(size); }
 	char pad_0x04[0x10];
 };
-class cISC4Occupant_007153C0 { public: SLOT_007153C0(00) SLOT_007153C0(04) SLOT_007153C0(08) virtual cISCPropertyHolder_007153C0 *AsPropertyHolder(); };
+class cISC4Occupant_007153C0 { public: virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual cISCPropertyHolder_007153C0 *AsPropertyHolder(); };
 class cISC4RegionalCity
 {
 public:
@@ -27,9 +27,11 @@ public:
 class cISC4NetworkManager_007153C0
 {
 public:
-	SLOT4_007153C0(0) SLOT4_007153C0(1) SLOT_007153C0(20) SLOT_007153C0(24) SLOT_007153C0(28)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual cISC4NeighborConnection *GetNeighborConnection(int network, int x, int z);   // +0x2c
-	SLOT_007153C0(30)
+	virtual void vfn_0x30();
 	virtual cISC4Occupant_007153C0 *GetConnectionOccupant(cISC4NeighborConnection *connection);   // +0x34
 };
 extern cISC4NetworkManager_007153C0 *gNetworkManager_007153C0;            // 0xB43D8C
@@ -100,4 +102,3 @@ void cSC4TrafficSimulator_007153C0::AddNeighborConnection(int network, int x, in
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

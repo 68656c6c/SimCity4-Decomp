@@ -20,24 +20,8 @@
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 template <class T> __forceinline void SafeReleaseP(T **pp)
 {
@@ -269,11 +253,6 @@ public:
 };
 struct cNtfSvcPad : TPad<cNtfPad0, 30, 0> { virtual cNtfWinMgr *GetWinMgr() = 0; };
 struct cNtfSvcPad2 : TPad<cNtfSvcPad, 31, 20> { virtual bool Fw(cGZWin *w) = 0; };
-class cNtfWinSvcOld : public cIGZUnknown
-{
-public:
-	virtual cNtfWinMgr *GetWinMgr() = 0;   // slot 3
-};
 typedef cNtfSvcPad2 cNtfWinSvc;
 cNtfWinSvc *RZGetNtfWinSvc();   // 0x00913C46
 
@@ -472,13 +451,9 @@ struct cNtfStrTool   // (the std::string part of a cRZString; the game-code copi
 	const char *start;
 	const char *finish;
 };
-struct cNtfRZStr { void RTrim(); };   // 0x0090E887
 
 struct cNtfFontA : TPad<cNtfPad0, 40, 39> { virtual int Fit(const char *text, uint32_t n, int width, int flag) = 0; };
 struct cNtfFont : TPad<cNtfFontA, 41, 5> { virtual int TextWidth(const char *text, uint32_t n) = 0; };
-
-struct cNtfNames : TPad<cNtfPad0, 42, 32> { virtual cIGZString *Lookup(uint32_t id) = 0; };
-cNtfNames *RZGetNtfNames();   // 0x00913C72
 
 void __cdecl NtfFree(void *p);   // 0x0090CF63
 

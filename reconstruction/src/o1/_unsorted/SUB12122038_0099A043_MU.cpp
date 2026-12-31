@@ -11,7 +11,7 @@ struct cIGZDrawer_99A043_0099A043 {
 };
 struct cTextRange_99A043_0099A043 { int a; int start; int end; int data() const { return start; } int size() const { return end - start; } };
 struct cGZWinGenTitleBar_99A043_0099A043 {
-	char pad_0xad0[0x24];
+	char unknown_0x00[0x24];
 	int x;              // +0x24
 	int y;              // +0x28
 	char pad_0x2c[0x68 - 0x2c];
@@ -41,4 +41,3 @@ bool cGZWinGenTitleBar_99A043_0099A043::GZPaint()
 	return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

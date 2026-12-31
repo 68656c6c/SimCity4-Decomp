@@ -1,23 +1,20 @@
-//@@block 00455060
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-void* FUN_0090cf54_00455060_00455060(int);
-void FUN_0090cf63_00455060_00455060(void*);
-void* FUN_005e55e0_00455060_00455060(int);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern void* PTR_FUN_00a80810_00455060_00455060;
 struct In { char* b; char* e; char* c; void FUN_00407fa0(const char*, const char*, char*); };
 struct Str_00455060_00455060 {
   void* vt; In s; int rc;
-  __forceinline void init() { s.b = 0; s.e = 0; s.c = 0; char* p = (char*)FUN_0090cf54_00455060_00455060(8); s.c = p + 8; s.b = p; s.e = p; *p = 0; vt = &PTR_FUN_00a80810_00455060_00455060; rc = 0; }
+  __forceinline void init() { s.b = 0; s.e = 0; s.c = 0; char* p = (char*)RZSTLAlloc(8); s.c = p + 8; s.b = p; s.e = p; *p = 0; vt = &PTR_FUN_00a80810_00455060_00455060; rc = 0; }
   __forceinline void init2(const char* a, const char* z, char* al) { s.b = 0; s.e = 0; s.c = 0; s.FUN_00407fa0(a, z, al); vt = &PTR_FUN_00a80810_00455060_00455060; rc = 0; }
-  __forceinline void fini() { vt = &PTR_FUN_00a80810_00455060_00455060; if (s.b != 0) FUN_0090cf63_00455060_00455060(s.b); }
+  __forceinline void fini() { vt = &PTR_FUN_00a80810_00455060_00455060; if (s.b != 0) RZSTLFree(s.b); }
 };
 struct Ini_00455060_00455060 {
-  char pad_0xad[0x3c];
+  char unknown_0x00[0x3c];
   void FUN_0091ce6e();
   void FUN_0091cde3();
   void FUN_0091cb95(Str_00455060_00455060*);
@@ -40,9 +37,26 @@ struct Top_00455060_00455060 {
   V16 V1 V1 V1 virtual void a23(W*);
   V16 V1 virtual int a41(W*);
 };
-struct G1_00455060_00455060 { V16 V4 V4 V4 V1 virtual void a29(Str_00455060_00455060*); };
-struct G2_00455060_00455060 { V4 V1 V1 virtual void a6(W*); V1 V1 V1 virtual void a10(W*, int); };
-struct Par_00455060_00455060 { V4 V4 V4 V1 virtual void a13(int); };
+struct G1_00455060_00455060 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70();
+    virtual void a29(Str_00455060_00455060*); };
+struct G2_00455060_00455060 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void a6(W*); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void a10(W*, int); };
+struct Par_00455060_00455060 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void a13(int); };
 Top_00455060_00455060* FUN_00913c46_00455060_00455060();
 extern G1_00455060_00455060* DAT_00b43c94_00455060_00455060;
 extern G2_00455060_00455060* DAT_00b43ce0_00455060_00455060;
@@ -65,7 +79,7 @@ char FUN_00455060_00455060_00455060(Par_00455060_00455060* par)
         ini.FUN_0091cb95(&s1);
         ini.FUN_0091cbb3(&s2, &s3, &s4);
     }
-    void* mem = FUN_005e55e0_00455060_00455060(0xf0);
+    void* mem = operator new(0xf0);
     W* w;
     if (mem != 0)
     {

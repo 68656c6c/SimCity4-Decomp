@@ -1,5 +1,5 @@
 struct FS_007FAFE0 {
-    char pad_0xad[0x84];
+    char unknown_0x00[0x84];
     unsigned char fl;
     char pad_0x85[0x94 - 0x85];
     float v94;

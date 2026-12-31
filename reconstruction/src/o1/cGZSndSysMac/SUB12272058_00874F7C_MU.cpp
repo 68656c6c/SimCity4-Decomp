@@ -25,12 +25,13 @@ struct sDevRec_00874F7C       // 0x2C bytes
 	cBrowserString_00874F7C module;       // +0x18
 };
 
-template <int N> struct SlotIdx_00874F7C {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(SlotIdx_00874F7C<N>) = 0; };
-template <> struct Fill<0> {};
-
-struct V0_00874F7C : public Fill<24>
-{
+struct V0_00874F7C {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0;
 	virtual void OpenDevice(uint32_t a, uint32_t b, uint32_t deviceIndex);   // slot 24
 	void SelectDev(uint32_t a, uint32_t b);
 
@@ -70,4 +71,3 @@ void V0_00874F7C::SelectDev(uint32_t a, uint32_t b)
 }
 
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

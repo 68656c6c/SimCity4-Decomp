@@ -1,4 +1,3 @@
-//@@block 00741CB0
 #ifndef VP_
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -49,21 +48,16 @@ unsigned char cSTETerrain_00741CB0::IsPointHidden(float x, float z)
                                             unsigned int ix = FF_741C_00741CB0(a_291);
                                             {
                                                 unsigned int c_528;
-                                                {
-                                                    unsigned int c_1327 = iz;
-                                                    c_528 = c_1327;
-                                                }
+                                                c_528 = iz;
                                                 c_104 = c_528;
                                                 {
                                                     {
-                                                        unsigned int c_1310 = iz;
-                                                        unsigned int c_719 = c_1310;
+                                                        unsigned int c_719 = iz;
                                                         {
                                                             c_814 = iz;
                                                             unsigned int c_1161 = iz;
                                                             unsigned int c_1183 = iz;
-                                                            float a_1329 = (((((((((((DAT_00b0d688_00741CB0 * z)))))))))));
-                                                            iz = FF_741C_00741CB0(a_1329);
+                                                            iz = FF_741C_00741CB0((((((((((((DAT_00b0d688_00741CB0 * z))))))))))));
                                                         }
                                                     }
                                                     unsigned int c_446 = c_528;
@@ -77,11 +71,8 @@ unsigned char cSTETerrain_00741CB0::IsPointHidden(float x, float z)
                                                     {
                                                         c_767 = c_992;
                                                         {
-                                                            unsigned int c_480 = c_767;
-                                                            {
-                                                                c_310 = c_480;
-                                                            }
-                                                            c_304 = c_480;
+                                                            c_310 = c_767;
+                                                            c_304 = c_767;
                                                         }
                                                     }
                                                     c_838 = c_992;

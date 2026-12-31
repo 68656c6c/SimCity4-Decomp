@@ -1,4 +1,3 @@
-//@@block 007932B0
 #include <string>
 extern char DAT_00a80810_007932B0[];
 struct Str007932B0_007932B0 {

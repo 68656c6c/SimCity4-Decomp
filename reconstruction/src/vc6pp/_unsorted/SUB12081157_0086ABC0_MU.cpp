@@ -20,5 +20,3 @@ extern "C" int __stdcall FUN_0086abc0_0086ABC0(void *)
     return 0;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude

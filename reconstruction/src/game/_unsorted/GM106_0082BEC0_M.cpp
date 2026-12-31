@@ -1,8 +1,8 @@
 struct G106R_0082BEC0 { int a, b, c, d; };
 struct G106C_0082BEC0 {
-	char pad_0xad[0x34];
+	char unknown_0x00[0x34];
 	G106R_0082BEC0 cur;
-	char pad_0xad2[0x10]; G106R_0082BEC0 def;
+	char unknown_0x44[0x10]; G106R_0082BEC0 def;
 	void ClipReset();
 };
 #pragma code_seg(".text$0082BEC0")

@@ -44,4 +44,3 @@ bool cSC4App_00450100::FindTestScript(cRZString &fileName)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

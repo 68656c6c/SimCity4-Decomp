@@ -1,6 +1,5 @@
 #include "cRZRect.h"
 
-//@@block 007BF0A0
 struct cIGZBuffer
 {
 	virtual void vfn_0x00_007BF0A0(); virtual void vfn_0x04_007BF0A0(); virtual void vfn_0x08_007BF0A0(); virtual void vfn_0x0c_007BF0A0(); virtual void vfn_0x10_007BF0A0();
@@ -90,4 +89,3 @@ bool cSC4WinTrendBar_007BF0A0::GZPaint()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

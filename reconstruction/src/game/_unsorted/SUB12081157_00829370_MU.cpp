@@ -19,4 +19,3 @@ void FUN_00829370_00829370(int w, int h, unsigned *dst, int dpitch, int a5, int 
     } while (--h);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

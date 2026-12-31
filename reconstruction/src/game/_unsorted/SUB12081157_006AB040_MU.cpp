@@ -31,4 +31,3 @@ X6A_006AB040 *Own6A_006AB040::FUN_006ab040(unsigned long id, unsigned char flag)
     return x;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

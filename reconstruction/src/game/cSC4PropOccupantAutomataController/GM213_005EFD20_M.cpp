@@ -1,7 +1,6 @@
 void *__cdecl Memmove_009EEB70(void *d, const void *s, unsigned n);
 struct G213E_005EFD20 { void Fn(); };
 struct G213O_005EFD20;
-void __cdecl G213Free_005E5620(G213O_005EFD20 *);
 struct G213_005EFD20 {
 	virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual bool V5();
 	char pad_0x4[0x8c - 4];
@@ -34,7 +33,7 @@ bool G213_005EFD20::F()
 			finish = r;
 		}
 		if (obj) {
-			G213Free_005E5620(obj);
+			operator delete(obj);
 			obj = 0;
 		}
 	}

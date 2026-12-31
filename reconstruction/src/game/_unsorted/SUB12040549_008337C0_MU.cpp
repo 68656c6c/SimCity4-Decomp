@@ -1,4 +1,3 @@
-//@@block 008337C0
 struct G241S6_008337C0 { int a[6]; };
 struct G241S8_008337C0 { unsigned a[6]; };
 struct G241BS_008337C0 { int base; int stride; };
@@ -32,4 +31,3 @@ void FUN_008337c0_008337C0(unsigned* p, int n, G241BS_008337C0 bs, G241S6_008337
     }
     while (0 != n);
 }
-// submitted: wave26-a; model claude-opus-5-5

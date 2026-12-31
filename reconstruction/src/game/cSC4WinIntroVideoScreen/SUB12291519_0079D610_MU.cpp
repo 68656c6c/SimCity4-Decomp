@@ -29,4 +29,3 @@ private:
 };
 template class cSC4WinIntroVideoScreen_0079D610<0>;
 // @place 0079D610 ??_G?$cSC4WinIntroVideoScreen_0079D610@$0A@@@UAEPAXI@Z
-// submitted: alfrothull; model claude-opus-5-6

@@ -128,4 +128,3 @@ bool cPortTypeConfig_006EA3F0::LoadConfiguration(int type, cISCPropertyHolder *p
 	return loaded;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

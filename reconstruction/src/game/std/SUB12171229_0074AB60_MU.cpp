@@ -301,6 +301,3 @@ void cSTETerrain::TraceShoreFwd(unsigned idx, cCellQueue *q, unsigned short mask
 #pragma code_seg()
 
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/std/SUB12171229_0074AB60_MU.cpp
-// merge-vas: 00749FA0

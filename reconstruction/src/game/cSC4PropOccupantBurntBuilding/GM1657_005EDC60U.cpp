@@ -1,11 +1,9 @@
-//@@block 005EDC60
 #include "cS3DVector3.h"
 
 struct Pt5EDC_005EDC60 { float x, y, z, a, b; };
-extern "C" void* FUN_005e55e0_005EDC60(unsigned);
 extern float DAT_00b0a8d8_005EDC60;
 struct Burnt5EDC_005EDC60 {
-    char pad_0xad0[0x3c];
+    char unknown_0x00[0x3c];
     cS3DVector3 p;
     float x2;
     float pad4c;
@@ -20,7 +18,7 @@ struct Burnt5EDC_005EDC60 {
 void Burnt5EDC_005EDC60::Rebuild()
 {
     if (!quad)
-        quad = (Pt5EDC_005EDC60*)FUN_005e55e0_005EDC60(0x50);
+        quad = (Pt5EDC_005EDC60*)operator new(0x50);
     if (quad)
     {
         quad[0].y = p.y + 0.1f;

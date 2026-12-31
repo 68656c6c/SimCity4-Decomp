@@ -168,4 +168,3 @@ void cSC4AdvisorUIAdvisorWinProc_0041F2D0::SetIndividualAdvisorWindow(int id)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

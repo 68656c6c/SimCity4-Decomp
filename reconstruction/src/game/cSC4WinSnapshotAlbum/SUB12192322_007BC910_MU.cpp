@@ -118,4 +118,3 @@ char Alb881_007BC910::GoToNextGraphic()
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

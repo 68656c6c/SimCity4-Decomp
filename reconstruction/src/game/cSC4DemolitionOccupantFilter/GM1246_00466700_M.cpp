@@ -1,4 +1,3 @@
-//@@block 00466700
 struct B1_466700 { virtual void f0(); };
 struct B2_466700 { virtual void g0(); };
 struct Base_466700 : B1_466700, B2_466700 {

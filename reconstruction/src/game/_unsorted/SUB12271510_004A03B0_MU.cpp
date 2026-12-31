@@ -1,4 +1,3 @@
-//@@block 004A03B0
 #include <vector>
 #include <algorithm>
 
@@ -108,4 +107,3 @@ char HS_004A03B0::FUN_004a03b0(int v)
 	return FUN_004a0290_004A03B0();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

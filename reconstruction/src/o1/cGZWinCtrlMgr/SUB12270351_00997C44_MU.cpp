@@ -48,4 +48,3 @@ bool cGZWinCtrlMgr_00997C44::RegisterCtrlCreator(cIGZCtrlCreator_00997C44 *creat
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 00603C80
 #include <map>
 struct gm1256_V_603C80 { int a, b; };
 struct gm1256_C603C80

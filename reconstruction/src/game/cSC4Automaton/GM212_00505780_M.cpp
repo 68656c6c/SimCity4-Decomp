@@ -1,6 +1,6 @@
 struct G212_R_00505780 { int Q_00913a14(int a, int b); float Q_00913a46(double a, double b); };
 extern char DAT_00b21d78[];
-struct G212_T_00505780 { char pad_0xad[0x30]; float lo, hi; int a, b; int c; };
+struct G212_T_00505780 { char unknown_0x00[0x30]; float lo, hi; int a, b; int c; };
 struct cSC4Automaton_00505780 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();

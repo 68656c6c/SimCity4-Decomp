@@ -1,4 +1,3 @@
-//@@block 0041FD10
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -6,13 +5,33 @@ typedef unsigned int uint;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Unk_0041FD10 { virtual char QI(uint id, void** p); V1 virtual void Release(); V4 V4 virtual int Id(); };
-struct Msg_0041FD10 { V4 virtual uint Type(); V4 virtual int Sub(); V4 virtual int Arg(); V16 V1 virtual Unk_0041FD10* Data(); };
-struct Ctrl_0041FD10 { V4 V4 virtual void Set(int v); };
+struct Unk_0041FD10 { virtual char QI(uint id, void** p); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual int Id(); };
+struct Msg_0041FD10 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual uint Type();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual int Sub();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual int Arg();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual void vfn_0x7c();
+    virtual Unk_0041FD10* Data(); };
+struct Ctrl_0041FD10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void Set(int v); };
 struct Y { V64 V4 virtual void SetState(int a, int b); };
 struct Z { V16 V16 V1 V1 V1 virtual Y* Child(uint id); };
-struct X { V4 V4 V1 V1 V1 virtual Z* Win(); };
-struct Q_0041FD10 { V1 V1 V1 virtual X* Get(); };
+struct X {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual Z* Win(); };
+struct Q_0041FD10 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual X* Get(); };
 struct Ref_0041FD10 {
     Unk_0041FD10* p;
     __forceinline Ref_0041FD10() : p(0) {}
@@ -26,7 +45,7 @@ struct AdvOwner_0041FD10 {
     void FUN_0041d9b0(void* m);
 };
 struct AdvProc_0041FD10 {
-    char pad_0xad0[0xc];
+    char unknown_0x00[0xc];
     int mC;
     int pad10;
     Q_0041FD10* m14;

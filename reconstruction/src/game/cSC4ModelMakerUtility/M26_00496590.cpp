@@ -1,6 +1,5 @@
-typedef unsigned int undefined4;
 int  FUN_00496590(int arg1, int arg2, int arg3);
-void  FUN_00496810(undefined4 *arg1, undefined4 *arg2);
+void  FUN_00496810(unsigned int *arg1, unsigned int *arg2);
 
 #pragma code_seg(".text$00496590")
 int  FUN_00496590(int arg1, int arg2, int arg3)
@@ -9,9 +8,9 @@ int  FUN_00496590(int arg1, int arg2, int arg3)
 }
 
 #pragma code_seg(".text$00496810")
-void  FUN_00496810(undefined4 *arg1, undefined4 *arg2)
+void  FUN_00496810(unsigned int *arg1, unsigned int *arg2)
 {
-  if (arg1 != (undefined4 *)0x0) {
+  if (arg1 != (unsigned int *)0x0) {
     *arg1 = *arg2;
   }
   return;

@@ -1,10 +1,8 @@
-//@@block 0075DBF0
 struct Pt_75d { float x, y, z; int p0, p1, p2; int u, v; };
-struct G_75d { char pad_0xad[0xc]; int mc; };
+struct G_75d { char unknown_0x00[0xc]; int mc; };
 extern G_75d* DAT_00b43dd8;
-void* FUN_005e55e0(unsigned);
 struct VL_75d {
-    char pad_0xad[0x1c]; float m1c; char pad_0x20[0x38 - 0x20]; int m38; int m3c; int pad40;
+    char unknown_0x00[0x1c]; float m1c; char pad_0x20[0x38 - 0x20]; int m38; int m3c; int pad40;
     Pt_75d* m44; int* m48; char pad_0x4c[0x130 - 0x4c]; int m130;
     void Assign(int); void Init();
 };
@@ -12,8 +10,8 @@ struct VL_75d {
 void VL_75d::Init()
 {
     int n = m38 * m3c;
-    m44 = (Pt_75d*)FUN_005e55e0(n * 32);
-    m48 = (int*)FUN_005e55e0(n * 4);
+    m44 = (Pt_75d*)operator new(n * 32);
+    m48 = (int*)operator new(n * 4);
     for (int j = 0; j < m3c; ++j) {
         float fz = (float)j * m1c;
         int k = m38 * j;

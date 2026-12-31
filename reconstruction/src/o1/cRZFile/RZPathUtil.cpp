@@ -198,10 +198,6 @@ bool RZIsValidFileName(cRZString *name, cRZString *fsName)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/cRZFile/RZPathUtil.cpp
-// merge-vas: 0091977C
-
 void RZConvertToSystemEncoding(const cIGZString *src, cRZString *dst, int n);   // 0x0091152F
 void RZConvertFromSystemEncoding(cRZString *src, int n, cIGZString *dst);       // 0x00911466
 bool __cdecl RZIsValidText(const void *text, uint32_t length, int encoding);    // 0x00910928

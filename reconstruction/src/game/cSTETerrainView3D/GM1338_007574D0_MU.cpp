@@ -1,4 +1,3 @@
-//@@block 007574D0
 struct G94R_007574D0_007574D0 { int l, t, r, b; };
 struct G94S_007574D0_007574D0 { virtual void d0_007574D0(); virtual void d1_007574D0(); virtual void d2_007574D0(); virtual void d3_007574D0(); virtual void d4_007574D0(); virtual void d5_007574D0(); virtual void d6_007574D0(); virtual void d7_007574D0(); virtual void d8_007574D0(); virtual void d9_007574D0(); virtual void d10_007574D0(); virtual void d11_007574D0(); virtual void d12_007574D0(); virtual void m13(G94R_007574D0_007574D0 *); };
 struct G94Z_007574D0_007574D0 { char pad_u1[0x14]; int zoom; };

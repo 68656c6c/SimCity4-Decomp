@@ -1,11 +1,11 @@
-struct G81N_00432960 { char pad_0xad[0x20]; int val; };
+struct G81N_00432960 { char unknown_0x00[0x20]; int val; };
 struct G81It_00432960 { G81N_00432960 *n; G81It_00432960() {} };
 struct G81M_00432960 {
 	G81N_00432960 *head;
 	G81It_00432960 find(const int &k);
 };
 struct G81_00432960 {
-	char pad_0xad[0x150]; G81M_00432960 m;
+	char unknown_0x00[0x150]; G81M_00432960 m;
 	int GetModelOffset(int k);
 };
 #pragma code_seg(".text$00432960")

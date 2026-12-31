@@ -1,4 +1,3 @@
-//@@block 00704A90
 struct E_704A90_00704A90;
 typedef bool (__cdecl *Cmp_704A90)(E_704A90_00704A90 *, E_704A90_00704A90 *);
 inline void ulinsert_704A90_00704A90(E_704A90_00704A90 **last, E_704A90_00704A90 *val, Cmp_704A90 comp)

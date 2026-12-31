@@ -1,4 +1,3 @@
-//@@block 0066E990
 void __cdecl gm1250_G_Free(void *p);
 struct gm1250_G_Ptr { char *p; ~gm1250_G_Ptr() { if (p) gm1250_G_Free(p); } };
 struct gm1250_G_RZS { virtual ~gm1250_G_RZS() {} gm1250_G_Ptr s; int s8, sc, n; };

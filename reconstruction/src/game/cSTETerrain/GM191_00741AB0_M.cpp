@@ -1,5 +1,5 @@
 struct G191_00741AB0 {
-	char pad_0xad[0x28];
+	char unknown_0x00[0x28];
 	unsigned w, h;
 	char pad_0x30[0x38-0x30];
 	unsigned stride, h2;

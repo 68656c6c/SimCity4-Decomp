@@ -97,4 +97,3 @@ bool cItemGrid_005F3270::Insert(cGridItem_005F3270 *item, unsigned flags)
 	return inserted;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,6 +1,6 @@
 struct G193T_006BD810 { float FUN_005f4250(float x); };
 struct G193_006BD810 {
-	char pad_0xad[0x60];
+	char unknown_0x00[0x60];
 	float f60, f64, f68;
 	int i6c;
 	char pad_0x70[0x84 - 0x70];

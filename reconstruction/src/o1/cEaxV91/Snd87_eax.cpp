@@ -19,8 +19,6 @@ template <> struct CFill<3> : IComBase91 {};
 CIFACE(IKsSet, 4, long, (const void *guid, uint32_t id, void *inst, uint32_t instLen, void *data, uint32_t dataLen));
 CIFACE(IKsQuery, 5, long, (const void *guid, uint32_t id, uint32_t *support));
 
-#define FLD(T, off) (*(T *)((char *)this + (off)))
-
 extern const uint8_t kGuidAED030[16];   // 0x00AED030
 extern const uint8_t kGuidB11E10[16];   // 0x00B11E10
 extern const uint8_t kGuidB11E20[16];   // 0x00B11E20
@@ -33,31 +31,33 @@ struct cEaxV91
 	bool M9262(uint32_t v);
 	bool M9290(int v);
 	bool M92D0(IComBase91 *buf, uint32_t v);
+	char unknown_0x00[0x4]; IComBase91 *field_0x04; uint8_t field_0x08; uint8_t field_0x09; uint8_t field_0x0a; char unknown_0x0b[0x1];
+	uint32_t field_0x0c;
 };
 
 #pragma code_seg(".text$008791A6")
 bool cEaxV91::M91A6(IComBase91 *buf)
 {
 	uint32_t support;
-	if (!FLD(IComBase91 *, 4))
+	if (!field_0x04)
 	{
-		if (buf->QI(kGuidAED030, (void **)&FLD(IComBase91 *, 4)))
+		if (buf->QI(kGuidAED030, (void **)&field_0x04))
 			return false;
-		if (((IKsQuery *)FLD(IComBase91 *, 4))->m(kGuidB11E10, 0, &support))
+		if (((IKsQuery *)field_0x04)->m(kGuidB11E10, 0, &support))
 			return false;
 		if ((support & 2 | 1) == 3)
-			FLD(uint8_t, 8) = 1;
-		if (((IKsQuery *)FLD(IComBase91 *, 4))->m(kGuidB11E30, 1, &support))
+			field_0x08 = 1;
+		if (((IKsQuery *)field_0x04)->m(kGuidB11E30, 1, &support))
 			return false;
 		if ((support & 2 | 1) != 3)
 			return false;
-		FLD(uint8_t, 9) = 1;
-		if (((IKsQuery *)FLD(IComBase91 *, 4))->m(kGuidB11E20, 0, &support))
+		field_0x09 = 1;
+		if (((IKsQuery *)field_0x04)->m(kGuidB11E20, 0, &support))
 			return true;
 		if ((support & 2 | 1) != 3)
 			return false;
-		((IKsSet *)FLD(IComBase91 *, 4))->m(kGuidB11E20, 0, 0, 0, &FLD(uint32_t, 0xC), 4);
-		FLD(uint8_t, 0xA) = 1;
+		((IKsSet *)field_0x04)->m(kGuidB11E20, 0, 0, 0, &field_0x0c, 4);
+		field_0x0a = 1;
 	}
 	return true;
 }
@@ -65,9 +65,9 @@ bool cEaxV91::M91A6(IComBase91 *buf)
 #pragma code_seg(".text$00879262")
 bool cEaxV91::M9262(uint32_t v)
 {
-	if (FLD(uint8_t, 0xA))
+	if (field_0x0a)
 	{
-		if (((IKsSet *)FLD(IComBase91 *, 4))->m(kGuidB11E20, 0, 0, 0, &v, 4) >= 0)
+		if (((IKsSet *)field_0x04)->m(kGuidB11E20, 0, 0, 0, &v, 4) >= 0)
 			return true;
 	}
 	return false;
@@ -76,9 +76,9 @@ bool cEaxV91::M9262(uint32_t v)
 #pragma code_seg(".text$00879290")
 bool cEaxV91::M9290(int v)
 {
-	if (!FLD(uint8_t, 8))
+	if (!field_0x08)
 		return false;
-	return ((IKsSet *)FLD(IComBase91 *, 4))->m(kGuidB11E10, 0, 0, 0, (void *)kTabB11E40[v % 27], 0x10) == 0;
+	return ((IKsSet *)field_0x04)->m(kGuidB11E10, 0, 0, 0, (void *)kTabB11E40[v % 27], 0x10) == 0;
 }
 
 #pragma code_seg(".text$008792D0")

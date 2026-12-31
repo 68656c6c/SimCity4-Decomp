@@ -1,4 +1,3 @@
-//@@block 00575A30
 extern float DAT_00a9e050_00575A30;
 extern float DAT_00a85074_00575A30;
 #pragma code_seg(".text$00575A30")

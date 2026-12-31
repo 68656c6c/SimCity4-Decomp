@@ -1,18 +1,15 @@
-#define D1(n) virtual void n();
-#define D2(n) D1(n##0) D1(n##1)
-#define D4(n) D2(n##a) D2(n##b)
 struct Msg_00576E70 {
-    D4(ma)
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual unsigned Type();
-    D4(mb)
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
     virtual void *S9();
     virtual void *S10();
-    D2(mc) D1(md)
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
     virtual int S14();
-    D4(me)
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
     virtual int S19();
 };
-struct Rl_00576E70 { D2(ra) D1(rb) virtual void S3(); };
+struct Rl_00576E70 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void S3(); };
 struct A576_00576E70 { int f0, f4, f8; bool F(Msg_00576E70 *m); };
 #pragma code_seg(".text$00576E70")
 bool A576_00576E70::F(Msg_00576E70 *m)

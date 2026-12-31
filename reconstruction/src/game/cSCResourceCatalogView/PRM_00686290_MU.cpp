@@ -1,4 +1,3 @@
-//@@block 00686290
 #include <string>
 struct cIGZS686_00686290 { virtual void v0_00686290(); };
 class cRZS686_00686290 : public cIGZS686_00686290, public std::string {

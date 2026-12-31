@@ -20,9 +20,6 @@ struct tSpawnRecord_00512940 {
     }
 };
 
-#define V1_00512940(n) virtual void vfn_##n();
-#define V8_00512940(n) V1_00512940(n##0) V1_00512940(n##1) V1_00512940(n##2) V1_00512940(n##3) V1_00512940(n##4) V1_00512940(n##5) V1_00512940(n##6) V1_00512940(n##7)
-
 class cISCProperty
 {
 public:
@@ -71,4 +68,3 @@ void __cdecl LoadSpawnRecord_00512940(cISCPropertyHolder *holder, unsigned long 
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

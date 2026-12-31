@@ -26,4 +26,3 @@ void Bit1_RectClear_00604260(unsigned *bits, int pitch, const cBitRect_00604260 
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

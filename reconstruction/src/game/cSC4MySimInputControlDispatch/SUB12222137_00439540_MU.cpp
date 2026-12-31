@@ -12,7 +12,6 @@ public:
 };
 extern cIGZMessageServer2 *gMessageServer_00439540;   // 0x00B43CCC
 
-#define F4_00439540(a, b, c, d) virtual void vfn_##a() = 0; virtual void vfn_##b() = 0; virtual void vfn_##c() = 0; virtual void vfn_##d() = 0;
 class cISC4Occupant : public cIGZUnknown
 {
 public:
@@ -24,14 +23,14 @@ class cIGZPainter_00439540 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0;
-	F4_00439540(0x10, 0x14, 0x18, 0x1c) virtual void vfn_0x20_00439540() = 0;
+	virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0; virtual void vfn_0x20_00439540() = 0;
 	virtual void vfn_0x24(void *state) = 0;   // +0x24
 };
 class cIGZDrawContext : public cIGZUnknown
 {
 public:
 	virtual cIGZPainter_00439540 *vfn_0x0c() = 0;
-	F4_00439540(0x10, 0x14, 0x18, 0x1c) virtual void vfn_0x20_00439540() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0;
+	virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0; virtual void vfn_0x20_00439540() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0;
 	virtual void vfn_0x2c(int value) = 0;     // +0x2c
 	virtual void vfn_0x30_00439540() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38_00439540() = 0;
 	virtual void vfn_0x3c(int value) = 0;     // +0x3c
@@ -41,7 +40,7 @@ class cIGZDrawSource_00439540 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c() = 0;
-	F4_00439540(0x10, 0x14, 0x18, 0x1c) virtual void vfn_0x20_00439540() = 0; virtual void vfn_0x24() = 0;
+	virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0; virtual void vfn_0x20_00439540() = 0; virtual void vfn_0x24() = 0;
 	virtual void vfn_0x28() = 0;              // +0x28
 	virtual void vfn_0x2c() = 0; virtual void vfn_0x30_00439540() = 0;
 	virtual cIGZDrawContext *vfn_0x34() = 0;  // +0x34
@@ -108,4 +107,3 @@ bool cSC4MySimInputControlDispatch_00439540::Shutdown()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

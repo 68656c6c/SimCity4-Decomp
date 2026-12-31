@@ -1,4 +1,3 @@
-//@@block 00663F80
 struct S { char d[20]; };
 struct Less { Less() {} };
 unsigned Intro_00663D80(S *a, S *b, S *z, int depth, Less t);

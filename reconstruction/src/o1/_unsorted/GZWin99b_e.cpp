@@ -13,7 +13,7 @@ public:
 
 struct WinList
 {
-	char pad_0xad[0x74];
+	char unknown_0x00[0x74];
 	std::list<cIGZWinL *> children;
 	bool RemoveCtrlCreator(cIGZWinL *w);
 };

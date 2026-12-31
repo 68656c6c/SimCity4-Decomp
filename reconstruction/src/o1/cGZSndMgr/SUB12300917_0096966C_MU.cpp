@@ -210,4 +210,3 @@ bool cClass7AF85B98::Shutdown()
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

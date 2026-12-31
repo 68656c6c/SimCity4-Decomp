@@ -85,4 +85,3 @@ bool cTexTable_008DF550::Upload(u32_008DF550 tex, i32_008DF550 level, i32_008DF5
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

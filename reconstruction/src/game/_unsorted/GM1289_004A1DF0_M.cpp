@@ -1,4 +1,3 @@
-//@@block 004A1DF0
 #include "cS3DVector3.h"
 
 struct R_gm1289e { float x0, z0, x1, z1; };

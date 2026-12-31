@@ -117,4 +117,3 @@ void cSC4Helicopter_005348C0::MoveYReal(cFlightState_005348C0 *state, float dt)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

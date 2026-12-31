@@ -1,6 +1,4 @@
-//@@block 004ECDA0
-typedef unsigned int undefined4;
-undefined4  FUN_004ecda0_004ECDA0(int *arg1, int *arg2);
+unsigned int  FUN_004ecda0_004ECDA0(int *arg1, int *arg2);
 
 
 

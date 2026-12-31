@@ -1,4 +1,3 @@
-//@@block 004B7EF0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -15,8 +14,13 @@ __forceinline float G_sqrtf_004B7EF0(float x) { return (float)sqrt((double)x); }
 template <class T> struct W_prmw_004B7EF0 { T v; W_prmw_004B7EF0() {} W_prmw_004B7EF0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004B7EF0 &operator=(T x) { v = x; return *this; } };
 struct G1002h_Cam_004B7EF0 { V16 V16 V1 virtual void Scroll(bool, float, float); };
 struct G1002h_Ctl_004B7EF0 {
-    V4 V4 virtual void SetCursor(unsigned);
-    V4 V4 V1 V1 virtual bool Base(int, int, unsigned);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void SetCursor(unsigned);
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual bool Base(int, int, unsigned);
     char pad_0x4[0x10 - 4]; W_prmw_004B7EF0<long> cursor; char pad_u1[8]; G1002h_Cam_004B7EF0* cam; char pad_u2[8];
     int cx, cz; float sx, sz; W_prmw_004B7EF0<unsigned char> moved; char pad_u3[6]; unsigned lo, hi;
     unsigned char OnMouseMove(int x, int z, unsigned keys);
@@ -32,13 +36,12 @@ unsigned char G1002h_Ctl_004B7EF0::OnMouseMove(int x, int z, unsigned keys)
     bool bz;
     bool bx2;
     double a_273;
-    int a_140 = GetSystemMetrics_004B7EF0(0x17) ? 1 : 2;
     double a_228;
     unsigned adx;
     bool bx;
     float ang;
     bool active;
-    if (GetAsyncKeyState_004B7EF0(a_140) == 0)
+    if (GetAsyncKeyState_004B7EF0(GetSystemMetrics_004B7EF0(0x17) ? 1 : 2) == 0)
     {
         return Base(x, z, keys);
     }
@@ -184,5 +187,3 @@ unsigned char G1002h_Ctl_004B7EF0::OnMouseMove(int x, int z, unsigned keys)
     return false;
 }
 #pragma code_seg()
-
-// submitted: dv5-a; model claude-fable-5-2

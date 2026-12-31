@@ -21,4 +21,3 @@ typedef std::pair<const tKey_0040E090, int> tPair_0040E090;
 typedef std::_Rb_tree<tKey_0040E090, tPair_0040E090, std::_Select1st<tPair_0040E090>, tKeyLess_0040E090, std::allocator<tPair_0040E090> > tTree_0040E090;
 
 template tTree_0040E090::iterator tTree_0040E090::_M_insert(std::_Rb_tree_node_base *, std::_Rb_tree_node_base *, const tPair_0040E090 &, std::_Rb_tree_node_base *);
-// submitted: 68656c6c; model claude-opus-5-6

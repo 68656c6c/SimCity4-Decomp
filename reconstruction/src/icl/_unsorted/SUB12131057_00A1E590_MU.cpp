@@ -17,4 +17,3 @@ int lib_A1E590_00A1E590(int levels, int n, int unused, int mask, int last, int *
 	return *out * n + size;
 }
 #pragma code_seg()
-// submitted: noratheexplora

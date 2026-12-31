@@ -2,9 +2,8 @@
 #include "cIGZPersistResource.h"
 #include "cIGZPersistResourceManager.h"
 #include "cISCPropertyHolder.h"
-//@@block 00575750
 extern cIGZPersistResourceManager *g_ResMgr_00575750;
-struct PropRef_00575750 { char Set(void *p); char pad_0xad[0x10]; };
+struct PropRef_00575750 { char Set(void *p); char unknown_0x00[0x10]; };
 extern PropRef_00575750 g_Prop0, g_Prop1, g_Prop2, g_Prop3_00575750;
 extern float g_f19c, g_f1a0, g_angle, g_f1a4, g_f1ac_00575750;
 extern __int64 g_i1a8_00575750;
@@ -32,4 +31,3 @@ void ReadTuningParameters_00575750()
         res->Release();
     }
 }
-// submitted: wave17-d; model claude-opus-5-5

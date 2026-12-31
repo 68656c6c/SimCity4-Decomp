@@ -1,7 +1,7 @@
 #include "cS3DVector3.h"
 
 struct Xf_007FBE90 {
-    char pad_0xad[0x38];
+    char unknown_0x00[0x38];
     float m[3][3];
     cS3DVector3 t;
     float s;

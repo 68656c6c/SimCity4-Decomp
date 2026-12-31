@@ -114,4 +114,3 @@ void cSC4TerrainMeshOwner_007609B0::UpdateBounds(cTerrainMesh_007609B0 &mesh)
 	mesh.maxCorner.y = mesh.minCorner.y = terrain->GetSeaLevel();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

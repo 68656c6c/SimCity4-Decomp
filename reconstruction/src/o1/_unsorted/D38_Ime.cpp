@@ -4,8 +4,6 @@
 // NM 009973AA InitPalette: orig 562 B; registers 22 colour entries
 // NM 00997A30 Shutdown: orig 293 B; releases four hash tables and the listener list
 typedef unsigned char uint8_t;
-#define FLD(t, o) (*(t *)((char *)this + (o)))
-#define VF(t, o) (*(t *)((char *)this + (o)))
 #define AT(t, p, o) (*(t *)((char *)(p) + (o)))
 
 template <int N> struct Idx {};
@@ -39,6 +37,7 @@ struct ImeH
 	bool f9969DD(void *hwnd, unsigned msg, unsigned wp, int lp, bool *handled);
 	bool Shutdown();
 	bool f9973AA();
+	char unknown_0x00[0x20]; uint8_t field_0x20; char unknown_0x21[0x6f]; void *field_0x90;
 };
 
 #pragma code_seg(".text$00997A30")
@@ -86,13 +85,11 @@ bool ImeH::Shutdown()
 		it.Increment();
 	}
 	t->Clear();
-	while (**(void ***)((char *)this + 0x90) != FLD(void *, 0x90))
+	while (**(void ***)((char *)this + 0x90) != field_0x90)
 		vcall<0x64, void>((char *)this + 0x1c, AT(void *, **(void ***)((char *)this + 0x90), 8));
 	((cAutoRefI *)((char *)this + 0x24))->Assign(0);
 	((cAutoRefI *)((char *)this + 0x28))->Assign(0);
-	FLD(uint8_t, 0x20) = 0;
+	field_0x20 = 0;
 	return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/_unsorted/D38_Ime.cpp

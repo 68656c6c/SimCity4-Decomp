@@ -33,4 +33,3 @@ sNode_00633970 *cTable_00633970::Find(const sKey_00633970 &key) const
 	return node;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

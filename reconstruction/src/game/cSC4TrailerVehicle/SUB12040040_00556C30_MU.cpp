@@ -1,15 +1,13 @@
-//@@block 00556C30
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct S { V4 V1 V1 V1 virtual void r16(unsigned short*); V1 virtual void r32(unsigned*); };
-struct Rel_00556C30 { V1 V1 virtual void Release(); };
+struct S {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void r16(unsigned short*); virtual void vfn_0x20(); virtual void r32(unsigned*); };
+struct Rel_00556C30 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 char FUN_005d9730_00556C30(S*, unsigned, void*, int);
 void FUN_005da550_00556C30(S*, void*);
 struct Veh_00556C30 { bool Read(S* s); };
-struct Trl_00556C30 : Veh_00556C30 { char pad_0xad[0x2b0 - sizeof(Veh_00556C30)]; std::vector<unsigned long> v2b0; std::vector<unsigned long> v2bc; char m2c8[0xc]; Rel_00556C30* m2d4; unsigned m2d8; bool Read_00556C30(S* s); };
+struct Trl_00556C30 : Veh_00556C30 { char unknown_0x00[0x2b0 - sizeof(Veh_00556C30)]; std::vector<unsigned long> v2b0; std::vector<unsigned long> v2bc; char m2c8[0xc]; Rel_00556C30* m2d4; unsigned m2d8; bool Read_00556C30(S* s); };
 #pragma code_seg(".text$00556C30")
 bool Trl_00556C30::Read_00556C30(S* s)
 {
@@ -58,5 +56,3 @@ bool Trl_00556C30::Read_00556C30(S* s)
     return ok;
 }
 #pragma code_seg()
-
-// submitted: wave22-b; model claude-opus-5-5

@@ -212,4 +212,3 @@ void cGZDrawContext_0082D040_0082D040::RasterizeLineFixedPt(int x0, int y0, int 
 		sink->DrawSpans(&spanBuffer[0], spanBuffer.size() / 2);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

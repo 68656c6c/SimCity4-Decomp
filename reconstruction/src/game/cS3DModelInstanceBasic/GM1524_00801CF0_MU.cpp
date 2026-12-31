@@ -1,4 +1,3 @@
-//@@block 00801CF0
 #include "cS3DVector3.h"
 
 struct VB801_00801CF0 { virtual void a(); virtual void b(); };

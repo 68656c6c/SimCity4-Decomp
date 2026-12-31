@@ -1,5 +1,4 @@
 #include "cGZPersistResourceKey.h"
-//@@block 0066AB50
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -14,16 +13,30 @@ void FUN_0090f574_006695A0(S*, const char*, ...);
 struct K_006695A0 { uint a, b, c; };
 struct LB_006695A0 { V1 V1 virtual void rel(); V16 V16 V4 V1 V1 V1 virtual void getSel(int*, int*); virtual void setA(int, int); V16 V16 V16 V4 V1 V1 virtual void clear(); V4 V1 V1 virtual void setB(int, int); V16 V4 V4 V1 virtual void f131(int, int, int, int); };
 struct W { virtual char QI(uint, void*); };
-struct Mgr_006695A0 { V1 V1 V1 virtual char get(void*, uint, void*, int, int); };
-struct P { V1 V1 virtual void rel(); virtual int id(); };
-struct E { V1 V1 virtual void rel(); virtual uint count(); V4 V4 virtual char next(uint, P**); };
-struct Unk_006695A0 { V1 V1 virtual void rel(); };
+struct Mgr_006695A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char get(void*, uint, void*, int, int); };
+struct P { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void rel(); virtual int id(); };
+struct E { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void rel(); virtual uint count();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual char next(uint, P**); };
+struct Unk_006695A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void rel(); };
 struct Y { V16 V16 V16 V4 V1 V1 V1 virtual void setName(S*); };
-struct X { V4 V1 virtual Y* y(); };
-struct It { V4 virtual char get(E**); V4 virtual X* find(int); };
-struct D { V4 V4 V1 V1 V1 virtual void getKey(K_006695A0*); };
-struct A { V1 V1 virtual void rel(); V4 virtual It* it(); virtual char f8(int); virtual D* d(); };
-struct B { V1 V1 virtual void rel(); V1 V1 V1 virtual D* d(); V1 V1 virtual It* it(); virtual char f10(int); };
+struct X {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Y* y(); };
+struct It { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual char get(E**);
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual X* find(int); };
+struct D {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void getKey(K_006695A0*); };
+struct A { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void rel();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual It* it(); virtual char f8(int); virtual D* d(); };
+struct B { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void rel(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual D* d(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual It* it(); virtual char f10(int); };
 struct T { V64 V4 V1 virtual void s69(); virtual void s70(); V1 V1 V1 virtual void s74(S*); };
 extern Mgr_006695A0* g_b43ca8_006695A0;
 struct cSCExemplarResourceView_006695A0 {
@@ -194,17 +207,23 @@ void cSCExemplarResourceView_006695A0::updateView(bool keep)
     }
 }
 #pragma code_seg()
-// submitted: wave11-a; model claude-opus-5-5
-
-//@@block 0066AB50
 #pragma code_seg()
 #pragma code_seg()
-//@@block 00685AE0
 #include <vector>
 #include "models/RZString.h"
 struct cSCResourceItem_00685AE0 { int pad0; unsigned type; unsigned instance; };
-struct cSCResourceList_00685AE0 { V4 V4 V1 virtual unsigned GetCount(); virtual cSCResourceItem_00685AE0* GetItem(unsigned i); };
-struct cISCResourceManager_00685AE0 { V16 V1 V1 virtual int GetResourceList(cSCResourceList_00685AE0** list, unsigned type); };
+struct cSCResourceList_00685AE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual unsigned GetCount(); virtual cSCResourceItem_00685AE0* GetItem(unsigned i); };
+struct cISCResourceManager_00685AE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual int GetResourceList(cSCResourceList_00685AE0** list, unsigned type); };
 struct cSCGrid_00685AE0 {
     V16 V16 V4 V4 V1 V1 V1 virtual void SelectRow(int col, int row);
     V16 V4 V1 V1 V1 virtual void SetRowCount(int col, int count, int flags);
@@ -214,14 +233,14 @@ struct cSCGrid_00685AE0 {
     virtual cGZPersistResourceKey* GetItemKey(int col, unsigned row);
     V4 V4 V1 V1 virtual void Sort(int col, int a, int b, int c);
 };
-struct cSCResourceType_00685AE0 { unsigned type; unsigned instance; char pad_0xad[24]; };
+struct cSCResourceType_00685AE0 { unsigned type; unsigned instance; char unknown_0x08[24]; };
 extern cISCResourceManager_00685AE0* gResourceManager_00685AE0;
 struct cSCResourceCatalogView_00685AE0 {
     char pad0[0xf4];
     unsigned typeIndex;
-    char pad_0xadf8[8];
+    char unknown_0xf8[8];
     std::vector<cSCResourceType_00685AE0> types;
-    char pad_0xad10c[4];
+    char unknown_0x10c[4];
     cSCGrid_00685AE0* grid;
     void SetKey(cGZPersistResourceKey* key);
     void UpdateKeyList(cGZPersistResourceKey* key);
@@ -277,6 +296,3 @@ void cSCResourceCatalogView_00685AE0::UpdateKeyList(cGZPersistResourceKey* key)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude
-// merge-into: src/game/cSCExemplarResourceView/SUB12030113_006695A0_MU.cpp
-// merge-vas: 00685AE0

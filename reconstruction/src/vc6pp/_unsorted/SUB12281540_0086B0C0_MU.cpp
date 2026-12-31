@@ -49,4 +49,3 @@ int __cdecl SNDSYS_init_0086B0C0(void)
     return SNDSYS_start_0086B0C0();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

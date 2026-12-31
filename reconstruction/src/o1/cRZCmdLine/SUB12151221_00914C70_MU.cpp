@@ -56,7 +56,4 @@ void cRZCmdLine::ConvertStringToStringArray(const cRZString &str, std::vector<cR
 		array.push_back(token);
 	}
 }
-// submitted: noratheexplora
-// improves: 00914C70
 #pragma code_seg()
-// submitted: noratheexplora

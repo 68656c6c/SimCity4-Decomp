@@ -35,10 +35,6 @@ public:
 };
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 class cIGZString;
 
 cIGZFramework *RZGetFramework();
@@ -100,8 +96,7 @@ protected:
 };
 #include <new>
 #define VF(t, o) (*(volatile t *)((char *)this + (o)))
-struct cIMemSvc : Fill<3>
-{
+struct cIMemSvc { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0;
 	virtual void *Alloc(uint32_t n) = 0;   // 3
 	virtual void Free(void *p) = 0;        // 4
 };

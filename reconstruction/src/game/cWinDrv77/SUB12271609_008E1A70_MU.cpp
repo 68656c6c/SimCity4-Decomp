@@ -212,4 +212,3 @@ callPrevious:
 	return proc_008E1A70(wnd, msg, wParam, lParam);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

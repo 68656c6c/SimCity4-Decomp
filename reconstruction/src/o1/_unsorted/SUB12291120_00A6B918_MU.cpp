@@ -273,4 +273,3 @@ void MpegDecoder_00A6B918::Synth(short *out, float *bands)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

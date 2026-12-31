@@ -1,30 +1,38 @@
-//@@block 0066BB50
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-void* FUN_0090cf54_0066BB50(unsigned n);
-void FUN_0090cf63_0066BB50(void* p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern char VT_00a80810_0066BB50[];
 struct StdStr_0066BB50 { char* b; char* e; char* c; };
 struct RZStr_0066BB50 {
   void* vptr; StdStr_0066BB50 s; int x;
   __forceinline void Init() {
     s.b = 0; s.e = 0; s.c = 0;
-    char* p = (char*)FUN_0090cf54_0066BB50(8);
+    char* p = (char*)RZSTLAlloc(8);
     s.c = p + 8; s.b = p; s.e = p; *p = 0;
     vptr = VT_00a80810_0066BB50; x = 0;
   }
-  __forceinline void Dtor() { vptr = VT_00a80810_0066BB50; if (s.b) FUN_0090cf63_0066BB50(s.b); }
+  __forceinline void Dtor() { vptr = VT_00a80810_0066BB50; if (s.b) RZSTLFree(s.b); }
 };
 struct Variant_0066BB50 { char _d[0x14]; void Ctor(); void Dtor(); };
 void FUN_00674140_0066BB50(int v, Variant_0066BB50* var, RZStr_0066BB50* s);
-struct IText_0066BB50 { V1 V1 virtual void Release(); V1 virtual void SetText(RZStr_0066BB50* s); };
-struct IGraph_0066BB50 { V1 V1 virtual void Release(); V1 V1 virtual void A(int); virtual void B(int); V1 virtual void Clear(); V4 V4 V1 V1 V1 virtual void Add(float v, int a, int b); V4 V1 V1 virtual void Done(int); };
+struct IText_0066BB50 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void SetText(RZStr_0066BB50* s); };
+struct IGraph_0066BB50 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void A(int); virtual void B(int); virtual void vfn_0x1c(); virtual void Clear();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void Add(float v, int a, int b);
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void Done(int); };
 struct IWinX_0066BB50 { virtual char QI(unsigned id, void* out); };
-struct IProp_0066BB50 { V4 V1 V1 V1 virtual void Get(Variant_0066BB50* v); };
+struct IProp_0066BB50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Get(Variant_0066BB50* v); };
 struct KV_0066BB50 { short key; float val; };
 struct MNode_0066BB50 { int color; MNode_0066BB50* parent; MNode_0066BB50* left; MNode_0066BB50* right; KV_0066BB50 v; };
 __forceinline MNode_0066BB50* Inc(MNode_0066BB50* n)
@@ -93,7 +101,3 @@ void CurveView_0066BB50::updateCurveDisplay()
   }
 }
 #pragma code_seg()
-
-
-
-// submitted: wave18-a; model claude-opus-5-5

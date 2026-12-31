@@ -1,15 +1,17 @@
-//@@block 007947D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #define F(T,o) (*(T*)((char*)this+(o)))
 typedef unsigned long uint;
 struct RoRect_007947D0 { int l, t, r, b; };
 char __cdecl Ro4461c0_007947D0(RoRect_007947D0*, RoRect_007947D0*);
-struct RoCurMgr_007947D0 { V4 V4 V1 virtual int GetCursor(int); };
+struct RoCurMgr_007947D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual int GetCursor(int); };
 struct RoWin_007947D0 {
   V16 V16 V16 V4 V1 V1 virtual void SetArea(RoRect_007947D0*);
   V1 V1 virtual void Move_007947D0(int, int);
@@ -120,4 +122,3 @@ char RoWin_007947D0::GZOnMouseMove(int x, int y, uint)
     return 1;
 }
 #pragma code_seg()
-// submitted: wave20-c; model claude-opus-5-5

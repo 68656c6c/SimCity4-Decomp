@@ -65,4 +65,3 @@ bool cSC4ViewInputControlGameOfLife_004BC870::OnMouseDownL(int x, int y, uint32_
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

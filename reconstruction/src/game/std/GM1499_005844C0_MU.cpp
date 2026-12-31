@@ -1,4 +1,3 @@
-//@@block 005844C0
 #include <vector>
 #include <utility>
 

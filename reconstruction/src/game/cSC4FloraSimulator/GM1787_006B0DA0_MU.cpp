@@ -1,4 +1,3 @@
-//@@block 006B0DA0
 struct Info_6b0_006B0DA0 { int m0; unsigned int parent; };
 struct Rb_6b0_006B0DA0 { int color; Rb_6b0_006B0DA0* parent; Rb_6b0_006B0DA0* left; Rb_6b0_006B0DA0* right; unsigned int key; Info_6b0_006B0DA0* val; };
 struct Map_6b0_006B0DA0 {

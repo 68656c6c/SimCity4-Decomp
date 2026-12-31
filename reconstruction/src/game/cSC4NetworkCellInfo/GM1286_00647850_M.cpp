@@ -1,4 +1,3 @@
-//@@block 00647850
 class cSC4NetworkCellInfo_00647850 {
 public:
 	cSC4NetworkCellInfo_00647850();

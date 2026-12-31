@@ -88,4 +88,3 @@ bool cHelperF101_009408A5::ReadObj(cIGZUnknown *stream, uint32_t arg)
 	return object->Load(stream, arg);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

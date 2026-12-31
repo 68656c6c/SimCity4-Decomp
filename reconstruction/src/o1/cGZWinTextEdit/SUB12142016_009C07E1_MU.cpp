@@ -43,4 +43,3 @@ bool cGZWinTextEdit::InsertTextHighLevel(const cRZString &added)
 }
 
 #pragma code_seg()
-// submitted: noratheexplora

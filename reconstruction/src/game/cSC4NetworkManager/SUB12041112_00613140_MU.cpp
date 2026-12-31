@@ -26,7 +26,6 @@ public:
     std::vector<ElemA_613140_00613140> v50;
     std::vector<ElemB_613140_00613140> v5c;
 };
-//@@block 00613140
 #pragma code_seg(".text$00613140")
 void cRemap_613140_00613140::Reload()
 {
@@ -46,4 +45,3 @@ void cRemap_613140_00613140::Reload()
         file->Release();
 }
 #pragma code_seg()
-// submitted: wave29-b; model claude-opus-5-5

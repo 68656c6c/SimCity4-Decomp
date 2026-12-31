@@ -1,4 +1,3 @@
-//@@block 00811C40
 extern unsigned DAT_00b0ed20;
 struct V811 { short* b; short* e; short* c; void Resize(unsigned n, const int* v); };
 struct C811 {

@@ -66,4 +66,3 @@ void cGZFont_0089838C::SetCurrentPalette(uint32_t color1, uint32_t color2)
 	palettes.push_front(palette);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

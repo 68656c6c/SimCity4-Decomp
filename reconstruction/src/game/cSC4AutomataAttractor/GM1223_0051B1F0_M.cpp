@@ -1,4 +1,3 @@
-//@@block 0051B1F0
 #include <vector>
 #include <list>
 struct B51B_ { B51B_(); virtual ~B51B_(); char d[0x74]; };

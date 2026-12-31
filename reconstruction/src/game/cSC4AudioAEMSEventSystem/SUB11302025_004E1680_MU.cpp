@@ -1,7 +1,7 @@
 #include "cIGZMessage2.h"
 
 struct cSimClock_004E1680 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     int mSpeed;
 };
 extern cSimClock_004E1680* gSimClock_004E1680;
@@ -17,7 +17,7 @@ class cSC4SoundPlayer_004E1680 {
 public:
     bool HandleSpeedChange(cIGZMessage2* msg);
 
-    char pad_0xad0[0x108];
+    char unknown_0x00[0x108];
     float mBaseGain;
     char pad_0x10c[0x114 - 0x10c];
     cSoundRamp_004E1680 mRamp;
@@ -38,4 +38,3 @@ bool cSC4SoundPlayer_004E1680::HandleSpeedChange(cIGZMessage2* msg)
     return true;
 }
 #pragma code_seg()
-// submitted: wave4-d; model claude-opus-5-5

@@ -170,4 +170,3 @@ void cMeshClipper_006175C0::ClipPolygonY(const unsigned short *indices, const un
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

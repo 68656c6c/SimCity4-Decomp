@@ -92,4 +92,3 @@ void cSC4RegionalCity_004A8EC0::ExtractLocalDeals(DealList_004A8EC0 *deals, Deal
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

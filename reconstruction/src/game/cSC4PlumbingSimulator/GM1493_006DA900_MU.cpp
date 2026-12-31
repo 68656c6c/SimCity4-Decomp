@@ -1,4 +1,3 @@
-//@@block 006DA900
 void __cdecl operator delete(void *);
 void __cdecl RZSTLFree_DA_006DA900(void *);
 struct RC_DA_006DA900 { virtual void a0_006DA900(); virtual void a1_006DA900(); virtual void Release(); virtual void a3_006DA900(); virtual void Shutdown(); };

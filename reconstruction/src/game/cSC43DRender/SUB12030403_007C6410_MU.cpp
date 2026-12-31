@@ -1,4 +1,3 @@
-//@@block 007C6410
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,20 +5,26 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 #define P(a,b) char VP(pad,__COUNTER__)[(b)-(a)];
-void* FUN_005e55e0_007C6410(unsigned);
 void FUN_007c3090_007C6410();
 template <class T> struct W_prmw_007C6410 { T v; W_prmw_007C6410() {} W_prmw_007C6410(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_007C6410 &operator=(T x) { v = x; return *this; } };
 struct Fw_007C6410 { V64 V4 V1 virtual void f69(void*, int); };
 struct Inner_007C6410 { P(0,0x3dc) char m3dc; };
-struct App_007C6410 { V1 virtual void AddRef(); virtual void Release(); P(4,0xc) Inner_007C6410* mc; };
+struct App_007C6410 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); P(4,0xc) Inner_007C6410* mc; };
 struct AppRef_007C6410 { App_007C6410* p;
     AppRef_007C6410& operator=(App_007C6410* n) { App_007C6410* old = p; if (n != old) { if (n) n->AddRef(); p = n; if (old) old->Release(); } return *this; }
     operator App_007C6410*() const { return p; } };
-struct Pref_007C6410 { V4 V4 V1 virtual char f9(); };
-struct Notif_007C6410 { V4 V1 virtual void f5(void*, unsigned); };
-struct Light { V1 virtual void AddRef(); V1 virtual void f3(); Light* FUN_007da0a0(); };
+struct Pref_007C6410 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual char f9(); };
+struct Notif_007C6410 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f5(void*, unsigned); };
+struct Light { virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual void f3(); Light* FUN_007da0a0(); };
 struct Cam_007C6410 {
-    V1 virtual void AddRef();
+    virtual void vfn_0x00(); virtual void AddRef();
     Cam_007C6410* FUN_007ff930();
     void FUN_00648f00();
     bool FUN_007ff150(float, float);
@@ -86,11 +91,11 @@ char Render_007C6410::Init()
         }
         if (m118 == 0)
         {
-            Light* q = (Light*)FUN_005e55e0_007C6410(0x1d8);
+            Light* q = (Light*)operator new(0x1d8);
             m118 = q ? q->FUN_007da0a0() : 0;
             m118->AddRef();
         }
-        Cam_007C6410* q = (Cam_007C6410*)FUN_005e55e0_007C6410(0x1a8);
+        Cam_007C6410* q = (Cam_007C6410*)operator new(0x1a8);
         md8 = q ? q->FUN_007ff930() : 0;
         md8->AddRef();
         md8->FUN_00648f00();
@@ -142,4 +147,3 @@ char Render_007C6410::Init()
     return 1;
 }
 #pragma code_seg()
-// submitted: wave16-a; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 0041D650
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,9 +6,16 @@
 #define V64 V16 V16 V16 V16
 struct L5_0041D650 { V64 V4 virtual void s68(int, int); };
 struct M5_0041D650 { V16 V16 V1 V1 V1 virtual L5_0041D650* s35(unsigned); };
-struct N5_0041D650 { V4 V4 V1 V1 V1 virtual M5_0041D650* s11(); };
-struct Q5_0041D650 { V1 V1 V1 virtual N5_0041D650* s3(); };
-struct E5_0041D650 { V4 V1 V1 virtual void s6(int); };
+struct N5_0041D650 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual M5_0041D650* s11(); };
+struct Q5_0041D650 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual N5_0041D650* s3(); };
+struct E5_0041D650 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void s6(int); };
 extern unsigned g5_a83508_0041D650[7];
 struct C5_0041D650 { char pad_u1[0x10]; unsigned f10; unsigned f14; Q5_0041D650* f18; char pad_0x1c[0x38 - 0x1c]; E5_0041D650* f38[7]; char pad_u2[2]; bool f56; char p3; int f58; void F(); };
 #pragma code_seg(".text$0041D650")

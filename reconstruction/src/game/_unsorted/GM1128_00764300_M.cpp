@@ -1,16 +1,17 @@
-//@@block 00764300
 #ifndef VP_
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
-struct D4Subj { virtual bool QI(unsigned iid, void** out); virtual void AddRef(); virtual void Release(); V4 V1 virtual unsigned Count(); };
+struct D4Subj { virtual bool QI(unsigned iid, void** out); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual unsigned Count(); };
 struct D4Obj { virtual bool QI(unsigned iid, void** out); };
 struct D4A { V16 V16 V1 V1 virtual D4Obj* Get(int id); };
-struct D4Root { V1 V1 V1 virtual D4A* GetA(); };
+struct D4Root { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual D4A* GetA(); };
 struct D4B { V16 V16 V4 V1 virtual void SetF(int k, float f); virtual __int64 GetI(int k); };
 struct D4Sim {
     char pad_u1[0x14]; D4Root* r14; D4B* b18; char pad_0x1c[0x30 - 0x1c];

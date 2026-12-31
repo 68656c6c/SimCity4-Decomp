@@ -5,4 +5,3 @@
 #pragma code_seg(".text$0086FD20")
 SC4_DEFINE_MIX_SAMPLES(FUN_0086FD20)
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

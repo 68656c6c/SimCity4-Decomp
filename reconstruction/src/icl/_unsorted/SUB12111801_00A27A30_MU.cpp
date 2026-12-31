@@ -48,4 +48,3 @@ unsigned char *lib_A27A30_00A27A30(unsigned char *p, unsigned char *end, int *ou
 	return buf;
 }
 #pragma code_seg()
-// submitted: n3-a; model opus

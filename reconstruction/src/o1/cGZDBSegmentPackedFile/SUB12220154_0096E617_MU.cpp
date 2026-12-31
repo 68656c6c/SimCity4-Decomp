@@ -336,4 +336,3 @@ bool cGZDBSegmentPackedFile::DecompressData(const uint8_t *data, uint32_t size, 
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

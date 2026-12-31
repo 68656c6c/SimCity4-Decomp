@@ -1,4 +1,3 @@
-//@@block 00748C90
 #include <map>
 #include <hash_set>
 #define VP_(a,b) a##b
@@ -58,8 +57,3 @@ void cSTETerrain_00748C90::LockEdgeVerticesAndSmoothen(std::map<int, int> &locke
   ((void (__stdcall *)(bool, bool, Rect74_00748C90 *, bool))(*(void ***)this)[0x110 / 4])(true, true, &r, true);
 }
 #pragma code_seg()
-
-
-
-
-// submitted: wave26-a; model claude-opus-5-5

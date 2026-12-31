@@ -8,12 +8,13 @@
 #include "cAdTree.h"
 #include "cIFxAd.h"
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 // output sink (stream-like): Write(const char*) at slot 0xE, Write(cRZString&) at 0xF
-struct cAdOutBase : Fill<14> { virtual void WriteC(const char *s) = 0; virtual void WriteS(const cRZString &s) = 0; };
+struct cAdOutBase {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0;
+    virtual void WriteC(const char *s) = 0; virtual void WriteS(const cRZString &s) = 0; };
 
 struct cF99Svc { int p; cF99Svc(); ~cF99Svc(); };                       // 0x5C3E80 / 0x5C3EE0
 struct cF99Time { unsigned t; cF99Time(); int Hour(); int Minute(); };  // 0x470B50 / 0x417870 / 0x4178B0
@@ -21,7 +22,16 @@ void *__cdecl F99RbInc(void *node);                                     // 0x004
 void __cdecl F99Fmt(int svc, int value, cRZString *out);           // 0x00933BA6
 extern const char *g_f99Time;   // 0xB169CC
 extern const char *g_f99Sep;    // 0xB169D0
-struct cF99Mgr : Fill<31> { virtual cIFxAd *GetBackend() = 0; };
+struct cF99Mgr {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0;
+    virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0; virtual void vfn_0x6c() = 0;
+    virtual void vfn_0x70() = 0; virtual void vfn_0x74() = 0; virtual void vfn_0x78() = 0;
+    virtual cIFxAd *GetBackend() = 0; };
 cF99Mgr *F99GetSvc();            // 0x008793EC
 extern int g_f99Count;  // 0xB63314
 

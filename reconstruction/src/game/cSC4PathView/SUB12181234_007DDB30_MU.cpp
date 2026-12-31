@@ -25,4 +25,3 @@ void cSC4PathViewDD_007DDB30::AddPathVertex(const V3DD_007DDB30& v)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-fable-5-2

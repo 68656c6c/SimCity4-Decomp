@@ -46,4 +46,3 @@ int __cdecl G179_F_0086CD00(OutputBuffer_0086CD00 *out)
 	return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

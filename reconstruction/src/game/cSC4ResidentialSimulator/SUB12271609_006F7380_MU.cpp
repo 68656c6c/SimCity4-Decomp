@@ -1,24 +1,24 @@
-//@@block 006F7380
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 template <class T> class cSC4SimGrid_006F7380
 {
 public:
-	V4 V4 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual int GetCellsPerTract();                              // +0x28: city cells per tract and side
-	V1
+	virtual void vfn_0x2c();
 	virtual unsigned long GetTractCountX();                      // +0x30
 	virtual unsigned long GetTractCountZ();                      // +0x34
-	V4 V4
+	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual T GetTractValue(unsigned long x, unsigned long z);   // +0x58
 };
 class cSC4ResidentialSimulator_006F7380
 {
 public:
-	V16
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual int GetPopulation_006F7380();                                 // +0x40
 	bool GetEQMinAndMaxCellCoords(unsigned long &minX, unsigned long &minZ, unsigned long &maxX, unsigned long &maxZ, float &minValue, float &maxValue);
 	float GetTractQuotient_006F7380(cSC4SimGrid_006F7380<float> **values, cSC4SimGrid_006F7380<unsigned short> **populations, unsigned long x, unsigned long z);   // 0x006F6FC0
@@ -76,4 +76,3 @@ bool cSC4ResidentialSimulator_006F7380::GetEQMinAndMaxCellCoords(unsigned long &
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

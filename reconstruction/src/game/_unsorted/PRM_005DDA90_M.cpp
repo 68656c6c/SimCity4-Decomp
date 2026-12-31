@@ -1,4 +1,3 @@
-//@@block 005DDA90
 #include <string.h>
 #pragma intrinsic(strlen)
 struct Str692 {
@@ -7,16 +6,16 @@ struct Str692 {
     void Append(char*, char*, char*);
 };
 struct RS692 { void* vt; Str692 s; int n; void Init(const char*); };
-struct Gimex692 { char pad_0xad[0x38]; void Ctor(); char Save(RS692*, int, int); void Dtor(); };
-void* FUN_0090cf54(unsigned);
-void FUN_0090cf63(void*);
+struct Gimex692 { char unknown_0x00[0x38]; void Ctor(); char Save(RS692*, int, int); void Dtor(); };
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 char FUN_0091a497(RS692*, RS692*);
 char FUN_005dca10(int, RS692*, int);
 char FUN_005dbea0(int, unsigned, int, RS692*);
 char FUN_0091a1a6(RS692*);
 extern const char* PTR_DAT_00b0a858;
 extern int PTR_FUN_00a80810;
-#define TEMP692(idx) { RS692 cs; cs.Init("Temp"); cs.s.Append(bs.s.b, bs.s.e, &dummy); r = FUN_005dbea0(a1, 0x4a2482bb, idx, &cs); cs.vt = vt; if (cs.s.b != 0) FUN_0090cf63(cs.s.b); }
+#define TEMP692(idx) { RS692 cs; cs.Init("Temp"); cs.s.Append(bs.s.b, bs.s.e, &dummy); r = FUN_005dbea0(a1, 0x4a2482bb, idx, &cs); cs.vt = vt; if (cs.s.b != 0) RZSTLFree(cs.s.b); }
 #pragma code_seg(".text$005DDA90")
 char FUN_005dda90(int a1, int a2, int a3, int a4, int a5)
 {
@@ -27,7 +26,7 @@ char FUN_005dda90(int a1, int a2, int a3, int a4, int a5)
     as.s.b = 0;
     as.s.e = 0;
     as.s.c = 0;
-    char* p = (char*)FUN_0090cf54(8);
+    char* p = (char*)RZSTLAlloc(8);
     as.s.b = p;
     as.s.e = p;
     as.s.c = p + 8;
@@ -92,12 +91,12 @@ char FUN_005dda90(int a1, int a2, int a3, int a4, int a5)
     bs.vt = vt;
     if (bs.s.b != 0)
     {
-        FUN_0090cf63(bs.s.b);
+        RZSTLFree(bs.s.b);
     }
     as.vt = vt;
     if (as.s.b != 0)
     {
-        FUN_0090cf63(as.s.b);
+        RZSTLFree(as.s.b);
     }
     return r;
 }

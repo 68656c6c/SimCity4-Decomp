@@ -1,8 +1,7 @@
-//@@block 005E5200
 struct GVal_005E5200 { int x, y; };
 struct GNode_005E5200 { GNode_005E5200 *next, *prev; GVal_005E5200 v; };
 struct GList_005E5200 { GNode_005E5200 *head; };
-void *__cdecl GNew90cf54_005E5200(unsigned);
+void *RZSTLAlloc(unsigned size);
 #pragma code_seg(".text$005E5200")
 void __cdecl FUN_005e5200_005E5200(float cx, float cy, float r, float cell, unsigned w, unsigned h, GList_005E5200 *out)
 {
@@ -54,7 +53,7 @@ void __cdecl FUN_005e5200_005E5200(float cx, float cy, float r, float cell, unsi
                                     {
                                         GNode_005E5200 *head = out->head;
                                         {
-                                            GNode_005E5200 *n = (GNode_005E5200 *)GNew90cf54_005E5200(0x10);
+                                            GNode_005E5200 *n = (GNode_005E5200 *)RZSTLAlloc(0x10);
                                             GVal_005E5200 *pv = &n->v;
                                             if (pv)
                                             {
@@ -62,10 +61,8 @@ void __cdecl FUN_005e5200_005E5200(float cx, float cy, float r, float cell, unsi
                                                 pv->y = y;
                                             }
                                             GNode_005E5200 *pr = head->prev;
-                                            GNode_005E5200 * c_77 = pr;
-                                            n->prev = c_77;
-                                            GNode_005E5200 * c_34 = head;
-                                            n->next = c_34;
+                                            n->prev = pr;
+                                            n->next = head;
                                             pr->next = n;
                                             head->prev = n;
                                         }

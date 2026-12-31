@@ -1,4 +1,3 @@
-//@@block 005D80E0
 #include <string>
 struct __declspec(novtable) gm1256_IS_5D80E0 { virtual void f0() = 0; };
 struct gm1256_RZS_5D80E0 : gm1256_IS_5D80E0, std::string

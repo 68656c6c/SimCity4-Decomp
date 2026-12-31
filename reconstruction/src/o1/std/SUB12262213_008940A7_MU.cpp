@@ -15,4 +15,3 @@ StringStorage_008940A7::StringStorage_008940A7(unsigned count, int value)
     Alloc(count, value, AllocationTag_008940A7());
 }
 #pragma code_seg()
-// submitted: noratheexplora; model GPT-6.3 Astra

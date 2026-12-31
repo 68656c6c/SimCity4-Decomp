@@ -85,4 +85,3 @@ int lib_A204C0_00A204C0_00A204C0(ImageInfo_00A204C0_00A204C0 *info, int stride, 
 	return planarBytes;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

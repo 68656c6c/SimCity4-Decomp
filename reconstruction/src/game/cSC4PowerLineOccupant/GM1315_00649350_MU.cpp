@@ -1,4 +1,3 @@
-//@@block 00649350
 struct S70_00649350_00649350 { bool B_005E89C0(unsigned iid, void **out); };
 struct cSC4PowerLineOccupant_00649350 { virtual void a0_00649350(); virtual void AddRef(); S70_00649350_00649350 sub; bool QueryInterface(unsigned iid, void **out); };
 #pragma code_seg(".text$00649350")

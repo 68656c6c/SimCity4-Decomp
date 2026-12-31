@@ -101,4 +101,3 @@ bool cSndDriver_00874DB8::Shutdown()
 	return true;
 }
 #pragma code_seg()
-// submitted: f1-a; model claude-fable-5-2

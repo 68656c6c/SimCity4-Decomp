@@ -130,4 +130,3 @@ int32_t cSC4NetworkTool_006299A0::UpdateDemolition(int32_t count)
 	return affordable ? count : count - 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

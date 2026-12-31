@@ -1,4 +1,3 @@
-//@@block 0064F670
 #include <vector>
 struct gm1251_E16 { int a, b, c; char d;
  gm1251_E16() { a = 0; }

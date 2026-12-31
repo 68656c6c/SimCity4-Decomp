@@ -21,7 +21,7 @@ struct sStr30 : public std::string
 
 struct sRec94
 {
-	char pad_0xad[0xc];
+	char unknown_0x00[0xc];
 	std::vector<std::string> v;
 	char pad_0x18[0x30 - 0x18];
 	std::string a;
@@ -30,7 +30,7 @@ struct sRec94
 };
 struct cV
 {
-	char pad_0xad[0x1c];
+	char unknown_0x00[0x1c];
 	std::vector<sRec94> items;
 	int F6D93(const sRec94 &k);
 	unsigned F9A07();   // 0x008F9A07

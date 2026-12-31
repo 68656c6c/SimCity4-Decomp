@@ -192,4 +192,3 @@ OccupantGroup_00520DF0 *cSC4AutomataScriptSystem_00520DF0::ImportOccupantGroup(c
 	return group;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

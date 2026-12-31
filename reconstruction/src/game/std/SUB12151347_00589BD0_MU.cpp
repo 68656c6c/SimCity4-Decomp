@@ -2,7 +2,6 @@
 #include <string>
 #include <hash_map>
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
-//@@block 00589BD0
 void* RZSTLAlloc_00589BD0(unsigned size);   // 0x0090CF54
 void RZSTLFree_00589BD0(void* p);           // 0x0090CF63
 // The game's own (/O2) copy of this hash_map: a distinct allocator type keeps its
@@ -26,5 +25,3 @@ typedef std::hashtable<std::pair<const std::string, int>, std::string, std::hash
     std::_Select1st<std::pair<const std::string, int> >, std::equal_to<std::string>,
     RZSTLAllocator_00589BD0<std::pair<const std::string, int> > > StrIntTable_00589BD0;
 template void StrIntTable_00589BD0::_M_copy_from(const StrIntTable_00589BD0&);
-
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -4,16 +4,12 @@
 #include "gzcom.h"
 #include "sNodeF83.h"
 
-template<int N> struct IdxF83 {};
-template<int N> struct FillF83 : FillF83<N - 1> { virtual void f(IdxF83<N>) = 0; };
-template<> struct FillF83<0> {};
-
 void __cdecl RZSTLFree(void *p);   // 0x0090CF63
 struct StrNVF83
 {
 	void *vt;
 	char *start;
-	char pad_0xad[0xC];
+	char unknown_0x08[0xC];
 	StrNVF83(const char *s);   // 0x00408480
 	StrNVF83 &operator=(const StrNVF83 &o);   // 0x00424380
 	~StrNVF83() { if (start) RZSTLFree(start); }
@@ -41,8 +37,9 @@ struct TreeHF83
 };
 struct sEntF83 { unsigned id; char b[0x14]; char c[1]; };
 
-struct cRegF83 : FillF83<8>
-{
+struct cRegF83 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
 	virtual void Hook(unsigned id, unsigned z) = 0;   // 8
 	char pad_0x4[0x24 - 4];
 	TreeHF83 t24;

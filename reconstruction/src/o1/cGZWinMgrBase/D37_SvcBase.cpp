@@ -137,5 +137,3 @@ StrmX *StrmX::Ctor9DAE9F()
 }
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cGZWinMgrBase/D37_SvcBase.cpp

@@ -245,4 +245,3 @@ void lib_A1DA10_00A1DA10(ShapeGroup_00A1DA10 *group, int platform, int unused, i
 	group->count = kept;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -61,4 +61,3 @@ void cSTEWaterRipple_00761A00::CreateShoreObject(const std::deque<long> &cells)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

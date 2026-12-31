@@ -127,5 +127,3 @@ bool cGZPropertyFile_00981052::OpenAs(cIGZPropertyRecord_00981052 *rec, uint32_t
 }
 
 #pragma code_seg()
-
-// submitted: noratheexplora

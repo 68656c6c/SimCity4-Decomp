@@ -12,4 +12,3 @@ struct PrefixLess_00676830 {
 };
 typedef M_00676F00::iterator SIt_00676F00;
 template std::pair<SIt_00676F00, SIt_00676F00> std::__equal_range(SIt_00676F00, SIt_00676F00, const char *const &, PrefixLess_00676830, int *);
-// submitted: ploppable-llama; model claude-opus-5-5

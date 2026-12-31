@@ -1,19 +1,19 @@
-//@@block 004A3040
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct G14i_IProp_004A3040 { V1 virtual int AddRef(); virtual int Release(); V4 V1 virtual void SetType(unsigned); };
+struct G14i_IProp_004A3040 { virtual void vfn_0x00(); virtual int AddRef(); virtual int Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void SetType(unsigned); };
 struct G14i_Other_004A3040 { virtual void o0_004A3040(); };
 struct G14i_Prop_004A3040 : G14i_IProp_004A3040 { static void* operator new(unsigned); static void operator delete(void*); G14i_Prop_004A3040(); char pad_u1[0x62]; };
 struct G14i_VE_004A3040 : G14i_Other_004A3040, G14i_IProp_004A3040 { static void* operator new(unsigned); static void operator delete(void*); G14i_VE_004A3040(); char pad_u2[0x8c]; };
 struct G14i_TD_004A3040 : G14i_Other_004A3040, G14i_IProp_004A3040 { static void* operator new(unsigned); static void operator delete(void*); G14i_TD_004A3040(); char pad_u3[0x98]; };
-struct G14i_COM_004A3040 { V1 V1 V1 virtual bool GetClassObject(unsigned, unsigned, G14i_IProp_004A3040**); };
+struct G14i_COM_004A3040 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool GetClassObject(unsigned, unsigned, G14i_IProp_004A3040**); };
 G14i_COM_004A3040* G14i_GZCOM_004A3040();
 struct G14i_Mgr_004A3040 {
-    V4 V4 virtual bool HasProp_004A3040(unsigned); V1 V1 V1 V1 virtual unsigned* GetClass_004A3040(unsigned);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual bool HasProp_004A3040(unsigned);
+        virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+        virtual unsigned* GetClass_004A3040(unsigned);
     bool LoadPropProperties_004A3040(G14i_IProp_004A3040*, unsigned);
     bool CreateProp(unsigned id, G14i_IProp_004A3040** out);
 };

@@ -80,4 +80,3 @@ void cSC4AutomataController_00516C40::GetLotFacingPoint(cS3DVector3 *point) cons
 	*point = position;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

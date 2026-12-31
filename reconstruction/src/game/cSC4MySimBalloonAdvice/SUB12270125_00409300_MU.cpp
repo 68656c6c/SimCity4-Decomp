@@ -135,4 +135,3 @@ bool cSC4Advice_00409300::refresh_text()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

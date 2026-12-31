@@ -4,7 +4,7 @@ struct G193X_005B2390 { virtual void v0(); virtual void AddRef(); virtual void R
 	virtual float s6(); virtual int s7(); virtual int s8(); };
 extern G193X_005B2390 *DAT_00b43cf8;
 struct G193_005B2390 {
-	char pad_0xad[4];
+	char unknown_0x00[4];
 	bool b4;
 	char pad_0x5[0x1ec - 5];
 	cRZAutoRefCount<G193X_005B2390> m1ec;

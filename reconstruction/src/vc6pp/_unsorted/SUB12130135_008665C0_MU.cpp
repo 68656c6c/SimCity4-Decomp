@@ -1,10 +1,6 @@
 // flags: vc6pp
-struct OpDef_008665C0 { int a, b, c; int count; int n; };
-struct OpNode_008665C0 { OpDef_008665C0 *def; int x4, x8; int *args; int result; };
 struct OpDefS_008665C0 { int a, b, c; short *table; short n, lo, hi; };
 struct OpNodeS_008665C0 { OpDefS_008665C0 *def; int x4, x8; int *args; int result; };
-struct OpDefT_008665C0 { int a, b, c; void *table; int n, lo, hi, elem; };
-struct OpNodeT_008665C0 { OpDefT_008665C0 *def; int x4, x8; int *args; int result; };
 #pragma code_seg(".text$008665C0")
 void __cdecl OpTabS_008665C0_008665C0(OpNodeS_008665C0 *n)
 {
@@ -18,4 +14,3 @@ void __cdecl OpTabS_008665C0_008665C0(OpNodeS_008665C0 *n)
     n->result = d->table[n->result];
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -135,5 +135,3 @@ cSC4ResidentialSimulator_00700510::cSC4ResidentialSimulator_00700510()
     rect.Reset();
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -1,7 +1,7 @@
-void __cdecl FUN_0090cf63(void *p);
+void RZSTLFree(void *block);
 struct G184K_0082BAF0 { virtual void d0(); virtual void Enter(); virtual void Leave(); };
 struct G184N_0082BAF0 { G184N_0082BAF0 *next; G184N_0082BAF0 *prev; int v; };
-struct cGZDrawSystem_0082BAF0 { char pad_0xad[0x24]; G184N_0082BAF0 *head; char pad_0xad2[4]; G184K_0082BAF0 lock; void UnregisterBufferCache(int v); };
+struct cGZDrawSystem_0082BAF0 { char unknown_0x00[0x24]; G184N_0082BAF0 *head; char unknown_0x28[4]; G184K_0082BAF0 lock; void UnregisterBufferCache(int v); };
 #pragma code_seg(".text$0082BAF0")
 void cGZDrawSystem_0082BAF0::UnregisterBufferCache(int v)
 {
@@ -14,7 +14,7 @@ void cGZDrawSystem_0082BAF0::UnregisterBufferCache(int v)
         G184N_0082BAF0 *pv = n->prev;
         pv->next = nx;
         nx->prev = pv;
-        FUN_0090cf63(n);
+        RZSTLFree(n);
     }
     lock.Leave();
 }

@@ -59,5 +59,3 @@ bool cSC4PathInfo_0053F6C0::VerifyPathEdges(cISC4NetworkOccupant *occupant)
     return ok;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -38,4 +38,3 @@ void cSTETerrain_007479B0::ApplyWaterErosionBrush(const tBrushContext_007479B0 *
 		DoWaterErosion(cells, gErosionPasses_007479B0[context->level]);
 }
 #pragma code_seg()
-// submitted: noratheexplora

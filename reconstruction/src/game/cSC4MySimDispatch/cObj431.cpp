@@ -501,10 +501,6 @@ bool cSC4MySimDispatch::DoMessage(cIGZMessage2 *message)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4MySimDispatch/cObj431.cpp
-// merge-vas: 00437500
-
 // Functions around 0x431000. The owning classes are not identified yet, so
 // they carry placeholder names derived from their addresses.
 #include "cRZAutoRefCount.h"
@@ -527,7 +523,7 @@ struct cObj431_00431180
 	int m18;
 	bool m1C;
 	bool m1D;
-	char pad_0xad1e[2];
+	char unknown_0x1e[2];
 	int m20;
 	int m24;
 	char pad_0x28[0x34 - 0x28];
@@ -645,7 +641,7 @@ struct CellArray_00431180
 };
 struct cObj434DF0_00431180
 {
-	char pad_0xad[0x2C];
+	char unknown_0x00[0x2C];
 	int m2C;
 	int m30;
 	char pad_0x34[0x128 - 0x34];

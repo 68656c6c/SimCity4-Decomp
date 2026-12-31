@@ -1,4 +1,3 @@
-//@@block 004DE7F0
 #include <string>
 extern char DAT_00a80810_004DE7F0[];
 struct g1344_S0_4DE_004DE7F0 {

@@ -1,5 +1,3 @@
-//@@block 0045F780
-void* FUN_005e55e0(unsigned);
 inline void* operator new(unsigned, void* p) { return p; }
 struct __declspec(novtable) GA_0045F780 { virtual void a0(); };
 struct GB_0045F780 { virtual void a1(); };
@@ -11,7 +9,7 @@ struct GD_0045F780 : GA_0045F780, GB_0045F780 {
 #pragma code_seg(".text$0045F780")
 GD_0045F780* FUN_0045f780()
 {
-    void* m = FUN_005e55e0(0x44);
+    void* m = ::operator new(0x44);
     return m ? new (m) GD_0045F780 : 0;
 }
 #pragma code_seg()

@@ -1,10 +1,5 @@
-//@@block 005AF060
 #include <string>
 #include "cRZRandom.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Xf_005AF060 {
     bool a, b;
     float m[9];
@@ -19,11 +14,16 @@ struct Xf_005AF060 {
     }
 };
 struct IModel_005AF060 {
-    V1 V1 virtual void Release(); virtual void SetFrame(int); virtual void SetTime(int); V1 V1
-    virtual void SetXf(const Xf_005AF060 *); virtual void SetXf2(const Xf_005AF060 *); V4 virtual void SetParam(unsigned char, void *, int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void SetFrame(int); virtual void SetTime(int); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void SetXf(const Xf_005AF060 *); virtual void SetXf2(const Xf_005AF060 *);
+        virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+        virtual void SetParam(unsigned char, void *, int);
     virtual void GetXf(Xf_005AF060 *); virtual void GetXf2(Xf_005AF060 *);
 };
-struct Mgr_005AF060 { V4 V1 V1 V1 virtual bool Create(const char *name, IModel_005AF060 **r); };
+struct Mgr_005AF060 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual bool Create(const char *name, IModel_005AF060 **r); };
 extern Mgr_005AF060 *g_mgr_b43d1c_005AF060;
 extern cRZRandom g_rng_b22df8_005AF060;
 struct Vec3I_005AF060 { int x, y, z; Vec3I_005AF060 &operator=(const Vec3I_005AF060 &o) { x = o.x; y = o.y; z = o.z; return *this; } };
@@ -42,8 +42,12 @@ std::string __cdecl Cat_41e270_005AF060(const std::string &a, const char *b);
 extern char s_slave_a9efa0_005AF060[];
 struct Ref_005AF060 { void *p; void Assign(const Ref_005AF060 *o); };
 struct Ref2_005AF060 { void *p; void Assign(const Ref2_005AF060 *o); };
-struct IA { virtual void Start(int); V1 virtual bool Running(); };
-struct IB_005AF060 { V4 V4 V1 V1 V1 virtual void Add(Spawn_005AF060 *p); };
+struct IA { virtual void Start(int); virtual void vfn_0x04(); virtual bool Running(); };
+struct IB_005AF060 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Add(Spawn_005AF060 *p); };
 struct Eff_005AF060 : IA, IB_005AF060 {
     char pad_u2[0x1c]; Desc_005AF060 *desc; char pad_0x28[0x120]; int f148; int p14c; Vec3I_005AF060 f150;
     char pad_0x15c[0x2c]; int f188; int f18c; char pad_0x190[0x90]; Ref_005AF060 f220; Ref2_005AF060 f224;
@@ -99,4 +103,3 @@ void Eff_005AF060::DoSpawn(Spawn_005AF060 *p)
     f278->Add(p);
 }
 #pragma code_seg()
-// submitted: wave19-a; model claude-opus-5-5

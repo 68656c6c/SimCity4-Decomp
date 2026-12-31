@@ -1,4 +1,3 @@
-//@@block 006C9C80
 #include <vector>
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
@@ -6,8 +5,11 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct GA692_006C9C80 { V1 V1 V1 virtual void* Alloc(unsigned); virtual void Free(void*); };
-struct Svc692_006C9C80 { V4 V1 virtual void Query(unsigned, unsigned, void*); };
+struct GA692_006C9C80 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void* Alloc(unsigned); virtual void Free(void*); };
+struct Svc692_006C9C80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Query(unsigned, unsigned, void*); };
 struct Ref692_006C9C80 { GA692_006C9C80* p; unsigned char Dtor(); };
 Svc692_006C9C80* FUN_008793ec_006C9C80();
 extern GA692_006C9C80* DAT_00b207e4_006C9C80;
@@ -30,16 +32,29 @@ __forceinline GA692_006C9C80* GetGA692_006C9C80()
 }
 struct Node692_006C9C80 { Node692_006C9C80* next; Node692_006C9C80* prev; int val; };
 struct List692_006C9C80 { Node692_006C9C80* head; void Clear(); };
-struct Item692_006C9C80 { char type; char pad_0xad[0x27]; std::vector<unsigned> ids; };
+struct Item692_006C9C80 { char type; char unknown_0x01[0x27]; std::vector<unsigned> ids; };
 typedef std::vector<Item692_006C9C80> IVec692_006C9C80;
 struct Pt692_006C9C80 { int x, z; };
-struct Obj692_006C9C80 { V16 V4 V1 V1 V1 virtual IVec692_006C9C80* Get(); };
-struct Mgr692_006C9C80 { V16 V4 virtual void Add(int*, unsigned, Pt692_006C9C80*, unsigned, unsigned, unsigned, int); virtual void Set(int, List692_006C9C80*); };
+struct Obj692_006C9C80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual IVec692_006C9C80* Get(); };
+struct Mgr692_006C9C80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void Add(int*, unsigned, Pt692_006C9C80*, unsigned, unsigned, unsigned, int); virtual void Set(int, List692_006C9C80*); };
 struct Child692_006C9C80 { V16 V16 V16 virtual void Apply(List692_006C9C80*); };
 Mgr692_006C9C80* FUN_00602680_006C9C80();
 struct Self692_006C9C80 {
     V16 V16 V4 V1 V1 V1 virtual void Calc_006C9C80(int, Obj692_006C9C80*, Item692_006C9C80*, cS3DVector3*, int*);
-    char pad_0xad[0x24];
+    char unknown_0x04[0x24];
     Child692_006C9C80* m28;
     void Run(int a1, Obj692_006C9C80* a2, int a3);
 };
@@ -123,4 +138,3 @@ void Self692_006C9C80::Run(int a1, Obj692_006C9C80 *a2, int a3)
     GetGA692_006C9C80()->Free(head);
 }
 #pragma code_seg()
-// submitted: wave15-c; model claude-opus-5-5

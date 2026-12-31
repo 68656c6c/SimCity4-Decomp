@@ -39,7 +39,7 @@ public:
 	int m64;
 	char pad_0x68[0xa0 - 0x68];
 	f98EvA *objA;   // +0xA0
-	char pad_0xada4[4];
+	char unknown_0xa4[4];
 	f98EvB *objB;   // +0xA8
 	void OnMouseMove(HWND h, int x, int y, uint8_t keys);
 	void OnWheel(HWND h, int x, int y, int wparam);

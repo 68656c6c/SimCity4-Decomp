@@ -1,18 +1,11 @@
-//@@block 005A08E0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #include <string.h>
 #pragma intrinsic(memcmp, strlen)
-void RZFree_90CF63_005A08E0(void*);
+void RZSTLFree(void *block);
 struct StdStr_005A08E0 {
     char* b; char* e; char* c;
     StdStr_005A08E0();
     void assign(const char*, const char*);
-    __forceinline void Dtor() { if (b) RZFree_90CF63_005A08E0(b); }
+    __forceinline void Dtor() { if (b) RZSTLFree(b); }
 };
 struct Elem_005A08E0 {
     int flags; StdStr_005A08E0 name; float f10; int f14;
@@ -31,7 +24,12 @@ float ParseFloat_005A08E0(const Arg&);
 struct cParseError_005A08E0 { int d[7]; };
 void MakeParseError_005A08E0(cParseError_005A08E0*, const char*, ...);
 __declspec(noreturn) void __stdcall CxxThrow_005A08E0(void*, void*);
-struct Lights_005A08E0 { V16 virtual bool Has(const char*, int); };
+struct Lights_005A08E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual bool Has(const char*, int); };
 struct BaseA_005A08E0 { int a; };
 struct BaseB_005A08E0 { char* b; char* e; char* c; };
 struct Blk_005A08E0 : BaseA_005A08E0, BaseB_005A08E0 {};
@@ -81,9 +79,3 @@ void __stdcall ParseEffectLight_005A08E0(Args_005A08E0* args, Ctx_005A08E0* ctx)
     }
 }
 #pragma code_seg()
-
-
-
-
-
-// submitted: exp-d; model claude-opus-5-5

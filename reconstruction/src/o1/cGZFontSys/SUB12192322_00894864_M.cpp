@@ -75,7 +75,3 @@ int cGZFontSys::AddAllFontsFromDirectory(const cIGZString &directory)
 	return count;
 }
 #pragma code_seg()
-
-
-
-// submitted: noratheexplora; model Claude Opus 5.5

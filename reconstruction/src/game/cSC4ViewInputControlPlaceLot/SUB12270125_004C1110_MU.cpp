@@ -120,4 +120,3 @@ bool cSC4ViewInputControlPlaceLot_004C1110::CanPlaceLot(const cS3DVector3 &posit
 	return canPlace;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

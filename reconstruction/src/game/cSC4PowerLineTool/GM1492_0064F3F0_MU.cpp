@@ -1,20 +1,31 @@
-//@@block 0064F3F0
 int ClearCellPreviews_00625580_0064F3F0(...);
 int FUN_00649910(...);
 
-#define P64_0064F3F0(n) virtual void p##n();
 void __cdecl RZSTLFree_0064F3F0(void*);
 struct LN64_0064F3F0 { LN64_0064F3F0* next; LN64_0064F3F0* prev; void* val; };
 struct LN64b_0064F3F0 { LN64b_0064F3F0* next; LN64b_0064F3F0* prev; struct PL64_0064F3F0* a; struct PL64_0064F3F0* b; };
-struct Sub64_0064F3F0 { P64_0064F3F0(0) P64_0064F3F0(1) P64_0064F3F0(2) P64_0064F3F0(3) P64_0064F3F0(4) P64_0064F3F0(5) P64_0064F3F0(6) P64_0064F3F0(7) P64_0064F3F0(8) P64_0064F3F0(9) P64_0064F3F0(10) P64_0064F3F0(11) P64_0064F3F0(12) P64_0064F3F0(13) P64_0064F3F0(14) P64_0064F3F0(15) P64_0064F3F0(16)
+struct Sub64_0064F3F0 {
+    virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3();
+    virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7();
+    virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11();
+    virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15();
+    virtual void p16();
     virtual void Show(int, int); };
-struct Obj64_0064F3F0 { P64_0064F3F0(0) P64_0064F3F0(1) virtual void Release();
-    P64_0064F3F0(3) P64_0064F3F0(4) P64_0064F3F0(5) P64_0064F3F0(6) P64_0064F3F0(7) P64_0064F3F0(8) P64_0064F3F0(9) P64_0064F3F0(10) P64_0064F3F0(11) P64_0064F3F0(12) P64_0064F3F0(13)
+struct Obj64_0064F3F0 { virtual void p0(); virtual void p1(); virtual void Release();
+    virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6();
+    virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10();
+    virtual void p11(); virtual void p12(); virtual void p13();
     virtual void Set(int);
     int m4; Sub64_0064F3F0 sub; };
-struct Mgr64_0064F3F0 { P64_0064F3F0(0) P64_0064F3F0(1) P64_0064F3F0(2) P64_0064F3F0(3) P64_0064F3F0(4) P64_0064F3F0(5) P64_0064F3F0(6) P64_0064F3F0(7) P64_0064F3F0(8) P64_0064F3F0(9) P64_0064F3F0(10) P64_0064F3F0(11) P64_0064F3F0(12) P64_0064F3F0(13) P64_0064F3F0(14) P64_0064F3F0(15) P64_0064F3F0(16) P64_0064F3F0(17) P64_0064F3F0(18) P64_0064F3F0(19) P64_0064F3F0(20)
+struct Mgr64_0064F3F0 {
+    virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3();
+    virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7();
+    virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11();
+    virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15();
+    virtual void p16(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
     virtual void Remove(Sub64_0064F3F0*, int, int); };
-struct PL64_0064F3F0 { P64_0064F3F0(0) P64_0064F3F0(1) virtual void Release(); void FUN_00649910(PL64_0064F3F0*, bool); };
+struct PL64_0064F3F0 { virtual void p0(); virtual void p1(); virtual void Release(); void FUN_00649910(PL64_0064F3F0*, bool); };
 struct Tool64_0064F3F0 {
     char pad_u1[0x48];
     Mgr64_0064F3F0* m48;

@@ -75,4 +75,3 @@ void cSTETerrain_00742FC0::MarkCliff(unsigned int cell, bool evenTriangle, bool 
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

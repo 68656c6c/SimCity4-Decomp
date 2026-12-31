@@ -84,4 +84,3 @@ void cSC4DepartmentBudget_006AB0C0::AddLocallyFundedObject(cISCPropertyHolder *o
     DAT_00b43d64_006AB0C0->FundingPercentageChanged(this);
 }
 #pragma code_seg()
-// submitted: noratheexplora

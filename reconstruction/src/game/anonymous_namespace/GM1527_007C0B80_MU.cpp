@@ -1,4 +1,3 @@
-//@@block 007C0B80
 #include <vector>
 void __cdecl G205_GK_007AA860_007C0B80(float a, float b, float *f, float *l, double (*fn)(double), float k);
 void __cdecl G205_CK_007BFF20_007C0B80(float *f, float *l, long *out, int s);

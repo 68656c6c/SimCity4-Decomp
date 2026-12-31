@@ -129,4 +129,3 @@ void FadeAroundMask_005E4C50(ByteGrid_005E4C50 &image, int rows, int columns, co
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

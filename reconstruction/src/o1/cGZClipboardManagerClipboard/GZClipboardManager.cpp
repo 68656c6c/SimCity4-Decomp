@@ -244,7 +244,7 @@ public:
 
 	uint8_t pad4[0x20 - 4];
 	bool inited;            // +0x20
-	char pad_0xad21[3];
+	char unknown_0x21[3];
 	uint32_t refCount;      // +0x24
 	sMapB78 clips;          // +0x28
 	uint8_t csbuf[8];       // +0x34

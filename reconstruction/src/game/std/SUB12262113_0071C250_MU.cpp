@@ -184,4 +184,3 @@ void cSC4TrafficSimulator_0071C250::GetFerryRoutesInUse(std::list<FerryRouteInfo
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

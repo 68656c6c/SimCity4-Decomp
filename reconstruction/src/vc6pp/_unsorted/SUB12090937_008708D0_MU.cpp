@@ -19,4 +19,3 @@ again:
     return *(unsigned *)&g_b53c34_008708D0 & 0xff;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

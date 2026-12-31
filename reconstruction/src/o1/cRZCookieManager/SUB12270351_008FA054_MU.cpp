@@ -80,7 +80,7 @@ public:
 	uint32_t RemoveOldest_008FA054(uint32_t count, const std::string *domain);   // 0x008F9A92
 
 	bool inited;
-	char pad_0xad5[3];
+	char unknown_0x05[3];
 	uint32_t refCount;        // +8
 	bool flagC;
 	char pad_0xd[0x10 - 0x0d];
@@ -152,4 +152,3 @@ bool cB_008FA054::AddCookie(const sEntry94_008FA054 *cookie, const cRZString *ur
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

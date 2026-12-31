@@ -1,4 +1,3 @@
-//@@block 006EAED0
 struct G192Q_006EAED0_006EAED0 {
   virtual void v0_006EAED0();
   virtual void v1_006EAED0();
@@ -100,7 +99,7 @@ void *__cdecl G192Al_006EAED0_006EAED0(unsigned n);
 void __cdecl G192Fl_006EAED0_006EAED0(void *p, int n);
 inline int Cells_6EAED0_006EAED0(G192Q_006EAED0_006EAED0 *const &q) { return q->V93() * q->V94(); }
 struct G192T_006EAED0_006EAED0 {
-  char pad_0xad0[0x16]; G192Q_006EAED0_006EAED0 *f18;
+  char unknown_0x00[0x16]; G192Q_006EAED0_006EAED0 *f18;
   char pad_0x1c[0x2c4 - 0x1c]; void *f2c4, *f2c8; int f2cc; void *f2d0, *f2d4;
   void Init();
 };

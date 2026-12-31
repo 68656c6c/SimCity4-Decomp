@@ -1,4 +1,3 @@
-//@@block 00579600
 struct G167Msg_579600_00579600 { virtual void vfn_0x0();virtual void vfn_0x4();virtual void vfn_0x8();virtual void vfn_0xc(); virtual unsigned Id(); };
 struct G167Pri_579600_00579600 { virtual void vfn_0x0();virtual void vfn_0x4();virtual void vfn_0x8();virtual void vfn_0xc(); virtual void vfn_0x10(); };
 struct G167Eff_579600_00579600 { virtual void z0();virtual void z1_00579600();virtual void z2_00579600();virtual void z3_00579600();virtual void z4_00579600();virtual void z5_00579600();virtual void z6_00579600();virtual void z7_00579600();virtual void z8_00579600();virtual void z9_00579600();virtual void z10_00579600();virtual void z11_00579600();virtual void z12_00579600();virtual void z13_00579600();virtual void z14_00579600();virtual void z15_00579600();virtual void z16_00579600();virtual void z17_00579600();virtual void z18_00579600();virtual void z19_00579600();virtual void z20_00579600();virtual void z21_00579600(); virtual int Mode(); };

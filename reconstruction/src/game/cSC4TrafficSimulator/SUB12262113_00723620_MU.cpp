@@ -316,4 +316,3 @@ void cSC4TrafficSimulator_00723620::AddRoute(cISC4Occupant_00723620 *occupant)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

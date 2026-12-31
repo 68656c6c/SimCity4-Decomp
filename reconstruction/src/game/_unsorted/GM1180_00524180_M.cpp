@@ -1,12 +1,13 @@
-//@@block 00524180
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct IAlloc { V1 V1 V1 virtual void* Alloc(unsigned n); virtual void Free(void* p); };
-struct ISvcMgr { V4 V1 virtual char Get(unsigned a, unsigned b, void* out); };
+struct IAlloc { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void* Alloc(unsigned n); virtual void Free(void* p); };
+struct ISvcMgr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char Get(unsigned a, unsigned b, void* out); };
 ISvcMgr* FUN_008793ec();
 struct ARC { IAlloc* p; void Release(); };
 extern IAlloc* g_b207e4;
@@ -23,7 +24,7 @@ __forceinline IAlloc* GetAlloc()
   return g_b207e4;
 }
 struct IVeh { V4 V4 V4 V1 virtual void Act(int); V16 V16 V4 V4 V4 V1 virtual int State(); };
-struct IObj { virtual char QI(unsigned id, void* out); V1 virtual void Release(); };
+struct IObj { virtual char QI(unsigned id, void* out); virtual void vfn_0x04(); virtual void Release(); };
 struct Node { Node* next; Node* prev; IObj* data; };
 struct List { Node* head; void Dtor(); };
 struct IGrid { V16 V16 V4 V1 virtual char Find(List* l, float* a, float* b, unsigned t, int n); V4 V4 V1 V1 virtual void Done(List* l); };

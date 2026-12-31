@@ -1,4 +1,3 @@
-//@@block 007EDCD0
 struct Item879 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct Nd879 { char color; char p[3]; Nd879* parent; Nd879* left; Nd879* right; int key; Item879* val; };
 struct Map879 { Nd879* h; unsigned n; int pad; char Erase(Nd879*); };
@@ -6,9 +5,8 @@ struct CV879 {
     virtual void vfn_0x0(); virtual void AddRef(); virtual void Release(); virtual void vfn_0xc(); virtual void Add(Item879*);
     CV879* Ctor();
 };
-void* __cdecl FUN_0090cf54(unsigned);
-void* __cdecl FUN_005e55e0(unsigned);
-void __cdecl FUN_0090cf63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct View879 {
     void AddAutomata(int, Map879*);
     short Invoke(int, int, int, CV879*, unsigned, int);
@@ -19,7 +17,7 @@ void View879::DoEarned(int a1, int a2, int a3, int a4)
 {
     Map879 m;
     m.h = 0;
-    m.h = (Nd879*)FUN_0090cf54(0x18);
+    m.h = (Nd879*)RZSTLAlloc(0x18);
     m.n = 0;
     m.h->color = 0;
     m.h->parent = 0;
@@ -27,7 +25,7 @@ void View879::DoEarned(int a1, int a2, int a3, int a4)
     m.h->right = m.h;
     if (a3)
     {
-        void* mem = FUN_005e55e0(0x140);
+        void* mem = operator new(0x140);
         CV879* v = mem ? ((CV879*)mem)->Ctor() : 0;
         if (v)
         {
@@ -37,8 +35,7 @@ void View879::DoEarned(int a1, int a2, int a3, int a4)
         for (Nd879* it = m.h->left; it != m.h;)
         {
             v->Add(it->val);
-            Item879* c_21 = it->val;
-            c_21->Release();
+            it->val->Release();
             Nd879* x = it;
             if (it->right)
             {
@@ -79,7 +76,7 @@ void View879::DoEarned(int a1, int a2, int a3, int a4)
     }
     if (m.h)
     {
-        FUN_0090cf63(m.h);
+        RZSTLFree(m.h);
     }
 }
 #pragma code_seg()

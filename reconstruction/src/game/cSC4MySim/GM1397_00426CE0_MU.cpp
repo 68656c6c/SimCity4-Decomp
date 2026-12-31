@@ -1,7 +1,6 @@
-//@@block 00426CE0
 struct G991_IUnk_00426CE0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct G991_Loc_00426CE0 {
-    G991_IUnk_00426CE0* p0; char pad_0xad4[0x19]; bool valid; char pad_0xad1e[2]; int m20; int m24;
+    G991_IUnk_00426CE0* p0; char unknown_0x04[0x19]; bool valid; char unknown_0x1e[2]; int m20; int m24;
     G991_Loc_00426CE0(const G991_Loc_00426CE0&); G991_Loc_00426CE0(); G991_Loc_00426CE0& operator=(const G991_Loc_00426CE0&);
     bool IsValid(); void SetByCommute();
     ~G991_Loc_00426CE0() { if (p0) p0->Release(); }
@@ -16,7 +15,7 @@ struct G991_Clock_00426CE0 {
     virtual int GetHour();
 };
 extern G991_Clock_00426CE0* g991_clock_00426CE0;
-struct G991_Sim_00426CE0 { char pad_0xad[0xc0]; int state; int mc4; char pad_0xadc8[0x144]; G991_Disp_00426CE0* disp; bool DispatchCommute(); };
+struct G991_Sim_00426CE0 { char unknown_0x00[0xc0]; int state; int mc4; char unknown_0xc8[0x144]; G991_Disp_00426CE0* disp; bool DispatchCommute(); };
 #pragma code_seg(".text$00426CE0")
 bool G991_Sim_00426CE0::DispatchCommute()
 {

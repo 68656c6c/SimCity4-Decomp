@@ -82,4 +82,3 @@ void lib_A0F730_00A0F730_00A0F730(unsigned char *src, unsigned char *dst, int wi
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,7 +1,3 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 extern "C" unsigned __cdecl strlen(const char*);
 #pragma intrinsic(strlen)
 void __cdecl Del643_006437A0(void* p);
@@ -15,10 +11,15 @@ struct S643_006437A0 : IS643_006437A0, SI643_006437A0 {
     __forceinline ~S643_006437A0() {}
     virtual void v0_006437A0();
 };
-struct Ini643_006437A0 { V4 V4 V4 V1 virtual void Read(S643_006437A0* name, void* cb, void* ctx); };
+struct Ini643_006437A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void Read(S643_006437A0* name, void* cb, void* ctx); };
 extern "C" void __cdecl Cb642220_006437A0();
 void __cdecl ReadBridge643_006437A0(void* c, void* tbl, int d);
-struct T643_006437A0 { char pad_0xad[0x30]; char tbl[4]; void Load(Ini643_006437A0* ini, const char* s, void* c, int d); };
+struct T643_006437A0 { char unknown_0x00[0x30]; char tbl[4]; void Load(Ini643_006437A0* ini, const char* s, void* c, int d); };
 #pragma code_seg(".text$006437A0")
 void T643_006437A0::Load(Ini643_006437A0* ini, const char* s, void* c, int d)
 {

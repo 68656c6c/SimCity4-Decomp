@@ -1,4 +1,3 @@
-//@@block 006C3060
 #include <vector>
 #include <map>
 
@@ -20,7 +19,7 @@ struct R_6C3_006C3060 { virtual void v0_006C3060(); virtual void v1_006C3060(); 
 struct Lot_6C3_006C3060;
 struct H_6C3_006C3060 { virtual void v0_006C3060(); virtual void v1_006C3060(); virtual void v2_006C3060(); virtual void v3(); virtual void Rem(Lot_6C3_006C3060 *); };
 struct Lot_6C3_006C3060 {
-    char pad_0xad[0x34];
+    char unknown_0x00[0x34];
     R_6C3_006C3060 *m34;
     char pad_0x38[0x4c - 0x38];
     H_6C3_006C3060 *m4c;

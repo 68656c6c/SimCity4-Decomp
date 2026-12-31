@@ -1,4 +1,3 @@
-//@@block 00644530
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -15,7 +14,7 @@ struct Terr_00644530 { V4 V4 V4 virtual float f12(uint); V16 V16 V4 V1 virtual v
 struct G_00644530 { V64 V16 V4 V4 V4 V1 virtual int f93(); virtual int f94(); };
 extern G_00644530* DAT_00b43cec_00644530;
 struct RC_00644530 { int x0, z0, x1, z1; };
-struct NTool_00644530 { char pad_0xad[0x44]; Terr_00644530* m44; char pad_0x48[0x140]; Sat_00644530 sat; uint m248; uint m24c;
+struct NTool_00644530 { char unknown_0x00[0x44]; Terr_00644530* m44; char pad_0x48[0x140]; Sat_00644530 sat; uint m248; uint m24c;
   void UpdateTerrainHeights(Vec_00644530*); };
 #pragma code_seg(".text$00644530")
 void NTool_00644530::UpdateTerrainHeights(Vec_00644530* out)

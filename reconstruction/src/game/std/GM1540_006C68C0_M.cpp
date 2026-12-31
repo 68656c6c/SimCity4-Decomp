@@ -1,4 +1,3 @@
-//@@block 006C68C0
 #include <deque>
 #include <algorithm>
 struct Occ68;

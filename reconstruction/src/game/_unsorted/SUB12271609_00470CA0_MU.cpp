@@ -92,4 +92,3 @@ void cSC4Flame_00470CA0::UpdateEffectTransform()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

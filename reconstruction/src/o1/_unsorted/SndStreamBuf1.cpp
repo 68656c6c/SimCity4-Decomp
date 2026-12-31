@@ -64,6 +64,9 @@ struct SV
 	void UpdateState();   // 0x008760C3
 	bool M630C(int a, int b, int c, bool flag);
 	bool M64B6();
+	char unknown_0x00[0x4b]; bool field_0x4b; char unknown_0x4c[0x18]; char field_0x64; char unknown_0x65[0xb]; int field_0x70;
+	int field_0x74; char unknown_0x78[0x8]; void *field_0x80; char unknown_0x84[0x34]; cRefHand2<cISrcV> *field_0xb8; char unknown_0xbc[0x14];
+	void *field_0xd0;
 };
 struct SVB
 {
@@ -109,7 +112,7 @@ struct SV3b
 int SV::M6118()
 {
 	int i = 0;
-	void **p = &FLD(void *, 0x80);
+	void **p = &field_0x80;
 	do
 	{
 		if (*p)
@@ -126,7 +129,7 @@ int SV::M6118()
 #pragma code_seg(".text$0087630C")
 bool SV::M630C(int a, int b, int c, bool flag)
 {
-	if (!((S18b *)FLD(void *, 0xD0))->m())
+	if (!((S18b *)field_0xd0)->m())
 		return true;
 	if (b == a)
 		return true;
@@ -136,12 +139,12 @@ bool SV::M630C(int a, int b, int c, bool flag)
 			return false;
 		unsigned q = (unsigned)c / 20;
 		int n = (b - a) / (int)q;
-		FLD(int, 0x70) = n;
+		field_0x70 = n;
 		if (n)
 		{
-			FLD(int, 0x74) = b;
+			field_0x74 = b;
 			((S21i *)this)->m(a);
-			FLD(bool, 0x4B) = true;
+			field_0x4b = true;
 			UpdateState();
 		}
 		else
@@ -192,10 +195,10 @@ bool SVB::M6424(cISrcV *a, int mode)
 #pragma code_seg(".text$008764B6")
 bool SV::M64B6()
 {
-	cRZCriticalSectionHolder lock(*(cRZCriticalSection *)&FLD(char, 0x64));
+	cRZCriticalSectionHolder lock(*(cRZCriticalSection *)&field_0x64);
 	if (((S7v *)this)->m())
 		((S8v *)this)->m();
-	cRefHand2<cISrcV> *h = FLD(cRefHand2<cISrcV> *, 0xB8);
+	cRefHand2<cISrcV> *h = field_0xb8;
 	if (h)
 		h->Assign(0);
 	((S42v *)this)->m();

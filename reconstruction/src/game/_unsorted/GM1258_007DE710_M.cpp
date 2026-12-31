@@ -1,4 +1,3 @@
-//@@block 007DE710
 #include <string>
 
 #pragma code_seg(".text$007DE710")

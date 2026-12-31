@@ -49,4 +49,3 @@ extern "C" void __cdecl FUN_008660b0_008660B0(EnvState_008660B0 *s)
     s->last_state = (short)*s->state;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

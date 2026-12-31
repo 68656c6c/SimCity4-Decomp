@@ -9,19 +9,19 @@
 typedef unsigned int uint32_t;
 #include "gzcom.h"
 
-#define V4_004A3DB0(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
-
 class cISCProperty_004A3DB0
 {
 public:
-	V4_004A3DB0(0) virtual void vfn_0x10_004A3DB0();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10_004A3DB0();
 	virtual cIGZVariant *GetPropertyValue();        // +0x14
 };
 
 class cISCPropertyHolder_004A3DB0
 {
 public:
-	V4_004A3DB0(0) V4_004A3DB0(1) virtual void vfn_0x20_004A3DB0();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20_004A3DB0();
 	virtual cISCProperty_004A3DB0 *GetProperty(uint32_t id); // +0x24
 };
 
@@ -122,4 +122,3 @@ void __stdcall LoadPropProperties_004A3DB0(cISCPropertyHolder_004A3DB0 *properti
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

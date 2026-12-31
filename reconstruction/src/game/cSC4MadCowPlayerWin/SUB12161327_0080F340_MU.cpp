@@ -1,4 +1,3 @@
-//@@block 0080F340
 extern unsigned DAT_00b4f608_0080F340[];   // indexed by p[0]
 extern unsigned DAT_00b4f808_0080F340[];   // p[1]
 extern unsigned DAT_00b4fa08_0080F340[];   // p[2], p[3]
@@ -42,6 +41,3 @@ void __cdecl FUN_0080f340_0080F340(char *p, int *out, int n)
     } while (--n);
 }
 #pragma code_seg()
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

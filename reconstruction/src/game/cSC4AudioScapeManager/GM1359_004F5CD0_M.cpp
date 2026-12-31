@@ -1,4 +1,3 @@
-//@@block 004F5CD0
 typedef unsigned bool undefined;
 extern undefined DAT_00b21ae8;
 

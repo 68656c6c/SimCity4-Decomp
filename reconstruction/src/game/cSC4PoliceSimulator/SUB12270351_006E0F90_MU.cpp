@@ -44,4 +44,3 @@ SC4Percentage cSC4PoliceSimulator_006E0F90::GetChanceOfStrike()
     return chance;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

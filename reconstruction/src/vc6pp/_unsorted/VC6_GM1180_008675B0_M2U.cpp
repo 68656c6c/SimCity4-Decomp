@@ -1,5 +1,4 @@
 // flags: vc6pp
-//@@block 008675B0
 extern unsigned char DAT_00b50a78, DAT_00b50a79, DAT_00b50a7c, DAT_00b50a7d, DAT_00b50a7e, DAT_00b50958_008675B0;
 extern char DAT_00b10c1c_008675B0;
 extern short DAT_00b50a80_008675B0;

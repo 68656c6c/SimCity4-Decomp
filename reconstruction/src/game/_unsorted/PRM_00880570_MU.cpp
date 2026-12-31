@@ -5,13 +5,16 @@
 // Methods of cSCLua's Lua-interface (this = object+0x40) that forward to the Lua
 // base object at +8 (this - 0x38); names inferred.
 
-template <int N> struct Idx_00880570 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_00880570<N>) = 0; };
-template <> struct Fill<0> {};
-
 // the Lua base object (+8): thiscall members bound by address
-struct LuaB_00880570 : Fill<0x74 / 4>
-{
+struct LuaB_00880570 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0;
+    virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0; virtual void vfn_0x6c() = 0;
+    virtual void vfn_0x70() = 0;
 	virtual bool IsTableV_00880570(int idx) = 0;   // +0x74
 	bool IsTable(int idx);                // 0x008B72A0
 	int GetTop();                         // 0x008B6DF0
@@ -28,8 +31,10 @@ struct LuaB_00880570 : Fill<0x74 / 4>
 	void *ToUserData_00880570(int idx);            // 0x008B7830
 };
 
-struct LuaObjIfaceB_00880570 : Fill<0x30 / 4>
-{
+struct LuaObjIfaceB_00880570 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
 	virtual bool m30_00880570(void *) = 0;
 };
 

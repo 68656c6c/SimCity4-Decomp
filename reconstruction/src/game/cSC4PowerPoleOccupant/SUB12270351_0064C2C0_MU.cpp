@@ -38,4 +38,3 @@ void cSC4PowerPoleOccupant_0064C2C0::AddWallQuad(int first, int second, tVertexL
     wall->push_back(t);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

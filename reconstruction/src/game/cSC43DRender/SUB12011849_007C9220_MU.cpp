@@ -1,12 +1,7 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 inline void* __cdecl operator new(unsigned int, void* p) throw() { return p; }
 struct G994_Tag_007C9220 {};
-struct G994_Model_007C9220 { int m0; short m4; unsigned char f6; char pad_0xad[0x15]; int bb; };
-struct G994_Occ_007C9220 { V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual G994_Model_007C9220* GetModel(); };
+struct G994_Model_007C9220 { int m0; short m4; unsigned char f6; char unknown_0x07[0x15]; int bb; };
+struct G994_Occ_007C9220 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual G994_Model_007C9220* GetModel(); };
 struct G994_Q16_007C9220 { int a[4]; };
 struct G994_Item_007C9220 { char d[0x30]; G994_Item_007C9220(G994_Occ_007C9220*, int, int, G994_Q16_007C9220*, void*); G994_Item_007C9220(const G994_Item_007C9220&); };
 struct G994_Queue_007C9220 {
@@ -19,8 +14,15 @@ struct G994_Queue_007C9220 {
     __forceinline int size() const { return l - f; }
 };
 struct G994_R3D_007C9220 {
-    V16 V4 V4 V4 virtual void Remove28_007C9220(G994_Occ_007C9220*);
-    char pad_0xad[0x1c0]; G994_Queue_007C9220 q;
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void Remove28_007C9220(G994_Occ_007C9220*);
+    char unknown_0x04[0x1c0]; G994_Queue_007C9220 q;
     void DoFullViewUpdate_007C9220(int); bool MoveGridElement_007C9220(G994_Model_007C9220*, G994_Occ_007C9220*);
     bool Add(G994_Occ_007C9220*);
 };
@@ -49,4 +51,3 @@ bool G994_R3D_007C9220::Add(G994_Occ_007C9220* occ)
     return true;
 }
 #pragma code_seg()
-// submitted: wave7-b; model claude-opus-5-5

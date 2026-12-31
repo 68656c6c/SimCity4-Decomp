@@ -1,12 +1,10 @@
-//@@block 0065A200
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 template <class T> struct W_prmw_0065A200 { T v; W_prmw_0065A200() {} W_prmw_0065A200(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0065A200 &operator=(T x) { v = x; return *this; } };
-struct ObjB_0065A200 { V1 V1 virtual void Release(); };
+struct ObjB_0065A200 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct OffsB_0065A200 { int x, y; };
 extern OffsB_0065A200 DAT_00b0cfe8_0065A200[];
 char __cdecl FindConnB_0065A200(int, int, int, ObjB_0065A200**);

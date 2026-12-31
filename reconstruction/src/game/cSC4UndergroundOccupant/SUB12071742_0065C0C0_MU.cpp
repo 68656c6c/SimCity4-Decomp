@@ -1,5 +1,4 @@
-//@@block 0065C0C0
-void FUN_0090cf63_0065C0C0_0065C0C0(void*);
+void RZSTLFree(void *block);
 extern char PTR_FUN_00aaad40_0065C0C0_0065C0C0[];
 extern char PTR_FUN_00aaacb8_0065C0C0_0065C0C0[];
 extern char PTR_FUN_00aaac9c_0065C0C0_0065C0C0[];
@@ -25,24 +24,20 @@ void D_65_0065C0C0_0065C0C0::FUN_0065c0c0()
     int d = *(int*)(p[0xf] + 4);
     *(int*)((char*)p + d + 0x38) = d - 0x238;
     if (p[0x7c])
-        FUN_0090cf63_0065C0C0_0065C0C0((void*)p[0x7c]);
+        RZSTLFree((void*)p[0x7c]);
     if (p[0x79])
-        FUN_0090cf63_0065C0C0_0065C0C0((void*)p[0x79]);
+        RZSTLFree((void*)p[0x79]);
     if (p[0x70])
-        FUN_0090cf63_0065C0C0_0065C0C0((void*)p[0x70]);
+        RZSTLFree((void*)p[0x70]);
     if (p[0x6d])
-        FUN_0090cf63_0065C0C0_0065C0C0((void*)p[0x6d]);
+        RZSTLFree((void*)p[0x6d]);
     int* q = p + 0x6c;
     int n = 4;
     do {
         q -= 3;
         if (*q)
-            FUN_0090cf63_0065C0C0_0065C0C0((void*)*q);
+            RZSTLFree((void*)*q);
     } while (--n);
     FUN_0061c170_0065C0C0_0065C0C0();
 }
 #pragma code_seg()
-
-
-
-// submitted: f5-a; model claude-fable-5-2

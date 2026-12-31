@@ -1,4 +1,3 @@
-//@@block 006A8F40
 void __cdecl RZSTLFree_6A8_006A8F40(void *);
 struct Nd_6A8_006A8F40 { int color; Nd_6A8_006A8F40 *parent; Nd_6A8_006A8F40 *left; Nd_6A8_006A8F40 *right; };
 struct Set_6A8_006A8F40 {

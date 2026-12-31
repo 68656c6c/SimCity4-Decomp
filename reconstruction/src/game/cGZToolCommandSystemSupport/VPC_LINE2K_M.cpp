@@ -100,7 +100,6 @@ extern char VT_00ab2b10;
 extern char VT_00ab4a78;
 extern int G4_00b0d418;
 extern int G4_00b22bdc;
-int __cdecl F_005e55e0(int);
 int __cdecl F_005e5620(int);
 int __cdecl F_0090cf63(int);
 struct R_2_0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual int f(); };
@@ -262,7 +261,7 @@ struct V_005A3BD0 { int m(); };
 #pragma code_seg(".text$005A3BD0")
 int V_005A3BD0::m()
 {
-    int r1 = F_005e55e0(0x10);
+    int r1 = (int)operator new(0x10);
     if (r1) {
         int r2 = ((T_0097564d*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00aa0a14;
@@ -450,7 +449,7 @@ struct V_005ECE10 { int m(); };
 #pragma code_seg(".text$005ECE10")
 int V_005ECE10::m()
 {
-    int r1 = F_005e55e0(0x10);
+    int r1 = (int)operator new(0x10);
     if (r1) {
         int r2 = ((T_0097564d*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00aa44c4;
@@ -517,7 +516,7 @@ struct V_00610590 { int m(); };
 #pragma code_seg(".text$00610590")
 int V_00610590::m()
 {
-    int r1 = F_005e55e0(0xC);
+    int r1 = (int)operator new(0xC);
     if (r1) {
         int r2 = ((T_005ea080*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00aa7a54;
@@ -531,7 +530,7 @@ struct V_006105C0 { int m(); };
 #pragma code_seg(".text$006105C0")
 int V_006105C0::m()
 {
-    int r1 = F_005e55e0(0xC);
+    int r1 = (int)operator new(0xC);
     if (r1) {
         int r2 = ((T_005ea080*)(void*)r1)->m();
         *(int*)r1 = (int)&VT_00aa7a88;
@@ -598,7 +597,7 @@ struct V_00664750 { int m(); };
 #pragma code_seg(".text$00664750")
 int V_00664750::m()
 {
-    int r1 = F_005e55e0(0x12C);
+    int r1 = (int)operator new(0x12C);
     if (r1) {
         *(int*)r1 = (int)&VT_00aace34;
         int r2 = ((T_00686450*)(void*)(int)((char*)r1 + 4))->m();

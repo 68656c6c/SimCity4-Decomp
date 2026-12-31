@@ -20,4 +20,3 @@ void *lib_A272B0_00A272B0(int w, int h, int bpp, int *out, int levels, int mask)
 	return Gimex_Alloc_00A272B0_00A272B0(*out);
 }
 #pragma code_seg()
-// submitted: noratheexplora

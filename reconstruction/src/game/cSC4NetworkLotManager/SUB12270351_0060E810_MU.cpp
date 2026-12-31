@@ -1,4 +1,3 @@
-//@@block 0060E810
 #include <vector>
 #include <hash_map>
 #include "cISCPropertyHolder.h"
@@ -158,6 +157,3 @@ bool cSC4NetworkLotManager_0060E810::WriteLotConfiguration(cISC4NetworkLotConfig
 	return written;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 0060E810
-// submitted: noratheexplora; model Claude Opus 5.6

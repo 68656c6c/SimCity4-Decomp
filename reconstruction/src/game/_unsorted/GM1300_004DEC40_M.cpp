@@ -1,11 +1,10 @@
-//@@block 004DEC40
 #include <string>
 struct RZS_EC40 : std::string {
     virtual ~RZS_EC40();
     unsigned rc;
     __forceinline RZS_EC40(const RZS_EC40& s) : std::string(*static_cast<const std::string*>(&s), 0, npos), rc(0) {}
 };
-void* __cdecl FUN_0090cf54(unsigned);
+void *RZSTLAlloc(unsigned size);
 struct NodeEC40 { int color; NodeEC40* parent; NodeEC40* left; NodeEC40* right; RZS_EC40 v; };
 struct ItEC40 { NodeEC40* n; ItEC40(NodeEC40* p) : n(p) {} };
 struct LessEC40 { bool operator()(const RZS_EC40& a, const RZS_EC40& b) const; };
@@ -23,7 +22,7 @@ ItEC40 TreeEC40::insert(NodeEC40* x, NodeEC40* y, const RZS_EC40& v, NodeEC40* w
     NodeEC40* z;
     if (y == head || (w == 0 && (x != 0 || comp(v, y->v))))
     {
-        z = (NodeEC40*)FUN_0090cf54(0x24);
+        z = (NodeEC40*)RZSTLAlloc(0x24);
         if (&z->v)
         {
             new (&z->v) RZS_EC40(v);

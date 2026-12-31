@@ -10,6 +10,7 @@ class cIGZFramework;
 class cIGZString;
 class cIGZSystemService;
 
+// Result or parameters of slots 8, 11, 13 as in src/o1/cGZCOM/GZCOM.cpp, which implements them.
 class cIGZCOM : public cIGZUnknown
 {
 public:
@@ -20,11 +21,11 @@ public:
 	virtual bool AddLibrary(const cIGZString &sPath) = 0;
 	virtual void FreeUnusedLibraries() = 0;
 	virtual bool CreateGuid(uint32_t *pGuid) = 0;
-	virtual bool CreateGuids(uint32_t pGuidArray[], uint32_t nCount) = 0;
+	virtual bool CreateGuids(uint32_t guids[], uint32_t count) = 0;
 	virtual bool RealInit() = 0;
 	virtual void RealShutdown() = 0;   // slot 10
-	virtual cIGZSystemService *SetServiceRunning(bool bRunning) = 0;
-	virtual uint32_t EnumerateLibraries(cIGZCOMLibrary *pLibraries[], uint32_t &nCount) = 0;   // slot 13
+	virtual void SetServiceRunning(bool running) = 0;
+	virtual uint32_t EnumerateLibraries(cIGZCOMLibrary *libraries[], uint32_t &count) = 0;   // slot 13
 	virtual void EnumerateLibraries(GZCOMLibraryIterationFunction iterationFunction, void *pContext) = 0;   // slot 12
 };
 

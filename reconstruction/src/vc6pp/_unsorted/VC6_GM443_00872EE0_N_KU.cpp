@@ -5,7 +5,7 @@ struct RD_00872EE0 {
 	int proc;
 	char pad_0x4[0x18 - 4];
 	char c18;
-	char pad_0xad19[3];
+	char unknown_0x19[3];
 	int f1c, f20, f24, f28, f2c;
 	char c30, c31;
 };
@@ -22,8 +22,6 @@ typedef struct SRC_00872EE0 { int f0; char pad_0x4[0x10 - 4]; int f10, f14, f18;
 extern int Mss_871030_00872EE0(int a);
 extern int Mss_871050_00872EE0(int a);
 extern int Mss_873520_00872EE0(int a);
-extern int Mss_869380_00872EE0(void);
-extern int Mss_86f0e0_00872EE0(int a, int b);
 extern int Mss_86c810_00872EE0(int a);
 extern unsigned char gMss_B50A78_00872EE0;
 extern float gMssTab_00872EE0[256];            // 0xB53C38

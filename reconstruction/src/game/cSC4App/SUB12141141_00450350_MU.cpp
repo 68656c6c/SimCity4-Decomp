@@ -1,4 +1,3 @@
-//@@block 00450350
 struct G519Unk_00450350 {
     virtual bool QueryInterface(unsigned iid, void** out);
     virtual int AddRef();
@@ -309,4 +308,3 @@ void __fastcall G519AddSystemServices_00450350(G519Home_00450350* self)
         log->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora

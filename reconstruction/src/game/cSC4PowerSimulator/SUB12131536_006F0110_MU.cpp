@@ -5,13 +5,21 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct IObj_006F0110 { V1 V1 virtual void Release(); };
-struct IOcc_006F0110 { V1 V1 virtual void Release(); V1 V1 V1 virtual void SetSim(int); };
-struct IMgr_006F0110 { V1 V1 virtual void Release(); V1 virtual void Shutdown(); };
-struct IMsgTarget_006F0110 { V1 };
-struct IMsgServer_006F0110 { V4 V1 V1 virtual void RemoveNotification(IMsgTarget_006F0110* t, unsigned id); };
-struct IView_006F0110 { V16 V4 virtual void Remove(IMsgTarget_006F0110* t); };
+struct IObj_006F0110 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
+struct IOcc_006F0110 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void SetSim(int); };
+struct IMgr_006F0110 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void Shutdown(); };
+struct IMsgTarget_006F0110 { virtual void vfn_0x00(); };
+struct IMsgServer_006F0110 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void RemoveNotification(IMsgTarget_006F0110* t, unsigned id); };
+struct IView_006F0110 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void Remove(IMsgTarget_006F0110* t); };
 struct IApp_006F0110 { V16 V16 V16 V1 V1 virtual IView_006F0110* GetView(); };
 extern IMsgServer_006F0110* g_b43ccc_006F0110;
 extern IApp_006F0110* g_b43cec_006F0110;
@@ -107,4 +115,3 @@ bool cSC4PowerSimulator_006F0110::Shutdown()
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

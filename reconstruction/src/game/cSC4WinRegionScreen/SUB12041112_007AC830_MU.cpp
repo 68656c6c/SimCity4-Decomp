@@ -63,7 +63,6 @@ public:
     float mTargetZ;
     bool mScrolling;
 };
-//@@block 007AC830
 #pragma code_seg(".text$007AC830")
 bool cSC4WinRegion_7AC830_007AC830::GZPaint()
 {
@@ -126,5 +125,3 @@ bool cSC4WinRegion_7AC830_007AC830::GZPaint()
     return true;
 }
 #pragma code_seg()
-// submitted: wave29-b; model claude-opus-5-5
-// fixes-bug: draft clamps the elapsed ms to 200 after it is used (original clamps before the scroll step), reads ty as int, and compares with an uninitialised rect copy

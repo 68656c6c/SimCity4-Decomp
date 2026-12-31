@@ -1,4 +1,3 @@
-//@@block 006602C0
 void __cdecl Free365c_006602C0(void *p);
 struct HT365c_006602C0 { int h; void *b; void *e; void *c; int n; void D8eba60(); ~HT365c_006602C0() { D8eba60(); if (b) Free365c_006602C0(b); } };
 struct P365c_006602C0 { void *node; ~P365c_006602C0(); };
@@ -7,7 +6,7 @@ class T365c_006602C0 {
 public:
     virtual void v0_006602C0();
     char flag;
-    char pad_0xad1[0xf];
+    char unknown_0x05[0xf];
     HT365c_006602C0 s14;
     HT365c_006602C0 s28;
     P365c_006602C0 p3c, p40, p44, p48, p4c;

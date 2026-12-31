@@ -1,9 +1,8 @@
-//@@block 00641D30
 typedef unsigned int uint;
 struct Node873b_00641D30 { int color; Node873b_00641D30* parent; Node873b_00641D30* left; Node873b_00641D30* right; };
 struct HTv873_00641D30 { void** b; void** e; void** c; void reserve(uint n); void** insert(void** pos, uint n, void** val); };
 struct HT873_00641D30 { char fn[4]; HTv873_00641D30 v; int num; void copy_from(const HT873_00641D30* o); void clear(); };
-void __cdecl FUN_0090cf63_00641D30(void*);
+void RZSTLFree(void *block);
 struct Key873_00641D30 { int a; int b; };
 struct Pair873_00641D30 { int a; int b; HT873_00641D30 h; };
 struct Map873_00641D30 { Node873b_00641D30* hdr; int count; void erase(Node873b_00641D30* n); void insert(void* res, Pair873_00641D30* p); int lookup(Key873_00641D30* k); };
@@ -48,10 +47,10 @@ void __cdecl Build873_00641D30(int p)
                     char res[8];
                     g_map873_00641D30.insert(res, &pr);
                     pr.h.clear();
-                    if (pr.h.v.b) FUN_0090cf63_00641D30(pr.h.v.b);
+                    if (pr.h.v.b) RZSTLFree(pr.h.v.b);
                 }
                 h.clear();
-                if (h.v.b) FUN_0090cf63_00641D30(h.v.b);
+                if (h.v.b) RZSTLFree(h.v.b);
                 k.b = j;
                 FUN_0063e340_00641D30(p, i, j, g_map873_00641D30.lookup(&k));
                 j++;

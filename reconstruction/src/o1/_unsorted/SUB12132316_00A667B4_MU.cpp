@@ -19,4 +19,3 @@ cMpegX_00A667B4_00A667B4::cMpegX_00A667B4_00A667B4()
     open = false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -2,12 +2,11 @@
 // f13: batch g, the /O2 part of the range (0x990000-0x9935xx, 16-byte aligned functions).
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 cIGZFramework *RZGetFramework();
-struct IImg : Fill<6> { virtual void s6(void *) = 0; virtual void s7(void *) = 0; };
+struct IImg {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0;
+    virtual void s6(void *) = 0; virtual void s7(void *) = 0; };
 struct cImgSvcPtr
 {
 	cImgSvcPtr() : p(0)
@@ -22,7 +21,10 @@ struct cImgSvcPtr
 struct E12 { int a, b, c, d, e, f; };
 struct Tn { E12 *b; E12 *e; int pad8; int c; int d; };
 struct Hh { Tn *get(uint32_t); };
-struct V6 : Fill<6> { virtual void s6() = 0; };
+struct V6 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0;
+    virtual void s6() = 0; };
 
 struct Obj
 {

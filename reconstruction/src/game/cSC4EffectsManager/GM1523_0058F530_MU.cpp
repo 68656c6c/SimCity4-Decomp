@@ -1,4 +1,3 @@
-//@@block 0058F530
 typedef unsigned int u32_0058F530;
 #define P(p,o) (*(u32_0058F530*)((char*)(p)+(o)))
 #define VT(o,off) ((*(void***)(o))[(off)/4])

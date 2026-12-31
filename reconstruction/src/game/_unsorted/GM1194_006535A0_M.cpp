@@ -1,4 +1,3 @@
-//@@block 006535A0
 struct Pool_006535A0 { void Release(void *blk); void Compact(void *blk); };
 extern Pool_006535A0 g_pool_b0cdb8;
 struct Blk_006535A0 { int a, b; void *free; int count; };

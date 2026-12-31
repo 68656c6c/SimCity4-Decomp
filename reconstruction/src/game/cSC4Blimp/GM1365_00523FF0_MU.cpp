@@ -1,4 +1,3 @@
-//@@block 00523FF0
 #include <math.h>
 #include "cS3DVector3.h"
 

@@ -244,4 +244,3 @@ void cColorMeshClipper_00617980::ClipPolygonXZ(const unsigned short *indices, co
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

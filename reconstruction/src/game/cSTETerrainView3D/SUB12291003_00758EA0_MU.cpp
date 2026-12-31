@@ -171,4 +171,3 @@ void AllocateTerrainBuffers_00758EA0()
 	g_b0d704_00758EA0 = 4;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

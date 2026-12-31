@@ -1,9 +1,8 @@
 // flags: vc6pp
-typedef unsigned int undefined4;
 void  FUN_00865c10();
-void  FUN_00865c20(undefined4 arg1);
+void  FUN_00865c20(unsigned int arg1);
 
-void  FUN_00865c20(undefined4 arg1);
+void  FUN_00865c20(unsigned int arg1);
 
 #pragma code_seg(".text$00865C10")
 void  FUN_00865c10()

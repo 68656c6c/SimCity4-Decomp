@@ -1,4 +1,3 @@
-//@@block 0055B2F0
 #include "cS3DVector3.h"
 
 struct S3_55B { int a, b, c; };

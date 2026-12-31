@@ -1,4 +1,3 @@
-//@@block 00483920
 #include <vector>
 typedef std::vector<unsigned long> G212_V_00483920_00483920;
 struct G212_C_00483920_00483920 {

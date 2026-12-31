@@ -1,4 +1,3 @@
-//@@block 00663670
 #define private public
 #define protected public
 #include <string>

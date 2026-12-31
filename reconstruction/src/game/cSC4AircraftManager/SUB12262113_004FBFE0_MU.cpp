@@ -154,4 +154,3 @@ void cSC4AircraftManager_004FBFE0::HandleOccupantInserted(cISC4Occupant *occupan
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

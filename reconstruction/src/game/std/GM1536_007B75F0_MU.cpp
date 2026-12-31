@@ -1,6 +1,5 @@
 #include "cRZString.h"
 // @place 007B75F0 ??$_S_sort@VcRZString@@V?$allocator@VcRZString@@@_STL@@P6A_NABV1@0@Z@_STL@@YAXAAV?$list@VcRZString@@V?$allocator@VcRZString@@@_STL@@@0@P6A_NABVcRZString@@1@Z@Z
-//@@block 007B75F0
 typedef unsigned int uint32_t;
 #include <string>
 #include <string.h>

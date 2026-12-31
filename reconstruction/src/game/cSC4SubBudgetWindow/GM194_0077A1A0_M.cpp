@@ -220,4 +220,3 @@ bool cSC4SubBudgetWindow_0077A1A0::Shutdown()
 	return true;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

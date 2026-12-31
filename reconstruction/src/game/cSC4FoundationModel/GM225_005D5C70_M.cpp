@@ -8,7 +8,7 @@ struct G225T_005D5C70 { void Dtor_008090e0(); };
 struct G225H_005D5C70 { G225T_005D5C70* p; };
 G225Sw_005D5C70* __cdecl G225F_008793ec();
 struct G225_005D5C70 {
-    char pad_0xad[0x5c];
+    char unknown_0x00[0x5c];
     unsigned a5c[5];
     G225H_005D5C70 h70;
     char pad_0x74[0x1f8 - 0x74];

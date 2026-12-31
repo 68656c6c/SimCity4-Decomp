@@ -22,4 +22,3 @@ __int64 cSC4BudgetSimulator_00690270::GetEstIncome()
     return GetTotalMonthlyIncome_00690270() * (13 - month) + GetYTDIncome_00690270();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

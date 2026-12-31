@@ -80,7 +80,7 @@ struct cHolderD5
 	virtual cTextObjD5 *GetObject(int id);   // 6
 	virtual void h7(); virtual void h8(); virtual void h9(); virtual void h10();
 	virtual bool MatchKey(uint32_t key, const char *needle, bool caseSens);   // 11
-	char pad_0xad[4];
+	char unknown_0x04[4];
 	char *map;   // +8 (tree header)
 	bool MatchText(int id, const char *needle, bool caseSens);
 };

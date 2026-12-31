@@ -1,12 +1,18 @@
-//@@block 006A68E0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Demand_006A68E0 { V16 virtual void SetValue(float v); };
+struct Demand_006A68E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void SetValue(float v); };
 struct DMap_006A68E0 { Demand_006A68E0*& operator[](const unsigned long& k); };
-struct Src_006A68E0 { V4 V4 V1 virtual int GetInt(int k); V1 V1 V1 virtual float* GetScale(); V4 V1 virtual void SetFloat(int k, float v); };
+struct Src_006A68E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual int GetInt(int k); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual float* GetScale();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48();
+    virtual void SetFloat(int k, float v); };
 struct Sim_006A68E0 { char pad_u1[0x50]; DMap_006A68E0 demand; void OnMessage(Src_006A68E0* s, int type, float f); };
 #pragma code_seg(".text$006A68E0")
 void Sim_006A68E0::OnMessage(Src_006A68E0* s, int type, float f)
@@ -17,8 +23,7 @@ void Sim_006A68E0::OnMessage(Src_006A68E0* s, int type, float f)
     case 0x1020:
     case 0x1030:
     {
-        Src_006A68E0* c_33 = s;
-        int a = c_33->GetInt(type);
+        int a = s->GetInt(type);
         int b = s->GetInt(type + 1);
         float ratio;
         if (a > 0)
@@ -60,8 +65,7 @@ void Sim_006A68E0::OnMessage(Src_006A68E0* s, int type, float f)
             s->SetFloat(k1, f1);
             s->SetFloat(k2, f2);
             s->SetFloat(k3, f3);
-            Src_006A68E0* c_2 = s;
-            c_2->SetFloat(k4, f4);
+            s->SetFloat(k4, f4);
         }
     }
     }

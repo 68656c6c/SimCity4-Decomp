@@ -33,7 +33,7 @@ public:
 	void SetNotify(tSndNotify fn);
 	void CallNotify(uint32_t a, uint32_t b);
 private:
-	char pad_0xad[0x88];
+	char unknown_0x04[0x88];
 	tSndNotify notify;      // +0x8C
 };
 
@@ -272,9 +272,9 @@ public:
 	bool ResetTrack();
 	uint32_t Visit(uint32_t (__cdecl *callback)(void *));
 private:
-	char pad_0xad[0x0C];
+	char unknown_0x04[0x0C];
 	cIGZUnknown *child10;     // +0x10
-	char pad_0xad2[0x2C];
+	char unknown_0x14[0x2C];
 	cSndRef<cISndMapped> object40;   // +0x40
 };
 

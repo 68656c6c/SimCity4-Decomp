@@ -145,4 +145,3 @@ bool Riot844_0057DD00::AddRiotLeader(unsigned x, unsigned z, bool b)
     return occupant != 0;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

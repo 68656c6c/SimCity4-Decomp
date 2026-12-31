@@ -40,4 +40,3 @@ bool cGZLuaScriptServer_008B5070::SetBreakpointEnabled(uint32_t context, const c
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

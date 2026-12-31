@@ -1,12 +1,14 @@
 #include <vector>
-//@@block 00612110
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct g868j_NO_00612110 { virtual void q0_00612110(); virtual void AddRef(); virtual void Release(); V4 V4 V1 virtual unsigned Flags(); };
+struct g868j_NO_00612110 { virtual void q0_00612110(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c();
+    virtual unsigned Flags(); };
 struct g868j_Occ_00612110 { virtual bool QueryInterface(unsigned iid, void** out); virtual void AddRef(); };
 struct g868j_LNode_00612110 { g868j_LNode_00612110* next; g868j_LNode_00612110* prev; g868j_Occ_00612110* val; };
 struct g868j_List_00612110 { g868j_LNode_00612110* hdr; };
@@ -14,7 +16,9 @@ struct g868j_Net_00612110 { virtual void a0_00612110(); virtual void AddRef(); v
 extern unsigned g868j_masks_00612110[3];
 extern unsigned g868j_types_00612110[9];
 struct g868j_Mgr_00612110 {
-  V4 V1 virtual g868j_Net_00612110* GetNet_00612110(unsigned type, int z);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10();
+  virtual g868j_Net_00612110* GetNet_00612110(unsigned type, int z);
   char pad_0x4[0x68 - 4]; std::vector<unsigned long> pend; char b74;
   void DestroyNetworkOccupants(g868j_List_00612110* l);
 };

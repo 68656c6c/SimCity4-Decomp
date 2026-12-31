@@ -11,4 +11,3 @@ void gen1_A0FD30_00A0FD30(unsigned char *src, char *dst)
 	dst[2] = 0xff - y;
 }
 #pragma code_seg()
-// submitted: noratheexplora

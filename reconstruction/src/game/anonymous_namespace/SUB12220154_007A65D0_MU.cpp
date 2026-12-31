@@ -103,7 +103,3 @@ void RotateBltDual_007A65D0(cIGZBuffer *dst, uint32_t *under, int underPitch, ui
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/anonymous_namespace/SUB12220154_007A65D0_MU.cpp
-// merge-vas: 007A66F0

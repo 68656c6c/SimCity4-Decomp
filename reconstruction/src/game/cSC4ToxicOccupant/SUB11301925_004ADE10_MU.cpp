@@ -5,7 +5,7 @@ struct G138B_004ADE10_004ADE10 { virtual void p0_004ADE10(); virtual void p1(); 
 extern G138A_004ADE10_004ADE10 *DAT_00b43cec_004ADE10;
 extern G138B_004ADE10_004ADE10 *DAT_00b43cf4_004ADE10;
 struct G138_004ADE10_004ADE10 {
-	char pad_0xad[0x40]; int x, z; char pad_0xad2[8]; cS3DVector3 pos;
+	char unknown_0x00[0x40]; int x, z; char unknown_0x48[8]; cS3DVector3 pos;
 	void F004adcf0_004ADE10();
 	void SetCell(int ax, int az);
 };
@@ -21,4 +21,3 @@ void G138_004ADE10_004ADE10::SetCell(int ax, int az)
     x = ax;
 }
 #pragma code_seg()
-// submitted: wave3-c; model claude-opus-5-5

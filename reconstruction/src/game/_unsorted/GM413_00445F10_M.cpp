@@ -1,6 +1,6 @@
 extern float g_a86618;
 struct Cv2_00445F10 {
-    char pad_0xad[0x4c];
+    char unknown_0x00[0x4c];
     int lim;
     void F(int *in, int *out);
 };

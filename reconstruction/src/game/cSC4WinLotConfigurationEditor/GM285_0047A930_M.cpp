@@ -1,10 +1,8 @@
-typedef unsigned char undefined1;
-typedef unsigned int undefined4;
-void __stdcall FUN_0047a930(undefined1 *arg1, undefined1 *arg2, undefined1 *arg3, undefined1 *arg4, undefined4 *arg5);
+void __stdcall FUN_0047a930(unsigned char *arg1, unsigned char *arg2, unsigned char *arg3, unsigned char *arg4, unsigned int *arg5);
 
 
 #pragma code_seg(".text$0047A930")
-void __stdcall FUN_0047a930(undefined1 *arg1, undefined1 *arg2, undefined1 *arg3, undefined1 *arg4, undefined4 *arg5)
+void __stdcall FUN_0047a930(unsigned char *arg1, unsigned char *arg2, unsigned char *arg3, unsigned char *arg4, unsigned int *arg5)
 {
   *arg5 = 0x3f000000;
   switch(*arg1) {

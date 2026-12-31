@@ -126,4 +126,3 @@ extern "C" void __cdecl FUN_00866e70_00866E70(Graph_00866E70 *g, GraphInst_00866
     } while (!done);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

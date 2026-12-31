@@ -72,4 +72,3 @@ bool __stdcall ReadDepartmentData_006F7BA0(cIGZIStream *stream, cDepartmentData_
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

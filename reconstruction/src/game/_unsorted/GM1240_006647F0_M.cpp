@@ -1,4 +1,3 @@
-//@@block 006647F0
 #include <map>
 struct P0_6647 { virtual void a0(); char pad_0x4[0xd8 - 4]; };
 struct Pd8_6647 { virtual void b0(); char pad_0x4[0x28 - 4]; };

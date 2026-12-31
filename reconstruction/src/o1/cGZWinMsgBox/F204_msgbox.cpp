@@ -24,23 +24,8 @@
 #include "models/RZSysServPtr.h"
 #include "cMsgStr.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #pragma warning(disable: 4716)
 // ---- cGZWinMsgBox (Mac name; interface id 0x57C at +0xDC): a modal message
@@ -74,28 +59,6 @@ public:
 	virtual void u07() = 0; virtual void u08() = 0; virtual void u09() = 0; virtual void u10() = 0;
 	virtual void u11() = 0;
 	virtual int32_t Prepare(const cRZRect *rect, uint32_t a, uint32_t b) = 0;   // slot 12
-};
-
-void __cdecl MsgDrawFrame(cIGZDrawContext *draw, const cRZRect *rect, uint32_t a, uint32_t b);   // 0x008D9470
-
-class cIGZWinMgrD : public cIGZUnknown
-{
-public:
-	virtual void u03() = 0; virtual void u04() = 0; virtual void u05() = 0; virtual void u06() = 0;
-	virtual void u07() = 0; virtual void u08() = 0;
-	virtual bool GZWinMsgPost(uint32_t a, uint32_t b, uint32_t c) = 0;   // 9
-	virtual void u10() = 0; virtual void u11() = 0; virtual void u12() = 0; virtual void u13() = 0;
-	virtual void u14() = 0; virtual void u15() = 0; virtual void u16() = 0; virtual void u17() = 0;
-	virtual void u18() = 0; virtual void u19() = 0; virtual void u20() = 0; virtual void u21() = 0;
-	virtual void u22() = 0; virtual void u23() = 0;
-	virtual bool IsWindowValid(cIGZWin *win) = 0;   // 24
-};
-
-class cIGZWinD : public cIGZUnknown
-{
-public:
-	virtual void u03() = 0; virtual void u04() = 0; virtual void u05() = 0;
-	virtual cIGZWinMgrD *GetWinMgr() = 0;   // slot 6
 };
 
 class cIGZWinMsgBox : public cIGZUnknown

@@ -78,4 +78,3 @@ extern "C" void __cdecl FUN_0086f620(int samples)
 	FUN_008688b0_0086F620(DAT_00b53020_0086F620, samples * 4);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

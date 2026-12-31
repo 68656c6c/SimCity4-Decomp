@@ -161,4 +161,3 @@ void cAreaEffect_005BC3B0::SetTransforms(const cS3DTransform_005BC3B0 &local, co
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

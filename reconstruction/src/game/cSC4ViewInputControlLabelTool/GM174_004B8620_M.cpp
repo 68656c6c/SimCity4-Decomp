@@ -8,7 +8,7 @@ struct G174_O_004B8620 {
     virtual G174_R_004B8620* Get();
 };
 struct G174_LT_004B8620 {
-    char pad_0xad[0x30];
+    char unknown_0x00[0x30];
     G174_O_004B8620* o;
     int cur;
     bool OnMouseMove(int x, int y, int z);

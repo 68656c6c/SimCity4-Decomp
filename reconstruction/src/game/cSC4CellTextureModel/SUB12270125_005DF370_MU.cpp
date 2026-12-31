@@ -1,4 +1,3 @@
-//@@block 005DF370
 #include <vector>
 #include "cS3DVector3.h"
 #include "cISC4Lot.h"
@@ -132,4 +131,3 @@ void cCellGroup_005DF370_005DF370::UpdateBounds(bool *changed)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

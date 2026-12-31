@@ -27,9 +27,7 @@ struct sTS   // texture state word at +0x94
 };
 #define RS (*(sRS *)((char *)this + 0x90))
 #define TS (*(sTS *)((char *)this + 0x94))
-#define B(o) (*(u8 *)((char *)this + (o)))
 #define W(o) (*(u32 *)((char *)this + (o)))
-#define F(o) (*(float *)((char *)this + (o)))
 #define STAGE(o) (*(u32 *)((char *)this + W(0x230) * 32 + (o)))   // 32-byte stage records at +0x238
 
 struct cView
@@ -37,6 +35,9 @@ struct cView
 	void TexStageCoord(u32 coord);
 	void UpdateDepthOffset(u32 value);
 	void TexEnv(u32 target, u32 paramType, u32 mode);
+	char unknown_0x00[0x90]; u32 field_0x90; char unknown_0x94[0x124]; float field_0x1b8; u32 field_0x1bc; char unknown_0x1c0[0xe];
+	u8 field_0x1ce; char unknown_0x1cf[0x4]; u8 field_0x1d3; char unknown_0x1d4[0x50]; u32 field_0x224; char unknown_0x228[0x8];
+	u32 field_0x230; char unknown_0x234[0x18]; u32 field_0x24c; u32 field_0x250;
 };
 
 #pragma code_seg(".text$008DBDA0")
@@ -44,82 +45,82 @@ void cView::TexStageCoord(u32 coord)
 {
 	if (coord == 0x10)
 	{
-		B(0x1d3) = 1;
-		STAGE(0x244) = W(0x230) * 8;
-		STAGE(0x248) = W(0x224) + W(0x230) * 8;
+		field_0x1d3 = 1;
+		STAGE(0x244) = field_0x230 * 8;
+		STAGE(0x248) = field_0x224 + field_0x230 * 8;
 	}
 	else
 	{
 		STAGE(0x244) = coord * 8;
-		STAGE(0x248) = W(0x224) + coord * 8;
+		STAGE(0x248) = field_0x224 + coord * 8;
 	}
 }
 
 #pragma code_seg(".text$008DC0F0")
 void cView::UpdateDepthOffset(u32 value)
 {
-	W(0x1bc) = value;
+	field_0x1bc = value;
 	switch (RS.depthFunc)
 	{
 	case 2:
 	case 3:
-		F(0x1b8) = 0.5f - (float)(i32)value;
+		field_0x1b8 = 0.5f - (float)(i32)value;
 		break;
 	case 4:
 	case 5:
-		F(0x1b8) = 0.5f + (float)(i32)value;
+		field_0x1b8 = 0.5f + (float)(i32)value;
 		break;
 	default:
-		F(0x1b8) = 0.5f;
+		field_0x1b8 = 0.5f;
 	}
 }
 
 #pragma code_seg(".text$008DB210")
 void cView::TexEnv(u32 target, u32 paramType, u32 mode)
 {
-	if (W(0x230) == 0)
+	if (field_0x230 == 0)
 	{
 		switch (mode)
 		{
 		case 0:
 		{
-			u32 t = W(0x90) & 0xfff1ffff;
-			W(0x24c) = 0xffffffff;
-			W(0x250) = 0xffffff;
-			W(0x90) = t;
-			B(0x1ce) = 1;
+			u32 t = field_0x90 & 0xfff1ffff;
+			field_0x24c = 0xffffffff;
+			field_0x250 = 0xffffff;
+			field_0x90 = t;
+			field_0x1ce = 1;
 			return;
 		}
 		case 1:
-			W(0x24c) = 0;
-			W(0x250) = 0;
+			field_0x24c = 0;
+			field_0x250 = 0;
 			RS.texEnvMode = 1;
-			B(0x1ce) = 1;
+			field_0x1ce = 1;
 			return;
 		case 3:
 		{
-			u32 t = (W(0x90) & 0xfff7ffff) | 0x60000;
-			W(0x24c) = 0;
-			W(0x250) = 0;
-			W(0x90) = t;
+			u32 t = (field_0x90 & 0xfff7ffff) | 0x60000;
+			field_0x24c = 0;
+			field_0x250 = 0;
+			field_0x90 = t;
 			break;
 		}
 		case 2:
-			W(0x24c) = 0;
-			W(0x250) = 0;
+			field_0x24c = 0;
+			field_0x250 = 0;
 			RS.texEnvMode = 2;
-			B(0x1ce) = 1;
+			field_0x1ce = 1;
 			return;
 		case 4:
 		{
-			u32 t = (W(0x90) & 0xfff9ffff) | 0x80000;
-			W(0x24c) = 0;
-			W(0x250) = 0;
-			W(0x90) = t;
+			u32 t = (field_0x90 & 0xfff9ffff) | 0x80000;
+			field_0x24c = 0;
+			field_0x250 = 0;
+			field_0x90 = t;
 			break;
 		}
 		}
-		B(0x1ce) = 1;
+		field_0x1ce = 1;
 	}
 }
 

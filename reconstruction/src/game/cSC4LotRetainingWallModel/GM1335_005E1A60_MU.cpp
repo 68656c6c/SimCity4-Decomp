@@ -1,8 +1,7 @@
-//@@block 005E1A60
 struct B1_5E1A60_005E1A60 { void M_00801810(); };
 struct R_5E1A60_005E1A60 { void Release_8090E0(); };
 extern int PTR_FUN_00aa2ef8[], PTR_FUN_00aa2ef4[], PTR_FUN_00aa2ea8_005E1A60[];
-void FUN_0090cf63_005E1A60(int);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$005E1A60")
 void __fastcall FUN_005e1a60_005E1A60(int *p)
 {
@@ -18,7 +17,7 @@ void __fastcall FUN_005e1a60_005E1A60(int *p)
     }
     if (p[0x27] != 0)
     {
-        FUN_0090cf63_005E1A60(p[0x27]);
+        RZSTLFree((void *)p[0x27]);
     }
     ((B1_5E1A60_005E1A60 *)(p + 1))->M_00801810();
 }

@@ -8,11 +8,7 @@ struct Z408_00408480 { int vt; B408_00408480 s; int x; Z408_00408480 *Ctor(const
 Z408_00408480 *Z408_00408480::Ctor(const char *p)
 {
     s.B408_00408480::B408_00408480();
-    {
-        const char * c_2 = p;
-        const char * c_40 = c_2;
-        s.Range_00407FA0(c_40, c_40 + strlen(c_40), &p);
-    }
+    s.Range_00407FA0(p, p + strlen(p), &p);
     vt = (int)PTR_00a80810_00408480;
     x = 0;
     return this;

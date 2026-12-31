@@ -147,4 +147,3 @@ bool cSC4NetworkTool_00644B20::CanTilesBeSupportedOnTerrain(int networkType)
     return solver.Solve();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

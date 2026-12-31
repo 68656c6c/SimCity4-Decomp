@@ -78,5 +78,3 @@ cF99Log2::cF99Log2()
 
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/nGZLog/D48_Log2Ctor.cpp

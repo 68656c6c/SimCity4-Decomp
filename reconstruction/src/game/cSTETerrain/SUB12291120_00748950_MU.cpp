@@ -153,4 +153,3 @@ void cSTETerrain_00748950::SprayVolcanicAsh(const cCellRect_00748950 &area)
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

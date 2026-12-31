@@ -232,4 +232,3 @@ bool TestRenderer_008D2320(cIGZGDriver *driver)
 	return passed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

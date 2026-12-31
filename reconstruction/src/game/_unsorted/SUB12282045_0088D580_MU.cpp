@@ -50,4 +50,3 @@ void Convert888To1555_0088D580(uint8_t *dst, const uint8_t *src, int dstStride, 
 }
 #pragma code_seg()
 }
-// submitted: alfrothull; model claude-opus-5-6

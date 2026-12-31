@@ -90,4 +90,3 @@ void cSC4ParticlesEffect_005B74C0::SetTexture(int name)
 	}
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

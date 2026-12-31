@@ -40,5 +40,3 @@ void G202_00752520_00752520()
     }
 }
 #pragma code_seg()
-
-// submitted: noratheexplora

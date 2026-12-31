@@ -21,24 +21,8 @@
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 class cIGZIcon : public cIGZUnknown
 {
@@ -220,16 +204,6 @@ public:
 	virtual void S50() = 0;
 	virtual void Draw_009D5990(cIGZBuffer *buf, int32_t x, int32_t y, uint32_t a0, uint32_t a2, uint32_t m1, uint32_t m2, uint32_t z0, uint32_t z1) = 0;   // 51
 };
-class cIMeasureI_009D5990 : public cIGZUnknown
-{
-public:
-	virtual void S3() = 0;
-	virtual void S4() = 0;
-	virtual void S5_009D5990() = 0;
-	virtual void S6_009D5990(void *items, int32_t idx, const void *item, int32_t *w, int32_t *h) = 0;
-	virtual void S7_009D5990() = 0; virtual void S8() = 0;
-	virtual void S9_009D5990(void *items, const void *item, int32_t *w, int32_t *h) = 0;
-};
 
 struct V3I_009D5990 { void *a, *b, *c; void Clear() { a = 0; b = 0; c = 0; } };
 template<class T> __forceinline void Z3_009D5990(T *v) { v[0] = 0; v[1] = 0; v[2] = 0; }
@@ -370,4 +344,3 @@ cGZWinItems::cGZWinItems() : sel(-1), colE0(0), colE4(0), colE8(0)
 
 
 #pragma code_seg()
-// submitted: e3-b; model claude-fable-5-2

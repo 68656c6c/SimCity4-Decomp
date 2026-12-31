@@ -22,4 +22,3 @@ void M728_00728220_00728220::Filter(RVec_00728220_00728220 *v)
         *v = out;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

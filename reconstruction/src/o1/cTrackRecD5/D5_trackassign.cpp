@@ -31,7 +31,7 @@ struct RecC8D5 { uint32_t d[14]; RecC8D5 &operator=(const RecC8D5 &o); };   // 0
 
 struct cTrackRecD5
 {
-	char pad_0xad0[0x20];
+	char unknown_0x00[0x20];
 	cRZString name;       // +0x20
 	RefHD5 h34;
 	uint32_t m38, m3c, m40, m44, m48, m4c, m50, m54;

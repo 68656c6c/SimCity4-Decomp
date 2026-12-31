@@ -1,4 +1,3 @@
-//@@block 00466B90
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -8,9 +7,9 @@
 struct Rc6B_00466B90 { int a, b, c, d; };
 struct Pt6B_00466B90 { int x, y; };
 struct Conv6B_00466B90 { V64 V16 V16 virtual void Map(int, int, int*, int*); };
-struct Box6B_00466B90 { char pad_0xad[0x10]; char busy; char pad_0xad2[3]; Rc6B_00466B90 r; };
+struct Box6B_00466B90 { char unknown_0x00[0x10]; char busy; char unknown_0x11[3]; Rc6B_00466B90 r; };
 struct Tgt6B_00466B90 { V16 V16 V4 V4 virtual void Draw(int, Pt6B_00466B90*, Pt6B_00466B90*, Box6B_00466B90*, int); };
-struct C6B90_00466B90 { char pad_0xad[0x1c]; Box6B_00466B90* m1c; Conv6B_00466B90* m20; int m24; Tgt6B_00466B90* m28;
+struct C6B90_00466B90 { char unknown_0x00[0x1c]; Box6B_00466B90* m1c; Conv6B_00466B90* m20; int m24; Tgt6B_00466B90* m28;
     void Update(Rc6B_00466B90* r, int p2); };
 #pragma code_seg(".text$00466B90")
 void C6B90_00466B90::Update(Rc6B_00466B90* r, int p2)

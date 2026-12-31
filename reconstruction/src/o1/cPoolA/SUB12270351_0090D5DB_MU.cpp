@@ -64,4 +64,3 @@ void cPoolA_0090D5DB::Free(u32_0090D5DB address, u32_0090D5DB n)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

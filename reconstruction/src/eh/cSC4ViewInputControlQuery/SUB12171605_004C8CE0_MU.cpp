@@ -20,4 +20,3 @@ bool FUN_004c8ce0_004C8CE0(int a, int b, bool on, int)
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

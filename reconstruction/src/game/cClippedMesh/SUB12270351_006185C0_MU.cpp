@@ -346,4 +346,3 @@ void cMeshClipper_006185C0::AddTriangles(const unsigned short *indices, int firs
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

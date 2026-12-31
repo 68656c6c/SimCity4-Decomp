@@ -31,15 +31,20 @@ public:
 	std::vector<unsigned short> cells;                  // +0x18
 	int index, current, step;                           // +0x24
 };
-class cSimGrid_00709200 { public: SLOT4_00709200(0) SLOT4_00709200(1) SLOT_00709200(20) SLOT_00709200(24) SLOT_00709200(28) virtual int GetCellShift(); };   // +0x2c
+class cSimGrid_00709200 { public:
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual int GetCellShift(); };   // +0x2c
 class cGrowthDemand_00709200
 {
 public:
-	SLOT4_00709200(0) SLOT_00709200(10) SLOT_00709200(14)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual int GetDeclineReason(int index);            // +0x18
 	virtual int GetPurpose();                           // +0x1c
 	virtual int GetWealth();                            // +0x20
-	SLOT_00709200(24) SLOT_00709200(28) SLOT_00709200(2c) SLOT_00709200(30)
+	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
 	virtual cSimGrid_00709200 *GetGrid();                        // +0x34
 };
 class cISC4Lot
@@ -115,4 +120,3 @@ int cSC4TractDeveloper_00709200::Decline(const cISC4BuildingDevelopmentSimulator
 	return declined;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

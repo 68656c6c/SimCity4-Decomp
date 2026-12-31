@@ -4,16 +4,12 @@
 #include "gzcom.h"
 #include "sNodeF83.h"
 
-template<int N> struct IdxF83 {};
-template<int N> struct FillF83 : FillF83<N - 1> { virtual void f(IdxF83<N>) = 0; };
-template<> struct FillF83<0> {};
-
 void __cdecl RZSTLFree(void *p);   // 0x0090CF63
 struct StrNVF83
 {
 	void *vt;
 	char *start;
-	char pad_0xad[0xC];
+	char unknown_0x08[0xC];
 	StrNVF83(const char *s);   // 0x00408480
 	StrNVF83 &operator=(const StrNVF83 &o);   // 0x00424380
 	~StrNVF83() { if (start) RZSTLFree(start); }
@@ -51,8 +47,14 @@ struct TreeEF83 : TreeHF83
 {
 	void Erase(IterF83 it);   // 0x0092AC39
 };
-struct cStrVF83 : FillF83<27>
-{
+struct cStrVF83 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0;
+    virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0;
 	virtual void Sprintf(const char *fmt, ...) = 0;   // slot 27
 };
 struct sEnt2F83
@@ -62,8 +64,9 @@ struct sEnt2F83
 	StrF83 b;
 };
 
-struct cRegF83 : FillF83<8>
-{
+struct cRegF83 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
 	virtual void Hook(unsigned id, unsigned z) = 0;   // 8
 	char pad_0x4[0x24 - 4];
 	TreeEF83 t24;

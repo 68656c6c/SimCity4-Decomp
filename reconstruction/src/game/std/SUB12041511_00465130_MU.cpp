@@ -1,10 +1,10 @@
 #include <new>
-void __cdecl FUN_0090cf63_00465130(void *p);
+void RZSTLFree(void *block);
 struct P00465130_00465130 { int a, b; };
 struct E { P00465130_00465130 *b, *e, *c;
     E(const E &o);
     E &operator=(const E &o);
-    ~E() { if (b) FUN_0090cf63_00465130(b); } };
+    ~E() { if (b) RZSTLFree(b); } };
 struct Tag00465130_00465130 {};
 void __cdecl FUN_00465330_00465130(E*, unsigned, const E&);
 struct VecE_00465130 { E* first; E* last; E* eos;
@@ -48,4 +48,3 @@ void VecE_00465130::Insert(E* pos, unsigned n, const E& val)
     }
 }
 #pragma code_seg()
-// submitted: pilot1-b; model claude-opus-5-5

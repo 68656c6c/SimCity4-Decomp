@@ -1,17 +1,29 @@
-//@@block 00763B90
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct Unk_00763B90 { virtual char QI(unsigned, void *); virtual int AddRef(); virtual int Release(); };
-struct P76_00763B90 : Unk_00763B90 { V1 virtual unsigned f10(); };
+struct P76_00763B90 : Unk_00763B90 { virtual void vfn_0x0c(); virtual unsigned f10(); };
 struct B76_00763B90 { virtual char QI(unsigned iid, void *out); };
 struct A76_00763B90 { V16 V16 V1 V1 virtual B76_00763B90 *f88(int a); };
-struct M10_00763B90 { V1 V1 V1 virtual A76_00763B90 *f0c(); };
-struct O76_00763B90 { V4 V4 V4 V1 V1 virtual __int64 f38(); };
-struct M14_00763B90 { V16 V4 V4 V4 virtual O76_00763B90 *f70(int id); };
-struct Ent76_00763B90 { int m0; int key; int m8; int mc; unsigned m10; int m14; __int64 m18; char b20; char pad_0xad[7]; };
+struct M10_00763B90 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual A76_00763B90 *f0c(); };
+struct O76_00763B90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual __int64 f38(); };
+struct M14_00763B90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual O76_00763B90 *f70(int id); };
+struct Ent76_00763B90 { int m0; int key; int m8; int mc; unsigned m10; int m14; __int64 m18; char b20; char unknown_0x21[7]; };
 extern Ent76_00763B90 DAT_00b0d8b8_00763B90[7];
 struct C76_00763B90 { char pad_u1[0x10]; M10_00763B90 *m10; M14_00763B90 *m14; void Set(int id, __int64 v); void Upd_00763B90(); void OnMsg(int k); };
 __forceinline Ent76_00763B90 *Find76_00763B90(int k)

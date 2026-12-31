@@ -1,4 +1,3 @@
-//@@block 00435540
 #include <deque>
 #pragma pack(push, 1)
 struct SwitchSeg_00435540 { short a; char b; };

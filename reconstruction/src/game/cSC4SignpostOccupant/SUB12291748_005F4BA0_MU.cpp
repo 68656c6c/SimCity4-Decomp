@@ -2,18 +2,9 @@
 #include "cISC4PropOccupant.h"
 #include "cIS3DModelInstance.h"
 #include "cS3DModelInstanceBasic.h"
+#include "cISC4SignpostOccupant.h"
 
-#define SLOT(n) virtual void vfn_0x##n();
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-
-class cISC4SignpostOccupant_005F4BA0
-{
-public:
-	SLOT4(0) SLOT(10) SLOT(14)
-	virtual void SetDynamic(bool on);   // +0x18
-	virtual void SetEditMode(bool on);   // +0x1c
-};
-class cPropInterface1_005F4BA0 { public: SLOT(00) };
+class cPropInterface1_005F4BA0 { public: virtual void vfn_0x00(); };
 class cSC4PropOccupant_005F4BA0 : public cISC4PropOccupant, public cPropInterface1_005F4BA0, public cISC4Occupant
 {
 public:
@@ -22,7 +13,14 @@ public:
 class cS3DRenderer_005F4BA0
 {
 public:
-	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT4(6) SLOT(70) SLOT(74) SLOT(78)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual void vfn_0x7c(cIS3DModelInstance *model, int reason);
 };
 extern cS3DRenderer_005F4BA0 *gRenderer_005F4BA0;                      // 0x00B43DD0
@@ -36,14 +34,14 @@ struct tSignpostVertex_005F4BA0
 	uint8_t blue, green, red, alpha;
 };
 
-class cSC4SignpostOccupant_005F4BA0 : public cISC4SignpostOccupant_005F4BA0, public cSC4PropOccupant_005F4BA0, public cS3DModelInstanceBasic
+class cSC4SignpostOccupant_005F4BA0 : public cISC4SignpostOccupant, public cSC4PropOccupant_005F4BA0, public cS3DModelInstanceBasic
 {
 public:
 	virtual void SetDynamic(bool on);
 private:
 	char pad_0x98[0xac - 0x98];
 	bool mEditMode;
-	char pad_0xad[0x4c8 - 0xad];
+	char unknown_0xad[0x4c8 - 0xad];
 	tSignpostVertex_005F4BA0 vertices[8];                     // +0x4c8
 };
 
@@ -82,4 +80,3 @@ void cSC4SignpostOccupant_005F4BA0::SetDynamic(bool on)
 		SetEditMode(false);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

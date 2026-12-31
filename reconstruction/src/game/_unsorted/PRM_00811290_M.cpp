@@ -1,12 +1,7 @@
 #include "cRZTimer.h"
-//@@block 00811290
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Obj881 { V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void f5(); V1 virtual int f7(); V4 virtual void f12(int); };
+struct Obj881 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void f5(); virtual void vfn_0x18(); virtual int f7();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void f12(int); };
 struct Ref881 {
   Obj881* p;
   __forceinline Ref881& operator=(const Ref881& o) {
@@ -20,7 +15,12 @@ struct Ref881 {
 };
 struct DE881 { unsigned flags; Ref881 r; };
 struct DQ881 { DE881* cur; DE881* first; DE881* last; DE881** node; DE881* fcur; DE881* ffirst; DE881* flast; DE881** fnode; void* map; int msz; void PopRest(); };
-struct Svc881 { V4 V4 V4 V1 V1 virtual void f14(Obj881*, int, int, int, int); };
+struct Svc881 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void f14(Obj881*, int, int, int, int); };
 struct Mgr881 {
   int m0; Svc881* m4; char pad_0x8[0xe0 - 8]; cRZTimer te0; DQ881 dq; Ref881 m120; int m124; unsigned char m128, m129;
   char pad_0x12a[0x158 - 0x12a]; unsigned char m158; char pad_0x159[0x170 - 0x159]; int m170; int p3; Obj881* m178; int m17c;

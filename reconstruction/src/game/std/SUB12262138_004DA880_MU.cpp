@@ -146,4 +146,3 @@ cSC4CellRegion_004DA880 *cSC4ViewInputControlZone_004DA880::FloodFillRegion(tCel
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

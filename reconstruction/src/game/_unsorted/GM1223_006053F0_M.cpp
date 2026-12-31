@@ -1,4 +1,3 @@
-//@@block 006053F0
 extern char PTR_FUN_00aa7300, PTR_FUN_00aa7278, PTR_FUN_00aa725c, PTR_FUN_00aa71f8, PTR_FUN_00aa71e0, PTR_FUN_00aa71dc, PTR_FUN_00aa7190;
 struct M605_ { void Dtor(); };
 struct B605_ { void Dtor(); };

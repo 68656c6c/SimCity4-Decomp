@@ -1,11 +1,6 @@
 #include "cS3DVector3.h"
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
-#define VSLOT_(a, b) a##b
-#define VSLOT(a, b) VSLOT_(a, b)
-#define V1 virtual void VSLOT(vfn_pad_, __COUNTER__)();
-#define V2 V1 V1
-#define V4 V2 V2
 
 struct cPoint2_004BCEE0
 {
@@ -16,7 +11,8 @@ struct cPoint2_004BCEE0
 class cISC4TrafficNetwork_004BCEE0
 {
 public:
-	V4 V2 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual cISC4NetworkOccupant *GetOccupant(cS3DVector3 *pos, unsigned type, int which) = 0;   // +0x1c
 };
 
@@ -134,4 +130,3 @@ void __stdcall FUN_004bcee0_004BCEE0(cS3DVector3 *pos, int *orientation)
 	*pos += offset;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

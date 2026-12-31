@@ -1,6 +1,5 @@
-//@@block 00706430
 void __fastcall FUN_00706430_00706430_00706430(int arg1);
-int FUN_0090cf63_00706430_00706430(...);
+void RZSTLFree(void *block);
 
 
 
@@ -68,10 +67,10 @@ void __fastcall FUN_00706430_00706430_00706430(int arg1)
     t1->size = 0;
   }
   if (t1->head != 0) {
-    FUN_0090cf63_00706430_00706430(t1->head);
+    RZSTLFree(t1->head);
   }
   if (*(int *)(arg1 + 100) != 0) {
-    FUN_0090cf63_00706430_00706430(*(int *)(arg1 + 100));
+    RZSTLFree((void *)*(int *)(arg1 + 100));
   }
   G706T2_00706430_00706430 *t2 = (G706T2_00706430_00706430 *)(arg1 + 0x58);
   if (t2->size != 0) {
@@ -82,7 +81,7 @@ void __fastcall FUN_00706430_00706430_00706430(int arg1)
     t2->size = 0;
   }
   if (t2->head != 0) {
-    FUN_0090cf63_00706430_00706430(t2->head);
+    RZSTLFree(t2->head);
   }
   G706T3_00706430_00706430 *t3 = (G706T3_00706430_00706430 *)(arg1 + 0x4c);
   if (t3->size != 0) {
@@ -93,7 +92,7 @@ void __fastcall FUN_00706430_00706430_00706430(int arg1)
     t3->size = 0;
   }
   if (t3->head != 0) {
-    FUN_0090cf63_00706430_00706430(t3->head);
+    RZSTLFree(t3->head);
   }
   return;
 }

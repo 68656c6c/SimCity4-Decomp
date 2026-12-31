@@ -13,4 +13,3 @@ void FUN_0086ce40_0086CE40(Ev_0086CE40 *p)
         FUN_0086bf50_0086CE40(v->link[i], 0, f);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

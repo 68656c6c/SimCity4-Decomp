@@ -9,43 +9,13 @@
 #include "tsiMemObject.h"
 typedef unsigned long uint32;
 #define M(T, p, off) (*(T *)((char *)(p) + (off)))
-void tsi_Assert(tsiMemObject *t, int err);
-void tsi_DeAllocMem(tsiMemObject *t, void *p);
-long FixMul16(long a, long b);
-long FixDiv16(long a, long b);
-extern "C" void Done_8a2c7d(void *g);
 struct Glyph_0089D9D9;
 struct Obj_0089D9D9;
 struct Font_0089D9D9;
-struct Sc_0089D9D9 { short a, b; long den, rnd, fx; short mode; };
 struct T2K_0089D9D9;
 extern "C" {
-Glyph_0089D9D9 *LoadGlyph_89c590(Font_0089D9D9 *f, long code, int hint, short *a, short *b);
-void Adv_89d610(Font_0089D9D9 *f, long code);
-unsigned short CharToGlyph_89d5d9(Font_0089D9D9 *f, long ch);
 void Hint_8a707c(void *h, long xp, long yp);
-void TTHint_8a7327(void *h, Glyph_0089D9D9 *g);
-void T1Init_8a4036(void *h, long xp, long yp);
-void T1Set_8a69f9(void *h, ...);
-void T1Run_8a407d(void *h, long n, int k, Glyph_0089D9D9 *g);
-void Merge_8a28f8(Glyph_0089D9D9 **acc, Glyph_0089D9D9 *g, unsigned long flags, long a, long b);
-Obj_0089D9D9 *Scan_8aa8f0(tsiMemObject *mem, unsigned short nc, void *sp, void *ep, long *x, long *y, long a, unsigned char grey,
-	unsigned char b, int f2, int f1, int fa, int fb, long z);
-void Fin_8aab3e(Obj_0089D9D9 *o, int f30, int cmd, long a, long b, long c, long d, long f34);
-void DelObj_8ab42b(Obj_0089D9D9 *o);
 }
-struct T2KRec_0089D9D9 {
-	char pad_u1[4];
-	tsiMemObject *mem;     // +4
-	char pad_0x8[0x30 - 8];
-	int own118;            // +0x30
-	int own11c;            // +0x34
-	char pad_0x38[0x104 - 0x38];
-	void *glyph;           // +0x104
-	char pad_0x108[0x118 - 0x108];
-	void *buf118;          // +0x118
-	void *buf11c;          // +0x11c
-};
 #pragma code_seg(".text$0089D9D9")
 static void T2K_CheckPpem(T2K_0089D9D9 *t)
 {

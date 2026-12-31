@@ -9,4 +9,3 @@ int Distance_00638AE0(const UIntSet_00638AE0::const_iterator& first, const UIntS
     while (it != last) { ++it; ++n; }
     return n;
 }
-// submitted: noratheexplora

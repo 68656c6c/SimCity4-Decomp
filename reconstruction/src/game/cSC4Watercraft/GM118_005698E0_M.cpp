@@ -15,7 +15,10 @@ struct tBounds_0056C090 { int left, top, right, bottom; };
 class cISC4Occupant_0056C090
 {
 public:
-    V4 V4 V1 V1 V1 virtual void GetBounds(tBounds_0056C090 *bounds);   // 0x2c
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void GetBounds(tBounds_0056C090 *bounds);   // 0x2c
 };
 class cSC4Watercraft_0056C090 {
 public:
@@ -53,7 +56,10 @@ struct cAutomataManager_0056C090
     V16 V16 V4 V4 V4 V1 V1 virtual cWatercraftRegistry_0056C090 *vfn_0xb8();
     V16 V16 V16 V4 virtual bool Contains(int x, int z);   // 0x18c
 };
-struct cVehicleAudio_0056C090 { V4 V1 virtual void vfn_0x14(int sound); virtual void vfn_0x18(int sound); };
+struct cVehicleAudio_0056C090 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void vfn_0x14(int sound); virtual void vfn_0x18(int sound); };
 extern cAutomataManager_0056C090 *DAT_00b43cec_0056C090;
 extern bool DAT_00b22a7c_0056C090;
 cVehicleAudio_0056C090 *__cdecl FUN_00602640_0056C090();

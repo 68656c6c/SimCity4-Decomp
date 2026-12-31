@@ -1,7 +1,7 @@
 #ifndef SC4_CISCLUA_H
 #define SC4_CISCLUA_H
 // cISCLua (IID 0xEA10C4A2): 78 slots. Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
-// The result of slots 4, 53, 54, 55, 70 is not the one of gzcom-dll: the program returns something else, or nothing.
+// The result of slots 4, 44, 53, 54, 55, 70 is not the one of gzcom-dll: the program returns something else, or nothing.
 #include "gzcom.h"
 #include "cISC4GameDataRegistry.h"
 
@@ -54,7 +54,7 @@ public:
 	virtual void GetGlobals() = 0;
 	virtual void GetTagMethod(int32_t, const char *) = 0;
 	virtual void GetRef(int32_t) = 0;
-	virtual int32_t NewTable() = 0;
+	virtual void NewTable() = 0;
 	virtual void SetGlobal(const char *) = 0;
 	virtual void SetTable(int32_t) = 0;
 	virtual void RawSet(int32_t) = 0;

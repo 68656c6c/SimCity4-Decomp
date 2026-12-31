@@ -156,5 +156,3 @@ bool cSCColorSequenceEntryView_00666900::DoMessage(cGZMessage& msg)
     return false;
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

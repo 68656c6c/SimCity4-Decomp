@@ -109,4 +109,3 @@ int cMp3Decoder_0094A0E4::Synth(short **buffers, int count)
 	return done;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

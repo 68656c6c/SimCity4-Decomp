@@ -1,4 +1,3 @@
-//@@block 00736720
 struct K1319g1_00736720 { char pad[0x2c]; int f; };
 struct K1319g2_00736720 { int pad; int f; int rest[7]; };
 struct K1319g4_00736720 { int pad; unsigned lo : 6; unsigned b6 : 1; unsigned hi : 25; bool B6() const { return b6; } char rest[0xb4 - 8]; };

@@ -23,4 +23,3 @@ inline bool operator<(const AdvRef40 &a, const AdvRef40 &b)
 }
 template long &std::map<AdvRef40, long>::operator[](const AdvRef40 &);
 // @place 0040EFF0 ??A?$map@V?$cRZAutoRef40@UcISC4Advice40@@@@JU?$less@V?$cRZAutoRef40@UcISC4Advice40@@@@@_STL@@V?$allocator@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@@3@@_STL@@QAEAAJABV?$cRZAutoRef40@UcISC4Advice40@@@@@Z
-// submitted: ploppable-llama; model claude-opus-5-5

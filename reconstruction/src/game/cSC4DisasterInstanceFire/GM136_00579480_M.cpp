@@ -10,7 +10,7 @@ struct G136M_00579480 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual 
 extern char DAT_00b43ccc[];
 void* __cdecl New_009133DA(unsigned n);
 struct cSC4DisasterInstanceFire_00579480 {
-    char pad_0xad[0xd8];
+    char unknown_0x00[0xd8];
     int d8;
     void SetSeverity(int v);
 };

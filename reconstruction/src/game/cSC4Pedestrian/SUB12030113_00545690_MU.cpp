@@ -1,19 +1,26 @@
-//@@block 00545690
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #pragma intrinsic(sqrt)
 extern void *PTR_FUN_00a80810_00545690;
-void __cdecl FUN_0090cf63_00545690(void *);
-struct Str56_00545690 { void *vt; char *p; int n; Str56_00545690(const char *); __forceinline ~Str56_00545690() { vt = &PTR_FUN_00a80810_00545690; if (p) FUN_0090cf63_00545690(p); } int _pad_prm[2]; };
+void RZSTLFree(void *block);
+struct Str56_00545690 { void *vt; char *p; int n; Str56_00545690(const char *); __forceinline ~Str56_00545690() { vt = &PTR_FUN_00a80810_00545690; if (p) RZSTLFree(p); } int _pad_prm[2]; };
 extern const char *DAT_00b0a008_00545690;
 extern float DAT_00b228dc_00545690;
 struct Ped56_00545690;
-struct Q56_00545690 { V4 V4 V1 V1 V1 virtual void GetPos(cS3DVector3 *); V16 virtual void Update(Ped56_00545690 *, int, float); };
+struct Q56_00545690 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void GetPos(cS3DVector3 *);
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void Update(Ped56_00545690 *, int, float); };
 struct Crowd56_00545690 { int f0; int f04; Q56_00545690 *f08; };
 struct Ped56_00545690 {
     V4 V4 V4 V1 V1 virtual void SetDir_00545690(cS3DVector3 *);
@@ -57,4 +64,3 @@ char Ped56_00545690::DoQueueTick(float dt)
     Tick_00545690();
     return 1;
 }
-// submitted: wave11-c; model claude-opus-5-5

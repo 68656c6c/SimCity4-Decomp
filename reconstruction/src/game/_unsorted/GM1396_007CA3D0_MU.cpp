@@ -1,12 +1,11 @@
-//@@block 007CA3D0
-struct G991_Model_007CA3D0 { int m0; short m4; unsigned short flags; char pad_0xad8[0x14]; int bbox; };
+struct G991_Model_007CA3D0 { int m0; short m4; unsigned short flags; char unknown_0x08[0x14]; int bbox; };
 struct G991_Occ_007CA3D0 { virtual void vfn_0x0(); virtual void AddRef(); virtual void Release(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual G991_Model_007CA3D0* GetModel(); virtual void SetX(int); };
 struct G991_Q16_007CA3D0 { int a[4]; };
 struct G991_Item_007CA3D0 { char d[0x30]; G991_Item_007CA3D0(G991_Occ_007CA3D0*, int, int, G991_Q16_007CA3D0*, void*); };
 struct G991_Queue_007CA3D0 { G991_Item_007CA3D0* f; G991_Item_007CA3D0* l; G991_Item_007CA3D0* e; void push_back(const G991_Item_007CA3D0&); int size() const { return l - f; } };
 struct G991_Grid_007CA3D0 { bool RemoveElement(G991_Model_007CA3D0*); };
 struct G991_Render_007CA3D0 {
-    char pad_0xad0[0x120]; G991_Grid_007CA3D0* grid; char pad_0xad124[0xa0]; G991_Queue_007CA3D0 queue;
+    char unknown_0x00[0x120]; G991_Grid_007CA3D0* grid; char unknown_0x124[0xa0]; G991_Queue_007CA3D0 queue;
     void ProcessModelChangeQueue_007CA3D0(); void DoFullViewUpdate_007CA3D0(int);
     bool Remove(G991_Occ_007CA3D0* occ);
 };

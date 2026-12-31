@@ -175,7 +175,7 @@ G232S_00430680 *__cdecl G232Svc_0090DDF1();
 extern G232G_00430680 *DAT_00b43dc8;
 extern G232H_00430680 *DAT_00b43ccc;
 struct G232B_00430680 {
-    char pad_0xad0[4];
+    char unknown_0x00[4];
     char sub4[0x1c-4];
     G232P_00430680 *p;
     char pad_0x20[0x30-0x20];

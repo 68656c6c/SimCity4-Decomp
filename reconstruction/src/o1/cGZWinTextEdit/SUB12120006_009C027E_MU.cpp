@@ -78,4 +78,3 @@ bool cGZWinTextEdit::Redo()
 }
 
 #pragma code_seg()
-// submitted: noratheexplora; model claude

@@ -87,4 +87,3 @@ void cSC4LandfillDeveloper_006B9AC0::DoZoneChange(Rect_006B9AC0* rect, int type)
     FUN_006b8f20_006B9AC0();
 }
 #pragma code_seg()
-// submitted: draft5-a; model claude-opus-5-5

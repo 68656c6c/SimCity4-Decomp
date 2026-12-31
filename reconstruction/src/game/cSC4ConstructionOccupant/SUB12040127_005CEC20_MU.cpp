@@ -1,27 +1,35 @@
-//@@block 005CEC20
 #include <vector>
 #include <algorithm>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct ES_5CE_005CEC20 { V1 V1 V1 virtual void Reset(); V4 V1 virtual void SetPos(const float*); };
+struct ES_5CE_005CEC20 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Reset();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void SetPos(const float*); };
 struct Eff_5CE_005CEC20 {
-    V1 virtual void AddRef(); V1 virtual int GetId(); V1 V1
-    virtual void SetName(const char*); V1 virtual void SetOn(bool);
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual int GetId(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void SetName(const char*); virtual void vfn_0x1c(); virtual void SetOn(bool);
     int pad4[2];
     ES_5CE_005CEC20 sub;
     char rest[0x94 - 0x10];
     static void* operator new(unsigned);
     Eff_5CE_005CEC20();
 };
-struct P_5CE_005CEC20 { V4 V4 virtual void GetPos(float*); };
-struct H_5CE_005CEC20 { V1 V1 V1 virtual P_5CE_005CEC20* GetP(); };
-struct G_5CE_005CEC20 { V16 V4 V4 V1 virtual void Add(int, int); };
+struct P_5CE_005CEC20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(float*); };
+struct H_5CE_005CEC20 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual P_5CE_005CEC20* GetP(); };
+struct G_5CE_005CEC20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60();
+    virtual void Add(int, int); };
 extern G_5CE_005CEC20* DAT_00b43d10_005CEC20;
 struct ConstructionOccupant_005D0890_005CEC20 {
-    char pad_0xad0[0x68];
+    char unknown_0x00[0x68];
     int m68;
     H_5CE_005CEC20* m6c;
     char pad_0x70[0xc0 - 0x70];
@@ -60,6 +68,3 @@ void ConstructionOccupant_005D0890_005CEC20::FUN_005cec20_005D0890()
     }
 }
 #pragma code_seg()
-
-
-// submitted: wave23-b; model claude-opus-5-5

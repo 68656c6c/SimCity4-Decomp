@@ -151,4 +151,3 @@ bool cSC4LotConfigurationManager_0048BCF0::CreateGenericLotConfiguration(cSC4Lot
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

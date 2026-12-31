@@ -23,7 +23,7 @@ public:
 	virtual bool Start(int transition);                   // +0x0c
 	virtual bool Stop(int transition);                    // +0x10
 	virtual void vfn_0x14_00529B80(); virtual void vfn_0x18_00529B80(); virtual void vfn_0x1c_00529B80();
-	V4_00529B80(2)
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void SetFloatParams_00529B80(uint32_t id, const float *values, uint32_t count);   // +0x30
 	// inline member (name inferred): the vtable is loaded before the four integers are converted (0x00529DDD)
 	void SetArea(const SC4Rect_00529B80<int> &area)
@@ -166,4 +166,3 @@ int cSC4CitySituationManager_00529B80::CheckCellCoverageSuccess(uint32_t deltaTi
 	return status;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

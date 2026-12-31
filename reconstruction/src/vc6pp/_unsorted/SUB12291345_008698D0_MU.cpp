@@ -118,4 +118,3 @@ extern "C" int __cdecl SNDDRV_convertsample(void *source, int type, int start, i
     return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

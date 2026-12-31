@@ -1,4 +1,3 @@
-//@@block 00535970
 template <class T> struct W_prmw_00535970 { T v; W_prmw_00535970() {} W_prmw_00535970(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00535970 &operator=(T x) { v = x; return *this; } };
 extern float gDef833d_00535970;   // 0x00B22898
 __forceinline W_prmw_00535970<float> &Wf_00535970(float &f) { return *(W_prmw_00535970<float> *)&f; }
@@ -47,8 +46,8 @@ struct Xf833e_00535970 {
 struct HELI_DATA833d_00535970 {
     int m0[4]; int m10_00535970, m14_00535970, m18_00535970, m1c_00535970;
     Xf833d_00535970 a; Xf833e_00535970 b;
-    char pad_0xad90[0x40]; Vec3_833d_00535970 vd0; char pad_0xaddc[8]; Vec3_833d_00535970 ve4; Vec3_833d_00535970 vf0;
-    char pad_0xadfc[0x5c]; Vec3_833d_00535970 v158; char pad_0xad164[0x1c]; Vec3_833d_00535970 v180, v18c, v198;
+    char unknown_0x90[0x40]; Vec3_833d_00535970 vd0; char unknown_0xdc[8]; Vec3_833d_00535970 ve4; Vec3_833d_00535970 vf0;
+    char unknown_0xfc[0x5c]; Vec3_833d_00535970 v158; char unknown_0x164[0x1c]; Vec3_833d_00535970 v180, v18c, v198;
     HELI_DATA833d_00535970();
 };
 #pragma code_seg(".text$00535970")

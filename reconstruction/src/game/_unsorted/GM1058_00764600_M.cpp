@@ -1,16 +1,22 @@
-//@@block 00764600
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct O4600 { V4 V1 V1 virtual __int64 g6(); V4 V1 V1 V1 virtual __int64 g14(); virtual __int64 g15(); };
-struct G4600 { V16 V4 V1 V1 V1 virtual __int64 g23(); };
+struct O4600 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual __int64 g6();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual __int64 g14(); virtual __int64 g15(); };
+struct G4600 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual __int64 g23(); };
 extern G4600* DAT_00b43d90;
 #pragma pack(push, 4)
 struct C4600 {
-    char pad_0xad[0x18]; O4600* p18; int pad1c; __int64 a20; __int64 a28; int z[12];
+    char unknown_0x00[0x18]; O4600* p18; int pad1c; __int64 a20; __int64 a28; int z[12];
     void Init(int); void Set(int, __int64); void Fin(); void Run();
 };
 #pragma pack(pop)

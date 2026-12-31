@@ -1,4 +1,3 @@
-//@@block 00579B40
 extern int g_B22B4C;
 struct DmA0 { virtual void a0(); int x; };
 struct DmA8 { virtual void a8(); };

@@ -189,4 +189,3 @@ void cGZWinHTML_008FAD0E::SetScrollPosition(int x, int y)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

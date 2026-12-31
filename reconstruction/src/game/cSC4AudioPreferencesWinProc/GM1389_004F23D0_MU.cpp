@@ -1,4 +1,3 @@
-//@@block 004F23D0
 struct Ent412c_004F23D0 { int a, b, c, d; };
 extern Ent412c_004F23D0 *g412c_b0_004F23D0;
 extern Ent412c_004F23D0 *g412c_e0_004F23D0;

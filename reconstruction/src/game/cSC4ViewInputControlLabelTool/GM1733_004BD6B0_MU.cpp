@@ -1,4 +1,3 @@
-//@@block 004BD6B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,7 +8,7 @@ void rzfree_004BD6B0(void*);
 struct Str_004BD6B0 { void* vt; char* b; char* e; char* c; int x; Str_004BD6B0(); unsigned Strlen();
   __forceinline int size() { return e - b; }
   __forceinline ~Str_004BD6B0() { vt = (void*)0xa80810; if (b) rzfree_004BD6B0(b); } };
-struct Label_004BD6B0 { V4 virtual void Set(Str_004BD6B0*); virtual void Get(Str_004BD6B0*); };
+struct Label_004BD6B0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Set(Str_004BD6B0*); virtual void Get(Str_004BD6B0*); };
 struct Edit { V1 V1 virtual void Release(); V16 V4 V4 V4 V1 V1 virtual void f33(int); V4 V4 V1 V1 V1 virtual void GetText(Str_004BD6B0*); V1 V1 virtual void SetText(Str_004BD6B0*, int); V16 V4 V4 V1 V1 virtual void SetSel(int, unsigned); };
 struct Win { V1 V1 virtual void Release(); V1 V1 virtual void Hide(); V16 V4 V4 V4 V1 V1 V1 virtual char GetChild(unsigned, unsigned, Edit**); V64 V4 V4 V4 V1 V1 virtual void SetProc(void*); };
 struct Mgr_004BD6B0 { V1 V1 V1 virtual int Focus(); V16 V16 V1 virtual void SetModal(int); V1 V1 V1 virtual int Run(Win*); };
@@ -17,7 +16,7 @@ struct Key { int a; unsigned b; unsigned c; };
 Win* SC4CreateWindowFromScript_004BD6B0(Key*, int, unsigned);
 Mgr_004BD6B0* GetWinMgr();
 extern int DAT_00b43dc8_004BD6B0;
-struct Tool_004BD6B0 { char pad_0xad[0x28]; char DoEditLabelUI(Label_004BD6B0*); };
+struct Tool_004BD6B0 { char unknown_0x00[0x28]; char DoEditLabelUI(Label_004BD6B0*); };
 #pragma code_seg(".text$004BD6B0")
 char Tool_004BD6B0::DoEditLabelUI(Label_004BD6B0* label)
 {

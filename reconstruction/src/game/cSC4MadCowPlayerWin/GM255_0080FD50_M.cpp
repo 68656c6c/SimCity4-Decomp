@@ -1,6 +1,6 @@
 struct G255Rel_0080FD50 { virtual void v0(); virtual void v1(); virtual void Release(); };
 struct G255Loc_0080FD50 { char pre[4]; G255Rel_0080FD50 *p; ~G255Loc_0080FD50() { if (p) p->Release(); } };
-void __cdecl G255F_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct G255Dq_0080FD50 {
   G255Loc_0080FD50 *cur, *first, *last; G255Loc_0080FD50 **node;
   void PopFront();
@@ -13,7 +13,7 @@ void G255Dq_0080FD50::PopFront()
     ++cur;
   } else {
     { G255Rel_0080FD50 *r = cur->p; if (r) r->Release(); }
-    if (first) G255F_0090CF63(first);
+    if (first) RZSTLFree(first);
     ++node;
     first = *node;
     last = first + 16;

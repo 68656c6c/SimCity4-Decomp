@@ -1,4 +1,3 @@
-//@@block 0044E980
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -13,8 +12,8 @@ struct Str_0044E980 { int* vt; Buf_0044E980 s; int r;
 struct If { V16 V16 V16 V1 V1 V1 virtual void fcc(Str_0044E980*); V1 V1 V1 virtual void fdc(Str_0044E980*); V1 V1 V1 virtual void fec(Str_0044E980*); };
 extern const char* DAT_00b07ed4_0044E980;
 extern int VT_a80810_0044E980;
-char* FUN_0090cf54_0044E980(int);
-void FUN_0090cf63_0044E980(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 bool FUN_00919e96_0044E980(Str_0044E980*);
 void FUN_0091152f_0044E980(Str_0044E980*, Str_0044E980*, int);
 void FUN_0091234f_0044E980(char*, char*, int);
@@ -27,7 +26,7 @@ void SApp_0044E980::Launch()
     s.s.b = 0;
     s.s.e = 0;
     s.s.c = 0;
-    char* m = FUN_0090cf54_0044E980(8);
+    char* m = (char*)RZSTLAlloc(8);
     s.s.b = m;
     s.s.e = m;
     s.s.c = m + 8;
@@ -65,7 +64,7 @@ void SApp_0044E980::Launch()
     s.vt = &VT_a80810_0044E980;
     if (s.s.b)
     {
-        FUN_0090cf63_0044E980(s.s.b);
+        RZSTLFree(s.s.b);
     }
 }
 #pragma code_seg()

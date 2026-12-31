@@ -62,4 +62,3 @@ bool cHitDebugInfo_0093A588::LoadDebugInfo(cIGZString &path, unsigned char *data
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

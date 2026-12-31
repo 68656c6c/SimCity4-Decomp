@@ -1,6 +1,4 @@
-//@@block 0049D990
-typedef unsigned int undefined4;
-void __stdcall GetOccupantManagerCellSizes_0049D990(undefined4 *arg1, undefined4 *arg2);
+void __stdcall GetOccupantManagerCellSizes_0049D990(unsigned int *arg1, unsigned int *arg2);
 
 
 
@@ -42,7 +40,7 @@ void __stdcall GetOccupantManagerCellSizes_0049D990(undefined4 *arg1, undefined4
 
 
 #pragma code_seg(".text$0049D990")
-void __stdcall GetOccupantManagerCellSizes_0049D990(undefined4 *arg1, undefined4 *arg2)
+void __stdcall GetOccupantManagerCellSizes_0049D990(unsigned int *arg1, unsigned int *arg2)
 {
   *arg1 = 0x42800000;
   *arg2 = 0x42800000;

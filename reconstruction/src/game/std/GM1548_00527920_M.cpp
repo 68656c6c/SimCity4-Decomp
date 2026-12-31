@@ -1,5 +1,4 @@
 // @place 00527920 ??$_S_sort@VE527@@V?$allocator@VE527@@@_STL@@P6A_NABV1@0@Z@_STL@@YAXAAV?$list@VE527@@V?$allocator@VE527@@@_STL@@@0@P6A_NABVE527@@1@Z@Z
-//@@block 00527920
 #include <list>
 #include <string>
 struct I527 { virtual void q(); virtual void AddRef(); virtual void Release(); };

@@ -1,4 +1,3 @@
-//@@block 005A6220
 struct Pr_005A6220 { int a, b; };
 struct T {
     int f[9];
@@ -22,4 +21,3 @@ T *T::Copy(const T *o)
     return this;
 }
 #pragma code_seg()
-// submitted: wave6-b; model claude-opus-5-5

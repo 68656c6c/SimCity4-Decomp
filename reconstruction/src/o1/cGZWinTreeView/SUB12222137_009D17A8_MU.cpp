@@ -214,4 +214,3 @@ void cGZWinTreeView_009D17A8::DrawItem(cItemF2 *item, uint32_t *row, uint32_t de
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

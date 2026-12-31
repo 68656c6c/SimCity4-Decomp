@@ -1,4 +1,3 @@
-//@@block 0055FB50
 void* RZSTLAlloc_0055FB50(unsigned);
 inline void* operator new(unsigned, void* p) { return p; }
 struct PairIF_0055FB50 { int key; float val; PairIF_0055FB50(int k, float v) : key(k), val(v) {} };
@@ -57,4 +56,3 @@ cSC4VehicleManager_0055FB50::cSC4VehicleManager_0055FB50()
     m_aa4 = 0.2f;
 }
 #pragma code_seg()
-// submitted: noratheexplora

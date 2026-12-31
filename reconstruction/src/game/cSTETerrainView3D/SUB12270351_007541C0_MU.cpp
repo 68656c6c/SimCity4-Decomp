@@ -80,4 +80,3 @@ void cSTETerrainView3D_007541C0::DrawTerrainMeshSubsetInDrawFrustum(cRZRect cell
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

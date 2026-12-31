@@ -146,4 +146,3 @@ bool cSC4NetworkLayoutCustomView_0060C0A0::InitCustomView()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

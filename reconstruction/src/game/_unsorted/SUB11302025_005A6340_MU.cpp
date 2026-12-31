@@ -14,4 +14,3 @@ struct cSC4BoundsInfo_005A6340 {
 cSC4BoundsInfo_005A6340::cSC4BoundsInfo_005A6340() : a(DAT_00b22d40_005A6340), b(DAT_00b22d40_005A6340), c(DAT_00b22d40_005A6340) {
 }
 #pragma code_seg()
-// submitted: wave4-a; model claude-opus-5-5

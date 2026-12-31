@@ -8,14 +8,14 @@ struct G239V_00447620 {
 	void Ov_00447620(G239E_00447620* pos, const G239E_00447620& x, const G239FT_00447620& ft, unsigned n, bool atEnd);
 };
 G239E_00447620* __cdecl G239U_00447040(G239E_00447620*, G239E_00447620*, G239E_00447620*, const G239FT_00447620*);
-void* __cdecl G239A_0090CF54(unsigned);
-void __cdecl G239F_0090CF63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$00447620")
 void G239V_00447620::Ov_00447620(G239E_00447620* pos, const G239E_00447620& x, const G239FT_00447620& ft, unsigned n, bool atEnd)
 {
 	unsigned old = e - s;
 	unsigned len = old + Mx(old, n);
-	G239E_00447620* ns = len ? (G239E_00447620*)G239A_0090CF54(len * 12) : 0;
+	G239E_00447620* ns = len ? (G239E_00447620*)RZSTLAlloc(len * 12) : 0;
 	G239E_00447620* nf = ns;
 	for (G239E_00447620* p = s; p != pos; ++p, ++nf)
 		if (nf) nf->Cp_00446E40(*p);
@@ -27,7 +27,7 @@ void G239V_00447620::Ov_00447620(G239E_00447620* pos, const G239E_00447620& x, c
 	}
 	if (!atEnd) nf = G239U_00447040(pos, e, nf, (const G239FT_00447620*)&atEnd);
 	D_00447550(s, e, (const G239FT_00447620*)&atEnd);
-	if (s) G239F_0090CF63(s);
+	if (s) RZSTLFree(s);
 	e = nf; s = ns; c = ns + len;
 }
 #pragma code_seg()

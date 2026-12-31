@@ -16,7 +16,3 @@ static cRZString skywritingTextures[6] =
 	"skywritingred"
 };
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5
-// submitted: alfrothull; model claude-opus-5-6
-// merge-into: src/game/_unsorted/SUB12192322_00A7B390_MU.cpp
-// merge-vas: 00A72620

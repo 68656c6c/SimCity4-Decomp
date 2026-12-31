@@ -28,4 +28,3 @@ void __stdcall ResetTransform_00801DC0(cS3DTransform_00801DC0 *transform)
 	transform->SetIdentity();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

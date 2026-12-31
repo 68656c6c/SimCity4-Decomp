@@ -1,10 +1,12 @@
-//@@block 00605D30
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct F8Log { V4 V4 virtual void Report(void*); };
+struct F8Log {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void Report(void*); };
 struct F8Path {
     V1 V1 V1 virtual int Mid(int, int); V4 V1 virtual int Find(int, int, int, void*, int*, int);
     V4 V4 V4 virtual void Point(int, void*); V4 V4 virtual void Mark(int, int, int, int); V4 V1 virtual int Lookup(int, int, int);
@@ -16,11 +18,11 @@ struct F8PieceX : F8Piece, F8Log {};
 struct F8Str { void** vt; char* b; char* e; char* cap; int x; };
 extern void* DAT_00a80810;
 extern char DAT_00b43e88;
-extern "C" char* FUN_0090cf54(unsigned);
-extern "C" void FUN_0090cf63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern "C" void FUN_0090f574(F8Str*, const char*, int);
 struct F8Crew {
-    char pad_0xad0[0x28]; int m_28;
+    char unknown_0x00[0x28]; int m_28;
     int GetEdge(F8PieceX*, void*);
     int SearchForEdge(F8PieceX*, int, int);
     char GetPathMidpoint(F8PieceX* piece, void* p2, void* p3, void* out, int* mid, char flip);
@@ -65,7 +67,7 @@ bad:
         s.b = 0;
         s.e = 0;
         s.cap = 0;
-        char* m = FUN_0090cf54(8);
+        char* m = (char*)RZSTLAlloc(8);
         s.cap = m + 8;
         s.b = m;
         s.e = m;
@@ -78,7 +80,7 @@ bad:
         s.vt = &DAT_00a80810;
         if (s.b)
         {
-            FUN_0090cf63(s.b);
+            RZSTLFree(s.b);
             return 0;
         }
     }

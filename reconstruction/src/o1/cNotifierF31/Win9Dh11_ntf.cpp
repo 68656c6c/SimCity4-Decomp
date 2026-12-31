@@ -102,7 +102,7 @@ protected:
 	void *vptr;
 	int32_t refCount;       // +4
 	bool b08;               // +8
-	char pad_0xad09[0x37];
+	char unknown_0x0d[0x37];
 	uint32_t target;        // +0x40 (layout only)
 };
 

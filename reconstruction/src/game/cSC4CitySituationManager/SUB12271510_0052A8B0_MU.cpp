@@ -121,5 +121,3 @@ bool cSC4CitySituationManager_0052A8B0::InitiateSituationByGuid(uint32_t guid, b
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the recorded draft (dec/sub12041011_0052A8B0_nm.cpp) passes the situation to slot +0x14 of the automaton_0052A8B0; AsOccupant() takes no argument, the situation is the second argument of InitiateSituationForOccupant_0052A8B0 (+0x58)

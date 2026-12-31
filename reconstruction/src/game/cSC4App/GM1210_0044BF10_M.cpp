@@ -1,10 +1,8 @@
-//@@block 0044BF10
 struct S_0044BF10 {
-    void *vt; char *buf; char pad_0xad[0xc];
+    void *vt; char *buf; char unknown_0x08[0xc];
     S_0044BF10 *Del(unsigned char fl);
 };
-void __cdecl Free_0090cf63(void *p);
-void __cdecl Del_005e5620(void *p);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$0044BF10")
 S_0044BF10 *S_0044BF10::Del(unsigned char fl)
 {
@@ -23,14 +21,14 @@ S_0044BF10 *S_0044BF10::Del(unsigned char fl)
                 char *eb = *(char * volatile *)&e->buf;
                 if (eb)
                 {
-                    Free_0090cf63(eb);
+                    RZSTLFree(eb);
                 }
             }
             while (--c);
         }
         if (fl & 1)
         {
-            Del_005e5620(b);
+            operator delete(b);
         }
         return (S_0044BF10 *)b;
     }
@@ -38,11 +36,11 @@ S_0044BF10 *S_0044BF10::Del(unsigned char fl)
     char *tb = *(char * volatile *)&buf;
     if (tb)
     {
-        Free_0090cf63(tb);
+        RZSTLFree(tb);
     }
     if (fl & 1)
     {
-        Del_005e5620(this);
+        operator delete(this);
     }
     return this;
 }

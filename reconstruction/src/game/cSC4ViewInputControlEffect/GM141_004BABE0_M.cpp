@@ -16,7 +16,7 @@ struct G141R_004BABE0 {
     }
 };
 struct G141C_004BABE0 {
-    char pad_0xad0[4];
+    char unknown_0x00[4];
     bool inited;
     char pad_0x5[0x29 - 5];
     char flag29;

@@ -1,17 +1,16 @@
 #include "gzcom.h"
-//@@block 00632EF0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 template <class T> struct W_prmw_00632EF0 { T v; W_prmw_00632EF0() {} W_prmw_00632EF0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00632EF0 &operator=(T x) { v = x; return *this; } };
 struct CI_00632EF0 {
     int x, z; unsigned type; cIGZUnknown *obj; char b10; char pad_0x11[3]; W_prmw_00632EF0<int> m14; char pad_0x18[0x51 - 0x18];
     char b51, b52, b53, b54, b55, b56, b57; float h[4]; float lh[4][2]; char pad_0x88[0x20]; long idx[4]; int last;
     CI_00632EF0(); ~CI_00632EF0() { if (obj) obj->Release(); } CI_00632EF0 &operator=(const CI_00632EF0 &o); };
 struct NWC_00632EF0 { char pad_u1[0x28]; CI_00632EF0 *GetCell(int key); CI_00632EF0 *CreateCell(int key); };
-struct H44_00632EF0 { V4 V4 V4 virtual float Height(int idx); };
-struct NTP_00632EF0 { float f; char pad_0xad[0x110]; };
+struct H44_00632EF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual float Height(int idx); };
+struct NTP_00632EF0 { float f; char unknown_0x04[0x110]; };
 extern NTP_00632EF0 DAT_00b4534c_00632EF0[]; extern unsigned DAT_00aa8980_00632EF0[];
 struct NT_00632EF0 { char pad_u2[0x1c]; NWC_00632EF0 cache; H44_00632EF0 *m44; char pad_0x48[0x248 - 0x48]; int w; CI_00632EF0 *Placeholder(int x, int z, int type); };
 #pragma code_seg(".text$00632EF0")

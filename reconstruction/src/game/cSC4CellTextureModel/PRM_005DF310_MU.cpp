@@ -1,6 +1,6 @@
 struct E111_005DF310_005DF310 { char pad_u1[4]; unsigned char a; unsigned char b; char pad_u2[5]; unsigned char f; char pad_u3[4]; };
 struct C111_005DF310_005DF310 {
-    char pad_0xad[0x54]; E111_005DF310_005DF310 *beg; E111_005DF310_005DF310 *end;
+    char unknown_0x00[0x54]; E111_005DF310_005DF310 *beg; E111_005DF310_005DF310 *end;
     bool Cov(unsigned x, unsigned y, bool *out);
 };
 #pragma code_seg(".text$005DF310")
@@ -11,8 +11,7 @@ bool C111_005DF310_005DF310::Cov(unsigned x, unsigned y, bool *out)
     {
         *out = r;
     }
-    E111_005DF310_005DF310 * c_137 = *(E111_005DF310_005DF310 * *)&end;
-    int n = c_137 - beg;
+    int n = (*(E111_005DF310_005DF310 * *)&end) - beg;
     for (int i = 0; i < n; i++)
     {
         E111_005DF310_005DF310 * c_15 = beg;
@@ -30,5 +29,3 @@ bool C111_005DF310_005DF310::Cov(unsigned x, unsigned y, bool *out)
     return r;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4CellTextureModel/PRM_005DF310_MU.cpp

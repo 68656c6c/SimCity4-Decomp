@@ -69,4 +69,3 @@ bool Obj120_007FD120::Load(Src120_007FD120* src)
     return false;
 }
 #pragma code_seg()
-// submitted: m3-a; model claude-opus-5-5

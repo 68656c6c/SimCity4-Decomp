@@ -1,4 +1,3 @@
-//@@block 00614830
 extern char PTR_00aa7cbc[];
 extern char PTR_00aa7c70[];
 void __cdecl FUN_00801ed0(void *, unsigned);
@@ -6,7 +5,7 @@ struct Proc1174 { void Dtor(); };
 struct Inst1174 { void Dtor(); };
 struct Mdl1174 {
     void *vt;
-    char pad_0xad04[0x1c];
+    char unknown_0x04[0x1c];
     int *vbptr;
     char pad_0x24[0x9c - 0x24];
     Proc1174 proc;

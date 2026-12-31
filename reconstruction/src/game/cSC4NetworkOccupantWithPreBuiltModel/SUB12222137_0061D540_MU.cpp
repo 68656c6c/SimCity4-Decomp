@@ -92,4 +92,3 @@ void cSC4NetworkOccupantWithPreBuiltModel_0061D540::SetTranslucency(bool translu
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

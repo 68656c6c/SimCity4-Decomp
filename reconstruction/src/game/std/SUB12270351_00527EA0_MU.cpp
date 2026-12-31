@@ -69,5 +69,3 @@ void cSC4CitySituationManager_00527EA0::Flood(int x, int z, int level, tCellSet_
 	}
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

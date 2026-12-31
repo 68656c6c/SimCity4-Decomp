@@ -1,7 +1,6 @@
-//@@block 00459050
-extern void *__cdecl FUN_0090cf54_00459050(unsigned n);
+void *RZSTLAlloc(unsigned size);
 template <class T> struct AP_00459050 { T *c; AP_00459050(T *x) : c(x) {} };
-struct SB_00459050 { char *b, *e; AP_00459050<char> c; SB_00459050() : b(0), e(0), c(0) { b = (char *)FUN_0090cf54_00459050(8); e = b; c.c = b + 8; } };
+struct SB_00459050 { char *b, *e; AP_00459050<char> c; SB_00459050() : b(0), e(0), c(0) { b = (char *)RZSTLAlloc(8); e = b; c.c = b + 8; } };
 struct SS_00459050 : SB_00459050 { SS_00459050() { *e = 0; } };
 struct __declspec(novtable) G1519B_00459050_00459050 { virtual void q0_00459050(); virtual void q1_00459050(); virtual void q2_00459050(); };
 struct SHold_00459050 { SS_00459050 s; };
@@ -39,7 +38,3 @@ cRZString *G1519O_00459050_00459050::F()
     return &DAT_00b2147c_00459050_00459050;
 }
 #pragma code_seg()
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

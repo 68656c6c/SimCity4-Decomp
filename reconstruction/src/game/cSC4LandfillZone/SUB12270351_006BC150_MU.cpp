@@ -1,4 +1,3 @@
-//@@block 006BC150
 // Enlarges the landfill zone by a region: a new region covers both, the garbage heaps are created again for the new size
 // and the old ones are copied back.
 #include <vector>
@@ -178,4 +177,3 @@ void cSC4LandfillZone_006BC150::AddRegionToZone(cSC4CellRegion_006BC150 *region)
 	mChanged = true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

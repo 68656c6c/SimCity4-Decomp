@@ -75,4 +75,3 @@ void cSC4AudioAmbienceManager_004E9DA0::UpdateLotOccupantsForConditionChange(cIS
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

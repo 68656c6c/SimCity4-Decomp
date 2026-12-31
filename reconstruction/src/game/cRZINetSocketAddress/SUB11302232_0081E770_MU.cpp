@@ -10,4 +10,3 @@ unsigned char cGZKeyPart_0081E770::GetByte(int i)
     return ((unsigned char *)&v)[i];
 }
 #pragma code_seg()
-// submitted: wave6-d; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 00707E60
 void __cdecl Free11(void* p);
 struct TN11 { int col; TN11* parent; TN11* left; TN11* right; };
 struct Tr11 { TN11* hdr; unsigned cnt; unsigned erase(TN11* x); };
@@ -16,10 +15,9 @@ It11 L11::erase(It11 first, It11 last)
         LN11* pv = n->prev;
         pv->next = c_139;
         c_139->prev = pv;
-        void* c_11 = n->vb;
-        if (c_11)
+        if (n->vb)
         {
-            Free11(c_11);
+            Free11(n->vb);
         }
         Tr11* t = &n->tr;
         if (t->cnt)

@@ -1,10 +1,9 @@
-//@@block 0051A6F0
 #include <hash_map>
 #include <list>
 struct Objq5_0051A6F0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct Vq_0051A6F0 { std::list<Objq5_0051A6F0*> l; int sz; };
 typedef std::hash_map<unsigned long, Vq_0051A6F0> Mq_0051A6F0;
-struct C51Aq_0051A6F0 { char pad_0xad[0x6c]; Mq_0051A6F0 m; void Run(); };
+struct C51Aq_0051A6F0 { char unknown_0x00[0x6c]; Mq_0051A6F0 m; void Run(); };
 #pragma code_seg(".text$0051A6F0")
 void C51Aq_0051A6F0::Run()
 {

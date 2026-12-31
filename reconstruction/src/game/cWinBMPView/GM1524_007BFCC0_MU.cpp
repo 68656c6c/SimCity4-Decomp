@@ -1,4 +1,3 @@
-//@@block 007BFCC0
 class C7BF_007BFCC0 {
 public:
     virtual void v0_007BFCC0(); virtual void v1_007BFCC0(); virtual void v2_007BFCC0(); virtual void v3(); virtual void v4();

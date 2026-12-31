@@ -12,7 +12,7 @@ inline void Normalize(cS3DVector3 &v) { float inv = DAT_00b0a00c_00546150 / v.Le
 extern const float DAT_00b228dc_00546150;
 struct Ped54_00546150 {
     V64 V16 V16 V4 V4 V1 virtual void Slot105_00546150();
-    char pad_0xad[0xa0];
+    char unknown_0x04[0xa0];
     cS3DVector3 vel;
     bool FUN_00545d60_00546150(cS3DVector3* d, char a);
     bool FUN_00546150(int a);

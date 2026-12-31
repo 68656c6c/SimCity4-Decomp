@@ -51,4 +51,3 @@ bool cSC4GameDataRegistry_004750F0::VisitBreadthFirst(cEntry_004750F0 *root, Ent
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

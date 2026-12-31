@@ -1,18 +1,34 @@
-//@@block 0043E8B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct IUnk { virtual char QI(unsigned, void*); virtual void AddRef(); virtual void Release(); };
-struct IMy : IUnk { V16 V4 V4 V1 V1 V1 V1 virtual char IsX(int); };
-struct IOcc : IUnk { V16 V1 V1 V1 virtual char Has(int); };
+struct IMy : IUnk {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual char IsX(int); };
+struct IOcc : IUnk {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual char Has(int); };
 struct Ref { IMy* p; void Set(IMy*); };
 struct Node { Node* next; Node* prev; IOcc* v; };
 struct List { Node* head; void Dtor(); };
-struct Svc { V1 V1 V1 virtual void* Alloc(unsigned); };
+struct Svc { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void* Alloc(unsigned); };
 struct SvcRef { Svc* p; void Done(); };
-struct Sys { V4 V1 virtual void Get(unsigned, unsigned, Svc**); };
+struct Sys {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(unsigned, unsigned, Svc**); };
 extern Sys* FUN_008793ec();
 extern Svc* DAT_00b207e4;
 extern float DAT_00b20e84;
@@ -32,10 +48,12 @@ struct OccMgr { V16 V16 V4 V1 virtual void Query(List*, float*, float*, int, int
     V4 V4 V1 V1 virtual void ReleaseList(List*); };
 extern OccMgr* DAT_00b43d0c;
 struct Ctrl {
-    V4 V4 virtual void Notify(unsigned);
-    char pad_0xad[0x18];
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void Notify(unsigned);
+    char unknown_0x04[0x18];
     View* view;
-    char pad_0xad20[0xc];
+    char unknown_0x20[0xc];
     Ref hit;
     char OnMouseMove(int, int, int);
 };

@@ -55,4 +55,3 @@ bool cGZWinHTML_008FB771::DoLinkJump(const cIGZString &url)
 	return handled;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

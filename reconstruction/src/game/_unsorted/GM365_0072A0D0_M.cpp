@@ -4,7 +4,7 @@ struct O365f_0072A0D0 {
     virtual void V7(int a, int b, int c, int d, int e, O365f_0072A0D0 *o, int g, int h);
 };
 struct T365f_0072A0D0 {
-    char pad_0xad[0x48];
+    char unknown_0x00[0x48];
     O365f_0072A0D0 *o;
     char pad_0x4c[0x99 - 0x4c];
     unsigned char b;

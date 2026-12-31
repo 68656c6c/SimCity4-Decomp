@@ -1,5 +1,4 @@
-//@@block 004F0A30
-void FUN_0090cf63_004F0A30(void *);
+void RZSTLFree(void *block);
 struct IN4F_004F0A30 { IN4F_004F0A30 *next; IN4F_004F0A30 *prev; };
 struct Inner4F_004F0A30 {
     IN4F_004F0A30 *node;
@@ -11,17 +10,17 @@ struct Inner4F_004F0A30 {
         {
             IN4F_004F0A30 *tmp = cur;
             cur = cur->next;
-            FUN_0090cf63_004F0A30(tmp);
+            RZSTLFree(tmp);
         }
         node->next = node;
         node->prev = node;
         if (node)
-            FUN_0090cf63_004F0A30(node);
+            RZSTLFree(node);
     }
 };
 struct ON4F_004F0A30 { ON4F_004F0A30 *next; ON4F_004F0A30 *prev; Inner4F_004F0A30 *val; };
 struct G24L_004F0A30 {
-    char pad_0xad[0x1c];
+    char unknown_0x00[0x1c];
     ON4F_004F0A30 *head;
     int count;
     void Fn();
@@ -40,7 +39,7 @@ void G24L_004F0A30::Fn()
             ON4F_004F0A30 *pv = n->prev;
             pv->next = nx;
             nx->prev = pv;
-            FUN_0090cf63_004F0A30(n);
+            RZSTLFree(n);
             n = nx;
             delete in;
             --count;

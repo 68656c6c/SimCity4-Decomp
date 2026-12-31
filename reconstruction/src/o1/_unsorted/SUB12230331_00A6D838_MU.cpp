@@ -12,4 +12,3 @@ RecordStorage_00A6D838::~RecordStorage_00A6D838()
     if (first)
         DeallocateRecords_00A6D838(first, limit - first);
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

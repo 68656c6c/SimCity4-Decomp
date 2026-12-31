@@ -57,4 +57,3 @@ bool cGZWinListBox::Slot04(int32_t a)
 
 
 #pragma code_seg()
-// submitted: e3-b; model claude-fable-5-2

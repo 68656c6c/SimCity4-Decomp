@@ -37,4 +37,3 @@ void __cdecl BlitKey565_00843A00_00843A00(unsigned* spans, int n, cGZBufferSurfa
     } while (--n);
 }
 #pragma code_seg()
-// submitted: g1-b; model opus

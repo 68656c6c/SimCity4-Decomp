@@ -1,8 +1,7 @@
-//@@block 006FE720
 struct G1258_N { G1258_N *a, *b; };
 typedef G1258_N *G1258_E;
-void *__cdecl G1258_Alloc_0090CF54(unsigned n);
-void __cdecl G1258_Free_0090CF63(void *p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 G1258_E *__cdecl G1258_Copy_6fce10(G1258_E *f, G1258_E *l, G1258_E *d, const bool *tag);
 G1258_E *__cdecl G1258_Fill_6fccc0(G1258_E *d, unsigned n, const G1258_E *x, const bool *tag);
 void __cdecl G1258_Dtor_6fcec0(G1258_E *f, G1258_E *l, const bool *tag);
@@ -23,7 +22,7 @@ void G1258_V::Ovf(G1258_E *pos, const G1258_E &x, int tag, unsigned fill, bool a
 {
     unsigned sz = finish - start;
     unsigned len = sz + Max(sz, fill);
-    G1258_E *ns = len ? (G1258_E *)G1258_Alloc_0090CF54(len * 4) : 0;
+    G1258_E *ns = len ? (G1258_E *)RZSTLAlloc(len * 4) : 0;
     G1258_E *nf = G1258_Copy_6fce10(start, pos, ns, &atend);
     if (fill == 1) {
         if (nf) {
@@ -43,7 +42,7 @@ void G1258_V::Ovf(G1258_E *pos, const G1258_E &x, int tag, unsigned fill, bool a
     if (!atend)
         nf = G1258_Copy_6fce10(pos, finish, nf, &atend);
     G1258_Dtor_6fcec0(start, finish, &atend);
-    if (start) G1258_Free_0090CF63(start);
+    if (start) RZSTLFree(start);
     start = ns;
     finish = nf;
     eos = ns + len;

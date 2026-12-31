@@ -6,7 +6,7 @@ struct G1735Tt_5A40_00605A40 {
     int f60, f64; char pad_0x68[0xc]; char f74; char pad_0x75[3]; int f78;
 };
 struct G1735_5A40_00605A40 {
-    int p0, p4; char pad_0xad[0x18]; int f20, f24;
+    int p0, p4; char unknown_0x08[0x18]; int f20, f24;
     void Init(G1735Tt_5A40_00605A40 *t);
 };
 #pragma code_seg(".text$00605A40")

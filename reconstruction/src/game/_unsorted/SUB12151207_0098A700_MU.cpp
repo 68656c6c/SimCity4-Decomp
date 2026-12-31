@@ -30,4 +30,3 @@ void __cdecl RgbToHlsF98A700_0098A700(u8_0098A700 r, u8_0098A700 g, u8_0098A700 
 		*h = *h + 360;
 }
 #pragma code_seg()
-// submitted: noratheexplora

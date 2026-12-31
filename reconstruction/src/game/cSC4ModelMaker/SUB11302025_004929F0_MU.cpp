@@ -89,4 +89,3 @@ bool C004929F0_004929F0::Shutdown()
     return true;
 }
 #pragma code_seg()
-// submitted: wave4-c; model claude-opus-5-5

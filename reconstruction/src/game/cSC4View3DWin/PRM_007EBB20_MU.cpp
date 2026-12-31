@@ -1,4 +1,3 @@
-//@@block 007EBB20
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -18,10 +17,29 @@ struct Str2_007EBB20 {
     void Ctor();
     void* CtorSL(int, int, int);
 };
-struct Mission_007EBB20 { V4 V1 virtual char f5(Str2_007EBB20*); V16 V1 V1 virtual int f24(int); };
-struct City_007EBB20 { V4 V1 V1 virtual Mission_007EBB20* f6(); V1 V1 V1 virtual int f10(); };
+struct Mission_007EBB20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char f5(Str2_007EBB20*);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual int f24(int); };
+struct City_007EBB20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual Mission_007EBB20* f6();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual int f10(); };
 struct CMgr_007EBB20 { V16 V16 V16 V1 virtual City_007EBB20* f49(); };
-struct IStr_007EBB20 { V4 V4 V4 V1 virtual void f13(int); };
+struct IStr_007EBB20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void f13(int); };
 struct RStr_007EBB20 { void* vt; char* b; char* e; char* cap; int x; };
 extern CMgr_007EBB20* DAT_00b43cec_007EBB20;
 extern int PTR_a80810_007EBB20;

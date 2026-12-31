@@ -1,4 +1,3 @@
-//@@block 0058D0E0
 typedef unsigned int u32;
 #define P(p,o) (*(u32*)((char*)(p)+(o)))
 template<class T> __forceinline void sw58(T &x, T &y) { T t = x; x = y; y = t; }

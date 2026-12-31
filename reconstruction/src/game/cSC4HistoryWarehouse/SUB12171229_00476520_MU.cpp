@@ -39,5 +39,3 @@ bool Hist_00476520::Coalesce(unsigned long key, const cIGZDate_00476520 &from, c
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// fixes-bug: recorded draft called Do on an empty object; the call is DateRange::Coalesce on the range r (ecx=&r) with two cRZDate copies of the date args

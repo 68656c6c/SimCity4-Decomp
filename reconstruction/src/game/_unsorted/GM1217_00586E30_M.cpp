@@ -1,4 +1,3 @@
-//@@block 00586E30
 int *  FUN_00586e30(int arg1, int *arg2, int *arg3);
 
 struct RC586 { void AddRef(); void Release(); };

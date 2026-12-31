@@ -10,7 +10,16 @@ template <> struct Fill<0> {};
 
 cIGZCOM *GZCOM();   // 0x0090DDF1
 
-class cISvcB_009999BA : public Fill<0x80 / 4> { public: virtual unsigned m80(unsigned id) = 0; };
+class cISvcB_009999BA { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0;
+    virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0; virtual void vfn_0x6c() = 0;
+    virtual void vfn_0x70() = 0; virtual void vfn_0x74() = 0; virtual void vfn_0x78() = 0; virtual void vfn_0x7c() = 0;
+    virtual unsigned m80(unsigned id) = 0; };
 
 struct RectP_009999BA { unsigned a, b, c, d; };
 
@@ -44,10 +53,17 @@ public:
 	virtual void s13_009999BA(); virtual void s14_009999BA(); virtual void s15_009999BA(); virtual void s16_009999BA(); virtual void s17_009999BA();
 	virtual void m48(unsigned v);
 };
-class cITop_009999BA : public Fill<0x5c / 4> { public: virtual void m5c(cIWinZ_009999BA *w); };
-class cIParent_009999BA : public Fill<0x18 / 4>
-{
-public:
+class cITop_009999BA { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0;
+    virtual void m5c(cIWinZ_009999BA *w); };
+class cIParent_009999BA { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0;
 	virtual cITop_009999BA *m18();
 	virtual void s6_009999BA(); virtual void s7_009999BA(); virtual void s8_009999BA(); virtual void s9_009999BA(); virtual void s10_009999BA(); virtual void s11_009999BA();
 	virtual void s12_009999BA();
@@ -105,4 +121,3 @@ bool SubZ_009999BA::f9999BA(unsigned a, bool b, bool c, RectP_009999BA *r)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

@@ -1,5 +1,4 @@
 #include "cRZTimer.h"
-//@@block 0042CCF0
 struct IUnk_0042CCF0 { virtual bool QueryInterface(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release(); };
 template <class T> struct Ref_0042CCF0 {
     T* p;
@@ -55,7 +54,7 @@ struct IFac_0042CCF0 {
 extern IFac_0042CCF0* g_Fac_b43c94_0042CCF0;
 struct Desc431_0042CCF0 { IUnk_0042CCF0* p; int rest[9]; Desc431_0042CCF0(); void Set(int id); };
 struct Full42CC_0042CCF0;
-struct Obj433_0042CCF0 { Obj433_0042CCF0(Full42CC_0042CCF0* owner); void Init(); void Apply(Desc431_0042CCF0* d); char pad_0xad[0x18c]; };
+struct Obj433_0042CCF0 { Obj433_0042CCF0(Full42CC_0042CCF0* owner); void Init(); void Apply(Desc431_0042CCF0* d); char unknown_0x00[0x18c]; };
 struct PtrHold_0042CCF0 { void* p; void Assign(void* n); };
 struct RefHold_0042CCF0 { IUnk_0042CCF0* p; void Assign(void* n); };
 struct Inner_0042CCF0 { virtual void v00_0042CCF0(); virtual void v01_0042CCF0(); virtual void v02_0042CCF0(); virtual void v03_0042CCF0(); virtual void v04_0042CCF0(); virtual void v05_0042CCF0(); virtual void v06_0042CCF0(); virtual void v07_0042CCF0();
@@ -154,4 +153,3 @@ bool Sub42CC_0042CCF0::Init(int arg)
     Owner_0042CCF0()->F8970();
     return true;
 }
-// submitted: wave18-a; model claude-opus-5-5

@@ -8,7 +8,6 @@ void __cdecl Fn8DD310(int a, int b, int c, int d);        // 0x008DD310
 void __cdecl Fn8DD350(int a, int b, int c, int d);        // 0x008DD350
 void __cdecl Fn8DDFD0(void *p, int v, int n);             // 0x008DDFD0 (thunk of 0x8DE390)
 void __cdecl Fn8DDFE0();                                  // 0x008DDFE0
-void __cdecl Fn90FFC8(void *dst, int value, int n);       // 0x0090FFC8
 extern int g_B16080;   // 0x00B16080
 extern int g_B5C490;   // 0x00B5C490
 

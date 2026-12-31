@@ -267,4 +267,3 @@ void cSetCommand::Parse(const tArgumentList *arguments, cCommandParser *parser)
 	parser->SetVariable((*arguments)[1].c_str(), value.c_str());
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -127,4 +127,3 @@ void cSC4AdvisorUIImageWinProc_004205D0::LoadModels(bool load)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

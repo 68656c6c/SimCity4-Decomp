@@ -85,7 +85,8 @@ extern cISC4LotManager *DAT_00b43d08;
 class cAutomataSoundManager
 {
 public:
-	V4 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual void StartSound(int sound);                         // +0x14
 	virtual void StopSound(int sound);                          // +0x18
 };
@@ -283,6 +284,3 @@ void cSC4Airplane::UpdatePhysics(float dt)
 	SetTransform(transform);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4Airplane/GM945_004FCEF0_M.cpp
-// merge-vas: 00503CB0

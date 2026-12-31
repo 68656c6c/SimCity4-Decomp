@@ -1,4 +1,4 @@
-void __cdecl Free_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct B4_005A4E20 { int vp; void D_0058C6E0(); };
 struct H_005A4E20 { int vp; void D_0097538E(); };
 struct S140_005A4E20 { char b[4]; void D_004638B0(); };
@@ -21,7 +21,7 @@ void S_005A4E20::Dtor()
     b4.vp = (int)&VT_00aa0a60;
     h.vp = (int)&VT_00aa0ae4;
     s140.D_004638B0();
-    if (f134) Free_0090CF63(f134);
+    if (f134) RZSTLFree(f134);
     h.D_0097538E();
     b4.D_0058C6E0();
 }

@@ -10,6 +10,7 @@
 #include "cRZRandom.h"
 #include "cIGZFramework.h"
 #include "cRZCOMDllDirector.h"
+#include "cIGZCOM.h"
 
 class cIGZCOM;
 cIGZFramework *RZGetFramework();          // 0x008793EC
@@ -45,24 +46,6 @@ public:
 	void SetServiceRunning(bool running);  // 0x0091DD91
 private:
 	uint8_t data[0x20 - 4];
-};
-
-class cIGZCOM : public cIGZUnknown
-{
-public:
-	typedef bool (*GZCOMLibraryIterationFunction)(cGZCOMLibrary *, void *);
-
-	virtual bool GetClassObject(uint32_t clsid, uint32_t iid, void **outPtr) = 0;
-	virtual cIGZFramework *FrameWork() = 0;
-	virtual bool AddLibrary(const cIGZString &path) = 0;
-	virtual void FreeUnusedLibraries() = 0;
-	virtual bool CreateGuid(uint32_t *outGuid) = 0;
-	virtual bool CreateGuids(uint32_t guids[], uint32_t count) = 0;
-	virtual bool RealInit() = 0;
-	virtual void RealShutdown() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual uint32_t EnumerateLibraries(cIGZCOMLibrary *libraries[], uint32_t &count) = 0;
-	virtual void EnumerateLibraries(GZCOMLibraryIterationFunction iterator, void *context) = 0;
 };
 
 class cGZCOM : public cIGZCOM, public cRZSystemService

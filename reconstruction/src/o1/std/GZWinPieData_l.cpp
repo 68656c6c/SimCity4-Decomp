@@ -7,6 +7,7 @@
 #include <new>
 #include "cRZString.h"
 #include "cElemB.h"
+#include "cElemA.h"
 
 // (cRZString's copy constructor, called on the member in place)
 struct cStrCopy
@@ -14,18 +15,6 @@ struct cStrCopy
 	void CopyFrom(const cStrCopy &o, uint32_t pos, uint32_t cnt);   // 0x00408BE0
 };
 #define COPY_STRING(dst, src) ((cStrCopy *)&(dst))->CopyFrom(*(const cStrCopy *)&(src), 0, (uint32_t)-1)
-
-struct cElemA
-{
-	uint8_t b0, b1;
-	int32_t i4;
-	uint8_t b8;
-	int32_t iC;
-	int32_t i10;
-	cRZString s;   // +0x14
-	cElemA();   // 0x0076BD20
-	cElemA &operator=(const cElemA &o);   // 0x009B974E
-};
 
 struct cElemC
 {

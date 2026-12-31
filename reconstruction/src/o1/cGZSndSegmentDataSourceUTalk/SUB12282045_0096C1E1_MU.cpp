@@ -155,4 +155,3 @@ bool cStmUTM_0096C1E1::Parse()
     return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

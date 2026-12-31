@@ -117,6 +117,3 @@ void cSC4NetworkConstructionCrew::AddNetworkSegment(tOccupantList *occupants, st
 	MarkOccupants(occupants, false);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4NetworkConstructionCrew/GM133_00605C60_M.cpp
-// merge-vas: 00606B50

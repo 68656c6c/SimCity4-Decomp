@@ -313,4 +313,3 @@ void SC4ViewUtilities::UpdateCameraPosition(cSC4CameraControl_007F83F0 *control)
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

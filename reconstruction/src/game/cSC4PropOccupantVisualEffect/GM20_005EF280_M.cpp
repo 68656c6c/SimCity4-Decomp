@@ -1,5 +1,5 @@
 struct G20OriB { void F005ee800(); };
-struct G20Ori { char pad_0xad[0x61]; unsigned char f61; bool SetOrientation(int o); };
+struct G20Ori { char unknown_0x00[0x61]; unsigned char f61; bool SetOrientation(int o); };
 #pragma code_seg(".text$005EF280")
 bool G20Ori::SetOrientation(int o)
 {

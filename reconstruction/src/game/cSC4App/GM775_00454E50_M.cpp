@@ -1,9 +1,3 @@
-//@@block 00454E50
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 void *rz_alloc(int);
 void rz_free(void*);
 extern char g_a80810[];
@@ -25,23 +19,46 @@ char MakeTempPathName(Str*, int);
 char RemoveFile(Str*);
 struct View { void GetZoomAndRotation(int*, int*); };
 extern View *g_b43dd8;
-struct City5c { V4 V4 V1 V1 virtual void Save(Str*); virtual void Load(Str*); V4 V4 V1 V1 V1 virtual void Enable(int); };
+struct City5c {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void Save(Str*); virtual void Load(Str*);
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void Enable(int); };
 struct Seg {
     virtual void s0(); virtual void AddRef(); virtual void Release(); virtual Seg *Init();
-    virtual void Open0(); virtual void Close0(); virtual char Open(int,int); V1 virtual void Finish();
-    V1 V1 virtual void SetPath(Str*);
+    virtual void Open0(); virtual void Close0(); virtual char Open(int,int); virtual void vfn_0x1c(); virtual void Finish();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void SetPath(Str*);
     Seg *ctor();
 };
-struct IC { V4 V4 V4 V1 V1 V1 virtual void f(Str*,int); };
-struct Cfg { V4 V4 virtual void SetZoom(int); V4 V1 virtual void SetRot(int); };
+struct IC {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void f(Str*,int); };
+struct Cfg {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void SetZoom(int);
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34();
+    virtual void SetRot(int); };
 extern Cfg *g_b43dc4;
 void *op_new(int);
-#define M(T,o) (*(T*)((char*)this+(o)))
 struct App {
-    virtual void a0(); V4 V4 V4 virtual void Run();
+    virtual void a0();
+        virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+        virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+        virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+        virtual void Run();
     char SaveCityForObliteration(Str*);
     char PartialCloseCity();
     char DoCityObliteration();
+    char unknown_0x04[0x58]; City5c *field_0x5c; char unknown_0x60[0x558]; Seg *field_0x5b8;
 };
 #pragma code_seg(".text$00454E50")
 char App::DoCityObliteration() {
@@ -54,9 +71,9 @@ char App::DoCityObliteration() {
         ok = SaveCityForObliteration(&a);
     if (g_b43dd8)
         g_b43dd8->GetZoomAndRotation(&zoom, &rot);
-    if (M(City5c*,0x5c)) {
-        M(City5c*,0x5c)->Save(&b);
-        M(City5c*,0x5c)->Enable(0);
+    if (field_0x5c) {
+        field_0x5c->Save(&b);
+        field_0x5c->Enable(0);
     }
     PartialCloseCity();
     if (b.b != b.e)
@@ -68,15 +85,15 @@ char App::DoCityObliteration() {
     seg->Open0();
     seg->SetPath(&a);
     if (seg->Open(1, 0)) {
-        M(Seg*,0x5b8) = seg;
+        field_0x5b8 = seg;
         Run();
-        if (M(City5c*,0x5c)) {
-            M(City5c*,0x5c)->Enable(0);
-            M(City5c*,0x5c)->Load(&b);
+        if (field_0x5c) {
+            field_0x5c->Enable(0);
+            field_0x5c->Load(&b);
         }
-        M(Seg*,0x5b8) = 0;
+        field_0x5b8 = 0;
         seg->Finish();
-        if (M(City5c*,0x5c))
+        if (field_0x5c)
             ((IC*)((char*)this + 0xc))->f(&b, 0);
     }
     Cfg *cfg = g_b43dc4;

@@ -101,4 +101,3 @@ bool RZFtoaEnglishA(double value, char *buffer, int size, int precision)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

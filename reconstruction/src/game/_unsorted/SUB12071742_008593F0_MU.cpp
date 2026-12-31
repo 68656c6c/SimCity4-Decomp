@@ -38,4 +38,3 @@ void FUN_008593f0_008593F0(uint* sp, int n, SF_008593F0_008593F0 sf,
     while (--n);
 }
 #pragma code_seg()
-// submitted: f2-a; model claude-fable-5-2

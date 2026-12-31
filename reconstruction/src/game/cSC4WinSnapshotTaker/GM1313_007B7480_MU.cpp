@@ -1,4 +1,3 @@
-//@@block 007B7480
 #include <string>
 extern char PTR_FUN_00a80810_007B7480[];
 struct G1313W_7B7_007B7480 { virtual void w0_007B7480(); char d[0xd4]; G1313W_7B7_007B7480(); void SetFillColor(int r, int g, int b); };

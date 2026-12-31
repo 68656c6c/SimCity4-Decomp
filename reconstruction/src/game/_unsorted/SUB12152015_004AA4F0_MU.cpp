@@ -3,7 +3,7 @@
 #include "cRZString.h"
 #include "cRZPathParts.h"
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
-//@@block 004DF0A0
+// 004DF0A0
 extern const char* DAT_00b09574_004AA4F0;
 struct SC4NewCityPreferences_004AA4F0 {
     char name[0x200];
@@ -31,4 +31,3 @@ void cSC4RegionalCity_004AA4F0::UpdateCityCache(SC4NewCityPreferences_004AA4F0* 
     path = parts.GetDriveAndDirectory() + cityName + DAT_00b09574_004AA4F0;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -1,15 +1,11 @@
-//@@block 00523B10
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
 #define M(T,o) (*(T*)((char*)this+(o)))
 struct Tm { int d[6]; Tm(int); void SetUnits(int); void Start(); void Stop(); void Elapsed(float*); void Dtor(); };
-struct Lua { V1 V1 virtual void Release(); V1 virtual void f10(); };
+struct Lua { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void f10(); };
 struct Str { int* vt; char* b; char* e; char* c; int r; };
 extern int VT_a80810;
 int FUN_005fba20(Lua*, unsigned, int);
-char* FUN_0090cf54(int);
-void FUN_0090cf63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 void FUN_0090f574(Str*, const char*, ...);
 struct Sys {
   char pad_u1[0x18]; Lua* lua; char q[0x48 - 0x1c]; char busy;
@@ -35,7 +31,7 @@ bool Sys::Exec()
       s.b = 0;
       s.e = 0;
       s.c = 0;
-      char* m = FUN_0090cf54(8);
+      char* m = (char*)RZSTLAlloc(8);
       s.b = m;
       s.e = m;
       s.c = m + 8;
@@ -44,7 +40,7 @@ bool Sys::Exec()
       s.r = 0;
       FUN_0090f574(&s, "Error code %d executing automata _config.lua script!", rc);
       s.vt = &VT_a80810;
-      if (s.b) FUN_0090cf63(s.b);
+      if (s.b) RZSTLFree(s.b);
     }
     busy = 0;
     if (lua) {

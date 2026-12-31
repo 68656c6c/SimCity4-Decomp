@@ -16,4 +16,3 @@ int MpegDecoder::Close()
     }
     return 0;
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

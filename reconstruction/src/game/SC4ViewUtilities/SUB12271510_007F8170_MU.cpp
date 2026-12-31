@@ -52,4 +52,3 @@ void TransformBoundingBox_007F8170(const cTransform_007F8170 &transform, cBoundi
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

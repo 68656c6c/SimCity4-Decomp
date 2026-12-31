@@ -1,4 +1,3 @@
-//@@block 004BDCE0
 struct G146A_004BDCE0 {
     virtual void a0();
     virtual void a1();
@@ -56,12 +55,12 @@ struct G146P_004BDCE0 { int x, y; };
 struct G146V_004BDCE0 {
     char pad_0x0[0x1c - 0];
     G146A_004BDCE0 *a;
-    char pad_0xad1[4];
+    char unknown_0x20[4];
     unsigned char f24;
     char pad_0x25[0x2c - 0x25];
     G146B_004BDCE0 *b;
     unsigned char f30;
-    char pad_0xad3[3];
+    char unknown_0x31[3];
     G146P_004BDCE0 cur, start;
     char pad_0x44[0x54 - 0x44];
     float scale;

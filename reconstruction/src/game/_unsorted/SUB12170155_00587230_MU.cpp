@@ -74,4 +74,3 @@ void cPropertyStore_00587230::Visit(cIPropertyVisitor_00587230 *visitor)
         visitor->Visit38((*it).first.c_str(), &table38.values[(*it).second]);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -118,6 +118,3 @@ void cSC4PortDeveloper::doMonthlySimulation()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cPortLot/GM143_006E91C0_M.cpp
-// merge-vas: 006E9980

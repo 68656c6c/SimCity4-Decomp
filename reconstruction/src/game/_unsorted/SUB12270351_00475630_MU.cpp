@@ -29,4 +29,3 @@ void cSC4GameDataRegistry_00475630_00475630::DebugDumpRecursive(tDataNode_004756
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

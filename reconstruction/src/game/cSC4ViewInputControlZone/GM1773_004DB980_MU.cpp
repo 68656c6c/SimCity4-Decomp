@@ -1,4 +1,3 @@
-//@@block 004DB980
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -8,26 +7,39 @@
 template <class T> struct W_prmw_004DB980 { T v; W_prmw_004DB980() {} W_prmw_004DB980(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004DB980 &operator=(T x) { v = x; return *this; } };
 typedef unsigned int uint;
 typedef unsigned char uchar;
-struct Mgr7_004DB980 { V4 V1 V1 V1 virtual void s7(uchar, uchar, uchar); };
-struct View_004DB980 { V4 virtual void s4(int); virtual bool s5(); };
+struct Mgr7_004DB980 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void s7(uchar, uchar, uchar); };
+struct View_004DB980 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void s4(int); virtual bool s5(); };
 struct Cam_004DB980 { V16 V16 V1 V1 V1 virtual void s35(); virtual bool s36(int, int, cS3DVector3 *, int); };
-struct Eff_004DB980 { V4 V4 V1 V1 V1 virtual void s11(int, int, int, int, int); };
-struct P2c_004DB980 { V4 V4 V1 V1 virtual char s10(int); };
-struct ATM_004DB980 { V4 V1 virtual void s5(void *, int); };
+struct Eff_004DB980 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void s11(int, int, int, int, int); };
+struct P2c_004DB980 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual char s10(int); };
+struct ATM_004DB980 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void s5(void *, int); };
 struct Helper { int x; void FUN_005fb2d0(int); };
 struct CMBase_004DB980 { virtual void cb0_004DB980(); ~CMBase_004DB980(); };
 struct CM_004DB980 : CMBase_004DB980 { virtual void cb0_004DB980(); ~CM_004DB980() {} };
-struct T58_004DB980 { char pad_0xad[0x10]; CM_004DB980 cm; };
+struct T58_004DB980 { char unknown_0x00[0x10]; CM_004DB980 cm; };
 extern Mgr7_004DB980 *DAT_00b43db0_004DB980;
 extern float DAT_00b21930_004DB980;
 extern int DAT_00a92b40_004DB980[];
 ATM_004DB980 *__stdcall FUN_00602600_004DB980();
-void __cdecl FUN_005e5620_004DB980(void *);
 struct Zone_004DB980 {
-    char pad_0xad0[0x1c]; Cam_004DB980 *cam; int pad20; char b24; char pad_0xad25[3]; char r28[4]; P2c_004DB980 *p2c;
-    char pad_0xad30[8]; Eff_004DB980 *eff; int i3c; bool b40; char pad_0xad41[3];
-    W_prmw_004DB980<int> i44; W_prmw_004DB980<int> i48; int i4c; int i50; unsigned i54; T58_004DB980 *p58; char pad_0xad5c[0x10]; float f6c;
-    char pad_0xad70[0x20]; Helper h90; View_004DB980 *v94;
+    char unknown_0x00[0x1c]; Cam_004DB980 *cam; int pad20; char b24; char unknown_0x25[3]; char r28[4]; P2c_004DB980 *p2c;
+    char unknown_0x30[8]; Eff_004DB980 *eff; int i3c; bool b40; char unknown_0x41[3];
+    W_prmw_004DB980<int> i44; W_prmw_004DB980<int> i48; int i4c; int i50; unsigned i54; T58_004DB980 *p58; char unknown_0x5c[0x10]; float f6c;
+    char unknown_0x70[0x20]; Helper h90; View_004DB980 *v94;
     char FUN_005fb130_004DB980();
     char FUN_004db240_004DB980();
     bool FUN_004db980(int x, int y, uint flags);
@@ -60,7 +72,7 @@ bool Zone_004DB980::FUN_004db980(int x, int y, uint flags)
         if (q)
         {
             q->~T58_004DB980();
-            FUN_005e5620_004DB980(q);
+            operator delete(q);
             p58 = 0;
         }
         h90.FUN_005fb2d0(0);

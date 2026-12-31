@@ -1,11 +1,12 @@
-//@@block 0046B550
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Key712 { unsigned type, group, inst; };
-struct TexFactory { V4 V1 V1 virtual void Get(Key712 *, int *); };
-struct Com712 { V4 V1 virtual void Query(unsigned, unsigned, TexFactory **); };
+struct TexFactory {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Get(Key712 *, int *); };
+struct Com712 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Query(unsigned, unsigned, TexFactory **); };
 Com712 *FUN_008793ec();
 struct ServPtr712 {
     TexFactory *p;
@@ -21,8 +22,15 @@ struct ServPtr712 {
     ~ServPtr712();
 };
 struct RS712 { int PackRenderState_007D2B50(int, int, int, int, int, int, int, int, int, int, int, float, int, int); };
-struct Sys10 { V4 V4 V1 V1 virtual int Begin(); };
-struct Sys5 { V4 V1 virtual void Reg(void *, unsigned); };
+struct Sys10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual int Begin(); };
+struct Sys5 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Reg(void *, unsigned); };
 extern Sys10 *DAT_00b43dd0;
 extern Sys5 *DAT_00b43ccc;
 struct DVV712 {

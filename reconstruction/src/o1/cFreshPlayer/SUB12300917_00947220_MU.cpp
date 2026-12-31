@@ -245,4 +245,3 @@ bool cClass3C1CF59E::GetCellToSubtract(int32_t &outX, int32_t &outY)
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

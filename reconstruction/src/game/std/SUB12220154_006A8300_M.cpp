@@ -14,4 +14,3 @@ struct FloatMapLess
 };
 template void std::__partial_sort(unsigned long *, unsigned long *, unsigned long *, unsigned long *, FloatMapLess);
 // @place 006A8300 ??$__partial_sort@PAKKUFloatMapLess@@@_STL@@YAXPAK000UFloatMapLess@@@Z
-// submitted: noratheexplora; model Claude Opus 5.6

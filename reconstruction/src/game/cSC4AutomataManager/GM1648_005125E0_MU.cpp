@@ -1,7 +1,6 @@
-//@@block 005125E0
-char* FUN_0090cf54_005125E0(int);
+void *RZSTLAlloc(unsigned size);
 extern char DAT_00a8298c, DAT_00a80784, DAT_00a81174, DAT_00a95880, DAT_00a95870, DAT_00a95858, DAT_00a95848_005125E0;
-struct AmRng_005125E0 { int p0; char pad_0xad[0x9c4]; void FUN_00913b74(int); };
+struct AmRng_005125E0 { int p0; char unknown_0x04[0x9c4]; void FUN_00913b74(int); };
 struct P_005125E0_005125E0 { int v; P_005125E0_005125E0() : v(0) {} };
 struct AmHash_005125E0 {
     int f0, a, b, c; P_005125E0_005125E0 d;
@@ -10,8 +9,8 @@ struct AmHash_005125E0 {
 };
 struct AmTree_005125E0 { char color; AmTree_005125E0* parent; AmTree_005125E0* left; AmTree_005125E0* right; };
 struct AmList_005125E0 { AmList_005125E0* next; AmList_005125E0* prev; int v; };
-struct AmL_005125E0_005125E0 { AmList_005125E0* head_005125E0; AmL_005125E0_005125E0() : head_005125E0(0) { AmList_005125E0* n = (AmList_005125E0*)FUN_0090cf54_005125E0(0xc); n->next = n; n->prev = n; head_005125E0 = n; } };
-struct AmT_005125E0_005125E0 { AmTree_005125E0* tree; int n; AmT_005125E0_005125E0() : tree(0) { tree = (AmTree_005125E0*)FUN_0090cf54_005125E0(0x20); n = 0; tree->color = 0; tree->parent = 0; tree->left = tree; tree->right = tree; } };
+struct AmL_005125E0_005125E0 { AmList_005125E0* head_005125E0; AmL_005125E0_005125E0() : head_005125E0(0) { AmList_005125E0* n = (AmList_005125E0*)RZSTLAlloc(0xc); n->next = n; n->prev = n; head_005125E0 = n; } };
+struct AmT_005125E0_005125E0 { AmTree_005125E0* tree; int n; AmT_005125E0_005125E0() : tree(0) { tree = (AmTree_005125E0*)RZSTLAlloc(0x20); n = 0; tree->color = 0; tree->parent = 0; tree->left = tree; tree->right = tree; } };
 struct VB4_005125E0_005125E0 { void *vt; VB4_005125E0_005125E0() { vt = &DAT_00a8298c; } };
 struct VB8_005125E0_005125E0 { void *vt; VB8_005125E0_005125E0() { vt = &DAT_00a80784; } };
 struct VBc_005125E0_005125E0 { void *vt; VBc_005125E0_005125E0() { vt = &DAT_00a81174; } };

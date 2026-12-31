@@ -81,4 +81,3 @@ void cHTMLDocument_009059FC::RegisterItem(cHTMLElement_009059FC *item, const cRZ
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

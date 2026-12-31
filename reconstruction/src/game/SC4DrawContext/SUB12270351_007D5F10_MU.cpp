@@ -160,4 +160,3 @@ SC4DrawContext_007D5F10::SC4DrawContext_007D5F10()
 	viewport.Set(3.4028235e38f, 3.4028235e38f, 3.4028235e38f, 3.4028235e38f);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

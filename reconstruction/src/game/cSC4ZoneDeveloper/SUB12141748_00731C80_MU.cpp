@@ -29,8 +29,7 @@ void ZD_00731C80::Examine()
     {
         do
         {
-            unsigned** c_29 = lot->rows;
-            if (c_29[x - r->x0][0] & 1)
+            if (lot->rows[x - r->x0][0] & 1)
             {
                 FUN_0072fab0_00731C80(x, ym, &open[0], &score[0]);
             }
@@ -103,7 +102,3 @@ void ZD_00731C80::Examine()
     }
 }
 #pragma code_seg()
-// submitted: draft3-a; model claude-opus-5-5
-// fixes-bug: best draft's switch had all cases fall to break so o stayed -1, and the final cc/d0 swap assigned cc=d0; d0=cc (no swap)
-// improves: 00731C80
-// submitted: ploppable-llama; model claude-opus-5-5

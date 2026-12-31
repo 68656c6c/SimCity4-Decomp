@@ -1,6 +1,6 @@
 extern "C" unsigned strlen(const char*);
 #pragma intrinsic(strlen)
-void __cdecl FUN_0090cf63(void *);
+void RZSTLFree(void *block);
 extern const char *DAT_00b0a008;
 extern void *PTR_00a80810;
 struct G306A_005457C0 { char c; };
@@ -23,7 +23,7 @@ bool G306I_005457C0::F_005457C0()
     s.vt = &PTR_00a80810; s.rc = 0;
     S21(&s);
     s.vt = &PTR_00a80810;
-    if (s.y.a) FUN_0090cf63(s.y.a);
+    if (s.y.a) RZSTLFree(s.y.a);
     return true;
 }
 #pragma code_seg()

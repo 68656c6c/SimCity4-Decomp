@@ -9,7 +9,7 @@ struct G143Y_004DC230 {
     virtual void Remove(void *who, unsigned id);
 };
 struct G143_004DC230 {
-    int a0; int sub; int a8; char init; char pad_0xad[3]; int a10, a14;
+    int a0; int sub; int a8; char init; char unknown_0x0d[3]; int a10, a14;
     G143Y_004DC230 *p18; G143R_004DC230 *p1c, *p20, *p24, *p28, *p2c;
     char pad_0x30[0x48 - 0x30]; G143X_004DC230 *p48;
     bool Shutdown();

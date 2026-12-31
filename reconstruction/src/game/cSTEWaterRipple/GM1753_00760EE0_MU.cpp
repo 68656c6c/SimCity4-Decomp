@@ -204,6 +204,3 @@ step:
         PrepareRippleForDisplay(*it);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSTEWaterRipple/GM1753_00760EE0_MU.cpp
-// merge-vas: 00761140

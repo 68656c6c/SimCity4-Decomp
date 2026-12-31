@@ -1,4 +1,3 @@
-//@@block 0049F940
 #include <vector>
 struct G1314S4_0049F940 { char d[4]; };
 template <class T> struct G1314A_0049F940 : std::allocator<T> {

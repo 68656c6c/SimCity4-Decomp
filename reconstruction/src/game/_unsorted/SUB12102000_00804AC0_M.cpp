@@ -26,4 +26,3 @@ cS3DSharedPtr* CopyBackward(cS3DSharedPtr* first, cS3DSharedPtr* last, cS3DShare
         *--result = *--last;
     return result;
 }
-// submitted: noratheexplora

@@ -26,4 +26,3 @@ void cRZLanguageManager_00927E28::GetAllAvailableLanguages(std::list<uint32_t> &
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora

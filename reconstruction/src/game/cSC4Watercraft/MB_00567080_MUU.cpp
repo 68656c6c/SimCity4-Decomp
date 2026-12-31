@@ -1,23 +1,18 @@
-//@@block 00567080
 extern "C" double __cdecl tan(double);
 extern "C" double __cdecl atan(double);
 #pragma intrinsic(tan, atan)
-struct Cm_00567080_00567080 { char pad_0xad[0x35c]; float a35c, a360; char pad_0x364[0x3bc - 0x364]; float a3bc, a3c0; char pad_0x3c4[0xdac - 0x3c4]; int dac; float Fn(float *p); };
+struct Cm_00567080_00567080 { char unknown_0x00[0x35c]; float a35c, a360; char pad_0x364[0x3bc - 0x364]; float a3bc, a3c0; char pad_0x3c4[0xdac - 0x3c4]; int dac; float Fn(float *p); };
 #pragma code_seg(".text$00567080")
 float Cm_00567080_00567080::Fn(float *p)
 {
     static float k1 = -(*(float *)0xb0a14c * 0.5f);
-    double a_482 = *(float *)0xb0a14c * 1.5707964f;
-    static float k2 = (float)tan(a_482);
-    double a_3 = k1 * 1.5707964f;
-    static float k3 = (float)atan(a_3);
-    float * c_265 = p;
-    float * c_247 = c_265;
+    static float k2 = (float)tan(*(float *)0xb0a14c * 1.5707964f);
+    static float k3 = (float)atan(k1 * 1.5707964f);
     float lo = a3bc;
     float hi;
     hi = a3c0;
     float t;
-    float v = *c_247;
+    float v = *p;
     if (v < lo)
     {
         t = lo;

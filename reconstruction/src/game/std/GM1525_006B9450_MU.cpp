@@ -1,4 +1,3 @@
-//@@block 006B9450
 #include <list>
 #include <algorithm>
 struct Z_6B9450_006B9450;

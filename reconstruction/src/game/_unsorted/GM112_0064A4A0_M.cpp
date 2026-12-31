@@ -1,5 +1,5 @@
 struct G112_0064A4A0 {
-    char pad_0xad[0x34];
+    char unknown_0x00[0x34];
     float x, y, z;
     void GetBoundingBox(float *a, float *b);
 };

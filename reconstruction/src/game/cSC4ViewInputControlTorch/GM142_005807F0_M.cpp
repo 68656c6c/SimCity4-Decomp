@@ -6,9 +6,9 @@ struct G142I_005807F0 {
   virtual bool IsX();
 };
 struct G142_005807F0 {
-  char pad_0xad[0x30];
+  char unknown_0x00[0x30];
   G142I_005807F0* fx;
-  char pad_0xad2[0x2c];
+  char unknown_0x34[0x2c];
   char flag;
   void Snd(unsigned a, int b, int c, int d);
   void Shutdown();

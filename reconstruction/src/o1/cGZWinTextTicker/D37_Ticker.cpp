@@ -21,24 +21,8 @@
 #include "cRZTimer.h"
 #include "models/RZSysServPtr.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 template <class T> __forceinline void SafeReleaseP(T **pp)
 {
@@ -82,12 +66,6 @@ struct cTickFontE : TPad<cTickFontD, 15, 2> { virtual void DrawText(cTickSurf *s
 struct cTickFontF : TPad<cTickFontE, 16, 3> { virtual bool Begin(cTickSurf *s) = 0; virtual void End(cTickSurf *s) = 0; };
 typedef cTickFontF cTickFont;
 
-struct cIGZNameLookup : TPad<cTickPad0, 17, 29> { virtual void *Lookup(uint32_t id) = 0; };
-cIGZNameLookup *GetNameTable();   // 0x00913C72
-
-class cTickMsgSvcA : public cIGZUnknown { public: virtual void s3() = 0; virtual void Post(const cGZMessage *m, int flag) = 0; };
-cTickMsgSvcA *RZGetTickMsgSvc();   // 0x00913B97
-
 typedef void (*AccelCallback)(uint32_t a, uint32_t b);
 class cAccelItemF
 {
@@ -107,9 +85,6 @@ public:
 	int32_t Right() const { return rect.right; }
 };
 
-
-int __cdecl Fn9106A9(const char *text, uint32_t len, int encoding);   // 0x009106A9
-int __cdecl Fn940DA8();   // 0x00940DA8
 
 class cIGZTicker : public cIGZUnknown
 {
@@ -208,4 +183,3 @@ void cGZTicker::Advance()
 }
 
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

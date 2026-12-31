@@ -1,6 +1,6 @@
 #include <vector>
 #include <new>
-void *G284Alloc_0090CF54(unsigned);
+void *RZSTLAlloc(unsigned size);
 struct G284S_0062C160 { G284S_0062C160(const G284S_0062C160&); char d[252]; };
 struct G284V_0062C160 { unsigned first;  G284S_0062C160 second; G284V_0062C160(const G284V_0062C160& o) : first(o.first), second(o.second) {} };
 struct G284N_0062C160 { G284N_0062C160 *next; G284V_0062C160 v; };
@@ -15,7 +15,7 @@ G284V_0062C160 *G284T_0062C160::Ins(const G284V_0062C160 *o)
 	Resize_004F0940(n + 1);
 	unsigned i = o->first % b.size();
 	G284N_0062C160 *first = b[i];
-	G284N_0062C160 *t = (G284N_0062C160 *)G284Alloc_0090CF54(260);
+	G284N_0062C160 *t = (G284N_0062C160 *)RZSTLAlloc(260);
 	t->next = 0;
 	new (&t->v) G284V_0062C160(*o);
 	t->next = first;

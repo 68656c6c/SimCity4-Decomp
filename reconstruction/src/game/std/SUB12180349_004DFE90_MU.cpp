@@ -30,7 +30,6 @@ public:
 	cRZString baseDir;
 };
 
-//@@block 004DFE90
 #pragma code_seg(".text$004DFE90")
 bool cSC4PluginLoader_004DFE90::ReadPaths(std::vector<cRZString> &lines, std::set<cRZString> &files, long *first, long *second)
 {
@@ -92,4 +91,3 @@ bool cSC4PluginLoader_004DFE90::ReadPaths(std::vector<cRZString> &lines, std::se
 	return result;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

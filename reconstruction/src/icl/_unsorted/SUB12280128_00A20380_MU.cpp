@@ -49,4 +49,3 @@ void lib_A20380_00A20380(unsigned char *image, int width, int height, int code, 
 	FreePlane_00A20380(planeV);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

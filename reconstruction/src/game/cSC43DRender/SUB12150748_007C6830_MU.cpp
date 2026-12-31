@@ -1,4 +1,3 @@
-//@@block 007C6830
 #include <vector>
 #include <float.h>
 #include <math.h>
@@ -140,4 +139,3 @@ bool cSC43DRender_007C6830::Pick(int x, int y, const float *origin, const float 
     return found;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

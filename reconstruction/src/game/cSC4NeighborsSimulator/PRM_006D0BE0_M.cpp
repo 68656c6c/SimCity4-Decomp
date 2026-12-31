@@ -289,6 +289,3 @@ bool cSC4NeighborsSimulator::DoMessage(cIGZMessage2Standard *message)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4NeighborsSimulator/PRM_006D0BE0_M.cpp
-// merge-vas: 006D42B0

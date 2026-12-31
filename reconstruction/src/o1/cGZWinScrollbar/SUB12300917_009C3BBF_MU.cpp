@@ -14,4 +14,3 @@ int32_t cGZWinScrollbar::GetCurrentLine()
 	return (int32_t)(((float)(GetValue() - minValue)) * ((float)(lineCount - 1)) / ((float)range));
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

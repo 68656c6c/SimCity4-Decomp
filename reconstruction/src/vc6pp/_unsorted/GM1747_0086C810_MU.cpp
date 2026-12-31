@@ -1,5 +1,5 @@
 // flags: vc6pp
-struct E_GC81_0086C810 { unsigned h; char pad_0xad[0x59]; char used; char pad_0xad2[0x22]; };
+struct E_GC81_0086C810 { unsigned h; char unknown_0x04[0x59]; char used; char unknown_0x5e[0x22]; };
 extern short g_00B50A80_0086C810; // 0xB50A80
 extern E_GC81_0086C810 *g_00B50AE4_0086C810; // 0xB50AE4
 #pragma code_seg(".text$0086C810")

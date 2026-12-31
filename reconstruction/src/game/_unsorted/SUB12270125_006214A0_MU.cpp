@@ -65,4 +65,3 @@ bool cSC4TileInfoSet_006214A0::IsSameAs(const cSC4TileInfoSet_006214A0 *other) c
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

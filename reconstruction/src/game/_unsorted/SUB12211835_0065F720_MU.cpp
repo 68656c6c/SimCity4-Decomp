@@ -73,4 +73,3 @@ bool RangeMap_0065F720::Propagate(int id, float value, IntSet_0065F720 *changedS
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

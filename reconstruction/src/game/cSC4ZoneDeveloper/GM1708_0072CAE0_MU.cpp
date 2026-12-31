@@ -1,14 +1,16 @@
-#define D2_0072CAE0(n) virtual void n##0(); virtual void n##1();
-#define D4_0072CAE0(n) D2_0072CAE0(n##a) D2_0072CAE0(n##b)
-#define D8_0072CAE0(n) D4_0072CAE0(n##a) D4_0072CAE0(n##b)
 struct G363U_0072CAE0 { virtual void s0_0072CAE0(); virtual void s1(); virtual void Release(); };
 struct G363N_0072CAE0 { G363N_0072CAE0 *next; G363N_0072CAE0 *prev; G363U_0072CAE0 *v; };
-void *__cdecl FUN_0090cf54_0072CAE0(unsigned n);
-void __cdecl FUN_0090cf63_0072CAE0(void *p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct G363E_0072CAE0 {
-	D4_0072CAE0(a) D2_0072CAE0(b) virtual void d0_0072CAE0();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
+	virtual void d0_0072CAE0();
 	virtual int En_0072CAE0(G363N_0072CAE0 **h, unsigned a, unsigned b, unsigned c, unsigned d, unsigned z);
-	D8_0072CAE0(e) D8_0072CAE0(f)
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void R_0072CAE0(G363U_0072CAE0 *u);
 	void F(unsigned a, unsigned b, unsigned c, unsigned d);
 };
@@ -16,12 +18,11 @@ struct G363E_0072CAE0 {
 void G363E_0072CAE0::F(unsigned a, unsigned b, unsigned c, unsigned d)
 {
     G363N_0072CAE0 *head = 0;
-    G363N_0072CAE0 *h = (G363N_0072CAE0 *)FUN_0090cf54_0072CAE0(0xc);
+    G363N_0072CAE0 *h = (G363N_0072CAE0 *)RZSTLAlloc(0xc);
     h->next = h;
     h->prev = h;
     head = h;
-    G363N_0072CAE0 ** a_4 = &head;
-    if (En_0072CAE0(a_4, a, b, c, d, 0))
+    if (En_0072CAE0(&head, a, b, c, d, 0))
     {
         G363N_0072CAE0 * c_17;
         c_17 = head;
@@ -30,8 +31,7 @@ void G363E_0072CAE0::F(unsigned a, unsigned b, unsigned c, unsigned d)
             R_0072CAE0(n->v);
         }
     }
-    G363N_0072CAE0 * c_33 = head->next;
-    G363N_0072CAE0 *n = c_33;
+    G363N_0072CAE0 *n = head->next;
     while (n != head)
     {
         G363N_0072CAE0 *cur = n;
@@ -41,10 +41,10 @@ void G363E_0072CAE0::F(unsigned a, unsigned b, unsigned c, unsigned d)
         {
             c_158->Release();
         }
-        FUN_0090cf63_0072CAE0(cur);
+        RZSTLFree(cur);
     }
     head->next = head;
     head->prev = head;
-    FUN_0090cf63_0072CAE0(head);
+    RZSTLFree(head);
 }
 #pragma code_seg()

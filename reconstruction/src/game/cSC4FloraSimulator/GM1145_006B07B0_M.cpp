@@ -1,20 +1,19 @@
-//@@block 006B07B0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Flora990 {
-  char pad_0xad0[0xc]; char bC; char pad_0xadd[0x43];
+  char unknown_0x00[0xc]; char bC; char unknown_0x0d[0x43];
   unsigned char vals[17][16];
-  char pad_0xad160[0xc]; unsigned char flags;
+  char unknown_0x160[0xc]; unsigned char flags;
 };
 struct Node990 { int color; Node990* parent; Node990* left; Node990* right; int key; Flora990* val; };
-struct Hm990 { V16 V1 V1 V1 virtual int f19(int, int); };
+struct Hm990 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual int f19(int, int); };
 extern Node990* g_floraHdr990;
 struct FloraSim990 {
-  char pad_0xad[0x18]; Hm990* m18;
+  char unknown_0x00[0x18]; Hm990* m18;
   int GetElevationIndex(int, int, int);
   int GetBestFloraTypeForLocation(int x, int z, float* out);
 };

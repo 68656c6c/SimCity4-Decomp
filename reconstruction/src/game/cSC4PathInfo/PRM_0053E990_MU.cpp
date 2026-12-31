@@ -1,7 +1,6 @@
-//@@block 0053E990
 #include <hash_set>
 #include <vector>
-struct G991_PI_0053E990 { char pad_0xad[0x1c]; std::hash_set<unsigned long> set; unsigned GetPathsToExitEdge(unsigned, char, std::vector<unsigned long>&); };
+struct G991_PI_0053E990 { char unknown_0x00[0x1c]; std::hash_set<unsigned long> set; unsigned GetPathsToExitEdge(unsigned, char, std::vector<unsigned long>&); };
 #pragma code_seg(".text$0053E990")
 unsigned G991_PI_0053E990::GetPathsToExitEdge(unsigned edge, char v, std::vector<unsigned long>& out)
 {

@@ -223,4 +223,3 @@ bool __stdcall ParseFtpListLine_00812DE0(char *line, FtpEntry_00812DE0 &entry, i
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -28,11 +28,12 @@ struct cS3DTransform_00654340
 };
 void TransformBox_00654340(const cS3DTransform_00654340 *transform, cS3DBox3 *box); // 0x7F8170
 
-#define SLOT4_00654340(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 class cSC4UndergroundConnectionOccupantBase_00654340
 {
 public:
-	SLOT4_00654340(0) SLOT4_00654340(1) virtual void vfn_0x20_00654340(); virtual void vfn_0x24_00654340();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20_00654340(); virtual void vfn_0x24_00654340();
 	virtual void GetBoundingBox_00654340(cS3DVector3 *min, cS3DVector3 *max); // +0x28
 	char pad_0x04[0x190];                                        // TODO(layout): the other bases and members
 };
@@ -66,4 +67,3 @@ void cSC4UndergroundConnectionOccupant_00654340::GetBoundingBox(cS3DBox3 *box)
 	TransformBox_00654340(&toLocal_00654340, box);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

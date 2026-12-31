@@ -1,12 +1,11 @@
-void __cdecl Del_005E5620(void *p);
-void __cdecl Free_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct Vec121_00724BF0 {
     void **first, **last;
     unsigned size() const { return last - first; }
     void *&operator[](unsigned i) { return first[i]; }
 };
 struct C121_00724BF0 {
-    char pad_0xad[0x301c];
+    char unknown_0x00[0x301c];
     Vec121_00724BF0 v;
     void Destroy();
 };
@@ -16,9 +15,9 @@ void C121_00724BF0::Destroy()
     for (unsigned i = 0; i < v.size(); i++) {
         void *p = v[i];
         if (p)
-            Del_005E5620(p);
+            operator delete(p);
     }
     if (v.first)
-        Free_0090CF63(v.first);
+        RZSTLFree(v.first);
 }
 #pragma code_seg()

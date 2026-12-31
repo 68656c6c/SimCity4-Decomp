@@ -126,4 +126,3 @@ bool cSC4NetworkOccupant_0061A190::Write(cIGZOStream &stream)
 	return !stream.GetError();
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -111,4 +111,3 @@ cS3DVector2 ArgumentToVector2(const cRZString &argument)
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

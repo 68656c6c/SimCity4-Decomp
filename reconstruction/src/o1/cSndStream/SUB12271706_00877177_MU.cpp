@@ -237,4 +237,3 @@ void cSndBuffer_00877177::Refill()
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -9,4 +9,3 @@ template <int N> struct Anchor4B2 {
 };
 template struct Anchor4B2<0>;
 // @place 004B24C0 ??0Arr4B2@@QAE@ABU0@@Z
-// submitted: ploppable-llama; model claude-opus-5-5

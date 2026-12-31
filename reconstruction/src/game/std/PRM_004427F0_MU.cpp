@@ -1,4 +1,3 @@
-//@@block 004427F0
 struct EqT_4427F0_004427F0 { EqT_4427F0_004427F0() {} };
 const char *__cdecl FUN_004426c0_004427F0(const char *, const char *, const char *, const char *, EqT_4427F0_004427F0);
 struct Str_4427F0_004427F0 {

@@ -39,4 +39,3 @@ public:
 typedef std::list<cListItem_00456AB0> tItemList_00456AB0;
 
 template tItemList_00456AB0::iterator tItemList_00456AB0::erase(tItemList_00456AB0::iterator);
-// submitted: 68656c6c; model claude-opus-5-6

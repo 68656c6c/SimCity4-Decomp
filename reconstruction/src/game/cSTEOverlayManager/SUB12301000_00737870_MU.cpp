@@ -214,4 +214,3 @@ void cSTEOverlayManager_00737870::DrawShadowsRough(const cS3DMatrix4_00737870 &v
 		context->driver->Disable(7);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

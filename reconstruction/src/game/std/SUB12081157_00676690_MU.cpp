@@ -18,5 +18,3 @@ int TS_00676690_00676690::FUN_00676690(char *s, unsigned pos)
     return -1;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude

@@ -44,17 +44,6 @@ typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSys
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
 
 
-// (a buffer's drawing access)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0099C026_0099C026() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;     // +0x10
-	virtual cIGZDrawContext *BeginDraw_0099C026() = 0;     // +0x14
-	virtual void EndDraw_0099C026() = 0;               // +0x18
-};
-
-
 // advances a running fade: the surface's alpha follows the time since the start
 #pragma code_seg(".text$0099C026")
 void cGZWin::FadeStep()
@@ -107,4 +96,3 @@ void cGZWin::FadeStep()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

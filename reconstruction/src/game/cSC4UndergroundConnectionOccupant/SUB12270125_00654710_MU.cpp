@@ -315,4 +315,3 @@ bool cSC4UndergroundConnectionOccupant_00654710::Initialize(int newPieceID, int 
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

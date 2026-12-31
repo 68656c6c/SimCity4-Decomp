@@ -1,11 +1,14 @@
-//@@block 00677F90
 void __cdecl RZSTLFree_00677F90(void *);
 struct StrVec_00677F90_00677F90 { int x; };
 void __cdecl DestroyRange_00676E50_00677F90(StrVec_00677F90_00677F90 *, StrVec_00677F90_00677F90 *, char *);
-#define D1_F90(a) virtual void a();
-#define D4_F90_00677F90(a) D1_F90(a##0) D1_F90(a##1) D1_F90(a##2) D1_F90(a##3)
 struct El_00677F90_00677F90 {
-    D4_F90_00677F90(a) D4_F90_00677F90(b) D4_F90_00677F90(c) D4_F90_00677F90(d) D4_F90_00677F90(e) D4_F90_00677F90(f) D4_F90_00677F90(g)
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
     virtual void Done(int);
     int m1, m2, m3, m4;
 };

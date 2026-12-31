@@ -22,4 +22,3 @@ bool G222F_004C8D40_004C8D40(int a1, int a2, bool a3, cISC4Occupant *p)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

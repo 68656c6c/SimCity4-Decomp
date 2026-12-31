@@ -7,4 +7,3 @@ void ReleaseCriticalSectionLoader()
     if (ghKernel32)
         FreeLibrary(ghKernel32);
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

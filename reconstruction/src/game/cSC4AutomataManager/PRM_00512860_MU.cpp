@@ -1,4 +1,3 @@
-//@@block 00512860
 #include <hash_map>
 #include <vector>
 #include "SC4Point.h"

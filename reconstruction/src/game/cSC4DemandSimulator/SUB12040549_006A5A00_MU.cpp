@@ -1,8 +1,13 @@
 #include <map>
-//@@block 006A5A00
-#define VS10_6A5A00_006A5A00(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 struct Occupant_6A5A00_006A5A00 {
-    VS10_6A5A00_006A5A00(a) VS10_6A5A00_006A5A00(b) VS10_6A5A00_006A5A00(c)
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7();
+    virtual void a8(); virtual void a9(); virtual void b0(); virtual void b1();
+    virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5();
+    virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9();
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7();
+    virtual void c8(); virtual void c9();
     virtual void d0_006A5A00(); virtual void d1_006A5A00(); virtual void d2_006A5A00(); virtual void d3_006A5A00(); virtual void d4_006A5A00(); virtual void d5_006A5A00(); virtual void d6_006A5A00(); virtual void d7_006A5A00();
     virtual bool IsValid();
     virtual void e0_006A5A00(); virtual void e1_006A5A00();
@@ -15,12 +20,21 @@ struct Occupant_6A5A00_006A5A00 {
 struct LotMgr_6A5A00_006A5A00 { virtual void a0_006A5A00(); virtual void a1_006A5A00(); virtual void a2(); virtual void a3_006A5A00(); virtual void a4_006A5A00(); virtual void a5_006A5A00(); virtual Occupant_6A5A00_006A5A00 *GetLot(int x, int z, int f); };
 struct Map_6A5A00_006A5A00 { virtual void a0_006A5A00(); virtual void a1_006A5A00(); virtual void a2(); virtual void a3_006A5A00(); virtual void a4_006A5A00(); virtual void a5_006A5A00(); virtual void a6_006A5A00(); virtual short GetValue(int x, int z); };
 struct Sim_6A5A00_006A5A00 {
-    VS10_6A5A00_006A5A00(a)
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7();
+    virtual void a8(); virtual void a9();
     virtual void b0_006A5A00(); virtual void b1_006A5A00(); virtual void b2_006A5A00();
     virtual Map_6A5A00_006A5A00 *GetMap();
 };
 struct DemandSim_6A5A00_006A5A00 {
-    VS10_6A5A00_006A5A00(a) VS10_6A5A00_006A5A00(b) VS10_6A5A00_006A5A00(c)
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7();
+    virtual void a8(); virtual void a9(); virtual void b0(); virtual void b1();
+    virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5();
+    virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9();
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7();
+    virtual void c8(); virtual void c9();
     virtual int GetDemandIndex(int dev, int occ);
     virtual void d1_006A5A00();
     virtual Sim_6A5A00_006A5A00 *GetSim(int i);
@@ -28,7 +42,14 @@ struct DemandSim_6A5A00_006A5A00 {
     virtual int *GetDevType(int bt);
 };
 struct Rate_6A5A00_006A5A00 {
-    VS10_6A5A00_006A5A00(a) VS10_6A5A00_006A5A00(b) VS10_6A5A00_006A5A00(c)
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7();
+    virtual void a8(); virtual void a9(); virtual void b0(); virtual void b1();
+    virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5();
+    virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9();
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7();
+    virtual void c8(); virtual void c9();
     virtual float *GetRate(float *out, int x, int z);
     virtual void d1_006A5A00(); virtual void d2_006A5A00(); virtual void d3_006A5A00(); virtual void d4_006A5A00();
     virtual float GetLevel(int x, int z);
@@ -94,4 +115,3 @@ void Demand_6A5A00_006A5A00::PerformCensus(int x, int z)
     }
 }
 #pragma code_seg()
-// submitted: wave25-c; model claude-opus-5-5

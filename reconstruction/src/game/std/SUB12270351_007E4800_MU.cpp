@@ -52,4 +52,3 @@ void cScriptCommand_007E4800::Parse(ArgumentList_007E4800 &args, cScriptLoader_0
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

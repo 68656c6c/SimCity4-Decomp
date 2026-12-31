@@ -41,4 +41,3 @@ ptrdiff_t InsertGroupingAux_009EC920(Char_009EC920* first, Char_009EC920* last, 
 }
 
 template ptrdiff_t InsertGroupingAux_009EC920<char>(char*, char*, const std::string&, char, char, char, int);
-// submitted: alfrothull; model claude-opus-5-6

@@ -49,4 +49,3 @@ bool cShapeFile_00808CE0::SelectImage(uint32_t index)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

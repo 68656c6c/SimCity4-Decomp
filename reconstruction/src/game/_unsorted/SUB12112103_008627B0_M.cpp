@@ -86,5 +86,4 @@ extern "C" void __cdecl FUN_00864580(SPAN_ARGS2)
         ++d; ++s;
     SPAN_END
 }
-// submitted: mmx-b; model opus
 #pragma code_seg()

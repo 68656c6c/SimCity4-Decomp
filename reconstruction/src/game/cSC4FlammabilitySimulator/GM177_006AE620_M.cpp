@@ -22,7 +22,7 @@ struct G177_Lst_006AE620 {
     }
 };
 struct G177_F_006AE620 {
-    char pad_0xad[0x50];
+    char unknown_0x00[0x50];
     int f50, f54;
     unsigned char f58;
     int f5c;

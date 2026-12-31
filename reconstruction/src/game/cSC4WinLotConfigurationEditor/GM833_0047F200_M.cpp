@@ -1,5 +1,4 @@
 #include "gzcom.h"
-//@@block 0047F200
 typedef unsigned int u32;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -19,11 +18,16 @@ struct cRZString833 {
 };
 struct cRZStr2_833 : cRZString833 { cRZStr2_833(); };   // 0x00578390
 struct IEx833 : cIGZUnknown {
-    V4 V1 virtual void GetPath(cRZString833 *p);                       // slot 8
-    V4 V4 V1 V1 virtual bool GetInfo(cRZString833 *a, cRZString833 *b, void *c);   // slot 19
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void GetPath(cRZString833 *p);                       // slot 8
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual bool GetInfo(cRZString833 *a, cRZString833 *b, void *c);   // slot 19
 };
 struct IMgr833 { V16 V16 V4 virtual u32 GetAll(cIGZUnknown **arr, u32 *n); };   // slot 36
-struct Dir833 { char pad_0xad[0x14]; void Set(cRZString833 *p); };   // 0x00424380
+struct Dir833 { char unknown_0x00[0x14]; void Set(cRZString833 *p); };   // 0x00424380
 struct Info833 { u32 m0; char m4[8]; u32 mC; Dir833 m10; cIGZUnknown *m24; IEx833 *m28; };
 extern IMgr833 *gMgr833;   // 0x00B43CA8
 bool __cdecl GetPathDirectory833(cRZString833 *p, cRZString833 *out);   // 0x0091A847

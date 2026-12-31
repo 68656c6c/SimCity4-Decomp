@@ -569,4 +569,3 @@ bool cSC4TrafficSimulator_0071E7E0::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

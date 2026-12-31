@@ -193,4 +193,3 @@ void cSC4Lot_006C3100::SetState(int state, int wealth, int reason)
 	snapshot->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -241,4 +241,3 @@ void FUN_00868ca0_00868CA0(SndPlayer_00868CA0* p)
     }
 }
 #pragma code_seg()
-// submitted: wave18-a; model claude-opus-5-5

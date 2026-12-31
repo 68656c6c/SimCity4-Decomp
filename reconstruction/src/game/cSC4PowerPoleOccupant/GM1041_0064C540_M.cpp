@@ -1,17 +1,21 @@
-//@@block 0064C540
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct PXf { unsigned char b0, b1; float m[9]; float pos[3]; float scale; };
-struct PXO { V4 V4 virtual void v8(PXf *x); };
-struct PTerr { V4 V1 V1 virtual float v6(); V4 V4 V1 V1 virtual void v17(int x, int z, float *h); };
+struct PXO {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void v8(PXf *x); };
+struct PTerr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual float v6();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void v17(int x, int z, float *h); };
 extern PTerr *DAT_00b43cf4;
 struct PPOuter { void SetModelPosition_0064ac70(); void CreateFloor_0064bfd0(); void CreateWalls_0064c470(); };
 struct PPO {
-    char pad_0xad0[0x98]; float f98, f9c, fa0; char pad_0xa4[0xc0 - 0xa4]; int fc0, fc4;
-    char pad_0xc8[0x104 - 0xc8]; float f104; char pad_0xad108[4]; PXO *f10c;
+    char unknown_0x00[0x98]; float f98, f9c, fa0; char pad_0xa4[0xc0 - 0xa4]; int fc0, fc4;
+    char pad_0xc8[0x104 - 0xc8]; float f104; char unknown_0x108[4]; PXO *f10c;
     void SetPosition_0064C540(const float *p);
 };
 #pragma code_seg(".text$0064C540")

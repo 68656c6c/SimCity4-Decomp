@@ -1,4 +1,3 @@
-//@@block 0050DFD0
 #include <vector>
 #include <list>
 #include "cS3DVector3.h"
@@ -42,20 +41,20 @@ struct cPrimary_50DF_0050DFD0 {
 };
 struct cAutomatonBase_50DF_0050DFD0 {
     virtual bool Read(cIGZIStream_50DF_0050DFD0 *s);
-    char pad_0xad4[0x30];
+    char unknown_0x04[0x30];
     bool loaded;
-    char pad_0xad35[3];
+    char unknown_0x35[3];
     cS3DVector3 pos;
     cS3DVector3 vel;
     cS3DVector3 dir;
-    char pad_0xad5c[0x18];
+    char unknown_0x5c[0x18];
     float f74;
     float f78;
     unsigned long f7c;
     unsigned long f80;
     int f84;
     unsigned char f88;
-    char pad_0xad89[7];
+    char unknown_0x89[7];
     RefU_50DF_0050DFD0 f90;
     float f94;
     float f98;
@@ -63,12 +62,12 @@ struct cAutomatonBase_50DF_0050DFD0 {
     RefU_50DF_0050DFD0 fa8;
     std::vector<cISerializable_50DF_0050DFD0 *> fac;
     std::vector<cSize3_50DF_0050DFD0> fb8;
-    char pad_0xadc4[0x50];
+    char unknown_0xc4[0x50];
     cSize3_50DF_0050DFD0 f114;
     unsigned long f120;
-    char pad_0xad124[0x5c];
+    char unknown_0x124[0x5c];
     std::list<RefU_50DF_0050DFD0> f180;
-    char pad_0xad184[0x14];
+    char unknown_0x184[0x14];
     cRGBA_50DF_0050DFD0 f198;
     cRGBA_50DF_0050DFD0 f1a8;
     int f1b8;
@@ -152,5 +151,3 @@ bool cAutomaton_50DF_0050DFD0::Read(cIGZIStream_50DF_0050DFD0 *s)
     return ok;
 }
 #pragma code_seg()
-
-// submitted: wave19-b; model claude-opus-5-5

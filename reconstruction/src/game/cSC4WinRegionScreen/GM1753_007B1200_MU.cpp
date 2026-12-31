@@ -1,4 +1,3 @@
-//@@block 007B1200
 #include <vector>
 struct IRel_7B1_007B1200 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct Ref_7B1_007B1200 { IRel_7B1_007B1200* p; ~Ref_7B1_007B1200() { if (p) p->Release(); } };

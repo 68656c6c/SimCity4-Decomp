@@ -1,10 +1,9 @@
-//@@block 00434E30
 #include <deque>
 #pragma pack(push, 1)
 struct SwitchSeg_00434E30 { short a; char b; };
 #pragma pack(pop)
 struct SimDispatch434_00434E30 {
-    char pad_0xad[0x2c]; int segEnd; int segPos; char pad_0xad2[0xf4];
+    char unknown_0x00[0x2c]; int segEnd; int segPos; char unknown_0x34[0xf4];
     std::deque<SwitchSeg_00434E30> segs;
     bool GetNextSwitchPathSegment(std::deque<SwitchSeg_00434E30> *out, bool append);
 };

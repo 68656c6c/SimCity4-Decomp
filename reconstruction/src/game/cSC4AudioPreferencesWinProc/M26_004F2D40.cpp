@@ -1,9 +1,8 @@
-typedef unsigned char undefined;
 void  FUN_004f2d40();
 int FUN_004f2910(...);
 int FUN_004f2b70(...);
-extern undefined DAT_00b21a38;
-extern undefined DAT_00b21a39;
+extern unsigned char DAT_00b21a38;
+extern unsigned char DAT_00b21a39;
 
 #pragma code_seg(".text$004F2D40")
 void  FUN_004f2d40()

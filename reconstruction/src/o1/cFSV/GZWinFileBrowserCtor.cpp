@@ -25,23 +25,8 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZFont.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #include <string>
 #include <algorithm>
@@ -60,14 +45,6 @@ public:
 // interface side is named after the Mac symbols where the code agrees with
 // them (inferred), else numbered by vtable slot.
 
-// (a cRZString seen from outside: vptr, then the std::string's start/finish)
-struct cRZStringView
-{
-	void *vptr;
-	const char *start;
-	const char *finish;
-};
-
 // (the interface's selection record, filled by slot 90)
 struct cGZFileBrowserSelection
 {
@@ -76,13 +53,6 @@ struct cGZFileBrowserSelection
 	cIGZString *c;
 	cIGZString *d;
 	cIGZString *e;
-};
-
-// (a vector of 12-byte entries, seen by its start and finish)
-struct cFilterSetVector
-{
-	uint32_t start, finish, end;
-	int32_t Count() const { return ((int32_t)(finish - start)) / 12; }
 };
 
 class __declspec(novtable) cIGZWinFileBrowser : public cIGZUnknown
@@ -222,11 +192,6 @@ struct cBrowserEntryC
 	cIGZUnknown *b;
 	cBrowserStringM s1;   // +0x8
 };
-struct cFSV2 : std::vector<std::vector<uint32_t> >
-{
-	void Resize1(size_t n);   // 0x009A5A8A
-};
-struct cU32Vec { uint32_t *s, *f, *e; void PushBack(const uint32_t &x); /* 0x008FF785 (framework copy of vector<uint32_t>::push_back) */ };
 class cGZWinFileBrowser : public cIGZWinFileBrowser, public cGZWin
 {
 public:
@@ -400,53 +365,6 @@ protected:
 	uint8_t pad31D[3];
 	cBrowserEntryB selected;               // +0x320
 };
-
-// (the window manager's slot 9: posts a message by type; used by EndDialog)
-class cIGZWinMgrPost : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void PostTyped(uint32_t type, cIGZWin *win, uint32_t data) = 0;   // slot 9
-};
-
-// (controls: AsIGZWin sits at slot 3 for most, at slot 5 for the list controls)
-class cIGZCtlA : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
-};
-class cIGZCtlB : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0;
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 5
-};
-class cIGZCtlBtn : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual bool SetBuffer(cIGZBuffer *image) = 0;   // slot 17
-};
-class cIGZStringN : public cIGZUnknown
-{
-public:
-	virtual void FromCharN(const char *text, uint32_t length) = 0;   // slot 3
-};
-
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-struct cIGZProbe46 : Fill<0xb8 / 4> { virtual void m46() = 0; };
-struct cIGZProbe30 : Fill<0x78 / 4> { virtual uint32_t m30() = 0; };
-struct cIGZProbe5Win : Fill<0x14 / 4> { virtual cIGZUnknown *m5() = 0; };
-struct cIGZProbeA8 : Fill<0xa8 / 4> { virtual void ma8(uint32_t *a, uint32_t *b) = 0; };
-struct cIGZProbe27 : Fill<0x6c / 4> { virtual void m27(cIGZString *s, uint32_t i) = 0; };
-struct cRefPtr27 { cIGZProbe27 *p; bool IsSet() const { return p != 0; } cIGZProbe27 *operator->() const { return p; } };
 
 extern const char *gFBStr1;   // 0x00B17B0C
 extern const char *gFBStr2;   // 0x00B17B14

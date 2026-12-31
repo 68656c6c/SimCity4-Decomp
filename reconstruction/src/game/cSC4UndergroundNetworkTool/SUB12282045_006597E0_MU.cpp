@@ -152,5 +152,3 @@ void cSC4UndergroundNetworkTool_006597E0::AddCellPreview(tCellInfo_006597E0 *inf
 	}
 }
 #pragma code_seg()
-
-// submitted: alfrothull; model claude-opus-5-6

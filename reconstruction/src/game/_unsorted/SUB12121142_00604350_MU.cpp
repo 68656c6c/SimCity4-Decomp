@@ -26,4 +26,3 @@ bool Bit1_RectTestAny_00604350(const unsigned *bits, int pitch, const cBitRect_0
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

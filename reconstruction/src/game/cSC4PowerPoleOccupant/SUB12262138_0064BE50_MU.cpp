@@ -111,4 +111,3 @@ bool cSC4PowerPoleOccupant_0064BE50::GetWireCells(int index, tWireCellList_0064B
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

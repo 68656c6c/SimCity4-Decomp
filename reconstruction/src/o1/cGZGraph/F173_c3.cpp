@@ -4,10 +4,6 @@
 #include <stddef.h>
 #include "gzcom.h"
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 void __cdecl RZSTLFree(void *p);   // 0x0090CF63
 
 struct cRowsVecC3

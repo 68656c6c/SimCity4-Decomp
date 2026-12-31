@@ -134,4 +134,3 @@ void cSTEVolcanoLava_0075F090::PrepareForDisplay()
 	mLavaRect = lavaRect;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

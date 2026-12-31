@@ -11,7 +11,6 @@ typedef int int32_004B4DE0;
 
 bool ReadSerializablePtr_005D9730_004B4DE0(cIGZIStream *s, uint32_004B4DE0 clsid, void **out, int flags);
 cIGZIStream *ReadBool_005D9FA0_004B4DE0(cIGZIStream *s, bool *out);
-void *NewArray_005E55E0_004B4DE0(unsigned bytes);
 
 // cPoolRing_004B4DE0 block allocator (0x00B09588)
 struct cPoolNode_004B4DE0 { cPoolNode_004B4DE0 *next, *prev; void *data; unsigned count; };
@@ -145,7 +144,7 @@ bool cSC4TrafficNetworkMap_004B4DE0::Read(cIGZIStream &s)
 
     uint32_004B4DE0 tileSlots;
     s.GetUint32(tileSlots);
-    tiles = (NetworkTile_004B4DE0 **)NewArray_005E55E0_004B4DE0(tileSlots * 4);
+    tiles = (NetworkTile_004B4DE0 **)::operator new(tileSlots * 4);
     for (uint32_004B4DE0 i = 0; i < tileSlots; i++)
         tiles[i] = 0;
 
@@ -341,4 +340,3 @@ bool cSC4TrafficNetworkMap_004B4DE0::Read(cIGZIStream &s)
     return !s.GetError();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

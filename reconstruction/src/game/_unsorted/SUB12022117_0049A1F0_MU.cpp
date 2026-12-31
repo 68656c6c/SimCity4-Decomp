@@ -1,4 +1,3 @@
-//@@block 0049A1F0
 #include <vector>
 #include <set>
 #include "cIGZWinBtn.h"
@@ -17,7 +16,7 @@ public:
 class cGZWin {
 public:
     void Shutdown();
-    char pad_0xad[0x128];
+    char unknown_0x00[0x128];
 };
 class cSC4WinNetworkLotChooser_0049A1F0 : public cGZWin {
 public:
@@ -76,4 +75,3 @@ void cSC4WinNetworkLotChooser_0049A1F0::Shutdown()
     cGZWin::Shutdown();
 }
 #pragma code_seg()
-// submitted: exp-b; model claude-opus-5-5

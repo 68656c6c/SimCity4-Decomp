@@ -1,4 +1,3 @@
-//@@block 00461A10
 #include <vector>
 struct B267_00461A10 { unsigned char c; };
 template<> void _STL::vector<B267_00461A10, _STL::allocator<B267_00461A10> >::_M_clear();

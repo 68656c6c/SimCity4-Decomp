@@ -1,4 +1,3 @@
-//@@block 00511A90
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,8 +6,8 @@
 #include <string.h>
 #pragma intrinsic(strlen)
 typedef unsigned int uint;
-extern "C" void* FUN_0090cf54(unsigned);
-extern "C" void FUN_0090cf63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern "C" int FUN_009ef059(void (*)());
 extern "C" void FUN_00a7b3e0();
 extern "C" void* PTR_FUN_00a80810[];
@@ -23,7 +22,10 @@ struct SS {
 struct RZStr { void** vt; SS s; char* rc; };
 extern "C" RZStr DAT_00b22760;
 extern "C" uint DAT_00b22774;
-struct LotMgr { V4 V1 V1 virtual int v6(int, int, int); };
+struct LotMgr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual int v6(int, int, int); };
 struct City { V16 V16 V16 V16 V16 V4 V4 V4 V1 virtual int w(); virtual int h(); };
 extern "C" LotMgr* DAT_00b43d08;
 extern "C" City* DAT_00b43cec;
@@ -35,9 +37,16 @@ __forceinline int FastFloor(float x) {
     return i;
 }
 struct Aut {
-    V16 V4 V4 V4 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
     virtual char Flag(uint);
-    char pad_0xad[0x3c];
+    char unknown_0x04[0x3c];
     float x; float y; float z;
     RZStr* GetDebugFlagsText();
 };
@@ -50,7 +59,7 @@ RZStr* Aut::GetDebugFlagsText() {
         DAT_00b22760.s.b = 0;
         DAT_00b22760.s.e = 0;
         DAT_00b22760.s.c = 0;
-        char* p = (char*)FUN_0090cf54(8);
+        char* p = (char*)RZSTLAlloc(8);
         DAT_00b22760.s.b = p;
         DAT_00b22760.s.e = p;
         DAT_00b22760.s.c = p + 8;
@@ -65,7 +74,7 @@ RZStr* Aut::GetDebugFlagsText() {
         t.s.FUN_00407fa0("", "", &al);
         char* b = t.s.b;
         DAT_00b22760.s.FUN_00408a70(b, t.s.e, &al);
-        if (b) FUN_0090cf63(b);
+        if (b) RZSTLFree(b);
     }
     if (Flag(1)) DAT_00b22760.s.appendLit(" (remove)", &al);
     if (Flag(2)) DAT_00b22760.s.appendLit(" (self control)", &al);

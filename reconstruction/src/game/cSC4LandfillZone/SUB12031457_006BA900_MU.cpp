@@ -1,4 +1,3 @@
-//@@block 006BA900
 #include "cIGZOStream.h"
 struct BitGrid6BA_006BA900 {
     long x0, y0, x1, y1;
@@ -11,7 +10,7 @@ struct Entry6BA_006BA900 {
     long a0;
     unsigned long id4, id8;
     char bc, bd;
-    char pad_0xade[6];
+    char unknown_0x0e[6];
     unsigned long v14, v18;
     long pad1c;
 };
@@ -20,13 +19,13 @@ void __cdecl WriteRef_5d99a0_006BA900(cIGZOStream &s, void *p);
 class cSC4FloraSimulator6BA_006BA900 {
 public:
     void *vt0;
-    char pad_0xad4[8];
+    char unknown_0x04[8];
     BitGrid6BA_006BA900 *grid;
     unsigned long v10;
     unsigned long v14;
     unsigned long v18;
     Entry6BA_006BA900 *ebegin, *eend;
-    char pad_0xad24[5];
+    char unknown_0x24[5];
     bool b29;
     char pad_0x2a[0x44 - 0x2a];
     void *ref44;
@@ -67,4 +66,3 @@ bool cSC4FloraSimulator6BA_006BA900::Write(cIGZOStream &s)
     return !s.GetError();
 }
 #pragma code_seg()
-// submitted: wave19-a; model claude-opus-5-5

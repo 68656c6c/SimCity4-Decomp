@@ -1,4 +1,3 @@
-//@@block 007B3560
 struct gm1261_D_RC_007B3560 { gm1261_D_RC_007B3560(); virtual ~gm1261_D_RC_007B3560(); virtual unsigned AddRef(); virtual unsigned Release(); unsigned n; };
 struct gm1261_D_I_007B3560 { virtual bool QI_007B3560(unsigned, void **) = 0; };
 struct gm1261_D_X_007B3560 : gm1261_D_I_007B3560, gm1261_D_RC_007B3560 {

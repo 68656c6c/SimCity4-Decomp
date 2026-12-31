@@ -23,4 +23,3 @@ void FUN_00862A60_00862A60(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBuffe
     } while (--n);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -12,7 +12,7 @@ class cIGZNameService;
 
 struct cHost
 {
-	char pad_0xad[0x8];
+	char unknown_0x00[0x8];
 	cIGZUnknown *r8;
 	cIGZUnknown *rC;
 	cIGZUnknown *r10;
@@ -34,7 +34,7 @@ SLOTU(cIFwd54, 0xd8, void, (uint32_t))
 SLOTU(cIFwd47, 0xbc, void, (uint32_t))
 struct cForward
 {
-	char pad_0xad[0xc];
+	char unknown_0x00[0xc];
 	cIGZUnknown *rC;
 	cIGZUnknown *r10;
 	uint32_t Fwd63();           // 0x0094C3CD

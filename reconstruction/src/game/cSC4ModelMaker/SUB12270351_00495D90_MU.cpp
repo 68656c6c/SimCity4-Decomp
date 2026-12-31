@@ -9,7 +9,7 @@
 class cIGZCOM
 {
 public:
-	VFN4_00495D90(0x0)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10_00495D90();
 	virtual int GetClassObject(uint32_t classID, uint32_t interfaceID, void *object);
 };
@@ -140,4 +140,3 @@ void cSC4ModelMaker_00495D90::LoadVisibleModels()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

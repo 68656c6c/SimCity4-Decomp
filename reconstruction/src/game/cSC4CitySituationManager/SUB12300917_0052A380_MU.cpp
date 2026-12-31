@@ -209,4 +209,3 @@ void cSC4CitySituationManager::HandleSituationTriggered(cISC4CitySituationAdvice
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

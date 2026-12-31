@@ -1,4 +1,3 @@
-//@@block 0077A030
 struct G321A_0077A030 { virtual void d0(); virtual void AddRef(); };
 struct G321P_0077A030 { int a; int b; int c; int d; G321A_0077A030 *p; int e; };
 #pragma code_seg(".text$0077A030")

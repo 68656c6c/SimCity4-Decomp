@@ -1,4 +1,3 @@
-//@@block 00779060
 // cSC4ImportCityDialog_00779060::GZOnAttach, 0x779060: fills the tree with the cities of every region and of the
 // downloads directory.
 #include <string.h>
@@ -15,12 +14,6 @@
 #include "cISC4RegionalCity.h"
 
 
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot_,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-
 typedef std::list<cRZAutoRefCount<cISC4RegionalCity>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4RegionalCity> > > CityList_00779060;   // clear(): 0x411DF0
 
 // localized text looked up by resource key
@@ -35,27 +28,33 @@ private:
 };
 
 struct cIGZWinTreeView_00779060 {
-	V1 virtual uint32_t AddRef(); virtual uint32_t Release();
-	V16 V1
+	virtual void vfn_0x00(); virtual uint32_t AddRef(); virtual uint32_t Release();
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+	virtual void vfn_0x4c();
 	virtual int AddImage(const char *name, const cRZRect &source);   // +0x50
 };
 struct cISC4Region_00779060 {
-	V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual const cIGZString &GetName();                             // +0xc
-	V4
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void Init();                                             // +0x20
 	virtual void Shutdown();                                           // +0x24
-	V4 V1 V1 V1
+	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
 	virtual void GetAllCities(CityList_00779060 &cities);                        // +0x44
 };
 struct cISC4Nation {
-	V4 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual uint32_t GetRegionCount();                               // +0x18
-	V1
+	virtual void vfn_0x1c();
 	virtual cISC4Region_00779060 *GetCurrentRegion();                         // +0x20
-	V1 V1
+	virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual cISC4Region_00779060 *GetRegion(uint32_t index);                  // +0x2c
-	V1 V1 V1
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual const cIGZString &GetDownloadsDirectory();               // +0x3c
 };
 extern cISC4App *gSC4App_00779060;                                              // 0xB43C94
@@ -146,4 +145,3 @@ void cSC4ImportCityDialog_00779060::GZOnAttach()
 		(*city)->Shutdown();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

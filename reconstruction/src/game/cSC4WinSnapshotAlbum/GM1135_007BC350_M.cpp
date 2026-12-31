@@ -1,4 +1,3 @@
-//@@block 007BC350
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -25,8 +24,8 @@ struct Win7BC {
   virtual void S151(int v);
 };
 struct Obj7BC { V64 V4 virtual void S68(int a, int b); };
-struct Sub17BC { V1 V1 V1 virtual Obj7BC* Get3(); };
-struct Sub27BC { V1 V1 V1 virtual void S(float a, float b); };
+struct Sub17BC { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Obj7BC* Get3(); };
+struct Sub27BC { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void S(float a, float b); };
 struct View7BC : Win7BC {
   char pad_0x4[0x180 - 4];
   View7BC* FUN_007b6870();
@@ -34,9 +33,31 @@ struct View7BC : Win7BC {
   void FUN_007b6330(int a, int b);
   char FUN_007b63d0(int a);
 };
-struct Wcm7BC { V16 V16 virtual int S32(unsigned id); };
-struct Z7BC { V4 V4 V1 V1 V1 virtual void S11(int a); };
-struct Y7BC { V16 V16 virtual Z7BC* S32(); };
+struct Wcm7BC {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual int S32(unsigned id); };
+struct Z7BC {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void S11(int a); };
+struct Y7BC {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual Z7BC* S32(); };
 struct Res7BC { V64 V4 V4 V1 virtual int* Get(); };
 struct Mgr7BC { V16 V16 V16 V4 V4 V4 V1 V1 virtual void S62(void* p); };
 struct Buf7BC {
@@ -46,7 +67,6 @@ struct Buf7BC {
 };
 extern "C" Wcm7BC* FUN_00913c72();
 extern "C" Y7BC* FUN_00913c46();
-extern "C" void* FUN_005e55e0(unsigned n);
 extern "C" int FUN_009efb59(int t);
 extern "C" Res7BC* FUN_005f95e0(unsigned a, unsigned b, unsigned c);
 extern "C" Mgr7BC* DAT_00b43c94;
@@ -106,7 +126,7 @@ char Album7BC::on_init(Win7BC* win)
         {
             x->AddRef();
         }
-        void* mem = FUN_005e55e0(0x180);
+        void* mem = operator new(0x180);
         m20 = mem ? ((View7BC*)mem)->FUN_007b6870() : 0;
         m20->AddRef();
         p->AddChild(m20);

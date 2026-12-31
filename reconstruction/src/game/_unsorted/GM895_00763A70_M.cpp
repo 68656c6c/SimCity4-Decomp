@@ -1,13 +1,13 @@
-//@@block 00763A70
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct DeptG12 { __int64 v; char pad_0xad[0x20]; };
+struct DeptG12 { __int64 v; char unknown_0x08[0x20]; };
 extern DeptG12 DAT_00b0d8d0[7];
-struct Fund12 { V4 V1 V1 virtual __int64 f6(); V4 V4 V1 virtual __int64 f16(); virtual __int64 f17(); };
+struct Fund12 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual __int64 f6();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c();
+    virtual __int64 f16(); virtual __int64 f17(); };
 struct BudUI12 { char pad_u1[0x14]; Fund12* f; char pad_u2[8]; __int64 m20; char Set(int id, __int64 v); void Update(); };
 #pragma code_seg(".text$00763A70")
 void BudUI12::Update()

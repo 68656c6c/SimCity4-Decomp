@@ -1,4 +1,3 @@
-//@@block 004404F0
 #include <vector>
 struct Cell_04F0_004404F0 { int a, b; bool done; };
 struct T_04F0_004404F0 {

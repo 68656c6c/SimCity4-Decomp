@@ -241,4 +241,3 @@ void cSC4ModelMaker_00495B00::DoZoomAndRotationChange(int fromZoom, int fromRota
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

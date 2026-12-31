@@ -1,4 +1,3 @@
-//@@block 00600200
 int __cdecl strncasecmp_a044f0_00600200(const char *, const char *, unsigned int);
 #include <string>
 #include <algorithm>

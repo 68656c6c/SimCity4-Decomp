@@ -5,11 +5,11 @@ struct G146A_005744A0 { void F(); };
 struct G146B_005744A0 { void F(); };
 struct G146C_005744A0 { int b, e; void F(int, int); };
 struct G146W_005744A0 {
-    char pad_0xad0[0xc]; char buf[0x28]; unsigned char on;
+    char unknown_0x00[0xc]; char buf[0x28]; unsigned char on;
     char pad_0x35[0xa8c - 0x35]; G146A_005744A0 a;
-    char pad_0xad2[0xaa0 - 0xa8c - 1]; G146B_005744A0 b2;
-    char pad_0xad3[0xab4 - 0xaa0 - 1]; G146B_005744A0 b1;
-    char pad_0xad4[0xac8 - 0xab4 - 1]; G146C_005744A0 c;
+    char unknown_0xa8d[0xaa0 - 0xa8c - 1]; G146B_005744A0 b2;
+    char unknown_0xaa1[0xab4 - 0xaa0 - 1]; G146B_005744A0 b1;
+    char unknown_0xab5[0xac8 - 0xab4 - 1]; G146C_005744A0 c;
     void Done();
     bool Shutdown();
 };

@@ -27,4 +27,3 @@ bool cGZWinGrid::SetDefaultFontColorByRows(uint32_t value, int32_t index, int32_
 }
 
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

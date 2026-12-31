@@ -134,4 +134,3 @@ void cSC4LotDeveloper_006C5210::ChangeBuilding(cISC4Lot *lot, uint32_t buildingT
 	lot->SetState(3, 0, 0);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

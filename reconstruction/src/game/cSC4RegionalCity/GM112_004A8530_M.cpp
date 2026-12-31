@@ -1,4 +1,4 @@
-struct G112_Node_004A8530 { char pad_0xad[0x14]; int val; };
+struct G112_Node_004A8530 { char unknown_0x00[0x14]; int val; };
 struct G112_Tree_004A8530 {
     G112_Node_004A8530 *end;
     void Find_00497520(G112_Node_004A8530 **out, int *k);

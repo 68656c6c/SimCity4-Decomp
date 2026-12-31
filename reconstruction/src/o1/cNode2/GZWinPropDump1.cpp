@@ -1835,4 +1835,3 @@ template<int N> struct cDumpAnchor
 	}
 };
 template struct cDumpAnchor<0>;
-// submitted: noratheexplora; model Claude Opus 5.6

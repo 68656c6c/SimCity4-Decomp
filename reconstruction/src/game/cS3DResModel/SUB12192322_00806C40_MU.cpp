@@ -250,5 +250,3 @@ bool cS3DResModel_00806C40::GetModelFrame(uint32_t frame, cS3DModelData_00806C40
 	return false;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.5

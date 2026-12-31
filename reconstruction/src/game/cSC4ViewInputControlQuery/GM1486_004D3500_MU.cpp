@@ -1,22 +1,24 @@
-//@@block 004D3500
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Q4_004D3500 { int a, b, c, d; };
 struct IVar_004D3500 { V1 virtual void AddRef(); virtual void Release(); V16 V4 V1 V1 V1 virtual void SetInt(int v); V16 V16 V4 V4 V4 V1 V1 virtual int* GetPtr(); };
 struct IProp_004D3500 { V16 V16 V16 virtual Q4_004D3500* GetQuad(); V4 V1 virtual void SetQuad(Q4_004D3500* q); V16 V16 V16 V4 V4 V1 V1 virtual bool GetVar(unsigned id, IVar_004D3500** out); virtual void SetVar(unsigned id, IVar_004D3500* v); };
-struct IPtr_004D3500 { V1 V1 virtual void Release(); virtual IProp_004D3500* GetProp(); };
+struct IPtr_004D3500 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual IProp_004D3500* GetProp(); };
 struct ISrc_004D3500 { V16 V16 V4 V1 virtual bool Get(unsigned id, unsigned key, IPtr_004D3500** out); };
 struct IOccW_004D3500 { V16 V16 V4 V4 V1 virtual unsigned GetX(); };
-struct IMgrW_004D3500 { V4 V4 V4 V1 V1 virtual IOccW_004D3500* Find(unsigned id); };
+struct IMgrW_004D3500 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual IOccW_004D3500* Find(unsigned id); };
 struct RZVarC_004D3500 { IVar_004D3500* Ctor(); };
 extern IMgrW_004D3500* g_b43d08_004D3500;
 unsigned __cdecl GetBuildingWealth_004D3500(IOccW_004D3500* occ);
 bool __cdecl SetPerfMeter_004D3500(ISrc_004D3500* src, unsigned id, float v);
-void* __cdecl OpNew5e55e0_004D3500(unsigned n);
 #pragma code_seg(".text$004D3500")
 bool __cdecl SetOrGetRCIBuildingWealthLevel_004D3500(ISrc_004D3500* src, unsigned id, bool set, unsigned occId)
 {
@@ -56,7 +58,7 @@ bool __cdecl SetOrGetRCIBuildingWealthLevel_004D3500(ISrc_004D3500* src, unsigne
                     }
                     else
                     {
-                        void* m = OpNew5e55e0_004D3500(0x14);
+                        void* m = operator new(0x14);
                         v = m ? ((RZVarC_004D3500*)m)->Ctor() : 0;
                         v->AddRef();
                         v->SetInt(q.a);
@@ -64,8 +66,7 @@ bool __cdecl SetOrGetRCIBuildingWealthLevel_004D3500(ISrc_004D3500* src, unsigne
                     }
                     int d = q.c - q.a;
                     q.a += (int)(d - a * d);
-                    Q4_004D3500* a_87 = &q;
-                    p->GetProp()->SetQuad(a_87);
+                    p->GetProp()->SetQuad(&q);
                 }
                 bool r = SetPerfMeter_004D3500(src, id, b);
                 if (p)

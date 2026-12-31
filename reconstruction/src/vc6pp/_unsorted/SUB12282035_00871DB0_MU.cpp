@@ -25,4 +25,3 @@ void MssReflectionToLpc_00871DB0(float *reflection, float *lpc)
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

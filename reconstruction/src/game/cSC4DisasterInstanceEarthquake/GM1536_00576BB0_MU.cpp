@@ -1,28 +1,33 @@
-//@@block 00576BB0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Ref57_00576BB0 { V1 virtual unsigned AddRef(); };
-struct X57b_00576BB0 { V1 };
+struct Ref57_00576BB0 { virtual void vfn_0x00(); virtual unsigned AddRef(); };
+struct X57b_00576BB0 { virtual void vfn_0x00(); };
 struct X57_00576BB0 : Ref57_00576BB0 { int f4; };
 struct D57_00576BB0 : X57_00576BB0, X57b_00576BB0 { };
-struct Listen57_00576BB0 { V1 };
-struct Mgr57_00576BB0 { V4 V1 V1 V1 virtual X57b_00576BB0 *Get(unsigned); virtual void Remove(Listen57_00576BB0 *);
-  V4 virtual void Add(Listen57_00576BB0 *, int, int, int, int, int); };
+struct Listen57_00576BB0 { virtual void vfn_0x00(); };
+struct Mgr57_00576BB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual X57b_00576BB0 *Get(unsigned); virtual void Remove(Listen57_00576BB0 *);
+  virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void Add(Listen57_00576BB0 *, int, int, int, int, int); };
 struct City57_00576BB0 {
   V16 V16 V16 V16 V4 V4 virtual Mgr57_00576BB0 *GetMgr(); V4 V4 V1 V1 V1 virtual Ref57_00576BB0 *GetA(); virtual Ref57_00576BB0 *GetB();
   V1 V1 V1 virtual float GetSizeX(); virtual float GetSizeZ(); V4 virtual void PosToCell(float, float, int *, int *); };
 struct App57_00576BB0 { V16 V16 V16 V16 V4 V1 virtual void Register(void (*)(void), int); };
-struct ATM57_00576BB0 { V4 V1 virtual void Use(void *, int); };
+struct ATM57_00576BB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Use(void *, int); };
 extern App57_00576BB0 *g57_app_00576BB0;
 extern City57_00576BB0 *g57_city_00576BB0;
 extern bool g57_tuningRead_00576BB0;
 void TuningCallback57_00576BB0();
 void ReadTuningParameters57_00576BB0();
 ATM57_00576BB0 *ATM57get_00576BB0();
-struct B0_57_00576BB0 { V1 int f4; };
+struct B0_57_00576BB0 { virtual void vfn_0x00(); int f4; };
 struct cSC4DisasterInstanceEarthquake_00576BB0 : B0_57_00576BB0, Listen57_00576BB0 {
   int m0c; bool active; int state; D57_00576BB0 *m18; Ref57_00576BB0 *m1c; Ref57_00576BB0 *m20; int m24;
   float px, pz, maxX, maxZ; float stateTime; int m3c;

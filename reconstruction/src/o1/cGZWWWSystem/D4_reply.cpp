@@ -9,10 +9,6 @@
 
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx4 {};
-template <int N> struct Fill4 : Fill4<N - 1> { virtual void f(Idx4<N>) = 0; };
-template <> struct Fill4<0> {};
-
 // ---- vcall helpers (work/d7/prelude.txt) ----
 #define VF(t, o) (*(t *)((char *)this + (o)))
 
@@ -45,7 +41,7 @@ template <int O, class R, class A, class B, class C, class D, class E, class F, 
 template <int O, class R, class A, class B, class C, class D, class E, class F, class G, class H, class I, class J, class K> __forceinline R vcall(void *o, A a, B b, C c, D d, E e, F f, G g, H h, I i, J j, K k) { return ((VT11<O, R, A, B, C, D, E, F, G, H, I, J, K> *)o)->s(a, b, c, d, e, f, g, h, i, j, k); }
 
 #define AT(t, p, o) (*(t *)((char *)(p) + (o)))
-struct cRZFileLocalN { cRZFileLocalN(const void *name); ~cRZFileLocalN(); bool Open(unsigned a, unsigned b, unsigned c); bool Write(const void *p, unsigned n); bool Close(); int Length(); bool Read(void *p, unsigned n); char pad_0xad[0x80]; };
+struct cRZFileLocalN { cRZFileLocalN(const void *name); ~cRZFileLocalN(); bool Open(unsigned a, unsigned b, unsigned c); bool Write(const void *p, unsigned n); bool Close(); int Length(); bool Read(void *p, unsigned n); char unknown_0x00[0x80]; };
 struct sElemC { char b[0x50]; sElemC(); ~sElemC(); void Assign(const sElemC *o); };   // 0x8F7284, 0x8F729B, 0x8F80F2 (copy-assign)
 struct sListIt { void *node; sListIt() {} sListIt(void *n) { node = n; } sListIt(const sListIt &o) { node = o.node; } };
 struct sListC { void Erase(sListIt *out, sListIt it); };   // 0x8F7451
@@ -55,7 +51,7 @@ void RZStringToStd(cRZString *in, std::string *out);   // 0x90F31B (cdecl)
 struct cBackend
 {
 	bool OnReply(void *msg);
-	char pad_0xad[0x80];
+	char unknown_0x00[0x80];
 };
 
 #pragma code_seg(".text$008F815F")
@@ -119,5 +115,3 @@ bool cBackend::OnReply(void *msg)
 #pragma code_seg()
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cGZWWWSystem/D4_reply.cpp

@@ -1,19 +1,20 @@
-//@@block 0069EF90
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct R69_0069EF90 {
-    V1
+    virtual void vfn_0x00();
     virtual void AddRef();
-    V4 V1 V1 V1 V1 V1
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28();
     virtual void pad_0069EF90();
 };
 struct E69_0069EF90 {
-    V1
+    virtual void vfn_0x00();
     virtual void AddRef();
-    V1 V1 V1 V1
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual R69_0069EF90 *s6(int, int);
 };
 struct G69_0069EF90 {
@@ -31,18 +32,17 @@ struct G69_0069EF90 {
     virtual E69_0069EF90 *s56();
 };
 struct M69_0069EF90 {
-    V1
+    virtual void vfn_0x00();
     virtual void AddRef();
-    V1 V1 V1
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void s5(void *, unsigned);
 };
-extern "C" void FUN_0090cf63_0069EF90(void *);
+void RZSTLFree(void *block);
 extern void *PTR_00a80810_0069EF90[];
-void *FUN_005e55e0_0069EF90(unsigned);
-struct Grid69_0069EF90 : G69_0069EF90 { char body[0x40]; Grid69_0069EF90(unsigned); void *operator new(unsigned n) { return FUN_005e55e0_0069EF90(n); } };
+struct Grid69_0069EF90 : G69_0069EF90 { char body[0x40]; Grid69_0069EF90(unsigned); void *operator new(unsigned n) { return ::operator new(n); } };
 struct S69_0069EF90 {
     void **vt;
-    struct Inner_0069EF90 { char *b, *e, *c; ~Inner_0069EF90() { if (b) FUN_0090cf63_0069EF90(b); } } s;
+    struct Inner_0069EF90 { char *b, *e, *c; ~Inner_0069EF90() { if (b) RZSTLFree(b); } } s;
     int rc;
     S69_0069EF90(const char *);   // 0x408480
     ~S69_0069EF90() { vt = PTR_00a80810_0069EF90; }
@@ -53,8 +53,8 @@ extern M69_0069EF90 *DAT_00b43ccc_0069EF90;
 extern G69_0069EF90 *DAT_00b43cec_0069EF90;
 extern G69_0069EF90 *DAT_00b43d68_0069EF90;
 struct C69_0069EF90 {
-    void *vt; char m4[8]; char m0c; char pad_0xad0d[7]; G69_0069EF90 *m14; G69_0069EF90 *m18; M69_0069EF90 *m1c; char pad_0xad20[8];
-    R69_0069EF90 *m28; R69_0069EF90 *m2c; unsigned char m30; char pad_0xad31[3]; G69_0069EF90 *m34; G69_0069EF90 *m38;
+    void *vt; char m4[8]; char m0c; char unknown_0x0d[7]; G69_0069EF90 *m14; G69_0069EF90 *m18; M69_0069EF90 *m1c; char unknown_0x20[8];
+    R69_0069EF90 *m28; R69_0069EF90 *m2c; unsigned char m30; char unknown_0x31[3]; G69_0069EF90 *m34; G69_0069EF90 *m38;
     bool Init();
 };
 #pragma code_seg(".text$0069EF90")

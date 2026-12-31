@@ -1,7 +1,6 @@
-//@@block 00647CC0
 // rewrite: hashtable<uint, cSC4NetworkCellInfo>::_M_copy_from (STLport form)
 #include <vector>
-extern "C" void *FUN_0090cf54_00647CC0(int);
+void *RZSTLAlloc(unsigned size);
 struct Info_647C_00647CC0 {
     char d[0xbc];
     Info_647C_00647CC0(const Info_647C_00647CC0 &o);
@@ -21,7 +20,7 @@ struct HT_647C_00647CC0 {
     unsigned int num;
     Node_647C_00647CC0 *new_node_00647CC0(const Val_647C_00647CC0 &v)
     {
-        Node_647C_00647CC0 *n = (Node_647C_00647CC0 *)FUN_0090cf54_00647CC0(sizeof(Node_647C_00647CC0));
+        Node_647C_00647CC0 *n = (Node_647C_00647CC0 *)RZSTLAlloc(sizeof(Node_647C_00647CC0));
         n->next = 0;
         new (&n->val) Val_647C_00647CC0(v);
         return n;

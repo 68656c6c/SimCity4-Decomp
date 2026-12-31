@@ -1,5 +1,4 @@
-//@@block 0070C540
-void FUN_0090cf63_0070C540(int);
+void RZSTLFree(void *block);
 struct MA_0070C540 { void FUN_004638b0(); };
 struct MB_0070C540 { void FUN_007075c0(); };
 struct MSub_0070C540 {
@@ -8,7 +7,7 @@ struct MSub_0070C540 {
     __forceinline void Fini() {
         ((MA_0070C540*)b)->FUN_004638b0();
         ((MB_0070C540*)&v)->FUN_007075c0();
-        if (v) FUN_0090cf63_0070C540(v);
+        if (v) RZSTLFree((void *)v);
     }
 };
 struct MVal_0070C540 { MSub_0070C540 a, b; void FUN_0070a370(); };

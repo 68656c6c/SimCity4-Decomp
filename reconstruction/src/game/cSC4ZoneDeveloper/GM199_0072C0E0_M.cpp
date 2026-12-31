@@ -14,8 +14,8 @@ struct G199M_0072C0E0 {
   }
 };
 struct G199Z_0072C0E0 {
-  char pad_0xad[0x38]; G199I_0072C0E0 *f38; char pad_0xad2[0xc]; G199I_0072C0E0 *f48, *f4c;
-  char pad_0xad3[0x88]; G199M_0072C0E0 m0d8; int pad4; G199M_0072C0E0 m0e4;
+  char unknown_0x00[0x38]; G199I_0072C0E0 *f38; char unknown_0x3c[0xc]; G199I_0072C0E0 *f48, *f4c;
+  char unknown_0x50[0x88]; G199M_0072C0E0 m0d8; int pad4; G199M_0072C0E0 m0e4;
   void ClearHighlight();
 };
 #pragma code_seg(".text$0072C0E0")

@@ -1,4 +1,3 @@
-//@@block 004ED8A0
 extern int PTR_FUN_00a80810_004ED8A0;
 template <class T> struct W_prmw_004ED8A0 { T v; W_prmw_004ED8A0() {} W_prmw_004ED8A0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_004ED8A0 &operator=(T x) { v = x; return *this; } };
 struct Tag_004ED8A0_004ED8A0 {};

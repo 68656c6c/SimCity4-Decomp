@@ -1,7 +1,10 @@
 template<int N> struct Idx_G1747_0079A1E0 {};
 template<int N> struct Fill_G1747_0079A1E0 : Fill_G1747_0079A1E0<N-1> { virtual void f(Idx_G1747_0079A1E0<N>); };
 template<> struct Fill_G1747_0079A1E0<0> { virtual void f(Idx_G1747_0079A1E0<0>); };
-struct Sub_G1747_0079A1E0 : Fill_G1747_0079A1E0<6> { virtual void m1c(); };
+struct Sub_G1747_0079A1E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void m1c(); };
 struct W_G1747_0079A1E0 : Fill_G1747_0079A1E0<0x170/4 - 1> {
     virtual void m170_0079A1E0();
     void Base_0099BE1E_0079A1E0(); // 0x0099BE1E

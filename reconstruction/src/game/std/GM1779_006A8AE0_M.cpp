@@ -1,4 +1,3 @@
-//@@block 006A8AE0
 // @place 006A8AE0 ??$__introsort_loop@PAKKHUG14c_Cmp@@@_STL@@YAXPAK00HUG14c_Cmp@@@Z
 #include <set>
 #include <algorithm>

@@ -7,4 +7,3 @@ float G115_007F6D70_007F6D70(float x, unsigned b)
     int *p = (int *)&x; *p = q * b; return (float)*p;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -112,4 +112,3 @@ void cSC4Simulator_00704450::CollectAgentNames(NameVector_00704450 &out)
 	while (--left);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

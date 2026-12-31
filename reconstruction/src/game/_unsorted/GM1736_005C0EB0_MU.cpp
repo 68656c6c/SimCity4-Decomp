@@ -1,5 +1,4 @@
 // 005C0EB0: string member in a non-polymorphic base (MSVC puts vfptr first, string at +4, constructed before the vptr store); rc zeroed in the derived body
-//@@block 005C0EB0
 void *__cdecl F5E55E0_005C0EB0_005C0EB0(unsigned n);
 struct Thr_005C0EB0_005C0EB0 { int d[2]; Thr_005C0EB0_005C0EB0(); };
 struct Cs_005C0EB0_005C0EB0 { int d[2]; Cs_005C0EB0_005C0EB0(); };

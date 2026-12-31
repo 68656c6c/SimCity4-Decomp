@@ -495,4 +495,3 @@ void cSC4ViewInputControlPlaceLot_004C0680::CreatePreview()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

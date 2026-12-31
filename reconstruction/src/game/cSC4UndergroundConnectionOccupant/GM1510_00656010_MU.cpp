@@ -1,4 +1,3 @@
-//@@block 00656010
 // cSC4UndergroundConnectionOccupant::CreateFloor (rewrite)
 #include <vector>
 struct sVF_V3F_C4UB_T2F_00656010 { float x, y, z; unsigned char r, g, b, a; float u, v; };
@@ -19,20 +18,20 @@ struct Prim656_00656010 {
     virtual void p32_00656010(); virtual void p33_00656010(); virtual void p34_00656010(); virtual void p35_00656010(); virtual void p36_00656010(); virtual void p37_00656010(); virtual void p38_00656010(); virtual void p39_00656010();
     virtual void p40_00656010(); virtual void p41_00656010();
     virtual void SetBounds_00656010(float* lo, float* hi);
-    char pad_0xad4[0x2b];
+    char unknown_0x04[0x2b];
     unsigned char flags2f;
-    char pad_0xad30[0xc];
+    char unknown_0x30[0xc];
 };
 struct Sec656_00656010 : public virtual VBase656_00656010 { };
 class Occ656_00656010 : public Prim656_00656010, public Sec656_00656010 {
 public:
-    char pad_0xad40[0x60];
+    char unknown_0x40[0x60];
     std::vector<sVF_V3F_C4UB_T2F_00656010> verts;
     char pad_0xac[0xc8 - 0xac];
     int noFloor;
     char pad_0xcc[0x17c - 0xcc];
     bool boundsSet;
-    char pad_0xad17d[3];
+    char unknown_0x17d[3];
     float lo[3];
     float hi[3];
     char pad_0x198[0x1d0 - 0x198];

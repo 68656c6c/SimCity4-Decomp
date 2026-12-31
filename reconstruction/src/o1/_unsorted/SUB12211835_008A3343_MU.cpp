@@ -138,4 +138,3 @@ void *New_T1Cache_008A3343(tsiMemObject_008A3343 *mem, short value)
 	return t;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

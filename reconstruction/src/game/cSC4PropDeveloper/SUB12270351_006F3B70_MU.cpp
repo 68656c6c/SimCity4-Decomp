@@ -183,4 +183,3 @@ void cSC4PropDeveloper_006F3B70::HandleInsertOccupant(cISC4Occupant *occupant)
 	prop->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

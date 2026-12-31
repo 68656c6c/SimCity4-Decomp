@@ -18,4 +18,3 @@ bool __stdcall IsInsideBounds_0047B2A0_0047B2A0(const BoundedObject_0047B2A0 *ob
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,5 +1,4 @@
 #include "cRZTimer.h"
-//@@block 00565160
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,12 +6,18 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 #define GV_00565160(T,a) (*(T*)(a))
-struct Pr_00565160 { V4 V1 V1 virtual void *f18(); };
+struct Pr_00565160 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void *f18(); };
 struct P { int m0; int m4; int m8; };
 struct T { P *Get(); };
 struct Grp_00565160 { char p[0xc]; T *mc; char pad_0x10[0x54]; P *m64;
     P *params() { if (m64) return m64; if (mc) return mc->Get(); return 0; } };
-struct Sub_00565160 { V4 V1 V1 V1 virtual unsigned kind(); };
+struct Sub_00565160 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual unsigned kind(); };
 struct Av_00565160 {
     V1 virtual void addref(); virtual void release(); V1 V1 virtual Pr_00565160 *f14(); V16 V16 V1
     virtual void f9c(void *);
@@ -24,11 +29,14 @@ struct Win {
     V1 V1 V1 virtual void *f0c(); V4 virtual void f20(int); V1 V1 virtual void f2c(int, int); virtual bool f30(); virtual bool f34();
     V16 V4 V4 V1 V1 V1 virtual void fa4(unsigned); V4 V4 V4 V1 virtual void fdc(int);
 };
-struct X { V4 V1 virtual void f14(int); };
+struct X {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f14(int); };
 struct Xs_00565160 { V64 V4 V4 virtual X *f120(); };
-struct Rel_00565160 { V1 V1 virtual void release(); };
+struct Rel_00565160 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void release(); };
 struct RP_00565160 { Rel_00565160 *p; void clear() { Rel_00565160 *q = p; if (q) { p = 0; q->release(); } } };
-struct SL_00565160 { V1 V1 V1 virtual void f0c(void *, unsigned); V1 virtual void f14(int); V1 virtual void f1c(int); virtual void f20(int); virtual void f24(int); };
+struct SL_00565160 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void f0c(void *, unsigned); virtual void vfn_0x10(); virtual void f14(int); virtual void vfn_0x18(); virtual void f1c(int); virtual void f20(int); virtual void f24(int); };
 struct Wnd_00565160 { V16 V16 V1 V1 virtual void f88(Av_00565160 *); };
 struct Trk_00565160 { int Track(void *, int, int, int); };
 struct Cy_00565160 { char p[0xf10]; unsigned char level; };

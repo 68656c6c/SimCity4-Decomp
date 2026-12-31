@@ -54,4 +54,3 @@ struct IdHash { unsigned operator()(unsigned id) const { return id; } };
 typedef std::hash_map<unsigned, int, IdHash, std::equal_to<unsigned>, PoolAllocator<std::pair<const unsigned, int> > > IdMap;
 template <int N> struct IdMapUser { IdMap map; void Resize(unsigned count) { map.resize(count); } };
 template struct IdMapUser<0>;
-// submitted: noratheexplora; model Claude Opus 5.6

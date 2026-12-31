@@ -3,9 +3,6 @@
 #include "cIGZCOM.h"
 #include "cIGZFramework.h"
 #include "cGZWin.h"
-#define SLOT_(n) virtual void vfn_##n();
-#define SLOT_007C1670(n) SLOT_(n)
-#define SLOT4_007C1670(n) SLOT_007C1670(n##0) SLOT_007C1670(n##4) SLOT_007C1670(n##8) SLOT_007C1670(n##c)
 
 class cIGZString;
 struct cGZBufferFormat_007C1670
@@ -18,7 +15,8 @@ class cIGZBuffer : public cIGZUnknown
 {
 public:
 	virtual bool Init(int width, int height, cGZBufferFormat_007C1670 format);            // +0x0c
-	SLOT4_007C1670(0x1) SLOT_007C1670(0x20)
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20();
 	virtual uint32_t Width();                                                    // +0x24
 	virtual uint32_t Height();                                                   // +0x28
 };
@@ -50,7 +48,7 @@ bool Resample_007C1670(cIGZBuffer *target, cIGZBuffer *source);                 
 class cIGZWinBMP_007C1670                           // at +0xd8
 {
 public:
-	SLOT4_007C1670(0x0)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void SetBMP_007C1670(cIGZBuffer *buffer);                                     // +0x10
 };
 class cGZWinBMP_007C1670 : public cGZWin, public cIGZWinBMP_007C1670                                   // 0xfc bytes
@@ -61,7 +59,9 @@ public:
 class cIGZWinBMPView_007C1670                       // at +0xfc
 {
 public:
-	SLOT4_007C1670(0x0) SLOT4_007C1670(0x1) SLOT_007C1670(0x20) SLOT_007C1670(0x24) SLOT_007C1670(0x28)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void SetBMP_007C1670(cIGZBuffer *buffer);                                     // +0x2c
 	virtual bool SetBMPFromFile(const cIGZString &path);                         // +0x30
 };
@@ -76,7 +76,7 @@ public:
 class cIGZGimexFactory_007C1670 : public cIGZUnknown
 {
 public:
-	SLOT_007C1670(0x0c)
+	virtual void vfn_0x0c();
 	virtual bool LoadFromFile(const cIGZString &path, cIGZBuffer **buffer, int format);  // +0x10
 };
 extern cIGZGimexFactory_007C1670 *gGimexFactory_007C1670;                                              // 0x00B4E1DC
@@ -132,4 +132,3 @@ bool cWinBMPView_007C1670::SetBMPFromFile(const cIGZString &path)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

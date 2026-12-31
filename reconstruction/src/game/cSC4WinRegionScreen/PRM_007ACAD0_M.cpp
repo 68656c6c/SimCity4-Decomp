@@ -1,4 +1,3 @@
-//@@block 007ACAD0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -20,10 +19,21 @@ struct Timer { unsigned FUN_00890198(); void FUN_0089058f(); };
 struct W { V16 V16 V4 V4 virtual unsigned fa0(); };
 W* FUN_00913c72();
 struct Ent { V16 V16 V4 V4 V1 V1 V1 virtual char fac(); };
-struct Reg { V4 V4 V1 V1 V1 virtual Ent** f2c(int, int); };
-struct Sub { V4 V4 virtual Reg* f20(); };
+struct Reg {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual Ent** f2c(int, int); };
+struct Sub {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual Reg* f20(); };
 struct App { V16 V16 V1 V1 virtual Sub* f88(); };
-struct Snd { V4 V4 V1 V1 V1 virtual void f2c(int, int, int, int, int); };
+struct Snd {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void f2c(int, int, int, int, int); };
 extern Snd* DAT_00b43cb8;
 extern App* DAT_00b43c94;
 struct Scr { V64 V64 V4 V4 V4 V1 V1 V1 virtual void f23c(int, int);
@@ -65,8 +75,7 @@ char Scr::GZOnMouseDownL(int x, int y, int fl)
         FUN_007abdf0(-1);
         view->FUN_007b2430(1);
         view->FUN_007b2410(0, 1);
-        bool a_2 = i1a8 == 1;
-        view->FUN_007b30b0(a_2, 0);
+        view->FUN_007b30b0(i1a8 == 1, 0);
         Ent** e = reg->f2c(sel->x, sel->z);
         if (e && (*e)->fac())
         {

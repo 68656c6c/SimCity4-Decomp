@@ -1,13 +1,8 @@
 #include "cRZTimer.h"
-//@@block 004F53E0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct IUnkR { V1 virtual void AddRef(); virtual void Release(); };
-struct IFramework { V1 V1 V1 virtual void f0c(void* a); V1 virtual bool GetSystemService(unsigned clsid, unsigned iid, void** out); V1 V1 V1 virtual void f24(void* a); };
+struct IUnkR { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
+struct IFramework { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void f0c(void* a); virtual void vfn_0x10(); virtual bool GetSystemService(unsigned clsid, unsigned iid, void** out);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void f24(void* a); };
 IFramework* RZGetFramework();
 struct SndSysPtr {
     IUnkR* p;
@@ -26,7 +21,7 @@ struct AutoRefU {
 struct AutoRefM { IUnkR* p; AutoRefM& operator=(IUnkR* q); };
 extern AutoRefU g_snd_b21aec;
 struct cSC4AudioScapeManager {
-    char pad_0xad0[4]; char m4[8]; AutoRefU mc; AutoRefM m10; bool m14; char pad_0xad15[0xb]; cRZTimer m20;
+    char unknown_0x00[4]; char m4[8]; AutoRefU mc; AutoRefM m10; bool m14; char unknown_0x15[0xb]; cRZTimer m20;
     bool Init();
 };
 #pragma code_seg(".text$004F53E0")

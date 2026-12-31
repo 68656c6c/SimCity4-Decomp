@@ -1,10 +1,9 @@
-//@@block 0075E670
 struct G192O_0075E670 {
   virtual void v0(); virtual void v1(); virtual void Rel(); virtual void v3();
   virtual void V4(int a);
 };
 struct G192N_0075E670 { int color; G192N_0075E670 *parent, *left, *right; int key, pad; G192O_0075E670 *val; };
-void __cdecl G192Fr_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct G192Tr_0075E670 {
   G192N_0075E670 *head; int cnt;
   void Erase_0075E1F0(G192N_0075E670 *n);
@@ -44,7 +43,7 @@ void G192T_0075E670::RemoveSteam()
     while (x != 0) {
       p->Erase_0075E1F0(x->right);
       G192N_0075E670 *y = x->left;
-      G192Fr_0090CF63(x);
+      RZSTLFree(x);
       x = y;
     }
     p->head->left = p->head;

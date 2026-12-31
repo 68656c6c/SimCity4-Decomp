@@ -1,4 +1,3 @@
-//@@block 00569E70
 // cSC4Watercraft_00569E70: tips the draw transform about the side axis, by an angle that follows the speed (member names inferred).
 #include <math.h>
 #pragma intrinsic(sin, cos, sqrt)
@@ -154,4 +153,3 @@ void cSC4Watercraft_00569E70::ApplyPitch(cS3DTransform_00569E70 *transform)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

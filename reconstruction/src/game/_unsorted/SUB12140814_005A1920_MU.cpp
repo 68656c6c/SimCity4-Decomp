@@ -1,4 +1,3 @@
-//@@block 005A1920
 struct A1Str_005A1920 {
     char *b; char *e; char *c;
     void copy(const A1Str_005A1920 &o);
@@ -45,4 +44,3 @@ A1El_005A1920 *A1Vec_005A1920::insert(A1El_005A1920 *pos, const A1El_005A1920 &x
     return first + n;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -1,13 +1,12 @@
-//@@block 00472B30
 struct G1271_I472 { virtual void x0(); };
 struct G1271_A472 { virtual void a0(); };
 struct G1271_B472 { virtual void b0(); };
-struct G1271_C472 { virtual void c0(); char pad_0xad[0x10]; };
+struct G1271_C472 { virtual void c0(); char unknown_0x04[0x10]; };
 struct G1271_D472 { virtual void d0(); };
 struct G1271_Occ472 : G1271_A472, G1271_B472, G1271_C472, G1271_D472 {
     int pad20;
     unsigned id;
-    char pad_0xad28[7];
+    char unknown_0x28[7];
     unsigned char flags;
     int pad30;
     G1271_Occ472();

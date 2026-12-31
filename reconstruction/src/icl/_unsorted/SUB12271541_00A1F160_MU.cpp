@@ -78,4 +78,3 @@ void WriteShapePixels_00A1F160_00A1F160(char *shape, unsigned char *dst, ImageIn
 		}
 	}
 }
-// submitted: alfrothull; model claude-opus-5-6

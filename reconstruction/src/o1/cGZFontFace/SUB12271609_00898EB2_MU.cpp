@@ -66,4 +66,3 @@ uint32_t cGZFontFace_00898EB2::LookupGlyph(uint32_t id)
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

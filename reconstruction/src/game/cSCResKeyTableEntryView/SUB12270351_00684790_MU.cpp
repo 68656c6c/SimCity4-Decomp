@@ -75,4 +75,3 @@ void cTriangleOwner_00684790::CopyIndices(cIIndexTarget_00684790 *target)
 	target->SetIndices(&*indices.begin(), indices.size());
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,10 +1,7 @@
-//@@block 005FB850
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct LuaB850 {
     V1 V1 virtual void Release();
     V1 V1 V1 virtual int GetTop();
@@ -46,5 +43,3 @@ int Fn_005fb850(lua_StateB850* L)
     return 0;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/_unsorted/PRM_005FB850_M.cpp

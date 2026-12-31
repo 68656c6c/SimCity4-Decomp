@@ -6,7 +6,7 @@ struct G214_Hold_007976E0 { G214_H_007976E0 *p; void Dtor_005F8F20(); };
 struct G214_Par_007976E0 { virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7(); virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11(); virtual void p12(); virtual void p13();  virtual void M14(void *w, unsigned id, int a, int b, int c); };
 struct G214_Msg_007976E0 { unsigned id; };
 struct G214_W_007976E0 {
-    char pad_0xad0[4]; G214_Par_007976E0 *par; char pad_0x8[0x1bc - 8]; bool b1bc; char pad_0x1bd[0x1c8 - 0x1bd]; unsigned f1c8;
+    char unknown_0x00[4]; G214_Par_007976E0 *par; char pad_0x8[0x1bc - 8]; bool b1bc; char pad_0x1bd[0x1c8 - 0x1bd]; unsigned f1c8;
     char pad_0x1cc[0x1f0 - 0x1cc]; cRZTimer tm;  int f208; int f20c;
     bool Base_0099CCF0(G214_Msg_007976E0 *m);
     void Rec_00797430(); void Stop_00797290();

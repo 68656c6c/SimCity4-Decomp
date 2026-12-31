@@ -1,12 +1,10 @@
-//@@block 00611EB0
 #include <vector>
 #include <list>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct I { V1 V1 virtual void Release(); };
-struct Disp_00611EB0 { V4 V1 V1 virtual void Unreg(void*, unsigned); };
+struct I { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
+struct Disp_00611EB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Unreg(void*, unsigned); };
 #include <stddef.h>
 #include <new>
 typedef unsigned int u32_00611EB0;

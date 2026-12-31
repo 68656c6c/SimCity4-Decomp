@@ -1,6 +1,6 @@
-struct G222E_0070FA40 { unsigned char b0; unsigned char flags; char pad_0xad[6]; };
+struct G222E_0070FA40 { unsigned char b0; unsigned char flags; char unknown_0x02[6]; };
 struct G222_0070FA40 {
-    char pad_0xad0[0x58];
+    char unknown_0x00[0x58];
     unsigned short *tbl;
     char pad_0x5c[0x88 - 0x5c];
     G222E_0070FA40 *f88;

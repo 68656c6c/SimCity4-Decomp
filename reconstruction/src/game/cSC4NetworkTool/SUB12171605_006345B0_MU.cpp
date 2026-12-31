@@ -1,4 +1,3 @@
-//@@block 006345B0
 #include <hash_set>
 #include <vector>
 struct Nbr_006345B0 { char HasEdge(int dir); };
@@ -69,7 +68,6 @@ void Tool_006345B0::Grow(std::vector<unsigned long>* s, int n)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
 #pragma code_seg(".text$006355C0")
 // Collects the cells of the dragged network and of its path, and the cells connected to them, in the set of cells to solve.
 void Tool_006345B0::BuildSetOfCellsToBeSolved()
@@ -108,6 +106,3 @@ void Tool_006345B0::BuildSetOfCellsToBeSolved()
     MarkCells(set);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4NetworkTool/SUB12171605_006345B0_MU.cpp
-// merge-vas: 006355C0

@@ -1,4 +1,3 @@
-//@@block 0047C990
 #include <vector>
 #include <set>
 #include <map>
@@ -8,7 +7,7 @@ struct gm1214_W99 { void FUN_0099b6a5(); };
 struct gm1214_B47C990
 {
     void *vt0;
-    char pad_0xad04[0xd4];
+    char unknown_0x04[0xd4];
     void *vtd8;
     char pad_0xdc[0x128 - 0xdc];
     __forceinline gm1214_B47C990()

@@ -20,4 +20,3 @@ void FUN_00827fc0_00827FC0(int w, int h, short *dst, int dpitch, int a5, int a6,
     } while (--h);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 00726960
 struct K19 { int k; float a; float b; };
 struct Less19 {
     __forceinline bool lt(const K19& x, const K19& y) const {

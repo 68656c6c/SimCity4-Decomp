@@ -1,4 +1,3 @@
-//@@block 006B12D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,13 +6,20 @@
 #define V64 V16 V16 V16 V16
 struct UVec_006B12D0 { unsigned* b; unsigned* e; unsigned* c; void FUN_00462c10(UVec_006B12D0*); };
 struct Holder_006B12D0;
-struct Ex_006B12D0 { V1 virtual void AddRef(); virtual void Release(); V4 virtual Holder_006B12D0* GetHolder(); };
+struct Ex_006B12D0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Holder_006B12D0* GetHolder(); };
 struct Val_006B12D0 { V64 V16 V16 V4 V4 V4 V1 V1 V1 virtual float* Data(); };
-struct Prop_006B12D0 { V4 V1 virtual Val_006B12D0* Get(); };
-struct Holder_006B12D0 { V1 V1 V1 virtual char Has(unsigned); V4 virtual void GetP(unsigned, void*); virtual Prop_006B12D0* Find(unsigned); };
-struct Reg_006B12D0 { V1 V1 V1 virtual void Get(unsigned, unsigned, Ex_006B12D0**, int, int); };
+struct Prop_006B12D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Val_006B12D0* Get(); };
+struct Holder_006B12D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Has(unsigned);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetP(unsigned, void*); virtual Prop_006B12D0* Find(unsigned); };
+struct Reg_006B12D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Get(unsigned, unsigned, Ex_006B12D0**, int, int); };
 struct FloraData_006B12D0 {
-    int id; int x4; int x8; char xc; char pad_0xad0[3];
+    int id; int x4; int x8; char xc; char unknown_0x0d[3];
     int m[14];
     int x48; int x4c;
     unsigned char x50[16][16];
@@ -21,12 +27,14 @@ struct FloraData_006B12D0 {
     UVec_006B12D0 x154;
     int x160; int x164;
     Ex_006B12D0* x168;
-    unsigned char f; char pad_0xad1[3];
+    unsigned char f; char unknown_0x16d[3];
     int x170; int pad2;
     void FUN_00472c70();
 };
 struct FloraSim_006B12D0 {
-    V4 V1 V1 virtual char Insert(FloraData_006B12D0*);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual char Insert(FloraData_006B12D0*);
     void MakeDefaultStaticFloraData_006B0220_006B12D0(FloraData_006B12D0*);
     char AddStaticFloraData(unsigned id, Ex_006B12D0* ex);
 };
@@ -108,26 +116,3 @@ char FloraSim_006B12D0::AddStaticFloraData(unsigned id, Ex_006B12D0* ex)
     return result;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// submitted: wave12-d; model claude-opus-5-5
-// improves: 006B12D0
-// submitted: noratheexplora

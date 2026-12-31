@@ -1,7 +1,6 @@
-//@@block 00583DA0
 #include <list>
 struct Part1_00583DA0 { char p[0x24]; float f24; };
-struct Ent1_00583DA0 { Part1_00583DA0* p; char pad_0xad[0x10]; int id; };
+struct Ent1_00583DA0 { Part1_00583DA0* p; char unknown_0x04[0x10]; int id; };
 struct Link1_00583DA0 { Part1_00583DA0* a; Part1_00583DA0* b; float z8; float na; float z10; float fb; float one; float big;
 };
 struct Sys1_00583DA0 { void Add(Link1_00583DA0*); };

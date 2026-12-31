@@ -1,4 +1,3 @@
-//@@block 005B17F0
 struct P5B_VF_005B17F0 { float *b, *e, *c; P5B_VF_005B17F0& operator=(const P5B_VF_005B17F0&); };
 struct P5B_VV_005B17F0 { void *b, *e, *c; P5B_VV_005B17F0& operator=(const P5B_VV_005B17F0&); };
 struct P5B_VW_005B17F0 { void *b, *e, *c; P5B_VW_005B17F0& operator=(const P5B_VW_005B17F0&); };

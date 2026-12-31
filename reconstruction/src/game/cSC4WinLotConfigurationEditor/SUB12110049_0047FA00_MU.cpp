@@ -25,4 +25,3 @@ void __stdcall GetPropName_0047FA00(int id, G150O_0047FA00_0047FA00_0047FA00* ou
     out->str = t;
 }
 #pragma code_seg()
-// submitted: c1-a; model opus

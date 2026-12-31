@@ -1,12 +1,11 @@
-//@@block 005C0DC0
  typedef unsigned short wchar_t;
 #define true 1
 #define false 0
 extern "C" __declspec(dllimport) int __stdcall FindCloseChangeNotification_005C0DC0(void *);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle_005C0DC0(void *);
 struct IV_005C0DC0 { virtual int s0_005C0DC0(); virtual void Lock(); virtual void Unlock(); };
-struct Inner_005C0DC0 { char flag; char pad_0xad[0xf]; IV_005C0DC0 iv; char pad_0xad2[4]; void *h18; void *h1c; };
-struct Outer_005C0DC0 { char pad_0xad[0x1c]; IV_005C0DC0 *p1c; char pad_0xad2[8]; Inner_005C0DC0 *in; void M_005c0d20_005C0DC0(); char Close(); };
+struct Inner_005C0DC0 { char flag; char unknown_0x01[0xf]; IV_005C0DC0 iv; char unknown_0x14[4]; void *h18; void *h1c; };
+struct Outer_005C0DC0 { char unknown_0x00[0x1c]; IV_005C0DC0 *p1c; char unknown_0x20[8]; Inner_005C0DC0 *in; void M_005c0d20_005C0DC0(); char Close(); };
 #pragma code_seg(".text$005C0DC0")
 char Outer_005C0DC0::Close()
 {

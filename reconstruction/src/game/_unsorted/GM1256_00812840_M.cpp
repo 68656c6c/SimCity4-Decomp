@@ -1,4 +1,3 @@
-//@@block 00812840
 #include <string>
 struct __declspec(novtable) gm1256_IS_812840 { virtual void f0() = 0; };
 struct gm1256_RZS_812840 : gm1256_IS_812840, std::string

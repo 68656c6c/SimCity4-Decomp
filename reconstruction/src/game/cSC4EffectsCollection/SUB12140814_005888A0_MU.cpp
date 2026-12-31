@@ -37,4 +37,3 @@ Entry_88A0_005888A0::Entry_88A0_005888A0(const Entry_88A0_005888A0& o) : name(o.
     m68 = o.m68;
 }
 #pragma code_seg()
-// submitted: noratheexplora

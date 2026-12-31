@@ -1,4 +1,3 @@
-//@@block 0076CFE0
 #include <vector>
 #include <map>
 #include "gzcom.h"

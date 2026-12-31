@@ -121,4 +121,3 @@ _Locale_impl* _Locale_impl::make_classic_locale()
 #pragma code_seg()
 
 _STLP_END_NAMESPACE
-// submitted: alfrothull; model claude-opus-5-6

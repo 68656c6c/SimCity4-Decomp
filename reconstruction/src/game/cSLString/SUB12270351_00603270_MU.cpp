@@ -22,4 +22,3 @@ bool GetLocalizedString_00603270(cRZString &text, unsigned long group, unsigned 
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

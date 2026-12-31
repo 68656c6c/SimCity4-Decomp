@@ -73,4 +73,3 @@ bool cSC4EmergencyVehicle_005304B0::ShouldCollide(cSC4Automaton_005304B0 *other)
 	return result;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

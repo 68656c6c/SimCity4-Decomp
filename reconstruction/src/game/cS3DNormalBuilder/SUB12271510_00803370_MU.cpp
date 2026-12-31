@@ -167,4 +167,3 @@ void cS3DVertexColorizer_00803370::CreateVertexNormals()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

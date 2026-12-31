@@ -1,6 +1,6 @@
 struct G112_Pair_006766F0 { const char *key; void *val; };
 struct G112_Node_006766F0 { G112_Node_006766F0 *next; G112_Pair_006766F0 val; };
-void *__cdecl New_0090cf54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct G112_Vec_006766F0 {
     G112_Node_006766F0 **b, **e, **c;
     unsigned sz() const { return e - b; }
@@ -23,7 +23,7 @@ G112_Pair_006766F0 *G112_006766F0::FindOrInsert(const G112_Pair_006766F0 &v)
         h = 5 * h + *s;
     unsigned n = h % bk.sz();
     G112_Node_006766F0 *first = bk.at(n);
-    G112_Node_006766F0 *nd = (G112_Node_006766F0 *)New_0090cf54(sizeof(G112_Node_006766F0));
+    G112_Node_006766F0 *nd = (G112_Node_006766F0 *)RZSTLAlloc(sizeof(G112_Node_006766F0));
     nd->next = 0;
     G112_Pair_006766F0 *p = &nd->val;
     if (p)

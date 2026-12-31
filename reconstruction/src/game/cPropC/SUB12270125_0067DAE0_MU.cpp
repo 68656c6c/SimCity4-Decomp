@@ -131,4 +131,3 @@ void cSCResExemplarCohort_0067DAE0::GenerateCachedMap(std::vector<tPropertyEntry
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

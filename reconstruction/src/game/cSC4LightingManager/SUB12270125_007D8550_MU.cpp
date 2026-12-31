@@ -1,4 +1,3 @@
-//@@block 007D8550
 #include <math.h>
 #include "cS3DVector3.h"
 #include "cISC4Occupant.h"
@@ -144,5 +143,3 @@ bool cSC4LightingManager_007D8550::GetModelLight(cISC4Model_007D8550 *model, cS3
 	return true;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

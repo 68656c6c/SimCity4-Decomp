@@ -9,4 +9,3 @@ struct S_00A74130 { void **vt; char *b, *f, *e; unsigned rc;
 #pragma code_seg(".text$00A74130")
 __declspec(selectany) S_00A74130 g_00A74130;
 #pragma code_seg()
-// submitted: s1-a; model opus

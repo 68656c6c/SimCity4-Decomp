@@ -138,4 +138,3 @@ void cSC4EffectsManager_005908A0::StartSequence(cSC4SequenceEffect_005908A0 *eff
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

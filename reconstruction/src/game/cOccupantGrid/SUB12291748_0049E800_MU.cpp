@@ -143,4 +143,3 @@ bool cSC4OccupantManager_0049E800::GetFirstOccupantByStandardCityCells(cISC4Occu
 	return false;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

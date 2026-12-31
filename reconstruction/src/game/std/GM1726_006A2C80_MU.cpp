@@ -1,4 +1,3 @@
-//@@block 006A2C80
 #include <map>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -6,7 +5,12 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #include <vector>
-struct Ob_6A2C_006A2C80 { V16 virtual void F16(float); };
+struct Ob_6A2C_006A2C80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void F16(float); };
 typedef std::map<unsigned, unsigned short> SM_006A2C80;
 struct R_6A2C_006A2C80 { int m0; int p4, p8; std::vector<SM_006A2C80> v; };
 struct M_6A2C_006A2C80 { V16 V4 V4 V4 V1 V1 virtual unsigned F30(int, int); V4 V4 virtual R_6A2C_006A2C80* F39(int); };

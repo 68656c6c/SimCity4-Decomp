@@ -1,4 +1,3 @@
-//@@block 006165B0
 #include <vector>
 extern "C" void* FUN_009f066e_006165B0(unsigned n);
 struct Lk616_006165B0 { virtual void vfn_0x0(); virtual void Lock(); virtual void Unlock(); };

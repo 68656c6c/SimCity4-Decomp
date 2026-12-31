@@ -1,13 +1,23 @@
-#define D(n) virtual void v##n();
-struct G124Q_004E9490 { D(0)D(1)D(2)D(3)D(4)D(5)D(6)D(7)D(8) virtual unsigned Id(); };
-struct G124P_004E9490 { D(0)D(1)D(2)D(3)D(4)D(5) virtual G124Q_004E9490 *Get(); };
+struct G124Q_004E9490 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8();
+    virtual unsigned Id(); };
+struct G124P_004E9490 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual G124Q_004E9490 *Get(); };
 struct G124C_004E9490 {
-    D(0)D(1)D(2)D(3)D(4)D(5)D(6)D(7)D(8)D(9)D(10)D(11)D(12)D(13)D(14)D(15)D(16)
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
     virtual void Set(unsigned id);
 };
 struct G124N_004E9490 { G124N_004E9490 *next; G124N_004E9490 *prev; G124C_004E9490 *val; };
 struct G124_004E9490 {
-    char pad_0xad[0x2c]; G124N_004E9490 *head;
+    char unknown_0x00[0x2c]; G124N_004E9490 *head;
     void Run(G124P_004E9490 *p);
 };
 #pragma code_seg(".text$004E9490")

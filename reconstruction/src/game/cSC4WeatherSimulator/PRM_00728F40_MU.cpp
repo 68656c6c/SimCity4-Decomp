@@ -1,4 +1,3 @@
-//@@block 00728F40
 #include "cIGZIStream.h"
 template <class T> struct W_prmw_00728F40 { T v; W_prmw_00728F40() {} W_prmw_00728F40(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00728F40 &operator=(T x) { v = x; return *this; } };
 struct E16_00728F40 { char a[8]; char b[8]; };
@@ -11,11 +10,11 @@ void FUN_005d9ff0_00728F40(cIGZIStream*, void*);
 void FUN_005db280_00728F40(cIGZIStream*, void*);
 void FUN_005da4f0_00728F40(cIGZIStream*, void*);
 bool FUN_005da2a0_00728F40(cIGZIStream*, void*);
-void FUN_0090cf63_00728F40(void*);
+void RZSTLFree(void *block);
 struct WeatherSim_00728F40 {
-  char pad_0xad0[0xc];
+  char unknown_0x00[0xc];
   char m0c;
-  char pad_0xad0d[0x13];
+  char unknown_0x0d[0x13];
   int m20, m24;
   float m28, m2c, m30, m34, m38, m3c;
   int m40, m44, m48, m4c, m50, m54;
@@ -95,24 +94,23 @@ bool WeatherSim_00728F40::Read(cIGZIStream* s)
     s->GetFloat32(me8);
     s->GetFloat32(mec);
     s->GetFloat32(mf0);
-    cIGZIStream* c_235 = s;
-    c_235->GetFloat32(mf4);
-    c_235->GetFloat32(mf8);
-    c_235->GetFloat32(mfc);
-    c_235->GetFloat32(m100);
-    c_235->GetUint32(m104);
-    c_235->GetFloat32(m10c);
-    FUN_005da4f0_00728F40(c_235, m110);
-    c_235->GetFloat32(m118);
-    FUN_005da4f0_00728F40(c_235, m11c);
-    c_235->GetFloat32(m124);
-    FUN_005da4f0_00728F40(c_235, m128);
-    c_235->GetFloat32(m130);
-    FUN_005da4f0_00728F40(c_235, m134);
+    s->GetFloat32(mf4);
+    s->GetFloat32(mf8);
+    s->GetFloat32(mfc);
+    s->GetFloat32(m100);
+    s->GetUint32(m104);
+    s->GetFloat32(m10c);
+    FUN_005da4f0_00728F40(s, m110);
+    s->GetFloat32(m118);
+    FUN_005da4f0_00728F40(s, m11c);
+    s->GetFloat32(m124);
+    FUN_005da4f0_00728F40(s, m128);
+    s->GetFloat32(m130);
+    FUN_005da4f0_00728F40(s, m134);
     if (ver <= 1)
     {
         unsigned n2;
-        c_235->GetUint32(n2);
+        s->GetUint32(n2);
         {
             E16Vec_00728F40 v1;
             v1.b = 0;
@@ -127,8 +125,8 @@ bool WeatherSim_00728F40::Read(cIGZIStream* s)
                     E16_00728F40* p = v1.b;
                     do
                     {
-                        FUN_005da4f0_00728F40(c_235, p);
-                        FUN_005da4f0_00728F40(c_235, p->b);
+                        FUN_005da4f0_00728F40(s, p);
+                        FUN_005da4f0_00728F40(s, p->b);
                         E16_00728F40* c_1679 = p;
                         k++, p++;
                     }
@@ -140,33 +138,32 @@ bool WeatherSim_00728F40::Read(cIGZIStream* s)
                 v2.b = 0;
                 v2.e = 0;
                 v2.c = 0;
-                FUN_005db9b0_00728F40(c_235, &v2);
+                FUN_005db9b0_00728F40(s, &v2);
                 v2.Erase(v2.b, v2.e);
-                FUN_005db9b0_00728F40(c_235, &v2);
+                FUN_005db9b0_00728F40(s, &v2);
                 {
                     BVec_00728F40* e = v2.e;
                     for (q = v2.b; q != e; q++)
                     {
                         if (0 != q->b)
                         {
-                            FUN_0090cf63_00728F40(q->b);
+                            RZSTLFree(q->b);
                         }
                     }
                 }
                 if (0 != v2.b)
                 {
-                    FUN_0090cf63_00728F40(v2.b);
+                    RZSTLFree(v2.b);
                 }
             }
             if (v1.b != 0)
             {
-                FUN_0090cf63_00728F40(v1.b);
+                RZSTLFree(v1.b);
             }
         }
     }
-    FUN_005da2a0_00728F40(c_235, m13c);
-    int* a_1770 = &m154;
-    c_235->GetSint32(*a_1770);
-    return !c_235->GetError();
+    FUN_005da2a0_00728F40(s, m13c);
+    s->GetSint32(*(&m154));
+    return !s->GetError();
 }
 #pragma code_seg()

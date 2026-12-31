@@ -1,16 +1,12 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V2 V1 V1
-#define V4 V1 V1 V1 V1
 struct St6 {
-  V4 V1
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10();
   virtual void B(void*);
-  V1
+  virtual void vfn_0x18();
   virtual void H(void*);
-  V1
+  virtual void vfn_0x20();
   virtual void U(void*);
-  V2
+  virtual void vfn_0x28(); virtual void vfn_0x2c();
   virtual void F(void*);
 };
 void __cdecl FUN_005da4f0(St6*, void*);
@@ -106,4 +102,3 @@ void D6::Read(St6* s)
 }
 
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

@@ -1,12 +1,10 @@
-//@@block 00602E60
 #include <string>
-void __cdecl FUN_005e5620(void *p);
 struct gm1254_R602 { virtual void u0(); virtual void u1(); virtual void Release(); };
 struct gm1254_Str602 { virtual void i0(); std::string s; ~gm1254_Str602() {} };
 struct gm1254_S602 {
     virtual void d0();
     gm1254_R602 *p4;
-    char pad_0xad8[0xc];
+    char unknown_0x08[0xc];
     gm1254_Str602 s14;
     ~gm1254_S602() { if (p4) { p4->Release(); p4 = 0; } }
     gm1254_S602 *DelDtor(unsigned char flags);
@@ -15,7 +13,7 @@ struct gm1254_S602 {
 gm1254_S602 *gm1254_S602::DelDtor(unsigned char flags)
 {
     this->gm1254_S602::~gm1254_S602();
-    if (flags & 1) FUN_005e5620(this);
+    if (flags & 1) operator delete(this);
     return this;
 }
 #pragma code_seg()

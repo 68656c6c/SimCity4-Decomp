@@ -1,6 +1,5 @@
-//@@block 00686B90
-void* __cdecl FUN_0090cf54(unsigned);
-void __cdecl FUN_0090cf63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern void* DAT_00a80810;
 extern char DAT_00a8718c[];
 extern char DAT_00aab51c[];
@@ -10,14 +9,14 @@ struct SStr {
     char* start; char* finish; char* eos;
     void FUN_00408420(char*,char*,char*);
     void FUN_00407fa0(const char*,const char*,char*);
-    __forceinline void kill() { if (start != 0) FUN_0090cf63(start); }
+    __forceinline void kill() { if (start != 0) RZSTLFree(start); }
 };
 struct RStr {
     void* vt; SStr s; int x;
     __forceinline void kill() {
         char* p = s.start;
         vt = &DAT_00a80810;
-        if (p != 0) FUN_0090cf63(p);
+        if (p != 0) RZSTLFree(p);
     }
 };
 void __cdecl FUN_00913dde(RStr*);
@@ -44,7 +43,7 @@ void Cat::registerTypes()
     dir.s.start = 0;
     dir.s.finish = 0;
     dir.s.eos = 0;
-    p = (char*)FUN_0090cf54(8);
+    p = (char*)RZSTLAlloc(8);
     dir.s.start = p;
     dir.s.finish = p;
     dir.s.eos = p + 8;

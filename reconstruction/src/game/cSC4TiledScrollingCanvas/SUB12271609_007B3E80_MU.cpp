@@ -98,4 +98,3 @@ void cSC4TiledScrollingCanvas_007B3E80::ScrollTo(int x, int y)
 	offsetY = y - row * tileHeight;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -10,7 +10,7 @@ struct G141S_006C0370 {
 struct G141N_006C0370 { G141N_006C0370* next; G141N_006C0370* prev; int val; };
 void G141WrItem_006C0370(G141S_006C0370* s, int v);
 struct G141BU_006C0370 {
-    char pad_0xad[0x18];
+    char unknown_0x00[0x18];
     G141N_006C0370* head;
     char Write(G141S_006C0370* s);
 };

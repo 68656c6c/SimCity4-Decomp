@@ -1,4 +1,3 @@
-//@@block 007EBEA0
 #include <vector>
 struct G161B2_007EBEA0_007EBEA0 { virtual void b2_007EBEA0(); };
 struct G161C_007EBEA0_007EBEA0 {

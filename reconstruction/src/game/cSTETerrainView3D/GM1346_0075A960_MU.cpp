@@ -1,4 +1,3 @@
-//@@block 0075A960
 #include <list>
 #include <new>
 struct E1346_0075A960_0075A960 { int a, b; };

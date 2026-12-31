@@ -1,4 +1,3 @@
-//@@block 005DBF30
 struct K5db_005DBF30 { unsigned t, g, i; };
 struct S5db_005DBF30 {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10();

@@ -288,4 +288,3 @@ bool cSC4LotRetainingWallModel_005E1BC0::SetupVertices(bool updateShape, bool up
 	return changed;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

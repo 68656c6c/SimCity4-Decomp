@@ -1,4 +1,3 @@
-//@@block 006B00F0
 typedef unsigned int uint;
 
 

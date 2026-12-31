@@ -413,4 +413,3 @@ bool cSC4MySimPool_0043BC40::Import(uint32_t &count)
 	return false;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -80,5 +80,3 @@ bool cGZWinPanel_009C2BA6::GZPaint()
 	}
 	return true;
 }
-// submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: GetBufferArea() was given the window rect that belongs to the 3-argument Blit

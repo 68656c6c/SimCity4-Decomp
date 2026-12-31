@@ -1,4 +1,3 @@
-//@@block 0054ED10
 struct I54_0054ED10 { virtual void vfn_0x0(); virtual int AddRef(); virtual int Release(); };
 struct R54_0054ED10 {
     I54_0054ED10* p;

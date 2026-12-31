@@ -1,10 +1,3 @@
-//@@block 00596810
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Tok836g_00596810 { int a; int b; int c[3]; };
 struct Vec836g_00596810 { Tok836g_00596810 *b, *e; };
 struct Err836g_00596810 { char d[0x1a]; };
@@ -13,7 +6,10 @@ __declspec(noreturn) void __stdcall Throw_009ef84f_00596810(void *o, void *ti);
 extern char DAT_00b024f4_00596810[];
 unsigned __cdecl ParseUint_0067bc70_00596810(Tok836g_00596810 *t);
 struct Ref836g_00596810 { virtual void v0_00596810(); virtual void AddRef(); virtual void Release(); virtual void M0C(int); };
-struct Svc836g_00596810 { V4 V1 V1 V1 virtual void M18(unsigned *k, unsigned id, Ref836g_00596810 **out, int a, int b); };
+struct Svc836g_00596810 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void M18(unsigned *k, unsigned id, Ref836g_00596810 **out, int a, int b); };
 extern Svc836g_00596810 *DAT_00b43ca8_00596810;
 Ref836g_00596810 **__cdecl GZCOM_Interface_0048ff50_00596810(Ref836g_00596810 **out, Ref836g_00596810 *p, unsigned id, int x);
 struct AR836g_00596810 { void *Assign_0054db10(Ref836g_00596810 **p); };
@@ -21,7 +17,7 @@ struct Key836g_00596810 { unsigned a, b, c; Key836g_00596810 &operator=(const Ke
 struct VB1_00596810 { int x; };
 struct VB2_00596810 { int y; };
 struct Ctx836g_00596810 : virtual VB1_00596810, virtual VB2_00596810 { virtual void vf_00596810(); char pad_u1[0x88]; AR836g_00596810 f90; char pad_0x91[1]; Ref836g_00596810 *f94; Key836g_00596810 key; char fa4; };
-struct This836g_00596810 { V1 V1 V1 virtual void M0C(VB2_00596810 *p); void Parse(Vec836g_00596810 *args, Ctx836g_00596810 *ctx); };
+struct This836g_00596810 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void M0C(VB2_00596810 *p); void Parse(Vec836g_00596810 *args, Ctx836g_00596810 *ctx); };
 #pragma code_seg(".text$00596810")
 void This836g_00596810::Parse(Vec836g_00596810 *args, Ctx836g_00596810 *ctx)
 {
@@ -58,8 +54,7 @@ void This836g_00596810::Parse(Vec836g_00596810 *args, Ctx836g_00596810 *ctx)
             ctx->f94->M0C(args->b[2].b);
             ctx->key = key;
             Ref836g_00596810 *tmp;
-            Ref836g_00596810 ** a_2 = GZCOM_Interface_0048ff50_00596810(&tmp, ctx->f94, 0xc97cf5ce, 0);
-            ctx->f90.Assign_0054db10(a_2);
+            ctx->f90.Assign_0054db10((GZCOM_Interface_0048ff50_00596810(&tmp, ctx->f94, 0xc97cf5ce, 0)));
             if (tmp)
             {
                 tmp->Release();
@@ -69,4 +64,3 @@ void This836g_00596810::Parse(Vec836g_00596810 *args, Ctx836g_00596810 *ctx)
     M0C(ctx);
 }
 #pragma code_seg()
-// submitted: exp-f; model claude-opus-5-5

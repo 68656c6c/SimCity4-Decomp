@@ -1,4 +1,3 @@
-//@@block 00755700
 #include <algorithm>
 extern long DAT_00b4c750, DAT_00b4c74c_00755700;
 extern int DAT_00b4c6fc, DAT_00b4c700_00755700;
@@ -12,7 +11,7 @@ struct DC_5700_00755700 {
     void DrawPrimsIndexed(int type, int start, int count);  // 007D29C0
 };
 struct TV_5700_00755700 {
-    char pad_0xad[0xd4]; long a4, a8;
+    char unknown_0x00[0xd4]; long a4, a8;
     bool DrawOverlayRect2(Rect_5700_00755700 r, DC_5700_00755700 *dc);
 };
 #pragma code_seg(".text$00755700")
@@ -46,4 +45,3 @@ bool TV_5700_00755700::DrawOverlayRect2(Rect_5700_00755700 r, DC_5700_00755700 *
     return true;
 }
 #pragma code_seg()
-// submitted: wave13-b; model claude-opus-5-5

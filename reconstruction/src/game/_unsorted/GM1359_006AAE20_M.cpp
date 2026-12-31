@@ -1,4 +1,3 @@
-//@@block 006AAE20
 #include <string>
 extern char PTR_PTR_00a80784_006AAE20[];
 extern char PTR_FUN_00ab0f58_006AAE20[];

@@ -10,7 +10,6 @@ template <int N> struct SlotIdx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(SlotIdx<N>) = 0; };
 template <> struct Fill<0> {};
 #define IFACE(name, slot, ret, args) struct name : Fill<slot> { virtual ret m args = 0; }
-#define FLD(T, off) (*(T *)((char *)this + (off)))
 
 struct IComBase
 {
@@ -70,11 +69,15 @@ struct SVr
 	uint32_t T81EF();
 	bool T81F9();
 	void T875D(uint32_t v);
+	char unknown_0x00[0x8]; float field_0x08; char unknown_0x0c[0x18]; bool field_0x24; char unknown_0x25[0x3f]; char field_0x64;
+	char unknown_0x65[0x1b]; void *field_0x80; char unknown_0x84[0x44]; uint32_t field_0xc8; char unknown_0xcc[0x4]; void *field_0xd0;
+	void *field_0xd4; char unknown_0xd8[0x4]; void *field_0xdc;
 };
 struct SVrel
 {
 	void *M8CED(uint32_t flags);
 	uint32_t M8E43();
+	uint32_t field_0x00; uint32_t field_0x04; uint32_t field_0x08;
 };
 
 #pragma code_seg(".text$00878B28")
@@ -87,7 +90,7 @@ cSvcPtr0::cSvcPtr0()
 }
 
 #pragma code_seg(".text$008781E4")
-uint32_t SVr::AddRef() { return ++FLD(uint32_t, 0xC8); }
+uint32_t SVr::AddRef() { return ++field_0xc8; }
 #pragma code_seg(".text$008781EF")
 uint32_t SVr::T81EF() { return Release0(); }
 #pragma code_seg(".text$008781F9")
@@ -98,7 +101,7 @@ void SVr::T875D(uint32_t v) { SetClamped(v); }
 #pragma code_seg(".text$008781FE")
 bool SVr::M81FE(int a, int b, int c)
 {
-	if (!((S18b *)FLD(void *, 0xD0))->m())
+	if (!((S18b *)field_0xd0)->m())
 		return true;
 	if (gSndA4)
 		((S5v *)gSndA4)->m();
@@ -108,7 +111,7 @@ bool SVr::M81FE(int a, int b, int c)
 #pragma code_seg(".text$0087823A")
 bool SVr::M823A(int v)
 {
-	if (!((S18b *)FLD(void *, 0xD0))->m())
+	if (!((S18b *)field_0xd0)->m())
 		return true;
 	return M6894(v);
 }
@@ -116,8 +119,8 @@ bool SVr::M823A(int v)
 #pragma code_seg(".text$008786FC")
 bool SVr::M86FC()
 {
-	cRZCriticalSectionHolder lock(*(cRZCriticalSection *)&FLD(char, 0x64));
-	void **p = &FLD(void *, 0xDC);
+	cRZCriticalSectionHolder lock(*(cRZCriticalSection *)&field_0x64);
+	void **p = &field_0xdc;
 	for (int i = 8; i; --i, ++p)
 	{
 		if (*p)
@@ -126,7 +129,7 @@ bool SVr::M86FC()
 			*p = 0;
 		}
 	}
-	p = &FLD(void *, 0x80);
+	p = &field_0x80;
 	for (int i = 8; i; --i, ++p)
 	{
 		if (*p)
@@ -141,8 +144,8 @@ bool SVr::M86FC()
 #pragma code_seg(".text$00878762")
 bool SVr::M8762(int a, int b)
 {
-	void *o = ((S12o *)FLD(void *, 0xD4))->m();
-	void *b3 = FLD(void *, 0xDC);
+	void *o = ((S12o *)field_0xd4)->m();
+	void *b3 = field_0xdc;
 	if (b3)
 		((S6f *)o)->m(b3, (float)a * 0.007874016f);
 	return true;
@@ -151,19 +154,19 @@ bool SVr::M8762(int a, int b)
 #pragma code_seg(".text$00878BF8")
 bool SVr::M8BF8(bool v)
 {
-	FLD(bool, 0x24) = v;
+	field_0x24 = v;
 	return true;
 }
 #pragma code_seg(".text$00878C04")
-bool SVr::M8C04() { return FLD(bool, 0x24); }
+bool SVr::M8C04() { return field_0x24; }
 #pragma code_seg(".text$00878CD9")
-void SVr::M8CD9(float *p) { *p = FLD(float, 8); }
+void SVr::M8CD9(float *p) { *p = field_0x08; }
 
 #pragma code_seg(".text$00878CED")
 void *SVrel::M8CED(uint32_t flags)
 {
-	FLD(uint32_t, 0) = 0xAC2F70;
-	FLD(uint32_t, 4) = 0xAC2F3C;
+	field_0x00 = 0xAC2F70;
+	field_0x04 = 0xAC2F3C;
 	if (flags & 1)
 		operator delete(this);
 	return this;
@@ -172,12 +175,12 @@ void *SVrel::M8CED(uint32_t flags)
 #pragma code_seg(".text$00878E43")
 uint32_t SVrel::M8E43()
 {
-	if (--FLD(uint32_t, 8) == 0)
+	if (--field_0x08 == 0)
 	{
 		M8CED(1);
 		return 0;
 	}
-	return FLD(uint32_t, 8);
+	return field_0x08;
 }
 
 #pragma code_seg()

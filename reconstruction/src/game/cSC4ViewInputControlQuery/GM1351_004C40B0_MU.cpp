@@ -1,6 +1,4 @@
-//@@block 004C40B0
-typedef unsigned int undefined4;
-undefined4  FUN_004c40b0_004C40B0(undefined4 arg1);
+unsigned int  FUN_004c40b0_004C40B0(unsigned int arg1);
 
 
 
@@ -66,7 +64,7 @@ undefined4  FUN_004c40b0_004C40B0(undefined4 arg1);
 
 
 #pragma code_seg(".text$004C40B0")
-undefined4  FUN_004c40b0_004C40B0(undefined4 arg1)
+unsigned int  FUN_004c40b0_004C40B0(unsigned int arg1)
 {
   switch(arg1) {
   case 2:

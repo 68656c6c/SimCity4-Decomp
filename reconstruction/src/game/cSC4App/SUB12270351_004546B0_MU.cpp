@@ -90,4 +90,3 @@ bool cSC4App_004546B0::RequestQuit(bool showDialog, bool saveFirst)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

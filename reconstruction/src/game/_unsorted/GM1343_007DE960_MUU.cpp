@@ -1,4 +1,3 @@
-//@@block 007DE960
 #include <vector>
 #include <string>
 struct EA_007DE960_007DE960_007DE960 { int a; std::string s1; std::string s2; int x; };

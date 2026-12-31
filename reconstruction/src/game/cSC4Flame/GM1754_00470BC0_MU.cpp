@@ -1,4 +1,3 @@
-//@@block 00470BC0
 template <class T> struct W_prmw_00470BC0 { T v; W_prmw_00470BC0() {} W_prmw_00470BC0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00470BC0 &operator=(T x) { v = x; return *this; } };
 extern float g_b21640_00470BC0;
 struct V3_0BC0_00470BC0 {

@@ -1,12 +1,9 @@
-//@@block 00730BA0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Rect73_00730BA0 { int x0, y0, x1, y1; };
 extern int DAT_00ab3680_00730BA0[];
 struct Dev73_00730BA0 {
-  V4 V4 virtual char CanDevelop_00730BA0(int x, int y, unsigned char t);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual char CanDevelop_00730BA0(int x, int y, unsigned char t);
   char FUN_0072fe80_00730BA0(int, int, int, int, int);
   void FUN_0072a2a0_00730BA0(int, int, int, int, int);
   void FUN_00730ba0(Rect73_00730BA0* r, int type);

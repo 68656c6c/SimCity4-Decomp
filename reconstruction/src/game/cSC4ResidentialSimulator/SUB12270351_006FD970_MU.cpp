@@ -1,4 +1,3 @@
-//@@block 006FD970
 #include <list>
 #include <vector>
 #include <math.h>
@@ -7,8 +6,6 @@
 #include "cISC4Lot.h"
 #include "SC4Percentage.h"
 #include "cSC4ResponseCurve.h"
-
-#define SLOTS4_006FD970(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 
 struct cCell_006FD970 { uint32_t x, z; };
 
@@ -33,7 +30,7 @@ void SetProperty_005FE3C0_006FD970(cISCPropertyHolder_006FD970 *holder, uint32_t
 class cISC4Occupant_006FD970
 {
 public:
-	SLOTS4_006FD970(vfn_a) virtual void vfn_0x10_006FD970(); virtual void vfn_0x14_006FD970();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10_006FD970(); virtual void vfn_0x14_006FD970();
 	virtual cISCPropertyHolder_006FD970 *AsPropertyHolder();   // +0x18
 	virtual void vfn_0x1C_006FD970();
 	virtual void GetPosition(cS3DVector3 *position);  // +0x20
@@ -41,7 +38,10 @@ public:
 class cISC4LotManager_006FD970
 {
 public:
-	SLOTS4_006FD970(vfn_a) SLOTS4_006FD970(vfn_b) SLOTS4_006FD970(vfn_c) virtual void vfn_0x30_006FD970(); virtual void vfn_0x34_006FD970();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30_006FD970(); virtual void vfn_0x34_006FD970();
 	virtual cISC4Lot *GetOccupantLot(cISC4Occupant_006FD970 *occupant);   // +0x38
 };
 extern cISC4LotManager_006FD970 *gLotManager_00B43D08_006FD970;
@@ -50,7 +50,9 @@ extern cISC4City *gCity_00B43CEC_006FD970;
 template <class T> class cSC4SimGrid_006FD970
 {
 public:
-	SLOTS4_006FD970(vfn_a) SLOTS4_006FD970(vfn_b) SLOTS4_006FD970(vfn_c)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual int GetTractCountX();   // +0x30
 	virtual int GetTractCountZ();   // +0x34
 	virtual float GetCellSize();   // +0x38
@@ -388,6 +390,3 @@ void cSC4ResidentialSimulator_006FD970::ComputeOccupantGrade(cISC4Occupant_006FD
 	SetProperty_005FE4F0_006FD970(holder, gradeId, grade);
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora; model Claude Opus 5.6

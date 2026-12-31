@@ -221,4 +221,3 @@ void cSTEVolcanoLava_0075F4A0::DoLavaFlow(uint32_t elapsed)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

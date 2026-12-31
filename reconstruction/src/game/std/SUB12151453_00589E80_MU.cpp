@@ -3,5 +3,3 @@
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 #include <hash_map>
 template class std::hash_multimap<std::string, int, std::hash<std::string>, std::equal_to<std::string> >;
-
-// submitted: ploppable-llama; model claude-opus-5-5

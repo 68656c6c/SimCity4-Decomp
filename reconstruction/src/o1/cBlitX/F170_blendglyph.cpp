@@ -247,7 +247,3 @@ bool cBlitX::DrawEntries(int a1, cSurfX *surf, sEntry *e, int n, int p5, int p6,
 	return true;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/cBlitX/F170_blendglyph.cpp
-// merge-vas: 00896E63

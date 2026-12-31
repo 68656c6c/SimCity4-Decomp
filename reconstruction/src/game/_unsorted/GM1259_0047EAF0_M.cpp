@@ -1,4 +1,3 @@
-//@@block 0047EAF0
 void G1259F_0047EAF0(void *p);
 struct G1259B_0047EAF0 { void *buf; ~G1259B_0047EAF0() { if (buf) G1259F_0047EAF0(buf); } };
 struct G1259S_0047EAF0 { virtual ~G1259S_0047EAF0() {} G1259B_0047EAF0 b; };

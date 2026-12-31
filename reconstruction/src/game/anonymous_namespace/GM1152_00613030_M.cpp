@@ -1,4 +1,3 @@
-//@@block 00613030
 extern "C" int __cdecl sscanf(const char *, const char *, ...);
 extern "C" int __cdecl _stricmp(const char *, const char *);
 extern char *DAT_00aa845c[];

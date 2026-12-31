@@ -71,4 +71,3 @@ void FUN_00823f78_00823F78()
     g_b50120_00823F78 = 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

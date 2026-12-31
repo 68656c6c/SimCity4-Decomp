@@ -89,4 +89,3 @@ IStreambufIter_009E29D0 NumGetChar_009E29D0::do_get(IStreambufIter_009E29D0 in, 
 	return in;
 }
 #pragma code_seg()
-// submitted: noratheexplora

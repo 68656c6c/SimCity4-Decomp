@@ -48,12 +48,6 @@ public:
 	uint32_t refCount;
 };
 
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-
 struct BudgetItem
 {
 	uint32_t department;
@@ -64,13 +58,17 @@ class cISCPropertyHolder;
 class cISC4AutomataControllerManager
 {
 public:
-	V4 V4 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void vfn_0x28(cIGZString &name, cISC4Occupant *occupant, int);
 };
 class cISC4DepartmentBudget
 {
 public:
-	V4 V4 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual const SC4Percentage &GetFundingPercentage();   // +0x28
 };
 extern cISC4City *gCity_0069E010;                         // 0x00B43CEC
@@ -146,4 +144,3 @@ void cSC4CivicBuildingSimulator_0069E010::UpdateBuildings()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

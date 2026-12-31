@@ -1,5 +1,4 @@
-//@@block 0080A5B0
-void* Alloc_0090CF54_0080A5B0(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct I0_80A_0080A5B0 { virtual void a0_0080A5B0(); };
 struct I4_80A_0080A5B0 { virtual void b0_0080A5B0(); };
 struct X_80A_0080A5B0 { virtual void c0_0080A5B0(); };
@@ -9,7 +8,7 @@ struct B24_80A_0080A5B0 { virtual void e0_0080A5B0(); };
 struct V_80A_0080A5B0 { int a, b, c; __forceinline V_80A_0080A5B0() : a(0), b(0), c(0) {} };
 struct HM_80A_0080A5B0 { int f0; V_80A_0080A5B0 v; int d; void Init(unsigned n); __forceinline HM_80A_0080A5B0(unsigned n = 0x64) : d(0) { Init(n); } };
 struct Nd_80A_0080A5B0 { Nd_80A_0080A5B0* next; Nd_80A_0080A5B0* prev; int v; };
-struct L_80A_0080A5B0 { Nd_80A_0080A5B0* h; __forceinline L_80A_0080A5B0() { h = 0; Nd_80A_0080A5B0* n = (Nd_80A_0080A5B0*)Alloc_0090CF54_0080A5B0(0xc); n->next = n; n->prev = n; h = n; } };
+struct L_80A_0080A5B0 { Nd_80A_0080A5B0* h; __forceinline L_80A_0080A5B0() { h = 0; Nd_80A_0080A5B0* n = (Nd_80A_0080A5B0*)RZSTLAlloc(0xc); n->next = n; n->prev = n; h = n; } };
 struct S_80A_0080A5B0 : I0_80A_0080A5B0, I4_80A_0080A5B0, RZSS_80A_0080A5B0, B24_80A_0080A5B0 {
     HM_80A_0080A5B0 h1; HM_80A_0080A5B0 h2; L_80A_0080A5B0 lst;
     int f54, f58, f5c, f60, f64, f68, f6c, f70, f74, f78, f7c, f80;

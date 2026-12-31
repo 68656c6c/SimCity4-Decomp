@@ -1,4 +1,3 @@
-//@@block 004BAD30
 #include "cS3DVector3.h"
 
 struct View4B_004BAD30 { virtual void s0_004BAD30(); virtual void s1(); virtual void s2(); virtual void s3_004BAD30(); virtual void s4_004BAD30(); virtual void s5_004BAD30(); virtual void s6_004BAD30(); virtual void s7_004BAD30();
@@ -16,7 +15,7 @@ struct Ev4B_004BAD30 {
 struct Eff4B_004BAD30 { virtual void s0_004BAD30(); virtual void s1(); virtual void s2(); virtual void Start(int a); virtual void Stop(int a); virtual bool IsRunning();
     virtual void s6_004BAD30(); virtual void s7_004BAD30(); virtual void OnEvent(Ev4B_004BAD30 *ev); };
 struct Ctl4B_004BAD30 {
-    char pad_0xad[0x1c];
+    char unknown_0x00[0x1c];
     View4B_004BAD30 *view;
     char pad_0x20[0x28 - 0x20];
     bool f28; bool f29; bool f2a; char pad2b;
@@ -51,4 +50,3 @@ bool Ctl4B_004BAD30::OnMouseMove(int x, int z, unsigned int keys)
     return true;
 }
 #pragma code_seg()
-// submitted: wave27-a; model claude-opus-5-5

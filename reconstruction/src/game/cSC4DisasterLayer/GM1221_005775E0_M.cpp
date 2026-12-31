@@ -1,9 +1,8 @@
-//@@block 005775E0
 struct G166M_Rec_005775E0 { void *key; unsigned a, b; int c, d; };
 struct G166M_Pri_005775E0 { void Proc_00577540(G166M_Rec_005775E0 *r); };
 #include <vector>
 struct G166M_Sec_005775E0 {
-    char pad_0xad[0xc4];
+    char unknown_0x00[0xc4];
     std::vector<G166M_Rec_005775E0> vec;
     bool GetMostRecentDisasterLocation(void *key, unsigned *o1, unsigned *o2);
 };

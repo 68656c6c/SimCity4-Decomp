@@ -1,6 +1,6 @@
 // flags: vc6pp
 struct Flt_00870470 { int f0; int f4; char pad_0x8[0x18 - 8]; short f18; char pad_0x1a[0x3c - 0x1a]; };
-struct Ent_00870470 { char pad_0xad[0x30]; char f30[0x10]; Flt_00870470 *flt; char pad_0x44[0x50 - 0x44]; };
+struct Ent_00870470 { char unknown_0x00[0x30]; char f30[0x10]; Flt_00870470 *flt; char pad_0x44[0x50 - 0x44]; };
 extern Ent_00870470 *g_b52a78_00870470;
 extern unsigned char g_b5288e, g_b50a7f_00870470;
 void *FUN_00868a60_00870470(int bytes);
@@ -26,4 +26,3 @@ int FUN_00870470_00870470(int idx, int rate)
 	return FUN_00873570_00870470(e->flt, rate);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

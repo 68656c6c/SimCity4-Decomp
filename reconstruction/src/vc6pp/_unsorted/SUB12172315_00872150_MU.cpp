@@ -75,5 +75,3 @@ int MssDecoder_00872150::Run(int **out, int n)
     return ret;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// fixes-bug: old draft overwrote the leftover count (ret=n then ret=rem), copied the tail buffer onto itself and had code after return

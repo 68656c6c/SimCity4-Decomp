@@ -49,8 +49,6 @@ void __stdcall SetMaxTripCapacity_0070DF70(cISCPropertyHolder *h, int idx, u32_0
     SetVal(h, idx, val);
 }
 #pragma code_seg()
-// submitted: wave3-b; model claude-opus-5-5
-
 #pragma code_seg()
 #pragma code_seg()
 struct TSa_00714E60 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
@@ -248,10 +246,6 @@ void Traffic_00714E60::Run()
     GetAllocator_00714E60()->Free(hh);
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// merge-into: src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
-// merge-vas: 00714E60
-
 __int64 ReadTimeStamp();
 // The limit timer of 0x0068BF50 (cDeadlineTimer/SUB12281412_0068BF50_MU.cpp). IsExpired (0x0068BF80) is visible here as in the
 // header it came from: the loop of 0x0070E4F0 keeps its count in a register across the call although the timer's address is
@@ -538,7 +532,3 @@ void cSC4TrafficSimulator_00714740::ApplyTrafficToDestination(unsigned int count
     mConnectionCounts[type]--;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4TrafficSimulator/SUB11301925_0070DE70_MU.cpp
-// merge-vas: 00714BE0

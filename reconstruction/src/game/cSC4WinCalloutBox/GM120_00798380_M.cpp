@@ -10,7 +10,7 @@ struct G120_B1_00798380 {
 struct G120_00798380 {
     virtual void v0();
     G120_B1_00798380 b1;
-    char pad_0xad[0x12c - 4 - sizeof(G120_B1_00798380)];
+    char unknown_0x08[0x12c - 4 - sizeof(G120_B1_00798380)];
     unsigned f12c;
     char pad_0x130[0x138 - 0x130];
     G120_Ref_00798380 *f138;

@@ -132,7 +132,7 @@ extern char g_endName[];          // 0x00AD9FE4
 struct cIoBuf
 {
 	void *vptr;
-	char pad_0xad[12];
+	char unknown_0x04[12];
 	cIoBuf *InitText(cIGZPropertyRecord *record);     // 0x0097EE84 (cGZPropertyTextIO)
 	cIoBuf *InitRecord(cIGZPropertyRecord *record);   // 0x0097EB78 (cGZPropertyRecordIO)
 };

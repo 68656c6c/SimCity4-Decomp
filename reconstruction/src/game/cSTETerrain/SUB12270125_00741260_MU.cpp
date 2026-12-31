@@ -77,4 +77,3 @@ float cSTETerrain_00741260::GetAltitude(float x, float z)
 	return ((opposite - corner) * dz + (corner - altitude) * dx) * DAT_00b0d688_00741260 + altitude;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

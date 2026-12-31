@@ -23,4 +23,3 @@ RP_00804A60_00804A60 *F00804A60_00804A60_00804A60(RP_00804A60_00804A60 *first, R
     return dst;
 }
 #pragma code_seg()
-// submitted: noratheexplora

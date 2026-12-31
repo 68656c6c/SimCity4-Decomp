@@ -1,4 +1,3 @@
-//@@block 00805390
 #include <new>
 #include <string>
 void *RZSTLAlloc(unsigned);
@@ -32,4 +31,3 @@ Node_00805390_00805390 *Tree_00805390_00805390::_M_create_node(const Pair_008053
     return n;
 }
 #pragma code_seg()
-// submitted: noratheexplora

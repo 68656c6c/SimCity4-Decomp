@@ -1,16 +1,21 @@
-template<int N> struct Idx_472AB0_00472AB0 {};
-template<int N> struct Fill_472AB0_00472AB0 : Fill_472AB0_00472AB0<N-1> { virtual void f(Idx_472AB0_00472AB0<N>) = 0; };
-template<> struct Fill_472AB0_00472AB0<0> { virtual void f(Idx_472AB0_00472AB0<0>) = 0; };
-struct Mgr_472AB0_00472AB0 : Fill_472AB0_00472AB0<6> { virtual int Get(int id) = 0; };
-struct Own_472AB0_00472AB0 : Fill_472AB0_00472AB0<13> { virtual void Set(int p) = 0; };
-struct Obj_472AB0_00472AB0 { char pad_0xad[0x38]; float rx; char pad_0xad2[8]; float ry; };
+struct Mgr_472AB0_00472AB0 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
+    virtual int Get(int id) = 0; };
+struct Own_472AB0_00472AB0 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0;
+    virtual void Set(int p) = 0; };
+struct Obj_472AB0_00472AB0 { char unknown_0x00[0x38]; float rx; char unknown_0x3c[8]; float ry; };
 extern Mgr_472AB0_00472AB0 *g_mgr_472AB0_00472AB0; // 0xB43D80
 struct S_472AB0_00472AB0 {
-    char pad_0xad[0x34];
+    char unknown_0x00[0x34];
     int id;
     int pad38;
     float x, y, z;
-    char pad_0xad48[8];
+    char unknown_0x48[8];
     Obj_472AB0_00472AB0 *obj;
     void GetBox(float *lo, float *hi);
 };

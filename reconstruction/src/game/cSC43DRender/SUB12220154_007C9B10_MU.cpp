@@ -192,4 +192,3 @@ cSC43DRender_007C9B10::cSC43DRender_007C9B10()
     drawContext_007C9B10 = new SC4DrawContext;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -140,4 +140,3 @@ int __stdcall BMP_read_00A0D4F0(GINSTANCE_00A0D4F0 *instance, const GINFO_00A0D4
 	return ok;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

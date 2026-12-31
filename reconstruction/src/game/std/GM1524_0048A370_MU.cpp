@@ -1,4 +1,3 @@
-//@@block 0048A370
 #include <hash_set>
 struct Aut48A_0048A370 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Reset(); };
 struct H48A_0048A370 { size_t operator()(Aut48A_0048A370 *p) const { return (size_t)p >> 2; } };

@@ -2,21 +2,31 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
-struct I1C : Fill<12> { virtual u8 Get() = 0; };                       // slot 12
+struct I1C {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual u8 Get() = 0; };                       // slot 12
 struct ILock { virtual void a() = 0; virtual void Lock() = 0; virtual void Unlock() = 0; };
-struct IC : Fill<9> { virtual void M9() = 0; virtual void M10() = 0; virtual void p11() = 0; virtual void p12() = 0; virtual void p13() = 0; virtual void p14() = 0; virtual void M15(void *r) = 0; };
-struct IB : Fill<6> { virtual void M6() = 0; virtual void p7() = 0; virtual void p8() = 0; virtual void p9() = 0; virtual void p10() = 0; virtual void p11() = 0; virtual void p12() = 0; virtual void p13() = 0; virtual void p14() = 0; virtual IC *GetC() = 0; virtual void p16() = 0; virtual void p17() = 0; virtual void p18() = 0; virtual void p19() = 0; virtual void M20() = 0; };
-struct IX100 : Fill<5> { virtual void M5() = 0; };
+struct IC {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0;
+    virtual void M9() = 0; virtual void M10() = 0; virtual void p11() = 0; virtual void p12() = 0; virtual void p13() = 0; virtual void p14() = 0; virtual void M15(void *r) = 0; };
+struct IB {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0;
+    virtual void M6() = 0; virtual void p7() = 0; virtual void p8() = 0; virtual void p9() = 0; virtual void p10() = 0; virtual void p11() = 0; virtual void p12() = 0; virtual void p13() = 0; virtual void p14() = 0; virtual IC *GetC() = 0; virtual void p16() = 0; virtual void p17() = 0; virtual void p18() = 0; virtual void p19() = 0; virtual void M20() = 0; };
+struct IX100 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
+    virtual void M5() = 0; };
 
 class cGfxX2
 {
 public:
 	void Set98E790(u8 on);
-	char pad_0xad[0x34];
+	char unknown_0x00[0x34];
 	u32 mode;          // +0x34
 	char pad_0x38[0xa2 - 0x38];
 	u8 flag;           // +0xa2

@@ -253,4 +253,3 @@ void cSC4GrowthDeveloper_006B78B0::ReadSimulatorTunableValues()
 	GetPropertyValue(mProperties, 0xcab1ce3c, m0x130);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

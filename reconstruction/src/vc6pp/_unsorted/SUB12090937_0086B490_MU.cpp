@@ -1,5 +1,5 @@
 // flags: vc6pp
-struct V_0086B490 { char pad_0xad[0x55]; unsigned char ctl[0x2b]; };
+struct V_0086B490 { char unknown_0x00[0x55]; unsigned char ctl[0x2b]; };
 extern V_0086B490 *g_b50ae4_0086B490;
 extern unsigned char g_b50a78_0086B490;
 int FUN_0086c810_0086B490(int a);
@@ -25,4 +25,3 @@ int FUN_0086b490_0086B490(int a, int b, unsigned char c)
 	return dev;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

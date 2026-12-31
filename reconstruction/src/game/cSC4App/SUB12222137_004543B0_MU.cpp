@@ -78,4 +78,3 @@ bool cSC4App_004543B0::RequestGoToRegionView(bool showDialog)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

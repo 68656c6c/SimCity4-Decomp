@@ -1,4 +1,3 @@
-//@@block 0074AF00
 #include <map>
 enum Den74_0074AF00 { DEN74_0 };
 struct Rect74_0074AF00 { int l, t, r, b; };

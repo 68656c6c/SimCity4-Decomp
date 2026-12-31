@@ -51,4 +51,3 @@ void lib_A29D90_00A29D90(unsigned char *dst, int dstRowBytes, unsigned char *src
 		Gimex_Free_90CD4A_00A29D90(yuv);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

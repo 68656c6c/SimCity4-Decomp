@@ -1,4 +1,3 @@
-void FUN_005e5620(void* p);
 bool FUN_005f9670(const void* key, void** out, bool f);
 struct G172T_006210B0 {
     bool ok; char p[3]; void* file; bool b8; char pad_0x9[0x34 - 9]; bool b34; bool b35;
@@ -14,7 +13,7 @@ bool G172T_006210B0::Init(const void* key)
     b35 = 0;
     b8 = FUN_005f9670(key, &file, false);
     if (!b8) {
-        FUN_005e5620(file);
+        operator delete(file);
         file = 0;
         ok = 0;
     } else {

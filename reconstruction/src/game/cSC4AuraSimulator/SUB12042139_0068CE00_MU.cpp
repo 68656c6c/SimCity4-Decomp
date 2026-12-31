@@ -11,10 +11,13 @@ typedef std::map<unsigned, unsigned short> CntMap_0068CE00;
 typedef std::vector<CntMap_0068CE00> CntVec_0068CE00;
 struct Rect4_0068CE00 { int x0, z0, x1, z1; };
 struct ILotC_0068CE00 { V4 V4 V4 V1 V1 virtual void GetRect(Rect4_0068CE00* r); V16 V4 V4 V1 V1 virtual int GetH(); V4 V1 V1 virtual int Has(); V4 V1 virtual CntVec_0068CE00* GetVec(); };
-struct ITerr_0068CE00 { V4 V1 virtual int GetHeight(int x, int z); };
+struct ITerr_0068CE00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int GetHeight(int x, int z); };
 extern ITerr_0068CE00* g_b43d88_0068CE00;
 struct Curve_0068CE00 { float GetOutputValue(float v); };
-struct CDemand_0068CE00 { char pad_0xad[0x100]; Curve_0068CE00* curve; char Fn(ILotC_0068CE00* lot); };
+struct CDemand_0068CE00 { char unknown_0x00[0x100]; Curve_0068CE00* curve; char Fn(ILotC_0068CE00* lot); };
 __forceinline char Clamp8_0068CE00(int v) { char c; if (v > 127) c = 127; else if (v < -127) c = -127; else c = (char)v; return c; }
 __forceinline char ClampE_0068CE00(int v) { if (v > 127) return 127; if (v < -127) return -127; return (char)v; }
 #pragma code_seg(".text$0068CE00")
@@ -82,4 +85,3 @@ char CDemand_0068CE00::Fn(ILotC_0068CE00* lot)
     return r;
 }
 #pragma code_seg()
-// submitted: draft6-a; model claude-opus-5-5

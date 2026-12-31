@@ -3,7 +3,7 @@ struct G187J_0054EA30 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual 
 struct G187W_0054EA30 { G187J_0054EA30* p; bool Chk() { if (p) return p->vfn_0x58(2); return false; } };
 struct G187P_0054EA30 : G187I_0054EA30 {
     char pad_0x4[0x1e4 - 4];
-    int mode; unsigned char flag; char pad_0xad2[3];
+    int mode; unsigned char flag; char unknown_0x1e9[3];
     G187W_0054EA30 obj;
     bool Fn();
 };

@@ -1,13 +1,12 @@
-//@@block 005BE620
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Desc5BE { char pad_0xad[0x14]; float f14; float f18; };
-struct Snd5BE { V4 V4 V1 V1 V1 virtual void Play(unsigned id, int a, int x, int y, int z); };
+struct Desc5BE { char unknown_0x00[0x14]; float f14; float f18; };
+struct Snd5BE {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Play(unsigned id, int a, int x, int y, int z); };
 struct Eff5BE {
-    V1 virtual void Done(int a);
-    char pad_0xad[8]; Desc5BE* desc; float f10; float f14; float f18; int pad1c; int f20; float f24; float f28; Snd5BE* snd;
+    virtual void vfn_0x00(); virtual void Done(int a);
+    char unknown_0x04[8]; Desc5BE* desc; float f10; float f14; float f18; int pad1c; int f20; float f24; float f28; Snd5BE* snd;
     void Update(float dt);
 };
 #pragma code_seg(".text$005BE620")

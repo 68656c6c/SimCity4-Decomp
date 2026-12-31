@@ -132,4 +132,3 @@ int PNG_write_gimex_00A0D8B0(GINFO_00A0D8B0 *ginfo, png_info_00A0D8B0 *info, png
 	return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

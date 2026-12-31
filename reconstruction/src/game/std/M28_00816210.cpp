@@ -1,24 +1,22 @@
 typedef unsigned char byte;
-typedef unsigned int undefined4;
 int FUN_00813e10(...);
-undefined4 __fastcall FUN_00816210(undefined4 arg1, int _edx, byte arg2);
-char *  FUN_008177b0(undefined4 arg1);
+unsigned int __fastcall FUN_00816210(unsigned int arg1, int _edx, byte arg2);
+char *  FUN_008177b0(unsigned int arg1);
 void __fastcall FUN_008181e0(int *arg1);
-int FUN_005e5620(...);
-int FUN_0090cf63(...);
+void RZSTLFree(void *block);
 
 #pragma code_seg(".text$00816210")
-undefined4 __fastcall FUN_00816210(undefined4 arg1, int _edx, byte arg2)
+unsigned int __fastcall FUN_00816210(unsigned int arg1, int _edx, byte arg2)
 {
   FUN_00813e10();
   if ((arg2 & 1) != 0) {
-    FUN_005e5620(arg1);
+    operator delete((void *)arg1);
   }
   return arg1;
 }
 
 #pragma code_seg(".text$008177B0")
-char *  FUN_008177b0(undefined4 arg1)
+char *  FUN_008177b0(unsigned int arg1)
 {
   switch(arg1) {
   case 1:
@@ -138,10 +136,10 @@ char *  FUN_008177b0(undefined4 arg1)
 void __fastcall FUN_008181e0(int *arg1)
 {
   if (arg1[3] != 0) {
-    FUN_0090cf63(arg1[3]);
+    RZSTLFree((void *)arg1[3]);
   }
   if (*arg1 != 0) {
-    FUN_0090cf63(*arg1);
+    RZSTLFree((void *)*arg1);
   }
   return;
 }

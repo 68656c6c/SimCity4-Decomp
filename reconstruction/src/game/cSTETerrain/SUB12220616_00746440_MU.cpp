@@ -149,4 +149,3 @@ void cSTETerrain_00746440::ChangeTerrainLevel(bool raise, float amount)
 	RedisplayTerrain_00746440(true, true, bounds, true);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

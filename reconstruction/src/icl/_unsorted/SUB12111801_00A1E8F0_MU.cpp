@@ -27,4 +27,3 @@ void lib_A1E8F0_00A1E8F0(ShpSet_00A1E8F0 *s, int unused, int align)
 	}
 }
 #pragma code_seg()
-// submitted: n1-a; model opus

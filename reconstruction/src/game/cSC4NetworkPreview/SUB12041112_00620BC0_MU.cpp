@@ -1,14 +1,11 @@
-//@@block 00620BC0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-
 struct cS3DTextureBinding_00620BC0 { void Release(); void AddRef(); };
 struct Verts_00620BC0 { int d[26]; };
 struct Sel_00620BC0 { Verts_00620BC0 v; cS3DTextureBinding_00620BC0* tex; };
 struct SelEntry_00620BC0 { int key; Verts_00620BC0 v; cS3DTextureBinding_00620BC0* tex; };
-struct ITexMgr_00620BC0 { V4 V1 V1 virtual bool GetTexture(unsigned long, cS3DTextureBinding_00620BC0**); };
+struct ITexMgr_00620BC0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual bool GetTexture(unsigned long, cS3DTextureBinding_00620BC0**); };
 extern ITexMgr_00620BC0* g_b43cd4_00620BC0;
 struct InsRes_00620BC0 { void* it; InsRes_00620BC0() {} };
 struct SelMap_00620BC0 { InsRes_00620BC0 insert(const SelEntry_00620BC0&); };
@@ -59,5 +56,3 @@ void cSC4NetworkPreview_00620BC0::AddTexturedSelection(int* pos, int a2, int a3,
     }
 }
 #pragma code_seg()
-
-// submitted: pilot1-c; model claude-opus-5-5

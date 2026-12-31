@@ -452,4 +452,3 @@ bool cSC4WinLotConfigurationEditor_00480D10::DoSetLotCompatibilitiesUI()
 	return accepted;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

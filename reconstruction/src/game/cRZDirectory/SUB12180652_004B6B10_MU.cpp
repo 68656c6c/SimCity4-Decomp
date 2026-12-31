@@ -4,7 +4,6 @@
 #include "cRZString.h"
 namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_type _Type; static _Type _Ret() { return _Type(); } }; }
 
-//@@block 004B6B10
 struct DirEntry_004B6B10 {
     int a, b, c, d;
     bool isDir;
@@ -49,6 +48,3 @@ bool cDirEntryMap_004B6B10::ReadEntries(DirEntryList_004B6B10* out, cIGZPathHold
     return true;
 }
 #pragma code_seg()
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

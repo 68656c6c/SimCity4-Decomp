@@ -1,8 +1,7 @@
-//@@block 0043B710
-void __cdecl G202F_0090CF63_0043B710(void *);
+void RZSTLFree(void *block);
 struct G202SB_0043B710_0043B710 {
     char *b; char *e; char *c;
-    ~G202SB_0043B710_0043B710() { if (b) G202F_0090CF63_0043B710(b); }
+    ~G202SB_0043B710_0043B710() { if (b) RZSTLFree(b); }
     void clear() { if (b != e) { *b = 0; e = b; } }
 };
 struct G202S_0043B710_0043B710 : G202SB_0043B710_0043B710 {

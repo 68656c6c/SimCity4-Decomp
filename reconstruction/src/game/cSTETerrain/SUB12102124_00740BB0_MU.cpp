@@ -222,6 +222,3 @@ void cSTETerrain::ApplyToCells(int x, int z, float size, float angle, tCellFunct
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSTETerrain/SUB12102124_00740BB0_MU.cpp
-// merge-vas: 00742440

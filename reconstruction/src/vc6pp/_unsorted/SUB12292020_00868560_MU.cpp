@@ -127,4 +127,3 @@ restart:
     return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

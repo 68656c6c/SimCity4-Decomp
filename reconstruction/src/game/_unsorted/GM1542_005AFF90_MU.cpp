@@ -1,4 +1,3 @@
-//@@block 005AFF90
 inline void* operator new(unsigned int, void* p) throw() { return p; }
 struct S5AF9_005AFF90 { int d, e, f, g, h;
     S5AF9_005AFF90(const S5AF9_005AFF90& o) : d(o.d), e(o.e), f(o.f), g(o.g), h(o.h) {} };

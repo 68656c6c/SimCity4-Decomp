@@ -3,7 +3,7 @@ struct G198G_007C3350 {  virtual void d0(); virtual void d1(); virtual void d2()
 struct G198Sub_007C3350 { void FUN_007d2760(int f); void FUN_007d2800(int f); };
 extern G198G_007C3350 *DAT_00b4e1ec;
 struct cSC43DRender_007C3350 {
-    char pad_0xad[0x11c];
+    char unknown_0x00[0x11c];
     G198Sub_007C3350 *s11c;
     char pad_0x120[0x1a8 - 0x120];
     int m1a8, m1ac, m1b0, m1b4;

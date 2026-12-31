@@ -19,4 +19,3 @@ int FUN_0080ae80_0080AE80(unsigned int kind, int n)
     return 0;
   }
 }
-// submitted: d1-a; model claude-fable-5-2

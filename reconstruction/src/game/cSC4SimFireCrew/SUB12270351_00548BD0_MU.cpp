@@ -1,4 +1,3 @@
-//@@block 00548BD0
 #include <vector>
 #include "cS3DMatrix3.h"
 
@@ -93,4 +92,3 @@ void cSC4Automaton_00548BD0_00548BD0::GetFrameTransform(cS3DTransform_00548BD0 *
 	transform->Translate(offset);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

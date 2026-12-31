@@ -58,4 +58,3 @@ bool cSCGeneralResponseCurveEntryView_0066B1D0::GZPaint()
 	return cGZWin::GZPaint();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

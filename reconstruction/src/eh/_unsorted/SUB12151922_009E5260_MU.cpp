@@ -68,4 +68,3 @@ bool __cdecl ReadDecimal_009E5260(IStreambufIter_009E5260 &first, IStreambufIter
 	return ReadInteger_009E5260(first, last, 10, val, 0, 0, ' ', grouping, overflow);
 }
 #pragma code_seg()
-// submitted: noratheexplora

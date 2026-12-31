@@ -1,4 +1,4 @@
-void __cdecl FUN_0090cf63(void *p);
+void RZSTLFree(void *block);
 struct G184N_007C7020 { G184N_007C7020 *next; int pad[8]; void *a; int pad2[2]; void *b; };
 struct G184L_007C7020 { G184N_007C7020 *head; void Clear(); };
 #pragma code_seg(".text$007C7020")
@@ -10,9 +10,9 @@ void G184L_007C7020::Clear()
         do {
             c = p;
             p = p->next;
-            if (c->b) FUN_0090cf63(c->b);
-            if (c->a) FUN_0090cf63(c->a);
-            FUN_0090cf63(c);
+            if (c->b) RZSTLFree(c->b);
+            if (c->a) RZSTLFree(c->a);
+            RZSTLFree(c);
         } while (p != head);
     }
     head->next = head;

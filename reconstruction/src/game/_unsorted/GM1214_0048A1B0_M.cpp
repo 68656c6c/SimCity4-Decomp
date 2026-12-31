@@ -1,4 +1,3 @@
-//@@block 0048A1B0
 #include <vector>
 #include <set>
 #include <map>

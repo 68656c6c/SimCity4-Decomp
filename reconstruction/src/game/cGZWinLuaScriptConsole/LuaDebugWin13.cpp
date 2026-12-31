@@ -1,5 +1,4 @@
 typedef unsigned int uint32_t;
-#define FLD(t, o) (*(t *)((char *)this + (o)))
 
 
 
@@ -23,6 +22,7 @@ struct Obj14
 {
 	int Get8B09E0();
 	void fn8B1110();
+	char unknown_0x00[0x12c]; cI12c *field_0x12c;
 };
 
 #pragma code_seg(".text$008B1110")
@@ -32,15 +32,15 @@ void Obj14::fn8B1110()
 	if (id != -1)
 	{
 		int n = 0;
-		if (FLD(cI12c *, 0x12c)->s20(id, 0, 0, 0, &n, 0, 0))
+		if (field_0x12c->s20(id, 0, 0, 0, &n, 0, 0))
 		{
 			if (n == 0)
 			{
-				FLD(cI12c *, 0x12c)->s9(id);
+				field_0x12c->s9(id);
 				return;
 			}
 			while (n > 0)
-				n = FLD(cI12c *, 0x12c)->vfn_0x28(id);
+				n = field_0x12c->vfn_0x28(id);
 		}
 	}
 }

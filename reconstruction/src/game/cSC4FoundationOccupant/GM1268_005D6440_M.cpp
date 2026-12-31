@@ -1,4 +1,3 @@
-//@@block 005D6440
 typedef unsigned int uint;
 extern uint DAT_00b2303c;
 struct I0_5D64 { virtual void i0(); };

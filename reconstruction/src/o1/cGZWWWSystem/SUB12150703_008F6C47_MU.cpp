@@ -71,4 +71,3 @@ bool cGZWWWSystemJobs_008F6C47::DoFTPJobUpdateMessage(cIJobMessage_008F6C47 *msg
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -23,23 +23,8 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZFont.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #include <string>
 #include <algorithm>
@@ -51,12 +36,6 @@ public:
 // FIRST base (cIGZWinGrid_009AD512 at +0, cGZWin at +4, own members from +0xDC). cGZWin
 // overrides are compiled with `this` at +4. Interface slots are numbered; the
 // ones the code makes clear carry the Mac symbol names (inferred).
-
-class cIGZCtlA_009AD512 : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
-};
 
 // (the nine-word cell format a grid keeps as its default: the font first)
 struct cCellFormat_009AD512
@@ -439,16 +418,6 @@ protected:
 };
 #pragma code_seg()
 
-// (helpers the slots below only call: the maps inside the grid, at offsets of
-struct cGridHeadingMap_009AD512
-{
-	cIGZString *Lookup(int32_t *key);   // 0x00671F80
-	void Clear();                             // 0x0066F8A0
-};
-struct cGridIndexMap_009AD512
-{
-	int32_t &Lookup(int32_t *key);   // 0x0096A7B0
-};
 struct cGridCellEntry_009AD512
 {
 	int32_t type;
@@ -468,14 +437,6 @@ struct cGridListNode_009AD512
 // (the format of one grid row/column/cell: 0x28 bytes, constructor 0x009A5BF2
 
 
-// (the surface a cell is measured against: slots 6 and 7 give the two extents)
-class cIGZCellTarget_009AD512 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual int32_t GetExtentA_009AD512() = 0;   // slot 6
-	virtual int32_t GetExtentB_009AD512() = 0;   // slot 7
-};
 // (a font that measures a text height from the target's extents: slot 37)
 class cIGZMeasureFont_009AD512 : public cIGZUnknown
 {
@@ -506,15 +467,6 @@ struct cGridCellFormat_009AD512
 	int32_t c4, c8, cC, c10, c14, c18;
 	uint8_t f1C, alignV, alignH, f1F;
 };
-struct cGridCellRec_009AD512
-{
-	uint8_t pad[0x20];
-	cGridCellFormat_009AD512 *format;   // +0x20
-	uint8_t pad24[4];
-	bool flagA;   // +0x28
-	bool flagB;   // +0x29
-};
-void __stdcall GridCellMetrics_009AD512(cIGZCellTarget_009AD512 *target, cGridCellRec_009AD512 *cell, cRZRect *rect, int32_t *vertical, int32_t *colorA, int32_t *colorB);
 
 #pragma code_seg()
 
@@ -547,37 +499,6 @@ struct cGridCellPaint_009AD512
 
 #pragma code_seg()
 
-class cIGZScrollImage_009AD512 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void *GetRect_009AD512() = 0;   // slot 12
-};
-class cIGZScrollBarB_009AD512 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual void SetImage_009AD512(void *area, cIGZUnknown *image, int32_t flag) = 0;   // slot 17
-};
-// (the framework service at 0x00913C72 seen through its control factory, slot 17)
-class cIGZCtlFactory_009AD512 : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual cIGZUnknown *CreateControl_009AD512(uint32_t clsid, int32_t a, int32_t b, int32_t c, int32_t d) = 0;   // slot 17
-};
-cIGZCtlFactory_009AD512 *RZGetCtlFactory_009AD512();   // 0x00913C72
-
 #pragma code_seg()
 
 // (the pool the grid's cell entries come from: seven words each)
@@ -604,11 +525,6 @@ struct cGridTextRange_009AD512
 	const char *start;
 	const char *finish;
 	uint32_t Length() const { return finish - start; }
-};
-struct cGridTextRange2_009AD512
-{
-	int32_t pad0;
-	const char *start;
 };
 // (an object that can copy its text out: slot 45)
 class cIGZTextSource_009AD512 : public cIGZUnknown
@@ -638,11 +554,6 @@ public:
 
 #pragma code_seg()
 
-struct cGridCellRef_009AD512
-{
-	int32_t a, b, c;
-};
-
 #pragma code_seg()
 
 // (cell contents measured by slot 10 and slot 42)
@@ -657,50 +568,6 @@ public:
 	virtual void S08() = 0;
 	virtual void S09_009AD512() = 0;
 	virtual int32_t GetSize_009AD512() = 0;   // slot 10
-};
-class cIGZCellSizeB_009AD512 : public cIGZUnknown
-{
-public:
-	virtual void S03() = 0;
-	virtual void S04() = 0;
-	virtual void S05_009AD512() = 0;
-	virtual void S06_009AD512() = 0;
-	virtual void S07_009AD512() = 0;
-	virtual void S08() = 0;
-	virtual void S09_009AD512() = 0;
-	virtual void S10_009AD512() = 0;
-	virtual void S11_009AD512() = 0;
-	virtual void S12() = 0;
-	virtual void S13_009AD512() = 0;
-	virtual void S14_009AD512() = 0;
-	virtual void S15_009AD512() = 0;
-	virtual void S16() = 0;
-	virtual void S17_009AD512() = 0;
-	virtual void S18() = 0;
-	virtual void S19() = 0;
-	virtual void S20() = 0;
-	virtual void S21() = 0;
-	virtual void S22() = 0;
-	virtual void S23() = 0;
-	virtual void S24() = 0;
-	virtual void S25() = 0;
-	virtual void S26() = 0;
-	virtual void S27() = 0;
-	virtual void S28() = 0;
-	virtual void S29() = 0;
-	virtual void S30_009AD512() = 0;
-	virtual void S31_009AD512() = 0;
-	virtual void S32() = 0;
-	virtual void S33() = 0;
-	virtual void S34() = 0;
-	virtual void S35() = 0;
-	virtual void S36() = 0;
-	virtual void S37_009AD512() = 0;
-	virtual void S38() = 0;
-	virtual void S39_009AD512() = 0;
-	virtual void S40() = 0;
-	virtual void S41_009AD512() = 0;
-	virtual int32_t GetSize_009AD512() = 0;   // slot 42
 };
 
 #pragma code_seg()
@@ -863,4 +730,3 @@ bool cGZWinGrid_009AD512::CopyCellData(int32_t fromColumn, int32_t fromRow, int3
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

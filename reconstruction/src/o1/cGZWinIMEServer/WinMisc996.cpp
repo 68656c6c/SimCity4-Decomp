@@ -2,10 +2,11 @@
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 #define FLD(t, o) (*(t *)((char *)this + (o)))
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-struct S10 : Fill<10> { virtual bool s10(int, int, int, int, int, int) = 0; };
+struct S10 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0;
+    virtual bool s10(int, int, int, int, int, int) = 0; };
 struct IQI { virtual bool QI(uint32_t, void **) = 0; virtual uint32_t AddRef() = 0; };
 struct SysSvc { bool QueryInterface(uint32_t, void **); };
 struct B9cd1d2 { bool QI(uint32_t, void **); };

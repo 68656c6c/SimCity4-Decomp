@@ -23,4 +23,3 @@ WideString_009EE1B0 Messages_009EE1B0::GetWide(int, int, int, const WideString_0
 {
     return fallback;
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

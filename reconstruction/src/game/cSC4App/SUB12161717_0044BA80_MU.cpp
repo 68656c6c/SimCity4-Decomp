@@ -44,4 +44,3 @@ bool cSC4App_0044BA80_0044BA80::IsStartupResolutionOK(unsigned width, unsigned h
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

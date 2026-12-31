@@ -1,6 +1,6 @@
 // flags: icl
 int lib1_A2DEA0i(void *p, int n, int e);
-struct Ent { char pad_0xad[0x3c]; unsigned char *data; char pad_0x40[0x58 - 0x40]; };
+struct Ent { char unknown_0x00[0x3c]; unsigned char *data; char pad_0x40[0x58 - 0x40]; };
 #pragma code_seg(".text$00A28F30")
 void lib1_A28F30(Ent *t, int idx, unsigned char *obj, int e)
 {
@@ -11,4 +11,3 @@ void lib1_A28F30(Ent *t, int idx, unsigned char *obj, int e)
 		obj[0x2c81] = (unsigned char)lib1_A2DEA0i(d + 8, 2, e);
 	}
 }
-// submitted: m2-a; model opus

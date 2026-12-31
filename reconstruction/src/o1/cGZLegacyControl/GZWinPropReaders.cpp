@@ -714,10 +714,6 @@ void ApplyListTreeProps(cWinObj *win, PropBag *bag, bool apply)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/cGZLegacyControl/GZWinPropReaders.cpp
-// merge-vas: 009586B0
-
 static __declspec(noinline) bool SetCaptionId(cWinObj *win, uint32_t id, uint32_t index);
 static __declspec(noinline) bool SetCaptionString(cWinObj *win, const cRZString *text, uint32_t index);
 static __declspec(noinline) cImgObj *LoadImg(uint32_t group, uint32_t instance);
@@ -1497,7 +1493,6 @@ class cIGZImgSvcB_0094C1A4 { public: virtual void s0() = 0; virtual void s1() = 
 	virtual cIGZImgCacheB_0094C1A4 *GetCache() = 0; };   // 9
 class cIGZResManB_0094C1A4 { public: virtual void s0() = 0; virtual void s1() = 0; virtual void s2() = 0; virtual void s3() = 0;
 	virtual bool GetResource(const cResKey3 *key, uint32_t iid, void **out, uint32_t a, uint32_t b) = 0; };   // 4
-class cStrHolder_0094C1A4 { public: virtual void s0() = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0; };
 class cImgSvcPtrB_0094C1A4 { public: cImgSvcPtrB_0094C1A4(); ~cImgSvcPtrB_0094C1A4(); operator cIGZImgSvcB_0094C1A4 *() const { return p; } private: cIGZImgSvcB_0094C1A4 *p; };   // 0x00449750
 class cResManPtrB_0094C1A4 { public: cResManPtrB_0094C1A4(); ~cResManPtrB_0094C1A4(); cIGZResManB_0094C1A4 *operator->() const { return p; } private: cIGZResManB_0094C1A4 *p; };   // 0x004496C0
 // reference-counted vector of strings held by a variant (vtable 0x00AD5420; QI/AddRef shared, Release at 0x0095407A)
@@ -2669,7 +2664,6 @@ void ApplyLabelProps_0094CE28(cWinObj *win, PropBag *bag, bool apply)
 	}
 }
 #pragma code_seg()
-// merge-vas: 0094CE28
 static __declspec(noinline) bool SetCaptionId(cWinObj *win, uint32_t id, uint32_t index);
 static __declspec(noinline) bool SetCaptionString(cWinObj *win, const cRZString *text, uint32_t index);
 static __declspec(noinline) cImgObj *LoadImg(uint32_t group, uint32_t instance);
@@ -2986,10 +2980,6 @@ struct cSpecElem
 	const char *CStr();   // 0x009D7E63
 	std::string &Str() { return *reinterpret_cast<std::string *>(data + 4); }
 };
-struct cSpecDst { void Assign(const cSpecElem &src); };   // 0x00424380 (the destination string, assigned from an element)
-int __cdecl SpecAtoi(const char *s);   // 0x0090FE93
-uint32_t __cdecl SpecParseFlags(const char *s);   // 0x0090FCEF
-void __cdecl SpecSplit(const char *text, uint32_t length, char separator, cSpecElem *out, uint32_t *count);   // 0x00910BD3
 #pragma code_seg()
 #define PAD virtual void CATX(pad, __COUNTER__)();
 // the grid's window (only the slots used here)
@@ -3666,10 +3656,7 @@ void ApplyOptGroupProps(cWinObj *win, PropBag *bag, bool apply)
 	}
 }
 #pragma code_seg()
-// needs-merge-with: src/o1/cGZLegacyControl/GZWinPropReaders.cpp
-// fixes-bug: draft skipped sort mode 3 (0x1311 fell into 0x1310), swapped style codes 0xF007/0xF008 (4 and 3) and tested a null property value that the binary does not test
-// merge-vas: 00954212
-
+// earlier draft of 00954212: draft skipped sort mode 3 (0x1311 fell into 0x1310), swapped style codes 0xF007/0xF008 (4 and 3) and tested a null property value that the binary does not test
 // text edit window (interface 0x231A1C57)
 #pragma code_seg(".text$0094E7C8")
 void ApplyKProps(cWinObj *win, PropBag *bag, bool apply)

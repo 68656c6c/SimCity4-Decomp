@@ -209,5 +209,3 @@ cISC4CrimeSim_006A10F0 *cSC4CrimeSimulator_006A10F0::GetNearestCrimeSim(const cS
 	return nearest;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

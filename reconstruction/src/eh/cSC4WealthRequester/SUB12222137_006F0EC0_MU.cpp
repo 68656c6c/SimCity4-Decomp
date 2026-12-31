@@ -8,13 +8,17 @@
 // default fill value of an unset vector component
 extern float gUnsetComponent_00B4A5B8_006F0EC0;
 extern cISC4City *gCity_006F0EC0;                                // 0xB43CEC
-class cS3DOccupantModel_006F0EC0 { public: SLOT4_006F0EC0(0) SLOT4_006F0EC0(1) virtual void GetPosition(cS3DVector3 &position); };   // +0x20
+class cS3DOccupantModel_006F0EC0 { public:
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPosition(cS3DVector3 &position); };   // +0x20
 class cStateOccupant_006F0EC0
 {
 public:
-	SLOT_006F0EC0(00) SLOT_006F0EC0(04) SLOT_006F0EC0(08)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cS3DOccupantModel_006F0EC0 *GetModel();              // +0x0c
-	SLOT4_006F0EC0(1) SLOT_006F0EC0(20) SLOT_006F0EC0(24) SLOT_006F0EC0(28)
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void SetActive(int active);               // +0x2c
 };
 class cCellStateMap_006F0EC0 { public: SLOT4_006F0EC0(0) SLOT4_006F0EC0(1) SLOT4_006F0EC0(2) SLOT4_006F0EC0(3) SLOT4_006F0EC0(4) SLOT4_006F0EC0(5) SLOT4_006F0EC0(6) SLOT4_006F0EC0(7) SLOT4_006F0EC0(8) SLOT_006F0EC0(90) virtual bool IsCellActive(int x, int z); };   // +0x94
@@ -64,4 +68,3 @@ void cOccupantStateUpdater_006F0EC0::Tick(unsigned int elapsed)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

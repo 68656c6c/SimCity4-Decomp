@@ -89,4 +89,3 @@ bool cSC4GameDataRegistry_00474780::RemoveEntry(cEntry_00474780 *entry)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

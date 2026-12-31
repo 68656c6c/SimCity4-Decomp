@@ -1,6 +1,4 @@
-//@@block 00827340
 typedef unsigned char byte;
-void __cdecl FUN_005e5620_00827340_00827340(void *);
 struct gm1250_A_U_00827340_00827340 { virtual void u0_00827340_00827340(); virtual void u1_00827340_00827340(); virtual void Release(); };
 struct gm1250_A_RP_00827340_00827340 { gm1250_A_U_00827340_00827340 *p; ~gm1250_A_RP_00827340_00827340() { if (p) p->Release(); } };
 struct gm1250_A_I1_00827340_00827340 {
@@ -15,7 +13,7 @@ struct gm1250_A_I2_00827340_00827340 { virtual void i2(); };
 struct gm1250_A_D_00827340_00827340 : gm1250_A_I1_00827340_00827340, gm1250_A_I2_00827340_00827340
 {
     bool m8;
-    char pad_0xad[0x3f];
+    char unknown_0x09[0x3f];
     gm1250_A_RP_00827340_00827340 m48;
     void Shutdown();
     void i2();
@@ -27,8 +25,7 @@ gm1250_A_D_00827340_00827340 *gm1250_A_D_00827340_00827340::DelDtor(byte flags)
 {
   this->gm1250_A_D_00827340_00827340::~gm1250_A_D_00827340_00827340();
   if (flags & 1)
-    FUN_005e5620_00827340_00827340(this);
+    operator delete(this);
   return this;
 }
 #pragma code_seg()
-// submitted: wave8-c; model claude-opus-5-5

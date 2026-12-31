@@ -68,8 +68,6 @@ void cGZWinTextEdit::GetHorizontalLineMetrics(uint32_t line, uint32_t scroll, ui
 	end = last;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-
 #pragma code_seg(".text$009BEA28")
 bool cGZWinTextEdit::GZPaint()
 {
@@ -234,4 +232,3 @@ bool cGZWinTextEdit::GZPaint()
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

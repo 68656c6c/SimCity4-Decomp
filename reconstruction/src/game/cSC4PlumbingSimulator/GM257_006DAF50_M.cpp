@@ -1,4 +1,4 @@
-void *__cdecl G257_Alloc_0090CF54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct G257It_006DAF50 {
     char *cur, *first, *last; char **node;
     void SetNode(char **n) { node = n; first = *n; last = first + 0x80; }
@@ -15,11 +15,11 @@ void G257_006DAF50::F(unsigned n)
     unsigned nodes = (n >> 6) + 1;
     unsigned two = nodes + 2, eight = 8;
     map_size = Mx(eight, two);
-    map = map_size ? (char **)G257_Alloc_0090CF54(map_size * 4) : 0;
+    map = map_size ? (char **)RZSTLAlloc(map_size * 4) : 0;
     char **ns = map + ((map_size - nodes) >> 1);
     char **nf = ns + nodes;
     for (char **c = ns; c < nf; ++c)
-        *c = (char *)G257_Alloc_0090CF54(0x80);
+        *c = (char *)RZSTLAlloc(0x80);
     start.SetNode(ns);
     finish.SetNode(nf - 1);
     start.cur = start.first;

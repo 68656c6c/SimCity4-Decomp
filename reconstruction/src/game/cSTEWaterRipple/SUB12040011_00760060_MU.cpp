@@ -1,14 +1,9 @@
 #include <vector>
-//@@block 00760060
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct G998_Key_00760060 { unsigned t, g, i; };
-struct G998_Res_00760060 { V1 V1 virtual void Release(); V4  virtual void* GetProps(); };
-struct G998_RM_00760060 { V1 V1 V1 virtual bool Get(G998_Key_00760060*, unsigned, G998_Res_00760060**, int, int); };
+struct G998_Res_00760060 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void* GetProps(); };
+struct G998_RM_00760060 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Get(G998_Key_00760060*, unsigned, G998_Res_00760060**, int, int); };
 typedef std::vector<float> G998_VF_00760060;
 extern G998_RM_00760060* g998_b43ca8_00760060;
 extern float g998_b0d7b0_00760060;
@@ -84,6 +79,3 @@ void G998_ReadTuningParameters_00760060()
         res->Release();
     }
 }
-
-
-// submitted: wave21-c; model claude-opus-5-5

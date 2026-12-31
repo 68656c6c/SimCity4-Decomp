@@ -1,4 +1,3 @@
-//@@block 004B65F0
 #include <list>
 #include <string>
 struct Tr_4B65F0 : std::char_traits<char> {};

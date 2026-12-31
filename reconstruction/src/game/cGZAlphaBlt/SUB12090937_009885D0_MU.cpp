@@ -125,4 +125,3 @@ bool Blit9885D0_009885D0(SurfK_009885D0 *src, SurfK_009885D0 *dst, int unused, s
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

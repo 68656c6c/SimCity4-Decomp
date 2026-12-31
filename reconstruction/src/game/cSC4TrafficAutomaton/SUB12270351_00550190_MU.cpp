@@ -116,4 +116,3 @@ bool cSC4TrafficAutomaton_00550190::DoStraightLineTick(float distance)
 }
 #pragma code_seg()
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

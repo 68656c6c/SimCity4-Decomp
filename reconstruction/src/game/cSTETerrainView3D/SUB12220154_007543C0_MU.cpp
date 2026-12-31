@@ -1,4 +1,3 @@
-//@@block 007543C0
 #include <algorithm>
 #include "cRZRect.h"
 #include "SC4DrawContext.h"
@@ -58,4 +57,3 @@ void cSTETerrainView3D_007543C0::DrawTerrainMeshSubsetInViewFrustum(cRZRect cell
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

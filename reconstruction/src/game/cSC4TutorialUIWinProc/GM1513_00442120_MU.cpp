@@ -1,4 +1,3 @@
-//@@block 00442120
 #define WP_(a,b) a##b
 #define WP(a,b) WP_(a,b)
 #define W1 virtual void WP(wslot,__COUNTER__)();
@@ -8,15 +7,28 @@ struct Key_2120_00442120 {
     unsigned int t, g, i, x;
     bool operator==(const Key_2120_00442120 &o) const { return t == o.t && g == o.g && i == o.i && x == o.x; }
 };
-struct cISC4Lot_2120_00442120 { virtual bool QueryInterface(unsigned int, void **); virtual unsigned int AddRef(); virtual unsigned int Release(); W4 W4 W1 W1 W1 virtual void GetKey(Key_2120_00442120 *); };
+struct cISC4Lot_2120_00442120 { virtual bool QueryInterface(unsigned int, void **); virtual unsigned int AddRef(); virtual unsigned int Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void GetKey(Key_2120_00442120 *); };
 template <class T> struct AutoRef_2120_00442120 { T *p; __forceinline AutoRef_2120_00442120(T *q) : p(q) { if (p) p->AddRef(); } __forceinline ~AutoRef_2120_00442120() { if (p) p->Release(); } T *operator->() const { return p; } };
-struct LotMgr_2120_00442120 { W4 W1 W1 virtual cISC4Lot_2120_00442120 *GetLot(int, int, int); };
+struct LotMgr_2120_00442120 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual cISC4Lot_2120_00442120 *GetLot(int, int, int); };
 struct City_2120_00442120 { W16 W16 W16 W16 W16 W4 W4 W4 W1 W1 W1 virtual bool PositionToCell(float, float, int *, int *); };
-struct Task_2120_00442120 { W4 W1 virtual const Key_2120_00442120 *GetKey(); };
+struct Task_2120_00442120 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual const Key_2120_00442120 *GetKey(); };
 extern City_2120_00442120 *g_City_b43cec_00442120;
 extern LotMgr_2120_00442120 *g_LotMgr_b43d08_00442120;
 struct cSC4TutorialUIWinProc_2120_00442120 {
-    W4 W4 W1 virtual Task_2120_00442120 *GetTask_00442120();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Task_2120_00442120 *GetTask_00442120();
     bool IsRightBuildingPosition(float x, float z);
 };
 #pragma code_seg(".text$00442120")

@@ -176,4 +176,3 @@ int __cdecl SNDAEMSI_createinstance_00866A40(ModuleBank_00866A40 *bank, Graph_00
     return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

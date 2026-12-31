@@ -3,6 +3,7 @@
 #include <hash_map>
 #include <list>
 #include <vector>
+#include "cSC4SimGridUint32.h"
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
 typedef unsigned char uint8_t;
@@ -116,18 +117,6 @@ struct tTransitStop_007110B0
 };
 struct tCellConnection_007110B0;
 
-class cSC4SimGridUint32_007110B0
-{
-public:
-	virtual void vfn_0x00_007110B0(); virtual void vfn_0x04_007110B0(); virtual void vfn_0x08_007110B0(); virtual void vfn_0x0c_007110B0();
-	virtual void vfn_0x10_007110B0(); virtual void vfn_0x14_007110B0(); virtual void vfn_0x18_007110B0(); virtual void vfn_0x1c_007110B0();
-	virtual void vfn_0x20_007110B0(); virtual void vfn_0x24_007110B0(); virtual void vfn_0x28_007110B0(); virtual void vfn_0x2c_007110B0();
-	virtual void vfn_0x30_007110B0(); virtual void vfn_0x34_007110B0(); virtual void vfn_0x38_007110B0(); virtual void vfn_0x3c_007110B0();
-	virtual void vfn_0x40_007110B0(); virtual void vfn_0x44_007110B0(); virtual void vfn_0x48_007110B0(); virtual void vfn_0x4c_007110B0();
-	virtual void vfn_0x50_007110B0(); virtual void vfn_0x54_007110B0(); virtual void vfn_0x58_007110B0(); virtual void vfn_0x5c_007110B0();
-	virtual std::vector<std::vector<unsigned long> > &GetData();   // +0x60
-};
-
 inline unsigned long CellKey_007110B0(uint8_t z, uint8_t x, uint8_t layer, uint8_t returnTrip)
 {
 	return ((((returnTrip << 8) | layer) << 8 | x) << 8) | z;
@@ -145,7 +134,7 @@ private:
 	char pad_0x108[0x178 - 0x108];
 	tCellTrafficMap_007110B0 cellTraffic;                    // +0x178
 	char pad_0x18c[0x704 - 0x18c];
-	cSC4SimGridUint32_007110B0 *junctionGrid;                // +0x704
+	cSC4SimGridUint32 *junctionGrid;                // +0x704
 	char pad_0x708[0x818 - 0x708];
 	cCellIterator_007110B0 *cellIterator;                    // +0x818
 };
@@ -201,4 +190,3 @@ bool cSC4TrafficSimulator_007110B0::ClearNextTraffic(const cDeadline_007110B0 &l
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

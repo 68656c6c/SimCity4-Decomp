@@ -13,4 +13,3 @@ bool Full_00801940::Q(unsigned id, void **out)
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

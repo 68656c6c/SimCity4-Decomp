@@ -228,4 +228,3 @@ void cSTEOverlayManager_00736790::DrawDecals(const cS3DMatrix4_00736790 &viewTra
 	context->driver->EnableVertexColors(true, true);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

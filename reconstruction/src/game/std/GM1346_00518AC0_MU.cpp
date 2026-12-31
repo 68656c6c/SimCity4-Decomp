@@ -1,4 +1,3 @@
-//@@block 00518AC0
 #include <list>
 #include <new>
 struct E1346_00518AC0_00518AC0 { int v; };

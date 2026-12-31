@@ -4,8 +4,6 @@
 #pragma intrinsic(sin, cos)
 #include "cS3DVector3.h"
 #include "cIGZPersistResourceManager.h"
-#define SLOT_005CC820(n) virtual void vfn_##n() = 0;
-#define SLOT4(n) SLOT_005CC820(n##0) SLOT_005CC820(n##4) SLOT_005CC820(n##8) SLOT_005CC820(n##c)
 // codegen-only: __forceinline on the two constructors and the two RotateY, as in 00547EF0 and 0055E550: a plain inline RotateY
 // leaves a call here (tested), the binary has none
 struct cS3DMatrix3_005CC820
@@ -65,16 +63,16 @@ struct cS3DTransform_005CC820
 class cISC4ModelInstance_005CC820 : public cIGZUnknown         // the interface names are guesses
 {
 public:
-	SLOT_005CC820(0x0c)
+	virtual void vfn_0x0c() = 0;
 	virtual void Attach(void *owner) = 0;             // +0x10
-	SLOT_005CC820(0x14) SLOT_005CC820(0x18) SLOT_005CC820(0x1c) SLOT_005CC820(0x20)
+	virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0; virtual void vfn_0x20() = 0;
 	virtual void GetTransform(cS3DTransform_005CC820 *transform) = 0;   // +0x24
 	virtual void SetTransform(cS3DTransform_005CC820 *transform) = 0;   // +0x28
 };
 class cISC4ModelResource_005CC820 : public cIGZUnknown
 {
 public:
-	SLOT_005CC820(0x0c) SLOT_005CC820(0x10)
+	virtual void vfn_0x0c() = 0; virtual void vfn_0x10() = 0;
 	virtual void CreateInstance(int, cISC4ModelInstance_005CC820 **instance) = 0;   // +0x14
 };
 extern cIGZPersistResourceManager *DAT_00b43ca8_005CC820;
@@ -197,4 +195,3 @@ void cSC4ConstructionOccupant_005CC820::CreateCrane(float x, float z, int type)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

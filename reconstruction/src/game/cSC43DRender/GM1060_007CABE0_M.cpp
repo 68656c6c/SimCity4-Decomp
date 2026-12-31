@@ -1,4 +1,3 @@
-//@@block 007CABE0
 extern "C" int __cdecl abs(int);
 #pragma intrinsic(abs)
 struct Rect4 { Rect4* next; Rect4* prev; int pad[2]; int l, t, r, b; };

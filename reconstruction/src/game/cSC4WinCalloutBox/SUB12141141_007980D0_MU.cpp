@@ -3,7 +3,6 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Pt990_007980D0 { int x, y; };
 struct Rect990_007980D0 {
   Rect990_007980D0() {}
@@ -18,8 +17,12 @@ struct Rect990_007980D0 {
 
 struct Obj990b_007980D0 { V16 V16 V16 V1 V1 virtual Pt990_007980D0* GetOffset(); };
 struct Obj990a_007980D0 { V16 V16 V4 V4 V4 V1 V1 V1 virtual void GetRect(Rect990_007980D0*); };
-struct Par990_007980D0 { V1 V1 V1 virtual Obj990a_007980D0* GetX(); };
-struct Base990_007980D0 { V4 V4 V1 V1 virtual void g10(unsigned); virtual void g11(unsigned); };
+struct Par990_007980D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Obj990a_007980D0* GetX(); };
+struct Base990_007980D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void g10(unsigned); virtual void g11(unsigned); };
 void* RZ_WCM990_007980D0();
 struct Callout990_007980D0 {   // at +4 of the whole object: vtable 0x00AB6770
   V4 virtual bool Init() = 0;   // slot 4
@@ -61,4 +64,3 @@ bool CalloutBox990_007980D0::Init()
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

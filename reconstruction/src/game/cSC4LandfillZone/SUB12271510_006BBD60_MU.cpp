@@ -100,4 +100,3 @@ cSC4LandfillZone_006BBD60::cSC4LandfillZone_006BBD60(const cSC4CellRegion_006BBD
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

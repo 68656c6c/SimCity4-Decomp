@@ -1,4 +1,3 @@
-//@@block 0072A8F0
 #include <vector>
 struct Obj72_0072A8F0 {
     virtual void v00_0072A8F0(); virtual void v04_0072A8F0(); virtual void v08_0072A8F0(); virtual void v0c_0072A8F0();
@@ -14,7 +13,7 @@ struct Cb72_0072A8F0 {
     virtual void v30(); virtual void v34_0072A8F0(); virtual void v38(int x, int y);
 };
 struct Grid72_0072A8F0 {
-    char pad_0xad0[0x24];
+    char unknown_0x00[0x24];
     int w;
     int h;
     char pad_0x2c[0x30 - 0x2c];
@@ -37,4 +36,3 @@ void Grid72_0072A8F0::FUN_0072a8f0(int x, int y, Obj72_0072A8F0 *self, bool *out
     cb->v38(x, y);
 }
 #pragma code_seg()
-// submitted: m2-a; model claude-opus-5-5

@@ -1,10 +1,3 @@
-//@@block 004F3410
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int uint;
 extern char DAT_00b21a39_004F3410;
 extern char DAT_00b21a38_004F3410;
@@ -23,10 +16,17 @@ struct LstE_004F3410 { NodeE_004F3410* head; int n; void Clear(); ItE_004F3410 I
 struct EntE_004F3410 { int a; int id; int c, d; };
 struct PlE_004F3410 { char p0[8]; EntE_004F3410* b; EntE_004F3410* e; char p10[8]; LstE_004F3410 l; char p20[0x30 - 0x20]; };
 extern PlE_004F3410 DAT_00b21a88_004F3410[];
-struct MsgE_004F3410 { V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetType(uint);
-    V4 V1 virtual void SetB(int); V4 V1 virtual void SetList(LstE_004F3410*); V1 V1 V1 virtual void SetC(int);
+struct MsgE_004F3410 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void SetType(uint);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28();
+    virtual void SetB(int);
+        virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+        virtual void vfn_0x40();
+        virtual void SetList(LstE_004F3410*);
+        virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+        virtual void SetC(int);
     MsgE_004F3410* Ctor(); };
-struct SinkE_004F3410 { V4 virtual void Send(MsgE_004F3410*, int); };
+struct SinkE_004F3410 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Send(MsgE_004F3410*, int); };
 extern SinkE_004F3410* DAT_00b43ccc_004F3410;
 #pragma code_seg(".text$004F3410")
 void FUN_004f3410_004F3410(int a)
@@ -99,8 +99,7 @@ void FUN_004f3410_004F3410(int a)
                 m->SetB(0);
                 break;
                 case 0:
-                MsgE_004F3410* c_10 = m;
-                c_10->SetB(1);
+                m->SetB(1);
                 break;
             }
             m->SetList(l);
@@ -111,4 +110,3 @@ void FUN_004f3410_004F3410(int a)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

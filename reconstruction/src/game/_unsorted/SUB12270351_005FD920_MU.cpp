@@ -33,4 +33,3 @@ cRZVariant &cSCResProperty_005FD920::GetVariant()
 	return variant;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

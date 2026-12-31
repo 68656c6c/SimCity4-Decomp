@@ -1,8 +1,8 @@
-void *__cdecl Alloc_0090CF54(unsigned n);
-void __cdecl Free_0090CF63(void *p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct Str_0067E250 { void *vt; char *b, *e, *c; int z; };
-#define SINIT(s) s.b = 0; s.e = 0; s.c = 0; s.b = (char *)Alloc_0090CF54(8); s.e = s.b; s.c = s.b + 8; *s.b = 0; s.vt = (void *)0xa80810; s.z = 0;
-#define SFREE(s) s.vt = (void *)0xa80810; if (s.b) Free_0090CF63(s.b);
+#define SINIT(s) s.b = 0; s.e = 0; s.c = 0; s.b = (char *)RZSTLAlloc(8); s.e = s.b; s.c = s.b + 8; *s.b = 0; s.vt = (void *)0xa80810; s.z = 0;
+#define SFREE(s) s.vt = (void *)0xa80810; if (s.b) RZSTLFree(s.b);
 struct Y_0067E250 { char M(Str_0067E250 *, Str_0067E250 *); };
 int __cdecl FUN_00a04487(const char *, const char *);
 long __cdecl FUN_0090fe93(const char *);

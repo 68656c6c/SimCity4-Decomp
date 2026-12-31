@@ -1,9 +1,7 @@
-//@@block 0076A4F0
-void __cdecl FUN_0090cf63(void *p);
-void __cdecl FUN_005e5620(void *p);
+void RZSTLFree(void *block);
 struct R_0076A4F0 { virtual void d0(); virtual void d1(); virtual void Release(); };
 struct AR_0076A4F0 { R_0076A4F0 *p; ~AR_0076A4F0() { if (p) p->Release(); } };
-struct V_0076A4F0 { void *b, *e, *c; ~V_0076A4F0() { if (b) FUN_0090cf63(b); } };
+struct V_0076A4F0 { void *b, *e, *c; ~V_0076A4F0() { if (b) RZSTLFree(b); } };
 struct C_0076A4F0 {
     virtual void q0();
     int f4;
@@ -17,7 +15,7 @@ struct C_0076A4F0 {
 C_0076A4F0 *C_0076A4F0::Dtor(unsigned char flags)
 {
     this->C_0076A4F0::~C_0076A4F0();
-    if (flags & 1) FUN_005e5620(this);
+    if (flags & 1) operator delete(this);
     return this;
 }
 #pragma code_seg()

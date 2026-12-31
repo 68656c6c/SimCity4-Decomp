@@ -8,9 +8,9 @@ bool gm12PF::Shutdown() { if (inited) { inited = false; Slot31(); f10c = 0; f110
 
 struct gm12LN { gm12LN *next, *prev; int val; };
 struct gm12AL { char pad_u1[0x184]; gm12LN *head; bool RemoveAmbienceLoop(int v); };
-void __cdecl Free90cf63(void *);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$004E6240")
-bool gm12AL::RemoveAmbienceLoop(int v) { gm12LN *h = head; for (gm12LN *n = h->next; n != h; n = n->next) { if (n->val == v) { gm12LN *nx = n->next; gm12LN *pv = n->prev; pv->next = nx; nx->prev = pv; Free90cf63(n); return true; } } return false; }
+bool gm12AL::RemoveAmbienceLoop(int v) { gm12LN *h = head; for (gm12LN *n = h->next; n != h; n = n->next) { if (n->val == v) { gm12LN *nx = n->next; gm12LN *pv = n->prev; pv->next = nx; nx->prev = pv; RZSTLFree(n); return true; } } return false; }
 
 struct gm12PS { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void Disp(int, int, int, int *);
  char pad_0x4[0x7c - 4]; gm12LN *list; int GetMaxPossibleDispatchCount(); };

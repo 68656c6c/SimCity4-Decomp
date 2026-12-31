@@ -40,5 +40,3 @@ Pr_0072BBD0 Tree_0072BBD0::insert_unique(const K_0072BBD0 *v)
     return Pr_0072BBD0(j, false);
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model claude-opus-5-5

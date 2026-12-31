@@ -1,4 +1,3 @@
-//@@block 00829E30
 #include <hash_map>
 
 #include <vector>

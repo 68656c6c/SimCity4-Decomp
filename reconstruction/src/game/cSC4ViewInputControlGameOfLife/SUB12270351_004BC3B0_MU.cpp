@@ -27,4 +27,3 @@ void cEntryOwner_004BC3B0_004BC3B0::AddEntries(const tEntryVector_004BC3B0_004BC
 		entries.push_back(tEntry_004BC3B0_004BC3B0(it->first, it->second));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

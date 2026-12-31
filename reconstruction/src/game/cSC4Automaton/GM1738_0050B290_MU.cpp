@@ -5,7 +5,6 @@ template<int N> struct Fill_50B_0050B290 : Fill_50B_0050B290<N-1> { virtual void
 template<> struct Fill_50B_0050B290<0> { virtual void f(Idx_50B_0050B290<0>); };
 struct W_50B_0050B290 { virtual void q0_0050B290(); virtual unsigned long AddRef(); virtual unsigned long Release(); };
 struct E_50B_0050B290 { int a, b; W_50B_0050B290 *owner; };
-void FUN_005e5620_0050B290(void *p);
 struct C_50B_0050B290 : Fill_50B_0050B290<52> {
     virtual void Pop_0050B290();
     virtual void g54_0050B290();
@@ -32,7 +31,7 @@ bool C_50B_0050B290::Remove(W_50B_0050B290 *p)
             {
                 p->Release();
                 v.erase(it);
-                FUN_005e5620_0050B290(e);
+                operator delete(e);
             }
             else
                 ++it;

@@ -8,13 +8,13 @@ struct G239V_006310F0 {
 	void Ov_006310F0(G239E_006310F0* pos, const G239E_006310F0& x, const G239FT_006310F0& ft, unsigned n, bool atEnd);
 };
 G239E_006310F0* __cdecl G239U_0062F6B0(G239E_006310F0*, G239E_006310F0*, G239E_006310F0*, const G239FT_006310F0*);
-void* __cdecl G239A_0090CF54(unsigned);
+void *RZSTLAlloc(unsigned size);
 #pragma code_seg(".text$006310F0")
 void G239V_006310F0::Ov_006310F0(G239E_006310F0* pos, const G239E_006310F0& x, const G239FT_006310F0& ft, unsigned n, bool atEnd)
 {
 	unsigned old = e - s;
 	unsigned len = old + Mx(old, n);
-	G239E_006310F0* ns = len ? (G239E_006310F0*)G239A_0090CF54(len * 80) : 0;
+	G239E_006310F0* ns = len ? (G239E_006310F0*)RZSTLAlloc(len * 80) : 0;
 	G239E_006310F0* nf = ns;
 	for (G239E_006310F0* p = s; p != pos; ++p, ++nf)
 		if (nf) nf->Cp_006267D0(*p);

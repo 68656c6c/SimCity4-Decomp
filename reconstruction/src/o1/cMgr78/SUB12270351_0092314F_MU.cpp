@@ -84,4 +84,3 @@ bool cMgr78_0092314F::RemoveClipboard(uint32_t id)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

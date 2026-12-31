@@ -1,14 +1,13 @@
-//@@block 0056F1E0
 #include <string.h>
 #pragma intrinsic(strlen)
 extern void* PTR_FUN_00a80810_0056F1E0[];
-void FUN_0090cf63_0056F1E0(void*);
+void RZSTLFree(void *block);
 struct Alloc56_0056F1E0 { inline Alloc56_0056F1E0() {} };
 struct Str56_0056F1E0 {
     char* b; char* e; char* c;
     void RangeInit_0056F1E0(const char* f, const char* l, const Alloc56_0056F1E0& a);
     inline Str56_0056F1E0(const char* s, const Alloc56_0056F1E0& a = Alloc56_0056F1E0()) { b = 0; e = 0; c = 0; RangeInit_0056F1E0(s, s + strlen(s), a); }
-    inline ~Str56_0056F1E0() { if (b) FUN_0090cf63_0056F1E0(b); }
+    inline ~Str56_0056F1E0() { if (b) RZSTLFree(b); }
 };
 struct RZStr56_0056F1E0 {
     void* vt;

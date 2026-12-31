@@ -179,4 +179,3 @@ void cSC4NetworkOccupant_0061DB50::ComputeBounds(cS3DVector3 *lowest, cS3DVector
 	highest->z = Smaller_0061DB50(highest->z, corners[2].position.z);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

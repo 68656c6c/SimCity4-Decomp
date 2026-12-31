@@ -22,4 +22,3 @@ void F0085B890_0085B890(unsigned *r, int n, cGZBufferSurfaceDesc ds, cGZBufferSu
     } while (--n);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

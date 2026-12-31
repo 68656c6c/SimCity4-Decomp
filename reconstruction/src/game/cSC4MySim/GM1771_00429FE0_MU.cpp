@@ -3,11 +3,14 @@
 #define D16_00429FE0(n) D4_00429FE0(n##a) D4_00429FE0(n##b) D4_00429FE0(n##c) D4_00429FE0(n##d)
 typedef unsigned U;
 struct Out_00429FE0 { void *vt; char *b; char *e; char *c; int z; int pad[5]; union { float f28; unsigned val; }; float f2c, f30, f34; int f38, f3c; };
-struct Item_00429FE0 { D1_00429FE0(i0) D1_00429FE0(i1) virtual void Release(); D4_00429FE0(ia) D1_00429FE0(ib) virtual void GetPos(float *);
+struct Item_00429FE0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void GetPos(float *);
   virtual void vkeepc_6_0_00429FE0(); virtual void vkeepc_6_1_00429FE0(); virtual void vkeepc_6_2_00429FE0(); virtual void vkeepc_6_3_00429FE0(); virtual void vkeepc_6_4_00429FE0(); virtual void vkeepc_6_5_00429FE0(); virtual void vkeepc_6_6_00429FE0(); virtual void vkeepc_6_7_00429FE0(); virtual void vkeepc_6_8_00429FE0(); virtual void vkeepc_6_9_00429FE0(); virtual void vkeepc_6_10_00429FE0(); virtual void vkeepc_6_11_00429FE0(); virtual void vkeepc_6_12_00429FE0();       
   virtual char Test(int); };
 struct Mgr_00429FE0 { D16_00429FE0(a) D4_00429FE0(b) D4_00429FE0(c) D1_00429FE0(d0) D1_00429FE0(d1) virtual void v26(Item_00429FE0 *, Out_00429FE0 *); D16_00429FE0(e) D4_00429FE0(f) virtual void v47(void *, int); };
-struct Al_00429FE0 { D1_00429FE0(a0) D1_00429FE0(a1) D1_00429FE0(a2) virtual void *Alloc(int); virtual void Free(void *); virtual void v5(int, int, void *); };
+struct Al_00429FE0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *Alloc(int); virtual void Free(void *); virtual void v5(int, int, void *); };
 struct SP_00429FE0 { Al_00429FE0 *p; void Rel(); };
 struct Cn_00429FE0 { char pad[0x18]; float x; float pad2; float z; };
 struct LN_00429FE0 { LN_00429FE0 *next; LN_00429FE0 *prev; Item_00429FE0 *it; };
@@ -16,8 +19,8 @@ extern Al_00429FE0 *g_alloc_00429FE0;
 extern Mgr_00429FE0 *g_mgr_00429FE0;
 extern unsigned g_b20e04_00429FE0;
 extern "C" void *__stdcall F8793ec_00429FE0();
-extern "C" void *__cdecl F90cf54_00429FE0(unsigned);
-extern "C" void __cdecl F90cf63_00429FE0(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 #include <math.h>
 struct Z { unsigned *F(unsigned *res, int arg); };
 #pragma code_seg(".text$00429FE0")
@@ -62,7 +65,7 @@ unsigned *Z::F(unsigned *res, int arg)
                 o.b = 0;
                 o.e = 0;
                 o.c = 0;
-                char *p = (char *)F90cf54_00429FE0(8);
+                char *p = (char *)RZSTLAlloc(8);
                 o.b = p;
                 o.e = p;
                 o.c = p + 8;
@@ -78,7 +81,7 @@ unsigned *Z::F(unsigned *res, int arg)
                 o.vt = (void *)0xa80810;
                 if (o.b)
                 {
-                    F90cf63_00429FE0(o.b);
+                    RZSTLFree(o.b);
                 }
             }
         }

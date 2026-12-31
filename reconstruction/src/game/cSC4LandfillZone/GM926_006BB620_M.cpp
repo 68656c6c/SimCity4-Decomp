@@ -1,4 +1,3 @@
-//@@block 006BB620
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,7 +5,11 @@
 #define V16 V4 V4 V4 V4
 struct Base { virtual void v0(); virtual void AddRef(); };
 struct City : Base { V16 V16 V1 V1 virtual Base* Get36(); V4 V4 V1 V1 virtual Base* Get47(); V16 V16 V16 V1 virtual void Pos97(int, int, int*, int*); };
-struct Terr : Base { V4 V4 V1 V1 V1 virtual float H13(int, int); };
+struct Terr : Base {
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual float H13(int, int); };
 extern City* DAT_00b43cec;
 extern Base* DAT_00b43d0c;
 extern Terr* DAT_00b43cf4;

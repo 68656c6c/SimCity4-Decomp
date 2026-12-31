@@ -1,15 +1,24 @@
-//@@block 004FCCA0
-#define D1(n) virtual void n();
-#define D2(n) D1(n##0) D1(n##1)
-#define D4(n) D2(n##a) D2(n##b)
-#define D8(n) D4(n##a) D4(n##b)
-#define D16(n) D8(n##a) D8(n##b)
-#define D32(n) D16(n##a) D16(n##b)
 struct QF { float f[0x24]; };
 struct RF { QF *Get_0046b4a0(); };
-struct PF { char pad_0xad[0xc]; RF *r; char pad_0x10[0x64 - 0x10]; QF *q; };
+struct PF { char unknown_0x00[0xc]; RF *r; char pad_0x10[0x64 - 0x10]; QF *q; };
 struct Plane {
-    D32(pa) D32(pb) D2(pc) D1(pd)
+    virtual void paaaaa0(); virtual void paaaaa1(); virtual void paaaab0(); virtual void paaaab1();
+    virtual void paaaba0(); virtual void paaaba1(); virtual void paaabb0(); virtual void paaabb1();
+    virtual void paabaa0(); virtual void paabaa1(); virtual void paabab0(); virtual void paabab1();
+    virtual void paabba0(); virtual void paabba1(); virtual void paabbb0(); virtual void paabbb1();
+    virtual void pabaaa0(); virtual void pabaaa1(); virtual void pabaab0(); virtual void pabaab1();
+    virtual void pababa0(); virtual void pababa1(); virtual void pababb0(); virtual void pababb1();
+    virtual void pabbaa0(); virtual void pabbaa1(); virtual void pabbab0(); virtual void pabbab1();
+    virtual void pabbba0(); virtual void pabbba1(); virtual void pabbbb0(); virtual void pabbbb1();
+    virtual void pbaaaa0(); virtual void pbaaaa1(); virtual void pbaaab0(); virtual void pbaaab1();
+    virtual void pbaaba0(); virtual void pbaaba1(); virtual void pbaabb0(); virtual void pbaabb1();
+    virtual void pbabaa0(); virtual void pbabaa1(); virtual void pbabab0(); virtual void pbabab1();
+    virtual void pbabba0(); virtual void pbabba1(); virtual void pbabbb0(); virtual void pbabbb1();
+    virtual void pbbaaa0(); virtual void pbbaaa1(); virtual void pbbaab0(); virtual void pbbaab1();
+    virtual void pbbaba0(); virtual void pbbaba1(); virtual void pbbabb0(); virtual void pbbabb1();
+    virtual void pbbbaa0(); virtual void pbbbaa1(); virtual void pbbbab0(); virtual void pbbbab1();
+    virtual void pbbbba0(); virtual void pbbbba1(); virtual void pbbbbb0(); virtual void pbbbbb1();
+    virtual void vfn_0x100(); virtual void vfn_0x104(); virtual void vfn_0x108();
     virtual PF *Get();
     char pad_0x4[0x258 - 4];
     float g258;

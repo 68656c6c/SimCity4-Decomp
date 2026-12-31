@@ -324,4 +324,3 @@ void cMp3Decoder::Reset()
 	*(bool *)(data + 0x4A5C) = true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

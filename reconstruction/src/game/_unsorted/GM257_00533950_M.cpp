@@ -13,5 +13,3 @@ void G257_00533950::F()
   Base();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/_unsorted/GM257_00533950_M.cpp

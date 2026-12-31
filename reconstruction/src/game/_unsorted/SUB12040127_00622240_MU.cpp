@@ -1,14 +1,13 @@
-//@@block 00622240
 #include <string>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct SFile_00622240 {
-    V1 V1 V1 virtual bool Open(int, int, int); virtual bool IsOpen(); V1 virtual int Pos(); virtual int Size();
-    V1 V1 V1 virtual void Unget(int); virtual void Seek(int); V1 virtual bool Read(void*, int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Open(int, int, int); virtual bool IsOpen(); virtual void vfn_0x14(); virtual int Pos(); virtual int Size();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void Unget(int); virtual void Seek(int); virtual void vfn_0x34(); virtual bool Read(void*, int);
 };
-struct SOut_00622240 { V1 V1 V1 virtual void Set(const char*, int); V4 V4 V1 V1 V1 virtual void Clear(int); };
+struct SOut_00622240 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Set(const char*, int);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void Clear(int); };
 struct __declspec(novtable) ZIS_00622240_00622240 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
 class ZRS_00622240_00622240 : public ZIS_00622240_00622240, public std::string {
 public:
@@ -72,4 +71,3 @@ bool FUN_00622240_00622240(SFile_00622240* f, SOut_00622240* out)
     }
     return result;
 }
-// submitted: wave24-a; model claude-opus-5-5

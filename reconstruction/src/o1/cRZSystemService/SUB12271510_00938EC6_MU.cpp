@@ -73,4 +73,3 @@ bool cHex124_00938EC6::Parse(const cRZString &s, uint32_t *out)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

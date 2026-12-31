@@ -20,4 +20,3 @@ void lib_A1D500_00A1D500(unsigned char **previous, int *previousBytes, unsigned 
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

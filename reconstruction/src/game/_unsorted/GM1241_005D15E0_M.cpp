@@ -1,4 +1,3 @@
-//@@block 005D15E0
 struct S111_005D15E0;
 struct O111_005D15E0 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual bool Fn(S111_005D15E0 *s); };
 struct P111_005D15E0 { virtual void p0(); int x; };

@@ -629,4 +629,3 @@ void cSTETerrain_00749850::RedisplayTerrain(bool isShapeChanged, bool isAppearan
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

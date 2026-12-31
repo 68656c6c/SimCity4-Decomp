@@ -16,4 +16,3 @@ void lib_A274E0_00A274E0(unsigned char *p, unsigned char *q, int flag, int *bits
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

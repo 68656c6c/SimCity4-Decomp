@@ -19,8 +19,6 @@ public:
 	virtual bool Slot20(int32_t a, const cRZRect *r, int32_t b) = 0;   // 0x50
 };
 
-extern void __cdecl FUN_00931180(cIGZPieCanvas *c, const cRZRect *r, int32_t v, int32_t f);   // 0x00931180
-
 class cIGZPieText : public cIGZUnknown
 {
 public:

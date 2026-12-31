@@ -3,11 +3,6 @@
 #pragma intrinsic(sqrt)
 #include "cS3DVector3.h"
 
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot_,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-
 extern const float DAT_00b0a22c_005860A0;    // 1.0f
 
 inline void Normalize(cS3DVector3 &v) { v *= DAT_00b0a22c_005860A0 / v.Length(); }
@@ -34,7 +29,8 @@ inline float Lerp_005860A0(float a, float b, float t) { return (b - a) * t + a; 
 class cSC4EffectMap_005860A0
 {
 public:
-	V4 V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual float GetValue(int map, int x, int z);      // +0x1c
 	cS3DVector3 GetNormal(int map, float x, float z);
 
@@ -88,4 +84,3 @@ cS3DVector3 cSC4EffectMap_005860A0::GetNormal(int map, float x, float z)
 	return normal;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

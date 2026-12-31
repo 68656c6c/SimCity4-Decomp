@@ -7,8 +7,14 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct Cam6_006F10E0 { V64 V16 V4 V4 V1 V1 V1 virtual float f91(); virtual float f92(); };
-struct Mdl6_006F10E0 { V4 V4 virtual void GetPos(cS3DVector3* p); };
-struct Occ6_006F10E0 { V1 V1 V1 virtual Mdl6_006F10E0* GetModel(); V4 V1 V1 V1 virtual void Show(int v); };
+struct Mdl6_006F10E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3* p); };
+struct Occ6_006F10E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Mdl6_006F10E0* GetModel();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Show(int v); };
 struct Grid6_006F10E0 { V16 V16 V4 V1 virtual bool Test(int x, int z); };
 extern Cam6_006F10E0* DAT_00b43cec_006F10E0;
 extern float DAT_00b4a5b8_006F10E0;
@@ -38,4 +44,3 @@ void Lyr6_006F10E0::f(unsigned char vis)
     a30 = 0;
 }
 #pragma code_seg()
-// submitted: x3-a; model claude-opus-5-5

@@ -17,4 +17,3 @@ X_009EDF30::~X_009EDF30()
 {
     if (p && p->owned) p->Del(1);
 }
-// submitted: c2-a; model opus

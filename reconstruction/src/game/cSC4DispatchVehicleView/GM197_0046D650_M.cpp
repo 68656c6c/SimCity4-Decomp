@@ -5,14 +5,13 @@ struct G197M_0046D650 { virtual void d0(); virtual void d1(); virtual void Relea
 struct G197Q_0046D650 { virtual bool QI(unsigned id, G197M_0046D650 **out); virtual void a1(); virtual void Rel(); };
 struct G197P_0046D650 { void Dtor_008030A0(); };
 void __cdecl FUN_00604690(void *drv, unsigned tex);
-void __cdecl FUN_005e5620(void *p);
 extern char DAT_00b43ca4[];
 struct G197V_0046D650 {
-    char pad_0xad[4]; unsigned f4; G197Q_0046D650 *f8; unsigned fc;
-    char pad_0xad2[0xf0]; G197R_0046D650 *f100; char pad_0xad3[8]; G197P_0046D650 *f10c;
+    char unknown_0x00[4]; unsigned f4; G197Q_0046D650 *f8; unsigned fc;
+    char unknown_0x10[0xf0]; G197R_0046D650 *f100; char unknown_0x104[8]; G197P_0046D650 *f10c;
 };
 struct G197Tr_0046D650 { void Erase_0046D570(G197It_0046D650 it); };
-struct G197T_0046D650 { char pad_0xad[0x7c]; unsigned cnt[8];
+struct G197T_0046D650 { char unknown_0x00[0x7c]; unsigned cnt[8];
     void F(G197It_0046D650 it, G197V_0046D650 *v);
 };
 
@@ -33,7 +32,7 @@ void G197T_0046D650::F(G197It_0046D650 it, G197V_0046D650 *v)
     G197P_0046D650 *d = v->f10c;
     if (d) {
         d->Dtor_008030A0();
-        FUN_005e5620(d);
+        operator delete(d);
         v->f10c = 0;
     }
     v->f8->Rel();
@@ -42,4 +41,3 @@ void G197T_0046D650::F(G197It_0046D650 it, G197V_0046D650 *v)
 }
 
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

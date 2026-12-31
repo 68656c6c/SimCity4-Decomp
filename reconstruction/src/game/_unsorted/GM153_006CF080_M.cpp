@@ -21,7 +21,7 @@ struct G153St_006CF080 {
 };
 struct G153Sub_006CF080 { void F005fd990(G153St_006CF080 *s); };
 struct G153_006CF080 {
-    char pad_0xad[4];
+    char unknown_0x00[4];
     G153Sub_006CF080 sub;
     char pad_0x5[0x20 - 5];
     int f20, f24, f28, f2c, f30;

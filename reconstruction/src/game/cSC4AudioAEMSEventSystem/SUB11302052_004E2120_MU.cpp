@@ -12,7 +12,7 @@ extern "C" __declspec(dllimport) int __cdecl ImpLoad_004E2120(void* buf);
 void Lock_00864d10_004E2120();
 void Unlock_00864d30_004E2120();
 struct G183_C_004E2120_004E2120 {
-    char pad_0xad[0x12c];
+    char unknown_0x00[0x12c];
     ByteVector_004E2120 mBuffer;
     unsigned char F(cIGZFile* f);
 };
@@ -32,8 +32,3 @@ unsigned char G183_C_004E2120_004E2120::F(cIGZFile* f)
     return r == 0;
 }
 #pragma code_seg()
-
-
-
-
-// submitted: wave5-a; model claude-opus-5-5

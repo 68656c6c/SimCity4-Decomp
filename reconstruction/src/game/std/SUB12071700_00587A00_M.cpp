@@ -17,4 +17,3 @@ struct G587R {
 typedef std::vector<G587R> V587;
 template void V587::_M_range_insert<const G587R *>(G587R *, const G587R *, const G587R *, const std::forward_iterator_tag &);
 // @place 00587A00 ??$_M_range_insert@PBUG587R@@@?$vector@UG587R@@V?$allocator@UG587R@@@_STL@@@_STL@@QAEXPAUG587R@@PBU2@1ABUforward_iterator_tag@1@@Z
-// submitted: c1-a; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 005C2330
 extern char VT_00aa1408;
 extern char VT_00aa13f0;
 extern char VT_00aa13bc;

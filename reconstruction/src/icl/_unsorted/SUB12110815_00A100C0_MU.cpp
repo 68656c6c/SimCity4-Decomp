@@ -69,4 +69,3 @@ GABOUT *__stdcall gen1_A100C0_00A100C0(void)
 	}
 	return a;
 }
-// submitted: m4-a; model opus

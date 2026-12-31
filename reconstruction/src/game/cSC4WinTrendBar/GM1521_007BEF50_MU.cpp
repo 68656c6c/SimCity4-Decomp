@@ -1,4 +1,3 @@
-//@@block 007BEF50
 struct cSC4ResponseCurve7B_007BEF50 { void *b; int x; int c; int n; cSC4ResponseCurve7B_007BEF50 &operator=(const cSC4ResponseCurve7B_007BEF50 &o); };
 struct cGZDate7B_007BEF50 { int a; unsigned dateCode; cGZDate7B_007BEF50(unsigned d); ~cGZDate7B_007BEF50(); };
 struct Out7B_007BEF50 { int a, b; };

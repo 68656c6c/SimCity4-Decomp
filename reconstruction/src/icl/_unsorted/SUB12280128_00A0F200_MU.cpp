@@ -109,4 +109,3 @@ GINFO_00A0F200 *__stdcall IJL_info_00A0F200(GINSTANCE_00A0F200 *instance, int fr
 	return info;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

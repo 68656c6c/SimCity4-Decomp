@@ -606,5 +606,3 @@ bool cSC4BudgetUIWinProc_00768750::DoWinProcMessage(cIGZWin *sender, cGZMessage 
 	return false;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

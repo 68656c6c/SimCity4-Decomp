@@ -76,16 +76,18 @@ def virtuals(src, name):
 
 def _virtuals(src, name):
     _, _, a, e = src.types[name]
-    b = src.mask.find('{', a)
-    end, i, out = cxx.close(src.mask, b) - 1, b + 1, []
+    # (a #define inside the class body has `;` and braces of its own: its lines go before anything is split)
+    mask = cxx.NO_CODE.sub(lambda m: re.sub(r'[^\n]', ' ', m.group(0)), src.mask)
+    b = mask.find('{', a)
+    end, i, out = cxx.close(mask, b) - 1, b + 1, []
     while i < end:
-        m = re.compile(r'[;{]').search(src.mask, i, end)
+        m = re.compile(r'[;{]').search(mask, i, end)
         if not m:
             break
-        head, stop = src.mask[i:m.start()], m.end()
+        head, stop = mask[i:m.start()], m.end()
         if m.group(0) == '{':
-            stop = cxx.close(src.mask, m.start())
-        clean = re.sub(r'(?m)^[ \t]*#[^\n]*', lambda x: ' ' * len(x.group(0)), head)
+            stop = cxx.close(mask, m.start())
+        clean = head
         for t in re.findall(r'\w+', clean.split('(')[0] if m.group(0) == '{' else clean):
             if t in src.macros:
                 from structwork import lost

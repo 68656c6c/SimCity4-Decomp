@@ -47,4 +47,3 @@ void __cdecl FUN_008279B0(int width, int height, cGZBufferSurfaceDesc dst, cGZBu
     } while (--height);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

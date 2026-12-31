@@ -1,4 +1,3 @@
-//@@block 004F1A80
 typedef unsigned int uint;
 struct I4F_004F1A80_004F1A80_004F1A80 { virtual void s0_004F1A80_004F1A80_004F1A80(); virtual void AddRef(); virtual void Release(); virtual char vfn_0xc(void*, uint, void*, int, int); };
 struct O4F_004F1A80_004F1A80_004F1A80 { virtual void s0_004F1A80_004F1A80_004F1A80(); virtual void AddRef(); virtual void Release(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void s5_004F1A80_004F1A80_004F1A80(); virtual void s6_004F1A80_004F1A80_004F1A80(); virtual void* vfn_0x1c(); };
@@ -34,7 +33,7 @@ __forceinline void Resize5_004F1A80_004F1A80_004F1A80(FV_004F1A80_004F1A80_004F1
 }
 __forceinline float Sq_004F1A80_004F1A80_004F1A80(float x) { return x * x; }
 struct cSC4AudioListener {
-    char pad_0xad[0x3c];
+    char unknown_0x00[0x3c];
     FV_004F1A80_004F1A80_004F1A80 a3c, a48, a54, a60;
     uint x6c;
     uint x70;

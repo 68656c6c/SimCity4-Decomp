@@ -1,5 +1,5 @@
 struct S005AAC90_005AAC90 {
-	char pad_0xad[0x25c]; int a, b, c; char pad_0xad2[0x10]; int d;
+	char unknown_0x00[0x25c]; int a, b, c; char unknown_0x268[0x10]; int d;
 	bool F(int id, int *p, int x);
 	bool G_005AAC90(int id, int *p, int x);
 };

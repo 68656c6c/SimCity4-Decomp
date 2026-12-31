@@ -17,9 +17,17 @@ private:
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct cIGZWinText { V4 V4 V4 V1 virtual int GetValue(); };          // +0x34
+struct cIGZWinText {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual int GetValue(); };          // +0x34
 struct cIGZWinX_00795A00 { V64 V4 V4 V1 virtual const cIGZString *GetCaption(); };  // +0x124
-struct cIGZWinField_00795A00 { V4 V1 virtual cIGZWinX_00795A00 *GetWin(); };           // +0x14
+struct cIGZWinField_00795A00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual cIGZWinX_00795A00 *GetWin(); };           // +0x14
 struct cSC4WinAnimationRecorder_00795A00 {
 	char pad_u1[0xe0]; cIGZWinField_00795A00 *name; char pad_0xe4[0xf8 - 0xe4]; cIGZWinField_00795A00 *rate; char pad_0xfc[0x110 - 0xfc];
 	cIGZWinField_00795A00 *time; char pad_0x114[0x134 - 0x114]; cIGZWinBtn *deleteBitmaps; char pad_0x138[4]; cIGZWinText *outputType;
@@ -66,4 +74,3 @@ bool cSC4WinAnimationRecorder_00795A00::SaveSettings()
 	return true;
 }
 #pragma code_seg()
-// submitted: exp-h; model claude-opus-5-5

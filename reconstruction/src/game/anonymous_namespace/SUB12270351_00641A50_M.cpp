@@ -195,4 +195,3 @@ void __cdecl ReadIntersectionRule(const cRZString *section, const cRZString *val
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

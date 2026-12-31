@@ -51,4 +51,3 @@ void cPieIfaceR_009B2DEB::PointOnArc(float angle, cRZPoint *center, cRZPoint *ou
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora

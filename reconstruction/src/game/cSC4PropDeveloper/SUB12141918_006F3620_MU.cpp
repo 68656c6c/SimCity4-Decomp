@@ -1,4 +1,3 @@
-//@@block 006F3620
 #include <vector>
 #include <list>
 #include <hash_map>
@@ -136,4 +135,3 @@ bool PDv_6F3620_006F3620::Read(St_6F3620_006F3620 *s)
     return !s->GetError();
 }
 #pragma code_seg()
-// submitted: noratheexplora

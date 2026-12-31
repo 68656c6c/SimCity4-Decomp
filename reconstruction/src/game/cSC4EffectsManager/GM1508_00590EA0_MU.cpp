@@ -1,4 +1,3 @@
-//@@block 00590EA0
 // rewrite of a pooled-object allocator (00590EA0)
 #include <vector>
 struct Sub_590EA0_00590EA0 {
@@ -24,7 +23,7 @@ template <class T> struct AR_590EA0_00590EA0 {
     operator T *() const { return p; }
 };
 struct Pool_590EA0_00590EA0 {
-    char pad_0xad[0xc54];
+    char unknown_0x00[0xc54];
     std::vector<AR_590EA0_00590EA0<Obj_590EA0_00590EA0> > objs;
     std::vector<unsigned long> used;
     std::vector<unsigned long> freeList;

@@ -202,4 +202,3 @@ cS3DModelInstanceAnimatedSprite_007FDCB0::cS3DModelInstanceAnimatedSprite_007FDC
 	renderState.Set(true, true, true, true, true, 1, false, 3, 4, 5, 4, 0.5f, 1, -1);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

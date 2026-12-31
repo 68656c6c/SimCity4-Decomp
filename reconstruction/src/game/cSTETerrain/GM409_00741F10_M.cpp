@@ -1,5 +1,5 @@
 struct S741F10_00741F10 {
-  char pad_0xad[0x50];
+  char unknown_0x00[0x50];
   float w, h;
   bool F(float *p);
 };

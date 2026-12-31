@@ -62,4 +62,3 @@ int __stdcall lib1_A597C0(unsigned char *p)
 		r = 1;
 	return r;
 }
-// submitted: m2-a; model opus

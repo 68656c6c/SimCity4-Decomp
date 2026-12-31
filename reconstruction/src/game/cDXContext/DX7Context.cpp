@@ -109,11 +109,11 @@ extern const sGuid kGuidRgbDevice;   // 0x00AED070
 struct sD3DDeviceDesc
 {
 	uint32_t caps;           // +0x00
-	char pad_0xad04[0x70];
+	char unknown_0x04[0x70];
 	uint32_t unknown74;      // +0x74
-	char pad_0xad78[0x4C];
+	char unknown_0x78[0x4C];
 	sGuid guid;              // +0xC4
-	char pad_0xadd4[0x18];
+	char unknown_0xd4[0x18];
 };
 
 class IDDClipper
@@ -540,4 +540,3 @@ selected:
 
 }  // namespace nSGLDX7
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

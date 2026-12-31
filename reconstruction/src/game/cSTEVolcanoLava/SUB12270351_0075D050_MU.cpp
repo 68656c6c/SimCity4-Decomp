@@ -88,4 +88,3 @@ void cSTEVolcanoLava_0075D050::DrawSurface(SC4DrawContext *context, cSTEVertBufE
 	vertexBuffer->Flush();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

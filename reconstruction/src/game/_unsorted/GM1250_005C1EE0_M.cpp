@@ -1,6 +1,4 @@
-//@@block 005C1EE0
 typedef unsigned char byte;
-void __cdecl FUN_005e5620(void *);
 extern "C" __declspec(dllimport) int __stdcall InternetCloseHandle(void *);
 struct gm1250_J_C
 {
@@ -19,7 +17,7 @@ gm1250_J_C *gm1250_J_C::DelDtor(byte flags)
 {
   this->gm1250_J_C::~gm1250_J_C();
   if ((flags & 1) != 0) {
-    FUN_005e5620(this);
+    operator delete(this);
   }
   return this;
 }

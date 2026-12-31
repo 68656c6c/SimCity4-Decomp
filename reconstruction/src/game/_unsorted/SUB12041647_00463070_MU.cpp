@@ -14,7 +14,7 @@ struct UVec_00463070 {
 };
 struct Rows_00463070 { UVec_00463070 *s, *f, *e; void resize(unsigned n, const UVec_00463070 &x); };
 struct Grid_00463070 {
-    int vp; bool b; char pad_0xad[7];
+    int vp; bool b; char unknown_0x05[7];
     float f0, f1; int c, d, n, m; int g0, g1, g2, g3;
     Rows_00463070 rows;
     bool Read(IStream_00463070 *s);
@@ -50,4 +50,3 @@ bool Grid_00463070::Read(IStream_00463070 *s)
     return true;
 }
 #pragma code_seg()
-// submitted: draft4-b; model claude-opus-5-5

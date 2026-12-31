@@ -1,4 +1,3 @@
-//@@block 00819200
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #define SC4_MODEL_RZSTRING_NV
 #include "models/RZString.h"
@@ -182,6 +181,3 @@ int cRZHTTPClient::DoJobFinalization(int param1, sHTTPJob *job, int type, int st
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/HTTPMessage/SUB12161046_00819200_MU.cpp
-// merge-vas: 0081A470

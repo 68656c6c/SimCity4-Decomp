@@ -1,4 +1,3 @@
-//@@block 00760E10
 struct G229D_Rect { int x1, y1, x2, y2; void Union_004665C0(const G229D_Rect* a, const G229D_Rect* b); };
 struct G229D_Msg {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10();
@@ -9,7 +8,7 @@ struct G229D_Msg {
 };
 extern unsigned DAT_00b0d7c0;
 struct G229D_Ripple {
-    char pad_0xad[0x78];
+    char unknown_0x00[0x78];
     bool flag; int cnt;
     char pad_0x80[0x8c - 0x80];
     G229D_Rect r;

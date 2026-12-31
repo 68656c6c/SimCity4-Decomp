@@ -703,7 +703,3 @@ done:
 	return ok;
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// merge-into: src/o1/cGZSndSysMac/SndDriver.cpp
-// merge-vas: 008754C7

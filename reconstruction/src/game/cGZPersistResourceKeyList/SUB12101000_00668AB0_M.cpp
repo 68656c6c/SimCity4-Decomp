@@ -28,4 +28,3 @@ template <class _T1, class _T2> inline A_00668AB0<_T2> __stl_alloc_create(const 
 #endif
 template class std::deque<K_00668AB0, A_00668AB0<K_00668AB0> >;
 // @place 00668AB0 ??1?$deque@UK_00668AB0@@U?$A_00668AB0@UK_00668AB0@@@@@_STL@@QAE@XZ
-// submitted: noratheexplora

@@ -1,4 +1,3 @@
-//@@block 0063F700
 
 void __cdecl F0063f400_0063F700(int a);
 struct G168R_0063F700_0063F700 { virtual void v0_0063F700(); virtual void AddRef(); virtual void Release();

@@ -9,4 +9,3 @@ struct T_00A77280 { int *f, *l, *e;
 #pragma code_seg(".text$00A77280")
 __declspec(selectany) T_00A77280 g_00A77280;
 #pragma code_seg()
-// submitted: dt-a; model opus

@@ -14,4 +14,3 @@ void cGZDrawContextRenderToHardware::SetAlphaBlend(int mode)
     highBlend = mode >= 2;
     dirty = true;
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

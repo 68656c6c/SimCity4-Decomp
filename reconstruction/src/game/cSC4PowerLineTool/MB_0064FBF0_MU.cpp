@@ -1,4 +1,3 @@
-//@@block 0064FBF0
 struct W361_0064FBF0 { virtual void v0_0064FBF0(); virtual void v1_0064FBF0(); virtual void v2_0064FBF0(); virtual void *Alloc(int n); };
 struct Sa361_0064FBF0 { virtual void s0_0064FBF0(); virtual void s1(); virtual void s2(); virtual void s3_0064FBF0(); virtual void s4_0064FBF0(); virtual int Create(unsigned clsid, unsigned iid, void *out); };
 struct Hold361_0064FBF0 { W361_0064FBF0 *p; void F00411870(); };
@@ -58,10 +57,7 @@ bool __stdcall F361_0064FBF0_0064FBF0(int a, int b, O361m_0064FBF0 **out)
                         d->M(&lst, p, p, 0, -1);
                     }
                     {
-                        {
-                            Nd361_0064FBF0 * c_325 = lst.h;
-                            end = c_325;
-                        }
+                        end = lst.h;
                         {
                             {
                                 O361m_0064FBF0 *q;
@@ -73,8 +69,7 @@ bool __stdcall F361_0064FBF0_0064FBF0(int a, int b, O361m_0064FBF0 **out)
                                     o = n->val;
                                     q = 0;
                                     {
-                                        void ** a_217 = (((void **)&q));
-                                        if (o->QI(0xc98f3b24, a_217))
+                                        if (o->QI(0xc98f3b24, (((void **)&q))))
                                         {
                                             if (!(!(*out)))
                                             {

@@ -1,11 +1,6 @@
 #include <list>
 #include "cRZAutoRefCount.h"
 #include "cIGZCOM.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct cGZPersistResourceKey
 {
 	unsigned type, group, instance;
@@ -13,27 +8,33 @@ struct cGZPersistResourceKey
 	cGZPersistResourceKey(const cGZPersistResourceKey &other) : type(other.type), group(other.group), instance(other.instance) {}
 	bool operator==(const cGZPersistResourceKey &other) const { return type == other.type && group == other.group && instance == other.instance; }
 };
-struct cIGZFreshnessScore_004E6E00 { V1 virtual void AddRef(); virtual void Release(); };
+struct cIGZFreshnessScore_004E6E00 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct cIGZSoundSettings_004E6E00
 {
-	V4 V4 V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void SetType(unsigned type);              // +0x2c
-	V4
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void SetGroup(unsigned group);            // +0x40
-	V4
+	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
 	virtual void SetInstance(unsigned instance);      // +0x54
-	V4 V4 V1 V1 V1
+	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+	virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
 	virtual void SetTarget(cIGZFreshnessScore_004E6E00 *score);   // +0x84
 };
 struct cIGZSoundRequest_004E6E00
 {
-	V1 virtual void AddRef(); virtual void Release();
-	V1 V1 V1
+	virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cIGZSoundSettings_004E6E00 *GetSettings();         // +0x18
 };
 struct cIGZSoundSystem_004E6E00
 {
-	V4 V4 V4
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void Submit(cIGZSoundRequest_004E6E00 *request);   // +0x30
 	virtual bool CreateRequest(unsigned classID, unsigned iid, void **request, int, int, int, int);   // +0x34
 };
@@ -82,4 +83,3 @@ bool cSC4AudioAmbienceLayer_004E6E00::AddFreshnessScore(const cGZPersistResource
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

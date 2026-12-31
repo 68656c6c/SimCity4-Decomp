@@ -1,23 +1,20 @@
 #include "gzcom.h"
-//@@block 005EE4B0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V8 V4 V4
 struct I4_E4B0_005EE4B0 { virtual void d0_005EE4B0(); };
 struct I8_E4B0_005EE4B0 { virtual void e0_005EE4B0(); };
 struct IOcc_E4B0_005EE4B0
 {
-    V4 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
     virtual bool IsInitialized();
     virtual bool Shutdown();
 };
 struct cIRes_E4B0_005EE4B0
 {
-    V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04();
     virtual unsigned Release();
-    V8 V4
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
     virtual void Remove(int id);
 };
 struct cGZDate_E4B0_005EE4B0 { int a[4]; ~cGZDate_E4B0_005EE4B0(); };
@@ -29,7 +26,8 @@ template <class T> struct AutoPtr_E4B0_005EE4B0
 };
 struct cIATM_E4B0_005EE4B0
 {
-    V4 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual void Unregister(I8_E4B0_005EE4B0 *o, int flags);
 };
 cIATM_E4B0_005EE4B0 *SL_ATM_602600_005EE4B0();

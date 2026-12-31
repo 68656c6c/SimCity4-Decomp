@@ -87,4 +87,3 @@ WOStreambufIter_009E6230 __cdecl PutWFloatDigits_009E6230(char *first, char *las
 	return PutWPadded_009E6230(wbuf, wend, out, flags, width, fill, plus, minus);
 }
 #pragma code_seg()
-// submitted: noratheexplora

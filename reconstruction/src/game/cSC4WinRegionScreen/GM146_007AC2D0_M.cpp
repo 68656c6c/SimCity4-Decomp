@@ -1,5 +1,5 @@
-struct G146P_007AC2D0 { char pad_0xad[0x40]; int x, y; };
-struct G146Z_007AC2D0 { char pad_0xad[0xebc]; G146P_007AC2D0 p; };
+struct G146P_007AC2D0 { char unknown_0x00[0x40]; int x, y; };
+struct G146Z_007AC2D0 { char unknown_0x00[0xebc]; G146P_007AC2D0 p; };
 struct G146K_007AC2D0 {
     virtual void a0();
     virtual void a1();

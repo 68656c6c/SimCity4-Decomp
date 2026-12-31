@@ -1,4 +1,3 @@
-//@@block 00668220
 extern "C++" void* __cdecl FUN_0090cf54(unsigned);
 struct G1271_U668 { virtual void u0(); virtual void AddRef(); };
 struct G1271_RP668 { G1271_U668 *p; __forceinline G1271_RP668(const G1271_RP668& o) : p(o.p) { if (p) p->AddRef(); } };

@@ -70,4 +70,3 @@ u32_008DF410 cTexTable_008DF410::AllocMap(i32_008DF410 h)
 	m->pad4 = h;
 	return i;
 }
-// submitted: f1-e; model claude-fable-5-2

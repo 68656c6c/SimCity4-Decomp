@@ -1,4 +1,3 @@
-//@@block 00515400
 #include "cS3DVector3.h"
 #include "cISC4City.h"
 extern cISC4City *DAT_00b43cec_00515400;
@@ -66,4 +65,3 @@ void cSC4ControllerGrid_00515400::GetGridBounds(cS3DVector3 *center, float radiu
 	bounds[3] = Min_00515400(bounds[3], lastZ);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

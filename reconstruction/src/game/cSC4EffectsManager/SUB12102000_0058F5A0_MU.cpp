@@ -5,7 +5,7 @@
 struct EffectDesc_0058F5A0 { int a; int priority; char rest[0x30]; };
 typedef std::hash_multimap<std::string, int> NameMap_0058F5A0;
 struct cSC4EffectsManager_0058F5A0 {
-    char pad_0xad[0x98];
+    char unknown_0x00[0x98];
     NameMap_0058F5A0 names;
     std::vector<EffectDesc_0058F5A0> descs;
     char pad_0xb8[0xb90 - 0xb8];
@@ -28,4 +28,3 @@ int cSC4EffectsManager_0058F5A0::FindEffectDesc(const std::string& name)
     }
     return result;
 }
-// submitted: noratheexplora

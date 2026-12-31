@@ -27,4 +27,3 @@ void __stdcall RenderGradient_00847D30(unsigned *spans, int n, int *dst, int *m)
     } while (--n);
 }
 #pragma code_seg()
-// submitted: x6-a; model claude-opus-5-5

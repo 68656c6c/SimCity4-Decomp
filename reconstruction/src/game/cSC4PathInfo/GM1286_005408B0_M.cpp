@@ -3,9 +3,6 @@
 // capacity +0x28, count +0x2c), +0x30 flag, +0x31..+0x38 two unaligned dwords.
 // Hash set node: next, key (path id / flags at +4), payload at +8.
 
-#define PIV(n) virtual void v##n();
-
-//@@block 005408B0
 #include <hash_map>
 class cISC4PathInfo_005408B0 {
 public:

@@ -81,4 +81,3 @@ void Lava_0075EF10::AddSteamEffect(int x, int z)
     }
 }
 #pragma code_seg()
-// submitted: draft1-c; model claude-opus-5-5

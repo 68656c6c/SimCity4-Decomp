@@ -28,4 +28,3 @@ uint32_t cGZWinCtrlMgr_00997BFA::GetFontMappingID(const cIGZString *name)
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

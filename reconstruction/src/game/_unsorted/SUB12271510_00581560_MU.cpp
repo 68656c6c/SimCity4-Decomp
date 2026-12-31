@@ -56,4 +56,3 @@ void cSC4BrushEffect_00581560::SetTransforms(const cS3DTransform_00581560 &local
 	z = world_00581560.position[2];
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -26,4 +26,3 @@ bool G220_T_0080E130_0080E130::RemoveOrdinance(G220_Ob_0080E130_0080E130 *o)
     return false;
 }
 #pragma code_seg()
-// submitted: f1-a; model claude-fable-5-2

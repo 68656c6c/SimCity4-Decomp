@@ -1,4 +1,3 @@
-//@@block 00751A70
 struct Dt751 { char c; void d(); };
 struct Ob2_751 { char p[0x3bc]; char f3bc; char p2[0x43c - 0x3bd]; char f43c; };
 struct Ob1_751 { int p[3]; Ob2_751 *o2; };

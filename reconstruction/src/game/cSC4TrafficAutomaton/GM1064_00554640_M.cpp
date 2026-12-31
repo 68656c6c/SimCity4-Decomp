@@ -1,4 +1,3 @@
-//@@block 00554640
 struct Obj_554 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct E_554 { Obj_554* p; int a, b; };
 struct DIt_554 {
@@ -11,7 +10,7 @@ struct Dq_554 {
     __forceinline DIt_554 begin() { return start; }
     __forceinline DIt_554 end() { return finish; }
 };
-struct Auto_554 { char pad_0xad[0x204]; Dq_554 dq; void ClearLookahead(); };
+struct Auto_554 { char unknown_0x00[0x204]; Dq_554 dq; void ClearLookahead(); };
 #pragma code_seg(".text$00554640")
 void Auto_554::ClearLookahead()
 {

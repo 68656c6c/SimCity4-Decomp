@@ -65,5 +65,3 @@ cH8Iter_009A903E *cH8Iter_009A903E::Advance()
 	return this;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora

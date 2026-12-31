@@ -1,4 +1,3 @@
-//@@block 0080A380
 struct Key881 { int a, b; };
 struct Res881 { int m0; int m4; int m8; };
 struct Bnd881 { void AddRef(); };
@@ -31,21 +30,19 @@ bool Fac881::Get(Res881* key, Bnd881** out)
         Ent881* c_40 = e;
         if (!u)
         {
-            Ent881* c_55 = e;
             lst.remove(c_40);
-            m54 -= c_55->m24;
-            m58 += c_55->m24;
+            m54 -= e->m24;
+            m58 += e->m24;
             m60--;
             m5c++;
-            c_55->used = 1;
+            e->used = 1;
         }
         b = e->b;
     }
     else
     {
         IRes881* r = 0;
-        IRes881** a_26 = &r;
-        if (!rm->GetRes(key, 0x1ab50c3f, a_26, 0, 0))
+        if (!rm->GetRes(key, 0x1ab50c3f, &r, 0, 0))
         {
             goto fail;
         }

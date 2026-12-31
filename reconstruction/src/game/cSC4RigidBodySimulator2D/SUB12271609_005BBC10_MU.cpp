@@ -180,4 +180,3 @@ cRigidBody_005BBC10 *cSC4RigidBodySimulator2D_005BBC10::AddObject(const cRigidBo
 	return &mFixedBodies.back();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 00611840
 #pragma code_seg(".text$00611840")
 unsigned *__cdecl UnguardedPartition611_00611840(unsigned *first, unsigned *last, unsigned pivot)
 {

@@ -1,4 +1,3 @@
-//@@block 004E1EA0
 #include <vector>
 #include "cS3DVector2.h"
 #include "gzcom.h"
@@ -9,8 +8,8 @@ struct Mgr : cIGZUnknown { virtual char Get(Key*, unsigned, void*, int, int); };
 extern Mgr* DAT_00b43ca8;
 extern int PTR_FUN_00a80810;
 extern const int DAT_00a931a8[5];
-char* FUN_0090cf54(unsigned);
-void FUN_0090cf63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 void FUN_0090f574(void*, const char*);
 void FUN_005fd4f0(cIGZUnknown*, unsigned, void*);
 void FUN_005fd480(cIGZUnknown*, unsigned, void*);
@@ -52,7 +51,7 @@ bool Sys::ReadTuningValues()
         s.b = 0;
         s.e = 0;
         s.c = 0;
-        char* m = FUN_0090cf54(8);
+        char* m = (char*)RZSTLAlloc(8);
         s.b = m;
         s.e = m;
         s.c = m + 8;
@@ -63,7 +62,7 @@ bool Sys::ReadTuningValues()
         s.vt = &PTR_FUN_00a80810;
         if (s.b)
         {
-            FUN_0090cf63(s.b);
+            RZSTLFree(s.b);
         }
         if (res)
         {
@@ -120,7 +119,7 @@ bool Sys::ReadTuningValues()
     FUN_005ffcc0(props, 0x8c376d4f, v);
     if (pts.b)
     {
-        FUN_0090cf63(pts.b);
+        RZSTLFree(pts.b);
     }
     if (props)
     {

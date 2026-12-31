@@ -409,4 +409,3 @@ void cSC4GraphsViewWinProc_0076BE70::RefreshGraph()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

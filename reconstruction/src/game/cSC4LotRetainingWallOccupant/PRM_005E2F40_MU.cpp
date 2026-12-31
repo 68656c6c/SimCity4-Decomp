@@ -1,4 +1,3 @@
-//@@block 005E2F40
 typedef unsigned int uint;
 extern uint DAT_00b230c0_005E2F40;
 template <class T> struct W_prmw_005E2F40 { T v; W_prmw_005E2F40() {} W_prmw_005E2F40(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005E2F40 &operator=(T x) { v = x; return *this; } };

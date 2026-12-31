@@ -1,4 +1,3 @@
-//@@block 00608E60
 #include <algorithm>
 struct Vec_00608E60 { int *b; int *e; };
 #pragma code_seg(".text$00608E60")

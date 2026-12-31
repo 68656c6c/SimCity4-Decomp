@@ -8,4 +8,3 @@ E48_00735D10* copy48_00735D10(E48_00735D10* first, E48_00735D10* last, E48_00735
     return result;
 }
 #pragma code_seg()
-// submitted: pilot2-e; model claude-opus-5-5

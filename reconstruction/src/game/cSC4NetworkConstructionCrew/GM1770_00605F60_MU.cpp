@@ -1,4 +1,3 @@
-//@@block 00605F60
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,7 +8,7 @@ extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 struct Vec5F60_00605F60 { float x, y, z; Vec5F60_00605F60(float a, float b, float c) : x(a), y(b), z(c) {} Vec5F60_00605F60() {} };
 
-struct Occ5F60_00605F60 { V1 virtual void AddRef(); virtual void Release(); };
+struct Occ5F60_00605F60 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct Veh5F60_00605F60 {
     V4 V4 V4 V1 V1 V1 virtual void GetDir(Vec5F60_00605F60*); virtual void SetPos(Vec5F60_00605F60*, Vec5F60_00605F60*);
     V16 virtual void SetAlpha(float, int);
@@ -36,8 +35,7 @@ void cSC4NetworkConstructionCrew_00605F60::PlaceVehicle(Occ5F60_00605F60* a1, Oc
     if (!rec->veh)
     {
         CreateConstructionVehicle_00605F60(a1, rec);
-        Veh5F60_00605F60* c_211 = rec->veh;
-        if (!c_211)
+        if (!rec->veh)
         {
             return;
         }
@@ -46,19 +44,16 @@ void cSC4NetworkConstructionCrew_00605F60::PlaceVehicle(Occ5F60_00605F60* a1, Oc
     {
         Vec5F60_00605F60 P(g_b43e64_00605F60, g_b43e64_00605F60, g_b43e64_00605F60), Q_00605F60(g_b43e64_00605F60, g_b43e64_00605F60, g_b43e64_00605F60);
         int o1, o2;
-        Vec5F60_00605F60* a_41 = &P;
-        bool ok = GetPathMidpoint_00605F60(a1, 0, a2, a_41, &o1, a4);
+        bool ok = GetPathMidpoint_00605F60(a1, 0, a2, &P, &o1, a4);
         if (a2)
         {
             ok = GetPathMidpoint_00605F60(a2, a1, 0, &Q_00605F60, &o2, a4);
         }
         else
         {
-            Vec5F60_00605F60 c_426 = P;
-            Q_00605F60 = c_426;
+            Q_00605F60 = P;
         }
-        Occ5F60_00605F60* c_253 = rec->occ;
-        if (c_253)
+        if (rec->occ)
         {
             rec->occ->Release();
         }
@@ -70,8 +65,7 @@ void cSC4NetworkConstructionCrew_00605F60::PlaceVehicle(Occ5F60_00605F60* a1, Oc
         Ter5F60_00605F60* t = g_b43cf4_00605F60;
         int ix = (int)(P.x * 0.0625f);
         int iz = (int)(P.z * 0.0625f);
-        Vec5F60_00605F60 c_397 = rec->pos;
-        Vec5F60_00605F60 c_286 = c_397;
+        Vec5F60_00605F60 c_286 = rec->pos;
         Vec5F60_00605F60 *ps_pos = &rec->pos;
         if (!ok)
         {

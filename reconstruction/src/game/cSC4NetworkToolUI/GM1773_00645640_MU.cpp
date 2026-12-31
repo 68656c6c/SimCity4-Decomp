@@ -1,11 +1,8 @@
 #include <vector>
-//@@block 00645640
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-#define V16 V1 V1 V1 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern "C" int __cdecl abs(int);
 #pragma intrinsic(abs)
 template <class T> struct W_prmw_00645640 { T v; W_prmw_00645640() {} W_prmw_00645640(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00645640 &operator=(T x) { v = x; return *this; } };

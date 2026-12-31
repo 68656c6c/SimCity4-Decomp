@@ -1,4 +1,3 @@
-//@@block 004BEEF0
 #include <hash_set>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -9,10 +8,9 @@
 #define V8 V4 V4
 #define V16 V4 V4 V4 V4
 #define V32 V16 V16
-#define V64 V16 V16 V16 V16
 struct S3 { char* b; char* e; char* c; void FUN_00407fa0(const char*, const char*, void*); };
 struct RZ4_004BEEF0 { int vt; S3 s; int x; };
-struct Flags4_004BEEF0 { V3 virtual int Get(); V2 virtual void Set(int, int); };
+struct Flags4_004BEEF0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int Get(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void Set(int, int); };
 struct WinB4_004BEEF0 {
   V32 V16 V4 V1
   virtual void Size(int, int);
@@ -37,7 +35,7 @@ struct Win4_004BEEF0 {
   virtual void Vis(int);
   V4 V2
   virtual void Color(int, int, int);
-  char pad_0xad[0xd4];
+  char unknown_0x04[0xd4];
   Flags4_004BEEF0 flags;
   Win4_004BEEF0* FUN_0099b6a5();
 };
@@ -64,14 +62,19 @@ struct Grid4_004BEEF0 {
   WinB4_004BEEF0 w;
   Grid4_004BEEF0* FUN_009abc95(int);
 };
-struct Ent4_004BEEF0 { V4 virtual void Name(RZ4_004BEEF0*); };
-struct Reg4_004BEEF0 { V8 virtual Ent4_004BEEF0* Find(unsigned); };
-struct Mgr4_004BEEF0 { V4 V1 V1 virtual void Hide(int); V3 virtual void Show(int, int); };
+struct Ent4_004BEEF0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Name(RZ4_004BEEF0*); };
+struct Reg4_004BEEF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual Ent4_004BEEF0* Find(unsigned); };
+struct Mgr4_004BEEF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Hide(int); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void Show(int, int); };
 struct Top4_004BEEF0 { V16 V4 V3 virtual void End(Win4_004BEEF0*); V16 V1 virtual void Modal(Win4_004BEEF0*); };
 Top4_004BEEF0* FUN_00913c46_004BEEF0();
-void* __cdecl FUN_005e55e0_004BEEF0(unsigned);
-void* __cdecl FUN_0090cf54_004BEEF0(unsigned);
-void __cdecl FUN_0090cf63_004BEEF0(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 void __cdecl FUN_0090f574_004BEEF0(RZ4_004BEEF0*, const char*, ...);
 unsigned __cdecl FUN_0090fcef_004BEEF0(char*);
 extern Mgr4_004BEEF0* DAT_00b43ce0_004BEEF0;
@@ -94,7 +97,7 @@ unsigned Ctl4_004BEEF0::Pick(unsigned cur)
     int row, col;
     char* p;
     unsigned res;
-    mem = FUN_005e55e0_004BEEF0(0x128);
+    mem = operator new(0x128);
     win = mem ? ((Win4_004BEEF0*)mem)->FUN_0099b6a5() : 0;
     win->AddRef();
     win->SetID(0x4a974bf3);
@@ -111,7 +114,7 @@ unsigned Ctl4_004BEEF0::Pick(unsigned cur)
             title.vt = 0xa80810;
             if (title.s.b != 0)
             {
-                FUN_0090cf63_004BEEF0(title.s.b);
+                RZSTLFree(title.s.b);
             }
         }
     }
@@ -126,13 +129,13 @@ unsigned Ctl4_004BEEF0::Pick(unsigned cur)
     str.s.b = 0;
     str.s.e = 0;
     str.s.c = 0;
-    str.s.b = p = (char*)FUN_0090cf54_004BEEF0(8);
+    str.s.b = p = (char*)RZSTLAlloc(8);
     str.s.e = p;
     str.s.c = p + 8;
     *p = 0;
     str.vt = 0xa80810;
     str.x = 0;
-    mem = FUN_005e55e0_004BEEF0(0x2e8);
+    mem = operator new(0x2e8);
     grid = mem ? ((Grid4_004BEEF0*)mem)->FUN_009abc95(0x19bff) : 0;
     grid->AddRef();
     grid->w.Pos(4, 0x26);
@@ -178,9 +181,8 @@ unsigned Ctl4_004BEEF0::Pick(unsigned cur)
     str.vt = 0xa80810;
     if (str.s.b != 0)
     {
-        FUN_0090cf63_004BEEF0(str.s.b);
+        RZSTLFree(str.s.b);
     }
     return res;
 }
 #pragma code_seg()
-// submitted: wave9-d; model claude-opus-5-5

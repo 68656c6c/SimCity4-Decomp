@@ -1,18 +1,13 @@
-//@@block 005BFD70
-#define WP_(a,b) a##b
-#define WP(a,b) WP_(a,b)
-#define W1 virtual void WP(wslot,__COUNTER__)();
-#define W4 W1 W1 W1 W1
-#define W16 W4 W4 W4 W4
 struct Q5B_Msg_005BFD70 {
     virtual int q0_005BFD70(); virtual void AddRef(); virtual void Release();
-    W1 W1
+    virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void f5(int);
-    W4 W1
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28();
     virtual void f11(int);
 };
-struct Q5B_Mgr_005BFD70 { W4 virtual void f4(Q5B_Msg_005BFD70 *, int); };
-struct Q5B_Ob_005BFD70 { W1 W1 virtual char f2(); };
+struct Q5B_Mgr_005BFD70 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void f4(Q5B_Msg_005BFD70 *, int); };
+struct Q5B_Ob_005BFD70 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual char f2(); };
 struct Q5B_C_005BFD70 { Q5B_Msg_005BFD70 *FUN_009134d6(); };
 void *FUN_009133da_005BFD70(int);
 extern Q5B_Mgr_005BFD70 *DAT_00b43ccc_005BFD70_005BFD70;

@@ -2,12 +2,12 @@
 // Misc small members around 0x98ED00 (names inferred)
 typedef unsigned int u32;
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 cIGZFramework *RZGetFramework();
-struct IImg : Fill<9> { virtual void s9() = 0; };
+struct IImg {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0;
+    virtual void s9() = 0; };
 struct cImgSvcPtr
 {
 	cImgSvcPtr() : p(0)
@@ -19,10 +19,17 @@ struct cImgSvcPtr
 	~cImgSvcPtr();
 	IImg *p;
 };
-struct cIMsg : Fill<4> { virtual u32 Type() = 0; };
+struct cIMsg {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual u32 Type() = 0; };
 
 struct S2 { u32 a, b; };
-struct cIMetrics : Fill<15> { virtual void m15(S2 *out) = 0; };
+struct cIMetrics {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0;
+    virtual void m15(S2 *out) = 0; };
 class cMetricsHolder
 {
 public:

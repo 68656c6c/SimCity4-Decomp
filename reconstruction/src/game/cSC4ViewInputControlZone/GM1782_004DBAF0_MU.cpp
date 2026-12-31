@@ -1,4 +1,3 @@
-//@@block 004DBAF0
 #include "cS3DVector3.h"
 #ifndef VP
 #define VP_(a,b) a##b
@@ -6,24 +5,40 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
-struct G7Kbd_004DBAF0 { V4 V1 V1 V1 virtual void f7(char, char, char); };
+struct G7Kbd_004DBAF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void f7(char, char, char); };
 struct G7View_004DBAF0 {
     V16 V16 V4 virtual char f36(int, int, cS3DVector3 *, int);
     V4 virtual void f41(unsigned long);
     V1 V1 virtual void f44(char);
 };
-struct G7Cur_004DBAF0 { V4 V4 V1 V1 V1 virtual void f11(int, int, int, int, int); };
-struct G7O94_004DBAF0 { V1 V1 V1 virtual void f3(int); V1 virtual char f5(); };
-struct G7O2c_004DBAF0 { V4 V4 V1 virtual void f9(); virtual void f10(bool); V4 V4 V1 virtual char f20(); };
-struct G7Atm_004DBAF0 { V4 V1 V1 virtual void f6(void *, int); };
+struct G7Cur_004DBAF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void f11(int, int, int, int, int); };
+struct G7O94_004DBAF0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void f3(int); virtual void vfn_0x10(); virtual char f5(); };
+struct G7O2c_004DBAF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void f9(); virtual void f10(bool);
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c();
+    virtual char f20(); };
+struct G7Atm_004DBAF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f6(void *, int); };
 G7Atm_004DBAF0 *FUN_00602600_004DBAF0();
 struct G7Rect_004DBAF0 { int a, b, c, d; };
 extern void *PTR_00a86364_004DBAF0[];
 struct G7Reg_004DBAF0 { void **vt; int d[4]; void FUN_00441a60_004DBAF0(); ~G7Reg_004DBAF0() { vt = PTR_00a86364_004DBAF0; FUN_00441a60_004DBAF0(); } };
-void FUN_005e5620_004DBAF0(void *);
-struct G7Zone_004DBAF0 { char p[0x10]; G7Reg_004DBAF0 r; G7Zone_004DBAF0(G7Rect_004DBAF0 *, int); void operator delete(void *p) { FUN_005e5620_004DBAF0(p); } };
+struct G7Zone_004DBAF0 { char p[0x10]; G7Reg_004DBAF0 r; G7Zone_004DBAF0(G7Rect_004DBAF0 *, int); void operator delete(void *p) { ::operator delete(p); } };
 struct G7Grid_004DBAF0 { void FUN_005fb2d0(char); };
 extern int DAT_00a92bc0_004DBAF0[];
 extern int DAT_00a92c00_004DBAF0[];

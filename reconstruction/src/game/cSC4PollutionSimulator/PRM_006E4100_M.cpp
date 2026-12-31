@@ -1,4 +1,3 @@
-//@@block 006E4100
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,8 +5,16 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct PKey { int a[4]; __int64 v; int f18; int z; };
-struct POcc { V4 V1 V1 virtual unsigned GetID(); };
-struct PRes { V4 V4 V4 V1 virtual void Add(__int64 d); };
+struct POcc {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual unsigned GetID(); };
+struct PRes {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void Add(__int64 d); };
 struct PBud {
     V16 V16 V16 V1 V1 V1
     virtual bool Get(unsigned id, unsigned type, PKey* k);

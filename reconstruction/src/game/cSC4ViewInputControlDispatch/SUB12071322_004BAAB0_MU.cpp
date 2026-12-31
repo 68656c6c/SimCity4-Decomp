@@ -68,4 +68,3 @@ bool cSC4ViewInputControlCityScroll_004BAAB0::Init()
     return true;
 }
 #pragma code_seg()
-// submitted: m1-a; model claude-opus-5-5

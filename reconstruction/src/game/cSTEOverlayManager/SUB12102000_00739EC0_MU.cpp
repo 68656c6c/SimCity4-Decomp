@@ -31,5 +31,3 @@ int Pool739_00739EC0::Add(const E30_00739EC0& e)
     return i;
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: best draft returned before setting link to -1 and copied the slot from uninitialised locals

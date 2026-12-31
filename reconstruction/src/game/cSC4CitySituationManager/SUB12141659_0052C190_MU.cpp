@@ -1,4 +1,3 @@
-//@@block 0052C190
 #include <hash_map>
 #include <string>
 #include "cRZString.h"
@@ -24,7 +23,11 @@ struct Transform {
     __forceinline Transform() {}
 };
 
-struct cISC4SituationTarget_0052C190 { V4 V4 V1 V1 virtual unsigned long GetID(); };
+struct cISC4SituationTarget_0052C190 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual unsigned long GetID(); };
 struct cISC4Situation_0052C190 {
     V1 V1 V1 virtual cISC4SituationTarget_0052C190 *GetTarget();
     V4 V4 V1 V1 V1 virtual bool HasFlag(int flag);
@@ -35,13 +38,36 @@ struct cISC4Situation_0052C190 {
 };
 struct AdviceSlots_0052C190 { char pad_0x0[0x1334]; unsigned long ids[0x40]; };
 struct cISC4AdvisorSystem_0052C190 { V16 V1 virtual void vfn_0x44(); V16 V4 virtual AdviceSlots_0052C190 *vfn_0x98(); };
-struct cIEffect_0052C190 { V1 V1 virtual void Release(); virtual void vfn_0xc(int); V4 virtual void vfn_0x20(Transform *t); };
-struct cIEffectsMgr_0052C190 { V4 V1 V1 V1 virtual bool vfn_0x1c(const char *name, cIEffect_0052C190 **out); };
-struct cICamera_0052C190 { V4 V1 V1 V1 virtual void vfn_0x1c(Vec3_0052C190 *pos); };
-struct cIMap1_0052C190 { V4 V1 V1 V1 virtual void vfn_0x1c(float, float, float, float); };
-struct cIMap2_0052C190 { V4 V1 V1 V1 virtual void vfn_0x1c(float, float); };
-struct cIView_0052C190 { V16 V4 virtual void vfn_0x50(cISC4SituationTarget_0052C190 *); };
-struct cIViewMgr_0052C190 { V4 V1 V1 V1 virtual cIView_0052C190 *vfn_0x1c(int); };
+struct cIEffect_0052C190 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0xc(int);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(Transform *t); };
+struct cIEffectsMgr_0052C190 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual bool vfn_0x1c(const char *name, cIEffect_0052C190 **out); };
+struct cICamera_0052C190 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(Vec3_0052C190 *pos); };
+struct cIMap1_0052C190 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(float, float, float, float); };
+struct cIMap2_0052C190 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(float, float); };
+struct cIView_0052C190 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(cISC4SituationTarget_0052C190 *); };
+struct cIViewMgr_0052C190 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual cIView_0052C190 *vfn_0x1c(int); };
 
 extern cISC4AdvisorSystem_0052C190 *DAT_00b43c94_0052C190;
 extern cIEffectsMgr_0052C190 *DAT_00b43d1c_0052C190;
@@ -168,4 +194,3 @@ void cSC4CitySituationManager_0052C190::FUN_0052C190(cISC4Situation_0052C190 *s)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

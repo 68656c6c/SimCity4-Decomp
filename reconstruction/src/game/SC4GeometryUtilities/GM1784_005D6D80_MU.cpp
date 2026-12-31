@@ -1,4 +1,3 @@
-//@@block 005D6D80
 #pragma code_seg(".text$005D6D80")
 bool __cdecl B1Overlap_005D6D80(const float *aMin, const float *aMax, const float *bMin, const float *bMax, float *oMin, float *oMax)
 {

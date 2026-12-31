@@ -76,4 +76,3 @@ void ShiftImage(char *dst, int dstPitch, char *src, int srcPitch, unsigned int w
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -33,4 +33,3 @@ void Mgr_00493750::Destroyed(Obj_00493750 *o, int unused, int b)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

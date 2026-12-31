@@ -8,4 +8,3 @@ struct cRZString_00A6CB50 : public std::string {
 };
 template class std::vector<cRZString_00A6CB50 >;
 // @place 00A6CB50 ??0?$vector@UcRZString_00A6CB50@@V?$allocator@UcRZString_00A6CB50@@@_STL@@@_STL@@QAE@ABV01@@Z
-// submitted: c1-a; model opus

@@ -1,4 +1,3 @@
-//@@block 00547630
 #include <string>
 #include "cGZPersistResourceKey.h"
 #include "cRZRandom.h"
@@ -64,26 +63,34 @@ public:
 class cISCLua
 {
 public:
-	V4 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual void StartEffect(void *owner, const cIGZString &name, int arg3);   // +0x14
 };
 extern cISC4App *DAT_00b43cec_00547630;
 class cSituationSource_00547630
 {
 public:
-	V16 V4 V4 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64();
 	virtual int GetSituationType();                             // +0x68
 };
 class cInitializable_00547630
 {
 public:
-	V4 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual bool IsInitialized();                               // +0x14
 };
 class cAnimationState_00547630
 {
 public:
-	V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual void SetModel(int model);                           // +0x0c
 };
 class cSC4RiotPolice_00547630
@@ -165,4 +172,3 @@ bool cSC4RiotPolice_00547630::Init()
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

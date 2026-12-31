@@ -305,4 +305,3 @@ bool cSC4AdvisorFinance_004138E0::DoMessage(cIGZMessage2_004138E0 *pmsg)
 }
 
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -16,13 +16,13 @@ struct cNamed { virtual void v0(); virtual void v1(); virtual void v2(); virtual
 struct cNotify { virtual void v0(); virtual void v1(); virtual void Notify(); };
 struct TNode
 {
-	char pad_0xad0[8];
+	char unknown_0x00[8];
 	TNode *first8;
 	char pad_0xc[0x24 - 0xc];
 	LHdr *items;     // +0x24
 	cNamed named;    // +0x28 (object with a vtable)
 };
-struct THdr { char pad_0xad[8]; TNode *first; };
+struct THdr { char unknown_0x00[8]; TNode *first; };
 void *__cdecl MapNext(void *node);     // 0x0040D4C0
 
 struct M28 { void Op(const cRZString &k); };   // 0x005C65B0
@@ -32,9 +32,9 @@ class cLangRem
 {
 public:
 	bool RemoveName(const cIGZString &name);    // 0x00894A3A
-	char pad_0xad[0x28];
+	char unknown_0x00[0x28];
 	M28 m28;
-	char pad_0xad2[0x40 - 0x28 - 1];
+	char unknown_0x29[0x40 - 0x28 - 1];
 	M40 m40;
 };
 

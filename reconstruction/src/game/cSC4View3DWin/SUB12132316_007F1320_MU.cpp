@@ -3,9 +3,9 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct IRef_007F1320 { V1 V1 virtual void Release(); V1 virtual void Hide(int); };
+struct IRef_007F1320 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void Hide(int); };
 struct IObj_007F1320 {
-    V1 V1 virtual void Release(); V1 virtual void Shutdown();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void Shutdown();
     char Reset();          // 0047A780
     void Clear();          // 00777760
     char Stop();           // 004929F0
@@ -13,14 +13,29 @@ struct IObj_007F1320 {
     unsigned Flush();      // 00648F00
 };
 struct cGZWin;
-struct IMsgServ_007F1320 { V4 virtual void Unregister(unsigned); V1 virtual void RemoveNotify(cGZWin *, int); };
-struct ICmdQ_007F1320 { V4 V4 V1 V1 virtual void Post(void *, int); };
-struct IFw_007F1320 { V4 V1 virtual char Get(unsigned, unsigned, void *); };
+struct IMsgServ_007F1320 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Unregister(unsigned); virtual void vfn_0x14(); virtual void RemoveNotify(cGZWin *, int); };
+struct ICmdQ_007F1320 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void Post(void *, int); };
+struct IFw_007F1320 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char Get(unsigned, unsigned, void *); };
 struct CmdRef_007F1320 { ICmdQ_007F1320 *p; void Release(); };    // 00562DD0
 struct Sub3d8_007F1320 { void Close(); };                // 007D1DB0
 struct cBase4_007F1320;
 struct Sub11c_007F1320 { void Remove(cBase4_007F1320 *, int); };  // 0091359F
-struct cBase0_007F1320 { V16 V4 V4 V1 V1 V1 virtual void SetVisible_007F1320(int); V1 V1 virtual void Invalidate(); };
+struct cBase0_007F1320 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void SetVisible_007F1320(int); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void Invalidate(); };
 struct cBase4_007F1320 { virtual void b4_007F1320(); int b4pad; };
 struct cGZWin {
     V4 V4 V4 V1 V1 V1 virtual void RemoveChild(void *);
@@ -157,4 +172,3 @@ char cView_007F1320::Shutdown()
     return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora

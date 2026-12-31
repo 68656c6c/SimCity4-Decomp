@@ -27,4 +27,3 @@ void AddByPriority_007C5C80(PriorityList_007C5C80 &entries, cIGZUnknown *object,
 	entries.push_back(entry);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

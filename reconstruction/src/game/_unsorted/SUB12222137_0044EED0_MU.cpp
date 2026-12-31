@@ -240,4 +240,3 @@ void cSC4App_0044EED0::ReadCommandLine()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

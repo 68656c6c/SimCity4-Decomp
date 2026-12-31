@@ -1,17 +1,25 @@
-//@@block 006A6AF0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct P { V4 V4 V1 virtual int Get(unsigned); V4 V4 V1 virtual void Set(unsigned, float); };
-struct MO { V16 virtual void SetA(float); virtual void SetB(float); };
+struct P {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual int Get(unsigned);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48();
+    virtual void Set(unsigned, float); };
+struct MO {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void SetA(float); virtual void SetB(float); };
 struct Map { MO** Get(const unsigned&); };
 struct C3 { float a, r, g, b; };
 struct S {
-    V4 V4 virtual void GetColor(C3*, unsigned, int);
-    char pad_0xad[0x4c]; Map m;
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetColor(C3*, unsigned, int);
+    char unknown_0x04[0x4c]; Map m;
     void Func(P*, unsigned, float);
 };
 #pragma code_seg(".text$006A6AF0")

@@ -1,8 +1,5 @@
 typedef unsigned int uint; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined4;
-typedef unsigned long long undefined8;
-typedef unsigned long long ulonglong_00512CF0; typedef long long longlong; typedef unsigned long ulong;
+typedef unsigned long long ulonglong_00512CF0; typedef long long longlong;
 typedef unsigned char uchar; typedef signed char sbyte_00512CF0;
 typedef int code(...);
  typedef unsigned short wchar_t;
@@ -241,99 +238,84 @@ typedef int code(...);
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */ /* WARNING: Restarted to delay deadcode elimination for space: stack */ void  ReadTuningParameters_00512CF0(...);
 uint FUN_004641b0(...);
 uint FUN_005f4620_00512CF0(...);
-extern undefined DAT_00b21bc8_00512CF0;
-extern undefined DAT_00b21bcc_00512CF0;
-extern undefined DAT_00b21bd0_00512CF0;
-extern undefined DAT_00b21bd4_00512CF0;
-extern undefined DAT_00b21bd8_00512CF0;
-extern undefined DAT_00b21bdc_00512CF0;
-extern undefined DAT_00b21be0_00512CF0;
-extern undefined DAT_00b21be4_00512CF0;
-extern undefined DAT_00b21bf0_00512CF0;
-extern undefined DAT_00b21c04_00512CF0;
-extern undefined DAT_00b21c18_00512CF0;
-extern undefined DAT_00b21c2c_00512CF0;
-extern undefined DAT_00b21c40_00512CF0;
-extern undefined DAT_00b21c54_00512CF0;
-extern undefined DAT_00b21c58_00512CF0;
-extern undefined DAT_00b21c5c_00512CF0;
-extern undefined DAT_00b21c70_00512CF0;
-extern undefined DAT_00b21c74_00512CF0;
-extern undefined DAT_00b21c78_00512CF0;
-extern undefined DAT_00b21c7c_00512CF0;
-extern undefined DAT_00b21c80_00512CF0;
-extern undefined DAT_00b21c84_00512CF0;
-extern undefined DAT_00b21c88_00512CF0;
-extern undefined DAT_00b21c98_00512CF0;
-extern undefined DAT_00b21c9c_00512CF0;
-extern undefined DAT_00b21ca0_00512CF0;
-extern undefined DAT_00b21ca4_00512CF0;
-extern undefined DAT_00b21ca5_00512CF0;
-extern undefined DAT_00b21ca8_00512CF0;
-extern undefined DAT_00b21cb4_00512CF0;
-extern undefined DAT_00b21cb8_00512CF0;
-extern undefined DAT_00b21cb9_00512CF0;
-extern undefined DAT_00b21cbc_00512CF0;
-extern undefined DAT_00b21cc0_00512CF0;
-extern undefined DAT_00b21cc1_00512CF0;
-extern undefined DAT_00b21cc4_00512CF0;
-extern undefined DAT_00b21cc8_00512CF0;
-extern undefined DAT_00b21cd0_00512CF0;
-extern undefined DAT_00b21cdc_00512CF0;
-extern undefined DAT_00b21cf8_00512CF0;
-extern undefined DAT_00b21cfc_00512CF0;
-extern undefined DAT_00b21d00_00512CF0;
-extern undefined DAT_00b21d04_00512CF0;
-extern undefined DAT_00b21d05_00512CF0;
-extern undefined DAT_00b21d06_00512CF0;
-extern undefined DAT_00b21d07_00512CF0;
-extern undefined DAT_00b21d08_00512CF0;
-extern undefined DAT_00b21d09_00512CF0;
-extern undefined DAT_00b21d0c_00512CF0;
-extern undefined DAT_00b21d10_00512CF0;
-extern undefined DAT_00b21d14_00512CF0;
-extern undefined DAT_00b21d18_00512CF0;
-extern undefined DAT_00b21d1c_00512CF0;
-extern undefined DAT_00b21d20_00512CF0;
-extern undefined DAT_00b21d24_00512CF0;
-extern undefined DAT_00b21d28_00512CF0;
-extern undefined DAT_00b21d2c_00512CF0;
-extern undefined DAT_00b21d30_00512CF0;
-extern undefined DAT_00b21d34_00512CF0;
-extern undefined DAT_00b21d38_00512CF0;
-extern undefined DAT_00b21d3c_00512CF0;
-extern undefined DAT_00b21d58_00512CF0;
-extern undefined DAT_00b21d5c_00512CF0;
-extern undefined DAT_00b43ca8_00512CF0;
-extern undefined _DAT_00b21be8_00512CF0;
-extern undefined _DAT_00b21bec_00512CF0;
-extern undefined _DAT_00b21c8c_00512CF0;
-extern undefined _DAT_00b21c90_00512CF0;
-extern undefined _DAT_00b21c94_00512CF0;
-extern undefined _DAT_00b21ce0_00512CF0;
-extern undefined _DAT_00b21ce4_00512CF0;
-extern undefined _DAT_00b21ce8_00512CF0;
-extern undefined _DAT_00b21cec_00512CF0;
-extern undefined _DAT_00b21cf0_00512CF0;
-extern undefined _DAT_00b21cf4_00512CF0;
-extern undefined _DAT_00b21d40_00512CF0;
+extern unsigned char DAT_00b21bc8_00512CF0;
+extern unsigned char DAT_00b21bcc_00512CF0;
+extern unsigned char DAT_00b21bd0_00512CF0;
+extern unsigned char DAT_00b21bd4_00512CF0;
+extern unsigned char DAT_00b21bd8_00512CF0;
+extern unsigned char DAT_00b21bdc_00512CF0;
+extern unsigned char DAT_00b21be0_00512CF0;
+extern unsigned char DAT_00b21be4_00512CF0;
+extern unsigned char DAT_00b21bf0_00512CF0;
+extern unsigned char DAT_00b21c04_00512CF0;
+extern unsigned char DAT_00b21c18_00512CF0;
+extern unsigned char DAT_00b21c2c_00512CF0;
+extern unsigned char DAT_00b21c40_00512CF0;
+extern unsigned char DAT_00b21c54_00512CF0;
+extern unsigned char DAT_00b21c58_00512CF0;
+extern unsigned char DAT_00b21c5c_00512CF0;
+extern unsigned char DAT_00b21c70_00512CF0;
+extern unsigned char DAT_00b21c74_00512CF0;
+extern unsigned char DAT_00b21c78_00512CF0;
+extern unsigned char DAT_00b21c7c_00512CF0;
+extern unsigned char DAT_00b21c80_00512CF0;
+extern unsigned char DAT_00b21c84_00512CF0;
+extern unsigned char DAT_00b21c88_00512CF0;
+extern unsigned char DAT_00b21c98_00512CF0;
+extern unsigned char DAT_00b21c9c_00512CF0;
+extern unsigned char DAT_00b21ca0_00512CF0;
+extern unsigned char DAT_00b21ca4_00512CF0;
+extern unsigned char DAT_00b21ca5_00512CF0;
+extern unsigned char DAT_00b21ca8_00512CF0;
+extern unsigned char DAT_00b21cb4_00512CF0;
+extern unsigned char DAT_00b21cb8_00512CF0;
+extern unsigned char DAT_00b21cb9_00512CF0;
+extern unsigned char DAT_00b21cbc_00512CF0;
+extern unsigned char DAT_00b21cc0_00512CF0;
+extern unsigned char DAT_00b21cc1_00512CF0;
+extern unsigned char DAT_00b21cc4_00512CF0;
+extern unsigned char DAT_00b21cc8_00512CF0;
+extern unsigned char DAT_00b21cd0_00512CF0;
+extern unsigned char DAT_00b21cdc_00512CF0;
+extern unsigned char DAT_00b21cf8_00512CF0;
+extern unsigned char DAT_00b21cfc_00512CF0;
+extern unsigned char DAT_00b21d00_00512CF0;
+extern unsigned char DAT_00b21d04_00512CF0;
+extern unsigned char DAT_00b21d05_00512CF0;
+extern unsigned char DAT_00b21d06_00512CF0;
+extern unsigned char DAT_00b21d07_00512CF0;
+extern unsigned char DAT_00b21d08_00512CF0;
+extern unsigned char DAT_00b21d09_00512CF0;
+extern unsigned char DAT_00b21d0c_00512CF0;
+extern unsigned char DAT_00b21d10_00512CF0;
+extern unsigned char DAT_00b21d14_00512CF0;
+extern unsigned char DAT_00b21d18_00512CF0;
+extern unsigned char DAT_00b21d1c_00512CF0;
+extern unsigned char DAT_00b21d20_00512CF0;
+extern unsigned char DAT_00b21d24_00512CF0;
+extern unsigned char DAT_00b21d28_00512CF0;
+extern unsigned char DAT_00b21d2c_00512CF0;
+extern unsigned char DAT_00b21d30_00512CF0;
+extern unsigned char DAT_00b21d34_00512CF0;
+extern unsigned char DAT_00b21d38_00512CF0;
+extern unsigned char DAT_00b21d3c_00512CF0;
+extern unsigned char DAT_00b21d58_00512CF0;
+extern unsigned char DAT_00b21d5c_00512CF0;
+extern unsigned char DAT_00b43ca8_00512CF0;
+extern unsigned char _DAT_00b21be8_00512CF0;
+extern unsigned char _DAT_00b21bec_00512CF0;
+extern unsigned char _DAT_00b21c8c_00512CF0;
+extern unsigned char _DAT_00b21c90_00512CF0;
+extern unsigned char _DAT_00b21c94_00512CF0;
+extern unsigned char _DAT_00b21ce0_00512CF0;
+extern unsigned char _DAT_00b21ce4_00512CF0;
+extern unsigned char _DAT_00b21ce8_00512CF0;
+extern unsigned char _DAT_00b21cec_00512CF0;
+extern unsigned char _DAT_00b21cf0_00512CF0;
+extern unsigned char _DAT_00b21cf4_00512CF0;
+extern unsigned char _DAT_00b21d40_00512CF0;
 
 /* mac: cSC4AutomataManager::InitExemplarData (mac 000c8334, const) */
-
-struct V0_00512CF0 { virtual int s0_00512CF0(); virtual int s1(); virtual int s2(); virtual int s3_00512CF0(); virtual int s4_00512CF0(); virtual int s5_00512CF0(); virtual int s6_00512CF0(); virtual int s7_00512CF0(); virtual int s8_00512CF0(); virtual int s9_00512CF0(); virtual int s10_00512CF0(); virtual int s11_00512CF0(); virtual int s12_00512CF0(); virtual int s13_00512CF0(); virtual int s14_00512CF0(); virtual int s15_00512CF0(); virtual int s16_00512CF0(); virtual int s17_00512CF0(); virtual int s18_00512CF0(); virtual int s19_00512CF0(); virtual int s20_00512CF0(); virtual int s21_00512CF0(); virtual int s22_00512CF0(); virtual int s23_00512CF0(); virtual int s24_00512CF0(); virtual int s25_00512CF0(); virtual int s26_00512CF0(); virtual int s27_00512CF0(); virtual int s28_00512CF0(); virtual int s29_00512CF0(); virtual int s30_00512CF0(); virtual int s31_00512CF0(); virtual int s32_00512CF0(); virtual int s33_00512CF0(); virtual int s34_00512CF0(); virtual int s35_00512CF0(); virtual int s36_00512CF0(); virtual int s37_00512CF0(); virtual int s38_00512CF0(); virtual int s39_00512CF0(); virtual int s40_00512CF0(); virtual int s41_00512CF0(); virtual int s42_00512CF0(); virtual int s43_00512CF0(); virtual int s44_00512CF0(); virtual int s45_00512CF0(); virtual int s46_00512CF0(); virtual int s47_00512CF0(); virtual int s48_00512CF0(); virtual int s49_00512CF0(); virtual int s50_00512CF0(); virtual int s51_00512CF0(); virtual int s52_00512CF0(); virtual int s53_00512CF0(); virtual int s54_00512CF0(); virtual int s55_00512CF0(); virtual int s56_00512CF0(); virtual int s57_00512CF0(); virtual int s58_00512CF0(); virtual int s59_00512CF0(); virtual int s60_00512CF0(); virtual int s61_00512CF0(); virtual int s62_00512CF0(); virtual int s63_00512CF0(); virtual int s64_00512CF0(); virtual int s65_00512CF0(); virtual int s66_00512CF0(); virtual int s67_00512CF0(); virtual int s68_00512CF0(); virtual int s69_00512CF0(); virtual int s70_00512CF0(); virtual int s71_00512CF0(); virtual int s72_00512CF0(); virtual int s73_00512CF0(); virtual int s74_00512CF0(); virtual int s75_00512CF0(); virtual int s76_00512CF0(); virtual int s77_00512CF0(); virtual int s78_00512CF0(); virtual int s79_00512CF0(); virtual int s80_00512CF0(); virtual int s81_00512CF0(); virtual int s82_00512CF0(); virtual int s83_00512CF0(); virtual int s84_00512CF0(); virtual int s85_00512CF0(); virtual int s86_00512CF0(); virtual int s87_00512CF0(); virtual int s88_00512CF0(); virtual int s89_00512CF0(); virtual int s90_00512CF0(); virtual int s91_00512CF0(); virtual int s92_00512CF0(); virtual int s93_00512CF0(); virtual int s94_00512CF0(); virtual int s95_00512CF0(); virtual int s96_00512CF0(); virtual int s97_00512CF0(); virtual int s98_00512CF0(); virtual int s99_00512CF0(); virtual int s100_00512CF0(); virtual int s101_00512CF0(); virtual int s102_00512CF0(); virtual int s103_00512CF0(); virtual int s104_00512CF0(); virtual int s105_00512CF0(); virtual int s106_00512CF0(); virtual int s107_00512CF0(); virtual int s108_00512CF0(); virtual int s109_00512CF0(); virtual int s110_00512CF0(); virtual int s111_00512CF0(); virtual int s112_00512CF0(); virtual int s113_00512CF0(); virtual int s114_00512CF0(); virtual int s115_00512CF0(); virtual int s116_00512CF0(); virtual int s117_00512CF0(); virtual int s118_00512CF0(); virtual int s119_00512CF0(); virtual int s120_00512CF0(); virtual int s121_00512CF0(); virtual int s122_00512CF0(); virtual int s123_00512CF0(); virtual int s124_00512CF0(); virtual int s125_00512CF0(); virtual int s126_00512CF0(); virtual int s127_00512CF0(); };
-struct V1_00512CF0 { virtual int s0_00512CF0(int); virtual int s1(int); virtual int s2(int); virtual int s3_00512CF0(int); virtual int s4_00512CF0(int); virtual int s5_00512CF0(int); virtual int s6_00512CF0(int); virtual int s7_00512CF0(int); virtual int s8_00512CF0(int); virtual int s9_00512CF0(int); virtual int s10_00512CF0(int); virtual int s11_00512CF0(int); virtual int s12_00512CF0(int); virtual int s13_00512CF0(int); virtual int s14_00512CF0(int); virtual int s15_00512CF0(int); virtual int s16_00512CF0(int); virtual int s17_00512CF0(int); virtual int s18_00512CF0(int); virtual int s19_00512CF0(int); virtual int s20_00512CF0(int); virtual int s21_00512CF0(int); virtual int s22_00512CF0(int); virtual int s23_00512CF0(int); virtual int s24_00512CF0(int); virtual int s25_00512CF0(int); virtual int s26_00512CF0(int); virtual int s27_00512CF0(int); virtual int s28_00512CF0(int); virtual int s29_00512CF0(int); virtual int s30_00512CF0(int); virtual int s31_00512CF0(int); virtual int s32_00512CF0(int); virtual int s33_00512CF0(int); virtual int s34_00512CF0(int); virtual int s35_00512CF0(int); virtual int s36_00512CF0(int); virtual int s37_00512CF0(int); virtual int s38_00512CF0(int); virtual int s39_00512CF0(int); virtual int s40_00512CF0(int); virtual int s41_00512CF0(int); virtual int s42_00512CF0(int); virtual int s43_00512CF0(int); virtual int s44_00512CF0(int); virtual int s45_00512CF0(int); virtual int s46_00512CF0(int); virtual int s47_00512CF0(int); virtual int s48_00512CF0(int); virtual int s49_00512CF0(int); virtual int s50_00512CF0(int); virtual int s51_00512CF0(int); virtual int s52_00512CF0(int); virtual int s53_00512CF0(int); virtual int s54_00512CF0(int); virtual int s55_00512CF0(int); virtual int s56_00512CF0(int); virtual int s57_00512CF0(int); virtual int s58_00512CF0(int); virtual int s59_00512CF0(int); virtual int s60_00512CF0(int); virtual int s61_00512CF0(int); virtual int s62_00512CF0(int); virtual int s63_00512CF0(int); virtual int s64_00512CF0(int); virtual int s65_00512CF0(int); virtual int s66_00512CF0(int); virtual int s67_00512CF0(int); virtual int s68_00512CF0(int); virtual int s69_00512CF0(int); virtual int s70_00512CF0(int); virtual int s71_00512CF0(int); virtual int s72_00512CF0(int); virtual int s73_00512CF0(int); virtual int s74_00512CF0(int); virtual int s75_00512CF0(int); virtual int s76_00512CF0(int); virtual int s77_00512CF0(int); virtual int s78_00512CF0(int); virtual int s79_00512CF0(int); virtual int s80_00512CF0(int); virtual int s81_00512CF0(int); virtual int s82_00512CF0(int); virtual int s83_00512CF0(int); virtual int s84_00512CF0(int); virtual int s85_00512CF0(int); virtual int s86_00512CF0(int); virtual int s87_00512CF0(int); virtual int s88_00512CF0(int); virtual int s89_00512CF0(int); virtual int s90_00512CF0(int); virtual int s91_00512CF0(int); virtual int s92_00512CF0(int); virtual int s93_00512CF0(int); virtual int s94_00512CF0(int); virtual int s95_00512CF0(int); virtual int s96_00512CF0(int); virtual int s97_00512CF0(int); virtual int s98_00512CF0(int); virtual int s99_00512CF0(int); virtual int s100_00512CF0(int); virtual int s101_00512CF0(int); virtual int s102_00512CF0(int); virtual int s103_00512CF0(int); virtual int s104_00512CF0(int); virtual int s105_00512CF0(int); virtual int s106_00512CF0(int); virtual int s107_00512CF0(int); virtual int s108_00512CF0(int); virtual int s109_00512CF0(int); virtual int s110_00512CF0(int); virtual int s111_00512CF0(int); virtual int s112_00512CF0(int); virtual int s113_00512CF0(int); virtual int s114_00512CF0(int); virtual int s115_00512CF0(int); virtual int s116_00512CF0(int); virtual int s117_00512CF0(int); virtual int s118_00512CF0(int); virtual int s119_00512CF0(int); virtual int s120_00512CF0(int); virtual int s121_00512CF0(int); virtual int s122_00512CF0(int); virtual int s123_00512CF0(int); virtual int s124_00512CF0(int); virtual int s125_00512CF0(int); virtual int s126_00512CF0(int); virtual int s127_00512CF0(int); };
-struct V2_00512CF0 { virtual int s0_00512CF0(int,int); virtual int s1(int,int); virtual int s2(int,int); virtual int s3_00512CF0(int,int); virtual int s4_00512CF0(int,int); virtual int s5_00512CF0(int,int); virtual int s6_00512CF0(int,int); virtual int s7_00512CF0(int,int); virtual int s8_00512CF0(int,int); virtual int s9_00512CF0(int,int); virtual int s10_00512CF0(int,int); virtual int s11_00512CF0(int,int); virtual int s12_00512CF0(int,int); virtual int s13_00512CF0(int,int); virtual int s14_00512CF0(int,int); virtual int s15_00512CF0(int,int); virtual int s16_00512CF0(int,int); virtual int s17_00512CF0(int,int); virtual int s18_00512CF0(int,int); virtual int s19_00512CF0(int,int); virtual int s20_00512CF0(int,int); virtual int s21_00512CF0(int,int); virtual int s22_00512CF0(int,int); virtual int s23_00512CF0(int,int); virtual int s24_00512CF0(int,int); virtual int s25_00512CF0(int,int); virtual int s26_00512CF0(int,int); virtual int s27_00512CF0(int,int); virtual int s28_00512CF0(int,int); virtual int s29_00512CF0(int,int); virtual int s30_00512CF0(int,int); virtual int s31_00512CF0(int,int); virtual int s32_00512CF0(int,int); virtual int s33_00512CF0(int,int); virtual int s34_00512CF0(int,int); virtual int s35_00512CF0(int,int); virtual int s36_00512CF0(int,int); virtual int s37_00512CF0(int,int); virtual int s38_00512CF0(int,int); virtual int s39_00512CF0(int,int); virtual int s40_00512CF0(int,int); virtual int s41_00512CF0(int,int); virtual int s42_00512CF0(int,int); virtual int s43_00512CF0(int,int); virtual int s44_00512CF0(int,int); virtual int s45_00512CF0(int,int); virtual int s46_00512CF0(int,int); virtual int s47_00512CF0(int,int); virtual int s48_00512CF0(int,int); virtual int s49_00512CF0(int,int); virtual int s50_00512CF0(int,int); virtual int s51_00512CF0(int,int); virtual int s52_00512CF0(int,int); virtual int s53_00512CF0(int,int); virtual int s54_00512CF0(int,int); virtual int s55_00512CF0(int,int); virtual int s56_00512CF0(int,int); virtual int s57_00512CF0(int,int); virtual int s58_00512CF0(int,int); virtual int s59_00512CF0(int,int); virtual int s60_00512CF0(int,int); virtual int s61_00512CF0(int,int); virtual int s62_00512CF0(int,int); virtual int s63_00512CF0(int,int); virtual int s64_00512CF0(int,int); virtual int s65_00512CF0(int,int); virtual int s66_00512CF0(int,int); virtual int s67_00512CF0(int,int); virtual int s68_00512CF0(int,int); virtual int s69_00512CF0(int,int); virtual int s70_00512CF0(int,int); virtual int s71_00512CF0(int,int); virtual int s72_00512CF0(int,int); virtual int s73_00512CF0(int,int); virtual int s74_00512CF0(int,int); virtual int s75_00512CF0(int,int); virtual int s76_00512CF0(int,int); virtual int s77_00512CF0(int,int); virtual int s78_00512CF0(int,int); virtual int s79_00512CF0(int,int); virtual int s80_00512CF0(int,int); virtual int s81_00512CF0(int,int); virtual int s82_00512CF0(int,int); virtual int s83_00512CF0(int,int); virtual int s84_00512CF0(int,int); virtual int s85_00512CF0(int,int); virtual int s86_00512CF0(int,int); virtual int s87_00512CF0(int,int); virtual int s88_00512CF0(int,int); virtual int s89_00512CF0(int,int); virtual int s90_00512CF0(int,int); virtual int s91_00512CF0(int,int); virtual int s92_00512CF0(int,int); virtual int s93_00512CF0(int,int); virtual int s94_00512CF0(int,int); virtual int s95_00512CF0(int,int); virtual int s96_00512CF0(int,int); virtual int s97_00512CF0(int,int); virtual int s98_00512CF0(int,int); virtual int s99_00512CF0(int,int); virtual int s100_00512CF0(int,int); virtual int s101_00512CF0(int,int); virtual int s102_00512CF0(int,int); virtual int s103_00512CF0(int,int); virtual int s104_00512CF0(int,int); virtual int s105_00512CF0(int,int); virtual int s106_00512CF0(int,int); virtual int s107_00512CF0(int,int); virtual int s108_00512CF0(int,int); virtual int s109_00512CF0(int,int); virtual int s110_00512CF0(int,int); virtual int s111_00512CF0(int,int); virtual int s112_00512CF0(int,int); virtual int s113_00512CF0(int,int); virtual int s114_00512CF0(int,int); virtual int s115_00512CF0(int,int); virtual int s116_00512CF0(int,int); virtual int s117_00512CF0(int,int); virtual int s118_00512CF0(int,int); virtual int s119_00512CF0(int,int); virtual int s120_00512CF0(int,int); virtual int s121_00512CF0(int,int); virtual int s122_00512CF0(int,int); virtual int s123_00512CF0(int,int); virtual int s124_00512CF0(int,int); virtual int s125_00512CF0(int,int); virtual int s126_00512CF0(int,int); virtual int s127_00512CF0(int,int); };
-struct V3_00512CF0 { virtual int s0_00512CF0(int,int,int); virtual int s1(int,int,int); virtual int s2(int,int,int); virtual int s3_00512CF0(int,int,int); virtual int s4_00512CF0(int,int,int); virtual int s5_00512CF0(int,int,int); virtual int s6_00512CF0(int,int,int); virtual int s7_00512CF0(int,int,int); virtual int s8_00512CF0(int,int,int); virtual int s9_00512CF0(int,int,int); virtual int s10_00512CF0(int,int,int); virtual int s11_00512CF0(int,int,int); virtual int s12_00512CF0(int,int,int); virtual int s13_00512CF0(int,int,int); virtual int s14_00512CF0(int,int,int); virtual int s15_00512CF0(int,int,int); virtual int s16_00512CF0(int,int,int); virtual int s17_00512CF0(int,int,int); virtual int s18_00512CF0(int,int,int); virtual int s19_00512CF0(int,int,int); virtual int s20_00512CF0(int,int,int); virtual int s21_00512CF0(int,int,int); virtual int s22_00512CF0(int,int,int); virtual int s23_00512CF0(int,int,int); virtual int s24_00512CF0(int,int,int); virtual int s25_00512CF0(int,int,int); virtual int s26_00512CF0(int,int,int); virtual int s27_00512CF0(int,int,int); virtual int s28_00512CF0(int,int,int); virtual int s29_00512CF0(int,int,int); virtual int s30_00512CF0(int,int,int); virtual int s31_00512CF0(int,int,int); virtual int s32_00512CF0(int,int,int); virtual int s33_00512CF0(int,int,int); virtual int s34_00512CF0(int,int,int); virtual int s35_00512CF0(int,int,int); virtual int s36_00512CF0(int,int,int); virtual int s37_00512CF0(int,int,int); virtual int s38_00512CF0(int,int,int); virtual int s39_00512CF0(int,int,int); virtual int s40_00512CF0(int,int,int); virtual int s41_00512CF0(int,int,int); virtual int s42_00512CF0(int,int,int); virtual int s43_00512CF0(int,int,int); virtual int s44_00512CF0(int,int,int); virtual int s45_00512CF0(int,int,int); virtual int s46_00512CF0(int,int,int); virtual int s47_00512CF0(int,int,int); virtual int s48_00512CF0(int,int,int); virtual int s49_00512CF0(int,int,int); virtual int s50_00512CF0(int,int,int); virtual int s51_00512CF0(int,int,int); virtual int s52_00512CF0(int,int,int); virtual int s53_00512CF0(int,int,int); virtual int s54_00512CF0(int,int,int); virtual int s55_00512CF0(int,int,int); virtual int s56_00512CF0(int,int,int); virtual int s57_00512CF0(int,int,int); virtual int s58_00512CF0(int,int,int); virtual int s59_00512CF0(int,int,int); virtual int s60_00512CF0(int,int,int); virtual int s61_00512CF0(int,int,int); virtual int s62_00512CF0(int,int,int); virtual int s63_00512CF0(int,int,int); virtual int s64_00512CF0(int,int,int); virtual int s65_00512CF0(int,int,int); virtual int s66_00512CF0(int,int,int); virtual int s67_00512CF0(int,int,int); virtual int s68_00512CF0(int,int,int); virtual int s69_00512CF0(int,int,int); virtual int s70_00512CF0(int,int,int); virtual int s71_00512CF0(int,int,int); virtual int s72_00512CF0(int,int,int); virtual int s73_00512CF0(int,int,int); virtual int s74_00512CF0(int,int,int); virtual int s75_00512CF0(int,int,int); virtual int s76_00512CF0(int,int,int); virtual int s77_00512CF0(int,int,int); virtual int s78_00512CF0(int,int,int); virtual int s79_00512CF0(int,int,int); virtual int s80_00512CF0(int,int,int); virtual int s81_00512CF0(int,int,int); virtual int s82_00512CF0(int,int,int); virtual int s83_00512CF0(int,int,int); virtual int s84_00512CF0(int,int,int); virtual int s85_00512CF0(int,int,int); virtual int s86_00512CF0(int,int,int); virtual int s87_00512CF0(int,int,int); virtual int s88_00512CF0(int,int,int); virtual int s89_00512CF0(int,int,int); virtual int s90_00512CF0(int,int,int); virtual int s91_00512CF0(int,int,int); virtual int s92_00512CF0(int,int,int); virtual int s93_00512CF0(int,int,int); virtual int s94_00512CF0(int,int,int); virtual int s95_00512CF0(int,int,int); virtual int s96_00512CF0(int,int,int); virtual int s97_00512CF0(int,int,int); virtual int s98_00512CF0(int,int,int); virtual int s99_00512CF0(int,int,int); virtual int s100_00512CF0(int,int,int); virtual int s101_00512CF0(int,int,int); virtual int s102_00512CF0(int,int,int); virtual int s103_00512CF0(int,int,int); virtual int s104_00512CF0(int,int,int); virtual int s105_00512CF0(int,int,int); virtual int s106_00512CF0(int,int,int); virtual int s107_00512CF0(int,int,int); virtual int s108_00512CF0(int,int,int); virtual int s109_00512CF0(int,int,int); virtual int s110_00512CF0(int,int,int); virtual int s111_00512CF0(int,int,int); virtual int s112_00512CF0(int,int,int); virtual int s113_00512CF0(int,int,int); virtual int s114_00512CF0(int,int,int); virtual int s115_00512CF0(int,int,int); virtual int s116_00512CF0(int,int,int); virtual int s117_00512CF0(int,int,int); virtual int s118_00512CF0(int,int,int); virtual int s119_00512CF0(int,int,int); virtual int s120_00512CF0(int,int,int); virtual int s121_00512CF0(int,int,int); virtual int s122_00512CF0(int,int,int); virtual int s123_00512CF0(int,int,int); virtual int s124_00512CF0(int,int,int); virtual int s125_00512CF0(int,int,int); virtual int s126_00512CF0(int,int,int); virtual int s127_00512CF0(int,int,int); };
-struct V4_00512CF0 { virtual int s0_00512CF0(int,int,int,int); virtual int s1(int,int,int,int); virtual int s2(int,int,int,int); virtual int s3_00512CF0(int,int,int,int); virtual int s4_00512CF0(int,int,int,int); virtual int s5_00512CF0(int,int,int,int); virtual int s6_00512CF0(int,int,int,int); virtual int s7_00512CF0(int,int,int,int); virtual int s8_00512CF0(int,int,int,int); virtual int s9_00512CF0(int,int,int,int); virtual int s10_00512CF0(int,int,int,int); virtual int s11_00512CF0(int,int,int,int); virtual int s12_00512CF0(int,int,int,int); virtual int s13_00512CF0(int,int,int,int); virtual int s14_00512CF0(int,int,int,int); virtual int s15_00512CF0(int,int,int,int); virtual int s16_00512CF0(int,int,int,int); virtual int s17_00512CF0(int,int,int,int); virtual int s18_00512CF0(int,int,int,int); virtual int s19_00512CF0(int,int,int,int); virtual int s20_00512CF0(int,int,int,int); virtual int s21_00512CF0(int,int,int,int); virtual int s22_00512CF0(int,int,int,int); virtual int s23_00512CF0(int,int,int,int); virtual int s24_00512CF0(int,int,int,int); virtual int s25_00512CF0(int,int,int,int); virtual int s26_00512CF0(int,int,int,int); virtual int s27_00512CF0(int,int,int,int); virtual int s28_00512CF0(int,int,int,int); virtual int s29_00512CF0(int,int,int,int); virtual int s30_00512CF0(int,int,int,int); virtual int s31_00512CF0(int,int,int,int); virtual int s32_00512CF0(int,int,int,int); virtual int s33_00512CF0(int,int,int,int); virtual int s34_00512CF0(int,int,int,int); virtual int s35_00512CF0(int,int,int,int); virtual int s36_00512CF0(int,int,int,int); virtual int s37_00512CF0(int,int,int,int); virtual int s38_00512CF0(int,int,int,int); virtual int s39_00512CF0(int,int,int,int); virtual int s40_00512CF0(int,int,int,int); virtual int s41_00512CF0(int,int,int,int); virtual int s42_00512CF0(int,int,int,int); virtual int s43_00512CF0(int,int,int,int); virtual int s44_00512CF0(int,int,int,int); virtual int s45_00512CF0(int,int,int,int); virtual int s46_00512CF0(int,int,int,int); virtual int s47_00512CF0(int,int,int,int); virtual int s48_00512CF0(int,int,int,int); virtual int s49_00512CF0(int,int,int,int); virtual int s50_00512CF0(int,int,int,int); virtual int s51_00512CF0(int,int,int,int); virtual int s52_00512CF0(int,int,int,int); virtual int s53_00512CF0(int,int,int,int); virtual int s54_00512CF0(int,int,int,int); virtual int s55_00512CF0(int,int,int,int); virtual int s56_00512CF0(int,int,int,int); virtual int s57_00512CF0(int,int,int,int); virtual int s58_00512CF0(int,int,int,int); virtual int s59_00512CF0(int,int,int,int); virtual int s60_00512CF0(int,int,int,int); virtual int s61_00512CF0(int,int,int,int); virtual int s62_00512CF0(int,int,int,int); virtual int s63_00512CF0(int,int,int,int); virtual int s64_00512CF0(int,int,int,int); virtual int s65_00512CF0(int,int,int,int); virtual int s66_00512CF0(int,int,int,int); virtual int s67_00512CF0(int,int,int,int); virtual int s68_00512CF0(int,int,int,int); virtual int s69_00512CF0(int,int,int,int); virtual int s70_00512CF0(int,int,int,int); virtual int s71_00512CF0(int,int,int,int); virtual int s72_00512CF0(int,int,int,int); virtual int s73_00512CF0(int,int,int,int); virtual int s74_00512CF0(int,int,int,int); virtual int s75_00512CF0(int,int,int,int); virtual int s76_00512CF0(int,int,int,int); virtual int s77_00512CF0(int,int,int,int); virtual int s78_00512CF0(int,int,int,int); virtual int s79_00512CF0(int,int,int,int); virtual int s80_00512CF0(int,int,int,int); virtual int s81_00512CF0(int,int,int,int); virtual int s82_00512CF0(int,int,int,int); virtual int s83_00512CF0(int,int,int,int); virtual int s84_00512CF0(int,int,int,int); virtual int s85_00512CF0(int,int,int,int); virtual int s86_00512CF0(int,int,int,int); virtual int s87_00512CF0(int,int,int,int); virtual int s88_00512CF0(int,int,int,int); virtual int s89_00512CF0(int,int,int,int); virtual int s90_00512CF0(int,int,int,int); virtual int s91_00512CF0(int,int,int,int); virtual int s92_00512CF0(int,int,int,int); virtual int s93_00512CF0(int,int,int,int); virtual int s94_00512CF0(int,int,int,int); virtual int s95_00512CF0(int,int,int,int); virtual int s96_00512CF0(int,int,int,int); virtual int s97_00512CF0(int,int,int,int); virtual int s98_00512CF0(int,int,int,int); virtual int s99_00512CF0(int,int,int,int); virtual int s100_00512CF0(int,int,int,int); virtual int s101_00512CF0(int,int,int,int); virtual int s102_00512CF0(int,int,int,int); virtual int s103_00512CF0(int,int,int,int); virtual int s104_00512CF0(int,int,int,int); virtual int s105_00512CF0(int,int,int,int); virtual int s106_00512CF0(int,int,int,int); virtual int s107_00512CF0(int,int,int,int); virtual int s108_00512CF0(int,int,int,int); virtual int s109_00512CF0(int,int,int,int); virtual int s110_00512CF0(int,int,int,int); virtual int s111_00512CF0(int,int,int,int); virtual int s112_00512CF0(int,int,int,int); virtual int s113_00512CF0(int,int,int,int); virtual int s114_00512CF0(int,int,int,int); virtual int s115_00512CF0(int,int,int,int); virtual int s116_00512CF0(int,int,int,int); virtual int s117_00512CF0(int,int,int,int); virtual int s118_00512CF0(int,int,int,int); virtual int s119_00512CF0(int,int,int,int); virtual int s120_00512CF0(int,int,int,int); virtual int s121_00512CF0(int,int,int,int); virtual int s122_00512CF0(int,int,int,int); virtual int s123_00512CF0(int,int,int,int); virtual int s124_00512CF0(int,int,int,int); virtual int s125_00512CF0(int,int,int,int); virtual int s126_00512CF0(int,int,int,int); virtual int s127_00512CF0(int,int,int,int); };
-struct V5_00512CF0 { virtual int s0_00512CF0(int,int,int,int,int); virtual int s1(int,int,int,int,int); virtual int s2(int,int,int,int,int); virtual int s3_00512CF0(int,int,int,int,int); virtual int s4_00512CF0(int,int,int,int,int); virtual int s5_00512CF0(int,int,int,int,int); virtual int s6_00512CF0(int,int,int,int,int); virtual int s7_00512CF0(int,int,int,int,int); virtual int s8_00512CF0(int,int,int,int,int); virtual int s9_00512CF0(int,int,int,int,int); virtual int s10_00512CF0(int,int,int,int,int); virtual int s11_00512CF0(int,int,int,int,int); virtual int s12_00512CF0(int,int,int,int,int); virtual int s13_00512CF0(int,int,int,int,int); virtual int s14_00512CF0(int,int,int,int,int); virtual int s15_00512CF0(int,int,int,int,int); virtual int s16_00512CF0(int,int,int,int,int); virtual int s17_00512CF0(int,int,int,int,int); virtual int s18_00512CF0(int,int,int,int,int); virtual int s19_00512CF0(int,int,int,int,int); virtual int s20_00512CF0(int,int,int,int,int); virtual int s21_00512CF0(int,int,int,int,int); virtual int s22_00512CF0(int,int,int,int,int); virtual int s23_00512CF0(int,int,int,int,int); virtual int s24_00512CF0(int,int,int,int,int); virtual int s25_00512CF0(int,int,int,int,int); virtual int s26_00512CF0(int,int,int,int,int); virtual int s27_00512CF0(int,int,int,int,int); virtual int s28_00512CF0(int,int,int,int,int); virtual int s29_00512CF0(int,int,int,int,int); virtual int s30_00512CF0(int,int,int,int,int); virtual int s31_00512CF0(int,int,int,int,int); virtual int s32_00512CF0(int,int,int,int,int); virtual int s33_00512CF0(int,int,int,int,int); virtual int s34_00512CF0(int,int,int,int,int); virtual int s35_00512CF0(int,int,int,int,int); virtual int s36_00512CF0(int,int,int,int,int); virtual int s37_00512CF0(int,int,int,int,int); virtual int s38_00512CF0(int,int,int,int,int); virtual int s39_00512CF0(int,int,int,int,int); virtual int s40_00512CF0(int,int,int,int,int); virtual int s41_00512CF0(int,int,int,int,int); virtual int s42_00512CF0(int,int,int,int,int); virtual int s43_00512CF0(int,int,int,int,int); virtual int s44_00512CF0(int,int,int,int,int); virtual int s45_00512CF0(int,int,int,int,int); virtual int s46_00512CF0(int,int,int,int,int); virtual int s47_00512CF0(int,int,int,int,int); virtual int s48_00512CF0(int,int,int,int,int); virtual int s49_00512CF0(int,int,int,int,int); virtual int s50_00512CF0(int,int,int,int,int); virtual int s51_00512CF0(int,int,int,int,int); virtual int s52_00512CF0(int,int,int,int,int); virtual int s53_00512CF0(int,int,int,int,int); virtual int s54_00512CF0(int,int,int,int,int); virtual int s55_00512CF0(int,int,int,int,int); virtual int s56_00512CF0(int,int,int,int,int); virtual int s57_00512CF0(int,int,int,int,int); virtual int s58_00512CF0(int,int,int,int,int); virtual int s59_00512CF0(int,int,int,int,int); virtual int s60_00512CF0(int,int,int,int,int); virtual int s61_00512CF0(int,int,int,int,int); virtual int s62_00512CF0(int,int,int,int,int); virtual int s63_00512CF0(int,int,int,int,int); virtual int s64_00512CF0(int,int,int,int,int); virtual int s65_00512CF0(int,int,int,int,int); virtual int s66_00512CF0(int,int,int,int,int); virtual int s67_00512CF0(int,int,int,int,int); virtual int s68_00512CF0(int,int,int,int,int); virtual int s69_00512CF0(int,int,int,int,int); virtual int s70_00512CF0(int,int,int,int,int); virtual int s71_00512CF0(int,int,int,int,int); virtual int s72_00512CF0(int,int,int,int,int); virtual int s73_00512CF0(int,int,int,int,int); virtual int s74_00512CF0(int,int,int,int,int); virtual int s75_00512CF0(int,int,int,int,int); virtual int s76_00512CF0(int,int,int,int,int); virtual int s77_00512CF0(int,int,int,int,int); virtual int s78_00512CF0(int,int,int,int,int); virtual int s79_00512CF0(int,int,int,int,int); virtual int s80_00512CF0(int,int,int,int,int); virtual int s81_00512CF0(int,int,int,int,int); virtual int s82_00512CF0(int,int,int,int,int); virtual int s83_00512CF0(int,int,int,int,int); virtual int s84_00512CF0(int,int,int,int,int); virtual int s85_00512CF0(int,int,int,int,int); virtual int s86_00512CF0(int,int,int,int,int); virtual int s87_00512CF0(int,int,int,int,int); virtual int s88_00512CF0(int,int,int,int,int); virtual int s89_00512CF0(int,int,int,int,int); virtual int s90_00512CF0(int,int,int,int,int); virtual int s91_00512CF0(int,int,int,int,int); virtual int s92_00512CF0(int,int,int,int,int); virtual int s93_00512CF0(int,int,int,int,int); virtual int s94_00512CF0(int,int,int,int,int); virtual int s95_00512CF0(int,int,int,int,int); virtual int s96_00512CF0(int,int,int,int,int); virtual int s97_00512CF0(int,int,int,int,int); virtual int s98_00512CF0(int,int,int,int,int); virtual int s99_00512CF0(int,int,int,int,int); virtual int s100_00512CF0(int,int,int,int,int); virtual int s101_00512CF0(int,int,int,int,int); virtual int s102_00512CF0(int,int,int,int,int); virtual int s103_00512CF0(int,int,int,int,int); virtual int s104_00512CF0(int,int,int,int,int); virtual int s105_00512CF0(int,int,int,int,int); virtual int s106_00512CF0(int,int,int,int,int); virtual int s107_00512CF0(int,int,int,int,int); virtual int s108_00512CF0(int,int,int,int,int); virtual int s109_00512CF0(int,int,int,int,int); virtual int s110_00512CF0(int,int,int,int,int); virtual int s111_00512CF0(int,int,int,int,int); virtual int s112_00512CF0(int,int,int,int,int); virtual int s113_00512CF0(int,int,int,int,int); virtual int s114_00512CF0(int,int,int,int,int); virtual int s115_00512CF0(int,int,int,int,int); virtual int s116_00512CF0(int,int,int,int,int); virtual int s117_00512CF0(int,int,int,int,int); virtual int s118_00512CF0(int,int,int,int,int); virtual int s119_00512CF0(int,int,int,int,int); virtual int s120_00512CF0(int,int,int,int,int); virtual int s121_00512CF0(int,int,int,int,int); virtual int s122_00512CF0(int,int,int,int,int); virtual int s123_00512CF0(int,int,int,int,int); virtual int s124_00512CF0(int,int,int,int,int); virtual int s125_00512CF0(int,int,int,int,int); virtual int s126_00512CF0(int,int,int,int,int); virtual int s127_00512CF0(int,int,int,int,int); };
-#define VC0(o,n) ((V0_00512CF0*)(o))->s##n()
-#define VC1(o,n,a0) ((V1_00512CF0*)(o))->s##n((int)(a0))
-#define VC2(o,n,a0,a1) ((V2_00512CF0*)(o))->s##n((int)(a0),(int)(a1))
-#define VC3(o,n,a0,a1,a2) ((V3_00512CF0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2))
-#define VC4(o,n,a0,a1,a2,a3) ((V4_00512CF0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3))
-#define VC5(o,n,a0,a1,a2,a3,a4) ((V5_00512CF0*)(o))->s##n((int)(a0),(int)(a1),(int)(a2),(int)(a3),(int)(a4))
-
-
 
 char __cdecl ABI_005fd4f0_00512CF0(int,int,int);
 __int64 __cdecl ABI_005fd480_00512CF0(int,int,int);
@@ -341,24 +323,32 @@ char __cdecl ABI_005fd3c0_00512CF0(int,int,int);
 void __cdecl ABI_00512860_00512CF0(int,int,int);
 char __cdecl ABI_005fd390_00512CF0(int,int,int);
 void __cdecl ABI_00512940_00512CF0(int,int,int);
-//@@block 00512CF0
 #define VZP_(a,b) a##b
 #define VZP(a,b) VZP_(a,b)
 #define VZ1 virtual void VZP(vz972_,__COUNTER__)();
 #define VZ4 VZ1 VZ1 VZ1 VZ1
 #define VZ16 VZ4 VZ4 VZ4 VZ4
 #define VZ64 VZ16 VZ16 VZ16 VZ16
-extern undefined DAT_00b21bf4_00512CF0;
-extern undefined DAT_00b21c60_00512CF0;
-extern undefined DAT_00b21c08_00512CF0;
-extern undefined DAT_00b21c1c_00512CF0;
-extern undefined DAT_00b21c30_00512CF0;
-extern undefined DAT_00b21c44_00512CF0;
+extern unsigned char DAT_00b21bf4_00512CF0;
+extern unsigned char DAT_00b21c60_00512CF0;
+extern unsigned char DAT_00b21c08_00512CF0;
+extern unsigned char DAT_00b21c1c_00512CF0;
+extern unsigned char DAT_00b21c30_00512CF0;
+extern unsigned char DAT_00b21c44_00512CF0;
 struct Var972j_00512CF0 { VZ4 virtual unsigned Count(); VZ64 VZ16 VZ4 VZ4 VZ1 VZ1 virtual unsigned char *S95(); VZ4 VZ1 VZ1 VZ1 virtual unsigned *S103(); VZ4 VZ1 VZ1 VZ1 virtual int *S111(); };
-struct Prop972j_00512CF0 { VZ4 VZ1 virtual Var972j_00512CF0 *Val(); };
-struct Props972j_00512CF0 { VZ4 VZ4 VZ1 virtual Prop972j_00512CF0 *Get(unsigned); };
-struct Res972j_00512CF0 { VZ1 VZ1 virtual int Release(); VZ4 virtual Props972j_00512CF0 *S7(); };
-struct Mgr972j_00512CF0 { VZ1 VZ1 VZ1 virtual char S3(int *, unsigned, Res972j_00512CF0 **, int, int); };
+struct Prop972j_00512CF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Var972j_00512CF0 *Val(); };
+struct Props972j_00512CF0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Prop972j_00512CF0 *Get(unsigned); };
+struct Res972j_00512CF0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual int Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Props972j_00512CF0 *S7(); };
+struct Mgr972j_00512CF0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char S3(int *, unsigned, Res972j_00512CF0 **, int, int); };
 struct Curve972j_00512CF0 { char FUN_005f4620_00512CF0(Prop972j_00512CF0 *); };
 struct VF972j_00512CF0 { int *b; int *e; int *c; void FUN_004641b0(int *, unsigned, int *); };
 #define I972_00512CF0(g) (*(int *)&(g))
@@ -712,4 +702,3 @@ void  ReadTuningParameters_00512CF0()
     }
 }
 #pragma code_seg()
-// submitted: wave10-c; model claude-opus-5-5

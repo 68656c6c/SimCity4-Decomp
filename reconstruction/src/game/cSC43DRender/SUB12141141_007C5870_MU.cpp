@@ -12,4 +12,3 @@ E_7C5870_007C5870 *Copy_007C5870_007C5870(E_7C5870_007C5870 *first, E_7C5870_007
     return result;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

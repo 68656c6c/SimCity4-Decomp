@@ -9,4 +9,3 @@ E_5AF950_005AF950 *__cdecl CopyBack_5AF950_005AF950(E_5AF950_005AF950 *first, E_
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora

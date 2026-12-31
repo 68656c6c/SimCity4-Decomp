@@ -10,7 +10,7 @@ struct G174_W_0064A310 {
 void G174W_B_0064A310(G174_W_0064A310*, unsigned char);
 void G174W_C_0064A310(G174_W_0064A310*, int);
 struct G174_P_0064A310 {
-    char pad_0xad[0x30];
+    char unknown_0x00[0x30];
     int a30, a34, a38, a3c, a40, a44, a48;
     unsigned char b4c;
     bool R(G174_W_0064A310*);

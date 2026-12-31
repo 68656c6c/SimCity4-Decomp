@@ -1,4 +1,3 @@
-//@@block 005AC5B0
 struct gm1276_I32_5AC5B0 { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void Rel(); };
 struct gm1276_IR_5AC5B0 { virtual void s0(); virtual void s1(); virtual void Rel(); };
 struct gm1276_VB_5AC5B0 : virtual gm1276_IR_5AC5B0 { virtual void own(); };

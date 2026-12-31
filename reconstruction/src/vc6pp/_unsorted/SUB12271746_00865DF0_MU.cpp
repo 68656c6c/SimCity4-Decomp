@@ -51,4 +51,3 @@ void __cdecl OpLfo_00865DF0_00865DF0(LfoNode_00865DF0 *n)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,15 +1,29 @@
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct VB_005F4E90 { virtual void vb0_005F4E90(); };
-struct Notif_005F4E90 { V16 V4 V4 V4 V1 V1 V1 virtual void Notify(VB_005F4E90* p, int f); };
+struct Notif_005F4E90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual void Notify(VB_005F4E90* p, int f); };
 extern Notif_005F4E90* g_b43dd0_005F4E90;
 struct B1_005F4E90 { virtual void b1_005F4E90(); int p1[2]; };
 struct B2_005F4E90 {
-    V4 V4 V1 virtual void SetPos(cS3DVector3* p); V16 V4 V1 V1 virtual bool Test(int f);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void SetPos(cS3DVector3* p);
+        virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+        virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+        virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+        virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+        virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+        virtual void vfn_0x78(); virtual void vfn_0x7c();
+        virtual bool Test(int f);
     char pad_0x4[0x64 - 4];
     void Translate_005F4E90(cS3DVector3* p);
 };
@@ -27,4 +41,3 @@ void Occ_005F4E90::SetPos(cS3DVector3* p) {
     if (Test(2)) g_b43dd0_005F4E90->Notify(this, 4);
 }
 #pragma code_seg()
-// submitted: noratheexplora

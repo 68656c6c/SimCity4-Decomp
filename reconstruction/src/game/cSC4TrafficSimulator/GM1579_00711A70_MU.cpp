@@ -51,4 +51,3 @@ unsigned cSC4TrafficSimulator_00711A70::GetConnectedOccupantCount(cIOccupant_007
 	return largest;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

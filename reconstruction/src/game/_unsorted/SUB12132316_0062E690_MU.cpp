@@ -6,7 +6,6 @@ struct E5Off_0062E690 { float x, y; };
 extern E5Off_0062E690 g_e5tab_0062E690[4];
 template<class T> __forceinline const T& E5Min_0062E690(const T& a, const T& b) { return b < a ? b : a; }
 #include <algorithm>
-//@@block 0062E690
 #pragma code_seg(".text$0062E690")
 void E5Fn_0062E690(E5Rec_0062E690* g, int rows, int cols, float base, int mode)
 {
@@ -86,5 +85,3 @@ void E5Fn_0062E690(E5Rec_0062E690* g, int rows, int cols, float base, int mode)
     }
 }
 #pragma code_seg()
-
-// submitted: noratheexplora

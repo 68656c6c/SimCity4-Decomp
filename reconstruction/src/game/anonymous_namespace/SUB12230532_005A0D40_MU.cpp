@@ -1,4 +1,3 @@
-//@@block 005A0D40
 #include <vector>
 #include <map>
 #include <string>
@@ -143,5 +142,3 @@ void cGroupEffectCommand_005A0D40_005A0D40::Parse(ArgumentList_005A0D40_005A0D40
 	vfn_0x0c_005A0D40_005A0D40(*parser);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: ploppable-llama; model claude-opus-5-5

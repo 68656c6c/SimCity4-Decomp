@@ -37,4 +37,3 @@ unsigned short lib1_A2B670(unsigned char *p)
 	int b = p[0] >> 3;
 	return (unsigned short)((a << 15) | (b << 10) | (g << 5) | r);
 }
-// submitted: m2-a; model opus

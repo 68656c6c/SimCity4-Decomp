@@ -1,4 +1,3 @@
-//@@block 007628E0
 struct gm1254_U762 { virtual void u0(); virtual void u1(); virtual void Release(); };
 struct gm1254_RP762 {
     gm1254_U762 *p;
@@ -37,7 +36,6 @@ gm1254_C762::gm1254_C762()
     i100 = 0x68963c4c;
 }
 #pragma code_seg()
-//@@block 007629A0
 #pragma code_seg(".text$007629A0")
 gm1254_C762::~gm1254_C762()
 {

@@ -1,4 +1,3 @@
-//@@block 0060A560
 extern "C" void* __cdecl memmove(void*, const void*, unsigned int);
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -73,4 +72,3 @@ void R1_0060A560::Parse(L1_0060A560& lines)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

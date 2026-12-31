@@ -1,4 +1,3 @@
-//@@block 0079BDC0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,13 +6,13 @@
 #define V64 V16 V16 V16 V16
 struct Rect745 { int l, t, r, b; };
 extern char DAT_00a80810;
-void *FUN_0090cf54(unsigned);
-void FUN_0090cf63(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct Str745 {
     void *vt; char *b; char *e; char *c; int ref;
     __forceinline Str745() {
         b = 0; e = 0; c = 0;
-        char *p = (char *)FUN_0090cf54(8);
+        char *p = (char *)RZSTLAlloc(8);
         b = p; e = p; c = p + 8;
         *p = 0;
         vt = &DAT_00a80810;
@@ -21,7 +20,7 @@ struct Str745 {
     }
     __forceinline ~Str745() {
         vt = &DAT_00a80810;
-        if (b) FUN_0090cf63(b);
+        if (b) RZSTLFree(b);
     }
 };
 struct WinSub745 { V64 V16 V16 V16 V4 V4 V1 V1 V1 virtual void f116(void *); };
@@ -32,9 +31,17 @@ struct Win745 {
     virtual void f12(int, int);
     V64 V4 virtual void f77(int);
 };
-struct Wcm745 { V4 V1 virtual void *f5(unsigned); };
+struct Wcm745 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void *f5(unsigned); };
 Wcm745 *FUN_00913c72();
-struct Mem745 { V4 V4 V4 V1 virtual Win745 *f13(Rect745 *, Str745 *); };
+struct Mem745 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual Win745 *f13(Rect745 *, Str745 *); };
 struct Own745 { V16 V16 V4 V1 V1 V1 virtual void f37(Win745 *); };
 struct Dlg745 {
     V16 V16 V4 V4 V1 V1 V1 virtual int f41(); virtual int f42();
@@ -42,7 +49,7 @@ struct Dlg745 {
     V1 V1 virtual void f55(int, int, int, int);
     V1 V1 V1 V16 V16 V4 V4 V1 V1 V1 virtual void f100(int);
     V4 V1 virtual void f106(int); V1 virtual int f108(int, int, int);
-    Own745 *f4; char pad_0xad[0xd0]; Mem745 d8; char pad_0xad2[0x30]; int f10c; Win745 *f110;
+    Own745 *f4; char unknown_0x08[0xd0]; Mem745 d8; char unknown_0xdc[0x30]; int f10c; Win745 *f110;
     char FUN_0099bc31();
     void FUN_009c21c5();
     void FUN_0099ba3e();

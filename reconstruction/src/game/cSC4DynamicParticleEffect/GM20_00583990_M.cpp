@@ -1,4 +1,4 @@
-struct G20Part { char pad_0xad[0x7c]; float a, b, c; bool SetFloatParams(int id, float *p, int x); };
+struct G20Part { char unknown_0x00[0x7c]; float a, b, c; bool SetFloatParams(int id, float *p, int x); };
 #pragma code_seg(".text$00583990")
 bool G20Part::SetFloatParams(int id, float *p, int x)
 {

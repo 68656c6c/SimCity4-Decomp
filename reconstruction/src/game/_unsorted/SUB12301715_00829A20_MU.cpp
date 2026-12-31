@@ -52,4 +52,3 @@ bool cHandler_00829A20::Handle(cIGZUnknown *first, cIGZUnknown *second, int valu
 	return true;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

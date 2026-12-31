@@ -1,15 +1,16 @@
 #include <hash_map>
-//@@block 0069D920
 #include <hash_set>
 #include <hash_map>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #define F(t,o) (*(t*)((char*)this + (o)))
-struct S { V4 V1 virtual void w8(unsigned char); V1 virtual void w16(unsigned short); V1 virtual void w32(unsigned); V1 V1 V1 V1 V1 virtual void wp(void*);  V1 V1 virtual char fail(); };
+struct S {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void w8(unsigned char); virtual void vfn_0x18(); virtual void w16(unsigned short); virtual void vfn_0x20(); virtual void w32(unsigned);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38();
+    virtual void wp(void*);
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual char fail(); };
 typedef std::hash_set<unsigned long> S69_0069D920;
 struct V69_0069D920 { unsigned char b8; unsigned short wa; char data[4]; };
 typedef std::hash_map<unsigned long, V69_0069D920> M69_0069D920;

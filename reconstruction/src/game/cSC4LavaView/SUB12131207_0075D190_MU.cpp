@@ -3,14 +3,14 @@
 
 struct LavaVert_0075D190 {
     float x, y, z;
-    unsigned char pad_0xad0c[3];
+    unsigned char unknown_0x0c[3];
     unsigned char visible;    // +0x0f
-    char pad_0xad10[0x10];
+    char unknown_0x10[0x10];
 };
 
 struct LavaCell_0075D190 {
     float height;
-    char pad_0xad04[0x20];
+    char unknown_0x04[0x20];
 };
 
 struct PrimVert_0075D190 {
@@ -24,13 +24,13 @@ public:
     void DrawEdge(int row, int start, int end, SC4DrawContext *ctx);
 
     virtual void v0_0075D190();
-    char pad_0xad04[0x34];
+    char unknown_0x04[0x34];
     int mWidth;               // +0x38
-    char pad_0xad3c[8];
+    char unknown_0x3c[8];
     LavaVert_0075D190 *mVerts;         // +0x44
-    char pad_0xad48[0x44];
+    char unknown_0x48[0x44];
     LavaCell_0075D190 *mCells;         // +0x8c
-    char pad_0xad90[0x20];
+    char unknown_0x90[0x20];
     PrimVert_0075D190 mQuad[4];        // +0xb0
 };
 
@@ -69,4 +69,3 @@ void cSC4LavaView_0075D190::DrawEdge(int row, int start, int end, SC4DrawContext
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

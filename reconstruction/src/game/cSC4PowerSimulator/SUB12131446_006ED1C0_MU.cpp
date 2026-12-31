@@ -1,17 +1,21 @@
-//@@block 006ED1C0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 typedef unsigned int uint;
 #include <vector>
 struct Pt_006ED1C0 { float x; float y; Pt_006ED1C0(float a, float b) : x(a), y(b) {} Pt_006ED1C0(const Pt_006ED1C0& o) : x(o.x), y(o.y) {} };
 typedef std::vector<Pt_006ED1C0> PV_006ED1C0;
 struct Curve_006ED1C0 { int d[4]; void Set(const PV_006ED1C0&); char Load(uint*, uint); };
-struct Props_006ED1C0 { V1 V1 virtual void Release(); V4 virtual void* Get(); };
-struct Res_006ED1C0 { V1 V1 V1 virtual char Find(uint*, uint, Props_006ED1C0**, int, int); };
-struct Tun_006ED1C0 { V16 V4 V4 V1 virtual float Get(uint, int); };
+struct Props_006ED1C0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void* Get(); };
+struct Res_006ED1C0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Find(uint*, uint, Props_006ED1C0**, int, int); };
+struct Tun_006ED1C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60();
+    virtual float Get(uint, int); };
 extern Res_006ED1C0* g_b43ca8_006ED1C0;
 extern Tun_006ED1C0* g_b43d90_006ED1C0;
 char GetPropI2_006ED1C0(void*, uint, int*);
@@ -94,7 +98,3 @@ void PowerSim_006ED1C0::ReadSimulatorTunableValues()
     f2ac = g_b43d90_006ED1C0->Get(0x911e117, 0);
 }
 #pragma code_seg()
-// submitted: wave15-b; model claude-opus-5-5
-// improves: 006ED1C0
-// cleaner: vector modelled as PV_006ED1C0{b,e,c} with inline push_back/clear and Pt_006ED1C0(float,float) ctor instead of a PB macro and volatile
-// submitted: noratheexplora

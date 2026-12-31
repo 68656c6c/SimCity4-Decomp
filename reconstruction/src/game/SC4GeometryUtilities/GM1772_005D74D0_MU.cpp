@@ -1,4 +1,3 @@
-//@@block 005D74D0
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 #pragma code_seg(".text$005D74D0")

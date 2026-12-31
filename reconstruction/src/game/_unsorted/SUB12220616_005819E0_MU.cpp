@@ -1,4 +1,3 @@
-//@@block 005819E0
 #include "cS3DVector3.h"
 
 template <class T> struct W_prmw_005819E0 { T v; W_prmw_005819E0() {} W_prmw_005819E0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005819E0 &operator=(T x) { v = x; return *this; } };
@@ -57,4 +56,3 @@ void cSC4CameraEffect_005819E0::SetTransforms(const cS3DTransform_005819E0 &loca
     position = world_005819E0.position;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model permuter

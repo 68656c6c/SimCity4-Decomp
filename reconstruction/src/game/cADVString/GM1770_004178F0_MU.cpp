@@ -1,4 +1,3 @@
-//@@block 004178F0
 extern "C" int __cdecl sscanf(const char *, const char *, ...);
 extern const char *DAT_00b07ce4_004178F0;
 extern const char *DAT_00b07ce8_004178F0;

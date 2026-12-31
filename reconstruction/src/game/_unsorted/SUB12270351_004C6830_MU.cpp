@@ -225,4 +225,3 @@ bool __stdcall QueryOccupantOfType22_004C6830(cIOccupantLike_004C6830 *occupant,
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

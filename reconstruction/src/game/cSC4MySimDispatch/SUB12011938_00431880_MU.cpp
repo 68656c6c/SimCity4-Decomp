@@ -20,4 +20,3 @@ cRect_00431880 __stdcall G198_00431880_00431880(const cOccupantRef_00431880 *ref
     return r;
 }
 #pragma code_seg()
-// submitted: wave8-a; model claude-opus-5-5

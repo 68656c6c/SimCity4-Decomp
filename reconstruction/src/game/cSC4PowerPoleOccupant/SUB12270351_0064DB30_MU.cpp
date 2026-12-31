@@ -150,4 +150,3 @@ cSC4PowerPoleOccupant_0064DB30::cSC4PowerPoleOccupant_0064DB30()
     type = 0x2890d4de;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

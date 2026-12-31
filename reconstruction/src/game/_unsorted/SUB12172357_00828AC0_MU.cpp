@@ -21,5 +21,3 @@ void FUN_00828AC0_00828AC0(int w, int h, SD_00828AC0 d0, int a5, int a6, int a7,
   } while (--h);
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

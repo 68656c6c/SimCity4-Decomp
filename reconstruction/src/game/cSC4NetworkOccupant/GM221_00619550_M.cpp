@@ -1,4 +1,3 @@
-//@@block 00619550
 typedef unsigned int uint;
 typedef unsigned char uchar;
 #define VP_(a,b) a##b
@@ -6,7 +5,6 @@ typedef unsigned char uchar;
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V1 V1 V1 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Ctx {
     void FUN_007d4530(void* s);
     void FUN_007d4070(int t, int a);
@@ -52,7 +50,6 @@ void G221_00619550::SetTC(uchar r)
     }
 }
 #pragma code_seg()
-//@@block 0061AC70
 #pragma code_seg(".text$0061AC70")
 void G221_00619550::DrawOneWayArrow(Ctx* ctx, char two, void* state, uchar m)
 {
@@ -122,8 +119,7 @@ void G221_00619550::DrawOneWayArrow(Ctx* ctx, char two, void* state, uchar m)
     }
     if (Has(0x4000000))
     {
-        char* a_46 = idx + 6;
-        ctx->FUN_007d29f0(0, 3, a_46);
+        ctx->FUN_007d29f0(0, 3, idx + 6);
     }
     if (two)
     {

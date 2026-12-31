@@ -152,4 +152,3 @@ cSC4MeshNetworkOccupant_0065C330::cSC4MeshNetworkOccupant_0065C330()
     mMatrix.SetIdentity();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

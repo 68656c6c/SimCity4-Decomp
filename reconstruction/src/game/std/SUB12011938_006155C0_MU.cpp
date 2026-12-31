@@ -76,5 +76,3 @@ typedef std::hash_map<unsigned, unsigned short, std::hash<unsigned>, std::equal_
 
 template <int N> struct A006155C0_006155C0 { tIdMap_006155C0 m; bool Add(unsigned k, unsigned short v) { return m.insert_noresize(tIdMap_006155C0::value_type(k, v)).second; } };
 template struct A006155C0_006155C0<0>;
-
-// submitted: wave8-a; model claude-opus-5-5

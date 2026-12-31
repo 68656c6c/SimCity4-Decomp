@@ -1,4 +1,3 @@
-//@@block 0081D700
 void __cdecl RZSTLFree_0081D700(void *);
 struct StrB_81D_0081D700 {
     char *b; char *e; char *c;

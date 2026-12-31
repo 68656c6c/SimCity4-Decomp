@@ -20,4 +20,3 @@ void MssResonateInit_00872A30(Res_00872A30 *s, int *p)
 	s->gain = FUN_00873ca0_00872A30(-(s->k * s->k)) * (1.0f - r2) * g;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

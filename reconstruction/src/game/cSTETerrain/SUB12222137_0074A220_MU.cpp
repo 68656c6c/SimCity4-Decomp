@@ -16,7 +16,7 @@ extern float gFlatAreaTolerance_0074A220;                        // 0xB0D5DC
 extern int gFlatAreaBorder_0074A220;                             // 0xB0D604
 extern int gFlatAreaSmoothing_0074A220;                          // 0xB0D600
 class cTerrainInterface_0074A220 { public: virtual void vfn_0x00_1_0074A220(); };
-class cTerrainBase_0074A220 { public: SLOT_0074A220(00) };
+class cTerrainBase_0074A220 { public: virtual void vfn_0x00(); };
 class cSTETerrain_0074A220 : public cTerrainBase_0074A220, public cTerrainInterface_0074A220
 {
 public:
@@ -74,4 +74,3 @@ void cSTETerrain_0074A220::CreateFlatAreas(bool notify)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

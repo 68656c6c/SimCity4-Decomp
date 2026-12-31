@@ -8,4 +8,3 @@ struct G_00A79293 { void **vt; void *p; G_00A79293(const char *); ~G_00A79293() 
 #pragma code_seg(".text$00A79293")
 __declspec(selectany) G_00A79293 g_00A79293("/");
 #pragma code_seg()
-// submitted: dt-a; model opus

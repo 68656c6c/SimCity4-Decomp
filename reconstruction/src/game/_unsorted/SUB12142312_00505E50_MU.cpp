@@ -39,4 +39,3 @@ bool cSC4StateRecord_00505E50::Read(cIGZIStream& s)
     return !s.GetError();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

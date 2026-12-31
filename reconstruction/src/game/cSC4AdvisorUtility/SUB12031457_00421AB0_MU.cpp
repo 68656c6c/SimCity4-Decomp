@@ -61,14 +61,22 @@ struct Vars_00421AB0_00421AB0 { virtual void v0_00421AB0(); virtual void v1_0042
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Nb_00421AB0_00421AB0 { V16 virtual void GetConnections(ConnList_00421AB0_00421AB0 *); V1 V1 V1 V4 V1 virtual void GetAllDeals(DealList_00421AB0_00421AB0 *, int);
-    V4 virtual void GetDeals(unsigned, DealList_00421AB0_00421AB0 *); };
+struct Nb_00421AB0_00421AB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void GetConnections(ConnList_00421AB0_00421AB0 *);
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void GetAllDeals(DealList_00421AB0_00421AB0 *, int);
+    virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void GetDeals(unsigned, DealList_00421AB0_00421AB0 *); };
 struct Glob_00421AB0_00421AB0 { V16 V16 V1 V1 V1 virtual void Update(); };
 extern Vars_00421AB0_00421AB0 *DAT_00b207c0_00421AB0_00421AB0;
 extern Nb_00421AB0_00421AB0 *DAT_00b43d8c_00421AB0_00421AB0;
 extern Glob_00421AB0_00421AB0 *DAT_00b43c94_00421AB0_00421AB0;
 struct Adv2_00421AB0 {
-  char pad_0xad[0xbc];
+  char unknown_0x00[0xbc];
   unsigned flags;
   void update_neighbor_deal_variables();
 };
@@ -146,4 +154,3 @@ void Adv2_00421AB0::update_neighbor_deal_variables()
     flags &= ~4u;
 }
 #pragma code_seg()
-// submitted: wave18-d; model claude-opus-5-5

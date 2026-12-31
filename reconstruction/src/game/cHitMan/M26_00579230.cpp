@@ -1,15 +1,14 @@
 typedef unsigned int uint;
-typedef unsigned int undefined4;
-undefined4 __fastcall FUN_00579230(int arg1, int _edx, undefined4 arg2);
+unsigned int __fastcall FUN_00579230(int arg1, int _edx, unsigned int arg2);
 int __fastcall FUN_005796b0(int arg1, int _edx, uint arg2);
 
 #pragma code_seg(".text$00579230")
-undefined4 __fastcall FUN_00579230(int arg1, int _edx, undefined4 arg2)
+unsigned int __fastcall FUN_00579230(int arg1, int _edx, unsigned int arg2)
 {
   if (*(int *)(arg1 + 0xd4) == 0) {
-    *(undefined4 *)(arg1 + 0xd4) = arg2;
+    *(unsigned int *)(arg1 + 0xd4) = arg2;
   }
-  return *(undefined4 *)(arg1 + 0xd4);
+  return *(unsigned int *)(arg1 + 0xd4);
 }
 
 #pragma code_seg(".text$005796B0")

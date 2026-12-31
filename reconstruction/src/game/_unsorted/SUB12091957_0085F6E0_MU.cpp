@@ -1,4 +1,4 @@
-//@@block 00863BC0
+// 00863BC0
 #pragma code_seg(".text$0085F6E0")
 void __cdecl FUN_00863bc0_0085F6E0_0085F6E0(unsigned *r, int n, int base, int stride,
   int a5, int a6, int a7, int a8, int a9, int a10, unsigned a11, unsigned a12, int a13, int a14,
@@ -33,4 +33,3 @@ void __cdecl FUN_00863bc0_0085F6E0_0085F6E0(unsigned *r, int n, int base, int st
     }
     while (--n);
 }
-// submitted: r1-a; model claude-fable-5-2

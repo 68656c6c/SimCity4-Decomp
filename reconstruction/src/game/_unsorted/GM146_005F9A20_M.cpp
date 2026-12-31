@@ -37,13 +37,12 @@ struct G146S_005F9A20 { virtual void a0(); virtual void a1(); virtual void a2();
 extern G146S_005F9A20 *DAT_00b43ccc;
 struct G146X_005F9A20 { G146B_005F9A20 *Ctor_0040AE00(int x); };
 void *__cdecl G146N_009133DA(unsigned n);
-void *__cdecl G146H_005E55E0(int n);
 #pragma code_seg(".text$005F9A20")
 void G146F_005F9A20(int p1, int p2)
 {
     void *m = G146N_009133DA(0x2c);
     G146O_005F9A20 *o = m ? (G146O_005F9A20 *)((G146M_005F9A20 *)m)->C() : 0;
-    void *h = G146H_005E55E0(0x14);
+    void *h = operator new(0x14);
     G146B_005F9A20 *b = h ? ((G146X_005F9A20 *)h)->Ctor_0040AE00(p2) : 0;
     b->AddRef();
     o->AddRef();

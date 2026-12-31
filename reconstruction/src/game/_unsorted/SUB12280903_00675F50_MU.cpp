@@ -1,5 +1,4 @@
 #include "gzcom.h"
-//@@block 00675F50
 struct cIGZOther_675F50_00675F50 : public virtual cIGZUnknown {
     virtual bool Other();
 };
@@ -32,4 +31,3 @@ bool Impl_675F50_00675F50::QueryInterface(unsigned riid, void **ppv)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model Claude Opus 5.6

@@ -1,7 +1,6 @@
-//@@block 00408420
 // d26 draft batch: STL string pieces 0x407E50-0x408C20
 typedef unsigned int uint32_t;
-void *__cdecl RZAlloc_90CF54(unsigned int n);   // 0x90CF54
+void *RZSTLAlloc(unsigned size);   // 0x90CF54
 void __cdecl StrThrow_9DD1D0(const char *s);    // 0x9DD1D0
 
 struct d26Str {
@@ -24,7 +23,7 @@ void d26Str::Range_408420(char *first, int last, void *tag)
     unsigned n = last + 1;
     if (!(n > (unsigned)-1) && n > 0)
     {
-        char *p = (char *)RZAlloc_90CF54(n);
+        char *p = (char *)RZSTLAlloc(n);
         b = p;
         e = p;
         cap = p + n;

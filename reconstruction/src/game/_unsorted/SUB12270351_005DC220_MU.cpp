@@ -63,4 +63,3 @@ bool SC4LoadRegionalCity_005DC220(const cIGZString &path, cISC4RegionalCity_005D
 	return success;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

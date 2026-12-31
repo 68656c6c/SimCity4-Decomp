@@ -53,4 +53,3 @@ int __cdecl FUN_0086ff80_0086FF80(SndConverter_0086FF80 *conv, int n, float *src
     return total;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

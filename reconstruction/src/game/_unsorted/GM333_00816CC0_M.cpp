@@ -1,9 +1,9 @@
 struct O_00816CC0 { virtual void v0(); virtual void v1(); virtual void Rel(); };
 struct W_00816CC0 { virtual void v0(); virtual char S1(); virtual void v2(); virtual void S3(); char pad_0x4[0x60 - 4]; };
 struct C_00816CC0 {
-	char pad_0xad[0x28]; O_00816CC0 *o; char pad_0x2c[0x90 - 0x2c];
+	char unknown_0x00[0x28]; O_00816CC0 *o; char pad_0x2c[0x90 - 0x2c];
 	W_00816CC0 w1; W_00816CC0 w2; W_00816CC0 w3;
-	char f1b0; char pad_0xad3[3]; int f1b4, f1b8, f1bc, f1c0, f1c4;
+	char f1b0; char unknown_0x1b1[3]; int f1b4, f1b8, f1bc, f1c0, f1c4;
 	char pad_0x1c8[0xa04 - 0x1c8]; int fa04;
 	void Sub(int);
 	bool F();

@@ -9,4 +9,3 @@ void lib_A1F770_00A1F770(float *y, float *u, float *v, float r, float g, float b
 	*v = lib_k_BBD740 * r + lib_k_BBD760 + lib_k_BBD738 * g + lib_k_BBD730 * b;
 }
 #pragma code_seg()
-// submitted: n1-a; model opus

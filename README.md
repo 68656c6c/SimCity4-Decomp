@@ -42,12 +42,12 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 
 | Functions | Share |
 | --- | ---: |
-| No issue found | 32.91% |
-| Issues only in the types and declarations they use | 48.16% |
-| Issues in their own code | 18.93% |
+| No issue found | 35.50% |
+| Issues only in the types and declarations they use | 49.87% |
+| Issues in their own code | 14.63% |
 
-- **Counted by scripts:** 67,196 issues in 26,168 functions, 2,568 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
-- **Since 2026-12-03:** 26,614 came with new functions, 10,127 appeared in existing ones, 30,776 were resolved.
+- **Counted by scripts:** 45,776 issues in 26,168 functions, 1,749 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 26,625 came with new functions, 12,052 appeared in existing ones, 54,132 were resolved.
 - **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
 - **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
@@ -57,11 +57,11 @@ How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 | Function names | Meaning | Functions | Share |
 | --- | --- | ---: | ---: |
-| Original, 90%+ sure | the original name, at least 90% likely | 7,635 | 25.98% |
-| Probably original | some evidence for it, but weaker or not measured | 1,545 | 5.26% |
-| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,865 | 33.57% |
-| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 2,422 | 8.24% |
-| No real name | made by a tool, or says little (`F`, `tmp`) | 7,922 | 26.96% |
+| Original, 90%+ sure | the original name, at least 90% likely | 7,653 | 26.04% |
+| Probably original | some evidence for it, but weaker or not measured | 1,547 | 5.26% |
+| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,864 | 33.56% |
+| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 2,421 | 8.24% |
+| No real name | made by a tool, or says little (`F`, `tmp`) | 7,904 | 26.89% |
 
 The chart at the top shows these shares per day, all judged with the evidence of today. Integrated functions only, without those that only pass a call on. For many functions no original name can be found; there the target means a name that somebody has checked against the code. Such checks are not recorded yet.
 
@@ -69,15 +69,15 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 4,975 | 1,761 | 17,429 | 72% |
-| Types | 25,813 | 1,964 | 15,477 | 36% |
-| Members | 20,913 | 15,862 | 31,729 | 46% |
-| Virtual methods | 15,882 | 1,937 | 22,695 | 56% |
-| Parameters | 4,544 | 18,153 | 26,492 | 54% |
-| Locals | 4,440 | 29,697 | 50,567 | 60% |
-| Globals | 3,763 | 12 | 1,295 | 26% |
-| Other | 468 | 173 | 5,135 | 89% |
-| **All** | 80,798 | 69,559 | 170,819 | 53% |
+| Functions | 4,957 | 1,761 | 17,447 | 72% |
+| Types | 25,551 | 1,961 | 15,464 | 36% |
+| Members | 21,162 | 15,834 | 31,677 | 46% |
+| Virtual methods | 11,991 | 1,931 | 22,620 | 62% |
+| Parameters | 4,374 | 18,136 | 26,627 | 54% |
+| Locals | 3,745 | 29,696 | 50,566 | 60% |
+| Globals | 3,762 | 12 | 1,295 | 26% |
+| Other | 443 | 173 | 5,124 | 89% |
+| **All** | 75,985 | 69,504 | 170,820 | 54% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
@@ -85,9 +85,9 @@ A type or function that many files declare counts once. How it is counted: [docs
 
 | Functions with an original name available | Functions | Share |
 | --- | ---: | ---: |
-| Our source uses it | 7,635 | 54.31% |
-| Our source has another name | 2,265 | 16.11% |
-| Our source has a generated name | 905 | 6.44% |
+| Our source uses it | 7,653 | 54.43% |
+| Our source has another name | 2,264 | 16.10% |
+| Our source has a generated name | 888 | 6.32% |
 | Our source has a weak name | 454 | 3.23% |
 | Only passes a call on, made by a tool, gets no name | 1,079 | 7.67% |
 | Not integrated yet | 1,721 | 12.24% |
@@ -206,7 +206,8 @@ Pick a function, match it, send it in:
 Or point your coding agent at [AGENTS.md](AGENTS.md): it has everything an
 agent needs to run that loop on its own. [CONTRIBUTING.md](CONTRIBUTING.md)
 explains how work is shared (no claiming, separate submission files, one
-integrator). On Windows use `sc4.cmd`.
+integrator). On Windows use `sc4.cmd`. Who matched which function is on record in
+[`work/credits.tsv`](work/credits.tsv).
 
 <sub>The progress section is generated by `tools/mkreadme.py` from
 the data in `work/` (`./sc4 readme`). Edit `docs/README.tpl.md`, not `README.md`.</sub>

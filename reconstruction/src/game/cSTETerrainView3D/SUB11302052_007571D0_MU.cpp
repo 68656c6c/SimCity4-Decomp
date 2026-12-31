@@ -36,5 +36,3 @@ void __cdecl Setup7571D0_007571D0(int t)
     }
 }
 #pragma code_seg()
-
-// submitted: wave5-a; model claude-opus-5-5

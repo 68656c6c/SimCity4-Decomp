@@ -1,8 +1,8 @@
 #include "gzcom.h"
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> { virtual void f(Idx<0>) = 0; };
-struct cIView_00637EA0 : Fill<4> { virtual void Call() = 0; };
+struct cIView_00637EA0 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
+    virtual void Call() = 0; };
 struct cOwner_00637EA0
 {
     uint8_t pad0[0xc];

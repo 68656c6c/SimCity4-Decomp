@@ -170,4 +170,3 @@ GlyphClass_008A2EBE *NewCompoundGlyph_008A2EBE(tsiMemObject_008A2EBE *mem, Input
 	return glyph;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

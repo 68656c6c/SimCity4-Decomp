@@ -106,4 +106,3 @@ bool cSC4WinMapView_007A1390::UpdatePlacedModels()
 	return changed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

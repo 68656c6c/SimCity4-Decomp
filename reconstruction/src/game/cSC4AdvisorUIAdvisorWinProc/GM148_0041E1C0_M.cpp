@@ -4,7 +4,7 @@ struct G148_B_0041E1C0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual
 struct G148_A_0041E1C0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual G148_B_0041E1C0* Bk(); };
 struct G148_U_0041E1C0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Rel(); };
 struct G148_C_0041E1C0 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     G148_U_0041E1C0* f0c;
     int f10, f14;
     G148_A_0041E1C0* f18;

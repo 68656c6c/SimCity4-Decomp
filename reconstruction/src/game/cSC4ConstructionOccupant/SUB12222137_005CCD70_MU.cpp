@@ -1,4 +1,3 @@
-//@@block 005CCD70
 #include "cS3DVector3.h"
 
 struct cS3DBox3_005CCD70
@@ -40,4 +39,3 @@ void __stdcall SubtractBox_005CCD70(cS3DBox3_005CCD70 *box, const cS3DBox3_005CC
 		*box = pieces[best];
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 007335A0
 #include <map>
 // own comparator type: this file needs its own copy of _M_erase (0x0072AC20)
 struct LessInt_007335A0_007335A0 : std::less<int> {};
@@ -56,6 +55,3 @@ bool cSC4ZoneDeveloper_007335A0::Shutdown()
     return true;
 }
 #pragma code_seg()
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

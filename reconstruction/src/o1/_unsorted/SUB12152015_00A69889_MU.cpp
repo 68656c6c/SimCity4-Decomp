@@ -57,5 +57,3 @@ void cMp3Decoder_00A69889::Antialias(int ch, int gr, float *xr)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// submitted: noratheexplora

@@ -349,4 +349,3 @@ int cSTEOverlayManager::AddShadowDecal(uint32_t textureId, const tVec2 &position
 	return decals.Add(decal) | 0x80000000;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

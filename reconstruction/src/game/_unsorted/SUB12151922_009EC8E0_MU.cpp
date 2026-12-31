@@ -23,4 +23,3 @@ char *WriteInteger_009EC8E0(char *out, int flags, long value)
 	return CopyChars_009EC8E0(begin, end, out);
 }
 #pragma code_seg()
-// submitted: noratheexplora

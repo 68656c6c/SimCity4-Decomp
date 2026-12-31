@@ -1,4 +1,3 @@
-//@@block 007C5000
 #include "cS3DVector3.h"
 #pragma intrinsic(sqrt)
 extern float DAT_00b4e1f8_007C5000_007C5000;
@@ -68,7 +67,7 @@ struct G225_007C5000_007C5000_007C5000 {
     virtual void V59_007C5000_007C5000(){}
     virtual void V60_007C5000_007C5000(){}
     virtual bool Cb_007C5000_007C5000(cS3DVector3*, cS3DVector3*, int, int, int);
-    char pad_0xad[0x82];
+    char unknown_0x04[0x82];
     Cam_007C5000_007C5000_007C5000* f88;
     char pad_0x8c[0x198 - 0x8c];
     int f198;
@@ -95,12 +94,3 @@ unsigned char G225_007C5000_007C5000_007C5000::Pick(int px, int py, int a, int b
     return r;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-// submitted: c3-a; model opus

@@ -25,4 +25,3 @@ void Reg845o_004A4F00::InsertCity(City845o_004A4F00 *c)
 }
 #pragma code_seg()
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

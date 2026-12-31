@@ -5,10 +5,6 @@
 
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"
@@ -156,7 +152,7 @@ virtual void v111(int a, int b, cIGZString &s)=0;
 unsigned long RZHexToULong(const char *s);
 struct WinQ
 {
-	char pad_0xad[0x130];
+	char unknown_0x00[0x130];
 	cIWC4 *f130;
 	unsigned long Get8B09E0();
 };
@@ -173,5 +169,3 @@ unsigned long WinQ::Get8B09E0()
 	return r;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cGZWinLuaScriptConsole/LuaDbg86_p.cpp

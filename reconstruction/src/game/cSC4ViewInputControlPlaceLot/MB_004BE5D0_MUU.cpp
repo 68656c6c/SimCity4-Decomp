@@ -1,15 +1,26 @@
-//@@block 004BE5D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Occ873_004BE5D0_004BE5D0 { V4 V4 V4 virtual unsigned int Flags(); };
-struct OM873_004BE5D0_004BE5D0 { V4 V4 virtual Occ873_004BE5D0_004BE5D0* Get(int x, int y, unsigned int t, int f); };
+struct Occ873_004BE5D0_004BE5D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual unsigned int Flags(); };
+struct OM873_004BE5D0_004BE5D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual Occ873_004BE5D0_004BE5D0* Get(int x, int y, unsigned int t, int f); };
 struct LM873_004BE5D0_004BE5D0 { V16 V16 V1 V1 V1 V4 V1 virtual OM873_004BE5D0_004BE5D0* GetOM(); };
-struct G873_004BE5D0_004BE5D0 { V4 V1 V1 V1 virtual int W(); virtual int H(); };
-struct Lot873_004BE5D0_004BE5D0 { V4 V1 V1 V1 virtual void Size(int* a, int* b); };
+struct G873_004BE5D0_004BE5D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int W(); virtual int H(); };
+struct Lot873_004BE5D0_004BE5D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Size(int* a, int* b); };
 extern LM873_004BE5D0_004BE5D0* g_lm873_004BE5D0_004BE5D0;
 extern G873_004BE5D0_004BE5D0* g_g873_004BE5D0_004BE5D0;
 #pragma code_seg(".text$004BE5D0")

@@ -1,4 +1,3 @@
-//@@block 0059CCD0
 typedef unsigned U;
 struct V3_0059CCD0 { int a, b, c; };
 struct Vec_0059CCD0 { V3_0059CCD0 *b; V3_0059CCD0 *e; V3_0059CCD0 *c; unsigned Erase(V3_0059CCD0 *, V3_0059CCD0 *); void Ins(V3_0059CCD0 *, V3_0059CCD0 *, int *, int, int); };

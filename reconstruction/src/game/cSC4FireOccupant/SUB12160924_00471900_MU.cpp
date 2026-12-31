@@ -1,4 +1,3 @@
-//@@block 00471900
 #include "cS3DVector3.h"
 #include "cSC4ResponseCurve.h"
 
@@ -25,13 +24,13 @@ extern cSC4ResponseCurve *DAT_00b2163c_00471900;   // fire area curve
 
 char FUN_005fd480_00471900(cISCPropertyHolder_00471900 *props, unsigned id, int *out);
 void FUN_005fe210_00471900(cISCPropertyHolder_00471900 *props, unsigned id, unsigned char value);
-void FUN_0090cf63_00471900(void *p);
+void RZSTLFree(void *block);
 
 // cRZString: vptr, STLport string (start, finish, end of storage), refcount
 struct cRZString {
     int vt; char *start; char *finish; char *eos; int refCount;
     cRZString(const char *s);
-    __forceinline ~cRZString() { vt = 0xa80810; if (start) FUN_0090cf63_00471900(start); }
+    __forceinline ~cRZString() { vt = 0xa80810; if (start) RZSTLFree(start); }
 };
 
 class cLuaInterpreter_00471900 {
@@ -112,4 +111,3 @@ char cSC4FireOccupant_00471900::SetTarget(cISC4Occupant_00471900 *newTarget)
     return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora

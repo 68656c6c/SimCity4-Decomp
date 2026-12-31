@@ -1,4 +1,3 @@
-//@@block 00573230
 struct G321I_00573230 { virtual void d0_00573230(); virtual void d1_00573230(); virtual void Release(); };
 void __cdecl G321Free_00573230(void *p);
 struct G1329RP_00573230_00573230 { G321I_00573230 *p; ~G1329RP_00573230_00573230() { if (p) p->Release(); } };

@@ -1,4 +1,3 @@
-//@@block 00762E70
 #include <list>
 struct __declspec(novtable) gm1254_I0_762E { virtual void x0(); };
 struct gm1254_I1_762E { virtual void x1(); };

@@ -1,19 +1,27 @@
-//@@block 005299C0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #define GV_005299C0(T,a) (*(T*)(a))
 #define FLD_005299C0(T,p,o) (*(T*)((char*)(p)+(o)))
-struct O845f_005299C0 { V1 virtual void AddRef(); virtual void Release(); };
+struct O845f_005299C0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct Rect845f_005299C0 { int x0, z0, x1, z1; };
-struct Foot845f_005299C0 { V4 V4 V4 V1 V1 virtual void GetBounds(Rect845f_005299C0 *); };
-struct Occm845f_005299C0 { V4 V4 V4 V1 V1 virtual Foot845f_005299C0 *Get(O845f_005299C0 *); };
+struct Foot845f_005299C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void GetBounds(Rect845f_005299C0 *); };
+struct Occm845f_005299C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual Foot845f_005299C0 *Get(O845f_005299C0 *); };
 struct City845f_005299C0 { V16 V16 V4 V1 V1 virtual int GetGroup(); V1 V1 V1 virtual int GetA(); virtual unsigned GetLim(); };
 struct Pt845f_005299C0 { unsigned short x, z; };
-struct HS845f_005299C0 { char pad_0xad[0x10]; int count; void Resize_00526510(int); void Insert_005260c0(void *, Pt845f_005299C0 *); };
+struct HS845f_005299C0 { char unknown_0x00[0x10]; int count; void Resize_00526510(int); void Insert_005260c0(void *, Pt845f_005299C0 *); };
 struct Sit845f_005299C0 {
     O845f_005299C0 *FindOccupantByGroup_00528360_005299C0(int);
     void AddCellsToCoverage_00528140_005299C0(Rect845f_005299C0 *, unsigned, int);
@@ -70,6 +78,3 @@ void Sit845f_005299C0::InitLotCoverageCells()
     }
 }
 #pragma code_seg()
-
-
-// submitted: draft8-b; model claude-opus-5-5

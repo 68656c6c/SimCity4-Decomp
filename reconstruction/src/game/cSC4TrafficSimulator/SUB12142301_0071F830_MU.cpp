@@ -11,7 +11,6 @@
 #include <list>
 #include <hash_map>
 #include "cRZString.h"
-//@@block 0071F830
 
 // The three table pointers: the message target (+4) and serializable (+8) bases first store their own
 // interface tables, then the simulator stores its three.
@@ -347,4 +346,3 @@ cSC4TrafficSimulator_0071F830::cSC4TrafficSimulator_0071F830()
         ferryTerminalCount[f] = 0.0f;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 00678B00
 typedef unsigned int uint;
 struct Cmd_00678B00 { void* vt; };
 struct V3_00678B00 { int a, b, c; void Z() { a = 0; b = 0; c = 0; } };

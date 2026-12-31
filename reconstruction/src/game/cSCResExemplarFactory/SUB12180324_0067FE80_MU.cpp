@@ -34,4 +34,3 @@ bool cSCResExemplarFactory_0067FE80_0067FE80::GetPropertyReadableName(unsigned i
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

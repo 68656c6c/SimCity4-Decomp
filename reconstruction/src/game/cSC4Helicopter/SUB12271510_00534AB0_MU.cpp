@@ -71,4 +71,3 @@ void cSC4Helicopter_00534AB0::GetDrag(float power, cHelicopterBody_00534AB0 *sta
 	drag->z = front.z + up.z + side.z;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -23,7 +23,7 @@ struct G141R_0080EC90 {
     }
 };
 struct G141C_0080EC90 {
-    char pad_0xad[0xa0];
+    char unknown_0x00[0xa0];
     G141R_0080EC90 svc;
     bool Pre();
     int Check();

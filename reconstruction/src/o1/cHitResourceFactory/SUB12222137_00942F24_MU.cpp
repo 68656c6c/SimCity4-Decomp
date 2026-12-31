@@ -191,4 +191,3 @@ bool cHitResourceFactory_00942F24::CreateInstance(uint32_t type, uint32_t iid, v
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

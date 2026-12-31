@@ -1,4 +1,3 @@
-//@@block 007AE8D0
 struct E_7AE8D0 { int a, b, c; };
 struct Cmp_7AE8D0 { int f; };
 const E_7AE8D0 &__cdecl Median_007aa920(const E_7AE8D0 &a, const E_7AE8D0 &b, const E_7AE8D0 &c, Cmp_7AE8D0 cmp);

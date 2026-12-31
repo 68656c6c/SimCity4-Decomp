@@ -83,4 +83,3 @@ bool cGZWinLuaScriptView_008B3C00::GetCallStack(cIGZLuaThread_008B3C00 *thread, 
 	return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

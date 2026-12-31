@@ -6,30 +6,31 @@
 #include "cRZAutoRefCount.h"
 #include "cS3DVector2.h"
 #include "cIGZMessageServer2.h"
-#define SLOT_(n) virtual void vfn_##n();
-#define SLOT_007D9DF0(n) SLOT_(n)
-#define SLOT4_007D9DF0(n) SLOT_007D9DF0(n##0) SLOT_007D9DF0(n##4) SLOT_007D9DF0(n##8) SLOT_007D9DF0(n##c)
 
 class cIGZMessage2                  // 0x2c bytes
 {
 public:
 	cIGZMessage2();                                                       // 0x009134D6
 	static void *operator new(uint32_t size);                                    // 0x009133DA
-	SLOT_007D9DF0(0x00)
+	virtual void vfn_0x00();
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	SLOT_007D9DF0(0x0c) SLOT_007D9DF0(0x10)
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void SetType(uint32_t type);                                         // +0x14
-	SLOT_007D9DF0(0x18) SLOT_007D9DF0(0x1c) SLOT_007D9DF0(0x20) SLOT_007D9DF0(0x24) SLOT_007D9DF0(0x28)
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28();
 	virtual void SetData1(float data);                                           // +0x2c
-	SLOT4_007D9DF0(0x3)
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void SetData2(float data);                                           // +0x40
 	char pad_0x04[0x28];
 };
 class cISC4Simulator_007D9DF0
 {
 public:
-	SLOT4_007D9DF0(0x0) SLOT4_007D9DF0(0x1) SLOT4_007D9DF0(0x2) SLOT_007D9DF0(0x30) SLOT_007D9DF0(0x34) SLOT_007D9DF0(0x38)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual int GetDayNumber();                                                  // +0x3c
 };
 struct cGraphicsOptions_007D9DF0
@@ -47,7 +48,8 @@ extern float gNightThreshold_007D9DF0;                                          
 class cSC4LightingManager_007D9DF0
 {
 public:
-	SLOT4_007D9DF0(0x0) SLOT_007D9DF0(0x10) SLOT_007D9DF0(0x14)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual bool SetTimeOfDay(float time);                                       // +0x18
 	void SetTimeDependentLightingValues_007D9DF0();                                       // 0x007D9820
 
@@ -110,4 +112,3 @@ bool cSC4LightingManager_007D9DF0::SetTimeOfDay(float time)
 	return changed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

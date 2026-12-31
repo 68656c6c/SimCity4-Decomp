@@ -18,13 +18,18 @@ public:
     std::vector<cWaterVertex_00756B00> vertices;   // +0x18
 };
 
-#define V1_00756B00(n) virtual void vfn_##n();
 class cISTETerrain_00756B00
 {
 public:
-    V1_00756B00(0x00) V1_00756B00(0x04) V1_00756B00(0x08) V1_00756B00(0x0c) V1_00756B00(0x10) V1_00756B00(0x14) V1_00756B00(0x18) V1_00756B00(0x1c) V1_00756B00(0x20) V1_00756B00(0x24)
-    V1_00756B00(0x28) V1_00756B00(0x2c) V1_00756B00(0x30) V1_00756B00(0x34) V1_00756B00(0x38) V1_00756B00(0x3c) V1_00756B00(0x40) V1_00756B00(0x44) V1_00756B00(0x48) V1_00756B00(0x4c)
-    V1_00756B00(0x50) V1_00756B00(0x54) V1_00756B00(0x58) V1_00756B00(0x5c) V1_00756B00(0x60) V1_00756B00(0x64) V1_00756B00(0x68) V1_00756B00(0x6c) V1_00756B00(0x70)
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70();
     virtual float GetSeaLevel();          // +0x74
     char pad_0x04[0x68];
     cHeightVertex_00756B00 *vertices;              // +0x6c
@@ -111,4 +116,3 @@ void cSTETerrainView3D_00756B00::ObtainWaterSurfaceInfo(const SC4Rect_00756B00 *
     SetWaterColorUpdateRect_00756B00(area);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

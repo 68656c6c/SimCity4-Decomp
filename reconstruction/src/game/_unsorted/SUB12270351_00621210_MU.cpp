@@ -127,4 +127,3 @@ void cSC4TileInfoSet_00621210::Mirror(cSC4TileInfoSet_00621210 *out) const
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -8,7 +8,7 @@ struct G166P_Grid_007136B0 {
     virtual G166P_Cell_007136B0 *At(int x, int y, int z);
 };
 extern G166P_Grid_007136B0 *DAT_00b43d08;
-struct G166P_Req_007136B0 { char pad_0xad[0x18]; unsigned need; unsigned char cls; char pad_0xad2[3]; short x, y; };
+struct G166P_Req_007136B0 { char unknown_0x00[0x18]; unsigned need; unsigned char cls; char unknown_0x1d[3]; short x, y; };
 struct G166P_L0_007136B0 : G166P_Fill_007136B0<G166P_Z_007136B0, 0x50/4> {};
 struct G166P_Obj_007136B0 : G166P_L0_007136B0 {
     virtual int V50(int cell, unsigned c);

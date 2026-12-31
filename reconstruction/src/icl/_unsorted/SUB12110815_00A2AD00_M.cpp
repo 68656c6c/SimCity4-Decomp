@@ -38,4 +38,3 @@ unsigned int lib1_A2B1B0(unsigned int v)
 	return *(unsigned int *)c;
 }
 #pragma code_seg()
-// submitted: m2-a; model opus

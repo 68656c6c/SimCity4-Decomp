@@ -1,4 +1,3 @@
-//@@block 0044B990
 #include <string>
 extern char DAT_00a80810_0044B990[];
 struct G1329Str_0044B990_0044B990 {
@@ -12,7 +11,7 @@ struct G1329StrA_0044B990_0044B990 {
 struct G1329B_0044B990_0044B990 {
     G1329B_0044B990_0044B990();
     virtual ~G1329B_0044B990_0044B990();
-    char pad_0xad[0x2c];
+    char unknown_0x04[0x2c];
 };
 struct G1329D_0044B990_0044B990 : G1329B_0044B990_0044B990 {
     G1329Str_0044B990_0044B990 a;

@@ -1,4 +1,3 @@
-//@@block 0060AAF0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,12 +5,25 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct C_60a { V4 virtual int Count(); V64 V16 V16 V1 V1 virtual int* Data(); };
-struct B_60a { V4 V1 virtual C_60a* Get5(); };
-struct A_60a { V4 V4 V1 virtual B_60a* Find(unsigned); };
-struct Res_60a { V1 V1 virtual void Release(); V4 virtual A_60a* Get7(); };
+struct B_60a {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual C_60a* Get5(); };
+struct A_60a {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual B_60a* Find(unsigned); };
+struct Res_60a { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual A_60a* Get7(); };
 struct Key_60a { unsigned t, g, i; };
-struct RM_60a { V1 V1 V1 virtual bool Load(const Key_60a*, unsigned, Res_60a**, int, int); };
-struct R_60a { V4 V4 V1 V1 virtual void S10(); };
+struct RM_60a { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Load(const Key_60a*, unsigned, Res_60a**, int, int); };
+struct R_60a {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void S10(); };
 struct App2_60a { char pad_u1[0x43c]; char f43c; };
 struct App_60a { char pad_u2[0xc]; App2_60a* fc; };
 struct PRS_60a { int d; int Pack(int, int, int, int, bool, int, int, int, int, int, int, float, int, int); };

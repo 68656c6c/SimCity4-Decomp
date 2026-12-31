@@ -10,5 +10,3 @@ void InitializeArchiveSignature()
     signature = _byteswap_ulong(signature);
     DAT_00b6363c = signature;
 }
-// submitted: noratheexplora; model GPT-6.3 Astra
-// submitted: ploppable-llama; model claude-opus-5-5

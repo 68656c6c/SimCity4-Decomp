@@ -1,4 +1,3 @@
-//@@block 00548F10
 #include <vector>
 #include <map>
 #include <string>

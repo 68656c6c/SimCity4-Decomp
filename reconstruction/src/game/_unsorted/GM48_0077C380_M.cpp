@@ -1,6 +1,6 @@
 struct R_0077C380 { virtual void s0(); virtual void s1(); virtual void Release(); };
-struct E_0077C380 { char pad_0xad[0x10]; R_0077C380 *p; int x; };
-void __cdecl gzFree90cf63(void *p);
+struct E_0077C380 { char unknown_0x00[0x10]; R_0077C380 *p; int x; };
+void RZSTLFree(void *block);
 struct C_0077C380 {
     E_0077C380 *b, *e;
     void M();
@@ -14,6 +14,6 @@ void C_0077C380::M()
         R_0077C380 *x = i->p;
         if (x) x->Release();
     }
-    if (b) gzFree90cf63(b);
+    if (b) RZSTLFree(b);
 }
 #pragma code_seg()

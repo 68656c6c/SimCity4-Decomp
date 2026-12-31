@@ -13,7 +13,7 @@ struct G174_Msg_004F1E50_004F1E50 {
     virtual unsigned Type();
 };
 struct cSC4AudioListener_004F1E50 {
-    char pad_0xad[0x74];
+    char unknown_0x00[0x74];
     G174_H_004F1E50_004F1E50* h;
     void A();
     void B();

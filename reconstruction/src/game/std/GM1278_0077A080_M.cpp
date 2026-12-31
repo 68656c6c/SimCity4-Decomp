@@ -1,4 +1,3 @@
-//@@block 0077A080
 #include <algorithm>
 struct IU0077A080{virtual int Q();virtual int AddRef();virtual int Release();};
 struct RC0077A080{IU0077A080*p; RC0077A080():p(0){} RC0077A080(const RC0077A080&o):p(o.p){if(p)p->AddRef();} ~RC0077A080(){if(p)p->Release();}

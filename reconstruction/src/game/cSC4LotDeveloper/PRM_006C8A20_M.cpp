@@ -153,4 +153,3 @@ void cSC4LotDeveloper_006C8A20::ResetLot(cILot_006C8A20 *lot)
 	vfn_0xac(lot);
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

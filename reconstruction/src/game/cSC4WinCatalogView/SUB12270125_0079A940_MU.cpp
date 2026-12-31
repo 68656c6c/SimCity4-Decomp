@@ -211,4 +211,3 @@ bool cMenuWindow_0079A940::OnMouseUp(int x, int y, int modifiers)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

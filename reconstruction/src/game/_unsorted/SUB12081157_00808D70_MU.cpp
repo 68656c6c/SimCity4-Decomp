@@ -18,4 +18,3 @@ bool TS_00808D70_00808D70::FUN_00808d70(Out808_00808D70 *o)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

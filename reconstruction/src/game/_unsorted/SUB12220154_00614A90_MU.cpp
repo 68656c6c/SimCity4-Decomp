@@ -78,4 +78,3 @@ void cS3DGroundModel_00614A90::DrapeOnPlanes(uint32_t rotation, bool flip, const
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

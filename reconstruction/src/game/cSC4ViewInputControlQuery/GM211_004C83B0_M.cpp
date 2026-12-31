@@ -24,5 +24,3 @@ bool __cdecl F_004C83B0(int a, int b, bool flag, int d)
 	return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4ViewInputControlQuery/GM211_004C83B0_M.cpp

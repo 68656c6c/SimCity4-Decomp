@@ -5,13 +5,13 @@
 #include "cIGZString.h"
 #include <vector>
 #include "cRZString.h"
-extern "C" void FUN_0090cf63_0047DC20(void *);
+void RZSTLFree(void *block);
 extern char PTR_FUN_00a8d888[], PTR_FUN_00a8d808[], PTR_FUN_00a8d7f4[], PTR_FUN_00a80810_0047DC20[];
 struct U47_0047DC20 { virtual void a0_0047DC20(); virtual void a1_0047DC20(); virtual void Release(); };
 struct Ref47_0047DC20 { U47_0047DC20 *p; ~Ref47_0047DC20() { if (p) p->Release(); } };
-struct Buf47_0047DC20 { void *b, *e, *c; ~Buf47_0047DC20() { if (b) FUN_0090cf63_0047DC20(b); } };
-struct Str47_0047DC20 { void *vt; void *b, *e, *c; int rc; ~Str47_0047DC20() { vt = PTR_FUN_00a80810_0047DC20; if (b) FUN_0090cf63_0047DC20(b); } };
-struct B47_0047DC20 { char pad_0xad[0x134]; ~B47_0047DC20(); };
+struct Buf47_0047DC20 { void *b, *e, *c; ~Buf47_0047DC20() { if (b) RZSTLFree(b); } };
+struct Str47_0047DC20 { void *vt; void *b, *e, *c; int rc; ~Str47_0047DC20() { vt = PTR_FUN_00a80810_0047DC20; if (b) RZSTLFree(b); } };
+struct B47_0047DC20 { char unknown_0x00[0x134]; ~B47_0047DC20(); };
 struct D47_0047DC20 : B47_0047DC20 {
     Ref47_0047DC20 r134, r138, r13c, r140, r144, r148, r14c, r150, r154, r158, r15c, r160;
     char pad_0x164[0x174 - 0x164];

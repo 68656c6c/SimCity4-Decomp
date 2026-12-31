@@ -22,27 +22,8 @@
 #include "models/RZSysServPtr.h"
 #include "cGZWinFolderRow.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
-
-template <int N> struct Idx_009D934D {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009D934D<N>) = 0; };
-template <> struct Fill<0> {};
 
 // ---- f147: tab-strip window (iface at +0, cGZWin at +4; ctor 0x9D774A)
 class cIGZSizedT_009D934D : public cIGZUnknown
@@ -53,30 +34,8 @@ public:
 	virtual uint32_t GetWidth() = 0;    // slot 9
 	virtual uint32_t GetHeight() = 0;   // slot 10
 };
-class cISelT_009D934D : public Fill<0x94 / 4>
-{
-public:
-	virtual int m94_009D934D(int a, int b) = 0;
-	virtual void s98_009D934D() = 0; virtual void s9c_009D934D() = 0; virtual void sa0_009D934D() = 0; virtual void sa4_009D934D() = 0; virtual void sa8_009D934D() = 0;
-	virtual void sac_009D934D() = 0; virtual void sb0_009D934D() = 0; virtual void sb4_009D934D() = 0; virtual void sb8_009D934D() = 0; virtual void sbc_009D934D() = 0;
-	virtual int mC0_009D934D(const char *a, unsigned b) = 0;
-	virtual void sc4() = 0; virtual void sc8_009D934D() = 0; virtual void scc_009D934D() = 0;
-	virtual void mD0_009D934D(void *buf, cRZRect *r, const char *data, unsigned len, int a, uint32_t b, uint32_t c, int d) = 0;
-};
 class cObjMeasT_009D934D : public cIGZUnknown { public: virtual void M3_009D934D() = 0; virtual void M4_009D934D() = 0; virtual const char *M5_009D934D() = 0; virtual unsigned M6_009D934D() = 0; virtual unsigned M7_009D934D() = 0; };
-class cIGZSvc673960T_009D934D : public Fill<0x24 / 4> { public: virtual cISelT_009D934D *m24_009D934D(unsigned a, unsigned b, unsigned c, unsigned d, unsigned e) = 0; };
-class cIGZNameLookupT_009D934D : public Fill<0x14 / 4>
-{
-public:
-	virtual cIGZSizedT_009D934D *m14_009D934D(unsigned id) = 0;
-	virtual void m18() = 0;
-	virtual cIGZSizedT_009D934D *m1c_009D934D(unsigned id) = 0;
-};
 
-cIGZNameLookupT_009D934D *GetNameTable_009D934D();   // 0x00913C72
-
-struct cEntryListT_009D934D { void PushBackT_009D934D(const cTabEntryP &e); void DtorT_009D934D(); };   // 0x9D7712 is the list dtor
-struct cAccListT_009D934D { void DtorT_009D934D(); };   // 0x96EDBC (list<cAccelItem*> base dtor)   // list<entry>::push_back, 0x009D7BFF (shared with other lists)
 class cTabsP_009D934D;
 
 class cTabsP_009D934D : public cIGZUnknown, public cGZWinFolderRow
@@ -94,49 +53,7 @@ public:
 
 __declspec(selectany) extern const int kMinPadP = 4;
 
-// ---- f147: the second window of the family (cTabsB in GZWinTabs.cpp; ctor 0x9D77CA)
-class cIQ10_009D934D : public Fill<0x28 / 4> { public: virtual void m28_009D934D(cIGZSizedT_009D934D *obj) = 0; };
-class cIQ12_009D934D : public Fill<0x30 / 4> { public: virtual void m30_009D934D() = 0; };
-class cIChildQ_009D934D : public Fill<7>
-{
-public:
-	virtual void m1c_009D934D() = 0;
-	virtual void s20_009D934D() = 0;
-	virtual bool m24_009D934D(uint32_t a) = 0;
-	virtual bool m28_009D934D(uint32_t a) = 0;
-	virtual bool m2c_009D934D(uint32_t a) = 0;
-	virtual bool m30_009D934D(uint32_t a) = 0;
-};
-struct cChildQ_009D934D : public cIChildQ_009D934D { cGZWin w; };
 struct cIWSvc147_009D934D;
-cIWSvc147_009D934D *GetSvc913d22_009D934D();   // 0x00913D22
-struct cPtrListT_009D934D { void RemoveT_009D934D(cChildQ_009D934D *const &p); void PushFrontT_009D934D(cChildQ_009D934D *const &p); };   // 0x92F4D7, 0x9D74D9
-
-class cQW_009D934D : public cGZWin
-{
-public:
-	bool InitQ_009D934D();                          // 0x009D6CF6
-	bool LayoutQ_009D934D();                        // 0x009D7459
-	bool OnClickQ_009D934D(int32_t x, int32_t y, uint32_t flags);   // 0x009D74F5
-	std::list<cTabEntryP> texts;           // +0xD8
-	std::list<cChildQ_009D934D *> objs;             // +0xDC
-	cIGZSizedT_009D934D *objE0;                     // +0xE0
-	cIGZSizedT_009D934D *objImg;                    // +0xE4
-	uint32_t halfW;                        // +0xE8
-	uint32_t height;                       // +0xEC
-	bool dirty;                            // +0xF0
-	int32_t count;                         // +0xF4 (named gap/count below by use)
-};
-
-class cQP_009D934D : public cIGZUnknown, public cQW_009D934D
-{
-public:
-	bool CallFirst9_009D934D(uint32_t a);           // 0x009D725D
-	bool RemoveBy30_009D934D(uint32_t a);           // 0x009D75BB
-	bool RemoveBy2C_009D934D(uint32_t a);           // 0x009D762C
-	bool AddText_009D934D(cIGZString *text, int32_t id);   // 0x009D7D14
-	void DtorBodyQ_009D934D();                      // 0x009D7BD5
-};
 
 // ---- f147: the scroll/slider-style window (cGZWin at +0, a second interface at +0xD8; see
 // cAcc*F31 in GZWinTabs.cpp for its accessors; its draw routine is 0x9D86D9)
@@ -153,18 +70,7 @@ template <class T> struct cRefHandR_009D934D
 	T *p;
 };
 class cRW_009D934D;
-class cISyncR_009D934D : public Fill<3>
-{
-public:
-	virtual void m0c_009D934D(unsigned a) = 0;
-	virtual void s10_009D934D() = 0; virtual void m14_009D934D(unsigned ms, void *win) = 0; virtual void s18_009D934D() = 0;
-	virtual void m1c_009D934D() = 0;
-	virtual void s20_009D934D() = 0;
-	virtual void m24_009D934D(void (__cdecl *cb)(cRW_009D934D *), cRW_009D934D *w) = 0;
-};
-class cRIcall_009D934D : public Fill<3>
-{
-public:
+class cRIcall_009D934D {  public:virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0;
 	virtual void *m0c_009D934D() = 0;
 	virtual void s10_009D934D() = 0; virtual void s14_009D934D() = 0;
 	virtual bool m18(int32_t v, bool notify) = 0;
@@ -282,4 +188,3 @@ bool cRW_009D934D::GZOnMouseMove_009D934D(int32_t x, int32_t y, uint32_t flags)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

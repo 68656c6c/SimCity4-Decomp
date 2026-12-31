@@ -1,4 +1,3 @@
-//@@block 005DF880
 #include <string.h>
 #pragma intrinsic(memset)
 #include "cS3DVector3.h"

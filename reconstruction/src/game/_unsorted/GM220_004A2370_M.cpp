@@ -4,7 +4,7 @@ struct G220_M_004A2370 { virtual void v0(); virtual void v1(); virtual void v2()
 extern char DAT_00b43ccc[];
 extern char DAT_00b43cb0[];
 struct G220_S_004A2370 {
-    void *vp; char pad_0xad[8]; char flag; char pad_0xad2[3];
+    void *vp; char unknown_0x04[8]; char flag; char unknown_0x0d[3];
     int a; G220_R_004A2370 *f14, *f18, *f1c, *f20, *f24;
     bool Shutdown();
 };

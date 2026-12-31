@@ -18,5 +18,3 @@ template <class T> struct RZSTLAllocator_00414040 {
 };
 typedef std::vector<unsigned int, RZSTLAllocator_00414040<unsigned int> > UVec_00414040;
 template void UVec_00414040::_M_range_insert<const unsigned int*>(unsigned int*, const unsigned int*, const unsigned int*, const std::forward_iterator_tag&);
-
-// submitted: ploppable-llama; model claude-opus-5-5

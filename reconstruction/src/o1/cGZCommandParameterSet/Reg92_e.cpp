@@ -2,10 +2,7 @@
 // Node object with a raw vtable (0xAD16C8) and a two-string holder (0x92A4FA-0x92AA45).
 #include "gzcom.h"
 
-template<int N> struct IdxF83 {};
-template<int N> struct FillF83 : FillF83<N - 1> { virtual void f(IdxF83<N>) = 0; };
-template<> struct FillF83<0> {};
-struct IAddRefF83 : FillF83<1> { virtual unsigned AddRef() = 0; };
+struct IAddRefF83 { virtual void vfn_0x00() = 0; virtual unsigned AddRef() = 0; };
 
 struct VarF83 { void Dtor(); };       // 0x00915EB5
 struct VarZF83 { void Ctor(); };      // 0x009166D4
@@ -57,5 +54,3 @@ void __stdcall CreateCommandParameterSet_0092A9F8(IAddRefF83 **out)
 }
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cGZCommandParameterSet/Reg92_e.cpp

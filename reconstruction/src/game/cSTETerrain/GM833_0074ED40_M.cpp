@@ -1,9 +1,4 @@
-//@@block 0074ED40
 typedef unsigned int u32;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 void *__cdecl Alloc833g(u32 n);   // 0x0090CF54
 void __cdecl Free833g(void *p);   // 0x0090CF63
 void *__cdecl New833g(u32 n);     // 0x005E55E0
@@ -38,16 +33,20 @@ struct Hash833g {
     void Init(u32 n);   // 0x00829BC0
     void Clear();       // 0x008EBA60
 };
-struct IDlg833g { V1 virtual void AddRef(); virtual void Release(); };
+struct IDlg833g { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct DlgNoMis833g : IDlg833g { DlgNoMis833g *Init(); bool DoDialog(); };   // 0x00734FB0 / 0x00734FE0
 struct DlgMis833g : IDlg833g { DlgMis833g *Init(); bool DoDialog(); };       // 0x00735250 / 0x00734E10
 struct DlgDmg833g : IDlg833g { DlgDmg833g *Init(); bool DoDialog(); };       // 0x007350F0 / 0x00735120
-struct IHl833g { V4 V4 V1 virtual void Clear(); };   // slot 9
-struct Sub833g { char pad_0xad[0xc]; IHl833g hl; };
+struct IHl833g {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void Clear(); };   // slot 9
+struct Sub833g { char unknown_0x00[0xc]; IHl833g hl; };
 bool __cdecl SC4GetPopupModalDialogsEnabled833g();   // 0x005F9090
 void __cdecl PostMsg833g(u32 id, u32 a, u32 b, u32 c, u32 d);   // 0x00743380
 struct Ter833g {
-    char pad_0xad[0xe8]; Sub833g *me8;
+    char unknown_0x00[0xe8]; Sub833g *me8;
     void ComputeEdge(Map833g *m, u32 a);   // 0x0074D010
     void ComputeCells(Map833g *m, Hash833g *a, Hash833g *b);   // 0x0074B0D0
     void Highlight(Hash833g *a);   // 0x0074B2D0

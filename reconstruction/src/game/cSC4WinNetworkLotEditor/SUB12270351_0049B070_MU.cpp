@@ -403,4 +403,3 @@ void cSC4WinNetworkLotEditor_0049B070::DoNetworkCompatibilitiesUI()
 	dialog->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

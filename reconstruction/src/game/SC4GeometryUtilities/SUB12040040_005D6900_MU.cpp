@@ -1,4 +1,3 @@
-//@@block 005D6900
 #include "cS3DVector3.h"
 #pragma code_seg(".text$005D6900")
 void FUN_005d6900_005D6900(cS3DVector3 *pts, int n, cS3DVector3 *mn, cS3DVector3 *mx)
@@ -15,5 +14,3 @@ void FUN_005d6900_005D6900(cS3DVector3 *pts, int n, cS3DVector3 *mn, cS3DVector3
         if (mx->z < pts[i].z) mx->z = pts[i].z;
     }
 }
-// submitted: wave22-b; model claude-opus-5-5
-// fixes-bug: best draft's remainder loop aliases min to max (param_3 = param_4) and computes the start index from the decremented counter

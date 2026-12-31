@@ -1,8 +1,7 @@
-//@@block 0061C5F0
 struct G179_Ob_0061C5F0_0061C5F0 { void Rel(); };
 #include <hash_map>
 typedef std::hash_map<unsigned long, G179_Ob_0061C5F0_0061C5F0*> G179_M_0061C5F0;
-struct G179_A_0061C5F0_0061C5F0 { char pad_0xad[0x14]; int f14; };
+struct G179_A_0061C5F0_0061C5F0 { char unknown_0x00[0x14]; int f14; };
 extern int DAT_00b0b374_0061C5F0;
 extern G179_M_0061C5F0 DAT_00b45278_0061C5F0;
 void __stdcall G179_F_0061C5F0_0061C5F0(G179_A_0061C5F0_0061C5F0* a);

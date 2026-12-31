@@ -18,6 +18,3 @@ void FUN_00827C50_00827C50(int w, int h, u16_00827C50 *dst, int dp, int a5, int 
   } while (--h);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude
-// improves: 00827C50
-// submitted: ploppable-llama; model claude-opus-5-5

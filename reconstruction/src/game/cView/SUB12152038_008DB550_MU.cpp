@@ -85,4 +85,3 @@ void cView_008DB550::TexParameter(u32_008DB550 target, u32_008DB550 pname, u32_0
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora

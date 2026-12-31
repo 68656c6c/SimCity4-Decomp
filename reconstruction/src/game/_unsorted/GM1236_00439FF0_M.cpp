@@ -47,4 +47,3 @@ cObject_00439FF0::~cObject_00439FF0()
 {
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

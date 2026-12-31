@@ -1,4 +1,3 @@
-//@@block 004498C0
 struct Tm_4498_004498C0 { bool IsRunning(); void Stop(); void Reset(); };
 struct C4_4498_004498C0;
 struct Reg_4498_004498C0 { void Remove(C4_4498_004498C0 *p); };

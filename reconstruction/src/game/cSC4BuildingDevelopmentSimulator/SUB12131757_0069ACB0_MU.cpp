@@ -1,16 +1,19 @@
-//@@block 0069ACB0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Str753_0069ACB0 {
-    V4 V1 virtual void GetU8(unsigned char* v); V1 virtual void GetU16(unsigned short* v);
-    virtual void GetF(float* v); virtual void GetU(unsigned* v); V1 V1 V1 V1 V1 V1 V1 V1 virtual char Err();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void GetU8(unsigned char* v); virtual void vfn_0x18(); virtual void GetU16(unsigned short* v);
+    virtual void GetF(float* v); virtual void GetU(unsigned* v);
+        virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+        virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+        virtual char Err();
 };
-struct Ref753_0069ACB0 { V1 V1 virtual void Release(); };
+struct Ref753_0069ACB0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct Node753_0069ACB0 { Node753_0069ACB0* next; Node753_0069ACB0* prev; void* val; };
-struct Alloc753_0069ACB0 { V1 V1 V1 virtual Node753_0069ACB0* Alloc(int n); };
-struct Loc753_0069ACB0 { V4 V1 virtual void Get(unsigned a, unsigned b, Alloc753_0069ACB0** out); };
+struct Alloc753_0069ACB0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Node753_0069ACB0* Alloc(int n); };
+struct Loc753_0069ACB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(unsigned a, unsigned b, Alloc753_0069ACB0** out); };
 struct AllocRef_0069ACB0 { Alloc753_0069ACB0* p; void Release(); };
 struct Key753_0069ACB0 { Ref753_0069ACB0* occ; float f1; float f2; unsigned char d; };
 struct Pair753_0069ACB0 { Key753_0069ACB0 k; int v; };
@@ -145,5 +148,3 @@ char Sim753_0069ACB0::Read(Str753_0069ACB0* s)
     return r;
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: draft set the allocator holder to 0 before its release call (0x411870), so the service reference was never released; original releases it after storing the global

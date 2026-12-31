@@ -29,4 +29,3 @@ void cSC4PathView_007DDC50::NewPath(int type, float height, int color)
 }
 #pragma code_seg()
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

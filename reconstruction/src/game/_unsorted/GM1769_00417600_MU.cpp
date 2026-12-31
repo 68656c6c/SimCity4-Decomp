@@ -1,4 +1,3 @@
-//@@block 00417600
 struct G160D_00417600_00417600 {
 	long f0;
 	int days;

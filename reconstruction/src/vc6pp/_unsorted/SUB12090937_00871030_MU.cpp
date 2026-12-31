@@ -1,5 +1,5 @@
 // flags: vc6pp
-struct V_00871030 { char pad_0xad[6]; short link[4]; char pad_0xe[0x24 - 0xe]; short grp; char pad_0x26[0x80 - 0x26]; };
+struct V_00871030 { char unknown_0x00[6]; short link[4]; char pad_0xe[0x24 - 0xe]; short grp; char pad_0x26[0x80 - 0x26]; };
 extern V_00871030 *g_b50ae4_00871030;
 #pragma code_seg(".text$00871030")
 extern "C" int MssDevFirst_00871030(int i)
@@ -11,4 +11,3 @@ extern "C" int MssDevFirst_00871030(int i)
 	return i;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

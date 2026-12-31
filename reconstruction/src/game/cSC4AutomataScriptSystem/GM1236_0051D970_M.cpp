@@ -1,4 +1,3 @@
-//@@block 0051D970
 struct M338 { struct R { int pad[4]; int v; } *Find(void *k); };
 struct G338 { char pad[0x34]; M338 m; bool Fn(char *k, int *out); };
 #pragma code_seg(".text$0051D970")

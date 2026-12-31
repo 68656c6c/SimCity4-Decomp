@@ -5,8 +5,6 @@
 #include "cISC43DRender.h"
 #include "cCellRect.h"
 
-#define VFN4_0048DAE0(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
-
 class cIGZCriticalSection
 {
 public:
@@ -35,7 +33,7 @@ private:
 class cRZThread_0048DAE0
 {
 public:
-	VFN4_0048DAE0(0x0)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10_0048DAE0();
 	virtual bool vfn_0x14();
 	virtual void vfn_0x18_0048DAE0();
@@ -63,14 +61,16 @@ enum eLoadEvent_0048DAE0 { kLoadStart = 3 };
 class cISC4VehicleManager_0048DAE0
 {
 public:
-	VFN4_0048DAE0(0x0) VFN4_0048DAE0(0x1) VFN4_0048DAE0(0x2)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30_0048DAE0();
 	virtual bool vfn_0x34();
 };
 class cISC4Preferences_0048DAE0
 {
 public:
-	VFN4_0048DAE0(0x0)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10_0048DAE0(); virtual void vfn_0x14(); virtual void vfn_0x18_0048DAE0();
 	virtual int GetOption(int option);                    // +0x1c
 };
@@ -150,4 +150,3 @@ void cSC4ModelBackgroundLoader_0048DAE0::StartLoading(int newZoom, int newRotati
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

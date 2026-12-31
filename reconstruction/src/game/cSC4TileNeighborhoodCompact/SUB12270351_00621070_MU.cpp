@@ -21,4 +21,3 @@ void sEdgeFlags_00621070::SetMinor(int edge, uint8_t minor)
 	Set(edge, (uint8_t)((Get(edge) & 7) | (minor << 3)));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

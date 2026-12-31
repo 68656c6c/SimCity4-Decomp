@@ -1,4 +1,3 @@
-//@@block 00632AD0
 #include <vector>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,7 +6,11 @@
 #define V16 V4 V4 V4 V4
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
-struct G998_H_00632AD0 { V4 V4 V4 virtual float Get(int); };
+struct G998_H_00632AD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual float Get(int); };
 struct G998_Seg_00632AD0 { int f0, f4, f8; };
 struct G998_Node_00632AD0 { int x, y; };
 struct G998_X_00632AD0 {
@@ -85,4 +88,3 @@ void G998_X_00632AD0::Scan(int n, int a2)
             inRun = false;
     }
 }
-// submitted: wave23-b; model claude-opus-5-5

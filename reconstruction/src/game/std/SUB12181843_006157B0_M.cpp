@@ -40,4 +40,3 @@ template <class _T1, class _T2> inline PA_006157B0<_T2> __stl_alloc_create(const
 #pragma code_seg(".text$006157B0")
 template std::vector<E_006157B0, PA_006157B0<E_006157B0> >::vector(const std::vector<E_006157B0, PA_006157B0<E_006157B0> > &);
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

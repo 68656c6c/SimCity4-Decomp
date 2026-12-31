@@ -1,4 +1,3 @@
-//@@block 004DC710
 void  FUN_004dc710_004DC710(int *arg1, int *arg2, int *arg3, int *arg4);
 
 struct N_004DC710_004DC710 { N_004DC710_004DC710 *next; N_004DC710_004DC710 *prev; int v; };

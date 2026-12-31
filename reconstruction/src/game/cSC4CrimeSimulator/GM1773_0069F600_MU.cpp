@@ -1,4 +1,3 @@
-//@@block 0069F600
 #include <vector>
 struct St_69F_0069F600 {
     virtual void s0_0069F600(); virtual void s1(); virtual void s2(); virtual void s3_0069F600(); virtual void s4_0069F600(); virtual void s5_0069F600(); virtual void s6_0069F600();
@@ -11,7 +10,7 @@ void __cdecl FUN_005d99a0_0069F600(St_69F_0069F600 *s, unsigned v);
 void __cdecl FUN_005dab70_0069F600(St_69F_0069F600 *s, void *p);
 void __cdecl FUN_005da0a0_0069F600(St_69F_0069F600 *s, void *p);
 struct Sim_69F_0069F600 {
-    char pad_0xad[0xc]; char f0c[0x50 - 0xc];
+    char unknown_0x00[0xc]; char f0c[0x50 - 0xc];
     unsigned f50, f54; long f58, f5c; float f60;
     std::vector<Ev_69F_0069F600 *> ev;
     long f70; unsigned long f74, f78, f7c; float f80;

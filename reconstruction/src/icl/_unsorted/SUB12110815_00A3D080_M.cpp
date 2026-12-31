@@ -25,4 +25,3 @@ void lib_A3D080(int *in, int *out, int shift, unsigned char *q, int s)
 	}
 }
 #pragma code_seg()
-// submitted: m4-a; model opus

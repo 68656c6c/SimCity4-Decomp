@@ -73,4 +73,3 @@ void cSTEOverlayManager_0073AC90::Shutdown()
 	initialized = false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

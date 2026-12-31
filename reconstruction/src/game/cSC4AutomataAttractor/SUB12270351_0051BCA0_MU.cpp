@@ -40,4 +40,3 @@ bool cSC4AutomataController_0051BCA0_0051BCA0::HandleEnterState(cISC4Automaton_0
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

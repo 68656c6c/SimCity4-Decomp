@@ -175,6 +175,3 @@ bool cCursorObj::LoadCursor(const cIGZString &path)
 	return result;
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora; model Claude Opus 5.6

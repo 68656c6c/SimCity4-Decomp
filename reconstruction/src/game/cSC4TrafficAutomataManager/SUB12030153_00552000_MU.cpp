@@ -1,4 +1,3 @@
-//@@block 00552000
 #include <list>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -11,8 +10,22 @@ struct Rect_00552000 { int x0; int y0; int x1; int y1; };
 struct Entry_00552000 { int type; float t; };
 typedef std::list<Entry_00552000> EList_00552000;
 struct Auto_00552000 { int m0; char _4[0x50]; Auto_00552000* next; };
-struct Grid_00552000 { V4 V4 V4 V1 virtual Auto_00552000* f13(int, int); V1 V1 V1 virtual Rect_00552000* f17(); };
-struct Clock_00552000 { V16 V4 V1 V1 virtual int f22(); };
+struct Grid_00552000 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual Auto_00552000* f13(int, int);
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual Rect_00552000* f17(); };
+struct Clock_00552000 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual int f22(); };
 extern Clock_00552000* DAT_00b43dc4_00552000;
 extern int DAT_00b21d5c_00552000;
 struct Timer_00552000 {
@@ -187,4 +200,3 @@ reset:
     ma98->t = 0;
 }
 #pragma code_seg()
-// submitted: wave12-c; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 0076A120
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,11 +6,11 @@
 #define V64 V16 V16 V16 V16
 extern void* PTR_FUN_00a80810;
 extern char DAT_00ab4ad0;
-void FUN_0090cf63(void* p);
+void RZSTLFree(void *block);
 struct Str76A
 {
     void* vt; char* b; char* e; char* c; int r;
-    __forceinline ~Str76A() { char* p = b; vt = &PTR_FUN_00a80810; if (p) FUN_0090cf63(p); }
+    __forceinline ~Str76A() { char* p = b; vt = &PTR_FUN_00a80810; if (p) RZSTLFree(p); }
 };
 struct Sl76A : Str76A { int x[3]; Sl76A(unsigned a, unsigned b, int c); };
 struct Rz76A : Str76A { Rz76A(void* src); };
@@ -29,12 +28,24 @@ struct Win76A
 {
     V16 V16 V1 V1 V1 virtual X76A* Slot35(unsigned id);
 };
-struct Top76A { V1 V1 V1 virtual Win76A* W(); };
-struct Com76A { V1 V1 V1 virtual char Create(unsigned a, unsigned b, void* out); };
+struct Top76A { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Win76A* W(); };
+struct Com76A { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Create(unsigned a, unsigned b, void* out); };
 Com76A* FUN_0090ddf1();
 struct Inner76A
 {
-    V1 V1 virtual void Release(); virtual void* Slot3(); V16 V1 V1 virtual void Slot22(void* a, const Str76A& b); V1 V1 V1 virtual void Slot26(int a); V1 virtual void Slot28(int a); V4 virtual void Slot33(const char* s);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void* Slot3();
+        virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+        virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+        virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+        virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+        virtual void vfn_0x50(); virtual void vfn_0x54();
+        virtual void Slot22(void* a, const Str76A& b);
+        virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+        virtual void Slot26(int a);
+        virtual void vfn_0x6c();
+        virtual void Slot28(int a);
+        virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
+        virtual void Slot33(const char* s);
 };
 struct Sub76A { V16 V16 V16 V4 V1 V1 virtual void Slot54(int a); V16 V16 V16 V4 virtual void Slot107(int a, int b, int c); };
 struct cSC4CreditsWinProc { int p0, p4; Top76A* m8; Inner76A* mc; void InitDialog(); };

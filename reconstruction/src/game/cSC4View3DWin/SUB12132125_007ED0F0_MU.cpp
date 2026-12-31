@@ -1,11 +1,10 @@
-//@@block 007ED0F0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Obj_007ED0F0 { V1 virtual void AddRef(); virtual void Release(); virtual void* Get(); };
+struct Obj_007ED0F0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void* Get(); };
 struct AR_007ED0F0 { Obj_007ED0F0* p; __forceinline AR_007ED0F0() { p = 0; } __forceinline ~AR_007ED0F0() { if (p) p->Release(); }
     __forceinline void* AsPP() { if (p) { Obj_007ED0F0* t = p; p = 0; t->Release(); } return &p; } };
 struct Win {
@@ -16,30 +15,49 @@ struct Win {
 };
 struct Z { V16 V16 V4 V4 V1 V1 V1 virtual int fac(); virtual int fb0(); };
 struct Cam_007ED0F0 { void SendView(); void SetCitySize(float, float); };
-struct Sub_007ED0F0 { V4 V4 virtual char f20(); };
+struct Sub_007ED0F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual char f20(); };
 struct City_007ED0F0 { V16 V4 V1 V1 virtual char f58(); V16 V4 V4 V4     virtual Sub_007ED0F0* fcc(); V16 V16 V4 V1 virtual float f164(); virtual float f168(); };
 struct G94_007ED0F0 { V16 V4 V4 V4 V4 V1  V1 V1 V1 V1 V1 virtual unsigned char* f98(); };
-struct Clk_007ED0F0 { V4 V1 virtual void f14(int); V4 virtual int f28(); V1 V1 virtual int f34(); V4 V4 V4 V1 V1 V1 virtual void f74(int); };
-struct Tex_007ED0F0 { V4 V4 V1 V1 virtual unsigned f28(); };
+struct Clk_007ED0F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f14(int);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual int f28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual int f34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void f74(int); };
+struct Tex_007ED0F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual unsigned f28(); };
 struct Key { unsigned a, b, c; Key(unsigned x, unsigned y, unsigned z) : a(x), b(y), c(z) {} };
 struct SL_007ED0F0 {
-    int m0; Tex_007ED0F0* p4; char pad_0xad[0x28];
+    int m0; Tex_007ED0F0* p4; char unknown_0x08[0x28];
     SL_007ED0F0(int, unsigned, unsigned, int, int);
     SL_007ED0F0(const Key&, int, int);
     ~SL_007ED0F0();
 };
 struct Ent_007ED0F0 { unsigned id; int n; int ids[6]; unsigned char r, g, b; };
-struct Btn_007ED0F0 { V1 V1 virtual void Release(); V1 virtual void SetColor(int); virtual void SetIds(int*, int); };
+struct Btn_007ED0F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void SetColor(int); virtual void SetIds(int*, int); };
 struct BtnF_007ED0F0 { V64 V16 V4 V1 V1 virtual void f158(Win*); };
 struct Curve_007ED0F0 { void* begin; int a, b, c; Curve_007ED0F0(); unsigned char SetData(void*, unsigned); __forceinline ~Curve_007ED0F0(); };
 struct SkF_007ED0F0 { V16 V16 V16 V4 V4 V4 V1 V1 V1 virtual int ffc(); };
-struct Sk_007ED0F0 { V1 V1 virtual void Release(); V1 virtual void f10(Tex_007ED0F0*, Tex_007ED0F0*); virtual void f14(int, Curve_007ED0F0*); };
-struct Res_007ED0F0 { V1 V1 virtual void Release(); V4 virtual void* f1c(); };
-struct Rm_007ED0F0 { V1 V1 V1 virtual char Find(Key*, unsigned, Res_007ED0F0**, int, int); };
+struct Sk_007ED0F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void f10(Tex_007ED0F0*, Tex_007ED0F0*); virtual void f14(int, Curve_007ED0F0*); };
+struct Res_007ED0F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void* f1c(); };
+struct Rm_007ED0F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Find(Key*, unsigned, Res_007ED0F0**, int, int); };
 void FreeMem_007ED0F0(void*);
 __forceinline Curve_007ED0F0::~Curve_007ED0F0() { if (begin) FreeMem_007ED0F0(begin); }
 struct Input_007ED0F0 { char data[0x3c]; Input_007ED0F0(); };
-struct Prog_007ED0F0 { V1 V1 virtual void Release(); void Shutdown(); };
+struct Prog_007ED0F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); void Shutdown(); };
 char SetWindowEnabled_007ED0F0(void*, unsigned, int);
 char GetProp_007ED0F0(void*, unsigned, int*);
 char TipShown_007ED0F0();
@@ -48,10 +66,17 @@ void TipShow_007ED0F0(int);
 extern City_007ED0F0* g_b43cec_007ED0F0; extern Obj_007ED0F0* g_b43d5c_007ED0F0; extern G94_007ED0F0* g_b43c94_007ED0F0; extern Clk_007ED0F0* g_b43dbc_007ED0F0; extern Rm_007ED0F0* g_b43ca8_007ED0F0;
 extern unsigned gIds_007ED0F0[6];
 struct View3D_007ED0F0 {
-    V4 V4 V1 V1 V1 virtual void f2c_007ED0F0(int, int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void f2c_007ED0F0(int, int);
     virtual int f30();
     virtual int f34();
-    V4 V4 V4 V1 V1 virtual void f70_007ED0F0(Input_007ED0F0*);
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void f70_007ED0F0(Input_007ED0F0*);
     char p4[0xe5 - 4];
     char me5;
     char pad_0xe6[0xf0 - 0xe6];
@@ -106,8 +131,7 @@ void View3D_007ED0F0::Init()
     Clock24_007ED0F0(clk->f28(), clk->f34());
     Ambient_007ED0F0();
     SetWindowEnabled_007ED0F0(m18c, 0x4992046a, f30());
-    int a_14 = f34();
-    SetWindowEnabled_007ED0F0(m18c, 0xe9920494, a_14);
+    SetWindowEnabled_007ED0F0(m18c, 0xe9920494, f34());
     SimClock_007ED0F0();
     Population_007ED0F0();
     DayNight_007ED0F0();
@@ -142,12 +166,10 @@ void View3D_007ED0F0::Init()
     for (int i = 0; i < 3; i++)
     {
         Btn_007ED0F0* b;
-        void* a_11 = &b;
-        if (((Win*)((char*)this + 0xc))->Find(t[i].id, 0x89e1574c, a_11))
+        if (((Win*)((char*)this + 0xc))->Find(t[i].id, 0x89e1574c, &b))
         {
             b->SetColor((((t[i].r | 0xffffff00) << 8 | t[i].g) << 8) | t[i].b);
-            int a_441 = t[i].n;
-            b->SetIds(t[i].ids, a_441);
+            b->SetIds(t[i].ids, t[i].n);
             ((BtnF_007ED0F0*)((char*)b + 4))->f158(((Win*)((char*)this + 0xc)));
             b->Release();
         }
@@ -189,8 +211,7 @@ void View3D_007ED0F0::Init()
     {
         ((Obj_007ED0F0*)inp)->AddRef();
     }
-    Input_007ED0F0* c_438 = inp;
-    f70_007ED0F0(c_438);
+    f70_007ED0F0(inp);
     ((Win*)((char*)this + 0xc))->SetFocus();
     if (!TipShown_007ED0F0() && TipEntries_007ED0F0())
     {
@@ -203,13 +224,9 @@ void View3D_007ED0F0::Init()
         m404->Release();
         m404 = 0;
     }
-    if (c_438)
+    if (inp)
     {
-        ((Obj_007ED0F0*)c_438)->Release();
+        ((Obj_007ED0F0*)inp)->Release();
     }
 }
 #pragma code_seg()
-// submitted: wave19-d; model claude-opus-5-5
-// fixes-bug: all earlier drafts call wrong vtable slots (Win f60/f110, City_007ED0F0 f164/f168, Clk_007ED0F0 f28/f34/f74, View3D_007ED0F0 f70_007ED0F0), copy a30.p into a local before Find so a30 is never released, and release a14 early instead of via the AsPP-style release-before-out-param; also volatile in the best draft
-// improves: 007ED0F0
-// submitted: noratheexplora

@@ -1,4 +1,3 @@
-//@@block 007D0580
 struct Tag383f_007D0580 {};
 struct CP383f_007D0580 { int *p; CP383f_007D0580(int *v) : p(v) {} CP383f_007D0580() {} };
 struct Vec383f_007D0580 { int *b, *e; CP383f_007D0580 c; void As_00408420_007D0580(int *f, int *l, const void *tag);  Vec383f_007D0580() { b = 0; } Vec383f_007D0580(const Vec383f_007D0580 &x) : b(0), e(0), c((int *)0) { Tag383f_007D0580 t; As_00408420_007D0580(x.b, x.e, &t); } };

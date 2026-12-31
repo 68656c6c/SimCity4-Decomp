@@ -1,4 +1,3 @@
-//@@block 005B0930
 struct St5B_005B0930 {
     virtual void v0_005B0930(); virtual void v1_005B0930(); virtual void v2_005B0930(); virtual void v3(); virtual void v4(); virtual void v5_005B0930();
     virtual void v6_005B0930(); virtual void v7_005B0930(); virtual void v8_005B0930();

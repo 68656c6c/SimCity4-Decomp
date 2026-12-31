@@ -1,8 +1,8 @@
 struct G190_O_00772E90 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct G190_N_00772E90 { G190_N_00772E90* next; G190_N_00772E90* prev; G190_O_00772E90* obj; };
-void FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 struct G190_S_00772E90 {
-    char pad_0xad[0x40];
+    char unknown_0x00[0x40];
     G190_N_00772E90* head;
     void F(G190_O_00772E90* o);
 };
@@ -20,7 +20,7 @@ void G190_S_00772E90::F(G190_O_00772E90* o)
                 q->prev = p;
                 G190_O_00772E90* w = n->obj;
                 if (w) w->Release();
-                FUN_0090cf63(n);
+                RZSTLFree(n);
                 return;
             }
             n = n->next;

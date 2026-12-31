@@ -1,8 +1,3 @@
-//@@block 005A30B0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 #pragma intrinsic(memcmp)
 __declspec(noreturn) void __stdcall CxxThrow_005A30B0(void*, void*);
@@ -14,7 +9,7 @@ typedef std::vector<cRZString> Args_005A30B0;
 typedef std::vector<unsigned long> UV_005A30B0;
 struct Flt5A3_005A30B0 { float v; __forceinline Flt5A3_005A30B0& operator=(float x) { v = x; return *this; } __forceinline operator float() const { return v; } };
 struct cDesc_005A30B0 {
-    V4 virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void AddRef(); virtual void Release();
     void* operator new(unsigned int);
     cDesc_005A30B0();
     int f4, f8; unsigned flags; int f10;
@@ -199,4 +194,3 @@ void __stdcall FUN_005a30b0_005A30B0(Args_005A30B0* args, cParser_005A30B0* pars
     d->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora

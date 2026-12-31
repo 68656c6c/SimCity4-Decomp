@@ -13,6 +13,7 @@
 #include "cRZSystemService.h"
 #include "cITickTarget.h"
 #include "cLockHolder.h"
+#include "HashIterA.h"
 
 // an object that forwards sound events (the cached service 0x23CECBA0)
 class cISndSvc : public cIGZUnknown
@@ -166,15 +167,6 @@ struct HashNode
 };
 
 struct HashTblA;
-struct HashIterA
-{
-	HashIterA() {}
-	HashIterA(HashNode *n, HashTblA *t) : node(n), table(t) {}
-	HashIterA(const HashIterA &o) : node(o.node), table(o.table) {}
-	HashNode *node;
-	HashTblA *table;
-	void Increment();   // 0x00969127
-};
 
 // the table of registered objects (key to a reference)
 struct HashTblA

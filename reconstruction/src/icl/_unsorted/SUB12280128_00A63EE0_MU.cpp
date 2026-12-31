@@ -113,4 +113,3 @@ int __stdcall lib_A63EE0_00A63EE0(unsigned char *dst, void *src, int srcBytes, i
 	                   weights, colour555, bigEndian) + HEADER_BYTES;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

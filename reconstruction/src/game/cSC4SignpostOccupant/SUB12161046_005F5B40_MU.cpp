@@ -11,4 +11,3 @@ void __fastcall B_005F5B40_005F5B40(int c, int e, U *p)
     p->a[2] = *(int *)(c - 0x480);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

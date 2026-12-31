@@ -1,17 +1,14 @@
 typedef unsigned char byte;
-typedef unsigned char undefined1; typedef unsigned short undefined2;
-typedef unsigned int undefined4; typedef unsigned long long undefined8;
-undefined4  FUN_005f8fe0(char arg1);
+unsigned int  FUN_005f8fe0(char arg1);
 int FUN_005f91c0(...);
-undefined1 * __fastcall FUN_005f9320(undefined1 *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5);
-undefined4 __fastcall FUN_005f94f0(undefined4 arg1, int _edx, byte arg2);
-undefined2 __fastcall FUN_005fd610(int arg1);
-undefined8 __fastcall FUN_005fd620(int arg1);
-int FUN_005e5620(...);
+unsigned char * __fastcall FUN_005f9320(unsigned char *arg1, int _edx, unsigned int arg2, unsigned int arg3, unsigned int arg4, unsigned int arg5);
+unsigned int __fastcall FUN_005f94f0(unsigned int arg1, int _edx, byte arg2);
+unsigned short __fastcall FUN_005fd610(int arg1);
+unsigned long long __fastcall FUN_005fd620(int arg1);
 int FUN_009abf83(...);
 
 #pragma code_seg(".text$005F8FE0")
-undefined4  FUN_005f8fe0(char arg1)
+unsigned int  FUN_005f8fe0(char arg1)
 {
   if ((arg1 != '\\') && (arg1 != '/')) {
     return 0;
@@ -20,7 +17,7 @@ undefined4  FUN_005f8fe0(char arg1)
 }
 
 #pragma code_seg(".text$005F9320")
-undefined1 * __fastcall FUN_005f9320(undefined1 *arg1, int _edx, undefined4 arg2, undefined4 arg3, undefined4 arg4, undefined4 arg5)
+unsigned char * __fastcall FUN_005f9320(unsigned char *arg1, int _edx, unsigned int arg2, unsigned int arg3, unsigned int arg4, unsigned int arg5)
 {
   *arg1 = (char)arg2;
   arg1[1] = (char)arg3;
@@ -31,24 +28,24 @@ undefined1 * __fastcall FUN_005f9320(undefined1 *arg1, int _edx, undefined4 arg2
 }
 
 #pragma code_seg(".text$005F94F0")
-undefined4 __fastcall FUN_005f94f0(undefined4 arg1, int _edx, byte arg2)
+unsigned int __fastcall FUN_005f94f0(unsigned int arg1, int _edx, byte arg2)
 {
   FUN_009abf83();
   if ((arg2 & 1) != 0) {
-    FUN_005e5620(arg1);
+    operator delete((void *)arg1);
   }
   return arg1;
 }
 
 #pragma code_seg(".text$005FD610")
-undefined2 __fastcall FUN_005fd610(int arg1)
+unsigned short __fastcall FUN_005fd610(int arg1)
 {
-  return *(undefined2 *)(arg1 + 4);
+  return *(unsigned short *)(arg1 + 4);
 }
 
 #pragma code_seg(".text$005FD620")
-undefined8 __fastcall FUN_005fd620(int arg1)
+unsigned long long __fastcall FUN_005fd620(int arg1)
 {
-  return *(undefined8 *)(arg1 + 4);
+  return *(unsigned long long *)(arg1 + 4);
 }
 #pragma code_seg()

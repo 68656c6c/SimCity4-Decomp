@@ -7,10 +7,6 @@
 #include "cRZString.h"
 #include "cF99LockI.h"
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 struct cF99AllocI
 {
 	virtual void a0() = 0;
@@ -64,7 +60,12 @@ struct cF99Guard
 struct cF99ListB { unsigned *hdr; void Clear(); };   // 0x009677E6
 
 // output sink: Write(const char*) at slot 0xE, Write(cRZString&) at 0xF
-struct cF99Out : Fill<14> { virtual void WriteC(const char *s) = 0; virtual void WriteS(const cRZString &s) = 0; };
+struct cF99Out {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0;
+    virtual void WriteC(const char *s) = 0; virtual void WriteS(const cRZString &s) = 0; };
 // a backend (cAdBase-like): Release slot 2, Dump(stream) slot 6, name slot 9
 struct cF99Be { virtual bool QueryInterface(uint32_t iid, void **out) = 0; virtual uint32_t AddRef() = 0; virtual uint32_t Release() = 0;
 	virtual void s3() = 0; virtual void s4() = 0; virtual void s5() = 0;
@@ -81,7 +82,7 @@ struct cF99LogIfX
 	void Add(const char *name, cF99Be *be);   // slot 3 (0x00934D4B), bound by address
 	void Dump(cF99Out *out);   // 0x00933FAA
 
-	unsigned char pad_0xad4[8];
+	unsigned char unknown_0x04[8];
 	cF99ListB backends;        // +0x0C
 	void *treeHeader;          // +0x10
 	unsigned char treeRest[8];

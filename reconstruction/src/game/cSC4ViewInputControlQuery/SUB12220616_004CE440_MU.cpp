@@ -389,8 +389,6 @@ void PrintDevelopmentAttempts_004CDF80(cSC4DevelopmentAttemptLog_004CDF80 *log)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-
 #pragma code_seg()
 #pragma code_seg(".text$004CE320")
 void PrintCapEffects_004CDF80(cSC4DevelopmentAttemptLog_004CDF80 *log)
@@ -416,6 +414,3 @@ void PrintCapEffects_004CDF80(cSC4DevelopmentAttemptLog_004CDF80 *log)
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// merge-into: src/game/cSC4ViewInputControlQuery/SUB12220616_004CE440_MU.cpp
-// merge-vas: 004CE320

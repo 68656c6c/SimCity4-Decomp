@@ -1,10 +1,14 @@
-//@@block 006583F0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Q_83F0 { V4 V4 V4 V1 V1 V1 virtual void F15(unsigned, int); };
+struct Q_83F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void F15(unsigned, int); };
 struct P_83F0 {
     V1 V1 virtual void Release();
     V4 V1 V1 V1 virtual void F10(int);
@@ -13,7 +17,7 @@ struct P_83F0 {
 };
 struct A_83F0 { virtual bool QI(unsigned, P_83F0 **); };
 struct L_83F0 { void push_back(P_83F0 *const &); };
-struct S_83F0 { char pad_0xad[0x10]; L_83F0 l; void F(A_83F0 *a); };
+struct S_83F0 { char unknown_0x00[0x10]; L_83F0 l; void F(A_83F0 *a); };
 #pragma code_seg(".text$006583F0")
 void S_83F0::F(A_83F0 *a)
 {

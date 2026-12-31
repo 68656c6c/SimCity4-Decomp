@@ -83,4 +83,3 @@ bool cSC4NetworkTool_0062EB80::IsStraightRow(int row, int networkType)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

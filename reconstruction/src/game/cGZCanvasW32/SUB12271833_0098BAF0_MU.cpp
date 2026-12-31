@@ -21,6 +21,7 @@
 #include "cIGZKeyMessage.h"
 #include "cIGZMessageTarget2.h"
 #include "cIGZMouseMessage.h"
+#include "cIGZWinProcFilterW32.h"
 
 // Basic GZCOM types. Interface layouts follow the public gzcom-dll headers.
 
@@ -114,11 +115,6 @@ protected:
 
 // ---- services the canvas talks to (slot numbers only) ----
 struct F118Rect_0098BAF0 { int l, t, r, b; };
-class cIGZWinProcFilterW32_0098BAF0 : public cIGZUnknown
-{
-public:
-	virtual LRESULT FilterMessage(HWND h, UINT msg, WPARAM wp, LPARAM lp, bool *handled) = 0;
-};
 class cIGZVariant;
 
 struct F118Gfx_0098BAF0 : cIGZUnknown   // returned by 0x00913C1A
@@ -130,33 +126,8 @@ struct F118Gfx_0098BAF0 : cIGZUnknown   // returned by 0x00913C1A
 	virtual F118Rect_0098BAF0 *GetRect(F118Rect_0098BAF0 *out) = 0;   // slot 16
 };
 struct F118SvcA_0098BAF0 : cIGZUnknown {};
-struct F118Mode_0098BAF0 { uint32_t d0, width, height, d3; uint8_t pad[0x10]; uint8_t b20; uint8_t pad2[3]; };
-struct F118Desc_0098BAF0 { uint32_t flags; uint32_t d1, d2, d3, d4; };
 template <int N> struct F118Pad_0098BAF0 : F118Pad_0098BAF0<N - 1> { virtual void pad(F118Idx_0098BAF0<N>) = 0; };
 template <> struct F118Pad_0098BAF0<0> : cIGZUnknown {};
-struct F118Disp_0098BAF0 : F118Pad_0098BAF0<47>   // slots 3..49
-{
-	virtual int Slot50() = 0;
-	virtual void p51() = 0; virtual void p52() = 0; virtual void p53() = 0; virtual void p54() = 0; virtual void p55() = 0;
-	virtual void p56() = 0; virtual void p57() = 0; virtual void p58() = 0; virtual void p59() = 0; virtual void p60() = 0;
-	virtual void p61() = 0; virtual void p62() = 0;
-	virtual int Count() = 0;   // 63
-	virtual void p64() = 0;
-	virtual void GetMode(int i, F118Mode_0098BAF0 *out) = 0;   // 65
-	virtual void SetMode(int i, WNDPROC proc, int zero, int value) = 0;   // 66
-	virtual void p67() = 0;
-};
-struct F118WinMgr_0098BAF0 : cIGZUnknown
-{
-	virtual F118Disp_0098BAF0 *GetDisplay() = 0;   // 3
-	virtual void s4() = 0; virtual void s5() = 0; virtual void s6() = 0; virtual void s7() = 0; virtual void s8() = 0;
-	virtual void s9() = 0; virtual void s10() = 0; virtual void s11() = 0; virtual void s12() = 0; virtual void s13() = 0;
-	virtual void s14() = 0;
-	virtual void Slot15(F118Desc_0098BAF0 *d) = 0;
-	virtual void s16() = 0; virtual void s17() = 0; virtual void s18() = 0; virtual void s19() = 0; virtual void s20() = 0;
-	virtual void s21() = 0; virtual void s22() = 0;
-	virtual int Slot23() = 0;
-};
 struct F118SvcB_0098BAF0 : cIGZUnknown   // message queue (slot 3 posts a message)
 {
 	virtual void Post(cIGZUnknown *msg) = 0;
@@ -166,10 +137,6 @@ struct F118Framework_0098BAF0 : cIGZUnknown
 	virtual void s3() = 0; virtual void s4() = 0;
 	virtual bool GetSystemService(uint32_t srvid, uint32_t iid, void **out) = 0;   // slot 5
 };
-uint32_t __cdecl ModifiersFromKeyState(uint32_t flags);   // 0x0098B6E0
-int F118GetCodePage();                                   // 0x00940DA8
-int F118CharLen(int ch, int codePage);                   // 0x009108ED
-void F118Convert(cRZString *src, int codePage, cRZString *dst);   // 0x00911466
 F118Framework_0098BAF0 *F118GetFramework();   // 0x008793EC
 F118Gfx_0098BAF0 *F118GetGfx();               // 0x00913C1A
 struct F118TmpA_0098BAF0 { F118SvcA_0098BAF0 *p; ~F118TmpA_0098BAF0(); };   // dtor 0x004D7B60
@@ -293,7 +260,7 @@ public:
 	cRZAutoRefCount<cIGZCanvasMessage> canvasMsg;   // +0xA4
 	cRZAutoRefCount<cIGZMouseMessage> mouseMsg;     // +0xA8
 	cRZAutoRefCount<cIGZKeyMessage> keyMsg;         // +0xAC
-	std::list< cRZAutoRefCount<cIGZWinProcFilterW32_0098BAF0> > filters;   // +0xB0
+	std::list< cRZAutoRefCount<cIGZWinProcFilterW32> > filters;   // +0xB0
 
 	static cGZCanvasW32_0098BAF0 *sInstance;   // 0x00BABF90
 };

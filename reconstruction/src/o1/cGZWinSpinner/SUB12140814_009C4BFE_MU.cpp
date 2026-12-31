@@ -22,23 +22,8 @@
 #include "cIGZSpinnerFont.h"
 #include "cIGZSpinnerImage.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #pragma warning(disable: 4716)
 
@@ -197,77 +182,6 @@ protected:
 	uint32_t bevelColor;   // +0x16C
 };
 
-class cIObjB_009C4BFE
-{
-public:
-	virtual void U0_009C4BFE() = 0;
-	virtual void U1_009C4BFE() = 0;
-	virtual void U2_009C4BFE() = 0;
-	virtual void U3_009C4BFE() = 0;
-	virtual void U4_009C4BFE() = 0;
-	virtual void U5_009C4BFE() = 0;
-	virtual void U6_009C4BFE() = 0;
-	virtual void U7_009C4BFE() = 0;
-	virtual void U8_009C4BFE() = 0;
-	virtual void U9_009C4BFE() = 0;
-	virtual void U10() = 0;
-	virtual void U11() = 0;
-	virtual void U12() = 0;
-	virtual void U13() = 0;
-	virtual void U14() = 0;
-	virtual void U15() = 0;
-	virtual void FormatB_009C4BFE(int64_t v, cIGZString *out, int32_t z) = 0;   // slot 16
-	virtual void U17() = 0;
-	virtual void FormatA_009C4BFE(int64_t v, cIGZString *out) = 0;   // slot 18
-};
-
-class cIService913D7A_009C4BFE
-{
-public:
-	virtual void S0_009C4BFE() = 0;
-	virtual void S1_009C4BFE() = 0;
-	virtual void S2_009C4BFE() = 0;
-	virtual void S3() = 0;
-	virtual void S4() = 0;
-	virtual void S5_009C4BFE() = 0;
-	virtual void S6_009C4BFE() = 0;
-	virtual void S7_009C4BFE() = 0;
-	virtual void S8() = 0;
-	virtual void S9_009C4BFE() = 0;
-	virtual void S10_009C4BFE() = 0;
-	virtual void S11_009C4BFE() = 0;
-	virtual void S12() = 0;
-	virtual void S13_009C4BFE() = 0;
-	virtual void S14_009C4BFE() = 0;
-	virtual void S15_009C4BFE() = 0;
-	virtual void S16() = 0;
-	virtual void S17_009C4BFE() = 0;
-	virtual void S18() = 0;
-	virtual void S19() = 0;
-	virtual void S20() = 0;
-	virtual void S21() = 0;
-	virtual void S22() = 0;
-	virtual void S23() = 0;
-	virtual void S24() = 0;
-	virtual void S25() = 0;
-	virtual void S26() = 0;
-	virtual void S27() = 0;
-	virtual void S28() = 0;
-	virtual void S29() = 0;
-	virtual void S30_009C4BFE() = 0;
-	virtual void S31_009C4BFE() = 0;
-	virtual void S32() = 0;
-	virtual void S33() = 0;
-	virtual void S34() = 0;
-	virtual void S35() = 0;
-	virtual void S36() = 0;
-	virtual void S37_009C4BFE() = 0;
-	virtual cIObjB_009C4BFE *GetObj(int32_t n) = 0;   // slot 38
-};
-
-cIService913D7A_009C4BFE *RZGetService913D7A_009C4BFE();   // 0x00913D7A
-void RZDrawBevelRect(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, bool raised, int32_t width);   // 0x008D9900
-
 #pragma code_seg(".text$009C4BFE")
 bool cGZWinSpinner_009C4BFE::Init()
 {
@@ -304,4 +218,3 @@ bool cGZWinSpinner_009C4BFE::Init()
     return cGZWin::Init();
 }
 #pragma code_seg()
-// submitted: noratheexplora

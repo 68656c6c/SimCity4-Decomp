@@ -1,8 +1,6 @@
 #include <map>
 #include "cRZRandom.h"
 #include "cS3DMatrix3.h"
-#define SLOT_00749310(n) virtual void vfn_0x##n();
-#define SLOT4_00749310(n) SLOT_00749310(n##0) SLOT_00749310(n##4) SLOT_00749310(n##8) SLOT_00749310(n##c)
 
 inline void SetColumn(cS3DMatrix3 &matrix, int i, float x, float y, float z) { matrix.rows[0][i] = x; matrix.rows[1][i] = y; matrix.rows[2][i] = z; }
 struct cS3DTransform_00749310
@@ -28,16 +26,17 @@ struct cS3DTransform_00749310
 class cISTEProp_00749310
 {
 public:
-	SLOT_00749310(00) SLOT_00749310(04)
+	virtual void vfn_0x00(); virtual void vfn_0x04();
 	virtual unsigned int Release();                     // +0x08
 	virtual void vfn_0x0c(int value);
-	SLOT4_00749310(1)
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void SetTransform(const cS3DTransform_00749310 &transform);   // +0x20
 };
 class cISTEPropManager_00749310
 {
 public:
-	SLOT4_00749310(0) SLOT_00749310(10) SLOT_00749310(14)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual bool CreateProp(unsigned int groupId, unsigned int instanceId, cISTEProp_00749310 **prop);   // +0x18
 };
 struct cFloraType_00749310
@@ -62,7 +61,10 @@ typedef std::map<unsigned int, unsigned int> tCellCountMap_00749310;
 class cSTETerrain_00749310
 {
 public:
-	SLOT4_00749310(0) SLOT4_00749310(1) SLOT4_00749310(2) SLOT_00749310(30)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30();
 	virtual float GetAltitude_00749310(float x, float z);        // +0x34
 	bool AddFloraToCell(unsigned int cellIndex, cFloraState_00749310 *flora);
 	char pad_0x04[0x34];
@@ -122,4 +124,3 @@ bool cSTETerrain_00749310::AddFloraToCell(unsigned int cellIndex, cFloraState_00
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

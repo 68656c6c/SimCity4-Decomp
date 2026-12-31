@@ -87,5 +87,3 @@ void Burst_0057CB90::BurstPipe(int x, int z)
     }
 }
 #pragma code_seg()
-
-// submitted: ploppable-llama; model claude-opus-5-5

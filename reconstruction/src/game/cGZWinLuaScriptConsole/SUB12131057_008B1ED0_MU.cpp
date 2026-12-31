@@ -17,4 +17,3 @@ bool __stdcall BuildTestScriptsPath_008B1ED0(cRZString &out)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

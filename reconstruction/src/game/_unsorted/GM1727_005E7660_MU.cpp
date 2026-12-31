@@ -1,4 +1,3 @@
-//@@block 005E7660
 extern "C" int __cdecl G221_stricmp_005E7660_005E7660(const char*, const char*);
 struct G221Nm_005E7660_005E7660 { virtual void d0_005E7660(); virtual void d1_005E7660(); virtual void d2_005E7660(); virtual void d3_005E7660(); virtual void d4_005E7660(); virtual const char* Name(); };
 struct G221Tgt_005E7660_005E7660 { virtual void d0_005E7660(); virtual void d1_005E7660(); virtual void d2_005E7660(); virtual void Go(int a); };
@@ -12,12 +11,10 @@ struct G221_005E7660_005E7660 {
 #pragma code_seg(".text$005E7660")
 bool G221_005E7660_005E7660::Start(G221Nm_005E7660_005E7660* n, int a, bool create)
 {
-    G221Nd_005E7660_005E7660* c_318 = head;
-    G221Nd_005E7660_005E7660* h = c_318;
+    G221Nd_005E7660_005E7660* h = head;
     G221Nd_005E7660_005E7660* it = h->left;
     bool found = false;
-    G221Nd_005E7660_005E7660* c_236 = it;
-    if (c_236 != h)
+    if (it != h)
     {
         do
         {

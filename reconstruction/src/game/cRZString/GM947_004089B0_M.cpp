@@ -1,4 +1,3 @@
-//@@block 004089B0
 // d26 draft batch: STL string pieces 0x407E50-0x408C20
 typedef unsigned int uint32_t;
 void __cdecl StrThrow_9DD0A0(const char *s);    // 0x9DD0A0

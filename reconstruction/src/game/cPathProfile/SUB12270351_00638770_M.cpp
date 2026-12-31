@@ -154,5 +154,3 @@ void cSC4NetworkTool_00638770::IdentifyTunnelCells(int *stepCount)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: alfrothull; model claude-opus-5-6

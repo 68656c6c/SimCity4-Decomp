@@ -1,20 +1,38 @@
-#define V1_0072FCA0(a) virtual void a();
-#define V4_0072FCA0(a) V1_0072FCA0(a##0) V1_0072FCA0(a##1) V1_0072FCA0(a##2) V1_0072FCA0(a##3)
-#define V16_0072FCA0(a) V4_0072FCA0(a##A) V4_0072FCA0(a##B) V4_0072FCA0(a##C) V4_0072FCA0(a##D)
-struct Sa_0072FCA0 { V4_0072FCA0(s) V1_0072FCA0(s4) virtual int Create(unsigned clsid, unsigned iid, void *out); };
-struct Sb_0072FCA0 { V1_0072FCA0(a0) V1_0072FCA0(a1) V1_0072FCA0(a2) virtual void *Alloc(int n); virtual void Free(void *p); };
+struct Sa_0072FCA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int Create(unsigned clsid, unsigned iid, void *out); };
+struct Sb_0072FCA0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *Alloc(int n); virtual void Free(void *p); };
 struct Hold_0072FCA0 { Sb_0072FCA0 *p; void F00411870_0072FCA0(); };
 Sa_0072FCA0 *__cdecl GetSrv_8793EC_0072FCA0();
 extern Sb_0072FCA0 *g_B207E4_0072FCA0;
 #define GETALLOC_0072FCA0() if (!g_B207E4_0072FCA0) { Hold_0072FCA0 h; h.p = 0; Sa_0072FCA0 *s = GetSrv_8793EC_0072FCA0(); if (s) s->Create(0x3ae4bea3, 0x3ae4beab, &h.p); g_B207E4_0072FCA0 = h.p; h.F00411870_0072FCA0(); }
-struct Qi_0072FCA0 { V1_0072FCA0(q0) V1_0072FCA0(q1) virtual void Release(); V4_0072FCA0(qx) V1_0072FCA0(r0) V1_0072FCA0(r1) virtual bool Chk(unsigned f); };
-struct U { virtual bool QI(unsigned iid, void *out); V1_0072FCA0(u1) virtual void Release(); };
+struct Qi_0072FCA0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual bool Chk(unsigned f); };
+struct U { virtual bool QI(unsigned iid, void *out); virtual void vfn_0x04(); virtual void Release(); };
 struct Nd_0072FCA0 { Nd_0072FCA0 *next, *prev; U *val; };
 struct Ls_0072FCA0 { Nd_0072FCA0 *h; void Dtor_00413e60_0072FCA0();
     __forceinline Ls_0072FCA0() : h(0) { GETALLOC_0072FCA0(); Nd_0072FCA0 *t = (Nd_0072FCA0 *)g_B207E4_0072FCA0->Alloc(0xc); t->next = t; t->prev = t; h = t; }
     __forceinline ~Ls_0072FCA0() { Dtor_00413e60_0072FCA0(); Nd_0072FCA0 *p = h; GETALLOC_0072FCA0(); g_B207E4_0072FCA0->Free(p); } };
 struct V2_0072FCA0 { int x, y; };
-struct Q_0072FCA0 { V16_0072FCA0(qa) V16_0072FCA0(qb) V4_0072FCA0(qc) V4_0072FCA0(qd) V1_0072FCA0(qe) virtual bool Find(Ls_0072FCA0 *l, V2_0072FCA0 *a, V2_0072FCA0 *b, unsigned id, int n); V4_0072FCA0(qf) V1_0072FCA0(qg) V1_0072FCA0(qh) virtual void Notify(Ls_0072FCA0 *l); };
+struct Q_0072FCA0 {
+    virtual void qaA0(); virtual void qaA1(); virtual void qaA2(); virtual void qaA3();
+    virtual void qaB0(); virtual void qaB1(); virtual void qaB2(); virtual void qaB3();
+    virtual void qaC0(); virtual void qaC1(); virtual void qaC2(); virtual void qaC3();
+    virtual void qaD0(); virtual void qaD1(); virtual void qaD2(); virtual void qaD3();
+    virtual void qbA0(); virtual void qbA1(); virtual void qbA2(); virtual void qbA3();
+    virtual void qbB0(); virtual void qbB1(); virtual void qbB2(); virtual void qbB3();
+    virtual void qbC0(); virtual void qbC1(); virtual void qbC2(); virtual void qbC3();
+    virtual void qbD0(); virtual void qbD1(); virtual void qbD2(); virtual void qbD3();
+    virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
+    virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98(); virtual void vfn_0x9c();
+    virtual void vfn_0xa0();
+    virtual bool Find(Ls_0072FCA0 *l, V2_0072FCA0 *a, V2_0072FCA0 *b, unsigned id, int n);
+    virtual void vfn_0xa8(); virtual void vfn_0xac(); virtual void vfn_0xb0(); virtual void vfn_0xb4();
+    virtual void vfn_0xb8(); virtual void vfn_0xbc();
+    virtual void Notify(Ls_0072FCA0 *l); };
 struct Th_0072FCA0 { int pad[12]; Q_0072FCA0 *q; Qi_0072FCA0 *F(int p1, int p2, unsigned p3); };
 #pragma code_seg(".text$0072FCA0")
 Qi_0072FCA0 *Th_0072FCA0::F(int p1, int p2, unsigned p3)

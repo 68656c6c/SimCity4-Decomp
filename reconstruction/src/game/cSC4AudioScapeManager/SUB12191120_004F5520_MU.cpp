@@ -23,4 +23,3 @@ void RunningAverage_004F5520::Add(const float *sample)
     mean *= kOne_004F5520 / divisor;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model GPT-6

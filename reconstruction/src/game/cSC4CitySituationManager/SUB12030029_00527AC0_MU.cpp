@@ -1,5 +1,4 @@
 #include "gzcom.h"
-//@@block 00527AC0
 #define AT(T,o) (*(T*)((char*)this+(o)))
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -10,10 +9,23 @@
 inline void Rel_00527AC0(cIGZUnknown *&p) { cIGZUnknown *t = p; if (t) { p = 0; t->Release(); } }
 inline void RelP_00527AC0(cIGZUnknown **p) { cIGZUnknown *t = *p; if (t) { *p = 0; t->Release(); } }
 struct Vec_00527AC0 { cIGZUnknown** b; cIGZUnknown** e; void FUN_00527180_00527AC0(cIGZUnknown**, cIGZUnknown**); unsigned size() const { return e - b; } cIGZUnknown*& operator[](unsigned i){ return b[i]; } void clear(){ FUN_00527180_00527AC0(b, e);} };
-struct Sub_00527AC0 { V4 virtual void Reg4(unsigned); V1 virtual void Unreg(void*, unsigned); V1 virtual void Un8(void*, int); };
-struct Fac_00527AC0 { V4 V1 virtual void Get(unsigned, unsigned, void*); };
-struct Tgt_00527AC0 { V4 V1 V1 V1 virtual void Set(cIGZUnknown*); };
-struct Gm_00527AC0 { V16 V4 V1 virtual char IsIt(); };
+struct Sub_00527AC0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Reg4(unsigned); virtual void vfn_0x14(); virtual void Unreg(void*, unsigned); virtual void vfn_0x1c(); virtual void Un8(void*, int); };
+struct Fac_00527AC0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(unsigned, unsigned, void*); };
+struct Tgt_00527AC0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Set(cIGZUnknown*); };
+struct Gm_00527AC0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual char IsIt(); };
 struct Hld_00527AC0 { void* p; bool FUN_00424e70(); };
 extern Sub_00527AC0* DAT_00b43ccc_00527AC0; extern Gm_00527AC0* DAT_00b43c94_00527AC0; extern Sub_00527AC0* DAT_00b43cac_00527AC0;
 Sub_00527AC0* FUN_00602600_00527AC0();
@@ -59,20 +71,15 @@ unsigned char Mgr_00527AC0::Shutdown()
             {
                 void* me = (char*)this + 4;
                 ms->Unreg(me, 0x99ef1142);
-                void* c_152 = me;
-                ms->Unreg(c_152, 0x99ef1143);
-                ms->Unreg(c_152, 0x6bb350e4);
-                ms->Unreg(c_152, 0xebb67ef7);
-                void* c_76 = c_152;
-                ms->Unreg(c_76, 0x8a09fa64);
-                ms->Unreg(c_76, 0x8a09fa65);
-                {
-                    Sub_00527AC0* c_758 = ms;
-                    c_758->Unreg(c_76, 0x8a09fa67);
-                }
-                ms->Unreg(c_76, 0xcc0d905f);
-                ms->Unreg(c_76, 0xac1045ef);
-                ms->Unreg(c_76, 0x26d31ec1);
+                ms->Unreg(me, 0x99ef1143);
+                ms->Unreg(me, 0x6bb350e4);
+                ms->Unreg(me, 0xebb67ef7);
+                ms->Unreg(me, 0x8a09fa64);
+                ms->Unreg(me, 0x8a09fa65);
+                ms->Unreg(me, 0x8a09fa67);
+                ms->Unreg(me, 0xcc0d905f);
+                ms->Unreg(me, 0xac1045ef);
+                ms->Unreg(me, 0x26d31ec1);
             }
             Pre_00527AC0();
             FUN_00526e60_00527AC0();
@@ -89,16 +96,12 @@ unsigned char Mgr_00527AC0::Shutdown()
                         c_210->Get(0xebe0e860, 0xe898ed03, &h);
                     }
                 }
-                void* c_292 = h.p;
                 {
-                    Tgt_00527AC0* tg = (Tgt_00527AC0*)c_292;
+                    Tgt_00527AC0* tg = (Tgt_00527AC0*)h.p;
                     if (tg)
                     {
                         cIGZUnknown* tmp = 0;
-                        {
-                            cIGZUnknown** a_387 = (&tmp);
-                            QI_00527AC0(1, a_387);
-                        }
+                        QI_00527AC0(1, (&tmp));
                         tg->Set(tmp);
                         if (tmp)
                         {
@@ -110,14 +113,10 @@ unsigned char Mgr_00527AC0::Shutdown()
             }
             if (DAT_00b43c94_00527AC0->IsIt())
             {
-                Sub_00527AC0* c_588 = DAT_00b43cac_00527AC0;
-                Sub_00527AC0* sc = c_588;
+                Sub_00527AC0* sc = DAT_00b43cac_00527AC0;
                 if (sc)
                 {
-                    {
-                        void* a_323 = (char*)this + 4;
-                        sc->Un8(a_323, 0);
-                    }
+                    sc->Un8((char*)this + 4, 0);
                     sc->Reg4(0x8c4136db);
                 }
             }
@@ -127,4 +126,3 @@ unsigned char Mgr_00527AC0::Shutdown()
     return 1;
 }
 #pragma code_seg()
-// submitted: wave10-a; model claude-opus-5-5

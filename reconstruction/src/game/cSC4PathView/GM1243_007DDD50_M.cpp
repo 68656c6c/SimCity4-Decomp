@@ -1,5 +1,4 @@
-//@@block 007DDD50
-void *__cdecl G310_new_0090CF54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct G310_A { virtual void a0(); };
 struct G310_U { G310_U(); virtual void u0(); int rc; };
 struct G310_N { G310_N *next, *prev; int d[15]; };
@@ -7,7 +6,7 @@ struct G310_L {
     G310_N *node;
     __forceinline G310_L() : node(0)
     {
-        G310_N *n = (G310_N *)G310_new_0090CF54(0x44);
+        G310_N *n = (G310_N *)RZSTLAlloc(0x44);
         n->next = n;
         n->prev = n;
         node = n;

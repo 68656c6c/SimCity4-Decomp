@@ -1,4 +1,3 @@
-//@@block 0050A930
 #include "cS3DVector3.h"
 #include "gzcom.h"
 #define VP_(a,b) a##b
@@ -7,10 +6,18 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Tgt { V4 V4 virtual void Get8(int*); };
-struct Follow : cIGZUnknown { V1 V1 virtual Tgt* Get5(); };
+struct Tgt {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void Get8(int*); };
+struct Follow : cIGZUnknown { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual Tgt* Get5(); };
 struct Cam { char pad_u1[0x108]; int m108; bool SetZoom(float); bool SetTarget(int*); };
-struct View { V16 virtual Cam* GetCam(); };
+struct View {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual Cam* GetCam(); };
 struct Opt { char pad_u2[0x4bc]; char m4bc; };
 struct App { char pad_u3[0xc]; Opt* mC; };
 extern Follow* DAT_00b21b8c;

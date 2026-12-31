@@ -264,4 +264,3 @@ int cSC4ConstructionOccupant_005CD710::AttemptAddOuterCrane(cS3DBox3_005CD710 *s
 	return -1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

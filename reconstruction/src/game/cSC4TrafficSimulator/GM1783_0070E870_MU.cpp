@@ -1,16 +1,27 @@
-//@@block 0070E870
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Grid7_0070E870 { V4 V1 V1 V1 virtual short At(int,int); };
-struct Mgr15_0070E870 { V4 V4 V4 V1 V1 V1 virtual Grid7_0070E870* GetGrid(); };
-struct Sim32_0070E870 { V16 V16 virtual Mgr15_0070E870* Get(int); };
+struct Grid7_0070E870 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual short At(int,int); };
+struct Mgr15_0070E870 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual Grid7_0070E870* GetGrid(); };
+struct Sim32_0070E870 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual Mgr15_0070E870* Get(int); };
 extern Sim32_0070E870* DAT_00b43d68_0070E870;
 struct I3_70E870_0070E870 { int a, b, c; };
-struct C70E870_0070E870 { char pad_0xad[0xce8]; cS3DVector3 m; float Calc(int x,int z); };
+struct C70E870_0070E870 { char unknown_0x00[0xce8]; cS3DVector3 m; float Calc(int x,int z); };
 #pragma code_seg(".text$0070E870")
 float C70E870_0070E870::Calc(int x,int z)
 {

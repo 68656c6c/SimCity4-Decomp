@@ -1,14 +1,16 @@
-//@@block 007A93E0
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
-struct O_7A93E0 { V4 V4 V4 virtual float f12(); V1 virtual float f14(); virtual float f15(); };
-struct M_7A93E0 { V4 V1 V1 virtual O_7A93E0 *get(int, int); };
+struct O_7A93E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual float f12(); virtual void vfn_0x34(); virtual float f14(); virtual float f15(); };
+struct M_7A93E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual O_7A93E0 *get(int, int); };
 extern M_7A93E0 *DAT_00b43d74;
 struct S_7A93E0 {
     char pad_u1[0xe0];

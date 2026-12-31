@@ -1,4 +1,3 @@
-//@@block 00667BB0
 
 struct G1329N_00667BB0_00667BB0 { int pad[2]; G1329N_00667BB0_00667BB0* l; G1329N_00667BB0_00667BB0* r; unsigned k1; unsigned k2; unsigned k3; };
 struct G1329H_00667BB0_00667BB0 { G1329N_00667BB0_00667BB0* root; };

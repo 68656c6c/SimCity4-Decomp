@@ -42,7 +42,7 @@ struct G109T_004A1DB0 {
     virtual bool Q(int a, int *b, int *c, void *d, int e);
 
 };
-struct G109D_004A1DB0 { char pad_0xad[0xc]; int flag; };
+struct G109D_004A1DB0 { char unknown_0x00[0xc]; int flag; };
 struct G109C_004A1DB0 {
     char pad_u1[0x14]; G109T_004A1DB0 *t; char pad_u2[4]; G109D_004A1DB0 *d;
     bool F(int a, int *b);

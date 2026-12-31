@@ -1,4 +1,3 @@
-//@@block 0053C6E0
 extern int DAT_00b22898_0053C6E0;
 extern int DAT_00b09b40_0053C6E0; extern int DAT_00b09b44_0053C6E0; extern int DAT_00b09b48_0053C6E0;
 extern int DAT_00b09b64_0053C6E0; extern int DAT_00b09b68_0053C6E0; extern int DAT_00b09b6c_0053C6E0;
@@ -32,7 +31,7 @@ struct Heli_53C6E0_0053C6E0 : Air_53C6E0_0053C6E0 {
     Z_53C6E0_0053C6E0 m254, m258;
     C_53C6E0_0053C6E0 m25c;
     float m260, m264, m268;
-    char pad_0xad26c[4];
+    char unknown_0x26c[4];
     short m270;
     int m274;
     Heli_53C6E0_0053C6E0();

@@ -1,13 +1,12 @@
 #include <vector>
-//@@block 0047B100
 void __fastcall FUN_0047b100(int arg1, int _edx, int arg2);
 struct LotCfg47_0047B100 { char d[0x34]; };
 struct Data47_0047B100 {
-    char pad_0xad[0x90];
+    char unknown_0x00[0x90];
     std::vector<LotCfg47_0047B100> v;
 };
 struct Ed47_0047B100 {
-    char pad_0xad[0x190];
+    char unknown_0x00[0x190];
     Data47_0047B100 *data;
     char pad_0x194[0x1b0 - 0x194];
     LotCfg47_0047B100 *sel;

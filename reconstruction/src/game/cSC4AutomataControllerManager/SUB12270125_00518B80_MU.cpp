@@ -1,4 +1,3 @@
-//@@block 00518B80
 // Class and member names are inferred; tControllerTime_00518B80 is the class of the integrated 0x00514FC0 and 0x00515100.
 #include <list>
 #include <hash_map>
@@ -9,7 +8,6 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 // Simulation time of the animation controllers: seconds plus the number of wraps of the seconds.
 struct tControllerTime_00518B80
 {
@@ -40,13 +38,20 @@ typedef std::list<cAnimController_00518B80*> tControllerList_00518B80;
 typedef std::hash_map<int, tControllerList_00518B80> tControllerMap_00518B80;
 struct cControllerSet_00518B80 { void Remove(cAnimController_00518B80*); };
 struct cGZMessage {
-    virtual void v0_00518B80(); virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetType(unsigned); V4 V1 V1 virtual void Set12(void*);
+    virtual void v0_00518B80(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void SetType(unsigned);
+        virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+        virtual void vfn_0x28(); virtual void vfn_0x2c();
+        virtual void Set12(void*);
     cGZMessage();
     char pad[0x28];
     static void* operator new(unsigned);
 };
-struct cMessageServer_00518B80 { V1 V1 V1 virtual void Post(cGZMessage*); };
-struct cSimClock_00518B80 { V4 V4 V1 V1 virtual unsigned Secs(); V1 V1 virtual unsigned Ticks(); };
+struct cMessageServer_00518B80 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Post(cGZMessage*); };
+struct cSimClock_00518B80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual unsigned Secs(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual unsigned Ticks(); };
 extern cISC4City* DAT_00b43cec_00518B80;
 extern cMessageServer_00518B80* DAT_00b43ccc_00518B80;
 struct cAnimControllerManager_00518B80 {
@@ -103,4 +108,3 @@ void cAnimControllerManager_00518B80::DoAnimationTick(int a1, int a2)
     mLast = mNow;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

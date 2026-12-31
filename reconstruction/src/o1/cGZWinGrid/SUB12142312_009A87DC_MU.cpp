@@ -24,23 +24,8 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZFont.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #include <string>
 #include <algorithm>
@@ -95,12 +80,6 @@ struct cMember194_009A87DC
 };
 __forceinline int32_t SelDistance_009A87DC(cSelIter_009A87DC first, cSelIter_009A87DC last) { int32_t n = 0; while (first != last) { ++first; ++n; } return n; }
 __forceinline int32_t cMember194_009A87DC::size() { return SelDistance_009A87DC(begin(), end()); }
-
-class cIGZCtlA_009A87DC : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin() = 0;   // slot 3
-};
 
 // (the nine-word cell format a grid keeps as its default: the font first)
 struct cCellFormat_009A87DC
@@ -507,14 +486,6 @@ struct cGridSelNode_009A87DC
 	int32_t column;
 	int32_t row;
 };
-struct cGridSelList_009A87DC
-{
-	cGridSelNode_009A87DC *head;
-	bool empty() const { return head->next == head; }
-	cGridSelNode_009A87DC &front() { return *head->next; }
-	void Unknown9A841F_009A87DC();   // 0x009A841F
-	void Unknown89408D_009A87DC(int32_t *cell);   // 0x0089408D
-};
 struct cF121Node_009A87DC
 {
 	int32_t color;
@@ -526,9 +497,6 @@ struct cF121Node_009A87DC
 	cF121Node_009A87DC *sub;
 	int32_t flag;
 };
-struct cF121Str_009A87DC { char *start; char *finish; char *endCap; uint32_t size() const { return finish - start; } uint32_t find(const char *s, uint32_t pos, uint32_t n) const; };
-struct cF121StrObj_009A87DC { uint8_t pad[4]; cF121Str_009A87DC str; };
-struct cF121TextCell_009A87DC { int32_t kind; int32_t x; int32_t y; cF121StrObj_009A87DC *obj; };
 struct cF121Iter_009A87DC
 {
 	void *tree;
@@ -537,7 +505,6 @@ struct cF121Iter_009A87DC
 	bool Equals_009A87DC(cF121Iter_009A87DC *other);   // 0x0095BC74
 	cF121Iter_009A87DC *Advance();   // 0x009A903E
 };
-struct cF121Mat_009A87DC { void Begin_009A87DC(cF121Iter_009A87DC *out); };   // 0x009A935D
 struct cF121Ent_009A87DC
 {
 	int32_t kind, b, a;
@@ -546,33 +513,8 @@ struct cF121Ent_009A87DC
 	cF121Ent_009A87DC(int32_t k, int32_t bb, int32_t aa, cIGZUnknown *o, int32_t x, int32_t y);   // 0x009A5C6F
 };
 struct cF121It_009A87DC { void *p; cF121It_009A87DC(void *x) : p(x) {} cF121It_009A87DC(const cF121It_009A87DC &o) : p(o.p) {} };
-struct cF121Set_009A87DC
-{
-	void *header;
-	void *Find(const cF121Ent_009A87DC *e);   // 0x009A851A
-	void Erase(cF121It_009A87DC it);   // 0x00927CF8
-};
-struct cF121Win_009A87DC
-{
-	virtual void v0_009A87DC(); virtual void v1_009A87DC(); virtual void v2_009A87DC(); virtual void v3(); virtual void v4();
-	virtual void v5_009A87DC(); virtual void v6_009A87DC(); virtual void v7_009A87DC(); virtual void v8_009A87DC(); virtual void v9_009A87DC();
-	virtual void v10_009A87DC(); virtual void v11_009A87DC(); virtual void v12_009A87DC(); virtual void v13_009A87DC(); virtual void v14_009A87DC();
-	virtual void Slot15(cIGZUnknown *obj);
-};
-struct cF121Grid_009A87DC
-{
-	void Method9A9837_009A87DC(int32_t a, int32_t b, cIGZUnknown *obj);   // 0x009A9837
-};
 struct cF121LNode_009A87DC { cF121LNode_009A87DC *next; cF121LNode_009A87DC *prev; int32_t col; int32_t row; };
 struct cF121LIt_009A87DC { cF121LNode_009A87DC *p; cF121LIt_009A87DC(cF121LNode_009A87DC *x) : p(x) {} cF121LIt_009A87DC(const cF121LIt_009A87DC &o) : p(o.p) {} };
-struct cF121List_009A87DC
-{
-	cF121LNode_009A87DC *head;
-	void PushBack_009A87DC(int32_t *cell);   // 0x0089408D
-	__forceinline int32_t Size() { int32_t n = 0; for (cF121LNode_009A87DC *p = head->next; p != head; p = p->next) ++n; return n; }
-	__forceinline cF121LIt_009A87DC Begin_009A87DC() { return cF121LIt_009A87DC(head->next); }
-	cF121LIt_009A87DC Erase(cF121LIt_009A87DC it);   // 0x00949259
-};
 template<int N> struct F121Idx_009A87DC {};
 template<int N> struct F121Fill_009A87DC : F121Fill_009A87DC<N - 1> { virtual void f(F121Idx_009A87DC<N>) = 0; };
 template<> struct F121Fill_009A87DC<0> {};
@@ -610,23 +552,6 @@ struct cF121Fmt_009A87DC
 			f20 = o->f20;
 	}
 };
-struct cF121FmtSrc_009A87DC
-{
-	cF121Fmt_009A87DC *Get(int32_t a, int32_t b);
-};
-struct cF121Dummy_009A87DC { bool GetFormat_009A87DC(int32_t a, int32_t b, cF121Fmt_009A87DC *out); };
-struct cF121GridV_009A87DC : F121Fill_009A87DC<87>
-{
-	virtual bool S87_009A87DC(int32_t a, cF121Fmt_009A87DC **out) = 0;
-	virtual bool S88_009A87DC(int32_t a, cF121Fmt_009A87DC **out) = 0;
-};
-struct cF121Map_009A87DC { bool InsertCell_009A87DC(int32_t a, int32_t b, void *p, void *q); bool Lookup(int32_t a, int32_t b, void *out); bool RemoveCell_009A87DC(int32_t a, int32_t b, void *p); int32_t Count_009A87DC(int32_t a, int32_t b, int32_t c, int32_t d); int32_t GetCellRange_009A87DC(int32_t a, int32_t b, int32_t c, int32_t d, void *buf); void RemoveColumn_009A87DC(int32_t first, int32_t count); void RemoveRow_009A87DC(int32_t first, int32_t count); };
-struct cF121Ent3_009A87DC { int32_t a, b; void *p; };
-struct cF121S45_009A87DC : F121Fill_009A87DC<45> { virtual void S45_009A87DC(cIGZString *s) = 0; };
-struct cF121Cell_009A87DC { int32_t kind; uint8_t pad[8]; union { cIGZUnknown *obj; cF121StrObj_009A87DC *sobj; }; };
-struct cF121StrI_009A87DC : F121Fill_009A87DC<3> { virtual void FromCharLen_009A87DC(const char *s, uint32_t len) = 0; };
-struct cF121Cell2_009A87DC { int32_t kind; uint8_t pad[8]; cIGZUnknown *obj; cIGZUnknown **slot10; };
-void F121Free9A5C20_009A87DC(void *p);   // 0x009A5C20
 struct cF121Pool_009A87DC { void *Allocate(); };   // 0x005A6290
 extern cF121Pool_009A87DC gF121FmtPool_009A87DC;   // 0x00B17BEC
 extern cF121Pool_009A87DC gF121EntryPool_009A87DC;   // 0x00B17C0C
@@ -648,7 +573,6 @@ struct cF121Entry_009A87DC
 	cIGZUnknown *extra;
 	int32_t w6;
 };
-struct cF121Cell3_009A87DC { int32_t kind; uint8_t pad[8]; cIGZUnknown *obj; cF121Fmt0_009A87DC *fmt; };
 #pragma code_seg(".text$009A87DC")
 bool cGZWinGrid_009A87DC::Slot42(int32_t *column, int32_t *row)
 {
@@ -665,4 +589,3 @@ bool cGZWinGrid_009A87DC::Slot42(int32_t *column, int32_t *row)
 
 #pragma code_seg()
 #pragma code_seg()
-// submitted: noratheexplora

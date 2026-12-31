@@ -1,4 +1,3 @@
-//@@block 00484330
 #include <vector>
 
 // bounds of a lot object as they lie in the object (see 0x00484850)
@@ -100,4 +99,3 @@ int cSC4WinLotConfigurationEditor_00484330::RemoveObjectsOutsideLot()
     return removed;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 005C2EB0
 #include <string.h>
 #pragma intrinsic(strlen)
 void __cdecl Thr_009dd0a0(const char *);

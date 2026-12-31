@@ -27,10 +27,14 @@ class cSC4TrafficAutomaton_00554AB0;
 class cISC4PathInfo_00554AB0
 {
 public:
-	V4 V4 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20();
 	virtual const cPathPoints_00554AB0 *GetRandomPathWildcard(int travelType, int fromEdge, unsigned char toEdge, cRZRandomMT_00554AB0 &random,
 		unsigned int &pathKey, int arg);                                        // +0x24
-	V4 V4 V4
+	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void GetPathMidpoint(const cPathPoints_00554AB0 *path, cS3DVector3 &position);   // +0x58
 };
 struct cTrafficCell_00554AB0
@@ -42,7 +46,10 @@ struct cTrafficCell_00554AB0
 class cISC4TrafficNetwork
 {
 public:
-	V4 V4 V4 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual cTrafficCell_00554AB0 *SafeGetTileInfoAtCell(int cellX, int cellZ);                 // +0x38
 };
 extern cISC4City *DAT_00b43cec_00554AB0;
@@ -160,4 +167,3 @@ bool cSC4TrafficAutomaton_00554AB0::BeginRoute(bool resume)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

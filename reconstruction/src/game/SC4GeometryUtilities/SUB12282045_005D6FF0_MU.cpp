@@ -47,4 +47,3 @@ bool RayIntersectsTriangle_005D6FF0(const cS3DVector3 &origin, const cS3DVector3
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

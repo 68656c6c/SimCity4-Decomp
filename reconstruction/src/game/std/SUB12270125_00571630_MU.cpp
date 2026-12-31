@@ -8,8 +8,23 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct cRect_00571630 { int left, top, right, bottom; };
-struct cSC4TrafficNetworkMap_00571630 { V16 V1 virtual const cRect_00571630 &GetVisibleCellRect() const; };   // +0x44
-struct cSTETerrain_00571630 { V16 V4 V4 V4 V1 virtual float GetSeaLevel() const; };                  // +0x74
+struct cSC4TrafficNetworkMap_00571630 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
+    virtual const cRect_00571630 &GetVisibleCellRect() const; };   // +0x44
+struct cSTETerrain_00571630 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70();
+    virtual float GetSeaLevel() const; };                  // +0x74
 struct cSC4City_00571630 { V64 V16 V16 V1 virtual void CellCenterToPosition(int cellX, int cellZ, float &x, float &z) const; };   // +0x184
 extern cSC4TrafficNetworkMap_00571630 *g_b43d54_00571630;
 extern cSTETerrain_00571630 *g_b43cf4_00571630;
@@ -67,5 +82,3 @@ void __stdcall Fn571630_00571630(int &side, std::vector<SC4Point_00571630> &out)
 	}
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

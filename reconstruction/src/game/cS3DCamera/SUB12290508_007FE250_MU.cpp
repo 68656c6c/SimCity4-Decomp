@@ -54,4 +54,3 @@ int cS3DCamera_007FE250::LookAt(const cS3DVector3_007FE250 &target, const cS3DVe
 	return 2;                                             // eax holds 2 at the return
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

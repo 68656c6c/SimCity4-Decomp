@@ -26,23 +26,8 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZFont.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #include <string>
 #include <algorithm>
@@ -58,24 +43,6 @@ public:
 // interface side is named after the Mac symbols where the code agrees with
 // them (inferred), else numbered by vtable slot.
 
-// (a cRZString seen from outside: vptr, then the std::string's start/finish)
-struct cRZStringView
-{
-	void *vptr;
-	const char *start;
-	const char *finish;
-};
-
-
-// (the window manager's slot 9: posts a message by type; used by EndDialog)
-class cIGZWinMgrPost : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void PostTyped(uint32_t type, cIGZWin *win, uint32_t data) = 0;   // slot 9
-};
-
 // (controls: AsIGZWin sits at slot 3 for most, at slot 5 for the list controls)
 class cIGZCtlA : public cIGZUnknown
 {
@@ -87,21 +54,6 @@ class cIGZCtlB : public cIGZUnknown
 public:
 	virtual void Unused03() = 0; virtual void Unused04() = 0;
 	virtual cIGZWin *AsIGZWin() = 0;   // slot 5
-};
-class cIGZCtlBtn : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0; virtual void Unused14() = 0;
-	virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual bool SetBuffer(cIGZBuffer *image) = 0;   // slot 17
-};
-class cIGZStringN : public cIGZUnknown
-{
-public:
-	virtual void FromCharN(const char *text, uint32_t length) = 0;   // slot 3
 };
 
 __forceinline void ReleaseSlot171(cIGZUnknown **pp)

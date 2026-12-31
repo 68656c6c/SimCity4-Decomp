@@ -1,8 +1,7 @@
-//@@block 008126D0
 #include <string>
 struct Str_008126D0 { void *vt; std::string s; };
 struct FtpParser_008126D0 {
-    char pad_0xad[0xc]; int type;
+    char unknown_0x00[0xc]; int type;
     bool DetectSystem(const Str_008126D0 &r);
 };
 #pragma code_seg(".text$008126D0")

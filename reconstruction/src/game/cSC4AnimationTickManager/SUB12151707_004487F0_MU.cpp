@@ -1,16 +1,17 @@
-//@@block 004487F0
 #include <hash_set>
 #include "cRZTimer.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 typedef unsigned int uint;
-struct Unit_004487F0 { V1 V1 V1 virtual void s3(void*); };
+struct Unit_004487F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void s3(void*); };
 struct PtrHash_004487F0 { uint operator()(Unit_004487F0* p) const { return (uint)p; } };
 typedef std::hash_set<Unit_004487F0*, PtrHash_004487F0> Set;
-struct Aud_004487F0 { V16 virtual void s16(uint); V4 virtual void s21(float); };
+struct Aud_004487F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void s16(uint);
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void s21(float); };
 struct LNode_004487F0 { LNode_004487F0* next; };
 template<class T> __forceinline const T& minr_004487F0(const T& a, const T& b) { return b < a ? b : a; }
 template<class T> __forceinline const T& maxr_004487F0(const T& a, const T& b) { return a < b ? b : a; }
@@ -108,7 +109,3 @@ fin:
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: the busy early-out returned an uninitialised result (orig zeroes it before the busy test), and the catch(...) handler only set a flag and swallowed the exception; the original handler clears busy, flushes the pending list (FUN_00448730_004487F0) and rethrows
-// improves: 004487F0
-// submitted: ploppable-llama; model claude-opus-5-5

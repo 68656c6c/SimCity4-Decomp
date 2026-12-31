@@ -18,13 +18,16 @@ unsigned __cdecl FUN_0090fcef_0047E650(const char*);
 struct E { V1 V1 virtual void Release(); V16 V16 V4 V4 V1 V1 virtual void s45(Str_0047E650*); V1 V1 virtual void s48(Str_0047E650*, int); };
 struct Win { V1 V1 virtual void Release(); V1 V1 virtual void s5(); V16 V4 V4 V4 V1 V1 virtual char s36(unsigned, unsigned, E**); V16 V16 V4 V1 virtual void s74(Str_0047E650*); };
 struct Kid_0047E650 { V16 V16 V4 V1 virtual void s37(void*); V1 V1 V1 virtual int s41(Win*); };
-struct Mg_0047E650 { V4 V1 V1 virtual void s6(Win*); V1 V1 V1 virtual void s10(Win*, int); };
+struct Mg_0047E650 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void s6(Win*); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void s10(Win*, int); };
 extern Mg_0047E650* DAT_00b43ce0_0047E650;
 extern long DAT_00b43dc8_0047E650;
 struct K3_0047E650 { int a, b, c; K3_0047E650() {} K3_0047E650(int x, int y, int z) : a(x), b(y), c(z) {} };
 Win* __cdecl FUN_005f9390_0047E650(K3_0047E650*, int, unsigned);
 struct IV_0047E650 { unsigned* b; unsigned* e; unsigned* c; unsigned size() const { return e - b; } char FUN_006bdf10(int, int*); };
-struct Obj_0047E650 { char pad_0xad[0x28]; IV_0047E650 ids; };
+struct Obj_0047E650 { char unknown_0x00[0x28]; IV_0047E650 ids; };
 struct Ed_0047E650 {
     void *vt; Kid_0047E650* k;
     void FUN_0047e650(Obj_0047E650* o);

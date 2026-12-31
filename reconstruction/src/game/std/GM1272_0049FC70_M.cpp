@@ -1,4 +1,3 @@
-//@@block 0049FC70
 void *__cdecl Memmove_009EEB70(void *d, const void *s, unsigned n);
 struct V_0049FC70 {
 	int *start, *finish, *eos;

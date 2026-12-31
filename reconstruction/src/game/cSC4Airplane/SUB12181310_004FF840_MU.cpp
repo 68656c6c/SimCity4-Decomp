@@ -68,4 +68,3 @@ float Phys_f840_004FF840::FUN_004ff840()
     return (float)fabs(p.y / p.z);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-fable-5-2

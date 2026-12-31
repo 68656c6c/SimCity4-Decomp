@@ -1,4 +1,3 @@
-//@@block 00747EC0
 #include "cRZRandom.h"
 
 struct Brush_00747EC0 { int p0; char on; char pad_u1[3]; float ang; char pad_0xc[0x18]; unsigned int c[5]; char pad_0x38[0x28]; int i60; int i64; float rnd; int i6c; };
@@ -7,7 +6,7 @@ char __cdecl FUN_005fd4f0_00747EC0(void* p, unsigned int id, float* out);
 char __cdecl FUN_005ffcc0_00747EC0(void* p, unsigned int id, UVec_00747EC0* out);
 char __cdecl FUN_005fd480_00747EC0(void* p, unsigned int id, int* out);
 extern cRZRandom DAT_00b4bc78_00747EC0;
-void __cdecl FUN_0090cf63_00747EC0(void*);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$00747EC0")
 char __cdecl ReadBrushWholeProperties_00747EC0(void* props, Brush_00747EC0* b)
 {
@@ -58,7 +57,7 @@ char __cdecl ReadBrushWholeProperties_00747EC0(void* props, Brush_00747EC0* b)
     }
     if (v.b)
     {
-        FUN_0090cf63_00747EC0(v.b);
+        RZSTLFree(v.b);
     }
     return 1;
 }

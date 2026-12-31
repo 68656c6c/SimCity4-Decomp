@@ -1,4 +1,3 @@
-//@@block 006A1960
 #include "cS3DVector3.h"
 #ifndef VP
 #define VP_(a,b) a##b
@@ -11,7 +10,12 @@
 struct V3_6A19 { int x, y, z; V3_6A19() : x(0), y(0), z(0) {} };
 struct E_6A19 { int cx; int cz; int type; char flag; V3_6A19 pos; };
 struct EA_6A19 { E_6A19* b; void resize(int, const E_6A19&); };
-struct O_6A19 { V4 V4 V4 V1 V1 V1 virtual void F15(cS3DVector3*); };
+struct O_6A19 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void F15(cS3DVector3*); };
 struct I_6A19 { O_6A19* o; int m4; char pad_0x8[0x1c - 8]; V3_6A19 pos; char m28; };
 struct G_6A19 { V64 V16 V4 V4 V4 V1 V1 V1 virtual void F95(float, float, int*, int*); };
 extern G_6A19* DAT_00b43cec;

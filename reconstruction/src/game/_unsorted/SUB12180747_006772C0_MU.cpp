@@ -89,7 +89,6 @@ public:
 protected:
 	uint32_t refCount;
 };
-//@@block 006772C0
 struct PrefixNode_006772C0 { char hdr[0x10]; std::string key; unsigned value; };
 struct PrefixMap_006772C0 {
 	PrefixNode_006772C0 *head;
@@ -134,4 +133,3 @@ unsigned cPrefixLookup_006772C0::Find(const char *name)
 	return 0;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

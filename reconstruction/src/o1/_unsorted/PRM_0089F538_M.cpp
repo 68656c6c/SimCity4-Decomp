@@ -6,10 +6,10 @@
 #include "tsiMemObject.h"
 typedef unsigned long uint32;
 void tsi_EmergencyShutDown(tsiMemObject *t);
-struct T1Fnt_0089F538 { char pad_0xad[0x220]; long f220; };
+struct T1Fnt_0089F538 { char unknown_0x00[0x220]; long f220; };
 struct sfntClass_0089F538 {
 	void *dir;                      // +0
-	char pad_0xad04[0x1c];
+	char unknown_0x04[0x1c];
 	T1Fnt_0089F538 *t1;                      // +0x20
 	char pad_0x24[0x8c - 0x24];
 	void *f8c;                      // +0x8c
@@ -25,14 +25,14 @@ struct T2K_0089F538;
 struct T2K_0089F538 {
 	unsigned long stamp1;           // +0
 	tsiMemObject *mem;              // +4
-	char pad_0xad08[0x10];
+	char unknown_0x08[0x10];
 	T2KAux_0089F538 *f18;                    // +0x18
-	char pad_0xad1c[8];
+	char unknown_0x1c[8];
 	long f24, f28, f2c;
-	char pad_0xad30[0x10];
+	char unknown_0x30[0x10];
 	void (*cb)(T2K_0089F538 *, long);        // +0x40
 	long cbarg;                     // +0x44
-	char pad_0xad48[8];
+	char unknown_0x48[8];
 	void *f50;
 	void *f54;
 	char pad_0x58[0xcc - 0x58];
@@ -43,7 +43,7 @@ struct T2K_0089F538 {
 	long f120;
 	char pad_0x124[0x178 - 0x124];
 	long f178;
-	char pad_0xad17c[4];
+	char unknown_0x17c[4];
 	sfntClass_0089F538 *font;                // +0x180
 	long f184;
 	unsigned long stamp2;           // +0x188

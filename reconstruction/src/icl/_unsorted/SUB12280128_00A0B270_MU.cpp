@@ -149,4 +149,3 @@ int PackBmpLine_00A0B270(unsigned char* src, unsigned char* line, int width, int
 	return dst - line;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,4 +1,3 @@
-//@@block 00420220
 struct G1279U_00420220 { virtual void q(); virtual void AddRef(); virtual void Release(); };
 struct G1279T_00420220 : virtual G1279U_00420220 { virtual void t0(); };
 struct G1279Ar_00420220 { G1279T_00420220 *p; G1279Ar_00420220 &operator=(const G1279Ar_00420220 &o); };

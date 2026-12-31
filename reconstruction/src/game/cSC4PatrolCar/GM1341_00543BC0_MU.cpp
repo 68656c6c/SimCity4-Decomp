@@ -120,4 +120,3 @@ float cSC4PatrolCar_00543BC0::GetSpeed()
 	return speed;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

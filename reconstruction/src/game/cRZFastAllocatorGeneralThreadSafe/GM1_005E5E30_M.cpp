@@ -1,6 +1,6 @@
 struct Member { void F005e5cb0(); };
 struct cRZFastAllocatorGeneralThreadSafe {
-	char pad_0xad[8];
+	char unknown_0x00[8];
 	Member m;
 	cRZFastAllocatorGeneralThreadSafe();
 	void F00930b91();

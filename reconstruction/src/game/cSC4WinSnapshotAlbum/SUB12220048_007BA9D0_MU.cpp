@@ -275,6 +275,3 @@ bool cSC4WinSnapshotAlbum_007BA9D0::SetInitialFile()
     return ShowGraphic(&file, false);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4WinSnapshotAlbum/SUB12220048_007BA9D0_MU.cpp
-// merge-vas: 007BC120

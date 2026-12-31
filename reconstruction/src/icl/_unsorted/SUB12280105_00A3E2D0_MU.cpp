@@ -122,4 +122,3 @@ int lib_A3E2D0_00A3E2D0(const unsigned *src, unsigned char *dst, int width, int 
 	return n;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

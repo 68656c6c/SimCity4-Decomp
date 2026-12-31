@@ -1,5 +1,4 @@
 #include "gzcom.h"
-//@@block 004EF5D0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define VS1 virtual void VP(vslot,__COUNTER__)();
@@ -16,8 +15,14 @@ template <class T> struct ARefE_004EF5D0 {
 struct cRectE_004EF5D0 { int x0, y0, x1, y1; bool Contains(int x, int y) const { return x >= x0 && y >= y0 && x <= x1 && y <= y1; } };
 struct cPointE_004EF5D0 { int x, y; cPointE_004EF5D0() {} };
 struct cIGZWinE_004EF5D0 : cIGZUnknown { VS16 VS16 VS4 VS4 VS4 virtual void GetArea(cRectE_004EF5D0 &); };
-struct cIGZMessage2StandardE_004EF5D0 : cIGZUnknown { VS4 VS1 VS1 virtual int GetType(); virtual cPointE_004EF5D0 GetPoint(); };
-struct cISC4AudioE_004EF5D0 : cIGZUnknown { VS4 VS4 virtual void Play(int, unsigned long, int, int, int); };
+struct cIGZMessage2StandardE_004EF5D0 : cIGZUnknown {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual int GetType(); virtual cPointE_004EF5D0 GetPoint(); };
+struct cISC4AudioE_004EF5D0 : cIGZUnknown {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Play(int, unsigned long, int, int, int); };
 extern cISC4AudioE_004EF5D0 *DAT_00b43cb8_004EF5D0;
 struct WinRootE_004EF5D0 { int a, b; cIGZWinE_004EF5D0 *win; };
 struct cSC4AudioEventHandler_004EF5D0 {

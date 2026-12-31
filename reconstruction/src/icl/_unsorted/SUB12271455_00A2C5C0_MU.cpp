@@ -78,4 +78,3 @@ int lib_A2C5C0_00A2C5C0_00A2C5C0(int width, int height, unsigned char *src, unsi
 	return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

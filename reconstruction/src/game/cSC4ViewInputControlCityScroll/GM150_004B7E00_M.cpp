@@ -74,7 +74,7 @@ struct G150Y_004B7E00 {
 };
 struct G150R_004B7E00 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void Release(); };
 struct G150T_004B7E00 {
-    char pad_0xad0[4]; bool f4; char pad_0xad5[0x17]; G150Y_004B7E00* f1c; char pad_0xad20[0x19]; bool f39; char pad_0xad3a[2]; G150R_004B7E00* f3c;
+    char unknown_0x00[4]; bool f4; char unknown_0x05[0x17]; G150Y_004B7E00* f1c; char unknown_0x20[0x19]; bool f39; char unknown_0x3a[2]; G150R_004B7E00* f3c;
     void A(); void B();
     bool Shutdown();
 };

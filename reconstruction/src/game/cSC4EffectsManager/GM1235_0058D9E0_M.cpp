@@ -1,4 +1,3 @@
-//@@block 0058D9E0
 struct G308_Ch { virtual bool QueryInterface(unsigned id, void **out); };
 struct G308_P { virtual bool QueryInterface(unsigned id, void **out); virtual void AddRef(); };
 struct G308_B1 { int x; };

@@ -280,7 +280,3 @@ done:
 // between edi and esi.
 
 #pragma code_seg()
-
-
-
-// submitted: noratheexplora

@@ -1,4 +1,3 @@
-//@@block 00713E60
 #include <queue>
 struct E_00713E60 { int v; };
 template class std::queue<E_00713E60>;

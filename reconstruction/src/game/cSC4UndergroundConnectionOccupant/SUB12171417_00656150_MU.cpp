@@ -38,4 +38,3 @@ void C_656150_00656150::Reset()
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

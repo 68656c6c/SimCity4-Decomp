@@ -127,4 +127,3 @@ bool cSC4ConstructionOccupant_005CCF20::PlaceProp(cS3DBox3 *area, int type, cISC
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

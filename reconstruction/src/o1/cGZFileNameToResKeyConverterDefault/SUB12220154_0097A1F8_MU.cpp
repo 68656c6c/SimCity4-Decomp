@@ -119,4 +119,3 @@ bool cGZFileNameToResKeyConverterDefault_0097A1F8::FileNameToKey(const cIGZStrin
 }
 
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

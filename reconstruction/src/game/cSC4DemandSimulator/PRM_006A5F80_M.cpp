@@ -1,16 +1,18 @@
-#define D1(x) virtual void x();
-#define D4(p) D1(p##0) D1(p##1) D1(p##2) D1(p##3)
-#define D16(p) D4(p##a) D4(p##b) D4(p##c) D4(p##d)
 struct Ob6A5F80 {
-    D4(a) D4(b)
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual float V8();
     virtual float V9();
-    D16(c) D1(d0) D1(d1)
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68(); virtual void vfn_0x6c();
     virtual int Kind();
 };
 struct Nd6A5F80 { int c; Nd6A5F80 *parent, *left, *right; int key; Ob6A5F80 *o; };
 struct M6A5F80 { Nd6A5F80 *head; unsigned cnt; void Erase(Nd6A5F80 *n); int *Idx(int *k); };
-struct T6A5F80 { char pad_0xad[0x50]; Nd6A5F80 *head; void GetLocalPopulationSummary(M6A5F80 *m); };
+struct T6A5F80 { char unknown_0x00[0x50]; Nd6A5F80 *head; void GetLocalPopulationSummary(M6A5F80 *m); };
 #pragma code_seg(".text$006A5F80")
 void T6A5F80::GetLocalPopulationSummary(M6A5F80 *m)
 {

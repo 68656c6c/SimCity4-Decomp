@@ -1,12 +1,10 @@
-//@@block 004E0970
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct IU_004E0970 { V1 V1 virtual void Release(); };
-struct IA { V4 virtual void Rem(unsigned id); V1 virtual void Unreg(void *p, unsigned id); };
-struct IB_004E0970 : IU_004E0970 { V1 V1 V1 V1 virtual void Detach(void *p); };
-struct IC_004E0970 { V4 V1 virtual void Stop(); };
+struct IU_004E0970 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
+struct IA { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Rem(unsigned id); virtual void vfn_0x14(); virtual void Unreg(void *p, unsigned id); };
+struct IB_004E0970 : IU_004E0970 { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void Detach(void *p); };
+struct IC_004E0970 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Stop(); };
 struct OF : IU_004E0970 { int pad[2]; IC_004E0970 c; };
 extern IA *DAT_00b43cac_004E0970;
 extern IA *DAT_00b43ccc_004E0970;

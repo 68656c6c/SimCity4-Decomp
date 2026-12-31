@@ -1,10 +1,8 @@
-//@@block 004BF2F0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct RZSb_004BF2F0 { char* b; void FUN_00407fa0(const char* s, const char* t, char* d); };
 struct RZS_004BF2F0 {
     void* vt; char* b; char* e; char* c; int x;
@@ -37,7 +35,7 @@ struct Win {
     Win* ctor99b6a5_004BF2F0();
     Win* FUN_0099b6a5();
 };
-struct Style_004BF2F0 { V1 V1 V1 virtual int fc(); V1 V1 virtual void f18(int a, int b); };
+struct Style_004BF2F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int fc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void f18(int a, int b); };
 struct Grid_004BF2F0 {
     V1
     virtual void AddRef();
@@ -60,14 +58,16 @@ struct Grid_004BF2F0 {
     virtual void f20c(int a, int b, int c, int d); // 131
     Grid_004BF2F0* FUN_009abc95(int id);
 };
-struct Mgr_004BF2F0 { V4 V1 V1 virtual void f18(int a); V1 V1 V1 virtual void f28(int a, int b); };
+struct Mgr_004BF2F0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f18(int a); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void f28(int a, int b); };
 struct Names { V16 V16 V4 V1 virtual int f94(unsigned id); };
 extern Mgr_004BF2F0* DAT_00b43ce0_004BF2F0;
 extern int DAT_00a80810_004BF2F0;
 Win* FUN_00913c46_004BF2F0();
-void* FUN_005e55e0_004BF2F0(unsigned n);
-void FUN_0090cf63_004BF2F0(void* p);
-char* FUN_0090cf54_004BF2F0(unsigned n);
+void RZSTLFree(void *block);
+void *RZSTLAlloc(unsigned size);
 int FUN_0090f574_004BF2F0(RZS_004BF2F0* s, const char* f, ...);
 unsigned FUN_0090fcef_004BF2F0(char* s);
 struct Pick_004BF2F0 {
@@ -81,7 +81,7 @@ unsigned Pick_004BF2F0::DoUserBuildingTypePick(unsigned cur)
     unsigned *end;
     {
         Win* mainw = FUN_00913c46_004BF2F0();
-        void* m = FUN_005e55e0_004BF2F0(0x128);
+        void* m = operator new(0x128);
         Win* w = m ? ((Win*)m)->FUN_0099b6a5() : 0;
         int nm;
         unsigned *it;
@@ -102,33 +102,31 @@ unsigned Pick_004BF2F0::DoUserBuildingTypePick(unsigned cur)
             t.vt = &DAT_00a80810_004BF2F0;
             if (t.b)
             {
-                FUN_0090cf63_004BF2F0(t.b);
+                RZSTLFree(t.b);
             }
         }
         w->fe0(100, 100);
         w->fd4(0x15e, 0x12c);
         w->f1ac(0x80, 0x80, 0xff);
         Style_004BF2F0* st = (Style_004BF2F0*)((char*)w + 0xd8);
-        Style_004BF2F0* c_99 = st;
-        c_99->f18(1, 1);
-        c_99->f18(2, 0);
-        c_99->f18(0x10, 1);
+        st->f18(1, 1);
+        st->f18(2, 0);
+        st->f18(0x10, 1);
         w->f190(1);
         RZS_004BF2F0 s;
         s.b = 0;
         s.e = 0;
         s.c = 0;
-        char* sp = FUN_0090cf54_004BF2F0(8);
-        char* c_193 = sp;
-        s.b = c_193;
-        s.e = c_193;
+        char* sp = (char*)RZSTLAlloc(8);
+        s.b = sp;
+        s.e = sp;
         char* c_66 = s.c;
-        s.c = c_193 + 8;
+        s.c = sp + 8;
         *sp = 0;
         void* *ps_vt = &s.vt;
         s.vt = &DAT_00a80810_004BF2F0;
         s.x = 0;
-        void* gm = FUN_005e55e0_004BF2F0(0x2e8);
+        void* gm = operator new(0x2e8);
         Grid_004BF2F0* g = 0;
         if (gm)
         {
@@ -149,8 +147,7 @@ unsigned Pick_004BF2F0::DoUserBuildingTypePick(unsigned cur)
             for (; it != end; ++it, ++idx)
             {
                 unsigned id = *it;
-                RZS_004BF2F0* a_129 = &s;
-                FUN_0090f574_004BF2F0(a_129, "0x%08x", id);
+                FUN_0090f574_004BF2F0(&s, "0x%08x", id);
                 a_152 = -1;
                 g->f1c0(0, 0x7fffffff, s.b, a_152, 1, 0);
                 {
@@ -171,10 +168,10 @@ unsigned Pick_004BF2F0::DoUserBuildingTypePick(unsigned cur)
         g->f90(idx);
         w->f38((Win*)((char*)g + 4));
         Mgr_004BF2F0* c_16 = DAT_00b43ce0_004BF2F0;
-        c_16->f28(c_99->fc(), 1);
+        c_16->f28(st->fc(), 1);
         mainw->fa4(w);
         Mgr_004BF2F0* c_84 = DAT_00b43ce0_004BF2F0;
-        c_84->f18(c_99->fc());
+        c_84->f18(st->fc());
         g->fa8(&a, &idx);
         {
             unsigned res;
@@ -192,7 +189,7 @@ unsigned Pick_004BF2F0::DoUserBuildingTypePick(unsigned cur)
             *ps_vt = &DAT_00a80810_004BF2F0;
             if (s.b)
             {
-                FUN_0090cf63_004BF2F0(s.b);
+                RZSTLFree(s.b);
             }
             return res;
         }

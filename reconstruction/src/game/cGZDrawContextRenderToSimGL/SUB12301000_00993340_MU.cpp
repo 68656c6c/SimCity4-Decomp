@@ -99,4 +99,3 @@ void cGZDrawContextRenderToSimGL_00993340::CollectRects(std::vector<DrawBatch_00
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

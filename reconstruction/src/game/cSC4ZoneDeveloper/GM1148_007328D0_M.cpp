@@ -1,4 +1,3 @@
-//@@block 007328D0
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,31 +6,60 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct IRect { int x0, y0, x1, y1; };
-struct P { V1 V1 virtual void Release(); V4 V1 V1 virtual bool Is(unsigned id); };
-struct Src { virtual bool Query(unsigned id, P **out); V4 V1 V1 V1 virtual void GetPos(cS3DVector3 *v); };
+struct P { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual bool Is(unsigned id); };
+struct Src { virtual bool Query(unsigned id, P **out);
+    virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3 *v); };
 struct Msg {
-  V4 virtual unsigned Type();
-  V4 virtual unsigned Sub();
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned Type();
+  virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual unsigned Sub();
   virtual Src *GetSrc();
-  V4 virtual int *Val();
-  V1 V1 V1 virtual unsigned Kind();
-  V4 virtual unsigned Mode();
+  virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual int *Val();
+  virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual unsigned Kind();
+  virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual unsigned Mode();
 };
 struct Cell {
-  V4 V4 virtual void Act();
-  V4 V1 virtual void GetRect(IRect *r);
-  V4 V1 V1 virtual void GetPos(int *x, int *y);
-  V1 virtual int Flags();
-  V4 V1 V1 V1 virtual int Type();
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void Act();
+  virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+  virtual void vfn_0x34();
+  virtual void GetRect(IRect *r);
+  virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+  virtual void vfn_0x4c(); virtual void vfn_0x50();
+  virtual void GetPos(int *x, int *y);
+  virtual void vfn_0x58(); virtual int Flags();
+  virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+  virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+  virtual int Type();
 };
 struct Row { Cell **b; int *e; int *c; };
-struct Obj { V1 virtual void AddRef(); V1 virtual void Init(); };
-struct NetMgr { V4 V1 virtual Obj *Make(int a, int b); };
+struct Obj { virtual void vfn_0x00(); virtual void AddRef(); virtual void vfn_0x08(); virtual void Init(); };
+struct NetMgr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Obj *Make(int a, int b); };
 extern "C" Obj *FUN_00602160();
 extern "C" NetMgr *FUN_00602680();
 struct Cx { V64 V16 V4 V4 V4 V1 V1 V1 virtual void Find(float x, float z, int *a, int *b); };
-struct Mid { V16 V4 V4 virtual void Select(Cell *c); };
-struct Has { V4 V4 V4 V1 virtual bool Check(int t); };
+struct Mid {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void Select(Cell *c); };
+struct Has {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual bool Check(int t); };
 struct Outer {
   void FUN_0072c8e0();
   void FUN_0072be50();

@@ -1,5 +1,4 @@
 #include "cIGZMessageServer.h"
-//@@block 0071DC90
 struct cGZMessage
 {
     virtual bool QueryInterface(unsigned long, void **);
@@ -162,4 +161,3 @@ bool Sim_0071DC90::Run(TimeArg_0071DC90 *arg)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

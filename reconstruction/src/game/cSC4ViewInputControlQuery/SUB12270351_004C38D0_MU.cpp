@@ -1,6 +1,3 @@
-//@@block 004C38D0
-//@@block 004CA460
-//@@block 004C5E20
 #include <stddef.h>
 #include <math.h>
 #include <new>
@@ -89,7 +86,7 @@ struct cPathColor_004C38D0 { uint8_t blue, green, red, alpha; };
 class cISTETerrain
 {
 public:
-	V4_004C38D0(0)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10_004C38D0(); virtual void vfn_0x14_004C38D0();
 	virtual float CellWidth();                          // +0x18
 	virtual int CellCountX();                          // +0x1c
@@ -98,7 +95,9 @@ public:
 	virtual void vfn_0x30_004C38D0();
 	virtual float GetAltitude(float x, float z);          // +0x34
 	virtual void vfn_0x38_004C38D0(); virtual void vfn_0x3c_004C38D0();
-	V4_004C38D0(4) V4_004C38D0(5) V4_004C38D0(6)
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70_004C38D0();
 	virtual float GetSeaLevel();                          // +0x74
 };
@@ -156,7 +155,7 @@ public:
 class cISC4RouteOwner_004C38D0
 {
 public:
-	V4_004C38D0(0)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual cISC4RouteOccupant_004C38D0 *AsRouteOccupant();        // +0x10
 };
 
@@ -172,7 +171,9 @@ struct cRouteOwnerIterator_004C38D0
 class cISC4LotManager_004C38D0
 {
 public:
-	V4_004C38D0(0) V4_004C38D0(1) V4_004C38D0(2)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30_004C38D0(); virtual void vfn_0x34_004C38D0(); virtual void vfn_0x38_004C38D0();
 	virtual cRouteOwnerIterator_004C38D0 *GetOwners();             // +0x3c
 };
@@ -182,7 +183,10 @@ typedef std::list<cISC4RouteOwner_004C38D0 *, ListAlloc_004C38D0<cISC4RouteOwner
 class cISC4NeighborsSimulator_004C38D0
 {
 public:
-	V4_004C38D0(0) V4_004C38D0(1) V4_004C38D0(2) V4_004C38D0(3)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void GetAllConnections(OwnerList_004C38D0 &owners);            // +0x40
 };
 extern cISC4NeighborsSimulator_004C38D0 *gNeighborsSimulator_004C38D0;          // 0x00B43D8C
@@ -190,11 +194,13 @@ extern cISC4NeighborsSimulator_004C38D0 *gNeighborsSimulator_004C38D0;          
 class cISC4PathInfo_004C38D0
 {
 public:
-	V4_004C38D0(0)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10_004C38D0();
 	virtual const PathPoints_004C38D0 *GetBestPath(int kind, uint8_t entryEdge, uint8_t exitEdge, const cS3DVector3_004C38D0 &from, int, int);   // +0x14
 	virtual void vfn_0x18_004C38D0(); virtual void vfn_0x1c_004C38D0();
-	V4_004C38D0(2) V4_004C38D0(3) V4_004C38D0(4)
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50_004C38D0(); virtual void vfn_0x54_004C38D0();
 	virtual void GetPathMidpoint(const PathPoints_004C38D0 *path, cS3DVector3_004C38D0 &middle);   // +0x58
 };
@@ -221,7 +227,9 @@ struct cOccupantNode_004C38D0
 class cISC4TrafficNetwork_004C38D0
 {
 public:
-	V4_004C38D0(0) V4_004C38D0(1) V4_004C38D0(2)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30_004C38D0(); virtual void vfn_0x34_004C38D0();
 	virtual cOccupantNode_004C38D0 *SafeGetTileInfoAtCell(int cellX, int cellZ);   // +0x38
 };
@@ -230,7 +238,13 @@ extern cISC4TrafficNetwork_004C38D0 *gTrafficNetwork_004C38D0;            // 0x0
 class cISC4TrafficSimulator_004C38D0
 {
 public:
-	V4_004C38D0(0) V4_004C38D0(1) V4_004C38D0(2) V4_004C38D0(3) V4_004C38D0(4) V4_004C38D0(5) V4_004C38D0(6)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70_004C38D0();
 	virtual const CompressedRoute_004C38D0 *GetFerryRouteBetweenTiles(int fromX, int fromZ, int toX, int toZ);   // +0x74
 };
@@ -598,4 +612,3 @@ void cSC4ViewInputControlQuery_004C38D0::ShowRoute(cISC4RouteOccupant_004C38D0 *
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

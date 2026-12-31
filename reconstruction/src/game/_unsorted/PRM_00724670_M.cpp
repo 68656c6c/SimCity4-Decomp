@@ -1,4 +1,3 @@
-typedef unsigned int undefined4;
 void __fastcall FUN_00724670(int *arg1, int _edx, int arg2);
 
 #pragma code_seg(".text$00724670")
@@ -11,7 +10,7 @@ void __fastcall FUN_00724670(int *arg1, int _edx, int arg2)
     if (i1 == 0)
     {
         *arg1 = arg2;
-        *(undefined4 *)(arg2 + 0x14) = 0;
+        *(unsigned int *)(arg2 + 0x14) = 0;
         return;
     }
     if (*(float *)(arg2 + 0xc) < *(float *)(i1 + 0xc))
@@ -28,7 +27,7 @@ void __fastcall FUN_00724670(int *arg1, int _edx, int arg2)
             if (i2 == 0)
             {
                 *(int *)(i1 + 0x14) = arg2;
-                *(undefined4 *)(arg2 + 0x14) = 0;
+                *(unsigned int *)(arg2 + 0x14) = 0;
                 return;
             }
             i3 = *(int *)(i1 + 0x14);

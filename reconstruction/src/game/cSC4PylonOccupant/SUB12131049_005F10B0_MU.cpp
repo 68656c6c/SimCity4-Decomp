@@ -1,4 +1,3 @@
-//@@block 005F10B0
 struct G165_A_005F10B0_005F10B0 {
     virtual void v0_005F10B0(); virtual void v1_005F10B0(); virtual void v2_005F10B0(); virtual void v3(); virtual void v4(); virtual void v5_005F10B0(); virtual void v6_005F10B0(); virtual void v7_005F10B0(); virtual void v8_005F10B0(); virtual void v9_005F10B0();
     virtual void v10_005F10B0(); virtual void v11_005F10B0(); virtual void v12_005F10B0(); virtual void v13_005F10B0(); virtual void v14_005F10B0(); virtual void v15_005F10B0(); virtual void v16_005F10B0(); virtual void v17_005F10B0(); virtual void v18_005F10B0(); virtual void v19_005F10B0();
@@ -25,9 +24,9 @@ extern G165_B_005F10B0_005F10B0 *DAT_00b43dd0_005F10B0;
 struct VB165_005F10B0 { int x; };
 struct BB165_005F10B0 : virtual VB165_005F10B0 { };
 struct P0165_005F10B0 {
-    char pad_0xad0[8];
+    char unknown_0x00[8];
     G165_C_005F10B0_005F10B0 c;
-    char pad_0xad1[0x37 - 8 - 4];
+    char unknown_0x0c[0x37 - 8 - 4];
     unsigned char fl;
     char pad_0x38[0x40 - 0x38];
 };
@@ -68,4 +67,3 @@ bool G165_T_005F10B0_005F10B0::Fn(unsigned char want)
     return r;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -1,14 +1,10 @@
-//@@block 00649910
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Obj_9910 { V4 V4 virtual void Get(unsigned *, unsigned *); };
+struct Obj_9910 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void Get(unsigned *, unsigned *); };
 struct E_9910 { Obj_9910 *o; char pad_u1[5]; char flag; char pad_0xa[0x2c - 10]; };
 struct S_9910 {
-    char pad_0xad[0xac]; E_9910 *b, *e; char pad_0xb4[0xc8 - 0xb4]; unsigned lo, hi;
+    char unknown_0x00[0xac]; E_9910 *b, *e; char pad_0xb4[0xc8 - 0xb4]; unsigned lo, hi;
     void F(Obj_9910 *o, bool chk);
 };
 #pragma code_seg(".text$00649910")

@@ -42,4 +42,3 @@ unsigned short lib_A2B380(const unsigned char *p)
 	return (unsigned short)v;
 }
 #pragma code_seg()
-// submitted: m3-a; model opus

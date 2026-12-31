@@ -28,7 +28,7 @@ struct cSC4Rect_007D6540
 class cISTETerrain_007D6540 : public cIGZUnknown    // 0x00B43CF8
 {
 public:
-	SLOT_007D6540(0x0c) SLOT_007D6540(0x10) SLOT_007D6540(0x14)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual float GetCellSize();                                                 // +0x18
 	virtual int CellCountX();                                                 // +0x1c
 	virtual int CellCountZ();                                                 // +0x20
@@ -53,7 +53,8 @@ struct cViewState_007D6540
 class cGraphicsOptions_007D6540
 {
 public:
-	SLOT4_007D6540(0x0) SLOT_007D6540(0x10) SLOT_007D6540(0x14) SLOT_007D6540(0x18)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual int GetLevel(int option);                                            // +0x1c
 	char pad_0x04[0x20];
 	struct sSettings_007D6540 { char pad_0x000[0x10c]; float lightChangeThreshold; } *settings;    // +0x24
@@ -61,7 +62,11 @@ public:
 class cISC4App_007D6540
 {
 public:
-	SLOT4_007D6540(0x0) SLOT4_007D6540(0x1) SLOT4_007D6540(0x2) SLOT4_007D6540(0x3) SLOT4_007D6540(0x4)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50();
 };
 
@@ -69,9 +74,11 @@ struct sZoomRotation_007D6540 { int zoom, rotation; };
 class cIGZMessage2_007D6540 : public cIGZUnknown
 {
 public:
-	SLOT_007D6540(0x0c)
+	virtual void vfn_0x0c();
 	virtual uint32_t GetType();                                                  // +0x10
-	SLOT_007D6540(0x14) SLOT_007D6540(0x18) SLOT_007D6540(0x1c) SLOT4_007D6540(0x2) SLOT_007D6540(0x30) SLOT_007D6540(0x34) SLOT_007D6540(0x38)
+	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+	virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual sZoomRotation_007D6540 *GetData();                                            // +0x3c
 };
 class cIGZMessage2                  // 0x2c bytes
@@ -79,14 +86,15 @@ class cIGZMessage2                  // 0x2c bytes
 public:
 	cIGZMessage2();                                                       // 0x009134D6
 	static void *operator new(uint32_t size);                                    // 0x009133DA
-	SLOT_007D6540(0x00)
+	virtual void vfn_0x00();
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	SLOT_007D6540(0x0c) SLOT_007D6540(0x10)
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void SetType(uint32_t type);                                         // +0x14
-	SLOT_007D6540(0x18) SLOT_007D6540(0x1c) SLOT_007D6540(0x20) SLOT_007D6540(0x24) SLOT_007D6540(0x28)
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28();
 	virtual void SetData1(float data)   ;                                        // +0x2c
-	SLOT4_007D6540(0x3)
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void SetData2(float data)   ;                                        // +0x40
 	char pad_0x04[0x28];
 };
@@ -103,7 +111,7 @@ void GetRectFromMessage_007D6540(cIGZMessage2_007D6540 *message, cSC4Rect_007D65
 class cIGZMessageTarget2_007D6540
 {
 public:
-	SLOT_007D6540(0x00) SLOT_007D6540(0x04) SLOT_007D6540(0x08)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual bool DoMessage(cIGZMessage2_007D6540 *message);                               // +0x0c
 };
 
@@ -247,4 +255,3 @@ bool cSC4LightingManager_007D6540::DoMessage(cIGZMessage2_007D6540 *message)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

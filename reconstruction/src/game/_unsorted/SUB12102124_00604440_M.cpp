@@ -24,4 +24,3 @@ void OrBitRect(unsigned* dst, const unsigned* src, int pitch, const cBitRect* r)
         }
     }
 }
-// submitted: noratheexplora; model claude-opus-5-5

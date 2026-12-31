@@ -1,4 +1,3 @@
-//@@block 00761B70
 // The vertex numbers are long: the binary uses the deque copies 0x745980 (map set-up) and 0x6DB440 (clear) together; signed
 // because 0x761A00 divides them with idiv.
 #include <deque>
@@ -128,4 +127,3 @@ void cSTEWaterRipple_00761B70::DetectShores()
 	mTerrain->ClearVertexFlags(kVisited);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

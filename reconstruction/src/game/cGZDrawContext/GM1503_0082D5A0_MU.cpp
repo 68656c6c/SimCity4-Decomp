@@ -1,4 +1,3 @@
-//@@block 0082D5A0
 #include <math.h>
 #include <stdlib.h>
 #include <vector>
@@ -20,7 +19,7 @@ class cGZDrawContext_0082D5A0
 public:
 	void RasterizeCubicBezier(const float *points, int count);
 	void RasterizeLineFixedPt_0082D5A0(int x0, int y0, int x1, int y1);
-	char pad_0xad0[0x28];
+	char unknown_0x00[0x28];
 	cISpanSink_0082D5A0 *sink;
 	char pad_0x2c[0xb8 - 0x2c];
 	std::vector<unsigned int> spanBuffer;

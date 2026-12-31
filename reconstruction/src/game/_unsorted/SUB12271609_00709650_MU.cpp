@@ -6,13 +6,12 @@
 #include <set>
 #include <vector>
 #include "cISC4GrowthDeveloper.h"
-#define SLOT_00709650(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
-#define SLOT4_00709650(n) SLOT_00709650(n##0) SLOT_00709650(n##4) SLOT_00709650(n##8) SLOT_00709650(n##c)
+// slots are named after their vtable offset
 
 class cISC4LotConfiguration_00709650
 {
 public:
-	SLOT_00709650(0) SLOT_00709650(4)
+	virtual void vfn_0x0(); virtual void vfn_0x4();
 	virtual unsigned int Release();                       // +0x08
 };
 struct SC4LotConfigurationHash_00709650
@@ -24,14 +23,14 @@ typedef std::hash_set<cISC4LotConfiguration_00709650 *, SC4LotConfigurationHash_
 class cISC4LotConfigurationFilter_00709650
 {
 public:
-	SLOT_00709650(0) SLOT_00709650(4) SLOT_00709650(8)
+	virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8();
 	virtual int IsLotConfigurationIncluded_00709650(cISC4LotConfiguration_00709650 *configuration);   // +0x0c
 };
 class cDeveloperFilter_00709650 : public cISC4LotConfigurationFilter_00709650   // vtable 0x00AB30DC
 {
 public:
 	cDeveloperFilter_00709650(cISC4GrowthDeveloper *developer) : wealth(developer->GetWealth()), purpose(developer->GetPurpose()) {}
-	SLOT_00709650(0) SLOT_00709650(4) SLOT_00709650(8)
+	virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8();
 	virtual int IsLotConfigurationIncluded_00709650(cISC4LotConfiguration_00709650 *configuration);   // 0x00704950
 	int wealth, purpose;
 };
@@ -39,9 +38,12 @@ public:
 class cISC4LotConfigurationManager_00709650
 {
 public:
-	SLOT4_00709650(0) SLOT4_00709650(1) SLOT_00709650(20)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20();
 	virtual int GetLotConfigurationsByFilter(tConfigurationTable_00709650 &configurations, cISC4LotConfigurationFilter_00709650 *filter);   // +0x24
-	SLOT_00709650(28) SLOT_00709650(2c) SLOT4_00709650(3) SLOT_00709650(40) SLOT_00709650(44)
+	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
 	virtual void RegisterLotConfigurationFilter(cISC4LotConfigurationFilter_00709650 *filter);   // +0x48
 };
 
@@ -110,4 +112,3 @@ int cSC4TractDeveloper_00709650::FindConfigurations()
 	return best;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

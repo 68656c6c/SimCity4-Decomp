@@ -1,4 +1,3 @@
-//@@block 004D9E80
 struct gm1261_F_B { gm1261_F_B(); virtual ~gm1261_F_B(); virtual void b1(); int m4; int m8; unsigned mC; int m10[6]; };
 struct gm1261_F_X : gm1261_F_B {
     gm1261_F_X();

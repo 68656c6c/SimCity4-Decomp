@@ -1,4 +1,3 @@
-//@@block 00526E60
 #include <vector>
 struct O_6E60_00526E60 { virtual void v0_00526E60(); virtual void v1_00526E60(); virtual void v2(); };
 struct N_6E60_00526E60 { N_6E60_00526E60 *next; O_6E60_00526E60 *val; };
@@ -28,7 +27,7 @@ struct It_6E60_00526E60
     }
 };
 struct H_6E60_00526E60 { void Begin_004B0390(It_6E60_00526E60 *); void Fin_008EBA60(); };
-struct S_6E60_00526E60 { char pad_0xad[0xa08]; H_6E60_00526E60 h; void F(); };
+struct S_6E60_00526E60 { char unknown_0x00[0xa08]; H_6E60_00526E60 h; void F(); };
 #pragma code_seg(".text$00526E60")
 void S_6E60_00526E60::F()
 {

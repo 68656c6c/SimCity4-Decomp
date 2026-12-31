@@ -42,4 +42,3 @@ StreamPos_009EA730 WideFileBuf_009EA730::SeekPos(StreamPos_009EA730 pos, int mod
 	return StreamPos_009EA730(-1, 0);
 }
 #pragma code_seg()
-// submitted: noratheexplora

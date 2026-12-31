@@ -87,4 +87,3 @@ int MpegDecoder_00A69AD0::DecodePair(HuffTable_00A69AD0 *h, int *x, int *y, int 
     return error;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

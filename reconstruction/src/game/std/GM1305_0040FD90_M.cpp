@@ -1,5 +1,4 @@
-//@@block 0040FD90
-void *__cdecl G1305_Alloc_0090cf54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct G1305R_40FD90 { virtual void v0(); virtual void AddRef(); virtual void Release(); };
 struct G1305E_40FD90 { G1305R_40FD90 *p; int a, b, c; };
 G1305E_40FD90 *__cdecl G1305_Copy_40ddf0(G1305E_40FD90 *f, G1305E_40FD90 *l, G1305E_40FD90 *d, const bool *tag);
@@ -15,7 +14,7 @@ void G1305V_40FD90::Ovf(G1305E_40FD90 *pos, const G1305E_40FD90 &x, int tag, uns
 {
     unsigned sz = finish - start;
     unsigned len = sz + Max(sz, fill);
-    G1305E_40FD90 *ns = len ? (G1305E_40FD90 *)G1305_Alloc_0090cf54(len * 16) : 0;
+    G1305E_40FD90 *ns = len ? (G1305E_40FD90 *)RZSTLAlloc(len * 16) : 0;
     G1305E_40FD90 *nf = G1305_Copy_40ddf0(start, pos, ns, &atend);
     if (fill == 1) {
         if (nf) {

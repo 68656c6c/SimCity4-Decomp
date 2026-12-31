@@ -1,4 +1,3 @@
-//@@block 006AFDA0
 #include <list>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -11,10 +10,23 @@
 struct RC6a_006AFDA0 { virtual void QI_006AFDA0(); virtual void AddRef(); virtual void Release(); };
 struct Lsn6a_006AFDA0 { int vt; };
 struct View6a_006AFDA0 : RC6a_006AFDA0 { V32 V8 V4 V1 virtual void Remove(std::list<int>* l); };
-struct Cb6a_006AFDA0 : RC6a_006AFDA0 { V16 V1 virtual void Unhook(Lsn6a_006AFDA0* l); };
-struct Snd6a_006AFDA0 { V4 virtual void Play(unsigned id); V2 V1 virtual void Stop(Lsn6a_006AFDA0* l, unsigned id); };
-struct Msg6a_006AFDA0 { V4 V2 virtual void Unreg(Lsn6a_006AFDA0* l, unsigned id); };
-struct Kb6a_006AFDA0 { V8 V1 virtual void Drop(unsigned id); };
+struct Cb6a_006AFDA0 : RC6a_006AFDA0 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c();
+    virtual void Unhook(Lsn6a_006AFDA0* l); };
+struct Snd6a_006AFDA0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Play(unsigned id); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void Stop(Lsn6a_006AFDA0* l, unsigned id); };
+struct Msg6a_006AFDA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Unreg(Lsn6a_006AFDA0* l, unsigned id); };
+struct Kb6a_006AFDA0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void Drop(unsigned id); };
 extern Snd6a_006AFDA0* g_snd_b43cac_006AFDA0;
 extern Msg6a_006AFDA0* g_msg_b43ccc_006AFDA0;
 extern Kb6a_006AFDA0* g_kb_b43cb0_006AFDA0;

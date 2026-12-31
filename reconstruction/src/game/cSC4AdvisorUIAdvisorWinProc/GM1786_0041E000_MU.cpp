@@ -1,13 +1,11 @@
-//@@block 0041E000
 #include <list>
 #include <set>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Adv_0041E000 {
-    V1 virtual void AddRef(); virtual void Release();
-    V4 V4 V1 V1 V1 virtual void SetMood(unsigned __int64 v);
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void SetMood(unsigned __int64 v);
     virtual char HasMood(int);
 };
 struct RP41_0041E000 {
@@ -18,7 +16,11 @@ struct RP41_0041E000 {
 };
 typedef std::set<Adv_0041E000 *> Tree41_0041E000;
 namespace _STL { template<> void _Rb_tree<Adv_0041E000 *, Adv_0041E000 *, _Identity<Adv_0041E000 *>, less<Adv_0041E000 *>, allocator<Adv_0041E000 *> >::_M_erase(_Rb_tree_node<Adv_0041E000 *> *); }
-struct Src41_0041E000 { V4 V4 V1 V1 virtual const Tree41_0041E000 *GetMessages(); };
+struct Src41_0041E000 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual const Tree41_0041E000 *GetMessages(); };
 struct Win41_0041E000 {
     char pad_u1[0x60];
     std::list<RP41_0041E000> list;

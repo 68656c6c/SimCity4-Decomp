@@ -12,7 +12,7 @@ struct G153P_0075FA70 {
     void F0075f9e0(int a);
 };
 struct G153_0075FA70 {
-    char pad_0xad[4];
+    char unknown_0x00[4];
     char f4;
     bool DoMessage(G153Msg_0075FA70 *m);
 };

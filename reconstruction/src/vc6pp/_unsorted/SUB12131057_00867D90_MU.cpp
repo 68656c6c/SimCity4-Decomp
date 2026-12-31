@@ -27,4 +27,3 @@ int __cdecl G170C_00867D90_00867D90(int x)
 	return ((DAT_00b108f8_00867D90[x] + 0x100) * scale) >> 8;
 }
 #pragma code_seg()
-// submitted: noratheexplora

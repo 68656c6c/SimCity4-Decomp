@@ -22,4 +22,3 @@ int FUN_00865610(int ctx, int *args)
     return ret;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

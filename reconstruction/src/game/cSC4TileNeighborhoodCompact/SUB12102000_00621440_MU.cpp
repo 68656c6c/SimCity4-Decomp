@@ -9,4 +9,3 @@ struct S621440_00621440 {
 };
 
 void S621440_00621440::F() { for (int i = 0; i < 4; i++) SetC_00621440(i, Get(i) & 7); }
-// submitted: noratheexplora

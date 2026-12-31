@@ -3,10 +3,6 @@
 // a map of id -> object at +8 with a cursor at +0x14. Member names inferred.
 #include "gzcom.h"
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 struct RbNode { uint32_t color; RbNode *parent; RbNode *left; RbNode *right; uint32_t key; uint32_t val; };
 struct SetIt { RbNode *n; SetIt(RbNode *x) : n(x) {} SetIt(const SetIt &o) : n(o.n) {} };
 struct cMapRec
@@ -17,9 +13,7 @@ struct cMapRec
 	RbNode *Find(const uint32_t &k);   // 0x0098129C
 	void Erase(SetIt it);              // 0x00939380
 };
-class cIDst : public Fill<1>
-{
-public:
+class cIDst {  public:virtual void vfn_0x00() = 0;
 	virtual bool Put(uint32_t v) = 0;   // +4
 };
 class cIDtor { public: virtual ~cIDtor(); };

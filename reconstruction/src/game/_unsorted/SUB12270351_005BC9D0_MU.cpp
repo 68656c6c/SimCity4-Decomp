@@ -57,4 +57,3 @@ cDescription_005BC9D0::cDescription_005BC9D0()
 {
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

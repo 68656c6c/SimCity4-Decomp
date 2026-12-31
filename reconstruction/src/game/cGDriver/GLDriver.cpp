@@ -1377,4 +1377,3 @@ void cGDriver::SetVideoMode(int32_t index, void *windowProc, bool showWindow, bo
 
 #pragma code_seg()
 }  // namespace nSGLGL
-// submitted: alfrothull; model claude-opus-5-6

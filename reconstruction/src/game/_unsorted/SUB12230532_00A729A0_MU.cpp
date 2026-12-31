@@ -7,5 +7,3 @@ struct Float3Default_00A729A0 {
 #pragma code_seg(".text$00A729A0")
 __declspec(selectany) Float3Default_00A729A0 DAT_00b229b8[16];
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5
-// submitted: ploppable-llama; model claude-opus-5-5

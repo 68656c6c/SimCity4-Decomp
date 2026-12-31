@@ -81,4 +81,3 @@ bool gNeighborDealAdviceDetokenizerFunction_00421880(cIGZString &token, cIGZStri
 	return done;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

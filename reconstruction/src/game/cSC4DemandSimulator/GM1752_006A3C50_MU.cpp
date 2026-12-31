@@ -1,10 +1,11 @@
-//@@block 006A3C50
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 typedef unsigned short ushort; typedef unsigned int uint;
-struct St_006A3C50 { V4 V1 V1 V1 virtual void s7(ushort*); V1 virtual void s9(uint*); V1 V1 virtual void s12(void*); V4 V1 virtual char s18(); };
+struct St_006A3C50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void s7(ushort*); virtual void vfn_0x20(); virtual void s9(uint*); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void s12(void*);
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44();
+    virtual char s18(); };
 struct DM_006A3C50 { int* FUN_00497a00(uint* key); };
 struct FM_006A3C50 { int* FUN_006a3170(uint* key); };
 struct DS_006A3C50 {

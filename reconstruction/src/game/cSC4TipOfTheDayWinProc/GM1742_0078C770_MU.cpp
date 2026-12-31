@@ -1,5 +1,4 @@
 #include <vector>
-//@@block 0078C770
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();

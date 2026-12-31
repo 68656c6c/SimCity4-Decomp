@@ -41,4 +41,3 @@ int cS3DTransformNode_007FD950::SetDirection(const cS3DVector3_007FD950 *newDire
 	return 2;                                             // eax holds 2 at the return
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,4 +1,3 @@
-//@@block 007E8E40
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -8,13 +7,19 @@
 struct Pt_7E_007E8E40 { long x, y; };
 struct B2_7E_007E8E40 { V64 V4 V1 virtual void f114(); virtual void f118(); virtual bool f11c(); V16 V4 virtual void f170(); };
 struct W_7E_007E8E40 {
-    V4 V1 V1 virtual void f18(void*); V1 virtual void f20(void*); V1 V1 V1 virtual void f30(int); V1 V1 virtual void f3c(Pt_7E_007E8E40*);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f18(void*); virtual void vfn_0x1c(); virtual void f20(void*);
+        virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+        virtual void f30(int);
+        virtual void vfn_0x34(); virtual void vfn_0x38();
+        virtual void f3c(Pt_7E_007E8E40*);
     B2_7E_007E8E40 b;
 };
 struct ENode_7E_007E8E40 { ENode_7E_007E8E40* next; ENode_7E_007E8E40* prev; int d0, d1; char a[0x14]; char b[0x14]; int n; };
 struct IPick_7E_007E8E40 { V16 V16 V1 V1 virtual void f88(void*, long*, long*); };
 struct View_7E_007E8E40 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     char m0c[4];
     IPick_7E_007E8E40* m10;
     char pad_0x14[0x3d8 - 0x14];

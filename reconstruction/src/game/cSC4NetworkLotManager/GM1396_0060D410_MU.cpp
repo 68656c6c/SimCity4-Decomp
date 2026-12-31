@@ -1,19 +1,39 @@
-//@@block 0060D410
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 void RZFree887_0060D410(void*);
-struct LotObj887_0060D410 { unsigned char type; unsigned char flags; char pad_0xad[0x32]; };
+struct LotObj887_0060D410 { unsigned char type; unsigned char flags; char unknown_0x02[0x32]; };
 struct LotObjVec887_0060D410 { LotObj887_0060D410* b; LotObj887_0060D410* e; LotObj887_0060D410* c; };
-struct ILot887_0060D410 { V1 V1 V1 virtual void* GetOcc(); V1 virtual LotObjVec887_0060D410* GetObjs(); };
+struct ILot887_0060D410 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void* GetOcc(); virtual void vfn_0x10(); virtual LotObjVec887_0060D410* GetObjs(); };
 struct UVec887_0060D410 { unsigned* b; unsigned* e; unsigned* c; __forceinline UVec887_0060D410() { b = 0; e = 0; c = 0; } __forceinline ~UVec887_0060D410() { if (b) RZFree887_0060D410(b); } };
-struct ILC887_0060D410 { V16 V4 V4 V1 V1 V1 virtual void GetIDs(LotObj887_0060D410*, UVec887_0060D410*); };
-struct IOcc887_0060D410 { V16 V4 V4 V4 virtual void SetIndex(unsigned); };
-struct IOM887_0060D410 { V16 V1 virtual IOcc887_0060D410* Create(unsigned, cS3DVector3*, int); };
+struct ILC887_0060D410 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void GetIDs(LotObj887_0060D410*, UVec887_0060D410*); };
+struct IOcc887_0060D410 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void SetIndex(unsigned); };
+struct IOM887_0060D410 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
+    virtual IOcc887_0060D410* Create(unsigned, cS3DVector3*, int); };
 struct IHandler887_0060D410 { V16 V16 V4 virtual void Add(void*); };
 struct Rand887_0060D410 { unsigned Uniform(unsigned); };
 extern IOM887_0060D410* g_b43d80_0060D410;
@@ -22,7 +42,9 @@ extern IHandler887_0060D410* g_b43d54_0060D410;
 extern Rand887_0060D410 g_b44870_0060D410;
 extern float g_b44868_0060D410;
 struct NLM887_0060D410 {
-  V4 V4 virtual void CreateNet_0060D410(ILot887_0060D410*, unsigned, unsigned);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void CreateNet_0060D410(ILot887_0060D410*, unsigned, unsigned);
   void GetPos_0060D410(ILot887_0060D410*, LotObj887_0060D410*, cS3DVector3*, int*);
   void CreateLotObjects(ILot887_0060D410* lot);
 };
@@ -46,8 +68,7 @@ void NLM887_0060D410::CreateLotObjects(ILot887_0060D410* lot)
                 if (n)
                 {
                     unsigned nc1 = g_b44870_0060D410.Uniform(n);
-                    unsigned a_15 = ids.b[nc1];
-                    CreateNet_0060D410(lot, i, a_15);
+                    CreateNet_0060D410(lot, i, ids.b[nc1]);
                 }
             }
             else
@@ -85,9 +106,3 @@ void NLM887_0060D410::CreateLotObjects(ILot887_0060D410* lot)
     }
 }
 #pragma code_seg()
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4NetworkLotManager/GM1396_0060D410_MU.cpp

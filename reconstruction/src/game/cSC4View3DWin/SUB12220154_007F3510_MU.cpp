@@ -14,9 +14,11 @@ double RZStringToDoubleA_007F3510(const char *text);   // 0x0090FC5B
 class cIGZCheatArguments_007F3510   // TODO(layout): only the two slots used here
 {
 public:
-	SLOT_007F3510(00) SLOT_007F3510(04) SLOT_007F3510(08)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual int GetCount();                            // +0x0c
-	SLOT4_007F3510(1) SLOT4_007F3510(2) SLOT4_007F3510(3)
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual const cRZString &GetArgument(int index);   // +0x40
 };
 
@@ -120,7 +122,7 @@ public:
 class cISC4OccupantFilter : public cIGZUnknown
 {
 public:
-	SLOT_007F3510(0c) SLOT_007F3510(10)
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual uint32_t GetType();                        // +0x14
 };
 class cFilterInterface0x4_007F3510
@@ -288,4 +290,3 @@ bool cSC4View3DWin_007F3510::ProcessCheatCode(uint32_t cheat, cIGZCheatArguments
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

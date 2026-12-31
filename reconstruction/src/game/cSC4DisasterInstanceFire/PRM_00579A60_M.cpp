@@ -61,4 +61,3 @@ int cSC4DisasterInstanceFire_00579A60::GetFireCountInCellRect(const sRect_00579A
 	return count;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

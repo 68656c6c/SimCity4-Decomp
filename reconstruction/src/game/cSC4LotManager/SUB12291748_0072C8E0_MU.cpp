@@ -117,4 +117,3 @@ void cSC4ZoneDeveloper_0072C8E0::CreateAllLots()
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,4 +1,3 @@
-//@@block 00683AF0
 struct A83_00683AF0 { virtual void s0_00683AF0() = 0; virtual void s1() = 0; virtual void s2() = 0; virtual void s3_00683AF0() = 0; virtual void s4_00683AF0() = 0; virtual void s5() = 0; };
 struct RC83_00683AF0 { int rc; RC83_00683AF0(); virtual void r0_00683AF0(); };
 struct M83_00683AF0 { int a[4]; M83_00683AF0(int *); };
@@ -23,7 +22,3 @@ char __fastcall FUN_00683af0_00683AF0(int *t, int _edx, C83_00683AF0 **out)
     return r;
 }
 #pragma code_seg()
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

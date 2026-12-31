@@ -1,4 +1,3 @@
-//@@block 00457250
 #include <list>
 #include <string>
 struct __declspec(novtable) IStr1287_00457250 { virtual void f0() = 0; };

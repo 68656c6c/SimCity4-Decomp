@@ -61,4 +61,3 @@ void __cdecl FUN_00837E40(const unsigned *spans, int spanCount, cGZBufferSurface
     } while (--spanCount);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

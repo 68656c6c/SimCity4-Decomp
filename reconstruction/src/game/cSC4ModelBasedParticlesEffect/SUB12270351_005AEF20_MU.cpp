@@ -20,9 +20,6 @@ struct cS3DTransform_005AEF20
 	float scale;                                                // +0x34
 };
 
-#define SLOT_005AEF20(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
-#define SLOT4_005AEF20(n) SLOT_005AEF20(n##0) SLOT_005AEF20(n##4) SLOT_005AEF20(n##8) SLOT_005AEF20(n##c)
-
 extern cISC4EffectsManager *DAT_00b43d1c_005AEF20;
 // by value: the binary holds the pointer in a register while it builds the name (also in 0x005AF390)
 inline cISC4EffectsManager *GetEffectsManager_005AEF20() { return DAT_00b43d1c_005AEF20; }
@@ -92,7 +89,10 @@ public:
 class cIParticleHandler_005AEF20
 {
 public:
-	SLOT4_005AEF20(0) SLOT4_005AEF20(1) SLOT4_005AEF20(2) SLOT_005AEF20(30) SLOT_005AEF20(34) SLOT_005AEF20(38)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual tModelParticle_005AEF20 *CreateParticle();                   // +0x3c
 };
 
@@ -139,4 +139,3 @@ tModelParticle_005AEF20 *cSC4ModelBasedParticlesEffect_005AEF20::CreateParticle(
 	return particle;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

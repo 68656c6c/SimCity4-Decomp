@@ -10,4 +10,3 @@ void DestroyRange_00A6D906(TableOwner_00A6D906* first, TableOwner_00A6D906* last
     for (; first != last; ++first)
         first->~TableOwner_00A6D906();
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

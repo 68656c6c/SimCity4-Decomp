@@ -163,4 +163,3 @@ bool cDib_008F3640::Draw(int x, int y, int cw, int ch)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

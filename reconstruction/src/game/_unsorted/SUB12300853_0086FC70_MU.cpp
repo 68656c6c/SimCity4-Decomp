@@ -5,4 +5,3 @@
 #pragma code_seg(".text$0086FC70")
 SC4_DEFINE_SAMPLES_TO_FLOAT(FUN_0086FC70)
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

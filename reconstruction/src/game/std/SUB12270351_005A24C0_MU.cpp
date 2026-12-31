@@ -1,4 +1,3 @@
-//@@block 005A24C0
 #include <map>
 #include <vector>
 
@@ -58,4 +57,3 @@ void cBindingCommand_005A24C0::Parse(TokenVector_005A24C0 &tokens, cEffectParseS
 	state.bindings.insert(BindingMap_005A24C0::value_type(name, binding));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

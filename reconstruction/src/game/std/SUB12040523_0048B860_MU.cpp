@@ -1,13 +1,14 @@
-//@@block 0048B860
 #include <hash_set>
 #include <vector>
 typedef std::hash_set<unsigned long> HS_0048B860;
 struct Ob_0048B860 { char pad_u1[0x3c]; float f; };
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Mgr_0048B860 { V4 V1 V1 V1 virtual Ob_0048B860 *Get(unsigned long id); V4 V1 V1 virtual int Collect(HS_0048B860 *h, unsigned long id); };
+struct Mgr_0048B860 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Ob_0048B860 *Get(unsigned long id);
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual int Collect(HS_0048B860 *h, unsigned long id); };
 extern Mgr_0048B860 *DAT_00b43d80_0048B860;
 #pragma code_seg(".text$0048B860")
 void __stdcall GetMaxFootprintForFloraFamilies_0048B860(std::vector<unsigned long> *ids, float *r)
@@ -53,5 +54,3 @@ void __stdcall GetMaxFootprintForFloraFamilies_0048B860(std::vector<unsigned lon
         }
     }
 }
-
-// submitted: wave25-a; model claude-opus-5-5

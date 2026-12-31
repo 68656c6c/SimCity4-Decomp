@@ -1,7 +1,4 @@
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_00532190 { T v; W_prmw_00532190() {} W_prmw_00532190(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00532190 &operator=(T x) { v = x; return *this; } };
-// ---- end generated types ----
-//@@block 00532190
 struct Z53_00532190 { int a, b, c; __forceinline Z53_00532190(int v) : a(v), b(v), c(v) {} Z53_00532190(const Z53_00532190 &o) : a(o.a), b(o.b), c(o.c) {} };
 struct R53_00532190 { virtual void v0_00532190(); virtual void v1_00532190(); virtual void Release(); };
 extern unsigned G53_00532190;

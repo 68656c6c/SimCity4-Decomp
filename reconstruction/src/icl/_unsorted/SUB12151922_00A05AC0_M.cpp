@@ -101,5 +101,3 @@ GABOUT *__stdcall gen1_A05AC0(void)
 	return a;
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: when jp2enc/jp2dec are missing the best draft cleared only canimport/canexport; the original clears all import/export capability bits (importpacked, import8, import32 and the export ones too)

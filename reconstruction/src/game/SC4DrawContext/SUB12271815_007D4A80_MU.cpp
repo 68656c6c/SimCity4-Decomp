@@ -79,4 +79,3 @@ void SC4DrawContext_007D4A80::RenderMesh(Primitive_007D4A80 *mesh)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

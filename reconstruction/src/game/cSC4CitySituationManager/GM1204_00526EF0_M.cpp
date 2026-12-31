@@ -1,4 +1,3 @@
-//@@block 00526EF0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,7 +5,17 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct Scr { V4 V1 V1 virtual int Get6(); virtual void Set7(int); V4 V1 V1 virtual bool F14(int); V4 V4 virtual float F23(int); V4 V1 V1 V1 virtual void F31(double); V4 V4 V1 V1 V1 virtual void F43(int); V4 V1 V1 V1 virtual void F51(int, int); V16 V1 V1 V1 virtual bool F71(int); };
-struct Sit { V4 V4 V4 V1 V1 V1 virtual bool Has(int); V4 V4 V4 V1 V1 virtual int G30(); };
+struct Sit {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual bool Has(int);
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual int G30(); };
 struct Rst { V64 V4 virtual void R(); };
 struct Prm { int a, b; float f8; };
 struct Tmpl { Prm* GetParams(); };

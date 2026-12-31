@@ -10,11 +10,17 @@ public:
 };
 cISC4MessageManager_004BC670 *GetMessageManager_004BC670();                 // 0x00602600
 
-#define VFN4_004BC670(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 class cISC4ViewLayerManager_004BC670
 {
 public:
-	VFN4_004BC670(0x00) VFN4_004BC670(0x01) VFN4_004BC670(0x02) VFN4_004BC670(0x03) VFN4_004BC670(0x04) VFN4_004BC670(0x05) VFN4_004BC670(0x06) VFN4_004BC670(0x07)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void AddLayer(void *layer, int kind, int priority);   // +0x80
 };
 
@@ -122,4 +128,3 @@ bool cSC4ViewInputControlGameOfLife_004BC670::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

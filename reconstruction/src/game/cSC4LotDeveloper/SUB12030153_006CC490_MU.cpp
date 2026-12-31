@@ -1,17 +1,23 @@
 #include "gzcom.h"
-//@@block 006CC490
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 template <class T> struct W_prmw_006CC490 { T v; W_prmw_006CC490() {} W_prmw_006CC490(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_006CC490 &operator=(T x) { v = x; return *this; } };
 struct Rect4_006CC490 { int x0, y0, x1, y1; };
-struct Prop_006CC490 : cIGZUnknown { V4 V1 V1 V1 virtual float s10(); V1 V1 V1 virtual bool s14(); };
+struct Prop_006CC490 : cIGZUnknown {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual float s10();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual bool s14(); };
 struct R_006CC490 : cIGZUnknown { V16 V4 V1 V1 V1 virtual void s26(int); V16 V16 V4 V4 V4 V1 V1 virtual int* s73(); };
-struct Q_006CC490 : cIGZUnknown { V1 V1 virtual R_006CC490* s5(); };
-struct Inner_006CC490 : cIGZUnknown { V4 V1 V1 virtual Q_006CC490* s9(unsigned); };
+struct Q_006CC490 : cIGZUnknown { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual R_006CC490* s5(); };
+struct Inner_006CC490 : cIGZUnknown {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual Q_006CC490* s9(unsigned); };
 struct Occ_006CC490 : cIGZUnknown {
     virtual Inner_006CC490* s3();
     V4 V1 V1
@@ -31,9 +37,15 @@ struct Occ_006CC490 : cIGZUnknown {
 };
 struct T : cIGZUnknown { virtual void* s3(); };
 struct M18_006CC490 { V4 V1 V1 V1 virtual T* s7(int, int*, int); V16 V4 V4 V4 V1 V1 V1 virtual int* s39(int); };
-struct M28_006CC490 { V16 V4 virtual void s20(void*); };
+struct M28_006CC490 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void s20(void*); };
 struct CO_006CC490 : cIGZUnknown { virtual void* s3(int); virtual void s4(Occ_006CC490*); CO_006CC490* ctor(int); };
-struct GZ { V1 V1 V1 virtual bool s3(unsigned, unsigned, CO_006CC490**); };
+struct GZ { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool s3(unsigned, unsigned, CO_006CC490**); };
 GZ* GZCOM();
 void* __cdecl CO_new_006CC490(unsigned);
 char __cdecl SC4PostMessage2_006CC490(unsigned, int, int, int, int, Occ_006CC490*);
@@ -201,4 +213,3 @@ bool Dev_006CC490::Place(Occ_006CC490* occ, Prop_006CC490* b, int lot, bool a4)
     return result;
 }
 #pragma code_seg()
-// submitted: wave13-b; model claude-opus-5-5

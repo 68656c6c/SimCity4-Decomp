@@ -1,4 +1,3 @@
-//@@block 0064BC80
 #include <vector>
 template <class T> struct W_prmw_0064BC80 { T v; W_prmw_0064BC80() {} W_prmw_0064BC80(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_0064BC80 &operator=(T x) { v = x; return *this; } };
 struct A64_0064BC80 { virtual void s0_0064BC80(); virtual void s1(); virtual void s2(); virtual void s3_0064BC80(); virtual void s4_0064BC80(); virtual void s5_0064BC80(); virtual void s6_0064BC80(int); };
@@ -19,9 +18,9 @@ struct Occ64_0064BC80 {
     char pad_0xc9[0xe0 - 0xc9];
     std::vector<Vtx64_0064BC80> verts;
     std::vector<Vtx64_0064BC80> verts2[2];
-    char pad_0xad104[5];
+    char unknown_0x104[5];
     bool f109;
-    char pad_0xad10a[2];
+    char unknown_0x10a[2];
     Snd64_0064BC80 *f10c;
     bool FUN_005e8980();
 };

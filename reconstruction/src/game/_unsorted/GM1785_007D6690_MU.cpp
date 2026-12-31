@@ -1,4 +1,3 @@
-//@@block 007D6690
 __forceinline int G4l_Floor_007D6690(float x)
 {
     float t = x - 0.5f + 12582912.0f;

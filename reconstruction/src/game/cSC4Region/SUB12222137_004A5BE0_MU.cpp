@@ -1,4 +1,3 @@
-//@@block 004A5BE0
 #include <string.h>
 #include <string>
 #include <list>
@@ -23,7 +22,6 @@ std::string MakeDirectoryName_004A5BE0(const std::string *name, char separator);
 bool HasFileAttribute_004A5BE0(const cRZString &path, int attribute);              // 0x00919F17
 bool SetFileAttribute_004A5BE0(const cRZString &path, int attribute, bool on);     // 0x0091A035
 
-#define V4_004A5BE0(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 extern cISC4App *gApp_004A5BE0;
 extern const char *gRegionIni_004A5BE0;
 extern const char *gRegionalSettings_004A5BE0;
@@ -49,7 +47,9 @@ typedef std::list<cRZAutoRefCount<cISC4RegionListener_004A5BE0> > ListenerList_0
 class cSC4Region_004A5BE0
 {
 public:
-	V4_004A5BE0(0) V4_004A5BE0(1) V4_004A5BE0(2)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30_004A5BE0();
 	virtual void RemoveCity_004A5BE0(cRegionCity_004A5BE0 *const &city);
 	bool Shutdown();
@@ -95,4 +95,3 @@ bool cSC4Region_004A5BE0::Shutdown()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

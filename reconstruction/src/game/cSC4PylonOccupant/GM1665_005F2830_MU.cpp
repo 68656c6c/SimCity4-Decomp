@@ -1,7 +1,3 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct C3_005F2830 { char pad_u1[0x39c]; char m39c; };
 struct C38_005F2830 { char pad_u2[0xc]; C3_005F2830 *m0c; };
 struct Ctx_005F2830 {
@@ -14,7 +10,11 @@ struct Ctx_005F2830 {
     void FUN_007d2990(int, int, int, void *);
     void FUN_007d2a30();
 };
-struct Prim_005F2830 { V4 V4 V4 virtual int s12(); void FUN_005f20a0(); };
+struct Prim_005F2830 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual int s12(); void FUN_005f20a0(); };
 struct Pyl_005F2830 { int F(Ctx_005F2830 *c, bool f); };
 
 #pragma code_seg(".text$005F2830")
@@ -66,4 +66,3 @@ int Pyl_005F2830::F(Ctx_005F2830 *c, bool f)
 }
 
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

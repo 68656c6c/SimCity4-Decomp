@@ -302,4 +302,3 @@ bool cDirFiles_0097AE9E::Init(uint32_t segmentID, cIGZString const *dirPath, boo
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

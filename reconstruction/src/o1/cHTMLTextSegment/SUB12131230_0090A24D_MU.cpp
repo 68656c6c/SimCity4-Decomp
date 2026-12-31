@@ -17,10 +17,6 @@
 // ---- cHTMLDocument_0090A24D model (names inferred) ----
 #define FLD_0090A24D(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx4_0090A24D {};
-template <int N> struct Fill4_0090A24D : Fill4_0090A24D<N - 1> { virtual void f(Idx4_0090A24D<N>) = 0; };
-template <> struct Fill4_0090A24D<0> {};
-
 // ---- vcall_0090A24D helpers (work/d7/prelude.txt) ----
 template <int N> struct Idx_0090A24D {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_0090A24D<N>) = 0; };
@@ -64,7 +60,7 @@ int F90A8F5_0090A24D(void *strobj, int n);   // cdecl
 struct cLineLayout_0090A24D
 {
 	bool Flush(cHtmlCtxD4_0090A24D *ctx);
-	char pad_0xad[0x40];
+	char unknown_0x00[0x40];
 };
 
 #pragma code_seg(".text$0090A24D")
@@ -85,14 +81,12 @@ bool cLineLayout_0090A24D::Flush(cHtmlCtxD4_0090A24D *ctx)
                 uint32_t c_107;
                 while (n > 0)
                 {
-                    void * a_257 = &FLD_0090A24D(char, 4);
-                    p = F90A8F5_0090A24D(a_257, n);
+                    p = F90A8F5_0090A24D((&FLD_0090A24D(char, 4)), n);
                     if (text[p] != 0x20)
                     {
                         break;
                     }
-                    uint32_t c_273 = n;
-                    c_107 = c_273;
+                    c_107 = n;
                     n = p;
                 }
                 int w1 = vcall_0090A24D<0xc0, int>(FLD_0090A24D(void *, 0x18), text, n);
@@ -103,11 +97,9 @@ bool cLineLayout_0090A24D::Flush(cHtmlCtxD4_0090A24D *ctx)
                     }
                     else
                     {
-                        char * c_218 = text;
-                        w2 = vcall_0090A24D<0xc0, int>(FLD_0090A24D(void *, 0x18), c_218, FLD_0090A24D(int, 0x2c));
+                        w2 = vcall_0090A24D<0xc0, int>(FLD_0090A24D(void *, 0x18), text, FLD_0090A24D(int, 0x2c));
                     }
-                    cHtmlCtxD4_0090A24D * c_17 = ctx;
-                    AT(int, c_17, 0x34) += w2;
+                    AT(int, ctx, 0x34) += w2;
                 }
                 int top = AT(int, ctx, 0x38);
                 sRectD4_0090A24D r1;
@@ -117,20 +109,15 @@ bool cLineLayout_0090A24D::Flush(cHtmlCtxD4_0090A24D *ctx)
                 r1.b = AT(int, ctx, 0x2c) + top;
                 sRectD4_0090A24D r2;
                 sRectD4_0090A24D c_65 = r2;
-                sRectD4_0090A24D * a_81 = &r2;
-                ctx->ToScreen(&r1, a_81);
+                ctx->ToScreen(&r1, &r2);
                 sRectD4_0090A24D c_2 = r2;
-                {
-                    const sRectD4_0090A24D * a_183 = &r2;
-                    ((cHtmlItemM_0090A24D *)((char *)this - 0x1c))->Merge(a_183);
-                }
+                ((cHtmlItemM_0090A24D *)((char *)this - 0x1c))->Merge(&r2);
                 {
                     rec.rc = r2;
                     rec.start = FLD_0090A24D(int, 0x28);
                     rec.len = FLD_0090A24D(int, 0x2c);
                     sLineRec_0090A24D c_274 = rec;
-                    const sLineRec_0090A24D * a_286 = &rec;
-                    ((sLineVec_0090A24D *)&FLD_0090A24D(char, 0x30))->Push(a_286);
+                    ((sLineVec_0090A24D *)&FLD_0090A24D(char, 0x30))->Push(&rec);
                 }
             }
             FLD_0090A24D(int, 0x28) += FLD_0090A24D(int, 0x2c);
@@ -147,4 +134,3 @@ bool cLineLayout_0090A24D::Flush(cHtmlCtxD4_0090A24D *ctx)
 
 
 #pragma code_seg()
-// submitted: noratheexplora

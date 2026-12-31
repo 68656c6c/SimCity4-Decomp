@@ -1,4 +1,3 @@
-//@@block 0069F260
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,15 +6,32 @@
 #define V16 V1 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct Q69_0069F260 { V64 V16 V4 V4 V1  V1 virtual unsigned char* Data(); };
-struct P69_0069F260 { V4 V1 virtual Q69_0069F260* Get(); };
-struct A69_0069F260 { V4 V4 V1 virtual P69_0069F260* Find(unsigned); };
-struct O69_0069F260 { V4 V1 V1 virtual A69_0069F260* Prop(); V1 virtual void GetPos(cS3DVector3*); };
+struct P69_0069F260 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Q69_0069F260* Get(); };
+struct A69_0069F260 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual P69_0069F260* Find(unsigned); };
+struct O69_0069F260 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual A69_0069F260* Prop(); virtual void vfn_0x1c(); virtual void GetPos(cS3DVector3*); };
 struct G69_0069F260 {
-    V4 V4 V1 V1 virtual int Size(); V1 virtual int S30(); virtual int S34();
-    V4 V1 virtual void ToCell(float, float, int*, int*); V4 virtual int S60();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual int Size(); virtual void vfn_0x2c(); virtual int S30(); virtual int S34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48();
+    virtual void ToCell(float, float, int*, int*);
+        virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+        virtual int S60();
 };
 void FUN_005e3d80_0069F260(int, int, int, int, int, float, float, int);
-struct T69_0069F260 { char pad_0xad[0x60]; G69_0069F260* m60; void DoOccupantChanged(O69_0069F260* occ, bool add); };
+struct T69_0069F260 { char unknown_0x00[0x60]; G69_0069F260* m60; void DoOccupantChanged(O69_0069F260* occ, bool add); };
 #pragma code_seg(".text$0069F260")
 void T69_0069F260::DoOccupantChanged(O69_0069F260* occ, bool add)
 {

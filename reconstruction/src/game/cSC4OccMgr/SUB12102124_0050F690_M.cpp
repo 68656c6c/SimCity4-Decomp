@@ -10,7 +10,7 @@ struct OccHash { size_t operator()(cISC4Occupant* p) const { return (size_t)p; }
 typedef std::hash_set<cISC4Occupant*, OccHash> OccSet;
 typedef std::hash_map<unsigned int, OccSet> OccMap;
 struct cSC4OccMgr {
-    char pad_0xad[0xa50];
+    char unknown_0x00[0xa50];
     OccMap byType;
     void AddOccupant(cISC4Occupant* occ);
 };
@@ -28,4 +28,3 @@ void cSC4OccMgr::AddOccupant(cISC4Occupant* occ)
         }
     }
 }
-// submitted: noratheexplora; model claude-opus-5-5

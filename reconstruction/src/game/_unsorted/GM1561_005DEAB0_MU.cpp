@@ -1,4 +1,3 @@
-//@@block 005DEAB0
 struct B1_5DEAB0_005DEAB0 { void M_00801810(); };
 struct R_5DEAB0_005DEAB0 { void Release_8090E0(); };
 extern int PTR_FUN_00aa2c80[], PTR_FUN_00aa2c7c[], PTR_FUN_00aa2c30_005DEAB0[];

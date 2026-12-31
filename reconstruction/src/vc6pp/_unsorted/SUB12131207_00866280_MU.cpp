@@ -62,4 +62,3 @@ void FUN_00866280_00866280(S_6280_00866280 *s)
     s->prev = s->in[0];
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

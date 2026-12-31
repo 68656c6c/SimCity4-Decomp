@@ -1,4 +1,3 @@
-//@@block 00682020
 struct gm1269_682020_U { gm1269_682020_U(); virtual void u0(); int rc; };
 struct gm1269_682020_W { int v; gm1269_682020_W(int x) : v(x) {} };
 struct gm1269_682020_B { gm1269_682020_B(int x) : a(x) {} virtual void b0(); gm1269_682020_W a; };

@@ -2,7 +2,6 @@
 #include <vector>
 #include <list>
 #include "gzcom.h"
-//@@block 007B8C70
 class __declspec(novtable) cIGZStringNV_007B8C70
 {
 public:
@@ -72,5 +71,3 @@ cSC4WinSnapshotAlbum_007B8C70::cSC4WinSnapshotAlbum_007B8C70()
 	mExtensions.push_back(cRZString(".bmp"));
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// submitted: ploppable-llama; model claude-opus-5-5

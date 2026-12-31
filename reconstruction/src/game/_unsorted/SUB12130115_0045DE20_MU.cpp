@@ -10,4 +10,3 @@ GRID_0045DE20(0045E470, unsigned short)
 #pragma code_seg(".text$0045EF20")
 GRID_0045DE20(0045EF20, float)
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

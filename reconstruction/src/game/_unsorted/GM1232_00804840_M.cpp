@@ -1,4 +1,3 @@
-//@@block 00804840
 typedef unsigned short ushort;
 struct gm299Vec { void Free_614380(void *p, int n); };
 struct gm299Obj { ushort *b; char pad_u1[4]; ushort *e; ushort rc; };

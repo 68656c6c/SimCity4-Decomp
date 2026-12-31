@@ -1,5 +1,4 @@
-//@@block 004AB7F0
-void FUN_0090cf63_004AB7F0(void* p);
+void RZSTLFree(void *block);
 extern void* PTR_FUN_00a80810_004AB7F0[];
 extern void* PTR_FUN_00a8fb20_004AB7F0[];
 extern void* PTR_FUN_00a8fb10_004AB7F0[];
@@ -18,21 +17,21 @@ struct Name_004AB7F0 { \
             size = 0; \
         } \
     } \
-    __forceinline ~Name_004AB7F0() { clear(); TNode_004AB7F0* h = head; if (h) FUN_0090cf63_004AB7F0(h); } \
+    __forceinline ~Name_004AB7F0() { clear(); TNode_004AB7F0* h = head; if (h) RZSTLFree(h); } \
 };
 TREE_004AB7F0(Tree79e0, FUN_004a79e0)
 TREE_004AB7F0(Tree9c00, FUN_004a9c00)
 TREE_004AB7F0(Tree79a0, FUN_004a79a0)
 struct List1760_004AB7F0 { int h; void FUN_00421760_004AB7F0(); __forceinline ~List1760_004AB7F0() { FUN_00421760_004AB7F0(); } };
 struct List1f80_004AB7F0 { int h; void FUN_00411f80_004AB7F0(); __forceinline ~List1f80_004AB7F0() { FUN_00411f80_004AB7F0(); } };
-struct RawVec_004AB7F0 { char* b; __forceinline ~RawVec_004AB7F0() { if (b) FUN_0090cf63_004AB7F0(b); } };
-struct VStr_004AB7F0 { char* b; char pad_0xad[8]; __forceinline ~VStr_004AB7F0() { if (b) FUN_0090cf63_004AB7F0(b); } };
+struct RawVec_004AB7F0 { char* b; __forceinline ~RawVec_004AB7F0() { if (b) RZSTLFree(b); } };
+struct VStr_004AB7F0 { char* b; char unknown_0x04[8]; __forceinline ~VStr_004AB7F0() { if (b) RZSTLFree(b); } };
 struct VObj_004AB7F0 { void** vt; VStr_004AB7F0 s; int rc; __forceinline ~VObj_004AB7F0() { vt = PTR_FUN_00a80810_004AB7F0; } };
 struct Dtor4AB_004AB7F0 {
     void** vt0; void** vt4; void** vt8;
     char pad_0xc[0x3c - 0x0c];
-    Tree79a0 m3c; char pad_0xad44[4];
-    Tree79a0 m48; char pad_0xad50[4];
+    Tree79a0 m3c; char unknown_0x44[4];
+    Tree79a0 m48; char unknown_0x50[4];
     Tree79a0 m54;
     char pad_0x5c[0x90 - 0x5c];
     List1f80_004AB7F0 m90;
@@ -43,7 +42,7 @@ struct Dtor4AB_004AB7F0 {
     VObj_004AB7F0 m154;
     char pad_0x168[0x180 - 0x168];
     Tree79e0 m180;
-    char pad_0xad188[4];
+    char unknown_0x188[4];
     List1760_004AB7F0 m18c, m190;
     Tree9c00 m194;
     ~Dtor4AB_004AB7F0();

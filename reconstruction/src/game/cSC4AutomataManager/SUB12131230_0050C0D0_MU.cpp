@@ -1,12 +1,12 @@
 #include <vector>
 #include <map>
-struct Ent_50C_0050C0D0 { unsigned m0, m4, m8, mc; char pad_0xad[0x5c]; };
+struct Ent_50C_0050C0D0 { unsigned m0, m4, m8, mc; char unknown_0x10[0x5c]; };
 struct Rand_50C_0050C0D0 { unsigned RandomUint32Uniform(unsigned); };
 struct AM_50C_0050C0D0 {
-    char pad_0xad0[0x50]; Rand_50C_0050C0D0 rnd;
+    char unknown_0x00[0x50]; Rand_50C_0050C0D0 rnd;
     char pad_0x51[0xa18 - 0x51]; Ent_50C_0050C0D0* ents;
     char pad_0xa1c[0xa24 - 0xa1c]; std::map<unsigned long, std::vector<unsigned long> > map;
-    char pad_0xad3[0xa44 - 0xa24 - sizeof(std::map<unsigned long, std::vector<unsigned long> >)]; unsigned long defKey;
+    char unknown_0xa30[0xa44 - 0xa24 - sizeof(std::map<unsigned long, std::vector<unsigned long> >)]; unsigned long defKey;
     Ent_50C_0050C0D0* ChooseRandomExemplarByFilter(unsigned long key, unsigned fc, unsigned f0, unsigned f4, unsigned f8);
 };
 #pragma code_seg(".text$0050C0D0")
@@ -31,4 +31,3 @@ Ent_50C_0050C0D0* AM_50C_0050C0D0::ChooseRandomExemplarByFilter(unsigned long ke
     return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora

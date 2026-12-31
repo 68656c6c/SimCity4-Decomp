@@ -22,4 +22,3 @@ void BuildTriangleFanIndices_0088B570(int vertexCount, uint16_t *indices)
 }
 #pragma code_seg()
 }
-// submitted: noratheexplora; model Claude Opus 5.5

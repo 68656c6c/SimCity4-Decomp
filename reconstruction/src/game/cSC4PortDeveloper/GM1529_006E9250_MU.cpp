@@ -1,7 +1,6 @@
-//@@block 006E9250
 struct PT69_006E9250 { int a; unsigned id; };
-struct PD69_006E9250 { char pad_0xad[0xc]; unsigned count; char pad_0xad2[4]; PT69_006E9250* type; };
-struct PDev69_006E9250 { char pad_0xad[0x18]; int n; char pad_0x1c[0x48 - 0x1c]; PD69_006E9250** ports; bool getPortTypeByID(unsigned id, int* out); };
+struct PD69_006E9250 { char unknown_0x00[0xc]; unsigned count; char unknown_0x10[4]; PT69_006E9250* type; };
+struct PDev69_006E9250 { char unknown_0x00[0x18]; int n; char pad_0x1c[0x48 - 0x1c]; PD69_006E9250** ports; bool getPortTypeByID(unsigned id, int* out); };
 #pragma code_seg(".text$006E9250")
 bool PDev69_006E9250::getPortTypeByID(unsigned id, int* out)
 {

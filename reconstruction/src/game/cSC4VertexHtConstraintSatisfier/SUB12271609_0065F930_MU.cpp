@@ -100,4 +100,3 @@ bool cSC4VertexHtConstraintSatisfier_0065F930::ApplyHeightToTriples(long vertex,
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

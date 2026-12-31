@@ -33,4 +33,3 @@ void MssCrossfade_008701A0(float *in, float *next, float *out, int count, int of
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

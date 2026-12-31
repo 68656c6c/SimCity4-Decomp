@@ -1,4 +1,3 @@
-//@@block 00602C30
 #include <string>
 struct __declspec(novtable) G287_IStr { virtual void f0() = 0; };
 struct G287_Str : G287_IStr, std::string {

@@ -40,4 +40,3 @@ int __stdcall Gimex_Read_0090CD65(cIGimexStream_0090CD65 *s, void *buf, int n)
     return count;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

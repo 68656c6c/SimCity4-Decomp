@@ -1,5 +1,5 @@
 #include "cRZTimer.h"
-struct cSC4AnimationTickManager_00447EE0 { char pad_0xad[0x84]; int cnt; char pad_0x88[0x8d-0x88]; bool flag; char pad_0x8e[0x98-0x8e]; cRZTimer t; int PauseAnimationSystem(bool on); };
+struct cSC4AnimationTickManager_00447EE0 { char unknown_0x00[0x84]; int cnt; char pad_0x88[0x8d-0x88]; bool flag; char pad_0x8e[0x98-0x8e]; cRZTimer t; int PauseAnimationSystem(bool on); };
 #pragma code_seg(".text$00447EE0")
 int cSC4AnimationTickManager_00447EE0::PauseAnimationSystem(bool on)
 {

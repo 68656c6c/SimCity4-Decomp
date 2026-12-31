@@ -1,5 +1,4 @@
-//@@block 00672260
-int FUN_0090cf63(...);
+void RZSTLFree(void *block);
 
 struct N1257_00672260 { int c; N1257_00672260 *parent; N1257_00672260 *left; N1257_00672260 *right; };
 struct M1257_00672260 { N1257_00672260 *head; int count; void Free_0066f6a0(N1257_00672260 *n); };
@@ -23,9 +22,9 @@ void O1257_00672260::F(T1257_00672260 *n)
         }
         if (mp->head != 0)
         {
-            FUN_0090cf63(mp->head);
+            RZSTLFree(mp->head);
         }
-        FUN_0090cf63(n);
+        RZSTLFree(n);
         n = nx;
     }
 }

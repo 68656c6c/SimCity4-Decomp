@@ -244,4 +244,3 @@ bool cClass3C1CF59E::FindBestCell(int32_t &outX, int32_t &outY, int32_t type)
 	return best != 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

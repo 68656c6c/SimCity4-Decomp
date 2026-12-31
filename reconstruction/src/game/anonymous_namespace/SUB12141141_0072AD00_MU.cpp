@@ -196,6 +196,3 @@ int cSC4ZoneDeveloper::CanCreatePloppedLot(sCellRect cells, int rotation, cISC4L
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/anonymous_namespace/SUB12141141_0072AD00_MU.cpp
-// merge-vas: 007306C0

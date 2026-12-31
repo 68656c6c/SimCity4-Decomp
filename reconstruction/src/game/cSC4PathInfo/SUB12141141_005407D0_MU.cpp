@@ -18,4 +18,3 @@ struct PI54_005407D0 : I54_005407D0, PR54_005407D0 {
 #pragma code_seg(".text$005407D0")
 PI54_005407D0::PI54_005407D0() { G8_005407D0 z; memset(&z, 0, sizeof(z)); t.g = z; }
 #pragma code_seg()
-// submitted: noratheexplora

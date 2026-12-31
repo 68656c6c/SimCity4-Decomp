@@ -1,4 +1,3 @@
-//@@block 006F7A10
 
 #pragma code_seg(".text$006F7A10")
 struct G1258I_006F7A10 {
@@ -8,7 +7,7 @@ struct G1258I_006F7A10 {
     virtual unsigned S28();
 };
 struct cSC4ResidentialSimulator_006F7A10 {
-    char pad_0xad[0x48];
+    char unknown_0x00[0x48];
     char f48[0x40];
     G1258I_006F7A10 *g;
     float GetCellHQ(unsigned a, unsigned b);

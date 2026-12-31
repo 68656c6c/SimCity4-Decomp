@@ -1,9 +1,12 @@
-//@@block 0061D9B0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Strm { V4 V1 virtual char f14(void *v); V1 virtual char R16(unsigned short *v); V1 virtual char R32(unsigned *v); V1 V1 virtual char RF(float *v); V4 V1 virtual bool Fail(); };
+struct Strm {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char f14(void *v); virtual void vfn_0x18(); virtual char R16(unsigned short *v); virtual void vfn_0x20(); virtual char R32(unsigned *v);
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual char RF(float *v);
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44();
+    virtual bool Fail(); };
 struct NO {
     char pad_u1[0x170]; float m170, m174, m178; char pad_0x17c[0x194 - 0x17c]; unsigned m194; float m198, m19c, m1a0, m1a4; unsigned m1a8; char m1ac[4];
     bool BRead(Strm *s); bool Read(Strm *s);

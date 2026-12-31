@@ -33,4 +33,3 @@ bool F7Cam_007F7E50::IsPointInViewFrustum(const cS3DVector3 &p)
     return q[2] > minZ && q[2] < maxZ;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

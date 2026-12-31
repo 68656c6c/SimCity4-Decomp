@@ -1,4 +1,3 @@
-//@@block 00521800
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -6,19 +5,19 @@ typedef unsigned int uint;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-void __cdecl FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 extern char PTR_FUN_00a80810;
 struct Str {
   void* vt; char* first; char* last; char* eos; int rc;
   __forceinline void fini() {
     char* f = first;
     vt = &PTR_FUN_00a80810;
-    if (f) FUN_0090cf63(f);
+    if (f) RZSTLFree(f);
   }
 };
 struct Lua { V64 V4 V4 virtual char IsTable(int); };
 struct TableRef {
-  Lua* lua; Str name; int idx; char atEnd; char pad_0xad[3];
+  Lua* lua; Str name; int idx; char atEnd; char unknown_0x1d[3];
   void FUN_005fb9c0(Lua*, int);
   char FUN_005fb730();
   char FUN_005fb770();
@@ -34,13 +33,13 @@ struct KeyEffect {
 };
 struct Pair { unsigned char key; KeyEffect val; };
 struct HashT {
-  char pad_0xad[0x10]; int n;
+  char unknown_0x00[0x10]; int n;
   void FUN_0051ce70(int);
   unsigned FUN_00520520(void*, Pair*);
 };
-struct Table { char pad_0xad[0x70]; HashT h; };
+struct Table { char unknown_0x00[0x70]; HashT h; };
 struct Script {
-  char pad_0xad[0x18]; Lua* lua;
+  char unknown_0x00[0x18]; Lua* lua;
   char FUN_00521800(int idx, Table* out);
 };
 #pragma code_seg(".text$00521800")

@@ -3,13 +3,26 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Occ_006B7030 { V16 V16 V4 V4 V4 V1 V1 virtual void Unlock(int); };
-struct Msg_006B7030 { V4 virtual unsigned Type(); V4 virtual int A9(); V4 virtual int B14(); virtual int C15(); V1 V1 V1 virtual int D19(); V4 virtual int E24(); V4 V1 V1 V1 virtual Occ_006B7030* F32(); };
-struct Clk_006B7030 { V4 V4 virtual unsigned Now(); };
+struct Msg_006B7030 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned Type();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual int A9();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual int B14(); virtual int C15();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual int D19();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual int E24();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual Occ_006B7030* F32(); };
+struct Clk_006B7030 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual unsigned Now(); };
 extern Clk_006B7030* g_b43d5c_006B7030;
-struct Dev_006B7030 { V1 void DoIdle(int); void Ctor(int); void UpdPop(Occ_006B7030*, int, bool); };
-struct MessageTarget_006B7030 { V1 V1 V1 virtual char Recv(Msg_006B7030* m) = 0; };
+struct Dev_006B7030 { virtual void vfn_0x00(); void DoIdle(int); void Ctor(int); void UpdPop(Occ_006B7030*, int, bool); };
+struct MessageTarget_006B7030 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Recv(Msg_006B7030* m) = 0; };
 struct GDL_006B7030 : Dev_006B7030, MessageTarget_006B7030 {
 	char pad_0x08[0x34]; int f3c; char pad_0x40[0xd4 - 0x40]; unsigned fd4; unsigned fd8;
 	virtual char Recv(Msg_006B7030* m);
@@ -45,4 +58,3 @@ char GDL_006B7030::Recv(Msg_006B7030* m) {
 	return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora

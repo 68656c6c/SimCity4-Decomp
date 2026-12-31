@@ -41,7 +41,7 @@ template <class T, class U> inline bool operator==(const A6FA_006FAEC0<T> &, con
 template <class T, class U> inline bool operator!=(const A6FA_006FAEC0<T> &, const A6FA_006FAEC0<U> &) { return false; }
 typedef std::list<G6FAO_6FA_006FAEC0 *, A6FA_006FAEC0<G6FAO_6FA_006FAEC0 *> > OL6FA_006FAEC0;
 struct G6FA_6FA_006FAEC0 {
-    char pad_0xad[0x1a4];
+    char unknown_0x00[0x1a4];
     OL6FA_006FAEC0 a;
     char pad_0x1a8[0x1c0 - 0x1a8];
     OL6FA_006FAEC0 b;

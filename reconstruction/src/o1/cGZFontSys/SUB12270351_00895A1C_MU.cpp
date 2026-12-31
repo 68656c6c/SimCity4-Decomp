@@ -207,4 +207,3 @@ cGZFontRes_00895A1C *cGZFontSys_00895A1C::Make(const cIGZString &path, uint32_t 
 	return font;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -119,4 +119,3 @@ int cGZSubBuffer_00825C90::IsColorKey(unsigned int x, unsigned int y)
     return 0;
 }
 #pragma code_seg()
-// submitted: wave9-a; model claude-opus-5-5

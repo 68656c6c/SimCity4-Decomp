@@ -1,4 +1,3 @@
-//@@block 00497B90
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -8,17 +7,25 @@
 typedef unsigned int uint;
 struct FV_00497B90 { int b, e, c; void FUN_00464130(int, float *); };
 struct Arr_00497B90 { V4 virtual int n(); V64 V16 V16 V1 V1 virtual uint *ids(); };
-struct Prop_00497B90 { V4 V1 virtual Arr_00497B90 *arr(); };
-struct Props_00497B90 { V4 V4 V1 virtual Prop_00497B90 *get(uint); };
-struct Res_00497B90 { V1 V1 virtual void rel(); V4 virtual Props_00497B90 *props(); };
-struct Rs_00497B90 { V1 V1 V1 virtual char get(uint *, uint, Res_00497B90 **, int, int); };
+struct Prop_00497B90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Arr_00497B90 *arr(); };
+struct Props_00497B90 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Prop_00497B90 *get(uint); };
+struct Res_00497B90 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void rel();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Props_00497B90 *props(); };
+struct Rs_00497B90 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char get(uint *, uint, Res_00497B90 **, int, int); };
 struct Curve_00497B90 { Curve_00497B90 *FUN_007d0410(); char FUN_005f4620(Prop_00497B90 *); };
 struct Map_00497B90 {
     int *hdr; int a, b;
     void FUN_00497520(int **, uint *);
     Curve_00497B90 **FUN_00497a00(uint *);
 };
-void *__cdecl FUN_005e55e0_00497B90(uint);
 char __cdecl FUN_005ffcc0_00497B90(Props_00497B90 *, uint, FV_00497B90 *);
 extern Rs_00497B90 *DAT_00b43ca8_00497B90;
 struct Nat_00497B90 {
@@ -58,7 +65,7 @@ void Nat_00497B90::ReadSimulatorTunableValues()
                     m->FUN_00497520(&it, &key);
                     if (it == m->hdr)
                     {
-                        void *mem = FUN_005e55e0_00497B90(0x10);
+                        void *mem = operator new(0x10);
                         Curve_00497B90 *c;
                         if (mem)
                         {

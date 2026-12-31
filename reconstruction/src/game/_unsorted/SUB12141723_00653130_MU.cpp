@@ -1,9 +1,7 @@
-//@@block 00653130
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V2 V1 V1
-#define V3 V1 V1 V1
 #define V4 V1 V1 V1 V1
 #define V8 V4 V4
 #define V16 V4 V4 V4 V4
@@ -73,8 +71,3 @@ void Self7_00653130::F()
     Reset();
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// fixes-bug: best draft (volatile) returned before copying the four quad vertices in the Mode() branch and placed the fmt check/Reset after the branches (Reset left dead); clean rewrite: fmt check first, Mode branches, Reset fallback
-// improves: 00653130
-
-// submitted: ploppable-llama; model claude-opus-5-5

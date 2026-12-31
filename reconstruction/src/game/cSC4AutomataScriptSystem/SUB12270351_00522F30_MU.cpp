@@ -246,4 +246,3 @@ bool cSC4AutomataScriptSystem_00522F30::ImportGeneratorTemplates()
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

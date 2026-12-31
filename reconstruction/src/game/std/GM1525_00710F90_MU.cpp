@@ -1,4 +1,3 @@
-//@@block 00710F90
 struct Node_710F90_00710F90 { Node_710F90_00710F90 *next; unsigned short key; };
 struct HT_710F90_00710F90 { int hash; Node_710F90_00710F90 **b; Node_710F90_00710F90 **e; int n;
     unsigned bucket_count() const { return e - b; } };

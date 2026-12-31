@@ -1,4 +1,3 @@
-//@@block 005173A0
 #include <hash_map>
 #include <list>
 struct G171_O_005173A0_005173A0 {
@@ -9,7 +8,7 @@ struct G171_O_005173A0_005173A0 {
 typedef std::list<G171_O_005173A0_005173A0 *> G171_L_005173A0_005173A0;
 typedef std::hash_map<unsigned long, G171_L_005173A0_005173A0> G171_M_005173A0_005173A0;
 struct G171_T_005173A0_005173A0 {
-    char pad_0xad[0x58];
+    char unknown_0x00[0x58];
     G171_M_005173A0_005173A0 m;
     G171_O_005173A0_005173A0 *Get(unsigned long key, unsigned id);
 };
@@ -34,4 +33,3 @@ G171_O_005173A0_005173A0 *G171_T_005173A0_005173A0::Get(unsigned long key, unsig
     return r;
 }
 #pragma code_seg()
-// submitted: noratheexplora

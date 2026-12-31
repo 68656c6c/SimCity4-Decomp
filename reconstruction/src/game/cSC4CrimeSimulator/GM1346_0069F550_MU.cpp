@@ -1,4 +1,3 @@
-//@@block 0069F550
 struct X1346_0069F550_0069F550 {
     int e, f, g;
     X1346_0069F550_0069F550 &operator=(const X1346_0069F550_0069F550 &o)

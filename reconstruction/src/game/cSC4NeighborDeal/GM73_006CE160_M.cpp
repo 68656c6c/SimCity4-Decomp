@@ -4,9 +4,9 @@ struct G73D_006CE160 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual v
  virtual unsigned Get(); };
 struct G73R_006CE160 { void Set_009B2C1C(unsigned v); };
 struct G73N_006CE160 {
-  char pad_0xad[0x60];
+  char unknown_0x00[0x60];
   G73R_006CE160 e;
-  char pad_0xad2[0x10-sizeof(G73R_006CE160)];
+  char unknown_0x61[0x10-sizeof(G73R_006CE160)];
   G73R_006CE160 s;
   void SetExpirationDate(G73D_006CE160 *d);
   void SetS(G73D_006CE160 *d);

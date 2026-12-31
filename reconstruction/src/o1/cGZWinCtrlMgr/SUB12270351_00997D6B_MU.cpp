@@ -38,4 +38,3 @@ void cGZWinCtrlMgr_00997D6B::DefaultColor(uint32_t id, uint8_t &r, uint8_t &g, u
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

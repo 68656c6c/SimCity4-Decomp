@@ -31,8 +31,8 @@ public:
 	virtual bool Init();
 	virtual bool Shutdown();
 
-	virtual bool AddAvailableLanguage(uint32_t languageID);
-	virtual bool RemoveAvailableLanguage(uint32_t languageID);
+	virtual void AddAvailableLanguage(uint32_t languageID);
+	virtual uint32_t RemoveAvailableLanguage(uint32_t languageID);
 
 	virtual uint32_t GetCurrentLanguage();
 	virtual bool SetCurrentLanguage(uint32_t languageID);
@@ -110,4 +110,3 @@ bool cRZLanguageManager::SetCurrentLanguage(uint32_t languageID)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -3,7 +3,7 @@ struct G146R_00762300 { virtual void a0(); virtual void a1(); virtual void Relea
 extern G146S_00762300 *DAT_00b43ccc;
 G146S_00762300 *__cdecl G146g_00602600();
 struct G146W_00762300 {
-    char pad_0xad0[0xc]; char buf[4]; unsigned char on; G146R_00762300 *o;
+    char unknown_0x00[0xc]; char buf[4]; unsigned char on; G146R_00762300 *o;
     bool Shut();
 };
 #pragma code_seg(".text$00762300")

@@ -1,4 +1,3 @@
-//@@block 00769CA0
 struct G308_Sec_00769CA0_00769CA0 { virtual void s0_00769CA0(); };
 struct G308_A_00769CA0_00769CA0 { virtual bool QI(unsigned id, void **out); virtual void AddRef(); int m4, m8; };
 struct G308_B_00769CA0_00769CA0 : G308_A_00769CA0_00769CA0, G308_Sec_00769CA0_00769CA0 {

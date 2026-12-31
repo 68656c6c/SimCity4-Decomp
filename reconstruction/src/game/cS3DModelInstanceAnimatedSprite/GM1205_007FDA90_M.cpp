@@ -1,6 +1,5 @@
-//@@block 007FDA90
 struct G41PP { unsigned short cur, max, val, p6; unsigned short *tab; unsigned short x; };
-struct G41N { char pad_0xad[0xa4]; G41PP *p; int M(int idx); void BuildFrame(int); };
+struct G41N { char unknown_0x00[0xa4]; G41PP *p; int M(int idx); void BuildFrame(int); };
 #pragma code_seg(".text$007FDA90")
 int G41N::M(int idx)
 {

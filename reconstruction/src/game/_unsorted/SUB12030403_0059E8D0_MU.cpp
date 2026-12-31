@@ -41,4 +41,3 @@ void C59_0059E8D0::Reset()
     F59_0059E8D0(Sub59_0059E8D0, 0x448).Clear();
 }
 #pragma code_seg()
-// submitted: wave16-a; model claude-opus-5-5

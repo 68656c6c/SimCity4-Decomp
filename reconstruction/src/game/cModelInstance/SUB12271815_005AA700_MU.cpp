@@ -144,4 +144,3 @@ void cSC4GeometrySourcedParticlesEffect_005AA700::PlaceWaveCenter(const cS3DVect
 	mWaveCenter = direction * shift + point;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

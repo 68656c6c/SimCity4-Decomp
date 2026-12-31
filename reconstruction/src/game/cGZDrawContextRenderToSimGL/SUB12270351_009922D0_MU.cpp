@@ -242,4 +242,3 @@ int cGZDrawContextRenderToSimGL_009922D0::Draw(int operation, const float *data,
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

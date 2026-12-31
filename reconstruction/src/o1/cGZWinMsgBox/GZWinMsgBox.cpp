@@ -23,23 +23,8 @@
 #include "models/RZSysServPtr.h"
 #include "cMsgStr.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #pragma warning(disable: 4716)
 // ---- cGZWinMsgBox (Mac name; interface id 0x57C at +0xDC): a modal message
@@ -74,8 +59,6 @@ public:
 	virtual void u11() = 0;
 	virtual int32_t Prepare(const cRZRect *rect, uint32_t a, uint32_t b) = 0;   // slot 12
 };
-
-void __cdecl MsgDrawFrame(cIGZDrawContext *draw, const cRZRect *rect, uint32_t a, uint32_t b);   // 0x008D9470
 
 class cIGZWinMgrD : public cIGZUnknown
 {
@@ -332,4 +315,3 @@ cGZWinMsgBox::~cGZWinMsgBox()
 }
 
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

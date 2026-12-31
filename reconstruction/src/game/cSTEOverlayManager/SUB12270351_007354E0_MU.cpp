@@ -85,4 +85,3 @@ void cSTEOverlayManager_007354E0::CalcShadowTerrainRect(const cS3DVector3 &direc
 	cells = rect;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

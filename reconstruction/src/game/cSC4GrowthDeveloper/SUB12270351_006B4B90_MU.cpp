@@ -1,8 +1,6 @@
-//@@block 006B4B90
 // Rebuilds the capacity maps (growth cell count at +0x10c, maximum capacity at +0x120) for the tracts under an area of cells.
 typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
-#define SLOTS4_006B4B90(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 
 #include "cRZRect.h"
 
@@ -62,18 +60,24 @@ public:
 template <class T> class cSC4SimGrid_006B4B90
 {
 public:
-	SLOTS4_006B4B90(vfn_a) SLOTS4_006B4B90(vfn_b) virtual void vfn_0x20_006B4B90(); virtual void vfn_0x24_006B4B90(); virtual void vfn_0x28_006B4B90();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20_006B4B90(); virtual void vfn_0x24_006B4B90(); virtual void vfn_0x28_006B4B90();
 	virtual int GetTractShift();    // +0x2c, the method name is inferred
 	virtual int GetTractCountX();   // +0x30
 	virtual int GetTractCountZ();   // +0x34
-	virtual void vfn_0x38_006B4B90(); virtual void vfn_0x3c_006B4B90(); SLOTS4_006B4B90(vfn_e) SLOTS4_006B4B90(vfn_f)
+	virtual void vfn_0x38_006B4B90(); virtual void vfn_0x3c_006B4B90();
+	    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60_006B4B90(); virtual void vfn_0x64_006B4B90();
 	virtual void SetTractValue(int x, int z, T value);   // +0x68
 };
 class cISC4ZoneManager_006B4B90
 {
 public:
-	SLOTS4_006B4B90(vfn_a) SLOTS4_006B4B90(vfn_b) SLOTS4_006B4B90(vfn_c)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual char GetZoneType(int x, int z);   // +0x30
 };
 class cISC4BuildingDevelopmentSimulator_006B4B90
@@ -86,8 +90,18 @@ public:
 		bool field_0x10, field_0x11;
 		int field_0x14[4];    // TODO(layout): only the size of the frame object is known
 	};
-	SLOTS4_006B4B90(vfn_a) SLOTS4_006B4B90(vfn_b) SLOTS4_006B4B90(vfn_c) SLOTS4_006B4B90(vfn_d) SLOTS4_006B4B90(vfn_e) SLOTS4_006B4B90(vfn_f) SLOTS4_006B4B90(vfn_g) SLOTS4_006B4B90(vfn_h) SLOTS4_006B4B90(vfn_i)
-	SLOTS4_006B4B90(vfn_j) SLOTS4_006B4B90(vfn_k) virtual void vfn_0xb0_006B4B90();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_g0(); virtual void vfn_g1(); virtual void vfn_g2(); virtual void vfn_g3();
+	virtual void vfn_h0(); virtual void vfn_h1(); virtual void vfn_h2(); virtual void vfn_h3();
+	virtual void vfn_i0(); virtual void vfn_i1(); virtual void vfn_i2(); virtual void vfn_i3();
+	virtual void vfn_j0(); virtual void vfn_j1(); virtual void vfn_j2(); virtual void vfn_j3();
+	virtual void vfn_k0(); virtual void vfn_k1(); virtual void vfn_k2(); virtual void vfn_k3();
+	virtual void vfn_0xb0_006B4B90();
 	virtual float GetMaxCapacity(int zone, int purpose, int wealth);   // +0xb4
 };
 bool IsZoneSuitable_006B4B90(int neededZone, int zone);   // 0x00695390, the name is inferred
@@ -101,7 +115,9 @@ inline int RoundToInt_006B4B90(const float &value)
 class cSC4GrowthDeveloper_006B4B90
 {
 public:
-	SLOTS4_006B4B90(vfn_a) SLOTS4_006B4B90(vfn_b) virtual void vfn_0x20_006B4B90();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20_006B4B90();
 	virtual void GetConstructionInfo_006B4B90(cISC4BuildingDevelopmentSimulator_006B4B90::ConstructionProfile_006B4B90 &profile) const;   // +0x24
 	void UpdateMaxCapacityMap(const cRZRect &cells);   // the name is inferred
 
@@ -161,4 +177,3 @@ void cSC4GrowthDeveloper_006B4B90::UpdateMaxCapacityMap(const cRZRect &cells)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

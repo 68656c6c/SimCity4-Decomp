@@ -1,5 +1,4 @@
-//@@block 0070C3F0
-int FUN_0090cf63(...);
+void RZSTLFree(void *block);
 
 #pragma code_seg(".text$0070C3F0")
 struct N70C3 { int c; N70C3 *parent; N70C3 *left; N70C3 *right; };
@@ -23,9 +22,9 @@ void O70C3::F(T70C3 *n)
         }
         if (mp->head != 0)
         {
-            FUN_0090cf63(mp->head);
+            RZSTLFree(mp->head);
         }
-        FUN_0090cf63(n);
+        RZSTLFree(n);
         n = nx;
     }
 }

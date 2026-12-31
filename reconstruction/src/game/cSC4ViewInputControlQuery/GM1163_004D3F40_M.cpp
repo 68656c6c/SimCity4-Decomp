@@ -1,4 +1,3 @@
-//@@block 004D3F40
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -15,7 +14,7 @@ struct Qi {
   V16 V4 V1 V1 V1 virtual int* s103();
 };
 struct Wnd { V16 V16 V4 V1 virtual char s37(int, unsigned int, Qi**); };
-struct Hd { V1 V1 V1 virtual Wnd* s3(); };
+struct Hd { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Wnd* s3(); };
 struct Dlg { char pad_0x0[0x8]; Hd* f_0x8; int f_0xc;  void FUN_004c5690(unsigned int); char Handle(Wnd* w, int* msg); };
 char FUN_004c6e00(Wnd*, int, __int64);
 char FUN_004d3a90(Wnd*, int, int, int);

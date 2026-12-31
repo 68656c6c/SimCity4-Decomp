@@ -42,6 +42,3 @@ void BlendRect(cIGZBuffer_0079E0C0 *buffer, const G169R_0079DD60 *rect, unsigned
             BlendPixel_0079DC00(buffer, x, y, color, color >> 24);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4WinMapView/GM169_0079DD60_M.cpp
-// merge-vas: 0079E0C0

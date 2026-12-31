@@ -1,4 +1,3 @@
-//@@block 004681A0
 #include <list>
 #include <set>
 #include <stddef.h>
@@ -8,8 +7,11 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Alloc830_004681A0 { V1 V1 V1 virtual void *Alloc(unsigned); virtual void Free(void *); };
-struct Com830_004681A0 { V4 V1 virtual void Create(unsigned, unsigned, void *); };
+struct Alloc830_004681A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *Alloc(unsigned); virtual void Free(void *); };
+struct Com830_004681A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Create(unsigned, unsigned, void *); };
 Com830_004681A0 *__cdecl FUN_008793ec_004681A0();
 struct Hold830_004681A0 { Alloc830_004681A0 *p; ~Hold830_004681A0(); };
 extern Alloc830_004681A0 *DAT_00b207e4_004681A0;
@@ -45,24 +47,55 @@ public:
 };
 template <class T, class U> inline bool operator==(const A830_004681A0<T> &, const A830_004681A0<U> &) { return true; }
 template <class T, class U> inline bool operator!=(const A830_004681A0<T> &, const A830_004681A0<U> &) { return false; }
-struct Occ830_004681A0 { V1 virtual void AddRef(); V1 V1 V1 V1 V1 virtual unsigned GetType(); V16 V4 V4 virtual bool Is(int); };
+struct Occ830_004681A0 { virtual void vfn_0x00(); virtual void AddRef();
+    virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void vfn_0x18();
+    virtual unsigned GetType();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual bool Is(int); };
 typedef std::list<Occ830_004681A0 *, A830_004681A0<Occ830_004681A0 *> > OccList830_004681A0;
 struct Msg830_004681A0 {
-    V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void s5(unsigned);
-    V4 V1 V1 virtual void s12(void *); V16 V4 virtual void s33(void *);
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void s5(unsigned);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void s12(void *);
+        virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+        virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+        virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+        virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+        virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
+        virtual void s33(void *);
 };
 void *__cdecl FUN_009133da_004681A0(unsigned);
 struct MsgRaw830_004681A0 { Msg830_004681A0 *Ctor(); };
-struct MS830_004681A0 { V1 V1 V1 virtual void s3(Msg830_004681A0 *); };
-struct OM830_004681A0 { V4 V4 virtual void s8(Occ830_004681A0 *); };
-struct NM830_004681A0 { V4 V1 V1 virtual void s6(OccList830_004681A0 *); };
+struct MS830_004681A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void s3(Msg830_004681A0 *); };
+struct OM830_004681A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void s8(Occ830_004681A0 *); };
+struct NM830_004681A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void s6(OccList830_004681A0 *); };
 NM830_004681A0 *__cdecl FUN_00602680_004681A0();
 struct LS830_004681A0 { V16 V16 V16 virtual void s48(OccList830_004681A0 *); };
-struct F28_830_004681A0 { V16 V4 V1 virtual void s21(Occ830_004681A0 *, int, int); };
+struct F28_830_004681A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual void s21(Occ830_004681A0 *, int, int); };
 extern MS830_004681A0 *DAT_00b43ccc_004681A0;
 extern OM830_004681A0 *DAT_00b43d8c_004681A0;
 extern LS830_004681A0 *DAT_00b43d0c_004681A0;
-struct Cls830_004681A0 { char pad_0xad[0x28]; F28_830_004681A0 *f28; void FUN_004681a0(std::set<Occ830_004681A0 *> *set); };
+struct Cls830_004681A0 { char unknown_0x00[0x28]; F28_830_004681A0 *f28; void FUN_004681a0(std::set<Occ830_004681A0 *> *set); };
 #pragma code_seg(".text$004681A0")
 void Cls830_004681A0::FUN_004681a0(std::set<Occ830_004681A0 *> *set)
 {
@@ -99,4 +132,3 @@ void Cls830_004681A0::FUN_004681a0(std::set<Occ830_004681A0 *> *set)
     }
 }
 #pragma code_seg()
-// submitted: wave17-g; model claude-opus-5-5

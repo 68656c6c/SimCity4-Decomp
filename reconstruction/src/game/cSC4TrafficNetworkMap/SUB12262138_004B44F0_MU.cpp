@@ -89,4 +89,3 @@ void cPathOwner_004B44F0_004B44F0::AddOccupant(cISC4Occupant_004B44F0 *occupant)
 	occupant->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

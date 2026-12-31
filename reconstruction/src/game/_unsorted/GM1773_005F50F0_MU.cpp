@@ -12,7 +12,7 @@ struct G193S_005F50F0_005F50F0 {
 int *FUN_005da550_005F50F0(G193S_005F50F0_005F50F0 *s, G193T_005F50F0_005F50F0 *t);
 extern float DAT_00b43c18_005F50F0;
 struct G193_005F50F0_005F50F0 {
-	char pad_0xad[0x88];
+	char unknown_0x00[0x88];
 	int f88[7];
 	char b_a4; char b_a5;
 	char pad_0xa6[0xcc - 0xa6];

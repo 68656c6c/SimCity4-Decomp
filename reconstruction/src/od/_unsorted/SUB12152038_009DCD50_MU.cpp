@@ -24,4 +24,3 @@ char *__cdecl d14CopyChars_009DCD50(const char *first, const char *last, char *d
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora

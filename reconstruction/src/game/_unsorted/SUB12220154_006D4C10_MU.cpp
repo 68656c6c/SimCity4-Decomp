@@ -1,4 +1,3 @@
-//@@block 006D4C10
 #include <vector>
 #include <list>
 typedef unsigned int uint32_t;
@@ -144,4 +143,3 @@ void cSC4TrafficSource_006D4C10::UpdateTrips()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

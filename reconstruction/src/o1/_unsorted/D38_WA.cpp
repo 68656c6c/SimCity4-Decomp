@@ -21,24 +21,8 @@
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 class cIGZWinProc;
 
@@ -145,24 +129,7 @@ public:
 };
 
 struct Msg171 { uint32_t type, data1, data2, data3; Msg171(uint32_t t) : type(t), data1(0), data2(0), data3(0) {} };
-template <int N> struct Idx171 {};
-template <int N> struct Fill171 : Fill171<N - 1> { virtual void f(Idx171<N>) = 0; };
-template <> struct Fill171<0> {};
-struct IWin171 : Fill171<0xa4 / 4>
-{
-	virtual int V41(int v) = 0;
-	virtual int V42(void *p) = 0;
-};
 class cWinA152;
-struct PrimA171
-{
-	void M99933C();
-	void M99A96E();
-	void M999EB9();
-	void M9993D7();
-	void M99922F(int v);
-	void M999D43();
-};
 // the secondary part of cWinA152 (this = the object + 0xD8): a stand-in with the
 // members the interface methods use
 struct SubA171

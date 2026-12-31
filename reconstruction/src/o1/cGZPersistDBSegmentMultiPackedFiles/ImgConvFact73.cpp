@@ -31,7 +31,7 @@ struct tIf18b
 
 struct tConv3        // 0x20 bytes, same layout as the converter object
 {
-	char pad_0xad[0x18];
+	char unknown_0x00[0x18];
 	tIf18b i18;
 	tConv3();                 // 0x0097E1D5
 	void Init();              // 0x009753B7

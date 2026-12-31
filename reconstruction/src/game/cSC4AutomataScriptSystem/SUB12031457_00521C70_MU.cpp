@@ -1,23 +1,26 @@
-//@@block 00521C70
 #include <string.h>
 #include <string>
 #include "cRZString.h"
 typedef unsigned int uint32_t;
 
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 extern "C" unsigned long __cdecl strtoul(const char*, char**, int);
 void __cdecl Free90_00521C70(void*);
 template <class T> struct W_prmw_00521C70 { T v; W_prmw_00521C70() {} W_prmw_00521C70(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00521C70 &operator=(T x) { v = x; return *this; } };
-struct Lua_00521C70 { V4 V4 V1 V1 V1 virtual void Pop(int); V4 V4 V4 virtual const char* ToString(int); };
+struct Lua_00521C70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Pop(int);
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual const char* ToString(int); };
 struct LuaRef_00521C70 {
-    int f0; cRZString s; long idx; char done; char pad_0xad[3];
+    int f0; cRZString s; long idx; char done; char unknown_0x1d[3];
     LuaRef_00521C70(Lua_00521C70*, int);
 };
 struct LuaIt_00521C70 {
-    int f0; cRZString s; int idx; char done; char pad_0xad[3];
+    int f0; cRZString s; int idx; char done; char unknown_0x1d[3];
     LuaIt_00521C70(Lua_00521C70*, const char*);
     void Begin();
     void Next();
@@ -30,8 +33,8 @@ void __cdecl Del5_00521C70(void*);
 void* __cdecl New5_00521C70(unsigned);
 extern const char* gGroupName_00521C70;
 struct G_00521C70 {
-    V1 virtual void AddRef();
-    char pad_0xad[0x50];
+    virtual void vfn_0x00(); virtual void AddRef();
+    char unknown_0x04[0x50];
     W_prmw_00521C70<int> trailers; int kph0; unsigned kph1; void* air; void* pd; unsigned img; unsigned src;
 };
 struct IV_00521C70 { int* b; int* e; int* c; };
@@ -40,7 +43,7 @@ struct InsRes_00521C70 { void* n; void* t; char inserted; };
 struct GroupHash_00521C70 { int a[4]; unsigned count; void Resize(int); void Insert(InsRes_00521C70*, Pair*);
     __forceinline InsRes_00521C70* InsertUnique(InsRes_00521C70* r, Pair* p) { Resize(count + 1); Insert(r, p); return r; } };
 struct Sys_00521C70 {
-    char pad_0xad0[0x18]; Lua_00521C70* lua; char pad_0xad1[0x44]; GroupHash_00521C70 ht;
+    char unknown_0x00[0x18]; Lua_00521C70* lua; char unknown_0x1c[0x44]; GroupHash_00521C70 ht;
     G_00521C70* ImportSingle_00521C70(cRZString*, int);
     char ImportAir_00521C70(int, void*);
     char ImportHeli_00521C70(int, void*);
@@ -62,16 +65,14 @@ unsigned char Sys_00521C70::ImportGroups()
             int *ps_x;
             do
             {
-                int a_253 = -2;
-                const char* src = lua->ToString(a_253);
+                const char* src = lua->ToString(-2);
                 {
                     cRZString s(src);
                     {
                         LuaRef_00521C70 child(lua, -1);
                         {
                             G_00521C70* g = ImportSingle_00521C70(&s, child.idx);
-                            G_00521C70* c_665 = g;
-                            G_00521C70 * pm_g = c_665;
+                            G_00521C70 * pm_g = g;
                             if (pm_g)
                             {
                                 {
@@ -151,8 +152,7 @@ unsigned char Sys_00521C70::ImportGroups()
                                             pm_g->air = New5_00521C70(0xa0);
                                             {
                                                 LuaRef_00521C70 r(lua, -1);
-                                                void* c_18 = pm_g->air;
-                                                ImportHeli_00521C70(r.idx, c_18);
+                                                ImportHeli_00521C70(r.idx, pm_g->air);
                                                 lua->Pop(1);
                                             }
                                         }
@@ -176,8 +176,7 @@ unsigned char Sys_00521C70::ImportGroups()
                                         pm_g->pd = 0;
                                     }
                                     Lua_00521C70* c_970 = lua;
-                                    Lua_00521C70* c_599 = c_970;
-                                    if (!(!(GetField_00521C70(c_599, "playerdrive", child.idx))))
+                                    if (!(!(GetField_00521C70(c_970, "playerdrive", child.idx))))
                                     {
                                         pm_g->pd = New5_00521C70(0x94);
                                         LuaRef_00521C70 r(lua, -1);
@@ -213,11 +212,3 @@ unsigned char Sys_00521C70::ImportGroups()
     return 1;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-// submitted: wave17-e; model Claude Opus 5.5

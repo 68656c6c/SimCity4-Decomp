@@ -1,4 +1,3 @@
-//@@block 004A3150
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,7 +6,10 @@
 #define V64 V16 V16 V16 V16
 struct H8Pt { int x, y, z; };
 struct H8Unk { virtual bool QI(unsigned long, void**); virtual unsigned long AddRef(); virtual unsigned long Release(); };
-struct H8Occ : H8Unk { V4 V1 virtual void GetPos(H8Pt*); };
+struct H8Occ : H8Unk {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void GetPos(H8Pt*); };
 struct H8Grid { V64 V16 V4 V4 V4 V1 V1 V1 virtual bool ToCell(int, int, int*, int*); };
 extern H8Grid* DAT_00b43cec;
 struct H8Node { H8Node* next; H8Node* prev; H8Occ* data; };

@@ -1,4 +1,3 @@
-//@@block 0063D7E0
 #include <hash_map>
 struct V0063D7E0_gm1306 { int d[3]; void Cc_007CED60(const V0063D7E0_gm1306*); V0063D7E0_gm1306(const V0063D7E0_gm1306&s){ Cc_007CED60(&s); } };
 template <int N> struct A0063D7E0_gm1306 { std::hash_multimap<unsigned,V0063D7E0_gm1306> m; void Add(unsigned k,const V0063D7E0_gm1306&v){ m.insert(std::make_pair(k,v)); } };

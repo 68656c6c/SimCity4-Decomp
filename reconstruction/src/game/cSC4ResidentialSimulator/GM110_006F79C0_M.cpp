@@ -5,7 +5,7 @@ struct G110I_006F79C0 {
     virtual unsigned S28();
 };
 struct cSC4ResidentialSimulator_006F79C0 {
-    char pad_0xad[0x48];
+    char unknown_0x00[0x48];
     char f48[0x34];
     G110I_006F79C0 *g;
     float GetCellEQ(unsigned a, unsigned b);

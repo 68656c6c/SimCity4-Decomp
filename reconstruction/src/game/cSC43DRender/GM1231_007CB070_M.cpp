@@ -1,4 +1,3 @@
-//@@block 007CB070
 
 
 
@@ -15,7 +14,7 @@
 
 
 
-struct gm1231_C7CB { gm1231_C7CB(); char pad_0xad[0x2e8]; };
+struct gm1231_C7CB { gm1231_C7CB(); char unknown_0x00[0x2e8]; };
 #pragma code_seg(".text$007CB070")
 gm1231_C7CB *FUN_007cb070_g()
 {

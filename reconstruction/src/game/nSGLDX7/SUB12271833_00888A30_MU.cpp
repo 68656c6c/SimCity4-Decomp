@@ -166,6 +166,3 @@ void cGDriver::InitViewport()
 #pragma code_seg()
 
 }  // namespace nSGLDX7
-// submitted: ploppable-llama; model claude-opus-5-5
-// fixes-bug: old draft logged only 2 simplified sprintf lines (orig logs driver, version+GUID, description and vendor lines through a cRZString), wrong frame and calls
-// improves: 00888A30

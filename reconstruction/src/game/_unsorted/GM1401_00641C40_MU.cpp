@@ -1,5 +1,4 @@
-//@@block 00641C40
-void FUN_0090cf63_00641C40(void*);
+void RZSTLFree(void *block);
 struct G64_T_00641C40 {
     int f0; int* b; int* e; int* c; int n;
     void Init(unsigned);
@@ -7,7 +6,7 @@ struct G64_T_00641C40 {
     void Clear();
     __forceinline G64_T_00641C40() { b = 0; e = 0; c = 0; n = 0; Init(100); }
     __forceinline G64_T_00641C40(const G64_T_00641C40& o) { b = 0; e = 0; c = 0; n = 0; Copy(o); }
-    __forceinline ~G64_T_00641C40() { Clear(); if (b) FUN_0090cf63_00641C40(b); }
+    __forceinline ~G64_T_00641C40() { Clear(); if (b) RZSTLFree(b); }
 };
 struct G64_K_00641C40 { int a, b; };
 struct G64_P_00641C40 { G64_K_00641C40 k; G64_T_00641C40 v; __forceinline G64_P_00641C40(const G64_K_00641C40& kk, const G64_T_00641C40& vv) : k(kk), v(vv) {} __forceinline ~G64_P_00641C40() {} };

@@ -1,6 +1,6 @@
 struct G74B_V3_00800F80 { int x, y, z; };
 struct G74B_Mesh_00800F80 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     int a, b, c;
     G74B_Mesh_00800F80* SetDirLight(const G74B_V3_00800F80* v);
 };

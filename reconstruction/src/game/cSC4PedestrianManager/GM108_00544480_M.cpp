@@ -9,7 +9,7 @@ struct G108I_00544480 {
 extern const float DAT_00a81228;
 extern const float DAT_00a9a414;
 struct G108C_00544480 {
-    char pad_0xad[0xa3d];
+    char unknown_0x00[0xa3d];
     char en;
     char pad_0xa3e[0xa84 - 0xa3e];
     G108I_00544480 *obj;

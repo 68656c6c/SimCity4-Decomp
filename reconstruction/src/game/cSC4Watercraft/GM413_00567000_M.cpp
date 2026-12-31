@@ -271,6 +271,3 @@ char cSC4Watercraft::Engine_AIPickLocation()
 }
 
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// merge-into: src/game/cSC4Watercraft/GM413_00567000_M.cpp
-// merge-vas: 00570620

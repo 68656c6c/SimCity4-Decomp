@@ -1,6 +1,6 @@
 struct G281R_0045FCE0_0045FCE0 { unsigned int *row; int a, b; };
 struct G281_0045FCE0_0045FCE0 {
-    char pad_0xad[0x1c];
+    char unknown_0x00[0x1c];
     long shift;
     char pad_0x20[0x38 - 0x20];
     G281R_0045FCE0_0045FCE0 *rows;

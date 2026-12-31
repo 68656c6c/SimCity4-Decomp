@@ -16,4 +16,3 @@ void lib_A2DDE0_00A2DDE0(unsigned char *p, unsigned int v, int n, int fmt)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 0046F120
 #include <map>
 #include <set>
 #include <list>
@@ -38,4 +37,3 @@ DV_0046F120_0046F120::DV_0046F120_0046F120()
         *p++ = 0;
 }
 #pragma code_seg()
-// submitted: wave27-c; model claude-opus-5-5

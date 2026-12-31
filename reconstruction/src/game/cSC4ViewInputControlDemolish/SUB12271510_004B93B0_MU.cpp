@@ -388,8 +388,3 @@ void cSC4ViewInputControlDemolish_004B93B0::UpdateSelectedRegion()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 004B93B0
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 004B93B0
-// submitted: noratheexplora; model Claude Opus 5.6

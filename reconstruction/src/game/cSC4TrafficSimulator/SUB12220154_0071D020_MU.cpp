@@ -324,4 +324,3 @@ bool cSC4TrafficSimulator_0071D020::WorkOnReRouteTrips(TimeArg_0071D020 *limit)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

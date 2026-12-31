@@ -16,4 +16,3 @@ bool cSCPropertyHolder::RemoveProperty(uint32_t propertyID, bool)
 	return false;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

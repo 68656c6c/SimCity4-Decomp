@@ -9,9 +9,15 @@ public:
     virtual void Unk0c_00440220() = 0;
     virtual void Enable(bool on) = 0;   // +0x10
 };
-class cITool_00440220 : public Fill<0x74 / 4>
-{
-public:
+class cITool_00440220 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0;
+    virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0; virtual void vfn_0x6c() = 0;
+    virtual void vfn_0x70() = 0;
     virtual void SetMode(unsigned char m) = 0;   // +0x74
 };
 class cIApp_00440220 : public Fill<0xc4 / 4>
@@ -19,9 +25,11 @@ class cIApp_00440220 : public Fill<0xc4 / 4>
 public:
     virtual cITool_00440220 *GetTool() = 0;   // +0xc4
 };
-class cIMgr_00440220 : public Fill<0x34 / 4>
-{
-public:
+class cIMgr_00440220 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0;
     virtual void Refresh() = 0;   // +0x34
 };
 extern cIApp_00440220 *gApp_00440220;   // 0x00B43CEC
@@ -30,9 +38,9 @@ extern cIMgr_00440220 *gMgr_00440220;   // 0x00B43D5C
 struct cModeCtl_00440220
 {
     bool End();
-    char pad_0xad[0x9c];
+    char unknown_0x00[0x9c];
     bool active;                  // +0x9c
-    char pad_0xad9d[3];
+    char unknown_0x9d[3];
     int kind;                     // +0xa0
     char pad_0xa4[0xc4 - 0xa4];
     unsigned char savedMode;      // +0xc4
@@ -68,4 +76,3 @@ bool cModeCtl_00440220::End()
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

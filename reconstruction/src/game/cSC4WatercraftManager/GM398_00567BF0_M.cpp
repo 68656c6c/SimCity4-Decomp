@@ -1,13 +1,15 @@
-#define V1(a) virtual void a();
-#define V4(a) V1(a##0) V1(a##1) V1(a##2) V1(a##3)
-#define V16(a) V4(a##0) V4(a##1) V4(a##2) V4(a##3)
-struct Rec_00567BF0 { V1(r0) V1(r1) virtual void Release(); V4(r3) virtual unsigned Val(); };
-struct Svc_00567BF0 { V1(s0) V1(s1) V1(s2) virtual bool Get(void *id, unsigned k, Rec_00567BF0 **out, int x, int y); };
+struct Rec_00567BF0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual unsigned Val(); };
+struct Svc_00567BF0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Get(void *id, unsigned k, Rec_00567BF0 **out, int x, int y); };
 extern Svc_00567BF0 *DAT_00b43ca8;
 extern unsigned DAT_00b21bf0;
 void __cdecl FUN_005fd3c0(unsigned v, unsigned k, char *out);
 struct cSC4WatercraftManager_00567BF0 {
-	V16(da) V4(db) V1(dc) V1(dd) V1(de)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual void V23(unsigned a);
 	char pad_0x4[0xa3c - 4];
 	char flag;

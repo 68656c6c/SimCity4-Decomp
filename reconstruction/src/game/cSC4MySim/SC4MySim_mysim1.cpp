@@ -370,8 +370,8 @@ struct VEff
 
 extern VEff *gEffectsMgr;      // 0x00B43DC4
 
-struct Rec10 { char pad_0xad[0x10]; char b10; char pad_0xad2[0x2b]; int m3c; };
-struct Rec3c { char pad_0xad[0x3c]; int m3c; void Fn434670(); };
+struct Rec10 { char unknown_0x00[0x10]; char b10; char unknown_0x11[0x2b]; int m3c; };
+struct Rec3c { char unknown_0x00[0x3c]; int m3c; void Fn434670(); };
 
 // command tools created by the MySim (ChangeHouse, ChangeJob, Dispatch)
 struct M;

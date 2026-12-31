@@ -348,4 +348,3 @@ bool cGZWinIMECandidateList_00994554::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

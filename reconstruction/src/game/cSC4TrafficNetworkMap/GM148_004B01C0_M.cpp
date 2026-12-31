@@ -12,7 +12,7 @@ struct G148_C_004B01C0 {
     virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3(); virtual void t4(); virtual void t5(); virtual void t6(); virtual void t7(); virtual void t8(); virtual void t9(); virtual void t10(); virtual void t11(); virtual void t12(); virtual G148_T_004B01C0* Tile(int x,int y); virtual void t14(); virtual void t15(); virtual void t16(); virtual void t17(); virtual void t18(); virtual void t19(); virtual void t20(); virtual void t21(); virtual void t22(); virtual void t23(); virtual void t24(); virtual void t25(); virtual void t26(); virtual void t27(); virtual void t28(); virtual void t29(); virtual void t30(); virtual void t31(); virtual void Upd(float f);
     char pad_0x4[0x5c-4];
     bool f5c;
-    char pad_0xad2[3];
+    char unknown_0x5d[3];
     int x0, y0, x1, y1;
     char pad_0x70[0xa8c-0x70];
     float acc;

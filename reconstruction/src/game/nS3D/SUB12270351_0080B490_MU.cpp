@@ -22,4 +22,3 @@ void cTriangleNormal_0080B490_0080B490::Compute(const cS3DVector3 *a, const cS3D
 		+ ((*c)[0] - (*a)[0]) * ((*c)[1] + (*a)[1]);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

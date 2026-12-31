@@ -24,4 +24,3 @@ unsigned G119_T_0070DFF0_0070DFF0_0070DFF0::Get(G119_S_0070DFF0_0070DFF0_0070DFF
     return b->M19C()[i];
 }
 #pragma code_seg()
-// submitted: c1-a; model opus

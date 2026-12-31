@@ -330,5 +330,3 @@ unsigned short sfnt_CharToGlyph_0089AFD4(sfntClass_0089AFD4 *t, unsigned short c
 	return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// submitted: alfrothull; model claude-opus-5-6

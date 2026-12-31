@@ -1,4 +1,3 @@
-//@@block 00532040
 #include <deque>
 struct RouteData_00532040 { int a[6]; };
 typedef std::deque<RouteData_00532040> Dq_00532040;

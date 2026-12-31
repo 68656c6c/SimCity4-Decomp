@@ -113,4 +113,3 @@ void cSC4ConfigRuleManager_007D13C0::SetFallbackRules()
 	rules.push_back(twoStages);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

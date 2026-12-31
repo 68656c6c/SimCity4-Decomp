@@ -46,5 +46,3 @@ bool OrientedBox2_00506450::Intersects(const OrientedBox2_00506450 *other) const
 	return true;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

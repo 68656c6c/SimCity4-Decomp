@@ -214,4 +214,3 @@ void cGZWinIMEComposition_0099425F::SetWindowColors()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora

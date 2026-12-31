@@ -84,4 +84,3 @@ void cSC4PollutionSimulator_006E6DA0::CalculateRecyclingCenterEffect()
 		recyclingEffect = gDefaultRecyclingEffect_006E6DA0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

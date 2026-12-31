@@ -39,4 +39,3 @@ G35N_L_00801380* G35N_L_00801380::Add(const cS3DVector3* pos)
     return this;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

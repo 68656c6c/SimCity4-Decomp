@@ -12,4 +12,3 @@ struct RecLess_008053F0 {
 };
 template void std::__unguarded_linear_insert(Rec_008054A0 *, Rec_008054A0, RecLess_008053F0);
 // @place 008053F0 ??$__unguarded_linear_insert@PAURec_008054A0@@U1@URecLess_008053F0@@@_STL@@YAXPAURec_008054A0@@U1@URecLess_008053F0@@@Z
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -94,7 +94,12 @@ private:
 class cIGZSoundSystem_007CF780 : public cIGZUnknown // interface 0x49d28666
 {
 public:
-	SLOT_007CF780(0x0c) SLOT4_007CF780(0x1) SLOT4_007CF780(0x2) SLOT4_007CF780(0x3) SLOT4_007CF780(0x4) SLOT4_007CF780(0x5) SLOT_007CF780(0x60)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+	virtual void vfn_0x5c(); virtual void vfn_0x60();
 	virtual void GetDriverNames(cRZString *name, cRZString *version);            // +0x64
 };
 typedef cRZSysServPtr<cIGZSoundSystem_007CF780, 0x49d28666, 0xe9d27715> cSoundSystemPtr_007CF780;
@@ -102,7 +107,7 @@ typedef cRZSysServPtr<cIGZSoundSystem_007CF780, 0x49d28666, 0xe9d27715> cSoundSy
 class cIGZCommandLine_007CF780 : public cIGZUnknown
 {
 public:
-	SLOT_007CF780(0x0c) SLOT_007CF780(0x10) SLOT_007CF780(0x14)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual bool IsSet(int option);                                              // +0x18
 };
 
@@ -208,4 +213,3 @@ void cSC4ConfigRuleManager_007CF780::GatherInformation()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

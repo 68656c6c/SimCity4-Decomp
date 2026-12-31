@@ -1,4 +1,3 @@
-//@@block 00551300
 // cSC4TrafficAutomaton_00551300::GetSafeDistance: how far the automaton may drive before it meets the end of its path or the
 // automaton in front of it, at most 16.
 #include <math.h>
@@ -78,4 +77,3 @@ float cSC4TrafficAutomaton_00551300::GetSafeDistance()
 	return Min_00551300(pathDistance, obstacleDistance);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

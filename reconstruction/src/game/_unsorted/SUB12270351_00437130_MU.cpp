@@ -162,4 +162,3 @@ bool cSC4MySimDispatch_00437130::GoTo(cLocation_00437130 &target)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

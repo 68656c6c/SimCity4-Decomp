@@ -1,13 +1,13 @@
 #include <new>
 struct RangeTag_00A720A0 {};
-void __cdecl FUN_0090cf63_00A720A0(void *);
+void RZSTLFree(void *block);
 struct Text_00A720A0 {
     char *first, *last, *limit;
     void FUN_00407fa0(const char*, const char*, const RangeTag_00A720A0&);
     void FUN_00408420(char*, char*, const RangeTag_00A720A0&);
     __forceinline Text_00A720A0() {} // Output storage only. FUN_0044d440_00A720A0 initializes all three pointers.
     __forceinline Text_00A720A0(const RangeTag_00A720A0&) : first(0), last(0), limit(0) {}
-    __forceinline ~Text_00A720A0() { if (first) FUN_0090cf63_00A720A0(first); }
+    __forceinline ~Text_00A720A0() { if (first) RZSTLFree(first); }
 };
 extern void *vt_cRZString_00A720A0[];
 struct RZString {
@@ -42,4 +42,3 @@ void __cdecl InitRadioFolder_00A720A0()
     atexit(DestroyRadioFolder_00A720A0);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model GPT-6

@@ -2,7 +2,7 @@ struct G154_O_00420900 { virtual void a0(); virtual void a1(); virtual void a2()
 struct G154_H_00420900 { G154_O_00420900 *p; void Assign_00420220(void *src); };
 struct G154_R_00420900 { int Next_009136CA(int a, int b); };
 struct cSC4AdvisorUIImageWinProc_00420900 {
-    char pad_0xad[0x18];
+    char unknown_0x00[0x18];
     int f18, f1c, f20;
     G154_H_00420900 h;
     char pad_0x28[0xc8 - 0x28];

@@ -5,12 +5,26 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct Rect6C5_006C5360 { int x0, z0, x1, z1; };
-struct Sub6C5_006C5360 { V4 V4 V4 V1 V1 virtual bool Flag(); };
-struct Occ6C5_006C5360 { V4 V4 V1 virtual Sub6C5_006C5360 *Sub(); V4 virtual void Bounds(Rect6C5_006C5360 *); V4 V4 virtual int Rot(); };
+struct Sub6C5_006C5360 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual bool Flag(); };
+struct Occ6C5_006C5360 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Sub6C5_006C5360 *Sub();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void Bounds(Rect6C5_006C5360 *);
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual int Rot(); };
 struct Tm6C5_006C5360 { V16 V4 V4 V4 V1 V1 virtual float Height(int, int); V1 V1 V1 virtual bool Test(int, int); };
 struct Ter6C5_006C5360 { V64 V16 V16 V1 virtual void Find(int, int, int *, int *); };
 extern Tm6C5_006C5360 *DAT_00b43cf4_006C5360;
-struct Dev6C5_006C5360 { char pad_0xad[0x1c]; Ter6C5_006C5360 *ter; float Pick(Occ6C5_006C5360 *o, int, int, float *h); };
+struct Dev6C5_006C5360 { char unknown_0x00[0x1c]; Ter6C5_006C5360 *ter; float Pick(Occ6C5_006C5360 *o, int, int, float *h); };
 #pragma code_seg(".text$006C5360")
 float Dev6C5_006C5360::Pick(Occ6C5_006C5360 *o, int, int, float *h)
 {
@@ -40,4 +54,3 @@ float Dev6C5_006C5360::Pick(Occ6C5_006C5360 *o, int, int, float *h)
     return (a - b) * 0.5f + b;
 }
 #pragma code_seg()
-// submitted: dv2-a; model claude-fable-5-2

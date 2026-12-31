@@ -34,4 +34,3 @@ struct cSTEOverlayManager_0073BC20 : public Ifc73a_0073BC20, public Mid73_0073BC
 };
 cSTEOverlayManager_0073BC20::cSTEOverlayManager_0073BC20() : m24_0073BC20(0), m28_0073BC20(0), m2c_0073BC20(0), m30_0073BC20(0), m34_0073BC20(0), v6c(DAT_00b4b3c8_0073BC20), m88_0073BC20(0), m8c_0073BC20(0), m90_0073BC20(0), md4_0073BC20(0), mf0_0073BC20(0), mf4_0073BC20(0), mf8_0073BC20(0) {}
 #pragma code_seg()
-// submitted: draft2-c; model claude-opus-5-5

@@ -142,4 +142,3 @@ extern "C" void __cdecl FUN_0086ac20(void)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

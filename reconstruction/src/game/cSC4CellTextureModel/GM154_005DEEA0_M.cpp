@@ -2,7 +2,7 @@
 
 extern const float DAT_00a81228;
 struct G154_Cls_005DEEA0 {
-    char pad_0xad[0x3a];
+    char unknown_0x00[0x3a];
     unsigned char rot;
     char flip;
     char pad_0x3c[0x74 - 0x3c];

@@ -38,4 +38,3 @@ void C_826_00826390::F()
     }
 }
 #pragma code_seg()
-// submitted: m4-a; model claude-opus-5-5

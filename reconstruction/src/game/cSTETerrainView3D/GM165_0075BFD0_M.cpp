@@ -6,11 +6,11 @@ struct G165_F_0075BFD0 {
     virtual float G58();
 };
 struct G165_St_0075BFD0 { void Init(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j, int k, int l, int m, int n); };
-struct G165_C_0075BFD0 { char pad_0xad[0x1fc]; char en; };
-struct G165_P_0075BFD0 { char pad_0xad[0xc]; G165_C_0075BFD0 *c; };
+struct G165_C_0075BFD0 { char unknown_0x00[0x1fc]; char en; };
+struct G165_P_0075BFD0 { char unknown_0x00[0xc]; G165_C_0075BFD0 *c; };
 struct G165_X_0075BFD0 { void Rel(); };
 struct G165_R_0075BFD0 {
-    char pad_0xad0[0x30];
+    char unknown_0x00[0x30];
     int f30;
     char pad_0x34[0x38 - 0x34];
     G165_P_0075BFD0 *f38;
@@ -28,7 +28,7 @@ extern G165_St_0075BFD0 DAT_00b4c800;
 extern char DAT_00b4c7bc;
 extern char DAT_00b4bc5c;
 struct cSTETerrainView3D_0075BFD0 {
-    char pad_0xad[0x20];
+    char unknown_0x00[0x20];
     G165_F_0075BFD0 *f20;
     char pad_0x24[0x64 - 0x24];
     float f64, f68;

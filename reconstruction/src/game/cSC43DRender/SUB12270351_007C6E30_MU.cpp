@@ -1,6 +1,5 @@
 #include <vector>
 #include "cIS3DModelInstance.h"
-#define VFN4_007C6E30(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 struct sModelInfo_007C6E30
 {
 	char pad_0x00[6];
@@ -14,7 +13,13 @@ struct sPendingModel_007C6E30                                       // 48 bytes
 class cSC43DRender_007C6E30
 {
 public:
-	VFN4_007C6E30(0x0) VFN4_007C6E30(0x1) VFN4_007C6E30(0x2) VFN4_007C6E30(0x3) VFN4_007C6E30(0x4) VFN4_007C6E30(0x5) VFN4_007C6E30(0x6)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual void vfn_0x70_007C6E30();
 	virtual void RemoveModel_007C6E30(cIS3DModelInstance *model);           // +0x74
 	void ReleasePendingModels();                                         // 0x007C6E30
@@ -53,4 +58,3 @@ void cSC43DRender_007C6E30::ReleasePendingModels()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

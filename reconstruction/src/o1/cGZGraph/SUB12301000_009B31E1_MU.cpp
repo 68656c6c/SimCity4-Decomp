@@ -4,13 +4,9 @@
 #include "cIGZFont.h"
 // 0x009B31E1 RotatedBlit: copies an area of a 8 or 16 bit surface to another one, turned by 0, 90, 180 or 270 degrees
 // 0x009B5B16 cGZGraph::DrawTitles (vtable 0x00ADE188, slot 159): draws the caption and two labels; the second label can be turned
-template <int N> struct Idx_009B31E1 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_009B31E1<N>); };
-template <> struct Fill<0> {};
 struct cGZPixelFormat { int a, b; cGZPixelFormat(int kind); cGZPixelFormat(const cGZPixelFormat &o); };   // 0x0044A490
 // slots up to the first named one of each group are left as fillers
-struct SurfaceSlots0C_009B31E1 : Fill<0x08 / 4>
-{
+struct SurfaceSlots0C_009B31E1 { virtual void vfn_0x00(); virtual void vfn_0x04();
 	virtual uint32_t Release();   // +0x08
 	virtual void Create(int width, int height, cGZPixelFormat format);   // +0x0C
 };
@@ -36,9 +32,7 @@ struct SurfaceSlots18_009B31E1 : SurfaceSlots0C_009B31E1
 	virtual uint32_t GetColorSurfaceStride();       // +0x8C
 };
 class cIGZBuffer : public SurfaceSlots18_009B31E1 {};
-class cIGZGraphicSystem : public Fill<0x0C / 4>
-{
-public:
+class cIGZGraphicSystem {  public:virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual void CreateBuffer(cIGZBuffer **buffer);   // +0x0C
 };
 cIGZGraphicSystem *GZGraphicSystem_009B31E1();   // 0x00913C1A
@@ -306,4 +300,3 @@ void cGZGraph_009B31E1::DrawTitles(cIGZBuffer *canvas)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

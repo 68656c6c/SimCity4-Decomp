@@ -59,4 +59,3 @@ cChild005A8ED0_005A8ED0::cChild005A8ED0_005A8ED0() : field_0x268_005A8ED0(10.0f)
 {
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

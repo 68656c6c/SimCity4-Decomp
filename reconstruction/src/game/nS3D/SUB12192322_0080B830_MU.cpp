@@ -34,4 +34,3 @@ void __cdecl F0080B830_0080B830(const V3_0080B830* d, M3_0080B830* o)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

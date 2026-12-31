@@ -103,17 +103,20 @@ public:
 class cISC4Lot
 {
 public:
-#define SLOTS4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-	SLOTS4(slot0) SLOTS4(slot1) SLOTS4(slot2) SLOTS4(slot3) SLOTS4(slot4)
+	virtual void slot00(); virtual void slot01(); virtual void slot02(); virtual void slot03();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
 	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual int32_t GetFacing();          // +0x5C
-	SLOTS4(slot6) virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
 	virtual int32_t GetZoneType();        // +0x7C
 };
 class cISC4CellOverlay
 {
 public:
-	SLOTS4(slot0)
+	virtual void slot00(); virtual void slot01(); virtual void slot02(); virtual void slot03();
 	virtual void SetCell(const SC4Point<int32_t> &cell, const cGZPersistResourceKey &texture, uint8_t rotation, uint8_t mirrored,
 		uint32_t color, int32_t layer, int32_t flags);   // +0x10
 };
@@ -296,6 +299,3 @@ void cSC4ZoneDeveloper::HighlightParcels(const cSC4CellRegion &region)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4ZoneDeveloper/GM279_0072C180_M.cpp
-// merge-vas: 0072DB60

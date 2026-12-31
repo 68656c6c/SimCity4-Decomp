@@ -1,11 +1,5 @@
-//@@block 00451C30
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-extern "C" void FUN_0090cf63_00451C30(void*);
-struct StrBase_00451C30 { char* b; char* e; char* c; ~StrBase_00451C30() { if (b) FUN_0090cf63_00451C30(b); } };
+void RZSTLFree(void *block);
+struct StrBase_00451C30 { char* b; char* e; char* c; ~StrBase_00451C30() { if (b) RZSTLFree(b); } };
 struct AppStr_00451C30 : StrBase_00451C30 {
     int x;
     AppStr_00451C30();
@@ -13,36 +7,53 @@ struct AppStr_00451C30 : StrBase_00451C30 {
     virtual ~AppStr_00451C30() {}
     void MakeLower();
 };
-struct AppPayload_00451C30 { V4 V1 virtual const char* Str(); };
+struct AppPayload_00451C30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual const char* Str(); };
 struct AppCmd_00451C30 {
     AppCmd_00451C30(const char* s);
     ~AppCmd_00451C30();
-    V16 virtual const char* Arg(int i);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual const char* Arg(int i);
     const char* operator[](int i) { return Arg(i); }
     int argc();
-    char pad_0xad[0x38];
+    char unknown_0x04[0x38];
 };
 struct AppMsg_00451C30 {
-    V1 virtual void AddRef(); virtual void Release(); V1 V1
-    virtual void SetType(unsigned); V4 V1 virtual void SetX(int);
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void SetType(unsigned);
+        virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+        virtual void vfn_0x28();
+        virtual void SetX(int);
     AppMsg_00451C30();
     void* operator new(unsigned n);
-    char pad_0xad[0x28];
+    char unknown_0x04[0x28];
 };
 struct AppRef_00451C30 {
     AppMsg_00451C30* p;
     AppRef_00451C30(AppMsg_00451C30* q);
     operator AppMsg_00451C30*() const { return p; }
 };
-struct AppSrv_00451C30 { V4 virtual void Post(AppMsg_00451C30*, int); };
-struct AppWatcher_00451C30 { char pad_0xad[0x2c]; bool GetWatchedDirectory(AppStr_00451C30&); };
-struct AppSub_00451C30 { V4 V4 V1 V1 virtual void A(int, int); V4 V1 V1 V1 virtual void B(bool); };
+struct AppSrv_00451C30 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Post(AppMsg_00451C30*, int); };
+struct AppWatcher_00451C30 { char unknown_0x00[0x2c]; bool GetWatchedDirectory(AppStr_00451C30&); };
+struct AppSub_00451C30 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void A(int, int);
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void B(bool); };
 extern AppSrv_00451C30* DAT_00b43ccc_00451C30;
 extern "C" bool FUN_00418a40_00451C30(const StrBase_00451C30&, const char*);
 extern "C" void FUN_005fa520_00451C30(const char*, void*);
 struct cSC4App_00451C30 {
-    char pad_0xad0[0xc]; AppSub_00451C30 sub; char pad_0x10[0x1e8 - 0x10]; char m1e8[0x5d0 - 0x1e8];
-    bool b5d0; char pad_0xad5d1[3]; AppWatcher_00451C30 w1; AppWatcher_00451C30 w2;
+    char unknown_0x00[0xc]; AppSub_00451C30 sub; char pad_0x10[0x1e8 - 0x10]; char m1e8[0x5d0 - 0x1e8];
+    bool b5d0; char unknown_0x5d1[3]; AppWatcher_00451C30 w1; AppWatcher_00451C30 w2;
     int AddCodePlugins_00451C30(AppStr_00451C30&);
     bool DoMessage(int* m);
 };
@@ -127,6 +138,3 @@ bool cSC4App_00451C30::DoMessage(int* m)
     return true;
 }
 #pragma code_seg()
-
-
-// submitted: wave12-a; model claude-opus-5-5

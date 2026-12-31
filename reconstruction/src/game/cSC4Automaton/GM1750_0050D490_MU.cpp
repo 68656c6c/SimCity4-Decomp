@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <stddef.h>
 #include <new>
-void *FUN_0090cf54_0050D490(unsigned n);
+void *RZSTLAlloc(unsigned size);
 template <class T> class A50D_0050D490
 {
 public:
@@ -15,7 +15,7 @@ public:
 	template <class U> A50D_0050D490(const A50D_0050D490<U> &) {}
 	pointer address(reference x) const { return &x; }
 	const_pointer address(const_reference x) const { return &x; }
-	T *allocate(size_type n, const void * = 0) { return (T *)FUN_0090cf54_0050D490(n * sizeof(T)); }
+	T *allocate(size_type n, const void * = 0) { return (T *)RZSTLAlloc(n * sizeof(T)); }
 	void deallocate(T *p, size_type) { }
 	size_type max_size() const { return 0x0fffffff; }
 	void construct(T *p, const T &v) { new (p) T(v); }
@@ -33,7 +33,7 @@ struct R_50D_0050D490 {
 };
 typedef std::list<R_50D_0050D490, A50D_0050D490<R_50D_0050D490> > L50D_0050D490;
 struct C_50D_0050D490 {
-    char pad_0xad[0x188];
+    char unknown_0x00[0x188];
     L50D_0050D490 l;
     void Add(IU_50D_0050D490 *p);
 };

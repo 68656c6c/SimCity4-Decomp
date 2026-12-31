@@ -1,11 +1,10 @@
-//@@block 00480770
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 extern void* DAT_00a80810[];
-void FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 struct Str {
     void** volatile v; char* b; char* e; char* c; int f;
     void FUN_00578390();
@@ -14,7 +13,10 @@ struct Str {
 };
 struct Ctl { V1 V1 virtual void f2(); V16 V16 V4 V4 V1 V1 virtual void f45(Str*); V1 V1 virtual void f48(void*, int); };
 struct W { V1 V1 virtual void f2(); V1 V1 virtual void f5(); V16 V4 V4 V4 V1 V1 virtual char f36(unsigned int, unsigned int, Ctl**); };
-struct Mgr { V4 V1 V1 virtual void f6(W*); V1 V1 V1 virtual void f10(W*, int); };
+struct Mgr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f6(W*); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void f10(W*, int); };
 struct M4 { V16 V16 V4 V1 virtual void f37(void*); V1 V1 V1 virtual int f41(W*); };
 extern Mgr* DAT_00b43ce0;
 extern void* DAT_00b43dc8;
@@ -44,13 +46,12 @@ char Ed::DoSetLotNameUI()
         }
         DAT_00b43ce0->f10(w, 1);
         int res = m4->f41(w);
-        W* c_5 = w;
-        DAT_00b43ce0->f6(c_5);
+        DAT_00b43ce0->f6(w);
         m4->f37(this);
         if (res == 0x42b7c356)
         {
             r = 1;
-            if (c_5->f36(0x89264d48, 0x231a1c57, &ctl))
+            if (w->f36(0x89264d48, 0x231a1c57, &ctl))
             {
                 Str s;
                 s.FUN_00578390();
@@ -62,7 +63,7 @@ char Ed::DoSetLotNameUI()
                     s.FUN_00424380(&t);
                     if (t.b)
                     {
-                        FUN_0090cf63(t.b);
+                        RZSTLFree(t.b);
                     }
                 }
                 ((Str*)(m190 + 0xc))->FUN_00424380(&s);
@@ -74,12 +75,12 @@ char Ed::DoSetLotNameUI()
                 s.v = DAT_00a80810;
                 if (b)
                 {
-                    FUN_0090cf63(b);
+                    RZSTLFree(b);
                 }
             }
         }
-        c_5->f5();
-        c_5->f2();
+        w->f5();
+        w->f2();
     }
     return r;
 }

@@ -1,10 +1,9 @@
-//@@block 00752870
 struct G232Tgt_00752870 {
     void M1_007D2970(int a, int b, void *p);
     void M2_007D2980(int a, int b);
     void M3_007D29C0(int a, int b, int c);
 };
-struct G232Hd_00752870 { char pad_0xad[0x6c]; unsigned char *tbl; };
+struct G232Hd_00752870 { char unknown_0x00[0x6c]; unsigned char *tbl; };
 extern unsigned *DAT_00b4c6d8;
 extern unsigned *DAT_00b4c6d4;
 extern char *DAT_00b4c6d0;
@@ -14,7 +13,7 @@ extern int DAT_00b4c6f8;
 extern int DAT_00b4c6fc;
 extern int DAT_00b4c700;
 struct G232_00752870 {
-    char pad_0xad0[0x14];
+    char unknown_0x00[0x14];
     G232Hd_00752870 *hd;
     char pad_0x18[0x8c - 0x18];
     unsigned lo, hi;
@@ -35,8 +34,7 @@ void G232_00752870::DrawTerrainQuad(G232Tgt_00752870 *t, unsigned x, unsigned y)
     {
         return;
     }
-    unsigned * c_46 = DAT_00b4c6d4;
-    if (x >= c_46[y])
+    if (x >= DAT_00b4c6d4[y])
     {
         return;
     }

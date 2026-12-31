@@ -29,4 +29,3 @@ extern bool gF88EE80_0088F040;   // 0x00B1341A
 
 }  // namespace nSGLDX7
 #pragma code_seg()
-// submitted: noratheexplora

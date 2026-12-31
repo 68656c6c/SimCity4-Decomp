@@ -26,4 +26,3 @@ int MssReadInit_008703B0(MSSREAD_008703B0 *r, char *data, int a)
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

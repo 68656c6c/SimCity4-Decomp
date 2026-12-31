@@ -1,4 +1,3 @@
-//@@block 006663A0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,11 +5,11 @@
 #define V16 V4 V4 V4 V4
 typedef unsigned int uint;
 extern char VT_00a80810_006663A0[];
-void FUN_0090cf63_006663A0(void*);
+void RZSTLFree(void *block);
 struct RZS_006663A0 {
 	void* vt; char* b; char* e; char* c; int x;
 	RZS_006663A0(const char*);
-	__forceinline ~RZS_006663A0() { vt = VT_00a80810_006663A0; if (b) FUN_0090cf63_006663A0(b); }
+	__forceinline ~RZS_006663A0() { vt = VT_00a80810_006663A0; if (b) RZSTLFree(b); }
 };
 struct IWin_006663A0 {
 	V1 V1 virtual void Release(); virtual IWin_006663A0* AsWin();
@@ -32,9 +31,12 @@ struct ITbl_006663A0 {
 	V16 V4 virtual void F79(int, const RZS_006663A0&);
 	V16 V16 V16 V4 V1 V1 virtual void F134(void*);
 };
-struct ICom_006663A0 { V1 V1 V1 virtual char Create(uint, uint, void*); };
+struct ICom_006663A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Create(uint, uint, void*); };
 struct Svc_006663A0 { V16 V16 V1 V1 virtual int Make(int, int, int); };
-struct ISys_006663A0 { V4 V1 virtual void Get(uint, uint, void*); };
+struct ISys_006663A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(uint, uint, void*); };
 struct TblRef_006663A0 {
     ITbl_006663A0* p;
     TblRef_006663A0() : p(0) {}
@@ -157,4 +159,3 @@ char Seq_006663A0::Init()
     return r;
 }
 #pragma code_seg()
-// submitted: exp-e; model claude-opus-5-5

@@ -70,4 +70,3 @@ void cSC4DisasterInstanceEarthquake_00576640::ComputeFaultLine()
 	right.push_back(perp * rightOffset + rightPoint);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -32,4 +32,3 @@ void cSC4LegendDialogWinProc_004C4630::ShowSecondWindow(bool show)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

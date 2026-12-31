@@ -1,4 +1,3 @@
-//@@block 0051AA50
 #include <hash_map>
 class __declspec(novtable) I0_51AA50 { public: virtual void a0() = 0; };
 class I1_51AA50 { public: virtual void b0(); };

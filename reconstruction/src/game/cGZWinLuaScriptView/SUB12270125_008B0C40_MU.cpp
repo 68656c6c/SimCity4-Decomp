@@ -36,4 +36,3 @@ void cLuaDebugWindow_008B0C40::SetPaused(int paused)
 		SetStatusText_008B0C40(cRZString());
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -64,4 +64,3 @@ void cObject_0064DA00::RemoveOccupant(cIOccupant_0064DA00 *occupant, int param)
 	}
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

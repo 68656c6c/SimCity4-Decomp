@@ -63,4 +63,3 @@ bool SC4ViewUtilities_007F6770::IsBoundingBoxInViewFrustum(const cS3DVector3 &bo
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

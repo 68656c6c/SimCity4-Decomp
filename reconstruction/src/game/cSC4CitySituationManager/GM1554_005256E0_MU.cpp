@@ -1,15 +1,22 @@
-//@@block 005256E0
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Xf13_005256E0 { unsigned char f0, f1; char pad_0xad[2]; float m[9]; float p[3]; float s; };
-struct Cam13_005256E0 { V4 V4 V4 V1 V1 V1 virtual bool f15(int a); };
-struct Obj13_005256E0 { V4 V1 virtual bool f5(); virtual bool f6(); V4 V4 virtual void GetXf(Xf13_005256E0* t); };
-struct Obj13b_005256E0 { V4 V1 V1 V1 virtual void f7(cS3DVector3* v); };
+struct Xf13_005256E0 { unsigned char f0, f1; char unknown_0x02[2]; float m[9]; float p[3]; float s; };
+struct Cam13_005256E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual bool f15(int a); };
+struct Obj13_005256E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool f5(); virtual bool f6();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void GetXf(Xf13_005256E0* t); };
+struct Obj13b_005256E0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void f7(cS3DVector3* v); };
 struct C13_005256E0 { char p[0x9f4]; Cam13_005256E0* c; char pad_u1[0x54]; Obj13b_005256E0* b; char pad_u2[0x4c]; Obj13_005256E0* o; bool f(cS3DVector3* out); };
 #pragma code_seg(".text$005256E0")
 bool C13_005256E0::f(cS3DVector3* out)

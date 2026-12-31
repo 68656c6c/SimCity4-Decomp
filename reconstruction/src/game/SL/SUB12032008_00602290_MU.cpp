@@ -1,8 +1,8 @@
 #include "gzcom.h"
-//@@block 00602290
 #define PV_00602290(n) virtual void pv##n();
 struct cIGZFramework60_00602290 {
-    PV_00602290(0) PV_00602290(1) PV_00602290(2) PV_00602290(3) PV_00602290(4)
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
     virtual bool GetSystemService(unsigned long, unsigned long, void**);
 };
 cIGZFramework60_00602290* RZGetFramework();
@@ -112,4 +112,3 @@ bool InitGlobalServices60_00602290()
     return true;
 }
 #pragma code_seg()
-// submitted: wave20-a; model claude-opus-5-5

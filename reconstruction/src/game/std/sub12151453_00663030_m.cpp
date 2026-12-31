@@ -11,4 +11,3 @@ namespace _STL { template <> struct _OKToMemCpy<char, char> { typedef __false_ty
 namespace _STL { template <> void __unguarded_linear_insert<cRZString *, cRZString, less<cRZString> >(cRZString *, cRZString, less<cRZString>); }
 template void std::__unguarded_insertion_sort_aux<cRZString *, cRZString, std::less<cRZString> >(cRZString *, cRZString *, cRZString *, std::less<cRZString>);
 // @place 00663030 ??$__unguarded_insertion_sort_aux@PAVcRZString@@V1@U?$less@VcRZString@@@_STL@@@_STL@@YAXPAVcRZString@@00U?$less@VcRZString@@@0@@Z
-// submitted: ploppable-llama; model claude-opus-5-5

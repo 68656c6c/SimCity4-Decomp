@@ -1,22 +1,32 @@
-//@@block 0072FAB0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Occ_0072FAB0 { V4 V1 V1 V1 virtual int type(); };
+struct Occ_0072FAB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int type(); };
 struct Node_0072FAB0 { Node_0072FAB0* next; Node_0072FAB0* prev; Occ_0072FAB0* v; };
-struct Alloc { V1 V1 V1 virtual Node_0072FAB0* alloc(int); };
-struct Sec_0072FAB0 { V4 V1 V1 virtual int f(int, int, int); };
+struct Alloc { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Node_0072FAB0* alloc(int); };
+struct Sec_0072FAB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual int f(int, int, int); };
 struct Cell_0072FAB0 { int x, z; };
 struct Grid_0072FAB0 { V16 V16 V4 V4 V1 virtual void get(Node_0072FAB0**, Cell_0072FAB0*, Cell_0072FAB0*, int, int); V4 V1 V1 virtual void rel(Node_0072FAB0**); };
-struct Fw_0072FAB0 { V4 V1 virtual void qi(int, int, void*); };
+struct Fw_0072FAB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void qi(int, int, void*); };
 struct TC_00411870_0072FAB0 { void FUN_00411870(); };
 struct TC_00413fe0_0072FAB0 { void FUN_00413fe0(); };
 Fw_0072FAB0* FUN_008793ec_0072FAB0();
 extern Alloc* DAT_00b207e4_0072FAB0;
 struct TS_0072FAB0_0072FAB0 {
-    V4 V4 virtual char has(int, int, int); virtual char g(int, int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual char has(int, int, int); virtual char g(int, int);
     Sec_0072FAB0 s; char pad_u1[0x28]; Grid_0072FAB0* grid;
     void FUN_0072fab0(int x, int z, int* lvl, int* cnt);
 };

@@ -75,6 +75,3 @@ void cSC4TimeDisplayMiniWindowWinProc::UpdateTimeDisplay()
 	mTextWindow->SetCaption(text);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/SUB12101000_00417730_MU.cpp
-// merge-vas: 0078C3F0

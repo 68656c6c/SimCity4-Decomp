@@ -1,26 +1,37 @@
-//@@block 00777220
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int uint;
 struct IGL_00777220 { V4 V4 V1 V1 V1 virtual void s11(int); virtual void s12(float, float, float, float); V1 V1 virtual void s15(int); V16 V4 V4 V1 V1 V1 virtual void s43(); };
-struct ITex_00777220 { V4 V1 V1 virtual char s6(int); virtual void s7(int); V4 virtual int s12(void*); V4 V1 virtual void s18(int, int); };
-struct IDraw_00777220 { V4 V4 V4 V1 virtual void s13(ITex_00777220*, int); };
+struct ITex_00777220 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual char s6(int); virtual void s7(int);
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual int s12(void*);
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44();
+    virtual void s18(int, int); };
+struct IDraw_00777220 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void s13(ITex_00777220*, int); };
 struct IFont_00777220 { V16 V16 V16 virtual int s48(const char*, int); V1 V1 virtual void s51(ITex_00777220*, int, int, const char*, int, int, int, int, int); V1 V1 V1 virtual char s55(ITex_00777220*); virtual void s56(ITex_00777220*); };
 struct SL_00777220 {
     void** vt;
     char* p;
-    char pad_0xad[0x18];
+    char unknown_0x08[0x18];
     void FUN_00603580(uint, uint, int);
     int FUN_0090e4b6();
     unsigned int FUN_009d7e63();
 };
 extern "C" IDraw_00777220* DAT_00b43ca0_00777220;
 extern "C" IGL_00777220* DAT_00b43ca4_00777220;
-extern "C" void FUN_0090cf63_00777220(void*);
+void RZSTLFree(void *block);
 extern "C" void* PTR_FUN_00a80810_00777220;
 struct cProg_00777220 {
     char pad_0x0[0xc];
@@ -69,10 +80,9 @@ void cProg_00777220::RepaintForObliterationProgress()
             dr->s13(t, t->s12(m78));
             str.vt = (void**)&PTR_FUN_00a80810_00777220;
             if (str.p)
-                FUN_0090cf63_00777220(str.p);
+                RZSTLFree(str.p);
         }
         gl->s43();
     }
 }
 #pragma code_seg()
-// submitted: e1-b; model claude-opus-5-5

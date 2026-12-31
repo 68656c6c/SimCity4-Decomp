@@ -36,4 +36,3 @@ void __stdcall Fill_00847F10_00847F10(unsigned* spans, int n, cGZBufferSurfaceDe
     } while (--n);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

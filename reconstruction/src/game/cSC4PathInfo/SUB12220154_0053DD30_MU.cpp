@@ -23,5 +23,3 @@ PathEntry_0053DD30 *cSC4PathInfo_0053DD30::GetPath(unsigned long key, float *len
     return result;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

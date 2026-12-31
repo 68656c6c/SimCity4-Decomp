@@ -492,4 +492,3 @@ cIGZBuffer96_0087D880 *cGDriver::CopyColorBuffer(int32_t x, int32_t y, int32_t w
 
 #pragma code_seg()
 }  // namespace nSGLGL
-// submitted: alfrothull; model claude-opus-5-6

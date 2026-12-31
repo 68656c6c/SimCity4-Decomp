@@ -1,17 +1,19 @@
-//@@block 007CD540
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 typedef unsigned int uint;
 struct Msg_007CD540 {
-    V1 virtual void add(); virtual void rel(); V1 V1 virtual void type(uint);
-    V4 V1 V1 virtual void d1(void *); V4 virtual void d2(void *);
+    virtual void vfn_0x00(); virtual void add(); virtual void rel(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void type(uint);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void d1(void *);
+        virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+        virtual void d2(void *);
     Msg_007CD540 *FUN_009134d6();
 };
-struct Disp_007CD540 { V1 V1 V1 virtual void send(Msg_007CD540 *); };
+struct Disp_007CD540 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void send(Msg_007CD540 *); };
 struct SvcPtr_007CD540 { Disp_007CD540 *p; void FUN_004495c0(); };
-struct Svc_007CD540 { V4 V1 virtual void get(uint, uint, void *); };
+struct Svc_007CD540 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void get(uint, uint, void *); };
 struct Vw_007CD540 { void FUN_007f83f0(void *); };
 Svc_007CD540 *__cdecl FUN_008793ec_007CD540();
 void *__cdecl FUN_009133da_007CD540(uint);
@@ -68,4 +70,3 @@ char Cam_007CD540::F(int n)
     return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -1,20 +1,18 @@
-//@@block 004C3CA0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-void *__cdecl NewArr_005e55e0(unsigned n);
 struct Var_4C3CA0 {
     V1 virtual void AddRef(); virtual void Release();
     V16 V16 V1 V1 V1 virtual void SetVal(int v);
     Var_4C3CA0();
-    static void *operator new(unsigned int n) { return NewArr_005e55e0(n); }
+    static void *operator new(unsigned int n) { return ::operator new(n); }
     int d[4];
 };
 struct Props_4C3CA0 { V64 V16 V16 V16 V1 virtual bool GetProp(unsigned id, Var_4C3CA0 **v); virtual void SetProp(unsigned id, Var_4C3CA0 *v); };
-struct Child_4C3CA0 { V1 V1 virtual void Release(); virtual Props_4C3CA0 *GetProps(); };
+struct Child_4C3CA0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual Props_4C3CA0 *GetProps(); };
 struct Win_4C3CA0 { V16 V16 V4 V1 virtual bool GetChildAs(unsigned id, unsigned iid, Child_4C3CA0 **c); };
 #pragma code_seg(".text$004C3CA0")
 bool __cdecl SetPerformanceMeterValue(Win_4C3CA0 *w, unsigned id, int value)

@@ -1,11 +1,13 @@
-//@@block 00735120
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct Y735_00735120 { V4 V1 V1 V1 virtual void Set(int); };
-struct O735_00735120 { V1 virtual void AddRef(); virtual void Release(); };
+struct Y735_00735120 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Set(int); };
+struct O735_00735120 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct X735_00735120 {
     virtual bool QueryInterface(unsigned, void *);
     V1 virtual void Release();
@@ -18,7 +20,12 @@ struct A735_00735120 {
     virtual void Do(O735_00735120 *);
     V1 V1 V1 virtual int Type(X735_00735120 *);
 };
-struct M735_00735120 { V4 V1 V1 virtual void Unreg(X735_00735120 *); V1 V1 V1 virtual void Reg(X735_00735120 *, bool); };
+struct M735_00735120 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Unreg(X735_00735120 *);
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void Reg(X735_00735120 *, bool); };
 struct K735_00735120 { unsigned a, b, c; };
 A735_00735120 *__cdecl GetA735_00735120();   // 0x913C46
 X735_00735120 *__cdecl Make735_00735120(const K735_00735120 *, void *, unsigned);   // 0x5F9390

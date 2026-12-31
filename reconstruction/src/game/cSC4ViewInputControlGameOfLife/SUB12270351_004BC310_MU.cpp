@@ -57,4 +57,3 @@ cCaptionViewInputControl_004BC310::cCaptionViewInputControl_004BC310()
 	mID = 0x69701127;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

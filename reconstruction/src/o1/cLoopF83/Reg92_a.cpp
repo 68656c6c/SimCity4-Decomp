@@ -4,17 +4,26 @@
 #include "gzcom.h"
 #include "cIGZString.h"
 
-template<int N> struct IdxF83 {};
-template<int N> struct FillF83 : FillF83<N - 1> { virtual void f(IdxF83<N>) = 0; };
-template<> struct FillF83<0> {};
-
 struct sEnt3F83 { uint32_t a; const char *b; uint32_t c; };
 struct sEnt1F83 { uint32_t a, b, c; };
 struct cSndObjQ78 { bool QI(uint32_t iid, void **out); };   // 0x00913292
 
-struct cReg6F83 : FillF83<6> { virtual void Reg3(uint32_t a, const char *b, uint32_t c) = 0; };
-struct cReg9F83 : FillF83<9> { virtual void Reg1(uint32_t a) = 0; };
-struct cLogF83 : FillF83<19> { virtual int Log(const char *buf, int n, int level) = 0; };
+struct cReg6F83 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0;
+    virtual void Reg3(uint32_t a, const char *b, uint32_t c) = 0; };
+struct cReg9F83 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0;
+    virtual void Reg1(uint32_t a) = 0; };
+struct cLogF83 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0;
+    virtual int Log(const char *buf, int n, int level) = 0; };
 
 extern "C" int __cdecl _vsnprintf(char *, size_t, const char *, va_list);   // 0x009EFBC1
 

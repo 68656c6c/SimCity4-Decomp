@@ -1,6 +1,6 @@
 struct G102X_Pt_0082C1C0 { int x, y; G102X_Pt_0082C1C0() {} };
 struct G102X_0082C1C0_0082C1C0 {
-    char pad_0xad[0x2c]; float fx, fy;
+    char unknown_0x00[0x2c]; float fx, fy;
     G102X_Pt_0082C1C0 GetOrigin();
 };
 #pragma code_seg(".text$0082C1C0")

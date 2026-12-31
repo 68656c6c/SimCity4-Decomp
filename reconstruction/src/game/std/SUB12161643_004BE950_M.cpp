@@ -6,4 +6,3 @@
 struct P_4BE950 { int x, y, z, w; P_4BE950(const P_4BE950 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
 struct E_4BE950 { char flag; P_4BE950 value; };
 template E_4BE950 *std::__uninitialized_fill_n(E_4BE950 *, unsigned, const E_4BE950 &, const std::__false_type &);
-// submitted: ploppable-llama; model claude-opus-5-5

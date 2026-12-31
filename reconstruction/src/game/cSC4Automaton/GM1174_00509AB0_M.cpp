@@ -1,4 +1,3 @@
-//@@block 00509AB0
 struct G336X_00509AB0 { virtual void r0(); virtual void r1(); virtual void Release();
  virtual void e3(); virtual void e4(); virtual void e5(); virtual void e6(); virtual void e7(); virtual void e8(); virtual void e9(); virtual void e10(); virtual void e11(); virtual void e12();
  virtual void Do(int r); };

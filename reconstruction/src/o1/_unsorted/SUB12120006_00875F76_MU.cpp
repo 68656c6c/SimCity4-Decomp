@@ -39,4 +39,3 @@ LV_00875F76::LV_00875F76() : refCount(0), id(0x09D2773A), p20_00875F76(0), p24_0
     caps[0] = 0x60;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

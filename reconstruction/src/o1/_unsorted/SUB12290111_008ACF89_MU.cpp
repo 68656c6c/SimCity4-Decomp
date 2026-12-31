@@ -34,4 +34,3 @@ extern "C" void Ins_FLIPPT(Exec_008ACF89 *exc)
 	exc->loop = 0;
 	exc->args = args;
 }
-// submitted: alfrothull; model Claude Opus 5.6

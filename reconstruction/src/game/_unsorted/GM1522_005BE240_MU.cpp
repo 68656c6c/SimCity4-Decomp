@@ -1,4 +1,3 @@
-//@@block 005BE240
 struct S {
   virtual void a0_005BE240(); virtual void a1_005BE240(); virtual void a2(); virtual void a3_005BE240(); virtual void a4_005BE240();
   virtual void a5_005BE240(); virtual void a6_005BE240(); virtual void a7_005BE240(); virtual void a8();

@@ -35,4 +35,3 @@ void FUN_00824448_00824448(int base, int flag, int stride, int dst, int add)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

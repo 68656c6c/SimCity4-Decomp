@@ -1,4 +1,3 @@
-//@@block 005FD310
 struct G132J_A { virtual void v0(); virtual void AddRef(); int pad[4]; };
 struct G132J_B { virtual void b0(); };
 struct G132J : G132J_A, G132J_B {

@@ -1,4 +1,3 @@
-//@@block 00688B50
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,10 +5,10 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 extern char DAT_00a80810[];
-void FUN_0090cf63(void*);
-char* FUN_0090cf54(unsigned);
+void RZSTLFree(void *block);
+void *RZSTLAlloc(unsigned size);
 struct RZ { void* vt; char* b; char* e; char* c; int x;
-  __forceinline ~RZ() { vt = DAT_00a80810; if (b) FUN_0090cf63(b); } };
+  __forceinline ~RZ() { vt = DAT_00a80810; if (b) RZSTLFree(b); } };
 void FUN_0090f574(RZ*, const char*, ...);
 struct View;
 void FUN_0066df60(int, int, View*, unsigned, RZ*, int);
@@ -26,7 +25,7 @@ char View::Init()
   s.b = 0;
   s.e = 0;
   s.c = 0;
-  char* m = FUN_0090cf54(8);
+  char* m = (char*)RZSTLAlloc(8);
   s.c = m + 8;
   s.b = m;
   s.e = m;

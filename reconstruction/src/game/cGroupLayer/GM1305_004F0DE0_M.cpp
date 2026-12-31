@@ -1,5 +1,4 @@
-//@@block 004F0DE0
-void __cdecl G1305_Free_0090cf63(void *p);
+void RZSTLFree(void *block);
 struct G1305N_4F0DE0 { G1305N_4F0DE0 *next, *prev; };
 struct G1305D_4F0DE0 {
     G1305N_4F0DE0 *h;
@@ -10,16 +9,16 @@ struct G1305D_4F0DE0 {
         while (c != h) {
             G1305N_4F0DE0 *t = c;
             c = c->next;
-            G1305_Free_0090cf63(t);
+            RZSTLFree(t);
         }
         h->next = h;
         h->prev = h;
-        if (h) G1305_Free_0090cf63(h);
+        if (h) RZSTLFree(h);
     }
 };
 struct G1305LN_4F0DE0 { G1305LN_4F0DE0 *next, *prev; G1305D_4F0DE0 *d; };
 struct G1305G_4F0DE0 {
-    char pad_0xad[0x1c];
+    char unknown_0x00[0x1c];
     G1305LN_4F0DE0 *h;
     int cnt;
     void Purge(char keep);
@@ -39,7 +38,7 @@ void G1305G_4F0DE0::Purge(char keep)
             G1305LN_4F0DE0 *pv = n->prev;
             pv->next = nx;
             nx->prev = pv;
-            G1305_Free_0090cf63(n);
+            RZSTLFree(n);
             n = nx;
             delete d;
             --cnt;

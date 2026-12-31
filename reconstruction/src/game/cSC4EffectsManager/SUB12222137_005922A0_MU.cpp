@@ -190,4 +190,3 @@ void cSC4EffectsManager_005922A0::Update()
 	ActivateNewVisualEffects_005922A0();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 006A2680
 #include <map>
 template <int N> struct Idx1314_006A2680 {};
 template <int N> struct Fill1314_006A2680 : Fill1314_006A2680<N - 1> { virtual void f(Idx1314_006A2680<N>) = 0; };
@@ -10,7 +9,7 @@ VS1314_006A2680(S9_1314, 9, void, (unsigned))
 VS1314_006A2680(S12_1314, 12, void, (float))
 VS1314_006A2680(S18_1314, 18, char, ())
 void FUN_005d99a0_006A2680(void *, void *);
-struct H1314_006A2680_006A2680 { char pad_0xad[0x20]; std::map<unsigned, float> m1c; char pad_0x2c[0x48 - 0x2c]; std::map<unsigned, void *> m44; bool Write(void *s); };
+struct H1314_006A2680_006A2680 { char unknown_0x00[0x20]; std::map<unsigned, float> m1c; char pad_0x2c[0x48 - 0x2c]; std::map<unsigned, void *> m44; bool Write(void *s); };
 #pragma code_seg(".text$006A2680")
 bool H1314_006A2680_006A2680::Write(void *s)
 {

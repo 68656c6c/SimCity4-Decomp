@@ -1,4 +1,3 @@
-//@@block 004B3200
 #include <hash_map>
 #include <vector>
 struct E_3200 { std::vector<int> v; int n; };

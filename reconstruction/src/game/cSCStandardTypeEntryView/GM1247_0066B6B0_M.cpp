@@ -1,4 +1,3 @@
-//@@block 0066B6B0
 #include <vector>
 struct G6B6P {
     G6B6P();

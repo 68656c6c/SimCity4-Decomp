@@ -1,4 +1,3 @@
-//@@block 005177F0
 #include <hash_map>
 #include <list>
 struct G171_O_005177F0_005177F0 {
@@ -13,7 +12,7 @@ struct G171_O_005177F0_005177F0 {
 typedef std::list<G171_O_005177F0_005177F0 *> G171_L_005177F0_005177F0;
 typedef std::hash_map<unsigned long, G171_L_005177F0_005177F0> G171_M_005177F0_005177F0;
 struct G171_T_005177F0_005177F0 {
-    char pad_0xad[0x58];
+    char unknown_0x00[0x58];
     G171_M_005177F0_005177F0 m;
     void ForAll();
 };

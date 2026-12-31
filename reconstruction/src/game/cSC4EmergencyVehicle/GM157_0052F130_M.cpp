@@ -4,7 +4,7 @@ struct G157V_0052F130 {
 };
 struct G157A_0052F130 : G157V_0052F130 {
   G157B_0052F130 sec;
-  char pad_0xad[0x78];
+  char unknown_0x08[0x78];
   float f80;
   bool Chk_0055B9B0();
   bool Init();

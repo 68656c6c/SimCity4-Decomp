@@ -1,5 +1,5 @@
-struct G195C_005D7D50_005D7D50 { char pad_0xad[0x3b4]; unsigned v; };
-struct G195X_005D7D50_005D7D50 { char pad_0xad[0x18]; G195C_005D7D50_005D7D50 *p; };
+struct G195C_005D7D50_005D7D50 { char unknown_0x00[0x3b4]; unsigned v; };
+struct G195X_005D7D50_005D7D50 { char unknown_0x00[0x18]; G195C_005D7D50_005D7D50 *p; };
 struct G195G_005D7D50_005D7D50 {
 virtual void d0_005D7D50();
 virtual void d1_005D7D50();
@@ -48,7 +48,7 @@ virtual void d43_005D7D50();
 virtual G195X_005D7D50_005D7D50 *Get();
 };
 struct B0_5D7D50_005D7D50 { virtual void b0_005D7D50(); };
-struct B1_5D7D50_005D7D50 { virtual void c0_005D7D50(); virtual bool Init(); char pad_0xad[0x18]; };
+struct B1_5D7D50_005D7D50 { virtual void c0_005D7D50(); virtual bool Init(); char unknown_0x04[0x18]; };
 struct B2_5D7D50_005D7D50 { virtual void e0_005D7D50(); int x; };
 struct G195Sv_005D7D50_005D7D50 {
 virtual void d0_005D7D50();

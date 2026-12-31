@@ -1,4 +1,3 @@
-//@@block 00688E90
 #define D1(n) virtual void n();
 #define D2(n) D1(n##0) D1(n##1)
 #define D4(n) D2(n##0) D2(n##1)
@@ -9,8 +8,8 @@ struct Sub { D2(a) D1(b) virtual int cnt3(); virtual unsigned cnt4(); D32(c) D32
 struct Sx { char *b; char *e; char *c; };
 struct LS { void *vt; Sx s; int rc; };
 struct Tx { char d[20]; void FUN_009166d4(); void FUN_00916661(unsigned char); void FUN_00915eb5(); };
-void *__cdecl FUN_0090cf54(unsigned);
-void __cdecl FUN_0090cf63(void *);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 void __cdecl FUN_00674140(int, void *, void *);
 void __cdecl FUN_0066df60(int, int, void *, unsigned, void *, int);
 extern char DAT_00a80810[];
@@ -32,7 +31,7 @@ char cSCSint8TextEntryView::Init() {
     unsigned i = 0;
     LS l;
     l.s.b = 0; l.s.e = 0; l.s.c = 0;
-    l.s.b = (char *)FUN_0090cf54(8);
+    l.s.b = (char *)RZSTLAlloc(8);
     l.s.c = l.s.b + 8;
     l.s.e = l.s.b;
     *l.s.b = 0;
@@ -41,7 +40,7 @@ char cSCSint8TextEntryView::Init() {
     if (FUN_0099bc31()) {
         char *b = l.s.b;
         l.vt = DAT_00a80810;
-        if (b) FUN_0090cf63(b);
+        if (b) RZSTLFree(b);
         return 1;
     }
     v68(0x800, 0);
@@ -69,7 +68,7 @@ char cSCSint8TextEntryView::Init() {
     char res = FUN_0099c2c3();
     char *b = l.s.b;
     l.vt = DAT_00a80810;
-    if (b) FUN_0090cf63(b);
+    if (b) RZSTLFree(b);
     return res;
 }
 #pragma code_seg()

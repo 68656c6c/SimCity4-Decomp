@@ -53,4 +53,3 @@ void OM73_00738160::SetHeightMapParams(int id, float scale, float offset)
         Refresh_00738160(id);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

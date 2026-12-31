@@ -41,4 +41,3 @@ void Obj_E5C0_0082E5C0_0082E5C0::Build(int src, int n)
         sink->F(&out[0], out.size() / 2);
 }
 #pragma code_seg()
-// submitted: draft3-b; model claude-opus-5-5

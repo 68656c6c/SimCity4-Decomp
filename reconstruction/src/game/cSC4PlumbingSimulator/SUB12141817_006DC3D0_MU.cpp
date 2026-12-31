@@ -1,4 +1,3 @@
-//@@block 006DC3D0
 #include <list>
 #include <deque>
 struct Cell_6DC3D0_006DC3D0 { int d[2]; };
@@ -174,4 +173,3 @@ Plumbing_6DC3D0_006DC3D0::Plumbing_6DC3D0_006DC3D0()
 {
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -66,6 +66,3 @@ bool cSC4DispatchVehicleView::UntrackOccupant(int id, bool force)
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4DispatchVehicleView/GM1268_0046BE40_M.cpp
-// merge-vas: 0046EFB0

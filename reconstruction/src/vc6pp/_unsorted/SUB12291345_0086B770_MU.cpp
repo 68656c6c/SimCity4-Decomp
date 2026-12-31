@@ -40,4 +40,3 @@ void G196F_0086B770(float cutoff)
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

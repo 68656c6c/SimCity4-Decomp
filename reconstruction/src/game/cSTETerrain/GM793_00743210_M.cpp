@@ -1,4 +1,3 @@
-//@@block 00743210
 struct B1 { int b1; };
 struct B2 { int b2; };
 struct G : B1, B2 {

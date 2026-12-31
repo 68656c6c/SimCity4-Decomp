@@ -16,4 +16,3 @@ RecordVector_00A6D91F::~RecordVector_00A6D91F()
 {
     DestroyRange_00A6D91F(first, last);
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

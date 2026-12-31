@@ -157,4 +157,3 @@ bool cSC4ParticlesEffect_005B71E0::PlaceParticle(sParticle_005B71E0 *particle)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

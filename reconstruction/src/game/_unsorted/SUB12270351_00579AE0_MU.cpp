@@ -105,4 +105,3 @@ cISC4DisasterManagerFire_00579AE0 *CreateFireDisasterManager_00579AE0()
 	return new cSC4DisasterManagerFire_00579AE0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -31,4 +31,3 @@ void lib_A29610_00A29610_00A29610(unsigned char *bgra, const unsigned char *yuyv
 	bgra[4] = RoundToByte_00A29610_00A29610(b);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

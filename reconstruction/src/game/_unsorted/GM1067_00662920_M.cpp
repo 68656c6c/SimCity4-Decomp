@@ -1,4 +1,3 @@
-//@@block 00662920
 struct A20 { int z; };
 struct B20 { int y; };
 struct T20 : A20, B20 {};

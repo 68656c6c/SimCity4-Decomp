@@ -10,4 +10,3 @@ struct R_005907A0 {
 #pragma code_seg(".text$005907A0")
 template std::vector<R_005907A0>& std::vector<R_005907A0>::operator=(const std::vector<R_005907A0>&);
 #pragma code_seg()
-// submitted: x6-a; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 00699D20
 template <class T> struct W_prmw_00699D20 { T v; W_prmw_00699D20() {} W_prmw_00699D20(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00699D20 &operator=(T x) { v = x; return *this; } };
 struct NA_699_00699D20 { NA_699_00699D20* next; W_prmw_00699D20<unsigned> key; unsigned* vb; unsigned* ve; };
 struct NB_699_00699D20 { NB_699_00699D20* next; W_prmw_00699D20<unsigned> key; };
@@ -9,7 +8,7 @@ extern NB_699_00699D20** DAT_00b4854c_00699D20;
 extern NB_699_00699D20** DAT_00b48550_00699D20;
 struct Pair_699_00699D20 { void* n; void* t; char ok; };
 struct HS_699_00699D20 {
-    char pad_0xad[0x10]; int cnt;
+    char unknown_0x00[0x10]; int cnt;
     short resize(unsigned);
     Pair_699_00699D20 ins_00699D20(const unsigned&);
     __forceinline Pair_699_00699D20 insert(const unsigned& v) { resize(cnt + 1); return ins_00699D20(v); }

@@ -7,7 +7,7 @@ struct G143Reg_004F1360 { virtual void r0(); virtual void AddRef(); virtual void
 struct G143Hold_004F1360 { G143Reg_004F1360 *p; void Rel_004495C0(); };
 G143Sa_004F1360 *__cdecl G143GetSrv_008793EC();
 struct G143Tgt_004F1360 {
-    char pad_0xad[8];
+    char unknown_0x00[8];
     bool on;
     char pad_0x9[0x78 - 9];
     G143Reg_004F1360 *reg;

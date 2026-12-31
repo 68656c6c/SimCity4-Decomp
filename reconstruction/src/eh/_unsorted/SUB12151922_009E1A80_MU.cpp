@@ -33,4 +33,3 @@ struct TimeGetChar_009E1A80 : TimeFacetBase_009E1A80        // vtable 0x00AE4C40
 #pragma code_seg(".text$009E1A80")
 TimeGetChar_009E1A80::~TimeGetChar_009E1A80() {}
 #pragma code_seg()
-// submitted: noratheexplora

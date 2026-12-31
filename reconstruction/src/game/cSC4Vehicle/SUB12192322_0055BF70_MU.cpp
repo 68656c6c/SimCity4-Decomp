@@ -36,4 +36,3 @@ int __stdcall F9_0055BF70(O9_0055BF70 *o, IV9_0055BF70 *ids, cS3DVector3 *pos, i
     return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

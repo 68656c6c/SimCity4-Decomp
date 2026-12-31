@@ -123,4 +123,3 @@ cSC4ModelMaker_00491AD0::cSC4ModelMaker_00491AD0()
 	mActiveMask = 0xf;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

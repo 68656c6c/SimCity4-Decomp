@@ -120,4 +120,3 @@ void Obj_0081FBD0_0081FBD0::Log(Logger_0081FBD0* lg)
     ((LogFn)lg->vtbl[0x6c / 4])(lg, G_00AC0F68_0081FBD0, id, Get());
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-sonnet-5-5// submitted: ploppable-llama; model claude-sonnet-5-5

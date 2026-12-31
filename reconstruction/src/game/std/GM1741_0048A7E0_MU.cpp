@@ -1,4 +1,3 @@
-//@@block 0048A7E0
 #include <hash_map>
 #include <hash_set>
 struct H48A_0048A7E0_0048A7E0 { size_t operator()(unsigned long x) const { return x; } };

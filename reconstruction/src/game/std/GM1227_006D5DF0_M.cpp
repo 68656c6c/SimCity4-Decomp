@@ -1,9 +1,7 @@
-//@@block 006D5DF0
 typedef unsigned int uint; typedef unsigned char byte; typedef unsigned short ushort;
-typedef unsigned char undefined; typedef unsigned char undefined1;
-void  FUN_006d5df0(int arg1, undefined1 *arg2, ushort *arg3, ushort *arg4);
-extern undefined DAT_00ab20d8;
-extern undefined DAT_00ab20e8;
+void  FUN_006d5df0(int arg1, unsigned char *arg2, ushort *arg3, ushort *arg4);
+extern unsigned char DAT_00ab20d8;
+extern unsigned char DAT_00ab20e8;
 
 
 
@@ -57,7 +55,7 @@ extern undefined DAT_00ab20e8;
 
 
 #pragma code_seg(".text$006D5DF0")
-void  FUN_006d5df0(int arg1, undefined1 *arg2, ushort *arg3, ushort *arg4)
+void  FUN_006d5df0(int arg1, unsigned char *arg2, ushort *arg3, ushort *arg4)
 {
   byte b1;
   

@@ -20,7 +20,7 @@ struct G150S_00518450 {
     virtual bool Fail();
 };
 struct G150T_00518450 {
-    char pad_0xad[0x74];
+    char unknown_0x00[0x74];
     int f74, f78, f7c, f80, p84[2], f8c, f90;
     void Base(G150S_00518450* s);
     bool Read(G150S_00518450* s);

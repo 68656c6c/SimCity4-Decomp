@@ -1,4 +1,3 @@
-//@@block 006EFAB0
 #include <vector>
 struct I0_6EF { virtual void f0(); };
 struct I1_6EF { virtual void f1(); };

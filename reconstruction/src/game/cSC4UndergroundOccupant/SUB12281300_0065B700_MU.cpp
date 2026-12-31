@@ -148,18 +148,23 @@ __forceinline cS3DMatrix4_0065B700 &cS3DMatrix4_0065B700::operator*=(const cS3DM
 
 float GetRotationAngle_0065B700(int orientation);                   // 0x007F6CB0
 
-#define SLOT4(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 class cISC4NetworkOccupant_0065B700
 {
 public:
-	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual uint8_t GetRotation();                      // +0x60
 	virtual bool GetFlip();                             // +0x64
 };
 class cISC4OccupantPlacement_0065B700
 {
 public:
-	SLOT4(0) SLOT4(1)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void GetPosition(cS3DVector3_0065B700 *position);       // +0x20
 };
 // TODO(layout): the members in between belong to cSC4NetworkOccupant, whose
@@ -201,4 +206,3 @@ void cSC4UndergroundOccupant_0065B700::UpdateTransform()
 	transform.SetPosition(cS3DVector3_0065B700(position.x, height, position.z));
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

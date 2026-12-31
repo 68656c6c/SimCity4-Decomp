@@ -1,4 +1,3 @@
-//@@block 00410F00
 extern "C" unsigned int strlen(const char *);
 #pragma intrinsic(strlen)
 struct FwdTag_00410F00_00410F00 {};
@@ -14,4 +13,3 @@ Str_00410F00_00410F00& Str_00410F00_00410F00::append(const char* s)
     return Append(s, s + strlen(s), tag);
 }
 #pragma code_seg()
-// submitted: wave9-c; model claude-opus-5-5

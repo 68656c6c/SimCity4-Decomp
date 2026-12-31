@@ -1,4 +1,3 @@
-//@@block 0062C0F0
 inline void *operator new(unsigned, void *p) { return p; }
 struct gm1254_X62C { int a, b, c; gm1254_X62C(const gm1254_X62C &o); };
 struct gm1254_T62C { int a0, a4, a8, ac, a10, a14, a18; gm1254_X62C x1c;

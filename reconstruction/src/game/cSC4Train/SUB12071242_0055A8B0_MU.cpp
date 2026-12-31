@@ -8,7 +8,12 @@
 #pragma intrinsic(sqrt)
 struct IV3_0055A8B0 { int x, y, z; };
 struct G1002j_Car_0055A8B0;
-struct G1002j_Fac_0055A8B0 { V4 V4 V4 V1 V1 V1 virtual G1002j_Car_0055A8B0* Create(int, cS3DVector3*, int, struct IV3_0055A8B0*, int, unsigned char, int); };
+struct G1002j_Fac_0055A8B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual G1002j_Car_0055A8B0* Create(int, cS3DVector3*, int, struct IV3_0055A8B0*, int, unsigned char, int); };
 struct G1002j_Vec_0055A8B0 { G1002j_Car_0055A8B0** b; G1002j_Car_0055A8B0** e; G1002j_Car_0055A8B0** c; bool empty() const { return b == e; } unsigned size() const { return e - b; } G1002j_Car_0055A8B0*& back() { return *(e - 1); } void push_back(G1002j_Car_0055A8B0* const&); };
 struct G1002j_Car_0055A8B0 {
     virtual bool QI(unsigned, void**); virtual void AddRef(); virtual void Release();
@@ -79,4 +84,3 @@ bool G1002j_Car_0055A8B0::AddCarAtEnd()
     }
     return car.p != 0;
 }
-// submitted: e1-a; model claude-opus-5-5

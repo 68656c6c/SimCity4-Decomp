@@ -66,9 +66,3 @@ char AudioMgr_004F67C0::OnTick(unsigned)
     return 1;
 }
 #pragma code_seg()
-// submitted: x1-a; model claude-opus-5-5
-// improves: 004F67C0
-
-// submitted: noratheexplora; model claude-opus-5-5
-// improves: 004F67C0
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 006E5150
 void __cdecl RZSTLFree_6E_006E5150(void *);
 void __cdecl operator delete(void *);
 struct Buf_6E_006E5150 {

@@ -114,4 +114,3 @@ unsigned char *lib_A1EDC0_00A1EDC0_00A1EDC0(unsigned char *src, int width, int h
 	return dst;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

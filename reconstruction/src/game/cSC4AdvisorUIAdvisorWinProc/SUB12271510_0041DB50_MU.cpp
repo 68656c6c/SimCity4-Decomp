@@ -1,4 +1,3 @@
-//@@block 0041DB50
 #include <list>
 #include <map>
 #include "gzcom.h"
@@ -77,4 +76,3 @@ cSC4AdvisorUIAdvisorWinProc_0041DB50::cSC4AdvisorUIAdvisorWinProc_0041DB50()
 {
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

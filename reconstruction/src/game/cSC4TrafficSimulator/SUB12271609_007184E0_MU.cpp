@@ -9,11 +9,6 @@
 #include "cISC4NetworkOccupant.h"
 #include "cCellRect.h"
 
-#define VP_(a, b) a##b
-#define VP(a, b) VP_(a, b)
-#define V1 virtual void VP(vslot_, __COUNTER__)();
-#define V4 V1 V1 V1 V1
-
 struct cFloatRect_007184E0 { float left, top, right, bottom; };
 class SC4ViewUtilities_007184E0
 {
@@ -31,7 +26,10 @@ struct tNetworkTile_007184E0
 class cISC4TrafficNetwork_007184E0
 {
 public:
-	V4 V4 V4 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34();
 	virtual tNetworkTile_007184E0 *SafeGetTileInfoAtCell(int x, int z);   // +0x38
 };
 class cISC4AutomataManager
@@ -49,11 +47,12 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	V1 V1
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void SetType(uint32_t type);                    // +0x14
-	V4 V1
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28();
 	virtual void SetData1(uint32_t value);                  // +0x2c
-	V4
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual void SetData2(uint32_t value);                  // +0x40
 private:
 	char pad_0x04[0x2c - 4];
@@ -177,4 +176,3 @@ void cSC4TrafficSimulator_007184E0::CheckForAccident()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

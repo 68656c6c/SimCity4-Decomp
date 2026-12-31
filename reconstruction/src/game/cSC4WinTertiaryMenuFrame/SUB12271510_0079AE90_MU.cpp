@@ -49,4 +49,3 @@ bool cSC4WinTertiaryMenuFrame_0079AE90::GZOnMouseMove(long x, long y, unsigned l
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

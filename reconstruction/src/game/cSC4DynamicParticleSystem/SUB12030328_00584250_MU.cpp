@@ -1,8 +1,7 @@
-//@@block 00584250
 #include "cS3DVector3.h"
 #include "gzcom.h"
 #pragma intrinsic(sqrt)
-void *FUN_0090cf54_00584250(unsigned);
+void *RZSTLAlloc(unsigned size);
 inline void *operator new(unsigned, void *p) { return p; }
 template <class T> struct W_prmw_00584250 { T v; W_prmw_00584250() {} W_prmw_00584250(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00584250 &operator=(T x) { v = x; return *this; } };
 inline void Zero(cS3DVector3 &v) { v.x = 0; v.y = 0; v.z = 0; }
@@ -30,7 +29,7 @@ struct Desc_00584250 { float x, y; char pad_0x8[0x20 - 8]; float vx, vy; };
 struct cSC4RigidBodySimulator2D_00584250 { int AddObject(Desc_00584250 *d, int f); };
 __forceinline int FCeil_00584250(float a) { float t = (0.5f + a) + 12582912.0f; int r = *(int *)&t - 0x4b400000; int r1 = r - 1; if (a == (float)r1) r = r1; return r; }
 struct cSC4DynamicParticleSystem_00584250 {
-    char pad_0xad[0x10]; PNode_00584250 *list; char pad_0x14[0x28 - 0x14]; float scale; char pad_0x2c[0x34 - 0x2c]; cSC4RigidBodySimulator2D_00584250 sim;
+    char unknown_0x00[0x10]; PNode_00584250 *list; char pad_0x14[0x28 - 0x14]; float scale; char pad_0x2c[0x34 - 0x2c]; cSC4RigidBodySimulator2D_00584250 sim;
     Particle_00584250 *AddParticle(Desc_00584250 *d, cIGZUnknown *model);
 };
 #pragma code_seg(".text$00584250")
@@ -39,7 +38,7 @@ Particle_00584250 *cSC4DynamicParticleSystem_00584250::AddParticle(Desc_00584250
     Particle_00584250 tmp;
     Particle_00584250 *proto = tmp.Construct();
     PNode_00584250 *head = list;
-    PNode_00584250 *n = (PNode_00584250 *)FUN_0090cf54_00584250(0x58);
+    PNode_00584250 *n = (PNode_00584250 *)RZSTLAlloc(0x58);
     {
         Particle_00584250 *pv = &n->v;
         if (pv)
@@ -79,4 +78,3 @@ Particle_00584250 *cSC4DynamicParticleSystem_00584250::AddParticle(Desc_00584250
     return p;
 }
 #pragma code_seg()
-// submitted: wave15-d; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 0045C530
 void *__cdecl Memmove_009EEB70(void *d, const void *s, unsigned n);
 struct V {
     char *b, *e;

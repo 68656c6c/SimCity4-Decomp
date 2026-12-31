@@ -1,4 +1,3 @@
-//@@block 0067A180
 #include <string>
 #include <stdarg.h>
 extern "C" int __cdecl _vsnprintf(char *, unsigned int, const char *, va_list);

@@ -153,4 +153,3 @@ bool cSC4MySimAgentSimulator_0042EC30::Init()
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

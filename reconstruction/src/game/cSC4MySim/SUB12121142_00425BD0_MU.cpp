@@ -5,7 +5,7 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 inline void *operator new(unsigned, void *p) { return p; }
-struct IStr_00425BD0 { V1 virtual void AddRef(); virtual void Release(); };
+struct IStr_00425BD0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct RZStr_00425BD0 : IStr_00425BD0 { char d[0x10]; RZStr_00425BD0(const IStr_00425BD0 &s); };
 struct Lua_00425BD0 {
   V4 V4 V1 V1 V1 virtual void Pop(int n);
@@ -17,11 +17,20 @@ struct Lua_00425BD0 {
   V1 V1 V1 virtual int GetTop(int n);
   V16 V1 V1 virtual void PushRZString(IStr_00425BD0 *s, int e);
 };
-struct Enc_00425BD0 { V16 V4 V1 V1 virtual int Encoding(int n); };
+struct Enc_00425BD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual int Encoding(int n); };
 struct App_00425BD0 { V64 V16 V1 virtual Enc_00425BD0 *Encodings(); };
 extern App_00425BD0 *DAT_00b43cec_00425BD0;
-struct ILoc_00425BD0 : IStr_00425BD0 { V4 virtual void Set(void *o); };
-struct ICOM_00425BD0 { V1 V1 V1 virtual bool GetClassObject(unsigned clsid, unsigned iid, void **out); };
+struct ILoc_00425BD0 : IStr_00425BD0 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Set(void *o); };
+struct ICOM_00425BD0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool GetClassObject(unsigned clsid, unsigned iid, void **out); };
 ICOM_00425BD0 *__cdecl GZCOM_00429080_00425BD0();
 template <class T> struct ARef_00429080_00425BD0 {
   T *p;
@@ -31,7 +40,10 @@ template <class T> struct ARef_00429080_00425BD0 {
   T *operator->() const { return p; }
   operator T *() const { return p; }
 };
-struct NameSrc_00425BD0 { V4 V4 virtual const IStr_00425BD0 *Name(); };
+struct NameSrc_00425BD0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual const IStr_00425BD0 *Name(); };
 struct MySim_00425BD0 {
   char pad_u1[8]; NameSrc_00425BD0 names; char pad_u2[0xb4]; int state; void *home; char pad_0xc8[0x18]; void *job; char pad_0xe4[0x28];
   long wealth; unsigned short generation; unsigned char zodiac; unsigned char isMale; char pad_0x114[0x14];
@@ -108,4 +120,3 @@ void MySim_00425BD0::UpdateQuickVariables()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude

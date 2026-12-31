@@ -1,4 +1,3 @@
-//@@block 0049E370
 struct X397b {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10();
     virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
@@ -13,7 +12,7 @@ struct X397b {
     virtual bool r42(int, int, float *, float *, int);
 };
 struct Y397b : X397b {
-    char pad_0xad[8]; char ok; char pad_0xad1[0x1f]; int w; int h;
+    char unknown_0x04[8]; char ok; char unknown_0x0d[0x1f]; int w; int h;
     bool F(int a1, int a2, int *p, int *qq, int a5);
 };
 #pragma code_seg(".text$0049E370")

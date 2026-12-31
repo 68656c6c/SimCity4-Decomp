@@ -1,4 +1,3 @@
-//@@block 006BB830
 struct G152X_006BB830_006BB830 {
     virtual void vfn_0x00_006BB830();
     virtual void vfn_0x04_006BB830();
@@ -59,4 +58,3 @@ unsigned G152L_006BB830_006BB830::Recalc()
     return count;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model GPT-6

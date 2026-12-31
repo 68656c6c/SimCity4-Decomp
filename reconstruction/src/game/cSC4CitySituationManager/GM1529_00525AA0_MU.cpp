@@ -1,4 +1,3 @@
-//@@block 00525AA0
 #include <vector>
 struct K52_00525AA0 { unsigned short lo, hi; };
 struct N52_00525AA0 { N52_00525AA0* next; K52_00525AA0 k; };

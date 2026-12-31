@@ -1,21 +1,26 @@
-//@@block 006A8C20
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-extern "C" void __cdecl FUN_0090cf63_006A8C20(void *p);
+void RZSTLFree(void *block);
 extern "C" char PTR_FUN_00a80810_006A8C20;
 struct RStr_006A8C20 {
   void *vp; char *b, *e, *c; int x;
   RStr_006A8C20 *FUN_00408480_006A8C20(const char *p);
   __forceinline RStr_006A8C20(const char *p) { FUN_00408480_006A8C20(p); }
-  __forceinline ~RStr_006A8C20() { vp = &PTR_FUN_00a80810_006A8C20; if (b) FUN_0090cf63_006A8C20(b); }
+  __forceinline ~RStr_006A8C20() { vp = &PTR_FUN_00a80810_006A8C20; if (b) RZSTLFree(b); }
 };
-struct Rc_006A8C20 { V1 virtual void AddRef(); virtual void Release(); };
-struct Sub_006A8C20 : Rc_006A8C20 { V4 virtual void Add(void *fn, void *ctx); };
-struct Reg_006A8C20 { V16 V1 V1 virtual int Get(Sub_006A8C20 **out, unsigned id); };
+struct Rc_006A8C20 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
+struct Sub_006A8C20 : Rc_006A8C20 { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void Add(void *fn, void *ctx); };
+struct Reg_006A8C20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual int Get(Sub_006A8C20 **out, unsigned id); };
 extern "C" Reg_006A8C20 *DAT_00b43ca8_006A8C20;
 struct Grid_006A8C20 : Rc_006A8C20 { V64 V16 V4 V4 V1 V1        virtual int W(); virtual int H(); };
 struct IRect_006A8C20 { int x0, y0, x1, y1;
@@ -28,18 +33,28 @@ struct It {
   void Norm_006A8C20() { if (r.x1 < r.x0) r.x1 = r.x0; if (r.y1 < r.y0) r.y1 = r.y0; }
   void Set(int a, int b, int c, int d) { r = IRect_006A8C20(a, b, c, d); Norm_006A8C20(); }
 };
-extern "C" void *__cdecl FUN_005e55e0_006A8C20(unsigned n);
 extern "C" Grid_006A8C20 *DAT_00b43cec_006A8C20;
 extern "C" Rc_006A8C20 *DAT_00b43d08_006A8C20;
 extern "C" Rc_006A8C20 *DAT_00b43da4_006A8C20;
 extern "C" Rc_006A8C20 *DAT_00b43d68_006A8C20;
 extern "C" Rc_006A8C20 *DAT_00b43d8c_006A8C20;
 extern "C" Rc_006A8C20 *DAT_00b43d90_006A8C20;
-struct Tun_006A8C20 { V4 V4 V4 V1 virtual void Enable(unsigned id, int on); };
+struct Tun_006A8C20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void Enable(unsigned id, int on); };
 extern "C" Tun_006A8C20 *DAT_00b43dc0_006A8C20;
-struct Bus_006A8C20 : Rc_006A8C20 { V1 V1 virtual void Sub_(void *who, unsigned id); };
+struct Bus_006A8C20 : Rc_006A8C20 { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void Sub_(void *who, unsigned id); };
 extern "C" Bus_006A8C20 *DAT_00b43ccc_006A8C20;
-struct Sim_006A8C20 { V16 V1 V1 V1 virtual void Add(void *who, int phase, RStr_006A8C20 *name, int pri); };
+struct Sim_006A8C20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void Add(void *who, int phase, RStr_006A8C20 *name, int pri); };
 extern "C" Sim_006A8C20 *DAT_00b43d5c_006A8C20;
 extern "C" void FUN_006a7840_006A8C20();
 struct Dem_006A8C20;
@@ -93,7 +108,7 @@ bool Dem_006A8C20::Init()
         }
         if (!m18)
         {
-            void *m = FUN_005e55e0_006A8C20(0x20);
+            void *m = operator new(0x20);
             m18 = m ? ((It *)m)->FUN_0060ce90() : 0;
             m18->Set(0, 0, m34->W() - 1, m34->H() - 1);
         }
@@ -170,4 +185,3 @@ bool Dem_006A8C20::Init()
     return true;
 }
 #pragma code_seg()
-// submitted: wave12-c; model claude-opus-5-5

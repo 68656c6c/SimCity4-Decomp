@@ -1,4 +1,3 @@
-//@@block 006BC630
 #define D1(n) virtual void n();
 #define D4(n) D1(n##a) D1(n##b) D1(n##c) D1(n##d)
 #define D16(n) D4(n##0) D4(n##1) D4(n##2) D4(n##3)
@@ -20,7 +19,7 @@ struct Oc {
   D4(h) D1(i) D1(j)
   virtual void v48(List *l);
 };
-struct C { char pad_0xad[0x68]; Oc *o68; void F006BC630(int a1, int a2); };
+struct C { char unknown_0x00[0x68]; Oc *o68; void F006BC630(int a1, int a2); };
 #pragma code_seg(".text$006BC630")
 void C::F006BC630(int a1, int a2)
 {

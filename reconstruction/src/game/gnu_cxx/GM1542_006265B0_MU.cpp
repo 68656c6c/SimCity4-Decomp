@@ -1,6 +1,5 @@
-//@@block 006265B0
 #include <vector>
-extern "C" void* FUN_0090cf54_006265B0_006265B0(unsigned);
+void *RZSTLAlloc(unsigned size);
 typedef std::pair<const unsigned char, std::pair<int, int> > Val_63C_006265B0_006265B0;
 struct Node_63C_006265B0_006265B0 { Node_63C_006265B0_006265B0* next; Val_63C_006265B0_006265B0 val; };
 struct Sub_63FB_006265B0_006265B0 {
@@ -9,7 +8,7 @@ struct Sub_63FB_006265B0_006265B0 {
     unsigned num;
     Node_63C_006265B0_006265B0* new_node_006265B0_006265B0(const Val_63C_006265B0_006265B0& v)
     {
-        Node_63C_006265B0_006265B0* n = (Node_63C_006265B0_006265B0*)FUN_0090cf54_006265B0_006265B0(sizeof(Node_63C_006265B0_006265B0));
+        Node_63C_006265B0_006265B0* n = (Node_63C_006265B0_006265B0*)RZSTLAlloc(sizeof(Node_63C_006265B0_006265B0));
         n->next = 0;
         new (&n->val) Val_63C_006265B0_006265B0(v);
         return n;

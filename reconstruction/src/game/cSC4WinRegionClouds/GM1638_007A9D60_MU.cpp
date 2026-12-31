@@ -3,14 +3,10 @@
 #undef VP
 #undef V1
 #undef V4
-#undef V16
-#undef V64
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #undef M
 struct Vtx7A_007A9D60 { float x, y, z; unsigned char r, g, b, a; float u, v; };
 struct Gr7A_007A9D60 {
@@ -22,14 +18,14 @@ struct Gr7A_007A9D60 {
     V4 V1 virtual void FCC(int); virtual void FD0(int); virtual void FD4(int, int, int, int);
     V4 virtual void Tex(int, int);
 };
-struct Src7A_007A9D60 { V1 V1 V1 virtual Gr7A_007A9D60 *Get(); };
+struct Src7A_007A9D60 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Gr7A_007A9D60 *Get(); };
 extern Src7A_007A9D60 *DAT_00b43ca0_007A9D60;
 struct Rn7A_007A9D60 { double Uniform(); };
 struct Cl7A_007A9D60 { float x, y, vx, vy; unsigned type; unsigned char alpha; };
 struct Nd7A_007A9D60 { Nd7A_007A9D60 *next; Nd7A_007A9D60 *prev; Cl7A_007A9D60 c; };
 struct Ls7A_007A9D60 { Nd7A_007A9D60 *head; void Push(const Cl7A_007A9D60 &); };
 struct W7A_007A9D60 { void InitCloud(Cl7A_007A9D60 *); };
-void __cdecl FUN_0090cf63_007A9D60(void *);
+void RZSTLFree(void *block);
 template<class T> __forceinline const T &mn7A_007A9D60(const T &a, const T &b) { return a < b ? a : b; }
 class cSC4WinRegionClouds_007A9D60   // vtable 0x00AB88C0; derives from cGZWin (0xD8 bytes)
 {
@@ -137,7 +133,7 @@ bool cSC4WinRegionClouds_007A9D60::GZPaint()
             pv = n->prev;
             pv->next = nx;
             nx->prev = pv;
-            FUN_0090cf63_007A9D60(n);
+            RZSTLFree(n);
             n = nx;
         }
         else
@@ -161,8 +157,7 @@ bool cSC4WinRegionClouds_007A9D60::GZPaint()
                 v[2].x = x;
             }
             int *t = ((int **)(&unknown_0x118))[n->c.type];
-            long a_7 = *(int *)*t;
-            g->Tex(a_7, 0);
+            g->Tex(*(int *)*t, 0);
             g->F74(0, 0, 1);
             g->F74(0, 1, 1);
             g->F70(0, 0, 1);

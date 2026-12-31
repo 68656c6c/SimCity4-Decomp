@@ -1,4 +1,3 @@
-//@@block 0066F360
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -6,8 +5,8 @@ typedef unsigned int uint;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-void* __cdecl FUN_0090cf54(uint);
-void __cdecl FUN_0090cf63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 int __cdecl FUN_009ef61d(int);
 extern int PTR_FUN_00a80810;
 struct Key { uint t, g, i; };
@@ -20,17 +19,40 @@ struct SS {
 };
 struct RZStr {
   void* vt; char* b; char* e; char* c; uint x;
-  __forceinline RZStr() { b = 0; e = 0; c = 0; char* p = (char*)FUN_0090cf54(8); b = p; e = p; c = p + 8; *p = 0; vt = &PTR_FUN_00a80810; x = 0; }
-  __forceinline ~RZStr() { vt = &PTR_FUN_00a80810; if (b) FUN_0090cf63(b); }
+  __forceinline RZStr() { b = 0; e = 0; c = 0; char* p = (char*)RZSTLAlloc(8); b = p; e = p; c = p + 8; *p = 0; vt = &PTR_FUN_00a80810; x = 0; }
+  __forceinline ~RZStr() { vt = &PTR_FUN_00a80810; if (b) RZSTLFree(b); }
   int FUN_0090e4b6();
   const char* FUN_009d7e63();
   SS FUN_0090f4b3(int n);
 };
-struct Out { V4 V4 V4 V1 V1 virtual void Set(const void*); V4 V4 V4 virtual void __cdecl Printf(const char*, ...); };
-struct P { V1 V1 virtual void Release(); V4 V4 V4 V1 V1 virtual bool Get(Key*, RZStr*); };
-struct Res { virtual bool QI(uint, void**); V1 virtual void Release(); };
+struct Out {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void Set(const void*);
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void __cdecl Printf(const char*, ...); };
+struct P { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual bool Get(Key*, RZStr*); };
+struct Res { virtual bool QI(uint, void**); virtual void vfn_0x04(); virtual void Release(); };
 struct Src { V64 V16 V16 V4 V1 V1 V1 virtual KeyS* GetKey(); };
-struct RM { V16 V4 V4 V4 V1 V1 V1 virtual bool Get(uint, Res**); };
+struct RM {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual bool Get(uint, Res**); };
 extern RM* DAT_00b43ca8;
 #pragma code_seg(".text$0066F360")
 void __cdecl FUN_0066f360(Out* out, Src* p)

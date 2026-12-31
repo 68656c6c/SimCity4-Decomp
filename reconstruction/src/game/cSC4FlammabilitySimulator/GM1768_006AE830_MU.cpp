@@ -1,5 +1,4 @@
 #include <list>
-//@@block 006AE830
 struct St_006AE830{
 virtual void d0_006AE830(){}
 virtual void d1_006AE830(){}
@@ -23,9 +22,7 @@ virtual char vfn_0x48();
 };
 struct Tri_006AE830 { int a, b, c; };
 struct Nd_006AE830 { Nd_006AE830 *next; Nd_006AE830 *prev; Tri_006AE830 v; };
-struct L { Nd_006AE830 *head; };
 void FUN_005d9730_006AE830(St_006AE830 *, unsigned, int *, int);
-void *FUN_0090cf54_006AE830(int);
 // Offsets are counted from the interface part at +8 of the object, where "this" points.
 class cSC4FlammabilitySimulator_006AE830
 {

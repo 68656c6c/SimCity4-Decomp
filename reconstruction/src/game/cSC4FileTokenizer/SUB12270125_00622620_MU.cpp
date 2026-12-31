@@ -44,4 +44,3 @@ const char *cSC4FileTokenizer_00622620::GetToken()
     return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

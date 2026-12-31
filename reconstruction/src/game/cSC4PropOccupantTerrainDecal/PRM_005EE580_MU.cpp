@@ -1,13 +1,16 @@
-//@@block 005EE580
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 template <class T> struct W_prmw_005EE580 { T v; W_prmw_005EE580() {} W_prmw_005EE580(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005EE580 &operator=(T x) { v = x; return *this; } };
-struct IMsg_005EE580 { V4 virtual unsigned GetType(); V4 V4 V4 V1 V1 virtual unsigned GetData(); };
-struct IEff_005EE580 { V1 V1 virtual void Release(); V4 V4 V4 virtual void Stop(int h); V1 virtual void SetT(int h, float t); };
-struct ISub_005EE580 { V4 virtual void Add(); virtual bool Ok(); };
+struct IMsg_005EE580 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned GetType();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual unsigned GetData(); };
+struct IEff_005EE580 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void Stop(int h); virtual void vfn_0x40(); virtual void SetT(int h, float t); };
+struct ISub_005EE580 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Add(); virtual bool Ok(); };
 struct PropOcc_005EE580 { bool PlaceInOccupantManager(int a); };
 struct Decal_005EE580 {
     char pad_u1[0x33]; W_prmw_005EE580<unsigned char> b33; char pad_0x34[0x64 - 0x34]; int i64; char pad_0x68[0x80 - 0x68];

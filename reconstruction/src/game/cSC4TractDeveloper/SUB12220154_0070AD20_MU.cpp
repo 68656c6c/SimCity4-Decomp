@@ -69,4 +69,3 @@ void cSC4TractDeveloper_0070AD20::RecordBuildAttempt()
 }
 #pragma code_seg()
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

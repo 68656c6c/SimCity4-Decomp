@@ -33,4 +33,3 @@ int LuaSetText(lua_State* L)
     lua->PushNil();
     return 1;
 }
-// submitted: noratheexplora

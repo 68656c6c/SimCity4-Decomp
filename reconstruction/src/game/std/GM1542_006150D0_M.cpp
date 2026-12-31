@@ -1,4 +1,3 @@
-//@@block 006150D0
 #include <vector>
 struct Mtx_6150D0 { virtual void vfn_0x0(); virtual void Lock(); virtual void Unlock(); };
 extern char g_mtx_B62698_6150D0[];

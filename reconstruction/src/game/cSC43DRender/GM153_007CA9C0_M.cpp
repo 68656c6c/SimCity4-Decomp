@@ -1,5 +1,5 @@
 struct G153R_007CA9C0 { int l, t, r, b; };
-struct G153Ctx_007CA9C0 { char pad_0xad[0x20]; int f20; };
+struct G153Ctx_007CA9C0 { char unknown_0x00[0x20]; int f20; };
 struct G153Obj_007CA9C0 { void F007ff0b0(); };
 struct G153Svc_007CA9C0 {
     virtual void v0();
@@ -82,7 +82,7 @@ struct G153Svc_007CA9C0 {
 extern char DAT_00b0dc19;
 extern G153Svc_007CA9C0 *DAT_00b4e1ec;
 struct G153_007CA9C0 {
-    char pad_0xad0[0x65];
+    char unknown_0x00[0x65];
     char f65;
     char pad_0x66[0x88 - 0x66];
     G153Obj_007CA9C0 *f88;

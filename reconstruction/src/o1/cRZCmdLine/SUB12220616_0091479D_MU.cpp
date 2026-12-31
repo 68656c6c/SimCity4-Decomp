@@ -77,4 +77,3 @@ void SetCmdLineModulePath_0091479D(cIGZCmdLine_0091479D *cmdLine, cIGZString *mo
 		cmdLine->InsertArgument(path, 0);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

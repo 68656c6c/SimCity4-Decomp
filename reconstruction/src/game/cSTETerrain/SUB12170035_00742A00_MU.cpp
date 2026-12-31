@@ -21,4 +21,3 @@ void X_742_00742A00::GetAltitudes(const Rc_742_00742A00& r, float* out, int rowS
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

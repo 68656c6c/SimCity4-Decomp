@@ -117,4 +117,3 @@ bool cSC4ConstructionOccupant_005D1090_005D1090::DoMessage(cIGZMessage2_005D1090
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -112,9 +112,13 @@ bool GetPropertyValue_006FF520(cISCPropertyHolder_006FF520 *holder, uint32_t id,
 class cISC4Occupant_006FF520
 {
 public:
-	SLOT4(0) SLOT(10) SLOT(14)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cISCPropertyHolder_006FF520 *AsPropertyHolder();     // +0x18
-	SLOT(1c) SLOT4(2) SLOT4(3) SLOT4(4) SLOT(50) SLOT(54)
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual bool IsOccupantGroup(uint32_t group);       // +0x58
 };
 
@@ -131,15 +135,17 @@ public:
 	virtual uint32_t Release();
 	virtual bool Init();                                // +0x0c
 	virtual bool Shutdown();                            // +0x10
-	SLOT(14) SLOT(18) SLOT(1c) SLOT(20)
+	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual void SetTractSize(int size);                // +0x24
 	virtual int GetTractSize();                         // +0x28
 	virtual int GetTractShift();                        // +0x2c
 	virtual int GetTractCountX();                       // +0x30
 	virtual int GetTractCountZ();                       // +0x34
-	SLOT(38) SLOT(3c) SLOT4(4) SLOT4(5)
+	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+	virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual cByteCells_006FF520 *GetData();                      // +0x60
-	SLOT(64) SLOT(68)
+	virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void Fill(int value);                       // +0x6c
 private:
 	char pad_0x04[0x44 - 0x04];
@@ -147,7 +153,13 @@ private:
 class cGradeMap_006FF520
 {
 public:
-	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT(60) SLOT(64) SLOT(68)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void Fill(float value);                     // +0x6c
 };
 class cBuildingMap_006FF520;                                     // one byte per tract: the key of the buildings there
@@ -639,4 +651,3 @@ bool cSC4ResidentialSimulator_006FF520::DoDailySimulation(int milliseconds)
 	return finished;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

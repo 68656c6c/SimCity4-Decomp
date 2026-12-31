@@ -13,4 +13,3 @@ cISCProperty *cSCPropertyHolder::GetProperty(uint32_t propertyID) const
 	return 0;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

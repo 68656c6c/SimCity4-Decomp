@@ -1,4 +1,3 @@
-//@@block 00511990
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,12 +5,12 @@
 #define V16 V4 V4 V4 V4
 #include <hash_map>
 #include <list>
-struct Aut_511_00511990 { V1 V1 virtual void s8(); V1 virtual void s10(); };
+struct Aut_511_00511990 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void s8(); virtual void vfn_0x0c(); virtual void s10(); };
 extern Aut_511_00511990* DAT_00b21b8c_00511990;
 struct Mgr_511_00511990 {
     V16 V16 V1 virtual void s84_00511990(int*); virtual void s88_00511990(int);
     V16 V4 V4 V1 V1 V1 virtual void sf8_00511990(Aut_511_00511990*);
-    char pad_0xad[0x40]; std::list<Aut_511_00511990*> lst; int size;
+    char unknown_0x04[0x40]; std::list<Aut_511_00511990*> lst; int size;
     char pad_0x4c[0xa50 - 0x4c]; std::hash_map<unsigned long, int> ht;
     bool F();
 };

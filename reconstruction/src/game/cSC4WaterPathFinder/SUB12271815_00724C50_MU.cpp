@@ -130,4 +130,3 @@ void cSC4WaterPathFinder_00724C50::EncodePath(cPathNode_00724C50 *last, std::vec
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

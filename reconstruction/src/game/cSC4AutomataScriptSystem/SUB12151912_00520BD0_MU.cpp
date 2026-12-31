@@ -62,4 +62,3 @@ cSC4OccupantGroup_520BD0_00520BD0 *cSC4AutomataScriptSystem_520BD0_00520BD0::Cre
     return group;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

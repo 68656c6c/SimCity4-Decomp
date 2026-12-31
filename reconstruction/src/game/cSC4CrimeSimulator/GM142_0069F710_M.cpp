@@ -6,9 +6,9 @@ struct G142I_0069F710 {
 };
 struct G142C_0069F710 { float Out(int f); };
 struct G142_0069F710 {
-  char pad_0xad[0x54];
+  char unknown_0x00[0x54];
   G142I_0069F710* g;
-  char pad_0xad2[0x7c];
+  char unknown_0x58[0x7c];
   G142C_0069F710 cv;
   int GetRequestedShare(const G142R_0069F710& r);
 };

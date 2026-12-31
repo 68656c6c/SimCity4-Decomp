@@ -1,4 +1,3 @@
-//@@block 00773050
 #include <list>
 #include <string.h>
 #pragma intrinsic(memset)

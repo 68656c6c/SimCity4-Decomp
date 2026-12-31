@@ -39,4 +39,3 @@ extern "C" void SortPointsAlongAxis(int count, double (*points)[3], double *axis
     }
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

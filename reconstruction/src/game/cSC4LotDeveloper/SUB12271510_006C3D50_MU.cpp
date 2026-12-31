@@ -70,4 +70,3 @@ void cSC4LotDeveloper_006C3D50::ReoccupyBuilding(cISC4Lot *lot, int developerTyp
 	lot->SetPopulation(developerType, capacity);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 006E1F80
 extern int G49B64_006E1F80;
 struct AlC_006E1F80 { void *Alloc(int n, int z); };
 struct L6E_006E1F80 {
@@ -28,4 +27,3 @@ C6E_006E1F80::C6E_006E1F80()
 {
 }
 #pragma code_seg()
-// submitted: wave11-c; model claude-opus-5-5

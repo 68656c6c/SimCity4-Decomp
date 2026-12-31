@@ -1,5 +1,4 @@
-//@@block 005D2FE0
-int FUN_0090cf63(...);
+void RZSTLFree(void *block);
 
 #pragma code_seg(".text$005D2FE0")
 struct N5D2 { int c; N5D2 *parent; N5D2 *left; N5D2 *right; };
@@ -23,9 +22,9 @@ void O5D2::F(T5D2 *n)
         }
         if (mp->head != 0)
         {
-            FUN_0090cf63(mp->head);
+            RZSTLFree(mp->head);
         }
-        FUN_0090cf63(n);
+        RZSTLFree(n);
         n = nx;
     }
 }

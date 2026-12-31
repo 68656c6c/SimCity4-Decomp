@@ -9,11 +9,21 @@
 extern const float DAT_00b09978_00508E10;
 extern float g4d_init_00508E10;
 struct G4d_Tw_00508E10 { float GetCurrent(); };
-struct G4d_Tgt_00508E10 { V4 V4 V1 V1 V1 virtual void GetPos(cS3DVector3*); };
+struct G4d_Tgt_00508E10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void GetPos(cS3DVector3*); };
 struct G4d_Hold_00508E10 { int f0, f4; G4d_Tgt_00508E10* tgt;
 
 };
-struct G4d_Terrain_00508E10 { V16 V1 V1 virtual float GetHeight(float x, float z); };
+struct G4d_Terrain_00508E10 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual float GetHeight(float x, float z); };
 struct G4d_Sim_00508E10 { V16 V16 V4 V4 virtual G4d_Terrain_00508E10* GetTerrain(); };
 extern G4d_Sim_00508E10* g4d_sim_00508E10;
 

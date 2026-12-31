@@ -79,4 +79,3 @@ WOStreambufIter_009E6230 __cdecl PutWFloat_009E6530(WOStreambufIter_009E6230 out
 	unsigned short point = np->decimal_point();
 	return PutWFloatDigits_009E6230(buf, end, out, str, fill, point, np->thousands_sep(), str.grouping);
 }
-// submitted: noratheexplora

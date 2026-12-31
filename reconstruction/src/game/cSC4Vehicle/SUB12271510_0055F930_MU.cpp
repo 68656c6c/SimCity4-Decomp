@@ -265,4 +265,3 @@ bool cSC4Vehicle_0055F930::ChooseNewPlayerDriveDestination(const cS3DVector3 &ta
 	return entered;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

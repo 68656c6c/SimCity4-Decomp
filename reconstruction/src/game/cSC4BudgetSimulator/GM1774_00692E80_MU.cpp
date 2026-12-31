@@ -1,4 +1,3 @@
-//@@block 00692E80
 #include <string>
 struct __declspec(novtable) cIGZString_692E_00692E80 { virtual void s0_00692E80(); };
 struct cRZString_692E_00692E80 : cIGZString_692E_00692E80, std::string {

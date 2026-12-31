@@ -21,6 +21,7 @@
 #include "cIGZMessageTarget2.h"
 #include "cGZAppBase.h"
 #include "cIGZWinMessageTarget.h"
+#include "cISC4App.h"
 
 class cIGZMessage2;
 class cIGZMessage2 : public cIGZUnknown
@@ -98,82 +99,8 @@ typedef cRZSysServPtrGame<cIGZMessageServer2, 0x652294C7, 0x04FA845B> cMessageSe
 class cGZMessage; class cIGZCheatCodeManager; class cIGZGimexFactory; class cIGZWin; class cISC4City;
 class cISC4FeatureManager; class cISC4Nation; class cISC4Region; class cISC4RegionalCity;
 class cISC4RenderProperties; class cISCLua; class cISCStringDetokenizer; class cISLWinLocationSaver;
-class SC4NewCitySpecification; class SC4Preferences; class SC4String; struct SC4VideoPreferences;
+class SC4NewCitySpecification; class SC4Preferences; struct SC4VideoPreferences;
 template <typename T> class cRZAutoRefCount;
-
-// cISC4App (0x26CE01C0), vtable 0xA86AF0 (71 slots, header order)
-class cISC4App : public cIGZUnknown
-{
-public:
-	virtual bool OnIdle(uint32_t unknown1) = 0;
-	virtual void RunMessageServerPump(uint32_t dwMinMessages, uint32_t dwMaxMessages, uint32_t dwMaxTime) = 0;
-	virtual void RunMessageServer2Pump(uint32_t dwMinMessages, uint32_t dwMaxMessages, uint32_t dwMaxTime) = 0;
-	virtual bool RequestNewCity(cRZAutoRefCount<cISC4RegionalCity> *pCity) = 0;
-	virtual bool RequestLoadCity(void) = 0;
-	virtual bool RequestCloseCity(bool bShowConfirmPrompt) = 0;
-	virtual bool RequestSaveCity(bool bShowNotif, bool bFastSave) = 0;
-	virtual bool RequestQuit(bool bShowDialog, bool bSaveFirst) = 0;
-	virtual bool RequestQuitFromRegion(bool bShowDialog) = 0;
-	virtual bool RequestGoToRegionView(bool bShowDialog) = 0;
-	virtual bool LoadCity(const cIGZString &szSaveFilePath, cRZAutoRefCount<cISC4RegionalCity> *pRegionalCity) = 0;
-	virtual bool CloseCity(void) = 0;
-	virtual bool SaveCity(bool bFastSave) = 0;
-	virtual bool SaveCity(const cIGZString &szSaveFilePath, bool bFastSave) = 0;
-	virtual bool SavePreferences(void) = 0;
-	virtual void EnableFullGamePauseOnAppFocusLoss(bool bEnable) = 0;
-	virtual void ApplyVideoPreferences(const SC4VideoPreferences &sPreferences) = 0;
-	virtual void GetAutoVideoPreferences(SC4VideoPreferences &pPreferencesOut) = 0;
-	virtual bool GetDebugFunctionalityEnabled(void) = 0;
-	virtual void SetDebugFunctionalityEnabled(bool bEnabled) = 0;
-	virtual bool GetPopupDialogsEnabled(void) = 0;
-	virtual void SetPopupDialogsEnabled(bool bEnabled) = 0;
-	virtual int32_t GetAppState(void) = 0;
-	virtual cIGZWin *GetMainWindow(void) = 0;
-	virtual void GetAppName(cIGZString &szNameOut) = 0;
-	virtual void GetAppIniFileName(cIGZString &szPathOut) = 0;
-	virtual void GetAppIniFilePath(cIGZString &szPathOut) = 0;
-	virtual void GetAppPreferencesFileName(cIGZString &szPathOut) = 0;
-	virtual void GetAppPreferencesFilePath(cIGZString &szPathOut) = 0;
-	virtual cISC4FeatureManager *GetFeatureManager(void) = 0;
-	virtual cIGZCheatCodeManager *GetCheatCodeManager(void) = 0;
-	virtual cISC4Nation *GetNation(void) = 0;
-	virtual cISC4Region *GetRegion(void) = 0;
-	virtual cISC4RegionalCity *GetRegionalCity(void) = 0;
-	virtual cISC4City *GetCity(void) = 0;
-	virtual SC4Preferences *GetPreferences(void) = 0;
-	virtual SC4NewCitySpecification *GetNewCitySpecification(void) = 0;
-	virtual intptr_t GetDebugConsole(void) = 0;
-	virtual cIGZGimexFactory *GetGimexFactory(void) = 0;
-	virtual cISCStringDetokenizer *GetStringDetokenizer(void) = 0;
-	virtual cISLWinLocationSaver *GetWinLocationSaver(void) = 0;
-	virtual cISC4RenderProperties *GetRenderProperties(void) = 0;
-	virtual SC4String *GetExceptionReportsDirectory2(void) const = 0;
-	virtual intptr_t GetGlyphTextureManager(void) = 0;
-	virtual cISCLua *GetLuaInterpreter(void) = 0;
-	virtual SC4String *GetExceptionReportsDirectory3(void) const = 0;
-	virtual intptr_t GetTutorialRegistry(void) = 0;
-	virtual bool IsRunFirstTimeAfterInstall(void) = 0;
-	virtual void GetAppDirectory(cIGZString &szPathOut) = 0;
-	virtual void GetCDAppDirectory(cIGZString &szPathOut) = 0;
-	virtual void GetDataDirectory(cIGZString &szPathOut, int32_t index) = 0;
-	virtual void GetCDDataDirectory(cIGZString &szPathOut, int32_t index) = 0;
-	virtual void GetPluginDirectory(cIGZString &szPathOut) = 0;
-	virtual void GetCDPluginDirectory(cIGZString &szPathOut) = 0;
-	virtual void GetSkuSpecificDirectory(cIGZString &szPathOut) = 0;
-	virtual void GetUserDataDirectory(cIGZString &szPathOut) = 0;
-	virtual void GetUserPluginDirectory(cIGZString &szPathOut) = 0;
-	virtual void GetRegionsDirectory(cIGZString &szPathOut) = 0;
-	virtual void GetMySimDirectory(cIGZString &szPathOut) = 0;
-	virtual void GetAlbumDirectory(cIGZString &szPathOut) = 0;
-	virtual void GetHTTPCacheDirectory(cIGZString &szPathOut) = 0;
-	virtual void GetTempDirectory(cIGZString &szPathOut) = 0;
-	virtual void GetExceptionReportsDirectory(cIGZString &szPathOut) = 0;
-	virtual void GetTestScriptDirectory(cIGZString &szPathOut) = 0;
-	virtual bool AddDynamicLibraryByName(const cIGZString &sName, cIGZString *pBasePath, bool bIgnoreINI) = 0;
-	virtual bool AddDynamicLibraryByPath(const cIGZString &sPath, bool bIgnoreINI) = 0;
-	virtual bool RegisterShutdownCallbackFunction(bool (*pfCallback)(void *), void *pUnknown) = 0;
-	virtual bool UnregisterShutdownCallbackFunction(bool (*pfCallback)(void *), void *pUnknown) = 0;
-};
 
 // Field offsets in the cISC4App-override functions are relative to the cISC4App subobject
 // (full object + 0xC); the compiler adjusts them: AT is written in that frame.
@@ -224,14 +151,14 @@ public:
 	virtual void SetPopupDialogsEnabled(bool b);
 	virtual SC4Preferences *GetPreferences(void);
 	virtual SC4NewCitySpecification *GetNewCitySpecification(void);
-	virtual intptr_t GetDebugConsole(void);
+	virtual void *GetDebugConsole(void);
 	virtual cIGZGimexFactory *GetGimexFactory(void);
 	virtual cISCStringDetokenizer *GetStringDetokenizer(void);
 	virtual cISLWinLocationSaver *GetWinLocationSaver(void);
-	virtual SC4String *GetExceptionReportsDirectory2(void) const;
-	virtual SC4String *GetExceptionReportsDirectory3(void) const;
-	virtual intptr_t GetGlyphTextureManager(void);
-	virtual intptr_t GetTutorialRegistry(void);
+	virtual cRZString *GetExceptionReportsDirectory2(void) const;
+	virtual cRZString *GetExceptionReportsDirectory3(void) const;
+	virtual void *GetGlyphTextureManager(void);
+	virtual void *GetTutorialRegistry(void);
 	virtual bool IsRunFirstTimeAfterInstall(void);
 	virtual cISC4RenderProperties *GetRenderProperties(void);
 	virtual cISCLua *GetLuaInterpreter(void);
@@ -313,7 +240,7 @@ void cSC4App::SetPopupDialogsEnabled(bool b) { AT(bool, 0x645) = b; }
 #pragma code_seg(".text$0044B4A0")
 cISC4Region *cSC4App::GetRegion(void) { return AT(cISC4NationSlot8 *, 0x48)->Slot8(); }
 #pragma code_seg(".text$0044B4B0")
-intptr_t cSC4App::GetDebugConsole(void) { return AT(intptr_t, 0x5B0); }
+void *cSC4App::GetDebugConsole(void) { return AT(void *, 0x5B0); }
 #pragma code_seg(".text$0044B4C0")
 cIGZGimexFactory *cSC4App::GetGimexFactory(void) { return AT(cIGZGimexFactory *, 0x5B4); }
 #pragma code_seg(".text$0044B4D0")
@@ -321,11 +248,11 @@ cISCStringDetokenizer *cSC4App::GetStringDetokenizer(void) { return AT(cISCStrin
 #pragma code_seg(".text$0044B4E0")
 cISLWinLocationSaver *cSC4App::GetWinLocationSaver(void) { return AT(cISLWinLocationSaver *, 0x5BC); }
 #pragma code_seg(".text$0044B4F0")
-SC4String *cSC4App::GetExceptionReportsDirectory2(void) const { return (SC4String *)&AT(char, 0x1DC); }
+cRZString *cSC4App::GetExceptionReportsDirectory2(void) const { return (cRZString *)&AT(char, 0x1DC); }
 #pragma code_seg(".text$0044B500")
-intptr_t cSC4App::GetGlyphTextureManager(void) { return AT(intptr_t, 0x654); }
+void *cSC4App::GetGlyphTextureManager(void) { return AT(void *, 0x654); }
 #pragma code_seg(".text$0044B510")
-intptr_t cSC4App::GetTutorialRegistry(void) { return (intptr_t)&AT(char, 0x1C0); }
+void *cSC4App::GetTutorialRegistry(void) { return (void *)&AT(char, 0x1C0); }
 #pragma code_seg(".text$0044B520")
 bool cSC4App::IsRunFirstTimeAfterInstall(void) { return AT(bool, 0x65C); }
 #pragma code_seg(".text$0044B660")

@@ -51,4 +51,3 @@ cSC4PoolList* UninitCopy(cSC4PoolList* first, cSC4PoolList* last, cSC4PoolList* 
         new (cur) cSC4PoolList(*first);
     return cur;
 }
-// submitted: noratheexplora

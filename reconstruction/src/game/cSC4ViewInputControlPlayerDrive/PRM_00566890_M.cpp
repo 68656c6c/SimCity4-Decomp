@@ -1,5 +1,4 @@
 #include "cRZTimer.h"
-//@@block 00566890
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,10 +6,24 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct IWin { V64 V4 V1 virtual void Show(); virtual void Hide(); virtual char IsShown(); };
-struct IOwner { V4 V4 V4 virtual int A(); virtual int B(); };
+struct IOwner {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual int A(); virtual int B(); };
 struct IAuto { V16 V16 V16 V4 V4 V1 virtual int HasFlag(int); };
-struct IMsg { V4 virtual unsigned GetType(); V4 V1 virtual IAuto* GetData(); V1 V1 V1 virtual int GetKind(); V4 virtual int GetSub(); };
-struct IAems { V4 V1 V1 virtual void Stop(int); };
+struct IMsg { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned GetType();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24();
+    virtual IAuto* GetData();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual int GetKind();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual int GetSub(); };
+struct IAems {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Stop(int); };
 IAems* FUN_00602640();
 char FUN_009afd73(IWin* w, unsigned id, int en);
 struct Obj5658 { char FUN_005658d0(int a, int b); };

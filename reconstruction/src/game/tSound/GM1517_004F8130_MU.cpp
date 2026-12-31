@@ -1,4 +1,3 @@
-//@@block 004F8130
 struct Base_8130_004F8130 { virtual void b0_004F8130(); };
 struct A_8130_004F8130 { virtual void v0_004F8130(); virtual void v1_004F8130(); virtual void Release(); int x; };
 struct Snd_8130_004F8130 : A_8130_004F8130, Base_8130_004F8130 {};
@@ -11,7 +10,7 @@ template <class T> struct ARC_8130_004F8130 {
     T *operator->() const { return p; }
 };
 struct Q_8130_004F8130 { virtual bool QI(unsigned id, void **out); };
-struct S_8130_004F8130 { char pad_0xad[0xc]; Q_8130_004F8130 *q; char pad_0xad2[4]; ARC_8130_004F8130<Snd_8130_004F8130> m14; bool Pause(bool b); };
+struct S_8130_004F8130 { char unknown_0x00[0xc]; Q_8130_004F8130 *q; char unknown_0x10[4]; ARC_8130_004F8130<Snd_8130_004F8130> m14; bool Pause(bool b); };
 #pragma code_seg(".text$004F8130")
 bool S_8130_004F8130::Pause(bool b)
 {

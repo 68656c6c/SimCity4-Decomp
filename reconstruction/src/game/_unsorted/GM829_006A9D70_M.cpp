@@ -1,4 +1,3 @@
-//@@block 006A9D70
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
@@ -33,8 +32,7 @@ bool H::Write(void *s)
     n = h->left;
     while (n != h)
     {
-        void * c_58 = s;
-        FUN_005d99a0(c_58, n->k14);
+        FUN_005d99a0(s, n->k14);
         NEXT(n)
     }
     ((S9 *)s)->s(f_0x58);

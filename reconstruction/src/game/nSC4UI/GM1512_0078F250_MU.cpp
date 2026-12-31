@@ -1,4 +1,3 @@
-//@@block 0078F250
 struct Node_0078F250 { int color; Node_0078F250* parent; Node_0078F250* left; Node_0078F250* right; unsigned key; };
 struct It {
     Node_0078F250* node;

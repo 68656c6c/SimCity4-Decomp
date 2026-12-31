@@ -29,29 +29,28 @@ void cGDriver::LoadTextureLevel(uint32_t texture, int32_t level, uint32_t x, uin
         {
             glGetTexLevelParameteriv(GL_TEXTURE_2D, level, GL_TEXTURE_HEIGHT, &texH);
             glGetTexLevelParameteriv(GL_TEXTURE_2D, level, GL_TEXTURE_INTERNAL_FORMAT, &internalFormat);
-            GLint c_7 = glFormat;
-            if (c_7 < 0x83F0 || c_7 > 0x83F3)
+            if (glFormat < 0x83F0 || glFormat > 0x83F3)
             {
                 glPixelStorei(GL_UNPACK_ROW_LENGTH, stride);
                 if (x > 0 || y > 0 || (GLint)width != texW || (GLint)height != texH)
                 {
-                    glTexSubImage2D(GL_TEXTURE_2D, level, x, y, width, height, c_7, glType, pixels);
+                    glTexSubImage2D(GL_TEXTURE_2D, level, x, y, width, height, glFormat, glType, pixels);
                 }
                 else
                 {
-                    glTexImage2D(GL_TEXTURE_2D, level, internalFormat, width, height, 0, c_7, glType, pixels);
+                    glTexImage2D(GL_TEXTURE_2D, level, internalFormat, width, height, 0, glFormat, glType, pixels);
                 }
             }
             else
             {
-                int32_t size = ((width + 3) >> 2) * ((height + 3) >> 2) * (IsDXT1b(c_7) ? 8 : 16);
+                int32_t size = ((width + 3) >> 2) * ((height + 3) >> 2) * (IsDXT1b(glFormat) ? 8 : 16);
                 if (x > 0 || y > 0 || (GLint)width != texW || (GLint)height != texH)
                 {
-                    pglCompressedTexSubImage2DARB(GL_TEXTURE_2D, level, x, y, width, height, c_7, size, pixels);
+                    pglCompressedTexSubImage2DARB(GL_TEXTURE_2D, level, x, y, width, height, glFormat, size, pixels);
                 }
                 else
                 {
-                    pglCompressedTexImage2DARB(GL_TEXTURE_2D, level, c_7, width, height, 0, size, pixels);
+                    pglCompressedTexImage2DARB(GL_TEXTURE_2D, level, glFormat, width, height, 0, size, pixels);
                 }
             }
         }
@@ -59,4 +58,3 @@ void cGDriver::LoadTextureLevel(uint32_t texture, int32_t level, uint32_t x, uin
 }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

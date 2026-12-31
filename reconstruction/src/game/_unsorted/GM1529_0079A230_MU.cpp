@@ -1,4 +1,3 @@
-//@@block 0079A230
 extern int DAT_00b0db34_0079A230;
 struct C79A_128_0079A230 { virtual void f0_0079A230(); virtual void f4_0079A230(); virtual void f8_0079A230(); virtual void Set(int); };
 #define V8_0079A230(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7();
@@ -7,7 +6,7 @@ struct C79A_W_0079A230 {
     virtual void s0_0079A230(); virtual void s1();
     virtual void Send(int, unsigned, int, int, int);
 };
-struct S79A_0079A230 { char pad_0xad0[4]; C79A_W_0079A230 w; char pad_0x8[0x50 - 8]; int m50; char pad_0x54[0x124 - 0x54]; int m124; C79A_128_0079A230 m128; };
+struct S79A_0079A230 { char unknown_0x00[4]; C79A_W_0079A230 w; char pad_0x8[0x50 - 8]; int m50; char pad_0x54[0x124 - 0x54]; int m124; C79A_128_0079A230 m128; };
 #pragma code_seg(".text$0079A230")
 void __cdecl F_0079A230_0079A230(S79A_0079A230* p)
 {

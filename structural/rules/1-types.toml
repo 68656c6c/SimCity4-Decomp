@@ -78,7 +78,7 @@ fix = "Delete them (mechanical, done by a maintainer script)."
 
 [[rule]]
 id = "pad-false-offset"
-version = 1
+version = 2
 title = "Padding named pad_0xad, an offset it does not have"
 requirement = { 52 = "Names and comments are true" }
 subjects = ["file"]

@@ -1,4 +1,3 @@
-//@@block 005A4C20
 struct Tag5A_005A4C20 {};
 struct SS5A_005A4C20 {
     char* b; char* e; char* cap;

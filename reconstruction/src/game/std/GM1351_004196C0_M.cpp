@@ -1,4 +1,3 @@
-//@@block 004196C0
 // d26 draft batch: nested int-set / map-of-set 0x419180-0x41BE50
 
 #include <map>

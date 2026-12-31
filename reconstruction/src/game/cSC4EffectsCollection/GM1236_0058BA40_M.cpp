@@ -1,4 +1,3 @@
-//@@block 0058BA40
 struct A58 { void C50(void *s); void C180(void *s); void Asg(unsigned a, unsigned b, void *c); };
 #pragma code_seg(".text$0058BA40")
 char *FUN_0058ba40(char *a, char *b, char *c)

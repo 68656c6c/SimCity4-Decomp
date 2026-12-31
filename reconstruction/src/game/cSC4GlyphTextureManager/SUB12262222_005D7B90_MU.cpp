@@ -19,4 +19,3 @@ void G140Z_Mgr_005D7B90::CalcStringTextureSize_005D7B90(cIGZString *str, cIGZFon
     *height = G140Z_Pow2_0080A700_005D7B90(textHeight + 2);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

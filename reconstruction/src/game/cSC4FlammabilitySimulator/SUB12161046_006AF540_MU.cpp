@@ -1,4 +1,3 @@
-//@@block 006AF540
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -33,12 +32,11 @@ extern RefA_006AF540* DAT_00b43d0c_006AF540;
 extern RefA_006AF540* DAT_00b43d08_006AF540;
 extern char PTR_FUN_00a80810_006AF540;
 extern char DAT_00a898c0_006AF540[];
-void FUN_0090cf63_006AF540(void*);
-void* FUN_005e55e0_006AF540(uint);
+void RZSTLFree(void *block);
 struct SimAux_006AF540 { virtual void a0_006AF540(); __forceinline SimAux_006AF540() {} };
 struct SimImpl_006AF540 : Sim_006AF540, SimAux_006AF540 {
     char b8_006AF540; int xc_006AF540; uint x10; int p14; int x18; char p1c[0x1c]; int x38; int x3c_006AF540; int x40;
-    static void* operator new(uint n) { return FUN_005e55e0_006AF540(n); }
+    static void* operator new(uint n) { return ::operator new(n); }
     __forceinline SimImpl_006AF540() : b8_006AF540(0), xc_006AF540(0), x10(0x49b9e602), x18(0), x38(0), x3c_006AF540(0), x40(0) {}
     virtual void AddRef();
 };
@@ -83,7 +81,7 @@ char cSC4FlammabilitySimulator_006AF540::Init()
         tmp.vt = &PTR_FUN_00a80810_006AF540;
         if (tmp.b)
         {
-            FUN_0090cf63_006AF540(tmp.b);
+            RZSTLFree(tmp.b);
         }
         if (!p40)
         {
@@ -156,5 +154,3 @@ char cSC4FlammabilitySimulator_006AF540::Init()
     return 1;
 }
 #pragma code_seg()
-// submitted: wave12-c; model claude-opus-5-5
-// submitted: ploppable-llama; model claude-opus-5-5

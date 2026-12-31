@@ -1,17 +1,16 @@
-#define D1(a) virtual void a();
-#define D4(a) D1(a##0) D1(a##1) D1(a##2) D1(a##3)
-#define D8(a) D4(a##P) D4(a##Q)
-#define D16(a) D4(a##A) D4(a##B) D4(a##C) D4(a##D)
-#define D32(a) D16(a##X) D16(a##Y)
-void *__cdecl Alloc_0090CF54(unsigned n);
-void __cdecl Free_0090CF63(void *p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct Str_007EAB60 { void *vt; char *b, *e, *c; int z; };
-#define SINIT(s) s.b = 0; s.e = 0; s.c = 0; s.b = (char *)Alloc_0090CF54(8); s.e = s.b; s.c = s.b + 8; *s.b = 0; s.vt = (void *)0xa80810; s.z = 0;
-#define SFREE(s) s.vt = (void *)0xa80810; if (s.b) Free_0090CF63(s.b);
-struct Gv_007EAB60 { D8(a) D4(b) virtual void V12(Str_007EAB60 *); };
+#define SINIT(s) s.b = 0; s.e = 0; s.c = 0; s.b = (char *)RZSTLAlloc(8); s.e = s.b; s.c = s.b + 8; *s.b = 0; s.vt = (void *)0xa80810; s.z = 0;
+#define SFREE(s) s.vt = (void *)0xa80810; if (s.b) RZSTLFree(s.b);
+struct Gv_007EAB60 {
+    virtual void aP0(); virtual void aP1(); virtual void aP2(); virtual void aP3();
+    virtual void aQ0(); virtual void aQ1(); virtual void aQ2(); virtual void aQ3();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void V12(Str_007EAB60 *); };
 extern Gv_007EAB60 *Glob_00B43CEC;
 void __cdecl Fn_009AFD9D(int a, int b, Str_007EAB60 *s);
-struct T_007EAB60 { char pad_0xad[0x18c]; int f; void F(); };
+struct T_007EAB60 { char unknown_0x00[0x18c]; int f; void F(); };
 #pragma code_seg(".text$007EAB60")
 void T_007EAB60::F()
 {

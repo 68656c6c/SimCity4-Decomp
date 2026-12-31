@@ -36,4 +36,3 @@ bool __cdecl SetOrGetWaterBuildingPumpCondition_004CA090(unsigned a1, unsigned a
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

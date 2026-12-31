@@ -1,4 +1,3 @@
-//@@block 0051B240
 #include <vector>
 #include <list>
 struct gm1252_B51B240 { gm1252_B51B240(); virtual ~gm1252_B51B240(); char d[0x74]; };

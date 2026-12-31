@@ -1,5 +1,4 @@
-//@@block 0075AEC0
-void *__cdecl FUN_0090cf54_0075AEC0(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct N317_0075AEC0 { N317_0075AEC0 *a, *b; };
 struct I317_0075AEC0 { N317_0075AEC0 *p; I317_0075AEC0(N317_0075AEC0 *q) : p(q) {} I317_0075AEC0(const I317_0075AEC0 &o) : p(o.p) {} };
 struct T317_0075AEC0 { T317_0075AEC0() {} };
@@ -13,7 +12,7 @@ struct P317_0075AEC0 {
 P317_0075AEC0 *P317_0075AEC0::Ctor(const P317_0075AEC0 &src)
 {
     n = 0;
-    N317_0075AEC0 *h = (N317_0075AEC0 *)FUN_0090cf54_0075AEC0(0x10);
+    N317_0075AEC0 *h = (N317_0075AEC0 *)RZSTLAlloc(0x10);
     h->a = h;
     h->b = h;
     n = h;

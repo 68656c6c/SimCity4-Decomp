@@ -41,4 +41,3 @@ void G179_C_005BD9B0_005BD9B0::Cull()
     v.erase(v.begin() + j, v.end());
 }
 #pragma code_seg()
-// submitted: noratheexplora

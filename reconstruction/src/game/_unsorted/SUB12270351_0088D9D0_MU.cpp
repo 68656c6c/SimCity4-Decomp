@@ -159,4 +159,3 @@ void Convert888BGRTo4444_0088D9D0(uint8_t *dst, const uint8_t *src, int dstStrid
 }
 #pragma code_seg()
 }
-// submitted: noratheexplora; model Claude Opus 5.6

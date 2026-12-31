@@ -1,4 +1,3 @@
-//@@block 00555400
 void __cdecl op_delete5_00555400(void*);
 struct RVec5_00555400 { int* b; int* e; int* c; RVec5_00555400(); RVec5_00555400(const RVec5_00555400&); ~RVec5_00555400() { if (b) op_delete5_00555400(b); } };
 struct Curve5_00555400 { RVec5_00555400 v; int x; Curve5_00555400(); Curve5_00555400(const Curve5_00555400&); };

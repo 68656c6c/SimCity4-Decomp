@@ -1,4 +1,3 @@
-//@@block 006FE0F0
 #include <list>
 #include <vector>
 #include "SC4Point.h"
@@ -168,4 +167,3 @@ void cSC4ResidentialSimulator_006FE0F0::GetOrdinanceEffects(tEffectList_006FE0F0
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

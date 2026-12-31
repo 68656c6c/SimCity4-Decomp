@@ -118,4 +118,3 @@ bool C689_006DB620::Read(cIGZIStream* s)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -1,7 +1,7 @@
 #include "cS3DVector3.h"
 
 struct W_0061B6C0_0061B6C0 {
-    char pad_0xad[0x9c]; float f9c, fa0, fa4; char pad_u1[0x10]; float fb8; char pad_u2[0x14]; float fd0; char pad_u3[0x14]; float fe8;
+    char unknown_0x00[0x9c]; float f9c, fa0, fa4; char pad_u1[0x10]; float fb8; char pad_u2[0x14]; float fd0; char pad_u3[0x14]; float fe8;
     void F(float* o, float px, float pz);
 };
 #pragma code_seg(".text$0061B6C0")

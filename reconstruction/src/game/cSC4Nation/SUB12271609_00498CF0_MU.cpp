@@ -302,4 +302,3 @@ void cSC4Nation_00498CF0::ResetTutorialCities()
 		window->CreateRegionScreen();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

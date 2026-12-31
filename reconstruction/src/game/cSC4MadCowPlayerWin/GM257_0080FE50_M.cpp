@@ -1,6 +1,6 @@
 struct G257_R_0080FE50 { virtual void v0(); virtual void v1(); virtual void Release(); };
 struct G257_E_0080FE50 { int pad; G257_R_0080FE50 *p; };
-void __cdecl FUN_0090cf63(void *p);
+void RZSTLFree(void *block);
 struct G257_It_0080FE50 { G257_E_0080FE50 *cur, *first, *last; G257_E_0080FE50 **node; };
 struct G257_D_0080FE50 {
     G257_It_0080FE50 start, finish;
@@ -16,16 +16,14 @@ void G257_D_0080FE50::clear()
 {
     for (G257_E_0080FE50 **n = start.node + 1; n < finish.node; ++n) {
         Destroy(*n, *n + 16);
-        if (*n) FUN_0090cf63(*n);
+        if (*n) RZSTLFree(*n);
     }
     if (start.node != finish.node) {
         Destroy(start.cur, start.last);
         Destroy(finish.first, finish.cur);
-        if (finish.first) FUN_0090cf63(finish.first);
+        if (finish.first) RZSTLFree(finish.first);
     } else
         Destroy(start.cur, finish.cur);
     finish = start;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4MadCowPlayerWin/GM257_0080FE50_M.cpp

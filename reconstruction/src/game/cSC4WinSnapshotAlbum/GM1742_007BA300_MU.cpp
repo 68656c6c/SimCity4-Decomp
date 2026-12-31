@@ -1,10 +1,10 @@
-void* __cdecl FUN_0090cf54_007BA300(unsigned int);
-void __cdecl FUN_0090cf63_007BA300(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern char DAT_00a80810_007BA300;
 struct SB16_007BA300 {
     char *b, *e, *c;
-    SB16_007BA300() : b(0), e(0), c(0) { char *p = (char *)FUN_0090cf54_007BA300(8); b = p; e = p; c = p + 8; *p = 0; }
-    ~SB16_007BA300() { if (b) FUN_0090cf63_007BA300(b); }
+    SB16_007BA300() : b(0), e(0), c(0) { char *p = (char *)RZSTLAlloc(8); b = p; e = p; c = p + 8; *p = 0; }
+    ~SB16_007BA300() { if (b) RZSTLFree(b); }
 };
 struct Str16_007BA300 { void *vt; SB16_007BA300 s; int m; Str16_007BA300() { vt = &DAT_00a80810_007BA300; m = 0; } ~Str16_007BA300() { vt = &DAT_00a80810_007BA300; } };
 #include <vector>

@@ -244,6 +244,3 @@ void cSC4BuildingDevelopmentSimulator_0069B910::LoadBuildingProperties(cISCPrope
 	}
 }
 #pragma code_seg()
-
-
-// submitted: noratheexplora; model Claude Opus 5.6

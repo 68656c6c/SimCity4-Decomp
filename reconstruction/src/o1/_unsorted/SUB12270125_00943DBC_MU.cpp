@@ -169,6 +169,3 @@ bool cClass7B1ACFCD_00943DBC::Load(cIGZUnknown *stream, uint32_t, cIGZUnknown *)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5
-// improves: 00943DBC
-// submitted: noratheexplora; model Claude Opus 5.6

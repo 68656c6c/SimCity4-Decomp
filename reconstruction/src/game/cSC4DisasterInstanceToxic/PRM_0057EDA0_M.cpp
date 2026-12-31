@@ -40,4 +40,3 @@ int cSC4DisasterInstanceToxic_0057EDA0::CountInside(const sRect_0057EDA0 &area)
 	return count;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

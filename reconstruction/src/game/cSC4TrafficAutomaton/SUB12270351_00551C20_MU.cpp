@@ -1,14 +1,8 @@
-//@@block 00551C20
 // cSC4TrafficAutomaton_00551C20: the automaton ahead of this one, on the planned path or on the current and the next tile.
 #include <deque>
 #include "cRZAutoRefCount.h"
 #include "cISC4NetworkOccupant.h"
 #include "gzcom.h"
-
-#define VP_(a, b) a##b
-#define VP(a, b) VP_(a, b)
-#define V1 virtual void VP(vslot_, __COUNTER__)();
-#define V4 V1 V1 V1 V1
 
 class cISC4PathInfo_00551C20 : public cIGZUnknown
 {
@@ -17,7 +11,10 @@ class cISC4PathInfo_00551C20 : public cIGZUnknown
 class cSC4TrafficNetworkMap_00551C20
 {
 public:
-	V4 V4 V4 V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, uint8_t edge, int kind, int side);   // +0x3c
 };
 extern cSC4TrafficNetworkMap_00551C20 *DAT_00b43d54_00551C20;
@@ -78,4 +75,3 @@ cSC4TrafficAutomaton_00551C20 *cSC4TrafficAutomaton_00551C20::FindLeader()
 	return leader;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

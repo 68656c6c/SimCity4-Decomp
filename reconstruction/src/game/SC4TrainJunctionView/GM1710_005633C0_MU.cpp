@@ -1,9 +1,4 @@
 #include "gzcom.h"
-//@@block 005633C0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 extern "C" double sqrt(double);
 #pragma intrinsic(sqrt)
 struct Vec3_005633C0 {
@@ -18,13 +13,23 @@ __forceinline Vec3_005633C0 operator-(const Vec3_005633C0 &a, const Vec3_005633C
 extern Vec3_005633C0 g_dirs_00b229b8[4][4];
 struct cISC4AnimModel_005633C0 : virtual cIGZUnknown { virtual void Draw_005633C0(); };
 struct cResKey_005633C0 { unsigned t, g, i; };
-struct cTexFactory_005633C0 { V4 V1 V1 virtual void Get(cResKey_005633C0 *k, int *out); };
-struct cFramework_005633C0 { V4 V1 virtual void GetSystemService(unsigned a, unsigned b, cTexFactory_005633C0 **out); };
+struct cTexFactory_005633C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Get(cResKey_005633C0 *k, int *out); };
+struct cFramework_005633C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void GetSystemService(unsigned a, unsigned b, cTexFactory_005633C0 **out); };
 extern "C" cFramework_005633C0 *RZGetFramework();
 struct SvcPtr_005633C0 { cTexFactory_005633C0 *p; ~SvcPtr_005633C0(); };
 char GetAnimatedModelFromResourceKey_005633C0(cResKey_005633C0 *k, cISC4AnimModel_005633C0 **out);
 struct cPackedRS_005633C0 { void PackRenderState(int, int, int, int, int, int, int, int, int, int, int, int, int, int); };
-struct cRenderer_005633C0 { V4 V4 V1 V1 virtual void Begin(); };
+struct cRenderer_005633C0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void Begin(); };
 extern cRenderer_005633C0 *DAT_00b43dd0_005633C0;
 __forceinline void AssignModel_005633C0(cISC4AnimModel_005633C0 *&dst, cISC4AnimModel_005633C0 *src)
 {
@@ -36,7 +41,7 @@ __forceinline void AssignModel_005633C0(cISC4AnimModel_005633C0 *&dst, cISC4Anim
     }
 }
 struct SC4TrainJunctionView_005633C0 {
-    char pad_0xad[0xc]; char inited; char pad_u1[3]; cPackedRS_005633C0 rs; char pad_0x11[0x2c - 0x11];
+    char unknown_0x00[0xc]; char inited; char pad_u1[3]; cPackedRS_005633C0 rs; char pad_0x11[0x2c - 0x11];
     int tex[6]; cISC4AnimModel_005633C0 *m1, *m2;
     char Init();
 };

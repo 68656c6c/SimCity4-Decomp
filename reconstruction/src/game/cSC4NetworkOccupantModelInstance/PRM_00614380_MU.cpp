@@ -1,4 +1,3 @@
-//@@block 00614380
 struct G126L_00614380_00614380 { virtual void s0_00614380(); virtual void Lock(); virtual void Unlock(); };
 struct G126P_00614380_00614380 { virtual void s0_00614380(); virtual void Free(void *p); };
 extern char DAT_00b62698_00614380[];

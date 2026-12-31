@@ -1,4 +1,3 @@
-//@@block 006F2480
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -6,29 +5,50 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-void __cdecl FUN_0090cf63_006F2480(void *p);
+void RZSTLFree(void *block);
 char __cdecl FUN_005fd3c0_006F2480(void *props, unsigned id, char *out);
 struct Rc_006F2480 { virtual bool QI(unsigned id, void *out); virtual void AddRef(); virtual void Release(); };
-struct Cp_006F2480 : Rc_006F2480 { V4 V4 virtual void Set(int v); virtual int Get(); };
-struct Pos2_006F2480 { V4 V4 virtual void GetPos(float *p); };
+struct Cp_006F2480 : Rc_006F2480 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Set(int v); virtual int Get(); };
+struct Pos2_006F2480 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(float *p); };
 struct Obj_006F2480 : Rc_006F2480 {
   virtual Pos2_006F2480 *Occ();
-  V1 V1 virtual void *Props();
-  V1 virtual void GetPos(float *p);
-  V4 V4 V4 virtual void Set(int a, char b);
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void *Props();
+  virtual void vfn_0x1c(); virtual void GetPos(float *p);
+  virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+  virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+  virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+  virtual void Set(int a, char b);
 };
 struct Node_006F2480 { Node_006F2480 *next, *prev; Obj_006F2480 *data; };
 struct OList_006F2480 { Node_006F2480 *h; void FUN_00413e60(); };
 struct Alloc : Rc_006F2480 { virtual Node_006F2480 *New(int n); virtual void Free(void *p); };
 struct ARef_006F2480 { Alloc *p; void FUN_00411870(); };
-struct Com_006F2480 { V4 V1 virtual void Get(unsigned a, unsigned b, void *out); };
+struct Com_006F2480 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(unsigned a, unsigned b, void *out); };
 Com_006F2480 *FUN_008793ec_006F2480();
 extern Alloc *DAT_00b207e4_006F2480;
 extern float DAT_00b4a5b8_006F2480;
 struct App_006F2480 { V64 V16 V4 V4 V1 V1 V1 virtual float W(); virtual float H(); };
 extern App_006F2480 *DAT_00b43cec_006F2480;
 struct Grid_006F2480 { V16 V16 V4 V1 virtual char At(int x, int z); };
-struct Store { V16 V4 V4 V4 V1 V1 virtual char GetAll(OList_006F2480 *l, int *r); };
+struct Store {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual char GetAll(OList_006F2480 *l, int *r); };
 __forceinline Alloc *GetAlloc_006F2480() {
   if (!DAT_00b207e4_006F2480) {
     ARef_006F2480 r;
@@ -120,7 +140,7 @@ void Dev_006F2480::FUN_006f2480(int *rect)
             Node_006F2480 *pv = last->prev;
             pv->next = nx;
             nx->prev = pv;
-            FUN_0090cf63_006F2480(last);
+            RZSTLFree(last);
         }
     }
     l.FUN_00413e60();
@@ -128,5 +148,3 @@ void Dev_006F2480::FUN_006f2480(int *rect)
     GetAlloc_006F2480()->Free(head);
 }
 #pragma code_seg()
-
-// submitted: wave6-a; model claude-opus-5-5

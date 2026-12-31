@@ -1,12 +1,11 @@
-//@@block 0076B8B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct D_Child { V1 V1 virtual void Release(); V1 V1 virtual void Set(int, int); };
+struct D_Child { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void Set(int, int); };
 struct D_Win { V16 V16 V4 V1 virtual bool Find(int id, int iid, D_Child** out); };
-struct D_Proc { char pad_0xad[0x14]; int sel; D_Win* win; void SelectOption(int opt); };
+struct D_Proc { char unknown_0x00[0x14]; int sel; D_Win* win; void SelectOption(int opt); };
 #pragma code_seg(".text$0076B8B0")
 void D_Proc::SelectOption(int opt)
 {

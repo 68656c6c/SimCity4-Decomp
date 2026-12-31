@@ -1,4 +1,3 @@
-//@@block 0048F090
 class cIGZIStream_0048F090 {
 public:
     virtual bool QueryInterface(unsigned, void **);
@@ -24,7 +23,7 @@ public:
 void __cdecl ReadSerial_5d9730_0048F090(cIGZIStream_0048F090 *s, unsigned id, void *out, int z);
 struct Rect48F090_0048F090 { long x, y, w, h; };
 struct Obj48F090_0048F090 {
-    char pad_0xad0[6];
+    char unknown_0x00[6];
     bool loaded;
     char pad_0x7[0x10 - 7];
     char ref10[0xc];
@@ -74,4 +73,3 @@ bool Obj48F090_0048F090::Read(cIGZIStream_0048F090 &s)
     return !s.GetError();
 }
 #pragma code_seg()
-// submitted: wave19-a; model claude-opus-5-5

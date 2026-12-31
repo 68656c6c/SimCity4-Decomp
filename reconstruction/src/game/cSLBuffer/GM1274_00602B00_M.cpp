@@ -1,4 +1,3 @@
-//@@block 00602B00
 #include <string>
 extern void *gm1274_PTR_00a80810_602B00[];
 struct gm1274_Vc_602B00 { void *vp; std::string s; int d;

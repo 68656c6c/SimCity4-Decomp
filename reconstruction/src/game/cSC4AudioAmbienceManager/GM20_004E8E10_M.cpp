@@ -1,7 +1,7 @@
 struct G20Occ { virtual void d1_a(); virtual void d2_a(); virtual void d3_a(); virtual void d4_a(); virtual void d5_a(); virtual void d6_a(); virtual void d7_a(); virtual void d8_a(); virtual void d9_a(); virtual void d10_a(); virtual void d11_a(); virtual void d12_a(); virtual void d13_a(); virtual void d14_a(); virtual void d15_a(); virtual void d16_a(); virtual void d17_a(); virtual void d18_a(); virtual void d19_a(); virtual void d20_a(); virtual void d21_a(); virtual void d22_a(); virtual void d23_a(); virtual void d24_a(); virtual void d25_a(); virtual void d26_a(); virtual void d27_a(); virtual void d28_a(); virtual void d29_a(); virtual void d30_a(); virtual void d31_a(); virtual void d32_a();  virtual bool Has(int x); };
 struct G20Lay3 { virtual void d1_a(); virtual void d2_a(); virtual void d3_a(); virtual void d4_a(); virtual void d5_a(); virtual void d6_a(); virtual void d7_a(); virtual void d8_a(); virtual void d9_a(); virtual void d10_a(); virtual void d11_a(); virtual void d12_a(); virtual void d13_a(); virtual void d14_a(); virtual void d15_a(); virtual void d16_a(); virtual void d17_a(); virtual void d18_a(); virtual void d19_a(); virtual void d20_a(); virtual void d21_a();  virtual void Handle(G20Occ *o); };
 struct G20Node3 { G20Node3 *next, *prev; G20Lay3 *data; };
-struct G20Amb3 { char pad_0xad[0x1c]; void *f1c; char pad_0x20[0x2c - 0x20]; G20Node3 *head; bool Handle(G20Occ *o); };
+struct G20Amb3 { char unknown_0x00[0x1c]; void *f1c; char pad_0x20[0x2c - 0x20]; G20Node3 *head; bool Handle(G20Occ *o); };
 #pragma code_seg(".text$004E8E10")
 bool G20Amb3::Handle(G20Occ *o)
 {

@@ -55,4 +55,3 @@ void cEffectParser_00596F50::EndEffect(int unused, cEffect_00596F50 *effect)
 	Finish(*effect);
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

@@ -28,4 +28,3 @@ void __cdecl Blit_00843550(unsigned* spans, int n, cGZBufferSurfaceDesc dst, cGZ
         }
     } while (--n);
 }
-// submitted: g2-a; model opus

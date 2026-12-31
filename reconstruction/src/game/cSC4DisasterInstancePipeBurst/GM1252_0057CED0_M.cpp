@@ -1,4 +1,3 @@
-//@@block 0057CED0
 #include <vector>
 #include <list>
 struct gm1252_U57CED0 { gm1252_U57CED0(); virtual void u0(); int rc; };

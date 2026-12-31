@@ -1,4 +1,3 @@
-//@@block 005C0F90
 #include <string>
 struct Pipe_005C0F90;
 struct __declspec(novtable) ZIS_005C0F90_005C0F90 {
@@ -93,4 +92,3 @@ int __stdcall RunPipe_005C0F90(Pipe_005C0F90* p)
     return result;
 }
 #pragma code_seg()
-// submitted: wave22-c; model claude-opus-5-5

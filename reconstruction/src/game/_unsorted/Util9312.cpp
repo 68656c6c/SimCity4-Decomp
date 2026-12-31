@@ -98,6 +98,3 @@ void cRZRGBColorConverter::SetFormats(const cRZPixelFormat *dst, const cRZPixelF
 	dstBytes = dst->bitsPerPixel >> 3;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/Util9312.cpp
-// merge-vas: 009313B0

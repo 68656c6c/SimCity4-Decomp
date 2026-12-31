@@ -3,16 +3,22 @@
 // f13: cClass2AC4516D (name from the ctor at 0x994A68) service-like helper: Init/Shutdown etc.
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 cIGZFramework *RZGetFramework();
 
-class cIGZServiceC1085722 : public Fill<5> { public: virtual void a5(void *, uint32_t) = 0; virtual void a6(void *, uint32_t) = 0; };
-class cIGZService000005A4 : public Fill<23> { public: virtual void a23(void *) = 0; };
+class cIGZServiceC1085722 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
+    virtual void a5(void *, uint32_t) = 0; virtual void a6(void *, uint32_t) = 0; };
+class cIGZService000005A4 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0;
+    virtual void a23(void *) = 0; };
 class cIVoiceI;
-class cIGZPersistDBSegment : public Fill<3> { public: virtual void *a3() = 0; virtual void a4() = 0; virtual bool a5() = 0; virtual void a6() = 0; virtual void a7(int) = 0; };
+class cIGZPersistDBSegment {  public:virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void *a3() = 0; virtual void a4() = 0; virtual bool a5() = 0; virtual void a6() = 0; virtual void a7(int) = 0; };
 
 template <class T, uint32_t iid, uint32_t srvid>
 class cRZSysServPtrGame
@@ -93,7 +99,10 @@ bool Obj::Init()
 	return true;
 }
 
-struct V7 : Fill<7> { virtual void s7(int) = 0; };
+struct V7 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
+    virtual void s7(int) = 0; };
 typedef cRZAutoRefCount<cIGZPersistDBSegment> DBRef;
 #define DBM(o) (*(DBRef *)((char *)this + (o)))
 #define VM(o) (*(cAutoRefV *)((char *)this + (o)))

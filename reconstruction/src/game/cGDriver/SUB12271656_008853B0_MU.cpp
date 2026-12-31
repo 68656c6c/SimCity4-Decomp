@@ -110,4 +110,3 @@ bool cGDriver::ReadBufferRegion(uint32_t region, int32_t x, int32_t y, int32_t w
 
 }  // namespace nSGLDX7
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

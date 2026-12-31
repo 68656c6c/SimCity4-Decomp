@@ -1,17 +1,13 @@
-//@@block 00585B00
 #ifndef VP_
 #define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 __forceinline int KA_Floor_00585B00(float v) { float t = v - 0.5f + 12582912.0f; int i = *(int*)&t - 0x4b400000; int j = i + 1; if ((float)j == v) i = j; return i; }
 inline float Lerp_00585B00(float a, float b, float t) { return a + (b - a) * t; }
 inline float Lerp2_00585B00(float a, float b, float t) { return (b - a) * t + a; }
 struct KAMap_00585B00 {
-    V4 V1 V1 V1 virtual float Get(int a, int x, int z);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual float Get(int a, int x, int z);
     char pad_0x4[0x34 - 4]; float scale;
     float Sample(int a, float x, float z);
 };

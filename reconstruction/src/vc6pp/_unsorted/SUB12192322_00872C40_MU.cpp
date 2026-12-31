@@ -22,4 +22,3 @@ long MssProc_872C40_00872C40(PTRST_00872C40 *s, int n, void *u1, void *dst, int 
 	return n;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

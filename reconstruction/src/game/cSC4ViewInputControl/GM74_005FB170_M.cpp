@@ -9,7 +9,7 @@ struct G74C_Cap_005FB170 {
     virtual int Get();
 };
 struct G74C_Ctl_005FB170 {
-    char pad_0xad[0x18];
+    char unknown_0x00[0x18];
     int cur;
     int pad2;
     G74C_Cap_005FB170* cap;

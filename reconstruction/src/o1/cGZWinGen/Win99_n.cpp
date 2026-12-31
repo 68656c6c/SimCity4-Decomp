@@ -1,7 +1,6 @@
 // flags: o1
 // f36: BaseShutdown of the 0xADC678 window class (0x99A804).
 typedef unsigned int uint32_t;
-#define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -39,6 +38,8 @@ struct Obj
 	bool IsInitD();
 	void f99A61A();
 	bool ShutdownD();
+	char unknown_0x00[0xd8]; char field_0xd8; char unknown_0xd9[0x17]; IQI *field_0xf0; char unknown_0xf4[0x4]; IQI *field_0xf8;
+	char unknown_0xfc[0x10]; Mgr *field_0x10c; char unknown_0x110[0xc]; char field_0x11c;
 };
 
 #pragma code_seg(".text$0099A804")
@@ -51,28 +52,28 @@ bool Obj::Shutdown_0099A804()
 	SP svc;
 	if (svc.p)
 		((VS6x *)svc.p)->s6(this, 0xa2bf8ad8);
-	if (FLD(IQI *, 0xf0))
+	if (field_0xf0)
 	{
-		((VS15 *)this)->s15(FLD(IQI *, 0xf0));
-		((VS5x *)FLD(IQI *, 0xf0))->s5();
-		FLD(IQI *, 0xf0)->Release();
-		FLD(IQI *, 0xf0) = 0;
+		((VS15 *)this)->s15(field_0xf0);
+		((VS5x *)field_0xf0)->s5();
+		field_0xf0->Release();
+		field_0xf0 = 0;
 	}
-	IQI **q = &FLD(IQI *, 0xf8);
+	IQI **q = &field_0xf8;
 	if (*q)
 	{
 		(*q)->Release();
 		*q = 0;
 	}
-	if (FLD(Mgr *, 0x10c))
+	if (field_0x10c)
 	{
 		Msg m;
 		m.id = 0xa2bf8ad1; m.v = 0; m.p = 0; m.z = 0;
-		if (!FLD(Mgr *, 0x10c)->m3(this, &m) && FLD(Mgr *, 0x10c))
-			FLD(Mgr *, 0x10c)->m4(this, m.id, 0, 0, 0);
+		if (!field_0x10c->m3(this, &m) && field_0x10c)
+			field_0x10c->m4(this, m.id, 0, 0, 0);
 	}
-	((VS7 *)&FLD(char, 0xd8))->s7(0);
-	((Obj *)&FLD(char, 0x11c))->f99A61A();
+	((VS7 *)&field_0xd8)->s7(0);
+	((Obj *)&field_0x11c)->f99A61A();
 	return ShutdownD();
 	}
 	return true;

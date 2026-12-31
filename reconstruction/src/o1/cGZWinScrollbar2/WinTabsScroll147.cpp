@@ -22,23 +22,8 @@
 #include "models/RZSysServPtr.h"
 #include "cGZWinFolderRow.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 template <int N> struct Idx {};
 template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
@@ -64,10 +49,14 @@ public:
 	virtual void mD0(void *buf, cRZRect *r, const char *data, unsigned len, int a, uint32_t b, uint32_t c, int d) = 0;
 };
 class cObjMeasT : public cIGZUnknown { public: virtual void M3() = 0; virtual void M4() = 0; virtual const char *M5() = 0; virtual unsigned M6() = 0; virtual unsigned M7() = 0; };
-class cIGZSvc673960T : public Fill<0x24 / 4> { public: virtual cISelT *m24(unsigned a, unsigned b, unsigned c, unsigned d, unsigned e) = 0; };
-class cIGZNameLookupT : public Fill<0x14 / 4>
-{
-public:
+class cIGZSvc673960T { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0;
+    virtual cISelT *m24(unsigned a, unsigned b, unsigned c, unsigned d, unsigned e) = 0; };
+class cIGZNameLookupT { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
 	virtual cIGZSizedT *m14(unsigned id) = 0;
 	virtual void m18() = 0;
 	virtual cIGZSizedT *m1c(unsigned id) = 0;
@@ -248,11 +237,19 @@ bool cTabsP::AddTabP(cIGZString *text, int32_t id)
 
 
 // ---- f147: the second window of the family (cTabsB in GZWinTabs.cpp; ctor 0x9D77CA)
-class cIQ10 : public Fill<0x28 / 4> { public: virtual void m28(cIGZSizedT *obj) = 0; };
-class cIQ12 : public Fill<0x30 / 4> { public: virtual void m30() = 0; };
-class cIChildQ : public Fill<7>
-{
-public:
+class cIQ10 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0;
+    virtual void m28(cIGZSizedT *obj) = 0; };
+class cIQ12 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void m30() = 0; };
+class cIChildQ { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
 	virtual void m1c() = 0;
 	virtual void s20() = 0;
 	virtual bool m24(uint32_t a) = 0;
@@ -263,7 +260,6 @@ public:
 struct cChildQ : public cIChildQ { cGZWin w; };
 struct cIWSvc147;
 cIWSvc147 *GetSvc913d22();   // 0x00913D22
-struct cPtrListT { void RemoveT(cChildQ *const &p); void PushFrontT(cChildQ *const &p); };   // 0x92F4D7, 0x9D74D9
 
 class cQW : public cGZWin
 {
@@ -360,18 +356,14 @@ template <class T> struct cRefHandR
 	T *p;
 };
 class cRW;
-class cISyncR : public Fill<3>
-{
-public:
+class cISyncR {  public:virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0;
 	virtual void m0c(unsigned a) = 0;
 	virtual void s10() = 0; virtual void m14(unsigned ms, void *win) = 0; virtual void s18() = 0;
 	virtual void m1c() = 0;
 	virtual void s20() = 0;
 	virtual void m24(void (__cdecl *cb)(cRW *), cRW *w) = 0;
 };
-class cRIcall : public Fill<3>
-{
-public:
+class cRIcall {  public:virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0;
 	virtual void *m0c() = 0;
 	virtual void s10() = 0; virtual void s14() = 0;
 	virtual bool m18(int32_t v, bool notify) = 0;
@@ -518,14 +510,6 @@ void cRW::SetArea_009D8423(int32_t l, int32_t t, int32_t r, int32_t b)
 }
 
 
-class cIImgR : public Fill<0x24 / 4>
-{
-public:
-	virtual uint32_t GetWidth() = 0;    // slot 9
-	virtual uint32_t GetHeight() = 0;   // slot 10
-};
-
-
 #pragma code_seg(".text$009D918A")
 bool cRW::GZOnMouseDownL_009D918A(int32_t x, int32_t y, uint32_t flags)
 {
@@ -622,9 +606,12 @@ public:
 	virtual uint32_t m2c() = 0;
 	virtual uint32_t m30() = 0;
 };
-class cIWmMgr147 : public Fill<0x44 / 4>
-{
-public:
+class cIWmMgr147 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0;
 	virtual void m44(cGZMessage *m) = 0;
 	virtual void m48(cGZMessage *m) = 0;
 };
@@ -683,7 +670,15 @@ public:
 	virtual void s7() = 0; virtual void s8() = 0; virtual void s9() = 0;
 	virtual const cRZRect *m28(cRZRect *tmp) = 0;
 };
-class cIWmX147 : public Fill<0x6C / 4> { public: virtual cObjRectS *m6c() = 0; };
+class cIWmX147 { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
+    virtual void vfn_0x40() = 0; virtual void vfn_0x44() = 0; virtual void vfn_0x48() = 0; virtual void vfn_0x4c() = 0;
+    virtual void vfn_0x50() = 0; virtual void vfn_0x54() = 0; virtual void vfn_0x58() = 0; virtual void vfn_0x5c() = 0;
+    virtual void vfn_0x60() = 0; virtual void vfn_0x64() = 0; virtual void vfn_0x68() = 0;
+    virtual cObjRectS *m6c() = 0; };
 class cMsgActS : public cIGZUnknown
 {
 public:

@@ -19,4 +19,3 @@ unsigned FUN_0086cff0_0086CFF0(Out_0086CFF0 *out, In *in)
 	return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

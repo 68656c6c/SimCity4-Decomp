@@ -1,4 +1,3 @@
-//@@block 00695790
 #pragma code_seg(".text$00695790")
 int FUN_00695790(int a, int b)
 {

@@ -9,27 +9,37 @@ struct B2_007EBD70 {
     virtual void M154(int v, int f);   // +0x154
 };
 struct Y7_007EBD70 {
-    D(0) virtual void AddRef(); virtual void Release();
-    D(3) D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13) D(14) D(15) D(16) D(17) D(18) D(19) D(20) D(21)
+    virtual void d0(); virtual void AddRef(); virtual void Release();
+    virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6();
+    virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10();
+    virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14();
+    virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18();
+    virtual void d19(); virtual void d20(); virtual void d21();
     virtual void M58();                // +0x58
-    D(23)
+    virtual void d23();
     virtual void M60();                // +0x60
 };
 struct X7_007EBD70 {
-    D(0) virtual void AddRef(); virtual void Release();
+    virtual void d0(); virtual void AddRef(); virtual void Release();
     virtual bool M0C();                // +0x0c
-    D(4) D(5) D(6)
+    virtual void d4(); virtual void d5(); virtual void d6();
     virtual int M1C();                 // +0x1c
-    D(8) D(9)
+    virtual void d8(); virtual void d9();
     virtual void M28(B2_007EBD70 *v);           // +0x28
-    D(11) D(12) D(13) D(14) D(15) D(16) D(17) D(18) D(19) D(20) D(21) D(22)
+    virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14();
+    virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18();
+    virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22();
     virtual void M5C();                // +0x5c
 };
 struct P0_007EBD70 {
-    D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13) D(14) D(15) D(16) D(17) D(18) D(19)
-    D(20) D(21) D(22) D(23)
+    virtual void d0(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void d3();
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+    virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+    virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
+    virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
     virtual Y7_007EBD70 *GetCurrentViewInputControl_007EBD70();                // +0x60
-    D(25)
+    virtual void vfn_0x64();
     virtual void M68_007EBD70(int);             // +0x68
     virtual void M6C_007EBD70(int);             // +0x6c
     int f4, f8;

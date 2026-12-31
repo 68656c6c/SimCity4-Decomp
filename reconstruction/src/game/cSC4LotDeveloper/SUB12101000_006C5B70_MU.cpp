@@ -33,4 +33,3 @@ float G153_006C5B70_006C5B70::GetAverageAreaAltitude(const Rect_006C5B70_006C5B7
     return sum / n;
 }
 #pragma code_seg()
-// submitted: noratheexplora

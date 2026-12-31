@@ -223,7 +223,7 @@ public:
 	void Free(void *p);           // 0x00505190
 	void *Realloc(void *oldPtr, unsigned newSize);   // 0x0090CEA3
 private:
-	char pad_0xad[0x6C];
+	char unknown_0x00[0x6C];
 	cPoolBlockSource *sources[9];   // +0x6C
 };
 

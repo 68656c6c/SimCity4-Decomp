@@ -106,4 +106,3 @@ GifFile *GIF_getinfo_A07D30(void *stream, int wanted, unsigned char *image, int 
 	return gif;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

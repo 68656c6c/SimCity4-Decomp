@@ -27,4 +27,3 @@ extern "C" int FUN_0086fa10(void)
     return res;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

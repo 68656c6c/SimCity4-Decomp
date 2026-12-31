@@ -1,4 +1,3 @@
-//@@block 00662C60
 extern "C" int __cdecl memcmp(const void *, const void *, unsigned int);
 #pragma intrinsic(memcmp)
 struct K2Str_00662C60 { char *b; char *e; char *eos; void assign(const char *f, const char *l, void *tag); __forceinline void Set(const K2Str_00662C60 &o, void *tag) { if (&o != this) assign(o.b, o.e, tag); } };
@@ -46,4 +45,3 @@ void __cdecl K2_00662c60_00662C60(K2Elem_00662C60 *last, K2Elem_00662C60 val)
     }
 }
 #pragma code_seg()
-// submitted: wave22-b; model claude-opus-5-5

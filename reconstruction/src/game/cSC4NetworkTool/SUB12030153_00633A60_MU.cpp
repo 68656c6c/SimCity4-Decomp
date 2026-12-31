@@ -5,7 +5,7 @@ struct TNC_00633A60 {
     void SetEdgeType(int, int);
 };
 struct CellInfo_00633A60 {
-    int x; int y; char pad_0xad[0x10]; TNC_00633A60 n[14]; char pad_0xad2[3]; char b53;
+    int x; int y; char unknown_0x08[0x10]; TNC_00633A60 n[14]; char unknown_0x50[3]; char b53;
     void RecomputeEdgesFromAllTypes();
 };
 struct CellSet_00633A60 { int* Insert(int* out, const int* key); };
@@ -57,4 +57,3 @@ bool cSC4NetworkTool_00633A60::AssignSimpleEdgeSubtypes(CellInfo_00633A60* cell,
     }
     return true;
 }
-// submitted: wave13-c; model claude-opus-5-5

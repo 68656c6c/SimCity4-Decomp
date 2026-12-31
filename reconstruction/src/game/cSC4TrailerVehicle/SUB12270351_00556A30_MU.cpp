@@ -16,7 +16,10 @@ class cIGZMessageTarget2_00556A30;
 class cSC4AutomataManager_00556A30
 {
 public:
-	V4 V4 V4 V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual cSC4TrailerVehicle_00556A30 *CreateAutomaton(unsigned long group, const cS3DVector3 &position, unsigned long flags, const cGZPersistResourceKey &modelKey,
 		cIGZMessageTarget2_00556A30 *target, unsigned char arg5, const cS3DVector3 *direction);
 };
@@ -88,4 +91,3 @@ bool cSC4TrailerVehicle_00556A30::AddCarAtEnd()
 	return car != 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

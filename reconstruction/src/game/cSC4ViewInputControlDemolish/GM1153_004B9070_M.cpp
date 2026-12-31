@@ -1,10 +1,9 @@
-//@@block 004B9070
 #define FLD(t, o) (*(t *)((char *)this + (o)))
-void *__cdecl New_0090cf54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 extern unsigned g331;
 struct B331 { void Init(); };
 struct N331 { char c; char pad_u1[3]; unsigned a, l, r; };
-struct C331 { C331 *F(); static N331 *Buy() { return (N331 *)New_0090cf54(0x14); } };
+struct C331 { C331 *F(); static N331 *Buy() { return (N331 *)RZSTLAlloc(0x14); } };
 struct R331 { unsigned a, b, c, d; void Init() { a = 0x80000000; b = 0x80000000; c = 0x80000000; d = 0x80000000; } };
 struct M331 { N331 *h; unsigned n;
 	void Init() { h = 0; h = C331::Buy(); n = 0; h->c = 0; h->a = 0; h->l = (unsigned)h; h->r = (unsigned)h; } };
@@ -51,10 +50,3 @@ C331 *C331::F()
 	return this;
 }
 #pragma code_seg()
-
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4ViewInputControlDemolish/GM1153_004B9070_M.cpp

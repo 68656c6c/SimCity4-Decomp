@@ -1,16 +1,19 @@
 #include <vector>
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct G200S_00515770_00515770 { V4 V4 V1 V1 V1 virtual void Post(unsigned id, int a, int b, int c, int d); };
-struct G200R_00515770_00515770 { char pad_0xad[0x18]; G200R_00515770_00515770 *Ctor_00913A5C(int s); unsigned Uniform_009136B1(unsigned n); };
-struct G200O_00515770_00515770 { char pad_0xad[0x60]; std::vector<unsigned> v; };
+struct G200S_00515770_00515770 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Post(unsigned id, int a, int b, int c, int d); };
+struct G200R_00515770_00515770 { char unknown_0x00[0x18]; G200R_00515770_00515770 *Ctor_00913A5C(int s); unsigned Uniform_009136B1(unsigned n); };
+struct G200O_00515770_00515770 { char unknown_0x00[0x60]; std::vector<unsigned> v; };
 extern G200S_00515770_00515770 *DAT_00b43cb8_00515770;
 extern float DAT_00b227cc_00515770;
 struct G200_00515770_00515770 {
-    V4 V4 V1 V1 V1 virtual void GetPos_00515770(cS3DVector3 *v);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void GetPos_00515770(cS3DVector3 *v);
     char pad_0x4[0x10 - 4]; G200O_00515770_00515770 *o; char pad_0x14[0x3c - 0x14]; unsigned f3c;
     void Play(bool on);
 };

@@ -1,10 +1,9 @@
-//@@block 004F6AB0
 struct R_6AB0_004F6AB0 { unsigned lo, hi; };
 struct LN_6AB0_004F6AB0 { LN_6AB0_004F6AB0 *next, *prev; R_6AB0_004F6AB0 *val; };
-struct A_6AB0_004F6AB0 { char pad_0xad[0x28]; LN_6AB0_004F6AB0 *list; };
+struct A_6AB0_004F6AB0 { char unknown_0x00[0x28]; LN_6AB0_004F6AB0 *list; };
 struct O_6AB0_004F6AB0
 {
-    char pad_0xad[0x30];
+    char unknown_0x00[0x30];
     unsigned id;
     bool In_004f6050_004F6AB0(R_6AB0_004F6AB0 *r);
     bool Out_004f5af0_004F6AB0(R_6AB0_004F6AB0 *r);

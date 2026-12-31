@@ -76,4 +76,3 @@ sTexEntry_00889620 &sTexEntry_00889620::operator=(const sTexEntry_00889620 &o)
 
 #pragma code_seg()
 }
-// submitted: alfrothull; model claude-opus-5-6

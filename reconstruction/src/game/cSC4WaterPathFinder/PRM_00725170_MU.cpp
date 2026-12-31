@@ -1,4 +1,3 @@
-//@@block 00725170
 typedef unsigned int uint;
 typedef unsigned short ushort;
 typedef unsigned char uchar;
@@ -13,12 +12,26 @@ extern "C" double sqrt(double);
 struct Node_00725170 { ushort xy; ushort pad; Node_00725170* parent; float g; float f; bool b10; bool b11; short pad2; Node_00725170* next; };
 struct Open { Node_00725170* head; void FUN_00724670(Node_00725170*); void FUN_007246e0(Node_00725170*);  Open() { head = 0; } };
 struct Pool_00725170 { char pad[0x3028]; int base; int end; int cnt; Node_00725170* FUN_00725010(uint); };
-struct Occ_00725170 { V4 V1 V1 V1 virtual short f(int, int); };
-struct OccM_00725170 { V4 V4 V1 virtual Occ_00725170* f(); };
+struct Occ_00725170 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual short f(int, int); };
+struct OccM_00725170 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual Occ_00725170* f(); };
 struct City_00725170 { V64 V16 V4 V4 V4 V1 virtual int w(); virtual int h(); };
 struct Row_00725170 { uchar* b; int p[2]; };
 struct Grid_00725170 { Row_00725170* rows; };
-struct Dm_00725170 { V16 V4 V4 virtual Grid_00725170* f(); };
+struct Dm_00725170 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual Grid_00725170* f(); };
 extern OccM_00725170* DAT_00b43cf0_00725170;
 extern City_00725170* DAT_00b43cec_00725170;
 extern int DAT_00ab34d0_00725170[];
@@ -79,8 +92,7 @@ char WP_00725170::F(int x0, int y0, int x1, int y1, int a5, int a6, int a7)
         int dd = dy * dy + dx * dx;
         n0->g = 0;
         n0->parent = 0;
-        double a_63 = (double)dd;
-        n0->f = (float)sqrt(a_63);
+        n0->f = (float)sqrt((double)dd);
         open->FUN_00724670(n0);
     }
     if (open->head == 0)
@@ -107,8 +119,7 @@ char WP_00725170::F(int x0, int y0, int x1, int y1, int a5, int a6, int a7)
                 if (ny >= 0 && ny <= h)
                 {
                     uchar d = grid->rows[nx].b[ny];
-                    uchar c_26 = d;
-                    if (c_26 != 0 || (nx == x1 && ny == y1))
+                    if (d != 0 || (nx == x1 && ny == y1))
                     {
                         uint key = ((uint)(uchar)nx << 8) | (uint)ny;
                         {

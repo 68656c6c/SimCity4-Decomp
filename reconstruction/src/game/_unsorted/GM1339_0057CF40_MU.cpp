@@ -1,6 +1,5 @@
-//@@block 0057CF40
 extern char V750, V730, V720_0057CF40;
-void __cdecl Free90CF63_0057CF40(void*);
+void RZSTLFree(void *block);
 struct S8 { void *vp; void *vc; char flag; void Close(); };
 struct H28_0057CF40 { char c; void Clean(); };
 struct H34_0057CF40 { char *p; void Clean(); };
@@ -17,7 +16,7 @@ void O57_0057CF40::F()
     s8.vc = &V720_0057CF40;
     if (s8.flag) s8.Close();
     h34.Clean();
-    if (h34.p) Free90CF63_0057CF40(h34.p);
+    if (h34.p) RZSTLFree(h34.p);
     h28.Clean();
     BaseDtor_0057CF40();
 }

@@ -10,4 +10,3 @@ struct Rec_008054A0 {
 };
 template void std::__linear_insert<Rec_008054A0 *, Rec_008054A0, std::less<Rec_008054A0> >(Rec_008054A0 *, Rec_008054A0 *, Rec_008054A0, std::less<Rec_008054A0>);
 // @place 00806400 ??$__linear_insert@PAURec_008054A0@@U1@U?$less@URec_008054A0@@@_STL@@@_STL@@YAXPAURec_008054A0@@0U1@U?$less@URec_008054A0@@@0@@Z
-// submitted: noratheexplora

@@ -65,4 +65,3 @@ void cAsm_008EC190::EmitOp(u8_008EC190 op, u8_008EC190 reg, const sEnc_008EC190 
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model GPT-6

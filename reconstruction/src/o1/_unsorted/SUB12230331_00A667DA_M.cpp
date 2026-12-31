@@ -16,4 +16,3 @@ void MpegBuffer::Clear()
     else
         memset(data, 0, sizeof(data));
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

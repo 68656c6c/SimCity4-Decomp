@@ -1,9 +1,8 @@
-//@@block 0051C5D0
 struct G4Lua_0051C5D0;
 char __cdecl FUN_005fb630_0051C5D0(G4Lua_0051C5D0*, const char*, char*, int);
-struct G4Out_0051C5D0 { char pad_0xad[0x58]; unsigned flags; };
+struct G4Out_0051C5D0 { char unknown_0x00[0x58]; unsigned flags; };
 struct G4Script_0051C5D0 {
-    char pad_0xad[0x18]; G4Lua_0051C5D0* lua;
+    char unknown_0x00[0x18]; G4Lua_0051C5D0* lua;
     bool ImportLotFlags(int ctx, G4Out_0051C5D0* out);
 };
 #pragma code_seg(".text$0051C5D0")

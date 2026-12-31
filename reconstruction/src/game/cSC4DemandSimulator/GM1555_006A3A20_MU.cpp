@@ -1,4 +1,3 @@
-//@@block 006A3A20
 #include <map>
 #include <vector>
 struct I6A3_006A3A20 {
@@ -18,7 +17,6 @@ struct I6A3_006A3A20 {
 };
 extern I6A3_006A3A20 *g_6A3A20_b43cec_006A3A20;
 struct E6A3B_006A3A20 { int a; };
-void __cdecl Delete_5E5620_006A3A20(void *p);
 struct Listener6A3_006A3A20 { void *vt; };
 struct Node6A3_006A3A20 { int color; Node6A3_006A3A20 *parent; Node6A3_006A3A20 *left; Node6A3_006A3A20 *right; unsigned long key; I6A3_006A3A20 *val; };
 inline Node6A3_006A3A20 *Next6A3_006A3A20(Node6A3_006A3A20 *x)
@@ -114,7 +112,7 @@ bool cSC4DemandSimulator_6A3A20_006A3A20::Shutdown()
             x = Next6A3_006A3A20(x);
         }
         map50.clear();
-        if (buf18) { Delete_5E5620_006A3A20(buf18); buf18 = 0; }
+        if (buf18) { operator delete(buf18); buf18 = 0; }
         map1c.clear();
         if (vb0) { delete vb0; vb0 = 0; }
         if (vb4) { delete vb4; vb0 = 0; }  // original clears vb0 here (bug kept)

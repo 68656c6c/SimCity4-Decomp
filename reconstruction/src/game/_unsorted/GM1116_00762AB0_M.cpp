@@ -1,6 +1,5 @@
-//@@block 00762AB0
 struct S62 {
-    char pad_0xad[0xf0]; float f0, f4, f8;
+    char unknown_0x00[0xf0]; float f0, f4, f8;
     void G();
     void F(float v);
 };

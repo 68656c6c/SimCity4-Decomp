@@ -1,4 +1,3 @@
-//@@block 005D9BA0
 struct G1519DB_005D9BA0_005D9BA0;
 struct G1519X_005D9BA0_005D9BA0 { virtual void v00_005D9BA0(); virtual void v04_005D9BA0(); virtual void v08_005D9BA0(); virtual G1519DB_005D9BA0_005D9BA0 *GetDB(); };
 struct G1519U_005D9BA0_005D9BA0 {

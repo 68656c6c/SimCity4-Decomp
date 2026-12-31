@@ -51,4 +51,3 @@ void Convert1555BGRTo565_0088E420(uint8_t *dst, const uint8_t *src, int dstStrid
 }
 #pragma code_seg()
 }
-// submitted: alfrothull; model claude-opus-5-6

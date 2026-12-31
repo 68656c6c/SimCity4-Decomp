@@ -159,10 +159,3 @@ uint32_t cWaveStream_0094A5ED::Slot14(void *dest, int32_t size)
 
 
 #pragma code_seg()
-// submitted: noratheexplora
-// improves: 0094A5ED
-// needs-merge-with: src/o1eh/cWaveStream_0094A5ED/WaveStreamDtor.cpp
-// submitted: noratheexplora
-// improves: 0094A5ED
-// needs-merge-with: src/o1eh/cWaveStream_0094A5ED/WaveStreamDtor.cpp
-// submitted: noratheexplora

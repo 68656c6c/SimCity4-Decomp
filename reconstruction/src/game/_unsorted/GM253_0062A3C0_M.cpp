@@ -1,4 +1,4 @@
-void __cdecl G253_Del_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct G253N_0062A3C0 { G253N_0062A3C0 *next; char pad[4]; char val[1]; };
 struct G253H_0062A3C0 {
     int pad; G253N_0062A3C0 **start, **finish, **eos; int count;
@@ -13,7 +13,7 @@ void G253H_0062A3C0::Clear()
         while (cur) {
             G253N_0062A3C0 *nx = cur->next;
             G253_Dtor_00626160(cur->val);
-            G253_Del_0090CF63(cur);
+            RZSTLFree(cur);
             cur = nx;
         }
         start[i] = 0;

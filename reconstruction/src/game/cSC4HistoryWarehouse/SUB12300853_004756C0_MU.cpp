@@ -260,4 +260,3 @@ bool cSC4HistoryWarehouse::GetPoint(unsigned long id, const cIGZDate &date, floa
 	return range.Evaluate(slope, value);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

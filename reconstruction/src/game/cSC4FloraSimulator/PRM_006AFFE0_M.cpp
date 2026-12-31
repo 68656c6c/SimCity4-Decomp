@@ -55,4 +55,3 @@ bool cSC4FloraSimulator_006AFFE0::Read(cIGZIStream *stream)
 	return stream->GetError() == 0;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

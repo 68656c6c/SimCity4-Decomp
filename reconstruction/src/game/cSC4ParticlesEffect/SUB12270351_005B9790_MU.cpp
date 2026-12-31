@@ -189,4 +189,3 @@ bool cSC4ParticlesEffect_005B9790::UpdateParticlePhysics(cParticle_005B9790 *par
 	return particle->alive;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

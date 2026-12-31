@@ -1,4 +1,3 @@
-//@@block 005FDCF0
 struct G1279Rf_005FDCF0 { virtual void s0(); virtual void AddRef(); virtual void Release(); };
 struct G1279Ar_005FDCF0 {
     G1279Rf_005FDCF0 *p;

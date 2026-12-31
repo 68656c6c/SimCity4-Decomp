@@ -29,5 +29,4 @@ unsigned __cdecl mssGetBits_00871090(BitRd_00871090 *r, int n)
 }
 extern unsigned char g_cnt_00871090;
 extern int *g_tab_00871090[];
-extern int __cdecl F86c810_00871090(int);
 #pragma code_seg()

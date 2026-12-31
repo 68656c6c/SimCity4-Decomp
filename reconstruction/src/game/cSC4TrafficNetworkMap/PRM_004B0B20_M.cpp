@@ -98,4 +98,3 @@ cNetworkOccupant_004B0B20 *cSC4TrafficNetworkMap_004B0B20::FindNetworkTile(unsig
 	return 0;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

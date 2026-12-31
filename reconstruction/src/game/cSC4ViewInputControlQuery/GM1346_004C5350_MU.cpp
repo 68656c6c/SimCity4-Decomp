@@ -1,4 +1,3 @@
-//@@block 004C5350
 struct Svc1346_004C5350_004C5350 {
     virtual void v0_004C5350(); virtual void v1_004C5350(); virtual void v2_004C5350(); virtual void v3(); virtual void v4(); virtual void v5_004C5350();
     virtual void v6_004C5350(); virtual void v7_004C5350(); virtual void v8_004C5350(); virtual void v9_004C5350(); virtual void v10_004C5350(); virtual void v11_004C5350();

@@ -1,4 +1,3 @@
-//@@block 005F4430
 #include <vector>
 struct G36D_005F4430 { float x, y; };
 struct G36C_005F4430 { std::vector<G36D_005F4430> v; int d; G36C_005F4430(const G36C_005F4430 &o); };

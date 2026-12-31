@@ -34,4 +34,3 @@ void untile8_A27820_00A27820(int w, int h, int stride, unsigned char *src, unsig
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

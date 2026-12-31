@@ -109,4 +109,3 @@ GINFO_00A08270 *__stdcall GIF_info_00A08270(GINSTANCE_00A08270 *instance, int fr
 	return info;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

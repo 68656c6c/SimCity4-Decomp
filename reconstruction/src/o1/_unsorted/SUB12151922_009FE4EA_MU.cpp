@@ -21,4 +21,3 @@ extern "C" void __cdecl FUN_009fe4ea_009FE4EA(void)
 		}
 	}
 }
-// submitted: noratheexplora

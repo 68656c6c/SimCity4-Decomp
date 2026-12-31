@@ -1,17 +1,24 @@
-//@@block 004484D0
 #include <hash_set>
 #include <list>
 #include "cRZTimer.h"
-#define P1_004484D0(a) virtual void a();
-#define P4_004484D0(a) P1_004484D0(a##0) P1_004484D0(a##1) P1_004484D0(a##2) P1_004484D0(a##3)
-#define P8_004484D0(a) P4_004484D0(a##0) P4_004484D0(a##1)
-#define P32(a) P8_004484D0(a##0) P8_004484D0(a##1) P8_004484D0(a##2) P8_004484D0(a##3)
-struct Obj448_004484D0 { P1_004484D0(a0) P1_004484D0(a1) virtual int Release(); };
+struct Obj448_004484D0 { virtual void a0(); virtual void a1(); virtual int Release(); };
 struct H448_004484D0 { unsigned int operator()(Obj448_004484D0* p) const { return (unsigned int)p >> 2; } };
 typedef std::hash_set<Obj448_004484D0*, H448_004484D0> Set448_004484D0;
-struct Dev448_004484D0 : Obj448_004484D0 { P8_004484D0(a) P8_004484D0(b) P8_004484D0(c) P4_004484D0(d) P1_004484D0(e0) P1_004484D0(e1) virtual void Stop(int); };
+struct Dev448_004484D0 : Obj448_004484D0 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+    virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
+    virtual void vfn_0x7c(); virtual void vfn_0x80();
+    virtual void Stop(int); };
 struct Svc448_004484D0 { void Shutdown(); char p[0x20]; };
-struct Srv448_004484D0 { P4_004484D0(a) virtual void Remove(Svc448_004484D0*); P4_004484D0(b) P1_004484D0(c0) virtual void Unregister(Svc448_004484D0*); };
+struct Srv448_004484D0 { virtual void a0(); virtual void a1(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Remove(Svc448_004484D0*);
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24();
+    virtual void Unregister(Svc448_004484D0*); };
 Srv448_004484D0* __cdecl GetSrv448_004484D0();
 struct C448_004484D0 {
     char pad_u1[0xc];

@@ -1,7 +1,6 @@
-//@@block 00469C80
 #include <list>
 struct G203E_00469C80_00469C80 { virtual void x1(); virtual void x2(); virtual void x3_00469C80(); virtual void x4_00469C80(); virtual void x5_00469C80(); virtual void x6_00469C80(); virtual void x7(); virtual void x8_00469C80(); virtual void x9_00469C80(); virtual void x10();  virtual int V28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();  virtual int V38(); virtual void x14(); virtual void x15_00469C80(); virtual void x16_00469C80(); virtual void x17_00469C80();  virtual int V4C(); };
-struct G203R_00469C80_00469C80 { int a; int b; char pad_0xad[0x1c]; int key; };
+struct G203R_00469C80_00469C80 { int a; int b; char unknown_0x08[0x1c]; int key; };
 struct G203D_00469C80_00469C80 {
     virtual void x18(); virtual void x19_00469C80(); virtual void x20(); virtual void x21(); virtual void x22(); virtual void x23_00469C80(); virtual void x24(); virtual void V1C_00469C80(int a);
     char pad_0x4[0x20 - 4];

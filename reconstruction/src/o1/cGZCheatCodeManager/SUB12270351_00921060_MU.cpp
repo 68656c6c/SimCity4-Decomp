@@ -54,4 +54,3 @@ bool cGZCheatCodeManager::GetCheatCodeSaveData(void *buf, uint32_t *size)
 
 
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,6 +1,6 @@
 extern "C" unsigned strlen(const char*);
 #pragma intrinsic(strlen)
-void __cdecl FUN_0090cf63(void *);
+void RZSTLFree(void *block);
 void __cdecl FUN_0063f7a0();
 extern char DAT_00b466dc[];
 struct G219A_0063FAF0 { char c; };
@@ -9,7 +9,7 @@ struct G219Y_0063FAF0 {
     char *a, *b, *c;
     void Range_00407FA0(const char *f, const char *l, const G219A_0063FAF0 &al);
     G219Y_0063FAF0(const char *s) { a = 0; b = 0; c = 0; G219A_0063FAF0 al; Range_00407FA0(s, s + strlen(s), al); }
-    ~G219Y_0063FAF0() { if (a) FUN_0090cf63(a); }
+    ~G219Y_0063FAF0() { if (a) RZSTLFree(a); }
 };
 struct G219S_0063FAF0 : G219X_0063FAF0, G219Y_0063FAF0 {
     int rc;

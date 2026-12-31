@@ -1,4 +1,3 @@
-//@@block 0048C1E0
 struct gm1270_U48C { gm1270_U48C(); virtual void u0(); int rc; };
 struct gm1270_I48C { virtual void i0(); };
 struct gm1270_C48C1E0 : gm1270_U48C, gm1270_I48C

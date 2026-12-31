@@ -1,4 +1,3 @@
-//@@block 00495F10
 #include <stddef.h>
 #include "cISC4Lot.h"
 #include "gzcom.h"
@@ -50,7 +49,7 @@ public:
 class cISC4Preferences
 {
 public:
-	VFN4(0x0) virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual int GetOption(int option);                           // +0x1c
 };
 extern cISC4City *DAT_00b43cec;
@@ -278,4 +277,3 @@ bool cSC4ModelMaker::DoMessage(cIGZMessage2Standard *message)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

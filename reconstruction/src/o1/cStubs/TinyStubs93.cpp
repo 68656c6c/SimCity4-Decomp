@@ -11,7 +11,7 @@ template <> struct Fill<0> {};
 // cRZScheduler (RZScheduler.cpp): flag at +9
 struct cSchedFlags
 {
-	char pad_0xad[9];
+	char unknown_0x00[9];
 	bool refCounted;
 	bool IsRefCounted();
 	void SetRefCounted(bool enable);
@@ -32,7 +32,7 @@ void cSchedFlags::SetRefCounted(bool enable)
 // folded stubs (slots of several sound classes)
 struct cStubs
 {
-	char pad_0xad[5];
+	char unknown_0x00[5];
 	bool b5;
 	uint32_t ReturnOne(uint32_t);
 	bool False4(uint32_t, uint32_t, uint32_t, uint32_t);
@@ -125,12 +125,13 @@ bool cCallA8::Pause()
 	return true;
 }
 
-struct cInner : Fill<9>
-{
+struct cInner {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0;
 	virtual void m() = 0;
 };
-struct cChain : Fill<3>
-{
+struct cChain { virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0;
 	virtual cInner *getInner() = 0;
 	virtual void u4() = 0;
 	virtual void u5() = 0;

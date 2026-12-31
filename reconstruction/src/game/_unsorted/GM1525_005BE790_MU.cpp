@@ -1,4 +1,3 @@
-//@@block 005BE790
 struct IS_5BE790_005BE790 {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual bool GetUint16(unsigned short &v);

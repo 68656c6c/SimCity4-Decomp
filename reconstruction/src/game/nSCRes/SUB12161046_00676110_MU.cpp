@@ -30,4 +30,3 @@ void __stdcall Parse_00676110(int, P676110_00676110 *p)
     p->blocks.pop_back();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -72,4 +72,3 @@ bool cSC4App_00454C10::RequestCloseCity(bool askFirst)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

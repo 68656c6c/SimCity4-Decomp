@@ -1,4 +1,3 @@
-//@@block 00680B20
 #include "models/RZString.h"
 extern "C" int __cdecl isalpha(int);
 extern cRZString g_seps_00680B20_00680B20;

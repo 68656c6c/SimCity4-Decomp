@@ -102,4 +102,3 @@ void cSC4ParticlesEffect_005B3870::SetTarget(const Vec3_005B3870 &target)
     field_0x1cc = 1.0f / life / average * distance;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

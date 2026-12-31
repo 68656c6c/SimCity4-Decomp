@@ -9,5 +9,3 @@ template <class T> struct A1316_00614D00_00614D00_00614F20 : public std::allocat
     template <class U> A1316_00614D00_00614D00_00614F20(const A1316_00614D00_00614D00_00614F20<U> &) {}
 };
 template void std::vector<unsigned short, A1316_00614D00_00614D00_00614F20<unsigned short> >::_M_fill_insert(unsigned short*, size_t, const unsigned short&);
-
-// submitted: ploppable-llama; model sonnet-5.5

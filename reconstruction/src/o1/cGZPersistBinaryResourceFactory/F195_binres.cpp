@@ -132,4 +132,3 @@ bool cGZPersistBinaryResourceFactory::CreateInstance(uint32_t type, uint32_t iid
 	return false;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

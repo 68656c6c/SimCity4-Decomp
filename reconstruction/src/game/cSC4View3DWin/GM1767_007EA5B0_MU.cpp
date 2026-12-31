@@ -1,10 +1,9 @@
-//@@block 007EA5B0
 #include <hash_map>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define VS1 virtual void VP(vslot,__COUNTER__)();
-#define VS4 VS1 VS1 VS1 VS1
-struct OS { VS4 VS4 VS1 virtual void W32(unsigned); };
+struct OS {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void W32(unsigned); };
 struct ASS_007EA5B0 { int a, b; OS* os; int d; ASS_007EA5B0* FUN_005d9f00(void*, unsigned, unsigned, int, int); unsigned char FUN_005d9670(); long FUN_005d9d50(); };
 char __cdecl FUN_005d99a0_007EA5B0(OS*, void*);
 typedef std::hash_map<unsigned long, unsigned long> HM_007EA5B0;

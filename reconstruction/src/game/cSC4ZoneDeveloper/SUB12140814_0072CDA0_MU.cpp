@@ -1,4 +1,3 @@
-//@@block 0072CDA0
 typedef unsigned int uint;
 struct CellMap_0072CDA0 {
     int f0; uint w; uint h; int fc; uint** rows;
@@ -100,4 +99,3 @@ Grid_0072CDA0* __stdcall FloodExtract_0072CDA0(Grid_0072CDA0* m, uint x, uint y)
     return res;
 }
 #pragma code_seg()
-// submitted: noratheexplora

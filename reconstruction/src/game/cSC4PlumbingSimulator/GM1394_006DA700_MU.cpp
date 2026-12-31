@@ -1,4 +1,3 @@
-//@@block 006DA700
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,16 +8,26 @@ bool FUN_005fd4f0_006DA700(void *props, unsigned id, float *out);
 bool FUN_005fd450_006DA700(void *props, unsigned id, int *out);
 void FUN_005fe4f0_006DA700(void *props, unsigned id, float v);
 struct RespCurve_006DA700 { int d[4]; float GetOutputValue_005f4250(float x); };
-struct PA4_006DA700 { V4 V4 V1 V1 virtual float *v10(); };
-struct PObj2_006DA700 { V4 V1 V1 virtual void *v6(); V1 virtual void v8(float *pos); };
-struct POcc_006DA700 { char pad_0xad[0x20]; int n; char pad_0x24[8]; PObj2_006DA700 *f2c; };
+struct PA4_006DA700 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual float *v10(); };
+struct PObj2_006DA700 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void *v6(); virtual void vfn_0x1c(); virtual void v8(float *pos); };
+struct POcc_006DA700 { char unknown_0x00[0x20]; int n; char pad_0x24[8]; PObj2_006DA700 *f2c; };
 struct PCell_006DA700 { V4 V16 V16 virtual void v36(int); };
-struct PGrid_006DA700 { V4 V1 V1 virtual PCell_006DA700 *v6(int x, int z, int f); };
+struct PGrid_006DA700 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual PCell_006DA700 *v6(int x, int z, int f); };
 struct PConv_006DA700 { V64 V16 V4 V4 V4 V1 V1 V1 virtual void v95(float x, float z, int *cx, int *cz); };
 extern PGrid_006DA700 *DAT_00b43d08_006DA700;
 extern PConv_006DA700 *DAT_00b43cec_006DA700;
 struct PlumbSim_006DA700 {
-    char pad_0xad[0xa4]; PA4_006DA700 *fa4; char pad_0xa8[0x150 - 0xa8]; RespCurve_006DA700 c150; RespCurve_006DA700 c160;
+    char unknown_0x00[0xa4]; PA4_006DA700 *fa4; char pad_0xa8[0x150 - 0xa8]; RespCurve_006DA700 c150; RespCurve_006DA700 c160;
     void AgeWaterProducer(POcc_006DA700 *occ);
 };
 #pragma code_seg(".text$006DA700")

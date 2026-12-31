@@ -1,6 +1,5 @@
 #include "cRZString.h"
 #include "cIGZMessageServer2.h"
-void *FUN_005e55e0_006F1F30(unsigned n);
 extern char PTR_PTR_00a80784_006F1F30;
 extern char PTR_FUN_00ab29b0_006F1F30;
 extern char PTR_FUN_00ab2998_006F1F30;
@@ -46,7 +45,7 @@ extern cIGZMessageServer2 *DAT_00b43ccc_006F1F30;
 struct cB4_006F1F30 { void *vt4; cB4_006F1F30() { vt4 = &PTR_PTR_00a80784_006F1F30; } };
 struct cSC4WealthRequester_006F1F30 {
     void *vt0; cB4_006F1F30 b4; int m8;
-    static void *operator new(unsigned n) { return FUN_005e55e0_006F1F30(n); }
+    static void *operator new(unsigned n) { return ::operator new(n); }
     cSC4WealthRequester_006F1F30() { vt0 = &PTR_FUN_00ab29b0_006F1F30; b4.vt4 = &PTR_FUN_00ab2998_006F1F30; m8 = 0; }
 };
 struct cCellRect_006F1F30
@@ -162,4 +161,3 @@ bool cSC4PropDeveloper_006F1F30::Init()
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

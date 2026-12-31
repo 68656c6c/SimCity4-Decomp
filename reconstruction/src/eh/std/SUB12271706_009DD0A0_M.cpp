@@ -26,4 +26,3 @@ void __cdecl std::__stl_throw_out_of_range(const char* message)
     throw std::out_of_range(LibraryString(message));
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

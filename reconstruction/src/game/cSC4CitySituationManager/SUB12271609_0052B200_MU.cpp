@@ -160,7 +160,6 @@ public:
 
 // codegen-only: the bodies of 0x00524F00 and 0x00529AF0 are visible. They are the only functions that get the address of the
 // local vector; with one of them only declared, 12 instructions differ.
-//@@block 0052B200
 #pragma code_seg(".text$0052B200")
 cISC4Occupant *cSC4CitySituationManager_0052B200::CreateTarget(bool makeCurrent)
 {
@@ -197,4 +196,3 @@ cISC4Occupant *cSC4CitySituationManager_0052B200::CreateTarget(bool makeCurrent)
 	return target;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

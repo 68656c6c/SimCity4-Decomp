@@ -1,4 +1,3 @@
-//@@block 004DE4E0
 struct Lock4DE_004DE4E0 { virtual void v0_004DE4E0(); virtual void Lock(); virtual void Unlock(); };
 struct Obj4DE_004DE4E0 {
     virtual void v0_004DE4E0(); virtual void v1_004DE4E0(); virtual void v2_004DE4E0(); virtual void v3(); virtual void Finalize_004DE4E0();

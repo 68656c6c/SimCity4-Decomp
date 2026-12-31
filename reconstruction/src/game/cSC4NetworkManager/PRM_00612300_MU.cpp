@@ -1,4 +1,3 @@
-//@@block 00612300
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,7 +8,16 @@ struct N61_00612300 { N61_00612300* next; N61_00612300* prev; int val; };
 struct L61_00612300 { N61_00612300* head; N61_00612300* FUN_00413dd0(int, int); };
 struct Occ61_00612300 { virtual char QI(unsigned, void*); virtual void AddRef(); virtual void Release(); V16 V16 V4 V4 V4 V1 virtual int GetId(); V4 V4 V1 V1 virtual void GetPos(int*, int*); };
 struct Net61_00612300 { V1 V1 virtual void Release(); V4 V1 virtual char HasFlag(int); V16 V16 V4 V1 V1 V1 virtual int GetId(); V16 V1 virtual char Check(int); };
-struct G61_00612300 { V16 V16 virtual char Find(Occ61_00612300**, unsigned, unsigned, int); };
+struct G61_00612300 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual char Find(Occ61_00612300**, unsigned, unsigned, int); };
 struct S61_00612300 { V64 V16 V4 V4 V4 V1 virtual unsigned W(); virtual unsigned H(); };
 extern S61_00612300* DAT_00b43cec_00612300;
 extern int DAT_00aa7a18_00612300[4];

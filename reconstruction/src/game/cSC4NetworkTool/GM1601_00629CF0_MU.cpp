@@ -1,4 +1,3 @@
-//@@block 00629CF0
 #include <hash_set>
 #include <vector>
 #define VP_(a,b) a##b
@@ -9,10 +8,14 @@
 #define V64 V16 V16 V16 V16
 typedef std::hash_set<unsigned long> HSet_00629CF0;
 struct NOcc_00629CF0 {
-    V1 V1 virtual void Release();
-    V16 V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
     virtual int V23();
-    V1 V1
+    virtual void vfn_0x60(); virtual void vfn_0x64();
     virtual char V26();
 };
 struct Cell_00629CF0 {
@@ -63,9 +66,7 @@ void NT_00629CF0::Mark()
                 if (c->f51)
                 {
                     NOcc_00629CF0* occ = 0;
-                    int a_169 = c->f4;
-                    NOcc_00629CF0** a_226 = &occ;
-                    GetNetworkOccupant_00629CF0(c->f0, a_169, f364, a_226);
+                    GetNetworkOccupant_00629CF0(c->f0, c->f4, f364, &occ);
                     Entry3_00629CF0 en;
                     en.a = occ->V23();
                     en.b = occ->V26();

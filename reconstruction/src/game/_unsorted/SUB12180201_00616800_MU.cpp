@@ -167,4 +167,3 @@ void SObj_00616800::Update(bool rebuild)
     ((C_00802B30_00616800 *)&proc)->M();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

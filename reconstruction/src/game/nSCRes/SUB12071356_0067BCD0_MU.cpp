@@ -20,4 +20,3 @@ bool ParseBool_CD0_0067BCD0(ZRS_CD0_0067BCD0* arg)
     return ParseUint_CD0_0067BCD0(arg) != 0;
 }
 #pragma code_seg()
-// submitted: m4-a; model claude-opus-5-5

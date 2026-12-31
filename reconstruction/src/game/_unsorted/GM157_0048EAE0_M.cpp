@@ -2,14 +2,14 @@
 struct G157P_0048EAE0 { int x, y; };
 struct G157T_0048EAE0 { void Fn_0048CB40(void *a, G157P_0048EAE0 *b); };
 struct G157L_0048EAE0 {
-  char pad_0xad[0x8c];
+  char unknown_0x00[0x8c];
   char r8c[16];
   G157P_0048EAE0 cur;
   int padx;
   G157P_0048EAE0 last;
-  char pad_0xad2[8];
+  char unknown_0xb0[8];
   unsigned char active;
-  char pad_0xad4[3];
+  char unknown_0xb9[3];
   G157T_0048EAE0 *tgt;
   void Refocus();
 };

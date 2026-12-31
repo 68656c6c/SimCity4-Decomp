@@ -1,4 +1,3 @@
-//@@block 0056E5C0
 // cSC4Watercraft::TranslatePlayerDriveCommands: turns the drive keys of the player into speed and steering, plays the whale
 // sound, runs the spray of the fire boat and the tow effect.
 #include <math.h>
@@ -79,15 +78,22 @@ public:
 class cSoundEmitter
 {
 public:
-	V4 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual void Stop();                                              // +0x14
-	V4 V1 V1
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual bool Play(const cRZString &name, int arg1, int arg2);     // +0x30
 };
 class cISC4Automaton
 {
 public:
-	V16 V4 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual bool IsType(int type);                                    // +0x58
 };
 
@@ -437,4 +443,3 @@ bool cSC4Watercraft::TranslatePlayerDriveCommands(cPlayerDriveState *state, floa
 	return cSC4Automaton::TranslatePlayerDriveCommands(state, elapsed);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

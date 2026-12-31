@@ -28,7 +28,7 @@ struct G129_W_006E3030 {
     virtual void vfn_0x68(unsigned x, unsigned y, short f);
 };
 struct cSC4PollutionSimulator_006E3030 {
-    char pad_0xad[0x4c];
+    char unknown_0x00[0x4c];
     G129_W_006E3030* w;
     char pad_0x50[0x208 - 0x50];
     char dirty;

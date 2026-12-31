@@ -1,5 +1,4 @@
-//@@block 005DCA10
-struct G287_Sc { char pad_0xad[0x80]; G287_Sc(int h); ~G287_Sc(); char Open(int a, int b, int c); char Bind(int p, int n); void Done(); };
+struct G287_Sc { char unknown_0x00[0x80]; G287_Sc(int h); ~G287_Sc(); char Open(int a, int b, int c); char Bind(int p, int n); void Done(); };
 struct G287_Id { int a; int b; int c; };
 struct G287_V {
  virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();

@@ -1,12 +1,5 @@
-//@@block 006AAD50
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct O1 { V1 virtual void AddRef(); };
+struct O1 { virtual void vfn_0x00(); virtual void AddRef(); };
 struct TN1 { int col; TN1* parent; TN1* left; TN1* right; int key; O1* val; };
 __forceinline TN1* inc1(TN1* n)
 {
@@ -19,7 +12,7 @@ __forceinline TN1* inc1(TN1* n)
     }
     return n;
 }
-struct C1 { char pad_0xad[0x4c]; TN1* hdr; unsigned cnt; void F(std::vector<O1*>* v); };
+struct C1 { char unknown_0x00[0x4c]; TN1* hdr; unsigned cnt; void F(std::vector<O1*>* v); };
 #pragma code_seg(".text$006AAD50")
 void C1::F(std::vector<O1*>* v)
 {

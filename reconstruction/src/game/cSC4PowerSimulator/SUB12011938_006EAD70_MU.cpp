@@ -4,7 +4,7 @@ template<> struct Fill<0> { virtual void f(Idx_006EAD70_006EAD70<0>) = 0; };
 struct cISC4SimGrid_006EAD70_006EAD70 : Fill<92> { virtual unsigned GetCellCountX() = 0; virtual unsigned GetCellCountZ() = 0; };
 struct cRect_006EAD70_006EAD70 { unsigned x0, z0, x1, z1; };
 struct cSC4PowerSimulator_006EAD70_006EAD70 {
-    char pad_0xad[0x18]; cISC4SimGrid_006EAD70_006EAD70 *grid; char pad_0x1c[0x2b0 - 0x1c]; unsigned radius;
+    char unknown_0x00[0x18]; cISC4SimGrid_006EAD70_006EAD70 *grid; char pad_0x1c[0x2b0 - 0x1c]; unsigned radius;
     void GetNeighborhoodOfPoint(unsigned x, unsigned z, cRect_006EAD70_006EAD70 *r);
 };
 #pragma code_seg(".text$006EAD70")
@@ -16,4 +16,3 @@ void cSC4PowerSimulator_006EAD70_006EAD70::GetNeighborhoodOfPoint(unsigned x, un
     if (z + radius < grid->GetCellCountZ()) r->z1 = z + radius; else r->z1 = grid->GetCellCountZ() - 1;
 }
 #pragma code_seg()
-// submitted: wave8-a; model claude-opus-5-5

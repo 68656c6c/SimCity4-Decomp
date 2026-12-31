@@ -1,5 +1,4 @@
 // flags: o1
-//@@block 00972233
 // NM 00971CC7 cGZDBSegmentPackedFile_00972233::DoWriteRecordFile_00972233: orig 795 B, ours 792 B, 24 diff lines; register/slot order
 // NM 00972233 cGZDBSegmentPackedFile_00972233::CompactDatabase: orig 783 B, ours 783 B, 4 diff lines; push order of CopyDatabaseRecords_00972233 args
 // NM 0096F3ED cGZDBSegmentPackedFile_00972233::DoCloseRecord_00972233: orig 167 B, ours 152 B, 26 diff lines

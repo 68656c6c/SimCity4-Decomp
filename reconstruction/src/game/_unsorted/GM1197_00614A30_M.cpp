@@ -1,4 +1,3 @@
-//@@block 00614A30
 extern char DAT_00aa7ce0[];
 extern char PTR_PTR_00aa1f38[];
 extern char PTR_FUN_00aa7cbc[];

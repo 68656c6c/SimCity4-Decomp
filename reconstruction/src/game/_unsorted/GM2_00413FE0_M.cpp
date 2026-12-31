@@ -1,8 +1,5 @@
 #include "cIGZFramework.h"
 #include "cIMemSvc.h"
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
 cIGZFramework *RZGetFramework();
 template <class T, uint32_t iid, uint32_t srv>
 struct cSvcP

@@ -1,5 +1,5 @@
 struct G127_MM_00495970 {
-    char pad_0xad[0xe4];
+    char unknown_0x00[0xe4];
     int p;
     int q;
     char pad_0xec[0xf0 - 0xec];

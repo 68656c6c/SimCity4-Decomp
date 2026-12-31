@@ -20,8 +20,11 @@ void G13Te::StopAccumulatingTextureUpdates()
 }
 #pragma code_seg()
 void __cdecl G13rw5d9730(void *, unsigned, void *, int);
-struct G13St : Fill<7> { virtual void s7(unsigned short *) = 0; virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15(); virtual void a16(); virtual void a17(); virtual bool s18() = 0; };
-struct G13Pm { char pad_0xad[0xc]; int f0c[3]; int f18; bool Read(G13St *); };
+struct G13St {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
+    virtual void s7(unsigned short *) = 0; virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15(); virtual void a16(); virtual void a17(); virtual bool s18() = 0; };
+struct G13Pm { char unknown_0x00[0xc]; int f0c[3]; int f18; bool Read(G13St *); };
 #pragma code_seg(".text$004A2470")
 bool G13Pm::Read(G13St *s)
 {

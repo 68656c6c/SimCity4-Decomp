@@ -11,9 +11,10 @@
 class cISC4CatalogItem_0079AA70   // slot names from the class tables (vtable 0x00AB6FE4)
 {
 public:
-	SLOT4_0079AA70(0) SLOT_0079AA70(10) SLOT_0079AA70(14)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cIGZBuffer *GetIcon() const;                    // +0x18
-	SLOT_0079AA70(1c) SLOT_0079AA70(20)
+	virtual void vfn_0x1c(); virtual void vfn_0x20();
 	virtual bool GetEnabled() const;                        // +0x24
 };
 
@@ -22,7 +23,7 @@ class cIGZGraphicSystem;
 cIGZLanguageManager *RZGetLanguageManager_0079AA70();   // 0x00913D7A
 cIGZGraphicSystem *RZGetGraphicSystem();       // 0x00913C1A
 
-class cISC4WinCatalogView_0079AA70 { public: SLOT_0079AA70(0) };
+class cISC4WinCatalogView_0079AA70 { public: virtual void vfn_0x00(); };
 class cGZWin
 {
 public:
@@ -113,4 +114,3 @@ bool cSC4WinCatalogView_0079AA70::GZPaint()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

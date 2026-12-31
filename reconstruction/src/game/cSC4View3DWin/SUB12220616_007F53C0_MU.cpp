@@ -374,4 +374,3 @@ bool cSC4View3DWin_007F53C0::DoMessage(cIGZMessage2_007F53C0 *message)
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model permuter

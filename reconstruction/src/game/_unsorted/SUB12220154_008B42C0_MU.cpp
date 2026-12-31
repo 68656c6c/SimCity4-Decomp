@@ -98,4 +98,3 @@ sBreakpoint_008B42C0 *cLuaDebugManager_008B42C0::GetBreakpoint(sDebugInfo_008B42
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

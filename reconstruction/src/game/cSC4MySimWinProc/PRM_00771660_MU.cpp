@@ -1,4 +1,3 @@
-//@@block 00771660
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -19,25 +18,41 @@ struct SLB_00771660 {
     void Init3(RZ_00771660*, int, int);
     void Dtor();
 };
-struct IObj_00771660 { virtual void QI_00771660(); virtual void AddRef(); virtual void Release(); V1 virtual void Use(int); };
+struct IObj_00771660 { virtual void QI_00771660(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void Use(int); };
 struct Win2_00771660 { V16 V16 V4 V1 virtual char Find(unsigned, unsigned, IObj_00771660**); };
-struct IMid_00771660 { V4 V4 V1 V1 V1 virtual Win2_00771660* W(); };
-struct IWin_00771660 { V1 V1 V1 virtual IMid_00771660* M(); };
-struct IName_00771660 { V4 V1 V1 virtual const char* Str(); virtual int Len(); };
-struct IN2_00771660 { V4 V4 virtual IName_00771660* Name(); };
+struct IMid_00771660 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual Win2_00771660* W(); };
+struct IWin_00771660 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual IMid_00771660* M(); };
+struct IName_00771660 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual const char* Str(); virtual int Len(); };
+struct IN2_00771660 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual IName_00771660* Name(); };
 struct PB_00771660 { const char* a; const char* b; };
-struct ISim_00771660 { V1 V1 V1 virtual IN2_00771660* N(); V16 V1 V1 virtual int Tex(); virtual char* Path(); };
+struct ISim_00771660 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual IN2_00771660* N();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual int Tex(); virtual char* Path(); };
 struct IApp_00771660 { V16 V16 V16 V4 V4 V4 V1 virtual void Dir(RZ_00771660*); };
 extern IApp_00771660* DAT_00b43c94_00771660;
 extern char FUN_009afcfe_00771660(Win2_00771660*, unsigned, int, int);
 extern char FUN_009afd9d_00771660(Win2_00771660*, unsigned, RZ_00771660*);
-extern void* FUN_0090cf54_00771660(unsigned);
-extern void FUN_0090cf63_00771660(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern char DAT_00a80810_00771660[];
 struct SimWin_00771660 {
-    char pad_0xad[0x10];
+    char unknown_0x00[0x10];
     IWin_00771660* p10;
-    char pad_0xad14[6];
+    char unknown_0x14[6];
     ISim_00771660* sims[11];
     unsigned idx;
     int pad4c;
@@ -80,10 +95,8 @@ void SimWin_00771660::Run(int)
                         title.x = 0;
                         FUN_009afd9d_00771660(win, 0xaa1f1e6a, &title);
                         FUN_009afd9d_00771660(win, 0xaa1f1e7b, &title);
-                        RZ_00771660* a_381 = &title;
-                        FUN_009afd9d_00771660(win, 0x8a1f1efa, a_381);
-                        RZ_00771660* a_307 = &title;
-                        FUN_009afd9d_00771660(win, 0x8a1f1eff, a_307);
+                        FUN_009afd9d_00771660(win, 0x8a1f1efa, &title);
+                        FUN_009afd9d_00771660(win, 0x8a1f1eff, &title);
                         switch (mode)
                         {
                             default:
@@ -136,7 +149,7 @@ void SimWin_00771660::Run(int)
                                 path.s.b = 0;
                                 path.s.e = 0;
                                 path.s.c = 0;
-                                char* m = (char*)FUN_0090cf54_00771660(8);
+                                char* m = (char*)RZSTLAlloc(8);
                                 path.s.b = m;
                                 path.s.e = m;
                                 path.s.c = m + 8;
@@ -154,19 +167,14 @@ void SimWin_00771660::Run(int)
                                 {
                                     pb = 0;
                                 }
-                                const char* c_218 = pb->a;
-                                const char* a_392 = pb->b;
-                                path.s.Append(c_218, a_392, &al);
+                                path.s.Append(pb->a, pb->b, &al);
                                 o = 0;
-                                RZ_00771660* a_449 = &path;
-                                buf.Init3(a_449, 8, 0);
+                                buf.Init3(&path, 8, 0);
                                 if (o)
                                 {
                                     IObj_00771660* q = o;
                                     o = 0;
-                                    IObj_00771660* c_432 = q;
-                                    IObj_00771660* c_188 = c_432;
-                                    c_188->Release();
+                                    q->Release();
                                 }
                                 if (win->Find(0x22220055, 0xc12cea13, &o))
                                 {
@@ -183,19 +191,18 @@ void SimWin_00771660::Run(int)
                                     path.vt = vt;
                                     if (pm != 0)
                                     {
-                                        FUN_0090cf63_00771660(pm);
+                                        RZSTLFree(pm);
                                     }
                                 }
                             }
                         }
                         {
-                            char* c_482 = vt;
-                            title.vt = c_482;
+                            title.vt = vt;
                             {
                                 char* tm = title.s.b;
                                 if (tm != 0)
                                 {
-                                    FUN_0090cf63_00771660(tm);
+                                    RZSTLFree(tm);
                                 }
                             }
                         }

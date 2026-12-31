@@ -1,4 +1,3 @@
-//@@block 00646D00
 #include <vector>
 #include <algorithm>
 #define VP_(a,b) a##b
@@ -6,7 +5,7 @@
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-void __cdecl FUN_0090cf63_00646D00(void *);
+void RZSTLFree(void *block);
 struct G696Vec_00646D00 { int *b, *e, *c; void FUN_00606870(); void FUN_00645a60_00646D00(int *); void FUN_00645ca0_00646D00(int *, int *); };
 struct G696S_00646D00 { int vt; char *p; int x8[3]; void FUN_00578390(); };
 struct G696R4_00646D00 { int a, b, c, d; };
@@ -25,11 +24,15 @@ struct G696Tool_00646D00 {
     V4 virtual void f8c(G696S_00646D00 *, int); virtual int f90();
     V1 virtual void f98(float *); virtual char f9c();
 };
-struct G696Disp_00646D00 { V4 V4 V1 V1 V1 virtual void f2c(int, unsigned, int, int, int); };
-struct G696Scr_00646D00 { V1 V1 V1 virtual int fc(); };
+struct G696Disp_00646D00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void f2c(int, unsigned, int, int, int); };
+struct G696Scr_00646D00 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int fc(); };
 struct G696Ref_00646D00 {
-    V1 V1 virtual void Release(); virtual G696W_00646D00 *fc();
-    V1 V1 V1 virtual void f1c(void *);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual G696W_00646D00 *fc();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void f1c(void *);
 };
 char __cdecl FUN_005f93f0_00646D00(unsigned, int, unsigned, unsigned, G696Ref_00646D00 **);
 char __cdecl FUN_0078db20_00646D00(int, int, int, int);
@@ -78,8 +81,7 @@ char G696Net_00646D00::OnMouseUpL(int a1, int a2, int a3)
             *pr = 0;
             old->Release();
         }
-        G696Scr_00646D00 * c_70 = m1c;
-        if (FUN_005f93f0_00646D00(0xebd0d36c, c_70->fc(), 0xc525b9e, 0x5386d516, pr))
+        if (FUN_005f93f0_00646D00(0xebd0d36c, m1c->fc(), 0xc525b9e, 0x5386d516, pr))
         {
             (*pr)->f1c((char *)this + 4);
             G696W_00646D00 *win = (*pr)->fc();
@@ -120,8 +122,7 @@ char G696Net_00646D00::OnMouseUpL(int a1, int a2, int a3)
                     {
                         G696S_00646D00 s;
                         s.FUN_00578390();
-                        G696S_00646D00 * a_80 = &s;
-                        m14->f8c(a_80, id);
+                        m14->f8c(&s, id);
                         float alt = 0.0f;
                         m14->f98(&alt);
                         FUN_00646260_00646D00(&s, (unsigned)m14->f50(), id, alt);
@@ -129,7 +130,7 @@ char G696Net_00646D00::OnMouseUpL(int a1, int a2, int a3)
                         s.vt = 0xa80810;
                         if (sp)
                         {
-                            FUN_0090cf63_00646D00(sp);
+                            RZSTLFree(sp);
                         }
                     }
                 }
@@ -142,8 +143,7 @@ char G696Net_00646D00::OnMouseUpL(int a1, int a2, int a3)
                 G696W_00646D00 *sub = top->f88(0x1001);
                 if (sub)
                 {
-                    G696W_00646D00 * c_7 = sub;
-                    G696R4_00646D00 *q = c_7->fc0();
+                    G696R4_00646D00 *q = sub->fc0();
                     G696R4_00646D00 rr;
                     rr.a = q->a;
                     rr.b = q->b;
@@ -151,9 +151,8 @@ char G696Net_00646D00::OnMouseUpL(int a1, int a2, int a3)
                     if (q->d < a1)
                     {
                         rr.d = a1;
-                        c_7->fd8(&rr);
-                        G696W_00646D00 * c_43 = top;
-                        c_43->f170();
+                        sub->fd8(&rr);
+                        top->f170();
                     }
                 }
             }
@@ -168,6 +167,3 @@ char G696Net_00646D00::OnMouseUpL(int a1, int a2, int a3)
     return 1;
 }
 #pragma code_seg()
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

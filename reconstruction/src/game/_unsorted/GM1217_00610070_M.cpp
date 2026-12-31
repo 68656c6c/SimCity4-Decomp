@@ -1,10 +1,8 @@
-//@@block 00610070
-extern "C" void FUN_0090cf63(void*);
-extern "C" void FUN_005e5620(void*);
+void RZSTLFree(void *block);
 struct B610_479 { char d[0x10]; ~B610_479(); };
 struct P610 {
     void *p;
-    __forceinline ~P610() { if (p != 0) { FUN_0090cf63(p); } }
+    __forceinline ~P610() { if (p != 0) { RZSTLFree(p); } }
 };
 struct S610_14 {
     P610 buf;
@@ -26,7 +24,7 @@ C610070 *C610070::Destroy(unsigned char f)
     this->C610070::~C610070();
     if (f & 1)
     {
-        FUN_005e5620(this);
+        operator delete(this);
     }
     return this;
 }

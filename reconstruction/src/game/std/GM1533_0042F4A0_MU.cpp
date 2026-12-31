@@ -1,11 +1,11 @@
-//@@block 0042F4A0
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define VS1 virtual void VP(vslot,__COUNTER__)();
-#define VS4 VS1 VS1 VS1 VS1
-#define VS16 VS4 VS4 VS4 VS4
-struct cIGlyphTexG_0042F4A0 { virtual void QI_0042F4A0(); virtual void AddRef(); virtual void Release(); VS16 VS1 virtual bool IsValid(); };
+struct cIGlyphTexG_0042F4A0 { virtual void QI_0042F4A0(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c();
+    virtual bool IsValid(); };
 struct ARefG42_0042F4A0 {
     cIGlyphTexG_0042F4A0 *p;
     ARefG42_0042F4A0(cIGlyphTexG_0042F4A0 *q) : p(q) { if (p) p->AddRef(); }
@@ -14,7 +14,7 @@ struct ARefG42_0042F4A0 {
     ARefG42_0042F4A0 &operator=(const ARefG42_0042F4A0 &o);
 };
 struct GlyphSet42_0042F4A0 {
-    char pad_0xad[0x14];
+    char unknown_0x00[0x14];
     cIGlyphTexG_0042F4A0 **textures;
     bool GetTextures(std::vector<ARefG42_0042F4A0> &out);
 };

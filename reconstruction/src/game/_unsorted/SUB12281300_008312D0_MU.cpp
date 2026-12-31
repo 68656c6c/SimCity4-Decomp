@@ -39,4 +39,3 @@ void __stdcall FillGradientSpans555_008312D0(unsigned int *spans, int count, cGZ
 	} while (--count);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

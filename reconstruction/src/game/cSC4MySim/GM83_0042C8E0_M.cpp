@@ -1,6 +1,6 @@
 struct Rf83_0042C8E0 { virtual void a0(); virtual void a1(); virtual void Release(); };
 struct Loc83_0042C8E0 {
-    Rf83_0042C8E0 *p; char pad_0xad[0x24];
+    Rf83_0042C8E0 *p; char unknown_0x04[0x24];
     void Init_00431320();
     void Set_004311E0();
     ~Loc83_0042C8E0() { if (p) p->Release(); }

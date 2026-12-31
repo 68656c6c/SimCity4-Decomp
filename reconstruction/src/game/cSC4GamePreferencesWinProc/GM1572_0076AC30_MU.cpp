@@ -1,4 +1,3 @@
-//@@block 0076AC30
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -14,8 +13,10 @@ struct Win {
   V4 V4 V4 V1 V1 V1 virtual void set(int a, int b);
   V16 V1 virtual void listen(Win* w);
 };
-struct Btn_0076AC30 { V1 V1 virtual void rel(); virtual Win* win(); V1 V1 virtual void on(); virtual void off(); };
-struct Hold_0076AC30 { V1 V1 virtual void rel(); virtual Win* win(); V1 V1 V1 virtual void show(void* d); };
+struct Btn_0076AC30 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void rel(); virtual Win* win(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void on(); virtual void off(); };
+struct Hold_0076AC30 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void rel(); virtual Win* win();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void show(void* d); };
 struct Entry_0076AC30 { int id; int a; int b; };
 struct Key { int a; u32_0076AC30 b; int c; };
 extern char g_init659, g_open659_0076AC30;
@@ -120,8 +121,7 @@ char Dlg_0076AC30::ShowDialog(Btn_0076AC30* p)
                         p = 0;
                         o->rel();
                     }
-                    void* a_75 = &p;
-                    if (win->query(0xea5e99d9, 0x8810, a_75))
+                    if (win->query(0xea5e99d9, 0x8810, &p))
                     {
                         if (g_flag659_0076AC30 == 0)
                         {

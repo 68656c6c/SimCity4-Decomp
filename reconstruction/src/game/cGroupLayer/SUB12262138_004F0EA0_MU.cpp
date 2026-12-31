@@ -68,4 +68,3 @@ void cGroupLayer_004F0EA0::Merge(cGroupLayer_004F0EA0 *first, cGroupLayer_004F0E
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

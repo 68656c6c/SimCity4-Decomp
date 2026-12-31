@@ -1,4 +1,3 @@
-//@@block 00771440
 struct G162Msg_00771440 {
   virtual void d0();
   virtual void AddRef();
@@ -115,7 +114,7 @@ struct G162Root_00771440 {
 struct G162Rel_00771440 { virtual void d0(); virtual void d1(); virtual void Release(); };
 void __cdecl G162Set_009afcfe(G162W_00771440 *w, unsigned id, int a, int b);
 struct cSC4MySimWinProc_00771440 {
-    char pad_0xad[0x10]; G162Root_00771440 *root; char padx[4]; G162Rel_00771440 *f18; G162Ctl_00771440 *arr[1]; char pad_0x20[0x48 - 0x20]; int sel; char pad_0xad2[4]; int f50; int f54;
+    char unknown_0x00[0x10]; G162Root_00771440 *root; char padx[4]; G162Rel_00771440 *f18; G162Ctl_00771440 *arr[1]; char pad_0x20[0x48 - 0x20]; int sel; char unknown_0x4c[4]; int f50; int f54;
     void GetMsgs_0076f260(G162Ref_00771440 r);
     void Upd_00770740();
     void SetMySimSmallWindow();

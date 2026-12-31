@@ -1,4 +1,3 @@
-//@@block 004A3240
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -6,14 +5,22 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Occ881_004A3240 { V1 V1 virtual void Release(); V4 V1 virtual void GetPos(cS3DVector3* p); };
+struct Occ881_004A3240 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3* p); };
 struct LNode881_004A3240 { LNode881_004A3240* next; LNode881_004A3240* prev; Occ881_004A3240* d; };
 struct It881_004A3240 { LNode881_004A3240* n; __forceinline It881_004A3240() {} __forceinline It881_004A3240(const It881_004A3240& o) : n(o.n) {} };
 struct List881_004A3240 { LNode881_004A3240* head; It881_004A3240 erase(It881_004A3240 it); };
 struct Ctx881_004A3240 { int a, b, c; int md; };
 struct Pt881_004A3240 { int x, z; };
 struct Q881_004A3240 { V16 V16 V4 V4 virtual bool f40(List881_004A3240*, Pt881_004A3240*, Pt881_004A3240*, Ctx881_004A3240*, int); };
-struct Src881_004A3240 { V4 V4 V4 V1 V1 virtual void GetRect(int* r); };
+struct Src881_004A3240 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void GetRect(int* r); };
 struct Ter881_004A3240 { V64 V16 V16 virtual void CellToWorld(int x, int z, float* fx, float* fz); };
 extern Ter881_004A3240* g_ter881_004A3240;
 struct Sys881_004A3240 { char p[0x14]; Q881_004A3240* m14; int m18; Ctx881_004A3240* m1c; bool Prune(List881_004A3240* l, Src881_004A3240* s); };

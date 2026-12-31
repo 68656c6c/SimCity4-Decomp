@@ -1,4 +1,4 @@
-struct G59V_Cell_007411F0 { char pad_0xad[0x22]; unsigned short fl; };
+struct G59V_Cell_007411F0 { char unknown_0x00[0x22]; unsigned short fl; };
 struct G59V_O_007411F0 { void F00752AF0(unsigned y, unsigned x); };
 struct G59V_007411F0 {
     char pad_u1[0x28]; unsigned w; unsigned h; char pad_0x30[0x38-0x30]; unsigned stride;

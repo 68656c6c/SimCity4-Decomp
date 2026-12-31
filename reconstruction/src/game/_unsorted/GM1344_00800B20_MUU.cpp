@@ -1,4 +1,3 @@
-//@@block 00800B20
 #include <string.h>
 #pragma intrinsic(memset)
 struct g1344_I_800_00800B20_00800B20 { virtual void i0_00800B20_00800B20(); };

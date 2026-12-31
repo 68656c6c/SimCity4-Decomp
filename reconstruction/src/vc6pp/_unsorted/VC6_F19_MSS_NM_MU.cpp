@@ -36,11 +36,6 @@ extern MssDrv_008706E0 *gMssDrv_008706E0;      // 0x00B52A78 (array)
 extern u8_008706E0 gMssB5288E_008706E0;        // 0x00B5288E
 extern u8_008706E0 gMssB50A7F_008706E0;        // 0x00B50A7F
 
-void *__cdecl FUN_00868a60_008706E0(int size);
-int __cdecl FUN_00873790_008706E0(MssBlk_008706E0 *b, int a, int c);
-void __cdecl FUN_0086d140_008706E0(void *p, MssBlk_008706E0 *b);
-int __cdecl FUN_00873570_008706E0(MssBlk_008706E0 *b, int n);
-void __cdecl FUN_00873910_008706E0(void *p, int n);
 int __cdecl FUN_00873880_008706E0(void *p, int a, int b, int c);
 
 

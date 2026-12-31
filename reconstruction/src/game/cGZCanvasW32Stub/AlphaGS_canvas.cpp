@@ -155,7 +155,7 @@ class CanvasMsgTarget
 {
 public:
 	bool DoMessage(cIGZMessage2Stub *msg);
-	char pad_0xad[0x2c];
+	char unknown_0x00[0x2c];
 	int pair2c, pair30;
 };
 

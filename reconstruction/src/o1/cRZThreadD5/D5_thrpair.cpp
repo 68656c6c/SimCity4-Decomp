@@ -13,9 +13,9 @@
 #include "cRZString.h"
 struct cThreadInfoD5
 {
-	char pad_0xad0[8];
+	char unknown_0x00[8];
 	DWORD threadId;       // +8
-	char pad_0xad1[8];
+	char unknown_0x0c[8];
 	std::string name;     // +0x14
 };
 

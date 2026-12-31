@@ -1,19 +1,48 @@
 // NM 005D0680: fixed code after return (g_b43d0c_005D0680->f(this+8,0,0) was dropped); remains eax/edx naming around the virtual-base conversion this+0x40+vbtbl[1] and two later vcall loads (4 lines)
-//@@block 005D0680
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define M(T,o) (*(T*)((char*)this+(o)))
-struct Item_005D0680 { V1 V1 virtual void Release(); virtual int GetId(); V4 virtual void Show(int); };
+struct Item_005D0680 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual int GetId();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void Show(int); };
 struct VB_680_005D0680;
-struct Svc29_005D0680 { V16 V4 V4 V4 V1 virtual void f(int); };
-struct Svc29b_005D0680 { V16 V4 V4 V4 V1 virtual void f(VB_680_005D0680*); };
-struct Clock_005D0680 { V4 V4 virtual unsigned Now(); };
-struct Svc21_005D0680 { V16 V4 V1 virtual void f(void*,int,int); };
+struct Svc29_005D0680 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70();
+    virtual void f(int); };
+struct Svc29b_005D0680 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70();
+    virtual void f(VB_680_005D0680*); };
+struct Clock_005D0680 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual unsigned Now(); };
+struct Svc21_005D0680 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual void f(void*,int,int); };
 struct Svc34_005D0680 { V16 V4 V4 V4 V4 V1 V1 virtual void f(int,int,int); };
-struct Sub8_005D0680 { V1 V1  V1 V1 virtual void f(); };
+struct Sub8_005D0680 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void f(); };
 struct LNode_005D0680 { LNode_005D0680 *next; LNode_005D0680 *prev; Item_005D0680 *item; };
 struct ItemList_005D0680 { void clear(); };
 extern Clock_005D0680 *g_b43d5c_005D0680; extern Svc29_005D0680 *g_b43d10_005D0680; extern Svc29b_005D0680 *g_b43dd0_005D0680; extern Svc21_005D0680 *g_b43d0c_005D0680;
@@ -97,4 +126,3 @@ void CO_005D0680::DoDailySim()
     }
 }
 #pragma code_seg()
-// submitted: wave23-c; model claude-opus-5-5

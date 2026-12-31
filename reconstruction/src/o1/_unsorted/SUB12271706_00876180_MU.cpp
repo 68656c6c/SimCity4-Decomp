@@ -114,4 +114,3 @@ bool cSndBuffer_00876180::Load()
 	return LoadStatic_00876180();
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

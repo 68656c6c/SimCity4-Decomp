@@ -65,4 +65,3 @@ bool cGZWinColorPicker2_00665130::GZOnMouseDownL(int x, int y, int flags)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

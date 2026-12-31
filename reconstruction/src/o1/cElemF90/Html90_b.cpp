@@ -1,9 +1,6 @@
 // flags: o1
 #include <string>
 #include "cRZString.h"
-template<int N> struct Idx {};
-template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template<> struct Fill<0> {};
 struct cElemF90
 {
 	cRZString s;
@@ -16,8 +13,11 @@ struct VecF90 { cElemF90 *vb, *ve; };
 struct sStrF90 { void *vp; std::string s; unsigned rc; sStrF90(); sStrF90(const sStrF90 &o, unsigned pos = 0, unsigned cnt = (unsigned)-1); sStrF90 &operator=(const sStrF90 &o); };
 struct cSinkF90 { virtual void v0(); virtual void Add(void *item); };
 #define FLD(T, off) (*(T *)((char *)this + (off)))
-struct cViewF90 : Fill<16>
-{
+struct cViewF90 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
 	virtual void V16(void *p, cRZString *s) = 0;
 	char pad[0x10];
 	void *p14;

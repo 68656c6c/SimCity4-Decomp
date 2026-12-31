@@ -1,4 +1,3 @@
-//@@block 006FB9F0
 #include <list>
 struct RC5F44_006FB9F0 { int d[4]; RC5F44_006FB9F0(const RC5F44_006FB9F0 &o); };
 struct OrdE6FB_006FB9F0 { int v; };

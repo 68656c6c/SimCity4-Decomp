@@ -1,5 +1,5 @@
 struct G20Weather {
-	char pad_0xad[0xf8];
+	char unknown_0x00[0xf8];
 	float h;
 	float GetHumidity(int a, int b);
 };

@@ -18,4 +18,3 @@ void BucketTable::FreeWordNode(WordNode* node)
     node->value.Destroy(0);
     DeallocateRecords(node, 1);
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

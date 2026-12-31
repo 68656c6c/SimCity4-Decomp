@@ -28,7 +28,7 @@ struct G127_W_006E30B0 {
     virtual void v68(unsigned a, unsigned b, int c);
 };
 struct G127_PS_006E30B0 {
-    char pad_0xad[0x54];
+    char unknown_0x00[0x54];
     G127_W_006E30B0 *w;
     char pad_0x58[0x20a - 0x58];
     char dirty;

@@ -1,4 +1,3 @@
-//@@block 0080A910
 // Class, member and function names are inferred from use.
 struct cBufferInfo_0080A910 { int format, depth; };
 class cIGZBuffer
@@ -127,4 +126,3 @@ bool CreateCompressedTextureFromTextBuffer_0080A910(cIGZBuffer *buffer, int argu
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

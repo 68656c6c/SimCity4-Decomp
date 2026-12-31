@@ -67,5 +67,3 @@ void cSC4NetworkOccupant_0061A430::GetBounds(cS3DVector3 *low, cS3DVector3 *high
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6

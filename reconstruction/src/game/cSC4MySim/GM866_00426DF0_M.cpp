@@ -1,15 +1,28 @@
-//@@block 00426DF0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct I426Pos { V4 V4 V1 virtual void SetPos(void *p); };
-struct I426Snd { V1 V1 virtual void Release(); virtual I426Pos *Pos(); };
-struct I426Snd2 { V1 V1 V1 virtual int Id(int); };
-struct I426Mgr { V16 virtual char Create(unsigned *key, I426Snd **out); };
-struct I426Pl { V16 V4 virtual void Play(int id); };
+struct I426Pos {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void SetPos(void *p); };
+struct I426Snd { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual I426Pos *Pos(); };
+struct I426Snd2 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int Id(int); };
+struct I426Mgr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual char Create(unsigned *key, I426Snd **out); };
+struct I426Pl {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void Play(int id); };
 struct I426Aud { V16 V16 V1 V1 virtual I426Pl *Player(); };
 struct I426Ctl { V16 V16 V16 V4 V4 virtual char Enabled(); };
 extern I426Mgr *DAT_00b43d10;

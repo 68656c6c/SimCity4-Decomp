@@ -28,4 +28,3 @@ void *CastX_009DD8D0::at(const unsigned *idx)
 	throw std::bad_cast("bad cast");
 }
 #pragma code_seg()
-// submitted: noratheexplora

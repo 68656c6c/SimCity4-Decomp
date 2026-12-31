@@ -66,4 +66,3 @@ bool cMediumGrowthStageFilter_004E3920::Matches(int cellX, int cellZ)
 	return false;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

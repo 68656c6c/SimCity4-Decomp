@@ -1,4 +1,3 @@
-//@@block 00624210
 #include "cRZAutoRefCount.h"
 
 typedef unsigned int uint32_t;
@@ -168,4 +167,3 @@ void cSC4NetworkTool_00624210::CreateNetworkOccupant(tCellInfo_00624210 *cell, c
 	occupant->vfn_0x100(i0x32c, 0);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

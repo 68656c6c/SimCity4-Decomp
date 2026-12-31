@@ -27,4 +27,3 @@ void gimex_A42110_00A42110(void)
 	}
 }
 #pragma code_seg()
-// submitted: n1-a; model opus

@@ -1,4 +1,3 @@
-void *__cdecl G272_New_005E55E0(unsigned);
 struct G272Q_0057B850 {
     virtual void a0(); virtual void a1(); virtual void Release(); virtual void a3();
     virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8();
@@ -24,7 +23,7 @@ int G272S_0057B850::SetCause(int a)
     G272Q_0057B850 *q;
     int r = 0;
     if (*L == (int *)L) {
-        void *m = G272_New_005E55E0(0x100);
+        void *m = operator new(0x100);
         G272X_0057B850 *x = m ? ((G272X_0057B850 *)m)->Ctor_0057AD90() : 0;
         q = &x->q;
         q->a3();

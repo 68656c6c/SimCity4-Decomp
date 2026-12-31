@@ -60,4 +60,3 @@ bool cSCExemplarPropertyHolder_005FECA0_005FECA0::GetPropertyList(cIGZUnknownLis
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

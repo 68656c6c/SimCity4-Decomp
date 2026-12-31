@@ -1,5 +1,4 @@
 #include <hash_map>
-#define D4_007ECCE0(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 struct G202O_007ECCE0_007ECCE0 {
     virtual void a0_007ECCE0();
     virtual void AddRef();
@@ -9,7 +8,7 @@ struct G202O_007ECCE0_007ECCE0 {
     virtual void M14(unsigned v);
     virtual void a6_007ECCE0(); virtual void a7_007ECCE0(); virtual void a8(); virtual void a9_007ECCE0(); virtual void a10_007ECCE0();
     virtual void M2C(unsigned v);
-    D4_007ECCE0(a)  
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();  
     virtual void M40(int v);
 };
 struct G202L_007ECCE0_007ECCE0 { virtual void a0_007ECCE0(); virtual void a1_007ECCE0(); virtual void a2(); virtual void M0C(G202O_007ECCE0_007ECCE0 *o); };
@@ -19,7 +18,7 @@ extern G202L_007ECCE0_007ECCE0 *DAT_00b43ccc_007ECCE0;
 extern G202L_007ECCE0_007ECCE0 *DAT_00b43ccc_007ECCE0;
 typedef std::hash_map<unsigned long, unsigned long> HM_007ECCE0_007ECCE0;
 struct G202V_007ECCE0_007ECCE0 {
-    char pad_0xad[0x428];
+    char unknown_0x00[0x428];
     HM_007ECCE0_007ECCE0 map;
     void AssertGlobalEffectTrigger(unsigned long id);
 };

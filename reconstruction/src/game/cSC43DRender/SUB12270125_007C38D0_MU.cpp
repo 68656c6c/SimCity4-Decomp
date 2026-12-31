@@ -46,4 +46,3 @@ void cSC43DRender_007C38D0::RestoreScrolledView()
 	CopyArea_007C38D0(sourceX, sourceY, mWidth - absX, mHeight - absY, destX, destY);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

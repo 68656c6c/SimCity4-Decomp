@@ -1,4 +1,3 @@
-//@@block 007EC900
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,9 +5,9 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct gm1290_R3_7EC { V64 V4 V1 V1 virtual void F118(); };
-struct gm1290_R2_7EC { V1 V1 V1 virtual gm1290_R3_7EC *Get(); };
+struct gm1290_R2_7EC { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual gm1290_R3_7EC *Get(); };
 struct gm1290_View_7EC {
-    char pad_0xad[0x3b4];
+    char unknown_0x00[0x3b4];
     int f3b4, f3b8;
     float f3bc;
     int f3c0, f3c4, f3c8, f3cc, f3d0;

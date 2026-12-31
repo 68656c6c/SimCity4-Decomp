@@ -1,4 +1,3 @@
-//@@block 00698050
 #include <vector>
 #include <hash_set>
 struct Id_698_00698050;

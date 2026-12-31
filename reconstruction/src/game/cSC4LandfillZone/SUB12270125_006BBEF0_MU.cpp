@@ -129,5 +129,3 @@ bool cSC4Landfill_006BBEF0::Read(cIGZIStream &stream)
 	return !stream.GetError();
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

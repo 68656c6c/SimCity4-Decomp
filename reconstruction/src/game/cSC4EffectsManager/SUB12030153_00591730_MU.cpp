@@ -429,5 +429,3 @@ void cSC4EffectsManager_00591730::UpdateVisualEffect(cSC4VisualEffect_00591730 *
     }
 }
 #pragma code_seg()
-// submitted: wave13-c; model claude-opus-5-5
-// submitted: alfrothull; model claude-opus-5-6

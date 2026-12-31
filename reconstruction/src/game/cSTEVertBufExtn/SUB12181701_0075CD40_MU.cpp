@@ -1,4 +1,3 @@
-//@@block 0075CD40
 struct G991_Src_0075CD40 { virtual bool QI(unsigned, void*); };
 struct G991_VB_0075CD40 { virtual bool QI(unsigned, void*); virtual void v1_0075CD40(); virtual void Release(); virtual int Lock(int); virtual int GetFmt(int); virtual unsigned GetSize(int); };
 struct G991_Cfg2_0075CD40 { char pad[0x33c]; bool on; };
@@ -69,7 +68,3 @@ G991_Ext_0075CD40* GetVertexBufferExtension_0075CD40(G991_Src_0075CD40* src)
     return &g991_ext_0075CD40;
 }
 #pragma code_seg()
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

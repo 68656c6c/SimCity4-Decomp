@@ -1,4 +1,3 @@
-//@@block 0055B150
 struct V3_11_0055B150 { int a, b, c; };
 struct Tween11_0055B150 {
     float cur, target; int t0, t1;

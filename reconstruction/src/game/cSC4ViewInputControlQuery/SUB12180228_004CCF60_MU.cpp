@@ -2,7 +2,6 @@
 #include "gzcom.h"
 #include "cRZString.h"
 
-//@@block 004CCF60
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -18,18 +17,21 @@ struct Val585_004CCF60 {
     virtual float degrade_004CCF60();
 };
 struct Prop585_004CCF60 {
-    V4 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
     virtual Val585_004CCF60* get();
 };
 struct Holder585_004CCF60 {
-    V4 V4 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
     virtual Prop585_004CCF60* find(unsigned id);
 };
 struct Occ585_004CCF60 {
     virtual char QI(unsigned id, void* out);
-    V1
+    virtual void vfn_0x04();
     virtual void Release();
-    V1 V1 V1
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual Holder585_004CCF60* holder();
 };
 struct Bld585_004CCF60 {
@@ -38,13 +40,21 @@ struct Bld585_004CCF60 {
     unsigned short cap;
 };
 struct BO585_004CCF60 {
-    V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04();
     virtual void Release();
-    V4 V4
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
     virtual Bld585_004CCF60* get();
 };
 struct Power585_004CCF60 {
-    V16 V16
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
     virtual char consumed(Occ585_004CCF60* o, int* v);
     virtual char produced(Occ585_004CCF60* o, unsigned* cap, unsigned* used);
 };
@@ -55,7 +65,9 @@ struct Mgr585_004CCF60 {
     virtual char reduction(Occ585_004CCF60* o, float* v);
 };
 struct Water585_004CCF60 {
-    V4 V4 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
     virtual char watered(Occ585_004CCF60* o);
     virtual unsigned produced(Occ585_004CCF60* o);
 };
@@ -218,17 +230,3 @@ void DescribeBuilding_004CCF60(Occ585_004CCF60* occ, cRZString* out)
     }
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

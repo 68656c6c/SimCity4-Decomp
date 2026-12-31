@@ -19,4 +19,3 @@ extern "C" int FUN_00865d60_00865D60(P86_00865D60 *p, int n)
     return *r;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

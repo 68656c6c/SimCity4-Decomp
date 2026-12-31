@@ -1,4 +1,3 @@
-//@@block 007AACE0
 struct G1280I_007AACE0 { virtual void a0() = 0; };
 struct cRZRefCount_007AACE0 { cRZRefCount_007AACE0(); virtual void b0(); int rc; };
 struct cSC4RegionalTerrainMap_007AACE0 : G1280I_007AACE0, cRZRefCount_007AACE0

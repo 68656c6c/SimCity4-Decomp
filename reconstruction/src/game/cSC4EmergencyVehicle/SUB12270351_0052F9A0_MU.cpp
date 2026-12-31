@@ -92,5 +92,3 @@ bool cSC4EmergencyVehicle_0052F9A0_0052F9A0::CloseEnoughToDispatchDestination()
     return closeEnough;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the recorded draft passes the two cell indices swapped to the occupant lookup

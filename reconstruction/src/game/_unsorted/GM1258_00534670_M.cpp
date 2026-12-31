@@ -1,4 +1,3 @@
-//@@block 00534670
 extern int DAT_00b22898;
 struct T534670 {
     char pad_u1[0x10]; int a, b, c, d, e, f; char pad_u2[0xc]; int g, h, i;

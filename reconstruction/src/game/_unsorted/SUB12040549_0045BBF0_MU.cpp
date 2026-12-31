@@ -1,4 +1,3 @@
-//@@block 0045BBF0
 #include <string.h>
 #pragma intrinsic(memset)
 struct TT_0045BBF0_0045BBF0 {};
@@ -61,4 +60,3 @@ void CV_0045BBF0_0045BBF0::ins(char *P, unsigned M, const char &X)
         }
     }
 }
-// submitted: wave26-a; model claude-opus-5-5

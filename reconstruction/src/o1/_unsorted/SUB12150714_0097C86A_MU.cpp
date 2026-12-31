@@ -53,4 +53,3 @@ bool tConv16_0097C86A::Conv8b(const tDib_0097C86A *dib, const uint8_t *src)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

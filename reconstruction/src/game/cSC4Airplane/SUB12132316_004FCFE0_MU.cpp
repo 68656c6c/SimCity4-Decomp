@@ -59,4 +59,3 @@ cSC4Airplane_004FCFE0::cSC4Airplane_004FCFE0()
     pos58.x = g_v3_b09904_004FCFE0.x; pos58.y = g_v3_b09904_004FCFE0.y; pos58.z = g_v3_b09904_004FCFE0.z;
 }
 #pragma code_seg()
-// submitted: noratheexplora

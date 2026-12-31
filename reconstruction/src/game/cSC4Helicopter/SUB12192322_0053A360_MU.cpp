@@ -1,9 +1,9 @@
-void __cdecl Free_90cf63_0053A360(void *);
+void RZSTLFree(void *block);
 struct __declspec(novtable) cIGZString_53A_0053A360 { virtual void s0_0053A360(); };
 struct cRZString_53A_0053A360 : cIGZString_53A_0053A360 {
     char *start; char *finish; char *eos; int extra;
     cRZString_53A_0053A360(const char *);
-    virtual ~cRZString_53A_0053A360() { if (start) Free_90cf63_0053A360(start); }
+    virtual ~cRZString_53A_0053A360() { if (start) RZSTLFree(start); }
 };
 struct Rep_53A_0053A360;
 struct Mgr_53A_0053A360 { virtual void a0_0053A360(); virtual void a1_0053A360(); virtual void a2(); virtual void a3_0053A360(); virtual void a4_0053A360();  virtual void AddRepulsor(Rep_53A_0053A360 *, cRZString_53A_0053A360 &, int); virtual void a6_0053A360(); virtual void a7_0053A360(); virtual void a8(); virtual void a9_0053A360(); virtual void a10_0053A360(); virtual void a11_0053A360(); virtual void a12_0053A360(); virtual void a13_0053A360();  virtual void AddDefault(Rep_53A_0053A360 *); };
@@ -40,4 +40,3 @@ void Heli_53A_0053A360::SetDispatchState(int st)
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

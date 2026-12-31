@@ -12,7 +12,7 @@ public:
 	virtual bool Shutdown() = 0;
 	virtual cISC4SimGrid<uint8_t> *GetFlammabilityGrid() = 0;
 	virtual bool IsCellFlammable(int32_t x, int32_t z) = 0;
-	virtual bool GetFlammabilityHotspot(uint8_t *param_1, int32_t *param_2, int32_t *param_3) = 0;
+	virtual bool GetFlammabilityHotspot(uint8_t *level, int32_t *x, int32_t *z) = 0;
 	virtual uint8_t GetAverageFlammability() = 0;
 };
 

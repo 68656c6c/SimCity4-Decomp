@@ -17,5 +17,3 @@ void G287_blend_0079DC00(G287_Img_0079DC00* img, int x, int y, unsigned c, int a
     *p = r;
 }
 #pragma code_seg()
-// submitted: m3-a; model claude-opus-5-5
-// fixes-bug: best draft stores *p before computing the third byte

@@ -1,4 +1,3 @@
-//@@block 0041D710
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -9,9 +8,16 @@
 #endif
 struct C_41D7_0041D710 { V64 V4 virtual void F68(int, int); };
 struct W_41D7_0041D710 { V16 V16 V1 V1 V1 virtual C_41D7_0041D710* F35(unsigned); };
-struct M_41D7_0041D710 { V4 V4 V1 V1 V1 virtual W_41D7_0041D710* F11(); };
-struct L_41D7_0041D710 { V1 V1 V1 virtual M_41D7_0041D710* F3(); };
-struct E_41D7_0041D710 { V4 V1 V1 virtual void F6(int); };
+struct M_41D7_0041D710 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual W_41D7_0041D710* F11(); };
+struct L_41D7_0041D710 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual M_41D7_0041D710* F3(); };
+struct E_41D7_0041D710 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void F6(int); };
 extern unsigned DAT_00a83508_0041D710[7];
 struct T_41D7_0041D710 { char p[0x10]; unsigned m10; unsigned m14; L_41D7_0041D710* m18; char pad_0x1c[0x38 - 0x1c]; E_41D7_0041D710* m38[7]; char pad_0x54[2]; char m56; void F(); };
 #pragma code_seg(".text$0041D710")

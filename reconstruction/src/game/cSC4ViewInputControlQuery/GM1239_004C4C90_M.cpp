@@ -1,4 +1,3 @@
-//@@block 004CBC70
 // cSC4ViewInputControlQuery, slot 20 (+0x50): finds the occupant under the mouse, moves the highlight to it
 // and starts the timer of the query tool tip.
 #include <math.h>
@@ -336,6 +335,3 @@ bool cSC4ViewInputControlQuery::OnMouseMove(int x, int y, uint32_t modifiers)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4ViewInputControlQuery/GM1239_004C4C90_M.cpp
-// merge-vas: 004CBC70

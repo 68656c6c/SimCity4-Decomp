@@ -180,6 +180,4 @@ long RefPackCompressCore(const unsigned char *from, int len, unsigned char *dest
 	free(hashtbl);
 	return to - dest;
 }
-// submitted: noratheexplora
-// improves: 009330A5
 #pragma code_seg()

@@ -1,4 +1,3 @@
-//@@block 00545D60
 #include "cS3DVector3.h"
 #define GVP_(a,b) a##b
 #define GVP(a,b) GVP_(a,b)

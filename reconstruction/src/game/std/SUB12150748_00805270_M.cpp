@@ -1,4 +1,3 @@
-//@@block 00805270
 #include <vector>
 struct RefObj_00805270 {
     short f0;
@@ -29,4 +28,3 @@ struct RefPtr_00805270 {
 typedef std::vector<RefPtr_00805270> RefPtrVec_00805270;
 template void RefPtrVec_00805270::_M_fill_insert(RefPtrVec_00805270::iterator, RefPtrVec_00805270::size_type, const RefPtr_00805270 &);
 // @place 00805270 ?_M_fill_insert@?$vector@URefPtr_00805270@@V?$allocator@URefPtr_00805270@@@_STL@@@_STL@@QAEXPAURefPtr_00805270@@IABU3@@Z
-// submitted: ploppable-llama; model claude-opus-5-5

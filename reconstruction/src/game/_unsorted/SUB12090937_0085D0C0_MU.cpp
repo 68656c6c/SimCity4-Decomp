@@ -23,4 +23,3 @@ void FUN_0085b550_0085D0C0(unsigned *r, int n, Surf_0085D0C0 ds, Surf_0085D0C0 s
     } while (--n);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

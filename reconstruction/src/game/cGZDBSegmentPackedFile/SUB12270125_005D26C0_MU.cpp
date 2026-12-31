@@ -42,4 +42,3 @@ bool cSegment_005D26C0::Init(cISegmentSource_005D26C0 *source, int mode)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

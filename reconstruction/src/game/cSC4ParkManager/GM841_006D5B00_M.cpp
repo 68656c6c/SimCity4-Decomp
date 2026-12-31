@@ -1,16 +1,24 @@
-//@@block 006D5B00
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct IR { virtual void a0(); virtual void AddRef(); virtual void Release(); };
-struct IA : IR { V1 V1 virtual void S5(void *, unsigned); };
-struct IC : IR { V1 V1 virtual void S5(unsigned, unsigned); V4 V1 V1 V1 virtual void S13(void *); };
-struct IB : IR { V16 V4 V1 V1 virtual IC *S25(unsigned, unsigned); V1 V1 virtual IC *S28(unsigned); };
+struct IA : IR { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void S5(void *, unsigned); };
+struct IC : IR { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void S5(unsigned, unsigned);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void S13(void *); };
+struct IB : IR {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual IC *S25(unsigned, unsigned); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual IC *S28(unsigned); };
 struct RZS { void *vt; char *p; int x[3]; RZS *init(const char *, int); };
-struct ID : IR { V16 virtual void S19(void *, int, RZS *); };
+struct ID : IR {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void S19(void *, int, RZS *); };
 extern IR *DAT_00b43cec;
 extern IB *DAT_00b43d64;
 extern IR *DAT_00b43d08;
@@ -18,7 +26,7 @@ extern IA *DAT_00b43ccc;
 extern ID *DAT_00b43d5c;
 extern char DAT_00b0d3cc[];
 extern char DAT_00a80810[];
-void __cdecl FUN_0090cf63(void *);
+void RZSTLFree(void *block);
 struct Park {
     void *vt; char f4[8]; char b0c; char pad_0xd[7]; char b14; char pad_0x15[0x20 - 0x15];
     IR *p20; IB *p24; IA *p28; IC *p2c; IR *p30;
@@ -50,7 +58,7 @@ char Park::Init() {
         RZS s;
         d->S19(f4, 6, s.init("cSC4ParkManager", 2));
         s.vt = DAT_00a80810;
-        if (s.p) FUN_0090cf63(s.p);
+        if (s.p) RZSTLFree(s.p);
         d->Release();
     }
     return 1;

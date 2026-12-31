@@ -1,22 +1,19 @@
-//@@block 0063BDC0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 typedef unsigned int uint;
 struct Info { char p[0x1c]; int f1c; char pad_0x20[0xc8 - 0x20]; int fc8, fcc, fd0, fd4, fd8; char pad_0xdc[0x114 - 0xdc]; };
 extern Info DAT_00b452c8_0063BDC0_0063BDC0[];
 struct Crew_0063BDC0_0063BDC0 {
-    V1 virtual void AddRef(); virtual void Release(); V1 virtual void Init(int, int, int, int, int, int);
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void Init(int, int, int, int, int, int);
     Crew_0063BDC0_0063BDC0 *FUN_006070c0();
     void FUN_00608770();
 };
 struct Seg_0063BDC0_0063BDC0 { int x, y; };
 void __cdecl FUN_00407990_0063BDC0_0063BDC0();
-void *__cdecl FUN_005e55e0_0063BDC0_0063BDC0(uint);
 struct Tool_0063BDC0_0063BDC0 {
-    V16 virtual void s16_0063BDC0_0063BDC0(); V1 virtual void s18_0063BDC0_0063BDC0(Seg_0063BDC0_0063BDC0 *, Seg_0063BDC0_0063BDC0 *, int, int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void s16_0063BDC0_0063BDC0(); virtual void vfn_0x44(); virtual void s18_0063BDC0_0063BDC0(Seg_0063BDC0_0063BDC0 *, Seg_0063BDC0_0063BDC0 *, int, int);
     char pad_u1[0x4e]; char m52; char pad_0x53[0x118 - 0x53]; Seg_0063BDC0_0063BDC0 *b; Seg_0063BDC0_0063BDC0 *e;
     char FUN_0063b830_0063BDC0_0063BDC0(char, Crew_0063BDC0_0063BDC0 *, int, int, int);
     void PlaceAllSegments(char a0, int a1, int a2, int type);
@@ -44,7 +41,7 @@ void Tool_0063BDC0_0063BDC0::PlaceAllSegments(char a0, int a1, int a2, int type)
             case 11:
             case 12:
             {
-                void *m = FUN_005e55e0_0063BDC0_0063BDC0(0x54);
+                void *m = operator new(0x54);
                 if (m)
                 {
                     crew = ((Crew_0063BDC0_0063BDC0 *)m)->FUN_006070c0();

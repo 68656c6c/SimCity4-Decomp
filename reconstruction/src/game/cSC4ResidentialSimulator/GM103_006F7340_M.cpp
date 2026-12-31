@@ -1,6 +1,6 @@
 struct G103O_Grid_006F7340 { virtual void s0(); virtual void AddRef(); };
 struct G103O_006F7340 {
-	char pad_0xad[0x48];
+	char unknown_0x00[0x48];
 	G103O_Grid_006F7340 *g0, *g1, *g2;
 	void GetPopulationGrids(G103O_Grid_006F7340 **a, G103O_Grid_006F7340 **b, G103O_Grid_006F7340 **c);
 };

@@ -12,12 +12,6 @@
 
 // a cell on the current line (name inferred)
 
-struct cRect2_00909BE1
-{
-	int l, t, r, b;
-	char Width() const { return r - l; }
-};
-
 class cHtmlLayout_00909BE1
 {
 public:
@@ -78,4 +72,3 @@ bool cHtmlLayout_00909BE1::Measure(int width, int *out, bool allowBreak)
     return remaining > fit;
 }
 #pragma code_seg()
-// submitted: e9-b; model claude-fable-5-2

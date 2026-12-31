@@ -1,4 +1,3 @@
-//@@block 00432BF0
 #include <deque>
 struct RD_00432BF0 { int a[6]; };
 template std::deque<RD_00432BF0>::deque(const std::allocator<RD_00432BF0>&);

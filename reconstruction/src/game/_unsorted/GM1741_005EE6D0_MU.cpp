@@ -1,4 +1,3 @@
-//@@block 005EE6D0
 struct G177_V3_005EE6D0_005EE6D0 { float x, y, z; int _pad_prm[6]; };
 struct G177_I_005EE6D0_005EE6D0 {
     virtual void v0_005EE6D0(); virtual void v1_005EE6D0(); virtual void v2_005EE6D0(); virtual void v3(); virtual void v4();
@@ -9,7 +8,7 @@ struct G177_I_005EE6D0_005EE6D0 {
 };
 struct P2_6D0_005EE6D0 { float x, z; void Set(const float &a, const float &b) { x = a; z = b; } };
 struct G177_D_005EE6D0_005EE6D0 {
-    char pad_0xad[0x34];
+    char unknown_0x00[0x34];
     float f34, f38, f3c, f40, f44, f48;
     char pad_0x4c[0x60 - 0x4c];
     int f60;

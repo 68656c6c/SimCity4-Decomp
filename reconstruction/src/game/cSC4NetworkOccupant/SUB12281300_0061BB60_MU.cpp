@@ -108,4 +108,3 @@ void cSC4NetworkOccupant_0061BB60::UpdateLighting(cISC4Lighting_0061BB60* lighti
     SetNetworkFlag(0x8000);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

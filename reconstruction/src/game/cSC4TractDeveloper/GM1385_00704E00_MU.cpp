@@ -1,4 +1,3 @@
-//@@block 00704E00
 typedef unsigned int uint;
 typedef unsigned short ushort;
 #define VP_(a,b) a##b
@@ -11,9 +10,19 @@ struct Dat_00704E00 { int x; int y; ushort w8; };
 struct Stats_00704E00 { char pad_u1[8]; int n8; char pad_0xc[0x1c - 0xc]; int n1c, n20, n24; int p2; int n2c; int p3; int n34; char pad_0x38[0x6c - 0x38]; int n6c; };
 struct Ctx_00704E00 { char pad_u2[0x90]; Stats_00704E00* st; };
 struct A1c_00704E00 { V4 V4 V4 V1 V1 virtual void s14(uint, Key*); V16 V4 V4 virtual Dat_00704E00* s39(uint); };
-struct M80_00704E00 { V4 V1 V1 V1 virtual int s7(); virtual int s8(); V16 virtual int s25(); };
-struct Prop_00704E00 { V1 V1 virtual void Release(); V4 virtual void* s7(); };
-struct Reg_00704E00 { V1 V1 V1 virtual char s3(Key*, uint, Prop_00704E00**, int, int); };
+struct M80_00704E00 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int s7(); virtual int s8();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual int s25(); };
+struct Prop_00704E00 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void* s7(); };
+struct Reg_00704E00 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char s3(Key*, uint, Prop_00704E00**, int, int); };
 extern Reg_00704E00* DAT_00b43ca8_00704E00;
 char FUN_005e8f70_00704E00(Key*, int);
 char FUN_005fd390_00704E00(void*, uint, char*);

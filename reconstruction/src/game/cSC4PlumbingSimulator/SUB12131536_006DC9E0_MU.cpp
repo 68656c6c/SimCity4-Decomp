@@ -1,8 +1,4 @@
-//@@block 006DC9E0
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
 struct Pt_006DC9E0_006DC9E0 { float x, y; Pt_006DC9E0_006DC9E0() {} Pt_006DC9E0_006DC9E0(float a, float b) : x(a), y(b) {} Pt_006DC9E0_006DC9E0(const Pt_006DC9E0_006DC9E0& o) : x(o.x), y(o.y) {} };
 typedef std::vector<Pt_006DC9E0_006DC9E0> PtVec_006DC9E0_006DC9E0;
 struct Key_006DC9E0_006DC9E0 { unsigned t, g, i; };
@@ -14,8 +10,10 @@ struct Curve_006DC9E0_006DC9E0 {
     int size() const { return e - b; }
 };
 struct Props_006DC9E0_006DC9E0;
-struct Res_006DC9E0_006DC9E0 { V1 V1 virtual void Release(); V1 V1 V1 V1 virtual Props_006DC9E0_006DC9E0* Props(); };
-struct Mgr_006DC9E0_006DC9E0 { V1 V1 V1 virtual bool Get(const Key_006DC9E0_006DC9E0&, unsigned, Res_006DC9E0_006DC9E0**, int, int); };
+struct Res_006DC9E0_006DC9E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Props_006DC9E0_006DC9E0* Props(); };
+struct Mgr_006DC9E0_006DC9E0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Get(const Key_006DC9E0_006DC9E0&, unsigned, Res_006DC9E0_006DC9E0**, int, int); };
 extern Mgr_006DC9E0_006DC9E0* DAT_00b43ca8_006DC9E0;
 bool __cdecl GetFloat_006DC9E0_006DC9E0(Props_006DC9E0_006DC9E0*, unsigned, float*);
 bool __cdecl GetCurve_006DC9E0_006DC9E0(Props_006DC9E0_006DC9E0*, unsigned, void*);
@@ -78,6 +76,3 @@ void T_006DC9E0_006DC9E0::Init()
     }
 }
 #pragma code_seg()
-// submitted: wave25-a; model claude-opus-5-5
-// improves: 006DC9E0
-// submitted: noratheexplora

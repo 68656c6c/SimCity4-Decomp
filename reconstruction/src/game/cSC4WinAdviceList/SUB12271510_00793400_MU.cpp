@@ -184,4 +184,3 @@ bool cSC4WinAdviceList_00793400::DoMessage(cGZMessage *message)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

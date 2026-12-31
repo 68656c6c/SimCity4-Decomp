@@ -48,4 +48,3 @@ int Streambuf_009EB0E0_009EB0E0::xsgetn(char *dst, int n)
     return got;
 }
 #pragma code_seg()
-// submitted: noratheexplora

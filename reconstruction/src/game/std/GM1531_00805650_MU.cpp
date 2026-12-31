@@ -1,4 +1,3 @@
-//@@block 00805650
 struct TexB805_00805650 { int Release(); };
 struct Bind805_00805650 { TexB805_00805650 *p; int x[4]; ~Bind805_00805650() { if (p) p->Release(); } };
 struct Mat805_00805650 { char hdr[0x10]; Bind805_00805650 b[2]; Mat805_00805650(); };

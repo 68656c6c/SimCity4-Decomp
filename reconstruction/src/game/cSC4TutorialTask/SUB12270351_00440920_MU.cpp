@@ -61,5 +61,3 @@ int cFinder_00440920::FindNearestBuilding(const cRZRect &area)
 	return 0;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

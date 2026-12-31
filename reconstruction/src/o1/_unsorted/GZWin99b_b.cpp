@@ -8,8 +8,11 @@ template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
 template <> struct Fill<0> {};
 
 struct BaseW : Fill<0x9c / 4> { virtual bool m9c() = 0; };
-struct Painter : Fill<0x34 / 4>
-{
+struct Painter {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0;
 	virtual void m34(void *a, void *b, void *c);
 	virtual void s38(); virtual void s3c();
 	virtual void m40();
@@ -25,9 +28,9 @@ struct Ref
 
 struct SubW
 {
-	char pad_0xad[0x2c];
+	char unknown_0x00[0x2c];
 	Painter *p2c;
-	char pad_0xad2[8];
+	char unknown_0x30[8];
 	Ref m38;
 	cIGZUnknown *GetRef();
 	bool f9918B0();

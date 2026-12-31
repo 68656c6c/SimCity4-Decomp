@@ -73,7 +73,7 @@ struct G228_Svc_004B8A00 {
 };
 extern G228_Svc_004B8A00* DAT_00b43dd0;
 struct G228_004B8A00 {
- char pad_0xad[0x3c]; G228_Obj_004B8A00* obj; char pad_0x40[0x94-0x40]; char flag;
+ char unknown_0x00[0x3c]; G228_Obj_004B8A00* obj; char pad_0x40[0x94-0x40]; char flag;
  unsigned char Run(int a1, int a2, void* a3);
 };
 #pragma code_seg(".text$004B8A00")

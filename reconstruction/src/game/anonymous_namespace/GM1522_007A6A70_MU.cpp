@@ -1,4 +1,3 @@
-//@@block 007A6A70
 #include <string.h>
 #pragma intrinsic(memcpy)
 #pragma code_seg(".text$007A6A70")

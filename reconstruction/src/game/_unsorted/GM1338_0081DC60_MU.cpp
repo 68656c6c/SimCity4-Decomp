@@ -1,4 +1,3 @@
-//@@block 0081DC60
 struct G1338T_81DC_0081DC60 { void L_0046f820(int a); };
 void __cdecl F_0081da90_0081DC60(int *s);
 struct G1338S_81DC_0081DC60 {

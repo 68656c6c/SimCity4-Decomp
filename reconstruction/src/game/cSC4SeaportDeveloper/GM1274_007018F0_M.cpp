@@ -1,4 +1,3 @@
-//@@block 007018F0
 struct gm1274_I0_7018F0 { virtual void x0(); };
 struct gm1274_WA_7018F0 { virtual void a0(); };
 struct gm1274_WB_7018F0 { virtual void b0(); };

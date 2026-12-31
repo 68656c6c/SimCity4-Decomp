@@ -147,4 +147,3 @@ void cSC4BuildingDevelopmentSimulator_0069CA80::DoBuildingChanged(cISC4BuildingO
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,24 +1,22 @@
-//@@block 005B8290
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern "C" unsigned int __cdecl strlen(const char*);
 #pragma intrinsic(strlen)
-void* __cdecl FUN_0090cf54_005B8290(unsigned int);
+void *RZSTLAlloc(unsigned size);
 struct SS873_005B8290 {
     char* b; char* e; char* c;
-    __forceinline SS873_005B8290() { b = 0; e = 0; c = 0; b = (char*)FUN_0090cf54_005B8290(8); e = b; c = b + 8; *b = 0; }
+    __forceinline SS873_005B8290() { b = 0; e = 0; c = 0; b = (char*)RZSTLAlloc(8); e = b; c = b + 8; *b = 0; }
     ~SS873_005B8290();
     void assign(const char* f, const char* l, void* tag);
     void append(const char* f, const char* l, void* tag);
 };
 struct XF873_005B8290 { char a; char b; char pad[2]; float m[9]; float p[3]; float s; };
-struct Ref873_005B8290 { V1 V1 virtual void Release(); virtual void Start(int); V4 virtual void SetXF(XF873_005B8290*); };
-struct Mgr873_005B8290 { V4 V1 V1 V1 virtual bool Get(const char* n, Ref873_005B8290** r); };
+struct Ref873_005B8290 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void Start(int);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void SetXF(XF873_005B8290*); };
+struct Mgr873_005B8290 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual bool Get(const char* n, Ref873_005B8290** r); };
 extern Mgr873_005B8290* g_mgr873_005B8290;
 struct Owner873_005B8290 { char pad[0x160]; SS873_005B8290 name; };
 struct PE873_005B8290 { char pad[0x24]; Owner873_005B8290* o; void Trigger(const char* n, const cS3DVector3* pos); };
@@ -46,8 +44,7 @@ void PE873_005B8290::Trigger(const char* n, const cS3DVector3* pos)
     {
         DAT_00b22d5c_005B8290_005B8290.assign(src->b, src->e, &n);
     }
-    const char* c_149 = n;
-    DAT_00b22d5c_005B8290_005B8290.append(c_149, c_149 + strlen(c_149), &n);
+    DAT_00b22d5c_005B8290_005B8290.append(n, n + strlen(n), &n);
     Mgr873_005B8290* m = g_mgr873_005B8290;
     if (r)
     {
@@ -82,8 +79,3 @@ void PE873_005B8290::Trigger(const char* n, const cS3DVector3* pos)
     }
 }
 #pragma code_seg()
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

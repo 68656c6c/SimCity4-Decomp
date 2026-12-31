@@ -96,10 +96,6 @@ void BlockProc8D1F80(u16 *dstPixels, int pitch, const sBlk *blocks, int srcPitch
 	} while (--blocksH);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/_unsorted/F170_dxtblk.cpp
-// merge-vas: 008D1F80
-
 #pragma code_seg()
 inline u16 To4444_008D2140(u16 color)
 {
@@ -153,4 +149,3 @@ void BlockProc8D2140_008D2140(u16 *dstPixels, int pitch, const sBlk *blocks, int
 	} while (--blocksH);
 }
 #pragma code_seg()
-// merge-vas: 008D2140

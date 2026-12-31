@@ -1,4 +1,3 @@
-//@@block 0049AF70
 struct IFace { virtual void v0(); virtual void v1(); virtual void v2(); virtual bool Q(int x); };
 struct Msg { unsigned t, a, b; };
 struct Base { bool DoBase(Msg *m); };

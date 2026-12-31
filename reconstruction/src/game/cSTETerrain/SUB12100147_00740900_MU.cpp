@@ -237,8 +237,3 @@ void cSTETerrain::CalculateNormalsAndAssignCliffTextures(const cRZRect &region)
 	}
 }
 #pragma code_seg()
-// needs-merge-with: src/game/cSTETerrain/SUB12100147_00740900_MU.cpp
-// submitted: d1-a; model claude-fable-5-2
-// submitted: alfrothull; model claude-opus-5-6
-// merge-into: src/game/cSTETerrain/SUB12100147_00740900_MU.cpp
-// merge-vas: 00743B60

@@ -1,10 +1,6 @@
 #include "cIGZFramework.h"
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
-
 cIGZFramework *RZGetFramework();
 
 #include "cRZAutoRefCount.h"
@@ -23,7 +19,12 @@ struct cSvcP
 	~cSvcP();
 	operator T *() const { return p; }
 };
-struct cIStr : Fill<13> { virtual void Copy(void *dst) = 0; };
+struct cIStr {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+    virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
+    virtual void vfn_0x30() = 0;
+    virtual void Copy(void *dst) = 0; };
 struct sInfo
 {
 	cIGZUnknown *f0;
@@ -32,7 +33,7 @@ struct sInfo
 	uint32_t f40, f44;
 	char b48, b49;
 };
-struct cMapNode { char pad_0xad[0x14]; sInfo *value; };
+struct cMapNode { char unknown_0x00[0x14]; sInfo *value; };
 struct cMapIt { cMapNode *node; };
 struct cDbgMap
 {

@@ -13,4 +13,3 @@ bool cSCPropertyHolder::HasProperty(uint32_t propertyID) const
 	return false;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

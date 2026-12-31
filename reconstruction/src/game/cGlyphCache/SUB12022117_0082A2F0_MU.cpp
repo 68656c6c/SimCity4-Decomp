@@ -1,4 +1,3 @@
-//@@block 0082A2F0
 #include <hash_map>
 #include <algorithm>
 
@@ -143,5 +142,3 @@ cGlyphPos_0082A2F0 *cGlyphCache_0082A2F0::AddGlyph(unsigned long font, const cGl
     return result;
 }
 #pragma code_seg()
-
-// submitted: exp-a; model claude-opus-5-5

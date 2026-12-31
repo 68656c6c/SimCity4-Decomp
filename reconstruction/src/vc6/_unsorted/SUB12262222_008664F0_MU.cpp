@@ -11,4 +11,3 @@ void __cdecl OpScale_008664F0_008664F0(OpNode_008664F0 *n)
         n->result = (int)((__int64)args[i] * n->result / d->divisor);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

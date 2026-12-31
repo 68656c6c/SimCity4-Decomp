@@ -1,4 +1,3 @@
-//@@block 0046B830
 struct R13_0046B830 { int x0, y0, x1, y1; unsigned char tag; };
 struct Q13_0046B830 { int x0, y0, x1, y1; };
 struct N13_0046B830 { N13_0046B830* next; N13_0046B830* prev; R13_0046B830 r; };

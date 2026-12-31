@@ -1,4 +1,3 @@
-//@@block 004B6030
 #include <string>
 #include "cRZString.h"
 struct O4B6030 {

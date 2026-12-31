@@ -1,5 +1,4 @@
 // flags: eh
-//@@block 0078D330
 typedef unsigned int uint;
 extern char PTR_FUN_00a80810_0078D330;
 struct SS_0078D330 { char* b; char* e; char* c; int f;
@@ -15,8 +14,8 @@ struct Str_0078D330 { void* vt; SS_0078D330 s;
 };
 struct Url_0078D330 { Str_0078D330* FUN_008216c0(); };
 struct TC_0078d2b0_0078D330 { char FUN_0078d2b0(uint*, void*); };
-void* FUN_0090cf54_0078D330(uint);
-void FUN_0090cf63_0078D330(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 uint FUN_0090fcef_0078D330(const char*);
 char FUN_00418a40_0078D330(SS_0078D330*, const char*);
 struct TS_0078D330_0078D330 { char LoadDocument(Url_0078D330* url, void* p2); };
@@ -37,7 +36,7 @@ char TS_0078D330_0078D330::LoadDocument(Url_0078D330* url, void* p2)
         t.s.b = 0;
         t.s.e = 0;
         t.s.c = 0;
-        char* m = (char*)FUN_0090cf54_0078D330(8);
+        char* m = (char*)RZSTLAlloc(8);
         t.s.b = m;
         t.s.e = m;
         t.s.c = m + 8;
@@ -49,7 +48,7 @@ char TS_0078D330_0078D330::LoadDocument(Url_0078D330* url, void* p2)
             t.vt = &PTR_FUN_00a80810_0078D330;
             if (t.s.b)
             {
-                FUN_0090cf63_0078D330(t.s.b);
+                RZSTLFree(t.s.b);
             }
         }
         else
@@ -60,7 +59,7 @@ char TS_0078D330_0078D330::LoadDocument(Url_0078D330* url, void* p2)
     s.vt = &PTR_FUN_00a80810_0078D330;
     if (s.s.b)
     {
-        FUN_0090cf63_0078D330(s.s.b);
+        RZSTLFree(s.s.b);
     }
     return 0;
     ok:
@@ -77,7 +76,7 @@ char TS_0078D330_0078D330::LoadDocument(Url_0078D330* url, void* p2)
             u.vt = &PTR_FUN_00a80810_0078D330;
             if (u.s.b)
             {
-                FUN_0090cf63_0078D330(u.s.b);
+                RZSTLFree(u.s.b);
             }
         }
         else
@@ -104,12 +103,12 @@ char TS_0078D330_0078D330::LoadDocument(Url_0078D330* url, void* p2)
     t.vt = &PTR_FUN_00a80810_0078D330;
     if (t.s.b)
     {
-        FUN_0090cf63_0078D330(t.s.b);
+        RZSTLFree(t.s.b);
     }
     s.vt = &PTR_FUN_00a80810_0078D330;
     if (s.s.b)
     {
-        FUN_0090cf63_0078D330(s.s.b);
+        RZSTLFree(s.s.b);
     }
     return r;
 }

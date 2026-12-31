@@ -9,7 +9,7 @@ struct G124_00652980 {
     char b50;
     char pad_0x51[0x70 - 0x51];
     int n70;
-    char pad_0xad2[4];
+    char unknown_0x74[4];
     int n78;
     char pad_0x7c[0x118 - 0x7c];
     G124E8_00652980 *p118; G124E8_00652980 *p11c;
@@ -21,7 +21,7 @@ struct G124_00652980 {
     G124E48_00652980 *v36c; G124E48_00652980 *v370;
     char pad_0x374[0x378 - 0x374];
     G124Sub_00652980 sub;
-    char pad_0xad8[4];
+    char unknown_0x380[4];
     int f384, f388;
     void F6505D0();
     void F650840();

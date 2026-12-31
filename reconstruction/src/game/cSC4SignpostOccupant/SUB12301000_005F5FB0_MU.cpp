@@ -5,6 +5,7 @@
 #include "gzcom.h"
 #include "cISC43DRender.h"
 #include "cISC4PropOccupant.h"
+#include "cISC4SignpostOccupant.h"
 #pragma intrinsic(sin, cos, atan2)
 
 struct cS3DVector3_005F5FB0
@@ -150,9 +151,6 @@ template <class T> struct cGameVector_005F5FB0 : std::vector<T>
 	void resize(size_type count) { resize(count, T()); }
 };
 
-#define SLOT(n) virtual void vfn_##n();
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-
 class SC4ViewUtilities_005F5FB0
 {
 public:
@@ -175,7 +173,8 @@ struct sLineArea_005F5FB0
 class cISC4SignpostLine_005F5FB0
 {
 public:
-	SLOT4(0x0) SLOT(0x10)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual void GetSize(sLineSize_005F5FB0 *size);                // +0x14
 	virtual void GetTextureArea(sLineArea_005F5FB0 *area);         // +0x18
 };
@@ -188,27 +187,40 @@ struct cSignpostLineRef_005F5FB0
 class cIS3DModelInstance
 {
 public:
-	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT(0x30)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30();
 	virtual uint32_t GetHighlight();                      // +0x34
 };
 class cISC4Occupant_005F5FB0
 {
 public:
-	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual bool IsFlagSet(uint32_t flag);                // +0x80
 };
 class cISC4OccupantManager_005F5FB0
 {
 public:
-	SLOT4(0x0) SLOT4(0x1) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
 	virtual void vfn_0x60(cISC4Occupant_005F5FB0 *occupant, int);
 };
 extern cISC4OccupantManager_005F5FB0 *DAT_00b43d0c_005F5FB0;
 extern cISC43DRender *DAT_00b43dd0_005F5FB0;
 
-// bases laid out as in the constructor 005F5510
-class cISC4SignpostOccupant_005F5FB0 { public: SLOT(0x00) };
-class cPropInterface1_005F5FB0 { public: SLOT(0x00) };
+class cPropInterface1_005F5FB0 { public: virtual void vfn_0x00(); };
 class cSC4PropOccupant_005F5FB0 : public cISC4PropOccupant, public cPropInterface1_005F5FB0, public cISC4Occupant_005F5FB0
 {
 public:
@@ -223,7 +235,7 @@ public:
 	char pad_0x08[0x2c - 0x08];
 };
 
-class cSC4SignpostOccupant_005F5FB0 : public cISC4SignpostOccupant_005F5FB0, public cSC4PropOccupant_005F5FB0, public cS3DModelInstanceBasic_005F5FB0
+class cSC4SignpostOccupant_005F5FB0 : public cISC4SignpostOccupant, public cSC4PropOccupant_005F5FB0, public cS3DModelInstanceBasic_005F5FB0
 {
 public:
 	void RebuildModel();
@@ -396,4 +408,3 @@ void cSC4SignpostOccupant_005F5FB0::RebuildModel()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

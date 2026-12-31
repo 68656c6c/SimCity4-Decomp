@@ -1,23 +1,26 @@
-//@@block 00603040
 typedef unsigned int uint;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Str2_00603040 { int x[5]; Str2_00603040(char*); ~Str2_00603040(); };
 struct Key { uint type; uint group; uint inst; };
-struct Res_00603040 { V1 V1 virtual void f2(); V1 V1 V1 virtual int f6(); virtual int f7(); };
-struct Db_00603040 { V4 virtual char f4(Key*,uint,Res_00603040**,int,int); };
-struct Lm_00603040 { V4 V1 V1 V1 virtual int f7(); };
+struct Res_00603040 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void f2(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual int f6(); virtual int f7(); };
+struct Db_00603040 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual char f4(Key*,uint,Res_00603040**,int,int); };
+struct Lm_00603040 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int f7(); };
 struct Out_00603040 {
-  V1 V1 V1 virtual void f3(int,int);
-  V4 V4 V1 V1 V1 virtual void f15(int);
-  V4 virtual void f20(int,Str2_00603040*);
-  V1 V1 virtual int f23(Str2_00603040*,int,int);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void f3(int,int);
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+  virtual void f15(int);
+  virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void f20(int,Str2_00603040*);
+  virtual void vfn_0x54(); virtual void vfn_0x58(); virtual int f23(Str2_00603040*,int,int);
 };
-struct Flt_00603040 { V4 V4 V1 virtual char f9(Out_00603040*,Out_00603040*); };
+struct Flt_00603040 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual char f9(Out_00603040*,Out_00603040*); };
 extern Db_00603040* DAT_00b43ca8_00603040;
 extern Flt_00603040* DAT_00b43cdc_00603040;
 extern char DAT_00aa6e70_00603040[];
@@ -84,9 +87,3 @@ fail:
   return ok;
 }
 #pragma code_seg()
-
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

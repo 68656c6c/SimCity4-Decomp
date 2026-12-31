@@ -3,7 +3,7 @@ struct G108M_00643510 { int pad; void *root; void Clear(); };
 struct G108S_00643510 { void Dtor(); };
 void G108Del_00643510(void *p);
 struct G108C_00643510 {
-    char pad_0xad0[0x24];
+    char unknown_0x00[0x24];
     void *buf;
     int pad1[2];
     G108El_00643510 *begin, *end;

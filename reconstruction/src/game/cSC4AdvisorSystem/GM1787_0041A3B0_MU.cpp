@@ -1,4 +1,3 @@
-//@@block 0041A3B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,9 +8,14 @@
 struct RC41_0041A3B0 { virtual void QI_0041A3B0(); virtual void AddRef(); virtual void Release(); };
 struct Lsn41_0041A3B0 { int vt; };
 struct Win41_0041A3B0 : RC41_0041A3B0 { V1 virtual void Show(); V16 V8 V1 virtual void F78(); V2 virtual void SetText(const void* s); V8 V4 V1 virtual void SetId(int id); V8 V2 virtual void SetFlag(int f); };
-struct Tmr41_0041A3B0 : RC41_0041A3B0 { V4 virtual void Set(void (*cb)(), Win41_0041A3B0* w, int z); };
-struct Msg41_0041A3B0 { V4 V2 virtual void Unreg(Lsn41_0041A3B0* l, unsigned id); };
-struct Snd41_0041A3B0 { V4 virtual void Play(unsigned id); V2 V1 virtual void Stop(Lsn41_0041A3B0* l, int z); };
+struct Tmr41_0041A3B0 : RC41_0041A3B0 {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Set(void (*cb)(), Win41_0041A3B0* w, int z); };
+struct Msg41_0041A3B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Unreg(Lsn41_0041A3B0* l, unsigned id); };
+struct Snd41_0041A3B0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void Play(unsigned id); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void Stop(Lsn41_0041A3B0* l, int z); };
 struct Obj7d70_0041A3B0 { void F(); };   // 0x4B7D70
 struct App41_0041A3B0 { V16 V4 V1 virtual bool Flag(); V16 V8 V2 V1 virtual Obj7d70_0041A3B0* Get(int z); };
 extern Msg41_0041A3B0* g_msg_b43ccc_0041A3B0;
@@ -20,7 +24,14 @@ extern App41_0041A3B0* g_app_b43c94_0041A3B0;
 extern const char str_a8299c_0041A3B0[];
 void cb_417af0_0041A3B0();
 struct C41_0041A3B0 {
-    V16 V8 V4 virtual void Close();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void Close();
     Lsn41_0041A3B0 l4;
     char pad_0x8[0x29 - 8]; bool f29; char pad_0x2a[0x58 - 0x2a];
     Win41_0041A3B0* f58; RC41_0041A3B0* f5c; int f60; Tmr41_0041A3B0* f64;

@@ -1,4 +1,3 @@
-//@@block 00518A40
 #include <list>
 struct E_518A40_00518A40 { int x; };
 struct O_518A40_00518A40 {

@@ -170,4 +170,3 @@ double cSC4NeighborsSimulator_006D3250::GetDealCost(uint32_t type, double amount
 	return price * amount;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -110,4 +110,3 @@ void DescribeDemand_004CD820(int x, int z, cRZString &description)
 	description.append(text);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

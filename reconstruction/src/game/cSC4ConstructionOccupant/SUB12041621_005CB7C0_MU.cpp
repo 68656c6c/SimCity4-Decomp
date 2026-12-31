@@ -56,4 +56,3 @@ void Occ_B7C0_005CB7C0::DoRotationChange(int a)
     }
 }
 #pragma code_seg()
-// submitted: draft2-c; model claude-opus-5-5

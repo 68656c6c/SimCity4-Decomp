@@ -1,20 +1,24 @@
 #include <vector>
 struct Elem24_0065D810 { char d[24]; };
-//@@block 0065D810
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 
 struct Tex_0065D810 { void Release(); };
 struct Key { long type; unsigned group; unsigned inst; };
-struct TexFactory_0065D810 { V4 V1 V1 virtual void Get(Key* k, Tex_0065D810** out); };
+struct TexFactory_0065D810 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Get(Key* k, Tex_0065D810** out); };
 struct Srv_0065D810 { TexFactory_0065D810* p; int Dtor(); };
-struct Fw_0065D810 { V4 V1 virtual void QI(int a, int b, TexFactory_0065D810** out); };
-struct Obj_0065D810 { V1 V1 virtual void Rel(); V1 virtual void Init(void* a); virtual void Make(int a, Obj_0065D810** out); };
-struct Mgr_0065D810 { V1 V1 V1 virtual char Find(Key* k, int id, Obj_0065D810** out, int a, bool b); };
+struct Fw_0065D810 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void QI(int a, int b, TexFactory_0065D810** out); };
+struct Obj_0065D810 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Rel(); virtual void vfn_0x0c(); virtual void Init(void* a); virtual void Make(int a, Obj_0065D810** out); };
+struct Mgr_0065D810 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Find(Key* k, int id, Obj_0065D810** out, int a, bool b); };
 struct Rec_0065D810 { int f[0x100]; };
 
 extern "C" Fw_0065D810* FUN_008793ec_0065D810();
@@ -35,21 +39,21 @@ struct cSC4UndergroundOccupant_0065D810 {
   V4
   virtual int GetModelInstanceOffset_0065D810();                  // 105
 
-  char pad_0xad004[0xf8];
+  char unknown_0x04[0xf8];
   unsigned type;                             // fc
-  char pad_0xad100[0x78];
+  char unknown_0x100[0x78];
   Tex_0065D810* t178;
-  char pad_0xad17c[0x34];
+  char unknown_0x17c[0x34];
   Tex_0065D810* t1b0;
-  char pad_0xad1b4[0x18];
+  char unknown_0x1b4[0x18];
   Tex_0065D810* t[6];                            // 1cc
   std::vector<Elem24_0065D810> v1;               // 1e4
   std::vector<Elem24_0065D810> v2;                               // 1f0
-  char pad_0xad1fc[0x47];
+  char unknown_0x1fc[0x47];
   Obj_0065D810* o244;
-  char pad_0xad248[0x1a];
+  char unknown_0x248[0x1a];
   char m262;
-  char pad_0xad263[9];
+  char unknown_0x263[9];
   Rec_0065D810* rec;                             // 26c
 
   unsigned char Piece_0065D810(int a, int b, std::vector<Elem24_0065D810>* v, int c, int d, int e, int f, unsigned char g, int h, int i, int j, int k);
@@ -324,15 +328,3 @@ void cSC4UndergroundOccupant_0065D810::CreateUndergroundModel(int a1, char a2, c
     srv.Dtor();
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-// submitted: wave10-c; model claude-opus-5-5
-// improves: 0065D810
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

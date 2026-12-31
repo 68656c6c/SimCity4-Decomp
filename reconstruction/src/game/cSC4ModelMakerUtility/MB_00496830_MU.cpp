@@ -146,6 +146,3 @@ void GetModelInstanceIDs(std::vector<uint32_t> &instances, std::vector<float> *o
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4ModelMakerUtility/MB_00496830_MU.cpp
-// merge-vas: 00496C90

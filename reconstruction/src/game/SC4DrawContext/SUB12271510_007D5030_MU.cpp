@@ -92,4 +92,3 @@ void SC4DrawContext_007D5030::DrawBoundingBox(const cS3DBoundingBox_007D5030 &bo
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

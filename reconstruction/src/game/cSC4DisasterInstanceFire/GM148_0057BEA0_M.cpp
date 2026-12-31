@@ -4,7 +4,7 @@ struct G148_M_0057BEA0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual
 extern G148_M_0057BEA0* DAT_00b43cec;
 struct G148_N_0057BEA0 { G148_N_0057BEA0* next; G148_N_0057BEA0* prev; G148_E_0057BEA0* val; };
 struct G148_C_0057BEA0 {
-    char pad_0xad[0x54];
+    char unknown_0x00[0x54];
     bool f54;
     char pad_0x55[0xe0-0x55];
     G148_N_0057BEA0* lst;

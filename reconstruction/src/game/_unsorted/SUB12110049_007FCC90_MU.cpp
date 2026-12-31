@@ -1,7 +1,7 @@
 #include "cS3DVector3.h"
 
 struct Xf_007FCC90_007FCC90 {
-    char pad_0xad[0x3c];
+    char unknown_0x00[0x3c];
     float m[3][3];
     cS3DVector3 t;
     float s;
@@ -17,4 +17,3 @@ void Xf_007FCC90_007FCC90::Apply(cS3DVector3 &p)
     p += t;
 }
 #pragma code_seg()
-// submitted: c1-a; model opus

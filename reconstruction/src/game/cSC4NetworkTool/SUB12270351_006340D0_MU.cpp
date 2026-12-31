@@ -147,4 +147,3 @@ void cSC4NetworkTool_006340D0::SolveCells(CellSet_006340D0 &open, CellSet_006340
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

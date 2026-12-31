@@ -1,4 +1,3 @@
-//@@block 006D6E10
 
 
 
@@ -121,7 +120,7 @@
 
 
 struct R16_006D6E10 { int a, b, c, d; };
-struct PF_006D6E10 { char pad_0xad[0x18]; R16_006D6E10 r; void SetStartRect(R16_006D6E10 v); };
+struct PF_006D6E10 { char unknown_0x00[0x18]; R16_006D6E10 r; void SetStartRect(R16_006D6E10 v); };
 #pragma code_seg(".text$006D6E10")
 void PF_006D6E10::SetStartRect(R16_006D6E10 v) { r = v; }
 

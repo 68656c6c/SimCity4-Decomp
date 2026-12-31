@@ -4,4 +4,3 @@
 #include <deque>
 struct E_7DDAA0 { float x, y, z; E_7DDAA0(const E_7DDAA0 &o) : x(o.x), y(o.y), z(o.z) {} };
 template void std::deque<E_7DDAA0>::_M_push_back_aux_v(const E_7DDAA0 &);
-// submitted: ploppable-llama; model claude-opus-5-5

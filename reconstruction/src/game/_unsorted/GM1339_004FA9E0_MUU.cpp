@@ -1,5 +1,3 @@
-//@@block 004FA9E0
-void *__cdecl New_004FA9E0_5e55e0_004FA9E0_004FA9E0(unsigned n);
 struct B1_004FA9E0_004FA9E0_004FA9E0 { virtual void a0_004FA9E0_004FA9E0(); virtual void AddRef(); };
 struct B2_004FA9E0_004FA9E0_004FA9E0 { virtual void b0_004FA9E0_004FA9E0(); };
 struct B_004FA9E0_004FA9E0_004FA9E0 : B1_004FA9E0_004FA9E0_004FA9E0, B2_004FA9E0_004FA9E0_004FA9E0 { int x; B_004FA9E0_004FA9E0_004FA9E0(); };
@@ -7,7 +5,7 @@ struct D_004FA9E0_004FA9E0_004FA9E0 : B_004FA9E0_004FA9E0_004FA9E0 {
     D_004FA9E0_004FA9E0_004FA9E0() {}
     virtual void a0_004FA9E0_004FA9E0();
     virtual void b0_004FA9E0_004FA9E0();
-    static void *operator new(unsigned n) { return New_004FA9E0_5e55e0_004FA9E0_004FA9E0(n); }
+    static void *operator new(unsigned n) { return ::operator new(n); }
 };
 extern void *DAT_00b21af4_004FA9E0_004FA9E0;
 struct cSC4AircraftManager {

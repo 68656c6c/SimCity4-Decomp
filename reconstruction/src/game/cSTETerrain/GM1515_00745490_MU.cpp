@@ -1,4 +1,3 @@
-//@@block 00745490
 struct Seg_745_00745490;
 struct Strm_745_00745490 {
     virtual void a0_00745490(); virtual void a1_00745490(); virtual void a2(); virtual void a3_00745490();
@@ -13,8 +12,8 @@ struct AutoLoad_745_00745490 {
     ~AutoLoad_745_00745490();
 };
 struct Terrain_745_00745490 {
-    char pad[0x18]; int mode; char pad_0xad2[0x1c]; unsigned int w; unsigned int h;
-    char pad_0xad3[0x1c]; unsigned int cells; char pad_0xad4[0x10]; float f70, f74, f78;
+    char pad[0x18]; int mode; char unknown_0x1c[0x1c]; unsigned int w; unsigned int h;
+    char unknown_0x40[0x1c]; unsigned int cells; char unknown_0x60[0x10]; float f70, f74, f78;
     bool LoadMiscTerrainData(Seg_745_00745490 *seg);
 };
 #pragma code_seg(".text$00745490")

@@ -1,4 +1,3 @@
-//@@block 0081CDA0
 #include <string.h>
 #include <string>
 #include <vector>
@@ -80,4 +79,3 @@ int cRZHTTPClient_0081CDA0::Request(int method, const cRZString &url, const cRZS
 	return request;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

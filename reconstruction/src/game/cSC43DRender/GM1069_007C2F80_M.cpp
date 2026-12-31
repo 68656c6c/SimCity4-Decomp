@@ -1,4 +1,3 @@
-//@@block 007C2F80
 #include "cS3DVector3.h"
 
 struct cSC4ViewportZ { float ProjectPointToViewportZ(const cS3DVector3&); };

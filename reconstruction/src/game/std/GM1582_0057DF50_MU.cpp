@@ -1,4 +1,3 @@
-//@@block 0057DF50
 struct N57_0057DF50 { N57_0057DF50* next; N57_0057DF50* prev; };
 struct It57_0057DF50 { N57_0057DF50* p; It57_0057DF50() {} It57_0057DF50(N57_0057DF50* q) : p(q) {} It57_0057DF50(const It57_0057DF50& o) : p(o.p) {} };
 struct L57_0057DF50 {

@@ -1,4 +1,3 @@
-//@@block 005FC210
 #include <vector>
 struct cISC4Lua_005FC210 {
     virtual void v00_005FC210(); virtual void v01_005FC210(); virtual void v02_005FC210(); virtual void v03_005FC210();
@@ -60,4 +59,3 @@ bool GetIntArray_005FC210(cISC4Lua_005FC210 *L, UIntVector_005FC210 &v, int idx)
     return false;
 }
 #pragma code_seg()
-// submitted: wave28-a; model claude-opus-5-5

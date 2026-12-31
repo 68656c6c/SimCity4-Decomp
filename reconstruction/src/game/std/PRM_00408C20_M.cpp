@@ -2,4 +2,3 @@
 #include <string>
 
 template std::string &std::string::append(const std::string &);
-// submitted: 68656c6c; model claude-opus-5-6

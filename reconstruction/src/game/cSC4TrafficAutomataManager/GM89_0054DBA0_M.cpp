@@ -4,7 +4,7 @@ struct G89V_G_0054DBA0 { virtual void d0(); virtual void d1(); virtual void d2()
 extern G89V_G_0054DBA0 *DAT_00b43cec;
 void __cdecl F005066b0_89V();
 struct G89V_D_0054DBA0 {
-    char pad_0xad[0x34]; char init;
+    char unknown_0x00[0x34]; char init;
     char pad_0x35[0xa88 - 0x35];
     G89V_R_0054DBA0 *r;
     char pad_0xa8c[0xa9c - 0xa8c];

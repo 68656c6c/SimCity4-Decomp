@@ -1,4 +1,3 @@
-//@@block 006DB400
 #include <list>
 struct G191_006DB400_006DB400 : std::list<int> {
 	typedef std::list<int>::iterator It;

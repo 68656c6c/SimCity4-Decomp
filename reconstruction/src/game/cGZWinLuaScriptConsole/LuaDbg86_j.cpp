@@ -43,8 +43,10 @@ __forceinline void FreeNode2(void *p)
 	gMemSvc8B2->Free(p);
 }
 
-struct cIMsg4 : Fill<4> { virtual uint32_t GetType() = 0; };
-struct B0y { virtual void v0(); char pad_0xad[0x124]; };
+struct cIMsg4 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual uint32_t GetType() = 0; };
+struct B0y { virtual void v0(); char unknown_0x04[0x124]; };
 struct SecY { virtual void s0(); virtual bool OnMsg(cIMsg4 *m); };
 struct DbgWin2 : B0y, SecY
 {
@@ -55,7 +57,7 @@ struct WinYB : Fill<155> { virtual void s155() = 0; };
 struct Inner5880 { void B8b5880(int v); };
 struct WinY : WinYB
 {
-	char pad_0xad[0x128];
+	char unknown_0x04[0x128];
 	Inner5880 *f12c;
 	int pad130;
 	int f134;
@@ -107,5 +109,3 @@ void WinW::F8B69A0(int a)
 	Fn8b66e0(a, Obj2c());
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cGZWinLuaScriptConsole/LuaDbg86_j.cpp

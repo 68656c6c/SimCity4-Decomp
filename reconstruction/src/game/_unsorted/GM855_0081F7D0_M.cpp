@@ -1,4 +1,3 @@
-//@@block 0081F7D0
 struct WC81F { unsigned style; void *proc; int cbCls; int cbWnd; void *hInst; void *hIcon; void *hCur; void *hbr; const char *menu; const char *cls; };
 extern "C" {
 __declspec(dllimport) void *__stdcall GetModuleHandleA(const char *);
@@ -10,14 +9,13 @@ __declspec(dllimport) unsigned short __stdcall RegisterClassA(const WC81F *);
 __declspec(dllimport) void *__stdcall CreateWindowExA(unsigned, const char *, const char *, unsigned, int, int, int, int, void *, void *, void *, void *);
 __declspec(dllimport) long __stdcall SetWindowLongA(void *, int, long);
 }
-void *__cdecl FUN_005e55e0(unsigned);
 long __stdcall FUN_0081f770(void *, unsigned, unsigned, long);
-struct Sock81F { char pad_0xad[0x58]; void **x58; char Create(); };
+struct Sock81F { char unknown_0x00[0x58]; void **x58; char Create(); };
 #pragma code_seg(".text$0081F7D0")
 char Sock81F::Create()
 {
     if (!x58) {
-        x58 = (void **)FUN_005e55e0(4);
+        x58 = (void **)operator new(4);
         void *hi = GetModuleHandleA(0);
         WC81F wc;
         if (!GetClassInfoA(hi, "SocketWindowClass", &wc)) {

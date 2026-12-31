@@ -1,16 +1,15 @@
 #include <set>
 #include "cIGZCommandServer.h"
 struct MiscIdLess_005C7F40 { bool operator()(unsigned long a, unsigned long b) const { return a < b; } };
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-struct cIGZMessageServer2_005C7F40 { V1 V1 virtual void Release(); V1 V1 V1 virtual bool RemoveNotification(void* target, unsigned long id); };
-struct cRZAutoMsg2Notification_005C7F40 { char pad_0xad[0xc]; void RemoveAllNotifications(void* target, cIGZMessageServer2_005C7F40* srv); };
+struct cIGZMessageServer2_005C7F40 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual bool RemoveNotification(void* target, unsigned long id); };
+struct cRZAutoMsg2Notification_005C7F40 { char unknown_0x00[0xc]; void RemoveAllNotifications(void* target, cIGZMessageServer2_005C7F40* srv); };
 struct cGZMiscCommandSystemSupport_005C7F40 {
     void* vt;
     int f4;
     bool init;
-    char pad_0xad9[3];
+    char unknown_0x09[3];
     cRZAutoMsg2Notification_005C7F40 notif;
     cIGZCommandServer* cmds;
     cIGZMessageServer2_005C7F40* msgs;
@@ -73,4 +72,3 @@ bool cGZMiscCommandSystemSupport_005C7F40::Shutdown()
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

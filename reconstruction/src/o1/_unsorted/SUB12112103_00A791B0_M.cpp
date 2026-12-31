@@ -8,4 +8,3 @@ struct G_00A791B0 { A_00A791B0 a; B_00A791B0 b; };
 #pragma code_seg(".text$00A791B0")
 __declspec(selectany) G_00A791B0 g_00A791B0;
 #pragma code_seg()
-// submitted: dt-a; model opus

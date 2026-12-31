@@ -1,6 +1,4 @@
 // flags: o1
-#define FLD(t, o) (*(t *)((char *)this + (o)))
-#define VF(t, o) (*(t *)((char *)this + (o)))
 #define AT(t, p, o) (*(t *)((char *)(p) + (o)))
 
 template <int N> struct Idx {};
@@ -40,6 +38,9 @@ struct ListX
 	void ReleaseCapture();   // 0x0099BE1E
 	void CaptureMouse();   // 0x0099BDFE
 	void *Child92AE();   // 0x009C92AE
+	char unknown_0x00[0xf8]; int field_0xf8; char unknown_0xfc[0x4]; int field_0x100; int field_0x104; char unknown_0x108[0x7];
+	char field_0x10f; char unknown_0x110[0xc]; char field_0x11c; char unknown_0x11d[0x3]; int field_0x120; char unknown_0x124[0xb];
+	signed char field_0x12f; char unknown_0x130[0x31]; char field_0x161;
 };
 struct MsgX { int type; int x; int z; int flags; };
 
@@ -49,9 +50,9 @@ bool ListX::GZOnMouseUpL(int x, int z, unsigned flags)
 {
 	if (HasCapture())
 	{
-		if (FLD(char, 0x10f))
+		if (field_0x10f)
 		{
-			if (FLD(char, 0x161) != 0 || vcall<0x1e4, bool>(this, x, z))
+			if (field_0x161 != 0 || vcall<0x1e4, bool>(this, x, z))
 			{
 				void *child = Child92AE();
 				if (child)
@@ -60,7 +61,7 @@ bool ListX::GZOnMouseUpL(int x, int z, unsigned flags)
 					int pz = z;
 					void *win = vcall<0xc, void *>(child);
 					vcall<0xf4, void>(this, win, &px, &pz);
-					if (FLD(char, 0x161) != 0 || (px >= 0 && pz >= 0 && px < vcall<0xa4, int>(win) && pz < vcall<0xa8, int>(win)))
+					if (field_0x161 != 0 || (px >= 0 && pz >= 0 && px < vcall<0xa4, int>(win) && pz < vcall<0xa8, int>(win)))
 					{
 						MsgX m;
 						m.x = px;
@@ -68,23 +69,23 @@ bool ListX::GZOnMouseUpL(int x, int z, unsigned flags)
 						m.type = 0xa;
 						m.flags = flags;
 						bool r;
-						if (FLD(char, 0x161))
+						if (field_0x161)
 							vcall<0x74, void>(RZGetBtnWinMgrX(), win);
 						r = vcall<0xc, bool>(win, &m);
-						FLD(char, 0x161) = vcall<0x70, void *>(RZGetBtnWinMgrX()) != win;
+						field_0x161 = vcall<0x70, void *>(RZGetBtnWinMgrX()) != win;
 						CaptureMouse();
 						return r;
 					}
 				}
 			}
 		}
-		if (!FLD(char, 0x10f))
+		if (!field_0x10f)
 			ReleaseCapture();
-		if (FLD(char, 0x11c))
+		if (field_0x11c)
 		{
 			vcall<0x294, void>(this);
-			FLD(int, 0x120) = -1;
-			FLD(char, 0x11c) = 0;
+			field_0x120 = -1;
+			field_0x11c = 0;
 		}
 	}
 	return true;
@@ -93,9 +94,9 @@ bool ListX::GZOnMouseUpL(int x, int z, unsigned flags)
 #pragma code_seg(".text$009C9769")
 bool ListX::GZOnMouseMove(int x, int z, unsigned flags)
 {
-	if (HasCapture() && FLD(char, 0x10f))
+	if (HasCapture() && field_0x10f)
 	{
-		if (FLD(char, 0x161) != 0 || vcall<0x1e4, bool>(this, x, z))
+		if (field_0x161 != 0 || vcall<0x1e4, bool>(this, x, z))
 		{
 			void *child = Child92AE();
 			if (child)
@@ -104,23 +105,23 @@ bool ListX::GZOnMouseMove(int x, int z, unsigned flags)
 				int pz = z;
 				void *win = vcall<0xc, void *>(child);
 				vcall<0xf4, void>(this, win, &px, &pz);
-				if (FLD(char, 0x161) != 0 || (px >= 0 && pz >= 0 && px < vcall<0xa4, int>(win) && pz < vcall<0xa8, int>(win)))
+				if (field_0x161 != 0 || (px >= 0 && pz >= 0 && px < vcall<0xa4, int>(win) && pz < vcall<0xa8, int>(win)))
 				{
 					MsgX m;
-					if (FLD(char, 0x161))
+					if (field_0x161)
 						vcall<0x74, void>(RZGetBtnWinMgrX(), win);
 					m.x = px;
 					m.z = pz;
 					m.flags = flags;
 					m.type = 0xd;
 					bool r = vcall<0xc, bool>(win, &m);
-					FLD(char, 0x161) = vcall<0x70, void *>(RZGetBtnWinMgrX()) == win;
+					field_0x161 = vcall<0x70, void *>(RZGetBtnWinMgrX()) == win;
 					CaptureMouse();
 					return r;
 				}
 			}
-			int dx = (z - FLD(signed char, 0x12f)) / FLD(int, 0x104) + FLD(int, 0x100);
-			if (FLD(int, 0xf8) != dx)
+			int dx = (z - field_0x12f) / field_0x104 + field_0x100;
+			if (field_0xf8 != dx)
 			{
 				void *sec = (char *)this + 0xd8;
 				if (dx < vcall<0x78, int>(sec))
@@ -132,5 +133,3 @@ bool ListX::GZOnMouseMove(int x, int z, unsigned flags)
 }
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/o1/cGZWinListBox/D8_listbox.cpp

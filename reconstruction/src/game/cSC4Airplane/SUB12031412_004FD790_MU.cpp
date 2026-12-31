@@ -1,13 +1,19 @@
 // NM 004FD790 EvaluateClearance: orig 268 B, ours 268 B; clean (no volatile) rewrite, sbs 28 (best draft prmb uses a volatile pos read, sbs 21). Remaining: original keeps pos in ebp, spills this, and puts i in pos's home slot; ours keeps this in ebp. dw/self/order/ilocal/twice variants no help
-//@@block 004FD790
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct ETerrain_004FD790 { V4 V4 V1 V1 V1 virtual char IsWater(float x, float z); };
-struct EWater_004FD790 { V4 V1 V1 virtual float Height(int a, float x, float z); };
-struct EProv_004FD790 { V4 V4 V1 virtual EWater_004FD790 *Get(); };
+struct ETerrain_004FD790 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual char IsWater(float x, float z); };
+struct EWater_004FD790 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual float Height(int a, float x, float z); };
+struct EProv_004FD790 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual EWater_004FD790 *Get(); };
 extern EProv_004FD790 *DAT_00b43d1c_004FD790;
 extern ETerrain_004FD790 *DAT_00b43cf4_004FD790;
 struct cSC4Airplane_004FD790 {
@@ -40,4 +46,3 @@ float cSC4Airplane_004FD790::EvaluateClearance(cS3DVector3 *pos, cS3DVector3 *di
     }
     return best;
 }
-// submitted: wave17-g; model claude-opus-5-5

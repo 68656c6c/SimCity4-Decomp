@@ -31,4 +31,3 @@ void cSC4PowerLineTool_0064EFE0::ComputePolePosition(int x, int z, cS3DVector3 &
 	position.y = highest + 0.5f;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -49,4 +49,3 @@ SC4AudioPreferences_00449010::SC4AudioPreferences_00449010()
 	RZMemSet_00449010(flags46, true, sizeof(flags46));
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

@@ -1,4 +1,3 @@
-//@@block 0069EE50
 struct __declspec(novtable) G1271_I69E { virtual void x0(); };
 struct G1271_A69E { virtual void a0(); G1271_A69E() {} };
 struct G1271_B69E { virtual void b0(); G1271_B69E() {} };

@@ -1,5 +1,4 @@
-//@@block 00638710
-struct Cell638710_00638710 { char pad_0xad[0x56]; char ok; };
+struct Cell638710_00638710 { char unknown_0x00[0x56]; char ok; };
 struct Pt638710_00638710 { int x, y; };
 struct Map638710_00638710 {
     virtual void a0_00638710(); virtual void a1_00638710(); virtual void a2(); virtual void a3_00638710(); virtual void a4_00638710(); virtual void a5_00638710(); virtual void a6_00638710(); virtual void a7_00638710();

@@ -26,6 +26,3 @@ bool Fn_005d4a20_005D4A20(MemInfo4A20_005D4A20* o)
     return false;
 }
 #pragma code_seg()
-// submitted: wave7-a; model claude-opus-5-5
-// fixes-bug: best draft tests an uninitialised local 'have' instead of the GetProcessMemoryInfo pointer
-// submitted: ploppable-llama; model claude-opus-5-5

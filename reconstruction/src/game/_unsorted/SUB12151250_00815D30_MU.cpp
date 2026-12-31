@@ -4,8 +4,8 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 typedef unsigned int uint;
-extern "C" void* FUN_0090cf54_00815D30(uint);
-extern "C" void FUN_0090cf63_00815D30(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 extern void* const vt_a80810_00815D30[];
 struct StdStr_00815D30 {
     char* b; char* e; char* c;
@@ -18,11 +18,11 @@ struct RZStr_00815D30 {
     const void* vt; StdStr_00815D30 s; int rc;
     __forceinline RZStr_00815D30() {
         s.b = 0; s.e = 0; s.c = 0;
-        char* p = (char*)FUN_0090cf54_00815D30(8);
+        char* p = (char*)RZSTLAlloc(8);
         s.b = p; s.e = p; s.c = p + 8; *p = 0;
         vt = vt_a80810_00815D30; rc = 0;
     }
-    inline ~RZStr_00815D30() { vt = vt_a80810_00815D30; if (s.b) FUN_0090cf63_00815D30(s.b); }
+    inline ~RZStr_00815D30() { vt = vt_a80810_00815D30; if (s.b) RZSTLFree(s.b); }
     void Destroy();
 };
 struct RZStrCopy_00815D30 {
@@ -56,23 +56,24 @@ struct RZThread_00815D30 {
     ~RZThread_00815D30();
 };
 struct Msg_00815D30 {
-    V1
+    virtual void vfn_0x00();
     virtual void AddRef();
     virtual void Release();
-    V1 V1
+    virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void SetType(uint);
-    V4 V1
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28();
     virtual void SetData1(int);
     virtual void SetVoid(void*);
-    V1 V1 V1
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void SetData2(int);
-    V4
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
     virtual void SetBool(int);
     char pad_0x4[0x28];
     Msg_00815D30();
     void* operator new(uint);
 };
-struct Sink_00815D30 { V1 V1 V1 virtual void Post(Msg_00815D30*); };
+struct Sink_00815D30 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Post(Msg_00815D30*); };
 uint __stdcall FtpThreadProc_00815D30(void*);
 bool IsNumeric_00815D30(const char*);
 uint ParseIP_00815D30(const char*);
@@ -223,4 +224,3 @@ done:
     busy = false;
     return r;
 }
-// submitted: ploppable-llama; model claude-opus-5-5

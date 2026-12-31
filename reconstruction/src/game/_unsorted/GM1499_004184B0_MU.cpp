@@ -1,4 +1,3 @@
-//@@block 004184B0
 #include <string>
 #include <ctype.h>
 #include "cRZString.h"

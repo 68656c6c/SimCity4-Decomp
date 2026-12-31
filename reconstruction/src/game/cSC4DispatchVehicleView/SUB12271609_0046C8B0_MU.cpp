@@ -399,4 +399,3 @@ void cSC4DispatchVehicleView_0046C8B0::BuildCallNumberDisplay(TrackInfo_0046C8B0
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -168,10 +168,13 @@ struct cISC4Occupant_00720430
 {
 	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release();
 	virtual cISCPropertyHolder_00720430 *AsPropertyHolder();                // +0x0c
-	V4 V1 V1 V1
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual bool GetBoundingCityCells(cRZRect &rect);                // +0x2c
-	V1 V1 V1
-	virtual void vfn_0x3c(); V4 V1
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c();
+	    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	    virtual void vfn_0x50();
 	virtual void GetCell(int &cellX, int &cellZ);                  // +0x54
 };
 typedef std::list<cISC4Occupant_00720430 *, OccupantListAlloc_00720430<cISC4Occupant_00720430 *> > OccupantList_00720430;
@@ -200,16 +203,23 @@ struct cLotIterator_00720430
 };
 struct cISC4LotManager_00720430
 {
-	V4 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cISC4Occupant_00720430 *GetLot(int cellX, int cellZ, bool);     // +0x18
-	V4 V4
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual cLotIterator_00720430 *CreateLotIterator();                     // +0x3c
 	virtual uint32_t GetLotCount();                                // +0x40
 };
 extern cISC4LotManager_00720430 *gLotManager_00720430;                               // 0xB43D08
 
 typedef std::list<cISC4NeighborConnection *, ConnectionListAlloc_00720430<cISC4NeighborConnection *> > NeighborConnectionList_00720430;
-struct cISC4NetworkManager_00720430 { V16 virtual void GetAllConnections(NeighborConnectionList_00720430 &connections); };   // +0x40
+struct cISC4NetworkManager_00720430 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void GetAllConnections(NeighborConnectionList_00720430 &connections); };   // +0x40
 extern cISC4NetworkManager_00720430 *gNetworkManager_00720430;                       // 0xB43D8C
 
 struct cISC4OccupantManager_00720430
@@ -292,7 +302,11 @@ struct tCellXZ_00720430
 	tCellXZ_00720430(const tCellXZ_00720430 &other) : x(other.x), z(other.z) {}
 };
 struct cSC4ResponseCurve_00720430 { float GetValue(float x); };             // 0x5F4250
-struct cISC4Budget_00720430 { V4 V4 V1 V1 virtual const float &GetEffectiveness(); };   // +0x28
+struct cISC4Budget_00720430 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual const float &GetEffectiveness(); };   // +0x28
 void RZFillDwords(void *block, uint32_t value, uint32_t count);    // 0x910003
 
 class cSC4TrafficSimulator_00720430
@@ -549,4 +563,3 @@ void cSC4TrafficSimulator_00720430::PrepareAfterLoad()
 	UpdateRoadsBudget();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

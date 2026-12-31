@@ -1,4 +1,3 @@
-//@@block 006608C0
 #include <string.h>
 #include <string>
 #include <list>
@@ -20,7 +19,7 @@ struct Group_006608C0
 };
 struct Self
 {
-    char pad_0xad[0x28];
+    char unknown_0x00[0x28];
     std::hash_map<unsigned, int> lookup;
     std::list<Group_006608C0 *> groups;
     std::list<int> l40;
@@ -67,4 +66,3 @@ void Self::Dump()
 }
 
 #pragma code_seg()
-// submitted: noratheexplora

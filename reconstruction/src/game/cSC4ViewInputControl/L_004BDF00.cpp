@@ -13,5 +13,3 @@ uint32_t cBase5FB_004BDF00::AddRef()
     return ++field;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4ViewInputControl/L_004BDF00.cpp

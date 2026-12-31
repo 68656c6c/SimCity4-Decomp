@@ -90,4 +90,3 @@ bool cSC4AutomataManager_00506CD0_00506CD0::HandleViewChanged()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

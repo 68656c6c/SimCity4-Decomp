@@ -10,7 +10,11 @@ struct PathPoint_0052FE50 { int x, y, z; };
 struct PathRequest_0052FE50 { int type; PathPoint_0052FE50 start; int pad_0x10; };
 struct PathResult_0052FE50 { int first, second; int pad_0x8[3]; };
 struct cISC4PathFinder_0052FE50 {
-    V16 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40();
     virtual int FindPath(cSC4EmergencyVehicle_0052FE50 *vehicle, PathResult_0052FE50 *result, PathRequest_0052FE50 *request, int flags, int mode); // +0x44
 };
 struct cISC4Simulator_0052FE50 {
@@ -73,4 +77,3 @@ bool cSC4EmergencyVehicle_0052FE50::DoRepathingTick(int)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

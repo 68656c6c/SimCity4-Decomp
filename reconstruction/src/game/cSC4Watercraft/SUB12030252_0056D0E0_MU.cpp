@@ -29,16 +29,16 @@ template <class T> __forceinline void ReleaseRef_0056D0E0(T *&r)
 struct cPathSlot_0056D0E0
 {
     cIGZUnknown *obj;
-    char pad_0xad[0x2d];
+    char unknown_0x04[0x2d];
     bool active;
-    char pad_0xad2[2];
+    char unknown_0x32[2];
     void Reset() { active = false; ReleaseRef_0056D0E0(obj); }
 };
 
 struct cWatercraftBase_0056D0E0 { void Shutdown_0050BA50(); };
 struct cWatercraft_0056D0E0 : cWatercraftBase_0056D0E0
 {
-    char pad_0xad0[4];
+    char unknown_0x00[4];
     cIUnknownSub_0056D0E0 sub;
     char pad_0x8[0x38 - 8];
     char key38[0x1e4 - 0x38];
@@ -109,5 +109,3 @@ void cWatercraft_0056D0E0::Shutdown()
     cWatercraftBase_0056D0E0::Shutdown_0050BA50();
 }
 #pragma code_seg()
-
-// submitted: wave15-a; model claude-opus-5-5

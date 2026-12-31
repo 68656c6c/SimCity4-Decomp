@@ -257,4 +257,3 @@ void cTexturedZoneOccupant_00687CA0::AssignTextures(cITextureVisitor_00687CA0 *v
 	visitor->Visit(AsZone_00687CA0());
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

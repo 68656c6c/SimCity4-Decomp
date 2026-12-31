@@ -17,4 +17,3 @@ void __stdcall PositionToCell_004599E0(float x, float z, int *ox, int *oz)
 	*oz = R_004599E0_004599E0(t);
 }
 #pragma code_seg()
-// submitted: c1-a; model opus

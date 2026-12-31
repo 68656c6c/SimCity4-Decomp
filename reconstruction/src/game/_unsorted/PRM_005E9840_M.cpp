@@ -9,13 +9,12 @@ struct G138_005E9840 { bool F(G138S_005E9840 *s); };
 bool G138_005E9840::F(G138S_005E9840 *s)
 {
     short a, b;
-    G138S_005E9840 * c_9 = s;
-    c_9->R(&a);
+    s->R(&a);
     if (a != 3)
     {
         return false;
     }
-    c_9->R(&b);
+    s->R(&b);
     bool r_10;
     if (3 != b)
     {
@@ -23,7 +22,7 @@ bool G138_005E9840::F(G138S_005E9840 *s)
     }
     else
     {
-        r_10 = !c_9->W();
+        r_10 = !s->W();
     }
     return r_10;
 }

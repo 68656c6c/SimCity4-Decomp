@@ -65,4 +65,3 @@ cObject_004C5620::cObject_004C5620(cIGZUnknown *newOwner)
 	owner.object->AddRef();
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

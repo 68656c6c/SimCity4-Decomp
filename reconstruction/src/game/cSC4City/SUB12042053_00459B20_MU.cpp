@@ -1,13 +1,26 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 class cIGZString;
 struct CKey_00459B20 { unsigned type, group, inst; };
 struct CKeyC_00459B20 { unsigned type, group, inst; CKeyC_00459B20(unsigned t, unsigned g, unsigned i) : type(t), group(g), inst(i) {} };
-struct IDB_00459B20 { V16 V4 virtual int GetSize(void *k); V4 V1 V1 V1 virtual int Read(void *k, void *buf, int *size); };
-struct IProps_00459B20 { V16 V4 V4 V4 V1 virtual bool Load(void *k, void *buf, int size); };
+struct IDB_00459B20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual int GetSize(void *k);
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual int Read(void *k, void *buf, int *size); };
+struct IProps_00459B20 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70();
+    virtual bool Load(void *k, void *buf, int size); };
 bool FileExists(const cIGZString &);
 IDB_00459B20 *OpenDB_00459B20(const cIGZString &, int, int);
 void CloseDB_00459B20(IDB_00459B20 *);
@@ -73,4 +86,3 @@ done:
     loaded = true;
 }
 #pragma code_seg()
-// submitted: draft4-b; model claude-opus-5-5

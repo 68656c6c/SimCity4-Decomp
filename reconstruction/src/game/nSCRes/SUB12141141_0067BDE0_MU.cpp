@@ -32,4 +32,3 @@ cS3DVector3 G174F_0067BDE0_0067BDE0(G174_S_0067BDE0_0067BDE0* s)
     return r;
 }
 #pragma code_seg()
-// submitted: noratheexplora

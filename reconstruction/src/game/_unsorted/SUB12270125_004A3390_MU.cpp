@@ -67,4 +67,3 @@ bool cOccupantGroupHandler_004A3390::RemoveOccupants(cISC4PropertySource_004A339
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

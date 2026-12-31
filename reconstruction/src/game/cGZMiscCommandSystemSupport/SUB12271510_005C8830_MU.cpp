@@ -937,7 +937,3 @@ bool cGZMiscCommandSystemSupport_005C8830::DoMessage(cIGZMessage2 *message)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: alfrothull; model claude-opus-5-6
-// merge-into: src/game/cGZMiscCommandSystemSupport/SUB12271510_005C8830_MU.cpp
-// merge-vas: 005C4C80

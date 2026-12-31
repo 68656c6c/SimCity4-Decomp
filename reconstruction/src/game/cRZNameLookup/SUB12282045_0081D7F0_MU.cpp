@@ -60,4 +60,3 @@ int ExitAllWorkerThreads_0081D7F0(unsigned timeout)
 	return removed;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

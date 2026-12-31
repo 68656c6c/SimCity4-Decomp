@@ -1,6 +1,7 @@
-#define D4(p) virtual void p##a(); virtual void p##b(); virtual void p##c(); virtual void p##d();
 struct O567_00567B10 {
-    D4(a) D4(b) virtual void c0(); virtual void c1();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void c0(); virtual void c1();
     virtual void s10(float*, float*);
 };
 struct C567_00567B10 {

@@ -85,4 +85,3 @@ cSC4WinSnapshotAlbum_007BDD60 *cSC4WinSnapshotTaker_007BDD60::ShowSnapshotAlbum(
 	return album;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

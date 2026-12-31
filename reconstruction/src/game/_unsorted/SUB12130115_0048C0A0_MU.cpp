@@ -14,4 +14,3 @@ bool G102AB_0048C0A0_0048C0A0::DoMsg(G102AB_Obj_0048C0A0_0048C0A0* o, G102AB_Msg
     return false;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -44,4 +44,3 @@ int lib_A1FB60_00A1FB60(GBMP_00A1FB60 *bm, int pitch, unsigned char *src, unsign
 	return size;
 }
 #pragma code_seg()
-// submitted: n1-a; model opus

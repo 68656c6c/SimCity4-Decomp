@@ -11,4 +11,3 @@ struct E693 { int id; cRZString693 name; int a, b, c, d;
 template void std::vector<E693>::reserve(size_t);
 #pragma code_seg()
 // @place 00693EC0 ?reserve@?$vector@UE693@@V?$allocator@UE693@@@_STL@@@_STL@@QAEXI@Z
-// submitted: ploppable-llama; model claude-opus-5-5

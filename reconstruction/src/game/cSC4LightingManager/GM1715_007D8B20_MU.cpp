@@ -1,18 +1,18 @@
 // 007D8B20: FP1 V3 lerp (sky - c) * k + c; k = 1.0 - g (implicit double->float, an explicit (float) cast moves the fstp)
-//@@block 007D8B20
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 extern float g_b4e334_007D8B20;
 extern float g_b0dc58_007D8B20;
 extern cS3DVector3 g_b0dca4_007D8B20;
 __forceinline unsigned char ToB_007D8B20(float f) { float t = f + 49152.0f; unsigned i = *(unsigned*)&t - 0x47400000; return (unsigned char)((unsigned char)i - (unsigned char)(i >> 8)); }
 struct cSC4LightingManager_007D8B20 {
-    V16 V4 V1 V1 V1 virtual cS3DVector3* Color_007D8B20(cS3DVector3*, const cS3DVector3*);
-    char pad_0xad[0x1d0]; bool m1d4;
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual cS3DVector3* Color_007D8B20(cS3DVector3*, const cS3DVector3*);
+    char unknown_0x04[0x1d0]; bool m1d4;
     void GetTerrainNormalClamped_007D8B20(float, float, cS3DVector3*);
     float ShadowDepth_007D8B20(const cS3DVector3*);
     cS3DVector3* BendShadowedNormal_007D8B20(cS3DVector3*, const cS3DVector3*, float);
@@ -25,8 +25,7 @@ void cSC4LightingManager_007D8B20::GetTerrainLighting(const cS3DVector3* pos, un
     n.x = g_b4e334_007D8B20;
     n.y = g_b4e334_007D8B20;
     n.z = g_b4e334_007D8B20;
-    float a_59 = pos->x;
-    GetTerrainNormalClamped_007D8B20(a_59, pos->z, &n);
+    GetTerrainNormalClamped_007D8B20(pos->x, pos->z, &n);
     if (m1d4)
     {
         float s = ShadowDepth_007D8B20(pos);

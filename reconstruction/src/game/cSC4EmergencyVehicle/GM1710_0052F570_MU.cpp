@@ -1,18 +1,24 @@
-//@@block 0052F570
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #pragma intrinsic(sqrt)
 struct G998_Tw_0052F570 { float GetCurrent(); };
 struct G998_T_0052F570 { char d[0x14]; G998_T_0052F570(const cS3DVector3& v); };
 struct G998_Pair_0052F570 { int a; void* b; int c[3]; };
-struct G998_Tgt_0052F570 { V4 V4 virtual void GetPos(cS3DVector3*); };
+struct G998_Tgt_0052F570 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3*); };
 struct G998_EV_0052F570;
-struct G998_Mg_0052F570 { V1 virtual void AddRef(); virtual void Release(); V4 V4 V4 V1 V1 virtual int Dispatch(G998_EV_0052F570*, const G998_T_0052F570&, G998_Pair_0052F570*, int, int); };
+struct G998_Mg_0052F570 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual int Dispatch(G998_EV_0052F570*, const G998_T_0052F570&, G998_Pair_0052F570*, int, int); };
 struct G998_Grid_0052F570 { V16 V16 V4 V4 V1 V1 V1 virtual G998_Mg_0052F570* GetMg(); };
 extern G998_Grid_0052F570* g998_b43cec_0052F570;
 extern float g998_b21c84_0052F570;

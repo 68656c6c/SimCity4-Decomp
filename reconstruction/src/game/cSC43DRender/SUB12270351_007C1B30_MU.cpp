@@ -120,4 +120,3 @@ void cSC43DRender_007C1B30::GetScreenRect(const cS3DVector3 &low, const cS3DVect
 		rect.bottom = 1.0f + rect.top;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

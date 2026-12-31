@@ -1,5 +1,5 @@
 // flags: vc6pp
-struct G22S { char pad_0xad[0x20]; unsigned char fl; char pad_0x20[0x7f-0x20]; };
+struct G22S { char unknown_0x00[0x20]; unsigned char fl; char pad_0x20[0x7f-0x20]; };
 extern G22S *DAT_00b50ae4;
 void __cdecl Sub_867b50(int n);
 #pragma code_seg(".text$00868840")

@@ -115,8 +115,3 @@ void cSC4NetworkTool_006360C0::InsertRangeConstraintsForCell(int cell)
     }
 }
 #pragma code_seg()
-
-
-
-
-// submitted: noratheexplora

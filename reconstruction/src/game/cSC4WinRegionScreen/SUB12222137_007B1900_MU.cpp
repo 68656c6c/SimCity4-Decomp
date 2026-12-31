@@ -479,4 +479,3 @@ bool cSC4WinRegionScreen_007B1900::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

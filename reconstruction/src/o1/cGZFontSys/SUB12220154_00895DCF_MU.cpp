@@ -27,4 +27,3 @@ bool cLangFonts_00895DCF::SetName(long id, const cIGZString &name)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

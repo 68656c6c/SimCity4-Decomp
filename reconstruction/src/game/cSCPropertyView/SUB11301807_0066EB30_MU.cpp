@@ -1,6 +1,5 @@
-//@@block 0066EB30
 #define FLD_0066EB30(t, o) (*(t *)((char *)this + (o)))
-void *FUN_0090cf54_0066EB30(unsigned);
+void *RZSTLAlloc(unsigned size);
 struct G357MapA_0066EB30 { int endn; void Find_00497520(int *out, int *key); int *Idx_00497A00(int *key); };
 extern G357MapA_0066EB30 DAT_00b46924_0066EB30;
 struct G357Sub_0066EB30 { void Init_005fde50(int); };
@@ -9,7 +8,7 @@ struct G357Tree_0066EB30 {
     G357Node_0066EB30 *hdr; int cnt;
     __forceinline void Init() {
         hdr = 0;
-        hdr = (G357Node_0066EB30 *)FUN_0090cf54_0066EB30(0x18);
+        hdr = (G357Node_0066EB30 *)RZSTLAlloc(0x18);
         cnt = 0;
         hdr->color = 0;
         hdr->parent = 0;
@@ -41,11 +40,3 @@ G357C_0066EB30 *G357C_0066EB30::Ctor(int a, int b)
     return this;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-// submitted: wave1-d; model claude-opus-5-5

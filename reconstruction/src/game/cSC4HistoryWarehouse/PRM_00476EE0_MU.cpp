@@ -1,9 +1,7 @@
-//@@block 00476EE0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1  V1
-struct Lk12_00476EE0 { V1 virtual void AddRef(); virtual void Release(); V1 V1 V1 V1 V1  virtual unsigned Now(); };
+struct Lk12_00476EE0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual unsigned Now(); };
 extern Lk12_00476EE0* DAT_00b43d5c_00476EE0;
 struct Date12_00476EE0 { int a; unsigned day; Date12_00476EE0(); };
 struct Elem12_00476EE0 { int val; Date12_00476EE0 d; };

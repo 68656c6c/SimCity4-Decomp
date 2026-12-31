@@ -1,4 +1,3 @@
-//@@block 006484D0
 typedef unsigned int u32_006484D0;
 struct G97B_Base_006484D0 { virtual void v0_006484D0(); virtual u32_006484D0 AddRef(); bool QI_006484D0(u32_006484D0 id, void **out); };
 struct G97B_006484D0_006484D0 : G97B_Base_006484D0 { bool QI2(u32_006484D0 id, void **out); };

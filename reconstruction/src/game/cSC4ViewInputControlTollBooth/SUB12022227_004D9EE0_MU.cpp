@@ -138,7 +138,10 @@ struct Lot_004D9EE0 {
     V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 virtual unsigned s38(int r);
 };
 struct M1_004D9EE0 { V64 V16 V16 V1 virtual void s97(int a, int b, float* x, float* z); };
-struct M2_004D9EE0 { V4 V4 virtual Lot_004D9EE0* s8(int a, int b, int id, int n); };
+struct M2_004D9EE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual Lot_004D9EE0* s8(int a, int b, int id, int n); };
 extern M1_004D9EE0* DAT_00b43cec_004D9EE0;
 extern M2_004D9EE0* DAT_00b43d54_004D9EE0;
 extern int DAT_00a92a88_004D9EE0[];
@@ -330,6 +333,3 @@ bool cSC4ViewInputControlTollBooth::OnMouseMove(int x, int y, uint32_t modifiers
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4ViewInputControlTollBooth/SUB12022227_004D9EE0_MU.cpp
-// merge-vas: 004DA1B0

@@ -1,10 +1,10 @@
 extern const float DAT_00ab456c_0075CE60[];
 struct G153V_0075CE60_0075CE60 { float x, y, z, w, u, v, a, b; };
 struct G153_0075CE60_0075CE60 {
-    char pad_0xad[0x38];
+    char unknown_0x00[0x38];
     int cols;
     int rows;
-    char pad_0xad2[4];
+    char unknown_0x40[4];
     G153V_0075CE60_0075CE60 *verts;
     void AssignSurfaceTextureCoordinates(int idx);
 };

@@ -61,4 +61,3 @@ void cDX7Cam_008DC160::Fn8DC160(int32_t left, int32_t top, int32_t right, int32_
 	clipPlanes[5] = reinterpret_cast<uint32_t &>(planeFar);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

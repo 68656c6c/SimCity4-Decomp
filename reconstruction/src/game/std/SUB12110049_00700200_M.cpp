@@ -6,4 +6,3 @@ typedef std::list<E700200> L;
 #pragma code_seg(".text$00700200")
 template void std::vector<L>::_M_fill_insert(L *, size_t, const L &);
 #pragma code_seg()
-// submitted: c1-a; model opus

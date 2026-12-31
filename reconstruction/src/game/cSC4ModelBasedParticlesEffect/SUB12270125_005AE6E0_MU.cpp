@@ -431,6 +431,3 @@ void cSC4ModelBasedParticlesEffect_005AE6E0::UpdateActiveParticles()
 		mBounds.Expand((float)(mDescription->sizeCurve[0] * mSize * 0.02));
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005AE6E0
-// submitted: noratheexplora; model Claude Opus 5.6

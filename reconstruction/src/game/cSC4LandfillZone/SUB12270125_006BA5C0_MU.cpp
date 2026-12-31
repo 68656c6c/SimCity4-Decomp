@@ -1,4 +1,3 @@
-//@@block 006BA5C0
 // Marks the four landfill cells that touch the corner (x, z) as not valid. Class layout as in 006BBEF0.
 #include <vector>
 #include "tCellRect.h"
@@ -53,4 +52,3 @@ void cSC4LandfillZone_006BA5C0::InvalidateSurroundingHeaps(int x, int z)
 		cells[(cellZ - 1) * width + cellX - 1].field_0x0c = false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

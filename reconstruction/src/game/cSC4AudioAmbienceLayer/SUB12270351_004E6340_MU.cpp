@@ -177,4 +177,3 @@ void cSC4AudioAmbienceLayer_004E6340::Update(unsigned dt, cS3DVector3 &listener,
     UpdateLoops_004E6340(dt);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

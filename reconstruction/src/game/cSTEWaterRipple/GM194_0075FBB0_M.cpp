@@ -16,7 +16,7 @@ extern G194S_0075FBB0 *DAT_00b43ccc;
 G194S_0075FBB0 *__cdecl FUN_00602600();
 int __fastcall FUN_008090e0(void *);
 struct G194_0075FBB0 {
-    char pad_0xad[0xc]; char f0c[4]; char b10; char pad_0xad1[3]; G194R_0075FBB0 *p14;
+    char unknown_0x00[0xc]; char f0c[4]; char b10; char unknown_0x11[3]; G194R_0075FBB0 *p14;
     char pad_0x18[0xb4 - 0x18]; void *pb4;
     bool M();
 };

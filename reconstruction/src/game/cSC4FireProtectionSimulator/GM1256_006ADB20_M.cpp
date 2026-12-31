@@ -1,4 +1,3 @@
-//@@block 006ADB20
 struct VV1256 { virtual int s0(); virtual int s1(); virtual int s2(); };
 void __cdecl G1256free(void *p);
 struct gm1256_A_6ADB20 { virtual void a0(); int a4; };

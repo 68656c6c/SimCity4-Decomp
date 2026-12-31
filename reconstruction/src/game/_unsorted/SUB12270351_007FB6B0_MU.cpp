@@ -156,4 +156,3 @@ int StaticModel_007FB6B0::SetRotation(const float *angles)
 	return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

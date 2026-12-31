@@ -36,7 +36,7 @@ struct G224J_P_004D9430 : cBase5FB_004D9430, Msgr_004D9430 {
         S84_004D9430() : f84_004D9430(-1), f88_004D9430(true), f8c_004D9430(1.0f), f90_004D9430(1.0f), f94_004D9430(3), fa8_004D9430(100.0f) {}
     } s84_004D9430;
     bool fac_004D9430;
-    char pad_0xad[0xb4 - 0xad];
+    char unknown_0xad[0xb4 - 0xad];
     bool fb4_004D9430;
     char pad_0xb5[0xc0-0xb5];
     cRZTimer t1;
@@ -66,5 +66,3 @@ G224J_P_004D9430::G224J_P_004D9430(int a_, bool c)
     id1 = 0x71e5703;
 }
 #pragma code_seg()
-
-// submitted: wave14-a; model claude-opus-5-5

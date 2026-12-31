@@ -6,13 +6,22 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Occ60_0060D8B0 { V4 V4 virtual void GetPos(cS3DVector3* p); };
+struct Occ60_0060D8B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3* p); };
 struct Msg60_0060D8B0 { V16 V16 V16 virtual Occ60_0060D8B0* GetOcc(); };
 struct Grid60_0060D8B0 { V64 V16 V4 V4 V4 V1 V1 V1 virtual bool ToCell(float x, float z, int* cx, int* cz); };
 struct Net60_0060D8B0 { V16 V16 V1 virtual void Notify(int cx, int cz); };
 struct Rect60_0060D8B0 { int x1; int z1; int x2; long z2; };
-struct Lot60_0060D8B0 { V16 V1 V1 V1 V1 virtual void Dirty(Rect60_0060D8B0* r, int f); };
-struct R60_0060D8B0 { V1 V1 virtual void Release(); };
+struct Lot60_0060D8B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void Dirty(Rect60_0060D8B0* r, int f); };
+struct R60_0060D8B0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
 struct N60b_0060D8B0 { N60b_0060D8B0* next; unsigned short key; R60_0060D8B0* p; };
 typedef std::hash_map<unsigned short, R60_0060D8B0 *> HM60_0060D8B0;
 extern Grid60_0060D8B0* g_b43cec_0060D8B0;

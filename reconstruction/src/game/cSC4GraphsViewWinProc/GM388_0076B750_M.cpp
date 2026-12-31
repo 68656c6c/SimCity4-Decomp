@@ -1,14 +1,20 @@
-#define D1(p) virtual void p();
-#define D2(p) D1(p##a) D1(p##b)
-#define D4(p) D2(p##a) D2(p##b)
-#define D8(p) D4(p##a) D4(p##b)
-struct Tm388p_0076B750 { virtual void v0(); virtual void v1(); virtual void Release(); D4(a) virtual void v7(int z); };
+struct Tm388p_0076B750 { virtual void v0(); virtual void v1(); virtual void Release();
+    virtual void aaa(); virtual void aab(); virtual void aba(); virtual void abb();
+    virtual void v7(int z); };
 struct X388p_0076B750 { virtual bool QI(unsigned id, Tm388p_0076B750 **out); virtual void a1(); virtual void Release(); };
-struct X2388p_0076B750 : X388p_0076B750 { D4(a) D4(b) D4(c) D1(d) virtual void S16(void *p); };
-struct G388p_0076B750 { D4(a) D2(b) virtual void Rem(void *p, unsigned id); };
+struct X2388p_0076B750 : X388p_0076B750 {
+    virtual void aaa(); virtual void aab(); virtual void aba(); virtual void abb();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c();
+    virtual void S16(void *p); };
+struct G388p_0076B750 {
+    virtual void aaa(); virtual void aab(); virtual void aba(); virtual void abb();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Rem(void *p, unsigned id); };
 extern G388p_0076B750 *DAT_00b43ccc;
 struct W388p_0076B750 {
-    char pad_0xad[0xc]; char init; char pad_0xd[0x18 - 0xd];
+    char unknown_0x00[0xc]; char init; char pad_0xd[0x18 - 0xd];
     X388p_0076B750 *p18; X388p_0076B750 *p1c; X2388p_0076B750 *p20; X388p_0076B750 *p24;
     bool F();
 };

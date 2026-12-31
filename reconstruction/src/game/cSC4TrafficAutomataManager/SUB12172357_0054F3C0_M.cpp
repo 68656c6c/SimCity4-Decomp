@@ -397,4 +397,3 @@ void cSC4TrafficAutomataManager::SpawnAutomaton(cISC4NetworkOccupant* occ, TileI
     if (layer == 7 || layer == 8)
         a->f1e8 = (char)rand.Range(DAT_00b21bd4, DAT_00b21bd8);
 }
-// submitted: ploppable-llama; model claude-opus-5-5

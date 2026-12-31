@@ -154,9 +154,15 @@ struct cISC4TunnelOccupant_0062A5C0 : cIGZUnknown
 };
 struct cISC4OccupantManager_0062A5C0 : cIGZUnknown
 {
-	SLOT16 SLOT2
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+	virtual void vfn_0x4c(); virtual void vfn_0x50();
 	virtual bool RemoveOccupant(cISC4Occupant *occupant, bool, uint32_t);	// +0x54
-	SLOT8 SLOT2
+	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+	virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+	virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual bool GetFirstOccupantByStandardCityCell(cISC4Occupant **occupant, uint32_t x, uint32_t z, cIGZUnknown *filter);	// +0x80
 };
 class cIGZMessage2
@@ -167,11 +173,16 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	SLOT2
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void SetType(uint32_t type);	// +0x14
-	SLOT4 SLOT2
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void vfn_0x30(cISC4Occupant *occupant);
-	SLOT16 SLOT4
+	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
 	virtual void vfn_0x84(cISC4Occupant *occupant);
 
 private:
@@ -180,9 +191,10 @@ private:
 class cSC4NetworkTool_0062A5C0;
 struct cISC4NetworkManager_0062A5C0 : cIGZUnknown
 {
-	SLOT4 SLOT1
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c();
 	virtual void RemoveOrReplaceOccupant(cSC4NetworkTool_0062A5C0 *tool, cISC4Occupant *occupant, bool *cellRemains);	// +0x20
-	SLOT2 SLOT1
+	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void GetAllIntersectionPieces(cISC4NetworkOccupant_0062A5C0 *occupant, OccupantList_0062A5C0 &occupants, cISC4OccupantManager_0062A5C0 *manager, cISC4NetworkOccupant_0062A5C0 *other);	// +0x30
 };
 cISC4NetworkManager_0062A5C0 *GetNetworkManager_0062A5C0();	// 0x602680
@@ -568,4 +580,3 @@ void cSC4NetworkTool_0062A5C0::DestroyOccupantsAndResolve(const std::vector<cISC
 	field_0x50 = oldField_0x50;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

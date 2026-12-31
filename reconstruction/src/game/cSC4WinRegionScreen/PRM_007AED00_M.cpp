@@ -1,10 +1,9 @@
-typedef unsigned int undefined4;
 int FUN_007adf40(...);
 int FUN_007ae8d0(...);
-void  FUN_007aed00(int arg1, int arg2, undefined4 arg3);
+void  FUN_007aed00(int arg1, int arg2, unsigned int arg3);
 
 #pragma code_seg(".text$007AED00")
-void  FUN_007aed00(int arg1, int arg2, undefined4 arg3)
+void  FUN_007aed00(int arg1, int arg2, unsigned int arg3)
 {
     int i1;
     int i2;

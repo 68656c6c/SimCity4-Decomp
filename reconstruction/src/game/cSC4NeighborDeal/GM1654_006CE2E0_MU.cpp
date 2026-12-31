@@ -1,4 +1,3 @@
-//@@block 006CE2E0
 struct G291R_006CE2E0 {
   virtual void vfn_0x0();
   virtual void vfn_0x4();
@@ -41,7 +40,7 @@ struct G291R_006CE2E0 {
 struct G291S_006CE2E0 { int a, b; void *Get_0091297E(); };
 struct G291T_006CE2E0 { int a, b; void Init_00913177(); void Done_009128BF(); };
 struct G291W_006CE2E0 { void Set_009B2C1C(void *p); };
-struct G291D_006CE2E0 { char pad_0xad[0x20]; int f20; int f24; int f28; int f2c; int f30; int f34; int f38; int pad3c; int f40; int pad44; int f48; int pad4c; long long f50; G291W_006CE2E0 w58; char padx[7]; G291W_006CE2E0 w60; char pady[7]; G291W_006CE2E0 w68; char padz[7]; G291W_006CE2E0 w70; char padw[7]; int f78;
+struct G291D_006CE2E0 { char unknown_0x00[0x20]; int f20; int f24; int f28; int f2c; int f30; int f34; int f38; int pad3c; int f40; int pad44; int f48; int pad4c; long long f50; G291W_006CE2E0 w58; char padx[7]; G291W_006CE2E0 w60; char pady[7]; G291W_006CE2E0 w68; char padz[7]; G291W_006CE2E0 w70; char padw[7]; int f78;
   void Copy(G291R_006CE2E0 *r); };
 #pragma code_seg(".text$006CE2E0")
 void G291D_006CE2E0::Copy(G291R_006CE2E0 *r)
@@ -50,8 +49,7 @@ void G291D_006CE2E0::Copy(G291R_006CE2E0 *r)
     f34 = r->V28();
     f48 = r->V50();
     f50 = r->V58();
-    G291R_006CE2E0 * c_26 = r;
-    f20 = c_26->V20();
+    f20 = r->V20();
     f78 = r->V90();
     f38 = r->V40();
     f40 = r->V30();

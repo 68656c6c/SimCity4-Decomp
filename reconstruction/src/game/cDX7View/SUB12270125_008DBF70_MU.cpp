@@ -49,4 +49,3 @@ void cDX7View_008DBF70::TexStageCombine(uint32_t type, uint32_t param)
 	combineDirty = true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

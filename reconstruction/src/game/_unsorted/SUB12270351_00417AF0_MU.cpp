@@ -489,4 +489,3 @@ bool ResolveAdviceToken_00417AF0(const cIGZString &token, cIGZString &result, vo
 	return resolved;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

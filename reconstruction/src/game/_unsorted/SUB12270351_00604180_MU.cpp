@@ -25,4 +25,3 @@ void Bit1_RectSet_00604180(unsigned *bits, int pitch, const cBitRect_00604350_00
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

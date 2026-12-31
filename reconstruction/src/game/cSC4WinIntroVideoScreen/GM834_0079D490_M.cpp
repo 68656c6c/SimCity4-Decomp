@@ -1,4 +1,3 @@
-//@@block 0079D490
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,10 +5,17 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 typedef unsigned int uint;
-struct IR { V4 V4 V1 V1 V1 virtual void s11(int); virtual void s12(int, int, int, int); V1 V1 virtual void s15(int); };
-struct IO { V1 V1 V1 virtual IR *s3(); };
+struct IR {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void s11(int); virtual void s12(int, int, int, int); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void s15(int); };
+struct IO { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual IR *s3(); };
 struct IGS { virtual char s0(uint, IO **); };
-struct IMS { V4 V1 V1 V1 virtual void s7(void *, void *); };
+struct IMS {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void s7(void *, void *); };
 struct IP { V1 V1 virtual void Release(); V64 V1 V1 V1 virtual void s70(); virtual char s71(); };
 IGS *__cdecl FUN_00913c1a();
 IMS *__cdecl FUN_00913b97();

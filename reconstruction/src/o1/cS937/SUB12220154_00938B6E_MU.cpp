@@ -35,4 +35,3 @@ bool cHitMan_00938B6E::AddToList(uint32_t key, uint32_t value)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

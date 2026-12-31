@@ -1,4 +1,3 @@
-//@@block 007363D0
 #include "cS3DVector3.h"
 
 inline void *operator new(unsigned, void *p) { return p; }

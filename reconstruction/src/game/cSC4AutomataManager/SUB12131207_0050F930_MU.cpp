@@ -10,7 +10,7 @@ struct cISC4OccupantGroupSource_0050F930_0050F930 {
 };
 class cSC4AutomataManager_0050F930_0050F930 {
 public:
-    char pad_0xad[0xa64];
+    char unknown_0x00[0xa64];
     GroupMap_0050F930_0050F930 groups;
     int pad2[2];
     cISC4OccupantGroupSource_0050F930_0050F930 *svc;
@@ -28,4 +28,3 @@ if (it == groups.end()) groups.insert(GroupMap_0050F930_0050F930::value_type(*i,
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

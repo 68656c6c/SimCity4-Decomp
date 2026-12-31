@@ -1,4 +1,3 @@
-//@@block 0078EA50
 struct N { int color; N *parent, *left, *right; int v; };
 struct It { int a; int node; It *f(int p); };
 #pragma code_seg(".text$0078EA50")

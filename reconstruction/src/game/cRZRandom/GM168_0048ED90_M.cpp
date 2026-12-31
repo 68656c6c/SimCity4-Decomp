@@ -92,10 +92,6 @@ void cSC4EffectMaps::ClearRect(unsigned int map, const cCellRect &rect)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cRZRandom/GM168_0048ED90_M.cpp
-// merge-vas: 00586640
-
 struct cS3DBox_007D6CC0 { cS3DVector3 low, high; };
 // Rounds to nearest by adding 1.5 * 2^23 and reading the mantissa.
 inline int RoundToInt_007D6CC0(float value)
@@ -273,6 +269,3 @@ void cSTEOverlayManager::UpdateStaticOverlayRect(int index, const cCellRect &cel
 }
 #pragma code_seg()
 // 0x0048ED90, body of the integrated source (GM168_0048ED90_M.cpp); visible, so that cl knows that the rect does not escape
-// merge-vas: 007393B0
-// merge-vas: 006BCF20
-// merge-vas: 007D6CC0

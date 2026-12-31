@@ -72,4 +72,3 @@ template <int N> struct cAnchor_008DF330
 	}
 };
 template struct cAnchor_008DF330<0>;
-// submitted: noratheexplora; model Claude Opus 5.6

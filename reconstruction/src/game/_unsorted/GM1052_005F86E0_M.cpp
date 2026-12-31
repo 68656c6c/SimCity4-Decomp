@@ -1,4 +1,3 @@
-//@@block 005F86E0
 extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int vk);
 extern "C" __declspec(dllimport) long __stdcall CallNextHookEx(void* h, int code, unsigned wp, long lp);
 struct KB5F8 { unsigned long vk; unsigned long scan; unsigned long flags; };

@@ -52,4 +52,3 @@ void cSC4CitySituationManager_0052C020::HandleRemoveAutomaton(cISC4Automaton *au
 		UntrackAutomaton(automaton);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

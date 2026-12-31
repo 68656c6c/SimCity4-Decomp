@@ -56,4 +56,3 @@ bool cOwner_004FA1F0_004FA1F0::Handle(cISC4ItemB_004FA1F0_004FA1F0 *source)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

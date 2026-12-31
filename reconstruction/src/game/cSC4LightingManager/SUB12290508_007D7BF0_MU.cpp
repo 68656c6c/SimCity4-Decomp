@@ -25,12 +25,17 @@ inline unsigned char ColorToByte_007D7BF0(float value)
 	return static_cast<unsigned char>(fixed - (fixed >> 8));
 }
 
-#define SLOT(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
+// slots are named after their vtable offset
 class cSC4LightingManager_007D7BF0
 {
 public:
-	SLOT4(0) SLOT4(1) SLOT4(2) SLOT4(3) SLOT4(4) SLOT4(5) SLOT(60) SLOT(64) SLOT(68)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual void GetVertexColors(int count, const cS3DVector3 *normals, int normalStride,
 		unsigned char *colors, int colorStride, const cS3DMatrix3_007D7BF0 &rotation);   // +0x6c
 
@@ -75,4 +80,3 @@ void cSC4LightingManager_007D7BF0::GetVertexColors(int count, const cS3DVector3 
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -65,11 +65,16 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	SLOT_006E1C90(0c) SLOT_006E1C90(10)
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void SetType(uint32_t type);             // +0x14
-	SLOT_006E1C90(18) SLOT_006E1C90(1c) SLOT4_006E1C90(2)
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void SetData1(void *data);               // +0x30
-	SLOT_006E1C90(34) SLOT_006E1C90(38) SLOT_006E1C90(3c) SLOT4_006E1C90(4) SLOT4_006E1C90(5) SLOT4_006E1C90(6) SLOT4_006E1C90(7) SLOT_006E1C90(80)
+	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
 	virtual void SetData2(void *data);               // +0x84
 	static void *operator new(size_t size);          // 0x009133DA
 
@@ -78,7 +83,9 @@ public:
 class cISCLua
 {
 public:
-	SLOT4_006E1C90(0) SLOT4_006E1C90(1) SLOT4_006E1C90(2)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual void EndSituation(const cRZString &name, cISC4Occupant *occupant);   // +0x30
 };
 extern cISC4App *gSC4App_006E1C90;                            // 0x00B43CEC
@@ -129,4 +136,3 @@ bool cSC4PoliceSimulator_006E1C90::EndJailbreak(cISC4Occupant *jail)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

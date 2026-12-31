@@ -1,4 +1,3 @@
-//@@block 0057A540
 #include <list>
 #include <stddef.h>
 #include <new>
@@ -162,4 +161,3 @@ bool Fire57A5_0057A540::Shutdown()
     return true;
 }
 #pragma code_seg()
-// submitted: wave28-c; model claude-opus-5-5

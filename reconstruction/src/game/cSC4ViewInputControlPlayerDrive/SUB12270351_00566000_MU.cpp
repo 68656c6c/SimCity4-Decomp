@@ -30,21 +30,22 @@ extern "C" void __stdcall FormatString_00566000(void* s, const char* fmt, ...);
 extern "C" void __cdecl FormatMoney_00566000(__int64 v, void* s);
 
 struct cIGZWinKnob_00566000 {
-    V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04();
     virtual void Release();
-    V4 V1
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
     virtual void SetMinValue(float v);
-    V1
+    virtual void vfn_0x24();
     virtual void SetMaxValue(float v);
-    V1
+    virtual void vfn_0x2c();
     virtual void SetValue(float v);
 };
 struct cIndicatorControl_00566000 {
-    V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04();
     virtual void Release();
-    V1 V1
+    virtual void vfn_0x0c(); virtual void vfn_0x10();
     virtual void f5(int a, unsigned char b);
-    V1 V1 V1
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
     virtual void f9(unsigned char a);
 };
 struct cVehicle_00566000 {
@@ -78,11 +79,16 @@ struct cVehicleController_00566000 {
     virtual cVehicle_00566000* occ(int n);
 };
 struct cISC4WaterGrid_00566000 {
-    V16 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
     virtual float alt(int a, int b);
 };
 struct cSoundControl_00566000 {
-    V4 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual void f7(SC4Percentage v);
     virtual void f8(SC4Percentage v);
 };
@@ -100,9 +106,14 @@ struct cRefreshTarget_00566000 {
 };
 struct cVehicleDashboard_00566000 {
     bool IsActive_00566000() { return mController && !mController->f31(0x8000000) && !mController->f31(1); }
-    V4 V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void setId_00566000(unsigned id);
-    V16 V1 V1
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68();
     virtual void stop();
     char pad_0[0xc];
     unsigned mPanelID;
@@ -320,4 +331,3 @@ void cVehicleDashboard_00566000::Update()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

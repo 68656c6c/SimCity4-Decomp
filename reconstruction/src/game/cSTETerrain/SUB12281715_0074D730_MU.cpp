@@ -7,8 +7,6 @@
 typedef unsigned int uint32_t;
 #pragma intrinsic(atan2)
 
-#define SLOT(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 class cSTETerrain_0074D730;
 struct tBrushContext_0074D730;
 typedef void (cSTETerrain_0074D730::*tBrushFunction)(const tBrushContext_0074D730 &context, int x, int z, float weight);
@@ -17,7 +15,7 @@ class cBrushImage_0074D730;
 class cISTEBrushImage_0074D730
 {
 public:
-	SLOT(00) SLOT(04) SLOT(08)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cBrushImage_0074D730 *GetImage();                    // +0x0c
 };
 // member names of the brush, stroke and context structures are inferred from their use
@@ -84,7 +82,7 @@ struct tResourceKey_0074D730
 class cIGZPersistResourceManager_0074D730
 {
 public:
-	SLOT(00) SLOT(04) SLOT(08)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual bool GetResource(const tResourceKey_0074D730 *key, uint32_t interfaceID, void *object, uint32_t, void *);   // +0x0c
 };
 extern cIGZPersistResourceManager_0074D730 *gResourceManager_0074D730;    // 0x00B4BC40
@@ -94,13 +92,15 @@ extern float gInverseCellSize_0074D730;                          // 0x00B0D688, 
 class cISTETerrain_0074D730
 {
 public:
-	SLOT4(0) SLOT4(1) SLOT(20)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20();
 	virtual void *GetVertIndex(uint32_t x, uint32_t z);      // +0x24
 };
 class cISTETerrainListener_0074D730
 {
 public:
-	SLOT(00)
+	virtual void vfn_0x00();
 };
 class cSTETerrain_0074D730 : public cISTETerrain_0074D730, public cISTETerrainListener_0074D730
 {
@@ -290,5 +290,3 @@ void cSTETerrain_0074D730::ApplyBrushComponents(tBrush_0074D730 *brush, tBrushSt
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the stroke angle adds 1.5707964f, the binary's constant at 0x00AB3CA8 is 1.5707963f (0x3FC90FDA); rewrite on named types

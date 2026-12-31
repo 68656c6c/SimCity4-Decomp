@@ -26,7 +26,7 @@ struct ObjD { bool IsInitD(); };   // 0x0099BC31
 
 struct FinderHolder
 {
-	char pad_0xad4[4];
+	char unknown_0x00[4];
 	ObjD base4;
 	char pad_0x5[0x150 - 5];
 	cAutoRef<cIFinderR> r;

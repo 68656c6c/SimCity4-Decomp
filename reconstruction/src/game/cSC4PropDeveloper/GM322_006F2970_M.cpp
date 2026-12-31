@@ -1,4 +1,4 @@
-void __cdecl Free_0090CF63(void*);
+void RZSTLFree(void *block);
 struct L_006F2970 { L_006F2970 *next, *prev; };
 struct Nd_006F2970 { Nd_006F2970* next; int pad; L_006F2970* in; };
 struct C_006F2970 {
@@ -20,12 +20,12 @@ void C_006F2970::F()
             while (x != p->in) {
                 L_006F2970* t = x;
                 x = x->next;
-                Free_0090CF63(t);
+                RZSTLFree(t);
             }
             p->in->next = p->in;
             p->in->prev = p->in;
-            if (p->in) Free_0090CF63(p->in);
-            Free_0090CF63(p);
+            if (p->in) RZSTLFree(p->in);
+            RZSTLFree(p);
             p = n;
         }
         b[i] = 0;

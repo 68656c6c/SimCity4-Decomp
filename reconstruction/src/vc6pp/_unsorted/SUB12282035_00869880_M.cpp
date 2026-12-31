@@ -11,4 +11,3 @@ void SNDI_aztospkrvol_00869880(int azimuth, short* speakerVolumes)
         speakerVolumes[i] = g_b50be0_00869880[row][i] * 258;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

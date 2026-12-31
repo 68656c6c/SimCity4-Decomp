@@ -88,12 +88,12 @@ struct cF99LogIfX
 	virtual void v0();
 	bool FindBackend(const char *name, cF99Be **out);   // 0x0093422F (slot 8)
 
-	unsigned char pad_0xad4[8];
+	unsigned char unknown_0x04[8];
 	unsigned *backends;        // +0x0C: list header
 	void *treeHeader;          // +0x10
 	unsigned char treeRest[8];
 	int defLevel;              // +0x1C
-	unsigned char pad_0xad20[8];
+	unsigned char unknown_0x20[8];
 	cNameSet *names;           // +0x28
 	cF99LockI *lockVp;         // +0x2C (object with vtable)
 };

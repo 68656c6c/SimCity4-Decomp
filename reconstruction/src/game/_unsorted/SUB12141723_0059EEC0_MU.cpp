@@ -1,4 +1,3 @@
-//@@block 0059EEC0
 #include <string>
 #include <map>
 #include <vector>
@@ -76,4 +75,3 @@ Effects_0059EEC0::Effects_0059EEC0()
 }
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -1,4 +1,3 @@
-#define D(n) virtual void v##n();
 struct G124Msg_007BF490 {
     virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
     virtual unsigned Id();
@@ -8,11 +7,19 @@ struct G124Msg_007BF490 {
     virtual int Val();
 };
 struct G124S_007BF490 {
- D(0)D(1)D(2)D(3)D(4)D(5)D(6)D(7)D(8)D(9)D(10)D(11)D(12)D(13)D(14)D(15)D(16)D(17)D(18)D(19)D(20)D(21)D(22)D(23)D(24)D(25)D(26)D(27)D(28)D(29)D(30)D(31)
+ virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+ virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+ virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+ virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+ virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+ virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+ virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+ virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
  virtual void M80();
 };
 struct G124D_007BF490 {
- D(0)D(1)D(2)D(3)D(4)D(5)D(6)D(7)
+ virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+ virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
  virtual unsigned M20();
 };
 extern G124S_007BF490 *DAT_00b43cec;

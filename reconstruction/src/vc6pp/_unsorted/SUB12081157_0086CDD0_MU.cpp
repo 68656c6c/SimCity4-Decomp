@@ -15,4 +15,3 @@ void FUN_0086cdd0_0086CDD0(Grp_0086CDD0 *g, unsigned v)
     F_867b50_0086CDD0(g->idx[0]);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

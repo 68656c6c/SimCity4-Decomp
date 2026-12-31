@@ -24,23 +24,8 @@
 #include "cIGZWinLineInput.h"
 #include "cGZWinF2.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #pragma warning(disable: 4716)
 
@@ -58,36 +43,6 @@ public:
 // ---- cGZWinLineInput (name from the registry: "GZWinLineInput" = class
 // 0x21335C5A, interface id 0x21335C59 at +0xD8; names inferred). A single-line
 
-cIGZLineInputService *RZGetLineInputService();   // 0x00913C72
-int32_t RZGetEncoding();   // 0x00940DA8
-
-class cIGZLineText : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void Unused09() = 0; virtual void Unused10() = 0; virtual void Unused11() = 0;
-	virtual void Unused12() = 0; virtual void Unused13() = 0;
-	virtual void CopyFrom(cIGZUnknown *text) = 0;   // slot 14
-};
-
-class cIGZLineSvc : public cIGZUnknown
-{
-public:
-	virtual void U03(); virtual void U04(); virtual void U05(); virtual void U06(); virtual void U07();
-	virtual bool Play(cIGZUnknown *obj);   // slot 8
-	virtual void U09(); virtual void U10(); virtual void U11(); virtual void U12();
-	virtual bool Find(uint32_t type, uint32_t iid, cIGZUnknown **out, void *obj, uint32_t a, uint32_t b, uint32_t c);   // slot 13
-};
-cIGZLineSvc *RZGetLineSvc();   // 0x00913C9E
-
-// (the string at +0xF4: an STLport string)
-struct cLIStr
-{
-	void erase(uint32_t pos, uint32_t n);        // 0x004425C0
-	void resize(uint32_t n, char c);             // 0x00442E90
-};
-
 struct cTmpStr
 {
 	cTmpStr(const char *s);   // 0x00408480
@@ -97,11 +52,6 @@ struct cTmpStr
 	~cTmpStr() { vp = (void *)0xA80810; }
 };
 
-int __cdecl Fn009106A9(const char *text, uint32_t length, int encoding);   // 0x009106A9
-
-void RZDrawRectangleOutline(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, int32_t width);   // 0x008D9360
-void RZDrawBevel(cIGZDrawContext *draw, const cRZRect *rect, uint32_t colorA, uint32_t colorB);   // 0x008D9470
-
 struct cTmpStr2
 {
 	cTmpStr2(const char *s, uint32_t n);   // 0x0044ABE0
@@ -109,10 +59,6 @@ struct cTmpStr2
 	std::string str;
 	uint32_t refCount;
 };
-
-int __cdecl Fn0091073C(const char *text, uint32_t length, int encoding);   // 0x0091073C
-
-struct cLineTextView { void *vp; char *begin; char *end; };
 
 class cGZWinLineInput : public cGZWin, public cIGZWinLineInput
 {

@@ -38,4 +38,3 @@ cIGZIStream &operator>>(cIGZIStream &stream, FlagTable_005DBAE0 &table)
 	return stream;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

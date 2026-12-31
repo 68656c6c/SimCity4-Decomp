@@ -26,4 +26,3 @@ void __cdecl std::__stl_throw_length_error(const char* message)
     throw std::length_error(LibraryString(message));
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

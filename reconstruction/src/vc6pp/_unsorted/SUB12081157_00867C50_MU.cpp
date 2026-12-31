@@ -11,4 +11,3 @@ void G192F_00867C50_00867C50(int i)
     if (c->t64) c->out = c->t64[c->out];
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

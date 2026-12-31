@@ -501,4 +501,3 @@ void cSC4App_0044D810::SetupWinCtrlMgr()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

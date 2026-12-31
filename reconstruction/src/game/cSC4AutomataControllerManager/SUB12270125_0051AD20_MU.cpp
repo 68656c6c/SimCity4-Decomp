@@ -182,5 +182,3 @@ cSC4AutomataController_0051AD20 *cSC4AutomataControllerManager_0051AD20::AddCont
 	return controller;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

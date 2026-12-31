@@ -74,4 +74,3 @@ void cSC4TrafficNetworkMap_004AFE50::UpdateNetworkOccupancyInfo(cSC4NetworkTract
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

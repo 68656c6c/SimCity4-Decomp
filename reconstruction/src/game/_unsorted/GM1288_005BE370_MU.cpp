@@ -1,4 +1,3 @@
-//@@block 005BE370
 #include <vector>
 struct g88O_005BE370 { virtual void s0_005BE370(); virtual void s1(); virtual void s2(); virtual void s3_005BE370(); virtual void AddRef(); };
 struct g88A_005BE370 { virtual void a0_005BE370(); g88A_005BE370() {} };

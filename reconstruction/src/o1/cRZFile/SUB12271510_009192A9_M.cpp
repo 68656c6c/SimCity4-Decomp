@@ -81,4 +81,3 @@ bool cRZFile::ReadWithCount(void *data, uint32_t &byteCount)
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

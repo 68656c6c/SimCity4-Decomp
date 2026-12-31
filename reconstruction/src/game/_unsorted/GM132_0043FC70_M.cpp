@@ -52,7 +52,7 @@ struct G132R_0043FC70 {
  virtual void v0();
  char pad_0x4[0x80-4];
  char flag;
- char pad_0xad2[3];
+ char unknown_0x81[3];
  G132R_O_0043FC70 *o;
  int Get(G132R_P_0043FC70 *p);
 };

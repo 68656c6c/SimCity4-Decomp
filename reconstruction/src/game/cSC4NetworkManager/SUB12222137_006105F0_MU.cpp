@@ -468,4 +468,3 @@ bool cSC4NetworkManager_006105F0::DoMessage(cIGZMessage2Standard_006105F0 *messa
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 007567C0
 extern char PTR_PTR_00a881c0[], PTR_PTR_00ab4380[], PTR_PTR_00a81174[], PTR_PTR_00a80784_007567C0[];
 extern char PTR_FUN_00ab4480[], PTR_FUN_00ab4468[], PTR_FUN_00ab4410[], PTR_FUN_00ab4400[], PTR_FUN_00ab43e8_007567C0[];
 struct I0_7567_007567C0 { void *vt; __forceinline I0_7567_007567C0() { vt = PTR_PTR_00a881c0; } };
@@ -54,4 +53,3 @@ cTV3D_7567_007567C0::cTV3D_7567_007567C0()
 {
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

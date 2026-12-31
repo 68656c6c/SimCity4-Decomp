@@ -1,4 +1,3 @@
-//@@block 0059C060
 #pragma intrinsic(memcmp)
 #include <vector>
 #include <string>
@@ -36,8 +35,7 @@ void __stdcall FUN_0059c060_0059C060_0059C060_0059C060(Src_0059C060_0059C060_005
         do
         {
             char * c_49 = *(char * *)&s->base;
-            char * c_17 = c_49;
-            float x = ParseFloat_0067BBA0_0059C060_0059C060_0059C060((Arg_0059C060_0059C060_0059C060_0059C060 *)(c_17 + DAT_00b22d2c_0059C060_0059C060_0059C060.first[i] * 20));
+            float x = ParseFloat_0067BBA0_0059C060_0059C060_0059C060((Arg_0059C060_0059C060_0059C060_0059C060 *)(c_49 + DAT_00b22d2c_0059C060_0059C060_0059C060.first[i] * 20));
             ((std::vector<float>*)v)->push_back(x);
             i++;
         }
@@ -45,8 +43,7 @@ void __stdcall FUN_0059c060_0059C060_0059C060_0059C060(Src_0059C060_0059C060_005
     }
     if (FUN_0067a7d0_0059C060_0059C060_0059C060(&DAT_00b22d2c_0059C060_0059C060_0059C060, s, DAT_00aa0228, 1))
     {
-        char * c_4 = (char *)s->base;
-        char * a_224 = c_4 + DAT_00b22d2c_0059C060_0059C060_0059C060.first[0] * 20;
+        char * a_224 = ((char *)s->base) + DAT_00b22d2c_0059C060_0059C060_0059C060.first[0] * 20;
         float f = ParseFloat_0067BBA0_0059C060_0059C060_0059C060((Arg_0059C060_0059C060_0059C060_0059C060 *)a_224);
         if (f < 0.0f || f > 1.0f)
         {
@@ -71,14 +68,3 @@ void __stdcall FUN_0059c060_0059C060_0059C060_0059C060(Src_0059C060_0059C060_005
     }
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/anonymous_namespace/GM1622_0059C060_MUUU.cpp

@@ -7,7 +7,7 @@ struct G76P_007750D0 {
 	void B_00774620();
 };
 struct G76W_007750D0 {
-	char pad_0xad[0xc];
+	char unknown_0x00[0xc];
 	bool Msg(G76M_007750D0 *m);
 };
 #pragma code_seg(".text$007750D0")

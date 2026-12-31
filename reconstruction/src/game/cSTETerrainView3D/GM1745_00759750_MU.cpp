@@ -1,4 +1,3 @@
-//@@block 00759750
 struct Obj818_00759750 { char d[0x80]; Obj818_00759750& FUN_00755dd0(); };
 struct E818_00759750 { int a; float h; };
 struct VO818_00759750 { Obj818_00759750* s; Obj818_00759750* f; Obj818_00759750* e; void FUN_00759680(Obj818_00759750*, Obj818_00759750&); };
@@ -10,10 +9,10 @@ extern unsigned short* DAT_00b4c6b8_00759750;
 extern VO818_00759750* DAT_00b4c6b0_00759750;
 extern VE818_00759750* DAT_00b4c6ac_00759750;
 struct TB818_00759750 { void FUN_00756350(int, int, int); void FUN_007564f0(int, int, int); void FUN_00752af0(int, int); };
-struct Cell818_00759750 { char pad_0xad[0x22]; unsigned short lo : 5, fl : 2, hi : 9; };
-struct Sub818_00759750 { char pad_0xad[0x6c]; Cell818_00759750* cells; };
+struct Cell818_00759750 { char unknown_0x00[0x22]; unsigned short lo : 5, fl : 2, hi : 9; };
+struct Sub818_00759750 { char unknown_0x00[0x6c]; Cell818_00759750* cells; };
 struct View818_00759750 {
-    char pad_0xad[0x14];
+    char unknown_0x00[0x14];
     Sub818_00759750* sub;
     void LevelCell(int x, int y, float h);
 };
@@ -60,11 +59,7 @@ void View818_00759750::LevelCell(int x, int y, float h)
                 Obj818_00759750* c_935 = s;
                 DAT_00b4c6b0_00759750[y].FUN_00759680(c_935 + h0, o.FUN_00755dd0());
             }
-            {
-                E818_00759750* a_800 = DAT_00b4c6ac_00759750[y].s + h0;
-                VE818_00759750* c_836 = DAT_00b4c6ac_00759750;
-                c_836[y].FUN_00665db0(a_800, &e);
-            }
+            DAT_00b4c6ac_00759750[y].FUN_00665db0(DAT_00b4c6ac_00759750[y].s + h0, &e);
         }
     }
     float *ps_h = &DAT_00b4c6ac_00759750[y].s[h0].h;

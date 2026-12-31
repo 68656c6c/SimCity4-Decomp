@@ -1,7 +1,6 @@
 #include "cRZTimer.h"
-//@@block 00577EF0
 // rewrite: cSC4DisasterLayer::ClearDispatchTimers (two id->timer trees)
-void __cdecl FUN_0090cf63_00577EF0(void *);
+void RZSTLFree(void *block);
 struct TNode_577E_00577EF0 {
     int color;
     TNode_577E_00577EF0 *parent, *left, *right;
@@ -40,7 +39,7 @@ struct TTree_577E_00577EF0 {
         {
             Free_005776F0_00577EF0(x->right);
             TNode_577E_00577EF0 *y = x->left;
-            FUN_0090cf63_00577EF0(x);
+            RZSTLFree(x);
             x = y;
         }
     }

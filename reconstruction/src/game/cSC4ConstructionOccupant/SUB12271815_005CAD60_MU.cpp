@@ -240,4 +240,3 @@ void cSC4ConstructionOccupant_005CAD60::RebuildModel()
 	mOuterBox.max = max;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,5 +1,5 @@
 struct cSC4CommercialSimulator_0069EAD0 {
-	char pad_0xad[0x34]; int a; int b;
+	char unknown_0x00[0x34]; int a; int b;
 	int GetProximityMap(int id);
 };
 #pragma code_seg(".text$0069EAD0")

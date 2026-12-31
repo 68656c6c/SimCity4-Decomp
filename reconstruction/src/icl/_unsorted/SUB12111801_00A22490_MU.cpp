@@ -2,7 +2,7 @@
 #include <string.h>
 void *__stdcall lib_alloc_00A22490(int n);
 void lib_A2DDE0_00A22490(void *p, int v, int n, int x);
-struct S4 { char pad_0xad[0x428]; unsigned int f428; };
+struct S4 { char unknown_0x00[0x428]; unsigned int f428; };
 #pragma code_seg(".text$00A22490")
 void lib_A22490_00A22490(S4 *s, unsigned char **out, int *size, int fmt)
 {
@@ -45,4 +45,3 @@ void lib_A22490_00A22490(S4 *s, unsigned char **out, int *size, int fmt)
     *out = buf;
 }
 #pragma code_seg()
-// submitted: n2-a; model opus

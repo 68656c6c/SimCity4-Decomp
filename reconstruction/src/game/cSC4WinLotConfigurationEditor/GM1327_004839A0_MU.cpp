@@ -1,4 +1,3 @@
-//@@block 004839A0
 char *__cdecl G146mv_004839A0_004839A0(char *d, const char *s, unsigned n);
 char *__cdecl G146mv_004839A0_004839A0(char *d, const char *s, unsigned n);
 static char *G146cp_004839A0_004839A0(char *first, char *last, char *res)

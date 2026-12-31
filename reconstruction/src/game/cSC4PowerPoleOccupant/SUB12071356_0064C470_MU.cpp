@@ -4,7 +4,7 @@ struct Seg_0064C470 { int x; int y; int z; };
 
 class C64C_0064C470 {
 public:
-    char pad_0xad0[0xc0];
+    char unknown_0x00[0xc0];
     int dir;            // +0xc0
     char pad_0xc4[0xf4 - 0xc4];
     Seg_0064C470 segs[2];        // +0xf4
@@ -28,4 +28,3 @@ void C64C_0064C470::FUN_0064c470()
     Fn_0064c2c0_0064C470(a[j][0], a[j][1], &segs[1]);
 }
 #pragma code_seg()
-// submitted: c1-a; model claude-opus-5-5

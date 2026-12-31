@@ -35,4 +35,3 @@ Pct18_006E10C0 C18_006E10C0::F(void* o)
     return r;
 }
 #pragma code_seg()
-// submitted: l2-a; model claude-fable-5-2

@@ -1,9 +1,12 @@
-//@@block 00657590
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Stream_006574A0 { V4 V1 virtual void GetU8(unsigned char *v); V1 virtual void GetU16(unsigned short *v); virtual void GetI32(int *v); virtual void GetU32(void *v); V1 V1 virtual void GetF32(float *v); V4 V1 virtual char Failed(); };
+struct Stream_006574A0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void GetU8(unsigned char *v); virtual void vfn_0x18(); virtual void GetU16(unsigned short *v); virtual void GetI32(int *v); virtual void GetU32(void *v);
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void GetF32(float *v);
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44();
+    virtual char Failed(); };
 void __cdecl ReadStr_5D9FA0_006574A0(Stream_006574A0 *s, void *p);
 char __cdecl ReadGZ_5D9730_006574A0(Stream_006574A0 *s, unsigned id, void *out, int a);
 struct Pt_006574A0 { float x, y, z; unsigned char b, g, r, a; float u, v; };
@@ -32,7 +35,7 @@ static void ReadPts_006574A0(Stream_006574A0 *s, PtVec_006574A0 *v)
 }
 #pragma code_seg()
 struct S_00657590_006574A0 {
-	char pad_0xad[0x64];
+	char unknown_0x00[0x64];
 	int m64;
 	PtVec_006574A0 m68;
 	PtVec_006574A0 m74;
@@ -116,8 +119,6 @@ bool S_00657590_006574A0::F(Stream_006574A0 *s)
     return s->Failed() == 0;
 }
 #pragma code_seg()
-// submitted: pilot1-a; model claude-opus-5-5
-
 #pragma code_seg()
 struct Pos_0065E510 { float v[4]; };
 void __cdecl ReadPos_0065E510(Stream_006574A0 *s, Pos_0065E510 *p);
@@ -356,9 +357,3 @@ bool cSC4PowerPoleOccupant::Read(Stream_006574A0 *stream)
     return !stream->Failed();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// merge-into: src/game/cSC4UndergroundConnectionOccupant/SUB12041511_006574A0_MU.cpp
-// merge-vas: 0065E510
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4UndergroundConnectionOccupant/SUB12041511_006574A0_MU.cpp
-// merge-vas: 0064EA00

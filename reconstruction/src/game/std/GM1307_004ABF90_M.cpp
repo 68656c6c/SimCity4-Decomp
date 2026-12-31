@@ -1,4 +1,3 @@
-//@@block 004ABF90
 #include <map>
 #include <vector>
 struct P_1307_004ABF90 { int x[2]; };

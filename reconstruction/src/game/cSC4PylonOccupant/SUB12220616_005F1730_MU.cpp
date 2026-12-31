@@ -158,4 +158,3 @@ cSC4PylonOccupant_005F1730::cSC4PylonOccupant_005F1730()
     kind = 3;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

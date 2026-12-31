@@ -119,4 +119,3 @@ void F1_Sim_00701BB0::FUN_00701bb0()
     m65 = 0;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

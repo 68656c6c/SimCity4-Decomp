@@ -43,4 +43,3 @@ void default_error_reporter_008B9360(cIGZLua5Thread *thread, int errorType, cons
 	report += "\n===========================================================================================\n" + cRZString(message) + "\n===========================================================================================\n\n";
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

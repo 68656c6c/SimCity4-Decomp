@@ -387,4 +387,3 @@ void ReadBridgeTypeInfo_00642220(const cRZString &key, const cRZString &value, s
 	exemplar = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

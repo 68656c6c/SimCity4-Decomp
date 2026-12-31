@@ -1,4 +1,3 @@
-//@@block 0062C5F0
 #include <vector>
 void* __cdecl RZSTLAlloc_0062C5F0(unsigned);
 extern unsigned DAT_00aa835c_0062C5F0[];
@@ -65,4 +64,3 @@ T62c_0062C5F0::T62c_0062C5F0(int type)
 {
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -1,4 +1,3 @@
-//@@block 0055D210
 #include <math.h>
 #include <vector>
 #pragma intrinsic(fabs, sqrt)
@@ -37,7 +36,11 @@ typedef std::vector<cS3DVector3_0055D210> cPathPoints_0055D210;
 class cPathFollower_0055D210
 {
 public:
-	V16 V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
 	virtual void SetPath(cS3DVector3_0055D210 &position, cPathPoints_0055D210 *path);   // +0x4c
 };
 
@@ -113,4 +116,3 @@ bool cSC4Vehicle_0055D210::StartTrip(int occupant, int pathKey, int arg)
 	return started;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

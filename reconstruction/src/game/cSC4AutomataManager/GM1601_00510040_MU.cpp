@@ -1,4 +1,3 @@
-//@@block 00510040
 // rewrite of cSC4AutomataManager::GetInstancesOfGroup (00510040)
 #include <hash_map>
 #include <hash_set>

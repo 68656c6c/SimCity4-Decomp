@@ -1,21 +1,27 @@
-//@@block 0057C880
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct RC785_0057C880 { V1 virtual void AddRef(); };
-struct Sub8_0057C880 { V1 V1 V1 virtual void S3(); };
+struct RC785_0057C880 { virtual void vfn_0x00(); virtual void AddRef(); };
+struct Sub8_0057C880 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void S3(); };
 struct SubC_0057C880 { int vt; };
-struct Reg785_0057C880 { V4 V1 virtual void S5(SubC_0057C880 *, unsigned); };
-struct Target785_0057C880 { V4 V4 virtual void S8(Sub8_0057C880 *); };
-struct Sim785_0057C880 { V1 virtual void AddRef(); char pad_u1[4]; Target785_0057C880 t; };
+struct Reg785_0057C880 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void S5(SubC_0057C880 *, unsigned); };
+struct Target785_0057C880 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void S8(Sub8_0057C880 *); };
+struct Sim785_0057C880 { virtual void vfn_0x00(); virtual void AddRef(); char pad_u1[4]; Target785_0057C880 t; };
 struct City785_0057C880 {
-    V4 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual void *S7(unsigned);
     virtual void S8x(Sub8_0057C880 *);
-    V4
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
     virtual void S13(Sub8_0057C880 *, int, int, void *, int, int);
 };
 struct Disp785_0057C880 { V64 V4 V1 virtual void S69(void *, int); };
@@ -31,7 +37,14 @@ struct Cty785_0057C880 {
     virtual int S93x();
     virtual int S94x();
 };
-struct Sim2785_0057C880 { V16 V4 V1 V1 virtual int S22(); };
+struct Sim2785_0057C880 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual int S22(); };
 struct Filter785_0057C880 { void *vt; void *vt2; int m8; RC785_0057C880 *mc; };
 struct FilterBase785_0057C880 { void c(); };
 extern char DAT_00b22b58_0057C880;
@@ -42,7 +55,6 @@ extern Reg785_0057C880 *DAT_00b43ccc_0057C880;
 extern Sim2785_0057C880 *DAT_00b43dc4_0057C880;
 extern void FUN_0057c050_0057C880();
 void ReadTuningParameters_0057C220_0057C880();
-extern "C" void *FUN_005e55e0_0057C880(unsigned);
 Reg785_0057C880 *FUN_00602600_0057C880();
 struct PB785_0057C880 {
     void *vt; int p4;
@@ -71,7 +83,7 @@ char PB785_0057C880::Init(void *arg)
     Cty785_0057C880 *c = DAT_00b43cec_0057C880;
     m2c = c->S93x();
     m30 = c->S94x();
-    Filter785_0057C880 *f = (Filter785_0057C880 *)FUN_005e55e0_0057C880(0x10);
+    Filter785_0057C880 *f = (Filter785_0057C880 *)operator new(0x10);
     Filter785_0057C880 *g;
     if (f)
     {
@@ -141,8 +153,7 @@ char PB785_0057C880::Init(void *arg)
         s8.S3();
         return 0;
     }
-    Sub8_0057C880 * a_4 = &s8;
-    city->S13(a_4, 0, 0, arg ? (char *)arg + 4 : 0, DAT_00b22b59_0057C880, 1);
+    city->S13(&s8, 0, 0, arg ? (char *)arg + 4 : 0, DAT_00b22b59_0057C880, 1);
     city->S8x(&s8);
     return 1;
 }

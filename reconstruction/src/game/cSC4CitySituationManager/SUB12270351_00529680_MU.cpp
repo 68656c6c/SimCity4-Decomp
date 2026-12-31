@@ -207,4 +207,3 @@ void cSC4CitySituationManager_00529680::Run()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -141,4 +141,3 @@ bool cSC4LandfillZone_006BC760::CreateLandfillOccupant(int cellX, int cellZ, int
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

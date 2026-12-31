@@ -1,4 +1,3 @@
-//@@block 0072A9F0
 #include <vector>
 struct Occ72_0072A9F0 {
     virtual void v00_0072A9F0(); virtual void v01_0072A9F0(); virtual void v02_0072A9F0(); virtual void v03_0072A9F0();
@@ -21,7 +20,7 @@ inline int RoundCell_0072A9F0(float v)
     return *(int *)&t - 0x4b400000;
 }
 struct Grid72_0072A9F0 {
-    char pad_0xad[0x24]; unsigned int w; unsigned int h; char pad_0xad2[4]; Terr72_0072A9F0 *terrain; char pad_0xad3[0x1c];
+    char unknown_0x00[0x24]; unsigned int w; unsigned int h; char unknown_0x2c[4]; Terr72_0072A9F0 *terrain; char unknown_0x34[0x1c];
     std::vector<std::vector<Occ72_0072A9F0 *> > cells;
     float GetHeight(float x, float z, bool *onOcc);
 };

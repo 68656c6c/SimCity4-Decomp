@@ -1,4 +1,3 @@
-//@@block 00626160
 void __cdecl gm1250_L_Free(void *p);
 struct gm1250_L_Ptr { char *p; ~gm1250_L_Ptr() { if (p) gm1250_L_Free(p); } };
 struct gm1250_L_Vec { gm1250_L_Ptr s; int f, e; };

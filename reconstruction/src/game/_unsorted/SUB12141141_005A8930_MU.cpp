@@ -1,4 +1,3 @@
-//@@block 005A8930
 #include <math.h>
 #pragma intrinsic(sqrt, fabs)
 #include "cS3DVector3.h"
@@ -76,6 +75,3 @@ G35L_P_005A8930* G35L_E_005A8930::Emit(const cS3DVector3* pos)
     p->m30 = (float)g35l_rnd_005A8930.Range(-d->m70, d->m70);
     return p;
 }
-// submitted: wave22-a; model claude-opus-5-5
-// improves: 005A8930
-// submitted: noratheexplora

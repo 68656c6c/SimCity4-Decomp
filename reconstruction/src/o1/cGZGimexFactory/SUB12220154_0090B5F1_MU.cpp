@@ -39,4 +39,3 @@ bool __stdcall GimexExpandPalette_0090B5F1(const GImage_0090B5F1 *img, const uns
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

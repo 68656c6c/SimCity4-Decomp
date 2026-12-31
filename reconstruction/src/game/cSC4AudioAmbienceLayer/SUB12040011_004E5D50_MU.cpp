@@ -1,14 +1,9 @@
-//@@block 004E5D50
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 extern const float g_eps_4E5D50_004E5D50;
 __forceinline bool Near_4E5D50_004E5D50(const cS3DVector3& a, const cS3DVector3& b) { return (float)fabs(a.x - b.x) < 0.0001f && (float)fabs(a.y - b.y) < 0.0001f && (float)fabs(a.z - b.z) < 0.0001f; }
-struct Msg_4E5D50_004E5D50 { V1 virtual void AddRef(); virtual void Release(); };
+struct Msg_4E5D50_004E5D50 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 template <class T> struct ARef_4E5D50_004E5D50 {
     ARef_4E5D50_004E5D50() : p(0) {}
     ARef_4E5D50_004E5D50(T* q) : p(q) { if (p) p->AddRef(); }
@@ -18,7 +13,9 @@ template <class T> struct ARef_4E5D50_004E5D50 {
     T* p;
 };
 struct Bus_4E5D50_004E5D50 {
-  V4 V4 V4
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
   virtual void Post(Msg_4E5D50_004E5D50*);
   virtual void Make(unsigned, unsigned, void**, int, int, int, int);
 };
@@ -34,7 +31,7 @@ struct Snd_4E5D50_004E5D50 {
 int SoundReady_4E5D50_004E5D50();
 int NewSoundId_4E5D50_004E5D50();
 struct Layer_004E5D50 {
-  char pad_0xad0[0xc8]; cS3DVector3 pos; char pad_0xd4[0xe4 - 0xd4]; int vol; Snd_4E5D50_004E5D50 snd; char pad_0xe9[0x184 - 0xe9]; Loop_4E5D50_004E5D50* head;
+  char unknown_0x00[0xc8]; cS3DVector3 pos; char pad_0xd4[0xe4 - 0xd4]; int vol; Snd_4E5D50_004E5D50 snd; char pad_0xe9[0x184 - 0xe9]; Loop_4E5D50_004E5D50* head;
   void Prepare_004E5D50();
   void FUN_004e5d50(unsigned dt);
 };
@@ -87,4 +84,3 @@ void Layer_004E5D50::FUN_004e5d50(unsigned dt)
     }
     snd.Tick((float)dt);
 }
-// submitted: wave21-b; model claude-opus-5-5

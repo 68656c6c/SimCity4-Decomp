@@ -48,4 +48,3 @@ cScriptWindowProc_007638E0::cScriptWindowProc_007638E0()
 		mWindow->SetWinProc(this);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

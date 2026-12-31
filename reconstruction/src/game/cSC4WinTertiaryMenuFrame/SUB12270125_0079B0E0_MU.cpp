@@ -155,4 +155,3 @@ bool cSC4WinTertiaryMenuFrame_0079B0E0::GZPaint()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

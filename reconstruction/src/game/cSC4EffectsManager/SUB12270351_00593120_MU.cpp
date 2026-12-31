@@ -296,4 +296,3 @@ bool cSC4EffectsManager_00593120::Draw(SC4DrawContext_00593120 *context)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

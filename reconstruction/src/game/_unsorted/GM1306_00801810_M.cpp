@@ -1,4 +1,3 @@
-//@@block 00801810
 typedef unsigned int G1306u4_801810;
 extern char PTR_FUN_00abd4b4[];
 extern char PTR_FUN_00abd468[];

@@ -54,4 +54,3 @@ float *cEntryTable_004B2970_004B2970::GetEntryValue(int id, int key)
 	return &holder->entries.back().value;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

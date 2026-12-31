@@ -1,5 +1,4 @@
-//@@block 006722E0
-int FUN_0090cf63(...);
+void RZSTLFree(void *block);
 
 #pragma code_seg(".text$006722E0")
 struct N6722 { int c; N6722 *parent; N6722 *left; N6722 *right; };
@@ -23,9 +22,9 @@ void O6722::F(T6722 *n)
         }
         if (mp->head != 0)
         {
-            FUN_0090cf63(mp->head);
+            RZSTLFree(mp->head);
         }
-        FUN_0090cf63(n);
+        RZSTLFree(n);
         n = nx;
     }
 }

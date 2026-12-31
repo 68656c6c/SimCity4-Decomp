@@ -21,7 +21,7 @@ struct G149Out_007C30F0 {
 };
 void __cdecl G149WSer_005d99a0(G149Out_007C30F0* s, void* obj);
 struct G149R_007C30F0 {
-    char pad_0xad0[0x60];
+    char unknown_0x00[0x60];
     unsigned f60, f64, f68[4];
     char pad_0x78[0x84 - 0x78];
     void* f84;

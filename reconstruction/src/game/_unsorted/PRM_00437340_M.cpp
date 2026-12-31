@@ -1,25 +1,38 @@
-//@@block 00437340
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
-struct P859 { V1 V1 virtual void Release(); V1 V1 virtual int vf5(int); };
+struct P859 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual int vf5(int); };
 struct Q859 { virtual bool QI(unsigned, P859**); };
 struct X859 { int d; };
-struct D859 { V4 V4 V1 V1 virtual void vf10(); };
-struct G1_859 { V4 V1 V1 V1 virtual X859* vf7(int); };
-struct Y859 { V16 V1 V1 V1 virtual bool vf19(unsigned); V1 V1 virtual bool vf22(int); V1 virtual void vf24(P859*, int, void*); virtual void vf25(P859*, unsigned); };
+struct D859 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vf10(); };
+struct G1_859 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual X859* vf7(int); };
+struct Y859 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual bool vf19(unsigned); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual bool vf22(int); virtual void vfn_0x5c(); virtual void vf24(P859*, int, void*); virtual void vf25(P859*, unsigned); };
 struct G2_859 { V16 V16 V16 V1 virtual Y859* vf49(); };
 extern G1_859* g859_b43d34;
 extern G2_859* g859_b43cec;
 void __cdecl EnterPlayerDriveView859(P859*, void*);
 struct Ref859 { char d[0x28]; bool Eq(void* o); };
 struct Disp437_859 {
-  V4 V1 V1 virtual bool vf6();
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14();
+  virtual bool vf6();
   char pad_u1[4]; char m8[0x2c]; int m34; char pad_0x38[8]; int m40; char pad_0x44[4]; unsigned m48; char pad_0x4c[0x10];
   Ref859 m5c; char m84[0x50]; char md4[0x44]; Q859* m118;
   int notify(unsigned, unsigned, unsigned, int);
@@ -58,8 +71,7 @@ bool Disp437_859::EnterUDriveIt()
                                 goto set;
                             }
                         }
-                        P859* c_7 = p;
-                        y->vf24(c_7, 1, m8);
+                        y->vf24(p, 1, m8);
                     }
                     else
                     {

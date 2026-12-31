@@ -1,4 +1,3 @@
-//@@block 00723AF0
 #include <vector>
 #include <map>
 #include <hash_map>
@@ -262,4 +261,3 @@ void cSC4TrafficSimulator_00723AF0::DoLotActivated(cISC4Lot *lot)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

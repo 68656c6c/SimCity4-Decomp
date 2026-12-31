@@ -21,4 +21,3 @@ void cSC4WinNetworkLotEditor_0049AEF0::GetDefaultPath(cRZString &path)
 	path.push_back('\\');
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

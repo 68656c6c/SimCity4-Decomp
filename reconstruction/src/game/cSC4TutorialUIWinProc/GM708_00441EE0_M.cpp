@@ -1,4 +1,3 @@
-//@@block 00441EE0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -18,7 +17,10 @@ struct W {
 };
 W* FUN_005f9390(unsigned* key, W* par, unsigned id);
 struct cSC4TutorialUIWinProc_00441EE0 {
-    V4 V4 V1 virtual W* GetWin();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual W* GetWin();
     int p[3]; W* m10; int q[4]; W* m24;
     void exit_to_region();
 };

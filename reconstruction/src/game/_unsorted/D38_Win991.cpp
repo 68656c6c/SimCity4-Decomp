@@ -102,4 +102,3 @@ private:
 
 // the function is the scalar deleting destructor, which the compiler generates
 template class tObject_00991E00<0>;
-// submitted: 68656c6c; model claude-opus-5-6

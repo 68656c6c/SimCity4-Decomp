@@ -1,4 +1,3 @@
-//@@block 00431F70
 struct D1319l_00431F70 { int UntrackOccupant_0046EFB0(int id, int z); };
 struct G1319l_00431F70 { virtual void d0_00431F70(); virtual void d1_00431F70(); virtual void d2_00431F70(); virtual void d3_00431F70(); virtual void d4_00431F70(); virtual void d5_00431F70(); virtual void d6_00431F70(); virtual void d7_00431F70(); virtual void d8_00431F70(); virtual void d9_00431F70(); virtual void d10_00431F70(); virtual void d11_00431F70(); virtual void d12_00431F70(); virtual void d13_00431F70(); virtual void d14_00431F70(); virtual void d15(); virtual void d16(); virtual void d17_00431F70(); virtual void d18_00431F70(); virtual void d19_00431F70(); virtual void d20_00431F70(); virtual void d21_00431F70(); virtual D1319l_00431F70 *V58(); };
 extern G1319l_00431F70 *DAT_00b43d04_00431F70;

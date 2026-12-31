@@ -1,15 +1,14 @@
 #include "cRZTimer.h"
-//@@block 00669C50
 struct G13Pri { virtual void p(); };
 struct G13Z { virtual void z(); };
-struct G13Mb { G13Mb(); char pad_0xad[0x60]; };
+struct G13Mb { G13Mb(); char unknown_0x00[0x60]; };
 struct G13Net : G13Pri, G13Z {
 	bool f8; int fc; G13Mb m10; cRZTimer m70; int f88;
 	G13Net();
 	virtual void p(); virtual void z();
 };
 #pragma code_seg()
-struct G13B0 { G13B0(); virtual void b0(); int f4, f8, fc, f10; char pad_0xad[0x14]; };
+struct G13B0 { G13B0(); virtual void b0(); int f4, f8, fc, f10; char unknown_0x14[0x14]; };
 struct G13ZZ { virtual void z(); };
 struct G13Ctl2 : G13B0, G13ZZ { volatile int a, b, c, d; G13Ctl2(); virtual void b0(); virtual void z(); };
 #pragma code_seg()

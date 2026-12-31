@@ -1,4 +1,3 @@
-//@@block 0047EB60
 struct G142Cmp_0047EB60 { G142Cmp_0047EB60() {} };
 void G142Intro_0047EA40(unsigned *f, unsigned *l, unsigned *t, int depth, G142Cmp_0047EB60 c);
 void G142Fin_0047E530(unsigned *f, unsigned *l, G142Cmp_0047EB60 c);

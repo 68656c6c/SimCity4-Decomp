@@ -152,4 +152,3 @@ GINFO_00A0E640 *__stdcall PNG_info_00A0E640(GINSTANCE_00A0E640 *instance, int fr
 	return ginfo;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

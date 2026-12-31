@@ -178,4 +178,3 @@ bool cSC4VehicleManager_00561500::HandleFundsChanged()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

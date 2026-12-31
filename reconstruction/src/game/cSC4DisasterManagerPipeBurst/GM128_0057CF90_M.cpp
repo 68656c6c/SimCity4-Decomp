@@ -5,14 +5,13 @@ struct G128D_0057CF90 : G128R_0057CF90 {
   bool Init_0057C880(void *x);
   G128D_0057CF90 *Ctor_0057CED0();
 };
-void *__cdecl Alloc_005E55E0(unsigned n);
 struct G128M_0057CF90 {
   void *Create(G128I_0057CF90 *src);
 };
 #pragma code_seg(".text$0057CF90")
 void *G128M_0057CF90::Create(G128I_0057CF90 *src)
 {
-    void *t = Alloc_005E55E0(0x38);
+    void *t = operator new(0x38);
     G128D_0057CF90 *d = t ? ((G128D_0057CF90 *)t)->Ctor_0057CED0() : 0;
     d->AddRef();
     void *o;

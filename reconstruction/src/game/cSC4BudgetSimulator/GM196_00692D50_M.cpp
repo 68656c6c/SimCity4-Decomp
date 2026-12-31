@@ -7,7 +7,7 @@ void __cdecl FUN_005ffcc0(G196O_00692D50 *o, unsigned id, G196Vec_00692D50 *v);
 void __cdecl FUN_005fe750(G196O_00692D50 *o, unsigned id, G196Vec_00692D50 *v);
 void *__cdecl FUN_005fd840(unsigned n);
 struct G196Ct_00692D50 { void *Init_005fde50(unsigned id); };
-void __cdecl FUN_0090cf63(void *p);
+void RZSTLFree(void *block);
 #pragma code_seg(".text$00692D50")
 void __stdcall ChangeBudgetItemLocalFunding_00692D50(G196O_00692D50 *o, unsigned idx, float *val)
 {
@@ -23,6 +23,6 @@ void __stdcall ChangeBudgetItemLocalFunding_00692D50(G196O_00692D50 *o, unsigned
     void *r = t ? t->Init_005fde50(0xea54d287) : 0;
     o->V3c(r, 0);
     FUN_005fe750(o, 0xea54d287, &v);
-    if (v.b) FUN_0090cf63(v.b);
+    if (v.b) RZSTLFree(v.b);
 }
 #pragma code_seg()

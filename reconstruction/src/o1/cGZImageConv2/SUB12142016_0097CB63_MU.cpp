@@ -191,4 +191,3 @@ bool cGZImageConv2_0097CB63::SaveBmp(cIGZPersistDBSerialRecord *rec)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora

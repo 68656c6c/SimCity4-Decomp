@@ -1,16 +1,20 @@
-//@@block 004E1AB0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #include <vector>
-struct SndSys1AB0_004E1AB0 { V16 virtual void Unregister(void*); };
-struct Fw1AB0_004E1AB0 { V4 V1 virtual bool GetSystemService(unsigned, unsigned, void**); };
+struct SndSys1AB0_004E1AB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void Unregister(void*); };
+struct Fw1AB0_004E1AB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool GetSystemService(unsigned, unsigned, void**); };
 Fw1AB0_004E1AB0* FUN_008793ec_004E1AB0();
 struct SSP1AB0_004E1AB0 { SndSys1AB0_004E1AB0* p; SSP1AB0_004E1AB0() : p(0) {} ~SSP1AB0_004E1AB0(); };
-struct Mgr1AB0_004E1AB0 { V4 V1 V1 virtual void Remove(void*, unsigned); };
+struct Mgr1AB0_004E1AB0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void Remove(void*, unsigned); };
 extern Mgr1AB0_004E1AB0* DAT_00b43ccc_004E1AB0;
 extern char DAT_00b21938_004E1AB0;
 extern void (*DAT_00b107dc_004E1AB0)();
@@ -20,7 +24,7 @@ int SNDSYS_restore_004E1AB0();
 struct B0_1AB0_004E1AB0 { virtual void b0_004E1AB0(); int x; };
 struct B8_1AB0_004E1AB0 { virtual void b8_004E1AB0(); };
 struct BC_1AB0_004E1AB0 { virtual bool Shutdown(); };
-struct AEMS1AB0_004E1AB0 : B0_1AB0_004E1AB0, B8_1AB0_004E1AB0, BC_1AB0_004E1AB0 { char pad_0xad[0x18]; std::vector<unsigned> v1; std::vector<unsigned> v2;
+struct AEMS1AB0_004E1AB0 : B0_1AB0_004E1AB0, B8_1AB0_004E1AB0, BC_1AB0_004E1AB0 { char unknown_0x10[0x18]; std::vector<unsigned> v1; std::vector<unsigned> v2;
     void StopAllSounds(); void RemoveAllBanks(); bool Shutdown(); };
 #pragma code_seg(".text$004E1AB0")
 bool AEMS1AB0_004E1AB0::Shutdown()

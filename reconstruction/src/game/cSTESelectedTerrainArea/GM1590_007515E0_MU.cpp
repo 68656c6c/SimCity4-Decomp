@@ -1,4 +1,3 @@
-//@@block 007515E0
 struct G118_W_007515E0_007515E0 { int v; };
 struct G118_P_007515E0_007515E0 { unsigned first; G118_W_007515E0_007515E0 second; G118_P_007515E0_007515E0(const unsigned &a, const G118_W_007515E0_007515E0 &b) : first(a), second(b) {} };
 struct G118_N_007515E0_007515E0 { G118_N_007515E0_007515E0 *next; G118_P_007515E0_007515E0 val; };

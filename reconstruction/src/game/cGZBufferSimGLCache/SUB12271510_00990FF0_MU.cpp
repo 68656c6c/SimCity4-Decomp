@@ -192,4 +192,3 @@ bool cGZBufferSimGLCache_00990FF0::Refresh(uint32_t arg)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

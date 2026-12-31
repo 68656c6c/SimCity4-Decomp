@@ -146,4 +146,3 @@ void cSC4WatercraftManager_00575170::HandleOccupantInserted(cISC4Occupant *occup
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

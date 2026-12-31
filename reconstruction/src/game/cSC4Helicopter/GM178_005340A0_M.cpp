@@ -1,4 +1,4 @@
-struct G178_D_005340A0 { char pad_0xad0[0xc]; void *m0C; char pad_0x10[0x60-0x10]; float *m60; };
+struct G178_D_005340A0 { char unknown_0x00[0xc]; void *m0C; char pad_0x10[0x60-0x10]; float *m60; };
 struct G178_V_005340A0 {
 	virtual void vfn_0x0();
 	virtual void vfn_0x4();
@@ -71,7 +71,7 @@ struct G178_V_005340A0 {
 };
 struct G178_Q_005340A0 { float *Get(); };
 struct G178_O_005340A0 {
-	char pad_0xad0[0xc]; float f0C;
+	char unknown_0x00[0xc]; float f0C;
 	char pad_0x10[0x14-0x10]; float f14;
 	char pad_0x18[0x1c-0x18]; float f1C; float f20; float f24;
 	char pad_0x28[0x5c-0x28]; float f5C; float f60; float f64; float f68; float f6C; float f70; float f74; float f78;

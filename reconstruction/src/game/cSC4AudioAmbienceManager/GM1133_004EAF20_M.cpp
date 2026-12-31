@@ -1,4 +1,3 @@
-//@@block 004EAF20
 struct Msg879 {
     virtual bool QI(unsigned, void**);
     virtual unsigned AddRef();

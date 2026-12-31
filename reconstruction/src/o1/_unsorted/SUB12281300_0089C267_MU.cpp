@@ -143,4 +143,3 @@ void sfnt_GetNameString_0089C267(sfntClass_0089C267 *t, long langID, long nameID
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

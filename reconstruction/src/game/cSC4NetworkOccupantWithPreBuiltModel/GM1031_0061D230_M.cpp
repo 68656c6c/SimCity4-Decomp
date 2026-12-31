@@ -1,16 +1,15 @@
-//@@block 0061D230
 #include "cS3DVector3.h"
 #ifndef VP_
 #define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
-struct H8B { V4 V4 virtual void GetPos(cS3DVector3* v); };
+struct H8B {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3* v); };
 struct H8 {
-    V4 V4 virtual bool Has(int f);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual bool Has(int f);
     H8B b4;
     char pad_0x8[0xa0 - 8]; float fa0;
     char pad_0xa4[0xb8 - 0xa4]; float fb8;

@@ -10,7 +10,7 @@ struct JailInfo_006E0A40 { int a[4]; __int64 cost; int b; SC4Percentage pct; };
 struct cISC4Mgr_006E0A40 { V16 V16 V16 V1 V1 V1 virtual bool Lookup(cISCPropertyHolder* ph, unsigned long type, JailInfo_006E0A40* r); };
 extern SC4Percentage gDefPct_006E0A40;
 struct cSC4PoliceSimulator_006E0A40 {
-    char pad_0xad0[0x74];
+    char unknown_0x00[0x74];
     cISC4Mgr_006E0A40 *f74;
     long GetJailCurrentUpkeepCost(cISC4Occupant *occ);
 };
@@ -27,4 +27,3 @@ long cSC4PoliceSimulator_006E0A40::GetJailCurrentUpkeepCost(cISC4Occupant *occ)
     return (long)(cost * pct.value);
 }
 #pragma code_seg()
-// submitted: noratheexplora

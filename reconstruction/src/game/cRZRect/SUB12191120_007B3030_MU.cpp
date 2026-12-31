@@ -64,27 +64,29 @@ struct cRZRect
 class cIGZBuffer
 {
 public:
-	SLOT(0x00)
+	virtual void vfn_0x00();
 	virtual void AddRef();                                       // +0x04
 	virtual void Release();                                      // +0x08
-	SLOT(0x0c) SLOT(0x10) SLOT(0x14)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual bool Lock(uint32_t flags);                           // +0x18
 	virtual void Unlock(uint32_t flags);                         // +0x1c
-	SLOT(0x20)
+	virtual void vfn_0x20();
 	virtual int Width();                                         // +0x24
 	virtual uint32_t Height();                                   // +0x28
-	SLOT(0x2c)
+	virtual void vfn_0x2c();
 	virtual const cRZRect &GetBufferArea();                            // +0x30
-	SLOT(0x34) SLOT(0x38) SLOT(0x3c) SLOT(0x40) SLOT(0x44)
+	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+	virtual void vfn_0x44();
 	virtual void Fill(uint32_t color, int);                      // +0x48
-	SLOT(0x4c) SLOT(0x50)
+	virtual void vfn_0x4c(); virtual void vfn_0x50();
 	virtual uint32_t GetPixel(int x, int y);                     // +0x54
 	virtual void SetPixel(int x, int y, uint32_t color);         // +0x58
-	SLOT(0x5c) SLOT4(0x6) SLOT(0x70)
+	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+	virtual void vfn_0x6c(); virtual void vfn_0x70();
 	virtual void Blt(cIGZBuffer *image, const cRZRect &from, const cRZRect &to, int);   // +0x74
 	virtual uint32_t ConvertRGBValueToNative(unsigned char red, unsigned char green, unsigned char blue);    // +0x78
 	virtual void ConvertNativeValueToRGB(uint32_t color, unsigned char &red, unsigned char &green, unsigned char &blue);   // +0x7c
-	SLOT(0x80) SLOT(0x84)
+	virtual void vfn_0x80(); virtual void vfn_0x84();
 	virtual unsigned char *GetColorSurfaceBits();                          // +0x88
 	virtual int GetColorSurfaceStride();                                      // +0x8c
 };
@@ -130,9 +132,17 @@ public:
 class cIGZWinCtrlMgr
 {
 public:
-	SLOT4(0x0) SLOT(0x10)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual cIGZFont *SystemFont(int id);                           // +0x14
-	SLOT(0x18) SLOT(0x1c) SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7) SLOT(0x80) SLOT(0x84) SLOT(0x88)
+	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+	virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+	virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
+	virtual void vfn_0x88();
 	virtual uint32_t DefaultText(uint32_t id);                      // +0x8c
 };
 cIGZFramework *RZGetFramework();                                 // 0x008793EC
@@ -194,7 +204,9 @@ public:
 class cISC4Region
 {
 public:
-	SLOT4(0x0) SLOT4(0x1) SLOT(0x20) SLOT(0x24) SLOT(0x28)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual cISC4RegionalCity **GetCity(int x, int z);           // +0x2c
 };
 struct cTutorialItem
@@ -534,7 +546,7 @@ static __declspec(noinline) void DrawOutline(cIGZBuffer *target, const cRZRect &
 class cGZWinRegionViewBase
 {
 public:
-	SLOT(0x00)
+	virtual void vfn_0x00();
 	char pad_0x04[0xd8 - 4];
 };
 class cISC4TiledScrollingCanvasSource
@@ -959,5 +971,3 @@ void cSC4WinRegionView::SetScrollPos(int x, int y)
 	tileCache->ScrollTo(originX, originY);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: alfrothull; model claude-opus-5-6

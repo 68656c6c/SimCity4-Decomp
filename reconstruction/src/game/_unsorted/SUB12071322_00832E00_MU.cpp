@@ -40,4 +40,3 @@ void FUN_00832e00_00832E00(uint* spans, int rows, Img_00832E00 dst, Img_00832E00
     } while (--rows != 0);
 }
 #pragma code_seg()
-// submitted: m1-a; model claude-opus-5-5

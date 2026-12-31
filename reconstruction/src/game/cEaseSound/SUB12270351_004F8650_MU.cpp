@@ -53,4 +53,3 @@ void cSoundEaser_004F8650::Update(float seconds)
 	mChanged = true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

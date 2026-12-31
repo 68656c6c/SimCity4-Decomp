@@ -23,4 +23,3 @@ void Map8B5A10_008B5A10::erase(G171I_008B5A10 it)
 	ht.Erase(it);
 }
 #pragma code_seg()
-// submitted: noratheexplora

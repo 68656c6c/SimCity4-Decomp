@@ -28,23 +28,8 @@
 #include "cIGZCOM.h"
 #include "cIGZFont.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #include <string>
 #include <algorithm>
@@ -61,14 +46,6 @@ public:
 // interface side is named after the Mac symbols where the code agrees with
 // them (inferred), else numbered by vtable slot.
 
-// (a cRZString seen from outside: vptr, then the std::string's start/finish)
-struct cRZStringView_009A473F
-{
-	void *vptr;
-	const char *start;
-	const char *finish;
-};
-
 // (the interface's selection record, filled by slot 90)
 struct cGZFileBrowserSelection_009A473F
 {
@@ -77,13 +54,6 @@ struct cGZFileBrowserSelection_009A473F
 	cIGZString *c;
 	cIGZString *d;
 	cIGZString *e;
-};
-
-// (a vector of 12-byte entries, seen by its start and finish)
-struct cFilterSetVector_009A473F
-{
-	uint32_t start, finish, end;
-	int32_t Count_009A473F() const { return ((int32_t)(finish - start)) / 12; }
 };
 
 class cIGZWinFileBrowser_009A473F : public cIGZUnknown
@@ -225,11 +195,6 @@ struct cBrowserEntryC_009A473F
 	cBrowserStringM s1;   // +0x8
 	void *Destroy(uint32_t flag);   // 0x009A2E07 (the scalar deleting destructor)
 };
-struct cFSV2_009A473F : std::vector<std::vector<uint32_t> >
-{
-	void Resize1_009A473F(size_t n);   // 0x009A5A8A
-};
-struct cU32Vec_009A473F { uint32_t *s, *f, *e; uint32_t *Erase(uint32_t *it); /* 0x008D3333 */ void PushBack_009A473F(const uint32_t &x); /* 0x008FF785 (framework copy of vector<uint32_t>::push_back) */ };
 // a row of the drive drop-down: a special directory or a drive, indented under its parent
 struct cDriveEntry_009A473F
 {
@@ -531,5 +496,3 @@ bool cGZWinFileBrowser_009A473F::Slot98()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the last window call was GZWinMoveTo(GetL(), GetB() - 1) with two arguments, the draft nested the calls and passed one argument each

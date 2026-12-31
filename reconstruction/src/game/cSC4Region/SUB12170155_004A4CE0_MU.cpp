@@ -2,14 +2,11 @@
 #include <set>
 #include <list>
 #include "cISC4City.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct IAllocSvc_004A4CE0 { V1 V1 V1 virtual void* Alloc(unsigned n); virtual void Free(void* p); };
-struct IFramework_004A4CE0 { V4 V1 virtual bool GetSvc(unsigned a, unsigned b, IAllocSvc_004A4CE0** out); };
+struct IAllocSvc_004A4CE0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void* Alloc(unsigned n); virtual void Free(void* p); };
+struct IFramework_004A4CE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool GetSvc(unsigned a, unsigned b, IAllocSvc_004A4CE0** out); };
 IFramework_004A4CE0* RZGetFramework();
 struct SvcHolder_004A4CE0 { IAllocSvc_004A4CE0* p; void Reset(); };
 extern IAllocSvc_004A4CE0* g_alloc_b207e0_004A4CE0;
@@ -68,4 +65,3 @@ void cSC4Region_004A4CE0::GetAllCities(CityList_004A4CE0& out)
         out.push_back(CityRef_004A4CE0(*s));
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

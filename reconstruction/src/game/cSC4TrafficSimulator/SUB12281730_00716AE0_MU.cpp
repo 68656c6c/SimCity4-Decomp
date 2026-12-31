@@ -318,4 +318,3 @@ void cSC4TrafficSimulator_00716AE0::ReadSimulatorTunableValues()
 	UpdateTravelStrategies();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

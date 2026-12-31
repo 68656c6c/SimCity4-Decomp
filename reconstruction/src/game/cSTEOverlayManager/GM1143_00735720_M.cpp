@@ -1,4 +1,3 @@
-//@@block 00735720
 struct Rect20 { int x0, y0, x1, y1; };
 struct TerrainView3D20 {
     char DrawOverlayWaterRectDynamic(Rect20 r, int a);
@@ -9,7 +8,7 @@ struct TerrainView3D20 {
     void DrawSubsetInDraw(Rect20 r, int a);
 };
 struct OverlayMgr20 {
-    char pad_0xad0[0x15]; char b15; char b16; char pad_0x17[0x8c - 0x17];
+    char unknown_0x00[0x15]; char b15; char b16; char pad_0x17[0x8c - 0x17];
     TerrainView3D20* view; int f90; int vb;
     void DrawRect(int a, const Rect20* r);
 };

@@ -1,12 +1,11 @@
-//@@block 006AE940
 #include <list>
 #include <vector>
 struct Pt006AE940_006AE940 { int x, y, n; };
 class C6AE_006AE940 {
 public:
     void Cluster();
-    char pad_0xad[0x70]; std::vector<Pt006AE940_006AE940> points; std::list<Pt006AE940_006AE940> clusters;
-    char pad_0xad2[0x98 - 0x7c - 4]; int threshold; char pad_0xad3[0xa0 - 0x98 - 4]; int minCount;
+    char unknown_0x00[0x70]; std::vector<Pt006AE940_006AE940> points; std::list<Pt006AE940_006AE940> clusters;
+    char unknown_0x80[0x98 - 0x7c - 4]; int threshold; char unknown_0x9c[0xa0 - 0x98 - 4]; int minCount;
 };
 #pragma code_seg(".text$006AE940")
 void C6AE_006AE940::Cluster()
@@ -44,4 +43,3 @@ void C6AE_006AE940::Cluster()
     }
 }
 #pragma code_seg()
-// submitted: draft4-a; model claude-opus-5-5

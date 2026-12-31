@@ -1,5 +1,3 @@
-//@@block 005E9280
-void __cdecl FUN_005e5620(void *p);
 struct gm1261_J_U { virtual void u0(); virtual void u1(); virtual void u2(); };
 struct gm1261_J_P { gm1261_J_U *p; ~gm1261_J_P() { if (p) p->u2(); } };
 struct gm1261_J_Ba { virtual void c0(); int d[4]; };
@@ -22,7 +20,7 @@ gm1261_J_X *gm1261_J_X::DelDtor(unsigned char flags)
 {
     this->gm1261_J_X::~gm1261_J_X();
     if ((flags & 1) != 0) {
-        FUN_005e5620(this);
+        operator delete(this);
     }
     return this;
 }

@@ -175,4 +175,3 @@ bool cSC4RegionalCityData_004A7D10::Write(cIGZOStream *s)
     return !s->GetError();
 }
 #pragma code_seg()
-// submitted: noratheexplora

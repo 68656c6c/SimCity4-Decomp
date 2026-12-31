@@ -1,4 +1,3 @@
-//@@block 00698B30
 #include <vector>
 #include <list>
 #include <map>
@@ -7,8 +6,8 @@ struct I1_698B30_00698B30_00698B30 { virtual void b0_00698B30_00698B30(); };
 struct I2_698B30_00698B30_00698B30 { virtual void c0_00698B30_00698B30(); };
 struct I3_698B30_00698B30_00698B30 { virtual void d0_00698B30_00698B30(); };
 struct M4c_698B30_00698B30_00698B30 { int d; ~M4c_698B30_00698B30_00698B30(); };
-extern "C" void __cdecl FUN_0090cf63_00698B30_00698B30(void *);
-struct M9c_698B30_00698B30_00698B30 { int a; void *p; void Destroy_8eba60_00698B30_00698B30(); ~M9c_698B30_00698B30_00698B30() { Destroy_8eba60_00698B30_00698B30(); if (p) FUN_0090cf63_00698B30_00698B30(p); } };
+void RZSTLFree(void *block);
+struct M9c_698B30_00698B30_00698B30 { int a; void *p; void Destroy_8eba60_00698B30_00698B30(); ~M9c_698B30_00698B30_00698B30() { Destroy_8eba60_00698B30_00698B30(); if (p) RZSTLFree(p); } };
 struct C_698B30_00698B30_00698B30 : I0_698B30_00698B30_00698B30, I1_698B30_00698B30_00698B30, I2_698B30_00698B30_00698B30, I3_698B30_00698B30_00698B30 {
     int m10[(0x4c - 0x10) / 4];
     M4c_698B30_00698B30_00698B30 m4c;                             // +0x4c

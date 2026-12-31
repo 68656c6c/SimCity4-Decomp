@@ -3,7 +3,7 @@ struct G193I_00580840 { virtual void v0(); virtual void v1(); virtual void Relea
 struct G193X_00580840 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void s6(void *p, int a); };
 G193X_00580840 *FUN_00602600();
 struct G193_00580840 {
-	char pad_0xad[4];
+	char unknown_0x00[4];
 	bool on;
 	char pad_0x5[0x28 - 5];
 	int m28;

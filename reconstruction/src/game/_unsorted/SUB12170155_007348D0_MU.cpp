@@ -63,4 +63,3 @@ Aura_007348D0_007348D0_007348D0::Aura_007348D0_007348D0_007348D0()
     mb8 = 0;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

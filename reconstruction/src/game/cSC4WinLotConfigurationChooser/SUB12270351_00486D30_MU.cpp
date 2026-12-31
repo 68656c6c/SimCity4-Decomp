@@ -5,8 +5,6 @@
 #include "cGZPersistResourceKey.h"
 
 // Virtual slots without a known role are named after their vtable offset.
-#define SLOT_00486D30(n) virtual void vfn_0x##n();
-#define SLOT4_00486D30(n) SLOT_00486D30(n##0) SLOT_00486D30(n##4) SLOT_00486D30(n##8) SLOT_00486D30(n##c)
 
 extern cIGZWin *DAT_00b43dc8_00486D30;
 cIGZWin *FUN_005f9390_00486D30(const cGZPersistResourceKey &key, cIGZWin *parent, uint32_t id);   // creates a window from a UI resource
@@ -86,4 +84,3 @@ void cSC4WinLotConfigurationChooser_00486D30::OpenEditor(bool newLot)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

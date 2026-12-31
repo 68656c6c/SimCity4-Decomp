@@ -25,4 +25,3 @@ struct T63 {
 typedef std::hash_map<unsigned, T63> HM63;
 template T63 &HM63::operator[](const unsigned &);
 // @place 0063E400 ??A?$hash_map@IUT63@@U?$hash@I@_STL@@U?$equal_to@I@3@V?$allocator@U?$pair@$$CBIUT63@@@_STL@@@3@@_STL@@QAEAAUT63@@ABI@Z
-// submitted: ploppable-llama; model claude-opus-5-5

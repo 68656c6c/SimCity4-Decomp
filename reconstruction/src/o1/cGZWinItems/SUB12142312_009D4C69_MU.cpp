@@ -83,4 +83,3 @@ void cGZWinItems::S51(int32_t x, int32_t z, int32_t flag, int32_t param)
 }
 
 #pragma code_seg()
-// submitted: noratheexplora

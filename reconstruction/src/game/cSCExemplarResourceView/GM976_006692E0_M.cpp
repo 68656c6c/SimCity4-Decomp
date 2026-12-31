@@ -1,4 +1,3 @@
-//@@block 006692E0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,8 +5,7 @@
 #define V16 V4 V4 V4 V4
 typedef unsigned int uint;
 extern char PTR_FUN_00aab0f8[];
-void* __cdecl FUN_005e55e0(uint);
-struct IProp { V1 virtual int AddRef(); virtual int Release(); virtual int GetType(); };
+struct IProp { virtual void vfn_0x00(); virtual int AddRef(); virtual int Release(); virtual int GetType(); };
 struct IDlg {
     V1 virtual int AddRef(); virtual int Release(); V1 V1 virtual void Close();
     V16 V16 V16 V1 virtual void SetArea(int, int, int, int); virtual void MoveTo(int, int);
@@ -15,12 +13,21 @@ struct IDlg {
 struct DlgData { void* vt; char p[0xd8 - 4]; IProp* md8; int mdc; void GZWinCtor(); };
 struct IWinA { V16 V16 V4 V4 V1 virtual int W(); virtual int H(); };
 struct IWinP { V1 V1 V1 virtual IWinA* GetMain(); V16 V16 V4 V1 virtual int DoModal(IDlg*); };
-struct IZ { V1 V1 virtual int Release(); V4 V1 virtual void Go(); };
+struct IZ { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual int Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c();
+    virtual void Go(); };
 struct IQ { virtual bool QI(uint, void**); };
-struct IX { V4 V4 V1 V1 V1 virtual IQ* Get(); };
-struct IEmb { V1 V1 V1 virtual IX* Get(); };
+struct IX {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual IQ* Get(); };
+struct IEmb { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual IX* Get(); };
 struct ResView {
-    V4 V1 V1 virtual IWinP* GetParentWin();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual IWinP* GetParentWin();
     char pad_0x4[0xe4 - 4]; IEmb me4;
     bool editProperty(IProp* p);
 };
@@ -29,7 +36,7 @@ bool ResView::editProperty(IProp* p)
 {
     bool cancel = true;
     IDlg* d;
-    DlgData* m = (DlgData*)FUN_005e55e0(0xe0);
+    DlgData* m = (DlgData*)operator new(0xe0);
     if (m) {
         m->GZWinCtor();
         m->vt = PTR_FUN_00aab0f8;

@@ -1,4 +1,3 @@
-//@@block 00689A80
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,18 +5,35 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 extern "C" unsigned char PTR_FUN_00a80810_00689A80;
-extern "C" void FUN_0090cf63_00689A80(void*);
-extern "C" char* FUN_0090cf54_00689A80(unsigned);
+void RZSTLFree(void *block);
+void *RZSTLAlloc(unsigned size);
 struct Var_00689A80 { void FUN_009166d4(); void FUN_00916670(int); long FUN_00915eb5(); char b[0x14]; };
 struct RZ_00689A80 { void* vt; char*b,*e,*c; int ref; };
 extern "C" char FUN_00674140_00689A80(int,Var_00689A80*,RZ_00689A80*);
-struct Com_00689A80 { V1 V1 V1 virtual char f3(int,unsigned,void*); };
+struct Com_00689A80 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char f3(int,unsigned,void*); };
 extern "C" Com_00689A80* FUN_0090ddf1_00689A80();
 struct DC_00689A80 { V16 V16 V16 V4 V1 V1 V1 virtual void f55(int,int,int); V16 V16 V16 V1 V1 V1 virtual void f107(int,int,int); };
-struct H { V4 V4 V4 virtual void f12(int,int); };
-struct Ctx_00689A80 { V1 V1 V1 virtual DC_00689A80* f3(); V1 virtual H* f5(); V4 V1 V1 virtual void f12(int,int); V1 V1 V1 virtual void f16(int); V4 virtual void f21(int); V4 V1 virtual void f27(RZ_00689A80*,int); virtual void f28(int,int); };
+struct H {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void f12(int,int); };
+struct Ctx_00689A80 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual DC_00689A80* f3(); virtual void vfn_0x10(); virtual H* f5();
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void f12(int,int);
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void f16(int);
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void f21(int);
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68();
+    virtual void f27(RZ_00689A80*,int); virtual void f28(int,int); };
 struct Sv_00689A80 { V16 V16 V1 V1 virtual int f34(int,int,int); };
-struct Svc_00689A80 { V4 V1 virtual void Get(unsigned,unsigned,void*); };
+struct Svc_00689A80 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Get(unsigned,unsigned,void*); };
 extern "C" Svc_00689A80* FUN_008793ec_00689A80();
 struct SvP_00689A80 { bool FUN_004495c0(); };
 struct Arg { V64 V4 V4 virtual int f72(); };
@@ -58,11 +74,8 @@ void Self::FUN_00689a80(Ctx_00689A80** w0,Arg* o)
                                 s.e=0;
                                 s.c=0;
                                 {
-                                    char* m=FUN_0090cf54_00689A80(8);
-                                    {
-                                        char* c_414 = m;
-                                        s.c=c_414+8;
-                                    }
+                                    char* m=(char*)RZSTLAlloc(8);
+                                    s.c=m+8;
                                     s.b=m;
                                     s.e=m;
                                     *m=0;
@@ -75,10 +88,8 @@ void Self::FUN_00689a80(Ctx_00689A80** w0,Arg* o)
                                         DC_00689A80* c_785 = ((*w)->f3());
                                         c_785->f55(0,0,f41_00689A80(0x12));
                                         {
-                                            Ctx_00689A80** c_1045 = w;
                                             {
-                                                Ctx_00689A80** c_963 = c_1045;
-                                                (*c_963)->f21(0);
+                                                (*w)->f21(0);
                                                 {
                                                     for (unsigned i = 0; i < v.size(); ++i)
                                                     {
@@ -91,7 +102,7 @@ void Self::FUN_00689a80(Ctx_00689A80** w0,Arg* o)
                                                     }
                                                 }
                                                 f14(c_785);
-                                                (*c_963)->f12(0,af0);
+                                                (*w)->f12(0,af0);
                                             }
                                         }
                                         c_785->f107(0xe0,0xe0,0xe0);
@@ -111,11 +122,7 @@ void Self::FUN_00689a80(Ctx_00689A80** w0,Arg* o)
                                                 if (!(!c_494))
                                                 {
                                                     {
-                                                        Ctx_00689A80** c_1289 = w0;
-                                                        {
-                                                            Ctx_00689A80** c_1130 = c_1289;
-                                                            Ctx_00689A80** c_902 = c_1130;
-                                                        }
+                                                        Ctx_00689A80** c_902 = w0;
                                                     }
                                                     {
                                                         c_494->Get(0xc416025c,0x73283c,(&w0));
@@ -133,8 +140,7 @@ void Self::FUN_00689a80(Ctx_00689A80** w0,Arg* o)
                                                     Ctx_00689A80** c_975 = w0;
                                                     {
                                                         r = (*(Sv_00689A80**)&w0)->f34(0,0,0);
-                                                        Ctx_00689A80** c_1428 = w0;
-                                                        o = (Arg*)(c_1428);
+                                                        o = (Arg*)(w0);
                                                         Ctx_00689A80** c_1079 = w0;
                                                         ((SvP_00689A80*)&w0)->FUN_004495c0();
                                                         h->f12(0,r);
@@ -147,7 +153,7 @@ void Self::FUN_00689a80(Ctx_00689A80** w0,Arg* o)
                                 *ps_vt = &PTR_FUN_00a80810_00689A80;
                                 if (s.b != 0)
                                 {
-                                    FUN_0090cf63_00689A80(s.b);
+                                    RZSTLFree(s.b);
                                 }
                                 Var_00689A80 c_938 = var;
                                 Var_00689A80 c_1131 = var;

@@ -1,4 +1,3 @@
-//@@block 00764700
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -6,11 +5,14 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct GZU11 { virtual bool QI(unsigned int id, void** out); virtual int AddRef(); virtual int Release(); };
-struct Msg11 : GZU11 { V1 V1 virtual void SetType(unsigned int t); V4 V1 virtual void SetData(unsigned int d); Msg11* ctor(); };
-struct MsgSrv11 { V1 V1 V1 virtual void Post(Msg11* m); };
+struct Msg11 : GZU11 { virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void SetType(unsigned int t);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28();
+    virtual void SetData(unsigned int d); Msg11* ctor(); };
+struct MsgSrv11 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Post(Msg11* m); };
 struct Btn11 { V64 V4 virtual void SetState(int a, int b); };
 struct Win11 { V16 V16 V1 V1 virtual Btn11* Child(unsigned int id); };
-struct Hold11 { V1 V1 V1 virtual Win11* GetWin(); };
+struct Hold11 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Win11* GetWin(); };
 struct Ctx11 { V16 V16 V16 V4 virtual void* f52(); };
 extern Ctx11* DAT_00b43cec;
 extern MsgSrv11* DAT_00b43ccc;

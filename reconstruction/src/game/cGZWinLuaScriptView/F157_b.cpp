@@ -3,9 +3,6 @@
 #include "cRZString.h"
 #include "cIGZWinGrid.h"
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
 #include <new>
 struct cIName { virtual void v0(); };
 struct cTEStrP
@@ -49,7 +46,10 @@ static __declspec(noinline) bool ReadFile8B19D0(const cIName *path, cStrBuf *out
 	}
 	return ok;
 }
-struct cHost8B1A80 : Fill<6> { virtual int Handle(const cRZString *o, cIGZString *src, int extra) = 0; int RunScriptFile(cIGZString *src, int extra); };
+struct cHost8B1A80 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0;
+    virtual int Handle(const cRZString *o, cIGZString *src, int extra) = 0; int RunScriptFile(cIGZString *src, int extra); };
 #pragma code_seg(".text$008B1A80")
 int cHost8B1A80::RunScriptFile(cIGZString *src, int extra)
 {
@@ -133,4 +133,3 @@ ScriptViewInfo_008B45C0 *cGZWinLuaScriptView_008B45C0::CreateScriptView(cRZStrin
 	return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

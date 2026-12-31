@@ -1,7 +1,6 @@
-//@@block 004DF680
 typedef unsigned int u32_004DF680;
 struct G291X_004DF680 {
-    char pad_0xad[0x18]; char open; char pad_0x19[0x80 - 0x19];
+    char unknown_0x00[0x18]; char open; char pad_0x19[0x80 - 0x19];
     void Init_00918C00(void *p);
     char Mode_00919B00(int a, int b, int c);
     u32_004DF680 Size_009186F5();
@@ -18,10 +17,9 @@ struct G291X_004DF680 {
 };
 char __cdecl Chk_00919E96_004DF680(void *p);
 void __cdecl Clr_0091A1A6_004DF680(void *p);
-void *__cdecl Alloc_005E55E0_004DF680(u32_004DF680 n);
 void __cdecl Pump_009205A0_004DF680(void *p);
 struct G291H_004DF680 {
-    char pad_0xad[0x1c]; void *f1c; char f20; char pad_0x21[0x70 - 0x21]; void *buf; char pad_0x74[0x85 - 0x74]; char f85;
+    char unknown_0x00[0x1c]; void *f1c; char f20; char pad_0x21[0x70 - 0x21]; void *buf; char pad_0x74[0x85 - 0x74]; char f85;
     u32_004DF680 Cmp_004DEAB0_004DF680(void *p);
     char Blk_004DF430_004DF680(u32_004DF680 n, void *p);
     void *Msg_004DE690_004DF680();
@@ -36,8 +34,7 @@ char G291H_004DF680::Run_004DF680(char *p)
     u32_004DF680 sb;
     u32_004DF680 sa;
     r = 0;
-    void * a_419 = p + 0x1c;
-    if (Chk_00919E96_004DF680(a_419))
+    if (Chk_00919E96_004DF680(p + 0x1c))
     {
         if (Chk_00919E96_004DF680(p + 0x30))
         {
@@ -56,8 +53,7 @@ char G291H_004DF680::Run_004DF680(char *p)
                 sb = a.Size_009186F5();
                 sa = b.Size_009186F5();
                 {
-                    void * a_371 = p + 0x30;
-                    u32_004DF680 q = Cmp_004DEAB0_004DF680(a_371);
+                    u32_004DF680 q = Cmp_004DEAB0_004DF680(p + 0x30);
                     bool ok = false;
                     if (q != sa)
                     {
@@ -79,7 +75,7 @@ char G291H_004DF680::Run_004DF680(char *p)
                         f1c = *(void **)(p + 4);
                         if (buf == 0)
                         {
-                            buf = Alloc_005E55E0_004DF680(0x8000);
+                            buf = operator new(0x8000);
                         }
                         a.Wr_00918374(q);
                         void * c_345 = f1c;
@@ -114,12 +110,11 @@ char G291H_004DF680::Run_004DF680(char *p)
                                 {
                                     sa += 0x8000;
                                 }
-                                u32_004DF680 c_358 = sa;
-                                if (0 == (c_358 & 0xfffff))
+                                if (0 == (sa & 0xfffff))
                                 {
                                     b.Flush_009189E2();
                                     b.Close_009188A5();
-                                    if (!Blk_004DF430_004DF680(c_358 >> 0x14, p + 0x30))
+                                    if (!Blk_004DF430_004DF680(sa >> 0x14, p + 0x30))
                                     {
                                         goto fail;
                                     }

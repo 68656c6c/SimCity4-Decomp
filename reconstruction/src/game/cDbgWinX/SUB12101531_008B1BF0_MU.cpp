@@ -1,11 +1,11 @@
 #include "cRZAutoRefCount.h"
 #include "cWinV.h"
 #include "gzcom.h"
-template <int N> struct Idx_008B1BF0 {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008B1BF0<N>) = 0; };
-template <> struct Fill<0> {};
 #define FLD_008B1BF0(t, o) (*(t *)((char *)this + (o)))
-struct cIGZFrameworkX_008B1BF0 : Fill<5> { virtual bool GetSystemService(uint32_t srv, uint32_t iid, void **out) = 0; };
+struct cIGZFrameworkX_008B1BF0 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
+    virtual bool GetSystemService(uint32_t srv, uint32_t iid, void **out) = 0; };
 cIGZFrameworkX_008B1BF0 *RZGetFramework();   // 0x008793EC
 template <class T, uint32_t iid, uint32_t srv>
 struct cSvcP_008B1BF0
@@ -20,8 +20,9 @@ struct cSvcP_008B1BF0
 	~cSvcP_008B1BF0();
 	operator T *() const { return p; }
 };
-struct cIMsgReg_008B1BF0 : Fill<5>
-{
+struct cIMsgReg_008B1BF0 {
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0;
 	virtual void Add(void *client, uint32_t id) = 0;      // 5
 	virtual void Remove(void *client, uint32_t id) = 0;   // 6
 };
@@ -55,4 +56,3 @@ void *cDbgWinX_008B1BF0::Shutdown8B1BF0() {
 	return Base99A804_008B1BF0();
 }
 #pragma code_seg()
-// submitted: e2-a; model claude-fable-5-2

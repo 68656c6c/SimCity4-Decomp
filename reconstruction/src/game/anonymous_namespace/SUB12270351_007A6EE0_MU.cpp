@@ -52,4 +52,3 @@ void __cdecl cPixelScaler_007A6EE0::Enlarge4x(unsigned int *dst, int dstPitch, u
 	while (--height);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

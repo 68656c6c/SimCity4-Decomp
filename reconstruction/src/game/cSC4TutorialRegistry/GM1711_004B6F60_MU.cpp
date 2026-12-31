@@ -1,4 +1,3 @@
-//@@block 004B6F60
 struct Str_4B6_004B6F60 {
     char* s; char* f; char* e;
     void Ctor(const Str_4B6_004B6F60* o, unsigned pos, unsigned n, const void* a);
@@ -12,9 +11,9 @@ struct M_4B6_004B6F60 {
     RZS_4B6_004B6F60* Index(const long* k);
     It_4B6_004B6F60* Find(It_4B6_004B6F60* r, const long* k);
 };
-void Free_0090CF63_004B6F60(void* p);
+void RZSTLFree(void *block);
 extern void* VT_a80810_004B6F60[];
-struct S_4B6_004B6F60 { char pad_0xad[0xc]; M_4B6_004B6F60 m; RZS_4B6_004B6F60* GetDefDir(RZS_4B6_004B6F60* r, long key); };
+struct S_4B6_004B6F60 { char unknown_0x00[0xc]; M_4B6_004B6F60 m; RZS_4B6_004B6F60* GetDefDir(RZS_4B6_004B6F60* r, long key); };
 #pragma code_seg(".text$004B6F60")
 RZS_4B6_004B6F60* S_4B6_004B6F60::GetDefDir(RZS_4B6_004B6F60* res, long key)
 {
@@ -46,7 +45,7 @@ RZS_4B6_004B6F60* S_4B6_004B6F60::GetDefDir(RZS_4B6_004B6F60* res, long key)
     res->x = 0;
     if (tmp.str.s)
     {
-        Free_0090CF63_004B6F60(tmp.str.s);
+        RZSTLFree(tmp.str.s);
     }
     return res;
 }

@@ -1,4 +1,3 @@
-//@@block 00578160
 #include <list>
 struct gm1255_U_578160 { gm1255_U_578160(); virtual void u0(); int rc; };
 struct gm1255_I1_578160 { virtual void x1(); };

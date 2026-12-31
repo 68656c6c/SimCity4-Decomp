@@ -79,5 +79,3 @@ bool RZDrawBltEdge_008D9550(cIGZWinDraw *draw, cIGZBuffer *image, const cRZRect 
 	return true;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.5

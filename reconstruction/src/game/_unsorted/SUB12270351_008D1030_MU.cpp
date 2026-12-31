@@ -69,5 +69,3 @@ void __cdecl DecodeDXT1to8888_008D1030(uint32_t *dstPixels, int dpitch, const Co
 	} while (--h);
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

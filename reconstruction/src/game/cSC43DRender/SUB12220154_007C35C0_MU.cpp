@@ -62,4 +62,3 @@ bool cSC43DRender_007C35C0::PickTerrain(const cS3DVector3 &origin, const cS3DVec
 	return hit;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -8,13 +8,13 @@ typedef unsigned int u32;
 #define V4(o,off,a,b,c,d) ((int(__fastcall*)(void*,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d))
 #define V5(o,off,a,b,c,d,e) ((int(__fastcall*)(void*,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e))
 #define V6(o,off,a,b,c,d,e,f) ((int(__fastcall*)(void*,int,int,int,int,int,int,int))VT(o,off))((void*)(o),0,(int)(a),(int)(b),(int)(c),(int)(d),(int)(e),(int)(f))
-extern "C" { void FUN_0090cf63(void*); }
+extern "C" { void RZSTLFree(void *block); }
 
 #pragma code_seg(".text$0059EB20")
 void FUN_0059eb20(int *a, int *b)
 {
 	for (; a != b; a += 4)
-		if (*a != 0) FUN_0090cf63((void*)*a);
+		if (*a != 0) RZSTLFree((void*)*a);
 }
 
 #pragma code_seg()

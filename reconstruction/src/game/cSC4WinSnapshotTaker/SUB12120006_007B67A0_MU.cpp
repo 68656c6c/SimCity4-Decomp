@@ -33,9 +33,9 @@ extern Fw6_007B67A0 *g6_fw_007B67A0;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct W6_007B67A0 { V16 V16 V4 V4 V1 virtual int Width(); virtual int Height(); };
-struct MW6_007B67A0 { V1 V1 V1 virtual void *Get(); };
+struct MW6_007B67A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *Get(); };
 MW6_007B67A0 *__cdecl Main6_007B67A0();
-struct Alb6_007B67A0 { V1 V1 virtual void Release(); char GoTo(int); bool TempName(RZS6_007B67A0 *); void DoModal(); };
+struct Alb6_007B67A0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); char GoTo(int); bool TempName(RZS6_007B67A0 *); void DoModal(); };
 Alb6_007B67A0 *__cdecl Show6_007B67A0(int, int, void *, int);
 char __cdecl WriteBMP6_007B67A0(Img6_007B67A0 *, int, RZS6_007B67A0 *, int, RZS6_007B67A0 *);
 char __cdecl Remove6_007B67A0(RZS6_007B67A0 *);
@@ -144,5 +144,3 @@ char T6::Snap(char flag)
     return 1;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora

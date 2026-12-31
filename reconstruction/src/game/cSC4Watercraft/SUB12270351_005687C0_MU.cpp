@@ -277,4 +277,3 @@ bool cSC4Watercraft_005687C0::Crash_InanimateCollisionDetection()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

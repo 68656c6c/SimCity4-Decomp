@@ -1,14 +1,11 @@
 #include <vector>
 #include "cRZRandom.h"
-//@@block 00705750
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct XTract_00705750 { long type; int p1[6]; int n1c; int p2; int n24; int n28; int p3[2]; float score;
     char pad_0x38[0x7c - 0x38]; std::vector<int> a7c; std::vector<int> a88; std::vector<int> a94; };
-struct XMode_00705750 { V4 V1 virtual int Get(); };
+struct XMode_00705750 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int Get(); };
 extern cRZRandom gXRandom_00705750;
 struct cSC4TractDeveloper_00705750 {
     char pad_u1[0x50]; float w50, w54, w58, w5c; char pad_0x60[0x80 - 0x60]; XMode_00705750* mode; char pad_0x84[0xe4 - 0x84];
@@ -69,4 +66,3 @@ void cSC4TractDeveloper_00705750::ScoreTracts()
     }
 }
 #pragma code_seg()
-// submitted: exp-h; model claude-opus-5-5

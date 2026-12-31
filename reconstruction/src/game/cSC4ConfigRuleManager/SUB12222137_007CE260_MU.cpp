@@ -2,14 +2,11 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cISC4App.h"
-#define SLOT_(n) virtual void vfn_##n();
-#define SLOT_007CE260(n) SLOT_(n)
-#define SLOT4_007CE260(n) SLOT_007CE260(n##0) SLOT_007CE260(n##4) SLOT_007CE260(n##8) SLOT_007CE260(n##c)
 
 class cRZTextFile_007CE260
 {
 public:
-	SLOT4_007CE260(0x0)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual bool IsOpen() const;                                                 // +0x10
 	bool WriteLine_007CE260(const void *data, uint32_t byteCount);                        // 0x009306DE
 };
@@ -24,7 +21,8 @@ public:
 	virtual bool GetBool(int index);                                             // +0x18
 	virtual int GetInt(int index);                                               // +0x1c
 	virtual float GetFloat(int index);                                           // +0x20
-	SLOT_007CE260(0x24) SLOT_007CE260(0x28) SLOT_007CE260(0x2c) SLOT_007CE260(0x30) SLOT_007CE260(0x34) SLOT_007CE260(0x38)
+	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+	virtual void vfn_0x34(); virtual void vfn_0x38();
 	virtual const char *GetBoolName(int index);                                  // +0x3c
 	virtual const char *GetIntName(int index);                                   // +0x40
 	virtual const char *GetFloatName(int index);                                 // +0x44
@@ -41,7 +39,8 @@ extern cISC4App *gSC4App_007CE260;                                              
 class cSC4ConfigRuleManager_007CE260
 {
 public:
-	SLOT4_007CE260(0x0) SLOT_007CE260(0x10) SLOT_007CE260(0x14) SLOT_007CE260(0x18)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual int GetRecommendedLevel_007CE260(int option);                                 // +0x1c
 	void LogOptions();
 
@@ -96,4 +95,3 @@ void cSC4ConfigRuleManager_007CE260::LogOptions()
 	LOG_007CE260((""))
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

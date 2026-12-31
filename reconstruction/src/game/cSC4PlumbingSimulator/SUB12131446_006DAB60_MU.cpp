@@ -1,18 +1,26 @@
-//@@block 006DAB60
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
-#define V8 V4 V4
 #define V16 V4 V4 V4 V4
 
 struct cISCPropertyHolder_006DAB60;
 bool __cdecl GetPropertyValue_006DAB60(cISCPropertyHolder_006DAB60*, unsigned long, float&);
-struct IOccW_006DAB60 { V1 virtual void AddRef(); virtual void Release(); V1 V1 V1 virtual cISCPropertyHolder_006DAB60* GetPropertyHolder(); };
+struct IOccW_006DAB60 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual cISCPropertyHolder_006DAB60* GetPropertyHolder(); };
 struct WInfo_006DAB60 { char d[0x1c]; float dist; };
 struct IWaterMgr_006DAB60 { V16 V16 V16 V1 V1 V1 virtual bool fcc(cISCPropertyHolder_006DAB60*, unsigned long, WInfo_006DAB60*); };
 extern IWaterMgr_006DAB60* g_b43d64_006DAB60;
-struct IPlumbGrid_006DAB60 { V16 V8 V4 virtual bool f70(cISCPropertyHolder_006DAB60*, unsigned long); };
+struct IPlumbGrid_006DAB60 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual bool f70(cISCPropertyHolder_006DAB60*, unsigned long); };
 struct WNode_006DAB60 { WNode_006DAB60* next; char pad_u1[0x30]; IOccW_006DAB60* occ; };
 struct Dist_006DAB60 { float v; };
 struct cSC4PlumbingSimulator_006DAB60 {
@@ -97,6 +105,3 @@ void cSC4PlumbingSimulator_006DAB60::FindWaterBuildings(IOccW_006DAB60** outNear
         nearest->Release();
 }
 #pragma code_seg()
-// submitted: wave16-a; model claude-opus-5-5
-// improves: 006DAB60
-// submitted: noratheexplora

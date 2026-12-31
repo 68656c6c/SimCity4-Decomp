@@ -1,10 +1,3 @@
-//@@block 0064C800
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #include <math.h>
 #include <vector>
 #include <hash_map>
@@ -33,9 +26,20 @@ struct DCtx_0064C800 {
 };
 struct Vert64_0064C800 { Vec3_0064C800 p; float n[3]; };
 typedef std::vector<Vert64_0064C800> VArr_0064C800;
-struct PModel_0064C800 { V4 V4 V4 virtual void Draw(DCtx_0064C800 *ctx, int f); V1 V1 V1 virtual void SetXf(void *x); };
+struct PModel_0064C800 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void Draw(DCtx_0064C800 *ctx, int f);
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void SetXf(void *x); };
 struct PPOccData_0064C800 {
-    V16 V1 V1 virtual void Setup_0064C800(DCtx_0064C800 *ctx);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void Setup_0064C800(DCtx_0064C800 *ctx);
     char p4[0x54 - 4]; char x54; unsigned char idx55; char p56[0xbc - 0x56];
     PModel_0064C800 *model; int c0; int c4; char pc8[0xe8 - 0xc8]; VArr_0064C800 floor; VArr_0064C800 walls[2]; char p10c[0x120 - 0x10c];
     bool LoadModel_0064C800();
@@ -43,7 +47,14 @@ struct PPOccData_0064C800 {
     void CreateWalls_0064C800();
     void DrawPowerlines_0064C800(DCtx_0064C800 *ctx);
 };
-struct cISC4LightingManager { V16 V4 V1 V1 virtual void Xform(Vec3_0064C800 *out, const Vec3_0064C800 *n, const Vec3_0064C800 *p); };
+struct cISC4LightingManager {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void Xform(Vec3_0064C800 *out, const Vec3_0064C800 *n, const Vec3_0064C800 *p); };
 typedef std::hash_map<unsigned int, int **> tTextureMap_0064C800;
 extern tTextureMap_0064C800 DAT_00b46784_0064C800;
 extern int DAT_00b0c0a8_0064C800;
@@ -130,4 +141,3 @@ int PPOcc_0064C800::Draw(DCtx_0064C800 *ctx, bool lit)
     return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

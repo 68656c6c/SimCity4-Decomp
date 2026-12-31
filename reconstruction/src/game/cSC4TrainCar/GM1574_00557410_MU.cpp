@@ -1,7 +1,6 @@
-//@@block 00557410
 struct G154_Dst_00557410_00557410 { virtual void d0_00557410(); virtual void d1_00557410(); virtual void d2_00557410(); virtual void d3_00557410(); virtual void d4_00557410(); virtual void d5_00557410(); virtual void d6_00557410(); virtual void d7_00557410(); virtual void d8_00557410(); virtual void d9_00557410(); virtual void d10_00557410(); virtual void d11_00557410(); virtual void d12_00557410();  virtual void V13(int k, int *v, int f); };
-struct G154_Arg_00557410_00557410 { int a; int type; char pad_0xad[0x20]; G154_Dst_00557410_00557410 *obj; };
-struct G154_Sub_00557410_00557410 { char pad_0xad[0x28]; void *f28; };
+struct G154_Arg_00557410_00557410 { int a; int type; char unknown_0x08[0x20]; G154_Dst_00557410_00557410 *obj; };
+struct G154_Sub_00557410_00557410 { char unknown_0x00[0x28]; void *f28; };
 struct G154_B_00557410_00557410 { virtual void b0_00557410(); virtual void b1_00557410(); virtual void b2_00557410(); virtual void b3_00557410(); virtual void b4_00557410();  virtual int V5(); virtual void c0_00557410(); virtual void c1_00557410(); virtual void c2_00557410(); virtual void c3_00557410(); virtual void c4_00557410(); virtual void c5_00557410(); virtual void c6_00557410(); virtual void c7_00557410(); virtual void c8_00557410(); virtual void c9_00557410(); virtual void c10_00557410(); virtual void c11_00557410(); virtual void c12_00557410(); virtual void c13_00557410(); virtual void c14_00557410(); virtual void c15_00557410(); virtual void c16_00557410(); virtual void c17_00557410(); virtual void c18_00557410(); virtual void c19_00557410(); virtual void c20_00557410(); virtual void c21_00557410(); virtual void c22_00557410(); virtual void c23_00557410(); virtual void c24_00557410(); virtual void c25_00557410(); virtual void c26_00557410(); virtual void c27_00557410(); virtual void c28_00557410(); virtual void c29_00557410(); virtual void c30_00557410(); virtual void c31_00557410(); virtual void c32_00557410(); virtual void c33_00557410(); virtual void c34_00557410(); virtual void c35_00557410(); virtual void c36_00557410(); virtual void c37_00557410(); virtual void c38_00557410(); virtual void c39_00557410(); virtual void c40_00557410(); virtual void c41_00557410(); virtual void c42_00557410(); virtual void c43_00557410(); virtual void c44_00557410(); virtual void c45_00557410(); virtual void c46_00557410(); virtual void c47_00557410(); virtual void c48_00557410(); virtual void c49_00557410();  virtual G154_Sub_00557410_00557410 *V56(); virtual void e0_00557410(); virtual void e1_00557410();  virtual int V59(); };
 struct G154_V3_00557410_00557410 { float a, b, c; G154_V3_00557410_00557410(float x, float y, float z) { a = x; b = y; c = z; } };
 extern float DAT_00b22964_00557410;
@@ -21,8 +20,7 @@ bool cSC4TrainCar_00557410::HandleEnterState(G154_Arg_00557410_00557410 *a)
     if (a && a->type == 0x14 && a->obj)
     {
         int v = V5();
-        G154_Dst_00557410_00557410 * c_26 = a->obj;
-        c_26->V13(0x10, &v, 1);
+        a->obj->V13(0x10, &v, 1);
         G154_B_00557410_00557410 * c_48 = b0_00557410;
         if (c_48 && c_48->V59() == 0x14)
         {

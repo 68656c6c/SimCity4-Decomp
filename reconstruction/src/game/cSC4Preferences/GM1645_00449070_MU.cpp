@@ -1,4 +1,3 @@
-//@@block 00449070
 void __cdecl RZMemSet_00449070(void *, unsigned char, unsigned int);
 struct SC4AudioPreferences_00449070 { SC4AudioPreferences_00449070(); int pad[0x1a]; };
 struct PrefPaths_00449070 {

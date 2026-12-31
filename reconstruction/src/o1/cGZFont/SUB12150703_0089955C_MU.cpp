@@ -95,4 +95,3 @@ bool cGZFont_0089955C::Init()
 	return ready;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -1,4 +1,3 @@
-//@@block 0049C9B0
 struct Rec_0049C9B0 { virtual void a0_0049C9B0(); virtual void a1_0049C9B0(); virtual void Release(); virtual void b0_0049C9B0(); virtual void b1_0049C9B0(); virtual void b2_0049C9B0(); virtual void b3_0049C9B0(); virtual void c0_0049C9B0(); virtual void c1_0049C9B0(); virtual int Q(unsigned k); };
 struct Svc_0049C9B0 { virtual void s0_0049C9B0(); virtual void s1(); virtual void s2(); virtual bool Get(void *id, unsigned k, Rec_0049C9B0 **out, int x, int y); };
 struct Gx_0049C9B0 { void FUN_005f4620(int v); void FUN_005f42e0(int *p); };

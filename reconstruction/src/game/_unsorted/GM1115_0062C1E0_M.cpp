@@ -1,5 +1,4 @@
-//@@block 0062C1E0
-typedef unsigned int uint; typedef unsigned int undefined4;
+typedef unsigned int uint;
 struct V_62C { int alloc_copy(uint n, int first, int last); void destroy(); };
 uint FUN_006272a0(...);
 uint FUN_0062bef0(...);
@@ -26,7 +25,7 @@ int * __fastcall FUN_0062c1e0(int *arg1, int _edx, int *arg2)
             uint sz = (arg1[1] - b) / 0x50;
             if (sz >= n)
             {
-                undefined4 r = FUN_006272a0(first,last,b,&last,0);
+                unsigned int r = FUN_006272a0(first,last,b,&last,0);
                 FUN_0062bef0(r,arg1[1]);
             }
             else

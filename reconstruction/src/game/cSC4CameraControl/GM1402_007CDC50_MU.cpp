@@ -1,19 +1,20 @@
-//@@block 007CDC50
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 extern "C" double pow(double, double);
 #pragma intrinsic(pow)
 struct ZR_007CDC50 { int zoom; int rot; };
 struct IMsg2_007CDC50 {
-    V1 virtual void AddRef(); virtual void Release(); V1 V1 virtual void SetType(unsigned t);
-    V4 V1 V1 virtual void SetVoid1(void *p); V4 virtual void SetVoid2(void *p);
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void SetType(unsigned t);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void SetVoid1(void *p);
+        virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+        virtual void SetVoid2(void *p);
 };
 struct MsgMem_007CDC50 { IMsg2_007CDC50 *Ctor(); };
-struct IMsgServ_007CDC50 { V1 V1 V1 virtual void Send(IMsg2_007CDC50 *m); };
-struct IFW_007CDC50 { V4 V1 virtual bool GetSysServ(unsigned a, unsigned b, void **p); };
+struct IMsgServ_007CDC50 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Send(IMsg2_007CDC50 *m); };
+struct IFW_007CDC50 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool GetSysServ(unsigned a, unsigned b, void **p); };
 IFW_007CDC50 *FUN_008793ec_007CDC50();
 void *__cdecl FUN_009133da_007CDC50(unsigned n);
 struct SvcPtr_007CDC50 {

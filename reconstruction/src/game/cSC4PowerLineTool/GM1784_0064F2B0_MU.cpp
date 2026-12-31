@@ -1,4 +1,3 @@
-//@@block 0064F2B0
 struct Pt64F_0064F2B0 { int x, z; Pt64F_0064F2B0() {} Pt64F_0064F2B0(const Pt64F_0064F2B0 &o) : x(o.x), z(o.z) {} };
 struct Rg64F_0064F2B0 { unsigned lo, hi; int pad; };
 struct It64F_0064F2B0 { int a; int x, z; char pad[0x24]; };

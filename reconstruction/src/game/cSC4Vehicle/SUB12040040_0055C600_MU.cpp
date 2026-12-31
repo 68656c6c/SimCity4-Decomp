@@ -1,10 +1,8 @@
-//@@block 0055C600
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Tween55_0055C600 { float GetCurrent(); };
 struct Params55_0055C600 { char pad_u1[8]; float f08; char pad_0xc[2]; float f10; float f14; char pad_0x18[8]; float f20; float f24; float f28; float f2c; float f30; };
 struct Tmpl55_0055C600 { Params55_0055C600 *GetPlayerDriveParams(); };
@@ -78,4 +76,3 @@ char Veh55_0055C600::TranslatePlayerDriveCommands(Cmd55_0055C600 *c, float dt)
     return ((Auto55_0055C600 *)this)->TranslatePlayerDriveCommands(c, dt);
 }
 #pragma code_seg()
-// submitted: wave22-c; model claude-opus-5-5

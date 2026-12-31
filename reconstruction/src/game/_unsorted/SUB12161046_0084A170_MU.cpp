@@ -29,7 +29,3 @@ void __cdecl FUN_0084a170_0084A170(unsigned* spans, int n, cGZBufferSurfaceDesc 
     } while (--n);
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// improves: 0084A170
-
-// submitted: ploppable-llama; model claude-opus-5-5

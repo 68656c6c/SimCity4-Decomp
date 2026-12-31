@@ -72,4 +72,3 @@ void G199C_0086A110(int arg)
     }
 }
 #pragma code_seg()
-// submitted: l2-a; model claude-fable-5-2

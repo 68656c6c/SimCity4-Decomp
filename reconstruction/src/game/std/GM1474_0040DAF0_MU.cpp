@@ -1,4 +1,3 @@
-//@@block 0040DAF0
 struct RbN_0040DAF0 { char color; RbN_0040DAF0* parent; RbN_0040DAF0* left; RbN_0040DAF0* right; };
 void __cdecl RbRotLeft_40D540_0040DAF0(RbN_0040DAF0* x, RbN_0040DAF0*& root);
 void __cdecl RbRotRight_40D590_0040DAF0(RbN_0040DAF0* x, RbN_0040DAF0*& root);

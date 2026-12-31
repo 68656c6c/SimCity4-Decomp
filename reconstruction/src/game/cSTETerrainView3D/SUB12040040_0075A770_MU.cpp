@@ -1,10 +1,4 @@
-//@@block 0075A770
 #include <string>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct __declspec(novtable) ZIS_0075A770_0075A770 { virtual void QueryInterface(); virtual void AddRef(); virtual void Release(); };
 class ZRS_0075A770_0075A770 : public ZIS_0075A770_0075A770, public std::string {
 public:
@@ -13,8 +7,17 @@ public:
 };
 extern "C" int __cdecl atoi(const char *);
 extern "C" double __cdecl atof(const char *);
-struct C3Cmd_0075A770 { V1 V1 V1 virtual int Count(); V4 V4 V1 V1 virtual void s14(int); V1 virtual ZRS_0075A770_0075A770 *Get(int); };
-struct C3This_0075A770 { V16 virtual void Level_0075A770(int, int, float); virtual void Unlevel_0075A770(int, int); bool HandleCheatCommand(C3Cmd_0075A770 *); };
+struct C3Cmd_0075A770 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int Count();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void s14(int); virtual void vfn_0x3c(); virtual ZRS_0075A770_0075A770 *Get(int); };
+struct C3This_0075A770 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void Level_0075A770(int, int, float); virtual void Unlevel_0075A770(int, int); bool HandleCheatCommand(C3Cmd_0075A770 *); };
 #pragma code_seg(".text$0075A770")
 bool C3This_0075A770::HandleCheatCommand(C3Cmd_0075A770 *c)
 {
@@ -40,4 +43,3 @@ bool C3This_0075A770::HandleCheatCommand(C3Cmd_0075A770 *c)
     }
     return false;
 }
-// submitted: wave22-a; model claude-opus-5-5

@@ -1,17 +1,16 @@
-//@@block 006B8F20
 #include <list>
 #include "gzcom.h"
 class cSC4LandfillZone
 {
 public:
 	void GetCapacity(uint32_t *total, uint32_t *used, uint32_t *rate);
-	char pad_0xad[0x29];
+	char unknown_0x00[0x29];
 	bool active;    // +0x29
 };
 class cSC4LandfillDeveloper
 {
 public:
-	char pad_0xad[0x30];
+	char unknown_0x00[0x30];
 	std::list<cSC4LandfillZone *> zones;   // +0x30
 	int pad34[3];
 	uint32_t m40;

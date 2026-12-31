@@ -69,4 +69,3 @@ bool Veh_555_00555B50::Tick(int n, float dt)
     return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

@@ -1,4 +1,3 @@
-//@@block 00772B60
 #include <list>
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -6,10 +5,25 @@
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 struct Data_772B60_00772B60 { virtual bool QueryInterface(unsigned, void**); };
-struct Msg_772B60_00772B60 { V4 virtual unsigned GetType(); V16 V4 V4 V1 V1 V1 virtual Data_772B60_00772B60* GetData(); };
-struct WW_772B60_00772B60 { V1 V1 virtual void Release(); V4 V4 V4 virtual bool Has(int); };
-struct LL_772B60_00772B60 { V1 V1 virtual void Release(); V1 V1 virtual unsigned Id(); };
-struct Item_772B60_00772B60 { V1 V1 virtual void Release(); V4 V4 virtual unsigned Id(); };
+struct Msg_772B60_00772B60 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual unsigned GetType();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual Data_772B60_00772B60* GetData(); };
+struct WW_772B60_00772B60 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual bool Has(int); };
+struct LL_772B60_00772B60 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual unsigned Id(); };
+struct Item_772B60_00772B60 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual unsigned Id(); };
 template <class T> struct ARef_772B60_00772B60 {
     T* p;
     ARef_772B60_00772B60() : p(0) {}
@@ -19,12 +33,14 @@ template <class T> struct ARef_772B60_00772B60 {
     void** AsPPVoid() { if (p) { T* o = p; p = 0; o->Release(); } return (void**)&p; }
 };
 struct ItemRef_772B60_00772B60 { Item_772B60_00772B60* p; ~ItemRef_772B60_00772B60() { if (p) p->Release(); } };
-struct Tm_772B60_00772B60 { V1 V1 V1 virtual void Start(int); V1 V1 V1 virtual void Stop(); };
+struct Tm_772B60_00772B60 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Start(int); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void Stop(); };
 struct Rect_772B60_00772B60 { int x0, y0, x1, y1; };
 struct Inner_772B60_00772B60 { V16 V16 V16 V4 V1 V1 virtual void Place(const Rect_772B60_00772B60*); };
-struct P3c_772B60_00772B60 { V1 V1 V1 virtual Inner_772B60_00772B60* Get(); };
+struct P3c_772B60_00772B60 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Inner_772B60_00772B60* Get(); };
 struct Ticker_00772B60 {
-    V4 V1 V1 V1 virtual void B(WW_772B60_00772B60*); virtual void A(WW_772B60_00772B60*); virtual void C(); virtual void E();
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void B(WW_772B60_00772B60*); virtual void A(WW_772B60_00772B60*); virtual void C(); virtual void E();
     char pad_0x4[0x10 - 4];
     Tm_772B60_00772B60 timer;
     char pad_0x14[0x3c - 0x14];
@@ -152,4 +168,3 @@ bool Ticker_00772B60::DoMessage(Msg_772B60_00772B60* m)
     }
     return true;
 }
-// submitted: wave22-a; model claude-opus-5-5

@@ -284,4 +284,3 @@ void cSC43DRender_007C3F80::ClearViewport(bool everything)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

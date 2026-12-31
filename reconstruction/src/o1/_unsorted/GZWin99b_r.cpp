@@ -13,15 +13,15 @@ struct CandList
 	unsigned size, style, count, selection, pageStart, pageSize;
 	unsigned offsets[1];
 };
-struct WStrX { void Assign99636C(unsigned n, u16 ch); void AssignCStr996433(const u16 *s); char pad_0xad[12]; };
+struct WStrX { void Assign99636C(unsigned n, u16 ch); void AssignCStr996433(const u16 *s); char unknown_0x00[12]; };
 struct WStrVec { WStrX *start; void *finish, *eos; void Resize996876(unsigned n); };
 struct WStrTableX { void Rebuild995954(); };
 
 struct ImeCand
 {
-	char pad_0xad[0x64];
+	char unknown_0x00[0x64];
 	WStrTableX table;       // 0x64
-	char pad_0xad2[0x6c - 0x64 - 1];
+	char unknown_0x65[0x6c - 0x64 - 1];
 	unsigned selection;     // 0x6c
 	char pad_0x70[0x74 - 0x70];
 	WStrVec strs;           // 0x74

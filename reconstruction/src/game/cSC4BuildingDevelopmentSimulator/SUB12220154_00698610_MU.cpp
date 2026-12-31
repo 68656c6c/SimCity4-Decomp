@@ -39,7 +39,10 @@ struct cCellRegion_00698610
 	cRZCellMapBool_00698610 cells;                                                  // +0x10
 	cCellRegion_00698610(const cRZRect &rect, bool value);                          // 0x00442640
 };
-struct cISC4OccupantManager_00698610 { V4 V1 V1 V1 virtual void GetOccupants(OccupantList_00698610 &out, int left, int top, int right, int bottom, int filter); };   // +0x1c
+struct cISC4OccupantManager_00698610 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void GetOccupants(OccupantList_00698610 &out, int left, int top, int right, int bottom, int filter); };   // +0x1c
 struct cISC4LotManager_00698610
 {
 	V16 V4 V4 V4 V1 V1
@@ -47,7 +50,11 @@ struct cISC4LotManager_00698610
 	V4 V1 V1
 	virtual void Update(cISC4Occupant_00698610 *occupant, int kind);                 // +0x94
 };
-struct cISC4Demolition2_00698610 { V4 V4 V1 V1 V1 virtual void DemolishRegion(cCellRegion_00698610 &region, bool a, bool b, bool pay, int c, bool d, bool e, int f, int g, int h); };   // +0x2c
+struct cISC4Demolition2_00698610 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void DemolishRegion(cCellRegion_00698610 &region, bool a, bool b, bool pay, int c, bool d, bool e, int f, int g, int h); };   // +0x2c
 extern cISC4Demolition *g_b43d00_00698610;
 extern cISC4BudgetSimulator *g_b43d64_00698610;
 struct cLotLevelChecker_00698610
@@ -128,4 +135,3 @@ void cLotLevelChecker_00698610::UpdateOccupants(const cRZRect &area, int kind)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

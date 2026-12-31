@@ -74,10 +74,12 @@ struct SV3
 {
 	bool Attach(cIGZUnknown *o);
 	bool Detach();
+	char unknown_0x00[0x64]; cIGZUnknown *field_0x64;
 };
 struct SV4
 {
 	bool Ready();
+	char unknown_0x00[0x18]; void *field_0x18; char unknown_0x1c[0x18]; char field_0x34;
 };
 uint32_t __cdecl FUN_0091a3e2(void *p);
 IFACE(S10u, 10, uint32_t, ());
@@ -86,6 +88,8 @@ IFACE(S31v, 31, void, (void *));
 struct SV2
 {
 	uint32_t GetPlayPos();
+	char unknown_0x00[0x34]; uint8_t field_0x34; char unknown_0x35[0x37]; void *field_0x6c; char unknown_0x70[0x1c]; uint32_t field_0x8c;
+	char unknown_0x90[0x4]; uint32_t field_0x94; char unknown_0x98[0x6]; uint16_t field_0x9e;
 };
 IFACE(S7b, 7, bool, ());
 IFACE(S16b, 16, bool, ());
@@ -281,12 +285,12 @@ int SV::GetFreq()
 uint32_t SV2::GetPlayPos()
 {
 	if (!((S7b *)((char *)this - 0x14))->m())
-		return (FLD(uint32_t, 0x8C) / FLD(uint16_t, 0x9E) * 8000 / FLD(uint32_t, 0x94)) * 1000;
-	if (FLD(uint8_t, 0x34))
+		return (field_0x8c / field_0x9e * 8000 / field_0x94) * 1000;
+	if (field_0x34)
 		return (uint32_t)-1;
 	uint32_t p4, p8;
-	((DSGetCurPos *)FLD(void *, 0x6C))->m(&p4, &p8);
-	return (FLD(uint32_t, 0x8C) - p4) / FLD(uint16_t, 0x9E) * 8000 / FLD(uint32_t, 0x94);
+	((DSGetCurPos *)field_0x6c)->m(&p4, &p8);
+	return (field_0x8c - p4) / field_0x9e * 8000 / field_0x94;
 }
 
 #pragma code_seg(".text$008760C3")
@@ -314,11 +318,11 @@ void SV::UpdateState()
 bool SV4::Ready()
 {
 	uint32_t v;
-	void *p = FLD(void *, 0x18);
+	void *p = field_0x18;
 	if (p)
 		v = ((S10u *)p)->m();
 	else
-		v = FUN_0091a3e2(&FLD(char, 0x34));
+		v = FUN_0091a3e2(&field_0x34);
 	bool r = v >= gSndB11DD8;
 	return r;
 }
@@ -326,7 +330,7 @@ bool SV4::Ready()
 #pragma code_seg(".text$00876EE6")
 bool SV3::Attach(cIGZUnknown *o)
 {
-	FLD(cIGZUnknown *, 0x64) = o;
+	field_0x64 = o;
 	o->AddRef();
 	SV *b = (SV *)((char *)this - 0x14);
 	((char *)b)[0x4C] = 1;
@@ -337,10 +341,10 @@ bool SV3::Attach(cIGZUnknown *o)
 #pragma code_seg(".text$00876F07")
 bool SV3::Detach()
 {
-	if (FLD(cIGZUnknown *, 0x64))
+	if (field_0x64)
 	{
-		FLD(cIGZUnknown *, 0x64)->Release();
-		FLD(cIGZUnknown *, 0x64) = 0;
+		field_0x64->Release();
+		field_0x64 = 0;
 	}
 	SV *b = (SV *)((char *)this - 0x14);
 	((char *)b)[0x4C] = 0;
@@ -349,4 +353,3 @@ bool SV3::Detach()
 }
 
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

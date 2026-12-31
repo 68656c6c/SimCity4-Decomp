@@ -1,4 +1,3 @@
-//@@block 006F2A90
 #include <hash_map>
 #include <list>
 struct E_2A90 { int v; };

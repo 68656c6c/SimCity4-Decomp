@@ -16,4 +16,3 @@ void __cdecl UnguardedInsertionSort47_0047B810(unsigned *first, unsigned *last)
         UnguardedLinearInsert47_0047B810(i, *i);
 }
 #pragma code_seg()
-// submitted: noratheexplora

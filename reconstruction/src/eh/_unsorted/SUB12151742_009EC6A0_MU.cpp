@@ -21,4 +21,3 @@ D12StrR_009EC6A0::D12StrR_009EC6A0(const u16_009EC6A0 *first, const u16_009EC6A0
 	*_M_finish = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora

@@ -12,7 +12,7 @@ struct cRZOStream
 	void *vptr;
 	uint32_t f4;
 	bool f8;
-	char pad_0xad9[3];
+	char unknown_0x09[3];
 	uint32_t fc;
 	cRZOStream(bool b);   // 0x0092BBDE
 };
@@ -21,7 +21,7 @@ struct cRZIStream
 	void *vptr;
 	uint32_t f4;
 	bool f8;
-	char pad_0xad9[3];
+	char unknown_0x09[3];
 	uint32_t fc;
 	cRZIStream(bool b);   // 0x0092BC14
 };

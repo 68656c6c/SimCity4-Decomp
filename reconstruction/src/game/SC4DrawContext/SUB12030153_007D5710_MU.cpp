@@ -1,24 +1,27 @@
-//@@block 007D5710
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 struct Box_007D5710 { cS3DVector3 a; cS3DVector3 b; };
 struct Color_007D5710 { float r, g, b, a; };
-struct Xf_007D5710 { char b0, b1; char pad_0xad[2]; float m[3][3]; float t[3]; float s; };
+struct Xf_007D5710 { char b0, b1; char unknown_0x02[2]; float m[3][3]; float t[3]; float s; };
 struct IInst_007D5710 {
-    V1 V1 virtual void Release(); virtual void* GetModel();
-    V4 virtual void GetBox(Box_007D5710*); virtual void GetXf(Xf_007D5710*); virtual void GetBounds(cS3DVector3*, cS3DVector3*);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void* GetModel();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void GetBox(Box_007D5710*); virtual void GetXf(Xf_007D5710*); virtual void GetBounds(cS3DVector3*, cS3DVector3*);
 };
 struct InstRef_007D5710 { IInst_007D5710* p; ~InstRef_007D5710() { if (p) p->Release(); } };
 struct Mat { char p[0xb]; char kind; };
 struct IMeshes_007D5710 {
-    V1 V1 V1 virtual unsigned Count(); virtual void* Mesh(unsigned); V1 virtual Mat* Material(unsigned);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual unsigned Count(); virtual void* Mesh(unsigned); virtual void vfn_0x14(); virtual Mat* Material(unsigned);
 };
 struct State { unsigned flags; int c0, c1, c2; };
-struct IDev_007D5710 { V16 V16 virtual void SetColor(int, int, int); virtual void SetAlpha(float); };
+struct IDev_007D5710 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual void SetColor(int, int, int); virtual void SetAlpha(float); };
 struct Opt_007D5710 { char pad_u1[0x17c]; char b17c; char pad_0x17d[0x35c-0x17d]; char b35c; char pad_0x35d[0x3dc-0x35d]; char b3dc; };
 struct Far_007D5710 { char pad_u2[0x184]; float f184; };
 struct Env_007D5710 { char pad_u3[0xc]; Opt_007D5710* o; char pad_0x10[0x24-0x10]; Far_007D5710* f; };
@@ -163,4 +166,3 @@ void Ctx_007D5710::RenderModelInstance(IInst_007D5710* inst, IMeshes_007D5710* m
     }
 }
 #pragma code_seg()
-// submitted: wave13-b; model claude-opus-5-5

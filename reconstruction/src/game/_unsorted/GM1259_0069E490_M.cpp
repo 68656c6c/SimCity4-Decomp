@@ -1,4 +1,3 @@
-//@@block 0069E490
 void G1259F_0069E490(void *p);
 struct G1259B_0069E490 { void *buf; ~G1259B_0069E490() { if (buf) G1259F_0069E490(buf); } };
 struct G1259S_0069E490 { virtual ~G1259S_0069E490() {} G1259B_0069E490 b; };

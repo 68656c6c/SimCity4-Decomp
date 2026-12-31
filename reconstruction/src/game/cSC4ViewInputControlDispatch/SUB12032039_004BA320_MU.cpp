@@ -1,24 +1,47 @@
-//@@block 004BA320
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct cRZTimer_004BA320 { bool IsTimerRunning(); unsigned GetElapsedTime(); void Reset(); char d[0x18]; };
-struct Pylon_004BA320 { V1 V1 virtual void Release(); V4 virtual int IsValid(); };
-struct Hl_004BA320 { V1 V1 virtual void Release(); V1 V1 V1 virtual void Show(bool); };
-struct Xf_004BA320 { V4 V4 V1 virtual void SetPos(float *); };
-struct Tool4b_004BA320 { V1 V1 V1 virtual Xf_004BA320 *GetXf(); V1 V1 V1 V4 virtual void SetState(int); };
-struct Ctl4b_004BA320 { V16 V1 V1 virtual Tool4b_004BA320 *GetTool(); };
-struct Terr4b_004BA320 { V4 V4 V4 V1 virtual float GetAltitude(float, float); };
+struct Pylon_004BA320 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int IsValid(); };
+struct Hl_004BA320 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void Show(bool); };
+struct Xf_004BA320 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void SetPos(float *); };
+struct Tool4b_004BA320 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Xf_004BA320 *GetXf();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void SetState(int); };
+struct Ctl4b_004BA320 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual Tool4b_004BA320 *GetTool(); };
+struct Terr4b_004BA320 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual float GetAltitude(float, float); };
 struct City4b_004BA320 { V16 V16 V4 V1 V1 V1 virtual Ctl4b_004BA320 *GetCtl(); V16 V16 V4 V4 V1 V1 V1 V1 virtual Terr4b_004BA320 *GetTerrain(); };
 struct View4b_004BA320 { V16 V16 V4 virtual bool Pick(int, int, float *, int); };
-struct Hov4b_004BA320 { V4 V1 virtual bool Check(int, float, float); };
+struct Hov4b_004BA320 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual bool Check(int, float, float); };
 extern City4b_004BA320 *g4b_city_004BA320;
 extern Hov4b_004BA320 *g4b_hov_004BA320;
 struct cSC4ViewInputControlDispatch_004BA320 {
-  V4 V4 virtual void SetCursor(unsigned);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void SetCursor(unsigned);
   char pad_u1[0x18]; View4b_004BA320 *view; int p20[3]; int m2c; bool hover; char pad_0x31[3]; int dx, dz; char pad_0x3c[4];
   cRZTimer_004BA320 timer; unsigned cursor; Hl_004BA320 *hl;
   bool PickPylonOccupant_004BA320(int, int, Pylon_004BA320 **);
@@ -116,5 +139,3 @@ bool cSC4ViewInputControlDispatch_004BA320::OnMouseMove(int x, int z, unsigned f
     }
     return true;
 }
-
-// submitted: wave21-b; model claude-opus-5-5

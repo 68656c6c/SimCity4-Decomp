@@ -4,7 +4,7 @@ struct G257P_004A29B0 {
   G257P_004A29B0(const G257P_004A29B0 &o) : first(o.first), second(o.second) {}
 };
 struct G257N_004A29B0 { G257N_004A29B0 *next; G257P_004A29B0 val; };
-void *__cdecl G257A_0090CF54(unsigned n);
+void *RZSTLAlloc(unsigned size);
 struct G257B_004A29B0 {
   G257N_004A29B0 **b, **e;
   unsigned size() const { return (unsigned)(e - b); }
@@ -22,7 +22,7 @@ G257P_004A29B0 *G257H_004A29B0::Ins(const G257P_004A29B0 &v)
   Resize_004F0940(n + 1);
   unsigned k = v.first % bk.size();
   G257N_004A29B0 *first = bk[k];
-  G257N_004A29B0 *t = (G257N_004A29B0 *)G257A_0090CF54(sizeof(G257N_004A29B0));
+  G257N_004A29B0 *t = (G257N_004A29B0 *)RZSTLAlloc(sizeof(G257N_004A29B0));
   t->next = 0;
   if (&t->val) new (&t->val) G257P_004A29B0(v);
   t->next = first;

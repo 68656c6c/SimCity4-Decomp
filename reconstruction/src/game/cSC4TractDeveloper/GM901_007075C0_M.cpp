@@ -1,6 +1,5 @@
-//@@block 007075C0
 void __fastcall FUN_007075c0(int *arg1);
-int FUN_0090cf63(...);
+void RZSTLFree(void *block);
 
 struct Tr75_007075C0 { int *h; int cnt; void E_007049d0(int x); };
 #pragma code_seg(".text$007075C0")
@@ -15,7 +14,7 @@ void __fastcall FUN_007075c0(int *arg1)
             n = (int *)*n;
             if (cur[6] != 0)
             {
-                FUN_0090cf63(cur[6]);
+                RZSTLFree((void *)cur[6]);
             }
             Tr75_007075C0 *t = (Tr75_007075C0 *)(cur + 3);
             if (t->cnt != 0)
@@ -25,7 +24,7 @@ void __fastcall FUN_007075c0(int *arg1)
                 {
                     t->E_007049d0(x[3]);
                     int *y = (int *)x[2];
-                    FUN_0090cf63(x);
+                    RZSTLFree((void *)x);
                     x = y;
                 }
                 t->h[2] = (int)t->h;
@@ -35,9 +34,9 @@ void __fastcall FUN_007075c0(int *arg1)
             }
             if (t->h != 0)
             {
-                FUN_0090cf63(t->h);
+                RZSTLFree(t->h);
             }
-            FUN_0090cf63(cur);
+            RZSTLFree(cur);
         }
         while (n != (int *)*arg1);
     }

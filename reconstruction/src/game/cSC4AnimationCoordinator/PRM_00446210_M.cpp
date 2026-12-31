@@ -198,4 +198,3 @@ sHandle_00446210 cSC4AnimationCoordinator_00446210::GetHandle(unsigned int id, u
 	return kNoHandle_00446210;
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

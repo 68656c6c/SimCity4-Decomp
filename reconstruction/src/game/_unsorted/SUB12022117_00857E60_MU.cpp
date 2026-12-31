@@ -1,4 +1,3 @@
-//@@block 00857E60
 typedef unsigned int uint; typedef unsigned short ushort;
 uint FUN_008576b0_00857E60(uint d, uint c, uint a);
 struct SF_00857E60 { int dst; int pitch; int a4, a5, a6, a7; };
@@ -42,4 +41,3 @@ void FUN_00857e60_00857E60(uint* sp, int n, SF_00857E60 sf,
     while (--n);
 }
 #pragma code_seg()
-// submitted: exp-d; model claude-opus-5-5

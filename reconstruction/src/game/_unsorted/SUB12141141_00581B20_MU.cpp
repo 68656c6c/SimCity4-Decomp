@@ -33,4 +33,3 @@ char B581_00581B20::F(int t, float *p, int u)
     return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora

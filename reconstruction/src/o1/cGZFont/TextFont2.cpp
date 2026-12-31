@@ -352,6 +352,3 @@ bool cTextFont::DrawTextParagraph(uint32_t surface, const sRect &rect, const uin
 	return ok;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/cGZFont/TextFont2.cpp
-// merge-vas: 0089A35B

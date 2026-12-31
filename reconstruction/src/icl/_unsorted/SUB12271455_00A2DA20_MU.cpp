@@ -71,4 +71,3 @@ int lib_A2DA20_00A2DA20_00A2DA20(unsigned char *src, unsigned char *dst, int wid
 	return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

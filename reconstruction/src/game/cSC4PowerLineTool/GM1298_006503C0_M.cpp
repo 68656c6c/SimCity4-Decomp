@@ -1,4 +1,3 @@
-//@@block 006503C0
 #include <list>
 #include <vector>
 struct IA_03C0 { virtual void a0(); };

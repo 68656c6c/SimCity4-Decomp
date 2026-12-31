@@ -16,7 +16,7 @@ typedef std::vector<cS3DVector3> cPathPoints_00553AA0;
 class cISC4PathInfo_00553AA0
 {
 public:
-	V1 V1 V1
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
 	virtual cPathPoints_00553AA0 *GetPath(int pathId, int);                              // +0x0c
 };
 struct tLookaheadNode_00553AA0                                // 12 bytes, ten in each node of the deque
@@ -128,4 +128,3 @@ bool cSC4TrafficAutomaton_00553AA0::ChooseNewDestination()
 	return found;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

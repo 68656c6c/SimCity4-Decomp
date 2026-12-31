@@ -12,7 +12,6 @@ struct gm12Tg;
 struct gm12TB { int pad[2]; gm12Tg *owner; int rc; int Release(); };
 struct gm12Tg { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
  virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void Notify(gm12TB *); };
-void __cdecl Del5E5620(gm12TB *);
 #pragma code_seg(".text$008090E0")
-int gm12TB::Release() { int c = --rc; if (owner && c == 1) { owner->Notify(this); return 1; } if (c == 0) { Del5E5620(this); return 0; } return c; }
+int gm12TB::Release() { int c = --rc; if (owner && c == 1) { owner->Notify(this); return 1; } if (c == 0) { operator delete(this); return 0; } return c; }
 #pragma code_seg()

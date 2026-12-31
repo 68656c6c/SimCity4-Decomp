@@ -1,5 +1,5 @@
 struct Q376s_00562F00 { virtual void v0_00562F00(); virtual void v1_00562F00(); virtual void v2_00562F00(); virtual void v3(); virtual void v4(); virtual void v5_00562F00(); virtual void v6_00562F00(); virtual void v7_00562F00(); virtual void v8_00562F00(); virtual void v9(); virtual void v10(); virtual void v11_00562F00(); virtual void v12(); virtual void v13_00562F00(); virtual void v14_00562F00(); virtual bool v15(); };
-struct S376s_00562F00 { char pad_0xad[0x8c]; Q376s_00562F00 *a8c, *a90, *a94, *a98, *a9c; Q376s_00562F00 *a0; void F(bool on); };
+struct S376s_00562F00 { char unknown_0x00[0x8c]; Q376s_00562F00 *a8c, *a90, *a94, *a98, *a9c; Q376s_00562F00 *a0; void F(bool on); };
 #pragma code_seg(".text$00562F00")
 void S376s_00562F00::F(bool on)
 {
@@ -60,5 +60,3 @@ void S376s_00562F00::F(bool on)
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4ViewInputControlPlayerDrive/PRM_00562F00_MU.cpp

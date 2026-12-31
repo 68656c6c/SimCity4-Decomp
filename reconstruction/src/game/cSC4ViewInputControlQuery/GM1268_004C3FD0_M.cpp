@@ -1,4 +1,3 @@
-//@@block 004C3FD0
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,7 +6,10 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct Info4C { unsigned num; unsigned u; unsigned c; unsigned den; unsigned e; };
-struct Occ4C { V4 V4 virtual void GetPos(cS3DVector3* p); };
+struct Occ4C {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetPos(cS3DVector3* p); };
 struct Cec4C { V64 V16 V4 V4 V4 V1 V1 V1 virtual void W2C(float x, float z, int* cx, int* cz); };
 struct Da84C { V16 V16 V1 V1 V1 virtual bool Get(int cx, int cz, Info4C* out); };
 extern Cec4C* g_b43cec;

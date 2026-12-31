@@ -130,6 +130,3 @@ int cSC4AutomataControllerManager_0051B520_0051B520::Read(cIGZIStream *stream)
     return !stream->GetError();
 }
 #pragma code_seg()
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

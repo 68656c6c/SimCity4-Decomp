@@ -8,4 +8,3 @@ struct G1329Val_004B69D0 {
     bool operator<(const G1329Val_004B69D0 &) const;
 };
 template class std::list<G1329Val_004B69D0>;
-// submitted: noratheexplora

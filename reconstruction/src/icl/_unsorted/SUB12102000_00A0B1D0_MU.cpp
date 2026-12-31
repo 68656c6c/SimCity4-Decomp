@@ -8,4 +8,3 @@ int gen1_A0B1D0_00A0B1D0(char *p, int n)
 	return i;
 }
 #pragma code_seg()
-// submitted: noratheexplora

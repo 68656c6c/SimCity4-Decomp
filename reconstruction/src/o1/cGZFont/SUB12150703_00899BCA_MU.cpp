@@ -70,4 +70,3 @@ void cFontX_00899BCA::Convert(const void *src, uint32_t len, const uint16_t **ou
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora

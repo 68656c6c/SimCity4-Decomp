@@ -1,17 +1,18 @@
 // flags: eh
 #include "gzcom.h"
-//@@block 006D5990
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Props_006D5990 { V4 V4 V1 virtual void *GetData(unsigned id); };
-struct Rec_006D5990 : cIGZUnknown { V4 virtual Props_006D5990 *GetProps(); };
+struct Props_006D5990 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void *GetData(unsigned id); };
+struct Rec_006D5990 : cIGZUnknown {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual Props_006D5990 *GetProps(); };
 struct RKey_006D5990 { unsigned type, group, inst; };
-struct RMgr_006D5990 { V1 V1 V1 virtual char Get(RKey_006D5990 *k, unsigned iid, Rec_006D5990 **out, int a, int b); };
+struct RMgr_006D5990 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Get(RKey_006D5990 *k, unsigned iid, Rec_006D5990 **out, int a, int b); };
 extern RMgr_006D5990 *DAT_00b43ca8_006D5990;
 void FUN_005fdac0_006D5990(Props_006D5990 *p, unsigned id, void *out);
-void FUN_0090cf63_006D5990(void *);
+void RZSTLFree(void *block);
 inline void *operator new(unsigned, void *p) { return p; }
 struct Pt_006D5990 { float x, y; Pt_006D5990(float a, float b) : x(a), y(b) {} Pt_006D5990(const Pt_006D5990 &o) { float a = o.x; float b = o.y; x = a; y = b; } };
 struct TT_006D5990 { TT_006D5990() {} };
@@ -46,7 +47,7 @@ bool PM_006D5990::ReadTuning()
         v.push_back(Pt_006D5990(100.0f, 1.0f));
         curve.SetPts(&v);
         if (v.b)
-            FUN_0090cf63_006D5990(v.b);
+            RZSTLFree(v.b);
     }
     rec->Release();
     return true;

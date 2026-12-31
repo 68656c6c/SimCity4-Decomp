@@ -1,8 +1,7 @@
-//@@block 0068AA70
 struct Nd1 { char c; Nd1* parent; Nd1* left; Nd1* right; int val; };
 struct Tr1 { Nd1* head; int size; int pad; };
-void* __cdecl FUN_0090cf54(unsigned);
-void __cdecl FUN_0090cf63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 char __cdecl FUN_00675170(int, Tr1*);
 struct TC_0066f6f0_1 { void FUN_0066f6f0(Nd1*); };
 struct TC_0051ca60_1 { int pad; int* fin; int* cap; void FUN_0051ca60(int*, int*, char*, int, int); };
@@ -12,7 +11,7 @@ void S1::F()
 {
     Tr1 t;
     t.head = 0;
-    t.head = (Nd1*)FUN_0090cf54(0x28);
+    t.head = (Nd1*)RZSTLAlloc(0x28);
     t.size = 0;
     t.head->c = 0;
     t.head->parent = 0;
@@ -74,7 +73,7 @@ void S1::F()
     }
     if (t.head)
     {
-        FUN_0090cf63(t.head);
+        RZSTLFree(t.head);
     }
 }
 #pragma code_seg()

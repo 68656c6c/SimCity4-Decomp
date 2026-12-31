@@ -1,15 +1,14 @@
 #include <list>
-//@@block 007BC820
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
 template <class T> struct W_prmw_007BC820 { T v; W_prmw_007BC820() {} W_prmw_007BC820(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_007BC820 &operator=(T x) { v = x; return *this; } };
-struct W_7BC8_007BC820 { V4 V4 V1 V1 virtual void SetSel(unsigned, int); V1 virtual unsigned GetSel(); };
+struct W_7BC8_007BC820 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void SetSel(unsigned, int); virtual void vfn_0x2c(); virtual unsigned GetSel(); };
 struct EB_7BC8_007BC820 { W_prmw_007BC820<int> x; };
 struct ES_7BC8_007BC820 { char* b; char* e; char* c; int pad; void assign(char*, char*, void*); };
 struct EL_7BC8_007BC820 : EB_7BC8_007BC820, ES_7BC8_007BC820 {};

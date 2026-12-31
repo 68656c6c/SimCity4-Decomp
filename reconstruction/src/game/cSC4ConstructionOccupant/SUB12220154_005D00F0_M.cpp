@@ -172,4 +172,3 @@ cSC4ConstructionOccupant::cSC4ConstructionOccupant()
     kind = 5;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

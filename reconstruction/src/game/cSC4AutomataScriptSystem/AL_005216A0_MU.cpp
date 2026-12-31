@@ -1,13 +1,8 @@
-//@@block 005216A0
 typedef unsigned int uint;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 extern "C" unsigned int strlen(const char*);
 #pragma intrinsic(strlen)
-char* FUN_0090cf54_005216A0(int);
-void FUN_0090cf63_005216A0(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 void FUN_009dd1d0_005216A0(const char*);
 char* FUN_009eeb70_005216A0(char*, const char*, int);
 extern char PTR_FUN_00a80810_005216A0;
@@ -17,12 +12,18 @@ struct LStr_005216A0 {
     void* vt; char* b; char* e; char* c; int f;
     __forceinline void Fini() {
         vt = &PTR_FUN_00a80810_005216A0;
-        if (b) FUN_0090cf63_005216A0(b);
+        if (b) RZSTLFree(b);
     }
 };
 struct LLua_005216A0 {
-    V4 V4 V1 V1 V1 virtual void Pop(int);
-    V4 V4 V4 virtual const char* ToStr(int);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Pop(int);
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual const char* ToStr(int);
 };
 struct LRef_005216A0 {
     LLua_005216A0* l; LStr_005216A0 s; int ref; char atEnd;
@@ -32,7 +33,7 @@ struct LRef_005216A0 {
     char FUN_005fb770();
 };
 struct LSys_005216A0 {
-    char pad_0xad[0x18]; LLua_005216A0* lua;
+    char unknown_0x00[0x18]; LLua_005216A0* lua;
     int FUN_00520df0(LStr_005216A0*, int);
     char ImportOccupantGroups();
 };
@@ -52,7 +53,7 @@ char LSys_005216A0::ImportOccupantGroups()
         uint n = len + 1;
         char* p;
         if (n <= (uint)-1 && n > 0) {
-            p = FUN_0090cf54_005216A0(n);
+            p = (char*)RZSTLAlloc(n);
             str.b = p; str.e = p; str.c = p + n;
         } else {
             FUN_009dd1d0_005216A0(&DAT_00a806f0_005216A0);

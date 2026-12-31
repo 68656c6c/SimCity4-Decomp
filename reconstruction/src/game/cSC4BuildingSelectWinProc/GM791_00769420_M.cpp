@@ -1,10 +1,8 @@
-//@@block 00769420
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct W {
     virtual char QI(int id, W** out);
     virtual void AddRef();
@@ -29,7 +27,7 @@ struct W {
 };
 void FUN_009afe1c(W* a, W* b);
 struct BSel {
-    char pad_0xad[8];
+    char unknown_0x00[8];
     char inited;
     W* win;
     W* c10;

@@ -1,5 +1,4 @@
-//@@block 005F37E0
-void * __cdecl G284Alloc_0090CF54_005F37E0(unsigned int n);
+void *RZSTLAlloc(unsigned size);
 struct G243_I_005F37E0_005F37E0 { int a, b, c, d; };
 G243_I_005F37E0_005F37E0 * __cdecl G243_Copy_5f36f0_005F37E0(G243_I_005F37E0_005F37E0 *f, G243_I_005F37E0_005F37E0 *l, G243_I_005F37E0_005F37E0 *d, const bool *t);
 struct G243_E_005F37E0_005F37E0 { G243_I_005F37E0_005F37E0 *b; G243_I_005F37E0_005F37E0 *e; G243_I_005F37E0_005F37E0 *cap; };
@@ -18,7 +17,7 @@ G243_E_005F37E0_005F37E0 * __cdecl G243_Fill_5f37e0_005F37E0(G243_E_005F37E0_005
                 cur->b = 0;
                 cur->e = 0;
                 cur->cap = 0;
-                G243_I_005F37E0_005F37E0 *p = c ? (G243_I_005F37E0_005F37E0 *)G284Alloc_0090CF54_005F37E0(c * sizeof(G243_I_005F37E0_005F37E0)) : 0;
+                G243_I_005F37E0_005F37E0 *p = c ? (G243_I_005F37E0_005F37E0 *)RZSTLAlloc(c * sizeof(G243_I_005F37E0_005F37E0)) : 0;
                 cur->b = p;
                 cur->e = p;
                 cur->cap = p + c;

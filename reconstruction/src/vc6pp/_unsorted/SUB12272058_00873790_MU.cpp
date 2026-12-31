@@ -57,4 +57,3 @@ void __cdecl MssRateInit_00873790(MssRateReader_00873790 *reader, unsigned char 
         *sample++ = 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

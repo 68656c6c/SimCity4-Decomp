@@ -602,7 +602,3 @@ void cSC4WinMapView_007A2740::DisplayGrid(cSint8Grid_007A2740 *grid, cISC4MapVie
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: alfrothull; model claude-opus-5-6
-// merge-into: src/game/cSC4WinMapView/SUB12220154_007A2740_MU.cpp
-// merge-vas: 007A1120

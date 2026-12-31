@@ -1,4 +1,3 @@
-//@@block 005E5EA0
 extern float g_b23178_005E5EA0;
 struct V3_5EA0_005E5EA0 {
     float x, y, z;

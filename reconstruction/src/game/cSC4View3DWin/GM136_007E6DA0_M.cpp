@@ -19,12 +19,11 @@ struct G136C_007E6DA0 {
     void F(int a);
 };
 extern char DAT_00b43cec[];
-void* __cdecl New_005E55E0(unsigned n);
 #pragma code_seg(".text$007E6DA0")
 void G136C_007E6DA0::F(int a)
 {
     if ((*(G136G_007E6DA0**)DAT_00b43cec)->Q58()) {
-        G136O2_007E6DA0* m = (G136O2_007E6DA0*)New_005E55E0(0x98);
+        G136O2_007E6DA0* m = (G136O2_007E6DA0*)operator new(0x98);
         G136O2_007E6DA0* p;
         if (m) p = m->Ctor_004DAE80(a); else p = 0;
         if (p) p->AddRef();

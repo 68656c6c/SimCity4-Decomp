@@ -1,4 +1,3 @@
-//@@block 006AE590
 
 #include <list>
 struct Grid6A_006AE590 {
@@ -28,7 +27,7 @@ struct Grid6A_006AE590 {
 };
 struct Hot6A_006AE590 { int x, z, level; };
 struct Flam6A_006AE590 {
-    char pad_0xad[0x58];
+    char unknown_0x00[0x58];
     Grid6A_006AE590 *grid;
     char pad_0x5c[0x7c - 0x5c];
     std::list<Hot6A_006AE590> hotspots;

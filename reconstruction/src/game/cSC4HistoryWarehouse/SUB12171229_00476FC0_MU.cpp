@@ -33,4 +33,3 @@ bool Hist_00476FC0::SetSize(unsigned long key, int size)
     return true;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

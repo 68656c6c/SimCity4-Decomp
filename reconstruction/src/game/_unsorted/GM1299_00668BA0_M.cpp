@@ -1,4 +1,3 @@
-//@@block 00668BA0
 #include <list>
 #include <map>
 struct __declspec(novtable) G668_IA { virtual void a0() = 0; };

@@ -43,4 +43,3 @@ void Tip_ad0_0079AD00::Layout(int w, int h, int x, int y, int ymin, int ymax)
     m118 |= 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

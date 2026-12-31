@@ -1,12 +1,17 @@
-//@@block 006C7A70
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Qy { V16 V4 V1 V1 virtual char f22(int); };
-struct Bd { V1 V1 V1 virtual Qy* f3(); };
+struct Qy {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual char f22(int); };
+struct Bd { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual Qy* f3(); };
 struct Lot {
   V1 V1 virtual void f2();
   V16 V4 V1 V1 virtual int f25();
@@ -17,12 +22,14 @@ struct Lot {
 struct Node { Node* next; Node* prev; Lot* val; };
 struct List { Node* head; void FUN_00473ec0(); };
 struct R24 {
-  V4 V1 V1 V1 virtual void f7(List*,int,int,int,int,int);
-  V1 V1 virtual void f10(int*,List*,int);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+  virtual void f7(List*,int,int,int,int,int);
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void f10(int*,List*,int);
 };
 struct R18 { V16 V16 V4 V1 V1 V1 virtual int* f39(int); };
-void* FUN_0090cf54(int);
-void FUN_0090cf63(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 struct cSC4LotDeveloper_006C7A70 {
   char a[0x18]; R18* m18; char b[8]; R24* m24;
   char NeedsAnchorBuilding(int* r, int zone);
@@ -35,7 +42,7 @@ char cSC4LotDeveloper_006C7A70::NeedsAnchorBuilding(int* r, int zone)
     Node* n;
     Node* it;
     L.head = 0;
-    n = (Node*)FUN_0090cf54(12);
+    n = (Node*)RZSTLAlloc(12);
     n->next = n;
     n->prev = n;
     L.head = n;
@@ -69,20 +76,20 @@ char cSC4LotDeveloper_006C7A70::NeedsAnchorBuilding(int* r, int zone)
         c = c->next;
         Lot* v = t->val;
         if (v) v->f2();
-        FUN_0090cf63(t);
+        RZSTLFree(t);
       } while (c != L.head);
       L.head->next = L.head;
       L.head->prev = L.head;
-      FUN_0090cf63(L.head);
+      RZSTLFree(L.head);
     }
     return 1;
 found:
     L.FUN_00473ec0();
-    if (L.head) FUN_0090cf63(L.head);
+    if (L.head) RZSTLFree(L.head);
     return 1;
 bad:
     L.FUN_00473ec0();
-    if (L.head) FUN_0090cf63(L.head);
+    if (L.head) RZSTLFree(L.head);
     return 0;
   }
   return 0;

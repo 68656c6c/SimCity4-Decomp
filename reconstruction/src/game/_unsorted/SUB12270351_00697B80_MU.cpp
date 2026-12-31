@@ -24,4 +24,3 @@ uint32_t __stdcall GetIds_00697B80(uint32_t *out, uint32_t *count)
 	return total;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

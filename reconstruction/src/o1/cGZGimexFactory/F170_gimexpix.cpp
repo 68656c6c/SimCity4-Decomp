@@ -375,6 +375,3 @@ bool cClassA2FFB5D3::WriteSurface(const GImage *image, const char *pixels, cIGim
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/o1/cGZGimexFactory/F170_gimexpix.cpp
-// merge-vas: 0090C1D4

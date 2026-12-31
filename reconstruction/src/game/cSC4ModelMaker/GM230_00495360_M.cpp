@@ -47,8 +47,8 @@ struct G230G_Q_00495360 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtua
 struct G230G_R_00495360 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual bool Test(unsigned id); };
 struct G230G_W_00495360 { void Fn_00446890(G230G_Occ_00495360* o, bool b); };
 struct G230G_Maker_00495360 {
-    char pad_0xad[0x20]; unsigned f20, f24; char pad_0x28[0x50 - 0x28]; char f50; char pad_0xad3[7];
-    G230G_Q_00495360* q58; char pad_0xad4[4]; G230G_R_00495360* r60; char pad_0x64[0x74 - 0x64]; G230G_W_00495360* w74;
+    char unknown_0x00[0x20]; unsigned f20, f24; char pad_0x28[0x50 - 0x28]; char f50; char unknown_0x51[7];
+    G230G_Q_00495360* q58; char unknown_0x5c[4]; G230G_R_00495360* r60; char pad_0x64[0x74 - 0x64]; G230G_W_00495360* w74;
     bool Fn_00495360(G230G_Occ_00495360* o);
     void Fn_00492440(G230G_Occ_00495360* o, unsigned id, bool b);
     void Fn_00494390(G230G_Occ_00495360* o, unsigned a, unsigned b, unsigned id, int z);

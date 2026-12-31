@@ -133,6 +133,3 @@ int cSC4PlumbingSimulator::GetDistanceToWater(int x, int z, int type, int radius
 	return -1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/SpiralIterator/GM230_00440850_M.cpp
-// merge-vas: 006DB2B0

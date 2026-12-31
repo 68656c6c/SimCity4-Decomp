@@ -76,4 +76,3 @@ void AnimCoord_00446890::SetOccupantAnimation(Occ_00446890 *occ, bool add)
         Reg_00446890(occ, add);
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

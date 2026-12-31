@@ -45,4 +45,3 @@ char CB10_00660B10::Run()
     return m5;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

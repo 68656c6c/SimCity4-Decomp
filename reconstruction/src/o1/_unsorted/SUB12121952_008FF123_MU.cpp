@@ -31,4 +31,3 @@ H7Node_008FF123 *H7It_008FF123::FindNext()
     return i;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

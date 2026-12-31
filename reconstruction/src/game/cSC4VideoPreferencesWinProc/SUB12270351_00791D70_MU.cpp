@@ -413,4 +413,3 @@ bool cSC4VideoPreferencesWinProc_00791D70::DoCommand(uint32_t id, uint32_t data)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

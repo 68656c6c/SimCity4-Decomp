@@ -1,4 +1,3 @@
-//@@block 00761CF0
 template <class T> struct W_prmw_00761CF0 { T v; W_prmw_00761CF0() {} W_prmw_00761CF0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00761CF0 &operator=(T x) { v = x; return *this; } };
 struct LR1C_00761CF0 { void clear(); };
 struct Rip1C_00761CF0 { char p[0xc]; LR1C_00761CF0 lst; char pad_u1[0x2b]; };
@@ -27,13 +26,11 @@ void cSTEWaterRipple_00761CF0::CreateRipples()
         char tag;
         m78 = 0;
         {
-            Rip1C_00761CF0* c_2 = *(Rip1C_00761CF0* *)&m38;
             {
-                char* a_17 = &tag;
                 Rip1C_00761CF0* c_189 = m34;
-                e = F761630_00761CF0(c_2, c_2, c_189, (&tag), 0);
+                e = F761630_00761CF0(*(Rip1C_00761CF0* *)&m38, *(Rip1C_00761CF0* *)&m38, c_189, (&tag), 0);
                 c_118 = m38;
-                F761710_00761CF0(e, c_118, a_17);
+                F761710_00761CF0(e, c_118, &tag);
                 Rip1C_00761CF0* c_92 = c_118;
                 Rip1C_00761CF0* c_291 = m38;
                 m38 = e;
@@ -59,14 +56,12 @@ void cSTEWaterRipple_00761CF0::CreateRipples()
     m84 = g_b4d560_00761CF0[m40] * g_b4d590_00761CF0[m40];
     m88 = 0;
     unsigned char c_216 = m6f;
-    unsigned char c_338 = m6f;
-    unsigned char c_235 = c_338;
+    unsigned char c_235 = m6f;
     m6f = g_b4d578_00761CF0[m40];
     unsigned char c_315 = m57;
     m57 = g_b4d584_00761CF0[m40];
     unsigned char c_30 = m57;
-    Rip1C_00761CF0* c_78 = m38;
-    Rip1C_00761CF0* end = c_78;
+    Rip1C_00761CF0* end = m38;
     for (Rip1C_00761CF0* p = m34; p != end; p++)
     {
         p->lst.clear();
@@ -76,5 +71,3 @@ void cSTEWaterRipple_00761CF0::CreateRipples()
     ComputeBoundRects_00761CF0();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSTEWaterRipple/AS_00761CF0_MU.cpp

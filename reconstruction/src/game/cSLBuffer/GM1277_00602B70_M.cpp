@@ -1,4 +1,3 @@
-//@@block 00602B70
 #include <string>
 struct __declspec(novtable) gm1277_IStr60b { virtual void i0(); };
 struct gm1277_Str60b : gm1277_IStr60b, std::string {

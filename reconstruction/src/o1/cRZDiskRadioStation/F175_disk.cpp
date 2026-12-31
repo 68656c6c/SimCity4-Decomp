@@ -80,17 +80,14 @@ struct sStr78   // a string temporary whose destructor is the plain one
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> { };
 template <class B, int N> struct IdxB {};
 template <class B, int N> struct FillOn : FillOn<B, N - 1> { virtual void f(IdxB<B, N>) = 0; };
 template <class B> struct FillOn<B, 0> : B { };
 
 // the radio as the station sees it (slots 6, 7, 15, 26, 34 used)
-class cRadA : public Fill<6>
-{
-public:
+class cRadA { public:
+    virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+    virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0;
 	virtual void *GetRadioSound() = 0;
 	virtual bool PlaySong(const cIGZString &song) = 0;
 };
@@ -452,4 +449,3 @@ void cRZDiskRadioStation::LoadAllPlaylists()
 	Slot25(&td8, &lec);
 }
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

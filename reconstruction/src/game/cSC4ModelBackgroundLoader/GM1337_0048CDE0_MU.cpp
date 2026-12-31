@@ -1,4 +1,3 @@
-//@@block 0048CDE0
 void __cdecl Free_0048CDE0_0048CDE0(void *);
 struct M1_0048CDE0_0048CDE0 { char d[0x18]; ~M1_0048CDE0_0048CDE0(); };
 struct M2_0048CDE0_0048CDE0 { char d[0xc]; ~M2_0048CDE0_0048CDE0(); };
@@ -22,21 +21,21 @@ struct C_0048CDE0_0048CDE0 {
   H_0048CDE0_0048CDE0 hd8;
   char pad_0xe0[0xf4 - 0xe0];
   B_0048CDE0_0048CDE0 bf4;
-  char pad_0xadf8[0xc];
+  char unknown_0xf8[0xc];
   B_0048CDE0_0048CDE0 b104;
-  char pad_0xad108[0xc];
+  char unknown_0x108[0xc];
   B_0048CDE0_0048CDE0 b114;
-  char pad_0xad118[0xc];
+  char unknown_0x118[0xc];
   B_0048CDE0_0048CDE0 b124;
-  char pad_0xad128[0xc];
+  char unknown_0x128[0xc];
   B_0048CDE0_0048CDE0 b134;
-  char pad_0xad138[0xc];
+  char unknown_0x138[0xc];
   B_0048CDE0_0048CDE0 b144;
-  char pad_0xad148[0xc];
+  char unknown_0x148[0xc];
   B_0048CDE0_0048CDE0 b154;
-  char pad_0xad158[0xc];
+  char unknown_0x158[0xc];
   B_0048CDE0_0048CDE0 b164;
-  char pad_0xad168[0x8];
+  char unknown_0x168[0x8];
   B_0048CDE0_0048CDE0 b170;
   bool Shutdown();
 };

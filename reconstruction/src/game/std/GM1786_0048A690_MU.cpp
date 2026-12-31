@@ -1,13 +1,9 @@
-//@@block 0048A690
 #include <hash_map>
 #include <hash_set>
 #include <vector>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
 struct HCfg_0048A690 {
-    V1 virtual void AddRef(); virtual void Release(); virtual unsigned Id();
-    V1 V1 virtual std::vector<unsigned long> *Types();
+    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual unsigned Id();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual std::vector<unsigned long> *Types();
 };
 typedef std::hash_map<unsigned, HCfg_0048A690 *> HMap48_0048A690;
 typedef std::hash_set<unsigned long> HSet48_0048A690;

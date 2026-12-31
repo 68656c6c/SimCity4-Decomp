@@ -6,4 +6,3 @@ void V6_005E1B90::resize(unsigned n)
     F_005E1B90(n, T6());
 }
 #pragma code_seg()
-// submitted: noratheexplora

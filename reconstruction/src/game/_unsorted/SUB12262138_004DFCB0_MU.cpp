@@ -58,4 +58,3 @@ bool cFileRecordOwner_004DFCB0::Add(const cRZString *name, const cRZString *path
 	return added;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 0076CE00
 struct S_0076CE00_0076CE00 { char *b; char *e; void Asg_00408a70(char *, char *, void *); };
 struct V_0076CE00_0076CE00 { int vt; };
 struct D_0076CE00_0076CE00 : V_0076CE00_0076CE00, S_0076CE00_0076CE00 {};

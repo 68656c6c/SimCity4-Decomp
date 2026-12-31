@@ -2,7 +2,7 @@
 #include "cS3DVector3.h"
 #pragma intrinsic(sqrt)
 struct Auto59_005690D0 { char p[0x2f4]; cS3DVector3 pos; float GetRadius(); cS3DVector3 GetPos() const { return pos; } };
-struct Probe59_005690D0 { Auto59_005690D0 *a; cS3DVector3 p; float r; char pad_0xad[16]; Probe59_005690D0(Auto59_005690D0 *, cS3DVector3, float); char Intersects(Probe59_005690D0 *); };
+struct Probe59_005690D0 { Auto59_005690D0 *a; cS3DVector3 p; float r; char unknown_0x14[16]; Probe59_005690D0(Auto59_005690D0 *, cS3DVector3, float); char Intersects(Probe59_005690D0 *); };
 struct Node59_005690D0 { Node59_005690D0 *next; Node59_005690D0 *prev; Auto59_005690D0 *val; };
 struct Mgr59_005690D0 { char p[0x44]; Node59_005690D0 *f44; Auto59_005690D0 *Find(Auto59_005690D0 *a, cS3DVector3 pos, float r); };
 #pragma code_seg(".text$005690D0")

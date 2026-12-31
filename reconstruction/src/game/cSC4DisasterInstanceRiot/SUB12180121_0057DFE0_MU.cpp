@@ -1,5 +1,4 @@
 #include "cRZTimer.h"
-//@@block 0057DFE0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -9,11 +8,20 @@
 #define V8 V4 V4
 #define V16 V4 V4 V4 V4
 #define V32 V16 V16
-#define V64 V16 V16 V16 V16
 union UF9_0057DFE0 { float f; int i; };
 struct V9_0057DFE0 { UF9_0057DFE0 x, y, z; V9_0057DFE0() {} V9_0057DFE0(float a, float b, float c) { x.f = a; y.f = b; z.f = c; } };
-struct Occ9_0057DFE0 { V8 virtual void Pos(V9_0057DFE0*); V16 V4 V3 virtual bool Alive(int); };
-struct Ref9_0057DFE0 { V1 virtual void AddRef(); virtual void Release(); };
+struct Occ9_0057DFE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void Pos(V9_0057DFE0*);
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual bool Alive(int); };
+struct Ref9_0057DFE0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); };
 struct Obj9_0057DFE0 {
   V2
   virtual void Release();
@@ -24,10 +32,29 @@ struct Obj9_0057DFE0 {
   V32 V8 V3
   virtual void Kill(int, int, float, int, int, int, int);
 };
-struct Terr9_0057DFE0 { V4 V3 virtual unsigned char Level(int, int); };
-struct Sim9_0057DFE0 { V4 V1 virtual void Set(Occ9_0057DFE0*, void*, int); V8  virtual void Del(Occ9_0057DFE0*); };
-struct X9_0057DFE0 { V8 V4 V3 virtual void Del(void*, Occ9_0057DFE0*); };
-struct Map9_0057DFE0 { V8 V4 V2 virtual Ref9_0057DFE0** At(int, int); };
+struct Terr9_0057DFE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual unsigned char Level(int, int); };
+struct Sim9_0057DFE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void Set(Occ9_0057DFE0*, void*, int);
+    virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void Del(Occ9_0057DFE0*); };
+struct X9_0057DFE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void Del(void*, Occ9_0057DFE0*); };
+struct Map9_0057DFE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual Ref9_0057DFE0** At(int, int); };
 struct City9_0057DFE0 {
   V32 V8
   virtual Map9_0057DFE0* GetMap();
@@ -38,7 +65,10 @@ struct City9_0057DFE0 {
   V16 V4 V2
   virtual void ToCell(float, float, int*, int*);
 };
-struct TMgr9_0057DFE0 { V4 V1 virtual Terr9_0057DFE0* Get(); };
+struct TMgr9_0057DFE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual Terr9_0057DFE0* Get(); };
 extern TMgr9_0057DFE0* DAT_00b43d98_0057DFE0;
 extern City9_0057DFE0* DAT_00b43cec_0057DFE0;
 extern unsigned DAT_00b0a1ec_0057DFE0;
@@ -48,8 +78,8 @@ struct Curve9_0057DFE0 { float FUN_005f4250(float); };
 struct N9_0057DFE0 { N9_0057DFE0* next; N9_0057DFE0* prev; Obj9_0057DFE0* obj; int t; int phase; int maxp; Ref9_0057DFE0* cur; };
 struct S3 { char* b; char* e; char* c; };
 struct RZ9_0057DFE0 { int vt; S3 s; int x; };
-void* __cdecl FUN_0090cf54_0057DFE0(unsigned);
-void __cdecl FUN_0090cf63_0057DFE0(void*);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 void __cdecl FUN_0090f574_0057DFE0(RZ9_0057DFE0*, const char*, ...);
 struct Riot9_0057DFE0 {
   char p0[8];
@@ -166,7 +196,7 @@ void Riot9_0057DFE0::Update()
                     s.s.b = 0;
                     s.s.e = 0;
                     s.s.c = 0;
-                    p = (char*)FUN_0090cf54_0057DFE0(8);
+                    p = (char*)RZSTLAlloc(8);
                     s.s.b = p;
                     s.s.e = p;
                     s.s.c = 0;
@@ -179,7 +209,7 @@ void Riot9_0057DFE0::Update()
                     s.vt = 0xa80810;
                     if (s.s.b != 0)
                     {
-                        FUN_0090cf63_0057DFE0(s.s.b);
+                        RZSTLFree(s.s.b);
                     }
                 }
             }
@@ -197,7 +227,7 @@ void Riot9_0057DFE0::Update()
                 {
                     cur->cur->Release();
                 }
-                FUN_0090cf63_0057DFE0(cur);
+                RZSTLFree(cur);
             }
             else
             {
@@ -240,4 +270,3 @@ void Riot9_0057DFE0::Update()
     UpdatePhase_0057D390_0057DFE0();
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

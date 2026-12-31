@@ -62,4 +62,3 @@ void cTriangleQueue_008E05D0::AddTriangle(const cRasterVertex_008E05D0 *a, const
 	++queuedCount;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

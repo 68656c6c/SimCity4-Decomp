@@ -171,4 +171,3 @@ void cParticleModelCommand_005A16B0::Execute(ArgumentList_005A16B0 &args, cEffec
 		models.push_back(entry);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

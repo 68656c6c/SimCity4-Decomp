@@ -1,4 +1,3 @@
-//@@block 0047ABA0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,10 +6,14 @@
 #define V64 V16 V16 V16 V16
 struct g868f_Out { virtual void a0(); virtual void a1(); virtual void Release(); V64 V64 virtual void Set(int a, int b, int c, int d); };
 struct g868f_Src { V16 V16 V4 virtual bool Get(unsigned id, unsigned iid, g868f_Out** out); };
-struct g868f_Obj { V4 V4 V1 V1 V1 virtual g868f_Src* Get11(); };
+struct g868f_Obj {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual g868f_Src* Get11(); };
 struct g868f_Mgr { V16 V16 V1 V1 V1 virtual g868f_Obj* Find(unsigned id); };
 extern g868f_Mgr* g868f_mgr;
-struct g868f_Chk { V1 V1 V1 virtual bool Has(int k); };
+struct g868f_Chk { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Has(int k); };
 struct g868f_This { int pad0; int pad4; g868f_Chk* chk; void Handle(unsigned id); };
 #pragma code_seg(".text$0047ABA0")
 void g868f_This::Handle(unsigned id)

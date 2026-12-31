@@ -1,18 +1,19 @@
 #include "cIGZVariant.h"
 #include "cGZPersistResourceKey.h"
 #include "cIGZPersistResourceManager.h"
-#define SLOT_004DC460(n) virtual void vfn_##n();
-#define SLOT4_004DC460(n) SLOT_004DC460(n##0) SLOT_004DC460(n##4) SLOT_004DC460(n##8) SLOT_004DC460(n##c)
 class cISCProperty_004DC460
 {
 public:
-	SLOT4_004DC460(0x0) SLOT_004DC460(0x10)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual cIGZVariant *GetPropertyValue();           // +0x14
 };
 class cISCPropertyHolder_004DC460
 {
 public:
-	SLOT4_004DC460(0x0) SLOT4_004DC460(0x1) SLOT_004DC460(0x20)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20();
 	virtual cISCProperty_004DC460 *GetProperty(uint32_t id);    // +0x24
 };
 class cISCResExemplar_004DC460
@@ -21,7 +22,7 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();                        // +0x08
-	SLOT_004DC460(0xc) SLOT_004DC460(0x10) SLOT_004DC460(0x14) SLOT_004DC460(0x18)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual cISCPropertyHolder_004DC460 *AsISCPropertyHolder();       // +0x1c
 };
 extern cIGZPersistResourceManager *gResourceManager_004DC460;                   // 0xB43CA8
@@ -103,4 +104,3 @@ void cSC4ZoneManager_004DC460::ReadSimulatorTunableValues()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

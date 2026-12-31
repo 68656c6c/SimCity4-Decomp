@@ -103,4 +103,3 @@ bool cSC4OccupantGrid_004B4710::Add(cISC4Occupant_004B4710 *occupant, bool remov
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

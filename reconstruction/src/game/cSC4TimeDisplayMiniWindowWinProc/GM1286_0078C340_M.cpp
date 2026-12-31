@@ -1,5 +1,4 @@
 #include "cRZTimer.h"
-//@@block 0078C340
 #include "cRZDate.h"
 class cRZTime_0078C340 {
 public:

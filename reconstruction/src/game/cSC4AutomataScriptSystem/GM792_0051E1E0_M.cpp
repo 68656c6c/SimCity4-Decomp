@@ -1,10 +1,9 @@
-//@@block 0051E1E0
 extern void* PTR_00a80810[];
-void FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 struct Tbl {
-  int st; void** vt; char* p; char pad_0xad[0xc]; int ref; char bad; char pad_0xad2[3];
+  int st; void** vt; char* p; char unknown_0x0c[0xc]; int ref; char bad; char unknown_0x1d[3];
   Tbl(int, int);
-  __forceinline ~Tbl() { vt = PTR_00a80810; if (p) FUN_0090cf63(p); }
+  __forceinline ~Tbl() { vt = PTR_00a80810; if (p) RZSTLFree(p); }
 };
 char FUN_005fb4e0(int, const char*, float*, int);
 struct Sys { char pad_0x0[0x18]; int f_0x18;  char ImportAirplaneParams(int name, float* o); };

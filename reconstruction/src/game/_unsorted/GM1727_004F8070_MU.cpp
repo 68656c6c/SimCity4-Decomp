@@ -1,16 +1,15 @@
-//@@block 004F8070
 #include "cS3DVector3.h"
 #pragma intrinsic(sqrt)
 extern int DAT_00b21af0_004F8070;
 extern float DAT_00b21af0f_004F8070;
-struct G194L_004F8070_004F8070 { char pad_0xad[0xc]; cS3DVector3 p; };
+struct G194L_004F8070_004F8070 { char unknown_0x00[0xc]; cS3DVector3 p; };
 G194L_004F8070_004F8070 *__stdcall FUN_004e8490_004F8070();
 struct G194I_004F8070_004F8070 {
     virtual void v0_004F8070(); virtual void v1_004F8070(); virtual void v2_004F8070(); virtual void v3();
     virtual unsigned S10(int a);
 };
 struct G194_004F8070_004F8070 {
-    char pad_0xad0[0x10];
+    char unknown_0x00[0x10];
     G194I_004F8070_004F8070 *w;
     char pad_0x14[0x38 - 0x14];
     float lim;

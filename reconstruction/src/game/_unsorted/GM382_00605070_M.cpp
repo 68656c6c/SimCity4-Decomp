@@ -1,9 +1,19 @@
-#define D1(n) virtual void n();
-#define D4(n) D1(n##a) D1(n##b) D1(n##c) D1(n##d)
-#define D16(n) D4(n##a) D4(n##b) D4(n##c) D4(n##d)
-struct W_00605070 { virtual void F0(); virtual void F1(); virtual void F2(int a); virtual int F3(); D1(d4) virtual void F5(); virtual void F6(int a); };
-struct Sub_00605070 { D4(a) D4(b) virtual void GetPt(float *p); };
-struct T_00605070 { D4(a) D4(b) D4(c) D1(d) virtual float G(float x, float z); D16(e) virtual float H(float x, float z); };
+struct W_00605070 { virtual void F0(); virtual void F1(); virtual void F2(int a); virtual int F3(); virtual void vfn_0x10(); virtual void F5(); virtual void F6(int a); };
+struct Sub_00605070 {
+    virtual void aa(); virtual void ab(); virtual void ac(); virtual void ad();
+    virtual void ba(); virtual void bb(); virtual void bc(); virtual void bd();
+    virtual void GetPt(float *p); };
+struct T_00605070 {
+    virtual void aa(); virtual void ab(); virtual void ac(); virtual void ad();
+    virtual void ba(); virtual void bb(); virtual void bc(); virtual void bd();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void d();
+    virtual float G(float x, float z);
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
+    virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual float H(float x, float z); };
 extern T_00605070 *DAT_00b43cf4;
 struct S_00605070 {
     int p0;

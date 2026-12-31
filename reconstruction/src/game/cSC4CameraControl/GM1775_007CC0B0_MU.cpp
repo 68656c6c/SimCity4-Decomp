@@ -1,19 +1,22 @@
-#define D1_007CC0B0(n) virtual void n();
-#define D4_007CC0B0(n) D1_007CC0B0(n##a) D1_007CC0B0(n##b) D1_007CC0B0(n##c) D1_007CC0B0(n##d)
-struct Svc_007CC0B0_007CC0B0 { D1_007CC0B0(a) D1_007CC0B0(b) D1_007CC0B0(c) virtual void Add(void *m); };
+struct Svc_007CC0B0_007CC0B0 { virtual void a(); virtual void b(); virtual void c(); virtual void Add(void *m); };
 struct Ref_007CC0B0_007CC0B0 { Svc_007CC0B0_007CC0B0 *p; void Dtor_004495C0(); };
 struct Msg_007CC0B0_007CC0B0 {
-    virtual void v0_007CC0B0(); virtual void AddRef(); virtual void Release(); D1_007CC0B0(a3) D1_007CC0B0(a4)
-    virtual void V5(unsigned a); D4_007CC0B0(b) D1_007CC0B0(c) D1_007CC0B0(d)
-    virtual void V12(void *a); D4_007CC0B0(e)
+    virtual void v0_007CC0B0(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void V5(unsigned a);
+        virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
+        virtual void c(); virtual void d();
+    virtual void V12(void *a); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
     virtual void V17(void *a);
     Msg_007CC0B0_007CC0B0 *Ctor_009134d6();
 };
-struct Mgr_007CC0B0_007CC0B0 { D4_007CC0B0(a) D1_007CC0B0(b) virtual void Q(unsigned a, unsigned b, Ref_007CC0B0_007CC0B0 *r); };
+struct Mgr_007CC0B0_007CC0B0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void b();
+    virtual void Q(unsigned a, unsigned b, Ref_007CC0B0_007CC0B0 *r); };
 Mgr_007CC0B0_007CC0B0 *__cdecl Mgr_008793EC_007CC0B0();
 void *__cdecl Alloc_009133DA_007CC0B0(unsigned n);
 struct S_007CC0B0_007CC0B0 {
-    char pad_0xad[0x100];
+    char unknown_0x00[0x100];
     int a[4];
     int b[4];
     void F(int mode);
@@ -50,8 +53,7 @@ void S_007CC0B0_007CC0B0::F(int mode)
         {
             m->V5(0x4a9f2ffe);
             m->V12(this);
-            Svc_007CC0B0_007CC0B0 * c_8 = ref.p;
-            c_8->Add(m);
+            ref.p->Add(m);
         }
         if (mode == 0)
         {

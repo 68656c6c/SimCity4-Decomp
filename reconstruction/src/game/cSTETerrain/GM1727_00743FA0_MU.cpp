@@ -1,11 +1,10 @@
-//@@block 00743FA0
-struct G158C_00743FA0_00743FA0 { float f; char pad_0xad[32]; };
-struct G158G_00743FA0_00743FA0 { char pad_0xad[0x18]; G158C_00743FA0_00743FA0 *cells; };
+struct G158C_00743FA0_00743FA0 { float f; char unknown_0x04[32]; };
+struct G158G_00743FA0_00743FA0 { char unknown_0x00[0x18]; G158C_00743FA0_00743FA0 *cells; };
 struct cSTETerrain_00743FA0 {
-    char pad_0xad[0x24];
+    char unknown_0x00[0x24];
     G158G_00743FA0_00743FA0 *g;
     unsigned w, h;
-    char pad_0xad2[8];
+    char unknown_0x30[8];
     unsigned stride;
     __forceinline bool In(unsigned x, unsigned y) { return x < w && y < h; }
     bool CellHasWater(unsigned x, unsigned y);

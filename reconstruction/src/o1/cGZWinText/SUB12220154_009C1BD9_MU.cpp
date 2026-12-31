@@ -20,23 +20,8 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZFont.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #include <string>
 #include "cIGZFontService.h"
@@ -46,9 +31,6 @@ public:
 // 0x212CDC1F = cIGZWinText_009C1BD9): a window that draws a caption in a font. Second
 // base cIGZWinText_009C1BD9 at +0xD8. The interface methods are numbered by vtable slot
 // (overloads would be regrouped by the compiler); names after the Mac build.
-
-cIGZFontService *RZGetFontService_009C1BD9();   // 0x00913C72 (the draw service)
-void RZDrawRectangleOutline(cIGZDrawContext *draw, const cRZRect *rect, uint32_t color, int32_t width);   // 0x008D9360
 
 template <class T>
 class cRZAutoRefCountA_009C1BD9 : public cRZAutoRefCount<T>
@@ -224,4 +206,3 @@ void cGZWinText_009C1BD9::GetMinTextArea(cRZRect &area, bool multiLine, bool bou
 		area.Set(0, 0, 1, 1);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

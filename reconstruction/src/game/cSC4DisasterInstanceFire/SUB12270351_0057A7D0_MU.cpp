@@ -189,4 +189,3 @@ bool FireSim_0057A7D0::Ignite(Occ_0057A7D0 *occ, bool force, unsigned long id, b
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

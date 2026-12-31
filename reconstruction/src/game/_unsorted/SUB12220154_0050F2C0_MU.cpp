@@ -111,4 +111,3 @@ void cSC4AutomataManager_0050F2C0::HandlePostCityInit()
 	HandleViewChanged_0050F2C0();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

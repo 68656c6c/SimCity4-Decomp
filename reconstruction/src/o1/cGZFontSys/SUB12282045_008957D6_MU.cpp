@@ -103,4 +103,3 @@ bool cGZFontSys_008957D6::AddFont(cIGZFontResource_008957D6 *font)
 	return false;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -1,6 +1,4 @@
-//@@block 00663A60
-typedef unsigned int undefined4;
-int  FUN_00663a60_00663A60(int arg1, int arg2, undefined4 arg3);
+int  FUN_00663a60_00663A60(int arg1, int arg2, unsigned int arg3);
 
 struct E663A60_00663A60 { int v[5]; };
 typedef bool (__cdecl *Cmp663A60)(const E663A60_00663A60 &, const E663A60_00663A60 &);

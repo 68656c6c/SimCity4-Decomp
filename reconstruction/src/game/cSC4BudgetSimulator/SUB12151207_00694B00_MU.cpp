@@ -4,21 +4,18 @@
 #include <string>
 #include "cRZString.h"
 #include "cSLString.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Stream650_00694B00 {
-    V4 V1 V1 V1
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual bool GetUint16(unsigned short* v);
     virtual bool GetSint32(int* v);
     virtual bool GetUint32(unsigned long* v);
     virtual bool GetFloat64(double* v);
-    V1
+    virtual void vfn_0x2c();
     virtual bool GetFloat32(float* v);
-    V1 V1
+    virtual void vfn_0x34(); virtual void vfn_0x38();
     virtual bool GetString(cIGZString& s);
-    V1 V1
+    virtual void vfn_0x40(); virtual void vfn_0x44();
     virtual bool GetError();
 };
 struct cISC4Demand_00694B00;
@@ -56,7 +53,6 @@ struct Budget650_00694B00 {
     double v828, v830, v838, v840;
     bool Read(Stream650_00694B00* s);
 };
-//@@block 00694B00
 #pragma code_seg(".text$00694B00")
 bool Budget650_00694B00::Read(Stream650_00694B00* s)
 {
@@ -165,8 +161,3 @@ bool Budget650_00694B00::Read(Stream650_00694B00* s)
     return !s->GetError();
 }
 #pragma code_seg()
-// submitted: noratheexplora
-// improves: 00694B00
-// submitted: ploppable-llama; model claude-opus-5-5
-// improves: 00694B00
-// submitted: ploppable-llama; model claude-opus-5-5

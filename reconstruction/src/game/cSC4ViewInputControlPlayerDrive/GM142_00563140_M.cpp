@@ -153,6 +153,3 @@ bool cSC4ViewInputControlPlayerDrive::OnMouseMove(int screenX, int screenY, unsi
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cSC4ViewInputControlPlayerDrive/GM142_00563140_M.cpp
-// merge-vas: 005631C0

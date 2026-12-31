@@ -1,13 +1,12 @@
-typedef unsigned short undefined2;
-undefined2 __fastcall FUN_0081e760(int param_1);
+unsigned short __fastcall FUN_0081e760(int param_1);
 
 
 
 
 #pragma code_seg(".text$0081E760")
-undefined2 __fastcall FUN_0081e760(int param_1)
+unsigned short __fastcall FUN_0081e760(int param_1)
 {
-  return *(undefined2 *)(param_1 + 2);
+  return *(unsigned short *)(param_1 + 2);
 }
 
 

@@ -23,10 +23,8 @@
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
 
-struct lua_State { char pad_0xad0[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
+struct lua_State { char unknown_0x00[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
 
 cIGZFramework *RZGetFramework();
 
@@ -153,7 +151,7 @@ struct cDbgWinD3 : W3
 	cSub14c s14c;             // 14c
 	L22 bps;                  // 150
 	int f154, f158, f15c;
-	bool b160, b161; char pad_0xad162[2];
+	bool b160, b161; char unknown_0x162[2];
 	int f164;
 
 	cFrameD3 *fr() { return (cFrameD3 *)&level; }
@@ -256,5 +254,3 @@ void cDbgWinD3::Fn8B5460()
 }
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cGZWinLuaScriptView/D58_DbgWin5460.cpp

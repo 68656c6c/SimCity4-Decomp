@@ -1,4 +1,3 @@
-//@@block 00764CF0
 struct G127_B_00764CF0;
 struct G127_C_00764CF0 {
     virtual void v0();
@@ -163,7 +162,7 @@ extern G127_T_00764CF0 *DAT_00b43d5c;
 G127_S_00764CF0 *__cdecl GetServer_00913c46();
 struct G127_V_00764CF0 { int first, last; void Erase_00a647f0(int a, int b); void clear() { Erase_00a647f0(first, last); } };
 struct G127_BU_00764CF0 {
-    char pad_0xad[0x10];
+    char unknown_0x00[0x10];
     G127_C_00764CF0 *c;
     char pad_0x14[0x1c - 0x14];
     G127_V_00764CF0 v;

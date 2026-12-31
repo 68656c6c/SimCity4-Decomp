@@ -1,4 +1,3 @@
-//@@block 0052C8F0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -13,10 +12,23 @@ struct F24 {
 	V4 V1 V1 V1 virtual void s51(int, int);
 	V16 V1 V1 V1 virtual char s71(int);
 };
-struct Sit { V4 virtual int s4(); V4 V4 V1 V1 virtual char s15(int); V4 V4 V4 V1 V1 virtual int s30(); };
+struct Sit { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual int s4();
+    virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual char s15(int);
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual int s30(); };
 struct Af8 { V64 V4 virtual void s68(); };
 struct CSM {
-	V4 V4 V4 V1 virtual float s13();
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30();
+	virtual float s13();
 	char pad_u1[0x20];
 	F24* f24;
 	char pad_0x28[0x9f4 - 0x28];

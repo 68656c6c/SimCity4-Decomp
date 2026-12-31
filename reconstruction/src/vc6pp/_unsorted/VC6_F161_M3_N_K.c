@@ -17,21 +17,13 @@ typedef struct GAINST { STAGE b; float gain; } GAINST;           // +0x1c
 typedef struct PTRST { STAGE b; void *p1c; void *p20; short s24, s26; } PTRST;
 typedef struct FLTST { STAGE b; float h[8]; float c[5]; } FLTST;   // +0x1c
 
-extern void Mss_868b80(void *p);
-extern void Mss_873860(float *f);   // FIR clear (takes the filter at +0x1c)
 extern void Mss_873880(void *f, int n, void *src, void *dst);
-extern void Mss_873910(void *f, int mode);
-extern void Mss_8728F0(STAGE *s, int n, void *src, void *dst);
 extern void (*gMssFn_B53C30)(void);
 extern void (*gMssFn_B53C28)(void);
 
 
 
-extern int MssProc_872400(STAGE *s, int n, void *a, void *b, int f);
-extern int MssProc_872600(STAGE *s, int n, void *a, void *b, int f);
 extern int MssProc_872850(STAGE *s, int n, void *a, void *b, int f);
-extern int MssProc_8729B0(STAGE *s, int n, void *a, void *b, int f);
-extern int MssProc_8706E0(STAGE *s, int n, void *a, void *b, int f);
 extern int MssProc_872B80(STAGE *s, int n, void *a, void *b, int f);
 
 

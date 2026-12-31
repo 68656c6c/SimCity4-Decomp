@@ -1,15 +1,12 @@
-//@@block 00772F30
 #ifndef VP
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 #endif
-struct O_772F30 { V1 virtual void AddRef(); virtual void Release(); V4 virtual int prio(); };
+struct O_772F30 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual int prio(); };
 struct N_772F30 { N_772F30 *next; N_772F30 *prev; O_772F30 *val; };
-void *FUN_0090cf54(unsigned);
+void *RZSTLAlloc(unsigned size);
 struct S_772F30 {
     char pad_u1[0x40];
     N_772F30 *list;
@@ -48,7 +45,7 @@ void S_772F30::FUN_00772f30(O_772F30 *p)
         if (p->prio() >= o->prio())
         {
             p->AddRef();
-            N_772F30 *nn = (N_772F30 *)FUN_0090cf54(0xc);
+            N_772F30 *nn = (N_772F30 *)RZSTLAlloc(0xc);
             O_772F30 **s = &nn->val;
             if (s)
             {
@@ -69,7 +66,7 @@ void S_772F30::FUN_00772f30(O_772F30 *p)
         p->AddRef();
     }
     N_772F30 *h = list;
-    N_772F30 *nn = (N_772F30 *)FUN_0090cf54(0xc);
+    N_772F30 *nn = (N_772F30 *)RZSTLAlloc(0xc);
     O_772F30 **s = &nn->val;
     if (s)
     {

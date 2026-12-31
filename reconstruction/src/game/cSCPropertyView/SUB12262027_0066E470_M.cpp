@@ -20,4 +20,3 @@ bool IsEligibleEntry(void* key)
         return false;
     return entry->count < 1 && entry->type != 0xe8dda013u;
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

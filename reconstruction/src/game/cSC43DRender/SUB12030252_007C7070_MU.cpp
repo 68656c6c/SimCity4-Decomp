@@ -4,7 +4,7 @@ struct Dib_007C7070 : cIGZUnknown { bool Init(); };                        // 00
 struct MsgServ_007C7070 { virtual bool QI_007C7070(unsigned, void**); virtual unsigned AddRef(); virtual unsigned Release();
     virtual void s3_007C7070(); virtual void vfn_0x10(); virtual void vfn_0x14();
     virtual bool UnregisterNotification(void* target, unsigned id); };
-struct Item_007C7070 { char pad_0xad[0x18]; cIGZUnknown* obj; };
+struct Item_007C7070 { char unknown_0x00[0x18]; cIGZUnknown* obj; };
 struct ItemSet_007C7070 {
     int count;
     void Get(Item_007C7070** out, int* n);                          // 005F34B0
@@ -25,13 +25,13 @@ struct Renderer_007C7070 {
     void* vt;
     char target[8];
     bool active;
-    char pad_0xad0d[7];
+    char unknown_0x0d[7];
     cIGZUnknown* f14;
     cIGZUnknown* f18;
     char pad_0x1c[0x44 - 0x1c];
     int f44;
     cIGZUnknown* f48;
-    char pad_0xad4c[4];
+    char unknown_0x4c[4];
     cIGZUnknown* f50;
     int f54;
     char pad_0x58[0x88 - 0x58];
@@ -170,4 +170,3 @@ bool Renderer_007C7070::Shutdown()
     return true;
 }
 #pragma code_seg()
-// submitted: wave13-d; model claude-opus-5-5

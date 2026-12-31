@@ -223,4 +223,3 @@ const char *cGDriver::GetDriverInfo() const
 
 }  // namespace nSGLDX7
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

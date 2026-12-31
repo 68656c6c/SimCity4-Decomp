@@ -62,5 +62,3 @@ void cView_00593D00::Update()
     }
 }
 #pragma code_seg()
-
-// submitted: pilot1-a; model claude-opus-5-5

@@ -1,7 +1,7 @@
 struct G85M_006AE070 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual unsigned Type(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual unsigned A(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual unsigned B(); };
 struct G85P_006AE070 { void Handle_006ADDA0(); };
 struct G85_006AE070 {
-	char pad_0xad[8];
+	char unknown_0x00[8];
 	bool Base_006F62C0(G85M_006AE070 *m);
 	bool DoMessage(G85M_006AE070 *m);
 };

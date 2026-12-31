@@ -34,4 +34,3 @@ public:
 
 cSCLuaObj_008B8DD0::cSCLuaObj_008B8DD0() : tag(-1), state(0), aux(0) {}
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

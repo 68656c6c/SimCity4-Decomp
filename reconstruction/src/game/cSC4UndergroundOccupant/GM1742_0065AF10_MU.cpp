@@ -352,7 +352,7 @@ struct G192T_0065AF10_0065AF10 : G192A_0065AF10_0065AF10, virtual G192V_0065AF10
   int f23c, f240;
   char pad_0x244[0x260 - 0x244];
   char f260, f261;
-  char pad_0xad2[2];
+  char unknown_0x262[2];
   int f264;
   void ModelStateChanged(bool flag);
 };

@@ -1,4 +1,3 @@
-//@@block 005906C0
 // @place 005906C0 ??$__introsort_loop@PAUP@@U1@HUCmp@@@_STL@@YAXPAUP@@00HUCmp@@@Z
 #include <algorithm>
 struct P { float f; int i; P(){} P(const P &o) : f(o.f), i(o.i) {} };

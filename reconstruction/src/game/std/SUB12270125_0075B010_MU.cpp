@@ -60,4 +60,3 @@ bool cSTETerrainView3D_0075B010::FUN_0075b010(uint32_t row, const cTextureRun_00
 	return cellRow != 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

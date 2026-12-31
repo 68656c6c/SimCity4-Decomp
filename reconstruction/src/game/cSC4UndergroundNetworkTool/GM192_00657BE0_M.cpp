@@ -131,9 +131,9 @@ struct G192E_00657BE0 {
   G192Sb_00657BE0 sub;
 };
 struct G192N_00657BE0 { G192N_00657BE0 *next, *prev; G192E_00657BE0 *e; };
-void __cdecl G192Fr_0090CF63(void *p);
+void RZSTLFree(void *block);
 struct G192T_00657BE0 {
-  char pad_0xad0[0x48]; G192X_00657BE0 *f48;
+  char unknown_0x00[0x48]; G192X_00657BE0 *f48;
   char pad_0x4c[0x208-0x4c]; int f208;
   char pad_0x20c[0x384-0x20c]; G192N_00657BE0 *l384, *l388;
   void F625580();
@@ -155,7 +155,7 @@ void G192T_00657BE0::ClearCellPreviews()
   while (p != l384) {
     G192N_00657BE0 *t = p;
     p = p->next;
-    G192Fr_0090CF63(t);
+    RZSTLFree(t);
   }
   l384->next = l384;
   l384->prev = l384;
@@ -169,7 +169,7 @@ void G192T_00657BE0::ClearCellPreviews()
   while (p != l388) {
     G192N_00657BE0 *t = p;
     p = p->next;
-    G192Fr_0090CF63(t);
+    RZSTLFree(t);
   }
   l388->next = l388;
   l388->prev = l388;

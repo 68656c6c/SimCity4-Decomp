@@ -147,4 +147,3 @@ void cSTETerrainView3D_00754910::DrawTerrainLayer(SC4DrawContext_00754910 *conte
 	buffers->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

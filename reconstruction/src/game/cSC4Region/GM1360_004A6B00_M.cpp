@@ -1,11 +1,9 @@
 #include "gzcom.h"
-//@@block 004A6B00
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int u32;
 void Free_4A6(void*);
 struct SStr_4A6 { char* b; char* e; char* c; void init(const char*, const char*, void*); void appendR(const char*, const char*, void*); };
@@ -19,13 +17,19 @@ struct VtB_4A6 { u32 vt; };
 struct RZD_4A6 : VtB_4A6, SStr_4A6 { };
 __forceinline SStr_4A6* AsStd_4A6(RZ_4A6* r) { return (RZD_4A6*)r; }
 __forceinline void AppendT_4A6(SStr_4A6& s, const Tmp_4A6& t, void* a) { s.appendR(t.b, t.e, a); }
-struct SLBuf_4A6 { u32 m0; cIGZUnknown* p; char pad_0xad[0x28]; SLBuf_4A6(RZ_4A6*, int, int); SLBuf_4A6(u32, u32, u32, int, int); ~SLBuf_4A6(); };
-struct IDir_4A6 { V4 V1 V1 virtual char* Data(); virtual int Len(); };
-struct IDirH_4A6 { V4 V1 virtual IDir_4A6* Get(); };
+struct SLBuf_4A6 { u32 m0; cIGZUnknown* p; char unknown_0x08[0x28]; SLBuf_4A6(RZ_4A6*, int, int); SLBuf_4A6(u32, u32, u32, int, int); ~SLBuf_4A6(); };
+struct IDir_4A6 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual char* Data(); virtual int Len(); };
+struct IDirH_4A6 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual IDir_4A6* Get(); };
 struct IApp_4A6 { V16 V16 V1 V1 virtual IDirH_4A6* Dirs(); };
 extern IApp_4A6* g_b43c94_4A6; extern const char* g_b09564_4A6;
 bool FileExists_4A6(RZ_4A6*);
-struct Region_4A6 { char pad_0xad[0x20]; RZD_4A6 m20; void Parse(cIGZUnknown*); void Load(); };
+struct Region_4A6 { char unknown_0x00[0x20]; RZD_4A6 m20; void Parse(cIGZUnknown*); void Load(); };
 #pragma code_seg(".text$004A6B00")
 void Region_4A6::Load()
 {

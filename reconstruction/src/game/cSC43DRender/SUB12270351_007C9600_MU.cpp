@@ -1,11 +1,5 @@
 #include <vector>
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 struct ElFlags_007C9600 { unsigned short low : 3; unsigned short visible : 1; unsigned short pending : 1; unsigned short mid : 4; unsigned short lit : 1; unsigned short high : 6; };
@@ -16,12 +10,21 @@ struct Box3_007C9600 {
   bool IsEmpty() const { return min.x > max.x; }
   void Union(const Box3_007C9600& o);
 };
-struct RObj_007C9600 { V1 V1 virtual void Release(); V1 V1 virtual GridEl_007C9600* Element(); V1 V1 virtual void GetBox(Box3_007C9600* box); };
+struct RObj_007C9600 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual GridEl_007C9600* Element();
+    virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void GetBox(Box3_007C9600* box); };
 struct Entry_007C9600 { RObj_007C9600* o; char type; char pad[19]; Box3_007C9600 box; };
 struct QuadGrid_007C9600 { void FUN_005f2d40(GridEl_007C9600* el, int f); };
 extern char DAT_00b0dc19_007C9600;
 struct cSC43DRender_007C9600 {
-  V16 V4 V4 V4 V1
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+  virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+  virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+  virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+  virtual void vfn_0x70();
   virtual void Vf74_007C9600(RObj_007C9600* o);
   char p0[0x105];
   char x109;
@@ -186,4 +189,3 @@ void cSC43DRender_007C9600::FUN_007c9600()
     busy = 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

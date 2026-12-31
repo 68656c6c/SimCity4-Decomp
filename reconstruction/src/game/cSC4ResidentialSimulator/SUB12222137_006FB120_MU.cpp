@@ -10,8 +10,6 @@
 #include "cISCPropertyHolder.h"
 #include "cISC4LineItem.h"
 #include "cISC4DepartmentBudget.h"
-#define SLOT_006FB120(n) virtual void vfn_0x##n();
-#define SLOT4_006FB120(n) SLOT_006FB120(n##0) SLOT_006FB120(n##4) SLOT_006FB120(n##8) SLOT_006FB120(n##c)
 
 cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_006FB120 {
@@ -69,12 +67,13 @@ struct tBuildingPurpose_006FB120
 class cISC4BuildingOccupant_006FB120
 {
 public:
-	SLOT_006FB120(00)
+	virtual void vfn_0x00();
 	virtual uint32_t AddRef();                          // +0x04
 	virtual uint32_t Release();                         // +0x08
 	virtual cISC4Occupant *AsOccupant();                // +0x0c
 	virtual uint32_t GetBuildingType();                 // +0x10
-	SLOT_006FB120(14) SLOT_006FB120(18) SLOT_006FB120(1c) SLOT_006FB120(20) SLOT_006FB120(24) SLOT_006FB120(28)
+	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
+	virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual const tBuildingPurpose_006FB120 *GetBuildingProfile();       // +0x2c
 };
 
@@ -317,4 +316,3 @@ void cSC4ResidentialSimulator_006FB120::DoBuildingChanged(cISC4BuildingOccupant_
 		mBuildingsChanged = true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

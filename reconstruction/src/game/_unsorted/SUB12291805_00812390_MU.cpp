@@ -8,8 +8,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include "cRZString.h"
+#include "cRZINetSocketAddress.h"
 
-class cRZINetSocketAddress_00812390;
+class cRZINetSocketAddress;
 class cRZINetSocket_00812390
 {
 public:
@@ -20,7 +21,7 @@ public:
 	SLOT(0x08)
 	virtual void Close();                                           // +0x0c
 	SLOT4(0x1) SLOT(0x20) SLOT(0x24) SLOT(0x28)
-	virtual void GetLocalAddress(cRZINetSocketAddress_00812390 &address);    // +0x2c
+	virtual void GetLocalAddress(cRZINetSocketAddress &address);    // +0x2c
 	SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7) SLOT4(0x8) SLOT4(0x9) SLOT4(0xa) SLOT4(0xb)
 	SLOT4(0xc) SLOT4(0xd) SLOT4(0xe) SLOT4(0xf)
 	virtual bool Accept(cRZINetSocket_00812390 &connection, bool &accepted);   // +0x100
@@ -34,13 +35,6 @@ private:
 };
 
 class cIGZMessageTarget_00812390;
-class cRZINetSocketAddress_00812390
-{
-public:
-	cRZINetSocketAddress_00812390(uint16_t port, uint32_t address);   // 0x0081E7D0
-private:
-	char mAddress[0x10];
-};
 class cFTPConnection_00812390
 {
 public:
@@ -64,7 +58,7 @@ private:
 	cRZString field_0x54;
 	uint16_t mDefaultPort;          // +0x68
 	cRZString mServerName;          // +0x6c
-	cRZINetSocketAddress_00812390 mServerAddress;   // +0x80
+	cRZINetSocketAddress mServerAddress;   // +0x80
 	cRZINetSocket_00812390 mControlSocket;   // +0x90
 	cRZINetSocket_00812390 mListenSocket;    // +0xf0
 	cRZINetSocket_00812390 mDataSocket;      // +0x150
@@ -90,4 +84,3 @@ cFTPConnection_00812390::cFTPConnection_00812390()
 {
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

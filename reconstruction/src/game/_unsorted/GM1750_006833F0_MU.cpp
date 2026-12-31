@@ -3,7 +3,7 @@ struct S_6833F0_006833F0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtu
     virtual bool Fail(); };
 struct E_6833F0_006833F0 { unsigned a, b, c; };
 struct C_6833F0_006833F0 {
-    char pad_0xad[0xc];
+    char unknown_0x00[0xc];
     E_6833F0_006833F0 *vb, *ve, *vc;
     bool Write(S_6833F0_006833F0 *s);
 };

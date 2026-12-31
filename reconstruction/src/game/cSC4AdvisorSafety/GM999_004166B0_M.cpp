@@ -1,5 +1,4 @@
 #include "gzcom.h"
-//@@block 004166B0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,19 +6,67 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct IGrid : cIGZUnknown { virtual void Init(float, float); };
-struct IGZCOM { V1 V1 V1 virtual bool Create(unsigned, unsigned, void**); };
+struct IGZCOM { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Create(unsigned, unsigned, void**); };
 IGZCOM* GZCOM();
 struct Pct { float v; Pct(); };
-struct IVars { V4 V4 V4 V1 virtual void Set(const char*, double); virtual void Set2(const char*, double, IGrid*); };
-struct IPopObj { V16 virtual int Get(); };
+struct IVars {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual void Set(const char*, double); virtual void Set2(const char*, double, IGrid*); };
+struct IPopObj {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual int Get(); };
 struct ICEC { V64 V4 virtual IPopObj* Pop(); };
-struct IX28 { V16 V4 V4 V4 virtual void F(unsigned); };
-struct I78 { V4 V4 V4 virtual Pct Get(); };
-struct I7c { V4 V1 V1 V1 virtual void Get(bool*, int*, int*); };
-struct I70 { V4 V1 V1 virtual unsigned char Crime(); virtual unsigned Committed(); virtual void Get(bool*, int*, int*); };
-struct Ic0 { V4 V4 V4 virtual void Set(unsigned, int); };
-struct I98 { V4 V4 V1 V1 V1 virtual Pct Strike(); V16 V1 V1 virtual int Inmates(); virtual int Criminals(); V1 V1 virtual int Arrests(); };
-struct Ia4 { V4 V4 V1 V1 virtual Pct School(); virtual Pct Health(); };
+struct IX28 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void F(unsigned); };
+struct I78 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual Pct Get(); };
+struct I7c {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void Get(bool*, int*, int*); };
+struct I70 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual unsigned char Crime(); virtual unsigned Committed(); virtual void Get(bool*, int*, int*); };
+struct Ic0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void Set(unsigned, int); };
+struct I98 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual Pct Strike();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual int Inmates(); virtual int Criminals();
+    virtual void vfn_0x80(); virtual void vfn_0x84();
+    virtual int Arrests(); };
+struct Ia4 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual Pct School(); virtual Pct Health(); };
 extern IVars* g_b207c0;
 extern Ic0* g_b43dc0;
 extern IX28* g_b43d64;

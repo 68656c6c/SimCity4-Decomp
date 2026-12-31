@@ -1,6 +1,6 @@
 struct G105_S_005AC190 { virtual void vfn_0x0(); virtual void Stop(int a); };
 struct G105_E_005AC190 {
-	char pad_0xad[0x18];
+	char unknown_0x00[0x18];
 	int busy;
 	char pad_0x1c[0x278 - 0x1c];
 	G105_S_005AC190* s;

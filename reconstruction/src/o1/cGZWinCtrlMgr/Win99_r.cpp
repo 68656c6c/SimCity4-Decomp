@@ -2,7 +2,6 @@
 // f36: hash table map update helper (0x99876A), stand-in hash table.
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
-#define FLD(t, o) (*(t *)((char *)this + (o)))
 
 struct It
 {
@@ -22,13 +21,14 @@ struct HT
 struct Obj
 {
 	void f99876A(uint32_t, uint8_t, uint8_t, uint8_t);
+	char unknown_0x00[0x10]; char field_0x10;
 };
 
 #pragma code_seg(".text$0099876A")
 void Obj::f99876A(uint32_t key, uint8_t r, uint8_t g, uint8_t b)
 {
 	uint32_t color = (r << 16) | (g << 8) | b;
-	HT *ht = (HT *)&FLD(char, 0x10);
+	HT *ht = (HT *)&field_0x10;
 	void *n = ht->find(&key);
 	if (n)
 		ht->EraseD(It(n, ht));

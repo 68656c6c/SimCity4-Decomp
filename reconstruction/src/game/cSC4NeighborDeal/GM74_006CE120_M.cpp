@@ -10,9 +10,9 @@ struct G74A_Date_006CE120 {
 };
 struct G74A_Fld_006CE120 { void Set_009B2C1C(unsigned v); };
 struct G74A_Deal_006CE120 {
-    char pad_0xad[0x58];
+    char unknown_0x00[0x58];
     G74A_Fld_006CE120 a;
-    char pad_0xad2[0x68 - 0x58 - 1];
+    char unknown_0x59[0x68 - 0x58 - 1];
     G74A_Fld_006CE120 b;
     void SetStartDate(G74A_Date_006CE120* d);
     void SetCurrentDate(G74A_Date_006CE120* d);

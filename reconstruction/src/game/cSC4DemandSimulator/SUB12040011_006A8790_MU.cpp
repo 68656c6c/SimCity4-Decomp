@@ -1,27 +1,31 @@
-//@@block 006A8790
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V1 V1 V1 V4 V4 V4
 struct DemKey_006A8790 { unsigned type, group, inst; };
 struct DemIntVec_006A8790 { int* b; int* e; int* c; };
-struct DemProp_006A8790 { V4 V4 V1 virtual void* GetData(unsigned id); };
-struct DemRes_006A8790 { V1 V1 virtual void Release(); V4 virtual DemProp_006A8790* GetProp(); };
-struct DemResMgr_006A8790 { V1 V1 V1 virtual char Get(DemKey_006A8790* key, unsigned iid, DemRes_006A8790** out, int a, int b); };
-struct DemAgents_006A8790 { V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1 V1    virtual unsigned List(unsigned* ids, unsigned* count); V1 virtual char Find(unsigned id, DemKey_006A8790* out); };
+struct DemProp_006A8790 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void* GetData(unsigned id); };
+struct DemRes_006A8790 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual DemProp_006A8790* GetProp(); };
+struct DemResMgr_006A8790 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Get(DemKey_006A8790* key, unsigned iid, DemRes_006A8790** out, int a, int b); };
+struct DemAgents_006A8790 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual unsigned List(unsigned* ids, unsigned* count);
+    virtual void vfn_0x34();
+    virtual char Find(unsigned id, DemKey_006A8790* out); };
 struct DemCurve_006A8790 { void* data; int m4, m8, mc; DemCurve_006A8790* Ctor(); char SetResponseCurveData(void* d); };
 extern DemAgents_006A8790* DAT_00b43d68_006A8790;
 extern DemResMgr_006A8790* DAT_00b43ca8_006A8790;
-extern "C" void* FUN_005e55e0_006A8790(unsigned);
-extern "C" void FUN_005e5620_006A8790(void*);
-extern "C" void FUN_0090cf63_006A8790(void*);
+void RZSTLFree(void *block);
 extern "C" void FUN_005fd480_006A8790(DemProp_006A8790*, unsigned, int*);
 extern "C" char FUN_005ffcc0_006A8790(DemProp_006A8790*, unsigned, DemIntVec_006A8790*);
 extern "C" char FUN_005fd4f0_006A8790(DemProp_006A8790*, unsigned, float*);
 extern "C" char FUN_005ff510_006A8790(DemProp_006A8790*, unsigned, DemIntVec_006A8790*);
 struct DemSim_006A8790 {
-    char pad_0xad0[0x68]; int m_68[12];
+    char unknown_0x00[0x68]; int m_68[12];
     char pad_0x98[0xb0 - 0x98]; DemCurve_006A8790* m_b0; DemCurve_006A8790* m_b4; int m_b8; int* m_bc;
     char pad_0xc0[0xc8 - 0xc0]; float m_c8, m_cc, m_d0, m_d4, m_d8;
     void AddToAgentEffectMap_006A8790(unsigned id, DemKey_006A8790* key);
@@ -34,7 +38,7 @@ __forceinline void DemLoadCurve_006A8790(DemProp_006A8790* prop, unsigned id, De
     {
         if (!*field)
         {
-            DemCurve_006A8790* mem = (DemCurve_006A8790*)FUN_005e55e0_006A8790(0x10);
+            DemCurve_006A8790* mem = (DemCurve_006A8790*)operator new(0x10);
             *field = mem ? mem->Ctor() : 0;
         }
         (*field)->SetResponseCurveData(d);
@@ -45,8 +49,8 @@ __forceinline void DemLoadCurve_006A8790(DemProp_006A8790* prop, unsigned id, De
         if (c)
         {
             if (c->data)
-                FUN_0090cf63_006A8790(c->data);
-            FUN_005e5620_006A8790(c);
+                RZSTLFree(c->data);
+            operator delete(c);
             *field = 0;
         }
     }
@@ -57,7 +61,7 @@ void DemSim_006A8790::ReadSimulatorTunableValues()
     DemAgents_006A8790* agents = DAT_00b43d68_006A8790;
     unsigned count = 0;
     count = agents->List(0, &count);
-    unsigned* ids = (unsigned*)FUN_005e55e0_006A8790(count * 4);
+    unsigned* ids = (unsigned*)operator new(count * 4);
     agents->List(ids, &count);
     for (unsigned i = 0; i < count; i++)
     {
@@ -70,7 +74,7 @@ void DemSim_006A8790::ReadSimulatorTunableValues()
             AddToAgentEffectMap_006A8790(ids[i], &k);
         }
     }
-    FUN_005e5620_006A8790(ids);
+    operator delete(ids);
     DemKey_006A8790 key;
     key.type = 0x6534284a;
     key.group = 0xe7e2c2db;
@@ -144,11 +148,11 @@ void DemSim_006A8790::ReadSimulatorTunableValues()
         }
         if (w.b)
         {
-            FUN_0090cf63_006A8790(w.b);
+            RZSTLFree(w.b);
         }
         if (v.b)
         {
-            FUN_0090cf63_006A8790(v.b);
+            RZSTLFree(v.b);
         }
     }
     if (res)
@@ -156,6 +160,3 @@ void DemSim_006A8790::ReadSimulatorTunableValues()
         res->Release();
     }
 }
-
-
-// submitted: wave21-c; model claude-opus-5-5

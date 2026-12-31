@@ -2,8 +2,6 @@
 #include <math.h>
 #include "cGZPersistResourceKey.h"
 #include "cISC4PropManager.h"
-#define SLOT_0048B3B0(n) virtual void vfn_0x##n();
-#define SLOT4_0048B3B0(n) SLOT_0048B3B0(n##0) SLOT_0048B3B0(n##4) SLOT_0048B3B0(n##8) SLOT_0048B3B0(n##c)
 
 struct cS3DVector2_0048B3B0
 {
@@ -51,31 +49,47 @@ struct cSC4LotConfigurationObject_0048B3B0
 class cISC4LotConfiguration_0048B3B0
 {
 public:
-	SLOT4_0048B3B0(0) SLOT_0048B3B0(10) SLOT_0048B3B0(14) SLOT_0048B3B0(18)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual void GetSize(uint32_t &width, uint32_t &depth);                           // +0x1c
-	SLOT4_0048B3B0(2) SLOT4_0048B3B0(3) SLOT4_0048B3B0(4) SLOT_0048B3B0(50) SLOT_0048B3B0(54) SLOT_0048B3B0(58)
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual std::vector<cSC4LotConfigurationObject_0048B3B0> &GetLotConfigurationObjectArray();                    // +0x5c
-	SLOT4_0048B3B0(6)
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual IDVector_0048B3B0 *GetRetainingWallIDArray();                                               // +0x70
 };
 class cISC4BuildingManager_0048B3B0
 {
 public:
-	SLOT4_0048B3B0(0) SLOT4_0048B3B0(1) SLOT4_0048B3B0(2) SLOT4_0048B3B0(3)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
 	virtual bool HasBuilding(uint32_t id);                                            // +0x40
-	SLOT_0048B3B0(44) SLOT_0048B3B0(48) SLOT_0048B3B0(4c) SLOT4_0048B3B0(5) SLOT4_0048B3B0(6)
+	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
 	virtual bool GetBuildingKey(uint32_t id, cGZPersistResourceKey &key);             // +0x70
 };
 class cISC4FloraManager_0048B3B0
 {
 public:
-	SLOT4_0048B3B0(0) SLOT4_0048B3B0(1) SLOT4_0048B3B0(2)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
 	virtual bool HasFlora(uint32_t id);                                                // +0x30
 };
 class cSC4LotConfigurationManager_0048B3B0
 {
 public:
-	SLOT4_0048B3B0(0) SLOT4_0048B3B0(1) SLOT4_0048B3B0(2) SLOT4_0048B3B0(3) SLOT4_0048B3B0(4) SLOT_0048B3B0(50) SLOT_0048B3B0(54) SLOT_0048B3B0(58)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
 	virtual int FixLotConfiguration(cISC4LotConfiguration_0048B3B0 *configuration);            // +0x5c
 	virtual void GetMaxFootprintForBuildingFamilies_0048B3B0(const IDVector_0048B3B0 &ids, cBounds2_0048B3B0 &bounds);            // +0x60
 	virtual void GetMaxFootprintForFloraFamilies_0048B3B0(const IDVector_0048B3B0 &ids, cBounds2_0048B3B0 &bounds);                // +0x64
@@ -204,4 +218,3 @@ int cSC4LotConfigurationManager_0048B3B0::FixLotConfiguration(cISC4LotConfigurat
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -1,4 +1,3 @@
-//@@block 004610A0
 struct G99g_004610A0 {
   unsigned char* b;
   unsigned char* e;

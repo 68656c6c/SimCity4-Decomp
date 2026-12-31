@@ -8,16 +8,7 @@
 #include <new>
 #include "gzcom.h"
 #include "cRZString.h"
-
-struct cSegCtor
-{
-	cRZString name;
-	uint32_t a;
-	uint32_t b;
-	std::list<int> segs;
-	cSegCtor(cIGZString *n, uint32_t x, uint32_t y);   // 0x0093A42E
-	~cSegCtor();                                       // 0x0093A462
-};
+#include "cSegCtor.h"
 
 #pragma code_seg(".text$0093A42E")
 cSegCtor::cSegCtor(cIGZString *n, uint32_t x, uint32_t y)

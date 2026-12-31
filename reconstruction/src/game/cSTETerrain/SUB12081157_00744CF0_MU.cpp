@@ -13,4 +13,3 @@ void S74_00744CF0::FUN_00744cf0(R74_00744CF0 *r)
         }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

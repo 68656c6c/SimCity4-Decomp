@@ -1,5 +1,4 @@
-//@@block 004C4590
-struct A328m { A328m(); virtual void a0(); char pad_0xad[0x24]; };
+struct A328m { A328m(); virtual void a0(); char unknown_0x04[0x24]; };
 struct B328m { virtual void b0(); };
 #include <vector>
 struct M328m { M328m(); char d[0x28]; };

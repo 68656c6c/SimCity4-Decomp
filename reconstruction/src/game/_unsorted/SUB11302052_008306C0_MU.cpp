@@ -1,6 +1,5 @@
 #include "gzcom.h"
 struct cOwned_008306C0 { virtual ~cOwned_008306C0(); };
-void __cdecl operator_delete_5E5620_008306C0(void *p);
 struct cObj830690_008306C0 {
     virtual int QueryInterface(unsigned iid, void **out);
     int mRefCount;
@@ -23,9 +22,8 @@ int cObj830690_008306C0::Release()
     int n = --mRefCount;
     if (n == 0) {
         this->~cObj830690_008306C0();
-        operator_delete_5E5620_008306C0(this);
+        operator delete(this);
     }
     return n;
 }
 #pragma code_seg()
-// submitted: wave5-b; model claude-opus-5-5

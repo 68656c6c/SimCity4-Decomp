@@ -59,4 +59,3 @@ void cDrawControl_005BCD00::Update()
 	target->Release();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

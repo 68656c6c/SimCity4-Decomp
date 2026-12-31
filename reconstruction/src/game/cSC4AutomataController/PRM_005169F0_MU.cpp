@@ -1,7 +1,4 @@
-//@@block 005169F0
-// ---- generated vtable types (work/gx/vtypes.py): use these, do not redefine; adjust param/return types only ----
 template <class T> struct W_prmw_005169F0 { T v; W_prmw_005169F0() {} W_prmw_005169F0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005169F0 &operator=(T x) { v = x; return *this; } };
-// ---- end generated types ----
 struct G158O_005169F0_005169F0 {
   virtual void v0_005169F0();
   virtual void v1_005169F0();
@@ -40,7 +37,7 @@ struct cSC4AutomataController_005169F0 {
   virtual void M48_005169F0(int);
   int padA;
   char on;
-  char pad_0xad0[3];
+  char unknown_0x09[3];
   G158O_005169F0_005169F0 *p0c;
   int f10;
   char pad_0x14[0x44 - 0x14];
@@ -50,14 +47,14 @@ struct cSC4AutomataController_005169F0 {
   bool Shutdown();
   void Clear();
 };
-void __cdecl G158Free_0090CF63_005169F0(void *p);
+void RZSTLFree(void *block);
 __forceinline void cSC4AutomataController_005169F0::Clear()
 {
     N *n = h->next;
     while (n != h) {
         N *x = n;
         n = n->next;
-        G158Free_0090CF63_005169F0(x);
+        RZSTLFree(x);
     }
     h->next = h;
     h->prev = h;

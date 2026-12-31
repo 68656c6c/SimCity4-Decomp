@@ -57,4 +57,3 @@ int gimex_png_A0E150_00A0E150(GBMP_00A0E150 *bm, png_info *info, png_struct *png
 	return 0;
 }
 #pragma code_seg()
-// submitted: n1-a; model opus

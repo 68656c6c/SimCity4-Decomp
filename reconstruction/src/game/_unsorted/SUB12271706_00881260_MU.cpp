@@ -154,4 +154,3 @@ int __cdecl LuaCallScriptMethod_00881260(lua_State *L)
 	return 0;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

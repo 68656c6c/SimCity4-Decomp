@@ -1,11 +1,10 @@
-//@@block 005BEBA0
 struct Obs5BE_005BEBA0 { virtual void v0_005BEBA0(); virtual void Notify(int mode); };
-struct E5BE_005BEBA0 { char pad_0xad[0x38]; Obs5BE_005BEBA0 *obs; int m3c, m40; };
+struct E5BE_005BEBA0 { char unknown_0x00[0x38]; Obs5BE_005BEBA0 *obs; int m3c, m40; };
 class C5BE_005BEBA0;
 struct Mgr5BE_005BEBA0 { void F(C5BE_005BEBA0 *c); };
 class C5BE_005BEBA0 {
 public:
-    char pad_0xad0[0x20];
+    char unknown_0x00[0x20];
     int m20;
     bool m24, m25;
     unsigned m28; bool Bit2_005BEBA0() const { return (m28 >> 2) & 1; }

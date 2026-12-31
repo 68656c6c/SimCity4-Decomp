@@ -18,4 +18,3 @@ extern "C" void __cdecl FUN_0085B120(unsigned *spans, int count, cGZBufferSurfac
     } while (--count);
     SC4_EMMS();
 }
-// submitted: mmx-b; model opus

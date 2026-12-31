@@ -204,5 +204,3 @@ void cGZPersistBinaryReader_00983A4F::ReadRoot(cIGZPersistResource2_00983A4F *re
 	resources.pop();
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

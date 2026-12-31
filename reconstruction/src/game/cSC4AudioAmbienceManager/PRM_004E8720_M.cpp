@@ -1,16 +1,16 @@
-//@@block 004E8720
 #include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct Occ4E8 { V4 V1 V1 virtual void *Props(); V1 virtual void Pos(cS3DVector3 *); };
-struct Msg4E8 { V4 V4 V1 V1 V1 virtual void Send(unsigned, int, int, int, int); };
+struct Occ4E8 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void *Props(); virtual void vfn_0x1c(); virtual void Pos(cS3DVector3 *); };
+struct Msg4E8 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void Send(unsigned, int, int, int, int); };
 extern float DAT_00b21974;
 char __cdecl FUN_005fd480(void *, unsigned, int *);
-struct C4E8 { char pad_0xad[0x20]; Msg4E8 *m; void F(Occ4E8 *o, char flag); };
+struct C4E8 { char unknown_0x00[0x20]; Msg4E8 *m; void F(Occ4E8 *o, char flag); };
 #pragma code_seg(".text$004E8720")
 void C4E8::F(Occ4E8 *o, char flag)
 {

@@ -1,4 +1,3 @@
-//@@block 0065EFA0
 // Vertex ids are signed 32-bit; "long" because the set insert called here (0046C0E0) is a
 // different instantiation from std::set<int>::insert (008FEC39).
 #include <list>
@@ -67,4 +66,3 @@ bool cSC4VertexHtConstraintSatisfier_0065EFA0::ApplyHeightToSums(long vertex, fl
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

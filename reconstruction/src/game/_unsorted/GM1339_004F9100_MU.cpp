@@ -1,7 +1,6 @@
-//@@block 004F9100
 struct T_004F9100_004F9100 { char pad_u1[0x50]; int f50; };
 struct LN_004F9100_004F9100 { LN_004F9100_004F9100 *next, *prev; T_004F9100_004F9100 *val; };
-void __cdecl Free_004F9100_90cf63_004F9100(void *);
+void RZSTLFree(void *block);
 struct C_004F9100_004F9100 {
     char pad_u2[0x4c];
     LN_004F9100_004F9100 *head;
@@ -19,7 +18,7 @@ bool C_004F9100_004F9100::Remove(T_004F9100_004F9100 *v)
             LN_004F9100_004F9100 *pv = n->prev;
             pv->next = nx;
             nx->prev = pv;
-            Free_004F9100_90cf63_004F9100(n);
+            RZSTLFree(n);
             return true;
         }
     }

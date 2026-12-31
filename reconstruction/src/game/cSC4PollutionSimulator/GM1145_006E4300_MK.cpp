@@ -1,21 +1,30 @@
 extern const float DAT_00ab2554;
-//@@block 006E4300
-#define V4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
-void __cdecl FUN_0090cf63(void *p);
+void RZSTLFree(void *block);
 bool __cdecl FUN_005fd480(void *h, unsigned a, unsigned *o);
-struct G370PH_006E4300 { V4(a) V4(b) virtual void c0(); virtual void *Get(unsigned id); };
-struct G370Occ_006E4300 { V4(a) virtual void x0(); virtual void x1(); virtual G370PH_006E4300 *Holder(); };
-struct G370O34_006E4300 { V4(a) V4(b) V4(c) V4(d) V4(e) V4(f) V4(g) virtual void h0(); virtual void h1(); virtual void h2(); virtual bool v31(G370Occ_006E4300 *o); };
+struct G370PH_006E4300 {
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void c0(); virtual void *Get(unsigned id); };
+struct G370Occ_006E4300 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void x0(); virtual void x1(); virtual G370PH_006E4300 *Holder(); };
+struct G370O34_006E4300 {
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void c0(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void h0(); virtual void h1(); virtual void h2(); virtual bool v31(G370Occ_006E4300 *o); };
 struct G370Cv_006E4300 {
     void *b; int x[3];
     void Ctor_007d0410();
     void Set_005f4620(void *p);
     float Out_005f4250(float v);
-    void Free() { if (b) FUN_0090cf63(b); }
+    void Free() { if (b) RZSTLFree(b); }
 };
 bool __cdecl FUN_005fd4f0(G370PH_006E4300 *ph, unsigned id, float *out);
 struct cSC4PollutionSimulator_006E4300 {
-    char pad_0xad[0x34]; G370O34_006E4300 *o; char pad_0x38[0x228 - 0x38]; float f228;
+    char unknown_0x00[0x34]; G370O34_006E4300 *o; char pad_0x38[0x228 - 0x38]; float f228;
     bool GetCurrentCapacity(unsigned a, G370Occ_006E4300 *oc, unsigned *out);
 };
 #pragma code_seg(".text$006E4300")

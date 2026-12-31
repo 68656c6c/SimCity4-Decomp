@@ -6,13 +6,41 @@
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct M170_861_00508610 { int a; };
-struct VB_861_00508610 { V4 V4 virtual void Apply(M170_861_00508610*); };
+struct VB_861_00508610 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void Apply(M170_861_00508610*); };
 struct E_861_00508610 : virtual VB_861_00508610 { virtual int Id(); };
 struct E3_861_00508610 { virtual int Id(int); };
-struct Snd_861_00508610 { V16 V4 V4 V4 V1 V1 virtual void Play(int); virtual void Stop(int); };
+struct Snd_861_00508610 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74();
+    virtual void Play(int); virtual void Stop(int); };
 extern Snd_861_00508610* DAT_00b43dd0_00508610;
-struct B4_861_00508610 { V16 V16 virtual bool Can(int); };
-struct Mgr_861_00508610 { V16 V4 V4 virtual void Notify(B4_861_00508610*, int); };
+struct B4_861_00508610 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
+    virtual bool Can(int); };
+struct Mgr_861_00508610 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void Notify(B4_861_00508610*, int); };
 extern Mgr_861_00508610* DAT_00b43d0c_00508610;
 struct B0_861_00508610 { V64 V4 V1 V1 virtual void s118_00508610(int); virtual void s11c_00508610(int); V16 V4 V4 V4 V1 V1 virtual void s198_00508610(int, int); };
 struct C_861_00508610 : B0_861_00508610 {
@@ -58,4 +86,3 @@ void C_861_00508610::F(char a, char b)
     }
 }
 #pragma code_seg()
-// submitted: m4-a; model claude-opus-5-5

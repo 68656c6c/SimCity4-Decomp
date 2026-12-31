@@ -2,7 +2,6 @@
 // f36: message-target hash table setters (0x998670 family), stand-in hash table.
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
-#define FLD(t, o) (*(t *)((char *)this + (o)))
 
 void __cdecl operator delete[](void *);
 struct IM
@@ -36,13 +35,15 @@ struct Obj
 	void SetFontMapping(uint32_t, IM *);
 	Obj *f998654(uint32_t);
 	void d997cd4();
+	char unknown_0x00[0x24]; char field_0x24; char unknown_0x25[0x13]; char field_0x38; char unknown_0x39[0x13]; char field_0x4c;
+	char unknown_0x4d[0x13]; char field_0x60;
 };
 
 #pragma code_seg(".text$00998670")
 void Obj::SetSystemFont(uint32_t key, IM *t)
 {
 	AR4 ref(t);
-	HT *ht = (HT *)&FLD(char, 0x24);
+	HT *ht = (HT *)&field_0x24;
 	Node *n = ht->find(&key);
 	if (n)
 	{
@@ -63,7 +64,7 @@ void Obj::SetSystemFont(uint32_t key, IM *t)
 void Obj::SetSystemBMP(uint32_t key, IM *t)
 {
 	AR4 ref(t);
-	HT *ht = (HT *)&FLD(char, 0x38);
+	HT *ht = (HT *)&field_0x38;
 	Node *n = ht->find(&key);
 	if (n)
 	{
@@ -84,7 +85,7 @@ void Obj::SetSystemBMP(uint32_t key, IM *t)
 void Obj::SetDefaultText(uint32_t key, IM *t)
 {
 	AR4 ref(t);
-	HT *ht = (HT *)&FLD(char, 0x4c);
+	HT *ht = (HT *)&field_0x4c;
 	Node *n = ht->find(&key);
 	if (n)
 	{
@@ -105,7 +106,7 @@ void Obj::SetDefaultText(uint32_t key, IM *t)
 void Obj::SetFontMapping(uint32_t key, IM *t)
 {
 	AR4 ref(t);
-	HT *ht = (HT *)&FLD(char, 0x60);
+	HT *ht = (HT *)&field_0x60;
 	Node *n = ht->find(&key);
 	if (n)
 	{

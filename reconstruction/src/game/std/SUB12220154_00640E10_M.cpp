@@ -19,4 +19,3 @@ struct tStringEntry
 typedef std::hash_map<cRZString, tStringEntry, tStringHash, tStringEqual> tStringMap;
 template tStringEntry &tStringMap::operator[](const cRZString &);
 // @place 00640E10 ??A?$hash_map@VcRZString@@UtStringEntry@@UtStringHash@@UtStringEqual@@V?$allocator@U?$pair@$$CBVcRZString@@UtStringEntry@@@_STL@@@_STL@@@_STL@@QAEAAUtStringEntry@@ABVcRZString@@@Z
-// submitted: noratheexplora; model Claude Opus 5.6

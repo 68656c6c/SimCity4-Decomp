@@ -7,10 +7,8 @@
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 
 template <int N> struct Idx {};
-template <int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template <> struct Fill<0> {};
 
-struct lua_State { char pad_0xad0[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
+struct lua_State { char unknown_0x00[0x10]; void *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
 
 
 
@@ -34,6 +32,7 @@ struct cSvcP
 };
 #include <new>
 #include "cIMemSvc.h"
+#include "cDbgMgr.h"
 void RZSTLFree(void *);
 void *RZSTLAlloc(uint32_t);
 #define VF(t, o) (*(t *)((char *)this + (o)))
@@ -120,7 +119,6 @@ struct cFrameD3   // sub-object at +0x138 of the debugger window
 	void Fn8B2090(int type, cRZString *out);
 	void Fn8B0690(void *lua, cVar *v);
 };
-struct cSub14c { int Fn8AE780(cIObj13c *a); bool Fn8B1D60(cIObj13c *a, int idx, cRZString *name, int *row); };
 
 struct W1 : Pad<33, W0> { virtual bool GetChildAs(uint32_t id, uint32_t iid, void **out) = 0; };   // 0x90
 struct W2 : Pad<71, W1> { virtual uint32_t MakeColor(uint8_t r, uint8_t g, uint8_t b) = 0; };       // 0x1b0
@@ -139,10 +137,10 @@ struct cDbgWinD3 : W3
 	int level;                // 138
 	cRZAutoRefCount<cIObj13c> f13c;  // 13c
 	W3 *f140; W3 *f144; W3 *f148;
-	cSub14c s14c;             // 14c
+	cDbgMgr s14c;             // 14c
 	L22 bps;                  // 150
 	int f154, f158, f15c;
-	bool b160, b161; char pad_0xad162[2];
+	bool b160, b161; char unknown_0x162[2];
 	int f164;
 
 	cFrameD3 *fr() { return (cFrameD3 *)&level; }
@@ -265,5 +263,3 @@ bool cDbgWinD3::Fn8B53C0(cRZString *name, int line)
 }
 
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cGZWinLuaScriptView/D3_dbgwin.cpp

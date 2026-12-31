@@ -1,26 +1,46 @@
-//@@block 004CADE0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct Sa_004CADE0 { V4 V1 virtual int Create(unsigned c, unsigned i, void *out); };
-struct Sb_004CADE0 { V1 V1 V1 virtual void *Alloc(int n); };
+struct Sa_004CADE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual int Create(unsigned c, unsigned i, void *out); };
+struct Sb_004CADE0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void *Alloc(int n); };
 struct Hold_004CADE0 { Sb_004CADE0 *p; void F_00411870_004CADE0(); };
 Sa_004CADE0 *__fastcall GetSrv_8793EC_004CADE0();
 extern Sb_004CADE0 *DAT_00b207e4_004CADE0;
 #define GETA_004CADE0(G) if (!G) { Hold_004CADE0 hd; hd.p = 0; Sa_004CADE0 *s = GetSrv_8793EC_004CADE0(); if (s) s->Create(0x3ae4bea3, 0x3ae4beab, &hd.p); G = hd.p; hd.F_00411870_004CADE0(); }
 struct D { V64 V16 V16 V4 V4 V1 virtual int *Val(); };
-struct C { V4 V1 virtual D *Get(); };
-struct H { V4 V4 V1 virtual C *Find(unsigned id); };
-struct E { V4 V1 V1 virtual H *Holder(); };
+struct C {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual D *Get(); };
+struct H {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual C *Find(unsigned id); };
+struct E {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual H *Holder(); };
 struct Nd_004CADE0 { Nd_004CADE0 *next; Nd_004CADE0 *prev; E *val; };
 struct L { Nd_004CADE0 *h; void Dtor(); };
 struct Rect_004CADE0 { int x0, y0, x1, y1; };
 struct Pt_004CADE0 { int x, y; };
-struct Ob_004CADE0 { V4 V4 V4 V1 V1 virtual void GetRect(Rect_004CADE0 *r); };
-struct M8_004CADE0 { V4 V1 V1 virtual Ob_004CADE0 *Get(int a, int b, int c); };
+struct Ob_004CADE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void GetRect(Rect_004CADE0 *r); };
+struct M8_004CADE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual Ob_004CADE0 *Get(int a, int b, int c); };
 struct Mc_004CADE0 { V16 V16 V4 V4 V1 virtual void Find(L *l, Pt_004CADE0 *a, Pt_004CADE0 *b, int c, int d); V4 V1 V1 virtual void Free(L *l); };
 extern M8_004CADE0 *DAT_00b43d08_004CADE0;
 extern Mc_004CADE0 *DAT_00b43d0c_004CADE0;
@@ -86,8 +106,7 @@ char __cdecl F_004CADE0_004CADE0(int a1, int a2, char a3, int a4, int a5)
                         }
                     }
                 }
-                Nd_004CADE0 * c_7 = e->next;
-                e = c_7;
+                e = e->next;
             }
             while (e != head);
         }

@@ -27,4 +27,3 @@ void __cdecl FUN_0083CCA0_0083CCA0(unsigned* spans, int n, cGZBufferSurfaceDesc 
     } while (--n);
 }
 #pragma code_seg()
-// submitted: noratheexplora

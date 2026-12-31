@@ -1,12 +1,15 @@
-//@@block 005DC790
-#define D1_005DC790(n) virtual void n();
-#define D4_005DC790(n) D1_005DC790(n##a) D1_005DC790(n##b) D1_005DC790(n##c) D1_005DC790(n##d)
-#define D16_005DC790(n) D4_005DC790(n##0) D4_005DC790(n##1) D4_005DC790(n##2) D4_005DC790(n##3)
-void FUN_0090cf63_005DC790(void *p);
+void RZSTLFree(void *block);
 struct O {
-  D4_005DC790(a) D1_005DC790(a4)
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10();
   virtual O *v5(); virtual int v6(); virtual int v7(); virtual O *v8();
-  D16_005DC790(b) D4_005DC790(c) D1_005DC790(d) D1_005DC790(e) D1_005DC790(f) D1_005DC790(g) D1_005DC790(h)
+  virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+  virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+  virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+  virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+  virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+  virtual void d(); virtual void e(); virtual void f(); virtual void vfn_0x80();
+  virtual void vfn_0x84();
   virtual O *v34();
 };
 extern O *DAT_00b43c94_005DC790;
@@ -16,7 +19,7 @@ struct Str_005DC790 {
   void* vt;
   Vec3_005DC790 v; int x;
   Str_005DC790(int f, int n) : v(f, f + n) { vt = g5dc_vt_005DC790; x = 0; }
-  ~Str_005DC790() { vt = g5dc_vt_005DC790; if (v.b) FUN_0090cf63_005DC790(v.b); }
+  ~Str_005DC790() { vt = g5dc_vt_005DC790; if (v.b) RZSTLFree(v.b); }
 };
 void FUN_00919738_005DC790(Str_005DC790 *a, Str_005DC790 *b, Str_005DC790 *c);
 void FUN_005dc400_005DC790(Str_005DC790 *s, int a, int b, int c);

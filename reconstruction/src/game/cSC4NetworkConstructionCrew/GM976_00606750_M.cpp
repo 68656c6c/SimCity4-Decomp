@@ -1,15 +1,17 @@
 #include "cRZTimer.h"
-//@@block 00606750
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 typedef unsigned int uint;
-void __cdecl FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 void* __cdecl FUN_009eeb70(void*, const void*, uint);
-struct IGZ { virtual int QI(int, int); virtual int AddRef(); virtual int Release(); V1 virtual void Stop(int); };
-struct IMgr { V4 V4 virtual void Remove(IGZ*, int); };
+struct IGZ { virtual int QI(int, int); virtual int AddRef(); virtual int Release(); virtual void vfn_0x0c(); virtual void Stop(int); };
+struct IMgr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void Remove(IGZ*, int); };
 struct IApp { V16 V16 V4 V4 V4 virtual IMgr* GetMgr(); };
 extern IApp* DAT_00b43cec;
 struct LNode { LNode* next; LNode* prev; };
@@ -58,7 +60,7 @@ void Crew::StopConstruction(Job* c, bool full)
         while (cur != c->m1c) {
             LNode* t = cur;
             cur = cur->next;
-            FUN_0090cf63(t);
+            RZSTLFree(t);
         }
         c->m1c->next = c->m1c;
         c->m1c->prev = c->m1c;

@@ -105,4 +105,3 @@ void cHTMLDocument_009056DA::ParseAttributeList()
 }
 
 #pragma code_seg()
-// submitted: noratheexplora

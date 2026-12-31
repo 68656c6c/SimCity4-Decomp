@@ -15,4 +15,3 @@ struct S_00A78FE0 { void **vt; V_00A78FE0 v; unsigned rc;
 #pragma code_seg(".text$00A78FE0")
 __declspec(selectany) S_00A78FE0 g_00A78FE0(src_00A78FE0);
 #pragma code_seg()
-// submitted: s2-a; model opus

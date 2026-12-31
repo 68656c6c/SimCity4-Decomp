@@ -1,4 +1,3 @@
-//@@block 0079F4D0
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,13 +6,31 @@ typedef unsigned int uint;
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 struct TKey { uint t, g, i; };
-struct TObj { V1 V1 virtual void Release(); };
-struct TMgr { V4 V4 V4 virtual void Get(TKey*, int, TObj**, int); };
+struct TObj { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
+struct TMgr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void Get(TKey*, int, TObj**, int); };
 struct TCfg { V64 V16 V4 V4 V4 V1 virtual int Width(); virtual int Height(); };
-struct TGrid { V16 virtual char Test(int, int); };
-struct TCamInfo { char pad_0xad[0x10c]; int f10c; };
-struct TCam { V16 virtual TCamInfo* Info(); };
-struct TP { V4 V4 V1 virtual uint Value(); };
+struct TGrid {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual char Test(int, int); };
+struct TCamInfo { char unknown_0x00[0x10c]; int f10c; };
+struct TCam {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual TCamInfo* Info(); };
+struct TP {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual uint Value(); };
 extern TCfg* DAT_00b43cec;
 extern TGrid* DAT_00b43da8;
 extern TMgr* DAT_00b43cd0;

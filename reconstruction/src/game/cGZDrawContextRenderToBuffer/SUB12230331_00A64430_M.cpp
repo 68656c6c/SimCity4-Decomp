@@ -25,4 +25,3 @@ void cGZDrawContextRenderToBuffer::GetCanvasArea(cRZRect& area)
 {
     canvas->GetArea(area);
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

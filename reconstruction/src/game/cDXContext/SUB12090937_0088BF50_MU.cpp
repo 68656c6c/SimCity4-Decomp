@@ -44,4 +44,3 @@ long cDXContext_0088BF50::Setup(int dev_, bool full_, bool b3_, HWND hwnd_, int 
 }
 #pragma code_seg()
 }
-// submitted: noratheexplora; model claude-opus-5-5

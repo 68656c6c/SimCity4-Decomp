@@ -265,4 +265,3 @@ void __stdcall cSC4NetworkConstructionCrew_006072E0::AddWorkers(tConstructionSit
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

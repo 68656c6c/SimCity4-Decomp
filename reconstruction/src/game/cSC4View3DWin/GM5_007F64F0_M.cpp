@@ -1,5 +1,5 @@
 struct cSC4View3DWin {
-	char pad_0xad[0x328]; float x0, x1; bool scrolling; char pad_0xad2[8]; bool f339;
+	char unknown_0x00[0x328]; float x0, x1; bool scrolling; char unknown_0x331[8]; bool f339;
 	void SetScrolling(bool, float, float);
 	void DoScrollBegin(); void DoScrollEnd();
 };

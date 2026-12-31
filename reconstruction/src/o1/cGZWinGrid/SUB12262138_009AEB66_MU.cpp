@@ -217,4 +217,3 @@ bool cGZWinGrid_009AEB66::SetCellBitmap(int32_t col, int32_t row, cIGZBuffer *bi
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

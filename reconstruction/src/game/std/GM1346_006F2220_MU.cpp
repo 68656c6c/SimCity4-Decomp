@@ -1,4 +1,3 @@
-//@@block 006F2220
 #include <list>
 struct E1346_006F2220_006F2220 { int v; };
 struct P1346_006F2220_006F2220 {

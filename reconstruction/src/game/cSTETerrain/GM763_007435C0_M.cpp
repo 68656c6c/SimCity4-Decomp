@@ -1,20 +1,32 @@
-//@@block 007435C0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct Ref { V1 V1 virtual void f2(); };
-struct Atm { V4 V1 V1 virtual void f6(void*, int); };
-struct Inp : Ref { V16 V1 virtual void f20(void*); };
-struct Msg { V4 V1 V1 virtual void f6(void*, unsigned); };
-struct Cmd { V4 V4 V1 virtual void f9(unsigned); };
+struct Ref { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void f2(); };
+struct Atm {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f6(void*, int); };
+struct Inp : Ref {
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c();
+    virtual void f20(void*); };
+struct Msg {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f6(void*, unsigned); };
+struct Cmd {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void f9(unsigned); };
 struct CmdPtr { Cmd* p; void FUN_00562dd0(); };
-struct Svc { V4 V1 virtual void f5(unsigned, unsigned, CmdPtr*); };
+struct Svc {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual void f5(unsigned, unsigned, CmdPtr*); };
 struct View3D : Ref { void FUN_007560f0(); };
 Atm* __cdecl FUN_00602600();
 Svc* __cdecl FUN_008793ec();
-void __cdecl FUN_005e5620(void*);
 extern Msg* DAT_00b43ccc;
 #pragma code_seg(".text$007435C0")
 struct cSTETerrain_007435C0 { char pad_0x0[0xc]; char f_0xc; char pad_0xd[0xf]; Ref* f_0x1c; Inp* f_0x20; Ref* f_0x24; char pad_0x28[0x44]; void* f_0x6c; char pad_0x70[0x70]; void* f_0xe0; char pad_0xe4[0x4]; View3D* f_0xe8; char f_0xec; char pad_0xed[0x3]; Ref* f_0xf0; Ref* f_0xf4; Ref* f_0xf8; Ref* f_0xfc; Ref* f_0x100; Ref* f_0x104;  char Shutdown(); };
@@ -71,8 +83,8 @@ char cSTETerrain_007435C0::Shutdown()
         }
         if (f_0x24) { f_0x24->f2(); f_0x24 = 0; }
         if (f_0x1c) { f_0x1c->f2(); f_0x1c = 0; }
-        if (f_0xe0) { FUN_005e5620(f_0xe0); f_0xe0 = 0; }
-        if (f_0x6c) { FUN_005e5620(f_0x6c); f_0x6c = 0; }
+        if (f_0xe0) { operator delete(f_0xe0); f_0xe0 = 0; }
+        if (f_0x6c) { operator delete(f_0x6c); f_0x6c = 0; }
         c.FUN_00562dd0();
     }
     return 1;

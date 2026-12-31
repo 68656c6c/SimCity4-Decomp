@@ -211,4 +211,3 @@ void cSC4WatercraftManager_005723D0::PopulateVisibleArea(float elapsed)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

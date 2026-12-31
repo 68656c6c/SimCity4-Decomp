@@ -102,5 +102,3 @@ I1_0059FA50 T1::InsH(I1_0059FA50 pos, const void *v)
     }
 }
 #pragma code_seg()
-
-// submitted: wave10-b; model claude-opus-5-5

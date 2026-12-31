@@ -1,4 +1,3 @@
-//@@block 007D0950
 struct Tag383g_007D0950 {};
 struct Vec383g_007D0950 { int *b, *e, *c; void As_00408a70(int *f, int *l, const Tag383g_007D0950 &tag); };
 struct SA383g_007D0950 { int d[3]; void C_007d07e0(const SA383g_007D0950 *o); };
@@ -34,13 +33,9 @@ T383g_007D0950 *T383g_007D0950::Asg(const T383g_007D0950 *const o)
     a28.C_007d07e0(&o->a28);
     b34.C_00611b00(&o->b34);
     b40.C_00611b00(&o->b40);
-    {
-        SD383g_007D0950 c_122 = d4c;
-        SD383g_007D0950 c_29 = c_122;
-    }
+    SD383g_007D0950 c_29 = d4c;
     d4c.Asg(o->d4c);
-    const SB383g_007D0950 * a_46 = &o->b70;
-    b70.C_00611b00(a_46);
+    b70.C_00611b00(&o->b70);
     return this;
 }
 #pragma code_seg()

@@ -1,4 +1,3 @@
-//@@block 0043B400
 void __cdecl F90CF63_0043B400_0043B400(void *);
 struct T_0043B400_0043B400 { int x; };
 void __cdecl Destroy_0043B180_0043B400(T_0043B400_0043B400 *, T_0043B400_0043B400 *, char *);

@@ -308,4 +308,3 @@ bool cSCResourceCatalogView_00686D30::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

@@ -4,7 +4,6 @@
 #include "cS3DVector3.h"
 #include "cISC4ConstructionOccupant.h"
 #include "cISecondInterface.h"
-#define SLOT_005CC410(n) virtual void vfn_##n() = 0;
 struct cS3DVector4_005CC410
 {
 	float x, y, z, w;
@@ -66,7 +65,9 @@ extern const int DAT_00aa2048[4][4]; // drawing order of the sides by rotation
 class cISC4ModelInstance_005CC410
 {
 public:
-	SLOT_005CC410(0x00) SLOT_005CC410(0x04) SLOT_005CC410(0x08) SLOT_005CC410(0x0c) SLOT_005CC410(0x10) SLOT_005CC410(0x14) SLOT_005CC410(0x18) SLOT_005CC410(0x1c) SLOT_005CC410(0x20) SLOT_005CC410(0x24) SLOT_005CC410(0x28) SLOT_005CC410(0x2c)
+	virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
+	virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0; virtual void vfn_0x1c() = 0;
+	virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
 	virtual int Draw(SC4DrawContext_005CC410 *context, bool selected) = 0;   // +0x30
 };
 
@@ -239,4 +240,3 @@ int cSC4ConstructionOccupant_005CC410::Draw(SC4DrawContext_005CC410 *context, bo
 	return 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

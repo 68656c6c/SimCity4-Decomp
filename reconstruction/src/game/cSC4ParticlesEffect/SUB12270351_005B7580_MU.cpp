@@ -229,5 +229,3 @@ void cSC4ParticlesEffect_005B7580::EmitParticle(tParticle_005B7580 *particle)
 		particle->rotation += atan2f(-mEmitterTransform.rotation.rows[2].x, mEmitterTransform.rotation.rows[0].x) * DAT_00b0a660_005B7580;
 }
 #pragma code_seg()
-
-// submitted: noratheexplora; model Claude Opus 5.6

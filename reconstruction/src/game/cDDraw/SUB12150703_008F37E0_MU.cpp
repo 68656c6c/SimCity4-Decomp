@@ -3,10 +3,6 @@
 #include <string.h>
 #include "cRZRefCount.h"
 
-template<int N> struct Idx_008F37E0 {};
-template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx_008F37E0<N>) = 0; };
-template<> struct Fill<0> {};
-
 extern "C"
 {
 	__declspec(dllimport) void *__stdcall GetDC_008F37E0(void *hwnd);
@@ -183,10 +179,6 @@ public:
 };
 
 #pragma code_seg()
-// submitted: e5-b; model claude-fable-5-2
-// fixes-bug: draft leaked the temporary IDirectDraw on success: the original calls tmp->Release() on both the QueryInterface success and failure paths
-// improves: 008F37E0
-
 #pragma code_seg(".text$008F37E0")
 bool cDDraw_008F37E0::Init()
 {
@@ -220,4 +212,3 @@ bool cDDraw_008F37E0::Init()
     return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora

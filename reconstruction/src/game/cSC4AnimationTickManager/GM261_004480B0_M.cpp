@@ -1,8 +1,8 @@
-void FUN_0090cf63(void* p);
+void RZSTLFree(void *block);
 struct N_004480B0 { N_004480B0* next; unsigned key; };
 struct Vec_004480B0 { N_004480B0** b; N_004480B0** e; unsigned size() const { return e - b; } N_004480B0*& operator[](unsigned i) { return b[i]; } };
 struct H_004480B0 {
-    char pad_0xad[4]; Vec_004480B0 bk; char pad_0xad2[4]; int count;
+    char unknown_0x00[4]; Vec_004480B0 bk; char unknown_0x0c[4]; int count;
     unsigned bkt(unsigned k) { return (k >> 2) % bk.size(); }
     void Erase(N_004480B0** pn);
 };
@@ -15,14 +15,14 @@ void H_004480B0::Erase(N_004480B0** pn)
         N_004480B0* cur = bk[n];
         if (cur == p) {
             bk[n] = cur->next;
-            FUN_0090cf63(cur);
+            RZSTLFree(cur);
             --count;
         } else {
             N_004480B0* next = cur->next;
             while (next) {
                 if (next == p) {
                     cur->next = next->next;
-                    FUN_0090cf63(next);
+                    RZSTLFree(next);
                     --count;
                     break;
                 } else {

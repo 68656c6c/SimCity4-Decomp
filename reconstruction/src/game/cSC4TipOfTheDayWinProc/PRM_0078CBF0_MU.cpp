@@ -1,5 +1,4 @@
 #include <vector>
-//@@block 0078CBF0
 struct E78_0078CBF0 { int a, b, c; };
 struct C78_0078CBF0 {
     int p0, p1;

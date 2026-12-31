@@ -1,4 +1,3 @@
-//@@block 006E2110
 #include <vector>
 #include "SC4Point.h"
 #define PQ_(a,b) a##b
@@ -8,10 +7,19 @@
 #define P16 P4 P4 P4 P4
 struct PKey_006E2110 { unsigned t; unsigned g; unsigned i; };
 struct PVal_006E2110 { P4 virtual unsigned Count(); P16 P16 P16 P16 P16 P16 P4 P4 P1 P1 virtual float* Data(); };
-struct PProp_006E2110 { P4 P1 virtual PVal_006E2110* Value(); };
-struct PHolder_006E2110 { P4 P4 P1 virtual PProp_006E2110* Get(unsigned); };
-struct PObj_006E2110 { P1 P1 virtual void Release(); P4 virtual PHolder_006E2110* Props(); };
-struct PRes_006E2110 { P1 P1 P1 virtual char Find(PKey_006E2110*, unsigned, PObj_006E2110**, int, int); };
+struct PProp_006E2110 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual PVal_006E2110* Value(); };
+struct PHolder_006E2110 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual PProp_006E2110* Get(unsigned); };
+struct PObj_006E2110 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual PHolder_006E2110* Props(); };
+struct PRes_006E2110 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual char Find(PKey_006E2110*, unsigned, PObj_006E2110**, int, int); };
 struct PCurve_006E2110 {
     char d[0x10];
     void SetData(const std::vector<SC4Point<float> >&);

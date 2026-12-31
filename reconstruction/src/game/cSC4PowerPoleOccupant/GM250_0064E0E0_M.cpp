@@ -1,6 +1,6 @@
 struct G176_E_0064E0E0 { char d[0x2c]; void Cc_0064CFA0(const G176_E_0064E0E0 *s); };
-void *__cdecl G176_Alloc_0090CF54(unsigned n);
-void __cdecl G250_Free_0090CF63(void *p);
+void *RZSTLAlloc(unsigned size);
+void RZSTLFree(void *block);
 G176_E_0064E0E0 *__cdecl G176_Copy_0064D270(G176_E_0064E0E0 *f, G176_E_0064E0E0 *l, G176_E_0064E0E0 *d, const bool *tag);
 void __cdecl G250_Dtor_0064D450(G176_E_0064E0E0 *f, G176_E_0064E0E0 *l, const bool *tag);
 struct G176_V_0064E0E0 {
@@ -13,7 +13,7 @@ void G176_V_0064E0E0::Ovf(G176_E_0064E0E0 *pos, const G176_E_0064E0E0 &x, int ta
 {
     unsigned sz = finish - start;
     unsigned len = sz + Max(sz, fill);
-    G176_E_0064E0E0 *ns = len ? (G176_E_0064E0E0 *)G176_Alloc_0090CF54(len * 0x2c) : 0;
+    G176_E_0064E0E0 *ns = len ? (G176_E_0064E0E0 *)RZSTLAlloc(len * 0x2c) : 0;
     G176_E_0064E0E0 *nf = ns;
     for (G176_E_0064E0E0 *p = start; p != pos; ++p, ++nf)
         if (nf) nf->Cc_0064CFA0(p);
@@ -27,7 +27,7 @@ void G176_V_0064E0E0::Ovf(G176_E_0064E0E0 *pos, const G176_E_0064E0E0 &x, int ta
     if (!atend)
         nf = G176_Copy_0064D270(pos, finish, nf, &atend);
     G250_Dtor_0064D450(start, finish, &atend);
-    if (start) G250_Free_0090CF63(start);
+    if (start) RZSTLFree(start);
     start = ns;
     finish = nf;
     eos = ns + len;

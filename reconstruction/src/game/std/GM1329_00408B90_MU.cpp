@@ -1,4 +1,3 @@
-//@@block 00408B90
 #include <new>
 #include <memory>
 #include <iterator>

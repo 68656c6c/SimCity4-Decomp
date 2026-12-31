@@ -123,7 +123,7 @@ struct G149Ref_0043F110 {
 extern G149Mgr_0043F110* DAT_00b43c94;
 extern G149Ui_0043F110* DAT_00b43dc4;
 struct G149Tut_0043F110 {
-    char pad_0xad0[0x1f];
+    char unknown_0x00[0x1f];
     char f1f;
     char pad_0x20[0x24 - 0x20];
     int f24;

@@ -17,4 +17,3 @@ typedef std::map<cRZString_4B7650, std::list<Entry_4B7650>, Less_4B7650> Map_4B7
 #pragma code_seg(".text$004B7650")
 template std::list<Entry_4B7650> &Map_4B7650::operator[](const cRZString_4B7650 &);
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

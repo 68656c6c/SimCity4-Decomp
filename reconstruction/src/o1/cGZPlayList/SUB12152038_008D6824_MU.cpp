@@ -69,4 +69,3 @@ bool cGZPlayList::ParsePLSFormat()
     return count == atoi(line.ToChar());
 }
 #pragma code_seg()
-// submitted: noratheexplora

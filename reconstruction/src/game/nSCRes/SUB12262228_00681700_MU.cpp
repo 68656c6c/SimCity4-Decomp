@@ -30,4 +30,3 @@ G1724_00681700_00681700::G1724_00681700_00681700() : name("none"), tm(5)
 	name.AddRef();
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

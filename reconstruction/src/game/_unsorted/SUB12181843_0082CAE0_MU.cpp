@@ -29,4 +29,3 @@ void Drawer_0082CAE0_0082CAE0::DrawPointQuads(const cS3DVector2* pts, int count)
     DrawPrims_0082CAE0(3, v.begin(), count * 2);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

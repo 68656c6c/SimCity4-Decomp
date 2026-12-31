@@ -1,6 +1,3 @@
-template <int N> struct Idx_006F88B0 {};
-template <int N> struct Fill_006F88B0 : Fill_006F88B0<N - 1> { virtual void f(Idx_006F88B0<N>) = 0; };
-template <> struct Fill_006F88B0<0> {};
 struct Rec_006F88B0 { virtual void s0(); virtual void s1(); virtual void Release(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void *Val(); };
 struct Svc_006F88B0 { virtual void s0(); virtual void s1(); virtual void s2(); virtual bool Get(void *id, unsigned k, Rec_006F88B0 **out, int x, int y); };
 extern Svc_006F88B0 *DAT_00b43ca8;

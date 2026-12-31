@@ -1,10 +1,3 @@
-//@@block 0051D120
-#define D1_0051D120(n) virtual void n();
-#define D2_0051D120(n) D1_0051D120(n##a) D1_0051D120(n##b)
-#define D4_0051D120(n) D2_0051D120(n##a) D2_0051D120(n##b)
-#define D8_0051D120(n) D4_0051D120(n##a) D4_0051D120(n##b)
-#define D16_0051D120(n) D8_0051D120(n##a) D8_0051D120(n##b)
-#define D32(n) D16_0051D120(n##a) D16_0051D120(n##b)
 unsigned long __cdecl FUN_009f038b_0051D120(const char *s, char **e, int base);
 #include <string>
 struct S383d_0051D120 : std::string {
@@ -14,20 +7,32 @@ struct S383d_0051D120 : std::string {
     virtual ~S383d_0051D120() {}
 };
 struct V383d_0051D120 {
-    D2_0051D120(pa) D1_0051D120(pb) virtual int G3();
-    D16_0051D120(qa) D4_0051D120(qb) D1_0051D120(qc) virtual bool G25(unsigned *o);
-    D16_0051D120(ra) D8_0051D120(rb) D4_0051D120(rc) D1_0051D120(rd) virtual void G55(S383d_0051D120 *s);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual int G3();
+    virtual void qaaaaa(); virtual void qaaaab(); virtual void qaaaba(); virtual void qaaabb();
+    virtual void qaabaa(); virtual void qaabab(); virtual void qaabba(); virtual void qaabbb();
+    virtual void qabaaa(); virtual void qabaab(); virtual void qababa(); virtual void qababb();
+    virtual void qabbaa(); virtual void qabbab(); virtual void qabbba(); virtual void qabbbb();
+    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+    virtual void vfn_0x60();
+    virtual bool G25(unsigned *o);
+    virtual void raaaaa(); virtual void raaaab(); virtual void raaaba(); virtual void raaabb();
+    virtual void raabaa(); virtual void raabab(); virtual void raabba(); virtual void raabbb();
+    virtual void rabaaa(); virtual void rabaab(); virtual void rababa(); virtual void rababb();
+    virtual void rabbaa(); virtual void rabbab(); virtual void rabbba(); virtual void rabbbb();
+    virtual void rbaaa(); virtual void rbaab(); virtual void rbaba(); virtual void rbabb();
+    virtual void rbbaa(); virtual void rbbab(); virtual void rbbba(); virtual void rbbbb();
+    virtual void vfn_0xc8(); virtual void vfn_0xcc(); virtual void vfn_0xd0(); virtual void vfn_0xd4();
+    virtual void vfn_0xd8();
+    virtual void G55(S383d_0051D120 *s);
 };
 #pragma code_seg(".text$0051D120")
 unsigned FUN_0051d120_0051D120(V383d_0051D120 *v)
 {
     {
-        V383d_0051D120 * c_52 = v;
-        V383d_0051D120 * c_3 = c_52;
-        if (c_3->G3() == 0x800e)
+        if (v->G3() == 0x800e)
         {
             S383d_0051D120 s;
-            c_3->G55(&s);
+            v->G55(&s);
             return FUN_009f038b_0051D120(s.Cs_009d7e63(), 0, 16);
         }
     }

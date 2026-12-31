@@ -155,4 +155,3 @@ void cGDriver::DrawArrays(uint32_t gdPrimType, int32_t first, int32_t count)
 }
 }  // namespace nSGLDX7
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

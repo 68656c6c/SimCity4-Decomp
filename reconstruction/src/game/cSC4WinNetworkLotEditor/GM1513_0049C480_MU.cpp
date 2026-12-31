@@ -1,4 +1,3 @@
-//@@block 0049C480
 #include <vector>
 struct cSC4LotConfigurationObject_0049C480 {
     char d[0x34];
@@ -7,7 +6,7 @@ struct cSC4LotConfigurationObject_0049C480 {
     cSC4LotConfigurationObject_0049C480 &operator=(const cSC4LotConfigurationObject_0049C480 &);
 };
 struct LotCfg_C480_0049C480 {
-    char pad_0xad[8];
+    char unknown_0x00[8];
     int f8;
     char key[0x90 - 0xc];
     std::vector<cSC4LotConfigurationObject_0049C480> objs;
@@ -18,7 +17,7 @@ struct Src_C480_0049C480 {
     int f10;
 };
 struct cSC4WinNetworkLotEditor_0049C480 {
-    char pad_0xad[0x190];
+    char unknown_0x00[0x190];
     LotCfg_C480_0049C480 *cfg;
     char pad_0x194[0x1ec - 0x194];
     Src_C480_0049C480 *src;

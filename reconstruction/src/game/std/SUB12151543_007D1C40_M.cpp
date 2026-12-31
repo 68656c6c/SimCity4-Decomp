@@ -10,4 +10,3 @@ struct T_7D1 {
 typedef std::hash_map<unsigned long, T_7D1> HM_7D1;
 template T_7D1& HM_7D1::operator[](const unsigned long &);
 // @place 007D1C40 ??A?$hash_map@KUT_7D1@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUT_7D1@@@_STL@@@3@@_STL@@QAEAAUT_7D1@@ABK@Z
-// submitted: ploppable-llama; model claude-opus-5-5

@@ -23,10 +23,10 @@ public:
 	virtual bool GetWinProcAs(uint32_t riid, void **ppvObj) = 0;
 	virtual bool GetUserArea(cRZRect *unknown1) = 0;   // slot 10
 	virtual bool SetUserArea(cRZRect *unknown1) = 0;
-	virtual bool SetBackgroundBitmap(uint32_t blitType, cIGZBuffer *param_2) = 0;   // slot 13
-	virtual bool GetBackgroundBitmap(uint32_t &blitType, cIGZBuffer **param_2) = 0;   // slot 15
-	virtual bool SetBackgroundBitmap(cIGZBuffer *param_1) = 0;   // slot 12
-	virtual bool GetBackgroundBitmap(cIGZBuffer **param_1) = 0;   // slot 14
+	virtual bool SetBackgroundBitmap(uint32_t blitType, cIGZBuffer *buffer) = 0;   // slot 13
+	virtual bool GetBackgroundBitmap(uint32_t &blitType, cIGZBuffer **buffer) = 0;   // slot 15
+	virtual bool SetBackgroundBitmap(cIGZBuffer *buffer) = 0;   // slot 12
+	virtual bool GetBackgroundBitmap(cIGZBuffer **buffer) = 0;   // slot 14
 	virtual bool SetBackgroundBlitType(uint32_t blitType) = 0;
 	virtual bool GetBackgroundBlitType(uint32_t &blitType) = 0;
 	virtual bool SetUserData(uint32_t key, uint32_t value) = 0;   // slot 20

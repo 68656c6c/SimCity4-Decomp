@@ -37,4 +37,3 @@ bool __cdecl cSC4ObstacleFilter_00583B10::IsObstacle(cISC4Occupant *occupant)
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

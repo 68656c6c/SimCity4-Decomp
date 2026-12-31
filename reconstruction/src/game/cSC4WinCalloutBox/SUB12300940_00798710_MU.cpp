@@ -4,9 +4,6 @@
 #include "cIGZDrawContext.h"
 #include "cIGZFont.h"
 
-#define SLOT(n) virtual void vfn_0x##n();
-#define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-
 // A copy of the type in cIGZBuffer.h with the constructor of both values, which the original expands here.
 struct cGZBufferColorType
 {
@@ -20,17 +17,20 @@ class cIGZBuffer : public cIGZUnknown
 {
 public:
 	virtual bool Init(int32_t width, int32_t height, cGZBufferColorType colorType);   // +0x0c
-	SLOT(10) SLOT(14)
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual bool Lock(uint32_t flags);                              // +0x18
 	virtual bool Unlock(uint32_t flags);                            // +0x1c
-	SLOT(20)
+	virtual void vfn_0x20();
 	virtual uint32_t Width() const;                                 // +0x24
 	virtual uint32_t Height() const;                                // +0x28
-	SLOT(2c)
+	virtual void vfn_0x2c();
 	virtual cRZRect *GetBufferArea() const;                         // +0x30
-	SLOT(34) SLOT(38) SLOT(3c) SLOT(40) SLOT(44)
+	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+	virtual void vfn_0x44();
 	virtual bool Fill(uint32_t color, cRZRect *filledArea);         // +0x48
-	SLOT(4c) SLOT4(5) SLOT4(6) SLOT(70)
+	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
+	virtual void vfn_0x6c(); virtual void vfn_0x70();
 	virtual bool Blt(cIGZBuffer *source, const cRZRect &sourceArea, const cRZRect &targetArea, const cRZRect *clip);   // +0x74
 	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue);   // +0x78
 };
@@ -426,4 +426,3 @@ bool cSC4WinCalloutBox_00798710::GZPaint()
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

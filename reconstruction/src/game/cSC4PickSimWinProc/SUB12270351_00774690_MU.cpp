@@ -154,4 +154,3 @@ void cSC4PickSimWinProc_00774690::SetScrollButtons()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

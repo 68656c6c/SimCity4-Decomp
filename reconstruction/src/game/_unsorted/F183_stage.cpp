@@ -53,7 +53,7 @@ public:
 	bool HasAlpha(uint32_t texture);                 // 0x0088A4F0
 	bool GetParams(uint32_t texture, sTexParams *out);   // 0x0088A6B0
 	bool IsTexture(uint32_t texture);                // 0x0088A450
-	struct sTexObj { char pad_0xad[0x2C]; void *surface; };
+	struct sTexObj { char unknown_0x00[0x2C]; void *surface; };
 	sTexObj *GetEntry(uint32_t texture);             // 0x0088A550
 	void SetPriority(uint32_t texture, float priority);   // 0x0088A5A0
 	bool Init(uint32_t texture, uint32_t hints, uint32_t format, uint32_t width, uint32_t height, uint32_t levels);   // 0x0088A900

@@ -1,26 +1,39 @@
-//@@block 00770420
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-struct IObj { V4 V4 virtual const char* name(); };
+struct IObj {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual const char* name(); };
 struct IVeh {
 	V1 virtual void AddRef(); virtual void Release(); virtual IObj* obj();
 	V4 V4 V4 V1 V1 V1 virtual int v4c(); virtual char v50();
 	V16 V16 V4 virtual void vE4(void*); virtual void vE8(void*);
 };
-struct IX { V1 V1 virtual void Release(); V4 virtual void* v1c(); };
+struct IX { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void* v1c(); };
 struct IF18 { V16 V16 V16 V4 V4 V4 virtual char vF0(unsigned, void**); };
 struct IBO { V64 V16 V16 V16 V1 virtual char v1c4(unsigned, IF18**); };
-struct IBtn { V1 V1 virtual void Release(); virtual IBO* get(); };
+struct IBtn { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual IBO* get(); };
 struct IWin { V16 V16 V1 V1 V1 virtual int has(unsigned); V1 virtual char find(int, int, IBtn**); };
-struct IScr { V1 V1 virtual void Release(); virtual IWin* win(); V1 V1 V1 virtual void set(void*); };
+struct IScr { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual IWin* win();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void set(void*); };
 struct IRoot;
-struct IMgr { V4 V4 V1 V1 V1 virtual IRoot* root(); };
-struct IApp { V1 V1 V1 virtual IMgr* mgr(); };
-struct IGlob { V4 V1 V1 virtual void v18(IWin*); V1 V1 V1 virtual void v28(IWin*, int); };
+struct IMgr {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual IRoot* root(); };
+struct IApp { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual IMgr* mgr(); };
+struct IGlob {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void v18(IWin*); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void v28(IWin*, int); };
 struct IFw { V16 V4 V1 V1 V1 virtual void v5c(IWin*); V16 V1 virtual int vA4(IWin*); };
 struct Pause { int d; void FUN_005f9320(int, int, int, int); void FUN_005f9360(); };
 struct Str { void* vt; char* d; int pad[3]; void FUN_0040ae00(const char*); };
@@ -33,7 +46,7 @@ extern "C" void FUN_009aff08(IWin*, unsigned, int, int);
 extern "C" void FUN_009afe1c(IWin*, IWin*);
 extern "C" IFw* FUN_00913c46();
 extern "C" char FUN_005fd480(void*, unsigned, int*);
-extern "C" void FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 extern IGlob* DAT_00b43ce0;
 extern char DAT_00a80810;
 struct Proc {
@@ -139,7 +152,7 @@ void Proc::Show(char b)
         s.vt = &DAT_00a80810;
         if (d)
         {
-            FUN_0090cf63(d);
+            RZSTLFree(d);
         }
     }
     if (scr)

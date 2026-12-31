@@ -1,8 +1,7 @@
-//@@block 007048E0
 #include <vector>
 struct G135M_007048E0_007048E0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual unsigned vfn_0x10(); };
 struct G135C_007048E0_007048E0 {
-	char pad_0xad[0x78];
+	char unknown_0x00[0x78];
 	int lim;
 	char pad_0x7c[0x114 - 0x7c];
 	std::vector<int> v;
@@ -29,4 +28,3 @@ bool G135C_007048E0_007048E0::DoMessage(G135M_007048E0_007048E0 *m)
     return r;
 }
 #pragma code_seg()
-// submitted: wave3-d; model claude-opus-5-5

@@ -378,6 +378,3 @@ void cWinRasterDriver_008E12A0::Create(int32_t mode, WindowProc proc, bool show,
 	SelectMode(mode, displayMode);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// merge-into: src/game/cWinDriver/SGLRastWin.cpp
-// merge-vas: 008E1610

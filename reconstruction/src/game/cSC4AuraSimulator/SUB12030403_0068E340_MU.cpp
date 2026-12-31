@@ -1,11 +1,12 @@
-//@@block 0068E340
 #include <list>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-struct Strm_0068E340_0068E340 { V4 V1 V1 virtual bool R6(void*); virtual bool R16(unsigned short*); virtual bool R8(void*); virtual bool R32(unsigned int*); V4 V4 virtual bool Fail(); };
-struct Ser_0068E340_0068E340 { V1 V1 virtual void Release(); V1 virtual void F10(); };
+struct Strm_0068E340_0068E340 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual bool R6(void*); virtual bool R16(unsigned short*); virtual bool R8(void*); virtual bool R32(unsigned int*);
+    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual bool Fail(); };
+struct Ser_0068E340_0068E340 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual void F10(); };
 bool __cdecl FUN_005d9730_0068E340(Strm_0068E340_0068E340*, unsigned int, void*, int);
 struct Map_0068E340_0068E340 { int a, b, c; void*& operator[](const unsigned int&); };
 struct T3_0068E340_0068E340 { int a, b, c; };
@@ -72,4 +73,3 @@ bool Aura_0068E340_0068E340::Read(Strm_0068E340_0068E340* s)
     return !s->Fail();
 }
 #pragma code_seg()
-// submitted: wave16-b; model claude-opus-5-5

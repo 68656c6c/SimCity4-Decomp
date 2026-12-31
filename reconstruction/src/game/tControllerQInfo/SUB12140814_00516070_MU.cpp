@@ -1,18 +1,38 @@
-//@@block 00516070
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 struct Rect51_00516070 { int x0, z0, x1, z1; };
 struct Rnd51_00516070 { int s[6]; Rnd51_00516070(int); unsigned RandomUint32Uniform(unsigned); };
-struct Lot51_00516070 { V4 V4 V4 V1 V1 virtual void GetRect(Rect51_00516070 *); V4 V4 virtual int GetFacing(); };
-struct LotMgr51_00516070 { V4 V4 V4 V1 V1 virtual Lot51_00516070 *GetLot(void *occ); };
-struct Terr51_00516070 { V4 V4 V4 V1 V1 virtual int Cell(int, int); };
+struct Lot51_00516070 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual void GetRect(Rect51_00516070 *);
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
+    virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
+    virtual int GetFacing(); };
+struct LotMgr51_00516070 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual Lot51_00516070 *GetLot(void *occ); };
+struct Terr51_00516070 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34();
+    virtual int Cell(int, int); };
 struct Sim51_00516070 { V16 V16 V1 virtual LotMgr51_00516070 *GetLotMgr(); V4 V1 V1 virtual Terr51_00516070 *GetT(); };
-struct Occ51_00516070 { V4 V4 V1 V1 virtual void GetBoundingBox(cS3DVector3 *, cS3DVector3 *); };
+struct Occ51_00516070 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24();
+    virtual void GetBoundingBox(cS3DVector3 *, cS3DVector3 *); };
 extern Sim51_00516070 *DAT_00b43cec_00516070;
 extern float DAT_00b227cc_00516070;
 struct Q51_00516070 { char pad_u1[8]; cS3DVector3 pos; float d14, d18, d1c; char done; void InitQueuePoint(Occ51_00516070 *occ); };
@@ -134,19 +154,3 @@ void Q51_00516070::InitQueuePoint(Occ51_00516070 *occ)
     }
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// submitted: noratheexplora

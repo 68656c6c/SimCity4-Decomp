@@ -86,4 +86,3 @@ void __cdecl MssPulses_008710D0(VoiceDecoder_008710D0 *decoder, int voiced, floa
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

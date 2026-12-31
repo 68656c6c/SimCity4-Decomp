@@ -49,4 +49,3 @@ void Auto879_005094A0::Position(Model879_005094A0* mdl)
     mdl->SetTransform(&xf);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.5

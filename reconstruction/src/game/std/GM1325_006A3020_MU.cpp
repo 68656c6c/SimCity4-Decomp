@@ -1,4 +1,3 @@
-//@@block 006A3020
 #include <map>
 #include <vector>
 struct I0_006A3020_006A3020 { virtual int QI_006A3020(); virtual int AddRef(); virtual int Release(); };
@@ -11,16 +10,16 @@ struct V3_006A3020_006A3020 { int a; };
 class C_006A3020_006A3020 : public I0_006A3020_006A3020, public I1_006A3020_006A3020, public I2_006A3020_006A3020 {
 public:
     virtual ~C_006A3020_006A3020();
-    char pad_0xad0c[0x10];
+    char unknown_0x0c[0x10];
     std::map<unsigned, V1_006A3020_006A3020> m1c;
     std::map<unsigned, V1_006A3020_006A3020> m28;
-    char pad_0xad34[0x1c];
+    char unknown_0x34[0x1c];
     std::map<unsigned, V2_006A3020_006A3020> m50;
     std::map<unsigned, V3_006A3020_006A3020> m5c;
-    char pad_0xad68[0x30];
+    char unknown_0x68[0x30];
     IL_006A3020_006A3020 l98;
     IL_006A3020_006A3020 l9c;
-    char pad_0xada0[0x1c];
+    char unknown_0xa0[0x1c];
     std::vector<unsigned> vbc;
 };
 #pragma code_seg(".text$006A3020")

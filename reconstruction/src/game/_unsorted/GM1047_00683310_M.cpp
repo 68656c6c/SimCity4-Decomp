@@ -1,4 +1,3 @@
-//@@block 00683310
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -7,8 +6,15 @@
 #define V64 V16 V16 V16 V16
 struct V3_3 { int a, b, c; };
 struct Obj3b { V4 virtual unsigned Count(); V64 V16 V16 V1 V1 virtual int* Data(); };
-struct Src3 { V4 V1 V1 virtual Obj3b* Get(); };
-struct Self3 { V4 V4 V1 virtual void Add(V3_3* v); void F(Src3* s); };
+struct Src3 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual Obj3b* Get(); };
+struct Self3 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void Add(V3_3* v); void F(Src3* s); };
 #pragma code_seg(".text$00683310")
 void Self3::F(Src3* s)
 {

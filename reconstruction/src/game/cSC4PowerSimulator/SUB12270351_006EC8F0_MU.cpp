@@ -114,4 +114,3 @@ void cSC4PowerSimulator_006EC8F0::AgePowerPlant(cISC4Occupant *plant)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

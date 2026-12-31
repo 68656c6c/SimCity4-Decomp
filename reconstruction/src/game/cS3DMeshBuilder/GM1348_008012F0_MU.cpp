@@ -1,4 +1,3 @@
-//@@block 008012F0
 struct A80_008012F0 { void Release(); };
 struct C80_008012F0 { void Release(); };
 extern float g_b4e708_008012F0;

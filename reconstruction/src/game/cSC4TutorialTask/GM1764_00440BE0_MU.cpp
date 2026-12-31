@@ -1,7 +1,6 @@
 #include <vector>
 #include <string>
 #include "cRZString.h"
-//@@block 00440BE0
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -9,7 +8,10 @@ typedef unsigned int uint;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 template <class T> struct W_prmw_00440BE0 { T v; W_prmw_00440BE0() {} W_prmw_00440BE0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_00440BE0 &operator=(T x) { v = x; return *this; } };
-struct IStr_00440BE0 { V4 V1 virtual char* cstr(); };
+struct IStr_00440BE0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10();
+    virtual char* cstr(); };
 struct LS_00440BE0 { V4 V4 V1 V1 V1 virtual void pop(int); V16 V4 V1 virtual void run(char*); V4 virtual void s38(int); V16 V16 V1 virtual char s72(int); };
 uint FUN_0090fcef_00440BE0(const char*);
 void FUN_005fce90_00440BE0(LS_00440BE0*, std::vector<cRZString>*, int);

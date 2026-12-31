@@ -1,4 +1,3 @@
-//@@block 00564060
 #include "cRZAutoRefCount.h"
 #include "cIGZWin.h"
 #include "gzcom.h"
@@ -125,4 +124,3 @@ bool cSC4ViewInputControlPlayerDrive_00564060::StopAction(int action)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

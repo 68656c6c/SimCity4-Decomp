@@ -17,4 +17,3 @@ int FUN_0086c310_0086C310(int i, int *pidx)
     return 0;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5

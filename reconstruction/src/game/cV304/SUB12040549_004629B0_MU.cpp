@@ -1,4 +1,3 @@
-//@@block 004629B0
 #include "gzcom.h"
 struct cT304_004629B0 { };
 uint32_t *__cdecl UCopy304_004629B0(uint32_t *first, uint32_t *last, uint32_t *result, const cT304_004629B0 &t);   // 0x00462D10
@@ -54,4 +53,3 @@ void cV304_004629B0::insert_n(uint32_t *pos, uint32_t n, const uint32_t &v)
         }
     }
 }
-// submitted: wave26-a; model claude-opus-5-5

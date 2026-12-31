@@ -1,4 +1,3 @@
-//@@block 0072E2B0
 #include <list>
 #include <algorithm>
 #include "cRZRect.h"
@@ -139,4 +138,3 @@ int cSC4LotManager_0072E2B0::GetLotsSurroundingRect(const cRZRect *rect, tLotLis
 	return count;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

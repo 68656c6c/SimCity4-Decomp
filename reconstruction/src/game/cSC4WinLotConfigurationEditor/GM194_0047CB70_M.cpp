@@ -1,11 +1,11 @@
-void __cdecl FUN_0090cf63(void *);
+void RZSTLFree(void *block);
 struct G194A_0047CB70 { char c; };
 struct __declspec(novtable) G194X_0047CB70 { virtual void f0(); };
 struct G194Y_0047CB70 {
     char *a, *b, *c;
     void Range_00407FA0(const char *f, const char *l, const G194A_0047CB70 &al);
     G194Y_0047CB70(const char *s, const char *e) { a = 0; b = 0; c = 0; G194A_0047CB70 al; Range_00407FA0(s, e, al); }
-    ~G194Y_0047CB70() { if (a) FUN_0090cf63(a); }
+    ~G194Y_0047CB70() { if (a) RZSTLFree(a); }
 };
 struct cRZString_0047CB70 : G194X_0047CB70, G194Y_0047CB70 {
     int rc;

@@ -1,5 +1,3 @@
-//@@block 0040D2D0
-void __cdecl FUN_005e5620_0040D2D0(void *p);
 struct R1316_0040D2D0_0040D2D0 { virtual void a0_0040D2D0(); virtual void a1_0040D2D0(); virtual void Release(); };
 struct I0_1316_0040D2D0_0040D2D0 { virtual void a0_0040D2D0(); };
 struct I1_1316_0040D2D0_0040D2D0 { virtual void b0_0040D2D0(); };
@@ -17,15 +15,16 @@ struct D1316_0040D2D0_0040D2D0 : VO3D_1316_0040D2D0_0040D2D0, I2_1316_0040D2D0_0
     RP_1316_0040D2D0_0040D2D0 f24;
     virtual void a0_0040D2D0(); virtual void b0_0040D2D0(); virtual void c0_0040D2D0();
     ~D1316_0040D2D0_0040D2D0() { f24 = RP_1316_0040D2D0_0040D2D0(); }
+    D1316_0040D2D0_0040D2D0 *FUN_0040d2d0_0040D2D0(unsigned char arg2);
 };
 #pragma code_seg(".text$0040D2D0")
-D1316_0040D2D0_0040D2D0 * __fastcall FUN_0040d2d0_0040D2D0(D1316_0040D2D0_0040D2D0 *arg1, int _edx, unsigned char arg2)
+D1316_0040D2D0_0040D2D0 *D1316_0040D2D0_0040D2D0::FUN_0040d2d0_0040D2D0(unsigned char arg2)
 {
-    arg1->D1316_0040D2D0_0040D2D0::~D1316_0040D2D0_0040D2D0();
+    D1316_0040D2D0_0040D2D0::~D1316_0040D2D0_0040D2D0();
     if ((arg2 & 1) != 0) {
-        FUN_005e5620_0040D2D0(arg1);
+        operator delete(this);
     }
-    return arg1;
+    return this;
 }
 #pragma code_seg()
 

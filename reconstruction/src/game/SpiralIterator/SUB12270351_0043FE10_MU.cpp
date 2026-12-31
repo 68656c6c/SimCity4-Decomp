@@ -46,4 +46,3 @@ void SpiralIterator_0043FE10::Reset(int startX, int startZ)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

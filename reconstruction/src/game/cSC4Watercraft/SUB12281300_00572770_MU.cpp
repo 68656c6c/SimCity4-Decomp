@@ -154,4 +154,3 @@ bool cSC4Watercraft_00572770::DoDockingTick(float dt)
 	return true;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

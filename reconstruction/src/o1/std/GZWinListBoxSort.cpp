@@ -182,6 +182,3 @@ bool cGZWinListBox::Ext17()
 #pragma code_seg()
 #pragma code_seg()
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5
-// merge-into: src/o1/std/GZWinListBoxSort.cpp
-// merge-vas: 009C94AD

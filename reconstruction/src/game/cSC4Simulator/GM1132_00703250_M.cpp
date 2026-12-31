@@ -1,22 +1,28 @@
-//@@block 00703250
 typedef unsigned int uint;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 extern "C" unsigned int strlen(const char*);
 #pragma intrinsic(strlen)
 struct Base { char* b; char* e; char* c; void FUN_00407fa0(const char*,const char*,char*); };
 struct Str { void** vt; Base base; int n; Str* FUN_00408480(const char*); };
 struct Svc { char x[0x1c]; void FUN_00949ade(); };
 struct Tm { char x[0x18]; void FUN_008905c4(); };
-struct Mf8 { V1 virtual void f1(); V1 V1 V1 virtual void f5(void*,uint); };
-struct Cb0 { V4 V1 V1 virtual void f6(uint,const char*,int); };
-struct Sv { V1 V1 V1 virtual void f3(Svc*); V4 V1 virtual void f9(Svc*); };
-struct Cac { V1 V1 V1 virtual void f3(uint,Str*); V1 V1 V1 virtual void f7(void*,uint); };
-struct C94 { V16 V4 V1 virtual char f21(); };
+struct Mf8 { virtual void vfn_0x00(); virtual void f1(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void f5(void*,uint); };
+struct Cb0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual void f6(uint,const char*,int); };
+struct Sv { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void f3(Svc*);
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20();
+    virtual void f9(Svc*); };
+struct Cac { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void f3(uint,Str*); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void f7(void*,uint); };
+struct C94 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+    virtual void vfn_0x50();
+    virtual char f21(); };
 extern Mf8* DAT_00b43ccc;
 extern Cb0* DAT_00b43cb0;
 extern Cac* DAT_00b43cac;
@@ -25,9 +31,16 @@ extern const char* PTR_DAT_00b0d458;
 extern const char* PTR_DAT_00b0d45c;
 extern void* PTR_FUN_00a80810[];
 Sv* FUN_008793ec();
-void FUN_0090cf63(void*);
+void RZSTLFree(void *block);
 struct Sim {
-  V16 V4 V4 V4 virtual void f28(int);
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+  virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+  virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+  virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
+  virtual void f28(int);
   char a[4]; Svc m8; char m24[8]; char m2c; char b[7]; int m34; char c[4]; int m3c; char d[8];
   Tm m48; Tm m60; char e[0x80]; Mf8* mf8; char f[0x18]; int m114[33]; char g[0x18]; int m1b0[11];
   void ReadSimulatorTunableValues_007025B0();
@@ -81,12 +94,12 @@ char Sim::Init()
       s.n = 0;
       cac->f3(0xac07e24,&s);
       s.vt = PTR_FUN_00a80810;
-      if (s.base.b) FUN_0090cf63(s.base.b);
+      if (s.base.b) RZSTLFree(s.base.b);
       cac->f7(m24,0xac07e24);
       if (DAT_00b43c94->f21()) {
         cac->f3(0x8a78beff,s.FUN_00408480(PTR_DAT_00b0d45c));
         s.vt = PTR_FUN_00a80810;
-        if (s.base.b) FUN_0090cf63(s.base.b);
+        if (s.base.b) RZSTLFree(s.base.b);
         cac->f7(m24,0x8a78beff);
       }
       return 1;

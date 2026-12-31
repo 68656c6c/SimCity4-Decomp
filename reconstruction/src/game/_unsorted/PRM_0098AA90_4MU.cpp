@@ -24,8 +24,7 @@ void __cdecl HlsToRgb98AA90_0098AA90(float h, float l, float s, u8_0098AA90 *r, 
             m2 = l + s - l * s;
         }
         m1 = 2 * l - m2;
-        float a_117 = ((float)(h + 120.0));
-        *r = (u8_0098AA90)Hue2RGB98A9A0_0098AA90(m1, m2, a_117);
+        *r = (u8_0098AA90)Hue2RGB98A9A0_0098AA90(m1, m2, ((float)(h + 120.0)));
         *g = (u8_0098AA90)Hue2RGB98A9A0_0098AA90(m1, m2, h);
         {
             h = (float)(((float)(h - 120.0)));

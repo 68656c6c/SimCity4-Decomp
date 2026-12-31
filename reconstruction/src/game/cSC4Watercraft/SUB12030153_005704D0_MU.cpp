@@ -1,4 +1,3 @@
-//@@block 005704D0
 #include "cS3DVector3.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,9 +6,13 @@
 #define V16 V4 V4 V4 V4
 #pragma intrinsic(sqrt)
 template <class T> struct W_prmw_005704D0 { T v; W_prmw_005704D0() {} W_prmw_005704D0(T x) : v(x) {} operator T &() { return v; } operator const T &() const { return v; } W_prmw_005704D0 &operator=(T x) { v = x; return *this; } };
-struct IStation_005704D0 { V1 V1 virtual void Release(); V4 V4 V4 virtual void GetPos(cS3DVector3 *p); };
-struct StInfo_005704D0 { IStation_005704D0 *p; void *buf; char pad_0xad[0x2c]; };
-void __cdecl FUN_0090cf63_005704D0(void *p);
+struct IStation_005704D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
+    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void GetPos(cS3DVector3 *p); };
+struct StInfo_005704D0 { IStation_005704D0 *p; void *buf; char unknown_0x08[0x2c]; };
+void RZSTLFree(void *block);
 struct WMgr_005704D0 {
     bool RequestBerth(IStation_005704D0 *s, void *w);
     bool RequestQueueSpot(IStation_005704D0 *s, void *w);
@@ -39,7 +42,7 @@ void Watercraft_005704D0::Ferry_DockRequests()
         IStation_005704D0 *st = Ferry_OtherStationInformation_005704D0(&tmp)->p;
         if (tmp.buf)
         {
-            FUN_0090cf63_005704D0(tmp.buf);
+            RZSTLFree(tmp.buf);
         }
         if (tmp.p)
         {
@@ -74,4 +77,3 @@ void Watercraft_005704D0::Ferry_DockRequests()
     }
 }
 #pragma code_seg()
-// submitted: wave12-b; model claude-opus-5-5

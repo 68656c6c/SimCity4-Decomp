@@ -1,4 +1,3 @@
-//@@block 00633F10
 #include <hash_set>
 struct H633_00633F10 { size_t operator()(unsigned long v) const { return v; } };
 typedef std::hash_set<unsigned long, H633_00633F10> S633_00633F10;

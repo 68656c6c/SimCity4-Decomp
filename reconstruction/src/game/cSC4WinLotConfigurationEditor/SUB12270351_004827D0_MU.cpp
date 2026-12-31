@@ -264,4 +264,3 @@ bool cSC4WinLotConfigurationEditor_004827D0::DoSelectBuildingFamiliesUI(IdVector
 	return result;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -91,4 +91,3 @@ bool cSCPropertyHelp::GetPropertyValue(const cISCPropertyHolder *holder, uint32_
 	return found;
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5

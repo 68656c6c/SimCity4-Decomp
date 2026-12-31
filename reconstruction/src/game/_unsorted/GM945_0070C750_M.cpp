@@ -1,12 +1,11 @@
-//@@block 0070C750
 struct M94 { int *head; int cnt; void A(int *n); void B(int *n); };
-extern "C" void __cdecl FUN_0090cf63(void *);
+void RZSTLFree(void *block);
 void __fastcall FUN_004638b0(void *p);
 void __fastcall FUN_007075c0(void *p);
 void __fastcall FUN_00706430(void *p);
 #define CLR(E, off) { M94 *m = (M94 *)((char *)t + off); \
     if (m->cnt) { m->E((int *)m->head[1]); m->head[2] = (int)m->head; m->head[1] = 0; m->head[3] = (int)m->head; m->cnt = 0; } \
-    if (m->head) FUN_0090cf63(m->head); }
+    if (m->head) RZSTLFree(m->head); }
 struct T94 { int v[0x60]; };
 #pragma code_seg(".text$0070C750")
 void __fastcall FUN_0070c750(T94 *t)
@@ -15,11 +14,11 @@ void __fastcall FUN_0070c750(T94 *t)
     CLR(A, 0x17c)
     FUN_004638b0((char *)t + 0x170);
     FUN_007075c0((char *)t + 0x16c);
-    if (t->v[0x5b]) FUN_0090cf63((void *)t->v[0x5b]);
+    if (t->v[0x5b]) RZSTLFree((void *)t->v[0x5b]);
     CLR(B, 0x130)
-    if (t->v[0x46]) FUN_0090cf63((void *)t->v[0x46]);
+    if (t->v[0x46]) RZSTLFree((void *)t->v[0x46]);
     FUN_00706430((char *)t + 0x80);
-    if (t->v[0x1c]) FUN_0090cf63((void *)t->v[0x1c]);
+    if (t->v[0x1c]) RZSTLFree((void *)t->v[0x1c]);
 }
 #pragma code_seg()
 

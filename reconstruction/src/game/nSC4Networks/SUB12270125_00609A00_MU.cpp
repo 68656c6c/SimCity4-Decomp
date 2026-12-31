@@ -230,4 +230,3 @@ int cIntRule_00609A00::Test(int x, int z, cSC4NetworkTool_00609A00 *tool)
 	return computed ? 0 : 1;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

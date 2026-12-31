@@ -1,5 +1,5 @@
 struct G189S_00619C10 { virtual void p0()=0; virtual void p1()=0; virtual void p2()=0; virtual void p3()=0; virtual void p4()=0; virtual void Put8(unsigned char n)=0; virtual void p6()=0; virtual void Put16(unsigned short n)=0; virtual void p8()=0; virtual void Put32(int n)=0; virtual void p10()=0; virtual void p11()=0; virtual void p12()=0; virtual void p13()=0; virtual void p14()=0; virtual void p15()=0; virtual void p16()=0; virtual void p17()=0; virtual bool IsOk()=0; };
-struct G189E_00619C10 { unsigned char b; char pad_0xad[3]; int d; };
+struct G189E_00619C10 { unsigned char b; char unknown_0x01[3]; int d; };
 struct G189A_00619C10 {
     unsigned char n; char p1[3]; unsigned char b4; char pad_u1[3]; int d8; G189E_00619C10 *arr;
     bool Write(G189S_00619C10 *s);

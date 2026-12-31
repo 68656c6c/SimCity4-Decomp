@@ -10,7 +10,9 @@ public:
 	virtual bool QueryInterface(unsigned id, void **object);
 	virtual unsigned AddRef();
 	virtual unsigned Release();
-	SLOT_0052A650(0x0c) SLOT4_0052A650(0x1) SLOT4_0052A650(0x2)
+	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
+	virtual void vfn_0x2c();
 	virtual int GetOccupantGroup();              // +0x30
 };
 
@@ -89,7 +91,13 @@ typedef std::list<cSituationEntry_0052A650> cSituationList_0052A650;
 class cSC4CitySituationManager_0052A650
 {
 public:
-	SLOT4_0052A650(0x0) SLOT4_0052A650(0x1) SLOT4_0052A650(0x2) SLOT4_0052A650(0x3) SLOT4_0052A650(0x4) SLOT4_0052A650(0x5) SLOT_0052A650(0x60) SLOT_0052A650(0x64) SLOT_0052A650(0x68)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
+	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
 	virtual unsigned char GetMaxCSI_0052A650();   // +0x6c
 	char pad_0x004[0xa00];
 	cSituationList_0052A650 situations;                   // +0xa04
@@ -159,4 +167,3 @@ void cSC4CitySituationManager_0052A650::HandleSituationUntriggered(cISC4Situatio
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

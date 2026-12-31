@@ -1,4 +1,3 @@
-//@@block 005059C0
 struct I5059b_005059C0 {
     virtual void b0_005059C0();
     virtual void b1_005059C0();

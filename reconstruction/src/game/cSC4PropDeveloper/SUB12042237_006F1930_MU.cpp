@@ -78,4 +78,3 @@ bool ResSim_006F1930::Write(cIGZOStream *s)
     return !s->GetError();
 }
 #pragma code_seg()
-// submitted: draft8-a; model claude-opus-5-5

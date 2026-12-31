@@ -1,4 +1,3 @@
-//@@block 005EFDB0
 #include <string>
 struct __declspec(novtable) gm1276_IT_5EFDB0 { virtual void i0(); };
 struct gm1276_RZT_5EFDB0 : gm1276_IT_5EFDB0, std::string

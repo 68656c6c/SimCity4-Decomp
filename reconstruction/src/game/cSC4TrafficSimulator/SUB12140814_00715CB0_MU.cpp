@@ -1,4 +1,3 @@
-//@@block 00715CB0
 #include <vector>
 struct E317b_00715CB0 { unsigned char a[6]; unsigned short from; unsigned short to; };
 typedef std::vector<E317b_00715CB0> V317b_00715CB0;
@@ -9,9 +8,9 @@ struct cISC4Lot_00715CB0 { virtual void v00_00715CB0(); virtual void v04_00715CB
 struct cIResMgr_00715CB0 { virtual void v00_00715CB0(); virtual void v04_00715CB0(); virtual void v08_00715CB0(); virtual void v0c_00715CB0(); virtual void v10_00715CB0(); virtual void v14_00715CB0(); virtual cISC4Occupant_00715CB0 *Get(unsigned a, unsigned b, int c); };
 struct SwitchInfo_00715CB0 {
     cISC4Lot_00715CB0 *lot;
-    char pad_0xad4[0xc];
+    char unknown_0x04[0xc];
     unsigned char flags;
-    char pad_0xad11[0xb];
+    char unknown_0x11[0xb];
     V317b_00715CB0 rules;
     unsigned short mask;
 };
@@ -64,4 +63,3 @@ void cSC4TrafficSimulator_00715CB0_00715CB0::ReadTransitSwitchRules(SwitchInfo_0
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora

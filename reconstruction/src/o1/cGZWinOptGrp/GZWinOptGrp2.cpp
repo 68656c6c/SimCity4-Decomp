@@ -25,23 +25,8 @@
 #include "models/RZSysServPtr.h"
 #include "cIGZWinOptGrp.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
 typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
 typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
 
 #pragma warning(disable: 4716)
 
@@ -74,30 +59,6 @@ public:
 	virtual cIGZOptGrpFont *GetFont(uint32_t id);   // slot 5
 };
 typedef cRZSysServPtrGame<cIGZOptGrpService, 0x22C2EB1F, 0xC2C2EB0F> cOptGrpSvcPtr;   // ctor 0x007B2480, dtor 0x007B24B0
-
-class cIGZChildText : public cIGZUnknown
-{
-public:
-	virtual void U03();
-	virtual void SetText(cIGZString *text);   // slot 4
-	virtual void Slot5(uint32_t a, uint32_t b);
-	virtual void U06(); virtual void U07(); virtual void U08(); virtual void U09();
-	virtual void SetColor(uint32_t color);   // slot 10
-	virtual void U11(); virtual void U12(); virtual void U13(); virtual void U14();
-	virtual void U15(); virtual void U16(); virtual void U17();
-	virtual void SetFont(cIGZUnknown *font);   // slot 18
-};
-
-class cIGZOptGrpImage : public cIGZUnknown
-{
-public:
-	virtual void U03(); virtual void U04(); virtual void U05(); virtual void U06();
-	virtual void U07(); virtual void U08(); virtual void U09(); virtual void U10();
-	virtual void U11();
-	virtual int32_t Prepare(const cRZRect *rect, uint32_t a, uint32_t b);   // slot 12
-};
-
-bool __cdecl OptGrpEnumCb7543(cIGZWin *parent, uint32_t id, void *object, void *context);   // 0x009C7543
 
 class cGZWinOptGrp : public cGZWin, public cIGZWinOptGrp
 {

@@ -1,4 +1,3 @@
-//@@block 005B2730
 #include "cRZRandom.h"
 
 extern "C" double __cdecl sqrt(double);
@@ -77,4 +76,3 @@ void P1Obj_005B2730::Update(float dt)
         } while (timer <= 0.0f);
     }
 }
-// submitted: noratheexplora; model Claude Opus 5.6

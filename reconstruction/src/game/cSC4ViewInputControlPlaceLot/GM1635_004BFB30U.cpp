@@ -1,4 +1,3 @@
-//@@block 004BFB30
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -20,7 +19,8 @@ struct Occ_004BFB30 {
     virtual unsigned int f38(int o);
 };
 struct Occs_004BFB30 {
-    V4 V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual Occ_004BFB30* f8(int x, int z, int kind, int n);
 };
 extern Terrain_004BFB30* DAT_00b43cec_004BFB30;
@@ -39,8 +39,7 @@ char PlaceLot_004BFB30::FUN_004bfb30(int* id, int* kind, float* pos, int* rect)
     *id = 0xebf9a440;
     *kind = 2;
     DAT_00b43cec_004BFB30->f95(pos[0], pos[2], &cx, &cz);
-    float* a_425 = &pos[0];
-    DAT_00b43cec_004BFB30->f97(cx, cz, a_425, &pos[2]);
+    DAT_00b43cec_004BFB30->f97(cx, cz, &pos[0], &pos[2]);
     rect[0] = cx;
     rect[1] = cz;
     rect[2] = cx;

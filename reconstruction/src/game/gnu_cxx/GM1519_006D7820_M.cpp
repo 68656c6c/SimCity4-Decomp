@@ -1,4 +1,3 @@
-//@@block 006D7820
 #include <hash_map>
 struct G1519TED_006D7820 { short s[33]; bool operator==(const G1519TED_006D7820 &) const; };
 template class std::hash_map<unsigned long, G1519TED_006D7820>;

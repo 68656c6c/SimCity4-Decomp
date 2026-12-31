@@ -1,10 +1,8 @@
-//@@block 007BCE40
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
 typedef unsigned int uint;
 struct IWin_007BCE40 {
     V1 virtual void AddRef();
@@ -14,7 +12,7 @@ struct IWin_007BCE40 {
     V4 V4 virtual void SetW(int); virtual void SetH(int);
     V1 V1 V1 virtual void SetPos(int, int);
 };
-struct IHolder_007BCE40 { V1 V1 V1 virtual IWin_007BCE40 *Get(); V1 V1 V1 virtual void Notify(void *); };
+struct IHolder_007BCE40 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual IWin_007BCE40 *Get(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void Notify(void *); };
 struct WinKey_007BCE40 { int a; uint b; uint c; };
 char __cdecl FUN_005f9480_007BCE40(WinKey_007BCE40 *, int, uint, uint, IHolder_007BCE40 **);
 struct Album_007BCE40 {
@@ -53,4 +51,3 @@ char Album_007BCE40::Create(IWin_007BCE40 **out)
     on_init_007BC350_007BCE40(*out);
     return 1;
 }
-// submitted: wave23-a; model claude-opus-5-5

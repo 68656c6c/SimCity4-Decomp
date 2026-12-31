@@ -8,7 +8,7 @@
 #include "cIGZLua5.h"
 
 struct sLuaGlobal;
-struct lua_State { char pad_0xad0[0x10]; sLuaGlobal *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
+struct lua_State { char unknown_0x00[0x10]; sLuaGlobal *l_G; char pad_0x14[0x2e - 0x14]; unsigned short nCcalls; };
 struct sLuaGlobal { char pad[0x50]; lua_State *mainthread; };
 extern "C" {
 void lua_settop(lua_State *L, int idx);

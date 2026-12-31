@@ -82,4 +82,3 @@ bool cGZWinToolTipMgr_009D9BB1::OnTimerTicked(const cGZMessage *)
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

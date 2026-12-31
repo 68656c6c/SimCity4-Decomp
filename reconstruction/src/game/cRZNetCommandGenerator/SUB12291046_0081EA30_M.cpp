@@ -7,24 +7,17 @@
 #include "cIGZFramework.h"
 #include "cIGZMessageServer2.h"
 #include "cIGZMessageTarget2.h"
+#include "cRZINetSocketAddress.h"
 #define SLOT(n) virtual void vfn_##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
 
-struct cRZINetSocketAddress_0081EA30
-{
-	uint16_t family;
-	uint16_t port;                                               // in network order
-	uint32_t address;
-	uint32_t field_0x08, field_0x0c;
-	cRZINetSocketAddress_0081EA30(uint16_t port, uint32_t address);   // 0x0081E7D0
-};
 class cRZNetStreamSocket_0081EA30                                // vtable 0x00AC1068
 {
 public:
 	SLOT4(0x0) SLOT(0x10)
 	virtual bool CreateSocket();                                 // +0x14
 	SLOT(0x18)
-	virtual bool BindSocket(const cRZINetSocketAddress_0081EA30 *address);   // +0x1c, the name is not certain
+	virtual bool BindSocket(const cRZINetSocketAddress *address);   // +0x1c, the name is not certain
 	SLOT4(0x2) SLOT4(0x3) SLOT4(0x4) SLOT4(0x5) SLOT4(0x6) SLOT4(0x7) SLOT4(0x8) SLOT4(0x9)
 	SLOT4(0xa) SLOT4(0xb) SLOT4(0xc) SLOT4(0xd) SLOT(0xe0) SLOT(0xe4)
 	virtual bool StartListen(int backlog);                       // +0xe8
@@ -71,7 +64,7 @@ bool cRZNetCommandGenerator::Init()
 		timer.Start();
 		if (socket.CreateSocket())
 		{
-			cRZINetSocketAddress_0081EA30 address(RZSwap16(50020), 0);
+			cRZINetSocketAddress address(RZSwap16(50020), 0);
 			if (socket.BindSocket(&address))
 				socket.StartListen(5);
 		}
@@ -87,4 +80,3 @@ bool cRZNetCommandGenerator::Init()
 	return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

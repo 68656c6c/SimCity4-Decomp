@@ -39,4 +39,3 @@ bool cGroupLayer_004F1210::InsertInstance(unsigned int id, const cS3DVector3 &po
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

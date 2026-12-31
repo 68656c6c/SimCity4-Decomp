@@ -1,17 +1,14 @@
-//@@block 004DD400
 #include <map>
-#define PQ_(a,b) a##b
-#define PQ(a,b) PQ_(a,b)
-#define P1 virtual void PQ(pslot,__COUNTER__)();
-#define P4 P1 P1 P1 P1
 struct ZIn_004DD400 {
-    P4 virtual char Read8(char*);
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual char Read8(char*);
     virtual char Read5(short*);
-    P1 virtual char Read16(unsigned short*);
+    virtual void vfn_0x18(); virtual char Read16(unsigned short*);
     virtual char ReadU32(unsigned*);
     virtual char ReadS32(int*);
     virtual char Read64(double*);
-    P4 P1 P1 P1 virtual char Error();
+    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
+    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
+    virtual char Error();
 };
 struct ZKey_004DD400 {
     char a;

@@ -155,4 +155,3 @@ extern "C" int __cdecl FBCompareEntries_009A3FA7(cFBEntry_009A3FA7 *a, cFBEntry_
 	return groupB < groupA;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

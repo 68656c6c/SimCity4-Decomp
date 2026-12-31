@@ -1,4 +1,3 @@
-//@@block 00588680
 struct M5 { int a[3]; void asg(const M5 *s); };
 struct E5 { int a, b; M5 m1; M5 m2; int c, d; };
 #pragma code_seg(".text$00588680")

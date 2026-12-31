@@ -3,15 +3,15 @@
 typedef unsigned int uint32_t;
 
 struct cReset_0089854E { void Reset(); };   // 0x008982BA
-struct T2KObjM_0089854E { char pad_0xad[0x6c]; int f6c; char pad_0xad70[4]; int f74; char pad_0xad78[4]; int f7c; };
-struct T2KHolder_0089854E { char pad_0xad[8]; T2KObjM_0089854E *obj; char pad_0xc[0x24 - 0xc]; int kind; };
+struct T2KObjM_0089854E { char unknown_0x00[0x6c]; int f6c; char unknown_0x70[4]; int f74; char unknown_0x78[4]; int f7c; };
+struct T2KHolder_0089854E { char unknown_0x00[8]; T2KObjM_0089854E *obj; char pad_0xc[0x24 - 0xc]; int kind; };
 void T2K_SetSize(T2KObjM_0089854E *obj, int a, int b, int c, int *rect, int d, int *out);   // 0x0089DC9A
 
 class cFontX_0089854E
 {
 public:
 	void SetScaling(float sx, float sy);   // 0x0089854E
-	char pad_0xad00[0x38];
+	char unknown_0x00[0x38];
 	uint32_t size;           // +0x38
 	uint32_t lineHeight;     // +0x3C
 	char pad_0x40[0x68 - 0x40];

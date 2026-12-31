@@ -77,4 +77,3 @@ void cDbgWinX_008B2C80::Fn8B2C80(cIGZWinGrid *grid, cRZString *script)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

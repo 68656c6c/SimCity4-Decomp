@@ -1,4 +1,3 @@
-//@@block 0044C2B0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetVersion_0044C2B0(void);
 extern "C" __declspec(dllimport) char *__stdcall GetCommandLineA_0044C2B0(void);
 struct cLocalCmdLine44_0044C2B0 { char d[0x3c]; cLocalCmdLine44_0044C2B0(const char *s); ~cLocalCmdLine44_0044C2B0(); };

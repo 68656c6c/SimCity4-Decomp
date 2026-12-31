@@ -14,4 +14,3 @@ void ReleasePsapi()
         DAT_00b23024 = 0;
     }
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

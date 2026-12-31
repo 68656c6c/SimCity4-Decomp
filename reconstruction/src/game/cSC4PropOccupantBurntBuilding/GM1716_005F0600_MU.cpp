@@ -4,7 +4,7 @@ struct Hld_005F0600 { Y* p; void FUN_004495c0(); };
 Y* __cdecl FUN_008793ec_005F0600();
 struct Fx_005F0600 { void PackRenderState_007D2B50(int,int,int,int,int,int,int,int,int,int,int,int,int,int); };
 struct Gx_005F0600 { void FUN_005edc60(); };
-struct O2 { virtual void v0_005F0600(); virtual void v1_005F0600(); virtual void v2_005F0600(); virtual void v3(); virtual void v4(); virtual bool Is(); char pad_0xad[0x2a]; unsigned char m2e; char pad_0xad2[0x5d]; std::vector<void*> m8c; char pad_0xad3[0x1c]; Fx_005F0600 mb4; bool FUN_005e8c90_005F0600(); bool Init(); };
+struct O2 { virtual void v0_005F0600(); virtual void v1_005F0600(); virtual void v2_005F0600(); virtual void v3(); virtual void v4(); virtual bool Is(); char unknown_0x04[0x2a]; unsigned char m2e; char unknown_0x2f[0x5d]; std::vector<void*> m8c; char unknown_0x98[0x1c]; Fx_005F0600 mb4; bool FUN_005e8c90_005F0600(); bool Init(); };
 #pragma code_seg(".text$005F0600")
 bool O2::Init()
 {

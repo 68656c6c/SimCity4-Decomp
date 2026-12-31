@@ -207,4 +207,3 @@ void lib_A2A790_00A2A790_00A2A790(int code, int *dstPosPtr, int *srcPosPtr, unsi
 	*bitPosPtr = bitPos;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

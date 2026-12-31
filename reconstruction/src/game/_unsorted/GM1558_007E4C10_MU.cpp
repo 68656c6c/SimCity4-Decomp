@@ -1,4 +1,3 @@
-//@@block 007E4C10
 struct E369p_007E4C10 { char d[0x24]; };
 void __cdecl F369p_7CF4C0_007E4C10(E369p_007E4C10 *d, const E369p_007E4C10 *s);
 #pragma code_seg(".text$007E4C10")

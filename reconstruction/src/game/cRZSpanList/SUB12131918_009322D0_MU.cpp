@@ -53,4 +53,3 @@ void cSpanList_009322D0::FillEllipse(float left, float top, float right, float b
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora

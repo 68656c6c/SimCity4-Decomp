@@ -1,5 +1,4 @@
 #include "cRZString.h"
-//@@block 0063F1F0
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -7,8 +6,8 @@ typedef unsigned int uint;
 #define V4 V1 V1 V1 V1 V1
 #pragma intrinsic(memcmp)
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
-void __cdecl FUN_0090cf63_0063F1F0(void*);
-struct SStr_0063F1F0 { char* b; char* e; char* c; __forceinline ~SStr_0063F1F0() { if (b) FUN_0090cf63_0063F1F0(b); } };
+void RZSTLFree(void *block);
+struct SStr_0063F1F0 { char* b; char* e; char* c; __forceinline ~SStr_0063F1F0() { if (b) RZSTLFree(b); } };
 struct cRZStringX_0063F1F0 : cRZString { cRZStringX_0063F1F0(const char*); ~cRZStringX_0063F1F0(); };
 struct SRaw_0063F1F0 { int size() const { return e - b; }  char* b; char* e; char* c; };
 bool __cdecl FUN_00418a40_0063F1F0(SRaw_0063F1F0*, const char*);
@@ -105,8 +104,7 @@ bool cParser_0063F1F0::ParseRule()
                                     }
                                     *cur = -1;
                                     t = FUN_0063ddf0_0063F1F0();
-                                    uint c_95 = t;
-                                    if (c_95 != 0x2c)
+                                    if (t != 0x2c)
                                     {
                                         m10 = t;
                                     }

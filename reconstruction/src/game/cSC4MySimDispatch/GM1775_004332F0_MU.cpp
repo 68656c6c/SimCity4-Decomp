@@ -1,19 +1,21 @@
-//@@block 004332F0
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V1 V4 V1 V1 V1 V4 V4
-#define V64 V16 V16 V16 V16
-extern "C" void __cdecl FUN_0090cf63_004332F0(void*);
+void RZSTLFree(void *block);
 struct Rect_004332F0 { int a, b, c, d; };
 struct Pos_004332F0 { int f0; float f4, f8; int fc, f10; };
 struct NOcc_004332F0 { V1 V1 virtual void Release(); V16 V16 V16 V4 V4 virtual void V59(int*, int*); };
 struct OVec_004332F0 { NOcc_004332F0** b; NOcc_004332F0** e; NOcc_004332F0** c; };
 struct Net_004332F0 {
-    V4 V4
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual int V8(int, int, int, int);
-    V16
+    virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
+    virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
+    virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
     virtual char V25(OVec_004332F0*, Rect_004332F0*, int, int, int);
 };
 extern Net_004332F0* g_b43d54_004332F0;
@@ -37,8 +39,7 @@ bool Sim_004332F0::snap(Pos_004332F0* p)
     l.b = 0;
     l.e = 0;
     l.c = 0;
-    OVec_004332F0* a_28 = &l;
-    if (net->V25(a_28, &r, 1, 1, 0x849))
+    if (net->V25(&l, &r, 1, 1, 0x849))
     {
         NOcc_004332F0* f;
         if (!dq.empty())
@@ -82,7 +83,7 @@ bool Sim_004332F0::snap(Pos_004332F0* p)
         }
         if (l.b)
         {
-            FUN_0090cf63_004332F0(l.b);
+            RZSTLFree(l.b);
         }
         return true;
     }
@@ -90,7 +91,7 @@ bool Sim_004332F0::snap(Pos_004332F0* p)
     {
         if (l.b)
         {
-            FUN_0090cf63_004332F0(l.b);
+            RZSTLFree(l.b);
         }
         return false;
     }

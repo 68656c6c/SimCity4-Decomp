@@ -1,4 +1,3 @@
-//@@block 0080A110
 void *__cdecl operator new(unsigned int);
 void __cdecl operator delete(void *);
 #define VV8_0080A110(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4(); virtual void a##5(); virtual void a##6(); virtual void a##7();

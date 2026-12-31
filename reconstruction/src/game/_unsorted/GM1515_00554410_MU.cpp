@@ -1,4 +1,3 @@
-//@@block 00554410
 struct Strm_554_00554410 {
     virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual bool GetUint16(unsigned short *v);
@@ -12,7 +11,7 @@ struct It_554_00554410 {
 struct Inc_554_00554410 { bool ReadIncidents(Strm_554_00554410 *s); };
 struct AutoMgr_554_00554410 { bool Read(Strm_554_00554410 *s); };
 struct TrafMgr_554_00554410 : AutoMgr_554_00554410 {
-    char pad_0xad[0xa8c]; Nd_554_00554410 *head; It_554_00554410 cur; char pad_0xad2[0x1c]; Inc_554_00554410 incidents;
+    char unknown_0x00[0xa8c]; Nd_554_00554410 *head; It_554_00554410 cur; char unknown_0xa94[0x1c]; Inc_554_00554410 incidents;
     bool Read(Strm_554_00554410 *s);
 };
 #pragma code_seg(".text$00554410")

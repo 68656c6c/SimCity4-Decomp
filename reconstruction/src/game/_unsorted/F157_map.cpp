@@ -4,8 +4,8 @@ typedef unsigned int uint32_t;
 #include "cRZAutoRefCount.h"
 
 struct sInfo;
-struct sBp { char pad_0xad[0x1c]; char f1c; };
-struct cMapNode { char pad_0xad[0x14]; sInfo *value; };
+struct sBp { char unknown_0x00[0x1c]; char f1c; };
+struct cMapNode { char unknown_0x00[0x14]; sInfo *value; };
 struct cMapIt { cMapNode *node; cMapIt() {} cMapIt(const cMapIt &o) : node(o.node) {} };
 struct cDbgMap
 {
@@ -14,7 +14,7 @@ struct cDbgMap
 };
 #include <vector>
 struct cOutIf { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(const char *p, uint32_t n); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void v9(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void v13(); virtual void vfn_0x38(); virtual void vfn_0x3c(int x); };
-struct sBpB { char pad_0xad[0x1c]; char f1c; char pad_0xad1[3]; char pad_0xad2[4]; std::vector<char> v; };
+struct sBpB { char unknown_0x00[0x1c]; char f1c; char unknown_0x1d[3]; char unknown_0x20[4]; std::vector<char> v; };
 
 struct Obj15
 {

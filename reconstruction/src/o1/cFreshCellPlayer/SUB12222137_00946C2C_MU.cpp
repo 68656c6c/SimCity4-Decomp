@@ -226,5 +226,3 @@ bool cFreshCellPlayer_00946C2C::Start()
 	return false;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// submitted: noratheexplora; model Claude Opus 5.6

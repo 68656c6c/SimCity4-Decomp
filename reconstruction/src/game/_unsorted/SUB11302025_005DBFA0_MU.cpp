@@ -8,4 +8,3 @@ void FUN_005dbfa0_005DBFA0(cIGZPersistDBSegment *db)
     db->WriteRecord(key, &version, sizeof(version));
 }
 #pragma code_seg()
-// submitted: wave4-b; model claude-opus-5-5

@@ -17,7 +17,7 @@
 class cIGZWinMessageFilter
 {
 public:
-	SLOT_007EB320(0x00)
+	virtual void vfn_0x00();
 	virtual uint32_t AddRef();                            // +0x04
 	virtual uint32_t Release();                           // +0x08
 };
@@ -48,7 +48,7 @@ class cIGZWinProc
 public:
 	void *operator new(size_t size) { return AllocateItem_007EB320(size); }
 	cIGZWinProc(cIGZWinGen *window);         // 0x0076A840
-	SLOT_007EB320(0x00)
+	virtual void vfn_0x00();
 	virtual uint32_t AddRef();                            // +0x04
 	virtual uint32_t Release();                           // +0x08
 	bool Shutdown();                                      // 0x0076A4E0
@@ -75,9 +75,10 @@ public:
 class cModalWindowHost_007EB320
 {
 public:
-	SLOT4_007EB320(0x0) SLOT_007EB320(0x10) SLOT_007EB320(0x14)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual void RemoveWindow(cIGZWin *window);           // +0x18
-	SLOT_007EB320(0x1c) SLOT_007EB320(0x20) SLOT_007EB320(0x24)
+	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
 	virtual void AddWindow(cIGZWin *window, int);         // +0x28
 };
 // TODO(layout): only the members used here are named.
@@ -91,15 +92,19 @@ struct SC4Preferences
 class cISC4City_007EB320
 {
 public:
-	SLOT4_007EB320(0x0) SLOT4_007EB320(0x1) SLOT4_007EB320(0x2) SLOT_007EB320(0x30)
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+	virtual void vfn_0x30();
 	virtual void SetCityName(const cIGZString &name);     // +0x34
-	SLOT_007EB320(0x38)
+	virtual void vfn_0x38();
 	virtual void vfn_0x3c(bool);                          // +0x3c
-	SLOT_007EB320(0x40)
+	virtual void vfn_0x40();
 	virtual void SetMayorName(const cIGZString &name);    // +0x44
-	SLOT_007EB320(0x48) SLOT_007EB320(0x4c) SLOT_007EB320(0x50) SLOT_007EB320(0x54) SLOT_007EB320(0x58)
+	virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
+	virtual void vfn_0x58();
 	virtual void vfn_0x5c(bool);                          // +0x5c
-	SLOT_007EB320(0x60)
+	virtual void vfn_0x60();
 	virtual void SetDifficultyLevel(int difficulty);           // +0x64
 };
 extern cISC4App *gApp_007EB320;             // 0x00B43C94
@@ -119,7 +124,7 @@ public:
 class cISC4View3DWin_007EB320
 {
 public:
-	SLOT_007EB320(0x00)
+	virtual void vfn_0x00();
 	char pad_0x04[8];
 };
 class cSC4View3DWin_007EB320 : public cISC4View3DWin_007EB320, public cGZWin
@@ -216,4 +221,3 @@ bool cSC4View3DWin_007EB320::DoEstablishCityDialog()
 	return accepted;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

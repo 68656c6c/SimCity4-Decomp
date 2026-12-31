@@ -37,4 +37,3 @@ unsigned FindNonSwitchIndices(std::vector<unsigned> &indices, const std::vector<
     return indices.size();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

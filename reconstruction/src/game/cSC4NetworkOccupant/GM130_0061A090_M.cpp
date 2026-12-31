@@ -10,14 +10,13 @@ struct G130C_0061A090 {
     void *ovr;
     void SetConnectionPathIDOverride(void *p);
 };
-void *__cdecl G130New_005E55E0(unsigned n);
 #pragma code_seg(".text$0061A090")
 void G130C_0061A090::SetConnectionPathIDOverride(void *p)
 {
     if (!p) {
         sub.Rem(0x4835c6a9, 0);
     } else {
-        G130X_0061A090 *x = (G130X_0061A090 *)G130New_005E55E0(0x14);
+        G130X_0061A090 *x = (G130X_0061A090 *)operator new(0x14);
         if (x) x = x->Ctor_00915D6D(p); else x = 0;
         if (x) x->AddRef();
         sub.Set(0x4835c6a9, x, 0);

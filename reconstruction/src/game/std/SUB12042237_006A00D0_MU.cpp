@@ -1,13 +1,17 @@
 #include <vector>
 #include "cRZRandom.h"
 typedef unsigned int uint;
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
 struct Info { int p[6]; int m18; };
-struct G1_006A00D0 { V4 V1 V1 virtual uint vf6(uint, uint, int); };
-struct G2_006A00D0 { V4 V4 V4 V1 virtual Info* vf13(uint); };
+struct G1_006A00D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14();
+    virtual uint vf6(uint, uint, int); };
+struct G2_006A00D0 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+    virtual void vfn_0x30();
+    virtual Info* vf13(uint); };
 extern G1_006A00D0* DAT_00b43d08_006A00D0;
 extern G2_006A00D0* DAT_00b43d10_006A00D0;
 extern cRZRandomSuper DAT_00b48630_006A00D0;
@@ -60,4 +64,3 @@ uint Cls_006A00D0::Pick(std::vector<uint>* list, uint a, uint b)
     return 0;
 }
 #pragma code_seg()
-// submitted: draft8-c; model claude-opus-5-5

@@ -1,6 +1,6 @@
-struct G143G_00738010 { char pad_0xad[0x2c]; int link; };
+struct G143G_00738010 { char unknown_0x00[0x2c]; int link; };
 struct G143K_00738010 { int u; int ids[8]; };
-struct G143I_00738010 { char pad_0xad[8]; char mode; char pad_0xad2[0x97]; int c[3]; char pad_0xac[0xb4 - 0xac]; };
+struct G143I_00738010 { char unknown_0x00[8]; char mode; char unknown_0x09[0x97]; int c[3]; char pad_0xac[0xb4 - 0xac]; };
 struct G143_00738010 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();

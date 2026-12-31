@@ -20,4 +20,3 @@ bool S80B_0080B420::FUN_0080b420(void *out)
     return true;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude

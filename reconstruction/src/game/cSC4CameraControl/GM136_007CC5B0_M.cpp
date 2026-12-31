@@ -15,7 +15,7 @@ void* __cdecl New_009133DA(unsigned n);
 struct G136Mgr_007CC5B0 { virtual void vfn_0x0(); virtual void vfn_0x4(); virtual void vfn_0x8(); virtual void vfn_0xc(); virtual void vfn_0x10();  virtual void Q14(unsigned, unsigned, G136Ref_007CC5B0*); };
 G136Mgr_007CC5B0* __cdecl Mgr_008793EC();
 struct G136C_007CC5B0 {
-    char pad_0xad[0x100];
+    char unknown_0x00[0x100];
     int a[4];
     int b[4];
     void F();

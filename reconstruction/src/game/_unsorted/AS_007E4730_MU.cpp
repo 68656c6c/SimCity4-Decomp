@@ -1,10 +1,10 @@
-void __cdecl Del_0090cf63_007E4730(void *p);
+void RZSTLFree(void *block);
 struct Vec8_007E4730 { int *b, *e, *c; };
 void __cdecl FUN_0067a660_007E4730(Vec8_007E4730 *v, char **a, int n);
 int __cdecl ParseUint_0067BC70_007E4730(void *p);
 struct Sub8_007E4730 { void Fn_00424380(void *p); };
 struct Obj8_007E4730 {
-    char pad_0xad[0xc4];
+    char unknown_0x00[0xc4];
     int c4;
     char c8;
     char pad_u1[7];
@@ -32,13 +32,13 @@ void __stdcall FUN_007e4730_007E4730(char **a, Obj8_007E4730 *o)
         }
         if (v.b)
         {
-            Del_0090cf63_007E4730(v.b);
+            RZSTLFree(v.b);
         }
         return;
     }
     if (v.b)
     {
-        Del_0090cf63_007E4730(v.b);
+        RZSTLFree(v.b);
     }
 }
 #pragma code_seg()

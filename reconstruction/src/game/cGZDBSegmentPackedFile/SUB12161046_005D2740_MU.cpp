@@ -1,6 +1,4 @@
-//@@block 005D2740
 #include <vector>
-void *FUN_005e55e0_005D2740(unsigned);
 struct U_5D2_005D2740 {
     U_5D2_005D2740();
     virtual bool QueryInterface(unsigned riid, void **pp);
@@ -37,7 +35,7 @@ struct Seg_5D2_005D2740 { bool DoTestForRecord(unsigned key, void **out); };
 bool Seg_5D2_005D2740::DoTestForRecord(unsigned key, void **out)
 {
     *out = 0;
-    void *m = FUN_005e55e0_005D2740(sizeof(T_5D2_005D2740));
+    void *m = operator new(sizeof(T_5D2_005D2740));
     T_5D2_005D2740 *p = m ? new (m) T_5D2_005D2740 : 0;
     if (p)
         p->AddRef();
@@ -50,13 +48,3 @@ bool Seg_5D2_005D2740::DoTestForRecord(unsigned key, void **out)
     return false;
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-
-// submitted: ploppable-llama; model claude-opus-5-5

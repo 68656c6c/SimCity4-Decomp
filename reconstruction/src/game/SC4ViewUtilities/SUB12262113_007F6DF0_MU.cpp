@@ -161,4 +161,3 @@ SC4ViewUtilities_007F6DF0::SC4ViewUtilities_007F6DF0()
     }
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

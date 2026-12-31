@@ -7,4 +7,3 @@ void ReleaseShellFunctions()
     if (ghRZShell32)
         FreeLibrary(ghRZShell32);
 }
-// submitted: noratheexplora; model GPT-6.3 Astra

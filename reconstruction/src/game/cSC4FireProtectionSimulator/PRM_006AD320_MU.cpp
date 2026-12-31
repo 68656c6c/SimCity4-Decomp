@@ -1,23 +1,34 @@
-//@@block 006AD320
-#define D4_006AD320(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
-struct A_006AD320_006AD320 { D4_006AD320(a) D4_006AD320(b) D4_006AD320(c) virtual void M12(unsigned id, int v); };
-struct B_006AD320_006AD320 { D4_006AD320(a) D4_006AD320(b) D4_006AD320(c) D4_006AD320(d) virtual void e0_006AD320(); virtual void e1_006AD320(); virtual void e2_006AD320(); virtual float *G(); };
+struct A_006AD320_006AD320 {
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void M12(unsigned id, int v); };
+struct B_006AD320_006AD320 {
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
+    virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3();
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void e0_006AD320(); virtual void e1_006AD320(); virtual void e2_006AD320(); virtual float *G(); };
 struct Itf_006AD320_006AD320 { virtual bool QI(unsigned id, void **out); virtual void v1_006AD320(); virtual void Release(); };
 struct O_006AD320_006AD320 {
     virtual void s0_006AD320(); virtual void AddRef(); virtual void Release(); virtual void s3_006AD320(); virtual void s4_006AD320();
     virtual void M5(unsigned v);
-    D4_006AD320(a) virtual void b0_006AD320(); virtual void b1_006AD320();
+    virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void b0_006AD320(); virtual void b1_006AD320();
     virtual void M12(void *o);
-    D4_006AD320(c) D4_006AD320(d) D4_006AD320(e) D4_006AD320(f) D4_006AD320(g)
+    virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
+    virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
+    virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
     virtual void M33(void *o);
 };
-struct R_006AD320_006AD320 { D4_006AD320(a) virtual void M4(O_006AD320_006AD320 *o, int x); };
+struct R_006AD320_006AD320 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void M4(O_006AD320_006AD320 *o, int x); };
 struct M_006AD320_006AD320 { O_006AD320_006AD320 *FUN_009134d6(); };
 void *__cdecl FUN_009133da_006AD320(unsigned n);
 extern A_006AD320_006AD320 *DAT_00b43dc0_006AD320;
 extern B_006AD320_006AD320 *DAT_00b43d98_006AD320;
 struct C_006AD320_006AD320 {
-    char pad_0xad[0x68]; R_006AD320_006AD320 *r; char pad_0x6c[0x90 - 0x6c]; float f90, f94;
+    char unknown_0x00[0x68]; R_006AD320_006AD320 *r; char pad_0x6c[0x90 - 0x6c]; float f90, f94;
     void ProtectionEndOfCycle();
 };
 #pragma code_seg(".text$006AD320")
@@ -45,5 +56,3 @@ void C_006AD320_006AD320::ProtectionEndOfCycle()
     }
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-5
-// replaces: src/game/cSC4FireProtectionSimulator/PRM_006AD320_MU.cpp

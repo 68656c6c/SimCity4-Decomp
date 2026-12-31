@@ -86,4 +86,3 @@ cSC4MySimWinProc_0076F160::cSC4MySimWinProc_0076F160(cIGZUnknown *newOwner)
 		sims.items[i].Clear();
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

@@ -8,11 +8,11 @@ struct G148_V_0051CD20_0051CD20 {
         return (en == b) ? out : (unsigned*)((char*)G148_Move_009EEB70_0051CD20(out, b, (char*)en - (char*)b) + ((char*)en - (char*)b));
     }
 };
-struct G148_T_0051CD20_0051CD20 { char pad_0xad[0x6c]; G148_V_0051CD20_0051CD20 v; };
+struct G148_T_0051CD20_0051CD20 { char unknown_0x00[0x6c]; G148_V_0051CD20_0051CD20 v; };
 bool __cdecl G148_Get_005FB6A0_0051CD20(G148_L_0051CD20_0051CD20*, const char*, int);
 void __cdecl G148_Read_005FBE40_0051CD20(G148_L_0051CD20_0051CD20*, G148_V_0051CD20_0051CD20*, int);
 struct cSC4AutomataScriptSystem_0051CD20 {
-    char pad_0xad[0x18];
+    char unknown_0x00[0x18];
     cRZAutoRefCount<G148_L_0051CD20_0051CD20> lua;
     bool ImportIgnoreStateList(int id, G148_T_0051CD20_0051CD20* t);
 };
@@ -28,4 +28,3 @@ bool cSC4AutomataScriptSystem_0051CD20::ImportIgnoreStateList(int id, G148_T_005
     return true;
 }
 #pragma code_seg()
-// submitted: d1-b; model claude-fable-5-2

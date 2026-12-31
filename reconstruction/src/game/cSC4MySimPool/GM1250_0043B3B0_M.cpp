@@ -1,4 +1,3 @@
-//@@block 0043B3B0
 #include <string>
 #include <vector>
 struct gm1250_F_RZS : std::string { virtual void r0(); int n; gm1250_F_RZS() : n(0) {} };

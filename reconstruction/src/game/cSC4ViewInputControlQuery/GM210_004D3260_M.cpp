@@ -6,7 +6,7 @@ struct G210P_004D3260 {
 };
 extern char DAT_00b43d68[];
 void FUN_00459170(void* f, void* l, void* tag);
-void FUN_0090cf63(void* p);
+void RZSTLFree(void *block);
 
 #pragma code_seg(".text$004D3260")
 int FUN_004d3260(G210S_004D3260* q) {
@@ -18,11 +18,10 @@ int FUN_004d3260(G210S_004D3260* q) {
 		void* l = p.last;
 		void* f = p.first;
 		FUN_00459170(f, l, &tag);
-		if (f) FUN_0090cf63(f);
+		if (f) RZSTLFree(f);
 		return p.wealth;
 	}
 	return q->RetA4();
 }
 
 #pragma code_seg()
-// submitted: 68656c6c; model claude-opus-5-6

@@ -3,6 +3,7 @@
 // "child vector" (see f37_class5A35.cpp for the pointer instance): elements
 // are 8-byte (number, object) pairs. Names are inferred.
 #include "gzcom.h"
+#include "cPairVector.h"
 
 struct cPair { uint32_t num; cIGZUnknown *var; };
 
@@ -30,22 +31,6 @@ protected:
 };
 
 cPair *PairCopyRange(cPair *first, cPair *last, cPair *result);   // 0x00944B33
-
-struct cPairVector
-{
-	cPair *begin;
-	cPair *end;
-	cPair *cap;
-	uint32_t pad0C;
-	cIChildAllocator *allocator;
-	uint32_t pad14;
-	cPairVector();                                          // 0x00944A77
-	void push_back(const cPair &item);                      // 0x00944A48
-	void insert_aux(cPair *pos, const cPair &item);         // 0x0094470A
-	cPair *uninitialized_copy(cPair *first, cPair *last, cPair *result);   // 0x00944672
-	cPair *copy_backward(cPair *first, cPair *last, cPair *result);        // 0x0094469A
-	cPair *erase(cPair *first, cPair *last);                // 0x00944B4E
-};
 
 #pragma code_seg(".text$00944672")
 cPair *cPairVector::uninitialized_copy(cPair *first, cPair *last, cPair *result)

@@ -39,4 +39,3 @@ bool cSC4DefaultOccupantFilter_005E9630::IsOccupantIncluded(cISC4Occupant *occup
 	return included;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

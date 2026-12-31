@@ -17,4 +17,3 @@ int lib_A273F0_00A273F0(int levels, int n, int mask, int last, int *out, int w, 
 	return *out * n + size;
 }
 #pragma code_seg()
-// submitted: noratheexplora

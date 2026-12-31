@@ -17,4 +17,3 @@ int __cdecl _ValidateWrite_00A02FB1(void *data, unsigned int size)
 		bValid = 0;
 	return bValid;
 }
-// submitted: m4-a; model opus

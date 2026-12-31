@@ -1,4 +1,3 @@
-//@@block 007E8F30
 typedef unsigned char uint8_t;
 
 struct tPoint_007E8F30
@@ -170,4 +169,3 @@ void cSC4View3DWin_007E8F30::UpdateCostIndicator(float seconds)
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6

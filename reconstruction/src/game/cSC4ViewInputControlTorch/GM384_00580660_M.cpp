@@ -4,7 +4,10 @@
 #define D16(x) D4(x##a) D4(x##b) D4(x##c) D4(x##d)
 #define D32(x) D16(x##a) D16(x##b)
 struct Q_00580660 { virtual void M(unsigned, void *); };
-struct P_00580660 { D4(a) D1(b) D1(c) D1(d) virtual Q_00580660 *Get(unsigned); };
+struct P_00580660 {
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+    virtual void b(); virtual void c(); virtual void d();
+    virtual Q_00580660 *Get(unsigned); };
 struct G_00580660 { D32(a) D32(b) D4(c) D4(d) virtual P_00580660 *Get(); };
 extern G_00580660 *DAT_00b43cec;
 struct cSC4ViewInputControlTorch_00580660 {

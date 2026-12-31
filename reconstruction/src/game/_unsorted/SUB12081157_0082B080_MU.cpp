@@ -1,8 +1,12 @@
 #include "gzcom.h"
 struct IColor_0082B080 : cIGZUnknown { virtual void c3_0082B080(); virtual bool GetColor(unsigned char *r, unsigned char *g, unsigned char *b, unsigned char *a); };
 struct Dev_0082B080 {
-#define V4_0082B080(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
-  V4_0082B080(a) V4_0082B080(b) V4_0082B080(c) V4_0082B080(d) V4_0082B080(e) virtual void f0_0082B080();
+  virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
+  virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
+  virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
+  virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
+  virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
+  virtual void f0_0082B080();
   virtual void SetColor(unsigned c);
 };
 template <class T> struct RP_0082B080 {
@@ -26,4 +30,3 @@ void C82B_0082B080::Apply(cIGZUnknown *src)
         dev->SetColor(0xffffffff);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model claude-opus-5-5
