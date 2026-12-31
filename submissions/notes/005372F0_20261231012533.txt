@@ -1,0 +1,1 @@
+005372F0	anonymous	Still 2 rows. 41 natural edits (parameter passing, helpers, getters, loop and constructor forms) singly and about 15,000 combinations of them; seven edits are neutral, none is better. 1 to 24 dead locals at any place never give the exact text either, so expression numbering alone is not the cause.

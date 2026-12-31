@@ -1,0 +1,1 @@
+008A489C	anonymous	The layout of the structures (order and grouping of fields, nested structures, arrays against single fields) has no effect on the two places left; tried on the 0.005 draft.

@@ -1,0 +1,1 @@
+00A629A0	anonymous	No gain (6 rows by instruction count). 3,463 generated texts, all built from single meaning-preserving edits applied up to five times in a row (inline or split a local, swap neighbouring statements, operand order, compare direction, compound assignment, ?: against if). The best text stays the filed draft.
