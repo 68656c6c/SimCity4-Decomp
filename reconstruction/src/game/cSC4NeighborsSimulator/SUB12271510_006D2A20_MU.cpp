@@ -2,8 +2,6 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZDate.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4App.h"
 #include "cISC4BudgetSimulator.h"
 #include "cISC4PowerSimulator.h"
@@ -11,6 +9,8 @@
 #include "cISC4LineItem.h"
 #include "cISC4City.h"
 #include "cISC4DepartmentBudget.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4NeighborDeal.h"
 
 class cIGZString;
 class cRZTime_006D2A20;
@@ -77,45 +77,6 @@ protected:
 	uint32_t refCount;
 };
 
-cIGZFramework *RZGetFramework();   // 0x008793EC
-
-struct AllocHold_006D2A20 { cIGZAllocatorService *p; ~AllocHold_006D2A20(); };   // 0x00411870
-extern cIGZAllocatorService *gListAllocService_006D2A20;                // 0x00B207E0
-
-template <class T> class ListAlloc_006D2A20
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_006D2A20<U> other; };
-	ListAlloc_006D2A20() {}
-	ListAlloc_006D2A20(const ListAlloc_006D2A20 &) {}
-	template <class U> ListAlloc_006D2A20(const ListAlloc_006D2A20<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_006D2A20()
-	{
-		if (gListAllocService_006D2A20 == 0)
-		{
-			AllocHold_006D2A20 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_006D2A20 = hold.p;
-		}
-		return gListAllocService_006D2A20;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_006D2A20()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_006D2A20()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_006D2A20<T> &, const ListAlloc_006D2A20<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_006D2A20<T> &, const ListAlloc_006D2A20<U> &) { return false; }
-
 class cISCProperty_006D2A20;
 class cISCPropertyHolder_006D2A20 : public cIGZUnknown
 {
@@ -142,19 +103,7 @@ private:
 	char pad_0x00[0x10];
 };
 
-class cISC4NeighborDeal_006D2A20 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C_006D2A20(); virtual void vfn_0x10_006D2A20(); virtual void vfn_0x14_006D2A20(); virtual void vfn_0x18_006D2A20();
-	virtual void vfn_0x1C_006D2A20();
-	virtual int32_t GetType();   // +0x20
-	virtual void vfn_0x24_006D2A20(); virtual void vfn_0x28_006D2A20(); virtual void vfn_0x2C_006D2A20(); virtual void vfn_0x30_006D2A20();
-	virtual void vfn_0x34_006D2A20(); virtual void vfn_0x38(); virtual void vfn_0x3C_006D2A20(); virtual void vfn_0x40_006D2A20();
-	virtual void vfn_0x44_006D2A20(); virtual void vfn_0x48_006D2A20(); virtual void vfn_0x4C_006D2A20(); virtual void vfn_0x50_006D2A20();
-	virtual void vfn_0x54_006D2A20();
-	virtual int64_t GetCost();   // +0x58
-};
-typedef std::list<cRZAutoRefCount<cISC4NeighborDeal_006D2A20>, ListAlloc_006D2A20<cRZAutoRefCount<cISC4NeighborDeal_006D2A20> > > DealList_006D2A20;
+typedef std::list<cRZAutoRefCount<cISC4NeighborDeal>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborDeal> > > DealList_006D2A20;
 
 // amounts are kept per commodity (1 = power, 2 = water, 3 = garbage)
 class cISC4RegionalCity : public cIGZUnknown
@@ -191,7 +140,7 @@ public:
 	virtual void vfn_0x118_006D2A20();
 	virtual void UpdateImportExport();   // +0x11C
 };
-typedef std::list<cRZAutoRefCount<cISC4RegionalCity>, ListAlloc_006D2A20<cRZAutoRefCount<cISC4RegionalCity> > > RegionalCityList_006D2A20;
+typedef std::list<cRZAutoRefCount<cISC4RegionalCity>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4RegionalCity> > > RegionalCityList_006D2A20;
 
 class cISC4Simulator_006D2A20
 {
@@ -302,7 +251,7 @@ void cSC4NeighborsSimulator_006D2A20::UpdateCommodityStats(cISC4City *city)
 	double powerDealCost = 0.0;
 	for (DealList_006D2A20::iterator it = mDeals.begin(), next = it, end = mDeals.end(); it != end; it = next)
 	{
-		cISC4NeighborDeal_006D2A20 *deal = *next++;
+		cISC4NeighborDeal *deal = *next++;
 		float cost = (float)deal->GetCost();
 		switch (deal->GetType())
 		{

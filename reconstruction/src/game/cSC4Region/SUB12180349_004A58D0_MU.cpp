@@ -5,9 +5,9 @@
 #include <new>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cRZDirectoryEntry.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4RegionalCity.h"
 
 class cRZDirectory_004A58D0;
 class cRZDirectory_004A58D0
@@ -26,68 +26,16 @@ namespace cRZFile {
 	bool SetAttributes(const cIGZString &path, uint32_t attr, bool on);
 }
 
-cIGZFramework *RZGetFramework();
-struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService;   // 0xB207E0
-
-template <class T> class SC4Alloc_004A58D0
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef SC4Alloc_004A58D0<U> other; };
-	SC4Alloc_004A58D0() {}
-	SC4Alloc_004A58D0(const SC4Alloc_004A58D0 &) {}
-	template <class U> SC4Alloc_004A58D0(const SC4Alloc_004A58D0<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service()
-	{
-		if (gListAllocService == 0)
-		{
-			AllocHold hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService = hold.p;
-		}
-		return gListAllocService;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const SC4Alloc_004A58D0<T> &, const SC4Alloc_004A58D0<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const SC4Alloc_004A58D0<T> &, const SC4Alloc_004A58D0<U> &) { return false; }
-
-class cISC4City_004A58D0
-{
-public:
-	virtual bool QueryInterface(uint32_t, void **);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void v0c_004A58D0(); virtual void v10_004A58D0(); virtual void GetPosition(int *x, int *z); virtual void v18_004A58D0(); virtual void GetSize(int *w, int *h);
-	virtual void v20_004A58D0(); virtual void v24_004A58D0(); virtual void v28_004A58D0(); virtual void v2c_004A58D0(); virtual void v30_004A58D0();
-	virtual void v34_004A58D0(); virtual void v38_004A58D0(); virtual void v3c_004A58D0(); virtual void v40_004A58D0(); virtual void v44_004A58D0();
-	virtual void v48_004A58D0(); virtual void v4c_004A58D0(); virtual void v50_004A58D0(); virtual void v54_004A58D0(); virtual void v58_004A58D0();
-	virtual void v5c_004A58D0(); virtual void v60_004A58D0(); virtual void v64_004A58D0(); virtual void v68_004A58D0(); virtual void v6c_004A58D0();
-	virtual void v70_004A58D0(); virtual void v74_004A58D0(); virtual void v78_004A58D0(); virtual void v7c_004A58D0();
-	virtual void SetPath(const cRZString &path);
-};
-typedef std::list<cRZAutoRefCount<cISC4City_004A58D0>, SC4Alloc_004A58D0<cRZAutoRefCount<cISC4City_004A58D0> > > CityList_004A58D0;
+typedef std::list<cRZAutoRefCount<cISC4RegionalCity>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4RegionalCity> > > CityList_004A58D0;
 // codegen-only: this is the list's own base destructor (0x411FE0: clear, then free the head node) written
 // out as a noinline specialization, because cl inlines the template's copy into LoadCities while the
 // original calls it there.
-template <> inline __declspec(noinline) std::_List_base<cRZAutoRefCount<cISC4City_004A58D0>, SC4Alloc_004A58D0<cRZAutoRefCount<cISC4City_004A58D0> > >::~_List_base()
+template <> inline __declspec(noinline) std::_List_base<cRZAutoRefCount<cISC4RegionalCity>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4RegionalCity> > >::~_List_base()
 {
 	clear();
 	_M_node.deallocate(_M_node._M_data, 1);
 }
-bool __cdecl ReadCityFile_004A58D0(const cRZString &path, cISC4City_004A58D0 **city);
+bool __cdecl ReadCityFile_004A58D0(const cRZString &path, cISC4RegionalCity **city);
 extern const char *gCityFileExtension_004A58D0;
 
 //@@block 004A58D0
@@ -108,13 +56,13 @@ void __cdecl LoadCitiesFromDirectory_004A58D0(CityList_004A58D0 *list, cRZString
 			if (ext == gCityFileExtension_004A58D0)
 			{
 				cRZString path(*static_cast<std::string *>(dir) + *static_cast<std::string *>(&entry->name));
-				cISC4City_004A58D0 *city = 0;
+				cISC4RegionalCity *city = 0;
 				if (ReadCityFile_004A58D0(path, &city))
 				{
 					if (!cRZFile::CheckAttributes(path, 2))
 						cRZFile::SetAttributes(path, 2, true);
-					list->push_back(cRZAutoRefCount<cISC4City_004A58D0>(city));
-					city->SetPath(path);
+					list->push_back(cRZAutoRefCount<cISC4RegionalCity>(city));
+					city->SetCitySaveFilePath(path);
 					city->Release();
 				}
 			}
@@ -146,8 +94,8 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj); virtual uint32_t AddRef(); virtual uint32_t Release();
 	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
 	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void InsertCity(cISC4City_004A58D0 *city);   // +0x30
-	bool Overlaps(cISC4City_004A58D0 *city);             // 0x4A4970
+	virtual void InsertCity(cISC4RegionalCity *city);   // +0x30
+	bool Overlaps(cISC4RegionalCity *city);             // 0x4A4970
 	void LoadCities();
 
 	char pad_0x04[0x1c];
@@ -169,12 +117,12 @@ void cSC4Region::LoadCities()
 	CityList_004A58D0::iterator it = cities.begin();
 	while (it != cities.end())
 	{
-		cISC4City_004A58D0 *city = (*it).p;
+		cISC4RegionalCity *city = (*it).p;
 		if (!Overlaps(city))
 		{
 			int x, z, w, h;
-			city->GetPosition(&x, &z);
-			city->GetSize(&w, &h);
+			city->GetPosition(x, z);
+			city->GetCitySize(w, h);
 			for (std::vector<CityLocation>::iterator location = locations.begin(); location != locations.end(); ++location)
 			{
 				if ((uint32_t)((z - location->z) | (x - location->x)) < (uint32_t)(1 << location->sizeShift))

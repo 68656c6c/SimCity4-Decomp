@@ -2,51 +2,12 @@
 #include <new>
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4BuildingOccupant.h"
 #include "gzcom.h"
 #include "cISC4Occupant.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 
-cIGZFramework *RZGetFramework();
-struct AllocHold_0042A700 { cIGZAllocatorService *p; ~AllocHold_0042A700(); };   // 0x411870
-extern cIGZAllocatorService *gOccupantAllocService_0042A700;   // 0xB207E4
-
-template <class T> class OccupantAlloc_0042A700
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef OccupantAlloc_0042A700<U> other; };
-	OccupantAlloc_0042A700() {}
-	OccupantAlloc_0042A700(const OccupantAlloc_0042A700 &) {}
-	template <class U> OccupantAlloc_0042A700(const OccupantAlloc_0042A700<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_0042A700()
-	{
-		if (gOccupantAllocService_0042A700 == 0)
-		{
-			AllocHold_0042A700 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gOccupantAllocService_0042A700 = hold.p;
-		}
-		return gOccupantAllocService_0042A700;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_0042A700()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_0042A700()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const OccupantAlloc_0042A700<T> &, const OccupantAlloc_0042A700<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const OccupantAlloc_0042A700<T> &, const OccupantAlloc_0042A700<U> &) { return false; }
-
-typedef std::list<cISC4Occupant *, OccupantAlloc_0042A700<cISC4Occupant *> > OccupantList_0042A700;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_0042A700;
 struct cISC4OccupantManager_0042A700
 {
 	virtual void vfn_0x0_0042A700(); virtual void vfn_0x4_0042A700(); virtual void vfn_0x8_0042A700(); virtual void vfn_0xc_0042A700(); virtual void vfn_0x10_0042A700(); virtual void vfn_0x14_0042A700(); virtual void vfn_0x18_0042A700(); virtual void vfn_0x1c_0042A700(); virtual void vfn_0x20_0042A700(); virtual void vfn_0x24_0042A700(); virtual void vfn_0x28_0042A700(); virtual void vfn_0x2c_0042A700(); virtual void vfn_0x30_0042A700(); virtual void vfn_0x34_0042A700(); virtual void vfn_0x38_0042A700(); virtual void vfn_0x3c_0042A700(); virtual void vfn_0x40_0042A700(); virtual void vfn_0x44_0042A700(); virtual void vfn_0x48_0042A700(); virtual void vfn_0x4c_0042A700(); virtual void vfn_0x50_0042A700(); virtual void vfn_0x54_0042A700(); virtual void vfn_0x58_0042A700(); virtual void vfn_0x5c_0042A700(); virtual void vfn_0x60_0042A700(); virtual void vfn_0x64_0042A700(); virtual void vfn_0x68_0042A700(); virtual void vfn_0x6c_0042A700(); virtual void vfn_0x70_0042A700(); virtual void vfn_0x74_0042A700(); virtual void vfn_0x78_0042A700(); virtual void vfn_0x7c_0042A700(); virtual void vfn_0x80(); virtual void vfn_0x84_0042A700(); virtual void vfn_0x88_0042A700(); virtual void vfn_0x8c_0042A700(); virtual void vfn_0x90_0042A700(); virtual void vfn_0x94_0042A700();

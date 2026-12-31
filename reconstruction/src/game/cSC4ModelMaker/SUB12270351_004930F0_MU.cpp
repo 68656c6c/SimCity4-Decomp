@@ -4,50 +4,11 @@
 #include <new>
 #include <list>
 #include <vector>
+#include "cGZAllocatorServiceSTLAllocator.h"
 #pragma intrinsic(fabs)
 #include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "gzcom.h"
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_004930F0 { cIGZAllocatorService *p; ~AllocHold_004930F0(); };   // 0x411870
-extern cIGZAllocatorService *DAT_00b207e4_004930F0;   // 0xB207E4
-
-template <class T> class ListAlloc_004930F0
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_004930F0<U> other; };
-	ListAlloc_004930F0() {}
-	ListAlloc_004930F0(const ListAlloc_004930F0 &) {}
-	template <class U> ListAlloc_004930F0(const ListAlloc_004930F0<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_004930F0()
-	{
-		if (DAT_00b207e4_004930F0 == 0)
-		{
-			AllocHold_004930F0 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			DAT_00b207e4_004930F0 = hold.p;
-		}
-		return DAT_00b207e4_004930F0;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_004930F0()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_004930F0()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_004930F0<T> &, const ListAlloc_004930F0<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_004930F0<T> &, const ListAlloc_004930F0<U> &) { return false; }
 
 #define VFN4_004930F0(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
 
@@ -104,7 +65,7 @@ public:
 	virtual bool vfn_0x0C_2_004930F0(uint32_t type);
 	std::vector<uint32_t> types;                          // +0x0c
 };
-typedef std::list<cISC4Occupant_004930F0 *, ListAlloc_004930F0<cISC4Occupant_004930F0 *> > OccupantList_004930F0;
+typedef std::list<cISC4Occupant_004930F0 *, cGZAllocatorServiceSTLAllocator<cISC4Occupant_004930F0 *> > OccupantList_004930F0;
 class cISC4OccupantManager_004930F0
 {
 public:

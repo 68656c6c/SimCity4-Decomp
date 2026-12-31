@@ -4,50 +4,11 @@
 #include <new>
 #include <math.h>
 #include <stddef.h>
+#include "cGZAllocatorServiceSTLAllocator.h"
 #pragma intrinsic(sqrt, fabs)
 #include "cRZRandom.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4City.h"
 #include "cISTETerrain.h"
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_0053AC50 { cIGZAllocatorService *p; ~AllocHold_0053AC50(); };   // 0x411870
-extern cIGZAllocatorService *DAT_00b207e4_0053AC50;
-
-template <class T> class ListAlloc_0053AC50
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_0053AC50<U> other; };
-	ListAlloc_0053AC50() {}
-	ListAlloc_0053AC50(const ListAlloc_0053AC50 &) {}
-	template <class U> ListAlloc_0053AC50(const ListAlloc_0053AC50<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_0053AC50()
-	{
-		if (DAT_00b207e4_0053AC50 == 0)
-		{
-			AllocHold_0053AC50 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			DAT_00b207e4_0053AC50 = hold.p;
-		}
-		return DAT_00b207e4_0053AC50;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_0053AC50()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_0053AC50()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_0053AC50<T> &, const ListAlloc_0053AC50<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_0053AC50<T> &, const ListAlloc_0053AC50<U> &) { return false; }
 
 extern float DAT_00b22898_0053AC50;   // coordinate of a point that was not set yet
 
@@ -80,7 +41,7 @@ public:
 	virtual void vfn_0x24_0053AC50();
 	virtual void GetBoundingBox(cS3DVector3_0053AC50 &minimum, cS3DVector3_0053AC50 &maximum);             // +0x28
 };
-typedef std::list<cISC4Occupant_0053AC50 *, ListAlloc_0053AC50<cISC4Occupant_0053AC50 *> > OccupantList_0053AC50;
+typedef std::list<cISC4Occupant_0053AC50 *, cGZAllocatorServiceSTLAllocator<cISC4Occupant_0053AC50 *> > OccupantList_0053AC50;
 
 class cISC4OccupantManager_0053AC50
 {

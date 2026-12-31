@@ -9,50 +9,11 @@
 #include "gzcom.h"
 #include "cISC4Occupant.h"
 #include "cISC4CitySituationAdvice.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_0052AD00 { cIGZAllocatorService *p; ~AllocHold_0052AD00(); };   // 0x411870
-extern cIGZAllocatorService *gAllocatorService_0052AD00;   // 0xB207E4
-
-template <class T> class ListAlloc_0052AD00
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_0052AD00<U> other; };
-	ListAlloc_0052AD00() {}
-	ListAlloc_0052AD00(const ListAlloc_0052AD00 &) {}
-	template <class U> ListAlloc_0052AD00(const ListAlloc_0052AD00<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_0052AD00()
-	{
-		if (gAllocatorService_0052AD00 == 0)
-		{
-			AllocHold_0052AD00 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gAllocatorService_0052AD00 = hold.p;
-		}
-		return gAllocatorService_0052AD00;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_0052AD00()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_0052AD00()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_0052AD00<T> &, const ListAlloc_0052AD00<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_0052AD00<T> &, const ListAlloc_0052AD00<U> &) { return false; }
+#include "cGZAllocatorServiceSTLAllocator.h"
 
 extern float gZeroF_0052AD00;                                 // 0xB227E0
 float LengthOfLineSquared_0052AD00(const cS3DVector3 &a, const cS3DVector3 &b);   // 0x5D6F90
-typedef std::list<cISC4Occupant *, ListAlloc_0052AD00<cISC4Occupant *> > OccupantList_0052AD00;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_0052AD00;
 class cISC4Automaton_0052AD00 : public cIGZUnknown
 {
 public:

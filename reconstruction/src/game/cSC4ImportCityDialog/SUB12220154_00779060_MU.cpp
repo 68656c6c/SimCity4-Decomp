@@ -6,50 +6,14 @@
 #include <list>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cIGZWin.h"
 #include "cISC4App.h"
 
 #include <new>
 #include "cRZRect.h"
-cIGZFramework *RZGetFramework();
-struct AllocHold_00779060 { cIGZAllocatorService *p; ~AllocHold_00779060(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService_00779060;   // 0xB207E0
+#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4RegionalCity.h"
 
-template <class T> class ListAlloc_00779060
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_00779060<U> other; };
-	ListAlloc_00779060() {}
-	ListAlloc_00779060(const ListAlloc_00779060 &) {}
-	template <class U> ListAlloc_00779060(const ListAlloc_00779060<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_00779060()
-	{
-		if (gListAllocService_00779060 == 0)
-		{
-			AllocHold_00779060 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_00779060 = hold.p;
-		}
-		return gListAllocService_00779060;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00779060()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00779060()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_00779060<T> &, const ListAlloc_00779060<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_00779060<T> &, const ListAlloc_00779060<U> &) { return false; }
 
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -57,8 +21,7 @@ template <class T, class U> inline bool operator!=(const ListAlloc_00779060<T> &
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 
-struct cISC4City_00779060 { V1 virtual uint32_t AddRef(); virtual uint32_t Release(); V1 virtual void vfn_0x10(); };
-typedef std::list<cRZAutoRefCount<cISC4City_00779060>, ListAlloc_00779060<cRZAutoRefCount<cISC4City_00779060> > > CityList_00779060;   // clear(): 0x411DF0
+typedef std::list<cRZAutoRefCount<cISC4RegionalCity>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4RegionalCity> > > CityList_00779060;   // clear(): 0x411DF0
 
 // localized text looked up by resource key
 class cSLBuffer_00779060 {
@@ -180,7 +143,7 @@ void cSC4ImportCityDialog_00779060::GZOnAttach()
 	AddCities_00779060(tree, cities, downloads, -1, true);
 	CityList_00779060::iterator end = cities.end();
 	for (CityList_00779060::iterator city = cities.begin(); city != end; ++city)
-		(*city)->vfn_0x10();
+		(*city)->Shutdown();
 }
 #pragma code_seg()
 // submitted: noratheexplora; model Claude Opus 5.6
