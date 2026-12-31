@@ -5,48 +5,8 @@
 #include "gzcom.h"
 #include "cS3DVector3.h"
 #include "cRZRandom.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4OccupantManager.h"
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_00545840 { cIGZAllocatorService *p; ~AllocHold_00545840(); };   // 0x411870
-extern cIGZAllocatorService *DAT_00b207e4_00545840;
-
-// STLport allocator over the game's allocator service
-template <class T> class ListAlloc_00545840
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_00545840<U> other; };
-	ListAlloc_00545840() {}
-	ListAlloc_00545840(const ListAlloc_00545840 &) {}
-	template <class U> ListAlloc_00545840(const ListAlloc_00545840<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_00545840()
-	{
-		if (DAT_00b207e4_00545840 == 0)
-		{
-			AllocHold_00545840 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			DAT_00b207e4_00545840 = hold.p;
-		}
-		return DAT_00b207e4_00545840;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00545840()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00545840()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_00545840<T> &, const ListAlloc_00545840<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_00545840<T> &, const ListAlloc_00545840<U> &) { return false; }
+#include "cGZAllocatorServiceSTLAllocator.h"
 
 extern float DAT_00b228dc_00545840;   // fill value of an unset vector component
 // a running sum in the order y, z, x, as in 006C35F0: the original adds the squares in this order (0x005459CF), and
@@ -69,7 +29,7 @@ public:
 	virtual void vfn_0x1c_00545840();
 	virtual void GetPosition(cS3DVector3 *position);   // 0x20
 };
-typedef std::list<cISC4Occupant_00545840 *, ListAlloc_00545840<cISC4Occupant_00545840 *> > cOccupantList_00545840;
+typedef std::list<cISC4Occupant_00545840 *, cGZAllocatorServiceSTLAllocator<cISC4Occupant_00545840 *> > cOccupantList_00545840;
 extern cISC4OccupantManager *DAT_00b43d0c_00545840;
 
 extern cRZRandomSuper DAT_00b21d78_00545840;

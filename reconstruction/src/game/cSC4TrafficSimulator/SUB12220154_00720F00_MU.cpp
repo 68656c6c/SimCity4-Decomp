@@ -7,46 +7,8 @@
 #include <new>
 #include "cRZRect.h"
 #include "cRZTimer.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_00720F00 { cIGZAllocatorService *p; ~AllocHold_00720F00(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService_00720F00;   // 0xB207DC
-
-template <class T> class ListAlloc_00720F00
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_00720F00<U> other; };
-	ListAlloc_00720F00() {}
-	ListAlloc_00720F00(const ListAlloc_00720F00 &) {}
-	template <class U> ListAlloc_00720F00(const ListAlloc_00720F00<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_00720F00()
-	{
-		if (gListAllocService_00720F00 == 0)
-		{
-			AllocHold_00720F00 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_00720F00 = hold.p;
-		}
-		return gListAllocService_00720F00;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00720F00()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00720F00()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_00720F00<T> &, const ListAlloc_00720F00<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_00720F00<T> &, const ListAlloc_00720F00<U> &) { return false; }
+#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4NeighborConnection.h"
 
 struct CellPosition_00720F00 {
 	int x, z;
@@ -72,18 +34,14 @@ struct CellIterator_00720F00 {
 	}
 };
 
-struct cISC4Occupant {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14();
-    virtual void GetCell(int *cellX, int *cellZ); };   // +0x18
-typedef std::list<cISC4Occupant *, ListAlloc_00720F00<cISC4Occupant *> > OccupantList_00720F00;
+typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborConnection> > > ConnectionList_00720F00;
 struct cISC4TransitManager_00720F00 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
     virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void vfn_0x40();
-    virtual void GetOccupants(int kind, OccupantList_00720F00 &occupants); };   // +0x44
+    virtual void GetConnectionsOfType(int32_t type, ConnectionList_00720F00 &connections); };   // +0x44
 extern cISC4TransitManager_00720F00 *gB43D8C_00720F00;
 
 struct cISC4Demand {
@@ -360,13 +318,13 @@ bool cSC4TrafficSimulator_00720F00::DoStep(uint32_t timeLimit)
 					}
 				}
 				cells.clear();
-				OccupantList_00720F00 occupants;
-				gB43D8C_00720F00->GetOccupants(9, occupants);
-				OccupantList_00720F00::iterator occupantEnd = occupants.end();
-				for (OccupantList_00720F00::iterator occupant = occupants.begin(); occupant != occupantEnd; ++occupant)
+				ConnectionList_00720F00 connections;
+				gB43D8C_00720F00->GetConnectionsOfType(9, connections);
+				ConnectionList_00720F00::iterator lastConnection = connections.end();
+				for (ConnectionList_00720F00::iterator connection = connections.begin(); connection != lastConnection; ++connection)
 				{
-					int cellX, cellZ;
-					(*occupant)->GetCell(&cellX, &cellZ);
+					int32_t cellX, cellZ;
+					(*connection)->GetConnectionCell(cellX, cellZ);
 					cells.push_back(CellPosition_00720F00(cellX, cellZ));
 				}
 				currentGroup = groups.begin();

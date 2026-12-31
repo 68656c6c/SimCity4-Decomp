@@ -8,12 +8,12 @@
 #include "cRZRandom.h"
 #include "cRZDate.h"
 #include "cRZTimer.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cIGZMessageServer.h"
 #include "cIGZMessageTarget.h"
 #include "cISC4City.h"
 #include "cISC4LotManager.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4NeighborConnection.h"
 
 struct tLotCursor_0071E7E0;
 class cRefCounted_0071E7E0
@@ -23,45 +23,8 @@ public:
 	virtual uint32_t AddRef();                       // +0x04
 	virtual uint32_t Release();                      // +0x08
 };
-cIGZFramework *RZGetFramework();
-struct AllocHold_0071E7E0 { cIGZAllocatorService *p; ~AllocHold_0071E7E0(); };   // 0x411870
-extern cIGZAllocatorService *gConnectionListAllocService_0071E7E0;   // 0xB207DC
-template <class T> class ConnectionListAlloc_0071E7E0
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ConnectionListAlloc_0071E7E0<U> other; };
-	ConnectionListAlloc_0071E7E0() {}
-	ConnectionListAlloc_0071E7E0(const ConnectionListAlloc_0071E7E0 &) {}
-	template <class U> ConnectionListAlloc_0071E7E0(const ConnectionListAlloc_0071E7E0<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_0071E7E0()
-	{
-		if (gConnectionListAllocService_0071E7E0 == 0)
-		{
-			AllocHold_0071E7E0 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gConnectionListAllocService_0071E7E0 = hold.p;
-		}
-		return gConnectionListAllocService_0071E7E0;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_0071E7E0()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_0071E7E0()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ConnectionListAlloc_0071E7E0<T> &, const ConnectionListAlloc_0071E7E0<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ConnectionListAlloc_0071E7E0<T> &, const ConnectionListAlloc_0071E7E0<U> &) { return false; }
 
-class cISC4NeighborConnection_0071E7E0;
-typedef std::list<cISC4NeighborConnection_0071E7E0 *, ConnectionListAlloc_0071E7E0<cISC4NeighborConnection_0071E7E0 *> > ConnectionList_0071E7E0;
+typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborConnection> > > ConnectionList_0071E7E0;
 
 // The game's vector takes the fill value of resize() by reference, the build's by value.
 template <class T> class cGameVector_0071E7E0 : public std::vector<T>
@@ -168,7 +131,7 @@ public:
 	virtual void vfn_0x10_0071E7E0(); virtual void vfn_0x14_0071E7E0(); virtual void vfn_0x18_0071E7E0(); virtual void vfn_0x1c_0071E7E0();
 	virtual void vfn_0x20_0071E7E0(); virtual void vfn_0x24_0071E7E0(); virtual void vfn_0x28_0071E7E0(); virtual void vfn_0x2c_0071E7E0();
 	virtual void vfn_0x30_0071E7E0(); virtual void vfn_0x34_0071E7E0(); virtual void vfn_0x38_0071E7E0(); virtual void vfn_0x3c_0071E7E0();
-	virtual void GetConnections(ConnectionList_0071E7E0 &result); // +0x40
+	virtual void GetAllConnections(ConnectionList_0071E7E0 &result); // +0x40
 };
 extern cIGZSerialTargetManager_0071E7E0 *gSerialTargetManager_0071E7E0;   // 0xB43D5C
 extern cIGZMessageServer *gMessageServer_0071E7E0;           // 0xB43CCC
@@ -270,7 +233,7 @@ struct tConnectionCursor_0071E7E0                            // 0x10 bytes
 	{
 		if (!lots)
 			lots = reinterpret_cast<tLotCursor_0071E7E0 *>(gLotManager_0071E7E0->GetSafeLotIterator());
-		gNeighborManager_0071E7E0->GetConnections(connections);
+		gNeighborManager_0071E7E0->GetAllConnections(connections);
 		lots->Restart();
 		current = connections.begin();
 		index = 0;

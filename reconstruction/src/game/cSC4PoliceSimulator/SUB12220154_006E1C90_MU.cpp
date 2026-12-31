@@ -5,54 +5,19 @@
 #include <algorithm>
 #include <string>
 #include "cRZString.h"
-#include "cIGZFramework.h"
 #include "cIGZMessageServer.h"
 #include "cISC4App.h"
 #include "cISC4Occupant.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 
 // List allocator on the game's allocator service (as in submissions/match/0048D800.cpp).
-cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_006E1C90 {
 	virtual void vfn_0x00_006E1C90(); virtual void vfn_0x04_006E1C90(); virtual void vfn_0x08_006E1C90();
 	virtual void *Allocate(uint32_t n);
 	virtual void Deallocate(void *p);
 };
-struct AllocHold_006E1C90 { cIGZAllocatorService_006E1C90 *p; ~AllocHold_006E1C90(); };   // 0x411870
 extern cIGZAllocatorService_006E1C90 *gListAllocService_006E1C90;   // 0xB207E4
 
-template <class T> class ListAlloc_006E1C90
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_006E1C90<U> other; };
-	ListAlloc_006E1C90() {}
-	ListAlloc_006E1C90(const ListAlloc_006E1C90 &) {}
-	template <class U> ListAlloc_006E1C90(const ListAlloc_006E1C90<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_006E1C90 *Service_006E1C90()
-	{
-		if (gListAllocService_006E1C90 == 0)
-		{
-			AllocHold_006E1C90 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_006E1C90 = hold.p;
-		}
-		return gListAllocService_006E1C90;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_006E1C90()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_006E1C90()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_006E1C90<T> &, const ListAlloc_006E1C90<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_006E1C90<T> &, const ListAlloc_006E1C90<U> &) { return false; }
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_006E1C90(n) virtual void vfn_0x##n();
@@ -91,7 +56,7 @@ public:
 extern cISC4App *gSC4App_006E1C90;                            // 0x00B43CEC
 extern const char *kJailbreakSituation_006E1C90;              // 0x00B0D3F4, "jailbreak"
 
-typedef std::list<cISC4Occupant *, ListAlloc_006E1C90<cISC4Occupant *> > tOccupantList_006E1C90;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > tOccupantList_006E1C90;
 class cSC4PoliceSimulator_006E1C90   // TODO(layout)
 {
 public:

@@ -4,50 +4,10 @@
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4City.h"
 #include "gzcom.h"
 #include "cISC4Occupant.h"
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_006A10F0 { cIGZAllocatorService *p; ~AllocHold_006A10F0(); };	// 0x411870
-extern cIGZAllocatorService *gOccupantListAllocService_006A10F0;	// 0xB207E4
-
-// Standard allocator over the framework's allocator service.
-template <class T> class ListAlloc_006A10F0
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_006A10F0<U> other; };
-	ListAlloc_006A10F0() {}
-	ListAlloc_006A10F0(const ListAlloc_006A10F0 &) {}
-	template <class U> ListAlloc_006A10F0(const ListAlloc_006A10F0<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_006A10F0()
-	{
-		if (gOccupantListAllocService_006A10F0 == 0)
-		{
-			AllocHold_006A10F0 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gOccupantListAllocService_006A10F0 = hold.p;
-		}
-		return gOccupantListAllocService_006A10F0;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_006A10F0()->Allocate(n * sizeof(T)); }
-	void deallocate(T *block, size_type) { Service_006A10F0()->Deallocate(block); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *slot, const T &value) { new (slot) T(value); }
-	void destroy(T *slot) { slot->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_006A10F0<T> &, const ListAlloc_006A10F0<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_006A10F0<T> &, const ListAlloc_006A10F0<U> &) { return false; }
+#include "cGZAllocatorServiceSTLAllocator.h"
 
 extern float gVectorDefault_006A10F0;	// 0xB4861C
 __forceinline float Length(const cS3DVector3 &vector)
@@ -58,7 +18,7 @@ __forceinline float Length(const cS3DVector3 &vector)
 	return sqrtf(sum);
 }
 
-typedef std::list<cISC4Occupant *, ListAlloc_006A10F0<cISC4Occupant *> > OccupantList_006A10F0;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_006A10F0;
 
 struct cISC4CrimeSim_006A10F0 : cIGZUnknown
 {

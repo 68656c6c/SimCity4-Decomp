@@ -5,56 +5,13 @@
 #include <new>
 #include "cRZCriticalSection.h"
 #include "cS3DVector3.h"
-#include "cIGZAllocatorService.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4Occupant.h"
 #include "cISC4OccupantFilter.h"
 
-struct cIGZFramework {
-    virtual void vfn_0x00_004A1360(); virtual void vfn_0x04_004A1360(); virtual void vfn_0x08_004A1360(); virtual void vfn_0x0c_004A1360(); virtual void vfn_0x10_004A1360();
-    virtual int GetSystemService(unsigned clsid, unsigned iid, void *out);
-};
-struct AllocHold_004A1360 { cIGZAllocatorService *p; ~AllocHold_004A1360(); };   // 0x411870
-cIGZFramework *__cdecl RZGetFramework();
-extern cIGZAllocatorService *DAT_00b207e4_004A1360;
-
-#define GZALLOC_004A1360(NAME, GLOBAL) \
-template <class T> class NAME \
-{ \
-public: \
-    typedef T value_type; typedef T *pointer; typedef const T *const_pointer; \
-    typedef T &reference; typedef const T &const_reference; \
-    typedef size_t size_type; typedef ptrdiff_t difference_type; \
-    template <class U> struct rebind { typedef NAME<U> other; }; \
-    NAME() {} \
-    NAME(const NAME &) {} \
-    template <class U> NAME(const NAME<U> &) {} \
-    pointer address(reference x) const { return &x; } \
-    const_pointer address(const_reference x) const { return &x; } \
-    static cIGZAllocatorService *Service_004A1360() { \
-        if (GLOBAL == 0) { \
-            AllocHold_004A1360 loc; \
-            loc.p = GLOBAL; \
-            cIGZFramework *fw = RZGetFramework(); \
-            if (fw != 0) \
-                fw->GetSystemService(0x3ae4bea3, 0x3ae4beab, &loc); \
-            GLOBAL = loc.p; \
-        } \
-        return GLOBAL; \
-    } \
-    T *allocate(size_type n, const void * = 0) { return (T *)Service_004A1360()->Allocate(n * sizeof(T)); } \
-    void deallocate(T *p, size_type) { Service_004A1360()->Deallocate(p); } \
-    size_type max_size() const { return 0x0fffffff; } \
-    void construct(T *p, const T &v) { new (p) T(v); } \
-    void destroy(T *p) { p->~T(); } \
-}; \
-template <class T, class U> inline bool operator==(const NAME<T> &, const NAME<U> &) { return true; } \
-template <class T, class U> inline bool operator!=(const NAME<T> &, const NAME<U> &) { return false; }
-
-GZALLOC_004A1360(ListAlloc, DAT_00b207e4_004A1360)
-
 typedef bool (__cdecl *OccupantCallback)(cISC4Occupant *occupant, void *context);
 typedef std::list<unsigned> Cell_004A1360;
-typedef std::list<cISC4Occupant *, ListAlloc<cISC4Occupant *> > OccupantList_004A1360;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_004A1360;
 // Set of occupants already seen during a multi-cell walk (constructor 0x49fa80).
 struct VisitedSet_004A1360 {
     struct Entry_004A1360 { Entry_004A1360 *next; unsigned key; };

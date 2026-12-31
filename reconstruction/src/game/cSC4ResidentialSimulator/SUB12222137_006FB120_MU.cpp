@@ -5,54 +5,19 @@
 #include <vector>
 #include <algorithm>
 #include "cISC4Occupant.h"
-#include "cIGZFramework.h"
 #include "cISC4BudgetSimulator.h"
 #include "cISCPropertyHolder.h"
 #include "cISC4LineItem.h"
 #include "cISC4DepartmentBudget.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 
-cIGZFramework *RZGetFramework();
 struct cIGZAllocatorService_006FB120 {
 	virtual void vfn_0x00_006FB120(); virtual void vfn_0x04_006FB120(); virtual void vfn_0x08_006FB120();
 	virtual void *Allocate(uint32_t n);
 	virtual void Deallocate(void *p);
 };
-struct AllocHold_006FB120 { cIGZAllocatorService_006FB120 *p; ~AllocHold_006FB120(); };   // 0x411870
 extern cIGZAllocatorService_006FB120 *gListAllocService_006FB120;   // 0xB207E4
 
-template <class T> class ListAlloc_006FB120
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_006FB120<U> other; };
-	ListAlloc_006FB120() {}
-	ListAlloc_006FB120(const ListAlloc_006FB120 &) {}
-	template <class U> ListAlloc_006FB120(const ListAlloc_006FB120<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService_006FB120 *Service_006FB120()
-	{
-		if (gListAllocService_006FB120 == 0)
-		{
-			AllocHold_006FB120 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_006FB120 = hold.p;
-		}
-		return gListAllocService_006FB120;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_006FB120()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_006FB120()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_006FB120<T> &, const ListAlloc_006FB120<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_006FB120<T> &, const ListAlloc_006FB120<U> &) { return false; }
 
 bool GetPropertyValue_006FB120(cISCPropertyHolder *holder, uint32_t id, float &value);      // 0x005FD4F0
 bool GetPropertyValue_006FB120(cISCPropertyHolder *holder, uint32_t id, uint32_t &value);   // 0x005FD480
@@ -87,7 +52,7 @@ struct BudgetItem
 	BudgetItem() : fundingRatio_006FB120(0.0f) {}
 };
 
-typedef std::list<cISC4Occupant *, ListAlloc_006FB120<cISC4Occupant *> > tOccupantList_006FB120;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > tOccupantList_006FB120;
 
 class cSC4ResidentialSimulator_006FB120
 {
