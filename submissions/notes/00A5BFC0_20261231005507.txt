@@ -1,0 +1,1 @@
+00A5BFC0	noratheexplora	The exact text needs only one cast: with size_t level, used = level = m = 0, position = Position(level) (inline double Position(int level)) one row is left, the loop test: level < 4 is jae there, the binary has jge. So the one detail without support is a signed test of an unsigned counter. 180 forms. Claude Opus 5.6
