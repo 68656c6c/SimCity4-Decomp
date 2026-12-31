@@ -38942,7 +38942,7 @@
 00000000 X ?FUN_00842010@@YAXPBIHUcGZBufferSurfaceDesc@@1UcSpanImageInfo@@@Z  # src/game/_unsorted/SUB12300940_00842010_MU.cpp
 00000000 X ?RZSplitPath@@YA_NPBDPAY0BAE@DPAH@Z  # src/o1/_unsorted/SUB12300940_00917D1A_M.cpp
 00000000 X ?ForEachOccupantInBox@cSC4OccupantManager_0049D8B0@@QAE_NP6A_NPAVcISC4Occupant@@PAX@Z1PBUcS3DVector3@@3PAVcISC4OccupantFilter@@@Z  # src/game/std/SUB12262113_004A0670_MU.cpp
-00000000 X ?GetOccupantsInBox@cSC4OccupantManager_0049D8B0@@QAE_NAAV?$list@PAVcISC4Occupant@@V?$ListAlloc_0049D8B0@PAVcISC4Occupant@@@@@_STL@@PBUcS3DVector3@@1PAVcISC4OccupantFilter@@I@Z  # src/game/std/SUB12262113_004A0670_MU.cpp
+00000000 X ?GetOccupantsInBox@cSC4OccupantManager_0049D8B0@@QAE_NAAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@PBUcS3DVector3@@1PAVcISC4OccupantFilter@@I@Z  # src/game/std/SUB12262113_004A0670_MU.cpp
 00000000 X ?CompressRegion@cSC4ZoneDeveloper@@QAEXAAPAVcSC4CellRegion@@@Z  # src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
 00000000 X ?CreateLot@cSC4ZoneDeveloper@@UAE_NHHHHIPAPAVcISC4Lot@@HHH@Z  # src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
 00000000 X ?CreateLotRemnants@cSC4ZoneDeveloper@@QAE_NHHHHI@Z  # src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp

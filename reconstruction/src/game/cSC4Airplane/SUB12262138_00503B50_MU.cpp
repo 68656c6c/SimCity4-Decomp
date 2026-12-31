@@ -5,50 +5,11 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4City.h"
 #include "cISC4Occupant.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 
-cIGZFramework *RZGetFramework();
-struct AllocHold_00503B50 { cIGZAllocatorService *p; ~AllocHold_00503B50(); };   // 0x411870
-extern cIGZAllocatorService *DAT_00b207e4_00503B50;   // 0xB207E4
-
-template <class T> class ListAlloc_00503B50
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_00503B50<U> other; };
-	ListAlloc_00503B50() {}
-	ListAlloc_00503B50(const ListAlloc_00503B50 &) {}
-	template <class U> ListAlloc_00503B50(const ListAlloc_00503B50<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_00503B50()
-	{
-		if (DAT_00b207e4_00503B50 == 0)
-		{
-			AllocHold_00503B50 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			DAT_00b207e4_00503B50 = hold.p;
-		}
-		return DAT_00b207e4_00503B50;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00503B50()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00503B50()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_00503B50<T> &, const ListAlloc_00503B50<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_00503B50<T> &, const ListAlloc_00503B50<U> &) { return false; }
-
-typedef std::list<cISC4Occupant *, ListAlloc_00503B50<cISC4Occupant *> > OccupantList_00503B50;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_00503B50;
 
 class cISC4OccupantManager
 {

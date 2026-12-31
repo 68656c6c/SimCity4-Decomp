@@ -9,7 +9,7 @@ R ?AddRef@cSC4OccupantFilter_007A1A00@@W3AEIXZ
 R ?Release@cSC4OccupantFilter_007A1A00@@W3AEIXZ
 R ??1Highlight_007A1A00@@QAE@XZ
 R ??4?$cRZAutoRefCount@UcISC4Effect_007A1A00@@@@QAEAAV0@ABV0@@Z
-R ?clear@?$_List_base@PAUcISC4Occupant_007A1A00@@V?$ListAlloc_007A1A00@PAUcISC4Occupant_007A1A00@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@PAUcISC4Occupant_007A1A00@@V?$cGZAllocatorServiceSTLAllocator@PAUcISC4Occupant_007A1A00@@@@@_STL@@QAEXXZ
 R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
 R ?insert@?$multiset@UHighlight_007A1A00@@U?$less@UHighlight_007A1A00@@@_STL@@V?$allocator@UHighlight_007A1A00@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@UHighlight_007A1A00@@U?$_Const_traits@UHighlight_007A1A00@@@_STL@@@2@ABUHighlight_007A1A00@@@Z
 R __real@4030000000000000

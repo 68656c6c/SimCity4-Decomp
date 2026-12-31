@@ -41217,7 +41217,7 @@
 00842010 F8 text  # ?FUN_00842010@@YAXPBIHUcGZBufferSurfaceDesc@@1UcSpanImageInfo@@@Z  src/game/_unsorted/SUB12300940_00842010_MU.cpp
 00917D1A 162 text  # ?RZSplitPath@@YA_NPBDPAY0BAE@DPAH@Z  src/o1/_unsorted/SUB12300940_00917D1A_M.cpp
 0049D8B0 50 text  # ?BoxesOverlap_0049D8B0@@YA_NABUcS3DVector3@@000@Z  src/game/std/SUB12262113_004A0670_MU.cpp
-004A0670 3F9 text  # ?GetOccupantsInBox@cSC4OccupantManager_0049D8B0@@QAE_NAAV?$list@PAVcISC4Occupant@@V?$ListAlloc_0049D8B0@PAVcISC4Occupant@@@@@_STL@@PBUcS3DVector3@@1PAVcISC4OccupantFilter@@I@Z  src/game/std/SUB12262113_004A0670_MU.cpp
+004A0670 3F9 text  # ?GetOccupantsInBox@cSC4OccupantManager_0049D8B0@@QAE_NAAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@PBUcS3DVector3@@1PAVcISC4OccupantFilter@@I@Z  src/game/std/SUB12262113_004A0670_MU.cpp
 004A0D70 5ED text  # ?ForEachOccupantInBox@cSC4OccupantManager_0049D8B0@@QAE_NP6A_NPAVcISC4Occupant@@PAX@Z1PBUcS3DVector3@@3PAVcISC4OccupantFilter@@@Z  src/game/std/SUB12262113_004A0670_MU.cpp
 0072CB90 20E text  # ?CreateParcellizableRegion@cSC4ZoneDeveloper@@QAEPAVcSC4CellRegion@@ABV2@@Z  src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
 0072AF30 24F text  # ?CompressRegion@cSC4ZoneDeveloper@@QAEXAAPAVcSC4CellRegion@@@Z  src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp

@@ -3,48 +3,9 @@
 #include <list>
 #include <map>
 #include <vector>
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISTETerrain.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 #pragma intrinsic(abs)
-
-cIGZFramework *RZGetFramework();
-struct AllocHold { cIGZAllocatorService *p; ~AllocHold(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService_00B207E4;   // 0xB207E4
-
-template <class T> class ListAlloc
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc<U> other; };
-	ListAlloc() {}
-	ListAlloc(const ListAlloc &) {}
-	template <class U> ListAlloc(const ListAlloc<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service()
-	{
-		if (gListAllocService_00B207E4 == 0)
-		{
-			AllocHold hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_00B207E4 = hold.p;
-		}
-		return gListAllocService_00B207E4;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc<T> &, const ListAlloc<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc<T> &, const ListAlloc<U> &) { return false; }
 
 struct cPoint
 {
@@ -55,7 +16,7 @@ struct cPoint
 struct cCellPosition { uint32_t x, z; };                          // unsigned: 0x00632580 compares them with jb
 struct cSegment { uint32_t first, last; int field_0x08; };       // the cells of one row
 class cISC4Occupant;
-typedef std::list<cISC4Occupant *, ListAlloc<cISC4Occupant *> > tOccupantList;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > tOccupantList;
 class cISC4OccupantManager
 {
 public:

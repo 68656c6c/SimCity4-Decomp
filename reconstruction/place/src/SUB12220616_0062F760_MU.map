@@ -5,10 +5,10 @@ R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
 R ??$min@M@_STL@@YAABMABM0@Z
 R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
-R ?clear@?$_List_base@PAVcISC4Occupant@@V?$ListAlloc@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
 R ??0?$_Vector_base@IV?$allocator@I@_STL@@@_STL@@QAE@IABV?$allocator@I@1@@Z
 R ?ExtendRows@cSC4NetworkTool@@AAE_NHAAH0H@Z
-R ??1?$_List_base@PAVcISC4Occupant@@V?$ListAlloc@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
+R ??1?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
 R ??$__uninitialized_copy@PBIPAI@_STL@@YAPAIPBI0PAIABU__true_type@0@@Z
 R ?erase@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEPAIPAI0@Z
 R ?find@?$_Rb_tree@HU?$pair@$$CBHUtPattern@@@_STL@@U?$_Select1st@U?$pair@$$CBHUtPattern@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHUtPattern@@@_STL@@@2@@_STL@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBHUtPattern@@@_STL@@U?$_Const_traits@U?$pair@$$CBHUtPattern@@@_STL@@@2@@2@ABH@Z

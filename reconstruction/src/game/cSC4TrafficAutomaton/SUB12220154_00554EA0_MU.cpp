@@ -3,54 +3,15 @@
 #include <new>
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4City.h"
 #include "cISC4NeighborConnection.h"
 #include "cISC4TrafficSimulator.h"
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_00554EA0 { cIGZAllocatorService *p; ~AllocHold_00554EA0(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService_00554EA0;   // 0xB207DC
-
-template <class T> class ListAlloc_00554EA0
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_00554EA0<U> other; };
-	ListAlloc_00554EA0() {}
-	ListAlloc_00554EA0(const ListAlloc_00554EA0 &) {}
-	template <class U> ListAlloc_00554EA0(const ListAlloc_00554EA0<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_00554EA0()
-	{
-		if (gListAllocService_00554EA0 == 0)
-		{
-			AllocHold_00554EA0 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_00554EA0 = hold.p;
-		}
-		return gListAllocService_00554EA0;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00554EA0()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00554EA0()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_00554EA0<T> &, const ListAlloc_00554EA0<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_00554EA0<T> &, const ListAlloc_00554EA0<U> &) { return false; }
+#include "cGZAllocatorServiceSTLAllocator.h"
 
 struct CellRect_00554EA0 { int left, top, right, bottom; };
 struct RouteStep_00554EA0 { char data[3]; };
 typedef std::deque<RouteStep_00554EA0> Route_00554EA0;
-typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, ListAlloc_00554EA0<cRZAutoRefCount<cISC4NeighborConnection> > > ConnectionList_00554EA0;
+typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborConnection> > > ConnectionList_00554EA0;
 struct cISC4PathFinder_00554EA0
 {
 	virtual void vfn_0x00_00554EA0(); virtual uint32_t AddRef(); virtual uint32_t Release();

@@ -6,47 +6,8 @@
 #include <vector>
 #include <hash_map>
 #include "cS3DVector3.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4Occupant.h"
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_00584BB0 { cIGZAllocatorService *p; ~AllocHold_00584BB0(); };   // 0x411870
-extern cIGZAllocatorService *DAT_00b207e4_00584BB0;   // 0xB207E4
-
-template <class T> class ListAlloc_00584BB0
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_00584BB0<U> other; };
-	ListAlloc_00584BB0() {}
-	ListAlloc_00584BB0(const ListAlloc_00584BB0 &) {}
-	template <class U> ListAlloc_00584BB0(const ListAlloc_00584BB0<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_00584BB0()
-	{
-		if (DAT_00b207e4_00584BB0 == 0)
-		{
-			AllocHold_00584BB0 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			DAT_00b207e4_00584BB0 = hold.p;
-		}
-		return DAT_00b207e4_00584BB0;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00584BB0()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00584BB0()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_00584BB0<T> &, const ListAlloc_00584BB0<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_00584BB0<T> &, const ListAlloc_00584BB0<U> &) { return false; }
+#include "cGZAllocatorServiceSTLAllocator.h"
 
 extern float gDefaultCoordinate_00584BB0;   // 0xB22C34
 struct Vec2_00584BB0
@@ -56,7 +17,7 @@ struct Vec2_00584BB0
 	Vec2_00584BB0(float x_, float z_) : x(x_), z(z_) {}
 	Vec2_00584BB0 &operator=(const Vec2_00584BB0 &other) { x = other.x; z = other.z; return *this; }
 };
-typedef std::list<cISC4Occupant *, ListAlloc_00584BB0<cISC4Occupant *> > OccupantList_00584BB0;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_00584BB0;
 struct cISC4OccupantManager_00584BB0
 {
 	virtual void vfn_0x00_00584BB0(); virtual void vfn_0x04_00584BB0(); virtual void vfn_0x08_00584BB0(); virtual void vfn_0x0c_00584BB0(); virtual void vfn_0x10_00584BB0(); virtual void vfn_0x14_00584BB0(); virtual void vfn_0x18_00584BB0(); virtual void vfn_0x1c_00584BB0(); virtual void vfn_0x20_00584BB0(); virtual void vfn_0x24_00584BB0(); virtual void vfn_0x28_00584BB0(); virtual void vfn_0x2c_00584BB0(); virtual void vfn_0x30_00584BB0(); virtual void vfn_0x34_00584BB0(); virtual void vfn_0x38_00584BB0(); virtual void vfn_0x3c_00584BB0(); virtual void vfn_0x40_00584BB0(); virtual void vfn_0x44_00584BB0(); virtual void vfn_0x48_00584BB0(); virtual void vfn_0x4c_00584BB0(); virtual void vfn_0x50_00584BB0(); virtual void vfn_0x54_00584BB0(); virtual void vfn_0x58_00584BB0(); virtual void vfn_0x5c_00584BB0(); virtual void vfn_0x60_00584BB0(); virtual void vfn_0x64_00584BB0(); virtual void vfn_0x68_00584BB0(); virtual void vfn_0x6c_00584BB0(); virtual void vfn_0x70_00584BB0(); virtual void vfn_0x74_00584BB0(); virtual void vfn_0x78_00584BB0(); virtual void vfn_0x7c_00584BB0(); virtual void vfn_0x80_00584BB0(); virtual void vfn_0x84_00584BB0(); virtual void vfn_0x88_00584BB0(); virtual void vfn_0x8c_00584BB0(); virtual void vfn_0x90_00584BB0();

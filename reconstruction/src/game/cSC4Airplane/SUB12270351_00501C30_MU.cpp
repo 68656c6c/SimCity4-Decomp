@@ -4,50 +4,11 @@
 #include <new>
 #include <math.h>
 #include <stddef.h>
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4City.h"
 #include "cISC4Occupant.h"
 #pragma intrinsic(sqrt, fabs, acos)
 #include "cISTETerrain.h"
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_00501C30 { cIGZAllocatorService *p; ~AllocHold_00501C30(); };   // 0x411870
-extern cIGZAllocatorService *DAT_00b207e4_00501C30;   // 0xB207E4
-
-template <class T> class ListAlloc_00501C30
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_00501C30<U> other; };
-	ListAlloc_00501C30() {}
-	ListAlloc_00501C30(const ListAlloc_00501C30 &) {}
-	template <class U> ListAlloc_00501C30(const ListAlloc_00501C30<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_00501C30()
-	{
-		if (DAT_00b207e4_00501C30 == 0)
-		{
-			AllocHold_00501C30 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			DAT_00b207e4_00501C30 = hold.p;
-		}
-		return DAT_00b207e4_00501C30;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00501C30()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00501C30()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_00501C30<T> &, const ListAlloc_00501C30<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_00501C30<T> &, const ListAlloc_00501C30<U> &) { return false; }
+#include "cGZAllocatorServiceSTLAllocator.h"
 
 extern float DAT_00b21b00_00501C30;   // coordinate of a point that was not set yet
 
@@ -114,7 +75,7 @@ struct cS3DQuaternion_00501C30
 	}
 };
 
-typedef std::list<cISC4Occupant *, ListAlloc_00501C30<cISC4Occupant *> > OccupantList_00501C30;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_00501C30;
 
 class cISC4OccupantManager_00501C30
 {

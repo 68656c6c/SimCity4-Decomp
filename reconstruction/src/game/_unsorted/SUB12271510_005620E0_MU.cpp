@@ -7,48 +7,9 @@
 #include <math.h>
 #include <new>
 #include <list>
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4Occupant.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 #pragma intrinsic(fabs)
-
-cIGZFramework *RZGetFramework();
-struct AllocHold_005620E0 { cIGZAllocatorService *p; ~AllocHold_005620E0(); };   // 0x411870
-extern cIGZAllocatorService *DAT_00b207e4_005620E0;   // 0xB207E4
-
-template <class T> class ListAlloc_005620E0
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_005620E0<U> other; };
-	ListAlloc_005620E0() {}
-	ListAlloc_005620E0(const ListAlloc_005620E0 &) {}
-	template <class U> ListAlloc_005620E0(const ListAlloc_005620E0<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_005620E0()
-	{
-		if (DAT_00b207e4_005620E0 == 0)
-		{
-			AllocHold_005620E0 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			DAT_00b207e4_005620E0 = hold.p;
-		}
-		return DAT_00b207e4_005620E0;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_005620E0()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_005620E0()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_005620E0<T> &, const ListAlloc_005620E0<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_005620E0<T> &, const ListAlloc_005620E0<U> &) { return false; }
 
 #define VP_(a, b) a##b
 #define VP(a, b) VP_(a, b)
@@ -80,7 +41,7 @@ struct cS3DVector3_005620E0
 struct cS3DVector2_005620E0 { float x, z; };
 
 class cSC4Vehicle_005620E0;
-typedef std::list<cISC4Occupant *, ListAlloc_005620E0<cISC4Occupant *> > cOccupantList_005620E0;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > cOccupantList_005620E0;
 class cISC4OccupantManager_005620E0
 {
 public:

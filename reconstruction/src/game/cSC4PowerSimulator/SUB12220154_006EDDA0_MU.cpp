@@ -2,49 +2,10 @@
 #include <new>
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4Occupant.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 
-cIGZFramework *RZGetFramework();
-struct AllocHold_006EDDA0 { cIGZAllocatorService *p; ~AllocHold_006EDDA0(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService_006EDDA0;   // 0xB207E4
-
-template <class T> class ListAlloc_006EDDA0
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_006EDDA0<U> other; };
-	ListAlloc_006EDDA0() {}
-	ListAlloc_006EDDA0(const ListAlloc_006EDDA0 &) {}
-	template <class U> ListAlloc_006EDDA0(const ListAlloc_006EDDA0<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_006EDDA0()
-	{
-		if (gListAllocService_006EDDA0 == 0)
-		{
-			AllocHold_006EDDA0 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_006EDDA0 = hold.p;
-		}
-		return gListAllocService_006EDDA0;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_006EDDA0()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_006EDDA0()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_006EDDA0<T> &, const ListAlloc_006EDDA0<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_006EDDA0<T> &, const ListAlloc_006EDDA0<U> &) { return false; }
-
-typedef std::list<cISC4Occupant *, ListAlloc_006EDDA0<cISC4Occupant *> > OccupantList_006EDDA0;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_006EDDA0;
 struct cISC4PowerPole_006EDDA0   // interface 0xa8c86142
 {
 	virtual bool QueryInterface(uint32_t riid, void **out); virtual uint32_t AddRef(); virtual uint32_t Release();

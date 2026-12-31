@@ -2,6 +2,6 @@
 R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
 R ??4?$cRZAutoRefCount@VcISC4Occupant@@@@QAEAAV0@PAVcISC4Occupant@@@Z
 R ??$fill_n@PAIII@_STL@@YAPAIPAIIABI@Z
-R ??1?$_List_base@PAVcISC4Occupant@@V?$ListAlloc_00528360@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
+R ??1?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
 R ?_M_insert_overflow@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEXPAIABIABU__true_type@2@I_N@Z
 R ?push_back@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXABI@Z

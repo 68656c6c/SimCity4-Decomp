@@ -4,49 +4,10 @@
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
-#include "cIGZAllocatorService.h"
-#include "cIGZFramework.h"
 #include "cISC4Occupant.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
 
-cIGZFramework *RZGetFramework();
-struct AllocHold_00528360 { cIGZAllocatorService *p; ~AllocHold_00528360(); };   // 0x411870
-extern cIGZAllocatorService *gListAllocService_00528360;   // 0xB207E4
-
-template <class T> class ListAlloc_00528360
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc_00528360<U> other; };
-	ListAlloc_00528360() {}
-	ListAlloc_00528360(const ListAlloc_00528360 &) {}
-	template <class U> ListAlloc_00528360(const ListAlloc_00528360<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service_00528360()
-	{
-		if (gListAllocService_00528360 == 0)
-		{
-			AllocHold_00528360 hold;
-			hold.p = 0;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&hold.p);
-			gListAllocService_00528360 = hold.p;
-		}
-		return gListAllocService_00528360;
-	}
-	T *allocate(size_type n, const void * = 0) { return (T *)Service_00528360()->Allocate(n * sizeof(T)); }
-	void deallocate(T *p, size_type) { Service_00528360()->Deallocate(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &v) { new (p) T(v); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const ListAlloc_00528360<T> &, const ListAlloc_00528360<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const ListAlloc_00528360<T> &, const ListAlloc_00528360<U> &) { return false; }
-
-typedef std::list<cISC4Occupant *, ListAlloc_00528360<cISC4Occupant *> > OccupantList_00528360;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_00528360;
 struct cISC4Automaton_00528360 { virtual void vfn_0x00_00528360(); virtual void vfn_0x04_00528360(); virtual void vfn_0x08_00528360(); virtual cISC4Occupant *AsOccupant(); };
 struct cISC4PlayerVehicle_00528360
 {
