@@ -5,6 +5,7 @@
 #include <climits>
 #include <string.h>
 #include "gzcom.h"
+#include "cGZWinTextEdit.h"
 #include "cRZString.h"
 
 // As integrated RZSparseMatrix.cpp, reduced to what the grid uses here: a map from row to a row record, each
@@ -143,72 +144,6 @@ template<class T> bool cRZSparseMatrix_009AE8CB<T>::InsertCell(int col, int row,
 	}
 	return true;
 }
-
-class cIGZWinTextEdit_009AE8CB : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_009AE8CB();
-	virtual void vfn_0x10_009AE8CB();
-	virtual void vfn_0x14_009AE8CB();
-	virtual void vfn_0x18_009AE8CB();
-	virtual void vfn_0x1c_009AE8CB();
-	virtual void vfn_0x20_009AE8CB();
-	virtual void vfn_0x24_009AE8CB();
-	virtual void vfn_0x28_009AE8CB();
-	virtual void vfn_0x2c_009AE8CB();
-	virtual void vfn_0x30_009AE8CB();
-	virtual void vfn_0x34_009AE8CB();
-	virtual void vfn_0x38_009AE8CB();
-	virtual void vfn_0x3c_009AE8CB();
-	virtual void vfn_0x40_009AE8CB();
-	virtual void vfn_0x44_009AE8CB();
-	virtual void vfn_0x48_009AE8CB();
-	virtual void vfn_0x4c_009AE8CB();
-	virtual void vfn_0x50_009AE8CB();
-	virtual void vfn_0x54_009AE8CB();
-	virtual void vfn_0x58_009AE8CB();
-	virtual void vfn_0x5c_009AE8CB();
-	virtual void vfn_0x60_009AE8CB();
-	virtual void vfn_0x64_009AE8CB();
-	virtual void vfn_0x68_009AE8CB();
-	virtual void vfn_0x6c_009AE8CB();
-	virtual void vfn_0x70_009AE8CB();
-	virtual void vfn_0x74_009AE8CB();
-	virtual void vfn_0x78_009AE8CB();
-	virtual void vfn_0x7c_009AE8CB();
-	virtual void vfn_0x80_009AE8CB();
-	virtual void vfn_0x84_009AE8CB();
-	virtual void vfn_0x88_009AE8CB();
-	virtual void vfn_0x8c_009AE8CB();
-	virtual void vfn_0x90_009AE8CB();
-	virtual void vfn_0x94_009AE8CB();
-	virtual void vfn_0x98_009AE8CB();
-	virtual void vfn_0x9c_009AE8CB();
-	virtual void vfn_0xa0_009AE8CB();
-	virtual void vfn_0xa4_009AE8CB();
-	virtual void vfn_0xa8_009AE8CB();
-	virtual void vfn_0xac_009AE8CB();
-	virtual void vfn_0xb0_009AE8CB();
-	virtual void vfn_0xb4_009AE8CB();
-	virtual void vfn_0xb8_009AE8CB();
-	virtual void vfn_0xbc_009AE8CB();
-	virtual void vfn_0xc0_009AE8CB();
-	virtual void SetText(const char *text, int32_t length, int32_t param);   // 0xc4
-};
-class cGZWinTextEditBase_009AE8CB : public cIGZUnknown   // TODO(layout): the window base (cGZWin and its own bases)
-{
-public:
-	uint8_t pad_0x4[0xd8 - 4];
-};
-class cGZWinTextEdit_009AE8CB : public cGZWinTextEditBase_009AE8CB, public cIGZWinTextEdit_009AE8CB
-{
-public:
-	cGZWinTextEdit_009AE8CB(uint32_t id);   // 0x009C01AF
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	uint8_t pad_0xdc[0x290 - 0xdc];
-};
 
 // (the pool the grid's cell entries come from)
 struct cGridEntryPool_009AE8CB
@@ -372,17 +307,17 @@ bool cGZWinGrid_009AE8CB::SetCellTextValue(int32_t col, int32_t row, const char 
 	{
 		if (found)
 		{
-			cIGZWinTextEdit_009AE8CB *edit = 0;
+			cIGZWinTextEdit *edit = 0;
 			if (object->QueryInterface(0x231a1c57, (void **)&edit))
 			{
-				edit->SetText(text, length, 0);
+				edit->SetText(const_cast<char *>(text), length, false);
 				edit->Release();
 				return true;
 			}
 			ClearCell_009AE8CB(col, row);
 		}
-		cIGZWinTextEdit_009AE8CB *edit = new cGZWinTextEdit_009AE8CB(0x11ff);
-		edit->SetText(text, length, 0);
+		cIGZWinTextEdit *edit = new cGZWinTextEdit(0x11ff);   // all flags up to kFlagAllowUndo, and kFlagEnableClipboard
+		edit->SetText(const_cast<char *>(text), length, false);
 		cIGZUnknown *window = 0;
 		if (edit->QueryInterface(0x22ba0121, (void **)&window))
 		{

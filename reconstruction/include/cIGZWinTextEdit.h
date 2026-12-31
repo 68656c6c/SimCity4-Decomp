@@ -1,7 +1,9 @@
 #ifndef SC4_CIGZWINTEXTEDIT_H
 #define SC4_CIGZWINTEXTEDIT_H
 // cIGZWinTextEdit (IID 0x231A1C57): 90 slots. Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
-// The result of slots 20, 51 is not the one of gzcom-dll: the program returns something else, or nothing.
+// The result of slot 51 is not the one of gzcom-dll: the program returns something else.
+// Slots 20 and 21 are the other way round in gzcom-dll: slot 20 (0x009BC8DB) calls cGZWin::SetFillColor(cRZColor), slot 21
+// (0x009BC8B8) cGZWin::SetFillColor(uint32_t), and the class overrides both bases with one method each.
 // cl puts all overloads of a name where the first one stands, the last one declared first: each group is written in reverse.
 #include "gzcom.h"
 
@@ -32,8 +34,8 @@ public:
 	virtual bool ClearFontColor(int32_t index) = 0;
 	virtual void SetCaretColor(uint32_t color) = 0;
 	virtual bool GetCaretColor(uint32_t &param_1) const = 0;
-	virtual bool SetFillColor(cRZColor color) = 0;   // slot 21
-	virtual bool SetFillColor(uint32_t color) = 0;   // slot 20
+	virtual void SetFillColor(uint32_t color) = 0;   // slot 21
+	virtual bool SetFillColor(cRZColor color) = 0;   // slot 20
 	virtual uint32_t GetHighlightFillColor() = 0;
 	virtual void SetHighlightFillColor(uint32_t color) = 0;
 	virtual void GetBackgroundImage(cIGZBuffer *&buffer, bool &param_2) = 0;

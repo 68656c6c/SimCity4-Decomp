@@ -1,550 +1,136 @@
 // flags: o1
-// cGZWin (name inferred): the framework's window base class behind the game's
-// windows (its constructor is 0x0099D938, its own vtable 0x00ADC8D8), over the
-// 148 slots of cIGZWin. Slot names follow gzcom-dll's cIGZWin where
-// the code confirms them, else what the code does.
-#include <stddef.h>
-#include <time.h>
-#include <list>
-#include <vector>
-#include <string>
-#include <map>
-#include <algorithm>
-#include <float.h>
-#include "gzcom.h"
-#include "cRZAutoRefCount.h"
-#include "cRZRect.h"
-#include "cGZWin.h"
+#include "cGZWinTextEdit.h"
+#include "cIGZFont.h"
+#include "cIGZWinScrollbar.h"
 #include "cIGZBuffer.h"
-#include "cIGZCursor.h"
-#include "cIGZDrawContext.h"
-#include "cIGZDrawSystem.h"
-#include "cIGZGraphicSystem.h"
-#include "cIGZWinCtrlMgr.h"
-#include "cIGZWinKeyAccelerator.h"
 #include "cIGZWinMgr.h"
 #include "models/RZSysServPtr.h"
 
-// (the fade effect a window surface exposes)
-class cIGZWinSurfaceFade : public cIGZUnknown
-{
-public:
-	virtual void SetFade(uint32_t red, uint32_t green, uint32_t blue, uint32_t alpha) = 0;   // slot 3
-};
-
-
-typedef cRZSysServPtrGame<cIGZGraphicSystem, 0x0073283C, 0xC416025C> cGraphicSystemPtr;      // 0x00449560
-typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactoryPtr;   // 0x00449720
-
-// (a buffer's drawing access: slot 4)
-class cIGZBufferPixels : public cIGZUnknown
-{
-public:
-	virtual void Unused03() = 0;
-	virtual cIGZDrawContext *GetPixels() = 0;   // slot 4
-};
-
+// (RemoveScrollBar has no return statement)
 #pragma warning(disable: 4716)
-typedef void (__cdecl *TimerFunc)(void *arg);
-class cIGZScheduler;
-class cRZCallbackTimer
+
+// slots that are not used here
+template <int N> struct Unused {};
+template <int N> struct Slots : Slots<N - 1> { virtual void vfn(Unused<N>) = 0; };
+template <> struct Slots<3> : cIGZUnknown {};
+
+class cIGZClipboardManager : public cIGZUnknown {};
+typedef cRZSysServPtrGame<cIGZWinMgr, 0x000005A4, 0xA417445E> cWinMgrPtr;   // 0x004177C0, 0x004177F0
+
+struct cTESvcB : Slots<8>
 {
-public:
-	cRZCallbackTimer();   // 0x00932C23
-	virtual ~cRZCallbackTimer();
-	virtual bool SetPeriod(uint32_t period);
-	virtual bool GetPeriod(uint32_t *out);
-	virtual bool SetInterval(uint32_t interval);
-	virtual bool GetInterval(uint32_t *out);
-	virtual bool StartPeriodic(uint32_t interval, cIGZUnknown *userObj);
-	virtual bool StartOneShot(uint32_t delay, cIGZUnknown *userObj);
-	virtual bool Stop();
-	virtual bool IsRunning();
-	virtual bool SetCallback(TimerFunc func, void *arg);
-	virtual bool SetCallback2(TimerFunc func, void *arg);
-	virtual bool SetEnabled(bool enable);
-	virtual bool Unused12();
-private:
-	bool enabled;
-	TimerFunc func;
-	void *arg;
-	uint32_t period;
-	uint32_t interval;
-	bool running;
-	bool oneShot;
-	uint32_t handle;
-	cIGZScheduler *scheduler;
-	cIGZUnknown *userObj;
-};
-
-class cIGZFont;
-class cIGZBtnService : public cIGZUnknown
-{
-public:
-	virtual void Unused03(); virtual void Unused04();
-	virtual cIGZFont *GetFont(uint32_t id);   // slot 5
-};
-cIGZBtnService *RZGetBtnService();   // 0x00913C72
-class cIGZPieScroll : public cIGZUnknown
-{
-public:
-	virtual cIGZWin *AsIGZWin();   // slot 3
-};
-class cIGZBtnWinMgr : public cIGZUnknown
-{
-public:
-	virtual void Unused03(); virtual void Unused04(); virtual void Unused05();
-	virtual void Unused06(); virtual void Unused07(); virtual void Unused08();
-	virtual void Unused09(); virtual void Unused10(); virtual void Unused11();
-	virtual void Unused12(); virtual void Unused13();
-	virtual bool PostMsgData(cIGZWin *win, uint32_t type, uint32_t data1, uint32_t data2, uint32_t data3);   // slot 14
-};
-cIGZBtnWinMgr *RZGetBtnWinMgr();   // 0x00913C46
-
-// ---- cGZWinTextEdit (name from iid 0x231A1C57 = cIGZWinTextEdit): cGZWin first,
-// the 90-slot interface at +0xD8. Data is reached by offset (AT32/AT8 from
-// `this`: object start in cGZWin overrides, +0xD8 in interface methods).
-#define AT32(o) (*(int32_t *)((char *)this + (o)))
-#define AT8(o) (*(uint8_t *)((char *)this + (o)))
-
-class cIGZWinTextEditX : public cIGZUnknown
-{
-public:
-	virtual void S3() = 0;   // 3
-	virtual void S4() = 0;   // 4
-	virtual void S5() = 0;   // 5
-	virtual void S6() = 0;   // 6
-	virtual void S7() = 0;   // 7
-	virtual uint32_t Slot8() = 0;   // 8
-	virtual void SetFont(cIGZFont *font) = 0;   // 9
-	virtual bool SetFontID(uint32_t id) = 0;   // 10
-	virtual bool GetFontID(uint32_t *id) = 0;   // 11
-	virtual bool SetFontColorIdx(int32_t idx, uint32_t c) = 0;   // 12
-	virtual bool SetFontColorAll(uint32_t c) = 0;   // 13
-	virtual bool GetFontColorIdx(int32_t idx, uint32_t *out) = 0;   // 14
-	virtual bool SetColorX(int32_t index, uint32_t value) = 0;   // 15
-	virtual bool GetColorX(int32_t index, uint32_t *value) = 0;   // 16
-	virtual bool ClearFontColor(int32_t idx) = 0;   // 17
-	virtual void SetCaretColor(uint32_t c) = 0;   // 18
-	virtual void S19() = 0;   // 19
-	virtual void S20() = 0;   // 20
-	virtual void S21() = 0;   // 21
-	virtual void S22() = 0;   // 22
-	virtual void SetHighlightColor(uint32_t c) = 0;   // 23
-	virtual void GetOutline(uint32_t *color, uint8_t *flag) = 0;   // 24
-	virtual void SetBackground(cIGZUnknown *image, uint8_t flag) = 0;   // 25
-	virtual void ScrollLineUp() = 0;   // 26
-	virtual void ScrollLineDown() = 0;   // 27
-	virtual void S28() = 0;   // 28
-	virtual void S29() = 0;   // 29
-	virtual void S30() = 0;   // 30
-	virtual void S31() = 0;   // 31
-	virtual void S32() = 0;   // 32
-	virtual void S33() = 0;   // 33
-	virtual void S34() = 0;   // 34
-	virtual void S35() = 0;   // 35
-	virtual void S36() = 0;   // 36
-	virtual void SetOutlineUse(bool on, uint32_t color) = 0;   // 37
-	virtual void S38() = 0;   // 38
-	virtual void S39() = 0;   // 39
-	virtual void S40() = 0;   // 40
-	virtual void S41() = 0;   // 41
-	virtual void SetGutter(uint32_t value) = 0;   // 42
-	virtual void S43() = 0;   // 43
-	virtual void S44() = 0;   // 44
-	virtual void S45() = 0;   // 45
-	virtual void S46() = 0;   // 46
-	virtual void S47() = 0;   // 47
-	virtual void S48() = 0;   // 48
-	virtual void S49() = 0;   // 49
-	virtual void Slot50(uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // 50
-	virtual void Slot51(uint32_t a, uint32_t b, uint32_t c) = 0;   // 51
-	virtual void S52() = 0;   // 52
-	virtual void Slot53(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e) = 0;   // 53
-	virtual void Slot54(uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // 54
-	virtual void Slot55(uint32_t a, uint32_t b, uint32_t c) = 0;   // 55
-	virtual void S56() = 0;   // 56
-	virtual void S57() = 0;   // 57
-	virtual void S58() = 0;   // 58
-	virtual void Slot59(int32_t &a, int32_t &b, int32_t x, int32_t z) = 0;   // 59
-	virtual void S60() = 0;   // 60
-	virtual void S61() = 0;   // 61
-	virtual void Slot62(uint32_t a, uint32_t b, uint32_t &index) = 0;   // 62
-	virtual void S63() = 0;   // 63
-	virtual bool SetFlagX(bool v) = 0;   // 64
-	virtual bool GetFlagX() = 0;   // 65
-	virtual void S66() = 0;   // 66
-	virtual bool GetValA(uint32_t *out) = 0;   // 67
-	virtual void Slot68(int32_t a, int32_t b) = 0;   // 68
-	virtual bool GetValB(uint32_t *a, uint32_t *b) = 0;   // 69
-	virtual void S70() = 0;   // 70
-	virtual void S71() = 0;   // 71
-	virtual bool SetBlinkPeriod(uint32_t v) = 0;   // 72
-	virtual bool GetBlinkPeriod(uint32_t *out) = 0;   // 73
-	virtual bool GetValC(uint32_t *a, uint32_t *b) = 0;   // 74
-	virtual void S75() = 0;   // 75
-	virtual void AddEditFlag(uint32_t f) = 0;   // 76
-	virtual void SetEditFlags(uint32_t f) = 0;   // 77
-	virtual void RemoveEditFlag(uint32_t f) = 0;   // 78
-	virtual bool HasEditFlag(uint32_t f) = 0;   // 79
-	virtual void S80() = 0;   // 80
-	virtual void S81() = 0;   // 81
-	virtual void S82() = 0;   // 82
-	virtual void S83() = 0;   // 83
-	virtual void S84() = 0;   // 84
-	virtual bool GetImageA(void **image, cRZRect *area) = 0;   // 85
-	virtual bool GetImageB(void **image, cRZRect *area) = 0;   // 86
-	virtual void S87() = 0;   // 87
-	virtual void S88() = 0;   // 88
-	virtual bool SetValD(int32_t idx, uint32_t v) = 0;   // 89
-};
-
-class cGZWinTextEdit : public cGZWin, public cIGZWinTextEditX
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual uint32_t SetFlag(uint32_t flag, bool value);
-	virtual bool GZOnKeyUp(uint32_t key, uint32_t modifiers);
-	virtual bool GZOnSetFocus(cIGZWin *lostFocus);
-	virtual bool GZOnKillFocus(cIGZWin *gainedFocus);
-	virtual bool GZOnMouseDownR(int32_t x, int32_t z, uint32_t flags);
-	virtual bool GZOnMouseWheel(int32_t x, int32_t z, uint32_t flags, int32_t delta);
-	virtual void SetFillColor(uint32_t color);
-	virtual bool SetFillColor(cRZColor color);
-	void BlinkToggle();   // 0x009BC60E
-	void BlinkOn();   // 0x009BC635
-	void StartScrollTimer();   // 0x009BCC74
-	void StopScrollTimer();   // 0x009BCC93
-	virtual bool GZOnMouseUpL(int32_t x, int32_t z, uint32_t flags);
-	void TrimTrailingNewline();   // 0x009BD0AF
-	virtual uint32_t Slot8();   // 8
-	virtual void SetFont(cIGZFont *font);   // 9
-	virtual bool SetFontID(uint32_t id);   // 10
-	virtual bool GetFontID(uint32_t *id);   // 11
-	virtual bool SetFontColorIdx(int32_t idx, uint32_t c);   // 12
-	virtual bool SetFontColorAll(uint32_t c);   // 13
-	virtual bool GetFontColorIdx(int32_t idx, uint32_t *out);   // 14
-	virtual bool SetColorX(int32_t index, uint32_t value);   // 15
-	virtual bool GetColorX(int32_t index, uint32_t *value);   // 16
-	virtual bool ClearFontColor(int32_t idx);   // 17
-	virtual void SetCaretColor(uint32_t c);   // 18
-	virtual void SetHighlightColor(uint32_t c);   // 23
-	virtual void GetOutline(uint32_t *color, uint8_t *flag);   // 24
-	virtual void SetBackground(cIGZUnknown *image, uint8_t flag);   // 25
-	virtual void ScrollLineUp();   // 26
-	virtual void ScrollLineDown();   // 27
-	virtual void SetOutlineUse(bool on, uint32_t color);   // 37
-	virtual void SetGutter(uint32_t value);   // 42
-	virtual void Slot50(uint32_t a, uint32_t b, uint32_t c, uint32_t d);   // 50
-	virtual void Slot51(uint32_t a, uint32_t b, uint32_t c);   // 51
-	virtual void Slot53(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);   // 53
-	virtual void Slot54(uint32_t a, uint32_t b, uint32_t c, uint32_t d);   // 54
-	virtual void Slot55(uint32_t a, uint32_t b, uint32_t c);   // 55
-	virtual void Slot59(int32_t &a, int32_t &b, int32_t x, int32_t z);   // 59
-	virtual void Slot62(uint32_t a, uint32_t b, uint32_t &index);   // 62
-	virtual bool SetFlagX(bool v);   // 64
-	virtual bool GetFlagX();   // 65
-	virtual bool GetValA(uint32_t *out);   // 67
-	virtual void Slot68(int32_t a, int32_t b);   // 68
-	virtual bool GetValB(uint32_t *a, uint32_t *b);   // 69
-	virtual bool SetBlinkPeriod(uint32_t v);   // 72
-	virtual bool GetBlinkPeriod(uint32_t *out);   // 73
-	virtual bool GetValC(uint32_t *a, uint32_t *b);   // 74
-	virtual void AddEditFlag(uint32_t f);   // 76
-	virtual void SetEditFlags(uint32_t f);   // 77
-	virtual void RemoveEditFlag(uint32_t f);   // 78
-	virtual bool HasEditFlag(uint32_t f);   // 79
-	virtual bool GetImageA(void **image, cRZRect *area);   // 85
-	virtual bool GetImageB(void **image, cRZRect *area);   // 86
-	virtual bool SetValD(int32_t idx, uint32_t v);   // 89
-	bool SetBlinking(bool on);   // 0x009BC65C
-
-	virtual bool Shutdown();
-	virtual bool DoMessage(cGZMessage &msg);
-	bool Fn99BE0A();   // 0x0099BE0A
-	void AutoScroll();   // 0x009BCCCE
-	bool ReleaseScrollbars(bool a, bool b);   // 0x009BCDBA
-	static void PostBlinkMsg(cIGZWin *win);   // 0x009BD16C
-	void Fn9BF98B();   // 0x009BF98B
-protected:
-	uint8_t padDC[0xe0 - 0xdc];
-	char *text;                  // +0xE0
-	uint8_t padE4[0x118 - 0xe4];
-	uint32_t lineCount;          // +0x118
-	uint32_t textLen;            // +0x11C
-	uint8_t pad120[4];
-	uint32_t m124;               // +0x124
-	uint32_t editFlags;          // +0x128
-	uint8_t pad12C[0x158 - 0x12c];
-	int32_t textX, textY, textW, textH;   // +0x158
-	uint8_t pad168[0x1c0 - 0x168];
-	uint32_t caretColor, highlightColor, outlineColor;   // +0x1C0
-
-};
-
-template<int N> struct Idx {};
-template<int N> struct Fill : Fill<N - 1> { virtual void f(Idx<N>) = 0; };
-template<> struct Fill<0> {};
-
-// (the window manager's slot 34: where the cursor is, relative to a window)
-struct cTEMgr : Fill<34>
-{
-	virtual void GetCursorIn(cIGZWin *win, int32_t *x, int32_t *z) = 0;
-};
-
-// (cGZWinTextEdit's own virtuals behind the cGZWin ones, slots 152 and 153)
-struct cTEVT : Fill<152>
-{
-	virtual bool V260() = 0;
-	virtual bool V264() = 0;
-};
-
-// (a scrollbar-like object: slot 6 reads its value)
-class cTEScroll : public cIGZUnknown
-{
-public:
-	virtual void S3(); virtual void S4(); virtual void S5();
-	virtual int32_t GetValue();   // slot 6
-};
-
-// (the text edit interface at +0xD8: slots 26 and 27 scroll a line and say
-// whether they did)
-struct cTEXI : Fill<26>
-{
-	virtual bool ScrollUp() = 0;
-	virtual bool ScrollDown() = 0;
-};
-
-struct cTE5447B0 { void Fn(uint32_t v); };   // 0x005447B0
-struct cTESvcPtr { cIGZBtnWinMgr *p; cTESvcPtr(); ~cTESvcPtr(); };   // 0x004177C0, 0x004177F0
-#define REL_AT(o) { cIGZUnknown **pp_ = (cIGZUnknown **)((char *)this + (o)); if (*pp_) { (*pp_)->Release(); *pp_ = 0; } }
-struct cTEV170 : Fill<92> { virtual void V170() = 0; };
-
-// (an image: slot 12 gives its natural area)
-struct cTEImg : Fill<12> { virtual const cRZRect *GetArea() = 0; };
-// (a scrollbar-like window: slot 17 shows an image area)
-struct cTEScrollW : Fill<17> { virtual void ShowImage(const cRZRect *area, cIGZUnknown *img, int32_t z) = 0; };
-struct cTEI
-{
-	uint8_t pad00[0xfc];
-	cTEScrollW *scrollA;   // +0xFC
-	cTEScrollW *scrollB;   // +0x100
-	cIGZUnknown *imgA;     // +0x104
-	cIGZUnknown *imgB;     // +0x108
-	cRZRect rectA;         // +0x10C
-	cRZRect rectB;         // +0x11C
-	bool SetImageA(cIGZUnknown *img, const cRZRect *r);   // 0x009BD278
-	bool SetImageB(cIGZUnknown *img, const cRZRect *r);   // 0x009BD2F9
-};
-
-// (the interface half of the object, this at +0xD8; slots called through it)
-struct cTEI2 : Fill<59>
-{
-	virtual void Slot59(int32_t &a, int32_t &b, int32_t x, int32_t z) = 0;   // 59
-	virtual void S60() = 0;
-	virtual void Slot61(uint32_t &a, uint32_t &b, uint32_t pos) = 0;   // 61
-	virtual void Slot62(uint32_t line, uint32_t col, uint32_t &index) = 0;   // 62
-	virtual uint32_t Slot63(uint32_t n) = 0;   // 63
-	uint32_t m4;
-	std::string text;   // +8
-	uint8_t pad14[0x30 - 0x14];
-	std::vector<uint32_t> lines;   // +0x30
-	uint32_t selLine, selCol, selIndex;   // +0x3C
-	uint32_t anchorA, anchorB;   // +0x48
-	uint32_t editFlags;   // +0x50
-	uint32_t mode;   // +0x54
-	uint8_t pad58[0x84 - 0x58];
-	int32_t gutter;       // +0x84
-	int32_t width88;      // +0x88
-	uint32_t pad8c;
-	int32_t visCount;     // +0x90
-	int32_t visFirst;     // +0x94
-	uint32_t pad98;
-	int32_t colPos;       // +0x9C
-	int32_t scrollX;      // +0xA0
-	uint8_t pada4[0xe8 - 0xa4];
-	uint32_t caretColor;  // +0xE8
-	uint32_t pathE8;
-	uint32_t outlineColor;   // +0xF0
-	int32_t charW;        // +0xF4
-	cGZWin *outer() { return (cGZWin *)((char *)this - 0xd8); }
-	void GetIndexAt(uint32_t *out, int32_t x, int32_t z);   // 0x009BD510
-	uint32_t LineLen(uint32_t n);   // 0x009BD554
-	void GetLineCol(uint32_t *line, uint32_t *col, uint32_t pos);   // 0x009BD593
-	bool OffsetIndex(uint32_t line, uint32_t off, uint32_t *out);   // 0x009BD610
-	bool SetSelEnd(uint32_t n);   // 0x009BD66E
-	bool SetCaretLC(uint32_t line, uint32_t col);   // 0x009BD6B4
-	void MoveWords(int32_t n);   // 0x009BD89D
-	bool SetSelection(uint32_t a, uint32_t b);   // 0x009BD997
-	bool ScrollUpI();   // 0x009BDE57
-	bool ScrollDownI();   // 0x009BDE87
-	bool ScrollHome();   // 0x009BDFC7
-	bool ScrollEnd();   // 0x009BE009
-	bool PageUp();   // 0x009BE063
-	bool PageDown();   // 0x009BE0A9
-	bool FitHeight();   // 0x009BE111
-	void GetText(char *dst, uint32_t *n);   // 0x009BE2DB
-};
-
-// (character stepping for the text's encoding; remaining bytes, mode)
-uint32_t __cdecl NextCharLenA(const char *p, uint32_t remaining, int32_t mode);   // 0x00912588
-uint32_t __cdecl PrevCharLenA(const char *p, uint32_t pos, int32_t mode);   // 0x00912632
-uint32_t __cdecl NextCharLenB(const char *p, uint32_t remaining, int32_t mode);   // 0x009106A9
-uint32_t __cdecl PrevCharLenB(const char *p, uint32_t pos, int32_t mode);   // 0x0091073C
-
-// (the whole object seen from outside: members used by the caret movers)
-struct cTEFont : Fill<48> { virtual uint32_t TextWidth(const char *p, uint32_t len) = 0; };
-struct cTESvcB : Fill<8>
-{
-	virtual bool Use(cIGZUnknown *o) = 0;   // 8
-	virtual void S9() = 0; virtual void S10() = 0; virtual void S11() = 0; virtual void S12() = 0;
-	virtual bool Get(uint32_t kind, uint32_t iid, cIGZUnknown **out, uint32_t a, uint32_t b, uint32_t c, uint32_t d) = 0;   // 13
+	virtual bool Use(cIGZUnknown *sound) = 0;   // slot 8
+	virtual void vfn_0x24() = 0;
+	virtual void vfn_0x28() = 0;
+	virtual void vfn_0x2C() = 0;
+	virtual void vfn_0x30() = 0;
+	virtual bool Get(uint32_t kind, uint32_t iid, cIGZUnknown **sound, uint32_t id, uint32_t, uint32_t, uint32_t) = 0;   // slot 13
 };
 cTESvcB *RZGetTESvcB();   // 0x00913C9E
-struct cTEScr : Fill<5>
-{
-	virtual void SetPos(int32_t p) = 0;   // 5
-	virtual void S6() = 0;
-	virtual void SetRange(int32_t lo, int32_t hi) = 0;   // 7
-	virtual void S8() = 0; virtual void S9() = 0; virtual void S10() = 0; virtual void S11() = 0;
-	virtual void S12() = 0; virtual void S13() = 0; virtual void S14() = 0;
-	virtual void SetPage(int32_t a, int32_t b) = 0;   // 15
-};
-struct cTEI35 : Fill<35> { virtual int32_t LineCount() = 0; };
-struct cTEOuter
-{
-	uint8_t pad00[0xe0];
-	std::vector<char> text;   // +0xE0
-	uint8_t pad_ec[0x108 - 0xec];
-	std::vector<uint32_t> lines;   // +0x108
-	uint32_t selLine, selCol;   // +0x114
-	int32_t selIndex;           // +0x11C
-	uint32_t sel120, sel124;    // +0x120
-	uint32_t editFlags;         // +0x128
-	int32_t mode;               // +0x12C
-	uint8_t pad130[0x160 - 0x130];
-	int32_t width160;           // +0x160
-	uint8_t pad164[4];
-	int32_t visCount;           // +0x168
-	int32_t visFirst;           // +0x16C
-	uint8_t pad170[4];
-	int32_t colPos;             // +0x174
-	int32_t scrollX;            // +0x178
-	uint8_t pad17c[0x1a0 - 0x17c];
-	cTEFont *font;              // +0x1A0
-	uint8_t pad1a4[0x1cc - 0x1a4];
-	int32_t charW;              // +0x1CC
-	uint8_t pad1d0[4];
-	cIGZUnknown *scrollV;       // +0x1D4
-	cIGZUnknown *scrollH;       // +0x1D8
-	uint8_t pad1dc[0x27c - 0x1dc];
-	cIGZUnknown *kids[1];       // +0x27C
-	void MoveCaretOuter(int32_t delta);   // 0x009BD71A
-	bool KidCheck(uint32_t idx);   // 0x009BD9F2
-	void ClampSel();   // 0x009BDA65
-	uint32_t GetScrollX();   // 0x009BDDC2
-	void Fn9BCE3D();   // 0x009BCE3D
-	void UpdateScrollbars(bool full);   // 0x009BDCD1
-	bool ColLeft();   // 0x009BDEC9
-	bool ColRight();   // 0x009BDF39
-	uint32_t MaxLineWidth(bool all);   // 0x009BDB00
-};
 
-// (the same interface seen with the text as a vector: the caret mover)
-struct cTEI3 : Fill<61>
-{
-	virtual void Slot61(uint32_t &a, uint32_t &b, uint32_t pos) = 0;   // 61
-	uint32_t m4;
-	std::vector<char> text;   // +8
-	uint8_t pad14[0x3c - 0x14];
-	uint32_t selLine, selCol, selIndex;   // +0x3C
-	uint8_t pad48[0x54 - 0x48];
-	uint32_t mode;   // +0x54
-	void MoveCaretI(int32_t delta);   // 0x009BD7FA
-};
+uint32_t RZCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
+uint32_t RZPreviousCharLength(const char *text, uint32_t length, int encoding);   // 0x0091073C
+uint32_t RZClusterCharLength(const char *text, uint32_t length, int encoding);   // 0x00912588
+uint32_t RZClusterPreviousCharLength(const char *text, uint32_t length, int encoding);   // 0x00912632
 
 #pragma code_seg(".text$009BCCCE")
-void cGZWinTextEdit::AutoScroll()
+void cGZWinTextEdit::DoCursorScroll()
 {
-	if (Fn99BE0A())
+	if (IsMouseCaptured())
 	{
 		int32_t w = GetW();
 		int32_t h = GetH();
-		int32_t x, z;
-		((cTEMgr *)winMgr)->GetCursorIn(this, &x, &z);
-		if (z < -2)
+		int32_t x, y;
+		winMgr->GetCursorRelativePosition(this, x, y);
+		if (y < -2)
 		{
-			if (((cTEXI *)((char *)this + 0xd8))->ScrollUp())
-				GZOnMouseMove(x, (uint32_t)AT32(0x1cc) >> 1, 0);
+			if (ScrollLineUp())
+				GZOnMouseMove(x, lineHeight >> 1, 0);
 		}
-		else if (z >= h + 2)
+		else if (y >= h + 2)
 		{
-			if (((cTEXI *)((char *)this + 0xd8))->ScrollDown())
-				GZOnMouseMove(x, h - ((uint32_t)AT32(0x1cc) >> 1), 0);
+			if (ScrollLineDown())
+				GZOnMouseMove(x, h - (lineHeight >> 1), 0);
 		}
 		else if (x < -2)
 		{
-			if (((cTEVT *)this)->V260())
-				GZOnMouseMove(0, z, 0);
+			if (ScrollLeft())
+				GZOnMouseMove(0, y, 0);
 		}
 		else if (x >= w + 2)
 		{
-			if (((cTEVT *)this)->V264())
-				GZOnMouseMove(GetW(), z, 0);
+			if (ScrollRight())
+				GZOnMouseMove(GetW(), y, 0);
 		}
 	}
 }
 
 #pragma code_seg(".text$009BCDBA")
-bool cGZWinTextEdit::ReleaseScrollbars(bool a, bool b)
+bool cGZWinTextEdit::RemoveScrollBar(bool vertical, bool horizontal)
 {
-	bool any = false;
-	if (a && AT32(0x1d4))
+	bool removed = false;
+	if (vertical && verticalScrollBar)
 	{
-		cIGZPieScroll *p = (cIGZPieScroll *)AT32(0x1d4);
-		any = true;
-		ChildDelete(p->AsIGZWin());
-		((cIGZPieScroll *)AT32(0x1d4))->Release();
-		AT32(0x1d4) = 0;
+		cIGZWinScrollbar *scrollBar = verticalScrollBar;
+		removed = true;
+		ChildDelete(scrollBar->AsIGZWin());
+		verticalScrollBar->Release();
+		verticalScrollBar = 0;
 	}
-	if (b && AT32(0x1d8))
+	if (horizontal && horizontalScrollBar)
 	{
-		cIGZPieScroll *p = (cIGZPieScroll *)AT32(0x1d8);
-		any = true;
-		ChildDelete(p->AsIGZWin());
-		((cIGZPieScroll *)AT32(0x1d8))->Release();
-		AT32(0x1d8) = 0;
+		cIGZWinScrollbar *scrollBar = horizontalScrollBar;
+		removed = true;
+		ChildDelete(scrollBar->AsIGZWin());
+		horizontalScrollBar->Release();
+		horizontalScrollBar = 0;
 	}
-	if (any)
-		Fn9BF98B();
+	if (removed)
+		RecalculateAll();
 }
 
 #pragma code_seg(".text$009BD003")
 bool cGZWinTextEdit::Shutdown()
 {
-	((cTE5447B0 *)((char *)this + 0x1a0))->Fn(0);
-	cRZCallbackTimer *t1 = (cRZCallbackTimer *)((char *)this + 0x22c);
-	if (t1->IsRunning())
-		t1->Stop();
-	cRZCallbackTimer *t2 = (cRZCallbackTimer *)((char *)this + 0x254);
-	if (t2->IsRunning())
-		t2->Stop();
-	REL_AT(0x1d4)
-	REL_AT(0x1d8)
-	REL_AT(0x1dc)
-	REL_AT(0x1e0)
-	REL_AT(0x28c)
+	font = 0;
+	if (caretTimer.IsRunning())
+		caretTimer.Stop();
+	if (scrollTimer.IsRunning())
+		scrollTimer.Stop();
+	if (verticalScrollBar)
+	{
+		verticalScrollBar->Release();
+		verticalScrollBar = 0;
+	}
+	if (horizontalScrollBar)
+	{
+		horizontalScrollBar->Release();
+		horizontalScrollBar = 0;
+	}
+	if (verticalScrollBarImage)
+	{
+		verticalScrollBarImage->Release();
+		verticalScrollBarImage = 0;
+	}
+	if (horizontalScrollBarImage)
+	{
+		horizontalScrollBarImage->Release();
+		horizontalScrollBarImage = 0;
+	}
+	if (clipboard)
+	{
+		clipboard->Release();
+		clipboard = 0;
+	}
 	return cGZWin::Shutdown();
 }
 
 #pragma code_seg(".text$009BD0E1")
 bool cGZWinTextEdit::DoMessage(cGZMessage &msg)
 {
-	int32_t v;
-	int32_t *pm;
-	cTEScroll *s;
+	int32_t value;
+	int32_t *position;
+	cIGZWinScrollbar *scrollBar;
 	switch (msg.type)
 	{
 	case 3:
@@ -553,25 +139,25 @@ bool cGZWinTextEdit::DoMessage(cGZMessage &msg)
 			switch (msg.data2)
 			{
 			case 0:
-				s = (cTEScroll *)AT32(0x1d4);
-				if (s)
+				scrollBar = verticalScrollBar;
+				if (scrollBar)
 				{
-					v = s->GetValue();
-					pm = (int32_t *)((char *)this + 0x16c);
+					value = scrollBar->GetValue();
+					position = &firstVisibleLine;
 					goto common;
 				}
 				goto ok;
 			case 1:
-				s = (cTEScroll *)AT32(0x1d8);
-				if (s)
+				scrollBar = horizontalScrollBar;
+				if (scrollBar)
 				{
-					v = s->GetValue();
-					pm = (int32_t *)((char *)this + 0x178);
+					value = scrollBar->GetValue();
+					position = &horizontalScroll;
 				common:
-					if (v != *pm)
+					if (value != *position)
 					{
-						*pm = v;
-						((cTEV170 *)this)->V170();
+						*position = value;
+						InvalidateSelfAndParents();
 					}
 				}
 				goto ok;
@@ -579,10 +165,10 @@ bool cGZWinTextEdit::DoMessage(cGZMessage &msg)
 		}
 		break;
 	case 0x631b56cc:
-		BlinkToggle();
+		ToggleCaretVisibility();
 		goto ok;
 	case 0x631b56cd:
-		AutoScroll();
+		DoCursorScroll();
 		goto ok;
 	}
 	goto dflt;
@@ -593,394 +179,389 @@ dflt:
 }
 
 #pragma code_seg(".text$009BD16C")
-void cGZWinTextEdit::PostBlinkMsg(cIGZWin *win)
+void cGZWinTextEdit::CaretTimerCallback(void *context)
 {
-	cTESvcPtr mgr;
-	if (mgr.p)
-		mgr.p->PostMsgData(win, 0x631b56cc, 0, 0, 0);
+	cWinMgrPtr windowManager;
+	cIGZWinMgr *manager = windowManager;
+	if (manager)
+		manager->PostMessageToTarget(static_cast<cIGZWin *>(context), 0x631b56cc, 0, 0, 0);
 }
 
-
 #pragma code_seg(".text$009BD510")
-void cTEI2::GetIndexAt(uint32_t *out, int32_t x, int32_t z)
+void cGZWinTextEdit::GetIndexFromPosition(uint32_t &index, int32_t x, int32_t y)
 {
 	if (text.size() == 0)
-		*out = 0;
+		index = 0;
 	else
 	{
-		Slot59(z, x, x, z);
-		*out = lines[z] + x;
+		// (the line and the column replace the position)
+		GetLineAndColumnFromPosition(reinterpret_cast<uint32_t &>(y), reinterpret_cast<uint32_t &>(x), x, y);
+		index = lineStarts[y] + x;
 	}
 }
 
 #pragma code_seg(".text$009BD554")
-uint32_t cTEI2::LineLen(uint32_t n)
+uint32_t cGZWinTextEdit::GetCharacterCountOfLine(uint32_t line)
 {
 	if (text.empty())
 		return 0;
-	uint32_t cnt = lines.size();
-	if (n >= cnt - 1)
-		return text.size() - lines[cnt - 1];
-	return lines[n + 1] - lines[n];
+	uint32_t count = lineStarts.size();
+	if (line >= count - 1)
+		return text.size() - lineStarts[count - 1];
+	return lineStarts[line + 1] - lineStarts[line];
 }
 
 #pragma code_seg(".text$009BD593")
-void cTEI2::GetLineCol(uint32_t *line, uint32_t *col, uint32_t pos)
+void cGZWinTextEdit::GetLineAndColumnFromIndex(uint32_t &line, uint32_t &column, uint32_t index)
 {
 	uint32_t i = 0;
-	uint32_t cnt = lines.size();
+	uint32_t count = lineStarts.size();
 	uint32_t t;
-	if (cnt && !text.empty() && pos)
+	if (count && !text.empty() && index)
 	{
-		cnt--;
-		if (cnt)
+		count--;
+		if (count)
 		{
 			do
 			{
-				if (lines[i] <= pos)
+				if (lineStarts[i] <= index)
 				{
-					if (lines[i + 1] > pos)
+					if (lineStarts[i + 1] > index)
 					{
-						*line = i;
-						t = pos - lines[i];
+						line = i;
+						t = index - lineStarts[i];
 						goto store;
 					}
 					i++;
 				}
-			} while (i < cnt);
+			} while (i < count);
 		}
-		if (text[pos - 1] == '\n')
+		if (text[index - 1] == '\n')
 		{
-			*line = i;
-			*col = 0;
+			line = i;
+			column = 0;
 			return;
 		}
-		*line = cnt;
-		t = pos - lines[cnt];
+		line = count;
+		t = index - lineStarts[count];
 	store:
-		*col = t;
+		column = t;
 	}
 	else
 	{
-		*col = 0;
-		*line = 0;
+		column = 0;
+		line = 0;
 	}
 }
 
 #pragma code_seg(".text$009BD66E")
-bool cTEI2::SetSelEnd(uint32_t n)
+bool cGZWinTextEdit::SetInsertionIndex(uint32_t index)
 {
-	if (n > text.size() || n == (uint32_t)-1)
-		n = text.size();
-	selIndex = n;
-	Slot61(selLine, selCol, n);
-	((cTEV170 *)outer())->V170();
+	if (index > text.size() || index == (uint32_t)-1)
+		index = text.size();
+	insertion.index = index;
+	GetLineAndColumnFromIndex(insertion.line, insertion.column, index);
+	InvalidateSelfAndParents();
 	return true;
 }
 
 #pragma code_seg(".text$009BD6B4")
-bool cTEI2::SetCaretLC(uint32_t line, uint32_t col)
+bool cGZWinTextEdit::SetInsertionLineAndColumn(uint32_t line, uint32_t column)
 {
-	if (lines.empty())
+	if (lineStarts.empty())
 	{
-		selIndex = 0;
-		selCol = 0;
-		selLine = 0;
+		insertion.index = 0;
+		insertion.column = 0;
+		insertion.line = 0;
 	}
 	else
 	{
-		if (line >= lines.size())
-			line = lines.size() - 1;
-		uint32_t len = Slot63(line);
-		if (col > len)
-			col = len;
-		selCol = col;
-		selLine = line;
-		Slot62(line, col, selIndex);
+		if (line >= lineStarts.size())
+			line = lineStarts.size() - 1;
+		uint32_t length = GetCharacterCountOfLine(line);
+		if (column > length)
+			column = length;
+		insertion.column = column;
+		insertion.line = line;
+		GetIndexFromLineAndColumn(line, column, insertion.index);
 	}
 	return true;
 }
 
 #pragma code_seg(".text$009BD71A")
-void cTEOuter::MoveCaretOuter(int32_t delta)
+void cGZWinTextEdit::IncrementInsertionPositionByComposedCharacter(int32_t count)
 {
-	if (mode != 8 && mode < 100)
-		selIndex += delta;
+	if (characterSet != 8 && characterSet < 100)
+		insertion.index += count;
 	else
 	{
-		while (delta > 0)
+		while (count > 0)
 		{
-			selIndex += NextCharLenA(selIndex + &text[0], text.size() - selIndex, mode);
-			delta--;
+			insertion.index += RZClusterCharLength(text.c_str() + insertion.index, text.size() - insertion.index, characterSet);
+			count--;
 		}
-		if (delta < 0)
+		if (count < 0)
 		{
-			delta = -delta;
+			count = -count;
 			do
 			{
-				selIndex -= PrevCharLenA(selIndex + &text[0], selIndex, mode);
-			} while (--delta);
+				insertion.index -= RZClusterPreviousCharLength(text.c_str() + insertion.index, insertion.index, characterSet);
+			} while (--count);
 		}
 	}
-	if (selIndex < 0)
-		selIndex = 0;
-	else if ((uint32_t)selIndex > text.size())
-		selIndex = text.size();
-	((cTEI2 *)((char *)this + 0xd8))->Slot61(selLine, selCol, selIndex);
+	if ((int32_t)insertion.index < 0)
+		insertion.index = 0;
+	else if (insertion.index > text.size())
+		insertion.index = text.size();
+	GetLineAndColumnFromIndex(insertion.line, insertion.column, insertion.index);
 }
 
 #pragma code_seg(".text$009BD7FA")
-void cTEI3::MoveCaretI(int32_t delta)
+void cGZWinTextEdit::IncrementInsertionPosition(int32_t count)
 {
-	if (mode != 8 && mode != 100)
-		selIndex += delta;
+	if (characterSet != 8 && characterSet != 100)
+		insertion.index += count;
 	else
 	{
-		if (delta > 0)
+		if (count > 0)
 		{
-			int32_t n = delta;
+			int32_t left = count;
 			do
 			{
-				selIndex += NextCharLenB(selIndex + &text[0], text.size() - selIndex, mode);
-			} while (--n);
+				insertion.index += RZCharLength(text.c_str() + insertion.index, text.size() - insertion.index, characterSet);
+			} while (--left);
 		}
-		else if (delta < 0)
+		else if (count < 0)
 		{
-			int32_t n = -delta;
+			int32_t left = -count;
 			do
 			{
-				selIndex -= PrevCharLenB(selIndex + &text[0], selIndex, mode);
-			} while (--n);
+				insertion.index -= RZPreviousCharLength(text.c_str() + insertion.index, insertion.index, characterSet);
+			} while (--left);
 		}
 	}
-	if ((int32_t)selIndex < 0)
-		selIndex = 0;
-	else if (selIndex > text.size())
-		selIndex = text.size();
-	Slot61(selLine, selCol, selIndex);
+	if ((int32_t)insertion.index < 0)
+		insertion.index = 0;
+	else if (insertion.index > text.size())
+		insertion.index = text.size();
+	GetLineAndColumnFromIndex(insertion.line, insertion.column, insertion.index);
 }
 
 #pragma code_seg(".text$009BD997")
-bool cTEI2::SetSelection(uint32_t a, uint32_t b)
+bool cGZWinTextEdit::SetSelection(uint32_t start, uint32_t end)
 {
-	if (a > text.size())
-		a = text.size();
-	if (b > text.size())
-		b = text.size();
-	selIndex = anchorB = b;
-	anchorA = a;
-	Slot61(selLine, selCol, b);
-	((cTEV170 *)outer())->V170();
+	if (start > text.size())
+		start = text.size();
+	if (end > text.size())
+		end = text.size();
+	insertion.index = insertion.selectionEnd = end;
+	insertion.selectionStart = start;
+	GetLineAndColumnFromIndex(insertion.line, insertion.column, end);
+	InvalidateSelfAndParents();
 	return true;
 }
 
 #pragma code_seg(".text$009BD9F2")
-bool cTEOuter::KidCheck(uint32_t idx)
+bool cGZWinTextEdit::PlaySoundA(uint32_t sound)
 {
-	cIGZUnknown **pp = &kids[idx];
-	if (*pp)
+	uint32_t *soundID = &soundIDs[sound];
+	if (*soundID)
 	{
-		cTESvcB *svc = RZGetTESvcB();
-		if (svc)
+		cTESvcB *service = RZGetTESvcB();
+		if (service)
 		{
-			cIGZUnknown *o = 0;
-			if (svc->Get(5, 0x5b523ba4, &o, (uint32_t)*pp, 0, 0, 0))
+			cIGZUnknown *instance = 0;
+			if (service->Get(5, 0x5b523ba4, &instance, *soundID, 0, 0, 0))
 			{
-				bool r = svc->Use(o);
-				if (o)
-					o->Release();
-				return r;
+				bool played = service->Use(instance);
+				if (instance)
+					instance->Release();
+				return played;
 			}
-			if (o)
-				o->Release();
+			if (instance)
+				instance->Release();
 		}
 	}
 	return false;
 }
 
 #pragma code_seg(".text$009BDA65")
-void cTEOuter::ClampSel()
+void cGZWinTextEdit::FixInsertionPositionIfBroken()
 {
 	if (text.empty())
 	{
-		selLine = selCol = selIndex = sel120 = sel124 = 0;
+		insertion.line = insertion.column = insertion.index = insertion.selectionStart = insertion.selectionEnd = 0;
 		return;
 	}
-	if ((uint32_t)selIndex > text.size())
-		selIndex = text.size();
-	((cTEI2 *)((char *)this + 0xd8))->Slot61(selLine, selCol, selIndex);
-	if (sel124 > text.size())
-		sel124 = text.size();
+	if (insertion.index > text.size())
+		insertion.index = text.size();
+	GetLineAndColumnFromIndex(insertion.line, insertion.column, insertion.index);
+	if (insertion.selectionEnd > text.size())
+		insertion.selectionEnd = text.size();
 }
 
-
 #pragma code_seg(".text$009BDCD1")
-void cTEOuter::UpdateScrollbars(bool full)
+void cGZWinTextEdit::SetScrollBarValues(bool rangeToo)
 {
-	if (scrollV)
+	if (verticalScrollBar)
 	{
-		if (full && visCount)
+		if (rangeToo && visibleLineCount)
 		{
-			int32_t range = ((cTEI35 *)((char *)this + 0xd8))->LineCount() - visCount;
+			int32_t range = GetLineCount() - visibleLineCount;
 			if (range < 0)
 				range = 0;
-			((cTEScr *)scrollV)->SetRange(0, range);
-			((cTEScr *)scrollV)->SetPage(range, (uint32_t)((cTEI35 *)((char *)this + 0xd8))->LineCount() / visCount + 1);
+			verticalScrollBar->SetMinMax(0, range);
+			verticalScrollBar->SetLineAndPageCount(range, GetLineCount() / visibleLineCount + 1);
 		}
-		((cTEScr *)scrollV)->SetPos(visFirst);
+		verticalScrollBar->SetValue(firstVisibleLine);
 	}
-	if (scrollH)
+	if (horizontalScrollBar)
 	{
-		if (full && visCount)
+		if (rangeToo && visibleLineCount)
 		{
-			int32_t w = MaxLineWidth(true);
-			int32_t range = w - width160;
+			int32_t w = GetPixelWidthOfLongestLine(true);
+			int32_t range = w - visibleWidth;
 			if (range < 0)
 				range = 0;
-			((cTEScr *)scrollH)->SetRange(0, range);
-			((cTEScr *)scrollH)->SetPage(range, w / width160 + 1);
+			horizontalScrollBar->SetMinMax(0, range);
+			horizontalScrollBar->SetLineAndPageCount(range, w / visibleWidth + 1);
 		}
-		((cTEScr *)scrollH)->SetPos(scrollX);
+		horizontalScrollBar->SetValue(horizontalScroll);
 	}
 }
 
 #pragma code_seg(".text$009BDDC2")
-uint32_t cTEOuter::GetScrollX()
+uint32_t cGZWinTextEdit::GetHorizontalScrollPixels()
 {
-	if (editFlags & 0x200)
+	if (editFlags & kFlagSingleLine)
 	{
-		cTEFont *f = font;
-		const char *t = &text[0];
-		return f->TextWidth(t, colPos);
+		cIGZFont *currentFont = font;
+		char *characters = &text[0];
+		return currentFont->GetStringWidth(characters, firstVisibleColumn);
 	}
-	return scrollX;
+	return horizontalScroll;
 }
 
 #pragma code_seg(".text$009BDE57")
-bool cTEI2::ScrollUpI()
+bool cGZWinTextEdit::ScrollLineUp()
 {
-	if (visFirst > 0)
+	if (firstVisibleLine > 0)
 	{
-		visFirst--;
-		cTEOuter *o = (cTEOuter *)outer();
-		o->UpdateScrollbars(false);
-		((cTEV170 *)o)->V170();
+		firstVisibleLine--;
+		SetScrollBarValues(false);
+		InvalidateSelfAndParents();
 		return true;
 	}
 	return false;
 }
 
 #pragma code_seg(".text$009BDE87")
-bool cTEI2::ScrollDownI()
+bool cGZWinTextEdit::ScrollLineDown()
 {
-	if ((int32_t)(lines.size() - visCount - visFirst) > 0)
+	if ((int32_t)(lineStarts.size() - visibleLineCount - firstVisibleLine) > 0)
 	{
-		visFirst++;
-		cTEOuter *o = (cTEOuter *)outer();
-		o->UpdateScrollbars(false);
-		((cTEV170 *)o)->V170();
+		firstVisibleLine++;
+		SetScrollBarValues(false);
+		InvalidateSelfAndParents();
 		return true;
 	}
 	return false;
 }
 
 #pragma code_seg(".text$009BDEC9")
-bool cTEOuter::ColLeft()
+bool cGZWinTextEdit::ScrollLeft()
 {
-	if (editFlags & 0x200)
+	if (editFlags & kFlagSingleLine)
 	{
-		if (colPos > 0)
-			colPos -= PrevCharLenB(&text[0] + colPos, colPos, mode);
+		if (firstVisibleColumn > 0)
+			firstVisibleColumn -= RZPreviousCharLength(text.c_str() + firstVisibleColumn, firstVisibleColumn, characterSet);
 	}
 	else
 	{
-		if (!scrollH && (editFlags & 2))
+		if (!horizontalScrollBar && (editFlags & kFlagWrap))
 			return true;
-		if (scrollX > 0)
-			scrollX -= charW;
-		UpdateScrollbars(false);
+		if (horizontalScroll > 0)
+			horizontalScroll -= lineHeight;
+		SetScrollBarValues(false);
 	}
-	((cTEV170 *)this)->V170();
+	InvalidateSelfAndParents();
 	return true;
 }
 
 #pragma code_seg(".text$009BDF39")
-bool cTEOuter::ColRight()
+bool cGZWinTextEdit::ScrollRight()
 {
-	if (editFlags & 0x200)
+	if (editFlags & kFlagSingleLine)
 	{
-		if ((uint32_t)colPos < text.size())
-			colPos += NextCharLenB(&text[0] + colPos, text.size() - colPos, mode);
+		if ((uint32_t)firstVisibleColumn < text.size())
+			firstVisibleColumn += RZCharLength(text.c_str() + firstVisibleColumn, text.size() - firstVisibleColumn, characterSet);
 	}
 	else
 	{
-		if (!scrollH && (editFlags & 2))
+		if (!horizontalScrollBar && (editFlags & kFlagWrap))
 			return true;
-		if (scrollX <= width160)
-			scrollX += charW;
-		if (scrollX > width160)
-			scrollX = width160;
-		UpdateScrollbars(false);
+		if (horizontalScroll <= visibleWidth)
+			horizontalScroll += lineHeight;
+		if (horizontalScroll > visibleWidth)
+			horizontalScroll = visibleWidth;
+		SetScrollBarValues(false);
 	}
-	((cTEV170 *)this)->V170();
+	InvalidateSelfAndParents();
 	return true;
 }
 
 #pragma code_seg(".text$009BE009")
-bool cTEI2::ScrollEnd()
+bool cGZWinTextEdit::ScrollToEnd()
 {
-	if ((int32_t)(lines.size() - visCount - visFirst) > 0)
+	if ((int32_t)(lineStarts.size() - visibleLineCount - firstVisibleLine) > 0)
 	{
-		visFirst = lines.size() - visCount;
-		colPos = 0;
-		scrollX = 0;
-		cTEOuter *o = (cTEOuter *)outer();
-		o->UpdateScrollbars(false);
-		((cTEV170 *)o)->V170();
+		firstVisibleLine = lineStarts.size() - visibleLineCount;
+		firstVisibleColumn = 0;
+		horizontalScroll = 0;
+		SetScrollBarValues(false);
+		InvalidateSelfAndParents();
 		return true;
 	}
 	return false;
 }
 
 #pragma code_seg(".text$009BE063")
-bool cTEI2::PageUp()
+bool cGZWinTextEdit::ScrollPageUp()
 {
-	if (visFirst)
+	if (firstVisibleLine)
 	{
-		if (visFirst >= visCount)
-			visFirst = visFirst - visCount;
+		if (firstVisibleLine >= visibleLineCount)
+			firstVisibleLine = firstVisibleLine - visibleLineCount;
 		else
-			visFirst = 0;
-		cTEOuter *o = (cTEOuter *)outer();
-		o->UpdateScrollbars(false);
-		((cTEV170 *)o)->V170();
+			firstVisibleLine = 0;
+		SetScrollBarValues(false);
+		InvalidateSelfAndParents();
 		return true;
 	}
 	return false;
 }
 
 #pragma code_seg(".text$009BE0A9")
-bool cTEI2::PageDown()
+bool cGZWinTextEdit::ScrollPageDown()
 {
-	if ((int32_t)(lines.size() - visCount - visFirst) > 0)
+	if ((int32_t)(lineStarts.size() - visibleLineCount - firstVisibleLine) > 0)
 	{
-		if ((uint32_t)visFirst < lines.size() - visCount)
-			visFirst = visCount + visFirst;
+		if ((uint32_t)firstVisibleLine < lineStarts.size() - visibleLineCount)
+			firstVisibleLine = visibleLineCount + firstVisibleLine;
 		else
-			visFirst = lines.size() - 1;
-		cTEOuter *o = (cTEOuter *)outer();
-		o->UpdateScrollbars(false);
-		((cTEV170 *)o)->V170();
+			firstVisibleLine = lineStarts.size() - 1;
+		SetScrollBarValues(false);
+		InvalidateSelfAndParents();
 		return true;
 	}
 	return false;
 }
 
 #pragma code_seg(".text$009BE2DB")
-void cTEI2::GetText(char *dst, uint32_t *n)
+void cGZWinTextEdit::GetText(char *target, uint32_t *length)
 {
-	if (*n > text.size())
-		*n = text.size();
-	text.copy(dst, *n, 0);
+	if (*length > text.size())
+		*length = text.size();
+	text.copy(target, *length, 0);
 }
 #pragma code_seg()
