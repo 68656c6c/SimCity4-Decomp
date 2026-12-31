@@ -1,5 +1,6 @@
 #include "cISC4PollutionSimulator.h"
 #include "gzcom.h"
+#include "cSC4ResponseCurve.h"
 // cSC4PollutionSimulator_006E3820::EatGarbage: takes garbage out of the city, first into the landfills, then into two other
 // collectors, then by recycling and last into the uncollected amount. Returns how much was taken.
 
@@ -16,12 +17,7 @@ public:
 	virtual void GetGarbageRange(int *low, int *high);   // 0x28
 	virtual int GetPopulation();   // 0x2c
 };
-class cSC4ResponseCurve_006E3820
-{
-public:
-	float GetOutputValue(float input);   // 0x005F4250
-};
-extern cSC4ResponseCurve_006E3820 *gRecyclingCurve_006E3820;   // 0x00B49BC0
+extern cSC4ResponseCurve *gRecyclingCurve_006E3820;   // 0x00B49BC0
 extern int gMaxGarbage_006E3820;                      // 0x00B49B70
 
 // float to int through the bits of value + 1.5 * 2^23

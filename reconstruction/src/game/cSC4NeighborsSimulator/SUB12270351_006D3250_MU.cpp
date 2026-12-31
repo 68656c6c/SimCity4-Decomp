@@ -10,6 +10,7 @@
 #include "cISC4App.h"
 #include "cISC4NeighborDeal.h"
 #include "cISC4RegionalCity.h"
+#include "cSC4ResponseCurve.h"
 
 // Same class as the shared cRZAutoRefCount.h, with the copy constructor that list nodes need.
 
@@ -69,11 +70,6 @@ public:
 };
 bool GetPropertyValue_006D3250(cISCPropertyHolder_006D3250 *holder, uint32_t id, float *value);    // 0x5FD4F0
 bool GetPropertyValue_006D3250(cISCPropertyHolder_006D3250 *holder, uint32_t id, double *value);   // 0x5FD530
-class cSC4ResponseCurve_006D3250
-{
-public:
-	float GetOutputValue(float input) const;   // 0x5F4250
-};
 
 class cSC4NeighborsSimulator_006D3250 : public cIGZUnknown
 {
@@ -90,7 +86,7 @@ public:
 
 	char pad_0x04[0x24];
 	cISCExemplar_006D3250 *mExemplar;        // +0x28
-	cSC4ResponseCurve_006D3250 mPriceCurve;  // +0x2C
+	cSC4ResponseCurve mPriceCurve;  // +0x2C
 };
 
 #pragma code_seg(".text$006D3250")

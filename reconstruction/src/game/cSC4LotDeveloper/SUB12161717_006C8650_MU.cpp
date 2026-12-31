@@ -2,6 +2,7 @@
 #include <deque>
 #include <map>
 #include <string.h>
+#include "cSC4ResponseCurve.h"
 
 struct cISC4BuildingOccupant_006C8650;
 
@@ -16,10 +17,6 @@ struct cSC4LotDeveloperBase8_006C8650 {
     virtual bool vfn_0x00_006C8650();
 };
 
-struct cSC4ResponseCurve_006C8650 {
-    int a, b, c, d;
-    cSC4ResponseCurve_006C8650();
-};
 // TODO(layout): map value type (node size 0x1c)
 struct cSC4LotDeveloperEntry_006C8650 { int a, b; };
 // TODO(layout): five-dword member at 0xac, zeroed as a block
@@ -53,7 +50,7 @@ public:
     cSC4LotDeveloperIds_006C8650 ids;
     bool me0_006C8650, me1_006C8650;
     int me4_006C8650, me8_006C8650;
-    cSC4ResponseCurve_006C8650 curve;
+    cSC4ResponseCurve curve;
     std::map<unsigned int, cSC4LotDeveloperEntry_006C8650> entries;
 };
 

@@ -2,9 +2,9 @@
 #include <list>
 #include "cISC4BudgetSimulator.h"
 #include "cISC4Occupant.h"
+#include "cSC4ResponseCurve.h"
 struct SC4Percentage_006E0F90 { float value; SC4Percentage_006E0F90() : value(0) {} };
 struct BudgetItem { unsigned long id; int field_0x04[3]; long funding; int field_0x14[2]; SC4Percentage_006E0F90 strength; };
-class cSC4ResponseCurve_006E0F90 { public: float GetOutputValue(float x); };
 extern SC4Percentage_006E0F90 gNone_006E0F90;      // 0xB49B64
 extern SC4Percentage_006E0F90 gFull_006E0F90;      // 0xB0D3FC
 class cSC4PoliceSimulator_006E0F90
@@ -19,7 +19,7 @@ public:
     char pad_0xa5[0xb0 - 0xa5];
     unsigned long type;
     char pad_0xb4[0x134 - 0xb4];
-    cSC4ResponseCurve_006E0F90 curve;
+    cSC4ResponseCurve curve;
     SC4Percentage_006E0F90 GetChanceOfStrike();
 };
 #pragma code_seg(".text$006E0F90")

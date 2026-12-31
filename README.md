@@ -42,12 +42,12 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 
 | Functions | Share |
 | --- | ---: |
-| No issue found | 27.14% |
+| No issue found | 27.15% |
 | Issues only in the types and declarations they use | 52.85% |
 | Issues in their own code | 20.01% |
 
-- **Counted by scripts:** 73,851 issues in 26,293 functions, 2,809 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
-- **Since 2026-12-03:** 26,612 came with new functions, 9,934 appeared in existing ones, 23,926 were resolved.
+- **Counted by scripts:** 73,829 issues in 26,293 functions, 2,808 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 26,612 came with new functions, 9,934 appeared in existing ones, 23,948 were resolved.
 - **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
 - **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
@@ -70,14 +70,14 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
 | Functions | 5,062 | 1,787 | 17,451 | 72% |
-| Types | 26,894 | 2,012 | 15,485 | 35% |
-| Members | 20,907 | 16,264 | 32,704 | 47% |
+| Types | 26,894 | 2,012 | 15,486 | 35% |
+| Members | 20,908 | 16,263 | 32,708 | 47% |
 | Virtual methods | 15,231 | 1,961 | 22,608 | 57% |
 | Parameters | 4,564 | 18,614 | 26,490 | 53% |
 | Locals | 4,469 | 30,562 | 50,701 | 59% |
 | Globals | 3,765 | 13 | 1,289 | 25% |
 | Other | 475 | 179 | 5,093 | 89% |
-| **All** | 81,367 | 71,392 | 171,821 | 53% |
+| **All** | 81,368 | 71,391 | 171,826 | 53% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 

@@ -5,28 +5,19 @@
 #include "cISC4Ordinance.h"
 #include "cISC4OrdinanceSimulator.h"
 #include "cISCPropertyHolder.h"
+#include "cSC4ResponseCurve.h"
 
 typedef std::vector<SC4Point<float> > tCurvePoints_006FE0F0;
 class cISCProperty;
-class cSC4ResponseCurve_006FE0F0
-{
-public:
-	cSC4ResponseCurve_006FE0F0();                                              // 0x007D0410
-	uint32_t SetResponseCurveData(const tCurvePoints_006FE0F0 &newPoints);     // 0x005F4480
-	uint32_t SetResponseCurveData(cISCProperty *property);            // 0x005F4620
-private:
-	tCurvePoints_006FE0F0 points;
-	int i0x0c;
-};
 extern cISC4OrdinanceSimulator *gOrdinanceSimulator_006FE0F0;                  // 0x00B43D90
 bool GetPropertyValue_006FE0F0(cISCPropertyHolder *properties, uint32_t id, float &value);   // 0x005FD4F0
 struct tOrdinanceEffect_006FE0F0
 {
 	float factor;                     // +0x00
-	cSC4ResponseCurve_006FE0F0 curve0x04;
+	cSC4ResponseCurve curve0x04;
 	float f0x14;
 	float f0x18;
-	cSC4ResponseCurve_006FE0F0 curve0x1c;
+	cSC4ResponseCurve curve0x1c;
 	std::list<int> list0x2c;
 	float f0x30;
 	tOrdinanceEffect_006FE0F0() {}

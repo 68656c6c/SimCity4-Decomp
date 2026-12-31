@@ -1,10 +1,10 @@
 // flags: game
 #include <vector>
 #include "SC4Point.h"
+#include "cSC4ResponseCurve.h"
 
 typedef std::vector<SC4Point<float> > tPointVector_00512260;
-struct cSC4ResponseCurve_00512260 { int a[4]; cSC4ResponseCurve_00512260(); void Set(const tPointVector_00512260& pts); };
-struct tCurveSetting_00512260 { cSC4ResponseCurve_00512260 c; float f; };
+struct tCurveSetting_00512260 { cSC4ResponseCurve c; float f; };
 struct tFloatZero_00512260 { float v; tFloatZero_00512260() : v(0) {} };
 struct tPointerHashTable_00512260 {
     int hash; std::vector<void*> buckets; int n;
@@ -15,7 +15,7 @@ struct cSC4AutomataTuningParams_00512260 {
     int field_0x00, field_0x04, field_0x08, field_0x0c, field_0x10, field_0x14, field_0x18, field_0x1c, field_0x20, field_0x24, field_0x28;
     tCurveSetting_00512260 field_0x2c, field_0x40, field_0x54, field_0x68, field_0x7c;
     int pad_0x90[2];
-    cSC4ResponseCurve_00512260 field_0x98;
+    cSC4ResponseCurve field_0x98;
     float field_0xa8, field_0xac, field_0xb0, field_0xb4, field_0xb8, field_0xbc, field_0xc0, field_0xc4, field_0xc8, field_0xcc;
     unsigned char field_0xd0; char pad_0xd1[3];
     int field_0xd4, field_0xd8;
@@ -63,17 +63,17 @@ cSC4AutomataTuningParams_00512260::cSC4AutomataTuningParams_00512260()
     tPointVector_00512260 pts;
     pts.push_back(SC4Point<float>(0.0f, 0.5f));
     pts.push_back(SC4Point<float>(0.0f, 0.5f));
-    field_0x2c.c.Set(pts);
+    field_0x2c.c.SetResponseCurveData(pts);
     field_0x2c.f = 3.0f;
-    field_0x40.c.Set(pts);
+    field_0x40.c.SetResponseCurveData(pts);
     field_0x40.f = 0.5f;
-    field_0x54.c.Set(pts);
+    field_0x54.c.SetResponseCurveData(pts);
     field_0x54.f = 0.1f;
-    field_0x68.c.Set(pts);
+    field_0x68.c.SetResponseCurveData(pts);
     field_0x68.f = 0.1f;
-    field_0x7c.c.Set(pts);
+    field_0x7c.c.SetResponseCurveData(pts);
     field_0x7c.f = 3.0f;
-    field_0x98.Set(pts);
+    field_0x98.SetResponseCurveData(pts);
     field_0xb0 = 5.0f;
     field_0xb4 = 5.0f;
     field_0xb8 = 5.0f;

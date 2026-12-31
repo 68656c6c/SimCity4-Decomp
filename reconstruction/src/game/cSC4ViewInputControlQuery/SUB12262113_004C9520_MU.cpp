@@ -1,3 +1,4 @@
+#include "cSC4ResponseCurve.h"
 // codegen-only: string interface without vtable stores; plain form tested (2351 B).
 #define SC4_MODEL_RZSTRING_NV
 #include <vector>
@@ -5,11 +6,6 @@
 #define SC4_MODEL_RZSTRING_INLINE_CTOR
 #include "models/RZString.h"
 
-class cSC4ResponseCurve_004C9520
-{
-public:
-	float Evaluate(float value);                    // 0x005F4250
-};
 class cSC4ByteMap_004C9520
 {
 public:
@@ -265,22 +261,22 @@ class cSC4TractModel_004C9520
 public:
 	char pad_0x00[0x47];
 	bool usesLotLandValue;                          // +0x47
-	cSC4ResponseCurve_004C9520 *landValueCurve;              // +0x48
-	cSC4ResponseCurve_004C9520 *slopeCurve;                  // +0x4C
-	std::vector<cSC4ResponseCurve_004C9520 *> pollutionCurves;   // +0x50, by pollution type
-	cSC4ResponseCurve_004C9520 *parkCurve;                   // +0x5C
-	cSC4ResponseCurve_004C9520 *lowWealthCurve;              // +0x60
-	cSC4ResponseCurve_004C9520 *mediumWealthCurve;           // +0x64
-	cSC4ResponseCurve_004C9520 *highWealthCurve;             // +0x68
-	cSC4ResponseCurve_004C9520 *mediumOfficeCurve;           // +0x6C
-	cSC4ResponseCurve_004C9520 *highOfficeCurve;             // +0x70
-	cSC4ResponseCurve_004C9520 *schoolCurve;                 // +0x74
-	cSC4ResponseCurve_004C9520 *hospitalCurve;               // +0x78
-	cSC4ResponseCurve_004C9520 *crimeCurve;                  // +0x7C
-	cSC4ResponseCurve_004C9520 *tripLengthCurve;             // +0x80
-	cSC4ResponseCurve_004C9520 *trafficCurve;                // +0x84
-	cSC4ResponseCurve_004C9520 *landmarkCurve;               // +0x88
-	cSC4ResponseCurve_004C9520 *transientCurve;              // +0x8C
+	cSC4ResponseCurve *landValueCurve;              // +0x48
+	cSC4ResponseCurve *slopeCurve;                  // +0x4C
+	std::vector<cSC4ResponseCurve *> pollutionCurves;   // +0x50, by pollution type
+	cSC4ResponseCurve *parkCurve;                   // +0x5C
+	cSC4ResponseCurve *lowWealthCurve;              // +0x60
+	cSC4ResponseCurve *mediumWealthCurve;           // +0x64
+	cSC4ResponseCurve *highWealthCurve;             // +0x68
+	cSC4ResponseCurve *mediumOfficeCurve;           // +0x6C
+	cSC4ResponseCurve *highOfficeCurve;             // +0x70
+	cSC4ResponseCurve *schoolCurve;                 // +0x74
+	cSC4ResponseCurve *hospitalCurve;               // +0x78
+	cSC4ResponseCurve *crimeCurve;                  // +0x7C
+	cSC4ResponseCurve *tripLengthCurve;             // +0x80
+	cSC4ResponseCurve *trafficCurve;                // +0x84
+	cSC4ResponseCurve *landmarkCurve;               // +0x88
+	cSC4ResponseCurve *transientCurve;              // +0x8C
 	int baseValue;                                  // +0x90
 	char pad_0x94[0x114 - 0x94];
 	cSC4ShortMap_004C9520 *desirabilityMap;                  // +0x114
@@ -408,7 +404,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 		cSC4ByteMap_004C9520 *map = model->usesLotLandValue ? gLandValueSimulator_004C9520->GetIntrinsicLandValueMap()
 			: gLandValueSimulator_004C9520->GetTotalLandValueMap();
 		int value = map->GetValueAtCell(x, z);
-		int effect = (int)model->landValueCurve->Evaluate(value);
+		int effect = (int)model->landValueCurve->GetOutputValue(value);
 		DebugPrintf_004C9520("|   + land value effect, f(value: %d): %d\n", value, effect);
 		total += effect;
 	}
@@ -417,7 +413,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 	if (model->slopeCurve)
 	{
 		float value = gLandValueSimulator_004C9520->GetSlopeMap()->GetValueAtCell(x, z);
-		int effect = (int)model->slopeCurve->Evaluate(value);
+		int effect = (int)model->slopeCurve->GetOutputValue(value);
 		DebugPrintf_004C9520("|   + slope effect, f(value: %.1f): %d\n", value, effect);
 		total += effect;
 	}
@@ -427,7 +423,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 	if (model->lowWealthCurve)
 	{
 		int value = residential->GetProximityMap(1)->GetValueAtCell(x, z);
-		int effect = (int)model->lowWealthCurve->Evaluate(value);
+		int effect = (int)model->lowWealthCurve->GetOutputValue(value);
 		DebugPrintf_004C9520("|   + R$ proximity effect, f(%d): %d\n", value, effect);
 		total += effect;
 	}
@@ -436,7 +432,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 	if (model->mediumWealthCurve)
 	{
 		int value = residential->GetProximityMap(2)->GetValueAtCell(x, z);
-		int effect = (int)model->mediumWealthCurve->Evaluate(value);
+		int effect = (int)model->mediumWealthCurve->GetOutputValue(value);
 		DebugPrintf_004C9520("|   + R$$ proximity effect, f(%d): %d\n", value, effect);
 		total += effect;
 	}
@@ -445,7 +441,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 	if (model->highWealthCurve)
 	{
 		int value = residential->GetProximityMap(3)->GetValueAtCell(x, z);
-		int effect = (int)model->highWealthCurve->Evaluate(value);
+		int effect = (int)model->highWealthCurve->GetOutputValue(value);
 		DebugPrintf_004C9520("|   + R$$$ proximity effect, f(%d): %d\n", value, effect);
 		total += effect;
 	}
@@ -455,7 +451,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 	if (model->mediumOfficeCurve)
 	{
 		int value = commercial->GetProximityMap(0x3320)->GetValueAtCell(x, z);
-		int effect = (int)model->mediumOfficeCurve->Evaluate(value);
+		int effect = (int)model->mediumOfficeCurve->GetOutputValue(value);
 		DebugPrintf_004C9520("|   + Co$$ proximity effect, f(%d): %d\n", value, effect);
 		total += effect;
 	}
@@ -464,7 +460,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 	if (model->highOfficeCurve)
 	{
 		int value = commercial->GetProximityMap(0x3330)->GetValueAtCell(x, z);
-		int effect = (int)model->highOfficeCurve->Evaluate(value);
+		int effect = (int)model->highOfficeCurve->GetOutputValue(value);
 		DebugPrintf_004C9520("|   + Co$$$ proximity effect, f(%d): %d\n", value, effect);
 		total += effect;
 	}
@@ -473,7 +469,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 	if (model->parkCurve)
 	{
 		int value = gAuraSimulator_004C9520->GetParkMap()->GetValueAtCell(x, z);
-		int effect = (int)model->parkCurve->Evaluate(value);
+		int effect = (int)model->parkCurve->GetOutputValue(value);
 		DebugPrintf_004C9520("|   + park effect, f(%d): %d\n", value, effect);
 		total += effect;
 	}
@@ -494,7 +490,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 		if (model->pollutionCurves[i])
 		{
 			uint16_t value = gPollutionSimulator_004C9520->GetPollutionGrid(i)->GetValueAtCell(x, z);
-			int effect = (int)model->pollutionCurves[i]->Evaluate(value);
+			int effect = (int)model->pollutionCurves[i]->GetOutputValue(value);
 			DebugPrintf_004C9520("|   + %s pollution effect, f(%d): %d\n", pollutionNames_004C9520[i].c_str(), value, effect);
 			total += effect;
 		}
@@ -505,7 +501,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 	if (model->schoolCurve)
 	{
 		float value = gResidentialSimulator_004C9520->GetSchoolMap()->GetValueAtCell(x, z);
-		int effect = (int)model->schoolCurve->Evaluate(value);
+		int effect = (int)model->schoolCurve->GetOutputValue(value);
 		DebugPrintf_004C9520("|   + school effect, f(%.1f): %d\n", value, effect);
 		total += effect;
 	}
@@ -514,7 +510,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 	if (model->hospitalCurve)
 	{
 		float value = gResidentialSimulator_004C9520->GetHospitalMap()->GetValueAtCell(x, z);
-		int effect = (int)model->hospitalCurve->Evaluate(value);
+		int effect = (int)model->hospitalCurve->GetOutputValue(value);
 		DebugPrintf_004C9520("|   + hospital effect, f(%.1f): %d\n", value, effect);
 		total += effect;
 	}
@@ -523,7 +519,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 	if (model->crimeCurve)
 	{
 		int value = gCrimeSimulator_004C9520->GetCrimeGrid()->GetValueAtCell(x, z);
-		int effect = (int)model->crimeCurve->Evaluate(value);
+		int effect = (int)model->crimeCurve->GetOutputValue(value);
 		DebugPrintf_004C9520("|   + crime effect, f(%d): %d\n", value, effect);
 		total += effect;
 	}
@@ -532,7 +528,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 	if (model->trafficCurve)
 	{
 		int value = gTrafficSimulator_004C9520->GetCommercialTrafficMap()->GetValueAtCell(x, z);
-		int effect = (int)model->trafficCurve->Evaluate(value);
+		int effect = (int)model->trafficCurve->GetOutputValue(value);
 		DebugPrintf_004C9520("|   + traffic effect, f(%d): %d\n", value, effect);
 		total += effect;
 	}
@@ -544,7 +540,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 		if (tripLength == 0)
 			tripLength = 0xff;
 		int value = tripLength;
-		int effect = (int)model->tripLengthCurve->Evaluate(value);
+		int effect = (int)model->tripLengthCurve->GetOutputValue(value);
 		DebugPrintf_004C9520("|   + trip length effect, f(%d): %d\n", value, effect);
 		total += effect;
 	}
@@ -553,7 +549,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 	if (model->landmarkCurve)
 	{
 		int value = gAuraSimulator_004C9520->GetLandmarkMap()->GetValueAtCell(x, z);
-		int effect = (int)model->landmarkCurve->Evaluate(value);
+		int effect = (int)model->landmarkCurve->GetOutputValue(value);
 		DebugPrintf_004C9520("|   + landmark effect, f(%d): %d\n", value, effect);
 		total += effect;
 	}
@@ -562,7 +558,7 @@ void WriteDesirabilityEquation_004C9520(int x, int z, int type)
 	if (model->transientCurve)
 	{
 		int value = gAuraSimulator_004C9520->GetTransientAuraGrid()->GetValueAtCell(x, z);
-		int effect = (int)model->transientCurve->Evaluate(value);
+		int effect = (int)model->transientCurve->GetOutputValue(value);
 		DebugPrintf_004C9520("|   + transient effect, f(%d): %d\n", value, effect);
 		total += effect;
 	}

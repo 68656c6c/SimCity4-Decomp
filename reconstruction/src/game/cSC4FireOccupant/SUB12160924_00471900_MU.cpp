@@ -1,5 +1,6 @@
 //@@block 00471900
 #include "cS3DVector3.h"
+#include "cSC4ResponseCurve.h"
 
 class cISCPropertyHolder_00471900;
 class cISC4Occupant_00471900 {
@@ -19,12 +20,8 @@ public:
     virtual void SetRemovalFlags(int flags);    // +0x30
 };
 
-class cSC4ResponseCurve_00471900 {
-public:
-    float GetOutputValue(float x);
-};
-extern cSC4ResponseCurve_00471900 *DAT_00b21638_00471900;   // fire width curve
-extern cSC4ResponseCurve_00471900 *DAT_00b2163c_00471900;   // fire area curve
+extern cSC4ResponseCurve *DAT_00b21638_00471900;   // fire width curve
+extern cSC4ResponseCurve *DAT_00b2163c_00471900;   // fire area curve
 
 char FUN_005fd480_00471900(cISCPropertyHolder_00471900 *props, unsigned id, int *out);
 void FUN_005fe210_00471900(cISCPropertyHolder_00471900 *props, unsigned id, unsigned char value);

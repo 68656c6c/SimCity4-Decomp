@@ -1,5 +1,6 @@
 #include <vector>
 #include "cIGZMessageServer2.h"
+#include "cSC4ResponseCurve.h"
 #define SLOT_0070F460(n) virtual void vfn_0x##n();
 #define SLOT4_0070F460(n) SLOT_0070F460(n##0) SLOT_0070F460(n##4) SLOT_0070F460(n##8) SLOT_0070F460(n##c)
 
@@ -10,8 +11,7 @@ public:
 	SLOT4_0070F460(0) SLOT4_0070F460(1) SLOT4_0070F460(2) SLOT4_0070F460(3) SLOT4_0070F460(4) SLOT4_0070F460(5)
 	virtual std::vector<std::vector<T> > *GetData();    // +0x60
 };
-class cSC4ResponseCurve_0070F460 { public: float GetValue(float x); };   // 0x5F4250
-extern cSC4ResponseCurve_0070F460 gCongestionCurve_0070F460;              // 0xB4B2F0
+extern cSC4ResponseCurve gCongestionCurve_0070F460;              // 0xB4B2F0
 
 class cIGZMessage2
 {
@@ -169,7 +169,7 @@ bool cSC4TrafficSimulator_0070F460::UpdateCongestionMaps(const __int64 &deadline
 			if (value > 255)
 				value = 255;
 			density[x][z] = value;
-			float excess = gCongestionCurve_0070F460.GetValue(load[x][z]);
+			float excess = gCongestionCurve_0070F460.GetOutputValue(load[x][z]);
 			if (excess > 1.0f)
 			{
 				value = RoundToInt_0070F460((excess - 1.0f) * congestionScale);

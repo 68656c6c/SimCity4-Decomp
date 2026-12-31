@@ -6,6 +6,7 @@
 #include "cISC4EffectsManager.h"
 #include "cISC4VisualEffect.h"
 #include "cISTETerrain.h"
+#include "cSC4ResponseCurve.h"
 
 // changeFlags_006E63C0: 1 = translated, 2 = scaled
 
@@ -67,15 +68,10 @@ private:
 
 extern cRZRandomSuper gRandom_006E63C0;   // 0x00B49BD0
 
-class cSC4ResponseCurve_006E63C0
-{
-public:
-	float GetOutputValue(float input); // 0x005F4250
-};
-extern cSC4ResponseCurve_006E63C0 *gWaterEffectCurve_006E63C0;     // 0x00B49BB0
-extern cSC4ResponseCurve_006E63C0 *gAirEffectCurve_006E63C0;       // 0x00B49BB4
-extern cSC4ResponseCurve_006E63C0 *gRadiationEffectCurve_006E63C0; // 0x00B49BB8
-extern cSC4ResponseCurve_006E63C0 *gGarbageEffectCurve_006E63C0; // 0x00B49BBC
+extern cSC4ResponseCurve *gWaterEffectCurve_006E63C0;     // 0x00B49BB0
+extern cSC4ResponseCurve *gAirEffectCurve_006E63C0;       // 0x00B49BB4
+extern cSC4ResponseCurve *gRadiationEffectCurve_006E63C0; // 0x00B49BB8
+extern cSC4ResponseCurve *gGarbageEffectCurve_006E63C0; // 0x00B49BBC
 
 extern cISC4City *gCity_006E63C0;   // 0x00B43CEC
 

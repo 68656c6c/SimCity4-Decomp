@@ -5,13 +5,13 @@
 #include "cISC4City.h"
 #include "cISC4Occupant.h"
 #include "cISC4Simulator.h"
+#include "cSC4ResponseCurve.h"
 
 // Names inferred; types as in the matched UpdateStrike of cSC4FireProtectionSimulator (006ADBC0).
 class cISCPropertyHolder;
 struct SC4Percentage_006E1830 { float value; SC4Percentage_006E1830() : value(0) {} };
 struct BudgetItem { unsigned long id; int field_0x04[3]; long funding; int field_0x14[2]; SC4Percentage_006E1830 strength; };
 class cRZRandom_006E1830 { public: double RandomDoubleUniform(); int field_0x00; };
-class cSC4ResponseCurve_006E1830 { public: float GetOutputValue(float x); };
 extern SC4Percentage_006E1830 gFull_006E1830;      // 0xB0D3FC
 extern const char *gStrikeText_006E1830;  // 0xB0D3F8
 extern cISC4City *gCity_006E1830;           // 0xB43CEC
@@ -32,7 +32,7 @@ public:
 	char pad_0xb4[0x12c - 0xb4];
 	unsigned long strikeLength;       // +0x12c
 	SC4Percentage_006E1830 minimumStrength;    // +0x130
-	cSC4ResponseCurve_006E1830 curve;          // +0x134
+	cSC4ResponseCurve curve;          // +0x134
 	bool UpdateStrike(cISC4Occupant *station);
 };
 #pragma code_seg(".text$006E1830")

@@ -5,6 +5,7 @@
 #include "SC4Point.h"
 #include "cIGZPersistResourceManager.h"
 #include "cISCResExemplar.h"
+#include "cSC4ResponseCurve.h"
 
 // Stands for the STL's __false_type. The original does not clear this temporary, which
 // needs a constructor; the __false_type of this build's STLport has none.
@@ -29,14 +30,6 @@ struct CurvePointVector_006FC0C0 : std::vector<SC4Point<float> >
 			InsertOverflow_006FC0C0(_M_finish, value, sNotPodTag_006FC0C0(), 1, true);
 	}
 };
-class cSC4ResponseCurve_006FC0C0
-{
-public:
-	uint32_t SetResponseCurveData(const std::vector<SC4Point<float> > &points);           // 0x5F4480
-	bool LoadResponseCurveData(const cGZPersistResourceKey &key, uint32_t property);   // 0x5F4700
-private:
-	char pad_0x00[0x10];   // TODO(layout): a vector and one word, not needed here
-};
 struct SC4Percentage_006FC0C0 { float value; };
 struct sTunablePopulationValues_006FC0C0
 {
@@ -48,7 +41,7 @@ struct sTunablePopulationValues_006FC0C0
 	SC4Percentage_006FC0C0 field_0x14;     // +0x14
 	float field_0x18, field_0x1c, field_0x20, field_0x24, field_0x28, field_0x2c;
 	float field_0x30, field_0x34, field_0x38, field_0x3c;
-	cSC4ResponseCurve_006FC0C0 curve_0x40, curve_0x50, curve_0x60;
+	cSC4ResponseCurve curve_0x40, curve_0x50, curve_0x60;
 };
 struct cISCPropertyHolder;
 extern cIGZPersistResourceManager *gResourceManager_006FC0C0;   // 0xB43CA8
@@ -131,9 +124,9 @@ void cSC4ResidentialSimulator_006FC0C0::ReadTunablePopulationValues(sTunablePopu
 		values->curve_0x40.SetResponseCurveData(points);
 		values->curve_0x50.SetResponseCurveData(points);
 		values->curve_0x60.SetResponseCurveData(points);
-		values->curve_0x40.LoadResponseCurveData(key, 0x6941b022);
-		values->curve_0x50.LoadResponseCurveData(key, 0xa941b028);
-		values->curve_0x60.LoadResponseCurveData(key, 0xc941b02e);
+		values->curve_0x40.SetResponseCurveData(key, 0x6941b022);
+		values->curve_0x50.SetResponseCurveData(key, 0xa941b028);
+		values->curve_0x60.SetResponseCurveData(key, 0xc941b02e);
 		exemplar->Release();
 	}
 	values->growthRate *= growthFactor;

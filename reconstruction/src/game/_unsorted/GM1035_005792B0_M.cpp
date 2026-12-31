@@ -2,6 +2,7 @@
 #include "cISC4City.h"
 
 #include "cRZRect.h"
+#include "cSC4ResponseCurve.h"
 
 class cISC4Occupant
 {
@@ -104,12 +105,6 @@ public:
 	uint32_t GetElapsedTime();                       // 0x890198
 	char pad_0x00[0x1c];
 };
-class cSC4ResponseCurve
-{
-public:
-	float GetValue(float position);                  // 0x5F4250
-	char pad_0x00[0x40];
-};
 class cRZRandom
 {
 public:
@@ -209,7 +204,7 @@ void cSC4DisasterInstanceFire::UpdateFire(cSC4FireOccupant *fire)
 	int depth = bounds.bottom - bounds.top + 1;
 	int flammability = gFireManager->GetFlammabilitySimulator()->GetFlammability(bounds.left, bounds.top, width, depth);
 	int change = 1;
-	int growth = RoundToInt(growthCurve.GetValue((float)flammability));
+	int growth = RoundToInt(growthCurve.GetOutputValue((float)flammability));
 	uint32_t extra = fire->vfn_0x2c();
 	if (extra > 0)
 		growth += extra * 4;

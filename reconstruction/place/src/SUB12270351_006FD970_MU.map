@@ -4,11 +4,11 @@ R ?GetOccupantEfficiencyRatings_006FD970@cSC4ResidentialSimulator_006FD970@@QAEX
 R __real@3c23d70a
 R __real@42c80000
 R ?GetOrdinanceModifiers_006FD970@cSC4ResidentialSimulator_006FD970@@QAEXPAVcISC4Occupant_006FD970@@AAV?$list@UOrdinanceEffect_006FD970@@V?$allocator@UOrdinanceEffect_006FD970@@@_STL@@@_STL@@AAM22@Z
-R ?GetPopulationServed_006FD970@cSC4ResidentialSimulator_006FD970@@QAEHPAVcISC4Occupant_006FD970@@MIPAVcSC4ResponseCurve_006FD970@@11PAV?$list@UOrdinanceEffect_006FD970@@V?$allocator@UOrdinanceEffect_006FD970@@@_STL@@@_STL@@PAV?$cSC4SimGrid_006FD970@E@@IPAV?$list@UcCell_006FD970@@V?$allocator@UcCell_006FD970@@@_STL@@@5@PAV?$cSC4SimGrid_006FD970@M@@@Z
+R ?GetPopulationServed_006FD970@cSC4ResidentialSimulator_006FD970@@QAEHPAVcISC4Occupant_006FD970@@MIPAVcSC4ResponseCurve@@11PAV?$list@UOrdinanceEffect_006FD970@@V?$allocator@UOrdinanceEffect_006FD970@@@_STL@@@_STL@@PAV?$cSC4SimGrid_006FD970@E@@IPAV?$list@UcCell_006FD970@@V?$allocator@UcCell_006FD970@@@_STL@@@5@PAV?$cSC4SimGrid_006FD970@M@@@Z
 R __real@4f800000
 R __real@00000000
-R ?clear@?$_List_base@VcSC4ResponseCurve_006FD970@@V?$allocator@VcSC4ResponseCurve_006FD970@@@_STL@@@_STL@@QAEXXZ
-R ?GetOrdinanceCurves_006FD970@cSC4ResidentialSimulator_006FD970@@QAEXPAVcISC4Occupant_006FD970@@IPAV?$list@UOrdinanceEffect_006FD970@@V?$allocator@UOrdinanceEffect_006FD970@@@_STL@@@_STL@@PAV?$list@VcSC4ResponseCurve_006FD970@@V?$allocator@VcSC4ResponseCurve_006FD970@@@_STL@@@4@2@Z
+R ?clear@?$_List_base@VcSC4ResponseCurve@@V?$allocator@VcSC4ResponseCurve@@@_STL@@@_STL@@QAEXXZ
+R ?GetOrdinanceCurves_006FD970@cSC4ResidentialSimulator_006FD970@@QAEXPAVcISC4Occupant_006FD970@@IPAV?$list@UOrdinanceEffect_006FD970@@V?$allocator@UOrdinanceEffect_006FD970@@@_STL@@@_STL@@PAV?$list@VcSC4ResponseCurve@@V?$allocator@VcSC4ResponseCurve@@@_STL@@@4@2@Z
 R ?clear@?$_List_base@UOrdinanceEffect_006FD970@@V?$allocator@UOrdinanceEffect_006FD970@@@_STL@@@_STL@@QAEXXZ
 R ?GetOrdinanceEffectListForOccupant_006FD970@cSC4ResidentialSimulator_006FD970@@QAEXPAVcISC4Occupant_006FD970@@IPAV?$list@UOrdinanceEffect_006FD970@@V?$allocator@UOrdinanceEffect_006FD970@@@_STL@@@_STL@@1@Z
 R __real@3f800000

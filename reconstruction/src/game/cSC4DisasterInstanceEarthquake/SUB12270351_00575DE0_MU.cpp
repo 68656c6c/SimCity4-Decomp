@@ -1,17 +1,11 @@
 // cSC4DisasterInstanceEarthquake_00575DE0: moves the quake along the fault line and deforms the terrain behind it.
 #include <vector>
 #include "cISTETerrain.h"
+#include "cSC4ResponseCurve.h"
 #define SLOT_00575DE0(n) virtual void vfn_##n();
 #define SLOT4_00575DE0(n) SLOT_00575DE0(n##0) SLOT_00575DE0(n##4) SLOT_00575DE0(n##8) SLOT_00575DE0(n##c)
-class cSC4ResponseCurve_00575DE0
-{
-public:
-	float GetOutputValue(float input);                    // 0x005F4250
-private:
-	int data[4];
-};
-extern cSC4ResponseCurve_00575DE0 DAT_00b22b20_00575DE0;
-extern cSC4ResponseCurve_00575DE0 DAT_00b22b30_00575DE0;
+extern cSC4ResponseCurve DAT_00b22b20_00575DE0;
+extern cSC4ResponseCurve DAT_00b22b30_00575DE0;
 // x and z on the ground, zero from the start. With the class of cS3DVector2.h, which has a copy constructor of its own, 00575DE0 is 4 bytes longer.
 struct cS3DVector2_00575DE0
 {
