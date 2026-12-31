@@ -381,3 +381,7 @@ date	functions	old	new	original	grade	version
 2026-12-31	009B2A38	cGZWinPieD	cGZScatterGraph	cGZScatterGraph	certain	3.cf51.3
 2026-12-31	009B2BEF	cGZWinPieE	cGZPieGraph	cGZPieGraph	certain	3.cf51.3
 2026-12-31	009B63F8	cPieWinB2_009B63F8	cGZScatterGraph	cGZScatterGraph	likely	3.cf51.3
+2026-12-31	009A82C6	cGZWinGrid_009A82C6	cGZWinGrid	cGZWinGrid	certain	3.cf51.3
+2026-12-31	009AAB01	cGZWinGrid_009AAB01	cGZWinGrid	cGZWinGrid	certain	3.cf51.3
+2026-12-31	009AD817	cGZWinGrid_009AD817	cGZWinGrid	cGZWinGrid	certain	3.cf51.3
+2026-12-31	009AE48F	cGZWinGrid_009AE48F	cGZWinGrid	cGZWinGrid	certain	3.cf51.3

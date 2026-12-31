@@ -1,7 +1,7 @@
 #ifndef SC4_CIGZWINGRID_H
 #define SC4_CIGZWINGRID_H
 // cIGZWinGrid (IID 0xDAA6B9BE): 140 slots. Names and order: gzcom-dll (LGPL 2.1, https://github.com/nsgomez/gzcom-dll), work/gx/classtables.
-// The result of slots 29, 74, 125 is not the one of gzcom-dll: the program returns something else, or nothing.
+// The result of slots 29 and 74 is not the one of gzcom-dll: the program returns something else, or nothing.
 #include "gzcom.h"
 
 class cIGZBuffer;
@@ -144,7 +144,7 @@ public:
 	virtual void *GetColumnExtraData(int32_t column) = 0;
 	virtual bool SetRowExtraData(int32_t row, void *data) = 0;
 	virtual void *GetRowExtraData(int32_t row) = 0;
-	virtual void SetExtraData(void *data) = 0;
+	virtual bool SetExtraData(void *data) = 0;
 	virtual void *GetExtraData() = 0;
 	virtual bool GetCellExtraDataObject(int32_t column, int32_t row, uint32_t riid, void **ppvObj) = 0;
 	virtual bool SetCellExtraDataObject(int32_t column, int32_t row, cIGZUnknown *pUnknown) = 0;

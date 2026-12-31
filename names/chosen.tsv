@@ -2244,3 +2244,41 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	009B963D	cGZWinPie::Slot49	cGZGraph::AddMiscGraphTextInfo	cGZGraph::AddMiscGraphTextInfo	archive pair, other name proposed	open	0.825	3.cf51.3
 2026-12-31	009BA932	cGZWinPie::SetStringCC	cGZGraph::SetAxisLabel	cGZGraph::SetAxisLabel	archive pair, other name proposed	disputed	0.825	3.cf51.3
 2026-12-31	009BA967	cGZWinPie::SetString1C	cGZGraph::SetTitle	cGZGraph::SetTitle	archive pair, other name proposed	open	0.825	3.cf51.3
+2026-12-31	009A5CEE	cGZWinGrid::Method9A5CEE	cGZWinGrid::SetDefaultFormatting	cGZWinGrid::SetDefaultFormatting	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009A60BB	cGZWinGrid::Method9A60BB	cGZWinGrid::DrawCellBackground	cGZWinGrid::DrawCellBackground	plain function, similar body, class fits neighbours	estimated		3.cf51.3
+2026-12-31	009A683D	cGZWinGrid::Slot72	cGZWinGrid::GetColumnHeaderArea	cGZWinGrid::GetColumnHeaderArea	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009A68E2	cGZWinGrid::Slot73	cGZWinGrid::GetRowHeaderArea	cGZWinGrid::GetRowHeaderArea	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009A6A39	cGZWinGrid::Slot97	cGZWinGrid::ClearCellRect	cGZWinGrid::ClearCellRect	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009A6AF1	cGZWinGrid::Slot98	cGZWinGrid::ClearAllCells	cGZWinGrid::ClearAllCells	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009A6D87	cGZWinGrid::Slot128	cGZWinGrid::SetCellExtraDataObject	cGZWinGrid::SetCellExtraDataObject	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009A7178	cGZWinGrid::Method9A7178	cGZWinGrid::RemoveScrollBar	cGZWinGrid::RemoveScrollBar	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009A7405	cGZWinGrid_009A7405::Method9A7405	cGZWinGrid::SetScrollBarPositions	cGZWinGrid::SetScrollBarPositions	plain function, similar body, class fits neighbours	estimated		3.cf51.3
+2026-12-31	009A7C69	cGZWinGrid::Slot110	cGZWinGrid::DoCursorHitTest	cGZWinGrid::DoCursorHitTest	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009A824E	cGZWinGrid::Slot141	cGZWinGrid::PlaySoundA	cGZWinGrid::PlaySoundA	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009A82C6	cGZWinGrid_009A82C6::Method9A82C6	cGZWinGrid::TestForPossibleScrollBarAdditionOrRemoval	cGZWinGrid::TestForPossibleScrollBarAdditionOrRemoval	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009A8809	cGZWinGrid::Slot45	cGZWinGrid::GetCellIsSelected	cGZWinGrid::GetCellIsSelected	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009A8869	cGZWinGrid::Slot46	cGZWinGrid::ClearSelection	cGZWinGrid::ClearSelection	later round and 64-bit Mac pair	open		3.cf51.3
+2026-12-31	009A8F16	cGZWinGrid::Method9A8F16	cGZWinGrid::IsWindowACellWindow	cGZWinGrid::IsWindowACellWindow	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009A8F7A	cGZWinGrid::Method9A8F7A	cGZWinGrid::DoCellWindowMove	cGZWinGrid::DoCellWindowMove	plain function, similar body, class fits neighbours	estimated		3.cf51.3
+2026-12-31	009A9711	cGZWinGrid::Slot41	cGZWinGrid::GetSelections	cGZWinGrid::GetSelection	archive pair of a later round	none		3.cf51.3
+2026-12-31	009A9765	cGZWinGrid::Slot43	cGZWinGrid::SetSelection	cGZWinGrid::SetSelection	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009A97CE	cGZWinGrid::Slot50	cGZWinGrid::GetCellUsedRange	cGZWinGrid::GetCellUsedRange	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009AA3E1	cGZWinGrid::Slot30	cGZWinGrid::ActLikeAListbox	cGZWinGrid::ActLikeAListbox	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009AA59C	cGZWinGrid::Slot95	cGZWinGrid::GetCellType	cGZWinGrid::GetCellType	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009AA813	cGZWinGrid::Slot111	cGZWinGrid::GetCellTextValue	cGZWinGrid::GetCellTextValue	later round and 64-bit Mac pair	open		3.cf51.3
+2026-12-31	009AAB01	cGZWinGrid_009AAB01::Method9AAB01	cGZWinGrid::DisposeOfCellData	cGZWinGrid::DisposeOfCellData	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009AB198	cGZWinGrid::Slot121	cGZWinGrid::SetColumnExtraData	cGZWinGrid::SetColumnExtraData	later round and 64-bit Mac pair	open		3.cf51.3
+2026-12-31	009AB1FA	cGZWinGrid::Slot123	cGZWinGrid::SetRowExtraData	cGZWinGrid::SetRowExtraData	later round and 64-bit Mac pair	open		3.cf51.3
+2026-12-31	009AB897	cGZWinGrid::Slot96	cGZWinGrid::ClearCell	cGZWinGrid::ClearCell	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009AC269	cGZWinGrid_009AC269::Slot19	cGZWinGrid::SetDefaultFontColorByColumns	cGZWinGrid::SetDefaultFontColorByColumns	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009AC2E9	cGZWinGrid_009AC2E9::Slot20	cGZWinGrid::SetDefaultFontColorByRows	cGZWinGrid::SetDefaultFontColorByRows	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009AC369	cGZWinGrid::Slot61	cGZWinGrid::SetDefaultTextAlignmentByColumns	cGZWinGrid::SetDefaultTextAlignmentByColumns	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009AC3D2	cGZWinGrid::Slot62	cGZWinGrid::SetDefaultTextAlignmentByRows	cGZWinGrid::SetDefaultTextAlignmentByRows	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009AC43B	cGZWinGrid::Slot65	cGZWinGrid::SetColumnWidth	cGZWinGrid::SetColumnWidth	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009AC4AA	cGZWinGrid::Slot67	cGZWinGrid::SetRowHeight	cGZWinGrid::SetRowHeight	archive pair of a later round	open	0.544	3.cf51.3
+2026-12-31	009AD817	cGZWinGrid_009AD817::ScrollCellsHorizontally	cGZWinGrid::ScrollCellsHorizontally	cGZWinGrid::ScrollCellsHorizontally	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009ADD09	cGZWinGrid::Slot118	cGZWinGrid::ResizeColumnToFitCellWindows	cGZWinGrid::ResizeColumnToFitCellWindows	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009AE282	cGZWinGrid::Method9AE282	cGZWinGrid::MakeRoomForRow	cGZWinGrid::MakeRoomForRow	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009AE2EF	cGZWinGrid::Method9AE2EF	cGZWinGrid::MakeRoomForColumn	cGZWinGrid::MakeRoomForColumn	another Mac pairing and 64-bit Mac pair	certain	0.996	3.cf51.3
+2026-12-31	009AE48F	cGZWinGrid_009AE48F::ScrollCellsVertically	cGZWinGrid::ScrollCellsVertically	cGZWinGrid::ScrollCellsVertically	both Mac pairings	certain	0.980	3.cf51.3
+2026-12-31	009AE813	cGZWinGrid::Slot106	cGZWinGrid::GetCellRect	cGZWinGrid::GetCellRect	both Mac pairings	certain	0.980	3.cf51.3
