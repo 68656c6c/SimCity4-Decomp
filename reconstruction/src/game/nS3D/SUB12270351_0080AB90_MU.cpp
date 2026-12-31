@@ -3,47 +3,16 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZFont.h"
+#include "cRZRect.h"
+#include "cIGZBuffer.h"
+#include "cIGZGraphicSystem.h"
 #pragma intrinsic(strlen)
-
-class cIGZBuffer;
-struct cRZRect;
-
-struct sPixelFormat_0080AB90
-{
-	uint32_t type;
-	uint32_t bitsPerPixel;
-	sPixelFormat_0080AB90(uint32_t t, uint32_t bits) : type(t), bitsPerPixel(bits) {}
-	sPixelFormat_0080AB90(const sPixelFormat_0080AB90 &other) : type(other.type), bitsPerPixel(other.bitsPerPixel) {}
-};
-
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual bool Init(int32_t width, int32_t height, sPixelFormat_0080AB90 format) = 0;   // slot 3
-	virtual void Unused04() = 0; virtual void Unused05() = 0;
-	virtual bool Lock(uint32_t flags) = 0;     // slot 6
-	virtual void Unlock(uint32_t flags) = 0;   // slot 7
-	virtual void Unused08() = 0; virtual void Unused09() = 0; virtual void Unused10() = 0;
-	virtual void Unused11() = 0; virtual void Unused12() = 0; virtual void Unused13() = 0;
-	virtual void Unused14() = 0; virtual void Unused15() = 0; virtual void Unused16() = 0;
-	virtual void Unused17() = 0;
-	virtual void Fill(uint32_t color, const cRZRect *area) = 0;   // slot 18
-	virtual void Unused19() = 0; virtual void Unused20() = 0; virtual void Unused21() = 0;
-	virtual void Unused22() = 0; virtual void Unused23() = 0; virtual void Unused24() = 0;
-	virtual void Unused25() = 0; virtual void Unused26() = 0; virtual void Unused27() = 0;
-	virtual void DrawLine(int32_t x1, int32_t y1, int32_t x2, int32_t y2, uint32_t color, uint32_t mode) = 0;   // slot 28
-};
 
 class cIGZFontSystem_0080AB90 : public cIGZUnknown
 {
 public:
 	virtual void Unused03() = 0; virtual void Unused04() = 0;
 	virtual cIGZFont *GetFont(uint32_t fontID) = 0;   // slot 5
-};
-class cIGZGraphicSystem : public cIGZUnknown
-{
-public:
-	virtual bool CreateBuffer(void **buffer) = 0;   // slot 3
 };
 cIGZFontSystem_0080AB90 *GetFontSystem_0080AB90();         // 0x00913C72
 cIGZGraphicSystem *GetGraphicSystem_0080AB90();   // 0x00913C1A
@@ -90,8 +59,8 @@ bool nS3D::CreateTextureFromText(const char *text, uint32_t *texture, cIGZFont *
 
 	cRZAutoRefCount<cIGZBuffer> buffer;
 	cIGZGraphicSystem *graphicSystem = GetGraphicSystem_0080AB90();
-	if (graphicSystem && graphicSystem->CreateBuffer(buffer.AsPPVoid())
-		&& buffer->Init(width, height, sPixelFormat_0080AB90(9, 32)))
+	if (graphicSystem && graphicSystem->CreateBuffer(reinterpret_cast<cIGZBuffer **>(buffer.AsPPVoid()))
+		&& buffer->Init(width, height, cGZBufferColorType(9, 32)))
 	{
 		if (buffer->Lock(0x8001))
 		{

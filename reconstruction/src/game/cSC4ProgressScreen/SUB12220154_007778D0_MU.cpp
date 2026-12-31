@@ -6,6 +6,8 @@
 #include "cRZTimer.h"
 #include "cIGZFont.h"
 #include "cIGZString.h"
+#include "cIGZBuffer.h"
+#include "cIGZGraphicSystem.h"
 // cIGZString / cRZString copied from ep1/include
 // cIGZString: the GZCOM string interface (method order as in Scion; MSVC lays
 // out each overload group in reverse).
@@ -68,36 +70,12 @@ public:
 protected:
 	uint32_t refCount;
 };
-// A pixel format passed by value.
-struct tSurfaceFormat_007778D0 { int type, flags; tSurfaceFormat_007778D0(int t, int f) : type(t), flags(f) {} tSurfaceFormat_007778D0(const tSurfaceFormat_007778D0 &o) : type(o.type), flags(o.flags) {} };
 class cIGZFontSystem_007778D0
 {
 public:
 	virtual void vfn_0x00_007778D0(); virtual void vfn_0x04_007778D0(); virtual void vfn_0x08_007778D0(); virtual void vfn_0x0c_007778D0();
 	virtual void vfn_0x10_007778D0();
 	virtual cIGZFont *GetFont(unsigned id);   // +0x14
-};
-class cIGZBuffer
-{
-public:
-	virtual void vfn_0x00_007778D0();
-	virtual uint32_t AddRef();   // +0x4
-	virtual uint32_t Release();   // +0x8
-	virtual bool Init(int width, int height, tSurfaceFormat_007778D0 format);   // +0xC
-	virtual void vfn_0x10_007778D0(); virtual void vfn_0x14_007778D0(); virtual void vfn_0x18_007778D0(); virtual void vfn_0x1c_007778D0();
-	virtual void vfn_0x20_007778D0(); virtual void vfn_0x24_007778D0(); virtual void vfn_0x28_007778D0(); virtual void vfn_0x2c_007778D0();
-	virtual void vfn_0x30_007778D0(); virtual void vfn_0x34_007778D0(); virtual void vfn_0x38_007778D0(); virtual void vfn_0x3c_007778D0();
-	virtual void vfn_0x40_007778D0(); virtual void vfn_0x44_007778D0(); virtual void vfn_0x48_007778D0(); virtual void vfn_0x4c_007778D0();
-	virtual void vfn_0x50_007778D0(); virtual void vfn_0x54_007778D0(); virtual void vfn_0x58_007778D0(); virtual void vfn_0x5c_007778D0();
-	virtual void vfn_0x60_007778D0(); virtual void vfn_0x64_007778D0(); virtual void vfn_0x68_007778D0(); virtual void vfn_0x6c_007778D0();
-	virtual void vfn_0x70_007778D0(); virtual void vfn_0x74_007778D0();
-	virtual int ConvertRGBValueToNative(int red, int green, int blue);   // +0x78
-};
-class cIGZGraphicSystem
-{
-public:
-	virtual void vfn_0x00_007778D0(); virtual void vfn_0x04_007778D0(); virtual void vfn_0x08_007778D0();
-	virtual bool CreateBuffer(cIGZBuffer **buffer);   // +0xC
 };
 class cIGZMessageServer_007778D0
 {
@@ -205,7 +183,7 @@ void cTextTicker_007778D0::Init()
 			Shutdown();
 			return;
 		}
-		if (!buffer->Init(Width(), Height(), tSurfaceFormat_007778D0(1, 0)))
+		if (!buffer->Init(Width(), Height(), cGZBufferColorType(1, 0)))
 		{
 			Shutdown();
 			return;

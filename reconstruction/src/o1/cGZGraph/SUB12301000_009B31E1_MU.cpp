@@ -2,39 +2,10 @@
 #include "cRZString.h"
 #include "cRZRect.h"
 #include "cIGZFont.h"
+#include "cIGZBuffer.h"
+#include "cIGZGraphicSystem.h"
 // 0x009B31E1 RotatedBlit: copies an area of a 8 or 16 bit surface to another one, turned by 0, 90, 180 or 270 degrees
 // 0x009B5B16 cGZGraph::DrawTitles (vtable 0x00ADE188, slot 159): draws the caption and two labels; the second label can be turned
-struct cGZPixelFormat { int a, b; cGZPixelFormat(int kind); cGZPixelFormat(const cGZPixelFormat &o); };   // 0x0044A490
-// slots up to the first named one of each group are left as fillers
-struct SurfaceSlots0C_009B31E1 { virtual void vfn_0x00(); virtual void vfn_0x04();
-	virtual uint32_t Release();   // +0x08
-	virtual void Create(int width, int height, cGZPixelFormat format);   // +0x0C
-};
-struct SurfaceSlots18_009B31E1 : SurfaceSlots0C_009B31E1
-{
-	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual bool Lock(uint32_t flags);     // +0x18
-	virtual void Unlock(uint32_t flags);   // +0x1C
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void vfn_0x40();
-	virtual uint32_t GetBytesPerPixel();   // +0x44
-	virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void Fill50(uint32_t color, const cRZRect *area, int);   // +0x50
-	virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual void SetTransparency(uint32_t color);   // +0x5C
-	virtual bool GetTransparency();                       // +0x60
-	virtual void vfn_0x64();
-	virtual void GetTransparentColor(uint32_t *color);      // +0x68
-	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84();
-	virtual uint8_t *GetColorSurfaceBits();   // +0x88
-	virtual uint32_t GetColorSurfaceStride();       // +0x8C
-};
-class cIGZBuffer : public SurfaceSlots18_009B31E1 {};
-class cIGZGraphicSystem {  public:virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void CreateBuffer(cIGZBuffer **buffer);   // +0x0C
-};
 cIGZGraphicSystem *GZGraphicSystem_009B31E1();   // 0x00913C1A
 class cGZGraph_009B31E1
 {
@@ -78,7 +49,7 @@ static bool RotatedBlit_009B31E1(cIGZBuffer *src, cIGZBuffer *dst, const cRZRect
 		height = area->bottom - area->top;
 		srcPitch = src->GetColorSurfaceStride();
 		dstPitch = dst->GetColorSurfaceStride();
-		pixel = src->GetColorSurfaceBits() + area->top * srcPitch + area->left * 2;
+		pixel = static_cast<uint8_t *>(src->GetColorSurfaceBits()) + area->top * srcPitch + area->left * 2;
 		srcSkip = srcPitch - width * 2;
 		rowEnd = pixel + width * 2;
 		end = pixel + srcPitch * height;
@@ -87,26 +58,26 @@ static bool RotatedBlit_009B31E1(cIGZBuffer *src, cIGZBuffer *dst, const cRZRect
 
 		if (angle == 90)
 		{
-			out = dst->GetColorSurfaceBits() + ((origin->y + width - 1) * dstPitch + origin->x * 2);
+			out = static_cast<uint8_t *>(dst->GetColorSurfaceBits()) + ((origin->y + width - 1) * dstPitch + origin->x * 2);
 			advance = dstPitch * width + 2;
 			step = -dstPitch;
 		}
 		else if (angle == 180)
 		{
-			out = dst->GetColorSurfaceBits() + ((origin->y + height - 1) * dstPitch + (origin->x + width - 1) * 2);
+			out = static_cast<uint8_t *>(dst->GetColorSurfaceBits()) + ((origin->y + height - 1) * dstPitch + (origin->x + width - 1) * 2);
 			advance = width * 2 - dstPitch;
 			step = -2;
 		}
 		else if (angle == 270)
 		{
-			out = dst->GetColorSurfaceBits() + (origin->y * dstPitch + (origin->x + height - 1) * 2);
+			out = static_cast<uint8_t *>(dst->GetColorSurfaceBits()) + (origin->y * dstPitch + (origin->x + height - 1) * 2);
 			advance = -2 - dstPitch * width;
 			step = dstPitch;
 		}
 		else
 		{
 			// the original adds origin->x here without * 2 (0x9B332C), unlike the three turned cases
-			out = dst->GetColorSurfaceBits() + (origin->y * dstPitch + origin->x);
+			out = static_cast<uint8_t *>(dst->GetColorSurfaceBits()) + (origin->y * dstPitch + origin->x);
 			advance = dstPitch - width * 2;
 			step = 2;
 		}
@@ -129,7 +100,7 @@ static bool RotatedBlit_009B31E1(cIGZBuffer *src, cIGZBuffer *dst, const cRZRect
 		else
 		{
 			uint32_t key;
-			src->GetTransparentColor(&key);
+			src->GetTransparentColor(key);
 			while (pixel < end)
 			{
 				while (pixel < rowEnd)
@@ -151,31 +122,31 @@ static bool RotatedBlit_009B31E1(cIGZBuffer *src, cIGZBuffer *dst, const cRZRect
 		height = area->bottom - area->top;
 		srcPitch = src->GetColorSurfaceStride();
 		dstPitch = dst->GetColorSurfaceStride();
-		pixel = src->GetColorSurfaceBits() + area->top * srcPitch + area->left;
+		pixel = static_cast<uint8_t *>(src->GetColorSurfaceBits()) + area->top * srcPitch + area->left;
 		srcSkip = srcPitch - width;
 		rowEnd = pixel + width;
 		end = pixel + srcPitch * height;
 		if (angle == 90)
 		{
-			out = dst->GetColorSurfaceBits() + ((origin->y + width - 1) * dstPitch + origin->x);
+			out = static_cast<uint8_t *>(dst->GetColorSurfaceBits()) + ((origin->y + width - 1) * dstPitch + origin->x);
 			advance = dstPitch * width + 1;
 			step = -dstPitch;
 		}
 		else if (angle == 180)
 		{
-			out = dst->GetColorSurfaceBits() + ((origin->y + height - 1) * dstPitch + (origin->x + width - 1));
+			out = static_cast<uint8_t *>(dst->GetColorSurfaceBits()) + ((origin->y + height - 1) * dstPitch + (origin->x + width - 1));
 			advance = width - dstPitch;
 			step = -1;
 		}
 		else if (angle == 270)
 		{
-			out = dst->GetColorSurfaceBits() + (origin->y * dstPitch + (origin->x + height - 1));
+			out = static_cast<uint8_t *>(dst->GetColorSurfaceBits()) + (origin->y * dstPitch + (origin->x + height - 1));
 			advance = -1 - dstPitch * width;
 			step = dstPitch;
 		}
 		else
 		{
-			out = dst->GetColorSurfaceBits() + (origin->y * dstPitch + origin->x);
+			out = static_cast<uint8_t *>(dst->GetColorSurfaceBits()) + (origin->y * dstPitch + origin->x);
 			advance = dstPitch - width;
 			step = 1;
 		}
@@ -198,7 +169,7 @@ static bool RotatedBlit_009B31E1(cIGZBuffer *src, cIGZBuffer *dst, const cRZRect
 		else
 		{
 			uint32_t key;
-			src->GetTransparentColor(&key);
+			src->GetTransparentColor(key);
 			while (pixel < end)
 			{
 				while (pixel < rowEnd)
@@ -261,10 +232,10 @@ void cGZGraph_009B31E1::DrawTitles(cIGZBuffer *canvas)
 			area.bottom = height + 4;
 			int bufferHeight = area.bottom - area.top;
 			int bufferWidth = area.right - area.left;
-			buffer->Create(bufferWidth, bufferHeight, cGZPixelFormat(3));
+			buffer->Init(bufferWidth, bufferHeight, cGZBufferColorType(3));
 			if (buffer->Lock(0x8001))
 			{
-				buffer->Fill50(labelBackground, &area, 0);
+				buffer->Fill(labelBackground, area, 0);
 				buffer->Unlock(0x8001);
 			}
 			if (labelFonts[1])

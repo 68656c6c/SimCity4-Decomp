@@ -11,7 +11,10 @@ class cIGZBufferHardwareCache;
 struct cGZBufferColorType
 {
 	cGZBufferColorType(int32_t type);   // 0x0044A490
-	cGZBufferColorType(const cGZBufferColorType &other);
+	// Both values are constants at the calls, for example (9, 32) at 0x007C1670, (1, 0) at 0x00798710, (3, 16) at 0x00453240, (2, 8) at 0x007AEDD0.
+	cGZBufferColorType(int32_t type, uint32_t bitsPerPixel) : type(type), bitsPerPixel(bitsPerPixel) {}
+	// Member by member: the original builds the argument of Init in place, through a pointer to it (0x0079B0E0, 0x007AEDD0, 0x007C1670).
+	cGZBufferColorType(const cGZBufferColorType &other) : type(other.type), bitsPerPixel(other.bitsPerPixel) {}
 
 	int32_t type;
 	uint32_t bitsPerPixel;
@@ -36,7 +39,7 @@ public:
 	virtual uint32_t GetBitsPerPixel() const = 0;
 	virtual uint32_t GetBytesPerPixel() const = 0;
 	virtual bool Fill(uint32_t color, const cRZRect &area, cRZRect *filledArea) = 0;   // slot 20
-	virtual bool Fill(uint32_t color, int32_t x, int32_t y, int32_t width, int32_t height, cRZRect *filledArea) = 0;   // slot 19
+	virtual bool Fill(uint32_t color, int32_t left, int32_t top, int32_t right, int32_t bottom, cRZRect *filledArea) = 0;   // slot 19; 0x0082B2F0 makes a cRZRect of the four
 	virtual bool Fill(uint32_t color, cRZRect *filledArea) = 0;   // slot 18
 	virtual uint32_t GetPixel(uint32_t x, uint32_t y) const = 0;   // slot 21
 	virtual void SetPixel(uint32_t x, uint32_t y, uint32_t color) = 0;

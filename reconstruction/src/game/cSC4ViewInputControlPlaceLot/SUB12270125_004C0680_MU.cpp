@@ -12,6 +12,8 @@
 #include "cISC4TrafficSimulator.h"
 #include "cISTETerrain.h"
 #include "cISC4Occupant.h"
+#include "cIGZBuffer.h"
+#include "cIGZGraphicSystem.h"
 
 // Smart pointer that releases a GZCOM interface when it goes out of scope.
 
@@ -139,37 +141,6 @@ public:
 	virtual void vfn_0xB0_004C0680(); virtual void vfn_0xB4_004C0680(); virtual void vfn_0xB8_004C0680(); virtual void vfn_0xBC_004C0680();
 	virtual void vfn_0xC0_004C0680();
 	virtual cISC4CoverageHelper_004C0680 *GetCoverageHelper();   // +0xC4
-};
-struct cGZBufferFormat_004C0680
-{
-	int format;
-	int bitsPerPixel;
-	cGZBufferFormat_004C0680(int newFormat, int bits) : format(newFormat), bitsPerPixel(bits) {}
-	cGZBufferFormat_004C0680(const cGZBufferFormat_004C0680 &other) : format(other.format), bitsPerPixel(other.bitsPerPixel) {}
-};
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual bool Init(uint32_t width, uint32_t height, cGZBufferFormat_004C0680 format);   // +0x0C
-	virtual void Shutdown();   // +0x10
-	virtual void vfn_0x14_004C0680();
-	virtual bool Lock(uint32_t flags);   // +0x18
-	virtual void Unlock(uint32_t flags);   // +0x1C
-	virtual void vfn_0x20_004C0680(); virtual void vfn_0x24_004C0680(); virtual void vfn_0x28_004C0680(); virtual void vfn_0x2C_004C0680();
-	virtual void vfn_0x30_004C0680(); virtual void vfn_0x34_004C0680(); virtual void vfn_0x38_004C0680(); virtual void vfn_0x3C_004C0680();
-	virtual void vfn_0x40_004C0680(); virtual void vfn_0x44_004C0680();
-	virtual void Clear(uint32_t color, int flags);   // +0x48
-	virtual void FillRect(uint32_t color, uint32_t left, uint32_t top, uint32_t right, uint32_t bottom, int flags);   // +0x4C
-	virtual void vfn_0x50_004C0680(); virtual void vfn_0x54_004C0680(); virtual void vfn_0x58_004C0680(); virtual void vfn_0x5C_004C0680();
-	virtual void vfn_0x60_004C0680(); virtual void vfn_0x64_004C0680(); virtual void vfn_0x68_004C0680(); virtual void vfn_0x6C_004C0680();
-	virtual void vfn_0x70_004C0680(); virtual void vfn_0x74_004C0680(); virtual void vfn_0x78_004C0680(); virtual void vfn_0x7C_004C0680();
-	virtual void vfn_0x80_004C0680(); virtual void vfn_0x84_004C0680();
-	virtual void *GetColorSurfaceBits();   // +0x88
-};
-class cIGZGraphicSystem : public cIGZUnknown
-{
-public:
-	virtual bool CreateBuffer(void **buffer);   // +0x0C
 };
 class cSC4Material_004C0680
 {
@@ -413,7 +384,7 @@ void cSC4ViewInputControlPlaceLot_004C0680::CreatePreview()
 	if (!mFootprint)
 	{
 		cRZAutoRefCount<cIGZBuffer> buffer;
-		if (DAT_00b43c9c_004C0680->CreateBuffer(buffer.AsPPVoid()))
+		if (DAT_00b43c9c_004C0680->CreateBuffer(reinterpret_cast<cIGZBuffer **>(buffer.AsPPVoid())))
 		{
 			// (the original reads the terrain global again here, before GetSize)
 			cISTETerrain *footprintTerrain = DAT_00b43cf4_004C0680;
@@ -449,15 +420,15 @@ void cSC4ViewInputControlPlaceLot_004C0680::CreatePreview()
 			mFootprintSize = footprintSize;
 			uint32_t left = (size - lotWidth) / 2;
 			uint32_t top = (size - lotDepth) / 2;
-			if (buffer->Init(size, size, cGZBufferFormat_004C0680(9, 32)))
+			if (buffer->Init(size, size, cGZBufferColorType(9, 32)))
 			{
 				if (buffer->Lock(0x8001))
 				{
-					buffer->Clear(0, 0);
-					buffer->FillRect(0xffffffff, left, top, size - left, size - top, 0);
+					buffer->Fill(0, 0);
+					buffer->Fill(0xffffffff, left, top, size - left, size - top, 0);
 					left += 2;
 					top += 2;
-					buffer->FillRect(0xaaffffff, left, top, size - left, size - top, 0);
+					buffer->Fill(0xaaffffff, left, top, size - left, size - top, 0);
 					buffer->Unlock(0x8001);
 				}
 				if (buffer->Lock(0x8040))
