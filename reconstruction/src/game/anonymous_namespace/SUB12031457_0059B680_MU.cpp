@@ -1,9 +1,9 @@
+#include "cParseError.h"
 #include <vector>
 #include <math.h>
 #include "cS3DVector3.h"
 #include "cS3DVector2.h"
 
-struct G1700Exc_0059B680_0059B680 { char b[0x1c]; };
 struct G1700A_0059B680_0059B680 { char d[0x14]; };
 typedef std::vector<G1700A_0059B680_0059B680> G1700Args_0059B680_0059B680;
 extern float G1700One_00B0A508_0059B680;
@@ -22,16 +22,11 @@ float __cdecl G1700F_0067BBA0_0059B680(G1700A_0059B680_0059B680 *a);
 float __cdecl G1700FR_00597BF0_0059B680(G1700A_0059B680_0059B680 *a, float lo, float hi);
 cS3DVector3 __cdecl G1700V3_0067C060_0059B680(G1700A_0059B680_0059B680 *a);
 cS3DVector2 __cdecl G1700V2_0067BF90_0059B680(G1700A_0059B680_0059B680 *a);
-void __cdecl G1700Err_0067A250_0059B680(G1700Exc_0059B680_0059B680 *, const char *fmt, ...);
-extern char G1700TI_00B024F4_0059B680[];
-void __declspec(noreturn) __stdcall G1700Throw_009EF84F_0059B680(void *, void *);
 inline float G1700Ranged_0059B680_0059B680(G1700A_0059B680_0059B680 *a, float lo, float hi)
 {
 	float v = G1700F_0067BBA0_0059B680(a);
 	if (v < lo || v > hi) {
-		G1700Exc_0059B680_0059B680 e;
-		G1700Err_0067A250_0059B680(&e, "argument out of range: expecting [%g..%g], got %g", (double)lo, (double)hi, (double)v);
-		G1700Throw_009EF84F_0059B680(&e, G1700TI_00B024F4_0059B680);
+		throw nSCRes::cParseError("argument out of range: expecting [%g..%g], got %g", (double)lo, (double)hi, (double)v);
 	}
 	return v;
 }

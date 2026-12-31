@@ -1,11 +1,8 @@
-struct PE596_00596E70 { int a[7]; };
+#include "cParseError.h"
 struct A596_00596E70 { virtual void a0_00596E70(); };
 struct B596_00596E70 { int b; };
 struct D596_00596E70 : A596_00596E70, B596_00596E70 { };
 extern "C" char Cmp_418a40_00596E70(B596_00596E70*, const char*);
-extern "C" void PECtor_67a250_00596E70(PE596_00596E70*, const char*, ...);
-extern "C" void __stdcall Throw_9ef84f_00596E70(void*, void*);
-extern int g_b024f4_00596E70;
 struct E596_00596E70 { char x[108]; };
 struct V1_596_00596E70 { virtual void v1_00596E70(); };
 struct V2_596_00596E70 { virtual void v2_00596E70(); };
@@ -27,9 +24,7 @@ void T596_00596E70::Run(int, P596_00596E70* p)
 {
     if (Cmp_418a40_00596E70(&p->m430, ""))
     {
-        PE596_00596E70 e;
-        PECtor_67a250_00596E70(&e, "Not in effects block");
-        Throw_9ef84f_00596E70(&e, &g_b024f4_00596E70);
+        throw nSCRes::cParseError("Not in effects block");
     }
     p->m4a0 = ++p->m4a4;
     p->m4a8 = p->v.size();

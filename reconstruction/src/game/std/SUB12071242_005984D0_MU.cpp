@@ -1,4 +1,5 @@
 #include <vector>
+#include "cParseError.h"
 extern "C" int memcmp(const void*, const void*, unsigned int);
 extern "C" unsigned int strlen(const char*);
 #pragma intrinsic(memcmp, strlen)
@@ -7,10 +8,6 @@ struct Tok_598_005984D0 { char d[20]; };
 typedef std::vector<Tok_598_005984D0> TokVec_598_005984D0;
 typedef std::vector<unsigned> UVec_598_005984D0;
 extern UVec_598_005984D0 DAT_00b22d2c_005984D0;
-struct cParseError_598_005984D0 { char d[0x1c]; };
-void __cdecl ParseError_67a250_005984D0(cParseError_598_005984D0*, const char*);
-void __stdcall Throw_9ef84f_005984D0(void*, void*);
-extern char DAT_00b024f4_005984D0[];
 void FindNonSwitchIndices_005984D0(UVec_598_005984D0*, const TokVec_598_005984D0*, int);
 bool FindSwitchArgumentIndices_005984D0(UVec_598_005984D0*, const TokVec_598_005984D0*, const char*, int);
 float ParseFloat_005984D0(const Tok_598_005984D0&);
@@ -25,9 +22,7 @@ void __stdcall FUN_005984d0_005984D0(const TokVec_598_005984D0* args, char* o)
     const Str_598_005984D0& name = *(blk ? (Str_598_005984D0*)(o + 0x2fc) : 0);
     if (StrEq_598_005984D0(name, ""))
     {
-        cParseError_598_005984D0 err;
-        ParseError_67a250_005984D0(&err, "Not in dynamic particle block");
-        Throw_9ef84f_005984D0(&err, DAT_00b024f4_005984D0);
+        throw nSCRes::cParseError("Not in dynamic particle block");
     }
     FindNonSwitchIndices_005984D0(&DAT_00b22d2c_005984D0, args, 2);
     *(float*)(o + 0x32c) = ParseFloat_005984D0((*args)[DAT_00b22d2c_005984D0[0]]);

@@ -14,17 +14,11 @@ namespace std
 	}
 }
 #include "cRZString.h"
+#include "cParseError.h"
 
 typedef std::vector<cRZString> ArgumentList_005A0D40_005A0D40;
 typedef std::vector<unsigned long> ArgumentIndices_005A0D40_005A0D40;
 
-struct cParseError_005A0D40_005A0D40                                    // vptr, code, cRZString
-{
-	char data[0x1c];
-	cParseError_005A0D40_005A0D40(const char *format, ...);             // 0x67A250
-};
-__declspec(noreturn) void __stdcall ThrowException_005A0D40_005A0D40(void *object, const void *throwInfo);   // 0x9EF84F
-extern const char gParseErrorThrowInfo_005A0D40_005A0D40[];             // 0xB024F4
 
 void GetArguments_005A0D40_005A0D40(ArgumentIndices_005A0D40_005A0D40 *out, ArgumentList_005A0D40_005A0D40 *arguments, uint32_t count);                                // 0x67A660
 bool FindSwitch_005A0D40_005A0D40(ArgumentIndices_005A0D40_005A0D40 *out, ArgumentList_005A0D40_005A0D40 *arguments, const char *name, uint32_t minimumCount);         // 0x67A7D0
@@ -81,8 +75,7 @@ inline int ParseInt_005A0D40_005A0D40(const cRZString &text, int minimum, int ma
 	int value = ParseInt_005A0D40_005A0D40(text);
 	if (value < minimum || value > maximum)
 	{
-		cParseError_005A0D40_005A0D40 error("argument out of range: expecting [%d..%d], got %d", minimum, maximum, value);
-		ThrowException_005A0D40_005A0D40(&error, gParseErrorThrowInfo_005A0D40_005A0D40);
+		throw nSCRes::cParseError("argument out of range: expecting [%d..%d], got %d", minimum, maximum, value);
 	}
 	return value;
 }
@@ -92,8 +85,7 @@ void cGroupEffectCommand_005A0D40_005A0D40::Parse(ArgumentList_005A0D40_005A0D40
 {
 	if (parser->effectName != "")
 	{
-		cParseError_005A0D40_005A0D40 error("Can't nest effects! (Perhaps you meant visualEffect?)");
-		ThrowException_005A0D40_005A0D40(&error, gParseErrorThrowInfo_005A0D40_005A0D40);
+		throw nSCRes::cParseError("Can't nest effects! (Perhaps you meant visualEffect?)");
 	}
 	GetArguments_005A0D40_005A0D40(&gIndices_005A0D40_005A0D40, arguments, 1);
 	parser->effectName = (*arguments)[gIndices_005A0D40_005A0D40[0]];

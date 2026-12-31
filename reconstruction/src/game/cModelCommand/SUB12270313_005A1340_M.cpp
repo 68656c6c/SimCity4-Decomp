@@ -2,24 +2,12 @@
 #include <map>
 #include <vector>
 #include <string>
+#include "cParseError.h"
 #include "cRZString.h"
 #include "cS3DVector3.h"
 #include "cS3DVector2.h"
-#include "cIGZExceptionBase.h"
 #include "cS3DBox3.h"
 
-namespace nSCRes
-{
-class cParseError : public cIGZExceptionBase             // vtable 0x00AA0328
-{
-public:
-	cParseError(const char *format, ...);                // 0x0067A250
-	cParseError(const cParseError &other);               // 0x0059BD70
-	~cParseError();                                      // 0x005998C0
-	int code;                                            // +0x04
-	cRZString message;                                   // +0x08
-};
-}
 using nSCRes::cParseError;
 
 // codegen-only: bodiless declarations of the members of vector<unsigned long> that the original calls here and cl

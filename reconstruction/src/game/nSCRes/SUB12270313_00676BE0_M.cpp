@@ -3,7 +3,7 @@
 #include <hash_map>
 #include "cRZString.h"
 #pragma intrinsic(strcmp)
-#include "cIGZExceptionBase.h"
+#include "cParseError.h"
 struct StringHash { unsigned operator()(const char *text) const { unsigned hash = 0; for (; *text; ++text) hash = 5 * hash + *text; return hash; } };
 struct StringEqual { bool operator()(const char *a, const char *b) const { return strcmp(a, b) == 0; } };
 struct cMacro { cRZString name; };
@@ -18,7 +18,6 @@ struct cCommandParser
     std::vector<cMacro *> macros;   // +0x80
 };
 namespace nSCRes {
-class cParseError : public cIGZExceptionBase { public: cParseError(const char *format, ...); cParseError(const cParseError &other); ~cParseError(); int code; cRZString message; };
 class cEndDefCommand { public: void Parse(std::vector<cRZString> &arguments, cCommandParser *parser); };
 }
 #pragma code_seg(".text$00676BE0")

@@ -3,6 +3,7 @@
 #include <math.h>
 #include "cRZString.h"
 #include "cS3DVector3.h"
+#include "cParseError.h"
 #pragma intrinsic(sqrt)
 union tUnsetComponent_0059C280                                 // as in the matched sibling 0x0059D1D0
 {
@@ -64,13 +65,6 @@ struct FloatVector_0059C280 : public std::vector<float>
 {
 	void resize(size_t count, const float &value = 0.0f);
 };
-struct cParseError_0059C280                                    // vptr, code, cRZString
-{
-	char data[0x1c];
-	cParseError_0059C280(const char *format, ...);             // 0x67A250
-};
-__declspec(noreturn) void __stdcall ThrowException_0059C280(void *object, const void *throwInfo);   // 0x9EF84F
-extern const char gParseErrorThrowInfo_0059C280[];             // 0xB024F4
 bool FindSwitch_0059C280(ArgumentIndices_0059C280 *out, ArgumentList_0059C280 *arguments, const char *name, uint32_t minimumCount);   // 0x67A7D0
 float ParseFloat_0059C280(const cRZString &text);              // 0x67BBA0
 uint32_t ParseUnsigned_0059C280(const cRZString &text);        // 0x67BC70
@@ -187,8 +181,7 @@ void cParticleEmitCommand_0059C280::Parse(ArgumentList_0059C280 &arguments, cPar
 				spread_0059C280 = cS3DVector3(ParseFloat_0059C280(parts[0]), ParseFloat_0059C280(parts[1]), ParseFloat_0059C280(parts[2]));
 			else
 			{
-				cParseError_0059C280 error("Expecting float or vector3 for second -dir argument");
-				ThrowException_0059C280(&error, gParseErrorThrowInfo_0059C280);
+				throw nSCRes::cParseError("Expecting float or vector3 for second -dir argument");
 			}
 		}
 		Normalize(direction);

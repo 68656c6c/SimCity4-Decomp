@@ -1,3 +1,4 @@
+#include "cParseError.h"
 struct S818_005A2810 { char* s; char* f; char* e; void FUN_00408a70(char*, char*, char*); };
 struct Rec818_005A2810 {
     S818_005A2810 str; int mode; unsigned flags; char pad_0x14[0x64 - 0x14]; short w; char pad_0x66[0x6c - 0x66];
@@ -12,11 +13,7 @@ struct Db818_005A2810 {
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void vfn_0x40(); virtual void vfn_0x44();
     virtual char Find(char*, int, int); };
-struct Err818_005A2810 { char d[0x1c]; };
-void FUN_0067a250_005A2810(Err818_005A2810*, const char*, char*);
-__declspec(noreturn) void __stdcall FUN_009ef84f_005A2810(void*, void*);
 extern int* DAT_00b22d2c_005A2810;
-extern char DAT_00b024f4_005A2810;
 void RZSTLFree(void *block);
 struct VR818_005A2810 { Rec818_005A2810* s; Rec818_005A2810* f; Rec818_005A2810* e; void FUN_0059edc0(Rec818_005A2810*, Rec818_005A2810*, char*, int, int); };
 struct R818_005A2810 { void FUN_005888a0(Rec818_005A2810*); };
@@ -41,9 +38,7 @@ void P818_005A2810::Add(Tv818_005A2810* tok, int a2, int a3, char flag)
         char* a_341 = tok->s[*DAT_00b22d2c_005A2810].s;
         if (!c_36->Find(a_341, 6, 0))
         {
-            Err818_005A2810 err;
-            FUN_0067a250_005A2810(&err, "No such description: '%s'", tok->s[*DAT_00b22d2c_005A2810].s);
-            FUN_009ef84f_005A2810(&err, &DAT_00b024f4_005A2810);
+            throw nSCRes::cParseError("No such description: '%s'", tok->s[*DAT_00b22d2c_005A2810].s);
         }
         Tok818_005A2810* t = &tok->s[*DAT_00b22d2c_005A2810];
         S818_005A2810* src = t ? (S818_005A2810*)&t->s : 0;

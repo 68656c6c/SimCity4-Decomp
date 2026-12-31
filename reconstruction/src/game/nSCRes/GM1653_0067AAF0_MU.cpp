@@ -1,3 +1,4 @@
+#include "cParseError.h"
 typedef unsigned int uint; typedef unsigned short ushort;
 typedef unsigned long long ulonglong_0067AAF0; typedef long long longlong;
 typedef unsigned char uchar; typedef signed char sbyte_0067AAF0;
@@ -251,13 +252,10 @@ struct V4_0067AAF0 { virtual int s0_0067AAF0(int,int,int,int); virtual int s1(in
 extern "C" int __cdecl memcmp(const void*, const void*, unsigned int);
 extern "C" unsigned int __cdecl strlen(const char*);
 #pragma intrinsic(memcmp, strlen)
-__declspec(noreturn) void __stdcall Throw14_0067AAF0(void*, void*);
 struct VB14_0067AAF0 { V4_0067AAF0 V1_0067AAF0 virtual const char* Name(); };
 struct StrB14_0067AAF0 { char* b; char* e; };
 struct N14_0067AAF0 : VB14_0067AAF0, StrB14_0067AAF0 {};
 struct Ent14_0067AAF0 { const char* name; W_prmw_0067AAF0<int> value; };
-void __cdecl ParseErr14_0067AAF0(void* self, int code, const char* fmt, ...);
-extern char TI14_b024f4_0067AAF0[];
 __forceinline bool Eq14_0067AAF0(const StrB14_0067AAF0* s, const char* p)
 {
     unsigned int len = strlen(p);
@@ -279,11 +277,7 @@ int __cdecl ParseEnum14_0067AAF0(N14_0067AAF0* n, Ent14_0067AAF0* table, Ent14_0
                 return table2->value;
         }
     }
-    char buf[28];
-    ParseErr14_0067AAF0(buf, 4, "Unknown enum '%s'", n->Name());
-    Throw14_0067AAF0(buf, TI14_b024f4_0067AAF0);
+    throw nSCRes::cParseError(4, "Unknown enum '%s'", n->Name());
     return 0;
 }
 #pragma code_seg()
-
-

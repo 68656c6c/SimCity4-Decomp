@@ -7,14 +7,8 @@
 #include <string>
 #include "gzcom.h"
 #include "cRZString.h"
+#include "cParseError.h"
 
-struct cParseError_005A1C50
-{
-	cParseError_005A1C50(const char *format, ...);   // 0x67A250
-	int words[7];
-};
-__declspec(noreturn) void __stdcall ThrowException_005A1C50(void *object, const void *throwInfo);   // 0x9EF84F
-extern const char gParseErrorThrowInfo_005A1C50[];   // 0xB024F4
 typedef std::vector<cRZString> TokenVector_005A1C50;
 typedef std::vector<unsigned long> IdVector_005A1C50;
 // codegen-only: explicit specialisations declared without a body, because the original calls these instantiations out of line.
@@ -51,8 +45,7 @@ void cParticleModelCommand_005A1C50::Parse(const TokenVector_005A1C50 &tokens, c
 {
 	if (static_cast<const std::string &>(state.particleName) == "")
 	{
-		cParseError_005A1C50 error("Not in dynamic particle block");
-		ThrowException_005A1C50(&error, gParseErrorThrowInfo_005A1C50);
+		throw nSCRes::cParseError("Not in dynamic particle block");
 	}
 	if (FindArguments_005A1C50(&gArguments_005A1C50, &tokens, 0) > 0)
 	{
@@ -65,8 +58,7 @@ void cParticleModelCommand_005A1C50::Parse(const TokenVector_005A1C50 &tokens, c
 			ModelMap_005A1C50::iterator found = state.models.find(name);
 			if (found == state.models.end())
 			{
-				cParseError_005A1C50 error("No such model: '%s'", tokens[gArguments_005A1C50[i]].c_str());
-				ThrowException_005A1C50(&error, gParseErrorThrowInfo_005A1C50);
+				throw nSCRes::cParseError("No such model: '%s'", tokens[gArguments_005A1C50[i]].c_str());
 			}
 			ids.push_back(state.models[name]);
 		}

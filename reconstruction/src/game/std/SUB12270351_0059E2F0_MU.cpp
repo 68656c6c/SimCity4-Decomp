@@ -17,19 +17,13 @@ namespace std
 #include "cRZString.h"
 
 #include <vector>
+#include "cParseError.h"
 
 typedef std::vector<cRZString> ArgumentList_0059E2F0;   // not const, as in the integrated sibling 0x005A0D40
 
 extern std::vector<int> gArgumentIndices_0059E2F0;   // 0x00B22D2C
 void FindNonSwitchIndices_0059E2F0(std::vector<int> *indices, ArgumentList_0059E2F0 &args, int count);   // 0x0067A660
 
-struct cParseError_0059E2F0                                      // vptr, code, cRZString
-{
-	char data[0x1c];
-	cParseError_0059E2F0(const char *format, ...);               // 0x0067A250
-};
-__declspec(noreturn) void __stdcall ThrowException_0059E2F0(void *object, const void *throwInfo);   // 0x009EF84F
-extern const char gParseErrorThrowInfo_0059E2F0[];               // 0x00B024F4
 
 struct cS3DVector3_0059E2F0
 {
@@ -94,8 +88,7 @@ void cLightCommand_0059E2F0::Execute(ArgumentList_0059E2F0 &args, cEffectScriptL
 	loader->light = cLightDescription_0059E2F0();
 	if (gArgumentIndices_0059E2F0.size() > 1 && !(args[gArgumentIndices_0059E2F0[1]] == ":"))
 	{
-		cParseError_0059E2F0 error("Expecting ':'");
-		ThrowException_0059E2F0(&error, gParseErrorThrowInfo_0059E2F0);
+		throw nSCRes::cParseError("Expecting ':'");
 	}
 	if (gArgumentIndices_0059E2F0.size() > 2)
 	{
@@ -103,8 +96,7 @@ void cLightCommand_0059E2F0::Execute(ArgumentList_0059E2F0 &args, cEffectScriptL
 		cLightLibrary_0059E2F0 *lights = loader->lights;
 		if (lights && !lights->GetLight(args[gArgumentIndices_0059E2F0[2]].c_str(), loader->light))
 		{
-			cParseError_0059E2F0 error("Unknown light definition: %s", args[gArgumentIndices_0059E2F0[2]].c_str());
-			ThrowException_0059E2F0(&error, gParseErrorThrowInfo_0059E2F0);
+			throw nSCRes::cParseError("Unknown light definition: %s", args[gArgumentIndices_0059E2F0[2]].c_str());
 		}
 	}
 	BeginBlock_0059E2F0(loader);

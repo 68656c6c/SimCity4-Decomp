@@ -1,4 +1,5 @@
 #include "cS3DVector3.h"
+#include "cParseError.h"
 
 struct G174_S_0067BDE0_0067BDE0 { char b[20]; };
 struct G174_V_0067BDE0_0067BDE0 {
@@ -7,22 +8,16 @@ struct G174_V_0067BDE0_0067BDE0 {
     ~G174_V_0067BDE0_0067BDE0() { Dtor_0067BDE0(); }
     void Dtor_0067BDE0();
 };
-struct G174_Err_0067BDE0_0067BDE0 { char b[28]; };
 extern char DAT_00aaeddc_0067BDE0[];
-extern char DAT_00b024f4_0067BDE0[];
 void G174Split_0067BDE0_0067BDE0(G174_V_0067BDE0_0067BDE0* v, G174_S_0067BDE0_0067BDE0* s);
-void G174Err_0067BDE0_0067BDE0(G174_Err_0067BDE0_0067BDE0* e, char* msg);
 float G174PF_0067BDE0_0067BDE0(G174_S_0067BDE0_0067BDE0* s);
-__declspec(noreturn) void __stdcall G174Throw_0067BDE0_0067BDE0(void* o, void* ti);
 #pragma code_seg(".text$0067BDE0")
 cS3DVector3 G174F_0067BDE0_0067BDE0(G174_S_0067BDE0_0067BDE0* s)
 {
     G174_V_0067BDE0_0067BDE0 v;
     G174Split_0067BDE0_0067BDE0(&v, s);
     if ((v.e - v.b) != 3) {
-        G174_Err_0067BDE0_0067BDE0 er;
-        G174Err_0067BDE0_0067BDE0(&er, DAT_00aaeddc_0067BDE0);
-        G174Throw_0067BDE0_0067BDE0(&er, DAT_00b024f4_0067BDE0);
+        throw nSCRes::cParseError(DAT_00aaeddc_0067BDE0);
     }
     G174_S_0067BDE0_0067BDE0* p = v.b;
     cS3DVector3 r;

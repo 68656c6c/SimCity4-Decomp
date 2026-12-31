@@ -1,10 +1,6 @@
 #include <string>
 #include "cRZString.h"
-
-struct tError_00596F50 { char data[28]; };
-void MakeError_00596F50(tError_00596F50 *error, const char *message);   // 0x0067A250
-extern "C" __declspec(noreturn) void __stdcall ThrowException_00596F50(void *object, const void *info);   // 0x009EF84F
-extern const char gErrorInfo_00596F50[];   // 0x00B024F4
+#include "cParseError.h"
 
 class cEffectBase_00596F50
 {
@@ -47,9 +43,7 @@ void cEffectParser_00596F50::EndEffect(int unused, cEffect_00596F50 *effect)
 {
 	if (effect->name == "")
 	{
-		tError_00596F50 error;
-		MakeError_00596F50(&error, "Not in effects block");
-		ThrowException_00596F50(&error, gErrorInfo_00596F50);
+		throw nSCRes::cParseError("Not in effects block");
 	}
 	effect->finished = true;
 	Finish(*effect);

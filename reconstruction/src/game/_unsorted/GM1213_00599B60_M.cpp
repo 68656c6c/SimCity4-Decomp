@@ -1,20 +1,18 @@
 #include <vector>
+#include "cParseError.h"
 typedef unsigned int uint;
 struct FV { float *b, *e, *c; char Erase(float *, float *); void Ins(float *, float *, float *, unsigned, unsigned); };
 struct VU { unsigned *first, *last; };
 struct Src { char *base; };
 struct Obj { char pad_u1[0x160]; float f160; float f164; char pad_0x168[0x1b4 - 0x168]; FV v; };
 extern VU DAT_00b22d2c;
-extern char DAT_00aa0228[], DAT_00aa0220[], DAT_00aa000c[], DAT_00b024f4[];
+extern char DAT_00aa0228[], DAT_00aa0220[], DAT_00aa000c[];
 int __cdecl FUN_0067a660(VU *, Src *, int);
 char __cdecl FUN_0067a7d0(VU *, Src *, const char *, int);
 float __cdecl ParseFloat_0067BBA0(char *);
-void __cdecl FUN_0067a250(char *, const char *, double, double, double);
-__declspec(noreturn) void __stdcall THROW_8(char *, void *);
 #pragma code_seg(".text$00599B60")
 void __stdcall FUN_00599b60(Src *s, Obj *o)
 {
-    char l[28];
     FUN_0067a660(&DAT_00b22d2c, s, 1);
     FV *v = &o->v;
     v->Erase(v->b, v->e);
@@ -37,8 +35,7 @@ void __stdcall FUN_00599b60(Src *s, Obj *o)
         float f = ParseFloat_0067BBA0(a_224);
         if (f < 0.0f || f > 1.0f)
         {
-            FUN_0067a250(l, DAT_00aa000c, 0.0f, 1.0f, (double)f);
-            THROW_8(l, DAT_00b024f4);
+            throw nSCRes::cParseError(DAT_00aa000c, 0.0f, 1.0f, (double)f);
         }
         o->f160 = f;
     }

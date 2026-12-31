@@ -1,10 +1,8 @@
+#include "cParseError.h"
 #pragma intrinsic(memcmp)
 extern "C" int __cdecl memcmp(const void *, const void *, unsigned);
-extern "C" __declspec(noreturn) void __stdcall G214_Throw_009EF84F(void *ex, void *ti);
-extern char DAT_00b024f4[];
 extern char DAT_00aaeb28[];
 extern char DAT_00aae8b8[];
-void __cdecl G214_Exc_0067A250(void *ex, const char *msg);
 struct G214_S_00679080 { char *b, *e; };
 struct G214_E_00679080 { int vp; G214_S_00679080 s; };
 struct G214_V_00679080 { G214_E_00679080 *b, *e, *cap; };
@@ -22,9 +20,7 @@ void G214_M_00679080::Add(const G214_V_00679080 *v)
 {
     G214_S_00679080 *s = v->b ? &v->b->s : 0;
     if (s->e - s->b == 6 && memcmp(s->b, DAT_00aae8b8, 6) == 0) {
-        char ex[0x1c];
-        G214_Exc_0067A250(ex, DAT_00aaeb28);
-        G214_Throw_009EF84F(ex, DAT_00b024f4);
+        throw nSCRes::cParseError(DAT_00aaeb28);
     }
     G214_Q_00679080 *q = (G214_Q_00679080 *)((char *)this + 0x20);
     if (q->pe != q->pcap) {

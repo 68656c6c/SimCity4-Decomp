@@ -1,5 +1,6 @@
 #include <vector>
 #include <string.h>
+#include "cParseError.h"
 #pragma intrinsic(memcmp)
 struct A9Str_00597FB0 { char* b; char* e; char* c; };
 struct A9Pad_00597FB0 { int x; };
@@ -13,9 +14,6 @@ struct A9Eff_00597FB0 {
 extern const char A9_s_a80bf0_00597FB0[];
 extern const char* A9_tbl_b0a450_00597FB0[];
 extern std::vector<unsigned long> A9_g_b22d2c_00597FB0;
-extern char A9_ti_b024f4_00597FB0[];
-void __cdecl A9_PErr_00597FB0(void* obj, const char* msg);
-__declspec(noreturn) void __stdcall A9_Throw_00597FB0(void* obj, void* ti);
 char __cdecl A9_ParseEnum_00597FB0(A9Arg_00597FB0* a, const char** tbl, int f);
 bool __cdecl A9_FindSwitch_00597FB0(std::vector<unsigned long>* out, A9Vec_00597FB0* args, const char* name, int n);
 float __cdecl A9_ParseFloat_00597FB0(A9Arg_00597FB0* a);
@@ -29,15 +27,11 @@ void __stdcall A9_CollisionParse_00597FB0(A9Vec_00597FB0* args, A9Eff_00597FB0* 
 {
     if (A9_eq_00597FB0((&e->sub), A9_s_a80bf0_00597FB0, 0))
     {
-        char err[0x1c];
-        A9_PErr_00597FB0(err, "Not in particles block");
-        A9_Throw_00597FB0(err, A9_ti_b024f4_00597FB0);
+        throw nSCRes::cParseError("Not in particles block");
     }
     if (args->size() <= 1)
     {
-        char err[0x1c];
-        A9_PErr_00597FB0(err, "Not enough arguments");
-        A9_Throw_00597FB0(err, A9_ti_b024f4_00597FB0);
+        throw nSCRes::cParseError("Not enough arguments");
     }
     e->b1c5 = A9_ParseEnum_00597FB0(&(*args)[1], A9_tbl_b0a450_00597FB0, 0);
     if (A9_FindSwitch_00597FB0(&A9_g_b22d2c_00597FB0, args, "damp", 1))

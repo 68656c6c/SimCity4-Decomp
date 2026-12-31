@@ -1,23 +1,9 @@
 #include <vector>
 #include <string>
 #include <ctype.h>
+#include "cParseError.h"
 #include "cRZString.h"
 // Exception thrown by the command line parser (names from the RTTI in the executable).
-class cIGZExceptionBase
-{
-public:
-    virtual ~cIGZExceptionBase();
-};
-namespace nSCRes {
-class cParseError : public cIGZExceptionBase
-{
-public:
-    cParseError(const char *format, ...);
-    virtual ~cParseError();
-    int       code;
-    cRZString message;
-};
-}
 extern std::string gSwitchChars;
 
 // Collects the indices of the leading arguments that are not switches, returns their number.
