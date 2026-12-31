@@ -5,6 +5,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
+#include "cIGZGDriver.h"
 
 struct cGZBufferColorType_009922D0
 {
@@ -12,7 +13,6 @@ struct cGZBufferColorType_009922D0
 	int type;
 	int depth;
 };
-
 
 class cIGZBuffer : public cIGZUnknown
 {
@@ -27,45 +27,11 @@ public:
 	virtual int GetBytesPerPixel();   // +0x44
 	virtual void vfn_0x48_009922D0(); virtual void vfn_0x4c_009922D0(); virtual void vfn_0x50_009922D0(); virtual void vfn_0x54_009922D0();
 	virtual void vfn_0x58_009922D0(); virtual void vfn_0x5c_009922D0(); virtual void vfn_0x60_009922D0(); virtual void vfn_0x64_009922D0();
-	virtual char GetTransparency(uint32_t *color);   // +0x68
+	virtual bool GetTransparentColor(uint32_t &color);   // +0x68
 	virtual void vfn_0x6c_009922D0(); virtual void vfn_0x70_009922D0(); virtual void vfn_0x74_009922D0(); virtual void vfn_0x78_009922D0();
 	virtual void vfn_0x7c_009922D0(); virtual void vfn_0x80_009922D0(); virtual void vfn_0x84_009922D0();
 	virtual char *GetColorSurfaceBits();   // +0x88
 	virtual int GetColorSurfaceStride();   // +0x8c
-};
-
-class cIGZGDriver : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_009922D0(); virtual void vfn_0x10_009922D0(); virtual void vfn_0x14_009922D0(); virtual void vfn_0x18_009922D0();
-	virtual void vfn_0x1c_009922D0(); virtual void vfn_0x20_009922D0(); virtual void vfn_0x24_009922D0(); virtual void vfn_0x28_009922D0();
-	virtual void vfn_0x2c_009922D0(); virtual void vfn_0x30_009922D0(); virtual void vfn_0x34_009922D0(); virtual void vfn_0x38_009922D0();
-	virtual void vfn_0x3c_009922D0(); virtual void vfn_0x40_009922D0(); virtual void vfn_0x44_009922D0(); virtual void vfn_0x48_009922D0();
-	virtual void vfn_0x4c_009922D0(); virtual void vfn_0x50_009922D0(); virtual void vfn_0x54_009922D0(); virtual void vfn_0x58_009922D0();
-	virtual void vfn_0x5c_009922D0(); virtual void vfn_0x60_009922D0(); virtual void vfn_0x64_009922D0();
-	virtual void PixelStore(int index, int pixels);   // +0x68
-	virtual void vfn_0x6c_009922D0(); virtual void vfn_0x70_009922D0(); virtual void vfn_0x74_009922D0(); virtual void vfn_0x78_009922D0();
-	virtual void vfn_0x7c_009922D0(); virtual void vfn_0x80_009922D0(); virtual void vfn_0x84_009922D0(); virtual void vfn_0x88_009922D0();
-	virtual void vfn_0x8c_009922D0(); virtual void vfn_0x90_009922D0(); virtual void vfn_0x94_009922D0(); virtual void vfn_0x98_009922D0();
-	virtual void vfn_0x9c_009922D0(); virtual void vfn_0xa0_009922D0(); virtual void vfn_0xa4_009922D0(); virtual void vfn_0xa8_009922D0();
-	virtual void vfn_0xac_009922D0(); virtual void vfn_0xb0_009922D0(); virtual void vfn_0xb4_009922D0(); virtual void vfn_0xb8_009922D0();
-	virtual void vfn_0xbc_009922D0(); virtual void vfn_0xc0_009922D0(); virtual void vfn_0xc4_009922D0(); virtual void vfn_0xc8_009922D0();
-	virtual void vfn_0xcc_009922D0(); virtual void vfn_0xd0_009922D0(); virtual void vfn_0xd4_009922D0(); virtual void vfn_0xd8_009922D0();
-	virtual void vfn_0xdc_009922D0(); virtual void vfn_0xe0_009922D0(); virtual void vfn_0xe4_009922D0(); virtual void vfn_0xe8_009922D0();
-	virtual void vfn_0xec_009922D0(); virtual void vfn_0xf0_009922D0(); virtual void vfn_0xf4_009922D0(); virtual void vfn_0xf8_009922D0();
-	virtual void vfn_0xfc_009922D0(); virtual void vfn_0x100_009922D0(); virtual void vfn_0x104_009922D0(); virtual void vfn_0x108_009922D0();
-	virtual void vfn_0x10c_009922D0(); virtual void vfn_0x110_009922D0();
-	virtual void StretchBlt(int x, int y, int width, int height, int sourceWidth, int sourceHeight, int format, int type,
-		const char *source, char transparency, uint32_t *color);   // +0x114
-	virtual void vfn_0x118_009922D0();
-	virtual void StretchBltAlpha(int x, int y, int width, int height, int sourceWidth, int sourceHeight, int format, int type,
-		const char *source, char transparency, uint32_t *color, uint32_t modulate);   // +0x11c
-	virtual void vfn_0x120_009922D0();
-	virtual void StretchBltAlphaModulate(int x, int y, int width, int height, int sourceWidth, int sourceHeight, int format, int type,
-		const char *source, char transparency, uint32_t *color, uint32_t modulate);   // +0x124
-	virtual void vfn_0x128_009922D0(); virtual void vfn_0x12c_009922D0(); virtual void vfn_0x130_009922D0(); virtual void vfn_0x134_009922D0();
-	virtual void vfn_0x138_009922D0(); virtual void vfn_0x13c_009922D0(); virtual void vfn_0x140_009922D0(); virtual void vfn_0x144_009922D0();
-	virtual void Punt(uint32_t id, bool *value);   // +0x148
 };
 
 class cGZDrawContextRenderToHardware_009922D0
@@ -133,7 +99,7 @@ int cGZDrawContextRenderToSimGL_009922D0::Draw(int operation, const float *data,
 		int u1 = RoundEdge_009922D0((right - x) / scaleX);
 		int v1 = RoundEdge_009922D0((bottom - y) / scaleY);
 		uint32_t color;
-		char transparency = source->GetTransparency(&color);
+		bool transparency = source->GetTransparentColor(color);
 		bool opaque = true;
 		int type, format;
 		switch (source->GetColorType().type)

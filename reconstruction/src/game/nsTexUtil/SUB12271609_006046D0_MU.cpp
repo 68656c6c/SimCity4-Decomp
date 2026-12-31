@@ -8,9 +8,7 @@
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZRect.h"
-
-#define SLOT_006046D0(n) virtual void vfn_0x##n();
-#define SLOT4_006046D0(n) SLOT_006046D0(n##0) SLOT_006046D0(n##4) SLOT_006046D0(n##8) SLOT_006046D0(n##c)
+#include "cIGZGDriver.h"
 
 struct cGZBufferFormat_006046D0
 {
@@ -41,15 +39,6 @@ public:
 	virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
 	virtual uint8_t *GetColorSurfaceBits();                                // +0x88
 	virtual int GetColorSurfaceStride();                                      // +0x8c
-};
-class cIGZGDriver : public cIGZUnknown
-{
-public:
-	SLOT_006046D0(0c) SLOT4_006046D0(1) SLOT4_006046D0(2) SLOT4_006046D0(3) SLOT4_006046D0(4) SLOT4_006046D0(5) SLOT4_006046D0(6) SLOT4_006046D0(7) SLOT4_006046D0(8) SLOT4_006046D0(9) SLOT4_006046D0(a) SLOT4_006046D0(b) SLOT4_006046D0(c)
-	SLOT4_006046D0(d) SLOT4_006046D0(e)
-	virtual intptr_t CreateTexture(uint32_t internalFormat, uint32_t width, uint32_t height, uint32_t levels, uint32_t hintFlags);   // +0xf0
-	virtual void LoadTextureLevel(uint32_t texture, int32_t level, uint32_t x, uint32_t y, uint32_t width, uint32_t height,
-		uint32_t format, uint32_t type, uint32_t stride, const void *pixels);   // +0xf4
 };
 class cIGZGraphicSystem : public cIGZUnknown
 {

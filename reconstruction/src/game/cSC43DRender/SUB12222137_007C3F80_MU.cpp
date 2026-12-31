@@ -1,5 +1,6 @@
 #include "cS3DVector3.h"
 #include "SC4DrawContext.h"
+#include "cIGZGDriver.h"
 
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
@@ -38,16 +39,6 @@ public:
 	int mSubLeft, mSubTop, mSubRight, mSubBottom;  // +0x22C
 };
 
-class cIGZGDriver
-{
-public:
-	virtual void vfn_0x00_007C3F80(); virtual void vfn_0x04_007C3F80(); virtual void vfn_0x08_007C3F80(); virtual void vfn_0x0C_007C3F80();
-	virtual void vfn_0x10_007C3F80();
-	virtual void InterleavedArrays(int format, int stride, const void *vertices);   // +0x14
-	virtual void vfn_0x18_007C3F80(); virtual void vfn_0x1C_007C3F80(); virtual void vfn_0x20_007C3F80(); virtual void vfn_0x24_007C3F80();
-	virtual void vfn_0x28_007C3F80();
-	virtual void Clear(uint32_t mask);   // +0x2C
-};
 extern cIGZGDriver *gDriver_007C3F80;       // 0xB4E1EC
 extern const int kTileSize_007C3F80[];      // 0xABAAE4
 

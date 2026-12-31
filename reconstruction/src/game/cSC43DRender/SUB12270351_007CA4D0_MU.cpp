@@ -1,4 +1,5 @@
 #include "SC4DrawContext.h"
+#include "cIGZGDriver.h"
 
 struct ViewRect_007CA4D0
 {
@@ -58,21 +59,10 @@ public:
     virtual void vfn_0x18_007CA4D0();
     virtual void CopyRegion(int region, int sourceX, int sourceY, int width, int height, int destX, int destY);   // +0x1c
 };
-#define SLOT_NAME2(a, b) a##b
-#define SLOT_NAME(a, b) SLOT_NAME2(a, b)
-#define SLOT virtual void SLOT_NAME(vfn_unknown, __COUNTER__)();
-#define SLOTS5 SLOT SLOT SLOT SLOT SLOT
-#define SLOTS25 SLOTS5 SLOTS5 SLOTS5 SLOTS5 SLOTS5
-class GraphicsDriver_007CA4D0
-{
-public:
-    SLOTS25 SLOTS25 SLOTS25
-    virtual void vfn_0x12c();
-};
 extern BufferRegions_007CA4D0 *DAT_00b4e1f0_007CA4D0;
 extern int DAT_00b4e1e4_007CA4D0;   // color region
 extern int DAT_00b4e1e8_007CA4D0;   // depth region
-extern GraphicsDriver_007CA4D0 *DAT_00b4e1ec_007CA4D0;
+extern cIGZGDriver *gDriver_007C3F80;   // 0xB4E1EC
 extern ViewSettingsOwner_007CA4D0 *DAT_00b43cc4_007CA4D0;
 class cSC43DRender_007CA4D0
 {
@@ -268,7 +258,7 @@ void cSC43DRender_007CA4D0::DoTranslatedViewUpdate(int dx, int dy)
     DAT_00b4e1f0_007CA4D0->CopyRegion(DAT_00b4e1e8_007CA4D0, sourceX, sourceY, width, height, destX, destY);
     UpdateViewportRect_007CA4D0(&exposed[0]);
     UpdateViewportRect_007CA4D0(&exposed[1]);
-    DAT_00b4e1ec_007CA4D0->vfn_0x12c();
+    gDriver_007C3F80->SetViewport();
     camera->UnsetSubWindow();
     field_0xd8->UnsetSubWindow();
     field_0xdc = 0;

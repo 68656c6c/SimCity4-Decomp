@@ -5,6 +5,7 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZGraphicSystem2.h"
+#include "cIGZGDriver.h"
 
 // pixel format of a surface, returned by value (8 bytes, hidden pointer)
 struct cPixelFormat_00990FF0
@@ -39,13 +40,6 @@ public:
 	virtual uint8_t *GetBits() = 0;                  // +0x88
 	virtual int32_t GetPitch() = 0;                  // +0x8C
 	virtual uint32_t GetFrame() = 0;                 // +0x90
-};
-
-// texture manager: only slot 61 is used here
-class cIGZGDriver : public cSlotsTo_00990FF0<58, cIGZUnknown>
-{
-public:
-	virtual void UploadTexture(uint32_t texture, uint32_t level, int32_t x, int32_t y, int32_t width, int32_t height, uint32_t format, uint32_t type, int32_t rowLength, const void *pixels) = 0;   // +0xF4
 };
 
 cIGZUnknown *RZGetFrameworkService_00990FF0();   // 0x00913C1A
@@ -129,7 +123,7 @@ bool cGZBufferSimGLCache_00990FF0::Refresh(uint32_t arg)
 		int32_t bytesPerPixel = buffer->GetBytesPerPixel();
 		if (framework->QueryInterface(0xC47B747C, service.AsPPVoid()))
 		{
-			cIGZGDriver *manager = service->GetGDriver();
+			cIGZGDriver *driver = service->GetGDriver();
 			if (buffer->HasTransparency())
 			{
 				int32_t count = grid.GetCount();
@@ -169,7 +163,7 @@ bool cGZBufferSimGLCache_00990FF0::Refresh(uint32_t arg)
 							break;
 						}
 					}
-					manager->UploadTexture(textures[i], 0, 0, 0, width, height, glFormat, glType, width, &scratch_00990FF0[0]);
+					driver->LoadTextureLevel(textures[i], 0, 0, 0, width, height, glFormat, glType, width, &scratch_00990FF0[0]);
 				}
 			}
 			else
@@ -181,7 +175,7 @@ bool cGZBufferSimGLCache_00990FF0::Refresh(uint32_t arg)
 					std::vector<cTile_00990FF0>::const_iterator it = cell.tiles.begin();
 					std::vector<cTile_00990FF0>::const_iterator end = cell.tiles.end();
 					for (; it != end; ++it)
-						manager->UploadTexture(textures[i], 0, it->destX, it->destY, it->width, it->height, glFormat, glType,
+						driver->LoadTextureLevel(textures[i], 0, it->destX, it->destY, it->width, it->height, glFormat, glType,
 							pitch / bytesPerPixel, bits + it->y * pitch + it->x * bytesPerPixel);
 				}
 			}
