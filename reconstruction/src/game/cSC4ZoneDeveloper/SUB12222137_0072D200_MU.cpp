@@ -6,8 +6,8 @@
 #include "cISC4Lot.h"
 #include "cISC4LotConfiguration.h"
 #include "tCellPoint.h"
-#include "tCellRect.h"
 #include "cISC4ZoneDeveloper.h"
+#include "SC4CellRegion.h"
 
 class cIGZMessage2 : public cIGZUnknown
 {
@@ -26,58 +26,6 @@ private:
 	char pad_0x04[0x28];
 };
 
-class cRZCellMapBool
-{
-public:
-	cRZCellMapBool(uint32_t width, uint32_t height, const bool &fill);   // 0x4422A0
-	virtual ~cRZCellMapBool() { DestroyData(); }
-	void DestroyData()   // 0x441A60
-	{
-		if (mColumns)
-		{
-			for (uint32_t x = 0; x < mWidth; x++)
-				delete[] mColumns[x];
-			delete[] mColumns;
-		}
-	}
-	bool GetValue(uint32_t x, uint32_t z) const { return (mColumns[x][z >> 5] & (1 << (z & 31))) != 0; }
-	void SetValue(uint32_t x, uint32_t z, bool value)
-	{
-		uint32_t index = z >> 5;
-		if (value)
-			mColumns[x][index] |= 1 << (z & 31);
-		else
-			mColumns[x][index] &= ~(1 << (z & 31));
-	}
-
-	uint32_t mWidth, mHeight, mWordsPerColumn;
-	uint32_t **mColumns;
-};
-class cSC4CellRegion
-{
-public:
-	cSC4CellRegion(const tCellRect &bounds, bool fill) : mBounds(bounds), mCells(bounds.Width(), bounds.Height(), fill) {}
-
-	bool Contains(int x, int z) const
-	{
-		uint32_t column = x - mBounds.left, row = z - mBounds.top;
-		bool value = false;
-		if (column < mCells.mWidth && row < mCells.mHeight)
-			value = mCells.GetValue(column, row);
-		return value;
-	}
-
-	bool Includes(int x, int z) const;   // 0x00466610
-
-	void SetCell(int x, int z, bool value)
-	{
-		uint32_t column = x - mBounds.left, row = z - mBounds.top;
-		mCells.SetValue(column, row, value);
-	}
-
-	tCellRect mBounds;
-	cRZCellMapBool mCells;   // +0x10
-};
 template <class T> inline void DeleteAndClear(T *&object)
 {
 	delete object;
@@ -146,28 +94,28 @@ class cSC4ZoneDeveloper : public cISC4ZoneDeveloper, public cISC4LotManager
 {
 public:
 	virtual bool CreateLot(int x, int z, int width, int depth, uint32_t facing, cISC4Lot **result, int a, int b, int c);   // 0x00730A80
-	void DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **remaining);
+	void DevelopRegion(SC4CellRegion<int32_t> *region, SC4CellRegion<int32_t> **remaining);
 
-	void ChooseOrientation();                                                      // 0x731C80
+	void ChooseOrientation();   // 0x731C80
 	bool CreateLotToFaceRoad(int x, int z, int width, int depth, std::list<uint32_t> &orientations, cISC4Lot **result);   // 0x72D200
-	bool CanCreateLotOnCell(int x, int z);                                         // 0x72C050
-	cSC4CellRegion *CreateParcellizableRegion(const cSC4CellRegion &region);       // 0x72CB90
-	void CompressRegion(cSC4CellRegion *&region);                                  // 0x72AF30
-	void fn_00732BF0(cSC4CellRegion *region);
-	void ExtendRegion(cSC4CellRegion *region, int edge);                           // 0x730BA0
-	void JogRegion(cSC4CellRegion *region, int edge);                              // 0x730D30
-	void ParcellizeRegions(const cSC4CellRegion &area, std::list<cSC4CellRegion *> &regions);   // 0x72EC60
-	void SimpleParcellize(int lotSize);                                            // 0x72E9B0
-	void DrawStreet(int x, int z, int endX, int endZ, bool singleCells);           // 0x72A2A0
-	void Parcellize();                                                             // 0x72EDD0
-	cSC4CellRegion *ExtractConnectedCells(cSC4CellRegion *region, int x, int z);   // 0x72CDA0
-	bool IsCellAllowed(int x, int z);                                              // 0x72A040
+	bool CanCreateLotOnCell(int x, int z);   // 0x72C050
+	SC4CellRegion<int32_t> *CreateParcellizableRegion(const SC4CellRegion<int32_t> &region);   // 0x72CB90
+	void CompressRegion(SC4CellRegion<int32_t> *&region);   // 0x72AF30
+	void fn_00732BF0(const SC4Rect<int32_t> &bounds);   // 0x732BF0, on the Mac probably DetermineLotSize
+	void ExtendAsStreets(const SC4Rect<int32_t> &bounds, int networkType);   // 0x730BA0
+	void LayInJogStreets(const SC4Rect<int32_t> &bounds, int networkType);   // 0x730D30
+	void ParcellizeRegions(const SC4CellRegion<int32_t> &area, std::list<SC4CellRegion<int32_t> *> &regions);   // 0x72EC60, on the Mac probably SubdivideTheZone
+	void SimpleParcellize(int lotSize);   // 0x72E9B0
+	void DrawStreet(int x, int z, int endX, int endZ, bool singleCells);   // 0x72A2A0
+	void Parcellize();   // 0x72EDD0
+	SC4CellRegion<int32_t> *ExtractConnectedCells(SC4CellRegion<int32_t> *region, int x, int z);   // 0x72CDA0
+	bool IsCellAllowed(int x, int z);   // 0x72A040
 	// codegen-only: __forceinline; as plain inline cl keeps calls in some of the four loops (rel 0.581)
 	__forceinline bool IsCellBlocked(int x, int z)
 	{
 		if (x < 0 || x >= mCellCountX || z < 0 || z >= mCellCountZ)
 			return true;
-		if (mRegion && !mRegion->Includes(x, z))
+		if (mRegion && !mRegion->Contains(x, z))
 			return true;
 		if (IsCellWater(x, z))
 			return true;
@@ -178,7 +126,7 @@ public:
 		return CanCreateLotOnCell(x, z);   // despite its name true when the cell has a lot or a planned one (0x72C050)
 	}
 	bool CreateLotRemnants(int x, int z, int width, int depth, uint32_t facing);   // 0x72D440
-	void UpdateRegion(const cSC4CellRegion &region);                               // 0x72B180
+	void UpdateRegion(const SC4CellRegion<int32_t> &region);   // 0x72B180, on the Mac probably UpdateZoneType
 
 	char pad_0x08[0x10];
 	cIGZMessageServer2 *mMessageServer;   // +0x18
@@ -192,7 +140,7 @@ public:
 	char pad_0x9b;
 	bool mSingleLot;                      // +0x9c
 	int zoneType;                         // +0xa0
-	cSC4CellRegion *mRegion;              // +0xa4
+	SC4CellRegion<int32_t> *mRegion;              // +0xa4
 	tCellPoint *mSeedCell;                // +0xa8
 	char pad_0xac[0xcc - 0xac];
 	int mSecondaryEdge;                   // +0xcc
@@ -202,9 +150,9 @@ public:
 };
 #pragma code_seg(".text$0072CB90")
 // Copies the cells of a region on which lots of the current zone type can be laid out.
-cSC4CellRegion *cSC4ZoneDeveloper::CreateParcellizableRegion(const cSC4CellRegion &region)
+SC4CellRegion<int32_t> *cSC4ZoneDeveloper::CreateParcellizableRegion(const SC4CellRegion<int32_t> &region)
 {
-	cSC4CellRegion *result = new cSC4CellRegion(region.mBounds, false);
+	SC4CellRegion<int32_t> *result = new SC4CellRegion<int32_t>(region.mBounds, false);
 	for (int i = 0; i <= result->mBounds.right - result->mBounds.left; i++)
 	{
 		int x = result->mBounds.left + i;
@@ -248,10 +196,10 @@ cSC4CellRegion *cSC4ZoneDeveloper::CreateParcellizableRegion(const cSC4CellRegio
 #pragma code_seg()
 #pragma code_seg(".text$0072AF30")
 // Cuts the empty border columns and rows off a cell region.
-void cSC4ZoneDeveloper::CompressRegion(cSC4CellRegion *&region)
+void cSC4ZoneDeveloper::CompressRegion(SC4CellRegion<int32_t> *&region)
 {
-	cSC4CellRegion *source = region;
-	int width = source->mCells.mWidth, height = source->mCells.mHeight;
+	SC4CellRegion<int32_t> *source = region;
+	int width = source->mCells.Width(), height = source->mCells.Height();
 	int minX = 0x7fffffff, minZ = 0x7fffffff;
 	int maxX = 0x80000000, maxZ = 0x80000000;
 	bool empty = true;
@@ -277,10 +225,10 @@ void cSC4ZoneDeveloper::CompressRegion(cSC4CellRegion *&region)
 		maxX = maxZ = minZ = minX = 0;
 	if (minX > 0 || minZ > 0 || maxX < width - 1 || maxZ < height - 1)
 	{
-		tCellRect bounds(source->mBounds.left + minX, source->mBounds.top + minZ, source->mBounds.left + maxX, source->mBounds.top + maxZ);
-		cSC4CellRegion *compressed = new cSC4CellRegion(bounds, true);
-		int newWidth = compressed->mCells.mWidth;
-		int newHeight = compressed->mCells.mHeight;
+		SC4Rect<int32_t> bounds(source->mBounds.left + minX, source->mBounds.top + minZ, source->mBounds.left + maxX, source->mBounds.top + maxZ);
+		SC4CellRegion<int32_t> *compressed = new SC4CellRegion<int32_t>(bounds, true);
+		int newWidth = compressed->mCells.Width();
+		int newHeight = compressed->mCells.Height();
 		int offsetX = compressed->mBounds.left - region->mBounds.left;
 		int offsetZ = compressed->mBounds.top - region->mBounds.top;
 		for (int x = 0; x < newWidth; x++)
@@ -293,17 +241,17 @@ void cSC4ZoneDeveloper::CompressRegion(cSC4CellRegion *&region)
 #pragma code_seg()
 #pragma code_seg(".text$0072EC60")
 // Splits the usable cells of an area into connected regions.
-void cSC4ZoneDeveloper::ParcellizeRegions(const cSC4CellRegion &area, std::list<cSC4CellRegion *> &regions)
+void cSC4ZoneDeveloper::ParcellizeRegions(const SC4CellRegion<int32_t> &area, std::list<SC4CellRegion<int32_t> *> &regions)
 {
-	cSC4CellRegion *region = CreateParcellizableRegion(area);
-	int cellCountX = mRegion->mCells.mWidth, cellCountZ = mRegion->mCells.mHeight;
+	SC4CellRegion<int32_t> *region = CreateParcellizableRegion(area);
+	int cellCountX = mRegion->mCells.Width(), cellCountZ = mRegion->mCells.Height();
 	for (int x = 0; x < cellCountX; x++)
 	{
 		for (int z = 0; z < cellCountZ; z++)
 		{
 			if (region->mCells.GetValue(x, z))
 			{
-				cSC4CellRegion *connected = ExtractConnectedCells(region, x, z);
+				SC4CellRegion<int32_t> *connected = ExtractConnectedCells(region, x, z);
 				CompressRegion(connected);
 				regions.push_back(connected);
 			}
@@ -366,7 +314,7 @@ bool cSC4ZoneDeveloper::CreateLotToFaceRoad(int x, int z, int width, int depth, 
 	return CreateLot(x, z, width, depth, orientations.front(), result, 0, 0, 0);
 }
 #pragma code_seg(".text$00733770")
-void cSC4ZoneDeveloper::DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **remaining)
+void cSC4ZoneDeveloper::DevelopRegion(SC4CellRegion<int32_t> *region, SC4CellRegion<int32_t> **remaining)
 {
 	if (mSingleLot)
 	{
@@ -380,7 +328,7 @@ void cSC4ZoneDeveloper::DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **r
 		orientations.push_back((mPrimaryEdge - 2) & 3);
 		orientations.push_back((mSecondaryEdge - 2) & 3);
 		if (!CreateLotToFaceRoad(region->mBounds.left, region->mBounds.top, region->mBounds.Width(), region->mBounds.Height(), orientations, &result) && remaining)
-			*remaining = new cSC4CellRegion(region->mBounds, false);
+			*remaining = new SC4CellRegion<int32_t>(region->mBounds, false);
 		return;
 	}
 
@@ -391,25 +339,25 @@ void cSC4ZoneDeveloper::DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **r
 	mMessageServer->MessagePost(message, 0);
 	message->Release();
 
-	std::list<cSC4CellRegion *> parts;
+	std::list<SC4CellRegion<int32_t> *> parts;
 	mRegion = CreateParcellizableRegion(*region);
 	CompressRegion(mRegion);
-	cSC4CellRegion *whole = mRegion;
-	fn_00732BF0(whole);
+	SC4CellRegion<int32_t> *whole = mRegion;
+	fn_00732BF0(whole->mBounds);
 	if (mAlternateLayout)
 	{
-		ExtendRegion(whole, 11);
-		ExtendRegion(whole, 3);
-		ExtendRegion(whole, 10);
-		ExtendRegion(whole, 0);
-		ExtendRegion(whole, 6);
+		ExtendAsStreets(whole->mBounds, 11);
+		ExtendAsStreets(whole->mBounds, 3);
+		ExtendAsStreets(whole->mBounds, 10);
+		ExtendAsStreets(whole->mBounds, 0);
+		ExtendAsStreets(whole->mBounds, 6);
 		if (whole->mBounds.Width() > 2 && whole->mBounds.Height() > 2)
 		{
-			JogRegion(whole, 11);
-			JogRegion(whole, 3);
-			JogRegion(whole, 10);
-			JogRegion(whole, 0);
-			JogRegion(whole, 6);
+			LayInJogStreets(whole->mBounds, 11);
+			LayInJogStreets(whole->mBounds, 3);
+			LayInJogStreets(whole->mBounds, 10);
+			LayInJogStreets(whole->mBounds, 0);
+			LayInJogStreets(whole->mBounds, 6);
 		}
 	}
 	ParcellizeRegions(*mRegion, parts);
@@ -417,15 +365,15 @@ void cSC4ZoneDeveloper::DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **r
 
 	if (remaining)
 	{
-		*remaining = new cSC4CellRegion(region->mBounds, false);
-		int width = region->mCells.mWidth;
-		int height = region->mCells.mHeight;
+		*remaining = new SC4CellRegion<int32_t>(region->mBounds, false);
+		int width = region->mCells.Width();
+		int height = region->mCells.Height();
 		for (int x = 0; x < width; x++)
 			for (int z = 0; z < height; z++)
 				(*remaining)->mCells.SetValue(x, z, region->mCells.GetValue(x, z));
 	}
 
-	for (std::list<cSC4CellRegion *>::iterator it = parts.begin(); it != parts.end(); ++it)
+	for (std::list<SC4CellRegion<int32_t> *>::iterator it = parts.begin(); it != parts.end(); ++it)
 	{
 		mRegion = *it;
 		bool develop = true;
@@ -471,9 +419,9 @@ void cSC4ZoneDeveloper::DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **r
 		}
 		else if (remaining)
 		{
-			const tCellRect &bounds = mRegion->mBounds;
-			int width = mRegion->mCells.mWidth;
-			int height = mRegion->mCells.mHeight;
+			const SC4Rect<int32_t> &bounds = mRegion->mBounds;
+			int width = mRegion->mCells.Width();
+			int height = mRegion->mCells.Height();
 			for (int x = 0; x < width; x++)
 				for (int z = 0; z < height; z++)
 					if (mRegion->mCells.GetValue(x, z))
@@ -487,7 +435,7 @@ void cSC4ZoneDeveloper::DevelopRegion(cSC4CellRegion *region, cSC4CellRegion **r
 	{
 		int x = mSeedCell->x - (*remaining)->mBounds.left;
 		int z = mSeedCell->z - (*remaining)->mBounds.top;
-		cSC4CellRegion *connected = 0;
+		SC4CellRegion<int32_t> *connected = 0;
 		if ((*remaining)->mCells.GetValue(x, z))
 		{
 			connected = ExtractConnectedCells(*remaining, x, z);
@@ -742,7 +690,7 @@ bool cSC4ZoneDeveloper::CreateLotRemnants(int x, int z, int width, int depth, ui
 // Divides the region into lots of one cell, with streets (if the zone wants streets) after every lotSize cells.
 void cSC4ZoneDeveloper::SimpleParcellize(int lotSize)
 {
-	cSC4CellRegion *region = mRegion;
+	SC4CellRegion<int32_t> *region = mRegion;
 	// the corner the streets are counted from, and the direction on each axis; not set when the edge is not 0 to 3
 	int startX, startZ;
 	bool forwardX, forwardZ;

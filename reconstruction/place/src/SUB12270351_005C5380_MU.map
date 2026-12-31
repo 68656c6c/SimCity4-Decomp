@@ -7,13 +7,13 @@ S ??_C@_04KCPCHGPD@West?$AA@ .rdata$00AA1B44
 S ??_C@_05HNHILFBE@South?$AA@ .rdata$00AA1B4C
 S ??_C@_04DHLACFEG@East?$AA@ .rdata$00AA1B54
 S ??_C@_05FPOHJMOI@North?$AA@ .rdata$00AA1B5C
-R ?DestroyData_005C5380@cRZCellMapBool_005C5380@@QAEXXZ
+R ?DestroyData@cRZCellMapBool@@QAEXXZ
 R ??0?$cRZAutoRefCount@VcSC4ViewInputControlPlaceLot_005C5380@@@@QAE@PAVcSC4ViewInputControlPlaceLot_005C5380@@@Z
 R ??0?$cRZAutoRefCount@VcISC4NetworkTool@@@@QAE@PAVcISC4NetworkTool@@@Z
 R ?AsPPVoid@?$cRZAutoRefCount@VcISC4NetworkToolUI@@@@QAEPAPAXXZ
-R ??_7cRZCellMapBool_005C5380@@6B@
-R ??0cSC4CellRegion_005C5380@@QAE@ABU?$SC4Rect@H@@_N@Z
-R ?AddRect@cSC4CellRegion_005C5380@@QAEXABU?$SC4Rect@H@@_N@Z
+R ??_7cRZCellMapBool@@6B@
+R ??0?$SC4CellRegion@H@@QAE@ABU?$SC4Rect@H@@_N@Z
+R ?AddRect@?$SC4CellRegion@H@@QAEXABU?$SC4Rect@H@@_N@Z
 R __real@00000000
 R __real@41800000
 R __real@3f000000

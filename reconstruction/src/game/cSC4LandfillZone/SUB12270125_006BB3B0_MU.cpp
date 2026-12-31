@@ -2,44 +2,13 @@
 #include "cRZAutoRefCount.h"
 #include "cISTETerrain.h"
 #include "cISC4City.h"
+#include "SC4CellRegion.h"
 
-struct cRZRect
+inline void GetCenter(const SC4Rect<int32_t> &cells, int &x, int &z)
 {
-	cRZRect(int newLeft, int newTop, int newRight, int newBottom) : left(newLeft), top(newTop), right(newRight), bottom(newBottom) {}
-	void GetCenter(int &x, int &z) const
-	{
-		x = (left + right) / 2;
-		z = (top + bottom) / 2;
-	}
-	int left, top, right, bottom;
-};
-class cRZCellMap_006BB3B0
-{
-public:
-	virtual void vfn_0x00_006BB3B0();
-	uint32_t width;    // +0x14
-	uint32_t height;   // +0x18
-	int pad_0x0c;
-	uint32_t **columns;   // +0x20
-	bool GetValue(uint32_t x, uint32_t z) const
-	{
-		if (x < width && z < height)
-			return (columns[x][z >> 5] & (1 << (z & 0x1f))) != 0;
-		return false;
-	}
-};
-class SC4CellRegion_006BB3B0
-{
-public:
-	cRZRect bounds;
-	cRZCellMap_006BB3B0 map;
-	bool Contains(int x, int z) const
-	{
-		x -= bounds.left;
-		z -= bounds.top;
-		return map.GetValue(x, z);
-	}
-};
+	x = (cells.left + cells.right) / 2;
+	z = (cells.top + cells.bottom) / 2;
+}
 class SpiralIterator_006BB3B0
 {
 public:
@@ -49,7 +18,7 @@ public:
 	}
 	void SetBounds(int left, int top, int right, int bottom)
 	{
-		range = cRZRect(left, top, right, bottom);
+		range = SC4Rect<int32_t>(left, top, right, bottom);
 		if (range.right < range.left)
 			range.right = range.left;
 		if (range.bottom < range.top)
@@ -107,7 +76,7 @@ public:
 private:
 	int x, z;
 	int ringX, ringZ;
-	cRZRect range;                  // +0x10
+	SC4Rect<int32_t> range;                  // +0x10
 	bool clockwise_006BB3B0;                 // +0x20
 	bool boundsChanged;             // +0x21
 	int direction;                  // +0x24
@@ -151,7 +120,7 @@ class cSC4LandfillZone_006BB3B0
 public:
 void AddZot();
 	char pad_0x00[0x0c];
-	SC4CellRegion_006BB3B0 *region;           // +0x0c
+	SC4CellRegion<int32_t> *region;           // +0x0c
 	char pad_0x10[0x44 - 0x10];
 	cRZAutoRefCount<cISC4Zot_006BB3B0> zot;   // +0x44
 	char pad_0x48[0x5c - 0x48];
@@ -163,17 +132,17 @@ void cSC4LandfillZone_006BB3B0::AddZot()
 {
 	if (!zot)
 	{
-		const SC4CellRegion_006BB3B0 *cells = region;
+		const SC4CellRegion<int32_t> *cells = region;
 		int x, z;
-		cells->bounds.GetCenter(x, z);
+		GetCenter(cells->mBounds, x, z);
 		SpiralIterator_006BB3B0 spiral;
-		spiral.SetBounds(cells->bounds.left, cells->bounds.top, cells->bounds.right, cells->bounds.bottom);
+		spiral.SetBounds(cells->mBounds.left, cells->mBounds.top, cells->mBounds.right, cells->mBounds.bottom);
 		spiral.Reset(x, z);
 		while (!cells->Contains(x, z))
 		{
 			if (!spiral.GetNext(x, z))
 			{
-				cells->bounds.GetCenter(x, z);
+				GetCenter(cells->mBounds, x, z);
 				break;
 			}
 		}

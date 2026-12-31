@@ -2,5 +2,5 @@
 S ??_7cIDemolitionCallback_005BD0F0@@6B@ .rdata$00A93628
 S ??_7cDemolitionCallback_005BD0F0@@6BcRZUnknown@@@ .rdata$00AA1030
 S ??_7cDemolitionCallback_005BD0F0@@6BcIDemolitionCallback_005BD0F0@@@ .rdata$00AA1048
-R ?Intersect@cRZRect@@QAE_NABU1@0@Z
-R ??_7cRZCellMapBool_005BD0F0@@6B@
+R ?Intersect@?$SC4Rect@H@@QAE_NABU1@0@Z
+R ??_7cRZCellMapBool@@6B@

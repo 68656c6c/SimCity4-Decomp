@@ -4,6 +4,8 @@
 #include <list>
 #include <set>
 #include <vector>
+#include "cISC4BuildingDevelopmentSimulator.h"
+#include "cISC4City.h"
 #include "cISC4LandfillDeveloper.h"
 #include "cISC4LotDeveloper.h"
 #include "cISC4Occupant.h"
@@ -15,55 +17,13 @@
 #include "cIGZSerializable.h"
 #include "cISC4BudgetSimulator.h"
 #include "cISC4Demolition.h"
-#include "tCellRect.h"
+#include "SC4CellRegion.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4LotConfiguration.h"
+#include "cISC4ZoneDeveloper.h"
 #include "cISC4ZoneManager.h"
 #include "cISTETerrain.h"
 #include "cISC4TrafficNetworkMap.h"
-
-// Smart pointer that releases a GZCOM interface when it goes out of scope; the shared header has no copy constructor.
-
-// One bit per cell, a column of 32-bit words for each x.
-class cRZCellMapBool_004DD780
-{
-public:
-	cRZCellMapBool_004DD780(uint32_t width, uint32_t height, const bool &fill);   // 0x4422A0
-	virtual ~cRZCellMapBool_004DD780();
-	bool GetValue(uint32_t x, uint32_t z) const { uint32_t index = z >> 5; uint32_t mask = 1 << (z & 31); return (mColumns[x][index] & mask) != 0; }
-	void SetValue(uint32_t x, uint32_t z, const bool &value)
-	{
-		uint32_t index = z >> 5;
-		if (value)
-			mColumns[x][index] |= 1 << (z & 31);
-		else
-			mColumns[x][index] &= ~(1 << (z & 31));
-	}
-
-	uint32_t mWidth, mHeight, mUnused;
-	uint32_t **mColumns;
-};
-class cSC4CellRegion_004DD780
-{
-public:
-	static void *operator new(size_t size);             // 0x5E55E0
-	cSC4CellRegion_004DD780(const tCellRect &bounds, bool fill) : mBounds(bounds), mCells_004DD780(bounds.Width(), bounds.Height(), fill) {}
-	bool Contains(int x, int z) const
-	{
-		uint32_t column = x - mBounds.left, row = z - mBounds.top;
-		if (column < mCells_004DD780.mWidth && row < mCells_004DD780.mHeight)
-			return mCells_004DD780.GetValue(column, row);
-		return false;
-	}
-	void SetCell(int x, int z, bool value)
-	{
-		uint32_t column = x - mBounds.left, row = z - mBounds.top;
-		mCells_004DD780.SetValue(column, row, value);
-	}
-
-	tCellRect mBounds;
-	cRZCellMapBool_004DD780 mCells_004DD780;
-};
 
 #define SLOT_004DD780(n) virtual void vfn_0x##n();   // slots without a known role are named after their vtable offset
 #define SLOT4_004DD780(n) SLOT_004DD780(n##0) SLOT_004DD780(n##4) SLOT_004DD780(n##8) SLOT_004DD780(n##c)
@@ -82,7 +42,7 @@ public:
 	SLOT_004DD780(0c) SLOT4_004DD780(1) SLOT_004DD780(20)
 	virtual cISC4LotConfiguration *GetLotConfiguration();  // +0x24
 	SLOT_004DD780(28) SLOT_004DD780(2c) SLOT_004DD780(30) SLOT_004DD780(34)
-	virtual void GetBoundingRect(tCellRect &bounds);          // +0x38
+	virtual void GetBoundingRect(SC4Rect<int32_t> &bounds);          // +0x38
 	SLOT_004DD780(3c) SLOT4_004DD780(4) SLOT4_004DD780(5) SLOT4_004DD780(6) SLOT_004DD780(70) SLOT_004DD780(74) SLOT_004DD780(78)
 	virtual uint32_t GetZoneType();                     // +0x7c
 	SLOT4_004DD780(8) SLOT4_004DD780(9) SLOT4_004DD780(a) SLOT4_004DD780(b)
@@ -91,23 +51,6 @@ public:
 typedef std::list<cRZAutoRefCount<cISC4Lot_004DD780> > tLotList_004DD780;
 typedef std::set<cRZAutoRefCount<cISC4Lot_004DD780> > tLotSet_004DD780;
 
-class cISC4LandfillDeveloper_004DD780
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual __int64 GetZoningCost(const cSC4CellRegion_004DD780 &region);   // +0x24
-};
-class cISC4City_004DD780
-{
-public:
-	SLOT4_004DD780(0) SLOT4_004DD780(1) SLOT4_004DD780(2) SLOT4_004DD780(3) SLOT4_004DD780(4) SLOT4_004DD780(5) SLOT4_004DD780(6) SLOT4_004DD780(7) SLOT4_004DD780(8) SLOT4_004DD780(9)
-	virtual cISC4TrafficNetworkMap *GetTrafficNetwork();   // +0xa0
-	SLOT_004DD780(a4) SLOT_004DD780(a8) SLOT_004DD780(ac) SLOT4_004DD780(b) SLOT4_004DD780(c) SLOT4_004DD780(d) SLOT4_004DD780(e) SLOT4_004DD780(f) SLOT4_004DD780(10) SLOT4_004DD780(11) SLOT4_004DD780(12)
-	SLOT_004DD780(130) SLOT_004DD780(134)
-	virtual cISC4LandfillDeveloper_004DD780 *GetLandfillDeveloper();         // +0x138
-};
 class cISC4OccupantManager_004DD780
 {
 public:
@@ -121,25 +64,6 @@ public:
 	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
 	virtual void vfn_0x80();
 	virtual bool GetFirstOccupantByStandardCityCell(cISC4BuildingOccupant_004DD780 **occupant, int x, int z, uint32_t type);   // +0x84
-};
-class cISC4LotDeveloper_004DD780
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual void vfn_0x70();
-	virtual float GetAreaSlope(const tCellRect &cells, bool a);   // +0x74
-};
-class cISC4BuildingDevelopmentSimulator_004DD780
-{
-public:
-	SLOT4_004DD780(0) SLOT4_004DD780(1) SLOT4_004DD780(2) SLOT4_004DD780(3) SLOT4_004DD780(4) SLOT4_004DD780(5) SLOT4_004DD780(6) SLOT4_004DD780(7) SLOT4_004DD780(8)
-	virtual cISC4LotDeveloper_004DD780 *GetLotDeveloper();       // +0x90
 };
 class cISC4SimGrid_004DD780
 {
@@ -158,13 +82,6 @@ public:
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
 	virtual void vfn_0x10(); virtual void vfn_0x14();
 	virtual cISC4Lot_004DD780 *GetLot(int x, int z, bool a);     // +0x18
-};
-class cISC4ZoneDeveloper_004DD780
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual void DoParcellization(cSC4CellRegion_004DD780 *region, int zoneType, bool test);   // +0x18
 };
 class cIGZMessage2 : public cIGZUnknown          // 0x2c bytes, the class of RZMessage2Standard.cpp
 {
@@ -197,10 +114,10 @@ class cSC4ZoneMessage_004DD780 : public cIGZMessage2      // vtable 0x00A92D40, 
 #undef SLOT4
 #undef SLOT
 
-extern cISC4BuildingDevelopmentSimulator_004DD780 *DAT_00b43d68_004DD780;
+extern cISC4BuildingDevelopmentSimulator *DAT_00b43d68_004DD780;
 extern cISC4LotManager_004DD780 *DAT_00b43d08_004DD780;
 extern cISC4Demolition *DAT_00b43d00_004DD780;
-extern cISC4ZoneDeveloper_004DD780 *DAT_00b43db0_004DD780;
+extern cISC4ZoneDeveloper *DAT_00b43db0_004DD780;
 
 struct tZonedCell_004DD780
 {
@@ -216,13 +133,13 @@ public:
 	enum { kZoneNone = 0, kZoneType11 = 11, kZoneType12 = 12, kZoneType14 = 14, kZoneType15 = 15, kZoneTypeCount = 16 };
 	enum { kNoFailure, kNotEnoughFunds, kUnderwater, kTooSmall, kTooLarge, kBlocked };
 
-	bool PlaceZone(cSC4CellRegion_004DD780 &region, uint32_t zoneType, bool execute, bool isFree, bool test, bool anySize, bool wholeLotsOnly,
+	bool PlaceZone(SC4CellRegion<int32_t> &region, uint32_t zoneType, bool execute, bool isFree, bool test, bool anySize, bool wholeLotsOnly,
 		__int64 *costOut, int *failureReason, tLotSet_004DD780 *affectedLots);
 
 private:
 	char pad_0x00c[0x18 - 0xc];
 	cIGZMessageServer2 *mMessageServer;                 // +0x18
-	cISC4City_004DD780 *mCity;                 // +0x1c
+	cISC4City *mCity;                 // +0x1c
 	cISC4OccupantManager_004DD780 *mOccupantManager;                 // +0x20
 	cISTETerrain *mTerrain;                 // +0x24
 	uint32_t field_0x28;
@@ -240,7 +157,7 @@ private:
 };
 
 #pragma code_seg(".text$004DD780")
-bool cSC4ZoneManager_004DD780::PlaceZone(cSC4CellRegion_004DD780 &region, uint32_t zoneType, bool execute, bool isFree, bool test, bool anySize,
+bool cSC4ZoneManager_004DD780::PlaceZone(SC4CellRegion<int32_t> &region, uint32_t zoneType, bool execute, bool isFree, bool test, bool anySize,
 	bool wholeLotsOnly, __int64 *costOut, int *failureReason, tLotSet_004DD780 *affectedLots)
 {
 	bool allowed = true;
@@ -306,7 +223,7 @@ bool cSC4ZoneManager_004DD780::PlaceZone(cSC4CellRegion_004DD780 &region, uint32
 					}
 				}
 				if (test && zoneType != kZoneNone && zoneType != kZoneType15
-					&& DAT_00b43d68_004DD780->GetLotDeveloper()->GetAreaSlope(tCellRect(x, z, x, z), true) > mMaximumSlope[zoneType])
+					&& DAT_00b43d68_004DD780->GetLotDeveloper()->GetAreaSlope(SC4Rect<int32_t>(x, z, x, z), true) > mMaximumSlope[zoneType])
 				{
 					region.SetCell(x, z, false);
 					continue;
@@ -316,7 +233,7 @@ bool cSC4ZoneManager_004DD780::PlaceZone(cSC4CellRegion_004DD780 &region, uint32
 				{
 					if (wholeLotsOnly)
 					{
-						tCellRect bounds;
+						SC4Rect<int32_t> bounds;
 						lot->GetBoundingRect(bounds);
 						if (bounds.left < region.mBounds.left || bounds.right > region.mBounds.right
 							|| bounds.top < region.mBounds.top || bounds.bottom > region.mBounds.bottom)
@@ -398,7 +315,7 @@ checked:
 			affectedLots->insert(*it);
 	}
 	if (zoneType == kZoneType14)
-		cost += mCity->GetLandfillDeveloper()->GetZoningCost(region);
+		cost += mCity->GetLandfillDeveloper()->GetZoningCost(&region);
 	if (isFree)
 		cost = 0;
 	else if (cost > funds)
@@ -412,7 +329,7 @@ checked:
 		{
 			if (!changes.empty())
 			{
-				cSC4CellRegion_004DD780 *changed = new cSC4CellRegion_004DD780(region.mBounds, false);
+				SC4CellRegion<int32_t> *changed = new SC4CellRegion<int32_t>(region.mBounds, false);
 				std::vector<std::vector<char> > &cells = *mZoneGrid->GetCells();
 				for (std::vector<tZonedCell_004DD780>::iterator it = changes.begin(); it != changes.end(); ++it)
 				{
@@ -422,7 +339,7 @@ checked:
 					mZoneCounts[zoneType]++;
 				}
 				DAT_00b43d00_004DD780->DemolishLots(1, reinterpret_cast<const std::list<cISC4Lot *> &>(lots), testFlag, 0x2000, 0, 0, 0, 0);
-				DAT_00b43db0_004DD780->DoParcellization(changed, zoneType, test);
+				DAT_00b43db0_004DD780->DoParcellization(*changed, zoneType, test);
 
 				cSC4ZoneMessage_004DD780 *message = new cSC4ZoneMessage_004DD780;
 				message->AddRef();

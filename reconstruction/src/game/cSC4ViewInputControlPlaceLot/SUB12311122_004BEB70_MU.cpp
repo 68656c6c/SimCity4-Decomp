@@ -1,3 +1,5 @@
+#include "SC4CellRegion.h"
+
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -11,24 +13,17 @@ struct cS3DVector3 {
     float &operator[](int i) { return (&x)[i]; }
     cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-struct cCellRect {
-    long left, top, right, bottom;
-    cCellRect() {}
-    cCellRect(long l, long t, long r, long b) : left(l), top(t), right(r), bottom(b) {}
-};
 struct cISC4LotConfiguration { V4 V1 V1 V1 virtual void GetSize(int *width, int *depth); };                  // +0x1c
 struct cISC4NetworkOccupant { V4 V4 V4 virtual unsigned long GetNetworkFlag(); };                                     // +0x30
 struct cISC4TrafficNetwork { V4 V4 virtual cISC4NetworkOccupant *FindNetworkTile(int x, int z, unsigned long mask, int flag); };   // +0x20
 struct cISC4City { V16 V16 V4 V4 virtual cISC4TrafficNetwork *GetTrafficNetwork(); };                         // +0xa0
 struct cISTETerrain { V4 V1 V1 virtual float CellWidth(); virtual int CellCountX(); virtual int CellCountZ(); };                  // +0x1c, +0x20
-struct cISC4Demolition { V4 V1 V1 virtual bool DemolishRegion(int commit, cCellRect *cells, int arg3, int flags, int arg5, int arg6, int cost, int arg8, int arg9, int arg10, int arg11); };   // +0x18
-struct cRZCellMapBase { virtual void Clear(); int fields[4]; ~cRZCellMapBase(); };                               // dtor 00441A60
-struct cRZCellMapBool : cRZCellMapBase { cRZCellMapBool(int width, int height, const bool &fill); virtual void Clear(); inline ~cRZCellMapBool() {} };   // 004422A0
+struct cISC4Demolition { V4 V1 V1 virtual bool DemolishRegion(int commit, const SC4CellRegion<int32_t> &region, int arg3, int flags, int arg5, int arg6, int cost, int arg8, int arg9, int arg10, int arg11); };   // +0x18
 struct cLotConfigurationMap { V4 V4 virtual cISC4LotConfiguration *GetLotConfiguration(int lotID); };             // +0x20
 extern cISC4City *g_b43cec;
 extern cISTETerrain *g_b43cf4;
 extern cISC4Demolition *g_b43d00;
-struct cISC4LotManager { V16 V4 V1 virtual int CheckPlacement(cCellRect cells, int facing, cISC4LotConfiguration *lot); };   // +0x54
+struct cISC4LotManager { V16 V4 V1 virtual int CheckPlacement(SC4Rect<int32_t> cells, int facing, cISC4LotConfiguration *lot); };   // +0x54
 extern cISC4LotManager *g_b43d08;
 struct cSC4ViewInputControlPlaceLot {
     char pad_0x00[0x30];
@@ -40,7 +35,7 @@ struct cSC4ViewInputControlPlaceLot {
     char pad_0x50[0x140 - 0x50];
     int controlType;    // +0x140
     // codegen-only: body of 004BE750 (integrated) visible so cl knows center and cells do not escape
-    __declspec(noinline) bool GetLotCenterAndCellCoverage(int facing, float x, float z, float &centerX, float &centerZ, cCellRect &cells)
+    __declspec(noinline) bool GetLotCenterAndCellCoverage(int facing, float x, float z, float &centerX, float &centerZ, SC4Rect<int32_t> &cells)
     {
         cISTETerrain *terrain = g_b43cf4;
         cISC4LotConfiguration *lot = lotConfigurations->GetLotConfiguration(lotID);
@@ -89,17 +84,14 @@ struct cSC4ViewInputControlPlaceLot {
         return false;
     }
     // codegen-only: body of 004BEAB0 (integrated) visible so cl knows cells is not written
-    __declspec(noinline) bool CanDemolishLot(cISC4LotConfiguration *, const cS3DVector3 &, int, const cCellRect &cells, int cost)
+    __declspec(noinline) bool CanDemolishLot(cISC4LotConfiguration *, const cS3DVector3 &, int, const SC4Rect<int32_t> &cells, int cost)
     {
         cISC4Demolition *manager = g_b43d00;
-        struct { bool fill; cCellRect cells; } area;
-        area.fill = true;
-        area.cells = cells;
-        cRZCellMapBool map(cells.right - cells.left + 1, cells.bottom - cells.top + 1, area.fill);
-        return manager->DemolishRegion(0, &area.cells, 1, controlType == 0xf2 ? 0x800 : 0x2800, 1, 0, cost, 0, 0, 0, 0);
+        SC4CellRegion<int32_t> region(cells, true);
+        return manager->DemolishRegion(0, region, 1, controlType == 0xf2 ? 0x800 : 0x2800, 1, 0, cost, 0, 0, 0, 0);
     }
     // codegen-only: body of 004BE5D0 (integrated) visible so cl knows cells and center are not written
-    __declspec(noinline) int GetRoadAccessScore(const cCellRect &cells, cISC4LotConfiguration *lot, const cS3DVector3 &center, int facing)
+    __declspec(noinline) int GetRoadAccessScore(const SC4Rect<int32_t> &cells, cISC4LotConfiguration *lot, const cS3DVector3 &center, int facing)
     {
         // This read has no use: without a use of center here cl drops a store of center.y in the caller that the original keeps
         // (0x004BEBEE). What stood here is unknown; 0x004BE5D0 itself shows no trace of it.
@@ -146,15 +138,15 @@ struct cSC4ViewInputControlPlaceLot {
         }
         return score;
     }
-    bool GetAutomaticFacingAndCellCoverage(cISC4LotConfiguration *lot, cS3DVector3 &position, int &bestFacing, cCellRect &coverage);
+    bool GetAutomaticFacingAndCellCoverage(cISC4LotConfiguration *lot, cS3DVector3 &position, int &bestFacing, SC4Rect<int32_t> &coverage);
 };
 #pragma code_seg(".text$004BEB70")
-bool cSC4ViewInputControlPlaceLot::GetAutomaticFacingAndCellCoverage(cISC4LotConfiguration *lot, cS3DVector3 &position, int &chosenFacing, cCellRect &coverage)
+bool cSC4ViewInputControlPlaceLot::GetAutomaticFacingAndCellCoverage(cISC4LotConfiguration *lot, cS3DVector3 &position, int &chosenFacing, SC4Rect<int32_t> &coverage)
 {
     bool found = false;
     int bestScore = -1000;
-    cCellRect bestCells(-1000, -1000, -1000, -1000);
-    cCellRect currentCells(-1000, -1000, -1000, -1000);
+    SC4Rect<int32_t> bestCells(-1000, -1000, -1000, -1000);
+    SC4Rect<int32_t> currentCells(-1000, -1000, -1000, -1000);
     int bestFacing = 0;
     int currentScore = 0;
     cS3DVector3 bestPosition(position);
@@ -163,7 +155,7 @@ bool cSC4ViewInputControlPlaceLot::GetAutomaticFacingAndCellCoverage(cISC4LotCon
     for (int i = 0; i <= 3; ++i)
     {
         cS3DVector3 center;
-        cCellRect cells;
+        SC4Rect<int32_t> cells;
         int score = -8;
         if (GetLotCenterAndCellCoverage(i, position[0], position[2], center[0], center[2], cells)
             && lotManager->CheckPlacement(cells, i, lot) == 8

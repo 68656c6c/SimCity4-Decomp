@@ -1,12 +1,13 @@
 #include <list>
 #include <math.h>
-#include "cRZRect.h"
+#include "SC4CellRegion.h"
 #pragma intrinsic(atan)
 #include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
 #include "cISC4BudgetSimulator.h"
 #include "cISC4City.h"
 #include "cISC4Demolition.h"
+#include "cISC4ZoneManager.h"
 #include "cISTETerrain.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -18,7 +19,7 @@ struct cISC4Occupant_00698610
 {
 	V1 virtual unsigned AddRef(); virtual unsigned Release();
 	V4 V4 V1 V1 V1
-	virtual void GetCellBounds(cRZRect *bounds);                          // +0x38
+	virtual void GetCellBounds(SC4Rect<int32_t> *bounds);                          // +0x38
 	virtual void GetPosition(cS3DVector3 *position);                      // +0x3c
 	V1 V1 V1
 	virtual float GetAltitude();                                          // +0x4c
@@ -26,19 +27,6 @@ struct cISC4Occupant_00698610
 	virtual bool IsDemolishable();                                        // +0x9c
 };
 typedef std::list<cRZAutoRefCount<cISC4Occupant_00698610> > OccupantList_00698610;
-class cRZCellMapBool_00698610
-{
-public:
-	virtual ~cRZCellMapBool_00698610() { DestroyData_00698610(); }
-	void DestroyData_00698610();                                                    // 0x00441A60
-	int field_0x4[4];
-};
-struct cCellRegion_00698610
-{
-	cRZRect bounds;
-	cRZCellMapBool_00698610 cells;                                                  // +0x10
-	cCellRegion_00698610(const cRZRect &rect, bool value);                          // 0x00442640
-};
 struct cISC4OccupantManager_00698610 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
@@ -50,11 +38,6 @@ struct cISC4LotManager_00698610
 	V4 V1 V1
 	virtual void Update(cISC4Occupant_00698610 *occupant, int kind);                 // +0x94
 };
-struct cISC4Demolition2_00698610 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual void DemolishRegion(cCellRegion_00698610 &region, bool a, bool b, bool pay, int c, bool d, bool e, int f, int g, int h); };   // +0x2c
 extern cISC4Demolition *g_b43d00_00698610;
 extern cISC4BudgetSimulator *g_b43d64_00698610;
 struct cLotLevelChecker_00698610
@@ -62,16 +45,16 @@ struct cLotLevelChecker_00698610
 	char pad_0x0[0x1c];
 	cISC4City *city;                         // +0x1c
 	char pad_0x20[8];
-	cISC4Demolition2_00698610 *regionDemolition;      // +0x28
+	cISC4ZoneManager *zoneManager;           // +0x28
 	cISC4OccupantManager_00698610 *occupantManager;   // +0x2c
 	char pad_0x30[8];
 	cISTETerrain *terrain;                   // +0x38
 	char pad_0x3c[0x6c - 0x3c];
 	cISC4LotManager_00698610 *lotManager;             // +0x6c
-	void UpdateOccupants(const cRZRect &area, int kind);
+	void UpdateOccupants(const SC4Rect<int32_t> &area, int kind);
 };
 #pragma code_seg(".text$00698610")
-void cLotLevelChecker_00698610::UpdateOccupants(const cRZRect &area, int kind)
+void cLotLevelChecker_00698610::UpdateOccupants(const SC4Rect<int32_t> &area, int kind)
 {
 	if (area.top > area.bottom || area.left > area.right)
 		return;
@@ -88,7 +71,7 @@ void cLotLevelChecker_00698610::UpdateOccupants(const cRZRect &area, int kind)
 		OccupantList_00698610 removed;
 		OccupantList_00698610 occupants;
 		occupantManager->GetOccupants(occupants, area.left, area.top, area.right, area.bottom, 0);
-		cCellRegion_00698610 region(area, false);
+		SC4CellRegion<int32_t> region(area, false);
 		for (OccupantList_00698610::iterator it = occupants.begin(); it != occupants.end(); ++it)
 		{
 			cISC4Occupant_00698610 *occupant = *it;
@@ -97,7 +80,7 @@ void cLotLevelChecker_00698610::UpdateOccupants(const cRZRect &area, int kind)
 			float y = position.y;
 			float ground = terrain->GetAltitude(position.x, position.z);
 			float difference = ground - y;
-			cRZRect bounds;
+			SC4Rect<int32_t> bounds;
 			occupant->GetCellBounds(&bounds);
 			bool change = difference < -1.0f || difference > 2.0f;
 			if (!change)
@@ -115,10 +98,10 @@ void cLotLevelChecker_00698610::UpdateOccupants(const cRZRect &area, int kind)
 				}
 				else
 				{
-					cRZRect cells;
+					SC4Rect<int32_t> cells;
 					occupant->GetCellBounds(&cells);
-					cCellRegion_00698610 occupied_00698610(cells, true);
-					regionDemolition->DemolishRegion(occupied_00698610, false, true, pay, 0, true, true, 0, 0, 0);
+					SC4CellRegion<int32_t> occupied(cells, true);
+					zoneManager->PlaceZone(occupied, 0, true, pay, false, true, true, 0, 0, 0);
 				}
 			}
 			else

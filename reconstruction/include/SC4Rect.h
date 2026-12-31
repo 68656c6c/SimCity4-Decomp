@@ -21,6 +21,13 @@ template <class T> struct SC4Rect
 		right = newRight;
 		bottom = newBottom;
 	}
+	void Inflate(T amount)
+	{
+		left -= amount;
+		top -= amount;
+		right += amount;
+		bottom += amount;
+	}
 	// The rectangle between two opposite corners. The original loads all four coordinates before the first store.
 	void SetCorners(T x1, T z1, T x2, T z2)
 	{
@@ -30,6 +37,8 @@ template <class T> struct SC4Rect
 		bottom = z1 > z2 ? z1 : z2;
 	}
 	void UnionRect(const SC4Rect &a, const SC4Rect &b);   // 0x004665C0 for int
+	// Becomes the common part of a and b, touching counts. False and all zero if there is none.
+	bool Intersect(const SC4Rect &a, const SC4Rect &b);   // 0x0048ED90 for int, on the Mac probably IntersectRect
 
 	T left, top, right, bottom;
 };

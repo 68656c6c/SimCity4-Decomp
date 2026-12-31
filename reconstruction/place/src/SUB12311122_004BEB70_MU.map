@@ -1,8 +1,8 @@
 # COMDATs of src/game/cSC4ViewInputControlPlaceLot/SUB12311122_004BEB70_MU.cpp placed at their original addresses (tools/check.py)
 R ??0cS3DVector3@@QAE@XZ
 R ??_7cRZCellMapBool@@6B@
-R ?GetLotCenterAndCellCoverage@cSC4ViewInputControlPlaceLot@@QAE_NHMMAAM0AAUcCellRect@@@Z
+R ?GetLotCenterAndCellCoverage@cSC4ViewInputControlPlaceLot@@QAE_NHMMAAM0AAU?$SC4Rect@H@@@Z
 R __real@3f000000
 R __real@3f800000
-R ?GetRoadAccessScore@cSC4ViewInputControlPlaceLot@@QAEHABUcCellRect@@PAUcISC4LotConfiguration@@ABUcS3DVector3@@H@Z
-R ?CanDemolishLot@cSC4ViewInputControlPlaceLot@@QAE_NPAUcISC4LotConfiguration@@ABUcS3DVector3@@HABUcCellRect@@H@Z
+R ?GetRoadAccessScore@cSC4ViewInputControlPlaceLot@@QAEHABU?$SC4Rect@H@@PAUcISC4LotConfiguration@@ABUcS3DVector3@@H@Z
+R ?CanDemolishLot@cSC4ViewInputControlPlaceLot@@QAE_NPAUcISC4LotConfiguration@@ABUcS3DVector3@@HABU?$SC4Rect@H@@H@Z

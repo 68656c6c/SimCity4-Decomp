@@ -3,9 +3,9 @@
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4ZoneManager.h"
+#include "SC4CellRegion.h"
 
 struct sCellPoint { int x, z; sCellPoint() {} sCellPoint(int x_, int z_) : x(x_), z(z_) {} };
-struct sCellRect { int left, top, right, bottom; };
 // One object of a lot configuration (0x34 bytes).
 struct sLotObject
 {
@@ -31,9 +31,8 @@ struct cISC4LotConfiguration
 struct cISC4TerrainSlope
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
-	virtual float GetSlope(const sCellRect *cells, bool plopped);   // +0x74
+	virtual float GetSlope(const SC4Rect<int32_t> *cells, bool plopped);   // +0x74
 };
-struct cCellRegion { bool Includes(int x, int z); };   // 0x466610
 extern cISC4City *gCity;                 // 0xB43CEC
 extern const int kNetworkFlagOfType[];   // 0xAB3680
 extern const int kEdgeStep[5];           // 0xAB3780: 0, -1, 0, 1, 0
@@ -48,7 +47,7 @@ struct cISC4ZoneDeveloperBase
 struct cISC4LotManager
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
-	virtual int CanCreatePloppedLot(sCellRect cells, int rotation, cISC4LotConfiguration *lot);   // +0x54
+	virtual int CanCreatePloppedLot(SC4Rect<int32_t> cells, int rotation, cISC4LotConfiguration *lot);   // +0x54
 };
 struct cSC4ZoneDeveloper : cISC4ZoneDeveloperBase, cISC4LotManager
 {
@@ -59,10 +58,10 @@ struct cSC4ZoneDeveloper : cISC4ZoneDeveloperBase, cISC4LotManager
 	char pad_0x44[0xc];
 	cISC4TerrainSlope *terrain;         // +0x50
 	char pad_0x54[0x50];
-	cCellRegion *region;                // +0xa4
-	int CheckPlacement(sCellRect cells, int rotation, cISC4LotConfiguration *lot);   // 0x72B480
+	SC4CellRegion<int32_t> *region;                // +0xa4
+	int CheckPlacement(SC4Rect<int32_t> cells, int rotation, cISC4LotConfiguration *lot);   // 0x72B480
 	cISC4NetworkOccupant *GetNetworkAt(int x, int z, uint32_t networks);             // 0x72FCA0
-	virtual int CanCreatePloppedLot(sCellRect cells, int rotation, cISC4LotConfiguration *lot);
+	virtual int CanCreatePloppedLot(SC4Rect<int32_t> cells, int rotation, cISC4LotConfiguration *lot);
 };
 // 0x72AD00, body from its integrated source (SUB12141141_0072AD00_MU.cpp).
 // codegen-only: visible because the original caller reuses the slots of the outputs, so cl knew that
@@ -93,7 +92,7 @@ void __cdecl GetNetworkPiece(cISC4LotConfiguration *lot, const sLotObject *objec
 	*outerEdges = (*outerEdges >> (32 - (turns * 8))) | (*outerEdges << (turns * 8));
 }
 #pragma code_seg(".text$007306C0")
-int cSC4ZoneDeveloper::CanCreatePloppedLot(sCellRect cells, int rotation, cISC4LotConfiguration *lot)
+int cSC4ZoneDeveloper::CanCreatePloppedLot(SC4Rect<int32_t> cells, int rotation, cISC4LotConfiguration *lot)
 {
 	int result = 8;
 	bool plopped = lot->IsCompatibleWithWater();
@@ -113,7 +112,7 @@ int cSC4ZoneDeveloper::CanCreatePloppedLot(sCellRect cells, int rotation, cISC4L
 			int cellResult;
 			if (x < 0 || x >= cellCountX || z < 0 || z >= cellCountZ)
 				cellResult = 0;
-			else if (region && !region->Includes(x, z))
+			else if (region && !region->Contains(x, z))
 				cellResult = 0;
 			else if (!plopped && IsOccupied(x, z))
 				cellResult = 1;

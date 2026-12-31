@@ -23109,7 +23109,7 @@
 00AAEEF8 8 rdata  # ??_7G1286_0067E360@@6B@  src/game/_unsorted/GM1286_0067E360_M.cpp
 0067E3A0 31 text  # ??0G1286_0067E3A0@@QAE@XZ  src/game/_unsorted/GM1286_0067E3A0_M.cpp
 00AAEF2C 8 rdata  # ??_7G1286_0067E3A0@@6B@  src/game/_unsorted/GM1286_0067E3A0_M.cpp
-006BB570 46 text  # ??0SC4CellRegion_006BB570@@QAE@ABV0@@Z  src/game/cSC4LandfillZone/GM1286_006BB570_M.cpp
+006BB570 46 text  # ??0?$SC4CellRegion@H@@QAE@ABV0@@Z  src/game/cSC4LandfillZone/GM1286_006BB570_M.cpp
 0078C340 53 text  # ??0cSC4TimeDisplayMiniWindowWinProc_0078C340@@QAE@XZ  src/game/cSC4TimeDisplayMiniWindowWinProc/GM1286_0078C340_M.cpp
 00AB54D8 4 rdata  # ??_7cSC4TimeDisplayMiniWindowWinProc_0078C340@@6B@  src/game/cSC4TimeDisplayMiniWindowWinProc/GM1286_0078C340_M.cpp
 00457250 5F text  # ?insert@?$list@UStr1287_00457250@@V?$allocator@UStr1287_00457250@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UStr1287_00457250@@U?$_Nonconst_traits@UStr1287_00457250@@@_STL@@@2@U32@ABUStr1287_00457250@@@Z  src/game/std/GM1287_00457250_M.cpp
@@ -28432,7 +28432,7 @@
 004C3860 68 text  # ?GetRouteTravelTypes@cSC4ViewInputControlQuery_004C3860@@QAEIAAVcSC4TripData@@_N@Z  src/game/cSC4ViewInputControlQuery/SUB12012016_004C3860_MU.cpp
 00564450 8D text  # ?EndInput@cSC4ViewInputControlPlayerDrive_00564450@@QAEXXZ  src/game/cSC4ViewInputControlPlayerDrive/SUB12012016_00564450_MU.cpp
 005D77A0 5B text  # ?G409_005D77A0_005D77A0@@YAXPBUcS3DVector2@@0MPAU1@@Z  src/game/SC4GeometryUtilities/SUB12012016_005D77A0_MU.cpp
-006BA840 BF text  # ??4cRZCellMapBool_006BA840@@QAEAAU0@ABU0@@Z  src/game/cSC4LandfillZone/SUB12012016_006BA840_MU.cpp
+006BA840 BF text  # ??4cRZCellMapBool@@QAEAAV0@ABV0@@Z  src/game/cSC4LandfillZone/SUB12012016_006BA840_MU.cpp
 006C26D0 108 text  # ?SetCondition@LotSC_006C26D0@@QAEXI@Z  src/game/cSC4Lot/SUB12012016_006C26D0_MU.cpp
 007FB680 28 text  # ?SetPosition@cObj_007FB680_007FB680@@QAEHABUcS3DVector3@@@Z  src/game/_unsorted/SUB12012016_007FB680_MU.cpp
 0080CA50 52 text  # ?SetOn@G78_0080CA50_0080CA50@@QAE_N_N@Z  src/game/cSC4OrdinanceSimple/SUB12012016_0080CA50_MU.cpp
@@ -32832,7 +32832,7 @@
 00AAB374 8 rdata  # ??_C@_07DJMLELLO@?5Cohort?$AA@  src/game/cSCResourceCatalogView/SUB12220154_006866E0_MU.cpp
 0068DEC0 479 text  # ?Shutdown@cSC4AuraSimulator_0068DEC0@@UAE_NXZ  src/game/_unsorted/SUB12220154_0068DEC0_MU.cpp
 00691D00 11B text  # ?GetDepartmentBudgetsInGroup@cSC4BudgetSimulator_00691D00@@QAEXIAAV?$vector@PAVcISC4DepartmentBudget@@V?$allocator@PAVcISC4DepartmentBudget@@@_STL@@@_STL@@@Z  src/game/std/SUB12220154_00691D00_MU.cpp
-00698610 354 text  # ?UpdateOccupants@cLotLevelChecker_00698610@@QAEXABUcRZRect@@H@Z  src/game/cSC4BuildingDevelopmentSimulator/SUB12220154_00698610_MU.cpp
+00698610 354 text  # ?UpdateOccupants@cLotLevelChecker_00698610@@QAEXABU?$SC4Rect@H@@H@Z  src/game/cSC4BuildingDevelopmentSimulator/SUB12220154_00698610_MU.cpp
 00AB0ABC 4 rdata  # __real@3db2b8c3  src/game/cSC4BuildingDevelopmentSimulator/SUB12220154_00698610_MU.cpp
 0069CA80 22D text  # ?DoBuildingChanged@cSC4BuildingDevelopmentSimulator_0069CA80@@QAEXPAUcISC4BuildingOccupant_0069CA80@@W4DeveloperType_0069CA80@cISC4BuildingDevelopmentSimulator_0069CA80@@_N@Z  src/game/cSC4BuildingDevelopmentSimulator/SUB12220154_0069CA80_MU.cpp
 006A4E70 395 text  # ?DoDemandIndexLinks@cSC4DemandSimulator_006A4E70@@QAEXXZ  src/game/cSC4DemandSimulator/SUB12220154_006A4E70_MU.cpp
@@ -33176,7 +33176,7 @@
 004BAF60 145 text  # ??0cSC4ViewInputControlEffect_004BAF60@@QAE@XZ  src/game/cSC4ViewInputControlEffect/SUB12222137_004BAF60_MU.cpp
 00A902E0 C rdata  # ??_7cSC4ViewInputControlEffect_004BAF60@@6B@  src/game/cSC4ViewInputControlEffect/SUB12222137_004BAF60_MU.cpp
 004BBAF0 18B text  # ?OnMouseDownL@cSC4ViewInputControlFlora_004BBAF0@@QAE_NHHI@Z  src/game/cSC4ViewInputControlFlora/SUB12222137_004BBAF0_MU.cpp
-004C1740 950 text  # ?PlaceLot@cSC4ViewInputControlPlaceLot_004C1740@@QAE_NABUcS3DVector3_004C1740@@H_NAAU?$SC4Rect_004C1740@H@@@Z  src/game/cSC4ViewInputControlPlaceLot/SUB12222137_004C1740_MU.cpp
+004C1740 950 text  # ?PlaceLot@cSC4ViewInputControlPlaceLot_004C1740@@QAE_NABUcS3DVector3_004C1740@@H_NAAU?$SC4Rect@H@@@Z  src/game/cSC4ViewInputControlPlaceLot/SUB12222137_004C1740_MU.cpp
 00A90878 16 rdata  # ??_C@_0BG@BEMHKPIF@placement_effects_4x4?$AA@  src/game/cSC4ViewInputControlPlaceLot/SUB12222137_004C1740_MU.cpp
 00A90890 16 rdata  # ??_C@_0BG@MGFBABPL@placement_effects_3x3?$AA@  src/game/cSC4ViewInputControlPlaceLot/SUB12222137_004C1740_MU.cpp
 00A908A8 16 rdata  # ??_C@_0BG@GHPGFHNP@placement_effects_2x2?$AA@  src/game/cSC4ViewInputControlPlaceLot/SUB12222137_004C1740_MU.cpp
@@ -33571,7 +33571,7 @@
 005F4620 D9 text  # ?SetResponseCurveData@g868i_Curve_005F4480@@QAE_NPAVcPropertyHolder_005F4620@@@Z  src/game/cSC4ResponseCurve/GM1717_005F4480_MU.cpp
 00AA51C8 8 rdata  # __real@3ddb7cdfd9d7bdbb  src/game/cSC4ResponseCurve/GM1717_005F4480_MU.cpp
 0072AD00 11D text  # ?GetNetworkPiece@@YAXPAUcISC4LotConfiguration@@PBUsLotObject@@PBUsCellPoint@@HPAH3PAI44@Z  src/game/anonymous_namespace/SUB12141141_0072AD00_MU.cpp
-007306C0 3BB text  # ?CanCreatePloppedLot@cSC4ZoneDeveloper@@UAEHUsCellRect@@HPAUcISC4LotConfiguration@@@Z  src/game/anonymous_namespace/SUB12141141_0072AD00_MU.cpp
+007306C0 3BB text  # ?CanCreatePloppedLot@cSC4ZoneDeveloper@@UAEHU?$SC4Rect@H@@HPAUcISC4LotConfiguration@@@Z  src/game/anonymous_namespace/SUB12141141_0072AD00_MU.cpp
 007F77D0 7E text  # ?Proj@G21Pj@@QAEXPAM@Z  src/game/SC4ViewUtilities/GM21_007F77D0_M.cpp
 007F7850 4B text  # ?F@G21Pj@@QAEXPAM@Z  src/game/SC4ViewUtilities/GM21_007F77D0_M.cpp
 007F78E0 36 text  # ?G@G21Pj@@QAEXPAM@Z  src/game/SC4ViewUtilities/GM21_007F77D0_M.cpp
@@ -35044,7 +35044,7 @@
 004CFB30 1EA text  # ?GetTravelVolumeText_004CFB30@@YGXPAVcISC4Lot@@AAVcRZString@@@Z  src/game/cSC4ViewInputControlQuery/SUB12270351_004CFB30_MU.cpp
 004D07C0 56A text  # ?GetNetworkOccupantTrafficInfo@cSC4ViewInputControlQuery_004D07C0@@QAEXAAVcRZString@@0@Z  src/game/cSC4ViewInputControlQuery/SUB12270351_004D07C0_MU.cpp
 004D9A30 88 text  # ?AddStrokeSegment@cSC4ViewInputControlTerrainScrubber_004D9A30@@QAEXABUcS3DVector2@@0@Z  src/game/cSC4ViewInputControlTerrainScrubber/SUB12270351_004D9A30_MU.cpp
-004DD780 939 text  # ?PlaceZone@cSC4ZoneManager_004DD780@@QAE_NAAVcSC4CellRegion_004DD780@@I_N1111PA_JPAHPAV?$set@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@U?$less@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@3@@_STL@@@Z  src/game/std/SUB12270351_004DD780_MU.cpp
+004DD780 939 text  # ?PlaceZone@cSC4ZoneManager_004DD780@@QAE_NAAV?$SC4CellRegion@H@@I_N1111PA_JPAHPAV?$set@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@U?$less@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@3@@_STL@@@Z  src/game/std/SUB12270351_004DD780_MU.cpp
 004DC710 24 text  # ??$find@U?$_List_iterator@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@@_STL@@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@YA?AU?$_List_iterator@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@@0@U10@0ABV?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@Z  src/game/std/SUB12270351_004DD780_MU.cpp
 004DD050 E1 text  # ?_M_insert_overflow@?$vector@UtZonedCell_004DD780@@V?$allocator@UtZonedCell_004DD780@@@_STL@@@_STL@@IAEXPAUtZonedCell_004DD780@@ABU3@ABU__false_type@2@I_N@Z  src/game/std/SUB12270351_004DD780_MU.cpp
 00A92D40 88 rdata  # ??_7cSC4ZoneMessage_004DD780@@6B@  src/game/std/SUB12270351_004DD780_MU.cpp
@@ -35376,7 +35376,7 @@
 00AA6FB0 4 rdata  # ??_7cSC4NetworkOccupantWithPreBuiltModel_0061E1A0@@6BcOccupantInterface0_0061E1A0@@@  src/game/_unsorted/SUB12270351_0061E1A0_MU.cpp
 00AA7038 4 rdata  # ??_7cSC4NetworkOccupantWithPreBuiltModel_0061E1A0@@6B@  src/game/_unsorted/SUB12270351_0061E1A0_MU.cpp
 00AA81FC 8 rdata  # ??_8cSC4NetworkOccupantWithPreBuiltModel_0061E1A0@@7B@  src/game/_unsorted/SUB12270351_0061E1A0_MU.cpp
-0061F7C0 3F6 text  # ?ComputeDemolition_0061F7C0@@YA_NABV?$vector@UcCell_0061F7C0@@V?$allocator@UcCell_0061F7C0@@@_STL@@@_STL@@PAPAV?$SC4CellRegion@H@@PAUtDemolishResult_0061F7C0@@HH@Z  src/game/cSC4NetworkRoutines/SUB12270351_0061F7C0_MU.cpp
+0061F7C0 3F6 text  # ?ComputeDemolitionRegionForPlacementCells@cSC4NetworkRoutines@@SA_NABV?$vector@U?$SC4Point@H@@V?$allocator@U?$SC4Point@H@@@_STL@@@_STL@@AAPAV?$SC4CellRegion@H@@AA_JAAV?$set@V?$cRZAutoRefCount@VcISC4Occupant@@@@U?$less@V?$cRZAutoRefCount@VcISC4Occupant@@@@@_STL@@V?$allocator@V?$cRZAutoRefCount@VcISC4Occupant@@@@@3@@3@PAVcISC4OccupantFilter@@@Z  src/game/cSC4NetworkRoutines/SUB12270351_0061F7C0_MU.cpp
 00AA8244 4 rdata  # ??_7cDemolitionFilter_0061F7C0@@6BcFilterBaseB_0061F7C0@@@  src/game/cSC4NetworkRoutines/SUB12270351_0061F7C0_MU.cpp
 00AA825C C rdata  # ??_7cDemolitionFilter_0061F7C0@@6BcFilterBaseA_0061F7C0@@@  src/game/cSC4NetworkRoutines/SUB12270351_0061F7C0_MU.cpp
 00620FF0 74 text  # ?Rotate@sEdgeFlags_00620FF0@@QAEXHE@Z  src/game/cSC4TileNeighborhoodCompact/SUB12270351_00620FF0_MU.cpp
@@ -35390,7 +35390,7 @@
 00628390 431 text  # ?InsertTunnelPiece@cSC4NetworkTool_00628390@@QAEPAVcISC4NetworkOccupant_00628390@@EEPAUcNetworkCell_00628390@@@Z  src/game/cSC4NetworkTool/SUB12270351_00628390_MU.cpp
 00628BD0 59E text  # ?AttemptNeighborConnections@cSC4NetworkTool_00628BD0@@QAE_NHH@Z  src/game/cSC4NetworkTool/SUB12270351_00628BD0_MU.cpp
 00627100 52 text  # ?push_back@?$vector@UsNeighborConnection_00628BD0@@V?$allocator@UsNeighborConnection_00628BD0@@@_STL@@@_STL@@QAEXABUsNeighborConnection_00628BD0@@@Z  src/game/cSC4NetworkTool/SUB12270351_00628BD0_MU.cpp
-006299A0 349 text  # ?UpdateDemolition@cSC4NetworkTool_006299A0@@QAEHH@Z  src/game/cSC4NetworkTool/SUB12270351_006299A0_MU.cpp
+006299A0 349 text  # ?UpdateOccupantHighlights@cSC4NetworkTool_006299A0@@QAEHH@Z  src/game/cSC4NetworkTool/SUB12270351_006299A0_MU.cpp
 0062C3A0 10A text  # ?PlaceIntersection@cSC4NetworkTool_0062C3A0@@QAEXHHKH_NH@Z  src/game/cSC4NetworkTool/SUB12270351_0062C3A0_MU.cpp
 0062DCB0 276 text  # ?AddSuspender_0062DCB0@@YAXPAVcISC4BridgeOccupant_0062DCB0@@PAUcS3DVector3@@PAUcS3DVector2@@MMMMMII@Z  src/game/cSC4NetworkTool/SUB12270351_0062DCB0_MU.cpp
 0062DF30 6F2 text  # ?AddSuspendedBridgeStructures@cSC4NetworkTool_0062DCB0@@QAEXPAVcISC4BridgeOccupant_0062DCB0@@PBUtBridgePiece_0062DCB0@@PBUtNetworkCellInfo_0062DCB0@@PBUtBridgeInfo_0062DCB0@@@Z  src/game/cSC4NetworkTool/SUB12270351_0062DCB0_MU.cpp
@@ -36685,7 +36685,7 @@
 0068D770 307 text  # ?ReadSimulatorTunableValues@cSC4AuraSimulator_0068D700@@QAEXXZ  src/game/cSC4AuraSimulator/SUB12271510_0068D700_MU.cpp
 0069FCF0 49 text  # ?ParseFilterData_0069FCF0@@YAXABV?$vector@EV?$allocator@E@_STL@@@_STL@@AAK@Z  src/game/cSC4CrimeSimulator/SUB12271510_0069FCF0_MU.cpp
 006A0BA0 2A5 text  # ?LoadCrimeTypeFromExemplar@cSC4CrimeSimulator_0069FCF0@@SAXABUcGZPersistResourceKey@@@Z  src/game/cSC4CrimeSimulator/SUB12271510_0069FCF0_MU.cpp
-006BAEE0 239 text  # ?Grow@cSC4CellRegion_006BAEE0@@QAEXH@Z  src/game/cSC4CellRegion/SUB12271510_006BAEE0_MU.cpp
+006BAEE0 239 text  # ?Grow@?$SC4CellRegion@H@@QAEXH@Z  src/game/cSC4CellRegion/SUB12271510_006BAEE0_MU.cpp
 006BBD60 186 text  # ??0cSC4LandfillZone_006BBD60@@QAE@ABV?$SC4CellRegion@H@@@Z  src/game/cSC4LandfillZone/SUB12271510_006BBD60_MU.cpp
 006C3D50 BE text  # ?ReoccupyBuilding@cSC4LotDeveloper_006C3D50@@QAEXPAVcISC4Lot@@H@Z  src/game/cSC4LotDeveloper/SUB12271510_006C3D50_MU.cpp
 006CB9A0 3B5 text  # ?Init@cSC4LotDeveloper_006CB9A0@@UAE_NXZ  src/game/cSC4LotDeveloper/SUB12271510_006CB9A0_MU.cpp
@@ -38755,7 +38755,7 @@
 005510D0 223 text  # ?ApplySideOffset@cSC4TrafficAutomaton_005510D0@@QAEXPAUcS3DVector3@@@Z  src/game/_unsorted/SUB12281300_005510D0_MU.cpp
 00572770 57E text  # ?DoDockingTick@cSC4Watercraft_00572770@@QAE_NM@Z  src/game/cSC4Watercraft/SUB12281300_00572770_MU.cpp
 005A9E10 1D2 text  # ?BuildQuads@cSC4TriangleParticlesEffect_005A9E10@@QAEXXZ  src/game/_unsorted/SUB12281300_005A9E10_MU.cpp
-005C5140 23D text  # ?AddRect@cSC4CellRegion_005C5140@@QAEXABUcCellRect@@_N@Z  src/game/cSC4CellRegion/SUB12281300_005C5140_MU.cpp
+005C5140 23D text  # ?AddRect@?$SC4CellRegion@H@@QAEXABU?$SC4Rect@H@@_N@Z  src/game/cSC4CellRegion/SUB12281300_005C5140_MU.cpp
 0061BB60 1DC text  # ?UpdateLighting@cSC4NetworkOccupant_0061BB60@@QAEXPAVcISC4Lighting_0061BB60@@@Z  src/game/cSC4NetworkOccupant/SUB12281300_0061BB60_MU.cpp
 00B0B378 4 data  # __real@3f800000  src/game/cSC4NetworkOccupant/SUB12281300_0061BB60_MU.cpp
 0061DB50 646 text  # ?ComputeBounds@cSC4NetworkOccupant_0061DB50@@QAEXPAUcS3DVector3@@0@Z  src/game/cSC4NetworkOccupant/SUB12281300_0061DB50_MU.cpp
@@ -40690,13 +40690,13 @@
 0049D8B0 50 text  # ?BoxesOverlap_0049D8B0@@YA_NABUcS3DVector3@@000@Z  src/game/std/SUB12262113_004A0670_MU.cpp
 004A0670 3F9 text  # ?GetOccupantsInBox@cSC4OccupantManager_0049D8B0@@QAE_NAAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@PBUcS3DVector3@@1PAVcISC4OccupantFilter@@I@Z  src/game/std/SUB12262113_004A0670_MU.cpp
 004A0D70 5ED text  # ?ForEachOccupantInBox@cSC4OccupantManager_0049D8B0@@QAE_NP6A_NPAVcISC4Occupant@@PAX@Z1PBUcS3DVector3@@3PAVcISC4OccupantFilter@@@Z  src/game/std/SUB12262113_004A0670_MU.cpp
-0072CB90 20E text  # ?CreateParcellizableRegion@cSC4ZoneDeveloper@@QAEPAVcSC4CellRegion@@ABV2@@Z  src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
-0072AF30 24F text  # ?CompressRegion@cSC4ZoneDeveloper@@QAEXAAPAVcSC4CellRegion@@@Z  src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
-0072EC60 16D text  # ?ParcellizeRegions@cSC4ZoneDeveloper@@QAEXABVcSC4CellRegion@@AAV?$list@PAVcSC4CellRegion@@V?$allocator@PAVcSC4CellRegion@@@_STL@@@_STL@@@Z  src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
+0072CB90 20E text  # ?CreateParcellizableRegion@cSC4ZoneDeveloper@@QAEPAV?$SC4CellRegion@H@@ABV2@@Z  src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
+0072AF30 24F text  # ?CompressRegion@cSC4ZoneDeveloper@@QAEXAAPAV?$SC4CellRegion@H@@@Z  src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
+0072EC60 16D text  # ?ParcellizeRegions@cSC4ZoneDeveloper@@QAEXABV?$SC4CellRegion@H@@AAV?$list@PAV?$SC4CellRegion@H@@V?$allocator@PAV?$SC4CellRegion@H@@@_STL@@@_STL@@@Z  src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
 0072D200 23C text  # ?CreateLotToFaceRoad@cSC4ZoneDeveloper@@QAE_NHHHHAAV?$list@IV?$allocator@I@_STL@@@_STL@@PAPAVcISC4Lot@@@Z  src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
 0072D440 718 text  # ?CreateLotRemnants@cSC4ZoneDeveloper@@QAE_NHHHHI@Z  src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
 0072E9B0 2A4 text  # ?SimpleParcellize@cSC4ZoneDeveloper@@QAEXH@Z  src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
-00733770 7B9 text  # ?DevelopRegion@cSC4ZoneDeveloper@@QAEXPAVcSC4CellRegion@@PAPAV2@@Z  src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
+00733770 7B9 text  # ?DevelopRegion@cSC4ZoneDeveloper@@QAEXPAV?$SC4CellRegion@H@@PAPAV2@@Z  src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
 00730A80 11D text  # ?CreateLot@cSC4ZoneDeveloper@@UAE_NHHHHIPAPAVcISC4Lot@@HHH@Z  src/game/cSC4ZoneDeveloper/SUB12222137_0072D200_MU.cpp
 005B6600 63A text  # ?MoveAlongPath@cSC4ParticlesEffect_005B6600@@QAEXPAUcSC4EffectsParticle_005B6600@@M@Z  src/game/cSC4ParticlesEffect/SUB12301000_005B6600_MU.cpp
 005F5FB0 1364 text  # ?RebuildModel@cSC4SignpostOccupant_005F5FB0@@QAEXXZ  src/game/cSC4SignpostOccupant/SUB12301000_005F5FB0_MU.cpp
@@ -41757,7 +41757,7 @@
 00475030 B7 text  # ?AddNotificationTarget@cSC4GameDataRegistry@@QAE_NPAVcIGZMessageTarget2@@@Z  src/game/cSC4GameDataRegistry/SUB12311122_00475030_MU.cpp
 004AA6D0 1118 text  # ?CreateSymmetricConnections@cSC4RegionalCity@@QAEXXZ  src/game/cSC4RegionalCity/SUB12311122_004AA6D0_MU.cpp
 004BD4B0 E9 text  # ?OnKeyDown@cSC4ViewInputControlLabelTool_004BD4B0@@QAE_NHH@Z  src/game/cSC4ViewInputControlLabelTool/SUB12311122_004BD4B0_MU.cpp
-004BEB70 257 text  # ?GetAutomaticFacingAndCellCoverage@cSC4ViewInputControlPlaceLot@@QAE_NPAUcISC4LotConfiguration@@AAUcS3DVector3@@AAHAAUcCellRect@@@Z  src/game/cSC4ViewInputControlPlaceLot/SUB12311122_004BEB70_MU.cpp
+004BEB70 257 text  # ?GetAutomaticFacingAndCellCoverage@cSC4ViewInputControlPlaceLot@@QAE_NPAUcISC4LotConfiguration@@AAUcS3DVector3@@AAHAAU?$SC4Rect@H@@@Z  src/game/cSC4ViewInputControlPlaceLot/SUB12311122_004BEB70_MU.cpp
 004F2580 66 text  # ?SetDefaultSongFlags@cSC4AudioPreferencesWinProc@@SAXXZ  src/game/cSC4AudioPreferencesWinProc/SUB12311122_004F2580_MU.cpp
 00500680 2FD text  # ?AI_FollowRay@cSC4Airplane@@QAEHABUcS3DVector3@@0M@Z  src/game/cSC4Airplane/SUB12270125_00500680_M.cpp
 004FD750 3D text  # ?GetBaseAltitude@cSC4Airplane@@QAEMXZ  src/game/cSC4Airplane/SUB12270125_00500680_M.cpp

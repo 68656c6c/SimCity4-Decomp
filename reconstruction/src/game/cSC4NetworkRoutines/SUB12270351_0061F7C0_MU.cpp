@@ -1,26 +1,14 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cISC4City.h"
+#include "cISC4Demolition.h"
+#include "cISC4Lot.h"
+#include "cISC4LotManager.h"
 #include "gzcom.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantManager.h"
 #include "cISC4ZoneManager.h"
-#include "SC4CellRegion.h"
-struct cCell_0061F7C0 { int x, z; };
-struct tDemolishResult_0061F7C0 { int field_0x00, field_0x04; };
-class cLot_0061F7C0 { public: virtual void vfn_0x0_0061F7C0(); virtual void vfn_0x4_0061F7C0(); virtual void vfn_0x8_0061F7C0(); virtual void vfn_0xc_0061F7C0();
-    virtual void vfn_0x10_0061F7C0(); virtual void vfn_0x14_0061F7C0(); virtual void vfn_0x18_0061F7C0(); virtual void vfn_0x1c_0061F7C0();
-    virtual void vfn_0x20_0061F7C0(); virtual void vfn_0x24_0061F7C0(); virtual void vfn_0x28_0061F7C0(); virtual void vfn_0x2c_0061F7C0();
-    virtual void vfn_0x30_0061F7C0(); virtual void vfn_0x34_0061F7C0(); virtual void GetBounds(SC4Rect<int32_t> *bounds); };
-class cISC4LotManager { public: virtual void vfn_0x0_0061F7C0(); virtual void vfn_0x4_0061F7C0(); virtual void vfn_0x8_0061F7C0(); virtual void vfn_0xc_0061F7C0();
-    virtual void vfn_0x10_0061F7C0(); virtual void vfn_0x14_0061F7C0(); virtual cLot_0061F7C0 *GetLot(int x, int z, int flags); };
-class cISC4OccupantManager_0061F7C0 { public: virtual void vfn_0x0_0061F7C0(); virtual void vfn_0x4_0061F7C0(); virtual void vfn_0x8_0061F7C0(); virtual void vfn_0xc_0061F7C0();
-    virtual void vfn_0x10_0061F7C0(); virtual void vfn_0x14_0061F7C0(); virtual void vfn_0x18_0061F7C0(); virtual void vfn_0x1c_0061F7C0();
-    virtual void vfn_0x20_0061F7C0(); virtual void vfn_0x24_0061F7C0(); virtual void vfn_0x28_0061F7C0(); virtual void vfn_0x2c_0061F7C0();
-    virtual void vfn_0x30_0061F7C0(); virtual void vfn_0x34_0061F7C0(); virtual void vfn_0x38_0061F7C0(); virtual void vfn_0x3c_0061F7C0();
-    virtual void vfn_0x40_0061F7C0(); virtual void vfn_0x44_0061F7C0(); virtual void vfn_0x48_0061F7C0(); virtual void vfn_0x4c_0061F7C0();
-    virtual void vfn_0x50_0061F7C0(); virtual void vfn_0x54_0061F7C0(); virtual void vfn_0x58_0061F7C0(); virtual void vfn_0x5c_0061F7C0();
-    virtual void vfn_0x60_0061F7C0(); virtual void vfn_0x64_0061F7C0(); virtual void vfn_0x68_0061F7C0(); virtual void vfn_0x6c_0061F7C0();
-    virtual void vfn_0x70_0061F7C0(); virtual void vfn_0x74_0061F7C0(); virtual void vfn_0x78_0061F7C0(); virtual void vfn_0x7c_0061F7C0();
-    virtual bool CanDemolish(cIGZUnknown **blocker, int x, int z, int p5); };
+#include "cSC4NetworkRoutines.h"
 // occupant filter base (0x005EA080 ctor): two vtables and one int
 class cFilterBaseA_0061F7C0 { public: virtual void a0_0061F7C0(); };
 class cFilterBaseB_0061F7C0 { public: cFilterBaseB_0061F7C0() {} virtual void b0_0061F7C0(); };
@@ -32,17 +20,15 @@ public:
     virtual void Release();
     static void *operator new(unsigned int size) { return ::operator new(size); }
 };
-class cISC4Demolition_0061F7C0 { public: virtual void vfn_0x0_0061F7C0(); virtual void vfn_0x4_0061F7C0(); virtual void vfn_0x8_0061F7C0(); virtual void vfn_0xc_0061F7C0();
-    virtual void vfn_0x10_0061F7C0(); virtual void vfn_0x14_0061F7C0();
-    virtual bool DemolishRegion(int a, SC4CellRegion<int32_t> *m, int b, unsigned __int64 flags, cDemolitionFilter_0061F7C0 *f, tDemolishResult_0061F7C0 *result, int p4, int e, int g, int h); };
 extern cISC4City *DAT_00b43cec_0061F7C0;   // 0x00B43CEC
-extern cISC4OccupantManager_0061F7C0 *DAT_00b43d0c_0061F7C0;   // 0x00B43D0C
+extern cISC4OccupantManager *DAT_00b43d0c_0061F7C0;   // 0x00B43D0C
 extern cISC4ZoneManager *DAT_00b43d14_0061F7C0; // 0x00B43D14
-extern cISC4Demolition_0061F7C0 *DAT_00b43d00_0061F7C0;       // 0x00B43D00
+extern cISC4Demolition *DAT_00b43d00_0061F7C0;       // 0x00B43D00
 // Collects the cells to demolish: every cell of the lots under the given cells that cannot be cleared by the demolisher is marked
 // in a new region, which is then handed to the demolish tool. Returns true when there was nothing to do or the tool succeeded.
 #pragma code_seg(".text$0061F7C0")
-bool ComputeDemolition_0061F7C0(const std::vector<cCell_0061F7C0> &cells, SC4CellRegion<int32_t> **region, tDemolishResult_0061F7C0 *result, int arg4, int arg5)
+bool cSC4NetworkRoutines::ComputeDemolitionRegionForPlacementCells(const std::vector<SC4Point<int32_t> > &cells, SC4CellRegion<int32_t> *&region,
+	int64_t &cost, std::set<cRZAutoRefCount<cISC4Occupant> > &occupants, cISC4OccupantFilter *filter)
 {
 	std::vector<SC4Rect<int32_t> > rects;
 	SC4Rect<int32_t> bounds;
@@ -50,13 +36,13 @@ bool ComputeDemolition_0061F7C0(const std::vector<cCell_0061F7C0> &cells, SC4Cel
 	bounds.top = 0x7fffffff;
 	bounds.right = 0;
 	bounds.bottom = 0;
-	std::vector<cCell_0061F7C0>::const_iterator it = cells.begin();
-	std::vector<cCell_0061F7C0>::const_iterator end = cells.end();
-	cISC4LotManager *grid = DAT_00b43cec_0061F7C0->GetLotManager();
+	std::vector<SC4Point<int32_t> >::const_iterator it = cells.begin();
+	std::vector<SC4Point<int32_t> >::const_iterator end = cells.end();
+	cISC4LotManager *lotManager = DAT_00b43cec_0061F7C0->GetLotManager();
 	for (; it != end; ++it)
 	{
 		int x = it->x;
-		int z = it->z;
+		int z = it->y;
 		if (x < bounds.left)
 			bounds.left = x;
 		if (x >= bounds.right)
@@ -65,11 +51,11 @@ bool ComputeDemolition_0061F7C0(const std::vector<cCell_0061F7C0> &cells, SC4Cel
 			bounds.top = z;
 		if (z >= bounds.bottom)
 			bounds.bottom = z + 1;
-		cLot_0061F7C0 *lot = grid->GetLot(x, z, 0);
+		cISC4Lot *lot = lotManager->GetLot(x, z, false);
 		if (lot)
 		{
 			SC4Rect<int32_t> lotRect;
-			lot->GetBounds(&lotRect);
+			lot->GetBoundingRect(lotRect);
 			lotRect.bottom++;
 			lotRect.right++;
 			if (bounds.left >= lotRect.left)
@@ -85,10 +71,10 @@ bool ComputeDemolition_0061F7C0(const std::vector<cCell_0061F7C0> &cells, SC4Cel
 	}
 	if (bounds.right < bounds.left)
 		return true;
-	*region = new SC4CellRegion<int32_t>(bounds, false);
+	region = new SC4CellRegion<int32_t>(bounds, false);
 	// both are kept in slots of their own over the loops ([esp+0x1c], [esp+0x18])
-	cISC4OccupantManager_0061F7C0 *demolisher = DAT_00b43d0c_0061F7C0;
-	cISC4ZoneManager *checker = DAT_00b43d14_0061F7C0;
+	cISC4OccupantManager *occupantManager = DAT_00b43d0c_0061F7C0;
+	cISC4ZoneManager *zoneManager = DAT_00b43d14_0061F7C0;
 	unsigned int types = 0;
 	for (std::vector<SC4Rect<int32_t> >::iterator rect = rects.begin(); rect != rects.end(); ++rect)
 	{
@@ -96,27 +82,26 @@ bool ComputeDemolition_0061F7C0(const std::vector<cCell_0061F7C0> &cells, SC4Cel
 		{
 			for (int z = rect->top; z < rect->bottom; ++z)
 			{
-				int type = checker->GetZoneType(x, z);
+				int type = zoneManager->GetZoneType(x, z);
 				if (type)
 				{
-					cIGZUnknown *blocker = 0;
-					if (!demolisher->CanDemolish(&blocker, x, z, arg5))
+					cISC4Occupant *occupant = 0;
+					if (!occupantManager->GetFirstOccupantByStandardCityCell(occupant, x, z, filter))
 					{
-						(*region)->SetCell(x, z, true);
+						region->SetCell(x, z, true);
 						types |= 1 << type;
 					}
-					if (blocker)
-						blocker->Release();
+					if (occupant)
+						occupant->Release();
 				}
 			}
 		}
 	}
 	if (types & 0xfc00)
 		return false;
-	result->field_0x00 = 0;
-	result->field_0x04 = 0;
-	cISC4Demolition_0061F7C0 *tool = DAT_00b43d00_0061F7C0;
-	cRZAutoRefCount<cDemolitionFilter_0061F7C0> filter(new cDemolitionFilter_0061F7C0);
-	return tool->DemolishRegion(0, *region, 1, 0x2001, filter, result, arg4, 0, 0, 0);
+	cost = 0;
+	cISC4Demolition *demolition = DAT_00b43d00_0061F7C0;
+	cRZAutoRefCount<cDemolitionFilter_0061F7C0> demolitionFilter(new cDemolitionFilter_0061F7C0);
+	return demolition->DemolishRegion(false, *region, 1, 0x2001, false, reinterpret_cast<cISC4OccupantFilter *>(demolitionFilter.p), &cost, &occupants, 0, 0, 0);
 }
 #pragma code_seg()

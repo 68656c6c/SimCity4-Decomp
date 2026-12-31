@@ -5,7 +5,6 @@ R ?_Destroy@_STL@@YAXPAD0@Z
 R ?assign@?$char_traits@D@_STL@@SAXAADABD@Z
 R ??0cIGZUnknown@@QAE@XZ
 R ??_7cRZCellMapBool@@6B@
-R ??0cSC4CellRegion@@QAE@ABUtCellRect@@_N@Z
 R ??1?$allocator@D@_STL@@QAE@XZ
 R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ

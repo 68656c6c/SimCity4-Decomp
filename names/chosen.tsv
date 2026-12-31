@@ -3305,3 +3305,7 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	006EBF60	cSC4PowerSimulator_006EBF60::RemoveOccupant	cSC4PowerSimulator_006EBF60::DoOccupantRemoved	cSC4PowerSimulator::DoOccupantRemoved	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2026-12-31	006FD0F0	cSC4ResidentialSimulator_006FD0F0::UpdateCoverageGrid	cSC4ResidentialSimulator_006FD0F0::UpdateCoverageMap	cSC4ResidentialSimulator::UpdateCoverageMap	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2026-12-31	00A22780	lib_A22780_00A22780	lib_A22780		nothing	none		4.cf51.3
+2026-12-31	0061F7C0	ComputeDemolition_0061F7C0	cSC4NetworkRoutines::ComputeDemolitionRegionForPlacementCells	cSC4NetworkRoutines::ComputeDemolitionRegionForPlacementCells	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	006299A0	cSC4NetworkTool_006299A0::UpdateDemolition	cSC4NetworkTool_006299A0::UpdateOccupantHighlights	cSC4NetworkTool::UpdateOccupantHighlights	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2026-12-31	006BA840	cRZCellMapBool_006BA840::operator=	cRZCellMapBool::operator=	cRZCellMap::operator=	plain function, second 64-bit table, likely	estimated		4.cf51.3
+2026-12-31	006BB570	SC4CellRegion_006BB570::SC4CellRegion_006BB570	SC4CellRegion::SC4CellRegion	SC4CellRegion::=	plain function, similar body, class cannot be checked	open		4.cf51.3
