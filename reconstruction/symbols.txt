@@ -62457,3 +62457,16 @@
 00A647F0 F ?erase@?$vector@VBudgetItem@cISC4BudgetSimulator@@V?$allocator@VBudgetItem@cISC4BudgetSimulator@@@_STL@@@_STL@@QAEPAVBudgetItem@cISC4BudgetSimulator@@PAV34@0@Z
 00B43D64 D ?DAT_00b43d64_006AB0C0@@3PAVcISC4BudgetSimulator@@A
 00B43D64 D ?gBudgetSimulator_006EE960@@3PAVcISC4BudgetSimulator@@A
+00466B90 F ?GetOccupantsInCells@cSC4Demolition@@AAEXPAU?$SC4Rect@H@@PAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@@Z
+004676A0 F ?_M_erase@?$_Rb_tree@V?$cRZAutoRefCount@VcISC4Occupant@@@@V1@U?$_Identity@V?$cRZAutoRefCount@VcISC4Occupant@@@@@_STL@@U?$less@V?$cRZAutoRefCount@VcISC4Occupant@@@@@3@V?$allocator@V?$cRZAutoRefCount@VcISC4Occupant@@@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@V?$cRZAutoRefCount@VcISC4Occupant@@@@@2@@Z
+00467950 F ?insert_unique@?$_Rb_tree@V?$cRZAutoRefCount@VcISC4Lot@@@@V1@U?$_Identity@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@U?$less@V?$cRZAutoRefCount@VcISC4Lot@@@@@3@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@V?$cRZAutoRefCount@VcISC4Lot@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@_STL@@_N@2@ABV?$cRZAutoRefCount@VcISC4Lot@@@@@Z
+00467950 F ?insert_unique@?$_Rb_tree@V?$cRZAutoRefCount@VcISC4Occupant@@@@V1@U?$_Identity@V?$cRZAutoRefCount@VcISC4Occupant@@@@@_STL@@U?$less@V?$cRZAutoRefCount@VcISC4Occupant@@@@@3@V?$allocator@V?$cRZAutoRefCount@VcISC4Occupant@@@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@V?$cRZAutoRefCount@VcISC4Occupant@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4Occupant@@@@@_STL@@@_STL@@_N@2@ABV?$cRZAutoRefCount@VcISC4Occupant@@@@@Z
+00467AA0 F ?GetOccupantsOfLot@cSC4Demolition@@AAEXPAVcISC4Lot@@PAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@@Z
+004681A0 F ?FinishDemolition@cSC4Demolition@@AAEXPAV?$set@V?$cRZAutoRefCount@VcISC4Occupant@@@@U?$less@V?$cRZAutoRefCount@VcISC4Occupant@@@@@_STL@@V?$allocator@V?$cRZAutoRefCount@VcISC4Occupant@@@@@3@@_STL@@@Z
+004BDF00 D ?AddRef@cSC4OccupantFilterDemolition@@UAEIXZ
+004FC900 D ?IsOccupantTypeIncluded@cSC4OccupantFilter@@UAE_NI@Z
+005E95C0 F ??1cSC4OccupantFilter@@QAE@XZ
+005E9630 D ?IsOccupantIncluded@cSC4OccupantFilter@@UAE_NPAVcISC4Occupant@@@Z
+00A87FA8 D ??_7cSC4OccupantFilterDemolition@@6BcISC4OccupantFilterBase2@@@
+00A87FC0 D ??_7cSC4OccupantFilterDemolition@@6BcISC4OccupantFilter@@@
+00B07F50 D ?gDemolishLotCellCost@@3HA

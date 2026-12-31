@@ -4,84 +4,9 @@
 #include <new>
 #include <vector>
 #include <stddef.h>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-
-class cIGZFramework
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual bool GetSystemService(uint32_t clsid, uint32_t iid, void** out);   // 0x14
-};
-cIGZFramework* RZGetFramework();   // 0x008793EC
-class cIGZAllocatorService
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void* Alloc(uint32_t size);   // 0x0c
-	virtual void Free(void* p);   // 0x10
-};
-struct AllocHold { cIGZAllocatorService* p; ~AllocHold(); };   // 0x00411870
-extern cIGZAllocatorService* gNeighborDealAllocService;   // 0x00B20D58
-extern cIGZAllocatorService* gNeighborConnectionAllocService;      // 0x00B207DC
-extern cIGZAllocatorService* gOccupantAllocService;         // 0x00B207E4
-
-// the game's list allocator: one service pointer per element type
-template <class T, int kind> struct ServiceSlot;
-template <class T> struct ServiceSlot<T, 0> { static cIGZAllocatorService*& Get() { return gNeighborDealAllocService; } };
-template <class T> struct ServiceSlot<T, 1> { static cIGZAllocatorService*& Get() { return gNeighborConnectionAllocService; } };
-template <class T> struct ServiceSlot<T, 2> { static cIGZAllocatorService*& Get() { return gOccupantAllocService; } };
-template <class T, int kind> class ListAlloc
-{
-public:
-	typedef T value_type; typedef T* pointer; typedef const T* const_pointer;
-	typedef T& reference; typedef const T& const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef ListAlloc<U, kind> other; };
-	ListAlloc() {}
-	ListAlloc(const ListAlloc&) {}
-	template <class U> ListAlloc(const ListAlloc<U, kind>&) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService* Service()
-	{
-		if (ServiceSlot<T, kind>::Get() == 0)
-		{
-			AllocHold hold;
-			hold.p = 0;
-			cIGZFramework* framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void**)&hold.p);
-			ServiceSlot<T, kind>::Get() = hold.p;
-		}
-		return ServiceSlot<T, kind>::Get();
-	}
-	T* allocate(size_type n, const void* = 0) { return (T*)Service()->Alloc(n * sizeof(T)); }
-	void deallocate(T* p, size_type) { Service()->Free(p); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T* p, const T& v) { new (p) T(v); }
-	void destroy(T* p) { p->~T(); }
-};
-template <class T, class U, int kind> inline bool operator==(const ListAlloc<T, kind>&, const ListAlloc<U, kind>&) { return true; }
-template <class T, class U, int kind> inline bool operator!=(const ListAlloc<T, kind>&, const ListAlloc<U, kind>&) { return false; }
-
-template <class T> class cRZAutoRefCount
-{
-public:
-	T* p;
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T* q) : p(q) { if (p) p->AddRef(); }
-	cRZAutoRefCount(const cRZAutoRefCount& o) : p(o.p) { if (p) p->AddRef(); }
-	~cRZAutoRefCount() { if (p) p->Release(); }
-	operator T*() const { return p; }
-	T* operator->() const { return p; }
-};
+#include "gzcom.h"
+#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cRZAutoRefCount.h"
 
 class cISCProperty
 {
@@ -246,9 +171,9 @@ class cSC4WaterConsumer : public cISC4LotOccupant
 public:
 	void SetWatered(bool watered);   // 0x00648540
 };
-class NeighborDealList : public std::list<cRZAutoRefCount<cISC4NeighborDeal>, ListAlloc<cRZAutoRefCount<cISC4NeighborDeal>, 0> > {};
-class NeighborConnectionList : public std::list<cRZAutoRefCount<cISC4NeighborConnection>, ListAlloc<cRZAutoRefCount<cISC4NeighborConnection>, 1> > {};
-class OccupantList : public std::list<cISC4Occupant*, ListAlloc<cISC4Occupant*, 2> > {};
+class NeighborDealList : public std::list<cRZAutoRefCount<cISC4NeighborDeal>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborDeal> > > {};
+class NeighborConnectionList : public std::list<cRZAutoRefCount<cISC4NeighborConnection>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborConnection> > > {};
+class OccupantList : public std::list<cISC4Occupant*, cGZAllocatorServiceSTLAllocator<cISC4Occupant* > > {};
 
 class cISC4NeighborsSimulator
 {
@@ -620,13 +545,7 @@ public:
 	virtual void vfn_0x60();
 	virtual float GetCumulativeFactor(uint32_t factorID, int index);   // 0x64
 };
-class SC4Percentage
-{
-public:
-	SC4Percentage() : value(0.0f) {}
-private:
-	float value;
-};
+#include "SC4Percentage.h"
 struct cBudgetItem          // 0x20 bytes
 {
 	uint32_t department;
@@ -747,23 +666,10 @@ bool GetPropertyValue(cISCPropertyHolder* holder, uint32_t id, int& value);     
 bool GetPropertyValue(cISCPropertyHolder* holder, uint32_t id, __int64& value);   // 0x005FD4B0
 void SetPropertyValue(cISCPropertyHolder* holder, uint32_t id, uint32_t value);   // 0x005FE3C0
 
-struct cCurveSegment { float values[5]; };
-class cSC4ResponseCurve
-{
-public:
-	cSC4ResponseCurve();                      // 0x007D0410
-	bool Init(cISCProperty* property);        // 0x005F4620
-	float GetOutputValue(float input) const;  // 0x005F4250
-private:
-	std::vector<cCurveSegment> segments;
-	int segmentCount;       // 0x0c
-};
+#include "cSC4ResponseCurve.h"
 
-struct cCellRect
-{
-	int left, top, right, bottom;
-	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
-};
+#include "SC4Rect.h"
+typedef SC4Rect<int> cCellRect;
 class cCellIterator
 {
 public:
@@ -1420,7 +1326,7 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 			if (expenseCurve)
 			{
 				cSC4ResponseCurve curve;
-				curve.Init(expenseCurve);
+				curve.SetResponseCurveData(expenseCurve);
 				expense = (__int64)(curve.GetOutputValue(age) * expense);
 				cISC4BudgetSimulator* budget = gBudgetSimulator;
 				cBudgetItem item;
@@ -1488,3 +1394,5 @@ bool cSC4PlumbingSimulator::DoIdle(int milliseconds)
 #pragma code_seg()
 // submitted: ploppable-llama
 // submitted: noratheexplora; model Claude Opus 5.6
+// submitted: ploppable-llama; model claude-opus-5-6
+// improves: 006DD380

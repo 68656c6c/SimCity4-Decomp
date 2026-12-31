@@ -683,6 +683,7 @@
 "/alternatename:?AddRef@cSC4ObliterateCity_0049CF90@@UAEIXZ=?m004BD280@?$gthkD28@$0A@@@WCI@AEXXZ"
 "/alternatename:?AddRef@cSC4OccupantFilter@@UAEIXZ=?AddRef@cBase5FB_004BDF00@@QAEIXZ"
 "/alternatename:?AddRef@cSC4OccupantFilter@@W3AEIXZ=?m004BDF00@?$gthkD4@$0A@@@W3AEXXZ"
+"/alternatename:?AddRef@cSC4OccupantFilterDemolition@@UAEIXZ=?AddRef@cBase5FB_004BDF00@@QAEIXZ"
 "/alternatename:?AddRef@cSC4OccupantFilter_004930F0@@UAEIXZ=?AddRef@cBase5FB_004BDF00@@QAEIXZ"
 "/alternatename:?AddRef@cSC4OccupantFilter_004930F0@@W3AEIXZ=?m004BDF00@?$gthkD4@$0A@@@W3AEXXZ"
 "/alternatename:?AddRef@cSC4OccupantFilter_00529680@@UAEIXZ=?AddRef@cBase5FB_004BDF00@@QAEIXZ"
@@ -945,4 +946,3 @@
 "/alternatename:?Alloc@PA_005FDEF0@@QAEPAHXZ=?TakeBlock@cPoolRing@@QAEPAXXZ"
 "/alternatename:?Alloc@Pool337@@QAEPAXI@Z=?Allocate@Alloc_FC0@@QAEPAII@Z"
 "/alternatename:?Alloc@Pool683@@QAEPAXI@Z=?Allocate@Alloc_FC0@@QAEPAII@Z"
-"/alternatename:?Alloc@Pool_005FE210@@QAEPAUNode_005FE210@@XZ=?TakeBlock@cPoolRing@@QAEPAXXZ"

@@ -6703,6 +6703,7 @@ $L8431
 ??1cSC4LocaleString_004D6C70_004D6C70@@UAE@XZ
 ??1cSC4LotConfigurationFilterBase_00732BF0@@QAE@XZ
 ??1cSC4NetworkBridgeTypeInfo_00642220@@QAE@XZ
+??1cSC4OccupantFilter@@QAE@XZ
 ??1cSC4OccupantList_006105F0@@QAE@XZ
 ??1cSC4Occupant_0064DFC0@@QAE@XZ
 ??1cSC4ParticlesDescriptionBase@@QAE@XZ
@@ -10788,6 +10789,8 @@ $L8431
 ??_7cSC4NewsTickerWinProc_773@@6BI0_773@@@
 ??_7cSC4ObliterateCity_0049CF90@@6BcISC4ObliterateCity_0049CF90@@@
 ??_7cSC4ObliterateCity_0049CF90@@6BcSC4ViewInputControl_0049CF90@@@
+??_7cSC4OccupantFilterDemolition@@6BcISC4OccupantFilter@@@
+??_7cSC4OccupantFilterDemolition@@6BcISC4OccupantFilterBase2@@@
 ??_7cSC4OccupantTypeFilter_004930F0@@6BcISC4OccupantFilter_004930F0@@@
 ??_7cSC4OccupantTypeFilter_004930F0@@6BcISC4OccupantTypeFilter_004930F0@@@
 ??_7cSC4OccupantTypeFilter_004EAAE0@@6BIFlt1_004EAAE0@@@
@@ -19378,6 +19381,7 @@ $L8431
 ?AddRef@cSC4ObliterateCity_0049CF90@@UAEIXZ
 ?AddRef@cSC4OccupantFilter@@UAEIXZ
 ?AddRef@cSC4OccupantFilter@@W3AEIXZ
+?AddRef@cSC4OccupantFilterDemolition@@UAEIXZ
 ?AddRef@cSC4OccupantFilter_004930F0@@UAEIXZ
 ?AddRef@cSC4OccupantFilter_004930F0@@W3AEIXZ
 ?AddRef@cSC4OccupantFilter_00529680@@UAEIXZ
@@ -36845,6 +36849,7 @@ $L8431
 ?Finish@cSC4SubBudgetWindow_0077A1A0@@AAE_NPAHI@Z
 ?Finish@gm513_Self_0041C1A0@@QAEXXZ
 ?FinishAttempts_0070D130@cSC4TractDeveloper_0070D130@@AAEXXZ
+?FinishDemolition@cSC4Demolition@@AAEXPAV?$set@V?$cRZAutoRefCount@VcISC4Occupant@@@@U?$less@V?$cRZAutoRefCount@VcISC4Occupant@@@@@_STL@@V?$allocator@V?$cRZAutoRefCount@VcISC4Occupant@@@@@3@@_STL@@@Z
 ?FinishInit_00547630@cSC4RiotPolice_00547630@@QAE_NXZ
 ?FinishInit_00669E20@cPropertyListView_00669E20@@QAE_NXZ
 ?FinishPass_006AF8D0@cSC4FlammabilitySimulator_006AF8D0@@QAEXXZ
@@ -40676,6 +40681,8 @@ $L8431
 ?GetOccupantStateAndOrientation_0048D630@@YAXPAUcISC4Occupant_0048D630@@PAH1@Z
 ?GetOccupantState_00495430@@YAXPAVcISC4Occupant@@PAI1@Z
 ?GetOccupants@cSC4StringSpecificationOccupantFilter_005C8830@@QAEXPAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@H@Z
+?GetOccupantsInCells@cSC4Demolition@@AAEXPAU?$SC4Rect@H@@PAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@@Z
+?GetOccupantsOfLot@cSC4Demolition@@AAEXPAVcISC4Lot@@PAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@@Z
 ?GetOnIdleInterval@cGZFramework@@UBEHXZ
 ?GetOpenModes@cRZFile@@UAE_NAAI00@Z
 ?GetOptGrpFlag@cGZWinOptGrp@@UBE_NH@Z
@@ -43438,6 +43445,7 @@ $L8431
 ?IsOccupantGroup@cSC4OccupantGroupTemplate_0050F9C0@@QAE_NI@Z
 ?IsOccupantIncluded@cQueryOccupantFilter@@UAE_NPAVcISC4Occupant@@@Z
 ?IsOccupantIncluded@cSC4HoverQueriableOccupantFilter@@UAE_NPAVcISC4Occupant@@@Z
+?IsOccupantIncluded@cSC4OccupantFilter@@UAE_NPAVcISC4Occupant@@@Z
 ?IsOccupantIncluded@cSC4QueryRouteOccupantFilter@@UAE_NPAVcISC4Occupant@@@Z
 ?IsOccupantIncluded@cSC4ViewLevelOccupantFilter@@UAE_NPAVcIGZUnknown@@@Z
 ?IsOccupantIncluded_00439450@MySimFilter9450_00439450@@UAE_NPAX@Z
@@ -43450,6 +43458,7 @@ $L8431
 ?IsOccupantIncluded_006A10F0@cSC4CrimeSimFilter_006A10F0@@UAE_NPAVcISC4Occupant@@@Z
 ?IsOccupantIncluded_007A1A00@OccupantTypeFilter_007A1A00@@UAE_NPAUcISC4Occupant_007A1A00@@@Z
 ?IsOccupantIncluded_007A49B0@cPlainMapFilter_007A49B0@@UAE_NPAUcISC4Occupant_007A49B0@@@Z
+?IsOccupantTypeIncluded@cSC4OccupantFilter@@UAE_NI@Z
 ?IsOccupantTypeIncluded_005DCAD0@cSC4FlagOccupantFilter_005DCAD0@@UAE_NI@Z
 ?IsOnTheAir@cRZDiskRadioStation@@UAE_NXZ
 ?IsOnTop_005FB190@G80B_00661E90@@QAE_NXZ
@@ -56611,6 +56620,7 @@ $L8431
 ?_M_erase@?$_Rb_tree@V?$cRZAutoRefCount@VcISC4Advice@@@@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Advice@@@@H@_STL@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Advice@@@@H@_STL@@@3@UcAdviceLess@@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Advice@@@@H@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Advice@@@@H@_STL@@@2@@Z
 ?_M_erase@?$_Rb_tree@V?$cRZAutoRefCount@VcISC4Lot@@@@V1@U?$_Identity@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@U?$less@V?$cRZAutoRefCount@VcISC4Lot@@@@@3@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@V?$cRZAutoRefCount@VcISC4Lot@@@@@2@@Z
 ?_M_erase@?$_Rb_tree@V?$cRZAutoRefCount@VcISC4NetworkOccupant@@@@V1@U?$_Identity@V?$cRZAutoRefCount@VcISC4NetworkOccupant@@@@@_STL@@U?$less@V?$cRZAutoRefCount@VcISC4NetworkOccupant@@@@@3@V?$allocator@V?$cRZAutoRefCount@VcISC4NetworkOccupant@@@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@V?$cRZAutoRefCount@VcISC4NetworkOccupant@@@@@2@@Z
+?_M_erase@?$_Rb_tree@V?$cRZAutoRefCount@VcISC4Occupant@@@@V1@U?$_Identity@V?$cRZAutoRefCount@VcISC4Occupant@@@@@_STL@@U?$less@V?$cRZAutoRefCount@VcISC4Occupant@@@@@3@V?$allocator@V?$cRZAutoRefCount@VcISC4Occupant@@@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@V?$cRZAutoRefCount@VcISC4Occupant@@@@@2@@Z
 ?_M_erase@?$_Rb_tree@VcGZCOMLibrary@@V1@U?$_Identity@VcGZCOMLibrary@@@_STL@@U?$less@VcGZCOMLibrary@@@3@V?$allocator@VcGZCOMLibrary@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@VcGZCOMLibrary@@@2@@Z
 ?_M_erase@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@H@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@H@_STL@@@3@UcAdLess@@V?$allocator@U?$pair@$$CBVcRZString@@H@_STL@@@3@@_STL@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@H@_STL@@@2@@Z
 ?_M_erase@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@I@_STL@@@3@U?$LR@$00@@V?$allocator@U?$pair@$$CBVcRZString@@I@_STL@@@3@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVcRZString@@I@_STL@@@2@@Z
@@ -61667,6 +61677,7 @@ $L8431
 ?gDemandSimulator_00412530@@3PAVcISC4DemandSimulator_00412530@@A
 ?gDemandSimulator_004CD820@@3PAVcISC4DemandSimulator_004CD820@@A
 ?gDemandSimulator_006BF800@@3PAVcISC4DemandSimulator@@A
+?gDemolishLotCellCost@@3HA
 ?gDemolition@@3PAVcISC4Demolition@@A
 ?gDemolition_005C5380@@3PAVcISC4Demolition@@A
 ?gDemolition_0070A9B0_0070A9B0@@3PAVcISC4Demolition@@A
@@ -66533,7 +66544,9 @@ $L8431
 ?insert_unique@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UcScriptBinding_005A24C0@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UcScriptBinding_005A24C0@@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UcScriptBinding_005A24C0@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UcScriptBinding_005A24C0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UcScriptBinding_005A24C0@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UcScriptBinding_005A24C0@@@2@@Z
 ?insert_unique@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@2@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@2@@2@U32@ABU?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@2@@Z
 ?insert_unique@?$_Rb_tree@V?$cRZAutoRef40@UcISC4Advice40@@@@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@@3@U?$less@V?$cRZAutoRef40@UcISC4Advice40@@@@@3@V?$allocator@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@_STL@@@2@@2@U32@ABU?$pair@$$CBV?$cRZAutoRef40@UcISC4Advice40@@@@J@2@@Z
+?insert_unique@?$_Rb_tree@V?$cRZAutoRefCount@VcISC4Lot@@@@V1@U?$_Identity@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@U?$less@V?$cRZAutoRefCount@VcISC4Lot@@@@@3@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot@@@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@V?$cRZAutoRefCount@VcISC4Lot@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4Lot@@@@@_STL@@@_STL@@_N@2@ABV?$cRZAutoRefCount@VcISC4Lot@@@@@Z
 ?insert_unique@?$_Rb_tree@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@V1@U?$_Identity@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@U?$less@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@3@V?$allocator@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@_STL@@@_STL@@_N@2@ABV?$cRZAutoRefCount@VcISC4Lot_004DD780@@@@@Z
+?insert_unique@?$_Rb_tree@V?$cRZAutoRefCount@VcISC4Occupant@@@@V1@U?$_Identity@V?$cRZAutoRefCount@VcISC4Occupant@@@@@_STL@@U?$less@V?$cRZAutoRefCount@VcISC4Occupant@@@@@3@V?$allocator@V?$cRZAutoRefCount@VcISC4Occupant@@@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@V?$cRZAutoRefCount@VcISC4Occupant@@@@U?$_Nonconst_traits@V?$cRZAutoRefCount@VcISC4Occupant@@@@@_STL@@@_STL@@_N@2@ABV?$cRZAutoRefCount@VcISC4Occupant@@@@@Z
 ?insert_unique@?$_Rb_tree@VcGZCOMLibrary@@V1@U?$_Identity@VcGZCOMLibrary@@@_STL@@U?$less@VcGZCOMLibrary@@@3@V?$allocator@VcGZCOMLibrary@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@VcGZCOMLibrary@@U?$_Nonconst_traits@VcGZCOMLibrary@@@_STL@@@_STL@@_N@2@ABVcGZCOMLibrary@@@Z
 ?insert_unique@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@H@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@H@_STL@@@3@U?$less@VcRZString@@@3@V?$allocator@U?$pair@$$CBVcRZString@@H@_STL@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVcRZString@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVcRZString@@H@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBVcRZString@@H@2@@Z
 ?insert_unique@?$_Rb_tree@VcRZString@@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Select1st@U?$pair@$$CBVcRZString@@I@_STL@@@3@U?$less@VcRZString@@@3@V?$allocator@U?$pair@$$CBVcRZString@@I@_STL@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVcRZString@@I@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVcRZString@@I@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBVcRZString@@I@2@@Z

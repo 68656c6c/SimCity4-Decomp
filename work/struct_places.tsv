@@ -17,7 +17,7 @@ rule	obj-static-guard		30
 rule	obj-this-adjust		964
 rule	obj-vtable-store		729
 rule	steer-wrapper		829
-rule	type-private-copy		30575
+rule	type-private-copy		30593
 rule	virt-by-offset		827
 rule	virt-filler		1836
 cell	00407000	1192	3.0
@@ -115,8 +115,8 @@ cell	00463000	3772	46.0
 cell	00464000	3789	36.0
 cell	00465000	3651	30.0
 cell	00466000	3727	44.0
-cell	00467000	2096	38.0
-cell	00468000	623	5.0
+cell	00467000	2443	41.0
+cell	00468000	4173	20.0
 cell	00469000	3495	35.0
 cell	0046A000	3950	37.0
 cell	0046B000	3697	28.0

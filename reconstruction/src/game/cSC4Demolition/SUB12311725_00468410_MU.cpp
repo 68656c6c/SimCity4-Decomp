@@ -4,116 +4,14 @@
 #include <algorithm>
 #include <new>
 #include "gzcom.h"
-
-// As cRZAutoRefCount.h, with a copy constructor: the elements are copied into list and set nodes.
-template <class T> class cRZAutoRefCount
-{
-public:
-	cRZAutoRefCount() : p(0) {}
-	cRZAutoRefCount(T *q) : p(q)
-	{
-		if (p)
-			p->AddRef();
-	}
-	cRZAutoRefCount(const cRZAutoRefCount &other) : p(other.p)
-	{
-		if (p)
-			p->AddRef();
-	}
-	~cRZAutoRefCount()
-	{
-		if (p)
-			p->Release();
-	}
-	cRZAutoRefCount &operator=(T *q)
-	{
-		T *old = p;
-		if (q != old)
-		{
-			if (q)
-				q->AddRef();
-			p = q;
-			if (old)
-				old->Release();
-		}
-		return *this;
-	}
-	T *operator->() const { return p; }
-	operator T *() const { return p; }
-
-	T *p;
-};
-
-template <class T> struct SC4Rect
-{
-	T left, top, right, bottom;
-	SC4Rect() {}
-	SC4Rect(T l, T t, T r, T b) : left(l), top(t), right(r), bottom(b) {}
-	T Width() const { return right - left + 1; }
-	T Height() const { return bottom - top + 1; }
-};
+#include "cRZAutoRefCount.h"
+#include "SC4CellRegion.h"
 struct cS3DVector3 { float x, y, z; };
 
-// The list nodes come from the framework's allocator service.
-class cIGZFramework
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10();
-	virtual bool GetSystemService(uint32_t serviceID, uint32_t iid, void **service);   // +0x14
-};
-cIGZFramework *RZGetFramework();   // 0x008793EC
-class cIGZAllocatorService
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual void *Allocate(uint32_t size);   // +0x0C
-	virtual void Deallocate(void *block);   // +0x10
-};
-class cRZAllocatorServicePtr   // releases the service, 0x00411870
-{
-public:
-	cRZAllocatorServicePtr() : service(0) {}
-	~cRZAllocatorServicePtr();
-	cIGZAllocatorService *service;
-};
-extern cIGZAllocatorService *gListAllocatorService;   // 0x00B207E4
-
-template <class T> class cRZListAllocator
-{
-public:
-	typedef T value_type; typedef T *pointer; typedef const T *const_pointer;
-	typedef T &reference; typedef const T &const_reference;
-	typedef size_t size_type; typedef ptrdiff_t difference_type;
-	template <class U> struct rebind { typedef cRZListAllocator<U> other; };
-	cRZListAllocator() {}
-	cRZListAllocator(const cRZListAllocator &) {}
-	template <class U> cRZListAllocator(const cRZListAllocator<U> &) {}
-	pointer address(reference x) const { return &x; }
-	const_pointer address(const_reference x) const { return &x; }
-	static cIGZAllocatorService *Service()
-	{
-		if (gListAllocatorService == 0)
-		{
-			cRZAllocatorServicePtr allocator;
-			cIGZFramework *framework = RZGetFramework();
-			if (framework)
-				framework->GetSystemService(0x3ae4bea3, 0x3ae4beab, (void **)&allocator.service);
-			gListAllocatorService = allocator.service;
-		}
-		return gListAllocatorService;
-	}
-	T *allocate(size_type count, const void * = 0) { return static_cast<T *>(Service()->Allocate(count * sizeof(T))); }
-	void deallocate(T *block, size_type) { Service()->Deallocate(block); }
-	size_type max_size() const { return 0x0fffffff; }
-	void construct(T *p, const T &value) { new (p) T(value); }
-	void destroy(T *p) { p->~T(); }
-};
-template <class T, class U> inline bool operator==(const cRZListAllocator<T> &, const cRZListAllocator<U> &) { return true; }
-template <class T, class U> inline bool operator!=(const cRZListAllocator<T> &, const cRZListAllocator<U> &) { return false; }
+#include "cGZAllocatorServiceSTLAllocator.h"
 
 class cISC4Occupant;
-typedef std::list<cISC4Occupant *, cRZListAllocator<cISC4Occupant *> > tOccupantList;
+typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > tOccupantList;
 
 class cISC4Occupant : public cIGZUnknown
 {
@@ -180,35 +78,7 @@ public:
 };
 extern cISC4LotManager *gLotManager;   // 0x00B43D08
 
-// One bit per cell.
-class cRZCellMapBool
-{
-public:
-	cRZCellMapBool(uint32_t width, uint32_t height, const bool &fill);   // 0x004422A0
-	virtual ~cRZCellMapBool() { DestroyData(); }
-	void DestroyData();   // 0x00441A60
-	bool GetValue(uint32_t x, uint32_t z) const { return (mColumns[x][z >> 5] & (1 << (z & 31))) != 0; }
-
-	uint32_t mWidth, mHeight, mUnused;
-	uint32_t **mColumns;
-};
-class cSC4CellRegion
-{
-public:
-	cSC4CellRegion(const SC4Rect<int> &bounds, bool fill)
-		: mBounds(bounds), mCells(bounds.Width(), bounds.Height(), fill) {}
-	bool Contains(int x, int z) const
-	{
-		uint32_t column = x - mBounds.left, row = z - mBounds.top;
-		bool value = false;
-		if (column < mCells.mWidth && row < mCells.mHeight)
-			value = mCells.GetValue(column, row);
-		return value;
-	}
-
-	SC4Rect<int> mBounds;
-	cRZCellMapBool mCells;
-};
+typedef SC4CellRegion<int> cSC4CellRegion;
 class cISC4ZoneManager
 {
 public:
@@ -607,5 +477,3 @@ bool cSC4Demolition::DemolishRegion(bool demolish, cSC4CellRegion *region, uint3
 	return complete;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00468410

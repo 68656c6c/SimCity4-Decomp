@@ -1,3 +1,4 @@
+"/alternatename:?ComputeDemolition_0062CD50@@YA_NABV?$vector@UtCellPoint_0062CD50@@V?$allocator@UtCellPoint_0062CD50@@@_STL@@@_STL@@PAPAUcDemolitionRegion_0062CD50@@PA_JAAV?$set@V?$cRZAutoRefCount@VcIGZUnknown@@@@U?$less@V?$cRZAutoRefCount@VcIGZUnknown@@@@@_STL@@V?$allocator@V?$cRZAutoRefCount@VcIGZUnknown@@@@@3@@2@H@Z=?ComputeDemolition_0061F7C0@@YA_NABV?$vector@UcCell_0061F7C0@@V?$allocator@UcCell_0061F7C0@@@_STL@@@_STL@@PAPAV?$SC4CellRegion@H@@PAUtDemolishResult_0061F7C0@@HH@Z"
 "/alternatename:?ComputeDrawFrustumOptimizationInfo_0075BEE0@cSTETerrainView3D_0075BEE0@@QAEXPAUcS3DCamera_BEE0_0075BEE0@@@Z=?Compute@G165_V_00756750@@QAEXPAUG165_P_00756750@@@Z"
 "/alternatename:?ComputeDrawRectsForViewFrustum_0075BEE0@cSTETerrainView3D_0075BEE0@@QAEXPAUcS3DCamera_BEE0_0075BEE0@@@Z=?F@S8@@QAEXPAUArg1@@@Z"
 "/alternatename:?ComputeEdge@Ter833g@@QAEXPAUMap833g@@I@Z=?GetNeighborEdgeHeights@cSTETerrain_0074D010@@QAEXAAV?$map@HMU?$less@H@_STL@@V?$allocator@U?$pair@$$CBHM@_STL@@@2@@_STL@@_N@Z"
@@ -802,8 +803,3 @@
 "/alternatename:?Ctor_004711c0@d26F004715E0@@QAEPAXXZ=??0gm1277_F4711@@QAE@XZ"
 "/alternatename:?Ctor_00476a40@d26F00476BB0@@QAEPAXXZ=??0X_00476A40@@QAE@XZ"
 "/alternatename:?Ctor_004774C0@G74K_N_004776B0@@QAEXXZ=?FUN_004774C0_004774C0_004774C0@@YIPAHPAH@Z"
-"/alternatename:?Ctor_004774C0_00458F40@G74K_N_004776B0_00458F40_005EEED0@@QAEXXZ=??0G1271_B458x@@QAE@XZ"
-"/alternatename:?Ctor_004788D0_0049AAA0@G276_0049AAA0_E_0049AAA0@@QAEPAU1@PBU1@@Z=??0G45S@@QAE@ABU0@@Z"
-"/alternatename:?Ctor_004797A0@G91L_00489910@@QAEPAU1@XZ=??0G310_R_004797A0@@QAE@XZ"
-"/alternatename:?Ctor_0048a1b0@d26F0048A520@@QAEPAXXZ=??0gm1214_C48A1B0@@QAE@XZ"
-"/alternatename:?Ctor_00491ad0@d26F004929B0@@QAEPAXXZ=??0cSC4ModelMaker_00491AD0@@QAE@XZ"

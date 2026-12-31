@@ -42333,3 +42333,5 @@
 00ABD30C 5 rdata  # ??_C@_04KBLHJHKJ@PROP?$AA@  src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
 00ABD314 5 rdata  # ??_C@_04BIKKPKFH@REGP?$AA@  src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
 00ABD31C 5 rdata  # ??_C@_04EADFCDLJ@MATS?$AA@  src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
+004677F0 15B text  # ?RebuildLotCells@@YAXPAVcISC4Lot@@_NIH@Z  src/game/cSC4Demolition/SUB12311725_00468410_MU.cpp
+00468410 DDE text  # ?DemolishRegion@cSC4Demolition@@UAE_N_NPAV?$SC4CellRegion@H@@II0PAVcISC4OccupantFilter@@PA_JPAV?$set@V?$cRZAutoRefCount@VcISC4Occupant@@@@U?$less@V?$cRZAutoRefCount@VcISC4Occupant@@@@@_STL@@V?$allocator@V?$cRZAutoRefCount@VcISC4Occupant@@@@@3@@_STL@@PAVcISC4Occupant@@HH@Z  src/game/cSC4Demolition/SUB12311725_00468410_MU.cpp

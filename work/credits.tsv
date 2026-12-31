@@ -243,6 +243,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 00466A90	1	noratheexplora	Claude Opus 5.6	match	00466A90 004672E0 004673B0	file	SUB12220154_004673B0_MU.cpp		
 004670C0	1	noratheexplora	Claude Opus 5.6	match	004670C0	file	SUB12271510_004670C0_MU.cpp		
 00467530	1	wave5-c	claude-opus-5-5	match	00467530	file	SUB11302052_00467530_MU.cpp		
+004677F0	1	noratheexplora	Claude Opus 5.6	match	004677F0 00468410	shared	SUB12311725_00468410_MU.cpp		
+004677F0	2	ploppable-llama	claude-opus-5-6	match	004677F0 00468410	shared	SUB12311725_00468410_MU.cpp		75fbce1f02dd
 004681A0	1	wave17-g	claude-opus-5-5	match	004681A0	file	SUB12031412_004681A0_MU.cpp		
 004691F0	1	noratheexplora	Claude Opus 5.6	match	004691F0	file	SUB12220154_004691F0_MU.cpp		
 004698F0	1	noratheexplora	Claude Opus 5.6	match	004698F0	file	SUB12270351_004698F0_MU.cpp		

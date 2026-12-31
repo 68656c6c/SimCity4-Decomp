@@ -39961,3 +39961,4 @@
 00000000 X ??_C@_04JDKLPIAI@VERT?$AA@  # src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
 00000000 X ??_C@_04KBLHJHKJ@PROP?$AA@  # src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
 00000000 X ?SerialRead@cS3DResModelFactory_00806FA0@@QAE_NPAVcIGZPersistResource@@PAVcIGZPersistDBSerialRecord@@@Z  # src/game/cGZPersistResourceFactory/SUB12301649_00806FA0_MU.cpp
+00000000 X ?DemolishRegion@cSC4Demolition@@UAE_N_NPAV?$SC4CellRegion@H@@II0PAVcISC4OccupantFilter@@PA_JPAV?$set@V?$cRZAutoRefCount@VcISC4Occupant@@@@U?$less@V?$cRZAutoRefCount@VcISC4Occupant@@@@@_STL@@V?$allocator@V?$cRZAutoRefCount@VcISC4Occupant@@@@@3@@_STL@@PAVcISC4Occupant@@HH@Z  # src/game/cSC4Demolition/SUB12311725_00468410_MU.cpp

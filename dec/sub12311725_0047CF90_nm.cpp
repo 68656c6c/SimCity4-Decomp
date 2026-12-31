@@ -1,47 +1,14 @@
 // The root interface has no vtable stores in this object (see gzcom.h); the default string constructor is expanded.
 #define GZ_UNKNOWN_NOVTABLE
-#define SC4_MODEL_RZSTRING_INLINE_CTOR
-#include "models/GZWinCore.h"
+#include "cGZWin.h"
 
 // Draws one item of the lot configuration editor: its area, outline, shadow, the mark at its front side and its height.
 
-// The canvas the editor draws into.
-class cIGZEditorCanvas : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual bool Lock(uint32_t mode);   // +0x18
-	virtual void Unlock(uint32_t mode);   // +0x1C
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void FillRect(uint32_t color, const cRZRect &rect, const cRZRect &clip);   // +0x50
-	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60();
-	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6C();
-	virtual bool DrawLine(int32_t x1, int32_t y1, int32_t x2, int32_t y2, uint32_t color, int32_t thickness);   // +0x70
-};
-
-class cIGZEditorFont : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0C(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual void vfn_0x1C(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual void vfn_0x2C(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void vfn_0x3C(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual void vfn_0x5C(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88();
-	virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
-	virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4(); virtual void vfn_0xA8();
-	virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4(); virtual void vfn_0xB8();
-	virtual void vfn_0xBC(); virtual void vfn_0xC0(); virtual void vfn_0xC4(); virtual void vfn_0xC8();
-	virtual void DrawText(cIGZEditorCanvas *canvas, int32_t x, int32_t y, const char *text, uint32_t length, uint32_t color, uint32_t flags, int32_t a, int32_t b);   // +0xCC
-};
-
-void FloodFill(cIGZEditorCanvas *canvas, int32_t x, int32_t y, uint32_t color);   // 0x008DA370
-bool BlendRect(uint32_t color, float alpha, cIGZEditorCanvas *canvas, const cRZRect &rect, const cRZRect &clip);   // 0x00988ED0
-bool DrawRectOutline(cIGZEditorCanvas *canvas, const cRZRect &rect, uint32_t color, int32_t thickness);   // 0x00931180
+#include "cIGZBuffer.h"
+#include "cIGZFont.h"
+void FloodFill(cIGZBuffer *canvas, int32_t x, int32_t y, uint32_t color);   // 0x008DA370
+bool BlendRect(uint32_t color, float alpha, cIGZBuffer *canvas, const cRZRect &rect, const cRZRect &clip);   // 0x00988ED0
+bool DrawRectOutline(cIGZBuffer *canvas, const cRZRect &rect, uint32_t color, int32_t thickness);   // 0x00931180
 
 struct cRectF
 {
@@ -69,7 +36,7 @@ struct cLotEditorItem
 class cSC4WinLotConfigurationEditor : public cGZWin
 {
 public:
-	void DrawItem(const cLotEditorItem *item, cIGZEditorCanvas *canvas);
+	void DrawItem(const cLotEditorItem *item, cIGZBuffer *canvas);
 	void GetLotArea(cRZRect *area);   // 0x0047B390
 	void GetItemColor(const cLotEditorItem *item, uint8_t *red, uint8_t *green, uint8_t *blue, float *alpha);   // 0x0047A930
 
@@ -86,14 +53,14 @@ public:
 	}
 private:
 	uint8_t pad_0xD8[0x130 - 0xd8];
-	cIGZEditorFont *mFont;                    // +0x130
+	cIGZFont *mFont;                    // +0x130
 	uint8_t pad_0x134[0x1ac - 0x134];
 	float mScale;                             // +0x1AC
 	const cLotEditorItem *mSelectedItem;      // +0x1B0
 };
 
 #pragma code_seg(".text$0047CF90")
-void cSC4WinLotConfigurationEditor::DrawItem(const cLotEditorItem *item, cIGZEditorCanvas *canvas)
+void cSC4WinLotConfigurationEditor::DrawItem(const cLotEditorItem *item, cIGZBuffer *canvas)
 {
 	if (item->type == 3)
 	{
@@ -168,7 +135,7 @@ void cSC4WinLotConfigurationEditor::DrawItem(const cLotEditorItem *item, cIGZEdi
 				box.left = center.x - 1;
 				box.right = center.x + 2;
 				box.bottom = center.y + 2;
-				canvas->FillRect(color, box, clip);
+				canvas->Fill(color, box, &clip);
 				canvas->Unlock(0x8001);
 			}
 
@@ -204,7 +171,7 @@ void cSC4WinLotConfigurationEditor::DrawItem(const cLotEditorItem *item, cIGZEdi
 		}
 		if (canvas->Lock(0x8001))
 		{
-			canvas->FillRect(color, cRZRect(area), clip);
+			canvas->Fill(color, cRZRect(area), &clip);
 			canvas->Unlock(0x8001);
 		}
 
@@ -226,10 +193,12 @@ void cSC4WinLotConfigurationEditor::DrawItem(const cLotEditorItem *item, cIGZEdi
 			text.Sprintf("+%.1f", item->height);
 			if (item->height < 0.0f)
 				text[0] = '-';
-			mFont->DrawText(canvas, center.x, center.y, text.data(), text.size(), color, 0x8000000, 0, 0);
+			mFont->DrawTextLine(canvas, center.x, center.y, text.data(), text.size(), color, 0x8000000, 0, 0);
 		}
 	}
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6
+// improves: 0047CF90
+// submitted: ploppable-llama; model claude-opus-5-6
 // improves: 0047CF90

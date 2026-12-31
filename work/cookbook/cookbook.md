@@ -129,3 +129,14 @@ isolating test compile unless marked plausible. Machine-readable index: work/coo
 
 ## 27. 8-byte address-taken local aligns the frame
 - Symptom: `and esp,-8` present/absent. Fix: give that local the original's size, or make it 8 bytes (double, 2 ints, char[8]).
+
+## 28. The rest of the source file matters only through the bodies of called functions
+- Unrelated functions, classes and constants in the file change nothing (41 forms, 6 functions). The visible body of a callee counts through the registers it
+  leaves alone and its side effects: what it writes, whether it keeps a pointer, whether it calls something unknown. Template and inline bodies count for nothing.
+- One exception is known: the number of names declared in front, modulo 64, turned two loads in 00806FA0, before it had the shared headers.
+- Do not add neighbours to a file to turn a near miss: about 4,000 such forms of 73 functions brought nothing nearer but 00806FA0.
+
+## 29. Replace all private copies of shared classes by the shared headers at once
+- Symptom: a near miss of a few rows (order of two reloads, one load, a few expanded destructors) in a draft with its own smart pointer, allocator, rectangle or string.
+- Fix: include all shared headers that fit together, then check. Each one alone may change nothing (00468410).
+- Examples: 00468410 006A3ED0 00806FA0. Not always: 006DD380 and 0047CF90 keep their rows.

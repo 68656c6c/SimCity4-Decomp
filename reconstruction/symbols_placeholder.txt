@@ -5228,3 +5228,4 @@
 00000000 D ?deallocate@?$tPoolAllocator_00806FA0@D@@QAEXPADI@Z
 00000000 D ?deallocate@?$tPoolAllocator_00806FA0@G@@QAEXPAGI@Z
 00000000 D ?deallocate@?$tPoolAllocator_00806FA0@UsPrimitive_00806FA0@@@@QAEXPAUsPrimitive_00806FA0@@I@Z
+00000000 D ?vfn_0x00_@cISC4OccupantFilterBase2@@UAEXXZ
