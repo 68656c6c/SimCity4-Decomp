@@ -3,7 +3,7 @@
 #include <math.h>
 #include <vector>
 #pragma intrinsic(sin, cos)
-typedef unsigned int uint32_t;
+#include "gzcom.h"
 #define VSLOT_(a, b) a##b
 #define VSLOT(a, b) VSLOT_(a, b)
 #define V1 virtual void VSLOT(vfn_pad_, __COUNTER__)();
@@ -144,12 +144,7 @@ struct tPieceDescription
 	float depth; // +0x2c
 };
 struct cRenderBase { virtual void vfn_0x00(); };
-class cISC43DRender
-{
-public:
-	V8
-	virtual SC4ViewUtilities *GetViewUtilities(); // +0x20
-};
+#include "cISC43DRender.h"
 extern cISC43DRender *g3DRender; // 0x00B43DD0
 // by value: the binary loads the pointer before it pushes the arguments (same form as GetEffectsManager in 0x005AEF20)
 inline cISC43DRender *GetRenderer() { return g3DRender; }
@@ -204,14 +199,14 @@ void cSC4UndergroundConnectionOccupant::CreateGeometry()
 	if (description->facesCamera)
 	{
 		float yaw, pitch, screenPitch;
-		GetRenderer()->GetViewUtilities()->GetAngles(&yaw, &pitch, &screenPitch);
+		static_cast<SC4ViewUtilities *>(GetRenderer()->GetViewUtilities())->GetAngles(&yaw, &pitch, &screenPitch);
 		transform.RotateY(-yaw);
 	}
 	transform.SetColumn(3, cS3DVector4(position.x, topHeight, position.z, 1.0f));
 
 	modelTransform.SetIdentity();
 	int zoom, rotation;
-	GetRenderer()->GetViewUtilities()->GetZoomAndRotation(&zoom, &rotation);
+	static_cast<SC4ViewUtilities *>(GetRenderer()->GetViewUtilities())->GetZoomAndRotation(&zoom, &rotation);
 	modelTransform.RotateY(GetRotationAngle(rotation));
 	modelTransform.SetColumn(3, cS3DVector4(position.x, topHeight, position.z, 1.0f));
 
@@ -221,4 +216,6 @@ void cSC4UndergroundConnectionOccupant::CreateGeometry()
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6
+// improves: 006562B0
+// submitted: ploppable-llama; model claude-opus-5-6
 // improves: 006562B0

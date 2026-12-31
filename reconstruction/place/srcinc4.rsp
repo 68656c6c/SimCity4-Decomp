@@ -1,3 +1,4 @@
+/INCLUDE:??_C@_0BF@BLDLHPBP@glMultiTexCoord4sARB?$AA@
 /INCLUDE:??_C@_0BF@BNEDMIFM@GetWindowsDirectoryW?$AA@
 /INCLUDE:??_C@_0BF@BPGOJPFP@ReturnToCenterFactor?$AA@
 /INCLUDE:??_C@_0BF@BPHKDFNL@cSC4WeatherSimulator?$AA@
@@ -352,6 +353,7 @@
 /INCLUDE:??_C@_0BI@KFLNLIDH@SideMotionPitchModifier?$AA@
 /INCLUDE:??_C@_0BI@KMDKIJEA@MaxSedimentPerUnitWater?$AA@
 /INCLUDE:??_C@_0BI@KOEOGHHB@?$CFs?0?$CFs?0?$CFu?0?$CFu?0?$CFu?0?$CFd?0?$CFd?0?$CFd?$AA@
+/INCLUDE:??_C@_0BI@LAHHNHLP@http?2shell?2open?2command?$AA@
 /INCLUDE:??_C@_0BI@LEGHOJCI@trip_landmark_funding_p?$AA@
 /INCLUDE:??_C@_0BI@LHBAGDJP@l_monorail_congestion_h?$AA@
 /INCLUDE:??_C@_0BI@LHCLHJIJ@attach_controller_group?$AA@
@@ -605,6 +607,7 @@
 /INCLUDE:??_C@_0BO@BBAFNDJM@Set?5Lot?5Texture?5Mirroring?5?$CIM?$CJ?$AA@
 /INCLUDE:??_C@_0BO@BKKDDAP@g_water_treatment_plant_count?$AA@
 /INCLUDE:??_C@_0BO@CEBNLNMH@cGZFrameWork?3?3AbortiveQuit?$CI?$CJ?6?$AA@
+/INCLUDE:??_C@_0BO@CJJMIANI@?9?5microsoft?5internet?5explorer?$AA@
 /INCLUDE:??_C@_0BO@CLCDPGJC@resident?5has?5different?5wealth?$AA@
 /INCLUDE:??_C@_0BO@CMKIFFPE@g_nd_connection_present_power?$AA@
 /INCLUDE:??_C@_0BO@DEOFMOE@g_water_distressed_pipe_count?$AA@
@@ -1032,6 +1035,7 @@
 /INCLUDE:??_C@_0DL@KJEEMOEI@Could?5not?5create?5a?5attractor?5lis@
 /INCLUDE:??_C@_0DL@MDEGHLG@Attempt?5to?5set?5target?5to?5object?5@
 /INCLUDE:??_C@_0DL@NJJBDMIJ@EAGL64?5metal?5bin?5attachment?5for?5@
+/INCLUDE:??_C@_0DM@BAEEGOCN@Software?2Microsoft?2Windows?2Curre@
 /INCLUDE:??_C@_0DM@IBNADHNB@The?5lot?5you?5are?5trying?5to?5edit?5i@
 /INCLUDE:??_C@_0DM@OFGODNHE@EAGL240?5metal?5bin?5attachment?5for@
 /INCLUDE:??_C@_0DM@PAOLJNNN@?8buildingGUID?8?5was?5not?5specified@
@@ -1052,7 +1056,9 @@
 /INCLUDE:??_C@_0EA@LCJOHKEN@SimCity?54?5will?5run?5with?5the?5soft@
 /INCLUDE:??_C@_0EA@MKHKCPMH@Query?5cell?5?$CI?$CFd?0?5?$CFd?$CJ?3?5Piece?5Id?3?5?$CF@
 /INCLUDE:??_C@_0EA@NFGHEJMC@HKEY_LOCAL_MACHINE?2Software?2Maxi@
+/INCLUDE:??_C@_0EB@HDBAHLO@Software?2Microsoft?2Windows?2Curre@
 /INCLUDE:??_C@_0EB@HLGIHMGO@?6?6Reason?3?5The?5footprint?5was?5out?5@
+/INCLUDE:??_C@_0EB@KJFOKCDE@Software?2Microsoft?2Windows?2Curre@
 /INCLUDE:??_C@_0EC@GIJIIHPB@?$HM?5?5?5?5?5Want?5building?5capacity?5?$FL?$CFd@
 /INCLUDE:??_C@_0EC@KPANDMJB@?5?$CI?$CFd?0?5?$CFd?$CJ?5?$CFdx?$CFd?0?5existing?5capaci@
 /INCLUDE:??_C@_0ED@NONNPNNA@Failed?5to?5load?5the?5requested?5dll@
@@ -1127,6 +1133,7 @@
 /INCLUDE:??_C@_0L@BIOMIKL@IGZWinText?$AA@
 /INCLUDE:??_C@_0L@BKFMNHLP@EQZT1?$CD?$CD?$CD?$AN?6?$AA@
 /INCLUDE:??_C@_0L@BNLFMCNF@?$DMinternal?$DO?$AA@
+/INCLUDE:??_C@_0L@BOGFJKOE@?9?5netscape?$AA@
 /INCLUDE:??_C@_0L@BPOCIJNN@CellLayout?$AA@
 /INCLUDE:??_C@_0L@CDECIAFE@sortOffset?$AA@
 /INCLUDE:??_C@_0L@CDFLEEAM@end_strike?$AA@
@@ -1663,12 +1670,3 @@
 /INCLUDE:??_C@_0N@MAPDFHBD@filenamefont?$AA@
 /INCLUDE:??_C@_0N@MDJJJHMB@kernel32?4dll?$AA@
 /INCLUDE:??_C@_0N@MEPAMF@optionmoveto?$AA@
-/INCLUDE:??_C@_0N@MHGAJFCH@Plopped?5Bldg?$AA@
-/INCLUDE:??_C@_0N@MIBOGJKL@Content?9Base?$AA@
-/INCLUDE:??_C@_0N@MKDHLDGN@?5?5?5?5?5?5Uint8?5?$AA@
-/INCLUDE:??_C@_0N@MKMMNOO@ExecuteCheat?$AA@
-/INCLUDE:??_C@_0N@MNAPMPBC@terrainRepel?$AA@
-/INCLUDE:??_C@_0N@MNJHOOI@syntax?5error?$AA@
-/INCLUDE:??_C@_0N@MPEMAOAO@g_year_count?$AA@
-/INCLUDE:??_C@_0N@NAPIFJDI@GZWinFolders?$AA@
-/INCLUDE:??_C@_0N@NGOKNDEC@GetDirectory?$AA@

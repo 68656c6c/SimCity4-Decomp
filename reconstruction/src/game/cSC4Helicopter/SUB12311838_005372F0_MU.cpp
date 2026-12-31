@@ -26,7 +26,7 @@ struct cS3DVector3
 	cS3DVector3 Cross(const cS3DVector3 &o) const { return cS3DVector3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x); }
 	// A running sum in the order x, z, y, as in SetLength of matched 0059A820. The binary adds the squares in this order at 0x00537405,
 	// 0x00537508, 0x00537591 and 0x0053763D; at 0x005377C2 the order is z, y, x, so SetNormalized has its own sum.
-	float Length() const { float sum = x * x; sum += z * z; sum += y * y; return (float)sqrt(sum); }
+	float Length() const { float sum = x * x; sum += z * z; sum += y * y; return sqrtf(sum); }
 	void Normalize()
 	{
 		float inverse = g_one_b09b34 / Length();
@@ -34,7 +34,7 @@ struct cS3DVector3
 		y *= inverse;
 		z *= inverse;
 	}
-	__forceinline void SetNormalized(const cS3DVector3 &v) { *this = v; *this *= g_one_b09b34 / (float)sqrt(x * x + y * y + z * z); }
+	__forceinline void SetNormalized(const cS3DVector3 &v) { *this = v; *this *= g_one_b09b34 / sqrtf(x * x + y * y + z * z); }
 };
 extern const cS3DVector3 g_down_b09b58;   // 0x00B09B58
 struct cS3DQuaternion
@@ -53,7 +53,7 @@ struct cS3DQuaternion
 	}
 	void Normalize()
 	{
-		float inverse = 1.0f / (float)sqrt(Dot(*this));
+		float inverse = 1.0f / sqrtf(Dot(*this));
 		w *= inverse;
 		axis *= inverse;
 	}
@@ -81,8 +81,8 @@ struct cS3DQuaternion
 		else
 		{
 			axis.SetNormalized(from.Cross(to));
-			axis *= (float)sqrt((1.0f - cosine) * 0.5f);
-			w = (float)sqrt((1.0f + cosine) * 0.5f);
+			axis *= sqrtf((1.0f - cosine) * 0.5f);
+			w = sqrtf((1.0f + cosine) * 0.5f);
 		}
 	}
 };
@@ -113,15 +113,15 @@ struct cS3DMatrix3
 	}
 	__forceinline void SetRotation(const cS3DQuaternion &q)
 	{
-		float xx = 2.0f * (q[0] * q[0]);
-		float xy = 2.0f * (q[1] * q[0]);
-		float xz = 2.0f * (q[2] * q[0]);
-		float xw = 2.0f * (q[3] * q[0]);
-		float yy = 2.0f * (q[1] * q[1]);
-		float yz = 2.0f * (q[2] * q[1]);
-		float yw = 2.0f * (q[3] * q[1]);
-		float zz = 2.0f * (q[2] * q[2]);
-		float zw = 2.0f * (q[3] * q[2]);
+		float xx = q[0] * q[0] * 2.0f;
+		float xy = q[1] * q[0] * 2.0f;
+		float xz = q[2] * q[0] * 2.0f;
+		float xw = q[3] * q[0] * 2.0f;
+		float yy = q[1] * q[1] * 2.0f;
+		float yz = q[2] * q[1] * 2.0f;
+		float yw = q[3] * q[1] * 2.0f;
+		float zz = q[2] * q[2] * 2.0f;
+		float zw = q[3] * q[2] * 2.0f;
 		rows[0].x = 1.0f - (yy + zz); rows[0].y = xy - zw; rows[0].z = xz + yw;
 		rows[1].x = xy + zw; rows[1].y = 1.0f - (xx + zz); rows[1].z = yz - xw;
 		rows[2].x = xz - yw; rows[2].y = yz + xw; rows[2].z = 1.0f - (xx + yy);
@@ -163,8 +163,9 @@ struct cISC4VisualEffect
 	virtual void GetTransform(cS3DTransform *transform);    // +0x3c
 };
 inline const float &Min(const float &a, const float &b) { return b < a ? b : a; }
-// The working data of the interpolation. Class and size are inferred: the binary only shows the result at esp+0x4c and the target at
-// esp+0x5c. The pads give the frame of the binary; without them the function is further away (0.131).
+// The working data of the interpolation.
+// codegen-only: the class and its two pads are inferred. The binary shows one block of 60 bytes on the stack, with the result at +0x10
+// and the target at +0x20, and never touches the rest; the pads stand for members that are not known.
 struct cQuaternionBlend
 {
 	char pad_0x00[0x10];
@@ -216,5 +217,3 @@ void cSC4Helicopter::AI_AimSpotlight(const cS3DVector3 &target, float dt)
 	mSearchlightDirection = body->pose->transform.rotation.TransposedMultiply(mSearchlightDirection);
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 005372F0

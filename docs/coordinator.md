@@ -81,9 +81,12 @@ Decide when to stop in advance, and stop.
   clone family, callee, frame pattern) and give them to the next worker first.
 - **Negative results** go in the function's note (`./sc4 note`) and as a short
   negative in the rules file; they save the next worker its first variants.
-- **Steering is not a source.** A lever that only makes the compiler produce
-  the bytes (a dead use keeping a store, a meaningless cast) is flagged in the
-  submission, and the owner decides if it is acceptable.
+- **Steering is a match, not good structure.** Exact, proper C++ is a match
+  even if it needs a construct that is not idiomatic (an unused local, padding
+  for unknown members). Mark it `codegen-only:` in the source and say what is
+  inferred. It counts as a structural issue (rule `steer-code`) and is replaced
+  when a natural form is found; prefer the natural form. `volatile`, assembly
+  and per-file STL settings keep their own rules, and wrong logic is no match.
 - **Check your own workers' output** for errors rel cannot show (wrong vtable
   slots, wrong argument sources).
 

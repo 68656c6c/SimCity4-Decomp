@@ -43,9 +43,9 @@ struct cS3DMatrix3
 
 	__forceinline cS3DMatrix3() {}
 	void SetRow(int i, const cS3DVector3 &v) { rows[i] = v; }
-	// codegen-only: through SetRow, known only from the bytes
-	cS3DMatrix3 &operator=(const cS3DMatrix3 &o) { SetRow(0, o.rows[0]); SetRow(1, o.rows[1]); SetRow(2, o.rows[2]); return *this; }
+	cS3DMatrix3 &operator=(const cS3DMatrix3 &o) { rows[0] = o.rows[0]; rows[1] = o.rows[1]; rows[2] = o.rows[2]; return *this; }
 	__forceinline cS3DMatrix3(const cS3DVector3 &row0, const cS3DVector3 &row1, const cS3DVector3 &row2) { rows[0] = row0; rows[1] = row1; rows[2] = row2; }
+	void SetIdentity() { SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f)); SetColumn(1, cS3DVector3(0.0f, 1.0f, 0.0f)); SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f)); }
 	cS3DVector3 GetColumn(int i) const { return cS3DVector3(rows[0][i], rows[1][i], rows[2][i]); }
 	void SetColumn(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
 };
@@ -81,8 +81,18 @@ struct cS3DTransform
 	cS3DVector3 position;                                       // +0x28
 	float scale;                                                // +0x34
 
-	// codegen-only: every component of the position next to its column of the rotation, known only from the bytes
-	__forceinline cS3DTransform() : changeCount(0), flags(0)
+	__forceinline cS3DTransform()
+	{
+		rotation.SetIdentity();
+		scale = 1.0f;
+		position = cS3DVector3(0.0f, 0.0f, 0.0f);
+		flags = 0;
+		changeCount = 0;
+	}
+	// codegen-only: a constructor of its own for an identity with a scale, every component of the position next to its column of the
+	// rotation; inferred, known only from the bytes. With the default constructor, which is the one of 005AF390, two products have their operands
+	// the other way round.
+	__forceinline explicit cS3DTransform(float newScale) : changeCount(0), flags(0)
 	{
 		position.x = 0.0f;
 		rotation.SetColumn(0, cS3DVector3(1.0f, 0.0f, 0.0f));
@@ -91,6 +101,7 @@ struct cS3DTransform
 		position.z = 0.0f;
 		rotation.SetColumn(2, cS3DVector3(0.0f, 0.0f, 1.0f));
 		scale = 1.0f;
+		SetScale(newScale);
 	}
 	// codegen-only: assignments instead of an initialiser list, known only from the bytes
 	__forceinline cS3DTransform(const cS3DTransform &o) { changeCount = 0; rotation = o.rotation; position = o.position; scale = o.scale; flags = o.flags; }
@@ -299,8 +310,10 @@ private:
 #pragma code_seg(".text$005ACA30")
 void cSC4ModelBasedParticlesEffect::ComputeParticleTransform(tModelParticle *particle, float age, float scale, cS3DVector3 *position, cS3DTransform &transform)
 {
-	cS3DTransform local;
-	local.SetScale(scale);
+	// codegen-only: four locals that nothing reads (four or five fit, no other number from 0 to 9); found by trial, known only from
+	// the bytes. They leave no code but turn the operands of the products behind them.
+	float unread0 = age, unread1 = age, unread2 = age, unread3 = age;
+	cS3DTransform local(scale);
 	if (mDescription->emitterType >= 2 && mDescription->emitterType <= 4)
 	{
 		cS3DMatrix3 orientation;
@@ -363,4 +376,3 @@ void cSC4ModelBasedParticlesEffect::ComputeParticleTransform(tModelParticle *par
 	mBounds.Add(transform.position);
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6

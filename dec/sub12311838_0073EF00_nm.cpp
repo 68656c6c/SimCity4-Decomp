@@ -3,40 +3,10 @@
 #include <math.h>
 #pragma intrinsic(sqrt)
 #include "gzcom.h"
-
-struct cVector3
-{
-	float x, y, z;
-	cVector3() {}
-	cVector3(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
-	void Set(float newX, float newY, float newZ)
-	{
-		x = newX;
-		y = newY;
-		z = newZ;
-	}
-	cVector3 &operator=(const cVector3 &other)
-	{
-		x = other.x;
-		y = other.y;
-		z = other.z;
-		return *this;
-	}
-	cVector3 &operator*=(float scale)
-	{
-		x *= scale;
-		y *= scale;
-		z *= scale;
-		return *this;
-	}
-	cVector3 &operator+=(const cVector3 &other)
-	{
-		x += other.x;
-		y += other.y;
-		z += other.z;
-		return *this;
-	}
-};
+#include "cRZAutoRefCount.h"
+#include "cS3DVector3.h"
+#include "cRZTimer.h"
+#include "SC4CellRegion.h"
 
 struct cTerrainVertex
 {
@@ -48,7 +18,7 @@ struct cWaterCell
 	float meanDepth;      // +0x00, of both steps; the depth that the rest of the game reads
 	float source;         // +0x04
 	float depth[2];       // +0x08, old and new step
-	cVector3 velocity;    // +0x10
+	cS3DVector3 velocity;    // +0x10
 	float sediment;       // +0x1c
 	float field_0x20;
 	float GetSpeed() const { return sqrtf(velocity.x * velocity.x + velocity.y * velocity.y + velocity.z * velocity.z); }
@@ -75,8 +45,8 @@ public:
 	uint32_t mWidth;             // +0x28
 	uint32_t mDepth;             // +0x2c
 	char pad_0x30[0x3c];
-	cTerrainVertex *mVertices;   // +0x6c
-	char pad_0x70[0xc];
+	std::vector<cTerrainVertex> mVertices;   // +0x6c
+	char pad_0x78[4];
 	float mSeaLevel;             // +0x7c
 	char pad_0x80[4];
 	int mNeighborOffsets[8];     // +0x84
@@ -92,31 +62,12 @@ extern cISC4City *gCity;   // 0x00B43CEC
 #undef SLOT4
 #undef SLOT16
 
-class cSpinTimer
-{
-public:
-	cSpinTimer(int kind);   // 0x0088FEDF
-	~cSpinTimer();          // 0x00A6D837 (empty)
-	void Restart();         // 0x008905C4
-private:
-	char pad_0x00[0x18];
-};
-
 class cFloatVector : public std::vector<float>
 {
 public:
 	void Resize(uint32_t count, const float &value);   // 0x00464130
 	void Resize(uint32_t count) { Resize(count, 0.0f); }
 };
-struct cCellRect
-{
-	int left, top, right, bottom;
-};
-struct cSC4CellRegion
-{
-	cCellRect bounds;   // the cells follow
-};
-
 struct cNeighborFlows
 {
 	float values[8];
@@ -152,13 +103,12 @@ private:
 	}
 
 	char pad_0x00[0x14];
-	cSTETerrain *mTerrain;     // +0x14
-	cWaterCell *mCells;        // +0x18
-	char pad_0x1c[8];
+	cRZAutoRefCount<cSTETerrain> mTerrain;     // +0x14
+	std::vector<cWaterCell> mCells;   // +0x18
 	cFloatVector mFlowMarks;   // +0x24
 	char pad_0x30[8];
 	int mCurrent;              // +0x38, which of the two depths is the old one
-	cSC4CellRegion *mRegion;   // +0x3c
+	SC4CellRegion<int32_t> *mRegion;   // +0x3c
 };
 
 // Water that wants to flow over the edge in one direction, and what it adds to the flow vector.
@@ -188,13 +138,13 @@ private:
 #pragma code_seg(".text$0073EF00")
 void cSTESurfaceWater::Simulate()
 {
-    cSpinTimer timer(4);
-    timer.Restart();
+    cRZTimer timer(4);
+    timer.Start();
     int current = mCurrent;
     int next = 1 - current;
     if (mFlowMarks.empty())
         mFlowMarks.Resize(mTerrain->mDepth * mTerrain->mWidth);
-    cCellRect *area = &mRegion->bounds;
+    SC4Rect<int32_t> *area = &mRegion->mBounds;
     for (int x = area->left; x <= area->right; x++)
     {
         for (int z = area->top; z <= area->bottom; z++)
@@ -224,9 +174,9 @@ void cSTESurfaceWater::Simulate()
             {
                 uint8_t mask = mTerrain->GetNeighborFlags(x, z);
                 float total = depth;
-                cVector3 flow(0.0f, 0.0f, 0.0f);
+                cS3DVector3 flow(0.0f, 0.0f, 0.0f);
                 float drop;
-                cVector3 slope;   // one object for all directions: a single group of slots
+                cS3DVector3 slope;   // one object for all directions: a single group of slots
                 cNeighborFlows drops;
                 FLOW_TO_NEIGHBOR(open0, 0, -16.0f, 0.0f)
                 FLOW_TO_NEIGHBOR(open1, 1, -16.0f, -16.0f)
@@ -237,7 +187,7 @@ void cSTESurfaceWater::Simulate()
                 FLOW_TO_NEIGHBOR(open6, 6, 0.0f, 16.0f)
                 FLOW_TO_NEIGHBOR(open7, 7, -16.0f, 16.0f)
                 if (flow.x == 0.0f && (flow.z == 0.0f || !(flow.y < 0.0f)))
-                    cell.velocity = cVector3(0.0f, 0.0f, 0.0f);
+                    cell.velocity = cS3DVector3(0.0f, 0.0f, 0.0f);
                 else
                 {
                     double zz = flow.z * flow.z;
@@ -334,5 +284,5 @@ void cSTESurfaceWater::Simulate()
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6
 // improves: 0073EF00
-// submitted: ploppable-llama
+// submitted: ploppable-llama; model claude-opus-5-6
 // improves: 0073EF00

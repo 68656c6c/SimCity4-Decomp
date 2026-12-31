@@ -140,3 +140,14 @@ isolating test compile unless marked plausible. Machine-readable index: work/coo
 - Symptom: a near miss of a few rows (order of two reloads, one load, a few expanded destructors) in a draft with its own smart pointer, allocator, rectangle or string.
 - Fix: include all shared headers that fit together, then check. Each one alone may change nothing (00468410).
 - Examples: 00468410 006A3ED0 00806FA0. Not always: 006DD380 and 0047CF90 keep their rows.
+
+## 30. When cl expands an inline library body: the block frequency decides
+- Symptom: the same constructor or `erase()` is expanded in one place and called in another (default constructor of cRZString, std::string::erase).
+- cl estimates how often a block runs and expands the body above a limit that depends on the body (for the cRZString constructor between 1/8 and 1/4).
+- Each enclosing if, each && term, else arm, early return and goto in front halves the estimate. || does not, nor does an if that has ended.
+- A while loop around it raises the estimate about 10 times, a counted for loop about 4 times. Code behind a for loop is raised 4 times (8 with && in the
+  condition or a break); behind while, do and for (;;) it is not.
+- There is also a limit on the number (36 of 64 copies in one function). A __forceinline body is judged by its own conditions only.
+- No effect: size of the caller, derived or member object, by-value or default argument, ?:.
+- The factors are fitted to about 320 generated functions without EH, not read from the compiler.
+- Fix: count the conditions and loops around the place in the original, then look for the one that is missing or too many. Example: 004F44C0.

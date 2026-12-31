@@ -533,6 +533,7 @@
 00000000 X ??$__destroy_aux@PAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@YAXPAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@0ABU__false_type@0@@Z
 00000000 X ??$__destroy_aux@PAV?$cSndRef@VcITrackPropMap@@@@@_STL@@YAXPAV?$cSndRef@VcITrackPropMap@@@@0ABU__false_type@0@@Z
 00000000 X ??$__destroy_aux@PAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@_STL@@@_STL@@YAXPAV?$list@UPropSlot_6F_006F3330@@V?$allocator@UPropSlot_6F_006F3330@@@_STL@@@0@0ABU__false_type@0@@Z
+00000000 X ??$__destroy_aux@PAV?$list@UsPropPlace@@V?$allocator@UsPropPlace@@@_STL@@@_STL@@@_STL@@YAXPAV?$list@UsPropPlace@@V?$allocator@UsPropPlace@@@_STL@@@0@0ABU__false_type@0@@Z
 00000000 X ??$__destroy_aux@PAV?$set@IU?$less@I@_STL@@V?$allocator@I@2@@_STL@@@_STL@@YAXPAV?$set@IU?$less@I@_STL@@V?$allocator@I@2@@0@0ABU__false_type@0@@Z
 00000000 X ??$__destroy_aux@PAV?$tSharedRef_00806640@UcS3DIndexList_00806640@@@@@_STL@@YAXPAV?$tSharedRef_00806640@UcS3DIndexList_00806640@@@@0ABU__false_type@0@@Z
 00000000 X ??$__destroy_aux@PAV?$tSharedRef_00806640@UcS3DMaterial_00806640@@@@@_STL@@YAXPAV?$tSharedRef_00806640@UcS3DMaterial_00806640@@@@0ABU__false_type@0@@Z
@@ -3449,6 +3450,7 @@
 00000000 X ??0cSC4ResponseCurve_00700510@@QAE@XZ
 00000000 X ??0cSC4ResponseCurve_0071F830@@QAE@XZ
 00000000 X ??0cSC4RuleParser_007CFE10@@QAE@XZ
+00000000 X ??0cSC4SimFireCrew@@QAE@PAVcSC4FireTruck@@@Z
 00000000 X ??0cSC4SimGridFloat_0073FE70@@QAE@I@Z
 00000000 X ??0cSC4SimGridSint16_0068ECF0@@QAE@I@Z
 00000000 X ??0cSC4SituationUIImageWinProc_0052CC50@@QAE@H@Z
@@ -5511,6 +5513,7 @@
 00000000 X ??2cSC4PylonOccupant_0046B060@@SAPAXI@Z
 00000000 X ??2cSC4RegionalConnection_004AC5B0@@SAPAXI@Z
 00000000 X ??2cSC4RuleParser_007CFE10@@SAPAXI@Z
+00000000 X ??2cSC4SimFireCrew@@SAPAXI@Z
 00000000 X ??2cSC4SituationUIImageWinProc_0052CC50@@SAPAXI@Z
 00000000 X ??2cSC4StringSpecificationOccupantFilter_005C8830@@SAPAXI@Z
 00000000 X ??2cSC4TextDecalOccupant_004BD890@@SAPAXI@Z
@@ -7878,6 +7881,7 @@
 00000000 X ?ApplyStateBlock@cNullDevice7@nSGLDX7@@UAGJI@Z
 00000000 X ?ApplyStateEffectToModels_00494390@cSC4ModelMaker_00494390@@QAE_NPAUcISC4Occupant_00494390@@IHH@Z
 00000000 X ?ApplyTrafficToDestination@cSC4TrafficSimulator@@AAEXIFFEE@Z
+00000000 X ?ApplyWarp@@YAXMABV?$vector@UtWarpWave@@V?$allocator@UtWarpWave@@@_STL@@@_STL@@PAUcS3DVector3@@@Z
 00000000 X ?ApplyWarp_005AC200@@YAXMABV?$vector@UtWarpWave_005AC200@@V?$allocator@UtWarpWave_005AC200@@@_STL@@@_STL@@PAUcS3DVector3@@@Z
 00000000 X ?ApplyWaterErosionBrush@cSTETerrain_0074D730@@AAEXPAUtBrushContext_0074D730@@HPAUtCellRect@@@Z
 00000000 X ?Apply_004FA180@G115V_004FA550@@QAEXXZ
@@ -9979,6 +9983,7 @@
 00000000 X ?CollectMessages_0041F2D0@cSC4AdvisorUIAdvisorWinProc_0041F2D0@@QAEXPAVcISC4Advisor@@@Z
 00000000 X ?CollectNetworkCells_00529680@cSC4CitySituationManager_00529680@@QAEXUtNetworkCell_00529680@@EHPAI@Z
 00000000 X ?CollectTypes_0068AE30@cSCByteTypeEntryView_0068AE30@@QAEXXZ
+00000000 X ?CollectWindowTitle@@YGHPAXPAV?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@@Z
 00000000 X ?Collect_0052BD30@CsSituation_0052BD30@@QAEDHPAV?$hash_set@PAUCsOcc_0052BD30@@UCsPtrHash_0052BD30@@U?$equal_to@PAUCsOcc_0052BD30@@@_STL@@V?$allocator@PAUCsOcc_0052BD30@@@4@@_STL@@@Z
 00000000 X ?Collide@cSC4Vehicle_005603F0@@QAEXUcS3DVector3@@MPAUtAutomataStatePlayerDrive_005603F0@@PAUtAutomataPlayerDriveParams_005603F0@@@Z
 00000000 X ?CollideWithBuildings_005B9790@cSC4ParticlesEffect_005B9790@@AAEXPAUcParticle_005B9790@@@Z
@@ -10534,6 +10539,7 @@
 00000000 X ?CreateException_005C8830@@YAXPAVcRZString@@PAX@Z
 00000000 X ?CreateFerryCourses_00570DF0@cSC4WatercraftManager_00570DF0@@IAEXU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant@@@@UcOccupantHash_00570DF0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant@@@@UcFerryStation_00570DF0@@@_STL@@@2@@_STL@@PAUcFerryTripInfo_00570DF0@@PAUcFerryCourse_00570DF0@@2@Z
 00000000 X ?CreateFerryStruct@cSC4WatercraftManager_005736A0@@IAEXU?$_Ht_iterator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcOccupantHash_005736A0@@U?$_Select1st@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@U?$equal_to@V?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@@2@V?$allocator@U?$pair@$$CBV?$cRZAutoRefCount@VcISC4Occupant_005736A0@@@@UcFerryStation_005736A0@@@_STL@@@2@@_STL@@PAUcFerryTripInfo_005736A0@@PAUFerryStationInformation_005736A0@@2@Z
+00000000 X ?CreateFireCrew@cSC4FireTruck@@QAEXXZ
 00000000 X ?CreateFloor_0064C6C0@PPO_0064C6C0@@QAEXXZ
 00000000 X ?CreateFloor_0064C800@PPOccData_0064C800@@QAEXXZ
 00000000 X ?CreateFloor_0064bfd0@PPOuter@@QAEXXZ
@@ -21317,6 +21323,7 @@
 00000000 X ?GetFillColorPacked@cGZWin_007BE4E0@@UAEIXZ
 00000000 X ?GetFillColorRGB@cGZWin@@UAEXAAE00@Z$F
 00000000 X ?GetFillColorRGB@cGZWin_007BE4E0@@UAEXAAE00@Z
+00000000 X ?GetFireCount@cSC4FireTruck@@QAEXAAH0@Z
 00000000 X ?GetFireInstance_00579AE0@cSC4DisasterManagerFire_00579AE0@@UAEPAVcISC4DisasterInstance_00579AE0@@XZ
 00000000 X ?GetFirstColor_007A2080@@YAHH@Z
 00000000 X ?GetFirstRatingText_00437D10@@YAXMAAVcRZString@@@Z
@@ -22436,6 +22443,7 @@
 00000000 X ?GetToken@cSC4FileTokenizer_00623020@@QAEPBDXZ
 00000000 X ?GetTop@LuaB@@QAEHXZ
 00000000 X ?GetTop@LuaB_00880570@@QAEHXZ
+00000000 X ?GetToxicSpillCount@cSC4FireTruck@@QAEXAAH0@Z
 00000000 X ?GetTract@Grid516_00516720@@QAEPAPAULN516_00516720@@MM@Z
 00000000 X ?GetTractByWorldPos@C2Grid_00516530@@QAEPAUC2List_00516530@@MM@Z
 00000000 X ?GetTractByWorldPos@Grid16_00516410@@QAEPAV?$list@PAUObj16_00516410@@V?$allocator@PAUObj16_00516410@@@_STL@@@_STL@@MM@Z
@@ -25652,6 +25660,9 @@
 00000000 X ?OperatorDelete_0048F380@@YAXPAX@Z
 00000000 X ?OperatorNew_0048F380@@YAPAXI@Z
 00000000 X ?OrderCells_0049D8B0@cSC4OccupantManager_0049D8B0@@QAEXPAH000@Z
+00000000 X ?OrientAlongX@@YAXABUcS3DVector3@@AAUcS3DMatrix3@@@Z
+00000000 X ?OrientAlongY@@YAXABUcS3DVector3@@AAUcS3DMatrix3@@@Z
+00000000 X ?OrientAlongZ@@YAXABUcS3DVector3@@AAUcS3DMatrix3@@@Z
 00000000 X ?Other@G13E@@QAEEXZ
 00000000 X ?Other@G75_00574830@@QAEXPAXH@Z
 00000000 X ?Other@G82_00443930@@QAEXPAUG82T_00443930@@@Z
@@ -28054,6 +28065,7 @@
 00000000 X ?ReadRect_5da550_005E10B0@@YAXPAUSt5e_005E10B0@@PAUR5e_005E10B0@@@Z
 00000000 X ?ReadRef_5D9730_0050DFD0@@YA_NPAUcIGZIStream_50DF_0050DFD0@@IPAPAXH@Z
 00000000 X ?ReadRegionTunables_00498750@cSC4Nation_00498750@@QAEXXZ
+00000000 X ?ReadRegistryString@cGZHttpService@@QAE?AVcRZString@@PAXABVcIGZString@@@Z
 00000000 X ?ReadRegistry_005C8830@@YA_NPAVcRZString@@0@Z
 00000000 X ?ReadReply@cFTPConnection@@AAE_NPAH0PA_N@Z
 00000000 X ?ReadReply@cGZFTPClient@@AAE_NPAH0@Z
@@ -28952,6 +28964,7 @@
 00000000 X ?ReleaseCurrentTexture_00604690_0046D810@@YAXPAXH@Z
 00000000 X ?ReleaseDeviceResources_00888F50@cGDriver@nSGLDX7@@QAEXXZ
 00000000 X ?ReleaseEaxProbe_00869CD0@@YAXXZ
+00000000 X ?ReleaseFireCrew@cSC4FireTruck@@QAEXXZ
 00000000 X ?ReleaseHideGameSegments_00A79384_00A79384@@YAXXZ
 00000000 X ?ReleaseLoadedTerrainTextures_0075BEE0@cSTETerrainView3D_0075BEE0@@SAXXZ
 00000000 X ?ReleaseMouse99BE1E@SubObj@@QAEXXZ
@@ -29907,6 +29920,7 @@
 00000000 X ?Sel_0079BA40@G1748F_79BA40_0079BA40@@QAEXH@Z
 00000000 X ?Select@cSC4AdviceWin_00775BE0@@QAEXH@Z
 00000000 X ?SelectAdvisor_0041F830@cSC4AdvisorUIAdvisorWinProc_0041F830@@QAEXH@Z
+00000000 X ?SelectAndCreateProp@cSC4PropDeveloper@@QAE_NPAUsPropPlace@@H@Z
 00000000 X ?SelectFrame@cFSHFile_00800860@@QAE_NI@Z
 00000000 X ?SelectOption@GV@@QAEXI@Z
 00000000 X ?SelectPositions_004E6340@cSC4AudioAmbienceLayer_004E6340@@QAEXPAV?$list@UcS3DVector3@@V?$allocator@UcS3DVector3@@@_STL@@@_STL@@HPAUcS3DVector3@@PAH@Z
@@ -30306,6 +30320,7 @@
 00000000 X ?SetDirectory@cRZCrashReporter@@QAEXABVcRZString@@@Z
 00000000 X ?SetDirectory@cSC4PluginLoader@@QAE_NABVcIGZString@@@Z
 00000000 X ?SetDirtyRect@cSTETerrain_0075F4A0@@QAEXPBUtVertexRect_0075F4A0@@H@Z
+00000000 X ?SetDispatchState@cSC4EmergencyVehicle@@UAEXI@Z
 00000000 X ?SetDocument@cHTMLDocument@@UAE_NABVcRZString@@@Z
 00000000 X ?SetDone@G994_Player@@QAEXPAXI@Z
 00000000 X ?SetDrawAttributes_005D5D70_005D5D70@D_5D5D70_005D5D70_005D5D70@@$4PPPPPPPM@A@AEHH@Z
@@ -31216,6 +31231,7 @@
 00000000 X ?Setup@cDXContext@nSGLDX7@@QAEJH_N0PAUHWND__@@HHHH@Z
 00000000 X ?Setup@cIView_00565A10@@QAEXXZ
 00000000 X ?Setup@cTileGrid_00991440@@QAEXABUcTileSize_00991440@@HHH@Z
+00000000 X ?SetupFireCrew@cSC4SimFireCrew@@QAEXXZ
 00000000 X ?SetupFrameCounter_0044C320@@YA_NXZ
 00000000 X ?SetupGraphics_00452360@cSC4App_00452360@@QAEX_N@Z
 00000000 X ?SetupLotConfigurationList_0047ebb0_00480460@Chooser845d_00480460@@QAEXXZ
@@ -34074,11 +34090,13 @@
 00000000 X ?_M_fill_assign@?$deque@PAUOcc_6CD120_006CD120@@V?$allocator@PAUOcc_6CD120_006CD120@@@_STL@@@_STL@@QAEXIABQAUOcc_6CD120_006CD120@@@Z
 00000000 X ?_M_fill_assign@?$vector@EV?$allocator@E@_STL@@@_STL@@QAEXIABE@Z
 00000000 X ?_M_fill_assign@?$vector@HV?$allocator@H@_STL@@@_STL@@QAEXIABH@Z
+00000000 X ?_M_fill_assign@?$vector@IV?$allocator@I@_STL@@@_STL@@QAEXIABI@Z
 00000000 X ?_M_fill_assign@?$vector@MV?$allocator@M@_STL@@@_STL@@QAEXIABM@Z
 00000000 X ?_M_fill_assign@?$vector@PAUN_006D88B0_006D88B0@@V?$allocator@PAUN_006D88B0_006D88B0@@@_STL@@@_STL@@QAEXIABQAUN_006D88B0_006D88B0@@@Z
 00000000 X ?_M_fill_assign@?$vector@PAUPNode4A0_004A01C0@@V?$allocator@PAUPNode4A0_004A01C0@@@_STL@@@_STL@@QAEXIABQAUPNode4A0_004A01C0@@@Z
 00000000 X ?_M_fill_assign@?$vector@PAXV?$allocator@PAX@_STL@@@_STL@@QAEXIABQAX@Z
 00000000 X ?_M_fill_assign@?$vector@UtEdgeTraffic_0071E7E0@@V?$allocator@UtEdgeTraffic_0071E7E0@@@_STL@@@_STL@@QAEXIABUtEdgeTraffic_0071E7E0@@@Z
+00000000 X ?_M_fill_assign@?$vector@V?$list@UsPropPlace@@V?$allocator@UsPropPlace@@@_STL@@@_STL@@V?$allocator@V?$list@UsPropPlace@@V?$allocator@UsPropPlace@@@_STL@@@_STL@@@2@@_STL@@QAEXIABV?$list@UsPropPlace@@V?$allocator@UsPropPlace@@@_STL@@@2@@Z
 00000000 X ?_M_fill_insert@?$list@HV?$allocator@H@_STL@@@_STL@@QAEXU?$_List_iterator@HU?$_Nonconst_traits@H@_STL@@@2@IABH@Z
 00000000 X ?_M_fill_insert@?$list@JU?$GAl14_004EA390@J@@@_STL@@QAEXU?$_List_iterator@JU?$_Nonconst_traits@J@_STL@@@2@IABJ@Z
 00000000 X ?_M_fill_insert@?$vector@CV?$allocator@C@_STL@@@_STL@@QAEXPACIABC@Z

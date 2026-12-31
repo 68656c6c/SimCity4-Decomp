@@ -5543,3 +5543,6 @@ date	function	new	original	grade
 2026-12-31	00468410	cSC4Demolition::DemolishRegion	cSC4Demolition::DemolishRegion	certain
 2026-12-31	004CE8A0	cSC4ViewInputControlQuery::DescribeCell	cSC4ViewInputControlQuery::DescribeCell	certain
 2026-12-31	004F2D70	cSC4AudioPreferencesWinProc::IsSongEnabled	cSC4AudioPreferencesWinProc::IsSongEnabled	certain
+2026-12-31	005336C0	cSC4FireTruck::SetDispatchState	cSC4FireTruck::SetDispatchState	certain
+2026-12-31	005372F0	cSC4Helicopter::AI_AimSpotlight	cSC4Helicopter::AI_AimSpotlight	certain
+2026-12-31	006F4080	cSC4PropDeveloper::UpdateTract	cSC4PropDeveloper::UpdateTract	certain

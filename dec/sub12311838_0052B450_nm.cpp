@@ -2,31 +2,19 @@
 // Chooses the cells a disaster starts on: walks outwards from its position over a ring of cells and takes the
 // first group of matching cells with an acceptable size.
 #include <hash_set>
+#include "gzcom.h"
+#include "cS3DVector3.h"
+#include "SC4Rect.h"
+#include "SC4Point.h"
 
 extern float gUnsetComponent_00B227E0;      // fill value of an unset vector component
 
-struct cS3DVector3
-{
-	float x, y, z;
-	cS3DVector3() : x(gUnsetComponent_00B227E0), y(gUnsetComponent_00B227E0), z(gUnsetComponent_00B227E0) {}
-};
-
-struct cCell
-{
-	unsigned short x, z;
-	cCell(int cellX, int cellZ) : x((unsigned short)cellX), z((unsigned short)cellZ) {}
-	cCell(const cCell &other) : x(other.x), z(other.z) {}
-};
-inline bool operator==(const cCell &a, const cCell &b) { return a.x == b.x && a.z == b.z; }
-struct cCellHash { size_t operator()(const cCell &cell) const { return ((unsigned)cell.z << 16) | cell.x; } };
+typedef SC4Point<uint16_t> cCell;
+inline bool operator==(const cCell &a, const cCell &b) { return a.x == b.x && a.y == b.y; }
+struct cCellHash { size_t operator()(const cCell &cell) const { return ((unsigned)cell.y << 16) | cell.x; } };
 typedef std::hash_set<cCell, cCellHash> tCellSet;
 
-struct cCellRect
-{
-	cCellRect(int newLeft, int newTop, int newRight, int newBottom) : left(newLeft), top(newTop), right(newRight), bottom(newBottom) {}
-	bool ContainsInclusive(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
-	int left, top, right, bottom;
-};
+typedef SC4Rect<int32_t> cCellRect;
 
 // Walks over the cells around a start cell in growing rings.
 class cCellSpiralIterator
@@ -85,7 +73,7 @@ void cCellSpiralIterator::Reset(int startX, int startZ)
 	}
 	sidesOutside = 0;
 	state = 0;
-	if (!range.ContainsInclusive(startX, startZ))
+	if (!range.Contains(startX, startZ))
 	{
 		state = 2;
 		sidesOutside = 0xf;
@@ -306,7 +294,7 @@ void cSC4DisasterTarget_0052B450::ChooseCells()
 	if (minCount > maxCount)
 		minCount = maxCount;
 
-	cS3DVector3 position;
+	cS3DVector3 position(gUnsetComponent_00B227E0);
 	source->GetPosition(position);
 	int startX, startZ;
 	city->PositionToCell(position.x, position.z, startX, startZ);
@@ -354,7 +342,7 @@ void cSC4DisasterTarget_0052B450::ChooseCells()
 				if (grid->GetValue(cellX, cellZ) == zone && !gCellQuery->IsCellExcluded(cellX, cellZ)
 					&& (!withoutNetwork || !networkManager->GetNetworkInfo(cellX, cellZ)))
 				{
-					found.insert(cCell(cellX, cellZ));
+					found.insert(cCell((uint16_t)cellX, (uint16_t)cellZ));
 					count++;
 				}
 				else
@@ -385,3 +373,5 @@ void cSC4DisasterTarget_0052B450::ChooseCells()
 // improves: 0052B450
 // needs-merge-with: src/game/SpiralIterator/GM230_00440850_M.cpp
 // needs-merge-with: src/game/SpiralIterator/GM230_00440850_M.cpp src/game/SpiralIterator/SUB12270351_0043FE10_MU.cpp
+// submitted: ploppable-llama; model claude-opus-5-6
+// improves: 0052B450

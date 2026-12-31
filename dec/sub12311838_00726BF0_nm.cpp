@@ -1,11 +1,9 @@
 #include <algorithm>
 #include <vector>
 
-typedef unsigned char uint8_t;
-typedef signed char int8_t;
-typedef unsigned int uint32_t;
+#include "gzcom.h"
+#include "cS3DVector2.h"
 
-#define V4(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
 extern float gUnsetComponent;                             // 0x00B4B384, fill value of an unset vector component
 
@@ -17,55 +15,10 @@ struct cS3DVector3
 	float Dot(const cS3DVector3 &v) const { return x * v.x + y * v.y + z * v.z; }
 };
 
-struct cCellRect
-{
-	uint32_t left, top, right, bottom;
-};
-
-class cISTETerrain
-{
-public:
-	V4(0)
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual int CellCountX();                          // +0x1c
-	virtual int CellCountZ();                          // +0x20
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual float GetAltitudeAtVertex(uint32_t x, uint32_t z);  // +0x38
-	virtual void GetAltitudes(const cCellRect &cells, float *heights, int, int);   // +0x3c
-	V4(4) V4(5) V4(6)
-	virtual void GetVertexNormal(uint32_t x, uint32_t z, cS3DVector3 &normal);         // +0x70
-	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
-	virtual void vfn_0x80(); virtual void vfn_0x84();
-	virtual bool CellHasWater(uint32_t x, uint32_t z);   // +0x88
-};
-
-class cRZMessage2Standard
-{
-public:
-	static void *operator new(size_t size);               // 0x009133DA
-	cRZMessage2Standard();                                // 0x009134D6
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void SetType(uint32_t type);                  // +0x14
-	virtual void vfn_0x18(); virtual void vfn_0x1c();
-	V4(2)
-	virtual void SetVoid1(void *value);                   // +0x30
-	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	V4(4) V4(5) V4(6) V4(7)
-	virtual void vfn_0x80();
-	virtual void SetIGZUnknown(void *sender);                 // +0x84
-	char pad_0x04[0x28];
-};
-
-class cIGZMessageServer2
-{
-public:
-	V4(0)
-	virtual bool MessagePost(cRZMessage2Standard *message, int);   // +0x10
-};
+#include "cISTETerrain.h"
+#include "SC4Rect.h"
+#include "cRZMessage2Standard.h"
+#include "cIGZMessageServer2.h"
 extern cIGZMessageServer2 *gMessageServer;                // 0x00B43CCC
 
 typedef std::vector<uint8_t> cMoistureRow;
@@ -78,14 +31,12 @@ inline int RoundToInt(float value)
 	return reinterpret_cast<int &>(value) - 0x4b400000;
 }
 
-class cSC4WeatherSimulator   // TODO(layout): only the members used here
+#include "cISC4WeatherSimulator.h"
+
+class cSC4WeatherSimulator : public cISC4WeatherSimulator   // TODO(layout): only the members used here
 {
 public:
-	V4(0) V4(1) V4(2) V4(3) V4(4)
-	virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual float GetAmbientWind(float *direction);       // +0x58
-
-	void SimulateMoisture(const cCellRect &area);
+	void SimulateMoisture(const SC4Rect<uint32_t> &area);
 
 	char pad_0x04[0x24];
 	cISTETerrain *terrain;                                // +0x28
@@ -122,7 +73,7 @@ inline float WeightedSum(const float *p)
 }
 
 #pragma code_seg(".text$00726BF0")
-void cSC4WeatherSimulator::SimulateMoisture(const cCellRect &area)
+void cSC4WeatherSimulator::SimulateMoisture(const SC4Rect<uint32_t> &area)
 {
 	terrain->CellCountX();
 	terrain->CellCountZ();
@@ -157,11 +108,7 @@ void cSC4WeatherSimulator::SimulateMoisture(const cCellRect &area)
 	{
 		for (x = left4; x < right4; ++x)
 		{
-			cCellRect column;
-			column.left = x;
-			column.top = top4;
-			column.right = x;
-			column.bottom = bottom4 - 1;
+			SC4Rect<int32_t> column(x, top4, x, bottom4 - 1);
 			terrain->GetAltitudes(column, &heights[x * countZ + top4], 1, 1);
 		}
 		for (x = left2; x < right2; ++x)
@@ -237,7 +184,7 @@ void cSC4WeatherSimulator::SimulateMoisture(const cCellRect &area)
 
 	int flatMoisture = RoundToInt(baseMoisture * 255.0f);
 	int valley = std::max<int>(0, std::min<int>(RoundToInt(valleyMoisture * 255.0f) + flatMoisture, 255));
-	float wind[2];
+	cS3DVector2 wind;
 	GetAmbientWind(wind);
 	for (x = left2; x < right2; ++x)
 	{
@@ -268,7 +215,7 @@ void cSC4WeatherSimulator::SimulateMoisture(const cCellRect &area)
 					if ((curveX < 0.0f || curveZ < 0.0f) && height > smoothHeight)
 					{
 						// on a ridge: dry or wet by how the slope faces the wind
-						cS3DVector3 windVector(wind[0], 0.0f, wind[1]);
+						cS3DVector3 windVector(wind.x, 0.0f, wind.y);
 						cS3DVector3 normal;
 						terrain->GetVertexNormal(cellX, cellZ, normal);
 						int value = RoundToInt(flatMoisture - normal.Dot(windVector) * windEffect);
@@ -320,10 +267,12 @@ void cSC4WeatherSimulator::SimulateMoisture(const cCellRect &area)
 	message->AddRef();
 	message->SetType(0x9b6d58e);
 	message->SetVoid1(this);
-	message->SetIGZUnknown(this);
-	gMessageServer->MessagePost(message, 0);
+	message->SetIGZUnknown(static_cast<cISC4WeatherSimulator *>(this));
+	gMessageServer->MessagePost(message, false);
 	message->Release();
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6
+// improves: 00726BF0
+// submitted: ploppable-llama; model claude-opus-5-6
 // improves: 00726BF0

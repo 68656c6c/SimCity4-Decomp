@@ -1,3 +1,6 @@
+/INCLUDE:?insert@?$vector@GV?$allocator@G@_STL@@@_STL@@QAEPAGPAGABG@Z
+/INCLUDE:?insert@?$vector@IU?$A@I$00@@@_STL@@QAEPAIPAI@Z
+/INCLUDE:?insert@?$vector@U?$S@$06@@U?$A@U?$S@$06@@$03@@@_STL@@QAEPAU?$S@$06@@PAU3@@Z
 /INCLUDE:?insert@?$vector@U?$pair@II@_STL@@V?$allocator@U?$pair@II@_STL@@@2@@_STL@@QAEPAU?$pair@II@2@PAU32@ABU32@@Z
 /INCLUDE:?insert@?$vector@UE361e@@V?$allocator@UE361e@@@_STL@@@_STL@@QAEPAUE361e@@PAU3@ABU3@@Z
 /INCLUDE:?insert@?$vector@UG228_Pt@@V?$allocator@UG228_Pt@@@_STL@@@_STL@@QAEPAUG228_Pt@@PAU3@ABU3@@Z
@@ -1231,7 +1234,3 @@
 /INCLUDE:?m00669240@?$gthkDE4@$0A@@@WOE@AEXXZ
 /INCLUDE:?m00669270@?$gthkDE4@$0A@@@WOE@AEXXZ
 /INCLUDE:?m0066B110@?$gthkD100@$0A@@@WBAA@AEXXZ
-/INCLUDE:?m0066B110@?$gthkDD8@$0A@@@WNI@AEXXZ
-/INCLUDE:?m0066B190@?$gthkD100@$0A@@@WBAA@AEXXZ
-/INCLUDE:?m0066B190@?$gthkDD8@$0A@@@WNI@AEXXZ
-/INCLUDE:?m006759B0@?$gthkD8@$0A@@@W7AEXXZ

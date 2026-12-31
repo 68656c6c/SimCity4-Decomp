@@ -4,31 +4,20 @@
 #include <math.h>
 #include <deque>
 #include <vector>
+#include "gzcom.h"
+#include "cS3DVector3.h"
+#include "cS3DTransform.h"
+#include "cS3DVector2.h"
+#include "cRZRandom.h"
 #pragma intrinsic(fabs, sqrt, atan2)
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
 
 extern const float DAT_00b0a090;    // 1.0f
 extern float DAT_00b22964;          // fill value of an unset vector component
 
-struct cS3DVector3
+inline bool IsNear(const cS3DVector3 &a, const cS3DVector3 &b)
 {
-	float x, y, z;
-	cS3DVector3() : x(DAT_00b22964), y(DAT_00b22964), z(DAT_00b22964) {}
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	cS3DVector3(const cS3DVector3 &o) : x(o.x), y(o.y), z(o.z) {}
-	cS3DVector3 &operator=(const cS3DVector3 &o) { x = o.x; y = o.y; z = o.z; return *this; }
-	cS3DVector3 operator-(const cS3DVector3 &o) const { return cS3DVector3(x - o.x, y - o.y, z - o.z); }
-	cS3DVector3 operator*(float factor) const { return cS3DVector3(x * factor, y * factor, z * factor); }
-	cS3DVector3 &operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
-	void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-	float Length() const { return (float)sqrt(x * x + y * y + z * z); }
-	void Normalize() { *this *= DAT_00b0a090 / Length(); }
-	bool IsNear(const cS3DVector3 &o) const
-	{
-		return (float)fabs(x - o.x) < 0.0001f && (float)fabs(y - o.y) < 0.0001f && (float)fabs(z - o.z) < 0.0001f;
-	}
-};
+	return (float)fabs(a.x - b.x) < 0.0001f && (float)fabs(a.y - b.y) < 0.0001f && (float)fabs(a.z - b.z) < 0.0001f;
+}
 extern const cS3DVector3 DAT_00b09a04;    // marks a vector that is not valid
 typedef std::vector<cS3DVector3> cPathPoints;
 struct tPathNode { cS3DVector3 position; float distance; };   // deque element, contents inferred
@@ -40,25 +29,6 @@ typedef std::deque<tPathNode> cPathNodes;
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-
-struct cS3DTransform
-{
-	unsigned char changeCount;
-	unsigned char changeFlags;          // 1: moved
-	float rotation[9];                  // +0x04
-	cS3DVector3 position;               // +0x28
-	float scale;                        // +0x34
-	cS3DTransform() : changeCount(0), changeFlags(0) { SetIdentity(); }
-	void SetIdentity()
-	{
-		rotation[0] = 1.0f; rotation[3] = 0.0f; rotation[6] = 0.0f;
-		rotation[1] = 0.0f; rotation[4] = 1.0f; rotation[7] = 0.0f;
-		rotation[2] = 0.0f; rotation[5] = 0.0f; rotation[8] = 1.0f;
-		scale = 1.0f;
-		position.Set(0.0f, 0.0f, 0.0f);
-	}
-	void SetPosition(const cS3DVector3 &newPosition) { position = newPosition; changeFlags |= 1; changeCount++; }
-};
 
 class cSC4PathInfo
 {
@@ -115,12 +85,7 @@ public:
 cSC4AudioSoundManager *GetAudioSoundManager();                              // 0x004BB9E0
 int GenerateNewInstanceId();                                                       // 0x004F7BB0
 
-class cRZRandomMT
-{
-public:
-	double Rand(double low, double high);                                   // 0x00913A46
-};
-extern cRZRandomMT DAT_00b21d78;
+extern cRZRandomSuper DAT_00b21d78;
 
 struct cDriveParameters
 {
@@ -137,33 +102,19 @@ struct cDriveParameters
 class cSC4OccupantGroupTemplate
 {
 public:
-	cDriveParameters *GetPlayerDriveParams();                               // 0x0046B4A0
-};
-class cAutomatonGroup
-{
-public:
+	cDriveParameters *GetPlayerDriveParams()                                // 0x0046B4A0, visible: expanded once, calls itself for the template
+	{
+		if (driveParameters)
+			return driveParameters;
+		if (groupTemplate)
+			return groupTemplate->GetPlayerDriveParams();
+		return 0;
+	}
 	char pad_0x00[0x0c];
 	cSC4OccupantGroupTemplate *groupTemplate;  // +0x0c
 	char pad_0x10[0x64 - 0x10];
 	cDriveParameters *driveParameters;  // +0x64
 };
-// The group's own parameters, or those of its template. Returns whether there are any.
-inline bool FindDriveParameters(cAutomatonGroup *group, cDriveParameters *&parameters)
-{
-	if (!group)
-		return false;
-	if (group->driveParameters)
-		parameters = group->driveParameters;
-	else if (!group->groupTemplate)
-		parameters = 0;
-	else
-		parameters = group->groupTemplate->GetPlayerDriveParams();
-	// codegen-only: a flag set in an if, known only from the bytes; `return parameters != 0;` leaves setne / test al in the caller
-	bool found = false;
-	if (parameters)
-		found = true;
-	return found;
-}
 // A value that moves from start to target over the duration.
 struct cTimedValue
 {
@@ -177,13 +128,6 @@ class cISC4VisualEffect
 public:
 	V4 V4
 	virtual void SetTransform(const cS3DTransform *transform);              // +0x20
-};
-struct cS3DVector2
-{
-	void Set(float x_, float y_) { x = x_; y = y_; }
-	float x, y;
-	cS3DVector2(float x_, float y_) : x(x_), y(y_) {}
-	cS3DVector2 &operator=(const cS3DVector2 &o) { x = o.x; y = o.y; return *this; }
 };
 struct cFollowState
 {
@@ -249,7 +193,7 @@ public:
 	V1 V16 V4 V4
 	virtual cPlayerDriveState *GetState();                           // +0xe0
 	V4 V4 V1 V1
-	virtual cAutomatonGroup *GetAutomataGroup();                                        // +0x10c
+	virtual cSC4OccupantGroupTemplate *GetAutomataGroup();                                        // +0x10c
 	V64 V1
 	virtual bool InterpolateAlongPath(float distance, const cS3DVector3 &from, cS3DVector3 &to, int &segment,
 		cPathPoints *path, float &remaining);                                   // +0x214
@@ -312,7 +256,22 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 	{
 		cPlayerDriveState *state = GetState();
 		cDriveParameters *parameters = 0;
-		if (FindDriveParameters(GetAutomataGroup(), parameters))
+		cSC4OccupantGroupTemplate *group = GetAutomataGroup();
+		if (group)
+		{
+			// cSC4OccupantGroupTemplate::GetPlayerDriveParams, expanded once.
+			// codegen-only: the last arm reads the member again, which is 0 there; written 0, cl keeps the zero in ebp
+			cDriveParameters *own = group->driveParameters;
+			if (own)
+				parameters = own;
+			else if (group->groupTemplate)
+				parameters = group->groupTemplate->GetPlayerDriveParams();
+			else
+				parameters = group->driveParameters;
+		}
+		else
+			parameters = 0;                                  // the binary keeps the store in front instead, see the notes
+		if (parameters)
 		{
 			if (state->field_0x60 > parameters->field_0x5c)
 				return true;
@@ -334,7 +293,7 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 				overspeed += elapsed;
 				static float noise = parameters->maximumSpeed * 0.1f;
 				float range = overspeed / parameters->overspeedTime * noise;
-				float variation = DAT_00b21d78.Rand(-range, range);
+				float variation = DAT_00b21d78.RandomDoubleRangeUniform(-range, range);
 				float maximumSpeed = parameters->maximumSpeed;
 				state->targetSpeed = maximumSpeed - maximumSpeed * 0.1f + variation;
 			}
@@ -397,7 +356,7 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 								{
 									int sound = GenerateNewInstanceId();
 									audio->StartSound(0x8be8d9ac, sound);
-									cS3DVector3 soundPosition;
+									cS3DVector3 soundPosition(DAT_00b22964);
 									next->AsOccupant()->GetPosition(soundPosition);
 									audio->SetSoundPosition(sound, soundPosition.x, soundPosition.y, soundPosition.z);
 								}
@@ -430,7 +389,7 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 			steps = 6;
 		float newSpeed = currentSpeed.GetCurrent();
 		float step = newSpeed * (elapsed / steps);
-		cS3DVector3 newFront;
+		cS3DVector3 newFront(DAT_00b22964);
 		SetAutomataFlag(0x2000, false);
 		for (uint32_t i = 0; i < steps; ++i)
 		{
@@ -444,13 +403,13 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 			if (along.Length() < 1e-05f)
 			{
 				along = heading;
-				if (along.IsNear(DAT_00b09a04))
+				if (IsNear(along, DAT_00b09a04))
 					return true;
 				if (along.Length() < 1e-05f)
 					return true;
 			}
 			destination = newFront - along * 0.5f;
-			along.Normalize();
+			along *= DAT_00b0a090 / along.Length();
 			MoveTo(destination, along);
 			heading = along;
 			front = newFront;
@@ -458,7 +417,7 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 			state->rear = rear;
 			state->rearDirection = along;
 			state->frontDirection = along;
-			cS3DVector3 hitPosition;
+			cS3DVector3 hitPosition(DAT_00b22964);
 			float impact = 1.0f;
 			if (DoCollisionCheck(hitPosition, impact))
 			{
@@ -470,7 +429,7 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 
 		if (state->headlight)
 		{
-			cS3DTransform transform;
+			cS3DTransform transform(DAT_00b22964);
 			transform.SetPosition(position);
 			state->headlight->SetTransform(&transform);
 		}
@@ -489,4 +448,6 @@ bool cSC4Train::DoPlayerDriveTick(float elapsed)
 }
 #pragma code_seg()
 // submitted: alfrothull; model claude-opus-5-6
+// improves: 005591A0
+// submitted: ploppable-llama; model claude-opus-5-6
 // improves: 005591A0
