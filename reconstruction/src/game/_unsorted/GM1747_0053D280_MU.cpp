@@ -1,20 +1,17 @@
 #include <math.h>
-#include "cS3DVector3.h"
-
-struct Path_G53D_0053D280 { cS3DVector3 *b; cS3DVector3 *e; int pad; float len; };
+#include "cISC4PathInfo.h"
 
 #pragma code_seg(".text$0053D280")
-void __cdecl F_53D280_0053D280(Path_G53D_0053D280 *p)
+void ComputePathLength(cISC4PathInfo::tPath *path)
 {
-    float len = 0.0f;
-    cS3DVector3 *c = p->b;
-    cS3DVector3 *a = c++;
-    while (c != p->e)
+    float length = 0.0f;
+    const cS3DVector3 *point = path->points.begin();
+    const cS3DVector3 *previous = point++;
+    while (point != path->points.end())
     {
-        len += (*c - *a).Length();
-        a = c++;
+        length += (*point - *previous).Length();
+        previous = point++;
     }
-    p->len = len;
-
+    path->length = length;
 }
 #pragma code_seg()

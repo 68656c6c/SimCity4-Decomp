@@ -1,13 +1,9 @@
-#include "cS3DVector3.h"
 #include "cS3DVector2.h"
 #include "cISC4NetworkOccupant.h"
+#include "cSC4PathInfo.h"
 
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
-#include <hash_map>
-#include <vector>
-struct PathEntry_0053F6C0 { std::vector<cS3DVector3> points; float length; unsigned char flags; };
-typedef std::hash_map<unsigned long, PathEntry_0053F6C0> PathMap_0053F6C0;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -16,9 +12,8 @@ typedef std::hash_map<unsigned long, PathEntry_0053F6C0> PathMap_0053F6C0;
 #define V64 V16 V16 V16 V16
 struct cISTETerrainGrid_0053F6C0 { V64 V16 V16 V1 virtual void CellToWorld(int, int, float*, float*); };
 extern cISTETerrainGrid_0053F6C0* g_b43cec_0053F6C0;
-struct cSC4PathInfo_0053F6C0 { char pad_0x00[0x1c]; PathMap_0053F6C0 paths; bool VerifyPathEdges(cISC4NetworkOccupant*occupant); };
 #pragma code_seg(".text$0053F6C0")
-bool cSC4PathInfo_0053F6C0::VerifyPathEdges(cISC4NetworkOccupant *occupant)
+bool cSC4PathInfo::VerifyPathEdges(cISC4NetworkOccupant *occupant)
 {
     bool ok = true;
     int cx, cz;
@@ -27,11 +22,11 @@ bool cSC4PathInfo_0053F6C0::VerifyPathEdges(cISC4NetworkOccupant *occupant)
     g_b43cec_0053F6C0->CellToWorld(cx, cz, &wx, &wz);
     cS3DVector2 low(wx - 8.0f, wz - 8.0f);
     cS3DVector2 high(wx + 8.0f, wz + 8.0f);
-    PathMap_0053F6C0::iterator it;
+    tPathMap::iterator it;
     for (it = paths.begin(); it != paths.end(); ++it)
     {
-        unsigned long key = (*it).first;
-        PathEntry_0053F6C0 &path = (*it).second;
+        uint32_t key = (*it).first;
+        tPath &path = (*it).second;
         if ((key & 0xf0000000) == 0)
         {
             cS3DVector3 start = path.points.front();

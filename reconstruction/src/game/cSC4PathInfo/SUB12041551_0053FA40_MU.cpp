@@ -1,36 +1,30 @@
-#include <hash_map>
-#include <vector>
+#include "cSC4PathInfo.h"
 #include "cRZRandom.h"
-struct PathRec_0053FA40 { char unknown_0x00[0xc]; unsigned mC; };
-struct cSC4PathInfo_0053FA40 {
-    char unknown_0x00[0x1b];
-    std::hash_map<unsigned long, PathRec_0053FA40> paths;
-    PathRec_0053FA40* GetRandomPath(int a, unsigned char b, unsigned char c, cRZRandomSuper* rng, unsigned* out);
-};
+
 #pragma code_seg(".text$0053FA40")
-PathRec_0053FA40* cSC4PathInfo_0053FA40::GetRandomPath(int a, unsigned char b, unsigned char c, cRZRandomSuper* rng, unsigned* out)
+const cISC4PathInfo::tPathPoints *cSC4PathInfo::GetRandomPath(int32_t pathType, uint8_t entryEdge, uint8_t exitEdge, cRZRandomSuper *random, float *length) const
 {
-    PathRec_0053FA40* result = 0;
-    std::vector<unsigned long> v;
-    unsigned n = 0;
-    unsigned key = (((a << 16) | b) << 8) | c;
-    std::hash_map<unsigned long, PathRec_0053FA40>::iterator it;
+    const tPath *result = 0;
+    std::vector<const tPath *> found;
+    uint32_t count = 0;
+    uint32_t wanted = (((pathType << 16) | entryEdge) << 8) | exitEdge;
+    tPathMap::const_iterator it;
     for (it = paths.begin(); it != paths.end(); ++it)
     {
-        if (((*it).first & 0xff00ffff) == key)
+        if (((*it).first & 0xff00ffff) == wanted)
         {
-            ++n;
-            v.push_back((unsigned long)&(*it).second);
+            ++count;
+            found.push_back(&(*it).second);
         }
     }
-    if (n > 0)
+    if (count > 0)
     {
-        result = (PathRec_0053FA40*)v[rng->RandomUint32Uniform(n)];
-        if (out)
+        result = found[random->RandomUint32Uniform(count)];
+        if (length)
         {
-            *out = result->mC;
+            *length = result->length;
         }
     }
-    return result;
+    return &result->points;
 }
 #pragma code_seg()

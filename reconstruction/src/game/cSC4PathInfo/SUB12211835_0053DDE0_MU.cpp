@@ -1,31 +1,14 @@
-struct L_Node_0053DDE0 { L_Node_0053DDE0* next; unsigned key; };
-struct L_HT_0053DDE0;
-struct L_It_0053DDE0 { L_Node_0053DDE0* cur; L_HT_0053DDE0* ht_0053DDE0; L_It_0053DDE0() {} L_It_0053DDE0(L_Node_0053DDE0* n, L_HT_0053DDE0* t) : cur(n), ht_0053DDE0(t) {} bool operator!=(const L_It_0053DDE0& o) const { return cur != o.cur; } bool operator==(const L_It_0053DDE0& o) const { return cur == o.cur; } };
-struct L_Buckets_0053DDE0 {
-    L_Node_0053DDE0** start; L_Node_0053DDE0** finish; L_Node_0053DDE0** eos;
-    __forceinline unsigned size() const { return (unsigned)(finish - start); }
-    __forceinline L_Node_0053DDE0* operator[](unsigned i) const { return start[i]; }
-};
-struct L_HT_0053DDE0 {
-    int hasher; L_Buckets_0053DDE0 buckets;
-    __forceinline L_It_0053DDE0 find(unsigned k) {
-        unsigned n = k % buckets.size();
-        L_Node_0053DDE0* first;
-        for (first = buckets[n]; first && first->key != k; first = first->next) {}
-        return L_It_0053DDE0(first, this);
-    }
-    __forceinline L_It_0053DDE0 end() { return L_It_0053DDE0(0, this); }
-};
-struct L_Info_0053DDE0 { char pad[0x1c]; L_HT_0053DDE0 h; unsigned GetUniquePathKey(int a, unsigned char b, unsigned char c, int d); };
+#include "cSC4PathInfo.h"
+
 #pragma code_seg(".text$0053DDE0")
-unsigned L_Info_0053DDE0::GetUniquePathKey(int a, unsigned char b, unsigned char c, int d)
+uint32_t cSC4PathInfo::GetUniquePathKey(int32_t pathType, uint8_t entryEdge, uint8_t exitEdge, int32_t lane) const
 {
-    unsigned key = ((a << 8 | (unsigned char)d) << 8 | b) << 8 | c;
-    for (L_It_0053DDE0 it = h.find(key); it != h.end(); it = h.find(key)) {
-        if (d >= 0x1a)
+    uint32_t key = ((pathType << 8 | (uint8_t)lane) << 8 | entryEdge) << 8 | exitEdge;
+    for (tPathMap::const_iterator it = paths.find(key); it != paths.end(); it = paths.find(key)) {
+        if (lane >= 0x1a)
             break;
-        ++d;
-        key = ((a << 8 | (unsigned char)d) << 8 | b) << 8 | c;
+        ++lane;
+        key = ((pathType << 8 | (uint8_t)lane) << 8 | entryEdge) << 8 | exitEdge;
     }
     return key;
 }

@@ -1,16 +1,8 @@
-#include "gzcom.h"
-
-struct cThing_005403A0
-{
-    uint8_t pad0[0x30];
-    uint8_t flag;
-
-    bool UseElevation() const;
-};
+#include "cSC4PathInfo.h"
 
 #pragma code_seg(".text$005403A0")
-bool cThing_005403A0::UseElevation() const
+bool cSC4PathInfo::UseElevation() const
 {
-    return (flag & 1) != 0;
+    return (flags & 1) != 0;
 }
 #pragma code_seg()

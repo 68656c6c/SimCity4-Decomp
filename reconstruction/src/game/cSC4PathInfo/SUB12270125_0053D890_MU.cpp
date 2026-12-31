@@ -1,22 +1,14 @@
 // Finds the point half way along a path of points.
 #include <math.h>
-#include <vector>
+#include "cSC4PathInfo.h"
 #pragma intrinsic(sqrt)
-#include "cS3DVector3.h"
-
-typedef unsigned int uint32_t;
 
 extern float DAT_00b09fe8_0053D890;   // 1.0f, numerator of the normalisation
 
 inline void Normalize(cS3DVector3 &v) { float inverse = DAT_00b09fe8_0053D890 / v.Length(); v.x *= inverse; v.y *= inverse; v.z *= inverse; }
 
-class cSC4PathInfo_0053D890
-{
-public:
-	bool GetPathMidpoint(const std::vector<cS3DVector3> *points, cS3DVector3 *midpoint);
-};
 #pragma code_seg(".text$0053D890")
-bool cSC4PathInfo_0053D890::GetPathMidpoint(const std::vector<cS3DVector3> *points, cS3DVector3 *midpoint)
+bool cSC4PathInfo::GetPathMidpoint(const tPathPoints *points, cS3DVector3 &midpoint) const
 {
 	bool found = false;
 	if (points)
@@ -43,7 +35,7 @@ bool cSC4PathInfo_0053D890::GetPathMidpoint(const std::vector<cS3DVector3> *poin
 					found = true;
 					cS3DVector3 direction = delta;
 					Normalize(direction);
-					*midpoint = previous + direction * (half - travelled);
+					midpoint = previous + direction * (half - travelled);
 				}
 				else
 				{

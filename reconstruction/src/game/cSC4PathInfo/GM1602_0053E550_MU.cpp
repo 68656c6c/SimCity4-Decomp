@@ -1,46 +1,45 @@
-#include <hash_set>
-struct cSC4PathInfo_0053E550 { char unknown_0x00[0x1c]; std::hash_set<unsigned long> set; int GetStopPointCount(unsigned a, unsigned char b, unsigned char c, unsigned char d); };
+#include "cSC4PathInfo.h"
 #pragma code_seg(".text$0053E550")
-int cSC4PathInfo_0053E550::GetStopPointCount(unsigned a, unsigned char b, unsigned char c, unsigned char d)
+int32_t cSC4PathInfo::GetStopPointCount(int32_t pathType, uint8_t entryEdge, uint8_t exitEdge, uint8_t lane) const
 {
-    int n = 0;
-    unsigned m3 = 0;
-    if (a == 0)
+    int count = 0;
+    unsigned wildcards = 0;
+    if (pathType == 0)
     {
-        m3 = 0xf000000;
+        wildcards = 0xf000000;
     }
-    if (b == 0xff)
+    if (entryEdge == 0xff)
     {
-        m3 |= 0xff00;
+        wildcards |= 0xff00;
     }
-    if (0xff == c)
+    if (0xff == exitEdge)
     {
-        m3 |= 0xff;
+        wildcards |= 0xff;
     }
-    if (d == 0xff)
+    if (lane == 0xff)
     {
-        m3 |= 0xff0000;
+        wildcards |= 0xff0000;
     }
-    unsigned key = ((((a | 0x10) << 8 | d) << 8 | b) << 8) | c;
-    std::hash_set<unsigned long>::iterator it;
-    for (it = set.begin(); it != set.end(); ++it)
+    unsigned key = ((((pathType | 0x10) << 8 | lane) << 8 | entryEdge) << 8) | exitEdge;
+    tPathMap::const_iterator it;
+    for (it = paths.begin(); it != paths.end(); ++it)
     {
-        unsigned k = *it;
-        unsigned m = 0;
-        if ((unsigned char)(k >> 8) == 0xff)
+        unsigned stop = (*it).first;
+        unsigned stopWildcards = 0;
+        if ((uint8_t)(stop >> 8) == 0xff)
         {
-            m = 0xff00;
+            stopWildcards = 0xff00;
         }
-        if ((unsigned char)k == 0xff)
+        if ((uint8_t)stop == 0xff)
         {
-            m |= 0xff;
+            stopWildcards |= 0xff;
         }
-        if ((m | k | m3) == (m | key | m3))
+        if ((stopWildcards | stop | wildcards) == (stopWildcards | key | wildcards))
         {
-            n++;
+            count++;
         }
     }
-    return n;
+    return count;
 }
 #pragma code_seg()
 

@@ -1,27 +1,20 @@
 // Snaps a position to a path: to the point where a line of half length 8 across the path runs through it, or to the
 // nearer end of the path. Returns the index of the path's segment, -1 for an empty path.
 #include <math.h>
-#include <vector>
 #pragma intrinsic(sqrt)
-#include "cS3DVector3.h"
 #include "cS3DVector2.h"
+#include "cSC4PathInfo.h"
 
 inline float LengthSquared(const cS3DVector3 &v) { float sum = v.z * v.z; sum += v.y * v.y; sum += v.x * v.x; return sum; }
 inline double Length(const cS3DVector3 &v) { return sqrt(LengthSquared(v)); }
-typedef std::vector<cS3DVector3> cPathPoints_0053D2E0;
 bool LinesIntersect2D_0053D2E0(const cS3DVector2 &start1, const cS3DVector2 &end1, const cS3DVector2 &start2, const cS3DVector2 &end2, cS3DVector2 &point);   // 0x005D74D0
 float Distance_0053D2E0(const cS3DVector2 &a, const cS3DVector2 &b);        // 0x005D6FC0
-class cSC4PathInfo_0053D2E0
-{
-public:
-	int SnapPointToPath(cS3DVector3 &position, const cPathPoints_0053D2E0 *path) const;
-};
 #pragma code_seg(".text$0053D2E0")
-int cSC4PathInfo_0053D2E0::SnapPointToPath(cS3DVector3 &position, const cPathPoints_0053D2E0 *path) const
+int32_t cSC4PathInfo::SnapPointToPath(cS3DVector3 &position, const tPathPoints *path) const
 {
 	if (!path || path->empty())
 		return -1;
-	cPathPoints_0053D2E0::const_iterator point = path->begin();
+	tPathPoints::const_iterator point = path->begin();
 	cS3DVector3 previous(*point);
 	int index = 0;
 	cS3DVector2 lineStart, lineEnd, segmentStart, segmentEnd, crossing;

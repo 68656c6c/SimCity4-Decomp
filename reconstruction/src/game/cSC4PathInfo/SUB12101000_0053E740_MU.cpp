@@ -1,50 +1,44 @@
-#include <hash_map>
-#include "cS3DVector3.h"
+#include "cSC4PathInfo.h"
 
-struct PathInfo_53E_0053E740 {
-    char unknown_0x00[0x1c];
-    std::hash_map<unsigned long, cS3DVector3*> stops;
-    bool GetStopPoint(cS3DVector3* out, unsigned long key);
-};
 #pragma code_seg(".text$0053E740")
-bool PathInfo_53E_0053E740::GetStopPoint(cS3DVector3* out, unsigned long key)
+bool cSC4PathInfo::GetStopPoint(cS3DVector3 &out, uint32_t key) const
 {
-    std::hash_map<unsigned long, cS3DVector3*>::iterator f = stops.find(key);
-    if (f != stops.end())
+    tPathMap::const_iterator found = paths.find(key);
+    if (found != paths.end())
     {
-        *out = *(*f).second;
+        out = (*found).second.points.front();
         return true;
     }
-    unsigned long wild = (key & 0x0fffffff) | 0x10000000;
-    std::hash_map<unsigned long, cS3DVector3*>::const_iterator it;
-    for (it = stops.begin(); it != stops.end(); ++it)
+    uint32_t wild = (key & 0x0fffffff) | 0x10000000;
+    tPathMap::const_iterator it;
+    for (it = paths.begin(); it != paths.end(); ++it)
     {
-        unsigned long k = (*it).first;
-        unsigned long mask = 0xffffffff;
-        if ((unsigned char)(k >> 8) == 0xff)
+        uint32_t stop = (*it).first;
+        uint32_t mask = 0xffffffff;
+        if ((uint8_t)(stop >> 8) == 0xff)
         {
             mask = 0xffff00ff;
         }
-        if ((unsigned char)k == 0xff)
+        if ((uint8_t)stop == 0xff)
         {
             mask &= 0xffffff00;
         }
-        if ((unsigned char)(key >> 8) == 0xff)
+        if ((uint8_t)(key >> 8) == 0xff)
         {
             mask &= 0xffff00ff;
         }
-        if ((unsigned char)key == 0xff)
+        if ((uint8_t)key == 0xff)
         {
             mask &= 0xffffff00;
         }
-        if ((k & mask) == (wild & mask))
+        if ((stop & mask) == (wild & mask))
         {
             break;
         }
     }
-    if (it != stops.end())
+    if (it != paths.end())
     {
-        *out = *(*it).second;
+        out = (*it).second.points.front();
         return true;
     }
     return false;
