@@ -1,67 +1,30 @@
-#include <list>
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct O29_00529ED0 { virtual void vfn_0x00(); virtual void AddRef(); virtual void Release(); virtual void vfn_0x0c(); virtual void f10(int); };
-struct R29_00529ED0 {
-    O29_00529ED0 *p;
-    ~R29_00529ED0() { if (p) p->Release(); }
-    void Reset() { if (p) { O29_00529ED0 *t = p; p = 0; t->Release(); } }
-};
-struct K29_00529ED0 {
-    R29_00529ED0 a; R29_00529ED0 b; int c;
-    K29_00529ED0(O29_00529ED0 *p);
-};
-struct E29_00529ED0 { O29_00529ED0 *key; R29_00529ED0 b; int c; };
-struct A29_00529ED0 { void F46d3a0(int, unsigned char); };
-inline bool operator==(const E29_00529ED0 &e, const K29_00529ED0 &k) { return e.key == k.a.p; }
 #include <algorithm>
-struct cSC4CitySituationManager_00529ED0 {
-    V16 V16 V4 V1 V1 virtual void f98_00529ED0();
-    char pad_0x4[0x9f0 - 4];
-    unsigned char b9f0;
-    char pad_u1[3];
-    O29_00529ED0 *f9f4;
-    char pad_0x9f8[0xa04 - 0x9f8];
-    std::list<E29_00529ED0> lst;
-    char pad_0xa08[0xa2c - 0xa08];
-    A29_00529ED0 *fa2c;
-    char pad_0xa30[0xa4c - 0xa30];
-    int fa4c;
-    char pad_0xa50[0xa94 - 0xa50];
-    int fa94;
-    char pad_u2[4];
-    R29_00529ED0 fa9c;
-    R29_00529ED0 faa0;
-    void F528ed0_00529ED0(int, int *, int);
-    void EndSituation();
-};
+#include "cSC4CitySituationManager.h"
+struct A29_00529ED0 { void F46d3a0(int, unsigned char); };
 #pragma code_seg(".text$00529ED0")
-void cSC4CitySituationManager_00529ED0::EndSituation()
+void cSC4CitySituationManager::EndSituation()
 {
-    fa9c.Reset();
-    fa94 = 0;
-    if (faa0.p)
+    field_0xa9c = 0;
+    timeLimit = 0;
+    if (field_0xaa0)
     {
-        faa0.p->f10(1);
-        faa0.Reset();
+        field_0xaa0->Stop(1);
+        field_0xaa0 = 0;
     }
-    if (f9f4)
+    if (activeSituation)
     {
-        if (fa4c)
+        if (activeAutomaton)
         {
-            std::list<E29_00529ED0>::iterator it = std::find(lst.begin(), lst.end(), K29_00529ED0(f9f4));
-            if (it != lst.end())
+            std::list<tSituationTrack>::iterator it = std::find(situations.begin(), situations.end(), tSituationTrack(activeSituation));
+            if (it != situations.end())
             {
-                F528ed0_00529ED0(fa4c, &(*it).c, 0);
-                (*it).b.Reset();
+                TrackAutomaton(activeAutomaton, (*it).indicator, false);
+                (*it).automaton = 0;
             }
         }
-        f98_00529ED0();
+        DeactivateSituation();
     }
-    if (fa2c)
-        fa2c->F46d3a0(4, b9f0);
+    if (vehicleView)
+        reinterpret_cast<A29_00529ED0 *>(vehicleView)->F46d3a0(4, isCSIVisible);
 }
 #pragma code_seg()

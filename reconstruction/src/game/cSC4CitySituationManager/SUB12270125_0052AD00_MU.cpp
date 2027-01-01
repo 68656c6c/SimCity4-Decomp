@@ -1,30 +1,14 @@
 #include <algorithm>
-#include <hash_set>
 #include <list>
 #include <vector>
 #include <new>
 #include <stddef.h>
-#include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
-#include "gzcom.h"
-#include "cISC4Occupant.h"
-#include "cISC4CitySituationAdvice.h"
-#include "cGZAllocatorServiceSTLAllocator.h"
-#include "cISC4Automaton.h"
+#include "cSC4CitySituationManager.h"
 
 extern float gZeroF_0052AD00;                                 // 0xB227E0
 float LengthOfLineSquared_0052AD00(const cS3DVector3 &a, const cS3DVector3 &b);   // 0x5D6F90
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_0052AD00;
-struct AutomatonHash_0052AD00 { size_t operator()(const cISC4Automaton *automaton) const { return (size_t)automaton; } };
-typedef std::hash_set<cISC4Automaton *, AutomatonHash_0052AD00> AutomatonSet_0052AD00;
-struct OccupantHash_0052AD00 { size_t operator()(const cRZAutoRefCount<cISC4Occupant> &occupant) const { return (size_t)occupant.p; } };
-typedef std::hash_set<cRZAutoRefCount<cISC4Occupant>, OccupantHash_0052AD00> OccupantSet_0052AD00;
-class cPositionSource_0052AD00 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0052AD00(); virtual void vfn_0x10_0052AD00(); virtual void vfn_0x14_0052AD00(); virtual void vfn_0x18_0052AD00();
-	virtual bool GetPosition(cS3DVector3 *position); // +0x1C
-};
 class cISC4Lot_0052AD00
 {
 public:
@@ -79,70 +63,48 @@ public:
 	virtual void vfn_0x48_0052AD00(); virtual void vfn_0x4c_0052AD00(); virtual void vfn_0x50_0052AD00(); virtual void vfn_0x54_0052AD00(); virtual void vfn_0x58_0052AD00(); virtual void vfn_0x5c_0052AD00();
 	virtual void vfn_0x60_0052AD00(); virtual void vfn_0x64_0052AD00(); virtual void vfn_0x68_0052AD00(); virtual void vfn_0x6c_0052AD00(); virtual void vfn_0x70_0052AD00(); virtual void vfn_0x74_0052AD00();
 	virtual void vfn_0x78_0052AD00(); virtual void vfn_0x7c_0052AD00(); virtual void vfn_0x80_0052AD00();
-	virtual void ReleaseAutomatonSet(AutomatonSet_0052AD00 *automata);   // +0x84, name is a guess
+	virtual void ReleaseAutomatonSet(cSC4CitySituationManager::tAutomatonSet *automata);   // +0x84, name is a guess
 };
 extern cISC4OccupantManager_0052AD00 *gOccupantManager_0052AD00;       // 0xB43D0C
 extern cISC4VehicleManager_0052AD00 *gVehicleManager_0052AD00;       // 0xB43D44
 extern const uint32_t kPlayerVehicleGroup_0052AD00;           // 0xA97C10, 0x193A
 
-class cSC4CitySituationManager_0052AD00
-{
-public:
-	cISC4Occupant *FindTarget(bool notify);
-	void GetCurrentTargetGroups_0052AD00(std::vector<uint32_t> &groups);                               // 0x529AF0
-	cISC4Occupant *FindOccupantByGroup_0052AD00(uint32_t group);                                // 0x528360
-	bool GetInstancesOfGroup_0052AD00(const std::vector<uint32_t> &groups, AutomatonSet_0052AD00 &automata);     // 0x525640
-	bool CanPlayerDrive_0052AD00(cISC4Automaton *automaton);                                    // 0x5245F0
-	cISC4Occupant *ChooseRandomOccupant_0052AD00(OccupantList_0052AD00 *list);                           // 0x526380
-	cISC4Occupant *CallTargetScriptFunction_0052AD00(int id, const std::vector<uint32_t> &groups);          // 0x524F00
-	void SetTarget_0052AD00(cISC4Occupant *target);                                             // 0x528580
-	char pad_0x000[0x9f4];
-	cRZAutoRefCount<cISC4CitySituationAdvice> advice;                             // +0x9F4
-	char pad_0x9f8[0xa4c - 0x9f8];
-	cRZAutoRefCount<cPositionSource_0052AD00> positionSource;                 // +0xA4C
-	char pad_0xa50[0xa60 - 0xa50];
-	uint32_t groupIndex;                             // +0xA60
-	char pad_0xa64[4];
-	OccupantSet_0052AD00 pastTargets;                         // +0xA68
-	char pad_0xa7c[0xae8 - 0xa68 - sizeof(OccupantSet_0052AD00)];
-	int targetScript;                                // +0xAE8
-};
 #pragma code_seg(".text$0052AD00")
-cISC4Occupant *cSC4CitySituationManager_0052AD00::FindTarget(bool notify)
+cISC4Occupant *cSC4CitySituationManager::FindTarget(bool notify)
 {
-	if (!advice || !positionSource)
+	if (!activeSituation || !activeAutomaton)
 		return 0;
 	cRZAutoRefCount<cISC4Occupant> result;
 	std::vector<uint32_t> groups;
-	GetCurrentTargetGroups_0052AD00(groups);
+	GetCurrentTargetGroups(groups);
 	cS3DVector3 center(gZeroF_0052AD00), position(gZeroF_0052AD00);
-	positionSource->GetPosition(&center);
-	if (advice->CheckSituationFlag(0x20) && std::find(groups.begin(), groups.end(), kPlayerVehicleGroup_0052AD00) != groups.end())
-		result = FindOccupantByGroup_0052AD00(0x193a);
+	activeAutomaton->GetPosition(center);
+	if (activeSituation->CheckSituationFlag(0x20) && std::find(groups.begin(), groups.end(), kPlayerVehicleGroup_0052AD00) != groups.end())
+		result = FindOccupantByGroup(0x193a);
 	if (!result)
 	{
-		float radius = advice->GetMaxTargetDistance();
+		float radius = activeSituation->GetMaxTargetDistance();
 		float maxDistance = radius * radius;
 		float minDistance;
-		if (groupIndex > 0)
+		if (currentTargetIndex > 0)
 			minDistance = 0.0f;
 		else
 		{
-			float minRadius = advice->GetMinTargetDistance();
+			float minRadius = activeSituation->GetMinTargetDistance();
 			minDistance = minRadius * minRadius;
 		}
-		switch (advice->GetSuccessCondition())
+		switch (activeSituation->GetSuccessCondition())
 		{
 		case 1:
 		case 3:
 		{
-			AutomatonSet_0052AD00 automata;
-			GetInstancesOfGroup_0052AD00(groups, automata);
-			AutomatonSet_0052AD00::iterator it;
+			tAutomatonSet automata;
+			GetInstancesOfGroup(groups, automata);
+			tAutomatonSet::iterator it;
 			for (it = automata.begin(); it != automata.end() && !result; ++it)
 			{
 				cISC4Automaton *automaton = *it;
-				if (CanPlayerDrive_0052AD00(automaton))
+				if (CanPlayerDrive(automaton))
 				{
 					automaton->GetPosition(position);
 					position.y = center.y;
@@ -172,7 +134,7 @@ cISC4Occupant *cSC4CitySituationManager_0052AD00::FindTarget(bool notify)
 						else
 							++it;
 					}
-					result = ChooseRandomOccupant_0052AD00(&occupants);
+					result = ChooseRandomOccupant(occupants);
 				}
 				manager_0052AD00->ReleaseOccupantList(&occupants);
 			}
@@ -181,7 +143,7 @@ cISC4Occupant *cSC4CitySituationManager_0052AD00::FindTarget(bool notify)
 		case 2:
 		{
 			cRZAutoRefCount<cISC4TrafficAutomaton_0052AD00> lotOccupant;
-			if (positionSource->QueryInterface(0x8b99ee7c, lotOccupant.AsPPVoid()))
+			if (activeAutomaton->QueryInterface(0x8b99ee7c, lotOccupant.AsPPVoid()))
 			{
 				cISC4Lot_0052AD00 *lot = lotOccupant->GetLot();
 				if (lot)
@@ -190,13 +152,13 @@ cISC4Occupant *cSC4CitySituationManager_0052AD00::FindTarget(bool notify)
 			break;
 		}
 		case 4:
-			if (targetScript != -2)
-				result = CallTargetScriptFunction_0052AD00(targetScript, groups);
+			if (scriptFunctions[3] != -2)
+				result = CallTargetScriptFunction(scriptFunctions[3], groups);
 			break;
 		}
 	}
 	if (notify && result)
-		SetTarget_0052AD00(result);
+		SetTarget(result);
 	return result;
 }
 #pragma code_seg()

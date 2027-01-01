@@ -1,76 +1,42 @@
 #include <vector>
-#include "cRZAutoRefCount.h"
+#include "cISC4AutomataManager.h"
+#include "cSC4CitySituationManager.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
-typedef unsigned int uint32_t;
 
-struct cSC4Automaton_00525130 {
-    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-    virtual void vfn_0x4c(); virtual void vfn_0x50();
-    virtual void vfn_0x54(uint32_t type, float radius, cSC4Automaton_00525130 *target, bool);
-    virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64();
-    virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74();
-    virtual bool vfn_0x78(uint32_t type);
-};
-struct cSituation_00525130 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual float vfn_0x24();
-    virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-    virtual void vfn_0x38();
-    virtual bool vfn_0x3c(uint32_t flag);
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual std::vector<uint32_t> *vfn_0x48(); virtual bool vfn_0x4c();
-};
 struct cCityInfo_00525130 { V64 V16 V4 V4 V4 V1 virtual int vfn_0x174(); };
 extern cCityInfo_00525130 *DAT_00b43cec_00525130;
-class cSC4CitySituationManager_00525130 {
-public:
-    char pad_0x0[0x9f4];
-    cSituation_00525130 *situation;                              // 0x9f4
-    std::vector<cSC4Automaton_00525130 *> pursuers;              // 0x9f8
-    char pad_0xa04[0xa4c - 0xa04];
-    cRZAutoRefCount<cSC4Automaton_00525130> pursued;             // 0xa4c
-    char pad_0xa50[0xa84 - 0xa50];
-    float pursuitTime;                                  // 0xa84
-    cSC4Automaton_00525130 *FUN_00525100_00525130();
-    void UpdatePursuit(float dt);
-};
 #pragma code_seg(".text$00525130")
-void cSC4CitySituationManager_00525130::UpdatePursuit(float dt)
+void cSC4CitySituationManager::UpdatePursuit(float dt)
 {
-    if (situation && pursued && situation->vfn_0x4c())
+    if (activeSituation && activeAutomaton && activeSituation->HasEvadeList())
     {
         pursuitTime += dt;
         if (pursuitTime >= 5000.0f)
         {
             pursuitTime = 0;
-            cRZAutoRefCount<cSC4Automaton_00525130> target;
-            if (situation->vfn_0x3c(0x80))
-                target = FUN_00525100_00525130();
+            cRZAutoRefCount<cISC4Automaton> target;
+            if (activeSituation->CheckSituationFlag(0x80))
+                target = GetTargetAsAutomaton();
             else
-                target = pursued;
+                target = activeAutomaton;
             if (target)
             {
-                std::vector<uint32_t> *types = situation->vfn_0x48();
-                float radius = situation->vfn_0x24();
+                std::vector<uint32_t> *types = activeSituation->GetEvadeList();
+                float radius = activeSituation->GetMaxTargetDistance();
                 if (radius < 16.0f)
                     radius = (float)(DAT_00b43cec_00525130->vfn_0x174() * 16) * 0.5f;
-                for (std::vector<cSC4Automaton_00525130 *>::iterator it = pursuers.begin(); it != pursuers.end(); ++it)
+                for (std::vector<cISC4AutomataManager *>::iterator it = automataManagers.begin(); it != automataManagers.end(); ++it)
                 {
-                    cRZAutoRefCount<cSC4Automaton_00525130> pursuer_00525130(*it);
+                    cRZAutoRefCount<cISC4AutomataManager> manager(*it);
                     for (std::vector<uint32_t>::iterator type = types->begin(); type != types->end(); ++type)
                     {
-                        if (pursuer_00525130->vfn_0x78(*type))
-                            pursuer_00525130->vfn_0x54(*type, radius, target, true);
+                        if (manager->CanCreateGroup(*type))
+                            manager->ChaseAutomaton(*type, radius, target, true);
                     }
                 }
             }

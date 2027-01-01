@@ -1,11 +1,8 @@
 #include <list>
 #include <vector>
-#include <new>
 #include <stddef.h>
-#include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
-#include "cISC4Occupant.h"
-#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cSC4CitySituationManager.h"
 
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_00528360;
 struct cISC4Automaton_00528360 { virtual void vfn_0x00_00528360(); virtual void vfn_0x04_00528360(); virtual void vfn_0x08_00528360(); virtual cISC4Occupant *AsOccupant(); };
@@ -39,22 +36,15 @@ struct cISC4OccupantManager_00528360
 struct cSC4View_00528360 { void GetViewFrustumBoundingBox(cS3DVector3 *lo, cS3DVector3 *hi); };   // 0x7F7A00
 extern cSC4View_00528360 *gView_00528360;                          // 0xB43DD8
 extern cISC4OccupantManager_00528360 *gOccupantManager_00528360;   // 0xB43D0C
-struct cSC4CitySituationManager_00528360
-{
-	char pad_0x00[0xaf8];
-	cRZAutoRefCount<cISC4PlayerVehicle_00528360> vehicle;   // +0xaf8
-	cISC4Occupant *FindOccupantByGroup(uint32_t group);
-	cISC4Occupant *ChooseRandomOccupant_00528360(OccupantList_00528360 *list);   // 0x526380
-};
 #pragma code_seg(".text$00528360")
-cISC4Occupant *cSC4CitySituationManager_00528360::FindOccupantByGroup(uint32_t group)
+cISC4Occupant *cSC4CitySituationManager::FindOccupantByGroup(uint32_t group)
 {
 	cRZAutoRefCount<cISC4Occupant> result;
 	if (group == 0x193a)
 	{
-		if (vehicle)
+		if (field_0xaf8)
 		{
-			cISC4Automaton_00528360 *automaton = vehicle->vfn_0x2c();
+			cISC4Automaton_00528360 *automaton = reinterpret_cast<cISC4PlayerVehicle_00528360 *>(static_cast<cIGZUnknown *>(field_0xaf8))->vfn_0x2c();
 			if (automaton)
 				result = automaton->AsOccupant();
 		}
@@ -76,7 +66,7 @@ cISC4Occupant *cSC4CitySituationManager_00528360::FindOccupantByGroup(uint32_t g
 			manager_00528360->GetOccupants(&occupants, 0, 0, filter, 10);
 		if (!occupants.empty())
 		{
-			result = ChooseRandomOccupant_00528360(&occupants);
+			result = ChooseRandomOccupant(occupants);
 			manager_00528360->ReleaseOccupantList(&occupants);
 		}
 	}

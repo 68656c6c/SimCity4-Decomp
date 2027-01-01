@@ -1,4 +1,5 @@
 #include <set>
+#include "cSC4CitySituationManager.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -17,15 +18,14 @@ struct IApp_52_00525BC0 {
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual IMgr_52_00525BC0* GetSub(int); };
 extern IApp_52_00525BC0* DAT_00b43d34_00525BC0;
-struct cSC4CitySituationManager_00525BC0 { bool IsSituationAvailable(IU_52_00525BC0* p); };
 #pragma code_seg(".text$00525BC0")
-bool cSC4CitySituationManager_00525BC0::IsSituationAvailable(IU_52_00525BC0* p)
+bool cSC4CitySituationManager::IsSituationAvailable(cISC4Occupant *p) const
 {
     bool result = false;
     IU_52_00525BC0* sit = 0;
     if (p)
     {
-        if (p->QI(0xa9b40f05, &sit))
+        if (p->QueryInterface(0xa9b40f05, reinterpret_cast<void **>(&sit)))
         {
             IMgr_52_00525BC0* mgr = DAT_00b43d34_00525BC0->GetSub(0x1d);
             if (mgr)

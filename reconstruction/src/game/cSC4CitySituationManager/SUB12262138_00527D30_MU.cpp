@@ -1,17 +1,6 @@
-#include <hash_set>
-#include "gzcom.h"
 #include "cISC4City.h"
+#include "cSC4CitySituationManager.h"
 
-struct tNetworkCell_00527D30
-{
-	tNetworkCell_00527D30(const tNetworkCell_00527D30 &src) : x(src.x), z(src.z) {}
-	bool operator==(const tNetworkCell_00527D30 &other) const { return x == other.x && z == other.z; }
-	uint16_t x, z;
-};
-struct tNetworkCellHash_00527D30
-{
-	size_t operator()(const tNetworkCell_00527D30 &cell) const { return (cell.z << 16) | cell.x; }
-};
 class cISC4NetworkTile_00527D30
 {
 public:
@@ -52,19 +41,11 @@ public:
 };
 extern cISC4City *DAT_00b43cec_00527D30;
 extern cISC4NetworkTileMap_00527D30 *DAT_00b43d54_00527D30;
-class cSC4CitySituationManager_00527D30
-{
-public:
-	void CollectNetworkCells(tNetworkCell_00527D30 cell, uint8_t direction, int network, int *cellsLeft);
-
-	char pad_0x000[0xaa8];
-	std::hash_set<tNetworkCell_00527D30, tNetworkCellHash_00527D30> networkCells;   // 0xaa8
-};
 #pragma code_seg(".text$00527D30")
 // steps one cell in a direction (0 to 3) and collects the cells of a network from there, at most *cellsLeft
-void cSC4CitySituationManager_00527D30::CollectNetworkCells(tNetworkCell_00527D30 cell, uint8_t direction, int network, int *cellsLeft)
+void cSC4CitySituationManager::WalkCoverageNetwork(SC4Point<uint16_t> cell, uint8_t direction, uint32_t network, uint32_t &cellsLeft)
 {
-	if (*cellsLeft == 0)
+	if (cellsLeft == 0)
 		return;
 	switch (direction)
 	{
@@ -74,9 +55,9 @@ void cSC4CitySituationManager_00527D30::CollectNetworkCells(tNetworkCell_00527D3
 		cell.x--;
 		break;
 	case 1:
-		if (cell.z <= 0)
+		if (cell.y <= 0)
 			return;
-		cell.z--;
+		cell.y--;
 		break;
 	case 2:
 		if (cell.x >= DAT_00b43cec_00527D30->CellCountX())
@@ -84,21 +65,21 @@ void cSC4CitySituationManager_00527D30::CollectNetworkCells(tNetworkCell_00527D3
 		cell.x++;
 		break;
 	case 3:
-		if (cell.z >= DAT_00b43cec_00527D30->CellCountZ())
+		if (cell.y >= DAT_00b43cec_00527D30->CellCountZ())
 			return;
-		cell.z++;
+		cell.y++;
 		break;
 	}
-	tNetworkTileEntry_00527D30 *entry = DAT_00b43d54_00527D30->GetTiles(cell.x, cell.z);
+	tNetworkTileEntry_00527D30 *entry = DAT_00b43d54_00527D30->GetTiles(cell.x, cell.y);
 	while (entry && !entry->tile->IsOfNetwork(network))
 		entry = entry->next;
-	if (entry && networkCells.count(cell) == 0)
+	if (entry && coverageCells.count(cell) == 0)
 	{
-		networkCells.insert(cell);
-		if (--*cellsLeft != 0)
+		coverageCells.insert(cell);
+		if (--cellsLeft != 0)
 		{
 			for (int i = 0; i < 4; i++)
-				CollectNetworkCells(cell, (direction + i) % 4, network, cellsLeft);
+				WalkCoverageNetwork(cell, (direction + i) % 4, network, cellsLeft);
 		}
 	}
 }

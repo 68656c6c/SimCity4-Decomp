@@ -1,6 +1,4 @@
-#include <hash_set>
-#include "cIGZMessageTarget2.h"
-#include "cISC4Automaton.h"
+#include "cSC4CitySituationManager.h"
 struct cSC4OccupantGroupTemplate_00528ED0 { int GetSituationIndicatorImageId(); };
 struct AutoTmpl_00528ED0 { char p[0xc]; cSC4OccupantGroupTemplate_00528ED0* mC; char p10[0x68 - 0x10]; int m68; };
 struct cSC4DispatchVehicleView_00528ED0 {
@@ -16,16 +14,8 @@ struct SitSrc_00528ED0 {
     virtual void vfn_0x50(); virtual void vfn_0x54();
     virtual cSC4DispatchVehicleView_00528ED0* Get22(); };
 extern SitSrc_00528ED0* DAT_00b43d04_00528ED0;
-struct HashAuto_00528ED0 { size_t operator()(cISC4Automaton* p) const { return (size_t)p; } };
-typedef std::hash_set<cISC4Automaton*, HashAuto_00528ED0> AutoSet_00528ED0;
-struct SitBase0_00528ED0 { virtual void s0_00528ED0(); };
-struct cSC4CitySituationManager_00528ED0 : SitBase0_00528ED0, cIGZMessageTarget2 {
-    char pad[0xa08 - 8];
-    AutoSet_00528ED0 mTracked;
-    void TrackAutomaton(cISC4Automaton* a, int* view, bool track);
-};
 #pragma code_seg(".text$00528ED0")
-void cSC4CitySituationManager_00528ED0::TrackAutomaton(cISC4Automaton* a, int* view, bool track)
+void cSC4CitySituationManager::TrackAutomaton(cISC4Automaton *a, uint32_t &view, bool track)
 {
     cSC4DispatchVehicleView_00528ED0* dv = DAT_00b43d04_00528ED0->Get22();
     if (!dv || !a) return;
@@ -39,18 +29,18 @@ void cSC4CitySituationManager_00528ED0::TrackAutomaton(cISC4Automaton* a, int* v
             img = t->mC->GetSituationIndicatorImageId();
         }
         if (!img) return;
-        *view = dv->TrackOccupant(reinterpret_cast<int>(a->AsOccupant()), 4, img, 0);
-        if (mTracked.count(a) == 0) {
-            mTracked.insert(a);
+        view = dv->TrackOccupant(reinterpret_cast<int>(a->AsOccupant()), 4, img, 0);
+        if (trackedAutomata.count(a) == 0) {
+            trackedAutomata.insert(a);
             a->AddCallback(this);
             a->AddRef();
         }
     } else {
-        if (*view) {
-            dv->UntrackOccupant(*view, 0);
-            *view = 0;
-            if (mTracked.count(a)) {
-                mTracked.erase(a);
+        if (view) {
+            dv->UntrackOccupant(view, 0);
+            view = 0;
+            if (trackedAutomata.count(a)) {
+                trackedAutomata.erase(a);
                 a->RemoveCallback(this);
                 a->Release();
             }

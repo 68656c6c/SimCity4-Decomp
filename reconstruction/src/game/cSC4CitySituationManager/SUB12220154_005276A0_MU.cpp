@@ -1,7 +1,6 @@
-// cSC4CitySituationManager_005276A0::ActivateSituation (005276A0)
+// cSC4CitySituationManager::ActivateSituation (005276A0)
 #include <vector>
-#include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
+#include "cSC4CitySituationManager.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_005276A0(n) virtual void vfn_0x##n();
@@ -9,18 +8,6 @@ typedef unsigned int uint32_t;
 
 typedef std::vector<uint32_t> tIDVector_005276A0;
 
-class cISC4Situation_005276A0
-{
-public:
-	SLOT4_005276A0(0) SLOT4_005276A0(1) SLOT4_005276A0(2) SLOT_005276A0(30) SLOT_005276A0(34) SLOT_005276A0(38)
-	virtual bool HasFlag(int flag);                              // +0x3c
-	SLOT_005276A0(40) SLOT_005276A0(44)
-	virtual const tIDVector_005276A0 &GetIDs();                           // +0x48
-	SLOT_005276A0(4c) SLOT4_005276A0(5) SLOT4_005276A0(6) SLOT_005276A0(70) SLOT_005276A0(74)
-	virtual int vfn_0x78();
-	SLOT_005276A0(7c) SLOT4_005276A0(8) SLOT4_005276A0(9) SLOT4_005276A0(a) SLOT4_005276A0(b) SLOT4_005276A0(c) SLOT_005276A0(d0) SLOT_005276A0(d4) SLOT_005276A0(d8)
-	virtual void vfn_0xdc();
-};
 class cIIDReceiver_005276A0
 {
 public:
@@ -68,48 +55,23 @@ public:
 };
 extern const char kReceiverKey_005276A0[];                                // 0x00B227E8, TODO(layout): type unknown
 
-class cSC4CitySituationManager_005276A0
-{
-public:
-	SLOT4_005276A0(0) SLOT4_005276A0(1) SLOT4_005276A0(2) SLOT4_005276A0(3) SLOT4_005276A0(4) SLOT4_005276A0(5) SLOT4_005276A0(6) SLOT4_005276A0(7) SLOT_005276A0(80) SLOT_005276A0(84) SLOT_005276A0(88)
-	virtual void vfn_0x8c_005276A0(bool on);
-	SLOT_005276A0(90)
-	virtual void ActivateSituation();                            // +0x94
-	void StartSituation_005276A0(int type, int value);                             // 0x00525430
-	float GetTimeLimit_005276A0();                                        // 0x00526EF0
-	void SendSituationMessage_005276A0(uint32_t type, cISC4Situation_005276A0 *situation, int value);   // 0x00524D80
-
-	char pad_0x004[0x9f0];
-	cISC4Situation_005276A0 *situation;                                   // +0x9f4
-	char pad_0x9f8[0x50];
-	int state;                                                   // +0xa48
-	cISC4Occupant_005276A0 *activeOccupant;                               // +0xa4c
-	char pad_0xa50[0x38];
-	int field_0xa88;
-	int elapsed;                                                 // +0xa8c
-	int field_0xa90;
-	float timeLimit;                                             // +0xa94
-	bool field_0xa98, field_0xa99;
-	char pad_0xa9a[0x56];
-	int field_0xaf0;
-};
 #pragma code_seg(".text$005276A0")
-void cSC4CitySituationManager_005276A0::ActivateSituation()
+void cSC4CitySituationManager::ActivateSituation()
 {
-	if (situation)
+	if (activeSituation)
 	{
-		state = 3;
+		currentStatus = 3;
 		field_0xa88 = 0;
 		field_0xa99 = false;
-		StartSituation_005276A0(situation->vfn_0x78(), field_0xaf0);
-		situation->vfn_0xdc();
-		if (situation->HasFlag(2))
+		CallScriptFunction(activeSituation->GetScriptTableRef(), scriptFunctions[5]);
+		activeSituation->UpdateSituationFields();
+		if (activeSituation->CheckSituationFlag(2))
 		{
 			cIIDReceiverSource_005276A0 *source = gCity_005276A0->GetAutomataControllerManager();
 			cISC4OccupantManager_005276A0 *occupantManager = gOccupantManager_005276A0;
 			if (source && occupantManager)
 			{
-				const tIDVector_005276A0 &ids = situation->GetIDs();
+				const tIDVector_005276A0 &ids = *activeSituation->GetEvadeList();
 				tIDVector_005276A0::const_iterator end = ids.end();
 				tIDVector_005276A0 available;
 				for (tIDVector_005276A0::const_iterator it = ids.begin(); it != end; ++it)
@@ -119,16 +81,16 @@ void cSC4CitySituationManager_005276A0::ActivateSituation()
 				}
 				if (!available.empty())
 				{
-					cIIDReceiver_005276A0 *receiver = source->GetReceiver(activeOccupant->vfn_0x14(kReceiverKey_005276A0, 0));
+					cIIDReceiver_005276A0 *receiver = source->GetReceiver(reinterpret_cast<cISC4Occupant_005276A0 *>(static_cast<cISC4Automaton *>(activeAutomaton))->vfn_0x14(kReceiverKey_005276A0, 0));
 					if (receiver)
 						receiver->SetIDs(available);
 				}
 			}
 		}
-		timeLimit = GetTimeLimit_005276A0();
-		elapsed = 0;
-		SendSituationMessage_005276A0(0xabbbca64, situation, 1);
-		vfn_0x8c_005276A0(true);
+		timeLimit = GetTimeLimitSecondsFromScript();
+		currentTime = 0;
+		SendSituationMessage(0xabbbca64, activeSituation, 1);
+		InitiatePlayerDriveMode(true);
 		field_0xa98 = true;
 	}
 }
