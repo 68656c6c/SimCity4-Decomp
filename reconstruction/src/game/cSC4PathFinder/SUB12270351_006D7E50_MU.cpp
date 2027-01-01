@@ -2,25 +2,8 @@
 #include "gzcom.h"
 #include "cISC4Lot.h"
 #include "cISC4LotManager.h"
+#include "SC4Rect.h"
 
-struct cRect_006D7E50
-{
-	cRect_006D7E50() {}
-	cRect_006D7E50(int32_t l, int32_t t, int32_t r, int32_t b) : left(l), top(t), right(r), bottom(b) {}
-	cRect_006D7E50(const cRect_006D7E50 &other) : left(other.left), top(other.top), right(other.right), bottom(other.bottom) {}
-	void Set(int32_t l, int32_t t, int32_t r, int32_t b) { left = l; top = t; right = r; bottom = b; }
-	bool Contains(int32_t x, int32_t z) const { return x >= left && z >= top && x <= right && z <= bottom; }
-
-	// How far the cell is from the rectangle, counted along the two axes.
-	int32_t DistanceTo(int32_t x, int32_t z) const
-	{
-		int32_t distanceX = x < left ? left - x : x > right ? x - right : 0;
-		int32_t distanceZ = z < top ? top - z : z > bottom ? z - bottom : 0;
-		return distanceZ + distanceX;
-	}
-
-	int32_t left, top, right, bottom;
-};
 
 struct cCell_006D7E50
 {
@@ -40,6 +23,14 @@ public:
 	uint32_t nodeCounts[4];                     // +0x1B0, per travel mode
 };
 
+// How far the cell is from the rectangle, counted along the two axes.
+inline int32_t DistanceTo_006D7E50(const SC4Rect<int32_t> &rect, int32_t x, int32_t z)
+{
+	int32_t distanceX = x < rect.left ? rect.left - x : x > rect.right ? x - rect.right : 0;
+	int32_t distanceZ = z < rect.top ? rect.top - z : z > rect.bottom ? z - rect.bottom : 0;
+	return distanceZ + distanceX;
+}
+
 class cSC4PathFinder_006D7E50
 {
 public:
@@ -56,10 +47,10 @@ private:
 	uint8_t pad_0x0[0x0c];
 	cPathNodeMap_006D7E50 *mNodeMap;       // +0x0C
 	uint8_t pad_0x10[0x18 - 0x10];
-	cRect_006D7E50 mSource;                // +0x18
-	cRect_006D7E50 mTarget;                // +0x28
+	SC4Rect<int32_t> mSource;                // +0x18
+	SC4Rect<int32_t> mTarget;                // +0x28
 	uint8_t pad_0x38[0x48 - 0x38];
-	cRect_006D7E50 mExcluded;              // +0x48
+	SC4Rect<int32_t> mExcluded;              // +0x48
 	uint8_t pad_0x58[0x84 - 0x58];
 	uint8_t mTravelModes;         // +0x84
 	uint8_t pad_0x85[0xb8 - 0x85];
@@ -83,7 +74,7 @@ bool cSC4PathFinder_006D7E50::RecalculateNodeScores()
 		return false;
 
 	// A source that lies outside the city on one side may only be left through that side.
-	cRect_006D7E50 limit(-1, -1, mCityWidth, mCityHeight);
+	SC4Rect<int32_t> limit(-1, -1, mCityWidth, mCityHeight);
 	if (mSource.left < 0)
 	{
 		limit.left = 0;
@@ -107,7 +98,7 @@ bool cSC4PathFinder_006D7E50::RecalculateNodeScores()
 
 	// Grow the source one ring at a time until a ring has usable cells.
 	std::vector<cCell_006D7E50> cells;
-	cRect_006D7E50 ring = mSource;
+	SC4Rect<int32_t> ring(mSource.left, mSource.top, mSource.right, mSource.bottom);   // copied by members, as the original does
 	int32_t x, z;
 	bool growing[4] = { true, true, true, true };   // left, top, right, bottom
 	while (cells.empty())
@@ -171,11 +162,11 @@ bool cSC4PathFinder_006D7E50::RecalculateNodeScores()
 		candidates.swap(cells);
 
 	cCell_006D7E50 best = candidates.front();
-	int32_t bestDistance = mSource.DistanceTo(best.x, best.z);
+	int32_t bestDistance = DistanceTo_006D7E50(mSource, best.x, best.z);
 	for (it = candidates.begin() + 1; it != candidates.end(); ++it)
 	{
 		cCell_006D7E50 cell = *it;
-		int32_t distance = mSource.DistanceTo(cell.x, cell.z);
+		int32_t distance = DistanceTo_006D7E50(mSource, cell.x, cell.z);
 		if (distance < bestDistance)
 		{
 			best = cell;

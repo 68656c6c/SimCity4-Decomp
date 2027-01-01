@@ -80,6 +80,7 @@ struct cRoute_0071E2F0                                       // 0x20 bytes, same
 typedef std::list<cRoute_0071E2F0> RouteList_0071E2F0;
 typedef std::hash_map<uint16_t, RouteList_0071E2F0::iterator> RouteCellMap_0071E2F0;
 
+// Private: with the shared SC4Rect, the operands of one address at +16D change places.
 struct cCellRect_0071E2F0
 {
 	int left, top, right, bottom;

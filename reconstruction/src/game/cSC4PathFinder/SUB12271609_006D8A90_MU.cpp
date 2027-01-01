@@ -9,6 +9,7 @@ typedef unsigned short uint16_t;
 typedef unsigned int uint32_t;
 typedef short int16_t;
 
+// Private: with the shared SC4Rect, two loads at +44E change places. The copy constructor is written out here, that of SC4Rect is not.
 struct cRect_006D8A90
 {
 	cRect_006D8A90() {}

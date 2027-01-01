@@ -5,11 +5,8 @@
 #include "cISC4Automaton.h"
 #include "cISC4City.h"
 #include "cISC4LotManager.h"
+#include "SC4Rect.h"
 
-struct SC4CellRect_005687C0
-{
-	int minX, minZ, maxX, maxZ;
-};
 
 class cISC4Region
 {
@@ -41,7 +38,7 @@ public:
 	virtual void vfn_0x20();
 	virtual void vfn_0x24_005687C0();
 	virtual void vfn_0x28_005687C0();
-	virtual void GetBoundingCityCells_005687C0(SC4CellRect_005687C0 *cells);   // 0x2c
+	virtual void GetBoundingCityCells_005687C0(SC4Rect<int32_t> *cells);   // 0x2c
 	char pad_0x04[0x58 - 0x08];
 };
 class cSC4Watercraft_005687C0 : public cISC4Automaton, public cISC4Occupant_005687C0
@@ -86,17 +83,17 @@ __forceinline int cSC4Watercraft_005687C0::GetDirectionSector() const
 // tests the four corners of the boat's cell rectangle and picks the way to turn from the first blocked one
 bool cSC4Watercraft_005687C0::Crash_InanimateCollisionDetection()
 {
-	SC4CellRect_005687C0 cells;
+	SC4Rect<int32_t> cells;
 	GetBoundingCityCells_005687C0(&cells);
 	int xs[4], zs[4];
-	xs[0] = cells.minX;
-	zs[0] = cells.minZ;
-	xs[1] = cells.minX;
-	zs[1] = cells.maxZ;
-	xs[2] = cells.maxX;
-	zs[2] = cells.minZ;
-	xs[3] = cells.maxX;
-	zs[3] = cells.maxZ;
+	xs[0] = cells.left;
+	zs[0] = cells.top;
+	xs[1] = cells.left;
+	zs[1] = cells.bottom;
+	xs[2] = cells.right;
+	zs[2] = cells.top;
+	xs[3] = cells.right;
+	zs[3] = cells.bottom;
 	uint32_t corner = (uint32_t)-1;
 	for (int i = 0; i < 4; i++)
 	{

@@ -12,6 +12,7 @@
 #include "cISC4LotManager.h"
 #include "cISC4Occupant.h"
 #include "cS3DVector3.h"
+#include "SC4Rect.h"
 
 extern float DAT_00b227e0_00526A20;   // the "unset" coordinate
 bool PointInRectangle2D_00526A20(const cS3DVector2 &point, const cS3DVector2 &low, const cS3DVector2 &high);   // 0x5D68B0
@@ -19,11 +20,10 @@ bool LinesIntersect2D_00526A20(const cS3DVector2 &a0, const cS3DVector2 &a1, con
 float LengthOfLine2D_00526A20(const cS3DVector2 &a, const cS3DVector2 &b);   // 0x5D76A0
 inline float Smaller_00526A20(float a, float b) { return a < b ? a : b; }
 
-struct sCellRect_00526A20 { int left, top, right, bottom; };
 // The 4-byte keys of targetCells hold a cell position.
 struct sCellKey_00526A20 { unsigned short x, z; };
 extern cISC4City *gCity_00526A20;   // 0xB43CEC
-struct sTargetArea_00526A20 { int pad_0x00[3]; const sCellRect_00526A20 *cells; };   // TODO(layout)
+struct sTargetArea_00526A20 { int pad_0x00[3]; const SC4Rect<int32_t> *cells; };   // TODO(layout)
 
 struct cSC4CitySituationManager_00526A20
 {
@@ -62,7 +62,7 @@ float cSC4CitySituationManager_00526A20::GetDistanceToTarget(bool useOccupantPos
 			{
 				if (lotManager)
 				{
-					sCellRect_00526A20 cells;
+					SC4Rect<int32_t> cells;
 					bool haveCells = false;
 					if (targetArea)
 					{

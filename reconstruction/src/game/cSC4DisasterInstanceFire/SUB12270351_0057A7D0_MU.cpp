@@ -2,18 +2,16 @@
 #include <set>
 #include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
+#include "gzcom.h"
+#include "SC4Rect.h"
 
-struct Rect_0057A7D0 {
-    int x0, y0, x1, y1;
-    bool Intersect(const Rect_0057A7D0 &a, const Rect_0057A7D0 &b);
-};
 struct Occ_0057A7D0 {
     virtual void a0_0057A7D0(); virtual void a1_0057A7D0(); virtual void a2(); virtual void a3_0057A7D0(); virtual void a4_0057A7D0(); virtual void a5_0057A7D0();
     virtual void *GetProps();
     virtual unsigned long GetType();
     virtual void GetPosition(cS3DVector3 *v);
     virtual void a9_0057A7D0(); virtual void a10_0057A7D0();
-    virtual void GetBounds(Rect_0057A7D0 *r);
+    virtual void GetBounds(SC4Rect<int32_t> *r);
 };
 struct FireSub_0057A7D0 { virtual void a0_0057A7D0(); virtual void a1_0057A7D0(); virtual void a2(); virtual void Start(); };
 struct Fire_0057A7D0 {
@@ -128,15 +126,15 @@ bool FireSim_0057A7D0::Ignite(Occ_0057A7D0 *occ, bool force, unsigned long id, b
 	bool canBurn = (type == 0x74758926 || type == 0xa823821e || type == 0x278128a0) && GetFlammability_0057A7D0(occ) > 0;
 	if (canBurn && !force)
 	{
-		Rect_0057A7D0 bounds;
+		SC4Rect<int32_t> bounds;
 		{
-			Rect_0057A7D0 city = { 0, 0, width - 1, height - 1 };
+			SC4Rect<int32_t> city(0, 0, width - 1, height - 1);
 			occ->GetBounds(&bounds);
 			bounds.Intersect(bounds, city);
 		}
-		int cellsX = bounds.x1 - bounds.x0 + 1;
-		int cellsZ = bounds.y1 - bounds.y0 + 1;
-		int coverage = g_dens_0057A7D0->Get()->Count(bounds.x0, bounds.y0, cellsX, cellsZ);
+		int cellsX = bounds.right - bounds.left + 1;
+		int cellsZ = bounds.bottom - bounds.top + 1;
+		int coverage = g_dens_0057A7D0->Get()->Count(bounds.left, bounds.top, cellsX, cellsZ);
 		if (RoundToInt_0057A7D0(chance.Eval((float)coverage)) > 0)
 			canBurn = false;
 	}

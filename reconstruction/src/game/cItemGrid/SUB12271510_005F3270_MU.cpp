@@ -1,4 +1,6 @@
 // Adds an item to every grid cell that its cell rectangle covers, clipped to the grid.
+#include "gzcom.h"
+#include "SC4Rect.h"
 #include <vector>
 #include <stdlib.h>
 #include <stddef.h>
@@ -35,15 +37,14 @@ template <class T> struct gm1276_A_5F2F50_005F3270 {
 };
 template <class T> inline bool operator==(const gm1276_A_5F2F50_005F3270<T> &, const gm1276_A_5F2F50_005F3270<T> &) { return true; }
 typedef std::vector<unsigned, gm1276_A_5F2F50_005F3270<unsigned> > OV72_005F3270;
-struct sCellRect_005F3270 { int x1, y1, x2, y2; };
 class cGridItem_005F3270
 {
 public:
 	virtual void vfn_0x00_005F3270(int);
 	short cellCount;       // +0x04
 	short field_0x06;
-	sCellRect_005F3270 cells;       // +0x08
-	void GetCells(int &x1, int &y1, int &x2, int &y2) const { x1 = cells.x1; y1 = cells.y1; x2 = cells.x2; y2 = cells.y2; }
+	SC4Rect<int32_t> cells;       // +0x08
+	void GetCells(int &x1, int &y1, int &x2, int &y2) const { x1 = cells.left; y1 = cells.top; x2 = cells.right; y2 = cells.bottom; }
 };
 struct sGridCell_005F3270
 {

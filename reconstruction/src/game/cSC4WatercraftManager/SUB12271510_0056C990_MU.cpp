@@ -9,6 +9,7 @@
 #include "cISC4PropOccupant.h"
 #include "cISTESurfaceWater.h"
 #include "cISTETerrain.h"
+#include "SC4Rect.h"
 
 extern float gVectorInit_0056C990;            // 0x00B22A80
 
@@ -52,18 +53,13 @@ struct tLotRecord_0xa8c_0056C990 { char pad_0x0[0x14]; cISC4Occupant *occupant; 
 typedef std::hash_map<cRZAutoRefCount<cISC4Lot>, tLotRecord_0xa8c_0056C990, LotHash_0056C990, LotEqual_0056C990> LotRecordMap_0056C990;
 typedef std::hash_map<cRZAutoRefCount<cISC4Lot>, cISC4Occupant *, LotHash_0056C990, LotEqual_0056C990> LotOccupantMap_0056C990;
 
-struct cCellRect_0056C990
-{
-	cCellRect_0056C990(int newLeft, int newTop, int newRight, int newBottom) : left(newLeft), top(newTop), right(newRight), bottom(newBottom) {}
-	int left, top, right, bottom;
-};
 
 class SpiralIterator_0056C990
 {
 public:
 	SpiralIterator_0056C990() : range(0x80000000, 0x80000000, 0x7fffffff, 0x7fffffff), clockwise_0056C990(true), steps(0) { Reset(0, 0); }
 	// by value: the binary keeps left and top in ebx and ebp across the calls that compute the other corner
-	void SetBounds(cCellRect_0056C990 bounds)
+	void SetBounds(SC4Rect<int32_t> bounds)
 	{
 		range = bounds;
 		if (range.right < range.left)
@@ -123,7 +119,7 @@ public:
 
 	int x, z;
 	int ringX, ringZ;
-	cCellRect_0056C990 range;                     // +0x10
+	SC4Rect<int32_t> range;                     // +0x10
 	bool clockwise_0056C990;                      // +0x20
 	int direction;                       // +0x24
 	char state, alongX, finished;        // +0x28
@@ -249,7 +245,9 @@ bool cSC4WatercraftManager_0056C990::GetRandomCreationPoint(unsigned long type, 
 	int cellX = startX, cellZ = startZ;
 	SpiralIterator_0056C990 cells;
 	cells.Reset(cellX, cellZ);
-	cells.SetBounds(cCellRect_0056C990(0, 0, City_0056C990()->CellCountX(), City_0056C990()->CellCountZ()));
+	SC4Rect<int32_t> bounds;
+	bounds.Set(0, 0, City_0056C990()->CellCountX(), City_0056C990()->CellCountZ());
+	cells.SetBounds(bounds);
 	bool found = false;
 	while (cells.GetNext(cellX, cellZ))
 	{

@@ -25,7 +25,8 @@ inline int CeilToInt_007609B0(float value)
 	return result;
 }
 
-// a rect of cells
+// a rect of cells. Private: the vector's resize(n) (0x007608D0) has the bytes of an element with an empty default constructor and a
+// copy constructor that is written out. That of the shared SC4Rect is not, and with it more than 30 other sources would have other bytes.
 struct cCellRect_007609B0
 {
 	void Union(const cCellRect_007609B0 &other)

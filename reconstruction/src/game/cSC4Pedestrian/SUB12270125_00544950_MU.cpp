@@ -5,16 +5,12 @@
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
 #include "cISC4TrafficNetworkMap.h"
+#include "SC4Rect.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-struct cCellRect_00544950
-{
-	int left, top, right, bottom;
-	bool Contains(int x, int z);                                      // 0x43FDE0
-};
 class cISC4Lot
 {
 public:
@@ -24,7 +20,7 @@ public:
 	virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
 	virtual void GetPositionOrArea(void *out);                        // +0x2c
 	virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void GetArea(cCellRect_00544950 *area);                            // +0x38
+	virtual void GetArea(SC4Rect<int32_t> *area);                            // +0x38
 };
 struct cSourceBuilding_00544950 { int field_0x00, field_0x04; cISC4Lot *building; };
 extern cISC4City *DAT_00b43cec_00544950;
@@ -82,7 +78,7 @@ bool cSC4Pedestrian_00544950::DoStrikeTick(int arg)
 		GetState_00544950()->building->GetPositionOrArea(&buildingPosition);
 		int cellX, cellZ;
 		DAT_00b43cec_00544950->PositionToCell(buildingPosition.x, buildingPosition.z, cellX, cellZ);
-		cCellRect_00544950 area;
+		SC4Rect<int32_t> area;
 		cISC4Lot *lot = DAT_00b43d08_00544950->GetLot(cellX, cellZ, 0);
 		if (lot)
 			lot->GetArea(&area);

@@ -7,8 +7,8 @@
 #include "cISC4NeighborConnection.h"
 #include "cISC4TrafficSimulator.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "SC4Rect.h"
 
-struct CellRect_00554EA0 { int left, top, right, bottom; };
 struct RouteStep_00554EA0 { char data[3]; };
 typedef std::deque<RouteStep_00554EA0> Route_00554EA0;
 typedef std::list<cRZAutoRefCount<cISC4NeighborConnection>, cGZAllocatorServiceSTLAllocator<cRZAutoRefCount<cISC4NeighborConnection> > > ConnectionList_00554EA0;
@@ -24,8 +24,8 @@ struct cISC4PathFinder_00554EA0
 	virtual void vfn_0x34(int a, int b);
 	virtual void vfn_0x38_00554EA0(); virtual void vfn_0x3c_00554EA0(); virtual void vfn_0x40_00554EA0(); virtual void vfn_0x44_00554EA0();
 	virtual void vfn_0x48(int value);
-	virtual void SetStartRect(CellRect_00554EA0 area);       // +0x4c
-	virtual void SetEndRect(CellRect_00554EA0 area);        // +0x50
+	virtual void SetStartRect(SC4Rect<int32_t> area);       // +0x4c
+	virtual void SetEndRect(SC4Rect<int32_t> area);        // +0x50
 	virtual void vfn_0x54_00554EA0();
 	virtual void Reset();                       // +0x58
 	virtual int FindPath();                     // +0x5c
@@ -73,12 +73,12 @@ cISC4NeighborConnection *cSC4TrafficAutomaton_00554EA0::FindBestNeighborConnecti
 	int cellCountZ = city->CellCountZ();
 	int startX, startZ;
 	city->PositionToCell(positionX, positionZ, startX, startZ);
-	CellRect_00554EA0 start;
+	SC4Rect<int32_t> start;
 	start.left = startX;
 	start.right = startX;
 	start.top = startZ;
 	start.bottom = startZ;
-	CellRect_00554EA0 bestGoal;
+	SC4Rect<int32_t> bestGoal;
 	Route_00554EA0 route;
 	ConnectionList_00554EA0 connections;
 	ConnectionList_00554EA0 more;
@@ -94,7 +94,7 @@ cISC4NeighborConnection *cSC4TrafficAutomaton_00554EA0::FindBestNeighborConnecti
 	for (ConnectionList_00554EA0::iterator it = connections.begin(); it != connections.end(); ++it)
 	{
 		cISC4NeighborConnection *connection = *it;
-		CellRect_00554EA0 goal;
+		SC4Rect<int32_t> goal;
 		connection->GetConnectionCell(goal.left, goal.top);
 		if (goal.left < 0)
 			goal.left = 0;
