@@ -1,83 +1,67 @@
 #include "cISTETerrain.h"
-struct SC4MetreRect_006C56C0 { float x0, z0, x1, z1; };
-struct SC4CellRect_006C56C0 { int x0, z0, x1, z1; };   // vertex indices on the 16 m grid
+#include "cSC4LotDeveloper.h"
 
-class cSC4LotDeveloper_006C56C0 {
-public:
-    virtual void vfn_0x00_006C56C0(); virtual void vfn_0x04_006C56C0(); virtual void vfn_0x08_006C56C0(); virtual void vfn_0x0c_006C56C0();
-    virtual void vfn_0x10_006C56C0(); virtual void vfn_0x14_006C56C0(); virtual void vfn_0x18_006C56C0(); virtual void vfn_0x1c_006C56C0();
-    virtual void vfn_0x20_006C56C0(); virtual void vfn_0x24_006C56C0(); virtual void vfn_0x28_006C56C0(); virtual void vfn_0x2c_006C56C0();
-    virtual void vfn_0x30_006C56C0(); virtual void vfn_0x34_006C56C0(); virtual void vfn_0x38_006C56C0();
-    virtual float GetTerrainAltitudeByVertex_006C56C0(int x, int z, bool includeWater) const;
-    virtual float GetLowestOrHighestAreaAltitude(const SC4MetreRect_006C56C0* area, bool lowest, bool includeWater) const;
-
-    char pad_0x04[0x38];
-    cISTETerrain* terrain;      // +0x3c
-    char pad_0x40[4];
-    float citySizeX;            // +0x44
-    float citySizeZ;            // +0x48
-
-    __forceinline float SampleHeight_006C56C0(float x, float z, bool includeWater) const
-    {
-        float h = terrain->GetAltitude(x, z);
-        if (includeWater) {
-            float w = terrain->GetWaterLevel(x, z);
-            if (w > h)
-                return w;
-        }
-        return h;
-    }
-};
+__forceinline float SampleAltitude_006C56C0(const cSC4LotDeveloper *developer, float x, float z, bool includeWater)
+{
+	float altitude = developer->mTerrain->GetAltitude(x, z);
+	if (includeWater)
+	{
+		float waterLevel = developer->mTerrain->GetWaterLevel(x, z);
+		if (waterLevel > altitude)
+			return waterLevel;
+	}
+	return altitude;
+}
 
 #define SAMPLE_EDGE_006C56C0(X, Z)                                           \
-    {                                                               \
-        float h = SampleHeight_006C56C0(X, Z, includeWater);                 \
-        if (lowest) { if (best > h) best = h; }                     \
-        else if (best < h) best = h;                                \
-    }
+	{                                                               \
+		float h = SampleAltitude_006C56C0(this, X, Z, includeWater);                 \
+		if (lowest) { if (best > h) best = h; }                     \
+		else if (best < h) best = h;                                \
+	}
 
 // one edge of the rectangle in 4 m steps; the step that would reach or pass
 // the far end is replaced by the end itself
 #define WALK_EDGE_006C56C0(FROM, TO, X, Z)                                   \
-    {                                                               \
-    float v = FROM;                                                 \
-    if (v < TO) {                                                   \
-        for (;;) {                                                  \
-            SAMPLE_EDGE_006C56C0(X, Z)                                       \
-            if (v < TO && v + 4.0f >= TO) {                         \
-                v = TO;                                             \
-                continue;                                           \
-            }                                                       \
-            v = v + 4.0f;                                           \
-            if (!(v < TO))                                          \
-                break;                                              \
-        }                                                           \
-    }}
+	{                                                               \
+	float v = FROM;                                                 \
+	if (v < TO) {                                                   \
+		for (;;) {                                                  \
+			SAMPLE_EDGE_006C56C0(X, Z)                                       \
+			if (v < TO && v + 4.0f >= TO) {                         \
+				v = TO;                                             \
+				continue;                                           \
+			}                                                       \
+			v = v + 4.0f;                                           \
+			if (!(v < TO))                                          \
+				break;                                              \
+		}                                                           \
+	}}
 
 #pragma code_seg(".text$006C56C0")
-float cSC4LotDeveloper_006C56C0::GetLowestOrHighestAreaAltitude(const SC4MetreRect_006C56C0* area, bool lowest, bool includeWater) const
+float cSC4LotDeveloper::GetLowestOrHighestAreaAltitude(const SC4Rect<float> &area, bool lowest, bool includeWater)
 {
-    SC4MetreRect_006C56C0 r = *area;
-    if (r.x0 < 0.0f)
-        r.x0 = 0.0f;
-    if (r.z0 < 0.0f)
-        r.z0 = 0.0f;
-    if (r.x1 >= citySizeX)
-        r.x1 = citySizeX - 0.1f;
-    if (r.z1 >= citySizeZ)
-        r.z1 = citySizeZ - 0.1f;
+    SC4Rect<float> r = area;
+    if (r.left < 0.0f)
+        r.left = 0.0f;
+    if (r.top < 0.0f)
+        r.top = 0.0f;
+    if (r.right >= mCitySizeX)
+        r.right = mCitySizeX - 0.1f;
+    if (r.bottom >= mCitySizeZ)
+        r.bottom = mCitySizeZ - 0.1f;
     float best = 3.4028235e38f;
     if (!lowest)
         best = -3.4028235e38f;
-    SC4CellRect_006C56C0 c;
-    c.x0 = (int)((r.x0 + 16.0f) * 0.0625f);
-    c.z0 = (int)((r.z0 + 16.0f) * 0.0625f);
-    c.x1 = (int)(r.x1 * 0.0625f);
-    c.z1 = (int)(r.z1 * 0.0625f);
-    if (c.x1 >= c.x0 && c.z1 >= c.z0) {
-        for (int x = c.x0; x <= c.x1; x++) {
-            for (int z = c.z0; z <= c.z1; z++) {
-                float h = GetTerrainAltitudeByVertex_006C56C0(x, z, includeWater);
+    SC4Rect<int32_t> c;   // vertex indices on the 16 m grid
+    c.left = (int)((r.left + 16.0f) * 0.0625f);
+    c.top = (int)((r.top + 16.0f) * 0.0625f);
+    c.right = (int)(r.right * 0.0625f);
+    c.bottom = (int)(r.bottom * 0.0625f);
+    if (c.right >= c.left && c.bottom >= c.top) {
+        for (int x = c.left; x <= c.right; x++) {
+            for (int z = c.top; z <= c.bottom; z++) {
+                float h = GetTerrainAltitudeByVertex(x, z, includeWater);
                 if (lowest) {
                     if (best > h)
                         best = h;
@@ -87,10 +71,10 @@ float cSC4LotDeveloper_006C56C0::GetLowestOrHighestAreaAltitude(const SC4MetreRe
             }
         }
     }
-    WALK_EDGE_006C56C0(r.x0, r.x1, v, r.z0)
-    WALK_EDGE_006C56C0(r.z0, r.z1, r.x1, v)
-    WALK_EDGE_006C56C0(r.x0, r.x1, v, r.z1)
-    WALK_EDGE_006C56C0(r.z0, r.z1, r.x0, v)
+    WALK_EDGE_006C56C0(r.left, r.right, v, r.top)
+    WALK_EDGE_006C56C0(r.top, r.bottom, r.right, v)
+    WALK_EDGE_006C56C0(r.left, r.right, v, r.bottom)
+    WALK_EDGE_006C56C0(r.top, r.bottom, r.left, v)
     return best;
 }
 #pragma code_seg()

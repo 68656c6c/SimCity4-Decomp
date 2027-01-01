@@ -1,44 +1,13 @@
 #include <vector>
-#include "cRZRandom.h"
-#include "cISC4Lot.h"
 #include "cGZPersistResourceKey.h"
 #include "cIGZPersistResourceManager.h"
-typedef unsigned int uint32_t;
+#include "cISC4BuildingDevelopmentSimulator.h"
+#include "cISC4Lot.h"
+#include "cRZRandom.h"
+#include "cSC4LotDeveloper.h"
 
 extern cRZRandom DAT_00b49af0;
-
-struct cBuildingProfile
-{
-	uint32_t field_0x00;
-	int wealth;   // 0x04
-};
-
-class cISC4BuildingDevelopmentSimulator
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-	virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-	virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
-	virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
-	virtual void vfn_0x90(); virtual void vfn_0x94(); virtual void vfn_0x98();
-	virtual cBuildingProfile *GetBuildingProfile(int id);   // +0x9c
-};
-
 extern cIGZPersistResourceManager *DAT_00b43ca8;
-
-class cSC4LotDeveloper
-{
-public:
-	uint32_t PickLotBaseTextureForLot(cISC4Lot *lot, const std::vector<uint32_t> &ids);
-
-	char pad_0x00[0x18];
-	cISC4BuildingDevelopmentSimulator *buildingDevelopmentSimulator;   // 0x18
-};
 
 #pragma code_seg(".text$006C60C0")
 // Picks one of the texture ids at random and returns its most specific existing variant: the one for the
@@ -67,8 +36,8 @@ uint32_t cSC4LotDeveloper::PickLotBaseTextureForLot(cISC4Lot *lot, const std::ve
 			int buildingType = lot->GetBuildingType(false);
 			if (buildingType)
 			{
-				cBuildingProfile *profile = buildingDevelopmentSimulator->GetBuildingProfile(buildingType);
-				wealth = profile->wealth;
+				cISC4BuildingOccupant::BuildingProfile &profile = mBuildingDevelopmentSimulator->GetBuildingProfile(buildingType);
+				wealth = profile.wealth;
 			}
 			else
 				wealth = 1;

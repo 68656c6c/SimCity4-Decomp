@@ -1,6 +1,7 @@
 #include <list>
 #include "cISC4LotManager.h"
 #include "cISC4Simulator.h"
+#include "cSC4LotDeveloper.h"
 
 __int64 ReadTimeStamp_006CD770();	// rdtsc, expanded in the binary
 extern float DAT_00b0a83c_006CD770;	// processor ticks per millisecond
@@ -83,98 +84,74 @@ public:
 	cSliceRate_006CD770 *rate;
 };
 
-struct Lot_006C3B10_006CD770;
-
 // Position in a list of lots. Next() is one method: the binary loads mCursor once (0x6CD8BB) for the list test, the end
 // test, the advance and the read of the lot. With separate HasMore() and Next() calls cl keeps another copy of the position.
-struct cLotCursor_006CD770
+struct cLotCursor
 {
-	bool Next(Lot_006C3B10_006CD770 *&lot)
+	bool Next(cISC4Lot *&lot)
 	{
 		if (lots == 0 || position == lots->end())
 			return false;
 		lot = *position++;
 		return true;
 	}
-	std::list<Lot_006C3B10_006CD770 *>::iterator position;
-	std::list<Lot_006C3B10_006CD770 *> *lots;
+	std::list<cISC4Lot *>::iterator position;
+	std::list<cISC4Lot *> *lots;
 };
+
 
 extern cISC4Simulator *DAT_00b43d5c_006CD770;
 extern bool DAT_00b49ae9_006CD770;
 
-class cSC4LotDeveloper_006CD770
-{
-public:
-	char UpdateLot_006CD770(Lot_006C3B10_006CD770 *lot);
-	bool DoDailySimulation();
-
-	enum { kStart = 0, kRunning = 1, kFinished = 3 };
-
-	char pad_0x00[0x24];
-	cISC4LotManager *mLotManager;
-	char pad_0x28[0x5d - 0x28];
-	bool mFlag_0x5d;	// 0x5d and 0x5e are requests for the next pass, copied to 0xb8 and 0xb9
-	bool mFlag_0x5e;
-	uint32_t mField_0x60;
-	char pad_0x64[0xac - 0x64];
-	int mState;
-	cLotCursor_006CD770 *mCursor;
-	int mLotsUpdated;
-	bool mFlag_0xb8;
-	bool mFlag_0xb9;
-	bool mFlag_0xba;
-};
-
 #pragma code_seg(".text$006CD770")
-bool cSC4LotDeveloper_006CD770::DoDailySimulation()
+bool cSC4LotDeveloper::DoDailySimulation()
 {
-	switch (mState)
+	switch (mDailyPass.state)
 	{
-	case kStart:
-	case kFinished:
-		if (mCursor == 0)
-			mCursor = reinterpret_cast<cLotCursor_006CD770 *>(mLotManager->GetSafeLotIterator());
-		else if (mCursor->lots != 0)
-			mCursor->position = mCursor->lots->begin();
+	case DailyPass::kStart:
+	case DailyPass::kFinished:
+		if (mDailyPass.cursor == 0)
+			mDailyPass.cursor = static_cast<cLotCursor *>(mLotManager->GetSafeLotIterator());
+		else if (mDailyPass.cursor->lots != 0)
+			mDailyPass.cursor->position = mDailyPass.cursor->lots->begin();
 		if (mLotManager->GetLotCount() <= 0)
 			break;
-		mLotsUpdated = 0;
-		mFlag_0xb8 = mFlag_0x5d;
-		mFlag_0xb9 = mFlag_0x5e;
-		mFlag_0x5e = false;
-		mFlag_0x5d = false;
-		mFlag_0xba = DAT_00b43d5c_006CD770->GetSimDateNumber() > mField_0x60;
-		mState = kRunning;
+		mDailyPass.lotsUpdated = 0;
+		mDailyPass.field_0x0C = mFlag_0x5D;
+		mDailyPass.field_0x0D = mFlag_0x5E;
+		mFlag_0x5E = false;
+		mFlag_0x5D = false;
+		mDailyPass.field_0x0E = DAT_00b43d5c_006CD770->GetSimDateNumber() > field_0x60;
+		mDailyPass.state = DailyPass::kRunning;
 		// fall through
-	case kRunning:
+	case DailyPass::kRunning:
 	{
 		static cSliceRate_006CD770 rate;
 		cTimeSlice_006CD770 slice(5, &rate);
 		int lotCount = mLotManager->GetLotCount();
 		if (lotCount <= 0)
 		{
-			mState = kFinished;
+			mDailyPass.state = DailyPass::kFinished;
 			break;
 		}
 		int lotsPerDay = lotCount / 28 + 1;
-		while (mLotsUpdated < lotsPerDay)
+		while (mDailyPass.lotsUpdated < lotsPerDay)
 		{
 			if (slice.IsExpired())
 				break;
-			Lot_006C3B10_006CD770 *lot;
-			if (!mCursor->Next(lot))
+			cISC4Lot *lot;
+			if (!mDailyPass.cursor->Next(lot))
 			{
-				mState = kFinished;
+				mDailyPass.state = DailyPass::kFinished;
 				DAT_00b49ae9_006CD770 = false;
 				break;
 			}
-			UpdateLot_006CD770(lot);
-			++mLotsUpdated;
+			UpdateLot(lot);
+			++mDailyPass.lotsUpdated;
 		}
-		if (mLotsUpdated >= lotsPerDay)
+		if (mDailyPass.lotsUpdated >= lotsPerDay)
 		{
-			mLotsUpdated = 0;
+			mDailyPass.lotsUpdated = 0;
 			return true;
 		}
 		return false;

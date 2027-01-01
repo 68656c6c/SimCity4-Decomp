@@ -1,69 +1,55 @@
 #include "cGZPersistResourceKey.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-#define V64 V16 V16 V16 V16
-struct PV_C4A_006C4A20 { V64 V16 V16 V4 V4 V4 V1 V1 V1 virtual float *Floats(); };
-struct PP_C4A_006C4A20 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual PV_C4A_006C4A20 *Val(); };
-struct PH_C4A_006C4A20 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual PP_C4A_006C4A20 *Get(unsigned id); };
-struct Res_C4A_006C4A20 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual PH_C4A_006C4A20 *Props(); };
-struct RM_C4A_006C4A20 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool GetResource(const cGZPersistResourceKey &k, unsigned iid, Res_C4A_006C4A20 **out, int a, int b); };
-extern RM_C4A_006C4A20 *DAT_00b43ca8_006C4A20;
-void __cdecl FUN_005fd420_006C4A20(PH_C4A_006C4A20 *, unsigned, void *);
-void __cdecl FUN_005fd4f0_006C4A20(PH_C4A_006C4A20 *, unsigned, void *);
-void __cdecl FUN_005fd480_006C4A20(PH_C4A_006C4A20 *, unsigned, void *);
-void __cdecl FUN_005fd390_006C4A20(PH_C4A_006C4A20 *, unsigned, void *);
-struct Sub_C4A_006C4A20 { void FUN_005f4620(PP_C4A_006C4A20 *); };
-struct cSC4LotDeveloper_006C4A20 {
-    char pad_u1[0xa0]; int fa0; int fa4; char pad_0xa8[0xc0 - 0xa8]; int fc0; float fc4, fc8, fcc;
-    int fd0, fd4, fd8, fdc; char fe0, fe1; char pad_0xe2[2]; int fe4, fe8; Sub_C4A_006C4A20 fec;
-    void ReadSimulatorTunableValues();
-};
-#pragma code_seg(".text$006C4A20")
-void cSC4LotDeveloper_006C4A20::ReadSimulatorTunableValues()
+#include "cIGZPersistResourceManager.h"
+#include "cIGZVariant.h"
+#include "cISCProperty.h"
+#include "cISCPropertyHolder.h"
+#include "cISCResExemplar.h"
+#include "cSC4LotDeveloper.h"
+
+extern cIGZPersistResourceManager *DAT_00b43ca8;
+
+namespace cSCPropertyHelp
 {
-    Res_C4A_006C4A20 *res;
-    cGZPersistResourceKey key(0x6534284a, 0xe7e2c2db, 0xe8da7677);
-    if (DAT_00b43ca8_006C4A20->GetResource(key, 0xa52160f5, &res, 0, 0))
-    {
-        PH_C4A_006C4A20 *props = res->Props();
-        FUN_005fd420_006C4A20(props, 0x47e2c400, &fc0);
-        fcc = 0.2f;
-        fc8 = 0.4f;
-        fc4 = 0.6f;
-        PP_C4A_006C4A20 *p = props->Get(0x47e2c401);
-        if (p)
-        {
-            float *f = p->Val()->Floats();
-            fcc = f[0];
-            fc8 = f[1];
-            fc4 = f[2];
-        }
-        FUN_005fd4f0_006C4A20(props, 0xe900ea24, &fd0);
-        FUN_005fd4f0_006C4A20(props, 0xe900ea25, &fd4);
-        FUN_005fd480_006C4A20(props, 0xe900ea26, &fd8);
-        FUN_005fd480_006C4A20(props, 0x6916516b, &fdc);
-        FUN_005fd390_006C4A20(props, 0xe900ea27, &fe0);
-        FUN_005fd390_006C4A20(props, 0xe900ea28, &fe1);
-        FUN_005fd4f0_006C4A20(props, 0xe900ea29, &fe4);
-        FUN_005fd4f0_006C4A20(props, 0xe900ea2a, &fe8);
-        FUN_005fd480_006C4A20(props, 0xe900ea2b, &fa4);
-        FUN_005fd480_006C4A20(props, 0xe900ea2c, &fa0);
-        PP_C4A_006C4A20 *q = props->Get(0x2a2d7824);
-        if (q)
-            fec.FUN_005f4620(q);
-        res->Release();
-    }
+	bool GetPropertyValue(const cISCPropertyHolder *holder, uint32_t id, bool &value);       // 0x005FD390
+	bool GetPropertyValue(const cISCPropertyHolder *holder, uint32_t id, uint16_t &value);   // 0x005FD420
+	bool GetPropertyValue(const cISCPropertyHolder *holder, uint32_t id, uint32_t &value);   // 0x005FD480
+	bool GetPropertyValue(const cISCPropertyHolder *holder, uint32_t id, float &value);      // 0x005FD4F0
+}
+
+#pragma code_seg(".text$006C4A20")
+void cSC4LotDeveloper::ReadSimulatorTunableValues()
+{
+	cISCResExemplar *exemplar;
+	cGZPersistResourceKey key(0x6534284a, 0xe7e2c2db, 0xe8da7677);
+	if (DAT_00b43ca8->GetResource(key, 0xa52160f5, reinterpret_cast<void **>(&exemplar), 0, 0))
+	{
+		cISCPropertyHolder *tuning = exemplar->AsISCPropertyHolder();
+		cSCPropertyHelp::GetPropertyValue(tuning, 0x47e2c400, field_0xC0);
+		field_0xCC = 0.2f;
+		field_0xC8 = 0.4f;
+		field_0xC4 = 0.6f;
+		const cISCProperty *property = tuning->GetProperty(0x47e2c401);
+		if (property)
+		{
+			float *values = const_cast<cIGZVariant *>(property->GetPropertyValue())->RefFloat32();
+			field_0xCC = values[0];
+			field_0xC8 = values[1];
+			field_0xC4 = values[2];
+		}
+		cSCPropertyHelp::GetPropertyValue(tuning, 0xe900ea24, mFlatnessLimits.altitude);
+		cSCPropertyHelp::GetPropertyValue(tuning, 0xe900ea25, mFlatnessLimits.slope);
+		cSCPropertyHelp::GetPropertyValue(tuning, 0xe900ea26, mDefaultFoundation.lot);
+		cSCPropertyHelp::GetPropertyValue(tuning, 0x6916516b, mDefaultFoundation.building);
+		cSCPropertyHelp::GetPropertyValue(tuning, 0xe900ea27, field_0xE0);
+		cSCPropertyHelp::GetPropertyValue(tuning, 0xe900ea28, field_0xE1);
+		cSCPropertyHelp::GetPropertyValue(tuning, 0xe900ea29, mLevellingTolerance);
+		cSCPropertyHelp::GetPropertyValue(tuning, 0xe900ea2a, mMaxLevellingSlope);
+		cSCPropertyHelp::GetPropertyValue(tuning, 0xe900ea2b, field_0xA4);
+		cSCPropertyHelp::GetPropertyValue(tuning, 0xe900ea2c, field_0xA0);
+		const cISCProperty *curve = tuning->GetProperty(0x2a2d7824);
+		if (curve)
+			mResponseCurve.SetResponseCurveData(curve);
+		exemplar->Release();
+	}
 }
 #pragma code_seg()
