@@ -1,94 +1,44 @@
 #include "cISC4City.h"
-// cSC4TrafficAutomaton_0054E1A0::UpdateCollision: stops the automaton behind a blocked tile or vehicle, lets it go again when the way is free.
-#define VP_(a, b) a##b
-#define VP(a, b) VP_(a, b)
-#define V1 virtual void VP(vslot_, __COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-
-class cSC4TrafficAutomaton_0054E1A0;
+// cSC4TrafficAutomaton::UpdateCollision: stops the automaton behind a blocked tile or vehicle, lets it go again when the way is free.
 
 extern cISC4City *DAT_00b43cec_0054E1A0;
 extern float DAT_00b21c74_0054E1A0;
 
-
-class cISC4Occupant_0054E1A0
-{
-public:
-	V16 V16 V1
-	virtual int GetFlags();                                             // +0x84
-};
-
-#include "gzcom.h"
-#include "cRZAutoRefCount.h"
-#include "cISC4NetworkOccupant.h"
-#include "cISC4TrafficNetworkMap.h"
-#include "cISC4PathInfo.h"
-
-class cSC4TrafficAutomaton_0054E1A0 : public cIGZUnknown
-{
-public:
-	V16 V4 V4 V1 V1 V1
-	virtual void SetAutomataFlag_0054E1A0(int flag, int on);                                     // +0x78
-	virtual bool CheckAutomataFlag(int flag);                                             // +0x7c
-	V16 V4
-	virtual void vfn_0xd0_0054E1A0(int state, int, float duration, int, int, int, int);  // +0xd0
-	V4 V1 V1
-	virtual int GetBehavior_0054E1A0();                                                     // +0xec
-	V16 V16 V16 V16 V4 V4 V4
-	virtual unsigned int GetPathKey_0054E1A0();                                   // +0x220
-	V4
-	virtual bool vfn_0x234_0054E1A0();                                                   // +0x234
-	V4 V1 V1
-	virtual cSC4TrafficAutomaton_0054E1A0 *FindLeader_0054E1A0();                                 // +0x250
-	V4 V4 V1 V1
-	virtual void SlowDownForStopLight_0054E1A0();                                                        // +0x27c
-	virtual void Go_0054E1A0();                                                          // +0x280
-
-	void UpdateCollision();
-
-	cISC4Occupant_0054E1A0 occupant;             // +0x004
-	char pad_0x008[0xb0 - 8];
-	cRZAutoRefCount<cSC4TrafficAutomaton_0054E1A0> blocker;  // +0x0b0
-	char pad_0x0b4[0x1ec - 0xb4];
-	cRZAutoRefCount<cISC4NetworkOccupant> network;       // +0x1ec
-	cRZAutoRefCount<cISC4PathInfo> pathInfo;  // +0x1f0
-	char pad_0x1f4[3];
-	unsigned char pathSides;            // +0x1f7, highest byte of the path key, low half: side
-};
+#include "cSC4TrafficAutomaton.h"
 
 #pragma code_seg(".text$0054E1A0")
-void cSC4TrafficAutomaton_0054E1A0::UpdateCollision()
+void cSC4TrafficAutomaton::UpdateCollision()
 {
-	cISC4TrafficNetworkMap *manager = DAT_00b43cec_0054E1A0->GetTrafficNetwork();
+	cISC4TrafficNetworkMap *network = DAT_00b43cec_0054E1A0->GetTrafficNetwork();
 	if (CheckAutomataFlag(8))
 	{
-		if (blocker && blocker->CheckAutomataFlag(1))
-			blocker = FindLeader_0054E1A0();
-		else if (blocker && CheckAutomataFlag(0x10))
-			blocker = FindLeader_0054E1A0();
+		if (leader && leader->CheckAutomataFlag(1))
+			leader = FindLeader();
+		else if (leader && CheckAutomataFlag(0x10))
+			leader = FindLeader();
 	}
-	if (CheckAutomataFlag(0x800) || (!(occupant.GetFlags() & 4) && CheckAutomataFlag(0x200000)))
+	if (CheckAutomataFlag(0x800) || (!(GetFlags() & 4) && CheckAutomataFlag(0x200000)))
 	{
-		SetAutomataFlag_0054E1A0(0x10, 0);
-		if (!blocker)
-			Go_0054E1A0();
+		SetAutomataFlag(0x10, false);
+		if (!leader)
+			ReturnToDefaultSpeed();
 		return;
 	}
-	if (GetBehavior_0054E1A0() == 0xd)
+	// GetBehavior() gives the number of the state (0x00509920), its declared result type is wrong
+	if (reinterpret_cast<uint32_t>(GetBehavior()) == 0xd)
 		return;
 	float distance = 0.0f;
 	bool stop = false;
-	if (!vfn_0x234_0054E1A0() && pathInfo && pathInfo->IsIntersection(pathSides & 0xf))
+	if (!IsTrain() && pathInfo && pathInfo->IsIntersection((pathKey >> 24) & 0xf))
 		distance = 1.7f;
 	else
 	{
-		int result = manager->CheckIntersection(network, reinterpret_cast<cSC4TrafficAutomaton *>(this), GetPathKey_0054E1A0(), distance);
+		int result = network->CheckIntersection(networkOccupant, this, GetPathKey(), distance);
 		if (result != 0)
 		{
-			SetAutomataFlag_0054E1A0(0x10, 1);
+			SetAutomataFlag(0x10, true);
 			if (CheckAutomataFlag(0x20) && result == 1)
-				vfn_0xd0_0054E1A0(0xd, 0, DAT_00b21c74_0054E1A0 * 1000.0f, 0, 0, 0, 0);
+				PushState(0xd, 0, DAT_00b21c74_0054E1A0 * 1000.0f, false, 0, 0, 0);
 			stop = true;
 		}
 	}
@@ -96,10 +46,10 @@ void cSC4TrafficAutomaton_0054E1A0::UpdateCollision()
 		stop = CheckAutomataFlag(0x10) && distance < 0.7f;
 	if (stop)
 	{
-		SlowDownForStopLight_0054E1A0();
+		SlowDownForStopLight();
 		return;
 	}
-	SetAutomataFlag_0054E1A0(0x10, 0);
-	Go_0054E1A0();
+	SetAutomataFlag(0x10, false);
+	ReturnToDefaultSpeed();
 }
 #pragma code_seg()

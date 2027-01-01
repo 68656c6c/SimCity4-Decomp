@@ -1,10 +1,7 @@
-// cSC4TrafficAutomaton_00550B60::SnapToPath: puts the automaton on the nearest path of the network tile below it.
+// cSC4TrafficAutomaton::SnapToPath: puts the automaton on the nearest path of the network tile below it.
 #include <math.h>
-#include <vector>
 #include "cISC4City.h"
-#include "cISC4NetworkOccupant.h"
-#include "cS3DVector3.h"
-#include "cISC4PathInfo.h"
+#include "cSC4TrafficAutomaton.h"
 #pragma intrinsic(fabs, sqrt)
 
 extern const float DAT_00b0a07c_00550B60;    // 1.0f
@@ -30,97 +27,58 @@ extern const cS3DVector3 DAT_00b09a04_00550B60;    // marks a vector that is not
 #define V16 V4 V4 V4 V4
 #define V64 V16 V16 V16 V16
 
-class cSC4TrafficAutomaton_00550B60;
-class cISC4AutomataManager
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-	virtual cISC4NetworkOccupant *GetNetworkOccupant(int cellX, int cellZ);     // +0x2c
-};
 extern cISC4City *DAT_00b43cec_00550B60;
-class cISC4TrafficManager_00550B60
+class cSC4TrafficAutomataManager
 {
 public:
 	V64 V4
-	virtual int GetTravelType(cSC4TrafficAutomaton_00550B60 *automaton);                 // +0x110
-};
-
-class cSC4TrafficAutomaton_00550B60
-{
-public:
-	V16
-	virtual void MoveTo_00550B60(const cS3DVector3 &position, const cS3DVector3 &direction);   // +0x40
-	V4 V4 V4 V1 V1
-	virtual bool CheckAutomataFlag_00550B60(int flag);                                             // +0x7c
-	V64 V16 V4 V4 V1 V1
-	virtual bool GetChaseVector_00550B60(cS3DVector3 &vector);                      // +0x1e8
-	V4 V4 V1
-	virtual void SetPath(cISC4NetworkOccupant *occupant, unsigned int pathKey, const cISC4PathInfo::tPathPoints *path, bool keepPosition);   // +0x210
-	V16 V16 V4 V1 V1
-	virtual void GetNearestEdge_00550B60(cISC4NetworkOccupant *occupant, const cS3DVector3 &vector, unsigned char &edge, int arg);     // +0x2ac
-	V1 V1
-	virtual cISC4TrafficManager_00550B60 *GetTrafficManager_00550B60();                           // +0x2b8
-
-	bool SnapToPath();
-
-	char pad_0x004[0x40 - 4];
-	cS3DVector3 position;               // +0x40
-	char pad_0x04c[0x58 - 0x4c];
-	cS3DVector3 direction;              // +0x58
-	char pad_0x064[0x98 - 0x64];
-	int field_0x98;
-	char pad_0x09c[0xa4 - 0x9c];
-	cS3DVector3 attraction;             // +0xa4
-	char pad_0x0b0[0x1fc - 0xb0];
-	int segment;                        // +0x1fc
+	virtual int32_t GetDefaultPathType(cSC4TrafficAutomaton *automaton);                 // +0x110
 };
 
 #pragma code_seg(".text$00550B60")
-bool cSC4TrafficAutomaton_00550B60::SnapToPath()
+bool cSC4TrafficAutomaton::SnapToPath()
 {
 	if (IsNear(position, DAT_00b09a04_00550B60))
 		return false;
-	cISC4AutomataManager *automataManager = reinterpret_cast<cISC4AutomataManager *>(DAT_00b43cec_00550B60->GetTrafficNetwork());
-	cISC4TrafficManager_00550B60 *trafficManager = GetTrafficManager_00550B60();
+	cISC4TrafficNetworkMap *network = DAT_00b43cec_00550B60->GetTrafficNetwork();
+	cSC4TrafficAutomataManager *trafficManager = GetTrafficAutomataManager();
 	cS3DVector3 newPosition(DAT_00b2293c_00550B60);
 	cS3DVector3 newDirection(DAT_00b2293c_00550B60);
 	int cellX, cellZ;
 	DAT_00b43cec_00550B60->PositionToCell(position.x, position.z, cellX, cellZ);
-	cISC4NetworkOccupant *occupant = automataManager->GetNetworkOccupant(cellX, cellZ);
+	cISC4NetworkOccupant *occupant = network->FindNetworkOccupant(cellX, cellZ);
 	if (!occupant)
 		return false;
-	cISC4PathInfo *pathInfo = occupant->GetPathInfo();
-	if (!pathInfo)
+	cISC4PathInfo *tilePathInfo = occupant->GetPathInfo();
+	if (!tilePathInfo)
 		return false;
-	int travelType = trafficManager->GetTravelType(this);
+	int32_t pathType = trafficManager->GetDefaultPathType(this);
 	unsigned char edge = 0xff;
-	if (GetChaseVector_00550B60(attraction))
+	if (GetChaseVector(attraction))
 	{
 		Normalize(attraction);
-		GetNearestEdge_00550B60(occupant, attraction, edge, 1);
+		GetEdgeFromVector(occupant, attraction, edge, true);
 	}
-	else if (!CheckAutomataFlag_00550B60(0x4000) && field_0x98 && Length(attraction) > 1e-05f)
+	else if (!CheckAutomataFlag(0x4000) && attractionController && Length(attraction) > 1e-05f)
 	{
 		Normalize(attraction);
-		GetNearestEdge_00550B60(occupant, attraction, edge, 1);
+		GetEdgeFromVector(occupant, attraction, edge, true);
 	}
-	unsigned int pathKey;
-	const cISC4PathInfo::tPathPoints *path = pathInfo->GetBestPath(travelType, 0xff, edge, position, &pathKey, 0);
-	if (!path)
+	unsigned int newPathKey;
+	const cISC4PathInfo::tPathPoints *newPath = tilePathInfo->GetBestPath(pathType, 0xff, edge, position, &newPathKey, 0);
+	if (!newPath)
 		return false;
-	SetPath(occupant, pathKey, path, true);
+	SetPath(occupant, newPathKey, newPath, true);
 	newPosition = position;
-	segment = pathInfo->SnapPointToPath(newPosition, path);
-	if (segment < 0)
-		segment = 0;
-	if (path->size() > 1)
+	pathPointIndex = tilePathInfo->SnapPointToPath(newPosition, newPath);
+	if (pathPointIndex < 0)
+		pathPointIndex = 0;
+	if (newPath->size() > 1)
 	{
-		newDirection = (*path)[1] - (*path)[0];
+		newDirection = (*newPath)[1] - (*newPath)[0];
 		if (Length(newDirection) < 1e-05f)
 		{
-			newDirection = path->back() - (*path)[0];
+			newDirection = newPath->back() - (*newPath)[0];
 			if (Length(newDirection) < 1e-05f)
 				newDirection = direction;
 		}
@@ -128,7 +86,7 @@ bool cSC4TrafficAutomaton_00550B60::SnapToPath()
 	}
 	else
 		newDirection = direction;
-	MoveTo_00550B60(newPosition, newDirection);
+	MoveTo(&newPosition, &newDirection);
 	return true;
 }
 #pragma code_seg()

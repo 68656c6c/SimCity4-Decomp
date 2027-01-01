@@ -1,75 +1,30 @@
-// cSC4TrafficAutomaton_00551C20: the automaton ahead of this one, on the planned path or on the current and the next tile.
-#include <deque>
-#include "cRZAutoRefCount.h"
-#include "cISC4NetworkOccupant.h"
-#include "gzcom.h"
-#include "cISC4PathInfo.h"
+// cSC4TrafficAutomaton: the automaton ahead of this one, on the planned path or on the current and the next tile.
+#include "cSC4TrafficAutomaton.h"
 
-
-class cSC4TrafficNetworkMap_00551C20
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual cISC4NetworkOccupant **GetTileInfoAtNeighborEdge(cISC4NetworkOccupant *occupant, uint8_t edge, int kind, int side);   // +0x3c
-};
-extern cSC4TrafficNetworkMap_00551C20 *DAT_00b43d54_00551C20;
-
-struct sPathEntry_00551C20
-{
-	cRZAutoRefCount<cISC4NetworkOccupant> occupant;
-	uint32_t pathKey;
-	bool field_0x08;
-};
-
-class cSC4TrafficAutomaton_00551C20
-{
-public:
-	cSC4TrafficAutomaton_00551C20 *FindLeaderInTile_00551C20(cISC4NetworkOccupant *occupant, uint32_t pathKey, uint32_t entryMask, uint32_t exitMask);   // 0x0054FC30
-	cSC4TrafficAutomaton_00551C20 *FindLeader();
-
-	char pad_0x000[0x1ec];
-	cRZAutoRefCount<cISC4NetworkOccupant> occupant;   // +0x1ec
-	cRZAutoRefCount<cISC4PathInfo> pathInfo;          // +0x1f0
-	union
-	{
-		uint32_t pathKey;               // +0x1f4
-		struct
-		{
-			uint8_t entryEdge;
-			uint8_t exitEdge;
-			uint8_t field_0x1f6;
-			uint8_t side;               // +0x1f7, low half
-		} path;
-	};
-	char pad_0x1f8[0x204 - 0x1f8];
-	std::deque<sPathEntry_00551C20> pathEntries;   // +0x204
-};
+extern cISC4TrafficNetworkMap *DAT_00b43d54_00551C20;
 
 #pragma code_seg(".text$00551C20")
-cSC4TrafficAutomaton_00551C20 *cSC4TrafficAutomaton_00551C20::FindLeader()
+cSC4TrafficAutomaton *cSC4TrafficAutomaton::FindLeader()
 {
-	cSC4TrafficAutomaton_00551C20 *leader = 0;
-	if (pathEntries.size() >= 2)
+	cSC4TrafficAutomaton *found = 0;
+	if (lookahead.size() >= 2)
 	{
-		for (std::deque<sPathEntry_00551C20>::iterator it = pathEntries.begin(); it != pathEntries.end() && !leader; ++it)
-			leader = FindLeaderInTile_00551C20(it->occupant, it->pathKey, 0x0fff00ff, 0x0fffff00);
+		for (std::deque<tLookaheadNode>::iterator it = lookahead.begin(); it != lookahead.end() && !found; ++it)
+			found = FindLeaderInTile(it->occupant, it->pathKey, 0x0fff00ff, 0x0fffff00);
 	}
-	else if (occupant)
+	else if (networkOccupant)
 	{
-		cSC4TrafficAutomaton_00551C20 *ahead = FindLeaderInTile_00551C20(occupant, pathKey, 0x0fff00ff, 0x0fffff00);
+		cSC4TrafficAutomaton *ahead = FindLeaderInTile(networkOccupant, pathKey, 0x0fff00ff, 0x0fffff00);
 		if (!ahead)
 		{
-			uint8_t entryEdge = path.entryEdge;
-			uint32_t side = path.side & 0xf;
-			cISC4NetworkOccupant **neighbor = DAT_00b43d54_00551C20->GetTileInfoAtNeighborEdge(occupant, entryEdge, 0, side);
+			uint8_t exitEdge = (uint8_t)pathKey;
+			uint32_t pathType = (pathKey >> 24) & 0xf;
+			cISC4TrafficNetworkMap::TileInfo *neighbor = DAT_00b43d54_00551C20->GetTileInfoAtNeighborEdge(networkOccupant, exitEdge, false, pathType);
 			if (neighbor)
-				return FindLeaderInTile_00551C20(*neighbor, (((uint8_t)((entryEdge + 2) % 4) | (side << 16)) << 8) | 0xff, 0x0f00ff00, 0x0f00ff00);
+				return FindLeaderInTile(neighbor->occupant, (((uint8_t)((exitEdge + 2) % 4) | (pathType << 16)) << 8) | 0xff, 0x0f00ff00, 0x0f00ff00);
 		}
 		return ahead;
 	}
-	return leader;
+	return found;
 }
 #pragma code_seg()

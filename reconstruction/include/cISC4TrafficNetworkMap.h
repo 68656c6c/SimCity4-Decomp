@@ -5,6 +5,7 @@
 // the results are those of the functions in the vtable. Slots 7, 8, 10 and 11 have no Mac name of their own: they return an occupant like
 // slot 9, and cl puts overloads next to each other, so they are taken for overloads of it.
 // cl gives overloads their slots in the reverse order of their declarations.
+#include <list>
 #include <vector>
 #include "gzcom.h"
 #include "SC4Rect.h"
@@ -18,12 +19,13 @@ struct cS3DVector3;
 class cISC4TrafficNetworkMap : public cIGZUnknown
 {
 public:
-	// One network on a cell, 0x58 bytes. Members: 0x004B4120, 0x004AFCE0 and 0x004AFE50; their names are ours. The first part of the padding holds
-	// three containers: a vector of vectors at +0x04, a vector at +0x10 and a list at +0x1c (0x004B4120).
+	// One network on a cell, 0x58 bytes. Members: 0x004B4120, 0x004AFCE0 and 0x004AFE50; their names are ours. The padding holds
+	// two containers: a vector of vectors at +0x04 and a vector at +0x10 (0x004B4120).
 	struct TileInfo
 	{
 		cISC4NetworkOccupant *occupant;
-		char pad_0x04[0x20 - 0x04];
+		char pad_0x04[0x1c - 0x04];
+		std::list<cSC4TrafficAutomaton *> automata;   // +0x1c, what drives on this network here, EnterNetwork() (0x004B1C00)
 		uint32_t networkMask;     // +0x20
 		uint32_t rotationMask;    // +0x24
 		uint32_t typeMask;        // +0x28
