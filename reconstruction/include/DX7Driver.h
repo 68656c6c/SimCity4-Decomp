@@ -64,7 +64,7 @@ class cPrimitiveManager
 {
 public:
 	cPrimitiveManager();                                     // 0x00889D80
-	virtual long QueryInterfaceDS(uint32_t, void **);
+	virtual long QueryInterface(uint32_t, void **);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual uint32_t V3(uint32_t);   // slot 3; these are the functions of cIDevState.h (vtable 0x00AC4F10)
@@ -72,9 +72,9 @@ public:
 	virtual uint32_t GetField0C(uint32_t index);   // 0x008897A0
 	virtual void *Lock(uint32_t index, uint32_t count);   // 0x0088A1F0
 	virtual void *Alloc(uint32_t index, uint32_t count);   // 0x008897C0
-	virtual void Unlock(uint32_t index);   // 0x00889AC0
-	virtual void Draw(uint32_t index, uint32_t prim);   // 0x00889820
-	virtual void DrawIndexed(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx);   // 0x00889870
+	virtual void ReleaseVertices(uint32_t index);   // 0x00889AC0
+	virtual void DrawPrims(uint32_t index, uint32_t prim);   // 0x00889820
+	virtual void DrawPrimsIndexed(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx);   // 0x00889870
 	virtual void RecreateAll();   // 0x008898D0
 	long Prepare();                                  // 0x00889DE0
 	void Reset();   // 0x0088A1A0

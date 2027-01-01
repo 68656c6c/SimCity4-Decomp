@@ -190,7 +190,7 @@ public:
 	virtual bool DrawLine(int32_t x1, int32_t y1, int32_t x2, int32_t y2, int32_t color, int32_t thickness);   // +0x70
 };
 #pragma code_seg(".text$00931180")
-bool DrawRectOutline_00930BE0(cILineTarget_00930BE0 *target, const cRectI_00930BE0 *rc, int32_t color, int32_t thickness)
+bool DrawRectangleOutline(cILineTarget_00930BE0 *target, const cRectI_00930BE0 *rc, int32_t color, int32_t thickness)
 {
 	return target->DrawLine(rc->left, rc->top, rc->right - 1, rc->top, color, thickness)
 		&& target->DrawLine(rc->left, rc->bottom - thickness, rc->right - 1, rc->bottom - thickness, color, thickness)
@@ -338,7 +338,7 @@ void cSpanList_00930BE0::Draw(cISurface_00930BE0 *surface, int32_t color)
 	}
 }
 #pragma code_seg(".text$00932670")
-void DrawFilledEllipse_00930BE0(cISurface_00930BE0 *surface, int32_t left, int32_t top, int32_t right, int32_t bottom, int32_t color)
+void FillEllipse(cISurface_00930BE0 *surface, int32_t left, int32_t top, int32_t right, int32_t bottom, int32_t color)
 {
 	cSpanList_00930BE0 list;
 	if (surface->Lock(0x8001))
@@ -349,7 +349,7 @@ void DrawFilledEllipse_00930BE0(cISurface_00930BE0 *surface, int32_t left, int32
 	}
 }
 #pragma code_seg(".text$009328E0")
-void DrawFilledTriangle_00930BE0(cISurface_00930BE0 *surface, float x0, float y0, float x1, float y1, float x2, float y2, int32_t color)
+void DrawTriangle(cISurface_00930BE0 *surface, float x0, float y0, float x1, float y1, float x2, float y2, int32_t color)
 {
 	cSpanList_00930BE0 list;
 	float points[6] = { x0, y0, x1, y1, x2, y2 };

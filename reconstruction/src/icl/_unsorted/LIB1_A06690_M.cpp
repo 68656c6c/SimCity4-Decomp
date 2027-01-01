@@ -6,7 +6,7 @@ extern int __stdcall lib1_Write(void *h, void *buf, int n);    // 0x0090CD65
 extern int __stdcall lib1_Seek(void *h, int lo, int hi);       // 0x0090CDB3
 extern int lib1_A06660(int v, void *h);
 extern int lib1_A07D30(int a, int b, int c, int d);
-extern int lib1_A07530(int p);
+extern int DGifCloseFile(int p);
 extern void *lib1_A123E0(int p);
 extern void lib1_A123F0(int p, const char *msg);
 extern void lib1_A15890(int a, int b, int c);
@@ -24,33 +24,33 @@ int lib1_A06690(int a, int b, void *h, int c, int d)
 	return 1;
 }
 #pragma code_seg(".text$00A084D0")
-int __stdcall lib1_A084D0(int p, int q, int c, int d)
+int __stdcall GIF_read(int p, int q, int c, int d)
 {
 	int r = 0;
 	int h = lib1_A07D30(*(int *)(p + 0x10), *(int *)(q + 0xc), c, d);
 	if (h != 0) {
 		r = 1;
-		if (lib1_A07530(h) == 0)
+		if (DGifCloseFile(h) == 0)
 			r = 0;
 	}
 	return r;
 }
 #pragma code_seg(".text$00A0D870")
-void lib1_A0D870(int a, void *buf, int n)
+void PNG_write_data(int a, void *buf, int n)
 {
 	void *h = lib1_A123E0(a);
 	if (lib1_Write(h, buf, n) != n)
 		lib1_A123F0(a, "Write Error");
 }
 #pragma code_seg(".text$00A0E110")
-void lib1_A0E110(int a, void *buf, int n)
+void PNG_read_data(int a, void *buf, int n)
 {
 	void *h = lib1_A123E0(a);
 	if (lib1_Read(h, buf, n) != n)
 		lib1_A123F0(a, "Read Error");
 }
 #pragma code_seg(".text$00A0EA70")
-int __stdcall lib1_A0EA70(int p)
+int __stdcall PNG_close(int p)
 {
 	int r = 0;
 	if (p != 0) {
@@ -85,7 +85,7 @@ int __stdcall lib1_A120F0(int p, int q, int a, int b)
 	return r;
 }
 #pragma code_seg(".text$00A07530")
-int lib1_A07530(int p)
+int DGifCloseFile(int p)
 {
 	if (p != 0) {
 		int s = *(int *)(p + 0x48);

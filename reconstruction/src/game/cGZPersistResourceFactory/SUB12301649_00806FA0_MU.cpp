@@ -301,7 +301,7 @@ struct tMaterialFactoryRef_00806FA0
 	cIS3DMaterialFactory_00806FA0 *operator->() { return object; }
 };
 
-int GDVertexFormatStride_00806FA0(int format);   // 0x008D0370
+namespace nRZSimGL { int StandardVFStride(int format); }   // 0x008D0370
 
 class cS3DResModel_00806FA0 : public cIS3DResModel, public cGZPersistResourceImpl
 {
@@ -418,7 +418,7 @@ bool cS3DResModelFactory_00806FA0::SerialRead(cIGZPersistResource *resource, cIG
 				uint32_t format;
 				ok = ok && ReadValue_00806FA0(record, format);
 				mesh->format = format;
-				mesh->vertexSize = GDVertexFormatStride_00806FA0(format);
+				mesh->vertexSize = nRZSimGL::StandardVFStride(format);
 			}
 			uint32_t vertexTotal = vertexCount;   // codegen-only: a wider copy; known only from the bytes
 			mesh->vertexCount = vertexTotal;

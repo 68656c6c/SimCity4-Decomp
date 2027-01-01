@@ -16,7 +16,7 @@ struct sDevStateEntry
 class cPrimitiveManager
 {
 public:
-	virtual long QueryInterfaceDS(uint32_t iid, void **out);
+	virtual long QueryInterface(uint32_t iid, void **out);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	long Prepare();                      // 0x00889DE0

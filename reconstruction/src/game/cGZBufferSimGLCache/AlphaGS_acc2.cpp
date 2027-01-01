@@ -16,9 +16,9 @@ struct DisplayIf
 class GZCls990b
 {
 public:
-	bool CheckChanged990D90();
-	void SetDirty990DC0();
-	bool Differs990EA0();
+	bool IsDirty();
+	void Invalidate();
+	bool IsAllocated();
 	char unknown_0x00[0x10];
 	DisplayIf *display;   // +0x10
 	uint32_t *begin, *end;   // +0x14, +0x18
@@ -29,7 +29,7 @@ public:
 };
 
 #pragma code_seg(".text$00990D90")
-bool GZCls990b::CheckChanged990D90()
+bool GZCls990b::IsDirty()
 {
 	if (!dirty)
 	{
@@ -39,7 +39,7 @@ bool GZCls990b::CheckChanged990D90()
 	return dirty;
 }
 #pragma code_seg(".text$00990DC0")
-void GZCls990b::SetDirty990DC0() { dirty = true; }
+void GZCls990b::Invalidate() { dirty = true; }
 #pragma code_seg(".text$00990EA0")
-bool GZCls990b::Differs990EA0() { return begin != end; }
+bool GZCls990b::IsAllocated() { return begin != end; }
 #pragma code_seg()

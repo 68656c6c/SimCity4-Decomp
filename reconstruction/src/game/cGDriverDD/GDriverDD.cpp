@@ -431,8 +431,8 @@ class cGDriverDD
 {
 public:
 	bool Fwd39(int a, int b);   // 0x0098E120
-	bool MakeAndInit(int a, int b);   // 0x0098E140
-	bool MakeRef(cObj4c **out);   // 0x0098E190
+	bool CreateBuffer(int a, int b);   // 0x0098E140
+	bool CreateBuffer(cObj4c **out);   // 0x0098E190
 	void Fwd50();   // 0x0098E840
 	void Fwd4();   // 0x0098E870
 	void Fwd15();   // 0x0098E9A0
@@ -442,9 +442,9 @@ public:
 	void Fwd13();   // 0x0098AD70
 	void Both();   // 0x0098AFD0
 public:
-	void SetState28(const S28 *p);       // 0x00989E30
+	void PreInitSetDesiredGameResolution(const S28 *p);   // 0x00989E30
 	void SetFlagA(u8 v);                 // 0x00989E50
-	void SetFlagB(u8 v);                 // 0x00989E60
+	void PreInitSetWindowedMode(u8 v);   // 0x00989E60
 	void SetValueC(u32 v);               // 0x00989E70
 	void SetState32(const S32 *p);       // 0x00989E80
 	u8 GetFlag86();                      // 0x00989EA0
@@ -459,7 +459,7 @@ public:
 };
 
 #pragma code_seg(".text$00989E30")
-void cGDriverDD::SetState28(const S28 *p)
+void cGDriverDD::PreInitSetDesiredGameResolution(const S28 *p)
 {
 	g_state28 = *p;
 }
@@ -469,7 +469,7 @@ void cGDriverDD::SetFlagA(u8 v)
 	g_flagA = v;
 }
 #pragma code_seg(".text$00989E60")
-void cGDriverDD::SetFlagB(u8 v)
+void cGDriverDD::PreInitSetWindowedMode(u8 v)
 {
 	g_flagB = v;
 }
@@ -554,7 +554,7 @@ bool cGDriverDD::Fwd39(int a, int b)
 	return false;
 }
 #pragma code_seg(".text$0098E140")
-bool cGDriverDD::MakeAndInit(int a, int b)
+bool cGDriverDD::CreateBuffer(int a, int b)
 {
 	cObj4c *o = new cObj4c();
 	if (o->Init(a, b))
@@ -563,7 +563,7 @@ bool cGDriverDD::MakeAndInit(int a, int b)
 	return false;
 }
 #pragma code_seg(".text$0098E190")
-bool cGDriverDD::MakeRef(cObj4c **out)
+bool cGDriverDD::CreateBuffer(cObj4c **out)
 {
 	cObj4c *o = new cObj4c();
 	*out = o;

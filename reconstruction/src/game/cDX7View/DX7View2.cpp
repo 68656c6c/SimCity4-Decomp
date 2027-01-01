@@ -3,7 +3,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int i32;
 
-u32 GDVertexFormatStride(i32 format);    // 0x008D0370
+namespace nRZSimGL { u32 StandardVFStride(i32 format); }   // 0x008D0370
 namespace nSGLDX7 { u32 GDVertexFormatNumElements(u32 format, u32 elementType); }   // 0x008D04F0
 namespace nSGLGL { u32 GDVertexFormatElementOffset(u32 format, u32 elementType, u32 index); }   // 0x008D04A0
 
@@ -31,7 +31,7 @@ struct cDX7View
 void cDX7View::SetVertexFormat(u32 format, u32 stride, u32 extra)
 {
 	if (stride == 0)
-		stride = GDVertexFormatStride(format);
+		stride = nRZSimGL::StandardVFStride(format);
 	field_0x22c = nSGLDX7::GDVertexFormatNumElements(format, 5) > 0;
 	u32 n = nSGLDX7::GDVertexFormatNumElements(format, 7);
 	field_0x21c = n;

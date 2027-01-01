@@ -11,9 +11,16 @@ extern const u32 kElementShift[];    // 0x00ACC0D4  bit position of each type's 
 extern const u32 kElementMask[];     // 0x00ACC0FC  width mask of each type's count
 extern const u32 kElementPrefix[];   // 0x00ACC120  mask of the fields below each type
 
-// legacy format enum -> packed format (name inferred)
+namespace nRZSimGL
+{
+u32 PackStandardVertexFormat(i32 format);
+u32 StandardVFStride(i32 format);
+void ExtractElements(u32 count, const char *src, char *dst, i32 format, u32 type, u32 index);
+}
+
+// legacy format enum -> packed format
 #pragma code_seg(".text$008D01F0")
-u32 GDExpandVertexFormat(i32 format)
+u32 nRZSimGL::PackStandardVertexFormat(i32 format)
 {
 	if (format & 0x80000000)
 		return format;
@@ -35,9 +42,9 @@ u32 GDExpandVertexFormat(i32 format)
 	return 0;
 }
 
-// vertex format -> bytes per vertex (name inferred)
+// vertex format -> bytes per vertex
 #pragma code_seg(".text$008D0370")
-u32 GDVertexFormatStride(i32 format)
+u32 nRZSimGL::StandardVFStride(i32 format)
 {
 	switch (format)
 	{
@@ -52,7 +59,7 @@ u32 GDVertexFormatStride(i32 format)
 	case 38: return 0x2c;
 	}
 	if (!(format & 0x80000000))
-		format = GDExpandVertexFormat(format);
+		format = PackStandardVertexFormat(format);
 	u32 f = format & 0x7fffffff;
 	u32 size = ((f >> 10 & 0xf) + (f >> 14 & 0xf) * 2 + (f >> 8 & 3) + (f & 3) * 3) * 4;
 	if (f & 0xf)
@@ -67,9 +74,9 @@ u32 GDVertexFormatElementOffset(u32 format, u32 elementType, u32 index)
 {
 	u32 offset = kElementSize[elementType] * index;
 	if (!(format & 0x80000000))
-		format = GDExpandVertexFormat(format);
+		format = nRZSimGL::PackStandardVertexFormat(format);
 	if ((i32)elementType > 0)
-		offset += GDVertexFormatStride((kElementPrefix[elementType] | 0x80000000) & format);
+		offset += nRZSimGL::StandardVFStride((kElementPrefix[elementType] | 0x80000000) & format);
 	return offset;
 }
 }
@@ -80,7 +87,7 @@ namespace nSGLDX7
 u32 GDVertexFormatNumElements(u32 format, u32 elementType)
 {
 	if (!(format & 0x80000000))
-		format = GDExpandVertexFormat(format);
+		format = nRZSimGL::PackStandardVertexFormat(format);
 	return (i32)format >> kElementShift[elementType] & kElementMask[elementType];
 }
 }
@@ -109,11 +116,11 @@ __forceinline void GDGather_008D0520(char *dst, const char *src, u32 count, u32 
 	}
 }
 // copies one element (type, index) of each of `count` vertices out of an
-// interleaved vertex array into a packed array (Mac name nRZSimGL::ExtractElements)
+// interleaved vertex array into a packed array
 #pragma code_seg(".text$008D0520")
-void GDGatherElements_008D0520(u32 count, const char *src, char *dst, i32 format, u32 type, u32 index)
+void nRZSimGL::ExtractElements(u32 count, const char *src, char *dst, i32 format, u32 type, u32 index)
 {
-	u32 stride = GDVertexFormatStride(format);
+	u32 stride = StandardVFStride(format);
 	u32 size = kElementSize[type];
 	u32 offset = nSGLGL::GDVertexFormatElementOffset(format, type, index);
 	if (size == 4)

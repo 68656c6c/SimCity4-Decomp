@@ -1,9 +1,9 @@
 #include "DX7Driver.h"
 
+namespace nRZSimGL { uint32_t StandardVFStride(uint32_t format); }   // 0x008D0370
+
 namespace nSGLDX7
 {
-uint32_t GDVertexFormatStride(uint32_t format);                          // 0x008D0370
-
 #pragma code_seg(".text$00881EC0")
 void cGDriver::InterleavedArrays(uint32_t gdVertexFormat, int32_t stride, const void *pointer)
 {
@@ -12,7 +12,7 @@ void cGDriver::InterleavedArrays(uint32_t gdVertexFormat, int32_t stride, const 
         arraysDirty = true;
     }
     vertexStride = stride;
-    vertexFormatSize = GDVertexFormatStride(gdVertexFormat);
+    vertexFormatSize = nRZSimGL::StandardVFStride(gdVertexFormat);
     if (stride == 0)
     {
         vertexStride = vertexFormatSize;

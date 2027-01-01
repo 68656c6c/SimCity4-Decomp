@@ -8,7 +8,7 @@ typedef unsigned int uint32_t;
 typedef unsigned short uint16_t;
 typedef unsigned char uint8_t;
 
-uint32_t GDVertexFormatStride_00889E00(int format);         // 0x008D0370
+namespace nRZSimGL { uint32_t StandardVFStride(int format); }   // 0x008D0370
 namespace nSGLDX7
 {
 
@@ -81,7 +81,7 @@ struct sTexEntry_00889E00
 	sTexEntry_00889E00(IDDraw7_00889E00 *dd_, ID3D7_00889E00 *d3d_, uint32_t fmt_, uint32_t caps_)
 		: dd_00889E00(dd_), d3d_00889E00(d3d_), capacity(0), fmt_00889E00(fmt_), caps_00889E00(caps_), cursor(0), batchStart_00889E00(0), discard(false), locked_00889E00(false)
 	{
-		stride = GDVertexFormatStride_00889E00(fmt_);
+		stride = nRZSimGL::StandardVFStride(fmt_);
 	}
 	long Create(int count);                      // 0x008896B0
 	void *Lock(int count, bool disc);          // 0x008899B0
@@ -123,7 +123,7 @@ uint32_t VertexFormatToFVF_00889E00(uint32_t format);   // 0x008891C0
 class cIDevState_00889E00
 {
 public:
-	virtual bool QueryInterfaceDS_00889E00(uint32_t iid, void **out) = 0;
+	virtual bool QueryInterface_00889E00(uint32_t iid, void **out) = 0;
 	virtual uint32_t AddRef() = 0;
 	virtual uint32_t Release() = 0;
 	virtual uint32_t V3_00889E00(uint32_t) = 0;
@@ -131,9 +131,9 @@ public:
 	virtual uint32_t GetField0C_00889E00(uint32_t index) = 0;
 	virtual void *Lock(uint32_t index, uint32_t count) = 0;
 	virtual void *Alloc(uint32_t index, uint32_t count) = 0;
-	virtual void Unlock(uint32_t index) = 0;
-	virtual void Draw_00889E00(uint32_t index, uint32_t prim) = 0;
-	virtual void DrawIndexed_00889E00(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx) = 0;
+	virtual void ReleaseVertices(uint32_t index) = 0;
+	virtual void DrawPrims_00889E00(uint32_t index, uint32_t prim) = 0;
+	virtual void DrawPrimsIndexed_00889E00(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx) = 0;
 	virtual void RecreateAll_00889E00() = 0;
 };
 
@@ -142,7 +142,7 @@ class cPrimitiveManager_00889E00 : public cIDevState_00889E00, public cRZRefCoun
 public:
 	cPrimitiveManager_00889E00();                                         // 0x00889D80
 	virtual ~cPrimitiveManager_00889E00();                                // deleting destructor 0x0088A140
-	virtual bool QueryInterfaceDS_00889E00(uint32_t iid, void **out);   // 0x00889220
+	virtual bool QueryInterface_00889E00(uint32_t iid, void **out);     // 0x00889220
 	virtual uint32_t AddRef() { return cRZRefCount::AddRef(); }
 	virtual uint32_t Release() { return cRZRefCount::Release(); }
 	virtual uint32_t V3_00889E00(uint32_t) { return 0; }
@@ -150,9 +150,9 @@ public:
 	virtual uint32_t GetField0C_00889E00(uint32_t index);         // 0x008897A0
 	virtual void *Lock(uint32_t index, uint32_t count);   // 0x0088A1F0
 	virtual void *Alloc(uint32_t index, uint32_t count); // 0x008897C0
-	virtual void Unlock(uint32_t index);                 // 0x00889AC0
-	virtual void Draw_00889E00(uint32_t index, uint32_t prim);    // 0x00889820
-	virtual void DrawIndexed_00889E00(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx);   // 0x00889870
+	virtual void ReleaseVertices(uint32_t index);        // 0x00889AC0
+	virtual void DrawPrims_00889E00(uint32_t index, uint32_t prim);   // 0x00889820
+	virtual void DrawPrimsIndexed_00889E00(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx);   // 0x00889870
 	virtual void RecreateAll_00889E00();                          // 0x008898D0
 	void SetDevices_00889E00(cDrvView_00889E00 *owner, ID3D7_00889E00 *d3d_00889E00, ID3DDev7_00889E00 *dev);   // 0x00889260
 	long Update_00889E00();                                       // 0x00889BF0
@@ -181,7 +181,7 @@ long cPrimitiveManager_00889E00::Queue(uint32_t format, uint32_t prim, int srcSt
 		return 0x80004005;
 	sTexEntry_00889E00 &vb = buffers[0];
 	uint32_t fvf = VertexFormatToFVF_00889E00(format);
-	uint32_t stride = GDVertexFormatStride_00889E00(format);
+	uint32_t stride = nRZSimGL::StandardVFStride(format);
 	const void *src = (const uint8_t *)data + srcStride * first;
 	if (stride > 0x20)
 		return QueueLarge_00889E00(fvf, stride, prim, srcStride, first + count, data, idxCount, idx);

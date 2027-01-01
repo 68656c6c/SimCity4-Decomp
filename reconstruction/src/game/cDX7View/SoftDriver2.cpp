@@ -9,8 +9,8 @@ typedef int i32;
 
 u32 __cdecl PackColor8DA4A0(float r, float g, float b, float a);   // 0x008DA4A0
 
-u32 GDExpandVertexFormat(i32 format);    // 0x008D01F0
-u32 GDVertexFormatStride(i32 format);    // 0x008D0370
+namespace nRZSimGL { u32 PackStandardVertexFormat(i32 format); }   // 0x008D01F0
+namespace nRZSimGL { u32 StandardVFStride(i32 format); }   // 0x008D0370
 
 #include "cDX7Obj.h"
 
@@ -81,13 +81,13 @@ u32 cDX7View::Punt(u32 code, u8 *data)
 #pragma code_seg(".text$008DA980")
 u32 cDX7View::MakeVertexFormat(u32 format)
 {
-	return GDExpandVertexFormat(format);
+	return nRZSimGL::PackStandardVertexFormat(format);
 }
 
 #pragma code_seg(".text$008DA990")
 u32 cDX7View::VertexFormatStride(u32 format)
 {
-	return GDVertexFormatStride(format);
+	return nRZSimGL::StandardVFStride(format);
 }
 
 #pragma code_seg(".text$008DC360")
