@@ -18,8 +18,8 @@ unsigned char __stdcall gen1_Free_90CD4A(void *p);
 int __stdcall gen1_Wr_90CD8C(void *h, const void *buf, int n);
 u32 gen1_Hash_A06FE0(u32 x);
 void *gen1_Memset_A586C0(void *p, int c, unsigned n);
-int gen1_A06A60(void *h, unsigned char *buf, int c);
-int gen1_A06A60(void *h, unsigned char *buf, int c);
+int EGifBufferedOutput(void *h, unsigned char *buf, int c);
+int EGifBufferedOutput(void *h, unsigned char *buf, int c);
 }
 GifFile_00A05EF0 *gen1_A05FA0(void *h);
 int gen1_A07580(void *h, int *out);
@@ -51,7 +51,7 @@ u32 gen1_A05F50(u32 *table, u32 key)
 struct gen1_GCE_00A05EF0 { unsigned char flags; unsigned short delay; unsigned char trans; };
 #pragma pack(pop)
 #pragma code_seg(".text$00A060B0")
-int gen1_A060B0(void *h)
+int GifPutNetscapeBlock(void *h)
 {
 	unsigned char buf[8];
 	buf[0] = 0x21; buf[1] = 0xff; buf[2] = 0x0b;
@@ -64,7 +64,7 @@ int gen1_A060B0(void *h)
 	return 0;
 }
 #pragma code_seg(".text$00A06540")
-int gen1_A06540(GifFile_00A05EF0 *f, int code, int len, const void *ext)
+int EGifPutExtension(GifFile_00A05EF0 *f, int code, int len, const void *ext)
 {
 	GifPriv_00A05EF0 *p = f->Private;
 	unsigned char buf[3];
@@ -76,13 +76,13 @@ int gen1_A06540(GifFile_00A05EF0 *f, int code, int len, const void *ext)
 	gen1_Wr_90CD8C(p->File, buf, 1);
 	return 1;
 }
-int gen1_A06540(GifFile_00A05EF0 *f, int code, int len, const void *ext);
+int EGifPutExtension(GifFile_00A05EF0 *f, int code, int len, const void *ext);
 #pragma code_seg(".text$00A065B0")
-void gen1_A065B0(GifFile_00A05EF0 *f, int flags, int delay, int trans)
+void EGifPutGraphicsControlExtension(GifFile_00A05EF0 *f, int flags, int delay, int trans)
 {
 	gen1_GCE_00A05EF0 g;
 	g.flags = (unsigned char)flags; g.delay = (unsigned short)delay; g.trans = (unsigned char)trans;
-	gen1_A06540(f, 0xf9, 4, &g);
+	EGifPutExtension(f, 0xf9, 4, &g);
 }
 #pragma code_seg(".text$00A06660")
 int gen1_A06660(int v, void *h)
@@ -94,7 +94,7 @@ int gen1_A06660(int v, void *h)
 	return 0;
 }
 #pragma code_seg(".text$00A065F0")
-int gen1_A065F0(GifFile_00A05EF0 *f)
+int EGifCloseFile(GifFile_00A05EF0 *f)
 {
 	unsigned char t;
 	GifPriv_00A05EF0 *p;
@@ -113,7 +113,7 @@ int gen1_A065F0(GifFile_00A05EF0 *f)
 	return 1;
 }
 #pragma code_seg(".text$00A06A60")
-int gen1_A06A60(void *h, unsigned char *buf, int c)
+int EGifBufferedOutput(void *h, unsigned char *buf, int c)
 {
 	if (c != 0x1000) {
 		if (buf[0] == 0xff) {
@@ -136,7 +136,7 @@ int gen1_A06950(GifPriv_00A05EF0 *p, int code)
 		if (p->CrntShiftState > 0) {
 			u32 d = p->CrntShiftDWord;
 			while (1) {
-				if (gen1_A06A60(p->File, p->Buf, d & 0xff) == 0) ok = 0;
+				if (EGifBufferedOutput(p->File, p->Buf, d & 0xff) == 0) ok = 0;
 				d = p->CrntShiftDWord >> 8;
 				p->CrntShiftDWord = d;
 				int s = p->CrntShiftState - 8;
@@ -145,13 +145,13 @@ int gen1_A06950(GifPriv_00A05EF0 *p, int code)
 			}
 		}
 		p->CrntShiftState = 0;
-		if (gen1_A06A60(p->File, p->Buf, 0x1000) == 0) ok = 0;
+		if (EGifBufferedOutput(p->File, p->Buf, 0x1000) == 0) ok = 0;
 	} else {
 		u32 d = (code << p->CrntShiftState) | p->CrntShiftDWord;
 		p->CrntShiftDWord = d;
 		p->CrntShiftState += p->RunningBits;
 		while (p->CrntShiftState >= 8) {
-			if (gen1_A06A60(p->File, p->Buf, d & 0xff) == 0) ok = 0;
+			if (EGifBufferedOutput(p->File, p->Buf, d & 0xff) == 0) ok = 0;
 			d = p->CrntShiftDWord >> 8;
 			p->CrntShiftDWord = d;
 			p->CrntShiftState -= 8;
@@ -240,7 +240,7 @@ long long __stdcall gen1_Tell64_90CDDA(void *h);
 unsigned char __stdcall gen1_Seek64_90CDB3(void *h, long long pos);
 }
 #pragma code_seg(".text$00A06AE0")
-bool __stdcall gen1_A06AE0(GIns **out, void *g, const char *path, int n)
+bool __stdcall GIF_wopen(GIns **out, void *g, const char *path, int n)
 {
 	bool ok = false;
 	GIns *x = (GIns *)gen1_Alloc_90CD3D(sizeof(GIns));
@@ -262,12 +262,12 @@ bool __stdcall gen1_A06AE0(GIns **out, void *g, const char *path, int n)
 	return ok;
 }
 #pragma code_seg(".text$00A06FB0")
-int __stdcall gen1_A06FB0(GIns *x)
+int __stdcall GIF_wclose(GIns *x)
 {
 	int r = 0;
 	if (x != 0) {
 		if (x->gref != 0) {
-			gen1_A065F0((GifFile_00A05EF0 *)((int *)x->gref)[3]);
+			EGifCloseFile((GifFile_00A05EF0 *)((int *)x->gref)[3]);
 			gen1_Free_90CD4A(x->gref);
 		}
 		r = gen1_Free_90CD4A(x);
@@ -407,7 +407,7 @@ int gen1_A07AC0(GifDPriv_00A05EF0 *p, unsigned *code)
 	return 1;
 }
 #pragma code_seg(".text$00A07CD0")
-int gen1_A07CD0(void *h)
+int GIFSkipImage(void *h)
 {
 	unsigned char n;
 	while (1) {

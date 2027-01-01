@@ -53,8 +53,8 @@ public:
 			insert(end(), newSize - size(), value);
 	}
 };
-int GDExpandVertexFormat_008038D0(int format);                            // 0x8D01F0
-uint16_t GDVertexFormatStride_008038D0(int format);                       // 0x8D0370
+namespace nRZSimGL { int PackStandardVertexFormat(int format); }   // 0x008D01F0
+namespace nRZSimGL { uint16_t StandardVFStride(int format); }   // 0x008D0370
 void *RZPoolAlloc_008038D0(uint32_t size);                                // 0x800E80
 void RZPoolFree_008038D0(void *memory, uint32_t size);                    // 0x800EC0
 // the allocator of the vertex data (its functions are called out of line)
@@ -221,7 +221,7 @@ bool cS3DVertexColorizer_008038D0::SetModel(cIGZUnknown *newModel)
 		{
 			for (uint32_t i = 0; i < bufferSet->GetCount(); ++i)
 			{
-				if (bufferSet->GetBuffer(i)->format != GDExpandVertexFormat_008038D0(2))
+				if (bufferSet->GetBuffer(i)->format != nRZSimGL::PackStandardVertexFormat(2))
 				{
 					bufferSet = 0;
 					break;
@@ -239,7 +239,7 @@ bool cS3DVertexColorizer_008038D0::SetModel(cIGZUnknown *newModel)
 			cS3DVertexBuffer_008038D0 *colored = new cS3DVertexBuffer_008038D0;
 			savedBuffers[i] = source;
 			colored->format = vertexFormat;
-			colored->stride = GDVertexFormatStride_008038D0(vertexFormat);
+			colored->stride = nRZSimGL::StandardVFStride(vertexFormat);
 			colored->SetCount(source->count);
 			colored->box = source->box;
 			sColoredVertex_008038D0 *to = reinterpret_cast<sColoredVertex_008038D0 *>(&*colored->data.begin());

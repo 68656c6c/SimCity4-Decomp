@@ -158,7 +158,7 @@ int __stdcall gen1_A10AC0(void *g)
 	return r;
 }
 #pragma code_seg(".text$00A0CC50")
-GABOUT *__stdcall gen1_A0CC50(void)
+GABOUT *__stdcall BMP_about(void)
 {
 	GABOUT *a = (GABOUT *)gen1_Alloc_90CD3D(sizeof(GABOUT));
 	if (a) {
@@ -194,7 +194,7 @@ GABOUT *__stdcall gen1_A0CC50(void)
 	return a;
 }
 #pragma code_seg(".text$00A09AC0")
-GABOUT *__stdcall gen1_A09AC0(void)
+GABOUT *__stdcall TGA_about(void)
 {
 	GABOUT *a = (GABOUT *)gen1_Alloc_90CD3D(sizeof(GABOUT));
 	if (a) {
@@ -267,7 +267,7 @@ GABOUT *__stdcall gen1_A0E3A0(void)
 	return a;
 }
 #pragma code_seg(".text$00A08050")
-GABOUT *__stdcall gen1_A08050(void)
+GABOUT *__stdcall GIF_about(void)
 {
 	GABOUT *a = (GABOUT *)gen1_Alloc_90CD3D(sizeof(GABOUT));
 	if (a) {
@@ -310,7 +310,7 @@ GABOUT *__stdcall gen1_A08050(void)
 #include <stdio.h>
 extern double gen1_shpver;   // 0xBBD2E0
 #pragma code_seg(".text$00A10970")
-GABOUT *__stdcall gen1_A10970(void)
+GABOUT *__stdcall SC4RH_Shape_about(void)
 {
 	GABOUT *a = (GABOUT *)gen1_Alloc_90CD3D(sizeof(GABOUT));
 	if (a) {

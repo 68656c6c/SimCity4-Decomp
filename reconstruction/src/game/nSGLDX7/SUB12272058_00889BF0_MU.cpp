@@ -67,7 +67,7 @@ class cPrimitiveManager_00889BF0 : public cIDevState, public cRZRefCount
 public:
 	cPrimitiveManager_00889BF0();                                         // 0x00889D80
 	virtual ~cPrimitiveManager_00889BF0();                                // deleting destructor 0x0088A140
-	virtual bool QueryInterfaceDS(uint32_t iid, void **out);   // 0x00889220
+	virtual bool QueryInterface(uint32_t iid, void **out);     // 0x00889220
 	virtual uint32_t AddRef() { return cRZRefCount::AddRef(); }
 	virtual uint32_t Release() { return cRZRefCount::Release(); }
 	virtual uint32_t V3(uint32_t) { return 0; }
@@ -75,9 +75,9 @@ public:
 	virtual uint32_t GetField0C(uint32_t index);         // 0x008897A0
 	virtual void *Lock(uint32_t index, uint32_t count);   // 0x0088A1F0
 	virtual void *Alloc(uint32_t index, uint32_t count); // 0x008897C0
-	virtual void Unlock(uint32_t index);                 // 0x00889AC0
-	virtual void Draw(uint32_t index, uint32_t prim);    // 0x00889820
-	virtual void DrawIndexed(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx);   // 0x00889870
+	virtual void ReleaseVertices(uint32_t index);        // 0x00889AC0
+	virtual void DrawPrims(uint32_t index, uint32_t prim);   // 0x00889820
+	virtual void DrawPrimsIndexed(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx);   // 0x00889870
 	virtual void RecreateAll();                          // 0x008898D0
 	long Update();                                       // 0x00889BF0
 private:

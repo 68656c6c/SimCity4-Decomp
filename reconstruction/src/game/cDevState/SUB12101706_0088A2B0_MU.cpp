@@ -6,7 +6,7 @@
 #include "cRZRefCount.h"
 #include "cIDevState.h"
 
-uint32_t GDVertexFormatStride_0088A2B0(int format);         // 0x008D0370
+namespace nRZSimGL { uint32_t StandardVFStride(int format); }   // 0x008D0370
 namespace nSGLDX7
 {
 
@@ -45,7 +45,7 @@ struct sTexEntry_0088A2B0
 	sTexEntry_0088A2B0(IDDraw7_0088A2B0 *dd_, ID3D7_0088A2B0 *d3d_, uint32_t fmt_, uint32_t caps_)
 		: dd_0088A2B0(dd_), d3d_0088A2B0(d3d_), vb_0088A2B0(0), capacity(0), fmt_0088A2B0(fmt_), caps_0088A2B0(caps_), cursor(0), batchStart_0088A2B0(0), discard(false), locked_0088A2B0(false)
 	{
-		stride = GDVertexFormatStride_0088A2B0(fmt_);
+		stride = nRZSimGL::StandardVFStride(fmt_);
 	}
 	long Create(int count);                      // 0x008896B0
 	void *Lock(int count, bool disc);          // 0x008899B0
@@ -87,7 +87,7 @@ class cPrimitiveManager_0088A2B0 : public cIDevState, public cRZRefCount
 public:
 	cPrimitiveManager_0088A2B0();                                         // 0x00889D80
 	virtual ~cPrimitiveManager_0088A2B0();                                // deleting destructor 0x0088A140
-	virtual bool QueryInterfaceDS(uint32_t iid, void **out);   // 0x00889220
+	virtual bool QueryInterface(uint32_t iid, void **out);     // 0x00889220
 	virtual uint32_t AddRef() { return cRZRefCount::AddRef(); }
 	virtual uint32_t Release() { return cRZRefCount::Release(); }
 	virtual uint32_t V3(uint32_t) { return 0; }
@@ -95,9 +95,9 @@ public:
 	virtual uint32_t GetField0C(uint32_t index);         // 0x008897A0
 	virtual void *Lock(uint32_t index, uint32_t count);   // 0x0088A1F0
 	virtual void *Alloc(uint32_t index, uint32_t count); // 0x008897C0
-	virtual void Unlock(uint32_t index);                 // 0x00889AC0
-	virtual void Draw(uint32_t index, uint32_t prim);    // 0x00889820
-	virtual void DrawIndexed(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx);   // 0x00889870
+	virtual void ReleaseVertices(uint32_t index);        // 0x00889AC0
+	virtual void DrawPrims(uint32_t index, uint32_t prim);   // 0x00889820
+	virtual void DrawPrimsIndexed(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx);   // 0x00889870
 	virtual void RecreateAll();                          // 0x008898D0
 	void SetDevices_0088A2B0(cDrvView_0088A2B0 *owner, ID3D7_0088A2B0 *d3d_0088A2B0, ID3DDev7_0088A2B0 *dev);   // 0x00889260
 	long Update_0088A2B0();                                       // 0x00889BF0

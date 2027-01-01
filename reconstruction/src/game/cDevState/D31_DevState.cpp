@@ -6,7 +6,7 @@
 #include "cRZRefCount.h"
 #include "cIDevState.h"
 
-uint32_t GDVertexFormatStride(int format);         // 0x008D0370
+namespace nRZSimGL { uint32_t StandardVFStride(int format); }   // 0x008D0370
 namespace nSGLDX7
 {
 
@@ -79,7 +79,7 @@ struct sTexEntry
 	sTexEntry(IDDraw7 *dd_, ID3D7 *d3d_, uint32_t fmt_, uint32_t caps_)
 		: dd(dd_), d3d(d3d_), capacity(0), fmt(fmt_), caps(caps_), cursor(0), batchStart(0), discard(false), locked(false)
 	{
-		stride = GDVertexFormatStride(fmt_);
+		stride = nRZSimGL::StandardVFStride(fmt_);
 	}
 	long Create(int count);                      // 0x008896B0
 	void *Lock(int count, bool disc);          // 0x008899B0
@@ -122,7 +122,7 @@ class cPrimitiveManager : public cIDevState, public cRZRefCount
 public:
 	cPrimitiveManager();                                         // 0x00889D80
 	virtual ~cPrimitiveManager();                                // deleting destructor 0x0088A140
-	virtual bool QueryInterfaceDS(uint32_t iid, void **out);   // 0x00889220
+	virtual bool QueryInterface(uint32_t iid, void **out);     // 0x00889220
 	virtual uint32_t AddRef() { return cRZRefCount::AddRef(); }
 	virtual uint32_t Release() { return cRZRefCount::Release(); }
 	virtual uint32_t V3(uint32_t) { return 0; }
@@ -130,9 +130,9 @@ public:
 	virtual uint32_t GetField0C(uint32_t index);         // 0x008897A0
 	virtual void *Lock(uint32_t index, uint32_t count);   // 0x0088A1F0
 	virtual void *Alloc(uint32_t index, uint32_t count); // 0x008897C0
-	virtual void Unlock(uint32_t index);                 // 0x00889AC0
-	virtual void Draw(uint32_t index, uint32_t prim);    // 0x00889820
-	virtual void DrawIndexed(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx);   // 0x00889870
+	virtual void ReleaseVertices(uint32_t index);        // 0x00889AC0
+	virtual void DrawPrims(uint32_t index, uint32_t prim);   // 0x00889820
+	virtual void DrawPrimsIndexed(uint32_t index, uint32_t prim, uint32_t idxCount, uint16_t *idx);   // 0x00889870
 	virtual void RecreateAll();                          // 0x008898D0
 	void SetDevices(cDrvView *owner, ID3D7 *d3d, ID3DDev7 *dev);   // 0x00889260
 	long Update();                                       // 0x00889BF0

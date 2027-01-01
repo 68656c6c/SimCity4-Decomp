@@ -5,7 +5,7 @@
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
-uint32_t GDExpandVertexFormat_00889280(int format);   // 0x008D01F0
+namespace nRZSimGL { uint32_t PackStandardVertexFormat(int format); }   // 0x008D01F0
 
 namespace nSGLDX7
 {
@@ -24,7 +24,7 @@ public:
 
 bool cPrimitiveManager_00889280::ConvertVertices(int format, int strideBytes, uint32_t count, const uint32_t *src, uint32_t *dst)
 {
-    uint32_t kind = GDExpandVertexFormat_00889280(format);
+    uint32_t kind = nRZSimGL::PackStandardVertexFormat(format);
     int stride = strideBytes >> 2;
     // strides that are not whole dwords have no copy routine
     kind = static_cast<uint8_t>(strideBytes & 3) ? 0 : kind;

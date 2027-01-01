@@ -12,8 +12,8 @@ int __fastcall FUN_00825d70(int *arg1);
 int __fastcall FUN_00825da0(int arg1, int _edx, byte arg2, byte arg3, byte arg4);
 unsigned int __fastcall FUN_00825f80(int arg1, int _edx, uint arg2, unsigned char *arg3, unsigned char *arg4, byte *arg5);
 unsigned int __fastcall FUN_008260a0(int arg1, int _edx, uint arg2, unsigned char *arg3, unsigned char *arg4, byte *arg5, char *arg6);
-int __fastcall FUN_00826330(int arg1);
-unsigned char __fastcall FUN_00826350(int *arg1);
+int __fastcall GetMemoryUsage(int arg1);
+unsigned char __fastcall CreateSurfaces(int *arg1);
 unsigned int __fastcall FUN_00826370(int arg1);
 unsigned int  FUN_008264c0(unsigned int *arg1);
 void __fastcall FUN_00826560(int arg1, int _edx, int arg2, int arg3, unsigned int arg4);
@@ -23,7 +23,7 @@ void  FUN_008266c0(int arg1, int arg2, short *arg3, int arg4);
 void  FUN_00826730(int arg1, int arg2, short *arg3, int arg4);
 void  FUN_008267b0(int arg1, int arg2, unsigned short *arg3, int arg4);
 void  FUN_00826810(int arg1, int arg2, unsigned short *arg3, int arg4);
-int __fastcall FUN_008268c0(int arg1);
+int __fastcall GetBufferArea(int arg1);
 void __fastcall FUN_008268d0(int arg1, int _edx, unsigned int *arg2);
 void __fastcall FUN_008268f0(int arg1, int _edx, unsigned int *arg2);
 uint __fastcall FUN_00826910(int arg1);
@@ -131,7 +131,7 @@ unsigned int  FUN_00825c80()
 }
 
 #pragma code_seg(".text$00826330")
-int __fastcall FUN_00826330(int arg1)
+int __fastcall GetMemoryUsage(int arg1)
 {
   if (*(int *)(arg1 + 0x3c) != 0) {
     return ((*(int *)(arg1 + 0x1c) - 1U | 3) + 1) * (*(uint *)(arg1 + 0x10) >> 3) *
@@ -141,7 +141,7 @@ int __fastcall FUN_00826330(int arg1)
 }
 
 #pragma code_seg(".text$00826350")
-unsigned char __fastcall FUN_00826350(int *arg1)
+unsigned char __fastcall CreateSurfaces(int *arg1)
 {
   char c1;
   
@@ -182,7 +182,7 @@ void __fastcall FUN_00826640(int arg1)
 }
 
 #pragma code_seg(".text$008268C0")
-int __fastcall FUN_008268c0(int arg1)
+int __fastcall GetBufferArea(int arg1)
 {
   return arg1 + 0x14;
 }

@@ -28,9 +28,9 @@ public:
 	virtual void V11();
 	virtual void V12();
 	bool Fn98D9C0(bool b);
-	bool Deact98DC40();
-	bool Act98DCB0();
-	bool Set98DD70(const int *rc);
+	bool Uninitialize();
+	bool Restore();
+	bool Init(const int *rc);
 	S16 Copy98CAB0();
 	char pad_0x4[0x34 - 4];
 	u8 b34, b35;
@@ -51,7 +51,7 @@ S16 cDD::Copy98CAB0()
 	return f4c;
 }
 #pragma code_seg(".text$0098DC40")
-bool cDD::Deact98DC40()
+bool cDD::Uninitialize()
 {
 	if (b34)
 	{
@@ -69,7 +69,7 @@ bool cDD::Deact98DC40()
 	return true;
 }
 #pragma code_seg(".text$0098DCB0")
-bool cDD::Act98DCB0()
+bool cDD::Restore()
 {
 	if (b34)
 		return true;
@@ -94,7 +94,7 @@ bool cDD::Act98DCB0()
 	return ok;
 }
 #pragma code_seg(".text$0098DD70")
-bool cDD::Set98DD70(const int *rc)
+bool cDD::Init(const int *rc)
 {
 	bool r = true;
 	if (!b34)

@@ -27,12 +27,12 @@ struct Obj
 {
 	void fn992F10(const cRZRect *r);
 	bool fn992F50();
-	void fn993170(E18 *data, int n);
-	void fn9931F0(E18 *data, int n);
+	void HWDrawTriangleList(E18 *data, int n);
+	void HWDrawQuadList(E18 *data, int n);
 	char unknown_0x00[0x10]; int field_0x10; char unknown_0x14[0xb0]; void *field_0xc4; char unknown_0xc8[0xd]; uint8_t field_0xd5;
 	char unknown_0xd6[0x1]; uint8_t field_0xd7;
 };
-struct Fac { bool fn993270(IQI *host, void **out); };
+struct Fac { bool CreateEngine(IQI *host, void **out); };
 
 #pragma code_seg(".text$00992F10")
 void Obj::fn992F10(const cRZRect *r)
@@ -50,7 +50,7 @@ bool Obj::fn992F50()
 }
 
 #pragma code_seg(".text$00993170")
-void Obj::fn993170(E18 *data, int n)
+void Obj::HWDrawTriangleList(E18 *data, int n)
 {
 	if (n > 0)
 	{
@@ -68,7 +68,7 @@ void Obj::fn993170(E18 *data, int n)
 }
 
 #pragma code_seg(".text$009931F0")
-void Obj::fn9931F0(E18 *data, int n)
+void Obj::HWDrawQuadList(E18 *data, int n)
 {
 	if (n > 0)
 	{
@@ -86,7 +86,7 @@ void Obj::fn9931F0(E18 *data, int n)
 }
 
 #pragma code_seg(".text$00993270")
-bool Fac::fn993270(IQI *host, void **out)
+bool Fac::CreateEngine(IQI *host, void **out)
 {
 	IQI *t = 0;
 	if (host->QI(0xe3094dc8, (void **)&t))

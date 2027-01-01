@@ -32,9 +32,8 @@ public:
 	virtual void S12(); virtual void S13(); virtual void S14(); virtual void S15(); virtual void S16(); virtual void S17();
 	virtual void S18(); virtual void S19(); virtual void S20();
 	virtual uint32_t FinalRelease();   // slot 21
-	bool QueryInterface98B7A0(uint32_t iid, void **out);
-	uint32_t AddRef98B820();
-	uint32_t Release98B830();
+	bool QueryInterface(uint32_t iid, void **out);
+	uint32_t AddRef();
 	uint32_t Stop98B850();
 	uint32_t Get98B600();
 	char pad_0xc[0x14 - 0xc];
@@ -73,16 +72,16 @@ uint32_t __cdecl ModifiersFromMouseFlags(uint8_t keys)
 	return result;
 }
 #pragma code_seg(".text$0098B820")
-uint32_t CanvasA::AddRef98B820() { return ++refCount; }
+uint32_t CanvasA::AddRef() { return ++refCount; }
 #pragma code_seg(".text$0098B830")
-uint32_t CanvasA::Release98B830()
+uint32_t CanvasA::Release()
 {
 	if (refCount > 1)
 		return --refCount;
 	return FinalRelease();
 }
 #pragma code_seg(".text$0098B7A0")
-bool CanvasA::QueryInterface98B7A0(uint32_t iid, void **out)
+bool CanvasA::QueryInterface(uint32_t iid, void **out)
 {
 	switch (iid)
 	{
