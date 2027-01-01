@@ -61,7 +61,7 @@ public:
 	virtual bool Shutdown();   // 0x009D9664
 	virtual bool GZPaint();   // 0x009D96A6
 	virtual bool Layout();   // slot 151, 0x009DA106
-	virtual void ColorOut(uint32_t *out, uint32_t rgb);   // slot 152, 0x009D980E
+	virtual void translate_color(uint32_t *out, uint32_t rgb);   // slot 152, 0x009D980E
 
 	virtual cGZWin *GetWin();   // 0x0095BA6F
 	virtual bool IsPointInWindowScreenCoordinates(int32_t x, int32_t y);   // 0x0093877E (shared stub)
@@ -169,7 +169,7 @@ bool cGZWinLabel::SetFont(cIGZUnknown *font, bool a, bool b)
 }
 
 #pragma code_seg(".text$009D980E")
-void cGZWinLabel::ColorOut(uint32_t *out, uint32_t rgb)
+void cGZWinLabel::translate_color(uint32_t *out, uint32_t rgb)
 {
 	*out = surfE4->ConvertRGBValueToNative(rgb >> 16, rgb >> 8, rgb);
 }
@@ -182,21 +182,21 @@ bool cGZWinLabel::DoMessage(cGZMessage &msg)
 	case 0xE2C7C83C:
 		if (surfE4)
 		{
-			ColorOut(&v110, msg.data1);
+			translate_color(&v110, msg.data1);
 			Layout();
 		}
 		break;
 	case 0xE2C7C83B:
 		if (surfE4)
 		{
-			ColorOut(&v10C, msg.data1);
+			translate_color(&v10C, msg.data1);
 			Layout();
 		}
 		break;
 	case 0xE2C7C83A:
 		if (surfE4)
 		{
-			ColorOut(&v108, msg.data1);
+			translate_color(&v108, msg.data1);
 			Layout();
 		}
 		break;
@@ -289,7 +289,7 @@ public:
 	bool Notify(uint32_t id, uint32_t a, uint32_t b);           // 0x009D9996
 	bool SetTarget(uint32_t target);                            // 0x009D9A5F
 	bool ClearTarget(uint32_t target);                          // 0x009D9A81
-	cIGZLabelB *Helper9930();                                   // 0x009D9930
+	cIGZLabelB *get_tip_win();                                  // 0x009D9930
 	bool CaseA9ABB(const cGZMessage *msg);                      // 0x009D9ABB
 	bool CaseB9B69(const cGZMessage *msg);                      // 0x009D9B69
 	bool CaseC9BB1(const cGZMessage *msg);                      // 0x009D9BB1
@@ -305,7 +305,7 @@ protected:
 };
 
 #pragma code_seg(".text$009D9C27")
-void __cdecl NtfTimerCb()
+void __cdecl static_tip_timer_callback()
 {
 	cNtfMsgSvc *s = RZGetNtfMsgSvc();
 	if (s)
@@ -357,7 +357,7 @@ bool cNotifierF31::Init(cIGZUnknown *font, bool a, bool b)
 				}
 				timer.V3(0x2EE);
 				timer.V1(0x2EE);
-				timer.V9(NtfTimerCb, 0);
+				timer.V9(static_tip_timer_callback, 0);
 				b08 = true;
 			}
 		}
@@ -366,7 +366,7 @@ bool cNotifierF31::Init(cIGZUnknown *font, bool a, bool b)
 }
 
 #pragma code_seg(".text$009D9930")
-cIGZLabelB *cNotifierF31::Helper9930()
+cIGZLabelB *cNotifierF31::get_tip_win()
 {
 	cNtfWinSvc *svc = RZGetNtfWinSvc();
 	if (svc)
@@ -397,7 +397,7 @@ bool cNotifierF31::CaseB9B69(const cGZMessage *msg)
 		cNtfInfo *info = (cNtfInfo *)msg->data1;
 		if (info)
 		{
-			cIGZLabelB *w = Helper9930();
+			cIGZLabelB *w = get_tip_win();
 			if (w)
 			{
 				w->SetText(info);
@@ -415,7 +415,7 @@ bool cNotifierF31::CaseA9ABB(const cGZMessage *msg)
 	cNtfInfo *info = (cNtfInfo *)msg->data1;
 	if (info && RZGetNtfWinSvc())
 	{
-		cIGZLabelB *w = Helper9930();
+		cIGZLabelB *w = get_tip_win();
 		if (w)
 		{
 			ClearTarget(target);
@@ -503,9 +503,9 @@ bool cGZWinLabel::SetText(const void *vinfo)
 		v114 = fl | 0x8000000;
 	if (surfE4)
 	{
-		ColorOut(&v108, info->colA);
-		ColorOut(&v10C, info->colB);
-		ColorOut(&v110, info->colC);
+		translate_color(&v108, info->colA);
+		translate_color(&v10C, info->colB);
+		translate_color(&v110, info->colC);
 	}
 	return true;
 }

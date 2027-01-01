@@ -72,7 +72,7 @@ class cTabsP;
 class cTabsP : public cIGZUnknown, public cGZWinFolderRow
 {
 public:
-	bool QIP(uint32_t iid, void **out);    // 0x009D6BDF
+	bool QueryInterface(uint32_t iid, void **out);   // 0x009D6BDF
 	void SetImage(cIGZSizedT *obj);        // 0x009D6C36
 	void DrawTab(cTabEntryP *e, bool sel, bool first, bool last);   // 0x009D6F8A
 	bool FitsP(cObjMeasT *obj);            // 0x009D736D
@@ -83,7 +83,7 @@ public:
 };
 
 #pragma code_seg(".text$009D6BDF")
-bool cTabsP::QIP(uint32_t iid, void **out)
+bool cTabsP::QueryInterface(uint32_t iid, void **out)
 {
 	if (iid != 0xA13351A3)
 		return cGZWin::QueryInterface(iid, out);
@@ -541,18 +541,18 @@ class cIWmMgr147 { public:
 class cListenerPt147
 {
 public:
-	virtual bool HandlePt(cMsgPtS *m);      // 0x009DAC8A
+	virtual bool DoMessage(cMsgPtS *m);     // 0x009DAC8A
 	cIWmMgr147 *mgr;                        // +4
 };
 class cListenerKey147
 {
 public:
-	virtual bool HandleKey(cMsgKeyS *m);    // 0x009DAD22
+	virtual bool DoMessage(cMsgKeyS *m);    // 0x009DAD22
 	cIWmMgr147 *mgr;                        // +4
 };
 
 #pragma code_seg(".text$009DAC8A")
-bool cListenerPt147::HandlePt(cMsgPtS *m)
+bool cListenerPt147::DoMessage(cMsgPtS *m)
 {
 	if (m->QueryInterface(0x1A0C615F, (void **)&m))
 	{
@@ -570,7 +570,7 @@ bool cListenerPt147::HandlePt(cMsgPtS *m)
 }
 
 #pragma code_seg(".text$009DAD22")
-bool cListenerKey147::HandleKey(cMsgKeyS *m)
+bool cListenerKey147::DoMessage(cMsgKeyS *m)
 {
 	if (m->QueryInterface(0x1A104742, (void **)&m))
 	{
@@ -612,12 +612,12 @@ public:
 class cListenerAct147
 {
 public:
-	virtual bool HandleAct(cMsgActS *m);    // 0x009DABAA
+	virtual bool DoMessage(cMsgActS *m);    // 0x009DABAA
 	cIGZWinMgr *mgr;                        // +4
 };
 
 #pragma code_seg(".text$009DABAA")
-bool cListenerAct147::HandleAct(cMsgActS *m)
+bool cListenerAct147::DoMessage(cMsgActS *m)
 {
 	cGZMessage rec;
 	cRZRect t1, t2;

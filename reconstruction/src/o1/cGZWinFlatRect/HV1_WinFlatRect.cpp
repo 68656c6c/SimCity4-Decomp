@@ -48,15 +48,15 @@ public:
 	virtual void SetFillColor(uint8_t red, uint8_t green, uint8_t blue);
 	virtual uint32_t GetFillColor();
 	virtual void GetFillColor(uint8_t &red, uint8_t &green, uint8_t &blue);
-	virtual void SetEdgeColorNative(uint32_t color);
+	virtual void SetOutlineColor(uint32_t color);
 	virtual void SetEdgeColorRGB(uint8_t red, uint8_t green, uint8_t blue);
 	virtual void SetEdgeColor(uint32_t edge, uint8_t red, uint8_t green, uint8_t blue);
 	virtual void GetEdgeColor(uint32_t edge, uint8_t &red, uint8_t &green, uint8_t &blue);
 	virtual bool SetOutlineFlags(uint8_t flags);
 	virtual uint32_t GetEdgeFlags();
 	virtual uint32_t GetEdgeFlag(uint8_t flag);
-	virtual void SetEdgeColorsNative(uint32_t left, uint32_t top, uint32_t right, uint32_t bottom);
-	virtual void GetEdgeColorsNative(uint32_t &left, uint32_t &top, uint32_t &right, uint32_t &bottom);
+	virtual void SetOutlineColors(uint32_t left, uint32_t top, uint32_t right, uint32_t bottom);
+	virtual void GetOutlineColors(uint32_t &left, uint32_t &top, uint32_t &right, uint32_t &bottom);
 	virtual bool AutoSize(const cRZRect &bounds);
 	virtual bool SetSizeMode(uint8_t sizeMode);
 	virtual uint32_t GetSizeMode();
@@ -184,7 +184,7 @@ void cGZWinFlatRect::GetFillColor(uint8_t &red, uint8_t &green, uint8_t &blue)
 }
 
 #pragma code_seg(".text$009CD433")
-void cGZWinFlatRect::SetEdgeColorNative(uint32_t color)
+void cGZWinFlatRect::SetOutlineColor(uint32_t color)
 {
 	uint32_t red, green, blue;
 	cIGZGraphicSystem *graphics = RZGetGraphicSystem();
@@ -200,7 +200,7 @@ void cGZWinFlatRect::SetEdgeColorRGB(uint8_t red, uint8_t green, uint8_t blue)
 }
 
 #pragma code_seg(".text$009CD492")
-void cGZWinFlatRect::SetEdgeColorsNative(uint32_t left, uint32_t top, uint32_t right, uint32_t bottom)
+void cGZWinFlatRect::SetOutlineColors(uint32_t left, uint32_t top, uint32_t right, uint32_t bottom)
 {
 	cIGZGraphicSystem *graphics = RZGetGraphicSystem();
 	if (graphics)
@@ -218,7 +218,7 @@ void cGZWinFlatRect::SetEdgeColorsNative(uint32_t left, uint32_t top, uint32_t r
 }
 
 #pragma code_seg(".text$009CD563")
-void cGZWinFlatRect::GetEdgeColorsNative(uint32_t &left, uint32_t &top, uint32_t &right, uint32_t &bottom)
+void cGZWinFlatRect::GetOutlineColors(uint32_t &left, uint32_t &top, uint32_t &right, uint32_t &bottom)
 {
 	cIGZGraphicSystem *graphics = RZGetGraphicSystem();
 	if (graphics)

@@ -28,11 +28,11 @@ struct Hn { void f994a40(); };
 struct Obj
 {
 	bool fn995E26(uint32_t, void **);
-	int fn994CF8();
+	int GetTextLength();
 	void fn99524E();
 	void fn9952C1();
-	bool fn995E6B();
-	bool fn995EA4(bool);
+	bool GetCompositionEnabled();
+	bool SetCompositionEnabled(bool);
 	void fn995D3D();
 	bool QueryInterface_00998E73(uint32_t, void **);
 	bool QueryInterface_00998F83(uint32_t, void **);
@@ -128,7 +128,7 @@ bool Obj::fn995E26(uint32_t iid, void **out)
 }
 
 #pragma code_seg(".text$00994CF8")
-int Obj::fn994CF8()
+int Obj::GetTextLength()
 {
 	return ((Pr *)((char *)this + 0xe8))->sz();
 }
@@ -156,7 +156,7 @@ void Obj::fn9952C1()
 }
 
 #pragma code_seg(".text$00995E6B")
-bool Obj::fn995E6B()
+bool Obj::GetCompositionEnabled()
 {
 	void *h = ImmGetContext(FLD(void *, 0x98));
 	if (h)
@@ -169,7 +169,7 @@ bool Obj::fn995E6B()
 }
 
 #pragma code_seg(".text$00995EA4")
-bool Obj::fn995EA4(bool open)
+bool Obj::SetCompositionEnabled(bool open)
 {
 	void *h = ImmGetContext(FLD(void *, 0x98));
 	if (h)

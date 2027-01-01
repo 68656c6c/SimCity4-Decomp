@@ -222,10 +222,10 @@ public:
 	virtual void S16(); virtual void S17(); virtual void S18();
 	virtual void Reset19(int32_t idx);
 	void ResetAll();                               // 0x009B581D
-	void SetByte0(uint8_t v, uint32_t idx);        // 0x009B55A7
-	void SetInt4(int32_t v, uint32_t idx);         // 0x009B5601
-	void SetInt8(int32_t v, uint32_t idx);         // 0x009B565D
-	void SetByte20(uint8_t v, uint32_t idx);       // 0x009B56B9
+	void SetSymbolCharacter(uint8_t v, uint32_t idx);   // 0x009B55A7
+	void SetSymbolSize(int32_t v, uint32_t idx);   // 0x009B5601
+	void SetSeriesColor(int32_t v, uint32_t idx);   // 0x009B565D
+	void SetSeriesLineDrawing(uint8_t v, uint32_t idx);   // 0x009B56B9
 	void SetPair(int32_t a, uint32_t idx, int32_t b);   // 0x009B583D
 	void SetFloat(float v, uint32_t idx);          // 0x009B58AB
 	uint32_t m4, m8;
@@ -235,7 +235,7 @@ public:
 };
 
 #pragma code_seg(".text$009B55A7")
-void cPieDataC::SetByte0(uint8_t v, uint32_t idx)
+void cPieDataC::SetSymbolCharacter(uint8_t v, uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 	{
@@ -247,7 +247,7 @@ void cPieDataC::SetByte0(uint8_t v, uint32_t idx)
 }
 
 #pragma code_seg(".text$009B5601")
-void cPieDataC::SetInt4(int32_t v, uint32_t idx)
+void cPieDataC::SetSymbolSize(int32_t v, uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 	{
@@ -259,7 +259,7 @@ void cPieDataC::SetInt4(int32_t v, uint32_t idx)
 }
 
 #pragma code_seg(".text$009B565D")
-void cPieDataC::SetInt8(int32_t v, uint32_t idx)
+void cPieDataC::SetSeriesColor(int32_t v, uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 	{
@@ -271,7 +271,7 @@ void cPieDataC::SetInt8(int32_t v, uint32_t idx)
 }
 
 #pragma code_seg(".text$009B56B9")
-void cPieDataC::SetByte20(uint8_t v, uint32_t idx)
+void cPieDataC::SetSeriesLineDrawing(uint8_t v, uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 	{
@@ -370,14 +370,14 @@ class cPieWinPoints
 {
 public:
 	virtual void S0();
-	float GetMax(int32_t axis);   // 0x009B6280
-	float GetMin(int32_t axis);   // 0x009B633C
+	float GetHighestAxisValue(int32_t axis);   // 0x009B6280
+	float GetLowestAxisValue(int32_t axis);   // 0x009B633C
 	uint8_t pad[0x234 - 4];
 	std::vector<std::vector<cS3DVector2> > rows;
 };
 
 #pragma code_seg(".text$009B6280")
-float cPieWinPoints::GetMax(int32_t axis)
+float cPieWinPoints::GetHighestAxisValue(int32_t axis)
 {
 	float m = -FLT_MAX;
 	if (axis == 0)
@@ -410,7 +410,7 @@ float cPieWinPoints::GetMax(int32_t axis)
 }
 
 #pragma code_seg(".text$009B633C")
-float cPieWinPoints::GetMin(int32_t axis)
+float cPieWinPoints::GetLowestAxisValue(int32_t axis)
 {
 	float m = FLT_MAX;
 	if (axis == 0)

@@ -90,7 +90,7 @@ class cNotifierF31
 public:
 	virtual bool DoMessage(const cGZMessage *msg);   // 0x009D9EA8
 	bool Notify(uint32_t id, uint32_t a, uint32_t b);   // 0x009D9996
-	void *Helper9930();                                 // 0x009D9930
+	void *get_tip_win();                                // 0x009D9930
 	void CaseA9ABB(const cGZMessage *msg);              // 0x009D9ABB
 	void CaseB9B69(const cGZMessage *msg);              // 0x009D9B69
 	void CaseC9BB1(const cGZMessage *msg);              // 0x009D9BB1
@@ -110,7 +110,7 @@ protected:
 
 bool cNotifierF31::Notify(uint32_t id, uint32_t a, uint32_t b)
 {
-	IH11H *h = (IH11H *)Helper9930();
+	IH11H *h = (IH11H *)get_tip_win();
 	if (h)
 	{
 		IH11Svc *s = (IH11Svc *)H11GetSvc913C46();

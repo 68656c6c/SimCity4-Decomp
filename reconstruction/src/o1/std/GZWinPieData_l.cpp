@@ -161,9 +161,9 @@ class cPieDataRowsC
 public:
 	virtual void S0();
 	void InsertRow(uint32_t idx);   // 0x009BB660
-	void RemoveRow(uint32_t idx);   // 0x009BB6FC
-	void InsertElem(const cElemC &e, uint32_t idx);   // 0x009BB75F
-	void RemoveElem(uint32_t idx);   // 0x009BB7A1
+	void RemoveSeries(uint32_t idx);   // 0x009BB6FC
+	void InsertSeriesInfo(const cElemC &e, uint32_t idx);   // 0x009BB75F
+	void RemoveSeriesInfo(uint32_t idx);   // 0x009BB7A1
 	uint32_t m4;
 	std::vector<std::vector<int> > rows;   // +8
 	std::vector<cElemC> elems;   // +0x14
@@ -187,7 +187,7 @@ void cPieDataRowsC::InsertRow(uint32_t idx)
 }
 
 #pragma code_seg(".text$009BB6FC")
-void cPieDataRowsC::RemoveRow(uint32_t idx)
+void cPieDataRowsC::RemoveSeries(uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 	{
@@ -202,7 +202,7 @@ void cPieDataRowsC::RemoveRow(uint32_t idx)
 }
 
 #pragma code_seg(".text$009BB75F")
-void cPieDataRowsC::InsertElem(const cElemC &e, uint32_t idx)
+void cPieDataRowsC::InsertSeriesInfo(const cElemC &e, uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 		elems.push_back(e);
@@ -211,7 +211,7 @@ void cPieDataRowsC::InsertElem(const cElemC &e, uint32_t idx)
 }
 
 #pragma code_seg(".text$009BB7A1")
-void cPieDataRowsC::RemoveElem(uint32_t idx)
+void cPieDataRowsC::RemoveSeriesInfo(uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 		elems.pop_back();
