@@ -3,6 +3,8 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cIGZMessageServer2.h"
+#include "cRZMessage2Standard.h"
+#include "cSC4View3DWin.h"
 
 namespace nSCRes
 {
@@ -25,23 +27,11 @@ public:
 	virtual int FindInt(const char *name);                                       // +0x34
 	virtual int FindFloat(const char *name);                                     // +0x38
 };
-class cIGZMessage2                  // 0x2c bytes
-{
-public:
-	cIGZMessage2();                                                       // 0x009134D6
-	static void *operator new(uint32_t size);                                    // 0x009133DA
-	virtual void vfn_0x00();
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void SetType(uint32_t type);                                         // +0x14
-	char pad_0x04[0x28];
-};
 extern cIGZProperties *gRenderProperties;                                            // 0x00B43CC4
 extern cIGZMessageServer2 *gMessageServer;                                           // 0x00B43CCC
 
 #pragma code_seg(".text$007ECDA0")
-bool __stdcall SetRenderProperty(const cIGZString *name, const cIGZString *value)
+bool cSC4View3DWin::SetRenderProperties(const cIGZString &name, const cIGZString &value)
 {
 	bool changed = false;
 	cIGZProperties *properties = gRenderProperties;
@@ -50,27 +40,27 @@ bool __stdcall SetRenderProperty(const cIGZString *name, const cIGZString *value
 		// (each success path leaves the try block by itself: the original resets the EH state in every one)
 		try
 		{
-			int index = properties->FindBool(name->ToChar());
+			int index = properties->FindBool(name.ToChar());
 			if (index >= 0)
 			{
-				if (value->Strlen() == 0)
+				if (value.Strlen() == 0)
 					properties->SetBool(index, !properties->GetBool(index));
 				else
-					properties->SetBool(index, nSCRes::ParseBool(*value));
+					properties->SetBool(index, nSCRes::ParseBool(value));
 				changed = true;
 				goto done;
 			}
-			index = properties->FindInt(name->ToChar());
+			index = properties->FindInt(name.ToChar());
 			if (index >= 0)
 			{
-				properties->SetInt(index, nSCRes::ParseInt(*value));
+				properties->SetInt(index, nSCRes::ParseInt(value));
 				changed = true;
 				goto done;
 			}
-			index = properties->FindFloat(name->ToChar());
+			index = properties->FindFloat(name.ToChar());
 			if (index >= 0)
 			{
-				properties->SetFloat(index, nSCRes::ParseFloat(*value));
+				properties->SetFloat(index, nSCRes::ParseFloat(value));
 				changed = true;
 				goto done;
 			}
@@ -84,7 +74,7 @@ done:
 			cIGZMessageServer2 *messageServer = gMessageServer;
 			if (messageServer)
 			{
-				cRZAutoRefCount<cIGZMessage2> message(new cIGZMessage2);
+				cRZAutoRefCount<cRZMessage2Standard> message(new cRZMessage2Standard);
 				message->SetType(0xc9f775bb);
 				messageServer->MessagePost(message, 0);
 			}

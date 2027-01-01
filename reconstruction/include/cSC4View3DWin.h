@@ -22,7 +22,6 @@ class cGZMessage;
 class cIGZBuffer;
 class cIGZGimexFactory;
 class cIGZPersistDBSegment;
-class cIGZVariant;
 class cIGZWinBMP;
 class cIGZWinGen;
 class cIGZWinProc;
@@ -146,6 +145,7 @@ public:
 	void UpdateZoomButtons();   // 0x007E5B00
 	void DoTemporarySimHiddenPause();   // 0x007E5B40
 	void CreateProgressScreen(bool);   // 0x007E5BB0
+	void InvokeSecondaryMenu(uint32_t scriptID, uint32_t menuID, cIGZWin *parent, uint32_t buttonID);   // 0x007E5C10
 	bool ToggleContourDisplay();   // 0x007E5FB0
 	bool ProcessKeyDown(uint32_t key, uint32_t modifiers);   // 0x007E66D0, the name is not certain
 	bool ProcessKeyUp(uint32_t key, uint32_t modifiers);   // 0x007E67D0, the name is not certain
@@ -182,7 +182,7 @@ public:
 	bool DoEstablishCityDialog();   // 0x007EB320
 	void UpdateMissionProgress(cIGZUnknown *, uint32_t);   // 0x007EBB20
 	void DoCityEstablished();   // 0x007EBF30
-	void DoLoad(cIGZPersistDBSegment *segment, cIGZVariant *);   // 0x007EBFA0
+	void DoLoad(cIGZPersistDBSegment *segment);   // 0x007EBFA0; the Mac build has a second argument, cIGZVariant *, this one pops 4 bytes
 	void Update24HourClock(uint32_t time, uint32_t);   // 0x007EC0B0
 	void DoPanelCommandGUI(uint32_t command);   // 0x007EC2D0
 	void DoFloraCatalogView(cIGZWin *parent, uint32_t, uint32_t, uint32_t, CatalogState *state);   // 0x007EC680
@@ -199,6 +199,7 @@ public:
 	bool AddBackgroundImageToRenderer();   // 0x007F1640
 	bool ProcessCheatCode(uint32_t cheat, cRZCmdLine &arguments);   // 0x007F3510
 	void DoPreCityInit();   // 0x007F41B0
+	void HandleButtonActivated(cIGZWin *win, cGZMessage &msg);   // 0x007F4690
 	void DoScrollEnd();   // 0x007F6160
 	void DoScrollBegin();   // 0x007F6410
 
@@ -232,21 +233,23 @@ public:
 	std::vector<cRZAutoRefCount<cIGZWin> > windows;              // +0x198
 	std::vector<cIGZWin *> menuWindows[5];                       // +0x1A4
 	cIGZWinGen *menuWindowGens[5];                               // +0x1E0
-	int32_t field_0x1F4;                                         // +0x1F4
+	int32_t openPanel;                                           // +0x1F4, 0 to 4, -1 for none (0x007EC2D0)
 	cIGZWin *secondaryMenuWindow;                                // +0x1F8
 	cIGZWin *tertiaryMenuWindow;                                 // +0x1FC
 	uint32_t secondaryMenuID;                                    // +0x200
 	uint32_t tertiaryMenuID;                                     // +0x204
 	CatalogState *tertiaryMenuState;                             // +0x208
 	CatalogState catalogStates[25];                              // +0x20C, selections set by the constructor
-	char unknown_0x2D4[4];                                       // +0x2D4, three flags
+	bool flag_0x2D4;                                             // +0x2D4, cleared when panel 1 is hidden (0x007E8CA0), the next two with panels 2 and 4
+	bool flag_0x2D5;                                             // +0x2D5
+	bool flag_0x2D6;                                             // +0x2D6
 	cIGZWinProc *emptyWinProc;                                   // +0x2D8
 	cIGZWinProc *mainMenuWinProc;                                // +0x2DC
 	char unknown_0x2E0[4];                                       // +0x2E0
-	cIGZWinProc *mayorMenuWinProc;                               // +0x2E4
+	cIGZWinProc *mySimWinProc;                                   // +0x2E4, a cSC4MySimWinProc: 0x007EDEB0 calls its Init (0x0076E9F0)
 	cIGZUnknown *field_0x2E8;                                    // +0x2E8
 	char unknown_0x2EC[0xC];                                     // +0x2EC, two floats
-	cRZAutoRefCount<cIGZWinProc> winProc_0x2F8;                  // +0x2F8
+	cRZAutoRefCount<cIGZWinProc> winProc_0x2F8;                  // +0x2F8, a cSC4GraphsViewWinProc: 0x007E8CA0 calls its IsVisible (0x0076B6A0)
 	cRZAutoRefCount<cIGZWinProc> winProc_0x2FC;                  // +0x2FC
 	cRZAutoRefCount<cIGZWin> panel_0x300;                        // +0x300
 	cRZAutoRefCount<cIGZWin> panel_0x304;                        // +0x304
@@ -276,7 +279,8 @@ public:
 	bool mouseMoved;                                             // +0x360
 	int32_t minZoom;                                             // +0x364
 	int32_t maxZoom;                                             // +0x368
-	char unknown_0x36C[0x48];                                    // +0x36C, an object built by 0x007E3650 from +0x380 to +0x3AF
+	char unknown_0x36C[0x44];                                    // +0x36C, an object built by 0x007E3650 from +0x380 to +0x3AF
+	uint32_t costIndicatorAmount;                                // +0x3B0, the money that 0x007EAC70 writes
 	int32_t costIndicatorState;                                  // +0x3B4
 	int32_t field_0x3B8;                                         // +0x3B8
 	float costIndicatorFadeTime;                                 // +0x3BC, milliseconds left

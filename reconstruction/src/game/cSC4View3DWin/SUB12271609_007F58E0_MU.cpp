@@ -1,4 +1,4 @@
-// cSC4View3DWin_007F58E0::DoMessage, slot 3 of the window filter base at +8. The game's command handler
+// cSC4View3DWin::DoMessage, slot 3 of the window filter base at +8. The game's command handler
 // 0x007EC2D0 contains the same button code, menu switch and main menu test.
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
@@ -8,86 +8,60 @@
 #include "cIGZWinBtn.h"
 #include "cISC4City.h"
 #include "cISC4View3DWin.h"
+#include "cSC4View3DWin.h"
 
-bool FilterTutorialMessage_007F58E0(const cGZMessage &message);   // 0x0043F530, name inferred
+namespace nsSC4TutorialSystem { bool FilterUICommandMessage(cGZMessage &message); }   // 0x0043F530
 
-bool SetButtonState_007F58E0(cIGZWin *window, uint32_t id, bool pressed);   // 0x009AFE69, name inferred
+namespace nsGZWinUtils { bool SetButtonToggleState(cIGZWin *window, uint32_t id, bool pressed); }   // 0x009AFE69
 
 extern cISC4City *DAT_00b43cec_007F58E0;
 
-class cMainMenuWinProc_007F58E0
+class cSC4MainMenuWinProc_007F58E0
 {
 public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual void vfn_0x0c_007F58E0(); virtual void vfn_0x10_007F58E0();
+	virtual void vfn_0x0c(); virtual void vfn_0x10();
 	virtual void vfn_0x14();
 };
-
-class cSC4View3DWin_007F58E0 : public cISC4View3DWin, public cIGZMessageTarget2, public cIGZWinMessageFilter   // TODO(layout): the base at +0x0c is missing
+// `shown`: the button of `menu` is down now. The main menu test at the end runs in each of the three cases; the binary holds one copy
+// (0x007F5C6F). 0x007EC2D0 has one test behind its shared code.
+// codegen-only: forceinline. The binary has this code expanded in all three cases; as a plain function it stays a call (rel 0.505).
+__forceinline void SwitchMenu_007F58E0(cSC4View3DWin *view, bool shown, int menu)
 {
-public:
-	virtual bool DoMessage(cIGZWin *window, cGZMessage &message);
-
-	void HandleButtonActivated_007F58E0(cIGZWin *window, cGZMessage &message);   // 0x007F4690
-	void HidePanel_007F58E0(int menu);            // 0x007E8CA0, name inferred
-	void ShowPanel_007F58E0(int menu);             // 0x007E8B90, name inferred
-	void DoPanelCommandGUI_007F58E0(uint32_t command);    // 0x007EC2D0, name inferred
-	bool DoEstablishCityDialog();        // 0x007EB320
-
-	// `shown`: the button of `menu` is down now. The main menu test at the end runs
-	// in each of the three cases; the binary holds one copy (0x007F5C6F). 0x007EC2D0 has one test behind its shared code.
-	// codegen-only: forceinline. The binary has this code expanded in all three cases; as a
-	// plain member it stays a call (rel 0.505).
-	__forceinline void SwitchMenu(bool shown, int menu)
+	if (shown)
 	{
-		if (shown)
+		if (view->openPanel != -1)
 		{
-			if (openMenu != -1)
+			uint32_t button = (uint32_t)-1;
+			view->HidePanel(view->openPanel);
+			switch (view->openPanel)
 			{
-				uint32_t button = (uint32_t)-1;
-				HidePanel_007F58E0(openMenu);
-				switch (openMenu)
-				{
-				case 0:
-				case 4: button = 0x2988bc85; break;
-				case 1: button = 0xc988bc79; break;
-				case 2: button = 0x4988bc6a; break;
-				case 3: button = 0x8988bc94; break;
-				}
-				SetButtonState_007F58E0(mainWindow, button, false);
+			case 0:
+			case 4: button = 0x2988bc85; break;
+			case 1: button = 0xc988bc79; break;
+			case 2: button = 0x4988bc6a; break;
+			case 3: button = 0x8988bc94; break;
 			}
-			openMenu = menu;
-			ShowPanel_007F58E0(menu);
+			nsGZWinUtils::SetButtonToggleState(view->mainWindow, button, false);
 		}
-		else if (openMenu == menu)
-		{
-			openMenu = -1;
-			HidePanel_007F58E0(menu);
-		}
-		if (field_0x2d5 || field_0x2d4 || field_0x2d6)
-			mainMenuWinProc->vfn_0x14();
+		view->openPanel = menu;
+		view->ShowPanel(menu);
 	}
-
-	char pad_0x00c[0x18c - 0xc];
-	cIGZWin *mainWindow;                 // +0x18c
-	char pad_0x190[0x1f4 - 0x190];
-	int openMenu;                        // +0x1f4, -1: none
-	char pad_0x1f8[0x2d4 - 0x1f8];
-	bool field_0x2d4;
-	bool field_0x2d5;
-	bool field_0x2d6;
-	char pad_0x2d7[5];
-	cMainMenuWinProc_007F58E0 *mainMenuWinProc;   // +0x2dc
-};
-typedef char AssertMainWindow[offsetof(cSC4View3DWin_007F58E0, mainWindow) == 0x18c ? 1 : -1];
-typedef char AssertMainMenu[offsetof(cSC4View3DWin_007F58E0, mainMenuWinProc) == 0x2dc ? 1 : -1];
+	else if (view->openPanel == menu)
+	{
+		view->openPanel = -1;
+		view->HidePanel(menu);
+	}
+	if (view->flag_0x2D5 || view->flag_0x2D4 || view->flag_0x2D6)
+		static_cast<cSC4MainMenuWinProc_007F58E0 *>(static_cast<void *>(view->mainMenuWinProc))->vfn_0x14();
+}
 
 #pragma code_seg(".text$007F58E0")
-bool cSC4View3DWin_007F58E0::DoMessage(cIGZWin *window, cGZMessage &message)
+bool cSC4View3DWin::DoMessage(cIGZWin *window, cGZMessage &message)
 {
-	if (!FilterTutorialMessage_007F58E0(message))
+	if (!nsSC4TutorialSystem::FilterUICommandMessage(message))
 		return true;
 	if (!window->GetFlag(0x1000))
 	{
@@ -97,7 +71,7 @@ bool cSC4View3DWin_007F58E0::DoMessage(cIGZWin *window, cGZMessage &message)
 		{
 			if (message.data1 == 0x287259f6)
 			{
-				HandleButtonActivated_007F58E0(window, message);
+				HandleButtonActivated(window, message);
 				return true;
 			}
 			if (message.data1 == 0x287259f7)
@@ -108,7 +82,7 @@ bool cSC4View3DWin_007F58E0::DoMessage(cIGZWin *window, cGZMessage &message)
 				{
 				case 0x4988bc6a:
 				{
-					cSC4View3DWin_007F58E0 *view = this;
+					cSC4View3DWin *view = this;
 					bool shown = false;
 					{
 						cRZAutoRefCount<cIGZWinBtn> button;
@@ -116,15 +90,15 @@ bool cSC4View3DWin_007F58E0::DoMessage(cIGZWin *window, cGZMessage &message)
 							shown = button->GetBtnFlag(1);
 					}
 					view->CloseSecondaryMenu();
-					view->SwitchMenu(shown, 2);
+					SwitchMenu_007F58E0(view, shown, 2);
 					break;
 				}
 				case 0x2988bc85:
-					DoPanelCommandGUI_007F58E0(0x6a935c34);
+					DoPanelCommandGUI(0x6a935c34);
 					break;
 				case 0x8988bc94:
 				{
-					cSC4View3DWin_007F58E0 *view = this;
+					cSC4View3DWin *view = this;
 					bool shown = false;
 					{
 						cRZAutoRefCount<cIGZWinBtn> button;
@@ -132,12 +106,12 @@ bool cSC4View3DWin_007F58E0::DoMessage(cIGZWin *window, cGZMessage &message)
 							shown = button->GetBtnFlag(1);
 					}
 					view->CloseSecondaryMenu();
-					view->SwitchMenu(shown, 3);
+					SwitchMenu_007F58E0(view, shown, 3);
 					break;
 				}
 				case 0xc988bc79:
 				{
-					cSC4View3DWin_007F58E0 *view = this;
+					cSC4View3DWin *view = this;
 					bool shown = false;
 					{
 						cRZAutoRefCount<cIGZWinBtn> button;
@@ -152,7 +126,7 @@ bool cSC4View3DWin_007F58E0::DoMessage(cIGZWin *window, cGZMessage &message)
 						}
 					}
 					view->CloseSecondaryMenu();
-					view->SwitchMenu(shown, 1);
+					SwitchMenu_007F58E0(view, shown, 1);
 					break;
 				}
 				}

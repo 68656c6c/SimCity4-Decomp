@@ -1,102 +1,112 @@
-struct RK_007E9DB0 { unsigned a, b, c; };
-struct Holder_007E9DB0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void* Props(); };
-struct RM_007E9DB0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool Get(RK_007E9DB0*, unsigned, Holder_007E9DB0**, int, int); };
-extern RM_007E9DB0* DAT_00b43ca8_007E9DB0;
-struct S { void* vp; char* b; char* e; char* c; int x; };
-extern void* PTR_FUN_00a80810_007E9DB0;
-void *RZSTLAlloc(unsigned size);
-void RZSTLFree(void *block);
-char FUN_005fd480_007E9DB0(void*, unsigned, unsigned*);
-char FUN_005fd570_007E9DB0(void*, unsigned, S*);
-struct Eff_007E9DB0 {
-    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
-    char unknown_0x04[0xb0];
-    Eff_007E9DB0(Holder_007E9DB0*);
-    static void* operator new(unsigned n) { return ::operator new(n); }
-    void FUN_004bb590(char*);
-    void FUN_004bb160(unsigned);
-    void FUN_00580460(unsigned);
+#include "cGZPersistResourceKey.h"
+#include "cIGZPersistResourceManager.h"
+#include "cISC4ViewInputControl.h"
+#include "cISCResExemplar.h"
+#include "cRZString.h"
+#include "cSC4View3DWin.h"
+
+bool GetPropertyValue_007E9DB0(const cISCPropertyHolder *properties, uint32_t id, uint32_t &value);   // 0x005FD480
+bool GetPropertyValue_007E9DB0(const cISCPropertyHolder *properties, uint32_t id, cIGZString &value);   // 0x005FD570
+class cSC4ViewInputControlEffectDisaster_007E9DB0 : public cISC4ViewInputControl
+{
+public:
+	virtual bool Init();
+	virtual bool Shutdown();
+	virtual uint32_t GetID();
+	virtual void SetID(uint32_t id);
+	virtual cIGZCursor *GetCursor();
+	virtual void SetCursor(uint32_t cursorID);
+	virtual void SetCursor(cIGZCursor *pIGZCursor);
+	virtual void SetWindow(cIGZWin *pWin);
+	virtual bool IsSelfScrollingView();
+	virtual bool ShouldStack();
+	virtual bool OnCharacter(char value);
+	virtual bool OnKeyDown(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnKeyUp(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnMouseDownL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseDownR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseMove(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseWheel(int32_t x, int32_t z, uint32_t modifiers, int32_t wheelDelta);
+	virtual bool OnMouseExit();
+	virtual void Activate();
+	virtual void Deactivate();
+	virtual bool AmCapturing();
+	cSC4ViewInputControlEffectDisaster_007E9DB0(cISCResExemplar *exemplar);   // 0x00580220
+	void SetEffectName(const char *name);   // 0x004BB590
+	void SetEffectGroupID(uint32_t id);   // 0x004BB160
+	void SetDisasterManager(uint32_t id);   // 0x00580460
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	char pad_0x04[0xb0];
 };
-struct Torch_007E9DB0 {
-    virtual void vfn_0x00(); virtual void AddRef(); virtual void Release();
-    char unknown_0x04[0x7c];
-    Torch_007E9DB0();
-    static void* operator new(unsigned n) { return ::operator new(n); }
+class cSC4ViewInputControlTorch_007E9DB0 : public cISC4ViewInputControl
+{
+public:
+	virtual bool Init();
+	virtual bool Shutdown();
+	virtual uint32_t GetID();
+	virtual void SetID(uint32_t id);
+	virtual cIGZCursor *GetCursor();
+	virtual void SetCursor(uint32_t cursorID);
+	virtual void SetCursor(cIGZCursor *pIGZCursor);
+	virtual void SetWindow(cIGZWin *pWin);
+	virtual bool IsSelfScrollingView();
+	virtual bool ShouldStack();
+	virtual bool OnCharacter(char value);
+	virtual bool OnKeyDown(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnKeyUp(int32_t vkCode, uint32_t modifiers);
+	virtual bool OnMouseDownL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseDownR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpL(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseUpR(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseMove(int32_t x, int32_t z, uint32_t modifiers);
+	virtual bool OnMouseWheel(int32_t x, int32_t z, uint32_t modifiers, int32_t wheelDelta);
+	virtual bool OnMouseExit();
+	virtual void Activate();
+	virtual void Deactivate();
+	virtual bool AmCapturing();
+	cSC4ViewInputControlTorch_007E9DB0();   // 0x005805C0
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	char pad_0x04[0x7c];
 };
-struct View_007E9DB0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-    virtual void vfn_0x60();
-    virtual void SetInput_007E9DB0(void*, int);
-    void Invoke(unsigned id);
-};
+extern cIGZPersistResourceManager *gResourceManager_007E9DB0;   // 0x00B43CA8
+
 #pragma code_seg(".text$007E9DB0")
-void View_007E9DB0::Invoke(unsigned id) {
-    if (id != 0xa9de8784) {
-        RK_007E9DB0 key;
-        Holder_007E9DB0* h;
-        key.a = 0x6534284a;
-        key.b = 0x29b6c670;
-        key.c = id;
-        h = 0;
-        if (DAT_00b43ca8_007E9DB0->Get(&key, 0xa52160f5, &h, 0, 0)) {
-            void* pr = h->Props();
-            unsigned y;
-            unsigned x = 0;
-            S s;
-            s.b = 0;
-            s.e = 0;
-            s.c = 0;
-            char* m = (char*)RZSTLAlloc(8);
-            s.b = m;
-            s.e = m;
-            s.c = m + 8;
-            *m = 0;
-            s.vp = &PTR_FUN_00a80810_007E9DB0;
-            s.x = 0;
-            FUN_005fd480_007E9DB0(pr, 0x4a08c701, &x);
-            Eff_007E9DB0* p;
-            if (FUN_005fd570_007E9DB0(pr, 0x4a08c700, &s)) {
-                p = new Eff_007E9DB0(h);
-                if (p) p->AddRef();
-                SetInput_007E9DB0(p, 2);
-                p->FUN_004bb590(s.b);
-                if (x) p->FUN_00580460(x);
-                if (p) p->Release();
-            } else if (FUN_005fd480_007E9DB0(pr, 0x4a08c702, &y)) {
-                p = new Eff_007E9DB0(h);
-                if (p) p->AddRef();
-                SetInput_007E9DB0(p, 2);
-                p->FUN_004bb160(y);
-                if (x) p->FUN_00580460(x);
-                if (p) p->Release();
+void cSC4View3DWin::InvokeDisaster(uint32_t disasterID)
+{
+    if (disasterID != 0xa9de8784) {
+        cGZPersistResourceKey key(0x6534284a, 0x29b6c670, disasterID);
+        cRZAutoRefCount<cISCResExemplar> exemplar;
+        if (gResourceManager_007E9DB0->GetResource(key, 0xa52160f5, exemplar.AsPPVoid(), 0, 0)) {
+            const cISCPropertyHolder *properties = exemplar->AsISCPropertyHolder();
+            uint32_t effectGroup;
+            uint32_t disasterManager = 0;
+            cRZString effectName;
+            GetPropertyValue_007E9DB0(properties, 0x4a08c701, disasterManager);
+            if (GetPropertyValue_007E9DB0(properties, 0x4a08c700, effectName)) {
+                cRZAutoRefCount<cSC4ViewInputControlEffectDisaster_007E9DB0> control(new cSC4ViewInputControlEffectDisaster_007E9DB0(exemplar));
+                SetCurrentViewInputControl(control, 2);
+                control->SetEffectName(effectName.c_str());
+                if (disasterManager)
+                    control->SetDisasterManager(disasterManager);
+            } else if (GetPropertyValue_007E9DB0(properties, 0x4a08c702, effectGroup)) {
+                cRZAutoRefCount<cSC4ViewInputControlEffectDisaster_007E9DB0> control(new cSC4ViewInputControlEffectDisaster_007E9DB0(exemplar));
+                SetCurrentViewInputControl(control, 2);
+                control->SetEffectGroupID(effectGroup);
+                if (disasterManager)
+                    control->SetDisasterManager(disasterManager);
             }
-            s.vp = &PTR_FUN_00a80810_007E9DB0;
-            if (s.b) RZSTLFree(s.b);
-        }
-        if (h) {
-            h->Release();
-            return;
         }
     } else {
-        Torch_007E9DB0* t = new Torch_007E9DB0;
-        t->AddRef();
-        SetInput_007E9DB0(t, 2);
-        t->Release();
+        cSC4ViewInputControlTorch_007E9DB0 *torch = new cSC4ViewInputControlTorch_007E9DB0;
+        torch->AddRef();
+        SetCurrentViewInputControl(torch, 2);
+        torch->Release();
     }
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
