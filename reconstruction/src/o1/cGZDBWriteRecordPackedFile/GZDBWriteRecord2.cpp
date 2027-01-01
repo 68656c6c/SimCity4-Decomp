@@ -1,7 +1,7 @@
 // flags: o1
 // Constructors and destructors of the packed-file database records (their
 // other methods are in w3_records.cpp). Constructing a record emits its four
-// vtables, so the base classes are declared here slot for slot as the
+// vtables, so the base classes are declared slot for slot as the
 // original vtables have them: the serial record interface (63 slots with the
 // serial record's own additions), the cIGZPersistDBRecord base at +0x04 (16),
 // and the output and input stream bases at +0x1C and +0x2C (24 each). The
@@ -14,6 +14,7 @@
 #include "cIGZPersistDBSegment.h"
 #include "cIGZIStream.h"
 #include "cIGZOStream.h"
+#include "cIGZPersistDBSerialRecord.h"
 
 typedef void *HANDLE;
 
@@ -28,66 +29,6 @@ public:
 	virtual int GetAccessFlags() = 0;
 	virtual bool Close() = 0;
 	virtual bool GetFieldVoid(void *data, uint32_t size) = 0;
-	virtual bool SetFieldVoid(const void *data, uint32_t size) = 0;
-	virtual uint32_t GetSize() = 0;
-	virtual bool SetSize(uint32_t size) = 0;
-	virtual uint32_t GetPosition() = 0;
-	virtual bool SeekAbsolute(uint32_t position) = 0;
-	virtual bool SeekRelative(int32_t offset) = 0;
-};
-
-// (each pair is declared value first; MSVC lays overload groups out in reverse)
-class cIGZPersistDBSerialRecord : public cIGZUnknown
-{
-public:
-	virtual cIGZPersistDBRecord *AsIGZPersistDBRecord() = 0;
-	virtual bool GetFieldUint8(uint8_t &value) = 0;
-	virtual bool GetFieldUint8(uint8_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint8(int8_t &value) = 0;
-	virtual bool GetFieldSint8(int8_t *values, uint32_t count) = 0;
-	virtual bool GetFieldUint16(uint16_t &value) = 0;
-	virtual bool GetFieldUint16(uint16_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint16(int16_t &value) = 0;
-	virtual bool GetFieldSint16(int16_t *values, uint32_t count) = 0;
-	virtual bool GetFieldUint32(uint32_t &value) = 0;
-	virtual bool GetFieldUint32(uint32_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint32(int32_t &value) = 0;
-	virtual bool GetFieldSint32(int32_t *values, uint32_t count) = 0;
-	virtual bool GetFieldUint64(uint64_t &value) = 0;
-	virtual bool GetFieldUint64(uint64_t *values, uint32_t count) = 0;
-	virtual bool GetFieldSint64(int64_t &value) = 0;
-	virtual bool GetFieldSint64(int64_t *values, uint32_t count) = 0;
-	virtual bool GetFieldFloat32(float &value) = 0;
-	virtual bool GetFieldFloat32(float *values, uint32_t count) = 0;
-	virtual bool GetFieldFloat64(double &value) = 0;
-	virtual bool GetFieldFloat64(double *values, uint32_t count) = 0;
-	virtual bool GetFieldString(cIGZString &value) = 0;
-	virtual bool GetFieldResKey(cGZPersistResourceKey &value) = 0;
-	virtual bool GetFieldVariant(cIGZVariant **value) = 0;
-	virtual bool GetFieldVoid(void *data, uint32_t size) = 0;
-	virtual bool SetFieldUint8(uint8_t value) = 0;
-	virtual bool SetFieldUint8(const uint8_t *values, uint32_t count) = 0;
-	virtual bool SetFieldSint8(int8_t value) = 0;
-	virtual bool SetFieldSint8(const int8_t *values, uint32_t count) = 0;
-	virtual bool SetFieldUint16(uint16_t value) = 0;
-	virtual bool SetFieldUint16(const uint16_t *values, uint32_t count) = 0;
-	virtual bool SetFieldSint16(int16_t value) = 0;
-	virtual bool SetFieldSint16(const int16_t *values, uint32_t count) = 0;
-	virtual bool SetFieldUint32(uint32_t value) = 0;
-	virtual bool SetFieldUint32(const uint32_t *values, uint32_t count) = 0;
-	virtual bool SetFieldSint32(int32_t value) = 0;
-	virtual bool SetFieldSint32(const int32_t *values, uint32_t count) = 0;
-	virtual bool SetFieldUint64(uint64_t value) = 0;
-	virtual bool SetFieldUint64(const uint64_t *values, uint32_t count) = 0;
-	virtual bool SetFieldSint64(int64_t value) = 0;
-	virtual bool SetFieldSint64(const int64_t *values, uint32_t count) = 0;
-	virtual bool SetFieldFloat32(float value) = 0;
-	virtual bool SetFieldFloat32(const float *values, uint32_t count) = 0;
-	virtual bool SetFieldFloat64(double value) = 0;
-	virtual bool SetFieldFloat64(const double *values, uint32_t count) = 0;
-	virtual bool SetFieldString(const cIGZString &value) = 0;
-	virtual bool SetFieldResKey(const cGZPersistResourceKey &value) = 0;
-	virtual bool SetFieldVariant(const cIGZVariant *value) = 0;
 	virtual bool SetFieldVoid(const void *data, uint32_t size) = 0;
 	virtual uint32_t GetSize() = 0;
 	virtual bool SetSize(uint32_t size) = 0;
