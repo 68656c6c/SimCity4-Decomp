@@ -12,6 +12,7 @@
                                         --notes prints every recorded note in full
     ./sc4 status-of <VA ...|FILE|->     status, size, rel, best file, integrated source of many VAs at once
     ./sc4 filetree where|tree|file   original source path of a function (tools/filetree.py)
+    ./sc4 lint [--all] <file.cpp ...>    optional clang-tidy suggestions (docs/linting.md)
     ./sc4 note <VA> "<text>"            leave what you learned for the next contributor (shown in packets)
     ./sc4 claims [status|list|busy|check|claim|done|abandon|prune]  optional advisory work claims (see AGENTS.md)
     ./sc4 claims [area|area-done|area-abandon|areas] <NAME ...>  the same for clean-ups: a class, header, folder or file (CONTRIBUTING.md)
@@ -2267,13 +2268,19 @@ def cmd_release(a):
 
 cmd_submit.__doc__ = _cmd_submit.__doc__
 
+def cmd_lint(a):
+    """clang-tidy suggestions (tools/lint.py, docs/linting.md): lint [--all] [--json] FILE... | lint --setup"""
+    import lint
+    return lint.main(list(a))
+
+
 def cmd_filetree(a):
     """Original path of a function or file (tools/filetree.py): where <VA or name> | tree [prefix] | file <path>"""
     import filetree
     return filetree.main(a)
 
 
-COMMANDS = {'filetree': cmd_filetree, 'review': cmd_review, 'struct': cmd_struct, 'names': cmd_names, 'claims': cmd_claims, 'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
+COMMANDS = {'filetree': cmd_filetree, 'lint': cmd_lint, 'review': cmd_review, 'struct': cmd_struct, 'names': cmd_names, 'claims': cmd_claims, 'asm': cmd_asm, 'bytes': cmd_bytes, 'doctor': cmd_doctor, 'setup': cmd_setup, 'next': cmd_next, 'queues': cmd_queues, 'packet': cmd_packet,
             'note': cmd_note, 'release': cmd_release, 'status-of': cmd_status_of,
             'check': cmd_check, 'submit': cmd_submit, 'status': cmd_status, 'readme': cmd_readme,
             'integrate': cmd_integrate}

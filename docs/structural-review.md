@@ -105,7 +105,7 @@ packet's rules cover. It adds to the [requirements](decompilation-levels.md#stru
 The match comes first: where an entry changes the bytes, it gives way. The original's flaws stay.
 
 "Tested" below means compared on small scratch functions with cl 13.10, `/O2` and `/O1`, as objects. That is not proof for your function:
-check it (`./sc4 check`, `./sc4 struct check`).
+check it (`./sc4 check`, `./sc4 struct check`). [`./sc4 lint`](linting.md) suggests places for the entries on casts, `const` and numbers.
 
 **Constants**
 
