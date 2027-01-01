@@ -1,0 +1,9 @@
+# COMDATs of src/game/std/SUB01011121_0047D790_MU.cpp placed at their original addresses (tools/check.py)
+S ??$__copy_backward@PAUcLotEditorItem@@PAU1@H@_STL@@YAPAUcLotEditorItem@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z .text$0047D790
+K ??$__copy_backward@PAUcLotEditorItem@@PAU1@H@_STL@@YAPAUcLotEditorItem@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??$__uninitialized_copy@PBIPAI@_STL@@YAPAIPBI0PAIABU__true_type@0@@Z
+R ??$_M_allocate_and_copy@PBI@?$vector@IV?$allocator@I@_STL@@@_STL@@IAEPAIIPBI0@Z
+R ??4?$vector@IV?$allocator@I@_STL@@@_STL@@QAEAAV01@ABV01@@Z

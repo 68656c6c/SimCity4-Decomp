@@ -323,6 +323,7 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 0047C660	1	noratheexplora	Claude Opus 5.6	match	0047C660	file	SUB12271609_0047C660_MU.cpp		
 0047C8D0	1	68656c6c	claude-opus-5-6	match	0047C8D0	file	GM1241_0047C8D0_M.cpp		
 0047CC30	1	noratheexplora	Claude Opus 5.6	match	0047CC30	file	SUB12262138_0047CC30_MU.cpp		
+0047D790	1	noratheexplora	Claude Opus 5.6	match	0047D790	file	SUB01011121_0047D790_MU.cpp		7bbf8eb70f93
 0047E060	1	noratheexplora	Claude Opus 5.6	match	0047E060	file	SUB12270351_0047E060_MU.cpp		
 0047E890	1	noratheexplora	Claude Opus 5.6	match	0047E890	file	SUB12222137_0047E890_MU.cpp		
 0047EA10	1	68656c6c	claude-opus-5-6	match	0047EA10	file	GM1246_0047EA10_M.cpp		
@@ -1856,6 +1857,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 006274B0	1	noratheexplora	Claude Opus 5.6	fix	006274B0	file	SUB12270351_006274B0_MU.cpp	fixes-bug: the loop ends at the first span whose endSegment is not below segmentCount; the draft went on with the next span	
 006278A0	1	noratheexplora	Claude Opus 5.6	match	006278A0	file	SUB12270351_006278A0_MU.cpp		
 00628390	1	noratheexplora	Claude Opus 5.6	match	00628390	file	SUB12270351_00628390_MU.cpp		
+006287D0	1	alfrothull	claude-opus-5-6	match	006287D0	file	SUB01011121_006287D0_MU.cpp		
+006287D0	2	noratheexplora	Claude Opus 5.6	match	006287D0	file	SUB01011121_006287D0_MU.cpp		f99795be5c33
 00628BD0	1	noratheexplora	Claude Opus 5.6	match	00628BD0	file	SUB12270351_00628BD0_MU.cpp		
 00629210	1	noratheexplora	Claude Opus 5.6	match	00629210	file	SUB12311902_00629210_MU.cpp		
 00629210	2	ploppable-llama	claude-opus-5-6	match	00629210	file	SUB12311902_00629210_MU.cpp		163f6c1c153a
@@ -2280,6 +2283,7 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 006AA480	1	68656c6c	claude-opus-5-6	match	006AA480	file	PRM_006AA480_MU.cpp		
 006AB040	1	noratheexplora	claude-opus-5-5	match	006AB040	file	SUB12081157_006AB040_MU.cpp		
 006AB0C0	1	noratheexplora		match	006AB0C0	file	SUB12161717_006AB0C0_MU.cpp		
+006AB340	1	noratheexplora	Claude Opus 5.6	match	006AB340	file	SUB01011121_006AB340_MU.cpp		f7bf370bf913
 006ABB50	1	noratheexplora	Claude Opus 5.6	match	006ABB50	file	SUB12222351_006ABB50_MU.cpp		
 006ABFD0	1	noratheexplora	Claude Opus 5.6	match	006ABFD0	file	SUB12270125_006ABFD0_MU.cpp		
 006AC1D0	1	ploppable-llama	claude-opus-5-5	match	006AC1D0	file	SUB12170652_006AC1D0_MU.cpp		
@@ -3491,6 +3495,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 0081EA30	1	noratheexplora	Claude Opus 5.6	match	0081EA30	file	SUB12291046_0081EA30_M.cpp		
 0081EB30	1	noratheexplora		match	0081EB30	file	SUB12161717_0081EB30_MU.cpp		
 0081EBD0	1	noratheexplora	Claude Opus 5.6	match	0081EBD0	file	SUB12262138_0081EBD0_MU.cpp		
+0081ED50	1	alfrothull	claude-opus-5-6	match	0081ED50	file	SUB01011121_0081ED50_MU.cpp		
+0081ED50	2	noratheexplora	Claude Opus 5.6	match	0081ED50	file	SUB01011121_0081ED50_MU.cpp		caa17d44dcd7
 0081EF00	1	ploppable-llama	claude-opus-5-5	match	0081EF00	file	SUB12170733_0081EF00_MU.cpp		
 0081F180	1	ploppable-llama	claude-opus-5-5	match	0081F180	file	SUB12170733_0081F180_MU.cpp		
 0081F4A0	1	noratheexplora	Claude Opus 5.6	match	0081F4A0	file	SUB12262138_0081F4A0_MU.cpp		
@@ -4752,6 +4758,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 00899AAB	1	noratheexplora	Claude Opus 5.6	match	00899AAB	file	SUB12271609_00899AAB_MU.cpp		
 00899BCA	1	noratheexplora		match	00899BCA	file	SUB12150703_00899BCA_MU.cpp		
 00899F71	1	68656c6c	claude-opus-5-6	match	00899F71	file	SUB12311419_00899F71_MU.cpp		2271c99140d1
+0089A099	2	alfrothull	claude-opus-5-6	merge	0089A099	line	TextFont2.cpp		
+0089A099	3	noratheexplora	Claude Opus 5.6	merge	0089A099	line	TextFont2.cpp		378c7b62d406
 0089A35B	1	noratheexplora	Claude Opus 5.6	merge	0089A35B	line	TextFont2.cpp		
 0089A92B	1	noratheexplora	claude-opus-5-5	match	0089A92B	file	SUB12121952_0089A92B_MU.cpp		
 0089AA77	1	noratheexplora	Claude Opus 5.5	match	0089AA77	file	SUB12192322_0089AA77_MU.cpp		
@@ -4760,6 +4768,7 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 0089AFD4	2	alfrothull	claude-opus-5-6	match	0089AFD4 0089B0CE 0089CBC4 0089CCD0 0089CD4B 0089D56A 0089D5D9	shared	SUB12271752_0089AFD4_MU.cpp		
 0089B853	1	alfrothull	Claude Opus 5.6	match	0089B853 0089C590	file	SUB12280903_0089B853_MU.cpp		
 0089C267	1	alfrothull	claude-opus-5-6	match	0089C267	file	SUB12281300_0089C267_MU.cpp		
+0089C859	1	noratheexplora	Claude Opus 5.6	match	0089C859	file	SUB01011121_0089C859_MU.cpp		488fc6fadfc0
 0089D891	1	alfrothull	claude-opus-5-6	match	0089D891 0089D9D9 0089DA33 0089DAEC 0089DBEB 0089DC9A 0089E1F5 0089E29E 0089E2DA 0089EFD1 0089F23B 0089F353 0089F3E6 0089F4B2 0089F4F3	file	SUB12271752_0089D9D9_MU.cpp		
 0089F6B3	1	f1-a	claude-fable-5-2	match	0089F6B3 0089F6F3 0089F83B 0089F861 0089F896 0089F8B5 0089FAA5 0089FAF7 0089FB5A 0089FBB5 0089FC52 0089FCAB 0089FCCE 008A0B02 008A0C86 008A0CB3 008A0D30 008A0D5D 008A0D8A 008A0E05 008A0F13 008A0F8F 008A129B 008A138C 008A145A 008A1834	shared	D2_t1ok.cpp		
 0089F6B3	2	alfrothull	Claude Opus 5.6	match	0089F6B3 0089F6F3 0089F83B 0089F861 0089F896 0089F8B5 0089FAA5 0089FAF7 0089FB5A 0089FBB5 0089FC52 0089FCAB 0089FCCE 008A0B02 008A0C86 008A0CB3 008A0D30 008A0D5D 008A0D8A 008A0E05 008A0F13 008A0F8F 008A129B 008A138C 008A145A 008A1834	shared	D2_t1ok.cpp		
@@ -5093,6 +5102,7 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 009382B5	1	noratheexplora	Claude Opus 5.6	match	009382B5	file	SUB12270351_009382B5_M.cpp		
 0093880A	1	noratheexplora	Claude Opus 5.6	match	0093880A	file	SUB12222137_0093880A_MU.cpp		
 00938B6E	1	noratheexplora	Claude Opus 5.6	match	00938B6E	file	SUB12220154_00938B6E_MU.cpp		
+00938D8E	1	noratheexplora	Claude Opus 5.6	match	00938D8E	file	SUB01011121_00938D8E_MU.cpp		a6c956590326
 00938EC6	1	noratheexplora	Claude Opus 5.6	match	00938EC6	file	SUB12271510_00938EC6_MU.cpp		
 0093906D	1	noratheexplora	Claude Opus 5.6	match	0093906D	file	SUB12270351_0093906D_MU.cpp		
 009392C7	1	noratheexplora	Claude Opus 5.6	match	009392C7	file	SUB12270351_009392C7_MU.cpp		
@@ -5255,6 +5265,7 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 0098D9C0	1	noratheexplora	Claude Opus 5.6	match	0098D9C0	file	SUB12270351_0098D9C0_M.cpp		
 0098E5C0	1	noratheexplora	Claude Opus 5.6	match	0098E5C0	file	SUB12222137_0098E5C0_MU.cpp		
 0098F0A0	1	noratheexplora	Claude Opus 5.6	match	0098F0A0	file	SUB12270351_0098F0A0_MU.cpp		
+0098F110	1	noratheexplora	Claude Opus 5.6	match	0098F110	file	SUB01011121_0098F110_MU.cpp		257ef1de60ac
 009904D0	1	noratheexplora	Claude Opus 5.6	merge	009904D0	line	SUB12192322_00990210_MU.cpp		
 00990880	1	noratheexplora	Claude Opus 5.5	match	00990880	file	SUB12211835_00990880_MU.cpp		
 00990D30	1	noratheexplora	claude	match	00990D30	file	SUB12120006_00990D30_MU.cpp		
@@ -5616,6 +5627,7 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 00A08C50	1	alfrothull	claude-opus-5-6	match	00A08C50	file	SUB12280105_00A08C50_MU.cpp		
 00A09960	1	n1-a	opus	match	00A09960	file	SUB12111801_00A09960_MU.cpp		
 00A09BE0	1	n1-a	opus	match	00A09BE0	file	SUB12111801_00A09BE0_MU.cpp		
+00A09D80	1	noratheexplora	Claude Opus 5.6	match	00A09D80	file	SUB01011121_00A09D80_MU.cpp		484490e8b34e
 00A0A4A0	1	alfrothull	claude-opus-5-6	match	00A0A4A0	file	SUB12280128_00A0A4A0_MU.cpp		
 00A0A600	1	alfrothull	claude-opus-5-6	match	00A0A600	file	SUB12271548_00A0A600_MU.cpp		
 00A0B1D0	1	noratheexplora		match	00A0B1D0	file	SUB12102000_00A0B1D0_MU.cpp		

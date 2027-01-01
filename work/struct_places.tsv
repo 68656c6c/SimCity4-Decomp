@@ -2,13 +2,13 @@ kind	key	bytes	issues
 rule	alloc-by-address		337
 rule	data-float-bits		33
 rule	data-image-address		203
-rule	decl-unused		19
+rule	decl-unused		21
 rule	fn-fastcall-member		466
 rule	hard-asm		337
 rule	hard-volatile		50
 rule	header-shape-macro		8
 rule	lib-open-private		44
-rule	mem-offset-cast		2424
+rule	mem-offset-cast		2426
 rule	mem-offset-index		67
 rule	mem-offset-macro		540
 rule	name-generated		464
@@ -18,9 +18,9 @@ rule	obj-this-adjust		964
 rule	obj-vtable-store		728
 rule	pad-false-offset		7
 rule	steer-wrapper		829
-rule	type-private-copy		30516
+rule	type-private-copy		30559
 rule	virt-by-offset		827
-rule	virt-filler		1830
+rule	virt-filler		1832
 cell	00407000	1192	3.0
 cell	00408000	3901	26.3
 cell	00409000	3263	25.0
@@ -509,7 +509,7 @@ cell	005F2000	3357	31.0
 cell	005F3000	2387	17.0
 cell	005F4000	3423	38.0
 cell	005F5000	7893	92.0
-cell	005F7000	3199	32.0
+cell	005F7000	3199	33.0
 cell	005F8000	3424	37.0
 cell	005F9000	4596	64.0
 cell	005FA000	3197	5.0
@@ -557,7 +557,7 @@ cell	00624000	3711	58.0
 cell	00625000	3290	32.0
 cell	00626000	3455	29.0
 cell	00627000	4709	40.0
-cell	00628000	2511	8.0
+cell	00628000	3534	17.0
 cell	00629000	3348	15.0
 cell	0062A000	7241	17.0
 cell	0062B000	285	5.0
@@ -687,7 +687,7 @@ cell	006A7000	3867	24.0
 cell	006A8000	3883	18.0
 cell	006A9000	2660	40.0
 cell	006AA000	2566	39.0
-cell	006AB000	3325	17.0
+cell	006AB000	4434	23.0
 cell	006AC000	3530	57.0
 cell	006AD000	3905	70.0
 cell	006AE000	4084	48.0
@@ -1042,7 +1042,7 @@ cell	0081A000	2766	12.0
 cell	0081B000	2316	10.0
 cell	0081C000	1613	21.0
 cell	0081D000	2631	49.0
-cell	0081E000	3781	36.0
+cell	0081E000	4210	41.0
 cell	0081F000	3858	42.0
 cell	00820000	3331	43.0
 cell	00821000	3384	24.0
@@ -1166,9 +1166,9 @@ cell	00896000	4447	23.0
 cell	00897000	2357	16.0
 cell	00898000	4715	33.0
 cell	00899000	3294	16.0
-cell	0089A000	3192	17.0
+cell	0089A000	3898	21.0
 cell	0089B000	400	3.0
-cell	0089C000	484	2.0
+cell	0089C000	613	8.0
 cell	0089D000	242	2.0
 cell	0089F000	496	4.0
 cell	008A1000	1320	11.0
@@ -1302,7 +1302,7 @@ cell	00934000	2436	29.6
 cell	00935000	4004	69.1
 cell	00936000	4263	17.0
 cell	00937000	2787	37.1
-cell	00938000	2704	62.7
+cell	00938000	3016	63.7
 cell	00939000	3429	80.6
 cell	0093A000	3773	13.0
 cell	0093B000	3811	2.0
@@ -1388,8 +1388,8 @@ cell	0098A000	3805	26.7
 cell	0098B000	3389	41.9
 cell	0098C000	3618	13.0
 cell	0098D000	3911	23.0
-cell	0098E000	3810	61.0
-cell	0098F000	1252	14.1
+cell	0098E000	3810	63.0
+cell	0098F000	4012	27.1
 cell	00990000	4413	34.3
 cell	00991000	2672	59.5
 cell	00992000	3980	35.2
@@ -1473,7 +1473,7 @@ cell	00A05000	1995	9.0
 cell	00A06000	1951	17.0
 cell	00A07000	2992	34.0
 cell	00A08000	608	5.0
-cell	00A09000	1056	2.0
+cell	00A09000	2880	4.0
 cell	00A0B000	160	0.0
 cell	00A0C000	3328	5.0
 cell	00A0D000	272	1.0

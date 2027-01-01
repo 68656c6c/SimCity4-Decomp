@@ -1,1 +1,0 @@
-004FE850	noratheexplora	2027-01-01: Written from the binary only. Correction to the note before this one: the texts that change the order of other products have eight more named values with 0 unused locals, and six more with 1 or 2. Claude Opus 5.6

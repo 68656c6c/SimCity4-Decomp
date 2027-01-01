@@ -17,7 +17,7 @@
 <text x='691' y='23' fill='#8b949e'>Set aside</text>
 <rect x='778' y='12' width='12' height='12' rx='3' fill='#8b949e40'/>
 <text x='796' y='23' fill='#8b949e'>Padding, data, no function</text>
-<text x='16' y='78' fill='#8b949e' font-weight='600' font-size='14'>Game code</text><text x='101' y='78' fill='#8b949e' font-size='11'>0x407000-0x864B60, 4,328.2 KB of functions, 98.17% integrated</text>
+<text x='16' y='78' fill='#8b949e' font-weight='600' font-size='14'>Game code</text><text x='101' y='78' fill='#8b949e' font-size='11'>0x407000-0x864B60, 4,328.2 KB of functions, 98.23% integrated</text>
 <text x='86' y='109' fill='#8b949e' font-size='10' text-anchor='end'>0x407000</text>
 <rect x='92' y='99' width='990.00' height='13' fill='#8b949e' fill-opacity='0.25'/>
 <text x='86' y='137' fill='#8b949e' font-size='10' text-anchor='end'>0x437000</text>
@@ -72,9 +72,7 @@
 <rect x='107.07' y='155' width='7.58' height='13' fill='#3b8eea'/>
 <rect x='114.72' y='155' width='430.43' height='13' fill='#2f9e44'/>
 <rect x='545.19' y='155' width='8.32' height='13' fill='#3b8eea'/>
-<rect x='553.56' y='155' width='1.87' height='13' fill='#2f9e44'/>
-<rect x='555.50' y='155' width='0.88' height='13' fill='#3b8eea'/>
-<rect x='556.38' y='155' width='525.62' height='13' fill='#2f9e44'/>
+<rect x='553.56' y='155' width='528.44' height='13' fill='#2f9e44'/>
 <rect x='92.00' y='183' width='131.00' height='13' fill='#2f9e44'/>
 <rect x='223.00' y='183' width='3.15' height='13' fill='#3b8eea'/>
 <rect x='226.22' y='183' width='855.78' height='13' fill='#2f9e44'/>
@@ -103,9 +101,7 @@
 <rect x='92.00' y='379' width='526.00' height='13' fill='#2f9e44'/>
 <rect x='618.02' y='379' width='5.22' height='13' fill='#3b8eea'/>
 <rect x='623.25' y='379' width='458.75' height='13' fill='#2f9e44'/>
-<rect x='92.00' y='407' width='360.62' height='13' fill='#2f9e44'/>
-<rect x='452.70' y='407' width='5.15' height='13' fill='#3b8eea'/>
-<rect x='457.85' y='407' width='24.30' height='13' fill='#2f9e44'/>
+<rect x='92.00' y='407' width='390.15' height='13' fill='#2f9e44'/>
 <rect x='482.18' y='407' width='4.02' height='13' fill='#3b8eea'/>
 <rect x='486.21' y='407' width='145.88' height='13' fill='#2f9e44'/>
 <rect x='632.12' y='407' width='17.18' height='13' fill='#3b8eea'/>
@@ -121,9 +117,7 @@
 <rect x='92.00' y='463' width='87.21' height='13' fill='#2f9e44'/>
 <rect x='179.25' y='463' width='7.00' height='13' fill='#3b8eea'/>
 <rect x='186.26' y='463' width='895.74' height='13' fill='#2f9e44'/>
-<rect x='92.00' y='491' width='86.64' height='13' fill='#2f9e44'/>
-<rect x='178.69' y='491' width='5.58' height='13' fill='#8b7cf0'/>
-<rect x='184.33' y='491' width='897.67' height='13' fill='#2f9e44'/>
+<rect x='92.00' y='491' width='990.00' height='13' fill='#2f9e44'/>
 <rect x='92.00' y='519' width='990.00' height='13' fill='#2f9e44'/>
 <rect x='92.00' y='547' width='21.98' height='13' fill='#2f9e44'/>
 <rect x='113.99' y='547' width='7.63' height='13' fill='#3b8eea'/>
@@ -148,9 +142,7 @@
 <rect x='92.00' y='659' width='990.00' height='13' fill='#2f9e44'/>
 <rect x='92.00' y='687' width='755.98' height='13' fill='#2f9e44'/>
 <rect x='848.04' y='687' width='19.52' height='13' fill='#8b7cf0'/>
-<rect x='867.61' y='687' width='45.90' height='13' fill='#2f9e44'/>
-<rect x='913.54' y='687' width='2.16' height='13' fill='#3b8eea'/>
-<rect x='915.71' y='687' width='103.31' height='13' fill='#2f9e44'/>
+<rect x='867.61' y='687' width='151.40' height='13' fill='#2f9e44'/>
 <rect x='1019.02' y='687' width='0.15' height='13' fill='#8fce6b'/>
 <rect x='1019.05' y='687' width='0.18' height='13' fill='#2f9e44'/>
 <rect x='1019.23' y='687' width='0.15' height='13' fill='#8fce6b'/>
@@ -196,7 +188,7 @@
 <text x='1007.20' y='626' fill='#8b949e' font-size='10'>cSC43DRender</text>
 <path d='M935.69 547 V545 H1024.56 V547' fill='none' stroke='#8b949e' stroke-width='1' stroke-opacity='0.7'/>
 <text x='935.69' y='542' fill='#8b949e' font-size='10'>cSC4ZoneDeveloper</text>
-<text x='16' y='784' fill='#8b949e' font-weight='600' font-size='14'>Framework incl. Miles</text><text x='200' y='784' fill='#8b949e' font-size='11'>0x864B60-0x9E0000, 1,495.5 KB of functions, 98.09% integrated</text>
+<text x='16' y='784' fill='#8b949e' font-weight='600' font-size='14'>Framework incl. Miles</text><text x='200' y='784' fill='#8b949e' font-size='11'>0x864B60-0x9E0000, 1,495.5 KB of functions, 98.34% integrated</text>
 <text x='86' y='815' fill='#8b949e' font-size='10' text-anchor='end'>0x864B60</text>
 <rect x='92' y='805' width='990.00' height='13' fill='#8b949e' fill-opacity='0.25'/>
 <text x='86' y='843' fill='#8b949e' font-size='10' text-anchor='end'>0x894B60</text>
@@ -230,11 +222,7 @@
 <rect x='929.00' y='805' width='2.25' height='13' fill='#2f9e44'/>
 <rect x='931.26' y='805' width='1.01' height='13' fill='#3b8eea'/>
 <rect x='932.31' y='805' width='149.69' height='13' fill='#2f9e44'/>
-<rect x='92.00' y='833' width='109.86' height='13' fill='#2f9e44'/>
-<rect x='201.86' y='833' width='3.55' height='13' fill='#3b8eea'/>
-<rect x='205.41' y='833' width='47.69' height='13' fill='#2f9e44'/>
-<rect x='253.10' y='833' width='0.65' height='13' fill='#3b8eea'/>
-<rect x='253.75' y='833' width='828.25' height='13' fill='#2f9e44'/>
+<rect x='92.00' y='833' width='990.00' height='13' fill='#2f9e44'/>
 <rect x='92.00' y='861' width='253.19' height='13' fill='#2f9e44'/>
 <rect x='345.22' y='861' width='0.45' height='13' fill='#e8963a'/>
 <rect x='345.70' y='861' width='119.55' height='13' fill='#2f9e44'/>
@@ -260,15 +248,11 @@
 <rect x='189.78' y='917' width='0.15' height='13' fill='#5d6470'/>
 <rect x='189.81' y='917' width='50.53' height='13' fill='#2f9e44'/>
 <rect x='240.33' y='917' width='0.15' height='13' fill='#5d6470'/>
-<rect x='240.37' y='917' width='266.94' height='13' fill='#2f9e44'/>
-<rect x='507.31' y='917' width='1.57' height='13' fill='#3b8eea'/>
-<rect x='508.88' y='917' width='213.91' height='13' fill='#2f9e44'/>
+<rect x='240.37' y='917' width='482.42' height='13' fill='#2f9e44'/>
 <rect x='722.79' y='917' width='0.27' height='13' fill='#e8963a'/>
 <rect x='723.06' y='917' width='358.94' height='13' fill='#2f9e44'/>
 <rect x='92.00' y='945' width='990.00' height='13' fill='#2f9e44'/>
-<rect x='92.00' y='973' width='213.54' height='13' fill='#2f9e44'/>
-<rect x='305.58' y='973' width='13.90' height='13' fill='#3b8eea'/>
-<rect x='319.52' y='973' width='762.48' height='13' fill='#2f9e44'/>
+<rect x='92.00' y='973' width='990.00' height='13' fill='#2f9e44'/>
 <rect x='92.00' y='1001' width='892.84' height='13' fill='#2f9e44'/>
 <path d='M92.00 805 V803 H411.53 V805' fill='none' stroke='#8b949e' stroke-width='2'/>
 <text x='92.00' y='800' fill='#8b949e' font-size='10' font-weight='600'>Sound: EA SNDSYS + Miles (VC6 + Processor Pack)</text>
@@ -279,7 +263,7 @@
 <text x='911.99' y='912' fill='#8b949e' font-size='10'>cGZLegacyControl</text>
 <path d='M383.24 889 V887 H436.79 V889' fill='none' stroke='#8b949e' stroke-width='1' stroke-opacity='0.7'/>
 <text x='383.24' y='884' fill='#8b949e' font-size='10'>cHTMLDocument</text>
-<text x='16' y='1042' fill='#8b949e' font-weight='600' font-size='14'>Libraries and runtime</text><text x='200' y='1042' fill='#8b949e' font-size='11'>0x9E0000-0xA7FA2D, 626.2 KB of functions, 95.35% integrated</text>
+<text x='16' y='1042' fill='#8b949e' font-weight='600' font-size='14'>Libraries and runtime</text><text x='200' y='1042' fill='#8b949e' font-size='11'>0x9E0000-0xA7FA2D, 626.2 KB of functions, 95.64% integrated</text>
 <text x='86' y='1073' fill='#8b949e' font-size='10' text-anchor='end'>0x9E0000</text>
 <rect x='92' y='1063' width='990.00' height='13' fill='#8b949e' fill-opacity='0.25'/>
 <text x='86' y='1101' fill='#8b949e' font-size='10' text-anchor='end'>0xA10000</text>
@@ -290,9 +274,7 @@
 <rect x='92' y='1147' width='322.49' height='13' fill='#8b949e' fill-opacity='0.25'/>
 <rect x='92.97' y='1063' width='830.56' height='13' fill='#2f9e44'/>
 <rect x='923.53' y='1063' width='9.34' height='13' fill='#8b7cf0'/>
-<rect x='932.87' y='1063' width='22.16' height='13' fill='#2f9e44'/>
-<rect x='955.03' y='1063' width='9.18' height='13' fill='#3b8eea'/>
-<rect x='964.21' y='1063' width='24.01' height='13' fill='#2f9e44'/>
+<rect x='932.87' y='1063' width='55.35' height='13' fill='#2f9e44'/>
 <rect x='988.22' y='1063' width='12.57' height='13' fill='#3b8eea'/>
 <rect x='1000.79' y='1063' width='81.21' height='13' fill='#2f9e44'/>
 <rect x='92.00' y='1091' width='489.44' height='13' fill='#2f9e44'/>

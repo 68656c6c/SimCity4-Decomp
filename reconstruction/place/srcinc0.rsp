@@ -163,6 +163,7 @@
 /INCLUDE:??$__copy_backward@PAUcElemC@@PAU1@H@_STL@@YAPAUcElemC@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 /INCLUDE:??$__copy_backward@PAUcElemDT0@@PAU1@H@_STL@@YAPAUcElemDT0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 /INCLUDE:??$__copy_backward@PAUcLBItem@@PAU1@H@_STL@@YAPAUcLBItem@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
+/INCLUDE:??$__copy_backward@PAUcLotEditorItem@@PAU1@H@_STL@@YAPAUcLotEditorItem@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 /INCLUDE:??$__copy_backward@PAUcRecF2@@PAU1@H@_STL@@YAPAUcRecF2@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 /INCLUDE:??$__copy_backward@PAUcS3DVector3@@PAU1@H@_STL@@YAPAUcS3DVector3@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z
 /INCLUDE:??$__copy_backward@PAUsLight7@nSGLDX7@@PAU12@H@_STL@@YAPAUsLight7@nSGLDX7@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
@@ -655,4 +656,3 @@
 /INCLUDE:??$uninitialized_fill_n@PAUE_008031F0@@IU1@@_STL@@YAPAUE_008031F0@@PAU1@IABU1@@Z
 /INCLUDE:??$uninitialized_fill_n@PAUL67_00805B30@@IU1@@_STL@@YAPAUL67_00805B30@@PAU1@IABU1@@Z
 /INCLUDE:??$uninitialized_fill_n@PAURP5A4@@IU1@@_STL@@YAPAURP5A4@@PAU1@IABU1@@Z
-/INCLUDE:??$uninitialized_fill_n@PAURefPtr_00805270@@IU1@@_STL@@YAPAURefPtr_00805270@@PAU1@IABU1@@Z

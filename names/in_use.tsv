@@ -5561,3 +5561,7 @@ date	function	new	original	grade
 2027-01-01	009ADB72	cGZWinGrid::CopyRows	cGZWinGrid::CopyRows	certain
 2027-01-01	009D2577	cGZWinF2::GZOnMouseMove	cGZWinTreeView::GZOnMouseMove	certain
 2027-01-01	00A0CE00	BMP_info	BMP_info	likely
+2027-01-01	006287D0	cSC4NetworkTool_006287D0::InsertTunnelPieces	cSC4NetworkTool::InsertTunnelPieces	likely
+2027-01-01	0081ED50	cRZNetCommandGenerator_0081EF00_0081ED50::ReadLine_0081EF00	cRZNetCommandGenerator::ReadLine	certain
+2027-01-01	0089A099	cTextFont::DrawTextLine	cGZFont::DrawTextLine	certain
+2027-01-01	00A09D80	TGA_info_00A09D80	TGA_info	likely

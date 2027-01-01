@@ -21,6 +21,39 @@ public:
 	virtual void v4(cTextFont *f);
 	virtual bool v5(cTextFont *f, uint32_t x, uint32_t kind);                             // begins drawing on a surface
 	virtual void v6(cTextFont *f, uint32_t x, uint32_t kind);
+	virtual void DrawQuads(cTextFont *f, uint32_t surface, struct sGlyphQuad *quads, uint32_t count, uint32_t kind, const void *colors, const sRect *clip);   // +0x1C, our name
+};
+
+// Place of a glyph in the bitmap and its metrics.
+struct CachedBitmapDataDetail
+{
+	int left, top, right, bottom;
+	int16_t originX, originY;   // +0x10, +0x12
+	int16_t advance;            // +0x14
+};
+struct CachedBitmapData
+{
+	int unk_0x00;
+	int bits;                   // +0x04, an address
+	uint32_t width, height;     // +0x08, +0x0C
+	int pitch;                  // +0x10
+};
+struct sGlyphQuad
+{
+	int left, top, right, bottom;   // destination
+	int src;                        // +0x10: address of the first texel
+	int pitch;                      // +0x14
+	int width, height;              // +0x18, +0x1C
+	uint32_t ch;                    // +0x20
+};
+class cGlyphQuadVec
+{
+public:
+	sGlyphQuad *first;
+	sGlyphQuad *last;
+	sGlyphQuad *cap;
+	uint32_t size() const { return last - first; }
+	void resize(uint32_t n);   // 0x00899A73
 };
 
 uint32_t RZFontKind(int k);   // 0x00896B2C
@@ -81,6 +114,15 @@ public:
 	virtual void s50();
 	virtual bool DrawTextLine(uint32_t surface, int x, int y, const uint16_t *text, uint32_t length,
 	                          uint32_t color, uint32_t shadow, const sRect *clip, cRZPoint *position);   // slot 51 (+0xCC)
+	virtual void s52();
+	virtual void s53();
+	virtual void s54();
+	virtual void s55();
+	virtual void s56();
+	virtual void s57();
+	virtual void s58();
+	virtual CachedBitmapData *GetAppropriateCachedBitmapData();                          // slot 59 (+0xEC)
+	virtual CachedBitmapDataDetail *GetCharData(uint32_t ch);                            // slot 60 (+0xF0)
 
 	uint32_t CalculateCharsToFitInWidth(const char *text, uint32_t length, uint32_t maxWidth, uint32_t *outWidth);
 	uint32_t CalculateNumberOfLines(const char *text, uint32_t length, uint32_t unused);
@@ -91,17 +133,28 @@ public:
 	bool LockSurfaceForFontUse(uint32_t x);
 	bool UnlockSurfaceForFontUse(uint32_t x);
 	void Convert(const void *text, uint32_t length, const uint16_t **outText, uint32_t *outLength, int bufferIndex, bool clear);   // 0x00899BCA
+	void SetCurrentPalette(uint32_t color1, uint32_t color2);   // 0x0089838C
 	bool DrawTextParagraph(uint32_t surface, const sRect &rect, const uint16_t *text, uint32_t length, int align,
 	                       uint32_t color, uint32_t shadow, const sRect *clip, cRZPoint *position);
 
 	bool open;      // +0x04
-	char pad_0x5[0x4c - 5];
+	char pad_0x5[0x44 - 5];
+	uint32_t defaultColor;   // +0x44
+	char pad_0x48[0x4c - 0x48];
 	int m4c;        // +0x4C
-	char pad_0x50[0x7c - 0x50];
+	int m50;        // +0x50
+	char pad_0x54[0x74 - 0x54];
+	int charSpacing;   // +0x74
+	int baseline;   // +0x78
 	int encoding;   // +0x7C
 	int m80;        // +0x80
 	char pad_0x84[0x8c - 0x84];
 	cListener *m8c; // +0x8C
+	char pad_0x90[0xe4 - 0x90];
+	uint32_t defaultChar;   // +0xE4
+	char pad_0xe8[0xf0 - 0xe8];
+	cGlyphQuadVec quads;    // +0xF0
+	const void *palette;    // +0xFC
 };
 
 #pragma code_seg(".text$00896808")
@@ -266,6 +319,142 @@ bool cTextFont::UnlockSurfaceForFontUse(uint32_t x)
 		m8c->v6(this, x, RZFontKind(m4c));
 	m80--;
 	return true;
+}
+
+#pragma code_seg(".text$0089A099")
+// Draws one line of text: a textured quad for each visible glyph, handed to the renderer in one call.
+bool cTextFont::DrawTextLine(uint32_t surface, int x, int y, const uint16_t *text, uint32_t length,
+                             uint32_t color, uint32_t shadow, const sRect *clip, cRZPoint *position)
+{
+	bool result = open;
+	if (result && length)
+	{
+		const uint16_t *chars;
+		Convert(text, length, &chars, &length, 1, false);
+		const uint16_t *p = chars;
+		int penX = x;
+		int penY = y;
+		int mode = m4c;
+		CachedBitmapData *page = GetAppropriateCachedBitmapData();
+		if (mode == 2)
+		{
+			if (shadow == 0x8000000)
+			{
+				mode = m50;
+				if (mode == 2)
+					shadow = (color != 0) - 1;
+			}
+			SetCurrentPalette(color, shadow);
+		}
+		if (color == 0x8000000)
+			color = defaultColor;
+		bool pushed = false;
+		if (surface && m80 == 0)
+		{
+			if (!m8c->v5(this, surface, RZFontKind(mode)))
+				return false;
+			m80++;
+			pushed = true;
+		}
+		if (position)
+		{
+			penX = position->x;
+			penY = position->y;
+		}
+		if (quads.size() < length)
+			quads.resize(length);
+		sGlyphQuad *first = quads.first;
+		uint32_t count = 0;
+		uint32_t i;
+		for (i = 0; i < length; i++)
+			GetCharData(p[i]);
+		sGlyphQuad *q = first;
+		for (i = 0; i < length; i++, p++)
+		{
+			uint32_t ch = *p;
+			CachedBitmapDataDetail *g = GetCharData(ch);
+			if (!g)
+			{
+				ch = defaultChar;
+				g = GetCharData(ch);
+				if (!g)
+					continue;
+			}
+			// codegen-only: width and height each in two statements; known only from the bytes
+			int w = g->right;
+			w -= g->left;
+			int h = g->bottom;
+			h -= g->top;
+			q->left = g->originX + penX;
+			q->top = g->originY + baseline + penY;
+			q->right = q->left + w;
+			q->bottom = q->top + h;
+			if (clip)
+			{
+				if (q->left >= clip->right || q->top >= clip->bottom)
+					goto next;
+				// codegen-only: the test of left against right (and below, of top against bottom) is inferred from two unused loads
+				// (0089A264, 0089A271). All three arms are the same, so the result does not depend on it; cl merges the arms and drops
+				// the compare, only the load of its first operand stays.
+				if (q->left < q->right)
+				{
+					if (q->right <= clip->left)
+						goto next;
+				}
+				else if (q->left > q->right)
+				{
+					if (q->right <= clip->left)
+						goto next;
+				}
+				else
+				{
+					if (q->right <= clip->left)
+						goto next;
+				}
+				// codegen-only: as above
+				if (q->top < q->bottom)
+				{
+					if (q->bottom <= clip->top)
+						goto next;
+				}
+				else if (q->top > q->bottom)
+				{
+					if (q->bottom <= clip->top)
+						goto next;
+				}
+				else
+				{
+					if (q->bottom <= clip->top)
+						goto next;
+				}
+			}
+			if (w && h)
+			{
+				q->src = page->pitch * g->top + page->bits + g->left;
+				count++;
+				q->pitch = page->pitch;
+				q->width = w;
+				q->height = h;
+				q->ch = ch;
+				q++;
+			}
+		next:
+			penX += g->advance + charSpacing;
+		}
+		if (surface && count)
+			m8c->DrawQuads(this, surface, first, count, RZFontKind(mode), mode == 2 ? palette : &color, clip);
+		if (position)
+		{
+			position->x = penX;
+			position->y = penY;
+		}
+		if (pushed)
+		{
+			m8c->v6(this, surface, RZFontKind(mode));
+			m80--;
+		}
+	}
+	return result;
 }
 
 #pragma code_seg(".text$0089A35B")

@@ -1,0 +1,11 @@
+# COMDATs of src/game/cSC4DepartmentBudget/SUB01011121_006AB340_MU.cpp placed at their original addresses (tools/check.py)
+S __real@4b400000 .rdata$00AB0E90
+L __real@4b400000
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R __real@3f000000
+R ?_M_increment@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_M_decrement@?$_Rb_global@_N@_STL@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+R ?_Rebalance@?$_Rb_global@_N@_STL@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z
+R ?_M_insert_overflow@?$vector@UFundedItem_006AB340@@V?$allocator@UFundedItem_006AB340@@@_STL@@@_STL@@IAEXPAUFundedItem_006AB340@@ABU3@ABU__false_type@2@I_N@Z
+R ??A?$map@KPAVcSC4LineItem@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKPAVcSC4LineItem@@@_STL@@@3@@_STL@@QAEAAPAVcSC4LineItem@@ABK@Z
