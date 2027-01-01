@@ -37,8 +37,8 @@ struct tRec48
 	tFileI &F() { return *(tFileI *)((char *)this + 0x48); }
 	char pad_0x45[0x148 - 0x45];
 	int mode148;
-	bool Read(void *data, uint32_t n);
-	bool Write(const void *data, uint32_t n);
+	bool GetFieldVoid(void *data, uint32_t n);
+	bool SetFieldVoid(const void *data, uint32_t n);
 };
 
 struct tRec44
@@ -48,12 +48,12 @@ struct tRec44
 	tFileI &F() { return *(tFileI *)((char *)this + 0x44); }
 	char pad_0x41[0x144 - 0x41];
 	int mode144;
-	bool SeekPos(int n);
-	bool SeekRel(int n);
+	bool SeekAbsolute(int n);
+	bool SeekRelative(int n);
 };
 
 #pragma code_seg(".text$0097956F")
-bool tRec48::Read(void *data, uint32_t n)
+bool tRec48::GetFieldVoid(void *data, uint32_t n)
 {
 	for (;;)
 	{
@@ -67,7 +67,7 @@ bool tRec48::Read(void *data, uint32_t n)
 }
 
 #pragma code_seg(".text$0097959A")
-bool tRec48::Write(const void *data, uint32_t n)
+bool tRec48::SetFieldVoid(const void *data, uint32_t n)
 {
 	for (;;)
 	{
@@ -81,7 +81,7 @@ bool tRec48::Write(const void *data, uint32_t n)
 }
 
 #pragma code_seg(".text$00979648")
-bool tRec44::SeekPos(int n)
+bool tRec44::SeekAbsolute(int n)
 {
 	for (;;)
 	{
@@ -95,7 +95,7 @@ bool tRec44::SeekPos(int n)
 }
 
 #pragma code_seg(".text$00979670")
-bool tRec44::SeekRel(int n)
+bool tRec44::SeekRelative(int n)
 {
 	for (;;)
 	{

@@ -348,13 +348,13 @@ static __declspec(noinline) bool SetCaptionId(cWinObj *win, uint32_t id, uint32_
 	return true;
 }
 #pragma code_seg(".text$0094C255")
-static __declspec(noinline) bool SetCaptionString(cWinObj *win, const cRZString *text, uint32_t index)
+static __declspec(noinline) bool SetGZWinFont(cWinObj *win, const cRZString *text, uint32_t index)
 {
 	win->SetParam(index + 0xFAA3BE85, new cVarString(text));
 	return true;
 }
 #pragma code_seg(".text$0094C4E0")
-static __declspec(noinline) cImgObj *LoadImg(uint32_t group, uint32_t instance)
+static __declspec(noinline) cImgObj *LoadBuffer(uint32_t group, uint32_t instance)
 {
 	cResKey3 key;
 	key.type = 0x856DDBAC;
@@ -375,7 +375,7 @@ static __declspec(noinline) cImgObj *LoadImg(uint32_t group, uint32_t instance)
 #pragma code_seg()
 
 #pragma code_seg(".text$0094C675")
-static __declspec(noinline) bool GetPropUInt(PropBag *bag, uint32_t id, uint32_t *out)
+static __declspec(noinline) bool GetPropertyUint32(PropBag *bag, uint32_t id, uint32_t *out)
 {
 	for (uint32_t i = 0, count = bag->end - bag->begin; i < count; i++)
 	{
@@ -393,7 +393,7 @@ static __declspec(noinline) bool GetPropUInt(PropBag *bag, uint32_t id, uint32_t
 }
 
 #pragma code_seg(".text$0094CCD9")
-static __declspec(noinline) bool GetPropString(PropBag *bag, cRZString *out, uint32_t id)
+static __declspec(noinline) bool GetPropertyString(PropBag *bag, cRZString *out, uint32_t id)
 {
 	out->clear();
 	for (uint32_t i = 0, count = bag->end - bag->begin; i < count; i++)
@@ -409,11 +409,11 @@ static __declspec(noinline) bool GetPropString(PropBag *bag, cRZString *out, uin
 }
 
 #pragma code_seg(".text$0094D4CD")
-static __declspec(noinline) bool GetPropColor(PropBag *bag, uint32_t id, uint8_t *a, uint8_t *b, uint8_t *c)
+static __declspec(noinline) bool GetPropertyColor(PropBag *bag, uint32_t id, uint8_t *a, uint8_t *b, uint8_t *c)
 {
 	cBrowserString text;
 	text.Construct();
-	if (GetPropString(bag, (cRZString *)&text, id))
+	if (GetPropertyString(bag, (cRZString *)&text, id))
 	{
 		int x, y, z;
 		if (sscanf(text.Str().c_str(), "(%d,%d,%d)", &x, &y, &z) == 3)
@@ -506,24 +506,24 @@ void ApplyListTreeProps(cWinObj *win, PropBag *bag, bool apply)
 		if (apply)
 		{
 			uint32_t value;
-			if (GetPropUInt(bag, 0x1401, &value))
+			if (GetPropertyUint32(bag, 0x1401, &value))
 				list->SetFlag(2, value != 0);
-			if (GetPropUInt(bag, 0x1402, &value))
+			if (GetPropertyUint32(bag, 0x1402, &value))
 				list->SetFlag(4, value != 0);
-			if (GetPropUInt(bag, 0x1403, &value))
+			if (GetPropertyUint32(bag, 0x1403, &value))
 				list->SetFlag(8, value != 0);
-			if (GetPropUInt(bag, 0x1404, &value))
+			if (GetPropertyUint32(bag, 0x1404, &value))
 				list->SetFlag(0x10, value != 0);
-			if (GetPropUInt(bag, 0x1405, &value))
+			if (GetPropertyUint32(bag, 0x1405, &value))
 				list->SetValue_0x1C(value);
-			if (GetPropUInt(bag, 0x1336, &value))
+			if (GetPropertyUint32(bag, 0x1336, &value))
 				list->SetValue_0x2C(value);
-			if (GetPropUInt(bag, 0x1406, &value))
+			if (GetPropertyUint32(bag, 0x1406, &value))
 				list->SetValue_0x34(value);
 			uint32_t red, green, blue;
-			if (GetPropColor(bag, 0x133F, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
+			if (GetPropertyColor(bag, 0x133F, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
 				list->SetColor_0x3C(RZGetGfxSys()->MakeColor(red, green, blue));
-			if (GetPropColor(bag, 0x408, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
+			if (GetPropertyColor(bag, 0x408, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
 				list->SetColor_0x44(RZGetGfxSys()->MakeColor(red, green, blue));
 		}
 		else
@@ -546,7 +546,7 @@ void ApplyListTreeProps(cWinObj *win, PropBag *bag, bool apply)
 					uint32_t instance = 0;
 					cImgObj *image = 0;
 					if (sscanf(keyText.c_str(), "{%x,%x}", &group, &instance) == 2)
-						image = LoadImg(group, instance);
+						image = LoadBuffer(group, instance);
 					imageKeys->insert(cNameToImageKeyMap::value_type(name, cImageKey(group, instance)));
 					cGZRect area = { 0, 0, 0, 0 };
 					sscanf(areaText.c_str(), "(%d,%d,%d,%d)", &area.left, &area.top, &area.right, &area.bottom);
@@ -568,49 +568,49 @@ void ApplyListTreeProps(cWinObj *win, PropBag *bag, bool apply)
 			win->SetParam(0x66C20802, new cVarUInt((uint32_t)imageKeys));
 
 			// item 0 is the root
-			if (GetPropString(bag, &line, 0x1407))
+			if (GetPropertyString(bag, &line, 0x1407))
 				list->SetItemText(0, &line);
-			if (GetPropString(bag, &line, 0x1408))
+			if (GetPropertyString(bag, &line, 0x1408))
 			{
 				cNameToIdMap::iterator found = imageIds->find(line);
 				list->SetItemImage(0, 0, found != imageIds->end() ? found->second : 0);
 			}
-			if (GetPropString(bag, &line, 0x1409))
+			if (GetPropertyString(bag, &line, 0x1409))
 			{
 				cNameToIdMap::iterator found = imageIds->find(line);
 				list->SetItemImage(0, 1, found != imageIds->end() ? found->second : 1);
 			}
-			if (GetPropString(bag, &line, 0x140A))
+			if (GetPropertyString(bag, &line, 0x140A))
 			{
 				cNameToIdMap::iterator found = imageIds->find(line);
 				list->SetItemImage(0, 2, found != imageIds->end() ? found->second : 2);
 			}
-			if (GetPropString(bag, &line, 0x140B))
+			if (GetPropertyString(bag, &line, 0x140B))
 			{
 				cNameToIdMap::iterator found = imageIds->find(line);
 				list->SetItemImage(0, 3, found != imageIds->end() ? found->second : 3);
 			}
 			uint32_t red, green, blue;
-			if (GetPropColor(bag, 0x140C, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
+			if (GetPropertyColor(bag, 0x140C, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
 				list->SetItemColor(0, 0, RZGetGfxSys()->MakeColor(red, green, blue));
-			if (GetPropColor(bag, 0x140D, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
+			if (GetPropertyColor(bag, 0x140D, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
 				list->SetItemColor(0, 1, RZGetGfxSys()->MakeColor(red, green, blue));
-			if (GetPropColor(bag, 0x140E, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
+			if (GetPropertyColor(bag, 0x140E, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
 				list->SetItemColor(0, 2, RZGetGfxSys()->MakeColor(red, green, blue));
-			if (GetPropColor(bag, 0x140F, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
+			if (GetPropertyColor(bag, 0x140F, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
 				list->SetItemColor(0, 3, RZGetGfxSys()->MakeColor(red, green, blue));
 			cRZString caption;
 			uint32_t value;
-			if (GetPropUInt(bag, 0x1410, &value))
+			if (GetPropertyUint32(bag, 0x1410, &value))
 			{
 				list->SetItemFont(0, RZGetBtnSvc()->GetText(value));
 				SetCaptionId(win, value, 0);
 			}
-			else if (GetPropString(bag, &caption, 0x1410))
-				SetCaptionString(win, &caption, 0);
-			if (GetPropUInt(bag, 0x1411, &value))
+			else if (GetPropertyString(bag, &caption, 0x1410))
+				SetGZWinFont(win, &caption, 0);
+			if (GetPropertyUint32(bag, 0x1411, &value))
 				list->SetItemFlag(0, value == 1);
-			if (GetPropUInt(bag, 0x1412, &value) && value == 1)
+			if (GetPropertyUint32(bag, 0x1412, &value) && value == 1)
 				list->SetItemValue_0xE0(0, 0);
 			list->SetColor_0x24(RZGetGfxSys()->MakeColor(0, 0, 0), 1);
 
@@ -715,18 +715,18 @@ void ApplyListTreeProps(cWinObj *win, PropBag *bag, bool apply)
 }
 #pragma code_seg()
 static __declspec(noinline) bool SetCaptionId(cWinObj *win, uint32_t id, uint32_t index);
-static __declspec(noinline) bool SetCaptionString(cWinObj *win, const cRZString *text, uint32_t index);
-static __declspec(noinline) cImgObj *LoadImg(uint32_t group, uint32_t instance);
+static __declspec(noinline) bool SetGZWinFont(cWinObj *win, const cRZString *text, uint32_t index);
+static __declspec(noinline) cImgObj *LoadBuffer(uint32_t group, uint32_t instance);
 #pragma code_seg()
-static __declspec(noinline) bool GetPropUInt(PropBag *bag, uint32_t id, uint32_t *out);
-static __declspec(noinline) bool GetPropString(PropBag *bag, cRZString *out, uint32_t id);
-static __declspec(noinline) bool GetPropColor(PropBag *bag, uint32_t id, uint8_t *a, uint8_t *b, uint8_t *c);
+static __declspec(noinline) bool GetPropertyUint32(PropBag *bag, uint32_t id, uint32_t *out);
+static __declspec(noinline) bool GetPropertyString(PropBag *bag, cRZString *out, uint32_t id);
+static __declspec(noinline) bool GetPropertyColor(PropBag *bag, uint32_t id, uint8_t *a, uint8_t *b, uint8_t *c);
 #pragma code_seg(".text$0094D55A")
-static __declspec(noinline) bool GetPropInt2(PropBag *bag, uint32_t id, int *a, int *b)
+static __declspec(noinline) bool GetPropertyCoords(PropBag *bag, uint32_t id, int *a, int *b)
 {
 	cBrowserString text;
 	text.Construct();
-	if (GetPropString(bag, (cRZString *)&text, id))
+	if (GetPropertyString(bag, (cRZString *)&text, id))
 	{
 		bool ok = sscanf(text.Str().c_str(), "(%d,%d)", a, b) == 2;
 		text.Destroy();
@@ -736,11 +736,11 @@ static __declspec(noinline) bool GetPropInt2(PropBag *bag, uint32_t id, int *a, 
 	return false;
 }
 #pragma code_seg(".text$0094D5CA")
-static __declspec(noinline) bool GetPropInt4(PropBag *bag, uint32_t id, int *out)
+static __declspec(noinline) bool GetPropertyRect(PropBag *bag, uint32_t id, int *out)
 {
 	cBrowserString text;
 	text.Construct();
-	if (GetPropString(bag, (cRZString *)&text, id))
+	if (GetPropertyString(bag, (cRZString *)&text, id))
 	{
 		bool ok = sscanf(text.Str().c_str(), "(%d,%d,%d,%d)", out, out + 1, out + 2, out + 3) == 4;
 		text.Destroy();
@@ -781,13 +781,13 @@ void InterpretPropertiesGZWinFlatRect(cWinObj *obj, PropBag *bag, bool apply)
 		}
 		target->SetMask(mask);
 		uint32_t r, g, b;
-		if (GetPropColor(bag, 0x200, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+		if (GetPropertyColor(bag, 0x200, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 			target->SetColor(0, r, g, b);
-		if (GetPropColor(bag, 0x201, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+		if (GetPropertyColor(bag, 0x201, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 			target->SetColor(1, r, g, b);
-		if (GetPropColor(bag, 0x202, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+		if (GetPropertyColor(bag, 0x202, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 			target->SetColor(2, r, g, b);
-		if (GetPropColor(bag, 0x203, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+		if (GetPropertyColor(bag, 0x203, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 			target->SetColor(3, r, g, b);
 	}
 	if (target)
@@ -805,20 +805,20 @@ void InterpretPropertiesGZWinFolders(cWinObj *win, PropBag *bag, bool apply)
 			cBrowserString caption;
 			caption.Construct();
 			uint32_t id;
-			if (GetPropUInt(bag, 0xF000, &id))
+			if (GetPropertyUint32(bag, 0xF000, &id))
 			{
 				t->SetText(RZGetBtnSvc()->GetText(id));
 				SetCaptionId(win, id, 0);
 			}
-			else if (GetPropString(bag, (cRZString *)&caption, 0xF000))
-				SetCaptionString(win, (cRZString *)&caption, 0);
+			else if (GetPropertyString(bag, (cRZString *)&caption, 0xF000))
+				SetGZWinFont(win, (cRZString *)&caption, 0);
 			cBrowserString imageText;
 			imageText.Construct();
-			if (GetPropString(bag, (cRZString *)&imageText, 0xF016))
+			if (GetPropertyString(bag, (cRZString *)&imageText, 0xF016))
 			{
 				uint32_t instance;
 				sscanf(imageText.Str().c_str(), "{%x,%x}", &id, &instance);
-				cImgObj *img = LoadImg(id, instance);
+				cImgObj *img = LoadBuffer(id, instance);
 				if (img)
 					t->SetImage(img);
 				uint32_t pair[2];
@@ -850,7 +850,7 @@ void InterpretPropertiesGZWinFolders(cWinObj *win, PropBag *bag, bool apply)
 }
 #pragma code_seg()
 #pragma code_seg(".text$0094C64E")
-static __declspec(noinline) bool HasProp(PropBag *bag, uint32_t id)
+static __declspec(noinline) bool HasProperty(PropBag *bag, uint32_t id)
 {
 	PropEntry *p = bag->begin;
 	uint32_t i = 0;
@@ -872,11 +872,11 @@ void InterpretPropertiesGZWinText(cWinObj *win, PropBag *bag, bool apply)
 		if (apply)
 		{
 			uint32_t c = 0;
-			if (GetPropUInt(bag, 0xF003, &c))
+			if (GetPropertyUint32(bag, 0xF003, &c))
 				t->SetFlag(1, c != 0);
-			if (GetPropUInt(bag, 0x300, &c))
+			if (GetPropertyUint32(bag, 0x300, &c))
 				t->SetFlag(2, c != 0);
-			if (GetPropUInt(bag, 0x301, &c))
+			if (GetPropertyUint32(bag, 0x301, &c))
 			{
 				t->SetFlag(4, c != 0);
 				if (c == 0)
@@ -886,34 +886,34 @@ void InterpretPropertiesGZWinText(cWinObj *win, PropBag *bag, bool apply)
 			text.Construct();
 			{
 				uint32_t w;
-				if (GetPropUInt(bag, 0xF000, &w))
+				if (GetPropertyUint32(bag, 0xF000, &w))
 				{
 					t->SetTextId(w);
 					SetCaptionId(win, w, 0);
 				}
-				else if (GetPropString(bag, (cRZString *)&text, 0xF000))
-					SetCaptionString(win, (cRZString *)&text, 0);
+				else if (GetPropertyString(bag, (cRZString *)&text, 0xF000))
+					SetGZWinFont(win, (cRZString *)&text, 0);
 			}
 			uint32_t a;
 			uint32_t b;
-			if (GetPropColor(bag, 0xF002, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0xF002, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 				t->SetColor(0, RZGetGfxSys()->MakeColor(a, b, c));
-			if (GetPropColor(bag, 0xF001, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0xF001, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 				t->SetColor(1, RZGetGfxSys()->MakeColor(a, b, c));
 			int i1;
 			int i2;
-			if (GetPropInt2(bag, 0xF004, &i1, &i2))
+			if (GetPropertyCoords(bag, 0xF004, &i1, &i2))
 				t->SetRange(i1, i2);
 			else
 				t->SetRange(0, 0);
-			if (GetPropInt2(bag, 0x305, &i1, &i2))
+			if (GetPropertyCoords(bag, 0x305, &i1, &i2))
 				t->SetRange2(i1, i2);
 			text.Destroy();
 		}
 		else
 		{
 			uint32_t mode;
-			if (GetPropUInt(bag, 0xF015, &mode))
+			if (GetPropertyUint32(bag, 0xF015, &mode))
 			{
 				if (mode == 0xF008)
 					t->SetMode(4);
@@ -921,7 +921,7 @@ void InterpretPropertiesGZWinText(cWinObj *win, PropBag *bag, bool apply)
 					t->SetMode(mode);
 			}
 		}
-		if (HasProp(bag, 0x304))
+		if (HasProperty(bag, 0x304))
 		{
 			win->SetParam(0xDACF8F9C, new cVarBool(true));
 			t->Reset(0, 0);
@@ -957,9 +957,9 @@ void InterpretPropertiesGZWinOutline(cWinObj *win, PropBag *bag, bool apply)
 		if (mask)
 			t->SetMask(mask);
 		uint32_t r, g, c;
-		if (GetPropColor(bag, 0x1100, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&c))
+		if (GetPropertyColor(bag, 0x1100, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&c))
 			t->SetColor(1, r, g, c);
-		if (GetPropColor(bag, 0x1101, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&c))
+		if (GetPropertyColor(bag, 0x1101, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&c))
 			t->SetColor(2, r, g, c);
 		int pairs[32][2];
 		uint32_t n = 0;
@@ -991,12 +991,12 @@ void InterpretPropertiesGZWinOutline(cWinObj *win, PropBag *bag, bool apply)
 #pragma code_seg()
 __forceinline uint32_t ClampU32_0094C1A4(uint32_t a, uint32_t b) { return a <= b ? a : b; }
 #pragma code_seg(".text$0094C1A4")
-static __declspec(noinline) void SetParamKey(cWinObj *win, uint32_t key, const cResKey3 *data)
+static __declspec(noinline) void SetResourceKeyParam(cWinObj *win, uint32_t key, const cResKey3 *data)
 {
 	if (win)
 		win->SetParam(key, new cVarData(data, 12, 0x8000));
 }
-static __declspec(noinline) bool SetParamPair(cWinObj *win, uint32_t a, uint32_t b, uint32_t index);
+static __declspec(noinline) bool SetGZWinImage(cWinObj *win, uint32_t a, uint32_t b, uint32_t index);
 #pragma code_seg(".text$0095002C")
 void InterpretPropertiesGZWinBMP(cWinObj *win, PropBag *bag, bool apply)
 {
@@ -1008,7 +1008,7 @@ void InterpretPropertiesGZWinBMP(cWinObj *win, PropBag *bag, bool apply)
 			uint32_t a;
 			{
 				uint32_t v;
-				if (GetPropUInt(bag, 0xB00, &v))
+				if (GetPropertyUint32(bag, 0xB00, &v))
 				{
 					uint32_t m = v;
 					if (m > 0xFF)
@@ -1019,26 +1019,26 @@ void InterpretPropertiesGZWinBMP(cWinObj *win, PropBag *bag, bool apply)
 			}
 			{
 				uint32_t v;
-				if (GetPropUInt(bag, 0xF003, &v))
+				if (GetPropertyUint32(bag, 0xF003, &v))
 					t->SetFlag(1, v != 0);
 			}
 			{
 				uint32_t v = 0;
-				if (GetPropUInt(bag, 0xB01, &v))
+				if (GetPropertyUint32(bag, 0xB01, &v))
 					t->SetFlag(2, v != 0);
 			}
 			{
 				uint32_t v = 0;
-				if (GetPropUInt(bag, 0xB02, &v))
+				if (GetPropertyUint32(bag, 0xB02, &v))
 					t->SetFlag(8, v != 0);
 			}
 			cBrowserString text;
 			text.Construct();
-			if (GetPropString(bag, (cRZString *)&text, 0xF016))
+			if (GetPropertyString(bag, (cRZString *)&text, 0xF016))
 			{
 				uint32_t v;
 				sscanf(text.Str().c_str(), "{%x,%x}", &a, &v);
-				cImgObj *img = LoadImg(a, v);
+				cImgObj *img = LoadBuffer(a, v);
 				if (img)
 				{
 					t->SetImage(img);
@@ -1048,8 +1048,8 @@ void InterpretPropertiesGZWinBMP(cWinObj *win, PropBag *bag, bool apply)
 				key.type = 0x856DDBAC;
 				key.group = a;
 				key.instance = v;
-				SetParamKey(win, 0xAB428C5D, &key);
-				SetParamPair(win, a, v, 0);
+				SetResourceKeyParam(win, 0xAB428C5D, &key);
+				SetGZWinImage(win, a, v, 0);
 				if (img)
 					img->Release();
 			}
@@ -1058,7 +1058,7 @@ void InterpretPropertiesGZWinBMP(cWinObj *win, PropBag *bag, bool apply)
 		else
 		{
 			int rect[4];
-			if (GetPropInt4(bag, 0xF018, rect))
+			if (GetPropertyRect(bag, 0xF018, rect))
 			{
 				t->SetRect(rect);
 				t->SetFlag(0x10, true);
@@ -1096,7 +1096,7 @@ void InterpretPropertiesGZWinSlider(cWinObj *win, PropBag *bag, bool apply)
 		{
 			int lo;
 			int hi;
-			if (GetPropInt2(bag, 0xC00, &lo, &hi))
+			if (GetPropertyCoords(bag, 0xC00, &lo, &hi))
 			{
 				if (lo > hi)
 				{
@@ -1108,7 +1108,7 @@ void InterpretPropertiesGZWinSlider(cWinObj *win, PropBag *bag, bool apply)
 				t->SetMin(lo);
 			}
 			uint32_t kind;
-			if (GetPropUInt(bag, 0xC01, &kind))
+			if (GetPropertyUint32(bag, 0xC01, &kind))
 			{
 				if (kind == 0xC03)
 					t->SetOrientation(2);
@@ -1117,7 +1117,7 @@ void InterpretPropertiesGZWinSlider(cWinObj *win, PropBag *bag, bool apply)
 			}
 			cBrowserString text;
 			text.Construct();
-			if (GetPropString(bag, (cRZString *)&text, 0xF016))
+			if (GetPropertyString(bag, (cRZString *)&text, 0xF016))
 			{
 				uint32_t a;
 				uint32_t b;
@@ -1125,10 +1125,10 @@ void InterpretPropertiesGZWinSlider(cWinObj *win, PropBag *bag, bool apply)
 				{
 					cResKey3 key;
 					int rect[4];
-					cImgObj *img = LoadImg(a, b);
+					cImgObj *img = LoadBuffer(a, b);
 					if (img)
 					{
-						if (GetPropInt4(bag, 0xF018, rect))
+						if (GetPropertyRect(bag, 0xF018, rect))
 							t->SetImage(img, rect);
 						else
 							t->SetImage(img, 0);
@@ -1136,8 +1136,8 @@ void InterpretPropertiesGZWinSlider(cWinObj *win, PropBag *bag, bool apply)
 					key.type = 0x856DDBAC;
 					key.group = a;
 					key.instance = b;
-					SetParamKey(win, 0x6B4BCBD4, &key);
-					SetParamPair(win, a, b, 0);
+					SetResourceKeyParam(win, 0x6B4BCBD4, &key);
+					SetGZWinImage(win, a, b, 0);
 					if (img)
 						img->Release();
 				}
@@ -1164,7 +1164,7 @@ void InterpretPropertiesGZWinScrollbar(cWinObj *win, PropBag *bag, bool apply)
 			uint32_t v;
 			int lo;
 			int hi;
-			if (GetPropInt2(bag, 0xC00, &lo, &hi))
+			if (GetPropertyCoords(bag, 0xC00, &lo, &hi))
 			{
 				if (lo > hi)
 				{
@@ -1174,34 +1174,34 @@ void InterpretPropertiesGZWinScrollbar(cWinObj *win, PropBag *bag, bool apply)
 				}
 				t->SetRange(lo, hi);
 			}
-			if (GetPropUInt(bag, 0xC01, &v))
+			if (GetPropertyUint32(bag, 0xC01, &v))
 			{
 				if (v == 0xC03)
 					t->SetOrientation(2);
 				else
 					t->SetOrientation(1);
 			}
-			if (GetPropUInt(bag, 0xD00, &v))
+			if (GetPropertyUint32(bag, 0xD00, &v))
 				t->SetLine(v);
-			if (GetPropUInt(bag, 0xD01, &v))
+			if (GetPropertyUint32(bag, 0xD01, &v))
 				t->SetPage(v);
 			int c;
 			int d;
-			if (GetPropInt2(bag, 0xD02, &c, &d))
+			if (GetPropertyCoords(bag, 0xD02, &c, &d))
 				t->SetThumb(c, d);
 			cBrowserString text;
 			text.Construct();
-			if (GetPropString(bag, (cRZString *)&text, 0xF016))
+			if (GetPropertyString(bag, (cRZString *)&text, 0xF016))
 			{
 				uint32_t a;
 				if (sscanf(text.Str().c_str(), "{%x,%x}", &a, &v) == 2)
 				{
 					cResKey3 key;
 					int rect[4];
-					cImgObj *img = LoadImg(a, v);
+					cImgObj *img = LoadBuffer(a, v);
 					if (img)
 					{
-						if (GetPropInt4(bag, 0xF018, rect))
+						if (GetPropertyRect(bag, 0xF018, rect))
 							t->SetImage(rect, img, 0);
 						else
 							t->SetImage(img->GetDefaultRect(), img, 0);
@@ -1209,8 +1209,8 @@ void InterpretPropertiesGZWinScrollbar(cWinObj *win, PropBag *bag, bool apply)
 					key.type = 0x856DDBAC;
 					key.group = a;
 					key.instance = v;
-					SetParamKey(win, 0x6B4BCBD4, &key);
-					SetParamPair(win, a, v, 0);
+					SetResourceKeyParam(win, 0x6B4BCBD4, &key);
+					SetGZWinImage(win, a, v, 0);
 					if (img)
 						img->Release();
 				}
@@ -1352,36 +1352,36 @@ void InterpretPropertiesGZWinCombo(cWinObj *win, PropBag *bag, bool apply)
 			text.Construct();
 			uint32_t id;
 			uint32_t group;
-			if (GetPropUInt(bag, 0xF000, &id))
+			if (GetPropertyUint32(bag, 0xF000, &id))
 			{
 				t->SetCaption(RZGetBtnSvc()->GetText(id));
 				SetCaptionId(win, id, 0);
 			}
-			else if (GetPropString(bag, (cRZString *)&text, 0xF000))
-				SetCaptionString(win, (cRZString *)&text, 0);
+			else if (GetPropertyString(bag, (cRZString *)&text, 0xF000))
+				SetGZWinFont(win, (cRZString *)&text, 0);
 			cBrowserString imageText;
 			imageText.Construct();
-			if (GetPropString(bag, (cRZString *)&imageText, 0x800) && sscanf(imageText.Str().c_str(), "{%x,%x}", &group, &id) == 2)
+			if (GetPropertyString(bag, (cRZString *)&imageText, 0x800) && sscanf(imageText.Str().c_str(), "{%x,%x}", &group, &id) == 2)
 			{
-				cImgObj *img = LoadImg(group, id);
+				cImgObj *img = LoadBuffer(group, id);
 				if (img)
 				{
 					int rect[4];
-					if (GetPropInt4(bag, 0x801, rect))
+					if (GetPropertyRect(bag, 0x801, rect))
 						t->SetImage(img, rect);
 					else
 						t->SetImage(img, 0);
 				}
-				SetParamPair(win, group, id, 0);
+				SetGZWinImage(win, group, id, 0);
 				if (img)
 					img->Release();
 			}
 			uint32_t v;
-			if (GetPropUInt(bag, 0x803, &v))
+			if (GetPropertyUint32(bag, 0x803, &v))
 				t->SetF(v);
 			int i1;
 			int i2;
-			if (GetPropInt2(bag, 0xF004, &i1, &i2))
+			if (GetPropertyCoords(bag, 0xF004, &i1, &i2))
 				t->SetG(i1, i2);
 			imageText.Destroy();
 			text.Destroy();
@@ -1389,20 +1389,20 @@ void InterpretPropertiesGZWinCombo(cWinObj *win, PropBag *bag, bool apply)
 		else
 		{
 			uint32_t b, g, r;
-			if (GetPropColor(bag, 0xF00F, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+			if (GetPropertyColor(bag, 0xF00F, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 				t->SetColor(0, RZGetGfxSys()->MakeColor(r, g, b));
-			if (GetPropColor(bag, 0xF010, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+			if (GetPropertyColor(bag, 0xF010, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 				t->SetColor(1, RZGetGfxSys()->MakeColor(r, g, b));
-			if (GetPropColor(bag, 0xF011, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+			if (GetPropertyColor(bag, 0xF011, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 				t->SetColor(2, RZGetGfxSys()->MakeColor(r, g, b));
-			if (GetPropColor(bag, 0x408, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+			if (GetPropertyColor(bag, 0x408, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 				t->SetA(RZGetGfxSys()->MakeColor(r, g, b));
-			if (GetPropColor(bag, 0x40B, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+			if (GetPropertyColor(bag, 0x40B, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 				t->SetC(RZGetGfxSys()->MakeColor(r, g, b));
-			if (GetPropColor(bag, 0x802, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+			if (GetPropertyColor(bag, 0x802, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 				t->SetE(RZGetGfxSys()->MakeColor(r, g, b));
 			uint32_t v;
-			if (GetPropUInt(bag, 0x400, &v))
+			if (GetPropertyUint32(bag, 0x400, &v))
 				t->SetB(v == 1);
 			cBrowserString text;
 			text.Construct();
@@ -1414,7 +1414,7 @@ void InterpretPropertiesGZWinCombo(cWinObj *win, PropBag *bag, bool apply)
 					t->AddText((cRZString *)&text, -2);
 				}
 			}
-			if (GetPropUInt(bag, 0x501, &v))
+			if (GetPropertyUint32(bag, 0x501, &v))
 				t->SetD(v, 1);
 			text.Destroy();
 		}
@@ -1428,7 +1428,7 @@ static __declspec(noinline) uint32_t ApplyFlagTable(const FlagEnt_0094C1A4 *tbl,
 	for (; tbl->id; tbl++)
 	{
 		uint32_t v = 0;
-		if (GetPropUInt(bag, tbl->id, &v))
+		if (GetPropertyUint32(bag, tbl->id, &v))
 		{
 			flags &= ~tbl->mask;
 			if (v == 1)
@@ -1518,7 +1518,7 @@ struct cVarBase133_0094C1A4 { virtual void s0() = 0; virtual uint32_t AddRef() =
 struct cVarObj133_0094C1A4 : Pad133_0094C1A4<58, cVarBase133_0094C1A4> { virtual void SetUnknown(cIGZUnknown *u) = 0; };   // 61 (0xf4)
 struct cVarEmpty_0094C1A4 { uint8_t data[0x14]; cVarEmpty_0094C1A4(); };   // 0x009166D4
 #pragma code_seg(".text$0094C58D")
-static __declspec(noinline) bool NameOfImage(uint32_t group, uint32_t instance, cRZString *out)
+static __declspec(noinline) bool LoadStringA(uint32_t group, uint32_t instance, cRZString *out)
 {
 	cResKey3 key;
 	key.type = 0x2026960B;
@@ -1556,26 +1556,26 @@ void __cdecl InterpretPropertiesGZWinCommon(cWinObj *win, PropBag *bag, bool app
 		win->SetFlagBit(0x40000, true);
 		win->SetFlagBit(4, false);
 		win->SetFlagBit(0x8000, true);
-		if (GetPropUInt(bag, 0xF01A, &v))
+		if (GetPropertyUint32(bag, 0xF01A, &v))
 			win->SetFlagBit(1, v != 0);
-		if (GetPropUInt(bag, 0xF01C, &v))
+		if (GetPropertyUint32(bag, 0xF01C, &v))
 			win->SetFlagBit(0x100, v != 0);
-		if (GetPropUInt(bag, 0xF01D, &v))
+		if (GetPropertyUint32(bag, 0xF01D, &v))
 			win->SetFlagBit(0x200, v != 0);
-		if (GetPropUInt(bag, 0xF01E, &v))
+		if (GetPropertyUint32(bag, 0xF01E, &v))
 			win->SetFlagBit(0x800, v != 0);
-		if (GetPropUInt(bag, 0xF025, &v))
+		if (GetPropertyUint32(bag, 0xF025, &v))
 			win->SetFlagBit(0x8000, v != 0);
-		if (GetPropUInt(bag, 0xF026, &v))
+		if (GetPropertyUint32(bag, 0xF026, &v))
 			win->SetFlagBit(4, v != 0);
-		if (GetPropUInt(bag, 0xF023, &v))
+		if (GetPropertyUint32(bag, 0xF023, &v))
 			win->SetFlagBit(0x80000, v != 0);
-		if (GetPropUInt(bag, 0xF024, &v))
+		if (GetPropertyUint32(bag, 0xF024, &v))
 			win->SetFlagBit(0x200000, v != 0);
-		if (GetPropUInt(bag, 0x100, &v))
+		if (GetPropertyUint32(bag, 0x100, &v))
 			win->SetXX(v);
 		text.Construct();
-		if (GetPropString(bag, (cRZString *)&text, 0x101))
+		if (GetPropertyString(bag, (cRZString *)&text, 0x101))
 		{
 			int rect[4];
 			sscanf(text.Str().c_str(), "( %d, %d, %d, %d)", &rect[0], &rect[1], &rect[2], &rect[3]);
@@ -1584,38 +1584,38 @@ void __cdecl InterpretPropertiesGZWinCommon(cWinObj *win, PropBag *bag, bool app
 		else
 		{
 			uint32_t g;
-			if (GetPropInt2(bag, 0x102, (int *)&g, (int *)&v))
+			if (GetPropertyCoords(bag, 0x102, (int *)&g, (int *)&v))
 				win->SetPos(g, v);
-			if (GetPropInt2(bag, 0x103, (int *)&g, (int *)&v))
+			if (GetPropertyCoords(bag, 0x103, (int *)&g, (int *)&v))
 				win->SetSize(g, v);
 		}
 			uint32_t r, g;
-			if (GetPropColor(bag, 0x104, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&v))
+			if (GetPropertyColor(bag, 0x104, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&v))
 				win->SetRGB(r, g, v);
 		}
-		if (GetPropString(bag, (cRZString *)&text, 0x105))
+		if (GetPropertyString(bag, (cRZString *)&text, 0x105))
 			win->SetName((cRZString *)&text);
 		{
 		gx = 0;
 		gy = 0;
-		if (GetPropString(bag, (cRZString *)&text, 0x106))
+		if (GetPropertyString(bag, (cRZString *)&text, 0x106))
 		{
 			sscanf(text.Str().c_str(), "{%x,%x}", &gx, &gy);
 			cBrowserString name;
 			name.Construct();
-			if (NameOfImage(gx, gy, (cRZString *)&name))
+			if (LoadStringA(gx, gy, (cRZString *)&name))
 				win->SetName((cRZString *)&name);
 			cResKey3 key;
 			key.group = gx;
 			key.instance = gy;
 			key.type = 0x2026960B;
-			SetParamKey(win, 0x0B31771A, &key);
+			SetResourceKeyParam(win, 0x0B31771A, &key);
 			name.Destroy();
 		}
 		pair[0] = gx;
 		pair[1] = gy;
 		win->SetParam(0x3ACA6906, new cVarData(pair, 8, 0x8000));
-		if (HasProp(bag, 0x107))
+		if (HasProperty(bag, 0x107))
 			win->SetFlagBit(0x20000, true);
 		cBrowserString item;
 		item.Construct();
@@ -1623,21 +1623,21 @@ void __cdecl InterpretPropertiesGZWinCommon(cWinObj *win, PropBag *bag, bool app
 		VecHolder93_0094C1A4 *list = new VecHolder93_0094C1A4;
 		list->AddRef();
 		VecStr133_0094C1A4 *vp = &list->vec;
-		GetPropString(bag, (cRZString *)&item, 0x108);
+		GetPropertyString(bag, (cRZString *)&item, 0x108);
 		vp->push_back(*(cRZString *)&item);
-		GetPropString(bag, (cRZString *)&item, 0x109);
+		GetPropertyString(bag, (cRZString *)&item, 0x109);
 		vp->push_back(*(cRZString *)&item);
-		GetPropString(bag, (cRZString *)&item, 0x10A);
+		GetPropertyString(bag, (cRZString *)&item, 0x10A);
 		vp->push_back(*(cRZString *)&item);
-		GetPropString(bag, (cRZString *)&item, 0x10B);
+		GetPropertyString(bag, (cRZString *)&item, 0x10B);
 		vp->push_back(*(cRZString *)&item);
-		GetPropString(bag, (cRZString *)&item, 0x10C);
+		GetPropertyString(bag, (cRZString *)&item, 0x10C);
 		vp->push_back(*(cRZString *)&item);
-		GetPropString(bag, (cRZString *)&item, 0x10D);
+		GetPropertyString(bag, (cRZString *)&item, 0x10D);
 		vp->push_back(*(cRZString *)&item);
-		GetPropString(bag, (cRZString *)&item, 0x10E);
+		GetPropertyString(bag, (cRZString *)&item, 0x10E);
 		vp->push_back(*(cRZString *)&item);
-		GetPropString(bag, (cRZString *)&item, 0x10F);
+		GetPropertyString(bag, (cRZString *)&item, 0x10F);
 		vp->push_back(*(cRZString *)&item);
 		cVarObj133_0094C1A4 *var = (cVarObj133_0094C1A4 *)new cVarEmpty_0094C1A4;
 		var->AddRef();
@@ -1653,15 +1653,15 @@ void __cdecl InterpretPropertiesGZWinCommon(cWinObj *win, PropBag *bag, bool app
 	else
 	{
 		uint32_t v;
-		if (GetPropUInt(bag, 0xF01B, &v))
+		if (GetPropertyUint32(bag, 0xF01B, &v))
 			win->SetFlagBit(2, v != 0);
-		if (GetPropUInt(bag, 0xF01F, &v))
+		if (GetPropertyUint32(bag, 0xF01F, &v))
 			win->SetFlagBit(0x10000, v != 0);
-		if (GetPropUInt(bag, 0xF020, &v))
+		if (GetPropertyUint32(bag, 0xF020, &v))
 			win->SetFlagBit(0x20000, v != 0);
-		if (GetPropUInt(bag, 0xF021, &v))
+		if (GetPropertyUint32(bag, 0xF021, &v))
 			win->SetFlagBit(0x40000, v != 0);
-		if (GetPropUInt(bag, 0xF022, &v))
+		if (GetPropertyUint32(bag, 0xF022, &v))
 			win->SetFlagBit(0x100000, v != 0);
 	}
 }
@@ -1671,10 +1671,10 @@ bool cHostF72_0094C1A4::SetParameters(PropBag *bag)
 {
 	uint32_t clsid = 0;
 	tApplyFn fn;
-	if (GetPropUInt(bag, 0xFFFFFFFF, &clsid) && clsid != 0)
+	if (GetPropertyUint32(bag, 0xFFFFFFFF, &clsid) && clsid != 0)
 	{
 		uint32_t iid = 0;
-		if (!GetPropUInt(bag, 0xFFFFFFFE, &iid))
+		if (!GetPropertyUint32(bag, 0xFFFFFFFE, &iid))
 		{
 			MapNode_0094C1A4 *n = gIdMap_0094C1A4.Find(&clsid);
 			if (n != gIdMap_0094C1A4.header)
@@ -1740,13 +1740,13 @@ void ApplyControlProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 			cBrowserString caption;
 			caption.Construct();
 			uint32_t w;
-			if (GetPropUInt(bag, 0xF000, &w))
+			if (GetPropertyUint32(bag, 0xF000, &w))
 			{
 				t->SetText(RZGetBtnSvc()->GetText(w));
 				SetCaptionId(win, w, 0);
 			}
-			else if (GetPropString(bag, (cRZString *)&caption, 0xF000))
-				SetCaptionString(win, (cRZString *)&caption, 0);
+			else if (GetPropertyString(bag, (cRZString *)&caption, 0xF000))
+				SetGZWinFont(win, (cRZString *)&caption, 0);
 			else
 			{
 				cRZString key("main9");
@@ -1755,23 +1755,23 @@ void ApplyControlProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 			}
 			uint32_t a;
 			uint32_t b;
-			if (GetPropColor(bag, 0xF00F, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&w))
+			if (GetPropertyColor(bag, 0xF00F, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&w))
 				t->SetColorA(0, RZGetGfxSys()->MakeColor(a, b, w));
-			if (GetPropColor(bag, 0xF010, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&w))
+			if (GetPropertyColor(bag, 0xF010, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&w))
 				t->SetColorA(1, RZGetGfxSys()->MakeColor(a, b, w));
-			if (GetPropColor(bag, 0xF011, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&w))
+			if (GetPropertyColor(bag, 0xF011, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&w))
 				t->SetColorA(2, RZGetGfxSys()->MakeColor(a, b, w));
-			if (GetPropColor(bag, 0xE03, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&w))
+			if (GetPropertyColor(bag, 0xE03, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&w))
 				t->SetColorB(0, RZGetGfxSys()->MakeColor(a, b, w));
-			if (GetPropColor(bag, 0xE04, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&w))
+			if (GetPropertyColor(bag, 0xE04, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&w))
 				t->SetColorB(1, RZGetGfxSys()->MakeColor(a, b, w));
-			if (GetPropColor(bag, 0xE05, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&w))
+			if (GetPropertyColor(bag, 0xE05, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&w))
 				t->SetColorB(2, RZGetGfxSys()->MakeColor(a, b, w));
-			if (GetPropColor(bag, 0xE06, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&w))
+			if (GetPropertyColor(bag, 0xE06, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&w))
 				t->SetColorB(3, RZGetGfxSys()->MakeColor(a, b, w));
-			if (GetPropColor(bag, 0xE07, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&w))
+			if (GetPropertyColor(bag, 0xE07, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&w))
 				t->SetColorC(RZGetGfxSys()->MakeColor(a, b, w));
-			if (GetPropUInt(bag, 0xE08, &w))
+			if (GetPropertyUint32(bag, 0xE08, &w))
 			{
 				uint32_t m = w;
 				if (m > 0xFF)
@@ -1780,10 +1780,10 @@ void ApplyControlProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 				t->SetAlpha((float)w * (1.0f / 255.0f));
 			}
 			w = 0;
-			if (GetPropUInt(bag, 0xE00, &w))
+			if (GetPropertyUint32(bag, 0xE00, &w))
 				t->SetFlagA(w != 0);
 			w = 0;
-			if (GetPropUInt(bag, 0xF005, &w))
+			if (GetPropertyUint32(bag, 0xF005, &w))
 			{
 				switch (w)
 				{
@@ -1794,7 +1794,7 @@ void ApplyControlProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 			}
 			cBrowserString margins;
 			margins.Construct();
-			if (GetPropString(bag, (cRZString *)&margins, 0xF004))
+			if (GetPropertyString(bag, (cRZString *)&margins, 0xF004))
 			{
 				uint32_t commas = 0;
 				uint32_t i = 0;
@@ -1831,20 +1831,20 @@ void ApplyControlProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 			int hi;
 			{
 				uint32_t x;
-				if (GetPropUInt(bag, 0xE09, &x))
+				if (GetPropertyUint32(bag, 0xE09, &x))
 					t->SetX(x);
 			}
 			{
 				uint32_t x;
-				if (GetPropUInt(bag, 0x400, &x))
+				if (GetPropertyUint32(bag, 0x400, &x))
 					t->SetFlagB(x != 0);
 			}
 			{
 				uint32_t x;
-				if (GetPropUInt(bag, 0xE0A, &x))
+				if (GetPropertyUint32(bag, 0xE0A, &x))
 					t->SetY(x);
 			}
-			if (GetPropInt2(bag, 0xE0B, &lo, &hi))
+			if (GetPropertyCoords(bag, 0xE0B, &lo, &hi))
 				t->SetSpan(lo, hi - lo);
 		}
 	}
@@ -1895,42 +1895,42 @@ void InterpretPropertiesSC3WinGen(cWinObj *win, PropBag *bag, bool apply)
 		if (apply)
 		{
 			int x,y;
-			if (GetPropUInt(bag, 0x10004, &v))
+			if (GetPropertyUint32(bag, 0x10004, &v))
 				target->SetFlag(1, v != 0);
-			if (GetPropUInt(bag, 0x10005, &v))
+			if (GetPropertyUint32(bag, 0x10005, &v))
 				target->SetFlag(2, v != 0);
-			if (GetPropUInt(bag, 0x10006, &v))
+			if (GetPropertyUint32(bag, 0x10006, &v))
 				target->SetFlag(4, v != 0);
-			if (GetPropUInt(bag, 0x10007, &v))
+			if (GetPropertyUint32(bag, 0x10007, &v))
 				target->SetFlag(0x10, v != 0);
-			if (GetPropUInt(bag, 0x10008, &v))
+			if (GetPropertyUint32(bag, 0x10008, &v))
 				target->SetFlag(0x20, v != 0);
-			if (GetPropUInt(bag, 0x10009, &v))
+			if (GetPropertyUint32(bag, 0x10009, &v))
 				target->SetFlag(0x40, v != 0);
-			if (GetPropUInt(bag, 0x1000A, &v))
+			if (GetPropertyUint32(bag, 0x1000A, &v))
 				target->SetFlag(0x100, v != 0);
-			if (GetPropUInt(bag, 0x1000B, &v))
+			if (GetPropertyUint32(bag, 0x1000B, &v))
 				target->SetFlag(0x200, v != 0);
-			if (GetPropUInt(bag, 0x1000C, &v))
+			if (GetPropertyUint32(bag, 0x1000C, &v))
 				target->SetFlag(0x400, v != 0);
-			if (GetPropUInt(bag, 0x1000D, &v))
+			if (GetPropertyUint32(bag, 0x1000D, &v))
 				target->SetFlag(0x1000, v == 0);
-			if (GetPropUInt(bag, 0xF00D, &v))
+			if (GetPropertyUint32(bag, 0xF00D, &v))
 				target->SetFlag(0x2000, v == 0);
-			if (GetPropUInt(bag, 0xF019, &v))
+			if (GetPropertyUint32(bag, 0xF019, &v))
 				target->SetFlag(0x4000, v == 0);
-			if (GetPropUInt(bag, 0x1000E, &v))
+			if (GetPropertyUint32(bag, 0x1000E, &v))
 				target->SetFlag(0x8000, v == 0);
-			if (GetPropUInt(bag, 0x1000F, &v))
+			if (GetPropertyUint32(bag, 0x1000F, &v))
 				target->SetFlag(0x10000, v != 0);
-			{uint32_t w; if (GetPropUInt(bag,0x10000,&w)) target->SetValue(w);}
+			{uint32_t w; if (GetPropertyUint32(bag,0x10000,&w)) target->SetValue(w);}
 			cBrowserString text; text.Construct();
 			{uint32_t A,B;
-			if (GetPropString(bag, (cRZString *)&text, 0xF016) && sscanf(text.Str().c_str(), "{%x,%x}", &A, &B) == 2)
+			if (GetPropertyString(bag, (cRZString *)&text, 0xF016) && sscanf(text.Str().c_str(), "{%x,%x}", &A, &B) == 2)
 			{
-				cImgObj *img = LoadImg(A, B);
+				cImgObj *img = LoadBuffer(A, B);
 				v = 0;
-				GetPropUInt(bag, 0x10001, &v);
+				GetPropertyUint32(bag, 0x10001, &v);
 				if (img)
 				{
 					uint32_t mode = 1;
@@ -1946,13 +1946,13 @@ void InterpretPropertiesSC3WinGen(cWinObj *win, PropBag *bag, bool apply)
 				key.group = A;
 				key.instance = B;
 				key.type = 0x856DDBAC;
-				SetParamKey(win, 0xAB428C5D, &key);
-				SetParamPair(win, A, B, 0);
+				SetResourceKeyParam(win, 0xAB428C5D, &key);
+				SetGZWinImage(win, A, B, 0);
 				if (img)
 					img->Release();
 			}
 }
-			if (GetPropInt2(bag, 0xF004, &x, &y))
+			if (GetPropertyCoords(bag, 0xF004, &x, &y))
 				target->SetPair(x, y);
 			target->SetHook(new cSndHookF62_0094C1A4);
 			text.Destroy();
@@ -2045,7 +2045,7 @@ void ApplyOProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 			uint32_t c;
 			{
 				uint32_t u;
-				if (GetPropUInt(bag, 0x1000, &u))
+				if (GetPropertyUint32(bag, 0x1000, &u))
 				{
 					switch (u)
 					{
@@ -2057,28 +2057,28 @@ void ApplyOProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 			}
 			{
 				uint32_t f;
-				if (GetPropUInt(bag, 0xF019, &f))
+				if (GetPropertyUint32(bag, 0xF019, &f))
 					t->SetFlag(1, f != 0);
-				if (GetPropUInt(bag, 0xF00D, &f))
+				if (GetPropertyUint32(bag, 0xF00D, &f))
 					t->SetFlag(2, f != 0);
-				if (GetPropUInt(bag, 0x1001, &f))
+				if (GetPropertyUint32(bag, 0x1001, &f))
 					t->SetFlag(0x1000, f != 0);
-				if (GetPropUInt(bag, 0x1002, &f))
+				if (GetPropertyUint32(bag, 0x1002, &f))
 					t->SetFlag(0x2000, f != 0);
-				if (GetPropUInt(bag, 0x1003, &f))
+				if (GetPropertyUint32(bag, 0x1003, &f))
 					t->SetFlag(0x4000, f != 0);
 			}
 			cBrowserString caption;
 			caption.Construct();
 			{
 				uint32_t u;
-				if (GetPropUInt(bag, 0xF000, &u))
+				if (GetPropertyUint32(bag, 0xF000, &u))
 				{
 					t->SetText(RZGetBtnSvc()->GetText(u));
 					SetCaptionId(win, u, 0);
 				}
-				else if (GetPropString(bag, (cRZString *)&caption, 0xF000))
-					SetCaptionString(win, (cRZString *)&caption, 0);
+				else if (GetPropertyString(bag, (cRZString *)&caption, 0xF000))
+					SetGZWinFont(win, (cRZString *)&caption, 0);
 				else
 				{
 					cRZString key("main9");
@@ -2086,33 +2086,33 @@ void ApplyOProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 					t->SetText(RZGetBtnSvc()->GetText(id));
 				}
 			}
-			if (GetPropColor(bag, 0xF00F, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0xF00F, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 				t->SetColor(0, RZGetGfxSys()->MakeColor(a, b, c));
-			if (GetPropColor(bag, 0xF010, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0xF010, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 				t->SetColor(2, RZGetGfxSys()->MakeColor(a, b, c));
-			if (GetPropColor(bag, 0xF011, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0xF011, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 				t->SetColor(1, RZGetGfxSys()->MakeColor(a, b, c));
 			cBrowserString imageText;
 			imageText.Construct();
-			if (GetPropString(bag, (cRZString *)&imageText, 0xF016))
+			if (GetPropertyString(bag, (cRZString *)&imageText, 0xF016))
 			{
 				uint32_t u;
 				uint32_t g;
 				sscanf(imageText.Str().c_str(), "{%x,%x}", &u, &g);
-				cImgObj *img = LoadImg(u, g);
+				cImgObj *img = LoadBuffer(u, g);
 				if (img)
 					t->SetImage(img, 0);
 				cResKey3 key;
 				key.group = u;
 				key.instance = g;
 				key.type = 0x856DDBAC;
-				SetParamKey(win, 0x8BD1333A, &key);
-				SetParamPair(win, u, g, 0);
+				SetResourceKeyParam(win, 0x8BD1333A, &key);
+				SetGZWinImage(win, u, g, 0);
 				if (img)
 					img->Release();
 			}
 			uint32_t m;
-			if (GetPropUInt(bag, 0xF015, &m))
+			if (GetPropertyUint32(bag, 0xF015, &m))
 			{
 				switch (m)
 				{
@@ -2122,31 +2122,31 @@ void ApplyOProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 				}
 			}
 			int p, q;
-			if (GetPropInt2(bag, 0xF004, &p, &q))
+			if (GetPropertyCoords(bag, 0xF004, &p, &q))
 				t->SetPair(p, q);
 			bool any = false;
 			uint32_t c0 = 0, c1 = 0, c2 = 0, c3 = 0;
-			if (GetPropColor(bag, 0x1006, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0x1006, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 			{
 				c0 = c1 = c2 = c3 = RZGetGfxSys()->MakeColor(a, b, c);
 				any = true;
 			}
-			if (GetPropColor(bag, 0x1007, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0x1007, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 			{
 				c0 = RZGetGfxSys()->MakeColor(a, b, c);
 				any = true;
 			}
-			if (GetPropColor(bag, 0x1008, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0x1008, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 			{
 				c1 = RZGetGfxSys()->MakeColor(a, b, c);
 				any = true;
 			}
-			if (GetPropColor(bag, 0x1009, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0x1009, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 			{
 				c2 = RZGetGfxSys()->MakeColor(a, b, c);
 				any = true;
 			}
-			if (GetPropColor(bag, 0x100A, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0x100A, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 			{
 				c3 = RZGetGfxSys()->MakeColor(a, b, c);
 				any = true;
@@ -2159,7 +2159,7 @@ void ApplyOProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 		else
 		{
 			int lo, hi;
-			if (GetPropInt2(bag, 0x1004, &lo, &hi))
+			if (GetPropertyCoords(bag, 0x1004, &lo, &hi))
 				t->SetPair10(lo, hi);
 			int v1;
 			if (GetPropSInt(bag, 0x1005, &v1))
@@ -2182,52 +2182,52 @@ void InterpretPropertiesGZWinListBox(cWinObj *win, PropBag *bag, bool apply)
 			uint32_t x = 0;
 			bool b1 = true;
 			bool b0 = false;
-			if (GetPropUInt(bag, 0x402, &x))
+			if (GetPropertyUint32(bag, 0x402, &x))
 				b1 = x == 1;
-			if (GetPropUInt(bag, 0x401, &x))
+			if (GetPropertyUint32(bag, 0x401, &x))
 				b0 = x == 1;
 			t->SetE(b1, b0);
 			cBrowserString caption;
 			caption.Construct();
 			{
 				uint32_t u;
-				if (GetPropUInt(bag, 0xF000, &u))
+				if (GetPropertyUint32(bag, 0xF000, &u))
 				{
 					t->SetCaption(RZGetBtnSvc()->GetText(u));
 					SetCaptionId(win, u, 0);
 				}
-				else if (GetPropString(bag, (cRZString *)&caption, 0xF000))
-					SetCaptionString(win, (cRZString *)&caption, 0);
+				else if (GetPropertyString(bag, (cRZString *)&caption, 0xF000))
+					SetGZWinFont(win, (cRZString *)&caption, 0);
 			}
 			uint32_t a;
 			uint32_t b;
 			uint32_t c;
-			if (GetPropColor(bag, 0xF00F, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0xF00F, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 				t->SetColor(0, RZGetGfxSys()->MakeColor(a, b, c));
-			if (GetPropColor(bag, 0xF010, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0xF010, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 				t->SetColor(1, RZGetGfxSys()->MakeColor(a, b, c));
-			if (GetPropColor(bag, 0xF011, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0xF011, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 				t->SetColor(2, RZGetGfxSys()->MakeColor(a, b, c));
-			if (GetPropColor(bag, 0x408, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0x408, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 				t->SetF(RZGetGfxSys()->MakeColor(a, b, c));
-			if (GetPropUInt(bag, 0xF019, &x))
+			if (GetPropertyUint32(bag, 0xF019, &x))
 				t->SetG(x == 1);
 			cBrowserString pairText;
 			pairText.Construct();
-			if (GetPropString(bag, (cRZString *)&pairText, 0x40B))
+			if (GetPropertyString(bag, (cRZString *)&pairText, 0x40B))
 			{
 				int r1, g1, b1_, r2, g2, b2;
 				if (sscanf(pairText.Str().c_str(), "(%d,%d,%d)(%d,%d,%d)", &r1, &g1, &b1_, &r2, &g2, &b2) == 6)
 					t->SetColors(RZGetGfxSys()->MakeColor(r1, g1, b1_), RZGetGfxSys()->MakeColor(r2, g2, b2));
 			}
-			if (GetPropUInt(bag, 0xF00B, &x))
+			if (GetPropertyUint32(bag, 0xF00B, &x))
 				t->SetH(x == 1);
 			int lo, hi;
-			if (GetPropInt2(bag, 0x500, &lo, &hi))
+			if (GetPropertyCoords(bag, 0x500, &lo, &hi))
 				t->SetI(lo, hi);
-			if (GetPropInt2(bag, 0xF004, &lo, &hi))
+			if (GetPropertyCoords(bag, 0xF004, &lo, &hi))
 				t->SetJ(lo, hi);
-			if (GetPropUInt(bag, 0x504, &x))
+			if (GetPropertyUint32(bag, 0x504, &x))
 				t->SetB(x == 1);
 			pairText.Destroy();
 			caption.Destroy();
@@ -2247,18 +2247,18 @@ void InterpretPropertiesGZWinListBox(cWinObj *win, PropBag *bag, bool apply)
 				}
 			}
 			uint32_t x;
-			if (GetPropUInt(bag, 0x503, &x) && x == 1)
+			if (GetPropertyUint32(bag, 0x503, &x) && x == 1)
 			{
 				t->Fn14();
 				t->Fn16();
 			}
-			if (GetPropUInt(bag, 0x501, &x))
+			if (GetPropertyUint32(bag, 0x501, &x))
 				t->SetA(x, true);
-			if (GetPropUInt(bag, 0x505, &x))
+			if (GetPropertyUint32(bag, 0x505, &x))
 				t->SetC(x);
-			if (GetPropUInt(bag, 0x506, &x))
+			if (GetPropertyUint32(bag, 0x506, &x))
 				t->SetD(x);
-			if (HasProp(bag, 0x304))
+			if (HasProperty(bag, 0x304))
 			{
 				win->SetParam(0xDACF8F9C, new cVarBool(true));
 				t->Fn9();
@@ -2312,29 +2312,29 @@ void ApplyQProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 		if (apply)
 		{
 			uint32_t v;
-			if (GetPropUInt(bag, 0xA00, &v))
+			if (GetPropertyUint32(bag, 0xA00, &v))
 				t->SetFlag(1, v != 0);
-			if (GetPropUInt(bag, 0xA01, &v))
+			if (GetPropertyUint32(bag, 0xA01, &v))
 				t->SetFlag(2, v != 0);
-			if (GetPropUInt(bag, 0xA02, &v))
+			if (GetPropertyUint32(bag, 0xA02, &v))
 				t->SetFlag(4, v != 0);
-			if (GetPropUInt(bag, 0xF00D, &v))
+			if (GetPropertyUint32(bag, 0xF00D, &v))
 				t->SetFlag(0x10, v == 0);
-			if (GetPropUInt(bag, 0xA03, &v))
+			if (GetPropertyUint32(bag, 0xA03, &v))
 				t->SetFlag(0x20, v != 0);
-			if (GetPropUInt(bag, 0xA04, &v))
+			if (GetPropertyUint32(bag, 0xA04, &v))
 				t->SetFlag(0x40, v != 0);
-			if (GetPropUInt(bag, 0xA05, &v))
+			if (GetPropertyUint32(bag, 0xA05, &v))
 				t->SetFlag(0x80, v != 0);
-			if (GetPropUInt(bag, 0xA06, &v))
+			if (GetPropertyUint32(bag, 0xA06, &v))
 				t->SetFlag(0x100, v != 0);
-			if (GetPropUInt(bag, 0xA07, &v))
+			if (GetPropertyUint32(bag, 0xA07, &v))
 				t->SetFlag(0x200, v == 0);
-			if (GetPropUInt(bag, 0xA08, &v))
+			if (GetPropertyUint32(bag, 0xA08, &v))
 				t->SetFlag(0x400, v == 0);
 			uint32_t w;
 			v = 0;
-			if (GetPropUInt(bag, 0xF005, &w))
+			if (GetPropertyUint32(bag, 0xF005, &w))
 			{
 				switch (w)
 				{
@@ -2353,13 +2353,13 @@ void ApplyQProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 			caption.Construct();
 			{
 				uint32_t u;
-				if (GetPropUInt(bag, 0xF000, &u))
+				if (GetPropertyUint32(bag, 0xF000, &u))
 				{
 					t->SetTextId(u);
 					SetCaptionId(win, u, 0);
 				}
-				else if (GetPropString(bag, (cRZString *)&caption, 0xF000))
-					SetCaptionString(win, (cRZString *)&caption, 0);
+				else if (GetPropertyString(bag, (cRZString *)&caption, 0xF000))
+					SetGZWinFont(win, (cRZString *)&caption, 0);
 				else
 				{
 					cRZString key("main9");
@@ -2370,21 +2370,21 @@ void ApplyQProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 			uint32_t a;
 			uint32_t b;
 			uint32_t c;
-			if (GetPropColor(bag, 0xF00F, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0xF00F, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 				t->SetColor(0, RZGetGfxSys()->MakeColor(a, b, c));
-			if (GetPropColor(bag, 0xF010, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0xF010, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 				t->SetColor(4, RZGetGfxSys()->MakeColor(a, b, c));
-			if (GetPropColor(bag, 0xF011, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0xF011, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 				t->SetColor(2, RZGetGfxSys()->MakeColor(a, b, c));
-			if (GetPropColor(bag, 0xF012, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0xF012, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 				t->SetColor(1, RZGetGfxSys()->MakeColor(a, b, c));
-			if (GetPropColor(bag, 0xF013, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0xF013, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 				t->SetColor(5, RZGetGfxSys()->MakeColor(a, b, c));
-			if (GetPropColor(bag, 0xF014, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
+			if (GetPropertyColor(bag, 0xF014, (uint8_t *)&a, (uint8_t *)&b, (uint8_t *)&c))
 				t->SetColor(3, RZGetGfxSys()->MakeColor(a, b, c));
 			cBrowserString text;
 			text.Construct();
-			if (GetPropString(bag, (cRZString *)&text, 0xF004))
+			if (GetPropertyString(bag, (cRZString *)&text, 0xF004))
 			{
 				uint32_t commas = 0;
 				uint32_t i = 0;
@@ -2412,12 +2412,12 @@ void ApplyQProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 					t->SetInsets(p, q, r, u);
 				}
 			}
-			if (GetPropString(bag, (cRZString *)&text, 0xF016))
+			if (GetPropertyString(bag, (cRZString *)&text, 0xF016))
 			{
 				uint32_t g;
 				uint32_t h;
 				sscanf(text.Str().c_str(), "{%x,%x}", &g, &h);
-				cImgObj *img = LoadImg(g, h);
+				cImgObj *img = LoadBuffer(g, h);
 				if (img)
 				{
 					cRect16_0094C1A4 rc = *(const cRect16_0094C1A4 *)img->GetDefaultRect();
@@ -2430,16 +2430,16 @@ void ApplyQProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 					key.group = g;
 					key.instance = h;
 					key.type = 0x856DDBAC;
-					SetParamKey(win, 0x2B343BEC, &key);
+					SetResourceKeyParam(win, 0x2B343BEC, &key);
 				}
-				SetParamPair(win, g, h, 0);
+				SetGZWinImage(win, g, h, 0);
 				if (img)
 					img->Release();
 			}
 			else
 				t->SetImage(v, 0, 0);
 			uint32_t md;
-			if (GetPropUInt(bag, 0xF015, &md))
+			if (GetPropertyUint32(bag, 0xF015, &md))
 			{
 				switch (md)
 				{
@@ -2450,37 +2450,37 @@ void ApplyQProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 			}
 			cBrowserString name1;
 			name1.Construct();
-			if (GetPropString(bag, (cRZString *)&name1, 0xA10))
+			if (GetPropertyString(bag, (cRZString *)&name1, 0xA10))
 				t->SetName((cRZString *)&name1);
 			cBrowserString name2;
 			name2.Construct();
-			if (GetPropString(bag, (cRZString *)&name2, 0xA12))
+			if (GetPropertyString(bag, (cRZString *)&name2, 0xA12))
 			{
 				uint32_t g2;
 				uint32_t h2;
 				sscanf(name2.Str().c_str(), "{%x,%x}", &g2, &h2);
 				cBrowserString nm;
 				nm.Construct();
-				if (NameOfImage(g2, h2, (cRZString *)&nm))
+				if (LoadStringA(g2, h2, (cRZString *)&nm))
 					t->SetName((cRZString *)&nm);
 				cResKey3 key;
 				key.group = g2;
 				key.instance = h2;
 				key.type = 0x2026960B;
-				SetParamKey(win, 0x2B340FFE, &key);
+				SetResourceKeyParam(win, 0x2B340FFE, &key);
 				nm.Destroy();
 			}
 			int lo, hi;
-			if (GetPropInt2(bag, 0xA11, &lo, &hi))
+			if (GetPropertyCoords(bag, 0xA11, &lo, &hi))
 				t->SetPairC(lo, hi);
 			uint32_t cx;
-			if (GetPropUInt(bag, 0xA18, &cx))
+			if (GetPropertyUint32(bag, 0xA18, &cx))
 				t->SetColorX(cx);
 			else
 				t->SetColorX(0x1000000);
 			cBrowserString name3;
 			name3.Construct();
-			if (GetPropString(bag, (cRZString *)&name3, 0xA19))
+			if (GetPropertyString(bag, (cRZString *)&name3, 0xA19))
 			{
 				uint32_t g3;
 				uint32_t h3;
@@ -2493,7 +2493,7 @@ void ApplyQProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 			}
 			else
 				t->SetInstance(0, 0);
-			if (GetPropString(bag, (cRZString *)&name3, 0xA1A))
+			if (GetPropertyString(bag, (cRZString *)&name3, 0xA1A))
 			{
 				uint32_t g4;
 				uint32_t h4;
@@ -2515,7 +2515,7 @@ void ApplyQProps_0094C1A4(cWinObj *win, PropBag *bag, bool apply)
 		else
 		{
 			uint32_t v;
-			if (GetPropUInt(bag, 0xA02, &v))
+			if (GetPropertyUint32(bag, 0xA02, &v))
 				t->SetFlag(4, v != 0);
 		}
 	}
@@ -2584,7 +2584,7 @@ template<int N> struct cF162Anchor_0094C1A4
 {
 	static __declspec(noinline) bool Run(PropBag *bag, cRZString *s)
 	{
-		NameOfImage(0, 0, s);
+		LoadStringA(0, 0, s);
 		ApplyFlagTable((const FlagEnt_0094C1A4 *)0, bag, 0);
 		return true;
 	}
@@ -2598,19 +2598,19 @@ void InterpretPropertiesGZWinTextTicker(cWinObj *win, PropBag *bag, bool apply)
 	if (win->QueryInterface(0x032F0B3C, label.AsPPVoid()) && apply)
 	{
 		uint32_t x, y;
-		if (GetPropUInt(bag, 0x1200, &x))
+		if (GetPropertyUint32(bag, 0x1200, &x))
 			label->SetX(x);
-		if (GetPropUInt(bag, 0x1201, &y))
+		if (GetPropertyUint32(bag, 0x1201, &y))
 			label->SetY(y);
 		uint32_t captionId;
 		cRZString caption;
-		if (GetPropUInt(bag, 0xF000, &captionId))
+		if (GetPropertyUint32(bag, 0xF000, &captionId))
 		{
 			label->SetCaption(RZGetBtnSvc()->GetText(captionId));
 			SetCaptionId(win, captionId, 0);
 		}
-		else if (GetPropString(bag, &caption, 0xF000))
-			SetCaptionString(win, &caption, 0);
+		else if (GetPropertyString(bag, &caption, 0xF000))
+			SetGZWinFont(win, &caption, 0);
 		else
 		{
 			cRZString key("main9");
@@ -2665,14 +2665,14 @@ void InterpretPropertiesGZWinTextTicker(cWinObj *win, PropBag *bag, bool apply)
 }
 #pragma code_seg()
 static __declspec(noinline) bool SetCaptionId(cWinObj *win, uint32_t id, uint32_t index);
-static __declspec(noinline) bool SetCaptionString(cWinObj *win, const cRZString *text, uint32_t index);
-static __declspec(noinline) cImgObj *LoadImg(uint32_t group, uint32_t instance);
+static __declspec(noinline) bool SetGZWinFont(cWinObj *win, const cRZString *text, uint32_t index);
+static __declspec(noinline) cImgObj *LoadBuffer(uint32_t group, uint32_t instance);
 #pragma code_seg()
-static __declspec(noinline) bool GetPropUInt(PropBag *bag, uint32_t id, uint32_t *out);
-static __declspec(noinline) bool GetPropString(PropBag *bag, cRZString *out, uint32_t id);
-static __declspec(noinline) bool GetPropColor(PropBag *bag, uint32_t id, uint8_t *a, uint8_t *b, uint8_t *c);
+static __declspec(noinline) bool GetPropertyUint32(PropBag *bag, uint32_t id, uint32_t *out);
+static __declspec(noinline) bool GetPropertyString(PropBag *bag, cRZString *out, uint32_t id);
+static __declspec(noinline) bool GetPropertyColor(PropBag *bag, uint32_t id, uint8_t *a, uint8_t *b, uint8_t *c);
 #pragma code_seg(".text$0094C1DA")
-static __declspec(noinline) bool SetParamPair(cWinObj *win, uint32_t a, uint32_t b, uint32_t index)
+static __declspec(noinline) bool SetGZWinImage(cWinObj *win, uint32_t a, uint32_t b, uint32_t index)
 {
 	uint32_t pair[2];
 	pair[0] = a;
@@ -2744,18 +2744,18 @@ public:
 };
 #define APPLY_UINT(id, statement) \
 	{ \
-		if (GetPropUInt(bag, id, &value)) \
+		if (GetPropertyUint32(bag, id, &value)) \
 			statement; \
 	}
 #define PROPERTY_COLOR RZGetGfxSys()->MakeColor(red, green, blue)
 #define APPLY_COLOR(id, statement) \
 	{ \
-		if (GetPropColor(bag, id, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue)) \
+		if (GetPropertyColor(bag, id, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue)) \
 			statement; \
 	}
 #define APPLY_MODE4(firstId, target, id, last) \
 	{ \
-		if (GetPropUInt(bag, id, &value)) \
+		if (GetPropertyUint32(bag, id, &value)) \
 		{ \
 			switch (value) \
 			{ \
@@ -2769,13 +2769,13 @@ public:
 // one text of the browser: caption (by id or as a string), six colours, style
 #define APPLY_TEXT(firstId, index, SetText, SetColor, SetStyle) \
 	{ \
-		if (GetPropUInt(bag, firstId, &value)) \
+		if (GetPropertyUint32(bag, firstId, &value)) \
 		{ \
 			browser->SetText(RZGetBtnSvc()->GetText(value)); \
 			SetCaptionId(win, value, index); \
 		} \
-		else if (GetPropString(bag, &caption, firstId)) \
-			SetCaptionString(win, &caption, index); \
+		else if (GetPropertyString(bag, &caption, firstId)) \
+			SetGZWinFont(win, &caption, index); \
 	} \
 	APPLY_COLOR(firstId + 1, browser->SetColor(0, PROPERTY_COLOR)) \
 	APPLY_COLOR(firstId + 2, browser->SetColor(1, PROPERTY_COLOR)) \
@@ -2784,7 +2784,7 @@ public:
 	APPLY_COLOR(firstId + 5, browser->SetColor(4, PROPERTY_COLOR)) \
 	APPLY_COLOR(firstId + 6, browser->SetColor(5, PROPERTY_COLOR)) \
 	{ \
-		if (GetPropUInt(bag, firstId + 7, &value)) \
+		if (GetPropertyUint32(bag, firstId + 7, &value)) \
 		{ \
 			switch (value) \
 			{ \
@@ -2803,15 +2803,15 @@ void InterpretPropertiesGZWinFileBrowser_0094C1DA(cWinObj *win, PropBag *bag, bo
 	if (win->QueryInterface(0x3AA52E64, browser.AsPPVoid()) && apply)
 	{
 		cRZString text;
-		if (GetPropString(bag, &text, 0x1301))
+		if (GetPropertyString(bag, &text, 0x1301))
 			browser->SetPath(&text);
 		cRZString firstLabel;
 		cRZString secondLabel;
-		GetPropString(bag, &firstLabel, 0x1306);
-		GetPropString(bag, &secondLabel, 0x1307);
+		GetPropertyString(bag, &firstLabel, 0x1306);
+		GetPropertyString(bag, &secondLabel, 0x1307);
 		uint32_t value;
 		{
-			if (GetPropUInt(bag, 0x1305, &value))
+			if (GetPropertyUint32(bag, 0x1305, &value))
 			{
 				switch (value)
 				{
@@ -2827,7 +2827,7 @@ void InterpretPropertiesGZWinFileBrowser_0094C1DA(cWinObj *win, PropBag *bag, bo
 		APPLY_MODE4(0x1308, secondColumn, 0x130D, 3)
 		browser->SetColumnModes(firstColumn, secondColumn);
 		{
-			if (GetPropUInt(bag, 0x1312, &value))
+			if (GetPropertyUint32(bag, 0x1312, &value))
 			{
 				switch (value)
 				{
@@ -2867,21 +2867,21 @@ void InterpretPropertiesGZWinFileBrowser_0094C1DA(cWinObj *win, PropBag *bag, bo
 		APPLY_COLOR(0x133B, firstColor = PROPERTY_COLOR)
 		APPLY_COLOR(0x133C, secondColor = PROPERTY_COLOR)
 		browser->SetColors(firstColor, secondColor);
-		if (GetPropString(bag, &text, 0x133D))
+		if (GetPropertyString(bag, &text, 0x133D))
 			browser->SetText_0x134(&text);
 		APPLY_UINT(0x133E, browser->SetValue_0x144(value))
 		APPLY_COLOR(0x133F, browser->SetColor_0x14c(PROPERTY_COLOR))
 		APPLY_UINT(0x1341, browser->SetFlag_0x15c(value != 0))
 		APPLY_UINT(0xF019, browser->SetFlag_0x13c(value != 0))
-		if (GetPropString(bag, &text, 0x1340))
+		if (GetPropertyString(bag, &text, 0x1340))
 		{
 			uint32_t group, instance;
 			if (sscanf(text.c_str(), "{%x,%x}", &group, &instance) == 2)
 			{
-				cImgObj *image = LoadImg(group, instance);
+				cImgObj *image = LoadBuffer(group, instance);
 				if (image)
 					browser->SetImage(image);
-				SetParamPair(win, group, instance, 0);
+				SetGZWinImage(win, group, instance, 0);
 				if (image)
 					image->Release();
 			}
@@ -2898,8 +2898,8 @@ void InterpretPropertiesGZWinFileBrowser_0094C1DA(cWinObj *win, PropBag *bag, bo
 					uint32_t group, instance;
 					if (sscanf(text.c_str(), "{%x,%x}", &group, &instance) == 2)
 					{
-						image = LoadImg(group, instance);
-						SetParamPair(win, group, instance, i + 1);
+						image = LoadBuffer(group, instance);
+						SetGZWinImage(win, group, instance, i + 1);
 					}
 					browser->SetTypeImage(&name, image, slot, 0);
 					if (image)
@@ -3131,25 +3131,25 @@ void InterpretPropertiesGZWinGrid(cWinObj *win, PropBag *bag, bool apply)
 	{
 		{
 			uint8_t red, green, blue;
-			if (GetPropColor(bag, 0x1601, &red, &green, &blue))
+			if (GetPropertyColor(bag, 0x1601, &red, &green, &blue))
 				grid->SetDefaultFontColor(grid->AsIGZWin()->MakeColor(red, green, blue), 0);
 		}
 		cGridString fontName;
 		uint32_t fontId;
-		if (GetPropUInt(bag, 0xF000, &fontId))
+		if (GetPropertyUint32(bag, 0xF000, &fontId))
 		{
 			grid->SetDefaultFont(RZGetBtnSvc()->GetText(fontId));
 			SetCaptionId(win, fontId, 0);
 		}
-		else if (GetPropString(bag, reinterpret_cast<cRZString *>(&fontName), 0xF000))
-			SetCaptionString(win, reinterpret_cast<cRZString *>(&fontName), 0);
+		else if (GetPropertyString(bag, reinterpret_cast<cRZString *>(&fontName), 0xF000))
+			SetGZWinFont(win, reinterpret_cast<cRZString *>(&fontName), 0);
 		else
 			grid->SetDefaultFont(RZGetBtnSvc()->GetText(0x68963C4C));
 		int alignment;
 		if (GetPropSInt(bag, 0x1602, &alignment))
 			grid->SetDefaultTextAlignment(alignment);
 		uint32_t wrap = 0;
-		if (GetPropUInt(bag, 0x1603, &wrap))
+		if (GetPropertyUint32(bag, 0x1603, &wrap))
 		{
 			if (wrap)
 				grid->SetDefaultTextWrapping(true);
@@ -3159,7 +3159,7 @@ void InterpretPropertiesGZWinGrid(cWinObj *win, PropBag *bag, bool apply)
 		else
 			grid->SetDefaultTextWrapping(false);
 		int gutters[4];
-		if (GetPropInt4(bag, 0xF004, gutters))
+		if (GetPropertyRect(bag, 0xF004, gutters))
 			grid->SetGutters(gutters[0], gutters[1], gutters[2], gutters[3]);
 		else
 			grid->SetGutters(0, 0, 0, 0);
@@ -3169,9 +3169,9 @@ void InterpretPropertiesGZWinGrid(cWinObj *win, PropBag *bag, bool apply)
 		GetPropSInt(bag, 0x1606, &selectionRule);
 		grid->SetSelectionRules(selectionColumns, selectionRule);
 		uint32_t outline = 0;
-		GetPropUInt(bag, 0x1616, &outline);
+		GetPropertyUint32(bag, 0x1616, &outline);
 		uint8_t red = 0, green = 0, blue = 0;
-		GetPropColor(bag, 0x1604, &red, &green, &blue);
+		GetPropertyColor(bag, 0x1604, &red, &green, &blue);
 		grid->SetOutlineUse(outline == 1, grid->AsIGZWin()->MakeColor(red, green, blue));
 		int columnWidth = 100;
 		int rowHeight = 20;
@@ -3180,7 +3180,7 @@ void InterpretPropertiesGZWinGrid(cWinObj *win, PropBag *bag, bool apply)
 		GetPropSInt(bag, 0x1608, &rowHeight);
 		grid->SetDefaultRowHeight(rowHeight);
 		uint32_t headers;
-		GetPropUInt(bag, 0x1609, &headers);
+		GetPropertyUint32(bag, 0x1609, &headers);
 		switch (headers)
 		{
 		case 0: grid->EnableHeaders(true, true); break;
@@ -3271,7 +3271,7 @@ void InterpretPropertiesGZWinGrid(cWinObj *win, PropBag *bag, bool apply)
 						cell.instance = instance;
 						if (flags & 0x2000)
 						{
-							cImgObj *image = LoadImg(cell.group, cell.instance);
+							cImgObj *image = LoadBuffer(cell.group, cell.instance);
 							if (image)
 							{
 								grid->SetCellBitmap(column, row, image, 1);
@@ -3281,7 +3281,7 @@ void InterpretPropertiesGZWinGrid(cWinObj *win, PropBag *bag, bool apply)
 						else if (flags & 0x10000)
 						{
 							cGridString imageName;
-							if (NameOfImage(cell.group, cell.instance, reinterpret_cast<cRZString *>(&imageName)))
+							if (LoadStringA(cell.group, cell.instance, reinterpret_cast<cRZString *>(&imageName)))
 							{
 								if (flags & 0x80000)
 									grid->SetCellTextValue(column, row, imageName.ToChar(), imageName.Strlen(), 1, true);
@@ -3366,10 +3366,10 @@ void InterpretPropertiesGZWinGrid(cWinObj *win, PropBag *bag, bool apply)
 	{
 		uint8_t red, green, blue;
 		red = green = blue = 0;
-		GetPropColor(bag, 0x1623, &red, &green, &blue);
+		GetPropertyColor(bag, 0x1623, &red, &green, &blue);
 		uint32_t firstColor = grid->AsIGZWin()->MakeColor(red, green, blue);
 		red = green = blue = 0;
-		GetPropColor(bag, 0x1624, &red, &green, &blue);
+		GetPropertyColor(bag, 0x1624, &red, &green, &blue);
 		// (made before the grid pointer is read again for the last call)
 		uint32_t secondColor = grid->AsIGZWin()->MakeColor(red, green, blue);
 		grid->SetGridColors(firstColor, secondColor);
@@ -3486,54 +3486,54 @@ void InterpretPropertiesGZWinOptGrp(cWinObj *win, PropBag *bag, bool apply)
 		{
 			{
 				uint32_t value;
-				if (GetPropUInt(bag, 0xF00, &value))
+				if (GetPropertyUint32(bag, 0xF00, &value))
 					group->SetOptGrpFlag(1, value == 1);
-				if (GetPropUInt(bag, 0xF01, &value))
+				if (GetPropertyUint32(bag, 0xF01, &value))
 					group->SetOptGrpFlag(2, value == 1);
-				if (GetPropUInt(bag, 0xF02, &value))
+				if (GetPropertyUint32(bag, 0xF02, &value))
 					group->SetOptGrpFlag(4, value == 1);
-				if (GetPropUInt(bag, 0xF019, &value))
+				if (GetPropertyUint32(bag, 0xF019, &value))
 					group->SetOptGrpFlag(8, value == 1);
 			}
 			int spacingX, spacingY;
-			if (GetPropInt2(bag, 0xF004, &spacingX, &spacingY))
+			if (GetPropertyCoords(bag, 0xF004, &spacingX, &spacingY))
 				group->SetGutters(spacingX, spacingY);
 			cOptString caption;
 			{
 				uint32_t value;
-				if (GetPropUInt(bag, 0xF03, &value))
+				if (GetPropertyUint32(bag, 0xF03, &value))
 				{
 					group->SetLabelFont(RZGetBtnSvc()->GetText(value));
 					SetCaptionId(win, value, 0);
 				}
-				else if (GetPropString(bag, reinterpret_cast<cRZString *>(&caption), 0xF03))
-					SetCaptionString(win, reinterpret_cast<cRZString *>(&caption), 0);
-				if (GetPropUInt(bag, 0xF04, &value))
+				else if (GetPropertyString(bag, reinterpret_cast<cRZString *>(&caption), 0xF03))
+					SetGZWinFont(win, reinterpret_cast<cRZString *>(&caption), 0);
+				if (GetPropertyUint32(bag, 0xF04, &value))
 				{
 					group->SetBtnFont(RZGetBtnSvc()->GetText(value));
 					SetCaptionId(win, value, 1);
 				}
-				else if (GetPropString(bag, reinterpret_cast<cRZString *>(&caption), 0xF04))
-					SetCaptionString(win, reinterpret_cast<cRZString *>(&caption), 1);
+				else if (GetPropertyString(bag, reinterpret_cast<cRZString *>(&caption), 0xF04))
+					SetGZWinFont(win, reinterpret_cast<cRZString *>(&caption), 1);
 			}
 			uint32_t red, green, blue;
-			if (GetPropColor(bag, 0xF05, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
+			if (GetPropertyColor(bag, 0xF05, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
 				group->SetFontColor(0, RZGetGfxSys()->MakeColor(red, green, blue));
-			if (GetPropColor(bag, 0xF06, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
+			if (GetPropertyColor(bag, 0xF06, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
 				group->SetFontColor(1, RZGetGfxSys()->MakeColor(red, green, blue));
-			if (GetPropColor(bag, 0xF07, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
+			if (GetPropertyColor(bag, 0xF07, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
 				group->SetFontColor(2, RZGetGfxSys()->MakeColor(red, green, blue));
-			if (GetPropColor(bag, 0xF08, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
+			if (GetPropertyColor(bag, 0xF08, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
 				group->SetFontColor(3, RZGetGfxSys()->MakeColor(red, green, blue));
-			if (GetPropColor(bag, 0xF09, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
+			if (GetPropertyColor(bag, 0xF09, (uint8_t *)&red, (uint8_t *)&green, (uint8_t *)&blue))
 				group->SetFontColor(4, RZGetGfxSys()->MakeColor(red, green, blue));
 			cOptString fontKey;
-			if (GetPropString(bag, reinterpret_cast<cRZString *>(&fontKey), 0xF0A))
+			if (GetPropertyString(bag, reinterpret_cast<cRZString *>(&fontKey), 0xF0A))
 			{
 				uint32_t keyGroup, keyInstance;
 				sscanf(fontKey.c_str(), "{%x,%x}", &keyGroup, &keyInstance);
 				cOptString fontName;
-				if (NameOfImage(keyGroup, keyInstance, reinterpret_cast<cRZString *>(&fontName)))
+				if (LoadStringA(keyGroup, keyInstance, reinterpret_cast<cRZString *>(&fontName)))
 					group->AsIGZWin()->SetName(reinterpret_cast<cRZString *>(&fontName));
 				uint32_t key[2];
 				key[0] = keyGroup;
@@ -3541,21 +3541,21 @@ void InterpretPropertiesGZWinOptGrp(cWinObj *win, PropBag *bag, bool apply)
 				win->SetParam(0x4A4AF4AC, new cVarData(key, 8, 0x8000));
 			}
 			cOptString text;
-			if (GetPropString(bag, reinterpret_cast<cRZString *>(&text), 0xF0B))
+			if (GetPropertyString(bag, reinterpret_cast<cRZString *>(&text), 0xF0B))
 			{
 				uint32_t imageGroup, imageInstance;
 				if (sscanf(text.c_str(), "{%x,%x}", &imageGroup, &imageInstance) == 2)
 				{
-					cImgObj *image = LoadImg(imageGroup, imageInstance);
+					cImgObj *image = LoadBuffer(imageGroup, imageInstance);
 					if (image)
 						group->SetBackBMP(image);
-					SetParamPair(win, imageGroup, imageInstance, 0);
+					SetGZWinImage(win, imageGroup, imageInstance, 0);
 					if (image)
 						image->Release();
 				}
 			}
 			int red1, green1, blue1, red2, green2, blue2, red3, green3, blue3, red4, green4, blue4;
-			if (GetPropString(bag, reinterpret_cast<cRZString *>(&text), 0x40B))
+			if (GetPropertyString(bag, reinterpret_cast<cRZString *>(&text), 0x40B))
 			{
 				if (sscanf(text.c_str(), "(%d,%d,%d)(%d,%d,%d)(%d,%d,%d)(%d,%d,%d)", &red1, &green1, &blue1,
 				                      &red2, &green2, &blue2, &red3, &green3, &blue3, &red4, &green4, &blue4) == 12)
@@ -3567,11 +3567,11 @@ void InterpretPropertiesGZWinOptGrp(cWinObj *win, PropBag *bag, bool apply)
 				}
 			}
 			uint32_t fill;
-			if (GetPropUInt(bag, 0xF0C, &fill))
+			if (GetPropertyUint32(bag, 0xF0C, &fill))
 			{
 				if (fill == 0xF0E)
 				{
-					if (GetPropUInt(bag, 0xF10, &fill))
+					if (GetPropertyUint32(bag, 0xF10, &fill))
 						group->SetAutoFillType(0, fill);
 				}
 				else
@@ -3601,7 +3601,7 @@ void InterpretPropertiesGZWinOptGrp(cWinObj *win, PropBag *bag, bool apply)
 					cImgObj *image = 0;
 					token = line.SplitToken(":");
 					if (sscanf(token.c_str(), "{%x,%x}", &imageGroup, &imageInstance) == 2)
-						image = LoadImg(imageGroup, imageInstance);
+						image = LoadBuffer(imageGroup, imageInstance);
 					int rect[4] = { 0, 0, 1, 1 };
 					token = line;
 					if (sscanf(token.c_str(), "(%d,%d,%d,%d)", &left, &top, &right, &bottom) == 4)
@@ -3615,7 +3615,7 @@ void InterpretPropertiesGZWinOptGrp(cWinObj *win, PropBag *bag, bool apply)
 					cGroupOption *option = 0;
 					if (group->GetOptBtn(id, &option))
 					{
-						SetParamPair(option->GetWindow(), imageGroup, imageInstance, 0);
+						SetGZWinImage(option->GetWindow(), imageGroup, imageInstance, 0);
 						option->Release();
 						option = 0;
 					}
@@ -3643,9 +3643,9 @@ void InterpretPropertiesGZWinOptGrp(cWinObj *win, PropBag *bag, bool apply)
 				}
 			}
 			uint32_t selected;
-			if (GetPropUInt(bag, 0x501, &selected))
+			if (GetPropertyUint32(bag, 0x501, &selected))
 				group->SetValue(selected);
-			if (HasProp(bag, 0x304))
+			if (HasProperty(bag, 0x304))
 			{
 				win->SetParam(0xDACF8F9C, new cVarBool(true));
 				group->vfn_0x60();
@@ -3672,36 +3672,36 @@ void InterpretPropertiesGZWinTextEdit(cWinObj *win, PropBag *bag, bool apply)
 			text.Construct();
 			{
 				uint32_t u;
-				if (GetPropUInt(bag, 0xF000, &u))
+				if (GetPropertyUint32(bag, 0xF000, &u))
 				{
 					t->SetTextId(u);
 					SetCaptionId(win, u, 0);
 				}
-				else if (GetPropString(bag, (cRZString *)&text, 0xF000))
-					SetCaptionString(win, (cRZString *)&text, 0);
+				else if (GetPropertyString(bag, (cRZString *)&text, 0xF000))
+					SetGZWinFont(win, (cRZString *)&text, 0);
 			}
 			{
 				uint32_t r, g, b;
-				if (GetPropColor(bag, 0xF00F, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+				if (GetPropertyColor(bag, 0xF00F, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 					t->SetColor(0, RZGetGfxSys()->MakeColor(r, g, b));
-				if (GetPropColor(bag, 0xF010, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+				if (GetPropertyColor(bag, 0xF010, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 					t->SetColor(2, RZGetGfxSys()->MakeColor(r, g, b));
-				if (GetPropColor(bag, 0xF011, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+				if (GetPropertyColor(bag, 0xF011, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 					t->SetColor(4, RZGetGfxSys()->MakeColor(r, g, b));
-				if (GetPropColor(bag, 0xF012, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+				if (GetPropertyColor(bag, 0xF012, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 					t->SetColor(1, RZGetGfxSys()->MakeColor(r, g, b));
-				if (GetPropColor(bag, 0xF013, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+				if (GetPropertyColor(bag, 0xF013, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 					t->SetColor(3, RZGetGfxSys()->MakeColor(r, g, b));
-				if (GetPropColor(bag, 0xF014, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+				if (GetPropertyColor(bag, 0xF014, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 					t->SetColor(5, RZGetGfxSys()->MakeColor(r, g, b));
-				if (GetPropColor(bag, 0x407, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+				if (GetPropertyColor(bag, 0x407, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 					t->SetA(RZGetGfxSys()->MakeColor(r, g, b));
-				if (GetPropColor(bag, 0x408, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+				if (GetPropertyColor(bag, 0x408, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 					t->SetB(RZGetGfxSys()->MakeColor(r, g, b));
-				if (GetPropColor(bag, 0x40B, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
+				if (GetPropertyColor(bag, 0x40B, (uint8_t *)&r, (uint8_t *)&g, (uint8_t *)&b))
 				{
 					uint32_t w;
-					GetPropUInt(bag, 0xF019, &w);
+					GetPropertyUint32(bag, 0xF019, &w);
 					bool enabled = w != 0;
 					t->SetD(enabled, RZGetGfxSys()->MakeColor(r, g, b));
 				}
@@ -3710,37 +3710,37 @@ void InterpretPropertiesGZWinTextEdit(cWinObj *win, PropBag *bag, bool apply)
 			uint32_t r, g;
 			{
 				uint32_t w;
-				if (GetPropUInt(bag, 0x409, &w))
+				if (GetPropertyUint32(bag, 0x409, &w))
 					t->SetC(w);
 			}
-			if (GetPropInt2(bag, 0xF004, &p, &q))
+			if (GetPropertyCoords(bag, 0xF004, &p, &q))
 			{
 				t->SetE(p);
 				t->SetF(q);
 			}
 			r = 0;
-			if (GetPropUInt(bag, 0x40C, &r))
+			if (GetPropertyUint32(bag, 0x40C, &r))
 				t->SetG(r == 0);
 			{
 				uint32_t w;
-				if (GetPropUInt(bag, 0x40D, &w))
+				if (GetPropertyUint32(bag, 0x40D, &w))
 					t->SetH(w);
 			}
-			if (GetPropInt2(bag, 0x40E, &p, &q))
+			if (GetPropertyCoords(bag, 0x40E, &p, &q))
 				t->SetI(p, q);
-			if (GetPropUInt(bag, 0x40F, &r))
+			if (GetPropertyUint32(bag, 0x40F, &r))
 				t->SetJ(r);
-			if (GetPropUInt(bag, 0x410, &r))
+			if (GetPropertyUint32(bag, 0x410, &r))
 				t->SetK(r);
 			cBrowserString imageText;
 			imageText.Construct();
-			if (GetPropString(bag, (cRZString *)&imageText, 0x413) && sscanf(imageText.Str().c_str(), "{%x,%x}", &g, &r) == 2)
+			if (GetPropertyString(bag, (cRZString *)&imageText, 0x413) && sscanf(imageText.Str().c_str(), "{%x,%x}", &g, &r) == 2)
 			{
-				cImgObj *img = LoadImg(g, r);
+				cImgObj *img = LoadBuffer(g, r);
 				if (img)
 				{
 					cRZRect rect;
-					if (GetPropInt4(bag, 0x414, (int *)&rect))
+					if (GetPropertyRect(bag, 0x414, (int *)&rect))
 						t->SetImage1(img, reinterpret_cast<const int *>(&rect));
 					else
 						t->SetImage1(img, reinterpret_cast<const int *>(&cRZRect(0, 0, 0, 0)));
@@ -3750,19 +3750,19 @@ void InterpretPropertiesGZWinTextEdit(cWinObj *win, PropBag *bag, bool apply)
 					key.group = g;
 					key.instance = r;
 					key.type = 0x856DDBAC;
-					SetParamKey(win, 0x8B4BFEFC, &key);
+					SetResourceKeyParam(win, 0x8B4BFEFC, &key);
 				}
-				SetParamPair(win, g, r, 0);
+				SetGZWinImage(win, g, r, 0);
 				if (img)
 					img->Release();
 			}
-			if (GetPropString(bag, (cRZString *)&imageText, 0x411) && sscanf(imageText.Str().c_str(), "{%x,%x}", &g, &r) == 2)
+			if (GetPropertyString(bag, (cRZString *)&imageText, 0x411) && sscanf(imageText.Str().c_str(), "{%x,%x}", &g, &r) == 2)
 			{
-				cImgObj *img = LoadImg(g, r);
+				cImgObj *img = LoadBuffer(g, r);
 				if (img)
 				{
 					cRZRect rect;
-					if (GetPropInt4(bag, 0x412, (int *)&rect))
+					if (GetPropertyRect(bag, 0x412, (int *)&rect))
 						t->SetImage2(img, reinterpret_cast<const int *>(&rect));
 					else
 						t->SetImage2(img, reinterpret_cast<const int *>(&cRZRect(0, 0, 0, 0)));
@@ -3772,9 +3772,9 @@ void InterpretPropertiesGZWinTextEdit(cWinObj *win, PropBag *bag, bool apply)
 					key.group = g;
 					key.instance = r;
 					key.type = 0x856DDBAC;
-					SetParamKey(win, 0x8B4BFEFD, &key);
+					SetResourceKeyParam(win, 0x8B4BFEFD, &key);
 				}
-				SetParamPair(win, g, r, 1);
+				SetGZWinImage(win, g, r, 1);
 				if (img)
 					img->Release();
 			}
@@ -3785,7 +3785,7 @@ void InterpretPropertiesGZWinTextEdit(cWinObj *win, PropBag *bag, bool apply)
 		}
 		else
 		{
-			if (HasProp(bag, 0x304))
+			if (HasProperty(bag, 0x304))
 			{
 				win->SetParam(0xDACF8F9C, new cVarBool(true));
 				t->Reset();

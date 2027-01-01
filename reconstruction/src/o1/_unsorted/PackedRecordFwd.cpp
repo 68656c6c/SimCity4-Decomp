@@ -34,17 +34,17 @@ struct tRec48
 	tFileI &F() { return *(tFileI *)((char *)this + 0x48); }
 	char pad_0x45[0x148 - 0x45];
 	int mode148;
-	int Length();
-	bool Read(void *data, uint32_t n);
-	bool Write(const void *data, uint32_t n);
+	int GetSize();
+	bool GetFieldVoid(void *data, uint32_t n);
+	bool SetFieldVoid(const void *data, uint32_t n);
 	uint32_t ReadCount(void *data, uint32_t n);
 	uint32_t WriteCount(const void *data, uint32_t n);
 	void Flush();
-	bool GetPosition(uint32_t *out);
+	bool Tell(uint32_t *out);
 };
 
 #pragma code_seg(".text$0097954B")
-int tRec48::Length()
+int tRec48::GetSize()
 {
 	if (open44)
 		return F().Length();
@@ -59,7 +59,7 @@ void tRec48::Flush()
 }
 
 #pragma code_seg(".text$00979698")
-bool tRec48::GetPosition(uint32_t *out)
+bool tRec48::Tell(uint32_t *out)
 {
 	if (!open44)
 	{
@@ -77,13 +77,13 @@ struct tRec44
 	tFileI &F() { return *(tFileI *)((char *)this + 0x44); }
 	char pad_0x41[0x144 - 0x41];
 	int mode144;
-	int Position();
-	bool SeekPos(int n);
-	bool SeekRel(int n);
+	int GetPosition();
+	bool SeekAbsolute(int n);
+	bool SeekRelative(int n);
 };
 
 #pragma code_seg(".text$0097955D")
-int tRec44::Position()
+int tRec44::GetPosition()
 {
 	if (open40)
 		return F().Position();

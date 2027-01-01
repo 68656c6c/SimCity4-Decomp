@@ -111,10 +111,10 @@ public:
 	virtual uint32_t Release();
 	virtual bool Slot3();
 	virtual bool Slot4();
-	virtual bool Lookup(unsigned key, unsigned *out);
-	virtual void GetName(cIStr *dest);
-	virtual bool SetInfo(unsigned a, unsigned b);
-	virtual bool Store(unsigned key, unsigned val);
+	virtual bool GetEntryPointOffset(unsigned key, unsigned *out);
+	virtual void GetFilename(cIStr *dest);
+	virtual bool SetDataBlock(unsigned a, unsigned b);
+	virtual bool AddEntryPoint(unsigned key, unsigned val);
 	virtual ~cTypeTable() {}
 	virtual void SetFilename(void *p);
 protected:
@@ -153,7 +153,7 @@ uint32_t cTypeTable::Release()
 }
 
 #pragma code_seg(".text$00938D26")
-bool cTypeTable::Lookup(unsigned key, unsigned *out)
+bool cTypeTable::GetEntryPointOffset(unsigned key, unsigned *out)
 {
 	unsigned *p = (unsigned *)table.Find(key);
 	if (!p)
@@ -163,13 +163,13 @@ bool cTypeTable::Lookup(unsigned key, unsigned *out)
 }
 
 #pragma code_seg(".text$00938CC5")
-void cTypeTable::GetName(cIStr *dest)
+void cTypeTable::GetFilename(cIStr *dest)
 {
 	dest->Copy(&name);
 }
 
 #pragma code_seg(".text$00938CD7")
-bool cTypeTable::SetInfo(unsigned a, unsigned b)
+bool cTypeTable::SetDataBlock(unsigned a, unsigned b)
 {
 	f8 = a;
 	f20 = b;
@@ -177,7 +177,7 @@ bool cTypeTable::SetInfo(unsigned a, unsigned b)
 }
 
 #pragma code_seg(".text$00938D49")
-bool cTypeTable::Store(unsigned key, unsigned val)
+bool cTypeTable::AddEntryPoint(unsigned key, unsigned val)
 {
 	*table.Index(key) = val;
 	return true;

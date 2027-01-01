@@ -61,11 +61,11 @@ struct tBmpMem
 	uint32_t GetSize2();
 	bool Read(void *dst, uint32_t n);
 	bool Skip(uint32_t n);
-	void SetDims(const uint32_t *p);
+	void SetColorType(const uint32_t *p);
 	uint32_t QueryTarget(void **out);
-	uint32_t QueryTargetIID(uint32_t iid, void **out);
-	bool PutA(cIGZUnknown *s, uint32_t a);
-	bool PutB(cIGZUnknown *s, uint32_t a);
+	uint32_t GetBufferAs(uint32_t iid, void **out);
+	bool SerialRead(cIGZUnknown *s, uint32_t a);
+	bool SerialWrite(cIGZUnknown *s, uint32_t a);
 };
 
 #pragma code_seg(".text$0097CD36")
@@ -124,20 +124,20 @@ bool tBmpMem::Read(void *dst, uint32_t n)
 }
 
 #pragma code_seg(".text$0097CF60")
-void tBmpMem::SetDims(const uint32_t *p)
+void tBmpMem::SetColorType(const uint32_t *p)
 {
 	*(uint32_t *)((char *)this + 4) = p[0];
 	*(uint32_t *)((char *)this + 8) = p[1];
 }
 
 #pragma code_seg(".text$0097D00B")
-uint32_t tBmpMem::QueryTargetIID(uint32_t iid, void **out)
+uint32_t tBmpMem::GetBufferAs(uint32_t iid, void **out)
 {
 	return target ? target->QueryInterface(iid, out) : 0;
 }
 
 #pragma code_seg(".text$0097CEB4")
-bool tBmpMem::PutA(cIGZUnknown *s, uint32_t a)
+bool tBmpMem::SerialRead(cIGZUnknown *s, uint32_t a)
 {
 	bool r = false;
 	tObjS *obj;
@@ -151,7 +151,7 @@ bool tBmpMem::PutA(cIGZUnknown *s, uint32_t a)
 
 
 #pragma code_seg(".text$0097CF04")
-bool tBmpMem::PutB(cIGZUnknown *s, uint32_t a)
+bool tBmpMem::SerialWrite(cIGZUnknown *s, uint32_t a)
 {
 	bool r = false;
 	tObjT *obj = 0;

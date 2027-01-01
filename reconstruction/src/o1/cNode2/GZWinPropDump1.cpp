@@ -800,7 +800,7 @@ __forceinline void ReadIdProp(cWinObj *win, uint32_t pid, cPropVal **val, uint32
 }
 
 #pragma code_seg(".text$00965D01")
-static __declspec(noinline) uint32_t LookupClass(cWinObj *win, cTextBuf *dst)
+static __declspec(noinline) uint32_t unscript_IGZWin(cWinObj *win, cTextBuf *dst)
 {
 	uint32_t clsid;
 	uint32_t iid;
@@ -2401,7 +2401,7 @@ static __declspec(noinline) void DumpGrid(cGridDumpWin *win, cTextBuf *dst)
 static __declspec(noinline) bool DumpWindow(cWinObj *obj, cTextBuf *dst)
 {
 	dst->text.append(cRZString("<LEGACY "));
-	uint32_t iid = LookupClass(obj, dst);
+	uint32_t iid = unscript_IGZWin(obj, dst);
 	DumpWinBase((cBaseWin *)obj, dst);
 	switch (iid)
 	{

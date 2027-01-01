@@ -16,10 +16,10 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-	virtual bool GetTypeFromExtension(cIGZString const &extension, uint32_t *outType);
-	virtual bool GetExtension(cGZPersistResourceKey const *key, cIGZString *outExt);
-	virtual void Clear();
-	virtual void Assign(cExtMap const *src);
+	virtual bool ExtensionToRESID(cIGZString const &extension, uint32_t *outType);
+	virtual bool RESIDToExtension(cGZPersistResourceKey const *key, cIGZString *outExt);
+	virtual void EraseAll();
+	virtual void Copy(cExtMap const *src);
 	virtual ~cExtMap() {}
 	virtual void V9();
 private:

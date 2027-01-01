@@ -27,13 +27,13 @@ public:
 	virtual uint32_t Release();
 	virtual bool S3(uint32_t v);
 	virtual bool Add(uint32_t v);
-	virtual bool Rebalance(uint32_t v);
+	virtual bool Remove(uint32_t v);
 	virtual bool Clear();
-	virtual bool SetMedian(uint32_t v);
+	virtual bool SetCriterion(uint32_t v);
 	virtual uint32_t Choose();
 	virtual uint32_t Count();
 	virtual bool S10(uint8_t &v, uint32_t i);
-	virtual bool GetAt(uint32_t i, uint32_t *out);
+	virtual bool GetValueByIndex(uint32_t i, uint32_t *out);
 	virtual bool S12(uint8_t &v, uint32_t i);
 	virtual bool S13(uint8_t &v, uint32_t i);
 	virtual bool SetAt(uint32_t i, uint32_t v);

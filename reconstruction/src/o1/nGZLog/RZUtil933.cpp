@@ -12,7 +12,7 @@
 #include "cRZHashStringCRCInitializer.h"
 
 #pragma code_seg(".text$00933015")
-long AtomicAdd(long *addend, long value)
+long ThreadSafeIncrementReturn(long *addend, long value)
 {
 	long result;
 	__asm
@@ -38,7 +38,7 @@ void FormatTwoDigits(char *dest, uint32_t value)
 extern const char *gFilterLevelNames[];   // 0x00AD1F94, null terminated
 
 #pragma code_seg(".text$00933A27")
-int __stdcall ParseFilterLevel(const char *text)
+int __stdcall FilterLevelFromString(const char *text)
 {
 	if (text && *text)
 	{
@@ -59,7 +59,7 @@ int __stdcall ParseFilterLevel(const char *text)
 }
 
 #pragma code_seg(".text$00933AE6")
-int __stdcall ParseFilterLevel2(const char *text)
+int __stdcall LogLevelFromString(const char *text)
 {
 	if (text && *text)
 	{
@@ -80,7 +80,7 @@ int __stdcall ParseFilterLevel2(const char *text)
 }
 
 #pragma code_seg(".text$00933AAE")
-const char * __stdcall FilterLevelName(int level)
+const char * __stdcall StringFromFilterLevel(int level)
 {
 	if (level == 0x7FFFFFFF)
 		return "none";
@@ -92,7 +92,7 @@ const char * __stdcall FilterLevelName(int level)
 }
 
 #pragma code_seg(".text$00933B6E")
-const char * __stdcall FilterLevelName2(int level)
+const char * __stdcall StringFromLogLevel(int level)
 {
 	if (level == 0)
 		return "none";

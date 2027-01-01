@@ -139,7 +139,7 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-	virtual bool GetTypeFromExtension(cIGZString const &extension, uint32_t *outType);
+	virtual bool ExtensionToRESID(cIGZString const &extension, uint32_t *outType);
 };
 
 class cIExtMap3
@@ -149,8 +149,8 @@ public:
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	virtual bool Add(uint32_t typeId, cIGZString const &extension);
-	virtual bool GetTypeFromExtension(cIGZString const &extension, uint32_t *outType);
-	virtual bool GetExtension(cGZPersistResourceKey const *key, cIGZString *outExt);
+	virtual bool ExtensionToRESID(cIGZString const &extension, uint32_t *outType);
+	virtual bool RESIDToExtension(cGZPersistResourceKey const *key, cIGZString *outExt);
 };
 
 class cIFilter
@@ -595,7 +595,7 @@ bool cDirFiles::GetKeyFromFileName(cIGZString const &stem, cIGZString const &ext
 		return false;
 	instance = StringHashKey(stem.ToChar(), false) | 0xff000000;
 done:
-	if (((cIExtMap2 *)&extMap)->GetTypeFromExtension(ext, &outKey.type))
+	if (((cIExtMap2 *)&extMap)->ExtensionToRESID(ext, &outKey.type))
 	{
 		outKey.group = group;
 		outKey.instance = instance;
@@ -617,7 +617,7 @@ bool cDirFiles::DoOpenRecord(cGZPersistResourceKey const &key, cIGZPersistDBReco
 #pragma code_seg(".text$00979398")
 bool cDirFiles::getFileNameFromKey(cGZPersistResourceKey const *key, cIGZString *name, cIGZString *ext)
 {
-	if (((cIExtMap3 *)&extMap)->GetExtension(key, ext))
+	if (((cIExtMap3 *)&extMap)->RESIDToExtension(key, ext))
 	{
 		if (key->group == defaultGroup)
 			name->Sprintf("%8.8x", key->instance);
@@ -753,7 +753,7 @@ bool cDirFiles::GetRESIDtoExtensionMap(cIGZPersistRESIDtoExtensionMap **ppMap)
 {
 	cExtMap *map = new cExtMap();
 	map->AddRef();
-	map->Assign(&extMap);
+	map->Copy(&extMap);
 	*ppMap = (cIGZPersistRESIDtoExtensionMap *)map;
 	return true;
 }
@@ -780,7 +780,7 @@ bool cDirFiles::Shutdown()
 			watcher = 0;
 		}
 		cExtMap *map = &extMap;
-		map->Clear();
+		map->EraseAll();
 		recMap.Clear();
 	}
 	return true;
@@ -794,7 +794,7 @@ bool cDirFiles::Close()
 		CloseOpenRecords();
 		access = 0;
 		cExtMap *map = &extMap;
-		map->Clear();
+		map->EraseAll();
 		recMap.Clear();
 		tWatcher *w = watcher;
 		if (w)
@@ -807,7 +807,7 @@ bool cDirFiles::Close()
 }
 
 #pragma code_seg(".text$00979B8B")
-bool cExtMap::GetTypeFromExtension(cIGZString const &extension, uint32_t *outType)
+bool cExtMap::ExtensionToRESID(cIGZString const &extension, uint32_t *outType)
 {
 	uint32_t len = extension.Strlen();
 	tExtNode *end = tree.header;
@@ -831,7 +831,7 @@ bool cExtMap::GetTypeFromExtension(cIGZString const &extension, uint32_t *outTyp
 }
 
 #pragma code_seg(".text$00979C21")
-bool cExtMap::GetExtension(cGZPersistResourceKey const *key, cIGZString *outExt)
+bool cExtMap::RESIDToExtension(cGZPersistResourceKey const *key, cIGZString *outExt)
 {
 	tExtNode *end = tree.header;
 	tExtNode *node = end->left;
@@ -852,16 +852,16 @@ bool cExtMap::GetExtension(cGZPersistResourceKey const *key, cIGZString *outExt)
 }
 
 #pragma code_seg(".text$00979C5A")
-void cExtMap::Assign(cExtMap const *src)
+void cExtMap::Copy(cExtMap const *src)
 {
-	Clear();
+	EraseAll();
 	tExtNode *end = src->tree.header;
 	for (tExtNode *node = end->left; node != end; node = (tExtNode *)TreeInc((CNode *)node))
 		Add(node->key, node->name);
 }
 
 #pragma code_seg(".text$0097B2C7")
-void cExtMap::Clear()
+void cExtMap::EraseAll()
 {
 	tree.Clear();
 }

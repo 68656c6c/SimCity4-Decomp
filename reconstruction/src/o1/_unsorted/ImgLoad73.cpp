@@ -76,14 +76,14 @@ struct tLoader
 	char unknown_0x04[0xC];
 	uint32_t flags4;
 	bool LoadFileA(uint32_t path, void **out, uint32_t c, uint32_t flags, uint32_t e);
-	bool SaveFile(uint32_t path, void *src);
+	bool SaveToFile(uint32_t path, void *src);
 	bool LoadResA(void *module, uint16_t id, void **out);
-	bool LoadStream(void **out, void *stream, uint32_t u);
-	bool SaveStream(tUnk *a, void *b);
+	bool LoadFromSerialRecord(void **out, void *stream, uint32_t u);
+	bool SaveToSerialRecord(tUnk *a, void *b);
 };
 
 #pragma code_seg(".text$0097D889")
-bool __stdcall LoadFile5(uint32_t path, void **out, uint32_t c, uint32_t flags, uint32_t e)
+bool __stdcall LoadFromFile(uint32_t path, void **out, uint32_t c, uint32_t flags, uint32_t e)
 {
 	tLoc loc;
 	loc.a = 0;
@@ -105,7 +105,7 @@ bool __stdcall LoadFile5(uint32_t path, void **out, uint32_t c, uint32_t flags, 
 }
 
 #pragma code_seg(".text$0097D929")
-bool tLoader::SaveFile(uint32_t path, void *src)
+bool tLoader::SaveToFile(uint32_t path, void *src)
 {
 	if (!src)
 		return false;
@@ -128,7 +128,7 @@ bool tLoader::SaveFile(uint32_t path, void *src)
 }
 
 #pragma code_seg(".text$0097D9D8")
-bool __stdcall LoadRes5(uint16_t id, void **out, uint32_t c, uint32_t flags, uint32_t e)
+bool __stdcall LoadFromResourceId(uint16_t id, void **out, uint32_t c, uint32_t flags, uint32_t e)
 {
 	bool ok = false;
 	tBmpRes bmp;
@@ -160,7 +160,7 @@ bool tLoader::LoadResA(void *module, uint16_t id, void **out)
 }
 
 #pragma code_seg(".text$0097DAB7")
-bool tLoader::LoadStream(void **out, void *stream, uint32_t u)
+bool tLoader::LoadFromSerialRecord(void **out, void *stream, uint32_t u)
 {
 	tConv2 conv;
 	conv.Init();
@@ -171,7 +171,7 @@ bool tLoader::LoadStream(void **out, void *stream, uint32_t u)
 }
 
 #pragma code_seg(".text$0097DB01")
-bool tLoader::SaveStream(tUnk *a, void *b)
+bool tLoader::SaveToSerialRecord(tUnk *a, void *b)
 {
 	if (a == 0)
 		return false;

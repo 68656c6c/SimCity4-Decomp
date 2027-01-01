@@ -28,12 +28,12 @@ public:
 	virtual bool SetFieldVoid(const void *data, uint32_t length);   // 0x0097959A
 	virtual uint32_t V06(uint32_t a, uint32_t b);                // 0x009795CC
 	virtual uint32_t V07(uint32_t a, uint32_t b);                // 0x009795FE
-	virtual bool V08(uint32_t *out);                             // 0x00979698
-	virtual bool V09(uint32_t a, uint32_t b);                    // 0x009796BC
+	virtual bool Tell(uint32_t *out);                            // 0x00979698
+	virtual bool Seek(uint32_t a, uint32_t b);                   // 0x009796BC
 	virtual void Flush();                                        // 0x00979630
-	virtual bool V11(cIGZString **out);                                          // 0x0097A558
-	virtual bool V12(cIGZString **out);                                          // 0x0097A59C
-	virtual bool V13(cIGZString **out);                                          // 0x0097A616
+	virtual bool GetPath(cIGZString **out);                                      // 0x0097A558
+	virtual bool GetName(cIGZString **out);                                      // 0x0097A59C
+	virtual bool GetExtension(cIGZString **out);                                 // 0x0097A616
 	virtual bool V14(const cGZPersistResourceKey *loc, const cIGZString *path, int mode);   // Open 0x0097A435
 	virtual bool V15();                                          // 0x009794BC
 	virtual bool V16();                                          // 0x009794FD
