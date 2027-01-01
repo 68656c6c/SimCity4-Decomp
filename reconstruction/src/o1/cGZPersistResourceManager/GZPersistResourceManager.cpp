@@ -190,7 +190,7 @@ bool cGZPersistResourceManager::GetPrivateResource(const cGZPersistResourceKey &
 {
 	cIGZPersistResource *resource;
 	bool result = false;
-	if (GetResourceInternal(key, 0x456B8F1D, (void **)&resource, unknown1, (cIGZUnknown *)unknown2))
+	if (CreateAndSerialize(key, 0x456B8F1D, (void **)&resource, unknown1, (cIGZUnknown *)unknown2))
 	{
 		result = resource->QueryInterface(riid, ppv);
 		resource->Release();
@@ -204,13 +204,13 @@ bool cGZPersistResourceManager::GetNewResource(const cGZPersistResourceKey &key,
 	cRZCriticalSectionHolder lock(createLock);
 	cIGZPersistResource *resource = NULL;
 	bool result = false;
-	if (CreateResourceInternal(&key, 0x456B8F1D, (void **)&resource, unknown1, unknown2))
+	if (CreateNewResource(&key, 0x456B8F1D, (void **)&resource, unknown1, unknown2))
 	{
 		resource->SetKey(key);
 		if (resource->QueryInterface(riid, ppv))
 		{
 			result++;
-			RegisterResourceInternal(key, resource);
+			AddResourceToCache(key, resource);
 		}
 		resource->Release();
 		resource = NULL;
@@ -234,12 +234,12 @@ bool cGZPersistResourceManager::RegisterResource(cIGZPersistResource *resource)
 	cGZPersistResourceKey key = resource->GetKey();
 	bool result = HasRegisteredResource(key);
 	if (!result)
-		result = RegisterResourceInternal(key, resource);
+		result = AddResourceToCache(key, resource);
 	return result;
 }
 
 #pragma code_seg(".text$00972EAE")
-bool cGZPersistResourceManager::GetResourceInternal(const cGZPersistResourceKey &key, uint32_t riid, void **ppv, uint32_t unknown1, cIGZUnknown *unknown2)
+bool cGZPersistResourceManager::CreateAndSerialize(const cGZPersistResourceKey &key, uint32_t riid, void **ppv, uint32_t unknown1, cIGZUnknown *unknown2)
 {
 	cIGZPersistResourceFactory *factory;
 	cIGZPersistDBSegment *segment;
@@ -248,7 +248,7 @@ bool cGZPersistResourceManager::GetResourceInternal(const cGZPersistResourceKey 
 	{
 		if (FindDBSegment(key, &segment))
 		{
-			if (ReadResourceFromSegment(key, factory, segment, riid, ppv, unknown1, unknown2))
+			if (ReadRecord(key, factory, segment, riid, ppv, unknown1, unknown2))
 				result++;
 			segment->Release();
 		}
@@ -258,7 +258,7 @@ bool cGZPersistResourceManager::GetResourceInternal(const cGZPersistResourceKey 
 }
 
 #pragma code_seg(".text$00972F1D")
-bool cGZPersistResourceManager::ReadResourceFromSegment(const cGZPersistResourceKey &key, cIGZPersistResourceFactory *factory, cIGZPersistDBSegment *segment, uint32_t riid, void **ppv, uint32_t unknown1, cIGZUnknown *unknown2)
+bool cGZPersistResourceManager::ReadRecord(const cGZPersistResourceKey &key, cIGZPersistResourceFactory *factory, cIGZPersistDBSegment *segment, uint32_t riid, void **ppv, uint32_t unknown1, cIGZUnknown *unknown2)
 {
 	cIGZPersistDBRecord *record = NULL;
 	bool result = false;
@@ -282,7 +282,7 @@ bool cGZPersistResourceManager::ReadResourceFromSegment(const cGZPersistResource
 }
 
 #pragma code_seg(".text$00972FAE")
-bool cGZPersistResourceManager::CreateResourceInternal(const cGZPersistResourceKey *key, uint32_t riid, void **ppv, uint32_t unknown1, cIGZUnknown *unknown2)
+bool cGZPersistResourceManager::CreateNewResource(const cGZPersistResourceKey *key, uint32_t riid, void **ppv, uint32_t unknown1, cIGZUnknown *unknown2)
 {
 	cIGZPersistResourceFactory *factory = NULL;
 	bool result = false;
@@ -531,13 +531,13 @@ bool cGZPersistResourceManager::GetNewResource(uint32_t type, uint32_t riid, voi
 	bool result = false;
 	cGZPersistResourceKey key(type, GetNewResourceGroup(), AllocateNewResourceInstance());
 	cIGZPersistResource *resource;
-	if (CreateResourceInternal(&key, 0x456B8F1D, (void **)&resource, unknown1, unknown2))
+	if (CreateNewResource(&key, 0x456B8F1D, (void **)&resource, unknown1, unknown2))
 	{
 		resource->SetKey(key);
 		if (resource->QueryInterface(riid, ppv))
 		{
 			result++;
-			RegisterResourceInternal(key, resource);
+			AddResourceToCache(key, resource);
 		}
 		resource->Release();
 	}
@@ -558,8 +558,8 @@ bool cGZPersistResourceManager::GetResource(const cGZPersistResourceKey &key, ui
 	}
 	if (!result)
 	{
-		if (GetResourceInternal(key, 0x456B8F1D, resource.AsPPVoid(), unknown1, unknown2))
-			RegisterResourceInternal(key, resource);
+		if (CreateAndSerialize(key, 0x456B8F1D, resource.AsPPVoid(), unknown1, unknown2))
+			AddResourceToCache(key, resource);
 		else
 			goto done;
 	}
@@ -596,7 +596,7 @@ bool cGZPersistResourceManager::HasRegisteredResource(const cGZPersistResourceKe
 }
 
 #pragma code_seg(".text$009733C6")
-bool cGZPersistResourceManager::RegisterResourceInternal(const cGZPersistResourceKey &key, cIGZPersistResource *resource)
+bool cGZPersistResourceManager::AddResourceToCache(const cGZPersistResourceKey &key, cIGZPersistResource *resource)
 {
 	bool result = false;
 	for (std::list<cIGZPersistCacheStrategy *>::iterator it = cacheStrategies.begin(); it != cacheStrategies.end() && !result; ++it)

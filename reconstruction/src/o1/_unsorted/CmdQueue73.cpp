@@ -28,13 +28,13 @@ struct tQ
 {
 	char unknown_0x00[0xC];
 	tDq q;
-	bool PopIfMany();
-	uint32_t Peek();
-	bool Push(uint32_t v);
+	bool PopWriteVersion();
+	uint32_t GetWriteVersion();
+	bool PushWriteVersion(uint32_t v);
 };
 
 #pragma code_seg(".text$0097DB7C")
-bool tQ::PopIfMany()
+bool tQ::PopWriteVersion()
 {
 	tDq *d = &q;
 	if (d->finish.Diff(d->start) <= 1)
@@ -44,7 +44,7 @@ bool tQ::PopIfMany()
 }
 
 #pragma code_seg(".text$0097DB9D")
-uint32_t tQ::Peek()
+uint32_t tQ::GetWriteVersion()
 {
 	tDq *d = &q;
 	if (d->finish.Diff(d->start))
@@ -53,7 +53,7 @@ uint32_t tQ::Peek()
 }
 
 #pragma code_seg(".text$0097DC42")
-bool tQ::Push(uint32_t v)
+bool tQ::PushWriteVersion(uint32_t v)
 {
 	q.PushBack(v);
 	return true;

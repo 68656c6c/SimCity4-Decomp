@@ -33,13 +33,13 @@ public:
 	virtual uint32_t Release();                               // 0x00943917
 	virtual bool S3(uint32_t v);                              // 0x0093878E (shared stub)
 	virtual bool Add(uint32_t v);                             // 0x00943C01
-	virtual bool Rebalance(uint32_t v);                       // 0x00943A2E
+	virtual bool Remove(uint32_t v);                          // 0x00943A2E
 	virtual bool Clear();                                     // 0x0094397E
-	virtual bool SetMedian(uint32_t v);                       // 0x009404C2
+	virtual bool SetCriterion(uint32_t v);                    // 0x009404C2
 	virtual uint32_t S8();                                    // 0x00943C46
 	virtual uint32_t Count();                                 // 0x0094067A
 	virtual bool S10(uint8_t &v, uint32_t i);                 // 0x0093877E (shared stub)
-	virtual bool GetAt(uint32_t i, uint32_t *out);            // 0x00943A9B
+	virtual bool GetValueByIndex(uint32_t i, uint32_t *out);   // 0x00943A9B
 	virtual bool S12(uint8_t &v, uint32_t i);
 	virtual bool S13(uint8_t &v, uint32_t i);
 	virtual bool SetAt(uint32_t i, uint32_t v);               // 0x00943B07

@@ -67,7 +67,7 @@ bool __stdcall CreateConvB(uint32_t iid, uint32_t a, void **out)
 }
 
 #pragma code_seg(".text$0097E292")
-bool __stdcall LoadConv3(void *out, void *stream)
+bool __stdcall LoadFromSerialRecord(void *out, void *stream)
 {
 	tConv3 conv;
 	conv.Init();

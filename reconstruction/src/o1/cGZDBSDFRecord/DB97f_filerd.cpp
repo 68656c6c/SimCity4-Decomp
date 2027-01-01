@@ -46,7 +46,7 @@ bool cGZDBSDFRecord::QueryInterface(uint32_t iid, void **outPtr)
 }
 
 #pragma code_seg(".text$0097A558")
-bool cGZDBSDFRecord::V11(cIGZString **out)
+bool cGZDBSDFRecord::GetPath(cIGZString **out)
 {
 	if (!isOpen)
 		return false;
@@ -59,7 +59,7 @@ bool cGZDBSDFRecord::V11(cIGZString **out)
 }
 
 #pragma code_seg(".text$0097A59C")
-bool cGZDBSDFRecord::V12(cIGZString **out)
+bool cGZDBSDFRecord::GetName(cIGZString **out)
 {
 	if (!isOpen)
 		return false;
@@ -74,7 +74,7 @@ bool cGZDBSDFRecord::V12(cIGZString **out)
 }
 
 #pragma code_seg(".text$0097A616")
-bool cGZDBSDFRecord::V13(cIGZString **out)
+bool cGZDBSDFRecord::GetExtension(cIGZString **out)
 {
 	if (!isOpen)
 		return false;
@@ -89,7 +89,7 @@ bool cGZDBSDFRecord::V13(cIGZString **out)
 }
 
 #pragma code_seg(".text$009796BC")
-bool cGZDBSDFRecord::V09(uint32_t offset, uint32_t whence)
+bool cGZDBSDFRecord::Seek(uint32_t offset, uint32_t whence)
 {
 	if (!isOpen)
 		return false;

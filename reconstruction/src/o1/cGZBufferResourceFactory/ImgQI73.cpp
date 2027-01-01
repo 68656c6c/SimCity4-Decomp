@@ -87,7 +87,7 @@ struct tObjP : cIGZUnknown
 };
 
 #pragma code_seg(".text$0097DD25")
-bool __stdcall PutC(cIGZUnknown *s, uint32_t a)
+bool __stdcall SerialRead(cIGZUnknown *s, uint32_t a)
 {
 	bool r = false;
 	tObjP *obj;
