@@ -1,11 +1,18 @@
-struct Msg { int a; int type; };
-struct J1 { char unknown_0x00[0x228]; bool f228; char unknown_0x229[0x7c]; int i2a8, i2ac; char unknown_0x2b0[0x3c]; int i2ec; char unknown_0x2f0[0x0c]; int i2fc;
- bool Base(Msg* m); void Exit(); bool HandleExitState(Msg* m); };
+#include "cSC4Airplane.h"
+
 #pragma code_seg(".text$004FD700")
-bool J1::HandleExitState(Msg* m) {
-  bool r = Base(m);
-  if (m && m->type == 0x10) { Exit(); i2a8 = 0; i2ac = 0; i2fc = 0; i2ec = 0; }
-  f228 = false;
-  return r;
+bool cSC4Airplane::HandleExitState(const tAutomataState *state)
+{
+	bool result = cSC4Aircraft::HandleExitState(state);
+	if (state && state->stateType == 0x10)
+	{
+		LoadDriveParameters();
+		takeOffPhase = 0;
+		landingPhase = 0;
+		turnPhase = 0;
+		approachCorner = 0;
+	}
+	isDropping = false;
+	return result;
 }
 #pragma code_seg()

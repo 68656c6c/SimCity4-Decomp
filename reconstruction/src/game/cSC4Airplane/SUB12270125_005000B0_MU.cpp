@@ -1,8 +1,9 @@
 #include <math.h>
 #pragma intrinsic(sqrt)
-#include "cS3DVector3.h"
 #include "cISC4City.h"
+#include "cISC4EffectsManager.h"
 #include "cISTETerrain.h"
+#include "cSC4Airplane.h"
 
 extern float g35o_one_005000B0;          // 1.0f, numerator of the normalisation
 
@@ -12,34 +13,14 @@ inline float Dot_005000B0(const cS3DVector3 &a, const cS3DVector3 &b) { return a
 inline cS3DVector3 Cross_005000B0(const cS3DVector3 &a, const cS3DVector3 &b) { return cS3DVector3(a.z * b.y - a.y * b.z, a.x * b.z - a.z * b.x, a.y * b.x - a.x * b.y); }
 inline const float &Max(const float &a, const float &b) { return a < b ? b : a; }
 
-class cISC4SeaLevel_005000B0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual float GetWaterHeight();     // +0x28
-};
 extern cISC4City *g35o_w_005000B0;
-extern cISC4SeaLevel_005000B0 *g35o_m_005000B0;
+extern cISC4EffectsManager *g35o_m_005000B0;
 extern cISTETerrain *g35o_t_005000B0;
 extern cS3DVector3 g35o_up_005000B0;
 
-class cSC4Airplane_005000B0
-{
-public:
-	void ClipToWorld_005000B0(cS3DVector3 *position);
-	void PlanApproach(const cS3DVector3 *position, const cS3DVector3 *direction);
-private:
-	char pad_0x000[0x290];
-	float mGlideSlope;                  // +0x290
-	char pad_0x294[0x2bc - 0x294];
-	cS3DVector3 mApproach[4];           // +0x2bc
-};
-
 #pragma code_seg(".text$005000B0")
 // Lays out the four points of the landing approach, from the runway outwards.
-void cSC4Airplane_005000B0::PlanApproach(const cS3DVector3 *position, const cS3DVector3 *direction)
+void cSC4Airplane::PickApproachBox(const cS3DVector3 &runwayStart, const cS3DVector3 &runwayDirection)
 {
 	cISC4City *city = g35o_w_005000B0;
 	float citySize = city->SizeZ();
@@ -47,15 +28,15 @@ void cSC4Airplane_005000B0::PlanApproach(const cS3DVector3 *position, const cS3D
 	citySize = Max(sizeX, citySize);
 	float centerZ = city->SizeZ() * 0.5f;
 	float centerX = city->SizeX() * 0.5f;
-	cS3DVector3 cross = Cross_005000B0(g35o_up_005000B0, *direction);
+	cS3DVector3 cross = Cross_005000B0(g35o_up_005000B0, runwayDirection);
 	cS3DVector3 normal = cross * (g35o_one_005000B0 / Length(cross));
-	cS3DVector3 toCenter_005000B0(centerX - position->x, -position->y, centerZ - position->z);
+	cS3DVector3 toCenter_005000B0(centerX - runwayStart.x, -runwayStart.y, centerZ - runwayStart.z);
 	cS3DVector3 side = Dot_005000B0(normal, toCenter_005000B0) > 0.0f ? normal : -normal;
-	cISC4SeaLevel_005000B0 *sea = g35o_m_005000B0;
+	cISC4EffectsManager *effectsManager = g35o_m_005000B0;
 	cISTETerrain *terrain = g35o_t_005000B0;
-	float waterHeight = sea->GetWaterHeight();
+	float tallestBuilding = effectsManager->GetTallestBuildingAltitude();
 	float landHeight = terrain->MaxHeight();
-	float needed = (Max(landHeight, waterHeight) - position->y) / mGlideSlope;
+	float needed = (Max(landHeight, tallestBuilding) - runwayStart.y) / descentSlope;
 	float distance;
 	if (needed < 500.0f)
 		distance = 500.0f;
@@ -63,21 +44,21 @@ void cSC4Airplane_005000B0::PlanApproach(const cS3DVector3 *position, const cS3D
 		distance = citySize;
 	else
 		distance = needed;
-	cS3DVector3 point(position->x, position->y, position->z);
-	mApproach[3] = point;
-	point -= distance * *direction;
-	ClipToWorld_005000B0(&point);
-	float length = Length((point - mApproach[3]));
-	point.y = length * mGlideSlope + position->y;
-	mApproach[2] = point;
+	cS3DVector3 point(runwayStart.x, runwayStart.y, runwayStart.z);
+	approach[3] = point;
+	point -= distance * runwayDirection;
+	ClipToWorld(point);
+	float length = Length((point - approach[3]));
+	point.y = length * descentSlope + runwayStart.y;
+	approach[2] = point;
 	point += side * distance;
-	ClipToWorld_005000B0(&point);
-	length = Length((point - mApproach[2])) + length;
-	point.y = length * mGlideSlope + position->y;
-	mApproach[1] = point;
-	point += distance * *direction;
-	ClipToWorld_005000B0(&point);
-	point.y = (Length((point - mApproach[1])) + length) * mGlideSlope + position->y;
-	mApproach[0] = point;
+	ClipToWorld(point);
+	length = Length((point - approach[2])) + length;
+	point.y = length * descentSlope + runwayStart.y;
+	approach[1] = point;
+	point += distance * runwayDirection;
+	ClipToWorld(point);
+	point.y = (Length((point - approach[1])) + length) * descentSlope + runwayStart.y;
+	approach[0] = point;
 }
 #pragma code_seg()

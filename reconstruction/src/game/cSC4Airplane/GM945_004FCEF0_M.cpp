@@ -1,8 +1,10 @@
 #include <vector>
+#include "cISC4AEMSEvents.h"
 #include "cISC4City.h"
 #include "cISC4LotManager.h"
 #include "cISTETerrain.h"
 #include "cS3DTransform.h"
+#include "cSC4Airplane.h"
 #pragma intrinsic(sqrt, fabs)
 #pragma function(acos)
 extern const float DAT_00b098f4;                      // 1.0f
@@ -29,11 +31,6 @@ __forceinline void SetLength(cS3DVector3 &vector, float length)
 }
 inline float Dot(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 inline float Clamp(float value, float low, float high) { return value < low ? low : (value > high ? high : value); }
-#define VP_(a, b) a##b
-#define VP(a, b) VP_(a, b)
-#define V1 virtual void VP(vslot_, __COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
 class cISC4AutomataManager                                          // the object of city slot +0xb4
 {
 public:
@@ -42,93 +39,52 @@ public:
 extern cISTETerrain *DAT_00b43cf4;
 extern cISC4City *DAT_00b43cec;
 extern cISC4LotManager *DAT_00b43d08;
-class cAutomataSoundManager
+cISC4AEMSEvents *FUN_00602640();
+// The binary shows an expanded by-value function here: the force has a slot that it shares with
+// the locals of later blocks, and the sum is built directly in the caller's variable.
+// codegen-only: __forceinline because cl calls the plain function
+__forceinline cS3DVector3 GetNextVelocity(const cSC4Airplane &airplane, float elapsed)
 {
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void StartSound(int sound);                         // +0x14
-	virtual void StopSound(int sound);                          // +0x18
-};
-cAutomataSoundManager *FUN_00602640();
-struct cFlightControls
-{
-	float pitchRate, yawRate, rollRate, throttle;
-};
-class cSC4Airplane
-{
-public:
-	V16 V16 V16 V16 V4 V4 V1 V1 V1
-	virtual void SetTransform(const cS3DTransform &transform);  // +0x12c
-	void UpdatePhysics(float dt);
-	void SetAirplaneState(int newState);                        // 0x004FCEF0
-	cS3DVector3 ComputeForce(const cS3DVector3 *velocity, const cS3DVector3 *direction, const cFlightControls *controls);   // 0x004FE850
-	float GetAltitude(const cS3DVector3 *position);             // 0x004FB0B0
-	void ClampToWorld(cS3DVector3 *position);                   // 0x004FB180, does not use this
-	void vfn_00501C30();
-	// The binary shows an expanded by-value function here: the force has a slot that it shares with
-	// the locals of later blocks, and the sum is built directly in the caller's variable.
-	// codegen-only: __forceinline because cl calls the plain member
-	__forceinline cS3DVector3 GetNextVelocity(float dt)
-	{
-		cS3DVector3 force = ComputeForce(&velocity, &direction, &controls);
-		return force * (DAT_00b098f4 / mass) * dt + velocity;
-	}
-	void UpdateOrientation(const cS3DVector3 *velocity, cS3DVector3 *direction, const cFlightControls *controls, cS3DTransform *transform, float dt);   // 0x004FE050
-	char pad_0x004[0x40 - 4];
-	cS3DVector3 position;                             // +0x40
-	char pad_0x04c[0x58 - 0x4c];
-	cS3DVector3 direction;                            // +0x58
-	char pad_0x064[0x1e8 - 0x64];
-	bool isJet;                                       // +0x1e8, the name is a guess
-	int state;                                        // +0x1ec, above 1 in the air
-	cFlightControls controls;                         // +0x1f0
-	char pad_0x200[0x230 - 0x200];
-	int field_0x230;
-	cS3DVector3 velocity;                             // +0x234
-	float slope;                                      // +0x240
-	char pad_0x244[0x24c - 0x244];
-	float mass;                                       // +0x24c
-	char pad_0x250[0x254 - 0x250];
-	float takeoffSpeed;                               // +0x254
-	float maxSpeed;                                   // +0x258
-};
+	cS3DVector3 force = airplane.CalculateForces(airplane.velocity, airplane.direction, airplane.controls);
+	return force * (DAT_00b098f4 / airplane.mass) * elapsed + airplane.velocity;
+}
+
 // 0x004FCEF0: the binary expands this body in UpdatePhysics where the state is known and calls it elsewhere.
 #pragma code_seg(".text$004FCEF0")
-void cSC4Airplane::SetAirplaneState(int newState)
+void cSC4Airplane::SetAirplaneState(State newState)
 {
-	if (state != newState)
+	if (airplaneState != newState)
 	{
 		switch (newState)
 		{
-		case 1:
-			field_0x230 = 3;
-			if (state == 0 && isJet)
+		case kStateOnGround:
+			dropsLeft = 3;
+			if (airplaneState == kStateStopped && isPlayerDriven)
 				FUN_00602640()->StartSound(9);
-			if (state == 3 && isJet)
+			if (airplaneState == kStateFlying && isPlayerDriven)
 			{
-				cAutomataSoundManager *sounds = FUN_00602640();
-				sounds->StopSound(13);
+				cISC4AEMSEvents *sounds = FUN_00602640();
+				sounds->EndSound(13);
 				sounds->StartSound(13);
 			}
 			break;
-		case 0:
-			if (isJet)
+		case kStateStopped:
+			if (isPlayerDriven)
 			{
-				cAutomataSoundManager *sounds = FUN_00602640();
-				sounds->StopSound(9);
-				sounds->StopSound(8);
-				sounds->StopSound(10);
+				cISC4AEMSEvents *sounds = FUN_00602640();
+				sounds->EndSound(9);
+				sounds->EndSound(8);
+				sounds->EndSound(10);
 				sounds->StartSound(10);
 			}
 			break;
 		}
-		state = newState;
+		airplaneState = newState;
 	}
 }
 #pragma code_seg()
 #pragma code_seg(".text$00503CB0")
-void cSC4Airplane::UpdatePhysics(float dt)
+void cSC4Airplane::UpdatePhysics(float elapsed)
 {
 	float speed = Length(velocity);
 	if (speed < 0.0001f)
@@ -136,12 +92,12 @@ void cSC4Airplane::UpdatePhysics(float dt)
 	else if (speed > maxSpeed)
 		SetLength(velocity, maxSpeed);
 
-	cS3DVector3 newVelocity = GetNextVelocity(dt);
+	cS3DVector3 newVelocity = GetNextVelocity(*this, elapsed);
 	cISTETerrain *terrain = DAT_00b43cf4;
-	cS3DVector3 newPosition = (newVelocity + velocity) * (dt * 0.5f) + position;
+	cS3DVector3 newPosition = (newVelocity + velocity) * (elapsed * 0.5f) + position;
 	bool inBounds = terrain->LocationIsInBounds(newPosition.x, newPosition.z);
-	float altitude = GetAltitude(&newPosition);
-	float flightAltitude = (isJet ? 30.0f : 10.0f) + altitude;
+	float altitude = GetAltitude(newPosition);
+	float flightAltitude = (isPlayerDriven ? 30.0f : 10.0f) + altitude;
 
 	bool onRunway = false;
 	if (inBounds)
@@ -157,18 +113,18 @@ void cSC4Airplane::UpdatePhysics(float dt)
 			onRunway = !points.empty();
 		}
 	}
-	if (state == 0 && (controls.throttle > 0.0001f || (float)fabs(controls.rollRate) > 0.0001f))
-		SetAirplaneState(1);
-	if (state == 3 && !onRunway && newPosition.y < flightAltitude)
+	if (airplaneState == kStateStopped && (controls.throttle > 0.0001f || (float)fabs(controls.yaw) > 0.0001f))
+		SetAirplaneState(kStateOnGround);
+	if (airplaneState == kStateFlying && !onRunway && newPosition.y < flightAltitude)
 	{
 		newPosition.y = flightAltitude;
 		if (newVelocity.y < 0.0f)
 			newVelocity.y = 0.0f;
 	}
-	if (state == 2 && newPosition.y > flightAltitude)
-		SetAirplaneState(3);
+	if (airplaneState == kStateTakingOff && newPosition.y > flightAltitude)
+		SetAirplaneState(kStateFlying);
 
-	if (state <= 1)
+	if (airplaneState <= kStateOnGround)
 	{
 		newPosition.y = altitude;
 		bool blocked = false;
@@ -201,11 +157,11 @@ void cSC4Airplane::UpdatePhysics(float dt)
 		if (!blocked && inBounds && !inWater && !(angle > DAT_00b09928))
 		{
 			if (speed > takeoffSpeed && newVelocity.y > 0.0f)
-				SetAirplaneState(2);
+				SetAirplaneState(kStateTakingOff);
 			else if (speed < takeoffSpeed)
 			{
 				newVelocity.y = 0.0f;
-				slope = angle;
+				pitch = angle;
 			}
 		}
 		else
@@ -222,23 +178,23 @@ void cSC4Airplane::UpdatePhysics(float dt)
 			int cellX, cellZ;
 			DAT_00b43cec->PositionToCell(newPosition.x, newPosition.z, cellX, cellZ);
 			if (!terrain->CellHasWater(cellX, cellZ))
-				SetAirplaneState(1);
+				SetAirplaneState(kStateOnGround);
 		}
 		else
-			SetAirplaneState(3);
+			SetAirplaneState(kStateFlying);
 	}
 	position = newPosition;
 	velocity = newVelocity;
-	vfn_00501C30();
-	ClampToWorld(&position);
+	DetectCollisions();
+	ClipToWorld(position);
 
 	cS3DTransform transform;
-	UpdateOrientation(&velocity, &direction, &controls, &transform, dt);
-	if (state <= 1)
+	UpdateOrientation(velocity, direction, controls, transform, elapsed);
+	if (airplaneState <= kStateOnGround)
 	{
 		velocity = direction * direction.Dot(velocity);
-		if (state == 1 && (float)fabs(controls.throttle) < 0.0001f && (float)fabs(controls.rollRate) < 0.0001f && Length(velocity) < 0.1f)
-			SetAirplaneState(0);
+		if (airplaneState == kStateOnGround && (float)fabs(controls.throttle) < 0.0001f && (float)fabs(controls.yaw) < 0.0001f && Length(velocity) < 0.1f)
+			SetAirplaneState(kStateStopped);
 	}
 	transform.SetPosition(position);
 	SetTransform(transform);

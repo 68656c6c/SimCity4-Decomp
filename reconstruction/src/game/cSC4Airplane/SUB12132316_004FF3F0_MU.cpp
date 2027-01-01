@@ -1,57 +1,18 @@
-#include "cS3DVector3.h"
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
+#include "cISC4Simulator.h"
+#include "cISC4View3DWin.h"
+#include "cS3DTransform.h"
+#include "cSC4Airplane.h"
 extern "C" double fabs(double);
 #pragma intrinsic(sqrt, fabs)
-struct EffXf_004FF3F0 { unsigned char a, b; char unknown_0x02[2]; float m[9]; cS3DVector3 pos; float scale; };
-struct IEffect_004FF3F0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void Start(int a); virtual void Stop(int a); virtual bool IsRunning();
-    virtual void vfn_0x18(); virtual void SetXf(EffXf_004FF3F0 *x); virtual void SetXf2(EffXf_004FF3F0 *x);
-};
-struct IClock_004FF3F0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54();
-    virtual int Speed(); };
-struct ISimState_004FF3F0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual bool A(); virtual void vfn_0x40(); virtual bool B(); };
-extern IClock_004FF3F0 *DAT_00b43dc4_004FF3F0;
-extern ISimState_004FF3F0 *DAT_00b43d5c_004FF3F0;
-struct IFlags_004FF3F0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54();
-    virtual bool Has(int f); };
-struct Airplane_004FF3F0 {
-    V16 V16 V16 V4 V4 V1 virtual int HasFlag_004FF3F0(int f);
-    IFlags_004FF3F0 flags; char pad_0x8[0x40 - 8]; cS3DVector3 pos; char pad_0x4c[0x1ec - 0x4c]; int i1ec;
-    char pad_0x1f0[0x1f8 - 0x1f0]; float f1f8, f1fc; char pad_0x200[0x208 - 0x200];
-    IEffect_004FF3F0 *e208, *e20c, *e210, *e214; char pad_0x218[0x228 - 0x218]; unsigned char b228;
-    char pad_0x229[0x234 - 0x229]; cS3DVector3 vel;
-    float GetAltitude_004FF3F0(cS3DVector3 *p);
-    void AutoUpdateEffects_004FF3F0();
-    void UpdateEffects();
-};
+extern cISC4View3DWin *DAT_00b43dc4_004FF3F0;
+extern cISC4Simulator *DAT_00b43d5c_004FF3F0;
 #pragma code_seg(".text$004FF3F0")
-void Airplane_004FF3F0::UpdateEffects()
+void cSC4Airplane::UpdateEffects()
 {
-    bool normal = DAT_00b43dc4_004FF3F0->Speed() == 1;
+    bool normal = DAT_00b43dc4_004FF3F0->GetCurrentViewLevel() == 1;
     {
         bool paused;
-        if (DAT_00b43d5c_004FF3F0->A() && !DAT_00b43d5c_004FF3F0->B())
+        if (DAT_00b43d5c_004FF3F0->IsPaused() && !DAT_00b43d5c_004FF3F0->IsEmergencyPaused())
         {
             paused = true;
         }
@@ -59,67 +20,67 @@ void Airplane_004FF3F0::UpdateEffects()
         {
             paused = false;
         }
-        if (e208 && e20c)
+        if (propStillEffect && propEffect)
         {
-            if (!((float)fabs(f1fc) > 0.0001f) && !((float)fabs(f1f8) > 0.0001f) && !(vel.Length() > 0.1f))
+            if (!((float)fabs(controls.throttle) > 0.0001f) && !((float)fabs(controls.yaw) > 0.0001f) && !(velocity.Length() > 0.1f))
             {
-                if (e20c->IsRunning())
+                if (propEffect->IsStarted())
                 {
-                    e20c->Stop(1);
-                    e208->Start(0);
+                    propEffect->Stop(1);
+                    propStillEffect->Start(0);
                 }
             }
             else
             {
-                if (!e20c->IsRunning())
+                if (!propEffect->IsStarted())
                 {
-                    e20c->Start(0);
-                    e208->Stop(1);
+                    propEffect->Start(0);
+                    propStillEffect->Stop(1);
                 }
             }
         }
-        if (e210)
+        if (indicatorEffect)
         {
-            if (normal && !paused && HasFlag_004FF3F0(0x10))
+            if (normal && !paused && FindState(0x10))
             {
-                float alt = GetAltitude_004FF3F0(&pos);
-                cS3DVector3 p; p.x = pos.x; p.y = alt; p.z = pos.z;
-                EffXf_004FF3F0 x;
-                x.pos = p;
-                x.m[0] = 1.0f;
-                x.m[3] = 0.0f;
-                x.m[6] = 0.0f;
-                x.m[1] = 0.0f;
-                x.m[4] = 1.0f;
-                x.m[7] = 0.0f;
-                x.m[2] = 0.0f;
-                x.m[5] = 0.0f;
-                x.m[8] = 1.0f;
+                float alt = GetAltitude(position);
+                cS3DVector3 p; p.x = position.x; p.y = alt; p.z = position.z;
+                cS3DTransform x;
+                x.position = p;
+                x.rotation.rows[0].x = 1.0f;
+                x.rotation.rows[1].x = 0.0f;
+                x.rotation.rows[2].x = 0.0f;
+                x.rotation.rows[0].y = 0.0f;
+                x.rotation.rows[1].y = 1.0f;
+                x.rotation.rows[2].y = 0.0f;
+                x.rotation.rows[0].z = 0.0f;
+                x.rotation.rows[1].z = 0.0f;
+                x.rotation.rows[2].z = 1.0f;
                 x.scale = 1.0f;
-                x.b = 1;
-                x.a = 1;
-                e210->SetXf(&x);
-                if (!e210->IsRunning())
+                x.changeFlags = cS3DTransform::kTranslated;
+                x.changeCount = 1;
+                indicatorEffect->SetEffectTransform(x);
+                if (!indicatorEffect->IsStarted())
                 {
-                    e210->Start(0);
+                    indicatorEffect->Start(0);
                 }
             }
             else
             {
-                if (e210->IsRunning())
+                if (indicatorEffect->IsStarted())
                 {
-                    e210->Stop(0);
+                    indicatorEffect->Stop(0);
                 }
             }
         }
-        IEffect_004FF3F0 *e = e214;
+        cISC4VisualEffect *e = dropEffect;
         if (e)
         {
-            if (i1ec <= 1)
+            if (airplaneState <= kStateOnGround)
             {
-                b228 = 0;
+                isDropping = false;
             }
-            if (normal && !paused && b228)
+            if (normal && !paused && isDropping)
             {
                 e->Start(0);
             }
@@ -127,26 +88,26 @@ void Airplane_004FF3F0::UpdateEffects()
             {
                 e->Stop(0);
             }
-            if (flags.Has(0x4311))
+            if (IsOccupantGroup(0x4311))
             {
-                EffXf_004FF3F0 x;
+                cS3DTransform x;
                 x.scale = 1.0f;
-                x.m[0] = 1.0f;
-                x.m[3] = 0.0f;
-                x.m[6] = 0.0f;
-                x.m[1] = 0.0f;
-                x.m[4] = 1.0f;
-                x.m[7] = 0.0f;
-                x.m[2] = 0.0f;
-                x.m[5] = 0.0f;
-                x.m[8] = 1.0f;
-x.pos = pos;
-                x.b = 1;
-                x.a = 3;
-                e214->SetXf2(&x);
+                x.rotation.rows[0].x = 1.0f;
+                x.rotation.rows[1].x = 0.0f;
+                x.rotation.rows[2].x = 0.0f;
+                x.rotation.rows[0].y = 0.0f;
+                x.rotation.rows[1].y = 1.0f;
+                x.rotation.rows[2].y = 0.0f;
+                x.rotation.rows[0].z = 0.0f;
+                x.rotation.rows[1].z = 0.0f;
+                x.rotation.rows[2].z = 1.0f;
+x.position = position;
+                x.changeFlags = cS3DTransform::kTranslated;
+                x.changeCount = 3;
+                dropEffect->SetSourceTransform(x);
             }
         }
     }
-    AutoUpdateEffects_004FF3F0();
+    cSC4Automaton::UpdateEffects();
 }
 #pragma code_seg()

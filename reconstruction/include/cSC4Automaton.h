@@ -201,7 +201,8 @@ class tAutomataStatePlayerDrive : public tAutomataState
 public:
 	float field_0x28;
 	float field_0x2c;
-	char pad_0x30[8];
+	float field_0x30;
+	float field_0x34;
 	cS3DVector3 driveDirection;                   // +0x38, starts as the direction of the automaton
 	cS3DVector3 rearPosition;                     // +0x44, starts half a radius behind the position
 	cS3DVector3 previousDirection;                // +0x50
@@ -224,12 +225,14 @@ public:
 	char pad_0x212[2];
 	uint32_t field_0x214;
 	uint32_t field_0x218;
-	char pad_0x21c[0xc];
+	cS3DVector3 field_0x21c;                      // +0x21c, for a helicopter the place its search light points at
 	bool field_0x228;
 	bool field_0x229;
 	int32_t field_0x22c;
 	int32_t field_0x230;
-	char pad_0x234[0x38];
+	float field_0x234;                            // +0x234, greatest roll of an airplane or a helicopter
+	float field_0x238;                            // +0x238, the roll that its controls ask for
+	char pad_0x23c[0x30];
 	int32_t cellX;                                // +0x26c, cell of the automaton, DoPlayerDriveTick()
 	int32_t cellZ;                                // +0x270
 };
@@ -373,7 +376,7 @@ public:
 	virtual bool DoScriptedTick(float elapsed);   // 0x00505690
 	virtual bool DoAttachAnimTick(float elapsed);   // 0x00508F80
 	virtual bool DoCollideTick(float elapsed);   // 0x00508D70
-	virtual void TranslatePlayerDriveCommands(tAutomataStatePlayerDrive *state, float elapsed);   // 0x00509070
+	virtual bool TranslatePlayerDriveCommands(tAutomataStatePlayerDrive *state, float elapsed);   // 0x00509070
 	virtual bool GetChaseVector(cS3DVector3 &vector);   // 0x00509600
 	virtual cSC4Automaton *GetCollidingAutomaton(float elapsed);   // 0x00505AA0
 	virtual void RecalculateLeaders();   // 0x00407990
