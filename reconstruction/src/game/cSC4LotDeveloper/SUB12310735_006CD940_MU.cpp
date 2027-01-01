@@ -1,57 +1,24 @@
-// cSC4LotDeveloper::DoMessage. Every case leaves the switch with break, but for the new day and one early return false.
-// Inferred: the case for 0x66956816 and its empty handler (they leave no code; taken over from the earlier draft).
 #include <deque>
 #include <algorithm>
 #include "cISC424HourClock.h"
 #include "cISC4Demand.h"
 #include "cISC4DemandSimulator.h"
 #include "cISC4Lot.h"
-#include "cISC4LotDeveloper.h"
 #include "cISC4LotManager.h"
 #include "cISC4Simulator.h"
 #include "cIGZMessage2Standard.h"
 #include "cIGZMessageServer2.h"
-#include "cIGZMessageTarget2.h"
-#include "cIGZSerializable.h"
-#include "cIGZString.h"
-#include "cRZAutoRefCount.h"
 #include "cRZMessage2Standard.h"
-#include "cRZRect.h"
+#include "cSC4LotDeveloper.h"
 
 extern cISC424HourClock *DAT_00b43dbc_006CD940;
 extern cISC4Simulator *DAT_00b43d5c_006CD940;
 extern cISC4DemandSimulator *DAT_00b43d74_006CD940;
 extern const float DAT_00a81054;   // 0.0f
 
-class cSC4LotDeveloper : public cISC4LotDeveloper, public cIGZMessageTarget2, public cIGZSerializable
-{
-public:
-	virtual bool DoMessage(cIGZMessage2 *message);
+inline void OnSimulatorEvent_006CD940() {}   // inferred: the compare tree has one more case, which leaves no code
 
-	void SwitchNightChangeBuildings(int mode);   // 0x006CBE50
-	bool DoDailySimulation();                    // 0x006CD770
-	void OnSimulatorEvent() {}   // inferred: the compare tree has one more case, which leaves no code
-	void UpdateRegion(const cRZRect &region);    // 0x006CBF40
-	void DoOccupantInserted(void *occupant);     // 0x006C8F80
-	void DoOccupantRemoved(void *occupant);      // 0x006C8830
-	void DoAnimationTick(uint32_t seconds);      // 0x006CBD60
-	void CreateLotProps(cISC4Lot *lot, cISC4LotConfiguration *configuration, bool flag);   // 0x006C7860
-	void AddLotFlora(cISC4Lot *lot, cISC4LotConfiguration *configuration, bool flag);      // 0x006CD2B0
-	void FUN_006c9c80(cISC4Lot *lot, cISC4LotConfiguration *configuration, bool flag);     // handles the configuration's objects of type 7
-
-	char pad_0x0c[0x14 - 0x0c];
-	cIGZMessageServer2 *mMessageServer;       // +0x14
-	char pad_0x18[0x24 - 0x18];
-	cISC4LotManager *mLotManager;             // +0x24
-	char pad_0x28[0x5d - 0x28];
-	bool mFlag_0x5d;   // 0x5d and 0x5e are requests for the next pass of DoDailySimulation
-	bool mFlag_0x5e;
-	bool mHasDemand;
-	int mField_0x60;   // a simulator date number, compared by DoDailySimulation
-	std::deque<cISC4BuildingOccupant *> mOccupants;
-	std::deque<cISC4BuildingOccupant *>::iterator mNext;
-	int mNightMode;
-};
+// Every case leaves the switch with break, but for the new day and one early return false.
 
 #pragma code_seg(".text$006CD940")
 bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
@@ -61,9 +28,9 @@ bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
 	{
 	case 0x8a07ae00:   // the power of the cells of a rectangle has changed
 	{
-		cRZRect cells(msg->GetData1(), msg->GetData2(),
+		SC4Rect<int32_t> cells(msg->GetData1(), msg->GetData2(),
 			msg->GetData3(), msg->GetData4());
-		UpdateRegion(cells);
+		DoPowerChanged(cells);
 		break;
 	}
 	case 0x44778234:   // day or night
@@ -82,8 +49,8 @@ bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
 			else
 			{
 				mNightMode = 1;
-				std::random_shuffle(mOccupants.begin(), mOccupants.end());
-				mNext = mOccupants.begin();
+				std::random_shuffle(mNightChangeBuildings.begin(), mNightChangeBuildings.end());
+				mNextNightChange = mNightChangeBuildings.begin();
 			}
 			break;
 		case 0:
@@ -99,8 +66,8 @@ bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
 			else
 			{
 				mNightMode = 2;
-				std::random_shuffle(mOccupants.begin(), mOccupants.end());
-				mNext = mOccupants.begin();
+				std::random_shuffle(mNightChangeBuildings.begin(), mNightChangeBuildings.end());
+				mNextNightChange = mNightChangeBuildings.begin();
 			}
 			break;
 		}
@@ -111,7 +78,7 @@ bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
 		msg->GetData4();
 		break;
 	case 0x26d31ec4:
-		mField_0x60 = DAT_00b43d5c_006CD940->GetSimDateNumber() + 31;
+		field_0x60 = DAT_00b43d5c_006CD940->GetSimDateNumber() + 31;
 		break;
 	case 0x66956814:   // new day
 		return DoDailySimulation();
@@ -120,7 +87,7 @@ bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
 	// from the compare tree, as in the earlier draft.
 	case 0x66956810:
 	case 0x66956816:
-		OnSimulatorEvent();
+		OnSimulatorEvent_006CD940();
 		break;
 	case 0x69247dc7:
 		mHasDemand = DAT_00b43d74_006CD940->GetDemand(0x2000, 0x20000)->QueryDemandValue() > DAT_00a81054;
@@ -129,11 +96,11 @@ bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
 	{
 		uint32_t occupantType = msg->GetData3();
 		if (occupantType == 0x278128a0)
-			DoOccupantInserted(msg->GetVoid1());
+			DoOccupantInserted(static_cast<cISC4Occupant *>(msg->GetVoid1()));
 		else if (occupantType == 0xc772bf98)
 		{
-			mFlag_0x5d = true;
-			mFlag_0x5e = true;
+			mFlag_0x5D = true;
+			mFlag_0x5E = true;
 		}
 		break;
 	}
@@ -149,12 +116,12 @@ bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
 		{
 			if (occupantType == 0xc772bf98)
 			{
-				mFlag_0x5d = true;
-				mFlag_0x5e = true;
+				mFlag_0x5D = true;
+				mFlag_0x5E = true;
 			}
 		}
 		else
-			DoOccupantRemoved(msg->GetVoid1());
+			DoOccupantRemoved(static_cast<cISC4Occupant *>(msg->GetVoid1()));
 		break;
 	}
 	case 0xe99b3d4d:
@@ -203,9 +170,9 @@ bool cSC4LotDeveloper::DoMessage(cIGZMessage2 *message)
 							SetNormalLotBaseTexture(lot, configuration, true);
 						if (addObjects)
 						{
-							CreateLotProps(lot, configuration, true);
+							AddLotProps(lot, configuration, true);
 							AddLotFlora(lot, configuration, true);
-							FUN_006c9c80(lot, configuration, true);
+							AddNetworkConnectionNodes(lot, configuration, true);
 						}
 					}
 				}

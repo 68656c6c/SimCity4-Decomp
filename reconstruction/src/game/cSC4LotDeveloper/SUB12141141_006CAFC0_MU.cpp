@@ -1,147 +1,127 @@
-// 006CAFC0 TS::TestTravel_006CAFC0: bool s28/s29 returns, return n <= 2, s73 value kept in a local and passed on to FUN_006c9780_006CAFC0
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct O {
-    V1 V1 V1 virtual O* s3();
-    V1 virtual O* s5();
-    V1 V1 V1 virtual O* s9(unsigned id);
-    V1 V1 V1 virtual void s13(unsigned id, unsigned char a, int b);
-    V4 V4 V4 virtual void s26(unsigned v);
-    virtual char s27();
-    virtual bool s28();
-    virtual bool s29(int m);
-    V1 V1 V1 virtual int s33();
-    V16 V4 V4 V4 V1 virtual float s63(int i);
-    virtual void s64(void* buf);
-    V4 V4 virtual unsigned* s73();
-};
-struct Q_006CAFC0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual char s7(int a, unsigned char b); };
-struct P {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30();
-    virtual Q_006CAFC0* s13(); };
-struct cSC4LotDeveloper_006CAFC0 {
-    char pad[0x54];
-    P* f54;
-    bool TestTravel(O* lot, int* mode, int a3, int a4);
-    void FUN_006c9a40_006CAFC0(O* lot, int id);
-    void FUN_006c98c0_006CAFC0(O* lot, unsigned res, int id);
-    char FUN_006c9780_006CAFC0(O* lot, int id);
-};
-#pragma code_seg(".text$006CAFC0")
-bool cSC4LotDeveloper_006CAFC0::TestTravel(O* lot, int* mode, int a3, int a4)
+#include "cIGZVariant.h"
+#include "cISC4Lot.h"
+#include "cISC4TrafficSimulator.h"
+#include "cISCProperty.h"
+#include "cISCPropertyHolder.h"
+#include "cSC4LotDeveloper.h"
+
+template <class T> class cISC4SimGrid
 {
-    int type = lot->s33();
-    bool c1;
-    char c2;
-    O* q;
-    O* e;
-    if (type != 3 && type != 4 && type != 1)
-    {
-        goto pass;
-    }
-    {
-        int m = *mode;
-        c2 = -1;
-        if (m != 1)
-        {
-            if (m > 4 && m <= 8)
-            {
-                c1 = lot->s29(m);
-            }
-            else
-            {
-                char buf[16];
-                lot->s64(buf);
-                if (lot->s63(1) > 0.0f || lot->s63(2) > 0.0f || lot->s63(3) > 0.0f)
-                {
-                    c1 = lot->s28();
-                }
-                else
-                {
-                    goto pass;
-                }
-            }
-        }
-        else
-        {
-            c1 = lot->s28() && lot->s27();
-            c2 = f54->s13()->s7(a3, a4);
-        }
-    }
-    if (c1 && c2)
-    {
-        pass:
-        q = lot->s3()->s9(0x8999b10b);
-        if (q)
-        {
-            q->s5()->s26(0);
-        }
-        FUN_006c9a40_006CAFC0(lot, 6);
-        q = lot->s3()->s9(0xc999c45e);
-        if (q)
-        {
-            e = q->s5();
-            unsigned t = *e->s73();
-            if (t == 7)
-            {
-                FUN_006c9780_006CAFC0(lot, t);
-                e->s26(0);
-            }
-        }
-        return true;
-    }
-    else
-    {
-        O* obj = lot->s3();
-        q = obj->s9(0x8999b10b);
-        if (!q)
-        {
-            obj->s13(0x8999b10b, 0, 0);
-            q = obj->s9(0x8999b10b);
-        }
-        O* r = q->s5();
-        unsigned n = *r->s73() + 1;
-        r->s26(n);
-        if (!c1)
-        {
-            FUN_006c98c0_006CAFC0(lot, 0x107a0000, 6);
-            return n <= 2;
-        }
-        if (type == 3)
-        {
-            if (n > 6)
-            {
-                FUN_006c98c0_006CAFC0(lot, 0x1c440000, 7);
-                return false;
-            }
-            if (n > 2)
-            {
-                FUN_006c98c0_006CAFC0(lot, 0x1c440000, 7);
-                return true;
-            }
-        }
-        FUN_006c9a40_006CAFC0(lot, 6);
-        q = lot->s3()->s9(0xc999c45e);
-        if (q)
-        {
-            e = q->s5();
-            unsigned t = *e->s73();
-            if (t == 7)
-            {
-                FUN_006c9780_006CAFC0(lot, t);
-                e->s26(0);
-            }
-        }
-        return true;
-    }
+public:
+	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
+	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
+	virtual T GetCell(int x, int z);   // +0x1C
+};
+
+#pragma code_seg(".text$006CAFC0")
+// False when the lot has failed this test too often. The failed tests are counted in the property 0x8999b10b of the lot, and a sign
+// above the building (a zot prop) shows them: 6 without access; 7 when the trip length map has 0 for
+// the cell, in state 3 after more than 2 failed tests.
+bool cSC4LotDeveloper::TestTravel(cISC4Lot *lot, const cISC4BuildingOccupant::BuildingProfile &profile, int32_t cellX, int32_t cellZ)
+{
+	int32_t state = lot->GetState();
+	bool hasAccess;
+	char tripLength;
+	const cISCProperty *property;
+	cIGZVariant *value;
+	if (state != 3 && state != 4 && state != 1)
+	{
+		goto pass;
+	}
+	{
+		int32_t purpose = profile.purpose;
+		tripLength = -1;
+		if (purpose != 1)
+		{
+			if (purpose > 4 && purpose <= 8)
+			{
+				hasAccess = lot->HasOrganicRoadAccess(purpose);
+			}
+			else
+			{
+				float jobs[4];
+				lot->GetJobs(jobs);
+				if (lot->GetTravelJobs(1) > 0.0f || lot->GetTravelJobs(2) > 0.0f || lot->GetTravelJobs(3) > 0.0f)
+				{
+					hasAccess = lot->HasRoadAccess();
+				}
+				else
+				{
+					goto pass;
+				}
+			}
+		}
+		else
+		{
+			hasAccess = lot->HasRoadAccess() && lot->HasJobAccess();
+			tripLength = mTrafficSimulator->GetTripLengthMap()->GetCell(cellX, cellZ);
+		}
+	}
+	if (hasAccess && tripLength)
+	{
+		pass:
+		property = lot->AsPropertyHolder()->GetProperty(0x8999b10b);
+		if (property)
+		{
+			const_cast<cIGZVariant *>(property->GetPropertyValue())->SetValUint32(0);
+		}
+		RemoveBuildingZotProp(lot, 6);
+		property = lot->AsPropertyHolder()->GetProperty(0xc999c45e);
+		if (property)
+		{
+			value = const_cast<cIGZVariant *>(property->GetPropertyValue());
+			uint32_t zot = value->AsUint32();
+			if (zot == 7)
+			{
+				RemoveLotProps(lot, zot);
+				value->SetValUint32(0);
+			}
+		}
+		return true;
+	}
+	else
+	{
+		cISCPropertyHolder *properties = lot->AsPropertyHolder();
+		property = properties->GetProperty(0x8999b10b);
+		if (!property)
+		{
+			properties->AddProperty(0x8999b10b, static_cast<uint32_t>(0), false);
+			property = properties->GetProperty(0x8999b10b);
+		}
+		cIGZVariant *failedTests = const_cast<cIGZVariant *>(property->GetPropertyValue());
+		uint32_t count = failedTests->AsUint32() + 1;
+		failedTests->SetValUint32(count);
+		if (!hasAccess)
+		{
+			AddBuildingZotProp(lot, 0x107a0000, 6);
+			return count <= 2;
+		}
+		if (state == 3)
+		{
+			if (count > 6)
+			{
+				AddBuildingZotProp(lot, 0x1c440000, 7);
+				return false;
+			}
+			if (count > 2)
+			{
+				AddBuildingZotProp(lot, 0x1c440000, 7);
+				return true;
+			}
+		}
+		RemoveBuildingZotProp(lot, 6);
+		property = lot->AsPropertyHolder()->GetProperty(0xc999c45e);
+		if (property)
+		{
+			value = const_cast<cIGZVariant *>(property->GetPropertyValue());
+			uint32_t zot = value->AsUint32();
+			if (zot == 7)
+			{
+				RemoveLotProps(lot, zot);
+				value->SetValUint32(0);
+			}
+		}
+		return true;
+	}
 }
 #pragma code_seg()
