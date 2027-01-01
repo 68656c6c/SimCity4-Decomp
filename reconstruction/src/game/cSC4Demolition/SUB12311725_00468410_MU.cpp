@@ -6,13 +6,13 @@
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
 #include "SC4CellRegion.h"
-struct cS3DVector3 { float x, y, z; };
 
 #include "cGZAllocatorServiceSTLAllocator.h"
 #include "cISC4BuildingOccupant.h"
 #include "cISC4LotConfiguration.h"
 #include "cISC4Occupant.h"
 #include "cISC4LotManager.h"
+#include "cS3DVector3.h"
 
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > tOccupantList;
 

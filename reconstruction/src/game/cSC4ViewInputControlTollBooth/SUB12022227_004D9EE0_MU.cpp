@@ -1,38 +1,14 @@
 #include <stddef.h>
 #include "cRZAutoRefCount.h"
 #include "cGZPersistResourceKey.h"
-#include "cS3DVector3.h"
 #include "cISC4LotConfigurationManager.h"
 #include "cISTETerrain.h"
 #include "cISC4City.h"
 #include "cISC4EffectsManager.h"
 #include "cISC4VisualEffect.h"
+#include "cS3DTransform.h"
 
 extern float kInvalidCoordinate;   // 0xB2192C
-struct cS3DTransform
-{
-	uint8_t changeCount;      // +0x00
-	uint8_t flags;            // +0x01
-	float rotation[3][3];     // +0x04
-	cS3DVector3 translation;  // +0x28
-	float scale;              // +0x34
-	cS3DTransform()
-	{
-		rotation[0][0] = 1.0f; rotation[1][0] = 0.0f; rotation[2][0] = 0.0f;
-		rotation[0][1] = 0.0f; rotation[1][1] = 1.0f; rotation[2][1] = 0.0f;
-		rotation[0][2] = 0.0f; rotation[1][2] = 0.0f; rotation[2][2] = 1.0f;
-		scale = 1.0f;
-		translation.x = 0.0f; translation.y = 0.0f; translation.z = 0.0f;
-		flags = 0;
-		changeCount = 0;
-	}
-	void SetTranslation(const cS3DVector3 &position)
-	{
-		translation = position;
-		flags |= 1;
-		++changeCount;
-	}
-};
 struct cISC4View3DWin
 {
 	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84(); virtual void vfn_0x88(); virtual void vfn_0x8c();
@@ -267,7 +243,7 @@ bool cSC4ViewInputControlTollBooth::OnMouseMove(int x, int y, uint32_t modifiers
 				footprintEffect->Start(0);
 			cS3DTransform transform;
 			footprintEffect->GetSourceTransform(transform);
-			transform.SetTranslation(position);
+			transform.SetPosition(position);
 			footprintEffect->SetSourceTransform(transform);
 		}
 		if (lotId != previewLotId)

@@ -1,5 +1,5 @@
-#include "cS3DVector3.h"
 #include "cISTETerrain.h"
+#include "cS3DTransform.h"
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
 
@@ -8,36 +8,29 @@ extern const float DAT_00b0a664_005B71E0;            // 1.0f, as in the matched 
 __forceinline cS3DVector3 & operator/=(cS3DVector3 &vector, float s)
 { return vector *= DAT_00b0a664_005B71E0 / s; }
 
-struct cS3DMatrix3_005B71E0
-{
-	cS3DVector3 rows[3];
-};
-inline float Dot_005B71E0(const cS3DVector3 &a, const cS3DVector3 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
-inline cS3DVector3 operator*(const cS3DMatrix3_005B71E0 &a, const cS3DVector3 &v) { return cS3DVector3(Dot_005B71E0(a.rows[0], v), Dot_005B71E0(a.rows[1], v), Dot_005B71E0(a.rows[2], v)); }
 // Row vector times matrix: the inverse of a rotation. Found by trying: without the parentheses round the whole sums cl stores x after z
 // at the end of PlaceParticle (2 rows). The matched 005B3000 and 00582600 are exact with and without them.
-inline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DMatrix3_005B71E0 &a)
+inline cS3DVector3 operator*(const cS3DVector3 &v, const cS3DMatrix3 &a)
 {
 	return cS3DVector3((v.x * a.rows[0].x + v.y * a.rows[1].x + v.z * a.rows[2].x),
 	                   (v.x * a.rows[0].y + v.y * a.rows[1].y + v.z * a.rows[2].y),
 	                   (v.x * a.rows[0].z + v.y * a.rows[1].z + v.z * a.rows[2].z));
 }
-struct cS3DTransform_005B71E0
+// codegen-only: __forceinline on TransformPoint and InverseTransformPoint (tested plain, each alone: cl leaves a call)
+__forceinline void TransformPoint(const cS3DTransform &transform, const cS3DVector3 &v, cS3DVector3 &result)
 {
-	unsigned char changeCount;              // +0x00
-	unsigned char flags;                    // +0x01
-	cS3DMatrix3_005B71E0 rotation;                   // +0x04
-	cS3DVector3 position;                   // +0x28
-	float scale;                            // +0x34
-	// codegen-only: __forceinline on both members (tested plain, each alone: cl leaves a call)
-	__forceinline void TransformPoint(const cS3DVector3 &v, cS3DVector3 &result) const
-	{
-		result = rotation * v;
-		result *= scale;
-		result += position;
-	}
-	__forceinline void InverseTransformPoint(cS3DVector3 &v) const { v -= position; v /= scale; v = v * rotation; }   // as in 005B8DC0
-};
+	result = transform.rotation * v;
+	result *= transform.scale;
+	result += transform.position;
+}
+
+// as in 005B8DC0
+__forceinline void InverseTransformPoint(const cS3DTransform &transform, cS3DVector3 &v)
+{
+	v -= transform.position;
+	v /= transform.scale;
+	v = v * transform.rotation;
+}
 // The original shifts the word and tests bit 0, and it keeps the masked copy in memory.
 struct cParticleFlags_005B71E0
 {
@@ -82,7 +75,7 @@ public:
 	char pad_0x00[0x24];                    // TODO(layout): only the members used here are named
 	sParticleDescription_005B71E0 *description;      // +0x24
 	char pad_0x28[0x9c];
-	cS3DTransform_005B71E0 transform;                // +0xc4
+	cS3DTransform transform;                // +0xc4
 	char pad_0xfc[0xf4];
 	cISTETerrain *terrain;                  // +0x1f0
 	float citySizeX;                        // +0x1f4
@@ -124,7 +117,7 @@ bool cSC4ParticlesEffect_005B71E0::PlaceParticle(sParticle_005B71E0 *particle)
 {
 	cS3DVector3 localPosition(particle->position);
 	cS3DVector3 position;
-	transform.TransformPoint(localPosition, position);
+	TransformPoint(transform, localPosition, position);
 	float altitude;
 	if (!AcceptsPosition(position, altitude))
 	{
@@ -142,7 +135,7 @@ bool cSC4ParticlesEffect_005B71E0::PlaceParticle(sParticle_005B71E0 *particle)
 	else
 		return true;
 	position[1] += gParticleRandom_005B71E0.RandomDoubleRangeUniform(emitBoxMin.y, emitBoxMax.y);
-	transform.InverseTransformPoint(position);
+	InverseTransformPoint(transform, position);
 	particle->position = position;
 	return true;
 }

@@ -1,7 +1,6 @@
 // cSC4UndergroundConnectionOccupant::Draw (00656E90), override of the virtual base at +0x24c
-#include <math.h>
 #include <vector>
-#include "cS3DVector3.h"
+#include "cS3DTransform.h"
 
 template <class T> class cRZAutoRefCount
 {
@@ -35,7 +34,6 @@ struct cS3DMatrix4 {
     cS3DMatrix4();
     void SetColumn(int i, const cS3DVector4 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; rows[3][i] = v.w; }
 };
-struct cS3DTransform { unsigned char changeCount, changeFlags; float values[13]; };
 
 struct cISecondInterface {             // vtable 0xA81174
     virtual void vfn_b_0x00() = 0;

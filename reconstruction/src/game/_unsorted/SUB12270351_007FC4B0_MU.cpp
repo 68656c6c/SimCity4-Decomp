@@ -1,103 +1,33 @@
-#include "cS3DVector3.h"
-extern "C" double __cdecl sin(double);
-extern "C" double __cdecl cos(double);
+#include "cS3DTransform.h"
 #pragma intrinsic(sin, cos)
-// codegen-only: __forceinline on the methods below, each group tested as plain inline: calls are left in SetRotation, the binary has none
-struct Matrix3_007FC4B0
+// codegen-only: __forceinline on the two functions below, each group tested as plain inline: calls are left in SetRotation, the binary has none
+__forceinline void SetRotation(cS3DMatrix3 &matrix, float x, float y, float z)
 {
-	cS3DVector3 rows[3];
-	cS3DVector3 Column_007FC4B0(int i) const { return cS3DVector3(rows[0][i], rows[1][i], rows[2][i]); }
-	void SetColumn_007FC4B0(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-	void SetIdentity()
-	{
-		SetColumn_007FC4B0(0, cS3DVector3(1.0f, 0.0f, 0.0f));
-		SetColumn_007FC4B0(1, cS3DVector3(0.0f, 1.0f, 0.0f));
-		SetColumn_007FC4B0(2, cS3DVector3(0.0f, 0.0f, 1.0f));
-	}
-	__forceinline void RotateX(float angle)
-	{
-		float c = (float)cos(angle);
-		float s = (float)sin(angle);
-		cS3DVector3 up = Column_007FC4B0(1);
-		cS3DVector3 front = Column_007FC4B0(2);
-		SetColumn_007FC4B0(1, up * c + front * s);
-		SetColumn_007FC4B0(2, up * -s + front * c);
-	}
-	__forceinline void RotateY(float angle)
-	{
-		float c = (float)cos(angle);
-		float s = (float)sin(angle);
-		cS3DVector3 side = Column_007FC4B0(0);
-		cS3DVector3 front = Column_007FC4B0(2);
-		SetColumn_007FC4B0(0, side * c - front * s);
-		SetColumn_007FC4B0(2, side * s + front * c);
-	}
-	__forceinline void RotateZ(float angle)
-	{
-		float c = (float)cos(angle);
-		float s = (float)sin(angle);
-		cS3DVector3 side = Column_007FC4B0(0);
-		cS3DVector3 up = Column_007FC4B0(1);
-		SetColumn_007FC4B0(0, side * c + up * s);
-		SetColumn_007FC4B0(1, side * -s + up * c);
-	}
-	__forceinline void SetRotation(float x, float y, float z)
-	{
-		float cosX = (float)cos(x), sinX = (float)sin(x);
-		float cosY = (float)cos(y), sinY = (float)sin(y);
-		float cosZ = (float)cos(z), sinZ = (float)sin(z);
-		float cosXsinY = cosX * sinY, sinXsinY = sinX * sinY;
-		rows[0][0] = cosZ * cosY; rows[0][1] = -(sinZ * cosY); rows[0][2] = sinY;
-		rows[1][0] = sinXsinY * cosZ + sinZ * cosX; rows[1][1] = cosZ * cosX - sinXsinY * sinZ; rows[1][2] = -(cosY * sinX);
-		rows[2][0] = sinZ * sinX - cosXsinY * cosZ; rows[2][1] = cosXsinY * sinZ + cosZ * sinX; rows[2][2] = cosY * cosX;
-	}
-};
-struct cS3DTransform_007FC4B0
+	float cosX = (float)cos(x), sinX = (float)sin(x);
+	float cosY = (float)cos(y), sinY = (float)sin(y);
+	float cosZ = (float)cos(z), sinZ = (float)sin(z);
+	float cosXsinY = cosX * sinY, sinXsinY = sinX * sinY;
+	matrix.rows[0][0] = cosZ * cosY;
+	matrix.rows[0][1] = -(sinZ * cosY);
+	matrix.rows[0][2] = sinY;
+	matrix.rows[1][0] = sinXsinY * cosZ + sinZ * cosX;
+	matrix.rows[1][1] = cosZ * cosX - sinXsinY * sinZ;
+	matrix.rows[1][2] = -(cosY * sinX);
+	matrix.rows[2][0] = sinZ * sinX - cosXsinY * cosZ;
+	matrix.rows[2][1] = cosXsinY * sinZ + cosZ * sinX;
+	matrix.rows[2][2] = cosY * cosX;
+}
+__forceinline void SetRotation(cS3DTransform &transform, const float *angles)
 {
-	unsigned char serial;     // +0x0, change counter
-	unsigned char flags;      // +0x1: 1 = moved, 2 = scaled, 4 = rotated
-	Matrix3_007FC4B0 rotation;         // +0x4
-	cS3DVector3 position;     // +0x28
-	float scale;              // +0x34
-	__forceinline void ClearRotation()
-	{
-		if (flags & 4)
-		{
-			rotation.SetIdentity();
-			flags &= ~4;
-			serial++;
-		}
-	}
-	__forceinline void RotateX(float angle)
-	{
-		rotation.RotateX(angle);
-		flags |= 4;
-		serial++;
-	}
-	__forceinline void RotateY(float angle)
-	{
-		rotation.RotateY(angle);
-		flags |= 4;
-		serial++;
-	}
-	__forceinline void RotateZ(float angle)
-	{
-		rotation.RotateZ(angle);
-		flags |= 4;
-		serial++;
-	}
-	__forceinline void SetRotation(const float *angles)
-	{
-		rotation.SetRotation(angles[0], angles[1], angles[2]);
-		flags |= 4;
-		serial++;
-	}
-};
+	::SetRotation(transform.rotation, angles[0], angles[1], angles[2]);
+	transform.changeFlags |= cS3DTransform::kRotated;
+	transform.changeCount++;
+}
 // TODO(layout): only the transform is known; the class name is a guess
 struct AnimatedModel_007FC4B0
 {
 	char pad_0x0[0x38];
-	cS3DTransform_007FC4B0 transform;  // +0x38
+	cS3DTransform transform;  // +0x38
 	int SetRotation(const float *angles);
 };
 #pragma code_seg(".text$007FC4B0")
@@ -138,7 +68,7 @@ int AnimatedModel_007FC4B0::SetRotation(const float *angles)
 		transform.RotateZ(angles[2]);
 		break;
 	case 7:
-		transform.SetRotation(angles);
+		::SetRotation(transform, angles);
 		break;
 	}
 	return 0;

@@ -7,6 +7,7 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cRZCriticalSection.h"
+#include "cS3DVector3.h"
 
 // Eight bytes in the frame; the first word is never written (as in the matched 004F7510).
 class cAutoLock_004F7300
@@ -18,14 +19,6 @@ public:
 private:
 	uint32_t field_0x00;
 	cRZCriticalSection *section;
-};
-
-struct cS3DVector3_004F7300
-{
-	float x, y, z;
-
-	cS3DVector3_004F7300() : x(0), y(0), z(0) {}
-	cS3DVector3_004F7300 &operator=(const cS3DVector3_004F7300 &other) { x = other.x; y = other.y; z = other.z; return *this; }
 };
 
 struct cPoolBlock_004F7300
@@ -61,9 +54,9 @@ extern cInstancePool_004F7300 gInstancePool_004F7300;   // 0x00B098A8
 struct cSoundInstance_004F7300
 {
 	uint32_t id;
-	cS3DVector3_004F7300 position;
+	cS3DVector3 position;
 
-	cSoundInstance_004F7300() : id(0) {}
+	cSoundInstance_004F7300() : id(0), position(0.0f, 0.0f, 0.0f) {}
 };
 
 struct cSoundRange_004F7300
@@ -96,12 +89,12 @@ public:
 	virtual bool CreateLayer_004F7300(const cRZString &name, uint32_t id, bool enabled, float radius);   // +0x14
 	virtual void vfn_0x18_004F7300(); virtual void vfn_0x1c_004F7300(); virtual void vfn_0x20_004F7300(); virtual void vfn_0x24_004F7300(); virtual void vfn_0x28_004F7300(); virtual void vfn_0x2c_004F7300();
 	// (cl lays out overloads in reverse order: the four-argument one is +0x34)
-	virtual bool InsertInstance(uint32_t layerId, uint32_t instanceId, const cS3DVector3_004F7300 &position, float radius);
-	virtual bool InsertInstance(uint32_t layerId, uint32_t rangeId, bool flag, uint32_t instanceId, const cS3DVector3_004F7300 &position, float radius);
+	virtual bool InsertInstance(uint32_t layerId, uint32_t instanceId, const cS3DVector3 &position, float radius);
+	virtual bool InsertInstance(uint32_t layerId, uint32_t rangeId, bool flag, uint32_t instanceId, const cS3DVector3 &position, float radius);
 
 private:
 	bool CanInsertInstance_004F7300(cAudioLayer_004F7300 *layer, uint32_t instanceId);   // 0x004F5860
-	bool PlaceInstance_004F7300(cAudioLayer_004F7300 *layer, cSoundRange_004F7300 *range, cSoundInstance_004F7300 *instance, const cS3DVector3_004F7300 &position, float radius,
+	bool PlaceInstance_004F7300(cAudioLayer_004F7300 *layer, cSoundRange_004F7300 *range, cSoundInstance_004F7300 *instance, const cS3DVector3 &position, float radius,
 	                   bool create);   // 0x004F6C80
 
 	char pad_0x04[0x40];
@@ -111,7 +104,7 @@ private:
 };
 
 #pragma code_seg(".text$004F7300")
-bool cSC4AudioScapeManager_004F7300::InsertInstance(uint32_t layerId, uint32_t rangeId, bool flag, uint32_t instanceId, const cS3DVector3_004F7300 &position, float radius)
+bool cSC4AudioScapeManager_004F7300::InsertInstance(uint32_t layerId, uint32_t rangeId, bool flag, uint32_t instanceId, const cS3DVector3 &position, float radius)
 {
 	cAutoLock_004F7300 lock(&section);
 	for (std::list<cAudioLayer_004F7300 *>::iterator it = layers.begin(); it != layers.end(); ++it)

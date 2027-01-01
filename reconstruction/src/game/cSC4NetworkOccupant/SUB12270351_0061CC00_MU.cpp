@@ -6,6 +6,7 @@
 #include "cIGZSerializable.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4Occupant.h"
+#include "cS3DTransform.h"
 
 // The game's resize takes the fill value by reference (0x0061CAF0, two arguments, pointer to the value).
 template <class T> class cGameVector_0061CC00 : public std::vector<T>
@@ -21,7 +22,6 @@ public:
 	void resize(size_type count) { resize(count, T()); }
 };
 
-struct cS3DTransform_0061CC00 { char pad_0x00[0x38]; };
 struct cNetworkVertex_0061CC00
 {
 	float x, y, z;	// 0x00
@@ -41,8 +41,8 @@ struct cMaterialSettings_0061CC00
 };
 struct cSC4EdgeConnectionStore_0061CC00 { int field_0x00[4]; bool Read(cIGZIStream &stream); };
 
-void ReadTransformOld_005DA930_0061CC00(cIGZIStream &stream, cS3DTransform_0061CC00 &transform);
-void ReadTransform_005DA710_0061CC00(cIGZIStream &stream, cS3DTransform_0061CC00 &transform);
+void ReadTransformOld_005DA930_0061CC00(cIGZIStream &stream, cS3DTransform &transform);
+void ReadTransform_005DA710_0061CC00(cIGZIStream &stream, cS3DTransform &transform);
 uint32_t ConvertNetworkFlags_006191A0_0061CC00(uint32_t flags);
 bool ReadObject_005D9820_0061CC00(cIGZIStream &stream, uint32_t riid, void **object);
 
@@ -98,7 +98,7 @@ class cSC4NetworkOccupant_0061CC00 : public cISC4NetworkOccupant, public cSC4Occ
 public:
 	virtual bool Read(cIGZIStream &stream);
 private:
-	cS3DTransform_0061CC00 mTransform;	// 0x64
+	cS3DTransform mTransform;	// 0x64
 	cNetworkVertex_0061CC00 mVertices[4];	// 0x9c
 	uint32_t mField_0xfc;
 	uint32_t mField_0x100;

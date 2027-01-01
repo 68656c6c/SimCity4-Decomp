@@ -1,7 +1,7 @@
 #include <string>
-#include "cS3DVector3.h"
 #include "cISC4EffectsManager.h"
 #include "gzcom.h"
+#include "cS3DTransform.h"
 
 extern "C" double atan2(double, double);
 #pragma intrinsic(atan2)
@@ -18,15 +18,6 @@ struct Box_00585190
 {
     cS3DVector3 low, high;
     Box_00585190() : low(1.0f, 1.0f, 1.0f), high(0.0f, 0.0f, 0.0f) {}
-};
-struct cS3DTransform_00585190
-{
-	cS3DTransform_00585190() : position(DAT_00b22c34_00585190) { }
-    unsigned char serial;
-    bool valid;
-    float rotation[3][3];
-    cS3DVector3 position;
-    float scale;
 };
 struct BodyDesc_00585190
 {
@@ -65,7 +56,7 @@ public:
     virtual bool IsStarted();                                 // +0x14
     virtual void vfn_0x18_00585190();
     virtual void vfn_0x1c_00585190();
-    virtual void SetTransform(const cS3DTransform_00585190 &world);    // +0x20
+    virtual void SetTransform(const cS3DTransform &world);    // +0x20
 };
 extern cISC4EffectsManager *DAT_00b43d1c_00585190;
 // inline getter: the original loads the global before slave.AsOutPtr() releases the old object
@@ -96,8 +87,9 @@ struct ParticleDescription_00585190
 };
 struct Particle_00585190
 {
+    Particle_00585190() : transform(DAT_00b22c34_00585190) {}
     char pad_0x0[0x18];
-    cS3DTransform_00585190 transform;   // +0x18
+    cS3DTransform transform;   // +0x18
 };
 class cSC4DynamicParticleSystem_00585190
 {
@@ -108,12 +100,12 @@ public:
 extern cSC4DynamicParticleSystem_00585190 *DAT_00b22c30_00585190;
 class cSC4DynamicParticleEffect_00585190
 {
-	cSC4DynamicParticleEffect_00585190() : velocity(DAT_00b22c34_00585190) { }
+	cSC4DynamicParticleEffect_00585190() : local(DAT_00b22c34_00585190), parent(DAT_00b22c34_00585190), velocity(DAT_00b22c34_00585190) { }
 public:
     virtual void Start(int transition);
     char pad_0x4[8];
-    cS3DTransform_00585190 local;       // +0xc
-    cS3DTransform_00585190 parent;      // +0x44
+    cS3DTransform local;       // +0xc
+    cS3DTransform parent;      // +0x44
     cS3DVector3 velocity;             // +0x7c
     char pad_0x88[4];
     EffectPtr_00585190<cModel_00585190> model;    // +0x8c
@@ -144,7 +136,7 @@ void cSC4DynamicParticleEffect_00585190::Start(int transition)
         cS3DVector3 position = local.position;
         desc.position = Vec2_00585190(position.x, position.z);
         desc.verticalVelocity = velocity.y;
-        desc.angle = -(float)atan2(local.rotation[0][0], local.rotation[0][2]);
+        desc.angle = -(float)atan2(local.rotation.rows[0][0], local.rotation.rows[0][2]);
         desc.angularVelocity = 0.0f;
         desc.velocity = Vec2_00585190(velocity.x, velocity.z);
         desc.halfExtent = Vec2_00585190(size.x * 0.5f, size.z * 0.5f);

@@ -1,13 +1,10 @@
 // cSC4Vehicle_0055E550::DoPullOverTick: a vehicle leaves its lane and stops at the side of the road. After 1000 ticks it is removed
 // when there is too much traffic or its place is taken.
-#include <math.h>
 #include "cISC4City.h"
 #include "cISC4Occupant.h"
-#include "cS3DVector3.h"
-#pragma intrinsic(sqrt, sin, cos)
+#include "cS3DMatrix3.h"
 
-// codegen-only: __forceinline on SetLength, IsNaN_0055E550 and three members of cS3DMatrix3_0055E550; each tested alone as a plain member, cl
-// leaves a call, the binary expands all of them here
+// codegen-only: __forceinline on SetLength and IsNaN_0055E550; each tested alone as a plain function, cl leaves a call, the binary expands both here
 
 extern const float DAT_00b0a0e8_0055E550;    // 1.0f
 extern float DAT_00b22978_0055E550;          // fill value of an unset vector component
@@ -24,36 +21,6 @@ __forceinline void SetLength(cS3DVector3 &vector, float length)
 	if (square > 0.0f)
 		vector *= length / (float)sqrt(square);
 }
-
-// same members as in the integrated 00546F30 and 0062D450
-struct cS3DMatrix3_0055E550
-{
-	cS3DVector3 rows[3];
-	__forceinline cS3DMatrix3_0055E550() {}
-	void SetIdentity()
-	{
-		SetColumn_0055E550(0, cS3DVector3(1.0f, 0.0f, 0.0f));
-		SetColumn_0055E550(1, cS3DVector3(0.0f, 1.0f, 0.0f));
-		SetColumn_0055E550(2, cS3DVector3(0.0f, 0.0f, 1.0f));
-	}
-	cS3DVector3 Column_0055E550(int i) const { return cS3DVector3(rows[0][i], rows[1][i], rows[2][i]); }
-	void SetColumn_0055E550(int i, const cS3DVector3 &v) { rows[0][i] = v.x; rows[1][i] = v.y; rows[2][i] = v.z; }
-	__forceinline void RotateY(float angle)
-	{
-		float cosine = (float)cos(angle);
-		float sine = (float)sin(angle);
-		cS3DVector3 side = Column_0055E550(0);
-		cS3DVector3 front = Column_0055E550(2);
-		SetColumn_0055E550(0, side * cosine - front * sine);
-		SetColumn_0055E550(2, side * sine + front * cosine);
-	}
-	__forceinline cS3DVector3 operator*(const cS3DVector3 &v) const
-	{
-		return cS3DVector3(rows[0][0] * v.x + rows[0][1] * v.y + rows[0][2] * v.z,
-		                   rows[1][0] * v.x + rows[1][1] * v.y + rows[1][2] * v.z,
-		                   rows[2][0] * v.x + rows[2][1] * v.y + rows[2][2] * v.z);
-	}
-};
 
 // the binary stores the value in a slot of its own ([esp+0xc]) and tests its bits
 __forceinline bool IsNaN_0055E550(const float &value)
@@ -158,7 +125,7 @@ bool cSC4Vehicle_0055E550::DoPullOverTick(float elapsed)
 		state->along = direction;
 		Normalize(state->along);
 		state->side = state->along;
-		cS3DMatrix3_0055E550 rotation;
+		cS3DMatrix3 rotation;
 		rotation.SetIdentity();
 		rotation.RotateY(-1.5707964f);
 		state->side = rotation * state->side;

@@ -6,21 +6,10 @@ typedef unsigned char uint8_t; typedef unsigned int uint32_t;
 #include <list>
 #include <algorithm>
 #include "cISC4Occupant.h"
+#include "cS3DVector2.h"
+#include "cS3DVector3.h"
 #define SLOT(n) virtual void vfn_0x##n();   // slots are named after their vtable offset
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
-
-struct cS3DVector2
-{
-	cS3DVector2() {}
-	cS3DVector2(float x_, float y_) : x(x_), y(y_) {}
-	float x, y;
-};
-struct cS3DVector3
-{
-	cS3DVector3() {}
-	cS3DVector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-	float x, y, z;
-};
 
 // One object, not three locals: in the original's frame bottom, center and top lie in this order at esp+0x18, although
 // separate locals would be laid out by their number of uses (top before center), and nothing later in the function shares
