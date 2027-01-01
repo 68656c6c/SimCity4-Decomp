@@ -1,0 +1,183 @@
+# Reconstructing the original libraries and file tree
+
+*Survey of 1 January 2027, at commit 7d63abafa. No source has moved because of it; the EA MAD decoder
+(`reconstruction/src/icl/EAMad/`, [`gimex_build.md`](gimex_build.md)) is the first group put together this way.*
+
+## Goal
+
+The original program was linked from separate libraries. We want to rebuild them: each function in the library it came from and,
+where the evidence reaches, in its original source file. This is requirement 40 of [`decompilation-levels.md`](decompilation-levels.md)
+and grade S3.
+
+## Evidence
+
+| Source | What it gives | How far to trust it |
+|---|---|---|
+| Intel compile records (`tools/gimex_modules.py`, `work/gimex_modules.tsv`) | 101 objects with source path and command line (`cmn\`, `png\`, `jpeg\`, codex) | **Fact** for the list. Only the Intel region; exact address ranges only for anchored modules. The records are not in `work/reference.exe` (header bytes zeroed) |
+| Placed public libraries (`reconstruction/place/libs/ranges.txt`) | Lua, zlib, jpeg-6a, STLport, CRT and scion, object by object | **Fact** where placed. scion's object names are its own: only 21 of 72 equal the Mac file name |
+| 64-bit Mac pairs (`names/mac64_pairs*.tsv`, `mac64_several.tsv`, by alfrothull) | A `source_file` for about 13,000 functions and 1,500 variables: `SC4000/<Lib>/source/X.cpp`, `GZFrame/<Area>/<Lib>/source/X.cpp` | **A candidate, not a fact.** Caveats below |
+| Link order | Libraries are contiguous blocks; files are mostly alphabetical inside a directory | **Inference.** The static initialiser table is nearly useless for object boundaries, and padding gives no signal (all functions are 16-aligned) |
+| Exe strings | One PDB path, `c:\SimCity4\SC4000Projects\Ep1\...`; section names `LBMPEG_D`, `STLPORT_` | No `__FILE__`, assert paths or object names found |
+| `external/` (`SimCity4.gdt`, Ghidra symbols, Mac analysis; [`external_sources.md`](external_sources.md)) | Unknown | **Not checked:** absent on the machine that did the survey |
+
+### Caveats on the Mac paths
+
+- The Mac binary and its symbol dump are not in the repository, so **how the paths were extracted is unverified**.
+- Almost every pair used the file (and often the table slot or the place) as a clue, so agreement between neighbouring pairs is
+  **partly circular**: neighbours share a file 93.0% of the time, and files ascend alphabetically in 434 of 522 neighbouring pairs.
+- Two checks are independent. All 345 placed Lua functions with a Mac file are in the file named like the object we placed (an easy,
+  public-source case). Of 66 pairs made with no file, slot or place clue, 55 fall in their own library's block (a small sample).
+- That the Mac project's tree equals the Windows one is an inference; the link order agrees with it.
+
+## Libraries, in Windows link order
+
+Ranges are measured (majority directory of 31 neighbouring pairs), so **edges are approximate**. Confidence: High = block of at least
+100 pairs, compile record or placed object; Medium = smaller block; Low = inference.
+
+| Range | Library | Pairs | Confidence |
+|---|---|---|---|
+| 4079A0-444480 | SC4000/SC4Advisors | 457 | High |
+| 444E40-4E1060 | SC4000/SC4000App | 1062 | High |
+| 4E1320-4FA590 | SC4000/SC4Audio | 330 | High |
+| 4FA6A0-575500 | SC4000/SC4Automata | 969 | High |
+| 5756F0-580A30 | SC4000/SC4Disasters | 166 | High |
+| 580BA0-5BFD70 | SC4000/SC4Effects | 313 | High |
+| 5BFF80-604920 | SC4000/SC4Lib | 675 | High |
+| 605040-662290 | SC4000/SC4Networks | 617 | High |
+| 6625F0-68AE46 | SC4000/SC4Res | 284 | High |
+| 68B010-734860 | SC4000/SC4Sim | 1083 | High |
+| 734B10-7623D0 | SC4000/SC4000App (second block) | 352 | High |
+| 762490-7C0EF0 | SC4000/SC4UI | 626 | High |
+| 7C1890-7FAF60 | SC4000/SC4000App (third block) | 441 | High |
+| 7FB130-80BAD0 | SC4000/S3DLib | 127 | High |
+| 80BE90-8105A0 | SC4000/SC4Sim | 32 | Medium |
+| 8128A0-823ED0 | GZFrame/Net/RZNetwork (with Win32) | 72 | Medium |
+| 823F78-825B58 | EA MAD video decoder (13 functions, no Mac counterpart) | - | Low: own library or part of GZDraw |
+| 825BF0-847F10 | GZFrame/Graphic/GZDraw | 109 | High |
+| 8480C0-864A90 | unassigned (454 functions, 111 KB) | 0 | Low |
+| 864B60-873D20 | GZFrame/Package/EASnd/snd/dev (cmn, win, mix) | 175 | Medium |
+| 873DB0-8800A0 | GZFrame/Gonzo | 54 | Medium |
+| 8800F0-8809E0 | SC4000/SCLua | 8 | Medium-low |
+| 881260-890FC4 | GZFrame/Graphic/SimGLDriverDX7 | 94 | Medium |
+| 892A2C-89CF9E | GZFrame/Graphic/GZFont | 48 | Medium |
+| 8AE7D0-8B59C0 | GZFrame/Tools/GZLuaScriptServer | 87 | Medium |
+| 8B5B70-8CFFA0 | GZFrame/Script/GZLua5/Lib (and Lib/lua) | 484 | High |
+| 8D01F0-8D2140 | GZFrame/Graphic/SimGLHelp | 16 | Medium-low |
+| 8D2994-8D9360 | GZFrame/Sound/SimRadioD | 40 | Medium |
+| 8D9470-90AA54 | GZFrame/GZWWW | 200 | High |
+| 90AD2C-90CBF3 | GZFrame/Gimex | 22 | Medium |
+| 90D494-933A27 | GZFrame/Rizzo | 455 | High |
+| 933AE6-935797 | GZFrame/Tools/GZLog | 14 | Medium-low |
+| 93584C-9444CF | GZFrame/Sound/HitMan | 133 | High |
+| 945198-94A039 | GZFrame/Sound/Freshness | 91 | Medium |
+| 94AF1F-9613EE | GZFrame/Game/GZUIScript | 97 | Medium |
+| 9663F8-96D51B | GZFrame/Sound/GZSound | 61 | Medium |
+| 96DA30-984587 | GZFrame/Persist/GZPersist (with Win32) | 250 | High |
+| 985D40-993340 | GZFrame/Graphic/SimGL (with Win32) | 83 | Medium |
+| 99358D-9DC5E8 | GZFrame/GZWin | 966 | High |
+| 9DC600-A05400 | CRT, STLport and other third party | - | High where placed |
+| A05400-A58BB0 | Gimex (94 objects) and Intel runtime (2) | - | High (records) |
+| A58BB0-A640C0 | codex (5 objects) | - | High (records) |
+
+SC4000App appears as three blocks. That suggests sub-libraries or subdirectories flattened into one name; not established.
+Whether each directory was one static `.lib` is also an inference from the contiguous, alphabetical blocks.
+
+## Coverage
+
+Functions of kind `code` in `work/fndb.tsv`.
+
+| Best assignment | game (17,588, 4.42 MB) | framework (11,192, 1.52 MB) |
+|---|---|---|
+| File: Mac pair with a content clue | 7,715 | 3,384 |
+| File: position-only Mac pair, neighbours agree | 1,067 | 707 |
+| File: position-only Mac pair alone | 238 | 151 |
+| File: **interpolated** (unpaired, same file before and after) | 6,160 | 4,182 |
+| Directory only (interpolated) | 1,517 | 1,011 |
+| Placed object or several files | 5 | 130 |
+| Nothing | 886 (188 KB) | 1,627 (296 KB) |
+
+So 86% of game functions and 75% of framework functions have a file name, but only 51% and 38% from a direct Mac pair. In the library
+region (3,572), 1,324 are placed with an object name, 342 more are in the Intel region and 1,906 are unidentified.
+
+Interpolated rows are **guesses**: small inline and template functions are kept from the first object that needs them and may come
+from a header.
+
+## Data
+
+`work/libmap/libmap.py` reproduces the numbers from tracked files only (`work/fndb.tsv`, `names/mac64_*.tsv`, `ranges.txt`):
+
+- `work/libmap/files.tsv`: source file, first and last address, paired functions and bytes, in link order.
+- `work/libmap/libs.tsv`: the measured library blocks (the table above merges some neighbouring rows).
+- `venv/Scripts/python.exe work/libmap/libmap.py --tree .local/libmap/tree.tsv` (or any Python 3) also lists the file and evidence of each function.
+
+Both tables hold only addresses, counts and file names. They change when the pairs or `fndb.tsv` change.
+
+## Rules for moving files
+
+1. **Evidence first.** A move says what shows it: compile record, placed object, or Mac pairs with content clues.
+2. **Guesses are labelled.** Interpolated or position-only assignments are marked as such where they are recorded, so they can be revised.
+3. **A move is its own commit**, with no edits to the code beyond what the move needs, and ends with a byte-identical build.
+4. **Compiler flags stay with each file** (its `// flags:` line). One original library can mix option sets.
+5. **Renames go through the names tooling** (`names/`, [`name-evidence.md`](name-evidence.md)). Directory and file names from the
+   Mac build are candidates; names of our own are said to be ours.
+6. **Timing:** move soon after a round of pull requests has been merged, and tell contributors, since open pull requests and
+   private drafts still use the old paths.
+7. **Who moves.** A move also changes `reconstruction/decompiled.txt`, placement files and name files, which contributors do not
+   edit. Contributors deliver the checked list of files and their target; the integrator moves.
+
+## What cannot be known
+
+From what is here:
+
+- The contents of headers and which functions were inline in them; the linker keeps one copy of identical or COMDAT bodies.
+- Exact translation-unit boundaries where unpaired functions lie between two files, and the order of declarations in headers.
+- File names of Windows-only code (DirectDraw, Win32 layers, video decoder): the Mac build has no counterpart.
+- Names of static helpers and locals.
+
+## Open tasks
+
+Semantic and structural clean-up work, in order of evidence strength. All are **open**. To take one, claim it with
+`./sc4 claims area LR05` (the task's number; see [CONTRIBUTING.md](../CONTRIBUTING.md#clean-up-pull-requests)), and change the status
+here when it is taken or done. "Files" counts the files in `work/libmap/files.tsv`. Tasks LR07-LR24 deliver a list of integrated
+sources with their target and evidence; the move itself follows the rules above.
+
+| Task | What | Evidence | Status |
+|---|---|---|---|
+| LR00 | Decide the target layout: a library folder inside each set (`src/<set>/<Library>/`, as EA MAD did) or one tree per library | owner's decision | open |
+| **Intel region** | | | |
+| LR01 | `png\`: group its sources out of `src/icl/_unsorted`, anchored modules only | compile records | open |
+| LR02 | `jpeg\`: the same | compile records | open |
+| LR03 | `cmn\`: the same; list the modules that are not anchored | compile records | open |
+| LR04 | codex and the Intel runtime | compile records | open |
+| **Placed third-party libraries** | | | |
+| LR05 | Lua: one folder, files named like the placed objects | placed objects | open |
+| LR06 | zlib and jpeg-6a | placed objects | open |
+| LR07 | STLport, CRT (libcmt, pa_um, ircmt) and scion | placed objects | open |
+| **Directory level** | | | |
+| LR08 | SC4Advisors, SC4Disasters (43 files) | Mac pairs, link order | open |
+| LR09 | SC4Audio, SCLua, S3DLib (29) | Mac pairs, link order | open |
+| LR10 | SC4Networks (38) | Mac pairs, link order | open |
+| LR11 | SC4Automata (32) | Mac pairs, link order | open |
+| LR12 | SC4Effects, SC4Res (42) | Mac pairs, link order | open |
+| LR13 | SC4Lib (43) | Mac pairs, link order | open |
+| LR14 | SC4Sim (46) | Mac pairs, link order | open |
+| LR15 | SC4UI (45) | Mac pairs, link order | open |
+| LR16 | SC4000App, all three blocks (80) | Mac pairs, link order | open |
+| LR17 | GZWin (35) | Mac pairs, link order | open |
+| LR18 | Rizzo, GZWWW, Gonzo (44) | Mac pairs, link order | open |
+| LR19 | Graphic libraries | Mac pairs, link order | open |
+| LR20 | Sound libraries and EASnd | Mac pairs, link order | open |
+| LR21 | Persist, Net, Game, Tools, Gimex | Mac pairs, link order | open |
+| **Individual files** | | | |
+| LR22 | Files of SC4Advisors, SC4Disasters, SC4Networks, SC4Audio (direct content pairs only) | Mac pairs | open |
+| LR23 | Files of GZLua5 | Mac pairs, placed objects | open |
+| LR24 | Files of the other libraries, one library per claim (`LR24-SC4Sim`) | Mac pairs | open |
+| LR25 | Interpolated functions, marked as guesses, in a generated table | link order | open |
+| **More evidence** | | | |
+| LR26 | Ask for the raw Mac symbol and file list, unpaired symbols included, and how it was extracted ([issue #169](https://github.com/ploppable-llama/SimCity4-Decomp/issues/169)); best done before LR08-LR24 | - | open |
+| LR27 | Check the `external/` material for file or library information | - | open |
+| **Unassigned areas** | | | |
+| LR28 | 0x8480C0-0x864A90: which library or libraries | - | open |
+| LR29 | Where the EA MAD decoder belongs: own library or GZDraw | - | open |
+| LR30 | Why SC4000App has three blocks | - | open |
+| LR31 | The other game and framework functions with no assignment | - | open |

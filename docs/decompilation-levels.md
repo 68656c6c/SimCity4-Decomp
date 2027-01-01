@@ -238,6 +238,7 @@ is in shared types. The bodies mostly follow from that: names, members and calls
 5. **Inlined helpers,** which become visible once the types are shared.
 6. **File and library boundaries,** which then allow `code_seg` to go. Class folders need checking: 2,351 of 7,738
    functions with a class name are in another class's folder.
+   The evidence and the open tasks: [`library-reconstruction.md`](library-reconstruction.md).
 7. **A shiftable build,** one library at a time, starting with the addresses stored as numbers.
 8. **A second compiler,** one library at a time, starting with one that has little platform code. First for 32-bit, then 64-bit.
    This needs shared headers (steps 2 and 3) first.

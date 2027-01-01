@@ -86,6 +86,7 @@ __pycache__/
 !/work/llm/
 !/work/pl1/
 !/work/bt/
+!/work/libmap/
 /work/gx/*/
 # third-party class tables (provenance and licence: work/gx/classtables/README.md, docs/class-tables.md)
 !/work/gx/classtables/

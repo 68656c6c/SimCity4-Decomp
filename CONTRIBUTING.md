@@ -80,6 +80,7 @@ Sources that are integrated already may be improved, not only your own, as long 
 - **Structure:** shared headers instead of private copies, real types and members, slot names from the class tables, leftovers of drafts,
   dead declarations, portability. What counts: [structural-rules.md](docs/structural-rules.md); why, and in which order:
   [decompilation-levels.md](docs/decompilation-levels.md#suggested-order).
+  Open tasks for rebuilding the original libraries and files: [library-reconstruction.md](docs/library-reconstruction.md#open-tasks).
 - **Meaning:** names and comments, with evidence. The original developers' name always wins, and counts as known from 90%:
   [name-evidence.md](docs/name-evidence.md). Where none is known, a name that describes the code is fine; say what shows it.
 
