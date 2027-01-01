@@ -10,9 +10,9 @@
 #include "cISTETerrain.h"
 #include "gzcom.h"
 #include "cGZAllocatorServiceSTLAllocator.h"
+#include "SC4Rect.h"
 
 extern float kUnsetCoordinate_0046B060;                     // 0x00B215F8
-struct SC4CellRect_0046B060 { int left, top, right, bottom; };
 
 typedef std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > OccupantList_0046B060;
 class cISC4DispatchStation_0046B060
@@ -98,8 +98,8 @@ bool cSC4DispatchManager_0046B060::BeginDispatchTool(int dispatchType)
                 float spacing;
                 if (count > 1)
                 {
-                    SC4CellRect_0046B060 cells;
-                    source->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(cells));
+                    SC4Rect<int32_t> cells;
+                    source->GetBoundingCityCells(cells);
                     mCity->CellCornerToPosition(cells.left, cells.top, start.x, start.z);
                     mCity->CellCornerToPosition(cells.right + 1, cells.bottom + 1, end.x, end.z);
                     start.y = mCity->GetTerrain()->GetAltitude(start.x, start.z);

@@ -4,23 +4,18 @@
 #include <new>
 #include <stdlib.h>
 #include "cISC4LotManager.h"
+#include "SC4Rect.h"
 
-struct cCellRect_00707FB0
-{
-	cCellRect_00707FB0() : left(0), top(0), right(0), bottom(0) {}
-	cCellRect_00707FB0(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	int left, top, right, bottom;
-};
 
 // Visits the cells of a rectangle in random order (as in 0x0075E820 and 0x00729900).
 class cRandomCellIterator_00707FB0
 {
 public:
 	cRandomCellIterator_00707FB0()
-		: state(1), useStep_00707FB0(true), isRectChanged_00707FB0(true), cellCount_00707FB0(0), index(0), current(0), step(1)
+		: state(1), useStep_00707FB0(true), isRectChanged_00707FB0(true), rect(0, 0, 0, 0), cellCount_00707FB0(0), index(0), current(0), step(1)
 	{
 	}
-	void SetArea(const cCellRect_00707FB0 &area)   // the body of 0x0049C820
+	void SetArea(const SC4Rect<int32_t> &area)   // the body of 0x0049C820
 	{
 		rect = area;
 		if (rect.right < rect.left)
@@ -36,7 +31,7 @@ private:
 	uint8_t state;                 // 2 = finished
 	bool useStep_00707FB0;
 	bool isRectChanged_00707FB0;
-	cCellRect_00707FB0 rect;                // +0x04
+	SC4Rect<int32_t> rect;                // +0x04
 	int cellCount_00707FB0;                 // +0x14
 	std::vector<uint16_t> cells;   // +0x18
 	int index;                     // +0x24
@@ -91,7 +86,7 @@ void cLotCollector_00707FB0::CollectLots()
 	}
 	cRandomCellIterator_00707FB0 &iterator = DAT_00b4b098_00707FB0;
 	int shift = gridOwner->GetGrid()->GetCellShift();
-	iterator.SetArea(cCellRect_00707FB0(cellX << shift, cellZ << shift, ((cellX + 1) << shift) - 1, ((cellZ + 1) << shift) - 1));
+	iterator.SetArea(SC4Rect<int32_t>(cellX << shift, cellZ << shift, ((cellX + 1) << shift) - 1, ((cellZ + 1) << shift) - 1));
 	iterator.Reset(true);
 	int x, z;
 	while (iterator.GetNextCell(x, z))

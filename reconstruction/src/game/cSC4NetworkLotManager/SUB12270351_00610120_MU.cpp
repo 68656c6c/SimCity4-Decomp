@@ -14,6 +14,7 @@
 #include "cIGZSerializable.h"
 #include "cISC4City.h"
 #include "cISC4NetworkLotManager.h"
+#include "SC4Rect.h"
 
 extern cIGZMessageServer2 *gMessageServer_00610120;                       // 0x00B43CCC
 
@@ -34,18 +35,11 @@ struct cNetworkLotConfiguration_00610120
 	uint32_t configurationID;                                    // +0x0c
 };
 
-struct cSC4CellRect_00610120
-{
-	int32_t left, top, right, bottom;
-	cSC4CellRect_00610120() {}
-	cSC4CellRect_00610120(int32_t left_, int32_t top_, int32_t right_, int32_t bottom_) : left(left_), top(top_), right(right_), bottom(bottom_) {}
-	bool Contains(int32_t x, int32_t z) const { return left <= x && top <= z && right >= x && bottom >= z; }
-};
 // A cell position that walks over a rectangle.
 class cSC4CellWalker_00610120
 {
 public:
-	void SetBounds(const cSC4CellRect_00610120 &bounds)
+	void SetBounds(const SC4Rect<int32_t> &bounds)
 	{
 		mBounds = bounds;
 		if (mBounds.right < mBounds.left)
@@ -65,7 +59,7 @@ public:
 	uint8_t mState;                                              // +0x00 (2: outside the rectangle)
 	int32_t mX, mZ;                                              // +0x04
 	int32_t field_0x0c;
-	cSC4CellRect_00610120 mBounds;                                        // +0x10
+	SC4Rect<int32_t> mBounds;                                        // +0x10
 };
 
 class cSC4NetworkLotManager_00610120 : public cISC4NetworkLotManager, public cIGZMessageTarget2, public cIGZSerializable
@@ -96,7 +90,9 @@ bool cSC4NetworkLotManager_00610120::Init()
 		gMessageServer_00610120->AddNotification(this, 0xe8bda2e7);
 		gMessageServer_00610120->AddNotification(this, 0x69247dc8);
 
-		mWalker.SetBounds(cSC4CellRect_00610120(0, 0, City_00610120()->CellCountX() - 1, City_00610120()->CellCountZ() - 1));
+		SC4Rect<int32_t> cells;
+		cells.Set(0, 0, City_00610120()->CellCountX() - 1, City_00610120()->CellCountZ() - 1);
+		mWalker.SetBounds(cells);
 		mWalker.SetPosition(0, 0);
 		LoadAllConfigurations_00610120();
 

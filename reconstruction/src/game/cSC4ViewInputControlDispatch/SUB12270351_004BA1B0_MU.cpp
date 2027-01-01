@@ -3,8 +3,8 @@
 #include "cISC4DispatchManager.h"
 #include "cISC4Occupant.h"
 #include "cISC4PylonOccupant.h"
+#include "SC4Rect.h"
 
-struct CellRect_004BA1B0 { int x0, z0, x1, z1; };
 
 extern cISC4DispatchManager *gDispatchManager_004BA1B0;     // 0x00B43D04
 extern cISC4City *gCity_004BA1B0;                           // 0x00B43CEC
@@ -41,11 +41,11 @@ bool cSC4ViewInputControlDispatch_004BA1B0::DropVehicle()
     cISC4Occupant *station = vehicle->GetSourceOccupant();
     if (station)
     {
-        CellRect_004BA1B0 cells;
-        station->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(cells));
+        SC4Rect<int32_t> cells;
+        station->GetBoundingCityCells(cells);
         float minX, minZ, maxX, maxZ;
-        gCity_004BA1B0->CellCornerToPosition(cells.x0, cells.z0, minX, minZ);
-        gCity_004BA1B0->CellCornerToPosition(cells.x1 + 1, cells.z1 + 1, maxX, maxZ);
+        gCity_004BA1B0->CellCornerToPosition(cells.left, cells.top, minX, minZ);
+        gCity_004BA1B0->CellCornerToPosition(cells.right + 1, cells.bottom + 1, maxX, maxZ);
         if (position.x >= minX && position.x <= maxX && position.z >= minZ && position.z <= maxZ)
         {
             gDispatchManager_004BA1B0->RevokeDispatchByPylon(vehicle);

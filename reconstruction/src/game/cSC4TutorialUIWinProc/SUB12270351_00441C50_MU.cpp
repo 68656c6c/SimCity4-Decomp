@@ -2,22 +2,18 @@
 #include "cS3DVector3.h"
 #include "cRZAutoRefCount.h"
 #include "cISC4City.h"
+#include "SC4Rect.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vfn_,__COUNTER__)();
 #define V4 V1 V1 V1 V1
 #define V16 V4 V4 V4 V4
-// TODO(layout): lot bounding rectangle in cells
-struct cSC4CellRect_00441C50 { int x0, z0, x1, z1; bool Contains(int x, int z); };
-// 0x0043FDE0, inclusive on all sides; its body must be visible: the copied rectangle is stored late (0x00441D1E-0x00441D37)
-// integrated in std/GM20_0043FDE0_M.cpp
-inline bool cSC4CellRect_00441C50::Contains(int x, int z) { return x >= x0 && z >= z0 && x <= x1 && z <= z1; }
 struct cSC4TutorialTask_00441C50 {
     virtual void vfn_0x00();
     virtual void AddRef();
     virtual void Release();
     virtual void vfn_0x0c(); virtual void vfn_0x10();
-    virtual cSC4CellRect_00441C50 *GetCells();          // +0x14
+    virtual SC4Rect<int32_t> *GetCells();          // +0x14
     virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
     virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
     virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
@@ -63,7 +59,8 @@ bool cSC4TutorialUIWinProc_00441C50::FilterLeftMouseClick(long &x, long &y, long
             int zone = task_00441C50->GetZoneType();
             if (zone == 1 || zone == 3 || zone == 2 || zone == 0x11 || zone == 5)
             {
-                cSC4CellRect_00441C50 rect = *task_00441C50->GetCells();
+                // the body of Contains (0x0043FDE0) has to be visible: the copied rectangle is stored late (0x00441D1E-0x00441D37)
+                SC4Rect<int32_t> rect = *task_00441C50->GetCells();
                 switch (phase)
                 {
                 case 1:
@@ -72,8 +69,8 @@ bool cSC4TutorialUIWinProc_00441C50::FilterLeftMouseClick(long &x, long &y, long
                         armed = false;
                         if (!rect.Contains(cellX, cellZ))
                         {
-                            x = rect.x1 - 1;
-                            y = rect.z1 - 1;
+                            x = rect.right - 1;
+                            y = rect.bottom - 1;
                         }
                     }
                     break;

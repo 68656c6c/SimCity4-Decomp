@@ -4,6 +4,7 @@
 #include "cRZString.h"
 #pragma intrinsic(memcmp, fabs)
 #include "cSLString.h"
+#include "SC4Rect.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -21,8 +22,7 @@ struct Vec3_004C3300 {
     Vec3_004C3300(const Vec3_004C3300 &o) : x(o.x), y(o.y), z(o.z) {}
     Vec3_004C3300 &operator=(const Vec3_004C3300 &o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-struct CellRect_004C3300 { int left, top, right, bottom; };
-struct cLotCosts_004C3300 { V16 V16 virtual __int64 vfn_0x80(CellRect_004C3300 *rect); };
+struct cLotCosts_004C3300 { V16 V16 virtual __int64 vfn_0x80(SC4Rect<int32_t> *rect); };
 struct cCityLots_004C3300 { V16 V16 V4 virtual cLotCosts_004C3300 *vfn_0x90(); };
 extern cCityLots_004C3300 *DAT_00b43d68_004C3300;
 struct cPlacementRules_004C3300 {
@@ -32,7 +32,7 @@ struct cPlacementRules_004C3300 {
     virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
     virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual void vfn_0x50();
-    virtual int vfn_0x54(CellRect_004C3300 rect, int orientation, void *lot); };
+    virtual int vfn_0x54(SC4Rect<int32_t> rect, int orientation, void *lot); };
 extern cPlacementRules_004C3300 *DAT_00b43d08_004C3300;
 struct cView3D_004C3300 {
     V16 V16 V4
@@ -69,7 +69,7 @@ public:
     int cursorY;                 // 0x48
     cLotDeveloper_004C3300 *lots;         // 0x4c
     char pad_0x50[0x78 - 0x50];
-    CellRect_004C3300 lastRect;            // 0x78
+    SC4Rect<int32_t> lastRect;            // 0x78
     Vec3_004C3300 shownPosition;          // 0x88
     bool shownPlaceable;         // 0x94
     bool shownState;             // 0x95
@@ -81,19 +81,19 @@ public:
     char pad_0x140[0x150 - 0x140];
     bool autoSelect;             // 0x150
 
-    bool FUN_004be750_004C3300(int orientation, float x, float z, float *outX, float *outZ, CellRect_004C3300 *rect);
-    bool FUN_004bfb30_004C3300(int *lotType, int *orientation, Vec3_004C3300 *position, CellRect_004C3300 *rect);
+    bool FUN_004be750_004C3300(int orientation, float x, float z, float *outX, float *outZ, SC4Rect<int32_t> *rect);
+    bool FUN_004bfb30_004C3300(int *lotType, int *orientation, Vec3_004C3300 *position, SC4Rect<int32_t> *rect);
     void FUN_004c1360_004C3300(int lotType);
-    bool FUN_004beb70_004C3300(void *lot, Vec3_004C3300 *position, int *orientation, CellRect_004C3300 *rect);
-    bool FUN_004c1110(Vec3_004C3300 *position, int orientation, CellRect_004C3300 *rect, bool *state, __int64 *cost, int *result, cRZString *text);
-    bool FUN_004beab0_004C3300(void *lot, Vec3_004C3300 *position, int orientation, CellRect_004C3300 *rect, __int64 *cost);
+    bool FUN_004beb70_004C3300(void *lot, Vec3_004C3300 *position, int *orientation, SC4Rect<int32_t> *rect);
+    bool FUN_004c1110(Vec3_004C3300 *position, int orientation, SC4Rect<int32_t> *rect, bool *state, __int64 *cost, int *result, cRZString *text);
+    bool FUN_004beab0_004C3300(void *lot, Vec3_004C3300 *position, int orientation, SC4Rect<int32_t> *rect, __int64 *cost);
     void FUN_004c2660_004C3300(bool placeable, bool state, Vec3_004C3300 *position);
     bool UpdatePlacement(int x, int y, uint32_t flags);
 };
 // 0x4C1110, defined earlier in the original's source file.
 // codegen-only: declared inline here with its body visible, because cl must know
 // that 'text' does not escape through it (0x4C1110 is not claimed by this file and this body is not byte-verified).
-inline bool cSC4ViewInputControlPlaceLot_004C3300::FUN_004c1110(Vec3_004C3300 *position, int orientation, CellRect_004C3300 *rect, bool *state, __int64 *cost, int *result, cRZString *text)
+inline bool cSC4ViewInputControlPlaceLot_004C3300::FUN_004c1110(Vec3_004C3300 *position, int orientation, SC4Rect<int32_t> *rect, bool *state, __int64 *cost, int *result, cRZString *text)
 {
     bool placeable = false;
     rect->left = rect->top = rect->right = rect->bottom = -1;
@@ -159,7 +159,7 @@ bool cSC4ViewInputControlPlaceLot_004C3300::UpdatePlacement(int x, int y, uint32
         shownState = false;
         if (view->vfn_0x90(x, y, &position, 0))
         {
-            CellRect_004C3300 rect;
+            SC4Rect<int32_t> rect;
             int turned = orientation;
             rect.left = -1000;
             rect.top = -1000;

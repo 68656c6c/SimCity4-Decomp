@@ -5,16 +5,10 @@
 #include "cRZRandom.h"
 #include "cIGZMessageTarget2.h"
 #include "cIGZSerializable.h"
+#include "SC4Rect.h"
 
 struct cRZTime_006F3410 { int v; cRZTime_006F3410(); };   // 0x470B50
 
-// integer rectangle (min corner, max corner)
-struct sCellRect_006F3410
-{
-	int x0, y0_006F3410, x1, y1;
-	sCellRect_006F3410(int left, int top, int right, int bottom) : x0(left), y0_006F3410(top), x1(right), y1(bottom) {}
-	bool Contains(int x, int y) const { return x0 <= x && y0_006F3410 <= y && x <= x1 && y <= y1; }
-};
 // random cell iterator over a rectangle, same class as in the integrated constructor 0x700510
 struct sAreaIterator_006F3410
 {
@@ -22,7 +16,7 @@ struct sAreaIterator_006F3410
 	int field_0x04;
 	int field_0x08;
 	int field_0x0c_006F3410;
-	sCellRect_006F3410 bounds;
+	SC4Rect<int32_t> bounds;
 	sAreaIterator_006F3410() : field_0x0c_006F3410(1), bounds(0x80000000, 0x80000000, 0x7fffffff, 0x7fffffff) { Reset(); }
 	void Reset()
 	{

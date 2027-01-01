@@ -9,9 +9,9 @@
 #include "cISC4PylonOccupant.h"
 #include "cISTETerrain.h"
 #include "gzcom.h"
+#include "SC4Rect.h"
 
 extern float kUnsetCoordinate_0046AA20;                     // 0x00B215F8
-struct SC4CellRect_0046AA20 { int left, top, right, bottom; };
 
 // what a dispatch station can send out
 class cISC4DispatchStation_0046AA20
@@ -47,8 +47,8 @@ void cSC4DispatchManager_0046AA20::ReturnPylonToStation(cISC4DispatchStation_004
             cS3DVector3 end(kUnsetCoordinate_0046AA20, kUnsetCoordinate_0046AA20, kUnsetCoordinate_0046AA20);
             if (station->GetVehicleInfo(source, &availableMask, &firstNumber, &count))
             {
-                SC4CellRect_0046AA20 cells;
-                source->GetBoundingCityCells(reinterpret_cast<SC4Rect<int32_t> &>(cells));
+                SC4Rect<int32_t> cells;
+                source->GetBoundingCityCells(cells);
                 mCity->CellCornerToPosition(cells.left, cells.top, start.x, start.z);
                 mCity->CellCornerToPosition(cells.right + 1, cells.bottom + 1, end.x, end.z);
                 start.y = mCity->GetTerrain()->GetAltitude(start.x, start.z);

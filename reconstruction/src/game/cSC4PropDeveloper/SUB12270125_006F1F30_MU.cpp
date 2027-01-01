@@ -1,5 +1,6 @@
 #include "cRZString.h"
 #include "cIGZMessageServer2.h"
+#include "SC4Rect.h"
 extern char PTR_PTR_00a80784_006F1F30;
 extern char PTR_FUN_00ab29b0_006F1F30;
 extern char PTR_FUN_00ab2998_006F1F30;
@@ -48,19 +49,12 @@ struct cSC4WealthRequester_006F1F30 {
     static void *operator new(unsigned n) { return ::operator new(n); }
     cSC4WealthRequester_006F1F30() { vt0 = &PTR_FUN_00ab29b0_006F1F30; b4.vt4 = &PTR_FUN_00ab2998_006F1F30; m8 = 0; }
 };
-struct cCellRect_006F1F30
-{
-	int left, top, right, bottom;
-	cCellRect_006F1F30() {}
-	cCellRect_006F1F30(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	bool Contains(int x, int z) const { return x >= left && z >= top && x <= right && z <= bottom; }
-};
 struct tCellIterator_006F1F30                                                 // 0x20 bytes, as in 0x0071E7E0
 {
 	uint8_t state;                                                   // 0 = new, 1 = running, 2 = finished
 	int x, z;
 	int step;
-	cCellRect_006F1F30 area;                                                  // +0x10
+	SC4Rect<int32_t> area;                                                  // +0x10
 	void Restart(int startX, int startZ)                             // 0x0060C860
 	{
 		x = startX;
@@ -69,7 +63,7 @@ struct tCellIterator_006F1F30                                                 //
 		if (!area.Contains(startX, startZ))
 			state = 2;
 	}
-	void SetArea(const cCellRect_006F1F30 &newArea)
+	void SetArea(const SC4Rect<int32_t> &newArea)
 	{
 		area = newArea;
 		if (area.right < area.left)
@@ -131,7 +125,9 @@ bool cSC4PropDeveloper_006F1F30::Init()
         }
         if (!mbIteratorInit) {
             mbIteratorInit = true;
-            mIterator.SetArea(cCellRect_006F1F30(0, 0, (City_006F1F30()->CellCountX() >> 3) - 1, (City_006F1F30()->CellCountZ() >> 3) - 1));
+            SC4Rect<int32_t> cells;
+            cells.Set(0, 0, (City_006F1F30()->CellCountX() >> 3) - 1, (City_006F1F30()->CellCountZ() >> 3) - 1);
+            mIterator.SetArea(cells);
             mIterator.Restart(0, 0);
         }
         cISC4Simulator_006F1F30 *sim = DAT_00b43d5c_006F1F30;

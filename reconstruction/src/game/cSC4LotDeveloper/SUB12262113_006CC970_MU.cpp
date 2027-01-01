@@ -8,14 +8,9 @@
 #include "cISC4OccupantManager.h"
 #include "cISC4ZoneManager.h"
 #include "gzcom.h"
+#include "SC4Rect.h"
 
 struct cRGBA_006CC970 { uint8_t red, green, blue, alpha; };
-struct cRect_006CC970
-{
-	cRect_006CC970() {}
-	cRect_006CC970(int x1, int z1, int x2, int z2) : left(x1), top(z1), right(x2), bottom(z2) {}
-	int left, top, right, bottom;
-};
 
 // one cell of the base texture of a lot
 struct cBaseTextureCell_006CC970
@@ -81,9 +76,9 @@ void cSC4LotDeveloper_006CC970::SetEmptyLotBaseTexture(cISC4Lot *lot)
 	color.green = (uint8_t)(zoneColor >> 16);
 	color.blue = (uint8_t)(zoneColor >> 8);
 	color.alpha = zoneManager->GetZoneDisplayAlpha();
-	cRect_006CC970 cityBounds_006CC970(0, 0, DAT_00b43cec_006CC970->CellCountX() - 1, DAT_00b43cec_006CC970->CellCountZ() - 1);
-	cRect_006CC970 bounds;
-	lot->GetBoundingRect(reinterpret_cast<SC4Rect<int32_t> &>(bounds));
+	SC4Rect<int32_t> cityBounds_006CC970(0, 0, DAT_00b43cec_006CC970->CellCountX() - 1, DAT_00b43cec_006CC970->CellCountZ() - 1);
+	SC4Rect<int32_t> bounds;
+	lot->GetBoundingRect(bounds);
 	bool drawEdges = true;
 	if (zoneType >= 7 && zoneType <= 9)
 	{

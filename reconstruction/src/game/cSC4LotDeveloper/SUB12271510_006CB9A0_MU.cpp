@@ -1,15 +1,8 @@
 // cSC4LotDeveloper_006CB9A0::Init: gets the simulators and managers it works with, creates the lot filter and the scanning
 // iterator over the city's 4 x 4 cell blocks, and registers for the clock and occupant messages.
+#include "gzcom.h"
+#include "SC4Rect.h"
 #include <stddef.h>
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
-
-struct cIGZUnknown
-{
-	virtual bool QueryInterface(uint32_t iid, void **out);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
 struct cIGZMessageTarget2_006CB9A0 : public cIGZUnknown
 {
 	virtual bool DoMessage(void *message);
@@ -27,11 +20,6 @@ public:
 	virtual ~cRZString();          // 0x00414250
 private:
 	char pad_0x04[0x10];
-};
-struct cRect_006CB9A0
-{
-	cRect_006CB9A0(int x1, int z1, int x2, int z2) : left(x1), top(z1), right(x2), bottom(z2) {}
-	int left, top, right, bottom;
 };
 
 class cIGZMessageServer2_006CB9A0 : public cIGZUnknown
@@ -182,6 +170,9 @@ class cSC4BlockingLotOccupantFilter_006CB9A0 : public cIGZUnknown
 public:
 	static void *operator new(size_t size);   // 0x005E55E0
 	cSC4BlockingLotOccupantFilter_006CB9A0();          // 0x006C3C00
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
 	char pad_0x04[8];
 };
 // walks the cells of an area row by row; class as in the matched 0x0072E080
@@ -190,15 +181,15 @@ class cScanningIterator_006CB9A0
 public:
 	static void *operator new(size_t size);   // 0x005E55E0
 	cScanningIterator_006CB9A0();                      // 0x0060CE90
-	void SetArea(const cRect_006CB9A0 &newArea);       // 0x0060C890
+	void SetArea(const SC4Rect<int32_t> &newArea);       // 0x0060C890
 	char state;               // 0 not started, 1 running, 2 done
 	int x, z;                 // +0x04
 	int step;                 // +0x0c
-	cRect_006CB9A0 area;               // +0x10
+	SC4Rect<int32_t> area;               // +0x10
 };
 // codegen-only: visible body of 0x0060C890 (integrated), as in the matched 0x0072E080: the binary stores the two zeros of the
 // area before the last city call; with only the declaration they are stored after it
-inline __declspec(noinline) void cScanningIterator_006CB9A0::SetArea(const cRect_006CB9A0 &newArea)
+inline __declspec(noinline) void cScanningIterator_006CB9A0::SetArea(const SC4Rect<int32_t> &newArea)
 {
 	area = newArea;
 	if (area.right < area.left)
@@ -430,7 +421,7 @@ bool cSC4LotDeveloper_006CB9A0::Init()
 		field_0xac = 0;
 		if (!mBlockIterator)
 			mBlockIterator = new cScanningIterator_006CB9A0;
-		mBlockIterator->SetArea(cRect_006CB9A0(0, 0, mCity->CellCountX() / 4 - 1, mCity->CellCountZ() / 4 - 1));
+		mBlockIterator->SetArea(SC4Rect<int32_t>(0, 0, mCity->CellCountX() / 4 - 1, mCity->CellCountZ() / 4 - 1));
 
 		cISC4Simulator_006CB9A0 *clock = DAT_00b43d5c_006CB9A0;
 		if (!clock)

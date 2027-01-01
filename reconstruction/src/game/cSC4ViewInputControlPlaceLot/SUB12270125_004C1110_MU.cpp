@@ -7,12 +7,8 @@
 #include "cISC4LotDeveloper.h"
 #include "cSLString.h"
 #include "cISC4LotConfigurationManager.h"
+#include "SC4Rect.h"
 
-struct tCellRect_004C1110
-{
-	int left, top, right, bottom;
-	bool Contains(int x, int y) const { return x >= left && y >= top && x <= right && y <= bottom; }
-};
 class cISC4LotConfiguration;
 // (names inferred: the simulator that prices the cells a lot would cover)
 class cISC4LotManager_004C1110
@@ -24,7 +20,7 @@ public:
 	virtual void vfn_0x30_004C1110(); virtual void vfn_0x34_004C1110(); virtual void vfn_0x38_004C1110(); virtual void vfn_0x3C_004C1110();
 	virtual void vfn_0x40_004C1110(); virtual void vfn_0x44_004C1110(); virtual void vfn_0x48_004C1110(); virtual void vfn_0x4C_004C1110();
 	virtual void vfn_0x50_004C1110();
-	virtual int CanCreatePloppedLot(tCellRect_004C1110 cells, int orientation, cISC4LotConfiguration *configuration);   // +0x54
+	virtual int CanCreatePloppedLot(SC4Rect<int32_t> cells, int orientation, cISC4LotConfiguration *configuration);   // +0x54
 };
 extern cISC4BuildingDevelopmentSimulator *gpBuildingDevelopmentSimulator_004C1110;   // 0x00B43D68
 extern cISC4LotManager_004C1110 *gpLotManager_004C1110;       // 0x00B43D08
@@ -33,22 +29,22 @@ extern cISC4LotManager_004C1110 *gpLotManager_004C1110;       // 0x00B43D08
 class cSC4ViewInputControlPlaceLot_004C1110
 {
 public:
-	bool CanPlaceLot(const cS3DVector3 &position, int orientation, tCellRect_004C1110 &cells, bool &covered, int64_t &cost, int &reason, cRZString &message);
+	bool CanPlaceLot(const cS3DVector3 &position, int orientation, SC4Rect<int32_t> &cells, bool &covered, int64_t &cost, int &reason, cRZString &message);
 private:
-	bool GetLotCenterAndCellCoverage_004C1110(int orientation, float x, float z, float *centerX, float *centerZ, tCellRect_004C1110 &cells);   // 0x004BE750
-	bool CanDemolishLot_004C1110(cISC4LotConfiguration *configuration, const cS3DVector3 &position, int orientation, const tCellRect_004C1110 &cells, int64_t &cost);   // 0x004BEAB0
+	bool GetLotCenterAndCellCoverage_004C1110(int orientation, float x, float z, float *centerX, float *centerZ, SC4Rect<int32_t> &cells);   // 0x004BE750
+	bool CanDemolishLot_004C1110(cISC4LotConfiguration *configuration, const cS3DVector3 &position, int orientation, const SC4Rect<int32_t> &cells, int64_t &cost);   // 0x004BEAB0
 
 	char pad_0x00[0x30];
 	uint32_t mLotID;                                      // +0x30
 	char pad_0x34[0x18];
 	cISC4LotConfigurationManager *mpLotConfigurations;    // +0x4C
 	char pad_0x50[0x28];
-	tCellRect_004C1110 mHoverCells;                                // +0x78
+	SC4Rect<int32_t> mHoverCells;                                // +0x78
 	char pad_0x88[0xA0];
 	int64_t mLotCost;                                     // +0x128
 };
 #pragma code_seg(".text$004C1110")
-bool cSC4ViewInputControlPlaceLot_004C1110::CanPlaceLot(const cS3DVector3 &position, int orientation, tCellRect_004C1110 &cells, bool &covered, int64_t &cost, int &reason, cRZString &message)
+bool cSC4ViewInputControlPlaceLot_004C1110::CanPlaceLot(const cS3DVector3 &position, int orientation, SC4Rect<int32_t> &cells, bool &covered, int64_t &cost, int &reason, cRZString &message)
 {
 	bool canPlace = false;
 	cells.left = -1;
@@ -78,7 +74,7 @@ bool cSC4ViewInputControlPlaceLot_004C1110::CanPlaceLot(const cS3DVector3 &posit
 		if (covered && !mHoverCells.Contains(cellX, cellZ))
 		{
 			cISC4BuildingDevelopmentSimulator *simulators = gpBuildingDevelopmentSimulator_004C1110;
-			cost = mLotCost != 0 ? simulators->GetLotDeveloper()->GetLotDevelopmentCost(reinterpret_cast<const SC4Rect<int32_t> &>(cells)) + mLotCost : 0;
+			cost = mLotCost != 0 ? simulators->GetLotDeveloper()->GetLotDevelopmentCost(cells) + mLotCost : 0;
 			cISC4LotManager_004C1110 *lotManager = gpLotManager_004C1110;
 			reason = lotManager->CanCreatePloppedLot(cells, orientation, configuration);
 			if (reason == 8)
