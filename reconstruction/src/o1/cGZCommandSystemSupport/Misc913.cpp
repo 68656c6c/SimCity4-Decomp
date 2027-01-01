@@ -2,14 +2,7 @@
 // Small framework helpers (0x91xxxx).
 #include <string.h>
 #include "gzcom.h"
-
-class cRZMessage2Standard
-{
-public:
-	cRZMessage2Standard();                       // 0x009134D6
-	static void *operator new(unsigned int size);   // 0x009133DA
-	uint8_t pad[0x2c];
-};
+#include "cRZMessage2Standard.h"
 
 #pragma code_seg(".text$009135E8")
 cRZMessage2Standard *CreateMessage2Standard()

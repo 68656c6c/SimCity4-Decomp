@@ -16,23 +16,7 @@
 #include "cIGZMessage2.h"
 #include "cIGZMessageTarget2.h"
 #include "cRZCrashReporter.h"
-
-class cRZMessage2Standard : public cIGZMessage2
-{
-public:
-	static void *operator new(size_t size);   // 0x009133DA
-	cRZMessage2Standard();                    // 0x009134D6
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType() const;
-	virtual void SetType(uint32_t type);
-	virtual bool operator==(cIGZMessage2 const &other) const;
-	virtual bool operator<(cIGZMessage2 const &other) const;
-	uint8_t data[0x2C - 4];
-};
+#include "cRZMessage2Standard.h"
 
 // (dbghelp.h's MINIDUMP_EXCEPTION_INFORMATION)
 struct MINIDUMP_EXCEPTION_INFORMATION

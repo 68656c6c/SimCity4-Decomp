@@ -18,6 +18,8 @@
 #include "cIGZWinMessageTarget.h"
 #include "cIGZGraphicSystem2.h"
 #include "cIGZGDriver.h"
+#include "cIGZMessageServer2.h"
+#include "cRZMessage2Standard.h"
 
 #define SLOT(n) virtual void vfn_##n();
 #define SLOT4(n) SLOT(n##0) SLOT(n##4) SLOT(n##8) SLOT(n##c)
@@ -120,33 +122,7 @@ class cIGZErrorService_0044C320 : public cIGZUnknown { public:
     virtual int GetLastError() = 0; };
 cIGZErrorService_0044C320 *RZGetService0054B7D5_0044C320();         // 0x00913D7A
 
-class cRZMessage2Standard_0044C320 : public cIGZUnknown
-{
-public:
-	cRZMessage2Standard_0044C320();                        // 0x009134D6
-	static void *operator new(unsigned int size); // 0x009133DA
-	virtual bool QueryInterface(uint32_t riid, void **object); virtual uint32_t AddRef(); virtual uint32_t Release();
-	char data[0x2c - 4];
-	virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void SetType(uint32_t type);       // +0x14
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void SetVoid1(void *data);         // +0x30
-	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
-	virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c(); virtual void vfn_0x60();
-	virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c(); virtual void vfn_0x70();
-	virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c(); virtual void vfn_0x80();
-	virtual void SetIGZUnknown(cIGZUnknown *unknown);              // +0x84
-};
-class cIGZMessageServer2_0044C320 : public cIGZUnknown
-{
-public:
-	virtual bool MessageSend(cRZMessage2Standard_0044C320 *message) = 0;
-	virtual bool MessagePost(cRZMessage2Standard_0044C320 *message, bool pushFront) = 0;
-	virtual bool AddNotification(cIGZMessageTarget2 *target, uint32_t type) = 0;   // +0x14
-};
-typedef cRZSysServPtrGame<cIGZMessageServer2_0044C320, 0x652294c7, 0x04fa845b> cMessageServer2Ptr_0044C320;
+typedef cRZSysServPtrGame<cIGZMessageServer2, 0x652294c7, 0x04fa845b> cMessageServer2Ptr_0044C320;
 
 struct SurfaceFormat_0044C320
 {
@@ -484,7 +460,7 @@ bool cSC4App::Init()
 		cMessageServer2Ptr_0044C320 messageServer;
 		if (messageServer)
 		{
-			cRZMessage2Standard_0044C320 *message = new cRZMessage2Standard_0044C320;
+			cRZMessage2Standard *message = new cRZMessage2Standard;
 			if (message)
 				message->AddRef();
 			message->SetType(0x28e9397a);

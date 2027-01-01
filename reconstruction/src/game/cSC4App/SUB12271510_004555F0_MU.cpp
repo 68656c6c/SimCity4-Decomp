@@ -6,6 +6,7 @@
 #include "cISC4RegionalCity.h"
 #include "cISC4App.h"
 #include "cSC4City.h"
+#include "cRZMessage2Standard.h"
 
 // Virtual slots without a known role are named after their vtable offset.
 #define SLOT_004555F0(n) virtual void vfn_0x##n();
@@ -22,24 +23,6 @@ public:
 	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
 	virtual bool LoadClassObjects();                  // +0x1c
 	char pad_0x04[0x1d8];
-};
-
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	void *operator new(size_t size);                  // 0x009133DA
-	cIGZMessage2();                            // 0x009134D6
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c(); virtual void vfn_0x10();
-	virtual void SetType(uint32_t type);              // +0x14
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void SetVoid1(void *value);               // +0x30
-	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-	virtual void SetVoid2(void *value);               // +0x44
-	char pad_0x04[0x28];
 };
 
 extern cIGZMessageServer2 *gMessageServer_004555F0;    // 0x00B43CCC
@@ -140,7 +123,7 @@ bool cSC4App_004555F0::LoadCity(const cRZString &path, cRZAutoRefCount<cISC4Regi
 			cRZString *pathCopy = new cRZString(path);
 			pathCopy->AddRef();
 			cIGZMessageServer2 *messageServer = gMessageServer_004555F0;
-			cRZAutoRefCount<cIGZMessage2> openMessage_004555F0(new cIGZMessage2);
+			cRZAutoRefCount<cRZMessage2Standard> openMessage_004555F0(new cRZMessage2Standard);
 			openMessage_004555F0->SetType(0x26c63340);
 			openMessage_004555F0->SetVoid1(segment);
 			openMessage_004555F0->SetVoid2(pathCopy);
@@ -157,12 +140,12 @@ bool cSC4App_004555F0::LoadCity(const cRZString &path, cRZAutoRefCount<cISC4Regi
 					city->SetCityNameChanged(false);
 					window->DestroyCurrentScreen();
 					window->CreateCityScreen();
-					cRZAutoRefCount<cIGZMessage2> initMessage_004555F0(new cIGZMessage2);
+					cRZAutoRefCount<cRZMessage2Standard> initMessage_004555F0(new cRZMessage2Standard);
 					initMessage_004555F0->SetType(0x26c63341);
 					initMessage_004555F0->SetVoid1(segment);
 					initMessage_004555F0->SetVoid2(pathCopy);
 					messageServer->MessageSend(initMessage_004555F0);
-					cRZAutoRefCount<cIGZMessage2> loadedMessage_004555F0(new cIGZMessage2);
+					cRZAutoRefCount<cRZMessage2Standard> loadedMessage_004555F0(new cRZMessage2Standard);
 					loadedMessage_004555F0->SetType(0x26c63342);
 					loadedMessage_004555F0->SetVoid1(segment);
 					loadedMessage_004555F0->SetVoid2(pathCopy);

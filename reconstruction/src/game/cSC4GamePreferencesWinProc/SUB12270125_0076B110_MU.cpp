@@ -6,6 +6,7 @@
 #include "cIGZMessageServer2.h"
 #include "cIGZWinBtn.h"
 #include "cISC4App.h"
+#include "cRZMessage2Standard.h"
 
 // the dialog of this window procedure
 class cIGZDialog_0076B110 : public cIGZUnknown
@@ -48,21 +49,6 @@ private:
 	cIGZService000005A4_0076B110 *service;
 };
 
-// 0x2c bytes, the class of RZMessage2Standard.cpp
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	cIGZMessage2();                // 0x009134D6
-	static void *operator new(size_t size);   // 0x009133DA
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void vfn_0x0c_0076B110(); virtual void vfn_0x10_0076B110();
-	virtual void SetType(uint32_t type);   // 0x14
-
-private:
-	uint8_t pad_0x04[0x2c - 4];
-};
 extern cIGZMessageServer2 *DAT_00b43ccc_0076B110;
 extern cISC4App *DAT_00b43c94_0076B110;
 bool __cdecl FUN_005f98f0_0076B110(uint32_t command, int a, int b, int c, int d, int e);   // 0x005F98F0
@@ -150,7 +136,7 @@ bool cSC4GamePreferencesWinProc_0076B110::HandleControlMessage(uint32_t control,
 		}
 		// (read before the message is allocated, as in the original)
 		cIGZMessageServer2 *server = DAT_00b43ccc_0076B110;
-		cRZAutoRefCount<cIGZMessage2> message(new cIGZMessage2());
+		cRZAutoRefCount<cRZMessage2Standard> message(new cRZMessage2Standard());
 		message->SetType(0x231bbf91);
 		server->MessagePost(message, 0);
 		cRZAutoRefCount<cISC4App> app(DAT_00b43c94_0076B110);

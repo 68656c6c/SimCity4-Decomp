@@ -1,18 +1,8 @@
 #include "cS3DVector3.h"
+#include "cIGZMessageServer2.h"
+#include "cRZMessage2Standard.h"
 
-struct cRZMessage2Standard_007CD810 {
-    virtual void v0_007CD810(); virtual void AddRef(); virtual void Release(); virtual void v3(); virtual void v4();
-    virtual void SetType(unsigned t);
-    virtual void x6_007CD810(); virtual void x7(); virtual void x8_007CD810(); virtual void x9_007CD810(); virtual void x10(); virtual void x11_007CD810();
-    virtual void SetC(void *p);
-    virtual void y13_007CD810(); virtual void y14_007CD810(); virtual void y15_007CD810(); virtual void y16_007CD810();
-    virtual void SetD(void *p);
-    cRZMessage2Standard_007CD810();
-    void *operator new(unsigned size);
-    char pad_0x04[0x28];
-};
-struct Svc_007CD810 { virtual void v0_007CD810(); virtual void v1_007CD810(); virtual void v2_007CD810(); virtual void Add(void *m); };
-struct cMessageServerPtr_007CD810 { Svc_007CD810 *p; ~cMessageServerPtr_007CD810(); };   // dtor 0x004495C0
+struct cMessageServerPtr_007CD810 { cIGZMessageServer2 *p; ~cMessageServerPtr_007CD810(); };   // dtor 0x004495C0
 struct Sw_007CD810 {
     virtual void s0_007CD810(); virtual void s1(); virtual void s2(); virtual void s3_007CD810(); virtual void s4_007CD810();
     virtual void Get(unsigned a, unsigned b, void *out);
@@ -94,20 +84,20 @@ bool C::Set(const cS3DVector3 &position)
                     {
                         sw->Get(0x04fa845b, 0x652294c7, &sp);
                     }
-                    cRZMessage2Standard_007CD810 *m = new cRZMessage2Standard_007CD810;
+                    cRZMessage2Standard *m = new cRZMessage2Standard;
                     if (m)
                     {
                         m->AddRef();
                     }
                     m->SetType(0x4a9f2ffe);
-                    m->SetC(this);
-                    sp.p->Add(m);
+                    m->SetVoid1(this);
+                    sp.p->MessageSend(m);
                     m->SetType(0xa6b79611);
-                    m->SetC(&f100);
-                    m->SetD((&f110));
-                    sp.p->Add(m);
+                    m->SetVoid1(&f100);
+                    m->SetVoid2(&f110);
+                    sp.p->MessageSend(m);
                     m->SetType(0xa6b79612);
-                    sp.p->Add(m);
+                    sp.p->MessageSend(m);
                     m->Release();
                 }
                 return true;

@@ -6,6 +6,8 @@
 // cISC4MySim header order ties them; FnXXXXXX are unidentified members of the full object.
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
+#include "cIGZMessageServer2.h"
+#include "cRZMessage2Standard.h"
 #define F_0042DF50(T, o) (*(T *)((char *)this + (o)))
 #define FM(m, T, o) (*(T *)((char *)(m) + (o)))
 
@@ -147,26 +149,7 @@ struct S : SB_0042DF50
 	uint32_t GetModelButtonBitmapID_0042DF50(bool pedestrian);
 };
 
-
-class cRZMessage2Standard_0042DF50 : public cIGZUnknown
-{
-public:
-	cRZMessage2Standard_0042DF50();                    // 0x009134D6
-	static void *operator new(unsigned int size);   // 0x009133DA
-	char pad_0x4[0x2c - 4];
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType_0042DF50() const;
-	virtual void SetType(uint32_t type);                 // +0x14
-};
-struct MsgSrv_0042DF50 : cIGZUnknown
-{
-	virtual void MessageSend(cRZMessage2Standard_0042DF50 *m) = 0;
-};
-
-extern MsgSrv_0042DF50 *gMsgSrv_0042DF50;                // 0x00B43CCC
+extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 
 struct MD_0042DF50 : M
 {
@@ -209,11 +192,11 @@ bool SD_0042DF50::DeleteFromGame()
 	F_0042DF50(int, 8) = 0;
 	v23_0042DF50();
 	m->Fn42DBF0();
-	cRZMessage2Standard_0042DF50 *msg = new cRZMessage2Standard_0042DF50;
+	cRZMessage2Standard *msg = new cRZMessage2Standard;
 	if (msg)
 		msg->AddRef();
 	msg->SetType(0xAA25827C);
-	gMsgSrv_0042DF50->MessageSend(msg);
+	gMessageServer->MessageSend(msg);
 	msg->Release();
 	return true;
 }
