@@ -387,6 +387,8 @@
 "/alternatename:?HasFlag@cSC4MySimDispatch_00427770@@QBE_NI@Z=?HasFlag@cObj431_00431180@@QBE_NI@Z"
 "/alternatename:?HasFlags@cSC4MySimDispatch_0042D150@@QBE_NI@Z=?HasFlag@cObj431_00431180@@QBE_NI@Z"
 "/alternatename:?HasGenericEditor_00667320_00667320@@YA_NI@Z=?IsEligibleEntry@@YA_NPAX@Z"
+"/alternatename:?HasGlobalProperty@cRegFinderP@@UAE_NI@Z=?HasGlobalProperty@cFwd@@QAE_NI@Z"
+"/alternatename:?HasInstanceProperty@cRegFinderP@@UAE_NII@Z=?HasInstanceProperty@cFwd2@@QAE_NII@Z"
 "/alternatename:?HasMMX_008E2470@@YA_NXZ=?HasMMX@@YA_NXZ"
 "/alternatename:?HasMapExit@Traffic_00714E60@@QAE_NHH@Z=?F@G222_0070FA40@@QAE_NHH@Z"
 "/alternatename:?HasMapExit@cSC4TrafficSimulator_00720430@@AAE_NHH@Z=?F@G222_0070FA40@@QAE_NHH@Z"

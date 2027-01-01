@@ -1,3 +1,4 @@
+"/alternatename:?CanPlayerDrive_0052A8B0@cSC4CitySituationManager_0052A8B0@@AAE_NPAVcISC4Automaton@@@Z=?F@G138_005245F0@@QAE_NPAUG138O_005245F0@@@Z"
 "/alternatename:?CanPlayerDrive_0052AB00@cSC4CitySituationManager_0052AB00@@AAE_NPAVcISC4Automaton@@@Z=?F@G138_005245F0@@QAE_NPAUG138O_005245F0@@@Z"
 "/alternatename:?CanPlayerDrive_0052AD00@cSC4CitySituationManager_0052AD00@@QAE_NPAVcISC4Automaton@@@Z=?F@G138_005245F0@@QAE_NPAUG138O_005245F0@@@Z"
 "/alternatename:?CanReroute_00572CF0@cSC4Automaton_00572CF0@@QAE_NXZ=?OnLand@WC_00567DF0@@QAEEXZ"
@@ -735,5 +736,3 @@
 "/alternatename:?Construct@KeyString_00A79384_00A79384@@QAEPAU1@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:?Construct@Particle_00584250@@QAEPAU1@XZ=??0O00583CE0_00583CE0@@QAE@XZ"
 "/alternatename:?Construct@PropertyInfo_00672670@@QAEXXZ=??0tPropertyInfo@@QAE@XZ"
-"/alternatename:?Construct@Str_00812AA0@@QAEXPAD00@Z=?Range_408420@d26Str@@QAEXPADHPAX@Z"
-"/alternatename:?Construct@cBrowserStr@@QAEXXZ=??0gm1269_578390@@QAE@XZ"

@@ -9,7 +9,7 @@ S ?Release@cGZSndSys@@W7AEIXZ .text$00968381
 S ?QueryInterface@cGZSndSys@@WM@AE_NIPAPAX@Z .text$00968389
 S ?AddRef@cGZSndSys@@WM@AEIXZ .text$00968391
 S ?Release@cGZSndSys@@WM@AEIXZ .text$00968399
-S ?GetEnvironmentInterface@cGZSndSys@@WM@AEPAVcISndEnvironment@@XZ .text$009683A1
+S ?AsIGZSnd3DListenerEx@cGZSndSys@@WM@AEPAVcISndEnvironment@@XZ .text$009683A1
 S ?QueryInterface@cGZSndSys@@WBA@AE_NIPAPAX@Z .text$009683A9
 S ?AddRef@cGZSndSys@@WBA@AEIXZ .text$009683B1
 S ?Release@cGZSndSys@@WBA@AEIXZ .text$009683B9

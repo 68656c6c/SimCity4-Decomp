@@ -820,6 +820,7 @@
 /INCLUDE:?AddRef@cWinG79AFF0@@W3AEIXZ
 /INCLUDE:?AddToCell@cSC4OccupantManager@@QAE_NPAUcISC4Occupant@@@Z
 /INCLUDE:?Apply@cSC4Thing@@UAEHPAUcIGZStream@@PAUcIGZVariant@@@Z
+/INCLUDE:?AsIGZSnd3DListenerEx@cGZSndSys@@WM@AEPAVcISndEnvironment@@XZ
 /INCLUDE:?AsIGZWin@cGZWinScrollbar@@WEM@AEPAVcIGZWin@@XZ
 /INCLUDE:?AsPPVoid@?$cRZAutoRefCount@VcISC4Location@@@@QAEPAPAXXZ
 /INCLUDE:?AsPPVoid@?$cRZAutoRefCount@VcISndObject28@@@@QAEPAPAXXZ
@@ -1118,7 +1119,6 @@
 /INCLUDE:?GetColCountForRow@?$cRZSparseMatrix@PAX@@QAEHH@Z
 /INCLUDE:?GetControllerQInfo@Mgr51@@QAEPAUQI51@@PAUCtl51@@_N@Z
 /INCLUDE:?GetDataSize@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
-/INCLUDE:?GetEnvironmentInterface@cGZSndSys@@WM@AEPAVcISndEnvironment@@XZ
 /INCLUDE:?GetError@cGZPersistDBSerialRecordBase@@WBA@BE_NXZ
 /INCLUDE:?GetFieldVoid@cGZDBReadRecordPackedFile@@W3AE_NPAXI@Z
 /INCLUDE:?GetFieldVoid@cGZDBReadRecordRAM@@W3AE_NPAXI@Z

@@ -1,3 +1,5 @@
+"/alternatename:?Ctor@RZS854_0047FA80@@QAEXPBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
+"/alternatename:?Ctor@RZStr@@QAEPAU1@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:?Ctor@RZStr_00424600@@QAEXXZ=??0gm1269_578390@@QAE@XZ"
 "/alternatename:?Ctor@RZStr_004DEF90@@QAEPAU1@PBD@Z=?Ctor@Z408_00408480@@QAEPAU1@PBD@Z"
 "/alternatename:?Ctor@RZVarC_004D3500@@QAEPAUIVar_004D3500@@XZ=??0cRZVariant@@QAE@XZ"
@@ -902,4 +904,3 @@
 "/alternatename:?DirChangeCb@@YAXPAXI0@Z=?CreateDBSegmentDirectoryFilesCallback@cDirFiles_0097AD40@@SAXABVcIGZString@@0PAV1@@Z"
 "/alternatename:?DirChangeCb_0097AE9E@@YAXPAXI0@Z=?CreateDBSegmentDirectoryFilesCallback@cDirFiles_0097AD40@@SAXABVcIGZString@@0PAV1@@Z"
 "/alternatename:?DirCreate@@YA_NPAVcRZString@@@Z=?DoesDirectoryExist@cRZDirectory@@SA_NABVcRZString@@@Z"
-"/alternatename:?DirExists_498@@YA_NPAURZ_498@@@Z=?DoesDirectoryExist@cRZDirectory@@SA_NABVcRZString@@@Z"

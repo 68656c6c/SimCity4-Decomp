@@ -3345,3 +3345,151 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-01	009C9D3B	cGZWinListBox::Slot48	cGZWinListBox::ResizeBoxToFitContentsHorizontal	cGZWinListBox::ResizeBoxToFitContentsHorizontal	64-bit Mac pair	likely	0.950	4.cf51.3
 2027-01-01	009C9F12	cGZWinListBox::Slot07	cGZWinListBox::InsertString	cGZWinListBox::InsertString	similar body, class fits neighbours	likely		4.cf51.3
 2027-01-01	009CA084	cGZWinListBox::Slot06	cGZWinListBox::RemoveAllStrings	cGZWinListBox::RemoveAllStrings	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	009377F8	cSndNotifier::SetNotify	cSndNotifier::SetTrackFlowErrorHandler	cHitMan::SetTrackFlowErrorHandler	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00937805	cSndNotifier::CallNotify	cSndNotifier::HandleTrackFlowError	cHitMan::HandleTrackFlowError	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00937855	CreateA3CD96CF	CreateTrackPlayer	cHitMan::CreateTrackPlayer	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0093793F	cS937::Enum	cS937::UpdateView	cHitMan::UpdateView	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00937959	cSndHolder::ForwardSlot3	cSndHolder::GetSourceDataField	cHitMan::GetSourceDataField	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00937961	cSndHolder::SetObject	cSndHolder::RegisterSourceDataRequestHandler	cHitMan::RegisterSourceDataRequestHandler	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00937972	cSndHolder::SetInfo	cSndHolder::AddToControlGroup	cHitMan::AddToControlGroup	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009379A4	cS937::ResBase	cS937::TrackDataEntryPoint	cHitMan::TrackDataEntryPoint	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00937BA5	cS937::GetProp	cS937::GetRegisterVal	cHitMan::GetRegisterVal	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00937BD2	cS937::SetProp	cS937::SetRegisterVal	cHitMan::SetRegisterVal	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00937C00	cS937::FindObj	cS937::GetTrackDataBlockAndOffset	cHitMan::GetTrackDataBlockAndOffset	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00937D6C	cS937::RemoveItem	cS937::FreeChannel	cHitMan::FreeChannel	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00937DA7	cS937::MaxValue	cS937::DuckMapMaxPri	cHitMan::DuckMapMaxPri	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00937E02	cS937::NthValue	cS937::GetSemAt	cHitMan::GetSemAt	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009380E3	cS937::Lookup	cS937::GetSequenceGroupSnd	cHitMan::GetSequenceGroupSnd	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00938118	cS937::Post7B	cS937::GetHitList	cHitMan::GetHitList	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009381A4	cF99Disp::DispatchB	cF99Disp::FindDBSegment	cHitMan::FindDBSegment	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009381D4	cF99Disp::DispatchA	cF99Disp::GetSem	cHitMan::GetSem	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00938438	cS937::NewEmbedded	cS937::AllocChannel	cHitMan::AllocChannel	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009384C1	cS937_009384C1::AddListener	cS937_009384C1::RegisterTrackDataBlock	cHitMan::RegisterTrackDataBlock	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00938540	cF99Disp::EraseB	cF99Disp::RemoveDBSegment	cHitMan::RemoveDBSegment	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00938567	cF99Disp::EraseA	cF99Disp::RemoveSem	cHitMan::RemoveSem	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0093880A	cSndTrackManager_0093880A::FindOrLoadTrack	cSndTrackManager_0093880A::LoadHitFile	cHitMan::LoadHitFile	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0093899F	cS937::Fn93899F	cS937::RemoveAllSems	cHitMan::RemoveAllSems	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00938A26	cS937::SetAd	cS937::SetSequenceGroupSnd	cHitMan::SetSequenceGroupSnd	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00938A41	cS937::SetPers	cS937::DuckMapSetSndobPri	cHitMan::DuckMapSetSndobPri	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00938AC6	cS937::GetPers	cS937::DuckMapSndobPri	cHitMan::DuckMapSndobPri	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00938AF0	cS937::GetItem	cS937::ControlGroup	cHitMan::ControlGroup	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00938B50	cS937::SetSeg	cS937::AddDBSegment	cHitMan::AddDBSegment	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00938B6E	cHitMan_00938B6E::AddToList	cHitMan_00938B6E::AddTypeToGroupAssociation	cHitMan::AddTypeToGroupAssociation	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00938BF1	cS937::AddAd	cS937::RegisterSem	cHitMan::RegisterSem	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00938EC6	cHex124_00938EC6::Parse	cHex124_00938EC6::FilepathHasEmbeddedKey	cHitMan::FilepathHasEmbeddedKey	64-bit Mac pair, another weak Mac pairing disagrees	likely		4.cf51.3
+2027-01-01	00939989	cStubs::GetType7A11F	cStubs::GetServicePriority	cHitMan::GetServicePriority	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00939993	cS937::RandRange	cS937::Random	cHitMan::Random	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009667B3	cGZSndSys::SetName	cGZSndSys::SetDataDirectory	cGZSndSys::SetDataDirectory	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009668EC	cGZSndSys::GetValueA	cGZSndSys::GetDopplerFactor	cGZSndSys::GetDopplerFactor	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	009668FB	cGZSndSys::GetValueB	cGZSndSys::GetRolloffFactor	cGZSndSys::GetRolloffFactor	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	0096690A	cGZSndSys::GetValueC	cGZSndSys::GetDistanceFactor	cGZSndSys::GetDistanceFactor	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	00966919	cGZSndSys::GetVolume	cGZSndSys::GetMasterVolume	cGZSndSys::GetMasterVolume	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00966920	cGZSndSys::EnableForward	cGZSndSys::EnableUpdates	cGZSndSys::EnableUpdates	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00966927	cGZSndSys::DisableForward	cGZSndSys::DisableUpdates	cGZSndSys::DisableUpdates	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0096693E	cGZSndSys::GetFaderState	cGZSndSys::GetSoundSystemThreadId	cGZSndSys::GetSoundSystemThreadId	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009669BE	cGZSndSys::QuerySound	cGZSndSys::FindPlayingGZSnd	cGZSndSys::FindPlayingGZSnd	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009669F3	cGZSndSys::HasSound	cGZSndSys::IsSndPlaying	cGZSndSys::IsSndPlaying	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00966A95	cGZSndSys::SubmitSound	cGZSndSys::PostEvent	cGZSndSys::PostEvent	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00966AB2	cGZSndSys::Svc11	cGZSndSys::PostEvent	cGZSndSys::PostEvent	interface header, the others name another slot	likely		4.cf51.3
+2027-01-01	00966B55	cGZSndSys::Svc10	cGZSndSys::PostEvent	cGZSndSys::PostEvent	interface header, the others name another slot	likely		4.cf51.3
+2027-01-01	00966C15	cGZSndSys::Svc09	cGZSndSys::PostEvent	cGZSndSys::PostEvent	interface header, the others name another slot	likely		4.cf51.3
+2027-01-01	00966E8C	cGZSndSys::CreateSound2	cGZSndSys::EventCreate	cGZSndSys::EventCreate	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00966F95	cGZSndSys::HasChild	cGZSndSys::IsRegisteredRenderer	cGZSndSys::IsRegisteredRenderer	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00966FD9	cGZSndSys::NotifyChildren	cGZSndSys::CommitDeferredSettings	cGZSndSys::CommitDeferredSettings	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0096742C	cGZSndSys::SetValueA	cGZSndSys::SetDopplerFactor	cGZSndSys::SetDopplerFactor	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009674BD	cGZSndSys::SetValueB	cGZSndSys::SetRolloffFactor	cGZSndSys::SetRolloffFactor	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	0096754E	cGZSndSys::SetValueC	cGZSndSys::SetDistanceFactor	cGZSndSys::SetDistanceFactor	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009675DF	cGZSndSys::ApplyVolume	cGZSndSys::SetMasterVolume	cGZSndSys::SetMasterVolume	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00967641	cGZSndSys::ForEachTarget	cGZSndSys::EnumerateTargets	cGZSndSys::EnumerateTargets	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00967819	cGZSndSys::RemoveChild	cGZSndSys::UnregisterRenderer	cGZSndSys::UnregisterRenderer	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009679AD	cGZSndSys::Dispatch	cGZSndSys::DoEvent	cGZSndSys::DoEvent	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00967ACB	cGZSndSys::GetSection	cGZSndSys::GetExtensionDefaultDataSourceClassIdMappingClassId	cGZSndSys::GetExtensionDefaultDataSourceClassIdMappingClassId	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00967B1A	cGZSndSys::GetChildCount	cGZSndSys::NumRenderers	cGZSndSys::NumRenderers	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00967BA1	cGZSndSys::StopAll	cGZSndSys::Panic	cGZSndSys::Panic	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00967CEE	cGZSndSys::AddChild	cGZSndSys::RegisterRenderer	cGZSndSys::RegisterRenderer	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00967D61	cGZSndSys::AddSink	cGZSndSys::AddToMainlineReleaseList	cGZSndSys::AddToMainlineReleaseList	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00967DD4	cGZSndSys::AddTarget	cGZSndSys::RegisterTarget	cGZSndSys::RegisterTarget	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00967E4F	cGZSndSys::RemoveTarget	cGZSndSys::UnregisterTarget	cGZSndSys::UnregisterTarget	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00967EFA	cGZSndSys::AddHandler	cGZSndSys::RegisterEventHandler	cGZSndSys::RegisterEventHandler	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00967F66	cGZSndSys::RemoveHandler	cGZSndSys::UnregisterEventHandler	cGZSndSys::UnregisterEventHandler	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0096818B	cGZSndSys::NextConfigName	cGZSndSys::GetExtensionDefaultDataSourceClassIdMappingExtension	cGZSndSys::GetExtensionDefaultDataSourceClassIdMappingExtension	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0096830F	cGZSndSys::GetEnvironmentInterface	cGZSndSys::AsIGZSnd3DListenerEx	cGZSndSys::AsIGZSnd3DListenerEx	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00968329	cGZSndSys::GetFlag3C	cGZSndSys::GetEnabledFlag	cGZSndSys::GetEnabledFlag	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0096832D	cGZSndSys::SetFlag3C	cGZSndSys::SetEnabledFlag	cGZSndSys::SetEnabledFlag	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00968337	cGZSndSys::GetLock	cGZSndSys::GetCriticalSection	cGZSndSys::GetCriticalSection	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00968345	cGZSndSys::SetFlag121	cGZSndSys::SetTestMode	cGZSndSys::SetTestMode	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00968352	cGZSndSys::GetFlag121	cGZSndSys::GetTestMode	cGZSndSys::GetTestMode	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009683A1	cGZSndSys::GetEnvironmentInterface	cGZSndSys::AsIGZSnd3DListenerEx	cGZSndSys::AsIGZSnd3DListenerEx	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009686B6	cGZSndSys::GetConfig	cGZSndSys::GetExtensionDefaultDataSourceClassId	cGZSndSys::GetExtensionDefaultDataSourceClassId	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009689E9	cGZSndSys::SetConfig	cGZSndSys::SetExtensionDefaultDataSourceClassId	cGZSndSys::SetExtensionDefaultDataSourceClassId	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00968AE7	cGZSndMgr::S17	cGZSndMgr::GetSound	cGZSndMgr::GetSound	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00968B1D	cGZSndMgr::S19	cGZSndMgr::SndAutoPlay	cGZSndMgr::SndAutoPlay	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	00968B67	cGZSndMgr::S8	cGZSndMgr::SetDefaultSndDataSourcePlayer2DClassId	cGZSndMgr::SetDefaultSndDataSourcePlayer2DClassId	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00968B76	cGZSndMgr::S9	cGZSndMgr::GetDefaultSndDataSourcePlayer2DClassId	cGZSndMgr::GetDefaultSndDataSourcePlayer2DClassId	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00968B87	cGZSndMgr::S10	cGZSndMgr::SetDefaultSndDataSourcePlayer3DClassId	cGZSndMgr::SetDefaultSndDataSourcePlayer3DClassId	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00968B96	cGZSndMgr::S11	cGZSndMgr::GetDefaultSndDataSourcePlayer3DClassId	cGZSndMgr::GetDefaultSndDataSourcePlayer3DClassId	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00968C18	cGZSndMgr::S3	cGZSndMgr::GetResource	cGZSndMgr::GetResource	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00968D08	cGZSndMgr::S16	cGZSndMgr::RemoveSndCreator	cGZSndMgr::RemoveSndCreator	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00968FFE	cGZSndMgr::S28	cGZSndMgr::GetSndDataSourceCreator	cGZSndMgr::GetSndDataSourceCreator	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00969055	cGZSndMgr::S24	cGZSndMgr::GetSndDataSource	cGZSndMgr::GetSndDataSource	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009692FC	cGZSndMgr::S6	cGZSndMgr::SystemSndID	cGZSndMgr::SystemSndID	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00969335	cGZSndMgr::S15	cGZSndMgr::RegisterSndCreator	cGZSndMgr::RegisterSndCreator	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00969475	cGZSndMgr::S23	cGZSndMgr::AddSndToAutoPlayList	cGZSndMgr::AddSndToAutoPlayList	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009694A2	cGZSndMgr::S20	cGZSndMgr::SndAutoPlay	cGZSndMgr::SndAutoPlay	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00969536	cGZSndMgr::S22	cGZSndMgr::SystemSndAutoPlay	cGZSndMgr::SystemSndAutoPlay	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009697B7	cGZSndMgr::S29	cGZSndMgr::RegisterSndDataSource	cGZSndMgr::RegisterSndDataSource	archive pair	likely	0.927	4.cf51.3
+2027-01-01	0096995C	cGZSndMgr::S7	cGZSndMgr::SetSystemSndID	cGZSndMgr::SetSystemSndID	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009699BA	cGZSndMgr::S12	cGZSndMgr::RegisterSnd	cGZSndMgr::RegisterSnd	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00969A31	cGZSndMgr::S25	cGZSndMgr::RegisterSndDataSourceCreator	cGZSndMgr::RegisterSndDataSourceCreator	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00969F98	cFwd::F969F98	cFwd::GetGlobalProperty	cGZSndPropertyCache::GetGlobalProperty	64-bit Mac pair, another weak Mac pairing disagrees	likely		4.cf51.3
+2027-01-01	00969FAD	cFwd::F969FAD	cFwd::HasGlobalProperty	cGZSndPropertyCache::HasGlobalProperty	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	0096A02C	cFwd2::F96A02C	cFwd2::SetInstanceProperty	cGZSndPropertyCache::SetInstanceProperty	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	0096A099	cFwd2::F96A099	cFwd2::GetInstanceProperty	cGZSndPropertyCache::GetInstanceProperty	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	0096A106	cFwd2::F96A106	cFwd2::HasInstanceProperty	cGZSndPropertyCache::HasInstanceProperty	calls or slot order, class fits neighbours	likely		4.cf51.3
+2027-01-01	0096A2B7	cRegFinderP::Remove	cRegFinderP::RemoveInstance	cGZSndPropertyCache::RemoveInstance	64-bit Mac pair, another weak Mac pairing disagrees	likely		4.cf51.3
+2027-01-01	0096A360	cRegFinderP::P11	cRegFinderP::SetGlobalProperty	cGZSndPropertyCache::SetGlobalProperty	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	0096A3DE	cRegFinderP::Fetch	cRegFinderP::AddInstance	cGZSndPropertyCache::AddInstance	64-bit Mac pair, another weak Mac pairing disagrees	likely		4.cf51.3
+2027-01-01	009B297A	cPieIfaceB::SetFloat38	cPieIfaceB::SetBarWidthPercentage	cGZBarGraph::SetBarWidthPercentage	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B2A0A	cPieWinIface::RefreshD1	cPieWinIface::CompleteRedraw	cGZBarGraph::CompleteRedraw	archive pair	likely	0.927	4.cf51.3
+2027-01-01	009B4216	cPieDataA::SetBools	cPieDataA::SetSymbolUse	cGZLineGraph::SetSymbolUse	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B42B2	cPieDataA::SetByte1	cPieDataA::SetSymbolCharacter	cGZLineGraph::SetSymbolCharacter	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	009B430E	cPieDataA::SetInt4	cPieDataA::SetSymbolSize	cGZLineGraph::SetSymbolSize	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	009B436A	cPieDataA::SetIntC	cPieDataA::SetSeriesColor	cGZLineGraph::SetSeriesColor	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	009B43C6	cPieLineWindow_009B43C6::GetPosition	cPieLineWindow_009B43C6::GetCenterOfDataPoint	cGZLineGraph::GetCenterOfDataPoint	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B447C	cPieDataX::DrawChar	cPieDataX::DrawSymbol	cGZLineGraph::DrawSymbol	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	009B4585	cPieDataX::DrawElem	cPieDataX::DrawLine	cGZLineGraph::DrawLine	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B4919	cPieDataB::SetIntC	cPieDataB::SetBarFillColor	cGZBarGraph::SetBarFillColor	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	009B4975	cPieDataB::SetBools	cPieDataB::SetBarColorUse	cGZBarGraph::SetBarColorUse	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B4A11	cPieDataB::SetInt4	cPieDataB::SetBarOutlineColor	cGZBarGraph::SetBarOutlineColor	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	009B4A6D	cPieDataB::SetObject10	cPieDataB::SetBarPattern	cGZBarGraph::SetBarPattern	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	009B4AB8	cGZBarGraph::C24	cGZBarGraph::GetLeftOfBar	cGZBarGraph::GetLeftOfBar	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B4BFE	cPieBarWindow_009B4BFE::GetBarRect	cPieBarWindow_009B4BFE::GetRectOfBar	cGZBarGraph::GetRectOfBar	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B4D9E	cPieIfaceRows3::ColumnBounds	cPieIfaceRows3::GetRectOfBarsInCategory	cGZBarGraph::GetRectOfBarsInCategory	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B4E24	cPieWinHit::HitTest	cPieWinHit::DoHitTest	cGZBarGraph::DoHitTest	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009B528E	cGZBarGraph::C37	cGZBarGraph::CalculateMaximumBarWidth	cGZBarGraph::CalculateMaximumBarWidth	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B5319	cGZBarGraph::C36	cGZBarGraph::CalculateBarWidthAndSpacing	cGZBarGraph::CalculateBarWidthAndSpacing	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B54C5	cPieDataD::DrawElem	cPieDataD::DrawBar	cGZBarGraph::DrawBar	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009B5EAC	cPieWinRows::GetMax	cPieWinRows::GetHighestAxisValue	cGZLineGraph::GetHighestAxisValue	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B5F09	cPieWinRows::GetMin	cPieWinRows::GetLowestAxisValue	cGZLineGraph::GetLowestAxisValue	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B5F66	cRowsFloat8::RemoveAt	cRowsFloat8::RemoveData	cGZLineGraph::RemoveData	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B6222	cRowsFloatC::RemoveAt	cRowsFloatC::RemoveData	cGZBarGraph::RemoveData	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B66CB	cPieStrsA::ClearStr	cPieStrsA::RemoveCategoryName	cGZLineGraph::RemoveCategoryName	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B670D	cPieStrsB::ClearStr	cPieStrsB::RemoveCategoryName	cGZBarGraph::RemoveCategoryName	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B6A77	cRowsFloat8::SetRow	cRowsFloat8::SetData	cGZLineGraph::SetData	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B6AAE	cRowsFloatC::SetRow	cRowsFloatC::SetData	cGZBarGraph::SetData	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B82CE	cRowsFloat8::SetValue	cRowsFloat8::SetData	cGZLineGraph::SetData	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B830E	cRowsFloat8::InsertValue	cRowsFloat8::InsertData	cGZLineGraph::InsertData	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B836F	cRowsFloat8::AppendValues	cRowsFloat8::AppendData	cGZLineGraph::AppendData	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B8775	cRowsFloatC::InsertValue	cRowsFloatC::InsertData	cGZBarGraph::InsertData	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B87C8	cRowsFloatC::SetValue	cRowsFloatC::SetData	cGZBarGraph::SetData	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B8814	cRowsFloatC::AppendValues	cRowsFloatC::AppendData	cGZBarGraph::AppendData	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009B9FA0	cPieDataText::SetText	cPieDataText::SetSeriesName	cGZBarGraph::SetSeriesName	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009BAABC	cPieDataText40::SetText	cPieDataText40::SetSeriesName	cGZLineGraph::SetSeriesName	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009BB5DE	cPieDataRowsB::InsertElem	cPieDataRowsB::InsertSeriesInfo	cGZBarGraph::InsertSeriesInfo	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009BB620	cPieDataRowsB::RemoveElem	cPieDataRowsB::RemoveSeriesInfo	cGZBarGraph::RemoveSeriesInfo	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009BBBD2	cPieDataRows::RemoveRow	cPieDataRows::RemoveSeries	cGZLineGraph::RemoveSeries	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009BBC35	cPieDataRows::InsertElem	cPieDataRows::InsertSeriesInfo	cGZLineGraph::InsertSeriesInfo	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009BBC77	cPieDataRows::RemoveElem	cPieDataRows::RemoveSeriesInfo	cGZLineGraph::RemoveSeriesInfo	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009BBCB7	cDataD4F::ClearStrings	cDataD4F::RemoveCategoryNames	cGZLineGraph::RemoveCategoryNames	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009BBE63	cDataD4::SetString	cDataD4::InsertCategoryName	cGZLineGraph::InsertCategoryName	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	009BC01A	cDataD4::SetCount	cDataD4::SetSeriesCount	cGZLineGraph::SetSeriesCount	second 64-bit table, likely	likely	0.928	4.cf51.3

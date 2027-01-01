@@ -1,4 +1,3 @@
-"/alternatename:?ShowChooseTransportDialog_00771B90@cSC4MySimWinProc_00771B90@@QAEX_N@Z=?Show@Proc@@QAEXD@Z"
 "/alternatename:?ShowCursor@cRZCursorManager@@UAEXXZ=?RZShowCursorUntilShown@@YAXXZ"
 "/alternatename:?ShowDesirableWindow@cSC4WinMapView@@QAE_NXZ=?ShowDesirableWindow@cSC4WinMapView@@QAEXXZ"
 "/alternatename:?ShowDialog@cSC4CreditsWinProc_0076B110@@QAE_NH@Z=?ShowDialog@C2c0_0076A2C0@@QAE_NH@Z"
@@ -510,7 +509,7 @@
 "/alternatename:?Slot3@cTypeTable@@UAE_NXZ=?GetMinimumValue@cGZWinSlider@@UBEHXZ"
 "/alternatename:?Slot3@cWindowBase_00797EC0@@UAEXXZ=?DoMessage@cGZWin@@UAE_NAAUcGZMessage@@@Z"
 "/alternatename:?Slot40@cGZWinPie@@UAEXXZ=?Create@cGZKeyMessage@@UBE_NIPAPAX@Z"
-"/alternatename:?Slot40@cPieWinBar@@UAEXXZ=?HitTest@cPieWinHit@@QAE_NPBUcRZPoint@@PAH@Z"
+"/alternatename:?Slot40@cPieWinBar@@UAEXXZ=?DoHitTest@cPieWinHit@@QAE_NPBUcRZPoint@@PAH@Z"
 "/alternatename:?Slot40@cWindowBase_00797EC0@@UAEXXZ=?GetChildWindowFromCursorPoint@cGZWin@@UAEPAVcIGZWin@@HH@Z"
 "/alternatename:?Slot41@cGZWinGrid@@UAE_NPAH0@Z=?GetSelections@cGZWinGrid@@UAE_NPAVCellCoordinates@cIGZWinGrid@@AAH@Z"
 "/alternatename:?Slot41@cWindowBase_00797EC0@@UAEXXZ=?GetW@cGZWin@@UBEHXZ"
@@ -1022,3 +1021,4 @@
 "/alternatename:?Sub_004C3C50_004C8030_004C8030@@YAXHHPAH@Z=?G128F_004C3C50@@YA_NUG128P_004C3C50@@@Z"
 "/alternatename:?Sub_004C6CA0@@YA_NHHI@Z=?F_004C6CA0@@YA_NPAUQ_004C6CA0@@HI@Z"
 "/alternatename:?Sub_004C6E30_004C7A70@@YAXHHHHHHHHPAX0H@Z=?SetupControl_004C6E30@@YA_NPAUIWin_004C6E30@@IHHH_JHHPAXH@Z"
+"/alternatename:?Sub_004C6E30_004C7BB0@@YAXHHHHHHHHPAXHH@Z=?SetupControl_004C6E30@@YA_NPAUIWin_004C6E30@@IHHH_JHHPAXH@Z"
