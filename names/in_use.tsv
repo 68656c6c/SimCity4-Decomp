@@ -5574,3 +5574,4 @@ date	function	new	original	grade
 2027-01-01	004F44C0	cSC4AudioPreferencesWinProc_004F44C0::InsertMusicList	cSC4AudioPreferencesWinProc::InsertMusicList	likely
 2027-01-01	005591A0	cSC4Train_005591A0::DoPlayerDriveTick	cSC4Train::DoPlayerDriveTick	certain
 2027-01-01	00726BF0	cSC4WeatherSimulator::SimulateMoisture	cSC4WeatherSimulator::SimulateMoisture	certain
+2027-01-01	00781C90	cSC4SubBudgetWindow::updateNeighborBudget	cSC4SubBudgetWindow::updateNeighborBudget	certain

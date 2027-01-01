@@ -33869,10 +33869,6 @@
 004A0A70 2F3 text  # ?GetOccupantsInTiles@cSC4OccupantManager@@QAE_NAAV?$list@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@PBUcTilePoint@@1PAVcISC4OccupantFilter@@I@Z  src/game/_unsorted/GM381_0049DEC0_M.cpp
 00605C60 5D text  # ?FindOccupant@cSC4NetworkConstructionCrew@@QAE?AU?$_List_iterator@PAVcISC4NetworkOccupant@@U?$_Nonconst_traits@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@PAV?$list@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@3@HH@Z  src/game/cSC4NetworkConstructionCrew/GM133_00605C60_M.cpp
 00606B50 561 text  # ?AddNetworkSegment@cSC4NetworkConstructionCrew@@QAEXPAV?$list@PAVcISC4NetworkOccupant@@V?$allocator@PAVcISC4NetworkOccupant@@@_STL@@@_STL@@PAV?$vector@UsNetworkSegment@@V?$allocator@UsNetworkSegment@@@_STL@@@3@PAV?$vector@UsNetworkPoint@@V?$allocator@UsNetworkPoint@@@_STL@@@3@@Z  src/game/cSC4NetworkConstructionCrew/GM133_00605C60_M.cpp
-0077DAB0 970 text  # ?set_comboBox@cSC4SubBudgetWindow@@QAEXPAVcIGZWin@@IIPAVcISC4NeighborDeal@@HHPAUBudgetRow@@@Z  src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
-0077E600 368F text  # ?initNeighborBudget@cSC4SubBudgetWindow@@QAEXPAVcIGZWin@@@Z  src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
-0077D7E0 D3 text  # ?_M_insert_overflow@?$vector@UBudgetItem@@V?$allocator@UBudgetItem@@@_STL@@@_STL@@IAEXPAUBudgetItem@@ABU3@ABU__false_type@2@I_N@Z  src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
-0077E5A0 54 text  # ?push_back@?$vector@UBudgetRow@@V?$allocator@UBudgetRow@@@_STL@@@_STL@@QAEXABUBudgetRow@@@Z  src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
 007CBCE0 83 text  # ?WorldToPlane@cSC4CameraControl_007CCC60@@QAEXABUcS3DVector3@@AAUQ267_007C61A0@@@Z  src/game/std/PRM_007CBCE0_M.cpp
 007CCC60 312 text  # ?UpdateScrollBounds@cSC4CameraControl_007CCC60@@QAEXXZ  src/game/std/PRM_007CBCE0_M.cpp
 00ABAC98 4 rdata  # __real@43fa0000  src/game/std/PRM_007CBCE0_M.cpp
@@ -42298,3 +42294,8 @@
 004F21B0 5A text  # ?CheckButton_004F2140@@YAXPAVcIGZWin@@IH@Z  src/game/cSC4AudioPreferencesWinProc/SUB12271609_004F35F0_MU.cpp
 004F44C0 C5E text  # ?InsertMusicList@cSC4AudioPreferencesWinProc_004F44C0@@QAEXXZ  src/game/cSC4AudioPreferencesWinProc/SUB12271609_004F35F0_MU.cpp
 004F35F0 C84 text  # ?HandleControlMessage@cSC4AudioPreferencesWinProc_004F2140@@QAE_NIPAVcIGZWin@@H@Z  src/game/cSC4AudioPreferencesWinProc/SUB12271609_004F35F0_MU.cpp
+0077DAB0 970 text  # ?set_comboBox@cSC4SubBudgetWindow@@QAEXPAVcIGZWin@@IIPAVcISC4NeighborDeal@@HHPAUBudgetRow@@@Z  src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
+0077E600 368F text  # ?initNeighborBudget@cSC4SubBudgetWindow@@QAEXPAVcIGZWin@@@Z  src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
+00781C90 3AA8 text  # ?updateNeighborBudget@cSC4SubBudgetWindow@@QAEXPAVcIGZWin@@@Z  src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
+0077D7E0 D3 text  # ?_M_insert_overflow@?$vector@UBudgetItem@@V?$allocator@UBudgetItem@@@_STL@@@_STL@@IAEXPAUBudgetItem@@ABU3@ABU__false_type@2@I_N@Z  src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp
+0077E5A0 54 text  # ?push_back@?$vector@UBudgetRow@@V?$allocator@UBudgetRow@@@_STL@@@_STL@@QAEXABUBudgetRow@@@Z  src/game/cSC4SubBudgetWindow/SUB12171605_0077DAB0_MU.cpp

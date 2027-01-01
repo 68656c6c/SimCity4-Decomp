@@ -3038,6 +3038,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 0077BEC0	1	ploppable-llama	claude-opus-5-5	match	0077BEC0	file	SUB12171417_0077BEC0_MU.cpp		
 0077C660	1	noratheexplora	Claude Opus 5.6	match	0077C660	file	SUB12270125_0077C660_MU.cpp		
 0077E600	1	noratheexplora	Claude Opus 5.6	merge	0077E600	line	SUB12171605_0077DAB0_MU.cpp		
+00781C90	2	ploppable-llama	claude-opus-5-6	merge	00781C90	line	SUB12171605_0077DAB0_MU.cpp		
+00781C90	3	68656c6c	claude-opus-5-6	merge	00781C90	line	SUB12171605_0077DAB0_MU.cpp		821affec1327
 00785740	1	noratheexplora	Claude Opus 5.6	match	00785740	file	SUB12271510_00785740_MU.cpp		
 007862B0	1	ploppable-llama	claude-opus-5-5	replace	007862B0	file	GM1783_007862B0_MU.cpp		
 00786690	1	ploppable-llama	claude-opus-5-5	match	00786690	file	SUB12171605_00786690_MU.cpp		

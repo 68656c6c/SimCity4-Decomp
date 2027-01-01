@@ -677,6 +677,7 @@
 00000000 X ??$__uninitialized_copy@PAUARefG42_0042F4A0@@PAU1@@_STL@@YAPAUARefG42_0042F4A0@@PAU1@00ABU__false_type@0@@Z
 00000000 X ??$__uninitialized_copy@PAUBehaviorState_00522860@@PAU1@@_STL@@YAPAUBehaviorState_00522860@@PAU1@00ABU__false_type@0@@Z
 00000000 X ??$__uninitialized_copy@PAUBudgetItem@@PAU1@@_STL@@YAPAUBudgetItem@@PAU1@00ABU__false_type@0@@Z
+00000000 X ??$__uninitialized_copy@PAUBudgetRow@@PAU1@@_STL@@YAPAUBudgetRow@@PAU1@00ABU__false_type@0@@Z
 00000000 X ??$__uninitialized_copy@PAUE1547_5A46@@PAU1@@_STL@@YAPAUE1547_5A46@@PAU1@00ABU__false_type@0@@Z
 00000000 X ??$__uninitialized_copy@PAUE1547_5A46_s004BFF30@@PAU1@@_STL@@YAPAUE1547_5A46_s004BFF30@@PAU1@00ABU__false_type@0@@Z
 00000000 X ??$__uninitialized_copy@PAUE1547_5A46_s005A4940@@PAU1@@_STL@@YAPAUE1547_5A46_s005A4940@@PAU1@00ABU__false_type@0@@Z

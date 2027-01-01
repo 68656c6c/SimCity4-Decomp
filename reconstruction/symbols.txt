@@ -62030,3 +62030,4 @@
 00B43DC8 D ?DAT_00b43dc8_00485D60@@3PAVcIGZWin@@A
 00B43DDC D ?DAT_00b43ddc@@3PAVcISC4LightingManager@@A
 00B45254 D ?DAT_00b45254@@3PAVcIGZPersistResourceManager@@A
+00779FE0 F ??$__uninitialized_copy@PAUBudgetRow@@PAU1@@_STL@@YAPAUBudgetRow@@PAU1@00ABU__false_type@0@@Z

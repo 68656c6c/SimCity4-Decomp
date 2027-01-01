@@ -326,6 +326,7 @@
 "/alternatename:??$__uninitialized_copy@PAUARefG42_0042F4A0@@PAU1@@_STL@@YAPAUARefG42_0042F4A0@@PAU1@00ABU__false_type@0@@Z=?G46Q_0042E4C0@@YAPAPAUG46Q_0042E4C0_Obj@@PAPAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PAUBehaviorState_00522860@@PAU1@@_STL@@YAPAUBehaviorState_00522860@@PAU1@00ABU__false_type@0@@Z=?G46H_00520940_fn@@YAPAUG46H_00520940@@PBU1@0PAU1@@Z"
 "/alternatename:??$__uninitialized_copy@PAUBudgetItem@@PAU1@@_STL@@YAPAUBudgetItem@@PAU1@00ABU__false_type@0@@Z=??$__uninitialized_copy@PAUSX0067CB20_0067CB20@@PAU1@@_STL@@YAPAUSX0067CB20_0067CB20@@PAU1@00ABU__false_type@0@@Z"
+"/alternatename:??$__uninitialized_copy@PAUBudgetRow@@PAU1@@_STL@@YAPAUBudgetRow@@PAU1@00ABU__false_type@0@@Z=?FUN_00779fe0@@YAPAIPAI00@Z"
 "/alternatename:??$__uninitialized_copy@PAUE1547_5A46@@PAU1@@_STL@@YAPAUE1547_5A46@@PAU1@00ABU__false_type@0@@Z=??$__uninitialized_copy@PAUR587D40@@PAU1@@_STL@@YAPAUR587D40@@PAU1@00ABU__false_type@0@@Z"
 "/alternatename:??$__uninitialized_copy@PAUE1547_5A46_s004BFF30@@PAU1@@_STL@@YAPAUE1547_5A46_s004BFF30@@PAU1@00ABU__false_type@0@@Z=?G46Q_0042E4C0@@YAPAPAUG46Q_0042E4C0_Obj@@PAPAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PAUE1547_5A46_s005A4940@@PAU1@@_STL@@YAPAUE1547_5A46_s005A4940@@PAU1@00ABU__false_type@0@@Z=??$__uninitialized_copy@PAUR587BA0@@PAU1@@_STL@@YAPAUR587BA0@@PAU1@00ABU__false_type@0@@Z"
@@ -432,4 +433,3 @@
 "/alternatename:??$__uninitialized_copy@PAUtNumberProperty@@PAU1@@_STL@@YAPAUtNumberProperty@@PAU1@00ABU__false_type@0@@Z=??$__uninitialized_copy@PAUS40_007DED60@@PAU1@@_STL@@YAPAUS40_007DED60@@PAU1@00ABU__false_type@0@@Z"
 "/alternatename:??$__uninitialized_copy@PAUtPieceLine_006307A0@@PAU1@@_STL@@YAPAUtPieceLine_006307A0@@PAU1@00ABU__false_type@0@@Z=?UCopy_0062E970_0062E970@@YAPAUE_E970_0062E970@@PAU1@00@Z"
 "/alternatename:??$__uninitialized_copy@PAUtPlacedIntersection_0063B340@@PAU1@@_STL@@YAPAUtPlacedIntersection_0063B340@@PAU1@00ABU__false_type@0@@Z=?F00627160@@YAPAUG65E_00627160@@PAU1@00@Z"
-"/alternatename:??$__uninitialized_copy@PAUtPoleConnection_0064D510@@PAU1@@_STL@@YAPAUtPoleConnection_0064D510@@PAU1@00ABU__false_type@0@@Z=?G61G_0064D270@@YAPAUG61B_0064D270@@PBU1@0PAU1@@Z"

@@ -1,3 +1,4 @@
+"/alternatename:?vfn_0x0c_005FFA40@cRZVariant@@UAEXXZ=?GetCount@cRZVariant@@QBEIXZ"
 "/alternatename:?vfn_0x0c_00679AB0@cCommandParser_00679AB0_00679AB0@@$4PPPPPPPM@A@AEXXZ=?m00407990@?$vtdD0@$0A@@@$4PPPPPPPM@A@AEXXZ"
 "/alternatename:?vfn_0x0c_006A0E50@cSC4OccupantFilter_006A0E50@@UAEIPAVcISC4Occupant@@@Z=?SetID@G20Sys@@QAE_NPAUG20Svc@@@Z"
 "/alternatename:?vfn_0x0c_006A10F0@cSC4OccupantFilter_006A10F0@@UAEIPAVcISC4Occupant@@@Z=?SetID@G20Sys@@QAE_NPAUG20Svc@@@Z"
@@ -1008,4 +1009,3 @@
 "/alternatename:?vslot361@GridP733_005F9F10@@UAEXXZ=?SetArea@cGZWinGrid@@UAEXHHHH@Z"
 "/alternatename:?vslot362@GridP733_005F9F10@@UAEXXZ=?GetGridArea@cGZWinGrid@@UAE_NAAUcRZRect@@@Z"
 "/alternatename:?vslot363@GridP733_005F9F10@@UAEXXZ=?GetCellArea@cGZWinGrid@@UAE_NAAUcRZRect@@@Z"
-"/alternatename:?vslot364@GridP733_005F9F10@@UAEXXZ=?SetFlags@cGZWinGrid@@UAEXH@Z"

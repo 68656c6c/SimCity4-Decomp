@@ -1126,6 +1126,7 @@ $L8431
 ??$__uninitialized_copy@PAUARefG42_0042F4A0@@PAU1@@_STL@@YAPAUARefG42_0042F4A0@@PAU1@00ABU__false_type@0@@Z
 ??$__uninitialized_copy@PAUBehaviorState_00522860@@PAU1@@_STL@@YAPAUBehaviorState_00522860@@PAU1@00ABU__false_type@0@@Z
 ??$__uninitialized_copy@PAUBudgetItem@@PAU1@@_STL@@YAPAUBudgetItem@@PAU1@00ABU__false_type@0@@Z
+??$__uninitialized_copy@PAUBudgetRow@@PAU1@@_STL@@YAPAUBudgetRow@@PAU1@00ABU__false_type@0@@Z
 ??$__uninitialized_copy@PAUE1316_00621B40@@PAU1@@_STL@@YAPAUE1316_00621B40@@PAU1@00ABU__false_type@0@@Z
 ??$__uninitialized_copy@PAUE1333_00578600@@PAU1@@_STL@@YAPAUE1333_00578600@@PAU1@00ABU__false_type@0@@Z
 ??$__uninitialized_copy@PAUE1547_5A46@@PAU1@@_STL@@YAPAUE1547_5A46@@PAU1@00ABU__false_type@0@@Z
@@ -95408,6 +95409,7 @@ $L8431
 ?updateIndividualBudget_00786690@cSC4SubBudgetWindow_00786690@@QAEXPAVcIGZWin@@D@Z
 ?updateIndividualBudget_0078B120@cSC4SubBudgetWindow_0078B120@@QAEXPAVcIGZWin@@D@Z
 ?updateIndividualBudget_0078BCA0@cSC4SubBudgetWindow_0078BCA0@@QAEXPAVcIGZWin@@D@Z
+?updateNeighborBudget@cSC4SubBudgetWindow@@QAEXPAVcIGZWin@@@Z
 ?updateNeighborBudget_0078B120@cSC4SubBudgetWindow_0078B120@@QAEXPAVcIGZWin@@@Z
 ?updateNeighborBudget_0078BCA0@cSC4SubBudgetWindow_0078BCA0@@QAEXPAVcIGZWin@@@Z
 ?updateNeighborLocation@cSC4MySimDispatch_00434C40@@QAEDHPAUNeighborLocation_00434C40@@@Z
