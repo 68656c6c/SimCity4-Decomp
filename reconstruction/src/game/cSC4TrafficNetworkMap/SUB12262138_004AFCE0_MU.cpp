@@ -1,21 +1,7 @@
 #include "cISC4City.h"
-#include "cCellRect.h"
-
-class cISC4NetworkOccupant_004AFCE0
-{
-public:
-	virtual void vfn_0x00_004AFCE0(); virtual void vfn_0x04_004AFCE0(); virtual void vfn_0x08_004AFCE0(); virtual void vfn_0x0c_004AFCE0();
-	virtual void vfn_0x10_004AFCE0(); virtual void vfn_0x14_004AFCE0(); virtual void vfn_0x18_004AFCE0(); virtual void vfn_0x1c_004AFCE0();
-	virtual void vfn_0x20_004AFCE0(); virtual void vfn_0x24_004AFCE0(); virtual void vfn_0x28_004AFCE0();
-	virtual void GetCells(cCellRect &cells);              // +0x2c
-};
-#define VFN4_004AFCE0(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
-class cISC4Occupant_004AFCE0
-{
-public:
-	VFN4_004AFCE0(0x0) VFN4_004AFCE0(0x1) VFN4_004AFCE0(0x2) VFN4_004AFCE0(0x3) VFN4_004AFCE0(0x4) VFN4_004AFCE0(0x5) VFN4_004AFCE0(0x6) VFN4_004AFCE0(0x7) VFN4_004AFCE0(0x8) VFN4_004AFCE0(0x9) VFN4_004AFCE0(0xa) VFN4_004AFCE0(0xb)
-	virtual cISC4NetworkOccupant_004AFCE0 *AsNetworkOccupant();    // +0xc0
-};
+#include "SC4Rect.h"
+#include "cISC4Occupant.h"
+#include "cISC4NetworkOccupant.h"
 extern cISC4City *DAT_00b43cec_004AFCE0;   // 0xB43CEC
 
 // field widths as 0x004AEC70 writes them
@@ -32,11 +18,11 @@ class cSC4TrafficNetworkMap_004AFCE0
 {
 public:
 	bool AddNeighborInfo_004AFCE0(int x, int z, uint8_t side, tRoadNeighborInfo_004AFCE0 *info);   // 0x004AEC70
-	void UpdateRoadNeighborInfo(cISC4Occupant_004AFCE0 *occupant, tRoadNeighborInfo_004AFCE0 *info);
+	void UpdateRoadNeighborInfo(cISC4NetworkOccupant *occupant, tRoadNeighborInfo_004AFCE0 *info);
 };
 
 #pragma code_seg(".text$004AFCE0")
-void cSC4TrafficNetworkMap_004AFCE0::UpdateRoadNeighborInfo(cISC4Occupant_004AFCE0 *occupant, tRoadNeighborInfo_004AFCE0 *info)
+void cSC4TrafficNetworkMap_004AFCE0::UpdateRoadNeighborInfo(cISC4NetworkOccupant *occupant, tRoadNeighborInfo_004AFCE0 *info)
 {
 	info->networkMask = 0;
 	info->rotationMask = 0;
@@ -44,8 +30,8 @@ void cSC4TrafficNetworkMap_004AFCE0::UpdateRoadNeighborInfo(cISC4Occupant_004AFC
 	for (int side = 0; side < 4; ++side)
 		info->traffic[side] = 0;
 
-	cCellRect cells;
-	occupant->AsNetworkOccupant()->GetCells(cells);
+	SC4Rect<int32_t> cells;
+	occupant->AsOccupant()->GetBoundingCityCells(cells);
 	if (DAT_00b43cec_004AFCE0->GetLotManager())
 	{
 		bool found;

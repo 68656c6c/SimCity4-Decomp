@@ -1,59 +1,40 @@
 #include <hash_map>
 #include <vector>
-typedef unsigned char uint8_t;
+#include "cISC4PathInfo.h"
+#include "cISC4NetworkOccupant.h"
 
-#define VFN4_004B44F0(a) virtual void vfn_##a##0(); virtual void vfn_##a##4(); virtual void vfn_##a##8(); virtual void vfn_##a##c();
-
-// the path a network occupant offers towards one side
+// the junction keys of a network occupant at one of its sides (0x004B1B60 reads the map)
 struct tSidePath_004B44F0
 {
-	std::vector<int> points;
-	short width;                                          // +0x0c
+	std::vector<uint32_t> keys;
+	short count;                                          // +0x0c
 };
 struct tSidePaths_004B44F0 { tSidePath_004B44F0 sides[4]; };
 
-class cISC4NetworkOccupant_004B44F0
-{
-public:
-	VFN4_004B44F0(0x0) VFN4_004B44F0(0x1) VFN4_004B44F0(0x2) VFN4_004B44F0(0x3) VFN4_004B44F0(0x4) VFN4_004B44F0(0x5) VFN4_004B44F0(0x6) VFN4_004B44F0(0x7) VFN4_004B44F0(0x8)
-	virtual void vfn_0x90_004B44F0(); virtual void vfn_0x94_004B44F0();
-	virtual bool GetPath(int networkType, uint8_t side, tSidePath_004B44F0 *path);   // +0x98
-};
-class cISC4Occupant_004B44F0
-{
-public:
-	virtual bool QueryInterface(unsigned int iid, void **out);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-	virtual void vfn_0x0c_004B44F0();
-	VFN4_004B44F0(0x1) VFN4_004B44F0(0x2) VFN4_004B44F0(0x3) VFN4_004B44F0(0x4) VFN4_004B44F0(0x5) VFN4_004B44F0(0x6) VFN4_004B44F0(0x7) VFN4_004B44F0(0x8) VFN4_004B44F0(0x9) VFN4_004B44F0(0xa) VFN4_004B44F0(0xb)
-	virtual void vfn_0xc0_004B44F0();
-	virtual cISC4NetworkOccupant_004B44F0 *AsNetworkOccupant();    // +0xc4
-};
 struct cOccupantHash_004B44F0
 {
-	size_t operator()(cISC4Occupant_004B44F0 *occupant) const { return reinterpret_cast<size_t>(occupant); }
+	size_t operator()(cISC4NetworkOccupant *occupant) const { return reinterpret_cast<size_t>(occupant); }
 };
-typedef std::hash_map<cISC4Occupant_004B44F0 *, tSidePaths_004B44F0, cOccupantHash_004B44F0> OccupantPathMap_004B44F0;
+typedef std::hash_map<cISC4NetworkOccupant *, tSidePaths_004B44F0, cOccupantHash_004B44F0> OccupantPathMap_004B44F0;
 
 class cPathOwner_004B44F0_004B44F0
 {
 public:
-	void AddOccupant(cISC4Occupant_004B44F0 *occupant);
+	void AddOccupant(cISC4NetworkOccupant *occupant);
 private:
 	char pad_0x00[0x40];
 	OccupantPathMap_004B44F0 mPaths;                               // +0x40
 };
 
 #pragma code_seg(".text$004B44F0")
-// (re)reads the four side paths of an occupant and keeps them when there is at least one
-void cPathOwner_004B44F0_004B44F0::AddOccupant(cISC4Occupant_004B44F0 *occupant)
+// (re)reads the junction keys of the four sides of an occupant and keeps them when a side has some
+void cPathOwner_004B44F0_004B44F0::AddOccupant(cISC4NetworkOccupant *occupant)
 {
 	if (!occupant)
 		return;
 	occupant->AddRef();
-	cISC4NetworkOccupant_004B44F0 *network = occupant->AsNetworkOccupant();
-	if (!network)
+	cISC4PathInfo *pathInfo = occupant->GetPathInfo();
+	if (!pathInfo)
 	{
 		occupant->Release();
 		return;
@@ -74,9 +55,9 @@ void cPathOwner_004B44F0_004B44F0::AddOccupant(cISC4Occupant_004B44F0 *occupant)
 		for (uint8_t side = 0; side < 4; ++side)
 		{
 			tSidePath_004B44F0 *path = &paths.sides[side];
-			if (network->GetPath(3, side, path) || network->GetPath(7, side, path))
+			if (pathInfo->GetJunctionKeys(3, side, path->keys) || pathInfo->GetJunctionKeys(7, side, path->keys))
 			{
-				path->width = 0;
+				path->count = 0;
 				empty = false;
 			}
 		}

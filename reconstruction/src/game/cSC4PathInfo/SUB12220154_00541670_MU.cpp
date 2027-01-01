@@ -2,6 +2,7 @@
 #include <vector>
 #include <algorithm>
 #include "cS3DVector3.h"
+#include "cISC4NetworkOccupant.h"
 typedef unsigned char uchar;
 extern float kZeroF_b228c4_00541670;
 extern unsigned long kNetworkMask_a99ce0_00541670[13];
@@ -13,40 +14,25 @@ struct PtVec_00541670 : std::vector<cS3DVector3> {
 struct PathEntry_00541670 { PtVec_00541670 points; float length; uchar flags; };
 typedef std::hash_map<unsigned long, PathEntry_00541670> PathMap_00541670;
 typedef std::hash_multimap<unsigned long, PathEntry_00541670> PathMultiMap_00541670;
-struct cISC4NetworkOccupant_00541670 {
-    virtual void v00_00541670(); virtual void v01_00541670(); virtual void v02_00541670(); virtual void v03_00541670(); virtual void v04_00541670(); virtual void v05_00541670(); virtual void v06_00541670(); virtual void v07_00541670();
-    virtual void v08_00541670(); virtual void v09_00541670(); virtual void v0a_00541670(); virtual void v0b_00541670(); virtual void v0c_00541670(); virtual void v0d_00541670(); virtual void v0e_00541670(); virtual void v0f_00541670();
-    virtual void v10_00541670(); virtual void v11_00541670(); virtual void v12_00541670(); virtual void v13_00541670(); virtual void v14_00541670(); virtual void v15_00541670(); virtual void v16_00541670(); virtual void v17_00541670();
-    virtual void v18_00541670(); virtual void v19_00541670(); virtual void v1a_00541670(); virtual void v1b_00541670(); virtual void v1c_00541670(); virtual void v1d_00541670(); virtual void v1e_00541670(); virtual void v1f_00541670();
-    virtual void v20_00541670(); virtual void v21_00541670(); virtual void v22_00541670(); virtual void v23_00541670(); virtual void v24_00541670(); virtual void v25_00541670(); virtual void v26_00541670(); virtual void v27_00541670();
-    virtual void v28_00541670();
-    virtual uchar GetActiveEdgesForType(int);      // +0xa4
-    virtual uchar GetActiveEdgesForTypeNoGroup(int); // +0xa8
-    virtual void v2b_00541670(); virtual void v2c_00541670(); virtual void v2d_00541670(); virtual void v2e_00541670(); virtual void v2f_00541670();
-    virtual void v30_00541670(); virtual void v31_00541670(); virtual void v32_00541670(); virtual void v33_00541670(); virtual void v34_00541670(); virtual void v35_00541670(); virtual void v36_00541670(); virtual void v37_00541670();
-    virtual void v38_00541670(); virtual void v39_00541670(); virtual void v3a_00541670(); virtual void v3b_00541670(); virtual void v3c_00541670(); virtual void v3d_00541670(); virtual void v3e_00541670(); virtual void v3f_00541670();
-    virtual void v40_00541670(); virtual void v41_00541670(); virtual void v42_00541670(); virtual void v43_00541670(); virtual void v44_00541670();
-    virtual uchar GetOneWayDirections();          // +0x114
-};
 struct cSC4PathInfo_00541670 {
     void *vt;
     char pad_0x04[0x18];
     PathMap_00541670 paths;
-    void RemoveWrongWayPaths(cISC4NetworkOccupant_00541670 *occupant);
+    void RemoveWrongWayPaths(cISC4NetworkOccupant *occupant);
     unsigned long GetUnusedKey_00541670(int type, uchar from, uchar to, unsigned int lane); // 0053DDE0
 };
 #pragma code_seg(".text$00541670")
-void cSC4PathInfo_00541670::RemoveWrongWayPaths(cISC4NetworkOccupant_00541670 *occupant)
+void cSC4PathInfo_00541670::RemoveWrongWayPaths(cISC4NetworkOccupant *occupant)
 {
     PathMap_00541670::iterator it = paths.begin();
     uchar oneWay = occupant->GetOneWayDirections();
     PathMultiMap_00541670 reversed(100);
-    unsigned long allowed = occupant->GetActiveEdgesForType(10);
+    unsigned long allowed = static_cast<uint8_t>(occupant->GetActiveEdgesForType(10));   // both results are read as one byte (0x005416C8, 0x005416F8)
     unsigned long connected = 0;
     for (int i = 0; i < 13; i++)
     {
         if (kNetworkMask_a99ce0_00541670[i] & 0xc49)
-            connected |= occupant->GetActiveEdgesForTypeNoGroup(i);
+            connected |= static_cast<uint8_t>(occupant->GetActiveEdgesForTypeNoGroup(i));
     }
     while (it != paths.end())
     {

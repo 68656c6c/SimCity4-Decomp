@@ -7,6 +7,7 @@
 #include "cISC4Occupant.h"
 #include "cS3DVector3.h"
 #include "cGZPersistResourceKey.h"
+#include "cISC4Automaton.h"
 
 #define V4_0046F240(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
@@ -16,15 +17,6 @@ struct cS3DBoundingBox_0046F240
 	cS3DBoundingBox_0046F240();                                    // 0x00466E10
 };
 struct cBillboardVertex_0046F240 { float x, y, z, u, v; };   // plain floats: 0x0046D420 copies four of them with one rep movsd
-
-class cISC4NetworkOccupant_0046F240 : public cIGZUnknown           // GZIID 0xA9B40F05
-{
-public:
-	virtual void vfn_0x0c_0046F240();
-	V4_0046F240(1) V4_0046F240(2) V4_0046F240(3) V4_0046F240(4) V4_0046F240(5) V4_0046F240(6)
-	virtual void vfn_0x70_0046F240(); virtual void vfn_0x74_0046F240();
-	virtual void SetQuadDraw(uint32_t flag, bool set);   // +0x78
-};
 
 struct cModelDrawState_0046F240 { uint8_t flags; char pad_0x01[0x13]; };
 class cISC4ModelInstance_0046F240
@@ -223,11 +215,11 @@ uint32_t cSC4DispatchVehicleView_0046F240::TrackOccupant(cISC4Occupant *occupant
 			marker.flags &= ~cDispatchMarker_0046F240::kOnBuilding;
 			if (occupant->GetType() == 0x496e5783 || occupant->GetType() == 0xc7cc75f1)
 			{
-				cISC4NetworkOccupant_0046F240 *network = 0;
-				if (occupant->QueryInterface(0xa9b40f05, (void **)&network))
+				cISC4Automaton *automaton = 0;
+				if (occupant->QueryInterface(0xa9b40f05, (void **)&automaton))
 				{
-					network->SetQuadDraw(0x200000, true);
-					network->Release();
+					automaton->SetAutomataFlag(0x200000, true);
+					automaton->Release();
 				}
 			}
 		}

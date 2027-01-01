@@ -2,7 +2,8 @@
 #include <list>
 #include <algorithm>
 #include "cRZAutoRefCount.h"
-typedef unsigned int uint32_t;
+#include "gzcom.h"
+#include "cISC4NetworkOccupant.h"
 struct tCellPoint
 {
 	tCellPoint() {}
@@ -21,18 +22,12 @@ struct tCellSegment
 	tCellSegment(const tCellPoint &a, const tCellPoint &b) : from(a), to(b) {}
 };
 struct tPathStep { int first, second, kind; };
-struct cIGZUnknown
-{
-	virtual bool QueryInterface(uint32_t id, void **out); virtual uint32_t AddRef(); virtual uint32_t Release();
-};
-struct cISC4NetworkOccupant : cIGZUnknown
-{
-	virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54();
-	virtual bool IsOfType(int networkType);     // +0x58
-};
 void *AllocObject(uint32_t size);                     // 0x5E55E0
 struct cSC4NetworkFilter : cIGZUnknown
 {
+	virtual bool QueryInterface(uint32_t id, void **out);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
 	cSC4NetworkFilter();                              // 0x61F510
 	void *operator new(size_t size) { return AllocObject(size); }
 	int vtable_0x04;

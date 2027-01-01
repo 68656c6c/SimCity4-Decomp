@@ -1,23 +1,9 @@
 #include <vector>
-
-class cNetworkOccupant_004B0B20
-{
-public:
-	virtual void vfn_0x00();
-	virtual void vfn_0x04();
-	virtual void vfn_0x08();
-	virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual void vfn_0x14();
-	virtual void vfn_0x18();
-	virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual bool IsNetworkType(int type);   // +0x24
-};
+#include "cISC4NetworkOccupant.h"
 
 struct tNetworkTile_004B0B20
 {
-	cNetworkOccupant_004B0B20 *occupant;
+	cISC4NetworkOccupant *occupant;
 	char pad_0x04[0x50];
 	tNetworkTile_004B0B20 *next;                   // +0x54
 };
@@ -26,7 +12,7 @@ struct tTileNode_004B0B20
 {
 	tTileNode_004B0B20 *next;
 	unsigned int key;
-	std::vector<cNetworkOccupant_004B0B20 *> occupants;
+	std::vector<cISC4NetworkOccupant *> occupants;
 };
 
 struct tTileIterator_004B0B20
@@ -65,7 +51,7 @@ public:
 	virtual void vfn_0x30();
 	virtual void vfn_0x34();
 	virtual tNetworkTile_004B0B20 *GetTile(unsigned int x, unsigned int z);   // +0x38
-	cNetworkOccupant_004B0B20 *FindNetworkTile(unsigned int x, unsigned int z, int type, bool searchAll);
+	cISC4NetworkOccupant *FindNetworkTile(unsigned int x, unsigned int z, int networkFlags, bool searchAll);
 
 private:
 	char pad_0x04[0xa6c];
@@ -73,12 +59,12 @@ private:
 };
 
 #pragma code_seg(".text$004B0B20")
-cNetworkOccupant_004B0B20 *cSC4TrafficNetworkMap_004B0B20::FindNetworkTile(unsigned int x, unsigned int z, int type, bool searchAll)
+cISC4NetworkOccupant *cSC4TrafficNetworkMap_004B0B20::FindNetworkTile(unsigned int x, unsigned int z, int networkFlags, bool searchAll)
 {
 	for (tNetworkTile_004B0B20 *tile = GetTile(x, z); tile; tile = tile->next)
 	{
-		cNetworkOccupant_004B0B20 *occupant = tile->occupant;
-		if (occupant && occupant->IsNetworkType(type))
+		cISC4NetworkOccupant *occupant = tile->occupant;
+		if (occupant && occupant->HasAnyNetworkFlag(networkFlags))
 			return occupant;
 	}
 	if (searchAll)
@@ -87,10 +73,10 @@ cNetworkOccupant_004B0B20 *cSC4TrafficNetworkMap_004B0B20::FindNetworkTile(unsig
 		const tTileNode_004B0B20 *node = occupantsByTile.FindNode(key);
 		if (node)
 		{
-			for (std::vector<cNetworkOccupant_004B0B20 *>::const_iterator i = node->occupants.begin(); i != node->occupants.end(); ++i)
+			for (std::vector<cISC4NetworkOccupant *>::const_iterator i = node->occupants.begin(); i != node->occupants.end(); ++i)
 			{
-				cNetworkOccupant_004B0B20 *occupant = *i;
-				if (occupant && occupant->IsNetworkType(type))
+				cISC4NetworkOccupant *occupant = *i;
+				if (occupant && occupant->HasAnyNetworkFlag(networkFlags))
 					return occupant;
 			}
 		}

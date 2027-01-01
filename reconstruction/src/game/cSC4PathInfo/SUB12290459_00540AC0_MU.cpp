@@ -4,6 +4,7 @@
 #include <hash_map>
 #include <vector>
 #include "cISC4Occupant.h"
+#include "cISC4NetworkOccupant.h"
 #pragma intrinsic(sin, cos, sqrt, fabs)
 
 extern float DAT_00b228c4_00540AC0;   // (initial value of a point's coordinates)
@@ -56,33 +57,6 @@ struct cS3DMatrix3_00540AC0
 		result.Set(row0[0] * v.x + row1[0] * v.y + row2[0] * v.z, row0[1] * v.x + row1[1] * v.y + row2[1] * v.z, row0[2] * v.x + row1[2] * v.y + row2[2] * v.z);
 		return result;
 	}
-};
-
-class cISC4NetworkOccupant_00540AC0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0C();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3C();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4C();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual uint32_t PieceId();   // +0x5C
-	virtual uint8_t GetRotation();   // +0x60
-	virtual bool GetFlip();   // +0x64
-	virtual void vfn_0x68(); virtual void vfn_0x6C(); virtual void vfn_0x70(); virtual void vfn_0x74();
-	virtual void vfn_0x78(); virtual void vfn_0x7C(); virtual void vfn_0x80(); virtual void vfn_0x84();
-	virtual void vfn_0x88(); virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94();
-	virtual void vfn_0x98(); virtual void vfn_0x9C(); virtual void vfn_0xA0(); virtual void vfn_0xA4();
-	virtual void vfn_0xA8(); virtual void vfn_0xAC(); virtual void vfn_0xB0(); virtual void vfn_0xB4();
-	virtual void vfn_0xB8(); virtual void vfn_0xBC();
-	virtual cISC4Occupant *AsOccupant();   // +0xC0
-	virtual void vfn_0xC4(); virtual void vfn_0xC8(); virtual void vfn_0xCC(); virtual void vfn_0xD0();
-	virtual void vfn_0xD4(); virtual void vfn_0xD8(); virtual void vfn_0xDC();
-	virtual float GetAltitude(float x, float z);   // +0xE0
-	virtual void vfn_0xE4(); virtual void vfn_0xE8(); virtual void vfn_0xEC(); virtual void vfn_0xF0();
-	virtual void vfn_0xF4(); virtual void vfn_0xF8(); virtual void vfn_0xFC(); virtual void vfn_0x100();
-	virtual void TransformNode(cS3DVector3_00540AC0 *point);   // +0x104
 };
 
 class cIGZDriveSideSource_00540AC0
@@ -167,14 +141,14 @@ public:
 	virtual void SetUseElevationFlag(bool use);   // +0x44
 	virtual void vfn_0x48(); virtual void vfn_0x4C(); virtual void vfn_0x50(); virtual void vfn_0x54();
 	virtual void vfn_0x58(); virtual void vfn_0x5C(); virtual void vfn_0x60();
-	virtual cISC4PathInfo_00540AC0 *CreateTransformedCopy(cISC4NetworkOccupant_00540AC0 *occupant);   // +0x64
+	virtual cISC4PathInfo_00540AC0 *CreateTransformedCopy(cISC4NetworkOccupant *occupant);   // +0x64
 };
 
 class cSC4PathInfo_00540AC0 : public cISC4PathInfo_00540AC0
 {
 public:
 	cSC4PathInfo_00540AC0();   // 0x005407D0
-	virtual cISC4PathInfo_00540AC0 *CreateTransformedCopy(cISC4NetworkOccupant_00540AC0 *occupant);
+	virtual cISC4PathInfo_00540AC0 *CreateTransformedCopy(cISC4NetworkOccupant *occupant);
 	int GetHighestLane(unsigned long type, uint8_t from, uint8_t to);   // 0x0053EB30
 	cPathEntry_00540AC0 *AddPath(unsigned long key);                                 // 0x00540960
 	bool AddPathPoint(const cS3DVector3_00540AC0 &point, unsigned long key);         // 0x00540A00
@@ -197,12 +171,12 @@ protected:
 };
 
 #pragma code_seg(".text$00540AC0")
-cISC4PathInfo_00540AC0 *cSC4PathInfo_00540AC0::CreateTransformedCopy(cISC4NetworkOccupant_00540AC0 *occupant)
+cISC4PathInfo_00540AC0 *cSC4PathInfo_00540AC0::CreateTransformedCopy(cISC4NetworkOccupant *occupant)
 {
 	cSC4PathInfo_00540AC0 *copy = new cSC4PathInfo_00540AC0;
 	occupant->PieceId();
 	cS3DVector3_00540AC0 point;
-	bool mirrored = occupant->GetFlip();
+	uint8_t mirrored = occupant->GetFlip();
 	uint8_t rotation = occupant->GetRotation();
 
 	cS3DMatrix3_00540AC0 matrix;
@@ -267,7 +241,7 @@ cISC4PathInfo_00540AC0 *cSC4PathInfo_00540AC0::CreateTransformedCopy(cISC4Networ
 					for (std::vector<cS3DVector3_00540AC0>::const_reverse_iterator p = source.points.rbegin(); p != source.points.rend(); ++p)
 					{
 						point = *p;
-						occupant->TransformNode(&point);
+						occupant->TransformNode(reinterpret_cast<cS3DVector3 &>(point));
 						point = matrix.Transform(point);
 						point += offset;
 						if (!UseElevation())
@@ -283,7 +257,7 @@ cISC4PathInfo_00540AC0 *cSC4PathInfo_00540AC0::CreateTransformedCopy(cISC4Networ
 					for (std::vector<cS3DVector3_00540AC0>::const_iterator p = source.points.begin(); p != source.points.end(); ++p)
 					{
 						point = *p;
-						occupant->TransformNode(&point);
+						occupant->TransformNode(reinterpret_cast<cS3DVector3 &>(point));
 						point = matrix.Transform(point);
 						point += offset;
 						if (!UseElevation())
@@ -317,7 +291,7 @@ cISC4PathInfo_00540AC0 *cSC4PathInfo_00540AC0::CreateTransformedCopy(cISC4Networ
 			if (mirrored && lane != 0xFF)
 				lane = highestLane - lane;
 			unsigned long stopKey = MakePathKey_00540AC0(type | 0x10, lane, from, to);   // (built before the calls)
-			occupant->TransformNode(&stop);
+			occupant->TransformNode(reinterpret_cast<cS3DVector3 &>(stop));
 			stop = matrix.Transform(stop);
 			stop += offset;
 			if (!UseElevation())

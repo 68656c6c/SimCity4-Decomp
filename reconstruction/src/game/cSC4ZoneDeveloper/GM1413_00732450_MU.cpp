@@ -1,3 +1,5 @@
+#include "cISC4NetworkOccupant.h"
+
 typedef unsigned int uint; typedef unsigned short ushort;
 typedef unsigned long long ulonglong_00732450; typedef long long longlong;
 typedef unsigned char uchar; typedef signed char sbyte_00732450;
@@ -236,28 +238,10 @@ typedef int code(...);
 #define SBORROW8(a,b) (0)
 #define POPCOUNT(x) (0)
 
-
-#define ZQ_(a,b) a##b
-#define ZQ(a,b) ZQ_(a,b)
-#define Z1 virtual void ZQ(zslot,__COUNTER__)();
-#define Z4 Z1 Z1 Z1 Z1
-#define Z12 Z4 Z4 Z4
-#define Z16 Z4 Z4 Z4 Z4
-struct ZNet_00732450 {
-    Z12 virtual unsigned GetType();
-    Z4 Z4 Z1 virtual char Has(int);
-    Z16 Z4 Z4 virtual char Dir(int, int);
-};
 struct ZTool_00732450 {
     virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
     virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
     virtual void Build(int, int, int, int, int, int, int, int); };
-struct ZRoad_00732450 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
-    virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-    virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28();
-    virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-    virtual void vfn_0x3c(); virtual void vfn_0x40();
-    virtual char Busy(); };
 struct ZCell_00732450 { int x; int z; int y; int w; };
 struct ZOcc_00732450 {
     virtual char QI(unsigned, void*);
@@ -270,29 +254,29 @@ struct ZDev_00732450 {
     char pad_u1[0x44];
     ZTool_00732450* m44;
     ZTool_00732450* m48;
-    ZNet_00732450* GetNet_00732450(int, int, int);
+    cISC4NetworkOccupant* GetNet_00732450(int, int, int);
     void Connect(ZOcc_00732450* occ);
 };
 #pragma code_seg(".text$00732450")
 void ZDev_00732450::Connect(ZOcc_00732450* occ)
 {
-    ZRoad_00732450* road = 0;
-    if (occ->QI(0xa821ef94, &road) && m44 && m48 && !road->Busy())
+    cISC4NetworkOccupant* road = 0;
+    if (occ->QI(0xa821ef94, &road) && m44 && m48 && !road->IsImmovable())
     {
         ZCell_00732450 c;
         occ->GetCell(&c);
         int x = c.x;
         int z = c.z;
-        {ZNet_00732450* n = GetNet_00732450(--x, z, 2);
-        if (n && (n->GetType() & 0x1f4f) == 2 && !n->Dir(0, 1) && n->Dir(1, 1) && !n->Dir(2, 1) && n->Dir(3, 1))
+        {cISC4NetworkOccupant* n = GetNet_00732450(--x, z, 2);
+        if (n && (n->GetNetworkFlag() & 0x1f4f) == 2 && !n->ConnectsToNeighbor(0, 1) && n->ConnectsToNeighbor(1, 1) && !n->ConnectsToNeighbor(2, 1) && n->ConnectsToNeighbor(3, 1))
         {
-            ZNet_00732450* p = GetNet_00732450(--x, z, 8);
-            if (p && p->Has(3))
+            cISC4NetworkOccupant* p = GetNet_00732450(--x, z, 8);
+            if (p && p->IsOfType(3))
                 m48->Build(x + 2, z, x, z, 0, 0, 1, -1);
             else
             {
                 p = GetNet_00732450(x, z, 0x800);
-                if (!p || !p->Has(0xb))
+                if (!p || !p->IsOfType(0xb))
                     goto a1;
                 m44->Build(x + 2, z, x, z, 0, 0, 1, -1);
             }
@@ -300,32 +284,32 @@ void ZDev_00732450::Connect(ZOcc_00732450* occ)
             ++x;
         }}
         ++x;
-        {ZNet_00732450* n = GetNet_00732450(x, --z, 2);
-        if (n && (n->GetType() & 0x1f4f) == 2 && n->Dir(0, 1) && !n->Dir(1, 1) && n->Dir(2, 1) && !n->Dir(3, 1))
+        {cISC4NetworkOccupant* n = GetNet_00732450(x, --z, 2);
+        if (n && (n->GetNetworkFlag() & 0x1f4f) == 2 && n->ConnectsToNeighbor(0, 1) && !n->ConnectsToNeighbor(1, 1) && n->ConnectsToNeighbor(2, 1) && !n->ConnectsToNeighbor(3, 1))
         {
-            ZNet_00732450* p = GetNet_00732450(x, --z, 8);
-            if (p && p->Has(3))
+            cISC4NetworkOccupant* p = GetNet_00732450(x, --z, 8);
+            if (p && p->IsOfType(3))
                 m48->Build(x, z + 2, x, z, 0, 0, 1, -1);
             else
             {
                 p = GetNet_00732450(x, z, 0x800);
-                if (!p || !p->Has(0xb))
+                if (!p || !p->IsOfType(0xb))
                     goto a2;
                 m44->Build(x, z + 2, x, z, 0, 0, 1, -1);
             }
         a2:
             ++z;
         }}
-        {ZNet_00732450* n = GetNet_00732450(++x, ++z, 2);
-        if (n && (n->GetType() & 0x1f4f) == 2 && !n->Dir(0, 1) && n->Dir(1, 1) && !n->Dir(2, 1) && n->Dir(3, 1))
+        {cISC4NetworkOccupant* n = GetNet_00732450(++x, ++z, 2);
+        if (n && (n->GetNetworkFlag() & 0x1f4f) == 2 && !n->ConnectsToNeighbor(0, 1) && n->ConnectsToNeighbor(1, 1) && !n->ConnectsToNeighbor(2, 1) && n->ConnectsToNeighbor(3, 1))
         {
-            ZNet_00732450* p = GetNet_00732450(++x, z, 8);
-            if (p && p->Has(3))
+            cISC4NetworkOccupant* p = GetNet_00732450(++x, z, 8);
+            if (p && p->IsOfType(3))
                 m48->Build(x - 2, z, x, z, 0, 0, 1, -1);
             else
             {
                 p = GetNet_00732450(x, z, 0x800);
-                if (!p || !p->Has(0xb))
+                if (!p || !p->IsOfType(0xb))
                     goto a3;
                 m44->Build(x - 2, z, x, z, 0, 0, 1, -1);
             }
@@ -333,16 +317,16 @@ void ZDev_00732450::Connect(ZOcc_00732450* occ)
             --x;
         }}
         --x;
-        {ZNet_00732450* n = GetNet_00732450(x, ++z, 2);
-        if (n && (n->GetType() & 0x1f4f) == 2 && n->Dir(0, 1) && !n->Dir(1, 1) && n->Dir(2, 1) && !n->Dir(3, 1))
+        {cISC4NetworkOccupant* n = GetNet_00732450(x, ++z, 2);
+        if (n && (n->GetNetworkFlag() & 0x1f4f) == 2 && n->ConnectsToNeighbor(0, 1) && !n->ConnectsToNeighbor(1, 1) && n->ConnectsToNeighbor(2, 1) && !n->ConnectsToNeighbor(3, 1))
         {
-            ZNet_00732450* p = GetNet_00732450(x, ++z, 8);
-            if (p && p->Has(3))
+            cISC4NetworkOccupant* p = GetNet_00732450(x, ++z, 8);
+            if (p && p->IsOfType(3))
                 m48->Build(x, z - 2, x, z, 0, 0, 1, -1);
             else
             {
                 p = GetNet_00732450(x, z, 0x800);
-                if (!p || !p->Has(0xb))
+                if (!p || !p->IsOfType(0xb))
                     goto a4;
                 m44->Build(x, z - 2, x, z, 0, 0, 1, -1);
             }
@@ -353,24 +337,3 @@ void ZDev_00732450::Connect(ZOcc_00732450* occ)
         road->Release();
 }
 #pragma code_seg()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

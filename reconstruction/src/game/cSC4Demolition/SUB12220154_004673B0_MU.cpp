@@ -2,6 +2,7 @@
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
 #include "cISC4EffectsManager.h"
+#include "cISC4NetworkOccupant.h"
 
 struct cISCPropertyHolder_004672E0;
 
@@ -15,17 +16,6 @@ struct cS3DBoundingBox_004672E0
 	}
 };
 
-struct cISC4BuildingOccupant_004672E0
-{
-	virtual void vfn_0x00_004672E0();
-	virtual void AddRef();
-	virtual void Release();
-	virtual void vfn_0x0c_004672E0(); virtual void vfn_0x10_004672E0(); virtual void vfn_0x14_004672E0(); virtual void vfn_0x18_004672E0(); virtual void vfn_0x1c_004672E0();
-	virtual void vfn_0x20_004672E0(); virtual void vfn_0x24_004672E0(); virtual void vfn_0x28_004672E0(); virtual void vfn_0x2c_004672E0(); virtual void vfn_0x30_004672E0();
-	virtual void vfn_0x34_004672E0(); virtual void vfn_0x38_004672E0(); virtual void vfn_0x3c_004672E0(); virtual void vfn_0x40_004672E0(); virtual void vfn_0x44_004672E0();
-	virtual void vfn_0x48_004672E0(); virtual void vfn_0x4c_004672E0(); virtual void vfn_0x50_004672E0(); virtual void vfn_0x54_004672E0();
-	virtual bool vfn_0x58(int value);
-};
 struct cISC4Occupant_004672E0
 {
 	virtual bool QueryInterface(uint32_t iid, void **out);
@@ -111,10 +101,10 @@ static __declspec(noinline) bool AddOccupantEffectFlags_004672E0(cISC4Occupant_0
 		break;
 	case 0xc772bf98:
 	{
-		cRZAutoRefCount<cISC4BuildingOccupant_004672E0> building;
-		if (occupant->QueryInterface(0xa821ef94, (void **)&building.p) && !building->vfn_0x58(2))
+		cRZAutoRefCount<cISC4NetworkOccupant> networkOccupant;
+		if (occupant->QueryInterface(0xa821ef94, (void **)&networkOccupant.p) && !networkOccupant->IsOfType(2))
 		{
-			if (building->vfn_0x58(1))
+			if (networkOccupant->IsOfType(1))
 				*effectId |= 0x50;
 			else
 				*effectId |= 0x40;
