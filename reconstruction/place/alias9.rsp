@@ -1,4 +1,3 @@
-"/alternatename:?A_007A7840@G134C_007A8B40@@QAEXXZ=?F@G172M_007A7840@@QAEXXZ"
 "/alternatename:?A_007CC000@G166F_Cam_007CCF80@@QAEXH@Z=?SendPreViewChangeMessage@cSC4CameraControl_007CC000@@QAEXH@Z"
 "/alternatename:?A_007CECE0@G255H_007CEED0@@QAEPAU1@PBU1@@Z=??0?$vector@UG259S_007CECE0@@V?$allocator@UG259S_007CECE0@@@_STL@@@_STL@@QAE@ABV01@@Z"
 "/alternatename:?A_007CED60@G255S_007CEED0@@QAEXPBU1@@Z=??0?$vector@UtCellPoint@@V?$allocator@UtCellPoint@@@_STL@@@_STL@@QAE@ABV01@@Z"
@@ -847,7 +846,7 @@
 "/alternatename:?After_0050c7e0_005516C0@G149Mgr_005516C0_005516C0@@QAEXPAUG149Ref_005516C0_005516C0@@@Z=?Fn@F_This_0050C7E0@@QAE_NPAUF_Msg_0050C7E0@@@Z"
 "/alternatename:?AgePowerPlant_006EE960@cSC4PowerSimulator_006EE960@@AAEXPAVcISC4Occupant@@@Z=?AgePowerPlant@cSC4PowerSimulator_006EC8F0@@QAEXPAVcISC4Occupant@@@Z"
 "/alternatename:?AgeWaterProducer@cSC4PlumbingSimulator@@AAEXPAUcWaterProducer@@@Z=?AgeWaterProducer@PlumbSim_006DA700@@QAEXPAUPOcc_006DA700@@@Z"
-"/alternatename:?Ai79_0090FE93@@YAHPBD@Z=?SpecAtoi@@YAHPBD@Z"
+"/alternatename:?Ai79_0090FE93@@YAHPBD@Z=?RZConvertToUint32A@@YAHPBD@Z"
 "/alternatename:?AircraftHandleEnterState@g88Heli@@QAE_NPAUg88St@@@Z=?HandleEnterState_004FA7D0@g88Heli_004FA7D0@@QAE_NPAUg88St_004FA7D0@@@Z"
 "/alternatename:?AlbumExists@cSC4WinSnapshotAlbum@@AAE_NAAVcRZString@@I@Z=?AddNewGraphicForCurrentCity@cSC4WinSnapshotTaker@@QAE_NPAUSnapCity@@I@Z"
 "/alternatename:?AlbumExists@cSC4WinSnapshotAlbum@@AAE_NABVcRZString@@I@Z=?AddNewGraphicForCurrentCity@cSC4WinSnapshotTaker@@QAE_NPAUSnapCity@@I@Z"

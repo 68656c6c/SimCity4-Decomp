@@ -149,7 +149,6 @@
 "/alternatename:??0Item@@QAE@XZ=??0cSC4CatalogItem_0079B6B0@@QAE@XZ"
 "/alternatename:??0Item_00553E90@@QAE@ABU0@@Z=??0Acc55_0054ED10@@QAE@ABU0@@Z"
 "/alternatename:??0Job@cFTPDownloadQueue@@QAE@XZ=??0gm1256_C812840@@QAE@XZ"
-"/alternatename:??0K29_00529ED0@@QAE@PAUO29_00529ED0@@@Z=??0G138_00524A00@@QAE@PAUG138O_00524A00@@@Z"
 "/alternatename:??0K68_Var@@QAE@XZ=??0cRZVariant@@QAE@XZ"
 "/alternatename:??0K68_Var_688830@@QAE@XZ=??0cRZVariant@@QAE@XZ"
 "/alternatename:??0K70_GZDate@@QAE@ABUK70_RZDate@@@Z=??0cGZDate@@QAE@ABVcRZDate@@@Z"
@@ -1158,3 +1157,4 @@
 "/alternatename:??0cRZINetSocket_00812390@@QAE@XZ=@FUN_00821630@4"
 "/alternatename:??0cRZIniFile@@QAE@ABVcRZString_00451260@@@Z=??0cRZIniFile@@QAE@ABVcRZString@@@Z"
 "/alternatename:??0cRZIniFileEntries@@QAE@XZ=?FUN_0081d200@@YIPAHPAH@Z"
+"/alternatename:??0cRZIniFileSections@@QAE@XZ=?FUN_00671890@@YIPAHPAH@Z"

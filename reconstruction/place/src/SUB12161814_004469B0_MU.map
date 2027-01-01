@@ -1,5 +1,5 @@
 # COMDATs of src/game/std/SUB12161814_004469B0_MU.cpp placed at their original addresses (tools/check.py)
 R ?__stl_new@_STL@@YAPAXI@Z
 R ?__stl_delete@_STL@@YAXPAX@Z
-R ?GetVisibleRect@cSC4AnimationCoordinator@@QAEXPBMAAUtCellRect@@@Z
+R ?GetVisibleRect@cSC4AnimationCoordinator@@QAEXPBMAAU?$SC4Rect@H@@@Z
 R __real@3b800000

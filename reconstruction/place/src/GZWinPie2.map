@@ -1,5 +1,5 @@
 # COMDATs of src/o1/cGZGraph/GZWinPie2.cpp placed at their original addresses (tools/check.py)
-S ?Draw@cPieShape@@UAEXPAVcIGZWinPie@@PAVcIGZPieCanvas@@@Z .text$0096E960
+S ?DrawSelf@cPieShape@@UAEXPAVcIGZWinPie@@PAVcIGZPieCanvas@@@Z .text$0096E960
 S ??_GcPieShape@@UAEPAXI@Z .text$009B4023
 S ??_GcPieShapeObj@@UAEPAXI@Z .text$009B4135
 S ?QueryInterface@cGZWinPie@@WNI@AE_NIPAPAX@Z .text$009B771E

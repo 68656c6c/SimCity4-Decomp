@@ -559,7 +559,6 @@
 "/alternatename:?A@cSC4ViewInputControlLevelTerrain_004BDD80@@QAEXXZ=?Mark@C@@QAEXXZ"
 "/alternatename:?A@cSC4WinSnapshotTaker_007B6630@@QAE_NXZ=?IsMouseCaptured@cGZWin@@QAE_NXZ"
 "/alternatename:?A@cSTETerrainView3D_0075BFD0@@QAEXPAUG165_R_0075BFD0@@PAUG165_X_0075BFD0@@@Z=?DrawTerrainLayers@cSTETerrainView3D_0075BEE0@@QAEXPAUcS3DCamera_BEE0_0075BEE0@@H@Z"
-"/alternatename:?A@cSTETerrain_00747800@@QAE_NH@Z=?LoadMiscTerrainData@Terrain_745_00745490@@QAE_NPAUSeg_745_00745490@@@Z"
 "/alternatename:?ABI_00408ae0@@YAHHHH@Z=??$?HDV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@ABV10@0@Z"
 "/alternatename:?ABI_00512860_00512CF0@@YAXHHH@Z=?F_00512860_00512860@@YAXPAUSrc_2860_00512860@@KK@Z"
 "/alternatename:?ABI_00512940_00512CF0@@YAXHHH@Z=?LoadSpawnRecord_00512940@@YAXPAVcISCPropertyHolder@@KK@Z"
@@ -641,3 +640,4 @@
 "/alternatename:?A_0078C770@G123_Win_0078CD50@@QAEXXZ=?EndDialog@TP_0078C770@@QAEXXZ"
 "/alternatename:?A_0078CD50@cSC4TipOfTheDayWinProc@@QAE_NPAUG134M_0078CF30@@@Z=?DoCommand@G123_Win_0078CD50@@QAE_NPAUG123_Msg_0078CD50@@@Z"
 "/alternatename:?A_00797290@cSC4WinAnimationRecorder_00797B00@@QAEXXZ=?Stop@Rec@@QAEDXZ"
+"/alternatename:?A_007A7840@G134C_007A8B40@@QAEXXZ=?F@G172M_007A7840@@QAEXXZ"
