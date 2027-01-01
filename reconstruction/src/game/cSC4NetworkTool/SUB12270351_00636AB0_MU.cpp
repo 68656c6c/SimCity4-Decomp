@@ -1,33 +1,7 @@
 // Collects the cells and the terrain vertices around the network being placed (function and most member names inferred).
 #include <vector>
-#include <hash_set>
 #include "cISTETerrain.h"
-
-struct cPoint_00636AB0
-{
-	int x, z;
-};
-
-// One row across the network being drawn: the range of its cells in mCells.
-struct cSegment_00636AB0
-{
-	uint32_t first;
-	uint32_t last;
-	int field_0x08;
-};
-
-struct tPlacedTile_00636AB0
-{
-	int field_0x00, field_0x04;
-	int cell;                    // z << 16 | x
-};
-
-struct tNetworkCellInfo_00636AB0
-{
-	int x, z;
-	char pad_0x08[0x55 - 8];
-	bool field_0x55;
-};
+#include "cSC4NetworkTool.h"
 
 // The affected columns of one vertex row, 0xb460e8.
 struct tRowSpan_00636AB0
@@ -36,47 +10,21 @@ struct tRowSpan_00636AB0
 };
 extern tRowSpan_00636AB0 gRowSpans_00636AB0[];
 
-class cSC4NetworkTool_00636AB0
-{
-public:
-	void CollectAffectedArea(int radius);
-
-private:
-	tNetworkCellInfo_00636AB0 *GetCellInfo_00636AB0(int cell);        // 0x633220
-
-	char pad_0x000[0x44];
-	cISTETerrain *mTerrain;                         // +0x044
-	char pad_0x048[0x54 - 0x48];
-	std::vector<cSegment_00636AB0> mSegments;                // +0x054
-	std::vector<cPoint_00636AB0> mCells;                     // +0x060
-	char pad_0x06c[4];
-	int field_0x70;
-	int field_0x74;
-	int mSegmentCount;                              // +0x078
-	char pad_0x07c[0x98 - 0x7c];
-	std::vector<tPlacedTile_00636AB0> mTiles;                // +0x098
-	std::hash_set<int> mAffectedCells;              // +0x0a4
-	std::hash_set<int> mAffectedVertices;           // +0x0b8
-	char pad_0x0cc[0x240 - 0xcc];
-	uint32_t mCityWidth, mCityDepth;                // +0x240
-	uint32_t mVertexColumns, mVertexRows;           // +0x248
-};
-
 #pragma code_seg(".text$00636AB0")
-void cSC4NetworkTool_00636AB0::CollectAffectedArea(int radius)
+void cSC4NetworkTool::ComputeInitialSmoothingSet(int32_t radius)
 {
-	mAffectedCells.clear();
-	mAffectedVertices.clear();
+	cellsToBeSolved.clear();
+	fixedVertices.clear();
 
-	if (field_0x70 == field_0x74 && mTiles.size() == field_0x70)
+	if (totalStepCount == straightStepCount && solvedCells.size() == totalStepCount)
 	{
 		int minX = 10000, maxX = -1, minZ = 10000, maxZ = -1;
-		for (int segment = 0; segment < mSegmentCount; ++segment)
+		for (int segment = 0; segment < validStepCount; ++segment)
 		{
-			for (uint32_t i = mSegments[segment].first; i <= mSegments[segment].last; ++i)
+			for (uint32_t i = steps[segment].first; i <= steps[segment].last; ++i)
 			{
-				int x = mCells[i].x;
-				int z = mCells[i].z;
+				int x = draggedCells[i].x;
+				int z = draggedCells[i].y;
 				if (x < minX)
 					minX = x;
 				if (x > maxX)
@@ -95,37 +43,37 @@ void cSC4NetworkTool_00636AB0::CollectAffectedArea(int radius)
 			minX = 0;
 		if (minZ < 0)
 			minZ = 0;
-		if (maxX > mCityWidth)
-			maxX = mVertexColumns - 1;
-		if (maxZ > mCityDepth)
-			maxZ = mVertexRows - 1;
+		if (maxX > cellCountX)
+			maxX = vertexCountX - 1;
+		if (maxZ > cellCountZ)
+			maxZ = vertexCountZ - 1;
 		for (int z = minZ; z <= maxZ; ++z)
 		{
 			for (int x = minX; x <= maxX; ++x)
 			{
-				int cell = (z << 16) + x;
-				tNetworkCellInfo_00636AB0 *info = GetCellInfo_00636AB0(cell);
-				if (info && !info->field_0x55)
-					mAffectedCells.insert(cell);
+				unsigned long cellKey = (z << 16) + x;
+				cSC4NetworkCellInfo *info = GetCellInfo(cellKey);
+				if (info && !info->isTunnel)
+					cellsToBeSolved.insert(cellKey);
 				if (x == minX || x == maxX || z == minZ || z == maxZ)
 				{
-					if (x != 0 && x != mVertexColumns - 1 && z != 0 && z != mVertexRows - 1)
-						mAffectedVertices.insert(mTerrain->GetVertIndex(x, z));
+					if (x != 0 && x != vertexCountX - 1 && z != 0 && z != vertexCountZ - 1)
+						fixedVertices.insert(terrain->GetVertIndex(x, z));
 				}
 			}
 		}
 	}
-	else if (mTiles.size() != 0)
+	else if (solvedCells.size() != 0)
 	{
 		int minZ = 10000, maxZ = -1;
-		for (uint32_t row = 0; row < mVertexRows; ++row)
+		for (uint32_t row = 0; row < vertexCountZ; ++row)
 		{
 			gRowSpans_00636AB0[row].first = 10000;
 			gRowSpans_00636AB0[row].last = -1;
 		}
-		for (std::vector<tPlacedTile_00636AB0>::iterator tile = mTiles.begin(); tile != mTiles.end(); ++tile)
+		for (std::vector<tSolvedCell>::iterator tile = solvedCells.begin(); tile != solvedCells.end(); ++tile)
 		{
-			tNetworkCellInfo_00636AB0 *info = GetCellInfo_00636AB0(tile->cell);
+			cSC4NetworkCellInfo *info = GetCellInfo(tile->cellKey);
 			if (info)
 			{
 				int x = info->x;
@@ -134,8 +82,8 @@ void cSC4NetworkTool_00636AB0::CollectAffectedArea(int radius)
 				int lastRow = z + radius + 1;
 				if (firstRow < 0)
 					firstRow = 0;
-				if (lastRow >= mVertexRows)
-					lastRow = mVertexRows - 1;
+				if (lastRow >= vertexCountZ)
+					lastRow = vertexCountZ - 1;
 				if (minZ > firstRow)
 					minZ = firstRow;
 				if (maxZ < lastRow)
@@ -144,8 +92,8 @@ void cSC4NetworkTool_00636AB0::CollectAffectedArea(int radius)
 				int lastColumn = x + radius + 1;
 				if (firstColumn < 0)
 					firstColumn = 0;
-				if (lastColumn >= mVertexColumns)
-					lastColumn = mVertexColumns - 1;
+				if (lastColumn >= vertexCountX)
+					lastColumn = vertexCountX - 1;
 				for (int row = firstRow; row <= lastRow; ++row)
 				{
 					if (gRowSpans_00636AB0[row].first > firstColumn)
@@ -161,10 +109,10 @@ void cSC4NetworkTool_00636AB0::CollectAffectedArea(int radius)
 			int last = gRowSpans_00636AB0[z].last;
 			for (int x = gRowSpans_00636AB0[z].first; x < last; ++x)
 			{
-				int cell = (z << 16) + x;
-				tNetworkCellInfo_00636AB0 *info = GetCellInfo_00636AB0(cell);
-				if (info && !info->field_0x55)
-					mAffectedCells.insert(cell);
+				unsigned long cellKey = (z << 16) + x;
+				cSC4NetworkCellInfo *info = GetCellInfo(cellKey);
+				if (info && !info->isTunnel)
+					cellsToBeSolved.insert(cellKey);
 			}
 		}
 
@@ -172,16 +120,16 @@ void cSC4NetworkTool_00636AB0::CollectAffectedArea(int radius)
 		{
 			for (int x = gRowSpans_00636AB0[minZ].first; x <= gRowSpans_00636AB0[minZ].last; ++x)
 			{
-				if (x != 0 && x != mVertexColumns - 1)
-					mAffectedVertices.insert(mTerrain->GetVertIndex(x, minZ));
+				if (x != 0 && x != vertexCountX - 1)
+					fixedVertices.insert(terrain->GetVertIndex(x, minZ));
 			}
 		}
-		if (maxZ != mVertexRows - 1)
+		if (maxZ != vertexCountZ - 1)
 		{
 			for (int x = gRowSpans_00636AB0[maxZ].first; x <= gRowSpans_00636AB0[maxZ].last; ++x)
 			{
-				if (x != 0 && x != mVertexColumns - 1)
-					mAffectedVertices.insert(mTerrain->GetVertIndex(x, maxZ));
+				if (x != 0 && x != vertexCountX - 1)
+					fixedVertices.insert(terrain->GetVertIndex(x, maxZ));
 			}
 		}
 
@@ -199,9 +147,9 @@ void cSC4NetworkTool_00636AB0::CollectAffectedArea(int radius)
 			if (bounds[1] >= 0 && bounds[3] >= 0)
 			{
 				if (first != 0)
-					mAffectedVertices.insert(mTerrain->GetVertIndex(first, z));
-				if (last != mVertexColumns - 1)
-					mAffectedVertices.insert(mTerrain->GetVertIndex(last, z));
+					fixedVertices.insert(terrain->GetVertIndex(first, z));
+				if (last != vertexCountX - 1)
+					fixedVertices.insert(terrain->GetVertIndex(last, z));
 				for (int i = 0; i < 4; ++i)
 				{
 					int bound = bounds[i];
@@ -210,20 +158,20 @@ void cSC4NetworkTool_00636AB0::CollectAffectedArea(int radius)
 						if (i & 1)
 						{
 							for (int x = bound; x < last; ++x)
-								mAffectedVertices.insert(mTerrain->GetVertIndex(x, z));
+								fixedVertices.insert(terrain->GetVertIndex(x, z));
 						}
 						else
 						{
 							for (int x = first + 1; x <= bound; ++x)
-								mAffectedVertices.insert(mTerrain->GetVertIndex(x, z));
+								fixedVertices.insert(terrain->GetVertIndex(x, z));
 						}
 					}
 				}
 			}
 			else
 			{
-				for (int x = first != 0 ? first : 1; x <= last && x < mVertexColumns - 1; ++x)
-					mAffectedVertices.insert(mTerrain->GetVertIndex(x, z));
+				for (int x = first != 0 ? first : 1; x <= last && x < vertexCountX - 1; ++x)
+					fixedVertices.insert(terrain->GetVertIndex(x, z));
 			}
 		}
 	}

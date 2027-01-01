@@ -2,41 +2,9 @@
 #include <list>
 #include <hash_map>
 #include "cGZPersistResourceKey.h"
-#include "tSolvedCell.h"
-
-struct cISC4NetworkOccupant_006258C0
-{
-	virtual void vfn_0x00_006258C0(); virtual void vfn_0x04_006258C0(); virtual void vfn_0x08_006258C0(); virtual void vfn_0x0c_006258C0(); virtual void vfn_0x10_006258C0();
-	virtual void vfn_0x14_006258C0(); virtual void vfn_0x18_006258C0(); virtual void vfn_0x1c_006258C0();
-	virtual bool HasNetworkFlag(uint32_t flag);                              // +0x20
-	virtual void vfn_0x24_006258C0();
-	virtual void SetNetworkFlag(uint32_t flag);                              // +0x28
-	virtual void ClearNetworkFlag(uint32_t flag);                            // +0x2c
-	virtual void vfn_0x30_006258C0();
-	virtual bool GetConnectionNodeEdgeTypes(uint32_t *first, uint32_t *second);      // +0x34
-	virtual void vfn_0x38_006258C0();
-	virtual int vfn_0x3c();
-	virtual void vfn_0x40_006258C0(); virtual void vfn_0x44_006258C0(); virtual void vfn_0x48_006258C0(); virtual void vfn_0x4c_006258C0();
-	virtual void vfn_0x50(bool changed);
-	virtual void vfn_0x54(); virtual void vfn_0x58_006258C0(); virtual void vfn_0x5c_006258C0(); virtual void vfn_0x60_006258C0(); virtual void vfn_0x64_006258C0();
-	virtual uint8_t vfn_0x68();
-	virtual void vfn_0x6c_006258C0(); virtual void vfn_0x70_006258C0(); virtual void vfn_0x74_006258C0();
-	virtual void SetQuadDraw(uint32_t pieceId, uint8_t rotation);            // +0x78
-	virtual void vfn_0x7c_006258C0(); virtual void vfn_0x80_006258C0(); virtual void vfn_0x84_006258C0(); virtual void vfn_0x88_006258C0(); virtual void vfn_0x8c_006258C0();
-	virtual void vfn_0x90_006258C0();
-	virtual void SetEdgeTypesFlag(int network, uint32_t value);        // +0x94
-	virtual void vfn_0x98_006258C0(); virtual void vfn_0x9c_006258C0(); virtual void vfn_0xa0_006258C0(); virtual void vfn_0xa4_006258C0(); virtual void vfn_0xa8_006258C0();
-	virtual void vfn_0xac_006258C0(); virtual void vfn_0xb0_006258C0(); virtual void vfn_0xb4_006258C0(); virtual void vfn_0xb8_006258C0(); virtual void vfn_0xbc_006258C0();
-	virtual int vfn_0xc0();
-	virtual void vfn_0xc4_006258C0(); virtual void vfn_0xc8_006258C0();
-	virtual void vfn_0xcc(uint32_t pieceId);
-	virtual void vfn_0xd0_006258C0(); virtual void vfn_0xd4_006258C0(); virtual void vfn_0xd8_006258C0(); virtual void vfn_0xdc_006258C0(); virtual void vfn_0xe0_006258C0();
-	virtual void vfn_0xe4_006258C0(); virtual void vfn_0xe8_006258C0(); virtual void vfn_0xec_006258C0(); virtual void vfn_0xf0_006258C0(); virtual void vfn_0xf4_006258C0();
-	virtual void vfn_0xf8_006258C0(); virtual void vfn_0xfc_006258C0(); virtual void vfn_0x100_006258C0(); virtual void vfn_0x104_006258C0(); virtual void vfn_0x108_006258C0();
-	virtual void vfn_0x10c_006258C0(); virtual void vfn_0x110_006258C0();
-	virtual bool vfn_0x114();
-	virtual void vfn_0x118(bool value);
-};
+#include "cISC4NetworkOccupant.h"
+#include "cISC4OccupantManager.h"
+#include "cSC4NetworkTool.h"
 
 struct cIGZUnknownResource_006258C0
 {
@@ -48,41 +16,12 @@ struct cIGZResourceManager_006258C0
 	virtual void vfn_0x00_006258C0(); virtual void vfn_0x04_006258C0(); virtual void vfn_0x08_006258C0();
 	virtual bool GetResource(const cGZPersistResourceKey &key, uint32_t iid, cIGZUnknownResource_006258C0 **out, int a, int b);   // +0x0c
 };
-struct cIOccupantManager_006258C0
-{
-	virtual void vfn_0x00_006258C0(); virtual void vfn_0x04_006258C0(); virtual void vfn_0x08_006258C0(); virtual void vfn_0x0c_006258C0(); virtual void vfn_0x10_006258C0();
-	virtual void vfn_0x14_006258C0(); virtual void vfn_0x18_006258C0(); virtual void vfn_0x1c_006258C0(); virtual void vfn_0x20_006258C0(); virtual void vfn_0x24_006258C0();
-	virtual void vfn_0x28_006258C0(); virtual void vfn_0x2c_006258C0(); virtual void vfn_0x30_006258C0(); virtual void vfn_0x34_006258C0(); virtual void vfn_0x38_006258C0();
-	virtual void vfn_0x3c(); virtual void vfn_0x40_006258C0(); virtual void vfn_0x44_006258C0(); virtual void vfn_0x48_006258C0(); virtual void vfn_0x4c_006258C0();
-	virtual void vfn_0x50(int occupant, int a);
-	virtual void vfn_0x54(int occupant, int a, int b);
-};
 struct cINetworkManager_006258C0
 {
 	virtual void vfn_0x00_006258C0(); virtual void vfn_0x04_006258C0(); virtual void vfn_0x08_006258C0(); virtual void vfn_0x0c_006258C0(); virtual void vfn_0x10_006258C0();
 	virtual void vfn_0x14_006258C0(); virtual void vfn_0x18_006258C0(); virtual void vfn_0x1c_006258C0(); virtual void vfn_0x20_006258C0(); virtual void vfn_0x24_006258C0();
 	virtual void vfn_0x28_006258C0(); virtual void vfn_0x2c_006258C0(); virtual void vfn_0x30_006258C0();
 	virtual uint32_t GetTextureId(int pieceId, uint8_t *rotation);    // +0x34
-};
-
-struct tCellInfo_006258C0
-{
-	int x, z;
-	uint32_t networkFlags;
-	cISC4NetworkOccupant_006258C0 *occupant;
-	bool b0x10;
-	int i0x14;
-	uint32_t edgeFlags[13];
-	int i0x4c;
-	bool b0x50;
-	bool b0x51;
-	uint8_t b0x52[4];
-	bool raised;                 // +0x56
-	float heights[4];            // +0x58
-	char pad_0x68[0x40];
-	int cornerHeights[4];        // +0xa8
-
-	bool HasNetwork(int network) const { return (networkFlags >> network) & 1; }
 };
 
 struct tPlacedTile_006258C0 { int i0x0; uint8_t rotationFlags; };
@@ -114,83 +53,39 @@ struct tIntersectionInfo_006258C0       // value of the map at 0xB452B0
 };
 typedef std::hash_map<uint32_t, tIntersectionInfo_006258C0> IntersectionMap_006258C0;
 
-struct tPlacedIntersection_006258C0
-{
-	uint32_t key;
-	int x, z;
-	char pad_0x0c[0x1c - 0x0c];
-	std::vector<uint32_t> cellKeys;                   // +0x1c
-};
-
-struct cSC4NetworkPreview_006258C0
-{
-	void AddTexturedSelection(int *pos, uint32_t color, float *heights, cGZPersistResourceKey *key, int rotation, char flip, uint32_t offset, int a);   // 0x620BC0
-	void AddUntexturedSelection(int *pos, uint32_t color, float *heights, uint32_t offset, int a);                                               // 0x620820
-};
-
-struct cSC4NetworkTypeInfo_006258C0 { char pad_0x00[0xc]; uint32_t resourceGroup; char pad_0x10[0x114 - 0x10]; };
-extern cSC4NetworkTypeInfo_006258C0 gNetworkTypes_006258C0[13];         // 0xB452C8
+extern cSC4NetworkTypeInfo gNetworkTypes_006258C0[13];         // 0xB452C8
 extern const uint32_t gNetworkFlags_006258C0[13];              // 0xAA835C
-extern const uint32_t gNetworkOffsets_006258C0[13];            // 0xAA83F0
+extern const float gNetworkOffsets_006258C0[13];            // 0xAA83F0
 extern cIGZResourceManager_006258C0 *gResourceManager_006258C0;         // 0xB43CA8
-extern cIOccupantManager_006258C0 *gOccupantManager_006258C0;           // 0xB43D0C
-inline cIOccupantManager_006258C0 *OccupantManager_006258C0() { return gOccupantManager_006258C0; }
+extern cISC4OccupantManager *gOccupantManager_006258C0;           // 0xB43D0C
+inline cISC4OccupantManager *OccupantManager_006258C0() { return gOccupantManager_006258C0; }
 extern IntersectionMap_006258C0 gIntersections_006258C0;                // 0xB452B0
 cINetworkManager_006258C0 *GetNetworkManager_006258C0();                // 0x602680
 
-struct cSC4NetworkTool_006258C0
+inline bool HasNetwork_006258C0(const cSC4NetworkCellInfo *info, int network)
 {
-	virtual void vfn_0x00_006258C0(); virtual void vfn_0x04_006258C0(); virtual void vfn_0x08_006258C0(); virtual void vfn_0x0c_006258C0(); virtual void vfn_0x10_006258C0();
-	virtual void vfn_0x14_006258C0(); virtual void vfn_0x18_006258C0(); virtual void vfn_0x1c_006258C0(); virtual void vfn_0x20_006258C0(); virtual void vfn_0x24_006258C0();
-	virtual void vfn_0x28_006258C0(); virtual void vfn_0x2c_006258C0(); virtual void vfn_0x30_006258C0(); virtual void vfn_0x34_006258C0(); virtual void vfn_0x38_006258C0();
-	virtual void vfn_0x3c(); virtual void vfn_0x40_006258C0(); virtual void vfn_0x44_006258C0(); virtual void vfn_0x48_006258C0(); virtual void vfn_0x4c_006258C0();
-	virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58_006258C0(); virtual void vfn_0x5c_006258C0(); virtual void vfn_0x60_006258C0();
-	virtual void vfn_0x64_006258C0(); virtual void vfn_0x68(); virtual void vfn_0x6c_006258C0(); virtual void vfn_0x70_006258C0(); virtual void vfn_0x74_006258C0();
-	virtual void vfn_0x78_006258C0(); virtual void vfn_0x7c_006258C0(); virtual void vfn_0x80_006258C0(); virtual void vfn_0x84_006258C0(); virtual void vfn_0x88_006258C0();
-	virtual void vfn_0x8c_006258C0(); virtual void vfn_0x90_006258C0(); virtual void vfn_0x94_006258C0(); virtual void vfn_0x98_006258C0(); virtual void vfn_0x9c_006258C0();
-	virtual void vfn_0xa0_006258C0(); virtual void vfn_0xa4_006258C0(); virtual void vfn_0xa8_006258C0(); virtual void vfn_0xac_006258C0(); virtual void vfn_0xb0_006258C0();
-	virtual void vfn_0xb4_006258C0(); virtual void vfn_0xb8_006258C0(); virtual void vfn_0xbc_006258C0(); virtual void vfn_0xc0(); virtual void vfn_0xc4_006258C0();
-	virtual void vfn_0xc8_006258C0(); virtual void vfn_0xcc(); virtual void vfn_0xd0_006258C0(); virtual void vfn_0xd4_006258C0(); virtual void vfn_0xd8_006258C0();
-	virtual void vfn_0xdc_006258C0(); virtual void vfn_0xe0_006258C0(); virtual void vfn_0xe4_006258C0();
-	virtual void vfn_0xe8_006258C0(tCellInfo_006258C0 *info, const tSolvedCell *cell);
-	virtual void vfn_0xec_006258C0(); virtual void vfn_0xf0_006258C0(); virtual void vfn_0xf4_006258C0(); virtual void vfn_0xf8_006258C0(); virtual void vfn_0xfc_006258C0();
-	virtual void vfn_0x100_006258C0(); virtual void vfn_0x104_006258C0(); virtual void vfn_0x108_006258C0(); virtual void vfn_0x10c_006258C0(); virtual void vfn_0x110_006258C0();
-	virtual void vfn_0x114(); virtual void vfn_0x118(); virtual void vfn_0x11c_006258C0();
-	virtual void vfn_0x120_006258C0(tCellInfo_006258C0 *info, const tSolvedCell *cell, std::list<cISC4NetworkOccupant_006258C0 *> *occupants);
-	virtual float GetCornerHeight_006258C0(int height);        // +0x124
+	return (info->networkFlags >> network) & 1;
+}
 
-	char pad_0x04[0x50 - 0x04];
-	bool b0x50;
-	char pad_0x51[0xcc - 0x51];
-	std::vector<tPlacedIntersection_006258C0> intersections;   // +0xcc
-	char pad_0xd8[0xfc - 0xd8];
-	int pieceIdBase;                                  // +0xfc
-	char pad_0x100[0x1f0 - 0x100];
-	cSC4NetworkPreview_006258C0 *preview;                      // +0x1f0
-
-	tCellInfo_006258C0 *GetCellInfo_006258C0(uint32_t cellKey);         // 0x633220
-	bool FindPiece_006258C0(int *pos, int network, int *pieceId, uint8_t *rotation, uint8_t *flip);   // 0x633FA0
-	__forceinline void UpdateHeights_006258C0(tCellInfo_006258C0 *info)
-	{
-		int offset = info->raised ? 100000 : 0;
-		for (int i = 0; i < 4; ++i)
-			info->heights[i] = GetCornerHeight_006258C0(info->cornerHeights[i] + offset);
-	}
-	void InsertOccupantsForSolvedCells(std::vector<tSolvedCell> &cells, std::list<cISC4NetworkOccupant_006258C0 *> *occupants, bool previewOnly);
-};
+__forceinline void UpdateHeights_006258C0(cSC4NetworkTool *tool, cSC4NetworkCellInfo *info)
+{
+	int offset = info->isRaised ? 100000 : 0;
+	for (int i = 0; i < 4; ++i)
+		info->heights[i] = tool->GetNetworkVertexHt(info->vertices[i] + offset);
+}
 
 #pragma code_seg(".text$006258C0")
-void cSC4NetworkTool_006258C0::InsertOccupantsForSolvedCells(std::vector<tSolvedCell> &cells, std::list<cISC4NetworkOccupant_006258C0 *> *occupants, bool previewOnly)
+void cSC4NetworkTool::InsertOccupantsForSolvedCells(std::vector<tSolvedCell> &cells, std::list<cISC4NetworkOccupant *> *occupants, bool previewOnly)
 {
-	if (b0x50 && !previewOnly)
+	if (isPlacing && !previewOnly)
 	{
 		for (std::vector<tSolvedCell>::iterator cell = cells.begin(), last = cells.end(); cell != last; ++cell)
 		{
-			tCellInfo_006258C0 *info = GetCellInfo_006258C0(cell->cellKey);
+			cSC4NetworkCellInfo *info = GetCellInfo(cell->cellKey);
 			if (info)
 			{
-				cISC4NetworkOccupant_006258C0 *occupant = info->occupant;
-				info->b0x51 = true;
+				cISC4NetworkOccupant *occupant = info->occupant;
+				info->isExisting = true;
 				if (occupant && occupant->HasNetworkFlag(0x200000))
 				{
 					uint32_t value = 0;
@@ -200,7 +95,7 @@ void cSC4NetworkTool_006258C0::InsertOccupantsForSolvedCells(std::vector<tSolved
 					{
 						if (info->networkFlags & gNetworkFlags_006258C0[network])
 						{
-							value = info->edgeFlags[network];
+							value = info->edges[network].edges;
 							occupant->SetEdgeTypesFlag(network, value);
 							cGZPersistResourceKey key;
 							key.type = 0x6534284a;
@@ -216,39 +111,39 @@ void cSC4NetworkTool_006258C0::InsertOccupantsForSolvedCells(std::vector<tSolved
 						}
 					}
 					uint32_t firstId, secondId;
-					bool same = occupant->GetConnectionNodeEdgeTypes(&firstId, &secondId) && value == secondId;
-					occupant->SetQuadDraw(cell->pieceId, occupant->vfn_0x3c() ? occupant->vfn_0x68() : cell->rotation);
+					bool same = occupant->GetConnectionNodeEdgeTypes(firstId, secondId) && value == secondId;
+					occupant->SetQuadDraw(cell->pieceId, occupant->GetConnectionPathIDOverride() ? occupant->GetRotationAndFlip() : cell->rotation);
 					occupant->SetNetworkFlag(0x8000000);
 					occupant->ClearNetworkFlag(0x2000000);
 					occupant->ClearNetworkFlag(0x4000000);
-					if (!occupant->vfn_0x3c())
+					if (!occupant->GetConnectionPathIDOverride())
 					{
 						if (released)
-							occupant->vfn_0xcc(cell->pieceId);
+							occupant->SetPathIDOverride(cell->pieceId);
 						else
-							occupant->vfn_0xcc(0);
+							occupant->SetPathIDOverride(0);
 					}
-					OccupantManager_006258C0()->vfn_0x54(occupant->vfn_0xc0(), 0, 0);
-					occupant->vfn_0x50(false);
-					OccupantManager_006258C0()->vfn_0x50(occupant->vfn_0xc0(), 0);
-					occupant->vfn_0x50(same);
+					OccupantManager_006258C0()->RemoveOccupant(occupant->AsOccupant(), 0, 0);
+					occupant->SetUsable(false);
+					OccupantManager_006258C0()->InsertOccupant(occupant->AsOccupant(), 0);
+					occupant->SetUsable(same);
 				}
 				else if (occupant && occupant->HasNetworkFlag(0x400000))
 				{
-					if (info->HasNetwork(10))
+					if (HasNetwork_006258C0(info, 10))
 					{
-						bool current = occupant->vfn_0x114();
-						bool wanted = info->b0x50;
+						uint8_t current = occupant->GetOneWayDirections();
+						uint8_t wanted = info->oneWayDirections;
 						if (current != wanted)
 						{
-							occupant->vfn_0x118(wanted);
-							occupant->vfn_0x50(false);
-							occupant->vfn_0x50(true);
+							occupant->SetOneWayDirections(wanted);
+							occupant->SetUsable(false);
+							occupant->SetUsable(true);
 						}
 					}
 				}
 				else
-					vfn_0x120_006258C0(info, &*cell, occupants);
+					InsertNetworkOccupant(*info, *cell, occupants);
 			}
 		}
 	}
@@ -256,48 +151,48 @@ void cSC4NetworkTool_006258C0::InsertOccupantsForSolvedCells(std::vector<tSolved
 	{
 		for (std::vector<tSolvedCell>::iterator cell = cells.begin(), last = cells.end(); cell != last; ++cell)
 		{
-			tCellInfo_006258C0 *info = GetCellInfo_006258C0(cell->cellKey);
+			cSC4NetworkCellInfo *info = GetCellInfo(cell->cellKey);
 			if (info)
 			{
-				UpdateHeights_006258C0(info);
+				UpdateHeights_006258C0(this, info);
 				if (!previewOnly)
-					info->b0x51 = true;
-				vfn_0xe8_006258C0(info, &*cell);
+					info->isExisting = true;
+				AddCellPreview(*info, *cell);
 			}
 		}
-		std::vector<tPlacedIntersection_006258C0>::iterator placed = intersections.begin(), lastPlaced = intersections.end();
+		std::vector<tIntersection>::iterator placed = intersections.begin(), lastPlaced = intersections.end();
 		cINetworkManager_006258C0 *manager = GetNetworkManager_006258C0();
 		for (; placed != lastPlaced; ++placed)
 		{
 			IntersectionMap_006258C0::iterator found;
-			found = gIntersections_006258C0.find(placed->key);
+			found = gIntersections_006258C0.find(placed->ruleId);
 			tIntersectionInfo_006258C0 *intersection = found == gIntersections_006258C0.end() ? 0 : &(*found).second;
 			cGZPersistResourceKey key;
 			key.type = 0x7ab50e44;
 			key.group = 0x1abe787d;
-			for (std::vector<uint32_t>::iterator cellKey = placed->cellKeys.begin(), lastKey = placed->cellKeys.end(); cellKey != lastKey; ++cellKey)
+			for (std::vector<unsigned long>::iterator cellKey = placed->cellKeys.begin(), lastKey = placed->cellKeys.end(); cellKey != lastKey; ++cellKey)
 			{
-				tCellInfo_006258C0 *info = GetCellInfo_006258C0(*cellKey);
+				cSC4NetworkCellInfo *info = GetCellInfo(*cellKey);
 				if (info)
 				{
-					UpdateHeights_006258C0(info);
+					UpdateHeights_006258C0(this, info);
 					if (!previewOnly)
-						info->b0x51 = true;
+						info->isExisting = true;
 					tPlacedTile_006258C0 *tile = intersection->GetTile(info->x - intersection->originX - placed->x, info->z - intersection->originZ - placed->z);
-					if (tile && info->i0x4c)
+					if (tile && info->combinedEdges.edges)
 					{
 						for (int network = 0; network < 13; ++network)
 						{
-							if (info->edgeFlags[network])
+							if (info->edges[network].edges)
 							{
-								int pos[2] = { info->x, info->z };
+								SC4Point<int32_t> pos(info->x, info->z);
 								uint8_t rotation = tile->rotationFlags & 3;
-								uint8_t flip = tile->rotationFlags >> 7;
-								int pieceId;
-								if (FindPiece_006258C0(pos, network, &pieceId, &rotation, &flip))
+								bool flip = tile->rotationFlags >> 7;
+								uint32_t pieceId;
+								if (SolveMultiTypeSeparation(pos, network, pieceId, rotation, flip))
 								{
-									key.instance = manager->GetTextureId(pieceIdBase + pieceId, &rotation);
-									preview->AddTexturedSelection(pos, 0xff0000ff, info->heights, &key, rotation, flip, gNetworkOffsets_006258C0[network], 0);
+									key.instance = manager->GetTextureId(supportVariation + pieceId, &rotation);
+									preview->AddTexturedSelection(pos, 0xff0000ff, info->heights, key, rotation, flip, gNetworkOffsets_006258C0[network], 0);
 								}
 								else
 									preview->AddUntexturedSelection(pos, 0xff8080ff, info->heights, gNetworkOffsets_006258C0[network], 0);

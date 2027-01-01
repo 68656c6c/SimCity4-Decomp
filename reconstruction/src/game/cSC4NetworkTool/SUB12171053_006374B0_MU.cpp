@@ -1,232 +1,100 @@
-// cSC4NetworkTool::ComputeReferencePlaneForVertexMovement: the plane through the end corners of two
-// runs of network cells. A height of zero or less is replaced by the terrain height at that end.
-#include <vector>
+// cSC4NetworkTool::GetElevationForReferencePlaneVertex and ComputeReferencePlaneForVertexMovement
+#include <list>
+#include "cGZAllocatorServiceSTLAllocator.h"
+#include "cISC4LotManager.h"
+#include "cISC4NetworkOccupant.h"
+#include "cISC4Occupant.h"
+#include "cISC4OccupantManager.h"
+#include "cISTETerrain.h"
 #include "cS3DVector3.h"
+#include "cSC4NetworkTool.h"
 #include "tCellPoint.h"
-
-struct cS3DPlane { float a, b, c, d; };
-
-struct tCellRun_00637780 { int first, last, type; };
 
 extern const int kEndCornersA_00AA8AE0[8][2];
 extern const int kEndCornersB_00AA8AA0[8][2];
+void TriangleToPlaneEquation_00637780(const cS3DVector3* p0, const cS3DVector3* p1, const cS3DVector3* p2, float* plane);
 
-void TriangleToPlaneEquation_00637780(const cS3DVector3* p0, const cS3DVector3* p1, const cS3DVector3* p2, cS3DPlane* plane);
-
-typedef unsigned int uint;
-struct Alloc { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void* Allocate(uint); virtual void Free(void*); };
-struct Fw_00637780 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual void Get(uint, uint, void*); };
-extern Alloc* DAT_00b207e4_00637780;
-Fw_00637780* FUN_008793ec_00637780();
-struct SP_00637780 { void* p; void FUN_00411870(); };
-struct LNode__00637780 { LNode__00637780* next; LNode__00637780* prev; };
-struct List_00637780 { LNode__00637780* head; void FUN_00413e60(); void FUN_00413fe0(); };
-struct Q_00637780 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20();
-    virtual char s9(int); };
-struct Rc_00637780 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); };
-struct Occ_00637780 { virtual void QI(uint, Q_00637780**); virtual void vfn_0x04(); virtual void Release(); };
-struct Grid44_00637780 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual float s12(uint); };
-struct Map4c_00637780 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-    virtual void vfn_0x60(); virtual void vfn_0x64();
-    virtual void s26(uint, uint, void*, float*); };
-struct Map48_00637780 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58(); virtual void vfn_0x5c();
-    virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68(); virtual void vfn_0x6c();
-    virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78(); virtual void vfn_0x7c();
-    virtual char s32(Occ_00637780**, uint, uint, int); };
-struct HNode_00637780 { HNode_00637780* next; uint key; };
-extern int DAT_00aa8a7c_00637780[4];
-extern int DAT_00aa8a8c_00637780[4];
-__forceinline Alloc* GetAlloc_00637780(void** sp) {
-    Alloc* a = DAT_00b207e4_00637780;
-    if (a == 0) {
-        *sp = 0;
-        Fw_00637780* f = FUN_008793ec_00637780();
-        if (f) f->Get(0x3ae4bea3, 0x3ae4beab, sp);
-        DAT_00b207e4_00637780 = (Alloc*)*sp;
-        ((SP_00637780*)sp)->FUN_00411870();
-        a = DAT_00b207e4_00637780;
-    }
-    return a;
-}
-class cSC4NetworkTool;
-struct HIt_00637780 { HNode_00637780* cur; cSC4NetworkTool* ht; HIt_00637780(HNode_00637780* c, cSC4NetworkTool* h) : cur(c), ht(h) {} bool operator==(const HIt_00637780& o) const { return cur == o.cur; } };
-
-class cSC4NetworkTool
-{
-public:
-    void ComputeReferencePlaneForVertexMovement(cS3DPlane* plane, int firstRun, int lastRun, float firstHeight, float lastHeight);
-    void GetElevationForReferencePlaneVertex(int vertex, float& elevation, bool& fixed);
-
-    __forceinline HIt_00637780 Find(uint key) {
-        HNode_00637780* n;
-        for (n = b[key % (uint)(e - b)]; n && n->key != key; n = n->next) {}
-        return HIt_00637780(n, this);
-    }
-    __forceinline HIt_00637780 End() { return HIt_00637780(0, this); }
-
-    char pad_0x00[0x44];
-    Grid44_00637780* g44;                        // 0x44
-    Map48_00637780* m48;                         // 0x48
-    Map4c_00637780* m4c;                         // 0x4c
-    char pad_0x50[0x54 - 0x50];
-    std::vector<tCellRun_00637780> mRuns;        // 0x54
-    std::vector<tCellPoint> mCells;     // 0x60
-    char pad_0x6c[0x74 - 0x6c];
-    int mFirstRun;                      // 0x74
-    int field_0x78;
-    int mDirection;                     // 0x7c
-    int mPreviousDirection;             // 0x80
-    char pad_0x84[0xa8 - 0x84];
-    HNode_00637780** b;                          // 0xa8
-    HNode_00637780** e;                          // 0xac
-    char pad_0xb0[0x238 - 0xb0];
-    float mCellSize;                    // 0x238
-    char pad_0x23c[0x240 - 0x23c];
-    uint w;                             // 0x240
-    uint h;                             // 0x244
-    uint mVertexStride;                 // 0x248
-    char pad_0x24c[0x360 - 0x24c];
-    int f360;                           // 0x360
-    int f364;                           // 0x364
-};
+extern int DAT_00aa8a7c_00637780[4];   // z step to the cells around a vertex
+extern int DAT_00aa8a8c_00637780[4];   // x step
 
 #pragma code_seg(".text$006374B0")
-void cSC4NetworkTool::GetElevationForReferencePlaneVertex(int vertex, float& elevation, bool& fixed)
+// The height of the terrain at a vertex. It is fixed where a lot stands on it or where a network that is not solved again lies beside it.
+void cSC4NetworkTool::GetElevationForReferencePlaneVertex(int32_t vertex, float& elevation, bool& isFixed)
 {
-    uint z = 0;
-    LNode__00637780* head;
-    float ht;
-    int tmp;
-    int off;
-    uint x = (uint)vertex % mVertexStride;
-    z = (uint)vertex / mVertexStride;
-    fixed = false;
-    elevation = g44->s12(vertex);
-    m4c->s26(x, z, &tmp, &ht);
-    if (ht == 0.0f)
-    {
-        fixed = true;
-        return;
-    }
-
-    {
-        void* sp;
-        head = (LNode__00637780*)GetAlloc_00637780(&sp)->Allocate(0xc);
-    }
-    head->next = head;
-    head->prev = head;
-    {
-        List_00637780 lst;
-        lst.head = head;
-        for (off = 0; off < 0x10; off += 4)
-        {
-            uint cx =*(int*)((char*)DAT_00aa8a8c_00637780 + off) + x;
-            uint cz = *(int*)((char*)DAT_00aa8a7c_00637780 + off) + z;
-            if (cx < w)
-            {
-                if (cz < h)
-                {
-                    uint key = (cz << 16) + cx;
-                    if (Find(key) == End())
-                    {
-                        Occ_00637780* oc = 0;
-                        if (m48->s32(&oc, cx, cz, f364))
-                        {
-                            Q_00637780* q = 0;
-                            oc->QI(0xa821ef94, &q);
-                            if (q->s9(f360))
-                            {
-                                fixed = true;
-                                if (q)
-                                {
-                                    ((Rc_00637780*)q)->Release();
-                                }
-                                if (oc)
-                                {
-                                    oc->Release();
-                                }
-                                lst.FUN_00413fe0();
-                                return;
-                            }
-                            if (q)
-                            {
-                                ((Rc_00637780*)q)->Release();
-                            }
-                        }
-                        if (oc)
-                        {
-                            oc->Release();
-                        }
-                    }
-                }
-            }
-        }
-        lst.FUN_00413e60();
-    }
-    {
-        void* sp2;
-        GetAlloc_00637780(&sp2)->Free(head);
-    }
-    return;
+	uint32_t x = (uint32_t)vertex % vertexCountX;
+	uint32_t z = (uint32_t)vertex / vertexCountX;
+	isFixed = false;
+	elevation = terrain->GetAltitude(vertex);
+	float lowest, highest;
+	lotManager->GetLotVertexAltitudeAdjustmentRange(x, z, lowest, highest);
+	if (highest == 0.0f)
+	{
+		isFixed = true;
+		return;
+	}
+	std::list<cISC4Occupant *, cGZAllocatorServiceSTLAllocator<cISC4Occupant *> > unused;
+	for (int i = 0; i < 4; ++i)
+	{
+		uint32_t cellX = DAT_00aa8a8c_00637780[i] + x;
+		uint32_t cellZ = DAT_00aa8a7c_00637780[i] + z;
+		if (cellX < cellCountX && cellZ < cellCountZ)
+		{
+			unsigned long cellKey = (cellZ << 16) + cellX;
+			if (cellsToBeSolved.find(cellKey) == cellsToBeSolved.end())
+			{
+				cRZAutoRefCount<cISC4Occupant> occupant;
+				if (occupantManager->GetFirstOccupantByStandardCityCell(*occupant.AsPPObj(), cellX, cellZ, networkFilter))
+				{
+					cRZAutoRefCount<cISC4NetworkOccupant> network;
+					occupant->QueryInterface(0xa821ef94, network.AsPPVoid());
+					if (network->HasAnyNetworkFlag(filterNetworks))
+					{
+						isFixed = true;
+						return;
+					}
+				}
+			}
+		}
+	}
 }
+
 #pragma code_seg(".text$00637780")
-void cSC4NetworkTool::ComputeReferencePlaneForVertexMovement(cS3DPlane* plane, int firstRun, int lastRun, float firstHeight, float lastHeight)
+// The plane (a, b, c, d) through the end corners of two steps of the network. A height of zero or less is replaced by the terrain height at that end.
+void cSC4NetworkTool::ComputeReferencePlaneForVertexMovement(float *plane, int32_t firstStep, int32_t lastStep, float firstHeight, float lastHeight)
 {
-    int firstCell = mRuns[firstRun].first;
-    int lastCell = mRuns[lastRun].first;
-    int direction = mFirstRun > 0 ? mDirection : mPreviousDirection;
+    int firstCell = steps[firstStep].first;
+    int lastCell = steps[lastStep].first;
+    int direction = straightStepCount > 0 ? majorDirection : minorDirection;
     int opposite = (direction + 4) % 8;
-    const tCellPoint& start = mCells[firstCell];
-    const tCellPoint& end = mCells[lastCell];
+    const SC4Point<uint32_t>& start = draggedCells[firstCell];
+    const SC4Point<uint32_t>& end = draggedCells[lastCell];
     tCellPoint startCorners[2], endCorners[2];
     bool fixed = false;
 
     startCorners[0].x = kEndCornersA_00AA8AE0[direction][0] + start.x;
-    startCorners[0].z = kEndCornersA_00AA8AE0[direction][1] + start.z;
+    startCorners[0].z = kEndCornersA_00AA8AE0[direction][1] + start.y;
     startCorners[1].x = kEndCornersB_00AA8AA0[direction][0] + start.x;
-    startCorners[1].z = kEndCornersB_00AA8AA0[direction][1] + start.z;
+    startCorners[1].z = kEndCornersB_00AA8AA0[direction][1] + start.y;
     endCorners[0].x = kEndCornersA_00AA8AE0[opposite][0] + end.x;
-    endCorners[0].z = kEndCornersA_00AA8AE0[opposite][1] + end.z;
+    endCorners[0].z = kEndCornersA_00AA8AE0[opposite][1] + end.y;
     endCorners[1].x = kEndCornersB_00AA8AA0[opposite][0] + end.x;
-    endCorners[1].z = kEndCornersB_00AA8AA0[opposite][1] + end.z;
+    endCorners[1].z = kEndCornersB_00AA8AA0[opposite][1] + end.y;
 
     cS3DVector3 points[4];
     for (int side = 0; side < 2; ++side)
     {
-        points[side].x = startCorners[side].x * mCellSize;
-        points[side].z = startCorners[side].z * mCellSize;
-        points[side + 2].x = endCorners[side].x * mCellSize;
-        points[side + 2].z = endCorners[side].z * mCellSize;
+        points[side].x = startCorners[side].x * cellSize;
+        points[side].z = startCorners[side].z * cellSize;
+        points[side + 2].x = endCorners[side].x * cellSize;
+        points[side + 2].z = endCorners[side].z * cellSize;
     }
 
     float elevationB, elevationA;
     float startHeight, endHeight;
     if (firstHeight <= 0.0f)
     {
-        int vertexA = (int)mVertexStride * startCorners[0].z + startCorners[0].x;
-        int vertexB = (int)mVertexStride * startCorners[1].z + startCorners[1].x;
+        int vertexA = (int)vertexCountX * startCorners[0].z + startCorners[0].x;
+        int vertexB = (int)vertexCountX * startCorners[1].z + startCorners[1].x;
         GetElevationForReferencePlaneVertex(vertexA, elevationA, fixed);
         if (fixed)
             startHeight = elevationA;
@@ -244,8 +112,8 @@ void cSC4NetworkTool::ComputeReferencePlaneForVertexMovement(cS3DPlane* plane, i
 
     if (lastHeight <= 0.0f)
     {
-        int vertexA = (int)mVertexStride * endCorners[0].z + endCorners[0].x;
-        int vertexB = (int)mVertexStride * endCorners[1].z + endCorners[1].x;
+        int vertexA = (int)vertexCountX * endCorners[0].z + endCorners[0].x;
+        int vertexB = (int)vertexCountX * endCorners[1].z + endCorners[1].x;
         GetElevationForReferencePlaneVertex(vertexA, elevationA, fixed);
         if (fixed)
             endHeight = elevationA;
@@ -265,11 +133,11 @@ void cSC4NetworkTool::ComputeReferencePlaneForVertexMovement(cS3DPlane* plane, i
     points[1].y = startHeight;
     points[2].y = endHeight;
     points[3].y = endHeight;
-    if (firstRun == lastRun && firstRun >= mFirstRun)
+    if (firstStep == lastStep && firstStep >= straightStepCount)
     {
-        plane->a = plane->c = 0.0f;
-        plane->b = 1.0f;
-        plane->d = -startHeight;
+        plane[0] = plane[2] = 0.0f;
+        plane[1] = 1.0f;
+        plane[3] = -startHeight;
         return;
     }
     TriangleToPlaneEquation_00637780(&points[0], &points[1], &points[2], plane);

@@ -2,26 +2,7 @@
 #include <map>
 #include <hash_set>
 #include <algorithm>
-#include "tSolvedCell.h"
-struct tCellInfo_00634820
-{
-	int x, z;
-	uint32_t networkFlags;            // +0x08
-	char pad_0x0c[0xc];
-	uint32_t edgeFlags[13];           // +0x18
-	int i0x4c;
-	uint8_t openCorners;              // +0x50
-	char pad_0x51[5];
-	bool raised;                      // +0x56
-	char pad_0x57[0xb8 - 0x57];
-	uint32_t solvedIndex;             // +0xb8
-	void UpdateEdges();               // 0x00647830
-};
-struct tNetworkCell_00634820
-{
-	uint32_t x, z, networkFlags;
-	tNetworkCell_00634820(uint32_t cellX, uint32_t cellZ, uint32_t flags) : x(cellX), z(cellZ), networkFlags(flags) {}
-};
+#include "cSC4NetworkTool.h"
 struct tPlacedPiece_00634820 { uint32_t pieceId; uint8_t rotation; };
 struct EdgePair_00634820
 {
@@ -49,8 +30,7 @@ struct PieceTable_00634820
 typedef std::pair<int, int> NetworkPair_00634820;
 typedef std::map<NetworkPair_00634820, PieceTable_00634820> IntersectionTable_00634820;
 extern IntersectionTable_00634820 gIntersectionPieces_00634820;                         // 0x00B460DC
-struct tNetworkTypeInfo_00634820 { char pad_0x00[0xfc]; uint32_t compatibleTypes; char pad_0x100[0x14]; };
-extern tNetworkTypeInfo_00634820 gNetworkTypes_00634820[13];                            // 0x00B452C8
+extern cSC4NetworkTypeInfo gNetworkTypes_00634820[13];                            // 0x00B452C8
 extern const uint32_t gNetworkFlags_00634820[13];                              // 0x00AA89C4
 extern const int gNetworkPriority_00634820[13];                                // 0x00AA8A18
 int FirstNetworkType_00634820(uint32_t networkFlags);                          // 0x00623E60
@@ -75,34 +55,26 @@ __forceinline uint8_t UsedSides_00634820(uint32_t edges)
 {
 	return (uint8_t)(((((edges & 0x03030303) + 0x03030303) & 0x04040404) * 0xc30c30) >> 24);
 }
-class cSC4NetworkTool_00634820
+__forceinline void AddSolution_00634820(cSC4NetworkTool *tool, cSC4NetworkCellInfo *info, unsigned long key, const tPlacedPiece_00634820 &piece, uint32_t flags, std::vector<uint32_t> &solved)
 {
-public:
-	tCellInfo_00634820 *GetCell_00634820(uint32_t cellKey);                             // 0x00633220
-	void SolveMultiTypeIntersections(const CellSet_00634820 &cells, std::vector<uint32_t> &solved, int network);
-	__forceinline void AddSolution_00634820(tCellInfo_00634820 *info, unsigned long key, const tPlacedPiece_00634820 &piece, uint32_t flags, std::vector<uint32_t> &solved)
-	{
-		tSolvedCell solution;
-		solution.rotation = piece.rotation;
-		solution.cellKey = key;
-		solution.pieceId = piece.pieceId;
-		info->solvedIndex = solvedCells.size();
-		solvedCells.push_back(solution);
-		solved.push_back(key);
-		intersections.push_back(tNetworkCell_00634820(key & 0xffff, key >> 16, flags));
-	}
-	char pad_0x00[8];
-	std::vector<tNetworkCell_00634820> intersections;                          // +0x08
-	char pad_0x14[0x84];
-	std::vector<tSolvedCell> solvedCells;                             // +0x98
-};
+	tSolvedCell solution;
+	solution.rotation = piece.rotation;
+	solution.cellKey = key;
+	solution.pieceId = piece.pieceId;
+	info->solvedIndex = tool->solvedCells.size();
+	tool->solvedCells.push_back(solution);
+	solved.push_back(key);
+	cSC4NetworkTool::tChangedCell changed = { key & 0xffff, key >> 16, flags };
+	tool->changedCells.push_back(changed);
+}
+
 #pragma code_seg(".text$00634820")
-void cSC4NetworkTool_00634820::SolveMultiTypeIntersections(const CellSet_00634820 &cells, std::vector<uint32_t> &solved, int network)
+void cSC4NetworkTool::SolveMultiTypeIntersections(const CellSet_00634820 &cells, std::vector<uint32_t> &solved, int32_t network)
 {
 	for (CellSet_00634820::const_iterator cell = cells.begin(); cell != cells.end(); ++cell)
 	{
 		unsigned long key = *cell;
-		tCellInfo_00634820 *info = GetCell_00634820(key);
+		cSC4NetworkCellInfo *info = GetCellInfo(key);
 		uint32_t flags = info->networkFlags;
 		uint32_t others = (flags - 1) & flags;
 		uint32_t firstFlag = others ^ flags;
@@ -120,9 +92,9 @@ void cSC4NetworkTool_00634820::SolveMultiTypeIntersections(const CellSet_0063482
 				types[0] = first;
 				types[1] = second;
 				types[2] = FirstNetworkType_00634820(more);
-				edges[0] = info->edgeFlags[types[0]];
-				edges[1] = info->edgeFlags[types[1]];
-				edges[2] = info->edgeFlags[types[2]];
+				edges[0] = info->edges[types[0]].edges;
+				edges[1] = info->edges[types[1]].edges;
+				edges[2] = info->edges[types[2]].edges;
 				int i, j, type;
 				for (i = 0; i < 3; ++i)
 				{
@@ -138,33 +110,33 @@ void cSC4NetworkTool_00634820::SolveMultiTypeIntersections(const CellSet_0063482
 				break;
 			remove:
 				info->networkFlags &= ~gNetworkFlags_00634820[type];
-				info->edgeFlags[type] = 0;
-				info->UpdateEdges();
+				info->edges[type].edges = 0;
+				info->RecomputeEdgesFromAllTypes();
 				if (type == kCornerNetwork)
-					info->openCorners = 0;
+					info->oneWayDirections = 0;
 				flags = info->networkFlags;
 				others = (flags - 1) & flags;
 				firstFlag = others ^ flags;
 				continue;
 			}
-			if (info->raised)
+			if (info->isRaised)
 				break;
 			if (GivesWay_00634820(first, second, network))
 			{
 				std::swap(first, second);
 				std::swap(firstFlag, others);
 			}
-			uint32_t firstEdges = info->edgeFlags[first];
-			uint32_t secondEdges = info->edgeFlags[second];
+			uint32_t firstEdges = info->edges[first].edges;
+			uint32_t secondEdges = info->edges[second].edges;
 			if (EdgesCoincide_00634820(secondEdges, firstEdges))
 			{
-				if (gNetworkTypes_00634820[first].compatibleTypes & (1 << second))
+				if (gNetworkTypes_00634820[first].crossableNetworks & (1 << second))
 				{
-					info->edgeFlags[second] = 0;
-					info->UpdateEdges();
+					info->edges[second].edges = 0;
+					info->RecomputeEdgesFromAllTypes();
 					info->networkFlags = firstFlag;
 					if (second == kCornerNetwork)
-						info->openCorners = 0;
+						info->oneWayDirections = 0;
 				}
 				break;
 			}
@@ -178,18 +150,18 @@ void cSC4NetworkTool_00634820::SolveMultiTypeIntersections(const CellSet_0063482
 					secondEdges &= 0xff00ffff;
 				if ((firstEdges & 0x3000000) == (secondEdges & 0x3000000) && (secondEdges & 0x3000000))
 					secondEdges &= 0x00ffffff;
-				info->edgeFlags[second] = secondEdges;
-				info->UpdateEdges();
+				info->edges[second].edges = secondEdges;
+				info->RecomputeEdgesFromAllTypes();
 				if (second == kCornerNetwork)
-					info->openCorners &= UsedSides_00634820(secondEdges);
+					info->oneWayDirections &= UsedSides_00634820(secondEdges);
 			}
 			uint32_t blocked = 0;
 			for (int type = 0; type < 13; ++type)
 			{
 				if (gNetworkFlags_00634820[type] & kCornerTypes)
-					blocked |= info->edgeFlags[type];
+					blocked |= info->edges[type].edges;
 			}
-			info->openCorners &= ~UsedSides_00634820(blocked);
+			info->oneWayDirections &= ~UsedSides_00634820(blocked);
 			IntersectionTable_00634820::iterator table = first < second ? gIntersectionPieces_00634820.find(NetworkPair_00634820(first, second)) : gIntersectionPieces_00634820.find(NetworkPair_00634820(second, first));
 			if (table != gIntersectionPieces_00634820.end())
 			{
@@ -197,7 +169,7 @@ void cSC4NetworkTool_00634820::SolveMultiTypeIntersections(const CellSet_0063482
 				uint32_t highEdges = first < second ? secondEdges : firstEdges;
 				tPieceNode_00634820 *piece = table->second.Find(EdgePair_00634820(lowEdges, highEdges));
 				if (piece)
-					AddSolution_00634820(info, key, piece->piece, flags, solved);
+					AddSolution_00634820(this, info, key, piece->piece, flags, solved);
 			}
 			break;
 		}

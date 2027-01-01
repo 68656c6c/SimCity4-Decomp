@@ -1,4 +1,4 @@
-// cSC4NetworkTool_0062D450: completes the intersections under the dragged cells. The first rule
+// cSC4NetworkTool: completes the intersections under the dragged cells. The first rule
 // that fits a cell is shown with its preview effect and built if the player agrees.
 #include <math.h>
 #include <hash_map>
@@ -12,6 +12,7 @@
 #include "cISTETerrain.h"
 #include "cISC4BudgetSimulator.h"
 #include "cISC4City.h"
+#include "cSC4NetworkTool.h"
 
 #pragma intrinsic(sin, cos, fabs)
 
@@ -107,43 +108,11 @@ public:
 	virtual bool CreateVisualEffect(const char *name, void **effect);           // +0x1c
 };
 
-class cSC4NetworkWorldCache_0062D450
-{
-public:
-	void Clear();                                                      // 0x00647B20
-private:
-	char pad_0x00[0x28];
-};
-struct tToolCell_0062D450 { int x, z; int field_0x08; };
-
-class cSC4NetworkTool_0062D450
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual void Init();                                               // +0x0c
-	virtual void Shutdown();                                           // +0x10
-	virtual void vfn_0x14_0062D450(); virtual void vfn_0x18_0062D450(); virtual void vfn_0x1c_0062D450(); virtual void vfn_0x20_0062D450(); virtual void vfn_0x24_0062D450(); virtual void vfn_0x28_0062D450();
-	virtual void vfn_0x2c_0062D450(); virtual void vfn_0x30_0062D450(); virtual void vfn_0x34_0062D450(); virtual void vfn_0x38_0062D450(); virtual void vfn_0x3c_0062D450(); virtual void vfn_0x40_0062D450();
-	virtual void vfn_0x44_0062D450(); virtual void vfn_0x48_0062D450(); virtual void vfn_0x4c_0062D450();
-	virtual uint32_t GetCostOfSolution();                                        // +0x50
-	bool PlaceIntersection(int cellX, int cellZ, uint32_t ruleID, bool build);   // 0x0062CD50
-	void QueryUserForPotentialIntersections();
-
-private:
-	int pad_0x04;
-	std::vector<tToolCell_0062D450> mToolCells;                                 // +0x08
-	char pad_0x14[8];
-	cSC4NetworkWorldCache_0062D450 mWorldCache;                                 // +0x1c
-	cISTETerrain *mTerrain;                                            // +0x44
-};
-
 class cISC4NetworkManager_0062D450
 {
 public:
 	virtual void vfn_0x00_0062D450(); virtual void vfn_0x04_0062D450(); virtual void vfn_0x08_0062D450(); virtual void vfn_0x0c_0062D450(); virtual void vfn_0x10_0062D450();
-	virtual cSC4NetworkTool_0062D450 *GetNetworkTool(int type, bool flag);      // +0x14
+	virtual cSC4NetworkTool *GetNetworkTool(int type, bool flag);      // +0x14
 };
 cISC4NetworkManager_0062D450 *GetNetworkManager_0062D450();                              // 0x00602680
 
@@ -158,7 +127,7 @@ struct cIntRuleModel_0062D450
 class cIntRule_0062D450
 {
 public:
-	int CheckFit(int cellX, int cellZ, cSC4NetworkTool_0062D450 *tool_0062D450);         // 0x00609A00, 0: the rule fits
+	int CheckFit(int cellX, int cellZ, cSC4NetworkTool *tool_0062D450);         // 0x00609A00, 0: the rule fits
 
 	uint32_t id;
 	std::vector<cIntRuleModel_0062D450> models;     // +0x04
@@ -189,10 +158,10 @@ bool GetLocalizedText_0062D450(cRZString *text, uint32_t group, uint32_t id, int
 bool AskPlayer_0062D450(const cRZString &title, const cRZString &text, int, int);          // 0x0078DFF0
 
 #pragma code_seg(".text$0062D450")
-void cSC4NetworkTool_0062D450::QueryUserForPotentialIntersections()
+void cSC4NetworkTool::QueryUserForPotentialIntersections()
 {
-	std::vector<tToolCell_0062D450>::iterator cell = mToolCells.begin(), end = mToolCells.end();
-	mWorldCache.Clear();
+	std::vector<tChangedCell>::iterator cell = changedCells.begin(), end = changedCells.end();
+	worldCache.Clear();
 	for (; cell != end; ++cell)
 	{
 		// Both are assigned after their declaration: the binary keeps the end iterator as a two-word object in memory
@@ -200,7 +169,7 @@ void cSC4NetworkTool_0062D450::QueryUserForPotentialIntersections()
 		tIntRuleMap_0062D450::iterator it, last;
 		it = gIntRules_00B452B0_0062D450.begin();
 		last = gIntRules_00B452B0_0062D450.end();
-		cRZAutoRefCount<cSC4NetworkTool_0062D450> tool_0062D450(GetNetworkManager_0062D450()->GetNetworkTool(2, true));
+		cRZAutoRefCount<cSC4NetworkTool> tool_0062D450(GetNetworkManager_0062D450()->GetNetworkTool(2, true));
 		tool_0062D450->Init();
 		for (; it != last; ++it)
 		{
@@ -211,9 +180,9 @@ void cSC4NetworkTool_0062D450::QueryUserForPotentialIntersections()
 			int cellZ = cell->z;
 			if (rule.CheckFit(cellX, cellZ, tool_0062D450) != 0)
 				continue;
-			if (tool_0062D450->PlaceIntersection(cellX, cellZ, rule.id, false))
+			if (tool_0062D450->InsertIsolatedHighwayIntersection(cellX, cellZ, rule.id, false))
 			{
-				__int64 cost = tool_0062D450->GetCostOfSolution();
+				__int64 cost = static_cast<uint32_t>(tool_0062D450->GetCostOfSolution());
 				cISC4BudgetSimulator *budget = DAT_00b43cec_0062D450->GetBudgetSimulator();
 				if (budget->GetTotalFunds() >= cost)
 				{
@@ -228,7 +197,7 @@ void cSC4NetworkTool_0062D450::QueryUserForPotentialIntersections()
 							cS3DVector3_0062D450 position;
 							position.x = ((float)cellX + 0.5f) * 16.0f + model.x;
 							position.z = ((float)cellZ + 0.5f) * 16.0f + model.z;
-							position.y = mTerrain->GetAltitude((float)cellX, (float)cellZ);
+							position.y = terrain->GetAltitude((float)cellX, (float)cellZ);
 							transform.SetPosition(position);
 							cS3DMatrix3_0062D450 rotation;
 							rotation.SetIdentity();
@@ -246,7 +215,7 @@ void cSC4NetworkTool_0062D450::QueryUserForPotentialIntersections()
 						text = "## Intersection query string missing ##";
 					if (AskPlayer_0062D450(title, text, 0, 0))
 					{
-						tool_0062D450->PlaceIntersection(cellX, cellZ, rule.id, true);
+						tool_0062D450->InsertIsolatedHighwayIntersection(cellX, cellZ, rule.id, true);
 						budget->WithdrawFunds(cost);
 						cRZAutoRefCount<cISC4AudioManager_0062D450> audio_0062D450(DAT_00b43cb8_0062D450);
 						if (audio_0062D450)

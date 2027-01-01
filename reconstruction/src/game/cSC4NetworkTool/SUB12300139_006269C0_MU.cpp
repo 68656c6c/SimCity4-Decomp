@@ -1,68 +1,35 @@
 // cSC4NetworkTool::Init: loads the settings of the network type and prepares the tool, on first use only.
-// Class layout as in the integrated 0x0062F760 and 0x006278A0.
 #include <math.h>
 #include <vector>
 #include "cISC4LotManager.h"
-#include "gzcom.h"
-#include "cRZAutoRefCount.h"
 #include "cIGZMessageServer2.h"
-#include "cIGZMessageTarget2.h"
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISTETerrain.h"
+#include "cISC4OccupantFilter.h"
+#include "cISC4OccupantManager.h"
+#include "cSC4NetworkTool.h"
 #pragma intrinsic(tan)
 
-struct tBridgeType_006269C0                               // 0x178 bytes
-{
-	char pad_0x00[0x98];
-	bool field_0x98;
-	char pad_0x99[0x178 - 0x99];
-};
-struct tPlacementParams_006269C0                          // copied by 0x00626860
-{
-	tPlacementParams_006269C0 &operator=(const tPlacementParams_006269C0 &other);   // 0x00626860
-
-	float maxSlope;
-	char pad_0x04[0x18 - 4];
-	float maxSlopeAngle;                         // +0x18
-	char pad_0x1c[0xac - 0x1c];
-};
-struct sNetworkTypeInfo_006269C0                          // 0x114 bytes
-{
-	char pad_0x00[0x30];
-	std::vector<tBridgeType_006269C0> bridgeTypes;        // +0x30
-	char pad_0x3c[0x50 - 0x3c];
-	tPlacementParams_006269C0 placement;                  // +0x50
-	char pad_0xfc[0x114 - 0xfc];
-};
-extern sNetworkTypeInfo_006269C0 gNetworkTypes_006269C0[13];       // 0x00B452C8
+extern cSC4NetworkTypeInfo gNetworkTypes_006269C0[13];       // 0x00B452C8
 extern bool gRulesLoaded_006269C0;                        // 0x00B452A8
 extern const uint32_t gNetworkToolIDs_006269C0[13];       // 0x00AA8428
 extern const uint32_t gNetworkFlags_006269C0[13];         // 0x00AA835C
 
 bool ForgetRules_006269C0();                              // 0x006232F0
 void ReloadRules_006269C0();                              // 0x006253D0
-void CollectFlags_006269C0(std::vector<tBridgeType_006269C0> *types, std::vector<uint32_t> *flagged0x99, std::vector<uint32_t> *flagged0x98);   // 0x0062F9D0
+void CollectFlags_006269C0(std::vector<cSC4NetworkBridgeTypeInfo> *types, std::vector<int32_t> *waterBridgeTypes, std::vector<int32_t> *landBridgeTypes);   // 0x0062F9D0
 
-class cSC4NetworkPreview : public cIGZUnknown
-{
-public:
-	cSC4NetworkPreview();                        // 0x00620AD0
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	bool Init();                                 // 0x0061FD10
-
-private:
-	char pad_0x04[0x58 - 4];
-};
-class cSC4NetworkORFilter : public cIGZUnknown
+class cSC4NetworkORFilter : public cISC4OccupantFilter
 {
 public:
 	cSC4NetworkORFilter();                       // 0x0061F510
 	virtual bool QueryInterface(uint32_t iid, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
+	virtual bool IsOccupantIncluded(cISC4Occupant *pOccupant);
+	virtual bool IsOccupantTypeIncluded(uint32_t dwType);
+	virtual bool IsPropertyHolderIncluded(cISCPropertyHolder *pProperties);
 
 	char pad_0x04[8];
 	uint32_t networkFlags;                       // +0x0c
@@ -185,129 +152,90 @@ extern cIGZApp *gApp_006269C0;                            // 0x00B43C94
 extern cISC4Renderer *gRenderer_006269C0;                 // 0x00B43DD0
 extern cISC4City *gCity_006269C0;                         // 0x00B43CEC
 extern cISTETerrain *gTerrain_006269C0;                   // 0x00B43CF4
-extern cIGZUnknown *gOccupantManager_006269C0;            // 0x00B43D0C
+extern cISC4OccupantManager *gOccupantManager_006269C0;            // 0x00B43D0C
 extern cIGZMessageServer2 *gMessageServer_006269C0;       // 0x00B43CCC
-
-class cISC4NetworkTool
-{
-public:
-	SLOTS32(0x0, 0x1, 0x2, 0x3) SLOTS32(0x4, 0x5, 0x6, 0x7) SLOTS32(0x8, 0x9, 0xa, 0xb) SLOTS32(0xc, 0xd, 0xe, 0xf)
-	SLOTS4(0x10) SLOTS4(0x11) SLOTS4(0x12) SLOT(0x130) SLOT(0x134) SLOT(0x138)
-	virtual void vfn_0x13c(uint32_t id);
-};
-class cSC4NetworkTool : public cISC4NetworkTool, public cIGZMessageTarget2
-{
-public:
-	bool Init();                                 // slot 3 of the vtable at 0x00AA8748
-
-private:
-	char pad_0x008[0x18 - 8];
-	bool mInitialized;                           // +0x018
-	char pad_0x019[0x44 - 0x19];
-	cISTETerrain *mTerrain;                      // +0x044
-	cIGZUnknown *mOccupantManager;               // +0x048
-	cIGZUnknown *field_0x04c;
-	char pad_0x050[0xfc - 0x50];
-	uint32_t field_0x0fc;
-	char pad_0x100[0x1f0 - 0x100];
-	cRZAutoRefCount<cSC4NetworkPreview> mPreview;   // +0x1f0
-	char pad_0x1f4[0x238 - 0x1f4];
-	float mCellSize;                             // +0x238
-	float mMaxStepHeight;                        // +0x23c, over one cell
-	int mCellCountX, mCellCountZ;                // +0x240
-	int mCornerCountX, mCornerCountZ;            // +0x248
-	int mCornerOffsets[16];                      // +0x250, index steps in a grid of corner heights
-	tPlacementParams_006269C0 mPlacement;                 // +0x290
-	std::vector<uint32_t> mBridgePieces;         // +0x33c
-	std::vector<uint32_t> mOtherPieces;          // +0x348
-	bool mHasBridges;                            // +0x354
-	sNetworkTypeInfo_006269C0 *mTypeInfo;                 // +0x358
-	int mNetworkType;                            // +0x35c
-	uint32_t mFilterNetworks;                  // +0x360
-	cSC4NetworkORFilter *mFilter;                // +0x364
-};
 
 #pragma code_seg(".text$006269C0")
 bool cSC4NetworkTool::Init()
 {
-	if (!mInitialized)
+	if (!isInitialized)
 	{
-		mTypeInfo = &gNetworkTypes_006269C0[mNetworkType];
+		this->typeInfo = &gNetworkTypes_006269C0[networkType];
 		if (!gRulesLoaded_006269C0)
 		{
 			gRulesLoaded_006269C0 = true;
 			gApp_006269C0->vfn_0x114(ForgetRules_006269C0, 0);
 			ReloadRules_006269C0();
 		}
-		vfn_0x13c(gNetworkToolIDs_006269C0[mNetworkType]);
+		ReloadNetworkSpecificInfo(gNetworkToolIDs_006269C0[networkType]);
 
-		mPreview = new cSC4NetworkPreview;
-		mPreview->Init();
-		gRenderer_006269C0->vfn_0x80(mPreview, 5, 1000);
+		preview = new cSC4NetworkPreview;
+		preview->Init();
+		gRenderer_006269C0->vfn_0x80(preview, 5, 1000);
 
 		// a network outside the shared set is only filtered with its own kind
 		const uint32_t sharedNetworks = 0x1f4f;
-		int type = mNetworkType;
-		mFilterNetworks = sharedNetworks;
+		int type = networkType;
+		filterNetworks = sharedNetworks;
 		uint32_t ownFlag = gNetworkFlags_006269C0[type];
 		if (!(ownFlag & sharedNetworks))
-			mFilterNetworks = ownFlag;
-		mFilter = new cSC4NetworkORFilter;
-		mFilter->AddRef();
-		mFilter->networkFlags = mFilterNetworks;
+			filterNetworks = ownFlag;
+		networkFilter = new cSC4NetworkORFilter;
+		networkFilter->AddRef();
+		static_cast<cSC4NetworkORFilter *>(networkFilter)->networkFlags = filterNetworks;
 
-		mPlacement = mTypeInfo->placement;
-		CollectFlags_006269C0(&mTypeInfo->bridgeTypes, &mBridgePieces, &mOtherPieces);
-		sNetworkTypeInfo_006269C0 *typeInfo = mTypeInfo;
-		mHasBridges = false;
-		for (uint32_t i = 0; i < mTypeInfo->bridgeTypes.size(); i++)
+		placementParams = this->typeInfo->placementParams;
+		CollectFlags_006269C0(&this->typeInfo->bridgeTypes, &waterBridgeTypes, &landBridgeTypes);
+		cSC4NetworkTypeInfo *typeInfo = this->typeInfo;
+		hasBridges = false;
+		for (uint32_t i = 0; i < this->typeInfo->bridgeTypes.size(); i++)
 		{
-			if (&typeInfo->bridgeTypes[i].field_0x98)   // the original tests the address, not the value
-				mHasBridges = true;
+			if (&typeInfo->bridgeTypes[i].isLandBridge)   // the original tests the address, not the value
+				hasBridges = true;
 		}
 
 		cISC4City *city = gCity_006269C0;
-		mCellCountX = city->CellCountX();
-		mCornerCountX = mCellCountX + 1;
-		mCellCountZ = city->CellCountZ();
-		mCornerCountZ = mCellCountZ + 1;
-		int row = mCornerCountX;
-		mCornerOffsets[0] = row + 1;
-		mCornerOffsets[1] = row;
-		mCornerOffsets[2] = row;
-		mCornerOffsets[3] = 0;
-		mCornerOffsets[4] = 0;
-		mCornerOffsets[5] = 1;
-		mCornerOffsets[6] = 1;
-		mCornerOffsets[7] = row + 1;
-		mCornerOffsets[8] = 1;
-		mCornerOffsets[9] = 1;
-		mCornerOffsets[10] = row + 1;
-		mCornerOffsets[11] = row + 1;
-		mCornerOffsets[12] = row;
-		mCornerOffsets[13] = row;
-		mCornerOffsets[14] = 0;
-		mCornerOffsets[15] = 0;
+		cellCountX = city->CellCountX();
+		vertexCountX = cellCountX + 1;
+		cellCountZ = city->CellCountZ();
+		vertexCountZ = cellCountZ + 1;
+		int row = vertexCountX;
+		nearVertexOffsets[0] = row + 1;
+		nearVertexOffsets[1] = row;
+		nearVertexOffsets[2] = row;
+		nearVertexOffsets[3] = 0;
+		nearVertexOffsets[4] = 0;
+		nearVertexOffsets[5] = 1;
+		nearVertexOffsets[6] = 1;
+		nearVertexOffsets[7] = row + 1;
+		farVertexOffsets[0] = 1;
+		farVertexOffsets[1] = 1;
+		farVertexOffsets[2] = row + 1;
+		farVertexOffsets[3] = row + 1;
+		farVertexOffsets[4] = row;
+		farVertexOffsets[5] = row;
+		farVertexOffsets[6] = 0;
+		farVertexOffsets[7] = 0;
 
-		mTerrain = gTerrain_006269C0;
-		if (mTerrain)
+		terrain = gTerrain_006269C0;
+		if (terrain)
 		{
-			mTerrain->AddRef();
-			mCellSize = mTerrain->CellWidth();
+			terrain->AddRef();
+			cellSize = terrain->CellWidth();
 		}
-		mOccupantManager = gOccupantManager_006269C0;
-		if (mOccupantManager)
-			mOccupantManager->AddRef();
-		field_0x04c = city->GetLotManager();
-		if (field_0x04c)
-			field_0x04c->AddRef();
-		mMaxStepHeight = tan(mPlacement.maxSlopeAngle) * mCellSize;
+		occupantManager = gOccupantManager_006269C0;
+		if (occupantManager)
+			occupantManager->AddRef();
+		lotManager = city->GetLotManager();
+		if (lotManager)
+			lotManager->AddRef();
+		maxStepHeight = tan(placementParams.maxSlopeAngle) * cellSize;
 
 		tRendererState_006269C0 *state;
 		if (gRenderer_006269C0 && (state = gRenderer_006269C0->vfn_0x28()) != 0)
-			field_0x0fc = state->field_0x14;
+			supportVariation = state->field_0x14;
 		else
-			field_0x0fc = 0;
+			supportVariation = 0;
 
 		// one occupant is set up and thrown away again
 		cRZAutoRefCount<cISC4Occupant> occupant(new cSC4NetworkOccupant(1));
@@ -317,7 +245,7 @@ bool cSC4NetworkTool::Init()
 
 		if (gMessageServer_006269C0)
 			gMessageServer_006269C0->AddNotification(this, 0xa6b79602);
-		mInitialized = true;
+		isInitialized = true;
 	}
 	return true;
 }
