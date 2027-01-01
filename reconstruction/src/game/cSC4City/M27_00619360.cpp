@@ -8,16 +8,16 @@ uint  FUN_006191a0(uint arg1);
 void __fastcall FUN_00619360(int arg1, int _edx, unsigned int *arg2, unsigned int *arg3);
 int __fastcall FUN_006193a0(int arg1);
 void __fastcall FUN_006193d0(int arg1, int _edx, float *arg2);
-double __fastcall FUN_006194c0(int arg1, int _edx, int arg2);
+double __fastcall GetVertexHeight(int arg1, int _edx, int arg2);
 void __fastcall FUN_006194e0(int arg1, int _edx, int arg2);
 unsigned int  FUN_00619500(int arg1);
 void __fastcall FUN_00619550(int arg1, int _edx, byte arg2);
-void __fastcall FUN_00619650(int arg1, int _edx, unsigned int *arg2);
+void __fastcall SetVertexHeights(int arg1, int _edx, unsigned int *arg2);
 void __fastcall FUN_00619680(int arg1);
 char __fastcall FUN_006196a0(int *arg1, int _edx, int arg2, byte arg3, byte arg4);
 void __fastcall FUN_00619790(int *arg1, int _edx, int arg2, byte arg3, byte arg4);
 unsigned int __fastcall FUN_006197e0(int arg1);
-unsigned char __fastcall FUN_00619880(int arg1);
+unsigned char __fastcall GetVariation(int arg1);
 unsigned int __fastcall FUN_006198a0(int *arg1);
 unsigned char __fastcall FUN_00619940(int arg1);
 byte * __fastcall FUN_006199d0(byte *arg1, int _edx, byte *arg2);
@@ -172,13 +172,13 @@ void __fastcall FUN_00619360(int arg1, int _edx, unsigned int *arg2, unsigned in
 }
 
 #pragma code_seg(".text$006194C0")
-double __fastcall FUN_006194c0(int arg1, int _edx, int arg2)
+double __fastcall GetVertexHeight(int arg1, int _edx, int arg2)
 {
   return (double)*(float *)(arg1 + 0xa0 + arg2 * 0x18);
 }
 
 #pragma code_seg(".text$00619650")
-void __fastcall FUN_00619650(int arg1, int _edx, unsigned int *arg2)
+void __fastcall SetVertexHeights(int arg1, int _edx, unsigned int *arg2)
 {
   *(unsigned int *)(arg1 + 0xa0) = *arg2;
   *(unsigned int *)(arg1 + 0xb8) = arg2[1];
@@ -194,7 +194,7 @@ unsigned int __fastcall FUN_006197e0(int arg1)
 }
 
 #pragma code_seg(".text$00619880")
-unsigned char __fastcall FUN_00619880(int arg1)
+unsigned char __fastcall GetVariation(int arg1)
 {
   return *(unsigned char *)(arg1 + 0x105);
 }

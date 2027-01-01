@@ -117,10 +117,10 @@ struct M : MV
 	bool Fn426CE0();
 	void Fn426DF0(uint32_t id);
 	bool Fn426480();
-	bool Fn426BA0();
-	void Fn426000();
+	bool MoveOut();
+	void RemoveHomeSound();
 	bool Fn426580(int a, int b);
-	void Fn426FA0();
+	void LeaveCity();
 	void Fn426570(char c);
 	int Fn426950();
 	void Fn426EA0();
@@ -266,11 +266,11 @@ bool SC::ChangeResidence(OccI *occ)
         return false;
     }
     M *m = (M *)((char *)this - 0xb8);
-    m->Fn426BA0();
+    m->MoveOut();
     v0d(occ);
     if (((AdvI *)((char *)this - 0xb0))->CommandWouldTrigger(0x6A47E79B))
     {
-        m->Fn426BA0();
+        m->MoveOut();
         v0d(old);
     }
     if (F(bool, 0x90))

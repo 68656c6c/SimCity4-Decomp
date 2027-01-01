@@ -87,7 +87,7 @@ public:
 	std::vector<unsigned int> *outcomeCounts;                    // +0x34, one vector per column, indexed by outcome
 };
 void DebugPrintf_004CDF80(const char *format, ...);                       // 0x4C3750
-void PrintCapEffects_004CDF80(cSC4DevelopmentAttemptLog_004CDF80 *log);            // 0x4CE320
+void WriteOutcomeStats(cSC4DevelopmentAttemptLog_004CDF80 *log);                   // 0x4CE320
 // unknownBuilding is a function-local static in the original. Its atexit destructor (0x00A7B150)
 // is already integrated on its own, so the object, its guard and the destructor are named here,
 // as in SUB12160329_004D0D30_MU.cpp, instead of letting cl emit a second copy.
@@ -96,7 +96,7 @@ extern unsigned gUnknownBuildingGuard_004CDF80;                           // 0xB
 void __cdecl Dtor_00A7B150_004CDF80();
 extern "C" int __cdecl atexit(void (__cdecl *)());
 #pragma code_seg(".text$004CDF80")
-static void GetOutcomeText_004CDF80(int outcome, cRZString &outcomeText)
+static void OutcomeString(int outcome, cRZString &outcomeText)
 {
 	switch (outcome)
 	{
@@ -272,7 +272,7 @@ static void GetOutcomeText_004CDF80(int outcome, cRZString &outcomeText)
 }
 #pragma code_seg()
 #pragma code_seg(".text$004CE440")
-void PrintDevelopmentAttempts_004CDF80(cSC4DevelopmentAttemptLog_004CDF80 *log)
+void WriteBuildInfo(cSC4DevelopmentAttemptLog_004CDF80 *log)
 {
 	if (!(gUnknownBuildingGuard_004CDF80 & 1))
 	{
@@ -333,7 +333,7 @@ void PrintDevelopmentAttempts_004CDF80(cSC4DevelopmentAttemptLog_004CDF80 *log)
 		DebugPrintf_004CDF80("|   Maximum capacity:       %d\n", log->maximumCapacity);
 		DebugPrintf_004CDF80("|   Desirability:           %d\n", log->desirability);
 		DebugPrintf_004CDF80("|   Construction Resources: %d\n", log->constructionResources);
-		PrintCapEffects_004CDF80(log);
+		WriteOutcomeStats(log);
 		for (std::list<sBuildAttempt_004CDF80>::const_iterator attempt = log->attempts.begin(); attempt != log->attempts.end(); ++attempt)
 		{
 			DebugPrintf_004CDF80("|   \n");
@@ -383,7 +383,7 @@ void PrintDevelopmentAttempts_004CDF80(cSC4DevelopmentAttemptLog_004CDF80 *log)
 			DebugPrintf_004CDF80("|     Want building capacity [%d, %d]. Selected %s (capacity %d)\n",
 				attempt->minimumCapacity, attempt->maximumCapacity, buildingName->ToChar(), capacity);
 			cRZString outcomeText;
-			GetOutcomeText_004CDF80(attempt->outcome, outcomeText);
+			OutcomeString(attempt->outcome, outcomeText);
 			DebugPrintf_004CDF80("|     Outcome: %s\n", outcomeText.c_str());
 		}
 	}
@@ -391,7 +391,7 @@ void PrintDevelopmentAttempts_004CDF80(cSC4DevelopmentAttemptLog_004CDF80 *log)
 #pragma code_seg()
 #pragma code_seg()
 #pragma code_seg(".text$004CE320")
-void PrintCapEffects_004CDF80(cSC4DevelopmentAttemptLog_004CDF80 *log)
+void WriteOutcomeStats(cSC4DevelopmentAttemptLog_004CDF80 *log)
 {
 	enum { kOutcomeCount = 28, kColumnCount = 13 };
 	cRZString prefix("|   ");
@@ -400,7 +400,7 @@ void PrintCapEffects_004CDF80(cSC4DevelopmentAttemptLog_004CDF80 *log)
 	for (int outcome = 0; outcome < kOutcomeCount; ++outcome)
 	{
 		cRZString outcomeText;
-		GetOutcomeText_004CDF80(outcome, outcomeText);
+		OutcomeString(outcome, outcomeText);
 		DebugPrintf_004CDF80("%s%33s ", prefix.c_str(), outcomeText.c_str());
 		for (int column = 0; column < kColumnCount; ++column)
 		{

@@ -1,15 +1,15 @@
-unsigned int  FUN_00793070();
-unsigned int  FUN_00793ea0();
+unsigned int  GZCOM_cSC4WinAdviceListCLSID();
+unsigned int  GZCOM_cSC4WinAlertBorderCLSID();
 int __fastcall FUN_00793f80(int arg1);
 
 #pragma code_seg(".text$00793070")
-unsigned int  FUN_00793070()
+unsigned int  GZCOM_cSC4WinAdviceListCLSID()
 {
   return 0xca1492ac;
 }
 
 #pragma code_seg(".text$00793EA0")
-unsigned int  FUN_00793ea0()
+unsigned int  GZCOM_cSC4WinAlertBorderCLSID()
 {
   return 0xca5d3294;
 }

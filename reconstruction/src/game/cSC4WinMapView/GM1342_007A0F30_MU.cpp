@@ -37,12 +37,12 @@ struct View_007A0F30_0079E540 {
     int m9a8;
     void DisplayLegend_007A04F0_0079E540(int m);
     bool ShowLargeWindow_0079DE70_0079E540();
-    void OnViewMode(unsigned sel, int m);
-    void OnDesirability(unsigned sel, int m);
-    void OnTraffic(unsigned sel, int m);
+    void OnViewModeButtonSelected(unsigned sel, int m);
+    void OnDesirabilityModeButtonSelected(unsigned sel, int m);
+    void OnTrafficModeButtonSelected(unsigned sel, int m);
 };
 #pragma code_seg(".text$007A0F30")
-void View_007A0F30_0079E540::OnViewMode(unsigned sel, int m)
+void View_007A0F30_0079E540::OnViewModeButtonSelected(unsigned sel, int m)
 {
     SC4DoButtonExclusion_0079E540_0079E540(w50, 0x5001, 0x11, sel);
     s3_0079E540(m);
@@ -56,7 +56,7 @@ void View_007A0F30_0079E540::OnViewMode(unsigned sel, int m)
 }
 #pragma code_seg()
 #pragma code_seg(".text$007A0FA0")
-void View_007A0F30_0079E540::OnDesirability(unsigned sel, int m)
+void View_007A0F30_0079E540::OnDesirabilityModeButtonSelected(unsigned sel, int m)
 {
     SC4DoButtonExclusion_0079E540_0079E540(w50, 0x6001, 0xc, sel);
     s3_0079E540(m);
@@ -65,7 +65,7 @@ void View_007A0F30_0079E540::OnDesirability(unsigned sel, int m)
 }
 #pragma code_seg()
 #pragma code_seg(".text$007A0FE0")
-void View_007A0F30_0079E540::OnTraffic(unsigned sel, int m)
+void View_007A0F30_0079E540::OnTrafficModeButtonSelected(unsigned sel, int m)
 {
     SC4DoButtonExclusion_0079E540_0079E540(w50, 0x8003, 0xa, sel);
     s3_0079E540(m);
@@ -122,7 +122,7 @@ struct MV878_0079E5A0 : WB0878_0079E5A0, WB1878_0079E5A0 {
 };
 
 #pragma code_seg(".text$0079E5A0")
-static __declspec(noinline) void SetControls_0079E5A0(IW878_0079E5A0 *w, unsigned base, unsigned n, int v)
+static __declspec(noinline) void EnableChildWinSequence(IW878_0079E5A0 *w, unsigned base, unsigned n, int v)
 {
     for (unsigned i = 0; i < n; i++)
     {
@@ -167,7 +167,7 @@ void MV878_0079E5A0::ShowWindow()
         x = s11_0079E5A0();
         if (x->s37(0x8003, 0x8810, p.pp()))
             p.p->s6();
-        SetControls_0079E5A0(s11_0079E5A0(), 0x8003, 10, 0);
+        EnableChildWinSequence(s11_0079E5A0(), 0x8003, 10, 0);
         mode = 0x28;
     }
     Finish();
@@ -318,13 +318,13 @@ bool cSC4WinMapView::DoMessage(cIGZMessage2Standard *msg)
             case 0x600c: case 0x610c: OnDesirabilityModeButtonSelected(0x600c, 0x3f); break;
             case 0x8001:
                 DM_EXCL(0x8001, 2, 0x8001);
-                SetControls_0079E5A0((IW878_0079E5A0 *)win, 0x8003, 10, 0);
+                EnableChildWinSequence((IW878_0079E5A0 *)win, 0x8003, 10, 0);
                 SetDisplayMode(9);
                 DisplayLegend(9);
                 break;
             case 0x8002:
                 DM_EXCL(0x8001, 2, 0x8002);
-                SetControls_0079E5A0((IW878_0079E5A0 *)win, 0x8003, 10, 1);
+                EnableChildWinSequence((IW878_0079E5A0 *)win, 0x8003, 10, 1);
                 SetDisplayMode(trafficMode);
                 DisplayLegend(trafficMode);
                 break;

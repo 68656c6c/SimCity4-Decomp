@@ -450,10 +450,10 @@ struct M : MV
 	bool Fn426CE0();
 	void Fn426DF0(uint32_t id);
 	bool Fn426480();
-	bool Fn426BA0();
-	void Fn426000();
+	bool MoveOut();
+	void RemoveHomeSound();
 	bool Fn426580(int a, int b);
-	void Fn426FA0();
+	void LeaveCity();
 	void Fn426570(char c);
 	int Fn426950();
 	void Fn426EA0();
@@ -562,7 +562,7 @@ X25F80 &X25F80::operator=(const X25F80 &o)
 }
 
 #pragma code_seg(".text$00426000")
-void M::Fn426000()
+void M::RemoveHomeSound()
 {
 	VNa *p = F(VNa *, 0x1ec);
 	if (p)
@@ -687,7 +687,7 @@ bool S::CanUDriveIt()
 }
 
 #pragma code_seg(".text$00426BA0")
-bool M::Fn426BA0()
+bool M::MoveOut()
 {
 	if (F(cRZAutoRefCount<cIGZUnknown>, 0xc4).p)
 	{
@@ -695,7 +695,7 @@ bool M::Fn426BA0()
 		VA1 *p = F(VA1 *, 0x144);
 		if (p)
 			p->s03()->s46();
-		Fn426000();
+		RemoveHomeSound();
 	}
 	if (F(cIGZUnknown *, 0xdc))
 	{
@@ -746,11 +746,11 @@ void S::ReturnHome()
 }
 
 #pragma code_seg(".text$00426FA0")
-void M::Fn426FA0()
+void M::LeaveCity()
 {
 	if (F(int, 0xc0))
 	{
-		Fn426BA0();
+		MoveOut();
 		((SB *)((char *)this + 0xb8))->v23();
 		F(int, 0xc0) = 0;
 		F(Rec3c *, 0x20c)->Fn434670();
