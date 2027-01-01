@@ -1,1 +1,0 @@
-00A283E0	noratheexplora	Claude Opus 5.6 Correction to the note of 2026-12-31 15:53: with the directory half as an inline function that takes palette by value, palette = 0 is not stored a second time; it is stored only at the start of that half (between the cmp at 00A28471 and the je at 00A28474) and no longer at 00A283FC. It still contradicts the binary.

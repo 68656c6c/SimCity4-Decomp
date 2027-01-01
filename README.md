@@ -10,7 +10,7 @@ goal is idiomatic, well-structured C++ with meaningful names, which people can r
 
 ![Share of the executable that matches](docs/img/overview_matching.svg)
 
-6,265.2 KB of 6,449.9 KB of code. The target is all of it.
+6,313.0 KB of 6,449.9 KB of code. The target is all of it.
 
 **2. Structural: is it built the way a C++ programmer would build it?**
 
@@ -42,12 +42,12 @@ Each square is 4 KB of the executable, in address order. Grey: not integrated ye
 
 | Functions | Share |
 | --- | ---: |
-| No issue found | 42.89% |
-| Issues only in the types and declarations they use | 42.75% |
-| Issues in their own code | 14.36% |
+| No issue found | 42.85% |
+| Issues only in the types and declarations they use | 42.80% |
+| Issues in their own code | 14.35% |
 
-- **Counted by scripts:** 41,136 issues in 25,968 functions, 1,584 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
-- **Since 2026-12-03:** 27,112 came with new functions, 12,053 appeared in existing ones, 59,260 were resolved.
+- **Counted by scripts:** 41,279 issues in 26,002 functions, 1,588 per 1,000 functions (2,920 on 2026-12-03). Third-party code is left out.
+- **Since 2026-12-03:** 27,247 came with new functions, 12,061 appeared in existing ones, 59,260 were resolved.
 - **Seen only by a reader:** about 39,000 (95% range 35,000 to 45,000), estimated on 2026-12-28 from a random 10% of the functions read by a language model. This overlaps a little with the count of the scripts.
 - **Nothing found is not proof** that a function is free of problems. New rules raise the count without the code getting worse; the counts of all dates are then computed again.
 
@@ -57,11 +57,11 @@ How it is measured: [docs/structural-review.md](docs/structural-review.md).
 
 | Function names | Meaning | Functions | Share |
 | --- | --- | ---: | ---: |
-| Original, 90%+ sure | the original name, at least 90% likely | 8,109 | 27.49% |
-| Probably original | some evidence for it, but weaker or not measured | 1,712 | 5.80% |
-| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,416 | 31.92% |
-| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 2,535 | 8.59% |
-| No real name | made by a tool, or says little (`F`, `tmp`) | 7,723 | 26.18% |
+| Original, 90%+ sure | the original name, at least 90% likely | 8,120 | 27.50% |
+| Probably original | some evidence for it, but weaker or not measured | 1,715 | 5.81% |
+| Chosen, no proof | chosen by us or by a contributor; nothing proves or disproves it | 9,431 | 31.94% |
+| Evidence against | another name is at least 90% likely, or the evidence speaks against ours | 2,538 | 8.59% |
+| No real name | made by a tool, or says little (`F`, `tmp`) | 7,727 | 26.17% |
 
 The chart at the top shows these shares per day, all judged with the evidence of today. Integrated functions only, without those that only pass a call on. For many functions no original name can be found; there the target means a name that somebody has checked against the code. Such checks are not recorded yet.
 
@@ -69,15 +69,15 @@ A name is *generated* when a tool, an address or a counter made it (`FUN_0041234
 
 | Names in our own code | Generated | Weak | Chosen | Share chosen |
 | --- | ---: | ---: | ---: | ---: |
-| Functions | 4,803 | 1,725 | 17,421 | 73% |
-| Types | 24,880 | 1,907 | 15,416 | 37% |
-| Members | 20,890 | 15,378 | 31,564 | 47% |
-| Virtual methods | 11,779 | 1,906 | 22,474 | 62% |
-| Parameters | 4,316 | 17,507 | 26,959 | 55% |
-| Locals | 3,680 | 29,154 | 52,234 | 61% |
-| Globals | 3,768 | 12 | 1,341 | 26% |
-| Other | 437 | 154 | 5,176 | 90% |
-| **All** | 74,553 | 67,743 | 172,585 | 55% |
+| Functions | 4,806 | 1,726 | 17,451 | 73% |
+| Types | 24,891 | 1,908 | 15,455 | 37% |
+| Members | 20,912 | 15,401 | 31,719 | 47% |
+| Virtual methods | 11,788 | 1,906 | 22,493 | 62% |
+| Parameters | 4,322 | 17,532 | 27,135 | 55% |
+| Locals | 3,686 | 29,189 | 52,736 | 62% |
+| Globals | 3,767 | 12 | 1,344 | 26% |
+| Other | 437 | 154 | 5,227 | 90% |
+| **All** | 74,609 | 67,828 | 173,560 | 55% |
 
 A type or function that many files declare counts once. How it is counted: [docs/semantic-names.md](docs/semantic-names.md).
 
@@ -85,24 +85,24 @@ A type or function that many files declare counts once. How it is counted: [docs
 
 | Functions with an original name available | Functions | Share |
 | --- | ---: | ---: |
-| Our source uses it | 8,109 | 54.78% |
-| Our source has another name | 2,444 | 16.51% |
-| Our source has a generated name | 955 | 6.45% |
+| Our source uses it | 8,120 | 54.86% |
+| Our source has another name | 2,447 | 16.53% |
+| Our source has a generated name | 956 | 6.46% |
 | Our source has a weak name | 544 | 3.68% |
 | Only passes a call on, made by a tool, gets no name | 1,078 | 7.28% |
-| Not integrated yet | 1,672 | 11.30% |
+| Not integrated yet | 1,657 | 11.19% |
 
 For another 2,949 functions there is only an estimate; they are not in the table. No evidence is not proof of a wrong name. How the evidence is weighed: [docs/name-evidence.md](docs/name-evidence.md).
 
-390 names chosen or confirmed earlier should be looked at again: the evidence or the source has changed since.
+392 names chosen or confirmed earlier should be looked at again: the evidence or the source has changed since.
 
 ### Matching
 
 |  | Bytes | Share | Functions |
 | --- | ---: | ---: | ---: |
-| **Game code integrated** | 4,238.8 KB of 4,328.2 KB | **97.93%** | 19,519 of 19,562 |
-| Game code near or better | 4,315.8 KB | 99.71% | 19,553 |
-| Whole executable integrated | 6,265.2 KB of 6,449.9 KB | 97.14% | 35,538 of 35,649 |
+| **Game code integrated** | 4,249.0 KB of 4,328.2 KB | **98.17%** | 19,530 of 19,562 |
+| Game code near or better | 4,316.8 KB | 99.74% | 19,557 |
+| Whole executable integrated | 6,313.0 KB of 6,449.9 KB | 97.88% | 35,574 of 35,649 |
 
 "Integrated" counts functions merged into the source tree plus 0.0 KB of exact matches waiting to be merged. "Near" means the rebuilt bytes differ only slightly from the original.
 
@@ -110,9 +110,9 @@ For another 2,949 functions there is only an estimate; they are not in the table
 
 | Region | Functions | KB | Integrated | Near or better | Matched, not integrated KB | Near KB | Draft KB | Rough KB | Not started KB | Set aside KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Game code (0x407000-0x864B60) | 19,562 | 4,328.2 | 97.93% | 99.71% | 0.0 | 76.9 | 12.5 | 0.0 | 0.0 | 0.0 |
-| Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 96.76% | 99.75% | 0.0 | 44.6 | 1.9 | 1.9 | 0.0 | 0.0 |
-| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 92.51% | 97.24% | 0.0 | 29.6 | 2.8 | 13.2 | 1.3 | 0.0 |
+| Game code (0x407000-0x864B60) | 19,562 | 4,328.2 | 98.17% | 99.74% | 0.0 | 67.8 | 11.5 | 0.0 | 0.0 | 0.0 |
+| Framework incl. Miles (0x864B60-0x9E0000) | 12,345 | 1,495.5 | 98.09% | 99.82% | 0.0 | 25.9 | 1.0 | 1.7 | 0.0 | 0.0 |
+| Libraries and runtime (elsewhere) | 3,742 | 626.2 | 95.35% | 97.61% | 0.0 | 14.1 | 1.8 | 13.2 | 0.0 | 0.0 |
 
 <details>
 <summary>Map of the binary, progress over time and what is left to match</summary>
@@ -127,17 +127,17 @@ Every function of `.text` in address order, as wide as its code and coloured by 
 
 ![Integrated game code bytes over time](docs/img/progress_trend.svg)
 
-Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 4,238.8 KB (97.93%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
+Cumulative game-code bytes integrated, by the day each source file last changed (`work/burn/daily.tsv`; the first point is code with no dated source file). Latest: 4,249.0 KB (98.17%); this file is rebuilt by `work/burn/mk.py` and can trail the headline numbers above.
 
 #### Where the work is
 
-Game code that is not integrated yet, by status (89.4 KB in all):
+Game code that is not integrated yet, by status (79.3 KB in all):
 
 | Status | Meaning | Functions | of them >= 1 KB | KB | Share of remaining |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Matched, not integrated | exact match found; only needs merging | 3 | 0 | 0.0 | 0.02% |
-| Near | a few bytes off; usually the cheapest wins | 34 | 20 | 76.9 | 86.02% |
-| Draft | compiles, larger differences | 9 | 5 | 12.5 | 13.96% |
+| Near | a few bytes off; usually the cheapest wins | 27 | 19 | 67.8 | 85.52% |
+| Draft | compiles, larger differences | 5 | 5 | 11.5 | 14.46% |
 
 #### By function size (game code)
 
@@ -146,10 +146,10 @@ Cells are functions / KB.
 | Size | Functions | KB | Integrated % | Integrated | Matched, not integrated | Near | Draft |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | < 64 B | 7,458 | 188.1 | 100.00% | 7,455 / 188.1 | 3 / 0.0 |  |  |
-| 64-255 B | 7,627 | 1,015.6 | 99.89% | 7,619 / 1,014.5 |  | 6 / 0.9 | 2 / 0.2 |
-| 256-1023 B | 3,721 | 1,666.0 | 99.65% | 3,711 / 1,660.1 |  | 8 / 5.0 | 2 / 0.9 |
+| 64-255 B | 7,627 | 1,015.6 | 99.96% | 7,624 / 1,015.1 |  | 3 / 0.4 |  |
+| 256-1023 B | 3,721 | 1,666.0 | 99.78% | 3,716 / 1,662.3 |  | 5 / 3.7 |  |
 | 1-4 KB | 713 | 1,216.8 | 95.39% | 691 / 1,160.6 |  | 17 / 44.7 | 5 / 11.5 |
-| > 4 KB | 43 | 241.9 | 89.10% | 40 / 215.5 |  | 3 / 26.4 |  |
+| > 4 KB | 43 | 241.9 | 92.13% | 41 / 222.9 |  | 2 / 19.0 |  |
 
 #### Top classes by remaining bytes
 
@@ -158,8 +158,7 @@ Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real 
 | Class | Functions | KB | Integrated | Remaining KB | Near KB | Draft KB | Rough or not started KB |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `cSC4SubBudgetWindow` | 34 | 72.2 | 79.69% | 14.7 | 14.7 | 0.0 | 0.0 |
-| `cSC4NetworkTool` | 107 | 76.8 | 85.29% | 11.3 | 9.0 | 2.2 | 0.0 |
-| `cSC4PlumbingSimulator` | 34 | 18.2 | 59.70% | 7.3 | 7.3 | 0.0 | 0.0 |
+| `cSC4NetworkTool` | 107 | 76.8 | 85.65% | 11.0 | 8.8 | 2.2 | 0.0 |
 | `cSC4WeatherSimulator` | 34 | 11.3 | 61.24% | 4.4 | 4.4 | 0.0 | 0.0 |
 | `cSTETerrainView3D` | 59 | 31.3 | 87.39% | 4.0 | 4.0 | 0.0 | 0.0 |
 | `cRZHTTPClient` | 19 | 14.3 | 73.44% | 3.8 | 0.0 | 3.8 | 0.0 |
@@ -178,14 +177,15 @@ Class names come from the Mac build symbols (`work/gx/winmac.tsv`) or from real 
 | `cGZDrawContextRenderToHardware` | 7 | 8.1 | 80.35% | 1.6 | 1.4 | 0.0 | 0.2 |
 | `cSC4TractDeveloper` | 33 | 20.6 | 92.81% | 1.5 | 1.5 | 0.0 | 0.0 |
 | `cSC4Demolition` | 9 | 7.3 | 79.88% | 1.5 | 1.5 | 0.0 | 0.0 |
-| `cGZWinGrid` | 76 | 24.0 | 94.95% | 1.2 | 0.4 | 0.8 | 0.0 |
 | `cTriangleQueue` | 2 | 1.4 | 12.62% | 1.2 | 1.2 | 0.0 | 0.0 |
 | `cSC4DepartmentBudget` | 4 | 2.3 | 53.68% | 1.1 | 0.0 | 1.1 | 0.0 |
 | `cSCStringDetokenizer` | 4 | 1.9 | 45.45% | 1.0 | 1.0 | 0.0 | 0.0 |
+| `cRZVariant` | 101 | 10.2 | 90.26% | 1.0 | 0.0 | 1.0 | 0.0 |
+| `cGZFont` | 66 | 10.3 | 93.30% | 0.7 | 0.7 | 0.0 | 0.0 |
 
 </details>
 
-<sub>Last updated 2026-12-31 (newest date in the progress data).</sub>
+<sub>Last updated 2027-01-01 (newest date in the progress data).</sub>
 
 ## Building
 

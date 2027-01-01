@@ -1,0 +1,29 @@
+# COMDATs of src/game/cSC4PlumbingSimulator/SUB01011010_006DD380_MU.cpp placed at their original addresses (tools/check.py)
+S ?adaptive@?KK@??DoIdle@cSC4PlumbingSimulator@@QAE_NH@Z@4UcAdaptiveStep@@A .bss$00B49B4C
+S ?adaptive@?JK@??DoIdle@cSC4PlumbingSimulator@@QAE_NH@Z@4UcAdaptiveStep@@A .bss$00B49B54
+S ?$S1@?JK@??DoIdle@cSC4PlumbingSimulator@@QAE_NH@Z@4IA .bss$00B49B5C
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ?GetNext@cCellIterator@@QAE_NAAH0@Z
+R ?Start@cSC4LimitTimer@@QAEXH@Z
+R ?IsPast@cSC4LimitTimer@@QAE_NXZ
+R ??0cTimeSlice@@QAE@HAAUcAdaptiveStep@@@Z
+R ??1cTimeSlice@@QAE@XZ
+R ?GetConnectionCell@cSC4PlumbingSimulator@@AAEXPAVcISC4NeighborConnection@@PAH1@Z
+R ?Contains@?$SC4Rect@H@@QBE_NHH@Z
+R ?Reset@cCellIterator@@QAEXHH@Z
+R ?allocate@?$cGZAllocatorServiceSTLAllocator@U?$_List_node@PAVcISC4Occupant@@@_STL@@@@QAEPAU?$_List_node@PAVcISC4Occupant@@@_STL@@IPBX@Z
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@V?$cGZAllocatorServiceSTLAllocator@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@V?$cGZAllocatorServiceSTLAllocator@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@@@@_STL@@QAEXXZ
+R ?clear@?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAEXXZ
+R ?clear@?$deque@UcPipeCell@@V?$allocator@UcPipeCell@@@_STL@@@_STL@@QAEXXZ
+R ??1?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@V?$cGZAllocatorServiceSTLAllocator@V?$cRZAutoRefCount@VcISC4NeighborDeal@@@@@@@_STL@@QAE@XZ
+R ??1?$_List_base@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@V?$cGZAllocatorServiceSTLAllocator@V?$cRZAutoRefCount@VcISC4NeighborConnection@@@@@@@_STL@@QAE@XZ
+R ??1?$_List_base@PAVcISC4Occupant@@V?$cGZAllocatorServiceSTLAllocator@PAVcISC4Occupant@@@@@_STL@@QAE@XZ
+R ?_M_push_back_aux_v@?$deque@UcPipeCell@@V?$allocator@UcPipeCell@@@_STL@@@_STL@@IAEXABUcPipeCell@@@Z
+R ??0NeighborDealList@@QAE@XZ
+R ??0NeighborConnectionList@@QAE@XZ
+R ?push_back@?$deque@UcPipeCell@@V?$allocator@UcPipeCell@@@_STL@@@_STL@@QAEXABUcPipeCell@@@Z
+R __real@4f800000

@@ -1,3 +1,5 @@
+/INCLUDE:??_C@_04MEHDIIKB@BODY?$AA@
+/INCLUDE:??_C@_04MEMAJGDJ@name?$AA@
 /INCLUDE:??_C@_04MFANEHND@?$DP?$DP?$DP?$DP?$AA@
 /INCLUDE:??_C@_04MFGFOEFE@turn?$AA@
 /INCLUDE:??_C@_04MGELPMF@city?$AA@
@@ -1305,6 +1307,7 @@
 /INCLUDE:??_C@_09CJCAOIFD@cursorKey?$AA@
 /INCLUDE:??_C@_09CMFOHOJO@RudderMax?$AA@
 /INCLUDE:??_C@_09CMNHHDFG@dcolwidth?$AA@
+/INCLUDE:??_C@_09COKJHJFB@ParseSPAN?$AA@
 /INCLUDE:??_C@_09DADDGAEC@automatic?$AA@
 /INCLUDE:??_C@_09DAMMGAGO@initvalue?$AA@
 /INCLUDE:??_C@_09DBADGKN@AutoPlace?$AA@
@@ -1412,6 +1415,7 @@
 /INCLUDE:??_C@_09JJCOGPDJ@GZWinGrid?$AA@
 /INCLUDE:??_C@_09JKLHFAGP@trip_idle?$AA@
 /INCLUDE:??_C@_09JLIADKPD@sizeScale?$AA@
+/INCLUDE:??_C@_09JMJCKNGA@font?9size?$AA@
 /INCLUDE:??_C@_09JMOLPDEB@heliblade?$AA@
 /INCLUDE:??_C@_09JOKEHMLM@PowerLine?$AA@
 /INCLUDE:??_C@_09KACPEDIO@STOR?5?$CFs?$AN?6?$AA@
@@ -1636,6 +1640,7 @@
 /INCLUDE:??_C@_0BA@LMDNEIBF@ScrollRightStop?$AA@
 /INCLUDE:??_C@_0BA@LMFMECKB@local_radiation?$AA@
 /INCLUDE:??_C@_0BA@LMOFHMHL@g_police_strike?$AA@
+/INCLUDE:??_C@_0BA@LNHPNNJM@text?9decoration?$AA@
 /INCLUDE:??_C@_0BA@LOBFDHBF@balloon_sound_m?$AA@
 /INCLUDE:??_C@_0BA@LOHHEICP@fx_00_planeprop?$AA@
 /INCLUDE:??_C@_0BA@LPCGAPIK@MaxAcceleration?$AA@
@@ -1723,6 +1728,7 @@
 /INCLUDE:??_C@_0BB@FANKBEMD@?$AN?6Loaded?5Modules?$AA@
 /INCLUDE:??_C@_0BB@FBCNKNOO@CoCreateInstance?$AA@
 /INCLUDE:??_C@_0BB@FCDNABFA@?0?5?$CFi?5?0?5?$CFi?5?0?50x?$CFx?$AA@
+/INCLUDE:??_C@_0BB@FDDMKDGI@rgb?$CI?$CFld?0?$CFld?0?$CFld?$CJ?$AA@
 /INCLUDE:??_C@_0BB@FDNFCMBP@tuning_constants?$AA@
 /INCLUDE:??_C@_0BB@FHBDIJJL@GetOccupantCount?$AA@
 /INCLUDE:??_C@_0BB@FLHJKPMF@l_museum_grade_l?$AA@
@@ -2213,7 +2219,3 @@
 /INCLUDE:??_C@_0BE@POPMPBIH@failure_aura_radius?$AA@
 /INCLUDE:??_C@_0BE@PPPKHBFF@ILLEGAL_INSTRUCTION?$AA@
 /INCLUDE:??_C@_0BF@BAHDOBLE@ga_subway_congestion?$AA@
-/INCLUDE:??_C@_0BF@BAPCIKME@g_city_id_population?$AA@
-/INCLUDE:??_C@_0BF@BBAHPMJE@g_num_czone_md_tiles?$AA@
-/INCLUDE:??_C@_0BF@BCDJHKHD@glCullParameterdvEXT?$AA@
-/INCLUDE:??_C@_0BF@BCJKMFEK@g_fire_strike_chance?$AA@

@@ -1,3 +1,9 @@
+/INCLUDE:??_C@_0N@LIDLAAPH@GZWinSpinner?$AA@
+/INCLUDE:??_C@_0N@LIOIAGHL@SocketWindow?$AA@
+/INCLUDE:??_C@_0N@LJEFBJAE@ResKey?5Table?$AA@
+/INCLUDE:??_C@_0N@LKEHBKHK@Untranslated?$AA@
+/INCLUDE:??_C@_0N@LLBHEJDK@kTextureBits?$AA@
+/INCLUDE:??_C@_0N@LNNCPGLB@success_text?$AA@
 /INCLUDE:??_C@_0N@MAPDFHBD@filenamefont?$AA@
 /INCLUDE:??_C@_0N@MDJJJHMB@kernel32?4dll?$AA@
 /INCLUDE:??_C@_0N@MEPAMF@optionmoveto?$AA@
@@ -20,6 +26,7 @@
 /INCLUDE:??_C@_0N@OBPBEJP@kViewOffsetY?$AA@
 /INCLUDE:??_C@_0N@OBPOIHHG@?$DMempty?5list?$DO?$AA@
 /INCLUDE:??_C@_0N@OEIKONFC@ignoreLength?$AA@
+/INCLUDE:??_C@_0N@OGHNCGKF@line?9through?$AA@
 /INCLUDE:??_C@_0N@OGKFHKNC@job_location?$AA@
 /INCLUDE:??_C@_0N@OKFAMOHD@acceleration?$AA@
 /INCLUDE:??_C@_0N@OMDEEEIC@success_mood?$AA@
@@ -1793,4 +1800,3 @@
 /INCLUDE:?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHPAUcItemF2@@@_STL@@U?$_Select1st@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHPAUcItemF2@@@_STL@@@2@ABU?$pair@$$CBHPAUcItemF2@@@2@@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHUCellSF62@@@_STL@@U?$_Select1st@U?$pair@$$CBHUCellSF62@@@_STL@@@2@U?$LF62@$02@@V?$allocator@U?$pair@$$CBHUCellSF62@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHUCellSF62@@@_STL@@@2@ABU?$pair@$$CBHUCellSF62@@@2@@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@U?$_Select1st@U?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@_STL@@@2@ABU?$pair@$$CBHURow@?$cRZSparseMatrix@PAX@@@2@@Z
-/INCLUDE:?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHURow@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@U?$_Select1st@U?$pair@$$CBHURow@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHURow@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHURow@?$cRZSparseMatrix@UCellFormat40@@@@@_STL@@@2@ABU?$pair@$$CBHURow@?$cRZSparseMatrix@UCellFormat40@@@@@2@@Z

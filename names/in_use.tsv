@@ -5550,3 +5550,14 @@ date	function	new	original	grade
 2026-12-31	00629210	cSC4NetworkTool::PlaceNetworkOccupants	cSC4NetworkTool::PlaceNetworkOccupants	certain
 2026-12-31	0073A1B0	cSTEOverlayManager::UpdateDecal	cSTEOverlayManager::UpdateDecal	certain
 2026-12-31	007A2F60	cSC4WinMapView::Update	cSC4WinMapView::Update	certain
+2027-01-01	006CB4D0	cSC4LotDeveloper::UpdateTravelDesignates	cSC4LotDeveloper::UpdateTravelDesignates	certain
+2027-01-01	006D61E0	cSC4PathFinder::WasTripReversible	cSC4PathFinder::WasTripReversible	certain
+2027-01-01	006DD380	cSC4PlumbingSimulator::DoIdle	cSC4PlumbingSimulator::DoIdle	likely
+2027-01-01	007944C0	cSC4WinResizableOutline::GetResizeTypeAndCursorForPosition	cSC4WinResizableOutline::GetResizeTypeAndCursorForPosition	certain
+2027-01-01	00886750	cGDriver::NewBufferRegion	cGDriver::NewBufferRegion	certain
+2027-01-01	008D8BC0	RZDrawBltTiled	RZDrawBltTiled	certain
+2027-01-01	009A8D6D	cGZWinGrid::GZOnKeyDown	cGZWinGrid::GZOnKeyDown	certain
+2027-01-01	009AD9DB	cGZWinGrid::CopyColumns	cGZWinGrid::CopyColumns	certain
+2027-01-01	009ADB72	cGZWinGrid::CopyRows	cGZWinGrid::CopyRows	certain
+2027-01-01	009D2577	cGZWinF2::GZOnMouseMove	cGZWinTreeView::GZOnMouseMove	certain
+2027-01-01	00A0CE00	BMP_info	BMP_info	likely

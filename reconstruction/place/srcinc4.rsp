@@ -1,3 +1,7 @@
+/INCLUDE:??_C@_0BF@BAPCIKME@g_city_id_population?$AA@
+/INCLUDE:??_C@_0BF@BBAHPMJE@g_num_czone_md_tiles?$AA@
+/INCLUDE:??_C@_0BF@BCDJHKHD@glCullParameterdvEXT?$AA@
+/INCLUDE:??_C@_0BF@BCJKMFEK@g_fire_strike_chance?$AA@
 /INCLUDE:??_C@_0BF@BHBCPJBI@?$DM?1TD?$DO?$DMTD?5WIDTH?$DN?$CC?$CFd?$CC?$DO?$AA@
 /INCLUDE:??_C@_0BF@BJILOMMD@GZWinEnableUserInput?$AA@
 /INCLUDE:??_C@_0BF@BLDLHPBP@glMultiTexCoord4sARB?$AA@
@@ -1357,6 +1361,7 @@
 /INCLUDE:??_C@_0M@DANAGKBP@CreateGZLog?$AA@
 /INCLUDE:??_C@_0M@DBIDDDEI@SetCityName?$AA@
 /INCLUDE:??_C@_0M@DBJMOPCM@wingridcell?$AA@
+/INCLUDE:??_C@_0M@DDAJBNLF@font?9family?$AA@
 /INCLUDE:??_C@_0M@DDMGDGFM@?1BlueShift?5?$AA@
 /INCLUDE:??_C@_0M@DDNMLOHO@global_wind?$AA@
 /INCLUDE:??_C@_0M@DECGMCDL@Content?9MD5?$AA@
@@ -1663,9 +1668,3 @@
 /INCLUDE:??_C@_0N@LDMFCENL@g_tax_income?$AA@
 /INCLUDE:??_C@_0N@LDNJFHAO@powerpolezap?$AA@
 /INCLUDE:??_C@_0N@LGJOCBPD@outlinecolor?$AA@
-/INCLUDE:??_C@_0N@LIDLAAPH@GZWinSpinner?$AA@
-/INCLUDE:??_C@_0N@LIOIAGHL@SocketWindow?$AA@
-/INCLUDE:??_C@_0N@LJEFBJAE@ResKey?5Table?$AA@
-/INCLUDE:??_C@_0N@LKEHBKHK@Untranslated?$AA@
-/INCLUDE:??_C@_0N@LLBHEJDK@kTextureBits?$AA@
-/INCLUDE:??_C@_0N@LNNCPGLB@success_text?$AA@

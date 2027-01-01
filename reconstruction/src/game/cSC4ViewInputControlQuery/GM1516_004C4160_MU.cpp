@@ -70,3 +70,21 @@ int __cdecl F_004C53A0(P_4C41_004C4160 *occupant)
     return result;
 }
 #pragma code_seg()
+
+#pragma code_seg()
+#pragma code_seg()
+struct Q_004C6BF0_004C92A0;   // the window query, only passed on here
+bool __cdecl F_004C6BF0_004C92A0(Q_004C6BF0_004C92A0 *query, int controlId, unsigned int value);   // writes a number into a text control
+// Shows how full the occupant's building is, in percent of its capacity.
+// The result of 004C53A0 stays on the x87 stack over the call of 004C4160: cl does that when the body of 004C4160 is in the same file.
+#pragma code_seg(".text$004C92A0")
+bool __cdecl F_004C92A0(Q_004C6BF0_004C92A0 *query, int controlId, bool isSet, P_4C41_004C4160 *occupant)
+{
+    if (isSet && occupant)
+    {
+        float share = (float)(unsigned int)F_004C53A0(occupant) / (float)(unsigned int)G232F_004C4160_004C4160(occupant);
+        F_004C6BF0_004C92A0(query, controlId, (int)(share * 100.0f));
+    }
+    return true;
+}
+#pragma code_seg()
