@@ -39,9 +39,9 @@ class cHtmlItem10 : public cHTMLContainerElement
 {
 public:
 	cHtmlItem10();
-	virtual void Slot3(cHTMLDrawContext *ctx);
+	virtual void Layout(cHTMLDrawContext *ctx);
 	virtual void Slot4();
-	virtual void Slot5(cHTMLDrawContext *ctx);
+	virtual void Draw(cHTMLDrawContext *ctx);
 
 	void LayoutAt(cHTMLDrawContext *ctx, const cRZRect *r);   // 0x00909837
 public:
@@ -133,7 +133,7 @@ void cHtmlRow::Layout(cHTMLDrawContext *ctx, cHtmlTable *table, int row, bool pl
 				sub.Op54E(w + left, 0x3FFFFFFF);
 				sub.cursorX = left;
 			}
-			cell->Slot3(&sub);
+			cell->Layout(&sub);
 			table->MaxHeight(row, cell->area.bottom - cell->area.top);
 			table->MaxWidth(col, cell->area.right - cell->area.left);
 			if (cell->count2C == 0)
@@ -166,7 +166,7 @@ void cHtmlRow::Layout(cHTMLDrawContext *ctx, cHtmlTable *table, int row, bool pl
 				cell->LayoutAt(&sub, &r);
 			}
 			else
-				cell->Slot3(&sub);
+				cell->Layout(&sub);
 			const cRZRect &area = cell->area;
 			table->MaxHeight(row, area.bottom - area.top);
 			int w = area.right - area.left;

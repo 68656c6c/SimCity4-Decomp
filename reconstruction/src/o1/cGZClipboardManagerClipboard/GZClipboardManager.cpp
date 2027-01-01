@@ -125,14 +125,14 @@ public:
 	virtual bool GetChangeNotificationEnabled();             // 7  0x0093998F
 	virtual void SetChangeNotificationEnabled(uint8_t b);       // 8  0x0092245D
 	virtual uint32_t GetChangeCount();                       // 9  0x009D4714
-	virtual bool IsDataTypeAvailable(uint32_t type);                             // 10 0x00922EE8
-	virtual uint32_t GetAvailableTypes(uint32_t *arr, uint32_t *count);          // 11 0x00922908
-	virtual bool GetData(uint32_t type, uint32_t iid, void **out);               // 12 0x00922F5C
+	virtual bool IsClipboardDataTypeAvailable(uint32_t type);                    // 10 0x00922EE8
+	virtual uint32_t GetAvailableClipboardDataTypes(uint32_t *arr, uint32_t *count);   // 11 0x00922908
 	virtual cIGZUnknown *GetClipboardData(uint32_t type);                        // 13 0x00922F20
+	virtual bool GetClipboardData(uint32_t type, uint32_t iid, void **out);      // 12 0x00922F5C
 	virtual bool SetClipboardData(cIGZUnknown *d, uint32_t notify);                  // 14 0x00923AE5
 	virtual void Clear(uint32_t type);                                           // 15 0x00922FA6
-	virtual bool m16(uint32_t a, uint32_t b, uint32_t c);                        // 16 0x009224DC
 	virtual bool GetClipboardText(cIGZString *out);                              // 17 0x0092246B
+	virtual bool GetClipboardText(uint32_t a, uint32_t b, uint32_t c);           // 16 0x009224DC
 	virtual bool m18(uint32_t a, uint32_t b, uint32_t c, uint32_t d);            // 18 0x009224FB
 	virtual bool SetClipboardText(const cIGZString *s, uint32_t a);              // 19 0x009232DC
 	virtual cClip78 *SDel(unsigned flags);                                       // 20 0x00923256
@@ -237,10 +237,10 @@ public:
 	virtual bool GetClipboardData(uint32_t type, uint32_t iid, void **out, uint32_t id);   // 14 0x00922B4B
 	virtual bool SetClipboardData(cIGZUnknown *d, uint32_t notify, uint32_t id);           // 15 0x00922BCA
 	virtual bool ClearClipboard(uint32_t type, uint32_t id);                               // 16 0x00922C3B
-	virtual bool m17(uint32_t a, uint32_t b, uint32_t c, uint32_t id);            // 17 0x00922D8A
-	virtual bool m18(uint32_t a, uint32_t id);                                    // 18 0x00922CA6
-	virtual bool m19(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e); // 19 0x00922E09
+	virtual bool GetClipboardText(uint32_t a, uint32_t id);                       // 18 0x00922CA6
+	virtual bool GetClipboardText(uint32_t a, uint32_t b, uint32_t c, uint32_t id);   // 17 0x00922D8A
 	virtual bool SetClipboardText(uint32_t a, uint32_t b, uint32_t id);                        // 20 0x00922D19
+	virtual bool SetClipboardText(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e); // 19 0x00922E09
 
 	uint8_t pad4[0x20 - 4];
 	bool inited;            // +0x20
@@ -305,7 +305,7 @@ bool cClip78::GetClipboardText(cIGZString *out)
 }
 
 #pragma code_seg(".text$009224DC")
-bool cClip78::m16(uint32_t a, uint32_t b, uint32_t c)
+bool cClip78::GetClipboardText(uint32_t a, uint32_t b, uint32_t c)
 {
 	cRZCriticalSectionHolder h(CS());
 	return false;
@@ -382,7 +382,7 @@ bool cClip78::Shutdown()
 }
 
 #pragma code_seg(".text$00922908")
-uint32_t cClip78::GetAvailableTypes(uint32_t *arr, uint32_t *count)
+uint32_t cClip78::GetAvailableClipboardDataTypes(uint32_t *arr, uint32_t *count)
 {
 	cRZCriticalSectionHolder h(CS());
 	uint32_t n = data.count;
@@ -402,7 +402,7 @@ uint32_t cClip78::GetAvailableTypes(uint32_t *arr, uint32_t *count)
 }
 
 #pragma code_seg(".text$00922EE8")
-bool cClip78::IsDataTypeAvailable(uint32_t type)
+bool cClip78::IsClipboardDataTypeAvailable(uint32_t type)
 {
 	cRZCriticalSectionHolder h(CS());
 	return data.Find(type) != data.header;
@@ -419,7 +419,7 @@ cIGZUnknown *cClip78::GetClipboardData(uint32_t type)
 }
 
 #pragma code_seg(".text$00922F5C")
-bool cClip78::GetData(uint32_t type, uint32_t iid, void **out)
+bool cClip78::GetClipboardData(uint32_t type, uint32_t iid, void **out)
 {
 	cRZCriticalSectionHolder h(CS());
 	sNode78 *n = data.Find(type);
@@ -624,14 +624,14 @@ bool cMgr78::IsClipboardDataTypeAvailable(uint32_t type, uint32_t id)
 	{
 		sNode78 *e = clips.header;
 		for (sNode78 *it = e->left; it != e; it = TreeNext78(it))
-			if (((cIGZClipboard78 *)it->value)->IsDataTypeAvailable(type))
+			if (((cIGZClipboard78 *)it->value)->IsClipboardDataTypeAvailable(type))
 				return true;
 	}
 	else
 	{
 		cIGZClipboard78 *c = GetClipboard(id);
 		if (c)
-			return c->IsDataTypeAvailable(type);
+			return c->IsClipboardDataTypeAvailable(type);
 	}
 	return false;
 }
@@ -723,7 +723,7 @@ int32_t cMgr78::GetClipboardWithDataTypeAvailable(uint32_t type)
 	cRZCriticalSectionHolder h(CS());
 	sNode78 *e = clips.header;
 	for (sNode78 *it = e->left; it != e; it = TreeNext78(it))
-		if (((cIGZClipboard78 *)it->value)->IsDataTypeAvailable(type))
+		if (((cIGZClipboard78 *)it->value)->IsClipboardDataTypeAvailable(type))
 			return it->key;
 	return -3;
 }
@@ -736,14 +736,14 @@ bool cMgr78::GetClipboardData(uint32_t type, uint32_t iid, void **out, uint32_t 
 	{
 		sNode78 *e = clips.header;
 		for (sNode78 *it = e->left; it != e; it = TreeNext78(it))
-			if (((cIGZClipboard78 *)it->value)->GetData(type, iid, out))
+			if (((cIGZClipboard78 *)it->value)->GetClipboardData(type, iid, out))
 				return true;
 	}
 	else
 	{
 		cIGZClipboard78 *c = GetClipboard(id);
 		if (c)
-			return c->GetData(type, iid, out);
+			return c->GetClipboardData(type, iid, out);
 	}
 	return false;
 }
@@ -790,7 +790,7 @@ bool cMgr78::ClearClipboard(uint32_t type, uint32_t id)
 }
 
 #pragma code_seg(".text$00922CA6")
-bool cMgr78::m18(uint32_t a, uint32_t id)
+bool cMgr78::GetClipboardText(uint32_t a, uint32_t id)
 {
 	cRZCriticalSectionHolder h(CS());
 	if (id == 0xFFFFFFFE)
@@ -831,27 +831,27 @@ bool cMgr78::SetClipboardText(uint32_t a, uint32_t b, uint32_t id)
 }
 
 #pragma code_seg(".text$00922D8A")
-bool cMgr78::m17(uint32_t a, uint32_t b, uint32_t c, uint32_t id)
+bool cMgr78::GetClipboardText(uint32_t a, uint32_t b, uint32_t c, uint32_t id)
 {
 	cRZCriticalSectionHolder h(CS());
 	if (id == 0xFFFFFFFE)
 	{
 		sNode78 *e = clips.header;
 		for (sNode78 *it = e->left; it != e; it = TreeNext78(it))
-			if (((cIGZClipboard78 *)it->value)->m16(a, b, c))
+			if (((cIGZClipboard78 *)it->value)->GetClipboardText(a, b, c))
 				return true;
 	}
 	else
 	{
 		cIGZClipboard78 *cl = GetClipboard(id);
 		if (cl)
-			return cl->m16(a, b, c);
+			return cl->GetClipboardText(a, b, c);
 	}
 	return false;
 }
 
 #pragma code_seg(".text$00922E09")
-bool cMgr78::m19(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t id)
+bool cMgr78::SetClipboardText(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t id)
 {
 	cRZCriticalSectionHolder h(CS());
 	if (id == 0xFFFFFFFF)

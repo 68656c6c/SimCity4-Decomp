@@ -43,10 +43,10 @@ struct cSetF83 {
     virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
     virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0; virtual void vfn_0x18() = 0;
 	virtual void Put(unsigned iid, const VarF83 &v) = 0;     // 7
-	void SetIt(int arg);                                         // 0x009296A5
+	void SetStatusParameterValue(int arg);                       // 0x009296A5
 };
 #pragma code_seg(".text$009296A5")
-void cSetF83::SetIt(int arg)
+void cSetF83::SetStatusParameterValue(int arg)
 {
 	Put(0x2B999D2B, VarF83(arg));
 }
@@ -55,10 +55,10 @@ struct cChkF83 {
     virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
     virtual void vfn_0x10() = 0; virtual void vfn_0x14() = 0;
 	virtual int Get(unsigned a) = 0;      // 6
-	bool Check(unsigned a, unsigned b);   // 0x009296D5
+	bool ValidateParameter(unsigned a, unsigned b);   // 0x009296D5
 };
 #pragma code_seg(".text$009296D5")
-bool cChkF83::Check(unsigned a, unsigned b)
+bool cChkF83::ValidateParameter(unsigned a, unsigned b)
 {
 	if (Get(a) && b == 0xFF)
 		return true;
@@ -79,10 +79,10 @@ struct cOutF83 {
 	virtual bool Lookup(unsigned a, unsigned b, unsigned *pb, cIGZUnknown **out) = 0;   // 9
 	unsigned f4;
 	IFwF83 *p8;
-	int Forward(unsigned a, unsigned b, unsigned c);   // 0x00929994
+	int ExecuteCommand(unsigned a, unsigned b, unsigned c);   // 0x00929994
 };
 #pragma code_seg(".text$00929994")
-int cOutF83::Forward(unsigned a, unsigned b, unsigned c)
+int cOutF83::ExecuteCommand(unsigned a, unsigned b, unsigned c)
 {
 	cIGZUnknown *out = 0;
 	if (p8)
@@ -106,10 +106,10 @@ struct cSetCF83 {
 	virtual void Resize(unsigned n, unsigned arg) = 0;   // 7
 	unsigned f4;
 	struct { sNodeF83 *header; unsigned count; } m;       // +8, +0xC
-	void Grow(unsigned arg);                              // 0x00929E19
+	void AppendParameter(unsigned arg);                   // 0x00929E19
 };
 #pragma code_seg(".text$00929E19")
-void cSetCF83::Grow(unsigned arg)
+void cSetCF83::AppendParameter(unsigned arg)
 {
 	unsigned n = 0;
 	if (m.count)
@@ -156,12 +156,12 @@ struct cJoinF83
 {
 	char unknown_0x00[8];
 	IProvF83 *p8;
-	bool Build(unsigned id, IListF83 *list, cIGZString *out);   // 0x0092A720
+	bool ConvertCommandToString(unsigned id, IListF83 *list, cIGZString *out);   // 0x0092A720
 	void Quote(const cIGZString *src, cIGZString *dst);   // 0x00929740
-	bool Join(IListF83 *list, cIGZString *out);           // 0x0092A810
+	bool ConvertCommandOutputToString(IListF83 *list, cIGZString *out);   // 0x0092A810
 };
 #pragma code_seg(".text$0092A810")
-bool cJoinF83::Join(IListF83 *list, cIGZString *out)
+bool cJoinF83::ConvertCommandOutputToString(IListF83 *list, cIGZString *out)
 {
 	cRZString s;
 	out->Resize(0);
@@ -177,7 +177,7 @@ bool cJoinF83::Join(IListF83 *list, cIGZString *out)
 	return true;
 }
 #pragma code_seg(".text$0092A720")
-bool cJoinF83::Build(unsigned id, IListF83 *list, cIGZString *out)
+bool cJoinF83::ConvertCommandToString(unsigned id, IListF83 *list, cIGZString *out)
 {
 	out->Erase(0, (unsigned)-1);
 	if (p8)

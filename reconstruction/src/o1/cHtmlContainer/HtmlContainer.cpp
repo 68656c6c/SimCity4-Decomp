@@ -10,16 +10,16 @@
 #include "cHTMLContainerElement.h"
 
 #pragma code_seg(".text$00908459")
-void cHTMLContainerElement::Slot10(int arg)
+void cHTMLContainerElement::SetLinkColor(int arg)
 {
 	std::vector<cHTMLElement *>::iterator it = children.begin();
 	std::vector<cHTMLElement *>::iterator end = children.end();
 	for (; it != end; ++it)
-		(*it)->Slot10(arg);
+		(*it)->SetLinkColor(arg);
 }
 
 #pragma code_seg(".text$0090888C")
-void cHTMLContainerElement::Slot1(cHTMLElement *child)
+void cHTMLContainerElement::Insert(cHTMLElement *child)
 {
 	children.push_back(child);
 }
@@ -41,13 +41,13 @@ bool cHTMLElement::Visible(cHTMLDrawContext *ctx)
 }
 
 #pragma code_seg(".text$00909879")
-void cHTMLContainerElement::Slot5(cHTMLDrawContext *ctx)
+void cHTMLContainerElement::Draw(cHTMLDrawContext *ctx)
 {
 	DrawChildren(ctx);
 }
 
 #pragma code_seg(".text$00909A07")
-void cHTMLContainerElement::Slot3(cHTMLDrawContext *ctx)
+void cHTMLContainerElement::Layout(cHTMLDrawContext *ctx)
 {
 	ResetChildren(ctx);
 }
@@ -67,7 +67,7 @@ void cHTMLContainerElement::DrawChildren(cHTMLDrawContext *ctx)
 	{
 		cHTMLElement *child = *it;
 		if (child->Visible(ctx))
-			child->Slot5(ctx);
+			child->Draw(ctx);
 	}
 }
 
@@ -78,7 +78,7 @@ void cHTMLContainerElement::ResetChildren(cHTMLDrawContext *ctx)
 	std::vector<cHTMLElement *>::iterator it = children.begin();
 	std::vector<cHTMLElement *>::iterator end = children.end();
 	for (; it != end; ++it)
-		(*it)->Slot3(ctx);
+		(*it)->Layout(ctx);
 }
 
 #pragma code_seg(".text$009092BE")
@@ -100,7 +100,7 @@ void cHTMLContainerElement::PostLayoutContainer()
 void cHTMLContainerElement::DrawIfSet(cHTMLDrawContext *ctx)
 {
 	if (!flag9)
-		Slot3(ctx);
+		Layout(ctx);
 }
 
 #pragma code_seg(".text$009092F8")
@@ -159,7 +159,7 @@ void cHTMLContainerElement::LayoutHeading(cHTMLDrawContext *ctx)
 void cHTMLContainerElement::DrawEnsured(cHTMLDrawContext *ctx)
 {
 	if (!flag9)
-		Slot3(ctx);
+		Layout(ctx);
 	DrawChildren(ctx);
 }
 

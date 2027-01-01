@@ -31,7 +31,7 @@ public:
 };
 
 #pragma code_seg(".text$0090CD3D")
-void *__stdcall Gimex_Alloc(unsigned n)
+void *__stdcall galloc(unsigned n)
 {
 	return operator new[](n);
 }
@@ -50,13 +50,13 @@ unsigned __stdcall Gimex_StreamV5(cIGimexStream *s)
 }
 
 #pragma code_seg(".text$0090CDB3")
-int __stdcall Gimex_Seek(cIGimexStream *s, unsigned pos, int whence)
+int __stdcall gseek(cIGimexStream *s, unsigned pos, int whence)
 {
 	return s->v12(pos) == pos;
 }
 
 #pragma code_seg(".text$0090CDCC")
-unsigned __int64 __stdcall Gimex_Tell(cIGimexStream *s)
+unsigned __int64 __stdcall glen(cIGimexStream *s)
 {
 	return s->v07();
 }
@@ -101,7 +101,7 @@ struct GimexInfo
 };
 
 #pragma code_seg(".text$0090CDEA")
-GimexInfo *Gimex_NewInfo()
+GimexInfo *NULL_about()
 {
 	GimexInfo *info = (GimexInfo *)operator new(0x100);
 	if (info)
@@ -279,7 +279,7 @@ void *cRZMessagePoolService::Realloc(void *oldPtr, unsigned newSize)
 struct cZeroStubs
 {
 	uint32_t Zero8(void *a, void *b);                  // 0x0090CE94
-	uint32_t Zero16(int a, int b, int c, int d);       // 0x0090CE99
+	uint32_t LoadNNTPDocument(int a, int b, int c, int d);   // 0x0090CE99
 	uint32_t Zero4(int a);                             // 0x0090CE9E
 };
 
@@ -290,7 +290,7 @@ uint32_t cZeroStubs::Zero8(void *a, void *b)
 }
 
 #pragma code_seg(".text$0090CE99")
-uint32_t cZeroStubs::Zero16(int a, int b, int c, int d)
+uint32_t cZeroStubs::LoadNNTPDocument(int a, int b, int c, int d)
 {
 	return 0;
 }

@@ -1,5 +1,5 @@
 // flags: o1
-// HTML image-like items: draw helper and Slot5 variants.
+// HTML image-like items: draw helper and Draw variants.
 #include "cRZRect.h"
 #include "cHTMLElement.h"
 
@@ -48,8 +48,8 @@ void Fn8D9020(cGfxJ *g, cObjJ *o, int v, const cRZRect *r, const void *p);   // 
 class cItemJ : public cHTMLElement
 {
 public:
-	virtual void Slot5(cHTMLDrawContext *ctx);   // 0x9095E1
-	void DrawX(const cRZRect *r, cHTMLDrawContext *ctx);   // 0x908FD5
+	virtual void Draw(cHTMLDrawContext *ctx);    // 0x9095E1
+	void DrawGivenScreenRect(const cRZRect *r, cHTMLDrawContext *ctx);   // 0x908FD5
 protected:
 	int pad1C[2];
 	cObjJ *obj24;
@@ -65,7 +65,7 @@ struct sEntK { int a, b, c, d, y, f14; };
 class cItemK : public cHTMLElement
 {
 public:
-	virtual void Slot5(cHTMLDrawContext *ctx);   // 0x909757
+	virtual void Draw(cHTMLDrawContext *ctx);    // 0x909757
 protected:
 	int pad1C[2];
 	int f24;
@@ -78,7 +78,7 @@ protected:
 };
 
 #pragma code_seg(".text$00908FD5")
-void cItemJ::DrawX(const cRZRect *r, cHTMLDrawContext *ctx)
+void cItemJ::DrawGivenScreenRect(const cRZRect *r, cHTMLDrawContext *ctx)
 {
 	if (ctx->gfx->BeginState(0x8010)) {
 		if (obj24) {
@@ -92,21 +92,21 @@ void cItemJ::DrawX(const cRZRect *r, cHTMLDrawContext *ctx)
 	}
 }
 #pragma code_seg(".text$009095E1")
-void cItemJ::Slot5(cHTMLDrawContext *ctx)
+void cItemJ::Draw(cHTMLDrawContext *ctx)
 {
 	if (!flag9)
-		Slot3(ctx);
+		Layout(ctx);
 	if (ctx->Test(&area, 0)) {
 		cRZRect r;
 		ctx->DocumentRectToScreenRect(&area, &r);
-		DrawX(&r, ctx);
+		DrawGivenScreenRect(&r, ctx);
 	}
 }
 #pragma code_seg(".text$00909757")
-void cItemK::Slot5(cHTMLDrawContext *ctx)
+void cItemK::Draw(cHTMLDrawContext *ctx)
 {
 	if (!flag9)
-		Slot3(ctx);
+		Layout(ctx);
 	int base = f24;
 	sEntK *it = eb;
 	sEntK *end = ee;

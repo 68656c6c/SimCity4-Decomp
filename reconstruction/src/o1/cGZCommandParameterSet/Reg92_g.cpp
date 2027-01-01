@@ -26,9 +26,9 @@ struct cMapAF83
 	unsigned f4;
 	TreeF83 t;      // +8
 	void *Get(unsigned k);        // 0x0092A162
-	void *Lookup(unsigned k);     // 0x0092A186
-	void Remove(unsigned k);      // 0x0092A1A5
-	int NextKey(unsigned k);      // 0x0092A1C9
+	void *GetParameter(unsigned k);   // 0x0092A186
+	void RemoveParameter(unsigned k);   // 0x0092A1A5
+	int GetNextParameterID(unsigned k);   // 0x0092A1C9
 };
 #pragma code_seg(".text$0092A162")
 void *cMapAF83::Get(unsigned k)
@@ -39,7 +39,7 @@ void *cMapAF83::Get(unsigned k)
 	return (char *)this + 0x14;
 }
 #pragma code_seg(".text$0092A186")
-void *cMapAF83::Lookup(unsigned k)
+void *cMapAF83::GetParameter(unsigned k)
 {
 	sNodeF83 *n = t.Find(k);
 	if (n != t.header)
@@ -47,14 +47,14 @@ void *cMapAF83::Lookup(unsigned k)
 	return 0;
 }
 #pragma code_seg(".text$0092A1A5")
-void cMapAF83::Remove(unsigned k)
+void cMapAF83::RemoveParameter(unsigned k)
 {
 	sNodeF83 *n = t.Find(k);
 	if (n != t.header)
 		t.Erase(n);
 }
 #pragma code_seg(".text$0092A1C9")
-int cMapAF83::NextKey(unsigned k)
+int cMapAF83::GetNextParameterID(unsigned k)
 {
 	sNodeF83 *n = t.Find(k);
 	sNodeF83 *e = t.header;

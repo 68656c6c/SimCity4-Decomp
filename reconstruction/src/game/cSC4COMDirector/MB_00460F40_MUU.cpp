@@ -199,7 +199,7 @@ cIGZUnknown *Create8B00D0();  // 0x008B00D0
 cIGZUnknown *Create8B10D0();  // 0x008B10D0
 cIGZUnknown *Create8B3780();  // 0x008B3780
 cIGZUnknown *Create9135E8();  // 0x009135E8
-cIGZUnknown *Create92EA44();  // 0x0092EA44
+cIGZUnknown *GZCOM_CreatecGZMessageQueueManager2();  // 0x0092EA44
 cIGZUnknown *Create92EBB7();  // 0x0092EBB7
 cRZCOMDllDirector *GetCOMDirector43CAC0B9();  // 0x0090ADE3
 cRZCOMDllDirector *GetCOMDirector5AA40BD3();  // 0x00896012
@@ -392,7 +392,7 @@ uint32_t GetClassID8AEAB0();  // 0x008AEAB0
 uint32_t GetClassID8AEAC0();  // 0x008AEAC0
 uint32_t GetClassID8AEAF0();  // 0x008AEAF0
 uint32_t GetClassID91328C();  // 0x0091328C
-uint32_t GetClassID92D02D();  // 0x0092D02D
+uint32_t GZCOM_cGZMessageQueueManager2CLSID();  // 0x0092D02D
 uint32_t GetClassID92D055();  // 0x0092D055
 
 class cSC4COMDirector : public cRZCOMDllDirector
@@ -451,7 +451,7 @@ cSC4COMDirector::cSC4COMDirector()
 		director->OnStart(com);
 	}
 	AddCls(GetClassID92D055(), Create92EBB7);
-	AddCls(GetClassID92D02D(), Create92EA44);
+	AddCls(GZCOM_cGZMessageQueueManager2CLSID(), GZCOM_CreatecGZMessageQueueManager2);
 	AddCls(GetClassID91328C(), Create9135E8);
 	AddCls(GetClassID8AE770(), Create8B10D0);
 	AddCls(GetClassID8AE920(), Create8AFD80);

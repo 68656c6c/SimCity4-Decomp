@@ -42,7 +42,7 @@ class cHtmlRow_0090A448;
 class cHtmlTable_0090A448 : public cHTMLContainerElement
 {
 public:
-	virtual void Slot3(cHTMLDrawContext *ctx);   // 0x0090A448
+	virtual void Layout(cHTMLDrawContext *ctx);   // 0x0090A448
 	int MaxCols_0090A448();                       // 0x009097F8
 	void MaxHeight_0090A448(int row, int h);      // 0x009097D9
 	void MinWidth_0090A448(int col, int w);       // 0x00909A47
@@ -64,7 +64,7 @@ public:
 };
 
 #pragma code_seg(".text$0090A448")
-void cHtmlTable_0090A448::Slot3(cHTMLDrawContext *ctx)
+void cHtmlTable_0090A448::Layout(cHTMLDrawContext *ctx)
 {
 	ctx->RenderLineElements(true);
 	std::vector<cHtmlRow_0090A448 *>::iterator it = rows.begin();

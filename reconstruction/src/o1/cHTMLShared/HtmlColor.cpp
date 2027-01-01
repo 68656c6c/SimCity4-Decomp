@@ -32,7 +32,7 @@ static bool IsHexDigit(char c)
 }
 
 #pragma code_seg(".text$0090AA54")
-void ParseHtmlColor(const cRZString &name, unsigned *out)
+void SetColor(const cRZString &name, unsigned *out)
 {
 	cRZString s(name, 0, (uint32_t)-1);
 	if (s.size() != 0 && s[0] != '#')
@@ -68,25 +68,25 @@ void ParseHtmlColor(const cRZString &name, unsigned *out)
 }
 
 #pragma code_seg(".text$0090A8F5")
-int FindSkip(const cRZString &s, int pos)
+int HTMLBackspace(const cRZString &s, int pos)
 {
 	return pos - Fn0091073C(s.begin() + pos, pos, -2);
 }
 
 #pragma code_seg(".text$0090A915")
-void ParseInt(const cRZString &s, int *out)
+void SetPixels(const cRZString &s, int *out)
 {
 	*out = Fn0090FE93(s.begin());
 }
 
 #pragma code_seg(".text$0090A929")
-int ParseFrom(const cRZString &s, int pos)
+int HTMLIsSpace(const cRZString &s, int pos)
 {
 	return Fn0090A820(s.begin() + pos, s.size() - pos);
 }
 
 #pragma code_seg(".text$0090A947")
-int FindFrom(const cRZString &s, int pos)
+int HTMLAdvance(const cRZString &s, int pos)
 {
 	return Fn009106A9(s.begin() + pos, s.size() - pos, -2) + pos;
 }
@@ -109,7 +109,7 @@ bool StartsWithN(const cRZString &s, unsigned n, const char *str)
 }
 
 #pragma code_seg(".text$0090A9AA")
-bool StartsWithChar(const cRZString &s, char c)
+bool StringLeftEquals(const cRZString &s, char c)
 {
 	return s.size() >= 1 && s[0] == c;
 }
@@ -164,7 +164,7 @@ void cHtmlLabel::SetColor30(const cRZString &name)
 {
 	GColor c;
 	*(unsigned *)&c = 0xFF000000;
-	ParseHtmlColor(name, (unsigned *)&c);
+	SetColor(name, (unsigned *)&c);
 	color30 = RZGetGraphicSystem()->ConvertRGBValueToNative(*(unsigned *)&c.r, *(unsigned *)&c.g, *(unsigned *)&c.b);
 }
 
@@ -173,7 +173,7 @@ void cHtmlLabel::SetColor38(const cRZString &name)
 {
 	GColor c;
 	*(unsigned *)&c = 0xFF000000;
-	ParseHtmlColor(name, (unsigned *)&c);
+	SetColor(name, (unsigned *)&c);
 	color38 = RZGetGraphicSystem()->ConvertRGBValueToNative(*(unsigned *)&c.r, *(unsigned *)&c.g, *(unsigned *)&c.b);
 }
 
@@ -182,7 +182,7 @@ void cHtmlLabel::SetColor34(const cRZString &name)
 {
 	GColor c;
 	*(unsigned *)&c = 0xFF000000;
-	ParseHtmlColor(name, (unsigned *)&c);
+	SetColor(name, (unsigned *)&c);
 	color34 = RZGetGraphicSystem()->ConvertRGBValueToNative(*(unsigned *)&c.r, *(unsigned *)&c.g, *(unsigned *)&c.b);
 }
 
@@ -204,7 +204,7 @@ struct cStrTmp2_0090A9EE
 	unsigned rc;
 };
 #pragma code_seg(".text$0090A9EE")
-void ParseSizeSpec_0090A9EE(const cRZString &s, GSizeSpec *out)
+void SetLength(const cRZString &s, GSizeSpec *out)
 {
 	out->isPercent = 0;
 	out->value = 0;

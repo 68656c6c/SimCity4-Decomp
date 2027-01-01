@@ -37,7 +37,7 @@ struct cPtrVecR
 class cHtmlRow : public cHTMLElement
 {
 public:
-	virtual void Slot1(cHTMLElement *child);
+	virtual void Insert(cHTMLElement *child);
 	cPtrVecR kids;   // +0x28
 	int f34;
 	bool flag38;
@@ -76,7 +76,7 @@ bool cHTMLDocument::ParseTD(cHtmlRow *row)
 		cell->f34 = row->f34;
 		cell->flag38 = true;
 	}
-	row->Slot1(cell);
+	row->Insert(cell);
 	row->kids.PushBack(cell);
 	cRZString tmp;
 	if (FindAttribute("VALIGN", &tmp, 1))

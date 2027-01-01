@@ -75,7 +75,7 @@ uint32_t cMgr78_00922A66::GetAvailableClipboardDataTypes(uint32_t *arr, uint32_t
         {
             uint32_t rem;
             rem = *count - n;
-            n += ((cIGZClipboard78 *)it->value)->GetAvailableTypes(arr + n, &rem);
+            n += ((cIGZClipboard78 *)it->value)->GetAvailableClipboardDataTypes(arr + n, &rem);
         }
         *count = n;
     }
@@ -84,7 +84,7 @@ uint32_t cMgr78_00922A66::GetAvailableClipboardDataTypes(uint32_t *arr, uint32_t
         cIGZClipboard78 *c = GetClipboard(id);
         if (c)
         {
-            return c->GetAvailableTypes(arr, count);
+            return c->GetAvailableClipboardDataTypes(arr, count);
         }
     }
     return *count;
