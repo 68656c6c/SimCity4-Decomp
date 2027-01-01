@@ -1,7 +1,6 @@
-#include <map>
 #include "cGZPersistResourceKey.h"
 #include "cRZRandom.h"
-typedef unsigned int uint32_t;
+#include "cSTETerrain.h"
 
 struct cPoint2_00749130                                          // x and z of a terrain position
 {
@@ -13,67 +12,36 @@ class cISTEModelManager_00749130                                 // the name is 
 public:
 	virtual void vfn_0x00_00749130(); virtual void vfn_0x04_00749130(); virtual void vfn_0x08_00749130(); virtual void vfn_0x0c_00749130();
 	virtual void vfn_0x10_00749130();
-	virtual void AddModel(const cGZPersistResourceKey &model, const cPoint2_00749130 &position, int orientation, float turn);   // +0x14
-};
-struct cFloraType_00749130
-{
-	char pad_0x00[0x2c];
-	uint32_t maxPerCell;                                // +0x2c
-	uint32_t modelId;                                   // +0x30
-	float maxTurn;                                      // +0x34
-};
-struct cFloraState_00749130
-{
-	char pad_0x00[0x14];
-	unsigned char stage;                                // +0x14
-	int orientation;                                    // +0x18
-	int pad_0x1c;
-	cFloraType_00749130 *type;                                   // +0x20
+	virtual void AddModel(const cGZPersistResourceKey &model, const cPoint2_00749130 &position, float strength, float turn);   // +0x14
 };
 extern cRZRandom gFloraRandom_00749130;                          // 0x00B4BC78
 typedef std::map<uint32_t, uint32_t> tCellCountMap_00749130;
 
-class cSTETerrain_00749130                                       // as in the integrated 0x00749310
-{
-public:
-	bool AddFloraModelToCell(uint32_t cellIndex, cFloraState_00749130 *flora);
-
-	char pad_0x00[0x28];
-	uint32_t width, height;                             // +0x28
-	char pad_0x30[8];
-	uint32_t cellCountX;                                // +0x38
-	char pad_0x3c[0x14];
-	float sizeX, sizeZ;                                 // +0x50
-	char pad_0x58[0xf8 - 0x58];
-	cISTEModelManager_00749130 *modelManager;                    // +0xf8
-	char pad_0xfc[0x1d4 - 0xfc];
-	tCellCountMap_00749130 floraPerCell;                         // +0x1d4
-};
 static const float kCellSize = 16.0f;
 
 // adds a model at a random point of the cell when the cell still has room for this type of flora
 #pragma code_seg(".text$00749130")
-bool cSTETerrain_00749130::AddFloraModelToCell(uint32_t cellIndex, cFloraState_00749130 *flora)
+bool cSTETerrain::BrushFnPaint(int32_t index, const tBrushContext &context)
 {
-	if (!modelManager || !flora->type || !flora->stage)
+	if (!field_0xf8 || !context.component || !context.value)
 		return false;
-	uint32_t x = cellIndex % cellCountX;
-	uint32_t z = cellIndex / cellCountX;
-	if (x >= width || z >= height)
+	uint32_t x = index % vertexCountX;
+	uint32_t z = index / vertexCountX;
+	if (x >= cellCountX || z >= cellCountZ)
 		return false;
-	uint32_t key = z * cellCountX + x;
+	uint32_t key = z * vertexCountX + x;
 	uint32_t *count;
-	tCellCountMap_00749130::iterator it = floraPerCell.find(key);
-	if (it != floraPerCell.end())
+	tCellCountMap_00749130::iterator it = placedPerCell.find(key);
+	if (it != placedPerCell.end())
 		count = &it->second;
 	else
-		count = &floraPerCell.insert(tCellCountMap_00749130::value_type(key, 0)).first->second;
-	if (*count > flora->type->maxPerCell)
+		count = &placedPerCell.insert(tCellCountMap_00749130::value_type(key, 0)).first->second;
+	if (*count > context.component->maxPerCell)
 		return false;
 	++*count;
-	cGZPersistResourceKey model(0x7ab50e44, 0x891b0e1a, flora->type->modelId);
+	cGZPersistResourceKey model(0x7ab50e44, 0x891b0e1a, context.component->modelID);
 	cPoint2_00749130 position;
-	float turn = flora->type->maxTurn > 0.0f ? static_cast<float>(gFloraRandom_00749130.RandomDoubleRangeUniform(0.0, flora->type->maxTurn)) : 0.0f;
+	float turn = context.component->maxTurn > 0.0f ? static_cast<float>(gFloraRandom_00749130.RandomDoubleRangeUniform(0.0, context.component->maxTurn)) : 0.0f;
 	float minX = static_cast<int>(x) * kCellSize;
 	float minZ = static_cast<int>(z) * kCellSize;
 	float maxX = minX + kCellSize;
@@ -84,7 +52,7 @@ bool cSTETerrain_00749130::AddFloraModelToCell(uint32_t cellIndex, cFloraState_0
 		maxZ = sizeZ;
 	position.x = static_cast<float>(gFloraRandom_00749130.RandomDoubleRangeUniform(minX, maxX));
 	position.z = static_cast<float>(gFloraRandom_00749130.RandomDoubleRangeUniform(minZ, maxZ));
-	modelManager->AddModel(model, position, flora->orientation, turn);
+	reinterpret_cast<cISTEModelManager_00749130 *>(field_0xf8)->AddModel(model, position, context.strength, turn);
 	return false;
 }
 #pragma code_seg()

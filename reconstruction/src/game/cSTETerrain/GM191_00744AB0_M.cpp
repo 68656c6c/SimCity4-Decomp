@@ -1,16 +1,9 @@
+#include "cSTETerrain.h"
+#include "cSTESurfaceWater.h"
 extern const float DAT_00a81054;
-struct G191B_00744AB0 { char unknown_0x00[0x18]; float *data; };
-struct cSTETerrain_00744AB0 {
-	char unknown_0x00[0x24];
-	G191B_00744AB0 *buf;
-	char pad_0x28[0x38 - 0x28];
-	unsigned w, h;
-	float GetWaterDepthAtVertex(unsigned x, unsigned y);
-};
 #pragma code_seg(".text$00744AB0")
-float cSTETerrain_00744AB0::GetWaterDepthAtVertex(unsigned x, unsigned y)
+float cSTETerrain::GetWaterDepthAtVertex(int32_t x, int32_t y)
 {
-if (x >= w) return DAT_00a81054; if (y >= h) return DAT_00a81054; return buf->data[(w * y + x) * 9];
+if (x >= vertexCountX) return DAT_00a81054; if (y >= vertexCountZ) return DAT_00a81054; return surfaceWater->vertices[vertexCountX * y + x].depth;
 }
 #pragma code_seg()
-
