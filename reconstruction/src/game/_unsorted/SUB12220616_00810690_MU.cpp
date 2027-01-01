@@ -3,6 +3,7 @@
 #include <algorithm>
 #include "gzcom.h"
 #include "cRZRect.h"
+#include "EAMad.h"
 #include "cIGZWinMgr.h"
 #define SLOT_00810690(n) virtual void vfn_##n();
 #define SLOT4_00810690(n) SLOT_00810690(n##0) SLOT_00810690(n##4) SLOT_00810690(n##8) SLOT_00810690(n##c)
@@ -92,8 +93,6 @@ public:
 	cIGZBuffer *surface;                                  // +0x1f4
 	cRZRect drawArea;                                     // +0x1f8
 };
-void InitBlockDecoder_00810690(unsigned char *bits, int hasMotion, int quantizer);                  // 0x008246C8
-void DecodeMacroBlock_00810690(unsigned char *previous, unsigned char *current, uint32_t width);    // 0x008247E8
 #undef SLOT4
 #undef SLOT
 #pragma code_seg(".text$00810690")
@@ -177,9 +176,9 @@ bool cSC4MadCowPlayerWin_00810690::DecodeFrame(uint32_t type, bool skipDraw)
 	if (!input->Read(bitStream.begin(), dataSize))
 		return false;
 	if (type != 0x6b44414d)
-		InitBlockDecoder_00810690(bitStream.begin(), 1, header.quantizer);
+		nEAMad::StartFrame(reinterpret_cast<unsigned short *>(bitStream.begin()), 1, header.quantizer);
 	else
-		InitBlockDecoder_00810690(bitStream.begin(), 0, header.quantizer);
+		nEAMad::StartFrame(reinterpret_cast<unsigned short *>(bitStream.begin()), 0, header.quantizer);
 	unsigned char *previousRow = frameData[previousFrame].begin();
 	unsigned char *currentRow = frameData[currentFrame].begin();
 	uint32_t blockRowSize = width * 32;
@@ -191,7 +190,7 @@ bool cSC4MadCowPlayerWin_00810690::DecodeFrame(uint32_t type, bool skipDraw)
 		currentRow += blockRowSize;
 		for (uint32_t x = 0; x < width; x += 16)
 		{
-			DecodeMacroBlock_00810690(previous, current, width);
+			nEAMad::DecodeMacroblock(reinterpret_cast<int *>(previous), reinterpret_cast<int *>(current), width);
 			previous += 0x20;
 			current += 0x20;
 		}

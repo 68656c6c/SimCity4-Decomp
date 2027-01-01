@@ -40,9 +40,35 @@ may matter (name mangling, exception handling); not tested yet.
 
 ## Intel C++ outside this region
 
-A video decoder at 0x823F78-0x825B58 (13 functions, 7,136 bytes) matches with `icl /Od`; five of the functions were tried with
-the other compilers and fit none. It has no compile record, so another version of the compiler or one with the
-record turned off made it.
+The 13 functions at 0x823F78-0x825B58 (7,136 bytes) are a video decoder and match with `icl /Od`; five of them were tried with the
+other compilers and fit none. They are in `reconstruction/src/icl/EAMad/`, declared in `reconstruction/include/EAMad.h`,
+namespace `nEAMad`. **The names are ours**, not the developers'.
+
+What it is: the decoder of Electronic Arts' MAD video codec (FFmpeg: `eamad`). Evidence: the only caller, the movie reader
+(`DecodeFrame`, 0x810690), handles chunks tagged `MADk`, `MADm` and `MADe`, then calls `StartFrame` once and `DecodeMacroblock` for
+every 16x16 block; the table at 0xB104A0 is the MPEG-1 default intra matrix; the IDCT uses the AAN factors (1.306563, 0.707107,
+0.541196, 0.382683) and the block order is a zigzag.
+
+| Address | Name | What it does |
+|---|---|---|
+| 0x823F78 | `BuildTables` | clamp and VLC lookup tables, once |
+| 0x824388 | `ReadMotion` | reads one motion (or brightness) code |
+| 0x8243B8 | `FillBlock` | fills an 8x8 block with one value |
+| 0x824448 | `CompensateLuma` | copies an 8x8 luma block from the previous frame and adds an offset |
+| 0x8245E8 | `CompensateChroma` | the same for a chroma block |
+| 0x8246C8 | `StartFrame` | starts the bit reader, scales the quantiser table |
+| 0x8247E8 | `DecodeMacroblock` | four luma and two chroma blocks, then writes the pixels |
+| 0x824F08 | `IdctPass1` | first IDCT pass, 8 values, transposing |
+| 0x825228 | `IdctPass2` | second IDCT pass |
+| 0x8254A8 | `InverseDct` | 2-D IDCT of the coefficient block |
+| 0x825688 | `SkipBits` | consumes bits, refills 16 at a time |
+| 0x8256E8 | `DecodeBlock` | run/level decoding of one 8x8 block |
+| 0x825888 | `PackPixels` | clamps and packs a row of luma and chroma into the frame |
+
+Unknown: there is no compile record, so another version of the compiler, or one with the record turned off, made it; `/Od` is
+the only option set found to match. We do not know whether it was a separate library with its own build, which version of EA's
+codec it is, or its source files. Our guess is that EA's video group supplied it as a prebuilt object; nothing proves that.
+Which of the two chroma blocks is Cb and which Cr is assumed from the MPEG block order.
 
 ## Modules, in link order
 

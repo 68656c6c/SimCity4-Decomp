@@ -1,7 +1,9 @@
 // flags: icl /Od
+#include "EAMad.h"
+// AAN factors in 16.16 fixed point and 2^-16
 extern double g_bbd048, g_bbd050, g_bbd058, g_bbd060, g_bbd068_00825228;
 #pragma code_seg(".text$00825228")
-void FUN_00825228_00825228(int *in, int *out)
+void nEAMad::IdctPass2(int *in, int *out)
 {
     int a, b, c, d, e, f, g, h, k;
     a = in[5] - in[3];

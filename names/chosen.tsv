@@ -4554,3 +4554,16 @@ date	function	old	new	original	situation	grade	rate	version
 2027-01-01	007F78E0	G21Pj::G	SC4ViewUtilities::ProjectPointToViewportCoordinates2D	SC4ViewUtilities::ProjectPointToViewportCoordinates2D	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
 2027-01-01	007F79B0	G41Cam::M	SC4ViewUtilities::UnProjectPointFromViewportCoordinatesToWorldCoordinates	SC4ViewUtilities::UnProjectPointFromViewportCoordinatesToWorldCoordinates	plain function, 64-bit Mac pair	estimated		4.cf51.3
 2027-01-01	007F9160	G130V_007F9160::Ground_007F9160	SC4ViewUtilities::GetViewportPointIntersectionWithGroundPlane	SC4ViewUtilities::GetViewportPointIntersectionWithGroundPlane	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00823F78	FUN_00823f78_00823F78	nEAMad::BuildTables		nothing	none		4.cf51.3
+2027-01-01	00824388	FUN_00824388_00824388	nEAMad::ReadMotion		nothing	none		4.cf51.3
+2027-01-01	008243B8	FUN_008243b8_008243B8	nEAMad::FillBlock		nothing	none		4.cf51.3
+2027-01-01	00824448	FUN_00824448_00824448	nEAMad::CompensateLuma		nothing	none		4.cf51.3
+2027-01-01	008245E8	FUN_008245e8_008245E8	nEAMad::CompensateChroma		nothing	none		4.cf51.3
+2027-01-01	008246C8	FUN_008246c8_008246C8	nEAMad::StartFrame		nothing	none		4.cf51.3
+2027-01-01	008247E8	FUN_008247e8_008247E8	nEAMad::DecodeMacroblock		nothing	none		4.cf51.3
+2027-01-01	00824F08	FUN_00824f08_00824F08	nEAMad::IdctPass1		nothing	none		4.cf51.3
+2027-01-01	00825228	FUN_00825228_00825228	nEAMad::IdctPass2		nothing	none		4.cf51.3
+2027-01-01	008254A8	FUN_008254a8_008254A8	nEAMad::InverseDct		nothing	none		4.cf51.3
+2027-01-01	00825688	FUN_00825688_00825688	nEAMad::SkipBits		nothing	none		4.cf51.3
+2027-01-01	008256E8	FUN_008256e8_008256E8	nEAMad::DecodeBlock		nothing	none		4.cf51.3
+2027-01-01	00825888	FUN_00825888_00825888	nEAMad::PackPixels		nothing	none		4.cf51.3

@@ -1,6 +1,7 @@
 // flags: icl /Od
+#include "EAMad.h"
 #pragma code_seg(".text$00824448")
-void FUN_00824448_00824448(int base, int flag, int stride, int dst, int add)
+void nEAMad::CompensateLuma(int base, int flag, int stride, int dst, int add)
 {
     int i;
     unsigned char *s = (unsigned char *)base;
