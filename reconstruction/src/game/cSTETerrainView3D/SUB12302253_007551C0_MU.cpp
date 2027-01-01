@@ -1,11 +1,8 @@
 #include "cSTETerrain.h"
-struct Vec2
-{
-	float x, y;
-	Vec2() {}
-	Vec2(float x_, float y_) : x(x_), y(y_) {}
-	float operator[](int i) const { return (&x)[i]; }
-};
+#include "cS3DVector2.h"
+#include "SC4DrawContext.h"
+#include "SC4ViewUtilities.h"
+#include "cSTETerrainView3D.h"
 struct tColorVertex { float x, y, z; unsigned char b, g, r, a; };   // 16 bytes
 extern unsigned short *gStripIndices;                // 0xB4C6FC
 extern unsigned gIndicesPerStrip;                    // 0xB4C700
@@ -15,28 +12,7 @@ extern int gVerticesX;                               // 0xB4C74C
 extern int gVerticesZ;                               // 0xB4C750
 extern tColorVertex *gEdgeColorVertices[4];          // 0xB4C790
 extern float gWorldToCell;                           // 0xB0D72C
-bool IntersectLines(const Vec2 &start, const Vec2 &delta, const Vec2 &otherStart, const Vec2 &otherDelta, Vec2 *point);   // 0x5D7420
-struct cSC4ViewFootprint
-{
-	char pad_0x000[0x3bc];
-	Vec2 leftStart, leftDelta;                       // +0x3BC
-	Vec2 rightStart, rightDelta;                     // +0x3CC
-};
-class SC4DrawContext
-{
-public:
-	void EnableCullFaceFlag(bool enable);                              // 0x7D2850
-	void EnableTextureStateFlag(bool enable, int stage);               // 0x7D3EF0
-	void SetIndexBuffer(unsigned count, unsigned short *indices);      // 0x7D2980
-	void SetDepthFunc(unsigned func);                                  // 0x7D28A0
-	void SetDepthOffset(int offset);                                   // 0x7D4480
-	void SetVertexBuffer(int format, int count, const void *vertices); // 0x7D2970
-	void DrawPrimsIndexed(int primitive, int first, int count);        // 0x7D29C0
-	char pad_0x00[0x24];
-	cSC4ViewFootprint *view;                         // +0x24
-	char pad_0x28[0xbc - 0x28];
-	int depthOffset;                                 // +0xBC
-};
+bool IntersectLines(const cS3DVector2 &start, const cS3DVector2 &delta, const cS3DVector2 &otherStart, const cS3DVector2 &otherDelta, cS3DVector2 *point);   // 0x5D7420
 inline int RoundDown(float value)
 {
 	float biased = (value - 0.5f) + 12582912.0f;
@@ -54,26 +30,17 @@ inline int RoundUp(float value)
 	return result;
 }
 // Position of a point along a map edge, in cells; odd edges run along z.
-inline float ToCell(const Vec2 &point, int edge)
+inline float ToCell(const cS3DVector2 &point, int edge)
 {
 	return gWorldToCell * point[edge & 1];
 }
-class cSTETerrainView3D
-{
-public:
-	bool DrawWaterBox(SC4DrawContext *context);
-	char pad_0x00[0x20];
-	cSTETerrain *terrain;                            // +0x20
-	char pad_0x24[0x5c - 0x24];
-	int frontEdges[2];                               // +0x5C
-};
 #pragma code_seg(".text$007551C0")
 bool cSTETerrainView3D::DrawWaterBox(SC4DrawContext *context)
 {
 	float seaLevel = terrain->GetSeaLevel();
 	if (terrain->MinHeight() > seaLevel)
 		return true;
-	cSC4ViewFootprint *view = context->view;
+	SC4ViewUtilities *view = context->viewUtilities;
 	context->EnableCullFaceFlag(false);
 	context->EnableTextureStateFlag(false, 0);
 	context->SetIndexBuffer(gIndicesPerStrip, gStripIndices);
@@ -81,19 +48,19 @@ bool cSTETerrainView3D::DrawWaterBox(SC4DrawContext *context)
 	int savedOffset = context->depthOffset;
 	for (int edge = 0; edge < 4; ++edge)
 	{
-		if (edge == frontEdges[0] || edge == frontEdges[1])
+		if (edge == visibleEdges[0] || edge == visibleEdges[1])
 			context->SetDepthOffset(-1);
 		else
 			context->SetDepthOffset(-5);
-		Vec2 start, delta;
+		cS3DVector2 start, delta;
 		start.x = gEdgeColorVertices[edge][0].x;
 		start.y = gEdgeColorVertices[edge][1].z;
 		int cells = (edge & 1) ? gStripCount : gCellsPerStrip;
 		delta.x = gEdgeColorVertices[edge][cells].x - gEdgeColorVertices[edge][0].x;
 		delta.y = gEdgeColorVertices[edge][cells].z - gEdgeColorVertices[edge][0].z;
-		Vec2 left, right;
-		IntersectLines(start, delta, view->leftStart, view->leftDelta, &left);
-		IntersectLines(start, delta, view->rightStart, view->rightDelta, &right);
+		cS3DVector2 left, right;
+		IntersectLines(start, delta, view->leftEdgeStart, view->leftEdgeDelta, &left);
+		IntersectLines(start, delta, view->rightEdgeStart, view->rightEdgeDelta, &right);
 		int first, last;
 		if (left[edge & 1] < right[edge & 1])
 		{

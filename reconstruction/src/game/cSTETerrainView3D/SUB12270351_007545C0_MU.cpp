@@ -1,14 +1,12 @@
-// cSTETerrainView3D_007545C0::DrawTerrainMeshSubsetWithVertBufExtensionInDrawFrustum: draws the visible cells of a cell rectangle,
+// DrawTerrainMeshSubsetWithVertBufExtensionInDrawFrustum: draws the visible cells of a cell rectangle,
 // first through the terrain's own vertex buffer, then the quads of the rows' second mesh through the driver's extension.
 #include <algorithm>
 #include <string.h>
 #include "cRZRect.h"
 #include "cIGZGDriver.h"
+#include "SC4DrawContext.h"
+#include "cSTETerrainView3D.h"
 #pragma intrinsic(memcpy)
-
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
 
 class cISGLVertexBufferExtension_007545C0
 {
@@ -25,11 +23,6 @@ public:
 	virtual void vfn_0x24_007545C0();
 	virtual void Draw(uint32_t buffer, uint32_t primitive, uint32_t indexCount, const uint16_t *indices);   // +0x28
 };
-struct SC4DrawContext_007545C0
-{
-	char pad_0x00[0x30];
-	cIGZGDriver *driver;             // +0x30
-};
 
 struct cSurfaceVertex_007545C0                // 0x20 bytes
 {
@@ -43,15 +36,6 @@ struct cTerrainRow_007545C0
 {
 	cQuad_007545C0 *quads;
 	int pad_0x04[2];
-};
-
-class cSTEVertBufExtn_007545C0
-{
-public:
-	bool Lock();                                                     // 0x0075C9F0
-	void SetIndices(unsigned short *indices, bool oneBlockPerRow);   // 0x0075CAB0
-	void Flush();                                                    // 0x0075CAD0
-	void DrawSpan(int row, int first, int last);                     // 0x0075CB50
 };
 
 extern uint16_t *gRowIndices_007545C0;        // 0x00B4C6F4
@@ -68,35 +52,27 @@ extern uint32_t gCellCountX_007545C0;         // 0x00B4C744
 extern uint32_t gVertexCountX_007545C0;       // 0x00B4C74C
 extern uint32_t gVertexCountZ_007545C0;       // 0x00B4C750
 
-class cSTETerrainView3D_007545C0
-{
-public:
-	void DrawTerrainMeshSubsetWithVertBufExtensionInDrawFrustum(SC4DrawContext_007545C0 *context, cSTEVertBufExtn_007545C0 *vertexBuffer, cRZRect cells);
-
-private:
-	static int GetRowCount_007545C0() { return gVertexCountZ_007545C0; }
-	static int GetColumnCount_007545C0() { return gVertexCountX_007545C0; }
-	static int GetFirstColumn_007545C0(int row) { return gVisibleRowStart_007545C0[row]; }
-	static int GetEndColumn_007545C0(int row) { return gVisibleRowEnd_007545C0[row]; }
-	static bool IsRowVisible_007545C0(int row) { return gRowIsVisible_007545C0[row] || gRowIsVisible_007545C0[row + 1]; }
-	char pad_0x00[0x98];
-	uint32_t mFirstVisibleRow;       // +0x98
-	uint32_t mLastVisibleRow;        // +0x9c
-};
+inline int GetRowCount_007545C0() { return gVertexCountZ_007545C0; }
+inline int GetColumnCount_007545C0() { return gVertexCountX_007545C0; }
+inline int GetFirstColumn_007545C0(int row) { return gVisibleRowStart_007545C0[row]; }
+inline int GetEndColumn_007545C0(int row) { return gVisibleRowEnd_007545C0[row]; }
+inline bool IsRowVisible_007545C0(int row) { return gRowIsVisible_007545C0[row] || gRowIsVisible_007545C0[row + 1]; }
 
 #pragma code_seg(".text$007545C0")
-void cSTETerrainView3D_007545C0::DrawTerrainMeshSubsetWithVertBufExtensionInDrawFrustum(SC4DrawContext_007545C0 *context, cSTEVertBufExtn_007545C0 *vertexBuffer, cRZRect cells)
+void cSTETerrainView3D::DrawTerrainMeshSubsetWithVertBufExtensionInDrawFrustum(SC4DrawContext *context, cSTEVertBufExtn *vertexBuffer, cRZRect cells)
 {
-	if (!vertexBuffer->Lock())
+	if (!vertexBuffer->CreateBuffer())
 		return;
 	DAT_00b4c8b4_007545C0 = gSurfaceVertices_007545C0;
-	vertexBuffer->SetIndices(gRowIndices_007545C0, true);
+	vertexBuffer->SetIndexBuffer(gRowIndices_007545C0, true);
 	int firstRow = std::max(0, cells.top);
 	int endRow = std::min<int>(GetRowCount_007545C0(), cells.bottom);
 	cells.left = std::max(0, cells.left);
 	cells.right = std::min<int>(GetColumnCount_007545C0(), cells.right);
-	firstRow = std::max<int>(firstRow, mFirstVisibleRow);
-	endRow = std::min<int>(endRow, mLastVisibleRow);
+	int firstTerrainRow = firstTerrainDrawRow;
+	firstRow = std::max(firstRow, firstTerrainRow);
+	int endTerrainRow = endTerrainDrawRow;
+	endRow = std::min(endRow, endTerrainRow);
 	int row;
 	for (row = firstRow; row < endRow - 1; ++row)
 	{
@@ -109,10 +85,10 @@ void cSTETerrainView3D_007545C0::DrawTerrainMeshSubsetWithVertBufExtensionInDraw
 			int endCell = last - 1;
 			int triangleCount = (endCell - first) * 2;
 			if (triangleCount > 0)
-				vertexBuffer->DrawSpan(row, first, endCell);
+				vertexBuffer->DrawPrimsIndexedUsingVertBuf(row, first, endCell);
 		}
 	}
-	vertexBuffer->Flush();
+	vertexBuffer->FlushBuffer();
 	cISGLVertexBufferExtension_007545C0 *extension;
 	context->driver->QueryInterface(0x9cd86f9, reinterpret_cast<void **>(&extension));
 	uint32_t buffer = extension->GetBufferForFormat(11);

@@ -1,7 +1,6 @@
 #include <vector>
 #include "cS3DVector3.h"
-
-typedef unsigned int uint32_t;
+#include "cSTETerrainView3D.h"
 
 struct cTexCoord_00756350
 {
@@ -40,14 +39,8 @@ extern cTerrainVertex_00756350 *DAT_00b4c758_00756350;                          
 extern std::vector<cLevelCellVertices_00756350> *DAT_00b4c6b0_00756350;           // drawn corners of the levelled cells, per row
 extern std::vector<cLevelCell_00756350> *DAT_00b4c6ac_00756350;                   // levelled cells, per row
 
-class cSTETerrainView3D_00756350
-{
-public:
-	static void __stdcall UpdateLevelCellsFromTerrain(int row, int first, int end);
-};
-
 #pragma code_seg(".text$00756350")
-void __stdcall cSTETerrainView3D_00756350::UpdateLevelCellsFromTerrain(int row, int first, int end)
+void cSTETerrainView3D::UpdateLevelCellsFromTerrain(int32_t row, int32_t first, int32_t end)
 {
 	const cTerrainVertex_00756350 *upper = DAT_00b4c758_00756350 + DAT_00b4c74c_00756350 * row;
 	std::vector<cLevelCellVertices_00756350> &rowVertices = DAT_00b4c6b0_00756350[row];

@@ -1,6 +1,7 @@
 #include <algorithm>
 #include "cRZRect.h"
 #include "SC4DrawContext.h"
+#include "cSTETerrainView3D.h"
 struct SurfaceVertex_007543C0 { char pad_0x00[0x20]; };
 struct RowBuffer_007543C0 { SurfaceVertex_007543C0 *vertices; int field_0x4; int field_0x8; };
 extern RowBuffer_007543C0 *DAT_00b4c6b0_007543C0;        // one entry per mesh row
@@ -15,23 +16,17 @@ inline int MeshWidth_007543C0() { return DAT_00b4c74c; }
 inline int MeshHeight_007543C0() { return DAT_00b4c750; }
 inline int FirstColumn_007543C0(int row) { return DAT_00b4c6c8_007543C0[row]; }
 inline int LastColumn_007543C0(int row) { return DAT_00b4c6c4_007543C0[row]; }
-struct cSTETerrainView3D_007543C0 {
-    char pad_0x00[0xbc];   // TODO(layout): only the row range is known
-    int mFirstRow;         // +0xbc
-    int mLastRow;          // +0xc0
-    int FirstRow_007543C0() const { return mFirstRow; }
-    int LastRow_007543C0() const { return mLastRow; }
-    void DrawTerrainMeshSubsetInViewFrustum(cRZRect cells, SC4DrawContext *context);
-};
 #pragma code_seg(".text$007543C0")
-void cSTETerrainView3D_007543C0::DrawTerrainMeshSubsetInViewFrustum(cRZRect cells, SC4DrawContext *context)
+void cSTETerrainView3D::DrawTerrainMeshSubsetInViewFrustum(cRZRect cells, SC4DrawContext *context)
 {
     int y0 = std::max(0, cells.top);
     int y1 = std::min(MeshHeight_007543C0(), cells.bottom);
     cells.left = std::max(0, cells.left);
     cells.right = std::min(MeshWidth_007543C0(), cells.right);
-    int row = std::max(y0, FirstRow_007543C0());
-    int endRow = std::min(y1, LastRow_007543C0());
+    int firstRow = firstViewRow;
+    int row = std::max(y0, firstRow);
+    int lastRow = endViewRow;
+    int endRow = std::min(y1, lastRow);
     for (; row < endRow - 1; ++row)
     {
         if (DAT_00b4c6c0_007543C0[row] || DAT_00b4c6c0_007543C0[row + 1])

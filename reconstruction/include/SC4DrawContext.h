@@ -24,6 +24,8 @@ struct cColor4;
 struct cSC4PackedRenderState
 {
 	cSC4PackedRenderState() : flags(0), mask(0) {}
+	// 0x007D2B50, name and types of the arguments from the Mac build
+	void PackRenderState(bool, bool, bool, bool, bool, int, bool, int, int, int, int, float, int, int);
 
 	unsigned int flags;
 	unsigned int mask;                                                           // which bits of flags count (007D6320)
@@ -98,7 +100,9 @@ public:
 	SC4ViewUtilities *viewUtilities;                                             // +0x24, 0x00756750 calls its GetVisibleEdges() (0x007F7750)
 	char pad_0x28[0x30 - 0x28];
 	cIGZGDriver *driver;                                                         // +0x30
-	char pad_0x34[0x48 - 0x34];
+	char pad_0x34[0x38 - 0x34];
+	void *field_0x38;                                                            // 0x0075BFD0 finds the settings of the view through it
+	char pad_0x3c[0x48 - 0x3c];
 	cISTETerrain *terrain;                                                       // +0x48, set by 0x007CB0B0 like the next
 	cISTETerrainView *terrainView;                                               // +0x4c
 	int field_0x50;

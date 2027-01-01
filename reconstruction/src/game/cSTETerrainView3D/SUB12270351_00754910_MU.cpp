@@ -2,11 +2,9 @@
 #include <string.h>
 #include "cRZRect.h"
 #include "cIGZGDriver.h"
+#include "SC4DrawContext.h"
+#include "cSTETerrainView3D.h"
 #pragma intrinsic(memcpy)
-
-typedef unsigned int uint32_t;
-typedef unsigned short uint16_t;
-typedef unsigned char uint8_t;
 
 class cISGLVertexBufferExtension_00754910
 {
@@ -23,16 +21,6 @@ public:
 	virtual void vfn_0x24_00754910() = 0;
 	virtual void Draw(uint32_t buffer, uint32_t primitive, uint32_t indexCount, const void *indices) = 0;
 };
-struct SC4DrawContext_00754910 { char pad_0x00[0x30]; cIGZGDriver *driver; };
-
-class cSTETerrainTextureLayer_00754910
-{
-public:
-	bool IsVisible();                                 // 0x0075C9F0
-	void BeginDraw(uint32_t vertexFormat, bool);      // 0x0075CAB0
-	void EndDraw();                                   // 0x0075CAD0
-	void DrawRowSpan(int row, int first, int last);   // 0x0075CB50
-};
 
 struct tTerrainRow_00754910 { const char *vertices; int pad_0x04[2]; };
 
@@ -42,7 +30,7 @@ extern int *gRowSpanEnd_00754910;             // 0x00B4C6C4
 extern uint16_t *gCellVertexIndex_00754910;   // 0x00B4C6B8
 extern tTerrainRow_00754910 *gRows_00754910;           // 0x00B4C6B0
 extern const void *gQuadIndices_00754910;     // 0x00B4C6B4
-extern uint32_t gVertexFormat_00754910;       // 0x00B4C6F4
+extern uint16_t *gRowIndices_00754910;        // 0x00B4C6F4
 extern uint32_t gMaxQuadIndices_00754910;     // 0x00B4C700
 extern int gCellCountX_00754910;              // 0x00B4C744
 extern int gMaxCellX_00754910;                // 0x00B4C74C
@@ -50,36 +38,27 @@ extern int gMaxCellZ_00754910;                // 0x00B4C750
 extern uint32_t gTextureStageCount_00754910;  // 0x00B4C758
 extern uint32_t gActiveStageCount_00754910;   // 0x00B4C8B4
 
-class cSTETerrainView3D_00754910
-{
-public:
-	void DrawTerrainLayer(SC4DrawContext_00754910 *context, cSTETerrainTextureLayer_00754910 *layer, cRZRect cells);
-
-private:
-	static int GetRowCount_00754910() { return gMaxCellZ_00754910; }
-	static int GetColumnCount_00754910() { return gMaxCellX_00754910; }
-	static int GetFirstColumn_00754910(int row) { return gRowSpanStart_00754910[row]; }
-	static int GetEndColumn_00754910(int row) { return gRowSpanEnd_00754910[row]; }
-	static bool IsRowVisible_00754910(int row) { return gRowIsVisible_00754910[row] || gRowIsVisible_00754910[row + 1]; }
-
-	char pad_0x00[0xc8];
-	uint32_t firstVisibleRow;        // +0xc8
-	uint32_t lastVisibleRow;         // +0xcc
-};
+inline int GetRowCount_00754910() { return gMaxCellZ_00754910; }
+inline int GetColumnCount_00754910() { return gMaxCellX_00754910; }
+inline int GetFirstColumn_00754910(int row) { return gRowSpanStart_00754910[row]; }
+inline int GetEndColumn_00754910(int row) { return gRowSpanEnd_00754910[row]; }
+inline bool IsRowVisible_00754910(int row) { return gRowIsVisible_00754910[row] || gRowIsVisible_00754910[row + 1]; }
 
 #pragma code_seg(".text$00754910")
-void cSTETerrainView3D_00754910::DrawTerrainLayer(SC4DrawContext_00754910 *context, cSTETerrainTextureLayer_00754910 *layer, cRZRect cells)
+void cSTETerrainView3D::DrawTerrainMeshSubsetWithVertBufExtensionInViewFrustum(SC4DrawContext *context, cSTEVertBufExtn *vertexBuffer, cRZRect cells)
 {
-	if (!layer->IsVisible())
+	if (!vertexBuffer->CreateBuffer())
 		return;
 	gActiveStageCount_00754910 = gTextureStageCount_00754910;
-	layer->BeginDraw(gVertexFormat_00754910, true);
+	vertexBuffer->SetIndexBuffer(gRowIndices_00754910, true);
 	int firstRow = std::max(0, cells.top);
 	int endRow = std::min<int>(GetRowCount_00754910(), cells.bottom);
 	cells.left = std::max(0, cells.left);
 	cells.right = std::min<int>(GetColumnCount_00754910(), cells.right);
-	firstRow = std::max<int>(firstRow, firstVisibleRow);
-	endRow = std::min<int>(endRow, lastVisibleRow);
+	int firstTerrainRow = firstTerrainViewRow;
+	firstRow = std::max(firstRow, firstTerrainRow);
+	int endTerrainRow = endTerrainViewRow;
+	endRow = std::min(endRow, endTerrainRow);
 	int row;
 	for (row = firstRow; row < endRow - 1; ++row)
 	{
@@ -92,10 +71,10 @@ void cSTETerrainView3D_00754910::DrawTerrainLayer(SC4DrawContext_00754910 *conte
 			int endCell = last - 1;
 			int triangleCount = (endCell - first) * 2;
 			if (triangleCount > 0)
-				layer->DrawRowSpan(row, first, endCell);
+				vertexBuffer->DrawPrimsIndexedUsingVertBuf(row, first, endCell);
 		}
 	}
-	layer->EndDraw();
+	vertexBuffer->FlushBuffer();
 	cISGLVertexBufferExtension_00754910 *buffers;
 	context->driver->QueryInterface(0x9cd86f9, (void **)&buffers);
 	uint32_t buffer = buffers->GetBufferForFormat(11);

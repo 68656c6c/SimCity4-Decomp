@@ -1,3 +1,4 @@
+#include "cSTETerrainView3D.h"
 typedef unsigned int uint;
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
@@ -78,20 +79,19 @@ __forceinline IRes_0075C0C0* LoadRes_0075C0C0(uint c)
     DAT_00b4c738_0075C0C0->f12(&k, 1, &out, 8);
     return out;
 }
-struct cSTETerrainView3D_0075C0C0 { static char StaticInit(); };
 
 #pragma code_seg(".text$0075C0C0")
-char cSTETerrainView3D_0075C0C0::StaticInit()
+bool cSTETerrainView3D::StaticInit()
 {
     Bufs_0075C0C0 s;
     if (DAT_00b4c740_0075C0C0)
     {
-        return 0;
+        return false;
     }
     DAT_00b43c94_0075C0C0->f69(FUN_00758bc0_0075C0C0, 0);
     if (!FUN_0090ddf1_0075C0C0()->f3(0xa2ffb5d3, 0x2ffbb60, &DAT_00b4c738_0075C0C0))
     {
-        return 0;
+        return false;
     }
     ReadTuningParameters_00758990_0075C0C0();
     SvcPtr75C0_0075C0C0 svc;
@@ -110,12 +110,12 @@ char cSTETerrainView3D_0075C0C0::StaticInit()
     while ((int)pp < (int)DAT_00b4c684_0075C0C0);
     if (DAT_00b43ca0_0075C0C0 == 0)
     {
-        return 0;
+        return false;
     }
     DAT_00b4c73c_0075C0C0 = DAT_00b43ca0_0075C0C0->f3();
     if (DAT_00b4c73c_0075C0C0 == 0)
     {
-        return 0;
+        return false;
     }
     DAT_00b4c73c_0075C0C0->AddRef();
     Key key;
@@ -159,6 +159,6 @@ char cSTETerrainView3D_0075C0C0::StaticInit()
     }
     DAT_00b4c7ec_0075C0C0.resize(0x100, 0);
     DAT_00b4c740_0075C0C0 = 1;
-    return 1;
+    return true;
 }
 #pragma code_seg()
