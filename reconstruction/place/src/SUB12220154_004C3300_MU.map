@@ -36,4 +36,4 @@ R ??$_M_assign_dispatch@PAD@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@
 R ??0cRZString@@QAE@ABV0@II@Z
 R ??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z
 R ??4cRZString@@QAEAAV0@ABV0@@Z
-R ?FUN_004c1110@cSC4ViewInputControlPlaceLot_004C3300@@QAE_NPAUVec3_004C3300@@HPAUCellRect_004C3300@@PA_NPA_JPAHPAVcRZString@@@Z
+R ?FUN_004c1110@cSC4ViewInputControlPlaceLot_004C3300@@QAE_NPAUVec3_004C3300@@HPAU?$SC4Rect@H@@PA_NPA_JPAHPAVcRZString@@@Z

@@ -9,8 +9,7 @@ R ??0cIGZUnknown@@QAE@XZ
 R ??_7cIGZUnknown@@6B@
 R ??1?$allocator@D@_STL@@QAE@XZ
 R ??0?$cRZAutoRefCount@VcIGZWin@@@@QAE@PAVcIGZWin@@@Z
-R ??0?$cRZAutoRefCount@VcIGZMessage2@@@@QAE@PAVcIGZMessage2@@@Z
-R ??1?$cRZAutoRefCount@VcIGZMessage2@@@@QAE@XZ
+R ??0?$cRZAutoRefCount@VcRZMessage2Standard@@@@QAE@PAVcRZMessage2Standard@@@Z
 R ?max_size@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEIXZ
 R ?_M_throw_length_error@?$_String_base@DV?$allocator@D@_STL@@@_STL@@QBEXXZ
 R ??_C@_0N@GOPDCEEB@basic_string?$AA@

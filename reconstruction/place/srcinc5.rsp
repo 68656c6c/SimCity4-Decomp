@@ -925,6 +925,7 @@
 /INCLUDE:?CloneInto@?$tSndValue@I$0OLGBOEPH@@@UBEXPAX@Z
 /INCLUDE:?CloneInto@?$tSndValue@M$0KLMHIHAI@@@UBEXPAX@Z
 /INCLUDE:?CloneInto@?$tSndValue@_N$0MLKJAIOB@@@UBEXPAX@Z
+/INCLUDE:?CloneTag@cSC4LuaHost@@WDI@AEHH@Z
 /INCLUDE:?Close@cSC4LuaHost@@WCE@AE_NXZ
 /INCLUDE:?Command@cMpegBase@@QAEHHHH@Z
 /INCLUDE:?Compare@?$tSndValue@I$0OLGBOEPH@@@UBEHABVcSndValue@@@Z
@@ -933,6 +934,7 @@
 /INCLUDE:?CopyD_004650C0@@YAPANPAN00@Z
 /INCLUDE:?CopyFrom@?$tSndVal2@H$0MCGEHBC@@@UAE_NPBVcSndVal2@@@Z
 /INCLUDE:?CopyFrom@?$tSndVal2@_N$0MLKJAIOB@@@UAE_NPBVcSndVal2@@@Z
+/INCLUDE:?CopyTagMethods@cSC4LuaHost@@WDI@AEHHH@Z
 /INCLUDE:?CreateNode@?$f155MN@V?$_Rb_tree@IUf155PV0@@U?$_Select1st@Uf155PV0@@@_STL@@U?$less@I@3@V?$allocator@Uf155PV0@@@3@@_STL@@@@QAEPAU?$_Rb_tree_node@Uf155PV0@@@_STL@@ABUf155PV0@@@Z
 /INCLUDE:?DestroyDlg@cGZWinMsgBox@@UAE_NXZ
 /INCLUDE:?Distance_00638AE0@@YAHABU?$_Ht_iterator@IU?$_Const_traits@I@_STL@@IU?$hash@I@2@U?$_Identity@I@2@U?$equal_to@I@2@V?$allocator@I@2@@_STL@@0@Z
@@ -1152,6 +1154,7 @@
 /INCLUDE:?GetSize@cGZDBWriteRecordPackedFile@@W3AEIXZ
 /INCLUDE:?GetSize@cGZMemRecord79@@W3AEIXZ
 /INCLUDE:?GetTable@cSC4LuaHost@@WDI@AEXH@Z
+/INCLUDE:?GetTagMethod@cSC4LuaHost@@WDI@AEXHPBD@Z
 /INCLUDE:?GetTop@cSC4LuaHost@@WDI@AEHXZ
 /INCLUDE:?GetType@?$tSndValue@H$0MCGEHBC@@@UBEIXZ
 /INCLUDE:?GetType@?$tSndValue@I$0OLGBOEPH@@@UBEIXZ
@@ -1212,6 +1215,7 @@
 /INCLUDE:?LuaSetText@@YAHPAUlua_State@@@Z
 /INCLUDE:?Merge@Self6@@QAEXPAURect6@@@Z
 /INCLUDE:?MessageSend@cSC4MessageServer_00473320@@UAE_NABUcGZMessage@@@Z
+/INCLUDE:?NewTag@cSC4LuaHost@@WDI@AEHXZ
 /INCLUDE:?Next@cSC4LuaHost@@WDI@AEHH@Z
 /INCLUDE:?NormalizeWeights@@YGXPAUObj@@@Z
 /INCLUDE:?OnTick@cGZMessageServer2@@W3AE_NI@Z
@@ -1227,6 +1231,7 @@
 /INCLUDE:?PushNil@cSC4LuaHost@@WDI@AEXXZ
 /INCLUDE:?PushNumber@cSC4LuaHost@@WDI@AEXN@Z
 /INCLUDE:?PushString@cSC4LuaHost@@WDI@AEXPBD@Z
+/INCLUDE:?PushUserTag@cSC4LuaHost@@WDI@AEXHH@Z
 /INCLUDE:?PushValue@cSC4LuaHost@@WDI@AEXH@Z
 /INCLUDE:?QueryInterface@cABA06EF4Impl@@W3AE_NIPAPAX@Z
 /INCLUDE:?QueryInterface@cClass2B2E@@W3AE_NIPAPAX@Z
@@ -1618,6 +1623,8 @@
 /INCLUDE:?SetSize@cGZDBReadRecordRAM@@W3AE_NI@Z
 /INCLUDE:?SetSize@cGZDBWriteRecordPackedFile@@W3AE_NI@Z
 /INCLUDE:?SetTable@cSC4LuaHost@@WDI@AEXH@Z
+/INCLUDE:?SetTag@cSC4LuaHost@@WDI@AEXH@Z
+/INCLUDE:?SetTagMethod@cSC4LuaHost@@WDI@AEXHPBD@Z
 /INCLUDE:?SetTop@cSC4LuaHost@@WDI@AEXH@Z
 /INCLUDE:?SetValue@cGZWinScrollbar@@WEM@AE_NH@Z
 /INCLUDE:?ShowThingText@@YA_NHH_NPAUcISC4Thing@@@Z
@@ -1641,6 +1648,7 @@
 /INCLUDE:?SpawnAutomaton@cSC4TrafficAutomataManager@@UAEXPAVcISC4NetworkOccupant@@PAUTileInfo@@HEEM@Z
 /INCLUDE:?StaticInit_0064CC20@@YADXZ
 /INCLUDE:?Strlen@cSC4LuaHost@@WDI@AEIH@Z
+/INCLUDE:?Tag@cSC4LuaHost@@WDI@AEHH@Z
 /INCLUDE:?Term_00A7F840@@YAXXZ
 /INCLUDE:?Term_00A7F860@@YAXXZ
 /INCLUDE:?Term_00A7F880@@YAXXZ
@@ -1657,6 +1665,7 @@
 /INCLUDE:?ToSint32@cSC4LuaHost@@WDI@AEHH@Z
 /INCLUDE:?ToString@cSC4LuaHost@@WDI@AEPBDH@Z
 /INCLUDE:?ToUserData@cSC4LuaHost@@WDI@AEPAXH@Z
+/INCLUDE:?ToUserTag@cSC4LuaHost@@WDI@AEHH@Z
 /INCLUDE:?Type@cSC4LuaHost@@WDI@AEHH@Z
 /INCLUDE:?TypeName@cSC4LuaHost@@WDI@AEPBDH@Z
 /INCLUDE:?UninitCopy@@YAPAUcSC4PoolList@@PAU1@00@Z
@@ -1680,15 +1689,6 @@
 /INCLUDE:?V174@cPieWinB2@@WCCM@AEXHPAM@Z
 /INCLUDE:?V175@cPieWinB2@@WCCM@AEXHPAM@Z
 /INCLUDE:?V3@cPrimitiveManager@nSGLDX7@@UAEII@Z
-/INCLUDE:?V88@cSC4LuaHost@@WDI@AEHH@Z
-/INCLUDE:?V89@cSC4LuaHost@@WDI@AEXHPBD@Z
-/INCLUDE:?V90@cSC4LuaHost@@WDI@AEXHPBD@Z
-/INCLUDE:?V91@cSC4LuaHost@@WDI@AEHXZ
-/INCLUDE:?V92@cSC4LuaHost@@WDI@AEXH@Z
-/INCLUDE:?V93@cSC4LuaHost@@WDI@AEHHH@Z
-/INCLUDE:?V94@cSC4LuaHost@@WDI@AEHH@Z
-/INCLUDE:?V95@cSC4LuaHost@@WDI@AEXHH@Z
-/INCLUDE:?V96@cSC4LuaHost@@WDI@AEHH@Z
 /INCLUDE:?Write@cSC4City@@W3AE_NAAVcIGZOStream@@@Z
 /INCLUDE:?Write@cSC4LotRecord@@QAE_NPAVcIGZOStream@@@Z
 /INCLUDE:?_M_advance@?$_Deque_iterator_base@PAVcIGZPersistDBSegment@@@_STL@@QAEXH@Z
