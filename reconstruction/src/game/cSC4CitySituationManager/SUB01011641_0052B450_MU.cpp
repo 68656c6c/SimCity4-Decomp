@@ -1,4 +1,3 @@
-//@@block 0052B450
 // Chooses the cells of a zone that the target covers: walks outwards from the position of the target and takes the first group
 // of cells with an acceptable size.
 #include <hash_set>
@@ -14,15 +13,15 @@
 #include "SC4Point.h"
 
 inline bool operator==(const SC4Point<uint16_t> &a, const SC4Point<uint16_t> &b) { return a.x == b.x && a.y == b.y; }
-struct tCellHash { size_t operator()(const SC4Point<uint16_t> &cell) const { return (static_cast<uint32_t>(cell.y) << 16) | cell.x; } };
+struct tCellHash_0052B450 { size_t operator()(const SC4Point<uint16_t> &cell) const { return (static_cast<uint32_t>(cell.y) << 16) | cell.x; } };
 // codegen-only: the allocator type only binds the bucket vector's functions to the game's own copies (0x0045D4F0, 0x004FBA20), as in 0x0069C370 and 0x00709BA0.
-template <class T> struct tCellAllocator : std::allocator<T>
+template <class T> struct tCellAllocator_0052B450 : std::allocator<T>
 {
-	template <class U> struct rebind { typedef tCellAllocator<U> other; };
-	tCellAllocator() {}
-	template <class U> tCellAllocator(const tCellAllocator<U> &) {}
+	template <class U> struct rebind { typedef tCellAllocator_0052B450<U> other; };
+	tCellAllocator_0052B450() {}
+	template <class U> tCellAllocator_0052B450(const tCellAllocator_0052B450<U> &) {}
 };
-typedef std::hash_set<SC4Point<uint16_t>, tCellHash, std::equal_to<SC4Point<uint16_t> >, tCellAllocator<SC4Point<uint16_t> > > tCellSet;
+typedef std::hash_set<SC4Point<uint16_t>, tCellHash_0052B450, std::equal_to<SC4Point<uint16_t> >, tCellAllocator_0052B450<SC4Point<uint16_t> > > tCellSet_0052B450;
 
 template <class T> class cISC4SimGrid : public cIGZUnknown
 {
@@ -35,10 +34,10 @@ public:
 };
 
 // Walks over the cells around a start cell in growing rings.
-class SpiralIterator
+class SpiralIterator_0052B450
 {
 public:
-	SpiralIterator(int startX = 0, int startZ = 0) : range(0x80000000, 0x80000000, 0x7fffffff, 0x7fffffff), clockwise(true), steps(0)
+	SpiralIterator_0052B450(int startX = 0, int startZ = 0) : range(0x80000000, 0x80000000, 0x7fffffff, 0x7fffffff), clockwise_0052B450(true), steps(0)
 	{
 		Reset(startX, startZ);
 	}
@@ -60,7 +59,7 @@ private:
 	int x, z;
 	int ringX, ringZ;               // where the walk turns next
 	cRZRect range;                  // +0x10
-	unsigned char clockwise;        // +0x20
+	unsigned char clockwise_0052B450;        // +0x20
 	int direction;                  // +0x24
 	unsigned char state;            // +0x28: 0 at the start, 1 walking, 2 done
 	bool alongX;                    // +0x29
@@ -70,12 +69,12 @@ private:
 
 // The methods are inline, as in a header: with all four bodies known cl keeps the start cell of InitZoneCoverageCells in registers although its address
 // went to GetNext, and it compiles the four functions themselves to the bytes at their addresses.
-inline void SpiralIterator::Reset(int startX, int startZ)
+inline void SpiralIterator_0052B450::Reset(int startX, int startZ)
 {
 	x = startX;
 	z = startZ;
 	steps = 0;
-	if (clockwise == 1)
+	if (clockwise_0052B450 == 1)
 	{
 		ringX = startX + 1;
 		ringZ = startZ;
@@ -98,22 +97,22 @@ inline void SpiralIterator::Reset(int startX, int startZ)
 	}
 }
 
-inline void SpiralIterator::SetNextEndpoint()
+inline void SpiralIterator_0052B450::SetNextEndpoint()
 {
 	if (alongX)
 	{
-		if ((clockwise == 0 && direction < 0) || (clockwise == 1 && direction > 0))
+		if ((clockwise_0052B450 == 0 && direction < 0) || (clockwise_0052B450 == 1 && direction > 0))
 			steps++;
 		alongX = false;
 		ringX = x;
-		if (clockwise == 0)
+		if (clockwise_0052B450 == 0)
 			direction = -direction;
 		ringZ = direction + z;
 	}
 	else
 	{
 		alongX = true;
-		if (clockwise == 1)
+		if (clockwise_0052B450 == 1)
 			direction = -direction;
 		if (direction > 0)
 			direction++;
@@ -124,7 +123,7 @@ inline void SpiralIterator::SetNextEndpoint()
 	}
 }
 
-inline bool SpiralIterator::Turn()
+inline bool SpiralIterator_0052B450::Turn()
 {
 	if (finished == 0xf)
 		return false;
@@ -193,7 +192,7 @@ inline bool SpiralIterator::Turn()
 	return true;
 }
 
-inline bool SpiralIterator::GetNext(int &cellX, int &cellZ)
+inline bool SpiralIterator_0052B450::GetNext(int &cellX, int &cellZ)
 {
 	if (state == 2)
 		return false;
@@ -252,7 +251,7 @@ class cSC4CitySituationManager
 {
 public:
 	void InitZoneCoverageCells();
-	void FloodFillWaterZone(int x, int z, int zone, tCellSet &cells, unsigned int &count, unsigned int limit, int width, int height,
+	void FloodFillWaterZone_0052B450(int x, int z, int zone, tCellSet_0052B450 &cells, unsigned int &count, unsigned int limit, int width, int height,
 		cISC4SimGrid<int8_t> *grid);   // 0x00527EA0
 
 	char pad_0x000[0x9f4];
@@ -260,16 +259,16 @@ public:
 	char pad_0x9f8[0xa4c - 0x9f8];
 	cRZAutoRefCount<cISC4Automaton> automaton;             // +0xa4c
 	char pad_0xa50[0xaa8 - 0xa50];
-	tCellSet coverageCells;                                // +0xaa8
+	tCellSet_0052B450 coverageCells;                                // +0xaa8
 };
 
-extern cISC4City *gCity;                       // 0x00B43CEC
-extern cISTETerrain *gTerrain;                 // 0x00B43CF4
-extern cISC4ZoneManager *gZoneManager;         // 0x00B43D14
-extern cISC4TrafficNetworkMap *gNetworkMap;    // 0x00B43D54
-extern float gVectorInit;                      // 0x00B227E0
+extern cISC4City *gCity_0052B450;                       // 0x00B43CEC
+extern cISTETerrain *gTerrain_0052B450;                 // 0x00B43CF4
+extern cISC4ZoneManager *gZoneManager_0052B450;         // 0x00B43D14
+extern cISC4TrafficNetworkMap *gNetworkMap_0052B450;    // 0x00B43D54
+extern float gVectorInit_0052B450;                      // 0x00B227E0
 
-inline void Clamp(int &value, int minimum, int maximum)
+inline void Clamp_0052B450(int &value, int minimum, int maximum)
 {
 	if (value < minimum)
 		value = minimum;
@@ -280,9 +279,9 @@ inline void Clamp(int &value, int minimum, int maximum)
 #pragma code_seg(".text$0052B450")
 void cSC4CitySituationManager::InitZoneCoverageCells()
 {
-	cISC4SimGrid<int8_t> *grid = gZoneManager->GetZoneGrid();
-	cISC4TrafficNetworkMap *networkMap = gNetworkMap;
-	cISC4City *city = gCity;
+	cISC4SimGrid<int8_t> *grid = gZoneManager_0052B450->GetZoneGrid();
+	cISC4TrafficNetworkMap *networkMap = gNetworkMap_0052B450;
+	cISC4City *city = gCity_0052B450;
 	int cellCountX = city->CellCountX();
 	int cellCountZ = city->CellCountZ();
 	float innerRadius = situation->GetMinTargetDistance();
@@ -310,7 +309,7 @@ void cSC4CitySituationManager::InitZoneCoverageCells()
 	if (minCount > maxCount)
 		minCount = maxCount;
 
-	cS3DVector3 position(gVectorInit);
+	cS3DVector3 position(gVectorInit_0052B450);
 	automaton->GetPosition(position);
 	int startX, startZ;
 	city->PositionToCell(position.x, position.z, startX, startZ);
@@ -320,16 +319,16 @@ void cSC4CitySituationManager::InitZoneCoverageCells()
 	int innerLeft, innerTop, innerRight, innerBottom;
 	city->PositionToCell(position.x - innerRadius, position.z - innerRadius, innerLeft, innerTop);
 	city->PositionToCell(position.x + innerRadius, position.z + innerRadius, innerRight, innerBottom);
-	Clamp(outerLeft, 0, cellCountX - 1);
-	Clamp(outerTop, 0, cellCountZ - 1);
-	Clamp(outerRight, 0, cellCountX - 1);
-	Clamp(outerBottom, 0, cellCountZ - 1);
-	Clamp(innerLeft, 0, cellCountX - 1);
-	Clamp(innerTop, 0, cellCountZ - 1);
-	Clamp(innerRight, 0, cellCountX - 1);
-	Clamp(innerBottom, 0, cellCountZ - 1);
+	Clamp_0052B450(outerLeft, 0, cellCountX - 1);
+	Clamp_0052B450(outerTop, 0, cellCountZ - 1);
+	Clamp_0052B450(outerRight, 0, cellCountX - 1);
+	Clamp_0052B450(outerBottom, 0, cellCountZ - 1);
+	Clamp_0052B450(innerLeft, 0, cellCountX - 1);
+	Clamp_0052B450(innerTop, 0, cellCountZ - 1);
+	Clamp_0052B450(innerRight, 0, cellCountX - 1);
+	Clamp_0052B450(innerBottom, 0, cellCountZ - 1);
 
-	SpiralIterator starts;
+	SpiralIterator_0052B450 starts;
 	starts.SetBounds(cRZRect(outerLeft, outerTop, outerRight, outerBottom));
 	starts.Reset(startX, startZ);
 	int startCellX, startCellZ;
@@ -340,13 +339,13 @@ void cSC4CitySituationManager::InitZoneCoverageCells()
 		if (grid->GetValue(startCellX, startCellZ) != zone)
 			continue;
 
-		tCellSet found;
+		tCellSet_0052B450 found;
 		uint32_t count = 0;
 		if (water)
-			FloodFillWaterZone(startCellX, startCellZ, zone, found, count, maxCount, cellCountX, cellCountZ, grid);
+			FloodFillWaterZone_0052B450(startCellX, startCellZ, zone, found, count, maxCount, cellCountX, cellCountZ, grid);
 		else
 		{
-			SpiralIterator around(startCellX, startCellZ);
+			SpiralIterator_0052B450 around(startCellX, startCellZ);
 			cRZRect bounds(0, 0, cellCountX - 1, cellCountZ - 1);
 			around.SetBounds(bounds);
 			int cellX, cellZ;
@@ -354,7 +353,7 @@ void cSC4CitySituationManager::InitZoneCoverageCells()
 			{
 				if (count >= maxCount)
 					break;
-				if (grid->GetValue(cellX, cellZ) == zone && !gTerrain->CellHasWater(cellX, cellZ)
+				if (grid->GetValue(cellX, cellZ) == zone && !gTerrain_0052B450->CellHasWater(cellX, cellZ)
 					&& (!withoutNetwork || !networkMap->SafeGetTileInfoAtCell(cellX, cellZ)))
 				{
 					found.insert(SC4Point<uint16_t>(cellX, cellZ));
@@ -383,5 +382,3 @@ void cSC4CitySituationManager::InitZoneCoverageCells()
 	}
 }
 #pragma code_seg()
-// submitted: ploppable-llama; model claude-opus-5-6
-// submitted: noratheexplora; model Claude Opus 5.6

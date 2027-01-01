@@ -42262,3 +42262,11 @@
 00A66A31 2E text  # ?CheckHeader@MpegDecoder@@UAEHXZ  src/o1/_unsorted/SUB01011610_00A66A31_MU.CPP
 00A66748 6C text  # ?IsMMXSupported@@YA_NXZ  src/o1/_unsorted/SUB01011620_00A66748_MU.CPP
 00AF35C0 18 rdata  # .rdata  src/o1/_unsorted/SUB01011620_00A66748_MU.CPP
+009434B7 35 text  # ?AllocateAndCopy@tRefVector_009434B7_009434B7@@QAEPAUtRef_009434B7_009434B7@@IPBU2@0@Z  src/o1/std/SUB01011641_009434B7_MU.cpp
+00600810 40D text  # ?PerformDetokenize@cSCStringDetokenizer_00600810@@UAE_NABVcIGZString@@AAV2@@Z  src/game/cSCStringDetokenizer/SUB01011641_00600810_MU.cpp
+0052B450 765 text  # ?InitZoneCoverageCells@cSC4CitySituationManager@@QAEXXZ  src/game/cSC4CitySituationManager/SUB01011641_0052B450_MU.cpp
+0063A640 8FB text  # ?ResolveOneWayConflicts@cSC4NetworkTool_0063A640@@QAEXH@Z  src/game/cSC4NetworkTool/SUB01011641_0063A640_MU.cpp
+0073EF00 E69 text  # ?Simulate@cSTESurfaceWater@@QAEXXZ  src/game/cSTESurfaceWater/SUB01011641_0073EF00_MU.cpp
+00AB3B3C 4 rdata  # __real@3c23d70a  src/game/cSTESurfaceWater/SUB01011641_0073EF00_MU.cpp
+00AB3B40 4 rdata  # __real@3a83126f  src/game/cSTESurfaceWater/SUB01011641_0073EF00_MU.cpp
+00AB3B44 4 rdata  # _kMaxSedimentToDeposit  src/game/cSTESurfaceWater/SUB01011641_0073EF00_MU.cpp

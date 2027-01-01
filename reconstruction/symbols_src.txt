@@ -39853,3 +39853,8 @@
 00000000 X ?ReadHeader@MpegDecoder@@QAEHXZ  # src/o1/_unsorted/SUB01011610_00A669CD_MU.CPP
 00000000 X ?CheckHeader@MpegDecoder@@UAEHXZ  # src/o1/_unsorted/SUB01011610_00A66A31_MU.CPP
 00000000 X ?IsMMXSupported@@YA_NXZ  # src/o1/_unsorted/SUB01011620_00A66748_MU.CPP
+00000000 X ?AllocateAndCopy@tRefVector_009434B7_009434B7@@QAEPAUtRef_009434B7_009434B7@@IPBU2@0@Z  # src/o1/std/SUB01011641_009434B7_MU.cpp
+00000000 X ?PerformDetokenize@cSCStringDetokenizer_00600810@@UAE_NABVcIGZString@@AAV2@@Z  # src/game/cSCStringDetokenizer/SUB01011641_00600810_MU.cpp
+00000000 X ?InitZoneCoverageCells@cSC4CitySituationManager@@QAEXXZ  # src/game/cSC4CitySituationManager/SUB01011641_0052B450_MU.cpp
+00000000 X ?ResolveOneWayConflicts@cSC4NetworkTool_0063A640@@QAEXH@Z  # src/game/cSC4NetworkTool/SUB01011641_0063A640_MU.cpp
+00000000 X ?Simulate@cSTESurfaceWater@@QAEXXZ  # src/game/cSTESurfaceWater/SUB01011641_0073EF00_MU.cpp

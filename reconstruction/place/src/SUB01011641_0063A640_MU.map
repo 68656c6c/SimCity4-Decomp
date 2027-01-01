@@ -1,0 +1,22 @@
+# COMDATs of src/game/cSC4NetworkTool/SUB01011641_0063A640_MU.cpp placed at their original addresses (tools/check.py)
+R ?__copy_trivial@_STL@@YAPAXPBX0PAX@Z
+R ?__copy_trivial_backward@_STL@@YAPAXPBX0PAX@Z
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??$__copy_backward_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
+R ??$fill@PAPAXPAX@_STL@@YAXPAPAX0ABQAX@Z
+R ??$fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__copy_ptrs@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
+R ??$__uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAXABU__true_type@0@@Z
+R ??$uninitialized_fill_n@PAPAXIPAX@_STL@@YAPAPAXPAPAXIABQAX@Z
+R ??$__copy_aux@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
+R ??$__uninitialized_copy@PAPAXPAPAX@_STL@@YAPAPAXPAPAX00ABU__true_type@0@@Z
+R ??$__lower_bound@PBIIU?$less@I@_STL@@H@_STL@@YAPBIPBI0ABIU?$less@I@0@PAH@Z
+R ?insert_unique_noresize@?$hashtable@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@U?$cGameAllocator_0063A640_0063A640@K@@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@KU?$_Nonconst_traits@K@_STL@@KU?$hash@K@2@U?$_Identity@K@2@U?$equal_to@K@2@U?$cGameAllocator_0063A640_0063A640@K@@@_STL@@_N@2@ABK@Z
+R ?clear@?$hashtable@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@U?$cGameAllocator_0063A640_0063A640@K@@@_STL@@QAEXXZ
+R ?_M_list@?$_Stl_prime@_N@_STL@@2QBIB
+R ?reserve@?$vector@PAXU?$cGameAllocator_0063A640_0063A640@K@@@_STL@@QAEXI@Z
+R ?_M_fill_insert@?$vector@PAXU?$cGameAllocator_0063A640_0063A640@K@@@_STL@@QAEXPAPAXIABQAX@Z
+R ?resize@?$hashtable@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@U?$cGameAllocator_0063A640_0063A640@K@@@_STL@@QAEXI@Z
+R ?_M_copy_from@?$hashtable@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@U?$cGameAllocator_0063A640_0063A640@K@@@_STL@@AAEXABV12@@Z
+R ??$insert_unique@U?$_Ht_iterator@KU?$_Const_traits@K@_STL@@KU?$hash@K@2@U?$_Identity@K@2@U?$equal_to@K@2@U?$cGameAllocator_0063A640_0063A640@K@@@_STL@@@?$hashtable@KKU?$hash@K@_STL@@U?$_Identity@K@2@U?$equal_to@K@2@U?$cGameAllocator_0063A640_0063A640@K@@@_STL@@QAEXU?$_Ht_iterator@KU?$_Const_traits@K@_STL@@KU?$hash@K@2@U?$_Identity@K@2@U?$equal_to@K@2@U?$cGameAllocator_0063A640_0063A640@K@@@1@0ABUforward_iterator_tag@1@@Z

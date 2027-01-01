@@ -1,0 +1,18 @@
+# COMDATs of src/game/cSTESurfaceWater/SUB01011641_0073EF00_MU.cpp placed at their original addresses (tools/check.py)
+S __real@3c23d70a .rdata$00AB3B3C
+L __real@3c23d70a
+S __real@3a83126f .rdata$00AB3B40
+L __real@3a83126f
+S _kMaxSedimentToDeposit .rdata$00AB3B44
+L _kMaxSedimentToDeposit
+R ??0cS3DVector3@@QAE@XZ
+R __real@3dcccccd
+R ??$min@M@_STL@@YAABMABM0@Z
+R __real@00000000
+R __real@3f000000
+R __real@3f666666
+R __real@3f800000
+R __real@bf800000
+R __real@41800000
+R __real@c1800000
+N __real@41800000 __real@41800000$00A8D45C

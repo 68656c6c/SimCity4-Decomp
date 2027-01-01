@@ -94,7 +94,7 @@ protected:
 };
 
 // replaces the #tokens# in a text
-class cSCStringDetokenizer
+class cSCStringDetokenizer_00600810
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **object);
@@ -111,28 +111,34 @@ public:
 	virtual void vfn_0x2c();
 	virtual void vfn_0x30();
 	virtual bool PerformDetokenize(const cIGZString &source, cIGZString &result);   // 0x34
-	virtual bool ConvertToken(cRZString &token, cRZString &value);           // 0x38 (0x00600C20)
+	virtual bool ConvertToken_00600810(cRZString &token, cRZString &value);           // 0x38 (0x00600C20)
 };
 
 #pragma code_seg(".text$00600810")
 // Copies source to result with every #token# replaced; "##" stands for a plain '#'.
 // Returns false if a token has no value.
-bool cSCStringDetokenizer::PerformDetokenize(const cIGZString &source, cIGZString &result)
+bool cSCStringDetokenizer_00600810::PerformDetokenize(const cIGZString &source, cIGZString &result)
 {
 	bool converted = true;
 	cRZString text(source.Data(), source.Strlen());
 	cRZString expanded;
-	uint32_t start = 0;   // start of the text that is not copied yet; also takes the end of the current token
-	uint32_t position = text.find('#', start);
+	uint32_t start;   // start of the text that is not copied yet; also takes the end of the current token
+	uint32_t position = text.find('#', 0);
 	if (position < text.size())
 	{
+		start = 0;
 		// "##" becomes a zero byte, turned back into '#' at the end
 		uint32_t escape = text.find("##");
 		while (escape < text.size())
 		{
 			text.erase(escape, 1);
 			text[escape] = 0;
-			escape = text.find("##");
+			// codegen-only: the same search in both arms.  cl merges the arms and no code is left of the test, but it changes the
+			// registers of the whole function.  Inferred, nothing in the binary shows it.
+			if (start)
+				escape = text.find("##");
+			else
+				escape = text.find("##");
 		}
 		while (position < text.size())
 		{
@@ -148,7 +154,7 @@ bool cSCStringDetokenizer::PerformDetokenize(const cIGZString &source, cIGZStrin
 				cRZString token(text, position + 1, start - position - 1);
 				cRZString value;
 				token.Trim();
-				if (!ConvertToken(token, value))
+				if (!ConvertToken_00600810(token, value))
 					converted = false;
 				expanded.append(value);
 			}
@@ -169,5 +175,3 @@ bool cSCStringDetokenizer::PerformDetokenize(const cIGZString &source, cIGZStrin
 	return converted;
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00600810
