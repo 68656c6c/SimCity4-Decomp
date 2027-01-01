@@ -614,7 +614,7 @@ bool cFreshPlayer::Start()
 			SetX(data->y);
 			started = true;
 			if (GetService913C9E())
-				GetService913C9E()->AddTarget(static_cast<cI5B34F0AF *>(this), 0xFA);
+				GetService913C9E()->RegisterTarget(static_cast<cI5B34F0AF *>(this), 0xFA);
 		}
 	}
 	return true;
@@ -626,7 +626,7 @@ bool cFreshPlayer::StopUnlocked()
 	if (loaded && started)
 	{
 		if (GetService913C9E())
-			GetService913C9E()->RemoveTarget(static_cast<cI5B34F0AF *>(this));
+			GetService913C9E()->UnregisterTarget(static_cast<cI5B34F0AF *>(this));
 		StopFade();
 		if (timer)
 		{

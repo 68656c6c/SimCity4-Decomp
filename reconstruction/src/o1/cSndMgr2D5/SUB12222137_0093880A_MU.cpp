@@ -1,5 +1,5 @@
 // flags: o1
-// Sound manager: the track list (0x0093880A). Class and method names are inferred.
+// Sound manager: the track list (0x0093880A). The function is cHitMan::LoadHitFile (original name, Mac builds); the other names are inferred.
 #include <windows.h>
 #include <list>
 #include <vector>
@@ -45,13 +45,13 @@ public:
 class cISndTrackList_0093880A
 {
 public:
-	virtual bool FindOrLoadTrack(const cIGZString &name) = 0;
+	virtual bool LoadHitFile(const cIGZString &name) = 0;
 };
 
 class cSndTrackManager_0093880A : public cISndTrackLoader_0093880A, public cISndTrackList_0093880A
 {
 public:
-	virtual bool FindOrLoadTrack(const cIGZString &name);
+	virtual bool LoadHitFile(const cIGZString &name);
 
 	uint8_t pad_0x20[0x5C];
 	std::list<cRZAutoRefCount<cISndTrack_0093880A> > tracks;   // +0x7C
@@ -59,7 +59,7 @@ public:
 
 // (true if the track was loaded now, false if it is already in the list or cannot be loaded)
 #pragma code_seg(".text$0093880A")
-bool cSndTrackManager_0093880A::FindOrLoadTrack(const cIGZString &name)
+bool cSndTrackManager_0093880A::LoadHitFile(const cIGZString &name)
 {
 	cRZString wantedName_0093880A(name);
 	cRZString trackName;

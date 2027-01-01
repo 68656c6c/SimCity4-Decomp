@@ -49,7 +49,7 @@ uint32_t cGZSndSys::Release()
 }
 
 #pragma code_seg(".text$009667B3")
-void cGZSndSys::SetName(cIGZString const &str)
+void cGZSndSys::SetDataDirectory(cIGZString const &str)
 {
 	name.Copy(str);
 	hasName = true;
@@ -83,38 +83,38 @@ void cGZSndSys::GetVelocity(float *x, float *y, float *z)
 }
 
 #pragma code_seg(".text$009668EC")
-void cGZSndSys::GetValueA(float *v)
+void cGZSndSys::GetDopplerFactor(float *v)
 {
 	*v = valueA;
 }
 
 #pragma code_seg(".text$009668FB")
-void cGZSndSys::GetValueB(float *v)
+void cGZSndSys::GetRolloffFactor(float *v)
 {
 	*v = valueB;
 }
 
 #pragma code_seg(".text$0096690A")
-void cGZSndSys::GetValueC(float *v)
+void cGZSndSys::GetDistanceFactor(float *v)
 {
 	*v = valueC;
 }
 
 #pragma code_seg(".text$00966919")
-uint32_t cGZSndSys::GetVolume()
+uint32_t cGZSndSys::GetMasterVolume()
 {
 	return volume;
 }
 
 #pragma code_seg(".text$00966920")
-bool cGZSndSys::EnableForward()
+bool cGZSndSys::EnableUpdates()
 {
 	forward = true;
 	return true;
 }
 
 #pragma code_seg(".text$00966927")
-bool cGZSndSys::DisableForward()
+bool cGZSndSys::DisableUpdates()
 {
 	forward = false;
 	return true;
@@ -139,31 +139,31 @@ void cGZSndSys::SetFlag3D(bool value)
 }
 
 #pragma code_seg(".text$00968329")
-bool cGZSndSys::GetFlag3C()
+bool cGZSndSys::GetEnabledFlag()
 {
 	return flag3C;
 }
 
 #pragma code_seg(".text$0096832D")
-void cGZSndSys::SetFlag3C(bool value)
+void cGZSndSys::SetEnabledFlag(bool value)
 {
 	flag3C = value;
 }
 
 #pragma code_seg(".text$00968337")
-cRZCriticalSection *cGZSndSys::GetLock()
+cRZCriticalSection *cGZSndSys::GetCriticalSection()
 {
 	return &lock60;
 }
 
 #pragma code_seg(".text$00968345")
-void cGZSndSys::SetFlag121(bool value)
+void cGZSndSys::SetTestMode(bool value)
 {
 	flag121 = value;
 }
 
 #pragma code_seg(".text$00968352")
-bool cGZSndSys::GetFlag121()
+bool cGZSndSys::GetTestMode()
 {
 	return flag121;
 }
@@ -211,7 +211,7 @@ cISndListener *cGZSndSys::GetListenerInterface()
 }
 
 #pragma code_seg(".text$0096830F")
-cISndEnvironment *cGZSndSys::GetEnvironmentInterface()
+cISndEnvironment *cGZSndSys::AsIGZSnd3DListenerEx()
 {
 	return this;
 }
@@ -274,7 +274,7 @@ bool cGZSndSys::SetVelocity(float x, float y, float z)
 }
 
 #pragma code_seg(".text$0096742C")
-bool cGZSndSys::SetValueA(float v)
+bool cGZSndSys::SetDopplerFactor(float v)
 {
 	valueA = v;
 	cRZCriticalSectionHolder guard(lock98);
@@ -283,14 +283,14 @@ bool cGZSndSys::SetValueA(float v)
 	{
 		cRZAutoRefCount<cISnd5B30E7B3> child;
 		if ((*it)->QueryInterface(0x5B30E7B3, (void **)&child.p))
-			child->SetValueA(v);
+			child->SetDopplerFactor(v);
 	}
 	InterlockedDecrement(&childrenBusy);
 	return true;
 }
 
 #pragma code_seg(".text$009674BD")
-bool cGZSndSys::SetValueB(float v)
+bool cGZSndSys::SetRolloffFactor(float v)
 {
 	valueB = v;
 	cRZCriticalSectionHolder guard(lock98);
@@ -299,14 +299,14 @@ bool cGZSndSys::SetValueB(float v)
 	{
 		cRZAutoRefCount<cISnd5B30E7B3> child;
 		if ((*it)->QueryInterface(0x5B30E7B3, (void **)&child.p))
-			child->SetValueB(v);
+			child->SetRolloffFactor(v);
 	}
 	InterlockedDecrement(&childrenBusy);
 	return true;
 }
 
 #pragma code_seg(".text$0096754E")
-bool cGZSndSys::SetValueC(float v)
+bool cGZSndSys::SetDistanceFactor(float v)
 {
 	valueC = v;
 	cRZCriticalSectionHolder guard(lock98);
@@ -315,7 +315,7 @@ bool cGZSndSys::SetValueC(float v)
 	{
 		cRZAutoRefCount<cISnd5B30E7B3> child;
 		if ((*it)->QueryInterface(0x5B30E7B3, (void **)&child.p))
-			child->SetValueC(v);
+			child->SetDistanceFactor(v);
 	}
 	InterlockedDecrement(&childrenBusy);
 	return true;
@@ -403,7 +403,7 @@ bool cGZSndSys::Mixer04(uint32_t a, float b)
 }
 
 #pragma code_seg(".text$00966FD9")
-void cGZSndSys::NotifyChildren()
+void cGZSndSys::CommitDeferredSettings()
 {
 	cRZCriticalSectionHolder guard(lock98);
 	InterlockedIncrement(&childrenBusy);
@@ -411,12 +411,12 @@ void cGZSndSys::NotifyChildren()
 	{
 		cRZAutoRefCount<cISnd406077D2> child;
 		if ((*it)->QueryInterface(0x406077D2, (void **)&child.p))
-			child->NotifyChildren();
+			child->CommitDeferredSettings();
 	}
 	InterlockedDecrement(&childrenBusy);
 }
 
-// callback of QuerySound/HasSound: stops (returns false) at the sound with the
+// callback of FindPlayingGZSnd/IsSndPlaying: stops (returns false) at the sound with the
 // wanted ID and hands it back
 #pragma code_seg(".text$00966970")
 bool FindSoundCallback(cIGZUnknown *item, uint32_t soundId, cI206077D2 **found)
@@ -435,25 +435,25 @@ bool FindSoundCallback(cIGZUnknown *item, uint32_t soundId, cI206077D2 **found)
 }
 
 #pragma code_seg(".text$009669BE")
-bool cGZSndSys::QuerySound(uint32_t soundId, uint32_t iid, void **out)
+bool cGZSndSys::FindPlayingGZSnd(uint32_t soundId, uint32_t iid, void **out)
 {
 	cI206077D2 *found = 0;
-	ForEachTarget((tObjectCallback)FindSoundCallback, soundId, (uint32_t)&found);
+	EnumerateTargets((tObjectCallback)FindSoundCallback, soundId, (uint32_t)&found);
 	if (found)
 		return found->QueryInterface(iid, out);
 	return false;
 }
 
 #pragma code_seg(".text$009669F3")
-bool cGZSndSys::HasSound(uint32_t soundId)
+bool cGZSndSys::IsSndPlaying(uint32_t soundId)
 {
 	cI206077D2 *found = 0;
-	ForEachTarget((tObjectCallback)FindSoundCallback, soundId, (uint32_t)&found);
+	EnumerateTargets((tObjectCallback)FindSoundCallback, soundId, (uint32_t)&found);
 	return found != 0;
 }
 
 #pragma code_seg(".text$00967641")
-bool cGZSndSys::ForEachTarget(tObjectCallback callback, uint32_t a, uint32_t b)
+bool cGZSndSys::EnumerateTargets(tObjectCallback callback, uint32_t a, uint32_t b)
 {
 	cRZCriticalSectionHolder guard(lock88);
 	InterlockedIncrement(&soundsBusy);
@@ -477,7 +477,7 @@ bool cGZSndSys::ForEachTarget(tObjectCallback callback, uint32_t a, uint32_t b)
 }
 
 #pragma code_seg(".text$00966F95")
-bool cGZSndSys::HasChild(cISndChild *child)
+bool cGZSndSys::IsRegisteredRenderer(cISndChild *child)
 {
 	bool found = false;
 	cRZCriticalSectionHolder guard(lock98);
@@ -488,13 +488,13 @@ bool cGZSndSys::HasChild(cISndChild *child)
 }
 
 #pragma code_seg(".text$00967B1A")
-uint32_t cGZSndSys::GetChildCount()
+uint32_t cGZSndSys::NumRenderers()
 {
 	return children.size();
 }
 
 #pragma code_seg(".text$00967819")
-bool cGZSndSys::RemoveChild(cISndChild *child)
+bool cGZSndSys::UnregisterRenderer(cISndChild *child)
 {
 	bool found = false;
 	cRZCriticalSectionHolder guard(lock98);
@@ -513,7 +513,7 @@ bool cGZSndSys::RemoveChild(cISndChild *child)
 }
 
 #pragma code_seg(".text$00966AB2")
-bool cGZSndSys::Svc11(uint32_t id, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26)
+bool cGZSndSys::PostEvent(uint32_t id, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26)
 {
 	cISnd5B523BA4 *sound = 0;
 	if (CreateSound(id, 0x5B523BA4, (void **)&sound, 0, 0, 0, 0))
@@ -524,7 +524,7 @@ bool cGZSndSys::Svc11(uint32_t id, uint32_t p11, uint32_t p16, uint32_t p21, uin
 			sound->GetParams()->SetP16(p16);
 			sound->GetParams()->SetP21(p21);
 			sound->GetParams()->SetP26(p26);
-			bool result = SubmitSound(sound);
+			bool result = PostEvent(sound);
 			if (sound)
 				sound->Release();
 			return result;
@@ -536,7 +536,7 @@ bool cGZSndSys::Svc11(uint32_t id, uint32_t p11, uint32_t p16, uint32_t p21, uin
 }
 
 #pragma code_seg(".text$00966B55")
-bool cGZSndSys::Svc10(uint32_t id, cIGZUnknown *p33, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26)
+bool cGZSndSys::PostEvent(uint32_t id, cIGZUnknown *p33, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26)
 {
 	cISnd5B523BA4 *sound = 0;
 	if (CreateSound(id, 0x5B523BA4, (void **)&sound, 0, 0, 0, 0))
@@ -548,7 +548,7 @@ bool cGZSndSys::Svc10(uint32_t id, cIGZUnknown *p33, uint32_t p11, uint32_t p16,
 			sound->GetParams()->SetP16(p16);
 			sound->GetParams()->SetP21(p21);
 			sound->GetParams()->SetP26(p26);
-			bool result = SubmitSound(sound);
+			bool result = PostEvent(sound);
 			if (sound)
 				sound->Release();
 			return result;
@@ -560,7 +560,7 @@ bool cGZSndSys::Svc10(uint32_t id, cIGZUnknown *p33, uint32_t p11, uint32_t p16,
 }
 
 #pragma code_seg(".text$00966C15")
-bool cGZSndSys::Svc09(uint32_t id, cIGZString *p30, uint32_t, uint32_t, uint32_t, uint32_t)
+bool cGZSndSys::PostEvent(uint32_t id, cIGZString *p30, uint32_t, uint32_t, uint32_t, uint32_t)
 {
 	cISnd5B523BA4 *sound = 0;
 	if (CreateSound(id, 0x5B523BA4, (void **)&sound, 0, 0, 0, 0))
@@ -568,7 +568,7 @@ bool cGZSndSys::Svc09(uint32_t id, cIGZString *p30, uint32_t, uint32_t, uint32_t
 		if (sound)
 		{
 			sound->GetParams()->SetP30(p30);
-			bool result = SubmitSound(sound);
+			bool result = PostEvent(sound);
 			if (sound)
 				sound->Release();
 			return result;
@@ -592,7 +592,7 @@ bool cGZSndSys::Svc07(uint32_t id, uint32_t p11, uint32_t p16, uint32_t p21, uin
 			sound->GetParams()->SetP16(p16);
 			sound->GetParams()->SetP21(p21);
 			sound->GetParams()->SetP26(p26);
-			bool result = Dispatch(sound);
+			bool result = DoEvent(sound);
 			if (sound)
 				sound->Release();
 			return result;
@@ -613,7 +613,7 @@ bool cGZSndSys::Svc05(uint32_t id, cIGZString *p30, uint32_t, uint32_t, uint32_t
 		if (sound)
 		{
 			sound->GetParams()->SetP30(p30);
-			bool result = Dispatch(sound);
+			bool result = DoEvent(sound);
 			if (sound)
 				sound->Release();
 			return result;
@@ -638,7 +638,7 @@ bool cGZSndSys::Svc06(uint32_t id, cIGZUnknown *p33, uint32_t p11, uint32_t p16,
 			sound->GetParams()->SetP16(p16);
 			sound->GetParams()->SetP21(p21);
 			sound->GetParams()->SetP26(p26);
-			bool result = Dispatch(sound);
+			bool result = DoEvent(sound);
 			if (sound)
 				sound->Release();
 			return result;
@@ -660,8 +660,8 @@ bool cGZSndSys::DoMessage(cIGZMessage2 *message)
 		{
 			if (!sound)
 				return false;
-			if (GetChildCount())
-				ok = Dispatch(sound);
+			if (NumRenderers())
+				ok = DoEvent(sound);
 			if (sound)
 				sound->Release();
 			return ok;
@@ -673,7 +673,7 @@ bool cGZSndSys::DoMessage(cIGZMessage2 *message)
 }
 
 #pragma code_seg(".text$00966A95")
-bool cGZSndSys::SubmitSound(cISnd5B523BA4 *sound)
+bool cGZSndSys::PostEvent(cISnd5B523BA4 *sound)
 {
 	cISndMaster *m = master;
 	m->Submit(sound->GetParams());
@@ -681,21 +681,21 @@ bool cGZSndSys::SubmitSound(cISnd5B523BA4 *sound)
 }
 
 #pragma code_seg(".text$00967EFA")
-bool cGZSndSys::AddHandler(cISndHandler *handler)
+bool cGZSndSys::RegisterEventHandler(cISndHandler *handler)
 {
 	cRZCriticalSectionHolder guard(lockB4);
 	if (busyAC)
 		listA4.push_front(cRefB<cISndHandler>(handler));
 	else
 	{
-		RemoveHandler(handler);
+		UnregisterEventHandler(handler);
 		listA0.push_front(cRefB<cISndHandler>(handler));
 	}
 	return true;
 }
 
 #pragma code_seg(".text$00967F66")
-bool cGZSndSys::RemoveHandler(cISndHandler *handler)
+bool cGZSndSys::UnregisterEventHandler(cISndHandler *handler)
 {
 	cRZCriticalSectionHolder guard(lockB4);
 	if (busyAC)
@@ -715,10 +715,10 @@ bool cGZSndSys::RemoveHandler(cISndHandler *handler)
 }
 
 #pragma code_seg(".text$00967CEE")
-bool cGZSndSys::AddChild(cISndChild *child)
+bool cGZSndSys::RegisterRenderer(cISndChild *child)
 {
 	cRZCriticalSectionHolder guard(lock98);
-	if (!HasChild(child))
+	if (!IsRegisteredRenderer(child))
 	{
 		InterlockedIncrement(&childrenBusy);
 		children.push_back(child);
@@ -728,7 +728,7 @@ bool cGZSndSys::AddChild(cISndChild *child)
 }
 
 #pragma code_seg(".text$00967E4F")
-bool cGZSndSys::RemoveTarget(cI5B34F0AF *target)
+bool cGZSndSys::UnregisterTarget(cI5B34F0AF *target)
 {
 	if (!shuttingDown)
 	{
@@ -759,7 +759,7 @@ bool cGZSndSys::RemoveTarget(cI5B34F0AF *target)
 }
 
 #pragma code_seg(".text$00967D61")
-bool cGZSndSys::AddSink(cIGZUnknown *sink)
+bool cGZSndSys::AddToMainlineReleaseList(cIGZUnknown *sink)
 {
 	cRZCriticalSectionHolder guard(lockD0);
 	InterlockedIncrement(&sinksBusy);
@@ -774,7 +774,7 @@ bool cGZSndSys::AddSink(cIGZUnknown *sink)
 }
 
 #pragma code_seg(".text$009675DF")
-bool cGZSndSys::ApplyVolume(uint32_t)
+bool cGZSndSys::SetMasterVolume(uint32_t)
 {
 	cRZCriticalSectionHolder guard(lock98);
 	InterlockedIncrement(&childrenBusy);
@@ -785,7 +785,7 @@ bool cGZSndSys::ApplyVolume(uint32_t)
 }
 
 #pragma code_seg(".text$00967ACB")
-bool cGZSndSys::GetSection(uint32_t index, uint32_t *out)
+bool cGZSndSys::GetExtensionDefaultDataSourceClassIdMappingClassId(uint32_t index, uint32_t *out)
 {
 	tSections::iterator it = sections.begin();
 	tSections::iterator end = sections.end();
@@ -805,7 +805,7 @@ bool cGZSndSys::GetSection(uint32_t index, uint32_t *out)
 }
 
 #pragma code_seg(".text$009679AD")
-bool cGZSndSys::Dispatch(cISnd5B523BA4 *event)
+bool cGZSndSys::DoEvent(cISnd5B523BA4 *event)
 {
 	cRZCriticalSectionHolder guardA(lock60);
 	cRZCriticalSectionHolder guardB(lockB4);
@@ -828,12 +828,12 @@ bool cGZSndSys::Dispatch(cISnd5B523BA4 *event)
 		InterlockedIncrement(&busyB0);
 		while (!listA4.empty())
 		{
-			AddHandler(listA4.front());
+			RegisterEventHandler(listA4.front());
 			listA4.pop_front();
 		}
 		while (!listA8.empty())
 		{
-			RemoveHandler(listA8.front());
+			UnregisterEventHandler(listA8.front());
 			listA8.pop_front();
 		}
 		InterlockedDecrement(&busyB0);
@@ -872,17 +872,17 @@ bool cGZSndSys::CallEach(tObjectCallback callback, uint32_t a, uint32_t b)
 			InterlockedIncrement(&pendingBusy);
 			while (!pendingRemove.empty())
 			{
-				RemoveTarget(pendingRemove.front());
+				UnregisterTarget(pendingRemove.front());
 				pendingRemove.pop_front();
 			}
 			while (!pendingAddA.empty())
 			{
-				AddTarget(pendingAddA.front(), 0x14);
+				RegisterTarget(pendingAddA.front(), 0x14);
 				pendingAddA.pop_front();
 			}
 			while (!pendingAddB.empty())
 			{
-				AddTarget(pendingAddB.front(), 0xFA);
+				RegisterTarget(pendingAddB.front(), 0xFA);
 				pendingAddB.pop_front();
 			}
 			InterlockedDecrement(&pendingBusy);
@@ -900,7 +900,7 @@ bool UpdateCallback(cIGZUnknown *target, uint32_t tick)
 }
 
 #pragma code_seg(".text$00967BA1")
-void cGZSndSys::StopAll()
+void cGZSndSys::Panic()
 {
 	cRZCriticalSectionHolder guardA(lock60);
 	cRZCriticalSectionHolder guardB(lock88);
@@ -933,7 +933,7 @@ void cGZSndSys::StopAll()
 }
 
 #pragma code_seg(".text$009689E9")
-bool cGZSndSys::SetConfig(cIGZString const &name, uint32_t value)
+bool cGZSndSys::SetExtensionDefaultDataSourceClassId(cIGZString const &name, uint32_t value)
 {
 	cRZString key;
 	key.Copy(name);
@@ -950,7 +950,7 @@ bool cGZSndSys::SetConfig(cIGZString const &name, uint32_t value)
 }
 
 #pragma code_seg(".text$009686B6")
-bool cGZSndSys::GetConfig(cIGZString const &name, uint32_t *value)
+bool cGZSndSys::GetExtensionDefaultDataSourceClassId(cIGZString const &name, uint32_t *value)
 {
 	cRZString key;
 	key.Copy(name);
@@ -982,7 +982,7 @@ bool cSndObj::QueryInterface(uint32_t iid, void **out)
 }
 
 #pragma code_seg(".text$0096693E")
-uint32_t cGZSndSys::GetFaderState()
+uint32_t cGZSndSys::GetSoundSystemThreadId()
 {
 	if (!fader)
 		return 0;
@@ -1050,7 +1050,7 @@ cGZSndSys::cGZSndSys()
 	if (service)
 	{
 		cRZString text(service->GetName());
-		cGZSndSys::SetName(text);
+		cGZSndSys::SetDataDirectory(text);
 	}
 }
 

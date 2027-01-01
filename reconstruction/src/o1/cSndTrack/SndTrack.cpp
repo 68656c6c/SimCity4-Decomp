@@ -378,7 +378,7 @@ bool cHitTrackPlayer::Pause(bool loop)
 	{
 		if (loop && a7c)
 			a80->Pause(loop);
-		GetService913C9E()->RemoveTarget(this);
+		GetService913C9E()->UnregisterTarget(this);
 	}
 	return true;
 }
@@ -394,7 +394,7 @@ bool cHitTrackPlayer::Unpause()
 		a80->Unpause();
 	HandleTimerCallback(0);
 	if (IsPlaying())
-		GetService913C9E()->AddTarget(this, 0x14);
+		GetService913C9E()->RegisterTarget(this, 0x14);
 	return !GetErrorCondition();
 }
 
@@ -617,7 +617,7 @@ bool cHitTrackPlayer::Kill()
 	f44 = 0;
 	f6c = f70;
 	AddRef();
-	GetService913C9E()->RemoveTarget(this);
+	GetService913C9E()->UnregisterTarget(this);
 	targets.erase(targets.begin(), targets.end());
 	RZGetServiceBB1BD9A8()->Slot39(this, 0);
 	if (pc0)

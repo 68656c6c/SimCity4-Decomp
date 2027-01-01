@@ -159,7 +159,7 @@ uint32_t cCOMDirectorE9D3A40B::GetDirectorID() const
 bool cCOMDirectorE9D3A40B::PreAppShutdown()
 {
 	if (GetService913C9E())
-		GetService913C9E()->DisableForward();
+		GetService913C9E()->DisableUpdates();
 	return true;
 }
 

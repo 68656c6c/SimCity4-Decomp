@@ -30,21 +30,21 @@ class cSndNotifier
 {
 public:
 	virtual ~cSndNotifier();
-	void SetNotify(tSndNotify fn);
-	void CallNotify(uint32_t a, uint32_t b);
+	void SetTrackFlowErrorHandler(tSndNotify fn);
+	void HandleTrackFlowError(uint32_t a, uint32_t b);
 private:
 	char unknown_0x04[0x88];
 	tSndNotify notify;      // +0x8C
 };
 
 #pragma code_seg(".text$009377F8")
-void cSndNotifier::SetNotify(tSndNotify fn)
+void cSndNotifier::SetTrackFlowErrorHandler(tSndNotify fn)
 {
 	notify = fn;
 }
 
 #pragma code_seg(".text$00937805")
-void cSndNotifier::CallNotify(uint32_t a, uint32_t b)
+void cSndNotifier::HandleTrackFlowError(uint32_t a, uint32_t b)
 {
 	notify(a, b);
 }
@@ -265,10 +265,10 @@ class cSndHolder
 {
 public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	bool SetInfo(uint32_t id, uint32_t value);
+	bool AddToControlGroup(uint32_t id, uint32_t value);
 	char *GetResourceAddress(uint32_t id);
-	bool SetObject(cIGZUnknown *object);
-	uint32_t ForwardSlot3();
+	bool RegisterSourceDataRequestHandler(cIGZUnknown *object);
+	uint32_t GetSourceDataField();
 	bool ResetTrack();
 	uint32_t Visit(uint32_t (__cdecl *callback)(void *));
 private:
@@ -279,7 +279,7 @@ private:
 };
 
 #pragma code_seg(".text$00937972")
-bool cSndHolder::SetInfo(uint32_t id, uint32_t value)
+bool cSndHolder::AddToControlGroup(uint32_t id, uint32_t value)
 {
 	cSoundLogServicePtr service;
 	service->Lookup(id)->Slot3(value);
@@ -287,14 +287,14 @@ bool cSndHolder::SetInfo(uint32_t id, uint32_t value)
 }
 
 #pragma code_seg(".text$00937961")
-bool cSndHolder::SetObject(cIGZUnknown *object)
+bool cSndHolder::RegisterSourceDataRequestHandler(cIGZUnknown *object)
 {
 	object40 = (cISndMapped *)object;
 	return true;
 }
 
 #pragma code_seg(".text$00937959")
-uint32_t cSndHolder::ForwardSlot3()
+uint32_t cSndHolder::GetSourceDataField()
 {
 	return object40->Slot3();
 }

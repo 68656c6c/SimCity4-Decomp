@@ -1241,7 +1241,7 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		if (id)
 		{
 			cRZSysServPtrGame<cISndService, 0x106077D2, 0x23CECBA0> service;
-			service->ForEachTarget(SndStopIfId_0093C229, id, 0);
+			service->EnumerateTargets(SndStopIfId_0093C229, id, 0);
 		}
 		else
 			Kill();
@@ -1254,7 +1254,7 @@ bool cHitTrackPlayer_0093C229::DoCommand()
 		if (id == 0)
 			break;
 		cRZSysServPtrGame<cISndService, 0x106077D2, 0x23CECBA0> service;
-		service->ForEachTarget(SndRestartIfId_0093C229, id, 0);
+		service->EnumerateTargets(SndRestartIfId_0093C229, id, 0);
 		break;
 	}
 	case 72:

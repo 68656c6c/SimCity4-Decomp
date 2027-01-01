@@ -42,7 +42,7 @@ struct cStubs
 	void Nop3(uint32_t, uint32_t, uint32_t);
 	void Nop6(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 	uint32_t GetBefore14();
-	uint32_t GetType7A11F();
+	uint32_t GetServicePriority();
 	bool GetByte5();
 	uint32_t GetTypeB8BEA18();
 };
@@ -94,7 +94,7 @@ uint32_t cStubs::GetBefore14()
 }
 
 #pragma code_seg(".text$00939989")
-uint32_t cStubs::GetType7A11F()
+uint32_t cStubs::GetServicePriority()
 {
 	return 0x7A11F;
 }

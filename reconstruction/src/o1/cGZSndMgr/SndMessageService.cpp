@@ -115,47 +115,47 @@ uint32_t cGZSndMgr::Release()
 }
 
 #pragma code_seg(".text$00968B1D")
-bool cGZSndMgr::S19(uint32_t a)
+bool cGZSndMgr::SndAutoPlay(uint32_t a)
 {
-	return S20(a, limit);
+	return SndAutoPlay(a, limit);
 }
 
 #pragma code_seg(".text$00968B2C")
 bool cGZSndMgr::S21(uint32_t a)
 {
-	return S22(a, limit);
+	return SystemSndAutoPlay(a, limit);
 }
 
 #pragma code_seg(".text$00968B67")
-bool cGZSndMgr::S8(uint32_t v)
+bool cGZSndMgr::SetDefaultSndDataSourcePlayer2DClassId(uint32_t v)
 {
 	valA = v;
 	return true;
 }
 
 #pragma code_seg(".text$00968B76")
-bool cGZSndMgr::S9(uint32_t *v)
+bool cGZSndMgr::GetDefaultSndDataSourcePlayer2DClassId(uint32_t *v)
 {
 	*v = valA;
 	return true;
 }
 
 #pragma code_seg(".text$00968B87")
-bool cGZSndMgr::S10(uint32_t v)
+bool cGZSndMgr::SetDefaultSndDataSourcePlayer3DClassId(uint32_t v)
 {
 	valB = v;
 	return true;
 }
 
 #pragma code_seg(".text$00968B96")
-bool cGZSndMgr::S11(uint32_t *v)
+bool cGZSndMgr::GetDefaultSndDataSourcePlayer3DClassId(uint32_t *v)
 {
 	*v = valB;
 	return true;
 }
 
 #pragma code_seg(".text$00968C18")
-bool cGZSndMgr::S3(uint32_t a, uint32_t b, uint32_t c)
+bool cGZSndMgr::GetResource(uint32_t a, uint32_t b, uint32_t c)
 {
 	cISndTarget *t = res.p;
 	if (t)
@@ -164,7 +164,7 @@ bool cGZSndMgr::S3(uint32_t a, uint32_t b, uint32_t c)
 }
 
 #pragma code_seg(".text$00968D08")
-bool cGZSndMgr::S16(cIGZUnknown *obj)
+bool cGZSndMgr::RemoveSndCreator(cIGZUnknown *obj)
 {
 	bool found = false;
 	cLockHolder holder(*lock);
@@ -200,7 +200,7 @@ void cGZSndMgr::Tick(uint32_t unused)
 }
 
 #pragma code_seg(".text$009692FC")
-void *cGZSndMgr::S6(uint32_t key)
+void *cGZSndMgr::SystemSndID(uint32_t key)
 {
 	cLockHolder holder(*lock);
 	HashNode *n = hashB.Find(key);
@@ -208,14 +208,14 @@ void *cGZSndMgr::S6(uint32_t key)
 }
 
 #pragma code_seg(".text$00969475")
-bool cGZSndMgr::S23(cIGZUnknown *obj)
+bool cGZSndMgr::AddSndToAutoPlayList(cIGZUnknown *obj)
 {
 	list2.push_back(cRefB<cIGZUnknown>(obj));
 	return true;
 }
 
 #pragma code_seg(".text$00969536")
-bool cGZSndMgr::S22(int a, uint32_t b)
+bool cGZSndMgr::SystemSndAutoPlay(int a, uint32_t b)
 {
 	cIGZUnknown *obj = 0;
 	bool have;
@@ -227,12 +227,12 @@ bool cGZSndMgr::S22(int a, uint32_t b)
 			obj = (cIGZUnknown *)n->value;
 	}
 	if (have)
-		return S20((uint32_t)obj, b);
-	return S20(0, b);
+		return SndAutoPlay((uint32_t)obj, b);
+	return SndAutoPlay(0, b);
 }
 
 #pragma code_seg(".text$0096995C")
-void cGZSndMgr::S7(uint32_t key, void *value)
+void cGZSndMgr::SetSystemSndID(uint32_t key, void *value)
 {
 	cLockHolder holder(*lock);
 	HashNode *n = hashB.Find(key);
@@ -273,7 +273,7 @@ void cGZSndMgr::S14(cIGZUnknown *obj)
 }
 
 #pragma code_seg(".text$00968AE7")
-bool cGZSndMgr::S17(cIGZUnknown *a, uint32_t b, uint32_t c, uint32_t d, uint32_t e)
+bool cGZSndMgr::GetSound(cIGZUnknown *a, uint32_t b, uint32_t c, uint32_t d, uint32_t e)
 {
 	uint32_t col = ConvertColor(static_cast<cIColorSrc *>(a)->GetColor(), false);
 	return S18(col | 0xFF000000, b, c, d, e);
@@ -283,7 +283,7 @@ bool cGZSndMgr::S17(cIGZUnknown *a, uint32_t b, uint32_t c, uint32_t d, uint32_t
 bool cGZSndMgr::S18(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e)
 {
 	bool r = false;
-	if (!svc.p->GetChildCount())
+	if (!svc.p->NumRenderers())
 		return false;
 	{
 		cLockHolder holder(*lock);
@@ -349,7 +349,7 @@ bool cGZSndMgr::S26(uint32_t a)
 }
 
 #pragma code_seg(".text$00968FFE")
-bool cGZSndMgr::S28(uint32_t a, uint32_t b, uint32_t c)
+bool cGZSndMgr::GetSndDataSourceCreator(uint32_t a, uint32_t b, uint32_t c)
 {
 	cLockHolder holder(*lock);
 	cnt3++;

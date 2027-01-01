@@ -1,7 +1,8 @@
 #ifndef SC4_CGZSNDMGR_H
 #define SC4_CGZSNDMGR_H
 // cGZSndMgr, from src/o1/cGZSndMgr/SndMessageService.cpp
-// The class name is the original one (Mac build; vtables 0x00AD7398 and 0x00AD7300). The names of the members are ours unless a remark says otherwise; the class ID is 0x7AF85B98.
+// The class name is the original one (Mac build; vtables 0x00AD7398 and 0x00AD7300). The names of the virtual functions are original too, except Tick and those with a slot number (S4).
+// The data members have names of ours. The class ID is 0x7AF85B98.
 
 #include <list>
 #include <map>
@@ -43,33 +44,33 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr) = 0;
 	virtual uint32_t AddRef() = 0;
 	virtual uint32_t Release() = 0;
-	virtual bool S3(uint32_t a, uint32_t b, uint32_t c) = 0;
+	virtual bool GetResource(uint32_t a, uint32_t b, uint32_t c) = 0;
 	virtual bool S4(int32_t volume) = 0;   // 0x00893D87 pops 4 (original name SetSystemSndVol)
 	virtual uint32_t S5() = 0;
-	virtual void *S6(uint32_t key) = 0;
-	virtual void S7(uint32_t key, void *value) = 0;
-	virtual bool S8(uint32_t v) = 0;
-	virtual bool S9(uint32_t *v) = 0;
-	virtual bool S10(uint32_t v) = 0;
-	virtual bool S11(uint32_t *v) = 0;
-	virtual void S12(cIGZUnknown *obj, uint32_t key) = 0;
+	virtual void *SystemSndID(uint32_t key) = 0;
+	virtual void SetSystemSndID(uint32_t key, void *value) = 0;
+	virtual bool SetDefaultSndDataSourcePlayer2DClassId(uint32_t v) = 0;
+	virtual bool GetDefaultSndDataSourcePlayer2DClassId(uint32_t *v) = 0;
+	virtual bool SetDefaultSndDataSourcePlayer3DClassId(uint32_t v) = 0;
+	virtual bool GetDefaultSndDataSourcePlayer3DClassId(uint32_t *v) = 0;
+	virtual void RegisterSnd(cIGZUnknown *obj, uint32_t key) = 0;
 	virtual void S13(uint32_t key) = 0;
 	virtual void S14(cIGZUnknown *obj) = 0;
-	virtual bool S15(cIGZUnknown *obj) = 0;
-	virtual bool S16(cIGZUnknown *obj) = 0;
-	virtual bool S17(cIGZUnknown *a, uint32_t b, uint32_t c, uint32_t d, uint32_t e) = 0;
+	virtual bool RegisterSndCreator(cIGZUnknown *obj) = 0;
+	virtual bool RemoveSndCreator(cIGZUnknown *obj) = 0;
+	virtual bool GetSound(cIGZUnknown *a, uint32_t b, uint32_t c, uint32_t d, uint32_t e) = 0;
 	virtual bool S18(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e) = 0;
-	virtual bool S19(uint32_t a) = 0;
-	virtual bool S20(uint32_t a, uint32_t b) = 0;
+	virtual bool SndAutoPlay(uint32_t a, uint32_t b) = 0;
+	virtual bool SndAutoPlay(uint32_t a) = 0;
 	virtual bool S21(uint32_t a) = 0;
-	virtual bool S22(int a, uint32_t b) = 0;
-	virtual bool S23(cIGZUnknown *obj) = 0;
-	virtual bool S24(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e) = 0;
-	virtual bool S25(cIGZUnknown *obj, uint32_t key) = 0;
+	virtual bool SystemSndAutoPlay(int a, uint32_t b) = 0;
+	virtual bool AddSndToAutoPlayList(cIGZUnknown *obj) = 0;
+	virtual bool GetSndDataSource(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e) = 0;
+	virtual bool RegisterSndDataSourceCreator(cIGZUnknown *obj, uint32_t key) = 0;
 	virtual bool S26(uint32_t a) = 0;
 	virtual bool S27(uint32_t x) = 0;
-	virtual bool S28(uint32_t a, uint32_t b, uint32_t c) = 0;
-	virtual void S29(cIGZUnknown *obj, uint32_t key) = 0;
+	virtual bool GetSndDataSourceCreator(uint32_t a, uint32_t b, uint32_t c) = 0;
+	virtual void RegisterSndDataSource(cIGZUnknown *obj, uint32_t key) = 0;
 	virtual void S30(uint32_t a) = 0;
 	virtual void S31(uint32_t a) = 0;
 };
@@ -149,33 +150,33 @@ public:
 	virtual bool Init();
 	virtual bool Shutdown();
 
-	virtual bool S3(uint32_t a, uint32_t b, uint32_t c);
+	virtual bool GetResource(uint32_t a, uint32_t b, uint32_t c);
 	virtual bool S4(int32_t volume);
 	virtual uint32_t S5();
-	virtual void *S6(uint32_t key);
-	virtual void S7(uint32_t key, void *value);
-	virtual bool S8(uint32_t v);
-	virtual bool S9(uint32_t *v);
-	virtual bool S10(uint32_t v);
-	virtual bool S11(uint32_t *v);
-	virtual void S12(cIGZUnknown *obj, uint32_t key);
+	virtual void *SystemSndID(uint32_t key);
+	virtual void SetSystemSndID(uint32_t key, void *value);
+	virtual bool SetDefaultSndDataSourcePlayer2DClassId(uint32_t v);
+	virtual bool GetDefaultSndDataSourcePlayer2DClassId(uint32_t *v);
+	virtual bool SetDefaultSndDataSourcePlayer3DClassId(uint32_t v);
+	virtual bool GetDefaultSndDataSourcePlayer3DClassId(uint32_t *v);
+	virtual void RegisterSnd(cIGZUnknown *obj, uint32_t key);
 	virtual void S13(uint32_t key);
 	virtual void S14(cIGZUnknown *obj);
-	virtual bool S15(cIGZUnknown *obj);
-	virtual bool S16(cIGZUnknown *obj);
-	virtual bool S17(cIGZUnknown *a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
+	virtual bool RegisterSndCreator(cIGZUnknown *obj);
+	virtual bool RemoveSndCreator(cIGZUnknown *obj);
+	virtual bool GetSound(cIGZUnknown *a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
 	virtual bool S18(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
-	virtual bool S19(uint32_t a);
-	virtual bool S20(uint32_t a, uint32_t b);
+	virtual bool SndAutoPlay(uint32_t a);
+	virtual bool SndAutoPlay(uint32_t a, uint32_t b);
 	virtual bool S21(uint32_t a);
-	virtual bool S22(int a, uint32_t b);
-	virtual bool S23(cIGZUnknown *obj);
-	virtual bool S24(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
-	virtual bool S25(cIGZUnknown *obj, uint32_t key);
+	virtual bool SystemSndAutoPlay(int a, uint32_t b);
+	virtual bool AddSndToAutoPlayList(cIGZUnknown *obj);
+	virtual bool GetSndDataSource(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
+	virtual bool RegisterSndDataSourceCreator(cIGZUnknown *obj, uint32_t key);
 	virtual bool S26(uint32_t a);
 	virtual bool S27(uint32_t x);
-	virtual bool S28(uint32_t a, uint32_t b, uint32_t c);
-	virtual void S29(cIGZUnknown *obj, uint32_t key);
+	virtual bool GetSndDataSourceCreator(uint32_t a, uint32_t b, uint32_t c);
+	virtual void RegisterSndDataSource(cIGZUnknown *obj, uint32_t key);
 	virtual void S30(uint32_t a);
 	virtual void S31(uint32_t a);
 

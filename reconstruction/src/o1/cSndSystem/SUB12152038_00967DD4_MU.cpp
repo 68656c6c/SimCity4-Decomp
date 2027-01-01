@@ -30,15 +30,15 @@
 #include "cGZSndSys.h"
 
 // Near misses of cGZSndSys (see w12_snd.cpp):
-//  0x00966E8C CreateSound2, 0x00966EDD CreateSound: the original keeps the new object's pointer in esi across
+//  0x00966E8C EventCreate, 0x00966EDD CreateSound: the original keeps the new object's pointer in esi across
 //    the QueryInterface call and releases it from there; every ref-wrapper shape reloads it from the stack.
-//  0x00967DD4 AddTarget: the original builds the reference temporary first and selects the list afterwards
+//  0x00967DD4 RegisterTarget: the original builds the reference temporary first and selects the list afterwards
 //    (cmp priority; push eax; jne ...); the compiler always selects the list first.
-//  0x0096818B NextConfigName, 0x0096B9CC SetPath: the original leaves out the cRZString destructor's vptr store (dead
+//  0x0096818B GetExtensionDefaultDataSourceClassIdMappingExtension, 0x0096B9CC SetPath: the original leaves out the cRZString destructor's vptr store (dead
 //    store removed); here it is kept, everything else matches.
 
 #pragma code_seg(".text$00967DD4")
-bool cGZSndSys::AddTarget(cI5B34F0AF *target, uint32_t priority)
+bool cGZSndSys::RegisterTarget(cI5B34F0AF *target, uint32_t priority)
 {
 	cRZCriticalSectionHolder guard(lock88);
 	if (soundsBusy)
@@ -50,7 +50,7 @@ bool cGZSndSys::AddTarget(cI5B34F0AF *target, uint32_t priority)
 	}
 	else
 	{
-		RemoveTarget(target);
+		UnregisterTarget(target);
 		if (priority == 0x14)
 			soundsA.push_back(cRefA<cI5B34F0AF>(target));
 		else

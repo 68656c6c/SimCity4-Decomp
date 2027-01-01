@@ -9,10 +9,10 @@ class cHitMan_00938B6E
 public:
 	char pad_0x00[0xb4];
 	ValueListMap_00938B6E valueLists;   // +0xb4
-	bool AddToList(uint32_t key, uint32_t value);
+	bool AddTypeToGroupAssociation(uint32_t key, uint32_t value);
 };
 #pragma code_seg(".text$00938B6E")
-bool cHitMan_00938B6E::AddToList(uint32_t key, uint32_t value)
+bool cHitMan_00938B6E::AddTypeToGroupAssociation(uint32_t key, uint32_t value)
 {
 	ValueList_00938B6E *list = 0;
 	ValueListMap_00938B6E::iterator it = valueLists.find(key);
