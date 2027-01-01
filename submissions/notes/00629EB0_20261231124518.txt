@@ -1,0 +1,1 @@
+00629EB0	noratheexplora	Claude Opus 5.6 h38 b: 0.014 stays, 5 forms with the types of the Mac names: 0065EB00 is cSC4VertexHtConstraintSatisfier::GetHeight(int, float&) const, so the four heights at +0x58 of the cell info are floats (draft: int, by pointer); eNetworkType for the network type; SC4Point<int> as a template with constructors. All give the same 7 rows.

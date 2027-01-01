@@ -1,0 +1,1 @@
+006287D0	noratheexplora	Claude Opus 5.6 h38 b: 0.048 stays, 7 forms with the types of the Mac names: enum eNetworkType, Erase(SC4Point const&), AddUntexturedSelection(.., float, bool), GetCellInfo(unsigned int), float heights in tTunnel, alone and together: the same 32 rows. The draft passes the flag as int and the cell by pointer; the Mac has bool and const reference.

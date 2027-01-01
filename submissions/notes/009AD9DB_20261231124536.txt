@@ -1,0 +1,1 @@
+009AD9DB	noratheexplora	Claude Opus 5.6 h38 b: 0.162 stays (46 rows), 17 forms: range tests as an inline helper by value or reference in four spellings (0.181 to 0.430), a range class with Contains() 0.181, column, target and step preset to 0 as the Mac edition does 0.254, target stepped beside column 0.410, do/while 0.534.
