@@ -4,6 +4,7 @@
 #include "cIGZSerializable.h"
 #include "cISC4City.h"
 #include "gzcom.h"
+#include "cSTESurfaceWater.h"
 
 class cISC4Model_00740160 : public cIGZUnknown
 {
@@ -60,46 +61,28 @@ template <class T> __forceinline cRZAutoRefCount<T> QueryFor_00740160(cIGZUnknow
 	object->QueryInterface(iid, (void **)&result.p);
 	return result;
 }
-class cISC4WaterSimulator_00740160
-{
-public:
-	virtual void vfn_0x00_00740160(); virtual void vfn_0x04_00740160(); virtual void vfn_0x08_00740160(); virtual void vfn_0x0c_00740160(); virtual void vfn_0x10_00740160(); virtual void vfn_0x14_00740160();
-	virtual float GetWaterDepth_00740160(int cellX, int cellZ);   // +0x18
-};
-class cSC4WaterSimulator_00740160 : public cISC4WaterSimulator_00740160, public cIGZSerializable, public cIGZMessageTarget2
-{
-public:
-	virtual bool DoMessage(cIGZMessage2 *message);
-	void Reset();                                        // 0x73D850
-	void Rebuild_00740160();                                      // 0x73EAF0
-	void Animate_00740160();                                      // 0x73FDD0
-	char pad_0x0c[0x28];
-	bool animated;                                       // +0x34
-	char pad_0x35[0x1b];
-	bool needsRebuild;                                   // +0x50
-};
 #pragma code_seg(".text$00740160")
-bool cSC4WaterSimulator_00740160::DoMessage(cIGZMessage2 *message)
+bool cSTESurfaceWater::DoMessage(cIGZMessage2 *message)
 {
 	switch (message->GetType())
 	{
 	case 0x66956814:
-		if (needsRebuild)
+		if (areBodiesOfWaterOutdated)
 		{
-			Rebuild_00740160();
-			needsRebuild = false;
+			UpdateBodiesOfWater();
+			areBodiesOfWaterOutdated = false;
 		}
 		break;
 	case 0x26d31ec1:
 		if (!gCity_00740160->GetEstablished())
 			break;
 	case 0x26d31ec4:
-		Reset();
-		Rebuild_00740160();
+		UpdateNeighborConnections();
+		UpdateBodiesOfWater();
 		break;
 	case 0x86ad10ee:
-		if (animated)
-			Animate_00740160();
+		if (isAnimated)
+			AnimateWater();
 		break;
 	case 0x99ef1142:
 	case 0x99ef1143:
@@ -110,8 +93,8 @@ bool cSC4WaterSimulator_00740160::DoMessage(cIGZMessage2 *message)
 			{
 				int cellX, cellZ;
 				event->GetCell(&cellX, &cellZ);
-				if (GetWaterDepth_00740160(cellX, cellZ) > 0.0f)
-					needsRebuild = true;
+				if (GetWaterDepthForCell(cellX, cellZ) > 0.0f)
+					areBodiesOfWaterOutdated = true;
 			}
 		}
 		break;
@@ -148,7 +131,7 @@ bool cSC4WaterSimulator_00740160::DoMessage(cIGZMessage2 *message)
 					}
 				}
 				if (!connected)
-					Rebuild_00740160();
+					UpdateBodiesOfWater();
 			}
 		}
 		break;

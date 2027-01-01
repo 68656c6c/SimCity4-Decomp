@@ -1,44 +1,16 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cISC4NeighborsSimulator.h"
-struct cWaterVertex_0073D850
-{
-	float depth;
-	char pad_0x04[0x0c];
-	float field_0x10, field_0x14, field_0x18;
-	char pad_0x1c[8];
-};
-class cSTETerrain_0073D850
-{
-public:
-	virtual void vfn_0x00_0073D850(); virtual void vfn_0x04_0073D850(); virtual void vfn_0x08_0073D850(); virtual void vfn_0x0c_0073D850(); virtual void vfn_0x10_0073D850();
-	virtual void vfn_0x14_0073D850(); virtual void vfn_0x18_0073D850();
-	virtual int CellCountX();                         // +0x1C
-	virtual int CellCountZ();                         // +0x20
-	virtual int GetVertIndex(int x, int z);        // +0x24
-	char pad_0x04[0x24];
-	unsigned width, height;                          // +0x28
-	char pad_0x30[8];
-	unsigned verticesX;                              // +0x38
-};
+#include "cSTESurfaceWater.h"
 extern cISC4NeighborsSimulator *gNeighborsSimulator_0073D850;              // 0xB43D8C
-class cSTESurfaceWater_0073D850
+// Water that does not flow in one of the three directions: the sea, a lake.
+inline bool IsOpenWater_0073D850(const cSTEWaterVertex &vertex)
 {
-public:
-	virtual void vfn_0x00_0073D850(); virtual void vfn_0x04_0073D850(); virtual void vfn_0x08_0073D850(); virtual void vfn_0x0c_0073D850(); virtual void vfn_0x10_0073D850();
-	virtual void vfn_0x14_0073D850(); virtual void vfn_0x18_0073D850(); virtual void vfn_0x1c_0073D850();
-	virtual bool IsNavigable_0073D850(int x, int z, int, int);               // +0x20
-	void UpdateEdgeConnections();
-	bool IsOpenWater_0073D850(const cWaterVertex_0073D850 &vertex)
-	{
-		return vertex.depth > 0.0f && (vertex.field_0x10 == 0.0f || vertex.field_0x14 == 0.0f || vertex.field_0x18 == 0.0f);
-	}
-	char pad_0x04[0x10];
-	cRZAutoRefCount<cSTETerrain_0073D850> terrain;                            // +0x14
-	std::vector<cWaterVertex_0073D850> vertices;              // +0x18
-};
+	return vertex.depth > 0.0f && (vertex.velocity.x == 0.0f || vertex.velocity.y == 0.0f || vertex.velocity.z == 0.0f);
+}
+
 #pragma code_seg(".text$0073D850")
-void cSTESurfaceWater_0073D850::UpdateEdgeConnections()
+void cSTESurfaceWater::UpdateNeighborConnections()
 {
 	cISC4NeighborsSimulator *connections = gNeighborsSimulator_0073D850;
 	int startX[4];
@@ -59,11 +31,11 @@ void cSTESurfaceWater_0073D850::UpdateEdgeConnections()
 		int runEnd = 0;
 		int runStart = 0;
 		int deepestStep = 0;
-		const cWaterVertex_0073D850 *vertex = &vertices[terrain->GetVertIndex(x, z)];
+		const cSTEWaterVertex *vertex = &vertices[terrain->GetVertIndex(x, z)];
 		bool current = IsOpenWater_0073D850(*vertex);
 		bool previous = current;
 		bool connected = false;
-		for (int step = 1; step < terrain->verticesX; ++step)
+		for (int step = 1; step < terrain->vertexCountX; ++step)
 		{
 			x += stepX[edge];
 			z += stepZ[edge];
@@ -72,7 +44,7 @@ void cSTESurfaceWater_0073D850::UpdateEdgeConnections()
 			if (next == current)
 			{
 				runEnd = step;
-				if (next && x < terrain->width && z < terrain->height)
+				if (next && x < terrain->cellCountX && z < terrain->cellCountZ)
 				{
 					float depth = vertex->depth;
 					if (depth > deepest)
@@ -82,7 +54,7 @@ void cSTESurfaceWater_0073D850::UpdateEdgeConnections()
 					}
 					int neighbourX = x + outsideX[edge];
 					int neighbourZ = z + outsideZ[edge];
-					if (IsNavigable_0073D850(x, z, 0, 0))
+					if (IsNavigable(x, z, 0, 0))
 					{
 						if (!connected)
 							connected = connections->HasConnection(9, neighbourX, neighbourZ);
