@@ -1,11 +1,8 @@
 // flags: o2
-// cSC4NetworkOccupant_0061CC00::Read (persistence interface at +8 of the object). Base classes laid out as in the integrated
-// constructor 0x0061BDD0; member, material and helper names, and SetComplexPieceOrigin_0061CC00, are inferred from their use here.
+// cSC4NetworkOccupant::Read (persistence interface at +8 of the object). The helper names are inferred from their use here.
 #include <vector>
 #include "cIGZIStream.h"
-#include "cISC4NetworkOccupant.h"
-#include "cS3DTransform.h"
-#include "cSC4Occupant.h"
+#include "cSC4NetworkOccupant.h"
 
 // The game's resize takes the fill value by reference (0x0061CAF0, two arguments, pointer to the value).
 template <class T> class cGameVector_0061CC00 : public std::vector<T>
@@ -21,58 +18,10 @@ public:
 	void resize(size_type count) { resize(count, T()); }
 };
 
-struct cNetworkVertex_0061CC00
-{
-	float x, y, z;	// 0x00
-	uint8_t color[4];	// 0x0c, the last one is the alpha value
-	float u, v;	// 0x10
-};
-struct cNetworkAddOn_0061CC00
-{
-	uint32_t id;	// 0x00
-	cNetworkVertex_0061CC00 vertices[3];	// 0x04
-};
-struct cMaterialSettings_0061CC00
-{
-	uint8_t flags;	// 0x00
-	int field_0x04[3];
-	float alpha;	// 0x10
-};
-struct cSC4EdgeConnectionStore_0061CC00 { int field_0x00[4]; bool Read(cIGZIStream &stream); };
-
 void ReadTransformOld_005DA930_0061CC00(cIGZIStream &stream, cS3DTransform &transform);
 void ReadTransform_005DA710_0061CC00(cIGZIStream &stream, cS3DTransform &transform);
 uint32_t ConvertNetworkFlags_006191A0_0061CC00(uint32_t flags);
 bool ReadObject_005D9820_0061CC00(cIGZIStream &stream, uint32_t riid, void **object);
-
-class cS3DModelInstance_0061CC00
-{
-public:
-	virtual void instance_0x00_0061CC00();
-	virtual void instance_0x04_0061CC00();
-	virtual void instance_0x08_0061CC00();
-	virtual void instance_0x0c_0061CC00();
-	virtual void instance_0x10_0061CC00();
-	virtual void instance_0x14_0061CC00();
-	virtual void instance_0x18_0061CC00();
-	virtual void instance_0x1c_0061CC00();
-	virtual void instance_0x20_0061CC00();
-	virtual void instance_0x24_0061CC00();
-	virtual void instance_0x28_0061CC00();
-	virtual void instance_0x2c_0061CC00();
-	virtual void instance_0x30_0061CC00();
-	virtual void instance_0x34_0061CC00();
-	virtual void instance_0x38_0061CC00();
-	virtual void GetMaterialSettings_0061CC00(cMaterialSettings_0061CC00 &settings);	// 0x3c
-	virtual void SetMaterialSettings_0061CC00(const cMaterialSettings_0061CC00 &settings);	// 0x40
-};
-class cS3DModelInstanceBasic_0061CC00 : public virtual cS3DModelInstance_0061CC00
-{
-public:
-	virtual void vfn_0x00_basic_0061CC00();
-private:
-	char pad_0x08[0x24];
-};
 
 // floor(value) from the integer bits of a biased float
 inline int FloorToInt_0061CC00(float value)
@@ -85,31 +34,8 @@ inline int FloorToInt_0061CC00(float value)
 	return low;
 }
 
-class cSC4NetworkOccupant_0061CC00 : public cISC4NetworkOccupant, public cSC4Occupant, public cS3DModelInstanceBasic_0061CC00
-{
-public:
-	virtual bool Read(cIGZIStream &stream);
-private:
-	cS3DTransform mTransform;	// 0x64
-	cNetworkVertex_0061CC00 mVertices[4];	// 0x9c
-	uint32_t mField_0xfc;
-	uint32_t mField_0x100;
-	uint8_t mField_0x104;
-	uint8_t mField_0x105;
-	cSC4EdgeConnectionStore_0061CC00 mEdgeConnections;	// 0x108
-	cGameVector_0061CC00<cNetworkAddOn_0061CC00> mAddOns;	// 0x118
-	float mField_0x124[3];
-	float mField_0x130[3];
-	uint32_t mNetworkFlags;	// 0x13c
-	void *mField_0x140;	// 0x140
-	char pad_0x144[0x20];
-	uint32_t mIsIntersection;	// 0x164
-	char pad_0x168[8];
-	int64_t mField_0x170;
-};
-
 #pragma code_seg(".text$0061CC00")
-bool cSC4NetworkOccupant_0061CC00::Read(cIGZIStream &stream)
+bool cSC4NetworkOccupant::Read(cIGZIStream &stream)
 {
 	uint16_t version;
 	stream.GetUint16(version);
@@ -118,59 +44,59 @@ bool cSC4NetworkOccupant_0061CC00::Read(cIGZIStream &stream)
 	if (cSC4Occupant::Read(stream))
 	{
 		if (version < 5)
-			ReadTransformOld_005DA930_0061CC00(stream, mTransform);
+			ReadTransformOld_005DA930_0061CC00(stream, transform);
 		else
-			ReadTransform_005DA710_0061CC00(stream, mTransform);
+			ReadTransform_005DA710_0061CC00(stream, transform);
 		for (int corner = 0; corner < 4; ++corner)
 		{
-			stream.GetFloat32(mVertices[corner].x);
-			stream.GetFloat32(mVertices[corner].y);
-			stream.GetFloat32(mVertices[corner].z);
-			stream.GetFloat32(mVertices[corner].u);
-			stream.GetFloat32(mVertices[corner].v);
-			stream.GetUint8(mVertices[corner].color[2]);
-			stream.GetUint8(mVertices[corner].color[1]);
-			stream.GetUint8(mVertices[corner].color[0]);
-			stream.GetUint8(mVertices[corner].color[3]);
+			stream.GetFloat32(corners[corner].x);
+			stream.GetFloat32(corners[corner].y);
+			stream.GetFloat32(corners[corner].z);
+			stream.GetFloat32(corners[corner].u);
+			stream.GetFloat32(corners[corner].v);
+			stream.GetUint8(corners[corner].red);
+			stream.GetUint8(corners[corner].green);
+			stream.GetUint8(corners[corner].blue);
+			stream.GetUint8(corners[corner].alpha);
 		}
-		stream.GetUint32(mField_0xfc);
-		stream.GetUint8(mField_0x105);
-		stream.GetUint32(mField_0x100);
-		stream.GetUint8(mField_0x104);
-		mEdgeConnections.Read(stream);
+		stream.GetUint32(quadTexture);
+		stream.GetUint8(variation);
+		stream.GetUint32(underTexture);
+		stream.GetUint8(rotationAndFlip);
+		edgeStore.Read(stream);
 
-		uint32_t addOnCount;
-		stream.GetUint32(addOnCount);
-		mAddOns.resize(addOnCount);
-		for (uint32_t i = 0; i < addOnCount; ++i)
+		uint32_t triangleCount;
+		stream.GetUint32(triangleCount);
+		static_cast<cGameVector_0061CC00<tTriangle> &>(triangles).resize(triangleCount);
+		for (uint32_t i = 0; i < triangleCount; ++i)
 		{
-			stream.GetUint32(mAddOns[i].id);
+			stream.GetUint32(triangles[i].texture);
 			for (uint32_t j = 0; j < 3; ++j)
 			{
-				stream.GetFloat32(mAddOns[i].vertices[j].x);
-				stream.GetFloat32(mAddOns[i].vertices[j].y);
-				stream.GetFloat32(mAddOns[i].vertices[j].z);
-				stream.GetFloat32(mAddOns[i].vertices[j].u);
-				stream.GetFloat32(mAddOns[i].vertices[j].v);
-				stream.GetUint8(mAddOns[i].vertices[j].color[2]);
-				stream.GetUint8(mAddOns[i].vertices[j].color[1]);
-				stream.GetUint8(mAddOns[i].vertices[j].color[0]);
-				stream.GetUint8(mAddOns[i].vertices[j].color[3]);
-				mAddOns[i].vertices[j].color[3] = 0xff;
+				stream.GetFloat32(triangles[i].vertices[j].x);
+				stream.GetFloat32(triangles[i].vertices[j].y);
+				stream.GetFloat32(triangles[i].vertices[j].z);
+				stream.GetFloat32(triangles[i].vertices[j].u);
+				stream.GetFloat32(triangles[i].vertices[j].v);
+				stream.GetUint8(triangles[i].vertices[j].red);
+				stream.GetUint8(triangles[i].vertices[j].green);
+				stream.GetUint8(triangles[i].vertices[j].blue);
+				stream.GetUint8(triangles[i].vertices[j].alpha);
+				triangles[i].vertices[j].alpha = 0xff;
 			}
 		}
 		for (int axis = 0; axis < 3; ++axis)
 		{
-			stream.GetFloat32(mField_0x124[axis]);
-			stream.GetFloat32(mField_0x130[axis]);
+			stream.GetFloat32(minBound[axis]);
+			stream.GetFloat32(maxBound[axis]);
 		}
 
-		stream.GetUint32(mNetworkFlags);
+		stream.GetUint32(networkFlags);
 		if (version < 6)
-			mNetworkFlags = ConvertNetworkFlags_006191A0_0061CC00(mNetworkFlags);
-		mNetworkFlags &= 0xffff1fff;
-		stream.GetUint32(mIsIntersection);
-		if (mIsIntersection)
+			networkFlags = ConvertNetworkFlags_006191A0_0061CC00(networkFlags);
+		networkFlags &= 0xffff1fff;
+		stream.GetUint32(pathIDOverride);
+		if (pathIDOverride)
 		{
 			if (version < 7)
 			{
@@ -178,25 +104,24 @@ bool cSC4NetworkOccupant_0061CC00::Read(cIGZIStream &stream)
 				float offsetX, offsetZ;
 				stream.GetFloat32(offsetX);
 				stream.GetFloat32(offsetZ);
-				int x = FloorToInt_0061CC00(((mVertices[2].x + mVertices[0].x) * 0.5f + offsetX) * 0.0625f);
-				int z = FloorToInt_0061CC00(((mVertices[2].z + mVertices[0].z) * 0.5f + offsetZ) * 0.0625f);
+				int x = FloorToInt_0061CC00(((corners[2].x + corners[0].x) * 0.5f + offsetX) * 0.0625f);
+				int z = FloorToInt_0061CC00(((corners[2].z + corners[0].z) * 0.5f + offsetZ) * 0.0625f);
 				SetComplexPieceOrigin(x, z);
 			}
 			if (version < 8)
 				SetRetrofitFlag(true);
 		}
-		ReadObject_005D9820_0061CC00(stream, 0xa9667793, &mField_0x140);
-		stream.GetSint64(mField_0x170);
+		ReadObject_005D9820_0061CC00(stream, 0xa9667793, reinterpret_cast<void **>(&pathInfo));
+		stream.GetSint64(costOfDemolition);
 
-		cMaterialSettings_0061CC00 settings;
-		GetMaterialSettings_0061CC00(settings);
-		if (mVertices[0].color[3] != 0xff || (settings.flags & 2))
+		SC4DrawAttributes attributes = GetDrawAttributes();
+		if (corners[0].alpha != 0xff || (attributes.flags & 2))
 		{
-			settings.flags &= ~2;
+			attributes.flags &= ~2;
 			for (int corner = 0; corner < 4; ++corner)
-				mVertices[corner].color[3] = 0xff;
-			settings.alpha = mVertices[0].color[3] * (1.0f / 255.0f);
-			SetMaterialSettings_0061CC00(settings);
+				corners[corner].alpha = 0xff;
+			attributes.opacity = corners[0].alpha * (1.0f / 255.0f);
+			SetDrawAttributes(attributes);
 		}
 	}
 	return !stream.GetError();

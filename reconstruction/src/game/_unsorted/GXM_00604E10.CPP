@@ -1,15 +1,8 @@
-#include "gzcom.h"
-
-struct cThing_00604E10
-{
-    uint8_t pad0[0x170];
-    uint64_t value;
-    uint64_t Get() const;
-};
+#include "cSC4NetworkOccupant.h"
 
 #pragma code_seg(".text$00604E10")
-uint64_t cThing_00604E10::Get() const
+int64_t cSC4NetworkOccupant::GetCostOfDemolition()
 {
-    return value;
+	return costOfDemolition;
 }
 #pragma code_seg()
