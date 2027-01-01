@@ -1,6 +1,6 @@
 # Reconstructing the original libraries and file tree
 
-*Survey of 1 January 2027, at commit 7d63abafa. No source has moved because of it; the EA MAD decoder
+*Survey of 1 January 2027, at commit 7d63abafa; Mac file and symbol lists added the same day. No source has moved because of it; the EA MAD decoder
 (`reconstruction/src/icl/EAMad/`, [`gimex_build.md`](gimex_build.md)) is the first group put together this way.*
 
 ## Goal
@@ -16,18 +16,39 @@ and grade S3.
 | Intel compile records (`tools/gimex_modules.py`, `work/gimex_modules.tsv`) | 101 objects with source path and command line (`cmn\`, `png\`, `jpeg\`, codex) | **Fact** for the list. Only the Intel region; exact address ranges only for anchored modules. The records are not in `work/reference.exe` (header bytes zeroed) |
 | Placed public libraries (`reconstruction/place/libs/ranges.txt`) | Lua, zlib, jpeg-6a, STLport, CRT and scion, object by object | **Fact** where placed. scion's object names are its own: only 21 of 72 equal the Mac file name |
 | 64-bit Mac pairs (`names/mac64_pairs*.tsv`, `mac64_several.tsv`, by alfrothull) | A `source_file` for about 13,000 functions and 1,500 variables: `SC4000/<Lib>/source/X.cpp`, `GZFrame/<Area>/<Lib>/source/X.cpp` | **A candidate, not a fact.** Caveats below |
+| 64-bit Mac file and symbol lists (alfrothull, issue #169; `work/libmap/mac64_tree.tsv`) | The Mac build's 935 object files (895 of the game, 40 of the Mac port) with source paths, 699 header and included-file paths, 41,200 game functions with their file, 1,805 of them static | **As reported** for the Mac build (see below). A candidate for Windows |
 | Link order | Libraries are contiguous blocks; files are mostly alphabetical inside a directory | **Inference.** The static initialiser table is nearly useless for object boundaries, and padding gives no signal (all functions are 16-aligned) |
 | Exe strings | One PDB path, `c:\SimCity4\SC4000Projects\Ep1\...`; section names `LBMPEG_D`, `STLPORT_` | No `__FILE__`, assert paths or object names found |
 | `external/` (`SimCity4.gdt`, Ghidra symbols, Mac analysis; [`external_sources.md`](external_sources.md)) | Unknown | **Not checked:** absent on the machine that did the survey |
 
-### Caveats on the Mac paths
+### How far the Mac paths go
 
-- The Mac binary and its symbol dump are not in the repository, so **how the paths were extracted is unverified**.
-- Almost every pair used the file (and often the table slot or the place) as a clue, so agreement between neighbouring pairs is
-  **partly circular**: neighbours share a file 93.0% of the time, and files ascend alphabetically in 434 of 522 neighbouring pairs.
-- Two checks are independent. All 345 placed Lua functions with a Mac file are in the file named like the object we placed (an easy,
-  public-source case). Of 66 pairs made with no file, slot or place clue, 55 fall in their own library's block (a small sample).
-- That the Mac project's tree equals the Windows one is an inference; the link order agrees with it.
+- **Method, per the contributor:** the Mac program keeps its linker debug map, which names the object file of every function and
+  variable. So a Mac function's file is read, not inferred. We cannot verify this: the Mac binary is not in the repository, and we did
+  not run the supplied scripts. Only their data tables were used.
+- **What agrees with our data:** of the name and file pairs in `names/`, 9,614 of 9,619 (`mac64_pairs.tsv`), all 3,677
+  (`mac64_pairs_2.tsv`), all 1,173 (`mac64_several.tsv`) and 1,510 of 1,513 (`mac64_variables.tsv`) are in the lists; so are all 665
+  files of `work/libmap/files.tsv`. The 5 functions and 3 variables that are absent are unexplained.
+- **The pairing to Windows is still inference.** Published pairs mostly used the file, and often the table slot or the place, as a
+  clue, so agreement between neighbouring pairs is partly circular (same file 93.0%, files ascending in 434 of 522 steps).
+- **Independent check:** the contributor also supplied 6,726 pairs made without file, neighbour or table slot. We checked their
+  results, not how they were made. The next pair in Windows order has the same file 87.0% of the time (shuffled: 0.5%) and the same
+  directory 96.1% (shuffled: 8.0%). Of the 6,396 also in the published tables, 99.8% have the same file. This uses a lower threshold
+  than the published pairs, so it tests the files; it is not a source of names.
+- Other independent checks: all 345 placed Lua functions with a Mac file are in the file named like the object we placed (an easy,
+  public-source case).
+- That the Mac project's tree equals the Windows one is an inference; the link order agrees with it. The Mac link order itself is
+  that of the Mac project, not of the Windows libraries.
+
+### What the lists add
+
+- **Files:** 895 game source files, 230 of them (224 with functions) not in `work/libmap/files.tsv`.
+- **Headers:** 655 `.h`/`.inl` paths and 44 included source files, in 62 directories, under `SC4000/`, `GZFrame/` and `Interface/`.
+  Each is a file that exists; headers without code are missing, and the lists do not say which functions a header holds.
+- **Static functions and variables:** 1,805 static game functions (483 with a Windows address through `names/`) and 4,318 static
+  variables, each with its file.
+- **Static libraries:** the Mac build links only EASnd, Lua and FreeType (`GZFrame/Graphic/GZFont/Freetype2`) as archives; the rest
+  is linked directly. The Windows executable has no "FreeType" string.
 
 ## Libraries, in Windows link order
 
@@ -96,7 +117,11 @@ Functions of kind `code` in `work/fndb.tsv`.
 | Placed object or several files | 5 | 130 |
 | Nothing | 886 (188 KB) | 1,627 (296 KB) |
 
-So 86% of game functions and 75% of framework functions have a file name, but only 51% and 38% from a direct Mac pair. In the library
+So 86% of game functions and 75% of framework functions have a file name, but only 51% and 38% from a direct Mac pair.
+
+The table counts the published pairs. The independent pairing adds a Mac file for 330 more addresses (220 game, 110 framework),
+at its lower threshold. 247 of them had an interpolated file, which it confirms for 177 (directory: 197); 83 had none. With them:
+file name for 15,209 game (86.5%) and 8,478 framework (75.8%) functions, by a direct Mac pair for 9,240 (52.5%) and 4,352 (38.9%). In the library
 region (3,572), 1,324 are placed with an object name, 342 more are in the Intel region and 1,906 are unidentified.
 
 Interpolated rows are **guesses**: small inline and template functions are kept from the first object that needs them and may come
@@ -111,6 +136,9 @@ from a header.
 - `venv/Scripts/python.exe work/libmap/libmap.py --tree .local/libmap/tree.tsv` (or any Python 3) also lists the file and evidence of each function.
 
 Both tables hold only addresses, counts and file names. They change when the pairs or `fndb.tsv` change.
+
+`work/libmap/mac64_tree.tsv` is the Mac source tree (paths, and the static library of each object), kept as received; the script does
+not write it. The full function lists are attached to issue #169.
 
 ## Rules for moving files
 
@@ -129,10 +157,11 @@ Both tables hold only addresses, counts and file names. They change when the pai
 
 From what is here:
 
-- The contents of headers and which functions were inline in them; the linker keeps one copy of identical or COMDAT bodies.
+- The contents of headers and which functions were inline in them (the paths of many headers are known, see above); the linker keeps
+  one copy of identical or COMDAT bodies.
 - Exact translation-unit boundaries where unpaired functions lie between two files, and the order of declarations in headers.
 - File names of Windows-only code (DirectDraw, Win32 layers, video decoder): the Mac build has no counterpart.
-- Names of static helpers and locals.
+- Names of static helpers that have no Mac counterpart or pair, and of locals.
 
 ## Open tasks
 
@@ -174,10 +203,12 @@ sources with their target and evidence; the move itself follows the rules above.
 | LR24 | Files of the other libraries, one library per claim (`LR24-SC4Sim`) | Mac pairs | open |
 | LR25 | Interpolated functions, marked as guesses, in a generated table | link order | open |
 | **More evidence** | | | |
-| LR26 | Ask for the raw Mac symbol and file list, unpaired symbols included, and how it was extracted ([issue #169](https://github.com/ploppable-llama/SimCity4-Decomp/issues/169)); best done before LR08-LR24 | - | open |
+| LR26 | Ask for the raw Mac symbol and file list, unpaired symbols included, and how it was extracted ([issue #169](https://github.com/ploppable-llama/SimCity4-Decomp/issues/169)) | - | done (1 Jan 2027, alfrothull) |
+| LR32 | Files for the 330 addresses that only the independent pairing has; look at the 70 where it disagrees with interpolation | attached lists, issue #169 | open |
+| LR33 | Shared headers at their Mac paths (`Interface/` first) | `mac64_tree.tsv` | open |
 | LR27 | Check the `external/` material for file or library information | - | open |
 | **Unassigned areas** | | | |
 | LR28 | 0x8480C0-0x864A90: which library or libraries | - | open |
 | LR29 | Where the EA MAD decoder belongs: own library or GZDraw | - | open |
-| LR30 | Why SC4000App has three blocks | - | open |
+| LR30 | Why SC4000App has three blocks (the Mac tree has one `SC4000App/source` folder, no subfolders) | - | open |
 | LR31 | The other game and framework functions with no assignment | - | open |

@@ -1,0 +1,1639 @@
+# Source tree of the 64-bit Mac edition of SimCity 4 (Aspyr 1.2.1, build 185949): names and paths only, by alfrothull (issue #169, 1 Jan 2027).
+# From the debug map of the Mac program as the contributor extracted it; not verified against the binary, which is not here.
+# kind: compiled = has its own object file (archive: its static library, empty = linked directly); header, included = named only as a source of lines.
+# Headers without code are missing. Paths are below SC4RH/RH_Merge/; Mac/ is the Mac port. See docs/library-reconstruction.md.
+path	kind	archive
+GZFrame/DirectX/include/d3dxmath.inl	header	
+GZFrame/GZInterface/IFreshness.h	header	
+GZFrame/GZInterface/IGZAllocator.h	header	
+GZFrame/GZInterface/IGZAny.h	header	
+GZFrame/GZInterface/IGZAnyTypes.h	header	
+GZFrame/GZInterface/IGZArray.h	header	
+GZFrame/GZInterface/IGZBuffer.h	header	
+GZFrame/GZInterface/IGZBufferCache.h	header	
+GZFrame/GZInterface/IGZCOM.h	header	
+GZFrame/GZInterface/IGZCanvas.h	header	
+GZFrame/GZInterface/IGZCanvasMessaging.h	header	
+GZFrame/GZInterface/IGZCheatCodeManager.h	header	
+GZFrame/GZInterface/IGZClipboard.h	header	
+GZFrame/GZInterface/IGZDate.h	header	
+GZFrame/GZInterface/IGZExport.h	header	
+GZFrame/GZInterface/IGZFile.h	header	
+GZFrame/GZInterface/IGZFrameWork.h	header	
+GZFrame/GZInterface/IGZGDriver.h	header	
+GZFrame/GZInterface/IGZGameCmd.h	header	
+GZFrame/GZInterface/IGZGimex.h	header	
+GZFrame/GZInterface/IGZGraphicSystem.h	header	
+GZFrame/GZInterface/IGZGraphicSystem2.h	header	
+GZFrame/GZInterface/IGZLanguageManager.h	header	
+GZFrame/GZInterface/IGZLegacyControl.h	header	
+GZFrame/GZInterface/IGZLua5.h	header	
+GZFrame/GZInterface/IGZMessage.h	header	
+GZFrame/GZInterface/IGZMessage2.h	header	
+GZFrame/GZInterface/IGZPropertySet.h	header	
+GZFrame/GZInterface/IGZRegistry.h	header	
+GZFrame/GZInterface/IGZSTL.h	header	
+GZFrame/GZInterface/IGZScriptTerp.h	header	
+GZFrame/GZInterface/IGZScriptableControl.h	header	
+GZFrame/GZInterface/IGZSerializable.h	header	
+GZFrame/GZInterface/IGZSimRadio.h	header	
+GZFrame/GZInterface/IGZSndEaEffects.h	header	
+GZFrame/GZInterface/IGZSndMgr.h	header	
+GZFrame/GZInterface/IGZSndSys.h	header	
+GZFrame/GZInterface/IGZStream.h	header	
+GZFrame/GZInterface/IGZString.h	header	
+GZFrame/GZInterface/IGZSysSer.h	header	
+GZFrame/GZInterface/IGZUIScriptService.h	header	
+GZFrame/GZInterface/IGZUnknown.h	header	
+GZFrame/GZInterface/IGZWWWSystem.h	header	
+GZFrame/GZInterface/IGZXTypes.h	header	
+GZFrame/GZInterface/IHitMan.h	header	
+GZFrame/GZWWW/Win32/source/GZWWWCOMDirectorW32.cpp	compiled	
+GZFrame/GZWWW/h/GZWWWSystem.h	header	
+GZFrame/GZWWW/h/GZWinHTML.h	header	
+GZFrame/GZWWW/h/HTMLDocument.h	header	
+GZFrame/GZWWW/h/HTMLDrawContext.h	header	
+GZFrame/GZWWW/h/HTMLElements.h	header	
+GZFrame/GZWWW/h/HTMLShared.h	header	
+GZFrame/GZWWW/h/NetworkFileCache.h	header	
+GZFrame/GZWWW/source/GZWWWCOMDirector.cpp	compiled	
+GZFrame/GZWWW/source/GZWWWSystem.cpp	compiled	
+GZFrame/GZWWW/source/GZWinHTML.cpp	compiled	
+GZFrame/GZWWW/source/HTMLDocument.cpp	compiled	
+GZFrame/GZWWW/source/HTMLDrawContext.cpp	compiled	
+GZFrame/GZWWW/source/HTMLElements.cpp	compiled	
+GZFrame/GZWWW/source/HTMLElementsDisplay.cpp	compiled	
+GZFrame/GZWWW/source/HTMLShared.cpp	compiled	
+GZFrame/GZWWW/source/NetworkFileCache.cpp	compiled	
+GZFrame/GZWin/Win32/h/GZWinMgrW32.h	header	
+GZFrame/GZWin/Win32/source/GZWinCOMDirectorW32.cpp	compiled	
+GZFrame/GZWin/Win32/source/GZWinMgrW32.cpp	compiled	
+GZFrame/GZWin/h/GZGraph.h	header	
+GZFrame/GZWin/h/GZWin.h	header	
+GZFrame/GZWin/h/GZWinDlg.h	header	
+GZFrame/GZWin/h/GZWinFileBrowser.h	header	
+GZFrame/GZWin/h/GZWinFolders.h	header	
+GZFrame/GZWin/h/GZWinGenDlg.h	header	
+GZFrame/GZWin/h/GZWinGrid.h	header	
+GZFrame/GZWin/h/GZWinIME.h	header	
+GZFrame/GZWin/h/GZWinListBox.h	header	
+GZFrame/GZWin/h/GZWinMgrBase.h	header	
+GZFrame/GZWin/h/GZWinMsgBox.h	header	
+GZFrame/GZWin/h/GZWinOutline.h	header	
+GZFrame/GZWin/h/GZWinPieMenu.h	header	
+GZFrame/GZWin/h/GZWinTextEdit.h	header	
+GZFrame/GZWin/h/GZWinTextTicker.h	header	
+GZFrame/GZWin/h/GZWinTreeView.h	header	
+GZFrame/GZWin/interface/IGZGraph.h	header	
+GZFrame/GZWin/interface/IGZWinBtn.h	header	
+GZFrame/GZWin/interface/IGZWinDragAndDropManager.h	header	
+GZFrame/GZWin/interface/IGZWinFolders.h	header	
+GZFrame/GZWin/interface/IGZWinGen.h	header	
+GZFrame/GZWin/interface/IGZWinGrid.h	header	
+GZFrame/GZWin/interface/IGZWinIME.h	header	
+GZFrame/GZWin/interface/IGZWinKeyAcceleratorRes.h	header	
+GZFrame/GZWin/interface/IGZWinMessageFilter.h	header	
+GZFrame/GZWin/interface/IGZWinMgr.h	header	
+GZFrame/GZWin/interface/IGZWinOptGrp.h	header	
+GZFrame/GZWin/interface/IGZWinOutline.h	header	
+GZFrame/GZWin/interface/IGZWinProc.h	header	
+GZFrame/GZWin/interface/IGZWinTextTicker.h	header	
+GZFrame/GZWin/interface/IGZWinToolTipMgr.h	header	
+GZFrame/GZWin/interface/IGZWinTreeView.h	header	
+GZFrame/GZWin/interface/iGZWinFileBrowser.h	header	
+GZFrame/GZWin/source/GZGraph.cpp	compiled	
+GZFrame/GZWin/source/GZWin.cpp	compiled	
+GZFrame/GZWin/source/GZWinBMP.cpp	compiled	
+GZFrame/GZWin/source/GZWinBtn.cpp	compiled	
+GZFrame/GZWin/source/GZWinCOMDirector.cpp	compiled	
+GZFrame/GZWin/source/GZWinCombo.cpp	compiled	
+GZFrame/GZWin/source/GZWinCtrlMgr.cpp	compiled	
+GZFrame/GZWin/source/GZWinDlg.cpp	compiled	
+GZFrame/GZWin/source/GZWinDragAndDropManager.cpp	compiled	
+GZFrame/GZWin/source/GZWinFileBrowser.cpp	compiled	
+GZFrame/GZWin/source/GZWinFlatRect.cpp	compiled	
+GZFrame/GZWin/source/GZWinFolders.cpp	compiled	
+GZFrame/GZWin/source/GZWinGen.cpp	compiled	
+GZFrame/GZWin/source/GZWinGenDlg.cpp	compiled	
+GZFrame/GZWin/source/GZWinGrid.cpp	compiled	
+GZFrame/GZWin/source/GZWinIME.cpp	compiled	
+GZFrame/GZWin/source/GZWinLineInput.cpp	compiled	
+GZFrame/GZWin/source/GZWinListBox.cpp	compiled	
+GZFrame/GZWin/source/GZWinMgrBase.cpp	compiled	
+GZFrame/GZWin/source/GZWinMsgBox.cpp	compiled	
+GZFrame/GZWin/source/GZWinOptGrp.cpp	compiled	
+GZFrame/GZWin/source/GZWinOutline.cpp	compiled	
+GZFrame/GZWin/source/GZWinPieMenu.cpp	compiled	
+GZFrame/GZWin/source/GZWinScrollbar.cpp	compiled	
+GZFrame/GZWin/source/GZWinScrollbar2.cpp	compiled	
+GZFrame/GZWin/source/GZWinSlider.cpp	compiled	
+GZFrame/GZWin/source/GZWinSpinner.cpp	compiled	
+GZFrame/GZWin/source/GZWinText.cpp	compiled	
+GZFrame/GZWin/source/GZWinTextEdit.cpp	compiled	
+GZFrame/GZWin/source/GZWinTextTicker.cpp	compiled	
+GZFrame/GZWin/source/GZWinToolTipMgr.cpp	compiled	
+GZFrame/GZWin/source/GZWinTreeView.cpp	compiled	
+GZFrame/GZWin/source/GZWinUtils.cpp	compiled	
+GZFrame/GZWin/source/RZWinKeyAccelerator.cpp	compiled	
+GZFrame/Game/GZScript/h/GZScriptTerp.h	header	
+GZFrame/Game/GZScript/source/GZScriptCOMDirector.cpp	compiled	
+GZFrame/Game/GZScript/source/GZScriptTerp.cpp	compiled	
+GZFrame/Game/GZUIScript/h/GZLegacyControl.h	header	
+GZFrame/Game/GZUIScript/source/GZLegacyControl.cpp	compiled	
+GZFrame/Game/GZUIScript/source/GZLegacyControlExtra.cpp	compiled	
+GZFrame/Game/GZUIScript/source/GZSCCOMDirector.cpp	compiled	
+GZFrame/Game/GZUIScript/source/GZScriptableControlSet.cpp	compiled	
+GZFrame/Game/GZUIScript/source/GZUIScriptService.cpp	compiled	
+GZFrame/Game/GZUIScript/source/GZWinCustom.cpp	compiled	
+GZFrame/Gimex/source/GXCOMDirector.cpp	compiled	
+GZFrame/Gimex/source/GZGimex.cpp	compiled	
+GZFrame/Gimex/source/GZGimexFactory.CPP	compiled	
+GZFrame/Gimex/source/GimexGlue.cpp	compiled	
+GZFrame/Gonzo/h/GZApp.h	header	
+GZFrame/Gonzo/h/GZCOM.h	header	
+GZFrame/Gonzo/h/GZFrame.h	header	
+GZFrame/Gonzo/source/GZApp.cpp	compiled	
+GZFrame/Gonzo/source/GZCOM.cpp	compiled	
+GZFrame/Gonzo/source/GZCOMDirector.cpp	compiled	
+GZFrame/Gonzo/source/GZFrame.cpp	compiled	
+GZFrame/Graphic/GZDraw/h/GZBuffer.h	header	
+GZFrame/Graphic/GZDraw/h/GZDrawContextAsBuffer.h	header	
+GZFrame/Graphic/GZDraw/h/GZDrawContextRenderToHardware.h	header	
+GZFrame/Graphic/GZDraw/h/GZDrawSoftBlt.h	header	
+GZFrame/Graphic/GZDraw/h/GZDrawSoftRender.h	header	
+GZFrame/Graphic/GZDraw/interface/IGZDrawContext.h	header	
+GZFrame/Graphic/GZDraw/interface/IGZDrawSystem.h	header	
+GZFrame/Graphic/GZDraw/source/GZBuffer.cpp	compiled	
+GZFrame/Graphic/GZDraw/source/GZDrawCOMDirector.cpp	compiled	
+GZFrame/Graphic/GZDraw/source/GZDrawContext.cpp	compiled	
+GZFrame/Graphic/GZDraw/source/GZDrawContextAsBuffer.cpp	compiled	
+GZFrame/Graphic/GZDraw/source/GZDrawContextRenderToBuffer.cpp	compiled	
+GZFrame/Graphic/GZDraw/source/GZDrawContextRenderToHardware.cpp	compiled	
+GZFrame/Graphic/GZDraw/source/GZDrawFontRenderer.cpp	compiled	
+GZFrame/Graphic/GZDraw/source/GZDrawSoftRender1555.cpp	compiled	
+GZFrame/Graphic/GZDraw/source/GZDrawSoftRender4444.cpp	compiled	
+GZFrame/Graphic/GZDraw/source/GZDrawSoftRender565.cpp	compiled	
+GZFrame/Graphic/GZDraw/source/GZDrawSoftRender8.cpp	compiled	
+GZFrame/Graphic/GZDraw/source/GZDrawSoftRender8888.cpp	compiled	
+GZFrame/Graphic/GZDraw/source/GZDrawSystem.cpp	compiled	
+GZFrame/Graphic/GZFont/Freetype2/src/base/ftbase.c	compiled	libFreetype2.a
+GZFrame/Graphic/GZFont/Freetype2/src/base/ftcalc.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/base/ftglyph.c	compiled	libFreetype2.a
+GZFrame/Graphic/GZFont/Freetype2/src/base/ftinit.c	compiled	libFreetype2.a
+GZFrame/Graphic/GZFont/Freetype2/src/base/ftlist.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/base/ftobjs.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/base/ftoutln.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/base/ftstream.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/cff/cff.c	compiled	libFreetype2.a
+GZFrame/Graphic/GZFont/Freetype2/src/cff/cffdrivr.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/cff/cffgload.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/cff/cffload.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/cff/cffobjs.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/cff/cffparse.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/cid/cidgload.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/cid/cidload.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/cid/cidobjs.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/cid/cidparse.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/cid/cidriver.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/cid/type1cid.c	compiled	libFreetype2.a
+GZFrame/Graphic/GZFont/Freetype2/src/pcf/pcf.c	compiled	libFreetype2.a
+GZFrame/Graphic/GZFont/Freetype2/src/pcf/pcfdriver.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/pcf/pcfread.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/pcf/pcfutil.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/psaux/psaux.c	compiled	libFreetype2.a
+GZFrame/Graphic/GZFont/Freetype2/src/psaux/psobjs.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/psaux/t1decode.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/psnames/psmodule.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/psnames/psnames.c	compiled	libFreetype2.a
+GZFrame/Graphic/GZFont/Freetype2/src/raster/ftraster.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/raster/ftrend1.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/raster/raster.c	compiled	libFreetype2.a
+GZFrame/Graphic/GZFont/Freetype2/src/sfnt/sfdriver.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/sfnt/sfnt.c	compiled	libFreetype2.a
+GZFrame/Graphic/GZFont/Freetype2/src/sfnt/sfobjs.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/sfnt/ttcmap.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/sfnt/ttload.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/sfnt/ttpost.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/sfnt/ttsbit.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/smooth/ftgrays.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/smooth/ftsmooth.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/smooth/smooth.c	compiled	libFreetype2.a
+GZFrame/Graphic/GZFont/Freetype2/src/truetype/truetype.c	compiled	libFreetype2.a
+GZFrame/Graphic/GZFont/Freetype2/src/truetype/ttdriver.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/truetype/ttgload.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/truetype/ttobjs.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/truetype/ttpload.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/type1/t1afm.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/type1/t1driver.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/type1/t1gload.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/type1/t1load.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/type1/t1objs.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/type1/t1parse.c	included	
+GZFrame/Graphic/GZFont/Freetype2/src/type1/type1.c	compiled	libFreetype2.a
+GZFrame/Graphic/GZFont/Freetype2/src/winfonts/winfnt.c	compiled	libFreetype2.a
+GZFrame/Graphic/GZFont/h/GZFont.h	header	
+GZFrame/Graphic/GZFont/h/GZFontSys.h	header	
+GZFrame/Graphic/GZFont/source/GZFont.cpp	compiled	
+GZFrame/Graphic/GZFont/source/GZFontComDirector.cpp	compiled	
+GZFrame/Graphic/GZFont/source/GZFontSys.cpp	compiled	
+GZFrame/Graphic/GZFont/source/GZFont_ftsystem.c	compiled	
+GZFrame/Graphic/RZDrawSupport/source/RZDrawBufferExtra.cpp	compiled	
+GZFrame/Graphic/SimGL/Win32/h/GZCanvasW32.h	header	
+GZFrame/Graphic/SimGL/Win32/h/GZGraphicSystemW32.h	header	
+GZFrame/Graphic/SimGL/Win32/source/GZCanvasW32.cpp	compiled	
+GZFrame/Graphic/SimGL/Win32/source/GZGraphicCOMDirectorW32.cpp	compiled	
+GZFrame/Graphic/SimGL/Win32/source/GZGraphicSystemW32.cpp	compiled	
+GZFrame/Graphic/SimGL/h/GZAlphaBlt.h	header	
+GZFrame/Graphic/SimGL/h/GZCanvasMessage.h	header	
+GZFrame/Graphic/SimGL/h/GZDrawContextRenderToSimGL.h	header	
+GZFrame/Graphic/SimGL/h/GZGraphicSystem.h	header	
+GZFrame/Graphic/SimGL/h/GZScreenBuffer.h	header	
+GZFrame/Graphic/SimGL/source/GZAlphaBlt.cpp	compiled	
+GZFrame/Graphic/SimGL/source/GZBufferSimGLCache.cpp	compiled	
+GZFrame/Graphic/SimGL/source/GZCanvasMessage.cpp	compiled	
+GZFrame/Graphic/SimGL/source/GZDrawContextRenderToSimGL.cpp	compiled	
+GZFrame/Graphic/SimGL/source/GZGraphicCOMDirector.cpp	compiled	
+GZFrame/Graphic/SimGL/source/GZGraphicSystem.cpp	compiled	
+GZFrame/Graphic/SimGL/source/GZScreenBuffer.cpp	compiled	
+GZFrame/Graphic/SimGLDriverDX7/h/SGLDX7D3DX.h	header	
+GZFrame/Graphic/SimGLDriverDX7/h/SGLDX7DriverBase.h	header	
+GZFrame/Graphic/SimGLDriverDX7/h/SGLDX7DriverHelp.h	header	
+GZFrame/Graphic/SimGLDriverDX7/h/SGLDX7PrimitiveManager.h	header	
+GZFrame/Graphic/SimGLDriverDX7/h/SGLDX7TextureManager.h	header	
+GZFrame/Graphic/SimGLDriverDX7/h/SGLDX7Translate.h	header	
+GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7D3DX.cpp	compiled	
+GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DeviceStub.cpp	compiled	
+GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverBase.cpp	compiled	
+GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverDevice.cpp	compiled	
+GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7DriverHelp.cpp	compiled	
+GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7PrimitiveManager.cpp	compiled	
+GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7TexConvert.cpp	compiled	
+GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7TextureManager.cpp	compiled	
+GZFrame/Graphic/SimGLDriverDX7/source/SGLDX7VertexConversion.cpp	compiled	
+GZFrame/Graphic/SimGLHelp/h/RZGHColorConvert.h	header	
+GZFrame/Graphic/SimGLHelp/h/RZGHColorConvertImp.h	header	
+GZFrame/Graphic/SimGLHelp/h/RZGHTexelConvertDXT.h	header	
+GZFrame/Graphic/SimGLHelp/h/RZGHTexelConvertImp.h	header	
+GZFrame/Graphic/SimGLHelp/h/RZGHTextureFormat.h	header	
+GZFrame/Graphic/SimGLHelp/h/RZGHTileSetup.h	header	
+GZFrame/Graphic/SimGLHelp/source/RZGHDeviceUtil.cpp	compiled	
+GZFrame/Graphic/SimGLHelp/source/RZGHImageUtil.cpp	compiled	
+GZFrame/Graphic/SimGLHelp/source/RZGHTextureFormat.cpp	compiled	
+GZFrame/Graphic/SimGLHelp/source/RZGHTileSetup.cpp	compiled	
+GZFrame/Graphic/SimGLHelp/source/RZGHVertexFormat.cpp	compiled	
+GZFrame/Math/RZNumericsCommon/interface/IGZNumericsVector.h	header	
+GZFrame/Net/RZNetwork/Win32/source/RZNetPing.cpp	compiled	
+GZFrame/Net/RZNetwork/Win32/source/RZNetSocket.cpp	compiled	
+GZFrame/Net/RZNetwork/h/RZNetSocket.h	header	
+GZFrame/Net/RZNetwork/h/RZURL.h	header	
+GZFrame/Net/RZNetwork/source/RZHTTPClient.cpp	compiled	
+GZFrame/Net/RZNetwork/source/RZNameLookup.cpp	compiled	
+GZFrame/Net/RZNetwork/source/RZNetAddress.cpp	compiled	
+GZFrame/Net/RZNetwork/source/RZNetCommandGenerator.cpp	compiled	
+GZFrame/Net/RZNetwork/source/RZURL.cpp	compiled	
+GZFrame/Package/EASnd/Mac Source/EASndPrefix.pch	included	
+GZFrame/Package/EASnd/Mac Source/EnumListSwap.cpp	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/coda/cmn/coda.cpp	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/coda/cmn/eaxadecf.cpp	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/coda/include/coda.h	header	
+GZFrame/Package/EASnd/source/snd/dev/cmn/SNDI_cos.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/SNDI_findprime.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/SNDI_mult16.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/SNDI_root1x.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/SNDI_sin.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/saems.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/saemsamb.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/saemsbnk.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/saemssta.h	header	
+GZFrame/Package/EASnd/source/snd/dev/cmn/saemsstr.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/saetoxyz.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/salloc.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/satospkr.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sauthor.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sbadd.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sballoc.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sbhdrcpy.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sbhdrsze.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sbplay.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sbremove.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sbvalid.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/scalcfx.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sclcptch.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sclnt100.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sctrldry.cpp	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sdata.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/seffect.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sexithndl.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sfxlevel.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sgetdata.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sgettag.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/slib.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/slinklst.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/smasterv.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/smath64.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/smemhigh.cpp	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/smemman.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sndcmn.h	header	
+GZFrame/Package/EASnd/source/snd/dev/cmn/sover.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/spantoaz.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/spatkey.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/spktctoh.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/spktplay.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/splysdef.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/srandom.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/srender.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/srrange.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sserver.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/ssine.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sst.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sstgetrp.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sstop.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sstopall.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/sstrstat.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/ssysinit.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/stagpat.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/stimerem.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/cmn/stpparse.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/s8toftab.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/scrsfc.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/scrsfl.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sdecmut.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sfamplf.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sfbpffir8.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sfecho.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sfft16.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sfhpffir8.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sfilter.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sfir.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sfir8.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sflpf.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sflpffir8.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sfmixer.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sfreson.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sfrsf.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sfsplit.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sfsrc.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sfupsnd.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sfxrev.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sfxrevc.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sinit16.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sinit8.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sinitut.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sinitxa.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sinterl.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/smixc.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/smixer.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/smixfram.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/smixfx.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/smixhip.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/smixlowp.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/smixptch.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/smixtmul.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/stretch.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/supf.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/suplf.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/supmutf.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/supmutpf.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/suppf.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/supxaf.cpp	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/supxalf.cpp	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/supxapf.cpp	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sx87d16.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/mix/sx87d8.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sd3dpos.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sddynrv.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sdfxinit.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sdfxlev.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sdgetcf.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sdhipass.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sdirectx.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sdlowpas.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sdpitch.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sdpktply.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sdplay.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sdresolv.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sdriver.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sdsarv.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sdtimmul.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sdvol.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sfdsrv.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sgcpuid.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/sguid.c	compiled	libEASnd.a
+GZFrame/Package/EASnd/source/snd/dev/win/smutex.c	compiled	libEASnd.a
+GZFrame/Package/Gimex/include/gimex.h	header	
+GZFrame/Package/Gimex/source/codex/cmn/dxtdecode.cpp	compiled	
+GZFrame/Package/Gimex/source/codex/cmn/dxtencode.cpp	compiled	
+GZFrame/Package/Gimex/source/codex/cmn/refdecode.cpp	compiled	
+GZFrame/Package/Gimex/source/codex/cmn/refencode.cpp	compiled	
+GZFrame/Package/Gimex/source/codex/cmn/s3tcencode.cpp	compiled	
+GZFrame/Package/Gimex/source/gimex/cmn/bmpread.cpp	compiled	
+GZFrame/Package/Gimex/source/gimex/cmn/bmpwrite.cpp	compiled	
+GZFrame/Package/Gimex/source/gimex/cmn/fshread.cpp	compiled	
+GZFrame/Package/Gimex/source/gimex/cmn/fshwrite.cpp	compiled	
+GZFrame/Package/Gimex/source/gimex/cmn/gifread.cpp	compiled	
+GZFrame/Package/Gimex/source/gimex/cmn/gifwrite.cpp	compiled	
+GZFrame/Package/Gimex/source/gimex/cmn/gimex.h	header	
+GZFrame/Package/Gimex/source/gimex/cmn/gopenlib.cpp	compiled	
+GZFrame/Package/Gimex/source/gimex/cmn/idec_decode.cpp	compiled	
+GZFrame/Package/Gimex/source/gimex/cmn/idec_encode.cpp	compiled	
+GZFrame/Package/Gimex/source/gimex/cmn/shpcmn.cpp	compiled	
+GZFrame/Package/Gimex/source/gimex/cmn/shpwrite.cpp	compiled	
+GZFrame/Package/Gimex/source/gimex/cmn/shread.cpp	included	
+GZFrame/Package/Gimex/source/gimex/cmn/shwrite.cpp	included	
+GZFrame/Package/Gimex/source/gimex/cmn/tgaread.cpp	compiled	
+GZFrame/Package/Gimex/source/gimex/cmn/tgawrite.cpp	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jcapimin.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jcapistd.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jccoefct.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jccolor.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jcdctmgr.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jchuff.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jcinit.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jcmainct.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jcmarker.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jcmaster.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jcomapi.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jcparam.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jcphuff.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jcprepct.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jcsample.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jdapimin.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jdapistd.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jdatadst.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jdatasrc.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jdcoefct.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jdcolor.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jddctmgr.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jdhuff.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jdinput.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jdmainct.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jdmarker.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jdmaster.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jdmerge.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jdphuff.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jdpostct.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jdsample.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jerror.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jfdctflt.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jfdctfst.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jfdctint.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jidctflt.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jidctfst.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jidctint.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jidctred.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jmemansi.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jmemmgr.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jpgread.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jpgwrite.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jquant1.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jquant2.c	compiled	
+GZFrame/Package/Gimex/source/gimex/jpeg/jutils.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/adler32.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/crc32.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/deflate.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/infblock.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/infcodes.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/inffast.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/inflate.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/inftrees.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/infutil.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/png.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/pngerror.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/pngget.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/pnglread.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/pnglwrite.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/pngmem.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/pngread.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/pngrio.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/pngrtran.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/pngrutil.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/pngset.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/pngtrans.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/pngwio.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/pngwrite.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/pngwtran.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/pngwutil.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/trees.c	compiled	
+GZFrame/Package/Gimex/source/gimex/png/zutil.c	compiled	
+GZFrame/Persist/GZPersist/Win32/h/GZBufferResource.h	header	
+GZFrame/Persist/GZPersist/Win32/h/GZPersistBufferResource.h	header	
+GZFrame/Persist/GZPersist/Win32/h/RZCursorResource.h	header	
+GZFrame/Persist/GZPersist/Win32/source/GZBufferResource.cpp	compiled	
+GZFrame/Persist/GZPersist/Win32/source/GZPersistBufferResource.cpp	compiled	
+GZFrame/Persist/GZPersist/Win32/source/GZPersistCOMDirectorW32.cpp	compiled	
+GZFrame/Persist/GZPersist/Win32/source/RZCursorResource.cpp	compiled	
+GZFrame/Persist/GZPersist/h/GZDBSegmentDirectoryFiles.h	header	
+GZFrame/Persist/GZPersist/h/GZDBSegmentMultiPackedFiles.h	header	
+GZFrame/Persist/GZPersist/h/GZDBSegmentPackedFile.h	header	
+GZFrame/Persist/GZPersist/h/GZPersistCacheStrategyBasic.h	header	
+GZFrame/Persist/GZPersist/h/GZPersistDB.h	header	
+GZFrame/Persist/GZPersist/h/GZPersistResKeyList.h	header	
+GZFrame/Persist/GZPersist/h/GZPersistSerializer.h	header	
+GZFrame/Persist/GZPersist/h/RZStringRes.h	header	
+GZFrame/Persist/GZPersist/h/RZWinKeyAcceleratorRes.h	header	
+GZFrame/Persist/GZPersist/interface/IGZPersistDB.h	header	
+GZFrame/Persist/GZPersist/interface/IGZPersistDBSegmentDirectoryFiles.h	header	
+GZFrame/Persist/GZPersist/interface/IGZPersistDBSegmentPackedFile.h	header	
+GZFrame/Persist/GZPersist/interface/IGZPersistResKey.h	header	
+GZFrame/Persist/GZPersist/interface/IGZPersistResMan.h	header	
+GZFrame/Persist/GZPersist/source/GZDBSegmentDirectoryFiles.cpp	compiled	
+GZFrame/Persist/GZPersist/source/GZDBSegmentMultiPackedFiles.cpp	compiled	
+GZFrame/Persist/GZPersist/source/GZDBSegmentPackedFile.cpp	compiled	
+GZFrame/Persist/GZPersist/source/GZPersistBinaryResource.cpp	compiled	
+GZFrame/Persist/GZPersist/source/GZPersistCacheStrategyBasic.cpp	compiled	
+GZFrame/Persist/GZPersist/source/GZPersistDB.cpp	compiled	
+GZFrame/Persist/GZPersist/source/GZPersistResKeyList.cpp	compiled	
+GZFrame/Persist/GZPersist/source/GZPersistResMan.cpp	compiled	
+GZFrame/Persist/GZPersist/source/GZPersistResource.cpp	compiled	
+GZFrame/Persist/GZPersist/source/GZPersistSerializer.cpp	compiled	
+GZFrame/Persist/GZPersist/source/GZPersistSurveyorSerializer.cpp	compiled	
+GZFrame/Persist/GZPersist/source/GZResManCOMDirector.cpp	compiled	
+GZFrame/Persist/GZPersist/source/RZStringRes.cpp	compiled	
+GZFrame/Persist/GZPersist/source/RZWinKeyAcceleratorRes.cpp	compiled	
+GZFrame/Persist/GZPersist/source/SLResToken.cpp	compiled	
+GZFrame/Rizzo/RizzoUnix/source/GZFileSys.cpp	compiled	
+GZFrame/Rizzo/RizzoUnix/source/RZExceptionNotification.cpp	compiled	
+GZFrame/Rizzo/h/BufferExtra.h	header	
+GZFrame/Rizzo/h/GZCheatCodeManager.h	header	
+GZFrame/Rizzo/h/GZFileSys.h	header	
+GZFrame/Rizzo/h/GZMessage.h	header	
+GZFrame/Rizzo/h/GZMessage2.h	header	
+GZFrame/Rizzo/h/GZPropertySet.h	header	
+GZFrame/Rizzo/h/GZPropertySetSerializer.h	header	
+GZFrame/Rizzo/h/GZPropertySetSerializerBinary.h	header	
+GZFrame/Rizzo/h/GZPropertySetSerializerXml.h	header	
+GZFrame/Rizzo/h/RZAccessor.h	header	
+GZFrame/Rizzo/h/RZCOMDirector.h	header	
+GZFrame/Rizzo/h/RZCOMSupport.h	header	
+GZFrame/Rizzo/h/RZCallbackTimer.h	header	
+GZFrame/Rizzo/h/RZCellMapImp.h	header	
+GZFrame/Rizzo/h/RZCmdLine.h	header	
+GZFrame/Rizzo/h/RZColor.h	header	
+GZFrame/Rizzo/h/RZCriticalSection.h	header	
+GZFrame/Rizzo/h/RZCursor.h	header	
+GZFrame/Rizzo/h/RZDate.h	header	
+GZFrame/Rizzo/h/RZDirectory.h	header	
+GZFrame/Rizzo/h/RZFastAllocator.h	header	
+GZFrame/Rizzo/h/RZFastCompression2.h	header	
+GZFrame/Rizzo/h/RZFile.h	header	
+GZFrame/Rizzo/h/RZGHPixelConvert16.h	header	
+GZFrame/Rizzo/h/RZGHPixelCopyImp.h	header	
+GZFrame/Rizzo/h/RZGameCmd.h	header	
+GZFrame/Rizzo/h/RZInterface.h	header	
+GZFrame/Rizzo/h/RZKeyboard.h	header	
+GZFrame/Rizzo/h/RZLanguage.h	header	
+GZFrame/Rizzo/h/RZLock.h	header	
+GZFrame/Rizzo/h/RZMathHelp.h	header	
+GZFrame/Rizzo/h/RZRandom.h	header	
+GZFrame/Rizzo/h/RZSparseMatrix.h	header	
+GZFrame/Rizzo/h/RZStream.h	header	
+GZFrame/Rizzo/h/RZString.h	header	
+GZFrame/Rizzo/h/RZTextFile.h	header	
+GZFrame/Rizzo/h/RZThreadSafeObject.h	header	
+GZFrame/Rizzo/h/RZTime.h	header	
+GZFrame/Rizzo/h/RZTimer.h	header	
+GZFrame/Rizzo/h/RZVariant.h	header	
+GZFrame/Rizzo/h/RZXGlobal.h	header	
+GZFrame/Rizzo/source/BufferExtra.cpp	compiled	
+GZFrame/Rizzo/source/GZAllocator.cpp	compiled	
+GZFrame/Rizzo/source/GZCheatCodeManager.cpp	compiled	
+GZFrame/Rizzo/source/GZClipboard.cpp	compiled	
+GZFrame/Rizzo/source/GZMessage.cpp	compiled	
+GZFrame/Rizzo/source/GZMessage2.cpp	compiled	
+GZFrame/Rizzo/source/GZRegistry.cpp	compiled	
+GZFrame/Rizzo/source/GZTestService.cpp	compiled	
+GZFrame/Rizzo/source/RZAccessor.cpp	compiled	
+GZFrame/Rizzo/source/RZCOMDirector.cpp	compiled	
+GZFrame/Rizzo/source/RZCmdLine.cpp	compiled	
+GZFrame/Rizzo/source/RZCriticalSection.cpp	compiled	
+GZFrame/Rizzo/source/RZDate.cpp	compiled	
+GZFrame/Rizzo/source/RZDebugHelp.cpp	compiled	
+GZFrame/Rizzo/source/RZDirectory.cpp	compiled	
+GZFrame/Rizzo/source/RZFastAllocator.cpp	compiled	
+GZFrame/Rizzo/source/RZFastCompression2.cpp	compiled	
+GZFrame/Rizzo/source/RZFastCompression3.cpp	compiled	
+GZFrame/Rizzo/source/RZFile.cpp	compiled	
+GZFrame/Rizzo/source/RZGameCmd.cpp	compiled	
+GZFrame/Rizzo/source/RZHashString.cpp	compiled	
+GZFrame/Rizzo/source/RZIniFile.cpp	compiled	
+GZFrame/Rizzo/source/RZInterface.cpp	compiled	
+GZFrame/Rizzo/source/RZLanguage.cpp	compiled	
+GZFrame/Rizzo/source/RZMathHelp.cpp	compiled	
+GZFrame/Rizzo/source/RZMessage.cpp	compiled	
+GZFrame/Rizzo/source/RZMutex.cpp	compiled	
+GZFrame/Rizzo/source/RZPath.cpp	compiled	
+GZFrame/Rizzo/source/RZRandom.cpp	compiled	
+GZFrame/Rizzo/source/RZStream.cpp	compiled	
+GZFrame/Rizzo/source/RZString.cpp	compiled	
+GZFrame/Rizzo/source/RZSysSer.cpp	compiled	
+GZFrame/Rizzo/source/RZTextFile.cpp	compiled	
+GZFrame/Rizzo/source/RZThread.cpp	compiled	
+GZFrame/Rizzo/source/RZThreadSignal.cpp	compiled	
+GZFrame/Rizzo/source/RZTime.cpp	compiled	
+GZFrame/Rizzo/source/RZVariant.cpp	compiled	
+GZFrame/Rizzo/source/RZXGlobal.cpp	compiled	
+GZFrame/Script/GZLua5/Lib/h/GZLua5.h	header	
+GZFrame/Script/GZLua5/Lib/h/GZLua5CommandGenerator.h	header	
+GZFrame/Script/GZLua5/Lib/h/GZLua5ThreadLib.h	header	
+GZFrame/Script/GZLua5/Lib/lua/lapi.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/lauxlib.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/lbaselib.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/lcode.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/ldblib.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/ldebug.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/ldo.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/ldump.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/lfunc.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/lgc.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/liolib.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/llex.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/lmathlib.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/lmem.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/lobject.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/lopcodes.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/lparser.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/lstate.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/lstring.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/lstrlib.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/ltable.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/ltablib.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/ltm.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/lundump.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/lvm.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/lua/lzio.c	compiled	liblua.a
+GZFrame/Script/GZLua5/Lib/source/GZLua5.cpp	compiled	
+GZFrame/Script/GZLua5/Lib/source/GZLua5CommandGenerator.cpp	compiled	
+GZFrame/Script/GZLua5/Lib/source/GZLua5CompatWithLua4.cpp	compiled	
+GZFrame/Script/GZLua5/Lib/source/GZLua5ThreadLib.cpp	compiled	
+GZFrame/Sound/Freshness/h/FreshCell.h	header	
+GZFrame/Sound/Freshness/h/FreshDimension.h	header	
+GZFrame/Sound/Freshness/h/Freshness.h	header	
+GZFrame/Sound/Freshness/h/FreshnessCOMDirector.h	header	
+GZFrame/Sound/Freshness/source/FreshCell.cpp	compiled	
+GZFrame/Sound/Freshness/source/FreshDimension.cpp	compiled	
+GZFrame/Sound/Freshness/source/Freshness.cpp	compiled	
+GZFrame/Sound/Freshness/source/FreshnessCOMDirector.cpp	compiled	
+GZFrame/Sound/GZSound/h/GZSndDefaultEventHandler.h	header	
+GZFrame/Sound/GZSound/h/GZSndEventStd.h	header	
+GZFrame/Sound/GZSound/h/GZSndInstanceCache.h	header	
+GZFrame/Sound/GZSound/h/GZSndMgr.h	header	
+GZFrame/Sound/GZSound/h/GZSndPropertyCache.h	header	
+GZFrame/Sound/GZSound/h/GZSndSegmentDataSourceCreator.h	header	
+GZFrame/Sound/GZSound/h/GZSndSegmentDataSourceUTalk.h	header	
+GZFrame/Sound/GZSound/h/GZSndSegmentDataSourceXA.h	header	
+GZFrame/Sound/GZSound/h/GZSndSegmentWavDataSource.h	header	
+GZFrame/Sound/GZSound/h/GZSndSys.h	header	
+GZFrame/Sound/GZSound/source/GZSndDefaultEventHandler.cpp	compiled	
+GZFrame/Sound/GZSound/source/GZSndEventStd.cpp	compiled	
+GZFrame/Sound/GZSound/source/GZSndInstanceCache.cpp	compiled	
+GZFrame/Sound/GZSound/source/GZSndMgr.cpp	compiled	
+GZFrame/Sound/GZSound/source/GZSndPropertyCache.cpp	compiled	
+GZFrame/Sound/GZSound/source/GZSndSegmentDataSourceCreator.cpp	compiled	
+GZFrame/Sound/GZSound/source/GZSndSegmentDataSourceUTalk.cpp	compiled	
+GZFrame/Sound/GZSound/source/GZSndSegmentDataSourceXA.cpp	compiled	
+GZFrame/Sound/GZSound/source/GZSndSegmentWavDataSource.cpp	compiled	
+GZFrame/Sound/GZSound/source/GZSndSys.cpp	compiled	
+GZFrame/Sound/GZSound/source/GZSoundCOMDirector.cpp	compiled	
+GZFrame/Sound/GZSound/source/uTalk.c	compiled	
+GZFrame/Sound/HitMan/h/HitChannel.h	header	
+GZFrame/Sound/HitMan/h/HitDebug.h	header	
+GZFrame/Sound/HitMan/h/HitFactory.h	header	
+GZFrame/Sound/HitMan/h/HitList.h	header	
+GZFrame/Sound/HitMan/h/HitMan.h	header	
+GZFrame/Sound/HitMan/h/HitSegmentDataSourceChannelCreator.h	header	
+GZFrame/Sound/HitMan/h/HitSegmentTrackCreator.h	header	
+GZFrame/Sound/HitMan/h/HitSem.h	header	
+GZFrame/Sound/HitMan/h/HitTrack.h	header	
+GZFrame/Sound/HitMan/source/HitChannel.cpp	compiled	
+GZFrame/Sound/HitMan/source/HitDebug.cpp	compiled	
+GZFrame/Sound/HitMan/source/HitFactory.cpp	compiled	
+GZFrame/Sound/HitMan/source/HitIniFile.cpp	compiled	
+GZFrame/Sound/HitMan/source/HitList.cpp	compiled	
+GZFrame/Sound/HitMan/source/HitMan.cpp	compiled	
+GZFrame/Sound/HitMan/source/HitManCOMDirector.cpp	compiled	
+GZFrame/Sound/HitMan/source/HitSem.cpp	compiled	
+GZFrame/Sound/HitMan/source/HitTrack.cpp	compiled	
+GZFrame/Sound/HitMp3DecodeD/source/HitMp3DecodeDCOMDirector.cpp	compiled	
+GZFrame/Sound/SimRadioD/h/Mp3PlayList.h	header	
+GZFrame/Sound/SimRadioD/h/RZSimRadio.h	header	
+GZFrame/Sound/SimRadioD/source/Mp3PlayList.cpp	compiled	
+GZFrame/Sound/SimRadioD/source/SimRadio.cpp	compiled	
+GZFrame/Tools/GZLog/h/GZLogOutputBackEnd.h	header	
+GZFrame/Tools/GZLog/h/GZLogService.h	header	
+GZFrame/Tools/GZLog/source/GZLogDefaultOutputBackEnd.cpp	compiled	
+GZFrame/Tools/GZLog/source/GZLogOutputBackEnd.cpp	compiled	
+GZFrame/Tools/GZLog/source/GZLogService.cpp	compiled	
+GZFrame/Tools/GZLuaScriptServer/h/GZLuaScriptServer.h	header	
+GZFrame/Tools/GZLuaScriptServer/interface/IGZLuaScriptServer.h	header	
+GZFrame/Tools/GZLuaScriptServer/source/GZLuaScriptServer.cpp	compiled	
+GZFrame/Tools/GZTools/h/GZToolsCOMDirector.h	header	
+GZFrame/Tools/GZTools/h/GZWinDebugDisplay.h	header	
+GZFrame/Tools/GZTools/h/GZWinTestService.h	header	
+GZFrame/Tools/GZTools/source/GZMiscTests.cpp	compiled	
+GZFrame/Tools/GZTools/source/GZRealtimeDebugDisplay.cpp	compiled	
+GZFrame/Tools/GZTools/source/GZToolsCOMDirector.cpp	compiled	
+GZFrame/Tools/GZTools/source/GZWinDebugDisplay.cpp	compiled	
+GZFrame/Tools/GZTools/source/GZWinSpy.cpp	compiled	
+GZFrame/Tools/GZTools/source/GZWinTestService.cpp	compiled	
+Interface/IGZWinKnob.h	header	
+Interface/IS3DAnimatedModel.h	header	
+Interface/IS3DMaterialManager.h	header	
+Interface/IS3DModel.h	header	
+Interface/IS3DResModel.h	header	
+Interface/IS3DResSpriteAnim.h	header	
+Interface/IS3DResTexture.h	header	
+Interface/IS3DTextureBindingFactory.h	header	
+Interface/ISC424HourClock.h	header	
+Interface/ISC43DRender.h	header	
+Interface/ISC4Advisors.h	header	
+Interface/ISC4AirportDeveloper.h	header	
+Interface/ISC4AnimationTickManager.h	header	
+Interface/ISC4App.h	header	
+Interface/ISC4Automata.h	header	
+Interface/ISC4AutomataController.h	header	
+Interface/ISC4BudgetSimulator.h	header	
+Interface/ISC4BuildingDevelopmentSimulator.h	header	
+Interface/ISC4BuildingOccupant.h	header	
+Interface/ISC4City.h	header	
+Interface/ISC4CitySituationAdvice.h	header	
+Interface/ISC4CivicBuildingSimulator.h	header	
+Interface/ISC4ComponentEffect.h	header	
+Interface/ISC4ConfigRuleManager.h	header	
+Interface/ISC4ConstructionOccupant.h	header	
+Interface/ISC4CrimeSimulator.h	header	
+Interface/ISC4DBSegment.h	header	
+Interface/ISC4DisasterEffect.h	header	
+Interface/ISC4DisasterFire.h	header	
+Interface/ISC4DisasterLayer.h	header	
+Interface/ISC4DisasterVolcano.h	header	
+Interface/ISC4EffectMaps.h	header	
+Interface/ISC4EffectsManager.h	header	
+Interface/ISC4EffectsParser.h	header	
+Interface/ISC4EffectsResource.h	header	
+Interface/ISC4FireOccupant.h	header	
+Interface/ISC4FireProtectionSimulator.h	header	
+Interface/ISC4FloraOccupant.h	header	
+Interface/ISC4FoundationOccupant.h	header	
+Interface/ISC4GameDataRegistry.H	header	
+Interface/ISC4GlyphTextureManager.h	header	
+Interface/ISC4LandfillOccupant.h	header	
+Interface/ISC4Lot.h	header	
+Interface/ISC4LotBaseTextureOccupant.h	header	
+Interface/ISC4LotConfiguration.h	header	
+Interface/ISC4LotRetainingWallOccupant.h	header	
+Interface/ISC4MySimPool.h	header	
+Interface/ISC4NeighborConnection.h	header	
+Interface/ISC4NeighborDeal.h	header	
+Interface/ISC4NetworkOccupant.h	header	
+Interface/ISC4NetworkTool.h	header	
+Interface/ISC4Occupant.h	header	
+Interface/ISC4OccupantFilter.h	header	
+Interface/ISC4Ordinance.h	header	
+Interface/ISC4PathInfo.h	header	
+Interface/ISC4PoliceSimulator.h	header	
+Interface/ISC4PowerLineOccupant.h	header	
+Interface/ISC4Preferences.h	header	
+Interface/ISC4PropOccupant.h	header	
+Interface/ISC4PylonOccupant.h	header	
+Interface/ISC4RenderProperties.h	header	
+Interface/ISC4SeaportDeveloper.h	header	
+Interface/ISC4SignpostOccupant.h	header	
+Interface/ISC4Simulator.h	header	
+Interface/ISC4TextDecalOccupant.h	header	
+Interface/ISC4ToxicOccupant.h	header	
+Interface/ISC4TrafficNetworkMap.h	header	
+Interface/ISC4TrafficSimulator.h	header	
+Interface/ISC4TrafficSource.h	header	
+Interface/ISC4Tutorial.h	header	
+Interface/ISC4Types.h	header	
+Interface/ISC4View.h	header	
+Interface/ISC4View3DWin.h	header	
+Interface/ISC4ViewManager.h	header	
+Interface/ISC4ViewObject3D.h	header	
+Interface/ISC4VisualEffect.h	header	
+Interface/ISC4WinCalloutBox.h	header	
+Interface/ISC4WinCatalogView.h	header	
+Interface/ISC4WinRCI.h	header	
+Interface/ISC4WinTrendBar.h	header	
+Interface/ISCExemplarCache.h	header	
+Interface/ISCProperty.h	header	
+Interface/ISCResCommandParser.h	header	
+Interface/ISCResExemplar.h	header	
+Interface/ISCResFileParser.h	header	
+Interface/ISCResKeyTable.h	header	
+Interface/ISCResourceCatalogView.h	header	
+Interface/ISCValueEditView.h	header	
+Interface/ISTEOverlayManager.h	header	
+Interface/ISTETerrain.h	header	
+Interface/S3DBoundingBox.h	header	
+Interface/S3DColor.h	header	
+Interface/S3DMath.h	header	
+Interface/S3DMatrix2.h	header	
+Interface/S3DMatrix3.h	header	
+Interface/S3DMatrix4.h	header	
+Interface/S3DQuat.h	header	
+Interface/S3DRect2D.h	header	
+Interface/S3DTransform.h	header	
+Interface/S3DVector2.h	header	
+Interface/S3DVector3.h	header	
+Interface/S3DVector4.h	header	
+Mac/ASL/DSound_3D_Mac.cp	compiled	
+Mac/ASL/DSound_Mac.cp	compiled	
+Mac/ASL/IUnknown_Mac.cp	compiled	
+Mac/ASL/Mac/GLState.cp	compiled	
+Mac/ASL/MacOpenGLUtils.cp	compiled	
+Mac/ASL/mtxlib.cpp	compiled	
+Mac/ASL/objc.mm	compiled	
+Mac/DirectX/Source/Direct3D7.cpp	compiled	
+Mac/DirectX/Source/Direct3DDevice7.cpp	compiled	
+Mac/DirectX/Source/Direct3DVertexBuffer7.cpp	compiled	
+Mac/DirectX/Source/DirectDraw7.cpp	compiled	
+Mac/DirectX/Source/DirectDrawSurface7.cpp	compiled	
+Mac/DirectX/Source/MacOpenGL.cpp	compiled	
+Mac/DirectX/Source/define_guid.cpp	compiled	
+Mac/Mac Source/DXTTools.cpp	compiled	
+Mac/Main/GZSnd.cpp	compiled	
+Mac/Main/GZSnd3D.cpp	compiled	
+Mac/Main/GZSndSysMac.cpp	compiled	
+Mac/Main/GZSndSysMacCOMDirector.cpp	compiled	
+Mac/Main/MacMain.cp	compiled	
+Mac/Main/RZCallbackTimerMac.cpp	compiled	
+Mac/Main/RZCursor.cpp	compiled	
+Mac/Main/RZKeyboard.cpp	compiled	
+Mac/Main/RZTimerMac.cpp	compiled	
+Mac/Main/RZVersion.cpp	compiled	
+Mac/Main/SC4MacPlayerWin.cpp	compiled	
+Mac/Tools/Source/CPCMPlayer.mm	compiled	
+Mac/Tools/Source/CQTPlayer.mm	compiled	
+Mac/Tools/Source/CQTRemotePlayer.mm	compiled	
+Mac/Tools/Source/DisplayPicker.cp	compiled	
+Mac/Tools/Source/MacDebug.cp	compiled	
+Mac/Tools/Source/MacDisplay.cp	compiled	
+Mac/Tools/Source/MacFeatures.mm	compiled	
+Mac/Tools/Source/MacGlobals.cp	compiled	
+Mac/Tools/Source/MacLogFile.cp	compiled	
+Mac/Tools/Source/MacPreferences.cp	compiled	
+Mac/Tools/Source/MacTools.cp	compiled	
+Mac/Tools/Source/MacWin32.cp	compiled	
+Mac/Tools/Source/MacWinSock.cp	compiled	
+Mac/Tools/Source/iTunesPlayer.mm	compiled	
+SC4000/S3DLib/h/S3DAnimatedModel.h	header	
+SC4000/S3DLib/h/S3DFSHTexture.h	header	
+SC4000/S3DLib/h/S3DMaterial.h	header	
+SC4000/S3DLib/h/S3DMesh.h	header	
+SC4000/S3DLib/h/S3DModel.h	header	
+SC4000/S3DLib/h/S3DModelProcessor.h	header	
+SC4000/S3DLib/h/S3DResInfo.h	header	
+SC4000/S3DLib/h/S3DResModel.h	header	
+SC4000/S3DLib/h/S3DResSpriteAnim.h	header	
+SC4000/S3DLib/h/S3DTexture.h	header	
+SC4000/S3DLib/h/S3DTextureBindingFactory.h	header	
+SC4000/S3DLib/h/S3DUtilities.h	header	
+SC4000/S3DLib/h/S3DVertexFormats.h	header	
+SC4000/S3DLib/source/S3DAnimatedModel.cpp	compiled	
+SC4000/S3DLib/source/S3DCamera.cpp	compiled	
+SC4000/S3DLib/source/S3DFSHTexture.cpp	compiled	
+SC4000/S3DLib/source/S3DMaterialManager.cpp	compiled	
+SC4000/S3DLib/source/S3DMesh.cpp	compiled	
+SC4000/S3DLib/source/S3DMeshBuilder.cpp	compiled	
+SC4000/S3DLib/source/S3DModel.cpp	compiled	
+SC4000/S3DLib/source/S3DModelProcessor.cpp	compiled	
+SC4000/S3DLib/source/S3DResModel.cpp	compiled	
+SC4000/S3DLib/source/S3DResSpriteAnim.cpp	compiled	
+SC4000/S3DLib/source/S3DShapeFile.cpp	compiled	
+SC4000/S3DLib/source/S3DTexture.cpp	compiled	
+SC4000/S3DLib/source/S3DTextureBindingFactory.cpp	compiled	
+SC4000/S3DLib/source/S3DTextureUtilities.cpp	compiled	
+SC4000/S3DLib/source/S3DTriangleIterator.cpp	compiled	
+SC4000/S3DLib/source/S3DUtilities.cpp	compiled	
+SC4000/SC4000App/h/SC424HourClock.h	header	
+SC4000/SC4000App/h/SC43DRender.h	header	
+SC4000/SC4000App/h/SC4AnimationCoordinator.h	header	
+SC4000/SC4000App/h/SC4AnimationTickManager.h	header	
+SC4000/SC4000App/h/SC4App.h	header	
+SC4000/SC4000App/h/SC4BuildingOccupant.h	header	
+SC4000/SC4000App/h/SC4CameraControl.h	header	
+SC4000/SC4000App/h/SC4City.h	header	
+SC4000/SC4000App/h/SC4ConfigRuleManager.h	header	
+SC4000/SC4000App/h/SC4CoverageRadiusEffectHelper.h	header	
+SC4000/SC4000App/h/SC4Demolition.h	header	
+SC4000/SC4000App/h/SC4DispatchManager.h	header	
+SC4000/SC4000App/h/SC4DispatchVehicleView.h	header	
+SC4000/SC4000App/h/SC4DrawContext.h	header	
+SC4000/SC4000App/h/SC4FireOccupant.h	header	
+SC4000/SC4000App/h/SC4FloraOccupant.h	header	
+SC4000/SC4000App/h/SC4GameDataRegistry.H	header	
+SC4000/SC4000App/h/SC4HistoryWarehouse.h	header	
+SC4000/SC4000App/h/SC4LandfillOccupant.h	header	
+SC4000/SC4000App/h/SC4LotConfiguration.h	header	
+SC4000/SC4000App/h/SC4LotConfigurationEditor.h	header	
+SC4000/SC4000App/h/SC4LotConfigurationManager.h	header	
+SC4000/SC4000App/h/SC4MarkedCellView.h	header	
+SC4000/SC4000App/h/SC4MissingPluginDataReporter.h	header	
+SC4000/SC4000App/h/SC4ModelBackgroundLoader.h	header	
+SC4000/SC4000App/h/SC4ModelMaker.h	header	
+SC4000/SC4000App/h/SC4ModelMakerUtils.h	header	
+SC4000/SC4000App/h/SC4Nation.h	header	
+SC4000/SC4000App/h/SC4NetworkLotEditor.h	header	
+SC4000/SC4000App/h/SC4ObliterateCity.h	header	
+SC4000/SC4000App/h/SC4OccupantManager.h	header	
+SC4000/SC4000App/h/SC4PathView.h	header	
+SC4000/SC4000App/h/SC4PropManager.h	header	
+SC4000/SC4000App/h/SC4Region.h	header	
+SC4000/SC4000App/h/SC4RegionalCity.h	header	
+SC4000/SC4000App/h/SC4RenderProperties.h	header	
+SC4000/SC4000App/h/SC4RuleParser.h	header	
+SC4000/SC4000App/h/SC4ToxicOccupant.h	header	
+SC4000/SC4000App/h/SC4TrafficNetworkMap.h	header	
+SC4000/SC4000App/h/SC4TutorialRegistry.h	header	
+SC4000/SC4000App/h/SC4View3DWin.h	header	
+SC4000/SC4000App/h/SC4ViewInputControlCityScroll.h	header	
+SC4000/SC4000App/h/SC4ViewInputControlCitySituations.h	header	
+SC4000/SC4000App/h/SC4ViewInputControlDemolish.h	header	
+SC4000/SC4000App/h/SC4ViewInputControlDispatch.h	header	
+SC4000/SC4000App/h/SC4ViewInputControlEffect.h	header	
+SC4000/SC4000App/h/SC4ViewInputControlFlora.h	header	
+SC4000/SC4000App/h/SC4ViewInputControlGameOfLife.h	header	
+SC4000/SC4000App/h/SC4ViewInputControlLabelTool.h	header	
+SC4000/SC4000App/h/SC4ViewInputControlLevelTerrain.h	header	
+SC4000/SC4000App/h/SC4ViewInputControlPlaceLot.h	header	
+SC4000/SC4000App/h/SC4ViewInputControlQuery.h	header	
+SC4000/SC4000App/h/SC4ViewInputControlSignLabelDemolish.h	header	
+SC4000/SC4000App/h/SC4ViewInputControlSignTool.h	header	
+SC4000/SC4000App/h/SC4ViewInputControlTerrainScrubber.h	header	
+SC4000/SC4000App/h/SC4ViewInputControlTollBooth.h	header	
+SC4000/SC4000App/h/SC4ViewInputControlZone.h	header	
+SC4000/SC4000App/h/SC4ViewObject3D.h	header	
+SC4000/SC4000App/h/SC4ViewUtilities.h	header	
+SC4000/SC4000App/h/SC4ZoneManager.h	header	
+SC4000/SC4000App/h/STEOverlayManager.h	header	
+SC4000/SC4000App/h/STESurfaceWater.h	header	
+SC4000/SC4000App/h/STETerrain.h	header	
+SC4000/SC4000App/h/STETerrainSelectionView.h	header	
+SC4000/SC4000App/h/STETerrainView3D.h	header	
+SC4000/SC4000App/h/STEVertBufExtn.h	header	
+SC4000/SC4000App/h/STEVolcanoLava.h	header	
+SC4000/SC4000App/h/STEWaterRipple.h	header	
+SC4000/SC4000App/h/STEWaterWave.h	header	
+SC4000/SC4000App/source/SC424HourClock.cpp	compiled	
+SC4000/SC4000App/source/SC43DRender.cpp	compiled	
+SC4000/SC4000App/source/SC4AnimationCoordinator.cpp	compiled	
+SC4000/SC4000App/source/SC4AnimationTickManager.cpp	compiled	
+SC4000/SC4000App/source/SC4App.cpp	compiled	
+SC4000/SC4000App/source/SC4AppLoadSave.cpp	compiled	
+SC4000/SC4000App/source/SC4AppReg.cpp	compiled	
+SC4000/SC4000App/source/SC4BuildingOccupant.cpp	compiled	
+SC4000/SC4000App/source/SC4COMDirector.cpp	compiled	
+SC4000/SC4000App/source/SC4COMDirector2.cpp	compiled	
+SC4000/SC4000App/source/SC4CameraControl.cpp	compiled	
+SC4000/SC4000App/source/SC4City.cpp	compiled	
+SC4000/SC4000App/source/SC4City2.cpp	compiled	
+SC4000/SC4000App/source/SC4CityDetailManager.cpp	compiled	
+SC4000/SC4000App/source/SC4ConfigRuleManager.cpp	compiled	
+SC4000/SC4000App/source/SC4CoverageRadiusEffectHelper.cpp	compiled	
+SC4000/SC4000App/source/SC4Demolition.cpp	compiled	
+SC4000/SC4000App/source/SC4DispatchManager.cpp	compiled	
+SC4000/SC4000App/source/SC4DispatchVehicleView.cpp	compiled	
+SC4000/SC4000App/source/SC4DrawContext.cpp	compiled	
+SC4000/SC4000App/source/SC4FeatureManager.cpp	compiled	
+SC4000/SC4000App/source/SC4FireOccupant.cpp	compiled	
+SC4000/SC4000App/source/SC4FloraOccupant.cpp	compiled	
+SC4000/SC4000App/source/SC4FrameTimeStats.cpp	compiled	
+SC4000/SC4000App/source/SC4FrameworkOverrides.cpp	compiled	
+SC4000/SC4000App/source/SC4GameDataRegistry.cpp	compiled	
+SC4000/SC4000App/source/SC4HistoryWarehouse.cpp	compiled	
+SC4000/SC4000App/source/SC4LandfillOccupant.cpp	compiled	
+SC4000/SC4000App/source/SC4LightingManager.cpp	compiled	
+SC4000/SC4000App/source/SC4LotConfiguration.cpp	compiled	
+SC4000/SC4000App/source/SC4LotConfigurationEditor.cpp	compiled	
+SC4000/SC4000App/source/SC4LotConfigurationManager.cpp	compiled	
+SC4000/SC4000App/source/SC4MarkedCellView.cpp	compiled	
+SC4000/SC4000App/source/SC4MissingPluginDataReporter.cpp	compiled	
+SC4000/SC4000App/source/SC4ModelBackgroundLoader.cpp	compiled	
+SC4000/SC4000App/source/SC4ModelMaker.cpp	compiled	
+SC4000/SC4000App/source/SC4ModelMakerUtils.cpp	compiled	
+SC4000/SC4000App/source/SC4Nation.cpp	compiled	
+SC4000/SC4000App/source/SC4NetworkLotEditor.cpp	compiled	
+SC4000/SC4000App/source/SC4ObliterateCity.cpp	compiled	
+SC4000/SC4000App/source/SC4OccupantManager.cpp	compiled	
+SC4000/SC4000App/source/SC4PathView.cpp	compiled	
+SC4000/SC4000App/source/SC4PropManager.cpp	compiled	
+SC4000/SC4000App/source/SC4Region.cpp	compiled	
+SC4000/SC4000App/source/SC4RegionalCity.cpp	compiled	
+SC4000/SC4000App/source/SC4RenderProperties.cpp	compiled	
+SC4000/SC4000App/source/SC4RuleParser.cpp	compiled	
+SC4000/SC4000App/source/SC4ToxicOccupant.cpp	compiled	
+SC4000/SC4000App/source/SC4TrafficNetworkMap.cpp	compiled	
+SC4000/SC4000App/source/SC4TutorialRegistry.cpp	compiled	
+SC4000/SC4000App/source/SC4View3DWin.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewInputControlCityScroll.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewInputControlCitySituations.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewInputControlDemolish.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewInputControlDispatch.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewInputControlEffect.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewInputControlFlora.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewInputControlGameOfLife.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewInputControlLabelTool.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewInputControlLevelTerrain.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewInputControlPlaceLot.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewInputControlQuery.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewInputControlSignLabelDemolish.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewInputControlSignTool.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewInputControlTerrainScrubber.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewInputControlTollBooth.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewInputControlZone.cpp	compiled	
+SC4000/SC4000App/source/SC4ViewUtilities.cpp	compiled	
+SC4000/SC4000App/source/SC4ZoneManager.cpp	compiled	
+SC4000/SC4000App/source/SLIncrementalInstaller.cpp	compiled	
+SC4000/SC4000App/source/STEChangeTerrainUI.cpp	compiled	
+SC4000/SC4000App/source/STEEdgeReconcilliationUI.cpp	compiled	
+SC4000/SC4000App/source/STEOverlayManager.cpp	compiled	
+SC4000/SC4000App/source/STESurfaceWater.cpp	compiled	
+SC4000/SC4000App/source/STETerrain.cpp	compiled	
+SC4000/SC4000App/source/STETerrainSelectionView.cpp	compiled	
+SC4000/SC4000App/source/STETerrainView3D.cpp	compiled	
+SC4000/SC4000App/source/STETriangleGridIterator.cpp	compiled	
+SC4000/SC4000App/source/STEVertBufExtn.cpp	compiled	
+SC4000/SC4000App/source/STEVolcanoLava.cpp	compiled	
+SC4000/SC4000App/source/STEWaterRipple.cpp	compiled	
+SC4000/SC4000App/source/STEWaterWave.cpp	compiled	
+SC4000/SC4000App/source/WinSC4App.cpp	compiled	
+SC4000/SC4Advisors/h/SC4Advice.h	header	
+SC4000/SC4Advisors/h/SC4AdviceAPI.h	header	
+SC4000/SC4Advisors/h/SC4AdviceSubject.h	header	
+SC4000/SC4Advisors/h/SC4Advisor.h	header	
+SC4000/SC4Advisors/h/SC4AdvisorCityPlanning.h	header	
+SC4000/SC4Advisors/h/SC4AdvisorCitySituations.h	header	
+SC4000/SC4Advisors/h/SC4AdvisorFinance.h	header	
+SC4000/SC4Advisors/h/SC4AdvisorHQ.h	header	
+SC4000/SC4Advisors/h/SC4AdvisorSafety.h	header	
+SC4000/SC4Advisors/h/SC4AdvisorSystem.h	header	
+SC4000/SC4Advisors/h/SC4AdvisorTraffic.h	header	
+SC4000/SC4Advisors/h/SC4AdvisorUtility.h	header	
+SC4000/SC4Advisors/h/SC4AdvisorsHelper.h	header	
+SC4000/SC4Advisors/h/SC4CitySituationAdvice.h	header	
+SC4000/SC4Advisors/h/SC4MySim.h	header	
+SC4000/SC4Advisors/h/SC4MySimAgentSimulator.h	header	
+SC4000/SC4Advisors/h/SC4MySimBalloonAdvice.h	header	
+SC4000/SC4Advisors/h/SC4MySimDispatch.h	header	
+SC4000/SC4Advisors/h/SC4MyStreetSim.h	header	
+SC4000/SC4Advisors/h/SC4RewardAdvice.h	header	
+SC4000/SC4Advisors/h/SC4TutorialSystem.h	header	
+SC4000/SC4Advisors/h/SC4TutorialTask.h	header	
+SC4000/SC4Advisors/source/SC4Advice.cpp	compiled	
+SC4000/SC4Advisors/source/SC4AdviceAPI.cpp	compiled	
+SC4000/SC4Advisors/source/SC4AdviceAPIUI.cpp	compiled	
+SC4000/SC4Advisors/source/SC4AdviceSubject.cpp	compiled	
+SC4000/SC4Advisors/source/SC4Advisor.cpp	compiled	
+SC4000/SC4Advisors/source/SC4AdvisorCityPlanning.cpp	compiled	
+SC4000/SC4Advisors/source/SC4AdvisorCitySituations.cpp	compiled	
+SC4000/SC4Advisors/source/SC4AdvisorFinance.cpp	compiled	
+SC4000/SC4Advisors/source/SC4AdvisorHQ.cpp	compiled	
+SC4000/SC4Advisors/source/SC4AdvisorSafety.cpp	compiled	
+SC4000/SC4Advisors/source/SC4AdvisorSystem.cpp	compiled	
+SC4000/SC4Advisors/source/SC4AdvisorTraffic.cpp	compiled	
+SC4000/SC4Advisors/source/SC4AdvisorUIAdvisorWinProc.cpp	compiled	
+SC4000/SC4Advisors/source/SC4AdvisorUIImageWinProc.cpp	compiled	
+SC4000/SC4Advisors/source/SC4AdvisorUtility.cpp	compiled	
+SC4000/SC4Advisors/source/SC4AdvisorsHelper.cpp	compiled	
+SC4000/SC4Advisors/source/SC4CitySituationAdvice.cpp	compiled	
+SC4000/SC4Advisors/source/SC4MySim.cpp	compiled	
+SC4000/SC4Advisors/source/SC4MySimAgentSimulator.cpp	compiled	
+SC4000/SC4Advisors/source/SC4MySimBalloonAdvice.cpp	compiled	
+SC4000/SC4Advisors/source/SC4MySimBalloonUI.cpp	compiled	
+SC4000/SC4Advisors/source/SC4MySimDispatch.cpp	compiled	
+SC4000/SC4Advisors/source/SC4MySimInputControChangeHouse.cpp	compiled	
+SC4000/SC4Advisors/source/SC4MySimInputControChangeJob.cpp	compiled	
+SC4000/SC4Advisors/source/SC4MySimInputControlDispatch.cpp	compiled	
+SC4000/SC4Advisors/source/SC4MySimInputControlMoveIn.cpp	compiled	
+SC4000/SC4Advisors/source/SC4MySimPool.cpp	compiled	
+SC4000/SC4Advisors/source/SC4MyStreetSim.cpp	compiled	
+SC4000/SC4Advisors/source/SC4MyStreetSimInputControl.cpp	compiled	
+SC4000/SC4Advisors/source/SC4RewardAdvice.cpp	compiled	
+SC4000/SC4Advisors/source/SC4TutorialSystem.cpp	compiled	
+SC4000/SC4Advisors/source/SC4TutorialTask.cpp	compiled	
+SC4000/SC4Advisors/source/SC4TutorialUIWinProc.cpp	compiled	
+SC4000/SC4Audio/h/SC4Audio.h	header	
+SC4000/SC4Audio/h/SC4AudioAEMSEventSystem.h	header	
+SC4000/SC4Audio/h/SC4AudioAmbienceFilters.h	header	
+SC4000/SC4Audio/h/SC4AudioAmbienceLayer.h	header	
+SC4000/SC4Audio/h/SC4AudioAmbienceManager.h	header	
+SC4000/SC4Audio/h/SC4AudioEmanationModel.h	header	
+SC4000/SC4Audio/h/SC4AudioEventHandler.h	header	
+SC4000/SC4Audio/h/SC4AudioEventHandlerDisasterFire.h	header	
+SC4000/SC4Audio/h/SC4AudioListener.h	header	
+SC4000/SC4Audio/h/SC4AudioPreferences.h	header	
+SC4000/SC4Audio/h/SC4AudioScapeManager.h	header	
+SC4000/SC4Audio/h/SC4AudioSoundManager.h	header	
+SC4000/SC4Audio/source/SC4AudioAEMSEventSystem.cpp	compiled	
+SC4000/SC4Audio/source/SC4AudioAEMSSoundBank.cpp	compiled	
+SC4000/SC4Audio/source/SC4AudioAmbienceFilters.cpp	compiled	
+SC4000/SC4Audio/source/SC4AudioAmbienceLayer.cpp	compiled	
+SC4000/SC4Audio/source/SC4AudioAmbienceManager.cpp	compiled	
+SC4000/SC4Audio/source/SC4AudioCOMDirector.cpp	compiled	
+SC4000/SC4Audio/source/SC4AudioEmanationModel.cpp	compiled	
+SC4000/SC4Audio/source/SC4AudioEventHandler.cpp	compiled	
+SC4000/SC4Audio/source/SC4AudioEventHandlerDisasterFire.cpp	compiled	
+SC4000/SC4Audio/source/SC4AudioGroupLayer.cpp	compiled	
+SC4000/SC4Audio/source/SC4AudioListener.cpp	compiled	
+SC4000/SC4Audio/source/SC4AudioPreferences.cpp	compiled	
+SC4000/SC4Audio/source/SC4AudioScapeManager.cpp	compiled	
+SC4000/SC4Audio/source/SC4AudioSoundManager.cpp	compiled	
+SC4000/SC4Automata/h/SC4Aircraft.h	header	
+SC4000/SC4Automata/h/SC4Airplane.h	header	
+SC4000/SC4Automata/h/SC4Ambulance.h	header	
+SC4000/SC4Automata/h/SC4Automata.h	header	
+SC4000/SC4Automata/h/SC4AutomataController.h	header	
+SC4000/SC4Automata/h/SC4AutomataScripts.h	header	
+SC4000/SC4Automata/h/SC4Blimp.h	header	
+SC4000/SC4Automata/h/SC4Bus.h	header	
+SC4000/SC4Automata/h/SC4CarjackedVehicle.h	header	
+SC4000/SC4Automata/h/SC4CitySituationManager.h	header	
+SC4000/SC4Automata/h/SC4EmergencyVehicle.h	header	
+SC4000/SC4Automata/h/SC4FireTruck.h	header	
+SC4000/SC4Automata/h/SC4GetawayVan.h	header	
+SC4000/SC4Automata/h/SC4Helicopter.h	header	
+SC4000/SC4Automata/h/SC4MassTransitTrain.h	header	
+SC4000/SC4Automata/h/SC4MayorLimo.h	header	
+SC4000/SC4Automata/h/SC4PathInfo.h	header	
+SC4000/SC4Automata/h/SC4PathInfoView.h	header	
+SC4000/SC4Automata/h/SC4PatrolCar.h	header	
+SC4000/SC4Automata/h/SC4Pedestrian.h	header	
+SC4000/SC4Automata/h/SC4RiotPolice.h	header	
+SC4000/SC4Automata/h/SC4SimFireCrew.h	header	
+SC4000/SC4Automata/h/SC4Tank.h	header	
+SC4000/SC4Automata/h/SC4TrafficAutomata.h	header	
+SC4000/SC4Automata/h/SC4TrailerVehicle.h	header	
+SC4000/SC4Automata/h/SC4Train.h	header	
+SC4000/SC4Automata/h/SC4Vehicle.h	header	
+SC4000/SC4Automata/h/SC4ViewInputControlPlayerDrive.h	header	
+SC4000/SC4Automata/h/SC4Watercraft.h	header	
+SC4000/SC4Automata/source/SC4Aircraft.cpp	compiled	
+SC4000/SC4Automata/source/SC4Airplane.cpp	compiled	
+SC4000/SC4Automata/source/SC4Ambulance.cpp	compiled	
+SC4000/SC4Automata/source/SC4Automata.cpp	compiled	
+SC4000/SC4Automata/source/SC4AutomataCOMDirector.cpp	compiled	
+SC4000/SC4Automata/source/SC4AutomataController.cpp	compiled	
+SC4000/SC4Automata/source/SC4AutomataScripts.cpp	compiled	
+SC4000/SC4Automata/source/SC4Blimp.cpp	compiled	
+SC4000/SC4Automata/source/SC4Bus.cpp	compiled	
+SC4000/SC4Automata/source/SC4CarjackedVehicle.cpp	compiled	
+SC4000/SC4Automata/source/SC4CitySituationManager.cpp	compiled	
+SC4000/SC4Automata/source/SC4EmergencyVehicle.cpp	compiled	
+SC4000/SC4Automata/source/SC4FireTruck.cpp	compiled	
+SC4000/SC4Automata/source/SC4GetawayVan.cpp	compiled	
+SC4000/SC4Automata/source/SC4Helicopter.cpp	compiled	
+SC4000/SC4Automata/source/SC4IntersectionView.cpp	compiled	
+SC4000/SC4Automata/source/SC4MassTransitTrain.cpp	compiled	
+SC4000/SC4Automata/source/SC4MayorLimo.cpp	compiled	
+SC4000/SC4Automata/source/SC4PathInfo.cpp	compiled	
+SC4000/SC4Automata/source/SC4PathInfoView.cpp	compiled	
+SC4000/SC4Automata/source/SC4PatrolCar.cpp	compiled	
+SC4000/SC4Automata/source/SC4Pedestrian.cpp	compiled	
+SC4000/SC4Automata/source/SC4RiotPolice.cpp	compiled	
+SC4000/SC4Automata/source/SC4SimFireCrew.cpp	compiled	
+SC4000/SC4Automata/source/SC4SituationUIImageWinProc.cpp	compiled	
+SC4000/SC4Automata/source/SC4Tank.cpp	compiled	
+SC4000/SC4Automata/source/SC4TrafficAutomata.cpp	compiled	
+SC4000/SC4Automata/source/SC4TrailerVehicle.cpp	compiled	
+SC4000/SC4Automata/source/SC4Train.cpp	compiled	
+SC4000/SC4Automata/source/SC4Vehicle.cpp	compiled	
+SC4000/SC4Automata/source/SC4ViewInputControlAutomataDebug.cpp	compiled	
+SC4000/SC4Automata/source/SC4ViewInputControlPlayerDrive.cpp	compiled	
+SC4000/SC4Automata/source/SC4Watercraft.cpp	compiled	
+SC4000/SC4Disasters/h/SC4DisasterEarthquake.h	header	
+SC4000/SC4Disasters/h/SC4DisasterLayer.h	header	
+SC4000/SC4Disasters/h/SC4DisasterManagerFire.h	header	
+SC4000/SC4Disasters/h/SC4DisasterPipeBurst.h	header	
+SC4000/SC4Disasters/h/SC4DisasterRiot.h	header	
+SC4000/SC4Disasters/h/SC4ViewInputControlTorch.h	header	
+SC4000/SC4Disasters/source/SC4DisasterEarthquake.cpp	compiled	
+SC4000/SC4Disasters/source/SC4DisasterEffect.cpp	compiled	
+SC4000/SC4Disasters/source/SC4DisasterLayer.cpp	compiled	
+SC4000/SC4Disasters/source/SC4DisasterManagerFire.cpp	compiled	
+SC4000/SC4Disasters/source/SC4DisasterPipeBurst.cpp	compiled	
+SC4000/SC4Disasters/source/SC4DisasterRiot.cpp	compiled	
+SC4000/SC4Disasters/source/SC4DisasterToxic.cpp	compiled	
+SC4000/SC4Disasters/source/SC4DisasterVolcano.cpp	compiled	
+SC4000/SC4Disasters/source/SC4ViewInputControlEffectDisaster.cpp	compiled	
+SC4000/SC4Disasters/source/SC4ViewInputControlTorch.cpp	compiled	
+SC4000/SC4Effects/h/SC4AttractorEffect.h	header	
+SC4000/SC4Effects/h/SC4BrushEffect.h	header	
+SC4000/SC4Effects/h/SC4CameraEffect.h	header	
+SC4000/SC4Effects/h/SC4CurveLookup.h	header	
+SC4000/SC4Effects/h/SC4DecalDescription.h	header	
+SC4000/SC4Effects/h/SC4DecalEffect.h	header	
+SC4000/SC4Effects/h/SC4DynamicParticleDescription.h	header	
+SC4000/SC4Effects/h/SC4DynamicParticleEffect.h	header	
+SC4000/SC4Effects/h/SC4EffectMaps.h	header	
+SC4000/SC4Effects/h/SC4EffectsCollection.h	header	
+SC4000/SC4Effects/h/SC4EffectsManager.h	header	
+SC4000/SC4Effects/h/SC4EffectsParser.h	header	
+SC4000/SC4Effects/h/SC4EffectsResource.h	header	
+SC4000/SC4Effects/h/SC4GeometrySourcedParticlesEffect.h	header	
+SC4000/SC4Effects/h/SC4MiscEffectDescriptions.h	header	
+SC4000/SC4Effects/h/SC4ModelBasedParticlesEffect.h	header	
+SC4000/SC4Effects/h/SC4ParticleSystem.h	header	
+SC4000/SC4Effects/h/SC4ParticlesDescription.h	header	
+SC4000/SC4Effects/h/SC4ParticlesEffect.h	header	
+SC4000/SC4Effects/h/SC4RigidBodySimulator2D.h	header	
+SC4000/SC4Effects/h/SC4ScrubberEffect.h	header	
+SC4000/SC4Effects/h/SC4SequenceEffect.h	header	
+SC4000/SC4Effects/h/SC4SoundEffect.h	header	
+SC4000/SC4Effects/h/SC4VisualEffect.h	header	
+SC4000/SC4Effects/source/SC4AttractorEffect.cpp	compiled	
+SC4000/SC4Effects/source/SC4BrushEffect.cpp	compiled	
+SC4000/SC4Effects/source/SC4CameraEffect.cpp	compiled	
+SC4000/SC4Effects/source/SC4DecalEffect.cpp	compiled	
+SC4000/SC4Effects/source/SC4DynamicParticleDescription.cpp	compiled	
+SC4000/SC4Effects/source/SC4DynamicParticleEffect.cpp	compiled	
+SC4000/SC4Effects/source/SC4EffectMaps.cpp	compiled	
+SC4000/SC4Effects/source/SC4EffectsCollection.cpp	compiled	
+SC4000/SC4Effects/source/SC4EffectsManager.cpp	compiled	
+SC4000/SC4Effects/source/SC4EffectsParser.cpp	compiled	
+SC4000/SC4Effects/source/SC4EffectsResource.cpp	compiled	
+SC4000/SC4Effects/source/SC4GeometrySourcedParticlesEffect.cpp	compiled	
+SC4000/SC4Effects/source/SC4MiscEffectDefinitions.cpp	compiled	
+SC4000/SC4Effects/source/SC4ModelBasedParticlesEffect.cpp	compiled	
+SC4000/SC4Effects/source/SC4ParticleSystem.cpp	compiled	
+SC4000/SC4Effects/source/SC4ParticlesDescription.cpp	compiled	
+SC4000/SC4Effects/source/SC4ParticlesEffect.cpp	compiled	
+SC4000/SC4Effects/source/SC4RigidBodySimulator2D.cpp	compiled	
+SC4000/SC4Effects/source/SC4ScrubberEffect.cpp	compiled	
+SC4000/SC4Effects/source/SC4SequenceEffect.cpp	compiled	
+SC4000/SC4Effects/source/SC4SoundEffect.cpp	compiled	
+SC4000/SC4Effects/source/SC4VisualEffect.cpp	compiled	
+SC4000/SC4Lib/h/Bezier.h	header	
+SC4000/SC4Lib/h/BoundaryIterator.h	header	
+SC4000/SC4Lib/h/LineIterator.h	header	
+SC4000/SC4Lib/h/RandomIterator.h	header	
+SC4000/SC4Lib/h/SC4CommandSupport.h	header	
+SC4000/SC4Lib/h/SC4ConstructionOccupant.h	header	
+SC4000/SC4Lib/h/SC4DBSegmentPackedFile.h	header	
+SC4000/SC4Lib/h/SC4Demand.h	header	
+SC4000/SC4Lib/h/SC4FoundationOccupant.h	header	
+SC4000/SC4Lib/h/SC4GlyphTextureManager.h	header	
+SC4000/SC4Lib/h/SC4LimitTimer.h	header	
+SC4000/SC4Lib/h/SC4LoadSave.h	header	
+SC4000/SC4Lib/h/SC4LotBaseTextureOccupant.h	header	
+SC4000/SC4Lib/h/SC4LotRetainingWallModel.h	header	
+SC4000/SC4Lib/h/SC4LotRetainingWallOccupant.h	header	
+SC4000/SC4Lib/h/SC4ModelRegEffects.h	header	
+SC4000/SC4Lib/h/SC4Occupant.h	header	
+SC4000/SC4Lib/h/SC4OccupantFilter.h	header	
+SC4000/SC4Lib/h/SC4PlaceableObject.h	header	
+SC4000/SC4Lib/h/SC4PrimitivePool.h	header	
+SC4000/SC4Lib/h/SC4PropOccupant.h	header	
+SC4000/SC4Lib/h/SC4PylonOccupant.h	header	
+SC4000/SC4Lib/h/SC4QuadGrid.h	header	
+SC4000/SC4Lib/h/SC4QuadTree.h	header	
+SC4000/SC4Lib/h/SC4ResponseCurve.h	header	
+SC4000/SC4Lib/h/SC4SafeList.h	header	
+SC4000/SC4Lib/h/SC4SignpostOccupant.h	header	
+SC4000/SC4Lib/h/SC4SimGrid.h	header	
+SC4000/SC4Lib/h/SC4SlotArray.h	header	
+SC4000/SC4Lib/h/SC4TextDecalOccupant.h	header	
+SC4000/SC4Lib/h/SC4Utility.h	header	
+SC4000/SC4Lib/h/SC4ViewInputControl.h	header	
+SC4000/SC4Lib/h/SCLuaHelp.h	header	
+SC4000/SC4Lib/h/SCProperty.h	header	
+SC4000/SC4Lib/h/SCStringDetokenizer.h	header	
+SC4000/SC4Lib/h/SLAccessor.h	header	
+SC4000/SC4Lib/h/SLBuffer.h	header	
+SC4000/SC4Lib/h/SLCursor.h	header	
+SC4000/SC4Lib/h/SLString.h	header	
+SC4000/SC4Lib/h/ScanningIterator.h	header	
+SC4000/SC4Lib/h/SpiralIterator.h	header	
+SC4000/SC4Lib/source/FileChangeNotification.cpp	compiled	
+SC4000/SC4Lib/source/FontStyleUtil.cpp	compiled	
+SC4000/SC4Lib/source/SC4CommandSupport.cpp	compiled	
+SC4000/SC4Lib/source/SC4ConstructionOccupant.cpp	compiled	
+SC4000/SC4Lib/source/SC4DBSegmentPackedFile.cpp	compiled	
+SC4000/SC4Lib/source/SC4DebugConsole.cpp	compiled	
+SC4000/SC4Lib/source/SC4DebugUtility.cpp	compiled	
+SC4000/SC4Lib/source/SC4Demand.cpp	compiled	
+SC4000/SC4Lib/source/SC4FoundationModel.cpp	compiled	
+SC4000/SC4Lib/source/SC4FoundationOccupant.cpp	compiled	
+SC4000/SC4Lib/source/SC4GeometryUtilities.cpp	compiled	
+SC4000/SC4Lib/source/SC4GlyphTextureManager.cpp	compiled	
+SC4000/SC4Lib/source/SC4LimitTimer.cpp	compiled	
+SC4000/SC4Lib/source/SC4LoadSave.cpp	compiled	
+SC4000/SC4Lib/source/SC4LoadSaveHelp.cpp	compiled	
+SC4000/SC4Lib/source/SC4LoadSaveHelpExtra.cpp	compiled	
+SC4000/SC4Lib/source/SC4LoadSaveRegionViewThumbnail.cpp	compiled	
+SC4000/SC4Lib/source/SC4LotBaseTextureOccupant.cpp	compiled	
+SC4000/SC4Lib/source/SC4LotRetainingWallModel.cpp	compiled	
+SC4000/SC4Lib/source/SC4LotRetainingWallOccupant.cpp	compiled	
+SC4000/SC4Lib/source/SC4MapUtilities.cpp	compiled	
+SC4000/SC4Lib/source/SC4ModelRegEffects.cpp	compiled	
+SC4000/SC4Lib/source/SC4Occupant.cpp	compiled	
+SC4000/SC4Lib/source/SC4OccupantFilter.cpp	compiled	
+SC4000/SC4Lib/source/SC4PlaceableObject.cpp	compiled	
+SC4000/SC4Lib/source/SC4PrimitivePool.cpp	compiled	
+SC4000/SC4Lib/source/SC4PropOccupant.cpp	compiled	
+SC4000/SC4Lib/source/SC4PylonOccupant.cpp	compiled	
+SC4000/SC4Lib/source/SC4QuadGrid.cpp	compiled	
+SC4000/SC4Lib/source/SC4QuadTree.cpp	compiled	
+SC4000/SC4Lib/source/SC4ResponseCurve.cpp	compiled	
+SC4000/SC4Lib/source/SC4ScriptServiceResourceFactory.cpp	compiled	
+SC4000/SC4Lib/source/SC4SignpostOccupant.cpp	compiled	
+SC4000/SC4Lib/source/SC4SimGrid.cpp.inl	header	
+SC4000/SC4Lib/source/SC4TextDecalOccupant.cpp	compiled	
+SC4000/SC4Lib/source/SC4Utility.cpp	compiled	
+SC4000/SC4Lib/source/SC4ViewInputControl.cpp	compiled	
+SC4000/SC4Lib/source/SCLuaHelp.cpp	compiled	
+SC4000/SC4Lib/source/SCProperty.cpp	compiled	
+SC4000/SC4Lib/source/SCStringDetokenizer.cpp	compiled	
+SC4000/SC4Lib/source/SLAccessor.cpp	compiled	
+SC4000/SC4Lib/source/SLBuffer.cpp	compiled	
+SC4000/SC4Lib/source/SLCursor.cpp	compiled	
+SC4000/SC4Lib/source/SLRandGen.cpp	compiled	
+SC4000/SC4Lib/source/SLString.cpp	compiled	
+SC4000/SC4Lib/source/SLWinLocationSaver.cpp	compiled	
+SC4000/SC4Lib/source/SUBitmaps.cpp	compiled	
+SC4000/SC4Lib/source/TextureUtil.cpp	compiled	
+SC4000/SC4Networks/h/SC4NetworkBridgeOccupant.h	header	
+SC4000/SC4Networks/h/SC4NetworkConstructionCrew.h	header	
+SC4000/SC4Networks/h/SC4NetworkIntersections.h	header	
+SC4000/SC4Networks/h/SC4NetworkLot.h	header	
+SC4000/SC4Networks/h/SC4NetworkManager.h	header	
+SC4000/SC4Networks/h/SC4NetworkOccupant.h	header	
+SC4000/SC4Networks/h/SC4NetworkOccupantWithPreBuiltModel.h	header	
+SC4000/SC4Networks/h/SC4NetworkPlacementUtils.h	header	
+SC4000/SC4Networks/h/SC4NetworkPreview.h	header	
+SC4000/SC4Networks/h/SC4NetworkRules.h	header	
+SC4000/SC4Networks/h/SC4NetworkTool.h	header	
+SC4000/SC4Networks/h/SC4NetworkTunnelOccupant.h	header	
+SC4000/SC4Networks/h/SC4NetworkWorldCache.h	header	
+SC4000/SC4Networks/h/SC4PipeConnectionOccupant.h	header	
+SC4000/SC4Networks/h/SC4PipeOccupant.h	header	
+SC4000/SC4Networks/h/SC4PipeTool.h	header	
+SC4000/SC4Networks/h/SC4PowerLineOccupant.h	header	
+SC4000/SC4Networks/h/SC4PowerLineTool.h	header	
+SC4000/SC4Networks/h/SC4SubwayConnectionOccupant.h	header	
+SC4000/SC4Networks/h/SC4SubwayOccupant.h	header	
+SC4000/SC4Networks/h/SC4SubwayTool.h	header	
+SC4000/SC4Networks/h/SC4UndergroundConnectionOccupant.h	header	
+SC4000/SC4Networks/h/SC4UndergroundNetworkTool.h	header	
+SC4000/SC4Networks/h/SC4UndergroundOccupant.h	header	
+SC4000/SC4Networks/h/SC4VertexHtConstraintSatisfier.h	header	
+SC4000/SC4Networks/h/SC4ViewInputControlNetworkIntxTool.h	header	
+SC4000/SC4Networks/source/SC4NetworkBridgeOccupant.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkConstructionCrew.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkIntersections.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkLayoutView.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkLot.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkManager.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkModel.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkOccupant.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkOccupantWithPreBuiltModel.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkPlacementUtils.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkPreview.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkRules.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkTool.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkToolBridges.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkToolCellInfo.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkToolDebug.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkToolNetworkRules.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkToolNetworkSolver.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkToolPlacement.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkToolReadData.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkToolSupportStructures.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkToolTerrainSolver.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkToolUI.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkTunnelOccupant.cpp	compiled	
+SC4000/SC4Networks/source/SC4NetworkWorldCache.cpp	compiled	
+SC4000/SC4Networks/source/SC4PipeConnectionOccupant.cpp	compiled	
+SC4000/SC4Networks/source/SC4PipeOccupant.cpp	compiled	
+SC4000/SC4Networks/source/SC4PipeTool.cpp	compiled	
+SC4000/SC4Networks/source/SC4PowerLineOccupant.cpp	compiled	
+SC4000/SC4Networks/source/SC4PowerLineTool.cpp	compiled	
+SC4000/SC4Networks/source/SC4SubwayConnectionOccupant.cpp	compiled	
+SC4000/SC4Networks/source/SC4SubwayOccupant.cpp	compiled	
+SC4000/SC4Networks/source/SC4SubwayTool.cpp	compiled	
+SC4000/SC4Networks/source/SC4UndergroundConnectionOccupant.cpp	compiled	
+SC4000/SC4Networks/source/SC4UndergroundNetworkTool.cpp	compiled	
+SC4000/SC4Networks/source/SC4UndergroundOccupant.cpp	compiled	
+SC4000/SC4Networks/source/SC4VertexHtConstraintSatisfier.cpp	compiled	
+SC4000/SC4Networks/source/SC4ViewInputControlNetworkIntxTool.cpp	compiled	
+SC4000/SC4Networks/source/SC4ViewInputControlNetworkTool.cpp	compiled	
+SC4000/SC4Res/h/SC24BitRGBColorCustomizer.h	header	
+SC4000/SC4Res/h/SCColorSequenceEntryView.h	header	
+SC4000/SC4Res/h/SCEditValueDialog.h	header	
+SC4000/SC4Res/h/SCExemplarCache.h	header	
+SC4000/SC4Res/h/SCExemplarResourceView.h	header	
+SC4000/SC4Res/h/SCHappinessCurveEntryView.h	header	
+SC4000/SC4Res/h/SCPropertyView.h	header	
+SC4000/SC4Res/h/SCResCatalogPickerView.h	header	
+SC4000/SC4Res/h/SCResCommandParser.h	header	
+SC4000/SC4Res/h/SCResCommandParserSupport.h	header	
+SC4000/SC4Res/h/SCResExemplar.h	header	
+SC4000/SC4Res/h/SCResFileParser.h	header	
+SC4000/SC4Res/h/SCResKeyInputView.h	header	
+SC4000/SC4Res/h/SCResKeyTableEntryView.H	header	
+SC4000/SC4Res/h/SCResourceCatalogView.h	header	
+SC4000/SC4Res/h/SCStandardTypeEntryViews.h	header	
+SC4000/SC4Res/source/SC24BitRGBColorCustomizer.cpp	compiled	
+SC4000/SC4Res/source/SC4IngredWinProc.cpp	compiled	
+SC4000/SC4Res/source/SC4ResLibCOMDirector.cpp	compiled	
+SC4000/SC4Res/source/SCColorSequenceEntryView.cpp	compiled	
+SC4000/SC4Res/source/SCEditValueDialog.cpp	compiled	
+SC4000/SC4Res/source/SCExemplarCache.cpp	compiled	
+SC4000/SC4Res/source/SCExemplarResourceView.cpp	compiled	
+SC4000/SC4Res/source/SCHappinessCurveEntryView.cpp	compiled	
+SC4000/SC4Res/source/SCPropertyView.cpp	compiled	
+SC4000/SC4Res/source/SCResCatBaseView.cpp	compiled	
+SC4000/SC4Res/source/SCResCatalogPickerView.cpp	compiled	
+SC4000/SC4Res/source/SCResCommandParser.cpp	compiled	
+SC4000/SC4Res/source/SCResCommandParserSupport.cpp	compiled	
+SC4000/SC4Res/source/SCResExemplar.cpp	compiled	
+SC4000/SC4Res/source/SCResFileParser.cpp	compiled	
+SC4000/SC4Res/source/SCResFilter.cpp	compiled	
+SC4000/SC4Res/source/SCResKeyInputView.cpp	compiled	
+SC4000/SC4Res/source/SCResKeyTable.cpp	compiled	
+SC4000/SC4Res/source/SCResKeyTableEntryView.cpp	compiled	
+SC4000/SC4Res/source/SCResourceCatalogView.cpp	compiled	
+SC4000/SC4Res/source/SCStandardTypeEntryViews.cpp	compiled	
+SC4000/SC4Sim/h/SC4AirportDeveloper.h	header	
+SC4000/SC4Sim/h/SC4AuraSimulator.h	header	
+SC4000/SC4Sim/h/SC4BudgetSimulator.h	header	
+SC4000/SC4Sim/h/SC4BuildingDevelopmentSimulator.h	header	
+SC4000/SC4Sim/h/SC4CivicBuildingSimulator.h	header	
+SC4000/SC4Sim/h/SC4CommercialSimulator.h	header	
+SC4000/SC4Sim/h/SC4CrimeSimulator.h	header	
+SC4000/SC4Sim/h/SC4DemandSimulator.h	header	
+SC4000/SC4Sim/h/SC4DepartmentBudget.h	header	
+SC4000/SC4Sim/h/SC4FirePlaneDispatchSource.h	header	
+SC4000/SC4Sim/h/SC4FireProtectionSimulator.h	header	
+SC4000/SC4Sim/h/SC4FlammabilitySimulator.h	header	
+SC4000/SC4Sim/h/SC4FloraSimulator.h	header	
+SC4000/SC4Sim/h/SC4GrowthDeveloper.h	header	
+SC4000/SC4Sim/h/SC4IndustrialSimulator.h	header	
+SC4000/SC4Sim/h/SC4LandValueSimulator.h	header	
+SC4000/SC4Sim/h/SC4LandfillDeveloper.h	header	
+SC4000/SC4Sim/h/SC4LandfillZone.h	header	
+SC4000/SC4Sim/h/SC4Lot.h	header	
+SC4000/SC4Sim/h/SC4LotDeveloper.h	header	
+SC4000/SC4Sim/h/SC4NeighborsSimulator.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceCarpoolIncentive.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceCleanAir.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceCommunityCPRTraining.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceFreeClinics.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceJuniorSportsLeague.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceLandfillGasRecovery.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceLegalizeGambling.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceMandatorySmokeDetectors.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceNeighborhoodwatch.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceNuclearFreeZone.h	header	
+SC4000/SC4Sim/h/SC4OrdinancePaperReductionAct.h	header	
+SC4000/SC4Sim/h/SC4OrdinancePowerConservation.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceProReadingCampaign.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceShuttleService.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceSimple.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceSimulator.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceTireRecycling.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceTouristPromotion.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceTrashPresort.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceVehicleEmissionStandard.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceWaterConservation.h	header	
+SC4000/SC4Sim/h/SC4OrdinanceYouthCurfew.h	header	
+SC4000/SC4Sim/h/SC4ParkManager.h	header	
+SC4000/SC4Sim/h/SC4PathFinder.h	header	
+SC4000/SC4Sim/h/SC4PlumbingSimulator.h	header	
+SC4000/SC4Sim/h/SC4PoliceHelicopterDispatchSource.h	header	
+SC4000/SC4Sim/h/SC4PoliceSimulator.h	header	
+SC4000/SC4Sim/h/SC4PollutionSimulator.h	header	
+SC4000/SC4Sim/h/SC4PortDeveloper.h	header	
+SC4000/SC4Sim/h/SC4PowerSimulator.h	header	
+SC4000/SC4Sim/h/SC4PropDeveloper.h	header	
+SC4000/SC4Sim/h/SC4ResidentialSimulator.h	header	
+SC4000/SC4Sim/h/SC4SeaportDeveloper.h	header	
+SC4000/SC4Sim/h/SC4Simulator.h	header	
+SC4000/SC4Sim/h/SC4TractDeveloper.h	header	
+SC4000/SC4Sim/h/SC4TrafficSimulator.h	header	
+SC4000/SC4Sim/h/SC4WaterPathfinder.h	header	
+SC4000/SC4Sim/h/SC4WeatherSimulator.h	header	
+SC4000/SC4Sim/h/SC4ZoneDeveloper.h	header	
+SC4000/SC4Sim/source/SC4AirportDeveloper.cpp	compiled	
+SC4000/SC4Sim/source/SC4AuraSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4BudgetSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4BuildingDevelopmentSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4CivicBuildingSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4CommercialSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4CrimeSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4DemandSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4DepartmentBudget.cpp	compiled	
+SC4000/SC4Sim/source/SC4FirePlaneDispatchSource.cpp	compiled	
+SC4000/SC4Sim/source/SC4FireProtectionSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4FlammabilitySimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4FloraSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4GrowthDeveloper.cpp	compiled	
+SC4000/SC4Sim/source/SC4IndustrialSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4LandValueSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4LandfillDeveloper.cpp	compiled	
+SC4000/SC4Sim/source/SC4LandfillZone.cpp	compiled	
+SC4000/SC4Sim/source/SC4Lot.cpp	compiled	
+SC4000/SC4Sim/source/SC4LotDeveloper.cpp	compiled	
+SC4000/SC4Sim/source/SC4NeighborsSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceCarpoolIncentive.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceCleanAir.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceCommunityCPRTraining.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceFreeClinics.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceJuniorSportsLeague.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceLandfillGasRecovery.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceLegalizeGambling.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceMandatorySmokeDetectors.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceNeighborhoodwatch.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceNuclearFreeZone.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinancePaperReductionAct.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinancePowerConservation.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceProReadingCampaign.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceShuttleService.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceSimple.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceTireRecycling.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceTouristPromotion.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceTrashPresort.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceVehicleEmissionStandard.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceWaterConservation.cpp	compiled	
+SC4000/SC4Sim/source/SC4OrdinanceYouthCurfew.cpp	compiled	
+SC4000/SC4Sim/source/SC4ParkManager.cpp	compiled	
+SC4000/SC4Sim/source/SC4PathFinder.cpp	compiled	
+SC4000/SC4Sim/source/SC4PlumbingSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4PoliceHelicopterDispatchSource.cpp	compiled	
+SC4000/SC4Sim/source/SC4PoliceSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4PollutionSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4PortDeveloper.cpp	compiled	
+SC4000/SC4Sim/source/SC4PowerSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4PropDeveloper.cpp	compiled	
+SC4000/SC4Sim/source/SC4ProtectionSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4ResidentialSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4SeaportDeveloper.cpp	compiled	
+SC4000/SC4Sim/source/SC4Simulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4TractDeveloper.cpp	compiled	
+SC4000/SC4Sim/source/SC4TrafficSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4WaterPathfinder.cpp	compiled	
+SC4000/SC4Sim/source/SC4WeatherSimulator.cpp	compiled	
+SC4000/SC4Sim/source/SC4ZoneDeveloper.cpp	compiled	
+SC4000/SC4UI/h/SC4EstablishCityWinProc.h	header	
+SC4000/SC4UI/h/SC4GamePreferences.h	header	
+SC4000/SC4UI/h/SC4GraphsViewWinProc.h	header	
+SC4000/SC4UI/h/SC4SubBudgetWindow.h	header	
+SC4000/SC4UI/h/SC4VideoPreferences.h	header	
+SC4000/SC4UI/h/SC4WinAdviceList.h	header	
+SC4000/SC4UI/h/SC4WinAlertBorder.h	header	
+SC4000/SC4UI/h/SC4WinAnimationRecorder.h	header	
+SC4000/SC4UI/h/SC4WinCatalogView.h	header	
+SC4000/SC4UI/h/SC4WinMapView.h	header	
+SC4000/SC4UI/h/SC4WinMiniMap.h	header	
+SC4000/SC4UI/h/SC4WinRegionView.h	header	
+SC4000/SC4UI/h/WinBMPView.h	header	
+SC4000/SC4UI/source/GZWinKnob.cpp	compiled	
+SC4000/SC4UI/source/SC4AdvisorPopup.cpp	compiled	
+SC4000/SC4UI/source/SC4BudgetUIExpenseWinProc.cpp	compiled	
+SC4000/SC4UI/source/SC4BudgetUIIncomeWinProc.cpp	compiled	
+SC4000/SC4UI/source/SC4BudgetUIWinProc.cpp	compiled	
+SC4000/SC4UI/source/SC4BuildingSelectWinProc.cpp	compiled	
+SC4000/SC4UI/source/SC4CompassWinProc.cpp	compiled	
+SC4000/SC4UI/source/SC4Credits.cpp	compiled	
+SC4000/SC4UI/source/SC4Ctabfilter.cpp	compiled	
+SC4000/SC4UI/source/SC4EstablishCityWinProc.cpp	compiled	
+SC4000/SC4UI/source/SC4GamePreferences.cpp	compiled	
+SC4000/SC4UI/source/SC4GraphsViewWinProc.cpp	compiled	
+SC4000/SC4UI/source/SC4MySimWinProc.cpp	compiled	
+SC4000/SC4UI/source/SC4NewsTickerWinProc.cpp	compiled	
+SC4000/SC4UI/source/SC4PanelUIWinProc.cpp	compiled	
+SC4000/SC4UI/source/SC4PickSimWinProc.cpp	compiled	
+SC4000/SC4UI/source/SC4ProgressScreen.cpp	compiled	
+SC4000/SC4UI/source/SC4RegionDialogs.cpp	compiled	
+SC4000/SC4UI/source/SC4SubBudgetWindow.cpp	compiled	
+SC4000/SC4UI/source/SC4TimeDisplayMiniWindowWinProc.cpp	compiled	
+SC4000/SC4UI/source/SC4TipOfTheDayWinProc.cpp	compiled	
+SC4000/SC4UI/source/SC4UIHTMLHook.cpp	compiled	
+SC4000/SC4UI/source/SC4UIUtil.cpp	compiled	
+SC4000/SC4UI/source/SC4VideoPreferences.cpp	compiled	
+SC4000/SC4UI/source/SC4WinAdviceList.cpp	compiled	
+SC4000/SC4UI/source/SC4WinAlertBorder.cpp	compiled	
+SC4000/SC4UI/source/SC4WinAnimationRecorder.cpp	compiled	
+SC4000/SC4UI/source/SC4WinAuraBar.cpp	compiled	
+SC4000/SC4UI/source/SC4WinCalloutBox.cpp	compiled	
+SC4000/SC4UI/source/SC4WinCatalogView.cpp	compiled	
+SC4000/SC4UI/source/SC4WinCheatCodeEntry.cpp	compiled	
+SC4000/SC4UI/source/SC4WinGenTransparent.cpp	compiled	
+SC4000/SC4UI/source/SC4WinIME.cpp	compiled	
+SC4000/SC4UI/source/SC4WinIntroVideoScreen.cpp	compiled	
+SC4000/SC4UI/source/SC4WinLoadHeightField.cpp	compiled	
+SC4000/SC4UI/source/SC4WinMapView.cpp	compiled	
+SC4000/SC4UI/source/SC4WinMiniMap.cpp	compiled	
+SC4000/SC4UI/source/SC4WinRCI.cpp	compiled	
+SC4000/SC4UI/source/SC4WinRegionClouds.cpp	compiled	
+SC4000/SC4UI/source/SC4WinRegionScreen.cpp	compiled	
+SC4000/SC4UI/source/SC4WinRegionView.cpp	compiled	
+SC4000/SC4UI/source/SC4WinSnapshot.cpp	compiled	
+SC4000/SC4UI/source/SC4WinSplashScreen.cpp	compiled	
+SC4000/SC4UI/source/SC4WinText.cpp	compiled	
+SC4000/SC4UI/source/SC4WinTrendBar.cpp	compiled	
+SC4000/SC4UI/source/WinBMPView.cpp	compiled	
+SC4000/SCLua/h/SCLua.h	header	
+SC4000/SCLua/source/SCLua.cpp	compiled	
+SC4000/SCLua/source/SCLuaCOMDirector.cpp	compiled	
