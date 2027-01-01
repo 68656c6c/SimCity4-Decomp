@@ -8,6 +8,7 @@
 #include "cISC4City.h"
 #include "cISC4NetworkOccupant.h"
 #include "cISC4TrafficNetworkMap.h"
+#include "LinearRandomIterator.h"
 #include "SC4Rect.h"
 
 struct cFloatRect_007184E0 { float left, top, right, bottom; };
@@ -46,30 +47,6 @@ private:
 	char pad_0x04[0x2c - 4];
 };
 extern cIGZMessageServer2 *DAT_00b43ccc_007184E0;
-
-// Hands out the numbers 0 .. count - 1 in random order, from a shuffled list or by steps of a prime.
-class cRandomSequence_007184E0
-{
-public:
-	// initialiser list here, assignments in the body in 0x005CF790: no single form tested is exact in both
-	cRandomSequence_007184E0(int n, bool prime) : state(1), usePrime_007184E0(prime), index(0), value(0), step(1)
-	{
-		count = n;
-		needsFill = true;
-		Reset(true);
-	}
-	void Reset(bool shuffle);                               // 0x005CF610
-	bool Next(int &result);                                 // 0x005CBD90
-private:
-	char state;                                             // +0x00
-	bool usePrime_007184E0;                                          // +0x01
-	bool needsFill;                                         // +0x02
-	std::vector<int> order;                                 // +0x04
-	int count;                                              // +0x10
-	int index;                                              // +0x14
-	int value;                                              // +0x18
-	int step;                                               // +0x1c
-};
 
 inline int FloorToInt_007184E0(float value)
 {
@@ -127,9 +104,11 @@ void cSC4TrafficSimulator_007184E0::CheckForAccident()
 		// The view rectangle is still in scope here; the sequence and the index need a block of their own: without it cl loads
 		// the second rectangle field later (4 instructions change places).
 		{
-			cRandomSequence_007184E0 sequence(mAccidentSites.size(), true);
+			LinearRandomIterator sequence(true);
+			sequence.SetCount(mAccidentSites.size());
+			sequence.Reset(true);
 			int index;
-			while (sequence.Next(index))
+			while (sequence.GetNext(index))
 			{
 				float chance = mRandom->RandomDoubleRangeUniform(0.0, 1.0);
 				const tAccidentSite_007184E0 &site = mAccidentSites[index];

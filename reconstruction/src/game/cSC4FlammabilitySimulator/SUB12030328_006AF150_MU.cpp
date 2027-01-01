@@ -1,4 +1,4 @@
-#include <vector>
+#include "LinearRandomIterator.h"
 #define V1_006AF150(n) virtual void v##n();
 struct ISim_006AF150 {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
@@ -99,21 +99,6 @@ class cRZRandom_006AF150 { public: double RandomDoubleRangeUniform(double lo, do
 struct Curve_006AF150 { float Eval(float x); };
 struct Node_006AF150 { Node_006AF150 *next; Node_006AF150 *prev; int x; int z; int val; };
 struct NodeList_006AF150 { Node_006AF150 *head; unsigned size(); };
-struct RandIter_006AF150
-{
-    char state;
-    bool mode;
-    bool shuffle;
-    std::vector<int> order;
-    unsigned count;
-    int cur;
-    long r;
-    int step;
-    RandIter_006AF150() : state(1), cur(0), r(0), step(1) {}
-    void Start(unsigned n) { count = n; mode = false; shuffle = true; Init(1); }
-    void Init(int seed);
-    bool Next(unsigned *out);
-};
 int __cdecl MakeMessage_006AF150(IMsg_006AF150 **o, unsigned long src, unsigned long iid, int z);
 extern ICity_006AF150 *gCity_006AF150;
 extern IApp_006AF150 *gApp_006AF150;
@@ -164,13 +149,15 @@ void Acc_006AF150::Update()
     if (!curve)
         return;
     {
-        RandIter_006AF150 it;
-        it.Start(list.size());
-        unsigned idx;
-        while (it.Next(&idx) && !found)
+        LinearRandomIterator it;
+        it.SetCount(list.size());
+        it.SetUseStep(false);
+        it.Reset(true);
+        int32_t idx;
+        while (it.GetNext(idx) && !found)
         {
             Node_006AF150 *n = list.head->next;
-            if (idx > 0)
+            if ((uint32_t)idx > 0)   // compared as an unsigned number (jbe at 0x006AF292)
             {
                 unsigned k = idx;
                 for (unsigned j = k; j; j--)
