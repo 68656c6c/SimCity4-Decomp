@@ -1,8 +1,9 @@
-struct cSC4NetworkOccupantWithPreBuiltModel_0061F480 { void A(int); void B(int); void UpdateLighting(int a); };
+#include "cSC4NetworkOccupant.h"
+
 #pragma code_seg(".text$0061F480")
-void cSC4NetworkOccupantWithPreBuiltModel_0061F480::UpdateLighting(int a)
+void cSC4NetworkOccupantWithPreBuiltModel::UpdateLighting(cISC4LightingManager *lightingManager)
 {
-    A(a);
-    B(1);
+	cSC4NetworkOccupant::UpdateLighting(lightingManager);
+	UpdateShadow(true);
 }
 #pragma code_seg()

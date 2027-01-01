@@ -14,8 +14,11 @@ public:
 	// (__forceinline and the reference parameters are known only from the bytes)
 	__forceinline void AddProperties(const short &mask) { SetProperties(GetProperties() | mask); }
 	__forceinline void RemoveProperties(const short &mask) { SetProperties(GetProperties() & ~mask); }
+protected:
+	char pad_0x08[0x14 - 0x08];
+	uint32_t properties;   // +0x14, GetProperties(), SetProperties() (0x008018F0); the constructor sets it to 2. Our name.
 private:
-	char pad_0x08[0x2c - 0x08];
+	char pad_0x18[0x2c - 0x18];
 };
 
 #endif
