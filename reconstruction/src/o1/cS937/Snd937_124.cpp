@@ -1,6 +1,6 @@
 // flags: o1
 // Small members of the sound system classes at 0x937xxx (raw offsets; the
-// classes are not declared elsewhere). Names inferred.
+// classes are not declared elsewhere). Names inferred, except that the functions with original names are members of cHitMan (Mac builds).
 #include <new>
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
@@ -203,36 +203,36 @@ struct cS937
 	uint8_t pad3[0x04];
 	cLB list50;
 	RbNode *tree54;
-	void Enum();             // 0x0093793F
-	uint32_t GetProp(int key);   // 0x00937BA5
-	bool SetProp(int key, uint32_t v);   // 0x00937BD2
+	void UpdateView();             // 0x0093793F
+	uint32_t GetRegisterVal(int key);   // 0x00937BA5
+	bool SetRegisterVal(int key, uint32_t v);   // 0x00937BD2
 	bool EraseFirst(uint32_t);   // 0x00937D48
-	void RemoveItem(cIGZUnknown *o);   // 0x00937D6C
-	int MaxValue();          // 0x00937DA7
-	int NthValue(uint32_t n);   // 0x00937E02
-	uint32_t ResBase(uint32_t id);   // 0x009379A4
-	bool FindObj(uint32_t a, void **p, uint32_t *q);   // 0x00937C00
+	void FreeChannel(cIGZUnknown *o);   // 0x00937D6C
+	int DuckMapMaxPri();          // 0x00937DA7
+	int GetSemAt(uint32_t n);   // 0x00937E02
+	uint32_t TrackDataEntryPoint(uint32_t id);   // 0x009379A4
+	bool GetTrackDataBlockAndOffset(uint32_t a, void **p, uint32_t *q);   // 0x00937C00
 	bool Fn9379EF(uint32_t id);
 	bool RemoveRef(cIGZUnknown *o);   // 0x00937DCC
 	uint8_t pad4[8];
 	LNode *head60;
 	int cnt64;
 	cTreeFind tree68;
-	bool Lookup(int key, uint32_t *out);   // 0x009380E3
+	bool GetSequenceGroupSnd(int key, uint32_t *out);   // 0x009380E3
 	bool Push17(uint32_t x);   // 0x00938419
-	bool NewEmbedded(uint32_t unused, uint32_t *out);   // 0x00938438
+	bool AllocChannel(uint32_t unused, uint32_t *out);   // 0x00938438
 	void ClearSet();   // 0x00938492
 	bool Shutdown();   // 0x00938643
-	bool Fn93899F();
-	void SetAd(uint32_t key, cIGZUnknown *p);   // 0x00938A26
-	uint32_t GetPers(uint32_t key);   // 0x00938AC6
-	void SetPers(uint32_t key, uint32_t val);   // 0x00938A41
-	cItemF2 *GetItem(int id);   // 0x00938AF0
-	void SetSeg(uint32_t key, cIGZUnknown *p);   // 0x00938B50
-	bool AddAd(cIGetId *p);   // 0x00938BF1
+	bool RemoveAllSems();
+	void SetSequenceGroupSnd(uint32_t key, cIGZUnknown *p);   // 0x00938A26
+	uint32_t DuckMapSndobPri(uint32_t key);   // 0x00938AC6
+	void DuckMapSetSndobPri(uint32_t key, uint32_t val);   // 0x00938A41
+	cItemF2 *ControlGroup(int id);   // 0x00938AF0
+	void AddDBSegment(uint32_t key, cIGZUnknown *p);   // 0x00938B50
+	bool RegisterSem(cIGetId *p);   // 0x00938BF1
 	void DeleteAll();   // 0x00939040
-	uint32_t RandRange(uint32_t a, uint32_t b);   // 0x00939993
-	bool Post7B(uint32_t a, uint32_t b, uint32_t c);   // 0x00938118
+	uint32_t Random(uint32_t a, uint32_t b);   // 0x00939993
+	bool GetHitList(uint32_t a, uint32_t b, uint32_t c);   // 0x00938118
 	bool QI2(uint32_t iid, void **out);   // 0x0093860A
 };
 
@@ -247,7 +247,7 @@ public:
 };
 
 #pragma code_seg(".text$00937855")
-bool __stdcall CreateA3CD96CF(uint32_t iid, void **out)
+bool __stdcall CreateTrackPlayer(uint32_t iid, void **out)
 {
 	return (new cClassA3CD96CF_93E8F4)->QI(iid, out);
 }
@@ -264,14 +264,14 @@ bool __cdecl NotifyCb(cIGZUnknown *o)
 }
 
 #pragma code_seg(".text$0093793F")
-void cS937::Enum()
+void cS937::UpdateView()
 {
 	if (p10)
 		p10->Enumerate(NotifyCb, 0, 0);
 }
 
 #pragma code_seg(".text$00937BA5")
-uint32_t cS937::GetProp(int key)
+uint32_t cS937::GetRegisterVal(int key)
 {
 	cSndUint32Value v;
 	prop2c->Find(key, v);
@@ -279,7 +279,7 @@ uint32_t cS937::GetProp(int key)
 }
 
 #pragma code_seg(".text$00937BD2")
-bool cS937::SetProp(int key, uint32_t v)
+bool cS937::SetRegisterVal(int key, uint32_t v)
 {
 	const uint32_t &k = key;
 	cSndUint32Value val(v);
@@ -298,7 +298,7 @@ bool cS937::EraseFirst(uint32_t)
 }
 
 #pragma code_seg(".text$00937D6C")
-void cS937::RemoveItem(cIGZUnknown *o)
+void cS937::FreeChannel(cIGZUnknown *o)
 {
 	LNode *h = list50.head;
 	LNode *n = h->next;
@@ -313,7 +313,7 @@ void cS937::RemoveItem(cIGZUnknown *o)
 }
 
 #pragma code_seg(".text$00937DA7")
-int cS937::MaxValue()
+int cS937::DuckMapMaxPri()
 {
 	RbNode *h = set44.header;
 	int m = 0;
@@ -324,7 +324,7 @@ int cS937::MaxValue()
 }
 
 #pragma code_seg(".text$00937E02")
-int cS937::NthValue(uint32_t n)
+int cS937::GetSemAt(uint32_t n)
 {
 	RbNode *p = tree54->left;
 	for (; n > 0; n--)
@@ -333,7 +333,7 @@ int cS937::NthValue(uint32_t n)
 }
 
 #pragma code_seg(".text$009379A4")
-uint32_t cS937::ResBase(uint32_t id)
+uint32_t cS937::TrackDataEntryPoint(uint32_t id)
 {
 	uint32_t r = 0;
 	uint32_t off = 0;
@@ -348,7 +348,7 @@ uint32_t cS937::ResBase(uint32_t id)
 }
 
 #pragma code_seg(".text$00937C00")
-bool cS937::FindObj(uint32_t a, void **p, uint32_t *q)
+bool cS937::GetTrackDataBlockAndOffset(uint32_t a, void **p, uint32_t *q)
 {
 	LNode *h = head60;
 	cnt64++;
@@ -416,7 +416,7 @@ bool cS937::Fn9379EF(uint32_t id)
 }
 
 #pragma code_seg(".text$009380E3")
-bool cS937::Lookup(int key, uint32_t *out)
+bool cS937::GetSequenceGroupSnd(int key, uint32_t *out)
 {
 	RbNode *n = tree68.Find(key);
 	if (n != tree68.header)
@@ -437,7 +437,7 @@ bool cS937::Push17(uint32_t x)
 }
 
 #pragma code_seg(".text$00938438")
-bool cS937::NewEmbedded(uint32_t unused, uint32_t *out)
+bool cS937::AllocChannel(uint32_t unused, uint32_t *out)
 {
 	cEmbeddedSound *s = new cEmbeddedSound;
 	uint32_t c = 0;
@@ -513,7 +513,7 @@ bool cS937::Shutdown()
 }
 
 #pragma code_seg(".text$00938118")
-bool cS937::Post7B(uint32_t a, uint32_t b, uint32_t c)
+bool cS937::GetHitList(uint32_t a, uint32_t b, uint32_t c)
 {
 	cResPtrU res;
 	cTreeFind *t = AT(cTreeFind, 0xB4);
@@ -540,20 +540,20 @@ bool cS937::Post7B(uint32_t a, uint32_t b, uint32_t c)
 }
 
 #pragma code_seg(".text$0093899F")
-bool cS937::Fn93899F()
+bool cS937::RemoveAllSems()
 {
 	AT(cObj823a, 0x54)->Fn();
 	return true;
 }
 
 #pragma code_seg(".text$00938A26")
-void cS937::SetAd(uint32_t key, cIGZUnknown *p)
+void cS937::SetSequenceGroupSnd(uint32_t key, cIGZUnknown *p)
 {
 	AT(TreeD, 0x68)->Index(key).Assign(p);
 }
 
 #pragma code_seg(".text$00938AC6")
-uint32_t cS937::GetPers(uint32_t key)
+uint32_t cS937::DuckMapSndobPri(uint32_t key)
 {
 	cMapP *m = AT(cMapP, 0x44);
 	if (m->Find(key) != m->header)
@@ -562,7 +562,7 @@ uint32_t cS937::GetPers(uint32_t key)
 }
 
 #pragma code_seg(".text$00938A41")
-void cS937::SetPers(uint32_t key, uint32_t val)
+void cS937::DuckMapSetSndobPri(uint32_t key, uint32_t val)
 {
 	if (*AT(char, 4))
 	{
@@ -593,7 +593,7 @@ void cS937::SetPers(uint32_t key, uint32_t val)
 }
 
 #pragma code_seg(".text$00938AF0")
-cItemF2 *cS937::GetItem(int id)
+cItemF2 *cS937::ControlGroup(int id)
 {
 	cMapH *m = AT(cMapH, 0x9C);
 	RbNode *it = m->Find(id);
@@ -609,13 +609,13 @@ cItemF2 *cS937::GetItem(int id)
 }
 
 #pragma code_seg(".text$00938B50")
-void cS937::SetSeg(uint32_t key, cIGZUnknown *p)
+void cS937::AddDBSegment(uint32_t key, cIGZUnknown *p)
 {
 	*(cSegRef *)&AT(TreeD, 0xA8)->Index(key) = p;
 }
 
 #pragma code_seg(".text$00938BF1")
-bool cS937::AddAd(cIGetId *p)
+bool cS937::RegisterSem(cIGetId *p)
 {
 	uint32_t id = p->GetId();
 	AT(TreeD, 0x54)->Index(id).Assign(p);
@@ -632,7 +632,7 @@ void cS937::DeleteAll()
 }
 
 #pragma code_seg(".text$00939993")
-uint32_t cS937::RandRange(uint32_t a, uint32_t b)
+uint32_t cS937::Random(uint32_t a, uint32_t b)
 {
 	return AT(cRZRandom, 0x74)->RandomUint32Uniform(a - b) + b;
 }

@@ -88,7 +88,7 @@ bool cGZSndMgr::Init()
 		svc.Assign(GetSndSvc());
 		if (!svc.p)
 			return false;
-		svc.p->AddTarget(this, 0xFA);
+		svc.p->RegisterTarget(this, 0xFA);
 		{
 			cResPtr r;
 			res.Assign(r.p);
@@ -98,7 +98,7 @@ bool cGZSndMgr::Init()
 }
 
 #pragma code_seg(".text$009699BA")
-void cGZSndMgr::S12(cIGZUnknown *obj, uint32_t key)
+void cGZSndMgr::RegisterSnd(cIGZUnknown *obj, uint32_t key)
 {
 	cLockHolder holder(*lock);
 	if (!hashA.Find(key))
@@ -116,7 +116,7 @@ void cGZSndMgr::S12(cIGZUnknown *obj, uint32_t key)
 }
 
 #pragma code_seg(".text$009694A2")
-bool cGZSndMgr::S20(uint32_t a, uint32_t b)
+bool cGZSndMgr::SndAutoPlay(uint32_t a, uint32_t b)
 {
 	cIGZUnknown *obj = 0;
 	{
@@ -133,7 +133,7 @@ bool cGZSndMgr::S20(uint32_t a, uint32_t b)
 		}
 		else if (!S18(a, 0, 0, 0x206077D2, (uint32_t)&obj))
 			return false;
-		S23(obj);
+		AddSndToAutoPlayList(obj);
 	}
 	obj->Release();
 	return ((cISndObjX *)obj)->X6(b, 0, 1);

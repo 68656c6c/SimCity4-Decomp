@@ -24,8 +24,8 @@ class cFwd : public cITarget
 public:
 	bool RemoveInstanceProperty(uint32_t a1, uint32_t a2);
 	bool SetGlobalProperty(uint32_t a1, uint32_t a2);
-	bool F969F98(uint32_t a1, uint32_t a2);
-	bool F969FAD(uint32_t a1);
+	bool GetGlobalProperty(uint32_t a1, uint32_t a2);
+	bool HasGlobalProperty(uint32_t a1);
 	bool RemoveGlobalProperty(uint32_t a1);
 };
 
@@ -46,13 +46,13 @@ bool cFwd::SetGlobalProperty(uint32_t a1, uint32_t a2)
 }
 
 #pragma code_seg(".text$00969F98")
-bool cFwd::F969F98(uint32_t a1, uint32_t a2)
+bool cFwd::GetGlobalProperty(uint32_t a1, uint32_t a2)
 {
 	return v8(0xCC3014EE, a1, a2);
 }
 
 #pragma code_seg(".text$00969FAD")
-bool cFwd::F969FAD(uint32_t a1)
+bool cFwd::HasGlobalProperty(uint32_t a1)
 {
 	return v9(0xCC3014EE, a1);
 }
@@ -111,9 +111,9 @@ public:
 	cIHolder *holder;     // +4 would be a vptr slot; keep +8 for the target
 	cIFinder *finder;     // +8
 	bool F96A002(uint32_t a1);
-	bool F96A02C(uint32_t a1, uint32_t a2, uint32_t a3);
-	bool F96A099(uint32_t a1, uint32_t a2, uint32_t a3);
-	bool F96A106(uint32_t a1, uint32_t a2);
+	bool SetInstanceProperty(uint32_t a1, uint32_t a2, uint32_t a3);
+	bool GetInstanceProperty(uint32_t a1, uint32_t a2, uint32_t a3);
+	bool HasInstanceProperty(uint32_t a1, uint32_t a2);
 };
 
 #pragma code_seg(".text$0096A002")
@@ -124,7 +124,7 @@ bool cFwd2::F96A002(uint32_t a1)
 }
 
 #pragma code_seg(".text$0096A02C")
-bool cFwd2::F96A02C(uint32_t a1, uint32_t a2, uint32_t a3)
+bool cFwd2::SetInstanceProperty(uint32_t a1, uint32_t a2, uint32_t a3)
 {
 	tKey k = { 0xEBFEE345, 0xAC31543D, a1 };
 	cIObj *obj = 0;
@@ -141,7 +141,7 @@ bool cFwd2::F96A02C(uint32_t a1, uint32_t a2, uint32_t a3)
 }
 
 #pragma code_seg(".text$0096A099")
-bool cFwd2::F96A099(uint32_t a1, uint32_t a2, uint32_t a3)
+bool cFwd2::GetInstanceProperty(uint32_t a1, uint32_t a2, uint32_t a3)
 {
 	tKey k = { 0xEBFEE345, 0xAC31543D, a1 };
 	cIObj8 *obj = 0;
@@ -158,7 +158,7 @@ bool cFwd2::F96A099(uint32_t a1, uint32_t a2, uint32_t a3)
 }
 
 #pragma code_seg(".text$0096A106")
-bool cFwd2::F96A106(uint32_t a1, uint32_t a2)
+bool cFwd2::HasInstanceProperty(uint32_t a1, uint32_t a2)
 {
 	tKey k = { 0xEBFEE345, 0xAC31543D, a1 };
 	cIObj9 *obj = 0;

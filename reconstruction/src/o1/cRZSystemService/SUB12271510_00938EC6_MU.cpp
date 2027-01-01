@@ -1,5 +1,5 @@
 // flags: o1
-// Parse three 8-digit hex numbers out of a string (0x00938EC6; inferred).
+// cHitMan::FilepathHasEmbeddedKey (original name, Mac builds): parse three 8-digit hex numbers out of a string (0x00938EC6).
 #include <string.h>
 #include <string>
 #include "gzcom.h"
@@ -10,11 +10,11 @@ uint32_t __cdecl RZHexToULong_00938EC6(const char *s);   // 0x0090FCEF
 class cHex124_00938EC6
 {
 public:
-	bool Parse(const cRZString &s, uint32_t *out);   // 0x00938EC6
+	bool FilepathHasEmbeddedKey(const cRZString &s, uint32_t *out);   // 0x00938EC6
 };
 
 #pragma code_seg(".text$00938EC6")
-bool cHex124_00938EC6::Parse(const cRZString &s, uint32_t *out)
+bool cHex124_00938EC6::FilepathHasEmbeddedKey(const cRZString &s, uint32_t *out)
 {
 	cRZString tmp_00938EC6(s);
 	const char *p = tmp_00938EC6.c_str();

@@ -83,7 +83,7 @@ struct cListAPush
 };
 
 #pragma code_seg(".text$00969335")
-bool cGZSndMgr::S15(cIGZUnknown *obj)
+bool cGZSndMgr::RegisterSndCreator(cIGZUnknown *obj)
 {
 	cIGZUnknown *tmp;
 	bool ok = false;
@@ -99,7 +99,7 @@ bool cGZSndMgr::S15(cIGZUnknown *obj)
 	}
 	if (!ok)
 		return false;
-	S16(obj);
+	RemoveSndCreator(obj);
 	{
 		cLockHolder holder(*lock);
 		cnt1++;
@@ -112,7 +112,7 @@ bool cGZSndMgr::S15(cIGZUnknown *obj)
 }
 
 #pragma code_seg(".text$00969055")
-bool cGZSndMgr::S24(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e)
+bool cGZSndMgr::GetSndDataSource(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e)
 {
 	bool r = false;
 	{
@@ -141,7 +141,7 @@ bool cGZSndMgr::S24(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e)
 }
 
 #pragma code_seg(".text$00969A31")
-bool cGZSndMgr::S25(cIGZUnknown *obj, uint32_t key)
+bool cGZSndMgr::RegisterSndDataSourceCreator(cIGZUnknown *obj, uint32_t key)
 {
 	bool ok = false;
 	void *tmp;
@@ -162,7 +162,7 @@ bool cGZSndMgr::S25(cIGZUnknown *obj, uint32_t key)
 }
 
 #pragma code_seg(".text$009697B7")
-void cGZSndMgr::S29(cIGZUnknown *obj, uint32_t key)
+void cGZSndMgr::RegisterSndDataSource(cIGZUnknown *obj, uint32_t key)
 {
 	cLockHolder holder(*lock);
 	if (map4.Find(key) == map4.header)

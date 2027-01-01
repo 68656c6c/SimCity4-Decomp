@@ -12,11 +12,11 @@ typedef std::map<uint32_t, cF99Handler *, cF99KeyLess> cF99Map;
 class cF99Disp
 {
 public:
-	bool DispatchB(uint32_t key, uint32_t a, uint32_t b);   // 0x009381A4
-	bool DispatchA(uint32_t key, uint32_t a, uint32_t b);   // 0x009381D4
+	bool FindDBSegment(uint32_t key, uint32_t a, uint32_t b);   // 0x009381A4
+	bool GetSem(uint32_t key, uint32_t a, uint32_t b);   // 0x009381D4
 	cF99Handler *GetA(uint32_t key);                        // 0x00938201
-	void EraseB(uint32_t key);                              // 0x00938540
-	bool EraseA(uint32_t key);                              // 0x00938567
+	void RemoveDBSegment(uint32_t key);                              // 0x00938540
+	bool RemoveSem(uint32_t key);                              // 0x00938567
 private:
 	unsigned char unknown_0x00[0x54];
 	cF99Map mapA;                                           // +0x54
@@ -25,7 +25,7 @@ private:
 };
 
 #pragma code_seg(".text$009381A4")
-bool cF99Disp::DispatchB(uint32_t key, uint32_t a, uint32_t b)
+bool cF99Disp::FindDBSegment(uint32_t key, uint32_t a, uint32_t b)
 {
 	cF99Map::iterator it = mapB.find(key);
 	if (it == mapB.end())
@@ -34,7 +34,7 @@ bool cF99Disp::DispatchB(uint32_t key, uint32_t a, uint32_t b)
 }
 
 #pragma code_seg(".text$009381D4")
-bool cF99Disp::DispatchA(uint32_t key, uint32_t a, uint32_t b)
+bool cF99Disp::GetSem(uint32_t key, uint32_t a, uint32_t b)
 {
 	cF99Map::iterator it = mapA.find(key);
 	if (it == mapA.end())
@@ -52,7 +52,7 @@ cF99Handler *cF99Disp::GetA(uint32_t key)
 }
 
 #pragma code_seg(".text$00938540")
-void cF99Disp::EraseB(uint32_t key)
+void cF99Disp::RemoveDBSegment(uint32_t key)
 {
 	cF99Map::iterator it = mapB.find(key);
 	if (it != mapB.end())
@@ -60,7 +60,7 @@ void cF99Disp::EraseB(uint32_t key)
 }
 
 #pragma code_seg(".text$00938567")
-bool cF99Disp::EraseA(uint32_t key)
+bool cF99Disp::RemoveSem(uint32_t key)
 {
 	cF99Map::iterator it = mapA.find(key);
 	if (it == mapA.end())

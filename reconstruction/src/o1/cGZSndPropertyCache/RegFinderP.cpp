@@ -1,5 +1,5 @@
 // flags: o1
-// The sound object registry family (all names inferred):
+// The sound object registry family (names inferred, except that cRegFinderP is cGZSndPropertyCache and its functions without a slot number have their original names):
 //   cRegFinderP: vtable 0x00AD73F8 (18 slots, constructor 0x0096A382): a table
 //     of objects fetched on demand from a finder service (+8), kept in a map
 //     (+0xC); most slots forward to the finder with fixed ids.
@@ -116,19 +116,19 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **outPtr);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	virtual bool Fetch(uint32_t key);
-	virtual void Remove(uint32_t key);
+	virtual bool AddInstance(uint32_t key);
+	virtual void RemoveInstance(uint32_t key);
 	virtual bool P5(uint32_t a);
 	virtual bool P6(uint32_t a, uint32_t b, uint32_t c);
-	virtual bool P7(uint32_t a, uint32_t b, const void *c);
-	virtual bool P8(uint32_t a, uint32_t b, uint32_t c);
-	virtual bool P9(uint32_t a, uint32_t b);
-	virtual bool P10(uint32_t a, uint32_t b);
-	virtual bool P11(uint32_t a, uint32_t b);
-	virtual bool P12(uint32_t a, const void *b);
-	virtual bool P13(uint32_t a, uint32_t b);
-	virtual bool P14(uint32_t a);
-	virtual bool P15(uint32_t a);
+	virtual bool SetInstanceProperty(uint32_t a, uint32_t b, const void *c);
+	virtual bool GetInstanceProperty(uint32_t a, uint32_t b, uint32_t c);
+	virtual bool HasInstanceProperty(uint32_t a, uint32_t b);
+	virtual bool RemoveInstanceProperty(uint32_t a, uint32_t b);
+	virtual bool SetGlobalProperty(uint32_t a, const void *b);
+	virtual bool SetGlobalProperty(uint32_t a, uint32_t b);
+	virtual bool GetGlobalProperty(uint32_t a, uint32_t b);
+	virtual bool HasGlobalProperty(uint32_t a);
+	virtual bool RemoveGlobalProperty(uint32_t a);
 	virtual ~cRegFinderP();
 	virtual void P17(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);
 
@@ -150,7 +150,7 @@ cRegFinderP::~cRegFinderP()
 }
 
 #pragma code_seg(".text$0096A3DE")
-bool cRegFinderP::Fetch(uint32_t key)
+bool cRegFinderP::AddInstance(uint32_t key)
 {
 	tKey k = { 0xEBFEE345, 0xAC31543D, key };
 	cRefA<cIGZUnknown> out;
@@ -164,7 +164,7 @@ bool cRegFinderP::Fetch(uint32_t key)
 }
 
 #pragma code_seg(".text$0096A2B7")
-void cRegFinderP::Remove(uint32_t key)
+void cRegFinderP::RemoveInstance(uint32_t key)
 {
 	tKey k = { 0xEBFEE345, 0xAC31543D, key };
 	TNode *n = map.Find(key);
@@ -177,14 +177,14 @@ void cRegFinderP::Remove(uint32_t key)
 bool cRegFinderP::P6(uint32_t a, uint32_t b, uint32_t c)
 {
 	tSndValue<uint32_t, 0xEB61E4F7> v(c);
-	return P7(a, b, &v);
+	return SetInstanceProperty(a, b, &v);
 }
 
 #pragma code_seg(".text$0096A360")
-bool cRegFinderP::P11(uint32_t a, uint32_t b)
+bool cRegFinderP::SetGlobalProperty(uint32_t a, uint32_t b)
 {
 	tSndValue<uint32_t, 0xEB61E4F7> v(b);
-	return P12(a, &v);
+	return SetGlobalProperty(a, &v);
 }
 
 #pragma code_seg(".text$0096A170")

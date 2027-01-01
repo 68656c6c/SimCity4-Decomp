@@ -1,7 +1,9 @@
 #ifndef SC4_CGZSNDSYS_H
 #define SC4_CGZSNDSYS_H
 // cGZSndSys, from src/o1/cSndSystem/SndSystem.cpp
-// The class name is the original one (Mac build; vtable 0x00AD7180). The names of the members are ours unless a remark says otherwise; the class ID is 0xE41CE9FD.
+// The class name is the original one (Mac build; vtable 0x00AD7180). The names of the virtual functions are original too, except these, which are ours:
+// Svc05, Svc06, Svc07, CreateSound, GetListenerInterface, GetFlag3D, SetFlag3D, GetUnknownC0, GetSoundPath, GetObjectD8, GetObjectD8Ref, GetObjectDC,
+// GetObjectDCRef, Mixer03, Mixer04. The data members have names of ours. The class ID is 0xE41CE9FD.
 
 #include <list>
 #include <map>
@@ -34,7 +36,7 @@ class cISnd406077D2 : public cIGZUnknown
 public:
 	virtual bool Unused03() = 0;
 	virtual bool Unused04() = 0;
-	virtual void NotifyChildren() = 0;
+	virtual void CommitDeferredSettings() = 0;
 	virtual bool Unused06() = 0;
 	virtual bool SetPosition(float x, float y, float z) = 0;                           // +0x1C
 	virtual bool Unused08() = 0;
@@ -51,11 +53,11 @@ public:
 	virtual bool Unused05() = 0;
 	virtual bool Unused06() = 0;
 	virtual bool Unused07() = 0;
-	virtual bool SetValueA(float v) = 0;   // +0x20
+	virtual bool SetDopplerFactor(float v) = 0;   // +0x20
 	virtual bool Unused09() = 0;
-	virtual bool SetValueB(float v) = 0;   // +0x28
+	virtual bool SetRolloffFactor(float v) = 0;   // +0x28
 	virtual bool Unused11() = 0;
-	virtual bool SetValueC(float v) = 0;   // +0x30
+	virtual bool SetDistanceFactor(float v) = 0;   // +0x30
 };
 
 // the sound event (0x38 bytes; constructors 0x0096BA6D and 0x0096BB0E, both call 0x009134D6 of the base; allocator
@@ -134,55 +136,55 @@ public:
 	virtual uint32_t Release();
 
 	virtual cISndListener *GetListenerInterface();
-	virtual cISndEnvironment *GetEnvironmentInterface();
-	virtual void SetName(cIGZString const &name);
+	virtual cISndEnvironment *AsIGZSnd3DListenerEx();
+	virtual void SetDataDirectory(cIGZString const &name);
 	virtual bool GetFlag3D();
-	virtual bool GetFlag3C();
-	virtual void SetFlag3C(bool value);
+	virtual bool GetEnabledFlag();
+	virtual void SetEnabledFlag(bool value);
 	virtual uint32_t GetUnknownC0();
-	virtual uint32_t GetVolume();
-	virtual bool EnableForward();
-	virtual bool DisableForward();
-	virtual cRZCriticalSection *GetLock();
-	virtual bool QuerySound(uint32_t soundId, uint32_t iid, void **out);
+	virtual uint32_t GetMasterVolume();
+	virtual bool EnableUpdates();
+	virtual bool DisableUpdates();
+	virtual cRZCriticalSection *GetCriticalSection();
+	virtual bool FindPlayingGZSnd(uint32_t soundId, uint32_t iid, void **out);
 	virtual bool DoMessage(cIGZMessage2 *message);
-	virtual bool SubmitSound(cISnd5B523BA4 *sound);
+	virtual bool PostEvent(cISnd5B523BA4 *sound);
 	virtual bool Svc05(uint32_t id, cIGZString *text, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
 	virtual bool Svc06(uint32_t id, cIGZUnknown *object, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26);
 	virtual bool Svc07(uint32_t id, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26);
-	virtual bool Svc09(uint32_t id, cIGZString *text, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
-	virtual bool Svc10(uint32_t id, cIGZUnknown *object, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26);
-	virtual bool Svc11(uint32_t id, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26);
-	virtual bool Dispatch(cISnd5B523BA4 *event);
+	virtual bool PostEvent(uint32_t id, cIGZString *text, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
+	virtual bool PostEvent(uint32_t id, cIGZUnknown *object, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26);
+	virtual bool PostEvent(uint32_t id, uint32_t p11, uint32_t p16, uint32_t p21, uint32_t p26);
+	virtual bool DoEvent(cISnd5B523BA4 *event);
 	virtual bool CreateSound(uint32_t id, uint32_t iid, void **out, uint32_t a, uint32_t b, uint32_t c, uint32_t d);
-	virtual bool CreateSound2(uint32_t iid, void **out);
-	virtual bool HasSound(uint32_t soundId);
-	virtual bool ForEachTarget(tObjectCallback callback, uint32_t a, uint32_t b);
-	virtual bool RemoveChild(cISndChild *child);
-	virtual bool HasChild(cISndChild *child);
-	virtual uint32_t GetChildCount();
-	virtual bool AddChild(cISndChild *child);
-	virtual bool AddHandler(cISndHandler *handler);
-	virtual bool RemoveHandler(cISndHandler *handler);
-	virtual bool AddTarget(cI5B34F0AF *target, uint32_t priority);
-	virtual bool RemoveTarget(cI5B34F0AF *target);
-	virtual bool AddSink(cIGZUnknown *sink);
-	virtual void StopAll();
+	virtual bool EventCreate(uint32_t iid, void **out);
+	virtual bool IsSndPlaying(uint32_t soundId);
+	virtual bool EnumerateTargets(tObjectCallback callback, uint32_t a, uint32_t b);
+	virtual bool UnregisterRenderer(cISndChild *child);
+	virtual bool IsRegisteredRenderer(cISndChild *child);
+	virtual uint32_t NumRenderers();
+	virtual bool RegisterRenderer(cISndChild *child);
+	virtual bool RegisterEventHandler(cISndHandler *handler);
+	virtual bool UnregisterEventHandler(cISndHandler *handler);
+	virtual bool RegisterTarget(cI5B34F0AF *target, uint32_t priority);
+	virtual bool UnregisterTarget(cI5B34F0AF *target);
+	virtual bool AddToMainlineReleaseList(cIGZUnknown *sink);
+	virtual void Panic();
 	virtual bool Update(uint32_t tick);
-	virtual bool ApplyVolume(uint32_t unused);
-	virtual bool GetSection(uint32_t index, uint32_t *out);
-	virtual bool SetConfig(cIGZString const &name, uint32_t value);
-	virtual bool GetConfig(cIGZString const &name, uint32_t *value);
-	virtual bool NextConfigName(uint32_t offset, cIGZString *name);
+	virtual bool SetMasterVolume(uint32_t unused);
+	virtual bool GetExtensionDefaultDataSourceClassIdMappingClassId(uint32_t index, uint32_t *out);
+	virtual bool SetExtensionDefaultDataSourceClassId(cIGZString const &name, uint32_t value);
+	virtual bool GetExtensionDefaultDataSourceClassId(cIGZString const &name, uint32_t *value);
+	virtual bool GetExtensionDefaultDataSourceClassIdMappingExtension(uint32_t offset, cIGZString *name);
 	bool DoMessageInternal();
 	bool CallEach(tObjectCallback callback, uint32_t a, uint32_t b);   // 0x00967885
 	virtual cIGZUnknown *GetObjectD8();
 	virtual bool GetObjectD8Ref(cIGZUnknown **out);
 	virtual cIGZUnknown *GetObjectDC();
 	virtual bool GetObjectDCRef(cIGZUnknown **out);
-	virtual void SetFlag121(bool value);
-	virtual bool GetFlag121();
-	virtual uint32_t GetFaderState();
+	virtual void SetTestMode(bool value);
+	virtual bool GetTestMode();
+	virtual uint32_t GetSoundSystemThreadId();
 	virtual cIGZString *GetSoundPath();
 
 	// cIGZSystemService
@@ -203,7 +205,7 @@ public:
 	virtual void GetPosition(float *x, float *y, float *z);
 	virtual void GetOrientation(float *a, float *b, float *c, float *d, float *e, float *f);
 
-	virtual void NotifyChildren();
+	virtual void CommitDeferredSettings();
 	// cISndMixer
 	virtual bool Mixer03(uint32_t a, float b, uint32_t c, uint32_t d, uint32_t e);
 	virtual bool Mixer04(uint32_t a, float b);
@@ -211,15 +213,15 @@ public:
 	// cISndEnvironment
 	virtual bool SetVelocity(float x, float y, float z);
 	virtual bool SetAll(float a0, float a1, float a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11);
-	virtual bool SetValueA(float v);
-	virtual bool SetValueB(float v);
-	virtual bool SetValueC(float v);
+	virtual bool SetDopplerFactor(float v);
+	virtual bool SetRolloffFactor(float v);
+	virtual bool SetDistanceFactor(float v);
 	virtual void GetVelocity(float *x, float *y, float *z);
 	virtual void GetAll(float *a0, float *a1, float *a2, float *a3, float *a4, float *a5,
 		float *a6, float *a7, float *a8, float *a9, float *a10, float *a11);
-	virtual void GetValueA(float *v);
-	virtual void GetValueB(float *v);
-	virtual void GetValueC(float *v);
+	virtual void GetDopplerFactor(float *v);
+	virtual void GetRolloffFactor(float *v);
+	virtual void GetDistanceFactor(float *v);
 
 protected:
 	bool hasName;                  // +0x18

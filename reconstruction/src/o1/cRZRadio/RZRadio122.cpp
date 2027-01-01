@@ -146,7 +146,7 @@ bool cRZRadio::Shutdown()
 		RZGetFramework()->RemoveFromTick(this);
 		RZGetFramework()->RemoveFromOnIdle(this);
 		if (messages)
-			messages->RemoveHandler(this);
+			messages->UnregisterEventHandler(this);
 		initialized = false;
 	}
 	return true;

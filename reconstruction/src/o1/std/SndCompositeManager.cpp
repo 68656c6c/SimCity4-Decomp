@@ -347,7 +347,7 @@ bool cClassBDDA72DD::Start()
 {
 	if (!started)
 	{
-		service->AddTarget(static_cast<cI5B34F0AF *>(this), 0xFA);
+		service->RegisterTarget(static_cast<cI5B34F0AF *>(this), 0xFA);
 		timer.Reset();
 		timer.Restart();
 		lastTime = startTime = timer.GetElapsedTime();
@@ -361,7 +361,7 @@ bool cClassBDDA72DD::Stop()
 {
 	if (started)
 	{
-		service->RemoveTarget(static_cast<cI5B34F0AF *>(this));
+		service->UnregisterTarget(static_cast<cI5B34F0AF *>(this));
 		started = false;
 	}
 	return true;
@@ -564,7 +564,7 @@ cIGZUnknown *cClassBDDA72DD::GetData(uint32_t key)
 #pragma code_seg(".text$0094970D")
 void cClassBDDA72DD::Tick(uint32_t)
 {
-	if (service && service->GetFlag121())
+	if (service && service->GetTestMode())
 		return;
 
 	for (CellList::iterator it = playing.begin(); it != playing.end(); ++it)
@@ -643,7 +643,7 @@ bool cClassBDDA72DD::Load(const cIGZString &path, uint32_t key)
 #pragma code_seg(".text$00949D19")
 bool cClassBDDA72DD::Recompute()
 {
-	if (service && service->GetFlag121())
+	if (service && service->GetTestMode())
 		return true;
 
 	cells.clear();

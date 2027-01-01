@@ -127,7 +127,7 @@ bool cRZRadio::Init()
 			}
 		}
 		if (messages)
-			messages->AddHandler(this);
+			messages->RegisterEventHandler(this);
 	}
 	RZGetFramework()->AddToTick(this);
 	RZGetFramework()->AddToOnIdle(this);

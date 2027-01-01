@@ -102,44 +102,44 @@ struct cS937_009384C1
 	uint8_t pad3[0x04];
 	cLB_009384C1 list50;
 	RbNode_009384C1 *tree54;
-	void Enum();             // 0x0093793F
-	uint32_t GetProp(int key);   // 0x00937BA5
-	bool SetProp(int key, uint32_t v);   // 0x00937BD2
+	void UpdateView();             // 0x0093793F
+	uint32_t GetRegisterVal(int key);   // 0x00937BA5
+	bool SetRegisterVal(int key, uint32_t v);   // 0x00937BD2
 	bool EraseFirst(uint32_t);   // 0x00937D48
-	void RemoveItem(cIGZUnknown *o);   // 0x00937D6C
-	int MaxValue();          // 0x00937DA7
-	int NthValue(uint32_t n);   // 0x00937E02
-	uint32_t ResBase(uint32_t id);   // 0x009379A4
-	bool FindObj(uint32_t a, void **p, uint32_t *q);   // 0x00937C00
+	void FreeChannel(cIGZUnknown *o);   // 0x00937D6C
+	int DuckMapMaxPri();          // 0x00937DA7
+	int GetSemAt(uint32_t n);   // 0x00937E02
+	uint32_t TrackDataEntryPoint(uint32_t id);   // 0x009379A4
+	bool GetTrackDataBlockAndOffset(uint32_t a, void **p, uint32_t *q);   // 0x00937C00
 	bool Fn9379EF(uint32_t id);
 	bool RemoveRef(cIGZUnknown *o);   // 0x00937DCC
 	uint8_t pad4[8];
 	LNode_009384C1 *head60;
 	int cnt64;
 	cTreeFind_009384C1 tree68;
-	bool Lookup(int key, uint32_t *out);   // 0x009380E3
+	bool GetSequenceGroupSnd(int key, uint32_t *out);   // 0x009380E3
 	bool Push17(uint32_t x);   // 0x00938419
-	bool NewEmbedded(uint32_t unused, uint32_t *out);   // 0x00938438
+	bool AllocChannel(uint32_t unused, uint32_t *out);   // 0x00938438
 	void ClearSet();   // 0x00938492
 	bool Shutdown();   // 0x00938643
-	bool Fn93899F();
-	void SetAd(uint32_t key, cIGZUnknown *p);   // 0x00938A26
-	uint32_t GetPers(uint32_t key);   // 0x00938AC6
-	void SetPers(uint32_t key, uint32_t val);   // 0x00938A41
-	cItemF2 *GetItem(int id);   // 0x00938AF0
-	void SetSeg(uint32_t key, cIGZUnknown *p);   // 0x00938B50
-	bool AddAd(cIGetId_009384C1 *p);   // 0x00938BF1
+	bool RemoveAllSems();
+	void SetSequenceGroupSnd(uint32_t key, cIGZUnknown *p);   // 0x00938A26
+	uint32_t DuckMapSndobPri(uint32_t key);   // 0x00938AC6
+	void DuckMapSetSndobPri(uint32_t key, uint32_t val);   // 0x00938A41
+	cItemF2 *ControlGroup(int id);   // 0x00938AF0
+	void AddDBSegment(uint32_t key, cIGZUnknown *p);   // 0x00938B50
+	bool RegisterSem(cIGetId_009384C1 *p);   // 0x00938BF1
 	void DeleteAll();   // 0x00939040
-	uint32_t RandRange(uint32_t a, uint32_t b);   // 0x00939993
-	bool Post7B(uint32_t a, uint32_t b, uint32_t c);   // 0x00938118
+	uint32_t Random(uint32_t a, uint32_t b);   // 0x00939993
+	bool GetHitList(uint32_t a, uint32_t b, uint32_t c);   // 0x00938118
 	bool QI2(uint32_t iid, void **out);   // 0x0093860A
-	bool AddListener(cIGZUnknown *o);   // 0x009384C1
-	bool AddToList(uint32_t key, uint32_t val);   // 0x00938B6E
+	bool RegisterTrackDataBlock(cIGZUnknown *o);   // 0x009384C1
+	bool AddTypeToGroupAssociation(uint32_t key, uint32_t val);   // 0x00938B6E
 };
 
 #define AT(T_009384C1, off) ((T_009384C1 *)((char *)this + (off)))
 #pragma code_seg(".text$009384C1")
-bool cS937_009384C1::AddListener(cIGZUnknown *o)
+bool cS937_009384C1::RegisterTrackDataBlock(cIGZUnknown *o)
 {
     cIGZUnknown *u = o;
     if (!u)

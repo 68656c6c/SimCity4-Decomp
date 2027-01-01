@@ -66,11 +66,11 @@ bool cGZSndSys::Init()
 		if (service)
 		{
 			cRZString text(service->GetName());
-			SetName(text);
+			SetDataDirectory(text);
 		}
 	}
 	GetMsgSrvF179()->AddNotification(static_cast<cIGZMessageTarget2 *>(this), 0xDB53383B);
-	if (GetFlag3C() && !GetFlag3D())
+	if (GetEnabledFlag() && !GetFlag3D())
 	{
 		master.Assign((cISndMaster *)new sQueueF179);
 		GZCOMXF179()->GetClassObject(0x9D4C6B95, 0x5D4C6B90, objectD8.AsPPVoid());
