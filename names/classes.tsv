@@ -665,3 +665,11 @@ date	functions	old	new	original	grade	version
 2026-12-31	00691880	G170L_B_00691880	cSC4BudgetSimulator	cSC4BudgetSimulator	likely	4.cf51.3
 2026-12-31	006937B0	cSC4BudgetSimulator_006937B0	cSC4BudgetSimulator	cSC4BudgetSimulator	certain	4.cf51.3
 2026-12-31	00460F40	cSC4COMDirector_00460F40_00460F40	cSC4COMDirector	cSC4COMDirector	likely	4.cf51.3
+2027-01-01	00999C15	Obj	cGZWinGen_00999C15	cGZWinGen	certain	4.cf51.3
+2027-01-01	0099A361	Obj	cGZWinGen_0099A361	cGZWinGen	certain	4.cf51.3
+2027-01-01	0099EF11	cGZWinFileBrowser_0099EF11	cGZWinFileBrowser	cGZWinFileBrowser	certain	4.cf51.3
+2027-01-01	009A451A	cGZWinFileBrowser_009A451A	cGZWinFileBrowser	cGZWinFileBrowser	certain	4.cf51.3
+2027-01-01	009A473F	cGZWinFileBrowser_009A473F	cGZWinFileBrowser	cGZWinFileBrowser	certain	4.cf51.3
+2027-01-01	009A4B2E	cGZWinFileBrowser_009A4B2E	cGZWinFileBrowser	cGZWinFileBrowser	likely	4.cf51.3
+2027-01-01	009A4EBA	cGZWinFileBrowser_009A4EBA	cGZWinFileBrowser	cGZWinFileBrowser	certain	4.cf51.3
+2027-01-01	009A5AAB	cGZWinFileBrowser_009A5AAB	cGZWinFileBrowser	cGZWinFileBrowser	certain	4.cf51.3

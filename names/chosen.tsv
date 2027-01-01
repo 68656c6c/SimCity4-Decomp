@@ -3312,3 +3312,36 @@ date	function	old	new	original	situation	grade	rate	version
 2026-12-31	00460F40	cSC4COMDirector_00460F40_00460F40::GetDirectorID	cSC4COMDirector::GetDirectorID	cSC4COMDirector::GetDirectorID	one Mac pairing and header	likely	0.957	4.cf51.3
 2027-01-01	008EA400	ConvertBGRA4444ToARGB8888_008EA400	ConvertPixel		nothing	none		4.cf51.3
 2027-01-01	008EA470	ConvertARGB4444ToARGB8888_008EA400	ConvertPixel		nothing	none		4.cf51.3
+2027-01-01	00998F83	Obj::fn998F83	Obj::QueryInterface_00998F83	cGZWinGen::QueryInterface	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00999004	Obj::f999004	Obj::GZOnKeyUp	cGZWinGen::GZOnKeyUp	archive pair	likely	0.927	4.cf51.3
+2027-01-01	00999039	Obj::f999039	Obj::GZOnMouseUpL	cGZWinGen::GZOnMouseUpL	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009990EC	Obj::f9990EC	Obj::SetBackgroundBitmap	cGZWinGen::SetBackgroundBitmap	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-01	0099911A	Obj::f99911A	Obj::GetBackgroundBitmap	cGZWinGen::GetBackgroundBitmap	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-01	009991AE	Obj::f9991AE	Obj::GetGutters	cGZWinGen::GetGutters	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-01	009991C7	Obj::f9991C7	Obj::SetGutters	cGZWinGen::SetGutters	one Mac pairing and header	likely	0.957	4.cf51.3
+2027-01-01	0099922F	Obj::f99922F	Obj::calc_user_area	cGZWinGen::calc_user_area	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009992AE	Obj::f9992AE	Obj::calc_win_area	cGZWinGen::calc_win_area	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0099955D	Obj::f99955D	Obj::IsPointInWindowWindowCoordinates	cGZWinGen::IsPointInWindowWindowCoordinates	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	00999832	Obj::f999832	Obj::GZOnKeyDown	cGZWinGen::GZOnKeyDown	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009998C8	SubA171::Slot007	SubA171::SetWinProc	cGZWinGen::SetWinProc	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	00999C15	Obj::f999C15	cGZWinGen_00999C15::calc_size_mode	cGZWinGen::calc_size_mode	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	0099A276	WinM_0099A276::BaseDoMessage99A276	WinM_0099A276::DoMessage	cGZWinGen::DoMessage	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0099A361	Obj::f99A361	cGZWinGen_0099A361::GZOnMouseDownL	cGZWinGen::GZOnMouseDownL	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0099A96E	cGZWinGen_0099A96E::CreateTitleBar	cGZWinGen_0099A96E::create_title_bar	cGZWinGen::create_title_bar	unique text or constant	likely	0.953	4.cf51.3
+2027-01-01	0099AFA8	WinN::BaseInit99AFA8	WinN::Init	cGZWinGen::Init	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	0099EF11	cGZWinFileBrowser_0099EF11::CreateDefaultIcon	cGZWinFileBrowser::CreateDefaultIcon	cGZWinFileBrowser::CreateDefaultIcon	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009A3FA7	FBCompareEntries_009A3FA7	FBCompareEntries	FileBrowserSortFunction	another Mac pairing and 64-bit Mac pair	none		4.cf51.3
+2027-01-01	009A43A5	cGZWinFileBrowser_009A43A5::GetSelection	cGZWinFileBrowser::Slot18	cGZWinFileBrowser::GetSelection	second 64-bit table, candidate	none		4.cf51.3
+2027-01-01	009A451A	cGZWinFileBrowser_009A451A::CreateNewDirectory	cGZWinFileBrowser::CreateNewDirectory	cGZWinFileBrowser::CreateNewDirectory	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009A473F	cGZWinFileBrowser_009A473F::Slot98	cGZWinFileBrowser::PullDriveListDown	cGZWinFileBrowser::PullDriveListDown	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009A4B2E	cGZWinFileBrowser_009A4B2E::UpdatePathList	cGZWinFileBrowser::UpdateDirectoryList	cGZWinFileBrowser::UpdateDirectoryList	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	009A4EBA	cGZWinFileBrowser_009A4EBA::UpdateFileList	cGZWinFileBrowser::UpdateFileList	cGZWinFileBrowser::UpdateFileList	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009A5AAB	cGZWinFileBrowser_009A5AAB::Slot21	cGZWinFileBrowser::Slot21	cGZWinFileBrowser::AddFilter	another Mac pairing and 64-bit Mac pair	none		4.cf51.3
+2027-01-01	009C87FE	cGZWinListBox::GetColors2	cGZWinListBox::GetOutlineColors	cGZWinListBox::GetOutlineColors	second 64-bit table, sure	certain	0.984	4.cf51.3
+2027-01-01	009C8A09	cGZWinListBox::GetColorC	cGZWinListBox::GetHighlightColor	cGZWinListBox::GetHighlightColor	second 64-bit table, likely	likely	0.928	4.cf51.3
+2027-01-01	009C91EE	cGZWinListBox::Ext13	cGZWinListBox::emit_selection_changed_msg	cGZWinListBox::emit_selection_changed_msg	another Mac pairing and 64-bit Mac pair	certain	0.996	4.cf51.3
+2027-01-01	009C924E	cGZWinListBox::Ext14	cGZWinListBox::emit_dblclick_msg	cGZWinListBox::emit_dblclick_msg	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009C9CFA	cGZWinListBox::Slot28	cGZWinListBox::ScrollToFirstLetter	cGZWinListBox::ScrollToFirstLetter	both Mac pairings	certain	0.980	4.cf51.3
+2027-01-01	009C9D3B	cGZWinListBox::Slot48	cGZWinListBox::ResizeBoxToFitContentsHorizontal	cGZWinListBox::ResizeBoxToFitContentsHorizontal	64-bit Mac pair	likely	0.950	4.cf51.3
+2027-01-01	009C9F12	cGZWinListBox::Slot07	cGZWinListBox::InsertString	cGZWinListBox::InsertString	similar body, class fits neighbours	likely		4.cf51.3
+2027-01-01	009CA084	cGZWinListBox::Slot06	cGZWinListBox::RemoveAllStrings	cGZWinListBox::RemoveAllStrings	64-bit Mac pair	likely	0.950	4.cf51.3

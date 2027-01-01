@@ -15,8 +15,8 @@ S ??_GcGDriver@nSGLDX7@@UAEPAXI@Z .text$00886730
 S ??_7cIGZGBufferRegionExtension@nSGLDX7@@6B@ .rdata$00AC34CC
 S ??_7cIGZGSnapshotExtension@nSGLGL@@6B@ .rdata$00AC34F8
 S ??_7cIGZGLightingExtension@nSGLGL@@6B@ .rdata$00AC3508
-S ??_7cIGZGDriver@nSGLGL@@6B@ .rdata$00AC3538
-S ??_7cGDriver@nSGLDX7@@6BcIGZGDriver@nSGLGL@@@ .rdata$00AC4660
+S ??_7cIGZGDriver@@6B@ .rdata$00AC3538
+S ??_7cGDriver@nSGLDX7@@6BcIGZGDriver@@@ .rdata$00AC4660
 S ??_7cGDriver@nSGLDX7@@6BcIGZGLightingExtension@nSGLGL@@@ .rdata$00AC47AC
 S ??_7cGDriver@nSGLDX7@@6BcIGZGSnapshotExtension@nSGLGL@@@ .rdata$00AC47DC
 S ??_7cGDriver@nSGLDX7@@6BcIGZGBufferRegionExtension@1@@ .rdata$00AC47EC

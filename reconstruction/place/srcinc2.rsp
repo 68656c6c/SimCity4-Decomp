@@ -230,12 +230,12 @@
 /INCLUDE:??_7cFreshPlayer@@6BcIDC1CF595@@@
 /INCLUDE:??_7cFreshScore@@6B@
 /INCLUDE:??_7cGDriver@nSGLDX7@@6BcIGZGBufferRegionExtension@1@@
-/INCLUDE:??_7cGDriver@nSGLDX7@@6BcIGZGDriver@nSGLGL@@@
+/INCLUDE:??_7cGDriver@nSGLDX7@@6BcIGZGDriver@@@
 /INCLUDE:??_7cGDriver@nSGLDX7@@6BcIGZGLightingExtension@nSGLGL@@@
 /INCLUDE:??_7cGDriver@nSGLDX7@@6BcIGZGSnapshotExtension@nSGLGL@@@
 /INCLUDE:??_7cGDriver@nSGLDX7@@6BcRZRefCount@@@
 /INCLUDE:??_7cGDriver@nSGLGL@@6BcIGZGBufferRegionExtension@1@@
-/INCLUDE:??_7cGDriver@nSGLGL@@6BcIGZGDriver@1@@
+/INCLUDE:??_7cGDriver@nSGLGL@@6BcIGZGDriver@@@
 /INCLUDE:??_7cGDriver@nSGLGL@@6BcIGZGDriverWindowHook@1@@
 /INCLUDE:??_7cGDriver@nSGLGL@@6BcIGZGLightingExtension@1@@
 /INCLUDE:??_7cGDriver@nSGLGL@@6BcIGZGSnapshotExtension@1@@
@@ -541,7 +541,7 @@
 /INCLUDE:??_7cIGZFrameworkHooks@@6B@
 /INCLUDE:??_7cIGZFrameworkW32@@6B@
 /INCLUDE:??_7cIGZGBufferRegionExtension@nSGLDX7@@6B@
-/INCLUDE:??_7cIGZGDriver@nSGLGL@@6B@
+/INCLUDE:??_7cIGZGDriver@@6B@
 /INCLUDE:??_7cIGZGDriverWindowHook@nSGLGL@@6B@
 /INCLUDE:??_7cIGZGLightingExtension@nSGLGL@@6B@
 /INCLUDE:??_7cIGZGSnapshotExtension@nSGLGL@@6B@
