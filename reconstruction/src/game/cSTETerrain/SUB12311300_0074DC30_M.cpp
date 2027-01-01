@@ -3,6 +3,7 @@
 #include <string>
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cGZPersistResourceKey.h"
 class cIGZFile : public cIGZUnknown
 {
 };
@@ -23,12 +24,6 @@ private:
 	unsigned char pad_0x04[0x3c - 0x04];
 };
 
-typedef unsigned char uint8_t;
-struct cGZPersistResourceKey
-{
-	cGZPersistResourceKey(uint32_t newType, uint32_t newGroup, uint32_t newInstance) : type(newType), group(newGroup), instance(newInstance) {}
-	uint32_t type, group, instance;
-};
 bool OpenResourceFile(const cGZPersistResourceKey &key, cIGZFile **file, int flags);   // 0x005F9670
 void ReadMiscTexturesForTerrainTypes(cRZIniFile *iniFile);                             // 0x0074C800
 void ReadTextureMapRow(const cRZString &key, const cRZString &value, void *context);   // 0x0074D5A0

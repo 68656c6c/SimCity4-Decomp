@@ -6,6 +6,7 @@
 #include "cRZRect.h"
 #include "cISC4Occupant.h"
 #include "cS3DVector3.h"
+#include "cGZPersistResourceKey.h"
 
 #define V4_0046F240(n) virtual void vfn_0x##n##0(); virtual void vfn_0x##n##4(); virtual void vfn_0x##n##8(); virtual void vfn_0x##n##c();
 
@@ -49,11 +50,6 @@ public:
 	virtual void vfn_0x24_0046F240(); virtual void vfn_0x28_0046F240(); virtual void vfn_0x2c_0046F240();
 	virtual void vfn_0x30_0046F240(); virtual void vfn_0x34_0046F240();
 	virtual void SetTimeStep(float seconds);              // +0x38
-};
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t type_, uint32_t group_, uint32_t instance_) : type(type_), group(group_), instance(instance_) {}
 };
 bool GetAnimatedModelFromResourceKey_0046F240(const cGZPersistResourceKey &key, cISC4AnimatedModel_0046F240 **model);   // 0x007FEDE0
 

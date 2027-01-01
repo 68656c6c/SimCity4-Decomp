@@ -2,8 +2,8 @@
 #include <vector>
 #include "cIGZPersistResourceManager.h"
 #include "cISCResExemplar.h"
+#include "cGZPersistResourceKey.h"
 struct cISCPropertyHolder;
-struct cGZPersistResourceKey { uint32_t type, group; unsigned long instance; };
 extern cIGZPersistResourceManager *gResourceManager_0074FC70;            // 0xB4BC40
 // The game's own STLport takes the fill value by reference; the 4.6.0 headers of this build pass it by value.
 template <class T> class cGameVector_0074FC70 : public std::vector<T>
@@ -53,7 +53,7 @@ bool ReadBrushUIProperties_0074FC70(cISCPropertyHolder *properties, sBrushDescri
 #pragma code_seg(".text$0074FC70")
 void ReadBrushDescription_0074FC70(const cGZPersistResourceKey &key)
 {
-	const unsigned long &id = key.instance;
+	const unsigned long &id = reinterpret_cast<const unsigned long &>(key.instance);   // the map has unsigned long keys
 	if (gBrushes_0074FC70.find(id) != gBrushes_0074FC70.end())
 		return;
 	cISCResExemplar *resource;

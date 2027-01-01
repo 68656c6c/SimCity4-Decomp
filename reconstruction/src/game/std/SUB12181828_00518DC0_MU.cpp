@@ -9,6 +9,7 @@
 #include "cS3DVector2.h"
 #include "cS3DVector3.h"
 #include "cISC4TrafficNetworkMap.h"
+#include "cGZPersistResourceKey.h"
 
 #define SLOTS4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define SLOTS16(a) SLOTS4(a##0) SLOTS4(a##1) SLOTS4(a##2) SLOTS4(a##3)
@@ -105,12 +106,6 @@ public:
 	virtual float GetAltitude(float x, float z);   // +0x34
 };
 extern cISTETerrain *gpTerrain;   // 0x00B43CF4
-
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey() : type(0), group(0), instance(0) {}
-};
 
 class cSC4AutomataGenerator;
 class cIGZMessageTarget2;

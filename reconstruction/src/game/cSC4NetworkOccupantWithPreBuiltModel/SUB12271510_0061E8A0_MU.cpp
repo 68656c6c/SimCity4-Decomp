@@ -3,9 +3,8 @@
 #include "cRZAutoRefCount.h"
 #include "cS3DVector3.h"
 #include "cS3DTransform.h"
+#include "cGZPersistResourceKey.h"
 
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
 #define SLOT_0061E8A0(n) virtual void vfn_##n();
 
 // codegen-only: __forceinline on the constructors and setters of cS3DMatrix3 and cS3DTransform, because the
@@ -39,18 +38,6 @@ __forceinline void MirrorX(cS3DTransform &transform)
 	++transform.changeCount;
 }
 
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t type_, uint32_t group_, uint32_t instance_) : type(type_), group(group_), instance(instance_) {}
-};
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-};
 class cISCPropertyHolder_0061E8A0 : public cIGZUnknown
 {
 public:
@@ -115,6 +102,10 @@ struct cModelMaterial_0061E8A0
 class cIS3DModelInstance_0061E8A0 : public cIGZUnknown
 {
 public:
+	// declared here so that the class made with new below is not abstract
+	virtual bool QueryInterface(uint32_t iid, void **object);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
 	virtual void vfn_0x0c();
 	virtual void SetOwner(cISC4Occupant_0061E8A0 *occupant);           // +0x10
 	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();

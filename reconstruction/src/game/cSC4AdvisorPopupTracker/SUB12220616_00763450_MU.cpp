@@ -1,17 +1,6 @@
 #include <list>
 #include "cRZAutoRefCount.h"
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(unsigned int iid, void **object);
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-};
-struct cGZPersistResourceKey
-{
-	unsigned int type, group, instance;
-	cGZPersistResourceKey(unsigned int t, unsigned int g, unsigned int i) : type(t), group(g), instance(i) {}
-};
+#include "cGZPersistResourceKey.h"
 class cISC4Advice_00763450 : public cIGZUnknown
 {
 public:
@@ -35,6 +24,9 @@ class cRZMessage2Standard_00763450 : public cIGZMessage2_00763450
 {
 public:
 	cRZMessage2Standard_00763450();                               // 0x9134D6
+	virtual bool QueryInterface(uint32_t iid, void **object);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
 	static void *operator new(unsigned int size);        // 0x9133DA
 	char pad_0x04[0x28];
 };

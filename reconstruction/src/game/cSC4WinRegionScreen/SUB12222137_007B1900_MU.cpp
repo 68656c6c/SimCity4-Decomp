@@ -1,23 +1,8 @@
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
 #include "cS3DTransform.h"
+#include "cGZPersistResourceKey.h"
 
-typedef unsigned int uint32_t;
-
-// changeFlags: 1 = translated, 2 = scaled
-struct cGZPersistResourceKey
-{
-	uint32_t type, group, instance;
-	cGZPersistResourceKey(uint32_t t, uint32_t g, uint32_t i) : type(t), group(g), instance(i) {}
-};
-
-class cIGZUnknown
-{
-public:
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);   // +0x00
-	virtual uint32_t AddRef();   // +0x04
-	virtual uint32_t Release();   // +0x08
-};
 class cIGZWin
 {
 public:
@@ -219,6 +204,9 @@ class cRZMessage2Standard_007B1900 : public cIGZUnknown
 public:
 	cRZMessage2Standard_007B1900();                          // 0x009134D6
 	static void *operator new(size_t size);         // 0x009133DA
+	virtual bool QueryInterface(uint32_t iid, void **object);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
 	virtual void vfn_0x0C_007B1900();
 	virtual void vfn_0x10_007B1900();
 	virtual void SetType(uint32_t type);            // +0x14
