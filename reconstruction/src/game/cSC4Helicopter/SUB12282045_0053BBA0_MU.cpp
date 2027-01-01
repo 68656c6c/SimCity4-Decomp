@@ -7,8 +7,8 @@
 #include "cISC4CrimeSimulator.h"
 #include "cISC4TrafficSimulator.h"
 #pragma intrinsic(sqrt, fabs)
-#include "cCellRect.h"
 #include "cS3DVector3.h"
+#include "SC4Rect.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -62,8 +62,8 @@ public:
 		else if (++mIndex <= mCellCount)
 		{
 			mCurrent = (mStep + mCurrent) % mCellCount;
-			*x = mCurrent % mRect.GetWidth() + mRect.left;
-			*z = mCurrent / mRect.GetWidth() + mRect.top;
+			*x = mCurrent % mRect.Width() + mRect.left;
+			*z = mCurrent / mRect.Width() + mRect.top;
 			if (mIndex == mCellCount)
 				mState = 2;
 			return true;
@@ -76,7 +76,7 @@ private:
 	uint8_t mState;                 // 2 = finished
 	bool mbUseStep;                 // too many cells for the list
 	bool mbRectChanged;
-	cCellRect mRect;                // +0x04
+	SC4Rect<int32_t> mRect;                // +0x04
 	int mCellCount;             // +0x14
 	std::vector<uint16_t> mCells;   // +0x18
 	int mIndex;                 // +0x24

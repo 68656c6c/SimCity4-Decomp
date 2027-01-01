@@ -4,8 +4,8 @@
 #include <deque>
 #include "gzcom.h"
 #include "cS3DVector3.h"
-#include "tCellRect.h"
 #include "cS3DVector2.h"
+#include "SC4Rect.h"
 
 struct tRippleVertex_00761A00
 {
@@ -19,8 +19,8 @@ struct tRipple_00761A00
 {
 	std::vector<tRippleVertex_00761A00> mVertices;
 	float field_0x0c, field_0x10, field_0x14;
-	tCellRect mBounds;              // +0x18
-	std::vector<tCellRect> field_0x28;   // 16-byte elements (0x004B00B0)
+	SC4Rect<int32_t> mBounds;              // +0x18
+	std::vector<SC4Rect<int32_t> > field_0x28;   // 16-byte elements (0x004B00B0)
 	cS3DVector3 field_0x34;
 	cS3DVector3 field_0x40;
 };
@@ -30,7 +30,7 @@ struct tShoreObject_00761A00
 {
 	std::vector<cS3DVector2> mCells;
 	std::list<tRipple_00761A00> mRipples;    // +0x0c
-	tCellRect mBounds;              // +0x10
+	SC4Rect<int32_t> mBounds;              // +0x10
 	cS3DVector3 field_0x20;
 	cS3DVector3 field_0x2c;
 };

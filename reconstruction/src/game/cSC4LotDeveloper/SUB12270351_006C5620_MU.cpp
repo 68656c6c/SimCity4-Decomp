@@ -1,6 +1,7 @@
 // SC4 terrain query over a rectangle of cells: the vertices_006C5620 of the cells x0..x1
-#include "cCellRect.h"
 
+#include "gzcom.h"
+#include "SC4Rect.h"
 class cSC4LotDeveloper_006C5620_006C5620 {
 public:
     virtual void vfn_0x00_006C5620();
@@ -19,12 +20,12 @@ public:
     virtual void vfn_0x34_006C5620();
     virtual void vfn_0x38_006C5620();
     virtual float GetTerrainAltitudeByVertex_006C5620(int x, int z, bool includeWater);   // +0x3c
-    float GetLowestOrHighestAreaAltitude(const cCellRect& cells, bool lowest, bool includeWater);
+    float GetLowestOrHighestAreaAltitude(const SC4Rect<int32_t>& cells, bool lowest, bool includeWater);
 };
 #pragma code_seg(".text$006C5620")
-float cSC4LotDeveloper_006C5620_006C5620::GetLowestOrHighestAreaAltitude(const cCellRect& cells, bool lowest, bool includeWater)
+float cSC4LotDeveloper_006C5620_006C5620::GetLowestOrHighestAreaAltitude(const SC4Rect<int32_t>& cells, bool lowest, bool includeWater)
 {
-    cCellRect vertices_006C5620(cells.left, cells.top, cells.right + 1, cells.bottom + 1);
+    SC4Rect<int32_t> vertices_006C5620(cells.left, cells.top, cells.right + 1, cells.bottom + 1);
     float best = 3.4028235e38f;
     if (!lowest)
         best = -3.4028235e38f;

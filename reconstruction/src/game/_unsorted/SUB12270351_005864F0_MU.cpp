@@ -1,23 +1,24 @@
 // flags:
 // cSC4EffectMaps_005864F0 (vtable 0x00A9F008, slot 10): raises a cell rectangle of one map to a value that falls off over a growing border
+#include "gzcom.h"
+#include "SC4Rect.h"
 #include <vector>
 #include <algorithm>
-#include "cCellRect.h"
 class cSC4EffectMaps_005864F0
 {
 public:
-	void RaiseRect(unsigned int map, const cCellRect &rect, float strength, unsigned int border);
+	void RaiseRect(unsigned int map, const SC4Rect<int32_t> &rect, float strength, unsigned int border);
 	int pad_0x00[5];
 	std::vector<std::vector<float> > mMaps;                    // +0x14
 	int pad_0x20[2];
 	int mWidth;                                                // +0x28
 	int pad_0x2c[3];
-	cCellRect mBounds;                                           // +0x38
+	SC4Rect<int32_t> mBounds;                                           // +0x38
 	bool mDirty;                                               // +0x48
 };
 // codegen-only: body from the integrated source (GM168_0048ED90_M.cpp); visible, so that the fields of the rectangle stay known.
 // It has to be an inline function: with the plain definition cl keeps the float parameters on the x87 stack over the call.
-inline bool cCellRect::Intersect(const cCellRect &a, const cCellRect &b)
+inline bool SC4Rect<int32_t>::Intersect(const SC4Rect<int32_t> &a, const SC4Rect<int32_t> &b)
 {
 	if (a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom)
 	{
@@ -41,9 +42,9 @@ inline void RaiseCell_005864F0(float value, float &cell)
 }
 
 #pragma code_seg(".text$005864F0")
-void cSC4EffectMaps_005864F0::RaiseRect(unsigned int map, const cCellRect &rect, float strength, unsigned int border)
+void cSC4EffectMaps_005864F0::RaiseRect(unsigned int map, const SC4Rect<int32_t> &rect, float strength, unsigned int border)
 {
-	cCellRect area = rect;
+	SC4Rect<int32_t> area = rect;
 	map--;
 	if (map < mMaps.size())
 	{

@@ -1,7 +1,7 @@
 #include <algorithm>
 #include "cISTETerrain.h"
-#include "cCellRect.h"
 #include "SC4DrawContext.h"
+#include "SC4Rect.h"
 
 struct cTerrainVertex_00754F10
 {
@@ -38,7 +38,7 @@ inline void GetClampedVertex_00754F10(cTerrainVertex_00754F10 &vertex, const cTe
 class cSTETerrainView3D_00754F10
 {
 public:
-	void DrawCells(const cCellRect &cells, SC4DrawContext *drawContext);
+	void DrawCells(const SC4Rect<int32_t> &cells, SC4DrawContext *drawContext);
 
 	uint8_t pad_0x00[0x20];
 	cISTETerrain *mTerrain;   // +0x20
@@ -48,7 +48,7 @@ public:
 };
 
 #pragma code_seg(".text$00754F10")
-void cSTETerrainView3D_00754F10::DrawCells(const cCellRect &cells, SC4DrawContext *drawContext)
+void cSTETerrainView3D_00754F10::DrawCells(const SC4Rect<int32_t> &cells, SC4DrawContext *drawContext)
 {
 	int cornerOffsets[4] = { 0, 1, DAT_00b4c74c_00754F10, DAT_00b4c74c_00754F10 + 1 };
 	cTerrainVertex_00754F10 corners[4];

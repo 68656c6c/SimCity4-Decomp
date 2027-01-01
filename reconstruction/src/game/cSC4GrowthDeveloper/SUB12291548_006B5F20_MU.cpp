@@ -11,8 +11,8 @@
 #include "cISC4City.h"
 #include "cISC4Simulator.h"
 #include "cISC4Demand.h"
-#include "cCellRect.h"
 #include "cSC4ResponseCurve.h"
+#include "SC4Rect.h"
 
 struct cS3DVector3_006B5F20 { float fX; float fY; float fZ; };
 
@@ -140,7 +140,7 @@ private:
 	int x;
 	int z;
 	int step;
-	cCellRect bounds;
+	SC4Rect<int32_t> bounds;
 };
 
 class cConnectionList_006B5F20

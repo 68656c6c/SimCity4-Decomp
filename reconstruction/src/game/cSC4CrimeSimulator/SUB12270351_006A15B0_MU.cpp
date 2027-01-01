@@ -1,9 +1,9 @@
 #include "cRZString.h"
 #include "cIGZMessageServer2.h"
 #include "cIGZMessageTarget2.h"
-#include "cCellRect.h"
 #include "cISC4Simulator.h"
 #include "cISC4CrimeSimulator.h"
+#include "SC4Rect.h"
 
 class cIGZSerializable_006A15B0 : public cIGZUnknown
 {
@@ -18,7 +18,7 @@ public:
 class cRandomCellIterator_006A15B0
 {
 public:
-	void SetArea(const cCellRect &area)	// 0x0049C820 (visible to the original compiler; not byte-verified)
+	void SetArea(const SC4Rect<int32_t> &area)	// 0x0049C820 (visible to the original compiler; not byte-verified)
 	{
 		mRect = area;
 		if (mRect.right < mRect.left)
@@ -32,7 +32,7 @@ private:
 	uint8_t mState;
 	bool mbUseStep;
 	bool mbRectChanged;
-	cCellRect mRect;	// +0x04
+	SC4Rect<int32_t> mRect;	// +0x04
 	char pad_0x14[0x1c];
 };
 
@@ -340,7 +340,7 @@ bool cSC4CrimeSimulator_006A15B0::Init()
 		if (!mbLoaded)
 		{
 			int bottom = mGrid_0x5c->GetTractCountZ() - 1;
-			cCellRect area;
+			SC4Rect<int32_t> area;
 			area.left = 0;
 			area.top = 0;
 			area.right = mGrid_0x5c->GetTractCountX() - 1;

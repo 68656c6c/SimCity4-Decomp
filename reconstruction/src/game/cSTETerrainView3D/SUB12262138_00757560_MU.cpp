@@ -1,10 +1,10 @@
 #include "gzcom.h"
+#include "SC4Rect.h"
 #include "cIGZMessage2Standard.h"
 #include "cSTETerrainViewBase.h"
 
-struct tCellRect_00757560 { int left, top, right, bottom; };
 
-void __cdecl GetMessageCellRect_00757560(cIGZMessage2Standard *message, tCellRect_00757560 *rect);   // 0x007523F0
+void __cdecl GetMessageCellRect_00757560(cIGZMessage2Standard *message, SC4Rect<int32_t> *rect);   // 0x007523F0
 
 class cIGZMessageTarget2_00757560 : public cIGZUnknown
 {
@@ -16,7 +16,7 @@ class cISTETerrainView_00757560 : public cIGZUnknown            // vtable 0x00AB
 public:
 	virtual void vfn_0x0c_00757560() = 0; virtual void vfn_0x10_00757560() = 0; virtual void vfn_0x14_00757560() = 0; virtual void vfn_0x18_00757560() = 0; virtual void vfn_0x1c_00757560() = 0;
 	virtual void vfn_0x20_00757560() = 0; virtual void vfn_0x24_00757560() = 0; virtual void vfn_0x28_00757560() = 0; virtual void vfn_0x2c_00757560() = 0; virtual void vfn_0x30_00757560() = 0;
-	virtual void SetLightingUpdateRect_00757560(const tCellRect_00757560 *rect) = 0;   // +0x34
+	virtual void SetLightingUpdateRect_00757560(const SC4Rect<int32_t> *rect) = 0;   // +0x34
 	virtual void vfn_0x38_00757560() = 0; virtual void vfn_0x3c_00757560() = 0; virtual void vfn_0x40_00757560() = 0; virtual void vfn_0x44_00757560() = 0; virtual void vfn_0x48_00757560() = 0;
 	virtual void vfn_0x4c_00757560() = 0; virtual void vfn_0x50_00757560() = 0;
 	virtual void SetDisplayGridFlag_00757560(bool display) = 0;   // +0x54
@@ -27,11 +27,11 @@ class cSTETerrainView3D_00757560 : public cSTETerrainViewBase, public cISTETerra
 {
 public:
 	virtual bool DoMessage(cIGZMessage2Standard *message);
-	virtual void SetLightingUpdateRect_00757560(const tCellRect_00757560 *rect);
+	virtual void SetLightingUpdateRect_00757560(const SC4Rect<int32_t> *rect);
 	virtual void SetDisplayGridFlag_00757560(bool display);
-	void fn_00756b00_00757560(const tCellRect_00757560 *rect);        // 0x00756B00
-	void fn_007569f0_00757560(const tCellRect_00757560 *rect);         // 0x007569F0
-	void AddDirtyRect_00757560(const tCellRect_00757560 *rect);          // 0x00756000
+	void fn_00756b00_00757560(const SC4Rect<int32_t> *rect);        // 0x00756B00
+	void fn_007569f0_00757560(const SC4Rect<int32_t> *rect);         // 0x007569F0
+	void AddDirtyRect_00757560(const SC4Rect<int32_t> *rect);          // 0x00756000
 
 	char pad_0x14[0x44 - 0x14];
 	float field_0x44;
@@ -46,7 +46,7 @@ bool cSTETerrainView3D_00757560::DoMessage(cIGZMessage2Standard *message)
 	{
 	case 0x678e6e3a:
 	{
-		tCellRect_00757560 rect;
+		SC4Rect<int32_t> rect;
 		GetMessageCellRect_00757560(message, &rect);
 		fn_00756b00_00757560(&rect);
 		redrawNeeded = true;
@@ -54,7 +54,7 @@ bool cSTETerrainView3D_00757560::DoMessage(cIGZMessage2Standard *message)
 	}
 	case 0x278e6003:
 	{
-		tCellRect_00757560 rect;
+		SC4Rect<int32_t> rect;
 		GetMessageCellRect_00757560(message, &rect);
 		fn_007569f0_00757560(&rect);
 		redrawNeeded = true;
