@@ -1,0 +1,1 @@
+00A5F700	68656c6c	Claude Opus 5.6 No gain, nothing filed: the functions it calls in the same file have no effect. 00A5B770 (matched now), 00A5BCD0, 00A5BDF0, 00A5C670 and 00A5F2E0 in front of it or behind it, one at a time, and the first three together, as extern and static: same score as the recorded draft in every form that compiled.
