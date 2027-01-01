@@ -35,7 +35,7 @@ public:
 	virtual void Slot005() = 0;  // [5] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot006() = 0;  // [6] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot007() = 0;  // [7] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
-	virtual void SetEdgeColorNative(uint32_t color) = 0;  // [8] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
+	virtual void SetOutlineColor(uint32_t color) = 0;  // [8] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot009() = 0;  // [9] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot010() = 0;  // [10] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
 	virtual void Slot011() = 0;  // [11] 005D4A10 __purecall; cWin687C20::S007; f104FactSecond::QueryInterface
@@ -72,7 +72,7 @@ public:
 	virtual void Slot005();  // [5] 0099A001
 	virtual void Slot006();  // [6] 0099A00C
 	virtual void Slot007();  // [7] 0099A017
-	virtual void SetEdgeColorNative(uint32_t color);  // [8] 009CD433
+	virtual void SetOutlineColor(uint32_t color);  // [8] 009CD433
 	virtual void Slot009();  // [9] 009CD46F
 	virtual void Slot010();  // [10] 009CD603
 	virtual void Slot011();  // [11] 009CD671
