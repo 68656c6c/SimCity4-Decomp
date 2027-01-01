@@ -5568,3 +5568,5 @@ date	function	new	original	grade
 2027-01-01	008D6CF0	RZDrawDrawCircle	RZDrawDrawCircle	certain
 2027-01-01	00600810	cSCStringDetokenizer_00600810::PerformDetokenize	cSCStringDetokenizer::PerformDetokenize	likely
 2027-01-01	0063A640	cSC4NetworkTool_0063A640::ResolveOneWayConflicts	cSC4NetworkTool::ResolveOneWayConflicts	certain
+2027-01-01	0057C7C0	cSC4DisasterInstancePipeBurst_0057C7C0::StartLeakAtPipe	cSC4DisasterInstancePipeBurst::StartLeakAtPipe	certain
+2027-01-01	00916EAA	cRZVariant::ConvertToString	cRZVariant::ConvertToString	certain

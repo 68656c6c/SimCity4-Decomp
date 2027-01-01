@@ -1,0 +1,3 @@
+# COMDATs of src/game/cSC4DisasterInstancePipeBurst/SUB01011905_0057C7C0_MU.cpp placed at their original addresses (tools/check.py)
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?insert@?$list@UtLeakyPipe_0057C7C0@cSC4DisasterInstancePipeBurst_0057C7C0@@V?$allocator@UtLeakyPipe_0057C7C0@cSC4DisasterInstancePipeBurst_0057C7C0@@@_STL@@@_STL@@QAE?AU?$_List_iterator@UtLeakyPipe_0057C7C0@cSC4DisasterInstancePipeBurst_0057C7C0@@U?$_Nonconst_traits@UtLeakyPipe_0057C7C0@cSC4DisasterInstancePipeBurst_0057C7C0@@@_STL@@@2@U32@ABUtLeakyPipe_0057C7C0@cSC4DisasterInstancePipeBurst_0057C7C0@@@Z

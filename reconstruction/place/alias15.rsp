@@ -1,3 +1,4 @@
+"/alternatename:?DisplayGrid@cSC4WinMapView@@AAEXPAV?$cGameVector@V?$cGameVector@F@@@@PAVcIGZBuffer@@MM@Z=?DisplayGrid@cSC4WinMapView_007A2380@@QAEXPAV?$vector@V?$vector@FV?$allocator@F@_STL@@@_STL@@V?$allocator@V?$vector@FV?$allocator@F@_STL@@@_STL@@@2@@_STL@@PAUcISC4MapView_007A2380@@MM@Z"
 "/alternatename:?DisplayGrid@cSC4WinMapView@@AAEXPAV?$cGameVector@V?$cGameVector@G@@@@PAVcIGZBuffer@@MM@Z=?DisplayGrid@cSC4WinMapView_007A2380@@QAEXPAV?$vector@V?$vector@GV?$allocator@G@_STL@@@_STL@@V?$allocator@V?$vector@GV?$allocator@G@_STL@@@_STL@@@2@@_STL@@PAUcISC4MapView_007A2380@@MM@Z"
 "/alternatename:?DisplayGrid@cSC4WinMapView@@AAEXPAV?$cGameVector@V?$cGameVector@M@@@@PAVcIGZBuffer@@MM@Z=?DisplayGrid@cSC4WinMapView_007A2E00_007A2E00@@QAEXPAU?$cGameVector_007A2E00_007A2E00@U?$cGameVector_007A2E00_007A2E00@M@@@@PAUcISC4MapView_007A2E00_007A2E00@@MM@Z"
 "/alternatename:?DisplayGrid@cSC4WinMapView_007A2740@@QAEXPAU?$cGameVector_007A2740@U?$cGameVector_007A2740@E@@@@PAUcISC4MapView_007A2740@@MM@Z=?DisplayGrid@cSC4WinMapView_007A2380@@QAEXPAU?$cGameVector_007A2380@U?$cGameVector_007A2380@E@@@@PAUcISC4MapView_007A2380@@MM@Z"
@@ -904,5 +905,3 @@
 "/alternatename:?Dtor_99e1a2@gm1224_RV@@QAEXXZ=??1cGZWin@@UAE@XZ"
 "/alternatename:?DumpNode_00475330_00475630@@YADPAUtDataNode_00475630_00475630@@PAX@Z=?sVisit@cDumpSubTreeVisitor_00475330@@SA_NHPAPAUTree_00475330@@@Z"
 "/alternatename:?DuplicateObject_00487B30@cSC4WinLotConfigurationEditor_00487B30@@QAEXABUcSC4LotConfigurationObject_00487B30@@HH@Z=?Add@cSC4WinLotConfigurationEditor_4E10_00484E10@@QAEXABULCO_4E10_00484E10@@HH@Z"
-"/alternatename:?Duplicate_00485710@cSC4WinLotConfigurationEditor_00485710@@QAEXABUcSC4LotConfigurationObject@@II@Z=?Add@cSC4WinLotConfigurationEditor_4E10_00484E10@@QAEXABULCO_4E10_00484E10@@HH@Z"
-"/alternatename:?E458e00@T6C25@@QAEXH@Z=?Free_00458E00@d26A00458E00@@QAEXPAUd26N@@@Z"

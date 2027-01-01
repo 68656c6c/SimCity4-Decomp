@@ -1,3 +1,6 @@
+"/alternatename:?Ctor@UOcc_6488f0@@QAEPAU1@H@Z=??0cSC4MeshNetworkOccupant_0065C330@@QAE@XZ"
+"/alternatename:?Ctor@UOcc_652c30@@QAEPAU1@H@Z=??0cSC4UndergroundConnectionOccupant_00654F00@@QAE@XZ"
+"/alternatename:?Ctor@UOcc_6530b0@@QAEPAU1@H@Z=??0cSC4MeshNetworkOccupant_0065C330@@QAE@XZ"
 "/alternatename:?Ctor@Var743_007AF720@@QAEPAU1@PAUS743_007AF720@@@Z=??0cRZVariant@@QAE@ABVcIGZString@@@Z"
 "/alternatename:?Ctor@Var@@QAEXXZ=??0cRZVariant@@QAE@XZ"
 "/alternatename:?Ctor@VarZF83@@QAEXXZ=??0cRZVariant@@QAE@XZ"
@@ -883,4 +886,3 @@
 "/alternatename:?DispatchPylon_00426480_0042DC90@This836k_0042DC90@@QAEDXZ=?Fn426480@M@@QAE_NXZ"
 "/alternatename:?DisplayGrid@cSC4WinMapView@@AAEXPAV?$cGameVector@V?$cGameVector@C@@@@PAVcIGZBuffer@@MM@Z=?DisplayGrid@cSC4WinMapView_007A2740@@QAEXPAU?$cGameVector_007A2740@U?$cGameVector_007A2740@C@@@@PAUcISC4MapView_007A2740@@MM@Z"
 "/alternatename:?DisplayGrid@cSC4WinMapView@@AAEXPAV?$cGameVector@V?$cGameVector@E@@@@PAVcIGZBuffer@@MM@Z=?DisplayGrid@cSC4WinMapView_007A2380@@QAEXPAU?$cGameVector_007A2380@U?$cGameVector_007A2380@E@@@@PAUcISC4MapView_007A2380@@MM@Z"
-"/alternatename:?DisplayGrid@cSC4WinMapView@@AAEXPAV?$cGameVector@V?$cGameVector@F@@@@PAVcIGZBuffer@@MM@Z=?DisplayGrid@cSC4WinMapView_007A2380@@QAEXPAV?$vector@V?$vector@FV?$allocator@F@_STL@@@_STL@@V?$allocator@V?$vector@FV?$allocator@F@_STL@@@_STL@@@2@@_STL@@PAUcISC4MapView_007A2380@@MM@Z"

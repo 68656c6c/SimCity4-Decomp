@@ -1,0 +1,13 @@
+# COMDATs of src/game/cSC4NetworkTool/SUB01011905_00639790_MU.cpp placed at their original addresses (tools/check.py)
+S ??_7cNetworkToolFilter_00639790@@6BcIOccupantFilterBase_00639790@@@ .rdata$00AA8BA4
+S ??_7cNetworkToolFilter_00639790@@6BcISC4OccupantFilter@@@ .rdata$00AA8BBC
+R ?__stl_new@_STL@@YAPAXI@Z
+R ?__stl_delete@_STL@@YAXPAX@Z
+R ??0?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@PAVcIGZUnknown@@@Z
+R ??1?$cRZAutoRefCount@VcIGZUnknown@@@@QAE@XZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4Occupant@@@@QAEPAPAXXZ
+R ?AsPPVoid@?$cRZAutoRefCount@VcISC4NetworkOccupant@@@@QAEPAPAXXZ
+R ?_M_fill_insert@?$vector@UcSegment_00639790@@V?$allocator@UcSegment_00639790@@@_STL@@@_STL@@QAEXPAUcSegment_00639790@@IABU3@@Z
+R ?insert@?$vector@UcSegment_00639790@@V?$allocator@UcSegment_00639790@@@_STL@@@_STL@@QAEPAUcSegment_00639790@@PAU3@ABU3@@Z
+R ?insert@?$vector@UcPoint_00639790@@V?$allocator@UcPoint_00639790@@@_STL@@@_STL@@QAEPAUcPoint_00639790@@PAU3@ABU3@@Z
+R ?resize@?$vector@UcSpan_00639790@@V?$allocator@UcSpan_00639790@@@_STL@@@_STL@@QAEXI@Z

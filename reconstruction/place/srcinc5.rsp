@@ -1,3 +1,6 @@
+/INCLUDE:??_C@_0N@POEJCLDI@tlhelp32?4dll?$AA@
+/INCLUDE:??_C@_0O@A@PC?5Shape?5File?$AA@
+/INCLUDE:??_C@_0O@BBALABNA@?$CF02?42d?3?$CF02?42d?$AA@
 /INCLUDE:??_C@_0O@BBIJHIOM@ExecuteScript?$AA@
 /INCLUDE:??_C@_0O@BCKAAJDI@wrong?5purpose?$AA@
 /INCLUDE:??_C@_0O@BEFDDKFG@home_has_road?$AA@
@@ -1746,4 +1749,3 @@
 /INCLUDE:?_M_create_node@?$_Rb_tree@IIU?$_Identity@I@_STL@@U?$less@I@2@V?$allocator@I@2@@_STL@@IAEPAU?$_Rb_tree_node@I@2@ABI@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@IIU?$_Identity@I@_STL@@UcIdLessA@@U?$cAllocC@I@@@_STL@@IAEPAU?$_Rb_tree_node@I@2@ABI@Z
 /INCLUDE:?_M_create_node@?$_Rb_tree@IU?$pair@$$CBII@_STL@@U?$_Select1st@U?$pair@$$CBII@_STL@@@2@U?$L@$00@@V?$allocator@U?$pair@$$CBII@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBII@_STL@@@2@ABU?$pair@$$CBII@2@@Z
-/INCLUDE:?_M_create_node@?$_Rb_tree@IU?$pair@$$CBIU?$S@$03@@@_STL@@U?$_Select1st@U?$pair@$$CBIU?$S@$03@@@_STL@@@2@U?$L@$03@@V?$allocator@U?$pair@$$CBIU?$S@$03@@@_STL@@@2@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBIU?$S@$03@@@_STL@@@2@ABU?$pair@$$CBIU?$S@$03@@@2@@Z

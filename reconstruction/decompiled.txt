@@ -42270,3 +42270,15 @@
 00AB3B3C 4 rdata  # __real@3c23d70a  src/game/cSTESurfaceWater/SUB01011641_0073EF00_MU.cpp
 00AB3B40 4 rdata  # __real@3a83126f  src/game/cSTESurfaceWater/SUB01011641_0073EF00_MU.cpp
 00AB3B44 4 rdata  # _kMaxSedimentToDeposit  src/game/cSTESurfaceWater/SUB01011641_0073EF00_MU.cpp
+0057C7C0 B9 text  # ?StartLeakAtPipe@cSC4DisasterInstancePipeBurst_0057C7C0@@QAE_NPAVcSC4PipeOccupant_0057C7C0@@@Z  src/game/cSC4DisasterInstancePipeBurst/SUB01011905_0057C7C0_MU.cpp
+00629EB0 31E text  # ?MarkTerrainChangedExistingOccupantsAsNewlySolved@cSC4NetworkTool_00629EB0@@QAEXABV?$vector@IV?$allocator@I@_STL@@@_STL@@@Z  src/game/cSC4NetworkTool/SUB01011905_00629EB0_MU.cpp
+00639790 EA4 text  # ?BuildRows@cSC4NetworkTool_00639790@@QAEXAAUcPoint_00639790@@0HHH@Z  src/game/cSC4NetworkTool/SUB01011905_00639790_MU.cpp
+00AA8BA4 4 rdata  # ??_7cNetworkToolFilter_00639790@@6BcIOccupantFilterBase_00639790@@@  src/game/cSC4NetworkTool/SUB01011905_00639790_MU.cpp
+00AA8BBC C rdata  # ??_7cNetworkToolFilter_00639790@@6BcISC4OccupantFilter@@@  src/game/cSC4NetworkTool/SUB01011905_00639790_MU.cpp
+0067B3B0 570 text  # ?SplitIntoArguments_0067B3B0@nSCRes@@YAHPAV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@ABVcRZString@@@Z  src/game/std/SUB01011905_0067B3B0_MU.cpp
+00916E97 13 text  # ?PointerToString_00916E97@@YAXAAVcRZString@@PBX@Z  src/o1/cRZVariant/SUB01011905_00916E97_MU.cpp
+00916EAA 3F7 text  # ?ConvertToString@cRZVariant@@SA_NABV1@AAVcRZString@@@Z  src/o1/cRZVariant/SUB01011905_00916E97_MU.cpp
+00ACEED8 5 rdata  # ??_C@_04FCIJFPNK@?$CFllu?$AA@  src/o1/cRZVariant/SUB01011905_00916E97_MU.cpp
+00A08510 740 text  # ?TGA_write_A08510_00A08510@@YGHPAUGINSTANCE@@PBUGINFO@@PAXH@Z  src/icl/_unsorted/SUB01011905_00A08510_MU.cpp
+00A27BB0 830 text  # ?lib_A27BB0_00A27BB0@@YAHPAD00H0PAUShapeEntry_00A27BB0@@H@Z  src/icl/_unsorted/SUB01011905_00A27BB0_MU.cpp
+00BBDFE0 80 data1  # .data1  src/icl/_unsorted/SUB01011905_00A27BB0_MU.cpp

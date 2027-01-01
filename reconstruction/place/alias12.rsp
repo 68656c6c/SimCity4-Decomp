@@ -1,3 +1,5 @@
+"/alternatename:?CaptureMouseD@cGZWinGen_0099A361@@QAE_NXZ=?CaptureMouse@cGZWin@@QAE_NXZ"
+"/alternatename:?CaptureStateBlock@cNullDevice7@nSGLDX7@@UAGJI@Z=?NotImplemented1@cNullDevice7@nSGLDX7@@QAGJI@Z"
 "/alternatename:?CaseA9ABB@cNotifierF31@@QAEXPBUcGZMessage@@@Z=?CaseA9ABB@cNotifierF31@@QAE_NPBUcGZMessage@@@Z"
 "/alternatename:?CaseB9B69@cNotifierF31@@QAEXPBUcGZMessage@@@Z=?CaseB9B69@cNotifierF31@@QAE_NPBUcGZMessage@@@Z"
 "/alternatename:?CaseC9BB1@cNotifierF31@@QAEXPBUcGZMessage@@@Z=?OnTimerTicked@cGZWinToolTipMgr_009D9BB1@@QAE_NPBUcGZMessage@@@Z"
@@ -743,6 +745,3 @@
 "/alternatename:?Contains@?$SC4CellRegion@H@@QBE_NHH@Z=?Includes_00466610@G226_CellRegion_00466610@@QAE_NHH@Z"
 "/alternatename:?Contains@?$SC4Rect@H@@QBE_NHH@Z=?Contains@G20Rect@@QAEHHH@Z"
 "/alternatename:?Contains@CellRect_00427770@@QBE_NHH@Z=?Contains@G20Rect@@QAEHHH@Z"
-"/alternatename:?Contains@LL@@QAEDPAX@Z=?Ge@G19F@@QAEHPAM@Z"
-"/alternatename:?Contains@Rect_00446890@@QAE_NHH@Z=?Contains@G20Rect@@QAEHHH@Z"
-"/alternatename:?Contains@cCellRect@@QBE_NHH@Z=?Contains@G20Rect@@QAEHHH@Z"

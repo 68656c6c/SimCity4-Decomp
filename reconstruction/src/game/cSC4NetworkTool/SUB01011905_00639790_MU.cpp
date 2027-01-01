@@ -3,15 +3,15 @@
 #include "cRZAutoRefCount.h"
 #pragma intrinsic(abs)
 
-struct cPoint
+struct cPoint_00639790
 {
 	int x, z;
 };
 // lowest and highest cell of one row
-struct cSpan { int low, high; };
+struct cSpan_00639790 { int low, high; };
 // codegen-only: the span is passed by value; known only from the bytes
-inline bool IsSingleCell(cSpan span) { return span.low == span.high; }
-inline void Widen(cSpan &span, int by)
+inline bool IsSingleCell_00639790(cSpan_00639790 span) { return span.low == span.high; }
+inline void Widen_00639790(cSpan_00639790 &span, int by)
 {
 	if (by < 0)
 		span.low += by;
@@ -20,14 +20,12 @@ inline void Widen(cSpan &span, int by)
 }
 // an empty row: the first cell narrows it
 // codegen-only: that this is a helper; known only from the bytes
-inline void StartRow(cSpan &span) { span.low = 100000; span.high = -100000; }
+inline void StartRow_00639790(cSpan_00639790 &span) { span.low = 100000; span.high = -100000; }
 // the cells of one row: indices into the cell list
-struct cSegment
+struct cSegment_00639790
 {
 	unsigned int first, last;
 	int field_0x08;
-	cSegment() : first(0), last(0), field_0x08(0) {}
-	cSegment(const cSegment &other) : first(other.first), last(other.last), field_0x08(other.field_0x08) {}
 };
 
 class cIGZUnknown
@@ -38,63 +36,63 @@ public:
 	virtual unsigned int Release();
 };
 #define SLOTS4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
-#define SLOTS16(a) SLOTS4(a##0) SLOTS4(a##1) SLOTS4(a##2) SLOTS4(a##3)
+#define SLOTS16_00639790(a) SLOTS4(a##0) SLOTS4(a##1) SLOTS4(a##2) SLOTS4(a##3)
 class cISC4Occupant : public cIGZUnknown {};
 class cISC4NetworkOccupant : public cIGZUnknown
 {
 public:
-	SLOTS16(vfn_a) SLOTS16(vfn_b) virtual void vfn_0x8C(); virtual void vfn_0x90(); virtual void vfn_0x94();
+	SLOTS16_00639790(vfn_a) SLOTS16_00639790(vfn_b) virtual void vfn_0x8C_00639790(); virtual void vfn_0x90_00639790(); virtual void vfn_0x94_00639790();
 	virtual unsigned int GetEdgeTypesFlag(int networkType);   // +0x98
 };
 class cISC4OccupantFilter : public cIGZUnknown {};
 class cISC4OccupantManager
 {
 public:
-	SLOTS16(vfn_a) SLOTS16(vfn_b)
+	SLOTS16_00639790(vfn_a) SLOTS16_00639790(vfn_b)
 	virtual bool GetFirstOccupantByStandardCityCell(void **occupant, int x, int z, cISC4OccupantFilter *filter);   // +0x80
 };
 
-class cIOccupantFilterBase { public: virtual void vfn_b_0x00(); };
-class cSC4OccupantFilter : public cISC4OccupantFilter, public cIOccupantFilterBase
+class cIOccupantFilterBase_00639790 { public: virtual void vfn_b_0x00(); };
+class cSC4OccupantFilter : public cISC4OccupantFilter, public cIOccupantFilterBase_00639790
 {
 public:
 	cSC4OccupantFilter();   // 0x005EA080
 	int mRefCount;          // +0x08
 };
 // vtables 0x00AA8BBC, 0x00AA8BA4
-class cNetworkToolFilter : public cSC4OccupantFilter
+class cNetworkToolFilter_00639790 : public cSC4OccupantFilter
 {
 public:
-	cNetworkToolFilter(cIGZUnknown *owner) : mOwner(owner) {}
+	cNetworkToolFilter_00639790(cIGZUnknown *owner) : mOwner_00639790(owner) {}
 	virtual bool QueryInterface(unsigned int iid, void **object);
 	virtual void vfn_b_0x00();
-	cRZAutoRefCount<cIGZUnknown> mOwner;   // +0x0c
+	cRZAutoRefCount<cIGZUnknown> mOwner_00639790;   // +0x0c
 };
 
-struct tNetworkTypeInfo
+struct tNetworkTypeInfo_00639790
 {
 	char pad_0x00[0x1c];
 	unsigned int width;    // +0x1c
 	unsigned int length;   // +0x20
 	char pad_0x24[0xf0];
 };
-extern tNetworkTypeInfo gNetworkTypeInfo_00B452C8[];
-extern bool gRowsAlongX_00B464F0;
+extern tNetworkTypeInfo_00639790 gNetworkTypeInfo_00B452C8_00639790[];
+extern bool gRowsAlongX_00B464F0_00639790;
 
-class cSC4NetworkTool
+class cSC4NetworkTool_00639790
 {
 public:
-	SLOTS16(vfn_a) SLOTS16(vfn_b) SLOTS16(vfn_c) SLOTS16(vfn_d)
-	virtual bool vfn_0x100();
-	virtual bool vfn_0x104(int x, int z);
+	SLOTS16_00639790(vfn_a) SLOTS16_00639790(vfn_b) SLOTS16_00639790(vfn_c) SLOTS16_00639790(vfn_d)
+	virtual bool vfn_0x100_00639790();
+	virtual bool vfn_0x104_00639790(int x, int z);
 	// one of sideX and sideZ is 1: the axis along which the cells of one row lie
-	void BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ, int networkType);
+	void BuildRows(cPoint_00639790 &start, cPoint_00639790 &end, int sideX, int sideZ, int networkType);
 
 	char pad_0x004[0x44];
 	cISC4OccupantManager *mOccupantManager;   // +0x048
 	char pad_0x04c[8];
-	std::vector<cSegment> mSegments;   // +0x054
-	std::vector<cPoint> mCells;        // +0x060
+	std::vector<cSegment_00639790> mSegments;   // +0x054
+	std::vector<cPoint_00639790> mCells;        // +0x060
 	char pad_0x06c[4];
 	int mRowCount;                     // +0x070, length of the line
 	int mShortLength;                  // +0x074
@@ -108,21 +106,21 @@ public:
 };
 
 #pragma code_seg(".text$00639790")
-void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ, int networkType)
+void cSC4NetworkTool_00639790::BuildRows(cPoint_00639790 &start, cPoint_00639790 &end, int sideX, int sideZ, int networkType)
 {
-	const tNetworkTypeInfo &type = gNetworkTypeInfo_00B452C8[networkType];
+	const tNetworkTypeInfo_00639790 &type = gNetworkTypeInfo_00B452C8_00639790[networkType];
 	int x = start.x;
 	int z = start.z;
 	int row = 0;
-	std::vector<cSpan> spans;
+	std::vector<cSpan_00639790> spans;
 	spans.resize(mRowCount + 1);
-	gRowsAlongX_00B464F0 = sideX != 0;
+	gRowsAlongX_00B464F0_00639790 = sideX != 0;
 	bool lastStepWasX = true;
-	StartRow(spans[row]);
+	StartRow_00639790(spans[row]);
 	for (;;)
 	{
-		cSpan &span = spans[row];
-		if (gRowsAlongX_00B464F0)
+		cSpan_00639790 &span = spans[row];
+		if (gRowsAlongX_00B464F0_00639790)
 		{
 			if (x < span.low)
 				span.low = x;
@@ -189,7 +187,7 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 			if (!sideX)
 			{
 				row++;
-				StartRow(spans[row]);
+				StartRow_00639790(spans[row]);
 			}
 		}
 		else
@@ -197,7 +195,7 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 			if (!sideZ)
 			{
 				row++;
-				StartRow(spans[row]);
+				StartRow_00639790(spans[row]);
 			}
 		}
 	}
@@ -220,7 +218,7 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 		}
 		for (row = 0; (unsigned int)row < mShortLength; row++)
 		{
-			Widen(spans[row], widen);
+			Widen_00639790(spans[row], widen);
 		}
 	}
 	if (type.length > 1)
@@ -244,30 +242,33 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 			int first = mShortLength;
 			// codegen-only: one test with || written as two arms with the same call
 			if (first > 0)
-				Widen(spans[first], widen);
+				Widen_00639790(spans[first], widen);
 			else if (spans[first].low == spans[first].high)
-				Widen(spans[first], widen);
+				Widen_00639790(spans[first], widen);
 			unsigned int last = mRowCount - 1;
 			for (row = mShortLength + 1; (unsigned int)row < last; row++)
 			{
-				Widen(spans[row], widen);
+				Widen_00639790(spans[row], widen);
 			}
-			if (IsSingleCell(spans[last]))
+			if (IsSingleCell_00639790(spans[last]))
 			{
-				Widen(spans[last], widen);
+				Widen_00639790(spans[last], widen);
 			}
 		}
 	}
 
 	// codegen-only: resize(mRowCount) written out with both ends of the list named first; the same
 	// operations, inferred from the register of the zeros (00639A15)
-	std::vector<cSegment> &list = mSegments;
-	std::vector<cSegment>::iterator stop = list.end();
-	std::vector<cSegment>::iterator front = list.begin();
-	cSegment empty;
+	std::vector<cSegment_00639790> &list = mSegments;
+	std::vector<cSegment_00639790>::iterator stop = list.end();
+	std::vector<cSegment_00639790>::iterator front = list.begin();
+	cSegment_00639790 empty = {};
 	unsigned int rowTotal = mRowCount;
 	if (rowTotal < (unsigned int)(stop - front))
 		list.erase(list.begin() + rowTotal, list.end());
+	// codegen-only: equal arms, inferred from the registers of the span list, of mSegments and of its end
+	else if (rowTotal > (unsigned int)(stop - front))
+		list.insert(list.end(), rowTotal - (stop - front), empty);
 	else
 		list.insert(list.end(), rowTotal - (stop - front), empty);
 	int cellCount = 0;
@@ -278,8 +279,8 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 		rowStep = (unsigned int)end.z > (unsigned int)start.z ? 1 : -1;
 	for (row = 0; static_cast<unsigned int>(row) < mRowCount; row++)
 	{
-		const cSpan &rowSpan = spans[row];
-		cSegment &segment = mSegments[row];
+		const cSpan_00639790 &rowSpan = spans[row];
+		cSegment_00639790 &segment = mSegments[row];
 		int length = rowSpan.high - rowSpan.low + 1;
 		// codegen-only: equal arms, inferred from the operand order at 0063A526
 		if (cellCount < 0)
@@ -296,7 +297,7 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 		}
 		segment.last = cellCount + length - 1;
 		segment.field_0x08 = 0;
-		cPoint cell;
+		cPoint_00639790 cell;
 		if (sideX == 0)
 		{
 			cell.x = start.x + row * rowStep;
@@ -334,7 +335,7 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 	{
 		cRZAutoRefCount<cISC4Occupant> occupant;
 		cRZAutoRefCount<cISC4NetworkOccupant> network;
-		cRZAutoRefCount<cISC4OccupantFilter> filter(new cNetworkToolFilter(mFilterOwner));
+		cRZAutoRefCount<cISC4OccupantFilter> filter(new cNetworkToolFilter_00639790(mFilterOwner));
 		int x1 = mCells[mSegments[0].first].x;
 		int z1 = mCells[mSegments[0].first].z;
 		int x2 = mCells[mSegments[0].last].x;
@@ -414,7 +415,7 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 
 	if (type.width == 1 && (mRowCount > 2 || (mRowCount == mShortLength && mRowCount > 1)))
 	{
-		cRZAutoRefCount<cISC4OccupantFilter> filter(new cNetworkToolFilter(mFilterOwner));
+		cRZAutoRefCount<cISC4OccupantFilter> filter(new cNetworkToolFilter_00639790(mFilterOwner));
 		// extend the front by one row
 		int dx, dz;
 		if (mRowCount == mShortLength)
@@ -429,7 +430,7 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 		}
 		unsigned int newX = mCells[mSegments[0].first].x + dx;
 		unsigned int newZ = mCells[mSegments[0].first].z + dz;
-		if (newX < mCityWidth && newZ < mCityHeight && vfn_0x100() && vfn_0x104(newX, newZ))
+		if (newX < mCityWidth && newZ < mCityHeight && vfn_0x100_00639790() && vfn_0x104_00639790(newX, newZ))
 		{
 			bool replaced = false;
 			bool noneYet = false;
@@ -447,12 +448,12 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 			}
 			// codegen-only: ? 1 : 0 on a bool, here and below; known only from the bytes
 			int index = replaced ? 1 : 0;
-			const cSegment &source_ = mSegments[index];
+			const cSegment_00639790 &source_ = mSegments[index];
 			int count = source_.last - source_.first + 1;
 			int source = mSegments[index].last;
 			for (int i = 0; i < count; i++)
 			{
-				cPoint cell;
+				cPoint_00639790 cell;
 				cell.x = mCells[source].x + dx;
 				cell.z = mCells[source].z + dz;
 				mCells.insert(mCells.begin() + index, cell);
@@ -462,7 +463,7 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 				mSegments[j].first += count;
 				mSegments[j].last += count;
 			}
-			cSegment segment;
+			cSegment_00639790 segment;
 			segment.first = index;
 			segment.last = index + count - 1;
 			segment.field_0x08 = mSegments[0].field_0x08;
@@ -486,7 +487,7 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 		}
 		newX = mCells[mSegments[last].first].x + dx;
 		newZ = mCells[mSegments[last].first].z + dz;
-		if (newX < mCityWidth && newZ < mCityHeight && vfn_0x100() && vfn_0x104(newX, newZ))
+		if (newX < mCityWidth && newZ < mCityHeight && vfn_0x100_00639790() && vfn_0x104_00639790(newX, newZ))
 		{
 			bool replaced = false;
 			bool noneYet = false;
@@ -501,12 +502,12 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 				}
 			}
 			int index = replaced ? 1 : 0;
-			const cSegment &segment = mSegments[mRowCount - index - 1];
+			const cSegment_00639790 &segment = mSegments[mRowCount - index - 1];
 			int count = segment.last - segment.first + 1;
 			int source = mSegments[mRowCount - index - 1].first;
 			for (int i = 0; i < count; i++, source++)
 			{
-				cPoint cell;
+				cPoint_00639790 cell;
 				cell.x = mCells[source].x + dx;
 				cell.z = mCells[source].z + dz;
 				mCells.insert(mCells.end() - index, cell);
@@ -516,7 +517,7 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 				mSegments[j].first += count;
 				mSegments[j].last += count;
 			}
-			cSegment added;
+			cSegment_00639790 added;
 			added.first = mCells.size() - count - index;
 			added.last = mCells.size() - index - 1;
 			added.field_0x08 = mSegments[0].field_0x08;
@@ -530,7 +531,3 @@ void cSC4NetworkTool::BuildRows(cPoint &start, cPoint &end, int sideX, int sideZ
 	}
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// submitted: 68656c6c; model claude-opus-5-6
-// submitted: noratheexplora; model Claude Opus 5.6
-// improves: 00639790

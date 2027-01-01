@@ -630,6 +630,8 @@
 /INCLUDE:??_7cMsgHandlerR@@6B@
 /INCLUDE:??_7cNetworkDistanceFilter_00529680@@6BcISC4OccupantFilterCreator_00529680@@@
 /INCLUDE:??_7cNetworkDistanceFilter_00529680@@6BcISC4OccupantFilter_00529680@@@
+/INCLUDE:??_7cNetworkToolFilter_00639790@@6BcIOccupantFilterBase_00639790@@@
+/INCLUDE:??_7cNetworkToolFilter_00639790@@6BcISC4OccupantFilter@@@
 /INCLUDE:??_7cNotificationWinProc_0078E2F0@@6B@
 /INCLUDE:??_7cNotifierF31@@6B@
 /INCLUDE:??_7cNullDevice7@nSGLDX7@@6B@
@@ -2028,6 +2030,7 @@
 /INCLUDE:??_C@_04FAMPHMKI@Road?$AA@
 /INCLUDE:??_C@_04FBNLNEOH@1?f?$JM?$II?$AA@
 /INCLUDE:??_C@_04FCALPBIM@?4vxd?$AA@
+/INCLUDE:??_C@_04FCIJFPNK@?$CFllu?$AA@
 /INCLUDE:??_C@_04FDHHPOAL@?1PRE?$AA@
 /INCLUDE:??_C@_04FEDKBIAK@Year?$AA@
 /INCLUDE:??_C@_04FFDKOPDH@Luty?$AA@
@@ -2233,7 +2236,3 @@
 /INCLUDE:??_C@_04OHLPDOFO@Fire?$AA@
 /INCLUDE:??_C@_04OIHHNFHN@cube?$AA@
 /INCLUDE:??_C@_04OJAKJOIH@quad?$AA@
-/INCLUDE:??_C@_04OKGDLNCL@NONE?$AA@
-/INCLUDE:??_C@_04OKOFBOPB@Time?$AA@
-/INCLUDE:??_C@_04OKPNOAGJ@aura?$AA@
-/INCLUDE:??_C@_04ONCODEJK@9?l?$JL?$JE?$AA@
