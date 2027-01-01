@@ -11,13 +11,14 @@ struct cS3DTransform;
 class cSC4PickContext;
 class SC4DrawContext;
 
-// What GetDrawAttributes returns: 20 bytes. 0x007C9320 reads the second byte; its name is ours.
+// What GetDrawAttributes returns: 20 bytes. 0x007C9320 reads the second byte; 0x0061B750 sets flags and opacity. The names of the members are ours.
 class SC4DrawAttributes
 {
 public:
-	char field_0x00;
+	uint8_t flags;      // 2: drawn with opacity
 	char transparent;
-	char pad_0x02[18];
+	char pad_0x02[14];
+	float opacity;      // +0x10, 1 when the bit is not set
 };
 
 class cIS3DModelInstance : public cIGZUnknown

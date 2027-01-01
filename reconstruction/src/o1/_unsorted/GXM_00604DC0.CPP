@@ -1,20 +1,9 @@
 // flags: o1
-#include "gzcom.h"
-
-struct cThing_00604DC0
-{
-    uint8_t pad0[0x104];
-    uint8_t field;
-
-    uint32_t Get();
-};
+#include "cSC4NetworkOccupant.h"
 
 #pragma code_seg(".text$00604DC0")
-uint32_t cThing_00604DC0::Get()
+uint8_t cSC4NetworkOccupant::GetRotation() const
 {
-    uint32_t result = 0;
-    result = field;
-    result &= 0x7f;
-    return result;
+	return rotationAndFlip & 0x7f;
 }
 #pragma code_seg()
