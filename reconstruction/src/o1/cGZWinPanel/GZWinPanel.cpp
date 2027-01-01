@@ -211,7 +211,7 @@ bool cGZWinPanel::Shutdown()
 }
 
 #pragma code_seg(".text$009C23FD")
-bool cGZWinPanel::SetBackBMP(cIGZBuffer *newBmp)
+bool cGZWinPanel::SetBackground(cIGZBuffer *newBmp)
 {
 	if (bmp)
 	{
@@ -224,7 +224,7 @@ bool cGZWinPanel::SetBackBMP(cIGZBuffer *newBmp)
 }
 
 #pragma code_seg(".text$009C2422")
-cIGZWin *cGZWinPanel::AddEdit(const cRZRect *area)
+cIGZWin *cGZWinPanel::AddListBox(const cRZRect *area)
 {
 	cClass00000598 *p = new cClass00000598(0);
 	p->SetID((uint32_t)p);
@@ -253,7 +253,7 @@ cIGZWin *cGZWinPanel::AddBMP(const cRZRect *area, cIGZBuffer *buffer)
 }
 
 #pragma code_seg(".text$009C2594")
-cIGZWin *cGZWinPanel::AddWindow59B(const cRZRect *area, uint32_t a)
+cIGZWin *cGZWinPanel::AddCombo(const cRZRect *area, uint32_t a)
 {
 	cClass0000059B *p = new cClass0000059B(a);
 	p->SetID((uint32_t)p);
@@ -301,7 +301,7 @@ cIGZWin *cGZWinPanel::AddSlider(const cRZRect *area, int32_t minValue, int32_t m
 }
 
 #pragma code_seg(".text$009C2732")
-cIGZWin *cGZWinPanel::AddScrollbar(const cRZRect *area, int32_t minValue, int32_t maxValue, int32_t value, int32_t direction)
+cIGZWin *cGZWinPanel::Scrollbar(const cRZRect *area, int32_t minValue, int32_t maxValue, int32_t value, int32_t direction)
 {
 	cIGZWinScrollbar *bar = RZGetFontService()->CreateScrollbar(0, direction, minValue, maxValue, value);
 	if (!bar)
@@ -329,7 +329,7 @@ cIGZWin *cGZWinPanel::AddSpinner(const cRZRect *area, int32_t minValue, int32_t 
 }
 
 #pragma code_seg(".text$009C2815")
-cIGZWin *cGZWinPanel::AddLabel(const cRZRect *area, cIGZString const &caption, uint32_t alignment, bool transparent)
+cIGZWin *cGZWinPanel::AddText(const cRZRect *area, cIGZString const &caption, uint32_t alignment, bool transparent)
 {
 	cIGZFontService *mgr = RZGetFontService();
 	if (mgr)
@@ -358,7 +358,7 @@ cIGZWin *cGZWinPanel::AddLabel(const cRZRect *area, cIGZString const &caption, u
 }
 
 #pragma code_seg(".text$009C29C0")
-cIGZWin *cGZWinPanel::AddButtonStyle4(const cRZRect *area, cIGZString const &caption)
+cIGZWin *cGZWinPanel::AddCheck(const cRZRect *area, cIGZString const &caption)
 {
 	cIGZFontService *mgr = RZGetFontService();
 	if (mgr)
@@ -377,7 +377,7 @@ cIGZWin *cGZWinPanel::AddButtonStyle4(const cRZRect *area, cIGZString const &cap
 }
 
 #pragma code_seg(".text$009C2A2D")
-cIGZWin *cGZWinPanel::AddOptGrp(const cRZRect *area, cIGZString const &caption)
+cIGZWin *cGZWinPanel::AddOptionGroup(const cRZRect *area, cIGZString const &caption)
 {
 	cIGZFontService *mgr = RZGetFontService();
 	if (mgr)
@@ -396,7 +396,7 @@ cIGZWin *cGZWinPanel::AddOptGrp(const cRZRect *area, cIGZString const &caption)
 }
 
 #pragma code_seg(".text$009C2A97")
-cIGZWin *cGZWinPanel::AddA(const cRZRect *area)
+cIGZWin *cGZWinPanel::AddLineGraph(const cRZRect *area)
 {
 	cClassA *p = new cClassA;
 	p->SetArea(area->left, area->top, area->right, area->bottom);
@@ -405,7 +405,7 @@ cIGZWin *cGZWinPanel::AddA(const cRZRect *area)
 }
 
 #pragma code_seg(".text$009C2AE3")
-cIGZWin *cGZWinPanel::AddB(const cRZRect *area)
+cIGZWin *cGZWinPanel::AddBarGraph(const cRZRect *area)
 {
 	cClassB *p = new cClassB;
 	p->SetArea(area->left, area->top, area->right, area->bottom);
@@ -414,7 +414,7 @@ cIGZWin *cGZWinPanel::AddB(const cRZRect *area)
 }
 
 #pragma code_seg(".text$009C2B2F")
-cIGZWin *cGZWinPanel::AddC(const cRZRect *area)
+cIGZWin *cGZWinPanel::AddScatterGraph(const cRZRect *area)
 {
 	cClassC *p = new cClassC;
 	p->SetArea(area->left, area->top, area->right, area->bottom);

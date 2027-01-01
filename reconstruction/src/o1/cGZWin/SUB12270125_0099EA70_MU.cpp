@@ -94,7 +94,7 @@ bool cGZWin::PrivateBuffer(bool value)
 		if (SetSurfaceSize(area.Width(), area.Height()))
 		{
 			if (GetFlag(0x20000))
-				SetSurfaceEffect(true);
+				set_private_buffer_transparency(true);
 			SetArea(area.left, area.top, area.right, area.bottom);
 			result = true;
 		}
@@ -141,7 +141,7 @@ bool cGZWin::PrivateBuffer(bool value)
 		result = true;
 finish:
 	SetBufferToDrawToRecursive();
-	UpdateChildVisibility(GetFlag(1));
+	child_private_buffers(GetFlag(1));
 	InvalidateSelfAndParents();
 	return result;
 }

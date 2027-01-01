@@ -192,7 +192,7 @@ bool cGZWinOptGrp::OptBtnDelete(uint32_t id)
 		ChildDelete(win);
 		if (value == id)
 			value = 0;
-		InvalidateParentChain();
+		InvalidateAllParents();
 		return true;
 	}
 	return false;

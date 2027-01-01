@@ -24,7 +24,7 @@ bool cGZWinGrid::AddScrollBar(bool vertical, bool horizontal)
 			}
 			cIGZWin *focused = GetFocus();
 			ChildAdd(scrollBarV->AsIGZWin());
-			FocusWindow(focused);
+			SetFocusTo(focused);
 		}
 		else
 			ClearFlag(4);
@@ -44,7 +44,7 @@ bool cGZWinGrid::AddScrollBar(bool vertical, bool horizontal)
 			}
 			cIGZWin *focused = GetFocus();
 			ChildAdd(scrollBarH->AsIGZWin());
-			FocusWindow(focused);
+			SetFocusTo(focused);
 		}
 		else
 			ClearFlag(2);

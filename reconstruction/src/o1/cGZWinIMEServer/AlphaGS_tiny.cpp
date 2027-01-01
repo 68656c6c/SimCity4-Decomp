@@ -1,5 +1,6 @@
 // flags: o1
-// Tiny accessors of the framework window classes in 0x993600-0x997620 (names inferred). The
+// Tiny accessors of the framework window classes in 0x993600-0x997620 (names inferred,
+// except AddRef, Release, the three ...WinEnabled and SetDoubleClickTimeMilliseconds). The
 // fields are addressed by offset: each function belongs to a different class.
 typedef unsigned int uint32_t;
 typedef unsigned char uint8_t;
@@ -16,12 +17,12 @@ class Tiny
 public:
 	virtual void V0(); virtual void V1(); virtual void V2(); virtual void V3();
 	virtual void Slot4();
-	uint32_t AddRef993645();
+	uint32_t AddRef();
 	void Refresh99364C();
 	uint8_t Get993660();
-	void Set993664(uint8_t v);
-	uint8_t Get993673();
-	void Set993677(uint8_t v);
+	void SetCompositionWinEnabled(uint8_t v);
+	uint8_t GetCandidateListWinEnabled();
+	void SetCandidateListWinEnabled(uint8_t v);
 	uint32_t Get993785();
 	uint32_t Get993797();
 	bool Test993858(uint32_t mask);
@@ -30,7 +31,7 @@ public:
 	uint32_t Get993946();
 	uint32_t Release9939AC();
 	void Refresh9935B6();
-	uint32_t Release993B0C();
+	uint32_t Release();
 	uint32_t Get9944F2();
 	uint32_t Get9949E4();
 	int Width994A39();
@@ -43,7 +44,7 @@ public:
 	uint32_t Get994EE4();
 	int Count994FF2();
 	uint8_t Get995E67();
-	void Set996D48(uint32_t v);
+	void SetDoubleClickTimeMilliseconds(uint32_t v);
 	char unknown_0x04[0x4]; int field_0x08; int field_0x0c; char unknown_0x10[0x10]; uint32_t field_0x20; uint32_t field_0x24;
 	char unknown_0x28[0x1]; uint8_t field_0x29; char unknown_0x2a[0x6]; int field_0x30; int field_0x34; char unknown_0x38[0x18];
 	uint8_t field_0x50; char unknown_0x51[0xb]; uint8_t field_0x5c; char unknown_0x5d[0x1b]; uint32_t field_0x78; char unknown_0x7c[0x18];
@@ -53,7 +54,7 @@ public:
 };
 
 #pragma code_seg(".text$00993645")
-uint32_t Tiny::AddRef993645() { return ++field_0x24; }
+uint32_t Tiny::AddRef() { return ++field_0x24; }
 #pragma code_seg(".text$0099364C")
 void Tiny::Refresh99364C()
 {
@@ -63,15 +64,15 @@ void Tiny::Refresh99364C()
 #pragma code_seg(".text$00993660")
 uint8_t Tiny::Get993660() { return field_0x50; }
 #pragma code_seg(".text$00993664")
-void Tiny::Set993664(uint8_t v)
+void Tiny::SetCompositionWinEnabled(uint8_t v)
 {
 	if (field_0x50 != v)
 		field_0x50 = v;
 }
 #pragma code_seg(".text$00993673")
-uint8_t Tiny::Get993673() { return field_0x5c; }
+uint8_t Tiny::GetCandidateListWinEnabled() { return field_0x5c; }
 #pragma code_seg(".text$00993677")
-void Tiny::Set993677(uint8_t v)
+void Tiny::SetCandidateListWinEnabled(uint8_t v)
 {
 	if (field_0x5c != v)
 		field_0x5c = v;
@@ -97,7 +98,7 @@ uint32_t Tiny::Release9939AC()
 	return 0;
 }
 #pragma code_seg(".text$00993B0C")
-uint32_t Tiny::Release993B0C()
+uint32_t Tiny::Release()
 {
 	if (field_0x24 > 1)
 		return --field_0x24;
@@ -129,5 +130,5 @@ int Tiny::Count994FF2() { return (field_0x34 - field_0x30) >> 2; }
 #pragma code_seg(".text$00995E67")
 uint8_t Tiny::Get995E67() { return field_0x29; }
 #pragma code_seg(".text$00996D48")
-void Tiny::Set996D48(uint32_t v) { field_0x78 = v; }
+void Tiny::SetDoubleClickTimeMilliseconds(uint32_t v) { field_0x78 = v; }
 #pragma code_seg()

@@ -177,7 +177,7 @@ struct cStrTmp_009C251E
 };
 
 #pragma code_seg(".text$009C251E")
-cIGZWin *cGZWinPanel::AddButton(const cRZRect *area, cIGZString const &caption)
+cIGZWin *cGZWinPanel::AddBtn(const cRZRect *area, cIGZString const &caption)
 {
     cIGZWinBtn *btn = RZGetFontService()->CreateButton5(0, caption, 0, 0, 0);
     if (!btn)

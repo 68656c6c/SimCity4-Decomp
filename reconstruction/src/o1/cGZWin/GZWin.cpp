@@ -67,7 +67,7 @@ uint32_t cGZWin::Release()
 }
 
 #pragma code_seg(".text$0099B7BD")
-void cGZWin::InvalidateParentChain()
+void cGZWin::InvalidateAllParents()
 {
 	for (cIGZWin *win = GetParentWin(); win; win = win->GetParentWin())
 	{
@@ -181,7 +181,7 @@ bool cGZWin::IsWinInParentChain(cIGZWin *win)
 }
 
 #pragma code_seg(".text$0099B94A")
-cGZWinChildList *cGZWin::LockChildren()
+cGZWinChildList *cGZWin::lock_child_list_read()
 {
 	cGZWinChildList *list = childList;
 	list->lockCount++;
@@ -233,7 +233,7 @@ bool cGZWin::Plot()
 }
 
 #pragma code_seg(".text$0099BA92")
-bool cGZWin::SetSurfaceEffect(bool enable)
+bool cGZWin::set_private_buffer_transparency(bool enable)
 {
 	if (!surface)
 		return false;
@@ -558,7 +558,7 @@ void cGZWin::InvalidateSelfAndParents()
 {
 	InvalidateSelf();
 	if (!GetFlag(0x8000000))
-		InvalidateParentChain();
+		InvalidateAllParents();
 }
 
 #pragma code_seg(".text$0099BEF9")
@@ -823,7 +823,7 @@ bool cGZWin::IsPointInWindowScreenCoordinates(int32_t x, int32_t y)
 }
 
 #pragma code_seg(".text$0099C9DF")
-bool cGZWin::FocusWindow(cIGZWin *win)
+bool cGZWin::SetFocusTo(cIGZWin *win)
 {
 	if (winMgr->IsWindowValid(win))
 	{
@@ -874,7 +874,7 @@ void cGZWin::GetShadeColor(cRZColor &color)
 }
 
 #pragma code_seg(".text$0099CAAD")
-void cGZWin::Fade(uint32_t target, int32_t period)
+void cGZWin::set_fade_state(uint32_t target, int32_t period)
 {
 	if ((flags & 0x20) && (flags & 0x10000))
 	{
@@ -984,7 +984,7 @@ bool cGZWin::DoMessage(cGZMessage &msg)
 bool cGZWin::GZOnSetFocus(cIGZWin *lostFocus)
 {
 	if (!GetFlag(1))
-		FocusWindow(notificationTarget);
+		SetFocusTo(notificationTarget);
 	return false;
 }
 
@@ -1052,7 +1052,7 @@ void cGZWin::ShowWindow()
 	{
 		SetFlag(1, true);
 		if (GetFlag(0x20))
-			Fade(0, fadeA);
+			set_fade_state(0, fadeA);
 	}
 }
 
@@ -1063,7 +1063,7 @@ void cGZWin::HideWindow()
 	{
 		SetFlag(1, false);
 		if (GetFlag(0x20))
-			Fade(0xFF, 0);
+			set_fade_state(0xFF, 0);
 	}
 }
 
@@ -1117,7 +1117,7 @@ bool cGZWin::GetParam(uint32_t key, cIGZVariant **variant)
 }
 
 #pragma code_seg(".text$0099D3D2")
-void cGZWin::UnlockChildren(cGZWinChildList *list)
+void cGZWin::unlock_child_list_read(cGZWinChildList *list)
 {
 	if (--list->lockCount == 0 && childList != list)
 	{
@@ -1137,7 +1137,7 @@ void cGZWin::SetBufferToDrawToRecursive()
 	ChildIterator end = list->children.end();
 	for (ChildIterator it = list->children.begin(); it != end; ++it)
 		(*it)->SetBufferToDrawToRecursive();
-	UnlockChildren(list);
+	unlock_child_list_read(list);
 }
 
 #pragma code_seg(".text$0099D5B7")
@@ -1149,7 +1149,7 @@ void cGZWin::SetAreaToDrawToRecursive()
 	ChildIterator end = list->children.end();
 	for (ChildIterator it = list->children.begin(); it != end; ++it)
 		(*it)->SetAreaToDrawToRecursive();
-	UnlockChildren(list);
+	unlock_child_list_read(list);
 }
 
 #pragma code_seg(".text$0099D5F0")
@@ -1168,12 +1168,12 @@ cIGZWin *cGZWin::IsChildKeyEquivalent(uint32_t key, uint32_t modifiers)
 			break;
 		}
 	}
-	UnlockChildren(list);
+	unlock_child_list_read(list);
 	return result;
 }
 
 #pragma code_seg(".text$0099D645")
-bool cGZWin::UpdateChildVisibility(bool visible)
+bool cGZWin::child_private_buffers(bool visible)
 {
 	bool failed = false;
 	cGZWinChildList *list = childList;
@@ -1189,17 +1189,17 @@ bool cGZWin::UpdateChildVisibility(bool visible)
 				if (child->IsVisible())
 					failed |= !child->PrivateBuffer(true);
 				else
-					static_cast<cGZWin *>(child)->UpdateChildVisibility(false);
+					static_cast<cGZWin *>(child)->child_private_buffers(false);
 			}
 			else
 				failed |= !child->PrivateBuffer(false);
 		}
 		else
-			static_cast<cGZWin *>(child)->UpdateChildVisibility(visible);
+			static_cast<cGZWin *>(child)->child_private_buffers(visible);
 		if (visible)
 			child->GZWinMoveTo(child->GetL(), child->GetT());
 	}
-	UnlockChildren(list);
+	unlock_child_list_read(list);
 	return !failed;
 }
 
@@ -1214,7 +1214,7 @@ bool cGZWin::EnumChildren(uint32_t iid, EnumChildrenCallback callback, void *con
 	ChildIterator it = list->children.begin();
 	if (it == end)
 	{
-		UnlockChildren(list);
+		unlock_child_list_read(list);
 		return false;
 	}
 	uint32_t failures = 0;
@@ -1235,7 +1235,7 @@ bool cGZWin::EnumChildren(uint32_t iid, EnumChildrenCallback callback, void *con
 		++it;
 	}
 	while (it != end);
-	UnlockChildren(list);
+	unlock_child_list_read(list);
 	return failures == 0;
 }
 
@@ -1294,9 +1294,9 @@ uint32_t cGZWin::SetFlag(uint32_t flag, bool value)
 		if (GetFlag(0x10000))
 			PrivateBuffer(value);
 		else
-			UpdateChildVisibility(value);
+			child_private_buffers(value);
 		if (!value && winMgr->GZGetFocus() == this)
-			FocusWindow(notificationTarget);
+			SetFocusTo(notificationTarget);
 		if (parent)
 			parent->InvalidateSelfAndParents();
 		flags &= ~0x400000;
@@ -1307,14 +1307,14 @@ uint32_t cGZWin::SetFlag(uint32_t flag, bool value)
 			if (IsMouseCaptured())
 				ReleaseMouse();
 			if (winMgr->GZGetFocus() == this)
-				FocusWindow(notificationTarget);
+				SetFocusTo(notificationTarget);
 		}
 		break;
 	case 0x20:
 		if (value)
-			Fade(0, fadeA);
+			set_fade_state(0, fadeA);
 		else
-			Fade(0xFF, 0);
+			set_fade_state(0xFF, 0);
 		break;
 	case 0x10000:
 		if (value && IsVisible())
@@ -1325,7 +1325,7 @@ uint32_t cGZWin::SetFlag(uint32_t flag, bool value)
 	case 0x20000:
 		if (GetFlag(0x10000))
 		{
-			SetSurfaceEffect(value);
+			set_private_buffer_transparency(value);
 			InvalidateSelfAndParents();
 		}
 		break;
@@ -1349,7 +1349,7 @@ void cGZWin::CalcAbsoluteArea()
 	ChildIterator end = list->children.end();
 	for (ChildIterator it = list->children.begin(); it != end; ++it)
 		(*it)->CalcAbsoluteArea();
-	UnlockChildren(list);
+	unlock_child_list_read(list);
 }
 
 #pragma code_seg(".text$0099DD6F")
@@ -1363,7 +1363,7 @@ bool cGZWin::ChildDeleteAll()
 		list->lockCount++;
 		if (!list->children.empty())
 			child = list->children.front();
-		UnlockChildren(list);
+		unlock_child_list_read(list);
 		if (!child)
 			break;
 		failed |= !winMgr->DestroyWindow(child);
@@ -1377,7 +1377,7 @@ int32_t cGZWin::GetChildCount()
 	cGZWinChildList *list = childList;
 	list->lockCount++;
 	int32_t count = list->children.size();
-	UnlockChildren(list);
+	unlock_child_list_read(list);
 	return count;
 }
 
@@ -1391,7 +1391,7 @@ bool cGZWin::ChildExists(cIGZWin *win)
 		ChildConstIterator first = list->children.begin();
 		ChildConstIterator last = list->children.end();
 		bool found = std::find(first, last, win) != last;
-		UnlockChildren(list);
+		unlock_child_list_read(list);
 		if (found)
 			return true;
 	}
@@ -1413,7 +1413,7 @@ bool cGZWin::ChildExists(uint32_t id)
 			break;
 		}
 	}
-	UnlockChildren(list);
+	unlock_child_list_read(list);
 	return found;
 }
 
@@ -1433,7 +1433,7 @@ cIGZWin *cGZWin::GetChildWindowFromID(uint32_t id)
 			break;
 		}
 	}
-	UnlockChildren(list);
+	unlock_child_list_read(list);
 	return result;
 }
 
@@ -1450,7 +1450,7 @@ cIGZWin *cGZWin::GetChildWindowFromIDRecursive(uint32_t id)
 		if (result)
 			break;
 	}
-	UnlockChildren(list);
+	unlock_child_list_read(list);
 	if (!result && GetID() == id)
 		result = this;
 	return result;
@@ -1473,7 +1473,7 @@ cIGZWin *cGZWin::GetChildWindowFromPoint(int32_t x, int32_t z)
 				break;
 		}
 	}
-	UnlockChildren(list);
+	unlock_child_list_read(list);
 	if (!result && IsPointInWindowScreenCoordinates(x, z))
 		result = this;
 	return result;
@@ -1496,7 +1496,7 @@ cIGZWin *cGZWin::GetChildWindowFromCursorPoint(int32_t x, int32_t z)
 				break;
 		}
 	}
-	UnlockChildren(list);
+	unlock_child_list_read(list);
 	if (!result && IsPointInWindowScreenCoordinates(x, z))
 		result = this;
 	return result;
@@ -1521,7 +1521,7 @@ bool cGZWin::IsWinInChildChain(cIGZWin *win)
 		if (found)
 			break;
 	}
-	UnlockChildren(list);
+	unlock_child_list_read(list);
 	return found;
 }
 
@@ -1589,7 +1589,7 @@ bool cGZWin::AddChild(cIGZWin *win)
 		ChildConstIterator first = list->children.begin();
 		ChildConstIterator last = list->children.end();
 		bool found = std::find(first, last, win) != last;
-		UnlockChildren(list);
+		unlock_child_list_read(list);
 		if (found)
 			return false;
 	}
@@ -1637,7 +1637,7 @@ bool cGZWin::ChildToFront(cIGZWin *win)
 	ChildConstIterator last = list->children.end();
 	ChildConstIterator it = std::find(ChildConstIterator(list->children.begin()), last, win);
 	bool atFront = it == ChildConstIterator(list->children.begin());
-	UnlockChildren(list);
+	unlock_child_list_read(list);
 	if (it == last)
 		return false;
 	if (GetParentWin())

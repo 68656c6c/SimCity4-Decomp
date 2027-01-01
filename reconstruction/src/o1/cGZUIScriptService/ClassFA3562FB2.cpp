@@ -1,8 +1,9 @@
 // flags: o1
 // cClassFA3562FB (class ID 0xFA3562FB, constructor 0x0094B400, 0x60 bytes;
-// name not known): a framework object with five small interfaces (+0 .. +0x10)
+// cGZUIScriptService in the Mac editions): a framework object with five small interfaces (+0 .. +0x10)
 // and a cRZSystemService base (+0x14). It binds to a DOM-like object (class
-// 0xBA2E7953) and keeps a queue of targets. All names are inferred.
+// 0xBA2E7953) and keeps a queue of targets. The methods of the interfaces have their
+// original names, except Call, GetRef5C and S5; the rest is inferred.
 #include <string>
 #include "gzcom.h"
 #include "cRZUnknown.h"
@@ -87,26 +88,26 @@ public:
 
 	// cIFA0
 	virtual bool Call(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e);   // 0x0094B08B
-	virtual cIGZUnknown *Get(const cKey3 *key, uint32_t x, uint32_t y);              // 0x0094B210
-	virtual cIGZUnknown *M5(const cKey3 *k);   // 0x0094BA22
-	virtual cIGZUnknown *M6(const cKey3 *k);   // 0x0094BA51
-	virtual cIGZUnknown *M7(const cKey3 *k);   // 0x0094BA80
-	virtual cIDom *GetDom();                   // 0x0094BAAF
+	virtual cIGZUnknown *CreateWindowFromScript(const cKey3 *key, uint32_t x, uint32_t y);   // 0x0094B210
+	virtual cIGZUnknown *ExecuteScriptString(const cKey3 *k);   // 0x0094BA22
+	virtual cIGZUnknown *ExecuteScriptFile(const cKey3 *k);   // 0x0094BA51
+	virtual cIGZUnknown *ExecuteScriptResource(const cKey3 *k);   // 0x0094BA80
+	virtual cIDom *GetScriptInterpreter();     // 0x0094BAAF
 	virtual cIGZUnknown *GetRef5C();           // 0x009D41AD
-	virtual void SetRef5C(cIGZUnknown *p);     // 0x0094B0C7
+	virtual void SetResourceFactory(cIGZUnknown *p);   // 0x0094B0C7
 	// cIFA1
-	virtual bool Init(uint32_t arg);           // 0x0094B676
-	virtual bool SetRef58(cIGZUnknown *p);     // 0x0094B0F3
+	virtual bool SetLegacyParent(uint32_t arg);   // 0x0094B676
+	virtual bool SetLegacyWinProc(cIGZUnknown *p);   // 0x0094B0F3
 	// cIFA2
-	virtual bool Attach(cIGZUnknown *p);                  // 0x0094B19D
-	virtual bool Detach2(cIGZUnknown *p, bool flag);      // 0x0094B55D
+	virtual bool ScriptBegin(cIGZUnknown *p);             // 0x0094B19D
+	virtual bool ScriptEnd(cIGZUnknown *p, bool flag);    // 0x0094B55D
 	virtual bool S5(uint32_t a, uint32_t b);              // 0x0092B33A
 	// cIFA3
-	virtual bool Bind(cIGZUnknown *p, uint32_t clsid);    // 0x0094B364
-	virtual bool Detach(cIGZUnknown *p, void *unused);    // 0x0094B1F4
+	virtual bool BeginExecuteTag(cIGZUnknown *p, uint32_t clsid);   // 0x0094B364
+	virtual bool EndExecuteTag(cIGZUnknown *p, void *unused);   // 0x0094B1F4
 	virtual bool S5(uint32_t a, uint32_t b, uint32_t c);  // 0x0092973B
 	// cIFA4
-	virtual bool Event(cIGZUnknown *target, uint32_t op, cPropBag *bag);   // 0x0094BABC
+	virtual bool ScriptTag(cIGZUnknown *target, uint32_t op, cPropBag *bag);   // 0x0094BABC
 
 	bool EnsureDom();          // 0x0094B73A
 	cIGZUnknown *Front();      // 0x0094B354
@@ -148,7 +149,7 @@ bool cClassFA3562FB::Init()
 bool cClassFA3562FB::Call(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e)
 {
 	bool r = false;
-	cIRun *o = (cIRun *)Get((const cKey3 *)a, b, c);
+	cIRun *o = (cIRun *)CreateWindowFromScript((const cKey3 *)a, b, c);
 	if (o)
 	{
 		if (o->Run(d, e))
@@ -158,7 +159,7 @@ bool cClassFA3562FB::Call(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32
 	return r;
 }
 #pragma code_seg(".text$0094B0C7")
-void cClassFA3562FB::SetRef5C(cIGZUnknown *p)
+void cClassFA3562FB::SetResourceFactory(cIGZUnknown *p)
 {
 	if (p != r5c)
 	{
@@ -170,7 +171,7 @@ void cClassFA3562FB::SetRef5C(cIGZUnknown *p)
 	}
 }
 #pragma code_seg(".text$0094B0F3")
-bool cClassFA3562FB::SetRef58(cIGZUnknown *p)
+bool cClassFA3562FB::SetLegacyWinProc(cIGZUnknown *p)
 {
 	cIGZUnknown *old = r58;
 	if (p != old)
@@ -223,7 +224,7 @@ uint32_t cClassFA3562FB::Release()
 	return cRZSystemService::Release();
 }
 #pragma code_seg(".text$0094B19D")
-bool cClassFA3562FB::Attach(cIGZUnknown *p)
+bool cClassFA3562FB::ScriptBegin(cIGZUnknown *p)
 {
 	if (!flag3c)
 	{
@@ -234,7 +235,7 @@ bool cClassFA3562FB::Attach(cIGZUnknown *p)
 	return r;
 }
 #pragma code_seg(".text$0094B1F4")
-bool cClassFA3562FB::Detach(cIGZUnknown *p, void *unused)
+bool cClassFA3562FB::EndExecuteTag(cIGZUnknown *p, void *unused)
 {
 	if (flag48)
 	{
@@ -251,7 +252,7 @@ cIGZUnknown *cClassFA3562FB::Front()
 	return 0;
 }
 #pragma code_seg(".text$0094B364")
-bool cClassFA3562FB::Bind(cIGZUnknown *p, uint32_t clsid)
+bool cClassFA3562FB::BeginExecuteTag(cIGZUnknown *p, uint32_t clsid)
 {
 	id4c = clsid;
 	if (r54)
@@ -288,7 +289,7 @@ bool cClassFA3562FB::PopTarget()
 	return false;
 }
 #pragma code_seg(".text$0094B55D")
-bool cClassFA3562FB::Detach2(cIGZUnknown *p, bool flag)
+bool cClassFA3562FB::ScriptEnd(cIGZUnknown *p, bool flag)
 {
 	if (!flag)
 	{
@@ -371,7 +372,7 @@ bool cClassFA3562FB::ReleasePending()
 	return true;
 }
 #pragma code_seg(".text$0094B676")
-bool cClassFA3562FB::Init(uint32_t arg)
+bool cClassFA3562FB::SetLegacyParent(uint32_t arg)
 {
 	cIGZUnknown *o = 0;
 	if (GZCOM()->GetClassObject(0xfa450242, 0x1a356083, (void **)&o))
@@ -430,7 +431,7 @@ bool cClassFA3562FB::EnsureDom()
 	return dom != 0;
 }
 #pragma code_seg(".text$0094BA22")
-cIGZUnknown *cClassFA3562FB::M5(const cKey3 *k)
+cIGZUnknown *cClassFA3562FB::ExecuteScriptString(const cKey3 *k)
 {
 	if (EnsureDom())
 	{
@@ -442,7 +443,7 @@ cIGZUnknown *cClassFA3562FB::M5(const cKey3 *k)
 	return r;
 }
 #pragma code_seg(".text$0094BA51")
-cIGZUnknown *cClassFA3562FB::M6(const cKey3 *k)
+cIGZUnknown *cClassFA3562FB::ExecuteScriptFile(const cKey3 *k)
 {
 	if (EnsureDom())
 	{
@@ -454,7 +455,7 @@ cIGZUnknown *cClassFA3562FB::M6(const cKey3 *k)
 	return r;
 }
 #pragma code_seg(".text$0094BA80")
-cIGZUnknown *cClassFA3562FB::M7(const cKey3 *k)
+cIGZUnknown *cClassFA3562FB::ExecuteScriptResource(const cKey3 *k)
 {
 	if (EnsureDom())
 	{
@@ -466,7 +467,7 @@ cIGZUnknown *cClassFA3562FB::M7(const cKey3 *k)
 	return r;
 }
 #pragma code_seg(".text$0094BAAF")
-cIDom *cClassFA3562FB::GetDom()
+cIDom *cClassFA3562FB::GetScriptInterpreter()
 {
 	EnsureDom();
 	return dom;

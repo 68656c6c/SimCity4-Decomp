@@ -30,7 +30,7 @@ bool cGZWinOptGrp::get_min_max_info_auto(cRZRect &info)
 	}
 	int32_t y = firstY;
 	int32_t x = gutterX;
-	cGZWinChildList *list = LockChildren();
+	cGZWinChildList *list = lock_child_list_read();
 	std::list<cIGZWin *>::reverse_iterator it = list->children.rbegin();
 	std::list<cIGZWin *>::reverse_iterator last = list->children.rend();
 	while (it != last)
@@ -56,7 +56,7 @@ bool cGZWinOptGrp::get_min_max_info_auto(cRZRect &info)
 		}
 		++it;
 	}
-	UnlockChildren(list);
+	unlock_child_list_read(list);
 	info.left += gutterX;
 	info.top += gutterY;
 	return true;

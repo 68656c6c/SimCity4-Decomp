@@ -31,6 +31,20 @@ typedef cRZSysServPtrGame<cIGZDrawSystem, 0x4B2EA3B3, 0xEB2EA3CB> cSurfaceFactor
 // ---- nsGZWinUtils (named after the Mac build): helpers that find a child
 // window by ID and change one thing on it.
 
+namespace nsGZWinUtils
+{
+	bool __cdecl SetWindowVisible(cIGZWin *win, uint32_t id, bool visible, bool invalidate);
+	bool __cdecl GetWindowVisible(cIGZWin *win, uint32_t id);
+	bool __cdecl SetWindowEnabled(cIGZWin *win, uint32_t id, bool enabled);
+	bool __cdecl SetWindowCaption(cIGZWin *win, uint32_t id, cIGZString *caption);
+	bool __cdecl SetWindowNotificationTargetRecursive(cIGZWin *win, cIGZWin *target);
+	bool __cdecl SetButtonToggleState(cIGZWin *win, uint32_t id, bool on);
+	bool __cdecl GetButtonToggleState(cIGZWin *win, uint32_t id);
+	void __cdecl ExcludeButtonByRange(cIGZWin *win, uint32_t first, uint32_t count, uint32_t selected);
+	bool __cdecl SetEditText(cIGZWin *win, uint32_t id, cIGZString *text);
+	bool __cdecl SetSpinnerValue(cIGZWin *win, uint32_t id, int32_t value);
+}
+
 class cIGZWinBtnT : public cIGZUnknown
 {
 public:
@@ -40,6 +54,7 @@ public:
 	virtual bool IsOn() = 0;     // slot 8
 };
 
+// (the text edit, IID 0x231A1C57: cIGZWinTextEdit; the stand-in kept its name)
 class cIGZWinSpinnerT : public cIGZUnknown
 {
 public:
@@ -58,15 +73,16 @@ public:
 	virtual void Unused39() = 0; virtual void Unused40() = 0; virtual void Unused41() = 0;
 	virtual void Unused42() = 0; virtual void Unused43() = 0; virtual void Unused44() = 0;
 	virtual void Unused45() = 0; virtual void Unused46() = 0; virtual void Unused47() = 0;
-	virtual void SetValue(int32_t value, bool notify) = 0;   // slot 48
+	virtual void SetText(cIGZString *text, bool notify) = 0;   // slot 48
 };
 
+// (the spinner, IID 0x612CE0C3: cIGZWinSpinner; the stand-in kept its name)
 class cIGZWinTextT : public cIGZUnknown
 {
 public:
 	virtual void Unused03() = 0; virtual void Unused04() = 0; virtual void Unused05() = 0;
 	virtual void Unused06() = 0; virtual void Unused07() = 0; virtual void Unused08() = 0;
-	virtual void SetText(cIGZString *text) = 0;   // slot 9
+	virtual void SetValue(int32_t value) = 0;   // slot 9
 };
 
 #pragma code_seg(".text$009AFCDE")
@@ -76,7 +92,7 @@ bool __cdecl nsGZWinUtils_FindSiblingAs(cIGZWin *win, uint32_t id, uint32_t iid,
 }
 
 #pragma code_seg(".text$009AFCFE")
-bool __cdecl nsGZWinUtils_SetWindowVisible(cIGZWin *win, uint32_t id, bool visible, bool invalidate)
+bool __cdecl nsGZWinUtils::SetWindowVisible(cIGZWin *win, uint32_t id, bool visible, bool invalidate)
 {
 	cIGZWin *child = win->GetChildWindowFromIDRecursive(id);
 	if (child)
@@ -93,7 +109,7 @@ bool __cdecl nsGZWinUtils_SetWindowVisible(cIGZWin *win, uint32_t id, bool visib
 }
 
 #pragma code_seg(".text$009AFD4F")
-bool __cdecl nsGZWinUtils_GetWindowVisible(cIGZWin *win, uint32_t id)
+bool __cdecl nsGZWinUtils::GetWindowVisible(cIGZWin *win, uint32_t id)
 {
 	cIGZWin *child = win->GetChildWindowFromIDRecursive(id);
 	if (child)
@@ -102,7 +118,7 @@ bool __cdecl nsGZWinUtils_GetWindowVisible(cIGZWin *win, uint32_t id)
 }
 
 #pragma code_seg(".text$009AFD73")
-bool __cdecl nsGZWinUtils_SetWindowEnabled(cIGZWin *win, uint32_t id, bool enabled)
+bool __cdecl nsGZWinUtils::SetWindowEnabled(cIGZWin *win, uint32_t id, bool enabled)
 {
 	cIGZWin *child = win->GetChildWindowFromIDRecursive(id);
 	if (child)
@@ -114,7 +130,7 @@ bool __cdecl nsGZWinUtils_SetWindowEnabled(cIGZWin *win, uint32_t id, bool enabl
 }
 
 #pragma code_seg(".text$009AFD9D")
-bool __cdecl nsGZWinUtils_SetWindowCaption(cIGZWin *win, uint32_t id, cIGZString *caption)
+bool __cdecl nsGZWinUtils::SetWindowCaption(cIGZWin *win, uint32_t id, cIGZString *caption)
 {
 	cIGZWin *child = win->GetChildWindowFromIDRecursive(id);
 	if (child)
@@ -147,7 +163,7 @@ bool __cdecl nsGZWinUtils_NotificationTargetCallback(cIGZWin *parent, uint32_t i
 }
 
 #pragma code_seg(".text$009AFE1C")
-bool __cdecl nsGZWinUtils_SetWindowNotificationTargetRecursive(cIGZWin *win, cIGZWin *target)
+bool __cdecl nsGZWinUtils::SetWindowNotificationTargetRecursive(cIGZWin *win, cIGZWin *target)
 {
 	return win->EnumChildren(0x22BA0121, nsGZWinUtils_NotificationTargetCallback, target);
 }
@@ -165,7 +181,7 @@ bool __cdecl nsGZWinUtils_SetWindowNotificationTargetRecursiveByID(cIGZWin *win,
 }
 
 #pragma code_seg(".text$009AFE69")
-bool __cdecl nsGZWinUtils_SetButtonToggleState(cIGZWin *win, uint32_t id, bool on)
+bool __cdecl nsGZWinUtils::SetButtonToggleState(cIGZWin *win, uint32_t id, bool on)
 {
 	cIGZWinBtnT *button = 0;
 	if (win->GetChildAsRecursive(id, 0x8810, reinterpret_cast<void **>(&button)))
@@ -184,7 +200,7 @@ bool __cdecl nsGZWinUtils_SetButtonToggleState(cIGZWin *win, uint32_t id, bool o
 }
 
 #pragma code_seg(".text$009AFEBC")
-bool __cdecl nsGZWinUtils_GetButtonToggleState(cIGZWin *win, uint32_t id)
+bool __cdecl nsGZWinUtils::GetButtonToggleState(cIGZWin *win, uint32_t id)
 {
 	cIGZWinBtnT *button = 0;
 	if (win->GetChildAsRecursive(id, 0x8810, reinterpret_cast<void **>(&button)))
@@ -200,41 +216,41 @@ bool __cdecl nsGZWinUtils_GetButtonToggleState(cIGZWin *win, uint32_t id)
 }
 
 #pragma code_seg(".text$009AFF08")
-void __cdecl nsGZWinUtils_ExcludeButtonByRange(cIGZWin *win, uint32_t first, uint32_t count, uint32_t selected)
+void __cdecl nsGZWinUtils::ExcludeButtonByRange(cIGZWin *win, uint32_t first, uint32_t count, uint32_t selected)
 {
 	for (uint32_t id = first; id < first + count; ++id)
-		nsGZWinUtils_SetButtonToggleState(win, id, id == selected);
+		SetButtonToggleState(win, id, id == selected);
 }
 
 #pragma code_seg(".text$009AFF38")
-bool __cdecl nsGZWinUtils_SetSpinnerValue(cIGZWin *win, uint32_t id, int32_t value)
+bool __cdecl nsGZWinUtils::SetEditText(cIGZWin *win, uint32_t id, cIGZString *text)
 {
-	cIGZWinSpinnerT *spinner = 0;
-	if (win->GetChildAsRecursive(id, 0x231A1C57, reinterpret_cast<void **>(&spinner)))
+	cIGZWinSpinnerT *edit = 0;
+	if (win->GetChildAsRecursive(id, 0x231A1C57, reinterpret_cast<void **>(&edit)))
 	{
-		spinner->SetValue(value, false);
-		if (spinner)
-			spinner->Release();
-		return true;
-	}
-	if (spinner)
-		spinner->Release();
-	return false;
-}
-
-#pragma code_seg(".text$009AFF88")
-bool __cdecl nsGZWinUtils_SetEditText(cIGZWin *win, uint32_t id, cIGZString *text)
-{
-	cIGZWinTextT *edit = 0;
-	if (win->GetChildAsRecursive(id, 0x612CE0C3, reinterpret_cast<void **>(&edit)))
-	{
-		edit->SetText(text);
+		edit->SetText(text, false);
 		if (edit)
 			edit->Release();
 		return true;
 	}
 	if (edit)
 		edit->Release();
+	return false;
+}
+
+#pragma code_seg(".text$009AFF88")
+bool __cdecl nsGZWinUtils::SetSpinnerValue(cIGZWin *win, uint32_t id, int32_t value)
+{
+	cIGZWinTextT *spinner = 0;
+	if (win->GetChildAsRecursive(id, 0x612CE0C3, reinterpret_cast<void **>(&spinner)))
+	{
+		spinner->SetValue(value);
+		if (spinner)
+			spinner->Release();
+		return true;
+	}
+	if (spinner)
+		spinner->Release();
 	return false;
 }
 

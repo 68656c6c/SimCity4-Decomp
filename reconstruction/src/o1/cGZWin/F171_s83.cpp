@@ -41,11 +41,11 @@ bool cGZWin::ProcessCursorMessage(cGZMessage &msg)
 			&& child->IsPointInWindowScreenCoordinates(msg.data1, msg.data2)
 			&& (type == 0xd || child->IsEnabled()))
 		{
-			UnlockChildren(list);
+			unlock_child_list_read(list);
 			return child->ProcessCursorMessage(msg);
 		}
 	}
-	UnlockChildren(list);
+	unlock_child_list_read(list);
 	if (GetFlag(0x200000) || !IsVisible())
 		return false;
 	if (IsEnabled())

@@ -10,7 +10,7 @@ template <> struct Fill<0> {};
 
 struct W;
 typedef bool (__cdecl *CB)(int, int, W *, void *);
-bool __cdecl cb99B9AC(int, int, W *, void *);
+bool __cdecl add_delayedplot_windows(int, int, W *, void *);
 VS(71, bool, ())
 VS(67, bool, (uint32_t))
 VS(68, void, (uint32_t, int))
@@ -24,7 +24,7 @@ struct W : Fill<0> {};
 struct P7 { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void s7(W *) = 0; };
 
 #pragma code_seg(".text$0099B9AC")
-bool __cdecl cb99B9AC(int, int, W *w, void *p)
+bool __cdecl add_delayedplot_windows(int, int, W *w, void *p)
 {
 	if (((VS71 *)w)->s71())
 	{
@@ -34,17 +34,17 @@ bool __cdecl cb99B9AC(int, int, W *w, void *p)
 			((P7 *)p)->s7(w);
 		}
 		else
-			((VS32 *)w)->s32(0x22ba0121, cb99B9AC, p);
+			((VS32 *)w)->s32(0x22ba0121, add_delayedplot_windows, p);
 	}
 	return true;
 }
 struct Obj
 {
-	bool f99BA3E();
+	bool fill_private_buffer_with_transparent_color();
 	char unknown_0x00[0x24]; char field_0x24; char unknown_0x25[0x3f]; void *field_0x64;
 };
 #pragma code_seg(".text$0099BA3E")
-bool Obj::f99BA3E()
+bool Obj::fill_private_buffer_with_transparent_color()
 {
 	if (!field_0x64)
 		return false;

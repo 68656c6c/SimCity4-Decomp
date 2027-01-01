@@ -44,9 +44,9 @@ bool cGZWin::PlotComposite()
 	bool needsPlot = flags & 1;
 	if (visible)
 	{
-		if (!needsPlot && !SurfaceNeedsUpdate())
+		if (!needsPlot && !fade_in_progress())
 			return false;
-		FadeStep();
+		fade_advance();
 	}
 	else if (!needsPlot)
 		return false;
@@ -84,7 +84,7 @@ bool cGZWin::PlotComposite()
 			if (parent)
 				dirty = false;
 			if ((flags & 0x20000) && (flags & 0x40000))
-				RefreshSurface();
+				fill_private_buffer_with_transparent_color();
 		}
 		{
 			cRZAutoRefCount<cIGZDrawContext> draw(member6C);
@@ -169,7 +169,7 @@ bool cGZWin::PlotComposite()
 				}
 			}
 		}
-		UnlockChildren(list);
+		unlock_child_list_read(list);
 	}
 	else
 		EnumChildren(0x22BA0121, InvalidateChildCallback_0099E62D, winMgr);
