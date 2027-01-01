@@ -54,7 +54,7 @@ public:
 	virtual void T9(); virtual void T10(); virtual void T11();
 	virtual void T12();
 // vtable 00AE3B28: 151 slots
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);  // [0] 009D6BDF thunk -4 cTabsP::QIP
+	virtual bool QueryInterface(uint32_t iid, void **outPtr);  // [0] 009D6BDF thunk -4 cTabsP::QueryInterface
 	virtual uint32_t AddRef();  // [1] 009D6090 thunk -4 cGZWinBtn::AddRef; cGZTicker::AddRef; cGZWinB::AddRef
 	virtual uint32_t Release();  // [2] 009D6098 thunk -4 cGZWinBtn::Release; cGZTicker::Release; cGZWinB::Release
 	virtual bool Init();  // [4] 009D6E93 cGZWinFolderRow::InitP

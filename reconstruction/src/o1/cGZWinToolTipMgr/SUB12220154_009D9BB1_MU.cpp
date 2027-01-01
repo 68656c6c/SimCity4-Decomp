@@ -30,7 +30,7 @@ public:
 	bool Notify(uint32_t id, uint32_t a, uint32_t b);           // 0x009D9996
 	bool SetTarget_009D9BB1(uint32_t target);                            // 0x009D9A5F
 	bool ClearTarget_009D9BB1(uint32_t target);                          // 0x009D9A81
-	cIGZLabelB_009D9BB1 *Helper9930_009D9BB1();                                   // 0x009D9930
+	cIGZLabelB_009D9BB1 *get_tip_win();                                   // 0x009D9930
 	bool CaseA9ABB_009D9BB1(const cGZMessage *msg);                      // 0x009D9ABB
 	bool CaseB9B69_009D9BB1(const cGZMessage *msg);                      // 0x009D9B69
 	bool OnTimerTicked(const cGZMessage *msg);                      // 0x009D9BB1
