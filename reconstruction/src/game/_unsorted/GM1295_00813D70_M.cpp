@@ -1,18 +1,18 @@
 #include <string>
 #include <list>
+#include "cRZCriticalSection.h"
+#include "cRZThread.h"
 struct cRZStr_00813D70 : public std::string {
 	virtual ~cRZStr_00813D70() {}
 	unsigned rc;
 	cRZStr_00813D70() : rc(0) {}
 };
 struct E_00813D70 { int a[15]; };
-struct cRZThread_00813D70 { cRZThread_00813D70(); int x[2]; };
-struct cRZCriticalSection_00813D70 { cRZCriticalSection_00813D70(); int x[2]; };
 struct O_00813D70 { O_00813D70(); int x[9]; };
 struct C_00813D70 {
 	int f4; bool f8; int fc, f10, f14, f18;
 	cRZStr_00813D70 s1c; std::list<E_00813D70> l30; O_00813D70 *f34;
-	cRZThread_00813D70 s38; cRZCriticalSection_00813D70 s40; int f48;
+	cRZThread s38; cRZCriticalSection s40; int f48;
 	C_00813D70();
 	virtual void v0();
 };

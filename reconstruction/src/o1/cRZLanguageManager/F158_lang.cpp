@@ -15,6 +15,7 @@
 #include "cIGZLanguageUtility.h"
 #include "cRZLanguageUtility.h"
 #include "sLangSet.h"
+#include "cRZSystemService.h"
 
 struct sLangNode;
 
@@ -38,49 +39,6 @@ struct sBStr158 {
 	char *buf;
 	uint32_t pad[4];
 	sBStr158 &Assign(const sTmpStr158 *src);   // 0x00424380
-};
-
-class cIGZSystemService : public cIGZUnknown
-{
-public:
-	virtual uint32_t GetServiceID() = 0;
-	virtual void SetServiceID(uint32_t id) = 0;
-	virtual int32_t GetServicePriority() = 0;
-	virtual bool IsServiceRunning() = 0;
-	virtual void SetServiceRunning(bool running) = 0;
-	virtual bool Init() = 0;
-	virtual bool Shutdown() = 0;
-	virtual bool OnTick(int32_t totalTickFrames) = 0;
-	virtual bool OnIdle(int32_t totalIdleFrames) = 0;
-	virtual int32_t GetServiceTickPriority() = 0;
-};
-
-class cRZSystemService : public cIGZSystemService, public cRZUnknown
-{
-public:
-	cRZSystemService(uint32_t serviceId, int32_t servicePriority);   // 0x0091DE0F
-	virtual ~cRZSystemService();
-
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual uint32_t GetServiceID();
-	virtual void SetServiceID(uint32_t id);
-	virtual int32_t GetServicePriority();
-	virtual bool IsServiceRunning();
-	virtual void SetServiceRunning(bool running);
-	virtual bool Init();
-	virtual bool Shutdown();
-	virtual bool OnTick(int32_t totalTickFrames);
-	virtual bool OnIdle(int32_t totalIdleFrames);
-	virtual int32_t GetServiceTickPriority();
-
-protected:
-	uint32_t serviceId;        // +0x0C
-	int32_t servicePriority;   // +0x10
-	int32_t tickPriority;      // +0x14
-	bool running;              // +0x18
 };
 
 class cIGZLanguageManager : public cIGZUnknown

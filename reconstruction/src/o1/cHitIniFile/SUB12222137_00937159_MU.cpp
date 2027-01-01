@@ -5,57 +5,15 @@
 #include "gzcom.h"
 #include "cRZString.h"
 #include "cIGZSoundConfig.h"
-#include "cRZIniFileEntries.h"
-#include "cRZIniFileSections.h"
-
-class cIGZFile;
-
-class cRZIniFile_00937159
-{
-public:
-	cRZIniFile_00937159();
-	cRZIniFile_00937159(const cRZString &path);
-	cRZIniFile_00937159(cIGZFile *file);
-	virtual ~cRZIniFile_00937159();
-
-	virtual const cIGZString &GetPath() const;      // (0x0091C570, shared with cRZFile)
-	virtual void SetPath(const cRZString &path);
-	void SetPathCall_00937159(const cRZString &path);   // (the same code, called directly)
-	virtual cIGZFile *GetFile_00937159() const;              // (0x009DB800, shared)
-	virtual bool SetFile_00937159(cIGZFile *file);
-	virtual bool Close();
-	virtual bool ReadEntry_00937159(const cRZString &section, const cRZString &key, cRZString &value);
-	virtual bool ReadNumber_00937159(const cRZString &section, const cRZString &key, int *value);
-	virtual uint32_t ReadBinaryEntry_00937159(const cRZString &section, const cRZString &key, void **data);
-	virtual uint32_t ReadBinaryEntry_00937159(const cRZString &section, const cRZString &key, void *data, uint32_t size);
-	virtual bool WriteEntry_00937159(const cRZString &section, const cRZString &key, const cRZString &value);
-	virtual bool WriteNumber_00937159(const cRZString &section, const cRZString &key, int value);
-	virtual bool WriteBinaryEntry_00937159(const cRZString &section, const cRZString &key, const void *data, uint32_t size);
-	virtual bool EnumEntries_00937159(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);   // (name from the Mac build)
-	virtual bool EnumSections_00937159(void (*callback)(cRZString *, cRZString *, void *), void *context);   // (name from the Mac build)
-	virtual bool SectionExists_00937159(const cIGZString &section);
-	virtual bool SetLeaveFileOpenBetweenOperations_00937159(bool value);
-	virtual bool LoadSectionNames(bool create);   // 0x0091DB73
-	virtual bool GetFileLine_00937159(cRZString &line);
-	virtual bool Open(bool forWriting);
-
-protected:
-	cRZString path;                 // +0x04
-	bool flag18;                    // +0x18
-	bool dirty;                     // +0x19
-	cRZIniFileSections sections;    // +0x1C
-	cRZIniFileEntries entries;      // +0x28
-	cIGZFile *file;                 // +0x34
-	bool flag38;                    // +0x38
-};
+#include "cRZIniFile.h"
 
 // ---- the sound system's configuration object (inferred name cSndConfig_00937159; created
 // by the director 0x9B2D3D2F as class 3D802D67 through 0x00936480) ----
-// A settings file (cRZIniFile_00937159) plus a second interface at +0x3C (vtable 0x00AD2394,
+// A settings file (cRZIniFile) plus a second interface at +0x3C (vtable 0x00AD2394,
 // reference counted at +0x40) that reads the "Config" section and then the
 // "DBSegments" / "ResourceFactories" sections.
 
-class cSndConfig_00937159 : public cRZIniFile_00937159, public cIGZSoundConfig
+class cSndConfig_00937159 : public cRZIniFile, public cIGZSoundConfig
 {
 public:
 	cSndConfig_00937159();
@@ -67,10 +25,10 @@ public:
 	virtual uint32_t Release();
 	virtual bool EnumDefaultEntries();
 	virtual bool InitDBSegments();
-	virtual bool EnumEntries_00937159(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);
+	virtual bool EnumEntries(const cRZString &section, void (*callback)(cRZString *, cRZString *, void *), void *context);
 	virtual bool SetPath(const cIGZString &path);
-	virtual bool ReadEntry_00937159(const cRZString &section, const cRZString &key, cRZString &value);
-	using cRZIniFile_00937159::SetPath;
+	virtual bool ReadEntry(const cRZString &section, const cRZString &key, cRZString &value);
+	using cRZIniFile::SetPath;
 
 	bool AddDataBlock_00937159(const cIGZString &path);
 	bool LoadTrackDataBlocks_00937159();
@@ -105,14 +63,14 @@ bool cSndConfig_00937159::InitDBSegments()
 {
 	cRZString section("Config");
 	cRZString value;
-	if (ReadEntry_00937159(section, *gDisableFlushKey_00937159, value))
+	if (ReadEntry(section, *gDisableFlushKey_00937159, value))
 		flag50 = RZStringEqual_00937159(&value, &cRZString("true")) != 0;
 	tSndEntryMap_00937159 segments;
 	section = "DBSegments";
-	EnumEntries_00937159(section, CollectEntry_00937159, &segments);
+	EnumEntries(section, CollectEntry_00937159, &segments);
 	section = cRZString("DBSegmentDirectoryFiles");
 	tSndEntryMap_00937159 directories;
-	EnumEntries_00937159(section, CollectEntry_00937159, &directories);
+	EnumEntries(section, CollectEntry_00937159, &directories);
 	for (tSndEntryMap_00937159::iterator it = segments.begin(); it != segments.end(); ++it)
 	{
 		unsigned long key = it->first;

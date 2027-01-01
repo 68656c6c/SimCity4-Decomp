@@ -5,6 +5,9 @@
 #include <string>
 #include "cIGZString.h"
 #include "cIGZFramework.h"
+#include "cIGZLua5.h"
+#include "cIGZMessageTarget2.h"
+#include "cISC4MySim.h"
 
 // Not cRZString.h: with one more function in the class cl exchanges the two variables of the second loop of init_balloons
 // (0x0042C0E0, +0x1FB). 16 forms of the loop and of the header did not change that.
@@ -112,15 +115,7 @@ public:
 
 cIGZFramework *RZGetFramework();   // 0x008793EC
 
-class cIGZLua5Thread_0042C0E0;
-// The Lua service (cGZLua5, vtable 0x00AC8F80).
-class cIGZLua5_0042C0E0 : public cIGZUnknown
-{
-public:
-	virtual void vfn_0x0c_0042C0E0(); virtual void vfn_0x10_0042C0E0(); virtual void vfn_0x14_0042C0E0(); virtual void vfn_0x18_0042C0E0();
-	virtual void vfn_0x1c_0042C0E0(); virtual void vfn_0x20_0042C0E0();
-	virtual cIGZLua5Thread_0042C0E0 *GetThread(long id);   // +0x24
-};
+// Pointer to the Lua service (cGZLua5, vtable 0x00AC8F80).
 class cLuaServicePtr_0042C0E0
 {
 public:
@@ -131,27 +126,22 @@ public:
 			framework->GetSystemService(0xebe0e860, 0xe898ed03, (void **)&lua_0042C0E0);
 	}
 	~cLuaServicePtr_0042C0E0();   // 0x00424E70
-	operator cIGZLua5_0042C0E0 *() const { return lua_0042C0E0; }
+	operator cIGZLua5 *() const { return lua_0042C0E0; }
 
 private:
-	cIGZLua5_0042C0E0 *lua_0042C0E0;
+	cIGZLua5 *lua_0042C0E0;
 };
-typedef bool (*tScriptFieldFunction)(int, void *, char, cIGZLua5_0042C0E0 *);
-int RegisterScriptObject_0042C0E0(void *object, const char *name, void *owner, int a, int b, cIGZLua5_0042C0E0 *lua_0042C0E0);   // 0x0068C180
-int RegisterScriptField_0042C0E0(void *field, const char *name, tScriptFieldFunction function, void *object, int kind, void *context, cIGZLua5_0042C0E0 *lua_0042C0E0);   // 0x00524970
-bool ScriptAgeField_0042C0E0(int, void *, char, cIGZLua5_0042C0E0 *);    // 0x00424A10
-bool ScriptNameField_0042C0E0(int, void *, char, cIGZLua5_0042C0E0 *);   // 0x00424E30
+typedef bool (*tScriptFieldFunction)(int, void *, char, cIGZLua5 *);
+int RegisterScriptObject_0042C0E0(void *object, const char *name, void *owner, int a, int b, cIGZLua5 *lua_0042C0E0);   // 0x0068C180
+int RegisterScriptField_0042C0E0(void *field, const char *name, tScriptFieldFunction function, void *object, int kind, void *context, cIGZLua5 *lua_0042C0E0);   // 0x00524970
+bool ScriptAgeField_0042C0E0(int, void *, char, cIGZLua5 *);    // 0x00424A10
+bool ScriptNameField_0042C0E0(int, void *, char, cIGZLua5 *);   // 0x00424E30
 
-class cIGZMessageTarget2_0042C0E0
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-};
 class cIGZMessageServer2_0042C0E0 : public cIGZUnknown
 {
 public:
 	virtual void vfn_0x0c_0042C0E0(); virtual void vfn_0x10_0042C0E0();
-	virtual bool AddNotification(cIGZMessageTarget2_0042C0E0 *target, uint32_t messageID);   // +0x14
+	virtual bool AddNotification(cIGZMessageTarget2 *target, uint32_t messageID);   // +0x14
 };
 extern cIGZMessageServer2_0042C0E0 *DAT_00b43ccc_0042C0E0;
 cIGZMessageServer2_0042C0E0 *GetAutomataMessageServer_0042C0E0();   // 0x00602600
@@ -179,11 +169,6 @@ public:
 };
 
 class cSC4MySim_0042C0E0;
-class cISC4MySim_0042C0E0
-{
-public:
-	virtual void vfn_0x00_0042C0E0();
-};
 class cSC4MySimDispatch_0042C0E0 : public cIGZUnknown
 {
 public:
@@ -199,7 +184,7 @@ public:
 	virtual bool QueryInterface(uint32_t iid, void **object);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
-	cSC4MySimBalloonWinProc_0042C0E0(cISC4MySim_0042C0E0 *sim);   // 0x00430B60
+	cSC4MySimBalloonWinProc_0042C0E0(cISC4MySim *sim);   // 0x00430B60
 	bool Init();                                // 0x00430680
 	char pad_0x04[0x58 - 4];
 };
@@ -218,7 +203,7 @@ protected:
 };
 class cISC4Advisor_0042C0E0 { public: virtual void vfn_0x00_0042C0E0(); };
 class cISC4AdvisorBase0c_0042C0E0 { public: virtual void vfn_0x00_0042C0E0(); };
-class cSC4Advisor_0042C0E0 : public cSC4AdvisorObject_0042C0E0, public cISC4Advisor_0042C0E0, public cISC4AdvisorBase0c_0042C0E0, public cIGZMessageTarget2_0042C0E0
+class cSC4Advisor_0042C0E0 : public cSC4AdvisorObject_0042C0E0, public cISC4Advisor_0042C0E0, public cISC4AdvisorBase0c_0042C0E0, public cIGZMessageTarget2
 {
 protected:
 	int pad_0x14;
@@ -231,7 +216,7 @@ protected:
 	std::vector<cAdvisorState_0042C0E0> mStates;        // +0x84
 	char pad_0x90[0xb8 - 0x90];
 };
-class cSC4MySim_0042C0E0 : public cSC4Advisor_0042C0E0, public cISC4MySim_0042C0E0
+class cSC4MySim_0042C0E0 : public cSC4Advisor_0042C0E0, public cISC4MySim
 {
 public:
 	struct cBalloonInfo_0042C0E0
@@ -326,7 +311,7 @@ void cSC4MySim_0042C0E0::init_balloons()
 		mIsInitialized = true;
 
 		void *agentSimulator = DAT_00b43cec_0042C0E0->GetMySimAgentSimulator();
-		cIGZLua5_0042C0E0 *lua_0042C0E0 = cLuaServicePtr_0042C0E0();
+		cIGZLua5 *lua_0042C0E0 = cLuaServicePtr_0042C0E0();
 		if (!lua_0042C0E0->GetThread(reinterpret_cast<long>(agentSimulator)))
 			RegisterScriptObject_0042C0E0(agentSimulator, "mysims", 0, 0, 0, cLuaServicePtr_0042C0E0());
 		RegisterScriptObject_0042C0E0(this, "", agentSimulator, 0, 0, cLuaServicePtr_0042C0E0());

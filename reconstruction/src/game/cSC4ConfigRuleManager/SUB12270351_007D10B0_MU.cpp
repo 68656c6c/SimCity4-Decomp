@@ -1,6 +1,6 @@
 #include <vector>
 #include "cRZString.h"
-typedef unsigned int uint32_t;
+#include "cRZTextFile.h"
 
 struct tRuleFlag_007D10B0
 {
@@ -83,14 +83,6 @@ public:
 	}
 };
 
-class cRZTextFile_007D10B0
-{
-public:
-	virtual void vfn_0x00_007D10B0(); virtual void vfn_0x04_007D10B0(); virtual void vfn_0x08_007D10B0(); virtual void vfn_0x0C_007D10B0();
-	virtual bool IsOpen();                                    // +0x10
-	bool WriteLine(const void *data, uint32_t byteCount);     // 0x009306DE
-};
-
 class cSC4ConfigRuleManager_007D10B0
 {
 public:
@@ -107,7 +99,7 @@ public:
 	cIGZPropertyNames_007D10B0 *properties;         // +0x40
 	char pad_0x44[0x14];
 	cRZString logLine;                     // +0x58
-	cRZTextFile_007D10B0 logFile;                   // +0x6c
+	cRZTextFile logFile;                   // +0x6c
 };
 
 #pragma code_seg(".text$007D10B0")

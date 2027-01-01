@@ -2,14 +2,7 @@
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cISC4App.h"
-
-class cRZTextFile_007CE260
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual bool IsOpen() const;                                                 // +0x10
-	bool WriteLine_007CE260(const void *data, uint32_t byteCount);                        // 0x009306DE
-};
+#include "cRZTextFile.h"
 
 // the property container (0x40), names of the methods are guesses
 class cIGZProperties_007CE260 : public cIGZUnknown
@@ -45,17 +38,17 @@ public:
 	void LogOptions();
 
 	cRZString &LogLine_007CE260() { return logLine; }
-	cRZTextFile_007CE260 &LogFile_007CE260() { return logFile; }
+	cRZTextFile &LogFile_007CE260() { return logFile; }
 
 	char pad_0x04[0x3c];
 	cRZAutoRefCount<cIGZProperties_007CE260> properties;          // +0x40
 	cRZString logPath;                                       // +0x44
 	cRZString logLine;                                       // +0x58
-	cRZTextFile_007CE260 logFile;                                     // +0x6c
+	cRZTextFile logFile;                                     // +0x6c
 };
 
 // writes one formatted line when the log file is open
-#define LOG_007CE260(arguments) if (LogFile_007CE260().IsOpen()) { LogLine_007CE260().Sprintf arguments; LogFile_007CE260().WriteLine_007CE260(LogLine_007CE260().c_str(), LogLine_007CE260().size()); }
+#define LOG_007CE260(arguments) if (LogFile_007CE260().IsOpen()) { LogLine_007CE260().Sprintf arguments; LogFile_007CE260().WriteLine(LogLine_007CE260().c_str(), LogLine_007CE260().size()); }
 
 #pragma code_seg(".text$007CE260")
 void cSC4ConfigRuleManager_007CE260::LogOptions()

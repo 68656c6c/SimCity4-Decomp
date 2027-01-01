@@ -14,15 +14,6 @@
 #include <new>
 #include "cRZString.h"
 
-class cRZTime
-{
-public:
-	cRZTime();   // 0x00470B50
-	uint32_t Hour() const;     // 0x00417870
-	uint32_t Minute() const;   // 0x004178B0
-	uint32_t mTime;
-};
-
 // (a text file the reporter writes: the object at +0x64 of the reporter, 0xB4 bytes)
 class cRZTextFileX
 {

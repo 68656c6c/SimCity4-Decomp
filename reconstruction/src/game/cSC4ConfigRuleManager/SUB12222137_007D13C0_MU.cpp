@@ -1,6 +1,7 @@
 #include <vector>
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
+#include "cRZTextFile.h"
 
 struct tRuleFlag_007D13C0
 {
@@ -55,13 +56,6 @@ public:
 	virtual void vfn_0x28_007D13C0(); virtual void vfn_0x2c_007D13C0();
 	virtual int GetPropertyId(const char *propertyName);     // +0x30
 };
-class cRZTextFile_007D13C0
-{
-public:
-	virtual void vfn_0x00_007D13C0(); virtual void vfn_0x04_007D13C0(); virtual void vfn_0x08_007D13C0(); virtual void vfn_0x0c_007D13C0();
-	virtual bool IsOpen();                               // +0x10
-	bool WriteLine(const char *text, unsigned int length);   // 0x9306DE
-};
 class cSC4ConfigRuleManager_007D13C0
 {
 public:
@@ -74,7 +68,7 @@ public:
 	cIGZPropertyNames_007D13C0 *propertyNames;                    // +0x40
 	char pad_0x44[0x14];                                 // TODO(layout): not used here
 	cRZString logLine;                                   // +0x58
-	cRZTextFile_007D13C0 logFile;                                 // +0x6c
+	cRZTextFile logFile;                                 // +0x6c; WriteLine is 0x9306DE
 };
 
 #pragma code_seg(".text$007D13C0")
