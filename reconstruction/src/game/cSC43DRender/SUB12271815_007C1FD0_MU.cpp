@@ -1,61 +1,44 @@
+#include "cSC43DRender.h"
+
 // cSC43DRender (007C1FD0): the screen rectangle covered by the draw or the view frustum, clipped to the model grid and cached.
-struct cScreenRect_007C1FD0 { float left, top, right, bottom; };
-
-class cSC43DRender_007C1FD0
-{
-public:
-	void GetFrustumRect(cScreenRect_007C1FD0 &rect, int frustum);
-
-private:
-	void GetViewFrustumContainerRect(cScreenRect_007C1FD0 &rect);   // 0x007C1E10, the whole viewport
-	void GetDrawFrustumContainerRect(cScreenRect_007C1FD0 &rect);   // 0x007C1EF0, the rectangle to redraw
-
-	char pad_0x000[0x124];
-	float mGridSize;              // +0x124, set by 0x007C2390
-	char pad_0x128[0x160 - 0x128];
-	bool mViewRectValid;          // +0x160
-	cScreenRect_007C1FD0 mViewRect;        // +0x164
-	bool mDrawRectValid;          // +0x174
-	cScreenRect_007C1FD0 mDrawRect;        // +0x178
-};
 
 #pragma code_seg(".text$007C1FD0")
-void cSC43DRender_007C1FD0::GetFrustumRect(cScreenRect_007C1FD0 &rect, int frustum)
+void cSC43DRender::GetVisibleContainerRect(SC4Rect<float> &rect, int frustum)
 {
 	// The original lays out the draw arm directly behind the test; with the comparison written in the if, cl puts the view arm first.
 	const bool useDrawFrustum = frustum == 0 || frustum == 1;
-	cScreenRect_007C1FD0 *computed;
+	SC4Rect<float> *computed;
 	if (useDrawFrustum)
 	{
-		if (mDrawRectValid)
+		if (drawRectValid)
 		{
-			rect = mDrawRect;
+			rect = drawRect;
 			return;
 		}
-		GetDrawFrustumContainerRect(mDrawRect);
-		mDrawRectValid = true;
-		computed = &mDrawRect;
+		GetDrawFrustumContainerRect(drawRect);
+		drawRectValid = true;
+		computed = &drawRect;
 	}
 	else
 	{
-		if (mViewRectValid)
+		if (viewRectValid)
 		{
-			rect = mViewRect;
+			rect = viewRect;
 			return;
 		}
-		GetViewFrustumContainerRect(mViewRect);
-		mViewRectValid = true;
-		computed = &mViewRect;
+		GetViewFrustumContainerRect(viewRect);
+		viewRectValid = true;
+		computed = &viewRect;
 	}
 
 	if (computed->left < 0.0f)
 		computed->left = 0.0f;
 	if (computed->top < 0.0f)
 		computed->top = 0.0f;
-	if (mGridSize - 1.0f < computed->right)
-		computed->right = mGridSize - 1.0f;
-	if (mGridSize - 1.0f < computed->bottom)
-		computed->bottom = mGridSize - 1.0f;
+	if (gridSize - 1.0f < computed->right)
+		computed->right = gridSize - 1.0f;
+	if (gridSize - 1.0f < computed->bottom)
+		computed->bottom = gridSize - 1.0f;
 	rect = *computed;
 }
 #pragma code_seg()

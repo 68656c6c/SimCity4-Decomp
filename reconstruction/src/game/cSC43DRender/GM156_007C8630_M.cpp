@@ -1,36 +1,26 @@
-#include "cRZTimer.h"
-struct G156N_007C8630 { G156N_007C8630 *next; G156N_007C8630 *prev; float f8; char pad_0xc[0x1c - 0xc]; float f1c; float f20; void *f24; char pad_0x28[0x30 - 0x28]; void *f30; char pad_0x34[0x44 - 0x34]; int key; };
-void RZSTLFree(void *block);
-struct cSC43DRender_007C8630 {
-    char unknown_0x00[0x234];
-    G156N_007C8630 *head;
-    char pad_0x238[0x240 - 0x238];
-    cRZTimer l;
-    void StopScreenShake(int k);
-};
+#include "cSC43DRender.h"
+
 #pragma code_seg(".text$007C8630")
-void cSC43DRender_007C8630::StopScreenShake(int k)
+void cSC43DRender::StopScreenShake(uint32_t shakeID)
 {
-    G156N_007C8630 *h = head;
-    G156N_007C8630 *n = h->next;
-    while (n != h) {
-        if (n->key == k) {
-            if (n->f20 == 0.0f) {
-                G156N_007C8630 *nx = n->next, *pv = n->prev;
-                pv->next = nx;
-                nx->prev = pv;
-                if (n->f30) RZSTLFree(n->f30);
-                if (n->f24) RZSTLFree(n->f24);
-                RZSTLFree(n);
-                return;
-            }
-            float f;
-            l.GetElapsedTime(&f);
-            float x = n->f20 - n->f1c + f;
-            if (x < n->f8) n->f8 = x;
-            return;
-        }
-        n = n->next;
-    }
+	std::list<ScreenShake>::iterator end = shakes.end();
+	for (std::list<ScreenShake>::iterator it = shakes.begin(); it != end; ++it)
+	{
+		if (it->id == shakeID)
+		{
+			cSC4ShakeDescription &description = it->description;
+			if (description.fadeOut == 0.0f)
+			{
+				shakes.erase(it);
+				return;
+			}
+			float now;
+			shakeTimer.GetElapsedTime(&now);
+			float start = description.fadeOut - description.duration + now;
+			if (start < it->startTime)
+				it->startTime = start;
+			return;
+		}
+	}
 }
 #pragma code_seg()

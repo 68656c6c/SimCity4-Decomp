@@ -1,231 +1,84 @@
-typedef unsigned int uint;
-typedef unsigned int uint32_t; typedef int int32_t;
-typedef int code(...);
-int  FUN_007c0cb0(uint arg1, int arg2, int arg3);
-int * __fastcall FUN_007c0e70(int *arg1, int _edx, int arg2);
-unsigned int __fastcall FUN_007c1870(int *arg1);
-unsigned int __fastcall FUN_007c1890(int *arg1, int _edx, uint arg2, int *arg3);
-unsigned int __fastcall FUN_007c1910(int arg1);
-void __fastcall SetCamera_007C1980(int arg1, int _edx, int *arg2);
-void __fastcall FUN_007c1a00(int arg1, int _edx, int *arg2);
-void __fastcall Set3DCameraView_007C1A50(int arg1);
-void __fastcall Set2DCameraView_007C1A90(int arg1);
-void __fastcall SetUICameraView_007C1AC0(int arg1);
-void __fastcall FUN_007c1b30(int arg1, int _edx, float *arg2, float *arg3, float *arg4, int arg5);
-void __fastcall FUN_007c1e10(int arg1, int _edx, float *arg2);
-void __fastcall FUN_007c1ef0(int arg1, int _edx, float *arg2);
-void __fastcall FUN_007c1fd0(int arg1, int _edx, float *arg2, int arg3);
-void __fastcall FUN_007c20e0(int arg1, int _edx, int arg2, int arg3, float *arg4);
-uint __fastcall FUN_007c2220(int *arg1, int _edx, int arg2, int arg3, unsigned int arg4, unsigned int arg5);
-void  SetZoom_007C22B0(int arg1);
-unsigned int __fastcall FUN_007c2390(int arg1);
-void __fastcall DrawTexturedViewportRectangle_007C2400(int *arg1, int _edx, int *arg2, unsigned int arg3, float arg4, unsigned int arg5, unsigned int arg6);
-unsigned char __fastcall TakeSnapshot_007C2570(int *arg1, int _edx, unsigned int arg2, unsigned int arg3);
-unsigned int __fastcall SetBackgroundPicture_007C2610(int arg1, int _edx, int *arg2, unsigned char arg3);
-unsigned int __fastcall FUN_007c26d0(int arg1, int _edx, int arg2, unsigned int arg3, unsigned int arg4, unsigned char arg5);
-unsigned char  GetBackingStoreEnabled_007C2750();
-void  SetBackingStoreEnabled_007C2760(char arg1);
-bool  FUN_007c2790();
-unsigned int __fastcall FUN_007c2c40(int *arg1, int _edx, char arg2);
-unsigned int __fastcall FUN_007c2c70(int arg1, int _edx, int *arg2);
-void __fastcall BorrowRenderSystem_007C2CD0(int arg1);
-unsigned int __fastcall ReturnRenderSystem_007C2CE0(int *arg1);
-void  FUN_007c2e10();
-void __fastcall FUN_007c2e50(unsigned int *arg1, int _edx, unsigned int arg2, unsigned char arg3, unsigned char arg4, unsigned int *arg5, unsigned int *arg6);
-void  FUN_007c2f80(float *arg1);
-int __fastcall FUN_007c3060(int *arg1);
-bool __fastcall FUN_007c30f0(int arg1, int _edx, int *arg2);
-void __fastcall FUN_007c3230(int arg1);
-void __fastcall FUN_007c32a0(int *arg1, int _edx, int *arg2, int *arg3);
-void __fastcall FUN_007c38d0(int arg1);
-void  FUN_007c3950(int arg1, int arg2, int arg3);
-void  FUN_007c3a10(int arg1, int arg2, int arg3);
-void __fastcall FUN_007c3ad0(unsigned int *arg1, int _edx, unsigned int *arg2);
-void  FUN_007c3b60(int *arg1);
-void __fastcall FUN_007c3c60(int arg1, int _edx, int *arg2);
-extern unsigned char DAT_00b0dc19;
-extern unsigned char DAT_00b43cc4;
-extern unsigned char DAT_00b4e1e4;
-extern unsigned char DAT_00b4e1e8;
-extern unsigned char DAT_00b4e1ec;
-extern unsigned char DAT_00b4e1f0;
-extern unsigned char DAT_00b4e1f4;
-extern unsigned char DAT_00b4e1f8;
-extern unsigned char PTR_FUN_00abaa38;
+#include "cIGZString.h"
+#include "cSC43DRender.h"
 
-int  FUN_007c0cb0(uint arg1, int arg2, int arg3);
-int * __fastcall FUN_007c0e70(int *arg1, int _edx, int arg2);
-unsigned int __fastcall FUN_007c1870(int *arg1);
-unsigned int __fastcall FUN_007c1890(int *arg1, int _edx, uint arg2, int *arg3);
-void __fastcall SetCamera_007C1980(int arg1, int _edx, int *arg2);
-void __fastcall FUN_007c1a00(int arg1, int _edx, int *arg2);
-void __fastcall Set3DCameraView_007C1A50(int arg1);
-void __fastcall Set2DCameraView_007C1A90(int arg1);
-void __fastcall SetUICameraView_007C1AC0(int arg1);
-void __fastcall FUN_007c1b30(int arg1, int _edx, float *arg2, float *arg3, float *arg4, int arg5);
-void __fastcall FUN_007c1e10(int arg1, int _edx, float *arg2);
-void __fastcall FUN_007c1ef0(int arg1, int _edx, float *arg2);
-void __fastcall FUN_007c1fd0(int arg1, int _edx, float *arg2, int arg3);
-void __fastcall FUN_007c20e0(int arg1, int _edx, int arg2, int arg3, float *arg4);
-uint __fastcall FUN_007c2220(int *arg1, int _edx, int arg2, int arg3, unsigned int arg4, unsigned int arg5);
-void  SetZoom_007C22B0(int arg1);
-unsigned int __fastcall FUN_007c2390(int arg1);
-void __fastcall DrawTexturedViewportRectangle_007C2400(int *arg1, int _edx, int *arg2, unsigned int arg3, float arg4, unsigned int arg5, unsigned int arg6);
-unsigned char __fastcall TakeSnapshot_007C2570(int *arg1, int _edx, unsigned int arg2, unsigned int arg3);
-unsigned int __fastcall SetBackgroundPicture_007C2610(int arg1, int _edx, int *arg2, unsigned char arg3);
-unsigned int __fastcall FUN_007c26d0(int arg1, int _edx, int arg2, unsigned int arg3, unsigned int arg4, unsigned char arg5);
-void  SetBackingStoreEnabled_007C2760(char arg1);
-bool  FUN_007c2790();
-unsigned int __fastcall FUN_007c2c40(int *arg1, int _edx, char arg2);
-unsigned int __fastcall FUN_007c2c70(int arg1, int _edx, int *arg2);
-void __fastcall BorrowRenderSystem_007C2CD0(int arg1);
-unsigned int __fastcall ReturnRenderSystem_007C2CE0(int *arg1);
-void  FUN_007c2e10();
-void __fastcall FUN_007c2e50(unsigned int *arg1, int _edx, unsigned int arg2, unsigned char arg3, unsigned char arg4, unsigned int *arg5, unsigned int *arg6);
-void  FUN_007c2f80(float *arg1);
-int __fastcall FUN_007c3060(int *arg1);
-bool __fastcall FUN_007c30f0(int arg1, int _edx, int *arg2);
-void __fastcall FUN_007c3230(int arg1);
-void __fastcall FUN_007c32a0(int *arg1, int _edx, int *arg2, int *arg3);
-void __fastcall FUN_007c38d0(int arg1);
-void  FUN_007c3950(int arg1, int arg2, int arg3);
-void  FUN_007c3a10(int arg1, int arg2, int arg3);
-void __fastcall FUN_007c3ad0(unsigned int *arg1, int _edx, unsigned int *arg2);
-void  FUN_007c3b60(int *arg1);
-void __fastcall FUN_007c3c60(int arg1, int _edx, int *arg2);
+extern unsigned char DAT_00b0dc19;
 
 #pragma code_seg(".text$007C1910")
-unsigned int __fastcall FUN_007c1910(int arg1)
+cISC4LightingManager *cSC43DRender::GetLightingManager()
 {
-  return *(unsigned int *)(arg1 + 0x118);
+	return lightingManager;
 }
 
-class cSC43DRender_007C1920
-{
-public:
-  void GetViewportSize(int *width, int *height);
-  void SetViewportSize(int width, int height);
-  void SetSubpixelImageBias(float biasX, float biasY);
-  void GetShakeOffsets(float *offsetX, float *offsetY);
-  void SetViewportClearColor(const float *color);
-  void *GetBackgroundPicture(bool *flag);
-  bool GetViewFogEnabled();
-  bool GetLightingEnabled();
-  void GetStatsString2(int *text);
-
-  char unknown_0x000[0x50];
-  void *backgroundPicture;
-  char unknown_0x054[0xc];
-  bool unknown_0x060;
-  char unknown_0x061[0x7];
-  int viewportWidth;
-  int viewportHeight;
-  char unknown_0x070[0x8];
-  int unknown_0x078;
-  int unknown_0x07c;
-  float subpixelImageBiasX;
-  float subpixelImageBiasY;
-  char unknown_0x088[0x60];
-  bool lightingEnabled;
-  bool viewFogEnabled;
-  char unknown_0x0ea[0xb6];
-  bool unknown_0x1a0;
-  char unknown_0x1a1[0x7];
-  float viewportClearColor[4];
-  char unknown_0x1b8[0xa0];
-  int shakeOffsetX;
-  int shakeOffsetY;
-  char unknown_0x260[0x44];
-  uint unknown_0x2a4;
-  uint unknown_0x2a8;
-  char unknown_0x2ac[0x4];
-  uint unknown_0x2b0;
-  uint unknown_0x2b4;
-  uint unknown_0x2b8;
-  char unknown_0x2bc[0x4];
-  uint unknown_0x2c0;
-  uint unknown_0x2c4;
-  uint unknown_0x2c8;
-  uint unknown_0x2cc;
-  uint unknown_0x2d0;
-};
-
 #pragma code_seg(".text$007C1920")
-void cSC43DRender_007C1920::GetViewportSize(int *width, int *height)
+void cSC43DRender::GetViewportSize(uint32_t &width, uint32_t &height)
 {
-  *width = viewportWidth;
-  *height = viewportHeight;
+	width = viewportWidth;
+	height = viewportHeight;
 }
 
 #pragma code_seg(".text$007C1940")
-void cSC43DRender_007C1920::SetViewportSize(int width, int height)
+void cSC43DRender::SetViewportSize(uint32_t width, uint32_t height)
 {
-  viewportWidth = width;
-  viewportHeight = height;
-  unknown_0x078 = width;
-  unknown_0x07c = height;
+	viewportWidth = width;
+	viewportHeight = height;
+	drawCorners[2] = width;
+	drawCorners[3] = height;
 }
 
 #pragma code_seg(".text$007C1960")
-void cSC43DRender_007C1920::SetSubpixelImageBias(float biasX, float biasY)
+void cSC43DRender::SetSubpixelImageBias(float biasX, float biasY)
 {
-  subpixelImageBiasX = biasX;
-  subpixelImageBiasY = biasY;
+	subpixelImageBiasX = biasX;
+	subpixelImageBiasY = biasY;
 }
 
 #pragma code_seg(".text$007C2330")
-void cSC43DRender_007C1920::GetShakeOffsets(float *offsetX, float *offsetY)
+void cSC43DRender::GetShakeOffsets(float &offsetX, float &offsetY)
 {
-  *offsetX = (float)shakeOffsetX;
-  *offsetY = (float)shakeOffsetY;
+	offsetX = (float)shakeOffsetX;
+	offsetY = (float)shakeOffsetY;
 }
 
 #pragma code_seg(".text$007C2350")
-void cSC43DRender_007C1920::SetViewportClearColor(const float *color)
+void cSC43DRender::SetViewportClearColor(const float *color)
 {
-  unknown_0x1a0 = false;
-  viewportClearColor[0] = color[0];
-  viewportClearColor[1] = color[1];
-  viewportClearColor[2] = color[2];
-  viewportClearColor[3] = color[3];
+	flag_0x1A0 = false;
+	clearColor.red = color[0];
+	clearColor.green = color[1];
+	clearColor.blue = color[2];
+	clearColor.alpha = color[3];
 }
 
 #pragma code_seg(".text$007C25F0")
-void *cSC43DRender_007C1920::GetBackgroundPicture(bool *flag)
+cIGZBuffer *cSC43DRender::GetBackgroundPicture(bool *inWorld)
 {
-  if (flag != 0) {
-    *flag = unknown_0x060;
-  }
-  return backgroundPicture;
+	if (inWorld)
+		*inWorld = backgroundInWorld;
+	return backgroundPicture;
 }
 
 #pragma code_seg(".text$007C2750")
-unsigned char  GetBackingStoreEnabled_007C2750()
+bool cSC43DRender::GetBackingStoreEnabled()
 {
-  return DAT_00b0dc19;
+	return *(bool *)&DAT_00b0dc19;
 }
 
 #pragma code_seg(".text$007C2C00")
-bool cSC43DRender_007C1920::GetViewFogEnabled()
+bool cSC43DRender::GetViewFogEnabled()
 {
-  return viewFogEnabled;
+	return viewFogEnabled;
 }
 
 #pragma code_seg(".text$007C2C30")
-bool cSC43DRender_007C1920::GetLightingEnabled()
+bool cSC43DRender::GetLightingEnabled()
 {
-  return lightingEnabled;
+	return lightingEnabled;
 }
 
 #pragma code_seg(".text$007C2DB0")
-void cSC43DRender_007C1920::GetStatsString2(int *text)
+void cSC43DRender::GetStatsString2(cIGZString &text)
 {
-  (**(code **)(*text + 0x6c))
-            (text,"QGT:%u MST:%u MTC:%u, MC1:%u MDC:%u AIT:%u AMT:%u ART:%u TPT%u MPT:%u",
-             unknown_0x2a4, unknown_0x2a8,
-             unknown_0x2b0, unknown_0x2b4,
-             unknown_0x2b8, unknown_0x2c0,
-             unknown_0x2c4, unknown_0x2c8,
-             unknown_0x2cc, unknown_0x2d0);
+	text.Sprintf("QGT:%u MST:%u MTC:%u, MC1:%u MDC:%u AIT:%u AMT:%u ART:%u TPT%u MPT:%u",
+		field_0x2A4, field_0x2A8, field_0x2B0, field_0x2B4, field_0x2B8, field_0x2C0, field_0x2C4, field_0x2C8, field_0x2CC, field_0x2D0);
 }
 #pragma code_seg()

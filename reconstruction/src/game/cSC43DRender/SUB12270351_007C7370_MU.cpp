@@ -1,139 +1,50 @@
-// cSC43DRender_007C7370 (007C7370): collects the models of the visible part of the model grid, sorts them front to back and draws them.
+// cSC43DRender (007C7370): collects the models of the visible part of the model grid, sorts them front to back and draws them.
 #include <vector>
 #include "cS3DVector3.h"
 #include "SC4DrawContext.h"
 #include "SC4QuadGridQuadrant.h"
+#include "cIS3DModelInstance.h"
+#include "SC4QuadGrid.h"
+#include "cSC43DRender.h"
 
 extern "C" double fabs(double);
 #pragma intrinsic(fabs)
 
-typedef unsigned short uint16_t;
-typedef unsigned int uint32_t;
-
-struct cScreenRect_007C7370 { float left, top, right, bottom; };
-struct cDepthPlane_007C7370 { float x, y, z, offset; };
-
-class cS3DViewUtilities_007C7370;
-
-class cIS3DModelInstance_007C7370
-{
-public:
-	virtual void vfn_0x00_007C7370();
-	virtual void vfn_0x04_007C7370();
-	virtual void vfn_0x08_007C7370();
-	virtual void vfn_0x0c_007C7370();
-	virtual void vfn_0x10_007C7370();
-	virtual void vfn_0x14_007C7370();
-	virtual void vfn_0x18_007C7370();
-	virtual void vfn_0x1c_007C7370();
-	virtual void vfn_0x20_007C7370();
-	virtual void vfn_0x24_007C7370();
-	virtual void vfn_0x28_007C7370();
-	virtual void vfn_0x2c_007C7370();
-	virtual int Draw(SC4DrawContext *context, int overlay);   // 0x30, 2: needs another pass
-	virtual void vfn_0x34_007C7370();
-	virtual void vfn_0x38_007C7370();
-	virtual void vfn_0x3c_007C7370();
-	virtual void vfn_0x40_007C7370();
-	virtual void GetSortValue(uint32_t *bias);                 // 0x44
-};
-
-struct SC4QuadGridElement
-{
-	enum
-	{
-		kDrawLast = 0x0001,
-		kHidden = 0x0008,
-		kOverlay = 0x0080,
-		kDrawSecond = 0x0100
-	};
-	int pad_0x00;
-	uint16_t pad_0x04;
-	uint16_t mFlags;                   // +0x06
-	int mColumn, mRow;                 // +0x08, the first cell that holds the element
-	int pad_0x10[2];
-	cIS3DModelInstance_007C7370 *mModel;        // +0x18
-	cS3DVector3 mBoundsMin;            // +0x1C
-	cS3DVector3 mBoundsMax;            // +0x28
-};
-
-// the same declaration as in the matched 0x005F2C70 of this grid
-struct SC4QuadGridColumn_007C7370
-{
-	SC4QuadGridQuadrant *mFirst;
-	SC4QuadGridQuadrant *mLast;
-	SC4QuadGridQuadrant *mEndOfStorage;
-};
-
-class SC4QuadGrid_007C7370
-{
-public:
-	void GetCellRange(const cScreenRect_007C7370 &rect, int *left, int *top, int *right, int *bottom);   // 0x005F29C0
-
-	int pad_0x00[5];
-	SC4QuadGridColumn_007C7370 *mColumns;       // +0x14
-};
-
-struct cModelDrawKey_007C7370
-{
-	void Set(SC4QuadGridElement *element, const cDepthPlane_007C7370 &plane);   // 0x007C2EB0
-
-	cIS3DModelInstance_007C7370 *mModel;
-	uint32_t mDepth;
-};
-
-// 0x007C2EB0, integrated; visible: the original keeps mDepth in a register past a store through the
+// 0x007C2EB0, integrated; visible: the original keeps the depth in a register past a store through the
 // end pointer of the list, so cl knew that Set does not keep the address of the key (not byte-verified here)
-inline void cModelDrawKey_007C7370::Set(SC4QuadGridElement *element, const cDepthPlane_007C7370 &plane)
+inline void cSC4ModelSortElement::Set(SC4QuadGridElement *element, const cDepthPlane &plane)
 {
-	mModel = element->mModel;
-	cS3DVector3 sum = element->mBoundsMin + element->mBoundsMax;
+	model = element->model;
+	cS3DVector3 sum = element->boundsMin + element->boundsMax;
 	cS3DVector3 center = sum * 0.5f;
-	cS3DVector3 size = element->mBoundsMax - element->mBoundsMin;
+	cS3DVector3 size = element->boundsMax - element->boundsMin;
 	float extentX = (float)fabs(size.x * plane.x);
 	float extentY = (float)fabs(size.y * plane.y);
 	float depth = (extentY + extentX + (float)fabs(size.z * plane.z)) * 0.5f
 		+ center.y * plane.y + center.x * plane.x + center.z * plane.z + plane.offset;
 	float bits = depth * 65535.0f + 12582912.0f;
-	mDepth = *(int *)&bits + 0xb4c00000;
+	this->depth = *(int *)&bits + 0xb4c00000;
 }
 
-void GetViewDepthPlane_007C7370(cDepthPlane_007C7370 &plane, cS3DViewUtilities_007C7370 *view);   // 0x007C2F80
-void SortFrontToBack_007C7370(cModelDrawKey_007C7370 *keys, int count);                  // 0x007C56D0
-
-class cSC43DRender_007C7370
-{
-public:
-	void DrawModels();
-	void GetUpdateRect_007C7370(cScreenRect_007C7370 &rect, int margin);   // 0x007C1FD0
-
-private:
-	char pad_0x000[0x114];
-	cS3DViewUtilities_007C7370 *mViewUtilities;                // +0x114
-	void *mLightingManager;
-	SC4DrawContext *mDrawContext;                     // +0x11C
-	SC4QuadGrid_007C7370 *mModelGrid;                          // +0x120
-	float mGridSize;
-	std::vector<SC4QuadGridElement *> mOverlayModels; // +0x128
-	std::vector<cModelDrawKey_007C7370> mDrawLists[3];         // +0x134, drawn in this order; only the first is sorted front to back
-};
+void GetViewDepthPlane_007C7370(cDepthPlane &plane, SC4ViewUtilities *view);   // 0x007C2F80
+void SortFrontToBack_007C7370(cSC4ModelSortElement *keys, int count);                  // 0x007C56D0
 
 #pragma code_seg(".text$007C7370")
-void cSC43DRender_007C7370::DrawModels()
+void cSC43DRender::DrawStaticView()
 {
-	mDrawContext->field_0x50 = 1;
-	cScreenRect_007C7370 rect;
-	GetUpdateRect_007C7370(rect, 1);
-	cDepthPlane_007C7370 plane;
-	GetViewDepthPlane_007C7370(plane, mViewUtilities);
-	mDrawLists[0].clear();
-	mDrawLists[1].clear();
+	drawContext->field_0x50 = 1;
+	SC4Rect<float> rect;
+	GetVisibleContainerRect(rect, 1);
+	cDepthPlane plane;
+	GetViewDepthPlane_007C7370(plane, viewUtilities);
+	drawLists[0].clear();
+	drawLists[1].clear();
 
-	SC4QuadGrid_007C7370 *grid = mModelGrid;
+	SC4QuadGrid *grid = quadGrid;
 	if (grid)
 	{
 		int left, top, right, bottom;
-		grid->GetCellRange(rect, &left, &top, &right, &bottom);
+		grid->GetQuadrantsOfScreenRect(rect, left, top, right, bottom);
 		// computed and stored before the loops by the original (0x007C7451, 0x007C745C)
 		const int secondColumn = left + 1;
 		const int secondRow = top + 1;
@@ -141,48 +52,48 @@ void cSC43DRender_007C7370::DrawModels()
 		{
 			for (int y = top; y <= bottom; ++y)
 			{
-				SC4QuadGridQuadrant &cell = grid->mColumns[x].mFirst[y];
+				SC4QuadGridQuadrant &cell = grid->columns[x].first[y];
 				std::vector<SC4QuadGridElement *>::iterator it = cell.mElements.begin();
 				std::vector<SC4QuadGridElement *>::iterator end = cell.mElements.end();
 				for (; it != end; ++it)
 				{
 					SC4QuadGridElement *element = *it;
 					// an element that covers several cells is taken in the first one that is visited
-					if ((element->mFlags & SC4QuadGridElement::kHidden)
-						&& (((x - element->mColumn - 1) | (x - secondColumn)) & ((y - element->mRow - 1) | (y - secondRow))) < 0)
+					if ((element->flags & SC4QuadGridElement::kInStaticView)
+						&& (((x - element->column - 1) | (x - secondColumn)) & ((y - element->row - 1) | (y - secondRow))) < 0)
 					{
-						cModelDrawKey_007C7370 key;
+						cSC4ModelSortElement key;
 						key.Set(element, plane);
 						uint32_t bias;
-						element->mModel->GetSortValue(&bias);
-						key.mDepth = (bias << 16) + ((bias & 0xffff0000) + key.mDepth);
-						mDrawLists[0].push_back(key);
+						element->model->GetSortValue(bias);
+						key.depth = (bias << 16) + ((bias & 0xffff0000) + key.depth);
+						drawLists[0].push_back(key);
 					}
 				}
 			}
 		}
 	}
 
-	int count = mDrawLists[0].size();
+	int count = drawLists[0].size();
 	if (count != 0)
-		SortFrontToBack_007C7370(mDrawLists[0].begin(), count);
+		SortFrontToBack_007C7370(drawLists[0].begin(), count);
 
 	// draw the models again and again until none asks for another pass, 12 passes at most
-	mDrawContext->pass = 0;
+	drawContext->pass = 0;
 	int current = 0;
 	do
 	{
 		for (int i = 0; i < count; ++i)
 		{
-			cModelDrawKey_007C7370 &key = mDrawLists[current][i];
-			if (key.mModel->Draw(mDrawContext, 0) == 2)
-				mDrawLists[1 - current].push_back(key);
+			cSC4ModelSortElement &key = drawLists[current][i];
+			if (key.model->Draw(drawContext, false) == 2)
+				drawLists[1 - current].push_back(key);
 		}
-		mDrawLists[current].clear();
+		drawLists[current].clear();
 		current = 1 - current;
-		count = mDrawLists[current].size();
-		++mDrawContext->pass;
+		count = drawLists[current].size();
+		++drawContext->pass;
 	}
-	while (count != 0 && mDrawContext->pass < 12);
+	while (count != 0 && drawContext->pass < 12);
 }
 #pragma code_seg()

@@ -1,48 +1,38 @@
-class cSC43DRender_007C38D0
-{
-public:
-	void RestoreScrolledView();                                // 0x007C38D0
-	bool CopyArea_007C38D0(int sourceX, int sourceY, int width, int height, int destX, int destY);   // 0x007C2AC0
-private:
-	char pad_0x00[0x68];
-	int mWidth, mHeight;                                  // +0x68
-	char pad_0x70[0x1e8];
-	int mOffsetX, mOffsetY;                               // +0x258
-};
+#include "cSC43DRender.h"
 
 #pragma code_seg(".text$007C38D0")
-void cSC43DRender_007C38D0::RestoreScrolledView()
+void cSC43DRender::RestoreBackingStore()
 {
-	if (mOffsetY == 0 && mOffsetX == 0)
+	if (shakeOffsetY == 0 && shakeOffsetX == 0)
 	{
-		CopyArea_007C38D0(0, 0, mWidth, mHeight, 0, 0);
+		RestoreBackingStore(0, 0, viewportWidth, viewportHeight, 0, 0);
 		return;
 	}
 	int absX, sourceX, destX, absY, sourceY, destY;
-	if (mOffsetX < 0)
+	if (shakeOffsetX < 0)
 	{
-		absX = -mOffsetX;
+		absX = -shakeOffsetX;
 		destX = 0;
-		sourceX = -mOffsetX;
+		sourceX = -shakeOffsetX;
 	}
 	else
 	{
-		absX = mOffsetX;
-		destX = mOffsetX;
+		absX = shakeOffsetX;
+		destX = shakeOffsetX;
 		sourceX = 0;
 	}
-	if (mOffsetY < 0)
+	if (shakeOffsetY < 0)
 	{
-		absY = -mOffsetY;
+		absY = -shakeOffsetY;
 		destY = 0;
-		sourceY = -mOffsetY;
+		sourceY = -shakeOffsetY;
 	}
 	else
 	{
-		absY = mOffsetY;
-		destY = mOffsetY;
+		absY = shakeOffsetY;
+		destY = shakeOffsetY;
 		sourceY = 0;
 	}
-	CopyArea_007C38D0(sourceX, sourceY, mWidth - absX, mHeight - absY, destX, destY);
+	RestoreBackingStore(sourceX, sourceY, viewportWidth - absX, viewportHeight - absY, destX, destY);
 }
 #pragma code_seg()

@@ -1,38 +1,23 @@
 #include "cIGZIStream.h"
+#include "cSC43DRender.h"
 
 bool ReadObject_007C3180(cIGZIStream &stream, unsigned int id, void *object, int flags);   // 0x005D9730
 
-class cSC43DRender_007C3180
-{
-public:
-	bool Read(cIGZIStream &stream);
-
-private:
-	char pad_0x00[0x60];
-	int field_0x60, field_0x64;
-	int field_0x68[4];
-	int field_0x78[3];
-	int object;                      // +0x84
-	unsigned int field_0x88, field_0x8c;
-	char pad_0x90[0x44];
-	int field_0xd4;
-};
-
 #pragma code_seg(".text$007C3180")
-bool cSC43DRender_007C3180::Read(cIGZIStream &stream)
+bool cSC43DRender::Read(cIGZIStream &stream)
 {
 	unsigned short version;
 	stream.GetUint16(version);
 	if (version != 2)
 		return false;
-	stream.GetSint32(field_0x60);
-	stream.GetSint32(field_0x64);
+	stream.GetSint32(viewportWidth);
+	stream.GetSint32(viewportHeight);
 	for (int i = 0; i < 4; ++i)
-		stream.GetSint32(field_0x68[i]);
-	ReadObject_007C3180(stream, 0xc9c628ec, &object, 0);
-	stream.GetUint32(field_0x88);
-	stream.GetUint32(field_0x8c);
-	stream.GetSint32(field_0xd4);
+		stream.GetSint32(drawCorners[i]);
+	ReadObject_007C3180(stream, 0xc9c628ec, &cameraControl, 0);
+	stream.GetUint32(field_0x90);
+	stream.GetUint32(field_0x94);
+	stream.GetSint32(currentView);
 	return !stream.GetError();
 }
 #pragma code_seg()
