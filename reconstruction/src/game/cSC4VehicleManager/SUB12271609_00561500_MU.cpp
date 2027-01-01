@@ -141,7 +141,7 @@ bool cSC4VehicleManager_00561500::HandleFundsChanged()
 		if (controllerTemplate)
 		{
 			OccupantList_00561500 hospitals;
-			residential->GetHospitalBuildings(reinterpret_cast<std::list<cISC4Occupant *> &>(hospitals), 0);
+			residential->GetHospitalBuildings(hospitals, 0);
 			cISC4DepartmentBudget *department = budget->GetDepartmentBudget(0xaa538cb3);
 			for (OccupantList_00561500::const_iterator it = hospitals.begin(); it != hospitals.end(); it++)
 			{
@@ -156,7 +156,7 @@ bool cSC4VehicleManager_00561500::HandleFundsChanged()
 			}
 		}
 		OccupantList_00561500 schools;
-		residential->GetSchoolBuildings(reinterpret_cast<std::list<cISC4Occupant *> &>(schools), 0);
+		residential->GetSchoolBuildings(schools, 0);
 		cISC4DepartmentBudget *department = budget->GetDepartmentBudget(0x4a538cc6);
 		for (OccupantList_00561500::const_iterator it = schools.begin(); it != schools.end(); it++)
 		{
