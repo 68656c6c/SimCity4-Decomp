@@ -3,42 +3,10 @@
 #include "cGZWin.h"
 #include "cIGZDrawContext.h"
 #include "cIGZFont.h"
+#include "cRZRect.h"
+#include "cIGZBuffer.h"
+#include "cIGZGraphicSystem.h"
 
-// A copy of the type in cIGZBuffer.h with the constructor of both values, which the original expands here.
-struct cGZBufferColorType
-{
-	int32_t type;
-	uint32_t bitsPerPixel;
-	cGZBufferColorType(int32_t colorType, uint32_t bits) : type(colorType), bitsPerPixel(bits) {}
-	cGZBufferColorType(const cGZBufferColorType &other) : type(other.type), bitsPerPixel(other.bitsPerPixel) {}
-};
-// The slots used here. Width and Height are unsigned, unlike in cIGZBuffer.h: the original divides them as unsigned.
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual bool Init(int32_t width, int32_t height, cGZBufferColorType colorType);   // +0x0c
-	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual bool Lock(uint32_t flags);                              // +0x18
-	virtual bool Unlock(uint32_t flags);                            // +0x1c
-	virtual void vfn_0x20();
-	virtual uint32_t Width() const;                                 // +0x24
-	virtual uint32_t Height() const;                                // +0x28
-	virtual void vfn_0x2c();
-	virtual cRZRect *GetBufferArea() const;                         // +0x30
-	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-	virtual void vfn_0x44();
-	virtual bool Fill(uint32_t color, cRZRect *filledArea);         // +0x48
-	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual void vfn_0x6c(); virtual void vfn_0x70();
-	virtual bool Blt(cIGZBuffer *source, const cRZRect &sourceArea, const cRZRect &targetArea, const cRZRect *clip);   // +0x74
-	virtual uint32_t ConvertRGBValueToNative(uint8_t red, uint8_t green, uint8_t blue);   // +0x78
-};
-class cIGZGraphicSystem : public cIGZUnknown
-{
-public:
-	virtual bool CreateBuffer(cIGZBuffer **buffer);                 // +0x0c
-};
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 bool RZDrawBltTiled_00798710(cIGZBuffer *target, cIGZBuffer *image, const cRZRect *sourceArea, const cRZRect *targetArea,
 	int32_t offsetX, int32_t offsetY, const cRZRect *clip);   // 0x008D8BC0
@@ -107,8 +75,9 @@ bool cSC4WinCalloutBox_00798710::GZPaint()
 	cIGZGraphicSystem *graphicSystem = RZGetGraphicSystem();
 	if (backgroundImage)
 	{
-		tile.x = backgroundImage->Width() / 5;
-		tile.y = backgroundImage->Height() / 5;
+		// (uint32_t) here and below: the original divides the sizes of the images as unsigned
+		tile.x = (uint32_t)backgroundImage->Width() / 5;
+		tile.y = (uint32_t)backgroundImage->Height() / 5;
 	}
 	if (icon)
 	{
@@ -145,7 +114,7 @@ bool cSC4WinCalloutBox_00798710::GZPaint()
 		if (meterImage)
 		{
 			uint32_t meterWidth = meterImage->Width() * meterCount;
-			uint32_t meterHeight = meterImage->Height() / 2;
+			uint32_t meterHeight = (uint32_t)meterImage->Height() / 2;
 			if (textWidth < meterWidth)
 				textWidth = meterWidth;
 			textHeight += meterHeight + 8;
@@ -419,7 +388,7 @@ bool cSC4WinCalloutBox_00798710::GZPaint()
 		cRZRect area = meterArea;
 		area.Offset(boxArea.left + marginX + iconWidth, boxArea.top + marginX);   // (marginX twice, as in the original)
 		area.Offset(offset.x, offset.y);
-		member6C->BltTiled(meterImage, cRZRect(0, meterImage->Height() / 2, meterImage->Width(), meterImage->Height() / 2 + area.Height()), area, 0, 0);
+		member6C->BltTiled(meterImage, cRZRect(0, (uint32_t)meterImage->Height() / 2, meterImage->Width(), (uint32_t)meterImage->Height() / 2 + area.Height()), area, 0, 0);
 		area.right = area.left + (int)(area.Width() * meterLevel);
 		member6C->BltTiled(meterImage, cRZRect(0, 0, meterImage->Width(), area.Height()), area, 0, 0);
 	}

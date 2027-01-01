@@ -9,31 +9,8 @@
 #include "cRZRect.h"
 #include "cRZFile.h"
 #include "cISC4RegionalCity.h"
-
-struct cGZGraphicFormat_007AEDD0
-{
-	int type, bitsPerPixel;
-	cGZGraphicFormat_007AEDD0(int newType, int newBits) : type(newType), bitsPerPixel(newBits) {}
-	cGZGraphicFormat_007AEDD0(const cGZGraphicFormat_007AEDD0 &other) : type(other.type), bitsPerPixel(other.bitsPerPixel) {}   // built in the argument area in the original
-};
-
-class cIGZBuffer
-{
-public:
-	virtual bool QueryInterface(uint32_t iid, void **object);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Init(int width, int height, cGZGraphicFormat_007AEDD0 format);  // +0x0c
-	virtual void vfn_0x10_007AEDD0(); virtual void vfn_0x14_007AEDD0();
-	virtual bool Lock(uint32_t flags);                                 // +0x18
-	virtual void Unlock(uint32_t flags);                               // +0x1c
-	virtual void vfn_0x20_007AEDD0(); virtual void vfn_0x24_007AEDD0(); virtual void vfn_0x28_007AEDD0(); virtual void vfn_0x2c_007AEDD0();
-	virtual const cRZRect *GetBufferArea();                                  // +0x30
-	virtual void vfn_0x34_007AEDD0(); virtual void vfn_0x38_007AEDD0(); virtual void vfn_0x3c_007AEDD0(); virtual void vfn_0x40_007AEDD0(); virtual void vfn_0x44_007AEDD0(); virtual void vfn_0x48_007AEDD0();
-	virtual void vfn_0x4c_007AEDD0(); virtual void vfn_0x50_007AEDD0();
-	virtual uint32_t GetPixel(int x, int y);                           // +0x54
-	virtual void SetPixel(int x, int y, uint32_t colour);              // +0x58
-};
+#include "cIGZBuffer.h"
+#include "cIGZGraphicSystem.h"
 
 class cSLBuffer_007AEDD0
 {
@@ -172,13 +149,6 @@ public:
 	virtual cSC4City_007AEDD0 *GetNewCitySpecification();                                       // +0x9c
 };
 
-class cIGZGraphicSystem
-{
-public:
-	virtual void vfn_0x00_007AEDD0(); virtual void vfn_0x04_007AEDD0(); virtual void vfn_0x08_007AEDD0();
-	virtual bool CreateBuffer(cIGZBuffer **buffer);                    // +0x0c
-};
-
 extern cISC4App_007AEDD0 *DAT_00b43c94_007AEDD0;
 extern cIGZGraphicSystem *DAT_00b43c9c_007AEDD0;
 extern cIGZUnknown *DAT_00b43cd0_007AEDD0;
@@ -280,7 +250,7 @@ void cSC4WinRegionScreen_007AEDD0::CreateRegionFromBitmap()
 					int cellZ = info.cellZ;
 					int size = 256 >> (2 - info.size);
 					cIGZBuffer *heightMap = 0;
-					if (DAT_00b43c9c_007AEDD0->CreateBuffer(&heightMap) && heightMap->Init(size, size, cGZGraphicFormat_007AEDD0(2, 8)))
+					if (DAT_00b43c9c_007AEDD0->CreateBuffer(&heightMap) && heightMap->Init(size, size, cGZBufferColorType(2, 8)))
 					{
 						if (bitmap->Lock(0x800))
 						{

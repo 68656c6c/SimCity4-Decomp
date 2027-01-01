@@ -2,43 +2,9 @@
 #include <vector>
 #include "cRZAutoRefCount.h"
 #include "cRZRect.h"
+#include "cIGZBuffer.h"
+#include "cIGZGraphicSystem.h"
 
-// slots are named after their vtable offset
-struct cGZBufferFormat_007AD400
-{
-	int type;
-	int depth;
-	cGZBufferFormat_007AD400(int aType, int aDepth) : type(aType), depth(aDepth) {}
-	cGZBufferFormat_007AD400(const cGZBufferFormat_007AD400 &other) : type(other.type), depth(other.depth) {}
-};
-class cIGZBuffer
-{
-public:
-	virtual void vfn_0x00();
-	virtual unsigned int AddRef();
-	virtual unsigned int Release();
-	virtual bool Init(int width, int height, cGZBufferFormat_007AD400 format);   // +0x0c
-	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual bool Lock(unsigned int flags);                 // +0x18
-	virtual void Unlock(unsigned int flags);               // +0x1c
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual const cRZRect *GetBufferArea();                      // +0x30
-	virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40();
-	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
-	virtual unsigned int GetPixel(int x, int y);           // +0x54
-	virtual void SetPixel(int x, int y, unsigned int color);   // +0x58
-	virtual void vfn_0x5c(); virtual void vfn_0x60(); virtual void vfn_0x64(); virtual void vfn_0x68();
-	virtual void vfn_0x6c(); virtual void vfn_0x70(); virtual void vfn_0x74(); virtual void vfn_0x78();
-	virtual void vfn_0x7c(); virtual void vfn_0x80(); virtual void vfn_0x84();
-	virtual void *GetColorSurfaceBits();                               // +0x88
-	virtual int GetColorSurfaceStride();                               // +0x8c
-};
-class cIGZGraphicSystem
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual bool CreateBuffer(cIGZBuffer **buffer);        // +0x0c
-};
 struct cSpriteImage_007AD400
 {
 	char pad_0x00[0x10];
@@ -215,7 +181,7 @@ void cSpriteImageBuilder_007AD400::Build(cSpriteImage_007AD400 *sprite)
 	if (graphicSystem->CreateBuffer(reinterpret_cast<cIGZBuffer **>(sprite->mComposite.AsPPVoid())))
 	{
 		const cRZRect *rect = sprite->mColor->GetBufferArea();
-		if (!sprite->mComposite->Init(rect->Width(), rect->Height(), cGZBufferFormat_007AD400(9, 32)))
+		if (!sprite->mComposite->Init(rect->Width(), rect->Height(), cGZBufferColorType(9, 32)))
 			sprite->mComposite = 0;
 	}
 	MoveMaskToAlpha_007AD400(sprite->mColor, sprite->mMask);

@@ -3,28 +3,10 @@
 #include "cIGZCOM.h"
 #include "cIGZFramework.h"
 #include "cGZWin.h"
+#include "cIGZBuffer.h"
+#include "cIGZGraphicSystem.h"
 
 class cIGZString;
-struct cGZBufferFormat_007C1670
-{
-	int type, bitsPerPixel;
-	cGZBufferFormat_007C1670(int t, int bits) : type(t), bitsPerPixel(bits) {}
-	cGZBufferFormat_007C1670(const cGZBufferFormat_007C1670 &src) : type(src.type), bitsPerPixel(src.bitsPerPixel) {}  // the argument is copied into the call area member by member
-};
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual bool Init(int width, int height, cGZBufferFormat_007C1670 format);            // +0x0c
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20();
-	virtual uint32_t Width();                                                    // +0x24
-	virtual uint32_t Height();                                                   // +0x28
-};
-class cIGZGraphicSystem : public cIGZUnknown // interface 0x0073283c
-{
-public:
-	virtual bool CreateBuffer(cIGZBuffer **buffer);                              // +0x0c
-};
 cIGZFramework *RZGetFramework();                                                     // 0x008793EC
 template <class T, uint32_t iid, uint32_t srvid> class cRZSysServPtr
 {
@@ -106,9 +88,10 @@ bool cWinBMPView_007C1670::SetBMPFromFile(const cIGZString &path)
 	{
 		if (fitToWindow)
 		{
-			float bufferWidth = (float)buffer->Width();
+			// (uint32_t): the original converts the sizes as unsigned
+			float bufferWidth = (float)(uint32_t)buffer->Width();
 			float windowWidth = (float)GetW();
-			float bufferHeight = (float)buffer->Height();
+			float bufferHeight = (float)(uint32_t)buffer->Height();
 			float windowHeight = (float)GetH();
 			cRZAutoRefCount<cIGZBuffer> scaled;
 			float scaleX = windowWidth / bufferWidth;
@@ -118,7 +101,7 @@ bool cWinBMPView_007C1670::SetBMPFromFile(const cIGZString &path)
 				// The temporary service pointer in this condition is what leaves the zero store to [esp+0x20] at the
 				// start of the function: its construction flag, which is never read.
 				if (cGraphicSystemServicePtr_007C1670()->CreateBuffer(scaled.AsPPObj())
-					&& scaled->Init((int)windowWidth, (int)windowHeight, cGZBufferFormat_007C1670(9, 32)))
+					&& scaled->Init((int)windowWidth, (int)windowHeight, cGZBufferColorType(9, 32)))
 				{
 					Resample_007C1670(scaled, buffer);
 					buffer = scaled;

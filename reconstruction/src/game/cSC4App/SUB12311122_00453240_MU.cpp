@@ -13,6 +13,8 @@
 #include "cIGZMessageTarget2.h"
 #include "cIGZWinMessageTarget.h"
 #include "cISC4App.h"
+#include "cIGZBuffer.h"
+#include "cIGZGraphicSystem.h"
 
 void *AllocateObject(uint32_t size);   // 0x005E55E0
 
@@ -161,28 +163,8 @@ private:
 	char pad_0x00[0x2C];
 };
 
-struct cGDrawColorType
-{
-	int type, bitDepth;
-	cGDrawColorType(int t, int b) : type(t), bitDepth(b) {}
-	cGDrawColorType(const cGDrawColorType &other) : type(other.type), bitDepth(other.bitDepth) {}
-};
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual bool Init(uint32_t width, uint32_t height, cGDrawColorType colorType);   // +0x0C
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1C();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2C();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual cGDrawColorType GetColorType();   // +0x3C
-};
-class cIGZGraphicSystem : public cIGZUnknown
-{
-public:
-	virtual bool CreateBuffer(cIGZBuffer **buffer);   // +0x0C
-};
 extern cIGZGraphicSystem *gpGraphicSystem;   // 0x00B43C9C
-void InitBlender(const cGDrawColorType &colorType);   // 0x00985D40
+void InitBlender(const cGZBufferColorType &colorType);   // 0x00985D40
 
 cIGZCOM *RZGetCOM();   // 0x0090DDF1
 
@@ -326,7 +308,7 @@ bool cSC4App::PostFrameWorkInit()
 	cIGZBuffer *buffer = 0;
 	if (gpGraphicSystem->CreateBuffer(&buffer))
 	{
-		buffer->Init(32, 32, cGDrawColorType(3, 16));
+		buffer->Init(32, 32, cGZBufferColorType(3, 16));
 		InitBlender(buffer->GetColorType());
 		buffer->Release();
 	}

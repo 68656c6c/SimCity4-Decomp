@@ -3,54 +3,9 @@
 // then copies that buffer to the window.
 #include "gzcom.h"
 #include "cRZAutoRefCount.h"
-#include "models/GZGeometry.h"
-
-struct cGZPixelFormat
-{
-	cGZPixelFormat(uint32_t type_, uint32_t flags_) : type(type_), flags(flags_) {}
-	// (memberwise: the original builds the argument through a pointer to it)
-	cGZPixelFormat(const cGZPixelFormat &src) : type(src.type), flags(src.flags) {}
-	uint32_t type;
-	uint32_t flags;
-};
-
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual bool Init(int32_t width, int32_t height, cGZPixelFormat format);   // 0x0c
-	virtual void vfn_0x10_0079B0E0();
-	virtual void vfn_0x14_0079B0E0();
-	virtual bool Lock(uint32_t flags);   // 0x18
-	virtual bool Unlock(uint32_t flags);   // 0x1c
-	virtual void vfn_0x20_0079B0E0();
-	virtual int32_t Width();   // 0x24
-	virtual int32_t Height();   // 0x28
-	virtual void vfn_0x2c_0079B0E0();
-	virtual const cRZRect *GetBufferArea();   // 0x30
-	virtual void vfn_0x34_0079B0E0();
-	virtual void vfn_0x38_0079B0E0();
-	virtual void vfn_0x3c_0079B0E0();
-	virtual void vfn_0x40_0079B0E0();
-	virtual void vfn_0x44_0079B0E0();
-	virtual bool Fill(uint32_t color, const cRZRect *area);   // 0x48
-	virtual void vfn_0x4c_0079B0E0();
-	virtual void vfn_0x50_0079B0E0();
-	virtual void vfn_0x54_0079B0E0();
-	virtual void vfn_0x58_0079B0E0();
-	virtual void vfn_0x5c_0079B0E0();
-	virtual void vfn_0x60_0079B0E0();
-	virtual void vfn_0x64_0079B0E0();
-	virtual void vfn_0x68_0079B0E0();
-	virtual void vfn_0x6c_0079B0E0();
-	virtual void vfn_0x70_0079B0E0();
-	virtual bool Blt(cIGZBuffer *image, const cRZRect *source, const cRZRect *target, const cRZRect *clip);   // 0x74
-};
-
-class cIGZGraphicSystem : public cIGZUnknown
-{
-public:
-	virtual bool CreateBuffer(void **buffer);   // 0x0c
-};
+#include "cRZRect.h"
+#include "cIGZBuffer.h"
+#include "cIGZGraphicSystem.h"
 
 cIGZGraphicSystem *RZGetGraphicSystem();   // 0x00913C1A
 bool RZDrawBltTiled_0079B0E0(cIGZBuffer *buffer, cIGZBuffer *image, const cRZRect *source, const cRZRect *target,
@@ -97,9 +52,9 @@ bool cSC4WinTertiaryMenuFrame_0079B0E0::GZPaint()
 		if (!mFrame || mFrame->Width() != mWindowArea.Width() || mFrame->Height() != mWindowArea.Height())
 		{
 			if (graphicSystem)
-				graphicSystem->CreateBuffer(mFrame.AsPPVoid());
+				graphicSystem->CreateBuffer(reinterpret_cast<cIGZBuffer **>(mFrame.AsPPVoid()));
 			if (mFrame)
-				mFrame->Init(mWindowArea.Width(), mWindowArea.Height(), cGZPixelFormat(1, 0));
+				mFrame->Init(mWindowArea.Width(), mWindowArea.Height(), cGZBufferColorType(1, 0));
 		}
 		if (mFrame && mFrame->Lock(0x8001))
 		{
@@ -132,24 +87,24 @@ bool cSC4WinTertiaryMenuFrame_0079B0E0::GZPaint()
 				}
 			}
 			// (the rects are temporaries of each call: the original loads mFrame before it computes them)
-			mFrame->Blt(mImage, &cRZRect(upX, 0, upX + mEdgeWidth, mEdgeHeight),
-				&cRZRect(mWindowArea.right - mWindowArea.left - mEdgeWidth, 0, mWindowArea.Width(), mEdgeHeight), 0);
+			mFrame->Blt(mImage, cRZRect(upX, 0, upX + mEdgeWidth, mEdgeHeight),
+				cRZRect(mWindowArea.right - mWindowArea.left - mEdgeWidth, 0, mWindowArea.Width(), mEdgeHeight), 0);
 			RZDrawBltTiled_0079B0E0(mFrame, mImage,
 				&cRZRect(middleX, mEdgeHeight, middleX + mEdgeWidth, mEdgeHeight + mMiddleHeight),
 				&cRZRect(mWindowArea.right - mWindowArea.left - mEdgeWidth, mEdgeHeight, mWindowArea.Width(),
 					mWindowArea.Height() - mEdgeHeight), 0, 0, 0);
 			mFrame->Blt(mImage,
-				&cRZRect(downX, mEdgeHeight + mMiddleHeight, downX + mEdgeWidth, mEdgeHeight * 2 + mMiddleHeight),
-				&cRZRect(mWindowArea.right - mWindowArea.left - mEdgeWidth, mWindowArea.Height() - mEdgeHeight,
+				cRZRect(downX, mEdgeHeight + mMiddleHeight, downX + mEdgeWidth, mEdgeHeight * 2 + mMiddleHeight),
+				cRZRect(mWindowArea.right - mWindowArea.left - mEdgeWidth, mWindowArea.Height() - mEdgeHeight,
 					mWindowArea.Width(), mWindowArea.Height()), 0);
-			mFrame->Blt(mImage, &cRZRect(0, 0, mPointerWidth, mPointerHeight),
-				&cRZRect(0, mPointerTop, mPointerWidth, mPointerTop + mPointerHeight), 0);
+			mFrame->Blt(mImage, cRZRect(0, 0, mPointerWidth, mPointerHeight),
+				cRZRect(0, mPointerTop, mPointerWidth, mPointerTop + mPointerHeight), 0);
 			mFrame->Unlock(0x8010);
 		}
 	}
 	if (mFrame && mBuffer->Lock(0x8010))
 	{
-		mBuffer->Blt(mFrame, mFrame->GetBufferArea(), &mArea, 0);
+		mBuffer->Blt(mFrame, *mFrame->GetBufferArea(), mArea, 0);
 		mBuffer->Unlock(0x8010);
 	}
 	return true;

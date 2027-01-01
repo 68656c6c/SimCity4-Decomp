@@ -3,39 +3,9 @@
 #include "cIGZWin.h"
 #include "cIGZWinBMP.h"
 #include "cIGZWinFlatRect.h"
+#include "cIGZBuffer.h"
+#include "cIGZGraphicSystem.h"
 
-struct cGZBufferFormat_0047B890
-{
-	int type, bitsPerPixel;
-	cGZBufferFormat_0047B890(int t, int bits) : type(t), bitsPerPixel(bits) {}
-	cGZBufferFormat_0047B890(const cGZBufferFormat_0047B890 &src) : type(src.type), bitsPerPixel(src.bitsPerPixel) {}
-};
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual bool Init(int width, int height, cGZBufferFormat_0047B890 format);   // 0x0c
-	virtual void vfn_0x10_0047B890();
-	virtual void vfn_0x14_0047B890();
-	virtual void vfn_0x18_0047B890();
-	virtual void vfn_0x1c_0047B890();
-	virtual void vfn_0x20_0047B890();
-	virtual void vfn_0x24_0047B890();
-	virtual void vfn_0x28_0047B890();
-	virtual void vfn_0x2c_0047B890();
-	virtual void vfn_0x30_0047B890();
-	virtual void vfn_0x34_0047B890();
-	virtual void vfn_0x38_0047B890();
-	virtual cGZBufferFormat_0047B890 GetColorType();   // 0x3c
-};
-
-class cIGZGraphicSystem
-{
-public:
-	virtual void vfn_0x00_0047B890();
-	virtual void vfn_0x04_0047B890();
-	virtual void vfn_0x08_0047B890();
-	virtual bool CreateBuffer(cIGZBuffer **buffer);   // 0x0c
-};
 class cIGZCursor : public cIGZUnknown
 {
 public:
@@ -53,7 +23,7 @@ public:
 };
 extern cIGZGraphicSystem *gGraphicSystem_0047B890;   // 0x00B43C9C
 cIGZCursorManager *GetCursorManager();   // 0x00602680
-void InitBlendTables_0047B890(const cGZBufferFormat_0047B890 &format);   // 0x00985D40
+void InitBlendTables_0047B890(const cGZBufferColorType &format);   // 0x00985D40
 
 class cGZWinGen_0047B890
 {
@@ -121,7 +91,7 @@ void cSC4WinLotConfigurationEditor_0047B890::PostInit()
 		cIGZBuffer *image = 0;
 		if (gGraphicSystem_0047B890->CreateBuffer(&image))
 		{
-			image->Init(mLotImage->AsIGZWin()->GetW(), mLotImage->AsIGZWin()->GetH(), cGZBufferFormat_0047B890(3, 16));
+			image->Init(mLotImage->AsIGZWin()->GetW(), mLotImage->AsIGZWin()->GetH(), cGZBufferColorType(3, 16));
 			mLotImage->SetBMP(image);
 			InitBlendTables_0047B890(image->GetColorType());
 			image->Release();

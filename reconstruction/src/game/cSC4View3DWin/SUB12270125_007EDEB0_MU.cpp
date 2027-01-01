@@ -16,18 +16,9 @@
 #include "cISC4View3DWin.h"
 #include "cIGZWinBtn.h"
 #include "cISC4City.h"
-struct cGZRect_007EDEB0
-{
-	int left, top, right, bottom;
-	cGZRect_007EDEB0() {}
-	cGZRect_007EDEB0(int l, int t, int r, int b) : left(l), top(t), right(r), bottom(b) {}
-	int Width() const { return right - left; }
-	int Height() const { return bottom - top; }
-	void Offset(int dx, int dy) { left += dx; right += dx; top += dy; bottom += dy; }
-	void MoveTo(int x, int y) { int dx = x - left; int dy = y - top; Offset(dx, dy); }
-};
-struct sBufferFormat_007EDEB0 { int type, field_0x04; sBufferFormat_007EDEB0(int t, int f) : type(t), field_0x04(f) {} sBufferFormat_007EDEB0(const sBufferFormat_007EDEB0 &other) : type(other.type), field_0x04(other.field_0x04) {} };
-
+#include "cRZRect.h"
+#include "cIGZBuffer.h"
+#include "cIGZGraphicSystem.h"
 class cIGZWinProcFilter_007EDEB0
 {
 public:
@@ -89,18 +80,7 @@ public:
 	virtual void vfn_0x10_007EDEB0(); virtual void vfn_0x14_007EDEB0(); virtual void vfn_0x18_007EDEB0();
 	virtual void SetWinProc(cIGZWinProc_007EDEB0 *proc);   // 0x1c
 	virtual void vfn_0x20_007EDEB0(); virtual void vfn_0x24_007EDEB0(); virtual void vfn_0x28_007EDEB0();
-	virtual void SetUserArea(const cGZRect_007EDEB0 *border);   // 0x2c
-};
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual bool Init(uint32_t width, uint32_t height, sBufferFormat_007EDEB0 format);   // 0x0c
-	virtual void vfn_0x10_007EDEB0(); virtual void vfn_0x14_007EDEB0(); virtual void vfn_0x18_007EDEB0(); virtual void vfn_0x1c_007EDEB0(); virtual void vfn_0x20_007EDEB0(); virtual void vfn_0x24_007EDEB0();
-	virtual void vfn_0x28_007EDEB0(); virtual void vfn_0x2c();
-	virtual cGZRect_007EDEB0 *GetBufferArea();   // 0x30
-	virtual void vfn_0x34_007EDEB0(); virtual void vfn_0x38_007EDEB0(); virtual void vfn_0x3c_007EDEB0(); virtual void vfn_0x40_007EDEB0(); virtual void vfn_0x44_007EDEB0(); virtual void vfn_0x48_007EDEB0();
-	virtual void vfn_0x4c_007EDEB0(); virtual void vfn_0x50_007EDEB0(); virtual void vfn_0x54_007EDEB0(); virtual void vfn_0x58();
-	virtual void SetTransparency(uint32_t color);   // 0x5c
+	virtual void SetUserArea(const cRZRect *border);   // 0x2c
 };
 class cIGZWinBMP_007EDEB0 : public cIGZUnknown
 {
@@ -108,7 +88,7 @@ public:
 	virtual cIGZWin *AsIGZWin();   // 0x0c
 	virtual void SetBMP(cIGZBuffer *bitmap);   // 0x10
 	virtual void vfn_0x14_007EDEB0(); virtual void vfn_0x18_007EDEB0(); virtual void vfn_0x1c_007EDEB0();
-	virtual void SetImageArea(const cGZRect_007EDEB0 *area);   // 0x20
+	virtual void SetImageArea(const cRZRect *area);   // 0x20
 	virtual void vfn_0x24_007EDEB0(); virtual void vfn_0x28_007EDEB0();
 	virtual void SetWinBMPFlag(int flag, bool on);   // 0x2c
 };
@@ -118,11 +98,6 @@ public:
 	virtual cIGZWin *AsIGZWin();   // 0x0c
 };
 cIGZCOM *GZCOM();                                                            // 0x0090DDF1
-class cIGZGraphicSystem : public cIGZUnknown
-{
-public:
-	virtual bool CreateBuffer(void **out);   // 0x0c
-};
 extern cIGZGraphicSystem *DAT_00b43c9c_007EDEB0;
 // read before the old bitmap is released (0x007EEF16), so the pointer is fetched by its own expression
 inline cIGZGraphicSystem *GraphicSystem_007EDEB0() { return DAT_00b43c9c_007EDEB0; }
@@ -187,7 +162,7 @@ class cGZWin : public cIGZWin
 {
 public:
 	char pad_0x04[0xa4];
-	cGZRect_007EDEB0 area;                                      // +0x0b4 of the view
+	cRZRect area;                                      // +0x0b4 of the view
 	char pad_0xb8[0xd8 - 0xb8];
 };
 class cSC4View3DWin_007EDEB0 : public cISC4View3DWin, public cIGZMessageTarget2, public cIGZWinProcFilter_007EDEB0, public cGZWin
@@ -239,7 +214,7 @@ void cSC4View3DWin_007EDEB0::AddGUI()
 		{
 			mainWindow->AddMessageFilter(this);
 			mainWindowGen->SetWinProc(0);
-			mainWindowGen->SetUserArea(&cGZRect_007EDEB0(0, 0, 0, 0));
+			mainWindowGen->SetUserArea(&cRZRect(0, 0, 0, 0));
 		}
 		uint32_t width = GetW();
 		uint32_t height = GetH();
@@ -303,7 +278,7 @@ void cSC4View3DWin_007EDEB0::AddGUI()
 			window->QueryInterface(0x5386d516, reinterpret_cast<void **>(&menuWindowGens[i]));
 			window->AddMessageFilter(this);
 			menuWindowGens[i]->SetWinProc(emptyWinProc);
-			menuWindowGens[i]->SetUserArea(&cGZRect_007EDEB0(0, 0, 0, 0));
+			menuWindowGens[i]->SetUserArea(&cRZRect(0, 0, 0, 0));
 			PrepareWindow_007EDEB0(window);
 			switch (i)
 			{
@@ -452,10 +427,10 @@ void cSC4View3DWin_007EDEB0::AddGUI()
 	bitmapWindow->AsIGZWin()->SetFlag(0x200000, true);
 	bitmapWindow->AsIGZWin()->SetFlag(4, true);
 	bitmapWindow->AsIGZWin()->HideWindow();
-	if (GraphicSystem_007EDEB0()->CreateBuffer(bitmap.AsPPVoid()))
+	if (GraphicSystem_007EDEB0()->CreateBuffer(reinterpret_cast<cIGZBuffer **>(bitmap.AsPPVoid())))
 	{
-		bitmap->Init(0x80, 0x20, sBufferFormat_007EDEB0(1, 0));
-		cGZRect_007EDEB0 area = *bitmap->GetBufferArea();
+		bitmap->Init(0x80, 0x20, cGZBufferColorType(1, 0));
+		cRZRect area = *bitmap->GetBufferArea();
 		area.MoveTo(0, 0);
 		bitmapWindow->SetBMP(bitmap);
 		bitmapWindow->SetImageArea(&area);

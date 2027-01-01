@@ -6,41 +6,7 @@
 #include "cGZPersistResourceKey.h"
 #include "cIGZCOM.h"
 #include "cIGZPersistResourceManager.h"
-
-struct cGZBufferColorType
-{
-	cGZBufferColorType(int32_t type);               // 0x0044A490
-	cGZBufferColorType(int32_t aType, uint32_t aBitsPerPixel) : type(aType), bitsPerPixel(aBitsPerPixel) {}
-	cGZBufferColorType(const cGZBufferColorType &other) : type(other.type), bitsPerPixel(other.bitsPerPixel) {}
-
-	int32_t type;
-	uint32_t bitsPerPixel;
-};
-
-// Same slots as in cIGZBuffer.h, which has no color type constructor from two values.
-class cIGZBuffer : public cIGZUnknown
-{
-public:
-	virtual bool Init(int32_t width, int32_t height, cGZBufferColorType colorType);   // +0x0c
-	virtual void vfn_0x10(); virtual void vfn_0x14();
-	virtual bool Lock(uint32_t flags);              // +0x18
-	virtual bool Unlock(uint32_t flags);            // +0x1c
-	virtual void vfn_0x20();
-	virtual int32_t Width() const;                  // +0x24
-	virtual int32_t Height() const;                 // +0x28
-	virtual void vfn_0x2c();
-	virtual cRZRect *GetBufferArea() const;         // +0x30
-	virtual void vfn_0x34();
-	virtual void GetColorType(cGZBufferColorType &colorType) const;   // +0x38
-	virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual void vfn_0x4c(); virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
-	virtual void SetTransparency(uint32_t color);   // +0x5c
-	virtual void vfn_0x60(); virtual void vfn_0x64();
-	virtual bool GetTransparentColor(uint32_t &color) const;          // +0x68
-	virtual void RemoveTransparency();              // +0x6c
-	virtual void vfn_0x70();
-	virtual bool Blt(cIGZBuffer *source, const cRZRect &sourceArea, const cRZRect &targetArea, const cRZRect *clip);   // +0x74
-};
+#include "cIGZBuffer.h"
 
 // Smart pointer for a GZCOM interface.
 template <class T> class cRZAutoRefCount
