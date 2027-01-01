@@ -1,193 +1,126 @@
 #include <stddef.h>
 #include "cRZRect.h"
 #include "cGZPersistResourceKey.h"
-#define SLOT_007EAEB0(n) virtual void vfn_##n();
-#define SLOT4_007EAEB0(n) SLOT_007EAEB0(n##0) SLOT_007EAEB0(n##4) SLOT_007EAEB0(n##8) SLOT_007EAEB0(n##c)
-typedef unsigned int uint32_t;
+#include "cIGZBuffer.h"
+#include "cISC4City.h"
+#include "cISC4TutorialSystem.h"
+#include "cSC4View3DWin.h"
 
-class cIGZBuffer;
 class cSLBuffer_007EAEB0   // (layout as in the integrated constructor at 0x00602B00)
 {
 public:
-	cSLBuffer_007EAEB0(const cGZPersistResourceKey &key, bool param2, bool param3);   // 0x00602B00
+	cSLBuffer_007EAEB0(const cGZPersistResourceKey &key, int32_t colorType, bool);   // 0x00602B00
 	~cSLBuffer_007EAEB0();                                                            // 0x00602BE0
 	int field_0x00;
 	cIGZBuffer *buffer;           // +0x04
 	char pad_0x08[0x28];
 };
 
-class cIGZWin
-{
-public:
-	SLOT_007EAEB0(0x00)
-	virtual uint32_t AddRef();                            // +0x04
-	SLOT_007EAEB0(0x08) SLOT_007EAEB0(0x0c) SLOT4_007EAEB0(0x1) SLOT4_007EAEB0(0x2) SLOT_007EAEB0(0x30) SLOT_007EAEB0(0x34)
-	virtual bool ChildAdd(cIGZWin *child);                // +0x38
-	SLOT_007EAEB0(0x3c) SLOT4_007EAEB0(0x4) SLOT_007EAEB0(0x50) SLOT_007EAEB0(0x54) SLOT_007EAEB0(0x58)
-	virtual bool PullToFront();                           // +0x5c
-	SLOT4_007EAEB0(0x6) SLOT4_007EAEB0(0x7) SLOT_007EAEB0(0x80) SLOT_007EAEB0(0x84)
-	virtual cIGZWin *GetChildWindowFromID(uint32_t id);   // +0x88
-	SLOT_007EAEB0(0x8c) SLOT4_007EAEB0(0x9) SLOT_007EAEB0(0xa0)
-	virtual int GetW();                                   // +0xa4
-	virtual int GetH();                                   // +0xa8
-	virtual int GetL();                                   // +0xac
-	virtual int GetT();                                   // +0xb0
-	SLOT_007EAEB0(0xb4) SLOT_007EAEB0(0xb8) SLOT_007EAEB0(0xbc) SLOT4_007EAEB0(0xc) SLOT_007EAEB0(0xd0) SLOT_007EAEB0(0xd4)
-	virtual void SetArea(const cRZRect &area);            // +0xd8
-	SLOT_007EAEB0(0xdc) SLOT4_007EAEB0(0xe) SLOT4_007EAEB0(0xf)
-	virtual void SetID(uint32_t id);                      // +0x100
-	SLOT_007EAEB0(0x104) SLOT_007EAEB0(0x108) SLOT_007EAEB0(0x10c) SLOT_007EAEB0(0x110)
-	virtual bool ShowWindow();                            // +0x114
-	virtual bool HideWindow();                            // +0x118
-	SLOT_007EAEB0(0x11c) SLOT4_007EAEB0(0x12) SLOT4_007EAEB0(0x13) SLOT4_007EAEB0(0x14) SLOT_007EAEB0(0x150) SLOT_007EAEB0(0x154)
-	virtual void SetNotificationTarget(cIGZWin *target);  // +0x158
-};
-
 void *AllocateItem_007EAEB0(size_t size);   // 0x005E55E0
+
+// cSC4WinCalloutBox (table 0x00AB69D0, 21 slots), 0x1b4 bytes
 class cSC4WinCalloutBox_007EAEB0
 {
 public:
 	void *operator new(size_t size) { return AllocateItem_007EAEB0(size); }
 	cSC4WinCalloutBox_007EAEB0();                     // 0x00799DD0
-	virtual void vfn_0x00();
-	virtual uint32_t AddRef();               // +0x04
-	virtual uint32_t Release();              // +0x08
-	virtual cIGZWin *AsIGZWin();             // +0x0c
-	virtual void vfn_0x10(int);              // +0x10
-	virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20();
-	virtual void vfn_0x24();
-	virtual void vfn_0x28(uint32_t id);      // +0x28
-	virtual void vfn_0x2c(uint32_t id);      // +0x2c
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48();
-	virtual void vfn_0x4c(int);              // +0x4c
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual cIGZWin *AsIGZWin();
+	virtual void SetBackgroundImage(cIGZBuffer *image, int, int);
+	virtual cIGZBuffer *GetBackgroundImage();         // the name is ours
+	virtual void SetTitle(const cIGZString &title);
+	virtual const cIGZString &GetTitle();             // the name is ours
+	virtual void SetText(const cIGZString &text);
+	virtual const cIGZString &GetText() const;
+	virtual void SetTitleFontStyle(uint32_t style);
+	virtual void SetTextFontStyle(uint32_t style);
+	virtual void SetIcon(cIGZBuffer *icon);
+	virtual void vfn_0x34();
+	virtual void SetIconMeter(cIGZBuffer *image, uint32_t, float);
+	virtual void SetPointOfInterest(const cRZPoint &point);
+	virtual void vfn_0x40();
+	virtual void SetAvoidanceRect(const cRZRect &rect);
+	virtual void vfn_0x48();
+	virtual void vfn_0x4c(int);                       // sets what vfn_0x50 returns
+	virtual int vfn_0x50();
+
 	char pad_0x04[0x1b4 - 4];
 };
-class cSC4WinCatalogView_007EAEB0
+// cSC4WinTertiaryMenuFrame (table 0x00AB6D04, 8 slots), 0x150 bytes
+class cSC4WinTertiaryMenuFrame_007EAEB0
 {
 public:
 	void *operator new(size_t size) { return AllocateItem_007EAEB0(size); }
-	cSC4WinCatalogView_007EAEB0();                    // 0x0079AFF0
-	virtual void vfn_0x00();
-	virtual uint32_t AddRef();               // +0x04
-	virtual uint32_t Release();              // +0x08
-	virtual cIGZWin *AsIGZWin();             // +0x0c
-	virtual void SetFrameImage(cIGZBuffer *image, int, int, int, int, int, int, int);        // +0x10
-	virtual void SetPlacement(int width, int height, int x, int y, int top, int bottom);     // +0x14
-	virtual void GetContentArea(cRZRect &area);                                              // +0x18
-	cIGZWin window;                          // +0x04
-	char pad_0x08[0x150 - 8];
-};
-class cISC4ItemInfo_007EAEB0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18();
-	virtual uint32_t GetType();              // +0x1c
-	virtual uint32_t GetInstance();          // +0x20
-	virtual bool IsEnabled();                // +0x24
-};
-class cISC4Menu_007EAEB0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual cIGZWin *AsIGZWin();             // +0x0c
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual cISC4ItemInfo_007EAEB0 *GetSelectedItem();   // +0x20
-	virtual void vfn_0x24();
-	virtual void SelectItem(int index);      // +0x28
-	virtual void vfn_0x2c();
-	virtual void SetItemSize(int width, int height, int spacing);   // +0x30
-	virtual cRZPoint GetSizeForRows(uint32_t rows);                 // +0x34
-	virtual uint32_t GetRowCount();          // +0x38
-	virtual void vfn_0x3c();
-	virtual void ScrollTo(int position);     // +0x40
-	virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c(); virtual void vfn_0x50();
-	virtual void vfn_0x54();
-	virtual void SetCalloutBox(cSC4WinCalloutBox_007EAEB0 *box);             // +0x58
-};
-class cISC4Renderer_007EAEB0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10();
-	virtual int vfn_0x14(int, int);          // +0x14
-	virtual void vfn_0x18(); virtual void vfn_0x1c(); virtual void vfn_0x20(); virtual void vfn_0x24();
-	virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30(); virtual void vfn_0x34();
-	virtual void vfn_0x38(); virtual void vfn_0x3c(); virtual void vfn_0x40(); virtual void vfn_0x44();
-	virtual void vfn_0x48(); virtual void vfn_0x4c();
-	virtual int vfn_0x50();                  // +0x50
-};
-class cISC4MenuListener_007EAEB0
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual bool IsActive();                 // +0x20
-	virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c(); virtual void vfn_0x30();
-	virtual void vfn_0x34(); virtual void vfn_0x38();
-	virtual void OnMenuOpened(cISC4Menu_007EAEB0 *menu);   // +0x3c
-};
-class cISC4App_007EAEB0
-{
-public:
-	SLOT4_007EAEB0(0x0) SLOT4_007EAEB0(0x1) SLOT4_007EAEB0(0x2) SLOT4_007EAEB0(0x3) SLOT4_007EAEB0(0x4) SLOT4_007EAEB0(0x5) SLOT4_007EAEB0(0x6) SLOT4_007EAEB0(0x7) SLOT4_007EAEB0(0x8)
-	SLOT4_007EAEB0(0x9) SLOT4_007EAEB0(0xa) SLOT4_007EAEB0(0xb) SLOT4_007EAEB0(0xc) SLOT4_007EAEB0(0xd) SLOT4_007EAEB0(0xe) SLOT4_007EAEB0(0xf) SLOT4_007EAEB0(0x10) SLOT4_007EAEB0(0x11)
-	SLOT4_007EAEB0(0x12) SLOT4_007EAEB0(0x13) SLOT_007EAEB0(0x140) SLOT_007EAEB0(0x144)
-	virtual cISC4MenuListener_007EAEB0 *GetMenuListener();   // +0x148
-};
-extern cISC4App_007EAEB0 *gApp_007EAEB0;   // 0x00B43CEC
+	cSC4WinTertiaryMenuFrame_007EAEB0();              // 0x0079AFF0
+	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
+	virtual uint32_t AddRef();
+	virtual uint32_t Release();
+	virtual cIGZWin *AsIGZWin();
+	virtual void SetBackgroundImage(cIGZBuffer *image, int, int, int, int, int, int, int);
+	virtual void PositionFrame(int width, int height, int x, int y, int top, int bottom);
+	virtual void GetContentArea(cRZRect &area);       // the name is ours
 
-struct sMenuPosition_007EAEB0
-{
-	int scroll;
-	int selection;
+	char window[0x150 - 4];                           // +0x04, a cGZWin
 };
-class cISC4View3DWin_007EAEB0
-{
-public:
-	SLOT4_007EAEB0(0x0) SLOT4_007EAEB0(0x1) SLOT4_007EAEB0(0x2) SLOT4_007EAEB0(0x3) SLOT4_007EAEB0(0x4) SLOT4_007EAEB0(0x5) SLOT_007EAEB0(0x60) SLOT_007EAEB0(0x64) SLOT_007EAEB0(0x68)
-	virtual void vfn_view_0x6c_007EAEB0(int);            // +0x6c
-	SLOT4_007EAEB0(0x7) SLOT4_007EAEB0(0x8) SLOT4_007EAEB0(0x9) SLOT4_007EAEB0(0xa) SLOT4_007EAEB0(0xb) SLOT4_007EAEB0(0xc) SLOT4_007EAEB0(0xd) SLOT4_007EAEB0(0xe)
-	virtual void CloseTertiaryMenu_007EAEB0();        // +0xf0
-	char pad_0x04[8];
-};
-// TODO(layout): only the members used here are named.
-class cSC4View3DWin_007EAEB0 : public cISC4View3DWin_007EAEB0, public cIGZWin
+// The window with the texts at the cursor is a callout box too: the code calls its slots 5 and 20.
+inline cSC4WinCalloutBox_007EAEB0 *CursorBox(cIGZUnknown *window) { return reinterpret_cast<cSC4WinCalloutBox_007EAEB0 *>(window); }
+// The interface of cSC4CatalogItem (table 0x00AB6FE4).
+class cISC4CatalogItem_007EAEB0 : public cIGZUnknown
 {
 public:
-	void InvokeTertiaryMenu(uint32_t menuID, cIGZWin *parent, uint32_t buttonID, cISC4Menu_007EAEB0 *menu,
-		uint32_t frameImageID, sMenuPosition_007EAEB0 *position);
-	bool IsItemActive_007EAEB0(uint32_t type, uint32_t instance);                // 0x007E5960
-	void ActivateItem_007EAEB0(uint32_t type, uint32_t instance, int param3);    // 0x007E9FA0
-	char pad_0x10[0x18c - 0x10];
-	cIGZWin *field_0x18c;                    // +0x18c
-	char pad_0x190[0x1fc - 0x190];
-	cIGZWin *tertiaryMenuWindow;             // +0x1fc
-	char pad_0x200[4];
-	uint32_t tertiaryMenuID;                 // +0x204
-	sMenuPosition_007EAEB0 *tertiaryMenuPosition;     // +0x208
-	char pad_0x20c[0x3d8 - 0x20c];
-	cISC4Renderer_007EAEB0 *field_0x3d8;              // +0x3d8
+	virtual const cIGZString *GetName();
+	virtual const cIGZString *GetDescription();
+	virtual int vfn_0x14();
+	virtual cIGZUnknown *vfn_0x18();
+	virtual uint32_t GetItemType();
+	virtual uint32_t GetItemID();
+	virtual bool GetEnabled();
 };
-#undef SLOT4
-#undef SLOT
+// cSC4WinCatalogView (table 0x00AB6D28, 23 slots)
+class cISC4WinCatalogView : public cIGZUnknown
+{
+public:
+	virtual cIGZWin *AsIGZWin();
+	virtual bool AddItem(cISC4CatalogItem *item);
+	virtual void vfn_0x14(int);
+	virtual cISC4CatalogItem *GetItemByID(int id);
+	virtual cISC4CatalogItem *GetHighlightedItem();
+	virtual cISC4CatalogItem_007EAEB0 *GetSelectedItem();
+	virtual uint32_t GetSelectedItemID();
+	virtual void SelectItem(int id);                  // the name is ours
+	virtual void Clear();
+	virtual void SetItemSize(int width, int height, int spacing);
+	virtual cRZPoint CalcPreferredSize(uint32_t rows);
+	virtual uint32_t GetItemCount();
+	virtual void vfn_0x3c(int);
+	virtual void SetScrollPosition(int state);
+	virtual int GetScrollPosition();                  // the name is ours
+	virtual void SetEnabledAllItemsExceptItemWithID(uint32_t id, bool enabled);
+	virtual void GetItemPositionByID(uint32_t id, int &x, int &y);
+	virtual void MakeItemVisible(uint32_t id);
+	virtual void vfn_0x54(int, int, int);
+	virtual void SetCalloutBox(cSC4WinCalloutBox_007EAEB0 *box);   // the name is ours
+};
+extern cISC4City *gCity_007EAEB0;   // 0x00B43CEC
+
 #pragma code_seg(".text$007EAEB0")
-void cSC4View3DWin_007EAEB0::InvokeTertiaryMenu(uint32_t menuID, cIGZWin *parent, uint32_t buttonID, cISC4Menu_007EAEB0 *menu,
-	uint32_t frameImageID, sMenuPosition_007EAEB0 *position)
+void cSC4View3DWin::InvokeTertiaryMenu(uint32_t menuID, cIGZWin *parent, uint32_t buttonID, cISC4WinCatalogView *menu,
+	uint32_t frameImageID, CatalogState *state)
 {
 	if (tertiaryMenuID != 0)
 	{
 		if (tertiaryMenuID == menuID)
 		{
-			CloseTertiaryMenu_007EAEB0();
+			CloseTertiaryMenu();
 			return;
 		}
-		CloseTertiaryMenu_007EAEB0();
+		CloseTertiaryMenu();
 	}
 	menu->SetItemSize(0x2c, 0x2c, 5);
 	menu->AsIGZWin()->SetNotificationTarget(this);
-	uint32_t rows = menu->GetRowCount();
+	uint32_t rows = menu->GetItemCount();
 	if (rows < 1)
 		rows = 1;
 	else if (rows > 8)
@@ -195,32 +128,32 @@ void cSC4View3DWin_007EAEB0::InvokeTertiaryMenu(uint32_t menuID, cIGZWin *parent
 	if (GetH() <= 600 && rows > 6)
 		rows = 6;
 	cRZPoint size;
-	size = menu->GetSizeForRows(rows);
+	size = menu->CalcPreferredSize(rows);
 	cSC4WinCalloutBox_007EAEB0 *callout = new cSC4WinCalloutBox_007EAEB0;
 	if (callout)
 		callout->AddRef();
-	callout->vfn_0x2c(0xa85f1a83);
-	callout->vfn_0x28(0xe9c86c9d);
+	callout->SetTextFontStyle(0xa85f1a83);
+	callout->SetTitleFontStyle(0xe9c86c9d);
 	callout->AsIGZWin()->HideWindow();
-	callout->vfn_0x10(field_0x3d8->vfn_0x14(8, 5));
-	callout->vfn_0x4c(field_0x3d8->vfn_0x50());
+	callout->SetBackgroundImage(CursorBox(cursorTextWindow)->GetBackgroundImage(), 8, 5);
+	callout->vfn_0x4c(CursorBox(cursorTextWindow)->vfn_0x50());
 	menu->SetCalloutBox(callout);
-	vfn_view_0x6c_007EAEB0(0);
+	RemoveAllViewInputControls(false);
 	{
 		cIGZWin *button = parent->GetChildWindowFromID(buttonID);
 		int x = button->GetW() / 2 + button->GetL() + parent->GetL();
 		int y = button->GetH() / 2 + button->GetT() + parent->GetT();
-		int bottom = field_0x18c->GetT();
-		cSLBuffer_007EAEB0 frameImage_007EAEB0(cGZPersistResourceKey(0x856ddbac, 0x46a006b0, frameImageID), true, false);
-		cIGZBuffer *image = frameImage_007EAEB0.buffer;
-		cSC4WinCatalogView_007EAEB0 *frame = new cSC4WinCatalogView_007EAEB0;
+		int bottom = mainWindow->GetT();
+		cSLBuffer_007EAEB0 frameImage(cGZPersistResourceKey(0x856ddbac, 0x46a006b0, frameImageID), 1, false);
+		cIGZBuffer *image = frameImage.buffer;
+		cSC4WinTertiaryMenuFrame_007EAEB0 *frame = new cSC4WinTertiaryMenuFrame_007EAEB0;
 		if (frame)
 			frame->AddRef();
-		cIGZWin *frameWindow = &frame->window;
+		cIGZWin *frameWindow = reinterpret_cast<cIGZWin *>(&frame->window);
 		frameWindow->SetID(0x8a6e61e0);
 		ChildAdd(frame->AsIGZWin());
-		frame->SetFrameImage(image, 0x35, 0x19, 0x50, 0x35, 4, 0x1b, 0x1d);
-		frame->SetPlacement(size.x, size.y, x, y, 10, bottom - 10);
+		frame->SetBackgroundImage(image, 0x35, 0x19, 0x50, 0x35, 4, 0x1b, 0x1d);
+		frame->PositionFrame(size.x, size.y, x, y, 10, bottom - 10);
 		frameWindow->PullToFront();
 		frameWindow->ShowWindow();
 		tertiaryMenuWindow = frameWindow;
@@ -233,27 +166,27 @@ void cSC4View3DWin_007EAEB0::InvokeTertiaryMenu(uint32_t menuID, cIGZWin *parent
 		frameWindow->ChildAdd(menu->AsIGZWin());
 		frameWindow->SetNotificationTarget(menu->AsIGZWin());
 		bool handled = false;
-		if (gApp_007EAEB0)
+		if (gCity_007EAEB0)
 		{
-			cISC4MenuListener_007EAEB0 *listener = gApp_007EAEB0->GetMenuListener();
-			if (listener && listener->IsActive())
+			cISC4TutorialSystem *tutorial = gCity_007EAEB0->GetTutorialSystem();
+			if (tutorial && tutorial->IsTutorial())
 			{
-				listener->OnMenuOpened(menu);
+				tutorial->HandleCatalogMenu(menu);
 				handled = true;
 			}
 		}
-		tertiaryMenuPosition = position;
-		if (position)
+		tertiaryMenuState = state;
+		if (state)
 		{
-			menu->ScrollTo(position->scroll);
-			menu->SelectItem(position->selection);
-			if (!handled && position->selection)
+			menu->SetScrollPosition(state->scroll);
+			menu->SelectItem(state->selection);
+			if (!handled && state->selection)
 			{
-				cISC4ItemInfo_007EAEB0 *item = menu->GetSelectedItem();
-				uint32_t type = item->GetType();
-				uint32_t instance = item->GetInstance();
-				if (item->IsEnabled() && !IsItemActive_007EAEB0(type, instance))
-					ActivateItem_007EAEB0(type, instance, 0);
+				cISC4CatalogItem_007EAEB0 *item = menu->GetSelectedItem();
+				uint32_t type = item->GetItemType();
+				uint32_t instance = item->GetItemID();
+				if (item->GetEnabled() && !IsItemActive(type, instance))
+					InvokeCatalogItemCommand(type, instance, false);
 				else
 					menu->SelectItem(0);
 			}

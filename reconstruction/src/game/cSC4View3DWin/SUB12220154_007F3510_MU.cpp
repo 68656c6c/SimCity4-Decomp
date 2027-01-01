@@ -1,28 +1,18 @@
-// cSC4View3DWin_007F3510::ProcessCheatCode (007F3510)
+// cSC4View3DWin::ProcessCheatCode (007F3510)
 // The order of the case blocks decides which of the equal tails are merged; the order between the
 // blocks that do not take part in that is not known.
 #include "cRZString.h"
 #include "cRZAutoRefCount.h"
 #include "cISC4ViewInputControl.h"
+#include "cIGZCmdLine.h"
+#include "cISC4OccupantFilter.h"
+#include "cRZCmdLine.h"
+#include "cSC4CameraControl.h"
+#include "cSC4View3DWin.h"
 
-// Virtual slots without a known role are named after their vtable offset.
-#define SLOT_007F3510(n) virtual void vfn_0x##n();
-#define SLOT4_007F3510(n) SLOT_007F3510(n##0) SLOT_007F3510(n##4) SLOT_007F3510(n##8) SLOT_007F3510(n##c)
+double RZAtofA_007F3510(const char *text);   // 0x0090FC5B
 
-double RZStringToDoubleA_007F3510(const char *text);   // 0x0090FC5B
-
-class cIGZCheatArguments_007F3510   // TODO(layout): only the two slots used here
-{
-public:
-	virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08();
-	virtual int GetCount();                            // +0x0c
-	virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-	virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-	virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-	virtual const cRZString &GetArgument(int index);   // +0x40
-};
-
-class cViewInputControl0x38_007F3510 : public cISC4ViewInputControl
+class cSC4ViewInputControlTollBooth_007F3510 : public cISC4ViewInputControl
 {
 public:
 	virtual bool Init();
@@ -48,13 +38,13 @@ public:
 	virtual void Activate();
 	virtual void Deactivate();
 	virtual bool AmCapturing();
-	cViewInputControl0x38_007F3510();                           // 0x004D9E80
+	cSC4ViewInputControlTollBooth_007F3510();                           // 0x004D9E80
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	char pad_0x04[0x34];
 };
-class cViewInputControl0x88_007F3510 : public cISC4ViewInputControl
+class cSC4ViewInputControlGameOfLife_007F3510 : public cISC4ViewInputControl
 {
 public:
 	virtual bool Init();
@@ -80,13 +70,13 @@ public:
 	virtual void Activate();
 	virtual void Deactivate();
 	virtual bool AmCapturing();
-	cViewInputControl0x88_007F3510();                           // 0x004BC310
+	cSC4ViewInputControlGameOfLife_007F3510();                           // 0x004BC310
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	char pad_0x04[0x84];
 };
-class cViewInputControl0x158_007F3510 : public cISC4ViewInputControl
+class cSC4ViewInputControlPlaceLot_007F3510 : public cISC4ViewInputControl
 {
 public:
 	virtual bool Init();
@@ -112,17 +102,19 @@ public:
 	virtual void Activate();
 	virtual void Deactivate();
 	virtual bool AmCapturing();
-	cViewInputControl0x158_007F3510(int mode, int a, int b, int c);   // 0x004C0430
+	cSC4ViewInputControlPlaceLot_007F3510(int mode, uint32_t, uint32_t, bool);   // 0x004C0430
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
 	char pad_0x04[0x154];
 };
 
-class cISC4OccupantFilter : public cIGZUnknown
+// The interface 0xE4FDA3D4 of the view filters; slot 5 tells which one it is.
+class cViewFilterInterface_007F3510 : public cIGZUnknown
 {
 public:
-	virtual void vfn_0x0c(); virtual void vfn_0x10();
+	virtual void vfn_0x0c();
+	virtual void vfn_0x10();
 	virtual uint32_t GetType();                        // +0x14
 };
 class cFilterInterface0x4_007F3510
@@ -137,13 +129,17 @@ public:
 	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
 	virtual uint32_t AddRef();
 	virtual uint32_t Release();
+	virtual bool IsOccupantIncluded(cISC4Occupant *pOccupant);
+	virtual bool IsOccupantTypeIncluded(uint32_t dwType);
+	virtual bool IsPropertyHolderIncluded(cISCPropertyHolder *pProperties);
+
 	int field_0x08;
 };
 class cViewOccupantFilter_007F3510 : public cSC4OccupantFilter_007F3510   // vtables 0x00A88084, 0x00A8806C
 {
 public:
 	cViewOccupantFilter_007F3510() : field_0x0c(false), field_0x0d(false), field_0x0e(false) {}
-	virtual uint32_t GetType();
+	virtual bool IsPropertyHolderIncluded(cISCPropertyHolder *pProperties);
 	virtual void vfn_b_0x00_007F3510();
 	bool field_0x0c, field_0x0d, field_0x0e;
 };
@@ -153,138 +149,113 @@ public:
 	cSC4RealisticOccupantFilter_007F3510();                     // 0x004666C0
 };
 
-class cSC4CameraControl_007F3510
-{
-public:
-	void vfn_007CD6E0(float zoom);                          // 0x007CD6E0
-};
-
-class cSC4View3DWin_007F3510
-{
-public:
-	SLOT4_007F3510(0) SLOT4_007F3510(1) SLOT4_007F3510(2) SLOT4_007F3510(3) SLOT_007F3510(40) SLOT_007F3510(44) SLOT_007F3510(48)
-	virtual void SetCurrentViewFilterInfo_007F3510(cISC4OccupantFilter **filter);   // +0x4c
-	SLOT4_007F3510(5) SLOT_007F3510(60)
-	virtual void SetCurrentViewInputControl_007F3510(cISC4ViewInputControl *control, int mode);   // +0x64
-	SLOT_007F3510(68) SLOT_007F3510(6c) SLOT4_007F3510(7) SLOT4_007F3510(8) SLOT4_007F3510(9) SLOT_007F3510(a0) SLOT_007F3510(a4) SLOT_007F3510(a8) SLOT_007F3510(ac) SLOT_007F3510(b0)
-	virtual void SetErrorReportString_007F3510(const char *text);        // +0xb4
-	char pad_0x04[0xec];
-	cSC4CameraControl_007F3510 *cameraControl;                  // +0xf0
-	char pad_0xf4[0x30];
-	bool field_0x124, field_0x125, field_0x126, field_0x127;
-	char pad_0x128[0x1f8];
-	cISC4OccupantFilter *occupantFilter;               // +0x320
-	char pad_0x324[0x122];
-	bool field_0x446;
-
-	void vfn_007F0840_007F3510(bool enable);                    // 0x007F0840
-	void SetRenderProperty_007F3510(const cRZString &name, const cRZString &value);   // 0x007ECDA0
-	bool ProcessCheatCode(uint32_t cheat, cIGZCheatArguments_007F3510 *arguments);
-};
 #pragma code_seg(".text$007F3510")
-bool cSC4View3DWin_007F3510::ProcessCheatCode(uint32_t cheat, cIGZCheatArguments_007F3510 *arguments)
+bool cSC4View3DWin::ProcessCheatCode(uint32_t cheat, cRZCmdLine &arguments)
 {
+	const cIGZCmdLine &argumentsList = reinterpret_cast<const cIGZCmdLine &>(arguments);
 	switch (cheat)
 	{
 	case 0x88f3d4bb:
 	case 0x88f3d4bc:
-		if (arguments->GetCount() >= 3)
+		if (static_cast<int>(argumentsList.argc()) >= 3)
 		{
-			SetRenderProperty_007F3510(arguments->GetArgument(1), arguments->GetArgument(2));
+			SetRenderProperties(arguments.GetArgument(1), arguments.GetArgument(2));
 			return true;
 		}
-		if (arguments->GetCount() >= 2)
+		if (static_cast<int>(argumentsList.argc()) >= 2)
 		{
-			SetRenderProperty_007F3510(arguments->GetArgument(1), cRZString());
+			SetRenderProperties(arguments.GetArgument(1), cRZString());
 			return true;
 		}
-		SetErrorReportString_007F3510("Cheat code usage: renderprop <property name> [0|1] [true|false]");
+		SetErrorReportString("Cheat code usage: renderprop <property name> [0|1] [true|false]");
 		return false;
 	case 0x8ab730ae:
-		field_0x126 = true;
-		if (arguments->GetCount() > 1)
+		terrainQueryEnabled = true;
+		if (static_cast<int>(argumentsList.argc()) > 1)
 		{
-			cRZString value(arguments->GetArgument(1));
+			cRZString value(arguments.GetArgument(1));
 			value.MakeLower();
 			if (value == "off")
-				field_0x126 = false;
+				terrainQueryEnabled = false;
 		}
 		return true;
 	case 0xca7bc5b5:
-		if (arguments->GetCount() >= 2)
+		if (static_cast<int>(argumentsList.argc()) >= 2)
 		{
-			float zoom = (float)RZStringToDoubleA_007F3510(arguments->GetArgument(1).c_str());
+			float zoom = (float)RZAtofA_007F3510(arguments.GetArgument(1).c_str());
 			if (zoom < 0.9f)
 				zoom = 0.9f;
 			else if (zoom > 64.0f)
 				zoom = 64.0f;
-			cameraControl->vfn_007CD6E0(zoom);
+			cameraControl->SetCustomMagnification(zoom);
 			return true;
 		}
 		break;
 	case 0x6a7a276e:
 	{
-		cISC4OccupantFilter *current = occupantFilter;
+		cSC4ViewFilterInformation info;
+		info.filter = viewFilter;
 		cRZAutoRefCount<cViewOccupantFilter_007F3510> filter(new cViewOccupantFilter_007F3510);
-		cRZAutoRefCount<cISC4OccupantFilter> viewFilter;
-		if (current->QueryInterface(0xe4fda3d4, (void **)&viewFilter.p) && viewFilter->GetType() == 0x8a7a1c2c)
+		cRZAutoRefCount<cViewFilterInterface_007F3510> filterInterface;
+		if (info.filter->QueryInterface(0xe4fda3d4, (void **)&filterInterface.p) && filterInterface->GetType() == 0x8a7a1c2c)
 		{
-			cViewOccupantFilter_007F3510 *old = static_cast<cViewOccupantFilter_007F3510 *>(current);
+			cViewOccupantFilter_007F3510 *old = static_cast<cViewOccupantFilter_007F3510 *>(info.filter);
 			filter->field_0x0d = old->field_0x0d;
 			filter->field_0x0c = !old->field_0x0c;
 		}
-		current = filter;
-		SetCurrentViewFilterInfo_007F3510(&current);
+		info.filter = filter;
+		SetCurrentViewFilterInfo(info);
 		break;
 	}
 	case 0xaa7a2746:
 	{
-		cISC4OccupantFilter *current = occupantFilter;
+		cSC4ViewFilterInformation info;
+		info.filter = viewFilter;
 		cRZAutoRefCount<cViewOccupantFilter_007F3510> filter(new cSC4RealisticOccupantFilter_007F3510);
-		cRZAutoRefCount<cISC4OccupantFilter> viewFilter;
-		if (current->QueryInterface(0xe4fda3d4, (void **)&viewFilter.p) && viewFilter->GetType() == 0x8a7a1c2c)
+		cRZAutoRefCount<cViewFilterInterface_007F3510> filterInterface;
+		if (info.filter->QueryInterface(0xe4fda3d4, (void **)&filterInterface.p) && filterInterface->GetType() == 0x8a7a1c2c)
 		{
-			cViewOccupantFilter_007F3510 *old = static_cast<cViewOccupantFilter_007F3510 *>(current);
+			cViewOccupantFilter_007F3510 *old = static_cast<cViewOccupantFilter_007F3510 *>(info.filter);
 			filter->field_0x0d = !old->field_0x0d;
 			filter->field_0x0e = old->field_0x0e;
 			filter->field_0x0c = old->field_0x0c;
 		}
-		current = filter;
-		SetCurrentViewFilterInfo_007F3510(&current);
+		info.filter = filter;
+		SetCurrentViewFilterInfo(info);
 		break;
 	}
 	case 0x8973a69c:
 	{
-		cRZAutoRefCount<cISC4ViewInputControl> control(new cViewInputControl0x88_007F3510);
-		SetCurrentViewInputControl_007F3510(control, 2);
+		cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlGameOfLife_007F3510);
+		SetCurrentViewInputControl(control, 2);
 		return true;
 	}
 	case 0x4ac096c6:
 	{
-		cRZAutoRefCount<cISC4ViewInputControl> control(new cViewInputControl0x158_007F3510(0, 0, 0, 0));
-		SetCurrentViewInputControl_007F3510(control, 2);
+		cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlPlaceLot_007F3510(0, 0, 0, false));
+		SetCurrentViewInputControl(control, 2);
 		return true;
 	}
 	case 0x4ac096ca:
 	{
-		cRZAutoRefCount<cISC4ViewInputControl> control(new cViewInputControl0x158_007F3510(1, 0, 0, 0));
-		SetCurrentViewInputControl_007F3510(control, 2);
+		cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlPlaceLot_007F3510(1, 0, 0, false));
+		SetCurrentViewInputControl(control, 2);
 		return true;
 	}
 	case 0x0bfd8064:
 	{
-		cRZAutoRefCount<cISC4ViewInputControl> control(new cViewInputControl0x38_007F3510);
-		SetCurrentViewInputControl_007F3510(control, 2);
+		cRZAutoRefCount<cISC4ViewInputControl> control(new cSC4ViewInputControlTollBooth_007F3510);
+		SetCurrentViewInputControl(control, 2);
 		return true;
 	}
 	case 0x6976afa0:
-		vfn_007F0840_007F3510(true);
+		AddWinAnimationRecorder(true);
 		return true;
 	case 0x4a82253e:
-		field_0x446 = true;
+		flag_0x446 = true;
 		return true;
 	case 0x4a972f37:
-		field_0x124 = true;
+		flag_0x124 = true;
 		return true;
 	}
 	return false;

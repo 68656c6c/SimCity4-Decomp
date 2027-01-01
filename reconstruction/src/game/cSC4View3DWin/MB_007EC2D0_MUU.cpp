@@ -1,54 +1,29 @@
-#define VP_(a,b) a##b
-#define VP(a,b) VP_(a,b)
-#define V1 virtual void VP(vslot,__COUNTER__)();
-#define V4 V1 V1 V1 V1
-#define V16 V4 V4 V4 V4
-struct IW_007EC2D0_007EC2D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release(); virtual void vfn_0x0c(); virtual bool f10(int a); virtual void f14(int a, int b); };
-struct Ref_007EC2D0_007EC2D0 {
-    IW_007EC2D0_007EC2D0* p;
-    __forceinline Ref_007EC2D0_007EC2D0() { p = 0; }
-    __forceinline ~Ref_007EC2D0_007EC2D0() { if (p) p->Release(); }
-    void** PP();
-};
-struct Win { V16 V16 V4 V1 virtual bool f94(unsigned id, int a, void* out); };
-struct TT_007EC2D0_007EC2D0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual bool fc(int a); };
-struct GG_007EC2D0_007EC2D0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10(); virtual void vfn_0x14(); virtual void vfn_0x18(); virtual void vfn_0x1c();
-    virtual void vfn_0x20(); virtual void vfn_0x24(); virtual void vfn_0x28(); virtual void vfn_0x2c();
-    virtual void vfn_0x30(); virtual void vfn_0x34(); virtual void vfn_0x38(); virtual void vfn_0x3c();
-    virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
-    virtual void vfn_0x50(); virtual void vfn_0x54();
-    virtual bool f58(); };
-struct UU_007EC2D0_007EC2D0 {
-    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c();
-    virtual void vfn_0x10();
-    virtual void f14(); };
-extern GG_007EC2D0_007EC2D0* g_gg_007EC2D0_007EC2D0;
-char SetBtn_007EC2D0_007EC2D0(Win* w, int id, int a);
-struct View_007EC2D0_007EC2D0 {
-    V16 V16 V16 V4 V4 V1 V1 V1 virtual void fec_007EC2D0_007EC2D0();
-    char unknown_0x04[0x10];
-    TT_007EC2D0_007EC2D0* m14;
-    char pad_0x18[0x125 - 0x18];
-    char m125;
-    char pad_0x126[0x18c - 0x126];
-    Win* m18c;
-    char pad_0x190[0x1f4 - 0x190];
-    int m1f4;
-    char pad_0x1f8[0x2d4 - 0x1f8];
-    char m2d4; char m2d5; char m2d6; char pad5;
-    int pad6;
-    UU_007EC2D0_007EC2D0* m2dc;
-    bool Estab_007EC2D0_007EC2D0();
-    void Hide_007EC2D0_007EC2D0(int p);
-    void Show(int p);
-    void Cmd(unsigned cmd);
-};
-#pragma code_seg(".text$007EC2D0")
-void View_007EC2D0_007EC2D0::Cmd(unsigned cmd)
+#include "cIGZWinBtn.h"
+#include "cISC4City.h"
+#include "cSC4View3DWin.h"
+
+class cIGZKeyboard
 {
-    switch (cmd)
+public:
+    virtual void vfn_0x00();
+    virtual bool IsKeyDown(int key);                 // +0x08
+    virtual bool IsKeyDown(int key, uint32_t);       // +0x04
+    virtual bool IsKeyDownNow(int key);              // +0x0c
+};
+__forceinline bool IsKeyHeld_007EC2D0(cIGZKeyboard *keyboard, int key) { return keyboard->IsKeyDownNow(key); }
+class cSC4MainMenuWinProc_007EC2D0
+{
+public:
+    virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void vfn_0x08(); virtual void vfn_0x0c(); virtual void vfn_0x10();
+    virtual void vfn_0x14();                         // +0x14
+};
+extern cISC4City *gCity_007EC2D0;                    // 0x00B43CEC
+namespace nsGZWinUtils { bool SetButtonToggleState(cIGZWin *window, uint32_t id, bool pressed); }   // 0x009AFE69
+
+#pragma code_seg(".text$007EC2D0")
+void cSC4View3DWin::DoPanelCommandGUI(uint32_t command)
+{
+    switch (command)
     {
         case 0x6a935c34:
         case 0x6a935ca4:
@@ -57,31 +32,31 @@ void View_007EC2D0_007EC2D0::Cmd(unsigned cmd)
         {
             bool shown = false;
             int panel = -1;
-            if (cmd == 0x6a935c34)
+            if (command == 0x6a935c34)
             {
-                Ref_007EC2D0_007EC2D0 r;
+                cRZAutoRefCount<cIGZWinBtn> button;
                 panel = 0;
-                if (m18c->f94(0x2988bc85, 0x8810, &r))
+                if (mainWindow->GetChildAsRecursive(0x2988bc85, 0x8810, reinterpret_cast<void **>(&button.p)))
                 {
-                    shown = r.p->f10(1);
+                    shown = button->GetBtnFlag(1);
                 }
-                bool all = m14->fc(0x10) && m14->fc(0x11) && m14->fc(0x12);
-                if (!m125 || !all)
+                bool all = IsKeyHeld_007EC2D0(keyboard, 0x10) && IsKeyHeld_007EC2D0(keyboard, 0x11) && IsKeyHeld_007EC2D0(keyboard, 0x12);
+                if (!flag_0x125 || !all)
                 {
-                    panel = g_gg_007EC2D0_007EC2D0->f58() ? 4 : 0;
+                    panel = gCity_007EC2D0->GetEstablished() ? 4 : 0;
                 }
             }
             else
             {
-                if (cmd == 0x6a935ca4)
+                if (command == 0x6a935ca4)
                 {
-                    Ref_007EC2D0_007EC2D0 r;
-                    if (m18c->f94(0xc988bc79, 0x8810, &r))
+                    cRZAutoRefCount<cIGZWinBtn> button;
+                    if (mainWindow->GetChildAsRecursive(0xc988bc79, 0x8810, reinterpret_cast<void **>(&button.p)))
                     {
-                        shown = r.p->f10(1);
-                        if (shown && !g_gg_007EC2D0_007EC2D0->f58() && !Estab_007EC2D0_007EC2D0())
+                        shown = button->GetBtnFlag(1);
+                        if (shown && !gCity_007EC2D0->GetEstablished() && !DoEstablishCityDialog())
                         {
-                            r.p->f14(1, 0);
+                            button->SetBtnFlag(1, false);
                             return;
                         }
                     }
@@ -89,37 +64,37 @@ void View_007EC2D0_007EC2D0::Cmd(unsigned cmd)
                 }
                 else
                 {
-                    if (cmd == 0x6a935ca8)
+                    if (command == 0x6a935ca8)
                     {
-                        Ref_007EC2D0_007EC2D0 r;
-                        if (m18c->f94(0x4988bc6a, 0x8810, &r))
+                        cRZAutoRefCount<cIGZWinBtn> button;
+                        if (mainWindow->GetChildAsRecursive(0x4988bc6a, 0x8810, reinterpret_cast<void **>(&button.p)))
                         {
-                            shown = r.p->f10(1);
+                            shown = button->GetBtnFlag(1);
                         }
                         panel = 2;
                     }
                     else
                     {
-                        if (cmd == 0x6a935cab)
+                        if (command == 0x6a935cab)
                         {
-                            Ref_007EC2D0_007EC2D0 r;
-                            if (m18c->f94(0x8988bc94, 0x8810, r.PP()))
+                            cRZAutoRefCount<cIGZWinBtn> button;
+                            if (mainWindow->GetChildAsRecursive(0x8988bc94, 0x8810, button.AsPPVoid()))
                             {
-                                shown = r.p->f10(1);
+                                shown = button->GetBtnFlag(1);
                             }
                             panel = 3;
                         }
                     }
                 }
             }
-            fec_007EC2D0_007EC2D0();
+            CloseSecondaryMenu();
             if (shown)
             {
                 int id = -1;
-                if (m1f4 != -1)
+                if (openPanel != -1)
                 {
-                    Hide_007EC2D0_007EC2D0(m1f4);
-                    switch (m1f4)
+                    HidePanel(openPanel);
+                    switch (openPanel)
                     {
                         case 0:
                         case 4:
@@ -135,22 +110,22 @@ void View_007EC2D0_007EC2D0::Cmd(unsigned cmd)
                         id = 0x8988bc94;
                         break;
                     }
-                    SetBtn_007EC2D0_007EC2D0(m18c, id, 0);
+                    nsGZWinUtils::SetButtonToggleState(mainWindow, id, false);
                 }
-                m1f4 = panel;
-                Show(panel);
+                openPanel = panel;
+                ShowPanel(panel);
             }
             else
             {
-                if (panel == m1f4)
+                if (panel == openPanel)
                 {
-                    m1f4 = -1;
-                    Hide_007EC2D0_007EC2D0(panel);
+                    openPanel = -1;
+                    HidePanel(panel);
                 }
             }
-            if (m2d5 || m2d4 || m2d6)
+            if (flag_0x2D5 || flag_0x2D4 || flag_0x2D6)
             {
-                m2dc->f14();
+                static_cast<cSC4MainMenuWinProc_007EC2D0 *>(static_cast<void *>(mainMenuWinProc))->vfn_0x14();
             }
             break;
         }

@@ -20,6 +20,7 @@ public:
 	virtual ~cSC4CameraControl();   // 0x007CCC20
 
 	void UpdateCameraPosition(uint32_t reason);   // 0x007CCF80, the name of the argument is ours
+	void SetCustomMagnification(float magnification);   // 0x007CD6E0, sets +0xF0; named after GetCustomMagnification (0x007624E0), not certain
 	bool SetViewTargetPosition(const cS3DVector3 &position);   // 0x007CD810
 	void SetCameraPositionTweakAdd(float x, float y);   // 0x007CDA20, the name is not certain
 	bool SetZoom(float zoom);   // 0x007CDC50
