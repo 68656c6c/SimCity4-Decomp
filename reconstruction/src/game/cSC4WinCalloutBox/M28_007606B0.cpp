@@ -6,9 +6,9 @@ double __fastcall FUN_007624e0(int arg1);
 double __fastcall FUN_007624f0(int arg1);
 double __fastcall FUN_00762500(int arg1);
 void __fastcall FUN_00762510(int arg1, int _edx, uint arg2, char arg3);
-bool __fastcall FUN_00762550(int arg1, int _edx, uint arg2);
+bool __fastcall GetKnobFlag(int arg1, int _edx, uint arg2);
 unsigned int __fastcall FUN_00762700(int arg1);
-void __fastcall FUN_00762a20(int arg1, int _edx, int arg2);
+void __fastcall SetFrameCount(int arg1, int _edx, int arg2);
 int FUN_00762770(...);
 void RZSTLFree(void *block);
 
@@ -76,7 +76,7 @@ void __fastcall FUN_00762510(int arg1, int _edx, uint arg2, char arg3)
 }
 
 #pragma code_seg(".text$00762550")
-bool __fastcall FUN_00762550(int arg1, int _edx, uint arg2)
+bool __fastcall GetKnobFlag(int arg1, int _edx, uint arg2)
 {
   return (*(uint *)(arg1 + 0x104) & arg2) != 0;
 }
@@ -88,7 +88,7 @@ unsigned int __fastcall FUN_00762700(int arg1)
 }
 
 #pragma code_seg(".text$00762A20")
-void __fastcall FUN_00762a20(int arg1, int _edx, int arg2)
+void __fastcall SetFrameCount(int arg1, int _edx, int arg2)
 {
   if (*(int *)(arg1 + 0xec) != arg2) {
     *(int *)(arg1 + 0xec) = arg2;

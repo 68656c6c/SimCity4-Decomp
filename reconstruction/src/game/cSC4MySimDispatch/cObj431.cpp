@@ -622,7 +622,7 @@ int cObj431b_00431180::Equals(const cObj431b_00431180 &o) const
 }
 // --- interface probe ------------------------------------------------------------
 #pragma code_seg(".text$00431730")
-bool __stdcall SupportsInterface87DDA3A9_00431180(cIGZUnknown **pp)
+bool __stdcall isBuilding(cIGZUnknown **pp)
 {
 	cRZAutoRefCount<cIGZUnknown> r;
 	if (*pp && (*pp)->QueryInterface(0x87DDA3A9, (void **)&r.p))
@@ -647,10 +647,10 @@ struct cObj434DF0_00431180
 	char pad_0x34[0x128 - 0x34];
 	CellArray_00431180 m128;
 	void Advance();
-	bool HasMore();
+	bool jumpToNextSwitch();
 };
 #pragma code_seg(".text$00434DF0")
-bool cObj434DF0_00431180::HasMore()
+bool cObj434DF0_00431180::jumpToNextSwitch()
 {
 	if (m30 < m2C)
 	{

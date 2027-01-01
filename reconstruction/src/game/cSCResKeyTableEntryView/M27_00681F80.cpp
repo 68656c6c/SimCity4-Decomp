@@ -4,8 +4,8 @@ unsigned int __fastcall FUN_00681f80(int arg1, int _edx, int *arg2);
 unsigned int  GetGZCLSID_00683260();
 void __fastcall FUN_006832a0(int arg1, int _edx, int arg2, unsigned int *arg3);
 void __fastcall FUN_006833a0(int arg1, int _edx, code *arg2, unsigned int arg3);
-int __fastcall FUN_006833d0(int arg1);
-void __fastcall FUN_006834c0(int arg1);
+int __fastcall Size(int arg1);
+void __fastcall Reset(int arg1);
 int FUN_00683e20(...);
 void __fastcall FUN_00683f20(int arg1, int _edx, unsigned int *arg2);
 unsigned int __fastcall FUN_00684240(unsigned int arg1, int _edx, byte arg2);
@@ -51,13 +51,13 @@ void __fastcall FUN_006833a0(int arg1, int _edx, code *arg2, unsigned int arg3)
 }
 
 #pragma code_seg(".text$006833D0")
-int __fastcall FUN_006833d0(int arg1)
+int __fastcall Size(int arg1)
 {
   return (*(int *)(arg1 + 0x10) - *(int *)(arg1 + 0xc)) / 0xc;
 }
 
 #pragma code_seg(".text$006834C0")
-void __fastcall FUN_006834c0(int arg1)
+void __fastcall Reset(int arg1)
 {
   *(unsigned int *)(arg1 + 0x18) = *(unsigned int *)(arg1 + 0xc);
   return;

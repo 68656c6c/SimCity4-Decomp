@@ -1473,9 +1473,9 @@ void G96P_006F5A40_006ACAF0_005E06D0::End_006ACAF0(int a_006ACAF0)
 struct G96R_006F5A40_006DF9C0_005E06D0 { int p0_006DF9C0[2]; int f8_006DF9C0; int p1_006DF9C0[3]; int p2_006DF9C0[2]; int f20_006DF9C0; int p3_006DF9C0[2]; };
 struct G96G_006F5A40_006DF9C0_005E06D0 { virtual void d0_006DF9C0(); virtual void d1_006DF9C0(); virtual void d2_006DF9C0(); virtual void d3_006DF9C0(); virtual void d4_006DF9C0(); virtual void d5_006DF9C0(); virtual void d6_006DF9C0(); virtual void d7_006DF9C0(); virtual void d8_006DF9C0(); virtual void d9_006DF9C0(); virtual bool Get_006DF9C0(int a_006DF9C0, G96R_006F5A40_006DF9C0_005E06D0 *r_006DF9C0); };
 extern G96G_006F5A40_006DF9C0_005E06D0 *DAT_00b43d04_006DF9C0;
-struct G96P_006F5A40_006DF9C0_005E06D0 { void F_006DF9C0(int a_006DF9C0, int b_006DF9C0); void End_006DF9C0(int a_006DF9C0); };
+struct G96P_006F5A40_006DF9C0_005E06D0 { void F_006DF9C0(int a_006DF9C0, int b_006DF9C0); void DoDispatchEnd(int a_006DF9C0); };
 #pragma code_seg(".text$006DF9C0")
-void G96P_006F5A40_006DF9C0_005E06D0::End_006DF9C0(int a_006DF9C0)
+void G96P_006F5A40_006DF9C0_005E06D0::DoDispatchEnd(int a_006DF9C0)
 {
     G96R_006F5A40_006DF9C0_005E06D0 r_006DF9C0;
     if (DAT_00b43d04_006DF9C0 && DAT_00b43d04_006DF9C0->Get_006DF9C0(a_006DF9C0, &r_006DF9C0))
@@ -1628,10 +1628,10 @@ bool G68_0079A040_0078C200_005E06D0::QueryInterface(unsigned id_0078C200, void *
 struct G68_0079A040_00812080_005E06D0 {
 	virtual void V0_00812080();
 	virtual void AddRef_00812080();
-	bool QI_00812080(unsigned id_00812080, void **out_00812080);
+	bool QueryInterface(unsigned id_00812080, void **out_00812080);
 };
 #pragma code_seg(".text$00812080")
-bool G68_0079A040_00812080_005E06D0::QI_00812080(unsigned id_00812080, void **out_00812080){ if (id_00812080 == 0x452294aa) { *out_00812080 = this; AddRef_00812080(); return true; } if (id_00812080 == 1) { *out_00812080 = this; AddRef_00812080(); return true; } return false; }
+bool G68_0079A040_00812080_005E06D0::QueryInterface(unsigned id_00812080, void **out_00812080){ if (id_00812080 == 0x452294aa) { *out_00812080 = this; AddRef_00812080(); return true; } if (id_00812080 == 1) { *out_00812080 = this; AddRef_00812080(); return true; } return false; }
 
 
 struct G85V_0040F080_0079FEB0_005E06D0 { int key_0079FEB0; int val_0079FEB0; };

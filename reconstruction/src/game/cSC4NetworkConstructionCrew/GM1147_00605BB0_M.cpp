@@ -36,8 +36,8 @@ typedef std::list<cISC4NetworkOccupant *> tOccupantList;
 class cSC4NetworkConstructionCrew
 {
 public:
-	bool MoveVehicle(const tOccupantList &occupants, sVehicleRecord *record, cISC4NetworkOccupant *end, bool reverse);
-	bool GetNextOccupant(const tOccupantList &occupants, cISC4NetworkOccupant *const &current, cISC4NetworkOccupant *&next, bool &adjacent);   // 0x00605BB0
+	bool MoveVehicleToNextCell(const tOccupantList &occupants, sVehicleRecord *record, cISC4NetworkOccupant *end, bool reverse);
+	bool GetNextNetworkOccupant(const tOccupantList &occupants, cISC4NetworkOccupant *const &current, cISC4NetworkOccupant *&next, bool &adjacent);   // 0x00605BB0
 	void RemoveVehicle(sVehicleRecord *record);                              // 0x00605800
 	void PlaceVehicle(cISC4NetworkOccupant *occupant, cISC4NetworkOccupant *next, sVehicleRecord *record, bool reverse);   // 0x00605F60
 	bool GetPathMidpoint(cISC4NetworkOccupant *occupant, cISC4NetworkOccupant *from, cISC4NetworkOccupant *to, cS3DVector3 *midpoint, int *pathIndex, bool reverse);   // 0x00605D30
@@ -47,7 +47,7 @@ public:
 #pragma code_seg()
 #pragma code_seg()
 #pragma code_seg(".text$00605BB0")
-bool cSC4NetworkConstructionCrew::GetNextOccupant(const tOccupantList &occupants, cISC4NetworkOccupant *const &current, cISC4NetworkOccupant *&next, bool &adjacent)
+bool cSC4NetworkConstructionCrew::GetNextNetworkOccupant(const tOccupantList &occupants, cISC4NetworkOccupant *const &current, cISC4NetworkOccupant *&next, bool &adjacent)
 {
 	for (tOccupantList::const_iterator it = occupants.begin(); it != occupants.end(); ++it)
 	{
@@ -81,7 +81,7 @@ void cSC4NetworkConstructionCrew::PlaceLeadVehicle(const tOccupantList &occupant
 {
 	cISC4NetworkOccupant *next = 0;
 	bool adjacent = false;
-	if (GetNextOccupant(occupants, occupant, next, adjacent) && !adjacent)
+	if (GetNextNetworkOccupant(occupants, occupant, next, adjacent) && !adjacent)
 	{
 		if (next)
 		{
@@ -105,7 +105,7 @@ bool cSC4NetworkConstructionCrew::SetVehicleEndPoint(const tOccupantList &occupa
 		return false;
 	cISC4NetworkOccupant *next;
 	bool adjacent;
-	if (GetNextOccupant(occupants, record->occupant, next, adjacent))
+	if (GetNextNetworkOccupant(occupants, record->occupant, next, adjacent))
 	{
 		if (record->removable && next == start)
 		{
@@ -145,14 +145,14 @@ bool cSC4NetworkConstructionCrew::SetVehicleEndPoint(const tOccupantList &occupa
 }
 #pragma code_seg()
 #pragma code_seg(".text$00606250")
-bool cSC4NetworkConstructionCrew::MoveVehicle(const tOccupantList &occupants, sVehicleRecord *record, cISC4NetworkOccupant *end, bool reverse)
+bool cSC4NetworkConstructionCrew::MoveVehicleToNextCell(const tOccupantList &occupants, sVehicleRecord *record, cISC4NetworkOccupant *end, bool reverse)
 {
 	bool result = true;
 	if (!record->vehicle || !record->occupant)
 		return false;
 	cISC4NetworkOccupant *next;
 	bool adjacent;
-	if (GetNextOccupant(occupants, record->occupant, next, adjacent))
+	if (GetNextNetworkOccupant(occupants, record->occupant, next, adjacent))
 	{
 		if (record->removable && next == end)
 		{

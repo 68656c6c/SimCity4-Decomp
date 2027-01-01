@@ -6,7 +6,7 @@ void __fastcall FUN_00504c40(int *arg1);
 void  FUN_00504c70(int *arg1, unsigned int arg2, int *arg3, int arg4, int *arg5);
 void  FUN_00504cb0(int *arg1, unsigned int arg2, int *arg3, int arg4, int *arg5);
 void __fastcall FUN_00505110(int arg1, int _edx, unsigned int *arg2);
-void __fastcall FUN_00505140(int arg1, int _edx, unsigned int *arg2);
+void __fastcall SetPrevOrient(int arg1, int _edx, unsigned int *arg2);
 unsigned int  FUN_00505210(unsigned int *arg1, int *arg2, char arg3);
 void __fastcall FUN_00505240(float *arg1, int _edx, float *arg2, float *arg3);
 double __fastcall FUN_00505300(int arg1);
@@ -14,7 +14,7 @@ int __fastcall FUN_00505330(int arg1);
 unsigned int __fastcall FUN_00505350(int *arg1, int _edx, int arg2, int arg3);
 unsigned char  IsCameraFollowUpdating_00505400();
 unsigned int __fastcall QueryInterface_00505480(int *arg1, int _edx, uint arg2, int *arg3);
-void __fastcall FUN_00505560(int arg1, int _edx, unsigned int *arg2);
+void __fastcall SetDestination(int arg1, int _edx, unsigned int *arg2);
 unsigned int __fastcall FUN_005055c0(int *arg1);
 char __fastcall FUN_00505690(int *arg1);
 void  FUN_00505730(int arg1);
@@ -79,7 +79,7 @@ void __fastcall FUN_00505110(int arg1, int _edx, unsigned int *arg2)
 }
 
 #pragma code_seg(".text$00505140")
-void __fastcall FUN_00505140(int arg1, int _edx, unsigned int *arg2)
+void __fastcall SetPrevOrient(int arg1, int _edx, unsigned int *arg2)
 {
   *(unsigned int *)(arg1 + 0x270) = *arg2;
   *(unsigned int *)(arg1 + 0x274) = arg2[1];
@@ -111,7 +111,7 @@ void cSC4Automaton_00505520::GetPosition(float *target)
 }
 
 #pragma code_seg(".text$00505560")
-void __fastcall FUN_00505560(int arg1, int _edx, unsigned int *arg2)
+void __fastcall SetDestination(int arg1, int _edx, unsigned int *arg2)
 {
   *(unsigned int *)(arg1 + 0x4c) = *arg2;
   *(unsigned int *)(arg1 + 0x50) = arg2[1];

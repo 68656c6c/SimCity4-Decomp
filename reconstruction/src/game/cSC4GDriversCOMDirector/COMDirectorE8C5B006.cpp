@@ -150,14 +150,14 @@ uint32_t cCOMDirector64B2A903::GetDirectorID() const
 }
 
 #pragma code_seg(".text$00466440")
-cRZCOMDllDirector *GetCOMDirector64B2A903()
+cRZCOMDllDirector *GetSC4GDriversCOMDirector()
 {
 	static cCOMDirector64B2A903 sDirector;
 	return &sDirector;
 }
 
 #pragma code_seg(".text$00466400")
-cRZCOMDllDirector *GetCOMDirectorE8C5B006()
+cRZCOMDllDirector *SC4GetSC4ScriptedWindowCOMDirector()
 {
 	static cCOMDirectorE8C5B006 sDirector;
 	return &sDirector;

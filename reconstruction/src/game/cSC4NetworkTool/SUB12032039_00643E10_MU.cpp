@@ -71,7 +71,7 @@ class cSC4NetworkTool
 {
 public:
 	void AddSupportStructures(cISC4NetworkOccupant *occupant, cSC4NetworkCellInfo &cell, const tSupportStructure &support, int kind);
-	void AddSupportWall(cISC4NetworkOccupant *occupant, tSupportWall &wall, const cS3DVector3 &from, const cS3DVector3 &to, float depth);   // 0x006439C0
+	void AddRetainingWall(cISC4NetworkOccupant *occupant, tSupportWall &wall, const cS3DVector3 &from, const cS3DVector3 &to, float depth);   // 0x006439C0
 	void AddSupportPylon(cISC4NetworkOccupant *occupant, tSupportWall &wall, cSC4NetworkCellInfo &cell);   // 0x00643E10
 
 	void GetVertexPosition(uint32_t vertex, float *x, float *z) const   // as in the matched 0x0062DF30
@@ -88,7 +88,7 @@ public:
 };
 
 #pragma code_seg(".text$00643830")
-void AddSupportBeam(cISC4NetworkOccupant *occupant, const cS3DVector3 &from, const cS3DVector3 &to)
+void AddNetworkSideLip(cISC4NetworkOccupant *occupant, const cS3DVector3 &from, const cS3DVector3 &to)
 {
 	const float kTexturesPerMetre = 0.0625f;
 	cS3DVector3 vertices[4];
@@ -127,7 +127,7 @@ void AddSupportBeam(cISC4NetworkOccupant *occupant, const cS3DVector3 &from, con
 #pragma code_seg()
 
 #pragma code_seg(".text$006439C0")
-void cSC4NetworkTool::AddSupportWall(cISC4NetworkOccupant *occupant, tSupportWall &wall, const cS3DVector3 &from, const cS3DVector3 &to, float depth)
+void cSC4NetworkTool::AddRetainingWall(cISC4NetworkOccupant *occupant, tSupportWall &wall, const cS3DVector3 &from, const cS3DVector3 &to, float depth)
 {
 	const float kTexturesPerMetre = 0.0625f;
 	cS3DVector3 vertices[4];
@@ -290,9 +290,9 @@ void cSC4NetworkTool::AddSupportStructures(cISC4NetworkOccupant *occupant, cSC4N
 					isOpen = !cell.networkEdges[type].IsSideRaised(-wall.corner[0] & 3);
 			}
 			if (isOpen)
-				AddSupportBeam(occupant, from, to);
+				AddNetworkSideLip(occupant, from, to);
 			if (kind == 1)
-				AddSupportWall(occupant, wall, from, to, isOpen ? 3.0 : 0.01);
+				AddRetainingWall(occupant, wall, from, to, isOpen ? 3.0 : 0.01);
 		}
 	}
 	if (kind == 2)

@@ -1,9 +1,9 @@
 bool __fastcall FUN_007a7570(int *arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_007a98a0(int arg1, int _edx, unsigned int *arg2);
 void __fastcall FUN_007a98c0(int arg1, int _edx, unsigned char arg2, unsigned char arg3);
-unsigned char __fastcall FUN_007aa2f0(int arg1);
+unsigned char __fastcall Shutdown(int arg1);
 double __fastcall FUN_007aa300(int arg1);
-int __fastcall FUN_007aa310(int arg1, int _edx, int arg2, int arg3);
+int __fastcall GetVertIndex(int arg1, int _edx, int arg2, int arg3);
 void __fastcall FUN_007aa320(int arg1, int _edx, int arg2, int *arg3, int *arg4);
 double __fastcall FUN_007aa4d0(int arg1);
 
@@ -41,7 +41,7 @@ void __fastcall FUN_007a98c0(int arg1, int _edx, unsigned char arg2, unsigned ch
 }
 
 #pragma code_seg(".text$007AA2F0")
-unsigned char __fastcall FUN_007aa2f0(int arg1)
+unsigned char __fastcall Shutdown(int arg1)
 {
   *(unsigned char *)(arg1 + 0x24) = 0;
   return 1;
@@ -54,7 +54,7 @@ double __fastcall FUN_007aa300(int arg1)
 }
 
 #pragma code_seg(".text$007AA310")
-int __fastcall FUN_007aa310(int arg1, int _edx, int arg2, int arg3)
+int __fastcall GetVertIndex(int arg1, int _edx, int arg2, int arg3)
 {
   return *(int *)(arg1 + 0x1c) * arg3 + arg2;
 }
