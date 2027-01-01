@@ -383,10 +383,5 @@ void cSC4CitySituationManager::InitZoneCoverageCells()
 	}
 }
 #pragma code_seg()
-// submitted: noratheexplora; model Claude Opus 5.6
-// fixes-bug: the recorded draft's bucket-count search halves the remaining length before using it to advance the pointer, so it can pick a wrong prime; the original advances by the old half + 1
-// improves: 0052B450
-// needs-merge-with: src/game/SpiralIterator/GM230_00440850_M.cpp
-// needs-merge-with: src/game/SpiralIterator/GM230_00440850_M.cpp src/game/SpiralIterator/SUB12270351_0043FE10_MU.cpp
 // submitted: ploppable-llama; model claude-opus-5-6
-// improves: 0052B450
+// submitted: noratheexplora; model Claude Opus 5.6
