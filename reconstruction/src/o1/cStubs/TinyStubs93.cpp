@@ -41,10 +41,10 @@ struct cStubs
 	bool False3(uint32_t, uint32_t, uint32_t);
 	void Nop3(uint32_t, uint32_t, uint32_t);
 	void Nop6(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
-	uint32_t GetBefore14();
+	uint32_t GetRefCount();
 	uint32_t GetServicePriority();
 	bool GetByte5();
-	uint32_t GetTypeB8BEA18();
+	uint32_t TypeID();
 };
 
 #pragma code_seg(".text$00938783")
@@ -88,7 +88,7 @@ void cStubs::Nop6(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)
 }
 
 #pragma code_seg(".text$00939792")
-uint32_t cStubs::GetBefore14()
+uint32_t cStubs::GetRefCount()
 {
 	return *(uint32_t *)((char *)this - 0x14);
 }
@@ -106,7 +106,7 @@ bool cStubs::GetByte5()
 }
 
 #pragma code_seg(".text$0093FFCE")
-uint32_t cStubs::GetTypeB8BEA18()
+uint32_t cStubs::TypeID()
 {
 	return 0xB8BEA18;
 }

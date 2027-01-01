@@ -123,7 +123,7 @@ struct cRefsF83
 	RefBF83 r18;
 	bool Init();      // 0x0092994D
 	bool Shutdown_00929979();     // 0x00929979
-	bool Clear2();    // 0x00929A90
+	bool Shutdown();   // 0x00929A90
 };
 struct IRel {
     virtual void vfn_0x00() = 0; virtual void vfn_0x04() = 0; virtual void vfn_0x08() = 0; virtual void vfn_0x0c() = 0;
@@ -146,7 +146,7 @@ bool cRefsF83::Shutdown_00929979()
 	return true;
 }
 #pragma code_seg(".text$00929A90")
-bool cRefsF83::Clear2()
+bool cRefsF83::Shutdown()
 {
 	r8.Assign(0);
 	rc.Assign(0);
@@ -166,10 +166,10 @@ struct cMapF83
 	void *vt;
 	void *f4;
 	struct { sNodeF83 *header; unsigned count; } m;   // +8, +0xC
-	int FirstKey();        // 0x00929E40
+	int GetFirstParameterID();   // 0x00929E40
 };
 #pragma code_seg(".text$00929E40")
-int cMapF83::FirstKey()
+int cMapF83::GetFirstParameterID()
 {
 	if (m.count)
 		return m.header->left->key;

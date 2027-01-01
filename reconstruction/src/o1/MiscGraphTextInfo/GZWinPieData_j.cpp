@@ -67,8 +67,8 @@ class cPieShapeText : public cPieShape
 public:
 	cPieShapeText();   // 0x009B810F
 	virtual ~cPieShapeText();   // 0x009B8140 (0x009B966A the deleting one)
-	virtual void Draw(cIGZWinPie *target, cIGZPieCanvas *c);   // 0x009B4040
-	virtual bool Prepare();   // 0x009B8169
+	virtual void DrawSelf(cIGZWinPie *target, cIGZPieCanvas *c);   // 0x009B4040
+	virtual bool Init();      // 0x009B8169
 	virtual void SetFont(cIGZPieText *obj, int32_t v);   // 0x009B2713
 	cRZString text;   // +8
 	cRZRect rect;   // +0x1C
@@ -104,7 +104,7 @@ cPieShapeText::~cPieShapeText()
 }
 
 #pragma code_seg(".text$009B4040")
-void cPieShapeText::Draw(cIGZWinPie *target, cIGZPieCanvas *c)
+void cPieShapeText::DrawSelf(cIGZWinPie *target, cIGZPieCanvas *c)
 {
 	if (b38 && c->Lock(0x8001))
 	{
@@ -126,7 +126,7 @@ void cPieShapeText::Draw(cIGZWinPie *target, cIGZPieCanvas *c)
 }
 
 #pragma code_seg(".text$009B8169")
-bool cPieShapeText::Prepare()
+bool cPieShapeText::Init()
 {
 	if (font == 0)
 	{

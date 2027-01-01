@@ -1,7 +1,7 @@
 // flags: o1
 // Logger service pieces (inferred names): the two allocator-singleton getters,
-// and methods of the log interface at +0x1C (vtable 0xAD20D0): ClearBackends
-// (slot 5), CreateBackend (slot 7), Dump (slot 14).
+// and methods of the log interface at +0x1C (vtable 0xAD20D0): RemoveAllOutputBackEnds
+// (slot 5), CreateBackend (slot 7), DumpOutputLevels (slot 14).
 #include <string.h>
 #include <string>
 #include "cRZString.h"
@@ -78,9 +78,9 @@ void __cdecl F99Fmt(cF99LogIfX *log, int value, cRZString *out);        // 0x009
 struct cF99LogIfX
 {
 	virtual void v0();
-	void ClearBackends();      // 0x00933E24 (vtable slot 5)
+	void RemoveAllOutputBackEnds();   // 0x00933E24 (vtable slot 5)
 	void Add(const char *name, cF99Be *be);   // slot 3 (0x00934D4B), bound by address
-	void Dump(cF99Out *out);   // 0x00933FAA
+	void DumpOutputLevels(cF99Out *out);   // 0x00933FAA
 
 	unsigned char unknown_0x04[8];
 	cF99ListB backends;        // +0x0C
@@ -92,7 +92,7 @@ struct cF99LogIfX
 };
 
 #pragma code_seg(".text$00933E24")
-void cF99LogIfX::ClearBackends()
+void cF99LogIfX::RemoveAllOutputBackEnds()
 {
 	cF99Guard g(lock);
 	backends.Clear();
@@ -100,7 +100,7 @@ void cF99LogIfX::ClearBackends()
 
 
 #pragma code_seg(".text$00933FAA")
-void cF99LogIfX::Dump(cF99Out *out)
+void cF99LogIfX::DumpOutputLevels(cF99Out *out)
 {
 	out->WriteC("All Backends:\n");
 	out->WriteC("-------------\n");

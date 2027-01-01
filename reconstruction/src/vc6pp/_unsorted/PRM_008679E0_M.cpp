@@ -13,7 +13,7 @@ Effect_00867A00* FUN_008679a0_00867A00(int bus, int effect);
 void FUN_0086b470_00867A00(int bus, int effect);
 int FUN_00867ab0_00867A00(int selector, int level);
 #pragma code_seg(".text$008679E0")
-unsigned FUN_008679e0_00867A00(unsigned char selector)
+unsigned SNDCTRLI_fxbustoplayloc(unsigned char selector)
 {
     unsigned effects = 0;
     if (selector & 0x10)
@@ -23,13 +23,13 @@ unsigned FUN_008679e0_00867A00(unsigned char selector)
     return effects;
 }
 #pragma code_seg(".text$00867A00")
-int FUN_00867a00_00867A00(int selector, int level, int type, int paramA, int paramB)
+int SNDfxinitbus(int selector, int level, int type, int paramA, int paramB)
 {
     if (!DAT_00b50a78_00867A00)
         return -10;
     if (!(selector & 0x1f8))
         selector |= 0x1f8;
-    int effects = FUN_008679e0_00867A00(selector);
+    int effects = SNDCTRLI_fxbustoplayloc(selector);
     int bus = selector & ~0x1f8;
     for (int effect = 4; effects; effect <<= 1) {
         if (effects & effect) {

@@ -38,7 +38,7 @@ extern const float gFloatMin;   // 0x00A81054
 extern const float gFloatUnset;   // 0x00B17C1C
 
 // ---- shape objects the pie windows draw (names inferred): a base with a
-// virtual destructor and a Draw slot, and four derived kinds.
+// virtual destructor and a DrawSelf slot, and four derived kinds.
 class cIGZPieImage : public cIGZUnknown
 {
 public:
@@ -53,7 +53,7 @@ class cPieShapeObj : public cPieShape
 public:
 	cPieShapeObj();
 	virtual ~cPieShapeObj();
-	virtual void Draw(cIGZWinPie *target, cIGZPieCanvas *c);
+	virtual void DrawSelf(cIGZWinPie *target, cIGZPieCanvas *c);
 	virtual bool Slot2() { return true; }
 	virtual void SetObject(cIGZPieImage *img);
 	cIGZPieImage *obj;
@@ -65,7 +65,7 @@ class cPieShapeLine : public cPieShape
 {
 public:
 	cPieShapeLine() : obj(0), v1c(1) {}
-	virtual void Draw(cIGZWinPie *target, cIGZPieCanvas *c);
+	virtual void DrawSelf(cIGZWinPie *target, cIGZPieCanvas *c);
 	cRZRect rect;
 	cIGZUnknown *obj;
 	int32_t v1c;
@@ -75,7 +75,7 @@ class cPieShapeFill : public cPieShape
 {
 public:
 	cPieShapeFill();
-	virtual void Draw(cIGZWinPie *target, cIGZPieCanvas *c);
+	virtual void DrawSelf(cIGZWinPie *target, cIGZPieCanvas *c);
 	cRZRect rect;
 	bool b18;
 	int32_t i1c;
@@ -88,7 +88,7 @@ class cPieShapeRadial : public cPieShape
 {
 public:
 	cPieShapeRadial();
-	virtual void Draw(cIGZWinPie *target, cIGZPieCanvas *c);
+	virtual void DrawSelf(cIGZWinPie *target, cIGZPieCanvas *c);
 	cRZRect rect;
 	cIGZUnknown *obj;
 	int32_t i1c;
@@ -511,7 +511,7 @@ void cGZWinPie::V158(cIGZPieCanvas *c)
 	if (!shapes.empty())
 	{
 		for (std::list<cHtmlCell *>::iterator it = shapes.begin(); it != shapes.end(); ++it)
-			((cPieShape *)*it)->Draw(this, c);
+			((cPieShape *)*it)->DrawSelf(this, c);
 	}
 }
 
@@ -833,7 +833,7 @@ void cPieShapeObj::SetObject(cIGZPieImage *img)
 }
 
 #pragma code_seg(".text$009B4151")
-void cPieShapeObj::Draw(cIGZWinPie *target, cIGZPieCanvas *c)
+void cPieShapeObj::DrawSelf(cIGZWinPie *target, cIGZPieCanvas *c)
 {
 	cRZRect src = *obj->GetRect();
 	cRZRect dst;
@@ -855,7 +855,7 @@ void cPieShapeObj::Draw(cIGZWinPie *target, cIGZPieCanvas *c)
 }
 
 #pragma code_seg(".text$009B26CC")
-void cPieShapeLine::Draw(cIGZWinPie *target, cIGZPieCanvas *c)
+void cPieShapeLine::DrawSelf(cIGZWinPie *target, cIGZPieCanvas *c)
 {
 	if (c->Lock(0x8004))
 	{
@@ -875,7 +875,7 @@ cPieShapeFill::cPieShapeFill()
 }
 
 #pragma code_seg(".text$009B274F")
-void cPieShapeFill::Draw(cIGZWinPie *target, cIGZPieCanvas *c)
+void cPieShapeFill::DrawSelf(cIGZWinPie *target, cIGZPieCanvas *c)
 {
 	if (b24)
 	{
@@ -907,7 +907,7 @@ cPieShapeRadial::cPieShapeRadial()
 }
 
 #pragma code_seg(".text$009B27BD")
-void cPieShapeRadial::Draw(cIGZWinPie *target, cIGZPieCanvas *c)
+void cPieShapeRadial::DrawSelf(cIGZWinPie *target, cIGZPieCanvas *c)
 {
 	if (c->Lock(0x8004))
 	{

@@ -1,7 +1,7 @@
 // flags: o1
 #include "cGZDBSegmentPackedFile.h"
 
-bool __cdecl RZPathDirectory(const cIGZString &path, cIGZString &directory);                           // 0x0091A847
+bool __cdecl GetPathDirectory(const cIGZString &path, cIGZString &directory);                          // 0x0091A847
 bool __cdecl RZMakeTempFileName(const cIGZString &directory, cIGZString &fileName, int32_t unknown);   // 0x0091A686
 
 #pragma code_seg(".text$00972233")
@@ -52,7 +52,7 @@ bool cGZDBSegmentPackedFile::CompactDatabase()
 					cRZString tmp1("TempDBSegmentPackedFile_");
 					cRZString tmp2("TempDBSegmentPackedFile_");
 					cRZString base;
-					RZPathDirectory(path, base);
+					GetPathDirectory(path, base);
 					if (RZMakeTempFileName(base, tmp1, 0))
 					{
 						if (RZMakeTempFileName(base, tmp2, 0))

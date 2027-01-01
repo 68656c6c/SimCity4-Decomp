@@ -10,7 +10,7 @@ class cPieShape
 {
 public:
 	virtual ~cPieShape() {}   // 0x009B4023
-	virtual void Draw(cIGZWinPie *target, cIGZPieCanvas *c) {}   // 0x0096E960
+	virtual void DrawSelf(cIGZWinPie *target, cIGZPieCanvas *c) {}   // 0x0096E960
 	uint32_t m4;
 };
 

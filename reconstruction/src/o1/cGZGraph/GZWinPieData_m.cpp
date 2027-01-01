@@ -42,8 +42,8 @@ class cPieDataText36
 {
 public:
 	virtual void S0();
-	void SetText(const cRZString &text, uint32_t idx);   // 0x009BA183
-	void SetElem(const cElemF &e, uint32_t idx);   // 0x009BA1EB
+	void SetSeriesName(const cRZString &text, uint32_t idx);   // 0x009BA183
+	void SetSeriesInfo(const cElemF &e, uint32_t idx);   // 0x009BA1EB
 	uint32_t m4;
 	uint8_t rows[12];   // +8
 	std::vector<cElemF> elems;   // +0x14
@@ -107,7 +107,7 @@ void cPieDataText::SetElem(const cElemE &e, uint32_t idx)
 }
 
 #pragma code_seg(".text$009BA183")
-void cPieDataText36::SetText(const cRZString &text, uint32_t idx)
+void cPieDataText36::SetSeriesName(const cRZString &text, uint32_t idx)
 {
 	if (idx == (uint32_t)-1)
 	{
@@ -119,7 +119,7 @@ void cPieDataText36::SetText(const cRZString &text, uint32_t idx)
 }
 
 #pragma code_seg(".text$009BA1EB")
-void cPieDataText36::SetElem(const cElemF &e, uint32_t idx)
+void cPieDataText36::SetSeriesInfo(const cElemF &e, uint32_t idx)
 {
 	if (idx < elems.size())
 		elems[idx] = e;

@@ -25,7 +25,7 @@ struct tConvLoad
 {
 	bool TryLoaderA(tStrmQ *s, uint32_t a);        // 0x00978E35
 	bool TryLoaderB(tStrmQ *s, uint32_t a);// 0x00978A69
-	bool Load(tStrmQ *s, uint32_t a);
+	bool LoadFromRecord(tStrmQ *s, uint32_t a);
 };
 
 struct tFmt
@@ -47,7 +47,7 @@ public:
 };
 
 #pragma code_seg(".text$00979171")
-bool tConvLoad::Load(tStrmQ *s, uint32_t a)
+bool tConvLoad::LoadFromRecord(tStrmQ *s, uint32_t a)
 {
 	if (TryLoaderA(s, a))
 		return true;
@@ -58,7 +58,7 @@ bool tConvLoad::Load(tStrmQ *s, uint32_t a)
 }
 
 #pragma code_seg(".text$009790ED")
-bool __stdcall LoadByName(const cIGZString &name, void **out, uint32_t a, uint32_t b, uint32_t c, uint32_t d)
+bool __stdcall LoadFromFile(const cIGZString &name, void **out, uint32_t a, uint32_t b, uint32_t c, uint32_t d)
 {
 	tConvC *conv = new tConvC(tFmt(1));
 	bool ok;
