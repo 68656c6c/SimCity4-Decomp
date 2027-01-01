@@ -1,5 +1,5 @@
 // flags: o1
-// HTML parser state-machine glue (class name and member names inferred from the
+// HTML parser state-machine glue (names inferred, except the methods known from the Mac builds, from the
 // "ParseAREA"/"ParseIMG" strings; state at +0xE8, dirty flag at +0x28).
 #include <string>
 #include <set>
@@ -46,21 +46,20 @@ public:
 	bool ListA(cHtmlSink *sink);
 	bool ListB(cHtmlSink *sink);
 	bool ListD(cHtmlSink *sink);   // 0x0090614F
-	bool ListE(cHtmlSink *sink);   // 0x009063E6
-	bool ListF(cHtmlSink *sink, int number);   // 0x00905FED
+	bool ParseTH(cHtmlSink *sink);   // 0x009063E6
+	bool ParseLI(cHtmlSink *sink, int number);   // 0x00905FED
 	bool AddChild3(cHTMLElement *item);   // 0x008FEEFA
-	cHTMLElement *Lookup(int idx);       // 0x008FF8AB
-	bool ItemC(cHtmlSink *sink);
+	cHTMLElement *CreateBullet(int idx);   // 0x008FF8AB
+	bool ParseOPTION(cHtmlSink *sink);
 	bool ParseX();
 	bool ParseBLOCK(cHTMLElement *item);  // 0x00907135 (F907135)
 	bool ParseV(cHtmlSink *sink);
 	bool ParseU(cHtmlSink *sink);
 	bool ParseY(cHTMLElement *item);
-	bool ParseZ(cHtmlSink *sink);
-	bool ParseW(int arg);
+	bool ParseSELECT(cHtmlSink *sink);
+	bool ParseDIV(int arg);
 	bool FindAttribute(const char *name, cRZString *out, int flag);  // 0x0090072C
-	bool SkipTo(int c);
-	bool Reload();
+	bool ParseTextDocument();
 	void Reset();   // 0x00902D28
 	void Update();  // 0x00900E5F
 	bool IsEqualsToken();
@@ -68,7 +67,7 @@ public:
 	bool EndTagB(int arg);
 	bool EndTagC(int arg);
 	bool TokenAny(int arg);
-	bool DispatchA(int arg);
+	bool ParseFORMCTRL(int arg);
 	bool DispatchB(int arg);
 };
 
@@ -100,7 +99,7 @@ bool cHTMLDocument::ListD(cHtmlSink *sink)
 }
 
 #pragma code_seg(".text$009063E6")
-bool cHTMLDocument::ListE(cHtmlSink *sink)
+bool cHTMLDocument::ParseTH(cHtmlSink *sink)
 {
 	cHtmlItemH *item = new cHtmlItemH;
 	sink->Add(item);
@@ -117,14 +116,14 @@ bool cHTMLDocument::ListE(cHtmlSink *sink)
 }
 
 #pragma code_seg(".text$00905FED")
-bool cHTMLDocument::ListF(cHtmlSink *sink, int number)
+bool cHTMLDocument::ParseLI(cHtmlSink *sink, int number)
 {
 	cRZString tmp;
 	cHtmlItemI *item = new cHtmlItemI;
 	sink->Add(item);
 	if (number < 0)
 	{
-		cHTMLElement *x = Lookup(0);
+		cHTMLElement *x = CreateBullet(0);
 		if (x)
 			item->Add(x);
 	}

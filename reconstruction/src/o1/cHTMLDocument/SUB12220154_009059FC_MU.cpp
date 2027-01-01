@@ -1,6 +1,6 @@
 // flags: o1
 // cHTMLDocument_009059FC: register an item under a name in the named-item map at +0x198
-// (names inferred).  0x009059FC.
+// (names inferred, except RequestImage from the Mac builds).  0x009059FC.
 #include <map>
 #include <vector>
 #include "gzcom.h"
@@ -44,7 +44,7 @@ public:
 	virtual void vfn_0x20_009059FC(); virtual void vfn_0x24_009059FC(); virtual void vfn_0x28_009059FC(); virtual void vfn_0x2c_009059FC();
 	virtual void vfn_0x30_009059FC(); virtual void vfn_0x34_009059FC(); virtual void vfn_0x38_009059FC();
 	virtual void vfn_0x3c_009059FC(int value);
-	void RegisterItem(cHTMLElement_009059FC *item, const cRZString &name);   // vtable slot 16, called on the outer object
+	void RequestImage(cHTMLElement_009059FC *item, const cRZString &name);   // vtable slot 16, called on the outer object
 
 	char base_0x04[0x30 - 0x04];
 	cSvc_009059FC *service;             // +0x30
@@ -54,7 +54,7 @@ public:
 };
 
 #pragma code_seg(".text$009059FC")
-void cHTMLDocument_009059FC::RegisterItem(cHTMLElement_009059FC *item, const cRZString &name)
+void cHTMLDocument_009059FC::RequestImage(cHTMLElement_009059FC *item, const cRZString &name)
 {
 	lock.Enter();
 	NamedItemMap_009059FC::iterator it = namedItems.find(name);

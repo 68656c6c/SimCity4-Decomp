@@ -36,7 +36,7 @@ bool IsAlphaChar(char c)
 
 
 #pragma code_seg(".text$008FE8D6")
-int ParseHAlign(cRZString *s)
+int MakeOutputStyle(cRZString *s)
 {
 	s->MakeUpper();
 	const std::string &str = *s;
@@ -48,7 +48,7 @@ int ParseHAlign(cRZString *s)
 }
 
 #pragma code_seg(".text$008FE92B")
-int ParseVAlign(cRZString *s)
+int MakeRelativeToTextAlignmentStyle(cRZString *s)
 {
 	s->MakeUpper();
 	const std::string &str = *s;
@@ -64,7 +64,7 @@ int ParseVAlign(cRZString *s)
 }
 
 #pragma code_seg(".text$008FEB74")
-void TrimString(cRZString *s)
+void StripWhiteSpace(cRZString *s)
 {
 	unsigned len = s->size();
 	if (len)

@@ -180,7 +180,7 @@ void cHtmlRow::Layout(cHTMLDrawContext *ctx, cHtmlTable *table, int row, bool pl
 }
 #pragma code_seg()
 // Small accessors and helpers of the in-game browser (cHTMLDocument / cHTMLElement family)
-// in 0x900000-0x90A000. Class and member names are inferred; offsets are exact.
+// in 0x900000-0x90A000. Class and member names are inferred, except the methods known from the Mac builds; offsets are exact.
 #include <string>
 #define FLD(T, off) (*(T *)((char *)this + (off)))
 void RectUnion_009006B4(cRZRect *dst, const cRZRect *src);   // 0x005DC980 (cdecl)
@@ -193,15 +193,15 @@ public:
 	virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
 	virtual int v8();
 
-	void *GetAt180();                                  // 0x009006B4
+	void *GetDocument();                               // 0x009006B4
 	int Forward8();                                    // 0x009006BB
-	void SetByte29(char c);                            // 0x009006C0
-	static int GetG9c();                               // 0x009006CA
-	static int GetG98();                               // 0x009006D0
-	char GetByte2A();                                  // 0x009006D6
-	void Get40(cRZString *out, int *outInt);           // 0x009006F2
-	void Get58(cRZString *out, int *outInt);           // 0x0090070F
-	bool GetB8(cRZString *out);                        // 0x009007A1
+	void MarkPageLayoutStatus(char c);                 // 0x009006C0
+	static int GetActiveLinkColor();                   // 0x009006CA
+	static int GetVisitedLinkColor();                  // 0x009006D0
+	char IsBlinkingPresent();                          // 0x009006D6
+	void GetDefaultVariableWidthFontInfo(cRZString *out, int *outInt);   // 0x009006F2
+	void GetDefaultFixedWidthFontInfo(cRZString *out, int *outInt);   // 0x0090070F
+	bool GetBaseURL(cRZString *out);                   // 0x009007A1
 	bool SetPtr14(cIGZUnknown *p);                 // 0x009081BB
 	void Calc(int *a, int *b);                         // 0x009082CA
 	void Call2C(int a);                                // 0x009083C5
@@ -211,7 +211,7 @@ public:
 	void Ext70B(int idx, int v);                       // 0x00909A6D
 };
 #pragma code_seg(".text$009006B4")
-void *cHtmlThing_009006B4::GetAt180()
+void *cHtmlThing_009006B4::GetDocument()
 {
 	return (char *)this + 0x180;
 }
@@ -221,39 +221,39 @@ int cHtmlThing_009006B4::Forward8()
 	return v8();
 }
 #pragma code_seg(".text$009006C0")
-void cHtmlThing_009006B4::SetByte29(char c)
+void cHtmlThing_009006B4::MarkPageLayoutStatus(char c)
 {
 	FLD(char, 0x29) = c;
 }
 #pragma code_seg(".text$009006CA")
-int cHtmlThing_009006B4::GetG9c()
+int cHtmlThing_009006B4::GetActiveLinkColor()
 {
 	return gHtml6249c_009006B4;
 }
 #pragma code_seg(".text$009006D0")
-int cHtmlThing_009006B4::GetG98()
+int cHtmlThing_009006B4::GetVisitedLinkColor()
 {
 	return gHtml62498;
 }
 #pragma code_seg(".text$009006D6")
-char cHtmlThing_009006B4::GetByte2A()
+char cHtmlThing_009006B4::IsBlinkingPresent()
 {
 	return FLD(char, 0x2a);
 }
 #pragma code_seg(".text$009006F2")
-void cHtmlThing_009006B4::Get40(cRZString *out, int *outInt)
+void cHtmlThing_009006B4::GetDefaultVariableWidthFontInfo(cRZString *out, int *outInt)
 {
 	*out = FLD(cRZString, 0x40);
 	*outInt = FLD(int, 0x54);
 }
 #pragma code_seg(".text$0090070F")
-void cHtmlThing_009006B4::Get58(cRZString *out, int *outInt)
+void cHtmlThing_009006B4::GetDefaultFixedWidthFontInfo(cRZString *out, int *outInt)
 {
 	*out = FLD(cRZString, 0x58);
 	*outInt = FLD(int, 0x6c);
 }
 #pragma code_seg(".text$009007A1")
-bool cHtmlThing_009006B4::GetB8(cRZString *out)
+bool cHtmlThing_009006B4::GetBaseURL(cRZString *out)
 {
 	if (FLD(cRZString *, 0xb8))
 	{

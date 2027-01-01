@@ -99,7 +99,7 @@ void cGZWinHTML::RecalculateAll()
 {
 	if (document)
 	{
-		document->SetLaidOut(false);
+		document->MarkPageLayoutStatus(false);
 		InvalidateSelfAndParents();
 	}
 }

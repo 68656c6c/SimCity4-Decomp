@@ -1,5 +1,5 @@
 // flags: o1
-// HTML parser view (inferred names; see f12_html.cpp): doc build / load entry points.
+// HTML parser view (names inferred, except the methods known from the Mac builds; see f12_html.cpp): doc build / load entry points.
 #include <string>
 
 struct cBrowserString
@@ -29,26 +29,26 @@ public:
 	int state;            // +0xE8
 
 	void GetToken(int flag);                   // 0x00905CF0
-	void M8FE7B8();
-	void M8FFAC2();
-	void M906E94();
-	void M907E42();
-	bool BuildDoc();      // 0x009080A2
-	void Load(const cBrowserString &s);   // 0x00908122
-	bool LoadDoc();       // 0x0090818E
+	void SkipDocumentWhitespace();
+	void ParseCDATA();
+	void ParseHEAD();
+	void ParseBODY();
+	bool ParseHTMLElements();   // 0x009080A2
+	void ParseSGMLElements(const cBrowserString &s);   // 0x00908122
+	bool ParseHTMLDocument();   // 0x0090818E
 };
 
 #pragma code_seg(".text$009080A2")
-bool cHTMLDocument::BuildDoc()
+bool cHTMLDocument::ParseHTMLElements()
 {
 	FLD(cHtmlDoc *, 0x14) = new cHtmlDoc(gHtml62490, gHtml62498, gHtml6249c);
-	M8FE7B8();
+	SkipDocumentWhitespace();
 	if (state == 4)
 		GetToken(0);
-	M906E94();
-	M8FE7B8();
+	ParseHEAD();
+	SkipDocumentWhitespace();
 	GetToken(0);
-	M907E42();
+	ParseBODY();
 	GetToken(1);
 	if (state != 5)
 		dirty = true;
@@ -56,16 +56,16 @@ bool cHTMLDocument::BuildDoc()
 }
 
 #pragma code_seg(".text$00908122")
-void cHTMLDocument::Load(const cBrowserString &s)
+void cHTMLDocument::ParseSGMLElements(const cBrowserString &s)
 {
 	FLD(cBrowserString, 0x180) = s;
 	FLD(int, 0x194) = 0;
-	M8FFAC2();
+	ParseCDATA();
 	GetToken(0);
 	switch (state)
 	{
 	case 4:
-		BuildDoc();
+		ParseHTMLElements();
 		break;
 	case 2:
 		V9();
@@ -82,13 +82,13 @@ void cHTMLDocument::Load(const cBrowserString &s)
 }
 
 #pragma code_seg(".text$0090818E")
-bool cHTMLDocument::LoadDoc()
+bool cHTMLDocument::ParseHTMLDocument()
 {
-	M8FE7B8();
-	M8FFAC2();
+	SkipDocumentWhitespace();
+	ParseCDATA();
 	GetToken(0);
 	if (state != 4)
 		return false;
-	return BuildDoc();
+	return ParseHTMLElements();
 }
 #pragma code_seg()

@@ -8,7 +8,7 @@
 #include "cRZString.h"
 #include "cHtmlSink.h"
 
-// ---- cHTMLDocument model (names inferred) ----
+// ---- cHTMLDocument model (names inferred, except the methods known from the Mac builds) ----
 #define FLD(t, o) (*(t *)((char *)this + (o)))
 struct sTagSetD4 { char unknown_0x00[12]; };
 extern sTagSetD4 gTS_B624A4, gTS_B624B8, gTS_B624C4, gTS_B624D0, gTS_B624DC, gTS_B624E8, gTS_B624F4, gTS_B62500, gTS_B6250C, gTS_B62518;
@@ -45,7 +45,7 @@ class cHTMLDocument { public:
     virtual void vfn_0x20() = 0; virtual void vfn_0x24() = 0; virtual void vfn_0x28() = 0; virtual void vfn_0x2c() = 0;
     virtual void vfn_0x30() = 0; virtual void vfn_0x34() = 0; virtual void vfn_0x38() = 0; virtual void vfn_0x3c() = 0;
 	virtual void M40(cHTMLElement *q, cRZString *bg);
-	bool BodyTag();   // 0x907E42
+	bool ParseBODY();   // 0x907E42
 	bool F906ACD();
 	bool F905EA7(cHTMLElement *i);
 	bool F906C26(cHTMLElement *i);
@@ -60,27 +60,27 @@ class cHTMLDocument { public:
 	bool StateB(cHtmlSink *sink);
 	bool StateC(cHtmlSink *sink);
 	bool ParseTR(cHtmlSink *sink);
-	bool FontLike(cHTMLElement *item);   // 0x90727D
+	bool ParseFONTSTYLE(cHTMLElement *item);   // 0x90727D
 	bool F906985(cHTMLElement *item);
-	bool F907C3E(cHTMLElement *item);
-	bool F906E59(cHTMLElement *item);
-	bool F905FED(cHTMLElement *item, int n);
-	bool F9063E6(cHTMLElement *item);
+	bool ParseSPECIAL(cHTMLElement *item);
+	bool ParseFORMCTRL(cHTMLElement *item);
+	bool ParseLI(cHTMLElement *item, int n);
+	bool ParseTH(cHTMLElement *item);
 	bool F9061DC(cHTMLElement *item);
 	bool F906D9B(cHTMLElement *item);
 	bool F906C6B(cHTMLElement *item);
-	bool F906D32(cHTMLElement *item);
+	bool ParseDIV(cHTMLElement *item);
 	bool F9066A3(cHTMLElement *item);
 	bool F906A5D(cHTMLElement *item);
 	bool F90614F(cHTMLElement *item);
-	bool F90097A(cHTMLElement *item);
+	bool ParseHR(cHTMLElement *item);
 	bool F906754(cHTMLElement *item);
 	bool F906F1D(cHTMLElement *item);
 	bool F906D22(cHTMLElement *item);
 	bool ParseTABLE(cHTMLElement *item);
-	bool F8FFAC2();   // M8FFAC2
-	bool F8FFF91();
-	cHTMLElement *Lookup(int key);
+	bool ParseCDATA();   // 0x008FFAC2
+	bool ParseSGMLDocumentType();
+	cHTMLElement *CreateBullet(int key);
 	void ParseFLOW(cHTMLElement *item);
 	void Reset();     // 0x902D28
 	void Update();    // 0x900E5F
@@ -140,7 +140,7 @@ bool cHTMLDocument::ParseTR(cHtmlSink *sink)
 	GetToken(1);
 	for (;;) {
 		int s = FLD(int, 0xe8);
-		if (s == 0x91) r = F9063E6(item);
+		if (s == 0x91) r = ParseTH(item);
 		else if (s == 0x8f) r = F9061DC(item);
 		else break;
 		GetToken(1);
@@ -207,7 +207,7 @@ bool cHTMLDocument::StateB(cHtmlSink *sink)
 		GetToken(0);
 		int t = FLD(int, 0xe8);
 		if (t == 0x95) {
-			r = F905FED(item, n);
+			r = ParseLI(item, n);
 			n++;
 		} else if (IsInTagSet(t, gTS_B6250C)) {
 			r = ParseBLOCK(item);
@@ -229,11 +229,11 @@ bool cHTMLDocument::ParseBLOCK(cHTMLElement *item)
 {
 	int t = FLD(int, 0xe8);
 	switch (t) {
-	case 0x77: return F90097A(item);
+	case 0x77: return ParseHR(item);
 	case 0x65: return F90614F(item);
 	case 0x67: return F906A5D(item);
 	case 0x6d: return F9066A3(item);
-	case 0x6f: return F906D32(item);
+	case 0x6f: return ParseDIV(item);
 	case 0x71: return SkipUntilToken(0x72);
 	case 0x73: return F906C6B(item);
 	case 0x75: return F906D9B(item);
@@ -257,7 +257,7 @@ bool cHTMLDocument::StateC(cHtmlSink *sink)
 	for (;;) {
 		GetToken(0);
 		int t = FLD(int, 0xe8);
-		if (t == 0x95) r = F905FED(item, -1);
+		if (t == 0x95) r = ParseLI(item, -1);
 		else if (IsInTagSet(t, gTS_B6250C)) r = ParseBLOCK(item);
 		else if (IsInTagSet(t, gTS_B624E8)) r = ParseINLINE(item);
 		else break;
@@ -272,7 +272,7 @@ bool cHTMLDocument::StateC(cHtmlSink *sink)
 }
 
 #pragma code_seg(".text$0090727D")
-bool cHTMLDocument::FontLike(cHTMLElement *item)
+bool cHTMLDocument::ParseFONTSTYLE(cHTMLElement *item)
 {
 	bool r = true;
 	Reset();
@@ -388,7 +388,7 @@ bool cHTMLDocument::ParseTABLE(cHTMLElement *sinkItem)
 }
 
 #pragma code_seg(".text$00907E42")
-bool cHTMLDocument::BodyTag()
+bool cHTMLDocument::ParseBODY()
 {
 	bool r = true;
 	cRZString bg;

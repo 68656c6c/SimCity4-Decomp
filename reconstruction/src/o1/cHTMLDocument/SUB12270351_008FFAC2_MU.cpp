@@ -61,7 +61,7 @@ public:
 	virtual void vfn_0x58_008FFAC2();
 	virtual void vfn_0x5c_008FFAC2();
 
-	bool ReadText();   // 0x008FFAC2
+	bool ParseCDATA();   // 0x008FFAC2
 
 protected:
 	std::map<cRZString, tURLToImageMapItem_008FFAC2 *> urlToImageMap;   // +0x08
@@ -110,7 +110,7 @@ protected:
 
 #pragma code_seg(".text$008FFAC2")
 // Reads the document's text up to the next tag into "text", leaving comments out. Returns true if there is any.
-bool cHTMLDocument_008FFAC2::ReadText()
+bool cHTMLDocument_008FFAC2::ParseCDATA()
 {
 	text.erase(0, std::string::npos);
 	while (sourcePosition < source.size())

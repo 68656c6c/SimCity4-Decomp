@@ -1,5 +1,5 @@
 // flags: o1
-// HTML parser state-machine glue (class name and member names inferred from the
+// HTML parser state-machine glue (names inferred, except the methods known from the Mac builds, from the
 // "ParseAREA"/"ParseIMG" strings; state at +0xE8, dirty flag at +0x28).
 #include <string>
 #include <set>
@@ -117,7 +117,7 @@ bool cHTMLDocument::ParseBlock2(cHTMLElement *item)
 }
 
 #pragma code_seg(".text$009074D3")
-bool cHTMLDocument::ParseMap(cHtmlSink *sink)
+bool cHTMLDocument::ParseMAP(cHtmlSink *sink)
 {
 	bool ok;
 	cHtmlItem17 *item = new cHtmlItem17;
@@ -195,16 +195,16 @@ bool cHTMLDocument::TokenEq()
 }
 
 #pragma code_seg(".text$00907C3E")
-bool cHTMLDocument::DispatchC(int arg)
+bool cHTMLDocument::ParseSPECIAL(int arg)
 {
 	switch (state)
 	{
-	case 0x36: return ParseAnchor((cHtmlSink *)arg);
-	case 0x38: return F900A58(arg);
+	case 0x36: return ParseA((cHtmlSink *)arg);
+	case 0x38: return ParseIMG(arg);
 	case 0x39: return SkipUntilToken(0x3a);
 	case 0x3b: return F8FF725(arg);
 	case 0x3c: return TokenEq();
-	case 0x3e: return ParseMap((cHtmlSink *)arg);
+	case 0x3e: return ParseMAP((cHtmlSink *)arg);
 	case 0x40: return SkipUntilToken(0x41);
 	case 0x42: return SkipUntilToken(0x43);
 	case 0x44: return SkipUntilToken(0x45);
@@ -216,7 +216,7 @@ bool cHTMLDocument::DispatchC(int arg)
 }
 
 #pragma code_seg(".text$00907A47")
-bool cHTMLDocument::ParseAnchor(cHtmlSink *sink)
+bool cHTMLDocument::ParseA(cHtmlSink *sink)
 {
 	cRZString str;
 	bool ok = true;

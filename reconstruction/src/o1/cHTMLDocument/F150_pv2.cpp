@@ -1,5 +1,5 @@
 // flags: o1
-// HTML parser state-machine glue (class name and member names inferred from the
+// HTML parser state-machine glue (names inferred, except the methods known from the Mac builds, from the
 // "ParseAREA"/"ParseIMG" strings; state at +0xE8, dirty flag at +0x28).
 #include <string>
 #include <set>
@@ -109,7 +109,7 @@ bool cHTMLDocument::ParseU(cHtmlSink *sink)
 }
 
 #pragma code_seg(".text$00906E59")
-bool cHTMLDocument::DispatchA(int arg)
+bool cHTMLDocument::ParseFORMCTRL(int arg)
 {
 	switch (state)
 	{
@@ -128,7 +128,7 @@ bool cHTMLDocument::DispatchA(int arg)
 }
 
 #pragma code_seg(".text$00906AFF")
-bool cHTMLDocument::ParseZ(cHtmlSink *sink)
+bool cHTMLDocument::ParseSELECT(cHtmlSink *sink)
 {
 	bool ok = true;
 	cHtmlItemE *item = new cHtmlItemE;
@@ -137,7 +137,7 @@ bool cHTMLDocument::ParseZ(cHtmlSink *sink)
 		GetToken(1);
 		if (state == 0x4f)
 		{
-			ItemC((cHtmlSink *)item);
+			ParseOPTION((cHtmlSink *)item);
 			continue;
 		}
 		if (state == 0x51)
