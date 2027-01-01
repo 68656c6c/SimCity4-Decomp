@@ -7,6 +7,7 @@
 #include "cIGZPersistResourceManager.h"
 #include "cISC4BuildingDevelopmentSimulator.h"
 #include "cISCPropertyHolder.h"
+#include "cSC4ResponseCurve.h"
 class cISCProperty
 {
 public:
@@ -26,20 +27,6 @@ class cISC4GrowthDeveloper;
 extern cIGZPersistResourceManager *gResourceManager_006BE110;   // 0x00B43CA8
 extern cISC4BuildingDevelopmentSimulator *gBuildingDevelopmentSimulator_006BE110;   // 0x00B43D68, the same slots as in the matched 0x004C9520
 bool GetPropertyValue(cISCPropertyHolder *holder, uint32_t id, uint8_t &value);   // 0x005FD3C0
-void *AllocateItem_006BE110(size_t size);                       // 0x005E55E0
-void FreeItem_006BE110(void *item);                             // 0x005E5620
-struct sCurveSegment_006BE110 { float x, y, slopeX, slopeY, slope; };   // (as in the integrated 0x005F4480)
-class cSC4ResponseCurve_006BE110
-{
-public:
-	void *operator new(size_t size) { return AllocateItem_006BE110(size); }
-	void operator delete(void *item) { FreeItem_006BE110(item); }
-	cSC4ResponseCurve_006BE110();                                  // 0x007D0410
-	uint32_t SetResponseCurveData(cISCProperty *property);   // 0x005F4620
-private:
-	std::vector<sCurveSegment_006BE110> segments;
-	int field_0x0c;
-};
 // TODO(layout): only the members used here are named.
 class cSC4LandValueSimulator_006BE110
 {
@@ -50,8 +37,8 @@ public:
 	uint8_t field_0x7d, field_0x7e;
 	uint8_t field_0x7f, field_0x80;
 	uint8_t field_0x81, field_0x82;
-	cSC4ResponseCurve_006BE110 *curve_0x84;
-	cSC4ResponseCurve_006BE110 *curve_0x88;
+	cSC4ResponseCurve *curve_0x84;
+	cSC4ResponseCurve *curve_0x88;
 	std::map<cISC4GrowthDeveloper *, float> tractFactors;          // +0x8c
 };
 #undef SLOT4
@@ -78,7 +65,7 @@ void cSC4LandValueSimulator_006BE110::ReadSimulatorTunableValues()
 		if (property)
 		{
 			if (!curve_0x84)
-				curve_0x84 = new cSC4ResponseCurve_006BE110;
+				curve_0x84 = new cSC4ResponseCurve;
 			curve_0x84->SetResponseCurveData(property);
 		}
 		else if (curve_0x84)
@@ -99,7 +86,7 @@ void cSC4LandValueSimulator_006BE110::ReadSimulatorTunableValues()
 		if (property)
 		{
 			if (!curve_0x88)
-				curve_0x88 = new cSC4ResponseCurve_006BE110;
+				curve_0x88 = new cSC4ResponseCurve;
 			curve_0x88->SetResponseCurveData(property);
 		}
 		else if (curve_0x88)

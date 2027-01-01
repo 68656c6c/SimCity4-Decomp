@@ -6,6 +6,7 @@
 #include "cIGZPersistResourceManager.h"
 #include "cISCResExemplar.h"
 #include "cSC4ResponseCurve.h"
+#include "SC4Percentage.h"
 
 // Stands for the STL's __false_type. The original does not clear this temporary, which
 // needs a constructor; the __false_type of this build's STLport has none.
@@ -30,15 +31,14 @@ struct CurvePointVector_006FC0C0 : std::vector<SC4Point<float> >
 			InsertOverflow_006FC0C0(_M_finish, value, sNotPodTag_006FC0C0(), 1, true);
 	}
 };
-struct SC4Percentage_006FC0C0 { float value; };
 struct sTunablePopulationValues_006FC0C0
 {
 	float growthRate;             // +0x00
 	float declineRate;            // +0x04
 	short averageAge[3];          // +0x08
 	uint8_t workForcePercent;     // +0x0e
-	SC4Percentage_006FC0C0 field_0x10;     // +0x10
-	SC4Percentage_006FC0C0 field_0x14;     // +0x14
+	SC4Percentage field_0x10;     // +0x10
+	SC4Percentage field_0x14;     // +0x14
 	float field_0x18, field_0x1c, field_0x20, field_0x24, field_0x28, field_0x2c;
 	float field_0x30, field_0x34, field_0x38, field_0x3c;
 	cSC4ResponseCurve curve_0x40, curve_0x50, curve_0x60;
@@ -50,7 +50,7 @@ struct cSCPropertyHelp_006FC0C0
 	static bool GetPropertyValue(cISCPropertyHolder *holder, uint32_t property, float &value);           // 0x5FD4F0
 	static bool GetPropertyValue(cISCPropertyHolder *holder, uint32_t property, short &value);           // 0x5FD3F0
 	static bool GetPropertyValue(cISCPropertyHolder *holder, uint32_t property, uint8_t &value);         // 0x5FD3C0
-	static bool GetPropertyValue(cISCPropertyHolder *holder, uint32_t property, SC4Percentage_006FC0C0 &value);   // 0x5FDAC0
+	static bool GetPropertyValue(cISCPropertyHolder *holder, uint32_t property, SC4Percentage &value);   // 0x5FDAC0
 };
 struct sGrowthModifier_006FC0C0
 {

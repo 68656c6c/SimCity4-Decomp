@@ -7,6 +7,7 @@
 #include "cISC4DisasterLayer.h"
 #include "cISC4DisasterManager.h"
 #include "cISC4NetworkOccupant.h"
+#include "cSC4ResponseCurve.h"
 
 // Network flags of a pipe; the names follow the game's own counts of distressed and burst pipes.
 enum { kPipeDistressed = 0x10000, kPipeBurst = 0x20000 };
@@ -31,11 +32,6 @@ public:
 	int field_0x04;
 };
 class cSC4DisasterManagerPipeBurst_006DD110 : public cSC4DisasterManagerBase_006DD110, public cISC4DisasterManager {};
-class cSC4ResponseCurve_006DD110
-{
-public:
-	float GetOutputValue(float input);					// 0x005F4250
-};
 
 class cSC4PlumbingSimulator_006DD110
 {
@@ -54,7 +50,7 @@ private:
 	float distressedFraction;							// +0x180
 	float burstRate;									// +0x184
 	char pad_0x188[0x1b0 - 0x188];
-	cSC4ResponseCurve_006DD110 maintenanceCurve;					// +0x1b0
+	cSC4ResponseCurve maintenanceCurve;					// +0x1b0
 };
 
 #pragma code_seg(".text$006DD110")

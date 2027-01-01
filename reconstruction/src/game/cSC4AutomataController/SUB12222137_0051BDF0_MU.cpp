@@ -8,14 +8,9 @@
 
 #include "cRZAutoRefCount.h"
 #include "cRZString.h"
+#include "cSC4ResponseCurve.h"
 
 void *AllocateObject_0051BDF0(unsigned int size);                     // 0x5E55E0
-class cSC4ResponseCurve_0051BDF0
-{
-public:
-	unsigned int SetResponseCurveData(const std::vector<SC4Point<float> > &points);   // 0x5F4480
-	char pad_0x00[0x10];                                 // TODO(layout): not used here
-};
 struct tControllerTemplate_0051BDF0
 {
 	static void *operator new(unsigned int size) { return AllocateObject_0051BDF0(size); }
@@ -25,7 +20,7 @@ struct tControllerTemplate_0051BDF0
 	unsigned int type;                                   // +0x18
 	unsigned int kind;                                   // +0x1c
 	float radius;                                        // +0x20
-	cSC4ResponseCurve_0051BDF0 strength;                          // +0x24
+	cSC4ResponseCurve strength;                          // +0x24
 	int field_0x34;
 };
 struct tAttractorTemplate_0051BDF0 : public tControllerTemplate_0051BDF0

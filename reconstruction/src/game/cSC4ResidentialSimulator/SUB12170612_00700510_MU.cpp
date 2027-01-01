@@ -1,7 +1,7 @@
 #include <list>
 #include <vector>
 #include "cRZRandom.h"
-struct cSC4ResponseCurve_00700510 { cSC4ResponseCurve_00700510(); char d[0x10]; };
+#include "cSC4ResponseCurve.h"
 struct P267_004FBA20_00700510;
 template <class T> struct AlC_00700510_00700510 : std::allocator<T> {
     template <class U> struct rebind { typedef AlC_00700510_00700510<U> other; };
@@ -24,7 +24,7 @@ template <class T> __forceinline void ResizeVec_00700510(std::vector<T> &v, unsi
 }
 #include <string.h>
 struct Triple_00700510 { int a, b, c; Triple_00700510() { memset(this, 0, sizeof(*this)); } };
-struct CurveN_00700510 { int n; cSC4ResponseCurve_00700510 c; CurveN_00700510() : n(0) {} };
+struct CurveN_00700510 { int n; cSC4ResponseCurve c; CurveN_00700510() : n(0) {} };
 struct Rect_00700510 {
     int x0, y0_00700510, x1, y1;
     Rect_00700510(int a, int b, int c, int d) : x0(a), y0_00700510(b), x1(c), y1(d) {}
@@ -68,14 +68,14 @@ struct cSC4ResidentialSimulator_00700510 : cISC4ResidentialSimulator_00700510, c
     int md0_00700510, md4_00700510, md8_00700510, mdc_00700510;
     int pad_0xe0;
     CurveN_00700510 ce4;
-    cSC4ResponseCurve_00700510 cf8, c108;
+    cSC4ResponseCurve cf8, c108;
     int pad_0x118[2];
     int m120_00700510, m124_00700510, m128_00700510;
     int pad_0x12c[2];
     int m134_00700510, m138_00700510, m13c_00700510;
     int pad_0x140;
     CurveN_00700510 c144;
-    cSC4ResponseCurve_00700510 c158, c168;
+    cSC4ResponseCurve c158, c168;
     int pad_0x178[2];
     int m180_00700510, m184_00700510, m188_00700510;
     int pad_0x18c[2];
@@ -84,7 +84,7 @@ struct cSC4ResidentialSimulator_00700510 : cISC4ResidentialSimulator_00700510, c
     GZListVector_00700510 lv1a8, lv1b4;
     GZList_00700510 l1c0;
     int pad_0x1c4[(0x264 - 0x1c4) / 4];
-    cSC4ResponseCurve_00700510 curves[9];
+    cSC4ResponseCurve curves[9];
     int pad_0x2f4[2];
     int m2fc_00700510, m300_00700510, m304_00700510, m308_00700510, m30c_00700510, m310_00700510;
     int pad_0x314[4];
@@ -92,8 +92,8 @@ struct cSC4ResidentialSimulator_00700510 : cISC4ResidentialSimulator_00700510, c
     int m348_00700510, m34c_00700510;
     int pad_0x350[4];
     int m360_00700510;
-    struct G364_00700510 { int n; int pad[10]; cSC4ResponseCurve_00700510 c; G364_00700510() : n(0) {} } g364;
-    cSC4ResponseCurve_00700510 c3a0, c3b0;
+    struct G364_00700510 { int n; int pad[10]; cSC4ResponseCurve c; G364_00700510() : n(0) {} } g364;
+    cSC4ResponseCurve c3a0, c3b0;
     bool b3c0_00700510;
     int m3c4_00700510;
     bool b3c8_00700510, b3c9_00700510;

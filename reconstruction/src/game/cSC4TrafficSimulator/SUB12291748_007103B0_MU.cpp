@@ -1,6 +1,8 @@
 // cSC4TrafficSimulator::GetTravelTimeRatio(long x, long z, TravelType) const: the travel time factor of a cell for a travel type.
 // 1.0 unless congestion affects the travel type and the cell has its network; then the load of all enabled travel types, both ways,
 // against the capacity of the network.
+#include "cSC4ResponseCurve.h"
+
 struct cEdgeDensity_007103B0
 {
 	char pad_0x00[0x20];
@@ -19,12 +21,7 @@ struct cCellNetworkRow_007103B0
 {
 	cCellNetwork_007103B0 **begin, **end, **capacity;
 };
-class cSC4ResponseCurve_007103B0
-{
-public:
-	float GetOutputValue(float input);                  // 0x5F4250
-};
-extern cSC4ResponseCurve_007103B0 gTravelTimeCurve_007103B0;              // 0xB4B2F0
+extern cSC4ResponseCurve gTravelTimeCurve_007103B0;              // 0xB4B2F0
 extern bool gTravelTypeAffected_007103B0[];                      // 0xB4B100
 extern const int kNetworkOfTravelType_007103B0[9];                   // 0xAB31A8
 

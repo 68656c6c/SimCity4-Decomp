@@ -1,3 +1,4 @@
+#include "SC4Percentage.h"
 #define VP_(a,b) a##b
 #define VP(a,b) VP_(a,b)
 #define V1 virtual void VP(vslot,__COUNTER__)();
@@ -12,8 +13,7 @@ struct E_6F64_006F64F0 {
     virtual void vfn_0x40(); virtual void vfn_0x44(); virtual void vfn_0x48(); virtual void vfn_0x4c();
     virtual void vfn_0x50(); virtual void vfn_0x54(); virtual void vfn_0x58();
     virtual void F23(PH_006F64F0*, int); };
-struct SC4Percentage_006F64F0 { float v; SC4Percentage_006F64F0() : v(0) {} };
-struct Out_6F64_006F64F0 { int v; int a[6]; SC4Percentage_006F64F0 z; };
+struct Out_6F64_006F64F0 { int v; int a[6]; SC4Percentage z; };
 struct MG_6F64_006F64F0 { V16 V4 V4 V4 virtual E_6F64_006F64F0 *F28(int); V16 V4 V1 V1 virtual bool F51(PH_006F64F0*, int, Out_6F64_006F64F0 *); };
 struct cISC4Occupant_64F0_006F64F0 { virtual void vfn_0x00(); virtual void vfn_0x04(); virtual void Release();
     virtual void vfn_0x0c(); virtual void vfn_0x10(); virtual void vfn_0x14();

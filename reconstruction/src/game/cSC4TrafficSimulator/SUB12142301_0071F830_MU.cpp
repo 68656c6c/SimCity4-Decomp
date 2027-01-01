@@ -11,6 +11,7 @@
 #include <list>
 #include <hash_map>
 #include "cRZString.h"
+#include "cSC4ResponseCurve.h"
 
 // The three table pointers: the message target (+4) and serializable (+8) bases first store their own
 // interface tables, then the simulator stores its three.
@@ -32,7 +33,6 @@ extern float DAT_00b0d478_0071F830;                 // 1.0
 extern float DAT_00b4b2e8_0071F830;                 // the "no value yet" marker of the statistics
 
 struct cSpinTimer { char data[0x14]; cSpinTimer(int units); };
-struct cSC4ResponseCurve_0071F830 { std::vector<float> points; int extra; cSC4ResponseCurve_0071F830(); };
 struct TrafficPlain12_0071F830 { int a, b, c; };
 struct TrafficNeighborConnection_0071F830 { int a, b; };
 struct TrafficStation_0071F830 { int data[8]; };
@@ -289,10 +289,10 @@ public:
     float railAccidentChance_0071F830;                       // 0xd04
     float valueD08_0071F830;                                 // 0xd08
     float valueD0C_0071F830;                                 // 0xd0c
-    cSC4ResponseCurve_0071F830 curve0;                       // 0xd10
-    cSC4ResponseCurve_0071F830 curve1;                       // 0xd20
-    cSC4ResponseCurve_0071F830 curve2;                       // 0xd30
-    cSC4ResponseCurve_0071F830 curve3;                       // 0xd40
+    cSC4ResponseCurve curve0;                       // 0xd10
+    cSC4ResponseCurve curve1;                       // 0xd20
+    cSC4ResponseCurve curve2;                       // 0xd30
+    cSC4ResponseCurve curve3;                       // 0xd40
     float valueD50;                                 // 0xd50
     float valueD54;                                 // 0xd54
 };
