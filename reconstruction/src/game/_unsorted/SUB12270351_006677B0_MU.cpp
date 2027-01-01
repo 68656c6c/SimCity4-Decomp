@@ -23,10 +23,10 @@ bool cSCExemplarCache_006677B0::DoMessage(cIGZMessage2* message)
     switch (standard->GetType())
     {
     case 0x853d11f1:
-        handled = vfn_0x40_006677B0(reinterpret_cast<unsigned long>(standard->GetData1()), reinterpret_cast<unsigned long>(standard->GetData2()));
+        handled = vfn_0x40_006677B0(standard->GetData1(), standard->GetData2());
         break;
     case 0x2537d4ed:
-        handled = vfn_0x3c_006677B0(reinterpret_cast<unsigned long>(standard->GetData1()), standard->GetData2() != 0);
+        handled = vfn_0x3c_006677B0(standard->GetData1(), standard->GetData2() != 0);
         break;
     }
     standard->Release();

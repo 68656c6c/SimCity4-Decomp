@@ -138,11 +138,11 @@ bool cSC4NetworkLotManager_0060FC30::DoMessage(cIGZMessage2Standard *message)
 			break;
 		}
 	case 0x69247DC8:
-		DoRoadDamageChange_0060FC30(reinterpret_cast<int>(message->GetData1()), static_cast<const cRZRect *>(message->GetData2()), message->GetData3() != 0);
+		DoRoadDamageChange_0060FC30(message->GetData1(), reinterpret_cast<const cRZRect *>(message->GetData2()), message->GetData3() != 0);
 		break;
 	case 0x07699455:
 		{
-			const cRZRect *changed = static_cast<const cRZRect *>(message->GetData2());
+			const cRZRect *changed = reinterpret_cast<const cRZRect *>(message->GetData2());
 			cScanningIterator_0060FC30 iterator;
 			cRZRect area = *changed;
 			--area.left;

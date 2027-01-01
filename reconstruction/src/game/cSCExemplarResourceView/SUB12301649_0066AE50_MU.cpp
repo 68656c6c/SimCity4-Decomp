@@ -50,8 +50,8 @@ static __declspec(noinline) void SendResourceMessage_0066AE50(uint32_t type, uin
 	{
 		cMessageServerPtr_0066AE50 server;
 		message->SetType(type);
-		message->SetData1(reinterpret_cast<void *>(group));
-		message->SetData2(reinterpret_cast<void *>(instance));
+		message->SetData1(group);
+		message->SetData2(instance);
 		if (resource)
 			message->SetExtra(reinterpret_cast<cIGZSerializable *>(resource));
 		server->MessagePost(message, false);

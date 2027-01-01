@@ -17,48 +17,8 @@
 #include "cIGZWinMessageTarget.h"
 #include "cRZThread.h"
 #include "cSC4App.h"
+#include "cRZMessage2Standard.h"
 
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	cIGZMessage2();                    // 0x009134D6
-	static void *operator new(unsigned int size);   // 0x009133DA
-	char pad_0x4[0x2c - 4];
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType_00449C70() const;
-	virtual void SetType(uint32_t type);                 // +0x14
-	virtual bool OpEq_00449C70(const cIGZMessage2 &other) const;
-	virtual bool OpLess_00449C70(const cIGZMessage2 &other) const;
-	virtual bool GetHasData1_00449C70() const;
-	virtual uint32_t GetData1_00449C70() const;
-	virtual void *GetVoid1_00449C70() const;
-	virtual void SetData1(uint32_t data);                // +0x2C
-	virtual void SetVoid1_00449C70(void *data);
-	virtual bool GetHasData2_00449C70() const;
-	virtual uint32_t GetData2_00449C70() const;
-	virtual void *GetVoid2_00449C70() const;
-	virtual void SetData2_00449C70(uint32_t data);                // +0x40
-	virtual void SetVoid2_00449C70(void *data);
-	virtual bool GetHasData3_00449C70() const;
-	virtual uint32_t GetData3_00449C70() const;
-	virtual void *GetVoid3_00449C70() const;
-	virtual void SetData3_00449C70(uint32_t data);                // +0x54
-	virtual void SetVoid3_00449C70(void *data);
-	virtual bool GetHasData4_00449C70() const;
-	virtual uint32_t GetData4_00449C70() const;
-	virtual void *GetVoid4_00449C70() const;
-	virtual void SetData4_00449C70(uint32_t data);
-	virtual void SetVoid4_00449C70(void *data);
-	virtual bool GetHasString_00449C70() const;
-	virtual bool GetString_00449C70(uint32_t iid, void **outPtr);
-	virtual void SetString_00449C70(cIGZString *str);
-	virtual bool GetHasIGZUnknown_00449C70() const;
-	virtual cIGZUnknown *GetIGZUnknown_00449C70();
-	virtual void SetIGZUnknown_00449C70(cIGZUnknown *unknown);    // +0x84
-};
 extern cIGZMessageServer2 *gMessageServer_00449C70;   // 0x00B43CCC
 
 class cGlobalCA8_00449C70 : public cIGZUnknown { public: virtual void S3(); virtual void S4(); virtual void S5_00449C70(); virtual void S6_00449C70(); virtual void S7_00449C70(); virtual void S8(); virtual void S9_00449C70(); virtual void S10_00449C70(); virtual void S11_00449C70(); virtual void S12(); virtual void S13_00449C70(); virtual void S14_00449C70(); virtual void S15_00449C70(); virtual void S16(); virtual void S17_00449C70(); virtual void S18(); virtual void S19(); virtual void S20(); virtual void S21(); virtual void S22(); virtual void S23(); virtual void S24(); virtual void S25(); virtual void S26(); virtual void S27(); virtual void S28(); virtual void S29(); virtual void S30_00449C70(); virtual void S31_00449C70(); virtual void S32(); virtual void S33(); virtual void S34(); virtual void S35(); virtual void S36(); virtual void S37_00449C70(); virtual void S38(); virtual void S39_00449C70(); virtual void S40(); virtual void S41_00449C70(); virtual void S42();  virtual void Slot43(); };
@@ -99,7 +59,7 @@ bool cSC4App::OnIdle(uint32_t)
 		t384->Restart();
 		if (cIGZMessageServer2 *server = gMessageServer_00449C70)
 		{
-			cIGZMessage2 *msg = new cIGZMessage2;
+			cRZMessage2Standard *msg = new cRZMessage2Standard;
 			if (msg)
 				msg->AddRef();
 			msg->SetType(0xBA44EB51);

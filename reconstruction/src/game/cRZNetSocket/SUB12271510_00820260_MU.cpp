@@ -1,6 +1,7 @@
 // cRZNetSocket_00820260::Notification: turns a socket event into a message for the socket's own handler and its target.
 #include "gzcom.h"
 #include "cIGZMessageTarget2.h"
+#include "cRZMessage2Standard.h"
 
 int TranslateSocketError_00820260(int error);   // 0x0081FED0
 
@@ -10,25 +11,6 @@ struct cRZSocketError_00820260
 	int code;       // +0x00
 	int native;     // +0x04
 	void Set(int error) { code = TranslateSocketError_00820260(error); native = error; }
-};
-
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	cIGZMessage2();                         // 0x009134D6
-	static void *operator new(unsigned int size);  // 0x009133DA
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType_00820260() const;
-	virtual void SetType(uint32_t type);           // +0x14
-	virtual void vfn_0x18_00820260(); virtual void vfn_0x1c_00820260(); virtual void vfn_0x20_00820260(); virtual void vfn_0x24_00820260();
-	virtual void vfn_0x28_00820260(); virtual void vfn_0x2c_00820260();
-	virtual void SetVoid1(void *data);             // +0x30, here the socket
-	virtual void vfn_0x34_00820260(); virtual void vfn_0x38_00820260(); virtual void vfn_0x3c_00820260();
-	virtual void SetData2(int data);               // +0x40, here: 1 if the event reports an error
-	char pad_0x04[0x2c - 4];
 };
 
 #define SLOT4_00820260(a, b, c, d) virtual void vfn_##a(); virtual void vfn_##b(); virtual void vfn_##c(); virtual void vfn_##d();
@@ -56,11 +38,11 @@ bool cRZNetSocket_00820260::Notification(uint32_t socket, long event, long error
 {
 	if (error)
 		lastError.Set(error);
-	cIGZMessage2 *message = new cIGZMessage2;
+	cRZMessage2Standard *message = new cRZMessage2Standard;
 	if (message)
 		message->AddRef();
-	message->SetVoid1(this);
-	message->SetData2(error != 0);
+	message->SetVoid1(this);   // the socket
+	message->SetData2(error != 0);   // 1 if the event reports an error
 	if (socket != socketHandle)
 	{
 		message->Release();

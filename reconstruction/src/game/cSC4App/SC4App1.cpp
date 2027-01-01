@@ -25,49 +25,8 @@
 #include "cGZWin.h"
 #include "cISC4Nation.h"
 #include "cIGZMessageServer.h"
+#include "cRZMessage2Standard.h"
 
-class cIGZMessage2;
-class cIGZMessage2 : public cIGZUnknown
-{
-public:
-	cIGZMessage2();                    // 0x009134D6
-	static void *operator new(unsigned int size);   // 0x009133DA
-	char pad[0x2c - 4];
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType() const;
-	virtual void SetType(uint32_t type);                 // +0x14
-	virtual bool OpEq(const cIGZMessage2 &other) const;
-	virtual bool OpLess(const cIGZMessage2 &other) const;
-	virtual bool GetHasData1() const;
-	virtual uint32_t GetData1() const;
-	virtual void *GetVoid1() const;
-	virtual void SetData1(uint32_t data);                // +0x2C
-	virtual void SetVoid1(void *data);
-	virtual bool GetHasData2() const;
-	virtual uint32_t GetData2() const;
-	virtual void *GetVoid2() const;
-	virtual void SetData2(uint32_t data);                // +0x40
-	virtual void SetVoid2(void *data);
-	virtual bool GetHasData3() const;
-	virtual uint32_t GetData3() const;
-	virtual void *GetVoid3() const;
-	virtual void SetData3(uint32_t data);                // +0x54
-	virtual void SetVoid3(void *data);
-	virtual bool GetHasData4() const;
-	virtual uint32_t GetData4() const;
-	virtual void *GetVoid4() const;
-	virtual void SetData4(uint32_t data);
-	virtual void SetVoid4(void *data);
-	virtual bool GetHasString() const;
-	virtual bool GetString(uint32_t iid, void **outPtr);
-	virtual void SetString(cIGZString *str);
-	virtual bool GetHasIGZUnknown() const;
-	virtual cIGZUnknown *GetIGZUnknown();
-	virtual void SetIGZUnknown(cIGZUnknown *unknown);    // +0x84
-};
 extern cIGZMessageServer2 *gMessageServer;   // 0x00B43CCC
 // the first message server (0xB43CC8): slots 9 and 10 used by the pumps
 extern cIGZMessageServer *gMessageServer1;   // 0x00B43CC8
@@ -223,7 +182,7 @@ void cSC4App::PostCityMessage(cISC4City *city, uint32_t type, uint32_t d1, uint3
 	cIGZMessageServer2 *server = gMessageServer;
 	if (!server)
 		return;
-	cIGZMessage2 *msg = new cIGZMessage2;
+	cRZMessage2Standard *msg = new cRZMessage2Standard;
 	if (msg)
 		msg->AddRef();
 	msg->SetType(type);
@@ -244,7 +203,7 @@ void cSC4App::PostSC4AppMessage(uint32_t type, bool post)
 	cMessageServer2Ptr server;
 	if (server)
 	{
-		cIGZMessage2 *msg = new cIGZMessage2;
+		cRZMessage2Standard *msg = new cRZMessage2Standard;
 		if (msg)
 			msg->AddRef();
 		msg->SetType(type);
@@ -328,7 +287,7 @@ void cSC4App::ApplyVideoPreferences(const SC4VideoPreferences &p)
 	cMessageServer2Ptr server;
 	if (server)
 	{
-		cIGZMessage2 *msg = new cIGZMessage2;
+		cRZMessage2Standard *msg = new cRZMessage2Standard;
 		if (msg)
 			msg->AddRef();
 		msg->SetType(0xC9F775BB);

@@ -4,51 +4,9 @@
 #include "cISC4DisasterInstanceFire.h"
 #include "cRZString.h"
 #include "cSC4Advisor.h"
+#include "cIGZMessage2Standard.h"
 
 cIGZCOM *GZCOM();
-
-class cRZMessage2Standard_004169E0 : public cIGZUnknown
-{
-public:
-	cRZMessage2Standard_004169E0();                    // 0x009134D6
-	static void *operator new(unsigned int size);   // 0x009133DA
-	char pad_0x4[0x2c - 4];
-	virtual bool QueryInterface(uint32_t iid, void **outPtr);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-
-	virtual bool Create(uint32_t iid, void **outPtr) const;
-	virtual uint32_t GetType() const;
-	virtual void SetType_004169E0(uint32_t type);                 // +0x14
-	virtual bool OpEq_004169E0(const cRZMessage2Standard_004169E0 &other) const;
-	virtual bool OpLess_004169E0(const cRZMessage2Standard_004169E0 &other) const;
-	virtual bool GetHasData1_004169E0() const;
-	virtual uint32_t GetData1() const;
-	virtual void *GetVoid1() const;
-	virtual void SetData1_004169E0(uint32_t data);                // +0x2C
-	virtual void SetVoid1_004169E0(void *data);
-	virtual bool GetHasData2_004169E0() const;
-	virtual uint32_t GetData2() const;
-	virtual void *GetVoid2_004169E0() const;
-	virtual void SetData2_004169E0(uint32_t data);                // +0x40
-	virtual void SetVoid2_004169E0(void *data);
-	virtual bool GetHasData3_004169E0() const;
-	virtual uint32_t GetData3() const;
-	virtual void *GetVoid3_004169E0() const;
-	virtual void SetData3_004169E0(uint32_t data);
-	virtual void SetVoid3_004169E0(void *data);
-	virtual bool GetHasData4_004169E0() const;
-	virtual uint32_t GetData4_004169E0() const;
-	virtual void *GetVoid4_004169E0() const;
-	virtual void SetData4_004169E0(uint32_t data);
-	virtual void SetVoid4_004169E0(void *data);
-	virtual bool GetHasString_004169E0() const;
-	virtual bool GetString_004169E0(uint32_t iid, void **outPtr);
-	virtual void SetString_004169E0(cIGZString *str);
-	virtual bool GetHasIGZUnknown_004169E0() const;
-	virtual cIGZUnknown *GetIGZUnknown();
-	virtual void SetIGZUnknown_004169E0(cIGZUnknown *unknown);    // +0x84
-};
 
 extern cISC4AdvisorSystem *gAdvisorSys;   // 0x00B207C0
 
@@ -129,7 +87,7 @@ private:
 #pragma code_seg(".text$004169E0")
 bool cSC4AdvisorSafety_004169E0::DoMessage(cIGZMessage2 *msg2)
 {
-	cRZMessage2Standard_004169E0 *msg = reinterpret_cast<cRZMessage2Standard_004169E0 *>(msg2);
+	cIGZMessage2Standard *msg = static_cast<cIGZMessage2Standard *>(msg2);
 	cISC4AdvisorSystem *system = gAdvisorSys;
 	// Case order is inferred: the original expands AsPPVoid only in the fire and police strike cases, which it does
 	// when these two come first. The compiler lays the cases out by value, so the listing does not show the order.

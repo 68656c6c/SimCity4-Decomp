@@ -40,7 +40,7 @@ bool cSC4Automaton_00507CD0_00507CD0::DoMessage(cIGZMessage2 *message)
     if (message->GetType() == 0x9d92fc3)
     {
         cIGZMessage2Standard *standard = static_cast<cIGZMessage2Standard *>(message);
-        unsigned state = reinterpret_cast<unsigned int>(standard->GetData2());
+        unsigned state = standard->GetData2();
         if (state >= 2 && state <= 3)
         {
             AutomatonController_00507CD0_00507CD0 *controller = FindState_00507CD0(0x34);

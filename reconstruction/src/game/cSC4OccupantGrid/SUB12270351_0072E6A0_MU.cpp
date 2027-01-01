@@ -3,6 +3,7 @@
 #include "cISC4Demolition.h"
 #include "cISC4Lot.h"
 #include "SC4CellRegion.h"
+#include "cRZMessage2Standard.h"
 
 // walks the cells of an area row by row; constructor, SetArea and Start as in the integrated 0x0060FC30
 class cScanningIterator_0072E6A0
@@ -57,49 +58,6 @@ public:
 	int step;                 // +0x0c
 	SC4Rect<int32_t> area;             // +0x10
 };
-struct cRZMessage2Standard_0072E6A0 : cIGZMessage2Standard
-{
-	virtual bool QueryInterface(uint32_t riid, void **ppvObj);
-	virtual uint32_t AddRef();
-	virtual uint32_t Release();
-	virtual bool Create(uint32_t dwTypeIID, void **ppUnknown) const;
-	virtual uint32_t GetType() const;
-	virtual void SetType(uint32_t dwType);
-	virtual bool operator==(const cIGZMessage2 &msgOther) const;
-	virtual bool operator<(const cIGZMessage2 &msgOther) const;
-	virtual bool GetHasData1() const;
-	virtual void *GetData1() const;
-	virtual void *GetVoid1() const;
-	virtual void SetData1(void *ulData);
-	virtual void SetVoid1(void *pData);
-	virtual bool GetHasData2() const;
-	virtual void *GetData2() const;
-	virtual void *GetVoid2() const;
-	virtual void SetData2(void *ulData);
-	virtual void SetVoid2(void *pData);
-	virtual bool GetHasData3() const;
-	virtual void *GetData3() const;
-	virtual void *GetVoid3() const;
-	virtual void SetData3(void *ulData);
-	virtual void SetVoid3(void *pData);
-	virtual bool GetHasData4() const;
-	virtual void *GetData4() const;
-	virtual void *GetVoid4() const;
-	virtual void SetData4(void *ulData);
-	virtual void SetVoid4(void *pData);
-	virtual bool GetHasString() const;
-	virtual bool GetString(uint32_t dwMaxLen, void **ppStringOut) const;
-	virtual void SetString(cIGZString *pString);
-	virtual bool GetHasIGZUnknown() const;
-	virtual cIGZUnknown *GetIGZUnknown() const;
-	virtual void SetIGZUnknown(cIGZUnknown *pObj);
-	virtual bool GetHasExtra() const;
-	virtual bool GetExtra(uint32_t dwLen, void **ppOut) const;
-	virtual void SetExtra(cIGZSerializable *pSerializable);
-	static void *operator new(unsigned int size);   // 0x9133DA
-	cRZMessage2Standard_0072E6A0();                          // 0x9134D6
-	char pad_0x4[0x28];
-};
 struct OccupantFilter_0072E6A0 { virtual void vfn_0x00_0072E6A0(); virtual void vfn_0x04_0072E6A0(); virtual void vfn_0x08_0072E6A0(); virtual void vfn_0x0c_0072E6A0(); virtual void vfn_0x10_0072E6A0(); virtual void vfn_0x14_0072E6A0(); virtual void vfn_0x18_0072E6A0(); virtual void vfn_0x1c_0072E6A0(); virtual void vfn_0x20_0072E6A0(); virtual void vfn_0x24_0072E6A0(); virtual void vfn_0x28_0072E6A0(); virtual void vfn_0x2c_0072E6A0(); virtual void vfn_0x30_0072E6A0(); virtual bool Accepts(int kind); };                    // +0x34
 struct OccupantRemover_0072E6A0 { virtual void vfn_0x00_0072E6A0(); virtual void vfn_0x04_0072E6A0(); virtual void vfn_0x08_0072E6A0(); virtual void vfn_0x0c_0072E6A0(); virtual void vfn_0x10_0072E6A0(); virtual void vfn_0x14_0072E6A0(); virtual void vfn_0x18_0072E6A0(); virtual void vfn_0x1c_0072E6A0(); virtual void vfn_0x20_0072E6A0(); virtual void vfn_0x24_0072E6A0(); virtual void vfn_0x28_0072E6A0(); virtual void vfn_0x2c_0072E6A0(); virtual void vfn_0x30_0072E6A0(); virtual void vfn_0x34_0072E6A0(); virtual void vfn_0x38_0072E6A0(); virtual void vfn_0x3c_0072E6A0(); virtual void vfn_0x40_0072E6A0(); virtual void vfn_0x44_0072E6A0(); virtual void vfn_0x48_0072E6A0(); virtual void vfn_0x4c_0072E6A0(); virtual void vfn_0x50_0072E6A0(); virtual void vfn_0x54_0072E6A0(); virtual void vfn_0x58_0072E6A0(); virtual void vfn_0x5c_0072E6A0(); virtual void RemoveOccupant(cISC4Lot *lot); };   // +0x60
 extern cISC4Demolition *gDemolition_0072E6A0;   // 0xB43D00
@@ -123,10 +81,10 @@ struct cSC4OccupantGrid_0072E6A0
 #pragma code_seg(".text$0072E6A0")
 void cSC4OccupantGrid_0072E6A0::ClearRegion(SC4CellRegion<int32_t> *region, bool mark)
 {
-	cIGZMessage2Standard *message = new cRZMessage2Standard_0072E6A0;
+	cIGZMessage2Standard *message = new cRZMessage2Standard;
 	message->AddRef();
 	message->SetType(0x49d968c4);
-	message->SetData1(reinterpret_cast<void *>(1));
+	message->SetData1(1);
 	messageServer->MessagePost(message, 0);
 	message->Release();
 
@@ -163,7 +121,7 @@ void cSC4OccupantGrid_0072E6A0::ClearRegion(SC4CellRegion<int32_t> *region, bool
 	if (marked)
 		gDemolition_0072E6A0->DemolishRegion(1, markedCells_0072E6A0, 1, 1, 0, 0, 0, 0, 0, 0, 0);
 
-	message = new cRZMessage2Standard_0072E6A0;
+	message = new cRZMessage2Standard;
 	message->AddRef();
 	message->SetType(0x49d968c4);
 	message->SetData1(0);
