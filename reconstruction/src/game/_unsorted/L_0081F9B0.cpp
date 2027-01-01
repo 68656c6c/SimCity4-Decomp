@@ -8,11 +8,11 @@ struct cIInterface_0081F9B0 {
 
 struct cOwner_0081F9B0 : cIInterface_0081F9B0
 {
-    uint32_t Forward();
+    uint32_t BindSocket();
 };
 
 #pragma code_seg(".text$0081F9B0")
-uint32_t cOwner_0081F9B0::Forward()
+uint32_t cOwner_0081F9B0::BindSocket()
 {
     return Call(reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x12));
 }
