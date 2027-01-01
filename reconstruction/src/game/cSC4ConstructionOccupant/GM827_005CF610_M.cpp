@@ -1,12 +1,12 @@
 // cSC4ConstructionOccupant: puts construction props at random places of the free areas (names inferred).
+#include <algorithm>
 #include <list>
+#include <stdlib.h>
 #include <vector>
-#include "cS3DVector3.h"
 #include "cRZRandom.h"
 #include "cS3DBox3.h"
-
-typedef unsigned int uint32_t;
-typedef unsigned char uint8_t;
+#include "cS3DVector3.h"
+#include "LinearRandomIterator.h"
 
 struct tConstructionProp
 {
@@ -34,11 +34,8 @@ extern int gRoofPropCount;                       // 0x00B22F58
 extern tConstructionProp *gRoofProps;            // 0x00B22FA0, the elements of gProps
 extern cRZRandom gRandom;                        // 0x00B22FB0
 
-extern const short gPrimes[];                    // 0x00AA1EA8
-void __cdecl ShuffleRange(int *begin, int *end); // 0x006DB010
-int __cdecl rand();
-
-// (the game's vector takes the resize value by reference and keeps the function out of line)
+// The program's vector takes the new value of resize by reference (the installed one by value). The function is defined here and not only
+// declared, as in GameVector.h: 0x005CF790, 0x005CFA60 and 0x005CFC40 keep the iterator in registers only when cl has seen its body.
 template <class T> class cGameVector : public std::vector<T>
 {
 public:
@@ -52,72 +49,63 @@ public:
 	void resize(size_type n) { resize(n, T()); }
 };
 
-// Hands out the numbers 0 .. count - 1 in random order, from a shuffled list or by steps of a prime.
-class cRandomSequence
-{
-public:
-	cRandomSequence(int n) : state(1), index(0), value(0), step(1)
-	{
-		usePrime = false;
-		count = n;
-		needsFill = true;
-		Reset(true);
-	}
-	void Reset(bool shuffle);                    // 0x005CF610
-	bool Next(int &result)
-	{
-		if (state == 2) return false;
-		if (!usePrime)
-		{
-			if (index < (int)order.size()) { result = order[index++]; return true; }
-		}
-		else if (index < count)
-		{
-			value += step; value %= count;
-			index++;
-			result = value;
-			return true;
-		}
-		state = 2;
-		return false;
-	}
-
-	char state;                                  // +0x00 (2: at the end)
-	bool usePrime;                               // +0x01
-	bool needsFill;                              // +0x02
-	cGameVector<int> order;                            // +0x04
-	int count;                                   // +0x10
-	int index;                                   // +0x14
-	int value;                                   // +0x18
-	int step;                                    // +0x1C
-};
+extern const int16_t gPrimes[];                  // 0x00AA1EA8, ten for each of the seven ranges of the count
 
 #pragma code_seg(".text$005CF610")
-void cRandomSequence::Reset(bool shuffle)
+void LinearRandomIterator::Reset(bool shuffle)
 {
-	state = 1;
-	index = 0;
-	if (count == 0) { step = 0; value = 0; needsFill = true; state = 2; return; }
-	if (!usePrime)
+	mState = 1;
+	mIndex = 0;
+	if (mCount == 0)
 	{
-		if (order.size() != count) { order.resize(count); needsFill = true; }
-		if (needsFill)
-			for (int i = 0; i < count; i++) order[i] = i;
-		if (shuffle) ShuffleRange(&*order.begin(), &*order.end());
+		mStep = 0;
+		mCurrent = 0;
+		mbCountChanged = true;
+		mState = 2;
 		return;
 	}
-	unsigned int prime;
-	if (count < 0x1d) prime = 0;
-	else if (count < 0x47) prime = 10;
-	else if (count < 0x71) prime = 0x14;
-	else if (count < 0x359) prime = 0x1e;
-	else if (count < 0xcbb) prime = 0x28;
-	else if (count < 0x2fc3) prime = 0x32;
-	else { if (count >= 0x1fd8c) count = 0x1fd8c; prime = 0x3c; }
-	while (gPrimes[prime] < count / 4) prime++;
-	while (count % gPrimes[prime] == 0 && prime < 0x46) prime++;
-	step = gPrimes[prime];
-	if (shuffle) value = rand() % count;
+	if (!mbUseStep)
+	{
+		if (mNumbers.size() != mCount)
+		{
+			static_cast<cGameVector<int32_t> &>(mNumbers).resize(mCount);
+			mbCountChanged = true;
+		}
+		if (mbCountChanged)
+		{
+			for (int32_t i = 0; i < mCount; i++)
+				mNumbers[i] = i;
+		}
+		if (shuffle)
+			std::random_shuffle(mNumbers.begin(), mNumbers.end());
+		return;
+	}
+	uint32_t i;
+	if (mCount < 29)
+		i = 0;
+	else if (mCount < 71)
+		i = 10;
+	else if (mCount < 113)
+		i = 20;
+	else if (mCount < 857)
+		i = 30;
+	else if (mCount < 3259)
+		i = 40;
+	else if (mCount < 12227)
+		i = 50;
+	else
+	{
+		if (mCount >= 130444)
+			mCount = 130444;
+		i = 60;
+	}
+	while (gPrimes[i] < mCount / 4)
+		i++;
+	while (mCount % gPrimes[i] == 0 && i < 70)
+		i++;
+	mStep = gPrimes[i];
+	if (shuffle)
+		mCurrent = rand() % mCount;
 }
 #pragma code_seg()
 class cSC4ConstructionOccupant
@@ -148,18 +136,24 @@ void cSC4ConstructionOccupant::PlaceProps(cS3DBox3 *areas)
 		while (remaining != 0 && placed)
 		{
 			placed = false;
-			cRandomSequence areaOrder(8);
+			LinearRandomIterator areaOrder;
+			areaOrder.SetUseStep(false);
+			areaOrder.SetCount(8);
+			areaOrder.Reset(true);
 			int area;
-			while (areaOrder.Next(area) && !placed)
+			while (areaOrder.GetNext(area) && !placed)
 			{
 				cS3DBox3 *box = &areas[area];
 				float width = box->max.x - box->min.x;
 				float depth = box->max.z - box->min.z;
 				if (width > 0.0f && depth > 0.0f)
 				{
-					cRandomSequence propOrder(gPropCount);
+					LinearRandomIterator propOrder;
+					propOrder.SetUseStep(false);
+					propOrder.SetCount(gPropCount);
+					propOrder.Reset(true);
 					int type;
-					while (propOrder.Next(type) && !placed)
+					while (propOrder.GetNext(type) && !placed)
 					{
 						if (width > gProps[type].width && depth > gProps[type].depth)
 						{
@@ -185,10 +179,13 @@ void cSC4ConstructionOccupant::PlaceAutomata(cS3DBox3 *areas, cS3DBox3 *mainArea
 	bool placed = true;
 	for (unsigned int i = 0; i < count && placed; i++)
 	{
-		cRandomSequence areaOrder(8);
+		LinearRandomIterator areaOrder;
+		areaOrder.SetUseStep(false);
+		areaOrder.SetCount(8);
+		areaOrder.Reset(true);
 		placed = false;
 		int area;
-		while (areaOrder.Next(area))
+		while (areaOrder.GetNext(area))
 		{
 			cS3DBox3 *box = &areas[area];
 			if (box->max.x - box->min.x > 2.0f && box->max.z - box->min.z > 2.0f)
@@ -226,11 +223,14 @@ void cSC4ConstructionOccupant::AddRoofProps(const cS3DBox3 &box)
 	do
 	{
 		placed = false;
-		cRandomSequence props(gRoofPropCount);
+		LinearRandomIterator props;
+		props.SetUseStep(false);
+		props.SetCount(gRoofPropCount);
+		props.Reset(true);
 		float width = box.max.x - box.min.x;
 		float depth = box.max.z - box.min.z;
 		int prop;
-		while (props.Next(prop) && !placed)
+		while (props.GetNext(prop) && !placed)
 		{
 			if (width > gRoofProps[prop].width && depth > gRoofProps[prop].depth)
 			{
