@@ -677,8 +677,8 @@ cGZWinLineInput::~cGZWinLineInput()
 }
 
 #pragma code_seg()
-uint32_t RZCharLength(const char *s, uint32_t n, int enc);
-uint32_t RZPreviousCharLength(const char *s, uint32_t n, int enc);
+uint32_t GetCharLength(const char *s, uint32_t n, int enc);
+uint32_t GetPreviousCharLength(const char *s, uint32_t n, int enc);
 
 #pragma code_seg(".text$009C64B7")
 bool cGZWinLineInput::GZOnKeyDown(uint32_t key, uint32_t modifiers)
@@ -705,7 +705,7 @@ bool cGZWinLineInput::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 		{
 			if (caret != 0 && flag139)
 			{
-				uint32_t n = RZPreviousCharLength(text.data(), caret, encoding);
+				uint32_t n = GetPreviousCharLength(text.data(), caret, encoding);
 				DeleteChar(caret - n, n);
 				caret -= n;
 				selStart = caret;
@@ -729,7 +729,7 @@ bool cGZWinLineInput::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 		{
 			if (flag139 && text.size() != 0)
 			{
-				DeleteChar(caret + 1, RZCharLength(text.data() + caret, text.size() - caret, encoding));
+				DeleteChar(caret + 1, GetCharLength(text.data() + caret, text.size() - caret, encoding));
 				changed = true;
 			}
 			if (selStart != selEnd)
@@ -765,7 +765,7 @@ bool cGZWinLineInput::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 	case 0x27:
 		if (caret < text.size())
 		{
-			uint32_t n = RZCharLength(text.data() + caret, text.size() - caret, encoding);
+			uint32_t n = GetCharLength(text.data() + caret, text.size() - caret, encoding);
 			if (shift)
 			{
 				if (caret < text.size())
@@ -792,7 +792,7 @@ bool cGZWinLineInput::GZOnKeyDown(uint32_t key, uint32_t modifiers)
 	case 0x25:
 		if (caret > 0)
 		{
-			uint32_t n = RZPreviousCharLength(text.data(), caret, encoding);
+			uint32_t n = GetPreviousCharLength(text.data(), caret, encoding);
 			if (shift)
 			{
 				if (caret > 0)

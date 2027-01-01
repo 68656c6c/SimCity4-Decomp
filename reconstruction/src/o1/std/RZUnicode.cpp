@@ -2,7 +2,7 @@
 // The framework's text-encoding helpers: character classification and the
 // conversions between the RZ string encoding (8, UTF-8), UTF-16 (0x10) and
 // the system code page (-1; -2 means "same as RZ"). The conversion itself is
-// 0x00910E18 and is only declared here. Names are not known.
+// 0x00910E18 and is only declared here.
 #include <stdlib.h>
 #include <stdarg.h>
 #include <process.h>
@@ -22,7 +22,7 @@ uint32_t RZConvertText(const void *src, uint32_t srcLength, int srcEncoding,
 extern int gRZSystemCodePage;   // 0x00B1688C
 
 #pragma code_seg(".text$00910014")
-int RZGetSystemCodePage()
+int GetCurrentSystemCodePage()
 {
 	if (gRZSystemCodePage == -3)
 	{
@@ -98,7 +98,7 @@ int RZUTF8TrailBytes(uint8_t c)
 }
 
 #pragma code_seg(".text$0091016F")
-bool RZIsValidUTF8(const char *text, uint32_t length)
+bool UTF8IsStringValid(const char *text, uint32_t length)
 {
 	const uint8_t *p = (const uint8_t *)text;
 	const uint8_t *end = p + length;
@@ -259,14 +259,14 @@ double RZStringToDouble(const char *text, char **end);   // 0x00910426 (near mis
 
 #pragma code_seg(".text$009106A9")
 // (the length in bytes of the character at text)
-uint32_t RZCharLength(const char *text, uint32_t length, int encoding)
+uint32_t GetCharLength(const char *text, uint32_t length, int encoding)
 {
 	if (length)
 	{
 		if (encoding == -2)
 			encoding = 8;
 		else if (encoding == -1)
-			encoding = RZGetSystemCodePage();
+			encoding = GetCurrentSystemCodePage();
 		if (encoding == 0 || encoding == 0x10)
 			return 1;
 		if (encoding == 8)
@@ -292,7 +292,7 @@ uint32_t RZCharLength(const char *text, uint32_t length, int encoding)
 
 #pragma code_seg(".text$0091073C")
 // (the length in bytes of the character that ends at text)
-uint32_t RZPreviousCharLength(const char *text, uint32_t length, int encoding)
+uint32_t GetPreviousCharLength(const char *text, uint32_t length, int encoding)
 {
 	uint32_t result = 1;
 	if (length >= 1)
@@ -300,7 +300,7 @@ uint32_t RZPreviousCharLength(const char *text, uint32_t length, int encoding)
 		if (encoding == -2)
 			encoding = 8;
 		else if (encoding == -1)
-			encoding = RZGetSystemCodePage();
+			encoding = GetCurrentSystemCodePage();
 		if (encoding == 0 || encoding == 0x10)
 			return result;
 		if (encoding == 8)
@@ -335,7 +335,7 @@ uint32_t RZPreviousCharLength(const char *text, uint32_t length, int encoding)
 
 #pragma code_seg(".text$009107D8")
 // (the number of characters in text)
-uint32_t RZCountChars(const char *text, uint32_t length, int encoding)
+uint32_t GetGlyphCountFromString(const char *text, uint32_t length, int encoding)
 {
 	uint32_t count = 0;
 	if (length)
@@ -343,7 +343,7 @@ uint32_t RZCountChars(const char *text, uint32_t length, int encoding)
 		if (encoding == -2)
 			encoding = 8;
 		else if (encoding == -1)
-			encoding = RZGetSystemCodePage();
+			encoding = GetCurrentSystemCodePage();
 		if (encoding == 0 || encoding == 0x10)
 			count = length;
 		else if (encoding == 8)
@@ -372,7 +372,7 @@ bool RZIsLeadByteIn(uint8_t c, int encoding)
 	if (encoding == -2)
 		encoding = 8;
 	else if (encoding == -1)
-		encoding = RZGetSystemCodePage();
+		encoding = GetCurrentSystemCodePage();
 	if (encoding == 8)
 		return RZIsUTF8LeadByte(c);
 	if (encoding >= 100)
@@ -386,7 +386,7 @@ int RZTrailBytesIn(uint8_t c, int encoding)
 	if (encoding == -2)
 		encoding = 8;
 	else if (encoding == -1)
-		encoding = RZGetSystemCodePage();
+		encoding = GetCurrentSystemCodePage();
 	if (encoding == 8)
 		return RZUTF8TrailBytes(c);
 	if (encoding >= 100)
@@ -395,14 +395,14 @@ int RZTrailBytesIn(uint8_t c, int encoding)
 }
 
 #pragma code_seg(".text$00910928")
-bool RZIsValidText(const void *text, uint32_t length, int encoding)
+bool IsStringValid(const void *text, uint32_t length, int encoding)
 {
 	if (encoding == -2)
 		encoding = 8;
 	else if (encoding == -1)
-		encoding = RZGetSystemCodePage();
+		encoding = GetCurrentSystemCodePage();
 	if (encoding == 8)
-		return RZIsValidUTF8((const char *)text, length);
+		return UTF8IsStringValid((const char *)text, length);
 	if (encoding == 0x10)
 		return RZIsValidUTF16((const uint16_t *)text, length);
 	if (encoding == 0)
@@ -411,7 +411,7 @@ bool RZIsValidText(const void *text, uint32_t length, int encoding)
 }
 
 #pragma code_seg(".text$00910991")
-double RZStringToDouble(const char *text)
+double RZAtofEnglishA(const char *text)
 {
 	char *end;
 	return RZStringToDouble(text, &end);
@@ -440,7 +440,7 @@ __forceinline bool RZIsRZEncoding(int &encoding)
 	if (encoding == -2)
 		return true;
 	if (encoding == -1)
-		encoding = RZGetSystemCodePage();
+		encoding = GetCurrentSystemCodePage();
 	if (encoding == 8)
 		return true;
 	return false;
@@ -448,7 +448,7 @@ __forceinline bool RZIsRZEncoding(int &encoding)
 
 // text in another encoding into a string (RZ encoding)
 #pragma code_seg(".text$00911358")
-uint32_t RZTextToString(const void *src, uint32_t length, int encoding, cIGZString *dest)
+uint32_t ConvertStringEncoding(const void *src, uint32_t length, int encoding, cIGZString *dest)
 {
 	uint32_t result;
 	if (RZIsRZEncoding(encoding))
@@ -477,7 +477,7 @@ uint32_t RZTextToString(const void *src, uint32_t length, int encoding, cIGZStri
 
 // a string into text in another encoding
 #pragma code_seg(".text$009113EF")
-uint32_t RZStringToText(const cIGZString &src, void *dest, uint32_t *length, int encoding)
+uint32_t ConvertStringEncoding(const cIGZString &src, void *dest, uint32_t *length, int encoding)
 {
 	uint32_t result;
 	if (RZIsRZEncoding(encoding))
@@ -495,7 +495,7 @@ uint32_t RZStringToText(const cIGZString &src, void *dest, uint32_t *length, int
 // a string whose bytes are in another encoding, converted to the RZ
 // encoding (UTF-16 cannot be handled in place and fails)
 #pragma code_seg(".text$00911466")
-bool RZStringFromEncoding(const cIGZString *src, int encoding, cIGZString *dest)
+bool ConvertStringEncoding(const cIGZString *src, int encoding, cIGZString *dest)
 {
 	bool result = false;
 	if (RZIsRZEncoding(encoding))
@@ -526,7 +526,7 @@ bool RZStringFromEncoding(const cIGZString *src, int encoding, cIGZString *dest)
 
 // a string converted from the RZ encoding to another one
 #pragma code_seg(".text$0091152F")
-bool RZStringToEncoding(const cIGZString *src, cIGZString *dest, int encoding)
+bool ConvertStringEncoding(const cIGZString *src, cIGZString *dest, int encoding)
 {
 	bool result;
 	if (RZIsRZEncoding(encoding))
@@ -555,14 +555,14 @@ bool RZStringToEncoding(const cIGZString *src, cIGZString *dest, int encoding)
 	return result;
 }
 
-uint32_t RZPreviousCharLength(const char *text, uint32_t length, int encoding);   // 0x0091073C
+uint32_t GetPreviousCharLength(const char *text, uint32_t length, int encoding);   // 0x0091073C
 
 typedef std::hash_map<unsigned short, char> tThaiClassMap;
 
 #pragma code_seg(".text$009115F0")
 // (decodes the character at text into UTF-16; length is the bytes left and
 // becomes the bytes used)
-uint16_t RZDecodeChar(const char *text, uint32_t *length, int encoding)
+uint16_t GetUTF16Character(const char *text, uint32_t *length, int encoding)
 {
 	uint32_t c = 0;
 	if (*length)
@@ -577,7 +577,7 @@ uint16_t RZDecodeChar(const char *text, uint32_t *length, int encoding)
 
 #pragma code_seg(".text$0091163F")
 // (the same for the character that ends at text)
-uint16_t RZDecodePreviousChar(const char *text, uint32_t *length, int encoding)
+uint16_t GetPreviousUTF16Character(const char *text, uint32_t *length, int encoding)
 {
 	uint32_t c = 0;
 	if (*length)
@@ -585,14 +585,14 @@ uint16_t RZDecodePreviousChar(const char *text, uint32_t *length, int encoding)
 		if (encoding != 0x10 && (uint8_t)text[-1] < 0x7F)
 			return (uint8_t)text[-1];
 		uint32_t count = 1;
-		*length = RZPreviousCharLength(text, *length, encoding);
+		*length = GetPreviousCharLength(text, *length, encoding);
 		*length = RZConvertText(text - *length, *length, encoding, &c, &count, 0x10);
 	}
 	return (uint16_t)c;
 }
 
 #pragma code_seg(".text$0091169F")
-int RZThaiCharClass(uint32_t c)
+int UTF16GetThaiCharType(uint32_t c)
 {
 	if (c < 0xE00 || c > 0xE7F)
 		return 0;
@@ -644,24 +644,24 @@ int RZThaiCharClass(uint32_t c)
 
 #pragma code_seg(".text$00911A40")
 // (the break rule between two characters, from their classes)
-int RZThaiBreakType(uint32_t c1, uint32_t c2, uint32_t c3)
+int UTF16GetThaiCharLevel(uint32_t c1, uint32_t c2, uint32_t c3)
 {
-	int class1 = RZThaiCharClass(c1);
+	int class1 = UTF16GetThaiCharType(c1);
 	switch (class1)
 	{
 	case 0: case 1: case 2: case 3: case 4: case 5: case 16: case 17:
 		if (c1 == 0xE33)
 		{
-			int class2 = RZThaiCharClass(c2);
+			int class2 = UTF16GetThaiCharType(c2);
 			if (class2 != 1 && class2 != 9)
 				return 0;
 		}
 		return 4;
 	case 6: case 7: case 8:
-		return RZThaiCharClass(c2) == 1 ? 5 : 0;
+		return UTF16GetThaiCharType(c2) == 1 ? 5 : 0;
 	case 9: case 10: case 11:
 	{
-		int class2 = RZThaiCharClass(c2);
+		int class2 = UTF16GetThaiCharType(c2);
 		if (class1 == 9)
 		{
 			if (class2 >= 13 && class2 <= 15)
@@ -683,14 +683,14 @@ int RZThaiBreakType(uint32_t c1, uint32_t c2, uint32_t c3)
 		return 3;
 	}
 	case 12: case 13: case 14: case 15:
-		return RZThaiCharClass(c2) == 1 ? 3 : 0;
+		return UTF16GetThaiCharType(c2) == 1 ? 3 : 0;
 	}
 	return 1;
 }
 
 #pragma code_seg(".text$00911B3E")
 // (vowels and tone marks that combine with the previous character)
-bool RZIsThaiCombiningChar(uint32_t c)
+bool UTF16IsThaiDecorationChar(uint32_t c)
 {
 	if (c < 0xE31 || c > 0xE4E)
 		return false;
@@ -717,7 +717,7 @@ bool RZIsThaiCombiningChar(uint32_t c)
 
 #pragma code_seg(".text$00911CDE")
 // (the length of the cluster that starts at text)
-uint32_t RZThaiClusterLength(const uint16_t *text, uint32_t length)
+uint32_t UTF16ThaiCharGroupLength(const uint16_t *text, uint32_t length)
 {
 	if (length >= 1)
 	{
@@ -725,13 +725,13 @@ uint32_t RZThaiClusterLength(const uint16_t *text, uint32_t length)
 		{
 			if (text[1] != 0xE33)
 			{
-				if (!RZIsThaiCombiningChar(text[1]))
+				if (!UTF16IsThaiDecorationChar(text[1]))
 					return 1;
 				if (length >= 3)
 				{
 					if (text[2] == 0xE33)
 						return 3;
-					if (RZIsThaiCombiningChar(text[2]))
+					if (UTF16IsThaiDecorationChar(text[2]))
 						return 3 + (text[3] == 0xE33);
 				}
 			}
@@ -918,14 +918,14 @@ uint32_t RZGetCurrentAppPath(cIGZString &path)
 		wchar_t wideName[MAX_PATH + 1];
 		DWORD length = gpRZGetModuleFileNameW(NULL, wideName, size);
 		if (length)
-			RZTextToString(wideName, length, 0x10, &path);
+			ConvertStringEncoding(wideName, length, 0x10, &path);
 	}
 	if (path.Strlen() == 0)
 	{
 		char name[MAX_PATH + 1];
 		DWORD length = GetModuleFileNameA(NULL, name, size);
 		if (length)
-			RZTextToString(name, length, -1, &path);
+			ConvertStringEncoding(name, length, -1, &path);
 	}
 	return path.Strlen();
 }
@@ -936,7 +936,7 @@ uint32_t RZGetCurrentAppPath(cIGZString &path)
 #pragma code_seg()
 
 #pragma code_seg(".text$0091227B")
-uint32_t RZGetUnbreakableLength_0091227B(const unsigned short *text, uint32_t length)
+uint32_t UTF16GetWord(const unsigned short *text, uint32_t length)
 {
     uint32_t count = 0;
     if (length)
@@ -994,7 +994,7 @@ uint32_t RZCharsToBytes(const char *text, uint32_t count, int encoding);   // 0x
 
 // (the length in bytes of the character at text; a Thai base character and its marks count as one)
 #pragma code_seg(".text$00912588")
-uint32_t RZClusterCharLength(const char *text, uint32_t length, int encoding)
+uint32_t GetComposedCharLength(const char *text, uint32_t length, int encoding)
 {
 	if (length)
 	{
@@ -1006,17 +1006,17 @@ uint32_t RZClusterCharLength(const char *text, uint32_t length, int encoding)
 			uint32_t n = 3;
 			if (RZConvertText(text, length, 8, wc, &n, 0x10) && RZIsThaiCharacter(wc[0]))
 			{
-				uint32_t clusterLength = RZThaiClusterLength(wc, n);
+				uint32_t clusterLength = UTF16ThaiCharGroupLength(wc, n);
 				return RZCharsToBytes(text, clusterLength, 8);
 			}
 		}
 		else if (encoding == 0x10)
 		{
 			if (RZIsThaiCharacter(*(const uint16_t *)text))
-				return RZThaiClusterLength((const uint16_t *)text, length);
+				return UTF16ThaiCharGroupLength((const uint16_t *)text, length);
 			return 1;
 		}
-		return RZCharLength(text, length, encoding);
+		return GetCharLength(text, length, encoding);
 	}
 	return 0;
 }

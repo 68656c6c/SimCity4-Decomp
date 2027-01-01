@@ -3,8 +3,8 @@
 #include "cIGZFont.h"
 #include <algorithm>
 
-uint32_t RZCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
-uint32_t RZClusterCharLength(const char *text, uint32_t length, int encoding);   // 0x00912588
+uint32_t GetCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
+uint32_t GetComposedCharLength(const char *text, uint32_t length, int encoding);   // 0x00912588
 
 extern int32_t gTELayoutDepth;   // 0x00BAC098
 
@@ -23,7 +23,7 @@ bool cGZWinTextEdit::RemoveChar(uint32_t index, bool backwards, cIGZString *remo
 {
 	if (index >= text.size())
 		index = text.size() - 1;
-	uint32_t length = backwards ? RZCharLength(text.data() + index, text.size() - index, characterSet) : RZClusterCharLength(text.data() + index, text.size() - index, characterSet);
+	uint32_t length = backwards ? GetCharLength(text.data() + index, text.size() - index, characterSet) : GetComposedCharLength(text.data() + index, text.size() - index, characterSet);
 	if (removed)
 		removed->FromChar(text.data() + index, length);
 	text.erase(index, length);

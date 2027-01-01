@@ -113,7 +113,7 @@ bool cFreshCellPlayer_0094680F::StartCell(cFreshCell_0094680F *cell)
 	if (id == 0)
 	{
 		cRZPathParts parts(cell->fileName);
-		id = StringHashKey_0094680F(parts.GetName().c_str(), false) | 0xff000000;
+		id = StringHashKey_0094680F(parts.FileName().c_str(), false) | 0xff000000;
 	}
 	if (!sound->Create(cell->fileName.ToChar(), id, cell, flag3D, cell->flag50, (float)cell->value34))
 		return false;

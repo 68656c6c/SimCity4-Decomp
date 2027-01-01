@@ -2,7 +2,7 @@
 #include "cGZWinTextEdit.h"
 #include <string.h>
 
-uint32_t RZCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
+uint32_t GetCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
 
 #pragma code_seg()
 #pragma code_seg(".text$009BF335")
@@ -16,7 +16,7 @@ uint32_t cGZWinTextEdit::RemoveBadCharacters(char *text, uint32_t &length)
 		for (uint32_t i = 0; i < n; )
 		{
 			char *p = text + i;
-			uint32_t clen = RZCharLength(p, n - i, characterSet);
+			uint32_t clen = GetCharLength(p, n - i, characterSet);
 			if (*p == '\n')
 				removed += clen;
 			else

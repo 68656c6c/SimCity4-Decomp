@@ -1,6 +1,6 @@
 // flags: o1
-// Framework path and platform helpers (RZPathUtil/RZPlatform). Names other
-// than RZSplitPath and RZIsPathSeparator are not known.
+// Framework path and platform helpers (RZPathUtil/RZPlatform). Not all
+// of the original names are known.
 #include <windows.h>
 #include <string.h>
 #include "gzcom.h"
@@ -100,7 +100,7 @@ bool RZIsValidFileNameChar(char c, bool)
 
 // matches a name against a pattern with '*' and '?' wildcards
 #pragma code_seg(".text$00918103")
-bool RZWildcardMatch(const char *name, const char *pattern)
+bool MatchPattern(const char *name, const char *pattern)
 {
 	for (;;)
 	{
@@ -115,7 +115,7 @@ bool RZWildcardMatch(const char *name, const char *pattern)
 		}
 		if (c == '*')
 		{
-			if (RZWildcardMatch(name, pattern + 1))
+			if (MatchPattern(name, pattern + 1))
 				break;
 		}
 		else
@@ -131,7 +131,7 @@ bool RZWildcardMatch(const char *name, const char *pattern)
 
 // (the extension, with its dot, of a path; false if it has none)
 #pragma code_seg(".text$00918417")
-bool RZGetFileExtension(const cIGZString &path, cIGZString &extension)
+bool GetPathExtension(const cIGZString &path, cIGZString &extension)
 {
 	char drive[3] = {0};
 	char dir[256] = {0};
@@ -168,7 +168,7 @@ bool RZGetFileDrive(const cIGZString &path, cIGZString &driveOut)
 extern const char *g_reservedNames[23];   // 0x00B16938: reserved device names
 
 #pragma code_seg(".text$0091977C")
-bool RZIsValidFileName(cRZString *name, cRZString *fsName)
+bool IsFileNameValid(cRZString *name, cRZString *fsName)
 {
 	cRZString fs;
 	if (fsName == 0)
@@ -200,13 +200,13 @@ bool RZIsValidFileName(cRZString *name, cRZString *fsName)
 #pragma code_seg()
 void RZConvertToSystemEncoding(const cIGZString *src, cRZString *dst, int n);   // 0x0091152F
 void RZConvertFromSystemEncoding(cRZString *src, int n, cIGZString *dst);       // 0x00911466
-bool __cdecl RZIsValidText(const void *text, uint32_t length, int encoding);    // 0x00910928
+bool __cdecl IsStringValid(const void *text, uint32_t length, int encoding);    // 0x00910928
 extern bool gRZNativeText;                                                      // 0x00B62910
 
 // copies a file name without the characters a file name cannot have, cut to
 // 0x100 bytes at a whole character
 #pragma code_seg(".text$0091917D")
-bool __cdecl RZMakeValidFileName(const cRZString *fileName, cIGZString *validName)
+bool __cdecl MakeFileNameValid(const cRZString *fileName, cIGZString *validName)
 {
 	cRZString systemText;
 	cRZString name;
@@ -229,7 +229,7 @@ bool __cdecl RZMakeValidFileName(const cRZString *fileName, cIGZString *validNam
 		result.resize(0x100);
 		while (!result.empty())
 		{
-			if (RZIsValidText(result.begin(), result.size(), -2))
+			if (IsStringValid(result.begin(), result.size(), -2))
 				break;
 			result.erase(result.size() - 1, 1);
 		}

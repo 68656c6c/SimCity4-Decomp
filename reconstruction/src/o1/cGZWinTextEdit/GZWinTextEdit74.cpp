@@ -28,9 +28,9 @@ struct cTESvcB : Slots<8>
 };
 cTESvcB *RZGetTESvcB();   // 0x00913C9E
 
-uint32_t RZCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
-uint32_t RZPreviousCharLength(const char *text, uint32_t length, int encoding);   // 0x0091073C
-uint32_t RZClusterCharLength(const char *text, uint32_t length, int encoding);   // 0x00912588
+uint32_t GetCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
+uint32_t GetPreviousCharLength(const char *text, uint32_t length, int encoding);   // 0x0091073C
+uint32_t GetComposedCharLength(const char *text, uint32_t length, int encoding);   // 0x00912588
 uint32_t RZClusterPreviousCharLength(const char *text, uint32_t length, int encoding);   // 0x00912632
 
 #pragma code_seg(".text$009BCCCE")
@@ -297,7 +297,7 @@ void cGZWinTextEdit::IncrementInsertionPositionByComposedCharacter(int32_t count
 	{
 		while (count > 0)
 		{
-			insertion.index += RZClusterCharLength(text.c_str() + insertion.index, text.size() - insertion.index, characterSet);
+			insertion.index += GetComposedCharLength(text.c_str() + insertion.index, text.size() - insertion.index, characterSet);
 			count--;
 		}
 		if (count < 0)
@@ -328,7 +328,7 @@ void cGZWinTextEdit::IncrementInsertionPosition(int32_t count)
 			int32_t left = count;
 			do
 			{
-				insertion.index += RZCharLength(text.c_str() + insertion.index, text.size() - insertion.index, characterSet);
+				insertion.index += GetCharLength(text.c_str() + insertion.index, text.size() - insertion.index, characterSet);
 			} while (--left);
 		}
 		else if (count < 0)
@@ -336,7 +336,7 @@ void cGZWinTextEdit::IncrementInsertionPosition(int32_t count)
 			int32_t left = -count;
 			do
 			{
-				insertion.index -= RZPreviousCharLength(text.c_str() + insertion.index, insertion.index, characterSet);
+				insertion.index -= GetPreviousCharLength(text.c_str() + insertion.index, insertion.index, characterSet);
 			} while (--left);
 		}
 	}
@@ -474,7 +474,7 @@ bool cGZWinTextEdit::ScrollLeft()
 	if (editFlags & kFlagSingleLine)
 	{
 		if (firstVisibleColumn > 0)
-			firstVisibleColumn -= RZPreviousCharLength(text.c_str() + firstVisibleColumn, firstVisibleColumn, characterSet);
+			firstVisibleColumn -= GetPreviousCharLength(text.c_str() + firstVisibleColumn, firstVisibleColumn, characterSet);
 	}
 	else
 	{
@@ -494,7 +494,7 @@ bool cGZWinTextEdit::ScrollRight()
 	if (editFlags & kFlagSingleLine)
 	{
 		if ((uint32_t)firstVisibleColumn < text.size())
-			firstVisibleColumn += RZCharLength(text.c_str() + firstVisibleColumn, text.size() - firstVisibleColumn, characterSet);
+			firstVisibleColumn += GetCharLength(text.c_str() + firstVisibleColumn, text.size() - firstVisibleColumn, characterSet);
 	}
 	else
 	{

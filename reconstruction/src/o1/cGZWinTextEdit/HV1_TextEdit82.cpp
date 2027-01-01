@@ -2,7 +2,7 @@
 #include "cGZWinTextEdit.h"
 #include "cIGZFont.h"
 
-uint32_t RZCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
+uint32_t GetCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
 
 #pragma code_seg(".text$009BE179")
 void cGZWinTextEdit::GetColumnFromPosition(uint32_t line, uint32_t &column, int32_t x)
@@ -16,7 +16,7 @@ void cGZWinTextEdit::GetColumnFromPosition(uint32_t line, uint32_t &column, int3
 		const char *end = &text[0] + text.size();
 		while (column < length)
 		{
-			uint32_t n = RZCharLength(p + column, end - column - p, characterSet);
+			uint32_t n = GetCharLength(p + column, end - column - p, characterSet);
 			if (x <= (int32_t)font->GetStringWidth(p, column + n))
 				return;
 			column += n;

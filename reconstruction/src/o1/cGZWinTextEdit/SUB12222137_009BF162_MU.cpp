@@ -2,8 +2,8 @@
 #include "cGZWinTextEdit.h"
 #include "cIGZFont.h"
 
-uint32_t RZCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
-uint32_t RZCountChars(const char *text, uint32_t length, int encoding);   // 0x009107D8
+uint32_t GetCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
+uint32_t GetGlyphCountFromString(const char *text, uint32_t length, int encoding);   // 0x009107D8
 uint32_t RZCharsToBytes(const char *text, uint32_t count, int encoding);   // 0x00910855
 
 #pragma code_seg(".text$009BF162")
@@ -13,7 +13,7 @@ void cGZWinTextEdit::GetLineAndColumnFromPosition(uint32_t &line, uint32_t &colu
 	uint32_t shownMode = characterSet;
 	if (editFlags & kFlagPassword)
 	{
-		uint32_t count = RZCountChars(text.data(), text.size(), characterSet);
+		uint32_t count = GetGlyphCountFromString(text.data(), text.size(), characterSet);
 		if (passwordText.size() != count)
 			passwordText.resize(count, passwordCharacter);
 		shown = &passwordText;
@@ -45,7 +45,7 @@ void cGZWinTextEdit::GetLineAndColumnFromPosition(uint32_t &line, uint32_t &colu
 	int32_t previousWidth = 0;
 	for (column = 0; column < length;)
 	{
-		int32_t step = RZCharLength(start + column, shown->size() - lineStarts[line] - column, shownMode);
+		int32_t step = GetCharLength(start + column, shown->size() - lineStarts[line] - column, shownMode);
 		column += step;
 		int32_t width = font->GetStringWidth(start, column);
 		if (x < width)

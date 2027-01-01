@@ -8,8 +8,8 @@
 #include "cIGZDrawContext.h"
 #include <algorithm>
 
-uint32_t RZCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
-uint32_t RZCountChars(const char *text, uint32_t length, int encoding);   // 0x009107D8
+uint32_t GetCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
+uint32_t GetGlyphCountFromString(const char *text, uint32_t length, int encoding);   // 0x009107D8
 
 void RZDrawBltEdge(cIGZDrawContext *context, cIGZBuffer *image, cRZRect *source, cRZRect *target, bool flag);   // 0x008D8800
 void RZDrawRectangleOutline(cIGZDrawContext *context, const cRZRect *rect, uint32_t color, int32_t width);   // 0x008D9360
@@ -38,14 +38,14 @@ void cGZWinTextEdit::GetHorizontalLineMetrics(uint32_t line, uint32_t scroll, ui
 	char *lineText = text.begin() + first;
 	if (scroll > 0)
 	{
-		offset = step = RZCharLength(lineText, length, characterSet);
+		offset = step = GetCharLength(lineText, length, characterSet);
 		while (offset < length)
 		{
 			previousWidth = width;
 			width = font->GetStringWidth(lineText, offset);
 			if (width > scroll)
 				break;
-			step = RZCharLength(lineText + offset, length - offset, characterSet);
+			step = GetCharLength(lineText + offset, length - offset, characterSet);
 			offset += step;
 		}
 	}
@@ -56,12 +56,12 @@ void cGZWinTextEdit::GetHorizontalLineMetrics(uint32_t line, uint32_t scroll, ui
 	{
 		uint32_t room = visibleWidth - indent;
 		uint32_t begin = last - first;
-		offset = begin + RZCharLength(lineText + begin, length - begin, characterSet);
+		offset = begin + GetCharLength(lineText + begin, length - begin, characterSet);
 		while (offset < length)
 		{
 			if (font->GetStringWidth(lineText + begin, offset - begin) >= room)
 				break;
-			offset += RZCharLength(lineText + offset, length - offset, characterSet);
+			offset += GetCharLength(lineText + offset, length - offset, characterSet);
 		}
 		last = first + offset;
 	}
@@ -86,12 +86,12 @@ bool cGZWinTextEdit::GZPaint()
 	cRZString *str = &text;
 	if (IsPasswordEdit(editFlags))
 	{
-		uint32_t maskLength = RZCountChars(text.c_str(), text.size(), characterSet);
+		uint32_t maskLength = GetGlyphCountFromString(text.c_str(), text.size(), characterSet);
 		if (passwordText.size() != maskLength)
 			passwordText.resize(maskLength, passwordCharacter);
 		str = &passwordText;
-		selA = RZCountChars(text.c_str(), insertion.selectionStart, characterSet);
-		selB = RZCountChars(text.c_str(), insertion.selectionEnd, characterSet);
+		selA = GetGlyphCountFromString(text.c_str(), insertion.selectionStart, characterSet);
+		selB = GetGlyphCountFromString(text.c_str(), insertion.selectionEnd, characterSet);
 	}
 	uint32_t scrollPixels = GetHorizontalScrollPixels();
 	if (endLine > lineStarts.size())

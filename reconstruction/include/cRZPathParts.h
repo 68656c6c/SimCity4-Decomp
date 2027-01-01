@@ -11,14 +11,14 @@ public:
 
 	const cRZString &GetNameRaw();
 	bool Parse(const cRZString &path);
-	const cRZString &GetName();
+	const cRZString &FileName();
 	const cRZString &GetExtension();
 	const cRZString &GetDirectory();
 	const cRZString &GetDrive();
 	bool SetName(const cRZString &name, bool split);
 	bool SetExtension(const cRZString &extension, bool split);
 	void Build(uint8_t parts);
-	cRZString GetFullPath();
+	cRZString GetPath();
 	cRZString GetDriveAndDirectory();
 	cRZString GetNameAndExtension();
 

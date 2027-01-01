@@ -370,8 +370,8 @@ struct tCompEntry
 	uint32_t type, group, instance, size;
 };
 
-bool __cdecl RZIsFullPathString(const cRZString *path);                     // 0x009186E7
-bool __cdecl RZGetFullPath(cRZString *out, const cRZString *path);          // 0x00919672
+bool __cdecl IsFullPath(const cRZString *path);                             // 0x009186E7
+bool __cdecl Fullpath(cRZString *out, const cRZString *path);               // 0x00919672
 bool __cdecl RZIsValidDirectory(const cRZString &path);                     // 0x0091B6CA
 bool __cdecl MakeDirectory91B738(const cRZString &path);                    // 0x0091B738
 void __cdecl RZNormalizePath91A847(const cIGZString &src, cRZString &dest); // 0x0091A847
@@ -385,8 +385,8 @@ bool cGZDBSegmentPackedFile::DoReadRecordFile(cGZPersistResourceKey const &key, 
 	{
 		cRZString path;
 		RZNormalizePath91A847(filename, path);
-		if (!RZIsFullPathString(&path))
-			RZGetFullPath(&path, &path);
+		if (!IsFullPath(&path))
+			Fullpath(&path, &path);
 		if (!RZIsValidDirectory(path))
 			MakeDirectory91B738(path);
 		cRZFile file(filename);

@@ -2,7 +2,7 @@
 #include "cGZWinTextEdit.h"
 #include "cIGZFont.h"
 
-uint32_t RZCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
+uint32_t GetCharLength(const char *text, uint32_t length, int encoding);   // 0x009106A9
 
 #pragma code_seg(".text$009BE302")
 void cGZWinTextEdit::PutInsertionPositionInView()
@@ -40,7 +40,7 @@ void cGZWinTextEdit::PutInsertionPositionInView()
                 {
                     while ((uint32_t)firstVisibleColumn < text.size())
                     {
-                        firstVisibleColumn += RZCharLength(text.c_str() + firstVisibleColumn, text.size() - firstVisibleColumn, characterSet);
+                        firstVisibleColumn += GetCharLength(text.c_str() + firstVisibleColumn, text.size() - firstVisibleColumn, characterSet);
                         caretX = caretWidth - (int32_t)GetHorizontalScrollPixels();
                         if (caretX < visibleWidth * 3 / 4)
                         {

@@ -1,7 +1,7 @@
 // flags: o1
 // A path split into its parts: drive, directory, file name, extension and
 // the whole path (cRZString members at +0, +0x14, +0x28, +0x3c, +0x50). The
-// class name and the method names are not known. The parts are normalised
+// original class is cRZPath; not all method names are known. The parts are normalised
 // when they are read ("C:", "\dir\", ".ext").
 #include <string.h>
 #include <ctype.h>
@@ -14,9 +14,9 @@ bool RZIsPathSeparator(char c);   // 0x005F8FE0
 // (true when the two strings differ; either may be NULL)
 bool RZStringsDiffer(const cRZString *a, const cRZString *b);   // 0x00454BB0
 // splits a path (any of the parts may be NULL)
-void RZSplitPathString(const cRZString *path, cRZString *drive, cRZString *dir, cRZString *name, cRZString *ext);   // 0x009194A0
+void Splitpath(const cRZString *path, cRZString *drive, cRZString *dir, cRZString *name, cRZString *ext);           // 0x009194A0
 // makes the whole path from a (possibly relative) one
-bool RZMakeFullPath(cRZString *full, const cRZString *path, const char *base);   // 0x00919738
+bool ResolvePath(cRZString *full, const cRZString *path, const char *base);      // 0x00919738
 
 #pragma code_seg(".text$0091C264")
 const cRZString &cRZPathParts::GetNameRaw()
@@ -27,16 +27,16 @@ const cRZString &cRZPathParts::GetNameRaw()
 #pragma code_seg(".text$0091C268")
 bool cRZPathParts::Parse(const cRZString &path)
 {
-	RZMakeFullPath(&full, &path, 0);
-	RZSplitPathString(&full, &drive, &directory, &name, &extension);
+	ResolvePath(&full, &path, 0);
+	Splitpath(&full, &drive, &directory, &name, &extension);
 	return true;
 }
 
 #pragma code_seg(".text$0091C298")
-const cRZString &cRZPathParts::GetName()
+const cRZString &cRZPathParts::FileName()
 {
 	if (name.empty() && !full.empty())
-		RZSplitPathString(&full, 0, 0, &name, 0);
+		Splitpath(&full, 0, 0, &name, 0);
 	return name;
 }
 
@@ -105,7 +105,7 @@ bool cRZPathParts::SetName(const cRZString &newName, bool split)
 	if (RZStringsDiffer(&newName, &name))
 	{
 		if (split)
-			RZSplitPathString(&newName, 0, 0, &name, 0);
+			Splitpath(&newName, 0, 0, &name, 0);
 		else
 			name = newName;
 	}
@@ -118,7 +118,7 @@ bool cRZPathParts::SetExtension(const cRZString &newExtension, bool split)
 	if (RZStringsDiffer(&newExtension, &GetExtension()))
 	{
 		if (split)
-			RZSplitPathString(&newExtension, 0, 0, 0, &extension);
+			Splitpath(&newExtension, 0, 0, 0, &extension);
 		else
 		{
 			extension = newExtension;
@@ -143,7 +143,7 @@ void cRZPathParts::Build(uint8_t parts)
 }
 
 #pragma code_seg(".text$0091C507")
-cRZString cRZPathParts::GetFullPath()
+cRZString cRZPathParts::GetPath()
 {
 	Build(0xf);
 	return full;

@@ -134,10 +134,8 @@ public:
 	virtual bool Flush();
 	virtual bool Remove();
 
-	bool OpenFile(uint32_t access, uint32_t createMode, uint32_t share);
-	bool RemoveFile();
 	static bool CheckAttributes(const cIGZString &path, uint32_t flags);
-	static bool SetAttributes(const cIGZString &path, uint32_t flags, bool set);
+	static bool SetAttribute(const cIGZString &path, uint32_t flags, bool set);
 	static bool Rename(const cIGZString &oldName, const cIGZString &newName);
 	static bool Copy(const cIGZString &srcName, const cIGZString &destName, bool overwrite);
 	void UpdateErrorCode();
@@ -162,11 +160,11 @@ public:
 	uint32_t bufferedWriteFilePosition; // +0x78
 	int32_t writeBytesBuffered;         // +0x7C
 
-	friend class cRZDirectory;   // (RemoveDirectoryTree calls DeleteFileByName)
+	friend class cRZDirectory;   // (RemoveDirectoryA calls Remove)
 
 protected:
 	static bool FileExists(const cIGZString &path);
-	static bool DeleteFileByName(const cIGZString &path);
+	static bool Remove(const cIGZString &path);
 };
 
 #define TOCHAR(s) reinterpret_cast<const cRZStringToCharCode *>(&(s))->ToCharCode()
@@ -206,9 +204,9 @@ bool cRZFile::FileExists(const cIGZString &path)
 	return result;
 }
 
-// (name not known: deletes the file)
+// (deletes the file)
 #pragma code_seg(".text$0091A1A6")
-bool cRZFile::DeleteFileByName(const cIGZString &path)
+bool cRZFile::Remove(const cIGZString &path)
 {
 	bool result;
 	if (gRZKernel32Functions.pDeleteFileW)
@@ -325,7 +323,7 @@ bool RZFileFindNext(RZFileFindData *data)
 // ---- cRZFile file operations (they call the file-static ConvertToWide too) ----
 
 #pragma code_seg(".text$00919CD8")
-bool cRZFile::RemoveFile()
+bool cRZFile::Remove()
 {
 	if (IsOpen())
 		Close();
@@ -412,7 +410,7 @@ bool cRZFile::CheckAttributes(const cIGZString &path, uint32_t flags)
 
 // (the attribute bits are changed so that the file satisfies the flags; set = false gives the opposite)
 #pragma code_seg(".text$0091A035")
-bool cRZFile::SetAttributes(const cIGZString &path, uint32_t flags, bool set)
+bool cRZFile::SetAttribute(const cIGZString &path, uint32_t flags, bool set)
 {
 	cRZString systemPath;
 	DWORD attributes;
@@ -514,7 +512,7 @@ bool cRZFile::Copy(const cIGZString &srcName, const cIGZString &destName, bool o
 
 // (the size of a file found by name, -1 if it is missing)
 #pragma code_seg(".text$0091A3E2")
-uint32_t RZGetFileSizeByName(const cIGZString &path)
+uint32_t GetLength(const cIGZString &path)
 {
 	uint32_t size = (uint32_t)-1;
 	if (gRZKernel32Functions.pFindFirstFileW)
@@ -544,7 +542,7 @@ uint32_t RZGetFileSizeByName(const cIGZString &path)
 #pragma code_seg()
 
 #pragma code_seg(".text$00919B00")
-bool cRZFile::OpenFile(uint32_t access, uint32_t newCreateMode, uint32_t share)
+bool cRZFile::Open(uint32_t access, uint32_t newCreateMode, uint32_t share)
 {
 	if (!IsOpen())
 	{
@@ -624,7 +622,7 @@ fail:
 }
 #pragma code_seg()
 
-// ---- cRZDirectory::RemoveDirectoryTree (same source file in the original:
+// ---- cRZDirectory::RemoveDirectoryA (same source file in the original:
 // it calls the file-static ConvertToWide with its register convention) ----
 
 bool RZIsPathSeparator(char c);   // 0x005F8FE0
@@ -653,7 +651,7 @@ public:
 
 	static bool DoesDirectoryExist(const cRZString &path);   // 0x0091B6CA
 	static bool MakeDirectoryTree(const cRZString &path);
-	static bool RemoveDirectoryTree(const cRZString &path, bool recursive);
+	static bool RemoveDirectoryA(const cRZString &path, bool recursive);
 
 protected:
 	bool ReadDirectorySpecificEntriesIntoStringList(std::list<cRZString> &list, uint32_t flags);   // 0x0091B36E
@@ -738,7 +736,7 @@ inline bool cRZDirectory::ReadDirectorySpecificEntriesIntoStringList(std::list<c
 }
 
 #pragma code_seg(".text$0091BF93")
-bool cRZDirectory::RemoveDirectoryTree(const cRZString &path, bool recursive)
+bool cRZDirectory::RemoveDirectoryA(const cRZString &path, bool recursive)
 {
 	bool ok;
 	cRZString dirPath(path, 0, (uint32_t)-1);
@@ -750,7 +748,7 @@ bool cRZDirectory::RemoveDirectoryTree(const cRZString &path, bool recursive)
 	else
 	{
 		RZConvertToSystemEncoding(dirPath, &systemPath, -1);
-		ok = RemoveDirectoryA(systemPath.c_str()) != FALSE;
+		ok = ::RemoveDirectoryA(systemPath.c_str()) != FALSE;
 	}
 	if (!ok && recursive)
 	{
@@ -766,7 +764,7 @@ bool cRZDirectory::RemoveDirectoryTree(const cRZString &path, bool recursive)
 					for (std::list<cRZString>::iterator it = subdirs.begin(); it != subdirs.end(); ++it)
 					{
 						cRZString subPath(dirPath + *it);
-						ok = RemoveDirectoryTree(subPath, true);
+						ok = RemoveDirectoryA(subPath, true);
 						if (!ok)
 							break;
 					}
@@ -780,7 +778,7 @@ bool cRZDirectory::RemoveDirectoryTree(const cRZString &path, bool recursive)
 					for (std::list<cRZString>::iterator it = files.begin(); it != files.end(); ++it)
 					{
 						cRZString filePath(dirPath + *it);
-						ok = cRZFile::DeleteFileByName(filePath);
+						ok = cRZFile::Remove(filePath);
 						if (!ok)
 							break;
 					}
@@ -791,7 +789,7 @@ bool cRZDirectory::RemoveDirectoryTree(const cRZString &path, bool recursive)
 				if (gRZFileFunctionsW.pRemoveDirectoryW)
 					ok = ((RemoveDirectoryWFn)gRZFileFunctionsW.pRemoveDirectoryW)(ConvertToWide(dirPath).c_str()) != FALSE;
 				else
-					ok = RemoveDirectoryA(systemPath.c_str()) != FALSE;
+					ok = ::RemoveDirectoryA(systemPath.c_str()) != FALSE;
 			}
 		}
 	}
