@@ -1,11 +1,8 @@
 // Terrain: collects the cells and the vertices around each vertex that a reconciliation has moved.
 #include <math.h>
-#include <map>
-#include <hash_set>
 #include "sc4_asm.h"
 #include "tCellRect.h"
-
-typedef unsigned int uint32_t;
+#include "cSTETerrain.h"
 
 class cResponseCurve_0074B0D0
 {
@@ -14,77 +11,52 @@ public:
 };
 extern cResponseCurve_0074B0D0 gReconcileCurve_0074B0D0;   // 0x00B4BD64
 
-struct tVertex_0074B0D0
-{
-	float height;
-	char pad_0x04[0x24 - 4];
-};
-
-typedef std::map<uint32_t, float> tHeightMap_0074B0D0;
-typedef std::hash_set<int> tIndexSet_0074B0D0;
-
-class cSTETerrain_0074B0D0
-{
-public:
-	void ComputeCellsAndVertsAffectedByReconcilliation(const tHeightMap_0074B0D0 &heights, tIndexSet_0074B0D0 &cells, tIndexSet_0074B0D0 &vertices);
-
-private:
-	char pad_0x00[0x28];
-	uint32_t mCellCountX;       // +0x28
-	uint32_t mCellCountZ;       // +0x2c
-	uint32_t mLastCellX;        // +0x30
-	uint32_t mLastCellZ;        // +0x34
-	uint32_t mVertexCountX;     // +0x38
-	char pad_0x3c[0x6c - 0x3c];
-	tVertex_0074B0D0 *mVertices;         // +0x6c
-};
-
 #pragma code_seg(".text$0074B0D0")
-void cSTETerrain_0074B0D0::ComputeCellsAndVertsAffectedByReconcilliation(const tHeightMap_0074B0D0 &heights, tIndexSet_0074B0D0 &cells, tIndexSet_0074B0D0 &vertices)
+void cSTETerrain::ComputeCellsAndVertsAffectedByReconcilliation(const std::map<int32_t, float> &heights, std::hash_set<int32_t> &affectedCells, std::hash_set<int32_t> &affectedVertices)
 {
-	tHeightMap_0074B0D0::const_iterator end = heights.end();
-	for (tHeightMap_0074B0D0::const_iterator it = heights.begin(); it != end; ++it)
+	std::map<int32_t, float>::const_iterator end = heights.end();
+	for (std::map<int32_t, float>::const_iterator it = heights.begin(); it != end; ++it)
 	{
 		uint32_t index = it->first;
-		uint32_t x = index % mVertexCountX;
-		uint32_t z = index / mVertexCountX;
-		int radius = RoundToInt(gReconcileCurve_0074B0D0.GetOutputValue(fabsf(it->second - mVertices[index].height)));
+		uint32_t x = index % vertexCountX;
+		uint32_t z = index / vertexCountX;
+		int radius = RoundToInt(gReconcileCurve_0074B0D0.GetOutputValue(fabsf(it->second - vertices[index].height)));
 
 		tCellRect vertexRect;
 		vertexRect.left = x - radius;
 		if (vertexRect.left < 0)
 			vertexRect.left = 0;
 		vertexRect.right = x + radius;
-		if (vertexRect.right > mCellCountX)
-			vertexRect.right = mCellCountX;
+		if (vertexRect.right > cellCountX)
+			vertexRect.right = cellCountX;
 		vertexRect.top = z - radius;
 		if (vertexRect.top < 0)
 			vertexRect.top = 0;
 		vertexRect.bottom = z + radius;
-		if (vertexRect.bottom > mCellCountZ)
-			vertexRect.bottom = mCellCountZ;
+		if (vertexRect.bottom > cellCountZ)
+			vertexRect.bottom = cellCountZ;
 
 		tCellRect cellRect = vertexRect;
 		if (cellRect.left > 0)
 			cellRect.left--;
-		if (cellRect.right > mLastCellX)
-			cellRect.right = mLastCellX;
+		if (cellRect.right > maxCellX)
+			cellRect.right = maxCellX;
 		if (cellRect.top > 0)
 			cellRect.top--;
-		if (cellRect.bottom > mLastCellZ)
-			cellRect.bottom = mLastCellZ;
+		if (cellRect.bottom > maxCellZ)
+			cellRect.bottom = maxCellZ;
 
 		for (int row = vertexRect.top; row <= vertexRect.bottom; row++)
 		{
-			int first = mVertexCountX * row;
+			int first = vertexCountX * row;
 			for (int i = first + vertexRect.left; i <= first + vertexRect.right; i++)
-				vertices.insert(i);
+				affectedVertices.insert(i);
 		}
 		for (int row = cellRect.top; row <= cellRect.bottom; row++)
 		{
-			int first = mCellCountX * row;
+			int first = cellCountX * row;
 			for (int i = first + cellRect.left; i <= first + cellRect.right; i++)
-				cells.insert(i);
+				affectedCells.insert(i);
 		}
 	}
 }
