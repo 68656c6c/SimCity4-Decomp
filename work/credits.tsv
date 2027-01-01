@@ -5813,6 +5813,8 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 00A64110	1	noratheexplora	GPT-6.3 Astra	match	00A64110	file	SUB12230331_00A64110_MU.cpp		
 00A64140	1	68656c6c	claude-opus-5-6	match	00A64140	file	SUB12301725_00A64140_MU.cpp		
 00A64180	1	noratheexplora	GPT-6.3 Astra	match	00A64180	file	SUB12230331_00A64180_M.cpp		
+00A641B0	1	noratheexplora	Claude Opus 5.6	match	00A641B0	file	SUB01011610_00A641B0_MU.CPP		
+00A641B0	2	68656c6c	Claude Opus 5.6	match	00A641B0	file	SUB01011610_00A641B0_MU.CPP		39c4f2280c49
 00A64250	1	noratheexplora	GPT-6.3 Astra	match	00A64250	file	SUB12230331_00A64250_M.cpp		
 00A642A0	1	noratheexplora		match	00A642A0	file	SUB12151742_00A642A0_MU.cpp		
 00A643C0	1	m1-a	opus	match	00A643C0	file	SUB12110815_00A643C0_M.cpp		
@@ -5823,10 +5825,18 @@ va	n	handle	model	kind	functions	basis	source	note	draft
 00A64900	1	c3-a	opus	match	00A64900	file	SUB12110211_00A64900_M.cpp		
 00A64A80	1	noratheexplora	Claude Opus 5.5	match	00A64A80	file	SUB12211835_00A64A80_MU.cpp		
 00A64DA0	2	alfrothull	claude-opus-5-6	merge	00A64DA0	line	SUB12151742_00A642A0_MU.cpp		1f43cec7496c
+00A660F0	1	alfrothull	claude-opus-5-6	match	00A660F0	file	SUB01011610_00A660F0_MU.CPP		
+00A660F0	2	68656c6c	Claude Opus 5.6	match	00A660F0	file	SUB01011610_00A660F0_MU.CPP		14807016db81
 00A666C0	1	m1-a	opus	match	00A666C0	file	SUB12110815_00A666C0_M.cpp		
+00A66748	1	noratheexplora	Claude Opus 5.6	match	00A66748	file	SUB01011620_00A66748_MU.CPP		
+00A66748	2	68656c6c	Claude Opus 5.6	match	00A66748	file	SUB01011620_00A66748_MU.CPP		a0171a0c07a5
 00A667B4	1	noratheexplora		match	00A667B4	file	SUB12132316_00A667B4_MU.cpp		
 00A667DA	1	noratheexplora	GPT-6.3 Astra	match	00A667DA	file	SUB12230331_00A667DA_M.cpp		
 00A667FE	1	alfrothull	claude-opus-5-6	match	00A667FE	file	SUB12290508_00A667FE_MU.cpp		
+00A669CD	1	noratheexplora	GPT-6.3 Astra	match	00A669CD	file	SUB01011610_00A669CD_MU.CPP		
+00A669CD	2	68656c6c	Claude Opus 5.6	match	00A669CD	file	SUB01011610_00A669CD_MU.CPP		e0b4146afc74
+00A66A31	1	alfrothull	claude-opus-5-6	match	00A66A31	file	SUB01011610_00A66A31_MU.CPP		
+00A66A31	2	68656c6c	Claude Opus 5.6	match	00A66A31	file	SUB01011610_00A66A31_MU.CPP		c528353e17e5
 00A66A5F	1	noratheexplora	Claude Opus 5.5	match	00A66A5F	file	SUB12192322_00A66A5F_MU.cpp		
 00A66B32	1	noratheexplora	Claude Opus 5.5	match	00A66B32	file	SUB12192322_00A66B32_MU.cpp		
 00A66B63	1	noratheexplora	GPT-6.3 Astra	match	00A66B63	file	SUB12230331_00A66B63_MU.cpp		

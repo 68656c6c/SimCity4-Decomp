@@ -39848,3 +39848,8 @@
 00000000 X ?RZDrawDrawCircle@@YA_NPAVcIGZBuffer@@HHHHII@Z  # src/game/_unsorted/SUB01011202_008D6CF0_MU.cpp
 00000000 X ?ComputeForce@cSC4Airplane@@QAE?AUcS3DVector3@@ABU2@0ABUtFlightControls@@@Z  # src/game/cSC4Airplane/SUB01011202_004FE850_MU.cpp
 00000000 X __real@c11ccccd  # src/game/cSC4Airplane/SUB01011202_004FE850_MU.cpp
+00000000 X ?SetGradient@cGZDrawContextRenderToHardware@@QAEXPBUcRTHGradient@@MM@Z  # src/game/cGZDrawContextRenderToHardware/SUB01011610_00A641B0_MU.CPP
+00000000 X ?DrawTriangles@cGZDrawContextRenderToHardware@@QAEHPBUcPoint@@H@Z  # src/game/cGZDrawContextRenderToHardware/SUB01011610_00A660F0_MU.CPP
+00000000 X ?ReadHeader@MpegDecoder@@QAEHXZ  # src/o1/_unsorted/SUB01011610_00A669CD_MU.CPP
+00000000 X ?CheckHeader@MpegDecoder@@UAEHXZ  # src/o1/_unsorted/SUB01011610_00A66A31_MU.CPP
+00000000 X ?IsMMXSupported@@YA_NXZ  # src/o1/_unsorted/SUB01011620_00A66748_MU.CPP

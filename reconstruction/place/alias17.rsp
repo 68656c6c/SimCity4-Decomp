@@ -1,3 +1,5 @@
+"/alternatename:?F0052F210@gthkS2@@QAEXXZ=?HandleReachedRouteDestination@G200_0052F210@@QAEXXZ"
+"/alternatename:?F0052F9A0@gthkS2@@QAEXXZ=?CloseEnoughToDispatchDestination@cSC4EmergencyVehicle_0052F9A0_0052F9A0@@QAE_NXZ"
 "/alternatename:?F00544750@gthkS2@@QAEXXZ=?QueryInterface@Cls_00544750_005FFE60@@QAE_NIPAPAX@Z"
 "/alternatename:?F005447B0@tkS1@@QAEXXZ=??4G16Ref@@QAEAAU0@PAUG16Buf@@@Z"
 "/alternatename:?F005447B0@tkS2@@QAEXXZ=??4G16Ref@@QAEAAU0@PAUG16Buf@@@Z"
@@ -963,5 +965,3 @@
 "/alternatename:?F@G40Z@@QAEXH@Z=?GetKey@cGZPersistResourceImpl@@UAEXPAUcGZPersistResourceKey@@@Z"
 "/alternatename:?F@G46M_00648E90_X@@QAEXXZ=??1?$_List_base@HV?$allocator@H@_STL@@@_STL@@QAE@XZ"
 "/alternatename:?F@G47B_007526A0_in@@QAE_NHHH@Z=?MarkSelected@G115S_00751910@@QAE_NPBUG115Pt_00751910@@HH@Z"
-"/alternatename:?F@G4B_M@@QAEXH@Z=?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z"
-"/alternatename:?F@G699T_006990B0_006990B0@@QAEXH@Z=?Erase_00695E10@RbTree_00695E10_007E6030@@QAEXPAURbNode_00695E10_007E6030@@@Z"

@@ -24512,6 +24512,7 @@ $L8431
 ?CheckForStop@G995f_Base_005B8540@@QAE_NXZ
 ?CheckForSuccess@CSM@@QAEHM@Z
 ?CheckForSuccess_0052E300@cSC4CitySituationManager_0052E300@@QAEHM@Z
+?CheckHeader@MpegDecoder@@UAEHXZ
 ?CheckHeap_005C8830@@YA_NXZ
 ?CheckIntersection@Grid_004B06F0@@QAEHPAUcISC4Occupant_004B06F0@@HEPAM@Z
 ?CheckKeyEquivalent@cGZWin@@UAE_NII@Z
@@ -35221,8 +35222,10 @@ $L8431
 ?DrawTitles@cGZGraph_009B31E1@@QAEXPAVcIGZBuffer@@@Z
 ?DrawTriangle@@YAHPBUsTri@@PBE@Z
 ?DrawTriangle@@YAXPAVcISurface_00930BE0@@MMMMMMH@Z
+?DrawTriangleBlt@cGZDrawContextRenderToHardware@@QAEXMMABUcRZRect@@@Z
 ?DrawTriangleBlt@cGZDrawContextRenderToHardware_00A64A80@@QAEXMMPAUcRTHRect_00A64A80@@@Z
 ?DrawTriangleFlat@@YAHPBUsTri@@PBE@Z
+?DrawTriangles@cGZDrawContextRenderToHardware@@QAEHPBUcPoint@@H@Z
 ?DrawUserPrimitive@cPrimitiveManager_00889450@nSGLDX7@@QAEJIIIHIPBXIPAG@Z
 ?DrawViewportRectangle@D1Rend_007C3400@@QAEXPBHPBM_N2@Z
 ?DrawWaterBox@cSTETerrainView3D@@QAE_NPAVSC4DrawContext@@@Z
@@ -52209,6 +52212,7 @@ $L8431
 ?GetGlyphLimit_0089DC9A@@YAJPAUFont_0089D9D9@@@Z
 ?GetGlyphTexture@GM_005D9120@@QAEDPAUKey@@PAPAUGI_005D9120@@@Z
 ?GetGlyphTextureManager@cSC4App@@UAEPAXXZ
+?GetGradientColor@cGZDrawContextRenderToHardware@@QAEIHH@Z
 ?GetGraphArea@cGZGraph@@UAEXAAUcRZRect@@@Z
 ?GetGraphicSystemService_009913B0@@YAPAVcIGZService_009913B0@@XZ
 ?GetGraphicSystem_0080AB90@@YAPAVcIGZGraphicSystem@@XZ
@@ -57639,6 +57643,7 @@ $L8431
 ?IsLotOpen_00486D30@cSC4WinLotConfigurationChooser_00486D30@@QAE_NXZ
 ?IsLotSuitable@cSC4TractDeveloper_00707A60@@QAEHPAVcISC4Lot@@_N@Z
 ?IsLowMemorySystem_007CF780@@YA_NXZ
+?IsMMXSupported@@YA_NXZ
 ?IsMapUpdateFinished@cSC4GrowthDeveloper_006B7530@@QAE_NXZ
 ?IsMarkedCell@cSTETerrain_0074A220@@QAE_NH@Z
 ?IsMatch@cOccupantFilter_004E4260_004E4260@@QAE_NPAVcIGZUnknown@@@Z
@@ -61952,6 +61957,7 @@ $L8431
 ?ParseHTTPDate_008F7A50@@YAJPAVcRZString@@@Z
 ?ParseHeader@HTTPMessage_0081ACF0@@QAEHABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
 ?ParseHeader@HTTPMessage_0081B7A0@@QAEHABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
+?ParseHeader@MpegDecoder@@QAEHK@Z
 ?ParseHeader@cMp3Decoder@@QAEHI@Z
 ?ParseHeaders@cHTTPRequest@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
 ?ParseHeightRange_00597140@@YA?AUcS3DVector2@@PBV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@PBV?$vector@KV?$allocator@K@_STL@@@3@@Z
@@ -62731,6 +62737,7 @@ $L8431
 ?ProcessDeclines@cSC4BuildingDevelopmentSimulator@@QAEXXZ
 ?ProcessDelayedActions@cSC4ViewInputControlTerrainScrubber_004D9740@@QAEX_N@Z
 ?ProcessDirtyRectangleQueue@R73_007CAE00@@QAEXXZ
+?ProcessHeader@MpegDecoder@@QAEHK@Z
 ?ProcessHeader@cMpegBase_00A667FE@@QAEHK@Z
 ?ProcessKeyDown@cRZKeyboard@@UAEXI@Z
 ?ProcessKeyUp@cRZKeyboard@@UAEXI@Z
@@ -65687,6 +65694,7 @@ $L8431
 ?ReadGZ_005d9730_0046A820@@YA_NPAUIStr_46A820_0046A820@@IPAXH@Z
 ?ReadGZ_5D9730_006574A0@@YADPAUStream_006574A0@@IPAXH@Z
 ?ReadH733_005B1DC0@@YAXPAUStream733_005B1DC0@@PAX@Z
+?ReadHeader@MpegDecoder@@QAEHXZ
 ?ReadHeaderRecord@cGZDBSegmentPackedFile@@QAE_NXZ
 ?ReadHeaderValue@cSC4MadCowPlayerWin_00810C00@@AAEIPAPAE@Z
 ?ReadHighwayIntersectionRules_00641B60@@YAXPAUO1291_00641B60@@PAV?$hash_map@KUH1291_00641B60@@U?$hash@K@_STL@@U?$equal_to@K@3@V?$allocator@U?$pair@$$CBKUH1291_00641B60@@@_STL@@@3@@_STL@@@Z
@@ -70728,6 +70736,7 @@ $L8431
 ?SetGlobalValue@cSC4AdvisorSystem_0041A990@@UAE_NPBDN@Z
 ?SetGlobalValue@cSC4AdvisorSystem_0041A990@@UAE_NPBDPAVcIGZString@@@Z
 ?SetGrabOffset@cSC4MySimInputControlDispatch@@QAEXPAVcISC4PylonOccupant@@HH@Z
+?SetGradient@cGZDrawContextRenderToHardware@@QAEXPBUcRTHGradient@@MM@Z
 ?SetGradientTransform@cGZDrawContextRenderToBuffer@@QAEXPAY03$$CBMMM@Z
 ?SetGraphArea@cGZGraph@@UAEXABUcRZRect@@@Z
 ?SetGraphAreaFillColor@cGZGraph@@UAEXI@Z
@@ -95238,6 +95247,7 @@ $L8431
 ?resize@cVecD@@QAEXI@Z
 ?resize@cVecD@@QAEXIABUcElemD@@@Z
 ?resize@cVecVF@@QAEXIABUcVF@@@Z
+?resize@cVertexVector@@QAEXIABUcRTHVertex@@@Z
 ?resize@cWaterVertexVector_0073FE70@@QAEXI@Z
 ?resize@tLotGrid_00734380@@QAEXIABV?$vector@PAVcISC4Lot@@V?$allocator@PAVcISC4Lot@@@_STL@@@_STL@@@Z
 ?resize@tPartVector_00806C40@@QAEXIABUsFramePart_00806C40@@@Z

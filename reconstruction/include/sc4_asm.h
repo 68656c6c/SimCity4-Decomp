@@ -604,6 +604,16 @@ __forceinline void QueryTimeStampCounter(__int64 *ticks)
 	__asm no_leaf_1: \
 	__asm mov eax, features }
 
+// features = the feature bits (cpuid leaf 1), without a test for the highest leaf: the caller catches the exception
+// of a processor without cpuid.
+#define SC4_CPUID_LEAF1_FEATURES(features) __asm { \
+	__asm mov eax, 1 \
+	__asm xor edx, edx \
+	__asm xor ecx, ecx \
+	__asm xor ebx, ebx \
+	__asm cpuid \
+	__asm mov features, edx }
+
 // if (eaxValue >= 1) set stepping, model (unsigned char locals) and family (an unsigned short local) of the
 // processor; cpuid leaf 1. eaxValue as above. Once per function (label).
 #define SC4_CPUID_SIGNATURE(eaxValue, stepping, model, family) __asm { \
@@ -673,6 +683,7 @@ inline void Sc4GetCpuSignature(unsigned char *stepping, unsigned char *model, un
 #define SC4_CPUID_VENDOR(vendor) Sc4GetCpuVendor(vendor)
 #define SC4_CPUID_FEATURES(eaxValue, features) \
 	((void)((eaxValue) >= 1 ? features = Sc4GetCpuFeatures() : 0))
+#define SC4_CPUID_LEAF1_FEATURES(features) ((void)(features = Sc4GetCpuFeatures()))
 #define SC4_CPUID_SIGNATURE(eaxValue, stepping, model, family) \
 	((eaxValue) >= 1 ? Sc4GetCpuSignature(&stepping, &model, &family) : (void)0)
 

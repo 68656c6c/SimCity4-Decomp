@@ -1,8 +1,8 @@
 // flags: o1
 #include <stddef.h>
-#include <stdlib.h>
 #include <string.h>
-#pragma intrinsic(_byteswap_ulong, memcpy)
+#include "sc4_asm.h"
+#pragma intrinsic(memcpy)
 struct MpegDecoder {
     char pad_0x00[0x2498];
     int frameBytes;
@@ -24,7 +24,7 @@ int MpegDecoder::ReadHeader()
         header = savedHeader;
     } else {
         memcpy(&header, data + (position >> 3), sizeof(header));
-        header = _byteswap_ulong(header);
+        header = RZSwap32Result(header);
     }
     if (ParseHeader(header) == -1)
         return -1;
@@ -32,5 +32,3 @@ int MpegDecoder::ReadHeader()
     nextFrame = position + frameBytes * 8;
     return 0;
 }
-// submitted: noratheexplora; model GPT-6.3 Astra
-// improves: 00A669CD

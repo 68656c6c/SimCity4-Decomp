@@ -1,3 +1,5 @@
+"/alternatename:?F@G4B_M@@QAEXH@Z=?_M_initialize_buckets@?$hashtable@U?$pair@$$CBIPAX@_STL@@IU?$hash@I@2@U?$_Select1st@U?$pair@$$CBIPAX@_STL@@@2@U?$equal_to@I@2@U?$Al_448_00448E30@U?$pair@$$CBIPAX@_STL@@@@@_STL@@AAEXI@Z"
+"/alternatename:?F@G699T_006990B0_006990B0@@QAEXH@Z=?Erase_00695E10@RbTree_00695E10_007E6030@@QAEXPAURbNode_00695E10_007E6030@@@Z"
 "/alternatename:?F@G81T_005DF100@@QAEXHHHHHHHHHHHMHH@Z=?PackRenderState@cSC4PackedRenderState_007D2B50@@QAEPAU1@DDDDDHDHHHHMHH@Z"
 "/alternatename:?F@G96P_006F5A40@@QAEXHH@Z=?Ret@G200_006F5620@@QAE_NPAXI@Z"
 "/alternatename:?F@Grid_79C0_005179C0@@QAEPAV?$list@PAUE_79C0_005179C0@@V?$allocator@PAUE_79C0_005179C0@@@_STL@@@_STL@@MM@Z=?F@Grid_O_00515660@@QAEPAHMM@Z"
@@ -813,5 +815,3 @@
 "/alternatename:?FUN_0051ff00_00520970_00520970_004470A0_004470A0@@YAPAUS52@@PBU1@0PAU1@ABUTg52_004470A0@@H@Z=?F@@YAPAUS_00446840@@PAU1@00@Z"
 "/alternatename:?FUN_0051ff00_00520970_00520970_0058B180_0058B180@@YAPAUS52@@PBU1@0PAU1@PADH@Z=??$__copy@PAUE1735_A5B0@@PAU1@H@_STL@@YAPAUE1735_A5B0@@PAU1@00ABUrandom_access_iterator_tag@0@PAH@Z"
 "/alternatename:?FUN_0051ff00_00520970_00520970_007D0230_007D0230_007D0230@@YAPAUS7D0230_007D0230@@PBU1@0PAU1@ABUTg52_007D0230_007D0230@@H@Z=?Fn_007CF500@@YAPAUG306T_007CF500@@PAU1@00@Z"
-"/alternatename:?FUN_00520520@HashT@@QAEIPAXPAUPair@@@Z=?insert_unique_noresize@?$hashtable@U?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@_STL@@UcSC4ZoneKey@@UcSC4ZoneKeyHash@@U?$_Select1st@U?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@_STL@@@2@U?$equal_to@UcSC4ZoneKey@@@2@V?$allocator@U?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@_STL@@@2@@_STL@@QAE?AU?$pair@U?$_Ht_iterator@U?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@_STL@@@2@UcSC4ZoneKey@@UcSC4ZoneKeyHash@@U?$_Select1st@U?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@_STL@@@2@U?$equal_to@UcSC4ZoneKey@@@2@V?$allocator@U?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBUcSC4ZoneKey@@UcSC4ZoneInfo@@@2@@Z"
-"/alternatename:?FUN_00520df0@LSys_005216A0@@QAEHPAULStr_005216A0@@H@Z=?ImportOccupantGroup@cSC4AutomataScriptSystem_00520DF0@@QAEPAUOccupantGroup_00520DF0@@PBVcRZString@@F@Z"

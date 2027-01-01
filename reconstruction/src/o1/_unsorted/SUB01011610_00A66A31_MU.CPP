@@ -1,7 +1,6 @@
 // flags: o1
 #include <stddef.h>
-#include <stdlib.h>
-#pragma intrinsic(_byteswap_ulong)
+#include "sc4_asm.h"
 class MpegDecoder {
 public:
     virtual ~MpegDecoder();
@@ -25,9 +24,7 @@ int MpegDecoder::CheckHeader()
         header = savedHeader;
     else
         header = *reinterpret_cast<const unsigned long *>(data);
-    header = _byteswap_ulong(header);
+    header = RZSwap32Result(header);
     return ProcessHeader(header) == -1;
 }
 #pragma code_seg()
-// submitted: alfrothull; model claude-opus-5-6
-// improves: 00A66A31

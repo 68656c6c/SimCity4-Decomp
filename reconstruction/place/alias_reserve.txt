@@ -12275,6 +12275,7 @@
 00000000 X ?DrawTickText@cGZGraph@@UAEXPAVcIGZBuffer@@H@Z
 00000000 X ?DrawTicks@cGZGraph@@UAEXPAVcIGZBuffer@@H@Z
 00000000 X ?DrawTileNow@cSC4WinRegionView@@QAEXPAUcRegionTile@@@Z
+00000000 X ?DrawTriangleBlt@cGZDrawContextRenderToHardware@@QAEXMMABUcRZRect@@@Z
 00000000 X ?Draw_00484D40@G125E_00484D40_00484D40@@QAEXXZ
 00000000 X ?Draw_0075CB50@G124T_007521C0@@QAEXHHH@Z
 00000000 X ?Draw_0075E0C0@Lava75_0075E0C0@@QAEXPAUDC75_0075E0C0@@H@Z
@@ -21689,6 +21690,7 @@
 00000000 X ?GetGlobal_00525800@@YA_NPAVcISC4Lua_00525800@@PBD@Z
 00000000 X ?GetGlyphLimit@@YAJPAUFont@@@Z
 00000000 X ?GetGlyphLimit_0089DC9A@@YAJPAUFont_0089D9D9@@@Z
+00000000 X ?GetGradientColor@cGZDrawContextRenderToHardware@@QAEIHH@Z
 00000000 X ?GetGraphicSystemService_009913B0@@YAPAVcIGZService_009913B0@@XZ
 00000000 X ?GetGraphicSystem_0080AB90@@YAPAVcIGZGraphicSystem@@XZ
 00000000 X ?GetGridArea@cGZWinGrid@@UAE_NPAUcRZRect@@@Z
@@ -26311,6 +26313,7 @@
 00000000 X ?ParseHTMLDocument@cHTMLDocument@@UAE_NXZ
 00000000 X ?ParseHTTPDate_008F7A50@@YAJPAVcRZString@@@Z
 00000000 X ?ParseHeader@HTTPMessage_0081B7A0@@QAEHABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
+00000000 X ?ParseHeader@MpegDecoder@@QAEHK@Z
 00000000 X ?ParseHeader@cMp3Decoder@@QAEHI@Z
 00000000 X ?ParseHeaders@cHTTPRequest@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
 00000000 X ?ParseHeightRange_00597140@@YA?AUcS3DVector2@@PBV?$vector@VcRZString@@V?$allocator@VcRZString@@@_STL@@@_STL@@PBV?$vector@KV?$allocator@K@_STL@@@3@@Z
@@ -26698,6 +26701,7 @@
 00000000 X ?Process@cSC43DRender_007CA180@@QAEXXZ
 00000000 X ?ProcessCheatCode_007F3E50@cSC4View3DWin_007F3E50@@QAE_NIAAVcRZCmdLine@@@Z
 00000000 X ?ProcessCommand_007B0AF0@cSC4WinRegionScreen_007B0AF0@@QAE_NIPAX0@Z
+00000000 X ?ProcessHeader@MpegDecoder@@QAEHK@Z
 00000000 X ?ProcessLoadedCells_0048E170@cSC4ModelBackgroundLoader_0048E170@@QAE_NXZ
 00000000 X ?ProcessModelChangeQueue_007CA3D0@G991_Render_007CA3D0@@QAEXXZ
 00000000 X ?ProcessModelParticle@cSC4ModelBasedParticlesEffect_005ADD50@@AAEXPAUcSC4MBParticle_005ADD50@@MMAAUcS3DVector3_005ADD50@@AAUcS3DTransform@@@Z
@@ -41408,6 +41412,7 @@
 00000000 X ?resize@cTextureVector_00991440@@QAEXIABI@Z
 00000000 X ?resize@cTokenVector_0092B139@@QAEXI@Z
 00000000 X ?resize@cValueVector_00707680@@QAEXIABI@Z
+00000000 X ?resize@cVertexVector@@QAEXIABUcRTHVertex@@@Z
 00000000 X ?resize@cWaterVertexVector_0073FE70@@QAEXI@Z
 00000000 X ?resize@tLotGrid_00734380@@QAEXIABV?$vector@PAVcISC4Lot@@V?$allocator@PAVcISC4Lot@@@_STL@@@_STL@@@Z
 00000000 X ?resize@tPartVector_00806C40@@QAEXIABUsFramePart_00806C40@@@Z

@@ -62463,3 +62463,9 @@
 00B43D94 D ?DAT_00b43d94_006CB9A0@@3PAVcIGZUnknown@@A
 00B43DA0 D ?DAT_00b43da0_006CB9A0@@3PAVcIGZUnknown@@A
 00B43DA8 D ?DAT_00b43da8_006CB9A0@@3PAVcIGZUnknown@@A
+00AC17C8 D __real@416fe00000000000
+005E1B30 F ?resize@cVertexVector@@QAEXIABUcRTHVertex@@@Z
+00A64340 F ?GetGradientColor@cGZDrawContextRenderToHardware@@QAEIHH@Z
+00A64A80 F ?DrawTriangleBlt@cGZDrawContextRenderToHardware@@QAEXMMABUcRZRect@@@Z
+00A667FE F ?ParseHeader@MpegDecoder@@QAEHK@Z
+00A667FE F ?ProcessHeader@MpegDecoder@@QAEHK@Z

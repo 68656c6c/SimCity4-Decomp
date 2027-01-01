@@ -456,3 +456,9 @@
 # 31 Dec 2026, approved by the owner (was held back until intrinsics were tried: cl 13.10 with mmintrin.h gives 2737 bytes
 # with an ebp frame and an aligned stack, icl 2544 bytes; neither saves ecx and edx or loads a table address with lea):
 00407000 sc4_asm.h: SC4_DEFINE_SYNTHESIS_MATRIX (MMX: pmaddwd, whole hand-written function) sound library: matrix of the MPEG audio filter
+# 1 Jan 2027, approved by the owner:
+00A641B0 sc4_asm.h: RoundToIntResult (fld, fistp) cGZDrawContextRenderToHardware::SetGradient
+00A660F0 sc4_asm.h: RoundToIntResult (fld, fistp) cGZDrawContextRenderToHardware::DrawTriangles
+00A669CD sc4_asm.h: RZSwap32Result (bswap) MPEG audio decoder: next frame header
+00A66A31 sc4_asm.h: RZSwap32Result (bswap) MPEG audio decoder: header test
+00A66748 sc4_asm.h: SC4_CPUID_LEAF1_FEATURES (cpuid) MMX test
